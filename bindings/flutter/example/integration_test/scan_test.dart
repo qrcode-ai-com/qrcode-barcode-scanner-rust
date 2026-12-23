@@ -17,7 +17,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:qr_barcode_scanner/qr_barcode_scanner.dart';
 
-/// The two codes of assets/mixed-code128-qr.png, as `symbology:text`.
+/// The two codes of assets/parcel.jpg, as `symbology:text`.
 const mixedContents = ['code128:STOCK-4827', 'qr_code:https://qrc-ai.com/76xMa'];
 
 /// The five codes of assets/market.jpg, sorted.
@@ -83,7 +83,7 @@ void main() {
   group('mixed QR + Code 128 under the default budgets', () {
     for (final profile in ['fast', 'frame', 'full']) {
       testWidgets(profile, (tester) async {
-        final bytes = await asset('mixed-code128-qr.png');
+        final bytes = await asset('parcel.jpg');
         final report = await timedScan('mixed-default', bytes, profile: profile);
         expect(report.trace.enginePanics, 0);
         expect(report.versions.pipeline, 5);
@@ -99,7 +99,7 @@ void main() {
           print('QRSCAN_BUDGET_CUT profile=$profile total_ms=$ms '
               'read=${read.join('|')}');
           expect(read.every(mixedContents.contains), isTrue,
-              reason: 'a cut $profile scan read $read, outside the fixture');
+              reason: 'a cut $profile scan read $read, outside the photo');
           return;
         }
         expect(report.trace.budgetExhausted, isFalse,
@@ -117,11 +117,11 @@ void main() {
   });
 
   testWidgets('decodes the bundled QR through the native core', (tester) async {
-    final bytes = await asset('sample_qr.png');
+    final bytes = await asset('parcel.jpg');
     final report = await QrcodeAiScanner.scan(bytes, profile: 'full');
-    expect(report.detections, isNotEmpty);
-    expect(report.detections.first.content.text, isNotEmpty);
-    expect(report.detections.first.symbology, Symbology.qrCode);
+    final qr = report.detections
+        .singleWhere((d) => d.symbology == Symbology.qrCode);
+    expect(qr.content.text, 'https://qrc-ai.com/76xMa');
     expect(report.versions.scoreContract, 6);
   });
 
@@ -155,7 +155,7 @@ void main() {
 
   group('budgetMs', () {
     testWidgets('an explicit large budget is final', (tester) async {
-      final bytes = await asset('mixed-code128-qr.png');
+      final bytes = await asset('parcel.jpg');
       final report = await timedScan('mixed-budget', bytes,
           profile: 'full', budgetMs: 600000);
       expect(report.trace.budgetExhausted, isFalse);
@@ -165,7 +165,7 @@ void main() {
 
     testWidgets('0 is unbounded, not a zero-millisecond budget',
         (tester) async {
-      final bytes = await asset('mixed-code128-qr.png');
+      final bytes = await asset('parcel.jpg');
       for (final profile in ['fast', 'frame']) {
         final report = await timedScan('mixed-unbounded', bytes,
             profile: profile, budgetMs: 0);
@@ -185,7 +185,7 @@ void main() {
 
     testWidgets('above the maximum is QRS-006, before the input is read',
         (tester) async {
-      final bytes = await asset('mixed-code128-qr.png');
+      final bytes = await asset('parcel.jpg');
       final isQrs006 = predicate(
           (e) => e is String && e.endsWith('[QRS-006]') && e.contains('budget_ms'));
       await expectLater(

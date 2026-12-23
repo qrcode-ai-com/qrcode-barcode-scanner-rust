@@ -16,7 +16,7 @@ Future<void> main() async {
 const samples = {
   'assets/market.jpg': 'Five codes',
   'assets/coffee.jpg': 'No code',
-  'assets/mixed-code128-qr.png': 'Label',
+  'assets/parcel.jpg': 'Parcel',
 };
 
 /// Each profile's default budget in milliseconds, which an empty budget keeps.

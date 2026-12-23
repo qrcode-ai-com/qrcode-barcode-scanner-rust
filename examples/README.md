@@ -56,15 +56,15 @@ Use the [webhook example](scan_webhook.py) with Python 3 and the
 from the repository root. Start by previewing the event on your own machine:
 
 ```sh
-qrscan --profile frame --budget-ms 0 fixtures/symbology/mixed-code128-qr.png > report.json
+qrscan --profile frame --budget-ms 0 docs/assets/scenes/parcel.jpg > report.json
 python3 examples/scan_webhook.py < report.json
 ```
 
-The sample produces one QR and one Code 128 detection. The event includes each symbology,
-the scanner version and whether the scan exhausted its time budget (`null` for older
-reports without this field). A report can contain
-zero detections. Add `--include-values` to preview the decoded text, character set and
-base64 payload bytes. The event omits the image and its file path.
+The label of the [parcel](../docs/assets/scenes/parcel.jpg) produces one QR and one Code 128
+detection. The event includes each symbology, the scanner version and whether the scan exhausted
+its time budget (`null` for older reports without this field). A report can contain zero
+detections. Add `--include-values` to preview the decoded text, character set and base64 payload
+bytes. The event omits the image and its file path.
 
 To deliver the event, configure `QRSCAN_WEBHOOK_URL` in your environment with your
 receiver's HTTPS URL, then run:

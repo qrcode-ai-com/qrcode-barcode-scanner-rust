@@ -6,7 +6,16 @@ myst:
 
 # Read a barcode from an image in Python
 
-The same `scan()` call reads linear barcodes. This sample is a can of soda with an EAN-13, the barcode on a retail product:
+The same `scan()` call reads linear barcodes. This sample is a can of soda with an EAN-13, the barcode on a retail product.
+
+```{image} images/photo-drink.webp
+:alt: A can of blood orange soda lying on a red table among orange slices and ice, with an EAN-13 barcode printed across its side
+:class: photo
+:width: 1200
+:height: 800
+```
+
+Install the scanner and download the photo:
 
 ```sh
 python -m pip install qrcode-barcode-scanner
@@ -60,7 +69,15 @@ A number that starts with 20 to 29, like this one, is given by a shop to its own
 :loading: lazy
 ```
 
-A UPC-A, the product barcode of North America, has 12 digits. The first one is often a zero, as on this gift card:
+A UPC-A, the product barcode of North America, has 12 digits. The first one is often a zero, as on this gift card.
+
+```{image} images/photo-gift-card.webp
+:alt: A green and cream gift card for ten coffees, with a UPC-A barcode, beside a cup of coffee on a dark blue table
+:class: photo
+:width: 1200
+:height: 800
+:loading: lazy
+```
 
 ```sh
 curl -fsSL -o gift-card.jpg \
@@ -84,7 +101,15 @@ The second line shows the mistake: `int()` drops the zero, and the number no lon
 
 ## Read a Code 128 label
 
-Code 128 is common on stock and shipping labels, and it can hold letters. The label of this parcel has one, beside a QR code:
+Code 128 is common on stock and shipping labels, and it can hold letters. The label of this parcel has one, beside a QR code.
+
+```{image} _static/parcel.webp
+:alt: A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons
+:class: photo
+:width: 1280
+:height: 854
+:loading: lazy
+```
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -122,7 +147,15 @@ Write `ean13`. `qr.capabilities()["symbologies"]` gives the whole list.
 
 ## Get the batch and the serial number of a carton
 
-A GS1-128 barcode is a Code 128 that holds several fields. Each field starts with a number that says what follows: `01` is the product, `10` the batch, `21` the serial number. The scanner separates them for you:
+A GS1-128 barcode is a Code 128 that holds several fields. Each field starts with a number that says what follows: `01` is the product, `10` the batch, `21` the serial number. The scanner separates them for you.
+
+```{image} images/photo-carton.webp
+:alt: An orange carton of clementines on an orange cloth, its label showing a long GS1-128 barcode with the product, batch and serial numbers
+:class: photo
+:width: 1200
+:height: 800
+:loading: lazy
+```
 
 ```sh
 curl -fsSL -o carton.jpg \

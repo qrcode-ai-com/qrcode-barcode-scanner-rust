@@ -6,7 +6,16 @@ myst:
 
 # QR code and barcode scan report in Python
 
-`scan()` and `scan_frame()` return a plain `dict` with five keys. This page reads the one of a parcel, whose label holds a QR code and a Code 128 barcode:
+`scan()` and `scan_frame()` return a plain `dict` with five keys. This page reads the one of a parcel, whose label holds a QR code and a Code 128 barcode.
+
+```{image} _static/parcel.webp
+:alt: A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons
+:class: photo
+:width: 1280
+:height: 854
+```
+
+Install the scanner and download the photo:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

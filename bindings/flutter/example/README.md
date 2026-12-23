@@ -18,7 +18,7 @@ To prepare a known payload for a Flutter example, use the [QR code generator](ht
 To see a finished mobile scanner before you adapt this one, open the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) on iPhone or Android. On a crowded parcel, the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) puts a tag on each code, and you tap the one you want.
 
 The app scans one of three bundled images, a market photo with five codes, a
-photo without a code or the mixed QR/Code 128 label, with the profile (`fast`, `frame` or `full`) and the optional
+photo without a code or a parcel with a QR code and a Code 128, with the profile (`fast`, `frame` or `full`) and the optional
 `budgetMs` you choose. It lists every detection with its format and text,
 shows the QR scannability score and grade of the first one when the report has
 them, outlines each code where the engine located it, and shows the report's

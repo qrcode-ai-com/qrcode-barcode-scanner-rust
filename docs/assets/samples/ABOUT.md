@@ -1,7 +1,8 @@
 # Sample pictures of the guides
 
 A guide uses one of the eight [sample scenes](../scenes/README.md) when it can. The pictures here hold the codes that
-the scenes do not have: a GS1-128 barcode, a UPC-A, a contact card, two copies of one QR code, a print that has faded.
+the scenes do not have: a GS1-128 barcode, a UPC-A, a contact card, two copies of one QR code, a
+photograph under the dots, a print that has faded.
 
 | File | What it shows | Codes and exact text | Score |
 | --- | --- | --- | --- |
@@ -11,11 +12,12 @@ the scenes do not have: a GS1-128 barcode, a UPC-A, a contact card, two copies o
 | [`gift-card.jpg`](gift-card.jpg) | A gift card beside a cup of coffee | UPC-A `012345678905` | 65 acceptable |
 | [`logo-too-large.jpg`](logo-too-large.jpg) | A poster whose logo covers too much of its QR code | QR Code `https://qrcode-ai.com/qr-code-scanner`, read by the rescue step | 0 poor |
 | [`notebook.jpg`](notebook.jpg) | A notebook with a small square label | Data Matrix `010950600013435210AB12`, without the GS1 start character | 73 good |
+| [`picture-code.jpg`](picture-code.jpg) | A coffee with a heart in the foam, under the dots of a QR code | QR Code `https://qrcode-ai.com/qr-code-art` | 57 fair |
 | [`poster-clear.jpg`](poster-clear.jpg) | A new poster on a violet wall | QR Code `https://qrcode-ai.com` | 92 excellent |
 | [`poster-faded.jpg`](poster-faded.jpg) | The same poster after months in the sun | QR Code `https://qrcode-ai.com` | 55 fair |
 | [`sticker.png`](sticker.png) | A flower sticker with a transparent ground | QR Code `https://qrcode-ai.com`, read on a light ground only | 97 excellent |
 
-`<GS>` is the group separator, byte 29. The scores are those of a `full` scan with no time limit
+`<GS>` is the group separator, byte 29. The scores are those of a `full` scan with the scanner 0.14.1 and no time limit
 (`budget_ms=0`). The `fast`, `frame` and `full` profiles all read every code.
 
 The JPEG files measure 1500 x 1000 pixels and the sticker 1000 x 1000. The brands and the people are invented, the

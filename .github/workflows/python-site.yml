@@ -3,8 +3,8 @@ name: Python documentation site
 # docs/python-site is the documentation Read the Docs publishes for the PyPI package. This job
 # builds it as .readthedocs.yaml asks, with every warning an error, then gives each page a new
 # environment with only what that page tells the reader to install, and runs its examples: each
-# must print exactly what its page shows. The
-# samples are downloaded from the release tag and every link must answer. Nothing is published.
+# must print exactly what its page shows. The sample pictures are downloaded from the commit under
+# test, so a changed picture runs this job too, and every link must answer. Nothing is published.
 on:
   workflow_dispatch:
   pull_request:
@@ -12,12 +12,18 @@ on:
       - .github/workflows/python-site.yml
       - .readthedocs.yaml
       - docs/python-site/**
+      - docs/assets/samples/**
+      - docs/assets/scenes/**
+      - docs/assets/readme/objects/**
   push:
     branches: [main]
     paths:
       - .github/workflows/python-site.yml
       - .readthedocs.yaml
       - docs/python-site/**
+      - docs/assets/samples/**
+      - docs/assets/scenes/**
+      - docs/assets/readme/objects/**
 
 permissions:
   contents: read

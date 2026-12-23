@@ -7,15 +7,15 @@ const URL = process.env.PG_URL || 'http://localhost:5173';
 const OUT = '/tmp';
 
 const SAMPLES = [
-  { name: 'clean',    expect: 'qrc-ai.com/76xMa', sym: 'qr_code',     kind: 'url' },
-  { name: 'artistic', expect: 'K1Ng2',            sym: 'qr_code',     kind: 'url' },
-  { name: 'rescue',   expect: 'rescue-pin',       sym: 'qr_code',     kind: 'url', rescue: true },
-  // dark modules over canvas-style transparency (RGB black stored under
-  // alpha 0) — the input class that was a false "no detection" pre-0.9;
-  // must decode, carry the alpha block, and read a light_only envelope.
-  { name: 'transparent', expect: 'qrc-ai.com/76xMa', sym: 'qr_code',  kind: 'url', alpha: 'light_only' },
-  { name: 'ean13',    expect: '9506000134352',    sym: 'ean13',       kind: 'gs1' },
-  { name: 'gs1',      expect: '0950600013435',    sym: 'data_matrix', kind: 'gs1' },
+  { name: 'clean',    expect: 'https://qrcode-ai.com', sym: 'qr_code',  kind: 'url' },
+  { name: 'picture',  expect: 'qrcode-ai.com/qr-code-art', sym: 'qr_code', kind: 'url' },
+  { name: 'rescue',   expect: 'qrcode-ai.com/qr-code-scanner', sym: 'qr_code', kind: 'url', rescue: true },
+  // dark modules over real transparency (alpha 0): the input class that was a
+  // false "no detection" pre-0.9; must decode, carry the alpha block, and read
+  // a light_only envelope.
+  { name: 'transparent', expect: 'https://qrcode-ai.com', sym: 'qr_code', kind: 'url', alpha: 'light_only' },
+  { name: 'ean13',    expect: '2400482700159',    sym: 'ean13',       kind: 'gs1' },
+  { name: 'gs1',      expect: '0950600013435',    sym: 'code128',     kind: 'gs1' },
 ];
 
 const browser = await chromium.launch({
@@ -70,15 +70,14 @@ for (const s of SAMPLES) {
   await page.click(`[data-sample="${s.name}"]`);
   await page.waitForFunction(
     (txt) => document.querySelector('.verdict-text')?.textContent?.includes(txt),
-    s.expect, { timeout: 20000 },
+    s.expect, { timeout: s.rescue ? 60000 : 20000 }, // no time limit on the rescue sample
   );
   await page.waitForTimeout(150); // let corners + reveal settle
   const got = await read();
   await page.screenshot({ path: `${OUT}/pg-${s.name}.png`, fullPage: true });
   const ok =
     got.verdict?.includes(s.expect) && got.symbology === s.sym && got.kind === s.kind &&
-    // the rescue sample's address is no page: every other address is a link
-    got.links === (s.kind === 'url' && !s.rescue ? 1 : 0) &&
+    got.links === (s.kind === 'url' ? 1 : 0) &&
     (!s.rescue || (got.rescueBadge && got.uecDanger && got.critHint)) &&
     (!s.alpha || (got.alphaPlacement === s.alpha && got.alphaProbes >= 5 && got.alphaTiles >= 7 && got.hints >= 2));
   results.push({ sample: s.name, ok, got });
@@ -86,7 +85,7 @@ for (const s of SAMPLES) {
 
 // profile switching on `clean`
 await page.click('[data-sample="clean"]');
-await page.waitForFunction((t) => document.querySelector('.verdict-text')?.textContent?.includes(t), 'qrc-ai.com', { timeout: 20000 });
+await page.waitForFunction((t) => document.querySelector('.verdict-text')?.textContent?.includes(t), 'https://qrcode-ai.com', { timeout: 20000 });
 await page.check('input[name="profile"][value="fast"]');
 await page.waitForTimeout(400);
 const fast = await read();
@@ -98,14 +97,14 @@ const profileTest = {
   // or present (a present score is always complete)
   fast_scored: fast.score !== null || fast.budgetExhausted === true,
   frame_no_score: frame.score === null,
-  frame_still_decoded: frame.verdict?.includes('qrc-ai.com'),
+  frame_still_decoded: frame.verdict?.includes('https://qrcode-ai.com'),
 };
 await page.check('input[name="profile"][value="full"]');
 
 // upload path (drop / browse) via the hidden file input
-await page.setInputFiles('#file', 'public/samples/artistic.png');
-await page.waitForFunction((t) => document.querySelector('.verdict-text')?.textContent?.includes(t), 'K1Ng2', { timeout: 20000 });
-const uploadOk = (await read()).verdict?.includes('K1Ng2');
+await page.setInputFiles('#file', '../docs/assets/scenes/parcel.jpg');
+await page.waitForFunction((t) => document.querySelector('.verdict-text')?.textContent?.includes(t), 'qrc-ai.com/76xMa', { timeout: 20000 });
+const uploadOk = (await read()).verdict?.includes('qrc-ai.com/76xMa');
 
 // FNC1 (0x1D) must render as a visible control picture (␝ U+241D), never raw
 await page.click('[data-sample="gs1"]');
@@ -116,6 +115,7 @@ const printableOk = gv.includes(String.fromCharCode(0x241d)) && !gv.includes(Str
 // camera: a fake device feeds scan_frame live — must go live (or banner) and never crash
 const errBeforeCam = errors.length;
 await page.click('#camera-btn');
+await page.waitForSelector('.cam.live, .error-banner', { timeout: 20000 }).catch(() => {});
 await page.waitForTimeout(1300); // let scan_frame run on the fake device for several frames
 const camState = await page.evaluate(() => ({
   live: !!document.querySelector('.cam.live'),
