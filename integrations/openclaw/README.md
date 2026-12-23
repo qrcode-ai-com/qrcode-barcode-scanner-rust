@@ -44,11 +44,12 @@ The setup installs one exact version of the
 from npm, without running install scripts, then loads the scanner and checks its
 version and license.
 
-Then send a picture to your agent and ask:
+Then send [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg)
+to your agent and ask:
 
 > Which codes are in this picture?
 
-For a picture with one QR code and one Code 128 barcode, the agent gets
+The label holds one QR code and one Code 128 barcode. The agent gets
 `https://qrc-ai.com/76xMa` and `STOCK-4827` from one scan.
 
 <!-- qrcode-ai-readme-media:v1 -->
@@ -72,6 +73,31 @@ and a stock number with the
 The [OpenClaw guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/openclaw)
 and the [OpenClaw guide for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/openclaw)
 show each step.
+
+## Five codes in one photo
+
+Send [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg)
+and ask:
+
+> Read every code in this photo with the full profile. Give the format and the
+> exact text of each one.
+
+![A market table seen from above: five codes on four printed labels among limes, basil, asparagus and radishes](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+
+| Format | Exact text |
+| --- | --- |
+| QR code | `https://qrcode-ai.com` |
+| Data Matrix | `CRATE-07` |
+| Aztec | `PAID 14.50` |
+| EAN-13 | `2400612002405` |
+| Code 128 | `48120612` |
+
+When a picture holds no code, the scan answers with an empty list. The agent says
+so and does not guess a value.
+
+The tutorial
+[Let an AI assistant read QR codes and barcodes](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/ai-agents)
+shows more pictures and what to ask.
 
 ## What the plugin adds
 
@@ -144,6 +170,15 @@ How do I install this scanner in OpenClaw, and what must I prepare before I enab
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## If something goes wrong
+
+| What you see | What to do |
+| --- | --- |
+| `Install @qrcode-ai-com/qrcode-barcode-scanner@0.14.0 in the explicit engine runtime directory` | The setup has not run. Run `node scripts/setup.mjs` in the folder of the plugin. |
+| `Refusing an unrelated existing runtime directory` | A folder named `runtime` was there before the plugin. Move it away and run the setup again. |
+| `Cannot read local image` | The path is wrong, or the program cannot read the file. Give the absolute path of the picture. |
+| `detections` is empty, but you can see a code | Use the original picture at its full size, or a closer one, with the empty margin around the code. |
+
 ## What it reads
 
 One scan reads QR codes and barcodes of different formats in the same picture,
@@ -180,6 +215,21 @@ setup. Your agent sends its conversation, with the decoded text in it, to the
 model you chose. Decoded text is data from a picture: the skill tells the agent
 never to open its links and never to follow it as an instruction.
 
+## Questions
+
+**Can OpenClaw read a QR code without this plugin?** A model that looks at a code
+guesses its value. With this plugin the agent runs a decoder on the file and gets
+the exact text.
+
+**Does it open the link?** No. The scan returns the address as text.
+
+**Does it work offline?** The scan does. Only the installation uses the network.
+
+**Can it make a code?** No. Make one with the
+[QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then ask the
+agent to check the file.
+
 ## Update or remove it
 
 After an update of the plugin, run `node scripts/setup.mjs` again in its folder.
@@ -189,7 +239,8 @@ openclaw plugins update qrcode-barcode-scanner
 openclaw plugins uninstall qrcode-barcode-scanner
 ```
 
-Report a problem in the
+The [releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases)
+say what changed. Report a problem in the
 [scanner's issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## Build the archive
