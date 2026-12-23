@@ -70,7 +70,7 @@ The comparison checks each character, including case. Enter the URL in **Expecte
 
 ### Check your own design
 
-Use the [Canva QR guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/canva) or the [Canva barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/canva) for setup. Check the exported page with the [QR scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). To test a different link or product reference, use the [QR generator](https://qrcode-ai.com/en-US/qr-code-generator) or [barcode generator](https://qrcode-ai.com/en-US/barcode-generator).
+Use the [Canva QR guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/canva) or the [Canva barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/canva) for setup. Check the exported page with the [QR scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), and the printed one with the [QR scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). To test a different link or product reference, use the [QR generator](https://qrcode-ai.com/en-US/qr-code-generator) or [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). The Canva app and all these pages are made by [QR Code AI](https://qrcode-ai.com/en-US).
 
 ## Contrôler une étiquette avant impression
 

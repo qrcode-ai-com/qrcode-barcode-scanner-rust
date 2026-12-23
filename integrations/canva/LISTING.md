@@ -138,7 +138,7 @@ Repeat in a Canva Doc and check both themes.
 5. Enable the design editor intent and both mandatory read permissions listed above.
 6. Upload `dist/app.js` as the app's bundle, after checking its SHA-256.
 7. Upload `dist/messages_en.json` where the portal takes the app's UI strings for translation.
-8. Open the app in the editor from the portal’s preview. Add the [mixed test image](../../fixtures/symbology/mixed-code128-qr.png)
+8. Open the app in the editor from the portal’s preview. Add the [photo of a parcel](../../docs/assets/scenes/parcel.jpg)
    to the design, select it, and click **Scan selected image** in the light and dark themes.
    The panel should show the QR code `https://qrc-ai.com/76xMa` and Code 128 `STOCK-4827`.
 9. Fill **Release > App listing details** (details, media, links) with the values above.

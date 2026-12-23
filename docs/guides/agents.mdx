@@ -208,3 +208,21 @@ Exit codes are the branch signal: `0` decoded · `1` nothing · `2` fault
 (or, with `--score-only`, a configuration that computes no score) · `3`
 (`--score-only` only) decoded, but not judged within the budget — re-scan
 with `--budget-ms 0`.
+
+## QR Code AI
+
+The guides connect an agent to the scanner through its MCP server, [for QR
+codes](https://qrcode-ai.com/en-US/qr-code-scanner/mcp) and [for
+barcodes](https://qrcode-ai.com/en-US/barcode-scanner/mcp). When an agent reports nothing, open
+the picture yourself in the online [QR code
+scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner): you see at once whether the image or the
+prompt is the problem.
+
+For a test with a known answer, make an image with the [QR code
+generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator) and ask the agent to read it back. A
+code on paper needs a phone: the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free. [QR Code
+AI](https://qrcode-ai.com/en-US) makes all of them.

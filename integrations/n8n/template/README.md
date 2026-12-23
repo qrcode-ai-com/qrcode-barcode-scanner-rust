@@ -139,7 +139,7 @@ The same engine runs in a [Node-RED node](../../node-red/README.md), an [Activep
 
 The workflow file is MIT, like the [node source](../LICENSE). Version 0.1.5 of the community node installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

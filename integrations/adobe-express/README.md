@@ -8,6 +8,8 @@ For exported images, try the [QR code scanner](https://qrcode-ai.com/en-US/qr-co
 
 To make a test page with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place the code on a page, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
 
+Once the page is printed, read it the way your public will, with a phone. The free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) shows the address behind a poster, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) the number under a product barcode.
+
 ![Alta Mar concert poster and matching QR code in the scanner panel](listing/01-Alta-Mar.jpg)
 
 ![Melo beverage label and matching Code 128 value in the scanner panel](listing/02-Melo.jpg)
@@ -78,9 +80,9 @@ Each result names the profile and the time it took, so you can scan the same ima
 
 | Image | Full | Fast | Frame |
 | --- | --- | --- | --- |
-| [`mixed-code128-qr.png`](../../fixtures/symbology/mixed-code128-qr.png), a clear label | 2 codes, 0.7 s | 2 codes, 0.6 s | 2 codes, 0.6 s |
-| [`builder-template-hearts-web-1024.png`](../../fixtures/artistic/builder-template-hearts-web-1024.png), a styled QR code | 1 code, 0.6 s | 1 code, 0.6 s | no code, 0.1 s |
-| [`OK_1069ms_85_8b6a54b3.png`](../../fixtures/artistic/OK_1069ms_85_8b6a54b3.png), an artistic QR code | 1 code, 1.1 s | no code, 0.7 s | no code, 0.2 s |
+| A clear label with a QR code and a barcode | 2 codes, 0.7 s | 2 codes, 0.6 s | 2 codes, 0.6 s |
+| A styled QR code | 1 code, 0.6 s | 1 code, 0.6 s | no code, 0.1 s |
+| An artistic QR code | 1 code, 1.1 s | no code, 0.7 s | no code, 0.2 s |
 
 The times are processor time in Node.js 22 on an Apple M3 Pro, the lowest of nine runs, rounded. Yours depend on your computer and browser, and are longer for a large image or an image without a code.
 
@@ -235,7 +237,7 @@ The add-on source uses the MIT License. The package incorporates the engine unde
 
 Adobe and Adobe Express are either registered trademarks or trademarks of Adobe in the United States and/or other countries.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

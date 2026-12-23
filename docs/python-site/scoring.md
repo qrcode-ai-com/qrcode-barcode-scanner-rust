@@ -93,3 +93,9 @@ print([hint["hint"] for hint in report["hints"]])
 ```
 
 Here the hint asks for a higher error correction level. Darker ink and a larger print also add margin. After a change, scan the new image again and compare the two scores. The score matters most for a code that is not plain black squares. A logo hides part of the code, and a picture behind it lowers the contrast: score each version of a [custom QR code with a logo](https://qrcode-ai.com/en-US/custom-qr-code), or of an [artistic QR code](https://qrcode-ai.com/en-US/qr-code-art), before you print it. You can redraw a plain code in the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and test a printed copy with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app).
+
+## Confirm on paper
+
+A score is measured on a picture. Before a large print run, print one copy and read it with a phone, from the distance your readers will stand at: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) for a QR code, the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) for the barcode of the same label. The online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) read the exported file without Python.
+
+If the score stays low, start from a clean code: the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) of [QR Code AI](https://qrcode-ai.com/en-US) keep the empty margin for you. The guides for [QR codes in Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and [barcodes in Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python) return to the first scan.

@@ -145,3 +145,7 @@ When the picture does show a code, look at three things. The empty margin around
 ## Make a test code
 
 Create a code with a known address in the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), or a phone number, a file or a calendar entry in the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator), and compare the text you typed with the text you read. The online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) gives you a second reading of the same file.
+
+A code already printed can be read with a phone: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) shows the whole address before it opens anything, and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) reads the product number beside it. For that number, there is also the online [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes one to test with.
+
+These tools come from [QR Code AI](https://qrcode-ai.com/en-US). Its [QR code guide for Python](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python) and its [barcode guide for Python](https://qrcode-ai.com/en-US/barcode-scanner/sdk/python) give a second explanation of the first scan.

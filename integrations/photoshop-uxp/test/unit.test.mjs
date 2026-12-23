@@ -475,13 +475,20 @@ test('the QR Code AI links are in the region of the reader, else in the language
   }
 });
 
-test('the store texts match the panel titles and carry the same six pages of their region', () => {
+test('the store texts match the panel titles and carry the QR Code AI pages of their region', () => {
   const listings = JSON.parse(readFileSync(join(HERE, 'listings.json'), 'utf8'));
   assert.equal(listings.length, 20);
   for (const { code, region, title, subtitle, description } of listings) {
     assert.equal(title, locales[code].title);
     assert.ok(title.length <= 45 && subtitle.length <= 30 && description.length <= 5000, code);
-    assert.deepEqual(description.match(/https:\/\/[^\s]+/g), webTools(code, region).links.map(([, url]) => url), code);
+    const links = webTools(code, region).links.map(([, url]) => url);
+    const [qrScanner, barcodeScanner] = links;
+    // The Photoshop guides exist in English only: the other languages open their list of guides.
+    const guide = code === 'en' ? 'integrations/photoshop' : 'integrations';
+    assert.deepEqual(description.match(/https:\/\/[^\s]+/g), [
+      ...links, `${qrScanner}/app`, `${barcodeScanner}/app`,
+      `${qrScanner}/${guide}`, `${barcodeScanner}/${guide}`, `https://qrcode-ai.com/${region}`,
+    ], code);
     assert.doesNotMatch(description, /canva|figma/i, code);
   }
 });
