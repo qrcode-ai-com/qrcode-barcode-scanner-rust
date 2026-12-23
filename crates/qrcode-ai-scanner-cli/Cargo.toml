@@ -1,6 +1,6 @@
 [package]
 name = "qrcode-barcode-scanner-cli"
-description = "QR code reader and barcode reader for the command line: decodes QR Code, Data Matrix, PDF417, EAN, UPC and Code 128 in image files, with text or JSON output, exit codes for scripts and a score for QR designs"
+description = "QR code scanner and barcode reader for the command line: decodes QR Code, Data Matrix, PDF417, EAN, UPC and Code 128 in image files, with text or JSON output, exit codes for scripts and a score for QR designs"
 keywords = ["qrcode", "barcode", "scanner", "cli", "datamatrix"]
 categories = ["command-line-utilities", "multimedia::images", "encoding", "computer-vision"]
 readme = "README.md"

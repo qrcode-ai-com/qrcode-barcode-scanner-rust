@@ -1,6 +1,6 @@
 {
     "name": "qrcode-ai-com/qrcode-barcode-scanner",
-    "description": "QR code reader and barcode reader for PHP: decodes QR Code, Data Matrix, PDF417, EAN, UPC and Code 128 in images, through the installed qrscan command. No PHP extension to build, no online service.",
+    "description": "QR code scanner and barcode reader for PHP: decodes QR Code, Data Matrix, PDF417, EAN, UPC and Code 128 in images, through the installed qrscan command. No PHP extension to build, no online service.",
     "type": "library",
     "license": "MIT",
     "keywords": [

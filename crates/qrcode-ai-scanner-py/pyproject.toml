@@ -7,7 +7,7 @@ build-backend = "maturin"
 
 [project]
 name = "qrcode-barcode-scanner"
-description = "QR code reader and barcode reader for Python: decodes QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more from images, offline, with no system library to install."
+description = "QR code scanner and barcode reader for Python: decodes QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more from images, offline, with no system library to install."
 requires-python = ">=3.9"
 readme = "README.md"
 # The extension module holds the engine: its MIT source and its Apache-2.0

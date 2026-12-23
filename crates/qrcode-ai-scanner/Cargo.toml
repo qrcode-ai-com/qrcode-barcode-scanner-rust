@@ -1,6 +1,6 @@
 [package]
 name = "qrcode-barcode-scanner"
-description = "QR code reader and barcode reader for images and camera frames, offline: decodes QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more, with the position of each code and a score for QR designs"
+description = "QR code scanner and barcode reader for images and camera frames, offline: decodes QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more, with the position of each code and a score for QR designs"
 keywords = ["qrcode", "barcode", "scanner", "datamatrix", "ean"]
 categories = ["multimedia::images", "encoding", "computer-vision", "wasm"]
 readme = "README.md"
