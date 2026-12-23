@@ -42,7 +42,7 @@ For a test image, the [QR code generator](https://qrcode-ai.com/en-US/qr-code-ge
 
 QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen, several at once in one image.
 
-The [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) also offers the engine for Rust, Node.js, the browser, Python, Go and PHP. Both are made by [QR Code AI](https://qrcode-ai.com/en-US).
+The [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) also offers the engine for Rust, Node.js, the browser, Python, Go and PHP.
 
 ## Ask AI
 
