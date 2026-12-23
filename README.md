@@ -344,6 +344,18 @@ On Arch Linux, x86_64 or aarch64, install
 The [Arch install guide](distribution/aur/README.md) shows the commands and
 explains the conflict with packages that already provide `qrscan`.
 
+With Nix on Linux or an Apple silicon Mac, the
+[QR Code AI flake](https://github.com/qrcode-ai-com/nix-packages) runs `qrscan` without installing it:
+
+```sh
+nix run github:qrcode-ai-com/nix-packages -- photo.jpg
+```
+
+On Android, Termux installs it from its user repository with `pkg install tur-repo`, then
+`pkg install qrcode-barcode-scanner`. The [Termux guide](distribution/termux/README.md) shows a first
+scan. The [install page](https://qrcode-ai-com.github.io/install/) lists every command, image and
+library in one place.
+
 On Fedora 44, download the [RPM 0.14.1-1.fc44](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1)
 for x86_64 or aarch64, verify its SHA-256 and install it with
 `sudo dnf install ./qrcode-barcode-scanner-0.14.1-1.fc44.x86_64.rpm`
