@@ -1,5 +1,11 @@
 # What changed
 
+## 0.1.1
+
+- The page opens on a photo with five codes and the answer the agent gives, and shows a picture without a code.
+- The skill 0.2.9 compares each engine file with its published digest before it loads it.
+- The MCP server 0.4.1 comes with the package, on scanner engine 0.14.1. The tool and its answers do not change.
+
 ## 0.1.0
 
 - First version. The tool `scan_file` reads the QR codes and barcodes of a PNG, JPEG, WebP or GIF picture in the project folder.

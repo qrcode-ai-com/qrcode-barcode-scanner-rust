@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/pi-qrcode-barcode-scanner",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "QR code scanner and barcode reader for Pi: the agent reads the codes in a photo, screenshot, label or invoice, on your computer. No API key, no upload.",
   "type": "module",
   "license": "MIT",
@@ -53,6 +53,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-mcp": "0.4.0"
+    "@qrcode-ai-com/qrcode-barcode-scanner-mcp": "0.4.1"
   }
 }
