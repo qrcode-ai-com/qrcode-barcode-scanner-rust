@@ -62,13 +62,22 @@ class DemoApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'qr_barcode_scanner',
+      title: 'QR Code & Barcode Scanner',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.indigo),
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
       home: const ScanPage(),
     );
   }
 }
+
+ThemeData _theme(Brightness brightness) => ThemeData(
+  colorScheme: ColorScheme.fromSeed(
+    seedColor: const Color(0xFF6D3BFF),
+    brightness: brightness,
+    dynamicSchemeVariant: DynamicSchemeVariant.vibrant,
+  ),
+);
 
 /// One finished scan: the report and what produced it.
 class ScanResult {
@@ -146,7 +155,11 @@ class _ScanPageState extends State<ScanPage> {
     final result = _result;
     final error = _error;
     return Scaffold(
-      appBar: AppBar(title: const Text('qr_barcode_scanner')),
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.primary,
+        foregroundColor: Theme.of(context).colorScheme.onPrimary,
+        title: const Text('QR Code & Barcode Scanner'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -186,10 +199,7 @@ class _ScanPageState extends State<ScanPage> {
                     border: const OutlineInputBorder(),
                     labelText: 'budgetMs',
                     floatingLabelBehavior: FloatingLabelBehavior.always,
-                    hintText: 'default, ${defaultBudgets[_profile]} ms',
-                    helperText: 'Empty: the profile default. 0: unbounded.',
-                    // Wraps instead of truncating on a narrow phone.
-                    helperMaxLines: 2,
+                    hintText: '${defaultBudgets[_profile]} ms, 0 for no limit',
                     counterText: '',
                   ),
                 ),
@@ -220,12 +230,10 @@ class _ScanPageState extends State<ScanPage> {
             )
           else if (result != null) ...[
             _Summary(result),
-            for (final (index, detection) in result.report.detections.indexed)
-              _DetectionTile(
-                detection,
-                // The report's score judges its first detection only.
-                score: index == 0 ? result.report.score : null,
-              ),
+            if (result.report.detections.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              _Detections(result.report),
+            ],
           ],
         ],
       ),
@@ -257,16 +265,11 @@ class _Preview extends StatelessWidget {
               ),
             ),
           );
-    return Card.outlined(
-      color: Colors.white,
+    return Card(
+      margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
-      child: SizedBox(
-        height: 220,
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Center(child: image),
-        ),
-      ),
+      // The photos are 3:2, so each one fills its card.
+      child: AspectRatio(aspectRatio: 3 / 2, child: image),
     );
   }
 }
@@ -332,59 +335,55 @@ class _Summary extends StatelessWidget {
       final count => '$count detections',
     };
     final budget = switch (result.budgetMs) {
-      null => 'default, ${defaultBudgets[result.profile]} ms',
-      0 => '0, unbounded',
-      final ms => '$ms ms',
+      null => '${defaultBudgets[result.profile]}, the default',
+      0 => '0, no limit',
+      final ms => '$ms',
     };
     final cut = switch (trace.budgetExhausted) {
-      true => 'true: the budget cut the scan',
-      false => 'false: the result is final',
+      true => 'true, the scan was cut',
+      false => 'false',
       null => 'not reported',
     };
-    return Card.filled(
+    final theme = Theme.of(context);
+    return Column(
       key: const Key('summary'),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            _Fact('profile', result.profile),
-            _Fact('budgetMs', budget),
-            _Fact('trace.totalMs', '${trace.totalMs.toStringAsFixed(1)} ms'),
-            _Fact('trace.budgetExhausted', cut),
-          ],
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title, style: theme.textTheme.titleLarge),
+        const SizedBox(height: 4),
+        Text(
+          'profile ${result.profile} · budgetMs $budget\n'
+          'trace.totalMs ${trace.totalMs.toStringAsFixed(1)} · '
+          'trace.budgetExhausted $cut',
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
         ),
-      ),
+      ],
     );
   }
 }
 
-class _Fact extends StatelessWidget {
-  const _Fact(this.name, this.value);
+/// Every detection of the report, in its order.
+class _Detections extends StatelessWidget {
+  const _Detections(this.report);
 
-  final String name;
-  final String value;
+  final ScanReport report;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 2),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    final colors = Theme.of(context).colorScheme;
+    return Card.filled(
+      color: colors.primaryContainer,
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: Column(
         children: [
-          SizedBox(
-            width: 150,
-            child: Text(
-              name,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ),
-          Expanded(child: Text(value, style: theme.textTheme.bodyMedium)),
+          for (final (index, detection) in report.detections.indexed) ...[
+            if (index > 0) Divider(height: 1, color: colors.surface),
+            // The report's score judges its first detection only.
+            _DetectionTile(detection, score: index == 0 ? report.score : null),
+          ],
         ],
       ),
     );
@@ -401,24 +400,34 @@ class _DetectionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final score = this.score;
-    final textTheme = Theme.of(context).textTheme;
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final matrix = matrixCodes.contains(detection.symbology);
-    return Card(
-      child: ListTile(
-        leading: Icon(matrix ? Icons.qr_code_2 : Icons.view_week),
-        title: Text(formatName(detection.symbology)),
-        subtitle: Text(detection.content.text),
-        trailing: score == null
-            ? null
-            : Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text('${score.value}/100', style: textTheme.titleMedium),
-                  Text(score.grade.name, style: textTheme.labelSmall),
-                ],
-              ),
+    return ListTile(
+      dense: true,
+      visualDensity: VisualDensity.compact,
+      textColor: colors.onPrimaryContainer,
+      leading: CircleAvatar(
+        radius: 18,
+        backgroundColor: colors.primary,
+        foregroundColor: colors.onPrimary,
+        child: Icon(matrix ? Icons.qr_code_2 : Icons.view_week, size: 20),
       ),
+      title: Text(formatName(detection.symbology)),
+      subtitle: Text(
+        detection.content.text,
+        style: theme.textTheme.titleSmall?.copyWith(
+          color: colors.onPrimaryContainer,
+        ),
+      ),
+      trailing: score == null
+          ? null
+          : Text(
+              '${score.value}/100 ${score.grade.name}',
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: colors.onPrimaryContainer,
+              ),
+            ),
     );
   }
 }
