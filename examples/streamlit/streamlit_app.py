@@ -42,9 +42,9 @@ STRIP_STYLE = """<style>
 
 
 @st.cache_data(show_spinner="Reading the codes…", max_entries=32)
-def scanned_sample(file: str, profile: str) -> tuple[bytes, dict, bytes]:
+def scanned_sample(file: str, folder: str, profile: str) -> tuple[bytes, dict, bytes]:
     """A sample, its report and its marked image. Samples only: an uploaded image is never kept."""
-    data = scan_view.sample(file)
+    data = scan_view.sample(file, folder)
     report = scan_view.scan(data, profile, 0)
     return data, report, scan_view.marked(data, report)
 
@@ -58,8 +58,8 @@ def sample_strip(source: str) -> None:
     st.html(STRIP_STYLE)
     with st.container(horizontal=True, wrap=False, gap="small", key="samples"):
         for label, item in scan_view.SAMPLES.items():
-            with st.container(width=116, gap="xxsmall", key=f"card-{item.name}"):
-                st.image(scan_view.sample(item.thumbnail), alt=item.alt, width="stretch")
+            with st.container(width=100, gap="xxsmall", key=f"card-{item.name}"):
+                st.image(scan_view.sample(item.thumbnail, item.folder), alt=item.alt, width="stretch")
                 st.button(label, key=f"sample-{item.name}", type="primary" if label == source else "tertiary",
                           width="stretch", on_click=choose, args=(label,))
 
@@ -143,9 +143,9 @@ def show_scan(name: str, data: bytes | None, profile: str, budget: int,
     shown = None
     try:
         if item and budget == 0:
-            data, report, shown = scanned_sample(item.file, profile)
+            data, report, shown = scanned_sample(item.file, item.folder, profile)
         else:
-            data = scan_view.sample(item.file) if item else data
+            data = scan_view.sample(item.file, item.folder) if item else data
             report = scan_view.scan(data, profile, budget)
     except ValueError as error:
         st.error(f"This image cannot be read: {error}")
@@ -160,6 +160,7 @@ def show_scan(name: str, data: bytes | None, profile: str, budget: int,
             code_cards(report)
         else:
             st.warning(f"No QR code or barcode found in {name}.")
+            st.markdown(page.NOTHING_FOUND)
         if report["trace"]["budget_exhausted"]:
             st.warning("The time limit stopped the scan, so codes may be missing. Raise it in Scan options.")
     with image:
@@ -218,7 +219,7 @@ def about_section() -> None:
 # A wide page with a column of its own width in the middle: room for the samples and the image.
 with st.container(horizontal_alignment="center"), st.container(width=1060):
     st.title("Scan a QR code or barcode")
-    st.write("Read every code in an image, free and open source. " + (
+    st.write("Read every QR code and barcode in an image, free and open source. " + (
         "Pick a picture and see what it holds." if SAMPLE_ONLY else
         "Pick a picture and see what it holds, or upload your own."))
 

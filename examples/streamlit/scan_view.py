@@ -23,16 +23,16 @@ MAX_BUDGET_MS = 60_000
 # Bounds what one upload costs the server. The limit is wall-clock time, so a busy machine can reach it
 # on any image: the samples, whose cost is known, run without one.
 UPLOAD_BUDGET_MS = 10_000
-SCENES = pathlib.Path(__file__).resolve().parents[2] / "docs" / "assets" / "scenes"
-SCENES_URL = ("https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/"
-              "main/docs/assets/scenes/")
+ASSETS = pathlib.Path(__file__).resolve().parents[2] / "docs" / "assets"
+ASSETS_URL = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/"
 
 
 class Sample(NamedTuple):
-    """One of the repository's sample scenes: NAME.jpg to scan, NAME-thumb.webp to choose it."""
+    """One of the repository's pictures: NAME.jpg to scan, NAME-thumb.webp to choose it."""
     name: str
     alt: str
     holds: str
+    folder: str = "scenes"
 
     @property
     def file(self) -> str:
@@ -44,6 +44,7 @@ class Sample(NamedTuple):
 
 
 # label: the scene. Together they show five formats: QR Code, Code 128, EAN-13, Aztec, Data Matrix.
+# The last one holds no code, so a visitor also sees that answer.
 SAMPLES = {
     "Parcel": Sample("parcel", "A yellow parcel of lemons with a QR code and a Code 128 barcode on its label",
                      "A shipping label with two codes: a QR code and a Code 128 barcode."),
@@ -61,6 +62,9 @@ SAMPLES = {
                      "A QR code with a logo over its centre. Error correction gives the covered part back."),
     "Market": Sample("market", "A market table with five codes on tags, a price label and a receipt",
                      "Five codes in five formats, read in one scan."),
+    "No code": Sample("coffee-without-code",
+                      "A flat white and a croissant on a sunny café table, with no code in the picture",
+                      "No code in this one: the scan ends and finds nothing.", "readme/objects"),
 }
 
 FORMATS = {
@@ -81,11 +85,11 @@ GS1_NAMES = {"01": "Product number (GTIN)", "10": "Batch", "11": "Production dat
              "17": "Expiry date", "21": "Serial number"}
 
 
-def sample(file: str) -> bytes:
-    """A file of the sample scenes: this checkout's copy, else the one published on the main branch."""
-    if (SCENES / file).is_file():
-        return (SCENES / file).read_bytes()
-    with urllib.request.urlopen(SCENES_URL + file, timeout=20) as response:  # noqa: S310 - a fixed https address
+def sample(file: str, folder: str = "scenes") -> bytes:
+    """A file of the sample pictures: this checkout's copy, else the one published on the main branch."""
+    if (ASSETS / folder / file).is_file():
+        return (ASSETS / folder / file).read_bytes()
+    with urllib.request.urlopen(f"{ASSETS_URL}{folder}/{file}", timeout=20) as response:  # noqa: S310 - a fixed https address
         return response.read(MAX_BYTES + 1)[:MAX_BYTES]
 
 

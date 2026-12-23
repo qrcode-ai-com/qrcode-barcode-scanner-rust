@@ -16,11 +16,11 @@ A small Streamlit app that reads every QR code and barcode in an image. Take the
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="media/app-sample-scan-dark.webp">
-    <img src="media/app-sample-scan-light.webp" alt="The Streamlit QR code and barcode scanner: eight sample pictures in a row, a yellow parcel with its QR code and its Code 128 barcode marked 1 and 2, and the two texts read, https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
+    <img src="media/app-sample-scan-light.webp" alt="The Streamlit QR code and barcode scanner: nine sample pictures in a row, a yellow parcel with its QR code and its Code 128 barcode marked 1 and 2, and the two texts read, https://qrc-ai.com/76xMa and STOCK-4827" width="100%">
   </picture>
 </p>
 
-The [online app](https://qrcode-barcode-scanner.streamlit.app) scans eight sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label and a market table. Run it on your machine to scan your own images.
+The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label, a market table and a coffee without any code. Run it on your machine to scan your own images.
 
 ## Run it on your machine
 
