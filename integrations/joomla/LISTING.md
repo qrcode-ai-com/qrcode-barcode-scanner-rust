@@ -38,10 +38,10 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Version | `0.1.7` |
 | Compatibility | Joomla 5 and Joomla 6 |
 | Type | Free download |
-| Licence | GPLv3 or later, as the package's manifests and PHP files say |
+| Licence | GPLv3 or later, as the package's manifests and PHP files say. The public card shows `GPLv2 or later`: choose `GPLv3 or later` if the form offers it |
 | Licence link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#licensing` |
 | Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
-| Developer and project link | `QR Code AI`, `https://qrcode-ai.com/` |
+| Developer and project link | `QR Code AI`, `https://qrcode-ai.com/en-US` |
 | Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.7/pkg_qrcodebarcodescanner-0.1.7.zip` |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
 | Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
@@ -59,15 +59,19 @@ edit the entry when one changes.
 
 ### Description
 
+The public entry has this text in eleven languages, each with links to the pages of its own language. Change only the English tab with the text below, and keep the ten others: pasting over the whole field would delete them. The Joomla guides exist in English only, so only the English text links them.
+
 > Add a QR code and barcode scanner to any page of your Joomla site. A visitor chooses an image or takes a photo with a phone, and the module shows the picture with each code marked on it, then one card per code: its format, its exact text and a button to copy it.
 >
 > The image never leaves the visitor's device. The scanner is a file of the module, served by your own site and run in the visitor's browser. The module calls no other server, sets no cookie, stores nothing in your database and collects no data.
 >
 > It reads QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded and Telepen. Several codes in one image are read together.
 >
-> Place the module in any position from Content > Site Modules. Its buttons take the colour and corners of your template. Its settings choose the first reading mode, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with its site in bold and a button, and is never opened by itself.
+> Place the module in any position from Content > Site Modules. Its buttons take the colour and corners of your template. Its settings choose the first reading mode, show the full JSON report and show an optional credit line, off by default. A decoded link is shown as text with its site in bold and a button, and is never opened by itself. The interface is in English, and each text can be changed with a Joomla language override.
 >
-> The step by step guides are at https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla for QR codes and at https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla for barcodes. The source of the module and of its engine is public on GitHub.
+> To make a test label, use the online [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Put the product page in a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) and the stock number 004827 in a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). Scan the label in Joomla, then compare with the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).
+>
+> Step by step guides: [QR codes in Joomla](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/joomla) and [barcodes in Joomla](https://qrcode-ai.com/en-US/barcode-scanner/integrations/joomla). To scan with a phone, use the free app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app). The source of the module and of its engine is public on GitHub, under GPLv3 or later for the module and MIT AND Apache-2.0 for the engine.
 
 ### Image captions
 
