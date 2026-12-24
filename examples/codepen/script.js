@@ -509,8 +509,6 @@ const MATRIX = ['qr_code', 'micro_qr_code', 'rectangular_micro_qr_code', 'data_m
   'pdf417', 'maxi_code'];
 
 const MAX_BYTES = 32 * 1024 * 1024;
-// The page of the guide for an image that gave no code.
-const GUIDE = 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning';
 
 // An empty image of the size of the small pictures.
 const NO_PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'/%3E";
@@ -699,7 +697,8 @@ async function openPicture(address, sha256, words) {
 //   { ok: false, phase: 'load' or 'scan', error: { name, message, code, qrs } }.
 // pictureUrl(name, small): the address of a picture of the gallery.
 // words: what the page says, `script` in examples/web-vite/texts, in the language of that tag.
-function startPage({ engine, pictureUrl, words, language }) {
+// guide: the address and the language of the page about an image that gave no code.
+function startPage({ engine, pictureUrl, words, language, guide }) {
   const byId = (id) => document.getElementById(id);
   const root = document.documentElement;
   const view = {
@@ -771,10 +770,10 @@ function startPage({ engine, pictureUrl, words, language }) {
     if (source.scene === null) {
       step(words.next.closer, words.next.another, () => view.file.click());
       const why = element('a', '', words.next.guideName);
-      why.href = GUIDE;
+      why.href = guide.address;
       why.target = '_blank';
       why.rel = 'noopener';
-      why.hreflang = 'en';
+      why.hreflang = guide.language;
       const row = element('li', '', words.next.guide);
       row.append(why, words.next.guideEnd);
       steps.append(row);
@@ -1435,7 +1434,8 @@ const WORDS = {
   function start() {
     const pictureUrl = (name, small) => `${PICTURES_URL}${name}${small ? '-thumb.webp' : '.jpg'}`;
     showPackage();
-    startPage({ engine: loadEngine(), pictureUrl, words: WORDS, language: 'en' });
+    const guide = { address: 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning', language: 'en' };
+    startPage({ engine: loadEngine(), pictureUrl, words: WORDS, language: 'en', guide });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

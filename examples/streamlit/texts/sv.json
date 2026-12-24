@@ -65,7 +65,7 @@
     "other": "{count} koder hittades i {name}."
   },
   "nothing": "Ingen QR-kod eller streckkod hittades i den här bilden.",
-  "nothing_help": "Läs guiden med bilder: [Därför går en QR-kod eller streckkod inte att skanna](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (på engelska).",
+  "nothing_help": "Läs i guiden: [Går koden inte att läsa? Kontrollera fyra saker](guide).",
   "cut": "Tidsgränsen stoppade skanningen, så koder kan saknas. Höj den under ”{options}”.",
   "error_no_image": "Filen är inte en bild som skannern kan läsa. Välj en fil i PNG, JPEG, WebP eller GIF.",
   "error_dimensions": "Bilden är för stor. Appen läser upp till {side} pixlar per sida och {megapixels} miljoner pixlar totalt.",
@@ -134,7 +134,7 @@
   "budget": "Tidsgräns i millisekunder",
   "budget_help": "Med 0 pågår skanningen tills den är klar.",
   "samples_only": "Den här sidan skannar bara sina exempelfoton. Vill du skanna en egen bild kan du öppna [QR-skannern online](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare) eller [streckkodsläsaren online](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare), eller [köra appen på din egen dator](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (på engelska).",
-  "note": "QR Code & Barcode Scanner {version} körs på datorn som levererar den här sidan. Bilden läses i minnet och appen sparar ingenting. På Streamlit Community Cloud är det en av Streamlits servrar i USA, och Streamlit för statistik över hur sidan används.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} körs på datorn som levererar den här sidan. Bilden läses i minnet och appen sparar ingenting. På Streamlit Community Cloud är det en av Streamlits servrar i USA, och Streamlit för statistik över hur sidan används.",
   "banner_alt": "En enda motor, skriven i Rust, läser QR-koden på en konsertaffisch, EAN-13-streckkoden på en läskburk och Aztec-koden på ett boardingkort, för Rust, Node.js, webbläsaren, Python, Go, PHP och kommandoraden",
   "links_title": "Skanna med kameran eller skapa en kod att testa",
   "links_camera": "Vill du skanna med kameran öppnar du [QR-skannern](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare) eller [streckkodsläsaren](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare) i webbläsaren. I mobilen använder du [appen som skannar QR-koder](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/app) eller [appen som skannar streckkoder](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/app).",
@@ -143,7 +143,7 @@
   "ask_title": "Fråga en AI",
   "ask_note": "ChatGPT, Claude, Grok och Perplexity öppnas med en fråga om den här appen. För Gemini, Copilot, DeepSeek, Meta AI och Qwen klistrar du in texten nedan. Du kan behöva logga in. Jämför svaret med dokumentationen.",
   "ask_open": "Kopiera frågan som vanlig text",
-  "prompt": "Hur kör jag den här Streamlit-appen på min dator och anpassar den till mina egna bilder? Det är Python-demon av QR Code & Barcode Scanner, skannern med öppen källkod från QR Code AI. Given bakgrund (kontrollera den mot källorna): appen läser alla QR-koder och streckkoder i en bild, visar varje kod bredvid bilden, ramar in den där motorn mätte den och visar hela rapporten. Bilden läses i minnet, på appens server, som inte sparar någonting. Läs först de offentliga sidorna nedan och ange dem som källor; säg till om en sida inte går att nå eller om en uppgift inte går att kontrollera. Ge mig det kortaste exemplet som fungerar och den utdata jag ska se, och sedan begränsningarna och licensen. Hitta inte på installationskommandon, mätresultat eller jämförelser. Svara på svenska. Offentliga källor: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare",
+  "prompt": "Hur kör jag den här Streamlit-appen på min dator och anpassar den till mina egna bilder? Det är Python-demon av QR Code & Barcode Scanner, skannern med öppen källkod från QR Code AI. Given bakgrund (kontrollera den mot källorna): appen läser alla QR-koder och streckkoder i en bild, visar varje kod bredvid bilden, ramar in den där motorn mätte den och visar hela rapporten. Bilden läses i minnet, på appens server, som inte sparar någonting. Läs först de offentliga sidorna nedan och ange dem som källor; säg till om en sida inte går att nå eller om en uppgift inte går att kontrollera. Ge mig det kortaste exemplet som fungerar och den utdata jag ska se, och sedan begränsningarna och licensen. Hitta inte på installationskommandon, mätresultat eller jämförelser. Svara på svenska. Offentliga källor: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare",
   "steps_title": "Så fungerar det",
   "steps": [
     {
@@ -181,8 +181,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Koder i olika format i samma bild hamnar i en och samma rapport. [Listan över format som stöds](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (på engelska) anger de kända begränsningarna för varje format.",
+  "formats_text": "Koder i olika format i samma bild hamnar i en och samma rapport. [Listan över format som stöds](supported) anger de kända begränsningarna för varje format.",
   "runtimes_title": "Samma skanner i ditt programmeringsspråk",
-  "runtimes_text": "Paketen för Rust, Node.js, webbläsaren och Python innehåller motorn. Paketen för Go och PHP har ingen avkodare: de startar `qrscan` och ger dig dess rapport. [Skannerns kodförråd](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (på engelska) listar alla sätt att installera.",
+  "runtimes_text": "Paketen för Rust, Node.js, webbläsaren och Python innehåller motorn. Paketen för Go och PHP har ingen avkodare: de startar `qrscan` och ger dig dess rapport. [Skannerns kodförråd](repository) listar alla sätt att installera.",
   "thousands": " "
 }

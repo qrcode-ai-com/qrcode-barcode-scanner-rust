@@ -5,7 +5,8 @@
     "name": "Nederlands",
     "site": "nl-NL",
     "og": "nl_NL",
-    "label": "Taal"
+    "label": "Taal",
+    "more": "Meer talen"
   },
   "links": {
     "home": "https://qrcode-ai.com/nl-NL",
@@ -40,7 +41,7 @@
       "[Barcodescanner](bc_scanner)",
       "[Integraties](qr_guides)",
       "[Pakketten](#packages)",
-      "[Broncode (in het Engels)](repository)"
+      "[Broncode](repository)"
     ]
   },
   "intro": {
@@ -158,7 +159,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "De streepjescode op het pakketlabel"
     },
-    "text": "Codes van verschillende formaten in één afbeelding komen samen in één rapport. De [lijst met ondersteunde formaten](supported) (in het Engels) noemt de bekende grenzen van elk formaat."
+    "text": "Codes van verschillende formaten in één afbeelding komen samen in één rapport. De [lijst met ondersteunde formaten](supported) noemt de bekende grenzen van elk formaat."
   },
   "privacy": {
     "title": "Je afbeelding blijft bij jou",
@@ -186,7 +187,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (in het Engels), via het geïnstalleerde commando qrscan",
     "php": "[`qrcode-barcode-scanner-php`](php) (in het Engels), via het geïnstalleerde commando qrscan",
     "commandTitle": "Opdrachtregel",
-    "command": "[`qrscan`](command_line) (in het Engels) voor macOS, Linux en Windows"
+    "command": "[`qrscan`](command_line) voor macOS, Linux en Windows"
   },
   "more": {
     "title": "Scan met de camera of maak een code om te testen",
@@ -234,7 +235,7 @@
       },
       {
         "question": "Wat kan ik doen als er geen code is gevonden?",
-        "answer": "Gebruik de modus Grondig, die het langst zoekt. Probeer daarna een scherpere foto of een foto van dichterbij, met de [lege rand rond de code](quiet_zone) nog zichtbaar (pagina in het Engels)."
+        "answer": "Gebruik de modus Grondig, die het langst zoekt. Probeer daarna een scherpere foto of een foto van dichterbij, met de [lege rand rond de code](guide) nog zichtbaar."
       },
       {
         "question": "Is het veilig om een gescande link te openen?",
@@ -327,9 +328,9 @@
       "thorough": "Modus Grondig gebruiken",
       "closer": "Maak een foto van dichterbij, recht van voren en zonder weerspiegeling, met een lege rand rond de code.",
       "another": "Andere afbeelding kiezen",
-      "guide": "Lees de handleiding met afbeeldingen: ",
-      "guideName": "Waarom een QR-code of streepjescode niet scant",
-      "guideEnd": " (in het Engels).",
+      "guide": "Lees in de handleiding: ",
+      "guideName": "Lukt het scannen niet? Controleer vier dingen",
+      "guideEnd": ".",
       "sample": "Bekijk een scan van een foto met twee codes.",
       "scan": "Scan: {name}"
     },

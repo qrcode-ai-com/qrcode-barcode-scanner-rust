@@ -68,7 +68,7 @@
     "other": "عُثر على {count} رمز في {name}."
   },
   "nothing": "لم يُعثر على رمز QR ولا على باركود في هذه الصورة.",
-  "nothing_help": "اقرأ الدليل المصوّر: [لماذا لا يُقرأ رمز QR أو الباركود](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (بالإنجليزية).",
+  "nothing_help": "اقرأ في الدليل: [لا يُقرأ الرمز؟ تحقق من أربعة أمور](guide).",
   "cut": "توقّف المسح عند الحد الزمني، وقد تكون هناك رموز ناقصة. زِد هذا الحد في «{options}».",
   "error_no_image": "هذا الملف ليس صورة يستطيع الماسح قراءتها. اختر ملف PNG أو JPEG أو WebP أو GIF.‏",
   "error_dimensions": "هذه الصورة كبيرة جدًا. يقرأ التطبيق صورًا حتى {side} بكسل لكل ضلع و{megapixels} مليون بكسل إجمالًا.",
@@ -137,7 +137,7 @@
   "budget": "الحد الزمني بالمللي ثانية",
   "budget_help": "مع القيمة 0 يستمر المسح حتى النهاية.",
   "samples_only": "تمسح هذه الصفحة صور الأمثلة فقط. لمسح صورتك، افتح [ماسح رمز QR عبر الإنترنت](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr) أو [قارئ الباركود عبر الإنترنت](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF)، أو [شغّل هذا التطبيق على حاسوبك](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (بالإنجليزية).",
-  "note": "يعمل QR Code & Barcode Scanner {version} على الجهاز الذي يقدّم هذه الصفحة. تُقرأ الصورة في الذاكرة ولا يحفظ التطبيق أي شيء. على Streamlit Community Cloud، هذا الجهاز خادم تابع لشركة Streamlit في الولايات المتحدة، وتسجّل Streamlit إحصاءات استخدام الصفحة.",
+  "note": "يعمل [QR Code & Barcode Scanner](repository) {version} على الجهاز الذي يقدّم هذه الصفحة. تُقرأ الصورة في الذاكرة ولا يحفظ التطبيق أي شيء. على Streamlit Community Cloud، هذا الجهاز خادم تابع لشركة Streamlit في الولايات المتحدة، وتسجّل Streamlit إحصاءات استخدام الصفحة.",
   "banner_alt": "محرّك واحد مكتوب بلغة Rust يقرأ رمز QR على ملصق حفل، وباركود EAN-13 على علبة مشروب، ورمز Aztec على بطاقة صعود الطائرة، ويعمل مع Rust وNode.js والمتصفح وPython وGo وPHP وسطر الأوامر",
   "links_title": "امسح بالكاميرا أو أنشئ رمزًا للتجربة",
   "links_camera": "للمسح بالكاميرا، افتح في متصفحك [ماسح رمز QR](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr) أو [قارئ الباركود](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF). وعلى الهاتف، استخدم [تطبيق مسح رمز QR](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/app) أو [تطبيق قارئ الباركود](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/app).",
@@ -146,7 +146,7 @@
   "ask_title": "اسأل الذكاء الاصطناعي",
   "ask_note": "تُفتح ChatGPT وClaude وGrok وPerplexity مع سؤال جاهز عن هذا التطبيق. أما Gemini وCopilot وDeepSeek وMeta AI وQwen فالصق فيها النص أدناه. قد يُطلب منك تسجيل الدخول. قارن الإجابة بالوثائق.",
   "ask_open": "نسخ السؤال كنص عادي",
-  "prompt": "كيف أشغّل تطبيق Streamlit هذا على حاسوبي وأكيّفه مع صوري؟ إنه العرض التوضيحي بلغة Python للماسح QR Code & Barcode Scanner المفتوح المصدر من QR Code AI. السياق المقدَّم (تحقّق منه في المصادر): يقرأ التطبيق كل رموز QR والباركود في الصورة، ويعرض كل رمز بجانب الصورة، ويحيطه بإطار حيث قاسه المحرّك، ويعرض التقرير الكامل. تُقرأ الصورة في الذاكرة على خادم التطبيق، الذي لا يحفظ شيئًا. اقرأ أولًا الصفحات العامة أدناه واذكرها مصدرًا؛ وإذا تعذّر فتح صفحة أو التحقق من معلومة فقل ذلك. أعطني أقصر مثال يعمل والناتج الذي يجب أن أراه، ثم الحدود والترخيص. لا تختلق أوامر تثبيت أو نتائج قياس أو مقارنات. أجب بالعربية. المصادر العامة: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF",
+  "prompt": "كيف أشغّل تطبيق Streamlit هذا على حاسوبي وأكيّفه مع صوري؟ إنه العرض التوضيحي بلغة Python للماسح QR Code & Barcode Scanner المفتوح المصدر من QR Code AI. السياق المقدَّم (تحقّق منه في المصادر): يقرأ التطبيق كل رموز QR والباركود في الصورة، ويعرض كل رمز بجانب الصورة، ويحيطه بإطار حيث قاسه المحرّك، ويعرض التقرير الكامل. تُقرأ الصورة في الذاكرة على خادم التطبيق، الذي لا يحفظ شيئًا. اقرأ أولًا الصفحات العامة أدناه واذكرها مصدرًا؛ وإذا تعذّر فتح صفحة أو التحقق من معلومة فقل ذلك. أعطني أقصر مثال يعمل والناتج الذي يجب أن أراه، ثم الحدود والترخيص. لا تختلق أوامر تثبيت أو نتائج قياس أو مقارنات. أجب بالعربية. المصادر العامة: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF",
   "steps_title": "كيف يعمل",
   "steps": [
     {
@@ -184,8 +184,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "تجتمع الرموز المختلفة الأنواع في الصورة الواحدة في تقرير واحد. تذكر [قائمة الأنواع المدعومة](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (بالإنجليزية) الحدود المعروفة لكل نوع.",
+  "formats_text": "تجتمع الرموز المختلفة الأنواع في الصورة الواحدة في تقرير واحد. تذكر [قائمة الأنواع المدعومة](supported) الحدود المعروفة لكل نوع.",
   "runtimes_title": "الماسح نفسه بلغة البرمجة التي تستخدمها",
-  "runtimes_text": "تحتوي حزم Rust وNode.js والمتصفح وPython على المحرّك. أما حزمتا Go وPHP فليس فيهما مفكّك للرموز: تشغّل كل منهما `qrscan` وتعطيك تقريره. يسرد [مستودع الماسح](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (بالإنجليزية) كل طرق التثبيت.",
+  "runtimes_text": "تحتوي حزم Rust وNode.js والمتصفح وPython على المحرّك. أما حزمتا Go وPHP فليس فيهما مفكّك للرموز: تشغّل كل منهما `qrscan` وتعطيك تقريره. يسرد [مستودع الماسح](repository) كل طرق التثبيت.",
   "thousands": ","
 }

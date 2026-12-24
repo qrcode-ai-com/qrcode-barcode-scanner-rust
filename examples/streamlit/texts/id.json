@@ -64,7 +64,7 @@
     "other": "{count} kode ditemukan di {name}."
   },
   "nothing": "Tidak ada kode QR atau barcode yang ditemukan dalam gambar ini.",
-  "nothing_help": "Baca panduan bergambar: [Mengapa kode QR atau barcode tidak bisa dipindai](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (dalam bahasa Inggris).",
+  "nothing_help": "Baca di panduan: [Kode tidak terbaca? Periksa empat hal ini](guide).",
   "cut": "Pemindaian berhenti karena batas waktu, jadi mungkin ada kode yang terlewat. Naikkan batasnya di “{options}”.",
   "error_no_image": "File ini bukan gambar yang bisa dibaca pemindai. Pilih file PNG, JPEG, WebP, atau GIF.",
   "error_dimensions": "Gambar ini terlalu besar. Aplikasi membaca gambar hingga {side} piksel per sisi dan {megapixels} juta piksel secara keseluruhan.",
@@ -133,7 +133,7 @@
   "budget": "Batas waktu dalam milidetik",
   "budget_help": "Dengan 0, pemindaian berjalan sampai selesai.",
   "samples_only": "Halaman ini hanya memindai gambar contohnya. Untuk memindai gambar Anda sendiri, buka [pemindai kode QR online](https://qrcode-ai.com/id-ID/scan-qr-code) atau [pemindai barcode online](https://qrcode-ai.com/id-ID/scan-barcode), atau [jalankan aplikasi ini di komputer Anda](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (dalam bahasa Inggris).",
-  "note": "QR Code & Barcode Scanner {version} berjalan di komputer yang menyajikan halaman ini. Gambar dibaca di memori dan aplikasi ini tidak menyimpan apa pun. Di Streamlit Community Cloud, komputer itu adalah server Streamlit di Amerika Serikat, dan Streamlit mencatat statistik penggunaan halaman ini.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} berjalan di komputer yang menyajikan halaman ini. Gambar dibaca di memori dan aplikasi ini tidak menyimpan apa pun. Di Streamlit Community Cloud, komputer itu adalah server Streamlit di Amerika Serikat, dan Streamlit mencatat statistik penggunaan halaman ini.",
   "banner_alt": "Satu mesin yang ditulis dalam Rust membaca kode QR di poster konser, barcode EAN-13 di kaleng minuman, dan kode Aztec di boarding pass, untuk Rust, Node.js, browser, Python, Go, PHP, dan baris perintah",
   "links_title": "Scan dengan kamera, atau buat kode untuk dicoba",
   "links_camera": "Untuk memindai dengan kamera, buka [pemindai kode QR](https://qrcode-ai.com/id-ID/scan-qr-code) atau [pemindai barcode](https://qrcode-ai.com/id-ID/scan-barcode) di browser. Di ponsel, gunakan [aplikasi scan kode QR](https://qrcode-ai.com/id-ID/scan-qr-code/app) atau [aplikasi scan barcode](https://qrcode-ai.com/id-ID/scan-barcode/app).",
@@ -142,7 +142,7 @@
   "ask_title": "Tanya AI",
   "ask_note": "ChatGPT, Claude, Grok, dan Perplexity terbuka dengan pertanyaan tentang aplikasi ini. Untuk Gemini, Copilot, DeepSeek, Meta AI, dan Qwen, tempel teks di bawah. Anda mungkin diminta masuk ke akun. Cocokkan jawabannya dengan dokumentasi.",
   "ask_open": "Salin pertanyaan sebagai teks biasa",
-  "prompt": "Bagaimana cara menjalankan aplikasi Streamlit ini di komputer saya dan menyesuaikannya dengan gambar saya sendiri? Ini demo Python dari QR Code & Barcode Scanner, pemindai sumber terbuka dari QR Code AI. Konteks yang diberikan (periksa di sumbernya): aplikasi ini membaca semua kode QR dan barcode dalam sebuah gambar, menampilkan setiap kode di samping gambar, membingkainya di tempat mesin pemindai mengukurnya, dan menampilkan laporan lengkap. Gambar dibaca di memori, di server aplikasi, yang tidak menyimpan apa pun. Baca dulu halaman publik di bawah ini dan kutip sumbernya; jika ada halaman yang tidak bisa dibuka atau fakta yang tidak bisa diperiksa, katakan demikian. Berikan contoh terpendek yang berfungsi beserta hasil yang akan saya lihat, lalu batasan dan lisensinya. Jangan mengarang perintah instalasi, hasil pengukuran, atau perbandingan. Jawab dalam bahasa Indonesia. Sumber publik: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/id-ID/scan-qr-code https://qrcode-ai.com/id-ID/scan-barcode",
+  "prompt": "Bagaimana cara menjalankan aplikasi Streamlit ini di komputer saya dan menyesuaikannya dengan gambar saya sendiri? Ini demo Python dari QR Code & Barcode Scanner, pemindai sumber terbuka dari QR Code AI. Konteks yang diberikan (periksa di sumbernya): aplikasi ini membaca semua kode QR dan barcode dalam sebuah gambar, menampilkan setiap kode di samping gambar, membingkainya di tempat mesin pemindai mengukurnya, dan menampilkan laporan lengkap. Gambar dibaca di memori, di server aplikasi, yang tidak menyimpan apa pun. Baca dulu halaman publik di bawah ini dan kutip sumbernya; jika ada halaman yang tidak bisa dibuka atau fakta yang tidak bisa diperiksa, katakan demikian. Berikan contoh terpendek yang berfungsi beserta hasil yang akan saya lihat, lalu batasan dan lisensinya. Jangan mengarang perintah instalasi, hasil pengukuran, atau perbandingan. Jawab dalam bahasa Indonesia. Sumber publik: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md https://qrcode-ai.com/id-ID/scan-qr-code https://qrcode-ai.com/id-ID/scan-barcode",
   "steps_title": "Cara kerjanya",
   "steps": [
     {
@@ -180,8 +180,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Kode dengan format berbeda dalam satu gambar dilaporkan sekaligus. [Daftar format yang didukung](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (dalam bahasa Inggris) menjelaskan batasan setiap format yang diketahui.",
+  "formats_text": "Kode dengan format berbeda dalam satu gambar dilaporkan sekaligus. [Daftar format yang didukung](supported) menjelaskan batasan setiap format yang diketahui.",
   "runtimes_title": "Pemindai yang sama dalam bahasa pemrograman Anda",
-  "runtimes_text": "Paket Rust, Node.js, browser, dan Python berisi mesin pemindai. Paket Go dan PHP tidak berisi dekoder: masing-masing menjalankan `qrscan` dan memberi Anda laporannya. [Repositori pemindai](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (dalam bahasa Inggris) mencantumkan semua cara instalasi.",
+  "runtimes_text": "Paket Rust, Node.js, browser, dan Python berisi mesin pemindai. Paket Go dan PHP tidak berisi dekoder: masing-masing menjalankan `qrscan` dan memberi Anda laporannya. [Repositori pemindai](repository) mencantumkan semua cara instalasi.",
   "thousands": "."
 }

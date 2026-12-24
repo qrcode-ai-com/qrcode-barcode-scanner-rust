@@ -1,5 +1,6 @@
 """The page in each of its languages: its texts, its pictures, its links and the menu that changes them."""
 import ast
+import html
 import importlib
 import json
 import pathlib
@@ -7,6 +8,7 @@ import re
 import shutil
 import string
 import sys
+import unicodedata
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -19,16 +21,24 @@ ROOT = APP.parents[1]
 TRANSLATED = [code for code in page.LANGUAGES if code != "en"]
 TEXTS = {code: page.texts(code) for code in page.LANGUAGES}
 # How the website writes the same languages, and how a text says that a page of ours is in English.
-SITE = {"en": "en-US", "id": "id-ID", "de": "de-DE", "es": "es-ES", "fr": "fr-FR", "it": "it-IT", "nl": "nl-NL",
-        "pl": "pl-PL", "pt-br": "pt-BR", "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "ru": "ru-RU", "ar": "ar-AE",
-        "th": "th-TH", "ko": "ko-KR", "ja": "ja-JP", "zh-cn": "zh-CN", "zh-tw": "zh-TW"}
-IN_ENGLISH = {"id": "(dalam bahasa Inggris)", "de": "(auf Englisch)", "es": "(en inglés)", "fr": "(en anglais)",
-              "it": "(in inglese)", "nl": "(in het Engels)", "pl": "(po angielsku)", "pt-br": "(em inglês)",
-              "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)", "ru": "(на английском)",
-              "ar": "(بالإنجليزية)", "th": "(ภาษาอังกฤษ)", "ko": "(영어)", "ja": "（英語）", "zh-cn": "（英文）",
-              "zh-tw": "（英文）"}
-# The languages with a front page and a banner of their own. The others link the English page, and say so.
-WITH_README = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
+SITE = {"en": "en-US", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "pt-br": "pt-BR", "it": "it-IT", "id": "id-ID",
+        "ja": "ja-JP", "ko": "ko-KR", "zh-cn": "zh-CN", "ru": "ru-RU", "ar": "ar-AE", "af": "af-ZA", "ms": "ms-MY",
+        "ca": "ca-ES", "cs": "cs-CZ", "da": "da-DK", "is": "is-IS", "lt": "lt-LT", "hu": "hu-HU", "nl": "nl-NL",
+        "nb": "no-NO", "pl": "pl-PL", "ro": "ro-RO", "sk": "sk-SK", "sl": "sl-SI", "sr": "sr-RS", "fi": "fi-FI",
+        "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "el": "el-GR", "bg": "bg-BG", "uk": "uk-UA", "he": "he-IL",
+        "hi": "hi-IN", "ta": "ta-IN", "th": "th-TH", "zh-tw": "zh-TW"}
+IN_ENGLISH = {"fr": "(en anglais)", "de": "(auf Englisch)", "es": "(en inglés)", "pt-br": "(em inglês)",
+              "it": "(in inglese)", "id": "(dalam bahasa Inggris)", "ja": "（英語）", "ko": "(영어)", "zh-cn": "（英文）",
+              "ru": "(на английском)", "ar": "(بالإنجليزية)", "af": "(in Engels)", "ms": "(dalam bahasa Inggeris)",
+              "ca": "(en anglès)", "cs": "(anglicky)", "da": "(på engelsk)", "is": "(á ensku)", "lt": "(anglų kalba)",
+              "hu": "(angolul)", "nl": "(in het Engels)", "nb": "(på engelsk)", "pl": "(po angielsku)",
+              "ro": "(în engleză)", "sk": "(po anglicky)", "sl": "(v angleščini)", "sr": "(na engleskom)",
+              "fi": "(englanniksi)", "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)",
+              "el": "(στα αγγλικά)", "bg": "(на английски)", "uk": "(англійською)", "he": "(באנגלית)",
+              "hi": "(अंग्रेज़ी में)", "ta": "(ஆங்கிலத்தில்)", "th": "(ภาษาอังกฤษ)", "zh-tw": "（英文）"}
+# The languages whose front page of the repository has a banner of its own. The others show the English one.
+WITH_BANNER = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
+FRONT_PAGES = json.loads(page.FRONT_PAGES.read_text(encoding="utf-8"))
 NINE = json.loads((ROOT / "scripts" / "site-pages.json").read_text(encoding="utf-8"))["languages"]
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
@@ -73,6 +83,14 @@ def test_there_is_one_file_for_each_language_of_the_menu():
     assert {code: page.texts_name(code) for code in SITE} == names
 
 
+def test_the_menu_has_the_order_of_the_front_page_of_the_repository():
+    # A name keeps its words, or its signs, together with entities that the menu does not write.
+    names = re.findall(r"<p align=\"center\">(.*?)</p>", (ROOT / "README.md").read_text(encoding="utf-8"), re.S)[:2]
+    listed = [html.unescape(re.sub(r"<[^>]+>|&NoBreak;", "", name)).replace("\u00a0", " ").strip()
+              for name in "·".join(names).split("·")]
+    assert list(page.LANGUAGES.values()) == [name for name in listed if name in page.LANGUAGES.values()]
+
+
 @pytest.mark.parametrize("code", TRANSLATED)
 def test_every_language_holds_the_texts_of_the_english_file(code):
     # The plural forms are not the same ones in two languages: the next test reads them.
@@ -93,14 +111,22 @@ def test_a_number_of_codes_takes_the_plural_of_the_language():
     for code, texts in TEXTS.items():
         assert set(texts["found"]) == {page.plural(code, count) for count in range(1, 200)}, code
         for form, text in texts["found"].items():
-            # Arabic writes one and two with the noun alone.
+            # Arabic and Hebrew write one and two with the noun alone.
             values = {name for _, name, *_ in string.Formatter().parse(text) if name}
-            assert values == ({"name"} if code == "ar" and form in ("one", "two") else {"count", "name"}), (code, form)
+            assert values == ({"name"} if code in ("ar", "he") and form in ("one", "two") else {"count", "name"}), (code, form)
     for code, forms in {
             "en": {1: "one", 2: "other", 11: "other", 21: "other"}, "fr": {1: "one", 2: "other"},
             "ja": {1: "other", 2: "other"}, "zh-tw": {1: "other", 5: "other"},
             "pl": {1: "one", 2: "few", 4: "few", 5: "many", 12: "many", 21: "many", 22: "few", 112: "many"},
             "ru": {1: "one", 2: "few", 5: "many", 11: "many", 14: "many", 21: "one", 24: "few", 111: "many"},
+            "uk": {1: "one", 3: "few", 11: "many", 12: "many", 21: "one", 25: "many", 101: "one", 112: "many"},
+            "he": {1: "one", 2: "two", 3: "other", 12: "other", 22: "other"},
+            "ro": {1: "one", 2: "few", 19: "few", 20: "other", 21: "other", 101: "few", 119: "few", 120: "other"},
+            "cs": {1: "one", 2: "few", 4: "few", 5: "other", 22: "other"}, "sk": {3: "few", 5: "other", 23: "other"},
+            "lt": {1: "one", 2: "few", 9: "few", 10: "other", 11: "other", 21: "one", 22: "few", 30: "other"},
+            "sl": {1: "one", 2: "two", 3: "few", 4: "few", 5: "other", 21: "other", 101: "one", 102: "two"},
+            "sr": {1: "one", 2: "few", 5: "other", 11: "other", 12: "other", 21: "one", 24: "few"},
+            "is": {1: "one", 2: "other", 11: "other", 21: "one", 111: "other"}, "ms": {1: "other", 2: "other"},
             "ar": {1: "one", 2: "two", 3: "few", 10: "few", 11: "many", 99: "many", 100: "other", 102: "other",
                    103: "few"}}.items():
         assert {count: page.plural(code, count) for count in forms} == forms, code
@@ -144,31 +170,40 @@ def test_every_link_leads_to_a_page_in_the_language(code):
         linked += SITE_LINK.findall(text)
         named += re.findall(r"\[([^\]]+)\]\(https://qrcode-ai\.com/", text)
         for address, after in re.findall(r"\]\((https://(?!qrcode-ai\.com)[^)]+)\)([^\[]*)", text):
-            # A page of ours that exists in English only says so after its link.
-            if f"/docs/readme/README.{page.texts_name(code)}.md" not in address:
-                assert IN_ENGLISH[code] in after, (place, address)
-                assert code not in WITH_README or "#run-it-on-your-machine" in address, (place, address)
+            # A page of ours that exists in English only says so after its link, and no other page does.
+            assert (IN_ENGLISH[code] in after) == (address not in FRONT_PAGES[page.texts_name(code)].values()), (place, address)
+            assert address in FRONT_PAGES[page.texts_name(code)].values() or "#run-it-on-your-machine" in address, (place, address)
     assert set(linked) == set(nine.values()), "the nine pages of the language, and no other"
     assert len(set(named)) == len(named), "each link has its own words"
 
 
 def test_a_language_without_a_banner_of_its_own_shows_the_english_one_and_leads_to_its_home_page():
     english = (ROOT / "README.md").read_text(encoding="utf-8")
-    for code in set(TRANSLATED) - set(WITH_README):
+    for code in set(TRANSLATED) - set(WITH_BANNER):
         banner = page.BANNERS[code]
         assert banner.light in english and banner.dark in english, code
         assert banner.link == NINE[SITE[code]]["home"], code
 
 
-@pytest.mark.parametrize("code", WITH_README)
-def test_the_readme_of_the_language_has_the_parts_that_are_linked(code):
+@pytest.mark.parametrize("code", TRANSLATED)
+def test_the_front_page_of_the_language_has_the_parts_that_are_linked(code):
     name = page.texts_name(code)
     readme = (ROOT / "docs" / "readme" / f"README.{name}.md").read_text(encoding="utf-8")
-    titles = {re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") for title in re.findall(r"^#+ (.+)$", readme, re.M)}
-    anchors = [anchor for _, text in strings(TEXTS[code]) for anchor in re.findall(rf"README\.{name}\.md#([^)]+)\)", text)]
+    # GitHub keeps the letters, their signs and the digits of a heading, and writes a hyphen for a space.
+    titles = {"".join(one for one in title.lower() if one in " -_" or unicodedata.category(one)[0] in "LMN").replace(" ", "-")
+              for title in re.findall(r"^#+ (.+)$", readme, re.M)}
+    text = "\n".join(text for _, text in strings(TEXTS[code]))
+    anchors = re.findall(rf"/docs/readme/README\.{re.escape(name)}\.md#([^)]+)\)", text)
     assert anchors and set(anchors) <= titles
+    assert f"{page.REPOSITORY}/blob/main/docs/readme/README.{name}.md " in TEXTS[code]["prompt"]
+    # The front page of another language, or the English one, is never the one that is linked.
+    assert set(re.findall(r"/docs/readme/README\.([\w-]+)\.md", text)) == {name}
+    assert f"]({page.REPOSITORY})" not in text and f"]({page.REPOSITORY}#" not in text
+    guide = FRONT_PAGES[name].get("guide")
+    assert (guide is not None) == (f"/languages/{code}" in readme)
     banner = page.BANNERS[code]
-    assert banner.light in readme and banner.dark in readme and f'alt="{TEXTS[code]["banner_alt"]}"' in readme
+    if code in WITH_BANNER:
+        assert banner.light in readme and banner.dark in readme and f'alt="{TEXTS[code]["banner_alt"]}"' in readme
 
 
 @pytest.mark.parametrize("code", list(page.LANGUAGES))
@@ -274,24 +309,31 @@ def wide_png():
 def test_the_address_wins_over_the_browser_and_english_serves_the_others():
     for asked, browser, expected in (
             (None, None, "en"), (None, "en-GB", "en"), (None, "fr-CA", "fr"), (None, "ja", "ja"), (None, "fr_FR", "fr"),
-            (None, "uk-UA", "en"), (None, "de-AT", "de"), (None, "es-419", "es"), (None, "it-CH", "it"),
+            (None, "cy-GB", "en"), (None, "de-AT", "de"), (None, "es-419", "es"), (None, "it-CH", "it"),
             (None, "pt-BR", "pt-br"), (None, "pt-PT", "pt-br"), ("pt-BR", "de-DE", "pt-br"), (None, "tr-TR", "tr"),
             (None, "ar", "ar"), (None, "ar-EG", "ar"), (None, "nl-BE", "nl"), (None, "sv-FI", "sv"), (None, "ru-KZ", "ru"),
+            (None, "uk-UA", "uk"), (None, "he-IL", "he"), (None, "ro-MD", "ro"), (None, "el-CY", "el"), (None, "cs-CZ", "cs"),
+            (None, "hi-IN", "hi"), (None, "da-DK", "da"), (None, "fi-FI", "fi"),
+            (None, "nb-NO", "nb"), (None, "no", "nb"), (None, "nn-NO", "nb"), (None, "bg-BG", "bg"), (None, "ms-SG", "ms"),
+            (None, "lt-LT", "lt"), (None, "sk-SK", "sk"), (None, "sl-SI", "sl"),
+            (None, "sr-RS", "sr"), (None, "ca-ES", "ca"), (None, "is-IS", "is"),
+            (None, "af-ZA", "af"), (None, "ta-IN", "ta"), (None, "ta-LK", "ta"),
             # Chinese: traditional characters in Taiwan, Hong Kong and Macao, simplified ones elsewhere.
             (None, "zh-CN", "zh-cn"), (None, "zh", "zh-cn"), (None, "zh-SG", "zh-cn"), (None, "zh-Hans-HK", "zh-cn"),
             (None, "zh-TW", "zh-tw"), (None, "zh-HK", "zh-tw"), (None, "zh-MO", "zh-tw"), (None, "zh-Hant", "zh-tw"),
             ("zh-tw", "zh-CN", "zh-tw"), ("zh-CN", "zh-TW", "zh-cn"),
             ("ja", "fr-FR", "ja"), ("en", "fr-FR", "en"), ("FR", "ja-JP", "fr"),
-            ("uk", "ja-JP", "ja"), ("tr", "ja-JP", "tr"), ("", "ja-JP", "ja"), ("../fr", None, "en"), ("english", None, "en")):
+            ("cy", "ja-JP", "ja"), ("tr", "ja-JP", "tr"), ("", "ja-JP", "ja"), ("../fr", None, "en"), ("english", None, "en")):
         assert page.language(asked, browser) == expected, (asked, browser)
     assert start(locale="ja-JP").title[0].value == TEXTS["ja"]["title"]
     assert start("fr", "ja-JP").title[0].value == TEXTS["fr"]["title"]
 
 
 def test_the_page_says_its_language_and_its_direction():
-    """The browser and a screen reader take both from the root of the page. Arabic is written from right to left."""
-    for code, root in (("ar", {"lang": "ar", "dir": "rtl"}), ("zh-tw", {"lang": "zh-TW", "dir": "ltr"}),
-                       ("fr", {"lang": "fr", "dir": "ltr"})):
+    """The browser and a screen reader take both from the root of the page. Arabic and Hebrew are written from
+    right to left."""
+    for code, root in (("ar", {"lang": "ar", "dir": "rtl"}), ("he", {"lang": "he", "dir": "rtl"}),
+                       ("zh-tw", {"lang": "zh-TW", "dir": "ltr"}), ("fr", {"lang": "fr", "dir": "ltr"})):
         [script] = [element.proto.body for element in start(code).get("html") if "<script>" in element.proto.body]
         assert f"Object.assign(document.documentElement, {json.dumps(root)})" in script, code
 
@@ -346,7 +388,7 @@ def test_the_version_before_in_memory_stops_no_language(hosted):
     (hosted / "scan_view.py").write_text('PROFILES = {"fast": "Fast"}\nSAMPLES = {"Parcel": None}\n')
     old = [importlib.import_module(name) for name in ("page_content", "scan_view")]
     assert [module.__file__ for module in old] == [str(hosted / "page_content.py"), str(hosted / "scan_view.py")]
-    for name in ("page_content.py", "scan_view.py", "streamlit_app.py"):
+    for name in ("page_content.py", "scan_view.py", "streamlit_app.py", "front-pages.json"):
         shutil.copy(APP / name, hosted / name)
     shutil.copytree(APP / "texts", hosted / "texts")
     for code in page.LANGUAGES:
@@ -356,7 +398,7 @@ def test_the_version_before_in_memory_stops_no_language(hosted):
 
 def test_a_text_changed_by_an_update_is_the_one_shown(hosted):
     """The texts are read at each run, so no earlier version of one stays in memory."""
-    for name in ("page_content.py", "scan_view.py", "streamlit_app.py"):
+    for name in ("page_content.py", "scan_view.py", "streamlit_app.py", "front-pages.json"):
         shutil.copy(APP / name, hosted / name)
     shutil.copytree(APP / "texts", hosted / "texts")
     assert run_hosted(hosted, "fr").title[0].value == TEXTS["fr"]["title"]

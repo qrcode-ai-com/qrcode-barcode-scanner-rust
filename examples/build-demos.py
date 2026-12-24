@@ -25,6 +25,10 @@ place of a text, {{pictures.parcel.alt}}, and the CodePen demo gets the English 
     -> the same folder and the same gallery, under the name coffee
   docs/assets/brand/mark-*.png  the logos of the languages
     -> examples/web-vite/public/marks, a copy
+  docs/readme/README.fr.md      the front page of the repository in French, and so on for each language
+    -> examples/web-vite/front-pages.json and examples/streamlit/front-pages.json: the address of that
+       page, of its formats, its questions and its command line, each by its own heading, and of the
+       guide in that language when the front page names one. Both demos lead there
   examples/web-vite             the shared page
     -> examples/codepen/style.css: src/style.css
     -> examples/codepen/script.js: src/outlines.js, src/colour.js, src/page.js and the English texts
@@ -47,10 +51,14 @@ import pathlib
 import re
 import subprocess
 import sys
+import unicodedata
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = ROOT / "examples/web-vite"
 PEN = ROOT / "examples/codepen"
+STREAMLIT = ROOT / "examples/streamlit"
+READMES = ROOT / "docs/readme"
+REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 SCENES = ROOT / "docs/assets/scenes"
 PUBLISHED = "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/scenes/"
 # Each folder of pictures the site serves, with the SHA-256 of its files together (set_digest). The
@@ -112,6 +120,50 @@ def dated(text, where):
     if count == 0:
         raise SystemExit(f"{where} must name its pictures as scenes/{CURRENT}/")
     return text
+
+
+def anchor(title):
+    """The anchor GitHub gives a heading: lower case, a hyphen for each space, no punctuation. The signs
+    that a letter carries stay, as in हिन्दी and தமிழ், and so do the two joiners between letters."""
+    kept = (one for one in title.lower() if one in " -_\u200c\u200d" or unicodedata.category(one)[0] in "LMN")
+    return "".join(kept).replace(" ", "-")
+
+
+def parts_of(readme, where):
+    """The headings of a front page that the demos lead to, each known by what stands under it, in any
+    language: the table of the formats, the question about PDF files and the install command."""
+    text = re.sub(r"^```.*?^```", lambda fence: fence.group().replace("#", ""), readme, flags=re.M | re.S)
+    found = {}
+    for key, level, sign in (("supported", "##", r"^\|.*MaxiCode.*\|$"), ("questions", "##", "pdftoppm"),
+                             ("command_line", "###", "brew install")):
+        titled = [part.split("\n", 1) for part in re.split(rf"^{level} ", text, flags=re.M)[1:]]
+        named = [title for title, *body in titled if re.search(sign, re.split(r"^#+ ", "".join(body), maxsplit=1, flags=re.M)[0], re.M)]
+        if not named:
+            raise SystemExit(f"{where} has no section about its {key}")
+        found[key] = anchor(named[0])
+    return found
+
+
+def front_pages():
+    """By language: the addresses of its front page of the repository, of the parts of that page and of the
+    guide in that language, for the languages of the two demos. A language without a front page has none
+    of them, and its pages lead to the English ones."""
+    english = parts_of((ROOT / "README.md").read_text(encoding="utf-8"), "README.md")
+    for key, address in json.loads((SITE / "addresses.json").read_text(encoding="utf-8")).items():
+        if key in english and address != f"{REPOSITORY}#{english[key]}":
+            raise SystemExit(f"examples/web-vite/addresses.json must lead {key} to {REPOSITORY}#{english[key]}, the heading of README.md")
+    pages = {}
+    for tag in sorted({path.stem for folder in (SITE, STREAMLIT) for path in (folder / "texts").glob("*.json")} - {"en"}):
+        source = READMES / f"README.{tag}.md"
+        if not source.is_file():
+            continue
+        readme = source.read_text(encoding="utf-8")
+        page = f"{REPOSITORY}/blob/main/{source.relative_to(ROOT)}"
+        pages[tag] = {"repository": page, **{key: f"{page}#{name}" for key, name in parts_of(readme, source.relative_to(ROOT)).items()}}
+        guide = re.search(rf"https://qrcode-ai-com\.gitbook\.io/qrcode-barcode-scanner/languages/{tag.lower()}\b(?!-)", readme)
+        if guide:
+            pages[tag]["guide"] = guide.group()
+    return pages
 
 
 def scenes_of(folder):
@@ -362,6 +414,8 @@ def outputs():
         files.update({SITE / "public/scenes" / folder / scene[role]["file"]: (SCENES / folder / scene[role]["file"]).read_bytes()
                       for scene in own for role in ("image", "thumbnail")})
     files[SITE / "pictures.json"] = (json.dumps(shown, ensure_ascii=False, indent=1) + "\n").encode("utf-8")
+    files[SITE / "front-pages.json"] = files[STREAMLIT / "front-pages.json"] = (
+        json.dumps(front_pages(), ensure_ascii=False, indent=1) + "\n").encode("utf-8")
     missing = [path for one in shown.values() for scene in one.values() for path in scene.get("cut", {}).values()
                if not (SITE / f"public{path}").exists()]
     if missing:

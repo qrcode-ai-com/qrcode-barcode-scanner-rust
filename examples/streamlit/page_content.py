@@ -4,23 +4,31 @@ Every word a visitor reads is in texts/, one file per language with the same key
 at their absolute raw.githubusercontent.com addresses: the browser loads them from GitHub, and the
 app reads no file of the repository to show them. The English pictures, Ask AI prompt and links are
 those of the README.md beside this app; the tests hold both to it.
+
+In a text, [label](repository) leads to the front page of the repository in the language of the page,
+and [label](supported), [label](questions) and [label](guide) to its formats, its questions and the
+guide. Their addresses are in front-pages.json, which examples/build-demos.py writes.
 """
 import json
 import pathlib
+import re
 from typing import NamedTuple
 from urllib.parse import quote, urlencode
 
-# The languages of the page, as ?lang= writes them, each under its own name. English comes first: it
-# serves the visitors whose language is not here. The others are in the alphabetical order of their names,
-# one script after the other.
+# The languages of the page, as ?lang= writes them, each under its own name, in the order of the first
+# lines of the repository's README.md. English comes first: it serves the visitors whose language is not here.
 LANGUAGES = {
-    "en": "English", "id": "Bahasa Indonesia", "de": "Deutsch", "es": "Español", "fr": "Français",
-    "it": "Italiano", "nl": "Nederlands", "pl": "Polski", "pt-br": "Português (Brasil)", "sv": "Svenska",
-    "vi": "Tiếng Việt", "tr": "Türkçe", "ru": "Русский", "ar": "العربية", "th": "ไทย", "ko": "한국어",
-    "ja": "日本語", "zh-cn": "简体中文", "zh-tw": "繁體中文",
+    "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
+    "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
+    "ar": "العربية", "af": "Afrikaans", "ms": "Bahasa Melayu", "ca": "Català", "cs": "Čeština", "da": "Dansk",
+    "is": "Íslenska", "lt": "Lietuvių", "hu": "Magyar", "nl": "Nederlands", "nb": "Norsk bokmål",
+    "pl": "Polski", "ro": "Română", "sk": "Slovenčina", "sl": "Slovenščina", "sr": "Srpski", "fi": "Suomi",
+    "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe", "el": "Ελληνικά", "bg": "Български",
+    "uk": "Українська", "he": "עברית", "hi": "हिन्दी", "ta": "தமிழ்", "th": "ไทย", "zh-tw": "繁體中文",
 }
-RIGHT_TO_LEFT = {"ar"}
+RIGHT_TO_LEFT = {"ar", "he"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
+FRONT_PAGES = TEXTS.parent / "front-pages.json"
 
 RAW = "https://raw.githubusercontent.com/qrcode-ai-com/"
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
@@ -34,12 +42,14 @@ def language(asked: str | None, browser: str | None) -> str:
     """The language of the page: the one ?lang= asks for, else the browser's, else English.
 
     fr-CA is served in French and pt-PT in the Portuguese the page has. Chinese has two pages: the places
-    that write traditional characters get theirs, and the others the simplified ones.
+    that write traditional characters get theirs, and the others the simplified ones. Norwegian is written in
+    Bokmål, for a browser that asks for no or nn too.
     """
     for wanted in (asked, browser):
         name, *rest = (wanted or "").strip().lower().replace("_", "-").split("-")
         if name == "zh":
             return "zh-tw" if {"hant", "tw", "hk", "mo"} & set(rest) and "hans" not in rest else "zh-cn"
+        name = "nb" if name in ("no", "nn") else name
         for one in LANGUAGES:
             if name == one.split("-")[0]:
                 return one
@@ -48,17 +58,27 @@ def language(asked: str | None, browser: str | None) -> str:
 
 def plural(code: str, count: int) -> str:
     """The form of a noun after COUNT, by the name Unicode gives it: 1 code is "one", 2 codes are "other"."""
-    if code in ("id", "ja", "ko", "th", "vi", "zh-cn", "zh-tw"):
+    unit, rest = count % 10, count % 100
+    teen = 10 < rest < 20
+    few = 2 <= unit <= 4 and not teen
+    if code in ("id", "ja", "ko", "ms", "th", "vi", "zh-cn", "zh-tw"):
         return "other"
-    tens, hundreds = count % 10, count % 100
     if code == "ar":
         return ({1: "one", 2: "two"}.get(count) or
-                ("few" if 3 <= hundreds <= 10 else "many" if hundreds >= 11 else "other"))
-    if code == "ru" and tens == 1 and hundreds != 11:
+                ("few" if 3 <= rest <= 10 else "many" if rest >= 11 else "other"))
+    if code == "sl":
+        return {1: "one", 2: "two", 3: "few", 4: "few"}.get(rest, "other")
+    if code == "he" and count == 2:
+        return "two"
+    # In these languages, 21 codes take the word of 1 code.
+    if count == 1 or code in ("is", "lt", "ru", "sr", "uk") and unit == 1 and not teen:
         return "one"
-    if code in ("pl", "ru") and count != 1:
-        return "few" if 2 <= tens <= 4 and not 12 <= hundreds <= 14 else "many"
-    return "one" if count == 1 else "other"
+    if code in ("pl", "ru", "uk"):
+        return "few" if few else "many"
+    if (code == "sr" and few or code in ("cs", "sk") and 2 <= count <= 4 or code == "lt" and unit > 1 and not teen
+            or code == "ro" and (count == 0 or 1 <= rest <= 19)):
+        return "few"
+    return "other"
 
 
 def texts_name(code: str) -> str:
@@ -69,7 +89,10 @@ def texts_name(code: str) -> str:
 
 def texts(code: str) -> dict:
     """The texts of a language, read from the disk at each run: an update leaves no old one in memory."""
-    return json.loads((TEXTS / f"{texts_name(code)}.json").read_text(encoding="utf-8"))
+    name = texts_name(code)
+    addresses = json.loads(FRONT_PAGES.read_text(encoding="utf-8")).get(name, {})
+    raw = (TEXTS / f"{name}.json").read_text(encoding="utf-8")
+    return json.loads(re.sub(r"\]\((\w+)\)", lambda link: f"]({addresses[link[1]]})", raw))
 
 
 class Picture(NamedTuple):
@@ -101,23 +124,43 @@ def shared(region: str) -> Picture:
 BANNERS = {
     "en": Picture(PROFILE + "banner-streamlit-light.gif?v=6206958e7980",
                   PROFILE + "banner-streamlit-dark.gif?v=4fe13a27d06a", REPOSITORY),
+    "fr": hero("fr", "22784a250030", "9d72f3796d4f"),
+    "de": hero("de", "2374dd2f0c90", "16c6a45df0f7"),
+    "es": hero("es", "486870140ba2", "87bf880dbdf9"),
+    "pt-br": hero("pt-BR", "e811ff462963", "1f50130106a5"),
+    "it": hero("it", "5c3cf4b3a57a", "396683a0a1bd"),
     "id": shared("id-ID"),
-    "de": hero("de", "f5529dbf65eb", "bece84574c6e"),
-    "es": hero("es", "43c5e76cb044", "3d1e66a6a693"),
-    "fr": hero("fr", "28be6258a19a", "ddaaee31dd6f"),
-    "it": hero("it", "40327eb5e491", "f8e8bd6c3a9f"),
+    "ja": hero("ja", "9bad2552c1a7", "356315120a89"),
+    "ko": shared("ko-KR"),
+    "zh-cn": shared("zh-CN"),
+    "ru": shared("ru-RU"),
+    "ar": shared("ar-AE"),
+    "af": shared("af-ZA"),
+    "ms": shared("ms-MY"),
+    "ca": shared("ca-ES"),
+    "cs": shared("cs-CZ"),
+    "da": shared("da-DK"),
+    "is": shared("is-IS"),
+    "lt": shared("lt-LT"),
+    "hu": shared("hu-HU"),
     "nl": shared("nl-NL"),
+    "nb": shared("no-NO"),
     "pl": shared("pl-PL"),
-    "pt-br": hero("pt-BR", "639d3af10286", "39dcc9716a51"),
+    "ro": shared("ro-RO"),
+    "sk": shared("sk-SK"),
+    "sl": shared("sl-SI"),
+    "sr": shared("sr-RS"),
+    "fi": shared("fi-FI"),
     "sv": shared("sv-SE"),
     "vi": shared("vi-VN"),
     "tr": shared("tr-TR"),
-    "ru": shared("ru-RU"),
-    "ar": shared("ar-AE"),
+    "el": shared("el-GR"),
+    "bg": shared("bg-BG"),
+    "uk": shared("uk-UA"),
+    "he": shared("he-IL"),
+    "hi": shared("hi-IN"),
+    "ta": shared("ta-IN"),
     "th": shared("th-TH"),
-    "ko": shared("ko-KR"),
-    "ja": hero("ja", "9fc481e88277", "e58f64bf2fca"),
-    "zh-cn": shared("zh-CN"),
     "zh-tw": shared("zh-TW"),
 }
 

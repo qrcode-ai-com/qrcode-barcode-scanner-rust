@@ -5,7 +5,8 @@
     "name": "Español",
     "site": "es-ES",
     "og": "es_ES",
-    "label": "Idioma"
+    "label": "Idioma",
+    "more": "Más idiomas"
   },
   "links": {
     "home": "https://qrcode-ai.com/es-ES",
@@ -40,7 +41,7 @@
       "[Lector de código de barras](bc_scanner)",
       "[Integraciones](qr_guides)",
       "[Paquetes](#packages)",
-      "[Código fuente (en inglés)](repository)"
+      "[Código fuente](repository)"
     ]
   },
   "intro": {
@@ -158,7 +159,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "El código de barras de la etiqueta del paquete"
     },
-    "text": "Los códigos de distintos formatos de una misma imagen llegan en un solo informe. La [lista de formatos compatibles](supported) (en inglés) indica los límites conocidos de cada uno."
+    "text": "Los códigos de distintos formatos de una misma imagen llegan en un solo informe. La [lista de formatos compatibles](supported) indica los límites conocidos de cada uno."
   },
   "privacy": {
     "title": "Tu imagen sigue siendo privada",
@@ -186,7 +187,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (en inglés), con el comando qrscan instalado",
     "php": "[`qrcode-barcode-scanner-php`](php) (en inglés), con el comando qrscan instalado",
     "commandTitle": "Línea de comandos",
-    "command": "[`qrscan`](command_line) (en inglés) para macOS, Linux y Windows"
+    "command": "[`qrscan`](command_line) para macOS, Linux y Windows"
   },
   "more": {
     "title": "Escanea con la cámara o crea un código de prueba",
@@ -234,7 +235,7 @@
       },
       {
         "question": "¿Qué hago si no encuentra ningún código?",
-        "answer": "Usa el modo exhaustivo, el que más busca. Después prueba con una foto más nítida o más cercana, que incluya el [margen vacío alrededor del código](quiet_zone) (página en inglés)."
+        "answer": "Usa el modo exhaustivo, el que más busca. Después prueba con una foto más nítida o más cercana, que incluya el [margen vacío alrededor del código](guide)."
       },
       {
         "question": "¿Es seguro abrir un enlace escaneado?",
@@ -327,9 +328,9 @@
       "thorough": "Usar el modo exhaustivo",
       "closer": "Haz la foto más cerca y de frente, sin reflejos y con el margen vacío alrededor del código.",
       "another": "Elegir otra imagen",
-      "guide": "Lee la guía con imágenes: ",
-      "guideName": "Por qué no se escanea un código QR o de barras",
-      "guideEnd": " (en inglés).",
+      "guide": "Lee en la guía: ",
+      "guideName": "¿El código no se lee? Revisa cuatro cosas",
+      "guideEnd": ".",
       "sample": "Mira el resultado de una foto que contiene dos códigos.",
       "scan": "Escanear {name}"
     },

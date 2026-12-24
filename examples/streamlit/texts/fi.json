@@ -1,0 +1,188 @@
+{
+  "tab_title": "Viivakoodinlukija ja QR-koodinlukija kuville",
+  "menu": "Kieli",
+  "title": "Viivakoodinlukija ja QR-koodinlukija",
+  "intro": "Viivakoodinlukija, joka lukee kuvasta myös QR-koodit, monta yhdellä kertaa. Tämä sivu on avoimen lähdekoodin lukijan Python-demo. {pick}",
+  "pick": "Valitse kuva ja katso, mitä siinä on.",
+  "pick_or_upload": "Valitse kuva ja katso, mitä siinä on, tai lataa oma kuvasi.",
+  "samples": {
+    "parcel": {
+      "label": "Paketti",
+      "alt": "Keltainen paketti ylhäältä kuvattuna keltaisella pöydällä, suljettu koboltinsinisellä teipillä. Osoitelapussa on sininen QR-koodi keltaisella pohjalla ja leveä viivakoodi, ja vieressä on avoin laatikko sitruunoita.",
+      "holds": "Sitruunapaketin osoitelappu. QR-koodissa on lyhyt linkki QR Code AI:n sivulle, viivakoodissa varastonumero."
+    },
+    "concert": {
+      "label": "Konsertti",
+      "alt": "Kehystetty konserttijuliste yöllä märällä violetilla kaakeliseinällä: värillisestä lasista tehty aalto laskevan auringon edessä, iso QR-koodi lippuja varten ja vaaleanpunaisia neonvalojen heijastuksia kadulla.",
+      "holds": "Konserttijuliste kadulla. Sanojen ”Tickets here” (liput täältä) vieressä oleva QR-koodi avaa QR-koodinlukijan."
+    },
+    "drink": {
+      "label": "Limu",
+      "alt": "Kylmä limutölkki korallinpunaisella pohjalla halkaistujen veriappelsiinien ja jäiden keskellä. Etiketissä naurava kettu halaa appelsiinin puolikasta, vieressä on viivakoodi.",
+      "holds": "Veriappelsiinilimun tölkki. Sen viivakoodi on kolmetoistanumeroinen EAN-13, kuten kaupan tuotteissa."
+    },
+    "cafe": {
+      "label": "Kahvila",
+      "alt": "Oranssi pöytäkortti, jossa on iso ruskea QR-koodi, kahvilan aurinkoisella pöydällä. Vieressä on maitokahvi, croissant ja oranssi leinikki meripihkanvärisessä maljakossa. Kortissa lukee ”Scan for the menu”.",
+      "holds": "Kahvilan pöydällä oleva kortti, jossa lukee ”Scan for the menu” (skannaa ruokalista). Sen QR-koodi avaa QR-koodigeneraattorin."
+    },
+    "boarding": {
+      "label": "Lento",
+      "alt": "Demo Airin valko-oranssi tarkastuskortti, lähtöpaikka SUN ja kohde SEA, keltaisessa kannassa Aztec-koodi. Kortti on punaisen passikotelon päällä koboltinsinisellä pohjalla, vieressä meripihkanväriset aurinkolasit ja vaaleansininen huivi.",
+      "holds": "Tarkastuskortti lentoyhtiöltä, jota ei ole olemassa. Aztec-koodissa on lennon numero ja istumapaikka."
+    },
+    "skincare": {
+      "label": "Voide",
+      "alt": "Korkea vaaleanpunainen kosmetiikkapakkaus, jossa on paperista leikattu pioni ja tumma neliönmuotoinen Data Matrix -koodi, kiiltävällä vaaleanpunaisella pinnalla. Vieressä on vaaleanpunainen putkilo, avoin voidepurkki ja kukkiva pioni.",
+      "holds": "Pionivoiteen pakkaus. Pienessä neliönmuotoisessa koodissa on tuotenumero ja eränumero."
+    },
+    "museum": {
+      "label": "Museo",
+      "alt": "Valkoinen kyltti, jossa lukee ”Room 4”, gallerian turkoosilla seinällä. Kyltissä on pyöristetty sininen QR-koodi, jonka keskellä on QR Code AI:n logo, ja vieressä on veistos korallinpunaisista, keltaisista ja sinisistä silmukoista.",
+      "holds": "Salin 4 kyltti museon seinällä. QR-koodi, jonka keskellä on logo, avaa viivakoodinlukijan."
+    },
+    "market": {
+      "label": "Tori",
+      "alt": "Vihreä toripöytä ylhäältä kuvattuna: limettejä, basilikaa, parsaa, salaatti ja retiisi viiden koodin ympärillä. Viivakoodi on limetin tarrassa, QR-koodi peston lapussa, Data Matrix punaisessa basilikakortissa, ja kuitissa on vielä yksi viivakoodi ja Aztec-koodi.",
+      "holds": "Viisi koodia yhdessä kuvassa: hintatarra, lappu, laatikon kortti ja kuitti."
+    },
+    "coffee-without-code": {
+      "label": "Ei koodia",
+      "alt": "Maitokahvi ja croissant kahvilan aurinkoisella pöydällä, kuvassa ei ole koodia.",
+      "holds": "Kahvi, croissant eikä mitään luettavaa. Lukija vastaa, ettei koodia löytynyt."
+    }
+  },
+  "upload": "Lataa kuva",
+  "upload_label": "PNG-, JPEG-, WebP- tai GIF-kuva",
+  "upload_browse": "Valitse tiedosto",
+  "upload_limit": "Enintään {megabytes}\u00a0Mt",
+  "upload_refused": "Tiedostoa ei hyväksytty. Valitse enintään {megabytes}\u00a0Mt:n PNG-, JPEG-, WebP- tai GIF-kuva.",
+  "upload_wait": "Valitse luettava kuva.",
+  "reading": "Koodeja luetaan…",
+  "sample_name": "”{label}”",
+  "found": {
+    "one": "Kuva {name}: {count} koodi löytyi.",
+    "other": "Kuva {name}: {count} koodia löytyi."
+  },
+  "nothing": "Tästä kuvasta ei löytynyt QR-koodia eikä viivakoodia.",
+  "nothing_help": "Näetkö silti koodin? [Usein kysytyissä kysymyksissä](questions) kerrotaan, miksi koodia ei saa luettua ja miten otat kuvan uudelleen.",
+  "cut": "Aikaraja keskeytti lukemisen, joten koodeja voi puuttua. Nosta sitä välilehdellä ”{options}”.",
+  "error_no_image": "Tiedosto ei ole kuva, jonka lukija voi avata. Valitse PNG-, JPEG-, WebP- tai GIF-tiedosto.",
+  "error_dimensions": "Kuva on liian suuri. Sovellus lukee kuvia, joiden sivu on enintään {side} pikseliä ja joissa on yhteensä enintään {megapixels}\u00a0miljoonaa pikseliä.",
+  "error_other": "Tätä kuvaa ei voi lukea.",
+  "marked_alt": "Lataamasi kuva, jossa jokainen koodi on merkitty ja numeroitu",
+  "marked_caption": "Jokainen koodi on merkitty siihen kohtaan, josta se löytyi.",
+  "no_preview": "Tätä kuvaa ei voi esikatsella täällä, mutta alla oleva raportti on täydellinen.",
+  "formats": {
+    "qr_code": "QR-koodi",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Verkko-osoite",
+    "wifi": "Wifi-verkko",
+    "gs1": "GS1-tiedot",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "Sähköposti",
+    "sms": "Tekstiviesti",
+    "tel": "Puhelinnumero",
+    "geo": "Sijainti",
+    "me_card": "Yhteystieto",
+    "v_card": "Yhteystieto",
+    "v_event": "Kalenteritapahtuma",
+    "crypto": "Maksuosoite",
+    "text": "Teksti"
+  },
+  "fields": {
+    "ssid": "Verkko",
+    "password": "Salasana",
+    "security": "Suojaus",
+    "01": "Tuotenumero (GTIN)",
+    "10": "Erä",
+    "11": "Valmistuspäivä",
+    "15": "Parasta ennen",
+    "17": "Viimeinen käyttöpäivä",
+    "21": "Sarjanumero"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Muoto",
+  "column_text": "Teksti",
+  "tab_code": "Python-koodi",
+  "tab_report": "Koko raportti (JSON)",
+  "tab_options": "Lukuasetukset",
+  "code_intro": "Sama lukeminen omassa ohjelmassasi, kun olet suorittanut komennon `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Raportti näkyy täällä lukemisen jälkeen.",
+  "report_download": "Lataa raportti (JSON)",
+  "profile": "Lukutila",
+  "profiles": {
+    "fast": {
+      "label": "Nopea (fast)",
+      "help": "Ladatuille kuville, mukana yksinkertaistetut laatupisteet."
+    },
+    "frame": {
+      "label": "Nopein (frame)",
+      "help": "Kameran kuville, ilman laatupisteitä."
+    },
+    "full": {
+      "label": "Perusteellinen (full)",
+      "help": "Perusteellisin haku ja täydet laatupisteet."
+    }
+  },
+  "budget": "Aikaraja millisekunteina",
+  "budget_help": "Arvolla 0 lukeminen jatkuu loppuun asti.",
+  "samples_only": "Tämä sivu lukee vain omat kuvansa. Jos haluat lukea oman kuvasi, avaa [QR-koodinlukija verkossa](https://qrcode-ai.com/fi-FI/qr-koodinlukija) tai [viivakoodinlukija verkossa](https://qrcode-ai.com/fi-FI/viivakoodinlukija) tai [käytä sovellusta omalla koneellasi](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (englanniksi).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} toimii koneella, joka tarjoaa tämän sivun. Kuva luetaan muistissa, eikä sovellus tallenna mitään. Streamlit Community Cloudissa kone on Streamlitin palvelin Yhdysvalloissa, ja Streamlit kerää tilastoja sivun käytöstä.",
+  "banner_alt": "Yksi Rustilla kirjoitettu moottori lukee konserttijulisteen QR-koodin, limutölkin EAN-13-viivakoodin ja tarkastuskortin Aztec-koodin, ja sen saa Rustille, Node.js:lle, selaimelle, Pythonille, Golle, PHP:lle ja komentoriville",
+  "links_title": "Lue koodi kameralla tai tee testikoodi",
+  "links_camera": "Jos haluat lukea koodin kameralla, avaa selaimessa [QR-koodinlukija](https://qrcode-ai.com/fi-FI/qr-koodinlukija) tai [viivakoodinlukija](https://qrcode-ai.com/fi-FI/viivakoodinlukija). Puhelimeen saat [sovelluksen QR-koodien lukemiseen](https://qrcode-ai.com/fi-FI/qr-koodinlukija/app) ja [sovelluksen viivakoodien lukemiseen](https://qrcode-ai.com/fi-FI/viivakoodinlukija/app).",
+  "links_make": "Jos haluat kokeilla tutulla tekstillä, [luo QR-koodi](https://qrcode-ai.com/fi-FI/qr-koodi-generaattori) linkille, wifi-verkolle tai yhteystiedolle tai käytä [viivakoodigeneraattoria](https://qrcode-ai.com/fi-FI/viivakoodigeneraattori) EAN-13- tai Code 128 -koodia varten. Vertaa sitä sitten täällä luettuun tekstiin.",
+  "links_more": "Jos haluat lisätä lukemisen omalle sivustollesi tai ohjelmaasi, seuraa [QR-koodinlukijan ohjeita](https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations) ja [viivakoodinlukijan ohjeita](https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations). Lukijan ja nämä työkalut tekee [QR Code AI](https://qrcode-ai.com/fi-FI).",
+  "ask_title": "Kysy tekoälyltä",
+  "ask_note": "ChatGPT, Claude, Grok ja Perplexity avautuvat tätä sovellusta koskevan kysymyksen kanssa. Jos käytät Geminiä, Copilotia, DeepSeekiä, Meta AI:ta tai Qweniä, liitä siihen alla oleva teksti. Saatat joutua kirjautumaan. Vertaa vastausta dokumentaatioon.",
+  "ask_open": "Kopioi kysymys pelkkänä tekstinä",
+  "prompt": "Miten käytän tätä Streamlit-sovellusta omalla koneellani ja miten muokkaan sen omille kuvilleni? Kyse on QR Code & Barcode Scannerin Python-demosta. QR Code & Barcode Scanner on QR Code AI:n avoimen lähdekoodin lukija. Taustatiedot (tarkista ne lähteistä): sovellus lukee kuvan kaikki QR-koodit ja viivakoodit, näyttää jokaisen koodin kuvan vieressä, piirtää kehyksen kohtaan, josta moottori mittasi koodin, ja näyttää koko raportin. Kuva luetaan muistissa sovelluksen palvelimella, joka ei tallenna mitään. Lue ensin alla olevat julkiset sivut ja viittaa niihin; kerro, jos sivu ei ole saatavilla tai jotain ei voi tarkistaa. Anna lyhin toimiva esimerkki ja tulos, joka minun pitäisi nähdä, ja sen jälkeen rajoitukset ja lisenssi. Älä keksi asennuskomentoja, mittaustuloksia tai vertailuja. Vastaa suomeksi. Julkiset lähteet: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fi.md https://qrcode-ai.com/fi-FI/qr-koodinlukija https://qrcode-ai.com/fi-FI/viivakoodinlukija",
+  "steps_title": "Näin se toimii",
+  "steps": [
+    {
+      "title": "Asenna paketti",
+      "text": "Komento `pip install qrcode-barcode-scanner` lisää moottorin Python-ohjelmaasi."
+    },
+    {
+      "title": "Anna kuva",
+      "text": "Anna tiedosto funktiolle `scan()` tai kameran kuva funktiolle `scan_frame()`."
+    },
+    {
+      "title": "Lue raportti",
+      "text": "Jokaisesta koodista: muoto, tarkka teksti ja paikka kuvassa."
+    }
+  ],
+  "steps_text": "Sovellus antaa kuvan moottorille, joka toimii palvelimella sovelluksen Python-prosessissa, ja piirtää merkinnät raportin mukaan.",
+  "returns_title": "Mitä saat takaisin",
+  "returns_text": "Yhden raportin koko kuvasta. Jokaisesta koodista siinä on muoto, tarkka teksti ja kohta, josta moottori mittasi sen.",
+  "formats_title": "Viivakoodit ja QR-koodit, jotka se lukee",
+  "families": {
+    "qr": {
+      "label": "QR-koodit",
+      "text": "QR-koodi, Micro QR, suorakulmainen Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Muut 2D-koodit",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Kauppa",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Muut viivakoodit",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Samassa kuvassa olevat eri muotojen koodit tulevat yhteen raporttiin. [Tuettujen muotojen luettelo](supported) kertoo tunnetut rajoitukset.",
+  "runtimes_title": "Sama lukija omalla ohjelmointikielelläsi",
+  "runtimes_text": "Rust-, Node.js-, selain- ja Python-paketit sisältävät moottorin. Go- ja PHP-paketeissa ei ole purkajaa: ne käynnistävät `qrscan`-komennon ja antavat sinulle sen raportin. Kaikki asennustavat ovat [lukijan suomenkielisellä sivulla](repository).",
+  "thousands": "\u00a0"
+}

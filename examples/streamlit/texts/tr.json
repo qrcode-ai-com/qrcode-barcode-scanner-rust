@@ -65,7 +65,7 @@
     "other": "{name} görselinde {count} kod bulundu."
   },
   "nothing": "Bu görselde QR kod veya barkod bulunamadı.",
-  "nothing_help": "Resimli kılavuzu okuyun: [QR kod veya barkod neden okunmaz](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (İngilizce).",
+  "nothing_help": "Kılavuzda okuyun: [Kod okunmuyor mu? Dört şeyi kontrol edin](guide).",
   "cut": "Süre sınırı taramayı durdurdu, bu yüzden bazı kodlar eksik olabilir. Sınırı “{options}” bölümünden artırın.",
   "error_no_image": "Bu dosya, okuyucunun okuyabileceği bir görsel değil. PNG, JPEG, WebP veya GIF dosyası seçin.",
   "error_dimensions": "Bu görsel çok büyük. Uygulama, kenar başına en fazla {side} piksel ve toplamda en fazla {megapixels} milyon piksel okur.",
@@ -134,7 +134,7 @@
   "budget": "Milisaniye cinsinden süre sınırı",
   "budget_help": "0 değerinde tarama sonuna kadar sürer.",
   "samples_only": "Bu sayfa yalnızca kendi örnek fotoğraflarını tarar. Kendi görselinizi okumak için [online QR kod okuyucuyu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) veya [online barkod okuyucuyu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) açın ya da [bu uygulamayı bilgisayarınızda çalıştırın](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (İngilizce).",
-  "note": "QR Code & Barcode Scanner {version}, bu sayfayı sunan bilgisayarda çalışır. Görsel bellekte okunur ve uygulama hiçbir şey saklamaz. Streamlit Community Cloud’da bu bilgisayar, Streamlit’in Amerika Birleşik Devletleri’ndeki bir sunucusudur ve Streamlit sayfanın kullanım istatistiklerini kaydeder.",
+  "note": "[QR Code & Barcode Scanner](repository) {version}, bu sayfayı sunan bilgisayarda çalışır. Görsel bellekte okunur ve uygulama hiçbir şey saklamaz. Streamlit Community Cloud’da bu bilgisayar, Streamlit’in Amerika Birleşik Devletleri’ndeki bir sunucusudur ve Streamlit sayfanın kullanım istatistiklerini kaydeder.",
   "banner_alt": "Rust ile yazılmış tek bir motor, bir konser afişindeki QR kodu, bir içecek kutusundaki EAN-13 barkodunu ve bir biniş kartındaki Aztec kodunu okuyor. Rust, Node.js, tarayıcı, Python, Go, PHP ve komut satırı için",
   "links_title": "Kamerayla tarayın veya denemek için kod oluşturun",
   "links_camera": "Kamerayla okumak için tarayıcınızda [QR kod okuyucuyu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) veya [barkod okuyucuyu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) açın. Telefonda [QR kod okuyucu uygulamasını](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app) veya [barkod okuyucu uygulamasını](https://qrcode-ai.com/tr-TR/barkod-okuyucu/app) kullanın.",
@@ -143,7 +143,7 @@
   "ask_title": "Yapay zekâya sorun",
   "ask_note": "ChatGPT, Claude, Grok ve Perplexity bu uygulamayla ilgili bir soruyla açılır. Gemini, Copilot, DeepSeek, Meta AI ve Qwen için aşağıdaki metni yapıştırın. Oturum açmanız istenebilir. Yanıtı belgelerle karşılaştırın.",
   "ask_open": "Soruyu düz metin olarak kopyalayın",
-  "prompt": "Bu Streamlit uygulamasını bilgisayarımda nasıl çalıştırır ve kendi görsellerime nasıl uyarlarım? Uygulama, QR Code AI’ın açık kaynaklı okuyucusu QR Code & Barcode Scanner’ın Python demosu. Verilen bağlam (kaynaklardan doğrulayın): Uygulama, bir görseldeki tüm QR kodları ve barkodları okur, her kodu görselin yanında gösterir, motorun ölçtüğü yerde çerçeveler ve tam raporu verir. Görsel, uygulamanın sunucusunda bellekte okunur ve hiçbir şey saklanmaz. Önce aşağıdaki herkese açık sayfaları okuyun ve kaynak gösterin; bir sayfaya ulaşılamıyorsa veya bir bilgi doğrulanamıyorsa bunu söyleyin. Bana çalışan en kısa örneği ve görmem gereken çıktıyı, ardından sınırları ve lisansı verin. Kurulum komutu, ölçüm sonucu veya karşılaştırma uydurmayın. Türkçe yanıtlayın. Herkese açık kaynaklar: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/tr-TR/qr-kod-okuyucu https://qrcode-ai.com/tr-TR/barkod-okuyucu",
+  "prompt": "Bu Streamlit uygulamasını bilgisayarımda nasıl çalıştırır ve kendi görsellerime nasıl uyarlarım? Uygulama, QR Code AI’ın açık kaynaklı okuyucusu QR Code & Barcode Scanner’ın Python demosu. Verilen bağlam (kaynaklardan doğrulayın): Uygulama, bir görseldeki tüm QR kodları ve barkodları okur, her kodu görselin yanında gösterir, motorun ölçtüğü yerde çerçeveler ve tam raporu verir. Görsel, uygulamanın sunucusunda bellekte okunur ve hiçbir şey saklanmaz. Önce aşağıdaki herkese açık sayfaları okuyun ve kaynak gösterin; bir sayfaya ulaşılamıyorsa veya bir bilgi doğrulanamıyorsa bunu söyleyin. Bana çalışan en kısa örneği ve görmem gereken çıktıyı, ardından sınırları ve lisansı verin. Kurulum komutu, ölçüm sonucu veya karşılaştırma uydurmayın. Türkçe yanıtlayın. Herkese açık kaynaklar: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md https://qrcode-ai.com/tr-TR/qr-kod-okuyucu https://qrcode-ai.com/tr-TR/barkod-okuyucu",
   "steps_title": "Nasıl çalışır?",
   "steps": [
     {
@@ -181,8 +181,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Bir görseldeki farklı biçimlerde kodlar tek bir raporda toplanır. [Desteklenen biçimlerin listesi](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (İngilizce), her birinin bilinen sınırlarını belirtir.",
+  "formats_text": "Bir görseldeki farklı biçimlerde kodlar tek bir raporda toplanır. [Desteklenen biçimlerin listesi](supported), her birinin bilinen sınırlarını belirtir.",
   "runtimes_title": "Aynı okuyucu, kendi programlama dilinizde",
-  "runtimes_text": "Rust, Node.js, tarayıcı ve Python paketleri motoru içerir. Go ve PHP paketlerinde kod çözücü yoktur: her biri `qrscan` komutunu çalıştırır ve raporunu size verir. Tüm kurulum yolları [okuyucunun kod deposunda](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (İngilizce) listelenir.",
+  "runtimes_text": "Rust, Node.js, tarayıcı ve Python paketleri motoru içerir. Go ve PHP paketlerinde kod çözücü yoktur: her biri `qrscan` komutunu çalıştırır ve raporunu size verir. Tüm kurulum yolları [okuyucunun kod deposunda](repository) listelenir.",
   "thousands": "."
 }
