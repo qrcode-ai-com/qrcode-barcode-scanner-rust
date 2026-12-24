@@ -1,7 +1,7 @@
 // The plugin zip on a real WordPress, Apache and MariaDB in Docker, in the languages of its sites.
 //
 //   node test/wordpress.mjs [--locales pl_PL,ja,ko_KR,ar,he_IL] [--wp 7.2] [--php 8.3] [--port 8930]
-//       [--zip build/qr-code-ai-qr-barcode-scanner-0.1.5.zip] [--out build/languages] [--plugin-check]
+//       [--zip build/qr-code-ai-qr-barcode-scanner-0.1.6.zip] [--out build/languages] [--plugin-check]
 //       [--scenes ../../docs/assets/scenes]
 //
 // It needs Docker and the network: WordPress downloads its own language packs. It starts two
