@@ -2964,6 +2964,26 @@
       "description": "Ingyenes, nyílt forráskódú QR-kód-olvasó és vonalkódolvasó. Beolvassa a fotót, a képernyőképet és a címkét a böngészőben, a szerkesztőben vagy a saját appban."
     },
     {
+      "source": "pages/uk/home.html",
+      "path": "uk/index.html",
+      "url": "/uk/",
+      "group": "home",
+      "lang": "uk",
+      "nav": "Головна",
+      "title": "QR-сканер і сканер штрихкодів, безкоштовно",
+      "description": "Безкоштовний QR-сканер і сканер штрихкодів із відкритим кодом. Зчитує коди з фото, знімка екрана чи етикетки в браузері, редакторі або вашому застосунку."
+    },
+    {
+      "source": "pages/he/home.html",
+      "path": "he/index.html",
+      "url": "/he/",
+      "group": "home",
+      "lang": "he",
+      "nav": "ראשי",
+      "title": "סורק ברקוד וסורק QR, בחינם ובקוד פתוח",
+      "description": "סורק ברקוד וסורק QR בחינם ובקוד פתוח. קורא קודים מתמונה, מצילום מסך או מתווית, בדפדפן, בעורך הקוד או בתוך האפליקציה שלכם, והתמונות נשארות אצלכם במחשב."
+    },
+    {
       "source": "pages/ro/home.html",
       "path": "ro/index.html",
       "url": "/ro/",
@@ -2994,24 +3014,14 @@
       "description": "Čtečka QR kódů a čárových kódů zdarma, s otevřeným zdrojovým kódem. Přečte kódy z fotky, snímku obrazovky i etikety v prohlížeči, v editoru a ve vaší aplikaci."
     },
     {
-      "source": "pages/uk/home.html",
-      "path": "uk/index.html",
-      "url": "/uk/",
+      "source": "pages/hi/home.html",
+      "path": "hi/index.html",
+      "url": "/hi/",
       "group": "home",
-      "lang": "uk",
-      "nav": "Головна",
-      "title": "QR-сканер і сканер штрихкодів, безкоштовно",
-      "description": "Безкоштовний QR-сканер і сканер штрихкодів із відкритим кодом. Зчитує коди з фото, знімка екрана чи етикетки в браузері, редакторі або вашому застосунку."
-    },
-    {
-      "source": "pages/he/home.html",
-      "path": "he/index.html",
-      "url": "/he/",
-      "group": "home",
-      "lang": "he",
-      "nav": "ראשי",
-      "title": "סורק ברקוד וסורק QR, בחינם ובקוד פתוח",
-      "description": "סורק ברקוד וסורק QR בחינם ובקוד פתוח. קורא קודים מתמונה, מצילום מסך או מתווית, בדפדפן, בעורך הקוד או בתוך האפליקציה שלכם, והתמונות נשארות אצלכם במחשב."
+      "lang": "hi",
+      "nav": "होम",
+      "title": "क्यूआर कोड (QR Code) स्कैनर और बारकोड स्कैनर, मुफ़्त",
+      "description": "मुफ़्त और ओपन सोर्स क्यूआर कोड स्कैनर और बारकोड स्कैनर। फ़ोटो, स्क्रीनशॉट या लेबल से कोड पढ़ें और उसका सही टेक्स्ट देखें, ब्राउज़र में, एडिटर में या अपने ऐप में, इंटरनेट के बिना भी।"
     },
     {
       "source": "pages/da/home.html",
@@ -3044,14 +3054,24 @@
       "description": "Gratis strekkodeleser og QR-kodeleser med åpen kildekode. Leser koder på et bilde, et skjermbilde eller en etikett i nettleseren, i editoren og i din egen app."
     },
     {
-      "source": "pages/hi/home.html",
-      "path": "hi/index.html",
-      "url": "/hi/",
+      "source": "pages/bg/home.html",
+      "path": "bg/index.html",
+      "url": "/bg/",
       "group": "home",
-      "lang": "hi",
-      "nav": "होम",
-      "title": "क्यूआर कोड (QR Code) स्कैनर और बारकोड स्कैनर, मुफ़्त",
-      "description": "मुफ़्त और ओपन सोर्स क्यूआर कोड स्कैनर और बारकोड स्कैनर। फ़ोटो, स्क्रीनशॉट या लेबल से कोड पढ़ें और उसका सही टेक्स्ट देखें, ब्राउज़र में, एडिटर में या अपने ऐप में, इंटरनेट के बिना भी।"
+      "lang": "bg",
+      "nav": "Начало",
+      "title": "Сканиране на QR код и баркод безплатно",
+      "description": "Безплатно сканиране на QR код и баркод от снимка, екранна снимка или етикет. С отворен код, в браузъра, в редактора и направо във вашето приложение."
+    },
+    {
+      "source": "pages/ms/home.html",
+      "path": "ms/index.html",
+      "url": "/ms/",
+      "group": "home",
+      "lang": "ms",
+      "nav": "Utama",
+      "title": "Scan QR code dan barcode percuma tanpa akaun",
+      "description": "Scan QR code dan barcode percuma dengan pengimbas sumber terbuka. Imbas kod QR daripada foto, tangkapan skrin atau label, dalam pelayar atau aplikasi anda."
     },
     {
       "source": "pages/lt/home.html",
@@ -3112,26 +3132,6 @@
       "nav": "Forsíða",
       "title": "Ókeypis QR-kóðalesari og strikamerkjalesari",
       "description": "Ókeypis QR-kóðalesari og strikamerkjalesari með opnum kóða. Les kóða af ljósmynd, skjámynd eða merkimiða í vafranum, í ritlinum og í þínu eigin forriti."
-    },
-    {
-      "source": "pages/bg/home.html",
-      "path": "bg/index.html",
-      "url": "/bg/",
-      "group": "home",
-      "lang": "bg",
-      "nav": "Начало",
-      "title": "Сканиране на QR код и баркод безплатно",
-      "description": "Безплатно сканиране на QR код и баркод от снимка, екранна снимка или етикет. С отворен код, в браузъра, в редактора и направо във вашето приложение."
-    },
-    {
-      "source": "pages/ms/home.html",
-      "path": "ms/index.html",
-      "url": "/ms/",
-      "group": "home",
-      "lang": "ms",
-      "nav": "Utama",
-      "title": "Scan QR code dan barcode percuma tanpa akaun",
-      "description": "Scan QR code dan barcode percuma dengan pengimbas sumber terbuka. Imbas kod QR daripada foto, tangkapan skrin atau label, dalam pelayar atau aplikasi anda."
     },
     {
       "source": "pages/af/home.html",
@@ -3363,6 +3363,26 @@
       "description": "Telepítse a nyílt forráskódú vonalkódolvasót és QR-kód-olvasót egyetlen paranccsal: Homebrew, Scoop, Docker, pip, npm vagy Cargo. Próbálja ki egy fotón."
     },
     {
+      "source": "pages/uk/install.html",
+      "path": "uk/vstanovyty-qr-skaner/index.html",
+      "url": "/uk/vstanovyty-qr-skaner/",
+      "group": "install",
+      "lang": "uk",
+      "nav": "Встановлення",
+      "title": "Встановити QR-сканер і сканер штрихкодів",
+      "description": "Встановіть QR-сканер і сканер штрихкодів однією командою: Homebrew, Scoop, Docker, pip, npm або Cargo. Потім перевірте його на фото посилки з двома кодами."
+    },
+    {
+      "source": "pages/he/install.html",
+      "path": "he/install-barcode-scanner/index.html",
+      "url": "/he/install-barcode-scanner/",
+      "group": "install",
+      "lang": "he",
+      "nav": "התקנה",
+      "title": "התקנת סורק ברקוד וסורק QR בפקודה אחת בלבד",
+      "description": "התקנת סורק ברקוד וסורק QR בקוד פתוח בפקודה אחת: Homebrew, Scoop, Docker, pip, npm או Cargo. אחר כך בודקים אותו על תמונה של חבילה עם שני קודים בתווית."
+    },
+    {
       "source": "pages/ro/install.html",
       "path": "ro/instalare-cititor-coduri-de-bare/index.html",
       "url": "/ro/instalare-cititor-coduri-de-bare/",
@@ -3393,24 +3413,14 @@
       "description": "Nainstalujte čtečku QR kódů a čárových kódů jedním příkazem: Homebrew, Scoop, Docker, pip, npm nebo Cargo. Potom ji hned vyzkoušejte na fotce balíku."
     },
     {
-      "source": "pages/uk/install.html",
-      "path": "uk/vstanovyty-qr-skaner/index.html",
-      "url": "/uk/vstanovyty-qr-skaner/",
+      "source": "pages/hi/install.html",
+      "path": "hi/install-qr-code-scanner/index.html",
+      "url": "/hi/install-qr-code-scanner/",
       "group": "install",
-      "lang": "uk",
-      "nav": "Встановлення",
-      "title": "Встановити QR-сканер і сканер штрихкодів",
-      "description": "Встановіть QR-сканер і сканер штрихкодів однією командою: Homebrew, Scoop, Docker, pip, npm або Cargo. Потім перевірте його на фото посилки з двома кодами."
-    },
-    {
-      "source": "pages/he/install.html",
-      "path": "he/install-barcode-scanner/index.html",
-      "url": "/he/install-barcode-scanner/",
-      "group": "install",
-      "lang": "he",
-      "nav": "התקנה",
-      "title": "התקנת סורק ברקוד וסורק QR בפקודה אחת בלבד",
-      "description": "התקנת סורק ברקוד וסורק QR בקוד פתוח בפקודה אחת: Homebrew, Scoop, Docker, pip, npm או Cargo. אחר כך בודקים אותו על תמונה של חבילה עם שני קודים בתווית."
+      "lang": "hi",
+      "nav": "इंस्टॉल",
+      "title": "एक कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें",
+      "description": "एक ही कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें: Homebrew, Scoop, Docker, pip, npm या Cargo। फिर दो कोड वाले पार्सल की फ़ोटो पर इसे तुरंत आज़माकर देखें।"
     },
     {
       "source": "pages/da/install.html",
@@ -3443,14 +3453,24 @@
       "description": "Installer strekkodeleseren og QR-kodeleseren med én kommando: Homebrew, Scoop, Docker, pip, npm eller Cargo. Prøv den så på et bilde av en pakke med to koder."
     },
     {
-      "source": "pages/hi/install.html",
-      "path": "hi/install-qr-code-scanner/index.html",
-      "url": "/hi/install-qr-code-scanner/",
+      "source": "pages/bg/install.html",
+      "path": "bg/instalirane-na-barkod-chetets/index.html",
+      "url": "/bg/instalirane-na-barkod-chetets/",
       "group": "install",
-      "lang": "hi",
-      "nav": "इंस्टॉल",
-      "title": "एक कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें",
-      "description": "एक ही कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें: Homebrew, Scoop, Docker, pip, npm या Cargo। फिर दो कोड वाले पार्सल की फ़ोटो पर इसे तुरंत आज़माकर देखें।"
+      "lang": "bg",
+      "nav": "Инсталиране",
+      "title": "Инсталиране на баркод четец и QR четец",
+      "description": "Инсталирайте баркод четец и QR четец с една команда: Homebrew, Scoop, Docker, pip, npm или Cargo. После го пробвайте със снимка на пратка с два кода."
+    },
+    {
+      "source": "pages/ms/install.html",
+      "path": "ms/pasang-barcode-scanner/index.html",
+      "url": "/ms/pasang-barcode-scanner/",
+      "group": "install",
+      "lang": "ms",
+      "nav": "Pasang",
+      "title": "Pasang barcode scanner dan pengimbas kod QR",
+      "description": "Pasang barcode scanner dan pengimbas kod QR dengan satu arahan: Homebrew, Scoop, Docker, pip, npm atau Cargo. Kemudian cuba pada foto bungkusan dengan dua kod."
     },
     {
       "source": "pages/lt/install.html",
@@ -3511,26 +3531,6 @@
       "nav": "Uppsetning",
       "title": "Setja upp QR-kóðalesara og strikamerkjalesara",
       "description": "Settu upp QR-kóðalesara og strikamerkjalesara með einni skipun: Homebrew, Scoop, Docker, pip, npm eða Cargo. Prófaðu hann svo á mynd af pakka með tveimur kóðum."
-    },
-    {
-      "source": "pages/bg/install.html",
-      "path": "bg/instalirane-na-barkod-chetets/index.html",
-      "url": "/bg/instalirane-na-barkod-chetets/",
-      "group": "install",
-      "lang": "bg",
-      "nav": "Инсталиране",
-      "title": "Инсталиране на баркод четец и QR четец",
-      "description": "Инсталирайте баркод четец и QR четец с една команда: Homebrew, Scoop, Docker, pip, npm или Cargo. После го пробвайте със снимка на пратка с два кода."
-    },
-    {
-      "source": "pages/ms/install.html",
-      "path": "ms/pasang-barcode-scanner/index.html",
-      "url": "/ms/pasang-barcode-scanner/",
-      "group": "install",
-      "lang": "ms",
-      "nav": "Pasang",
-      "title": "Pasang barcode scanner dan pengimbas kod QR",
-      "description": "Pasang barcode scanner dan pengimbas kod QR dengan satu arahan: Homebrew, Scoop, Docker, pip, npm atau Cargo. Kemudian cuba pada foto bungkusan dengan dua kod."
     },
     {
       "source": "pages/af/install.html",
@@ -3802,6 +3802,30 @@
       "poster_alt": "Kék ragasztószalaggal lezárt sárga csomag felülnézetből. A címkéjén kék QR-kód és a STOCK-4827 vonalkód látható, mellette egy láda citrom áll."
     },
     {
+      "source": "pages/uk/canva.html",
+      "path": "uk/skanuvaty-qr-kod-canva/index.html",
+      "url": "/uk/skanuvaty-qr-kod-canva/",
+      "group": "canva",
+      "lang": "uk",
+      "nav": "Гід по Canva",
+      "title": "Як сканувати QR-код і штрихкод у Canva",
+      "description": "Як сканувати QR-код і штрихкод із зображення у вашому дизайні Canva та порівняти текст із правильним артикулом. Є фото посилки, на якому можна потренуватися.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Жовта посилка, заклеєна синьою стрічкою, вигляд згори. На етикетці синій QR-код і штрихкод STOCK-4827, поруч ящик лимонів."
+    },
+    {
+      "source": "pages/he/canva.html",
+      "path": "he/canva-barcode-scanner/index.html",
+      "url": "/he/canva-barcode-scanner/",
+      "group": "canva",
+      "lang": "he",
+      "nav": "מדריך ל-Canva",
+      "title": "סריקת ברקוד וקוד QR מתמונה בתוך Canva",
+      "description": "סריקת ברקוד וקוד QR מתמונה בתוך העיצוב שלכם ב-Canva, והשוואה של הטקסט למספר הפריט הנכון. כולל תמונה של חבילה להורדה, כדי להתאמן עליה צעד אחר צעד.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "חבילה צהובה מלמעלה, סגורה בסרט הדבקה כחול. על התווית קוד QR כחול והברקוד STOCK-4827, ולידה ארגז לימונים."
+    },
+    {
       "source": "pages/ro/canva.html",
       "path": "ro/scanare-cod-qr-canva/index.html",
       "url": "/ro/scanare-cod-qr-canva/",
@@ -3838,28 +3862,16 @@
       "poster_alt": "Žlutý balík při pohledu shora, zalepený modrou páskou. Na štítku je modrý QR kód a čárový kód STOCK-4827, vedle stojí bedýnka citronů."
     },
     {
-      "source": "pages/uk/canva.html",
-      "path": "uk/skanuvaty-qr-kod-canva/index.html",
-      "url": "/uk/skanuvaty-qr-kod-canva/",
+      "source": "pages/hi/canva.html",
+      "path": "hi/canva-qr-code-scanner/index.html",
+      "url": "/hi/canva-qr-code-scanner/",
       "group": "canva",
-      "lang": "uk",
-      "nav": "Гід по Canva",
-      "title": "Як сканувати QR-код і штрихкод у Canva",
-      "description": "Як сканувати QR-код і штрихкод із зображення у вашому дизайні Canva та порівняти текст із правильним артикулом. Є фото посилки, на якому можна потренуватися.",
+      "lang": "hi",
+      "nav": "Canva गाइड",
+      "title": "Canva में क्यूआर कोड (QR Code) और बारकोड स्कैन करें",
+      "description": "Canva के अपने डिज़ाइन की तस्वीर से क्यूआर कोड और बारकोड स्कैन करें, फिर उसके टेक्स्ट को सही आइटम नंबर से मिलाएँ। अभ्यास के लिए दो कोड वाले पार्सल की फ़ोटो साथ में है।",
       "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Жовта посилка, заклеєна синьою стрічкою, вигляд згори. На етикетці синій QR-код і штрихкод STOCK-4827, поруч ящик лимонів."
-    },
-    {
-      "source": "pages/he/canva.html",
-      "path": "he/canva-barcode-scanner/index.html",
-      "url": "/he/canva-barcode-scanner/",
-      "group": "canva",
-      "lang": "he",
-      "nav": "מדריך ל-Canva",
-      "title": "סריקת ברקוד וקוד QR מתמונה בתוך Canva",
-      "description": "סריקת ברקוד וקוד QR מתמונה בתוך העיצוב שלכם ב-Canva, והשוואה של הטקסט למספר הפריט הנכון. כולל תמונה של חבילה להורדה, כדי להתאמן עליה צעד אחר צעד.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "חבילה צהובה מלמעלה, סגורה בסרט הדבקה כחול. על התווית קוד QR כחול והברקוד STOCK-4827, ולידה ארגז לימונים."
+      "poster_alt": "ऊपर से दिखता पीला पार्सल, जो नीले टेप से बंद है। लेबल पर नीला क्यूआर कोड और बारकोड STOCK-4827 है, और पास में नींबू की पेटी रखी है।"
     },
     {
       "source": "pages/da/canva.html",
@@ -3898,16 +3910,28 @@
       "poster_alt": "En gul pakke sett ovenfra, lukket med blå teip. På etiketten er det en blå QR-kode og strekkoden STOCK-4827, og ved siden av står en kasse sitroner."
     },
     {
-      "source": "pages/hi/canva.html",
-      "path": "hi/canva-qr-code-scanner/index.html",
-      "url": "/hi/canva-qr-code-scanner/",
+      "source": "pages/bg/canva.html",
+      "path": "bg/skanirane-na-qr-kod-canva/index.html",
+      "url": "/bg/skanirane-na-qr-kod-canva/",
       "group": "canva",
-      "lang": "hi",
-      "nav": "Canva गाइड",
-      "title": "Canva में क्यूआर कोड (QR Code) और बारकोड स्कैन करें",
-      "description": "Canva के अपने डिज़ाइन की तस्वीर से क्यूआर कोड और बारकोड स्कैन करें, फिर उसके टेक्स्ट को सही आइटम नंबर से मिलाएँ। अभ्यास के लिए दो कोड वाले पार्सल की फ़ोटो साथ में है।",
+      "lang": "bg",
+      "nav": "За Canva",
+      "title": "Сканиране на QR код и баркод в дизайн на Canva",
+      "description": "Сканиране на QR код и баркод от изображение във вашия дизайн в Canva и сравняване на текста с правилния артикулен номер. Със снимка на пратка за упражнение.",
       "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "ऊपर से दिखता पीला पार्सल, जो नीले टेप से बंद है। लेबल पर नीला क्यूआर कोड और बारकोड STOCK-4827 है, और पास में नींबू की पेटी रखी है।"
+      "poster_alt": "Жълта пратка, гледана отгоре и облепена със синьо тиксо. На етикета има син QR код и баркод STOCK-4827, а до нея има щайга с лимони."
+    },
+    {
+      "source": "pages/ms/canva.html",
+      "path": "ms/imbas-kod-qr-canva/index.html",
+      "url": "/ms/imbas-kod-qr-canva/",
+      "group": "canva",
+      "lang": "ms",
+      "nav": "Panduan Canva",
+      "title": "Cara imbas kod QR dan kod bar dalam Canva",
+      "description": "Cara imbas kod QR dan kod bar daripada gambar dalam reka bentuk Canva anda, dan bandingkan teksnya dengan nombor item yang betul. Ada foto untuk berlatih.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Bungkusan kuning dilihat dari atas, ditutup dengan pita pelekat biru. Pada labelnya ada kod QR biru dan kod bar STOCK-4827, dan di sebelahnya sekotak lemon."
     },
     {
       "source": "pages/lt/canva.html",
@@ -3980,30 +4004,6 @@
       "description": "Skannaðu QR-kóða og strikamerki af mynd í Canva-hönnuninni þinni og berðu textann saman við rétt vörunúmer. Með mynd af pakka til að æfa sig á.",
       "poster": "/assets/canva-guide.jpg",
       "poster_alt": "Gulur pakki séður ofan frá, lokaður með bláu límbandi. Á miðanum eru blár QR-kóði og strikamerkið STOCK-4827 og við hliðina er kassi af sítrónum."
-    },
-    {
-      "source": "pages/bg/canva.html",
-      "path": "bg/skanirane-na-qr-kod-canva/index.html",
-      "url": "/bg/skanirane-na-qr-kod-canva/",
-      "group": "canva",
-      "lang": "bg",
-      "nav": "За Canva",
-      "title": "Сканиране на QR код и баркод в дизайн на Canva",
-      "description": "Сканиране на QR код и баркод от изображение във вашия дизайн в Canva и сравняване на текста с правилния артикулен номер. Със снимка на пратка за упражнение.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Жълта пратка, гледана отгоре и облепена със синьо тиксо. На етикета има син QR код и баркод STOCK-4827, а до нея има щайга с лимони."
-    },
-    {
-      "source": "pages/ms/canva.html",
-      "path": "ms/imbas-kod-qr-canva/index.html",
-      "url": "/ms/imbas-kod-qr-canva/",
-      "group": "canva",
-      "lang": "ms",
-      "nav": "Panduan Canva",
-      "title": "Cara imbas kod QR dan kod bar dalam Canva",
-      "description": "Cara imbas kod QR dan kod bar daripada gambar dalam reka bentuk Canva anda, dan bandingkan teksnya dengan nombor item yang betul. Ada foto untuk berlatih.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Bungkusan kuning dilihat dari atas, ditutup dengan pita pelekat biru. Pada labelnya ada kod QR biru dan kod bar STOCK-4827, dan di sebelahnya sekotak lemon."
     },
     {
       "source": "pages/af/canva.html",
@@ -4241,6 +4241,26 @@
       "description": "Segítség a QR-kód képről való beolvasásához: fájlformátumok és méretek, több kód egy képen, olvashatatlan kódok, hibaüzenetek, és hogy hol tehet fel kérdést."
     },
     {
+      "source": "pages/uk/support.html",
+      "path": "uk/skanuvaty-qr-kod-z-foto/index.html",
+      "url": "/uk/skanuvaty-qr-kod-z-foto/",
+      "group": "support",
+      "lang": "uk",
+      "nav": "Довідка",
+      "title": "Як сканувати QR-код із фото: довідка й поради",
+      "description": "Як сканувати QR-код із фото: формати й розміри файлів, кілька кодів на одному зображенні, коди, що не читаються, повідомлення про помилки та де запитати."
+    },
+    {
+      "source": "pages/he/support.html",
+      "path": "he/scan-barcode-help/index.html",
+      "url": "/he/scan-barcode-help/",
+      "group": "support",
+      "lang": "he",
+      "nav": "עזרה",
+      "title": "סריקת ברקוד וקוד QR מתמונה: עזרה ופתרונות",
+      "description": "עזרה בסריקת ברקוד וקוד QR מתמונה: סוגי קבצים וגדלים, כמה קודים בתמונה אחת, קודים שלא נקראים, מה אומרות הודעות השגיאה ואיפה אפשר לשאול שאלה או לדווח."
+    },
+    {
       "source": "pages/ro/support.html",
       "path": "ro/scanare-cod-qr-din-imagine/index.html",
       "url": "/ro/scanare-cod-qr-din-imagine/",
@@ -4271,24 +4291,14 @@
       "description": "Jak načíst QR kód z obrázku: formáty a velikosti souborů, více kódů na jednom snímku, kódy, které nejdou přečíst, chybová hlášení a kam napsat dotaz."
     },
     {
-      "source": "pages/uk/support.html",
-      "path": "uk/skanuvaty-qr-kod-z-foto/index.html",
-      "url": "/uk/skanuvaty-qr-kod-z-foto/",
+      "source": "pages/hi/support.html",
+      "path": "hi/scan-qr-code-help/index.html",
+      "url": "/hi/scan-qr-code-help/",
       "group": "support",
-      "lang": "uk",
-      "nav": "Довідка",
-      "title": "Як сканувати QR-код із фото: довідка й поради",
-      "description": "Як сканувати QR-код із фото: формати й розміри файлів, кілька кодів на одному зображенні, коди, що не читаються, повідомлення про помилки та де запитати."
-    },
-    {
-      "source": "pages/he/support.html",
-      "path": "he/scan-barcode-help/index.html",
-      "url": "/he/scan-barcode-help/",
-      "group": "support",
-      "lang": "he",
-      "nav": "עזרה",
-      "title": "סריקת ברקוד וקוד QR מתמונה: עזרה ופתרונות",
-      "description": "עזרה בסריקת ברקוד וקוד QR מתמונה: סוגי קבצים וגדלים, כמה קודים בתמונה אחת, קודים שלא נקראים, מה אומרות הודעות השגיאה ואיפה אפשר לשאול שאלה או לדווח."
+      "lang": "hi",
+      "nav": "मदद",
+      "title": "फ़ोटो से क्यूआर कोड स्कैन कैसे करें: मदद और सुझाव",
+      "description": "फ़ोटो से क्यूआर कोड स्कैन करने में पूरी मदद: फ़ाइल के प्रकार और आकार, एक तस्वीर में कई कोड, न पढ़े जाने वाले कोड, गड़बड़ी के मैसेज का मतलब और यह भी कि अपना सवाल कहाँ पूछें।"
     },
     {
       "source": "pages/da/support.html",
@@ -4321,14 +4331,24 @@
       "description": "Hjelp til å skanne en QR-kode fra et bilde: filformater og størrelser, flere koder på samme bilde, koder som ikke lar seg lese, feilmeldinger og spørsmål."
     },
     {
-      "source": "pages/hi/support.html",
-      "path": "hi/scan-qr-code-help/index.html",
-      "url": "/hi/scan-qr-code-help/",
+      "source": "pages/bg/support.html",
+      "path": "bg/skanirane-na-qr-kod-ot-snimka/index.html",
+      "url": "/bg/skanirane-na-qr-kod-ot-snimka/",
       "group": "support",
-      "lang": "hi",
-      "nav": "मदद",
-      "title": "फ़ोटो से क्यूआर कोड स्कैन कैसे करें: मदद और सुझाव",
-      "description": "फ़ोटो से क्यूआर कोड स्कैन करने में पूरी मदद: फ़ाइल के प्रकार और आकार, एक तस्वीर में कई कोड, न पढ़े जाने वाले कोड, गड़बड़ी के मैसेज का मतलब और यह भी कि अपना सवाल कहाँ पूछें।"
+      "lang": "bg",
+      "nav": "Помощ",
+      "title": "Сканиране на QR код от снимка: помощ и съвети",
+      "description": "Помощ за сканиране на QR код от снимка: формати и размери на файловете, няколко кода наведнъж, кодове, които не се разчитат, съобщения за грешки и въпроси."
+    },
+    {
+      "source": "pages/ms/support.html",
+      "path": "ms/imbas-kod-qr-daripada-gambar/index.html",
+      "url": "/ms/imbas-kod-qr-daripada-gambar/",
+      "group": "support",
+      "lang": "ms",
+      "nav": "Bantuan",
+      "title": "Cara imbas kod QR daripada gambar: bantuan",
+      "description": "Cara imbas kod QR daripada gambar: format dan saiz fail, beberapa kod dalam satu gambar, kod yang tidak dapat dibaca, mesej ralat dan tempat untuk bertanya."
     },
     {
       "source": "pages/lt/support.html",
@@ -4389,26 +4409,6 @@
       "nav": "Hjálp",
       "title": "Skanna QR-kóða af mynd: hjálp og góð ráð",
       "description": "Hjálp við að skanna QR-kóða af mynd: skráarsnið og stærðir, margir kóðar á sömu mynd, kóðar sem ekki tekst að lesa, villuskilaboð og hvar má spyrja."
-    },
-    {
-      "source": "pages/bg/support.html",
-      "path": "bg/skanirane-na-qr-kod-ot-snimka/index.html",
-      "url": "/bg/skanirane-na-qr-kod-ot-snimka/",
-      "group": "support",
-      "lang": "bg",
-      "nav": "Помощ",
-      "title": "Сканиране на QR код от снимка: помощ и съвети",
-      "description": "Помощ за сканиране на QR код от снимка: формати и размери на файловете, няколко кода наведнъж, кодове, които не се разчитат, съобщения за грешки и въпроси."
-    },
-    {
-      "source": "pages/ms/support.html",
-      "path": "ms/imbas-kod-qr-daripada-gambar/index.html",
-      "url": "/ms/imbas-kod-qr-daripada-gambar/",
-      "group": "support",
-      "lang": "ms",
-      "nav": "Bantuan",
-      "title": "Cara imbas kod QR daripada gambar: bantuan",
-      "description": "Cara imbas kod QR daripada gambar: format dan saiz fail, beberapa kod dalam satu gambar, kod yang tidak dapat dibaca, mesej ralat dan tempat untuk bertanya."
     },
     {
       "source": "pages/af/support.html",
