@@ -154,7 +154,7 @@ To add a language:
 
 The tests name each text that is missing, unused or still in English, and each link that leads to another language.
 
-The tests drive the page as a visitor would, in every language:
+The tests drive the page as a visitor would, in every language, and share the cores of the machine:
 
 ```sh
 .venv/bin/python -m pip install -r examples/streamlit/tests/requirements.txt

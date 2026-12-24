@@ -106,7 +106,7 @@ jobs:
             node: "22"
           - runner: ubuntu-24.04
             node: "24"
-          - runner: macos-15
+          - runner: macos-26
             node: "24"
     env:
       NAME: agent-plugin-node${{ matrix.node }}-${{ matrix.runner }}

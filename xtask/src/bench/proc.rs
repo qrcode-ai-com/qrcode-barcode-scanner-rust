@@ -1167,6 +1167,33 @@ struct Supervised {
     lost: bool,
 }
 
+/// How often a program still open for writing is tried again, and the pause
+/// between two tries: a tenth of a second in all.
+const BUSY_TRIES: u32 = 50;
+const BUSY_PAUSE: Duration = Duration::from_millis(2);
+
+/// Start `command`, with the instant just before the start that succeeded.
+///
+/// Linux refuses to run a file that is open for writing. A program the
+/// harness has just written can be in that state although the harness closed
+/// it: a child another thread started meanwhile holds a copy of the
+/// descriptor until its own `exec`. That lasts an instant, so it is tried
+/// again; any other error, or a file that stays busy, is returned.
+fn start(command: &mut Command) -> std::io::Result<(Instant, Child)> {
+    let mut tries = 1;
+    loop {
+        let base = Instant::now();
+        match command.spawn() {
+            Ok(child) => return Ok((base, child)),
+            Err(e) if e.kind() == std::io::ErrorKind::ExecutableFileBusy && tries < BUSY_TRIES => {
+                tries += 1;
+                std::thread::sleep(BUSY_PAUSE);
+            }
+            Err(e) => return Err(e),
+        }
+    }
+}
+
 impl Supervised {
     /// `cpu`: a kernel CPU-time limit (one-shot children).
     fn spawn(command: &mut Command, rss_cap: u64, cpu: Option<Duration>) -> Result<Self, String> {
@@ -1200,13 +1227,12 @@ impl Supervised {
         }
         #[cfg(not(unix))]
         let _ = cpu;
-        let base = Instant::now();
         // the child runs before spawn() returns: a signal meanwhile is held
         // until it is registered (or known never to have started), then
         // acted on with it in the table
         let spawning = live::Spawning::begin();
-        let child = match command.spawn() {
-            Ok(child) => child,
+        let (base, child) = match start(command) {
+            Ok(started) => started,
             Err(e) => {
                 drop(spawning);
                 return Err(format!("spawn: {e}"));
@@ -2523,6 +2549,37 @@ pub(crate) mod tests {
         let server = Server::spawn(command, "window", 64 * MIB).expect("spawn");
         std::thread::sleep(Duration::from_secs(30));
         drop(server);
+    }
+
+    /// A program still open for writing is started as soon as it is closed;
+    /// one that stays open is an error, after a bounded wait. Only Linux
+    /// refuses to run such a file.
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_program_still_being_closed_is_started_once_it_is() {
+        use std::os::unix::fs::PermissionsExt as _;
+        let path = std::env::temp_dir().join(format!("qrscan-busy-test-{}", std::process::id()));
+        std::fs::write(&path, "#!/bin/sh\nexit 7\n").expect("script");
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).expect("chmod");
+        let open = || {
+            std::fs::OpenOptions::new()
+                .append(true)
+                .open(&path)
+                .expect("open for writing")
+        };
+
+        let held = open();
+        let refused = start(&mut Command::new(&path)).expect_err("still open");
+        assert_eq!(refused.kind(), std::io::ErrorKind::ExecutableFileBusy);
+
+        let closing = std::thread::spawn(move || {
+            std::thread::sleep(BUSY_PAUSE * 5);
+            drop(held);
+        });
+        let (_, mut child) = start(&mut Command::new(&path)).expect("closed meanwhile");
+        assert_eq!(child.wait().expect("wait").code(), Some(7));
+        closing.join().expect("the thread that closes it");
+        let _ = std::fs::remove_file(&path);
     }
 
     /// With a fake child: SIGTERM lands while the child already runs but
