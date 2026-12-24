@@ -1,6 +1,6 @@
 [project]
 name = "qrcode-barcode-scanner-nodes"
-version = "0.1.6"
+version = "0.1.7"
 description = """Scan QR codes and barcodes in ComfyUI, on your own machine. Connect an image to Scan QR Codes and Barcodes and run: the node shows every decoded text. Give it the link or the product number you expect, and it says whether each image still holds it. Reads QR Code, Data Matrix, EAN-13, UPC-A, Code 128 and 15 more formats. No upload, no account, no model to download.
 
 Two ready workflows are in the template browser, with a guide in the node help.

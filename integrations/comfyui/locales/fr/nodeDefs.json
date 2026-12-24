@@ -1,0 +1,42 @@
+{
+  "QRCodeAIScanCodes": {
+    "display_name": "Scanner QR code et code-barres",
+    "description": "Lit les QR codes et les codes-barres de chaque image avec le moteur QR Code & Barcode Scanner. Donne les textes lus, le rapport JSON du moteur pour chaque image du lot et le nombre de codes trouvés, et indique si chaque image contient le texte attendu. Rien ne quitte votre machine : le moteur tourne dans le Python de ComfyUI.",
+    "inputs": {
+      "image": {
+        "name": "image",
+        "tooltip": "Les images à lire. Toutes les images du lot sont analysées."
+      },
+      "profile": {
+        "name": "profil",
+        "tooltip": "fast : lit le code et donne une évaluation réduite. frame : lit seulement, sans note. full : lit le code et évalue s’il se scanne facilement (le plus lent)."
+      },
+      "budget_ms": {
+        "name": "limite de temps (ms)",
+        "tooltip": "Temps maximal par image, en millisecondes. 0 signifie sans limite : le résultat ne dépend alors pas de la charge de la machine."
+      },
+      "expected_text": {
+        "name": "texte attendu",
+        "tooltip": "Le texte exact que chaque image doit contenir. Laissez vide pour vérifier seulement que chaque image contient un code."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "textes lus",
+        "tooltip": "Tous les textes lus, un par ligne, dans l’ordre du lot."
+      },
+      "1": {
+        "name": "rapport JSON",
+        "tooltip": "Un tableau JSON avec le rapport du moteur pour chaque image, sans modification."
+      },
+      "2": {
+        "name": "conforme",
+        "tooltip": "Avec un texte attendu : true si chaque image contient un code qui porte exactement ce texte. Sans texte attendu : true si chaque image contient au moins un code."
+      },
+      "3": {
+        "name": "nombre de codes",
+        "tooltip": "Le nombre de codes trouvés dans tout le lot."
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "QRCodeAIScanCodes": {
+    "display_name": "Barkod okuyucu ve QR kod okuyucu",
+    "description": "Her görüntüdeki QR kodlarını ve barkodları QR Code & Barcode Scanner motoruyla okur. Okunan metinleri, gruptaki her görüntü için motorun JSON raporunu ve kod sayısını verir; her görüntüde beklenen metnin bulunup bulunmadığını da gösterir. Hiçbir veri bilgisayarınızdan çıkmaz: motor, ComfyUI’ın Python’ı içinde çalışır.",
+    "inputs": {
+      "image": {
+        "name": "görüntü",
+        "tooltip": "Okunacak görüntüler. Gruptaki her görüntü taranır."
+      },
+      "profile": {
+        "name": "profil",
+        "tooltip": "fast: kodu okur ve kısaltılmış bir değerlendirme yapar. frame: yalnızca okur, puan vermez. full: kodu okur ve ne kadar kolay tarandığını değerlendirir (en yavaşı)."
+      },
+      "budget_ms": {
+        "name": "süre sınırı (ms)",
+        "tooltip": "Görüntü başına süre sınırı, milisaniye olarak. 0 sınırsız demektir; sonuç o zaman bilgisayarın ne kadar meşgul olduğuna bağlı olmaz."
+      },
+      "expected_text": {
+        "name": "beklenen metin",
+        "tooltip": "Her görüntüde bulunması gereken metnin tam hali. Yalnızca her görüntüde bir kod olup olmadığına bakmak için boş bırakın."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "okunan metinler",
+        "tooltip": "Okunan bütün metinler, her satırda bir tane, gruptaki sırayla."
+      },
+      "1": {
+        "name": "JSON raporu",
+        "tooltip": "Motorun her görüntü için verdiği raporu değiştirmeden içeren bir JSON dizisi."
+      },
+      "2": {
+        "name": "eşleşme",
+        "tooltip": "Beklenen metin varsa: her görüntüde tam olarak bu metni taşıyan bir kod bulunduğunda true. Beklenen metin yoksa: her görüntüde en az bir kod bulunduğunda true."
+      },
+      "3": {
+        "name": "kod sayısı",
+        "tooltip": "Bütün grupta bulunan kodların sayısı."
+      }
+    }
+  }
+}

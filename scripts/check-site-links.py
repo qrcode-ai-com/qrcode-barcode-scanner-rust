@@ -133,6 +133,7 @@ SHORTER = {
         ALL - GUIDES - HOME, "Zapier refuses a link in the description of an integration"),
     "integrations/agent-plugin/claude-directory/skills/qrcode-barcode-scanner/SKILL.md": (
         ALL - SCANNERS, "the directory takes no promotion in the instructions of a plugin"),
+    "integrations/comfyui/web/docs/QRCodeAIScanCodes/fa.md": (ALL - HOME, "QR Code AI has no page in Persian"),
     "distribution/publisher/pages/privacy.html": (ALL - HOME, "a privacy statement"),
     "distribution/publisher/pages/terms.html": (ALL - HOME, "the licences of the software"),
 }
@@ -152,7 +153,8 @@ SEVERAL = {
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
 BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/texts/*.json",
-           "examples/streamlit/texts/*.json", "integrations/joomla/listing/*.md")
+           "examples/streamlit/texts/*.json", "integrations/joomla/listing/*.md",
+           "integrations/comfyui/web/docs/QRCodeAIScanCodes/*.md")
 # A folder where each language has its own folder.
 BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html",
              "docs/python-site/*/*.md")

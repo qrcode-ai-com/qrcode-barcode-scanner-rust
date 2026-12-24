@@ -1,0 +1,42 @@
+{
+  "QRCodeAIScanCodes": {
+    "display_name": "Lettore QR code e codici a barre",
+    "description": "Legge i QR code e i codici a barre di ogni immagine con il motore QR Code & Barcode Scanner. Restituisce i testi letti, il rapporto JSON del motore per ogni immagine del batch e il numero di codici, e indica se ogni immagine contiene il testo atteso. Nulla esce dal tuo computer: il motore gira dentro il Python di ComfyUI.",
+    "inputs": {
+      "image": {
+        "name": "immagine",
+        "tooltip": "Le immagini da leggere. Vengono scansionate tutte le immagini del batch."
+      },
+      "profile": {
+        "name": "profilo",
+        "tooltip": "fast: legge il codice e dà una valutazione ridotta. frame: legge soltanto, senza punteggio. full: legge il codice e valuta se è facile da scansionare (il più lento)."
+      },
+      "budget_ms": {
+        "name": "limite di tempo (ms)",
+        "tooltip": "Tempo massimo per immagine, in millisecondi. 0 significa nessun limite: così il risultato non dipende da quanto è occupato il computer."
+      },
+      "expected_text": {
+        "name": "testo atteso",
+        "tooltip": "Il testo esatto che ogni immagine deve contenere. Lascialo vuoto per controllare solo che in ogni immagine ci sia un codice."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "testi letti",
+        "tooltip": "Tutti i testi letti, uno per riga, nell’ordine del batch."
+      },
+      "1": {
+        "name": "rapporto JSON",
+        "tooltip": "Un array JSON con il rapporto del motore per ogni immagine, senza modifiche."
+      },
+      "2": {
+        "name": "corrisponde",
+        "tooltip": "Con un testo atteso: true se ogni immagine contiene un codice con esattamente quel testo. Senza testo atteso: true se ogni immagine contiene almeno un codice."
+      },
+      "3": {
+        "name": "numero di codici",
+        "tooltip": "Il numero di codici trovati in tutto il batch."
+      }
+    }
+  }
+}

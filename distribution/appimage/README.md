@@ -117,6 +117,8 @@ bash distribution/appimage/build.sh x86_64 /path/to/inputs out
 
 [build.sh](build.sh) checks the SHA-256 of each input and of the program, compiles nothing, and gives the same bytes at each run. [The workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/appimage.yml) builds both architectures twice, validates the desktop entry and the AppStream description, then scans the label with [judge.sh](judge.sh) on the runner and on Alpine, Debian, AlmaLinux 8, Ubuntu 22.04 and Fedora, without network.
 
+The desktop entry and the AppStream description carry the name, a summary, three paragraphs and the search words in 38 languages besides English. A software centre shows the ones of its user. Keep three paragraphs or more in each language: AppStream drops a shorter one, and the workflow fails if that happens.
+
 ## What it reads
 
 <p align="center">
