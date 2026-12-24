@@ -44,8 +44,8 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 </figcaption>
 </figure>
 
-<h2 id="containers">Konteinerbilder</h2>
-<p>Konteinerbildet kjører <code>qrscan</code> på Linux AMD64 og ARM64 uten annen installasjon. Det er det
+<h2 id="containers">Containerbilder</h2>
+<p>Containerbildet kjører <code>qrscan</code> på Linux AMD64 og ARM64 uten annen installasjon. Det er det
 samme på alle tre adressene, så velg registeret serverne dine allerede bruker. Sidene er på engelsk.</p>
 <ul class="packages">
 <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
@@ -53,7 +53,7 @@ samme på alle tre adressene, så velg registeret serverne dine allerede bruker.
 <li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
 </ul>
 <p>Vil du ta imot bilder over HTTP, bruker du
-<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP-konteineren</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP-containeren</a>
 (side på engelsk). <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner/docker">Docker-veiledningen på
 norsk</a> viser hvordan du kobler til en mappe og leser rapporten.</p>
 

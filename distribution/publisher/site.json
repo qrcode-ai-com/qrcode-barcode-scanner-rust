@@ -452,7 +452,7 @@
         "contents": "På denne side",
         "language": "Sprog",
         "footer": [
-          "{product} er open source. Koden ligger i <a href=\"{readme}\">arkivet på GitHub</a>, og dette websted bygges fra mappen <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "{product} er open source. Koden ligger i <a href=\"{readme}\">kodearkivet på GitHub</a>, og dette websted bygges fra mappen <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "De juridiske tekster findes kun på engelsk: <a href=\"/terms/\" hreflang=\"en\">Licenser</a> · <a href=\"/privacy/\" hreflang=\"en\">Privatliv</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Dette websted bruger ingen cookies, tæller ikke besøg og kører ingen scripts."
         ]
@@ -779,7 +779,7 @@
         "contents": "Á þessari síðu",
         "language": "Tungumál",
         "footer": [
-          "{product} er opinn hugbúnaður. Kóðinn er í <a href=\"{readme}\">hirslunni á GitHub</a> og þessi vefur er búinn til úr möppunni <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "{product} er opinn hugbúnaður. Kóðinn er í <a href=\"{readme}\">kóðasafninu á GitHub</a> og þessi vefur er búinn til úr möppunni <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Lagalegir textar eru aðeins til á ensku: <a href=\"/terms/\" hreflang=\"en\">Leyfi</a> · <a href=\"/privacy/\" hreflang=\"en\">Persónuvernd</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Þessi vefur notar engar vafrakökur, telur ekki heimsóknir og keyrir engar skriftur."
         ]
@@ -1361,7 +1361,7 @@
       ],
       "product": "Cititor de coduri QR și coduri de bare",
       "card": "/assets/card.jpg",
-      "card_alt": "Masă de piață de un verde aprins, văzută de sus. Printre lime, busuioc, sparanghel, salată și o ridiche sunt cinci coduri: un cod de bare pe abțibildul de pe lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un cartonaș roșu cu busuioc, încă un cod de bare și un cod Aztec pe un bon.",
+      "card_alt": "Tarabă din piață, verde aprins, văzută de sus. Printre lime, busuioc, sparanghel, salată și o ridiche sunt cinci coduri: un cod de bare pe abțibildul de pe lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un cartonaș roșu cu busuioc, încă un cod de bare și un cod Aztec pe un bon.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -1389,7 +1389,7 @@
       "pictures": {
         "market": {
           "src": "/assets/market.webp",
-          "alt": "Masă de piață de un verde aprins, văzută de sus. Printre lime, busuioc, sparanghel, salată și o ridiche sunt cinci coduri: un cod de bare pe abțibildul de pe lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un cartonaș roșu cu busuioc, încă un cod de bare și un cod Aztec pe un bon."
+          "alt": "Tarabă din piață, verde aprins, văzută de sus. Printre lime, busuioc, sparanghel, salată și o ridiche sunt cinci coduri: un cod de bare pe abțibildul de pe lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un cartonaș roșu cu busuioc, încă un cod de bare și un cod Aztec pe un bon."
         },
         "qr": {
           "src": "/assets/scene-concert.webp",
@@ -1405,7 +1405,7 @@
         },
         "label": {
           "src": "/assets/scene-market.webp",
-          "alt": "Etichetă de pesto cu un cod QR și un bon cu un cod de bare, pe o masă verde de piață."
+          "alt": "Etichetă de pesto cu un cod QR și un bon cu un cod de bare, pe o tarabă verde din piață."
         },
         "extension": {
           "src": "/assets/firefox.webp",
@@ -1425,7 +1425,7 @@
         },
         "report": {
           "src": "/assets/report.webp",
-          "alt": "Extensia arată în stânga o fotografie cu o masă de piață, iar în dreapta cele cinci coduri găsite, fiecare cu formatul și textul lui."
+          "alt": "Extensia arată în stânga o fotografie cu o tarabă din piață, iar în dreapta cele cinci coduri găsite, fiecare cu formatul și textul lui."
         }
       }
     },
@@ -1569,7 +1569,7 @@
         },
         "agents": {
           "src": "/assets/agents.webp",
-          "alt": "Rumen paket s QR kodo in črtno kodo, vprašanje o kodah in vrednosti, ki ju je vrnilo orodje scan_image."
+          "alt": "Rumen paket s QR kodo in črtno kodo, vprašanje o kodah in dve vrednosti, ki ju je vrnilo orodje scan_image."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -1577,7 +1577,7 @@
         },
         "report": {
           "src": "/assets/report.webp",
-          "alt": "Razširitev na levi prikazuje fotografijo tržnične mize, na desni pa pet najdenih kod, vsako z obliko in besedilom."
+          "alt": "Razširitev na levi prikazuje fotografijo tržnične mize, na desni pa pet najdenih kod, vsako z obliko zapisa in besedilom."
         }
       }
     },
@@ -2200,7 +2200,7 @@
       "product": "Сканер QR-кодів і штрихкодів",
       "short": "Сканер QR і штрихкодів",
       "card": "/assets/card.jpg",
-      "card_alt": "Яскраво-зелений ринковий стіл, вигляд згори. Серед лаймів, базиліку, спаржі, салату й редиски видно п’ять кодів: штрихкод на наліпці лайма, QR-код на етикетці песто, Data Matrix на червоній картці з базиліком, ще один штрихкод і код Aztec на чеку.",
+      "card_alt": "Яскраво-зелений стіл на ринку, вигляд згори. Серед лаймів, базиліку, спаржі, салату й редиски видно п’ять кодів: штрихкод на наліпці лайма, QR-код на етикетці песто, Data Matrix на червоній картці з базиліком, ще один штрихкод і код Aztec на чеку.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -2228,7 +2228,7 @@
       "pictures": {
         "market": {
           "src": "/assets/market.webp",
-          "alt": "Яскраво-зелений ринковий стіл, вигляд згори. Серед лаймів, базиліку, спаржі, салату й редиски видно п’ять кодів: штрихкод на наліпці лайма, QR-код на етикетці песто, Data Matrix на червоній картці з базиліком, ще один штрихкод і код Aztec на чеку."
+          "alt": "Яскраво-зелений стіл на ринку, вигляд згори. Серед лаймів, базиліку, спаржі, салату й редиски видно п’ять кодів: штрихкод на наліпці лайма, QR-код на етикетці песто, Data Matrix на червоній картці з базиліком, ще один штрихкод і код Aztec на чеку."
         },
         "qr": {
           "src": "/assets/scene-concert.webp",
@@ -2244,7 +2244,7 @@
         },
         "label": {
           "src": "/assets/scene-market.webp",
-          "alt": "Етикетка песто з QR-кодом і чек зі штрихкодом на зеленому ринковому столі."
+          "alt": "Етикетка песто з QR-кодом і чек зі штрихкодом на зеленому столі на ринку."
         },
         "extension": {
           "src": "/assets/firefox.webp",
@@ -2264,7 +2264,7 @@
         },
         "report": {
           "src": "/assets/report.webp",
-          "alt": "Розширення показує фото ринкового столу з одного боку та п’ять знайдених кодів з іншого, кожен із форматом і текстом."
+          "alt": "Розширення показує фото столу на ринку з одного боку та п’ять знайдених кодів з іншого, кожен із форматом і текстом."
         }
       }
     },
@@ -3264,7 +3264,7 @@
       "group": "home",
       "lang": "sr",
       "nav": "Početna",
-      "title": "Bar kod čitač i QR skener, besplatno i otvoreno",
+      "title": "Besplatan bar kod čitač i QR skener otvorenog koda",
       "description": "Bar kod čitač i QR skener, besplatno i sa otvorenim kodom. Čita kodove sa fotografije, snimka ekrana ili etikete, u pregledaču i u vašoj aplikaciji."
     },
     {

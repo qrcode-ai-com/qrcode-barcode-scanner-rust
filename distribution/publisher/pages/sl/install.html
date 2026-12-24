@@ -6,8 +6,7 @@ nameščati? Odprite <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-ko
 kode</a> ali <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod">spletni bralnik QR kode</a>.</p>
 
 <h2 id="command-line">Ukazna vrstica za macOS, Linux in Windows</h2>
-<p>Ti paketi namestijo ukaz <code>qrscan</code>. Ta prebere sliko in izpiše poročilo JSON z obliko in
-besedilom vsake kode. Povezane strani so v angleščini.</p>
+<p>Ti paketi namestijo ukaz <code>qrscan</code>. Ta prebere sliko in izpiše poročilo JSON z obliko zapisa in besedilom vsake kode. Povezane strani so v angleščini.</p>
 <ul class="packages">
 <li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew za macOS in Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
 <li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop za Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
@@ -32,7 +31,7 @@ vrstice</a>.</p>
 
 <h3 id="first-scan">Preizkusite namestitev na eni fotografiji</h3>
 <p>Fotografija, ki jo prenesete, prikazuje paket z dvema kodama na nalepki. Konec ukaza z orodjem
-<code>jq</code> obdrži samo obliko in besedilo vsake kode.</p>
+<code>jq</code> obdrži samo obliko zapisa in besedilo vsake kode.</p>
 <pre tabindex="0" aria-label="Ukazi, ki preberejo fotografijo paketa, in njihov rezultat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

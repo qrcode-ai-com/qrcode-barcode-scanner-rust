@@ -25,7 +25,7 @@ texta hvers kóða. Síðurnar sem vísað er á eru á ensku.</p>
 <p>Pakkar og gátsummur fyrir hvert kerfi eru á
 <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">útgáfusíðunni</a>
 (á ensku). <a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>
-(á ensku) sýnir hvaða útgáfu nokkrar af þessum hirslum bjóða núna. Tvennar leiðbeiningar á íslensku útskýra
+(á ensku) sýnir hvaða útgáfu nokkur af þessum pakkasöfnum bjóða núna. Tvennar leiðbeiningar á íslensku útskýra
 valkostina: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/cli">lesa QR-kóða í
 skipanalínunni</a> og <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/cli">lesa strikamerki í
 skipanalínunni</a>.</p>
@@ -46,7 +46,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 </figure>
 
 <h2 id="containers">Gámamyndir</h2>
-<p>Gámamyndin keyrir <code>qrscan</code> á Linux AMD64 og ARM64 án annarrar uppsetningar. Hún er eins á öllum
+<p>Gámamyndin (container image) keyrir <code>qrscan</code> á Linux AMD64 og ARM64 án annarrar uppsetningar. Hún er eins á öllum
 þremur slóðunum, svo þú velur þann stað sem þjónarnir þínir nota nú þegar. Síðurnar eru á ensku.</p>
 <ul class="packages">
 <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
@@ -81,12 +81,12 @@ sótt vafrapakkann frá
 eða <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>
 án þýðingarskrefs (á ensku).</p>
 
-<h2 id="agents">Gervigreindarþjarkar</h2>
+<h2 id="agents">Gervigreindarfulltrúar</h2>
 <p>Með MCP-þjóni eða færni (skill) les gervigreindin kóðana á myndum sem eru í tölvunni þinni. Síðurnar sem
 vísað er á eru á ensku.</p>
 <ul class="packages">
 <li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP-þjónn</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Færni fyrir alla forritunarþjarka</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Færni fyrir alla forritunarfulltrúa</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
 <li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Færni, frá Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
 <li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Viðbót fyrir Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
 </ul>
