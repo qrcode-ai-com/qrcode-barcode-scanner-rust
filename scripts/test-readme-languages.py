@@ -44,14 +44,15 @@ LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deut
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
              ('id', 'Bahasa Indonesia', 'id-ID'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
              ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'), ('ar', 'العربية', 'ar-AE'),
-             ('ms', 'Bahasa Melayu', 'ms-MY'), ('ca', 'Català', 'ca-ES'), ('cs', 'Čeština', 'cs-CZ'),
-             ('da', 'Dansk', 'da-DK'), ('is', 'Íslenska', 'is-IS'), ('lt', 'Lietuvių', 'lt-LT'),
-             ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'), ('nb', 'Norsk bokmål', 'no-NO'),
-             ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'), ('sk', 'Slovenčina', 'sk-SK'),
-             ('sl', 'Slovenščina', 'sl-SI'), ('sr', 'Srpski', 'sr-RS'), ('fi', 'Suomi', 'fi-FI'),
-             ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'), ('tr', 'Türkçe', 'tr-TR'),
-             ('el', 'Ελληνικά', 'el-GR'), ('bg', 'Български', 'bg-BG'), ('uk', 'Українська', 'uk-UA'),
-             ('he', 'עברית', 'he-IL'), ('hi', 'हिन्दी', 'hi-IN'), ('th', 'ไทย', 'th-TH'), ('zh-TW', '繁體中文', 'zh-TW'))
+             ('af', 'Afrikaans', 'af-ZA'), ('ms', 'Bahasa Melayu', 'ms-MY'), ('ca', 'Català', 'ca-ES'),
+             ('cs', 'Čeština', 'cs-CZ'), ('da', 'Dansk', 'da-DK'), ('is', 'Íslenska', 'is-IS'),
+             ('lt', 'Lietuvių', 'lt-LT'), ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'),
+             ('nb', 'Norsk bokmål', 'no-NO'), ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'),
+             ('sk', 'Slovenčina', 'sk-SK'), ('sl', 'Slovenščina', 'sl-SI'), ('sr', 'Srpski', 'sr-RS'),
+             ('fi', 'Suomi', 'fi-FI'), ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'),
+             ('tr', 'Türkçe', 'tr-TR'), ('el', 'Ελληνικά', 'el-GR'), ('bg', 'Български', 'bg-BG'),
+             ('uk', 'Українська', 'uk-UA'), ('he', 'עברית', 'he-IL'), ('hi', 'हिन्दी', 'hi-IN'),
+             ('ta', 'தமிழ்', 'ta-IN'), ('th', 'ไทย', 'th-TH'), ('zh-TW', '繁體中文', 'zh-TW'))
 RIGHT_TO_LEFT = ('ar', 'he')
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
@@ -70,7 +71,7 @@ ENGLISH = frozenset('the and with your you this that from which when what how ar
 ENGLISH_PAIR = frozenset('is it of for not to each has have does can by or be only one all any read install '
                          'files library command license'.split())
 # Words of the two lists that are also words of the language.
-SHARED = {'nl': {'is', 'of'}, 'hu': {'is', 'be'}, 'ro': {'are'}}
+SHARED = {'nl': {'is', 'of'}, 'af': {'is', 'of'}, 'hu': {'is', 'be'}, 'ro': {'are'}}
 
 
 def path_of(code):
