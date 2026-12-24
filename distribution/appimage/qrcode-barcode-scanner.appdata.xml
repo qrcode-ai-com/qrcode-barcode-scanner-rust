@@ -26,7 +26,7 @@
   <name xml:lang="lt">QR kodų ir brūkšninių kodų skaitytuvas</name>
   <name xml:lang="ms">Pengimbas kod QR dan kod bar</name>
   <name xml:lang="nb">QR-kodeskanner og strekkodeleser</name>
-  <name xml:lang="nl">QR-code scanner en barcode scanner</name>
+  <name xml:lang="nl">QR-codescanner en barcodescanner</name>
   <name xml:lang="pl">Skaner kodów QR i kodów kreskowych</name>
   <name xml:lang="pt-BR">Leitor de QR Code e código de barras</name>
   <name xml:lang="ro">Scanner de coduri QR și coduri de bare</name>
@@ -125,7 +125,7 @@
     <p xml:lang="da">Den genkender koder på varer (EAN-13, EAN-8, UPC-A, UPC-E) og på etiketter (Code 128, Code 39, ITF, GS1 DataBar). Afslutningskoden fortæller et script, om der blev fundet en kode: 0 for en kode, 1 for ingen, 2 for en fil, der ikke kan læses.</p>
     <p xml:lang="da">Åbn en ny terminal, og scan et billede: ./qrcode-barcode-scanner-*.AppImage --pretty foto.jpg</p>
     <p xml:lang="de">qrscan liest QR-Codes, Data Matrix, Aztec, PDF417 und Barcodes aus einem Bild und gibt einen JSON-Bericht mit Format, Text und Position jedes Codes aus. Unterstützt werden PNG, JPEG, WebP und GIF. Ihre Bilder bleiben auf Ihrem Computer.</p>
-    <p xml:lang="de">Gelesen werden Produktcodes (EAN-13, EAN-8, UPC-A, UPC-E) und übliche Etiketten (Code 128, Code 39, ITF, GS1 DataBar). Der Rückgabewert sagt einem Skript, ob ein Code gefunden wurde: 0 für einen Code, 1 für keinen, 2 für eine unlesbare Datei.</p>
+    <p xml:lang="de">Gelesen werden Produktcodes (EAN-13, EAN-8, UPC-A, UPC-E) und Codes auf Etiketten (Code 128, Code 39, ITF, GS1 DataBar). Der Rückgabewert sagt einem Skript, ob ein Code gefunden wurde: 0 für einen Code, 1 für keinen, 2 für eine unlesbare Datei.</p>
     <p xml:lang="de">Öffnen Sie ein neues Terminal und scannen Sie ein Bild: ./qrcode-barcode-scanner-*.AppImage --pretty foto.jpg</p>
     <p xml:lang="el">Το qrscan διαβάζει QR code, Data Matrix, Aztec, PDF417 και barcode από μια εικόνα και εμφανίζει μια αναφορά JSON με τον τύπο, το κείμενο και τη θέση κάθε κωδικού. Διαβάζει αρχεία PNG, JPEG, WebP και GIF, και οι εικόνες σας μένουν στον υπολογιστή σας.</p>
     <p xml:lang="el">Αναγνωρίζει τους κωδικούς των προϊόντων (EAN-13, EAN-8, UPC-A, UPC-E) και των ετικετών (Code 128, Code 39, ITF, GS1 DataBar). Ο κωδικός εξόδου λέει σε ένα script αν βρέθηκε κωδικός: 0 αν υπάρχει, 1 αν δεν υπάρχει κανένας, 2 αν το αρχείο δεν διαβάζεται.</p>
@@ -306,9 +306,9 @@
     <keyword xml:lang="el">γραμμωτός κώδικας</keyword>
     <keyword xml:lang="el">σάρωση qr code</keyword>
     <keyword xml:lang="es">barcode</keyword>
-    <keyword xml:lang="es">codigo de barras</keyword>
-    <keyword xml:lang="es">escaner qr</keyword>
-    <keyword xml:lang="es">lector codigo de barras</keyword>
+    <keyword xml:lang="es">código de barras</keyword>
+    <keyword xml:lang="es">escáner qr</keyword>
+    <keyword xml:lang="es">lector código de barras</keyword>
     <keyword xml:lang="es">lector qr</keyword>
     <keyword xml:lang="es">qr code</keyword>
     <keyword xml:lang="es">qrcode</keyword>
@@ -418,8 +418,8 @@
     <keyword xml:lang="pl">skaner kodów kreskowych</keyword>
     <keyword xml:lang="pl">skaner kodów qr</keyword>
     <keyword xml:lang="pt-BR">barcode</keyword>
-    <keyword xml:lang="pt-BR">codigo de barras</keyword>
-    <keyword xml:lang="pt-BR">leitor codigo de barras</keyword>
+    <keyword xml:lang="pt-BR">código de barras</keyword>
+    <keyword xml:lang="pt-BR">leitor código de barras</keyword>
     <keyword xml:lang="pt-BR">leitor de qr code</keyword>
     <keyword xml:lang="pt-BR">ler qr code</keyword>
     <keyword xml:lang="pt-BR">qr code</keyword>
