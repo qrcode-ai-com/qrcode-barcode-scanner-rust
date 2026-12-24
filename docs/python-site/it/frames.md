@@ -111,7 +111,7 @@ Per risparmiare tempo, indica i formati che ti aspetti con `formats=["qr_code"]`
 | `fast` | un file caricato, quando il tempo conta | 800 ms |
 | `frame` (predefinito per `scan_frame`) | un’immagine della fotocamera tra molte, senza voto | 80 ms |
 
-`budget_ms` sostituisce il tempo del profilo, e `budget_ms=0` toglie il limite, come negli esempi di questa pagina. In un ciclo dal vivo tieni gli 80 ms del profilo `frame`: un codice mancato in un’immagine può essere letto nella successiva.
+`budget_ms` sostituisce il tempo del profilo, e `budget_ms=0` toglie il limite, come negli esempi di questa pagina. In un ciclo in tempo reale tieni gli 80 ms del profilo `frame`: un codice mancato in un’immagine può essere letto nella successiva.
 
 Il pacchetto non apre la fotocamera: le immagini le fornisce il tuo programma. Per vedere come si comporta una lettura dal vivo prima di scrivere la tua, apri la fotocamera del computer nel [lettore QR code online](https://qrcode-ai.com/it-IT/lettore-qr-code) o nel [lettore di codici a barre online](https://qrcode-ai.com/it-IT/lettore-codice-barre).
 

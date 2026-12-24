@@ -76,7 +76,7 @@ Mit Pillow löst `convert("RGBA")` das Problem. Ein OpenCV-Bild ist ein NumPy-Ar
 
 ## Einen Videostrom ohne Wiederholungen lesen
 
-Eine Kamera zeigt dasselbe Etikett auf vielen Bildern. Merke dir nach Format und Bytes, was du schon gelesen hast, und reagiere nur einmal:
+Eine Kamera zeigt dasselbe Etikett auf vielen Bildern. Merke dir Format und Bytes der Codes, die du schon gelesen hast, und reagiere nur einmal:
 
 ```python
 empty = Image.new("RGBA", frame.size, "white")

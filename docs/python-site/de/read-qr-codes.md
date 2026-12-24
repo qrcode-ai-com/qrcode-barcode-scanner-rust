@@ -2,7 +2,7 @@
 english: fe4135b542fc
 myst:
   html_meta:
-    description: QR-Code scannen mit Python, aus einem Bild und ohne Internet. Du bekommst den Text, Name und Passwort eines WLANs und die vier Ecken des Codes in Pixeln.
+    description: QR-Code scannen mit Python, aus einem Bild und ohne Internet. Du bekommst den Text, den Namen und das Passwort eines WLANs und die vier Ecken des Codes in Pixeln.
 ---
 
 # QR-Code scannen mit Python, aus einem Bild

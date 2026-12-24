@@ -115,6 +115,6 @@ Pour gagner du temps, nommez les formats attendus avec `formats=["qr_code"]`, ou
 
 Le paquet n’ouvre pas de caméra : c’est votre programme qui fournit les images. Pour voir comment se comporte un scan en direct avant d’écrire le vôtre, ouvrez la caméra de votre ordinateur dans le [scanner QR code en ligne](https://qrcode-ai.com/fr-FR/scanner-qr-code) ou dans le [scanner de codes-barres en ligne](https://qrcode-ai.com/fr-FR/scanner-code-barres).
 
-Un scanner caméra terminé aide à régler le vôtre. Sur un téléphone, l’[application de scan QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app) et l’[application de scan de codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/app) posent une étiquette sur chaque code visible, jusqu’à 16 à la fois.
+Un scanner caméra prêt à l’emploi aide à régler le vôtre. Sur un téléphone, l’[application de scan QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app) et l’[application de scan de codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/app) posent une étiquette sur chaque code visible, jusqu’à 16 à la fois.
 
 Pour filmer un code dont vous connaissez le texte, [créez un QR code](https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code) ou [créez un code-barres](https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres). [QR Code AI](https://qrcode-ai.com/fr-FR) explique aussi le paquet dans deux guides courts, [les QR codes en Python](https://qrcode-ai.com/fr-FR/scanner-qr-code/sdk/python) et [les codes-barres en Python](https://qrcode-ai.com/fr-FR/scanner-code-barres/sdk/python).

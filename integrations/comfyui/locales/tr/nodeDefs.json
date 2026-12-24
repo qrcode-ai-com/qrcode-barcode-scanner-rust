@@ -17,7 +17,7 @@
       },
       "expected_text": {
         "name": "beklenen metin",
-        "tooltip": "Her görüntüde bulunması gereken metnin tam hali. Yalnızca her görüntüde bir kod olup olmadığına bakmak için boş bırakın."
+        "tooltip": "Her görüntüde bulunması gereken metnin tam hâli. Yalnızca her görüntüde bir kod olup olmadığına bakmak için boş bırakın."
       }
     },
     "outputs": {

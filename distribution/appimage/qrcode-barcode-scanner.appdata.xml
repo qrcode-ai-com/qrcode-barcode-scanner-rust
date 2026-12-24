@@ -17,7 +17,7 @@
   <name xml:lang="fr">Scanner QR code et code-barres</name>
   <name xml:lang="he">סורק קוד QR וברקוד</name>
   <name xml:lang="hi">क्यूआर कोड स्कैनर और बारकोड स्कैनर</name>
-  <name xml:lang="hu">QR-kód olvasó és vonalkód olvasó</name>
+  <name xml:lang="hu">QR-kód-olvasó és vonalkódolvasó</name>
   <name xml:lang="id">Pemindai QR code dan barcode</name>
   <name xml:lang="is">QR-kóðaskanni og strikamerkjaskanni</name>
   <name xml:lang="it">Lettore QR code e codice a barre</name>
@@ -145,7 +145,7 @@
     <p xml:lang="hi">qrscan किसी इमेज से क्यूआर कोड, Data Matrix, Aztec, PDF417 और बारकोड पढ़ता है, फिर हर कोड का प्रकार, टेक्स्ट और जगह JSON रिपोर्ट में दिखाता है। यह PNG, JPEG, WebP और GIF फ़ाइलें पढ़ता है, और आपकी इमेज आपके कंप्यूटर पर ही रहती हैं।</p>
     <p xml:lang="hi">यह सामान के कोड (EAN-13, EAN-8, UPC-A, UPC-E) और लेबल के कोड (Code 128, Code 39, ITF, GS1 DataBar) पहचानता है। एग्ज़िट कोड से स्क्रिप्ट को पता चलता है कि कोड मिला या नहीं: कोड मिलने पर 0, कोई कोड न होने पर 1, फ़ाइल न पढ़ी जा सके तो 2।</p>
     <p xml:lang="hi">नया टर्मिनल खोलें और कोई इमेज स्कैन करें: ./qrcode-barcode-scanner-*.AppImage --pretty photo.jpg</p>
-    <p xml:lang="hu">A qrscan kiolvassa a képen lévő QR-kódokat, Data Matrix, Aztec és PDF417 kódokat, valamint a vonalkódokat, majd JSON-jelentést ír minden kód típusával, szövegével és helyével. PNG-, JPEG-, WebP- és GIF-fájlokat olvas, a képek pedig a saját gépeden maradnak.</p>
+    <p xml:lang="hu">A qrscan kiolvassa a képen lévő QR-kódokat, Data Matrix-, Aztec- és PDF417-kódokat, valamint a vonalkódokat, majd JSON-jelentést ír minden kód típusával, szövegével és helyével. PNG-, JPEG-, WebP- és GIF-fájlokat olvas, a képek pedig a saját gépeden maradnak.</p>
     <p xml:lang="hu">Felismeri a termékek kódjait (EAN-13, EAN-8, UPC-A, UPC-E) és a címkék kódjait (Code 128, Code 39, ITF, GS1 DataBar). A kilépési kód megmondja a szkriptnek, hogy volt-e találat: 0, ha van kód, 1, ha nincs, 2, ha a fájl nem olvasható.</p>
     <p xml:lang="hu">Nyiss egy új terminált, és olvass be egy képet: ./qrcode-barcode-scanner-*.AppImage --pretty foto.jpg</p>
     <p xml:lang="id">qrscan membaca QR code, Data Matrix, Aztec, PDF417, dan barcode dari sebuah gambar, lalu menampilkan laporan JSON berisi format, teks, dan posisi setiap kode. Berkas PNG, JPEG, WebP, dan GIF bisa dibaca, dan gambar Anda tetap berada di komputer Anda.</p>
@@ -411,12 +411,12 @@
     <keyword xml:lang="nl">qrcode</keyword>
     <keyword xml:lang="nl">streepjescode</keyword>
     <keyword xml:lang="pl">barcode</keyword>
-    <keyword xml:lang="pl">czytnik kodow qr</keyword>
+    <keyword xml:lang="pl">czytnik kodów qr</keyword>
     <keyword xml:lang="pl">kod kreskowy</keyword>
     <keyword xml:lang="pl">qr code</keyword>
     <keyword xml:lang="pl">qrcode</keyword>
-    <keyword xml:lang="pl">skaner kodow kreskowych</keyword>
-    <keyword xml:lang="pl">skaner kodow qr</keyword>
+    <keyword xml:lang="pl">skaner kodów kreskowych</keyword>
+    <keyword xml:lang="pl">skaner kodów qr</keyword>
     <keyword xml:lang="pt-BR">barcode</keyword>
     <keyword xml:lang="pt-BR">codigo de barras</keyword>
     <keyword xml:lang="pt-BR">leitor codigo de barras</keyword>

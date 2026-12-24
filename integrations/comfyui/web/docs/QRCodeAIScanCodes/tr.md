@@ -24,7 +24,7 @@ Parantez içindeki ad, API’de kullanılan addır.
 - **görüntü** (`image`)<br>Bir görüntü veya bir görüntü grubu.
 - **profil** (`profile`)<br>`fast` çoğu görüntüye, `full` sanatsal QR kodlarına uygundur. `frame` puan vermeden okur.
 - **süre sınırı (ms)** (`budget_ms`)<br>Görüntü başına en uzun süre. 0 sınırsız demektir.
-- **beklenen metin** (`expected_text`)<br>İsteğe bağlı. Her görüntüde bulunması gereken metnin tam hali.
+- **beklenen metin** (`expected_text`)<br>İsteğe bağlı. Her görüntüde bulunması gereken metnin tam hâli.
 - **okunan metinler** (`texts`)<br>Her satırda bir metin, gruptaki sırayla.
 - **JSON raporu** (`report_json`)<br>Her görüntünün tam raporu.
 - **eşleşme** (`matches`)<br>Her görüntüde beklenen metin varsa `true`. Beklenen metin boşsa görüntü başına bir kod yeter.
@@ -39,7 +39,7 @@ Parantez içindeki ad, API’de kullanılan addır.
 ## Sonuç beklediğiniz gibi değilse
 
 - **`no code found`**: hiçbir kod okunamadı. Görüntüyü özgün boyutunda deneyin ve kodun çevresindeki açık renkli boşluğu koruyun.
-- **`not found`**: hiçbir kod beklenen metni birebir taşımıyor. Büyük harfler ve adresin sonundaki eğik çizgi dahil her karakteri karşılaştırın.
+- **`not found`**: hiçbir kod beklenen metni bire bir taşımıyor. Büyük harfler ve adresin sonundaki eğik çizgi dahil her karakteri karşılaştırın.
 - **`missing from image 2`**: bir grupta her görüntüde beklenen metin bulunmalıdır. Düğüm, metnin eksik olduğu görüntülerin numarasını yazar.
 
 ## Kılavuzlar ve diğer araçlar

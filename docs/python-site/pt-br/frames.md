@@ -111,7 +111,7 @@ Para ganhar tempo, informe os formatos esperados com `formats=["qr_code"]`, ou p
 | `fast` | um arquivo enviado, quando o tempo conta | 800 ms |
 | `frame` (padrão de `scan_frame`) | uma imagem de câmera entre muitas, sem nota | 80 ms |
 
-`budget_ms` substitui o tempo do perfil, e `budget_ms=0` tira o limite, como nos exemplos desta página. Em um laço ao vivo, fique com os 80 ms do perfil `frame`: um código que passou em uma imagem pode ser lido na seguinte.
+`budget_ms` substitui o tempo do perfil, e `budget_ms=0` tira o limite, como nos exemplos desta página. Em um laço ao vivo, fique com os 80 ms do perfil `frame`: um código que não foi lido em uma imagem pode ser lido na seguinte.
 
 O pacote não abre a câmera: quem fornece as imagens é o seu programa. Para ver como uma leitura ao vivo se comporta antes de escrever a sua, abra a câmera do computador no [leitor de QR Code online](https://qrcode-ai.com/pt-BR/leitor-qr-code) ou no [leitor de código de barras online](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras).
 

@@ -141,7 +141,7 @@ Auf kleinen Packungen geht der Rand schnell verloren, und genau dort stehen die 
 - Der Text stammt von einem Fremden. Öffne damit ungeprüft keinen Link, führe keinen Befehl aus und baue keine Abfrage.
 - In einem EAN- oder UPC-Barcode stehen weder Datum noch Preis noch Produktname. Er enthält eine Nummer, die du nachschlägst.
 
-Ein Fehler, oder ein Code, der lesbar sein müsste? [Öffne ein Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) und häng das Bild an, wenn du es zeigen darfst. Bei einem Sicherheitsproblem folge den [Sicherheitsrichtlinien](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md) (auf Englisch).
+Ein Fehler oder ein Code, der lesbar sein müsste? [Öffne ein Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) und häng das Bild an, wenn du es zeigen darfst. Bei einem Sicherheitsproblem folge den [Sicherheitsrichtlinien](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md) (auf Englisch).
 
 ## Wenn dein Programm nichts findet
 

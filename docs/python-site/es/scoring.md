@@ -9,7 +9,7 @@ myst:
 
 Un código QR puede leerse en tu pantalla y fallar en un cartel. Con Python puedes comprobar cuánto margen le queda, con una nota de 0 a 100. El lector empeora la imagen de seis maneras y mira hasta dónde se sigue leyendo el código.
 
-Aquí está el mismo cartel dos veces: recién impreso, y una copia descolorida por el sol.
+Aquí está el mismo cartel dos veces: una copia recién impresa y otra descolorida por el sol.
 
 ```sh
 python -m pip install qrcode-barcode-scanner

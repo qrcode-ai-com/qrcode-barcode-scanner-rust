@@ -50,7 +50,7 @@ print(code["payload"]["gtin"])
 02400482700159
 ```
 
-Um número que começa com 20 a 29, como este, é dado por uma loja aos seus próprios itens. Nesse caso, `payload` contém `restricted_circulation`. No Brasil, os números dados pela GS1 começam com 789 ou 790. O código de barras de um livro também é um EAN-13: os 13 dígitos começam com 978 ou 979 e são o ISBN. Para testar, pegue um livro cujo ISBN você conhece.
+Um número cujos dois primeiros dígitos vão de 20 a 29, como este, é dado por uma loja aos seus próprios itens. Nesse caso, `payload` contém `restricted_circulation`. No Brasil, os números dados pela GS1 começam com 789 ou 790. O código de barras de um livro também é um EAN-13: os 13 dígitos começam com 978 ou 979 e são o ISBN. Para testar, pegue um livro cujo ISBN você conhece.
 
 ## Manter os zeros à esquerda
 
@@ -185,7 +185,7 @@ Um medicamento ou uma peça pequena costuma trazer os mesmos campos em um códig
 
 ## Quando nenhum código de barras é encontrado
 
-- Deixe branco nas duas pontas das barras. Um código de barras cortado muito rente costuma falhar.
+- Deixe uma margem branca dos dois lados do código de barras. Um código de barras cortado muito rente costuma falhar.
 - Preencha a foto com o código de barras. As barras finas precisam de pixels: chegue mais perto em vez de usar o zoom.
 - Leia a foto original, não a miniatura.
 

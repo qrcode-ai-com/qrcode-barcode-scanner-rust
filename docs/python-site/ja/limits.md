@@ -9,7 +9,7 @@ myst:
 
 ## コードがなくてもエラーではない
 
-PythonでのQRコード読み取りでは、何もない画像を渡しても、例外は起きず、空のリストが返ります。次の例では、[Pillow](https://pypi.org/project/pillow/)で白い画像を作ります。
+PythonでのQRコード読み取りでは、何もない画像を渡しても、例外は起きず、`report["detections"]`が空のリストになります。次の例では、[Pillow](https://pypi.org/project/pillow/)で白い画像を作ります。
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow
@@ -141,7 +141,7 @@ for picture in (cropped, framed):
 - 文字列は、知らない人が書いたデータです。確認しないまま、リンクを開いたり、コマンドを実行したり、クエリに組み込んだりしないでください。
 - EANやUPCのバーコードには、日付も価格も商品名も入っていません。入っているのは、調べるための番号です。
 
-不具合や、読み取れるはずのコードを見つけたら、共有できる画像を添えて[Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)でお知らせください。セキュリティの問題は、[セキュリティポリシー](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md)（英語）の手順でお願いします。
+不具合や、読み取れるはずなのに読み取れないコードを見つけたら、共有できる画像を添えて[Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)でお知らせください。セキュリティの問題は、[セキュリティポリシー](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md)（英語）の手順でお願いします。
 
 ## プログラムで読み取れないとき
 

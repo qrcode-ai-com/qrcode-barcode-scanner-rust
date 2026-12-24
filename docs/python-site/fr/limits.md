@@ -87,7 +87,7 @@ image 1500x1000 exceeds limit 1000 [QRS-002]
 
 ## Le temps accordé
 
-Un scan `full` s’arrête après 4000 ms, `fast` après 800 ms et `frame` après 80 ms. Passez `budget_ms` pour choisir une autre durée, ou `0` pour ne pas en fixer. Le temps part après le décodage du fichier. Quand il est écoulé, `report["trace"]["budget_exhausted"]` vaut `True` et le rapport contient ce qui a été trouvé jusque-là.
+Un scan `full` s’arrête après 4000 ms, `fast` après 800 ms et `frame` après 80 ms. Passez `budget_ms` pour choisir une autre durée, ou `0` pour ne pas en fixer. Le décompte commence après le décodage du fichier. Quand il est écoulé, `report["trace"]["budget_exhausted"]` vaut `True` et le rapport contient ce qui a été trouvé jusque-là.
 
 ## Laisser une marge blanche autour d’un code-barres
 
@@ -107,7 +107,7 @@ Un scan `full` s’arrête après 4000 ms, `fast` après 800 ms et `frame` aprè
 :loading: lazy
 ```
 
-Un code-barres EAN ou UPC coupé au ras des barres n’est pas lu, quelle que soit sa taille. Il lui faut de chaque côté une marge blanche d’environ 4 fois la barre la plus fine, et 7 fois pour l’UPC-E. Quand vos images sont recadrées, ajoutez la marge vous-même. Ici, le recadrage vient de la photo d’une canette :
+Un code-barres EAN ou UPC coupé au ras des barres n’est pas lu, quelle que soit sa taille. Il lui faut de chaque côté une marge blanche d’environ 4 fois la largeur de la barre la plus fine, et 7 fois pour l’UPC-E. Quand vos images sont recadrées, ajoutez la marge vous-même. Ici, le recadrage vient de la photo d’une canette :
 
 ```sh
 curl -fsSL -o drink.jpg \
@@ -147,4 +147,4 @@ Un bug, ou un code qui devrait se lire ? [Ouvrez un ticket](https://github.com/
 
 Donnez la même image à un autre lecteur avant de changer votre code. Le [scanner QR code en ligne](https://qrcode-ai.com/fr-FR/scanner-qr-code) et le [lecteur de codes-barres en ligne](https://qrcode-ai.com/fr-FR/scanner-code-barres) prennent le fichier tel quel ; l’[application scanner QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app) et l’[application pour codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/app) lisent directement l’étiquette, sans connexion. Si aucun ne la lit, c’est l’image ou l’impression qui est en cause : refaites le code avec le [générateur de QR codes](https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code) ou le [générateur de codes-barres](https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres).
 
-[QR Code AI](https://qrcode-ai.com/fr-FR) tient deux guides Python à côté de celui-ci, [pour les QR codes](https://qrcode-ai.com/fr-FR/scanner-qr-code/sdk/python) et [pour les codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/sdk/python).
+[QR Code AI](https://qrcode-ai.com/fr-FR) propose deux guides Python à côté de celui-ci, [pour les QR codes](https://qrcode-ai.com/fr-FR/scanner-qr-code/sdk/python) et [pour les codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/sdk/python).

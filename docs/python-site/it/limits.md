@@ -7,7 +7,7 @@ myst:
 
 # Limiti ed errori del lettore QR code per Python
 
-## Nessun codice non è un errore
+## Non trovare codici non è un errore
 
 Con un’immagine vuota, questo lettore QR code per Python restituisce una lista vuota, senza eccezioni. Questo esempio ne disegna una con [Pillow](https://pypi.org/project/pillow/):
 

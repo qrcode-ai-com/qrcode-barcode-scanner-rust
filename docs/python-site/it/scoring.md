@@ -2,7 +2,7 @@
 english: df073cf1817c
 myst:
   html_meta:
-    description: Controllare se un QR code si legge bene, con Python. Un voto da 0 a 100 per sfocatura, contrasto, inclinazione, rotazione, dimensione e luce, prima e dopo.
+    description: Controllare se un QR code si legge bene, con Python. Un voto da 0 a 100 per sfocatura, contrasto, prospettiva, rotazione, dimensione e luce, prima e dopo.
 ---
 
 # Controllare con Python se un QR code si legge bene

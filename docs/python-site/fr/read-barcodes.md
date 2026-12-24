@@ -2,7 +2,7 @@
 english: 4db11454fe6e
 myst:
   html_meta:
-    description: Scanner un code-barres EAN-13, UPC-A, Code 128, GS1-128 ou ITF-14 dans une image avec Python. Gardez les zéros du début et obtenez le GTIN, le lot et la série.
+    description: Scanner un code-barres EAN-13, UPC-A, Code 128, GS1-128 ou ITF-14 dans une image avec Python. Gardez les zéros du début et obtenez le GTIN, le lot et le numéro de série.
 ---
 
 # Scanner un code-barres en Python, depuis une image
@@ -50,7 +50,7 @@ print(code["payload"]["gtin"])
 02400482700159
 ```
 
-Un numéro qui commence par 20 à 29, comme celui-ci, est donné par un magasin à ses propres articles : `payload` contient alors `restricted_circulation`. Le code-barres d’un livre est lui aussi un EAN-13 : ses 13 chiffres commencent par 978 ou 979, et c’est l’ISBN. Pour vos essais, prenez un livre dont vous connaissez l’ISBN.
+Un numéro dont les deux premiers chiffres vont de 20 à 29, comme celui-ci, est donné par un magasin à ses propres articles : `payload` contient alors `restricted_circulation`. Le code-barres d’un livre est lui aussi un EAN-13 : ses 13 chiffres commencent par 978 ou 979, et c’est l’ISBN. Pour vos essais, prenez un livre dont vous connaissez l’ISBN.
 
 ## Garder les zéros du début
 
@@ -185,7 +185,7 @@ Un médicament ou une petite pièce porte souvent les mêmes champs dans un code
 
 ## Quand un code-barres n’est pas trouvé
 
-- Laissez du blanc aux deux bouts des barres. Un code-barres coupé trop court échoue souvent.
+- Laissez du blanc de chaque côté du code-barres. Un code-barres coupé trop court échoue souvent.
 - Remplissez la photo avec le code-barres. Les barres fines ont besoin de pixels : approchez-vous au lieu de zoomer.
 - Scannez la photo d’origine, pas son aperçu réduit.
 

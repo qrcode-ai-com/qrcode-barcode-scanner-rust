@@ -7,7 +7,7 @@ myst:
 
 # Der Scan-Bericht in Python: QR-Code und Barcode auslesen
 
-Wenn du in Python einen QR-Code oder Barcode scannst, bekommst du ein einfaches `dict` mit fünf Schlüsseln, bei `scan()` genauso wie bei `scan_frame()`. Diese Seite liest den Bericht eines Pakets, auf dessen Etikett ein QR-Code und ein Code-128-Barcode stehen.
+Wenn du in Python einen QR-Code oder Barcode scannst, bekommst du ein einfaches `dict` mit fünf Schlüsseln, bei `scan()` genauso wie bei `scan_frame()`. Diese Seite erklärt den Bericht eines Pakets, auf dessen Etikett ein QR-Code und ein Code-128-Barcode stehen.
 
 ```{image} images/parcel.webp
 :alt: Ein violettes Paket auf einem pflaumenfarbenen Tisch. Auf dem Etikett stehen ein dunkelvioletter QR-Code und ein breiter Code-128-Barcode, ringsum liegen Zwetschgen, Honig und eine Honigwabe
@@ -40,7 +40,7 @@ print(sorted(report))
 | Schlüssel | Was darin steht |
 | --- | --- |
 | `detections` | ein Eintrag für jeden unterschiedlichen Inhalt, höchstens 16. Leer, wenn kein Code gefunden wurde |
-| `score` | die Note des ersten Codes, oder `None`, wenn er nicht benotet wurde. Siehe [die Note für die Lesbarkeit](scoring.md) |
+| `score` | die Note des ersten Codes oder `None`, wenn er nicht benotet wurde. Siehe [die Note für die Lesbarkeit](scoring.md) |
 | `hints` | was du ändern kannst, um die Note zu verbessern |
 | `trace` | die Schritte des Scans, ihre Dauer und ob das Zeitlimit ihn beendet hat |
 | `versions` | die Version des Scanners und die des Berichtsformats |

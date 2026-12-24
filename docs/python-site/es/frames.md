@@ -113,7 +113,7 @@ Para ganar tiempo, indica los formatos que esperas con `formats=["qr_code"]`, o 
 
 `budget_ms` sustituye el tiempo del perfil, y `budget_ms=0` quita el límite, como en los ejemplos de esta página. En un bucle en directo, quédate con los 80 ms del perfil `frame`: un código que falla en una imagen puede leerse en la siguiente.
 
-El paquete no abre la cámara: las imágenes las da tu programa. Para ver cómo se comporta una lectura en directo antes de escribir la tuya, abre la cámara de tu equipo en el [lector QR en línea](https://qrcode-ai.com/es-ES/lector-qr) o en el [lector de códigos de barras en línea](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras).
+El paquete no abre la cámara: las imágenes las da tu programa. Para ver cómo se comporta una lectura en directo antes de escribir tu propio lector, abre la cámara de tu equipo en el [lector QR en línea](https://qrcode-ai.com/es-ES/lector-qr) o en el [lector de códigos de barras en línea](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras).
 
 Un lector con cámara ya terminado te ayuda a ajustar el tuyo. En un teléfono, la [aplicación de lectura de códigos QR](https://qrcode-ai.com/es-ES/lector-qr/app) y la [aplicación de lectura de códigos de barras](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app) ponen una marca en cada código visible, hasta 16 a la vez.
 

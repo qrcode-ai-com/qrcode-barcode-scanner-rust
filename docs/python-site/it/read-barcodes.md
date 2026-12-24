@@ -50,7 +50,7 @@ print(code["payload"]["gtin"])
 02400482700159
 ```
 
-I numeri che iniziano da 20 a 29, come questo, li assegna un negozio ai propri articoli: in quel caso `payload` contiene `restricted_circulation`. Anche il codice a barre di un libro è un EAN-13: le sue 13 cifre iniziano con 978 o 979 e sono l’ISBN. Per le tue prove basta un libro di cui conosci l’ISBN.
+I numeri con un prefisso compreso tra 20 e 29, come questo, li assegna un negozio ai propri articoli: in quel caso `payload` contiene `restricted_circulation`. Anche il codice a barre di un libro è un EAN-13: le sue 13 cifre iniziano con 978 o 979 e sono l’ISBN. Per le tue prove basta un libro di cui conosci l’ISBN.
 
 ## Mantenere gli zeri iniziali
 
@@ -185,7 +185,7 @@ Un farmaco o un piccolo pezzo di ricambio porta spesso gli stessi campi in un co
 
 ## Quando non si trova nessun codice a barre
 
-- Lascia del bianco alle due estremità delle barre. Un codice a barre tagliato troppo vicino spesso non si legge.
+- Lascia un margine bianco ai due lati delle barre. Un codice a barre tagliato troppo vicino spesso non si legge.
 - Riempi la foto con il codice a barre. Le barre sottili hanno bisogno di pixel: avvicinati invece di usare lo zoom.
 - Leggi la foto originale, non la sua anteprima ridotta.
 

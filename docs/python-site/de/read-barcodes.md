@@ -185,7 +185,7 @@ Auf Medikamenten und kleinen Teilen stehen dieselben Felder oft in einem quadrat
 
 ## Wenn kein Barcode gefunden wird
 
-- Lass an beiden Enden der Striche weißen Rand. Ein zu knapp beschnittener Barcode wird oft nicht gelesen.
+- Lass links und rechts neben den Strichen weißen Rand. Ein zu knapp beschnittener Barcode wird oft nicht gelesen.
 - Fülle das Foto mit dem Barcode. Feine Striche brauchen Pixel: Geh näher heran, statt zu zoomen.
 - Scanne das Originalfoto, nicht die verkleinerte Vorschau.
 

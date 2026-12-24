@@ -2,7 +2,7 @@
 english: df073cf1817c
 myst:
   html_meta:
-    description: Lesbarkeit eines QR-Codes prüfen mit Python. Eine Note von 0 bis 100 für Unschärfe, Kontrast, Neigung, Drehung, Größe und Licht, mit Vorher und Nachher.
+    description: Lesbarkeit eines QR-Codes prüfen mit Python. Eine Note von 0 bis 100 für Unschärfe, Kontrast, Perspektive, Drehung, Größe und Licht, mit Vorher und Nachher.
 ---
 
 # QR-Code prüfen mit Python: Wie gut lässt er sich scannen?
