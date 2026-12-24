@@ -131,7 +131,7 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 
 </div>
 
-توجد أيضًا حزم لأنظمة Debian وUbuntu وFedora وArch Linux وNix وTermux. تجد أمر كل نظام في [صفحة التثبيت](https://qrcode-ai-com.github.io/install/) (بالإنجليزية).
+توجد أيضًا حزم لأنظمة Debian وUbuntu وFedora وArch Linux وNix وTermux. تجد أمر كل نظام في [صفحة التثبيت](https://qrcode-ai-com.github.io/ar/install-barcode-scanner/).
 
 ### لغة JavaScript
 

@@ -112,7 +112,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-另外还有 Debian、Ubuntu、Fedora、Arch Linux、Nix 和 Termux 的软件包，各系统的命令见[安装页面](https://qrcode-ai-com.github.io/install/)（英文）。
+另外还有 Debian、Ubuntu、Fedora、Arch Linux、Nix 和 Termux 的软件包，各系统的命令见[安装页面](https://qrcode-ai-com.github.io/zh-cn/install-qr-code-scanner/)。
 
 ### JavaScript
 

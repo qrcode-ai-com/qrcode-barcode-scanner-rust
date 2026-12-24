@@ -131,7 +131,7 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 
 </div>
 
-יש גם חבילות ל־Debian, ‏Ubuntu, ‏Fedora, ‏Arch Linux, ‏Nix ו־Termux. הפקודה לכל מערכת מופיעה [בדף ההתקנה](https://qrcode-ai-com.github.io/install/) (באנגלית).
+יש גם חבילות ל־Debian, ‏Ubuntu, ‏Fedora, ‏Arch Linux, ‏Nix ו־Termux. הפקודה לכל מערכת מופיעה [בדף ההתקנה](https://qrcode-ai-com.github.io/he/install-barcode-scanner/).
 
 ### שפת JavaScript
 

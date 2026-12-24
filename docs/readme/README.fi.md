@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Paketteja on myös Debianille, Ubuntulle, Fedoralle, Arch Linuxille, Nixille ja Termuxille. Kunkin järjestelmän komento on [asennussivulla](https://qrcode-ai-com.github.io/install/) (englanniksi).
+Paketteja on myös Debianille, Ubuntulle, Fedoralle, Arch Linuxille, Nixille ja Termuxille. Kunkin järjestelmän komento on [asennussivulla](https://qrcode-ai-com.github.io/fi/asenna-viivakoodinlukija/).
 
 ### JavaScript
 

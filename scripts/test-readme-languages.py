@@ -9,6 +9,8 @@ What fails:
              line and the others in the folded list below, that links itself, or whose names can break in two
   site       a page without one of the eleven QR Code AI pages of its language (the nine of the table and
              the SDK page of each scanner), or with any other page of the site
+  own pages  a link to an English page of this project that also exists in the language: the pages of
+             qrcode-ai-com.github.io, the Python documentation, the notebook
   commands   code that neither README.md nor the README of a package shows. A page may read the photographs of
              its language, docs/assets/scenes/CODE/, and then shows the texts their scenes.json states
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
@@ -40,6 +42,17 @@ SCENES = 'docs/assets/scenes'
 SITE_PAGES = 'scripts/site-pages.json'  # the addresses of the site, copied byte for byte
 PINS = 'distribution/releases/pins.toml'
 RAW = 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/'
+# What this project publishes in several languages: the start of an address, the folder or file that says which
+# languages exist, and how the address of one language goes on.
+PUBLISHER = 'https://qrcode-ai-com.github.io/'
+OWN = (
+    (f'{PUBLISHER}qrcode-barcode-scanner-rust/', 'examples/web-vite/texts/{code}.json', '{folder}/'),
+    (PUBLISHER, 'distribution/publisher/pages/{folder}', '{folder}/'),
+    ('https://qrcode-barcode-scanner.readthedocs.io/', 'docs/python-site/{folder}', '{folder}/latest/'),
+    ('https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/', 'docs/readme/README.{code}.md', '{folder}'),
+    ('https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/',
+     'examples/notebooks/scan-images.{code}.ipynb', 'scan-images.{code}.ipynb'),
+)
 SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
 RIGHT_TO_LEFT = ('ar', 'he')
 # The READMEs that publish a command: the front page, then the page of each package.
@@ -156,6 +169,16 @@ def check_site(site, text, texts):
 
 
 @functools.lru_cache
+def check_own(code, text):
+    """An address of OWN belongs to its first line that fits: the demo is also under the address of the publisher site."""
+    problems, names = [], {'code': code, 'folder': code.lower()}
+    for address in addresses(text):
+        start, exists, rest = next((one for one in OWN if address.startswith(one[0])), ('', '', ''))
+        if start and (ROOT / exists.format(**names)).exists() and not address.startswith(start + rest.format(**names)):
+            problems.append(f'{address} is the page of another language: {start}{rest.format(**names)} exists')
+    return problems
+
+
 def published(sources):
     """The code blocks of the English READMEs, and their whole text, both as plain code."""
     return ([code_lines(block) for body in sources for _, block in FENCE.findall(body)],
@@ -294,6 +317,7 @@ def problems(texts, only=None):
         told = check_languages(code, text)
         if site:
             told += check_site(site, text, texts) + check_commands(code, text, texts) + check_links(path, text, texts)
+            told += check_own(code, text)
             told += check_version(path, text, texts, rules) + check_english(code, text, texts)
             told += check_direction(code, text) if code in RIGHT_TO_LEFT else []
             told += check_block(f'lang="{code}"', text) if code.startswith('zh') else []
@@ -327,6 +351,13 @@ def self_test():
          'is not one of the eleven pages of fr-FR'),
         ('the SDK page of another language', italian, f'({sites["it-IT"]["qr_scanner"]}/sdk)',
          f'({sites["en-US"]["qr_scanner"]}/sdk)', 'is not one of the eleven pages of it-IT'),
+        ('the English page of the publisher site', french, 'https://qrcode-ai-com.github.io/fr/', 'https://qrcode-ai-com.github.io/',
+         'is the page of another language: https://qrcode-ai-com.github.io/fr/ exists'),
+        ('the demo in English', polish, 'qrcode-barcode-scanner-rust/pl/', 'qrcode-barcode-scanner-rust/',
+         'is the page of another language'),
+        ('the English Python documentation', italian, 'readthedocs.io/it/', 'readthedocs.io/en/',
+         'is the page of another language: https://qrcode-barcode-scanner.readthedocs.io/it/latest/ exists'),
+        ('the English notebook', french, 'scan-images.fr.ipynb', 'scan-images.ipynb', 'is the page of another language'),
         ('a command of its own', french, quick, 'qrscan --all parcel.jpg | jq', 'no README shows this code'),
         ('a command in a sentence', italian, '`qrscan parcel.jpg --pretty`', '`qrscan parcel.jpg --nice`',
          'no README shows `qrscan parcel.jpg --nice`'),
