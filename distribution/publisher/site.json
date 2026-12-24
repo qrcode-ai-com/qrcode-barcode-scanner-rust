@@ -477,6 +477,83 @@
         ]
       }
     },
+    "lt": {
+      "name": "Lietuvių",
+      "locale": "lt_LT",
+      "regions": [
+        "lt-LT"
+      ],
+      "product": "QR ir brūkšninių kodų skaitytuvas",
+      "short": "QR ir barkodų skaitytuvas",
+      "card": "/assets/card.jpg",
+      "card_alt": "Ryškiai žalias turgaus stalas iš viršaus. Tarp žaliųjų citrinų, bazilikų, smidrų, salotų ir ridikėlio matyti penki kodai: brūkšninis kodas ant žaliosios citrinos lipduko, QR kodas ant pesto etiketės, „Data Matrix“ ant raudonos bazilikų kortelės, dar vienas brūkšninis kodas ir „Aztec“ kodas ant kvito.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Išbandyti demonstraciją (anglų kalba)",
+        "note": " (anglų kalba)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (anglų kalba)"
+      },
+      "words": {
+        "skip": "Pereiti prie turinio",
+        "site": "Svetainė",
+        "contents": "Šiame puslapyje",
+        "language": "Kalba",
+        "footer": [
+          "{product} yra atvirojo kodo programa. Kodas laikomas <a href=\"{repository}\" hreflang=\"en\">„GitHub“ saugykloje</a> (anglų kalba), o ši svetainė kuriama iš aplanko <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Teisiniai tekstai yra tik anglų kalba: <a href=\"/terms/\" hreflang=\"en\">Licencijos</a> · <a href=\"/privacy/\" hreflang=\"en\">Privatumas</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Ši svetainė nenaudoja slapukų, neskaičiuoja lankytojų ir nevykdo scenarijų."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Ryškiai žalias turgaus stalas iš viršaus. Tarp žaliųjų citrinų, bazilikų, smidrų, salotų ir ridikėlio matyti penki kodai: brūkšninis kodas ant žaliosios citrinos lipduko, QR kodas ant pesto etiketės, „Data Matrix“ ant raudonos bazilikų kortelės, dar vienas brūkšninis kodas ir „Aztec“ kodas ant kvito."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Įrėmintas koncerto plakatas ant šlapios violetinių plytelių sienos naktį, ant jo didelis QR kodas bilietams."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Rožinė kremo dėžutė su tamsiu „Data Matrix“ kodu, šalia tūbelė, atviras kremo indelis ir bijūnas."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Šalta gėrimo skardinė ant raudono paviršiaus tarp perpjautų raudonųjų apelsinų ir ledo, ant etiketės brūkšninis kodas."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Pesto etiketė su QR kodu ir kvitas su brūkšniniu kodu ant žalio turgaus stalo."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Plėtinio langas šalia koncerto plakato: matyti iš plakato QR kodo nuskaitytas žiniatinklio adresas ir teksto kopijavimo mygtukas."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Geltona siunta iš viršaus, užklijuota mėlyna lipnia juosta. Ant etiketės yra mėlynas QR kodas ir brūkšninis kodas STOCK-4827, šalia stovi dėžė citrinų."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Geltona siunta su QR kodu ir brūkšniniu kodu, klausimas apie kodus ir dvi reikšmės, kurias grąžino įrankis scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Balta lentelė su dideliu mėlynu QR kodu ant turkio spalvos galerijos sienos, šalia išlenkta raudona, geltona ir mėlyna skulptūra."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Plėtinys kairėje rodo turgaus stalo nuotrauką, o dešinėje penkis rastus kodus su kiekvieno formatu ir tekstu."
+        }
+      }
+    },
     "hu": {
       "name": "Magyar",
       "locale": "hu_HU",
@@ -890,6 +967,158 @@
         "report": {
           "src": "/assets/report.webp",
           "alt": "Extensia arată în stânga o fotografie cu o masă de piață, iar în dreapta cele cinci coduri găsite, fiecare cu formatul și textul lui."
+        }
+      }
+    },
+    "sk": {
+      "name": "Slovenčina",
+      "locale": "sk_SK",
+      "regions": [
+        "sk-SK"
+      ],
+      "product": "Čítačka QR kódov a čiarových kódov",
+      "card": "/assets/card.jpg",
+      "card_alt": "Žiarivo zelený stôl na trhovisku pri pohľade zhora. Medzi limetkami, bazalkou, špargľou, šalátom a reďkovkou je päť kódov: čiarový kód na nálepke limetky, QR kód na etikete pesta, Data Matrix na červenej kartičke bazalky a na bločku ďalší čiarový kód a kód Aztec.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Vyskúšať demo (po anglicky)",
+        "note": " (po anglicky)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (po anglicky)"
+      },
+      "words": {
+        "skip": "Prejsť na obsah",
+        "site": "Web",
+        "contents": "Na tejto stránke",
+        "language": "Jazyk",
+        "footer": [
+          "{product} má otvorený zdrojový kód. Nájdete ho v <a href=\"{repository}\" hreflang=\"en\">repozitári na GitHube</a> (po anglicky), tento web vzniká z priečinka <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Právne texty sú len v angličtine: <a href=\"/terms/\" hreflang=\"en\">Licencie</a> · <a href=\"/privacy/\" hreflang=\"en\">Ochrana súkromia</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Tento web nepoužíva súbory cookie, nepočíta návštevníkov a nespúšťa skripty."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Žiarivo zelený stôl na trhovisku pri pohľade zhora. Medzi limetkami, bazalkou, špargľou, šalátom a reďkovkou je päť kódov: čiarový kód na nálepke limetky, QR kód na etikete pesta, Data Matrix na červenej kartičke bazalky a na bločku ďalší čiarový kód a kód Aztec."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Zarámovaný plagát na koncert na mokrej stene s fialovými kachličkami, v noci, s veľkým QR kódom na vstupenky."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Ružová škatuľka krému s tmavým kódom Data Matrix, vedľa nej tuba, otvorený téglik krému a pivonka."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Studená plechovka limonády na červenom povrchu medzi polovicami červených pomarančov a ľadom, na etikete čiarový kód."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Etiketa pesta s QR kódom a bloček s čiarovým kódom na zelenom stole na trhovisku."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Okno rozšírenia vedľa plagátu na koncert: ukazuje webovú adresu prečítanú z QR kódu na plagáte a tlačidlo na skopírovanie textu."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Žltý balík pri pohľade zhora, zalepený modrou páskou. Na štítku je modrý QR kód a čiarový kód STOCK-4827, vedľa stojí debnička citrónov."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Žltý balík s QR kódom a čiarovým kódom, otázka na tieto kódy a dve hodnoty, ktoré vrátil nástroj scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Biela tabuľa s veľkým modrým QR kódom na tyrkysovej stene galérie, vedľa zakrivenej sochy v červenej, žltej a modrej."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Rozšírenie ukazuje vľavo fotku stola na trhovisku a vpravo päť nájdených kódov, každý s formátom a textom."
+        }
+      }
+    },
+    "sl": {
+      "name": "Slovenščina",
+      "locale": "sl_SI",
+      "regions": [
+        "sl-SI"
+      ],
+      "product": "Bralnik kod QR in črtnih kod",
+      "card": "/assets/card.jpg",
+      "card_alt": "Živo zelena tržnična miza, posneta od zgoraj. Med limetami, baziliko, šparglji, solato in redkvico je pet kod: črtna koda na nalepki limete, QR koda na etiketi za pesto, Data Matrix na rdeči kartici bazilike, na računu pa še ena črtna koda in koda Aztec.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Preizkusite demo (v angleščini)",
+        "note": " (v angleščini)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (v angleščini)"
+      },
+      "words": {
+        "skip": "Na vsebino",
+        "site": "Spletišče",
+        "contents": "Na tej strani",
+        "language": "Jezik",
+        "footer": [
+          "{product} ima odprto izvorno kodo. Najdete jo v <a href=\"{repository}\" hreflang=\"en\">repozitoriju na GitHubu</a> (v angleščini), to spletišče pa nastaja iz mape <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Pravna besedila so samo v angleščini: <a href=\"/terms/\" hreflang=\"en\">Licence</a> · <a href=\"/privacy/\" hreflang=\"en\">Zasebnost</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. To spletišče ne uporablja piškotkov, ne šteje obiskov in ne poganja skript."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Živo zelena tržnična miza, posneta od zgoraj. Med limetami, baziliko, šparglji, solato in redkvico je pet kod: črtna koda na nalepki limete, QR koda na etiketi za pesto, Data Matrix na rdeči kartici bazilike, na računu pa še ena črtna koda in koda Aztec."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Uokvirjen plakat za koncert na mokri steni z vijoličnimi ploščicami ponoči, na njem velika QR koda za vstopnice."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Rožnata škatlica kreme s temno kodo Data Matrix, ob njej tuba, odprt lonček kreme in potonika."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Mrzla pločevinka pijače na rdeči podlagi med polovicami rdečih pomaranč in ledom, na etiketi je črtna koda."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Etiketa za pesto s QR kodo in račun s črtno kodo na zeleni tržnični mizi."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Okno razširitve ob plakatu za koncert: prikazuje spletni naslov, prebran iz QR kode na plakatu, in gumb za kopiranje besedila."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Rumen paket, posnet od zgoraj in zalepljen z modrim trakom. Na nalepki sta modra QR koda in črtna koda STOCK-4827, ob njem je zabojček limon."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Rumen paket s QR kodo in črtno kodo, vprašanje o kodah in vrednosti, ki ju je vrnilo orodje scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Bela tabla z veliko modro QR kodo na turkizni steni galerije, ob ukrivljeni skulpturi v rdeči, rumeni in modri barvi."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Razširitev na levi prikazuje fotografijo tržnične mize, na desni pa pet najdenih kod, vsako z obliko in besedilom."
         }
       }
     },
@@ -1685,7 +1914,7 @@
         "contents": "इस पेज पर",
         "language": "भाषा",
         "footer": [
-          "{product} ओपन सोर्स है। इसका कोड <a href=\"{repository}\" hreflang=\"en\">GitHub रिपॉज़िटरी</a> (अंग्रेज़ी में) में है और यह साइट <a href=\"{folder}\" hreflang=\"en\">{source}</a> फ़ोल्डर से बनती है।",
+          "{product} ओपन सोर्स है। इसका कोड <a href=\"{repository}\" hreflang=\"en\">GitHub रिपॉज़िटरी</a> (अंग्रेज़ी) में है और यह साइट <a href=\"{folder}\" hreflang=\"en\">{source}</a> फ़ोल्डर से बनती है।",
           "कानूनी जानकारी सिर्फ़ अंग्रेज़ी में है: <a href=\"/terms/\" hreflang=\"en\">लाइसेंस</a> · <a href=\"/privacy/\" hreflang=\"en\">निजता</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>। यह साइट न कुकी रखती है, न आने वालों की गिनती करती है और न ही कोई स्क्रिप्ट चलाती है।"
         ]
@@ -2326,16 +2555,6 @@
       "description": "סורק ברקוד וסורק QR בחינם ובקוד פתוח. קורא קודים מתמונה, מצילום מסך או מתווית, בדפדפן, בעורך הקוד או בתוך האפליקציה שלכם, והתמונות נשארות אצלכם במחשב."
     },
     {
-      "source": "pages/hi/home.html",
-      "path": "hi/index.html",
-      "url": "/hi/",
-      "group": "home",
-      "lang": "hi",
-      "nav": "होम",
-      "title": "क्यूआर कोड (QR Code) स्कैनर और बारकोड स्कैनर, मुफ़्त",
-      "description": "मुफ़्त और ओपन सोर्स क्यूआर कोड स्कैनर और बारकोड स्कैनर। फ़ोटो, स्क्रीनशॉट या लेबल से कोड पढ़ें और उसका सही टेक्स्ट देखें, ब्राउज़र में, एडिटर में या अपने ऐप में, इंटरनेट के बिना भी।"
-    },
-    {
       "source": "pages/da/home.html",
       "path": "da/index.html",
       "url": "/da/",
@@ -2384,6 +2603,46 @@
       "nav": "Utama",
       "title": "Scan QR code dan barcode percuma tanpa akaun",
       "description": "Scan QR code dan barcode percuma dengan pengimbas sumber terbuka. Imbas kod QR daripada foto, tangkapan skrin atau label, dalam pelayar atau aplikasi anda."
+    },
+    {
+      "source": "pages/hi/home.html",
+      "path": "hi/index.html",
+      "url": "/hi/",
+      "group": "home",
+      "lang": "hi",
+      "nav": "होम",
+      "title": "क्यूआर कोड (QR Code) स्कैनर और बारकोड स्कैनर, मुफ़्त",
+      "description": "मुफ़्त और ओपन सोर्स क्यूआर कोड स्कैनर और बारकोड स्कैनर। फ़ोटो, स्क्रीनशॉट या लेबल से कोड पढ़ें और उसका सही टेक्स्ट देखें, ब्राउज़र में, एडिटर में या अपने ऐप में, इंटरनेट के बिना भी।"
+    },
+    {
+      "source": "pages/lt/home.html",
+      "path": "lt/index.html",
+      "url": "/lt/",
+      "group": "home",
+      "lang": "lt",
+      "nav": "Pradžia",
+      "title": "QR kodo skaitytuvas ir barkodų skaitytuvas",
+      "description": "Nemokamas atvirojo kodo QR kodo skaitytuvas ir barkodų skaitytuvas. Nuskaito nuotrauką, ekrano kopiją ar etiketę naršyklėje, redaktoriuje ar programėlėje."
+    },
+    {
+      "source": "pages/sk/home.html",
+      "path": "sk/index.html",
+      "url": "/sk/",
+      "group": "home",
+      "lang": "sk",
+      "nav": "Úvod",
+      "title": "Čítačka čiarových kódov a QR kódov zadarmo",
+      "description": "Čítačka čiarových kódov a QR kódov zadarmo, s otvoreným zdrojovým kódom. Prečíta kódy z fotky, snímky obrazovky či etikety v prehliadači aj vo vašej aplikácii."
+    },
+    {
+      "source": "pages/sl/home.html",
+      "path": "sl/index.html",
+      "url": "/sl/",
+      "group": "home",
+      "lang": "sl",
+      "nav": "Domov",
+      "title": "Skeniranje QR kode in črtne kode, brezplačno",
+      "description": "Brezplačno skeniranje QR kode in črtne kode s fotografije, posnetka zaslona ali etikete. Odprta koda, za brskalnik, urejevalnik in vašo aplikacijo."
     },
     {
       "source": "pages/install.html",
@@ -2635,16 +2894,6 @@
       "description": "התקנת סורק ברקוד וסורק QR בקוד פתוח בפקודה אחת: Homebrew, Scoop, Docker, pip, npm או Cargo. אחר כך בודקים אותו על תמונה של חבילה עם שני קודים בתווית."
     },
     {
-      "source": "pages/hi/install.html",
-      "path": "hi/install-qr-code-scanner/index.html",
-      "url": "/hi/install-qr-code-scanner/",
-      "group": "install",
-      "lang": "hi",
-      "nav": "इंस्टॉल",
-      "title": "एक कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें",
-      "description": "एक ही कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें: Homebrew, Scoop, Docker, pip, npm या Cargo। फिर दो कोड वाले पार्सल की फ़ोटो पर इसे तुरंत आज़माकर देखें।"
-    },
-    {
       "source": "pages/da/install.html",
       "path": "da/installer-qr-kode-scanner/index.html",
       "url": "/da/installer-qr-kode-scanner/",
@@ -2693,6 +2942,46 @@
       "nav": "Pasang",
       "title": "Pasang barcode scanner dan pengimbas kod QR",
       "description": "Pasang barcode scanner dan pengimbas kod QR dengan satu arahan: Homebrew, Scoop, Docker, pip, npm atau Cargo. Kemudian cuba pada foto bungkusan dengan dua kod."
+    },
+    {
+      "source": "pages/hi/install.html",
+      "path": "hi/install-qr-code-scanner/index.html",
+      "url": "/hi/install-qr-code-scanner/",
+      "group": "install",
+      "lang": "hi",
+      "nav": "इंस्टॉल",
+      "title": "एक कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें",
+      "description": "एक ही कमांड से क्यूआर कोड और बारकोड स्कैनर इंस्टॉल करें: Homebrew, Scoop, Docker, pip, npm या Cargo। फिर दो कोड वाले पार्सल की फ़ोटो पर इसे तुरंत आज़माकर देखें।"
+    },
+    {
+      "source": "pages/lt/install.html",
+      "path": "lt/qr-kodo-skaitytuvo-diegimas/index.html",
+      "url": "/lt/qr-kodo-skaitytuvo-diegimas/",
+      "group": "install",
+      "lang": "lt",
+      "nav": "Diegimas",
+      "title": "Įdiekite QR kodo ir barkodų skaitytuvą",
+      "description": "Įdiekite QR kodo ir barkodų skaitytuvą viena komanda: Homebrew, Scoop, Docker, pip, npm arba Cargo. Tada išbandykite su siuntos nuotrauka, kurioje du kodai."
+    },
+    {
+      "source": "pages/sk/install.html",
+      "path": "sk/instalacia-citacky-ciarovych-kodov/index.html",
+      "url": "/sk/instalacia-citacky-ciarovych-kodov/",
+      "group": "install",
+      "lang": "sk",
+      "nav": "Inštalácia",
+      "title": "Inštalácia čítačky čiarových kódov a QR kódov",
+      "description": "Nainštalujte si čítačku čiarových kódov a QR kódov jedným príkazom: Homebrew, Scoop, Docker, pip, npm alebo Cargo. Potom ju vyskúšajte na fotke balíka."
+    },
+    {
+      "source": "pages/sl/install.html",
+      "path": "sl/namestitev-citalca-crtnih-kod/index.html",
+      "url": "/sl/namestitev-citalca-crtnih-kod/",
+      "group": "install",
+      "lang": "sl",
+      "nav": "Namestitev",
+      "title": "Čitalec črtne kode in QR kode: namestitev",
+      "description": "Čitalec črtne kode in QR kode namestite z enim ukazom: Homebrew, Scoop, Docker, pip, npm ali Cargo. Nato ga preizkusite na fotografiji paketa z dvema kodama."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -2994,18 +3283,6 @@
       "poster_alt": "חבילה צהובה מלמעלה, סגורה בסרט הדבקה כחול. על התווית קוד QR כחול והברקוד STOCK-4827, ולידה ארגז לימונים."
     },
     {
-      "source": "pages/hi/canva.html",
-      "path": "hi/canva-qr-code-scanner/index.html",
-      "url": "/hi/canva-qr-code-scanner/",
-      "group": "canva",
-      "lang": "hi",
-      "nav": "Canva गाइड",
-      "title": "Canva में क्यूआर कोड (QR Code) और बारकोड स्कैन करें",
-      "description": "Canva के अपने डिज़ाइन की तस्वीर से क्यूआर कोड और बारकोड स्कैन करें, फिर उसके टेक्स्ट को सही आइटम नंबर से मिलाएँ। अभ्यास के लिए दो कोड वाले पार्सल की फ़ोटो साथ में है।",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "ऊपर से दिखता पीला पार्सल, जो नीले टेप से बंद है। लेबल पर नीला क्यूआर कोड और बारकोड STOCK-4827 है, और पास में नींबू की पेटी रखी है।"
-    },
-    {
       "source": "pages/da/canva.html",
       "path": "da/scan-qr-kode-canva/index.html",
       "url": "/da/scan-qr-kode-canva/",
@@ -3064,6 +3341,54 @@
       "description": "Cara imbas kod QR dan kod bar daripada gambar dalam reka bentuk Canva anda, dan bandingkan teksnya dengan nombor item yang betul. Ada foto untuk berlatih.",
       "poster": "/assets/canva-guide.jpg",
       "poster_alt": "Bungkusan kuning dilihat dari atas, ditutup dengan pita pelekat biru. Pada labelnya ada kod QR biru dan kod bar STOCK-4827, dan di sebelahnya sekotak lemon."
+    },
+    {
+      "source": "pages/hi/canva.html",
+      "path": "hi/canva-qr-code-scanner/index.html",
+      "url": "/hi/canva-qr-code-scanner/",
+      "group": "canva",
+      "lang": "hi",
+      "nav": "Canva गाइड",
+      "title": "Canva में क्यूआर कोड (QR Code) और बारकोड स्कैन करें",
+      "description": "Canva के अपने डिज़ाइन की तस्वीर से क्यूआर कोड और बारकोड स्कैन करें, फिर उसके टेक्स्ट को सही आइटम नंबर से मिलाएँ। अभ्यास के लिए दो कोड वाले पार्सल की फ़ोटो साथ में है।",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "ऊपर से दिखता पीला पार्सल, जो नीले टेप से बंद है। लेबल पर नीला क्यूआर कोड और बारकोड STOCK-4827 है, और पास में नींबू की पेटी रखी है।"
+    },
+    {
+      "source": "pages/lt/canva.html",
+      "path": "lt/nuskaityti-qr-koda-canva/index.html",
+      "url": "/lt/nuskaityti-qr-koda-canva/",
+      "group": "canva",
+      "lang": "lt",
+      "nav": "„Canva“ vadovas",
+      "title": "Kaip nuskaityti QR kodą programoje Canva",
+      "description": "Kaip nuskaityti QR kodą ir brūkšninį kodą iš vaizdo jūsų „Canva“ dizaine ir palyginti tekstą su teisingu prekės numeriu. Su siuntos nuotrauka pasipraktikuoti.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Geltona siunta iš viršaus, užklijuota mėlyna lipnia juosta. Ant etiketės yra mėlynas QR kodas ir brūkšninis kodas STOCK-4827, šalia stovi dėžė citrinų."
+    },
+    {
+      "source": "pages/sk/canva.html",
+      "path": "sk/nacitanie-qr-kodu-canva/index.html",
+      "url": "/sk/nacitanie-qr-kodu-canva/",
+      "group": "canva",
+      "lang": "sk",
+      "nav": "Návod pre Canvu",
+      "title": "Ako načítať QR kód a čiarový kód v Canve",
+      "description": "Ako načítať QR kód a čiarový kód z obrázka vo vašom návrhu v Canve a porovnať text so správnym číslom položky. S fotkou balíka, na ktorej si to vyskúšate.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Žltý balík pri pohľade zhora, zalepený modrou páskou. Na štítku je modrý QR kód a čiarový kód STOCK-4827, vedľa stojí debnička citrónov."
+    },
+    {
+      "source": "pages/sl/canva.html",
+      "path": "sl/skeniranje-qr-kode-canva/index.html",
+      "url": "/sl/skeniranje-qr-kode-canva/",
+      "group": "canva",
+      "lang": "sl",
+      "nav": "Vodnik za Canvo",
+      "title": "Skeniranje QR kode in črtne kode v Canvi",
+      "description": "Skeniranje QR kode in črtne kode s slike v vašem oblikovanju v Canvi in primerjava besedila s pravo številko artikla. Za vajo je tu fotografija paketa.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Rumen paket, posnet od zgoraj in zalepljen z modrim trakom. Na nalepki sta modra QR koda in črtna koda STOCK-4827, ob njem je zabojček limon."
     },
     {
       "source": "pages/support.html",
@@ -3315,16 +3640,6 @@
       "description": "עזרה בסריקת ברקוד וקוד QR מתמונה: סוגי קבצים וגדלים, כמה קודים בתמונה אחת, קודים שלא נקראים, מה אומרות הודעות השגיאה ואיפה אפשר לשאול שאלה או לדווח."
     },
     {
-      "source": "pages/hi/support.html",
-      "path": "hi/scan-qr-code-help/index.html",
-      "url": "/hi/scan-qr-code-help/",
-      "group": "support",
-      "lang": "hi",
-      "nav": "मदद",
-      "title": "फ़ोटो से क्यूआर कोड स्कैन कैसे करें: मदद और सुझाव",
-      "description": "फ़ोटो से क्यूआर कोड स्कैन करने में पूरी मदद: फ़ाइल के प्रकार और आकार, एक तस्वीर में कई कोड, न पढ़े जाने वाले कोड, गड़बड़ी के मैसेज का मतलब और यह भी कि अपना सवाल कहाँ पूछें।"
-    },
-    {
       "source": "pages/da/support.html",
       "path": "da/scan-qr-kode-fra-billede/index.html",
       "url": "/da/scan-qr-kode-fra-billede/",
@@ -3373,6 +3688,46 @@
       "nav": "Bantuan",
       "title": "Cara imbas kod QR daripada gambar: bantuan",
       "description": "Cara imbas kod QR daripada gambar: format dan saiz fail, beberapa kod dalam satu gambar, kod yang tidak dapat dibaca, mesej ralat dan tempat untuk bertanya."
+    },
+    {
+      "source": "pages/hi/support.html",
+      "path": "hi/scan-qr-code-help/index.html",
+      "url": "/hi/scan-qr-code-help/",
+      "group": "support",
+      "lang": "hi",
+      "nav": "मदद",
+      "title": "फ़ोटो से क्यूआर कोड स्कैन कैसे करें: मदद और सुझाव",
+      "description": "फ़ोटो से क्यूआर कोड स्कैन करने में पूरी मदद: फ़ाइल के प्रकार और आकार, एक तस्वीर में कई कोड, न पढ़े जाने वाले कोड, गड़बड़ी के मैसेज का मतलब और यह भी कि अपना सवाल कहाँ पूछें।"
+    },
+    {
+      "source": "pages/lt/support.html",
+      "path": "lt/nuskaityti-qr-koda-is-nuotraukos/index.html",
+      "url": "/lt/nuskaityti-qr-koda-is-nuotraukos/",
+      "group": "support",
+      "lang": "lt",
+      "nav": "Pagalba",
+      "title": "Kaip nuskaityti QR kodą iš nuotraukos",
+      "description": "Kaip nuskaityti QR kodą iš nuotraukos: failų formatai ir dydžiai, keli kodai viename vaizde, neįskaitomi kodai, klaidų pranešimai ir kur užduoti klausimą."
+    },
+    {
+      "source": "pages/sk/support.html",
+      "path": "sk/nacitanie-qr-kodu-z-obrazka/index.html",
+      "url": "/sk/nacitanie-qr-kodu-z-obrazka/",
+      "group": "support",
+      "lang": "sk",
+      "nav": "Pomoc",
+      "title": "Ako načítať QR kód z obrázka: pomoc a rady",
+      "description": "Ako načítať QR kód z obrázka: formáty a veľkosti súborov, viac kódov na jednej snímke, kódy, ktoré sa nedajú prečítať, chybové hlásenia a kam napísať otázku."
+    },
+    {
+      "source": "pages/sl/support.html",
+      "path": "sl/skeniranje-qr-kode-s-slike/index.html",
+      "url": "/sl/skeniranje-qr-kode-s-slike/",
+      "group": "support",
+      "lang": "sl",
+      "nav": "Pomoč",
+      "title": "Skeniranje QR kode s slike: pomoč in nasveti",
+      "description": "Pomoč za skeniranje QR kode s slike: oblike in velikosti datotek, več kod na eni sliki, kode, ki jih ni mogoče prebrati, sporočila o napakah in vprašanja."
     },
     {
       "source": "pages/terms.html",
@@ -4420,6 +4775,47 @@
     "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/cli": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/cli": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/docker": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 24 December 2026",
-    "https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
+    "https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT": "QR Code AI home page in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas": "QR Code AI QR code scanner in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas": "QR Code AI barcode scanner in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app": "QR Code AI QR code phone app page in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app": "QR Code AI barcode phone app page in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85": "QR Code AI QR code generator in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius": "QR Code AI barcode generator in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations": "QR Code AI index of the QR code guides in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations": "QR Code AI index of the barcode guides in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/cli": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/cli": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/docker": "QR Code AI guide in Lithuanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://lt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK": "QR Code AI home page in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov": "QR Code AI QR code scanner in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov": "QR Code AI barcode scanner in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/app": "QR Code AI QR code phone app page in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/app": "QR Code AI barcode phone app page in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d": "QR Code AI QR code generator in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov": "QR Code AI barcode generator in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations": "QR Code AI index of the QR code guides in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/integrations": "QR Code AI index of the barcode guides in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/cli": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/cli": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/docker": "QR Code AI guide in Slovak. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/sk/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://sk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI": "QR Code AI home page in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod": "QR Code AI QR code scanner in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod": "QR Code AI barcode scanner in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app": "QR Code AI QR code phone app page in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app": "QR Code AI barcode phone app page in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo": "QR Code AI QR code generator in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod": "QR Code AI barcode generator in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations": "QR Code AI index of the QR code guides in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations": "QR Code AI index of the barcode guides in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/cli": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/cli": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/docker": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/sl/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
   }
 }
