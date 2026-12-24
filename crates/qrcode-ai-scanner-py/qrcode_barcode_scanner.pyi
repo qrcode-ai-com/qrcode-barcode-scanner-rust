@@ -41,7 +41,8 @@ class ScanReport(TypedDict):
     a ``surface``, what the picture shows there: ``{"light_on_dark": bool,
     "dark_reflectance": float, "light_reflectance": float, "quiet_zone":
     [{"clear", "seen"}] * 4}``, the last in modules, side by side from the
-    top of an upright symbol (spec/01 § Occurrences)."""
+    top of an upright symbol, without ``"clear"`` where a pale print or a
+    shadow stands (spec/01 § Occurrences)."""
     score: dict[str, Any] | None
     """The judgment of ``detections[0]``. ``None`` when no judgment was
     published: no detection · a configuration that computes no score

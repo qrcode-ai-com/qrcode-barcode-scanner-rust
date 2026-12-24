@@ -685,15 +685,18 @@ class OccurrenceGeometry {
 /// The space beside one side of a QR Code, in modules of the symbol, 0 to 4.
 class QuietSide {
   /// How far out it keeps the tone of the symbol's ground: equal to [seen]
-  /// when nothing else stands there.
-  final double clear;
+  /// when nothing else stands there. Null when what stands there has neither
+  /// of the symbol's two tones: a pale print or a shadow, not told apart.
+  final double? clear;
 
   /// How far out it lies in the picture. Under 4, the picture ends before the
   /// quiet zone does, and what stands further is unknown.
   final double seen;
   const QuietSide(this.clear, this.seen);
-  factory QuietSide.fromJson(Map<String, dynamic> j) =>
-      QuietSide(_double(j['clear']), _double(j['seen']));
+  factory QuietSide.fromJson(Map<String, dynamic> j) => QuietSide(
+    j['clear'] == null ? null : _double(j['clear']),
+    _double(j['seen']),
+  );
 }
 
 /// What the picture shows of one copy of a QR Code: a description, with no

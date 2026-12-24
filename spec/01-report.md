@@ -528,7 +528,8 @@ where each physical copy of that content was measured: at least one, at most
     "light_on_dark":     boolean,
     "dark_reflectance":  number,  // 0 to 1
     "light_reflectance": number,  // 0 to 1
-    "quiet_zone": [{ "clear": number, "seen": number }]  // 4 sides, in modules, 0 to 4
+    "quiet_zone": [{ "clear": number, "seen": number }]  // 4 sides, in modules, 0 to 4;
+                                  // "clear" optional: "Shadows", below
   }
 }
 ```
@@ -684,12 +685,19 @@ detection, score, grade or hint reads them.
   `seen` is how far out the space lies in the picture, to a tenth of a module.
   `clear` is how far out it keeps the tone of the symbol's ground: up to the
   first mark, in halves of a module, or all of `seen` when there is none. A
-  mark is what is nearer the other tone than the ground's over a whole module
-  of the side; a thinner line, a mark in a corner between two sides, and one
-  that touches the symbol where its own outer modules have that tone may be
-  missed. What lies outside the picture is not clear: it was not seen.
-- *Shadows.* A shadow darker than halfway between the two tones is a mark like
-  ink: the picture does not tell one from the other.
+  mark covers a whole module of the side, and has gone three quarters of the
+  way from the ground's tone to the other one, by the two tones the symbol has
+  beside that place. A thinner line, a mark in a corner between two sides, and
+  one that touches the symbol where its own outer modules have that tone may be
+  missed; at one or two pixels a module, one that touches the symbol may be
+  told a module out. What lies outside the picture is not clear: it was not seen.
+- *Shadows.* What darkens little by little on the way out is light that falls,
+  and no mark. What darkens at once, past about halfway between the two tones,
+  and does not go three quarters of the way, may be a shadow or a pale print, and
+  the picture does not tell one from the other: `clear` is then absent, unless
+  a mark stands in the same space, and it is then the distance of that mark. A
+  shadow that takes more than three quarters of the light at once is a mark
+  like ink.
 - *Absent*, never a default, for another symbology, a geometry that is not a
   `quad`, a picture that is transparent in part (its background is the
   scanner's choice, § Alpha), two tones less than 16 grey levels apart, an

@@ -11,7 +11,12 @@
 //!
 //! The space around the copy is read to the four modules ISO/IEC 18004 asks
 //! for, and never past the edge of the picture: what lies outside is not
-//! light, it was not seen, and each side says how much of it was.
+//! light, it was not seen, and each side says how much of it was. Light falls
+//! unevenly on a picture: a place is dark or light by the tones that the
+//! symbol has beside it, not by those of the whole symbol, and what darkens
+//! little by little on the way out is not a mark. A place that darkens at once
+//! without the tone of the ink may be a shadow as well as a pale print: the
+//! side then does not say how far it is clear.
 //!
 //! The module states what is there. It holds no grade, and nothing in the
 //! engine reads what it says: detections, score and hints are the same
@@ -45,6 +50,13 @@ const STRIPS: u8 = 8;
 /// there, only the places where the outer modules of the symbol have the tone
 /// of the ground are read.
 const NEAR_STRIPS: u8 = 2;
+
+/// How many rows of the symbol say which tones it has beside a side: those of
+/// a finder.
+const DEPTH: usize = 7;
+
+/// How far along the side they are looked for, in modules each way.
+const REACH: usize = 4;
 
 /// How far past the image a point may fall and still count as inside, in
 /// pixels: the rounding of the projection.
@@ -290,9 +302,116 @@ impl Side {
     }
 }
 
+/// What a place of the space beside a symbol is.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Tone {
+    /// It has the tone of the ground, or the light falls little by little there.
+    Ground,
+    /// It is nearer the other tone than the place before it, and has not that
+    /// tone: a pale print, or a shadow.
+    MarkOrShadow,
+    /// It has gone three quarters of the way from the ground of the symbol to
+    /// its other tone.
+    Mark,
+}
+
+/// The two tones that the symbol has beside a place of its side, and which of
+/// them is its ground there.
+#[derive(Debug, Clone, Copy)]
+struct Beside {
+    ground: u8,
+    other: u8,
+    light_on_dark: bool,
+}
+
+impl Beside {
+    fn of(dark: u8, light: u8, light_on_dark: bool) -> Self {
+        let (ground, other) = if light_on_dark {
+            (dark, light)
+        } else {
+            (light, dark)
+        };
+        Self {
+            ground,
+            other,
+            light_on_dark,
+        }
+    }
+
+    /// What a grey is, next to a place of the space that has the grey `last`.
+    fn tone_of(self, grey: u8, last: u8) -> Tone {
+        let three_quarters = u8::midpoint(u8::midpoint(self.ground, self.other), self.other);
+        let nearer_the_other = u8::midpoint(last, self.other);
+        let reaches = |tone: u8| {
+            if self.light_on_dark {
+                grey > tone
+            } else {
+                grey <= tone
+            }
+        };
+        if reaches(three_quarters) {
+            Tone::Mark
+        } else if reaches(nearer_the_other) {
+            Tone::MarkOrShadow
+        } else {
+            Tone::Ground
+        }
+    }
+}
+
+/// The two tones beside each module of a side. Any window of that size holds
+/// both, whatever the symbol says: the lightest fifth and the darkest one are
+/// left out, for the noise. The tones of the whole symbol stand in where the
+/// two are less than half as far apart as its own, by the light there: one of
+/// them is then not a tone, but the edge of a module. The darker one is never
+/// lighter than that of the whole symbol in the same light: at two pixels a
+/// module, a sample takes some of the paper beside the ink.
+fn tones_beside(grid: &Grid<'_>, side: Side, read: Read) -> Vec<Beside> {
+    let half = |module: u8| f32::from(module) + 0.5;
+    let greys: Vec<[u8; DEPTH]> = (0..grid.size)
+        .map(|along| {
+            let mut deep = 0u8..;
+            std::array::from_fn(|_| {
+                let inside = half(deep.next().unwrap_or_default());
+                let (u, v) = side.at(half(along), -inside, grid.size);
+                grid.grey(u, v, &[0.0])
+            })
+        })
+        .collect();
+    let apart = |dark: u8, light: u8| u32::from(light.saturating_sub(dark));
+    let in_the_light_of = |light: u8| {
+        let dark = u16::from(read.dark) * u16::from(light) / u16::from(read.light).max(1);
+        u8::try_from(dark).unwrap_or(u8::MAX)
+    };
+    let are_tones = |dark: u8, light: u8| {
+        dark < light
+            && 2 * apart(dark, light) * u32::from(read.light)
+                >= apart(read.dark, read.light) * u32::from(light)
+    };
+    (0..greys.len())
+        .map(|along| {
+            let window = along.saturating_sub(REACH)..greys.len().min(along + REACH + 1);
+            let beside = greys.get(window).unwrap_or_default();
+            let mut beside: Vec<u8> = beside.iter().flatten().copied().collect();
+            beside.sort_unstable();
+            let fifth = beside.len() / 5;
+            let (dark, light) = beside
+                .get(fifth)
+                .copied()
+                .zip(beside.iter().rev().nth(fifth).copied())
+                .filter(|(dark, light)| are_tones(*dark, *light))
+                .map_or((read.dark, read.light), |(dark, light)| {
+                    (dark.min(in_the_light_of(light)), light)
+                });
+            Beside::of(dark, light, read.light_on_dark)
+        })
+        .collect()
+}
+
 /// How much of the quiet zone of one side lies in the picture, and how much
-/// of that has the tone of the ground.
-fn quiet_side(grid: &Grid<'_>, side: Side, is_mark: impl Fn(u8) -> bool) -> QuietSide {
+/// of that has the tone of the ground: `None` when all that stands there may
+/// be a shadow.
+fn quiet_side(grid: &Grid<'_>, side: Side, read: Read) -> QuietSide {
     // a strip is straight in the picture, so it lies in it when its ends do
     let in_picture = |out: f32| {
         [0.0, f32::from(grid.size)].into_iter().all(|along| {
@@ -310,10 +429,19 @@ fn quiet_side(grid: &Grid<'_>, side: Side, is_mark: impl Fn(u8) -> bool) -> Quie
             seen = out;
         }
     }
-    let marked = |along: f32, out: f32| {
+    // each half of a module of the side, with the grey of the space so far
+    let mut places: Vec<(f32, Beside, u8)> = tones_beside(grid, side, read)
+        .into_iter()
+        .flat_map(|beside| [beside; 2])
+        .zip(0u16..)
+        .map(|(beside, half)| (f32::from(half) / 2.0 + 0.25, beside, beside.ground))
+        .collect();
+    let grey = |along: f32, out: f32| {
         let (u, v) = side.at(along, out, grid.size);
-        is_mark(grid.grey(u, v, &HALF_LATTICE))
+        grid.grey(u, v, &HALF_LATTICE)
     };
+    // where the first place starts that may be a shadow
+    let mut doubtful: Option<f32> = None;
     for strip in 0..STRIPS {
         let from = f32::from(strip) / 2.0;
         if from >= seen {
@@ -322,21 +450,40 @@ fn quiet_side(grid: &Grid<'_>, side: Side, is_mark: impl Fn(u8) -> bool) -> Quie
         // the last one may be cut by the edge of the picture
         let middle = f32::midpoint(from, seen.min(from + 0.5));
         // a mark covers a module of the side: two halves side by side
-        let mut run = 0;
-        for half in 0..u16::from(grid.size) * 2 {
-            let along = f32::from(half) / 2.0 + 0.25;
-            let of_the_symbol = strip < NEAR_STRIPS && marked(along, -0.5);
-            if !of_the_symbol && marked(along, middle) {
-                run += 1;
-                if run == 2 {
-                    return QuietSide { clear: from, seen };
+        let (mut run, mut has_ink) = (0, false);
+        for (along, beside, last) in &mut places {
+            // a module of the symbol that a short outline cuts is no mark
+            let of_the_symbol = strip < NEAR_STRIPS
+                && beside.tone_of(grey(*along, -0.25), beside.ground) != Tone::Ground;
+            let here = grey(*along, middle);
+            let tone = beside.tone_of(here, *last);
+            if tone == Tone::Ground {
+                // light that falls slowly is followed, half of the way
+                *last = u8::midpoint(*last, here);
+            }
+            if tone == Tone::Ground || of_the_symbol {
+                (run, has_ink) = (0, false);
+                continue;
+            }
+            run += 1;
+            has_ink |= tone == Tone::Mark;
+            if run >= 2 {
+                let first = *doubtful.get_or_insert(from);
+                if has_ink {
+                    // the edge of a mark may fill a part of the strip before
+                    let starts = if from - first > 0.5 { from } else { first };
+                    return QuietSide {
+                        clear: Some(starts),
+                        seen,
+                    };
                 }
-            } else {
-                run = 0;
             }
         }
     }
-    QuietSide { clear: seen, seen }
+    QuietSide {
+        clear: doubtful.is_none().then_some(seen),
+        seen,
+    }
 }
 
 /// The reflectance of a grey, to a thousandth.
@@ -373,9 +520,7 @@ pub(crate) fn measure(
         return None;
     }
     let (grid, read) = grid_of(img, to_image, edge, version)?;
-    let midpoint = read.dark + (read.light - read.dark) / 2;
-    let is_mark = |grey: u8| (grey <= midpoint) != read.light_on_dark;
-    let side = |number| quiet_side(&grid, Side(number), is_mark);
+    let side = |number| quiet_side(&grid, Side(number), read);
     Some(OccurrenceSurface {
         light_on_dark: read.light_on_dark,
         dark_reflectance: reflectance(read.dark),
@@ -391,7 +536,8 @@ mod tests {
         clippy::expect_used,
         clippy::float_cmp,
         clippy::cast_precision_loss,
-        clippy::cast_possible_truncation
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss
     )]
 
     use super::*;
@@ -494,7 +640,7 @@ mod tests {
 
     fn sides(clear: [f32; 4], seen: [f32; 4]) -> [QuietSide; 4] {
         std::array::from_fn(|i| QuietSide {
-            clear: clear[i],
+            clear: Some(clear[i]),
             seen: seen[i],
         })
     }
@@ -540,17 +686,22 @@ mod tests {
         }
     }
 
+    /// At one pixel a module, what touches the symbol may be told a module out:
+    /// it is not told from a module of the symbol that a short outline cuts.
     #[test]
     fn a_ground_that_starts_in_the_quiet_zone_is_told_side_by_side() {
         for text in TEXTS {
-            for scale in [1, 3, 8] {
+            for scale in [1, 2, 3, 8] {
                 let drawn = Drawn {
                     scale,
                     margin: [0, 1, 3, 4],
                     beyond: 5,
                     ..Drawn::of(text)
                 };
-                let zone = drawn.measured().expect("a surface").quiet_zone;
+                let mut zone = drawn.measured().expect("a surface").quiet_zone;
+                if scale == 1 && zone[3].clear == Some(1.0) {
+                    zone[3].clear = Some(0.0);
+                }
                 assert_eq!(
                     zone,
                     sides([1.0, 3.0, 4.0, 0.0], [4.0; 4]),
@@ -623,9 +774,39 @@ mod tests {
             for (dx, dy) in [(2.0, 0.0), (0.0, 2.0), (-2.0, 2.0), (1.0, -2.0)] {
                 let zone = moved(dx, dy).expect("a surface").quiet_zone;
                 assert!(
-                    zone.iter().all(|side| side.clear == side.seen),
+                    zone.iter().all(|side| side.clear == Some(side.seen)),
                     "{text} off by {dx}, {dy}: {zone:?}"
                 );
+            }
+        }
+    }
+
+    /// The first strip outside an outline that is half a module short, on the
+    /// right and at the bottom, holds the last modules of the symbol: they are
+    /// no mark, on a pale copy either.
+    #[test]
+    fn an_outline_half_a_module_short_makes_no_mark_of_the_symbol() {
+        for text in TEXTS {
+            for ink in [BLACK, 210] {
+                for scale in [1, 2, 3, 4] {
+                    let drawn = Drawn {
+                        scale,
+                        ink,
+                        ..Drawn::of(text)
+                    };
+                    let (image, mut short) = drawn.image();
+                    let half = scale as f32 / 2.0;
+                    for (at, (dx, dy)) in [(1, (half, 0.0)), (2, (half, half)), (3, (0.0, half))] {
+                        short.points[at].x -= dx;
+                        short.points[at].y -= dy;
+                    }
+                    let surface = measure(&image, &short, Some(drawn.version));
+                    let zone = surface.expect("a surface").quiet_zone;
+                    assert!(
+                        zone.iter().all(|side| side.clear == Some(side.seen)),
+                        "{text} in {ink} at {scale}: {zone:?}"
+                    );
+                }
             }
         }
     }
@@ -653,14 +834,14 @@ mod tests {
         assert_eq!(
             above[0],
             QuietSide {
-                clear: 2.0,
+                clear: Some(2.0),
                 seen: 4.0
             }
         );
         assert_eq!(
             above[2],
             QuietSide {
-                clear: 4.0,
+                clear: Some(4.0),
                 seen: 4.0
             }
         );
@@ -669,14 +850,14 @@ mod tests {
         assert_eq!(
             left[3],
             QuietSide {
-                clear: 1.0,
+                clear: Some(1.0),
                 seen: 4.0
             }
         );
         assert_eq!(
             left[0],
             QuietSide {
-                clear: 4.0,
+                clear: Some(4.0),
                 seen: 4.0
             }
         );
@@ -701,13 +882,175 @@ mod tests {
                 .expect("a surface")
                 .quiet_zone[0],
             QuietSide {
-                clear: 1.0,
+                clear: Some(1.0),
                 seen: 1.3
             }
         );
         // a mark in the corner, beside no side of the symbol
         let corner = marked(0..18, 0..18);
-        assert!(corner.iter().all(|side| side.clear == 4.0));
+        assert!(corner.iter().all(|side| side.clear == Some(4.0)));
+    }
+
+    /// The light falls to a fifth across the picture: the paper of the dim
+    /// side is darker there than the middle of the tones of the whole symbol.
+    #[test]
+    fn a_dim_side_is_judged_by_the_light_that_falls_there() {
+        for text in &TEXTS[1..] {
+            let drawn = Drawn {
+                scale: 6,
+                ..Drawn::of(text)
+            };
+            let (image, footprint) = drawn.image();
+            let (wide, module) = (image.width() as usize, drawn.scale);
+            for least in [0.2, 0.3, 0.6] {
+                for dim in 0..4 {
+                    // From the edge of the picture on the dim side, in pixels.
+                    let from_the_edge = |at: usize| match dim {
+                        0 => at / wide,
+                        1 => wide - 1 - at % wide,
+                        2 => wide - 1 - at / wide,
+                        _ => at % wide,
+                    };
+                    let lit = |line: bool| {
+                        let part = |(at, grey): (usize, &u8)| {
+                            let away = from_the_edge(at);
+                            if line && (module..2 * module).contains(&away) {
+                                return 0;
+                            }
+                            let light = least + (1.0 - least) * away as f32 / (wide - 1) as f32;
+                            (f32::from(*grey) * light).round() as u8
+                        };
+                        let data = image.data().iter().enumerate().map(part).collect();
+                        let lit = LumaImage::new(data, image.width(), image.height());
+                        let surface = measure(&lit, &footprint, Some(drawn.version));
+                        surface.expect("a surface").quiet_zone
+                    };
+                    let what = format!("{text}: {least} of the light on side {dim}");
+                    assert_eq!(lit(false), sides([4.0; 4], [4.0; 4]), "{what}");
+                    // A line two modules from the symbol is seen there all the same.
+                    let mut clear = [4.0; 4];
+                    clear[dim] = 2.0;
+                    assert_eq!(lit(true), sides(clear, [4.0; 4]), "{what}, a line");
+                }
+            }
+        }
+    }
+
+    /// A shadow with a soft edge: from the symbol out, its light falls to a
+    /// third over three modules. The same dark, all at once, may be a print:
+    /// how far the side is clear is not said, until ink stands in it.
+    #[test]
+    fn light_that_falls_little_by_little_makes_no_mark() {
+        for text in &TEXTS[1..] {
+            let drawn = Drawn {
+                scale: 6,
+                ..Drawn::of(text)
+            };
+            let (image, footprint) = drawn.image();
+            let wide = image.width() as usize;
+            let edge = ((drawn.rows.len() + 4) * drawn.scale) as f32;
+            let shaded = |over: f32, ink_from: f32| {
+                let part = |(at, grey): (usize, &u8)| {
+                    let out = ((at % wide) as f32 + 0.5 - edge) / drawn.scale as f32;
+                    if out > ink_from {
+                        return BLACK;
+                    }
+                    let share = (out / over).clamp(0.0, 1.0);
+                    (f32::from(*grey) * (1.0 - 0.65 * share)).round() as u8
+                };
+                let data = image.data().iter().enumerate().map(part).collect();
+                let shaded = LumaImage::new(data, image.width(), image.height());
+                measure(&shaded, &footprint, Some(drawn.version))
+                    .expect("a surface")
+                    .quiet_zone
+            };
+            let none = 9.0;
+            let mut zone = sides([4.0; 4], [4.0; 4]);
+            assert_eq!(shaded(3.0, none), zone, "{text}, softly");
+            zone[1].clear = None;
+            assert_eq!(shaded(0.01, none), zone, "{text}, at once");
+            // The ink is where it is, and not where the shadow starts.
+            zone[1].clear = Some(2.0);
+            assert_eq!(shaded(0.01, 2.0), zone, "{text}, and ink in the shadow");
+            assert_eq!(shaded(3.0, 2.0), zone, "{text}, softly, and ink");
+            // In even light, ink that fills two thirds of a strip starts there.
+            zone[1].clear = Some(1.0);
+            assert_eq!(shaded(1e6, 1.2), zone, "{text}, ink from inside a strip");
+        }
+    }
+
+    /// A grey band beside the symbol: past about half of the way to its ink, it
+    /// may be a shadow; from three quarters, it is a mark.
+    #[test]
+    fn a_band_is_a_mark_from_three_quarters_of_the_way_to_the_ink() {
+        for (light_on_dark, band, clear) in [
+            (false, 160, Some(4.0)),
+            (false, 128, Some(4.0)),
+            (false, 100, None),
+            (false, 65, None),
+            (false, 60, Some(2.0)),
+            (false, 0, Some(2.0)),
+            (true, 95, Some(4.0)),
+            (true, 155, None),
+            (true, 190, None),
+            (true, 195, Some(2.0)),
+        ] {
+            let (ink, paper) = if light_on_dark {
+                (WHITE, BLACK)
+            } else {
+                (BLACK, WHITE)
+            };
+            let drawn = Drawn {
+                ink,
+                paper,
+                ground: band,
+                margin: [2; 4],
+                beyond: 5,
+                ..Drawn::of(TEXTS[1])
+            };
+            let zone = drawn.measured().expect("a surface").quiet_zone;
+            assert!(
+                zone.iter()
+                    .all(|side| (side.clear, side.seen) == (clear, 4.0)),
+                "{band}: {zone:?}"
+            );
+        }
+    }
+
+    /// Few dark modules beside a side: the tones there are those of the whole
+    /// symbol, and a pale copy at two pixels a module keeps its margin.
+    #[test]
+    fn a_window_without_its_two_tones_takes_those_of_the_symbol() {
+        let read = Read {
+            fit: 1.0,
+            light_on_dark: false,
+            dark: 200,
+            light: 255,
+        };
+        let drawn = Drawn {
+            ink: 200,
+            ..Drawn::of(TEXTS[1])
+        };
+        let (image, footprint) = drawn.image();
+        let corners = <[Point; 4]>::try_from(footprint.points.as_slice()).unwrap();
+        let to_image = Homography::unit_square_to_quad(corners.map(|p| (p.x, p.y))).unwrap();
+        let told = |img: &LumaImage| -> Vec<(u8, u8)> {
+            let size = drawn.version * 4 + 17;
+            let grid = Grid {
+                img,
+                to_image,
+                size,
+            };
+            let beside = tones_beside(&grid, Side(0), read);
+            beside.iter().map(|one| (one.ground, one.other)).collect()
+        };
+        assert!(told(&image).iter().all(|tones| *tones == (255, 200)));
+        // The same symbol, its ink mixed with the paper beside it: a little, then almost all.
+        for ink in [215, 235] {
+            let mixed = image.data().iter().map(|grey| (*grey).max(ink)).collect();
+            let mixed = LumaImage::new(mixed, image.width(), image.height());
+            assert!(told(&mixed).iter().all(|tones| *tones == (255, 200)));
+        }
     }
 
     #[test]

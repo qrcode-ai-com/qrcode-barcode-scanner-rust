@@ -289,8 +289,12 @@ export interface OccurrenceSurface {
 
 /** The space beside one side of a QR Code, in modules of the symbol, 0 to 4. */
 export interface QuietSide {
-  /** How far out it keeps the tone of the symbol's ground: equal to seen when nothing else stands there. */
-  clear: number;
+  /**
+   * How far out it keeps the tone of the symbol's ground: equal to seen when
+   * nothing else stands there. ABSENT when what stands there has neither of
+   * the symbol's two tones: a pale print or a shadow, not told apart.
+   */
+  clear?: number;
   /** How far out it lies in the picture. Under 4, the picture ends before the quiet zone: what follows is unknown. */
   seen: number;
 }

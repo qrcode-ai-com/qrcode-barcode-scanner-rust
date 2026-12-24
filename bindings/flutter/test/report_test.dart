@@ -343,7 +343,7 @@ void main() {
         ',"occurrences":['
         '{"geometry":{"kind":"quad","points":[{"x":8,"y":4},{"x":108,"y":4},{"x":108,"y":104},{"x":8,"y":104}],"reader":"rxing"},'
         '"surface":{"light_on_dark":true,"dark_reflectance":0.007,"light_reflectance":1.0,'
-        '"quiet_zone":[{"clear":1,"seen":1},{"clear":1.5,"seen":4},{"clear":4,"seen":4},{"clear":2.3,"seen":2.3}]}},'
+        '"quiet_zone":[{"clear":1,"seen":1},{"clear":1.5,"seen":4},{"seen":4},{"clear":2.3,"seen":2.3}]}},'
         '{"geometry":{"kind":"unavailable","points":[],"reader":null}}]',
         bare,
       );
@@ -355,7 +355,7 @@ void main() {
       expect(surface.quietZone.map((s) => s.clear).toList(), [
         1.0,
         1.5,
-        4.0,
+        null,
         2.3,
       ]);
       expect(surface.quietZone.map((s) => s.seen).toList(), [

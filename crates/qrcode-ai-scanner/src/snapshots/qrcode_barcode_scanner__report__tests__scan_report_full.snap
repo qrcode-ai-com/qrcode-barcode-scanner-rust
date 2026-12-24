@@ -87,7 +87,6 @@ expression: full_report()
                 "seen": 2.3
               },
               {
-                "clear": 4.0,
                 "seen": 4.0
               }
             ]

@@ -102,6 +102,7 @@ OPTIONAL_FIELDS: dict[str, set[str]] = {
     "Detection": {"occurrences"},
     "Occurrence": {"red_ratio", "surface"},
     "PipelineTrace": {"budget_exhausted", "saturation", "formats"},
+    "QuietSide": {"clear"},
     "RetailPack": {"gtin_native", "label", "transmissions", "conflicts"},
     "RetailRestricted": {"label"},
     "RetailReport": {"restricted_circulation"},

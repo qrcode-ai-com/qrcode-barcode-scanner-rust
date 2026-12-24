@@ -16,7 +16,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   its two tones, from 0 to 1. `quiet_zone` reads the space beside each of the
   four sides to four modules: `clear` is how far out it keeps the tone of the
   ground, and `seen` how far out it lies in the picture, so a picture cut at
-  the edge of the code no longer looks like a picture with a light margin.
+  the edge of the code no longer looks like a picture with a light margin. A
+  place is dark or light by the tones that the code has beside it, so light
+  that falls unevenly makes no mark, and `clear` is absent where a shadow may
+  be what darkens the space.
   They are numbers without a grade, and no detection, score, grade or hint
   reads them. The key is absent for the other symbologies, a geometry that is
   not a `quad`, a transparent picture, and an outline on which the finders and

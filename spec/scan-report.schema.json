@@ -779,7 +779,6 @@
       "type": "object",
       "description": "The space beside one side of a QR Code, in modules of the symbol.",
       "required": [
-        "clear",
         "seen"
       ],
       "properties": {
@@ -787,7 +786,7 @@
           "type": "number",
           "minimum": 0,
           "maximum": 4,
-          "description": "How far out the space keeps the tone of the symbol's ground. Equal to seen when nothing else stands there."
+          "description": "How far out the space keeps the tone of the symbol's ground. Equal to seen when nothing else stands there. Absent when what stands there has neither of the symbol's two tones: a pale print or a shadow, not told apart."
         },
         "seen": {
           "type": "number",

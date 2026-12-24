@@ -565,9 +565,18 @@ pub struct OccurrenceSurface {
 pub struct QuietSide {
     /// How far out the space keeps the tone of the symbol's ground, 0 to 4.
     /// Equal to `seen` when nothing else stands there: up to the edge of the
-    /// picture, or to four modules.
-    #[cfg_attr(feature = "serde", serde(serialize_with = "decimal::serialize"))]
-    pub clear: f32,
+    /// picture, or to four modules. `None` when what stands there has neither
+    /// of the symbol's two tones: a pale print or a shadow, which a picture
+    /// does not tell apart.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "decimal::serialize_option"
+        )
+    )]
+    pub clear: Option<f32>,
     /// How far out the space lies in the picture, 0 to 4. Under 4, the picture
     /// ends before the quiet zone does, and what stands further is unknown.
     #[cfg_attr(feature = "serde", serde(serialize_with = "decimal::serialize"))]
@@ -1599,19 +1608,19 @@ mod tests {
             light_reflectance: 0.956,
             quiet_zone: [
                 QuietSide {
-                    clear: 4.0,
+                    clear: Some(4.0),
                     seen: 4.0,
                 },
                 QuietSide {
-                    clear: 1.5,
+                    clear: Some(1.5),
                     seen: 4.0,
                 },
                 QuietSide {
-                    clear: 2.3,
+                    clear: Some(2.3),
                     seen: 2.3,
                 },
                 QuietSide {
-                    clear: 4.0,
+                    clear: None,
                     seen: 4.0,
                 },
             ],
