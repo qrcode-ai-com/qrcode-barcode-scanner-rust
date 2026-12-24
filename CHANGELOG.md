@@ -28,6 +28,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   of QR Code AI in that language. Every package page names the other languages.
 - **The two online demos speak the same 39 languages**: the page that scans in the
   browser and the Streamlit app, from right to left in Arabic and in Hebrew.
+- **The WordPress plugin speaks 38 languages** from its version 0.1.6, on the page and in
+  the editor. Its banners and its screenshots follow 42 languages and regions.
 - **The pages of earlier versions change too.** They load their pictures from `main`,
   where every one of those names now holds a photograph.
 - **The Flutter example opens on the market photo** and lists its five codes on one

@@ -60,7 +60,7 @@ const facts = () => {
 };
 // What does not fit: the page itself when it scrolls sideways, each text that leaves the window and
 // each box that is narrower than what it holds. A row to swipe may be longer than the window, and a
-// decoded value on a small card ends in dots.
+// decoded value on a small card ends in dots. A box one pixel wide speaks to a screen reader alone.
 const misfits = () => {
   const found = document.documentElement.scrollWidth > window.innerWidth ? [`the page is ${document.documentElement.scrollWidth} px wide`] : [];
   const apart = '.offstage, .language-button, pre, .steps, [popover]:not(:popover-open), svg, figcaption code';
@@ -77,7 +77,7 @@ const misfits = () => {
   }
   for (const node of document.querySelectorAll('header *, main *:not(section), footer *')) {
     if (swiped(node) || node.querySelector('.gallery, .steps') || getComputedStyle(node).display === 'inline') continue;
-    if (node.clientWidth > 0 && node.scrollWidth > node.clientWidth + 6) found.push(`${node.tagName.toLowerCase()} is too narrow: ${start(node)}`);
+    if (node.clientWidth > 1 && node.scrollWidth > node.clientWidth + 6) found.push(`${node.tagName.toLowerCase()} is too narrow: ${start(node)}`);
   }
   return found;
 };
