@@ -1290,7 +1290,7 @@
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pt-br/",
         "lang": "pt-BR",
         "menu": "Demo",
-        "button": "Experimentar a demo (em português do Brasil)",
+        "button": "Abrir a demo (português do Brasil)",
         "note": " (em português do Brasil)"
       },
       "python_docs": {
@@ -3308,16 +3308,6 @@
       "description": "இலவச QR குறியீடு ஸ்கேனர், பார்கோடு ஸ்கேனர். புகைப்படம், ஸ்கிரீன்ஷாட் அல்லது லேபிளில் உள்ள குறியீடுகளை உங்கள் உலாவியிலும் உங்கள் சொந்தச் செயலியிலும் படிக்கும் திறந்த மூல மென்பொருள்."
     },
     {
-      "source": "pages/pt-pt/home.html",
-      "path": "pt-pt/index.html",
-      "url": "/pt-pt/",
-      "group": "home",
-      "lang": "pt-PT",
-      "nav": "Início",
-      "title": "Leitor QR code e código de barras gratuito",
-      "description": "Leitor QR code e código de barras gratuito e de código aberto. Lê os códigos de uma fotografia, captura de ecrã ou etiqueta, no navegador e na sua aplicação."
-    },
-    {
       "source": "pages/es-mx/home.html",
       "path": "es-mx/index.html",
       "url": "/es-mx/",
@@ -3326,6 +3316,16 @@
       "nav": "Inicio",
       "title": "Escanear código QR y código de barras gratis",
       "description": "Escanear código QR y código de barras gratis desde una foto, una captura de pantalla o una etiqueta. De código abierto, en tu navegador y dentro de tu app."
+    },
+    {
+      "source": "pages/pt-pt/home.html",
+      "path": "pt-pt/index.html",
+      "url": "/pt-pt/",
+      "group": "home",
+      "lang": "pt-PT",
+      "nav": "Início",
+      "title": "Leitor QR code e código de barras gratuito",
+      "description": "Leitor QR code e código de barras gratuito e de código aberto. Lê os códigos de uma fotografia, captura de ecrã ou etiqueta, no navegador e na sua aplicação."
     },
     {
       "source": "pages/fr-ca/home.html",
@@ -3727,16 +3727,6 @@
       "description": "QR குறியீடு, பார்கோடு ஸ்கேனரை ஒரே கட்டளையில் நிறுவுங்கள்: Homebrew, Scoop, Docker, pip, npm அல்லது Cargo. பிறகு இரண்டு குறியீடுகள் உள்ள ஒரு பார்சல் படத்தில் சோதித்துப் பாருங்கள்."
     },
     {
-      "source": "pages/pt-pt/install.html",
-      "path": "pt-pt/instalar-leitor-qr-code/index.html",
-      "url": "/pt-pt/instalar-leitor-qr-code/",
-      "group": "install",
-      "lang": "pt-PT",
-      "nav": "Instalação",
-      "title": "Instalar o leitor QR code e código de barras",
-      "description": "Instale o leitor QR code e código de barras com um só comando: Homebrew, Scoop, Docker, pip, npm ou Cargo. Depois, teste-o com a fotografia de uma encomenda."
-    },
-    {
       "source": "pages/es-mx/install.html",
       "path": "es-mx/instalar-lector-qr/index.html",
       "url": "/es-mx/instalar-lector-qr/",
@@ -3745,6 +3735,16 @@
       "nav": "Instalar",
       "title": "Instalar el lector QR y de código de barras",
       "description": "Instala el lector QR y de código de barras con un solo comando: Homebrew, Scoop, Docker, pip, npm o Cargo. Luego pruébalo con la foto de un paquete."
+    },
+    {
+      "source": "pages/pt-pt/install.html",
+      "path": "pt-pt/instalar-leitor-qr-code/index.html",
+      "url": "/pt-pt/instalar-leitor-qr-code/",
+      "group": "install",
+      "lang": "pt-PT",
+      "nav": "Instalação",
+      "title": "Instalar o leitor QR code e código de barras",
+      "description": "Instale o leitor QR code e código de barras com um só comando: Homebrew, Scoop, Docker, pip, npm ou Cargo. Depois, teste-o com a fotografia de uma encomenda."
     },
     {
       "source": "pages/fr-ca/install.html",
@@ -4224,18 +4224,6 @@
       "poster_alt": "மேலிருந்து எடுத்த மஞ்சள் பார்சல், நீல நாடாவால் ஒட்டப்பட்டுள்ளது. லேபிளில் நீல QR குறியீடும் STOCK-4827 என்ற பார்கோடும் உள்ளன, அருகில் எலுமிச்சைப் பெட்டி."
     },
     {
-      "source": "pages/pt-pt/canva.html",
-      "path": "pt-pt/ler-qr-code-canva/index.html",
-      "url": "/pt-pt/ler-qr-code-canva/",
-      "group": "canva",
-      "lang": "pt-PT",
-      "nav": "Guia do Canva",
-      "title": "Ler QR code e código de barras no Canva",
-      "description": "Ler um QR code e um código de barras de uma imagem no seu design do Canva e comparar o texto com a referência correta. Com uma fotografia para praticar.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Uma encomenda amarela vista de cima, fechada com fita-cola azul. A etiqueta tem um código QR azul e o código de barras STOCK-4827; ao lado está uma caixa de limões."
-    },
-    {
       "source": "pages/es-mx/canva.html",
       "path": "es-mx/escanear-codigo-qr-canva/index.html",
       "url": "/es-mx/escanear-codigo-qr-canva/",
@@ -4246,6 +4234,18 @@
       "description": "Cómo escanear un código QR y un código de barras de una imagen en tu diseño de Canva y comparar el texto con la clave correcta del producto. Con una foto.",
       "poster": "/assets/canva-guide-es.jpg",
       "poster_alt": "Un paquete amarillo visto desde arriba, cerrado con cinta azul. La etiqueta, en español, lleva un código QR azul y el código de barras STOCK-4827; al lado hay una caja de limones amarillos."
+    },
+    {
+      "source": "pages/pt-pt/canva.html",
+      "path": "pt-pt/ler-qr-code-canva/index.html",
+      "url": "/pt-pt/ler-qr-code-canva/",
+      "group": "canva",
+      "lang": "pt-PT",
+      "nav": "Guia do Canva",
+      "title": "Ler QR code e código de barras no Canva",
+      "description": "Ler um QR code e um código de barras de uma imagem no seu design do Canva e comparar o texto com a referência correta. Com uma fotografia para praticar.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Uma encomenda amarela vista de cima, fechada com fita-cola azul. A etiqueta tem um código QR azul e o código de barras STOCK-4827; ao lado está uma caixa de limões."
     },
     {
       "source": "pages/fr-ca/canva.html",
@@ -4649,16 +4649,6 @@
       "description": "படத்திலிருந்து QR குறியீட்டை ஸ்கேன் செய்ய உதவி: கோப்பு வகைகள், அளவுகள், ஒரே படத்தில் பல குறியீடுகள், படிக்க முடியாத குறியீடுகள், பிழைச் செய்திகள், கேள்வி கேட்கும் இடம்."
     },
     {
-      "source": "pages/pt-pt/support.html",
-      "path": "pt-pt/ler-qr-code-de-uma-imagem/index.html",
-      "url": "/pt-pt/ler-qr-code-de-uma-imagem/",
-      "group": "support",
-      "lang": "pt-PT",
-      "nav": "Ajuda",
-      "title": "Ler QR code de uma imagem: ajuda e soluções",
-      "description": "Ajuda para ler um QR code de uma imagem: formatos e tamanhos, vários códigos na mesma imagem, códigos ilegíveis, mensagens de erro e onde pôr uma questão."
-    },
-    {
       "source": "pages/es-mx/support.html",
       "path": "es-mx/escanear-codigo-qr-de-una-imagen/index.html",
       "url": "/es-mx/escanear-codigo-qr-de-una-imagen/",
@@ -4667,6 +4657,16 @@
       "nav": "Ayuda",
       "title": "Escanear código QR de una imagen: ayuda",
       "description": "Ayuda para escanear un código QR de una imagen: formatos y tamaños, varios códigos a la vez, códigos que no se leen, mensajes de error y dónde preguntar."
+    },
+    {
+      "source": "pages/pt-pt/support.html",
+      "path": "pt-pt/ler-qr-code-de-uma-imagem/index.html",
+      "url": "/pt-pt/ler-qr-code-de-uma-imagem/",
+      "group": "support",
+      "lang": "pt-PT",
+      "nav": "Ajuda",
+      "title": "Ler QR code de uma imagem: ajuda e soluções",
+      "description": "Ajuda para ler um QR code de uma imagem: formatos e tamanhos, vários códigos na mesma imagem, códigos ilegíveis, mensagens de erro e onde pôr uma questão."
     },
     {
       "source": "pages/fr-ca/support.html",
