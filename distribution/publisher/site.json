@@ -2926,11 +2926,11 @@
       "card": "/assets/card-zh-hk.jpg",
       "card_alt": "從上方俯瞰的灰綠色包裹，周圍放着甜柿、一罐茶葉和轉紅的葉子。標籤上有深紅色二維碼和 STOCK-4827 條碼。",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "試用 (EN)",
-        "button": "網上試用（英文）",
-        "note": "（英文）"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-tw/",
+        "lang": "zh-TW",
+        "menu": "試用",
+        "button": "網上試用（台灣繁體）",
+        "note": "（台灣繁體）"
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
