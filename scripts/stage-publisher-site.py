@@ -100,6 +100,8 @@ DATA = "application/ld+json"
 PRODUCT_SITE = "https://qrcode-ai.com"
 SCENES = "docs/assets/scenes"  # the sample photographs, with the text of their codes in scenes.json
 RAW = REPOSITORY.replace("https://github.com/", "https://raw.githubusercontent.com/")
+# The front page of the repository that a regional language reads.
+FRONT_PAGES = {"es-MX": "es", "fr-CA": "fr"}
 # The links whose address and words site.json holds once per language: they change when a page of
 # ours outside this site is translated.
 NAMED_LINKS = ("demo", "python_docs")
@@ -536,6 +538,7 @@ def layout(config, page, body):
         metadata.append(f'<script type="{DATA}">{structured_data(config, page)}</script>')
     places = {"product": html.escape(language["product"]), "brand": html.escape(config["brand"]),
               "repository": REPOSITORY, "folder": f"{REPOSITORY}/tree/main/{SOURCE}", "source": SOURCE,
+              "readme": f"{REPOSITORY}/blob/main/docs/readme/README.{FRONT_PAGES.get(lang, lang)}.md",
               "website": f"{PRODUCT_SITE}/{language['regions'][0]}"}
     demo = language["demo"]
     body = language_pictures(named_links(body.strip(), language, lang), language, config["shown"])
