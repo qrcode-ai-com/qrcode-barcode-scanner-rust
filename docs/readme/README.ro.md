@@ -37,22 +37,22 @@ Acest cititor cu sursă deschisă scanează coduri QR și coduri de bare, pe cal
 ## Start rapid
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Un colet galben cu bandă albastră. Pe etichetă se află un cod QR bleumarin pe fond galben și, dedesubt, un cod de bare lung" width="100%"></a>
+  <a href="../assets/scenes/ro/parcel.jpg"><img src="../assets/scenes/ro/parcel.jpg" alt="Un colet galben printre nuci și miere. Pe etichetă se află un cod QR vișiniu pe fond roz și, dedesubt, un cod de bare lung" width="100%"></a>
 </p>
 
-Pe eticheta acestui colet cu lămâi se află un cod QR și un cod de bare. Instalează `qrscan` cu Homebrew pe macOS sau Linux ([Windows și alte sisteme](#linia-de-comandă)), apoi citește fotografia:
+Pe eticheta acestui colet cu miere și nuci se află un cod QR și un cod de bare. Instalează `qrscan` cu Homebrew pe macOS sau Linux ([Windows și alte sisteme](#linia-de-comandă)), apoi citește fotografia:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ro/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 O singură scanare îți dă ambele coduri: linkul din codul QR și codul articolului din codul de bare.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ro-RO"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="O tarabă din piață văzută de sus: lime, busuioc, sparanghel, trei etichete și un bon, cu cinci coduri tipărite în total" width="100%"></a>
+      <a href="../assets/scenes/ro/market.jpg"><img src="../assets/scenes/ro/market.jpg" alt="O tarabă din piață văzută de sus: struguri, ardei, telemea, trei etichete și un bon, cu cinci coduri tipărite în total" width="100%"></a>
       <p><b>Mai multe coduri deodată</b><br>Trei etichete și un bon, cinci coduri, cinci formate:</p>
-      <p>Cod QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, adică „plătit 14,50”</p>
+      <p>Cod QR: <code>https://qrcode-ai.com/ro-RO</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LADA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>RON 68</code>, adică 68 de lei</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Un afiș decolorat pe un perete violet: din codul QR a rămas doar un liliachiu pal pe fond crem" width="100%"></a>
@@ -91,7 +91,7 @@ Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](
 Ca să citești și tu fotografia din piață, elimină limita de timp cu `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ro/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

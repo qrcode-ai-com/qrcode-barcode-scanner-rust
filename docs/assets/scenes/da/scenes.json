@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "En kasse bær klar til afsendelse",
+      "alt": "Mosgrøn pakke set oppefra på et grønt træbord: På den hvide etiket er der en mørkerød QR-kode på lyserød bund og en bred stregkode. Rundt om ligger blåbær i et emaljekrus, kviste med tyttebær, et glas blåbærsyltetøj med en ske og stykker af rugknækbrød.",
+      "dominant_color": "#71764a",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291053,
+        "sha256": "bf2b3def48e0209365560dc8a641639c3d9e8b05270ed3e329fdd30242ec3ab4"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24068,
+        "sha256": "6639b6a9e7bcca7cc3e52742a55cab9d779397a0eba4ece8301272f8b3a8fc4d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/da-DK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 737.5099,
+                "y": 249.06444
+              },
+              {
+                "x": 1021.46497,
+                "y": 261.22626
+              },
+              {
+                "x": 1009.96423,
+                "y": 546.4909
+              },
+              {
+                "x": 722.6609,
+                "y": 534.1274
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 354.0,
+                "y": 657.5
+              },
+              {
+                "x": 842.0,
+                "y": 657.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Koncertplakat på et rødt bådehus",
+      "alt": "Indrammet koncertplakat på en rød bræddevæg, oplyst af en lampe: en måne af lyst træ mellem bløde buer i orange, rosa og blåt, navnet Ondaluna og en stor QR-kode til billetterne. Til venstre en træbro med lanterner og lyskæde ved stille vand under en lyserød aftenhimmel.",
+      "dominant_color": "#852922",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 266563,
+        "sha256": "3df240f778ba66944027b6d22ba763513fd7f71c28a5454f869f34ce02223f2b"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22864,
+        "sha256": "99c1261cfd2914a5dad7d50322b0576dc6976cfefbe22d9be42727fdea366043"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/da-DK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1017.9198,
+                "y": 552.7079
+              },
+              {
+                "x": 1369.7748,
+                "y": 552.91504
+              },
+              {
+                "x": 1366.7305,
+                "y": 901.5829
+              },
+              {
+                "x": 1018.3669,
+                "y": 902.68744
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Menukort i en lys gul café",
+      "alt": "Lyserødt bordkort med en stor mørk QR-kode på et lyst træbord ved siden af et koboltblåt krus med filterkaffe, en kanelsnegl med perlesukker, en hvid emaljekande og en skål hindbær. På kortet står der »Godmorgen, kaffen er klar!« og »Scan menuen«.",
+      "dominant_color": "#d3ae58",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 245545,
+        "sha256": "71302908c40939b46acd06936d4a55311ec537e60bb902935882e79d8b7317f1"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24298,
+        "sha256": "8013354e892831d2dc443d00c08c57dfcf67223b8ee5161a4056f45e93601dd5"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/da-DK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 166.34624,
+                "y": 321.87558
+              },
+              {
+                "x": 590.2437,
+                "y": 316.1734
+              },
+              {
+                "x": 608.97034,
+                "y": 736.74084
+              },
+              {
+                "x": 179.22108,
+                "y": 762.19794
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Fem koder på et himmelblåt markedsbord",
+      "alt": "Himmelblåt markedsbord set oppefra: nye kartofler, dild, ærter, radiser, jordbær, rugbrød og blåbær rundt om fem koder. En stregkode på jordbærrenes mærke, en QR-kode på skiltet »I dag koldskål«, en Data Matrix på det røde kort med dild, endnu en stregkode og en Aztec-kode på bonen på 150 kroner.",
+      "dominant_color": "#5cb5e0",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293842,
+        "sha256": "a3a88886257bda0d8438054a17aba88d1efa8c0ef768118eb7d197daedccd6b7"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23992,
+        "sha256": "cfc217b505bb5b338baf5fe79a62a0d505ee0658d02497c57c1fded86124c646"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/da-DK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 128.42528,
+                "y": 193.18542
+              },
+              {
+                "x": 412.92465,
+                "y": 192.88663
+              },
+              {
+                "x": 414.58524,
+                "y": 478.63712
+              },
+              {
+                "x": 129.25038,
+                "y": 477.77432
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 577.5,
+                "y": 422.5
+              },
+              {
+                "x": 1028.5,
+                "y": 422.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KASSE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 289.85355,
+                "y": 688.8536
+              },
+              {
+                "x": 484.28787,
+                "y": 688.71216
+              },
+              {
+                "x": 484.14645,
+                "y": 883.1464
+              },
+              {
+                "x": 289.85355,
+                "y": 883.1464
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1182.5,
+                "y": 619.5
+              },
+              {
+                "x": 1415.5,
+                "y": 619.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "DKK 150",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1413.981,
+                "y": 693.0495
+              },
+              {
+                "x": 1415.5603,
+                "y": 911.6543
+              },
+              {
+                "x": 1195.4207,
+                "y": 911.77496
+              },
+              {
+                "x": 1192.8169,
+                "y": 694.6123
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

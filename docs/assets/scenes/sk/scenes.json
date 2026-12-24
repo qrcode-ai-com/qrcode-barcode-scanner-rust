@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Škatuľa marhúľ pripravená na odoslanie",
+      "alt": "Levanduľovomodrý balík na stole rovnakej farby pri pohľade zhora: na bielom štítku je tmavozelený QR kód na svetlozelenom podklade a široký čiarový kód. Okolo ležia červenolíce marhule, zväzok levandule previazaný špagátom a pohár marhuľového džemu s lyžičkou.",
+      "dominant_color": "#959dcf",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295217,
+        "sha256": "2d03fc974ad03ebc7d58687e3857bd271e47ce7e76278965eac036f62e0a542a"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24348,
+        "sha256": "c6c705ef042347bfd8dcf264ca7b4189d2383a801e9c9d5cf62f94192f023c84"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sk-SK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 654.72986,
+                "y": 267.73563
+              },
+              {
+                "x": 941.4589,
+                "y": 251.41463
+              },
+              {
+                "x": 962.5993,
+                "y": 536.2211
+              },
+              {
+                "x": 674.33105,
+                "y": 553.9401
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 317.5,
+                "y": 685.5
+              },
+              {
+                "x": 809.5,
+                "y": 685.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Plagát letného večera na dvore s pavlačou",
+      "alt": "Zarámovaný koncertný plagát na tmavozelenej stene, osvetlený lampou: malinovočervený mesiac medzi veľkými listami a kvetmi indigovej modrotlače, meno Ondaluna a veľký QR kód na vstupenky. Vľavo večerný dvor s pavlačou, muškátmi, reťazou žiaroviek a okrúhlymi stolíkmi.",
+      "dominant_color": "#1f3115",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 255554,
+        "sha256": "4c3ba740d8cffff4f1f80423167aed3e17c1c92dd1a4cdc52d3a98c13d41bde5"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23102,
+        "sha256": "c359e98b7bb7ced0ea6e4927846da2f91c370db33102273e8bbf868c4d8fb37c"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sk-SK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1011.9074,
+                "y": 561.22076
+              },
+              {
+                "x": 1382.0181,
+                "y": 557.8996
+              },
+              {
+                "x": 1379.1028,
+                "y": 929.29724
+              },
+              {
+                "x": 1011.61066,
+                "y": 929.15826
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Kartička s menu na stole starej kaviarne",
+      "alt": "Nebovomodrá kartička s veľkým tmavým QR kódom na stole z červeného mramoru, vedľa káva s mliečnou penou a pohár vody na tácke, dva plátky makovníka a miska sliviek. Na kartičke stojí „Dobré ráno, káva už vonia.“ a „Naskenujte si menu“.",
+      "dominant_color": "#562121",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 279814,
+        "sha256": "f70140031b45047883fa7dd50f426cb55532bce48477d454ebf2f315d7f9b03b"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24346,
+        "sha256": "0045ad4662c55fbf7b901287dc73d6e1b560280aca55a6801139ece74141bb46"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sk-SK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 227.77176,
+                "y": 334.28708
+              },
+              {
+                "x": 582.45465,
+                "y": 330.33008
+              },
+              {
+                "x": 592.21985,
+                "y": 675.66034
+              },
+              {
+                "x": 235.49565,
+                "y": 694.0202
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Päť kódov na koralovom obruse z trhu",
+      "alt": "Koralový obrus na trhu pri pohľade zhora: červená a žltá paprika, slivky, cesnak, kukurica, makovice a kuriatka okolo piatich kódov. Čiarový kód na štítku sliviek, QR kód na tabuľke „Dnes lečo“, Data Matrix na fialovej kartičke s makom, druhý čiarový kód a kód Aztec na bločku za 15 €.",
+      "dominant_color": "#ef8c83",
+      "score": 81,
+      "grade": "excellent",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292222,
+        "sha256": "dec976cdbfd66dac442893b7a884a1f6c96cac34b6dab4d8febccdf62e82bc52"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24330,
+        "sha256": "00f06a486aa4f5d031bdf91e08bcbf4b66a777edfc3c92b2d7edfbfe228f8f4d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sk-SK",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 721.2577,
+                "y": 334.6659
+              },
+              {
+                "x": 1046.6354,
+                "y": 335.21286
+              },
+              {
+                "x": 1047.3245,
+                "y": 663.33844
+              },
+              {
+                "x": 721.1647,
+                "y": 660.0132
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 141.5,
+                "y": 280.5
+              },
+              {
+                "x": 556.0,
+                "y": 280.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "DEBNA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 402.74402,
+                "y": 554.13025
+              },
+              {
+                "x": 596.0207,
+                "y": 552.8296
+              },
+              {
+                "x": 596.92615,
+                "y": 746.834
+              },
+              {
+                "x": 403.08826,
+                "y": 748.3586
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1193.0,
+                "y": 619.5
+              },
+              {
+                "x": 1424.0,
+                "y": 619.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "EUR 15,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1203.1278,
+                "y": 694.46686
+              },
+              {
+                "x": 1421.3593,
+                "y": 695.5571
+              },
+              {
+                "x": 1420.1504,
+                "y": 914.77606
+              },
+              {
+                "x": 1201.34,
+                "y": 913.0841
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "קופסת קלמנטינות מוכנה למשלוח",
+      "alt": "חבילה כחולה כהה במבט מלמעלה על שולחן באותו צבע: על התווית הלבנה קוד QR סגול כהה על רקע ורוד וברקוד רחב. סביבה קלמנטינות עם עלים, שקדים בקליפה ובלי קליפה וענף זית.",
+      "dominant_color": "#164553",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288480,
+        "sha256": "a4e5a8bd6a8ff5e2acc6e7503d49caf5d28f493881f6d8e99ba770c3826b62fe"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24280,
+        "sha256": "7bc7f3ab4d941745836156bdaa52b34f6ffa336587cf6b5c3121a56f12a4a0ad"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/he-IL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 352.1171,
+                "y": 273.3164
+              },
+              {
+                "x": 657.6665,
+                "y": 255.7536
+              },
+              {
+                "x": 674.3002,
+                "y": 563.3082
+              },
+              {
+                "x": 368.07645,
+                "y": 579.9352
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 538.0,
+                "y": 693.5
+              },
+              {
+                "x": 1069.5,
+                "y": 693.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "כרזה של ערב מוזיקה בחצר ורודה",
+      "alt": "כרזת הופעה ממוסגרת על קיר ורוד, מוארת במנורה: ירח בצבע משמש מעל גלי חול צבעוניים בוורוד, כתום, סגול וטורקיז, השם אונדלונה וקוד QR גדול לכרטיסים. מימין עציצי גרניום, בוגנוויליה, שרשרת נורות וכיסא עץ.",
+      "dominant_color": "#c87481",
+      "score": 87,
+      "grade": "excellent",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 271823,
+        "sha256": "9262c4ed951b757a2530da7d1bc0907467a4cabc073789f8d305b7c443f85db1"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23848,
+        "sha256": "1723e05ea4224faae226bb9152fd445bcda4cb5528da608a6e7c353b0d3ba6e6"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/he-IL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 151.88087,
+                "y": 550.8751
+              },
+              {
+                "x": 507.1234,
+                "y": 550.91296
+              },
+              {
+                "x": 507.136,
+                "y": 906.04645
+              },
+              {
+                "x": 151.95757,
+                "y": 906.42596
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "כרטיס תפריט בבית קפה ירוק",
+      "alt": "כרטיס שולחני בצבע אפרסק עם קוד QR גדול וכהה על שולחן אבן ירוק, לצידו תה עם נענע, כוסית קפה, צלחת עוגיות טחינה עם שקדים וקערית תפוזים חצויים. על הכרטיס כתוב \"בוקר טוב, הקפה מוכן!\" ו\"סרקו את התפריט\".",
+      "dominant_color": "#5e7053",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 277118,
+        "sha256": "27bc86850c37b7648cdbeb79b3b2a8011c16585b39081396c746e0a2e5ff5425"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24006,
+        "sha256": "cf9f0da83dc2e4df225b93bf6d670986878b6204dfd31991803dfeb7cbb50f9b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/he-IL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 899.284,
+                "y": 289.29495
+              },
+              {
+                "x": 1294.3503,
+                "y": 288.8963
+              },
+              {
+                "x": 1273.9419,
+                "y": 697.1259
+              },
+              {
+                "x": 873.07654,
+                "y": 679.31946
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "חמישה קודים על מפה סגולה בשוק",
+      "alt": "מפה סגולה בהירה בשוק במבט מלמעלה: תפוזים, פומלה, פטרוזיליה, נענע, אבוקדו, טחינה, עגבניות שרי ומלפפונים סביב חמישה קודים. ברקוד על תווית התפוזים, קוד QR על שלט \"היום סלט קצוץ\", Data Matrix על כרטיס ירוק של נענע, ברקוד שני וקוד Aztec על קבלה של 70 שקלים.",
+      "dominant_color": "#c78ec9",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294590,
+        "sha256": "9337e6e324ff893ff880eb9de2f2de1d18544b1182c9338d7a5333107c51add2"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24292,
+        "sha256": "ef471deff01db55263e44ad7961124657d89a89a2027ef93db81c7dd155edb34"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/he-IL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 441.45093,
+                "y": 366.78342
+              },
+              {
+                "x": 740.9238,
+                "y": 366.88098
+              },
+              {
+                "x": 738.42316,
+                "y": 666.3422
+              },
+              {
+                "x": 441.61932,
+                "y": 666.2747
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 994.0,
+                "y": 287.5
+              },
+              {
+                "x": 1397.5,
+                "y": 287.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "ARGAZ-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 997.55994,
+                "y": 566.0979
+              },
+              {
+                "x": 1185.969,
+                "y": 564.9677
+              },
+              {
+                "x": 1187.3616,
+                "y": 755.1479
+              },
+              {
+                "x": 998.15155,
+                "y": 755.1459
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 81.5,
+                "y": 525.5
+              },
+              {
+                "x": 270.5,
+                "y": 525.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "ILS 70",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 268.3884,
+                "y": 649.7988
+              },
+              {
+                "x": 266.36554,
+                "y": 829.58435
+              },
+              {
+                "x": 88.33981,
+                "y": 829.5808
+              },
+              {
+                "x": 88.234146,
+                "y": 649.8833
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

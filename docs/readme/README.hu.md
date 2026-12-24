@@ -37,22 +37,22 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
 ## Gyors kezdés
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Sárga csomag kék szalaggal. A címkéjén sötétkék QR-kód látható sárga alapon, alatta egy hosszú vonalkód" width="100%"></a>
+  <a href="../assets/scenes/hu/parcel.jpg"><img src="../assets/scenes/hu/parcel.jpg" alt="Levendulakék csomag sárgabarackok és levendula között. A címkéjén sötétbarna QR-kód látható barackszínű alapon, alatta egy hosszú vonalkód" width="100%"></a>
 </p>
 
-Ezen a citromos csomagon egy QR-kód és egy vonalkód van. Telepítse a `qrscan` parancsot a Homebrew segítségével macOS vagy Linux rendszeren ([Windows és más rendszerek](#parancssor)), majd olvassa be a fényképet:
+Ezen a sárgabarackos csomagon egy QR-kód és egy vonalkód van. Telepítse a `qrscan` parancsot a Homebrew segítségével macOS vagy Linux rendszeren ([Windows és más rendszerek](#parancssor)), majd olvassa be a fényképet:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hu/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Egyetlen beolvasás mindkét kódot megadja: a QR-kódban lévő hivatkozást és a vonalkódban lévő cikkszámot.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/hu-HU"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Piaci asztal felülről: lime, bazsalikom, spárga, három címke és egy nyugta, összesen öt nyomtatott kóddal" width="100%"></a>
+      <a href="../assets/scenes/hu/market.jpg"><img src="../assets/scenes/hu/market.jpg" alt="Piaci asztal felülről: szilva, paprika, rókagomba, három címke és egy nyugta, összesen öt nyomtatott kóddal" width="100%"></a>
       <p><b>Több kód egyszerre</b><br>Három címke és egy nyugta, öt kód, öt formátum:</p>
-      <p>QR-kód: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, azaz „14,50 kifizetve”</p>
+      <p>QR-kód: <code>https://qrcode-ai.com/hu-HU</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LADA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>HUF 5500</code>, azaz 5500 forint</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Kifakult plakát egy lila falon: a QR-kódból csak halvány lila maradt a krémszínű alapon" width="100%"></a>
@@ -91,7 +91,7 @@ Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai
 Ha Ön is be szeretné olvasni a piaci fényképet, kapcsolja ki az időkorlátot a `--budget-ms 0` kapcsolóval:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hu/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

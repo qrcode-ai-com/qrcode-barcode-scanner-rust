@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "En eske bær klar til å sendes",
+      "alt": "Mosegrønn pakke sett ovenfra på et grønt trebord: På den hvite etiketten er det en mørkeblå QR-kode på lyseblå bunn og en bred strekkode. Rundt ligger blåbær i et emaljekrus, kvister med tyttebær, et glass blåbærsyltetøy med skje og biter av grovt knekkebrød.",
+      "dominant_color": "#71764a",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293260,
+        "sha256": "16ad4875349c9be102109e4c92e0924c99c82ef36c37de30a6787f4bbf22b245"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24426,
+        "sha256": "ff316795a81a3e5b294b665fa740948beb34523454511d1477ee34f8b724de86"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/no-NO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 737.44904,
+                "y": 248.93341
+              },
+              {
+                "x": 1021.63776,
+                "y": 261.06683
+              },
+              {
+                "x": 1009.037,
+                "y": 546.14655
+              },
+              {
+                "x": 722.83606,
+                "y": 533.9658
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 354.0,
+                "y": 657.5
+              },
+              {
+                "x": 842.0,
+                "y": 657.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Konsertplakat på et rødt naust",
+      "alt": "Innrammet konsertplakat på en rød bordvegg, opplyst av en lampe: en korallrød måne over fiolette og turkise fjell som speiler seg i vannet, navnet Ondaluna og en stor QR-kode til billettene. Til venstre en trebrygge med lykter og lyslenke ved stille vann under en rosa kveldshimmel.",
+      "dominant_color": "#852922",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 285516,
+        "sha256": "2f04cc3e680eea10b9f70cce75bd4f7055ed608f97fab393e9e91482316a782c"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23282,
+        "sha256": "e9c6a15feb458885a725c8c2df7e835a662c31b610fd7fe3cab2533ea8683295"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/no-NO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1017.9404,
+                "y": 552.6871
+              },
+              {
+                "x": 1369.7694,
+                "y": 552.92035
+              },
+              {
+                "x": 1366.7245,
+                "y": 901.5887
+              },
+              {
+                "x": 1018.36163,
+                "y": 902.6927
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Menykort på en lys gul kafé",
+      "alt": "Lyseblått bordkort med en stor mørk QR-kode på et lyst trebord, ved siden av et koboltblått krus med filterkaffe, en kanelbolle med perlesukker, en hvit emaljekanne og en skål bringebær. På kortet står det «God morgen, kaffen er klar!» og «Skann menyen».",
+      "dominant_color": "#d3ae58",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 251154,
+        "sha256": "6d6aa1f743e071e144e9d5a64d88807a712e31c563fe29208d44038bd3d88b32"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23740,
+        "sha256": "6b4c4ceba2dd665f1cfe4d6e2b9cddf0d34a13fa05f8138e8c22fd88e740fb69"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/no-NO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 166.37251,
+                "y": 321.83887
+              },
+              {
+                "x": 590.2303,
+                "y": 316.18402
+              },
+              {
+                "x": 608.95087,
+                "y": 736.73975
+              },
+              {
+                "x": 179.1941,
+                "y": 762.2575
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Fem koder på et himmelblått markedsbord",
+      "alt": "Himmelblått markedsbord sett ovenfra: nypoteter, dill, erter, reddiker, jordbær, rugbrød og blåbær rundt fem koder. En strekkode på jordbærlappen, en QR-kode på skiltet «I dag fiskesuppe», en Data Matrix på det grønne dillkortet, enda en strekkode og en Aztec-kode på kvitteringen på 260 kroner.",
+      "dominant_color": "#5cb5e0",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289967,
+        "sha256": "8a2f39ea83dd6a78cc6a2f764bfcf9157b9aab5bc722909d6a0f4cff04a39c7c"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24458,
+        "sha256": "7a5054dc985f9caab906bb5f497887465825e472ddb686c78473dc45aabd6543"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/no-NO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 128.35362,
+                "y": 193.90529
+              },
+              {
+                "x": 412.75214,
+                "y": 193.10654
+              },
+              {
+                "x": 414.7792,
+                "y": 478.5998
+              },
+              {
+                "x": 129.24918,
+                "y": 477.76895
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 578.5,
+                "y": 267.5
+              },
+              {
+                "x": 1029.5,
+                "y": 267.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KASSE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 289.85355,
+                "y": 688.8536
+              },
+              {
+                "x": 484.28787,
+                "y": 688.71216
+              },
+              {
+                "x": 484.14645,
+                "y": 883.1464
+              },
+              {
+                "x": 289.85355,
+                "y": 883.1464
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1182.5,
+                "y": 620.5
+              },
+              {
+                "x": 1415.5,
+                "y": 620.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "NOK 260",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1413.7976,
+                "y": 693.12
+              },
+              {
+                "x": 1415.5747,
+                "y": 911.7236
+              },
+              {
+                "x": 1195.3674,
+                "y": 911.84216
+              },
+              {
+                "x": 1193.002,
+                "y": 694.6807
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

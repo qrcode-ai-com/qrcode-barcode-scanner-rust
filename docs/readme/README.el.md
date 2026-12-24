@@ -37,22 +37,22 @@
 ## Γρήγορη αρχή
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Κίτρινο δέμα με μπλε ταινία. Στην ετικέτα του υπάρχει σκούρος μπλε κωδικός QR σε κίτρινο φόντο και από κάτω ένα μακρύ barcode" width="100%"></a>
+  <a href="../assets/scenes/el/parcel.jpg"><img src="../assets/scenes/el/parcel.jpg" alt="Βαθύ μπλε δέμα ανάμεσα σε μανταρίνια και αμύγδαλα. Στην ετικέτα του υπάρχει σκούρος καφέ κωδικός QR σε ανοιχτό πορτοκαλί φόντο και από κάτω ένα μακρύ barcode" width="100%"></a>
 </p>
 
-Η ετικέτα σε αυτό το δέμα με λεμόνια έχει έναν κωδικό QR και ένα barcode. Εγκαταστήστε το `qrscan` με το Homebrew σε macOS ή Linux ([Windows και άλλα συστήματα](#γραμμή-εντολών)) και διαβάστε τη φωτογραφία:
+Η ετικέτα σε αυτό το δέμα με μανταρίνια έχει έναν κωδικό QR και ένα barcode. Εγκαταστήστε το `qrscan` με το Homebrew σε macOS ή Linux ([Windows και άλλα συστήματα](#γραμμή-εντολών)) και διαβάστε τη φωτογραφία:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/el/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Μία σάρωση δίνει και τους δύο κωδικούς: τον σύνδεσμο του κωδικού QR και τον κωδικό είδους του barcode.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/el-GR"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Πάγκος λαϊκής αγοράς από ψηλά: λάιμ, βασιλικός, σπαράγγια, τρεις ετικέτες και μια απόδειξη, με πέντε τυπωμένους κωδικούς συνολικά" width="100%"></a>
+      <a href="../assets/scenes/el/market.jpg"><img src="../assets/scenes/el/market.jpg" alt="Πάγκος λαϊκής αγοράς από ψηλά: λεμόνια, φέτα, ντομάτες, τρεις ετικέτες και μια απόδειξη, με πέντε τυπωμένους κωδικούς συνολικά" width="100%"></a>
       <p><b>Πολλοί κωδικοί μαζί</b><br>Τρεις ετικέτες και μια απόδειξη, πέντε κωδικοί, πέντε μορφές:</p>
-      <p>Κωδικός QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, δηλαδή «πληρώθηκε 14,50»</p>
+      <p>Κωδικός QR: <code>https://qrcode-ai.com/el-GR</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KAFASI-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 14,00</code>, δηλαδή 14 ευρώ</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Ξεθωριασμένη αφίσα σε μοβ τοίχο: από τον κωδικό QR έχει μείνει μόνο ανοιχτό λιλά πάνω σε κρεμ" width="100%"></a>
@@ -91,7 +91,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 Για να διαβάσετε κι εσείς τη φωτογραφία της αγοράς, αφαιρέστε το χρονικό όριο με το `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/el/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

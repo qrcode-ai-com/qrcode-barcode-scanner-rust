@@ -37,22 +37,22 @@
 ## झटपट शुरुआत
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="नीली टेप वाला पीला पार्सल। लेबल पर पीली पृष्ठभूमि पर गहरे नीले रंग का QR कोड है और उसके नीचे एक लंबा बारकोड" width="100%"></a>
+  <a href="../assets/scenes/hi/parcel.jpg"><img src="../assets/scenes/hi/parcel.jpg" alt="चाय और मसालों के बीच रखा गुलाबी पार्सल। लेबल पर हल्की बैंगनी पृष्ठभूमि पर गहरे बैंगनी रंग का QR कोड है और उसके नीचे एक लंबा बारकोड" width="100%"></a>
 </p>
 
-नींबू वाले इस पार्सल के लेबल पर एक QR कोड और एक बारकोड है। macOS या Linux पर Homebrew से `qrscan` इंस्टॉल कीजिए ([Windows और दूसरे सिस्टम](#कमांड-लाइन)), फिर फ़ोटो पढ़िए:
+चाय और मसालों वाले इस पार्सल के लेबल पर एक QR कोड और एक बारकोड है। macOS या Linux पर Homebrew से `qrscan` इंस्टॉल कीजिए ([Windows और दूसरे सिस्टम](#कमांड-लाइन)), फिर फ़ोटो पढ़िए:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hi/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 एक ही स्कैन में दोनों कोड मिल जाते हैं: QR कोड का लिंक और बारकोड में लिखा सामान का कोड।
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/hi-IN"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="ऊपर से दिखती बाज़ार की मेज़: नींबू, तुलसी, शतावरी, तीन लेबल और एक रसीद, जिन पर कुल पाँच कोड छपे हैं" width="100%"></a>
+      <a href="../assets/scenes/hi/market.jpg"><img src="../assets/scenes/hi/market.jpg" alt="ऊपर से दिखती बाज़ार की मेज़: आम, भिंडी, धनिया, तीन लेबल और एक रसीद, जिन पर कुल पाँच कोड छपे हैं" width="100%"></a>
       <p><b>एक साथ कई कोड</b><br>तीन लेबल और एक रसीद, पाँच कोड, पाँच फ़ॉर्मैट:</p>
-      <p>QR कोड: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, यानी “14.50 चुकाए”</p>
+      <p>QR कोड: <code>https://qrcode-ai.com/hi-IN</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>PETI-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>INR 270</code>, यानी 270 रुपये</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="बैंगनी दीवार पर फीका पड़ा पोस्टर: QR कोड का बस हल्का बैंगनी रंग क्रीम पृष्ठभूमि पर बचा है" width="100%"></a>
@@ -91,7 +91,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 बाज़ार वाली फ़ोटो खुद पढ़ने के लिए `--budget-ms 0` से समय की सीमा हटा दीजिए:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hi/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

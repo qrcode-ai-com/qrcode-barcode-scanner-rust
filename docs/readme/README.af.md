@@ -37,22 +37,22 @@ Hierdie QR-kode-skandeerder is oopbron, lees ook strepieskodes en werk op jou ei
 ## Vinnige begin
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="'n Geel pakkie met blou kleeflint. Op die etiket is daar 'n donkerblou QR-kode op 'n geel agtergrond, met 'n lang strepieskode daaronder" width="100%"></a>
+  <a href="../assets/scenes/af/parcel.jpg"><img src="../assets/scenes/af/parcel.jpg" alt="'n Donkerblou pakkie tussen nartjies en amandels. Op die etiket is daar 'n donkerrooi QR-kode op 'n ligte perske agtergrond, met 'n lang strepieskode daaronder" width="100%"></a>
 </p>
 
-Die etiket op hierdie pakkie suurlemoene het een QR-kode en een strepieskode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en ander stelsels](#opdragreël)), en lees dan die foto:
+Die etiket op hierdie pakkie nartjies het een QR-kode en een strepieskode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en ander stelsels](#opdragreël)), en lees dan die foto:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/af/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Een skandering gee albei kodes: die skakel uit die QR-kode en die artikelkode uit die strepieskode.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/af-ZA"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qr
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="'n Marktafel van bo gesien: lemmetjies, basiliekruid, aspersies, drie etikette en 'n kasstrokie, met altesaam vyf gedrukte kodes" width="100%"></a>
+      <a href="../assets/scenes/af/market.jpg"><img src="../assets/scenes/af/market.jpg" alt="'n Marktafel van bo gesien: nartjies, avokado's, beet, drie etikette en 'n kasstrokie, met altesaam vyf gedrukte kodes" width="100%"></a>
       <p><b>Verskeie kodes gelyk</b><br>Drie etikette en 'n kasstrokie, vyf kodes, vyf formate:</p>
-      <p>QR-kode: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, met ander woorde “betaal 14,50”</p>
+      <p>QR-kode: <code>https://qrcode-ai.com/af-ZA</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KRAT-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>ZAR 160</code>, met ander woorde R160</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="'n Verbleikte plakkaat teen 'n pers muur: net ligpers op 'n roomkleurige agtergrond het van die QR-kode oorgebly" width="100%"></a>
@@ -91,7 +91,7 @@ Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qr
 Om die markfoto self te lees, verwyder die tydgrens met `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/af/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

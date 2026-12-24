@@ -37,22 +37,22 @@
 ## Fyrstu skrefin
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Gulur pakki með bláu límbandi. Á merkimiðanum er dökkblár QR-kóði á gulum grunni og langt strikamerki fyrir neðan" width="100%"></a>
+  <a href="../assets/scenes/is/parcel.jpg"><img src="../assets/scenes/is/parcel.jpg" alt="Mosagrænn pakki með bláberjum og týtuberjum í kring. Á merkimiðanum er dökkgrænn QR-kóði á ljósgrænum grunni og langt strikamerki fyrir neðan" width="100%"></a>
 </p>
 
-Á merkimiðanum á þessum sítrónupakka eru einn QR-kóði og eitt strikamerki. Settu upp `qrscan` með Homebrew á macOS eða Linux ([Windows og önnur kerfi](#skipanalína)) og lestu svo myndina:
+Á merkimiðanum á þessum bláberjapakka eru einn QR-kóði og eitt strikamerki. Settu upp `qrscan` með Homebrew á macOS eða Linux ([Windows og önnur kerfi](#skipanalína)) og lestu svo myndina:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/is/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Ein skönnun skilar báðum kóðunum: tenglinum úr QR-kóðanum og vörunúmerinu úr strikamerkinu.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/is-IS"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Markaðsborð séð að ofan: súraldin, basilíka, spergill, þrír merkimiðar og kvittun með alls fimm prentuðum kóðum" width="100%"></a>
+      <a href="../assets/scenes/is/market.jpg"><img src="../assets/scenes/is/market.jpg" alt="Markaðsborð séð að ofan: jarðarber, nýjar kartöflur, dill, þrír merkimiðar og kvittun með alls fimm prentuðum kóðum" width="100%"></a>
       <p><b>Margir kóðar í einu</b><br>Þrír merkimiðar og kvittun, fimm kóðar, fimm snið:</p>
-      <p>QR-kóði: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, það er „greitt 14,50“</p>
+      <p>QR-kóði: <code>https://qrcode-ai.com/is-IS</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KASSI-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>ISK 3800</code>, það er 3.800 krónur</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Upplitað plakat á fjólubláum vegg: af QR-kóðanum er aðeins eftir ljósfjólublár litur á kremlituðum grunni" width="100%"></a>
@@ -91,7 +91,7 @@ Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-
 Til að lesa myndina af markaðsborðinu á eigin spýtur skaltu fjarlægja tímamörkin með `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/is/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

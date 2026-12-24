@@ -37,22 +37,22 @@
 ## Бърз старт
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Жълта пратка със синя лента. На етикета има тъмносин QR код на жълт фон, а под него дълъг баркод" width="100%"></a>
+  <a href="../assets/scenes/bg/parcel.jpg"><img src="../assets/scenes/bg/parcel.jpg" alt="Жълта пратка сред орехи и мед. На етикета има тъмнолилав QR код на светлолилав фон, а под него дълъг баркод" width="100%"></a>
 </p>
 
-На етикета на тази пратка с лимони има един QR код и един баркод. Инсталирайте `qrscan` с Homebrew на macOS или Linux ([Windows и други системи](#команден-ред)), после прочетете снимката:
+На етикета на тази пратка с мед и орехи има един QR код и един баркод. Инсталирайте `qrscan` с Homebrew на macOS или Linux ([Windows и други системи](#команден-ред)), после прочетете снимката:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/bg/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Едно сканиране връща и двата кода: връзката от QR кода и кода на артикула от баркода.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/bg-BG"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Пазарна маса, снимана отгоре: лаймове, босилек, аспержи, три етикета и касова бележка с общо пет отпечатани кода" width="100%"></a>
+      <a href="../assets/scenes/bg/market.jpg"><img src="../assets/scenes/bg/market.jpg" alt="Пазарна маса, снимана отгоре: грозде, чушки, сирене, три етикета и касова бележка с общо пет отпечатани кода" width="100%"></a>
       <p><b>Няколко кода наведнъж</b><br>Три етикета и касова бележка, пет кода, пет формата:</p>
-      <p>QR код: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, тоест „платено 14,50“</p>
+      <p>QR код: <code>https://qrcode-ai.com/bg-BG</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>SHTAYGA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 14,00</code>, тоест 14 евро</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Избелял плакат на лилава стена: от QR кода е останало само бледолилаво на кремав фон" width="100%"></a>
@@ -91,7 +91,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 За да прочетете сами снимката от пазара, махнете ограничението за време с `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/bg/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
