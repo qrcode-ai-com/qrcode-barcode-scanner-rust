@@ -113,9 +113,9 @@
   "parcel": {
    "large": "/scenes/de/parcel.jpg",
    "small": "/scenes/de/parcel-thumb.webp",
-   "sha256": "bfc6331b57fb262a1a448717ab164e3818f2bcc506c7f355e8534dfff7ad4b14",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "ca78d48cd679f36708300232f4dd7d6f0cdfae3ee9bf8ff4a6858a7ad70e3f0e",
+   "hue": 336,
+   "chroma": 0.078,
    "codes": [
     "https://qrcode-ai.com/de-DE",
     "STOCK-4827"
@@ -129,9 +129,9 @@
   "concert": {
    "large": "/scenes/de/concert.jpg",
    "small": "/scenes/de/concert-thumb.webp",
-   "sha256": "d73a935d0d0957bd7a8a25fc5ef4d2e9988d9391018002ceddfd7810be3754ab",
-   "hue": 300,
-   "chroma": 0.181,
+   "sha256": "73443d9cdee9562d7bc53fbd97277810b0fc660179c5700d33457b2757e6637c",
+   "hue": 40,
+   "chroma": 0.098,
    "codes": [
     "https://qrcode-ai.com/de-DE/qr-code-scanner"
    ],
@@ -140,9 +140,9 @@
   "cafe": {
    "large": "/scenes/de/cafe.jpg",
    "small": "/scenes/de/cafe-thumb.webp",
-   "sha256": "70823ec8ee4c2bd6747b35ccbb1d3095a3f9a8ddd2106c10dce8248dc1c763eb",
-   "hue": 54,
-   "chroma": 0.168,
+   "sha256": "fa65145e139c9d0d7ada960d233063e3f8b07a2c71863db3d5f0d3b36273697c",
+   "hue": 204,
+   "chroma": 0.059,
    "codes": [
     "https://qrcode-ai.com/de-DE"
    ],
@@ -162,9 +162,9 @@
   "market": {
    "large": "/scenes/de/market.jpg",
    "small": "/scenes/de/market-thumb.webp",
-   "sha256": "7fe02415e97dc6eb3dae30cf21743074ec44ed841d3c796922ab75f45f12e31e",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "f16ba8a9746b465a0041d2b2f98c23c449c5b4703f39ccd8e93c3820195fdfa7",
+   "hue": 131,
+   "chroma": 0.1,
    "codes": [
     "https://qrcode-ai.com/de-DE",
     "2400612002405",
@@ -179,9 +179,9 @@
   "parcel": {
    "large": "/scenes/es/parcel.jpg",
    "small": "/scenes/es/parcel-thumb.webp",
-   "sha256": "2c64e3760b0ac7e74818e579ff4737731e4ee5bea4ed12a944392fcb3d8eb298",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "f6e8c148e297895ee29f9f59992b92d0fc36eda9b8149057e107b55a7e0a7421",
+   "hue": 45,
+   "chroma": 0.187,
    "codes": [
     "https://qrcode-ai.com/es-ES",
     "STOCK-4827"
@@ -195,9 +195,9 @@
   "concert": {
    "large": "/scenes/es/concert.jpg",
    "small": "/scenes/es/concert-thumb.webp",
-   "sha256": "01339384556fbdf551998c6cdcd8a6466809579c0b4b37e420812e76accff1e7",
-   "hue": 301,
-   "chroma": 0.182,
+   "sha256": "ba838c4502df5fa918e31190030955a7bf663bc68120b8321ddc07f518d2ef6e",
+   "hue": 13,
+   "chroma": 0.109,
    "codes": [
     "https://qrcode-ai.com/es-ES/lector-qr"
    ],
@@ -206,9 +206,9 @@
   "cafe": {
    "large": "/scenes/es/cafe.jpg",
    "small": "/scenes/es/cafe-thumb.webp",
-   "sha256": "f123107357af4c4293f3036ca5b23aa5809936c52b86a5bdb249b43674371d5e",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "defb23357b161edfb2275992365fed357790eab0fb8cb4965316857a8dc5fa3d",
+   "hue": 84,
+   "chroma": 0.156,
    "codes": [
     "https://qrcode-ai.com/es-ES"
    ],
@@ -228,9 +228,9 @@
   "market": {
    "large": "/scenes/es/market.jpg",
    "small": "/scenes/es/market-thumb.webp",
-   "sha256": "9d497e2d8c581625b2bc8514e780d21f2dc9eaa88c0e7ef2c8a8d97d46cfb53a",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "9b469d044e87e43bc6121ae196beca2df823bc820067bf7dba5f490a71f67961",
+   "hue": 31,
+   "chroma": 0.187,
    "codes": [
     "https://qrcode-ai.com/es-ES",
     "2400612002405",
@@ -311,9 +311,9 @@
   "parcel": {
    "large": "/scenes/it/parcel.jpg",
    "small": "/scenes/it/parcel-thumb.webp",
-   "sha256": "6119df7a0f63e4390f05c48688f9aee24a9c7e6543d01a835c6b708b005f8641",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "e653fdfb5e867bd32c0ec57b889339cfd956d5bfbdea95bbb653007efa19fa0e",
+   "hue": 47,
+   "chroma": 0.138,
    "codes": [
     "https://qrcode-ai.com/it-IT",
     "STOCK-4827"
@@ -327,9 +327,9 @@
   "concert": {
    "large": "/scenes/it/concert.jpg",
    "small": "/scenes/it/concert-thumb.webp",
-   "sha256": "f1c05774c400f80824950d7b4312c80162b0886afcb4cd1f8e5c821cbfa64006",
-   "hue": 300,
-   "chroma": 0.182,
+   "sha256": "a775ea5ec6141d0d78137758154dcdb96617a641d1ce01d74135cf15cc51982e",
+   "hue": 63,
+   "chroma": 0.127,
    "codes": [
     "https://qrcode-ai.com/it-IT"
    ],
@@ -338,9 +338,9 @@
   "cafe": {
    "large": "/scenes/it/cafe.jpg",
    "small": "/scenes/it/cafe-thumb.webp",
-   "sha256": "bebf9c06e6f411d90a264e13e0991fbd69fb48aa4c41dbee0eb91c93247c65a4",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "223f00533cab21d91deb848b648b000b386363a017a7aa8cfeefa340e6bdff35",
+   "hue": 35,
+   "chroma": 0.09,
    "codes": [
     "https://qrcode-ai.com/it-IT/crea-qr-code"
    ],
@@ -360,9 +360,9 @@
   "market": {
    "large": "/scenes/it/market.jpg",
    "small": "/scenes/it/market-thumb.webp",
-   "sha256": "761a930f02ae91927f9014483d5f239d7c798d213c7da1e89c5906e1f09456b7",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "1af4cf4450d8eb6eb747d01c4797a2d02a80292d611c27daa53d9a1f5d66cc24",
+   "hue": 242,
+   "chroma": 0.082,
    "codes": [
     "https://qrcode-ai.com/it-IT",
     "2400612002405",
@@ -377,9 +377,9 @@
   "parcel": {
    "large": "/scenes/ja/parcel.jpg",
    "small": "/scenes/ja/parcel-thumb.webp",
-   "sha256": "918be09d8e3d6e74544b0b701fd07c07b65a63b8b3e1173bccbbe945f8502903",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "3242c907b47e3c9eb2248841a9aaa83250ba9fda97e2f8f65bbb8870b8a9728a",
+   "hue": 260,
+   "chroma": 0.097,
    "codes": [
     "https://qrcode-ai.com/ja-JP",
     "STOCK-4827"
@@ -393,9 +393,9 @@
   "concert": {
    "large": "/scenes/ja/concert.jpg",
    "small": "/scenes/ja/concert-thumb.webp",
-   "sha256": "562d6a455bc3090968cb0a3123e677d0b1d36e65bf250c19f4f3e8f55495d46f",
-   "hue": 301,
-   "chroma": 0.181,
+   "sha256": "a93dc8d95d37d7b1242efdf3b3af4a277a276de2db3c4fe53d91fbc96eddaca3",
+   "hue": 139,
+   "chroma": 0.089,
    "codes": [
     "https://qrcode-ai.com/ja-JP"
    ],
@@ -404,9 +404,9 @@
   "cafe": {
    "large": "/scenes/ja/cafe.jpg",
    "small": "/scenes/ja/cafe-thumb.webp",
-   "sha256": "dd4ee3d65185a6f27754ec0544816400e220f8f75939d0248bf727421a302113",
-   "hue": 53,
-   "chroma": 0.168,
+   "sha256": "2bb10e2220b4d72ef2ed54d418d8e54cba201c584f49c6bf05b9911fd9c7edf0",
+   "hue": 75,
+   "chroma": 0.119,
    "codes": [
     "https://qrcode-ai.com/ja-JP"
    ],
@@ -426,9 +426,9 @@
   "market": {
    "large": "/scenes/ja/market.jpg",
    "small": "/scenes/ja/market-thumb.webp",
-   "sha256": "5516bc4c58463cd6b50927163005100a4a952c1d970c212d975f7555956f9f13",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "a46a31e2b8b1aac6f010bbe566110dfef1078ab6af5e554e86a9c1d3a1a4f277",
+   "hue": 334,
+   "chroma": 0.093,
    "codes": [
     "https://qrcode-ai.com/ja-JP",
     "2400612002405",
@@ -443,8 +443,8 @@
   "parcel": {
    "large": "/scenes/pt-br/parcel.jpg",
    "small": "/scenes/pt-br/parcel-thumb.webp",
-   "sha256": "a05fe55f11749572cb0ee6e3093e2cc3156da2e95b69963f29e69d0c8cfee98f",
-   "hue": 88,
+   "sha256": "c51178bcdd2661976870f43d5ddd303459e2e1e8e459f5155d18623320eda05a",
+   "hue": 15,
    "chroma": 0.163,
    "codes": [
     "https://qrcode-ai.com/pt-BR",
@@ -459,9 +459,9 @@
   "concert": {
    "large": "/scenes/pt-br/concert.jpg",
    "small": "/scenes/pt-br/concert-thumb.webp",
-   "sha256": "8960ac2fe931df5d35181bc7639f7411eb1b45f14b944480e4ac77a7f726f2ff",
-   "hue": 300,
-   "chroma": 0.182,
+   "sha256": "f1850d0a754e6650e1863ad6a87b213b81967a2bb29cb7e197c7a384b286d2f9",
+   "hue": 188,
+   "chroma": 0.113,
    "codes": [
     "https://qrcode-ai.com/pt-BR/leitor-qr-code"
    ],
@@ -470,9 +470,9 @@
   "cafe": {
    "large": "/scenes/pt-br/cafe.jpg",
    "small": "/scenes/pt-br/cafe-thumb.webp",
-   "sha256": "f0c7e9a10b05429ffbfdec3f19a104235900e4c84ba59eb94af6a2bc56d6ede8",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "0125c91b9bc087ad53ec4aff5daabc43caf2cbb344afd3686ea26f63e8fec275",
+   "hue": 126,
+   "chroma": 0.098,
    "codes": [
     "https://qrcode-ai.com/pt-BR"
    ],
@@ -492,9 +492,9 @@
   "market": {
    "large": "/scenes/pt-br/market.jpg",
    "small": "/scenes/pt-br/market-thumb.webp",
-   "sha256": "dd8fb90e722ed4e489304abf387815991a0ede69d940c05a26e90c6d9319e7f6",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "4ebfe51b3c8bf0f524e7bdb23d905290ce72cccce7db528d82e0d3664bc984ef",
+   "hue": 85,
+   "chroma": 0.158,
    "codes": [
     "https://qrcode-ai.com/pt-BR",
     "2400612002405",

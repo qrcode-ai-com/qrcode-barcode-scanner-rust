@@ -71,13 +71,13 @@
     "parcel": {
       "label": "Encomenda",
       "name": "foto da encomenda",
-      "alt": "Uma encomenda amarela vista de cima sobre uma mesa amarela, fechada com fita azul-cobalto; a etiqueta de envio traz um QR Code azul sobre amarelo e um código de barras largo, ao lado de uma caixa de limões aberta.",
-      "about": "A etiqueta de uma encomenda de limão-siciliano. O QR Code abre o site da QR Code AI, e o código de barras traz a referência de estoque."
+      "alt": "Uma caixa cor-de-rosa vista de cima sobre uma mesa cor-de-rosa: a etiqueta branca traz um QR Code roxo-escuro sobre fundo rosa-claro e um código de barras largo. Em volta há goiabas cortadas, cajus, grãos de café, um ramo de cafeeiro e uma folha de bananeira.",
+      "about": "A etiqueta de uma encomenda de café, caju e goiaba. O QR Code abre o site da QR Code AI, e o código de barras traz a referência de estoque."
     },
     "concert": {
       "label": "Show",
       "name": "foto do cartaz",
-      "alt": "Um cartaz de show emoldurado em uma parede de azulejos violeta molhada, à noite: uma onda de vidro colorido diante do pôr do sol, um QR Code grande para os ingressos e reflexos de neon rosa na rua.",
+      "alt": "Um cartaz de show com moldura de madeira clara numa parede turquesa: uma lua amarela atrás de grandes folhas verdes e uma flor vermelha, o nome Ondaluna e um QR Code grande para os ingressos. À esquerda, folhas molhadas de costela-de-adão e palmeira e uma helicônia vermelha.",
       "about": "Um cartaz de show na rua. Ao lado de “Ingressos aqui”, um QR Code grande abre o leitor de QR Code."
     },
     "drink": {
@@ -89,7 +89,7 @@
     "cafe": {
       "label": "Café",
       "name": "foto do café",
-      "alt": "Um display de mesa laranja com um QR Code marrom grande em uma mesa ensolarada de cafeteria, ao lado de um café com leite, um croissant e um ranúnculo laranja em um vaso âmbar; nele se lê “Escaneie o cardápio”.",
+      "alt": "Um display de mesa verde com um QR Code grande sobre uma mesa de madeira verde, ao lado de um café preto, de um coador de pano com bule esmaltado e de uma cesta de pães de queijo; nele se lê “Bom café, bom dia.” e “Escaneie o cardápio”.",
       "about": "Um display de mesa que diz “Escaneie o cardápio”. O QR Code abre o site da QR Code AI."
     },
     "boarding": {
@@ -113,7 +113,7 @@
     "market": {
       "label": "Feira",
       "name": "foto da feira",
-      "alt": "Uma mesa de feira verde-folha vista de cima, com limões, manjericão, aspargos, uma alface e um rabanete em volta de cinco códigos: um código de barras na etiqueta do limão, um QR Code na etiqueta do pesto, um Data Matrix no cartão vermelho do manjericão, e um segundo código de barras e um código Aztec no cupom.",
+      "alt": "Uma mesa de feira com toalha amarela vista de cima, com mamão, maracujá, manga, quiabo, couve e coentro em volta de cinco códigos: um código de barras numa etiqueta de maracujá, um QR Code numa etiqueta “Suco do dia”, um Data Matrix num cartão roxo de couve, um segundo código de barras e um código Aztec num recibo de R$ 43,50.",
       "about": "Cinco códigos em uma só foto: um adesivo de preço, uma etiqueta, o cartão de um caixote e um recibo."
     },
     "coffee": {

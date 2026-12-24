@@ -71,13 +71,13 @@
     "parcel": {
       "label": "Paket",
       "name": "Foto vom Paket",
-      "alt": "Ein gelbes Paket von oben auf einem gelben Tisch, mit kobaltblauem Klebeband verschlossen; auf dem Versandetikett ein blauer QR-Code auf Gelb und ein breiter Barcode, daneben eine offene Kiste Zitronen.",
-      "about": "Das Etikett eines Pakets mit Winterzitronen. Der QR-Code öffnet die Website von QR Code AI, der Barcode enthält die Lagernummer."
+      "alt": "Ein violettes Paket von oben auf einem pflaumenfarbenen Tisch: Das weiße Etikett trägt einen dunkelvioletten QR-Code auf honiggelbem Grund und einen breiten Barcode. Ringsum liegen Zwetschgen, ein Glas Honig mit Honiglöffel und ein Stück Honigwabe.",
+      "about": "Das Etikett eines Pakets mit Zwetschgen und Honig. Der QR-Code öffnet die Website von QR Code AI, der Barcode enthält die Lagernummer."
     },
     "concert": {
       "label": "Konzert",
       "name": "Foto vom Konzertplakat",
-      "alt": "Ein gerahmtes Konzertplakat an einer nassen, violett gekachelten Wand bei Nacht: eine Welle aus farbigem Glas vor einer untergehenden Sonne, ein großer QR-Code für die Tickets und rosa Neonlicht auf der Straße.",
+      "alt": "Ein gerahmtes Konzertplakat an einer roten Backsteinmauer, von einer Lampe beleuchtet: ein gelber Mond über roten, rosa und cremefarbenen Wellen, der Name Ondaluna und ein großer QR-Code für Tickets. Links ein regennasser Hof mit Lichterkette, Bänken und einem Fahrrad.",
       "about": "Ein Konzertplakat auf der Straße. Neben „Tickets hier“ steht ein großer QR-Code, der den QR-Code-Scanner öffnet."
     },
     "drink": {
@@ -89,7 +89,7 @@
     "cafe": {
       "label": "Café",
       "name": "Foto aus dem Café",
-      "alt": "Ein orangefarbener Aufsteller mit großem braunem QR-Code auf einem sonnigen Cafétisch, daneben ein Cappuccino, ein Croissant und eine orange Ranunkel in einer bernsteinfarbenen Vase; darauf steht „Hier geht’s zur Karte“.",
+      "alt": "Ein hellblauer Tischaufsteller mit einem großen dunklen QR-Code auf einem petrolblauen Cafétisch, neben einer Tasse Filterkaffee, einem Stück Zwetschgenkuchen mit Streuseln und Sahne und einer Kornblume. Darauf steht „Guter Kaffee, guter Morgen.“ und „Hier geht’s zur Karte“.",
       "about": "Ein Tischaufsteller mit dem Text „Hier geht’s zur Karte“. Sein QR-Code öffnet die Website von QR Code AI."
     },
     "boarding": {
@@ -113,7 +113,7 @@
     "market": {
       "label": "Markt",
       "name": "Foto vom Markt",
-      "alt": "Ein blattgrüner Markttisch von oben mit Limetten, Basilikum, Spargel, einem Romanasalat und einem Radieschen, dazwischen fünf Codes: ein Barcode auf einem Limettenetikett, ein QR-Code auf einem Pesto-Anhänger, ein Data-Matrix-Code auf einer roten Basilikumkarte, ein zweiter Barcode und ein Aztec-Code auf einem Kassenbon.",
+      "alt": "Ein mintgrüner Markttisch von oben mit weißem Spargel, Kirschen, Kohlrabi, Dill, Radieschen und Roggenbrot rund um fünf Codes: ein Barcode auf einem Kirschenetikett, ein QR-Code auf einem Schild „Heute Spargel“, ein Data Matrix auf einer roten Dillkarte, ein zweiter Barcode und ein Aztec-Code auf einem Kassenbon über 14,50 €.",
       "about": "Fünf Codes in einem Foto: ein Preisaufkleber, ein Anhänger, eine Kistenkarte und ein Kassenbon."
     },
     "coffee": {
