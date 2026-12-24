@@ -96,7 +96,7 @@
           "alt": "’n Donkerblou pakkie en sy versendingsetiket, met ’n donkerrooi QR-kode en ’n breë strepieskode."
         },
         "extension": {
-          "src": "/assets/firefox.webp",
+          "src": "/assets/af/extension.webp",
           "alt": "Die uitbreiding se venster langs ’n konsertplakkaat: dit wys die webadres wat uit die plakkaat se QR-kode gelees is en ’n knoppie om die teks te kopieer."
         },
         "parcel": {
@@ -112,7 +112,7 @@
           "alt": "’n Wit bord met ’n groot blou QR-kode teen ’n turkoois galerymuur, langs ’n geboë beeldhouwerk in rooi, geel en blou."
         },
         "report": {
-          "src": "/assets/report.webp",
+          "src": "/assets/af/report.webp",
           "alt": "Die uitbreiding wys links ’n foto van ’n marktafel en regs die vyf kodes wat gevind is, elkeen met sy formaat en teks."
         }
       }
@@ -621,7 +621,7 @@
           "alt": "Un paquete rosa con su etiqueta de envío, que lleva un código QR verde azulado y un código de barras ancho."
         },
         "extension": {
-          "src": "/assets/firefox.webp",
+          "src": "/assets/es-mx/extension.webp",
           "alt": "La ventana de la extensión junto a un cartel de concierto: muestra la dirección web leída del código QR del cartel y un botón para copiar el texto."
         },
         "parcel": {
@@ -637,7 +637,7 @@
           "alt": "Un letrero de mesa rosa con un código QR grande, en una mesa verde al aire libre, junto a una taza de café negro, una jarra de peltre y una canasta de panecillos."
         },
         "report": {
-          "src": "/assets/report.webp",
+          "src": "/assets/es-mx/report.webp",
           "alt": "La extensión muestra a la izquierda la foto de una mesa de mercado y a la derecha los cinco códigos que encontró, cada uno con su formato y su texto."
         }
       }
@@ -730,7 +730,7 @@
           "alt": "Un colis vert mousse et son étiquette d’expédition, qui porte un code QR brun foncé et un large code-barres."
         },
         "extension": {
-          "src": "/assets/fr/extension.webp",
+          "src": "/assets/fr-ca/extension.webp",
           "alt": "L’extension ouverte sur la page d’un concert : à côté de l’affiche, sa fenêtre montre l’adresse lue dans le code QR et un bouton pour copier le texte."
         },
         "parcel": {
@@ -746,7 +746,7 @@
           "alt": "Un carton de table corail avec un grand code QR, sur une table de bois clair, à côté d’une tasse de café bleu cobalt, d’une brioche à la cannelle et d’un bol de framboises."
         },
         "report": {
-          "src": "/assets/report.webp",
+          "src": "/assets/fr-ca/report.webp",
           "alt": "L’extension montre à gauche la photo d’une table de marché et à droite les cinq codes trouvés, chacun avec son format et son texte."
         }
       }
@@ -806,7 +806,7 @@
           "alt": "Mosagrænn pakki og sendingarmiðinn á honum, með dökkgrænum QR-kóða og breiðu strikamerki."
         },
         "extension": {
-          "src": "/assets/firefox.webp",
+          "src": "/assets/is/extension.webp",
           "alt": "Gluggi viðbótarinnar við hlið tónleikaplakats: hann sýnir vefslóðina sem lesin var úr QR-kóðanum á plakatinu og hnapp til að afrita textann."
         },
         "parcel": {
@@ -822,7 +822,7 @@
           "alt": "Hvítt skilti með stórum bláum QR-kóða á grænbláum vegg í galleríi, við hlið sveigðs skúlptúrs í rauðu, gulu og bláu."
         },
         "report": {
-          "src": "/assets/report.webp",
+          "src": "/assets/is/report.webp",
           "alt": "Viðbótin sýnir mynd af markaðsborði vinstra megin og kóðana fimm sem fundust hægra megin, hvern með sniði og texta."
         }
       }
@@ -1332,7 +1332,7 @@
           "alt": "Uma encomenda azul-escura e a sua etiqueta de envio, com um código QR azul e um código de barras largo."
         },
         "extension": {
-          "src": "/assets/firefox.webp",
+          "src": "/assets/pt-pt/extension.webp",
           "alt": "A janela da extensão ao lado de um cartaz de concerto: mostra o endereço lido no código QR do cartaz e um botão para copiar o texto."
         },
         "parcel": {
@@ -1348,7 +1348,7 @@
           "alt": "Um cartão de mesa azul-claro com um grande código QR, numa mesa de mármore cor-de-rosa, ao lado de um café, de um copo de água e de um croissant."
         },
         "report": {
-          "src": "/assets/report.webp",
+          "src": "/assets/pt-pt/report.webp",
           "alt": "A extensão mostra, à esquerda, a fotografia de uma banca de mercado e, à direita, os cinco códigos encontrados, cada um com o formato e o texto."
         }
       }
@@ -2554,7 +2554,7 @@
           "alt": "இளஞ்சிவப்புப் பார்சலும் அதன் அனுப்புதல் லேபிளும், அதில் அடர் பச்சை QR குறியீடும் அகலமான பார்கோடும்."
         },
         "extension": {
-          "src": "/assets/firefox.webp",
+          "src": "/assets/ta/extension.webp",
           "alt": "இசை நிகழ்ச்சிச் சுவரொட்டிக்கு அருகில் நீட்டிப்பின் சாளரம்: சுவரொட்டியின் QR குறியீட்டிலிருந்து படித்த இணைய முகவரியும் உரையை நகலெடுக்கும் பொத்தானும் தெரிகின்றன."
         },
         "parcel": {
@@ -2570,7 +2570,7 @@
           "alt": "நீலப்பச்சை நிற கேலரிச் சுவரில் பெரிய நீல QR குறியீடு உள்ள வெள்ளைப் பலகை, அருகில் சிவப்பு, மஞ்சள், நீல நிறங்களில் வளைந்த சிற்பம்."
         },
         "report": {
-          "src": "/assets/report.webp",
+          "src": "/assets/ta/report.webp",
           "alt": "நீட்டிப்பு இடப்பக்கம் சந்தை மேசையின் படத்தையும் வலப்பக்கம் கிடைத்த ஐந்து குறியீடுகளை அவற்றின் வகை, உரையுடனும் காட்டுகிறது."
         }
       }
@@ -2971,7 +2971,7 @@
           "alt": "灰綠色包裹和上面的寄件標籤，印有深紅色二維碼和一個長長的條碼。"
         },
         "extension": {
-          "src": "/assets/zh-tw/extension.webp",
+          "src": "/assets/zh-hk/extension.webp",
           "alt": "音樂會海報旁的擴充功能視窗，顯示從海報二維碼讀到的網址，以及複製文字的按鈕。"
         },
         "parcel": {
@@ -2987,7 +2987,7 @@
           "alt": "淺色木桌上的粉紅色枱牌，印有大型二維碼，旁邊是玻璃茶壺、一杯茶和一碟芝麻餅。"
         },
         "report": {
-          "src": "/assets/zh-tw/report.webp",
+          "src": "/assets/zh-hk/report.webp",
           "alt": "擴充功能左側顯示街市檔口的相片，右側列出找到的五個碼，並附上各自的格式和文字。"
         }
       }
@@ -5325,11 +5325,6 @@
       "size": [1080, 675],
       "made": "18d83018e6206d73703819c5d59cc6da34398a79abe20e5d6a35c810c178340e"
     },
-    "assets/report.webp": {
-      "from": "integrations/browser-extension/listing/images/screenshot-4-report-1280x800.png",
-      "size": [1080, 675],
-      "made": "d09568023ade665f26faa690ff8e8ed1fa15bc82052d951714c029a6c153a20a"
-    },
     "assets/card-pl.jpg": {
       "from": "docs/assets/scenes/pl/parcel.jpg",
       "size": [1200, 630],
@@ -7137,7 +7132,7 @@
     "assets/es-mx/market.webp": {
       "from": "docs/assets/scenes/es-mx/market.jpg",
       "size": [1080, 720],
-      "made": "41520c4f13fb81d1d8ae85518c0d14f0f4723cdf29222d28a1f9d2fafeebfb8b"
+      "made": "501c6808b7dd81fe56a36c630ff9a12a4ae605e8820c14b444173953f37d6a68"
     },
     "assets/es-mx/qr.webp": {
       "from": "docs/assets/scenes/es-mx/concert.jpg",
@@ -7148,13 +7143,13 @@
       "from": "docs/assets/scenes/es-mx/market.jpg",
       "size": [480, 320],
       "region": [0.263, 0.517, 0.441],
-      "made": "5c2a2ba0a356cca71acaa60f096458303cca29c08fef07112bd47e7641ff231b"
+      "made": "85ece0ca42461fa612043149f2e5acecb7b866b19c9f9a8b778d3cda120deb41"
     },
     "assets/es-mx/product.webp": {
       "from": "docs/assets/scenes/es-mx/market.jpg",
       "size": [480, 320],
       "region": [0.249, 0.117, 0.413],
-      "made": "20cd89b2d3e857b35305af100e08c0194ba1f11557e1406cd66db5a99f7f2e37"
+      "made": "70b6436e3a3eb5db96d52d45f3a1590d7fa0b4b2408dba566e70d09897a365b5"
     },
     "assets/es-mx/label.webp": {
       "from": "docs/assets/scenes/es-mx/parcel.jpg",
@@ -7176,7 +7171,7 @@
     "assets/es-mx/cafe.webp": {
       "from": "docs/assets/scenes/es-mx/cafe.jpg",
       "size": [960, 640],
-      "made": "e7a4a80bdf38e2f1e71d2092cf0e441560824f95145f0fe80359a88774d58589"
+      "made": "2ef24e3f1a29110c652fbca8e5f59a14b3c1c415f0c39a50b6cc3fa947a693b4"
     },
     "assets/card-pt-pt.jpg": {
       "from": "docs/assets/scenes/pt-pt/parcel.jpg",
@@ -7442,6 +7437,76 @@
       "from": "docs/assets/scenes/ta/parcel.jpg",
       "size": [960, 640],
       "made": "308079769f3bae2b3efb67752eaeb7aed2e3c3ebd5163c237873f19ab2ec7878"
+    },
+    "assets/is/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/is/screenshot-2-popup-1280x800.webp",
+      "size": [1080, 675],
+      "made": "36e24425e1f1296583a9deea5c773336490e0d66d2cb43aa9900f8360901622c"
+    },
+    "assets/is/report.webp": {
+      "from": "integrations/browser-extension/listing/images/is/screenshot-4-report-1280x800.webp",
+      "size": [1080, 675],
+      "made": "b602519d487101e9daf0dc814f302cf30df522fa59bcbf9d6254e7c431f12dfc"
+    },
+    "assets/af/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/af/screenshot-2-popup-1280x800.webp",
+      "size": [1080, 675],
+      "made": "d55aca54dd3b6842043093b6d1eda8df3975f777316b987cea12982d0d8cd2cc"
+    },
+    "assets/af/report.webp": {
+      "from": "integrations/browser-extension/listing/images/af/screenshot-4-report-1280x800.webp",
+      "size": [1080, 675],
+      "made": "cec35b1ffeca6cf208460418cbda46b8751333da0446a856a676247857e155cb"
+    },
+    "assets/ta/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/ta/screenshot-2-popup-1280x800.webp",
+      "size": [1080, 675],
+      "made": "c0ae4be6ead05a617d18773b2cdb61eb070909811dfb6fee49aca03e8569dab5"
+    },
+    "assets/ta/report.webp": {
+      "from": "integrations/browser-extension/listing/images/ta/screenshot-4-report-1280x800.webp",
+      "size": [1080, 675],
+      "made": "21498af2acf328ba0c749f26221cd04e92337c6852a06ad0e424e046ab73dd2c"
+    },
+    "assets/fr-ca/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/fr_CA/screenshot-2-popup-1280x800.webp",
+      "size": [1080, 675],
+      "made": "5f3cc877f9610a77d83ec5dc8f7efb895c282152d44a167682c9e94f4fd2fac6"
+    },
+    "assets/fr-ca/report.webp": {
+      "from": "integrations/browser-extension/listing/images/fr_CA/screenshot-4-report-1280x800.webp",
+      "size": [1080, 675],
+      "made": "0e21d0a7625250d26665d7ebce6d0914a0213744cd2073c26737ec4ef7c16b24"
+    },
+    "assets/pt-pt/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/pt_PT/screenshot-2-popup-1280x800.webp",
+      "size": [1080, 675],
+      "made": "dff0059dd684609c9b696b639421d5174c2eb8c9764bcb6c8e1ffdf2a3859530"
+    },
+    "assets/pt-pt/report.webp": {
+      "from": "integrations/browser-extension/listing/images/pt_PT/screenshot-4-report-1280x800.webp",
+      "size": [1080, 675],
+      "made": "b7cacea26c8d9d1bc33cde8b10c84d72aaa54cb6ec95025ce5b60e38b6bc59b2"
+    },
+    "assets/zh-hk/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/zh_HK/screenshot-2-popup-1280x800.webp",
+      "size": [1080, 675],
+      "made": "34617cea40adee0020bdaae29acad8e3c32250a927daf0b3074c8693d901166e"
+    },
+    "assets/zh-hk/report.webp": {
+      "from": "integrations/browser-extension/listing/images/zh_HK/screenshot-4-report-1280x800.webp",
+      "size": [1080, 675],
+      "made": "0ca56f61c98aa88b3d7d0df83f271df958c133211461778fc0f6511b379fdfc3"
+    },
+    "assets/es-mx/extension.webp": {
+      "from": "integrations/browser-extension/listing/images/es_419/screenshot-2-popup-1280x800.webp",
+      "size": [1080, 675],
+      "made": "5cdbd542d5800367115921df2da520806669ba57d90f2bcbd70fde2eb8169a80"
+    },
+    "assets/es-mx/report.webp": {
+      "from": "integrations/browser-extension/listing/images/es_419/screenshot-4-report-1280x800.webp",
+      "size": [1080, 675],
+      "made": "b77de595b90339200dcfee7f5459403d5533dac20f652bd0ab62986696788869"
     }
   },
   "skill": {
