@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "一箱待寄出的甜柿",
+      "alt": "从上方俯视绿色桌面上的灰绿色包裹：白色标签上有深红色二维码和一条长长的条形码。周围放着橙色的甜柿、一个切开的柿子、一罐带小木勺的茶叶，还有一枝变红的叶子。",
+      "dominant_color": "#9eab91",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 270135,
+        "sha256": "75ca8d7c43b289b5f753d7052f11bd26730a45dd76d7a63cb1d0d998e72607eb"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23444,
+        "sha256": "0a32d669b7e1184d9218856274751965a2c01e54369e16a93fc7c91a11d29d06"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-CN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 808.9824,
+                "y": 290.49097
+              },
+              {
+                "x": 1093.4156,
+                "y": 305.69763
+              },
+              {
+                "x": 1082.1625,
+                "y": 590.83875
+              },
+              {
+                "x": 795.3898,
+                "y": 574.51184
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 421.5,
+                "y": 696.5
+              },
+              {
+                "x": 913.5,
+                "y": 696.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "老巷子里的音乐会海报",
+      "alt": "紫色墙上一幅带框的音乐会海报，小灯从上方照亮：釉面陶瓷做成的橙色月亮、云朵和青绿色山峦，Ondaluna 的名字，以及购票用的大二维码。右边是雨后的巷子，有瓦片屋顶、圆灯、自行车、小木桌和粉色绣球花。",
+      "dominant_color": "#652d7a",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288561,
+        "sha256": "e7cb6a5cf4e4e1953cb89a40f4ff8abf0d2412a5e31a32a90108de9c045fa740"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24138,
+        "sha256": "00cbeecce75f2101182ab2f2a2a8fe5007a034db88233c78962dc37cfd4b5303"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-CN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 291.39667,
+                "y": 593.52527
+              },
+              {
+                "x": 624.1301,
+                "y": 593.21027
+              },
+              {
+                "x": 622.47534,
+                "y": 924.7073
+              },
+              {
+                "x": 291.73737,
+                "y": 924.382
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "天蓝色茶馆的菜单立牌",
+      "alt": "浅色木桌上立着一张橙色桌牌，上面有深色的大二维码；旁边是盛着淡金色茶汤的玻璃壶、白色茶杯和红豆馅芝麻饼。桌牌上写着“先喝茶，慢慢聊。”和“扫码看菜单”。",
+      "dominant_color": "#89acbf",
+      "score": 83,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 242053,
+        "sha256": "3cf08186fdacbb4c479a38e58b8a86302b9c5a8f34cadd0b36bfd6bdd9dd1841"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23030,
+        "sha256": "8cee608737611587f65237caad125e28101316c47aa6d470ab4b7900b3d42f95"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-CN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 899.4962,
+                "y": 322.00848
+              },
+              {
+                "x": 1322.9996,
+                "y": 325.20575
+              },
+              {
+                "x": 1306.7335,
+                "y": 761.12683
+              },
+              {
+                "x": 881.00507,
+                "y": 737.06903
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "黄色菜市场摊位上的五种码",
+      "alt": "从上方俯视铺着鲜黄色布的菜市场摊位，橘子、大白菜、生姜、小葱、大蒜、红辣椒和香菇之间有五种码：橘子标签上的条形码、“今天吃醋溜白菜”牌子上的二维码、红色小葱卡片上的 Data Matrix 码，以及45元小票上的另一个条形码和 Aztec 码。",
+      "dominant_color": "#f4bb0f",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293702,
+        "sha256": "3b13754d608266415cec5cced8e5ed6b05ce965c75c2d39ebbc78fa3b93ac522"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24174,
+        "sha256": "535cc0f8e105f06a016daba39a1372b956e6e6f05c063223ee30f6b83588e060"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-CN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 208.01099,
+                "y": 194.45892
+              },
+              {
+                "x": 509.2287,
+                "y": 194.35152
+              },
+              {
+                "x": 506.77603,
+                "y": 497.711
+              },
+              {
+                "x": 205.07245,
+                "y": 496.92584
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 976.5,
+                "y": 212.5
+              },
+              {
+                "x": 1420.5,
+                "y": 212.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "XIANG-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 303.16916,
+                "y": 617.85474
+              },
+              {
+                "x": 515.6349,
+                "y": 617.71155
+              },
+              {
+                "x": 514.3754,
+                "y": 830.1455
+              },
+              {
+                "x": 301.72433,
+                "y": 830.14764
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 629.0,
+                "y": 542.5
+              },
+              {
+                "x": 856.0,
+                "y": 542.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "CNY 45.00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 637.1425,
+                "y": 700.4543
+              },
+              {
+                "x": 852.636,
+                "y": 700.4543
+              },
+              {
+                "x": 851.35474,
+                "y": 916.70624
+              },
+              {
+                "x": 636.91565,
+                "y": 916.70624
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

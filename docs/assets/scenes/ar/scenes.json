@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "صندوق تمر وماء ورد جاهز للإرسال",
+      "alt": "صندوق وردي مصوَّر من الأعلى على سطح وردي: على ملصقه الأبيض رمز QR أخضر داكن فوق خلفية ذهبية وباركود عريض. حوله حبات تمر، وقارورة زجاجية من ماء الورد، وبراعم ورد مجففة، وحبات هيل، وطبق نحاسي فيه زعفران.",
+      "dominant_color": "#d8827f",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291506,
+        "sha256": "d0aace2b73b3583bacd3b833e1f9ca6d326d64053f80b6a61c45f111eb3f0878"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24410,
+        "sha256": "00f7c819be9f7c0ae09e6e00c7ed46abe3ff6113440a4de5078b452bc980004d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ar-AE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 438.52435,
+                "y": 270.65662
+              },
+              {
+                "x": 724.8408,
+                "y": 249.57343
+              },
+              {
+                "x": 747.8109,
+                "y": 535.55524
+              },
+              {
+                "x": 460.31442,
+                "y": 559.3088
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 620.5,
+                "y": 650.5
+              },
+              {
+                "x": 1117.0,
+                "y": 650.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "ملصق أمسية موسيقية في فناء البيت",
+      "alt": "ملصق حفل في إطار نحاسي على جدار رملي اللون يضيئه مصباح صغير: قمر ذهبي تلفّه أشرطة حريرية فيروزية ووردية وزرقاء، واسم أوندالونا، ورمز QR كبير للتذاكر. إلى اليمين فناء فيه نخيل وفوانيس وبركة ماء.",
+      "dominant_color": "#b88557",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291616,
+        "sha256": "4d641904372b0e84b927c3b2d50a39015b9755ce15e998a7d243483225280b24"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24420,
+        "sha256": "3ca29dbcf57b7a9ff9b66059d933ec57521f2a155e2f34edb013f2dcf70762ab"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ar-AE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 126.63985,
+                "y": 593.82465
+              },
+              {
+                "x": 440.5557,
+                "y": 594.0996
+              },
+              {
+                "x": 439.88388,
+                "y": 906.3305
+              },
+              {
+                "x": 127.72022,
+                "y": 908.1083
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "بطاقة القائمة في مقهى أخضر على البحر",
+      "alt": "بطاقة طاولة بلون الزعفران عليها رمز QR كبير داكن فوق طاولة من الرخام الأخضر، وبجانبها دلة نحاسية وفنجانان من القهوة العربية وتمر باللوز وقطع بسبوسة. كُتب على البطاقة «قهوتنا ترحّب بكم» و«امسح لعرض القائمة».",
+      "dominant_color": "#2d3d2d",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 261256,
+        "sha256": "a48050ffc62e1824e6d1cefba2f3c5859a22d48059944d504c28666294130474"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24002,
+        "sha256": "97f0ceb60e5ca525380f27401f114a523a9f2190e66b620488a7533c3ac2aeab"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ar-AE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 906.4064,
+                "y": 313.48825
+              },
+              {
+                "x": 1292.4164,
+                "y": 314.7965
+              },
+              {
+                "x": 1279.6135,
+                "y": 712.0227
+              },
+              {
+                "x": 888.09485,
+                "y": 694.40106
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "خمسة رموز على قماش سوق فيروزي",
+      "alt": "قماش سوق فيروزي مصوَّر من الأعلى، عليه رمان ونعناع وتمر أصفر طازج وخيار وليمون وتين وخبز حول خمسة رموز: باركود على ملصق الرمان، ورمز QR على لافتة «اليوم فتّوش»، ورمز Data Matrix على بطاقة نعناع حمراء، وباركود ثانٍ ورمز Aztec على إيصال بقيمة 61 درهمًا.",
+      "dominant_color": "#229aa2",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292258,
+        "sha256": "6de665adcf0077da1c1a12ceb349ae4552a73193c129053de18aa2d040e73b02"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24020,
+        "sha256": "93a04050d84b5658e1b964fac54acf81960e2f86c73b324dfe1d4da76d044778"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ar-AE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 455.92337,
+                "y": 394.59726
+              },
+              {
+                "x": 767.49695,
+                "y": 393.05554
+              },
+              {
+                "x": 765.80133,
+                "y": 704.0028
+              },
+              {
+                "x": 457.47073,
+                "y": 703.2832
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 951.0,
+                "y": 428.5
+              },
+              {
+                "x": 1432.0,
+                "y": 428.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "SANDUQ-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 953.9872,
+                "y": 582.09644
+              },
+              {
+                "x": 1178.505,
+                "y": 580.50525
+              },
+              {
+                "x": 1176.8784,
+                "y": 805.14526
+              },
+              {
+                "x": 952.5354,
+                "y": 805.1476
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 57.5,
+                "y": 504.5
+              },
+              {
+                "x": 279.5,
+                "y": 504.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "AED 61.00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 277.09824,
+                "y": 632.74347
+              },
+              {
+                "x": 275.59454,
+                "y": 842.74774
+              },
+              {
+                "x": 67.3197,
+                "y": 842.74774
+              },
+              {
+                "x": 67.24054,
+                "y": 632.74347
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

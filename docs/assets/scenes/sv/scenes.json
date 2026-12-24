@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Ett paket plommon, klart att skickas",
+      "alt": "Ett violett paket sett uppifrån på ett plommonfärgat bord: på den vita etiketten finns en mörkt vinröd QR-kod på rosa botten och en bred streckkod. Runt om ligger plommon, en burk honung med en honungsslev av trä och en bit vaxkaka.",
+      "dominant_color": "#71456e",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 256449,
+        "sha256": "b67ccfaaf757b1327e3eda7d1babeb200d08797f8bf3bae2fc0b502c3042c0aa"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24112,
+        "sha256": "b472e1465f5ec61d19a468cbb53f5c8a4b7c39175bdf11d16a6c766ebb09ddd5"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sv-SE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 697.0305,
+                "y": 231.67415
+              },
+              {
+                "x": 988.7176,
+                "y": 250.94359
+              },
+              {
+                "x": 968.91785,
+                "y": 542.94714
+              },
+              {
+                "x": 675.4055,
+                "y": 523.6534
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 311.0,
+                "y": 644.5
+              },
+              {
+                "x": 799.5,
+                "y": 644.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Affischen för en kväll på fabriksgården",
+      "alt": "En inramad konsertaffisch på en vägg av rött tegel, upplyst av en lampa: en citrongul måne över mjuka kullar i rosa och lila, sex fåglar, namnet Ondaluna och en stor QR-kod för biljetter. Till vänster en regnvåt gård med ljusslinga, bänkar och en cykel.",
+      "dominant_color": "#823e2d",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290157,
+        "sha256": "467e2a93bf1baaf4ff0ead61629ec6146668f37e07400b5ed97869888ef80ef1"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24114,
+        "sha256": "cab2ee69b568600bf816d20a510620a1445c7b7e2a4829bb8a02d1df043997ec"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sv-SE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1108.7367,
+                "y": 593.8343
+              },
+              {
+                "x": 1425.0035,
+                "y": 593.6159
+              },
+              {
+                "x": 1425.6744,
+                "y": 909.8981
+              },
+              {
+                "x": 1108.6442,
+                "y": 910.913
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Bordskortet på ett petrolblått kafé",
+      "alt": "Ett ljuslila bordskort med en stor mörk QR-kod på ett petrolblått kafébord, bredvid en kopp bryggkaffe, en bit plommonkaka med smuldeg och vispgrädde och en blåklint. På kortet står ”Gott kaffe, god morgon.” och ”Skanna för menyn”.",
+      "dominant_color": "#406570",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 267108,
+        "sha256": "1021895845ad91a2bdc38c2796eb3c4b5bcb12cf732ac459bcc0804b46f54745"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24332,
+        "sha256": "05ac49f45b1950104581e1891f195bf27d0e74f27cb0ec8d748744ffb0689aba"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sv-SE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 930.04114,
+                "y": 319.2341
+              },
+              {
+                "x": 1344.7595,
+                "y": 329.87723
+              },
+              {
+                "x": 1323.0485,
+                "y": 752.6364
+              },
+              {
+                "x": 911.8029,
+                "y": 721.8301
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Fem koder på ett mintgrönt marknadsbord",
+      "alt": "Ett mintgrönt marknadsbord sett uppifrån med vit sparris, körsbär, kålrabbi, dill, rädisor och rågbröd runt fem koder: en streckkod på en körsbärsetikett, en QR-kod på en skylt med texten ”I dag sparris”, en Data Matrix på ett rosa dillkort, och en andra streckkod och en Aztec-kod på ett kvitto på 204 kronor.",
+      "dominant_color": "#b6d3b2",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288305,
+        "sha256": "9f5cde057bc2c53a53314ca104016fad4cc1ada64c9740e34c88e3b23dadf971"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24318,
+        "sha256": "260040312453149fc9378a285974104c99837e0aadf5f57804fac7f50948cc10"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sv-SE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 424.01996,
+                "y": 345.18945
+              },
+              {
+                "x": 767.27325,
+                "y": 348.7086
+              },
+              {
+                "x": 766.59564,
+                "y": 689.2128
+              },
+              {
+                "x": 424.06262,
+                "y": 689.56506
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 992.0,
+                "y": 445.5
+              },
+              {
+                "x": 1351.0,
+                "y": 445.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "BACK-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1186.6294,
+                "y": 581.8532
+              },
+              {
+                "x": 1355.2246,
+                "y": 581.71216
+              },
+              {
+                "x": 1355.1569,
+                "y": 750.14655
+              },
+              {
+                "x": 1186.9608,
+                "y": 750.1461
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 55.0,
+                "y": 544.5
+              },
+              {
+                "x": 297.0,
+                "y": 544.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "BETALT 204,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 63.161278,
+                "y": 934.2292
+              },
+              {
+                "x": 64.55432,
+                "y": 703.8782
+              },
+              {
+                "x": 292.86658,
+                "y": 703.9681
+              },
+              {
+                "x": 292.9305,
+                "y": 932.3425
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

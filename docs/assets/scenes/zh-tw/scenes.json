@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "一箱等著寄出的甜柿",
+      "alt": "從上方俯視綠色桌面上的灰綠色包裹：白色標籤上有深綠色 QR Code 和一條長長的條碼。周圍擺著橘色甜柿、一顆切開的柿子、一罐附小木杓的茶葉，還有一枝轉紅的葉子。",
+      "dominant_color": "#9eac93",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 268312,
+        "sha256": "7c89b030f046b86a70e902af56c54d2ceedd19e6a27956ade032b9c5d422223a"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23588,
+        "sha256": "0ffe151bb2cc26b99f9413bbc0b730150c5b98e151f0cd45ba92003e514d26cf"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-TW",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 809.40234,
+                "y": 290.02808
+              },
+              {
+                "x": 1093.4999,
+                "y": 305.62448
+              },
+              {
+                "x": 1080.0624,
+                "y": 590.2051
+              },
+              {
+                "x": 794.95544,
+                "y": 574.79395
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 421.5,
+                "y": 696.5
+              },
+              {
+                "x": 913.5,
+                "y": 696.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "老巷裡的音樂會海報",
+      "alt": "紫色牆上一幅裱框的音樂會海報，小燈從上方照亮：粉橘色的月亮與山丘間蜿蜒的霓虹光帶、Ondaluna 的名字，以及購票用的大型 QR Code。右邊是雨後的巷子，有瓦片屋頂、圓燈、腳踏車、小木桌和粉紅色繡球花。",
+      "dominant_color": "#672f7c",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 274484,
+        "sha256": "dc46789252d0408bf7b4bc14482f085a8e8423d093f4f5b6d8a34e01de31bd82"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24198,
+        "sha256": "4c907b445f067a36ea1c99adb8dcfe661fa5f28ae842ecfcfe3a1ac8e513c225"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-TW",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 291.82297,
+                "y": 593.3383
+              },
+              {
+                "x": 623.91833,
+                "y": 593.3561
+              },
+              {
+                "x": 622.4434,
+                "y": 924.852
+              },
+              {
+                "x": 291.3413,
+                "y": 924.7866
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "天藍色茶館的菜單立牌",
+      "alt": "淺色木桌上立著一張黃色桌牌，上面有深色的大型 QR Code；旁邊是裝著淡金色茶湯的玻璃壺、白色茶杯和紅豆餡芝麻餅。桌牌上寫著「喝杯茶，慢慢來。」和「掃描看菜單」。",
+      "dominant_color": "#88acbd",
+      "score": 83,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 249382,
+        "sha256": "1e94cd054ee50af40f28409aa8e91cfd5fd708e9e482cb1440ca71d569fcf991"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24324,
+        "sha256": "60394e058dd225110312b539fbdeb6baa06d916f1b37da8698b8bb70366d059c"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-TW",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 899.50696,
+                "y": 322.02002
+              },
+              {
+                "x": 1322.9923,
+                "y": 325.22104
+              },
+              {
+                "x": 1306.7588,
+                "y": 761.154
+              },
+              {
+                "x": 880.89844,
+                "y": 737.11066
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "黃色市場攤位上的五種條碼",
+      "alt": "從上方俯視鋪著鮮黃色布的市場攤位，橘子、大白菜、薑、青蔥、蒜頭、紅辣椒和香菇之間有五種條碼：橘子標籤上的條碼、「今天吃白菜滷」牌子上的 QR Code、綠色青蔥卡片上的 Data Matrix，以及 320 元收據上的另一條條碼和 Aztec 碼。",
+      "dominant_color": "#f4bb0f",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288831,
+        "sha256": "be1e2f1b214b6b98fe667cf451c21cb8800e8ab061572f4a5e7e32df34e79c78"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24450,
+        "sha256": "1296f6bb11a3990d14f8e19b40f040abfe6d70f400555fc56a3acaab76523a0d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/zh-TW",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 207.99988,
+                "y": 194.40166
+              },
+              {
+                "x": 509.30817,
+                "y": 194.50175
+              },
+              {
+                "x": 506.69745,
+                "y": 497.64456
+              },
+              {
+                "x": 205.02435,
+                "y": 496.89737
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 976.5,
+                "y": 212.5
+              },
+              {
+                "x": 1420.5,
+                "y": 212.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "XIANG-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 303.17993,
+                "y": 617.85474
+              },
+              {
+                "x": 515.65607,
+                "y": 617.71155
+              },
+              {
+                "x": 514.3025,
+                "y": 830.1159
+              },
+              {
+                "x": 301.7795,
+                "y": 830.13947
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 629.0,
+                "y": 542.5
+              },
+              {
+                "x": 856.0,
+                "y": 542.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "TWD 320",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 637.04694,
+                "y": 700.63794
+              },
+              {
+                "x": 851.9943,
+                "y": 700.63794
+              },
+              {
+                "x": 851.99835,
+                "y": 916.88806
+              },
+              {
+                "x": 636.97003,
+                "y": 916.88806
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

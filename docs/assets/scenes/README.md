@@ -68,6 +68,18 @@ The parcel, the poster, the cafe card and the market table also exist in the lan
 | Brazilian Portuguese | [`pt-br/`](pt-br/) | ![A pink parcel of coffee, cashew fruit and guava, with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
 | Italian | [`it/`](it/) | ![A cardboard parcel of bergamots and olives, with its label in Italian](it/parcel-thumb.webp) |
 | Japanese | [`ja/`](ja/) | ![A kraft paper parcel of yuzu and green tea, with its label in Japanese](ja/parcel-thumb.webp) |
+| Polish | [`pl/`](pl/) | ![A violet parcel of plums and honey, with its label in Polish](pl/parcel-thumb.webp) |
+| Swedish | [`sv/`](sv/) | ![A violet parcel of plums and honey, with its label in Swedish](sv/parcel-thumb.webp) |
+| Dutch | [`nl/`](nl/) | ![A violet parcel of plums and honey, with its label in Dutch](nl/parcel-thumb.webp) |
+| Russian | [`ru/`](ru/) | ![A violet parcel of plums and honey, with its label in Russian](ru/parcel-thumb.webp) |
+| Indonesian | [`id/`](id/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Indonesian](id/parcel-thumb.webp) |
+| Vietnamese | [`vi/`](vi/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Vietnamese](vi/parcel-thumb.webp) |
+| Thai | [`th/`](th/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Thai](th/parcel-thumb.webp) |
+| Korean | [`ko/`](ko/) | ![A sage green parcel of persimmons and tea, with its label in Korean](ko/parcel-thumb.webp) |
+| Traditional Chinese | [`zh-tw/`](zh-tw/) | ![A sage green parcel of persimmons and tea, with its label in Traditional Chinese](zh-tw/parcel-thumb.webp) |
+| Simplified Chinese | [`zh-cn/`](zh-cn/) | ![A sage green parcel of persimmons and tea, with its label in Simplified Chinese](zh-cn/parcel-thumb.webp) |
+| Turkish | [`tr/`](tr/) | ![An orange parcel of mandarins and almonds, with its label in Turkish](tr/parcel-thumb.webp) |
+| Arabic | [`ar/`](ar/) | ![A pink parcel of dates and rose water, with its label in Arabic](ar/parcel-thumb.webp) |
 
 Each folder has its own `scenes.json`, with the title and the alternative text in that language. The [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) shows these photographs in each language.
 
