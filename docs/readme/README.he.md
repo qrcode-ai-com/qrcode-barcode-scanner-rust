@@ -22,7 +22,7 @@
 
 # סורק ברקוד ו־QR בקוד פתוח
 
-סורק הברקוד הזה פותח בקוד פתוח, קורא גם קודי QR ורץ במחשב שלכם או בתוך התוכנה שלכם. נותנים לו תמונה, צילום מסך או פריים מהמצלמה, ומקבלים את הטקסט, הסוג והמיקום של כל קוד QR וכל ברקוד בתמונה. אפשר להשתמש בו כפקודה <span dir="ltr">`qrscan`</span> או כספרייה ל־JavaScript, ‏Python, ‏Rust, ‏<span dir="ltr">.NET</span>, ‏Go, ‏PHP, ‏Swift, ‏Kotlin ו־Flutter. הקריאה מתבצעת במכשיר שלכם, ושום תמונה לא נשלחת לשום מקום.
+זהו סורק ברקוד בקוד פתוח, שקורא גם קודי QR ורץ במחשב שלכם או בתוך התוכנה שלכם. נותנים לו תמונה, צילום מסך או פריים מהמצלמה, ומקבלים את הטקסט, הסוג והמיקום של כל קוד QR וכל ברקוד בתמונה. אפשר להשתמש בו כפקודה <span dir="ltr">`qrscan`</span> או כספרייה ל־JavaScript, ‏Python, ‏Rust, ‏<span dir="ltr">.NET</span>, ‏Go, ‏PHP, ‏Swift, ‏Kotlin ו־Flutter. הקריאה מתבצעת במכשיר שלכם, ושום תמונה לא נשלחת לשום מקום.
 
 <p dir="rtl">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases"><img src="https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&amp;label=&amp;color=6366f1" alt="גרסה"></a>
@@ -258,7 +258,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), ולעורכים דומים [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | לחיצה ימנית על תמונה בפרויקט מציגה את הטקסט של כל קוד<br><span dir="ltr">`code --install-extension qrcode-ai-com.qrcode-barcode-scanner`</span> |
 | [Firefox](https://addons.mozilla.org/he/firefox/addon/qr-code-barcode-scanner/) | קריאת קוד QR או ברקוד מדף אינטרנט, מצילום מסך או מקובץ |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | הוספת הטקסט מהקודים שבתמונה בכספת שלכם ישירות לפתק |
-| [WordPress](https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | סורק בדף באתר שלכם, עם בלוק או קוד קצר |
+| [WordPress](https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | סורק בדף באתר שלכם, עם בלוק או שורטקוד |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | מודול סורק בדפי האתר |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | עצירת הפרסום של גרסה כשקוד שציפיתם לו חסר בתמונה במאגר |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | קריאת תמונות בתהליך עבודה בשרת שלכם. מתקינים מתפריט community nodes:<br><span dir="ltr">`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner`</span> |
@@ -341,7 +341,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 **אפשר לקרוא כמה קודים מצילום אחד?**<br>כן. סריקה אחת מחפשת את כל הסוגים ומחזירה כל קוד עם המיקום שלו. אם אתם מצפים רק לסוגים מסוימים, ציינו אותם: <span dir="ltr">`--formats ean13,code128`</span>.
 
-**ומה עם קוד QR פגום או מכוסה בלוגו?**<br>לרוב הוא נקרא, כי תיקון השגיאות משלים את מה שחסר. אם חלק גדול מדי מכוסה, שום סורק לא יוכל לשחזר את הטקסט.
+**ומה עם קוד QR פגום או מכוסה בלוגו?**<br>לעיתים קרובות הוא עדיין נקרא, כי תיקון השגיאות משלים את מה שחסר. אם חלק גדול מדי מכוסה, שום סורק לא יוכל לשחזר את הטקסט.
 
 **התמונות שלי נשלחות לאינטרנט?**<br>לא. הסורק רץ בתוך התוכנה שלכם, לא פותח שום חיבור ולא שולח תמונות. רק בהתקנה צריך רשת.
 

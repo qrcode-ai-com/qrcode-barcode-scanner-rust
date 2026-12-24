@@ -196,7 +196,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 
 Balíčky pro Go a PHP spouštějí příkaz `qrscan`, proto nejdřív nainstalujte ten. Pro Android přidejte do Gradle repozitář `https://jitpack.io`. Na kterých systémech jsme balíčky pro Flutter, Android a iOS vyzkoušeli, popisuje [průvodce výběrem balíčku](../guides/choosing-a-surface.mdx) (anglicky).
 
-Raději vyjdete ze svého programovacího jazyka? České stránky o [SDK pro QR kódy](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/sdk) a [SDK pro čárové kódy](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/sdk) představují jeden balíček po druhém, vždy s prvním příkladem kódu.
+Raději začnete od svého programovacího jazyka? České stránky o [SDK pro QR kódy](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/sdk) a [SDK pro čárové kódy](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/sdk) představují jeden balíček po druhém, vždy s prvním příkladem kódu.
 
 ### Editory, prohlížeč a automatizace
 
@@ -210,7 +210,7 @@ Raději vyjdete ze svého programovacího jazyka? České stránky o [SDK pro QR
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Zastavit vydání, když na obrázku v repozitáři chybí očekávaný kód |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Číst obrázky v pracovním postupu na vlastním serveru. Instaluje se z nabídky community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | Číst obrázky, které procházejí tokem<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
-| [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Kliknout pravým tlačítkem na obrázek vedle svých notebooků<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
+| [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Kliknout pravým tlačítkem na obrázek uložený vedle vašich notebooků Jupyter<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
 | [Programovací agenti](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | Agent s umělou inteligencí přečte kódy z obrázku projektu přes server MCP<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |
 
 [Úplný seznam](../../distribution/README.md) (anglicky) ukazuje stav každého balíčku a každého rozšíření.
@@ -239,7 +239,7 @@ Funkce `showCodes` a `showMessage` píšete vy. Prohlížeč spustí kameru jen 
 
 ## Kontrola kvality QR kódu
 
-QR kód, který se přečte na obrazovce, nemusí jít přečíst, když ho vytisknete malý. Profil `full` zkouší velikost, rozostření, kontrast, perspektivu, natočení, světlo, bílý okraj a rezervu pro opravu chyb. Dostanete skóre od 0 do 100 a několik rad. Ve skriptu tento řádek uspěje, jen když plakát získá aspoň 70:
+QR kód, který se přečte na obrazovce, nemusí jít přečíst, když ho vytisknete malý. Profil `full` kód důkladně prověří: velikost, rozostření, kontrast, perspektivu, natočení, světlo, bílý okraj i rezervu pro opravu chyb. Dostanete skóre od 0 do 100 a několik rad. Ve skriptu tento řádek uspěje, jen když plakát získá aspoň 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Kód Aztec mimo střed snímku, případně hodně nakloněný Aztec nebo PDF417
 
 **Přečte víc kódů z jedné fotky?**<br>Ano. Jedno skenování hledá všechny formáty a vrátí každý kód s jeho polohou. Pokud čekáte jen některé formáty, vyjmenujte je: `--formats ean13,code128`.
 
-**A co poškozený QR kód nebo kód zakrytý logem?**<br>Většinou se přečte, protože oprava chyb doplní, co chybí. Když je ale zakrytá příliš velká část, text už nedokáže obnovit žádná čtečka.
+**A co poškozený QR kód nebo kód zakrytý logem?**<br>Často se přečte, protože oprava chyb doplní, co chybí. Když je ale zakrytá příliš velká část, text už nedokáže obnovit žádná čtečka.
 
 **Posílají se moje obrázky na internet?**<br>Ne. Čtečka běží ve vašem programu, neotevírá žádné spojení a žádné obrázky neposílá. Síť potřebujete jen při instalaci.
 
