@@ -3,6 +3,7 @@
 //! are many rows tall. A read whose bytes no second line gives again, or
 //! whose own row says other digits ([`super::light`]), is not collected.
 
+#[cfg(feature = "engine-rxing")]
 use std::cell::{Cell, RefCell};
 
 use super::{RawDetection, light};
@@ -21,8 +22,8 @@ use crate::report::{Point, Symbology};
 ///
 /// A Code 39 or a Code 93 that is not [`short`] is collected as it is read:
 /// each character is one pattern out of few, between a start and a stop
-/// character of their own, so neither the grain of a page nor a part of a
-/// symbol reads as one.
+/// character of their own, so the grain of a page does not read as one, and
+/// a part of a symbol does once in thousands.
 pub(crate) fn needs_second_line(symbology: Symbology, raw: &[u8]) -> bool {
     bars(symbology, raw).is_some()
         && (!matches!(symbology, Symbology::Code39 | Symbology::Code93) || short(symbology, raw))
@@ -31,11 +32,13 @@ pub(crate) fn needs_second_line(symbology: Symbology, raw: &[u8]) -> bool {
 /// Whether a read of `symbology` that carries `raw` is short enough to come
 /// out of the grain of a page: what one row says, another one some way off
 /// then says too by chance. A Code 93 carries two check characters, a
-/// Code 128 one, a Code 39 or a Codabar none.
+/// Code 128 one, a Code 39 or a Codabar none. Over 9,000 synthetic pages
+/// that hold no code, the grain drew 83 Code 39 of one character, 9 of two
+/// and one of four.
 fn short(symbology: Symbology, raw: &[u8]) -> bool {
     let up_to = match symbology {
         Symbology::Code93 | Symbology::Code128 => 1,
-        Symbology::Code39 => 2,
+        Symbology::Code39 => 4,
         _ => 3,
     };
     raw.len() <= up_to
@@ -144,6 +147,7 @@ pub(crate) const SECOND_LINE_TURN: f32 = 0.105;
 /// Pixels along per pixel across: the turn of the bars two lines are held to
 /// cross together, about twenty-seven degrees, more than a reader of rows
 /// follows.
+#[cfg(feature = "engine-rxing")]
 const MOST_TURN: f32 = 0.5;
 
 /// The turns the lines of a band are laid with before their mean is taken
@@ -165,6 +169,10 @@ const SMALL_MODULE: f32 = 3.0;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum SecondLines {
     /// One of them reads its bytes again.
+    #[cfg_attr(
+        not(feature = "engine-rxing"),
+        expect(dead_code, reason = "the linear readers are rxing's")
+    )]
     Same,
     /// None does, and one reads other bytes in its symbology.
     Another,
@@ -195,8 +203,10 @@ fn second_lines(line: ScanLine, img: &LumaImage) -> impl Iterator<Item = LumaIma
 /// Not asked about: a kind whose false reads are true bars read wrong, which
 /// lie beside the line as those of a true read do (an ITF cut short where
 /// the line leaves its bars, a UPC/EAN symbol whose digits have twins), a
-/// Telepen, and a Codabar of three characters or fewer, whose few bars the
-/// grain of a page draws.
+/// Telepen, a Codabar of three characters or fewer, whose few bars the grain
+/// of a page draws, and a Code 128 of one: the second character of a longer
+/// one can be the check character of the first (`ST…`), and a line that
+/// leaves the bars of a turned symbol by their edge there reads `S` alone.
 ///
 /// Measured on 9,000 synthetic pages at their own size, over the reads
 /// nothing reads beside: 61 of the 66 true ones of more than a few
@@ -204,7 +214,7 @@ fn second_lines(line: ScanLine, img: &LumaImage) -> impl Iterator<Item = LumaIma
 /// of 26 lie over 0.9 and the grain of a page under it.
 fn alike_enough(symbology: Symbology, raw: &[u8]) -> Option<f32> {
     match symbology {
-        Symbology::Codabar if short(symbology, raw) => None,
+        Symbology::Codabar | Symbology::Code128 if short(symbology, raw) => None,
         Symbology::Codabar | Symbology::Code39 | Symbology::Code93 | Symbology::Code128 => {
             Some(if short(symbology, raw) { 0.9 } else { 0.85 })
         }
@@ -260,6 +270,7 @@ pub(crate) fn keeps(
 ///
 /// The lines looked for are bounded whatever the image holds: past
 /// [`MOST_ASKED`] refused contents of a symbology, its rows alone answer.
+#[cfg(feature = "engine-rxing")]
 pub(crate) struct Judge<'i> {
     img: &'i LumaImage,
     asked: RefCell<Vec<Asked>>,
@@ -267,9 +278,11 @@ pub(crate) struct Judge<'i> {
 }
 
 /// Refused contents of one symbology a [`Judge`] looks for second lines of.
+#[cfg(feature = "engine-rxing")]
 const MOST_ASKED: usize = 8;
 
 /// A read a [`Judge`] was asked about.
+#[cfg(feature = "engine-rxing")]
 struct Asked {
     symbology: Symbology,
     raw: Vec<u8>,
@@ -277,6 +290,7 @@ struct Asked {
     said: SecondLines,
 }
 
+#[cfg(feature = "engine-rxing")]
 impl Asked {
     fn kept(&self) -> bool {
         self.said == SecondLines::Same
@@ -287,6 +301,7 @@ impl Asked {
     }
 }
 
+#[cfg(feature = "engine-rxing")]
 impl<'i> Judge<'i> {
     pub(crate) fn of(img: &'i LumaImage) -> Self {
         Self {
@@ -513,6 +528,7 @@ impl ScanLine {
     }
 
     /// Modules of this read from this line to `other`, across them.
+    #[cfg(feature = "engine-rxing")]
     fn modules_to(&self, other: &Self) -> f32 {
         (self.line - other.line).abs() / self.module
     }
@@ -520,6 +536,7 @@ impl ScanLine {
     /// Whether `other`, a line that read the same content, can cross the
     /// bars this one does: the same way, its ends no further along than a
     /// symbol turned by [`MOST_TURN`] slides them, and a module more.
+    #[cfg(feature = "engine-rxing")]
     fn crosses_the_bars_of(&self, other: &Self) -> bool {
         let slide = (self.line - other.line).abs() * MOST_TURN + 2.0 * self.module;
         self.row == other.row
@@ -949,8 +966,10 @@ mod tests {
         assert_eq!(asked(Symbology::Code128, b"AB12"), Some(0.85));
         assert_eq!(asked(Symbology::Codabar, b"1234"), Some(0.85));
         // few bars are more often alike by chance
-        assert_eq!(asked(Symbology::Code39, b"AB"), Some(0.9));
+        assert_eq!(asked(Symbology::Code39, b"AB12"), Some(0.9));
         assert_eq!(asked(Symbology::Code93, b"A"), Some(0.9));
+        // and one character can be the start of a longer code
+        assert_eq!(asked(Symbology::Code128, b"A"), None);
         assert_eq!(asked(Symbology::Codabar, b"123"), None);
         for symbology in [
             Symbology::Itf,

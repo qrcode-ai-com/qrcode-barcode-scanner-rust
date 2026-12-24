@@ -413,12 +413,12 @@ protects reads it agrees with and keeps re-derivation running.
    it) permits this bounded confirmation for DataBar (RSS-14), including
    images below 640 px that the old pipeline could not confirm. A read still waiting when the walk ends is refused.
 3. **A second scan line.** A read of UPC-E, EAN-8, EAN-13, UPC-A, ITF,
-   Codabar, Code 128 or Telepen, a Code 39 read of one or two characters
+   Codabar, Code 128 or Telepen, a Code 39 read of up to four characters
    and a Code 93 read of one is collected only when its bytes read again
    on a second line. A longer Code 39 or Code 93 is collected as it is
    read: each of its characters is one pattern out of few, between a start
-   and a stop character of their own, and none was read where none was
-   drawn on the pages measured below. rxing reads
+   and a stop character of their own, and none was read on the pages
+   measured below that hold no code. rxing reads
    a linear symbol along one row of the attempt's image or of its quarter
    turn; the first two points of such a read lie on that row, in the
    middle of the start guard and of the end pattern: 46.5 modules apart
@@ -511,13 +511,16 @@ protects reads it agrees with and keeps re-derivation running.
    that makes it the most alike to the scan line (from −0.32 to 0.32 pixel
    along per pixel across, by steps of 0.04). Where these read nothing
    either, a Codabar of more than three characters, a Code 39, a Code 93
-   or a Code 128 is kept all the same when the attempt's image is no
-   reduction of the scanned one and one of the two means is the light of
-   its own row: a correlation of 0.85 or more, 0.9 for a Code 39 of one or
-   two characters and for a Code 93 or a Code 128 of one, from ten modules
-   before the first point to ten past the second. The other symbologies
-   are not asked: their false reads are true bars read wrong, which lie
-   beside the row as those of a true read do.
+   or a Code 128 of more than one is kept all the same when the attempt's
+   image is no reduction of the scanned one and one of the two means is the
+   light of its own row: a correlation of 0.85 or more, 0.9 for a Code 39
+   of up to four characters and for a Code 93 of one, from ten modules
+   before the first point to ten past the second. A Code 128 of one
+   character is not asked: the second character of a longer symbol can be
+   the check character of the first, and a row that leaves the bars by
+   their edge there reads the first alone. Nor are the other symbologies:
+   their false reads are true bars read wrong, which lie beside the row as
+   those of a true read do.
 
    **The rows that follow.** rxing returns the first row that reads. The
    scanner goes on past a read the rule refuses, on the same row without
@@ -526,7 +529,7 @@ protects reads it agrees with and keeps re-derivation running.
    again, along the same bars (turned at most 0.5 pixel along per pixel
    across), is a second line of it when it lies three modules or more from
    the first refused one, and says nothing new when it lies nearer; a
-   content of up to three characters (two for a Code 39, one for a Code 93
+   content of up to three characters (four for a Code 39, one for a Code 93
    or a Code 128) is refused either way. In one pass of the reader, second
    lines are looked for of eight refused contents of a symbology at most;
    past them the rows alone answer.
@@ -550,12 +553,17 @@ protects reads it agrees with and keeps re-derivation running.
    per module, turned up to 15 degrees or a quarter or half turn, blurred,
    noisy, low contrast, alone or on a textured page), none of which was
    used to choose a value: 8,000
-   pages that hold 11,874 codes, and 3,000 that hold none. Against a build
-   without these additions, codes nobody drew went from 164 to 17 on the
-   first and from 72 to 0 on the second, and codes read from 7,843 to
-   7,994: 78 no longer read (24 ITF, 22 EAN-13 or UPC-A, 15 Codabar, 5
-   Code 128, 5 UPC-E, 3 EAN-8, 3 Code 39, 1 Code 93), most of them under
-   two pixels a module, and 229 newly read.
+   pages that hold 11,884 codes, and 3,000 that hold none. Against a build
+   without these additions, codes nobody drew went from 162 to 7 on the
+   first and from 82 to 1 on the second, and codes read from 7,846 to
+   7,998: 235 newly read and 83 (1.1 %) no longer read. The loss is of
+   small bars, 11 % of the codes read at 1.25 px per module, 3.0 % at 1.5
+   and 1.75, 1.4 % at 2 and 2.25, 0.3 % from 2.5 up, and of ITF first:
+   3.6 % of them, 2.3 % of the Codabar, 0.8 % of the Code 39, 0.7 % of the
+   Code 128, EAN-13 and UPC-A, 0.6 % of the Code 93 and UPC-E, 0.3 % of the
+   EAN-8. The light beside the row cannot give the ITF back: a part of one,
+   cut where the row leaves its bars, lies beside its row as a whole one
+   does, and the reader checks no digit that would tell them apart.
    Score cells and envelope probes (property 7) ask whether a published
    content still reads, and do not apply this rule.
 

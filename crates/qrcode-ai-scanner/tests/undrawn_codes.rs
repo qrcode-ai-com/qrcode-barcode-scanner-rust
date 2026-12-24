@@ -388,6 +388,32 @@ fn a_false_row_of_a_code_128_does_not_hide_the_ones_that_say_what_is_drawn() {
 }
 
 #[test]
+fn the_first_character_of_a_turned_code_128_is_not_read_alone() {
+    // `T` is the check character of `S`: a row that leaves the bars by their
+    // edge after `ST` reads `S` alone, and the bars lie on beside it
+    for (text, module, degrees, tall, grown, blurs, seed, at) in [
+        ("STOCK-4827", 2.5, 12.0, 70.0, 0.0, 2, 1, (200.75, 70.75)),
+        ("STOCK-4827", 2.625, 9.0, 50.0, -0.2, 2, 2, (200.0, 70.75)),
+        ("STOCK-4827", 2.125, 11.5, 60.0, 0.0, 2, 4, (200.25, 70.0)),
+        ("STORE 12", 1.875, 9.5, 60.0, 0.2, 0, 1, (200.0, 70.0)),
+        ("STORE 12", 2.0, 14.0, 60.0, -0.1, 2, 2, (201.0, 70.5)),
+    ] {
+        let drawn = Drawn {
+            module,
+            tall,
+            degrees,
+            at,
+            grown,
+        };
+        let page = Page::blank(400, 140).draw(&code128(text), drawn);
+        let read = page.blurred(blurs).grain(seed, 12.0).read();
+        // the whole of it, or nothing
+        let part = read.iter().find(|(_, read)| read != text);
+        assert_eq!(part, None, "{text} at {module}");
+    }
+}
+
+#[test]
 fn small_bars_one_row_alone_reads_are_kept_by_the_rows_beside_it() {
     // under two pixels a module no second line reads these: the light of
     // the rows beside is that of the row that did
