@@ -1,0 +1,326 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">סורק ברקוד וסורק <bdi>QR</bdi>, בחינם ובקוד פתוח</h1>
+<p class="lead">סורק הברקוד הזה קורא גם קודי <bdi>QR</bdi>, מתמונה, מצילום מסך או מתווית, ומציג לכל קוד את
+הסוג ואת הטקסט המדויק. הוא חינמי, ועובד בדפדפן ובתוך האפליקציה שלכם.</p>
+<p class="actions"><a class="action" href="/he/install-barcode-scanner/">התקנת הסורק</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">בלי לפתוח חשבון. מנוע הסריקה עובד בלי חיבור לאינטרנט, והתמונה שפותחים בהדגמה נשארת במכשיר
+שלכם.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>גרסה 0.14.1 קוראת חמישה קודים בתמונה הזו:</p>
+<dl>
+<dt>קוד QR</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">אילו ברקודים וקודי QR הסורק קורא?</h2>
+<p>סריקה אחת יכולה להחזיר כמה קודים מסוגים שונים. עד כמה אפשר לקרוא קוד פגום או מוטה, זה כבר תלוי בסוג
+שלו.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>קודי QR</h3>
+<p><bdi>QR Code</bdi>, <bdi>Micro QR Code</bdi>, <bdi>rMQR Code</bdi></p>
+<p class="read">בתמונה הזו: קוד QR, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>קודי מטריצה וקודים מוערמים</h3>
+<p><bdi>Data Matrix</bdi>, <bdi>Aztec</bdi>, <bdi>PDF417</bdi>, <bdi>MaxiCode</bdi></p>
+<p class="read">בתמונה הזו: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>ברקודים של מוצרים</h3>
+<p><bdi><span class="whole">EAN-13</span></bdi>, <bdi><span class="whole">EAN-8</span></bdi>, <bdi><span class="whole">UPC-A</span></bdi>, <bdi><span class="whole">UPC-E</span></bdi></p>
+<p class="read">בתמונה הזו: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>ברקודים אחרים</h3>
+<p><bdi>Code 128</bdi>, <bdi>Code 39</bdi>, <bdi>Code 93</bdi>, <bdi>Codabar</bdi>, <bdi>ITF</bdi>, <bdi>Telepen</bdi>, <bdi>GS1 DataBar</bdi>, <bdi>DataBar Limited</bdi>, <bdi>DataBar Expanded</bdi></p>
+<p class="read">בתמונה הזו: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">הסורק בתוך הכלים שכבר יש לכם</h2>
+<p>כל הגרסאות כאן משתמשות באותו מנוע סריקה. <a href="/privacy/" hreflang="en">עמוד הפרטיות</a> (באנגלית) מסביר
+מה כל אחת קוראת, שומרת ושולחת.</p>
+
+<h3 id="browser">בדפדפן ובאתר שלכם</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>תוסף לדפדפן</h4>
+<p>לוחצים על תמונה בלחצן העכבר הימני ובוחרים ״סריקת התמונה הזו״. רואים את הטקסט של כל קוד עוד לפני שפותחים
+קישור. התוסף זמין ל-Firefox. הגרסאות ל-Chrome ול-Edge עדיין לא בחנויות שלהם.</p>
+<p class="links"><a href="https://addons.mozilla.org/he/firefox/addon/qr-code-barcode-scanner/">הוספה
+ל-Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>תוסף ל-WordPress</h4>
+<p>מוסיפים את הסורק לעמוד בעזרת בלוק או קוד קצר. המבקרים בוחרים תמונה או מצלמים אחת.</p>
+<p class="links"><a href="https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>תיאור באנגלית</span></p>
+</li>
+<li>
+<h4>מודול ל-Joomla</h4>
+<p>אותו סורק, בכל מיקום מודולים בתבנית ה-Joomla שלכם.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">בתוכנת העיצוב, לפני שמדפיסים</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner ל-Canva</h4>
+<p>בוחרים תמונה של תווית בתוך העיצוב ומשווים את הקודים שבה לערך הנכון.</p>
+<p class="links"><span class="soon">בבדיקה אצל Canva</span> <a href="/he/canva-barcode-scanner/">מדריך צעד אחר
+צעד</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>תוסף ל-Adobe Express</h4>
+<p>קורא את הקודים בעמוד אחד של העיצוב או ב-20 העמודים הראשונים.</p>
+<p class="links"><span class="soon">בבדיקה אצל Adobe</span> <a href="/he/scan-barcode-help/#adobe-express">איך
+משתמשים</a></p>
+</li>
+<li>
+<h4>תוסף ל-Photoshop</h4>
+<p>בודק את כל הקודים במסמך, או רק את אלה שבאזור שבחרתם.</p>
+<p class="links"><span class="soon">בפיתוח</span> <a href="/he/scan-barcode-help/#photoshop">איך
+משתמשים</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">בעורך הקוד או במחברת</h3>
+<ul class="rows">
+<li>
+<h4>תוסף ל-VS Code</h4>
+<p>לוחצים בלחצן הימני על תמונה בפרויקט, קוראים את הקודים ומעתיקים את הטקסט.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>תוסף ל-Obsidian</h4>
+<p>קורא את הקודים מתמונה בכספת ומוסיף את הטקסט לפתק שלכם.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>תוסף ל-JupyterLab</h4>
+<p>לוחצים בלחצן הימני על תמונה בדפדפן הקבצים. הכול קורה בתוך לשונית הדפדפן.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>תוסף ל-napari</h4>
+<p>מסמן את הקודים בשכבת תמונה ומציג את הטקסט שלהם.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>צמתים ל-ComfyUI</h4>
+<p>בודקים אם בתמונה שנוצרה עדיין מופיע הקישור או המספר הנכון.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">עם סוכן AI</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>שרת MCP</h4>
+<p>עוזר ה-AI שלכם קורא את הקודים בתמונות ששמורות במחשב שלכם.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>מיומנות (skill) לסוכני קוד</h4>
+<p>מלמדת את הסוכן לסרוק את התמונה לפני שהוא משתמש בקוד.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">תוסף ל-Claude Code
+ול-Codex</a></p>
+</li>
+<li>
+<h4>תוסף ל-OpenClaw</h4>
+<p>קורא קודים מתמונה, מצילום מסך או מקבלה שנשלחו בשיחה.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw
+ב-ClawHub</a></p>
+</li>
+<li>
+<h4>תוסף ל-Dify</h4>
+<p>כלי לתהליכים ולסוכנים ב-Dify: נכנסת תמונה, יוצא הטקסט של הקודים.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>חבילה ל-Pi</h4>
+<p>קורא קודים מתמונה ישר מתוך סוכן הקוד Pi.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi ב-npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">הגלריה של Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">בתהליכים אוטומטיים</h3>
+<ul class="rows">
+<li>
+<h4>שירות HTTP בשרת שלכם</h4>
+<p>שרת קטן: שולחים אליו תמונה ומקבלים דוח JSON.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">אימג׳
+של קונטיינר</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>סורק את התמונות במאגר ומדווח על שגיאה אם חסר טקסט שציפיתם לו.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>צומת ל-n8n</h4>
+<p>קורא קודים מתמונות בתהליך שלכם, בשרת n8n שלכם.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n
+ב-npm</a></p>
+</li>
+<li>
+<h4>צומת ל-Node-RED</h4>
+<p>קורא קובץ תמונה, או את הבייטים שלו, במחשב שמריץ את Node-RED.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>רכיב ל-Activepieces</h4>
+<p>מוסיף לתהליכים שלכם שלב שקורא קודים מתמונה.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+ב-npm</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>מעבד רשימה של כתובות או קובצי תמונה ומחזיר תוצאה לכל אחת.</p>
+<p class="links"><span>באנגלית:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">הגרסאות ל-<bdi>Raycast</bdi>, ל-<bdi>Zapier</bdi>, ל-Make ול-Replicate עדיין לא בקטלוגים שלהם.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">קוד
+המקור שלהן</a> פתוח, עם תיאור באנגלית.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">סורק ברקוד בתוך האפליקציה שלכם</h2>
+<div class="code">
+<div>
+<p>החבילות כוללות את מנוע הסריקה עצמו, כך שהאפליקציה קוראת תמונות בלי שרת.</p>
+<p>הדוגמה כתובה ב-Python. שומרים את <a href="{{parcel.original}}">תמונת החבילה</a> ליד הסקריפט. בתווית יש קוד
+QR וברקוד מסוג <bdi>Code 128</bdi>, והדוגמה מדפיסה שורה לכל אחד.</p>
+<p>התיעוד ל-Python נמצא ב-<a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. עוד שני עמודים
+באנגלית: <a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">החבילה
+ל-Rust ב-docs.rs</a> ו<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">תוכנית
+ראשונה בכל שפה</a>.</p>
+</div>
+<pre tabindex="0" aria-label="דוגמה ב-Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript בדפדפן</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">שורת הפקודה ב-macOS וב-Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">שורת הפקודה ב-Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>החבילות ל-<bdi>Flutter</bdi>, ל-<bdi>Swift</bdi>, ל-<bdi>Kotlin</bdi>, ל-<bdi>.NET</bdi>, ל-<bdi>Go</bdi>,
+ל-<bdi>PHP</bdi>, ל-Docker ול-Linux נמצאות ב<a href="/he/install-barcode-scanner/">עמוד ההתקנה</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">שאלות נפוצות</h2>
+<dl class="questions">
+<div><dt>איך סורקים ברקוד או קוד QR מתמונה?</dt>
+<dd>ב-Firefox לוחצים על התמונה בלחצן העכבר הימני ובוחרים ״סריקת התמונה הזו״. במסוף מקלידים <code>qrscan
+photo.jpg</code>.</dd></div>
+<div><dt>האם התמונה שלי נשלחת לאנשהו?</dt>
+<dd>מנוע הסריקה לא שולח כלום. חלק מהגרסאות רצות בשרת שאתם בוחרים, למשל Apify או שירות ה-HTTP שלכם. הן מפורטות
+ב<a href="/privacy/#integrations" hreflang="en">הסבר על הפרטיות</a> (באנגלית).</dd></div>
+<div><dt>האם הסורק פותח את הקישור שבקוד ה-QR?</dt>
+<dd>לא. רואים את הכתובת כטקסט, והיא נפתחת רק אם תפתחו אותה.</dd></div>
+<div><dt>אילו תמונות אפשר לסרוק?</dt>
+<dd><bdi>PNG</bdi>, <bdi>JPEG</bdi>, <bdi>WebP</bdi> ו-GIF. לא נמצא קוד? כדאי לעבור על
+<a href="/he/scan-barcode-help/#scan-tips">הטיפים לסריקה</a>.</dd></div>
+<div><dt>צריך חיבור לאינטרנט?</dt>
+<dd>כדי לקרוא קוד, לא. המנוע נמצא בתוך החבילה שמתקינים ועובד גם בלי אינטרנט.</dd></div>
+<div><dt>אפשר להשתמש בו במוצר מסחרי?</dt>
+<dd>כן, כל עוד שומרים את נוסחי הרישיון. הקוד מופץ ברישיון <bdi>MIT</bdi>, וחלקים ממנו ברישיון Apache-2.0.
+הפרטים ב<a href="/terms/" hreflang="en">עמוד הרישיונות</a> (באנגלית).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">יש לכם רק תמונה אחת? סורקים אותה אונליין</h2>
+<p>QR Code AI קורא קוד מהמצלמה או מתמונה, בלי להתקין כלום. אפשר גם ליצור שם את הקודים לבדיקה.</p>
+<ul>
+<li>לקרוא קוד: <a href="https://qrcode-ai.com/he-IL/sorek-qr-code">סורק QR אונליין</a> או
+<a href="https://qrcode-ai.com/he-IL/sorek-barkod">סורק ברקוד אונליין</a></li>
+<li>בטלפון: <a href="https://qrcode-ai.com/he-IL/sorek-qr-code/app">אפליקציה לסריקת QR</a>
+ו<a href="https://qrcode-ai.com/he-IL/sorek-barkod/app">אפליקציה לסריקת ברקוד</a></li>
+<li>ליצור קוד:
+<a href="https://qrcode-ai.com/he-IL/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%95%D7%93-qr">יצירת קוד QR</a> או
+<a href="https://qrcode-ai.com/he-IL/yetsirat-barkod-lamutsar">יצירת ברקוד</a></li>
+<li>מדריכים עם תמונות: <a href="https://qrcode-ai.com/he-IL/sorek-qr-code/integrations">קודי QR בכלים שלכם</a>
+ו<a href="https://qrcode-ai.com/he-IL/sorek-barkod/integrations">ברקודים בכלים שלכם</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

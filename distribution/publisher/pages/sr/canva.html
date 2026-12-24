@@ -1,0 +1,72 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">Skeniranje QR koda u Canvi</h1>
+<p class="lead">Za skeniranje QR koda u Canvi izaberite sliku u svom dizajnu. Aplikacija čita i bar-kod na
+nalepnici i poredi ga sa vašim brojem artikla.</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">Pogledajte video, 24 sekunde
+(na engleskom)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide.jpg" width="1200" height="675" alt="Žuti paket snimljen odozgo, zalepljen plavom trakom. Na nalepnici su plavi QR kod i bar-kod STOCK-4827, a pored stoji gajbica limuna.">
+<figcaption>Paket iz primera.</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">Skenirajte sliku iz primera</h2>
+<p>Aplikacija <strong lang="en">QR Barcode Scanner</strong> je još na proveri u Canvi. Dok ne postane dostupna
+svima, za korake u uređivaču potreban je pristup probnoj verziji. Dugmad su za sada na engleskom.</p>
+<ol class="guide-steps">
+<li><strong>Ubacite sliku.</strong> Preuzmite <a href="{{parcel.original}}">fotografiju paketa</a>, dodajte je
+u dizajn u Canvi i kliknite na nju na stranici.</li>
+<li><strong>Upišite očekivani tekst.</strong> Otvorite <strong lang="en">QR Barcode Scanner</strong>,
+izaberite profil <strong lang="en">Full</strong> i u polje <strong lang="en">Expected text</strong> (očekivani
+tekst) upišite <code>STOCK-4827</code>.</li>
+<li><strong>Pročitajte oba koda.</strong> Kliknite na <strong lang="en">Scan selected image</strong> (skeniraj
+izabranu sliku). Panel prikazuje format i tekst svakog koda i poredi tekst sa vašim, znak po znak.</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">Šta ćete videti</h2>
+<p>Očekivani tekst: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">Poklapa se
+(<span lang="en">Matches</span>)</span></dd>
+<dt>QR kod</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">Razlikuje se
+(<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>Bar-kod se poklapa sa brojem artikla. QR kod sadrži link, pa je normalno da se razlikuje. Panel prikazuje
+adresu, ali je ne otvara.</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">Koju sliku čita aplikacija?</h2>
+<p>Originalni fajl u punoj rezoluciji. Zato se u rezultatima može pojaviti i kod koji ste u dizajnu već
+isekli. Filteri i elementi preko slike se ne uzimaju u obzir.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">Proverite dizajn pre štampe</h2>
+<p>Da biste umesto broja artikla proverili QR kod, nalepite tačan link u <strong lang="en">Expected
+text</strong> i skenirajte ponovo. Dovoljno je jedno drugačije slovo da dobijete
+<strong lang="en">Differs</strong>.</p>
+<p>Da biste proverili i isecanje, senke i elemente preko koda, izvezite gotovu stranicu i skenirajte fajl. Na
+kraju odštampajte probni primerak u pravoj veličini i skenirajte ga telefonom.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">Napravite kod i pročitajte ga</h2>
+<ul>
+<li>Za vaš dizajn: <a href="https://qrcode-ai.com/sr-RS/napravite-qr-kod">novi QR kod</a> ili
+<a href="https://qrcode-ai.com/sr-RS/generator-barkodova">novi bar-kod</a></li>
+<li>U pregledaču: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda">skenirajte QR kod</a> ili
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener">skenirajte bar-kod</a></li>
+<li>Telefonom, na odštampanoj nalepnici: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/app">aplikacija
+za QR</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/app">aplikacija za bar-kod</a></li>
+<li>Vodiči za druge alatke: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations">uz QR kod</a> i
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener/integrations">uz bar-kod</a></li>
+</ul>
+<p>Imate pitanje? <a href="/sr/skeniranje-qr-koda-sa-slike/">Strana za pomoć</a> obrađuje i Adobe Express i
+Photoshop. Ako ne koristite Canvu, <a href="/sr/instalacija-bar-kod-citaca/">instalirajte čitač</a> u
+pregledač ili u svoju aplikaciju.</p>
+</section>

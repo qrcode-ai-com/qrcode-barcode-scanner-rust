@@ -1,0 +1,125 @@
+<h1>Skeniranje QR kode s slike: pomoč</h1>
+<p class="lead">Skeniranje QR kode s slike uspe, če je koda ostra, cela in ima okrog sebe prazen rob. Tu
+izveste, kaj storiti, ko kode ni mogoče prebrati ali se prikaže sporočilo, in kje <a href="#issues">postaviti
+vprašanje</a>.</p>
+
+<h2 id="image-files">Oblike in velikosti slik</h2>
+<p>Bralnik sprejme datoteke PNG, JPEG, WebP in GIF. Vsako orodje ima svoje omejitve:</p>
+<ul>
+<li><strong>Razširitev za brskalnik:</strong> 32 MB na sliko.</li>
+<li><strong>Adobe Express:</strong> 32 MB na datoteko, 10.000 slikovnih pik v širino in višino ter skupaj 64
+milijonov slikovnih pik.</li>
+<li><strong>Photoshop:</strong> 32 MiB na datoteko. Nad 16.777.216 slikovnimi pikami vtičnik prebere pomanjšan
+predogled dokumenta ali izbora.</li>
+<li><strong>Canva:</strong> aplikacija prebere izvirno datoteko, pred obrezovanjem in filtri.</li>
+</ul>
+<p>Je datoteka prevelika? Izvozite etikete eno za drugo.</p>
+
+<h2 id="several-codes">Več kod na eni sliki</h2>
+<p>Bralnik pokaže vse najdene kode, vsako z obliko in besedilom. Ničesar vam ni treba nastaviti.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Razširitev za brskalnik je na fotografiji tržnične mize prebrala pet kod: QR kodo,
+<span class="whole">EAN-13</span>, Data Matrix, Code 128 in kodo Aztec.</p>
+</figcaption>
+</figure>
+<p>Vas zanima samo ena koda? Sliko pred skeniranjem obrežite. V Photoshopu zadošča izbor.</p>
+
+<h2 id="scan-tips">Najdena ni bila nobena koda</h2>
+<ol>
+<li><strong>Uporabite ostrejšo sliko.</strong> Premajhna, zamegljena ali močno stisnjena koda izgubi
+podrobnosti. Izvirna datoteka je boljša od posnetka zaslona.</li>
+<li><strong>Pustite rob.</strong> Okrog kode naj ostane svetel prazen pas brez besedila in okvirja.</li>
+<li><strong>Izberite najtemeljitejši način:</strong> »Temeljit« v razširitvi, <strong lang="en">Full</strong>
+v ploščah za Canvo, Adobe Express in Photoshop. »Hiter« (<strong lang="en">Fast</strong>) je primeren za ostre
+slike, »Najhitrejši« (<strong lang="en">Frame</strong>) pa za velike in dobro vidne kode.</li>
+<li><strong>Preizkusite izvoženo datoteko.</strong> Zaradi odseva, sence ali elementa čez kodo je ta lahko
+neberljiva.</li>
+<li><strong>Primerjajte z delujočim primerom:</strong> na
+<a href="/sl/namestitev-citalca-crtnih-kod/#first-scan">fotografiji paketa</a> sta dve znani kodi.</li>
+</ol>
+
+<h2 id="text">Besedilo ni tisto, ki ste ga pričakovali</h2>
+<p>Primerjava loči velike in male črke, presledke in nevidne znake: <code>STOCK-4827</code> ni enako kot
+<code>stock-4827</code>. Spletni naslov je prikazan kot besedilo, zato ga preberite, preden ga odprete. Nobena
+plošča ne odpre povezave sama.</p>
+
+<h2 id="errors">Sporočila o napakah</h2>
+<dl>
+<dt>»Najdena ni bila nobena koda.«</dt>
+<dd>Slika se je odprla, vendar na njej ni bila prepoznana nobena koda. Upoštevajte
+<a href="#scan-tips">zgornje nasvete</a>.</dd>
+<dt>»Pregled ni končan. Poskusite s temeljitim pregledom.«</dt>
+<dd>Čas za ta način je potekel. Izberite »Temeljit« ali obrežite sliko okrog kode.</dd>
+<dt>»Slika je večja od 32 MB.«</dt>
+<dd>Izvozite manjšo sliko ali samo del s kodo.</dd>
+<dt>»Dovolite dostop do slik na tem spletnem mestu ali shranite sliko in jo povlecite sem.«</dt>
+<dd>Spletno mesto razširitvi ne dovoli, da bi prevzela sliko. Shranite jo in jo povlecite v okno
+razširitve.</dd>
+<dt><code>qrscan</code> se konča s kodo 1 ali 2</dt>
+<dd>0: najdena je vsaj ena koda. 1: na sliki ni kode. 2: datoteke ni, je poškodovana ali ni podprta slika.
+Razlog pojasni sporočilo v terminalu, ki je v angleščini.</dd>
+</dl>
+
+<h2 id="canva">V Canvi</h2>
+<p>Ne vidite gumba za skeniranje? Izberite eno samo sliko PNG ali JPEG. Aplikacija je še v pregledu pri Canvi
+in njeni gumbi so zaenkrat v angleščini. <a href="/sl/skeniranje-qr-kode-canva/">Vodnik za Canvo</a> pokaže
+vsak korak.</p>
+
+<h2 id="adobe-express">V programu Adobe Express</h2>
+<p>Dodatek je še v pregledu pri Adobu. Če dostop že imate, odprite oblikovanje, pojdite do dodatkov in
+izberite <strong lang="en">QR Code Barcode Scanner</strong>. Plošča uporablja jezik programa Adobe Express,
+kadar je ta jezik na voljo.</p>
+<ol>
+<li>Če želite preveriti etiketo ali povezavo, v polje »Pričakovano besedilo« vpišite natančno vrednost.</li>
+<li>Izberite »Preberi to stran« ali »Preberi prvih 20 strani«. Od 21. strani naprej odpirajte in skenirajte
+strani eno za drugo.</li>
+<li>Preberite obliko in besedilo pod vsako stranjo. Če po skeniranju več strani kakšna koda manjka, odprite
+tisto stran in jo skenirajte posebej: Adobe Express za stran, ki je še niste odprli, včasih da manj ostro
+sliko.</li>
+</ol>
+<p>Bralnik bere, kar je vidno na zaslonu. Pri zelo majhni ali delno zakriti kodi uporabite »Izberi sliko« z
+izvirno datoteko.</p>
+
+<h2 id="photoshop">V Photoshopu</h2>
+<p>Vtičnik je v razvoju in zahteva Photoshop 25.0 ali novejši. Njegova plošča je zaenkrat v angleščini.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> (skeniraj dokument) prebere vse vidne plasti skupaj in
+dokumenta ne spremeni.</li>
+<li><strong lang="en">Scan the selection</strong> (skeniraj izbor) prebere samo to, kar ste izbrali. Pri
+prostoročnem izboru prebere pravokotnik okrog njega.</li>
+<li>Rezultate primerjajte z besedilom v polju <strong lang="en">Expected text</strong> (pričakovano besedilo).
+Pri naslovnici knjige vpišite ISBN brez vezajev: črtna koda vsebuje samo 13 števk.</li>
+</ol>
+
+<h2 id="online">Preberite ali ustvarite kodo na spletu</h2>
+<p>Te strani QR Code AI so v slovenščini in ničesar vam ni treba namestiti.</p>
+<ul>
+<li>Branje s kamero ali s slike: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod">bralnik QR kode</a> in
+<a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod">bralnik črtne kode</a></li>
+<li>Branje s telefonom: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app">aplikacija za branje QR
+kod</a> in <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app">aplikacija za branje črtnih
+kod</a></li>
+<li>Koda za preizkus: <a href="https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo">generator QR kod</a> in
+<a href="https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod">generator črtnih kod</a></li>
+<li>Vodniki s slikami: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations">integracije za QR
+kode</a> in <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations">integracije za črtne
+kode</a></li>
+</ul>
+
+<h2 id="issues">Postavite vprašanje ali prijavite težavo</h2>
+<p>Preverite, ali je tema že odprta, nato pa odprite novo na
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">seznamu težav</a>
+na GitHubu (v angleščini). Navedite orodje ali paket, njegovo različico in svoj sistem, kaj ste pričakovali in
+kaj se je zgodilo.</p>
+<p>Prijave so javne. Priložite preizkusno sliko z izmišljenimi podatki in odstranite osebne podatke s
+posnetkov zaslona, iz imen datotek in poročil.</p>
+
+<h2 id="security">Prijavite varnostno težavo</h2>
+<p>O njej ne odpirajte javne prijave. Upoštevajte
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">varnostna
+pravila</a> (v angleščini), ki pojasnjujejo, kako jo sporočite zasebno.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

@@ -1,0 +1,167 @@
+<h1>Εγκατάσταση QR code και barcode scanner</h1>
+<p class="lead">Αυτό το QR code και barcode scanner ανοιχτού κώδικα εγκαθίσταται με μία εντολή και είναι
+δωρεάν. Διαλέξτε τη γραμμή για τον υπολογιστή, τη γλώσσα προγραμματισμού ή το εργαλείο σας. Η μηχανή είναι
+παντού η ίδια και οι εικόνες μένουν στον υπολογιστή σας, εκτός αν γράφει κάτι άλλο. Έχετε έναν μόνο κωδικό και
+δεν θέλετε να εγκαταστήσετε τίποτα; Ανοίξτε το
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code">online QR code
+scanner</a> ή το
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode">online barcode
+scanner</a>.</p>
+
+<h2 id="command-line">Γραμμή εντολών για macOS, Linux και Windows</h2>
+<p>Αυτά τα πακέτα εγκαθιστούν την εντολή <code>qrscan</code>. Διαβάζει μια εικόνα και τυπώνει μια αναφορά JSON
+με τη μορφή και το κείμενο κάθε κωδικού. Οι σελίδες των συνδέσμων είναι στα αγγλικά.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew για macOS και Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop για Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey για Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix και NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, από το AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">Πακέτο για Debian και Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, από το COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, για κάθε πρόσφατο Linux</a>Κάντε το αρχείο εκτελέσιμο με <code>chmod +x</code> και μετά ξεκινήστε το</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux για Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, από τον πηγαίο κώδικα</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, ως άρθρωμα WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Τα πακέτα και τα αθροίσματα ελέγχου για κάθε σύστημα βρίσκονται στη
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">σελίδα
+εκδόσεων</a> (στα αγγλικά). Το
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (στα
+αγγλικά) δείχνει ποια έκδοση δίνουν τώρα μερικά από τα παραπάνω αποθετήρια. Δύο οδηγοί στα ελληνικά εξηγούν
+τις επιλογές:
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/cli">ανάγνωση QR code
+από τη γραμμή εντολών</a> και
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/cli">ανάγνωση barcode
+από τη γραμμή εντολών</a>.</p>
+
+<h3 id="first-scan">Δοκιμάστε την εγκατάσταση με μία φωτογραφία</h3>
+<p>Η φωτογραφία που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Το τέλος της εντολής, με το
+<code>jq</code>, κρατά μόνο τη μορφή και το κείμενο κάθε κωδικού.</p>
+<pre tabindex="0" aria-label="Οι εντολές που διαβάζουν τη φωτογραφία του δέματος και το αποτέλεσμά τους"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Η φωτογραφία που κατεβάζει η πρώτη εντολή.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Εικόνες κοντέινερ</h2>
+<p>Η εικόνα κοντέινερ τρέχει το <code>qrscan</code> σε Linux AMD64 και ARM64, χωρίς άλλη εγκατάσταση. Είναι η
+ίδια σε τρεις διευθύνσεις, οπότε διαλέξτε το μητρώο που χρησιμοποιούν ήδη οι διακομιστές σας. Οι σελίδες είναι
+στα αγγλικά.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>Για να δέχεστε εικόνες μέσω HTTP, χρησιμοποιήστε την
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">εικόνα
+κοντέινερ για HTTP</a> (σελίδα στα αγγλικά). Ο
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/docker">οδηγός Docker
+στα ελληνικά</a> δείχνει πώς συνδέετε έναν φάκελο και πώς διαβάζετε την αναφορά.</p>
+
+<h2 id="libraries">Βιβλιοθήκες για το πρόγραμμά σας</h2>
+<p>Κάθε βιβλιοθήκη περιέχει τη μηχανή ή την καλεί στον ίδιο υπολογιστή, οπότε η εφαρμογή σας διαβάζει εικόνες
+χωρίς διακομιστή. Οι σελίδες των πακέτων είναι στα αγγλικά.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript στον browser</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, από το JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift για iOS και macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin για Android, από το JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# και .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Τα πακέτα Go και PHP καλούν την εντολή <code>qrscan</code>, οπότε εγκαταστήστε πρώτα εκείνη. Μια ιστοσελίδα
+μπορεί να φορτώσει το πακέτο για browser από το
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+ή το <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>
+χωρίς βήμα build (στα αγγλικά).</p>
+
+<h2 id="agents">Πράκτορες τεχνητής νοημοσύνης</h2>
+<p>Με έναν διακομιστή MCP ή μια δεξιότητα (skill), ο βοηθός τεχνητής νοημοσύνης διαβάζει τους κωδικούς σε
+εικόνες του υπολογιστή σας. Οι σελίδες των συνδέσμων είναι στα αγγλικά.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">Διακομιστής MCP</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Δεξιότητα για όλους τους πράκτορες προγραμματισμού</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Δεξιότητα, από το Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Επέκταση για το Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Εφαρμογές, επεξεργαστές και αυτοματισμοί</h2>
+<p>Αυτές οι εκδόσεις εγκαθίστανται από το κατάστημα κάθε εργαλείου. Η <a href="/el/#integrations">αρχική
+σελίδα</a> τις περιγράφει μία μία και δείχνει ποιες είναι ακόμη σε έλεγχο.</p>
+<ul>
+<li>Browser: <a href="https://addons.mozilla.org/el/firefox/addon/qr-code-barcode-scanner/">επέκταση για τον
+Firefox</a></li>
+<li>Ιστότοπος: <a href="https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">πρόσθετο
+WordPress</a> (περιγραφή στα αγγλικά) και
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">άρθρωμα Joomla</a></li>
+<li>Επεξεργαστής ή σημειωματάριο, στα αγγλικά:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> και
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Αυτοματισμοί, στα αγγλικά:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Εικόνες τεχνητής νοημοσύνης, στα αγγλικά:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">κόμβοι ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Δοκιμάστε πριν από την εγκατάσταση</h2>
+<ul>
+<li>Στον browser: <a {{demo}}>το demo της μηχανής</a>{{demo.note}} και ο κώδικάς του ανοιχτός στο
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+(στα αγγλικά)</li>
+<li>Σε σημειωματάριο:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> ή
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(στα αγγλικά)</li>
+<li>Σε έτοιμη σελίδα:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> ή
+<a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (στα αγγλικά)</li>
+</ul>
+<p>Χρειάζεστε κωδικό για δοκιμή;
+<a href="https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-qr-code">Φτιάξτε
+ένα QR code</a> ή
+<a href="https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-barcode">φτιάξτε
+ένα barcode</a>, κρατήστε το κείμενο που γράψατε και συγκρίνετέ το με το αποτέλεσμα. Για κωδικό που είναι ήδη
+τυπωμένος υπάρχουν δωρεάν εφαρμογές για iPhone και Android:
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/app">για QR code</a>
+και <a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/app">για
+barcode</a>. Άλλοι οδηγοί δείχνουν το scanner στα εργαλεία σας,
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations">με QR
+code</a> και
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/integrations">με
+barcode</a>.</p>
+
+<h2 id="problems">Αν η εγκατάσταση δεν πετύχει</h2>
+<ul>
+<li><strong>Η εντολή δεν βρέθηκε:</strong> ανοίξτε νέο τερματικό για να φορτωθεί ξανά το PATH.</li>
+<li><strong>Το macOS μπλοκάρει το αρχείο που κατεβάσατε:</strong> συγκρίνετε το
+<span class="whole">SHA-256</span> του με αυτό στη σελίδα εκδόσεων και μετά εκτελέστε στον φάκελο <code>xattr
+-d com.apple.quarantine qrscan</code>. Με το Homebrew δεν χρειάζεται.</li>
+<li><strong>Το Termux δεν βρίσκει το πακέτο:</strong> εκτελέστε πρώτα <code>pkg install tur-repo</code>.</li>
+<li><strong>Η Go ή η PHP δεν βρίσκει το <code>qrscan</code>:</strong> εγκαταστήστε ένα από τα
+<a href="#command-line">πακέτα γραμμής εντολών</a>.</li>
+<li><strong>Δεν βρέθηκε κωδικός:</strong> δοκιμάστε τη φωτογραφία του δέματος πιο πάνω και μετά διαβάστε τις
+<a href="/el/skanarisma-qr-code-apo-eikona/#scan-tips">συμβουλές σάρωσης</a>.</li>
+</ul>
+<p>Για οτιδήποτε άλλο, <a href="/el/skanarisma-qr-code-apo-eikona/#issues">κάντε μια ερώτηση ή αναφέρετε ένα
+πρόβλημα</a>.</p>

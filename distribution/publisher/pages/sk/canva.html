@@ -1,0 +1,79 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">Ako načítať QR kód v Canve</h1>
+<p class="lead">QR kód v Canve načítate tak, že vo svojom návrhu vyberiete obrázok. Aplikácia prečíta aj
+čiarový kód na štítku a porovná ho s vaším číslom položky.</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">Prehrať video, 24 sekúnd (po
+anglicky)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide.jpg" width="1200" height="675" alt="Žltý balík pri pohľade zhora, zalepený modrou páskou. Na štítku je modrý QR kód a čiarový kód STOCK-4827, vedľa stojí debnička citrónov.">
+<figcaption>Balík z príkladu.</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">Naskenujte obrázok z príkladu</h2>
+<p>Aplikácia <strong lang="en">QR Barcode Scanner</strong> ešte čaká na schválenie v Canve. Kým nebude
+verejná, potrebujete na kroky v editore prístup k predbežnej verzii. Jej tlačidlá sú zatiaľ v angličtine.</p>
+<ol class="guide-steps">
+<li><strong>Vložte obrázok.</strong> Stiahnite si <a href="{{parcel.original}}">fotku balíka</a>, pridajte ju
+do návrhu v Canve a kliknite na ňu na strane.</li>
+<li><strong>Napíšte očakávaný text.</strong> Otvorte <strong lang="en">QR Barcode Scanner</strong>, vyberte
+profil <strong lang="en">Full</strong> a do poľa <strong lang="en">Expected text</strong> (očakávaný text)
+napíšte <code>STOCK-4827</code>.</li>
+<li><strong>Prečítajte oba kódy.</strong> Kliknite na <strong lang="en">Scan selected image</strong>
+(naskenovať vybraný obrázok). Panel ukáže formát a text každého kódu a porovná text s vaším znak po
+znaku.</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">Čo uvidíte</h2>
+<p>Očakávaný text: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">Zhoduje sa
+(<span lang="en">Matches</span>)</span></dd>
+<dt>QR kód</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">Líši sa
+(<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>Čiarový kód sa zhoduje s číslom položky. QR kód obsahuje odkaz, je teda v poriadku, že sa líši. Panel
+adresu ukáže, ale neotvorí.</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">Ktorý obrázok aplikácia číta?</h2>
+<p>Pôvodný súbor v plnom rozlíšení. Preto sa vo výsledkoch môže objaviť aj kód, ktorý ste vo svojom návrhu už
+orezali. Filtre a prvky cez obrázok sa neberú do úvahy.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">Skontrolujte návrh pred tlačou</h2>
+<p>Chcete namiesto čísla položky overiť QR kód? Vložte správny odkaz do poľa <strong lang="en">Expected
+text</strong> a skenujte znova. Stačí jedno iné písmeno a výsledok bude
+<strong lang="en">Differs</strong>.</p>
+<p>Aby sa prejavilo aj orezanie, tiene a prvky cez kód, exportujte hotovú stranu a naskenujte súbor. Nakoniec
+vytlačte skúšobný kus v skutočnej veľkosti a naskenujte ho telefónom.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">Vytvorte kód a prečítajte ho</h2>
+<ul>
+<li>Do vášho návrhu: <a href="https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d">nový QR kód</a> alebo
+<a href="https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov">nový čiarový kód</a></li>
+<li>V prehliadači: <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov">naskenovať QR
+kód</a> alebo
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov">naskenovať čiarový
+kód</a></li>
+<li>Telefónom, na vytlačenom štítku:
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/app">aplikácia pre QR</a> a
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/app">aplikácia pre
+čiarové kódy</a></li>
+<li>Návody pre ďalšie nástroje:
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations">pre QR kódy</a> a
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/integrations">pre
+čiarové kódy</a></li>
+</ul>
+<p>Máte otázku? <a href="/sk/nacitanie-qr-kodu-z-obrazka/">Stránka pomoci</a> sa venuje aj Adobe Express a
+Photoshopu. Ak Canvu nepoužívate, <a href="/sk/instalacia-citacky-ciarovych-kodov/">nainštalujte si
+čítačku</a> do prehliadača alebo do vlastnej aplikácie.</p>
+</section>

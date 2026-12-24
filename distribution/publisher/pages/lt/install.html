@@ -1,0 +1,161 @@
+<h1>Įdiekite QR kodo ir barkodų skaitytuvą</h1>
+<p class="lead">Šis atvirojo kodo QR kodo ir barkodų skaitytuvas įdiegiamas viena komanda ir yra nemokamas.
+Pasirinkite eilutę savo kompiuteriui, programavimo kalbai ar programai. Variklis visur tas pats, o vaizdai
+lieka jūsų kompiuteryje, jei nenurodyta kitaip. Turite tik vieną kodą ir nenorite nieko diegti? Atidarykite
+<a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas">QR kodo skaitytuvą internete</a> arba
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas">barkodų skaitytuvą
+internete</a>.</p>
+
+<h2 id="command-line">Komandų eilutė sistemoms „macOS“, „Linux“ ir „Windows“</h2>
+<p>Šie paketai įdiegia komandą <code>qrscan</code>. Ji nuskaito vaizdą ir išveda JSON ataskaitą su kiekvieno
+kodo formatu ir tekstu. Susieti puslapiai yra anglų kalba.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew, skirta „macOS“ ir „Linux“</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop, skirta „Windows“</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey, skirta „Windows“</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix ir NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, iš AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">„Debian“ ir „Ubuntu“ paketas</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, iš COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, tinka visoms naujesnėms „Linux“</a>Komanda <code>chmod +x</code> padarykite failą vykdomą ir jį paleiskite</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux, skirta „Android“</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, iš pirminio kodo</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, kaip WebAssembly modulis</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Kiekvienos sistemos paketai ir kontrolinės sumos yra
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">leidimų
+puslapyje</a> (anglų kalba).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (anglų
+kalba) rodo, kokią versiją dabar siūlo kelios iš šių saugyklų. Du vadovai lietuvių kalba paaiškina parinktis:
+<a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/cli">QR kodų skaitymas komandų eilutėje</a> ir
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/cli">brūkšninių kodų skaitymas
+komandų eilutėje</a>.</p>
+
+<h3 id="first-scan">Išbandykite įdiegtą programą su viena nuotrauka</h3>
+<p>Atsisiunčiamoje nuotraukoje matyti siunta su dviem kodais ant etiketės. Komandos pabaiga su <code>jq</code>
+palieka tik kiekvieno kodo formatą ir tekstą.</p>
+<pre tabindex="0" aria-label="Komandos, nuskaitančios siuntos nuotrauką, ir jų rezultatas"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Nuotrauka, kurią atsisiunčia pirmoji komanda.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Konteinerių atvaizdai</h2>
+<p>Konteinerio atvaizdas paleidžia <code>qrscan</code> sistemose „Linux“ AMD64 ir ARM64 be jokio kito diegimo.
+Visais trimis adresais pateikiamas tas pats atvaizdas, todėl rinkitės registrą, kurį jūsų serveriai jau
+naudoja. Puslapiai yra anglų kalba.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>Jei vaizdus norite priimti per HTTP, naudokite
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP
+atvaizdą</a> (puslapis anglų kalba). <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/docker">„Docker“
+vadovas lietuvių kalba</a> parodo, kaip prijungti aplanką ir skaityti ataskaitą.</p>
+
+<h2 id="libraries">Bibliotekos jūsų programai</h2>
+<p>Kiekvienoje bibliotekoje yra variklis arba ji kviečia jį tame pačiame kompiuteryje, todėl jūsų programėlė
+vaizdus nuskaito be serverio. Paketų puslapiai yra anglų kalba.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript naršyklėje</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, iš JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift, skirta „iOS“ ir „macOS“</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin, skirta „Android“, iš „JitPack“</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# ir .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>„Go“ ir PHP paketai kviečia komandą <code>qrscan</code>, todėl pirmiausia įdiekite ją. Tinklalapis gali
+įkelti naršyklės paketą iš
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+arba <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>
+be kompiliavimo (anglų kalba).</p>
+
+<h2 id="agents">DI agentai</h2>
+<p>Turėdamas MCP serverį arba įgūdį (skill), DI asistentas nuskaito kodus vaizduose, kurie yra jūsų
+kompiuteryje. Susieti puslapiai yra anglų kalba.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP serveris</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Įgūdis visiems programavimo agentams</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Įgūdis iš „Tessl“</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Plėtinys, skirtas „Gemini CLI“</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Programėlės, redaktoriai ir automatizavimas</h2>
+<p>Šios versijos diegiamos iš kiekvienos programos parduotuvės. <a href="/lt/#integrations">Pradžios
+puslapis</a> kiekvieną jų aprašo ir parodo, kurios dar tikrinamos.</p>
+<ul>
+<li>Naršyklė:
+<a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">„Firefox“
+plėtinys</a> (parduotuvės puslapis anglų kalba)</li>
+<li>Svetainė: <a href="https://lt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">„WordPress“
+papildinys</a> (aprašymas anglų kalba) ir
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">„Joomla“ modulis</a></li>
+<li>Redaktorius arba užrašinė, anglų kalba:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> ir
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Automatizavimas, anglų kalba:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>DI vaizdai, anglų kalba:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">„ComfyUI“
+mazgai</a></li>
+</ul>
+
+<h2 id="try">Išbandykite prieš diegdami</h2>
+<ul>
+<li>Naršyklėje: <a {{demo}}>skaitymo variklio demonstracija</a>{{demo.note}} ir jos kodas, atidarytas
+svetainėje
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+(anglų kalba)</li>
+<li>Užrašinėje:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> arba
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(anglų kalba)</li>
+<li>Paruoštame puslapyje:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>
+arba <a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (anglų kalba)</li>
+</ul>
+<p>Reikia kodo bandymui? <a href="https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85">Susikurkite QR kodą</a>
+arba <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius">susikurkite
+brūkšninį kodą</a>, išsaugokite įvestą tekstą ir palyginkite jį su rezultatu. Jau išspausdintam kodui yra
+nemokamų programėlių „iPhone“ ir „Android“: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app">QR
+kodams</a> ir <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app">brūkšniniams
+kodams</a>. Kiti vadovai rodo skaitytuvą jūsų programose:
+<a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations">su QR kodais</a> ir
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations">su brūkšniniais
+kodais</a>.</p>
+
+<h2 id="problems">Jei įdiegti nepavyksta</h2>
+<ul>
+<li><strong>Komanda nerasta:</strong> atidarykite naują terminalą, kad PATH būtų įkeltas iš naujo.</li>
+<li><strong>„macOS“ blokuoja atsisiųstą archyvą:</strong> palyginkite jo <span class="whole">SHA-256</span> su
+reikšme leidimų puslapyje, tada aplanke paleiskite <code>xattr -d com.apple.quarantine qrscan</code>. Su
+„Homebrew“ to nereikia.</li>
+<li><strong>„Termux“ neranda paketo:</strong> pirmiausia paleiskite <code>pkg install tur-repo</code>.</li>
+<li><strong>„Go“ arba PHP neranda <code>qrscan</code>:</strong> įdiekite vieną iš
+<a href="#command-line">komandų eilutės paketų</a>.</li>
+<li><strong>Kodų nerasta:</strong> išbandykite aukščiau pateiktą siuntos nuotrauką, tada perskaitykite
+<a href="/lt/nuskaityti-qr-koda-is-nuotraukos/#scan-tips">nuskaitymo patarimus</a>.</li>
+</ul>
+<p>Kitais atvejais <a href="/lt/nuskaityti-qr-koda-is-nuotraukos/#issues">užduokite klausimą arba praneškite
+apie problemą</a>.</p>

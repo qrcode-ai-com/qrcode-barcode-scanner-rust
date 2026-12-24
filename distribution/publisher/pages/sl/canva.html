@@ -1,0 +1,73 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">Skeniranje QR kode v Canvi</h1>
+<p class="lead">Za skeniranje QR kode v Canvi izberite sliko v svojem oblikovanju. Aplikacija prebere tudi
+črtno kodo na nalepki in jo primerja z vašo številko artikla.</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">Oglejte si video, 24 sekund (v
+angleščini)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide.jpg" width="1200" height="675" alt="Rumen paket, posnet od zgoraj in zalepljen z modrim trakom. Na nalepki sta modra QR koda in črtna koda STOCK-4827, ob njem je zabojček limon.">
+<figcaption>Paket iz primera.</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">Skenirajte sliko iz primera</h2>
+<p>Aplikacija <strong lang="en">QR Barcode Scanner</strong> je še v pregledu pri Canvi. Dokler ni na voljo
+vsem, potrebujete za korake v urejevalniku dostop do predogledne različice. Gumbi so zaenkrat v
+angleščini.</p>
+<ol class="guide-steps">
+<li><strong>Vstavite sliko.</strong> Prenesite <a href="{{parcel.original}}">fotografijo paketa</a>, dodajte
+jo v oblikovanje v Canvi in jo na strani kliknite.</li>
+<li><strong>Vpišite pričakovano besedilo.</strong> Odprite <strong lang="en">QR Barcode Scanner</strong>,
+izberite profil <strong lang="en">Full</strong> in v polje <strong lang="en">Expected text</strong>
+(pričakovano besedilo) vpišite <code>STOCK-4827</code>.</li>
+<li><strong>Preberite obe kodi.</strong> Kliknite <strong lang="en">Scan selected image</strong> (skeniraj
+izbrano sliko). Plošča pokaže obliko in besedilo vsake kode in besedilo znak za znakom primerja z vašim.</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">Kaj boste videli</h2>
+<p>Pričakovano besedilo: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">Se ujema
+(<span lang="en">Matches</span>)</span></dd>
+<dt>QR koda</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">Se razlikuje
+(<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>Črtna koda se ujema s številko artikla. V QR kodi je povezava, zato je prav, da se razlikuje. Plošča naslov
+pokaže, vendar ga ne odpre.</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">Katero sliko bere aplikacija?</h2>
+<p>Izvirno datoteko v polni ločljivosti. Zato se med rezultati lahko pojavi tudi koda, ki ste jo v oblikovanju
+že obrezali. Filtri in elementi nad sliko se ne upoštevajo.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">Preverite oblikovanje pred tiskom</h2>
+<p>Če želite namesto številke artikla preveriti QR kodo, prilepite pravo povezavo v <strong lang="en">Expected
+text</strong> in skenirajte znova. Že ena drugačna črka zadošča, da dobite
+<strong lang="en">Differs</strong>.</p>
+<p>Da preverite tudi obrezovanje, sence in elemente čez kodo, izvozite končano stran in skenirajte datoteko.
+Na koncu natisnite preizkusni izvod v pravi velikosti in ga skenirajte s telefonom.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">Ustvarite kodo in jo preberite</h2>
+<ul>
+<li>Za vaše oblikovanje: <a href="https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo">nova QR koda</a> ali
+<a href="https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod">nova črtna koda</a></li>
+<li>V brskalniku: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod">skenirajte QR kodo</a> ali
+<a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod">skenirajte črtno kodo</a></li>
+<li>S telefonom, na natisnjeni nalepki: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app">aplikacija za
+QR</a> in <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app">aplikacija za črtno kodo</a></li>
+<li>Vodniki za druga orodja: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations">s QR kodo</a>
+in <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations">s črtno kodo</a></li>
+</ul>
+<p>Imate vprašanje? <a href="/sl/skeniranje-qr-kode-s-slike/">Stran s pomočjo</a> obravnava tudi Adobe Express
+in Photoshop. Če Canve ne uporabljate, <a href="/sl/namestitev-citalca-crtnih-kod/">namestite bralnik</a> v
+brskalnik ali v svojo aplikacijo.</p>
+</section>
