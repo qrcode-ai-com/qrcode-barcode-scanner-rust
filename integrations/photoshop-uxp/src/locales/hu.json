@@ -40,7 +40,7 @@
   "sms": "SMS",
   "tel": "Telefonszám",
   "geo": "Hely",
-  "gs1": "GS1 elemkarakterlánc",
+  "gs1": "GS1-elemkarakterlánc",
   "contact": "Névjegy",
   "crypto": "Fizetési cím",
   "v_event": "Naptáresemény",
