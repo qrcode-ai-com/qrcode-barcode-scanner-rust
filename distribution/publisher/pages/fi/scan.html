@@ -1,0 +1,66 @@
+<h1>QR-koodi ei toimi: syyt ja ratkaisut</h1>
+<p class="lead">Kun QR-koodi ei toimi, syy on usein yksinkertainen: tärähtänyt kuva, heijastus, peittynyt kulma tai liian vaalea painoväri. Neljä testiä näyttää, missä vika on. Sen jälkeen käydään läpi kahdeksan syytä ja kerrotaan, mitä pitää muuttaa.</p>
+
+<h2 id="tests">Neljä testiä, joilla syy löytyy</h2>
+<ol>
+<li><strong>Skannaa toinen koodi samalla puhelimella.</strong> Eikö sekään onnistu? Vika on puhelimessa: puhdista linssi ja salli kameran käyttö asetuksissa.</li>
+<li><strong>Skannaa sama koodi toisella puhelimella.</strong> Onnistuiko? Koodi on kunnossa, ja vika on ensimmäisessä puhelimessa.</li>
+<li><strong>Varjosta koodi kädelläsi.</strong> Onnistuiko nyt? Heijastus peitti koodin.</li>
+<li><strong>Lue näkyviin tuleva teksti kirjain kirjaimelta.</strong> Näkyykö teksti, mutta sivu ei avaudu? Koodi on kunnossa, vika on linkissä.</li>
+</ol>
+<p>Eikö toista puhelinta ole lähellä? Ota kuva ja <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija">skannaa QR-koodi kuvasta</a> tai <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija">lue viivakoodi verkossa</a> suoraan selaimessa.</p>
+
+<h2 id="now">Viisi syytä, jotka voit korjata heti</h2>
+<p>Jokaisessa esimerkissä sama kuva näkyy kaksi kertaa. Rastin kohdalla lukijamme ei löydä QR-koodia. Oikeinmerkin kohdalla se antaa koodin tekstin.</p>
+<h3>Käsi liikahti</h3>
+<figure class="sample">
+<img {{scan_moved}}>
+<figcaption><p>Pidä puhelimesta kiinni molemmin käsin ja odota sekunti, kunnes kuva on terävä. Jos on hämärää, lisää valoa.</p></figcaption>
+</figure>
+<h3>Puhelin on liian kaukana</h3>
+<figure class="sample">
+<img {{scan_far}} loading="lazy">
+<figcaption><p>Mene lähemmäs, kunnes koodi täyttää noin puolet näytöstä. Jos koodia pitää kumartua skannaamaan, se on liian pieni paikkaansa.</p></figcaption>
+</figure>
+<h3>Heijastus peittää osan koodista</h3>
+<figure class="sample">
+<img {{scan_reflection}} loading="lazy">
+<figcaption><p>Siirry askel sivulle tai kallista kylttiä. Valitse seuraavalla kerralla mattapaperi.</p></figcaption>
+</figure>
+<h3>Teippi, sormi tai lika peittää koodin</h3>
+<figure class="sample">
+<img {{scan_covered}} loading="lazy">
+<figcaption><p>Paljasta ensin kulmien kolme suurta neliötä: niiden avulla lukija löytää QR-koodin. Tämän etiketin viivakoodi luetaan molemmista kuvista, koska jokainen koodi luetaan erikseen.</p></figcaption>
+</figure>
+<h3>Pinta on kaareva</h3>
+<p>Käännä esinettä, kunnes näet koko koodin, tai silitä etiketti suoraksi. Paina viivakoodi tölkkiin tai putkiloon pituussuunnassa, ei ympäri.</p>
+
+<h2 id="print">Kolme syytä, jotka kannattaa korjata ennen painamista</h2>
+<ul>
+<li><strong>Tyhjä reuna puuttuu.</strong> Jätä koodin joka puolelle tyhjää tilaa. Koodiin osuva kehys, teksti tai kuva voi riittää estämään lukemisen.</li>
+<li><strong>Painoväri on liian vaalea.</strong> Käytä hyvin tummaa väriä hyvin vaalealla taustalla.</li>
+<li><strong>Värit ovat käänteiset.</strong> Osa laitteista lukee vaalean koodin tummalta taustalta, osa ei. Pidä viivat tummina ja tausta vaaleana, etenkin tuotteissa.</li>
+</ul>
+<p>Tulosta yksi kappale lopullisessa koossa ja skannaa se kahdella puhelimella siellä, missä koodia käytetään.</p>
+
+<h2 id="barcode">Viivakoodin lukeminen ei onnistu</h2>
+<p>Pidä puhelin suoraan koodin edessä niin, että kaikki viivat ja vähän valkoista kummallakin puolella näkyvät kuvassa. Jos viivakoodi on leikkautunut reunasta tai siitä puuttuu viiva ylhäältä alas asti, osa numeroista on kadonnut.</p>
+<p>Jos se ei vieläkään onnistu, kirjoita koodin alla olevat numerot käsin. Puhelimen kamera lukee usein vain QR-koodeja: käytä tuotteille <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/app">sovellusta, joka lukee viivakoodeja</a>.</p>
+
+<h2 id="phone">Puhelin ei lue QR-koodeja</h2>
+<ul>
+<li><strong>iPhonessa.</strong> Avaa Kamera, pysy Kuva-tilassa ja napauta linkkiä näytön alareunassa. Ohjauskeskuksen ”Skannaa koodi” tarjoaa myös taskulampun.</li>
+<li><strong>Androidissa.</strong> Kamera on eri merkeissä erilainen. Jos se ei näytä mitään, kokeile <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/app">sovellusta, joka lukee QR-koodeja</a>.</li>
+<li><strong>Koodi on kuvassa, jonka joku lähetti sinulle.</strong> Avaa kuva <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija">QR-koodinlukijassa verkossa</a>. Sitä ei tarvitse tulostaa.</li>
+</ul>
+
+<h2 id="link">Koodi luetaan, mutta sivu ei avaudu</h2>
+<p>Koodi on kunnossa. Katso osoitetta: kirjoitusvirhe, poistettu sivu tai vanhentunut linkki ei näy paperilla. Jos osoite on sinun, korjaa sivu tai tee koodi uudelleen. Jos et tunne sivustoa, älä avaa linkkiä.</p>
+
+<h2 id="again">Tee koodi uudelleen ja tarkista se</h2>
+<ul>
+<li>Aloita puhtaasta tiedostosta: <a href="https://qrcode-ai.com/fi-FI/qr-koodi-generaattori">luo QR-koodi</a> tai <a href="https://qrcode-ai.com/fi-FI/viivakoodigeneraattori">luo viivakoodi</a></li>
+<li>Lue tulos ennen painamista: <a {{demo}}>lukijamme demo</a> avaa kuvasi selaimessa ja näyttää jokaisen löytämänsä tekstin</li>
+<li>Lue koodeja omissa ohjelmissasi: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations">oppaat QR-koodeille</a> ja <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations">oppaat viivakoodeille</a></li>
+</ul>
+<p>Nämä sivut julkaisee <a href="https://qrcode-ai.com/fi-FI">QR Code AI</a>. <a href="/fi/skannaa-qr-koodi-kuvasta/">Ohjesivu</a> selittää tiedostomuodot ja virheilmoitukset. <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/fi">Kuvallinen opas</a> näyttää, miten koodi luetaan valokuvasta.</p>

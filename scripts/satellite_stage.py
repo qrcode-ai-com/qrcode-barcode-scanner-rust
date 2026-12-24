@@ -38,19 +38,36 @@ def git(*arguments, root=ROOT):
     return subprocess.run(["git", "-C", str(root), *arguments], capture_output=True, check=True).stdout
 
 
+def blobs(objects, root=ROOT):
+    """The bytes of each of OBJECTS (hashes of blobs), in order, read by one git process."""
+    answer = subprocess.run(["git", "-C", str(root), "cat-file", "--batch"], input="".join(f"{name}\n" for name in objects).encode(),
+                            capture_output=True, check=True).stdout
+    contents, at = [], 0
+    for name in objects:
+        end = answer.index(b"\n", at)
+        found, kind, size = answer[at:end].decode().split(" ")
+        if (found, kind) != (name, "blob"):
+            raise Refused(f"git answered {found} {kind} for the blob {name}")
+        contents.append(answer[end + 1:end + 1 + int(size)])
+        at = end + 1 + int(size) + 1
+    if at != len(answer):
+        raise Refused("git answered more than the blobs it was asked for")
+    return contents
+
+
 def tree(revision, prefix, root=ROOT):
     """Every regular file under PREFIX at REVISION, as {path below PREFIX: bytes}."""
-    files = {}
+    objects = {}
     listing = git("ls-tree", "-r", "-z", revision, "--", prefix, root=root).decode()
     for entry in filter(None, listing.split("\0")):
         meta, path = entry.split("\t", 1)
-        mode, kind, _ = meta.split(" ")
+        mode, kind, name = meta.split(" ")
         if kind != "blob" or mode not in ("100644", "100755"):
             raise Refused(f"{path} is not a regular file (mode {mode}): a link or a submodule is not staged")
-        files[path[len(prefix) + 1:]] = git("show", f"{revision}:{path}", root=root)
-    if not files:
+        objects[path[len(prefix) + 1:]] = name
+    if not objects:
         raise Refused(f"{prefix} holds no file at {revision}")
-    return files
+    return dict(zip(objects, blobs(objects.values(), root), strict=True))
 
 
 class Satellite:

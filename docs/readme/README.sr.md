@@ -276,7 +276,7 @@ Kod Aztec koji nije u sredini slike, kao i veoma nagnut Aztec ili PDF417, poneka
 
 ## Česta pitanja
 
-**Vidim kod, zašto ga skener ne nalazi?**<br>Najčešće je kod premali, zamućen, odsečen ili odštampan bez bele margine. Fotografišite ponovo izbliza i pravo spreda, pa probajte sa `--budget-ms 0`. Vodič ima stranicu o [kodovima koji ne mogu da se skeniraju](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (na engleskom).
+**Vidim kod, zašto ga skener ne nalazi?**<br>Najčešće je kod premali, zamućen, odsečen ili odštampan bez bele margine. Fotografišite ponovo izbliza i pravo spreda, pa probajte sa `--budget-ms 0`. Osam uzroka sa fotografijama: [zašto QR kod ne radi](https://qrcode-ai-com.github.io/sr/qr-kod-ne-radi/).
 
 **Može li da pročita više kodova sa jedne fotografije?**<br>Da. Jedno skeniranje traži sve formate i vraća svaki kod sa njegovim položajem. Ako očekujete samo određene formate, navedite ih: `--formats ean13,code128`.
 

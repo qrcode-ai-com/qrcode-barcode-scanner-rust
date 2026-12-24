@@ -1,0 +1,76 @@
+{
+ "scanner": "qrscan 0.14.1",
+ "program": "19d0e0ad82a311e936d47861428ac38a649d29e1a1b349a86c95e1fd3bd05446",
+ "pictures": {
+  "moved": {
+   "photograph": "concert.jpg",
+   "photograph_sha256": "8527d09e380a0ecaf024dbc8220a2110457a56f06ccc392ed2130b3fb2e50e1c",
+   "sha256": "c874bcdcb5b41687d0252c23e303d5079552254a7698e69e6d6a4d84de72fd27",
+   "strength": 2.4,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/ms-MY"
+    ]
+   ]
+  },
+  "far": {
+   "photograph": "market.jpg",
+   "photograph_sha256": "58b3de92bf595ec15a1bd2a42988682d53f6abd778d57462ebd547bba6128e88",
+   "sha256": "e550546abf5385c65edab1b560a797c344206f8ce5db0747699962b84f05c6cf",
+   "strength": 1.0,
+   "before": [
+    [
+     "data_matrix",
+     "KOTAK-07"
+    ]
+   ],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/ms-MY"
+    ],
+    [
+     "data_matrix",
+     "KOTAK-07"
+    ]
+   ]
+  },
+  "reflection": {
+   "photograph": "cafe.jpg",
+   "photograph_sha256": "cd888e92fe1504e3dc566f7d84e690affdf5ce7aa92a4ecf86095d49a8699a85",
+   "sha256": "e0e13f2b536f6c8991b6ebed776fb3d16ad8cd38d307df93f32509659ca64c76",
+   "strength": 0.2,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/ms-MY"
+    ]
+   ]
+  },
+  "covered": {
+   "photograph": "parcel.jpg",
+   "photograph_sha256": "76ded7acc475c8c4e68bff36a43baaf6eb20eb1b003209f5280e92b29c1ea87c",
+   "sha256": "556a4b9623fa884627350a45446283813f8d28cac75c2e421313fe6016e1f018",
+   "strength": 0.12,
+   "before": [
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/ms-MY"
+    ],
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ]
+  }
+ }
+}

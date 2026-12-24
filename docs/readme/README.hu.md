@@ -276,7 +276,7 @@ A nem középen lévő Aztec-kód, illetve az erősen megdöntött Aztec vagy PD
 
 ## Gyakori kérdések
 
-**Látom a kódot, miért nem találja meg?**<br>Többnyire azért, mert a kód túl kicsi, elmosódott, levágott, vagy fehér margó nélkül nyomtatták. Fényképezze le újra közelebbről, pontosan szemből, majd próbálja meg a `--budget-ms 0` kapcsolóval. Az útmutatóban külön oldal szól arról, [mit tehet, ha egy kód nem olvasható](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (angolul).
+**Látom a kódot, miért nem találja meg?**<br>Többnyire azért, mert a kód túl kicsi, elmosódott, levágott, vagy fehér margó nélkül nyomtatták. Fényképezze le újra közelebbről, pontosan szemből, majd próbálja meg a `--budget-ms 0` kapcsolóval. Nyolc ok fotókkal: [miért nem olvassa be a telefon a QR-kódot](https://qrcode-ai-com.github.io/hu/nem-olvassa-be-a-qr-kodot/).
 
 **Több kódot is be tud olvasni egy fényképről?**<br>Igen. Egy beolvasás minden formátumot keres, és minden kódot a helyével együtt ad vissza. Ha csak bizonyos formátumokra számít, nevezze meg őket: `--formats ean13,code128`.
 

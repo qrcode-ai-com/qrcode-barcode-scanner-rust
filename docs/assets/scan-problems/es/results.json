@@ -1,0 +1,67 @@
+{
+ "scanner": "qrscan 0.14.1",
+ "program": "19d0e0ad82a311e936d47861428ac38a649d29e1a1b349a86c95e1fd3bd05446",
+ "pictures": {
+  "moved": {
+   "photograph": "concert.jpg",
+   "photograph_sha256": "ba838c4502df5fa918e31190030955a7bf663bc68120b8321ddc07f518d2ef6e",
+   "sha256": "7a64f9c34fe078cd3954c64068f3e20ef64afee7b8f1f1bd7128163c3741328f",
+   "strength": 2.4,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/es-ES/lector-qr"
+    ]
+   ]
+  },
+  "far": {
+   "photograph": "museum.jpg",
+   "photograph_sha256": "896a758051c8738846b93d3dbc307a44a3efa5848e38d70dabe831494a08ca42",
+   "sha256": "e698bda3f3c17007c96cdf75ba3ecab9fc2ece54bba80516aed78ed0a07f8440",
+   "strength": 1.0,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras"
+    ]
+   ]
+  },
+  "reflection": {
+   "photograph": "cafe.jpg",
+   "photograph_sha256": "defb23357b161edfb2275992365fed357790eab0fb8cb4965316857a8dc5fa3d",
+   "sha256": "654bf0fdd98b50900f6d49fd0d27951b351d97ca83a4637c595910715c2159b7",
+   "strength": 0.2,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/es-ES"
+    ]
+   ]
+  },
+  "covered": {
+   "photograph": "parcel.jpg",
+   "photograph_sha256": "f6e8c148e297895ee29f9f59992b92d0fc36eda9b8149057e107b55a7e0a7421",
+   "sha256": "cc4649dc1599efe86a9e39657a5e01106a84eae6a4b3538b9ffb460d091ae920",
+   "strength": 0.12,
+   "before": [
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/es-ES"
+    ],
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ]
+  }
+ }
+}

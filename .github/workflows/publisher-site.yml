@@ -11,6 +11,7 @@ on:
     paths:
       - .github/workflows/publisher-site.yml
       - distribution/publisher/**
+      - docs/assets/scan-problems/**
       - scripts/build-publisher-pictures.py
       - scripts/stage-publisher-site.py
       - scripts/satellite_stage.py
@@ -35,6 +36,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check that the pictures of the scan problems follow their photographs
+        run: python3 docs/assets/scan-problems/build.py --check
       # The archive's files are compared with the skill's source at the commit of its release.
       - name: Fetch the commit the skill release was built from
         run: |

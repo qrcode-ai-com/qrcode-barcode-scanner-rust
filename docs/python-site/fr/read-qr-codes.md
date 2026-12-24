@@ -166,7 +166,7 @@ with open("wifi-card.jpg", "rb") as image:
 WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 ```
 
-Si l’image montre bien un code, regardez trois choses. La marge vide autour du code doit être dans l’image. Le code doit être net à la taille que vous envoyez. Et le scan doit être allé au bout : quand `report["trace"]["budget_exhausted"]` vaut `True`, recommencez avec `budget_ms=0`. Le guide montre chaque cause en photo, dans [pourquoi un QR code ou un code-barres ne se scanne pas](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (en anglais).
+Si l’image montre bien un code, regardez trois choses. La marge vide autour du code doit être dans l’image. Le code doit être net à la taille que vous envoyez. Et le scan doit être allé au bout : quand `report["trace"]["budget_exhausted"]` vaut `True`, recommencez avec `budget_ms=0`. Huit causes sont expliquées, photos à l’appui, dans [pourquoi un QR code ou un code-barres ne se scanne pas](https://qrcode-ai-com.github.io/fr/qr-code-ne-fonctionne-pas/).
 
 ## Fabriquer un code d’essai
 

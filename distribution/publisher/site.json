@@ -39,6 +39,24 @@
           "<a href=\"/terms/\">Licences</a> · <a href=\"/privacy/\">Privacy</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. This site has no cookies and no analytics, and it runs no scripts."
         ]
+      },
+      "pictures": {
+        "scan_moved": {
+          "src": "/assets/moved.webp",
+          "alt": "A concert poster shown twice: the QR code is blurred by movement, then sharp and outlined."
+        },
+        "scan_far": {
+          "src": "/assets/far.webp",
+          "alt": "The sign of a museum room shown twice: from far away the blue QR code is a soft patch, close up it is sharp and outlined."
+        },
+        "scan_reflection": {
+          "src": "/assets/reflection.webp",
+          "alt": "A table card in a café shown twice: a white reflection hides a corner of the QR code, then the same code without it is outlined."
+        },
+        "scan_covered": {
+          "src": "/assets/covered.webp",
+          "alt": "A parcel label shown twice: tape covers a corner of the QR code, then the corner is free and the code is outlined."
+        }
       }
     },
     "af": {
@@ -114,6 +132,22 @@
         "report": {
           "src": "/assets/af/report.webp",
           "alt": "Die uitbreiding wys links ’n foto van ’n marktafel en regs die vyf kodes wat gevind is, elkeen met sy formaat en teks."
+        },
+        "scan_moved": {
+          "src": "/assets/af/moved.webp",
+          "alt": "’n Konsertplakkaat wat twee keer gewys word: eers is die QR-kode dof van die beweging, dan is dit skerp en omlyn."
+        },
+        "scan_far": {
+          "src": "/assets/af/far.webp",
+          "alt": "’n Kaartjie by ’n markstalletjie wat twee keer gewys word: van ver af is die QR-kode ’n dowwe kol, van naby is dit skerp en omlyn."
+        },
+        "scan_reflection": {
+          "src": "/assets/af/reflection.webp",
+          "alt": "’n Tafelkaartjie in ’n koffiewinkel wat twee keer gewys word: eers bedek ’n wit weerkaatsing ’n hoek van die QR-kode, dan is die weerkaatsing weg en die kode omlyn."
+        },
+        "scan_covered": {
+          "src": "/assets/af/covered.webp",
+          "alt": "’n Pakkie se etiket wat twee keer gewys word: eers bedek kleeflint ’n hoek van die QR-kode, dan is die hoek oop en die kode omlyn."
         }
       }
     },
@@ -191,6 +225,22 @@
         "report": {
           "src": "/assets/id/report.webp",
           "alt": "Ekstensi menampilkan foto meja pasar di kiri dan lima kode yang ditemukan di kanan, masing-masing dengan format dan teksnya."
+        },
+        "scan_moved": {
+          "src": "/assets/id/moved.webp",
+          "alt": "Poster konser yang ditampilkan dua kali: QR code-nya buram karena tangan bergerak, lalu tajam dan diberi bingkai."
+        },
+        "scan_far": {
+          "src": "/assets/id/far.webp",
+          "alt": "Kartu di lapak pasar yang ditampilkan dua kali: dari jauh QR code-nya hanya berupa bercak kabur, dari dekat tajam dan diberi bingkai."
+        },
+        "scan_reflection": {
+          "src": "/assets/id/reflection.webp",
+          "alt": "Kartu meja kafe yang ditampilkan dua kali: pantulan putih menutupi satu sudut QR code, lalu kode yang sama tanpa pantulan diberi bingkai."
+        },
+        "scan_covered": {
+          "src": "/assets/id/covered.webp",
+          "alt": "Label paket yang ditampilkan dua kali: selotip menutupi satu sudut QR code, lalu sudutnya terbuka dan kodenya diberi bingkai."
         }
       }
     },
@@ -268,6 +318,22 @@
         "report": {
           "src": "/assets/ms/report.webp",
           "alt": "Sambungan memaparkan foto meja pasar di sebelah kiri dan lima kod yang ditemukan di sebelah kanan, setiap satu dengan format dan teksnya."
+        },
+        "scan_moved": {
+          "src": "/assets/ms/moved.webp",
+          "alt": "Poster konsert ditunjukkan dua kali: kod QR kabur kerana tangan bergerak, kemudian jelas dan ditandai dengan bingkai."
+        },
+        "scan_far": {
+          "src": "/assets/ms/far.webp",
+          "alt": "Kad di gerai pasar ditunjukkan dua kali: dari jauh, kod QR hanya kelihatan seperti tompok kabur; dari dekat, kod itu jelas dan ditandai dengan bingkai."
+        },
+        "scan_reflection": {
+          "src": "/assets/ms/reflection.webp",
+          "alt": "Kad meja kafe ditunjukkan dua kali: pantulan putih menutup satu bucu kod QR, kemudian kod yang sama tanpa pantulan ditandai dengan bingkai."
+        },
+        "scan_covered": {
+          "src": "/assets/ms/covered.webp",
+          "alt": "Label bungkusan ditunjukkan dua kali: pita pelekat menutup satu bucu kod QR, kemudian bucu itu terdedah dan kod ditandai dengan bingkai."
         }
       }
     },
@@ -344,6 +410,22 @@
         "report": {
           "src": "/assets/ca/report.webp",
           "alt": "L’extensió mostra a l’esquerra la foto d’una taula de mercat i a la dreta els cinc codis trobats, cadascun amb el format i el text."
+        },
+        "scan_moved": {
+          "src": "/assets/ca/moved.webp",
+          "alt": "Un cartell de concert, dues vegades: primer el codi QR surt mogut, després és nítid i té un marc al voltant."
+        },
+        "scan_far": {
+          "src": "/assets/ca/far.webp",
+          "alt": "L’etiqueta d’una parada de mercat, dues vegades: de lluny, el codi QR és una taca borrosa; de prop, és nítid i té un marc al voltant."
+        },
+        "scan_reflection": {
+          "src": "/assets/ca/reflection.webp",
+          "alt": "Un cartellet de taula d’una cafeteria, dues vegades: primer un reflex blanc tapa una cantonada del codi QR; després, sense el reflex, el codi té un marc al voltant."
+        },
+        "scan_covered": {
+          "src": "/assets/ca/covered.webp",
+          "alt": "L’etiqueta d’un paquet, dues vegades: primer una cinta adhesiva tapa una cantonada del codi QR; després, la cantonada és lliure i el codi té un marc al voltant."
         }
       }
     },
@@ -420,6 +502,22 @@
         "report": {
           "src": "/assets/cs/report.webp",
           "alt": "Rozšíření ukazuje vlevo fotku stolu na tržišti a vpravo pět nalezených kódů, každý s formátem a textem."
+        },
+        "scan_moved": {
+          "src": "/assets/cs/moved.webp",
+          "alt": "Plakát na koncert, ukázaný dvakrát: QR kód je nejdřív rozmazaný pohybem, potom ostrý a orámovaný."
+        },
+        "scan_far": {
+          "src": "/assets/cs/far.webp",
+          "alt": "Cedulka na tržním stánku, ukázaná dvakrát: zdálky je QR kód jen rozmazaná skvrna, zblízka je ostrý a orámovaný."
+        },
+        "scan_reflection": {
+          "src": "/assets/cs/reflection.webp",
+          "alt": "Stojánek s kódem na stole v kavárně, ukázaný dvakrát: bílý odlesk zakrývá roh QR kódu, potom je stejný kód bez odlesku a orámovaný."
+        },
+        "scan_covered": {
+          "src": "/assets/cs/covered.webp",
+          "alt": "Štítek na balíku, ukázaný dvakrát: lepicí páska zakrývá roh QR kódu, potom je roh volný a kód orámovaný."
         }
       }
     },
@@ -497,6 +595,22 @@
         "report": {
           "src": "/assets/da/report.webp",
           "alt": "Udvidelsen viser et foto af et torvebord til venstre og de fem fundne koder til højre, hver med format og tekst."
+        },
+        "scan_moved": {
+          "src": "/assets/da/moved.webp",
+          "alt": "En koncertplakat vist to gange: Først er QR-koden rystet og sløret, derefter er den skarp og indrammet."
+        },
+        "scan_far": {
+          "src": "/assets/da/far.webp",
+          "alt": "En seddel på en markedsbod vist to gange: På afstand er QR-koden en sløret plet, tæt på er den skarp og indrammet."
+        },
+        "scan_reflection": {
+          "src": "/assets/da/reflection.webp",
+          "alt": "Et bordskilt på en café vist to gange: Først skjuler et hvidt genskin et hjørne af QR-koden, derefter er genskinnet væk, og koden er indrammet."
+        },
+        "scan_covered": {
+          "src": "/assets/da/covered.webp",
+          "alt": "En pakkeetiket vist to gange: Først dækker et stykke tape et hjørne af QR-koden, derefter er hjørnet frit, og koden er indrammet."
         }
       }
     },
@@ -531,6 +645,24 @@
           "Rechtliche Texte, nur auf Englisch: <a href=\"/terms/\" hreflang=\"en\">Lizenzen</a> · <a href=\"/privacy/\" hreflang=\"en\">Datenschutz</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Diese Website kommt ohne Cookies, ohne Besucherstatistik und ohne Skripte aus."
         ]
+      },
+      "pictures": {
+        "scan_moved": {
+          "src": "/assets/de/moved.webp",
+          "alt": "Ein Konzertplakat, zweimal gezeigt: Erst ist der QR-Code verwackelt, dann scharf und umrandet."
+        },
+        "scan_far": {
+          "src": "/assets/de/far.webp",
+          "alt": "Die Tafel eines Museumsraums, zweimal gezeigt: Von Weitem ist der blaue QR-Code nur ein Fleck, aus der Nähe ist er scharf und umrandet."
+        },
+        "scan_reflection": {
+          "src": "/assets/de/reflection.webp",
+          "alt": "Ein Tischaufsteller, zweimal gezeigt: Erst überstrahlt ein Lichtfleck eine Ecke des QR-Codes, dann ist der Code frei und umrandet."
+        },
+        "scan_covered": {
+          "src": "/assets/de/covered.webp",
+          "alt": "Ein Paketetikett, zweimal gezeigt: Erst verdeckt Klebeband eine Ecke des QR-Codes, dann ist die Ecke frei und der Code umrandet."
+        }
       }
     },
     "es": {
@@ -564,6 +696,24 @@
           "Textos legales, solo en inglés: <a href=\"/terms/\" hreflang=\"en\">Licencias</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidad</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este sitio no usa cookies, no mide las visitas y no ejecuta ningún script."
         ]
+      },
+      "pictures": {
+        "scan_moved": {
+          "src": "/assets/es/moved.webp",
+          "alt": "Un cartel de concierto, dos veces: primero el código QR sale movido, después nítido y con un marco."
+        },
+        "scan_far": {
+          "src": "/assets/es/far.webp",
+          "alt": "El panel de una sala de museo, dos veces: de lejos, el código QR azul es una mancha; de cerca, se ve nítido y con un marco."
+        },
+        "scan_reflection": {
+          "src": "/assets/es/reflection.webp",
+          "alt": "Un cartel de mesa, dos veces: un reflejo blanco tapa una esquina del código QR; después, sin reflejo, el código aparece con un marco."
+        },
+        "scan_covered": {
+          "src": "/assets/es/covered.webp",
+          "alt": "La etiqueta de un paquete, dos veces: una cinta adhesiva tapa una esquina del código QR; después, la esquina queda libre y el código, con un marco."
+        }
       }
     },
     "es-MX": {
@@ -639,6 +789,22 @@
         "report": {
           "src": "/assets/es-mx/report.webp",
           "alt": "La extensión muestra a la izquierda la foto de una mesa de mercado y a la derecha los cinco códigos que encontró, cada uno con su formato y su texto."
+        },
+        "scan_moved": {
+          "src": "/assets/es-mx/moved.webp",
+          "alt": "Un cartel de concierto, dos veces: primero el código QR sale movido, luego se ve nítido y con un marco."
+        },
+        "scan_far": {
+          "src": "/assets/es-mx/far.webp",
+          "alt": "La etiqueta de un puesto de mercado, dos veces: de lejos, el código QR es una mancha borrosa; de cerca, se ve nítido y con un marco."
+        },
+        "scan_reflection": {
+          "src": "/assets/es-mx/reflection.webp",
+          "alt": "Un letrero de mesa en una cafetería, dos veces: primero un reflejo blanco tapa una esquina del código QR; luego, ya sin reflejo, el código tiene un marco."
+        },
+        "scan_covered": {
+          "src": "/assets/es-mx/covered.webp",
+          "alt": "La etiqueta de un paquete, dos veces: primero una cinta adhesiva tapa una esquina del código QR; luego la esquina queda libre y el código tiene un marco."
         }
       }
     },
@@ -672,6 +838,24 @@
           "Textes juridiques, en anglais uniquement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
           "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’a ni cookies ni mesure d’audience, et il n’exécute aucun script."
         ]
+      },
+      "pictures": {
+        "scan_moved": {
+          "src": "/assets/fr/moved.webp",
+          "alt": "Une affiche de concert vue deux fois : le QR code est d’abord flou, comme sur une photo bougée, puis net et encadré."
+        },
+        "scan_far": {
+          "src": "/assets/fr/far.webp",
+          "alt": "Le panneau d’une salle de musée vu deux fois : de loin, le QR code bleu n’est qu’une tache floue ; de près, il est net et encadré."
+        },
+        "scan_reflection": {
+          "src": "/assets/fr/reflection.webp",
+          "alt": "Un chevalet de table vu deux fois : un reflet blanc cache un coin du QR code, puis le même code sans reflet est encadré."
+        },
+        "scan_covered": {
+          "src": "/assets/fr/covered.webp",
+          "alt": "Une étiquette de colis vue deux fois : du ruban adhésif couvre un coin du QR code, puis le coin est libre et le code encadré."
+        }
       }
     },
     "fr-CA": {
@@ -748,6 +932,22 @@
         "report": {
           "src": "/assets/fr-ca/report.webp",
           "alt": "L’extension montre à gauche la photo d’une table de marché et à droite les cinq codes trouvés, chacun avec son format et son texte."
+        },
+        "scan_moved": {
+          "src": "/assets/fr-ca/moved.webp",
+          "alt": "Une affiche de concert montrée deux fois : le code QR est d’abord flou, parce que la main a bougé, puis net et encadré."
+        },
+        "scan_far": {
+          "src": "/assets/fr-ca/far.webp",
+          "alt": "L’étiquette d’un étal de marché montrée deux fois : de loin, le code QR n’est qu’une tache floue; de près, il est net et encadré."
+        },
+        "scan_reflection": {
+          "src": "/assets/fr-ca/reflection.webp",
+          "alt": "Un carton de table dans un café, montré deux fois : un reflet blanc cache d’abord un coin du code QR, puis le même code, sans reflet, est encadré."
+        },
+        "scan_covered": {
+          "src": "/assets/fr-ca/covered.webp",
+          "alt": "Une étiquette de colis montrée deux fois : du ruban adhésif couvre d’abord un coin du code QR, puis le coin est dégagé et le code est encadré."
         }
       }
     },
@@ -824,6 +1024,22 @@
         "report": {
           "src": "/assets/is/report.webp",
           "alt": "Viðbótin sýnir mynd af markaðsborði vinstra megin og kóðana fimm sem fundust hægra megin, hvern með sniði og texta."
+        },
+        "scan_moved": {
+          "src": "/assets/is/moved.webp",
+          "alt": "Tónleikaplakat sýnt tvisvar: fyrst er QR-kóðinn óskýr af hreyfingu, svo er hann skýr og með ramma utan um."
+        },
+        "scan_far": {
+          "src": "/assets/is/far.webp",
+          "alt": "Miði á markaðsbás sýndur tvisvar: úr fjarlægð er QR-kóðinn óskýr blettur, í návígi er hann skýr og með ramma utan um."
+        },
+        "scan_reflection": {
+          "src": "/assets/is/reflection.webp",
+          "alt": "Borðspjald á kaffihúsi sýnt tvisvar: fyrst felur hvítur glampi eitt horn QR-kóðans, svo er glampinn horfinn og kominn rammi utan um kóðann."
+        },
+        "scan_covered": {
+          "src": "/assets/is/covered.webp",
+          "alt": "Merkimiði á pakka sýndur tvisvar: fyrst hylur límband eitt horn QR-kóðans, svo sést hornið og kominn er rammi utan um kóðann."
         }
       }
     },
@@ -857,6 +1073,24 @@
           "Testi legali, solo in inglese: <a href=\"/terms/\" hreflang=\"en\">Licenze</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacy</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Questo sito non usa cookie, non misura le visite e non esegue script."
         ]
+      },
+      "pictures": {
+        "scan_moved": {
+          "src": "/assets/it/moved.webp",
+          "alt": "Il manifesto di un concerto mostrato due volte: prima il QR code è mosso, poi è nitido e incorniciato."
+        },
+        "scan_far": {
+          "src": "/assets/it/far.webp",
+          "alt": "Il pannello della sala di un museo mostrato due volte: da lontano il QR code blu è una macchia, da vicino è nitido e incorniciato."
+        },
+        "scan_reflection": {
+          "src": "/assets/it/reflection.webp",
+          "alt": "Un cartoncino da tavolo mostrato due volte: un riflesso bianco nasconde un angolo del QR code, poi lo stesso codice senza riflesso è incorniciato."
+        },
+        "scan_covered": {
+          "src": "/assets/it/covered.webp",
+          "alt": "L’etichetta di un pacco mostrata due volte: del nastro adesivo copre un angolo del QR code, poi l’angolo è libero e il codice è incorniciato."
+        }
       }
     },
     "lt": {
@@ -933,6 +1167,22 @@
         "report": {
           "src": "/assets/lt/report.webp",
           "alt": "Plėtinys kairėje rodo turgaus stalo nuotrauką, o dešinėje penkis rastus kodus su kiekvieno formatu ir tekstu."
+        },
+        "scan_moved": {
+          "src": "/assets/lt/moved.webp",
+          "alt": "Koncerto plakatas, rodomas du kartus: iš pradžių QR kodas išsiliejęs nuo judesio, paskui ryškus ir apvestas rėmeliu."
+        },
+        "scan_far": {
+          "src": "/assets/lt/far.webp",
+          "alt": "Etiketė ant turgaus prekystalio, rodoma du kartus: iš toli QR kodas tėra neryški dėmė, iš arti jis ryškus ir apvestas rėmeliu."
+        },
+        "scan_reflection": {
+          "src": "/assets/lt/reflection.webp",
+          "alt": "Kortelė ant kavinės staliuko, rodoma du kartus: baltas atspindys slepia QR kodo kampą, paskui atspindžio nebėra, o kodas apvestas rėmeliu."
+        },
+        "scan_covered": {
+          "src": "/assets/lt/covered.webp",
+          "alt": "Siuntos etiketė, rodoma du kartus: lipni juosta dengia QR kodo kampą, paskui kampas atidengtas, o kodas apvestas rėmeliu."
         }
       }
     },
@@ -1009,6 +1259,22 @@
         "report": {
           "src": "/assets/hu/report.webp",
           "alt": "A bővítmény bal oldalon egy piaci asztal fotóját, jobb oldalon az öt megtalált kódot mutatja, mindegyiket a formátumával és a szövegével."
+        },
+        "scan_moved": {
+          "src": "/assets/hu/moved.webp",
+          "alt": "Koncertplakát kétszer: először bemozdult és elmosódott rajta a QR-kód, aztán éles, és keret veszi körül."
+        },
+        "scan_far": {
+          "src": "/assets/hu/far.webp",
+          "alt": "Cédula egy piaci standon, kétszer: messziről a QR-kód csak elmosódott folt, közelről éles, és keret veszi körül."
+        },
+        "scan_reflection": {
+          "src": "/assets/hu/reflection.webp",
+          "alt": "Asztali kártya egy kávézóban, kétszer: fehér tükröződés takarja a QR-kód egyik sarkát, aztán a kód tükröződés nélkül látszik, és keret veszi körül."
+        },
+        "scan_covered": {
+          "src": "/assets/hu/covered.webp",
+          "alt": "Csomagcímke kétszer: ragasztószalag takarja a QR-kód egyik sarkát, aztán a sarok szabad, és keret veszi körül a kódot."
         }
       }
     },
@@ -1086,6 +1352,22 @@
         "report": {
           "src": "/assets/nl/report.webp",
           "alt": "De extensie toont links een foto van een markttafel en rechts de vijf gevonden codes, elk met formaat en tekst."
+        },
+        "scan_moved": {
+          "src": "/assets/nl/moved.webp",
+          "alt": "Een concertposter, twee keer te zien: eerst is de QR-code bewogen en onscherp, daarna scherp en omlijnd."
+        },
+        "scan_far": {
+          "src": "/assets/nl/far.webp",
+          "alt": "Een kaartje op een marktkraam, twee keer te zien: van veraf is de QR-code een vage vlek, van dichtbij is hij scherp en omlijnd."
+        },
+        "scan_reflection": {
+          "src": "/assets/nl/reflection.webp",
+          "alt": "Een tafelkaartje in een café, twee keer te zien: eerst bedekt een witte reflectie een hoek van de QR-code, daarna is de reflectie weg en de code omlijnd."
+        },
+        "scan_covered": {
+          "src": "/assets/nl/covered.webp",
+          "alt": "Het etiket van een pakket, twee keer te zien: eerst zit er plakband over een hoek van de QR-code, daarna is de hoek vrij en de code omlijnd."
         }
       }
     },
@@ -1163,6 +1445,22 @@
         "report": {
           "src": "/assets/nb/report.webp",
           "alt": "Utvidelsen viser et bilde av et torgbord til venstre og de fem kodene den fant til høyre, hver med format og tekst."
+        },
+        "scan_moved": {
+          "src": "/assets/nb/moved.webp",
+          "alt": "En konsertplakat vist to ganger: Først er QR-koden uskarp av bevegelsen, deretter er den skarp og innrammet."
+        },
+        "scan_far": {
+          "src": "/assets/nb/far.webp",
+          "alt": "En lapp på en markedsbod vist to ganger: På avstand er QR-koden en uskarp flekk, på nært hold er den skarp og innrammet."
+        },
+        "scan_reflection": {
+          "src": "/assets/nb/reflection.webp",
+          "alt": "Et bordskilt på en kafé vist to ganger: Først skjuler et hvitt gjenskinn et hjørne av QR-koden, deretter er gjenskinnet borte og koden innrammet."
+        },
+        "scan_covered": {
+          "src": "/assets/nb/covered.webp",
+          "alt": "En pakkeetikett vist to ganger: Først dekker en teipbit et hjørne av QR-koden, deretter er hjørnet fritt og koden innrammet."
         }
       }
     },
@@ -1240,6 +1538,22 @@
         "report": {
           "src": "/assets/pl/report.webp",
           "alt": "Rozszerzenie pokazuje po lewej zdjęcie stołu na targu, a po prawej pięć znalezionych kodów, każdy z formatem i tekstem."
+        },
+        "scan_moved": {
+          "src": "/assets/pl/moved.webp",
+          "alt": "Plakat koncertowy pokazany dwa razy: najpierw kod QR jest rozmazany przez ruch, potem ostry i obwiedziony ramką."
+        },
+        "scan_far": {
+          "src": "/assets/pl/far.webp",
+          "alt": "Kartka na straganie pokazana dwa razy: z daleka kod QR jest tylko rozmytą plamą, a z bliska jest ostry i obwiedziony ramką."
+        },
+        "scan_reflection": {
+          "src": "/assets/pl/reflection.webp",
+          "alt": "Stojak z kodem na stoliku w kawiarni pokazany dwa razy: biały odblask zasłania róg kodu QR, potem odblasku nie ma, a kod jest obwiedziony ramką."
+        },
+        "scan_covered": {
+          "src": "/assets/pl/covered.webp",
+          "alt": "Etykieta na paczce pokazana dwa razy: taśma zakrywa róg kodu QR, potem róg jest odsłonięty, a kod obwiedziony ramką."
         }
       }
     },
@@ -1274,6 +1588,24 @@
           "Textos jurídicos, só em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este site não usa cookies, não mede as visitas e não roda nenhum script."
         ]
+      },
+      "pictures": {
+        "scan_moved": {
+          "src": "/assets/pt-br/moved.webp",
+          "alt": "Um cartaz de show mostrado duas vezes: primeiro o QR Code sai tremido, depois fica nítido e com contorno."
+        },
+        "scan_far": {
+          "src": "/assets/pt-br/far.webp",
+          "alt": "A placa de uma sala de museu mostrada duas vezes: de longe, o QR Code azul é uma mancha; de perto, fica nítido e com contorno."
+        },
+        "scan_reflection": {
+          "src": "/assets/pt-br/reflection.webp",
+          "alt": "Um display de mesa mostrado duas vezes: um reflexo branco esconde um canto do QR Code; depois, sem reflexo, o código aparece com contorno."
+        },
+        "scan_covered": {
+          "src": "/assets/pt-br/covered.webp",
+          "alt": "A etiqueta de uma encomenda mostrada duas vezes: uma fita adesiva cobre um canto do QR Code; depois, o canto fica livre e o código, com contorno."
+        }
       }
     },
     "pt-PT": {
@@ -1350,6 +1682,22 @@
         "report": {
           "src": "/assets/pt-pt/report.webp",
           "alt": "A extensão mostra, à esquerda, a fotografia de uma banca de mercado e, à direita, os cinco códigos encontrados, cada um com o formato e o texto."
+        },
+        "scan_moved": {
+          "src": "/assets/pt-pt/moved.webp",
+          "alt": "Um cartaz de concerto mostrado duas vezes: primeiro o QR code está tremido, depois está nítido e com um contorno."
+        },
+        "scan_far": {
+          "src": "/assets/pt-pt/far.webp",
+          "alt": "A etiqueta de uma banca de mercado mostrada duas vezes: ao longe, o QR code é uma mancha desfocada; de perto, está nítido e com um contorno."
+        },
+        "scan_reflection": {
+          "src": "/assets/pt-pt/reflection.webp",
+          "alt": "Um cartão de mesa de um café mostrado duas vezes: primeiro, um reflexo branco tapa um canto do QR code; depois, já sem reflexo, o código tem um contorno."
+        },
+        "scan_covered": {
+          "src": "/assets/pt-pt/covered.webp",
+          "alt": "A etiqueta de uma encomenda mostrada duas vezes: primeiro, um pedaço de fita-cola tapa um canto do QR code; depois, o canto fica livre e o código tem um contorno."
         }
       }
     },
@@ -1426,6 +1774,22 @@
         "report": {
           "src": "/assets/ro/report.webp",
           "alt": "Extensia arată în stânga o fotografie cu o tarabă din piață, iar în dreapta cele cinci coduri găsite, fiecare cu formatul și textul lui."
+        },
+        "scan_moved": {
+          "src": "/assets/ro/moved.webp",
+          "alt": "Un afiș de concert arătat de două ori: codul QR este întâi neclar, ca într-o poză mișcată, apoi clar și încadrat."
+        },
+        "scan_far": {
+          "src": "/assets/ro/far.webp",
+          "alt": "Eticheta de pe o tarabă din piață, arătată de două ori: de departe, codul QR este doar o pată neclară, iar de aproape este clar și încadrat."
+        },
+        "scan_reflection": {
+          "src": "/assets/ro/reflection.webp",
+          "alt": "Un cartonaș de pe masa unei cafenele arătat de două ori: un reflex alb ascunde un colț al codului QR, apoi același cod, fără reflex, este încadrat."
+        },
+        "scan_covered": {
+          "src": "/assets/ro/covered.webp",
+          "alt": "Eticheta unui colet arătată de două ori: o bandă adezivă acoperă un colț al codului QR, apoi colțul este liber și codul este încadrat."
         }
       }
     },
@@ -1502,6 +1866,22 @@
         "report": {
           "src": "/assets/sk/report.webp",
           "alt": "Rozšírenie ukazuje vľavo fotku stola na trhovisku a vpravo päť nájdených kódov, každý s formátom a textom."
+        },
+        "scan_moved": {
+          "src": "/assets/sk/moved.webp",
+          "alt": "Plagát na koncert, ukázaný dvakrát: QR kód je najprv rozmazaný pohybom, potom ostrý a orámovaný."
+        },
+        "scan_far": {
+          "src": "/assets/sk/far.webp",
+          "alt": "Kartička na trhovom stánku, ukázaná dvakrát: zdiaľky je QR kód len rozmazaná škvrna, zblízka je ostrý a orámovaný."
+        },
+        "scan_reflection": {
+          "src": "/assets/sk/reflection.webp",
+          "alt": "Stojanček s kódom na stole v kaviarni, ukázaný dvakrát: biely odlesk zakrýva roh QR kódu, potom je ten istý kód bez odlesku a orámovaný."
+        },
+        "scan_covered": {
+          "src": "/assets/sk/covered.webp",
+          "alt": "Štítok na balíku, ukázaný dvakrát: lepiaca páska zakrýva roh QR kódu, potom je roh voľný a kód orámovaný."
         }
       }
     },
@@ -1578,6 +1958,22 @@
         "report": {
           "src": "/assets/sl/report.webp",
           "alt": "Razširitev na levi prikazuje fotografijo tržnične mize, na desni pa pet najdenih kod, vsako z obliko zapisa in besedilom."
+        },
+        "scan_moved": {
+          "src": "/assets/sl/moved.webp",
+          "alt": "Koncertni plakat, prikazan dvakrat: QR koda je najprej zamegljena zaradi premika, nato ostra in uokvirjena."
+        },
+        "scan_far": {
+          "src": "/assets/sl/far.webp",
+          "alt": "Listek na tržni stojnici, prikazan dvakrat: od daleč je QR koda le zamegljena lisa, od blizu pa je ostra in uokvirjena."
+        },
+        "scan_reflection": {
+          "src": "/assets/sl/reflection.webp",
+          "alt": "Kartica na mizi v kavarni, prikazana dvakrat: bel odsev skriva vogal QR kode, nato je ista koda brez odseva in uokvirjena."
+        },
+        "scan_covered": {
+          "src": "/assets/sl/covered.webp",
+          "alt": "Nalepka na paketu, prikazana dvakrat: lepilni trak prekriva vogal QR kode, nato je vogal prost, koda pa uokvirjena."
         }
       }
     },
@@ -1654,6 +2050,22 @@
         "report": {
           "src": "/assets/sr/report.webp",
           "alt": "Ekstenzija levo prikazuje fotografiju pijačnog stola, a desno pet pronađenih kodova, svaki sa formatom i tekstom."
+        },
+        "scan_moved": {
+          "src": "/assets/sr/moved.webp",
+          "alt": "Plakat za koncert, prikazan dva puta: QR kod je prvo mutan od pokreta, a zatim oštar i uokviren."
+        },
+        "scan_far": {
+          "src": "/assets/sr/far.webp",
+          "alt": "Kartica na pijačnoj tezgi, prikazana dva puta: izdaleka je QR kod samo mutna mrlja, a izbliza je oštar i uokviren."
+        },
+        "scan_reflection": {
+          "src": "/assets/sr/reflection.webp",
+          "alt": "Kartica na stolu u kafiću, prikazana dva puta: beli odsjaj skriva ugao QR koda, a zatim je isti kod bez odsjaja i uokviren."
+        },
+        "scan_covered": {
+          "src": "/assets/sr/covered.webp",
+          "alt": "Nalepnica na paketu, prikazana dva puta: lepljiva traka prekriva ugao QR koda, a zatim je ugao slobodan i kod uokviren."
         }
       }
     },
@@ -1730,6 +2142,22 @@
         "report": {
           "src": "/assets/fi/report.webp",
           "alt": "Laajennus näyttää vasemmalla kuvan toripöydästä ja oikealla viisi löydettyä koodia, jokaisesta muodon ja tekstin."
+        },
+        "scan_moved": {
+          "src": "/assets/fi/moved.webp",
+          "alt": "Konserttijuliste kahteen kertaan: ensin QR-koodi on tärähtänyt ja epätarkka, sitten terävä ja kehystetty."
+        },
+        "scan_far": {
+          "src": "/assets/fi/far.webp",
+          "alt": "Toripöydän lappu kahteen kertaan: kaukaa katsottuna QR-koodi on epätarkka läiskä, läheltä se on terävä ja kehystetty."
+        },
+        "scan_reflection": {
+          "src": "/assets/fi/reflection.webp",
+          "alt": "Kahvilan pöytäkyltti kahteen kertaan: ensin valkoinen heijastus peittää QR-koodin kulman, sitten heijastusta ei ole ja koodi on kehystetty."
+        },
+        "scan_covered": {
+          "src": "/assets/fi/covered.webp",
+          "alt": "Paketin etiketti kahteen kertaan: ensin teippi peittää QR-koodin kulman, sitten kulma on vapaa ja koodi kehystetty."
         }
       }
     },
@@ -1747,7 +2175,7 @@
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sv/",
         "lang": "sv",
         "menu": "Demo",
-        "button": "Prova demon",
+        "button": "Prova demoversionen",
         "note": ""
       },
       "python_docs": {
@@ -1807,6 +2235,22 @@
         "report": {
           "src": "/assets/sv/report.webp",
           "alt": "Tillägget visar ett foto av ett marknadsbord till vänster och de fem hittade koderna till höger, var och en med format och text."
+        },
+        "scan_moved": {
+          "src": "/assets/sv/moved.webp",
+          "alt": "En konsertaffisch som visas två gånger: först är QR-koden suddig av rörelsen, sedan är den skarp och inramad."
+        },
+        "scan_far": {
+          "src": "/assets/sv/far.webp",
+          "alt": "En lapp på ett torgstånd som visas två gånger: på långt håll är QR-koden en suddig fläck, på nära håll är den skarp och inramad."
+        },
+        "scan_reflection": {
+          "src": "/assets/sv/reflection.webp",
+          "alt": "Ett bordskort på ett kafé som visas två gånger: först döljer en vit reflex ett hörn av QR-koden, sedan är reflexen borta och koden inramad."
+        },
+        "scan_covered": {
+          "src": "/assets/sv/covered.webp",
+          "alt": "En paketetikett som visas två gånger: först täcker en tejpbit ett hörn av QR-koden, sedan är hörnet fritt och koden inramad."
         }
       }
     },
@@ -1883,6 +2327,22 @@
         "report": {
           "src": "/assets/vi/report.webp",
           "alt": "Tiện ích hiển thị ảnh bàn hàng chợ ở bên trái và năm mã tìm thấy ở bên phải, mỗi mã có định dạng và nội dung riêng."
+        },
+        "scan_moved": {
+          "src": "/assets/vi/moved.webp",
+          "alt": "Áp phích hòa nhạc trong hai ảnh: một ảnh mã QR bị nhòe do rung tay, một ảnh mã rõ nét và có khung bao quanh."
+        },
+        "scan_far": {
+          "src": "/assets/vi/far.webp",
+          "alt": "Tấm thẻ trên sạp hàng ở chợ trong hai ảnh: từ xa, mã QR chỉ là một mảng mờ; lại gần, mã rõ nét và có khung bao quanh."
+        },
+        "scan_reflection": {
+          "src": "/assets/vi/reflection.webp",
+          "alt": "Tấm thẻ để bàn trong quán cà phê ở hai ảnh: một ảnh có vệt sáng trắng che góc mã QR, một ảnh không còn vệt sáng và mã có khung bao quanh."
+        },
+        "scan_covered": {
+          "src": "/assets/vi/covered.webp",
+          "alt": "Nhãn gói hàng trong hai ảnh: một ảnh có băng dính che góc mã QR, một ảnh góc đó đã lộ ra và mã có khung bao quanh."
         }
       }
     },
@@ -1959,6 +2419,22 @@
         "report": {
           "src": "/assets/tr/report.webp",
           "alt": "Eklentide solda pazar tezgâhının fotoğrafı, sağda bulunan beş kod, her birinin biçimi ve metniyle birlikte görünüyor."
+        },
+        "scan_moved": {
+          "src": "/assets/tr/moved.webp",
+          "alt": "İki kez gösterilen konser afişi: QR kod önce titreme yüzünden bulanık, sonra net ve çerçeve içinde."
+        },
+        "scan_far": {
+          "src": "/assets/tr/far.webp",
+          "alt": "İki kez gösterilen pazar tezgâhı etiketi: QR kod uzaktan bulanık bir leke, yakından net ve çerçeve içinde."
+        },
+        "scan_reflection": {
+          "src": "/assets/tr/reflection.webp",
+          "alt": "İki kez gösterilen kafe masa kartı: önce beyaz bir parlama QR kodun bir köşesini kapatıyor, sonra parlama yok ve kod çerçeve içinde."
+        },
+        "scan_covered": {
+          "src": "/assets/tr/covered.webp",
+          "alt": "İki kez gösterilen koli etiketi: önce bir bant QR kodun bir köşesini örtüyor, sonra köşe açık ve kod çerçeve içinde."
         }
       }
     },
@@ -2035,6 +2511,22 @@
         "report": {
           "src": "/assets/el/report.webp",
           "alt": "Η επέκταση δείχνει αριστερά τη φωτογραφία ενός πάγκου λαϊκής και δεξιά τους πέντε κωδικούς που βρήκε, τον καθένα με τη μορφή και το κείμενό του."
+        },
+        "scan_moved": {
+          "src": "/assets/el/moved.webp",
+          "alt": "Αφίσα συναυλίας, δύο φορές: πρώτα το QR code είναι κουνημένο και θολό, μετά είναι καθαρό και έχει πλαίσιο γύρω του."
+        },
+        "scan_far": {
+          "src": "/assets/el/far.webp",
+          "alt": "Καρτελάκι σε πάγκο λαϊκής αγοράς, δύο φορές: από μακριά το QR code είναι μια θολή κηλίδα, από κοντά είναι καθαρό και έχει πλαίσιο γύρω του."
+        },
+        "scan_reflection": {
+          "src": "/assets/el/reflection.webp",
+          "alt": "Καρτελάκι σε τραπέζι καφετέριας, δύο φορές: μια λευκή αντανάκλαση κρύβει μια γωνία του QR code, μετά η αντανάκλαση λείπει και ο κωδικός έχει πλαίσιο γύρω του."
+        },
+        "scan_covered": {
+          "src": "/assets/el/covered.webp",
+          "alt": "Ετικέτα δέματος, δύο φορές: κολλητική ταινία καλύπτει μια γωνία του QR code, μετά η γωνία είναι ελεύθερη και ο κωδικός έχει πλαίσιο γύρω του."
         }
       }
     },
@@ -2112,6 +2604,22 @@
         "report": {
           "src": "/assets/bg/report.webp",
           "alt": "Разширението показва вляво снимка на пазарна маса, а вдясно петте намерени кода, всеки с формата и текста си."
+        },
+        "scan_moved": {
+          "src": "/assets/bg/moved.webp",
+          "alt": "Концертен плакат, показан два пъти: първо QR кодът е размазан от движение, после е ясен и ограден с рамка."
+        },
+        "scan_far": {
+          "src": "/assets/bg/far.webp",
+          "alt": "Етикет на пазарна сергия, показан два пъти: отдалеч QR кодът е само размито петно, а отблизо е ясен и ограден с рамка."
+        },
+        "scan_reflection": {
+          "src": "/assets/bg/reflection.webp",
+          "alt": "Картичка на маса в кафене, показана два пъти: бял отблясък скрива ъгъл на QR кода, после същият код е без отблясък и е ограден с рамка."
+        },
+        "scan_covered": {
+          "src": "/assets/bg/covered.webp",
+          "alt": "Етикет на пратка, показан два пъти: тиксо закрива ъгъл на QR кода, после ъгълът е свободен, а кодът е ограден с рамка."
         }
       }
     },
@@ -2188,6 +2696,22 @@
         "report": {
           "src": "/assets/ru/report.webp",
           "alt": "Расширение показывает слева фото рыночного прилавка, а справа пять найденных кодов, каждый с форматом и текстом."
+        },
+        "scan_moved": {
+          "src": "/assets/ru/moved.webp",
+          "alt": "Афиша концерта, показанная дважды: сначала QR-код смазан от движения, потом он чёткий и обведён рамкой."
+        },
+        "scan_far": {
+          "src": "/assets/ru/far.webp",
+          "alt": "Карточка на рыночном прилавке, показанная дважды: издалека QR-код похож на размытое пятно, вблизи он чёткий и обведён рамкой."
+        },
+        "scan_reflection": {
+          "src": "/assets/ru/reflection.webp",
+          "alt": "Карточка на столике в кафе, показанная дважды: белый блик закрывает угол QR-кода, потом блика нет и код обведён рамкой."
+        },
+        "scan_covered": {
+          "src": "/assets/ru/covered.webp",
+          "alt": "Этикетка посылки, показанная дважды: скотч закрывает угол QR-кода, потом угол открыт и код обведён рамкой."
         }
       }
     },
@@ -2265,6 +2789,22 @@
         "report": {
           "src": "/assets/uk/report.webp",
           "alt": "Розширення показує фото столу на ринку з одного боку та п’ять знайдених кодів з іншого, кожен із форматом і текстом."
+        },
+        "scan_moved": {
+          "src": "/assets/uk/moved.webp",
+          "alt": "Афіша концерту, показана двічі: спершу QR-код змазаний від руху, потім чіткий і обведений рамкою."
+        },
+        "scan_far": {
+          "src": "/assets/uk/far.webp",
+          "alt": "Картка на ринковому прилавку, показана двічі: здалеку QR-код схожий на розмиту пляму, зблизька він чіткий і обведений рамкою."
+        },
+        "scan_reflection": {
+          "src": "/assets/uk/reflection.webp",
+          "alt": "Картка на столику в кафе, показана двічі: білий відблиск закриває кут QR-коду, потім відблиску немає, а код обведений рамкою."
+        },
+        "scan_covered": {
+          "src": "/assets/uk/covered.webp",
+          "alt": "Етикетка посилки, показана двічі: скотч закриває кут QR-коду, потім кут вільний, а код обведений рамкою."
         }
       }
     },
@@ -2342,6 +2882,22 @@
         "report": {
           "src": "/assets/he/report.webp",
           "alt": "התוסף מציג את תמונת שולחן השוק בצד אחד ואת חמשת הקודים שמצא בצד השני, כל אחד עם הסוג והטקסט שלו."
+        },
+        "scan_moved": {
+          "src": "/assets/he/moved.webp",
+          "alt": "כרזה של הופעה בשני צילומים: באחד קוד ה-QR מטושטש כי היד זזה, ובשני הוא חד ומוקף במסגרת."
+        },
+        "scan_far": {
+          "src": "/assets/he/far.webp",
+          "alt": "כרטיס על דוכן בשוק בשני צילומים: מרחוק קוד ה-QR הוא רק כתם מטושטש, ומקרוב הוא חד ומוקף במסגרת."
+        },
+        "scan_reflection": {
+          "src": "/assets/he/reflection.webp",
+          "alt": "כרטיס שולחן בבית קפה בשני צילומים: באחד השתקפות לבנה מסתירה פינה של קוד ה-QR, ובשני אותו קוד בלי השתקפות ומוקף במסגרת."
+        },
+        "scan_covered": {
+          "src": "/assets/he/covered.webp",
+          "alt": "תווית של חבילה בשני צילומים: באחד נייר דבק מכסה פינה של קוד ה-QR, ובשני הפינה גלויה והקוד מוקף במסגרת."
         }
       }
     },
@@ -2419,6 +2975,22 @@
         "report": {
           "src": "/assets/ar/report.webp",
           "alt": "تعرض الإضافة صورة طاولة السوق في جهة، وفي الجهة الأخرى الرموز الخمسة التي وجدتها، مع نوع كل رمز ونصه."
+        },
+        "scan_moved": {
+          "src": "/assets/ar/moved.webp",
+          "alt": "ملصق حفل موسيقي معروض مرتين: رمز QR ضبابي بسبب حركة اليد، ثم واضح وحوله إطار."
+        },
+        "scan_far": {
+          "src": "/assets/ar/far.webp",
+          "alt": "بطاقة على طاولة في السوق معروضة مرتين: من بعيد لا يبدو رمز QR إلا بقعة ضبابية، ومن قريب يظهر واضحًا وحوله إطار."
+        },
+        "scan_reflection": {
+          "src": "/assets/ar/reflection.webp",
+          "alt": "بطاقة على طاولة مقهى معروضة مرتين: انعكاس أبيض يخفي زاوية من رمز QR، ثم الرمز نفسه بلا انعكاس وحوله إطار."
+        },
+        "scan_covered": {
+          "src": "/assets/ar/covered.webp",
+          "alt": "ملصق طرد معروض مرتين: شريط لاصق يغطي زاوية من رمز QR، ثم الزاوية مكشوفة وحول الرمز إطار."
         }
       }
     },
@@ -2495,6 +3067,22 @@
         "report": {
           "src": "/assets/hi/report.webp",
           "alt": "एक्सटेंशन में बाईं ओर बाज़ार की मेज़ की फ़ोटो और दाईं ओर मिले हुए पाँच कोड, हर एक अपने प्रकार और टेक्स्ट के साथ।"
+        },
+        "scan_moved": {
+          "src": "/assets/hi/moved.webp",
+          "alt": "कॉन्सर्ट के पोस्टर की दो फ़ोटो: एक में हाथ हिलने से क्यूआर कोड धुँधला है, दूसरी में कोड साफ़ है और उसके चारों ओर घेरा बना है।"
+        },
+        "scan_far": {
+          "src": "/assets/hi/far.webp",
+          "alt": "बाज़ार के एक स्टॉल पर रखे कार्ड की दो फ़ोटो: दूर से क्यूआर कोड बस एक धुँधला धब्बा है, पास से वह साफ़ है और उसके चारों ओर घेरा बना है।"
+        },
+        "scan_reflection": {
+          "src": "/assets/hi/reflection.webp",
+          "alt": "कैफ़े की मेज़ पर रखे कार्ड की दो फ़ोटो: एक में सफ़ेद चमक से क्यूआर कोड का कोना छिपा है, दूसरी में वही कोड बिना चमक के है और उसके चारों ओर घेरा बना है।"
+        },
+        "scan_covered": {
+          "src": "/assets/hi/covered.webp",
+          "alt": "पार्सल के लेबल की दो फ़ोटो: एक में क्यूआर कोड का कोना टेप से ढका है, दूसरी में कोना खुला है और कोड के चारों ओर घेरा बना है।"
         }
       }
     },
@@ -2572,6 +3160,22 @@
         "report": {
           "src": "/assets/ta/report.webp",
           "alt": "நீட்டிப்பு இடப்பக்கம் சந்தை மேசையின் படத்தையும் வலப்பக்கம் கிடைத்த ஐந்து குறியீடுகளை அவற்றின் வகை, உரையுடனும் காட்டுகிறது."
+        },
+        "scan_moved": {
+          "src": "/assets/ta/moved.webp",
+          "alt": "இசை நிகழ்ச்சிச் சுவரொட்டியின் இரண்டு படங்கள்: ஒன்றில் கை அசைந்ததால் QR குறியீடு மங்கலாக உள்ளது, மற்றொன்றில் அது தெளிவாக, சட்டமிட்டு உள்ளது."
+        },
+        "scan_far": {
+          "src": "/assets/ta/far.webp",
+          "alt": "சந்தைக் கடையில் உள்ள அட்டையின் இரண்டு படங்கள்: தொலைவிலிருந்து QR குறியீடு வெறும் மங்கலான திட்டாகத் தெரிகிறது, அருகிலிருந்து அது தெளிவாக, சட்டமிட்டு உள்ளது."
+        },
+        "scan_reflection": {
+          "src": "/assets/ta/reflection.webp",
+          "alt": "காபிக் கடை மேசை அட்டையின் இரண்டு படங்கள்: ஒன்றில் வெள்ளைப் பிரதிபலிப்பு QR குறியீட்டின் மூலையை மறைக்கிறது, மற்றொன்றில் அதே குறியீடு பிரதிபலிப்பு இல்லாமல், சட்டமிட்டு உள்ளது."
+        },
+        "scan_covered": {
+          "src": "/assets/ta/covered.webp",
+          "alt": "பார்சல் லேபிளின் இரண்டு படங்கள்: ஒன்றில் டேப் QR குறியீட்டின் மூலையை மூடியுள்ளது, மற்றொன்றில் அந்த மூலை தெரிகிறது, குறியீடு சட்டமிட்டு உள்ளது."
         }
       }
     },
@@ -2649,6 +3253,22 @@
         "report": {
           "src": "/assets/th/report.webp",
           "alt": "ส่วนขยายแสดงรูปโต๊ะตลาดทางซ้าย และโค้ดห้าโค้ดที่พบทางขวา แต่ละโค้ดมีชนิดและข้อความกำกับ"
+        },
+        "scan_moved": {
+          "src": "/assets/th/moved.webp",
+          "alt": "โปสเตอร์คอนเสิร์ตสองรูป รูปหนึ่งคิวอาร์โค้ดเบลอเพราะมือขยับ อีกรูปคมชัดและมีกรอบล้อมโค้ด"
+        },
+        "scan_far": {
+          "src": "/assets/th/far.webp",
+          "alt": "ป้ายบนแผงขายของในตลาดสองรูป รูปหนึ่งถ่ายจากไกล คิวอาร์โค้ดเป็นแค่ปื้นเบลอ ๆ อีกรูปถ่ายใกล้ โค้ดคมชัดและมีกรอบล้อม"
+        },
+        "scan_reflection": {
+          "src": "/assets/th/reflection.webp",
+          "alt": "ป้ายตั้งโต๊ะในร้านกาแฟสองรูป รูปหนึ่งมีแสงสะท้อนสีขาวบังมุมคิวอาร์โค้ด อีกรูปเป็นโค้ดเดียวกันที่ไม่มีแสงสะท้อนและมีกรอบล้อม"
+        },
+        "scan_covered": {
+          "src": "/assets/th/covered.webp",
+          "alt": "ฉลากพัสดุสองรูป รูปหนึ่งมีเทปปิดมุมคิวอาร์โค้ด อีกรูปไม่มีอะไรปิดมุมนั้นและมีกรอบล้อมโค้ด"
         }
       }
     },
@@ -2726,6 +3346,22 @@
         "report": {
           "src": "/assets/ko/report.webp",
           "alt": "확장 프로그램 화면. 왼쪽에는 시장 좌판 사진, 오른쪽에는 찾은 코드 다섯 개의 형식과 텍스트가 있다."
+        },
+        "scan_moved": {
+          "src": "/assets/ko/moved.webp",
+          "alt": "콘서트 포스터 사진 두 장. 하나는 손이 흔들려 QR코드가 흐릿하고, 하나는 선명한 QR코드가 테두리로 표시되어 있다."
+        },
+        "scan_far": {
+          "src": "/assets/ko/far.webp",
+          "alt": "시장 매대에 놓인 안내 카드 사진 두 장. 멀리서는 QR코드가 뿌연 얼룩처럼 보이고, 가까이에서는 선명하며 테두리로 표시되어 있다."
+        },
+        "scan_reflection": {
+          "src": "/assets/ko/reflection.webp",
+          "alt": "카페 테이블 카드 사진 두 장. 하나는 하얀 반사광이 QR코드 모서리를 가리고, 하나는 반사광이 없는 같은 코드가 테두리로 표시되어 있다."
+        },
+        "scan_covered": {
+          "src": "/assets/ko/covered.webp",
+          "alt": "택배 라벨 사진 두 장. 하나는 테이프가 QR코드 모서리를 덮고, 하나는 모서리가 드러난 코드가 테두리로 표시되어 있다."
         }
       }
     },
@@ -2760,6 +3396,24 @@
           "法的な文書は英語のみです：<a href=\"/terms/\" hreflang=\"en\">ライセンス</a> · <a href=\"/privacy/\" hreflang=\"en\">プライバシー</a>",
           "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。このサイトは、Cookieもアクセス解析も使わず、スクリプトも実行しません。"
         ]
+      },
+      "pictures": {
+        "scan_moved": {
+          "src": "/assets/ja/moved.webp",
+          "alt": "ライブのポスターを2枚並べた画像。1枚目はQRコードが手ぶれでぼやけ、2枚目は鮮明で枠に囲まれている。"
+        },
+        "scan_far": {
+          "src": "/assets/ja/far.webp",
+          "alt": "展示室の案内板を2枚並べた画像。遠くからでは青いQRコードがぼやけ、近づくと鮮明で枠に囲まれている。"
+        },
+        "scan_reflection": {
+          "src": "/assets/ja/reflection.webp",
+          "alt": "メニュースタンドを2枚並べた画像。1枚目は白い反射がQRコードの角を隠し、2枚目は反射がなく枠に囲まれている。"
+        },
+        "scan_covered": {
+          "src": "/assets/ja/covered.webp",
+          "alt": "荷物のラベルを2枚並べた画像。1枚目はテープがQRコードの角を隠し、2枚目は角が見えていてコードが枠に囲まれている。"
+        }
       }
     },
     "zh-CN": {
@@ -2836,6 +3490,22 @@
         "report": {
           "src": "/assets/zh-cn/report.webp",
           "alt": "扩展程序左侧显示集市摊位照片，右侧列出找到的五个码，每个码都标有格式和文本。"
+        },
+        "scan_moved": {
+          "src": "/assets/zh-cn/moved.webp",
+          "alt": "演唱会海报的两张照片：一张因为手抖，二维码是模糊的；另一张的二维码清晰，并用线框标出。"
+        },
+        "scan_far": {
+          "src": "/assets/zh-cn/far.webp",
+          "alt": "市集摊位上小卡片的两张照片：离得远时，二维码只是一团模糊的色块；走近以后，二维码清晰，并用线框标出。"
+        },
+        "scan_reflection": {
+          "src": "/assets/zh-cn/reflection.webp",
+          "alt": "咖啡馆桌卡的两张照片：一张有白色反光，遮住了二维码的一角；另一张没有反光，同一个二维码用线框标出。"
+        },
+        "scan_covered": {
+          "src": "/assets/zh-cn/covered.webp",
+          "alt": "快递标签的两张照片：一张的胶带盖住了二维码的一角；另一张的角露了出来，二维码用线框标出。"
         }
       }
     },
@@ -2913,6 +3583,22 @@
         "report": {
           "src": "/assets/zh-tw/report.webp",
           "alt": "擴充功能左側顯示市集攤位的照片，右側列出找到的五個碼，並附上各自的格式和文字。"
+        },
+        "scan_moved": {
+          "src": "/assets/zh-tw/moved.webp",
+          "alt": "演唱會海報的兩張照片：一張因為手晃，QR Code 是模糊的；另一張的 QR Code 清晰，並以線框標出。"
+        },
+        "scan_far": {
+          "src": "/assets/zh-tw/far.webp",
+          "alt": "市集攤位上小卡片的兩張照片：離得遠時，QR Code 只是一團模糊的色塊；靠近之後，QR Code 清晰，並以線框標出。"
+        },
+        "scan_reflection": {
+          "src": "/assets/zh-tw/reflection.webp",
+          "alt": "咖啡店桌上立牌的兩張照片：一張有白色反光，遮住了 QR Code 的一角；另一張沒有反光，同一個 QR Code 以線框標出。"
+        },
+        "scan_covered": {
+          "src": "/assets/zh-tw/covered.webp",
+          "alt": "包裹標籤的兩張照片：一張有膠帶蓋住 QR Code 的一角；另一張的角落露了出來，QR Code 以線框標出。"
         }
       }
     },
@@ -2989,6 +3675,22 @@
         "report": {
           "src": "/assets/zh-hk/report.webp",
           "alt": "擴充功能左側顯示街市檔口的相片，右側列出找到的五個碼，並附上各自的格式和文字。"
+        },
+        "scan_moved": {
+          "src": "/assets/zh-hk/moved.webp",
+          "alt": "音樂會海報的兩張相片：一張因為手震，二維碼模糊不清；另一張的二維碼清晰，並以線框標示。"
+        },
+        "scan_far": {
+          "src": "/assets/zh-hk/far.webp",
+          "alt": "街市攤檔上小卡片的兩張相片：距離遠時，二維碼只是一片模糊的色塊；行近之後，二維碼清晰，並以線框標示。"
+        },
+        "scan_reflection": {
+          "src": "/assets/zh-hk/reflection.webp",
+          "alt": "咖啡店枱牌的兩張相片：一張有白色反光，遮住了二維碼的一角；另一張沒有反光，同一個二維碼以線框標示。"
+        },
+        "scan_covered": {
+          "src": "/assets/zh-hk/covered.webp",
+          "alt": "包裹標籤的兩張相片：一張有膠紙蓋住二維碼的一角；另一張的角位沒有遮擋，二維碼以線框標示。"
         }
       }
     }
@@ -4377,6 +5079,14 @@
       "description": "Help with the QR code and barcode scanner: steps for Canva, Adobe Express and Photoshop, image formats and sizes, codes that do not scan, bug reports."
     },
     {
+      "source": "pages/scan.html",
+      "path": "qr-code-not-scanning/index.html",
+      "url": "/qr-code-not-scanning/",
+      "group": "scan",
+      "title": "QR code not scanning? 8 causes and fixes",
+      "description": "QR code not scanning, or phone reading nothing? Four tests find the cause, then eight fixes with photos show you what to change. For barcodes too."
+    },
+    {
       "source": "pages/fr/support.html",
       "path": "fr/aide-lire-qr-code/index.html",
       "url": "/fr/aide-lire-qr-code/",
@@ -4385,6 +5095,15 @@
       "nav": "Aide",
       "title": "Lire un QR code ou un code-barres : aide",
       "description": "Un QR code ne se lit pas ? Formats et taille des images, plusieurs codes sur une photo, aucun code trouvé, messages d’erreur et où signaler un problème."
+    },
+    {
+      "source": "pages/fr/scan.html",
+      "path": "fr/qr-code-ne-fonctionne-pas/index.html",
+      "url": "/fr/qr-code-ne-fonctionne-pas/",
+      "group": "scan",
+      "lang": "fr",
+      "title": "QR code qui ne fonctionne pas : 8 causes",
+      "description": "Votre QR code ne fonctionne pas ou le téléphone ne le scanne pas ? Quatre essais pour trouver la cause et huit solutions avec photos. Codes-barres compris."
     },
     {
       "source": "pages/de/support.html",
@@ -4397,6 +5116,15 @@
       "description": "Ein QR-Code lässt sich nicht lesen? Hier findest du Bildformate und Größen, mehrere Codes in einem Bild, Fehlermeldungen und die Stelle für deine Meldung."
     },
     {
+      "source": "pages/de/scan.html",
+      "path": "de/qr-code-funktioniert-nicht/index.html",
+      "url": "/de/qr-code-funktioniert-nicht/",
+      "group": "scan",
+      "lang": "de",
+      "title": "QR-Code funktioniert nicht? 8 Ursachen",
+      "description": "Dein QR-Code funktioniert nicht oder dein Handy scannt ihn nicht? Vier Tests zeigen, woran es liegt, acht Lösungen mit Bildern helfen. Auch für Barcodes."
+    },
+    {
       "source": "pages/es/support.html",
       "path": "es/ayuda-escanear-qr/index.html",
       "url": "/es/ayuda-escanear-qr/",
@@ -4405,6 +5133,15 @@
       "nav": "Ayuda",
       "title": "Escanear QR: ayuda con imágenes y errores",
       "description": "¿No puedes escanear un QR? Formatos y tamaño de las imágenes, varios códigos en una foto, ningún código encontrado, mensajes de error y dónde avisar."
+    },
+    {
+      "source": "pages/es/scan.html",
+      "path": "es/codigo-qr-no-funciona/index.html",
+      "url": "/es/codigo-qr-no-funciona/",
+      "group": "scan",
+      "lang": "es",
+      "title": "El móvil no lee el código QR: 8 causas",
+      "description": "¿El código QR no funciona o tu móvil no lo lee? Cuatro pruebas para encontrar la causa y ocho soluciones con fotos. También para códigos de barras."
     },
     {
       "source": "pages/pt-br/support.html",
@@ -4417,6 +5154,15 @@
       "description": "Não conseguiu ler um QR Code? Veja os formatos e o tamanho das imagens, vários códigos em uma foto, as mensagens de erro e onde relatar um problema."
     },
     {
+      "source": "pages/pt-br/scan.html",
+      "path": "pt-br/celular-nao-le-qr-code/index.html",
+      "url": "/pt-br/celular-nao-le-qr-code/",
+      "group": "scan",
+      "lang": "pt-BR",
+      "title": "Celular não lê QR Code? 8 causas e soluções",
+      "description": "O celular não lê o QR Code ou o QR Code não funciona? Quatro testes para achar a causa e oito soluções com fotos. Vale também para código de barras."
+    },
+    {
       "source": "pages/it/support.html",
       "path": "it/aiuto-qr-code-scanner/index.html",
       "url": "/it/aiuto-qr-code-scanner/",
@@ -4425,6 +5171,15 @@
       "nav": "Aiuto",
       "title": "QR code scanner: aiuto per immagini ed errori",
       "description": "Il QR code scanner non trova un codice? Ecco i formati e le dimensioni delle immagini, più codici in una foto, i messaggi di errore e dove segnalarli."
+    },
+    {
+      "source": "pages/it/scan.html",
+      "path": "it/qr-code-non-funziona/index.html",
+      "url": "/it/qr-code-non-funziona/",
+      "group": "scan",
+      "lang": "it",
+      "title": "QR code non funziona? 8 cause e soluzioni",
+      "description": "Il QR code non funziona o il telefono non lo legge? Quattro prove per trovare la causa e otto soluzioni con foto. Valgono anche per i codici a barre."
     },
     {
       "source": "pages/ja/support.html",
@@ -4437,6 +5192,15 @@
       "description": "QRコードリーダーで読み取れないときの対処をまとめました。画像の形式とサイズ、1枚に複数のコードがある場合、エラーメッセージの意味、問い合わせ先を説明します。"
     },
     {
+      "source": "pages/ja/scan.html",
+      "path": "ja/qr-読み取れない/index.html",
+      "url": "/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/",
+      "group": "scan",
+      "lang": "ja",
+      "title": "QRコードが読み取れない原因と対処法8つ",
+      "description": "QRコードが読み取れないときは、4つのテストで原因を確かめましょう。8つの対処法を写真で説明します。iPhone、Android、バーコードの場合もわかります。"
+    },
+    {
       "source": "pages/id/support.html",
       "path": "id/cara-scan-qr-code/index.html",
       "url": "/id/cara-scan-qr-code/",
@@ -4445,6 +5209,15 @@
       "nav": "Bantuan",
       "title": "Cara scan QR code dari gambar dan solusinya",
       "description": "Cara scan QR code dari gambar: format dan ukuran file, beberapa kode dalam satu foto, kode yang tidak terbaca, arti pesan error, dan tempat bertanya."
+    },
+    {
+      "source": "pages/id/scan.html",
+      "path": "id/barcode-tidak-bisa-di-scan/index.html",
+      "url": "/id/barcode-tidak-bisa-di-scan/",
+      "group": "scan",
+      "lang": "id",
+      "title": "Kenapa barcode tidak bisa di-scan? 8 sebab",
+      "description": "Kenapa barcode tidak bisa di-scan? Empat tes menemukan penyebabnya, lalu delapan solusi dengan foto membantu saat QR code atau barcode tidak terbaca."
     },
     {
       "source": "pages/tr/support.html",
@@ -4457,6 +5230,15 @@
       "description": "Görselden QR kod okutma yardımı: dosya biçimleri ve boyutları, tek fotoğrafta birden çok kod, okunmayan kodlar, hata mesajları ve soru sorabileceğiniz yer."
     },
     {
+      "source": "pages/tr/scan.html",
+      "path": "tr/telefon-karekod-okumuyor/index.html",
+      "url": "/tr/telefon-karekod-okumuyor/",
+      "group": "scan",
+      "lang": "tr",
+      "title": "Telefon karekod okumuyor mu? 8 neden ve çözüm",
+      "description": "Telefon karekod okumuyor mu? Dört deneme nedeni bulur, fotoğraflı sekiz çözüm neyi değiştireceğinizi gösterir. Okunmayan barkodlar için de geçerli."
+    },
+    {
       "source": "pages/vi/support.html",
       "path": "vi/tro-giup-quet-ma-qr/index.html",
       "url": "/vi/tro-giup-quet-ma-qr/",
@@ -4465,6 +5247,15 @@
       "nav": "Trợ giúp",
       "title": "Quét mã QR từ ảnh: trợ giúp và xử lý lỗi",
       "description": "Trợ giúp quét mã QR từ ảnh: định dạng và dung lượng tệp, nhiều mã trong một ảnh, mã không đọc được, ý nghĩa các thông báo lỗi và nơi gửi câu hỏi."
+    },
+    {
+      "source": "pages/vi/scan.html",
+      "path": "vi/dien-thoai-khong-quet-duoc-ma-qr/index.html",
+      "url": "/vi/dien-thoai-khong-quet-duoc-ma-qr/",
+      "group": "scan",
+      "lang": "vi",
+      "title": "Điện thoại không quét được mã QR? 8 cách sửa",
+      "description": "Điện thoại không quét được mã QR? Bốn phép thử giúp bạn tìm ra nguyên nhân, rồi tám cách sửa có ảnh minh họa, cho iPhone, Android và cả mã vạch."
     },
     {
       "source": "pages/th/support.html",
@@ -4477,6 +5268,15 @@
       "description": "วิธีสแกนคิวอาร์โค้ดจากรูปภาพ: ชนิดและขนาดไฟล์ที่รองรับ ภาพที่มีหลายโค้ด โค้ดที่อ่านไม่ได้ ความหมายของข้อความแจ้งข้อผิดพลาด วิธีใช้ใน Canva และช่องทางสำหรับสอบถามหรือแจ้งปัญหา"
     },
     {
+      "source": "pages/th/scan.html",
+      "path": "th/qr-code-not-scanning/index.html",
+      "url": "/th/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "th",
+      "title": "สแกนคิวอาร์โค้ดไม่ได้ 8 สาเหตุพร้อมวิธีแก้ด้วยตัวเอง",
+      "description": "สแกนคิวอาร์โค้ดไม่ได้ หรือกล้องไม่ขึ้นอะไรเลย ลองทดสอบ 4 ข้อเพื่อหาสาเหตุ แล้วดูวิธีแก้ 8 แบบพร้อมรูปถ่ายให้เทียบ ใช้ได้ทั้ง iPhone และ Android รวมถึงตอนที่สแกนบาร์โค้ดไม่ได้ด้วย"
+    },
+    {
       "source": "pages/ko/support.html",
       "path": "ko/scan-qr-code-help/index.html",
       "url": "/ko/scan-qr-code-help/",
@@ -4485,6 +5285,15 @@
       "nav": "도움말",
       "title": "이미지 속 QR코드 스캔 방법과 문제 해결 안내",
       "description": "이미지 속 QR코드 스캔이 안 되나요? 파일 형식과 크기, 사진 한 장에 코드가 여러 개일 때, 코드를 찾지 못할 때, 오류 메시지의 뜻, 문의하는 곳을 안내합니다."
+    },
+    {
+      "source": "pages/ko/scan.html",
+      "path": "ko/qr-code-not-scanning/index.html",
+      "url": "/ko/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "ko",
+      "title": "QR코드 인식 안 됨? 원인 8가지와 해결 방법",
+      "description": "QR코드 인식이 안 되나요? 네 가지 테스트로 원인을 찾고, 여덟 가지 해결 방법을 사진으로 확인하세요. iPhone과 Android는 물론 바코드 스캔이 안 될 때도 다룹니다."
     },
     {
       "source": "pages/pl/support.html",
@@ -4497,6 +5306,15 @@
       "description": "Jak zeskanować kod QR ze zdjęcia: formaty i rozmiary plików, kilka kodów na jednym obrazie, nieodczytany kod, komunikaty o błędach i miejsce na pytania."
     },
     {
+      "source": "pages/pl/scan.html",
+      "path": "pl/kod-qr-nie-dziala/index.html",
+      "url": "/pl/kod-qr-nie-dziala/",
+      "group": "scan",
+      "lang": "pl",
+      "title": "Kod QR nie działa? 8 przyczyn i rozwiązań",
+      "description": "Kod QR nie działa albo telefon go nie skanuje? Cztery próby wskażą przyczynę, a osiem porad ze zdjęciami pomoże ją usunąć. Także dla kodów kreskowych."
+    },
+    {
       "source": "pages/nl/support.html",
       "path": "nl/hulp-bij-qr-code-scannen/index.html",
       "url": "/nl/hulp-bij-qr-code-scannen/",
@@ -4505,6 +5323,15 @@
       "nav": "Hulp",
       "title": "Hulp bij QR-code scannen vanaf een afbeelding",
       "description": "Hulp bij QR-code scannen vanaf een foto: formaten en grootte, meerdere codes in één afbeelding, codes die niet lezen, foutmeldingen en waar je vragen stelt."
+    },
+    {
+      "source": "pages/nl/scan.html",
+      "path": "nl/qr-code-werkt-niet/index.html",
+      "url": "/nl/qr-code-werkt-niet/",
+      "group": "scan",
+      "lang": "nl",
+      "title": "QR-code werkt niet? 8 oorzaken en oplossingen",
+      "description": "Je QR-code werkt niet of je telefoon leest niets? Met vier tests vind je de oorzaak, en acht oplossingen met foto’s tonen wat je kunt doen. Ook voor barcodes."
     },
     {
       "source": "pages/ar/support.html",
@@ -4517,6 +5344,15 @@
       "description": "مساعدة في مسح الباركود ورمز QR من صورة: صيغ الملفات وأحجامها، وعدة رموز في صورة واحدة، والرموز التي لا تُقرأ، ومعنى رسائل الخطأ، وأين تطرح سؤالك."
     },
     {
+      "source": "pages/ar/scan.html",
+      "path": "ar/qr-code-not-scanning/index.html",
+      "url": "/ar/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "ar",
+      "title": "الهاتف لا يقرأ رمز QR أو الباركود؟ 8 حلول",
+      "description": "الهاتف لا يقرأ رمز QR أو الباركود، أو لا يظهر أي شيء عند المسح؟ أربعة اختبارات سريعة تكشف لك السبب، ثم ثمانية حلول بالصور توضح ما يجب تغييره."
+    },
+    {
       "source": "pages/zh-tw/support.html",
       "path": "zh-tw/scan-qr-code-help/index.html",
       "url": "/zh-tw/scan-qr-code-help/",
@@ -4525,6 +5361,15 @@
       "nav": "說明",
       "title": "圖片 QR Code 掃描說明：讀不到碼時怎麼辦",
       "description": "圖片 QR Code 掃描說明：支援的檔案格式與大小、一張圖片裡有多個條碼、掃描不到時的處理方式、各種錯誤訊息代表的意思，以及可以在哪裡提問或回報問題。"
+    },
+    {
+      "source": "pages/zh-tw/scan.html",
+      "path": "zh-tw/qr-code-not-scanning/index.html",
+      "url": "/zh-tw/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "zh-TW",
+      "title": "手機掃不到 QR Code？8 個原因與解決方法",
+      "description": "手機掃不到 QR Code，或是對準了卻沒有反應？先用四個小測試找出原因，再對照照片看八種解決方法。iPhone、Android 手機和條碼掃不到的情況，這裡都有說明。"
     },
     {
       "source": "pages/zh-hk/support.html",
@@ -4537,6 +5382,15 @@
       "description": "掃描圖片中的二維碼說明：支援的圖片格式和檔案大小、一張圖片有多個條碼、掃描不到時的處理方法、各種錯誤訊息的意思，以及可以在哪裏提問或回報問題。"
     },
     {
+      "source": "pages/zh-hk/scan.html",
+      "path": "zh-hk/qr-code-not-scanning/index.html",
+      "url": "/zh-hk/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "zh-HK",
+      "title": "掃描不到 QR Code 二維碼？8 個原因及解決方法",
+      "description": "掃描不到 QR Code 二維碼，或手機對準了也沒有反應？先用四個小測試找出原因，再對照相片看八個解決方法。iPhone、Android 手機及條碼掃描不到的情況，亦有說明。"
+    },
+    {
       "source": "pages/sv/support.html",
       "path": "sv/hjalp-skanna-qr-kod/index.html",
       "url": "/sv/hjalp-skanna-qr-kod/",
@@ -4545,6 +5399,15 @@
       "nav": "Hjälp",
       "title": "Hjälp att skanna QR-kod från bild och foto",
       "description": "Hjälp att skanna QR-kod från en bild: filformat och storlek, flera koder i samma bild, koder som inte går att läsa, felmeddelanden och var du ställer frågor."
+    },
+    {
+      "source": "pages/sv/scan.html",
+      "path": "sv/kan-inte-skanna-qr-kod/index.html",
+      "url": "/sv/kan-inte-skanna-qr-kod/",
+      "group": "scan",
+      "lang": "sv",
+      "title": "Kan inte skanna QR-kod? 8 orsaker och lösningar",
+      "description": "Kan du inte skanna en QR-kod, eller läser mobilen ingenting? Fyra tester hittar orsaken, sedan hjälper åtta lösningar med foton. Även för streckkoder."
     },
     {
       "source": "pages/ru/support.html",
@@ -4557,6 +5420,15 @@
       "description": "Как сканировать QR-код с фото: форматы и размер файлов, несколько кодов на одном снимке, код не читается, сообщения об ошибках и где задать вопрос."
     },
     {
+      "source": "pages/ru/scan.html",
+      "path": "ru/ne-skaniruetsya-qr-kod/index.html",
+      "url": "/ru/ne-skaniruetsya-qr-kod/",
+      "group": "scan",
+      "lang": "ru",
+      "title": "Не сканируется QR-код? 8 причин и что делать",
+      "description": "Не сканируется QR-код или телефон его не видит? Четыре проверки покажут причину, а восемь решений с фотографиями подскажут, что делать. И для штрихкодов."
+    },
+    {
       "source": "pages/zh-cn/support.html",
       "path": "zh-cn/scan-qr-code-help/index.html",
       "url": "/zh-cn/scan-qr-code-help/",
@@ -4565,6 +5437,15 @@
       "nav": "帮助",
       "title": "识别图片中的二维码：使用帮助与常见问题",
       "description": "识别图片中的二维码时遇到问题？这里介绍支持的文件格式和大小、一张图片中有多个码、扫描不到时的解决办法、各种错误提示的含义，以及可以在哪里提问。"
+    },
+    {
+      "source": "pages/zh-cn/scan.html",
+      "path": "zh-cn/qr-code-not-scanning/index.html",
+      "url": "/zh-cn/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "zh-CN",
+      "title": "二维码扫不出来怎么办？8 个原因和解决方法",
+      "description": "二维码扫不出来，或者手机对着它毫无反应？先用四个小测试找出原因，再对照照片查看八种解决方法。iPhone、Android 手机和条形码扫不出来的情况，这里都有说明。"
     },
     {
       "source": "pages/hu/support.html",
@@ -4577,6 +5458,15 @@
       "description": "Segítség a QR-kód képről való beolvasásához: fájlformátumok és méretek, több kód egy képen, olvashatatlan kódok, hibaüzenetek, és hogy hol tehet fel kérdést."
     },
     {
+      "source": "pages/hu/scan.html",
+      "path": "hu/nem-olvassa-be-a-qr-kodot/index.html",
+      "url": "/hu/nem-olvassa-be-a-qr-kodot/",
+      "group": "scan",
+      "lang": "hu",
+      "title": "Nem olvassa be a QR-kódot? 8 ok és megoldás",
+      "description": "A telefon nem olvassa be a QR-kódot? Négy próbából kiderül, mi az oka, nyolc tanács pedig fotókkal segít megoldani a gondot. Vonalkódokhoz is hasznos."
+    },
+    {
       "source": "pages/uk/support.html",
       "path": "uk/skanuvaty-qr-kod-z-foto/index.html",
       "url": "/uk/skanuvaty-qr-kod-z-foto/",
@@ -4585,6 +5475,15 @@
       "nav": "Довідка",
       "title": "Як сканувати QR-код із фото: довідка й поради",
       "description": "Як сканувати QR-код із фото: формати й розміри файлів, кілька кодів на одному зображенні, коди, що не читаються, повідомлення про помилки та де запитати."
+    },
+    {
+      "source": "pages/uk/scan.html",
+      "path": "uk/chomu-ne-skanuietsia-qr-kod/index.html",
+      "url": "/uk/chomu-ne-skanuietsia-qr-kod/",
+      "group": "scan",
+      "lang": "uk",
+      "title": "Чому не сканується QR-код? 8 причин і рішень",
+      "description": "Чому не сканується QR-код? Чотири перевірки покажуть, де проблема, а вісім порад із фотографіями підкажуть, що змінити. Стане в пригоді й для штрихкодів."
     },
     {
       "source": "pages/he/support.html",
@@ -4597,6 +5496,15 @@
       "description": "עזרה בסריקת ברקוד וקוד QR מתמונה: סוגי קבצים וגדלים, כמה קודים בתמונה אחת, קודים שלא נקראים, מה אומרות הודעות השגיאה ואיפה אפשר לשאול שאלה או לדווח."
     },
     {
+      "source": "pages/he/scan.html",
+      "path": "he/qr-code-not-scanning/index.html",
+      "url": "/he/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "he",
+      "title": "הטלפון לא סורק קוד QR? 8 סיבות ופתרונות",
+      "description": "הטלפון לא סורק קוד QR, או שלא קורה כלום כשמכוונים אליו את המצלמה? ארבע בדיקות קצרות מגלות את הסיבה, ושמונה פתרונות עם תמונות מראים מה לשנות."
+    },
+    {
       "source": "pages/ro/support.html",
       "path": "ro/scanare-cod-qr-din-imagine/index.html",
       "url": "/ro/scanare-cod-qr-din-imagine/",
@@ -4605,6 +5513,15 @@
       "nav": "Ajutor",
       "title": "Scanare cod QR din imagine: ajutor și erori",
       "description": "Ajutor pentru scanarea unui cod QR din imagine: formate și dimensiuni, mai multe coduri într-o poză, coduri care nu se citesc, mesaje de eroare și întrebări."
+    },
+    {
+      "source": "pages/ro/scan.html",
+      "path": "ro/codul-qr-nu-functioneaza/index.html",
+      "url": "/ro/codul-qr-nu-functioneaza/",
+      "group": "scan",
+      "lang": "ro",
+      "title": "Codul QR nu funcționează? 8 cauze și soluții",
+      "description": "Codul QR nu funcționează sau telefonul nu îl scanează? Patru teste îți arată cauza, iar opt soluții cu poze te ajută să o rezolvi. Și pentru coduri de bare."
     },
     {
       "source": "pages/el/support.html",
@@ -4617,6 +5534,15 @@
       "description": "Βοήθεια για το σκανάρισμα QR code από εικόνα: μορφές και μεγέθη αρχείων, πολλοί κωδικοί μαζί, κωδικοί που δεν διαβάζονται, μηνύματα σφάλματος και ερωτήσεις."
     },
     {
+      "source": "pages/el/scan.html",
+      "path": "el/qr-code-den-leitourgei/index.html",
+      "url": "/el/qr-code-den-leitourgei/",
+      "group": "scan",
+      "lang": "el",
+      "title": "Το QR code δεν λειτουργεί; 8 αιτίες και λύσεις",
+      "description": "Το QR code δεν λειτουργεί ή το κινητό δεν το σκανάρει; Τέσσερις δοκιμές δείχνουν την αιτία και οκτώ λύσεις με φωτογραφίες τη διορθώνουν. Και για barcode."
+    },
+    {
       "source": "pages/cs/support.html",
       "path": "cs/nacteni-qr-kodu-z-obrazku/index.html",
       "url": "/cs/nacteni-qr-kodu-z-obrazku/",
@@ -4625,6 +5551,15 @@
       "nav": "Nápověda",
       "title": "Jak načíst QR kód z obrázku nebo fotky: rady",
       "description": "Jak načíst QR kód z obrázku: formáty a velikosti souborů, více kódů na jednom snímku, kódy, které nejdou přečíst, chybová hlášení a kam napsat dotaz."
+    },
+    {
+      "source": "pages/cs/scan.html",
+      "path": "cs/qr-kod-nefunguje/index.html",
+      "url": "/cs/qr-kod-nefunguje/",
+      "group": "scan",
+      "lang": "cs",
+      "title": "QR kód nefunguje? 8 příčin a jak je odstranit",
+      "description": "QR kód nefunguje nebo ho telefon nenaskenuje? Čtyři zkoušky ukážou, v čem je problém, a osm rad s fotkami ho pomůže vyřešit. Platí i pro čárové kódy."
     },
     {
       "source": "pages/hi/support.html",
@@ -4637,6 +5572,15 @@
       "description": "फ़ोटो से क्यूआर कोड स्कैन करने में पूरी मदद: फ़ाइल के प्रकार और आकार, एक तस्वीर में कई कोड, न पढ़े जाने वाले कोड, गड़बड़ी के मैसेज का मतलब और यह भी कि अपना सवाल कहाँ पूछें।"
     },
     {
+      "source": "pages/hi/scan.html",
+      "path": "hi/qr-code-not-scanning/index.html",
+      "url": "/hi/qr-code-not-scanning/",
+      "group": "scan",
+      "lang": "hi",
+      "title": "क्यूआर कोड (QR Code) स्कैन नहीं हो रहा? 8 वजहें और हल",
+      "description": "क्यूआर कोड (QR Code) स्कैन नहीं हो रहा, या फ़ोन कुछ पढ़ता ही नहीं? चार आसान टेस्ट से वजह जानें, फिर फ़ोटो के साथ आठ उपाय देखें। iPhone और Android के लिए, और बारकोड स्कैन न हो तब भी।"
+    },
+    {
       "source": "pages/da/support.html",
       "path": "da/scan-qr-kode-fra-billede/index.html",
       "url": "/da/scan-qr-kode-fra-billede/",
@@ -4645,6 +5589,15 @@
       "nav": "Hjælp",
       "title": "Scan QR-kode fra billede: hjælp og løsninger",
       "description": "Hjælp til at scanne en QR-kode fra et billede: filformater og størrelser, flere koder på samme billede, koder der ikke kan læses, fejlbeskeder og spørgsmål."
+    },
+    {
+      "source": "pages/da/scan.html",
+      "path": "da/qr-kode-virker-ikke/index.html",
+      "url": "/da/qr-kode-virker-ikke/",
+      "group": "scan",
+      "lang": "da",
+      "title": "QR-kode virker ikke? 8 årsager og løsninger",
+      "description": "Virker din QR-kode ikke, eller læser telefonen ingenting? Fire test finder årsagen, og otte løsninger med fotos hjælper dig videre. Også til stregkoder."
     },
     {
       "source": "pages/fi/support.html",
@@ -4657,6 +5610,15 @@
       "description": "Näin skannaat QR-koodin kuvasta: tiedostomuodot ja koot, monta koodia samassa kuvassa, koodit joita ei voi lukea, virheilmoitukset ja paikka kysymyksille."
     },
     {
+      "source": "pages/fi/scan.html",
+      "path": "fi/qr-koodi-ei-toimi/index.html",
+      "url": "/fi/qr-koodi-ei-toimi/",
+      "group": "scan",
+      "lang": "fi",
+      "title": "QR-koodi ei toimi? 8 syytä ja ratkaisua",
+      "description": "QR-koodi ei toimi tai puhelin ei lue sitä? Neljä testiä paljastaa syyn, ja kahdeksan kuvallista ohjetta auttaa korjaamaan sen. Myös viivakoodeille."
+    },
+    {
       "source": "pages/nb/support.html",
       "path": "nb/skanne-qr-kode-fra-bilde/index.html",
       "url": "/nb/skanne-qr-kode-fra-bilde/",
@@ -4665,6 +5627,15 @@
       "nav": "Hjelp",
       "title": "Skanne QR-kode fra bilde: hjelp og løsninger",
       "description": "Hjelp til å skanne en QR-kode fra et bilde: filformater og størrelser, flere koder på samme bilde, koder som ikke lar seg lese, feilmeldinger og spørsmål."
+    },
+    {
+      "source": "pages/nb/scan.html",
+      "path": "nb/far-ikke-skannet-qr-kode/index.html",
+      "url": "/nb/far-ikke-skannet-qr-kode/",
+      "group": "scan",
+      "lang": "nb",
+      "title": "Får ikke skannet QR-kode? 8 årsaker og tips",
+      "description": "Får du ikke skannet en QR-kode, eller leser telefonen ingenting? Fire tester finner årsaken, og åtte løsninger med bilder hjelper deg. Også for strekkoder."
     },
     {
       "source": "pages/bg/support.html",
@@ -4677,6 +5648,15 @@
       "description": "Помощ за сканиране на QR код от снимка: формати и размери на файловете, няколко кода наведнъж, кодове, които не се разчитат, съобщения за грешки и въпроси."
     },
     {
+      "source": "pages/bg/scan.html",
+      "path": "bg/qr-kod-ne-raboti/index.html",
+      "url": "/bg/qr-kod-ne-raboti/",
+      "group": "scan",
+      "lang": "bg",
+      "title": "QR кодът не работи? 8 причини и решения",
+      "description": "QR кодът не работи или телефонът не го сканира? Четири проби показват къде е проблемът, а осем съвета със снимки помагат да го решите. И за баркодове."
+    },
+    {
       "source": "pages/ms/support.html",
       "path": "ms/imbas-kod-qr-daripada-gambar/index.html",
       "url": "/ms/imbas-kod-qr-daripada-gambar/",
@@ -4685,6 +5665,15 @@
       "nav": "Bantuan",
       "title": "Cara imbas kod QR daripada gambar: bantuan",
       "description": "Cara imbas kod QR daripada gambar: format dan saiz fail, beberapa kod dalam satu gambar, kod yang tidak dapat dibaca, mesej ralat dan tempat untuk bertanya."
+    },
+    {
+      "source": "pages/ms/scan.html",
+      "path": "ms/kod-qr-tidak-boleh-diimbas/index.html",
+      "url": "/ms/kod-qr-tidak-boleh-diimbas/",
+      "group": "scan",
+      "lang": "ms",
+      "title": "Kod QR tidak boleh diimbas? 8 cara membaikinya",
+      "description": "Kod QR tidak boleh diimbas, atau telefon tidak membaca apa-apa? Empat ujian mencari puncanya, kemudian lapan cara membaikinya, lengkap dengan foto."
     },
     {
       "source": "pages/lt/support.html",
@@ -4697,6 +5686,15 @@
       "description": "Kaip nuskaityti QR kodą iš nuotraukos: failų formatai ir dydžiai, keli kodai viename vaizde, neįskaitomi kodai, klaidų pranešimai ir kur užduoti klausimą."
     },
     {
+      "source": "pages/lt/scan.html",
+      "path": "lt/qr-kodas-neveikia/index.html",
+      "url": "/lt/qr-kodas-neveikia/",
+      "group": "scan",
+      "lang": "lt",
+      "title": "QR kodas neveikia? 8 priežastys ir sprendimai",
+      "description": "QR kodas neveikia arba telefonas jo nenuskaito? Keturi bandymai parodys priežastį, o aštuoni patarimai su nuotraukomis padės. Tinka ir brūkšniniams kodams."
+    },
+    {
       "source": "pages/sk/support.html",
       "path": "sk/nacitanie-qr-kodu-z-obrazka/index.html",
       "url": "/sk/nacitanie-qr-kodu-z-obrazka/",
@@ -4705,6 +5703,15 @@
       "nav": "Pomoc",
       "title": "Ako načítať QR kód z obrázka: pomoc a rady",
       "description": "Ako načítať QR kód z obrázka: formáty a veľkosti súborov, viac kódov na jednej snímke, kódy, ktoré sa nedajú prečítať, chybové hlásenia a kam napísať otázku."
+    },
+    {
+      "source": "pages/sk/scan.html",
+      "path": "sk/qr-kod-nefunguje/index.html",
+      "url": "/sk/qr-kod-nefunguje/",
+      "group": "scan",
+      "lang": "sk",
+      "title": "QR kód nefunguje? 8 príčin a ako ich odstrániť",
+      "description": "QR kód nefunguje alebo ho telefón nenaskenuje? Štyri skúšky ukážu, kde je problém, a osem rád s fotkami ho pomôže vyriešiť. Platí to aj pre čiarové kódy."
     },
     {
       "source": "pages/sl/support.html",
@@ -4717,6 +5724,15 @@
       "description": "Pomoč za skeniranje QR kode s slike: oblike in velikosti datotek, več kod na eni sliki, kode, ki jih ni mogoče prebrati, sporočila o napakah in vprašanja."
     },
     {
+      "source": "pages/sl/scan.html",
+      "path": "sl/qr-koda-ne-deluje/index.html",
+      "url": "/sl/qr-koda-ne-deluje/",
+      "group": "scan",
+      "lang": "sl",
+      "title": "QR koda ne deluje? 8 vzrokov in rešitev",
+      "description": "QR koda ne deluje ali je telefon ne skenira? Štirje preizkusi pokažejo, kje je težava, osem nasvetov s fotografijami pa jo pomaga odpraviti. Tudi za črtne kode."
+    },
+    {
       "source": "pages/sr/support.html",
       "path": "sr/skeniranje-qr-koda-sa-slike/index.html",
       "url": "/sr/skeniranje-qr-koda-sa-slike/",
@@ -4725,6 +5741,15 @@
       "nav": "Pomoć",
       "title": "Skeniranje QR koda sa slike: pomoć i saveti",
       "description": "Pomoć za skeniranje QR koda sa slike: formati i veličine fajlova, više kodova na jednoj slici, kodovi koji se ne čitaju, poruke o greškama i pitanja."
+    },
+    {
+      "source": "pages/sr/scan.html",
+      "path": "sr/qr-kod-ne-radi/index.html",
+      "url": "/sr/qr-kod-ne-radi/",
+      "group": "scan",
+      "lang": "sr",
+      "title": "Zašto QR kod ne radi? 8 uzroka i rešenja",
+      "description": "QR kod ne radi ili telefon neće da ga skenira? Četiri probe pokazuju u čemu je problem, a osam saveta sa fotografijama pomaže da ga rešite. I za bar-kodove."
     },
     {
       "source": "pages/ca/support.html",
@@ -4737,6 +5762,15 @@
       "description": "Ajuda per escanejar un codi QR d’una imatge: formats i mides dels fitxers, diversos codis alhora, codis que no es llegeixen, missatges d’error i on preguntar."
     },
     {
+      "source": "pages/ca/scan.html",
+      "path": "ca/codi-qr-no-funciona/index.html",
+      "url": "/ca/codi-qr-no-funciona/",
+      "group": "scan",
+      "lang": "ca",
+      "title": "El codi QR no funciona? 8 causes i solucions",
+      "description": "El codi QR no funciona o el telèfon no el llegeix? Quatre proves en troben la causa i vuit solucions amb fotos diuen què canviar. També per a codis de barres."
+    },
+    {
       "source": "pages/is/support.html",
       "path": "is/skanna-qr-koda-af-mynd/index.html",
       "url": "/is/skanna-qr-koda-af-mynd/",
@@ -4745,6 +5779,15 @@
       "nav": "Hjálp",
       "title": "Skanna QR-kóða af mynd: hjálp og góð ráð",
       "description": "Hjálp við að skanna QR-kóða af mynd: skráarsnið og stærðir, margir kóðar á sömu mynd, kóðar sem ekki tekst að lesa, villuskilaboð og hvar má spyrja."
+    },
+    {
+      "source": "pages/is/scan.html",
+      "path": "is/qr-kodi-virkar-ekki/index.html",
+      "url": "/is/qr-kodi-virkar-ekki/",
+      "group": "scan",
+      "lang": "is",
+      "title": "QR-kóði virkar ekki? 8 ástæður og lausnir",
+      "description": "QR-kóði virkar ekki eða síminn les ekkert? Fjórar prófanir sýna ástæðuna og átta lausnir með myndum hjálpa þér að laga vandann. Líka fyrir strikamerki."
     },
     {
       "source": "pages/af/support.html",
@@ -4757,6 +5800,15 @@
       "description": "Hulp om ’n QR-kode van ’n foto te skandeer: lêerformate en groottes, verskeie kodes op een beeld, kodes wat nie wil lees nie, foutboodskappe en vrae."
     },
     {
+      "source": "pages/af/scan.html",
+      "path": "af/qr-kode-werk-nie/index.html",
+      "url": "/af/qr-kode-werk-nie/",
+      "group": "scan",
+      "lang": "af",
+      "title": "QR-kode werk nie? 8 oorsake en oplossings",
+      "description": "Jou QR-kode werk nie of jou foon lees niks nie? Vier toetse wys die oorsaak, en agt oplossings met foto’s help jou om dit reg te maak. Ook vir strepieskodes."
+    },
+    {
       "source": "pages/ta/support.html",
       "path": "ta/padathil-qr-code-scan/index.html",
       "url": "/ta/padathil-qr-code-scan/",
@@ -4765,6 +5817,15 @@
       "nav": "உதவி",
       "title": "படத்திலிருந்து QR குறியீட்டை ஸ்கேன் செய்ய உதவி",
       "description": "படத்திலிருந்து QR குறியீட்டை ஸ்கேன் செய்ய உதவி: கோப்பு வகைகள், அளவுகள், ஒரே படத்தில் பல குறியீடுகள், படிக்க முடியாத குறியீடுகள், பிழைச் செய்திகள், கேள்வி கேட்கும் இடம்."
+    },
+    {
+      "source": "pages/ta/scan.html",
+      "path": "ta/qr-code-scan-aagavillai/index.html",
+      "url": "/ta/qr-code-scan-aagavillai/",
+      "group": "scan",
+      "lang": "ta",
+      "title": "QR குறியீடு ஸ்கேன் ஆகவில்லையா? 8 காரணங்கள், தீர்வுகள்",
+      "description": "QR குறியீடு ஸ்கேன் ஆகவில்லையா, தொலைபேசி எதையும் படிக்கவில்லையா? நான்கு சோதனைகளில் காரணத்தைக் கண்டுபிடித்து, படங்களுடன் எட்டுத் தீர்வுகளைப் பாருங்கள். பார்கோடுகளுக்கும் உதவும்."
     },
     {
       "source": "pages/es-mx/support.html",
@@ -4777,6 +5838,15 @@
       "description": "Ayuda para escanear un código QR de una imagen: formatos y tamaños, varios códigos a la vez, códigos que no se leen, mensajes de error y dónde preguntar."
     },
     {
+      "source": "pages/es-mx/scan.html",
+      "path": "es-mx/no-puedo-escanear-codigo-qr/index.html",
+      "url": "/es-mx/no-puedo-escanear-codigo-qr/",
+      "group": "scan",
+      "lang": "es-MX",
+      "title": "No puedo escanear un código QR: 8 causas",
+      "description": "¿No puedes escanear un código QR con tu celular? Cuatro pruebas dan con la causa y ocho soluciones con fotos dicen qué cambiar. También para códigos de barras."
+    },
+    {
       "source": "pages/pt-pt/support.html",
       "path": "pt-pt/ler-qr-code-de-uma-imagem/index.html",
       "url": "/pt-pt/ler-qr-code-de-uma-imagem/",
@@ -4787,6 +5857,15 @@
       "description": "Ajuda para ler um QR code de uma imagem: formatos e tamanhos, vários códigos na mesma imagem, códigos ilegíveis, mensagens de erro e onde pôr uma questão."
     },
     {
+      "source": "pages/pt-pt/scan.html",
+      "path": "pt-pt/telemovel-nao-le-qr-code/index.html",
+      "url": "/pt-pt/telemovel-nao-le-qr-code/",
+      "group": "scan",
+      "lang": "pt-PT",
+      "title": "Telemóvel não lê QR code? 8 causas e soluções",
+      "description": "O telemóvel não lê o QR code? Quatro testes mostram a causa e oito soluções com fotografias ajudam a resolver o problema. Também para códigos de barras."
+    },
+    {
       "source": "pages/fr-ca/support.html",
       "path": "fr-ca/scanner-code-qr-image/index.html",
       "url": "/fr-ca/scanner-code-qr-image/",
@@ -4795,6 +5874,15 @@
       "nav": "Aide",
       "title": "Scanner un code QR sur une image : aide",
       "description": "De l’aide pour scanner un code QR sur une image : formats et tailles, plusieurs codes à la fois, codes illisibles, messages d’erreur et où poser une question."
+    },
+    {
+      "source": "pages/fr-ca/scan.html",
+      "path": "fr-ca/code-qr-ne-fonctionne-pas/index.html",
+      "url": "/fr-ca/code-qr-ne-fonctionne-pas/",
+      "group": "scan",
+      "lang": "fr-CA",
+      "title": "Le code QR ne fonctionne pas? 8 causes",
+      "description": "Votre code QR ne fonctionne pas ou votre cellulaire ne le lit pas? Quatre tests trouvent la cause, puis huit solutions en photos. Codes-barres aussi."
     },
     {
       "source": "pages/terms.html",
@@ -7507,6 +8595,522 @@
       "from": "integrations/browser-extension/listing/images/es_419/screenshot-4-report-1280x800.webp",
       "size": [1080, 675],
       "made": "b77de595b90339200dcfee7f5459403d5533dac20f652bd0ab62986696788869"
+    },
+    "assets/moved.webp": {
+      "from": "docs/assets/scan-problems/en/moved.webp"
+    },
+    "assets/far.webp": {
+      "from": "docs/assets/scan-problems/en/far.webp"
+    },
+    "assets/reflection.webp": {
+      "from": "docs/assets/scan-problems/en/reflection.webp"
+    },
+    "assets/covered.webp": {
+      "from": "docs/assets/scan-problems/en/covered.webp"
+    },
+    "assets/af/moved.webp": {
+      "from": "docs/assets/scan-problems/af/moved.webp"
+    },
+    "assets/af/far.webp": {
+      "from": "docs/assets/scan-problems/af/far.webp"
+    },
+    "assets/af/reflection.webp": {
+      "from": "docs/assets/scan-problems/af/reflection.webp"
+    },
+    "assets/af/covered.webp": {
+      "from": "docs/assets/scan-problems/af/covered.webp"
+    },
+    "assets/id/moved.webp": {
+      "from": "docs/assets/scan-problems/id/moved.webp"
+    },
+    "assets/id/far.webp": {
+      "from": "docs/assets/scan-problems/id/far.webp"
+    },
+    "assets/id/reflection.webp": {
+      "from": "docs/assets/scan-problems/id/reflection.webp"
+    },
+    "assets/id/covered.webp": {
+      "from": "docs/assets/scan-problems/id/covered.webp"
+    },
+    "assets/ms/moved.webp": {
+      "from": "docs/assets/scan-problems/ms/moved.webp"
+    },
+    "assets/ms/far.webp": {
+      "from": "docs/assets/scan-problems/ms/far.webp"
+    },
+    "assets/ms/reflection.webp": {
+      "from": "docs/assets/scan-problems/ms/reflection.webp"
+    },
+    "assets/ms/covered.webp": {
+      "from": "docs/assets/scan-problems/ms/covered.webp"
+    },
+    "assets/ca/moved.webp": {
+      "from": "docs/assets/scan-problems/ca/moved.webp"
+    },
+    "assets/ca/far.webp": {
+      "from": "docs/assets/scan-problems/ca/far.webp"
+    },
+    "assets/ca/reflection.webp": {
+      "from": "docs/assets/scan-problems/ca/reflection.webp"
+    },
+    "assets/ca/covered.webp": {
+      "from": "docs/assets/scan-problems/ca/covered.webp"
+    },
+    "assets/cs/moved.webp": {
+      "from": "docs/assets/scan-problems/cs/moved.webp"
+    },
+    "assets/cs/far.webp": {
+      "from": "docs/assets/scan-problems/cs/far.webp"
+    },
+    "assets/cs/reflection.webp": {
+      "from": "docs/assets/scan-problems/cs/reflection.webp"
+    },
+    "assets/cs/covered.webp": {
+      "from": "docs/assets/scan-problems/cs/covered.webp"
+    },
+    "assets/da/moved.webp": {
+      "from": "docs/assets/scan-problems/da/moved.webp"
+    },
+    "assets/da/far.webp": {
+      "from": "docs/assets/scan-problems/da/far.webp"
+    },
+    "assets/da/reflection.webp": {
+      "from": "docs/assets/scan-problems/da/reflection.webp"
+    },
+    "assets/da/covered.webp": {
+      "from": "docs/assets/scan-problems/da/covered.webp"
+    },
+    "assets/de/moved.webp": {
+      "from": "docs/assets/scan-problems/de/moved.webp"
+    },
+    "assets/de/far.webp": {
+      "from": "docs/assets/scan-problems/de/far.webp"
+    },
+    "assets/de/reflection.webp": {
+      "from": "docs/assets/scan-problems/de/reflection.webp"
+    },
+    "assets/de/covered.webp": {
+      "from": "docs/assets/scan-problems/de/covered.webp"
+    },
+    "assets/es/moved.webp": {
+      "from": "docs/assets/scan-problems/es/moved.webp"
+    },
+    "assets/es/far.webp": {
+      "from": "docs/assets/scan-problems/es/far.webp"
+    },
+    "assets/es/reflection.webp": {
+      "from": "docs/assets/scan-problems/es/reflection.webp"
+    },
+    "assets/es/covered.webp": {
+      "from": "docs/assets/scan-problems/es/covered.webp"
+    },
+    "assets/es-mx/moved.webp": {
+      "from": "docs/assets/scan-problems/es-mx/moved.webp"
+    },
+    "assets/es-mx/far.webp": {
+      "from": "docs/assets/scan-problems/es-mx/far.webp"
+    },
+    "assets/es-mx/reflection.webp": {
+      "from": "docs/assets/scan-problems/es-mx/reflection.webp"
+    },
+    "assets/es-mx/covered.webp": {
+      "from": "docs/assets/scan-problems/es-mx/covered.webp"
+    },
+    "assets/fr/moved.webp": {
+      "from": "docs/assets/scan-problems/fr/moved.webp"
+    },
+    "assets/fr/far.webp": {
+      "from": "docs/assets/scan-problems/fr/far.webp"
+    },
+    "assets/fr/reflection.webp": {
+      "from": "docs/assets/scan-problems/fr/reflection.webp"
+    },
+    "assets/fr/covered.webp": {
+      "from": "docs/assets/scan-problems/fr/covered.webp"
+    },
+    "assets/fr-ca/moved.webp": {
+      "from": "docs/assets/scan-problems/fr-ca/moved.webp"
+    },
+    "assets/fr-ca/far.webp": {
+      "from": "docs/assets/scan-problems/fr-ca/far.webp"
+    },
+    "assets/fr-ca/reflection.webp": {
+      "from": "docs/assets/scan-problems/fr-ca/reflection.webp"
+    },
+    "assets/fr-ca/covered.webp": {
+      "from": "docs/assets/scan-problems/fr-ca/covered.webp"
+    },
+    "assets/is/moved.webp": {
+      "from": "docs/assets/scan-problems/is/moved.webp"
+    },
+    "assets/is/far.webp": {
+      "from": "docs/assets/scan-problems/is/far.webp"
+    },
+    "assets/is/reflection.webp": {
+      "from": "docs/assets/scan-problems/is/reflection.webp"
+    },
+    "assets/is/covered.webp": {
+      "from": "docs/assets/scan-problems/is/covered.webp"
+    },
+    "assets/it/moved.webp": {
+      "from": "docs/assets/scan-problems/it/moved.webp"
+    },
+    "assets/it/far.webp": {
+      "from": "docs/assets/scan-problems/it/far.webp"
+    },
+    "assets/it/reflection.webp": {
+      "from": "docs/assets/scan-problems/it/reflection.webp"
+    },
+    "assets/it/covered.webp": {
+      "from": "docs/assets/scan-problems/it/covered.webp"
+    },
+    "assets/lt/moved.webp": {
+      "from": "docs/assets/scan-problems/lt/moved.webp"
+    },
+    "assets/lt/far.webp": {
+      "from": "docs/assets/scan-problems/lt/far.webp"
+    },
+    "assets/lt/reflection.webp": {
+      "from": "docs/assets/scan-problems/lt/reflection.webp"
+    },
+    "assets/lt/covered.webp": {
+      "from": "docs/assets/scan-problems/lt/covered.webp"
+    },
+    "assets/hu/moved.webp": {
+      "from": "docs/assets/scan-problems/hu/moved.webp"
+    },
+    "assets/hu/far.webp": {
+      "from": "docs/assets/scan-problems/hu/far.webp"
+    },
+    "assets/hu/reflection.webp": {
+      "from": "docs/assets/scan-problems/hu/reflection.webp"
+    },
+    "assets/hu/covered.webp": {
+      "from": "docs/assets/scan-problems/hu/covered.webp"
+    },
+    "assets/nl/moved.webp": {
+      "from": "docs/assets/scan-problems/nl/moved.webp"
+    },
+    "assets/nl/far.webp": {
+      "from": "docs/assets/scan-problems/nl/far.webp"
+    },
+    "assets/nl/reflection.webp": {
+      "from": "docs/assets/scan-problems/nl/reflection.webp"
+    },
+    "assets/nl/covered.webp": {
+      "from": "docs/assets/scan-problems/nl/covered.webp"
+    },
+    "assets/nb/moved.webp": {
+      "from": "docs/assets/scan-problems/nb/moved.webp"
+    },
+    "assets/nb/far.webp": {
+      "from": "docs/assets/scan-problems/nb/far.webp"
+    },
+    "assets/nb/reflection.webp": {
+      "from": "docs/assets/scan-problems/nb/reflection.webp"
+    },
+    "assets/nb/covered.webp": {
+      "from": "docs/assets/scan-problems/nb/covered.webp"
+    },
+    "assets/pl/moved.webp": {
+      "from": "docs/assets/scan-problems/pl/moved.webp"
+    },
+    "assets/pl/far.webp": {
+      "from": "docs/assets/scan-problems/pl/far.webp"
+    },
+    "assets/pl/reflection.webp": {
+      "from": "docs/assets/scan-problems/pl/reflection.webp"
+    },
+    "assets/pl/covered.webp": {
+      "from": "docs/assets/scan-problems/pl/covered.webp"
+    },
+    "assets/pt-br/moved.webp": {
+      "from": "docs/assets/scan-problems/pt-br/moved.webp"
+    },
+    "assets/pt-br/far.webp": {
+      "from": "docs/assets/scan-problems/pt-br/far.webp"
+    },
+    "assets/pt-br/reflection.webp": {
+      "from": "docs/assets/scan-problems/pt-br/reflection.webp"
+    },
+    "assets/pt-br/covered.webp": {
+      "from": "docs/assets/scan-problems/pt-br/covered.webp"
+    },
+    "assets/pt-pt/moved.webp": {
+      "from": "docs/assets/scan-problems/pt-pt/moved.webp"
+    },
+    "assets/pt-pt/far.webp": {
+      "from": "docs/assets/scan-problems/pt-pt/far.webp"
+    },
+    "assets/pt-pt/reflection.webp": {
+      "from": "docs/assets/scan-problems/pt-pt/reflection.webp"
+    },
+    "assets/pt-pt/covered.webp": {
+      "from": "docs/assets/scan-problems/pt-pt/covered.webp"
+    },
+    "assets/ro/moved.webp": {
+      "from": "docs/assets/scan-problems/ro/moved.webp"
+    },
+    "assets/ro/far.webp": {
+      "from": "docs/assets/scan-problems/ro/far.webp"
+    },
+    "assets/ro/reflection.webp": {
+      "from": "docs/assets/scan-problems/ro/reflection.webp"
+    },
+    "assets/ro/covered.webp": {
+      "from": "docs/assets/scan-problems/ro/covered.webp"
+    },
+    "assets/sk/moved.webp": {
+      "from": "docs/assets/scan-problems/sk/moved.webp"
+    },
+    "assets/sk/far.webp": {
+      "from": "docs/assets/scan-problems/sk/far.webp"
+    },
+    "assets/sk/reflection.webp": {
+      "from": "docs/assets/scan-problems/sk/reflection.webp"
+    },
+    "assets/sk/covered.webp": {
+      "from": "docs/assets/scan-problems/sk/covered.webp"
+    },
+    "assets/sl/moved.webp": {
+      "from": "docs/assets/scan-problems/sl/moved.webp"
+    },
+    "assets/sl/far.webp": {
+      "from": "docs/assets/scan-problems/sl/far.webp"
+    },
+    "assets/sl/reflection.webp": {
+      "from": "docs/assets/scan-problems/sl/reflection.webp"
+    },
+    "assets/sl/covered.webp": {
+      "from": "docs/assets/scan-problems/sl/covered.webp"
+    },
+    "assets/sr/moved.webp": {
+      "from": "docs/assets/scan-problems/sr/moved.webp"
+    },
+    "assets/sr/far.webp": {
+      "from": "docs/assets/scan-problems/sr/far.webp"
+    },
+    "assets/sr/reflection.webp": {
+      "from": "docs/assets/scan-problems/sr/reflection.webp"
+    },
+    "assets/sr/covered.webp": {
+      "from": "docs/assets/scan-problems/sr/covered.webp"
+    },
+    "assets/fi/moved.webp": {
+      "from": "docs/assets/scan-problems/fi/moved.webp"
+    },
+    "assets/fi/far.webp": {
+      "from": "docs/assets/scan-problems/fi/far.webp"
+    },
+    "assets/fi/reflection.webp": {
+      "from": "docs/assets/scan-problems/fi/reflection.webp"
+    },
+    "assets/fi/covered.webp": {
+      "from": "docs/assets/scan-problems/fi/covered.webp"
+    },
+    "assets/sv/moved.webp": {
+      "from": "docs/assets/scan-problems/sv/moved.webp"
+    },
+    "assets/sv/far.webp": {
+      "from": "docs/assets/scan-problems/sv/far.webp"
+    },
+    "assets/sv/reflection.webp": {
+      "from": "docs/assets/scan-problems/sv/reflection.webp"
+    },
+    "assets/sv/covered.webp": {
+      "from": "docs/assets/scan-problems/sv/covered.webp"
+    },
+    "assets/vi/moved.webp": {
+      "from": "docs/assets/scan-problems/vi/moved.webp"
+    },
+    "assets/vi/far.webp": {
+      "from": "docs/assets/scan-problems/vi/far.webp"
+    },
+    "assets/vi/reflection.webp": {
+      "from": "docs/assets/scan-problems/vi/reflection.webp"
+    },
+    "assets/vi/covered.webp": {
+      "from": "docs/assets/scan-problems/vi/covered.webp"
+    },
+    "assets/tr/moved.webp": {
+      "from": "docs/assets/scan-problems/tr/moved.webp"
+    },
+    "assets/tr/far.webp": {
+      "from": "docs/assets/scan-problems/tr/far.webp"
+    },
+    "assets/tr/reflection.webp": {
+      "from": "docs/assets/scan-problems/tr/reflection.webp"
+    },
+    "assets/tr/covered.webp": {
+      "from": "docs/assets/scan-problems/tr/covered.webp"
+    },
+    "assets/el/moved.webp": {
+      "from": "docs/assets/scan-problems/el/moved.webp"
+    },
+    "assets/el/far.webp": {
+      "from": "docs/assets/scan-problems/el/far.webp"
+    },
+    "assets/el/reflection.webp": {
+      "from": "docs/assets/scan-problems/el/reflection.webp"
+    },
+    "assets/el/covered.webp": {
+      "from": "docs/assets/scan-problems/el/covered.webp"
+    },
+    "assets/bg/moved.webp": {
+      "from": "docs/assets/scan-problems/bg/moved.webp"
+    },
+    "assets/bg/far.webp": {
+      "from": "docs/assets/scan-problems/bg/far.webp"
+    },
+    "assets/bg/reflection.webp": {
+      "from": "docs/assets/scan-problems/bg/reflection.webp"
+    },
+    "assets/bg/covered.webp": {
+      "from": "docs/assets/scan-problems/bg/covered.webp"
+    },
+    "assets/ru/moved.webp": {
+      "from": "docs/assets/scan-problems/ru/moved.webp"
+    },
+    "assets/ru/far.webp": {
+      "from": "docs/assets/scan-problems/ru/far.webp"
+    },
+    "assets/ru/reflection.webp": {
+      "from": "docs/assets/scan-problems/ru/reflection.webp"
+    },
+    "assets/ru/covered.webp": {
+      "from": "docs/assets/scan-problems/ru/covered.webp"
+    },
+    "assets/uk/moved.webp": {
+      "from": "docs/assets/scan-problems/uk/moved.webp"
+    },
+    "assets/uk/far.webp": {
+      "from": "docs/assets/scan-problems/uk/far.webp"
+    },
+    "assets/uk/reflection.webp": {
+      "from": "docs/assets/scan-problems/uk/reflection.webp"
+    },
+    "assets/uk/covered.webp": {
+      "from": "docs/assets/scan-problems/uk/covered.webp"
+    },
+    "assets/he/moved.webp": {
+      "from": "docs/assets/scan-problems/he/moved.webp"
+    },
+    "assets/he/far.webp": {
+      "from": "docs/assets/scan-problems/he/far.webp"
+    },
+    "assets/he/reflection.webp": {
+      "from": "docs/assets/scan-problems/he/reflection.webp"
+    },
+    "assets/he/covered.webp": {
+      "from": "docs/assets/scan-problems/he/covered.webp"
+    },
+    "assets/ar/moved.webp": {
+      "from": "docs/assets/scan-problems/ar/moved.webp"
+    },
+    "assets/ar/far.webp": {
+      "from": "docs/assets/scan-problems/ar/far.webp"
+    },
+    "assets/ar/reflection.webp": {
+      "from": "docs/assets/scan-problems/ar/reflection.webp"
+    },
+    "assets/ar/covered.webp": {
+      "from": "docs/assets/scan-problems/ar/covered.webp"
+    },
+    "assets/hi/moved.webp": {
+      "from": "docs/assets/scan-problems/hi/moved.webp"
+    },
+    "assets/hi/far.webp": {
+      "from": "docs/assets/scan-problems/hi/far.webp"
+    },
+    "assets/hi/reflection.webp": {
+      "from": "docs/assets/scan-problems/hi/reflection.webp"
+    },
+    "assets/hi/covered.webp": {
+      "from": "docs/assets/scan-problems/hi/covered.webp"
+    },
+    "assets/ta/moved.webp": {
+      "from": "docs/assets/scan-problems/ta/moved.webp"
+    },
+    "assets/ta/far.webp": {
+      "from": "docs/assets/scan-problems/ta/far.webp"
+    },
+    "assets/ta/reflection.webp": {
+      "from": "docs/assets/scan-problems/ta/reflection.webp"
+    },
+    "assets/ta/covered.webp": {
+      "from": "docs/assets/scan-problems/ta/covered.webp"
+    },
+    "assets/th/moved.webp": {
+      "from": "docs/assets/scan-problems/th/moved.webp"
+    },
+    "assets/th/far.webp": {
+      "from": "docs/assets/scan-problems/th/far.webp"
+    },
+    "assets/th/reflection.webp": {
+      "from": "docs/assets/scan-problems/th/reflection.webp"
+    },
+    "assets/th/covered.webp": {
+      "from": "docs/assets/scan-problems/th/covered.webp"
+    },
+    "assets/ko/moved.webp": {
+      "from": "docs/assets/scan-problems/ko/moved.webp"
+    },
+    "assets/ko/far.webp": {
+      "from": "docs/assets/scan-problems/ko/far.webp"
+    },
+    "assets/ko/reflection.webp": {
+      "from": "docs/assets/scan-problems/ko/reflection.webp"
+    },
+    "assets/ko/covered.webp": {
+      "from": "docs/assets/scan-problems/ko/covered.webp"
+    },
+    "assets/ja/moved.webp": {
+      "from": "docs/assets/scan-problems/ja/moved.webp"
+    },
+    "assets/ja/far.webp": {
+      "from": "docs/assets/scan-problems/ja/far.webp"
+    },
+    "assets/ja/reflection.webp": {
+      "from": "docs/assets/scan-problems/ja/reflection.webp"
+    },
+    "assets/ja/covered.webp": {
+      "from": "docs/assets/scan-problems/ja/covered.webp"
+    },
+    "assets/zh-cn/moved.webp": {
+      "from": "docs/assets/scan-problems/zh-cn/moved.webp"
+    },
+    "assets/zh-cn/far.webp": {
+      "from": "docs/assets/scan-problems/zh-cn/far.webp"
+    },
+    "assets/zh-cn/reflection.webp": {
+      "from": "docs/assets/scan-problems/zh-cn/reflection.webp"
+    },
+    "assets/zh-cn/covered.webp": {
+      "from": "docs/assets/scan-problems/zh-cn/covered.webp"
+    },
+    "assets/zh-tw/moved.webp": {
+      "from": "docs/assets/scan-problems/zh-tw/moved.webp"
+    },
+    "assets/zh-tw/far.webp": {
+      "from": "docs/assets/scan-problems/zh-tw/far.webp"
+    },
+    "assets/zh-tw/reflection.webp": {
+      "from": "docs/assets/scan-problems/zh-tw/reflection.webp"
+    },
+    "assets/zh-tw/covered.webp": {
+      "from": "docs/assets/scan-problems/zh-tw/covered.webp"
+    },
+    "assets/zh-hk/moved.webp": {
+      "from": "docs/assets/scan-problems/zh-hk/moved.webp"
+    },
+    "assets/zh-hk/far.webp": {
+      "from": "docs/assets/scan-problems/zh-hk/far.webp"
+    },
+    "assets/zh-hk/reflection.webp": {
+      "from": "docs/assets/scan-problems/zh-hk/reflection.webp"
+    },
+    "assets/zh-hk/covered.webp": {
+      "from": "docs/assets/scan-problems/zh-hk/covered.webp"
     }
   },
   "skill": {

@@ -276,7 +276,7 @@ Aztec kodas ne vaizdo centre arba labai pakrypęs Aztec ar PDF417 kodas kartais 
 
 ## Dažni klausimai
 
-**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Vadove yra puslapis apie [nenuskaitomus kodus](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (anglų kalba).
+**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Aštuonios priežastys su nuotraukomis: [kodėl QR kodas neveikia](https://qrcode-ai-com.github.io/lt/qr-kodas-neveikia/).
 
 **Ar galima iš vienos nuotraukos nuskaityti kelis kodus?**<br>Taip. Vienas nuskaitymas ieško visų formatų ir grąžina kiekvieną kodą su jo vieta. Jei tikitės tik tam tikrų formatų, nurodykite juos: `--formats ean13,code128`.
 

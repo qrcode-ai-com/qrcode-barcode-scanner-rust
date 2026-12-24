@@ -276,7 +276,7 @@ Un code Aztec décentré, ou un Aztec ou un PDF417 très incliné, peut échappe
 
 ## Questions fréquentes
 
-**Pourquoi aucun code n’est trouvé alors que j’en vois un ?**<br>Le plus souvent, il est trop petit, flou, coupé ou imprimé sans sa marge blanche. Reprenez la photo de plus près, bien en face, puis relancez avec `--budget-ms 0`. Le guide a une page pour [un code qui ne se lit pas](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (en anglais).
+**Pourquoi aucun code n’est trouvé alors que j’en vois un ?**<br>Le plus souvent, il est trop petit, flou, coupé ou imprimé sans sa marge blanche. Reprenez la photo de plus près, bien en face, puis relancez avec `--budget-ms 0`. Huit causes et leurs solutions, photos à l’appui : [pourquoi un QR code ne fonctionne pas](https://qrcode-ai-com.github.io/fr/qr-code-ne-fonctionne-pas/).
 
 **Peut-on lire plusieurs codes sur une seule photo ?**<br>Oui. Une lecture cherche tous les formats et renvoie chaque code avec sa position. Si vous n’attendez que certains formats, nommez-les : `--formats ean13,code128`.
 

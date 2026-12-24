@@ -276,7 +276,7 @@ Aztec-kóði sem er ekki á miðri mynd, eða mjög hallandi Aztec- eða PDF417-
 
 ## Algengar spurningar
 
-**Ég sé kóðann, af hverju finnst hann ekki?**<br>Oftast er kóðinn of lítill, óskýr, skorinn af eða prentaður án hvítrar spássíu. Taktu myndina aftur nær og beint að framan og prófaðu með `--budget-ms 0`. Í leiðbeiningunum er síða um [kóða sem ekki er hægt að skanna](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (á ensku).
+**Ég sé kóðann, af hverju finnst hann ekki?**<br>Oftast er kóðinn of lítill, óskýr, skorinn af eða prentaður án hvítrar spássíu. Taktu myndina aftur nær og beint að framan og prófaðu með `--budget-ms 0`. Átta ástæður með myndum: [af hverju QR-kóði virkar ekki](https://qrcode-ai-com.github.io/is/qr-kodi-virkar-ekki/).
 
 **Getur hann lesið marga kóða á einni mynd?**<br>Já. Ein skönnun leitar að öllum sniðum og skilar hverjum kóða með staðsetningu hans. Ef þú átt aðeins von á ákveðnum sniðum skaltu nefna þau: `--formats ean13,code128`.
 

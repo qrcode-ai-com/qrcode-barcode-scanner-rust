@@ -276,7 +276,7 @@ Un código Aztec que no está en el centro, o un Aztec o un PDF417 muy girado, p
 
 ## Preguntas frecuentes
 
-**¿Por qué no encuentra ningún código si yo veo uno?**<br>Casi siempre es demasiado pequeño, está borroso, cortado o impreso sin su margen blanco. Repite la foto más de cerca y de frente, y vuelve a probar con `--budget-ms 0`. La guía tiene una página sobre [los códigos que no se leen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (en inglés).
+**¿Por qué no encuentra ningún código si yo veo uno?**<br>Casi siempre es demasiado pequeño, está borroso, cortado o impreso sin su margen blanco. Repite la foto más de cerca y de frente, y vuelve a probar con `--budget-ms 0`. Ocho causas con fotos: [por qué no funciona un código QR](https://qrcode-ai-com.github.io/es/codigo-qr-no-funciona/).
 
 **¿Puede leer varios códigos en una sola foto?**<br>Sí. Una lectura busca todos los formatos y devuelve cada código con su posición. Si solo esperas algunos formatos, nómbralos: `--formats ean13,code128`.
 

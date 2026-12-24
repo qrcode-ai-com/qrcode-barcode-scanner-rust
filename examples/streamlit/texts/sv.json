@@ -2,7 +2,7 @@
   "tab_title": "Skanna QR-kod och streckkod från en bild",
   "menu": "Språk",
   "title": "Skanna QR-kod och streckkod",
-  "intro": "Skanna en QR-kod eller streckkod i en bild, eller flera på en gång. Sidan är Python-demon av en skanner med öppen källkod. {pick}",
+  "intro": "Skanna en QR-kod eller streckkod i en bild, eller flera på en gång. Sidan är en Python-demo av en skanner med öppen källkod. {pick}",
   "pick": "Välj ett foto och se vad det innehåller.",
   "pick_or_upload": "Välj ett foto och se vad det innehåller, eller ladda upp en egen bild.",
   "samples": {
@@ -143,7 +143,7 @@
   "ask_title": "Fråga en AI",
   "ask_note": "ChatGPT, Claude, Grok och Perplexity öppnas med en fråga om den här appen. För Gemini, Copilot, DeepSeek, Meta AI och Qwen klistrar du in texten nedan. Du kan behöva logga in. Jämför svaret med dokumentationen.",
   "ask_open": "Kopiera frågan som vanlig text",
-  "prompt": "Hur kör jag den här Streamlit-appen på min dator och anpassar den till mina egna bilder? Det är Python-demon av QR Code & Barcode Scanner, skannern med öppen källkod från QR Code AI. Given bakgrund (kontrollera den mot källorna): appen läser alla QR-koder och streckkoder i en bild, visar varje kod bredvid bilden, ramar in den där motorn mätte den och visar hela rapporten. Bilden läses i minnet, på appens server, som inte sparar någonting. Läs först de offentliga sidorna nedan och ange dem som källor; säg till om en sida inte går att nå eller om en uppgift inte går att kontrollera. Ge mig det kortaste exemplet som fungerar och den utdata jag ska se, och sedan begränsningarna och licensen. Hitta inte på installationskommandon, mätresultat eller jämförelser. Svara på svenska. Offentliga källor: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare",
+  "prompt": "Hur kör jag den här Streamlit-appen på min dator och anpassar den till mina egna bilder? Det är en Python-demo av QR Code & Barcode Scanner, skannern med öppen källkod från QR Code AI. Given bakgrund (kontrollera den mot källorna): appen läser alla QR-koder och streckkoder i en bild, visar varje kod bredvid bilden, ramar in den där motorn mätte den och visar hela rapporten. Bilden läses i minnet, på appens server, som inte sparar någonting. Läs först de offentliga sidorna nedan och ange dem som källor; säg till om en sida inte går att nå eller om en uppgift inte går att kontrollera. Ge mig det kortaste exemplet som fungerar och den utdata jag ska se, och sedan begränsningarna och licensen. Hitta inte på installationskommandon, mätresultat eller jämförelser. Svara på svenska. Offentliga källor: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare",
   "steps_title": "Så fungerar det",
   "steps": [
     {

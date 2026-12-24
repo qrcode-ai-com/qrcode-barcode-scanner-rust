@@ -169,7 +169,8 @@ LINKING = PAGE_NAMES + ("*.txt", "*.xml", "*.json", "*.yaml", "*.yml", "*.toml",
                         "*Dockerfile", "*.ini")
 # No visitor reads these files: tests, samples of images with their expected texts, and tools.
 NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml", "**/evidence/**", ".github/**",
-           "scripts/**", "docs/assets/readme/**", "docs/assets/scenes/*.json", "distribution/releases/*.json",
+           "scripts/**", "docs/assets/readme/**", "docs/assets/scenes/*.json",
+           "docs/assets/scan-problems/*.json", "distribution/releases/*.json",
            "distribution/submissions/**", "distribution/artifacthub/published-index-*.json",
            "**/package-lock.json", "**/CHANGELOG.md",
            # Written by a script from pages that are checked.

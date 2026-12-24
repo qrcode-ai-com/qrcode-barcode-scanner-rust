@@ -276,7 +276,7 @@ Un codi Aztec que no és al centre de la imatge, o un codi Aztec o PDF417 molt i
 
 ## Preguntes freqüents
 
-**Jo veig el codi, per què no el troba?**<br>Gairebé sempre és massa petit, borrós, retallat o imprès sense marge blanc. Torna a fer la foto de més a prop i ben de cara, i prova amb `--budget-ms 0`. La guia té una pàgina sobre els [codis que no s'escanegen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (en anglès).
+**Jo veig el codi, per què no el troba?**<br>Gairebé sempre és massa petit, borrós, retallat o imprès sense marge blanc. Torna a fer la foto de més a prop i ben de cara, i prova amb `--budget-ms 0`. Vuit causes amb fotos: [per què no funciona un codi QR](https://qrcode-ai-com.github.io/ca/codi-qr-no-funciona/).
 
 **Pot llegir diversos codis d'una sola foto?**<br>Sí. Un escaneig busca tots els formats i retorna cada codi amb la seva posició. Si només esperes alguns formats, digues quins: `--formats ean13,code128`.
 

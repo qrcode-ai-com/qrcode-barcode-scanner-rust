@@ -276,7 +276,7 @@ Mã Aztec nằm lệch khỏi tâm ảnh, hoặc mã Aztec và PDF417 bị nghi�
 
 ## Câu hỏi thường gặp
 
-**Tôi nhìn thấy mã, sao công cụ không tìm ra?**<br>Thường là do mã quá nhỏ, bị nhòe, bị cắt mất một phần hoặc được in thiếu lề trắng. Hãy chụp lại gần hơn, vuông góc với mã, rồi chạy lại với `--budget-ms 0`. Trang hướng dẫn có một bài về [mã không quét được](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (bằng tiếng Anh).
+**Tôi nhìn thấy mã, sao công cụ không tìm ra?**<br>Thường là do mã quá nhỏ, bị nhòe, bị cắt mất một phần hoặc được in thiếu lề trắng. Hãy chụp lại gần hơn, vuông góc với mã, rồi chạy lại với `--budget-ms 0`. Tám nguyên nhân kèm ảnh: [vì sao điện thoại không quét được mã QR](https://qrcode-ai-com.github.io/vi/dien-thoai-khong-quet-duoc-ma-qr/).
 
 **Có đọc được nhiều mã trong một ảnh không?**<br>Có. Mỗi lần quét tìm mọi định dạng và trả về từng mã kèm vị trí. Nếu chỉ cần vài định dạng, hãy nêu tên: `--formats ean13,code128`.
 

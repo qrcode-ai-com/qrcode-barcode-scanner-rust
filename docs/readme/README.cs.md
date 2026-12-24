@@ -276,7 +276,7 @@ Kód Aztec mimo střed snímku, případně hodně nakloněný Aztec nebo PDF417
 
 ## Časté otázky
 
-**Kód vidím, proč ho čtečka nenajde?**<br>Většinou je moc malý, rozmazaný, oříznutý nebo vytištěný bez bílého okraje. Vyfoťte ho znovu zblízka a přímo zepředu a zkuste to s `--budget-ms 0`. Příručka má stránku o [kódech, které nejdou naskenovat](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (anglicky).
+**Kód vidím, proč ho čtečka nenajde?**<br>Většinou je moc malý, rozmazaný, oříznutý nebo vytištěný bez bílého okraje. Vyfoťte ho znovu zblízka a přímo zepředu a zkuste to s `--budget-ms 0`. Osm příčin na fotkách: [proč QR kód nefunguje](https://qrcode-ai-com.github.io/cs/qr-kod-nefunguje/).
 
 **Přečte víc kódů z jedné fotky?**<br>Ano. Jedno skenování hledá všechny formáty a vrátí každý kód s jeho polohou. Pokud čekáte jen některé formáty, vyjmenujte je: `--formats ean13,code128`.
 

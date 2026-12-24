@@ -276,7 +276,7 @@ Een Aztec-code die niet in het midden van de afbeelding staat, of een Aztec-code
 
 ## Veelgestelde vragen
 
-**Ik zie de code, waarom vindt de scanner hem niet?**<br>Meestal is de code te klein, onscherp, afgesneden of zonder witte rand gedrukt. Maak de foto opnieuw, dichterbij en recht van voren, en probeer het nog eens met `--budget-ms 0`. De handleiding heeft een pagina over [codes die niet scannen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in het Engels).
+**Ik zie de code, waarom vindt de scanner hem niet?**<br>Meestal is de code te klein, onscherp, afgesneden of zonder witte rand gedrukt. Maak de foto opnieuw, dichterbij en recht van voren, en probeer het nog eens met `--budget-ms 0`. Acht oorzaken met foto’s: [waarom een QR-code niet werkt](https://qrcode-ai-com.github.io/nl/qr-code-werkt-niet/).
 
 **Kan hij meerdere codes uit één foto lezen?**<br>Ja. Eén scan zoekt naar alle types en geeft elke code met zijn plek. Verwacht je alleen bepaalde types, noem ze dan: `--formats ean13,code128`.
 

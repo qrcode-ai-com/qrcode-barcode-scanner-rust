@@ -276,7 +276,7 @@ Ein Aztec-Code außerhalb der Bildmitte oder ein stark gedrehter Aztec- oder PDF
 
 ## Häufige Fragen
 
-**Warum wird kein Code gefunden, obwohl ich einen sehe?**<br>Meistens ist er zu klein, unscharf, abgeschnitten oder ohne weißen Rand gedruckt. Mach das Foto noch einmal, näher und gerade von vorn, und starte mit `--budget-ms 0`. Mehr dazu auf der Seite [Code lässt sich nicht scannen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (auf Englisch).
+**Warum wird kein Code gefunden, obwohl ich einen sehe?**<br>Meistens ist er zu klein, unscharf, abgeschnitten oder ohne weißen Rand gedruckt. Mach das Foto noch einmal, näher und gerade von vorn, und starte mit `--budget-ms 0`. Acht Ursachen mit Bildern: [warum ein QR-Code nicht funktioniert](https://qrcode-ai-com.github.io/de/qr-code-funktioniert-nicht/).
 
 **Kann ich mehrere Codes auf einem Foto lesen?**<br>Ja. Ein Scan sucht alle Formate und liefert jeden Code mit seiner Position. Brauchst du nur bestimmte Formate, nenne sie: `--formats ean13,code128`.
 

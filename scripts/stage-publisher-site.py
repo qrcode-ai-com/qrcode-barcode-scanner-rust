@@ -765,13 +765,14 @@ def engine_urls(urls, commit, root):
     return found & urls
 
 
-@functools.lru_cache(maxsize=None)
+@functools.lru_cache(maxsize=4)
+def paths(commit, root):
+    """Every file and folder of COMMIT."""
+    return frozenset(git("ls-tree", "-r", "-t", "-z", "--name-only", commit, root=root).decode().split("\0")) - {""}
+
+
 def exists(commit, path, root):
-    try:
-        git("cat-file", "-e", f"{commit}:{path}", root=root)
-    except subprocess.CalledProcessError:
-        return False
-    return True
+    return path.rstrip("/") in paths(commit, root)
 
 
 @functools.lru_cache(maxsize=None)

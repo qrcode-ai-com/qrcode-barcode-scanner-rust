@@ -278,7 +278,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## 常见问题
 
-**明明能看到码，为什么找不到？**<br>多半是因为码太小、模糊、被裁掉一部分，或者印刷时四周没有留白。请靠近一些，从正面重新拍摄，再加上 `--budget-ms 0` 试一次。指南里有一页专门讲[扫不出来的码](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英文）。
+**明明能看到码，为什么找不到？**<br>多半是因为码太小、模糊、被裁掉一部分，或者印刷时四周没有留白。请靠近一些，从正面重新拍摄，再加上 `--budget-ms 0` 试一次。八个原因，附照片：[二维码为什么扫不出来](https://qrcode-ai-com.github.io/zh-cn/qr-code-not-scanning/)。
 
 **一张照片能读取多个码吗？**<br>能。每次扫描都会查找所有格式，并返回每个码及其位置。如果只需要某几种格式，请写出名称：`--formats ean13,code128`。
 

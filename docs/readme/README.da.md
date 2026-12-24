@@ -276,7 +276,7 @@ En Aztec-kode uden for midten af billedet, eller en meget skrå Aztec- eller PDF
 
 ## Ofte stillede spørgsmål
 
-**Jeg kan se koden, så hvorfor bliver den ikke fundet?**<br>Som regel er koden for lille, uskarp, skåret af eller trykt uden hvid margen. Tag fotoet igen tættere på og lige forfra, og prøv med `--budget-ms 0`. Guiden har en side om [koder, der ikke kan scannes](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (på engelsk).
+**Jeg kan se koden, så hvorfor bliver den ikke fundet?**<br>Som regel er koden for lille, uskarp, skåret af eller trykt uden hvid margen. Tag fotoet igen tættere på og lige forfra, og prøv med `--budget-ms 0`. Otte årsager med fotos: [derfor virker en QR-kode ikke](https://qrcode-ai-com.github.io/da/qr-kode-virker-ikke/).
 
 **Kan den læse flere koder på ét foto?**<br>Ja. Én scanning leder efter alle formater og giver hver kode med dens placering. Forventer du kun bestemte formater, så nævn dem: `--formats ean13,code128`.
 

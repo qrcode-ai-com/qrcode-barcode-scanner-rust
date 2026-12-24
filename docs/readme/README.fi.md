@@ -276,7 +276,7 @@ Kuvan keskikohdasta sivussa oleva Aztec-koodi tai hyvin vino Aztec- tai PDF417-k
 
 ## Usein kysyttyä
 
-**Näen koodin, miksi lukija ei löydä sitä?**<br>Useimmiten koodi on liian pieni, epätarkka, rajautunut osittain pois tai painettu ilman valkoista reunusta. Ota kuva uudelleen lähempää ja suoraan edestä ja kokeile valintaa `--budget-ms 0`. Oppaassa on sivu [koodeista, joita ei saa luettua](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (englanniksi).
+**Näen koodin, miksi lukija ei löydä sitä?**<br>Useimmiten koodi on liian pieni, epätarkka, rajautunut osittain pois tai painettu ilman valkoista reunusta. Ota kuva uudelleen lähempää ja suoraan edestä ja kokeile valintaa `--budget-ms 0`. Kahdeksan syytä kuvineen: [miksi QR-koodi ei toimi](https://qrcode-ai-com.github.io/fi/qr-koodi-ei-toimi/).
 
 **Voiko yhdestä kuvasta lukea monta koodia?**<br>Kyllä. Yksi lukukerta etsii kaikkia muotoja ja palauttaa jokaisen koodin sijainteineen. Jos odotat vain tiettyjä muotoja, nimeä ne: `--formats ean13,code128`.
 

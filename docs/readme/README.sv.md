@@ -276,7 +276,7 @@ En Aztec-kod som inte ligger mitt i bilden, eller en Aztec-kod eller PDF417 som 
 
 ## Vanliga frågor
 
-**Jag ser ju koden, varför hittas den inte?**<br>Oftast är koden för liten, suddig, beskuren eller tryckt utan vit marginal. Ta om fotot närmare och rakt framifrån, och prova igen med `--budget-ms 0`. I guiden finns en sida om [koder som inte går att skanna](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (på engelska).
+**Jag ser ju koden, varför hittas den inte?**<br>Oftast är koden för liten, suddig, beskuren eller tryckt utan vit marginal. Ta om fotot närmare och rakt framifrån, och prova igen med `--budget-ms 0`. Åtta orsaker med foton: [därför går det inte att skanna en QR-kod](https://qrcode-ai-com.github.io/sv/kan-inte-skanna-qr-kod/).
 
 **Kan den läsa flera koder i ett och samma foto?**<br>Ja. En skanning letar efter alla format och ger varje kod med dess läge. Väntar du dig bara vissa format anger du deras namn: `--formats ean13,code128`.
 

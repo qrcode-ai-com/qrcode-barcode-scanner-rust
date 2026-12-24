@@ -276,7 +276,7 @@ Un cod Aztec care nu se află în centrul imaginii, precum și un Aztec sau un P
 
 ## Întrebări frecvente
 
-**Văd codul, de ce nu este găsit?**<br>De cele mai multe ori codul este prea mic, neclar, tăiat sau tipărit fără margine albă. Fă din nou fotografia, mai de aproape și drept din față, apoi încearcă cu `--budget-ms 0`. Ghidul are o pagină despre [codurile care nu se scanează](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (în engleză).
+**Văd codul, de ce nu este găsit?**<br>De cele mai multe ori codul este prea mic, neclar, tăiat sau tipărit fără margine albă. Fă din nou fotografia, mai de aproape și drept din față, apoi încearcă cu `--budget-ms 0`. Opt cauze cu poze: [de ce nu funcționează un cod QR](https://qrcode-ai-com.github.io/ro/codul-qr-nu-functioneaza/).
 
 **Poate citi mai multe coduri dintr-o singură fotografie?**<br>Da. O scanare caută toate formatele și întoarce fiecare cod cu poziția lui. Dacă aștepți doar anumite formate, numește-le: `--formats ean13,code128`.
 

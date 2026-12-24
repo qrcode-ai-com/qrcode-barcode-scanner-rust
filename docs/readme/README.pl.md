@@ -276,7 +276,7 @@ Skaner może nie znaleźć kodu Aztec, który nie leży na środku obrazu, albo 
 
 ## Częste pytania
 
-**Widzę kod, a skaner go nie znajduje. Dlaczego?**<br>Najczęściej kod jest za mały, rozmazany, ucięty albo wydrukowany bez białego marginesu. Zrób zdjęcie z bliska i na wprost, a potem spróbuj ponownie z opcją `--budget-ms 0`. W przewodniku jest strona o [kodach, które się nie skanują](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (po angielsku).
+**Widzę kod, a skaner go nie znajduje. Dlaczego?**<br>Najczęściej kod jest za mały, rozmazany, ucięty albo wydrukowany bez białego marginesu. Zrób zdjęcie z bliska i na wprost, a potem spróbuj ponownie z opcją `--budget-ms 0`. Osiem przyczyn na zdjęciach: [dlaczego kod QR nie działa](https://qrcode-ai-com.github.io/pl/kod-qr-nie-dziala/).
 
 **Czy odczyta kilka kodów z jednego zdjęcia?**<br>Tak. Jedno skanowanie szuka wszystkich formatów i zwraca każdy kod wraz z położeniem. Jeśli interesują Cię tylko niektóre formaty, podaj ich nazwy: `--formats ean13,code128`.
 

@@ -1,0 +1,66 @@
+<h1>QR코드 인식이 안 될 때: 원인과 해결 방법</h1>
+<p class="lead">QR코드 인식이 안 되는 이유는 대개 단순합니다. 사진이 흐리거나, 빛이 반사되거나, 모서리가 가려졌거나, 잉크가 너무 연한 경우입니다. 먼저 네 가지 테스트로 어디가 문제인지 찾고, 여덟 가지 원인에서 무엇을 고칠지 확인하세요.</p>
+
+<h2 id="tests">원인을 찾는 네 가지 테스트</h2>
+<ol>
+<li><strong>같은 휴대폰으로 다른 코드를 스캔해 보세요.</strong> 그것도 안 되나요? 휴대폰 문제입니다. 렌즈를 닦고 설정에서 카메라 사용을 허용하세요.</li>
+<li><strong>다른 휴대폰으로 같은 코드를 스캔해 보세요.</strong> 이번에는 되나요? 코드는 정상입니다. 처음 쓴 휴대폰을 점검하세요.</li>
+<li><strong>손으로 코드에 그늘을 만들어 보세요.</strong> 이제 스캔되나요? 반사된 빛이 코드를 가리고 있었습니다.</li>
+<li><strong>화면에 나온 텍스트를 한 글자씩 읽어 보세요.</strong> 텍스트는 보이는데 페이지가 열리지 않나요? 코드는 정상이고 링크가 잘못된 것입니다.</li>
+</ol>
+<p>옆에 다른 휴대폰이 없나요? 코드를 사진으로 찍은 다음 브라우저에서 <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">이미지 속 QR코드를 스캔</a>하거나 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">온라인으로 바코드를 스캔</a>하세요.</p>
+
+<h2 id="now">바로 해결할 수 있는 다섯 가지 원인</h2>
+<p>그림마다 같은 사진이 두 번 나옵니다. X 표시가 있는 사진에서는 저희 스캐너가 QR코드를 찾지 못합니다. 체크 표시가 있는 사진에서는 텍스트를 읽어 냅니다.</p>
+<h3>손이 흔들렸을 때</h3>
+<figure class="sample">
+<img {{scan_moved}}>
+<figcaption><p>두 손으로 휴대폰을 잡고 화면이 선명해지도록 1초만 기다리세요. 어두운 곳이라면 조명을 켜세요.</p></figcaption>
+</figure>
+<h3>휴대폰이 너무 멀리 있을 때</h3>
+<figure class="sample">
+<img {{scan_far}} loading="lazy">
+<figcaption><p>코드가 화면의 절반쯤 찰 때까지 가까이 가세요. 허리를 숙여야 스캔이 된다면, 그 자리에 두기에는 코드가 너무 작은 것입니다.</p></figcaption>
+</figure>
+<h3>빛이 반사되어 일부가 안 보일 때</h3>
+<figure class="sample">
+<img {{scan_reflection}} loading="lazy">
+<figcaption><p>옆으로 한 걸음 옮기거나 카드를 기울이세요. 다음에 인쇄할 때는 무광 용지를 고르세요.</p></figcaption>
+</figure>
+<h3>테이프, 손가락, 얼룩에 가려졌을 때</h3>
+<figure class="sample">
+<img {{scan_covered}} loading="lazy">
+<figcaption><p>모서리에 있는 큰 사각형 세 개부터 보이게 하세요. 스캐너는 이 사각형으로 QR코드를 찾습니다. 이 라벨의 바코드는 두 사진에서 모두 읽힙니다. 코드마다 따로 읽기 때문입니다.</p></figcaption>
+</figure>
+<h3>표면이 둥글 때</h3>
+<p>코드 전체가 보일 때까지 물건을 돌리거나 라벨을 평평하게 펴세요. 캔이나 튜브라면 바코드를 둘레 방향이 아니라 길이 방향으로 인쇄하세요.</p>
+
+<h2 id="print">인쇄하기 전에 고칠 세 가지 원인</h2>
+<ul>
+<li><strong>여백이 없습니다.</strong> 코드 둘레를 빈 공간으로 남겨 두세요. 테두리, 글자, 그림이 코드에 닿기만 해도 스캔이 안 될 수 있습니다.</li>
+<li><strong>잉크가 너무 연합니다.</strong> 아주 밝은 배경에 아주 진한 색을 쓰세요.</li>
+<li><strong>색이 반전되어 있습니다.</strong> 어두운 배경에 놓인 밝은 코드는 읽는 기기도 있고 읽지 못하는 기기도 있습니다. 밝은 배경에 어두운 막대를 쓰세요. 상품이라면 더욱 그렇습니다.</li>
+</ul>
+<p>실제 크기로 한 장만 인쇄한 다음, 코드를 사용할 장소에서 휴대폰 두 대로 스캔해 보세요.</p>
+
+<h2 id="barcode">바코드 스캔이 안 될 때</h2>
+<p>바코드를 정면에서 찍고, 모든 막대와 함께 양옆의 흰 여백도 조금 들어오게 하세요. 끝이 잘렸거나 막대 하나가 위에서 아래까지 지워진 바코드는 숫자 일부가 사라진 상태입니다.</p>
+<p>그래도 안 되면 바코드 아래에 인쇄된 숫자를 입력하세요. 휴대폰 카메라는 QR코드만 읽는 경우가 많습니다. 상품에는 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">바코드를 읽는 앱</a>을 쓰세요.</p>
+
+<h2 id="phone">휴대폰에서 QR코드 스캔이 안 될 때</h2>
+<ul>
+<li><strong>iPhone에서:</strong> 카메라를 열고 사진 모드에서 화면 하단에 나타나는 링크를 탭하세요. 제어 센터의 “코드 스캔”에서는 손전등도 켤 수 있습니다.</li>
+<li><strong>Android에서:</strong> 카메라 기능은 제조사마다 다릅니다. 아무것도 나타나지 않으면 <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">QR코드를 읽는 앱</a>을 써 보세요.</li>
+<li><strong>받은 이미지에 코드가 있을 때:</strong> <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">온라인 QR코드 스캐너</a>에서 그 이미지를 여세요. 인쇄하지 않아도 됩니다.</li>
+</ul>
+
+<h2 id="link">스캔은 되는데 페이지가 열리지 않을 때</h2>
+<p>코드는 정상입니다. 주소를 확인하세요. 오타, 삭제된 페이지, 만료된 링크는 종이만 봐서는 알 수 없습니다. 직접 관리하는 주소라면 페이지를 고치거나 코드를 다시 만드세요. 모르는 사이트라면 링크를 열지 마세요.</p>
+
+<h2 id="again">코드를 다시 만들고 확인하기</h2>
+<ul>
+<li>깨끗한 파일로 다시 만들기: <a href="https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0">QR코드 생성기</a> 또는 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0">바코드 생성기</a></li>
+<li>인쇄하기 전에 읽어 보기: <a {{demo}}>스캐너 데모</a>에서 이미지를 열면 찾은 텍스트가 브라우저에 모두 나타납니다</li>
+<li>쓰고 있는 도구에서 코드 읽기: <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">QR코드 연동 안내</a>와 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">바코드 연동 안내</a></li>
+</ul>
+<p>이 페이지는 <a href="https://qrcode-ai.com/ko-KR">QR Code AI</a>에서 운영합니다. 형식과 오류 메시지는 <a href="/ko/scan-qr-code-help/">도움말</a>에, 사진 속 코드를 읽는 방법은 <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ko">그림으로 보는 안내서</a>에 있습니다.</p>

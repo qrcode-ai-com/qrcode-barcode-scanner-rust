@@ -298,7 +298,7 @@ paths = ["examples/**", "binder/requirements.txt", ".github/workflows/demos.yml"
 
 [[file]]
 held = "the sample pictures: the scanner that measured their scores and positions, moved when they are scanned again"
-paths = ["docs/assets/scenes/**", "docs/assets/samples/**"]
+paths = ["docs/assets/scenes/**", "docs/assets/samples/**", "docs/assets/scan-problems/**"]
 
 [[file]]
 held = "the JitPack build of a tag, judged by its consumer"

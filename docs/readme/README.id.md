@@ -276,7 +276,7 @@ Kode Aztec yang tidak berada di tengah gambar, atau Aztec dan PDF417 yang sangat
 
 ## Pertanyaan umum
 
-**Mengapa tidak ada kode yang ditemukan, padahal saya melihatnya?**<br>Biasanya karena kodenya terlalu kecil, buram, terpotong, atau dicetak tanpa margin putih. Foto ulang dari jarak lebih dekat dan tegak lurus, lalu jalankan lagi dengan `--budget-ms 0`. Di panduan ada halaman khusus tentang [kode yang tidak terbaca](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (dalam bahasa Inggris).
+**Mengapa tidak ada kode yang ditemukan, padahal saya melihatnya?**<br>Biasanya karena kodenya terlalu kecil, buram, terpotong, atau dicetak tanpa margin putih. Foto ulang dari jarak lebih dekat dan tegak lurus, lalu jalankan lagi dengan `--budget-ms 0`. Delapan penyebab dengan foto: [kenapa barcode dan QR code tidak bisa di-scan](https://qrcode-ai-com.github.io/id/barcode-tidak-bisa-di-scan/).
 
 **Bisakah membaca beberapa kode dalam satu foto?**<br>Bisa. Satu kali scan mencari semua format dan memberikan setiap kode beserta posisinya. Jika Anda hanya memerlukan format tertentu, sebutkan namanya: `--formats ean13,code128`.
 

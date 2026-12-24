@@ -276,7 +276,7 @@ Görselin ortasında olmayan bir Aztec kodu ya da çok eğik duran bir Aztec vey
 
 ## Sık sorulan sorular
 
-**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Kılavuzda [okunmayan kodlar](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) için bir sayfa var (İngilizce).
+**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Fotoğraflarla sekiz neden: [telefon karekodu neden okumaz](https://qrcode-ai-com.github.io/tr/telefon-karekod-okumuyor/).
 
 **Tek fotoğraftan birden çok kod okunabilir mi?**<br>Evet. Tek okumada bütün biçimler aranır ve her kod konumuyla birlikte verilir. Yalnızca belirli biçimleri bekliyorsanız adlarını yazın: `--formats ean13,code128`.
 

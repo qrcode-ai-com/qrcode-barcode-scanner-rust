@@ -276,7 +276,7 @@ Die metings volg die beginsels van die standaard ISO 15415 en vervang nie 'n ser
 
 ## Vrae wat dikwels gevra word
 
-**Ek sien die kode, hoekom word dit nie gevind nie?**<br>Gewoonlik is die kode te klein, vaag, afgesny of sonder 'n wit rand gedruk. Neem die foto weer van nader en reg van voor, en probeer met `--budget-ms 0`. Die gids het 'n bladsy oor [kodes wat nie skandeer nie](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in Engels).
+**Ek sien die kode, hoekom word dit nie gevind nie?**<br>Gewoonlik is die kode te klein, vaag, afgesny of sonder 'n wit rand gedruk. Neem die foto weer van nader en reg van voor, en probeer met `--budget-ms 0`. Agt oorsake met foto's: [hoekom 'n QR-kode nie werk nie](https://qrcode-ai-com.github.io/af/qr-kode-werk-nie/).
 
 **Kan dit verskeie kodes op een foto lees?**<br>Ja. Een skandering soek na al die formate en gee elke kode met sy plek terug. As jy net sekere formate verwag, noem hulle: `--formats ean13,code128`.
 
