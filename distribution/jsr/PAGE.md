@@ -24,10 +24,10 @@ Deno can also import it by its full name, with nothing to add, as below. For a w
 
 ## Scan an image with Deno
 
-Download a label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Save this as `scan.js`:
@@ -44,7 +44,7 @@ for (const code of report.detections) console.log(code.symbology, code.content.t
 Run it:
 
 ```sh
-deno run --allow-read --allow-net=jsr.io scan.js label.png
+deno run --allow-read --allow-net=jsr.io scan.js label.jpg
 ```
 
 It prints both codes:
@@ -105,7 +105,7 @@ The WebAssembly file is the same, byte for byte, as in the npm package `@qrcode-
 
 ## Guides
 
-The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) explain every option and every field of the report. To compare a result, open the same image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or make a test code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists each version. Questions and bugs go to [GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) explain every option and every field of the report. To compare a result, open the same image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or make a test code with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). On a phone, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) read the same printed codes without a line of code. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists each version. Questions and bugs go to [GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## License
 

@@ -202,9 +202,9 @@
       "made": "08c7fc778cf34951cf1a665a31fa8b171a01a820a7c042a485480189dea7706d"
     },
     "assets/agents.webp": {
-      "from": "integrations/agent-plugin/assets/amp/mixed.webp",
+      "from": "docs/assets/brand/assistant-parcel.webp",
       "size": [720, 450],
-      "made": "e7dd2a9e6a4786df33c9bce193b0959de737745afe478be01bbd866f523474e7"
+      "made": "7288e6cac01176cc9ca988702ece001ac8ee301a8bc88a5c04d6cf4dea8944e6"
     },
     "assets/http.webp": {
       "from": "distribution/http/media/upload-page.webp",

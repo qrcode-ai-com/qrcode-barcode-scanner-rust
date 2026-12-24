@@ -512,7 +512,7 @@ runs it on Linux x64 with Node.js 22 and 24, before and after publication.
 
 ## License and maintainers
 
-Created and maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**,
+Created and maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US),
 a product of **SuperNovae Studio**. Adapter 0.4.1 is distributed under the
 **MIT License**; see [LICENSE](LICENSE). The engine it installs is
 `MIT AND Apache-2.0` and ships its own license files and the GS1 `NOTICE`.

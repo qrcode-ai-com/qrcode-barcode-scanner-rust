@@ -41,9 +41,10 @@ export async function until(what, probe, timeout = 60_000) {
 /**
  * Install VSIX in the editor CODE, with everything it writes under ROOT, and give its version, the
  * folder of its extensions and its light and dark default themes. CODE is the editor's executable:
- * VSCode-linux-x64/code, or Visual Studio Code.app/Contents/MacOS/Code.
+ * VSCode-linux-x64/code, or Visual Studio Code.app/Contents/MacOS/Code. PACKS are the VSIX files of
+ * language packs to install too.
  */
-export function installEditor(code, vsix, root, manifest) {
+export function installEditor(code, vsix, root, manifest, packs = []) {
   const extensions = join(root, 'extensions');
   // The editor's own command line installs the VSIX, as a user or a provisioning script would.
   const resources = process.platform === 'darwin' ? resolve(dirname(code), '..', 'Resources', 'app') : null;
@@ -51,7 +52,7 @@ export function installEditor(code, vsix, root, manifest) {
   const listed = (args) => execFileSync(cli, [...args, '--extensions-dir', extensions, '--user-data-dir', join(root, 'cli')], {
     encoding: 'utf8', env: { ...process.env, DONT_PROMPT_WSL_INSTALL: '1' },
   });
-  listed(['--install-extension', vsix]);
+  for (const file of [vsix, ...packs]) listed(['--install-extension', file]);
   const identifier = `${manifest.publisher}.${manifest.name}@${manifest.version}`;
   assert.ok(listed(['--list-extensions', '--show-versions']).split(/\r?\n/).includes(identifier), `${identifier} is installed`);
   const version = listed(['--version']).split(/\r?\n/)[0];
@@ -72,10 +73,11 @@ function defaultThemes(resources) {
 
 /**
  * Open WORKSPACE in a new profile of the installed EDITOR. `size` is the page the editor draws and
- * `scale` its device scale; without them, the page is the window's.
+ * `scale` its device scale; without them, the page is the window's. `locale` is the display
+ * language, whose language pack is installed: a new profile speaks it from its second start.
  */
-export async function openEditor(editor, workspace, { root, theme, settings = {}, size, scale = 1 }) {
-  const profile = join(root, `profile-${theme}`);
+export async function openEditor(editor, workspace, { root, theme, settings = {}, size, scale = 1, locale = null }) {
+  const profile = join(root, `profile-${locale ?? theme}`);
   mkdirSync(join(profile, 'User'), { recursive: true });
   // Menus drawn by the page instead of the system, no welcome page, no assistant, no network use.
   writeFileSync(join(profile, 'User', 'settings.json'), JSON.stringify({
@@ -94,6 +96,7 @@ export async function openEditor(editor, workspace, { root, theme, settings = {}
     workspace, '--user-data-dir', profile, '--extensions-dir', editor.extensions, `--remote-debugging-port=${port}`,
     '--no-sandbox', '--disable-gpu', '--skip-welcome', '--skip-release-notes', '--disable-workspace-trust',
     '--disable-telemetry', '--disable-updates', '--password-store=basic', '--window-size=1280,800',
+    ...(locale ? [`--locale=${locale}`] : []),
     // A window behind another one keeps drawing.
     '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling',
   ];
@@ -186,25 +189,25 @@ async function connect(address) {
   return { send, socket };
 }
 
-/** Right-click NAME in the Explorer, LOWER pixels below the middle of its row, and wait for the extension's menu item. */
-export async function openMenu(editor, name, lower = 0) {
+/** Right-click NAME in the Explorer, LOWER pixels below the middle of its row, and wait for the extension's MENU item. */
+export async function openMenu(editor, name, lower = 0, menu = MENU) {
   const { x, y } = await until(`${name} in the Explorer`, () => editor.find(ROW, name));
   await editor.mouse({ x, y: y + lower }, 'right');
-  return until(`the menu item ${MENU}`, () => editor.find('.monaco-menu .action-item', MENU));
+  return until(`the menu item ${menu}`, () => editor.find('.monaco-menu .action-item', menu));
 }
 
 /** Right-click NAME in the Explorer and choose the extension's menu item. */
-export async function scan(editor, name) {
+export async function scan(editor, name, menu = MENU) {
   // The editor ignores a press that comes too soon after its menu opened, and the menu stays open:
   // press again until it is gone.
-  await openMenu(editor, name);
-  await until(`the menu to close on ${MENU}`, async () => {
-    const place = await editor.find('.monaco-menu .action-item', MENU);
+  await openMenu(editor, name, 0, menu);
+  await until(`the menu to close on ${menu}`, async () => {
+    const place = await editor.find('.monaco-menu .action-item', menu);
     if (!place) return true;
     await sleep(300);
     await editor.mouse(place);
     await sleep(300);
-    return !(await editor.find('.monaco-menu .action-item', MENU));
+    return !(await editor.find('.monaco-menu .action-item', menu));
   });
 }
 

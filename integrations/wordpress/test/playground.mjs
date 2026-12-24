@@ -1,6 +1,6 @@
 // The plugin zip on a new WordPress site, installed and removed the way a site owner does it.
 //
-//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.4.zip] [--wp latest]
+//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.5.zip] [--wp latest]
 //       [--php 8.3] [--out build/acceptance] [--port 9400] [--screenshots DIR] [--headed]
 //
 // It starts WordPress Playground (WordPress on PHP compiled to WebAssembly, with SQLite) with
@@ -13,7 +13,7 @@
 //              cut PNG and a text file are refused as unreadable, a BMP image as unsupported
 //   phone      the same label at 390 px wide: both codes, and nothing wider than the screen
 //   shortcode  a page with [qrcode_barcode_scanner profile="fast"]: the three mixed scans
-//   credit     a block with the credit line turned on shows the six QR Code AI links
+//   credit     a block with the credit line turned on shows the nine QR Code AI links
 //   remove     Deactivate, then Delete; the plugin's files answer 404 and no option is left
 // Each scanner's reports are written as fast.json, frame.json and full.json, with page.json, under
 // OUT/block, OUT/shortcode and OUT/credit (page.json only), in the shape of the engine's
@@ -343,7 +343,7 @@ try {
     wp.data.dispatch('core/block-editor').updateBlockAttributes(id, { showCredit: true });
   });
   await canvas.locator('.qrbs__credit').waitFor();
-  check(/QR code scanner and a barcode scanner/.test(await canvas.locator('.qrbs__credit').innerText()),
+  check(/^Open-source scanner by QR Code AI, also online as a QR code scanner and a barcode scanner,/.test(await canvas.locator('.qrbs__credit').innerText()),
     'editor: the credit line shows when it is turned on');
   // The same block in a column of 200 px, as in the editor of a sidebar.
   const narrow = await drawn.evaluate((root) => {
@@ -487,7 +487,8 @@ try {
   // -------------------------------------------------------------- the credit line
   await visit.goto(created.credit);
   const creditLinks = await visit.$$eval('[data-qrbs-root] .qrbs__credit a', (links) => links.map((link) => link.href));
-  check(creditLinks.length === 6, 'credit: the credit line shows six links when turned on', creditLinks);
+  check(new Set(creditLinks).size === 9 && creditLinks.every((href) => href.startsWith('https://qrcode-ai.com/en-US')),
+    'credit: the credit line shows nine links when turned on', creditLinks);
   // The page names its engine once loaded: one scan loads it.
   await visit.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(fixture);
   await waitFinished(visit, 0);

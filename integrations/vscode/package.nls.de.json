@@ -1,0 +1,10 @@
+{
+  "displayName": "QR-Code-Scanner & Barcode-Scanner",
+  "description": "QR-Codes und Barcodes in den Bilddateien Ihres Arbeitsbereichs lesen: Bild mit der rechten Maustaste anklicken, genauen Text lesen und kopieren. Funktioniert offline und ohne Konto.",
+  "command.scan.title": "QR-Codes und Barcodes scannen",
+  "setting.profile.description": "Das Profil der Engine für jeden Scan.",
+  "setting.profile.full": "Alle Dekodierschritte und die vollständige Bewertung der Scanqualität. Standard der Engine.",
+  "setting.profile.fast": "Weniger Dekodierschritte und eine verkürzte Bewertung der Scanqualität.",
+  "setting.profile.frame": "Nur Dekodierung, mit den Schritten für Kamerabilder. Keine Bewertung der Scanqualität.",
+  "setting.budgetMs.description": "Zeitlimit für einen Scan, in Millisekunden. Lassen Sie das Feld leer, damit das Limit des Profils gilt (4000 für `full`, 800 für `fast`, 80 für `frame`). Mit `0` läuft der Scan ohne Limit."
+}

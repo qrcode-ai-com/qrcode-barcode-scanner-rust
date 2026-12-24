@@ -37,12 +37,12 @@ stores no publishing token.
 # in a clean engine checkout, at the commit to publish
 node integrations/vscode/scripts/stage-distribution.mjs stage --out /tmp/vscode-lane
 # copy /tmp/vscode-lane over a clean checkout of this repository, review, commit, then
-git tag vscode-v0.1.7 && git push origin vscode-v0.1.7
+git tag vscode-v0.1.8 && git push origin vscode-v0.1.8
 ```
 
 `node integrations/vscode/scripts/stage-distribution.mjs verify <checkout of this repository>`
 stages the recorded revision again and compares every staged file. After the workflow, read back
 https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner and
 https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner, then install the
-extension in a clean editor profile and scan `fixtures/symbology/mixed-code128-qr.png` in the
-three profiles.
+extension in a clean editor profile and scan `docs/assets/scenes/parcel.jpg` in the three
+profiles.

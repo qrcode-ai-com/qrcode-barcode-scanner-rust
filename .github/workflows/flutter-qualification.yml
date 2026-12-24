@@ -10,7 +10,7 @@ name: Flutter candidate qualification
 # variable may change it here, and a step checks that none is set. The
 # toolchain action sets CARGO_INCREMENTAL=0, which a consuming app's build
 # does not have, so the build and test steps unset it. Each scan
-# of the mixed QR/Code 128 fixture logs a QRSCAN_TIMING line; the job summary
+# of the example's photos logs a QRSCAN_TIMING line; the job summary
 # collects them. A simulator or an emulator on a shared hosted runner is not
 # a device: these timings are CI observations, not device performance.
 #
@@ -312,7 +312,7 @@ jobs:
               if found:
                   rows.append(dict(part.split('=', 1) for part in found.group(1).split() if '=' in part))
           columns = ('case', 'profile', 'budget_ms', 'total_ms', 'wall_ms', 'budget_exhausted', 'contents')
-          lines = [f'### {title}: scans of the mixed QR/Code 128 fixture', '']
+          lines = [f'### {title}: scans of the example\'s photos', '']
           if rows:
               lines += ['| ' + ' | '.join(columns) + ' |', '|' + '---|' * len(columns)]
               lines += ['| ' + ' | '.join(row.get(c, '').replace('|', ', ') for c in columns) + ' |' for row in rows]
