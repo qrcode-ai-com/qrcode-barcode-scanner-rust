@@ -5,8 +5,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ja-JP">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-dark.webp?v=e58f64bf2fca">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-light.webp?v=9fc481e88277" alt="Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-dark.webp?v=356315120a89">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-light.webp?v=9bad2552c1a7" alt="Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応" width="100%">
     </picture>
   </a>
 </p>
@@ -30,22 +30,22 @@ QRコード読み取りを、お使いのパソコンや自作のプログラム
 ## クイックスタート
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="青いリボンを巻いた黄色い小包。ラベルには、黄色の地に紺色で印刷されたQRコードと、その下に横長のバーコードがある" width="100%"></a>
+  <a href="../assets/scenes/ja/parcel.jpg"><img src="../assets/scenes/ja/parcel.jpg" alt="柚子と煎茶に囲まれた、クラフト紙色の小包。ラベルには、淡い黄色の地に紺色で印刷されたQRコードと、その下に横長のバーコードがある" width="100%"></a>
 </p>
 
-レモンが入ったこの小包のラベルには、QRコードとバーコードがひとつずつ付いています。macOSまたはLinuxでは、Homebrewで`qrscan`をインストールして、写真を読み取ります（[Windowsなどほかの環境はこちら](#コマンドライン)）。
+柚子と煎茶が入ったこの小包のラベルには、QRコードとバーコードがひとつずつ付いています。macOSまたはLinuxでは、Homebrewで`qrscan`をインストールして、写真を読み取ります（[Windowsなどほかの環境はこちら](#コマンドライン)）。
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 一度の読み取りで、QRコードのリンクとバーコードの管理番号の両方が返ってきます。
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ja-JP"]
 ["code128","STOCK-4827"]
 ```
 
@@ -58,9 +58,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="真上から撮った市場のテーブル。ライム、バジル、アスパラガスのそばに3枚の札と1枚のレシートがあり、5つのコードが印刷されている" width="100%"></a>
+      <a href="../assets/scenes/ja/market.jpg"><img src="../assets/scenes/ja/market.jpg" alt="真上から撮った朝市のテーブル。なす、大葉、みょうがのそばに3枚の札と1枚のレシートがあり、5つのコードが印刷されている" width="100%"></a>
       <p><b>複数のコードを一度に</b><br>札が3枚、レシートが1枚。種類の違う5つのコードをまとめて読み取ります。</p>
-      <p>QRコード：<code>https://qrcode-ai.com</code><br>EAN-13（JAN）：<code>2400612002405</code><br>Data Matrix：<code>CRATE-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>PAID 14.50</code>（14.50 支払い済み）</p>
+      <p>QRコード：<code>https://qrcode-ai.com/ja-JP</code><br>EAN-13（JAN）：<code>2400612002405</code><br>Data Matrix：<code>HAKO-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>JPY 1930</code></p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="紫の壁に貼られた、色あせたポスター。QRコードはクリーム色の地に薄い藤色でかろうじて見える" width="100%"></a>
@@ -84,7 +84,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 市場の写真は、`--budget-ms 0`で時間制限を外すと、お手元でも同じ結果になります。
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
