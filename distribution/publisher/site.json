@@ -49,8 +49,8 @@
       ],
       "product": "Pemindai QR Code dan Barcode",
       "short": "Scan QR & Barcode",
-      "card": "/assets/card.jpg",
-      "card_alt": "Meja pasar hijau muda dilihat dari atas, dengan jeruk nipis, basil, asparagus, selada, dan lobak di sekitar lima kode: barcode pada stiker jeruk nipis, QR code pada label pesto, Data Matrix pada kartu basil merah, serta satu barcode lagi dan kode Aztec pada struk.",
+      "card": "/assets/card-id.jpg",
+      "card_alt": "Paket warna toska dilihat dari atas, di antara rambutan dan manggis. Labelnya memuat QR code merah tua dan barcode STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -77,36 +77,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "Meja pasar hijau muda dilihat dari atas, dengan jeruk nipis, basil, asparagus, selada, dan lobak di sekitar lima kode: barcode pada stiker jeruk nipis, QR code pada label pesto, Data Matrix pada kartu basil merah, serta satu barcode lagi dan kode Aztec pada struk."
+          "src": "/assets/id/market.webp",
+          "alt": "Meja pasar bertaplak merah muda cerah dilihat dari atas, dengan jeruk nipis, pisang kecil, ketumbar, serai, cabai rawit, manggis, dan bawang merah di sekitar lima kode: barcode pada label jeruk nipis, QR code pada papan “Sambal hari ini”, Data Matrix pada kartu serai hijau, serta satu barcode lagi dan kode Aztec pada struk."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "Poster konser berbingkai pada dinding ubin ungu yang basah di malam hari, dengan QR code besar untuk membeli tiket."
+          "src": "/assets/id/qr.webp",
+          "alt": "Poster konser berbingkai pada dinding kuning mangga, di samping halaman yang basah oleh hujan, dengan QR code besar untuk membeli tiket."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "Kemasan krim berwarna merah muda dengan kode Data Matrix gelap, di samping tube, stoples krim terbuka, dan bunga peoni."
+          "src": "/assets/id/matrix.webp",
+          "alt": "Kartu hijau “Serai, Rp3.000 per ikat” di atas taplak merah muda, dengan kode Data Matrix."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "Kaleng minuman dingin di atas alas merah, di antara irisan jeruk merah dan es, dengan barcode di labelnya."
+          "src": "/assets/id/product.webp",
+          "alt": "Label hijau muda “Jeruk nipis, Rp10.000 per ½ kg” dengan barcode, di atas taplak merah muda."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "Label pesto dengan QR code dan struk belanja dengan barcode di atas meja pasar hijau."
+          "src": "/assets/id/label.webp",
+          "alt": "Paket warna toska dan label pengirimannya, dengan QR code merah tua dan barcode yang lebar."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "Jendela ekstensi di samping poster konser: QR code pada poster terbaca sebagai alamat web, dengan tombol untuk menyalin teksnya."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "Paket kuning dilihat dari atas, tertutup lakban biru. Labelnya memuat QR code biru dan barcode STOCK-4827, di samping peti berisi lemon."
+          "src": "/assets/id/parcel.webp",
+          "alt": "Paket warna toska dilihat dari atas, di antara rambutan dan manggis. Labelnya memuat QR code merah tua dan barcode STOCK-4827."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "Paket kuning dengan QR code dan barcode, pertanyaan tentang kode-kodenya, dan dua nilai yang dikembalikan alat scan_image."
+          "src": "/assets/id/agents.webp",
+          "alt": "Paket warna toska dengan QR code dan barcode, pertanyaan tentang kode-kodenya, dan dua nilai yang dikembalikan alat scan_image."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -256,8 +256,8 @@
       ],
       "product": "Scanner voor QR-codes en barcodes",
       "short": "QR- en barcodescanner",
-      "card": "/assets/card.jpg",
-      "card_alt": "Een felgroene markttafel van bovenaf gezien. Tussen limoenen, basilicum, asperges, sla en een radijs staan vijf codes: een barcode op de sticker van de limoenen, een QR-code op een label voor pesto, een Data Matrix op een rood kaartje voor basilicum, en een tweede barcode en een Aztec-code op een kassabon.",
+      "card": "/assets/card-nl.jpg",
+      "card_alt": "Een paars pakket van bovenaf gezien, tussen pruimen en honing. Op het etiket staan een donkerblauwe QR-code en de barcode STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -284,36 +284,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "Een felgroene markttafel van bovenaf gezien. Tussen limoenen, basilicum, asperges, sla en een radijs staan vijf codes: een barcode op de sticker van de limoenen, een QR-code op een label voor pesto, een Data Matrix op een rood kaartje voor basilicum, en een tweede barcode en een Aztec-code op een kassabon."
+          "src": "/assets/nl/market.webp",
+          "alt": "Een mintgroene markttafel van bovenaf gezien. Tussen witte asperges, kersen, koolrabi, dille, radijsjes en roggebrood staan vijf codes: een barcode op het kersenetiket, een QR-code op het bordje ‘Vandaag asperges’, een Data Matrix op een blauwe dillekaart, en een tweede barcode en een Aztec-code op een kassabon."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "Een ingelijste concertposter op een natte, paarse tegelmuur in de nacht, met een grote QR-code voor de kaartverkoop."
+          "src": "/assets/nl/qr.webp",
+          "alt": "Een ingelijste concertposter op een muur van rode baksteen, naast een plein dat nat is van de regen, met een grote QR-code voor de kaartverkoop."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "Een roze doosje crème met een donkere Data Matrix-code, naast een tube, een open pot crème en een pioenroos."
+          "src": "/assets/nl/matrix.webp",
+          "alt": "Een blauw kaartje ‘Dille, € 1,25 per bosje’ op een mintgroene tafel, met een Data Matrix-code."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "Een koud blikje frisdrank op een rode ondergrond, tussen halve bloedsinaasappels en ijs, met een barcode op het etiket."
+          "src": "/assets/nl/product.webp",
+          "alt": "Een geel etiket ‘Kersen, € 4,50 per bakje’ met een barcode, naast kersen en een roggebrood."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "Een label voor pesto met een QR-code en een kassabon met een barcode, op een groene markttafel."
+          "src": "/assets/nl/label.webp",
+          "alt": "Een paars pakket met zijn verzendetiket, met daarop een donkerblauwe QR-code en een brede barcode."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "Het venster van de extensie naast een concertposter: je ziet het webadres uit de QR-code op de poster en een knop om de tekst te kopiëren."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "Een geel pakket van bovenaf gezien, dichtgeplakt met blauwe tape. Op het etiket staan een blauwe QR-code en de barcode STOCK-4827, ernaast staat een kist citroenen."
+          "src": "/assets/nl/parcel.webp",
+          "alt": "Een paars pakket van bovenaf gezien, tussen pruimen en honing. Op het etiket staan een donkerblauwe QR-code en de barcode STOCK-4827."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "Een geel pakket met een QR-code en een barcode, een vraag over die codes en de twee waarden die het hulpmiddel scan_image teruggeeft."
+          "src": "/assets/nl/agents.webp",
+          "alt": "Een paars pakket met een QR-code en een barcode, een vraag over die codes en de twee waarden die het hulpmiddel scan_image teruggeeft."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -333,8 +333,8 @@
       ],
       "product": "Skaner kodów QR i kodów kreskowych",
       "short": "Skaner QR i kodów kreskowych",
-      "card": "/assets/card.jpg",
-      "card_alt": "Jasnozielony stół na targu widziany z góry. Wśród limonek, bazylii, szparagów, sałaty i rzodkiewki jest pięć kodów: kod kreskowy na naklejce limonek, kod QR na etykiecie pesto, Data Matrix na czerwonej karcie bazylii oraz drugi kod kreskowy i kod Aztec na paragonie.",
+      "card": "/assets/card-pl.jpg",
+      "card_alt": "Fioletowa paczka widziana z góry, wśród śliwek i miodu. Na etykiecie jest ciemnozielony kod QR i kod kreskowy STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -361,36 +361,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "Jasnozielony stół na targu widziany z góry. Wśród limonek, bazylii, szparagów, sałaty i rzodkiewki jest pięć kodów: kod kreskowy na naklejce limonek, kod QR na etykiecie pesto, Data Matrix na czerwonej karcie bazylii oraz drugi kod kreskowy i kod Aztec na paragonie."
+          "src": "/assets/pl/market.webp",
+          "alt": "Miętowy stół na targu widziany z góry. Wśród białych szparagów, czereśni, kalarabki, koperku, rzodkiewek i chleba żytniego jest pięć kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "Oprawiony plakat koncertu na mokrej, fioletowej ścianie z kafelków, nocą, z dużym kodem QR do zakupu biletów."
+          "src": "/assets/pl/qr.webp",
+          "alt": "Oprawiony plakat koncertu na ścianie z czerwonej cegły, obok mokrego od deszczu dziedzińca z girlandą żarówek, z dużym kodem QR do zakupu biletów."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "Różowe pudełko kremu z ciemnym kodem Data Matrix, obok tubka, otwarty słoiczek kremu i kwiat piwonii."
+          "src": "/assets/pl/matrix.webp",
+          "alt": "Zielona karta „Koperek, 2,50 zł za pęczek” na miętowym stole, z kodem Data Matrix."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "Puszka zimnego napoju na czerwonym tle, wśród przekrojonych czerwonych pomarańczy i lodu, z kodem kreskowym na etykiecie."
+          "src": "/assets/pl/product.webp",
+          "alt": "Różowa etykieta „Czereśnie, 12,00 zł za koszyczek” z kodem kreskowym, obok czereśnie i chleb żytni."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "Etykieta pesto z kodem QR i paragon z kodem kreskowym na zielonym stole."
+          "src": "/assets/pl/label.webp",
+          "alt": "Fioletowa paczka i jej etykieta wysyłkowa z ciemnozielonym kodem QR i szerokim kodem kreskowym."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "Okno rozszerzenia obok plakatu koncertu: widać adres odczytany z kodu QR i przycisk do kopiowania tekstu."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "Żółta paczka widziana z góry, zaklejona niebieską taśmą. Na etykiecie jest niebieski kod QR i kod kreskowy STOCK-4827, obok stoi skrzynka cytryn."
+          "src": "/assets/pl/parcel.webp",
+          "alt": "Fioletowa paczka widziana z góry, wśród śliwek i miodu. Na etykiecie jest ciemnozielony kod QR i kod kreskowy STOCK-4827."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "Żółta paczka z kodem QR i kodem kreskowym, pytanie o te kody oraz dwie wartości zwrócone przez narzędzie scan_image."
+          "src": "/assets/pl/agents.webp",
+          "alt": "Fioletowa paczka z kodem QR i kodem kreskowym, pytanie o te kody oraz dwie wartości zwrócone przez narzędzie scan_image."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -443,8 +443,8 @@
       ],
       "product": "Läsare för QR-koder och streckkoder",
       "short": "QR- och streckkodsläsare",
-      "card": "/assets/card.jpg",
-      "card_alt": "Ett klargrönt marknadsbord sett uppifrån. Bland lime, basilika, sparris, sallad och en rädisa finns fem koder: en streckkod på limefrukternas klistermärke, en QR-kod på en etikett för pesto, en Data Matrix på ett rött kort för basilika samt en andra streckkod och en Aztec-kod på ett kvitto.",
+      "card": "/assets/card-sv.jpg",
+      "card_alt": "Ett violett paket sett uppifrån, bland plommon och honung. På etiketten finns en mörkt vinröd QR-kod och streckkoden STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -471,36 +471,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "Ett klargrönt marknadsbord sett uppifrån. Bland lime, basilika, sparris, sallad och en rädisa finns fem koder: en streckkod på limefrukternas klistermärke, en QR-kod på en etikett för pesto, en Data Matrix på ett rött kort för basilika samt en andra streckkod och en Aztec-kod på ett kvitto."
+          "src": "/assets/sv/market.webp",
+          "alt": "Ett mintgrönt marknadsbord sett uppifrån. Bland vit sparris, körsbär, kålrabbi, dill, rädisor och rågbröd finns fem koder: en streckkod på körsbärsetiketten, en QR-kod på skylten ”I dag sparris”, en Data Matrix på ett rosa dillkort samt en andra streckkod och en Aztec-kod på ett kvitto."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "En inramad konsertaffisch på en våt, lila kakelvägg om natten, med en stor QR-kod för biljetter."
+          "src": "/assets/sv/qr.webp",
+          "alt": "En inramad konsertaffisch på en vägg av rött tegel, bredvid en regnvåt gård med ljusslinga, med en stor QR-kod för biljetter."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "En rosa kartong för kräm med en mörk Data Matrix-kod, bredvid en tub, en öppen krämburk och en pion."
+          "src": "/assets/sv/matrix.webp",
+          "alt": "Ett rosa kort, ”Dill, 15 kr per knippe”, på ett mintgrönt bord, med en Data Matrix-kod."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "En kall läskburk på en röd yta, bland halverade blodapelsiner och is, med en streckkod på etiketten."
+          "src": "/assets/sv/product.webp",
+          "alt": "En ljusblå etikett, ”Körsbär, 45 kr per ask”, med en streckkod, bredvid körsbär och ett rågbröd."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "En etikett för pesto med en QR-kod och ett kvitto med en streckkod, på ett grönt marknadsbord."
+          "src": "/assets/sv/label.webp",
+          "alt": "Ett violett paket och dess fraktetikett, med en mörkt vinröd QR-kod och en bred streckkod."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "Tilläggets fönster bredvid en konsertaffisch: det visar webbadressen från affischens QR-kod och en knapp som kopierar texten."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "Ett gult paket sett uppifrån, förseglat med blå tejp. På etiketten finns en blå QR-kod och streckkoden STOCK-4827, bredvid står en låda citroner."
+          "src": "/assets/sv/parcel.webp",
+          "alt": "Ett violett paket sett uppifrån, bland plommon och honung. På etiketten finns en mörkt vinröd QR-kod och streckkoden STOCK-4827."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "Ett gult paket med en QR-kod och en streckkod, en fråga om koderna och de två värden som verktyget scan_image svarade med."
+          "src": "/assets/sv/agents.webp",
+          "alt": "Ett violett paket med en QR-kod och en streckkod, en fråga om koderna och de två värden som verktyget scan_image svarade med."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -519,8 +519,8 @@
         "vi-VN"
       ],
       "product": "Trình quét mã QR và mã vạch",
-      "card": "/assets/card.jpg",
-      "card_alt": "Bàn hàng chợ màu xanh lá nhìn từ trên xuống, có chanh, húng quế, măng tây, xà lách và củ cải quanh năm mã: một mã vạch trên nhãn chanh, một mã QR trên nhãn sốt pesto, một mã Data Matrix trên thẻ húng quế màu đỏ, thêm một mã vạch và một mã Aztec trên hóa đơn.",
+      "card": "/assets/card-vi.jpg",
+      "card_alt": "Kiện hàng màu ngọc lam nhìn từ trên xuống, giữa chôm chôm và măng cụt. Nhãn có mã QR tím đậm và mã vạch STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -547,36 +547,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "Bàn hàng chợ màu xanh lá nhìn từ trên xuống, có chanh, húng quế, măng tây, xà lách và củ cải quanh năm mã: một mã vạch trên nhãn chanh, một mã QR trên nhãn sốt pesto, một mã Data Matrix trên thẻ húng quế màu đỏ, thêm một mã vạch và một mã Aztec trên hóa đơn."
+          "src": "/assets/vi/market.webp",
+          "alt": "Tấm khăn chợ màu hồng tươi nhìn từ trên xuống, có chanh, chuối cau, ngò rí, sả, ớt hiểm, măng cụt và hành tím quanh năm mã: một mã vạch trên nhãn chanh, một mã QR trên bảng “Bún bò hôm nay”, một mã Data Matrix trên thẻ sả màu xanh dương, thêm một mã vạch và một mã Aztec trên hóa đơn."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "Áp phích hòa nhạc đóng khung trên bức tường gạch tím ướt mưa ban đêm, có mã QR lớn để mua vé."
+          "src": "/assets/vi/qr.webp",
+          "alt": "Áp phích hòa nhạc đóng khung trên bức tường vàng, cạnh khoảng sân ướt mưa, có mã QR lớn để mua vé."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "Hộp kem dưỡng da màu hồng có mã Data Matrix sẫm màu, bên cạnh là tuýp kem, hũ kem mở nắp và một bông mẫu đơn."
+          "src": "/assets/vi/matrix.webp",
+          "alt": "Thẻ màu xanh dương “Sả, 6.000đ một bó” trên tấm khăn màu hồng, có mã Data Matrix."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "Lon nước lạnh trên nền đỏ, giữa những lát cam đỏ và đá viên, nhãn lon có mã vạch."
+          "src": "/assets/vi/product.webp",
+          "alt": "Nhãn màu xanh nhạt “Chanh, 12.000đ nửa kg” có mã vạch, đặt trên tấm khăn màu hồng."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "Nhãn sốt pesto có mã QR và hóa đơn mua hàng có mã vạch trên bàn chợ màu xanh."
+          "src": "/assets/vi/label.webp",
+          "alt": "Kiện hàng màu ngọc lam và nhãn gửi hàng, có mã QR tím đậm và một mã vạch dài."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "Cửa sổ tiện ích mở bên cạnh áp phích hòa nhạc: mã QR trên áp phích được đọc thành địa chỉ web, kèm nút sao chép văn bản."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "Gói hàng màu vàng nhìn từ trên xuống, dán băng keo xanh dương. Nhãn có mã QR màu xanh và mã vạch STOCK-4827, bên cạnh là thùng chanh vàng."
+          "src": "/assets/vi/parcel.webp",
+          "alt": "Kiện hàng màu ngọc lam nhìn từ trên xuống, giữa chôm chôm và măng cụt. Nhãn có mã QR tím đậm và mã vạch STOCK-4827."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "Gói hàng màu vàng có mã QR và mã vạch, một câu hỏi về các mã đó, và hai giá trị mà công cụ scan_image trả về."
+          "src": "/assets/vi/agents.webp",
+          "alt": "Kiện hàng màu ngọc lam có mã QR và mã vạch, một câu hỏi về các mã đó, và hai giá trị mà công cụ scan_image trả về."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -595,8 +595,8 @@
         "tr-TR"
       ],
       "product": "QR Kod ve Barkod Okuyucu",
-      "card": "/assets/card.jpg",
-      "card_alt": "Yukarıdan görülen açık yeşil bir pazar tezgâhı. Misket limonu, fesleğen, kuşkonmaz, marul ve turpların arasında beş kod var: limon etiketinde bir barkod, pesto etiketinde bir QR kod, kırmızı fesleğen kartında bir Data Matrix, fişte ikinci bir barkod ve bir Aztec kodu.",
+      "card": "/assets/card-tr.jpg",
+      "card_alt": "Turuncu bir kolinin üstten görünümü, çevresinde mandalinalar ve bademler var. Etiketinde lacivert bir QR kod ve STOCK-4827 barkodu görünüyor.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -623,36 +623,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "Yukarıdan görülen açık yeşil bir pazar tezgâhı. Misket limonu, fesleğen, kuşkonmaz, marul ve turpların arasında beş kod var: limon etiketinde bir barkod, pesto etiketinde bir QR kod, kırmızı fesleğen kartında bir Data Matrix, fişte ikinci bir barkod ve bir Aztec kodu."
+          "src": "/assets/tr/market.webp",
+          "alt": "Yukarıdan görülen kırmızı bir pazar tezgâhı. Domates, yeşil biber, zeytin, salatalık, biberiye ve taze peynirin arasında beş kod var: domates etiketinde bir barkod, “Bugün çoban salata” yazan etikette bir QR kod, turkuaz biberiye kartında bir Data Matrix, fişte ikinci bir barkod ve bir Aztec kodu."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "Gece, ıslak mor fayanslı bir duvarda çerçeveli bir konser afişi ve bilet için büyük bir QR kod."
+          "src": "/assets/tr/qr.webp",
+          "alt": "Bir avlunun pembe duvarında, sardunyaların yanında çerçeveli bir konser afişi ve bilet için büyük bir QR kod."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "Üzerinde koyu renkli bir Data Matrix kodu olan pembe krem kutusu; yanında bir tüp, açık bir krem kavanozu ve bir şakayık."
+          "src": "/assets/tr/matrix.webp",
+          "alt": "Kırmızı tezgâhta “Biberiye, 20 ₺ demeti” yazan turkuaz bir kart; üzerinde bir Data Matrix kodu var."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "Kırmızı zeminde, kan portakalı dilimleri ve buzların arasında duran soğuk bir içecek kutusu; etiketinde bir barkod var."
+          "src": "/assets/tr/product.webp",
+          "alt": "“Domates, 60 ₺ kilosu” yazan açık mavi bir etiket; üzerinde bir barkod, çevresinde domatesler var."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "Yeşil pazar tezgâhında QR kodlu bir pesto etiketi ve barkodlu bir alışveriş fişi."
+          "src": "/assets/tr/label.webp",
+          "alt": "Turuncu koli ve gönderi etiketi; etikette lacivert bir QR kod ve geniş bir barkod var."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "Konser afişinin yanında açılan eklenti penceresi: Afişteki QR kodun web adresi ve metni kopyalama düğmesi görünüyor."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "Mavi bantla kapatılmış sarı bir kolinin üstten görünümü. Etiketinde mavi bir QR kod ve STOCK-4827 barkodu, yanında bir kasa limon var."
+          "src": "/assets/tr/parcel.webp",
+          "alt": "Turuncu bir kolinin üstten görünümü, çevresinde mandalinalar ve bademler var. Etiketinde lacivert bir QR kod ve STOCK-4827 barkodu görünüyor."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "QR kodlu ve barkodlu sarı bir koli, kodlarla ilgili bir soru ve scan_image aracının verdiği iki değer."
+          "src": "/assets/tr/agents.webp",
+          "alt": "QR kodlu ve barkodlu turuncu bir koli, kodlarla ilgili bir soru ve scan_image aracının verdiği iki değer."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -671,8 +671,8 @@
         "ru-RU"
       ],
       "product": "Сканер QR-кодов и штрихкодов",
-      "card": "/assets/card.jpg",
-      "card_alt": "Ярко-зелёный рыночный прилавок, вид сверху. Среди лаймов, базилика, спаржи, салата и редиса видны пять кодов: штрихкод на наклейке лаймов, QR-код на бирке песто, Data Matrix на красной карточке базилика, а также второй штрихкод и код Aztec на чеке.",
+      "card": "/assets/card-ru.jpg",
+      "card_alt": "Фиолетовая посылка, вид сверху, среди слив и мёда. На этикетке тёмный QR-код на голубом фоне и штрихкод STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -699,36 +699,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "Ярко-зелёный рыночный прилавок, вид сверху. Среди лаймов, базилика, спаржи, салата и редиса видны пять кодов: штрихкод на наклейке лаймов, QR-код на бирке песто, Data Matrix на красной карточке базилика, а также второй штрихкод и код Aztec на чеке."
+          "src": "/assets/ru/market.webp",
+          "alt": "Мятный рыночный прилавок, вид сверху. Среди белой спаржи, черешни, кольраби, укропа, редиса и ржаного хлеба видны пять кодов: штрихкод на этикетке черешни, QR-код на табличке «Сегодня спаржа», Data Matrix на оранжевой карточке укропа, а также второй штрихкод и код Aztec на чеке."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "Афиша концерта в раме на мокрой фиолетовой плитке ночью, с большим QR-кодом для покупки билетов."
+          "src": "/assets/ru/qr.webp",
+          "alt": "Афиша концерта в раме на стене из красного кирпича, рядом мокрый после дождя двор с гирляндой лампочек, с большим QR-кодом для покупки билетов."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "Розовая коробка крема с тёмным кодом Data Matrix, рядом тюбик, открытая баночка крема и пион."
+          "src": "/assets/ru/matrix.webp",
+          "alt": "Оранжевая карточка «Укроп, 60 ₽ за пучок» на мятном столе, с кодом Data Matrix."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "Банка холодного напитка на красном фоне среди половинок красных апельсинов и льда, на этикетке штрихкод."
+          "src": "/assets/ru/product.webp",
+          "alt": "Сиреневая этикетка «Черешня, 290 ₽ за лоток» со штрихкодом, рядом черешня и ржаной хлеб."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "Бирка песто с QR-кодом и чек со штрихкодом на зелёном рыночном прилавке."
+          "src": "/assets/ru/label.webp",
+          "alt": "Фиолетовая посылка и её транспортная этикетка с тёмным QR-кодом и широким штрихкодом."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "Окно расширения рядом с афишей концерта: виден адрес, прочитанный из QR-кода на афише, и кнопка копирования текста."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "Жёлтая посылка, вид сверху, заклеена синей лентой. На этикетке синий QR-код и штрихкод STOCK-4827, рядом ящик лимонов."
+          "src": "/assets/ru/parcel.webp",
+          "alt": "Фиолетовая посылка, вид сверху, среди слив и мёда. На этикетке тёмный QR-код на голубом фоне и штрихкод STOCK-4827."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "Жёлтая посылка с QR-кодом и штрихкодом, вопрос об этих кодах и два значения, которые вернул инструмент scan_image."
+          "src": "/assets/ru/agents.webp",
+          "alt": "Фиолетовая посылка с QR-кодом и штрихкодом, вопрос об этих кодах и два значения, которые вернул инструмент scan_image."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -748,8 +748,8 @@
       ],
       "dir": "rtl",
       "product": "قارئ الباركود ورموز QR",
-      "card": "/assets/card.jpg",
-      "card_alt": "طاولة سوق خضراء زاهية من الأعلى. بين الليمون الأخضر والريحان والهليون والخس وحبة فجل توجد خمسة رموز: باركود على ملصق الليمون، ورمز QR على بطاقة صلصة البيستو، ورمز Data Matrix على بطاقة ريحان حمراء، وباركود ثانٍ مع رمز Aztec على إيصال.",
+      "card": "/assets/card-ar.jpg",
+      "card_alt": "طرد وردي من الأعلى، حوله حبات تمر وبراعم ورد. على الملصق رمز QR أخضر داكن والباركود STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -776,36 +776,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "طاولة سوق خضراء زاهية من الأعلى. بين الليمون الأخضر والريحان والهليون والخس وحبة فجل توجد خمسة رموز: باركود على ملصق الليمون، ورمز QR على بطاقة صلصة البيستو، ورمز Data Matrix على بطاقة ريحان حمراء، وباركود ثانٍ مع رمز Aztec على إيصال."
+          "src": "/assets/ar/market.webp",
+          "alt": "طاولة سوق عليها قماش فيروزي، من الأعلى. بين الرمان والنعناع والتمر الأصفر والخيار والليمون والتين توجد خمسة رموز: باركود على ملصق الرمان، ورمز QR على لافتة «اليوم فتّوش»، ورمز Data Matrix على بطاقة نعناع حمراء داكنة، وباركود ثانٍ مع رمز Aztec على إيصال."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "ملصق حفل موسيقي داخل إطار على جدار من البلاط البنفسجي المبلل ليلًا، وعليه رمز QR كبير لشراء التذاكر."
+          "src": "/assets/ar/qr.webp",
+          "alt": "ملصق حفل موسيقي داخل إطار على جدار رملي اللون، بجانب فناء فيه نخيل وبركة ماء، وعليه رمز QR كبير لشراء التذاكر."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "علبة كريم وردية عليها رمز Data Matrix داكن، وبجانبها أنبوب ومرطبان كريم مفتوح وزهرة فاوانيا."
+          "src": "/assets/ar/matrix.webp",
+          "alt": "بطاقة حمراء داكنة «نعناع، 3 دراهم للحزمة» على قماش فيروزي، وعليها رمز Data Matrix."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "علبة مشروب باردة على سطح أحمر بين أنصاف من البرتقال الدموي وقطع ثلج، وعلى ملصقها باركود."
+          "src": "/assets/ar/product.webp",
+          "alt": "ملصق وردي «رمّان، 15 درهمًا للكيلو» عليه باركود، على قماش فيروزي."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "بطاقة صلصة بيستو عليها رمز QR وإيصال عليه باركود، على طاولة سوق خضراء."
+          "src": "/assets/ar/label.webp",
+          "alt": "طرد وردي وملصق الشحن الذي عليه، وفيه رمز QR أخضر داكن وباركود عريض."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "نافذة الإضافة بجانب ملصق حفل موسيقي: يظهر العنوان المقروء من رمز QR على الملصق وزر لنسخ النص."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "طرد أصفر من الأعلى مغلق بشريط أزرق. على الملصق رمز QR أزرق والباركود STOCK-4827، وبجانبه صندوق ليمون."
+          "src": "/assets/ar/parcel.webp",
+          "alt": "طرد وردي من الأعلى، حوله حبات تمر وبراعم ورد. على الملصق رمز QR أخضر داكن والباركود STOCK-4827."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "طرد أصفر عليه رمز QR وباركود، وسؤال عن هذين الرمزين، والقيمتان اللتان أعادتهما الأداة scan_image."
+          "src": "/assets/ar/agents.webp",
+          "alt": "طرد وردي عليه رمز QR وباركود، وسؤال عن هذين الرمزين، والقيمتان اللتان أعادتهما الأداة scan_image."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -825,8 +825,8 @@
       ],
       "product": "เครื่องสแกนคิวอาร์โค้ดและบาร์โค้ด",
       "short": "สแกนคิวอาร์โค้ดและบาร์โค้ด",
-      "card": "/assets/card.jpg",
-      "card_alt": "โต๊ะตลาดสีเขียวสดมองจากด้านบน มีมะนาว โหระพา หน่อไม้ฝรั่ง ผักกาด และหัวไชเท้าแดง ล้อมรอบโค้ดห้าโค้ด ได้แก่ บาร์โค้ดบนสติกเกอร์มะนาว คิวอาร์โค้ดบนป้ายซอสเพสโต Data Matrix บนการ์ดโหระพาสีแดง และบาร์โค้ดอีกหนึ่งโค้ดกับโค้ด Aztec บนใบเสร็จ",
+      "card": "/assets/card-th.jpg",
+      "card_alt": "กล่องพัสดุสีเขียวน้ำทะเลมองจากด้านบน ท่ามกลางเงาะและมังคุด ฉลากมีคิวอาร์โค้ดสีน้ำตาลเข้มและบาร์โค้ด STOCK-4827",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -853,36 +853,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "โต๊ะตลาดสีเขียวสดมองจากด้านบน มีมะนาว โหระพา หน่อไม้ฝรั่ง ผักกาด และหัวไชเท้าแดง ล้อมรอบโค้ดห้าโค้ด ได้แก่ บาร์โค้ดบนสติกเกอร์มะนาว คิวอาร์โค้ดบนป้ายซอสเพสโต Data Matrix บนการ์ดโหระพาสีแดง และบาร์โค้ดอีกหนึ่งโค้ดกับโค้ด Aztec บนใบเสร็จ"
+          "src": "/assets/th/market.webp",
+          "alt": "ผ้าปูแผงตลาดสีชมพูสดมองจากด้านบน มีมะนาว กล้วยไข่ ผักชี ตะไคร้ พริกขี้หนู มังคุด และหอมแดง ล้อมรอบโค้ดห้าโค้ด ได้แก่ บาร์โค้ดบนป้ายมะนาว คิวอาร์โค้ดบนป้าย “วันนี้ ต้มยำ” Data Matrix บนการ์ดตะไคร้สีเขียว และบาร์โค้ดอีกหนึ่งโค้ดกับโค้ด Aztec บนใบเสร็จ"
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "โปสเตอร์คอนเสิร์ตในกรอบบนผนังกระเบื้องสีม่วงเปียกฝนตอนกลางคืน มีคิวอาร์โค้ดขนาดใหญ่สำหรับซื้อบัตร"
+          "src": "/assets/th/qr.webp",
+          "alt": "โปสเตอร์คอนเสิร์ตในกรอบบนผนังสีเหลืองมะม่วง ข้างลานบ้านที่เปียกฝน มีคิวอาร์โค้ดขนาดใหญ่สำหรับซื้อบัตร"
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "กล่องครีมสีชมพูที่มีโค้ด Data Matrix สีเข้ม วางข้างหลอดครีม กระปุกครีมที่เปิดฝา และดอกโบตั๋น"
+          "src": "/assets/th/matrix.webp",
+          "alt": "การ์ดสีเขียว “ตะไคร้ 10 บาท 1 กำ” บนผ้าปูสีชมพู มีโค้ด Data Matrix"
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "กระป๋องเครื่องดื่มเย็นบนพื้นสีแดง ท่ามกลางส้มสีเลือดผ่าซีกและน้ำแข็ง บนฉลากมีบาร์โค้ด"
+          "src": "/assets/th/product.webp",
+          "alt": "ป้ายสีเหลือง “มะนาว 10 ลูก 35 บาท” ที่มีบาร์โค้ด บนผ้าปูสีชมพู"
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "ป้ายซอสเพสโตที่มีคิวอาร์โค้ด และใบเสร็จที่มีบาร์โค้ด บนโต๊ะตลาดสีเขียว"
+          "src": "/assets/th/label.webp",
+          "alt": "กล่องพัสดุสีเขียวน้ำทะเลกับฉลากจัดส่งที่มีคิวอาร์โค้ดสีน้ำตาลเข้มและบาร์โค้ดแถบยาว"
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "หน้าต่างของส่วนขยายข้างโปสเตอร์คอนเสิร์ต แสดงที่อยู่เว็บที่อ่านได้จากคิวอาร์โค้ดบนโปสเตอร์ พร้อมปุ่มคัดลอกข้อความ"
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "กล่องพัสดุสีเหลืองมองจากด้านบน ปิดด้วยเทปสีน้ำเงิน ฉลากมีคิวอาร์โค้ดสีน้ำเงินและบาร์โค้ด STOCK-4827 ข้างกล่องเป็นลังเลมอน"
+          "src": "/assets/th/parcel.webp",
+          "alt": "กล่องพัสดุสีเขียวน้ำทะเลมองจากด้านบน ท่ามกลางเงาะและมังคุด ฉลากมีคิวอาร์โค้ดสีน้ำตาลเข้มและบาร์โค้ด STOCK-4827"
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "กล่องพัสดุสีเหลืองที่มีคิวอาร์โค้ดและบาร์โค้ด คำถามเกี่ยวกับโค้ดบนกล่อง และค่าสองค่าที่เครื่องมือ scan_image ส่งกลับมา"
+          "src": "/assets/th/agents.webp",
+          "alt": "กล่องพัสดุสีเขียวน้ำทะเลที่มีคิวอาร์โค้ดและบาร์โค้ด คำถามเกี่ยวกับโค้ดบนกล่อง และค่าสองค่าที่เครื่องมือ scan_image ส่งกลับมา"
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -902,8 +902,8 @@
       ],
       "product": "QR코드 및 바코드 스캐너",
       "short": "QR코드·바코드 스캐너",
-      "card": "/assets/card.jpg",
-      "card_alt": "위에서 내려다본 연두색 시장 좌판. 라임, 바질, 아스파라거스, 상추, 래디시 사이에 코드 다섯 개가 있다. 라임 스티커의 바코드, 페스토 꼬리표의 QR코드, 빨간 바질 카드의 Data Matrix, 영수증의 두 번째 바코드와 Aztec 코드.",
+      "card": "/assets/card-ko.jpg",
+      "card_alt": "위에서 본 연둣빛 택배 상자. 주위에 단감과 찻잎 통이 있고, 라벨에 짙은 갈색 QR코드와 STOCK-4827 바코드가 있다.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -930,36 +930,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "위에서 내려다본 연두색 시장 좌판. 라임, 바질, 아스파라거스, 상추, 래디시 사이에 코드 다섯 개가 있다. 라임 스티커의 바코드, 페스토 꼬리표의 QR코드, 빨간 바질 카드의 Data Matrix, 영수증의 두 번째 바코드와 Aztec 코드."
+          "src": "/assets/ko/market.webp",
+          "alt": "위에서 내려다본 노란 천의 시장 좌판. 감귤, 배추, 생강, 쪽파, 마늘, 홍고추, 표고버섯 사이에 코드 다섯 개가 있다. 감귤 라벨의 바코드, ‘오늘은 겉절이’ 팻말의 QR코드, 빨간 쪽파 카드의 Data Matrix, 영수증의 두 번째 바코드와 Aztec 코드."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "밤비에 젖은 보라색 타일 벽에 걸린 콘서트 포스터. 예매용 QR코드가 크게 들어 있다."
+          "src": "/assets/ko/qr.webp",
+          "alt": "보라색 벽에 걸린 콘서트 포스터 액자. 옆으로 비 갠 골목이 이어지고, 포스터에는 예매용 QR코드가 크게 들어 있다."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "짙은 색 Data Matrix 코드가 있는 분홍색 크림 상자. 옆에 튜브와 뚜껑을 연 크림 통, 작약 한 송이가 있다."
+          "src": "/assets/ko/matrix.webp",
+          "alt": "노란 천 위에 놓인 빨간 카드 ‘쪽파 3,000원 한 단’. 카드에 Data Matrix 코드가 있다."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "빨간 바닥 위, 반으로 자른 블러드 오렌지와 얼음 사이에 놓인 차가운 음료 캔. 라벨에 바코드가 있다."
+          "src": "/assets/ko/product.webp",
+          "alt": "하늘색 라벨 ‘감귤 한 바구니 5,000원’. 라벨에 바코드가 있고, 옆에 감귤이 있다."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "초록색 시장 좌판 위에 놓인 QR코드 페스토 꼬리표와 바코드가 있는 영수증."
+          "src": "/assets/ko/label.webp",
+          "alt": "연둣빛 택배 상자와 배송 라벨. 라벨에 짙은 갈색 QR코드와 긴 바코드가 있다."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "콘서트 포스터 옆에 열린 확장 프로그램 창. 포스터의 QR코드에서 읽은 웹 주소와 텍스트 복사 버튼이 보인다."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "위에서 본 노란색 택배 상자. 파란 테이프로 봉해져 있고, 라벨에 파란 QR코드와 STOCK-4827 바코드가 있다. 옆에는 레몬 상자가 있다."
+          "src": "/assets/ko/parcel.webp",
+          "alt": "위에서 본 연둣빛 택배 상자. 주위에 단감과 찻잎 통이 있고, 라벨에 짙은 갈색 QR코드와 STOCK-4827 바코드가 있다."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "QR코드와 바코드가 있는 노란 택배 상자, 코드에 관한 질문, scan_image 도구가 돌려준 두 값."
+          "src": "/assets/ko/agents.webp",
+          "alt": "QR코드와 바코드가 있는 연둣빛 택배 상자, 코드에 관한 질문, scan_image 도구가 돌려준 두 값."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -1012,8 +1012,8 @@
       ],
       "product": "二维码与条形码扫描器",
       "short": "二维码条形码扫描",
-      "card": "/assets/card.jpg",
-      "card_alt": "俯拍的鲜绿色集市摊位。青柠、罗勒、芦笋、生菜和樱桃萝卜之间有五个码：青柠贴纸上的条形码、青酱吊牌上的二维码、红色罗勒卡片上的 Data Matrix，以及小票上的另一个条形码和 Aztec 码。",
+      "card": "/assets/card-zh-cn.jpg",
+      "card_alt": "俯拍的灰绿色包裹，四周是甜柿和一罐茶叶。标签上有深红色二维码和条形码 STOCK-4827。",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -1040,36 +1040,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "俯拍的鲜绿色集市摊位。青柠、罗勒、芦笋、生菜和樱桃萝卜之间有五个码：青柠贴纸上的条形码、青酱吊牌上的二维码、红色罗勒卡片上的 Data Matrix，以及小票上的另一个条形码和 Aztec 码。"
+          "src": "/assets/zh-cn/market.webp",
+          "alt": "俯拍的铺着鲜黄色布的集市摊位。橘子、大白菜、生姜、小葱、大蒜、红辣椒和香菇之间有五个码：橘子标签上的条形码、“今天吃醋溜白菜”牌子上的二维码、红色小葱卡片上的 Data Matrix，以及小票上的另一个条形码和 Aztec 码。"
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "夜晚雨后湿润的紫色瓷砖墙上挂着一张装框的演唱会海报，上面有购票用的大二维码。"
+          "src": "/assets/zh-cn/qr.webp",
+          "alt": "紫色墙上挂着一张装框的演唱会海报，旁边是雨后的老巷子，海报上有购票用的大二维码。"
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "印有深色 Data Matrix 码的粉色面霜盒，旁边是软管、打开的面霜罐和一朵牡丹。"
+          "src": "/assets/zh-cn/matrix.webp",
+          "alt": "黄色布上的红色卡片“小葱 3元 一把”，上面有 Data Matrix 码。"
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "红色台面上的冰镇饮料罐，周围是切开的血橙和冰块，标签上有条形码。"
+          "src": "/assets/zh-cn/product.webp",
+          "alt": "浅粉色标签“橘子 一篮 12元”，上面印有条形码，旁边放着橘子。"
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "绿色集市摊位上带二维码的青酱吊牌和带条形码的小票。"
+          "src": "/assets/zh-cn/label.webp",
+          "alt": "灰绿色包裹和它的寄件标签，上面有深红色二维码和一条长长的条形码。"
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "演唱会海报旁的扩展程序窗口，显示从海报二维码中读出的网址和复制文本的按钮。"
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "俯拍的黄色包裹，用蓝色胶带封口。标签上有蓝色二维码和条形码 STOCK-4827，旁边放着一箱柠檬。"
+          "src": "/assets/zh-cn/parcel.webp",
+          "alt": "俯拍的灰绿色包裹，四周是甜柿和一罐茶叶。标签上有深红色二维码和条形码 STOCK-4827。"
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "带有二维码和条形码的黄色包裹、一个关于这些码的问题，以及 scan_image 工具返回的两个值。"
+          "src": "/assets/zh-cn/agents.webp",
+          "alt": "带有二维码和条形码的灰绿色包裹、一个关于这些码的问题，以及 scan_image 工具返回的两个值。"
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -1089,8 +1089,8 @@
       ],
       "product": "QR Code 與條碼掃描器",
       "short": "QR Code 條碼掃描",
-      "card": "/assets/card.jpg",
-      "card_alt": "從上方俯視的鮮綠色市集攤位。萊姆、羅勒、蘆筍、生菜和櫻桃蘿蔔之間有五個碼：萊姆貼紙上的條碼、青醬吊牌上的 QR Code、紅色羅勒卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。",
+      "card": "/assets/card-zh-tw.jpg",
+      "card_alt": "從上方看的灰綠色包裹，四周是甜柿和一罐茶葉。標籤上有深綠色 QR Code 和條碼 STOCK-4827。",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -1117,36 +1117,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "從上方俯視的鮮綠色市集攤位。萊姆、羅勒、蘆筍、生菜和櫻桃蘿蔔之間有五個碼：萊姆貼紙上的條碼、青醬吊牌上的 QR Code、紅色羅勒卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。"
+          "src": "/assets/zh-tw/market.webp",
+          "alt": "從上方俯視鋪著鮮黃色布的市集攤位。橘子、大白菜、薑、青蔥、蒜頭、紅辣椒和香菇之間有五個碼：橘子標籤上的條碼、「今天吃白菜滷」牌子上的 QR Code、綠色青蔥卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。"
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "夜雨打濕的紫色磁磚牆上掛著一張裱框的演唱會海報，上面有購票用的大型 QR Code。"
+          "src": "/assets/zh-tw/qr.webp",
+          "alt": "紫色牆上掛著一張裱框的演唱會海報，旁邊是雨後的老巷，海報上有購票用的大型 QR Code。"
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "印有深色 Data Matrix 碼的粉紅色乳霜紙盒，旁邊有軟管、打開的乳霜罐和一朵牡丹。"
+          "src": "/assets/zh-tw/matrix.webp",
+          "alt": "黃色布上的綠色卡片「青蔥 30 元 一把」，上面有 Data Matrix 碼。"
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "紅色桌面上的冰涼飲料罐，四周是切半的血橙和冰塊，標籤上印有條碼。"
+          "src": "/assets/zh-tw/product.webp",
+          "alt": "淺綠色標籤「橘子 一籃 80 元」，上面印有條碼，旁邊放著橘子。"
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "綠色市集攤位上的青醬吊牌和收據，吊牌上有 QR Code，收據上有條碼。"
+          "src": "/assets/zh-tw/label.webp",
+          "alt": "灰綠色包裹和它的寄件標籤，上面有深綠色 QR Code 和一條長長的條碼。"
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "演唱會海報旁的擴充功能視窗，顯示從海報 QR Code 讀到的網址，以及複製文字的按鈕。"
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "從上方看的黃色包裹，以藍色膠帶封好。標籤上有藍色 QR Code 和條碼 STOCK-4827，旁邊放著一箱檸檬。"
+          "src": "/assets/zh-tw/parcel.webp",
+          "alt": "從上方看的灰綠色包裹，四周是甜柿和一罐茶葉。標籤上有深綠色 QR Code 和條碼 STOCK-4827。"
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "貼有 QR Code 和條碼的黃色包裹、一個關於這些碼的問題，以及 scan_image 工具傳回的兩個值。"
+          "src": "/assets/zh-tw/agents.webp",
+          "alt": "貼有 QR Code 和條碼的灰綠色包裹、一個關於這些碼的問題，以及 scan_image 工具傳回的兩個值。"
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -1630,8 +1630,8 @@
       "nav": "Panduan Canva",
       "title": "Cara scan QR code dan barcode di Canva",
       "description": "Cara scan QR code dan barcode pada gambar di desain Canva Anda, lalu mencocokkan isinya dengan nomor barang yang benar. Ada foto contoh untuk latihan.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Paket kuning dilihat dari atas, tertutup lakban biru. Labelnya memuat QR code biru dan barcode STOCK-4827, di samping peti berisi lemon."
+      "poster": "/assets/canva-guide-id.jpg",
+      "poster_alt": "Paket warna toska dilihat dari atas, di antara rambutan dan manggis. Labelnya memuat QR code merah tua dan barcode STOCK-4827."
     },
     {
       "source": "pages/tr/canva.html",
@@ -1642,8 +1642,8 @@
       "nav": "Canva kılavuzu",
       "title": "Canva’da QR kod okutma ve barkod kontrolü",
       "description": "Canva’da QR kod okutma adım adım: tasarımınızdaki görseli seçin, QR kodu ve barkodu okuyun, metni doğru ürün numarasıyla karşılaştırın. Örnek fotoğraf hazır.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Mavi bantla kapatılmış sarı bir kolinin üstten görünümü. Etiketinde mavi bir QR kod ve STOCK-4827 barkodu, yanında bir kasa limon var."
+      "poster": "/assets/canva-guide-tr.jpg",
+      "poster_alt": "Turuncu bir kolinin üstten görünümü, çevresinde mandalinalar ve bademler var. Etiketinde lacivert bir QR kod ve STOCK-4827 barkodu görünüyor."
     },
     {
       "source": "pages/vi/canva.html",
@@ -1654,8 +1654,8 @@
       "nav": "Hướng dẫn Canva",
       "title": "Cách quét mã QR và mã vạch trong Canva",
       "description": "Cách quét mã QR và mã vạch từ hình ảnh trong thiết kế Canva, rồi so sánh nội dung đọc được với mã hàng đúng. Có sẵn ảnh gói hàng mẫu để bạn làm thử theo.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Gói hàng màu vàng nhìn từ trên xuống, dán băng keo xanh dương. Nhãn có mã QR màu xanh và mã vạch STOCK-4827, bên cạnh là thùng chanh vàng."
+      "poster": "/assets/canva-guide-vi.jpg",
+      "poster_alt": "Kiện hàng màu ngọc lam nhìn từ trên xuống, giữa chôm chôm và măng cụt. Nhãn có mã QR tím đậm và mã vạch STOCK-4827."
     },
     {
       "source": "pages/th/canva.html",
@@ -1666,8 +1666,8 @@
       "nav": "คู่มือ Canva",
       "title": "วิธีสแกนคิวอาร์โค้ดและบาร์โค้ดในงานออกแบบ Canva",
       "description": "วิธีสแกนคิวอาร์โค้ดและบาร์โค้ดจากรูปภาพในงานออกแบบ Canva แล้วเทียบข้อความที่อ่านได้กับรหัสสินค้าที่ถูกต้อง พร้อมรูปกล่องพัสดุตัวอย่างให้ดาวน์โหลดไปลองทำตามทีละขั้นตอนก่อนส่งงานพิมพ์",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "กล่องพัสดุสีเหลืองมองจากด้านบน ปิดด้วยเทปสีน้ำเงิน ฉลากมีคิวอาร์โค้ดสีน้ำเงินและบาร์โค้ด STOCK-4827 ข้างกล่องเป็นลังเลมอน"
+      "poster": "/assets/canva-guide-th.jpg",
+      "poster_alt": "กล่องพัสดุสีเขียวน้ำทะเลมองจากด้านบน ท่ามกลางเงาะและมังคุด ฉลากมีคิวอาร์โค้ดสีน้ำตาลเข้มและบาร์โค้ด STOCK-4827"
     },
     {
       "source": "pages/ko/canva.html",
@@ -1678,8 +1678,8 @@
       "nav": "Canva 안내",
       "title": "Canva에서 QR코드와 바코드 스캔하는 방법",
       "description": "Canva 디자인에 넣은 이미지에서 QR코드와 바코드를 스캔하고, 읽은 텍스트가 정확한 상품 번호와 같은지 비교하는 방법입니다. 연습용 택배 상자 사진도 있습니다.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "위에서 본 노란색 택배 상자. 파란 테이프로 봉해져 있고, 라벨에 파란 QR코드와 STOCK-4827 바코드가 있다. 옆에는 레몬 상자가 있다."
+      "poster": "/assets/canva-guide-ko.jpg",
+      "poster_alt": "위에서 본 연둣빛 택배 상자. 주위에 단감과 찻잎 통이 있고, 라벨에 짙은 갈색 QR코드와 STOCK-4827 바코드가 있다."
     },
     {
       "source": "pages/pl/canva.html",
@@ -1690,8 +1690,8 @@
       "nav": "Poradnik Canva",
       "title": "Jak zeskanować kod QR i kreskowy w Canvie",
       "description": "Jak zeskanować kod QR i kod kreskowy z obrazu w projekcie Canvy, a potem porównać odczytany tekst z właściwym numerem produktu. Ze zdjęciem do ćwiczenia.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Żółta paczka widziana z góry, zaklejona niebieską taśmą. Na etykiecie jest niebieski kod QR i kod kreskowy STOCK-4827, obok stoi skrzynka cytryn."
+      "poster": "/assets/canva-guide-pl.jpg",
+      "poster_alt": "Fioletowa paczka widziana z góry, wśród śliwek i miodu. Na etykiecie jest ciemnozielony kod QR i kod kreskowy STOCK-4827."
     },
     {
       "source": "pages/nl/canva.html",
@@ -1702,8 +1702,8 @@
       "nav": "Canva-handleiding",
       "title": "Een QR-code en barcode scannen in Canva",
       "description": "Zo kun je een QR-code en een barcode scannen in een afbeelding van je Canva-ontwerp en de tekst vergelijken met het juiste artikelnummer. Met voorbeeldfoto.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Een geel pakket van bovenaf gezien, dichtgeplakt met blauwe tape. Op het etiket staan een blauwe QR-code en de barcode STOCK-4827, ernaast staat een kist citroenen."
+      "poster": "/assets/canva-guide-nl.jpg",
+      "poster_alt": "Een paars pakket van bovenaf gezien, tussen pruimen en honing. Op het etiket staan een donkerblauwe QR-code en de barcode STOCK-4827."
     },
     {
       "source": "pages/ar/canva.html",
@@ -1714,8 +1714,8 @@
       "nav": "دليل Canva",
       "title": "مسح رمز QR والباركود من صورة في Canva",
       "description": "تعلّم مسح رمز QR والباركود من صورة في تصميمك على Canva، ومقارنة النص المقروء برقم المنتج الصحيح خطوة بخطوة، مع صورة طرد جاهزة تنزّلها وتجرّب عليها بنفسك.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "طرد أصفر من الأعلى مغلق بشريط أزرق. على الملصق رمز QR أزرق والباركود STOCK-4827، وبجانبه صندوق ليمون."
+      "poster": "/assets/canva-guide-ar.jpg",
+      "poster_alt": "طرد وردي من الأعلى، حوله حبات تمر وبراعم ورد. على الملصق رمز QR أخضر داكن والباركود STOCK-4827."
     },
     {
       "source": "pages/zh-tw/canva.html",
@@ -1726,8 +1726,8 @@
       "nav": "Canva 教學",
       "title": "如何在 Canva 掃描圖片裡的 QR Code 與條碼",
       "description": "示範如何在 Canva 掃描設計圖片裡的 QR Code 與條碼，再把讀到的文字與正確的商品編號逐字比對。附有可下載的包裹照片，讓您跟著每個步驟實際操作一次。",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "從上方看的黃色包裹，以藍色膠帶封好。標籤上有藍色 QR Code 和條碼 STOCK-4827，旁邊放著一箱檸檬。"
+      "poster": "/assets/canva-guide-zh-tw.jpg",
+      "poster_alt": "從上方看的灰綠色包裹，四周是甜柿和一罐茶葉。標籤上有深綠色 QR Code 和條碼 STOCK-4827。"
     },
     {
       "source": "pages/sv/canva.html",
@@ -1738,8 +1738,8 @@
       "nav": "Canva-guide",
       "title": "Så skannar du QR-kod och streckkod i Canva",
       "description": "Så skannar du QR-kod och streckkod från en bild i din Canva-design och jämför texten med rätt artikelnummer. Med ett foto av ett paket att öva på själv.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Ett gult paket sett uppifrån, förseglat med blå tejp. På etiketten finns en blå QR-kod och streckkoden STOCK-4827, bredvid står en låda citroner."
+      "poster": "/assets/canva-guide-sv.jpg",
+      "poster_alt": "Ett violett paket sett uppifrån, bland plommon och honung. På etiketten finns en mörkt vinröd QR-kod och streckkoden STOCK-4827."
     },
     {
       "source": "pages/ru/canva.html",
@@ -1750,8 +1750,8 @@
       "nav": "Гид по Canva",
       "title": "Как сканировать QR-код и штрихкод в Canva",
       "description": "Как сканировать QR-код и штрихкод с изображения в макете Canva и сравнить прочитанный текст с нужным артикулом. Есть фотография посылки для тренировки.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Жёлтая посылка, вид сверху, заклеена синей лентой. На этикетке синий QR-код и штрихкод STOCK-4827, рядом ящик лимонов."
+      "poster": "/assets/canva-guide-ru.jpg",
+      "poster_alt": "Фиолетовая посылка, вид сверху, среди слив и мёда. На этикетке тёмный QR-код на голубом фоне и штрихкод STOCK-4827."
     },
     {
       "source": "pages/zh-cn/canva.html",
@@ -1762,8 +1762,8 @@
       "nav": "Canva 教程",
       "title": "在 Canva 中扫描图片里的二维码和条形码",
       "description": "介绍如何在 Canva 中扫描设计图片里的二维码和条形码，再把读出的文本与正确的商品编号逐字比较。附有可下载的包裹照片，方便你跟着每一个步骤实际操作。",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "俯拍的黄色包裹，用蓝色胶带封口。标签上有蓝色二维码和条形码 STOCK-4827，旁边放着一箱柠檬。"
+      "poster": "/assets/canva-guide-zh-cn.jpg",
+      "poster_alt": "俯拍的灰绿色包裹，四周是甜柿和一罐茶叶。标签上有深红色二维码和条形码 STOCK-4827。"
     },
     {
       "source": "pages/support.html",
@@ -2498,6 +2498,607 @@
       "region": [0, 0.12, 1],
       "size": [1200, 675],
       "made": "5a6e7e3156f2ad52ab06722177112099b09cab409d3197a487e81083c4c0aede"
+    },
+    "assets/card-pl.jpg": {
+      "from": "docs/assets/scenes/pl/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.061, 1],
+      "made": "b78ff8ba583bd6f5bf6f124c983c5120358e8e7bbad0846c33806c46097a4565"
+    },
+    "assets/canva-guide-pl.jpg": {
+      "from": "docs/assets/scenes/pl/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.033, 1],
+      "made": "4082bf0ec8d4f16b2343452740923024abe106eb3d9821f5b5dc3775a119722c"
+    },
+    "assets/pl/market.webp": {
+      "from": "docs/assets/scenes/pl/market.jpg",
+      "size": [1080, 720],
+      "made": "d16b4f98491752f868b4036c82bfa611544936c35f33893e561b285a4de3c137"
+    },
+    "assets/pl/qr.webp": {
+      "from": "docs/assets/scenes/pl/concert.jpg",
+      "size": [480, 320],
+      "made": "b9e88bebe17a14f7b4847ef135a635da65aecb2e6dfb1c347ebac072fb191f86"
+    },
+    "assets/pl/matrix.webp": {
+      "from": "docs/assets/scenes/pl/market.jpg",
+      "size": [480, 320],
+      "region": [0.617, 0.504, 0.342],
+      "made": "e71569141f2651b3aa84e7ee0ecd3e9cad8adef0b5395d857cb32bb636088668"
+    },
+    "assets/pl/product.webp": {
+      "from": "docs/assets/scenes/pl/market.jpg",
+      "size": [480, 320],
+      "region": [0.581, 0.135, 0.396],
+      "made": "3c652af716666da23b9e6076237b219d94a0e1ae9b5d0eb641fd975d8bf92da7"
+    },
+    "assets/pl/label.webp": {
+      "from": "docs/assets/scenes/pl/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.083, 0.105, 0.699],
+      "made": "1443c80abb9184c95da2f9aff6d2420a737845f50ceff3061c29855bb4a8bb37"
+    },
+    "assets/pl/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-pl.webp",
+      "size": [720, 450],
+      "made": "8ead31598bd7a8a31b5b4f65ba6c8eeea9bc5579a17eb02c5161600c47e0d7e3"
+    },
+    "assets/pl/parcel.webp": {
+      "from": "docs/assets/scenes/pl/parcel.jpg",
+      "size": [960, 640],
+      "made": "95c5e440cbb1c7fe45a5dc33c2e0cf0366789bc58cd6d9fee29fac2f1a8c87bd"
+    },
+    "assets/card-sv.jpg": {
+      "from": "docs/assets/scenes/sv/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.061, 1],
+      "made": "4e2ebef1dd7b8212f120b8c5134bf38edf5580b9f3d7dd34642f6f5394a15b15"
+    },
+    "assets/canva-guide-sv.jpg": {
+      "from": "docs/assets/scenes/sv/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.033, 1],
+      "made": "d80a7542cbc7a5c27e6ed9b9bfb110bdc7b07455a952d9977241566cea51df7d"
+    },
+    "assets/sv/market.webp": {
+      "from": "docs/assets/scenes/sv/market.jpg",
+      "region": [0.005, 0.005, 0.99],
+      "size": [1080, 720],
+      "made": "0d84b244c2d8809d56de3cd4921976b9ce17aa79b452c730458a05fda9d221f0"
+    },
+    "assets/sv/qr.webp": {
+      "from": "docs/assets/scenes/sv/concert.jpg",
+      "size": [480, 320],
+      "made": "48083c77e0cdf1f1e103c0597d6f3b10da49916e04f8338c9366d469f6bb0fdb"
+    },
+    "assets/sv/matrix.webp": {
+      "from": "docs/assets/scenes/sv/market.jpg",
+      "size": [480, 320],
+      "region": [0.617, 0.505, 0.341],
+      "made": "004d6b659afff893d26ef5fff2e8f8d319d7fdfd441d3bca9f093ac014402617"
+    },
+    "assets/sv/product.webp": {
+      "from": "docs/assets/scenes/sv/market.jpg",
+      "size": [480, 320],
+      "region": [0.581, 0.135, 0.396],
+      "made": "4ef97075d841b5155a67528f52c8a16042b58a7693fe86f2fdc478105ace8d3e"
+    },
+    "assets/sv/label.webp": {
+      "from": "docs/assets/scenes/sv/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.083, 0.105, 0.7],
+      "made": "fa8c0dcf9ac572a7c4725b8a12d62513a8a9910ec25fc0ae69049409eb8739f1"
+    },
+    "assets/sv/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-sv.webp",
+      "size": [720, 450],
+      "made": "99cdd0c435976970c6b481012b0ac7019cabfc057aa059da940e25d99d4ce7a8"
+    },
+    "assets/sv/parcel.webp": {
+      "from": "docs/assets/scenes/sv/parcel.jpg",
+      "size": [960, 640],
+      "made": "80c8dfc5550538f4a8d5aa45841c36313eb870ed56f98d6732989c3d03292b0f"
+    },
+    "assets/card-nl.jpg": {
+      "from": "docs/assets/scenes/nl/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.061, 1],
+      "made": "7ecee071d349529389ee782b05028af44b30299dfdd11597ccd484e1bd8eee13"
+    },
+    "assets/canva-guide-nl.jpg": {
+      "from": "docs/assets/scenes/nl/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.033, 1],
+      "made": "4c4169f2ebb846f83b6265ccd4b1ee511f559a57187d500f0c9a60ff7173780f"
+    },
+    "assets/nl/market.webp": {
+      "from": "docs/assets/scenes/nl/market.jpg",
+      "size": [1080, 720],
+      "made": "033941068f59f81772a4e860cbe3f383959cc58450260f81a68557130bba33be"
+    },
+    "assets/nl/qr.webp": {
+      "from": "docs/assets/scenes/nl/concert.jpg",
+      "size": [480, 320],
+      "made": "5cfbe6c4133f3a6a3f6a5eaf5c101e569828f0db520e6e286ad4eed0f26f22fe"
+    },
+    "assets/nl/matrix.webp": {
+      "from": "docs/assets/scenes/nl/market.jpg",
+      "size": [480, 320],
+      "region": [0.617, 0.505, 0.341],
+      "made": "073b04861891e3a64403d74c120d8180888963042aebdfe261c5c534bc24fbf7"
+    },
+    "assets/nl/product.webp": {
+      "from": "docs/assets/scenes/nl/market.jpg",
+      "size": [480, 320],
+      "region": [0.581, 0.135, 0.396],
+      "made": "f684b022bc73fc0b990336cf5d1a44c0fda958b44e116e2e03df693baaf7d85f"
+    },
+    "assets/nl/label.webp": {
+      "from": "docs/assets/scenes/nl/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.083, 0.105, 0.7],
+      "made": "ac30ce35b227e3e55a54b6e177adf51206ebc61c2520b358b5c66295154d0888"
+    },
+    "assets/nl/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-nl.webp",
+      "size": [720, 450],
+      "made": "b1c15f5f1c1b73360aca244fb962e156731355b56be6ce5878e2c2daf1063fda"
+    },
+    "assets/nl/parcel.webp": {
+      "from": "docs/assets/scenes/nl/parcel.jpg",
+      "size": [960, 640],
+      "made": "82b158ca6ea4f044606eb6a78af499de658212aece64ba611502e80aece57177"
+    },
+    "assets/card-ru.jpg": {
+      "from": "docs/assets/scenes/ru/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.061, 1],
+      "made": "3db08140236fd20d227698cbd2d47ef307c7cc0b1b44540ec2385c9cf1cea75a"
+    },
+    "assets/canva-guide-ru.jpg": {
+      "from": "docs/assets/scenes/ru/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.033, 1],
+      "made": "973c00ac1dc81a457edf640885198d662772a8c654b2279201237da959c49a5b"
+    },
+    "assets/ru/market.webp": {
+      "from": "docs/assets/scenes/ru/market.jpg",
+      "size": [1080, 720],
+      "made": "9fba173a28abf42278462e60d61ca2f350f51970bf01e6a57d27fe66b1f258d9"
+    },
+    "assets/ru/qr.webp": {
+      "from": "docs/assets/scenes/ru/concert.jpg",
+      "size": [480, 320],
+      "made": "9fceebd3426ed6cd438cc8d20584b88831f9552a3457a99af1528e1d952dc83a"
+    },
+    "assets/ru/matrix.webp": {
+      "from": "docs/assets/scenes/ru/market.jpg",
+      "size": [480, 320],
+      "region": [0.617, 0.505, 0.341],
+      "made": "22140c0bddf02d405c86022d88f5e7e5b548c1c2779c1e8cf1141466d9edf34a"
+    },
+    "assets/ru/product.webp": {
+      "from": "docs/assets/scenes/ru/market.jpg",
+      "size": [480, 320],
+      "region": [0.581, 0.135, 0.396],
+      "made": "6b8cc7a9b466c3789b74afc03ffe0e5271241ce9f2edb00d98a84915aed8fada"
+    },
+    "assets/ru/label.webp": {
+      "from": "docs/assets/scenes/ru/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.083, 0.105, 0.7],
+      "made": "0ce51d3d006a6a19128c09473592ff175d9e101c00277f7683e38b312a9d98b5"
+    },
+    "assets/ru/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-ru.webp",
+      "size": [720, 450],
+      "made": "564b1f28e4fd95df2a6e6fa07dbeaa9ffb32da9f1addf67f759e0320ffb96e57"
+    },
+    "assets/ru/parcel.webp": {
+      "from": "docs/assets/scenes/ru/parcel.jpg",
+      "size": [960, 640],
+      "made": "e29bd301a2713b52ee1fe3fb7692f5030a0390ca65b6005f3993d8dccea28dbb"
+    },
+    "assets/card-id.jpg": {
+      "from": "docs/assets/scenes/id/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.087, 1],
+      "made": "2e0c3e1d2420caff841de01bf470a6afb330f19467ba150b3666e5806b63544d"
+    },
+    "assets/canva-guide-id.jpg": {
+      "from": "docs/assets/scenes/id/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.059, 1],
+      "made": "4f1ef1a91a903faeecd1e5928951b1884a123803d83150635ce9d272fff9a7da"
+    },
+    "assets/id/market.webp": {
+      "from": "docs/assets/scenes/id/market.jpg",
+      "size": [1080, 720],
+      "made": "0794a258b33df1120f5a403371611ef8eddc9a84d345523d5d273aace25d9fe1"
+    },
+    "assets/id/qr.webp": {
+      "from": "docs/assets/scenes/id/concert.jpg",
+      "size": [480, 320],
+      "made": "7e3bb1c99c5de7f22b0675a781261ed3a1fee776642e9a03085e3b91a844564e"
+    },
+    "assets/id/matrix.webp": {
+      "from": "docs/assets/scenes/id/market.jpg",
+      "size": [480, 320],
+      "region": [0.252, 0.499, 0.405],
+      "made": "1cffcf4cba94c24ed52b1c7336130a170167e23b211cee6081f69ad73118ec49"
+    },
+    "assets/id/product.webp": {
+      "from": "docs/assets/scenes/id/market.jpg",
+      "size": [480, 320],
+      "region": [0.253, 0.104, 0.4],
+      "made": "7e4b76645d9ca9663c5813835ade0041ea11bb1b10752200196f729db59ac06f"
+    },
+    "assets/id/label.webp": {
+      "from": "docs/assets/scenes/id/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.135, 0.128, 0.705],
+      "made": "58dfd98b7265a76afa2e6bf64fbe03da44a03980c38e3da1189ae8b824f68879"
+    },
+    "assets/id/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-id.webp",
+      "size": [720, 450],
+      "made": "457581c3214d12c04a7e04ed1758766e561e574aac19dd798018ff781075dca9"
+    },
+    "assets/id/parcel.webp": {
+      "from": "docs/assets/scenes/id/parcel.jpg",
+      "size": [960, 640],
+      "made": "a5a0c53ee41f3727958f03038676261bd13b301e773a44c84bd607ec7d66330e"
+    },
+    "assets/card-vi.jpg": {
+      "from": "docs/assets/scenes/vi/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.087, 1],
+      "made": "ce6e49e1a9ca59a70667416395b30b415f000b16b6df5c504a14adda80ca9301"
+    },
+    "assets/canva-guide-vi.jpg": {
+      "from": "docs/assets/scenes/vi/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.059, 1],
+      "made": "551d6c9c91d3143417993fb2f53c2b1d789f494f3a8102faa6de85d877bd3dab"
+    },
+    "assets/vi/market.webp": {
+      "from": "docs/assets/scenes/vi/market.jpg",
+      "size": [1080, 720],
+      "made": "464cb5cdd14f6023a9f2987157149a65d288cee38e752e0615f7b94a075afcfb"
+    },
+    "assets/vi/qr.webp": {
+      "from": "docs/assets/scenes/vi/concert.jpg",
+      "size": [480, 320],
+      "made": "6b245d2c9a8d0095169ca361cd1d472f50b37ca389c99dd9c027c399b047f7bb"
+    },
+    "assets/vi/matrix.webp": {
+      "from": "docs/assets/scenes/vi/market.jpg",
+      "size": [480, 320],
+      "region": [0.252, 0.499, 0.405],
+      "made": "b4aa72223c10dd114f24a0c95cfa686df2eba1f323bffde790cb30bea56ae7bd"
+    },
+    "assets/vi/product.webp": {
+      "from": "docs/assets/scenes/vi/market.jpg",
+      "size": [480, 320],
+      "region": [0.253, 0.104, 0.4],
+      "made": "d6ce769eb97737e79396cb463ea62633975559738311257417e8de9764dafb95"
+    },
+    "assets/vi/label.webp": {
+      "from": "docs/assets/scenes/vi/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.135, 0.128, 0.705],
+      "made": "67588ee3409ce209fb7a0d8fc1e211e4ce3c3ff96d8176f0c3534f0bd688888e"
+    },
+    "assets/vi/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-vi.webp",
+      "size": [720, 450],
+      "made": "68ab53d89c54f599b8e9648d5e7db47bf46bd9f1722f4df5a66c66b690b07023"
+    },
+    "assets/vi/parcel.webp": {
+      "from": "docs/assets/scenes/vi/parcel.jpg",
+      "size": [960, 640],
+      "made": "c89eaca23e99b95432d8007a812476caa7afe61b85d45dde6c5d61993c07df11"
+    },
+    "assets/card-th.jpg": {
+      "from": "docs/assets/scenes/th/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.087, 1],
+      "made": "d3b7e090ddca80022646912f7b6f710e21e825ff599264955feceed57f709026"
+    },
+    "assets/canva-guide-th.jpg": {
+      "from": "docs/assets/scenes/th/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.059, 1],
+      "made": "c61c0bd745ea939abd88688e06aab0681281ef712c583d6d9782ab73f297a194"
+    },
+    "assets/th/market.webp": {
+      "from": "docs/assets/scenes/th/market.jpg",
+      "size": [1080, 720],
+      "made": "b58342b28c1978185a3a0bbcc2db7cc6c7882d95225afcf55692002aca34d429"
+    },
+    "assets/th/qr.webp": {
+      "from": "docs/assets/scenes/th/concert.jpg",
+      "size": [480, 320],
+      "made": "7bbed4bce7f51b9ae5d04c4dd97b205bdcec568667edfc921d1fdd35edd5ec2d"
+    },
+    "assets/th/matrix.webp": {
+      "from": "docs/assets/scenes/th/market.jpg",
+      "size": [480, 320],
+      "region": [0.252, 0.499, 0.405],
+      "made": "a82aced501a8d553839ca4093c3be21649ce4c6703343d11cfd63ff79e7e9389"
+    },
+    "assets/th/product.webp": {
+      "from": "docs/assets/scenes/th/market.jpg",
+      "size": [480, 320],
+      "region": [0.253, 0.104, 0.4],
+      "made": "7080702482e27562f9dcf020e5d8090d41f9decb808ebdd703823a712a33ed50"
+    },
+    "assets/th/label.webp": {
+      "from": "docs/assets/scenes/th/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.135, 0.128, 0.705],
+      "made": "01fcdc77da71827944fd9f9bc6931528b12482fae53ca6ec6d2ecb1261e3f1a5"
+    },
+    "assets/th/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-th.webp",
+      "size": [720, 450],
+      "made": "ef89906dc0bab439d6d9cd1d728d244ef2f4d83e59a1f9ddd0550f4aeadd2c84"
+    },
+    "assets/th/parcel.webp": {
+      "from": "docs/assets/scenes/th/parcel.jpg",
+      "size": [960, 640],
+      "made": "af5a9be6b80167f36c504e823c015e810149f02d9b039c1757b9a9504683e37f"
+    },
+    "assets/card-ko.jpg": {
+      "from": "docs/assets/scenes/ko/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.116, 1],
+      "made": "5ec2de0b394413671f1aa3cba231e0bd28755b440d39404b747dce6c417ddc69"
+    },
+    "assets/canva-guide-ko.jpg": {
+      "from": "docs/assets/scenes/ko/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.088, 1],
+      "made": "1358fe8ec33aa73d0de8e5f08db05e181c2a41bfc700ac252a4ae8eb68bff061"
+    },
+    "assets/ko/market.webp": {
+      "from": "docs/assets/scenes/ko/market.jpg",
+      "size": [1080, 720],
+      "made": "fcb149bc0c91333e07d94fbfdd0d65dc7dccfaed5789e385c2d8c926144cbbc6"
+    },
+    "assets/ko/qr.webp": {
+      "from": "docs/assets/scenes/ko/concert.jpg",
+      "size": [480, 320],
+      "made": "4b5ac9d8dcbd6d3855b13b9e5ab338f243029d4bdf30f9342132b73337fed4e1"
+    },
+    "assets/ko/matrix.webp": {
+      "from": "docs/assets/scenes/ko/market.jpg",
+      "size": [480, 320],
+      "region": [0, 0.55, 0.388],
+      "made": "849254a4775ea68a9dc558188dede04577631a3036a054df2e059ce4b130cc9b"
+    },
+    "assets/ko/product.webp": {
+      "from": "docs/assets/scenes/ko/market.jpg",
+      "size": [480, 320],
+      "region": [0.607, 0.076, 0.391],
+      "made": "74a386adb51f004aea485c16e7c7088a709f0c16e0fedd8e578240535967b6da"
+    },
+    "assets/ko/label.webp": {
+      "from": "docs/assets/scenes/ko/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.157, 0.163, 0.695],
+      "made": "edb6a6a1fd3449ce0c2aa73f5af2407a51d3bb7183bc3e2c7b68f3491e4e27ec"
+    },
+    "assets/ko/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-ko.webp",
+      "size": [720, 450],
+      "made": "d2753b7a23096ec0553ccedb2cb63505bc274a0d3ea85a6b16b9471775997f66"
+    },
+    "assets/ko/parcel.webp": {
+      "from": "docs/assets/scenes/ko/parcel.jpg",
+      "size": [960, 640],
+      "made": "9b7efcc00479502daf983839f37a822052f3cfa808e89fdd1c15751521feceae"
+    },
+    "assets/card-zh-tw.jpg": {
+      "from": "docs/assets/scenes/zh-tw/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.117, 1],
+      "made": "5c7ce29b5a0b7c430b00769ab3f159cce9c5d96b410c32ee9dc573102d0f3986"
+    },
+    "assets/canva-guide-zh-tw.jpg": {
+      "from": "docs/assets/scenes/zh-tw/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.088, 1],
+      "made": "a32f98313d6dfd9d16c48c2abf93a6d2b17450200d1f63d67f6f3850ac5b4197"
+    },
+    "assets/zh-tw/market.webp": {
+      "from": "docs/assets/scenes/zh-tw/market.jpg",
+      "size": [1080, 720],
+      "made": "e15fea596f06038758d046518d2178038e5828ef5fbf70ea77adc273b02547ea"
+    },
+    "assets/zh-tw/qr.webp": {
+      "from": "docs/assets/scenes/zh-tw/concert.jpg",
+      "size": [480, 320],
+      "made": "943b93e919f94b59f1889dae5297c002ecd01c92813e74248e7a82d31ecbab10"
+    },
+    "assets/zh-tw/matrix.webp": {
+      "from": "docs/assets/scenes/zh-tw/market.jpg",
+      "size": [480, 320],
+      "region": [0, 0.55, 0.388],
+      "made": "e9a4bc1561b709c7a77c44c843f974c5da94d5c8a90b292b329d1c14187bad81"
+    },
+    "assets/zh-tw/product.webp": {
+      "from": "docs/assets/scenes/zh-tw/market.jpg",
+      "size": [480, 320],
+      "region": [0.607, 0.076, 0.391],
+      "made": "d5b8ac9b0f7fa01012667fdd4798fe3633fc7e27d8bb4b3251d3c1609930a6c1"
+    },
+    "assets/zh-tw/label.webp": {
+      "from": "docs/assets/scenes/zh-tw/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.157, 0.163, 0.695],
+      "made": "c916f0efc920e6994f912650d98fdc02fbcf235fe9ea8e18cb405407661d03da"
+    },
+    "assets/zh-tw/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-zh-TW.webp",
+      "size": [720, 450],
+      "made": "a06034c3b8852db17961cde4f5a6d1330285f5bf1c7a07b24fafe58b88c0b82d"
+    },
+    "assets/zh-tw/parcel.webp": {
+      "from": "docs/assets/scenes/zh-tw/parcel.jpg",
+      "size": [960, 640],
+      "made": "f5eeb65f4bc550240fd0dd56f24fbbded7119eb900e623b3beab8b9a3e826e77"
+    },
+    "assets/card-zh-cn.jpg": {
+      "from": "docs/assets/scenes/zh-cn/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.117, 1],
+      "made": "4e35f3c2718f0aa341dac48343c9e78197921665a1fc314b9b6f5cce980a8928"
+    },
+    "assets/canva-guide-zh-cn.jpg": {
+      "from": "docs/assets/scenes/zh-cn/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.089, 1],
+      "made": "8ea1705de4c56ad1bc033cc985d08fcf2fa9284f0e368c11db9193a505bcfaa9"
+    },
+    "assets/zh-cn/market.webp": {
+      "from": "docs/assets/scenes/zh-cn/market.jpg",
+      "size": [1080, 720],
+      "made": "fe5ff18c9999c6fb3d9f460a9bd6956c84acf0b732957951e67d13350ca151da"
+    },
+    "assets/zh-cn/qr.webp": {
+      "from": "docs/assets/scenes/zh-cn/concert.jpg",
+      "size": [480, 320],
+      "made": "614ea29ad6723f2e0f04dfb411109f113c6f42d12d9253e6fc591b3825a1b8c3"
+    },
+    "assets/zh-cn/matrix.webp": {
+      "from": "docs/assets/scenes/zh-cn/market.jpg",
+      "size": [480, 320],
+      "region": [0, 0.55, 0.388],
+      "made": "068681148888589bdcf89e4f6f9ca22540c7727e9c3f7e7e02199befb849b993"
+    },
+    "assets/zh-cn/product.webp": {
+      "from": "docs/assets/scenes/zh-cn/market.jpg",
+      "size": [480, 320],
+      "region": [0.607, 0.076, 0.391],
+      "made": "95f7492f987d8785e147a48ebdc55eb86652b341a76763d3f6334dbad45c0354"
+    },
+    "assets/zh-cn/label.webp": {
+      "from": "docs/assets/scenes/zh-cn/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.157, 0.163, 0.694],
+      "made": "a155a61fc174a277692bff685f129f2bd8a76932c5fe0b4996f17bd2f752877e"
+    },
+    "assets/zh-cn/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-zh-CN.webp",
+      "size": [720, 450],
+      "made": "1b77edffdbcd33569378dac72118a48c7a7d2309a2749cf42ebac7f747eb6c4c"
+    },
+    "assets/zh-cn/parcel.webp": {
+      "from": "docs/assets/scenes/zh-cn/parcel.jpg",
+      "size": [960, 640],
+      "made": "e2d0cd7a6a9a53a596dc594f036f74bb8a95deb30eab2df11afb0bc85b845457"
+    },
+    "assets/card-tr.jpg": {
+      "from": "docs/assets/scenes/tr/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.064, 1],
+      "made": "e8deba273a1af8d88d5ff1a665fede4e12d1ac7957af00d698130d8f99ee9acb"
+    },
+    "assets/canva-guide-tr.jpg": {
+      "from": "docs/assets/scenes/tr/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.036, 1],
+      "made": "64186b0a5c7c98a4f1ae81f459bb968f93dea7185c08b3e5d6f993693524f0da"
+    },
+    "assets/tr/market.webp": {
+      "from": "docs/assets/scenes/tr/market.jpg",
+      "size": [1080, 720],
+      "made": "712c9abf7a9dc4b789298514e5ba6d040521f38e849d9c3541c0da63c55245c9"
+    },
+    "assets/tr/qr.webp": {
+      "from": "docs/assets/scenes/tr/concert.jpg",
+      "size": [480, 320],
+      "made": "bb253a9f48462349a6738aeb593807238f4e073f1572b65b9f7533c23407491c"
+    },
+    "assets/tr/matrix.webp": {
+      "from": "docs/assets/scenes/tr/market.jpg",
+      "size": [480, 320],
+      "region": [0, 0.505, 0.352],
+      "made": "e56617f217d48918caddae3f0fef8d7ac136efed16abaabb53350428a800ed2a"
+    },
+    "assets/tr/product.webp": {
+      "from": "docs/assets/scenes/tr/market.jpg",
+      "size": [480, 320],
+      "region": [0.304, 0.068, 0.438],
+      "made": "219ddd23838b7151536f1211e6491e4a21ac19d99a8f3c984651cc311d95f298"
+    },
+    "assets/tr/label.webp": {
+      "from": "docs/assets/scenes/tr/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.093, 0.117, 0.681],
+      "made": "21eac12a68f3821880053eb05fa2e120cf014ce954ec9fe0290dc383ca0a6a1b"
+    },
+    "assets/tr/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-tr.webp",
+      "size": [720, 450],
+      "made": "82ca6107ada2309fb73e8a823dc3b8556a3736cd804ee59b847682467bea7afa"
+    },
+    "assets/tr/parcel.webp": {
+      "from": "docs/assets/scenes/tr/parcel.jpg",
+      "size": [960, 640],
+      "made": "76c46558eb5a1df8b6494bf40c9b0fc5d81dd02c8243079200f19694a6bfe3e2"
+    },
+    "assets/card-ar.jpg": {
+      "from": "docs/assets/scenes/ar/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.073, 1],
+      "made": "d173f66c43e46fd0d39c5cec9e0db4234c0819ec502134370e68bee866e89aa7"
+    },
+    "assets/canva-guide-ar.jpg": {
+      "from": "docs/assets/scenes/ar/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.045, 1],
+      "made": "b9db1276e08936e4350647540bc9417a3f8a16f837e6a8db4a3b5f5a052851e4"
+    },
+    "assets/ar/market.webp": {
+      "from": "docs/assets/scenes/ar/market.jpg",
+      "size": [1080, 720],
+      "made": "878f518147cf7ac9d0b7385812e2ac91c478726a311b11c2c1483f63b631b180"
+    },
+    "assets/ar/qr.webp": {
+      "from": "docs/assets/scenes/ar/concert.jpg",
+      "size": [480, 320],
+      "made": "501856e1528dc378e7e23e834eae91104a98237ba58b5c3b73461583d049db67"
+    },
+    "assets/ar/matrix.webp": {
+      "from": "docs/assets/scenes/ar/market.jpg",
+      "size": [480, 320],
+      "region": [0.595, 0.511, 0.405],
+      "made": "0864f05519c7a586a75eb894ce7f7f2d36a8b7761936b0555f14a8c843fcbe64"
+    },
+    "assets/ar/product.webp": {
+      "from": "docs/assets/scenes/ar/market.jpg",
+      "size": [480, 320],
+      "region": [0.598, 0.136, 0.4],
+      "made": "df85e708413aaa849ccc862400f60f190293da00beb2147977bd3b7c56cdd523"
+    },
+    "assets/ar/label.webp": {
+      "from": "docs/assets/scenes/ar/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.168, 0.117, 0.7],
+      "made": "5ac12028e160cdec4426a608e65de256406fe93144cca9f3ac612de4ef0c35c9"
+    },
+    "assets/ar/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-ar.webp",
+      "size": [720, 450],
+      "made": "a7761de4304dc9384b3cd999c1465bcacfdbe43aee04397588bfc99989fb6396"
+    },
+    "assets/ar/parcel.webp": {
+      "from": "docs/assets/scenes/ar/parcel.jpg",
+      "size": [960, 640],
+      "made": "ed3f9fa521cd53de00bbfefb019be45f15e70211f7d5cf836d341ba74c8bd75f"
     }
   },
   "skill": {

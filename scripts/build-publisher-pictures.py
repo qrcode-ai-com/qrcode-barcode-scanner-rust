@@ -78,7 +78,7 @@ def encoded(picture, name):
         ground.paste(picture, (0, 0), picture)
         picture = ground
     heaviest = HEAVIEST_CARD if name.endswith("/card.jpg") else HEAVIEST_PICTURE
-    for quality in range(82, 42, -4):
+    for quality in range(82, 38, -4):
         out = io.BytesIO()
         picture.save(out, kind, **{"WEBP": {"quality": quality, "method": 6}, "PNG": {"optimize": True},
                                    "JPEG": {"quality": quality, "optimize": True, "progressive": True}}[kind])
