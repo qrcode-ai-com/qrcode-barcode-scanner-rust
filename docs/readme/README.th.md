@@ -289,6 +289,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## เอกสาร ความช่วยเหลือ และสัญญาอนุญาต
 
+มีคู่มือฉบับย่อภาษาไทย: [สแกน QR code หรือบาร์โค้ดจากรูปภาพ](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/th)
+
 เอกสารฉบับละเอียดเป็นภาษาอังกฤษ ได้แก่ [คู่มือและบทเรียน](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [คำสั่ง `qrscan`](../api/cli.mdx), หน้า [Node.js](../api/node.mdx), [เบราว์เซอร์](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) และ [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [ข้อมูลทุกส่วนในรายงาน](../api/report.mdx) และ [การเปรียบเทียบกับเครื่องอ่านอื่น](../comparison.mdx)
 
 มีโค้ดที่อ่านไม่ออกใช่ไหม เปิด [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) พร้อมแนบรูปและบอกเวอร์ชันที่ใช้ หากพบช่องโหว่ด้านความปลอดภัย โปรดแจ้งตาม[นโยบายความปลอดภัย](../../SECURITY.md) (ภาษาอังกฤษ)

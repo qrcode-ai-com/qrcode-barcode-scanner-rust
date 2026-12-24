@@ -289,6 +289,8 @@ ISO 15415를 참고한 측정이며 인증을 대신하지는 않습니다. [점
 
 ## 문서, 도움말, 라이선스
 
+한국어로 된 짧은 안내서도 있습니다: [사진 속 QR코드와 바코드 읽기](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ko).
+
 자세한 문서는 영어로 제공됩니다. [안내서와 튜토리얼](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [`qrscan` 명령어](../api/cli.mdx), [Node.js](../api/node.mdx), [브라우저](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/), [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) 페이지, [결과의 모든 항목](../api/report.mdx), [다른 리더와의 비교](../comparison.mdx)를 볼 수 있습니다.
 
 읽히지 않는 코드가 있나요? 사진과 사용한 버전을 적어 [이슈](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)를 열어 주세요. 보안 취약점은 [보안 정책](../../SECURITY.md)(영어)에 따라 알려 주세요.
