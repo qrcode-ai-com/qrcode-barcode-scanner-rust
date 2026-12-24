@@ -12,6 +12,12 @@
   "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.bg.md#често-задавани-въпроси",
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.bg.md#команден-ред"
  },
+ "ca": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ca.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ca.md#formats-admesos",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ca.md#preguntes-freqüents",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ca.md#línia-dordres"
+ },
  "cs": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.cs.md",
   "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.cs.md#podporované-formáty",
@@ -81,6 +87,12 @@
   "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md#pertanyaan-umum",
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md#baris-perintah",
   "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/id"
+ },
+ "is": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.is.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.is.md#studd-snið",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.is.md#algengar-spurningar",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.is.md#skipanalína"
  },
  "it": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md",
@@ -166,6 +178,12 @@
   "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sl.md#podprte-oblike-zapisa",
   "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sl.md#pogosta-vprašanja",
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sl.md#ukazna-vrstica"
+ },
+ "sr": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sr.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sr.md#podržani-formati",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sr.md#česta-pitanja",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sr.md#komandna-linija"
  },
  "sv": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md",

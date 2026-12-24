@@ -20,10 +20,11 @@ from urllib.parse import quote, urlencode
 LANGUAGES = {
     "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
     "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
-    "ar": "العربية", "ms": "Bahasa Melayu", "cs": "Čeština", "da": "Dansk", "lt": "Lietuvių", "hu": "Magyar",
-    "nl": "Nederlands", "nb": "Norsk bokmål", "pl": "Polski", "ro": "Română", "sk": "Slovenčina",
-    "sl": "Slovenščina", "fi": "Suomi", "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe", "el": "Ελληνικά",
-    "bg": "Български", "uk": "Українська", "he": "עברית", "hi": "हिन्दी", "th": "ไทย", "zh-tw": "繁體中文",
+    "ar": "العربية", "ms": "Bahasa Melayu", "ca": "Català", "cs": "Čeština", "da": "Dansk", "is": "Íslenska",
+    "lt": "Lietuvių", "hu": "Magyar", "nl": "Nederlands", "nb": "Norsk bokmål", "pl": "Polski", "ro": "Română",
+    "sk": "Slovenčina", "sl": "Slovenščina", "sr": "Srpski", "fi": "Suomi", "sv": "Svenska", "vi": "Tiếng Việt",
+    "tr": "Türkçe", "el": "Ελληνικά", "bg": "Български", "uk": "Українська", "he": "עברית", "hi": "हिन्दी",
+    "th": "ไทย", "zh-tw": "繁體中文",
 }
 RIGHT_TO_LEFT = {"ar", "he"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
@@ -135,8 +136,10 @@ BANNERS = {
     "ru": shared("ru-RU"),
     "ar": shared("ar-AE"),
     "ms": shared("ms-MY"),
+    "ca": shared("ca-ES"),
     "cs": shared("cs-CZ"),
     "da": shared("da-DK"),
+    "is": shared("is-IS"),
     "lt": shared("lt-LT"),
     "hu": shared("hu-HU"),
     "nl": shared("nl-NL"),
@@ -145,6 +148,7 @@ BANNERS = {
     "ro": shared("ro-RO"),
     "sk": shared("sk-SK"),
     "sl": shared("sl-SI"),
+    "sr": shared("sr-RS"),
     "fi": shared("fi-FI"),
     "sv": shared("sv-SE"),
     "vi": shared("vi-VN"),
