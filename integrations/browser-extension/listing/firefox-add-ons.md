@@ -1,8 +1,8 @@
-# Firefox Add-ons · QR Code & Barcode Scanner 0.1.8
+# Firefox Add-ons · QR Code & Barcode Scanner 0.1.9
 
 How to update the public add-on,
 <https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 23 December 2026 it shows
-version 0.1.8 in 44 languages, with the texts and the pictures of this folder. No workflow in this
+version 0.1.8 in 44 languages; version 0.1.9 brings the names, the texts and the links of this folder. No workflow in this
 repository uploads to Firefox Add-ons: the account, the API key, the upload and the submission are
 the publisher's.
 
@@ -10,22 +10,24 @@ the publisher's.
 
 | What | Value |
 |---|---|
-| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.8.zip` |
-| SHA-256 | `90207ba78ec7aedb5f5f51b36e7acd527fe7a53d1b55b70a3d06fb648412e320` |
-| Source package | `build/qrcode-barcode-scanner-source-0.1.8.zip` |
-| SHA-256 | `04a8532c7d44c4ef850c607f48d2e47aebbe09d3d4dfdde015599893a8a52a8e` |
+| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.9.zip` |
+| SHA-256 | `fb3e4625cf6ced9ea33859b8d9ab6d938d37818a19e446dff30f479bf721f684` |
+| Source package | `build/qrcode-barcode-scanner-source-0.1.9.zip` |
+| SHA-256 | `9ed916c965b3c3c4a6426189d842ac540c9c2d33d1cf74871532bec8916ae7c2` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
-| Manifest | Manifest V3, version 0.1.8, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
+| Manifest | Manifest V3, version 0.1.9, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.
 
-The source package holds the texts of the listing, so its hash changes with them. Mozilla holds the
-one of commit `512f6bd2`, sent with version 0.1.8; the four store packages are the same bytes since.
-The descriptions became complete in every main language on 23 December 2026: three steps, six points,
-the privacy paragraph and links to the pages of that language.
+The source package holds the texts of the listing, so its hash changes with them.
+
+**What 0.1.9 changes.** The code is the one of 0.1.8. The name and the summary follow the words people
+search in French, German, Spanish, Brazilian Portuguese, Italian and Japanese. Each description says
+what the extension is for, gives an example to try, answers common questions, and links nine pages of
+qrcode-ai.com in the language of the text.
 
 **Minimum version.** Desktop Firefox reads `data_collection_permissions` from 140 and Firefox
 for Android from 142; with 142 the linter reports nothing. The current releases are Firefox 160
@@ -45,7 +47,7 @@ reviewer notes and the texts of the 44 languages:
 ```sh
 node_modules/.bin/web-ext sign --source-dir build/firefox --channel listed \
   --amo-metadata build/amo-metadata.json \
-  --upload-source-code build/qrcode-barcode-scanner-source-0.1.8.zip \
+  --upload-source-code build/qrcode-barcode-scanner-source-0.1.9.zip \
   --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
 ```
 

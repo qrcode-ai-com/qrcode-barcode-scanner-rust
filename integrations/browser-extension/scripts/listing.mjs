@@ -7,28 +7,30 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { routes } from '../src/resources.js';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://qrcode-ai.com/en-US';
 
 export const LIMITS = { name: 45, short: 132, firefoxName: 50, summary: 250, longMin: 250,
   longMax: 10000 };
-/** The pages of the long description of Chrome and Edge, and of the Firefox description. */
-export const OWN_LINKS = [
-  `${SITE}/qr-code-scanner`,
-  `${SITE}/barcode-scanner`,
-  `${SITE}/qr-code-scanner/integrations/browser-extension`,
-  `${SITE}/barcode-scanner/integrations/browser-extension`,
-];
-export const TEN_LINKS = [
-  ...OWN_LINKS,
-  `${SITE}/qr-code-scanner/app`,
-  `${SITE}/barcode-scanner/app`,
-  `${SITE}/qr-code-generator`,
-  `${SITE}/barcode-generator`,
-  `${SITE}/qr-code-generator/link`,
-  `${SITE}/barcode-generator/code-128`,
-];
+/**
+ * The nine pages of QR Code AI that every store text gives, in the language of the text: the two
+ * scanners, their phone apps, the two generators, the two sets of guides and the home page.
+ * `region` is one of the site's (src/resources.js). The two guides of this extension exist in
+ * English only, so another language gives the page that lists its own guides.
+ */
+export function ninePages(region) {
+  const { QR_SCAN, BAR_SCAN, QR_GEN, BAR_GEN } = routes[region];
+  const guides = region.startsWith('en-') ? [routes['en-US'].QR_GUIDE, routes['en-US'].BAR_GUIDE]
+    : [`${QR_SCAN}/integrations`, `${BAR_SCAN}/integrations`];
+  return [QR_SCAN, BAR_SCAN, `${QR_SCAN}/app`, `${BAR_SCAN}/app`, QR_GEN, BAR_GEN, ...guides,
+    `https://qrcode-ai.com/${region}`];
+}
+/** Firefox shows links behind words, so its texts add the two codes of the first picture. */
+export function firefoxPages(region) {
+  return [...ninePages(region), routes[region].QR_LINK_EXAMPLE, routes[region].CODE128_EXAMPLE];
+}
 export const SUPPORT_EMAIL = 'contact@qrcode-ai.com';
 export const ADDRESSES = {
   website: `${SITE}/qr-code-scanner/integrations/browser-extension`,

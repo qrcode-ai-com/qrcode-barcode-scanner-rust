@@ -93,7 +93,7 @@ A new image clears the previous result. An image without a code says so. A file 
 
 The extension speaks 59 languages in Firefox and Safari, and 55 in Chrome and Edge. It follows the language of the browser.
 
-No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
+No extension on this computer? The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of [QR Code AI](https://qrcode-ai.com/en-US) read a camera or an image in the browser. For a printed label, use a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 ## Permissions, and why
 
@@ -184,7 +184,7 @@ The extension uses the browser package. The Rust, Node.js, browser and Python pa
 
 ## Build, test and publish
 
-This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.8.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
+This part is for contributors. `npm run build` writes the four store packages (`build/qrcode-barcode-scanner-chrome-0.1.9.zip`, `-edge-`, `-firefox-` and `-safari-`), the source package that Firefox Add-ons reviewers rebuild from, and the Firefox Add-ons metadata. It stops when the installed scanner package is not version 0.14.1 with the pinned WebAssembly module.
 
 ```sh
 npm ci --ignore-scripts
@@ -194,7 +194,7 @@ npm test                    # unit tests, no browser
 npm run inspect             # opens each package as a store reviewer would
 npm run lint:firefox        # Mozilla's add-on linter
 node node_modules/playwright/cli.js install chromium firefox webkit
-npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.8.zip
+npm run test:chromium -- --package build/qrcode-barcode-scanner-chrome-0.1.9.zip
 npm run test:firefox-addon  # the Firefox package installed in your Firefox (FIREFOX=/path/to/firefox)
 npm run test:firefox-page   # the Firefox page in Playwright's Firefox
 npm run test:webkit-page    # the Safari page in Playwright's WebKit

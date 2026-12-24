@@ -1,6 +1,6 @@
 # Rebuilding the QR Code & Barcode Scanner add-on from source
 
-This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.8.
+This is the source package of the QR Code & Barcode Scanner browser extension, version 0.1.9.
 It builds the Firefox add-on and the Chrome, Edge and Safari packages. These notes are written for a
 Firefox Add-ons reviewer who wants to rebuild the uploaded add-on and compare it.
 
@@ -28,9 +28,9 @@ npm run build-for-amo
 `--omit=dev` leaves out the test tools (Playwright and web-ext), and `--ignore-scripts` runs no
 install script. `npm run build-for-amo` runs `node scripts/build.mjs`. It writes:
 
-- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.8.zip`;
+- `build/firefox/`, the unpacked add-on, and `build/qrcode-barcode-scanner-firefox-0.1.9.zip`;
 - the same for `chrome`, `edge` and `safari`;
-- `build/qrcode-barcode-scanner-source-0.1.8.zip`, this source package;
+- `build/qrcode-barcode-scanner-source-0.1.9.zip`, this source package;
 - `build/build-receipt.json`, with the size and SHA-256 of every archive.
 
 Compare `build/firefox/` with the files of the uploaded add-on: they are the same files, and the
@@ -45,7 +45,7 @@ WebAssembly module, and that no script builds code from text or loads it from th
 | Add-on file | Source |
 | --- | --- |
 | `background.js`, `scanner.html`, `scanner.css`, `scanner.js`, `scanner-worker.js`, `results.js`, `picture.js`, `i18n.js`, `region.js`, `resources.js` | `src/`, copied as written |
-| `_locales/*/messages.json` | `src/_locales/`, copied as written: 59 languages, 55 in the Chrome and Edge packages, which refuse the other four |
+| `_locales/*/messages.json` | `src/_locales/`, copied as written: 59 languages, 57 in the Chrome and Edge packages, whose browsers never open the other two |
 | `manifest.json` | written by `scripts/manifest.mjs` |
 | `icons/icon-*.png` | `src/icons/`, copied unchanged: the palm logo of QR Code AI at five sizes |
 | `LICENSE`, `NOTICE.md`, `PROVENANCE.json` | `LICENSE`, and written by `scripts/build.mjs` |

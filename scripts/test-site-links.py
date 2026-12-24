@@ -166,6 +166,11 @@ class Complete(unittest.TestCase):
         self.assertEqual(problems("README.md", f"{text}\n[x]({EN['qr_app']}/ios)"),
                          ["complete: no link to a QR code guide"])
 
+    def test_a_text_in_a_language_without_a_page_of_the_site_is_not_asked(self):
+        path = "integrations/browser-extension/listing/firefox-translations.json"
+        self.assertEqual(problems(path, json.dumps({"am": {"description": "No link."}, "en_AU": {"x": nine(EN)}})), [])
+        self.assertEqual(len(problems(path, json.dumps({"en_AU": {"x": "No link."}, "fr": {"x": "No link."}}))), 2)
+
     def test_a_page_of_its_own_kind_is_not_asked(self):
         for path in ("integrations/x/CHANGELOG.md", "plans/a.md", "spec/01-report.md", "SECURITY.md"):
             self.assertEqual(problems(path, "No link."), [])

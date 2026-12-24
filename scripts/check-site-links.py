@@ -16,7 +16,8 @@ Three rules, on the files git tracks:
   complete  A page that a visitor of a store, a registry or a site reads links nine pages: the home
             page, the two scanners, the two phone app pages, the two generators, and one guide for
             QR codes and one for barcodes. SHORTER names each page that holds fewer, with the
-            links it leaves out and why.
+            links it leaves out and why. A translation into a language that the site does not have
+            is not asked for them.
 
 Every Markdown, MDX, HTML, notebook and NuGet page is a public page, unless NOT_A_PAGE says what it
 is: a new page is therefore checked from its first commit.
@@ -58,7 +59,7 @@ HOME = {"home"}
 ALL = set(NINE)
 
 # Another task works on these files: what they need is printed, and does not fail the check.
-REPORT_ONLY = ("integrations/browser-extension/**",)
+REPORT_ONLY = ()
 
 # ------------------------------------------------------------------------- what is a public page
 
@@ -236,6 +237,11 @@ class Site:
         same = {language for language in self.languages if language.split("-")[0] == code.split("-")[0]}
         return same or {ENGLISH}
 
+    def speaks(self, code):
+        """Whether the site has pages in the language of CODE. A store text in Amharic has none to link."""
+        languages = self.serve(code)
+        return languages != {ENGLISH} or code.replace("_", "-").split("-")[0] == ENGLISH.split("-")[0]
+
     def held(self, languages, addresses, others=frozenset()):
         """Which of the nine pages the ADDRESSES of a text in one of LANGUAGES reach. OTHERS are the
         languages of the rest of the same file, whose links are not those of this text."""
@@ -408,7 +414,7 @@ def check(site, files, read, frozen=()):
                 elif language not in (spoken or languages) and english not in site.english_only:
                     problems.append((path, f"language{where}: {link} is in {language}, the text is for "
                                            f"{' or '.join(sorted(spoken or languages))}"))
-            if not page:
+            if not page or label and not site.speaks(label):
                 continue
             around = set().union(*(keys for pattern, keys in AROUND.items() if matches(path, [pattern])))
             missing = ALL - site.held(languages, map(page_address, links), spoken - languages) - around
