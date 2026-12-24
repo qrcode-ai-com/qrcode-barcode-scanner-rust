@@ -68,7 +68,7 @@
   "nothing_help": "Sien jy tog 'n kode? Die [vrae wat dikwels gevra word](questions) verduidelik hoekom 'n kode nie gelees word nie en hoe om die foto weer te neem.",
   "cut": "Die tydgrens het die skandering gestop, daar kan dus kodes ontbreek. Verhoog dit onder “{options}”.",
   "error_no_image": "Hierdie lêer is nie 'n beeld wat die skandeerder kan lees nie. Kies 'n PNG-, JPEG-, WebP- of GIF-lêer.",
-  "error_dimensions": "Die beeld is te groot. Die toepassing lees tot {side} piksels aan elke kant en {megapiksels}\u00a0miljoen piksels altesaam.",
+  "error_dimensions": "Die beeld is te groot. Die toepassing lees tot {side} piksels aan elke kant en {megapixels}\u00a0miljoen piksels altesaam.",
   "error_other": "Hierdie beeld kan nie gelees word nie.",
   "marked_alt": "Die opgelaaide beeld, met elke kode gemerk en genommer",
   "marked_caption": "Elke kode is gemerk waar dit gevind is.",
