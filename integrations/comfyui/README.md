@@ -119,6 +119,14 @@ The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-r
 
 To run the node from a program, send the [two-node prompt](api/scan-mixed-fixture.json) to the ComfyUI API.
 
+## Languages
+
+The node and its help follow the language you chose in ComfyUI: Arabic, Brazilian Portuguese, Simplified or Traditional Chinese, English, French, Hebrew, Italian, Japanese, Korean, Persian, Russian, Spanish or Turkish. German is in the package too, and will show once ComfyUI offers it.
+
+Only the names on the screen change, as they do on the nodes that come with ComfyUI. A saved workflow and the API keep `expected_text`, `report_json` and the other names of the tables above, so a workflow made in Japanese runs in French without a change. Each help page gives both names. The profiles `fast`, `full` and `frame` and the lines of a result are the same in every language, because a script may compare them.
+
+An older ComfyUI can keep the English names on the node: with the interface of 0.3.75, the help page and the empty result box are in your language, but most names are not. To correct a sentence, open an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+
 ## What it reads
 
 <p align="center">
