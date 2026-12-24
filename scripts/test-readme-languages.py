@@ -32,6 +32,8 @@ import sys
 import unicodedata
 from urllib.parse import unquote
 
+from readme_languages import LANGUAGES, LINE
+
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = 'docs/readme'
 SCENES = 'docs/assets/scenes'
@@ -39,22 +41,6 @@ SITE_PAGES = 'scripts/site-pages.json'  # the addresses of the site, copied byte
 PINS = 'distribution/releases/pins.toml'
 RAW = 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/'
 SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
-# code, name in the language, language of the site. The first LINE languages, the most read, stand in the first
-# line of each page; the others are in the list folded under it: Latin letters by name, then the other alphabets.
-LINE = 12
-LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deutsch', 'de-DE'),
-             ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
-             ('id', 'Bahasa Indonesia', 'id-ID'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
-             ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'), ('ar', 'العربية', 'ar-AE'),
-             ('af', 'Afrikaans', 'af-ZA'), ('ms', 'Bahasa Melayu', 'ms-MY'), ('ca', 'Català', 'ca-ES'),
-             ('cs', 'Čeština', 'cs-CZ'), ('da', 'Dansk', 'da-DK'), ('is', 'Íslenska', 'is-IS'),
-             ('lt', 'Lietuvių', 'lt-LT'), ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'),
-             ('nb', 'Norsk bokmål', 'no-NO'), ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'),
-             ('sk', 'Slovenčina', 'sk-SK'), ('sl', 'Slovenščina', 'sl-SI'), ('sr', 'Srpski', 'sr-RS'),
-             ('fi', 'Suomi', 'fi-FI'), ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'),
-             ('tr', 'Türkçe', 'tr-TR'), ('el', 'Ελληνικά', 'el-GR'), ('bg', 'Български', 'bg-BG'),
-             ('uk', 'Українська', 'uk-UA'), ('he', 'עברית', 'he-IL'), ('hi', 'हिन्दी', 'hi-IN'),
-             ('ta', 'தமிழ்', 'ta-IN'), ('th', 'ไทย', 'th-TH'), ('zh-TW', '繁體中文', 'zh-TW'))
 RIGHT_TO_LEFT = ('ar', 'he')
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
