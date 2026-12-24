@@ -350,6 +350,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## التوثيق والمساعدة والرخصة
 
+يوجد أيضًا دليل قصير بالعربية: [قراءة رمز QR أو الباركود من صورة](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ar).
+
 التوثيق المفصّل بالإنجليزية: [الدليل والدروس العملية](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)، و[الأمر `qrscan`](../api/cli.mdx)، وصفحات [Node.js](../api/node.mdx) و[المتصفح](../api/wasm.mdx) و[Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) و[Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)، و[كل حقول التقرير](../api/report.mdx)، و[المقارنة بقارئات أخرى](../comparison.mdx).
 
 لديك رمز لا يُقرأ؟ افتح [بلاغًا](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) وأرفق الصورة والإصدار الذي تستخدمه. وأبلغ عن الثغرات الأمنية وفق [سياسة الأمان](../../SECURITY.md) (بالإنجليزية).

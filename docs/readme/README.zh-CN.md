@@ -291,6 +291,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## 文档、帮助和许可证
 
+另有中文简短指南：[从照片中识别二维码或条形码](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/zh-cn)。
+
 详细文档为英文：[指南和教程](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)、[`qrscan` 命令](../api/cli.mdx)、[Node.js](../api/node.mdx)、[浏览器](../api/wasm.mdx)、[Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) 和 [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) 的页面、[报告的所有字段](../api/report.mdx)，以及[与其他读取器的对比](../comparison.mdx)。
 
 有扫不出来的码？请提交一个 [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)，附上照片和你使用的版本。安全漏洞请按照[安全政策](../../SECURITY.md)（英文）报告。

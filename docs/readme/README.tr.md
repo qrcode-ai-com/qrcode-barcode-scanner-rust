@@ -289,6 +289,8 @@ Bu proje kodları okur, oluşturmaz. Bunun için kendi logonuz ve renklerinizle 
 
 ## Belgeler, destek ve lisans
 
+Türkçe kısa bir kılavuz da var: [fotoğraftaki QR kodu veya barkodu okuma](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/tr).
+
 Ayrıntılı belgeler İngilizcedir: [kılavuz ve uygulamalı dersler](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [`qrscan` komutu](../api/cli.mdx), [Node.js](../api/node.mdx), [tarayıcı](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) ve [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) sayfaları, [raporun bütün alanları](../api/report.mdx) ve [diğer okuyucularla karşılaştırma](../comparison.mdx).
 
 Okunmayan bir kod mu var? Fotoğrafı ve kullandığınız sürümü ekleyerek bir [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) açın. Güvenlik açıklarını [güvenlik politikasına](../../SECURITY.md) (İngilizce) göre bildirin.
