@@ -58,7 +58,7 @@
     "gallery": "Prófunarmyndir",
     "result": "Niðurstaða",
     "search": "Stilling",
-    "frame": "Hraðasta",
+    "frame": "Hröðust",
     "fast": "Hröð",
     "full": "Ítarleg",
     "report": "Heildarskýrsla (JSON)",
@@ -302,13 +302,13 @@
     "readyHint": "Ýttu á mynd eða veldu þína eigin.",
     "scanning": "Skanna…",
     "searching": {
-      "frame": "Stillingin Hraðasta, {name}.",
+      "frame": "Stillingin Hröðust, {name}.",
       "fast": "Stillingin Hröð, {name}.",
       "full": "Stillingin Ítarleg, {name}."
     },
     "searches": {
       "frame": "Léttasta leitin, fyrir myndir úr myndavél.",
-      "fast": "Leitar meira en Hraðasta og gefur fyrsta kóðanum einkunn.",
+      "fast": "Leitar meira en Hröðust og gefur fyrsta kóðanum einkunn.",
       "full": "Leitar mest og gefur fyrsta kóðanum einkunn."
     },
     "found": {
@@ -323,7 +323,7 @@
     "maybeMore": "Fleiri kóðar gætu verið á myndinni.",
     "next": {
       "title": "Hvað er best að prófa núna",
-      "frame": "Stillingin Hraðasta prófar ekki allt.",
+      "frame": "Stillingin Hröðust prófar ekki allt.",
       "fast": "Stillingin Hröð prófar ekki allt.",
       "thorough": "Skanna ítarlega",
       "closer": "Taktu myndina nær, beint að framan og án glampa, og hafðu auða spássíu í kringum kóðann.",

@@ -123,7 +123,7 @@
       "help": "Fyrir myndir sem þú hleður upp, með einfaldri gæðaeinkunn."
     },
     "frame": {
-      "label": "Hraðasta (frame)",
+      "label": "Hröðust (frame)",
       "help": "Fyrir myndir úr myndavél, án gæðaeinkunnar."
     },
     "full": {
