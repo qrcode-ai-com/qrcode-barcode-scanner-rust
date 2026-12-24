@@ -204,10 +204,10 @@ Ha inkább a programozási nyelvéből indulna ki, a [QR-kód-olvasó SDK](https
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), hasonló szerkesztőkhöz pedig az [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Kattintson a jobb gombbal a projekt egyik képére, és megjelenik minden kód szövege<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/) | QR-kód vagy vonalkód beolvasása weboldalról, képernyőképről vagy fájlból |
-| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | A tárában lévő képek kódjainak szövegét közvetlenül a jegyzetbe illeszti |
+| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | A tárában lévő képek kódjainak szövegét közvetlenül a jegyzetbe illesztheti |
 | [WordPress](https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Olvasó egy weboldalon, blokkal vagy rövidkóddal |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Olvasómodul a webhely oldalain |
-| [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Leállítja a kiadást, ha egy várt kód hiányzik a tároló valamelyik képéről |
+| [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Leállíthatja a kiadást, ha egy várt kód hiányzik a tároló valamelyik képéről |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Képek beolvasása egy munkafolyamatban, a saját kiszolgálóján. A community nodes menüből telepíthető:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | A folyamaton áthaladó képek beolvasása<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
 | [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Kattintson a jobb gombbal egy képre a jegyzetfüzetei mellett<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |

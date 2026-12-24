@@ -20,7 +20,7 @@
 
 # Viivakoodinlukija ja QR-koodinlukija avoimella lähdekoodilla
 
-Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimii omalla koneellasi tai oman ohjelmasi sisällä. Anna sille valokuva, kuvakaappaus tai kameran kuva, niin saat jokaisen QR-koodin ja viivakoodin tekstin, muodon ja sijainnin. Käytä sitä komennolla `qrscan` tai kirjastona, kun ohjelmoit kielellä JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin tai Flutter. Koodit luetaan omalla laitteellasi, eikä kuvia lähetetä minnekään.
+Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimii omalla koneellasi tai oman ohjelmasi sisällä. Anna sille valokuva, kuvakaappaus tai kameran kuva, niin saat jokaisen QR-koodin ja viivakoodin tekstin, muodon ja sijainnin. Käytä sitä komennolla `qrscan` tai kirjastona. Kirjasto on saatavilla näille: JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin ja Flutter. Koodit luetaan omalla laitteellasi, eikä kuvia lähetetä minnekään.
 
 [![Versio](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versio&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-lisenssi](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisenssi)](../../LICENSING.md)
 

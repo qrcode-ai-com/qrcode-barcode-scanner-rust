@@ -20,7 +20,7 @@
 
 # Scanare cod QR și cod de bare, cu sursă deschisă
 
-Scanare cod QR și cod de bare pe calculatorul tău sau în propriul tău program, cu un cititor cu sursă deschisă. Îi dai o fotografie, o captură de ecran sau imaginea unei camere și primești textul, formatul și poziția fiecărui cod QR și ale fiecărui cod de bare. Îl folosești prin comanda `qrscan` sau ca bibliotecă pentru JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin și Flutter. Citirea se face pe dispozitivul tău și nicio imagine nu este trimisă nicăieri.
+Acest cititor cu sursă deschisă este făcut pentru scanare de coduri QR și coduri de bare, pe calculatorul tău sau în propriul tău program. Îi dai o fotografie, o captură de ecran sau imaginea unei camere și primești textul, formatul și poziția fiecărui cod QR și ale fiecărui cod de bare. Îl folosești prin comanda `qrscan` sau ca bibliotecă pentru JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin și Flutter. Citirea se face pe dispozitivul tău și nicio imagine nu este trimisă nicăieri.
 
 [![Versiune](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versiune&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licență MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licen%C8%9B%C4%83)](../../LICENSING.md)
 

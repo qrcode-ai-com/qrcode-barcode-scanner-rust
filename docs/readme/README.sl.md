@@ -20,7 +20,7 @@
 
 # Skeniranje QR kode in črtne kode: odprtokodni bralnik
 
-Skeniranje QR kode in črtne kode na vašem računalniku ali v vašem lastnem programu, z bralnikom odprte kode. Dajte mu fotografijo, posnetek zaslona ali sliko iz kamere in dobite besedilo, obliko zapisa in položaj vsake kode QR in vsake črtne kode. Uporabljate ga z ukazom `qrscan` ali kot knjižnico za JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin in Flutter. Kode se berejo na vaši napravi in nobena slika se nikamor ne pošlje.
+Ta odprtokodni bralnik je namenjen skeniranju QR kode in črtne kode, na vašem računalniku ali v vašem lastnem programu. Dajte mu fotografijo, posnetek zaslona ali sliko iz kamere in dobite besedilo, obliko zapisa in položaj vsake kode QR in vsake črtne kode. Uporabljate ga z ukazom `qrscan` ali kot knjižnico za JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin in Flutter. Kode se berejo na vaši napravi in nobena slika se nikamor ne pošlje.
 
 [![Različica](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Razli%C4%8Dica&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licenca MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licenca)](../../LICENSING.md)
 

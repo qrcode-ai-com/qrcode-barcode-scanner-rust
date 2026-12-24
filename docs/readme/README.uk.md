@@ -37,7 +37,7 @@
 ## Швидкий старт
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Жовта посилка з блакитною стрічкою. На етикетці темно-синій QR-код на жовтому тлі, а під ним довгий штрихкод" width="100%"></a>
+  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Жовта посилка із синьою стрічкою. На етикетці темно-синій QR-код на жовтому тлі, а під ним довгий штрихкод" width="100%"></a>
 </p>
 
 На етикетці цієї посилки з лимонами є QR-код і штрихкод. Встановіть `qrscan` через Homebrew на macOS або Linux ([Windows та інші системи](#командний-рядок)), а потім прочитайте фото:
@@ -103,7 +103,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ### Командний рядок
 
-На macOS і Linux команду встановлює [репозиторій Homebrew](https://github.com/qrcode-ai-com/homebrew-tap): `brew install qrcode-ai-com/tap/qrscan`. На Windows скористайтеся [репозиторієм Scoop](https://github.com/qrcode-ai-com/scoop-bucket):
+На macOS і Linux команду встановлюють із [репозиторію Homebrew](https://github.com/qrcode-ai-com/homebrew-tap): `brew install qrcode-ai-com/tap/qrscan`. На Windows скористайтеся [репозиторієм Scoop](https://github.com/qrcode-ai-com/scoop-bucket):
 
 ```powershell
 scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
@@ -262,14 +262,14 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 | Торгівля | EAN-13, EAN-8, UPC-A, UPC-E |
 | Інші штрихкоди | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-Код Aztec не в центрі кадру, а також сильно нахилений Aztec чи PDF417 інколи можна пропустити. Не знаєте, як називається код перед вами? Посібник показує [кожен формат на справжньому предметі](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats) (англійською).
+Код Aztec не в центрі кадру, а також сильно нахилений Aztec чи PDF417 інколи лишаються непоміченими. Не знаєте, як називається код перед вами? Посібник показує [кожен формат на справжньому предметі](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats) (англійською).
 
 ## Поширені помилки
 
 | Що ви бачите | Чому | Що робити |
 |---|---|---|
 | `unsupported or corrupt image`<br>`QRS-001` | Файл є PDF, фотографією HEIC або вебсторінкою, збереженою як `.png` | Перетворіть його на PNG, JPEG, WebP або GIF |
-| `exceeds limit`<br>`QRS-002` або `QRS-003` | Одна зі сторін зображення довша за 10&nbsp;000 пікселів або все воно більше за 64&nbsp;мільйони пікселів | Зменште зображення або підвищте обмеження для файлів, яким довіряєте |
+| `exceeds limit`<br>`QRS-002` або `QRS-003` | Одна зі сторін зображення довша за 10&nbsp;000 пікселів або в усьому зображенні понад 64&nbsp;мільйони пікселів | Зменште зображення або підвищте обмеження для файлів, яким довіряєте |
 | `buffer length … does not match expected …`<br>`QRS-004` | Зображення з камери не у форматі RGBA | Передавайте рівно `width * height * 4` байтів у порядку RGBA |
 | ``unknown symbology `qrcode` ``<br>`QRS-006` | Назви форматів мають бути такими, як у звіті | Напишіть `qr_code`. Повідомлення про помилку перелічує всі назви |
 | Деяких кодів бракує, а `trace.budget_exhausted` має значення `true` | Обмеження часу зупинило пошук | Дайте більше часу: `--budget-ms 0`, у JavaScript `budgetMs: 0`, у Python `budget_ms=0` |

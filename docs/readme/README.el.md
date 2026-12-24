@@ -20,7 +20,7 @@
 
 # QR code scanner και barcode scanner ανοιχτού κώδικα
 
-Ένας QR code scanner ανοιχτού κώδικα που διαβάζει και barcode, στον υπολογιστή σας ή μέσα στο δικό σας πρόγραμμα. Του δίνετε μια φωτογραφία, ένα στιγμιότυπο οθόνης ή την εικόνα μιας κάμερας και παίρνετε το κείμενο, τη μορφή και τη θέση κάθε κωδικού QR και κάθε barcode. Θα τον βρείτε ως εντολή `qrscan` και ως βιβλιοθήκη για JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin και Flutter. Η ανάγνωση γίνεται στη συσκευή σας και καμία εικόνα δεν στέλνεται πουθενά.
+Αυτός ο QR code scanner ανοιχτού κώδικα διαβάζει και barcode, και λειτουργεί στον υπολογιστή σας ή μέσα στο δικό σας πρόγραμμα. Του δίνετε μια φωτογραφία, ένα στιγμιότυπο οθόνης ή την εικόνα μιας κάμερας και παίρνετε το κείμενο, τη μορφή και τη θέση κάθε κωδικού QR και κάθε barcode. Θα τον βρείτε ως εντολή `qrscan` και ως βιβλιοθήκη για JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin και Flutter. Η ανάγνωση γίνεται στη συσκευή σας και καμία εικόνα δεν στέλνεται πουθενά.
 
 [![Έκδοση](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%CE%88%CE%BA%CE%B4%CE%BF%CF%83%CE%B7&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Άδεια MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%CE%86%CE%B4%CE%B5%CE%B9%CE%B1)](../../LICENSING.md)
 
