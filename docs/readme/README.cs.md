@@ -296,6 +296,8 @@ Tento projekt kódy čte, ale nevytváří. Na to je [generátor QR kódů](http
 
 ## Dokumentace, pomoc a licence
 
+K dispozici je i krátký návod v češtině: [jak načíst QR kód nebo čárový kód z fotky](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/cs).
+
 Podrobná dokumentace je v angličtině: [příručka s cvičeními](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [příkaz `qrscan`](../api/cli.mdx), stránky o [Node.js](../api/node.mdx), [prohlížeči](../api/wasm.mdx), [Pythonu](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) a [Rustu](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [zpráva pole po poli](../api/report.mdx) a [srovnání s jinými čtečkami](../comparison.mdx).
 
 Máte kód, který nejde přečíst? Založte [hlášení](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) s fotkou a verzí, kterou používáte. Bezpečnostní chyby hlaste podle [bezpečnostních zásad](../../SECURITY.md) (anglicky).

@@ -357,6 +357,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## תיעוד, עזרה ורישיון
 
+יש גם מדריך קצר בעברית: [קריאת ברקוד או קוד QR מתוך תמונה](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/he).
+
 התיעוד המפורט הוא באנגלית: [המדריך והתרגולים](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [הפקודה `qrscan`](../api/cli.mdx), הדפים על [Node.js](../api/node.mdx), על [הדפדפן](../api/wasm.mdx), על [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) ועל [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [כל שדות הדוח](../api/report.mdx) ו[ההשוואה לסורקים אחרים](../comparison.mdx).
 
 יש קוד שלא נקרא? פתחו [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) עם התמונה ועם הגרסה שבה אתם משתמשים. על פרצת אבטחה מדווחים לפי [מדיניות האבטחה](../../SECURITY.md) (באנגלית).

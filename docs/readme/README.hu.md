@@ -296,6 +296,8 @@ Ez a projekt beolvassa a kódokat, de nem készít újakat. Ehhez a [QR-kód-gen
 
 ## Dokumentáció, segítség és licenc
 
+Van egy rövid útmutató magyarul is: [QR-kód vagy vonalkód beolvasása fényképről](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/hu).
+
 A részletes dokumentáció angol nyelvű: az [útmutató és gyakorlatai](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), a [`qrscan` parancs](../api/cli.mdx), a [Node.js](../api/node.mdx), a [böngésző](../api/wasm.mdx), a [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) és a [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) oldala, a [jelentés mezőnként](../api/report.mdx) és az [összehasonlítás más olvasókkal](../comparison.mdx).
 
 Nem olvasható egy kód? Nyisson egy [hibajegyet](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) a fényképpel és a használt verzióval. A biztonsági réseket a [biztonsági szabályzat](../../SECURITY.md) (angolul) szerint jelentse.

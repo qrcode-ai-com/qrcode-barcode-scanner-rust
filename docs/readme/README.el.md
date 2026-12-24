@@ -296,6 +296,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## Τεκμηρίωση, βοήθεια και άδεια χρήσης
 
+Υπάρχει και σύντομος οδηγός στα ελληνικά: [σκανάρισμα QR code ή barcode από φωτογραφία](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/el).
+
 Η αναλυτική τεκμηρίωση είναι στα αγγλικά: ο [οδηγός με τις ασκήσεις](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), η [εντολή `qrscan`](../api/cli.mdx), οι σελίδες για [Node.js](../api/node.mdx), [πρόγραμμα περιήγησης](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) και [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), η [αναφορά πεδίο προς πεδίο](../api/report.mdx) και η [σύγκριση με άλλους σαρωτές](../comparison.mdx).
 
 Έχετε έναν κωδικό που δεν διαβάζεται; Ανοίξτε ένα [αίτημα](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) με τη φωτογραφία και την έκδοση που χρησιμοποιείτε. Τα κενά ασφαλείας αναφέρονται σύμφωνα με την [πολιτική ασφαλείας](../../SECURITY.md) (στα αγγλικά).

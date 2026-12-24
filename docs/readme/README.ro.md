@@ -296,6 +296,8 @@ Proiectul acesta citește coduri, nu le creează. Pentru asta poți [crea un cod
 
 ## Documentație, ajutor și licență
 
+Există și un ghid scurt în română: [scanarea unui cod QR sau de bare dintr-o fotografie](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ro).
+
 Documentația detaliată este în engleză: [ghidul cu exerciții](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [comanda `qrscan`](../api/cli.mdx), paginile despre [Node.js](../api/node.mdx), [browser](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) și [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [raportul câmp cu câmp](../api/report.mdx) și [comparația cu alte cititoare](../comparison.mdx).
 
 Ai un cod care nu se citește? Deschide un [tichet](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) cu fotografia și versiunea pe care o folosești. O vulnerabilitate se raportează conform [politicii de securitate](../../SECURITY.md) (în engleză).

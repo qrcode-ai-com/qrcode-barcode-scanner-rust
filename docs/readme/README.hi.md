@@ -296,6 +296,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## दस्तावेज़, मदद और लाइसेंस
 
+हिन्दी में एक छोटी गाइड भी है: [फ़ोटो से QR कोड या बारकोड पढ़ना](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/hi)।
+
 विस्तृत दस्तावेज़ अंग्रेज़ी में हैं: [अभ्यास वाली गाइड](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [`qrscan` कमांड](../api/cli.mdx), [Node.js](../api/node.mdx), [ब्राउज़र](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) और [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) के पेज, [रिपोर्ट का हर फ़ील्ड](../api/report.mdx) और [दूसरे स्कैनर से तुलना](../comparison.mdx)।
 
 कोई कोड पढ़ा नहीं जा रहा? फ़ोटो और अपने संस्करण के साथ एक [इश्यू](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) खोलिए। सुरक्षा से जुड़ी कमी की सूचना [सुरक्षा नीति](../../SECURITY.md) के अनुसार दीजिए (अंग्रेज़ी में)।
