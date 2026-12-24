@@ -75,6 +75,6 @@
     "Show the full report": "Показувати повний звіт",
     "A section under the results, with the complete JSON report of the last scan.": "Розділ під результатами з повним звітом останнього сканування у форматі JSON.",
     "Show a credit line": "Показувати відомості про автора",
-    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Речення про рушій із відкритим вихідним кодом із посиланнями на QR Code AI. Не показується, доки ви його не ввімкнете."
+    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Речення про рушій із відкритим вихідним кодом, яке містить посилання на QR Code AI. Не показується, доки ви його не ввімкнете."
   }
 }
