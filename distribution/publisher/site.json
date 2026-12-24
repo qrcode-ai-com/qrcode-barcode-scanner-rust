@@ -674,6 +674,83 @@
         ]
       }
     },
+    "fr-CA": {
+      "name": "Français (Canada)",
+      "locale": "fr_CA",
+      "regions": [
+        "fr-CA"
+      ],
+      "product": "Lecteur de codes QR et de codes-barres",
+      "short": "Lecteur de codes QR et barres",
+      "card": "/assets/card-fr.jpg",
+      "card_alt": "Un colis jaune vu d’en haut, fermé avec du ruban adhésif bleu. L’étiquette, en français, porte un code QR bleu et le code-barres STOCK-4827; une caisse de citrons est posée à côté.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fr/",
+        "lang": "fr",
+        "menu": "Démo",
+        "button": "Essayer la démo",
+        "note": ""
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/fr/latest/",
+        "lang": "fr",
+        "name": "Read the Docs",
+        "note": ""
+      },
+      "words": {
+        "skip": "Passer au contenu",
+        "site": "Site",
+        "contents": "Sur cette page",
+        "language": "Langue",
+        "footer": [
+          "{product} est un logiciel libre. Son code se trouve dans le <a href=\"{repository}\" hreflang=\"en\">dépôt GitHub</a> (en anglais), et ce site est produit à partir du dossier <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Les textes juridiques sont offerts en anglais seulement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
+          "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’utilise pas de témoins, ne compte pas les visites et n’exécute aucun script."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Une table de marché verte vue d’en haut. Parmi les limes, le basilic, les asperges, la laitue et un radis, il y a cinq codes : un code-barres sur l’autocollant des limes, un code QR sur l’étiquette du pesto, un Data Matrix sur un carton rouge pour le basilic et, sur le reçu, un autre code-barres et un code Aztec."
+        },
+        "qr": {
+          "src": "/assets/fr/qr.webp",
+          "alt": "Une affiche de concert encadrée sur un mur mouillé de tuiles mauves, le soir, avec un grand code QR pour réserver."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Une boîte de crème rose avec un code Data Matrix foncé, à côté d’un tube, d’un pot de crème ouvert et d’une pivoine."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Une canette de boisson gazeuse bien froide sur une surface rouge, entre des moitiés d’orange sanguine et des glaçons, avec un code-barres sur l’étiquette."
+        },
+        "label": {
+          "src": "/assets/fr/label.webp",
+          "alt": "Un colis jaune et son étiquette d’expédition, qui porte un code QR bleu et un large code-barres."
+        },
+        "extension": {
+          "src": "/assets/fr/extension.webp",
+          "alt": "L’extension ouverte sur la page d’un concert : à côté de l’affiche, sa fenêtre montre l’adresse lue dans le code QR et un bouton pour copier le texte."
+        },
+        "parcel": {
+          "src": "/assets/fr/parcel.webp",
+          "alt": "Un colis jaune vu d’en haut, fermé avec du ruban adhésif bleu. L’étiquette, en français, porte un code QR bleu et le code-barres STOCK-4827; une caisse de citrons est posée à côté."
+        },
+        "agents": {
+          "src": "/assets/fr/agents.webp",
+          "alt": "Un colis jaune avec un code QR et un code-barres, une question sur ces codes et les deux valeurs que l’outil scan_image a renvoyées."
+        },
+        "online": {
+          "src": "/assets/fr/cafe.webp",
+          "alt": "Un carton orange avec un grand code QR sur une table de café, à côté d’un café au lait, d’un croissant et d’une fleur orange dans un vase."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "L’extension montre à gauche la photo d’une table de marché et à droite les cinq codes trouvés, chacun avec son format et son texte."
+        }
+      }
+    },
     "is": {
       "name": "Íslenska",
       "locale": "is_IS",
@@ -1197,6 +1274,83 @@
           "Textos jurídicos, só em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
           "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este site não usa cookies, não mede as visitas e não roda nenhum script."
         ]
+      }
+    },
+    "pt-PT": {
+      "name": "Português (Portugal)",
+      "locale": "pt_PT",
+      "regions": [
+        "pt-PT"
+      ],
+      "product": "Leitor de códigos QR e códigos de barras",
+      "short": "Leitor QR e de barras",
+      "card": "/assets/card.jpg",
+      "card_alt": "Uma banca de mercado verde vista de cima. Entre limas, manjericão, espargos, alface e um rabanete, há cinco códigos: um código de barras no autocolante das limas, um código QR na etiqueta do pesto, um Data Matrix num cartão vermelho de manjericão e, no talão, outro código de barras e um código Aztec.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pt-br/",
+        "lang": "pt-BR",
+        "menu": "Demo",
+        "button": "Experimentar a demo (em português do Brasil)",
+        "note": " (em português do Brasil)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/pt-br/latest/",
+        "lang": "pt-BR",
+        "name": "Read the Docs",
+        "note": " (em português do Brasil)"
+      },
+      "words": {
+        "skip": "Saltar para o conteúdo",
+        "site": "Site",
+        "contents": "Nesta página",
+        "language": "Idioma",
+        "footer": [
+          "{product} é um projeto de código aberto. O código está no <a href=\"{repository}\" hreflang=\"en\">repositório do GitHub</a> (em inglês) e este site é gerado a partir da pasta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Os textos legais só existem em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este site não utiliza cookies, não conta visitas e não executa scripts."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Uma banca de mercado verde vista de cima. Entre limas, manjericão, espargos, alface e um rabanete, há cinco códigos: um código de barras no autocolante das limas, um código QR na etiqueta do pesto, um Data Matrix num cartão vermelho de manjericão e, no talão, outro código de barras e um código Aztec."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Um cartaz de concerto emoldurado numa parede molhada de azulejos roxos, à noite, com um grande código QR para os bilhetes."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Uma caixa de creme cor-de-rosa com um código Data Matrix escuro, ao lado de uma bisnaga, de um boião de creme aberto e de uma peónia."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Uma lata de refrigerante fresca numa superfície vermelha, entre metades de laranja sanguínea e gelo, com um código de barras no rótulo."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Uma etiqueta de pesto com um código QR e um talão com um código de barras numa banca de mercado verde."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "A janela da extensão ao lado de um cartaz de concerto: mostra o endereço lido no código QR do cartaz e um botão para copiar o texto."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Uma encomenda amarela vista de cima, fechada com fita-cola azul. A etiqueta tem um código QR azul e o código de barras STOCK-4827; ao lado está uma caixa de limões."
+        },
+        "agents": {
+          "src": "/assets/pt-br/agents.webp",
+          "alt": "Uma encomenda amarela com um código QR e um código de barras, uma pergunta sobre os códigos e os dois valores devolvidos pela ferramenta scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Uma placa branca com um grande código QR azul numa parede turquesa de uma galeria, ao lado de uma escultura curva em vermelho, amarelo e azul."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "A extensão mostra, à esquerda, a fotografia de uma banca de mercado e, à direita, os cinco códigos encontrados, cada um com o formato e o texto."
+        }
       }
     },
     "ro": {
@@ -3154,6 +3308,16 @@
       "description": "இலவச QR குறியீடு ஸ்கேனர், பார்கோடு ஸ்கேனர். புகைப்படம், ஸ்கிரீன்ஷாட் அல்லது லேபிளில் உள்ள குறியீடுகளை உங்கள் உலாவியிலும் உங்கள் சொந்தச் செயலியிலும் படிக்கும் திறந்த மூல மென்பொருள்."
     },
     {
+      "source": "pages/pt-pt/home.html",
+      "path": "pt-pt/index.html",
+      "url": "/pt-pt/",
+      "group": "home",
+      "lang": "pt-PT",
+      "nav": "Início",
+      "title": "Leitor QR code e código de barras gratuito",
+      "description": "Leitor QR code e código de barras gratuito e de código aberto. Lê os códigos de uma fotografia, captura de ecrã ou etiqueta, no navegador e na sua aplicação."
+    },
+    {
       "source": "pages/es-mx/home.html",
       "path": "es-mx/index.html",
       "url": "/es-mx/",
@@ -3162,6 +3326,16 @@
       "nav": "Inicio",
       "title": "Escanear código QR y código de barras gratis",
       "description": "Escanear código QR y código de barras gratis desde una foto, una captura de pantalla o una etiqueta. De código abierto, en tu navegador y dentro de tu app."
+    },
+    {
+      "source": "pages/fr-ca/home.html",
+      "path": "fr-ca/index.html",
+      "url": "/fr-ca/",
+      "group": "home",
+      "lang": "fr-CA",
+      "nav": "Accueil",
+      "title": "Scanner un code QR ou code-barres gratuitement",
+      "description": "Pour scanner un code QR ou un code-barres à partir d’une photo, d’une capture d’écran ou d’une étiquette. Gratuit et libre, dans le navigateur ou votre appli."
     },
     {
       "source": "pages/install.html",
@@ -3553,6 +3727,16 @@
       "description": "QR குறியீடு, பார்கோடு ஸ்கேனரை ஒரே கட்டளையில் நிறுவுங்கள்: Homebrew, Scoop, Docker, pip, npm அல்லது Cargo. பிறகு இரண்டு குறியீடுகள் உள்ள ஒரு பார்சல் படத்தில் சோதித்துப் பாருங்கள்."
     },
     {
+      "source": "pages/pt-pt/install.html",
+      "path": "pt-pt/instalar-leitor-qr-code/index.html",
+      "url": "/pt-pt/instalar-leitor-qr-code/",
+      "group": "install",
+      "lang": "pt-PT",
+      "nav": "Instalação",
+      "title": "Instalar o leitor QR code e código de barras",
+      "description": "Instale o leitor QR code e código de barras com um só comando: Homebrew, Scoop, Docker, pip, npm ou Cargo. Depois, teste-o com a fotografia de uma encomenda."
+    },
+    {
       "source": "pages/es-mx/install.html",
       "path": "es-mx/instalar-lector-qr/index.html",
       "url": "/es-mx/instalar-lector-qr/",
@@ -3561,6 +3745,16 @@
       "nav": "Instalar",
       "title": "Instalar el lector QR y de código de barras",
       "description": "Instala el lector QR y de código de barras con un solo comando: Homebrew, Scoop, Docker, pip, npm o Cargo. Luego pruébalo con la foto de un paquete."
+    },
+    {
+      "source": "pages/fr-ca/install.html",
+      "path": "fr-ca/installer-lecteur-code-qr/index.html",
+      "url": "/fr-ca/installer-lecteur-code-qr/",
+      "group": "install",
+      "lang": "fr-CA",
+      "nav": "Installation",
+      "title": "Installer le lecteur de code QR et code-barres",
+      "description": "Installez le lecteur de code QR et de code-barres avec une seule commande : Homebrew, Scoop, Docker, pip, npm ou Cargo. Puis essayez-le sur la photo d’un colis."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -4030,6 +4224,18 @@
       "poster_alt": "மேலிருந்து எடுத்த மஞ்சள் பார்சல், நீல நாடாவால் ஒட்டப்பட்டுள்ளது. லேபிளில் நீல QR குறியீடும் STOCK-4827 என்ற பார்கோடும் உள்ளன, அருகில் எலுமிச்சைப் பெட்டி."
     },
     {
+      "source": "pages/pt-pt/canva.html",
+      "path": "pt-pt/ler-qr-code-canva/index.html",
+      "url": "/pt-pt/ler-qr-code-canva/",
+      "group": "canva",
+      "lang": "pt-PT",
+      "nav": "Guia do Canva",
+      "title": "Ler QR code e código de barras no Canva",
+      "description": "Ler um QR code e um código de barras de uma imagem no seu design do Canva e comparar o texto com a referência correta. Com uma fotografia para praticar.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Uma encomenda amarela vista de cima, fechada com fita-cola azul. A etiqueta tem um código QR azul e o código de barras STOCK-4827; ao lado está uma caixa de limões."
+    },
+    {
       "source": "pages/es-mx/canva.html",
       "path": "es-mx/escanear-codigo-qr-canva/index.html",
       "url": "/es-mx/escanear-codigo-qr-canva/",
@@ -4040,6 +4246,18 @@
       "description": "Cómo escanear un código QR y un código de barras de una imagen en tu diseño de Canva y comparar el texto con la clave correcta del producto. Con una foto.",
       "poster": "/assets/canva-guide-es.jpg",
       "poster_alt": "Un paquete amarillo visto desde arriba, cerrado con cinta azul. La etiqueta, en español, lleva un código QR azul y el código de barras STOCK-4827; al lado hay una caja de limones amarillos."
+    },
+    {
+      "source": "pages/fr-ca/canva.html",
+      "path": "fr-ca/scanner-code-qr-canva/index.html",
+      "url": "/fr-ca/scanner-code-qr-canva/",
+      "group": "canva",
+      "lang": "fr-CA",
+      "nav": "Guide Canva",
+      "title": "Scanner un code QR et un code-barres dans Canva",
+      "description": "Scanner un code QR et un code-barres sur une image de votre création Canva, puis comparer le texte au bon numéro d’article. Avec une photo pour vous exercer.",
+      "poster": "/assets/canva-guide-fr.jpg",
+      "poster_alt": "Un colis jaune vu d’en haut, fermé avec du ruban adhésif bleu. L’étiquette, en français, porte un code QR bleu et le code-barres STOCK-4827; une caisse de citrons est posée à côté."
     },
     {
       "source": "pages/support.html",
@@ -4431,6 +4649,16 @@
       "description": "படத்திலிருந்து QR குறியீட்டை ஸ்கேன் செய்ய உதவி: கோப்பு வகைகள், அளவுகள், ஒரே படத்தில் பல குறியீடுகள், படிக்க முடியாத குறியீடுகள், பிழைச் செய்திகள், கேள்வி கேட்கும் இடம்."
     },
     {
+      "source": "pages/pt-pt/support.html",
+      "path": "pt-pt/ler-qr-code-de-uma-imagem/index.html",
+      "url": "/pt-pt/ler-qr-code-de-uma-imagem/",
+      "group": "support",
+      "lang": "pt-PT",
+      "nav": "Ajuda",
+      "title": "Ler QR code de uma imagem: ajuda e soluções",
+      "description": "Ajuda para ler um QR code de uma imagem: formatos e tamanhos, vários códigos na mesma imagem, códigos ilegíveis, mensagens de erro e onde pôr uma questão."
+    },
+    {
       "source": "pages/es-mx/support.html",
       "path": "es-mx/escanear-codigo-qr-de-una-imagen/index.html",
       "url": "/es-mx/escanear-codigo-qr-de-una-imagen/",
@@ -4439,6 +4667,16 @@
       "nav": "Ayuda",
       "title": "Escanear código QR de una imagen: ayuda",
       "description": "Ayuda para escanear un código QR de una imagen: formatos y tamaños, varios códigos a la vez, códigos que no se leen, mensajes de error y dónde preguntar."
+    },
+    {
+      "source": "pages/fr-ca/support.html",
+      "path": "fr-ca/scanner-code-qr-image/index.html",
+      "url": "/fr-ca/scanner-code-qr-image/",
+      "group": "support",
+      "lang": "fr-CA",
+      "nav": "Aide",
+      "title": "Scanner un code QR sur une image : aide",
+      "description": "De l’aide pour scanner un code QR sur une image : formats et tailles, plusieurs codes à la fois, codes illisibles, messages d’erreur et où poser une question."
     },
     {
       "source": "pages/terms.html",
@@ -5094,7 +5332,7 @@
     "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/docker": "QR Code AI guide in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
     "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations": "QR Code AI index of the QR code guides in Japanese. HTTP 200 without a redirect, read on 23 December 2026",
     "https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension with its texts in English. HTTP 200, read on 24 December 2026",
-    "https://addons.mozilla.org/fr/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
+    "https://addons.mozilla.org/fr/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
     "https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 23 December 2026",
     "https://fr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
     "https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 23 December 2026",
@@ -5607,6 +5845,33 @@
     "https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras/cli": "QR Code AI guide in Mexican Spanish. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/es-MX/lector-qr/docker": "QR Code AI guide in Mexican Spanish. HTTP 200 without a redirect, read on 24 December 2026",
     "https://addons.mozilla.org/es-MX/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
-    "https://es-mx.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
+    "https://es-mx.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT": "QR Code AI home page in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code": "QR Code AI QR code scanner in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras": "QR Code AI barcode scanner in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/app": "QR Code AI QR code phone app page in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/app": "QR Code AI barcode phone app page in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/criar-qr-code": "QR Code AI QR code generator in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/gerador-c%C3%B3digo-barras": "QR Code AI barcode generator in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/integrations": "QR Code AI index of the QR code guides in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/integrations": "QR Code AI index of the barcode guides in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/cli": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/cli": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/pt-PT/leitor-qr-code/docker": "QR Code AI guide in European Portuguese. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/pt-PT/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://pt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA": "QR Code AI home page in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-qr": "QR Code AI QR code scanner in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-barres": "QR Code AI barcode scanner in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-qr/app": "QR Code AI QR code phone app page in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-barres/app": "QR Code AI barcode phone app page in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/cr%C3%A9er-code-qr": "QR Code AI QR code generator in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/g%C3%A9n%C3%A9rateur-codes-barres": "QR Code AI barcode generator in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-qr/integrations": "QR Code AI index of the QR code guides in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-barres/integrations": "QR Code AI index of the barcode guides in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-qr/cli": "QR Code AI guide in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-barres/cli": "QR Code AI guide in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/fr-CA/lecteur-code-qr/docker": "QR Code AI guide in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://fr-ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
   }
 }

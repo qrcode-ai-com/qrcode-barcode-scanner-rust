@@ -209,11 +209,12 @@ header {
   inset-inline-end: 0;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   width: max-content;
   max-width: calc(100vw - 2.5rem);
   max-height: min(38rem, 78vh);
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 0.4rem;
   border: 1px solid var(--border);
@@ -248,6 +249,10 @@ header {
 @media (max-width: 68rem) {
   .languages {
     margin-inline-start: auto;
+  }
+
+  .languages ul {
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .site {

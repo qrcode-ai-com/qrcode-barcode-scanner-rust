@@ -276,7 +276,8 @@ def check_routes(config):
             raise Refused(f"{path} holds an accent, which two systems write in two ways")
         if lang not in languages:
             raise Refused(f"{url} has an unsupported language {lang}")
-        if "poster" in page and page["poster"] not in (GUIDE_POSTER, GUIDE_POSTER.replace(".jpg", f"-{lang.lower()}.jpg")):
+        spoken = {lang.lower(), lang.split("-")[0]}  # the guide in es-MX may show the photograph of the one in es
+        if "poster" in page and page["poster"] not in {GUIDE_POSTER, *(GUIDE_POSTER.replace(".jpg", f"-{code}.jpg") for code in spoken)}:
             raise Refused(f"{url} must use its own local guide poster, or the one that languages share")
         if "group" in page:
             if lang in groups.setdefault(page["group"], {}):
