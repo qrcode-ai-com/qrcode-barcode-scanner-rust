@@ -192,7 +192,7 @@
       ],
       "product": "Scanner QR code et code-barres",
       "card": "/assets/card-fr.jpg",
-      "card_alt": "Un colis jaune sur un bureau jaune, fermé par un ruban adhésif bleu : son étiquette en français porte un QR code bleu et le code-barres STOCK-4827, à côté d’une cagette de citrons.",
+      "card_alt": "Un colis vert sur une table en bois vert, entouré de poires et de noix : son étiquette en français porte un QR code vert foncé et le code-barres STOCK-4827.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fr/",
         "lang": "fr",
@@ -2094,43 +2094,43 @@
     },
     "assets/card-fr.jpg": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [0, 0.16, 1],
+      "region": [0, 0.076, 1],
       "size": [1200, 630],
-      "made": "3e336498e27bf72272e97182469477837b0dac04a5d32098b86b017dad30f4a7"
+      "made": "7521ac974a9facf12ce6fa24215d60d376b83d75ab255504b57c4d738957fe46"
     },
     "assets/canva-guide-fr.jpg": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [0, 0.12, 1],
+      "region": [0, 0.048, 1],
       "size": [1200, 675],
-      "made": "7814da011945ffaa4bed88a43acaa3634173cdfcc41813325f27e199eb924906"
+      "made": "bcedb3f6835c2ba0f9766e0a976bebf7c190b0a74ef3bccd8e70847f23e6781a"
     },
     "assets/fr/market.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
       "size": [1080, 720],
-      "made": "0fb0c3bf7a2bb3aee618e6bf073bc2686c323ead60bf0661db7bf5a77f794395"
+      "made": "7d48f0b20bdb0fab77502e0da96fe0b854a2078b13c9a0467db09827e3c0b8e8"
     },
     "assets/fr/qr.webp": {
       "from": "docs/assets/scenes/fr/concert.jpg",
       "size": [480, 320],
-      "made": "59e64923a262c17f8d9a26843fa43bd4f9814b34d2d47bff8a8fd30f36455f99"
+      "made": "41ff15e6dfafcfaf8fb70af5a0bb7a66d216187276d16b882afb8e85ab894514"
     },
     "assets/fr/matrix.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "region": [0.02, 0.645, 0.34],
+      "region": [0.01, 0.543, 0.324],
       "size": [480, 320],
-      "made": "3309b4efd83eeb939edc91ba4a02a7e8ddc02970bec4856ff5986b5aa091c097"
+      "made": "abda2fcb1fc15e16793a4922620e11afa28cbcdaa79b1760011d46d05d9d00ac"
     },
     "assets/fr/product.webp": {
       "from": "docs/assets/scenes/fr/market.jpg",
-      "region": [0.125, 0.0, 0.3],
+      "region": [0.052, 0.118, 0.369],
       "size": [480, 320],
-      "made": "03a81ab3c2e81a61f6d888caf7d7621996c49bc37f0d4d121b781236ccec7be0"
+      "made": "bd343a4d00a23ec2db81b589415bee611e8e78db285595e2a1fdb2b4976ed096"
     },
     "assets/fr/label.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
-      "region": [0.05, 0.15, 0.74],
+      "region": [0.146, 0.147, 0.645],
       "size": [720, 480],
-      "made": "72c8a3d2d151faa0789b6c2302beb90243cd0f029dcf443cd26b73c66409a3e6"
+      "made": "9cd7fac44fe575ea3eaac614545d9394d98424ef2c0faba23ae106c83b9d11e8"
     },
     "assets/fr/extension.webp": {
       "from": "integrations/browser-extension/listing/images/fr/screenshot-2-popup-1280x800.png",
@@ -2140,17 +2140,17 @@
     "assets/fr/agents.webp": {
       "from": "docs/assets/brand/assistant-parcel-fr.webp",
       "size": [720, 450],
-      "made": "8462167c3d7d203b31c44bdd78de17b973a01d098af8ff92a9a65c70d2c1d7aa"
+      "made": "87b67f3f37597631b42f04acdc1705a1098b694191dff3e7b4c79b7ba0cfafbb"
     },
     "assets/fr/parcel.webp": {
       "from": "docs/assets/scenes/fr/parcel.jpg",
       "size": [960, 640],
-      "made": "ccb67ea78bd8853f7d7660cef232462228838e6af4d27db48bb41dc1ef95f67e"
+      "made": "05d2148fff9fdd035d3fbe15ef9a1c3c64c709f8d558626c6fb62174be0ed752"
     },
     "assets/fr/cafe.webp": {
       "from": "docs/assets/scenes/fr/cafe.jpg",
       "size": [960, 640],
-      "made": "7ee8a8d553560ede9063e7abc51444b313bc56fe4ac79830b29afdb1785d1f2e"
+      "made": "8fc7d94c4e8e1d889b5f2efd7550ed6312f2bbc8360a6da0e6fe98b64f30a4cf"
     },
     "assets/fr/report.webp": {
       "from": "integrations/browser-extension/listing/images/fr/screenshot-4-report-1280x800.png",

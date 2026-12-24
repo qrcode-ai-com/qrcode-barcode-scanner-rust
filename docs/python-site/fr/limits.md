@@ -57,7 +57,7 @@ except ValueError as error:
 Par défaut, une image peut faire 10 000 pixels de côté et 64 millions de pixels en tout. Baissez les deux quand des inconnus vous envoient des fichiers. La taille est vérifiée avant la lecture des pixels.
 
 ```{image} images/parcel.webp
-:alt: Un colis jaune sur un bureau jaune. Son étiquette porte un QR code bleu et un large code-barres Code 128, à côté d’une cagette de citrons ouverte
+:alt: Un colis vert sur une table en bois vert. Son étiquette porte un QR code vert foncé et un large code-barres Code 128, au milieu de poires, de noix et d’un sécateur rouge
 :class: photo
 :width: 1280
 :height: 854

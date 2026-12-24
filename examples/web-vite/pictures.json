@@ -245,9 +245,9 @@
   "parcel": {
    "large": "/scenes/fr/parcel.jpg",
    "small": "/scenes/fr/parcel-thumb.webp",
-   "sha256": "b85977bcc65dee19ee0dd55e654bb0d0c0533abb0d9422fd20233a07526c07cb",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "035d339afb7a799fea26f3be9b920f7f82e0a04958fbfbebecdc7af1f4a21be4",
+   "hue": 109,
+   "chroma": 0.105,
    "codes": [
     "https://qrcode-ai.com/fr-FR",
     "STOCK-4827"
@@ -261,9 +261,9 @@
   "concert": {
    "large": "/scenes/fr/concert.jpg",
    "small": "/scenes/fr/concert-thumb.webp",
-   "sha256": "73d4f9602fcba152507998e2bfb60d30a821b648d24c54ae7a4c4d8f978a9709",
-   "hue": 300,
-   "chroma": 0.181,
+   "sha256": "0e31d53fa0219cff696444fab1850a1951a0ca5124077a6d969080ce1fa16d5d",
+   "hue": 261,
+   "chroma": 0.139,
    "codes": [
     "https://qrcode-ai.com/fr-FR"
    ],
@@ -272,9 +272,9 @@
   "cafe": {
    "large": "/scenes/fr/cafe.jpg",
    "small": "/scenes/fr/cafe-thumb.webp",
-   "sha256": "767bfe330a3d886c01a5961f5396616e904da050b4317a4e1ed3538633aef7e5",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "f26474259e15d1413632492c6f7a28837ee87faf45607618c874daa5c858834b",
+   "hue": 28,
+   "chroma": 0.121,
    "codes": [
     "https://qrcode-ai.com/fr-FR"
    ],
@@ -294,9 +294,9 @@
   "market": {
    "large": "/scenes/fr/market.jpg",
    "small": "/scenes/fr/market-thumb.webp",
-   "sha256": "6efdb62cb01ab0662e361f7cb646470af7d4256c8772c4dcab2525caf17832b6",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "c688d07263a72c4b4e7a3884ee20c94d391245181d0abb1e98e287007af3553f",
+   "hue": 53,
+   "chroma": 0.137,
    "codes": [
     "https://qrcode-ai.com/fr-FR",
     "2400612002405",

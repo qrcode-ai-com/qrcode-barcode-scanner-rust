@@ -56,13 +56,13 @@ Which of these sample photographs should I scan first, and what text should each
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## The same scenes in six languages
+## Scenes in other languages
 
-The parcel, the poster, the cafe card, the museum panel and the market table also exist with their labels in French, German, Spanish, Brazilian Portuguese, Italian and Japanese. Their QR codes open QR Code AI in the language of the label.
+The parcel, the poster, the cafe card and the market table also exist in the languages below. Each language has photographs of its own, with products, prices and labels of the country, and codes of the same formats. The museum panel, where a folder has one, is the English photograph with its label translated. The QR codes open QR Code AI in the language of the label.
 
 | Language | Folder | Parcel |
 | --- | --- | --- |
-| French | [`fr/`](fr/) | ![The yellow parcel with its label in French](fr/parcel-thumb.webp) |
+| French | [`fr/`](fr/) | ![A pear green parcel of pears and walnuts, with its label in French](fr/parcel-thumb.webp) |
 | German | [`de/`](de/) | ![The yellow parcel with its label in German](de/parcel-thumb.webp) |
 | Spanish | [`es/`](es/) | ![The yellow parcel with its label in Spanish](es/parcel-thumb.webp) |
 | Brazilian Portuguese | [`pt-br/`](pt-br/) | ![The yellow parcel with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
@@ -73,7 +73,7 @@ Each folder has its own `scenes.json`, with the title and the alternative text i
 
 ## How they were made
 
-An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the glass wave on the poster. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
+An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the artwork of the posters. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
 
 ## Check them
 

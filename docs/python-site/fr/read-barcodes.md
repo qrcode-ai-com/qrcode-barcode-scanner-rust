@@ -105,7 +105,7 @@ La seconde ligne montre l’erreur : `int()` perd le zéro, et le numéro ne co
 Le Code 128 est courant sur les étiquettes de stock et d’expédition, et il accepte les lettres. L’étiquette de ce colis en porte un, à côté d’un QR code.
 
 ```{image} images/parcel.webp
-:alt: Un colis jaune sur un bureau jaune. Son étiquette porte un QR code bleu et un large code-barres Code 128, à côté d’une cagette de citrons ouverte
+:alt: Un colis vert sur une table en bois vert. Son étiquette porte un QR code vert foncé et un large code-barres Code 128, au milieu de poires, de noix et d’un sécateur rouge
 :class: photo
 :width: 1280
 :height: 854

@@ -26,7 +26,7 @@ locale = "fr"
 region = "fr-FR"
 title = "Scanner de QR codes et de codes-barres pour Python"
 languages = "Langues"
-preview = "Un colis jaune avec un QR code et un code-barres, à côté de l’appel Python qui lit les deux textes"
+preview = "Un colis vert avec un QR code et un code-barres, à côté de l’appel Python qui lit les deux textes"
 
 [fr.words]
 "Back to top" = "Haut de la page"
