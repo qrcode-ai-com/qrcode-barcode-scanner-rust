@@ -29,7 +29,7 @@
     "boarding": {
       "label": "Vlucht",
       "alt": "Een wit-oranje instapkaart van Demo Air van SUN naar SEA, met een Aztec-code op de gele strook. De kaart ligt op een rood paspoorthoesje op een kobaltblauwe ondergrond, naast een zonnebril met amberkleurige glazen en een hemelsblauwe sjaal.",
-      "holds": "Een instapkaart van een airline die niet bestaat. De Aztec-code bevat het vluchtnummer en de stoel."
+      "holds": "Een instapkaart van een luchtvaartmaatschappij die niet bestaat. De Aztec-code bevat het vluchtnummer en de stoel."
     },
     "skincare": {
       "label": "Crème",

@@ -169,7 +169,7 @@
       "text": "QR-kod, Micro QR, rektangulär Micro QR (rMQR)"
     },
     "matrix": {
-      "label": "Matris och staplade",
+      "label": "Matris- och staplade koder",
       "text": "Data Matrix, Aztec, PDF417, MaxiCode"
     },
     "retail": {

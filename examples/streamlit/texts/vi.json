@@ -47,7 +47,7 @@
       "holds": "Năm mã trong một ảnh: nhãn giá, thẻ treo, thẻ thùng hàng và hóa đơn."
     },
     "coffee-without-code": {
-      "label": "Không mã",
+      "label": "Không có mã",
       "alt": "Ly cà phê sữa và bánh sừng bò trên bàn cà phê đầy nắng, trong ảnh không có mã nào.",
       "holds": "Một ly cà phê, một chiếc bánh sừng bò và không có gì để đọc. Trình quét trả lời rằng không tìm thấy mã."
     }

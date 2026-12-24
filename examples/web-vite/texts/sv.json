@@ -144,7 +144,7 @@
       "alt": "QR-koden på paketetiketten"
     },
     "matrix": {
-      "name": "Matris och staplade",
+      "name": "Matris- och staplade koder",
       "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
       "alt": "Data Matrix-koden på krämens kartong"
     },
