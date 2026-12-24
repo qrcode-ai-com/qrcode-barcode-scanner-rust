@@ -40,7 +40,7 @@
       "[Lettore codice a barre](bc_scanner)",
       "[Integrazioni](qr_guides)",
       "[Pacchetti](#packages)",
-      "[Codice sorgente (in inglese)](repository)"
+      "[Codice sorgente](repository)"
     ]
   },
   "intro": {
@@ -158,7 +158,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Il codice a barre dell’etichetta del pacco"
     },
-    "text": "I codici di formati diversi nella stessa immagine arrivano in un unico rapporto. L’[elenco dei formati supportati](supported) (in inglese) indica i limiti noti di ciascuno."
+    "text": "I codici di formati diversi nella stessa immagine arrivano in un unico rapporto. L’[elenco dei formati supportati](supported) indica i limiti noti di ciascuno."
   },
   "privacy": {
     "title": "La tua immagine resta privata",
@@ -186,7 +186,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (in inglese), con il comando qrscan installato",
     "php": "[`qrcode-barcode-scanner-php`](php) (in inglese), con il comando qrscan installato",
     "commandTitle": "Riga di comando",
-    "command": "[`qrscan`](command_line) (in inglese) per macOS, Linux e Windows"
+    "command": "[`qrscan`](command_line) per macOS, Linux e Windows"
   },
   "more": {
     "title": "Leggi con la fotocamera o crea un codice di prova",
@@ -234,7 +234,7 @@
       },
       {
         "question": "Che cosa faccio se non trova nessun codice?",
-        "answer": "Usa la modalità approfondita, quella che cerca di più. Poi prova con una foto più nitida o più ravvicinata, che comprenda il [margine vuoto intorno al codice](quiet_zone) (pagina in inglese)."
+        "answer": "Usa la modalità approfondita, quella che cerca di più. Poi prova con una foto più nitida o più ravvicinata, che comprenda il [margine vuoto intorno al codice](guide)."
       },
       {
         "question": "È sicuro aprire il link di un codice?",
@@ -327,9 +327,9 @@
       "thorough": "Usa la modalità approfondita",
       "closer": "Fotografa il codice più da vicino e di fronte, senza riflessi e con il margine vuoto intorno.",
       "another": "Scegli un’altra immagine",
-      "guide": "Leggi la guida illustrata: ",
-      "guideName": "Perché un QR code o un codice a barre non viene letto",
-      "guideEnd": " (in inglese).",
+      "guide": "Leggi nella guida: ",
+      "guideName": "Il codice non si legge? Controlla quattro cose",
+      "guideEnd": ".",
       "sample": "Guarda il risultato di una foto che contiene due codici.",
       "scan": "Leggi la {name}"
     },

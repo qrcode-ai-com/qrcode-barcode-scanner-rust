@@ -40,7 +40,7 @@
       "[Scan barcode](bc_scanner)",
       "[Integrasi](qr_guides)",
       "[Paket](#packages)",
-      "[Kode sumber (dalam bahasa Inggris)](repository)"
+      "[Kode sumber](repository)"
     ]
   },
   "intro": {
@@ -158,7 +158,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Barcode pada label paket"
     },
-    "text": "Kode dengan format berbeda dalam satu gambar dilaporkan sekaligus. [Daftar format yang didukung](supported) (dalam bahasa Inggris) menjelaskan batasan setiap format yang diketahui."
+    "text": "Kode dengan format berbeda dalam satu gambar dilaporkan sekaligus. [Daftar format yang didukung](supported) menjelaskan batasan setiap format yang diketahui."
   },
   "privacy": {
     "title": "Gambar Anda tetap pribadi",
@@ -186,7 +186,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (dalam bahasa Inggris), melalui perintah qrscan yang sudah terinstal",
     "php": "[`qrcode-barcode-scanner-php`](php) (dalam bahasa Inggris), melalui perintah qrscan yang sudah terinstal",
     "commandTitle": "Baris perintah",
-    "command": "[`qrscan`](command_line) (dalam bahasa Inggris) untuk macOS, Linux, dan Windows"
+    "command": "[`qrscan`](command_line) untuk macOS, Linux, dan Windows"
   },
   "more": {
     "title": "Scan dengan kamera, atau buat kode untuk dicoba",
@@ -234,7 +234,7 @@
       },
       {
         "question": "Apa yang bisa dilakukan jika tidak ada kode yang ditemukan?",
-        "answer": "Pakai mode Teliti, yang mencari paling saksama. Lalu coba gambar yang lebih tajam atau lebih dekat, dengan [tepi kosong di sekeliling kode](quiet_zone) yang masih terlihat (halaman dalam bahasa Inggris)."
+        "answer": "Pakai mode Teliti, yang mencari paling saksama. Lalu coba gambar yang lebih tajam atau lebih dekat, dengan [tepi kosong di sekeliling kode](guide) yang masih terlihat."
       },
       {
         "question": "Amankah membuka tautan hasil pemindaian?",
@@ -326,9 +326,9 @@
       "thorough": "Pakai mode Teliti",
       "closer": "Ambil foto lebih dekat dan lurus dari depan, tanpa pantulan cahaya, dan sisakan tepi kosong di sekeliling kode.",
       "another": "Pilih gambar lain",
-      "guide": "Baca panduan bergambar: ",
-      "guideName": "Mengapa kode QR atau barcode tidak bisa dipindai",
-      "guideEnd": " (dalam bahasa Inggris).",
+      "guide": "Baca di panduan: ",
+      "guideName": "Kode tidak terbaca? Periksa empat hal ini",
+      "guideEnd": ".",
       "sample": "Lihat hasil pemindaian gambar yang berisi dua kode.",
       "scan": "Pindai {name}"
     },

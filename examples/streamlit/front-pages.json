@@ -1,0 +1,128 @@
+{
+ "ar": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md#الأنواع-التي-يقرؤها",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md#أسئلة-متكررة",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md#سطر-الأوامر",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ar"
+ },
+ "de": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md#unterstützte-formate",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md#häufige-fragen",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md#kommandozeile",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/de"
+ },
+ "es": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#formatos-compatibles",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#preguntas-frecuentes",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#línea-de-comandos",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/es"
+ },
+ "fr": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md#formats-reconnus",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md#questions-fréquentes",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md#ligne-de-commande",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/fr"
+ },
+ "id": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md#format-yang-didukung",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md#pertanyaan-umum",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md#baris-perintah",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/id"
+ },
+ "it": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md#formati-riconosciuti",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md#domande-frequenti",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md#riga-di-comando",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/it"
+ },
+ "ja": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#対応するコードの種類",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#よくある質問",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#コマンドライン",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ja"
+ },
+ "ko": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md#지원하는-형식",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md#자주-묻는-질문",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md#명령줄",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ko"
+ },
+ "nl": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nl.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nl.md#welke-codes-hij-leest",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nl.md#veelgestelde-vragen",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nl.md#opdrachtregel",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/nl"
+ },
+ "pl": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md#obsługiwane-formaty",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md#częste-pytania",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md#wiersz-poleceń",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/pl"
+ },
+ "pt-BR": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md#formatos-lidos",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md#perguntas-frequentes",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md#linha-de-comando",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/pt-br"
+ },
+ "ru": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md#поддерживаемые-форматы",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md#частые-вопросы",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md#командная-строка",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ru"
+ },
+ "sv": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md#format-som-stöds",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md#vanliga-frågor",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md#kommandoraden",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sv"
+ },
+ "th": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.th.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.th.md#รูปแบบที่อ่านได้",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.th.md#คำถามที่พบบ่อย",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.th.md#บรรทัดคำสั่ง",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/th"
+ },
+ "tr": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md#okunan-biçimler",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md#sık-sorulan-sorular",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md#komut-satırı",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/tr"
+ },
+ "vi": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.vi.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.vi.md#các-định-dạng-đọc-được",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.vi.md#câu-hỏi-thường-gặp",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.vi.md#dòng-lệnh",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/vi"
+ },
+ "zh-CN": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md#支持的格式",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md#常见问题",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md#命令行",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/zh-cn"
+ },
+ "zh-TW": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-TW.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-TW.md#支援的格式",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-TW.md#常見問題",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-TW.md#命令列",
+  "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/zh-tw"
+ }
+}

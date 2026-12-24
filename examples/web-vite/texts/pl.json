@@ -40,7 +40,7 @@
       "[Skaner kodów kreskowych](bc_scanner)",
       "[Integracje](qr_guides)",
       "[Pakiety](#packages)",
-      "[Kod źródłowy (po angielsku)](repository)"
+      "[Kod źródłowy](repository)"
     ]
   },
   "intro": {
@@ -158,7 +158,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Kod kreskowy na etykiecie paczki"
     },
-    "text": "Kody w różnych formatach na jednym obrazie trafiają do jednego raportu. [Lista obsługiwanych formatów](supported) (po angielsku) podaje znane ograniczenia każdego z nich."
+    "text": "Kody w różnych formatach na jednym obrazie trafiają do jednego raportu. [Lista obsługiwanych formatów](supported) podaje znane ograniczenia każdego z nich."
   },
   "privacy": {
     "title": "Obraz zostaje u\u00a0ciebie",
@@ -186,7 +186,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (po angielsku), korzysta z zainstalowanego polecenia qrscan",
     "php": "[`qrcode-barcode-scanner-php`](php) (po angielsku), korzysta z zainstalowanego polecenia qrscan",
     "commandTitle": "Wiersz poleceń",
-    "command": "[`qrscan`](command_line) (po angielsku) dla systemów macOS, Linux i Windows"
+    "command": "[`qrscan`](command_line) dla systemów macOS, Linux i Windows"
   },
   "more": {
     "title": "Skanuj aparatem albo utwórz kod do testów",
@@ -234,7 +234,7 @@
       },
       {
         "question": "Co zrobić, gdy nie znaleziono kodu?",
-        "answer": "Użyj trybu Dokładny, który szuka najstaranniej. Potem spróbuj ostrzejszego lub bliższego zdjęcia, na którym widać [pusty margines wokół kodu](quiet_zone) (strona po angielsku)."
+        "answer": "Użyj trybu Dokładny, który szuka najstaranniej. Potem spróbuj ostrzejszego lub bliższego zdjęcia, na którym widać [pusty margines wokół kodu](guide)."
       },
       {
         "question": "Czy można bezpiecznie otworzyć zeskanowany link?",
@@ -329,9 +329,9 @@
       "thorough": "Użyj trybu Dokładny",
       "closer": "Zrób zdjęcie z bliższej odległości, na wprost i bez odblasków, z pustym marginesem wokół kodu.",
       "another": "Wybierz inny obraz",
-      "guide": "Przeczytaj poradnik z ilustracjami: ",
-      "guideName": "Dlaczego nie da się zeskanować kodu QR lub kreskowego",
-      "guideEnd": " (po angielsku).",
+      "guide": "Przeczytaj w poradniku: ",
+      "guideName": "Kod się nie skanuje? Sprawdź cztery rzeczy",
+      "guideEnd": ".",
       "sample": "Zobacz wynik skanowania zdjęcia z dwoma kodami.",
       "scan": "Skanuj: {name}"
     },

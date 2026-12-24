@@ -40,7 +40,7 @@
       "[Streckkodsläsare](bc_scanner)",
       "[Integrationer](qr_guides)",
       "[Paket](#packages)",
-      "[Källkod (på engelska)](repository)"
+      "[Källkod](repository)"
     ]
   },
   "intro": {
@@ -158,7 +158,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Streckkoden på paketetiketten"
     },
-    "text": "Koder i olika format i samma bild hamnar i en och samma rapport. [Listan över format som stöds](supported) (på engelska) anger de kända begränsningarna för varje format."
+    "text": "Koder i olika format i samma bild hamnar i en och samma rapport. [Listan över format som stöds](supported) anger de kända begränsningarna för varje format."
   },
   "privacy": {
     "title": "Bilden stannar hos dig",
@@ -186,7 +186,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (på engelska), via det installerade kommandot qrscan",
     "php": "[`qrcode-barcode-scanner-php`](php) (på engelska), via det installerade kommandot qrscan",
     "commandTitle": "Kommandorad",
-    "command": "[`qrscan`](command_line) (på engelska) för macOS, Linux och Windows"
+    "command": "[`qrscan`](command_line) för macOS, Linux och Windows"
   },
   "more": {
     "title": "Skanna med kameran eller skapa en kod att testa",
@@ -234,7 +234,7 @@
       },
       {
         "question": "Vad gör jag om ingen kod hittades?",
-        "answer": "Använd läget Noggrant, som söker mest grundligt. Prova sedan ett skarpare foto eller ett taget närmare, där [den tomma marginalen runt koden](quiet_zone) syns (sida på engelska)."
+        "answer": "Använd läget Noggrant, som söker mest grundligt. Prova sedan ett skarpare foto eller ett taget närmare, där [den tomma marginalen runt koden](guide) syns."
       },
       {
         "question": "Är det säkert att öppna en skannad länk?",
@@ -327,9 +327,9 @@
       "thorough": "Använd läget Noggrant",
       "closer": "Ta ett foto närmare, rakt framifrån och utan reflexer, med en tom marginal runt koden.",
       "another": "Välj en annan bild",
-      "guide": "Läs guiden med bilder: ",
-      "guideName": "Därför går en QR-kod eller streckkod inte att skanna",
-      "guideEnd": " (på engelska).",
+      "guide": "Läs i guiden: ",
+      "guideName": "Går koden inte att läsa? Kontrollera fyra saker",
+      "guideEnd": ".",
       "sample": "Se en skanning av ett foto med två koder.",
       "scan": "Skanna {name}"
     },

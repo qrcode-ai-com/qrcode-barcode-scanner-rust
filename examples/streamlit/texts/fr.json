@@ -65,7 +65,7 @@
     "other": "{count} codes trouvés dans {name}."
   },
   "nothing": "Aucun QR code ni code-barres trouvé dans cette image.",
-  "nothing_help": "Vous voyez pourtant un code ? Les [questions fréquentes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md#questions-fréquentes) disent pourquoi un code ne se lit pas et comment reprendre la photo.",
+  "nothing_help": "Vous voyez pourtant un code ? Les [questions fréquentes](questions) disent pourquoi un code ne se lit pas et comment reprendre la photo.",
   "cut": "La limite de temps a arrêté la lecture : des codes peuvent manquer. Augmentez-la dans « {options} ».",
   "error_no_image": "Ce fichier n’est pas une image que le scanner sait lire. Choisissez un fichier PNG, JPEG, WebP ou GIF.",
   "error_dimensions": "Cette image est trop grande. L’application lit jusqu’à {side} pixels de côté et {megapixels} millions de pixels en tout.",
@@ -134,7 +134,7 @@
   "budget": "Limite de temps en millisecondes",
   "budget_help": "Avec 0, la lecture va jusqu’au bout.",
   "samples_only": "Cette page ne lit que ses photos d’exemple. Pour lire votre propre image, ouvrez le [scanner QR code en ligne](https://qrcode-ai.com/fr-FR/scanner-qr-code) ou le [lecteur de code-barres en ligne](https://qrcode-ai.com/fr-FR/scanner-code-barres), ou [lancez cette application sur votre ordinateur](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (en anglais).",
-  "note": "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) {version} tourne sur la machine qui sert cette page. L’image est lue en mémoire et l’application n’enregistre rien. Sur Streamlit Community Cloud, cette machine est un serveur de Streamlit aux États-Unis, et Streamlit relève des statistiques d’utilisation de la page.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} tourne sur la machine qui sert cette page. L’image est lue en mémoire et l’application n’enregistre rien. Sur Streamlit Community Cloud, cette machine est un serveur de Streamlit aux États-Unis, et Streamlit relève des statistiques d’utilisation de la page.",
   "banner_alt": "Un seul moteur écrit en Rust lit le QR code d’une affiche de concert, le code-barres EAN-13 d’une canette et le code Aztec d’une carte d’embarquement, pour Rust, Node.js, le navigateur, Python, Go, PHP et la ligne de commande",
   "links_title": "Lire avec la caméra, ou créer un code pour essayer",
   "links_camera": "Pour lire un code avec la caméra, ouvrez dans votre navigateur le [scanner QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code) ou le [scanner code-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres). Sur téléphone, prenez l’[application pour scanner un QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app) ou l’[application pour les codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/app).",
@@ -181,8 +181,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Une même image peut mêler ces formats : tous ses codes reviennent dans un seul rapport. Les limites connues sont dans la partie [formats reconnus](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md#formats-reconnus) de la documentation.",
+  "formats_text": "Une même image peut mêler ces formats : tous ses codes reviennent dans un seul rapport. Les limites connues sont dans la partie [formats reconnus](supported) de la documentation.",
   "runtimes_title": "Le même moteur dans d’autres langages",
-  "runtimes_text": "Les paquets Rust, Node.js, navigateur et Python contiennent le moteur. Les paquets Go et PHP n’ont pas de décodeur : chacun lance `qrscan` et vous rend son rapport. La [présentation du scanner en français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) donne toutes les installations.",
+  "runtimes_text": "Les paquets Rust, Node.js, navigateur et Python contiennent le moteur. Les paquets Go et PHP n’ont pas de décodeur : chacun lance `qrscan` et vous rend son rapport. La [présentation du scanner en français](repository) donne toutes les installations.",
   "thousands": " "
 }

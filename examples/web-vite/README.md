@@ -94,6 +94,7 @@ To test the page with a value you know, make a [QR code for a link](https://qrco
 | `index.html` | The page without its words: each `{{name}}` is a text, an address or a picture of the language being built. |
 | `texts/` | One file per language: its words, and the pages of QR Code AI it opens. |
 | `addresses.json` | The other links, the same in every language. |
+| `front-pages.json` | The front page of the repository in each language, its list of formats, its questions and its guide. `build-demos.py` writes it. |
 | `pictures.json` | The photos of each language and the codes they hold. `build-demos.py` writes it. |
 | `pages.js` | Writes one page per language when the site is built, so that each one arrives whole. A text that is missing or not used stops the build. |
 | `vite.config.js` | Two settings the package needs, below. |

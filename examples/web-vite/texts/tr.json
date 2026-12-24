@@ -40,7 +40,7 @@
       "[Barkod okuyucu](bc_scanner)",
       "[Entegrasyonlar](qr_guides)",
       "[Paketler](#packages)",
-      "[Kaynak kodu (İngilizce)](repository)"
+      "[Kaynak kodu](repository)"
     ]
   },
   "intro": {
@@ -158,7 +158,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Paket etiketindeki barkod"
     },
-    "text": "Bir görseldeki farklı biçimlerde kodlar tek bir raporda toplanır. [Desteklenen biçimlerin listesi](supported) (İngilizce), her birinin bilinen sınırlarını belirtir."
+    "text": "Bir görseldeki farklı biçimlerde kodlar tek bir raporda toplanır. [Desteklenen biçimlerin listesi](supported), her birinin bilinen sınırlarını belirtir."
   },
   "privacy": {
     "title": "Görseliniz sizde kalır",
@@ -186,7 +186,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (İngilizce), kurulu qrscan komutuyla çalışır",
     "php": "[`qrcode-barcode-scanner-php`](php) (İngilizce), kurulu qrscan komutuyla çalışır",
     "commandTitle": "Komut satırı",
-    "command": "macOS, Linux ve Windows için [`qrscan`](command_line) (İngilizce)"
+    "command": "macOS, Linux ve Windows için [`qrscan`](command_line)"
   },
   "more": {
     "title": "Kamerayla tarayın veya denemek için kod oluşturun",
@@ -234,7 +234,7 @@
       },
       {
         "question": "Kod bulunamazsa ne yapabilirim?",
-        "answer": "En kapsamlı aramayı yapan Ayrıntılı modu seçin. Ardından, [kodun çevresindeki boş kenar payı](quiet_zone) (İngilizce sayfa) görünen, daha net veya daha yakından çekilmiş bir fotoğraf deneyin."
+        "answer": "En kapsamlı aramayı yapan Ayrıntılı modu seçin. Ardından, [kodun çevresindeki boş kenar payı](guide) görünen, daha net veya daha yakından çekilmiş bir fotoğraf deneyin."
       },
       {
         "question": "Okunan bir bağlantıyı açmak güvenli mi?",
@@ -327,9 +327,9 @@
       "thorough": "Ayrıntılı modu kullan",
       "closer": "Fotoğrafı daha yakından, tam karşıdan ve parlama olmadan çekin; kodun çevresindeki boş kenar payı da görünsün.",
       "another": "Başka bir görsel seç",
-      "guide": "Resimli kılavuzu okuyun: ",
-      "guideName": "QR kod veya barkod neden okunmaz",
-      "guideEnd": " (İngilizce).",
+      "guide": "Kılavuzda okuyun: ",
+      "guideName": "Kod okunmuyor mu? Dört şeyi kontrol edin",
+      "guideEnd": ".",
       "sample": "İki kod içeren bir görselde taramanın sonucunu görün.",
       "scan": "Tara: {name}"
     },

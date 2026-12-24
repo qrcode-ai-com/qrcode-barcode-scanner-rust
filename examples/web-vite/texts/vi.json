@@ -40,7 +40,7 @@
       "[Quét mã vạch](bc_scanner)",
       "[Tích hợp](qr_guides)",
       "[Gói cài đặt](#packages)",
-      "[Mã nguồn (tiếng Anh)](repository)"
+      "[Mã nguồn](repository)"
     ]
   },
   "intro": {
@@ -158,7 +158,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Mã vạch trên nhãn gói hàng"
     },
-    "text": "Các mã khác định dạng trong cùng một ảnh được trả về trong một báo cáo. [Danh sách định dạng được hỗ trợ](supported) (tiếng Anh) nêu rõ giới hạn đã biết của từng loại."
+    "text": "Các mã khác định dạng trong cùng một ảnh được trả về trong một báo cáo. [Danh sách định dạng được hỗ trợ](supported) nêu rõ giới hạn đã biết của từng loại."
   },
   "privacy": {
     "title": "Ảnh của bạn luôn riêng tư",
@@ -186,7 +186,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (tiếng Anh), dùng lệnh qrscan đã cài đặt",
     "php": "[`qrcode-barcode-scanner-php`](php) (tiếng Anh), dùng lệnh qrscan đã cài đặt",
     "commandTitle": "Dòng lệnh",
-    "command": "[`qrscan`](command_line) (tiếng Anh) cho macOS, Linux và Windows"
+    "command": "[`qrscan`](command_line) cho macOS, Linux và Windows"
   },
   "more": {
     "title": "Quét bằng camera hoặc tạo mã để thử",
@@ -234,7 +234,7 @@
       },
       {
         "question": "Làm gì khi không tìm thấy mã?",
-        "answer": "Hãy dùng chế độ Quét kỹ, chế độ tìm kỹ nhất. Sau đó thử một ảnh rõ hơn hoặc chụp gần hơn, vẫn thấy [phần lề trống quanh mã](quiet_zone) (trang tiếng Anh)."
+        "answer": "Hãy dùng chế độ Quét kỹ, chế độ tìm kỹ nhất. Sau đó thử một ảnh rõ hơn hoặc chụp gần hơn, vẫn thấy [phần lề trống quanh mã](guide)."
       },
       {
         "question": "Mở liên kết vừa quét có an toàn không?",
@@ -326,9 +326,9 @@
       "thorough": "Dùng chế độ Quét kỹ",
       "closer": "Hãy chụp gần hơn, thẳng góc, không bị lóa và giữ phần lề trống quanh mã.",
       "another": "Chọn ảnh khác",
-      "guide": "Đọc hướng dẫn có hình minh họa: ",
-      "guideName": "Vì sao không quét được mã QR hoặc mã vạch",
-      "guideEnd": " (tiếng Anh).",
+      "guide": "Đọc trong hướng dẫn: ",
+      "guideName": "Mã không quét được? Kiểm tra bốn điểm",
+      "guideEnd": ".",
       "sample": "Xem kết quả quét một ảnh có hai mã.",
       "scan": "Quét {name}"
     },

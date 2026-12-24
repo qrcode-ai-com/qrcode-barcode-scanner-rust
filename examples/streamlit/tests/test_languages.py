@@ -7,6 +7,7 @@ import re
 import shutil
 import string
 import sys
+import unicodedata
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -27,8 +28,9 @@ IN_ENGLISH = {"id": "(dalam bahasa Inggris)", "de": "(auf Englisch)", "es": "(en
               "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)", "ru": "(на английском)",
               "ar": "(بالإنجليزية)", "th": "(ภาษาอังกฤษ)", "ko": "(영어)", "ja": "（英語）", "zh-cn": "（英文）",
               "zh-tw": "（英文）"}
-# The languages with a front page and a banner of their own. The others link the English page, and say so.
-WITH_README = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
+# The languages whose front page of the repository has a banner of its own. The others show the English one.
+WITH_BANNER = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
+FRONT_PAGES = json.loads(page.FRONT_PAGES.read_text(encoding="utf-8"))
 NINE = json.loads((ROOT / "scripts" / "site-pages.json").read_text(encoding="utf-8"))["languages"]
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
@@ -144,31 +146,40 @@ def test_every_link_leads_to_a_page_in_the_language(code):
         linked += SITE_LINK.findall(text)
         named += re.findall(r"\[([^\]]+)\]\(https://qrcode-ai\.com/", text)
         for address, after in re.findall(r"\]\((https://(?!qrcode-ai\.com)[^)]+)\)([^\[]*)", text):
-            # A page of ours that exists in English only says so after its link.
-            if f"/docs/readme/README.{page.texts_name(code)}.md" not in address:
-                assert IN_ENGLISH[code] in after, (place, address)
-                assert code not in WITH_README or "#run-it-on-your-machine" in address, (place, address)
+            # A page of ours that exists in English only says so after its link, and no other page does.
+            assert (IN_ENGLISH[code] in after) == (address not in FRONT_PAGES[page.texts_name(code)].values()), (place, address)
+            assert address in FRONT_PAGES[page.texts_name(code)].values() or "#run-it-on-your-machine" in address, (place, address)
     assert set(linked) == set(nine.values()), "the nine pages of the language, and no other"
     assert len(set(named)) == len(named), "each link has its own words"
 
 
 def test_a_language_without_a_banner_of_its_own_shows_the_english_one_and_leads_to_its_home_page():
     english = (ROOT / "README.md").read_text(encoding="utf-8")
-    for code in set(TRANSLATED) - set(WITH_README):
+    for code in set(TRANSLATED) - set(WITH_BANNER):
         banner = page.BANNERS[code]
         assert banner.light in english and banner.dark in english, code
         assert banner.link == NINE[SITE[code]]["home"], code
 
 
-@pytest.mark.parametrize("code", WITH_README)
-def test_the_readme_of_the_language_has_the_parts_that_are_linked(code):
+@pytest.mark.parametrize("code", TRANSLATED)
+def test_the_front_page_of_the_language_has_the_parts_that_are_linked(code):
     name = page.texts_name(code)
     readme = (ROOT / "docs" / "readme" / f"README.{name}.md").read_text(encoding="utf-8")
-    titles = {re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") for title in re.findall(r"^#+ (.+)$", readme, re.M)}
-    anchors = [anchor for _, text in strings(TEXTS[code]) for anchor in re.findall(rf"README\.{name}\.md#([^)]+)\)", text)]
+    # GitHub keeps the letters, their signs and the digits of a heading, and writes a hyphen for a space.
+    titles = {"".join(one for one in title.lower() if one in " -_" or unicodedata.category(one)[0] in "LMN").replace(" ", "-")
+              for title in re.findall(r"^#+ (.+)$", readme, re.M)}
+    text = "\n".join(text for _, text in strings(TEXTS[code]))
+    anchors = re.findall(rf"/docs/readme/README\.{re.escape(name)}\.md#([^)]+)\)", text)
     assert anchors and set(anchors) <= titles
+    assert f"{page.REPOSITORY}/blob/main/docs/readme/README.{name}.md " in TEXTS[code]["prompt"]
+    # The front page of another language, or the English one, is never the one that is linked.
+    assert set(re.findall(r"/docs/readme/README\.([\w-]+)\.md", text)) == {name}
+    assert f"]({page.REPOSITORY})" not in text and f"]({page.REPOSITORY}#" not in text
+    guide = FRONT_PAGES[name].get("guide")
+    assert (guide is not None) == (f"/languages/{code}" in readme)
     banner = page.BANNERS[code]
-    assert banner.light in readme and banner.dark in readme and f'alt="{TEXTS[code]["banner_alt"]}"' in readme
+    if code in WITH_BANNER:
+        assert banner.light in readme and banner.dark in readme and f'alt="{TEXTS[code]["banner_alt"]}"' in readme
 
 
 @pytest.mark.parametrize("code", list(page.LANGUAGES))
@@ -346,7 +357,7 @@ def test_the_version_before_in_memory_stops_no_language(hosted):
     (hosted / "scan_view.py").write_text('PROFILES = {"fast": "Fast"}\nSAMPLES = {"Parcel": None}\n')
     old = [importlib.import_module(name) for name in ("page_content", "scan_view")]
     assert [module.__file__ for module in old] == [str(hosted / "page_content.py"), str(hosted / "scan_view.py")]
-    for name in ("page_content.py", "scan_view.py", "streamlit_app.py"):
+    for name in ("page_content.py", "scan_view.py", "streamlit_app.py", "front-pages.json"):
         shutil.copy(APP / name, hosted / name)
     shutil.copytree(APP / "texts", hosted / "texts")
     for code in page.LANGUAGES:
@@ -356,7 +367,7 @@ def test_the_version_before_in_memory_stops_no_language(hosted):
 
 def test_a_text_changed_by_an_update_is_the_one_shown(hosted):
     """The texts are read at each run, so no earlier version of one stays in memory."""
-    for name in ("page_content.py", "scan_view.py", "streamlit_app.py"):
+    for name in ("page_content.py", "scan_view.py", "streamlit_app.py", "front-pages.json"):
         shutil.copy(APP / name, hosted / name)
     shutil.copytree(APP / "texts", hosted / "texts")
     assert run_hosted(hosted, "fr").title[0].value == TEXTS["fr"]["title"]

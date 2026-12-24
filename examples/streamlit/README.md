@@ -120,6 +120,7 @@ To add this scan to your own Python program, follow the [QR code scanner Python 
 | [`streamlit_app.py`](streamlit_app.py) | The page |
 | [`scan_view.py`](scan_view.py) | The scan with its limits, the samples, the decoded fields and the marked image. It does not import Streamlit, so you can reuse it. |
 | [`texts/`](texts/) | Every word of the page and its links, one file for each language, with the same keys |
+| [`front-pages.json`](front-pages.json) | The front page of the repository in each language, its list of formats, its questions and its guide, written by `examples/build-demos.py` |
 | [`page_content.py`](page_content.py) | The list of languages, the pictures under the scanner and the assistants of Ask AI |
 | [`.streamlit/config.toml`](.streamlit/config.toml) | The light and dark colours, the 8 MB upload limit, and no usage statistics on your own machine |
 

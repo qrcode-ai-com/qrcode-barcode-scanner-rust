@@ -183,7 +183,8 @@
   function start() {
     const pictureUrl = (name, small) => `${PICTURES_URL}${name}${small ? '-thumb.webp' : '.jpg'}`;
     showPackage();
-    startPage({ engine: loadEngine(), pictureUrl, words: WORDS, language: 'en' });
+    const guide = { address: 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning', language: 'en' };
+    startPage({ engine: loadEngine(), pictureUrl, words: WORDS, language: 'en', guide });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

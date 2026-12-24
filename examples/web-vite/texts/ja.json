@@ -40,7 +40,7 @@
       "[バーコード読み取り](bc_scanner)",
       "[連携ガイド](qr_guides)",
       "[パッケージ](#packages)",
-      "[ソースコード（英語）](repository)"
+      "[ソースコード](repository)"
     ]
   },
   "intro": {
@@ -158,7 +158,7 @@
       "formats": "Code 128、Code 39、Code 93、Codabar、ITF、GS1 DataBar、GS1 DataBar Limited、GS1 DataBar Expanded、Telepen",
       "alt": "荷物ラベルのバーコード"
     },
-    "text": "1枚の画像に形式の違うコードがあっても、1つのレポートにまとまります。形式ごとの制限は[対応形式の一覧](supported)（英語）にあります。"
+    "text": "1枚の画像に形式の違うコードがあっても、1つのレポートにまとまります。形式ごとの制限は[対応形式の一覧](supported)にあります。"
   },
   "privacy": {
     "title": "画像は端末の外に出ません",
@@ -186,7 +186,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go)（英語）。インストール済みのqrscanコマンドを使います",
     "php": "[`qrcode-barcode-scanner-php`](php)（英語）。インストール済みのqrscanコマンドを使います",
     "commandTitle": "コマンドライン",
-    "command": "[`qrscan`](command_line)（英語）。macOS、Linux、Windowsに対応"
+    "command": "[`qrscan`](command_line)。macOS、Linux、Windowsに対応"
   },
   "more": {
     "title": "カメラで読み取る、コードを作って試す",
@@ -234,7 +234,7 @@
       },
       {
         "question": "コードが見つからないときは？",
-        "answer": "最も細かく探す精密モードを使ってください。それでも見つからないときは、[コードの周りの余白](quiet_zone)（英語のページ）が写った、もっと鮮明な写真や近くから撮った写真を試してください。"
+        "answer": "最も細かく探す精密モードを使ってください。それでも見つからないときは、[コードの周りの余白](guide)が写った、もっと鮮明な写真や近くから撮った写真を試してください。"
       },
       {
         "question": "読み取ったリンクを開いても安全ですか？",
@@ -326,9 +326,9 @@
       "thorough": "精密モードで読み取る",
       "closer": "コードの正面に近づき、光の反射を避け、周りの余白も入れて撮ってください。",
       "another": "別の画像を選ぶ",
-      "guide": "写真付きのガイド：",
-      "guideName": "QRコードやバーコードが読み取れない理由",
-      "guideEnd": "（英語）",
+      "guide": "ガイドの「",
+      "guideName": "読み取れないときに確かめる4つのこと",
+      "guideEnd": "」をご覧ください。",
       "sample": "コードが2つある写真で、読み取り結果の例を見られます。",
       "scan": "{name}を読み取る"
     },

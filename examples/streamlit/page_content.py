@@ -4,9 +4,14 @@ Every word a visitor reads is in texts/, one file per language with the same key
 at their absolute raw.githubusercontent.com addresses: the browser loads them from GitHub, and the
 app reads no file of the repository to show them. The English pictures, Ask AI prompt and links are
 those of the README.md beside this app; the tests hold both to it.
+
+In a text, [label](repository) leads to the front page of the repository in the language of the page,
+and [label](supported), [label](questions) and [label](guide) to its formats, its questions and the
+guide. Their addresses are in front-pages.json, which examples/build-demos.py writes.
 """
 import json
 import pathlib
+import re
 from typing import NamedTuple
 from urllib.parse import quote, urlencode
 
@@ -21,6 +26,7 @@ LANGUAGES = {
 }
 RIGHT_TO_LEFT = {"ar"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
+FRONT_PAGES = TEXTS.parent / "front-pages.json"
 
 RAW = "https://raw.githubusercontent.com/qrcode-ai-com/"
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
@@ -69,7 +75,10 @@ def texts_name(code: str) -> str:
 
 def texts(code: str) -> dict:
     """The texts of a language, read from the disk at each run: an update leaves no old one in memory."""
-    return json.loads((TEXTS / f"{texts_name(code)}.json").read_text(encoding="utf-8"))
+    name = texts_name(code)
+    addresses = json.loads(FRONT_PAGES.read_text(encoding="utf-8")).get(name, {})
+    raw = (TEXTS / f"{name}.json").read_text(encoding="utf-8")
+    return json.loads(re.sub(r"\]\((\w+)\)", lambda link: f"]({addresses[link[1]]})", raw))
 
 
 class Picture(NamedTuple):

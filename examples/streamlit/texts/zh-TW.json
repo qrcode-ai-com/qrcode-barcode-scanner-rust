@@ -64,7 +64,7 @@
     "other": "在{name}中找到 {count} 個碼。"
   },
   "nothing": "在這張圖片中找不到 QR Code 或條碼。",
-  "nothing_help": "閱讀圖解指南：[QR Code 或條碼為什麼掃描不到](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英文）。",
+  "nothing_help": "請閱讀指南中的「[掃不出來？先檢查四件事](guide)」。",
   "cut": "掃描因時間上限而停止，可能漏掉部分的碼。請在「{options}」中提高上限。",
   "error_no_image": "這個檔案不是掃描器能讀取的圖片。請選擇 PNG、JPEG、WebP 或 GIF 檔案。",
   "error_dimensions": "這張圖片太大。應用程式最多可讀取每邊 {side} 像素、總計 {megapixels}00 萬像素的圖片。",
@@ -133,7 +133,7 @@
   "budget": "時間上限（毫秒）",
   "budget_help": "設為 0 時，掃描會執行到完成為止。",
   "samples_only": "這個頁面只掃描範例照片。若要掃描自己的圖片，請開啟[線上 QR Code 掃描器](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8)或[線上條碼掃描器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8)，或[在您的電腦上執行這個應用程式](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
-  "note": "QR Code & Barcode Scanner {version} 在提供這個頁面的電腦上執行。圖片在記憶體中讀取，應用程式不會儲存任何內容。在 Streamlit Community Cloud 上，這是 Streamlit 位於美國的伺服器，Streamlit 也會記錄頁面的使用統計資料。",
+  "note": "[QR Code & Barcode Scanner](repository) {version} 在提供這個頁面的電腦上執行。圖片在記憶體中讀取，應用程式不會儲存任何內容。在 Streamlit Community Cloud 上，這是 Streamlit 位於美國的伺服器，Streamlit 也會記錄頁面的使用統計資料。",
   "banner_alt": "同一個以 Rust 撰寫的引擎，讀出演唱會海報上的 QR Code、飲料罐上的 EAN-13 條碼，以及登機證上的 Aztec 碼，可用於 Rust、Node.js、瀏覽器、Python、Go、PHP 與命令列",
   "links_title": "用相機掃描，或製作測試用的碼",
   "links_camera": "若要用相機掃描，請在瀏覽器中開啟 [QR Code 掃描器](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8)或[條碼掃描器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8)。在手機上，請使用 [QR Code 掃描 App](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app) 或[條碼掃描 App](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app)。",
@@ -142,7 +142,7 @@
   "ask_title": "詢問 AI",
   "ask_note": "ChatGPT、Claude、Grok 和 Perplexity 開啟時會帶入與這個應用程式有關的問題。使用 Gemini、Copilot、DeepSeek、Meta AI 和 Qwen 時，請貼上下方文字。可能需要登入。請對照文件確認回答。",
   "ask_open": "以純文字複製問題",
-  "prompt": "我要如何在自己的電腦上執行這個 Streamlit 應用程式，並調整成適合我自己的圖片？這是 QR Code & Barcode Scanner 的 Python 示範，也就是 QR Code AI 的開放原始碼掃描器。已提供的背景資訊（請對照來源確認）：應用程式會讀取圖片裡所有的 QR Code 和條碼，在圖片旁列出每個碼，在引擎測得的位置畫出外框，並顯示完整報告。圖片在應用程式伺服器的記憶體中讀取，不會儲存。請先閱讀下方的公開頁面並註明出處；如果有頁面無法開啟，或有事實無法查證，請直接說明。請給我最短的可執行範例和我應該看到的輸出，接著說明限制和授權。請勿捏造安裝指令、測試數據或比較。請用繁體中文回答。公開來源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8 https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8",
+  "prompt": "我要如何在自己的電腦上執行這個 Streamlit 應用程式，並調整成適合我自己的圖片？這是 QR Code & Barcode Scanner 的 Python 示範，也就是 QR Code AI 的開放原始碼掃描器。已提供的背景資訊（請對照來源確認）：應用程式會讀取圖片裡所有的 QR Code 和條碼，在圖片旁列出每個碼，在引擎測得的位置畫出外框，並顯示完整報告。圖片在應用程式伺服器的記憶體中讀取，不會儲存。請先閱讀下方的公開頁面並註明出處；如果有頁面無法開啟，或有事實無法查證，請直接說明。請給我最短的可執行範例和我應該看到的輸出，接著說明限制和授權。請勿捏造安裝指令、測試數據或比較。請用繁體中文回答。公開來源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-TW.md https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8 https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8",
   "steps_title": "運作方式",
   "steps": [
     {
@@ -180,8 +180,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "同一張圖片中不同格式的碼會一起列在同一份報告裡。[支援格式清單](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)（英文）說明每種格式的已知限制。",
+  "formats_text": "同一張圖片中不同格式的碼會一起列在同一份報告裡。[支援格式清單](supported)說明每種格式的已知限制。",
   "runtimes_title": "同一個掃描器，多種程式語言",
-  "runtimes_text": "Rust、Node.js、瀏覽器和 Python 套件內含引擎。Go 和 PHP 套件沒有解碼器，而是啟動 `qrscan`，再把它的報告交給您。[掃描器的儲存庫](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)（英文）列出所有安裝方式。",
+  "runtimes_text": "Rust、Node.js、瀏覽器和 Python 套件內含引擎。Go 和 PHP 套件沒有解碼器，而是啟動 `qrscan`，再把它的報告交給您。[掃描器的儲存庫](repository)列出所有安裝方式。",
   "thousands": ","
 }

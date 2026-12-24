@@ -65,7 +65,7 @@
     "other": "{count} códigos encontrados en {name}."
   },
   "nothing": "No hay ningún código QR ni código de barras en esta imagen.",
-  "nothing_help": "¿Tú sí ves un código? Las [preguntas frecuentes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#preguntas-frecuentes) explican por qué un código no se lee y cómo repetir la foto.",
+  "nothing_help": "¿Tú sí ves un código? Las [preguntas frecuentes](questions) explican por qué un código no se lee y cómo repetir la foto.",
   "cut": "El límite de tiempo ha detenido la lectura y pueden faltar códigos. Auméntalo en «{options}».",
   "error_no_image": "Este archivo no es una imagen que el escáner pueda leer. Elige un archivo PNG, JPEG, WebP o GIF.",
   "error_dimensions": "Esta imagen es demasiado grande. La aplicación lee hasta {side} píxeles por lado y {megapixels} millones de píxeles en total.",
@@ -134,7 +134,7 @@
   "budget": "Límite de tiempo en milisegundos",
   "budget_help": "Con 0, la lectura llega hasta el final.",
   "samples_only": "Esta página solo lee sus fotos de ejemplo. Para leer tu propia imagen, abre el [lector QR en línea](https://qrcode-ai.com/es-ES/lector-qr) o el [lector de códigos de barras en línea](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras), o [ejecuta esta aplicación en tu ordenador](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (en inglés).",
-  "note": "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) {version} se ejecuta en la máquina que sirve esta página. La imagen se lee en memoria y la aplicación no guarda nada. En Streamlit Community Cloud, esa máquina es un servidor de Streamlit en Estados Unidos, y Streamlit registra estadísticas de uso de la página.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} se ejecuta en la máquina que sirve esta página. La imagen se lee en memoria y la aplicación no guarda nada. En Streamlit Community Cloud, esa máquina es un servidor de Streamlit en Estados Unidos, y Streamlit registra estadísticas de uso de la página.",
   "banner_alt": "Un solo motor escrito en Rust lee el código QR de un cartel de concierto, el código de barras EAN-13 de una lata y el código Aztec de una tarjeta de embarque, para Rust, Node.js, el navegador, Python, Go, PHP y la línea de comandos",
   "links_title": "Leer con la cámara o crear un código de prueba",
   "links_camera": "Para escanear un código QR con la cámara, abre en tu navegador el [escáner de códigos QR](https://qrcode-ai.com/es-ES/lector-qr) o el [escáner de códigos de barras](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras). En el móvil tienes la [aplicación para escanear códigos QR](https://qrcode-ai.com/es-ES/lector-qr/app) y la [aplicación para códigos de barras](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app).",
@@ -181,8 +181,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Una misma imagen puede mezclar estos formatos: todos sus códigos vuelven en un solo informe. Los límites conocidos están en la sección [formatos compatibles](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#formatos-compatibles) de la documentación.",
+  "formats_text": "Una misma imagen puede mezclar estos formatos: todos sus códigos vuelven en un solo informe. Los límites conocidos están en la sección [formatos compatibles](supported) de la documentación.",
   "runtimes_title": "El mismo motor en otros lenguajes",
-  "runtimes_text": "Los paquetes de Rust, Node.js, navegador y Python contienen el motor. Los de Go y PHP no tienen decodificador: ejecutan `qrscan` y te devuelven su informe. La [presentación del escáner en español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) explica todas las instalaciones.",
+  "runtimes_text": "Los paquetes de Rust, Node.js, navegador y Python contienen el motor. Los de Go y PHP no tienen decodificador: ejecutan `qrscan` y te devuelven su informe. La [presentación del escáner en español](repository) explica todas las instalaciones.",
   "thousands": ""
 }

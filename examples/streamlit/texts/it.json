@@ -65,7 +65,7 @@
     "other": "{count} codici trovati in {name}."
   },
   "nothing": "In questa immagine non ci sono né QR code né codici a barre.",
-  "nothing_help": "Eppure vedi un codice? Le [domande frequenti](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md#domande-frequenti) spiegano perché un codice non si legge e come rifare la foto.",
+  "nothing_help": "Eppure vedi un codice? Le [domande frequenti](questions) spiegano perché un codice non si legge e come rifare la foto.",
   "cut": "Il limite di tempo ha fermato la lettura e potrebbero mancare dei codici. Aumentalo in «{options}».",
   "error_no_image": "Questo file non è un’immagine che lo scanner può leggere. Scegli un file PNG, JPEG, WebP o GIF.",
   "error_dimensions": "Questa immagine è troppo grande. L’app legge fino a {side} pixel per lato e {megapixels} milioni di pixel in tutto.",
@@ -134,7 +134,7 @@
   "budget": "Limite di tempo in millisecondi",
   "budget_help": "Con 0, la lettura arriva fino in fondo.",
   "samples_only": "Questa pagina legge solo le sue foto di esempio. Per leggere una tua immagine, apri il [lettore QR code online](https://qrcode-ai.com/it-IT/lettore-qr-code) o il [lettore di codici a barre online](https://qrcode-ai.com/it-IT/lettore-codice-barre), oppure [avvia questa app sul tuo computer](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (in inglese).",
-  "note": "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) {version} gira sulla macchina che ospita questa pagina. L’immagine viene letta in memoria e l’app non salva nulla. Su Streamlit Community Cloud quella macchina è un server di Streamlit negli Stati Uniti, e Streamlit registra statistiche di utilizzo della pagina.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} gira sulla macchina che ospita questa pagina. L’immagine viene letta in memoria e l’app non salva nulla. Su Streamlit Community Cloud quella macchina è un server di Streamlit negli Stati Uniti, e Streamlit registra statistiche di utilizzo della pagina.",
   "banner_alt": "Un solo motore scritto in Rust legge il QR code di un manifesto da concerto, il codice a barre EAN-13 di una lattina e il codice Aztec di una carta d’imbarco, per Rust, Node.js, browser, Python, Go, PHP e riga di comando",
   "links_title": "Leggere con la fotocamera o creare un codice di prova",
   "links_camera": "Per leggere un codice con la fotocamera, apri nel browser il [lettore di QR code](https://qrcode-ai.com/it-IT/lettore-qr-code) o il [lettore di codici a barre](https://qrcode-ai.com/it-IT/lettore-codice-barre). Sul telefono ci sono l’[app per leggere i QR code](https://qrcode-ai.com/it-IT/lettore-qr-code/app) e l’[app per i codici a barre](https://qrcode-ai.com/it-IT/lettore-codice-barre/app).",
@@ -181,8 +181,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Una stessa immagine può mescolare questi formati: tutti i codici tornano in un solo rapporto. I limiti noti sono nella sezione [formati riconosciuti](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md#formati-riconosciuti) della documentazione.",
+  "formats_text": "Una stessa immagine può mescolare questi formati: tutti i codici tornano in un solo rapporto. I limiti noti sono nella sezione [formati riconosciuti](supported) della documentazione.",
   "runtimes_title": "Lo stesso motore in altri linguaggi",
-  "runtimes_text": "I pacchetti per Rust, Node.js, browser e Python contengono il motore. Quelli per Go e PHP non hanno un decodificatore: avviano `qrscan` e ti restituiscono il suo rapporto. La [presentazione dello scanner in italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) spiega tutte le installazioni.",
+  "runtimes_text": "I pacchetti per Rust, Node.js, browser e Python contengono il motore. Quelli per Go e PHP non hanno un decodificatore: avviano `qrscan` e ti restituiscono il suo rapporto. La [presentazione dello scanner in italiano](repository) spiega tutte le installazioni.",
   "thousands": ""
 }
