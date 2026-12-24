@@ -4,7 +4,7 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 
 | File | sha256 |
 |---|---|
-| [packed-order-check.json](packed-order-check.json) | `bfa868f18a2072d9078cd2870573c75bc38f4e87d50611ad0cd41eacf4c90916` |
+| [packed-order-check.json](packed-order-check.json) | `5be8ebcc9f1e05f20cc2ef9457096b74333bf2183b0e22bf7cde72b6facf278f` |
 
 ![The canvas of the workflow in n8n](../../../../docs/assets/n8n/packed-order-check.png)
 
@@ -86,7 +86,7 @@ The scanner is [open source](https://github.com/qrcode-ai-com/qrcode-barcode-sca
 
 ## Note for the reviewer
 
-This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The fifth setup step tries a wrong code, the correction and a right order with one public test image. Tested on n8n 3.6.8 and 2.50.18.
+This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The last setup step tries a wrong code, the correction and a right order with one public test image. Tested on n8n 3.6.8 and 2.50.18.
 
 ## How it was checked
 

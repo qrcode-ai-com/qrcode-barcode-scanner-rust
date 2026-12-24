@@ -51,7 +51,11 @@ test('the notes follow the guidelines of the template library', () => {
 	const { content } = main[0].parameters;
 	assert.ok(words(content) >= 100 && words(content) <= 300, `${words(content)} words in the yellow note`);
 	for (const heading of ['How it works', 'Setup', 'Customization']) assert.ok(content.includes(`### ${heading}\n`), heading);
-	assert.equal(content.match(/^\d\. /gm).length, 5, 'five setup steps');
+	assert.deepEqual(content.match(/^#+ .*/gm).slice(1), ['### How it works', '### Setup', '### Customization'], 'the three headings the library asks for, and no other');
+	const part = (heading) => content.split(`### ${heading}\n`)[1].split('\n### ')[0].trim().split('\n');
+	assert.ok(part('How it works').every((line, index) => line.startsWith(`${index + 1}. `)), 'numbered stages');
+	assert.ok(part('Setup').every((line) => line.startsWith('- [ ] ')), 'one box to tick for each setup step');
+	assert.equal(part('Setup').length, 6);
 	for (const [, name] of content.slice(content.indexOf('### Setup')).matchAll(/\*\*([A-Z][\w ]+)\*\*/g)) {
 		if (!['Send', 'Ignore'].includes(name)) assert.ok(node(name), `the setup names a node: ${name}`);
 	}
@@ -59,8 +63,9 @@ test('the notes follow the guidelines of the template library', () => {
 	const sections = notes.filter(({ parameters }) => parameters.color === 7);
 	assert.equal(sections.length, 7);
 	for (const { parameters } of sections) {
-		assert.match(parameters.content, /^## \d\. /);
-		assert.ok(words(parameters.content) < 50, parameters.content);
+		// A short heading that starts with a verb, then one or two short lines.
+		assert.match(parameters.content, /^## [A-Z][a-z]+ [^\n]{3,28}\n\n[^\n]+$/);
+		assert.ok(words(parameters.content) <= 32, parameters.content);
 	}
 	// Every step sits in one section, and nothing overlaps another step.
 	const inside = (step, note) => step.position[0] >= note.position[0] && step.position[1] >= note.position[1]
