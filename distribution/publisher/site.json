@@ -8065,6 +8065,19 @@
     "https://qrcode-ai.com/fr-CA/lecteur-code-qr/cli": "QR Code AI guide in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/fr-CA/lecteur-code-barres/cli": "QR Code AI guide in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/fr-CA/lecteur-code-qr/docker": "QR Code AI guide in Canadian French. HTTP 200 without a redirect, read on 24 December 2026",
-    "https://fr-ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
+    "https://fr-ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK": "QR Code AI home page in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8": "QR Code AI QR code scanner in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8": "QR Code AI barcode scanner in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app": "QR Code AI QR code phone app page in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app": "QR Code AI barcode phone app page in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/qr-code-generator": "QR Code AI QR code generator in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8": "QR Code AI barcode generator in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations": "QR Code AI index of the QR code guides in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations": "QR Code AI index of the barcode guides in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli": "QR Code AI guide in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli": "QR Code AI guide in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/docker": "QR Code AI guide in the Chinese of Hong Kong. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://zh-hk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
   }
 }
