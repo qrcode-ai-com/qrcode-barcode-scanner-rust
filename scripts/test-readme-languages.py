@@ -44,8 +44,9 @@ LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deut
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
              ('id', 'Bahasa Indonesia', 'id-ID'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
              ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'), ('ar', 'العربية', 'ar-AE'),
-             ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'), ('pl', 'Polski', 'pl-PL'),
-             ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'), ('tr', 'Türkçe', 'tr-TR'),
+             ('cs', 'Čeština', 'cs-CZ'), ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'),
+             ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'), ('sv', 'Svenska', 'sv-SE'),
+             ('vi', 'Tiếng Việt', 'vi-VN'), ('tr', 'Türkçe', 'tr-TR'), ('el', 'Ελληνικά', 'el-GR'),
              ('uk', 'Українська', 'uk-UA'), ('he', 'עברית', 'he-IL'), ('th', 'ไทย', 'th-TH'),
              ('zh-TW', '繁體中文', 'zh-TW'))
 RIGHT_TO_LEFT = ('ar', 'he')
@@ -66,7 +67,7 @@ ENGLISH = frozenset('the and with your you this that from which when what how ar
 ENGLISH_PAIR = frozenset('is it of for not to each has have does can by or be only one all any read install '
                          'files library command license'.split())
 # Words of the two lists that are also words of the language.
-SHARED = {'nl': {'is', 'of'}, 'hu': {'is', 'be'}}
+SHARED = {'nl': {'is', 'of'}, 'hu': {'is', 'be'}, 'ro': {'are'}}
 
 
 def path_of(code):
