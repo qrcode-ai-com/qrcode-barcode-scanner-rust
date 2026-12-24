@@ -1,0 +1,157 @@
+<h1>Installeer die <span class="whole">QR-kodeleser</span> en strepieskodeleser</h1>
+<p class="lead">Hierdie QR-kodeleser en strepieskodeleser is oopbron, jy installeer dit met een opdrag en dit
+is gratis. Kies die reël vir jou rekenaar, programmeertaal of gereedskap. Die enjin is oral dieselfde, en die
+beelde bly op jou rekenaar, tensy anders vermeld. Het jy net een kode en wil jy niks installeer nie? Maak die
+<a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder">QR-kodeleser op die web</a> of die
+<a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder">strepieskodeleser op die web</a> oop.</p>
+
+<h2 id="command-line">Opdragreël vir macOS, Linux en Windows</h2>
+<p>Hierdie pakkette installeer die opdrag <code>qrscan</code>. Dit lees ’n beeld en skryf ’n JSON-verslag met
+elke kode se formaat en teks. Die gekoppelde bladsye is in Engels.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew vir macOS en Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop vir Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey vir Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix en NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, uit AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">Pakket vir Debian en Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, uit COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, vir enige onlangse Linux</a>Maak die lêer uitvoerbaar met <code>chmod +x</code> en begin dit dan</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux vir Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, uit die bronkode</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, as ’n WebAssembly-module</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Die pakkette en kontrolesomme vir elke stelsel is op die
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">vrystellingsbladsy</a>
+(in Engels). <a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>
+(in Engels) wys watter weergawe van die pakkette hierbo ’n paar bewaarplekke tans aanbied. Twee gidse in
+Afrikaans verduidelik die opsies: <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/cli">lees QR-kodes
+vanaf die opdragreël</a> en <a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/cli">lees
+strepieskodes vanaf die opdragreël</a>.</p>
+
+<h3 id="first-scan">Toets die installasie op een foto</h3>
+<p>Die foto wat jy aflaai, wys ’n pakkie met twee kodes op die etiket. Die einde van die opdrag, met
+<code>jq</code>, hou net elke kode se formaat en teks.</p>
+<pre tabindex="0" aria-label="Die opdragte wat die foto van die pakkie lees, en die resultaat daarvan"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Die foto wat die eerste opdrag aflaai.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Houerbeelde</h2>
+<p>Die houerbeeld laat <code>qrscan</code> op Linux AMD64 en ARM64 loop sonder enige ander installasie. Dit is
+dieselfde op al drie adresse, so kies die register wat jou bedieners reeds gebruik. Die bladsye is in
+Engels.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>Gebruik die
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP-houerbeeld</a>
+(bladsy in Engels) om beelde oor HTTP te ontvang. Die
+<a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/docker">Docker-gids in Afrikaans</a> wys hoe om ’n
+vouer te koppel en die verslag te lees.</p>
+
+<h2 id="libraries">Biblioteke vir jou program</h2>
+<p>Elke biblioteek bevat die enjin of roep dit op dieselfde masjien, so jou app lees beelde sonder ’n
+bediener. Die pakkette se bladsye is in Engels.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript in die blaaier</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, uit JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift vir iOS en macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin vir Android, uit JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# en .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Die pakkette vir Go en PHP roep die opdrag <code>qrscan</code>, so installeer dit eerste. ’n Webbladsy kan
+die blaaierpakket van
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+of <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>
+laai sonder ’n boustap (in Engels).</p>
+
+<h2 id="agents">KI-agente</h2>
+<p>Met ’n MCP-bediener of ’n vaardigheid (skill) lees die KI-assistent die kodes op beelde wat op jou rekenaar
+is. Die gekoppelde bladsye is in Engels.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP-bediener</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Vaardigheid vir alle kodeeragente</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Vaardigheid, uit Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Uitbreiding vir Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Apps, redigeerders en outomatisering</h2>
+<p>Jy installeer hierdie weergawes uit elke hulpmiddel se winkel. Die <a href="/af/#integrations">tuisblad</a>
+beskryf elkeen en wys watter nog nagegaan word.</p>
+<ul>
+<li>Blaaier:
+<a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Firefox-uitbreiding</a>
+(die winkelbladsy is in Engels)</li>
+<li>Webwerf: <a href="https://af.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress-inprop</a>
+(beskrywing in Engels) en
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla-module</a></li>
+<li>Redigeerder of notaboek, in Engels:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> en
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Outomatisering, in Engels:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>KI-beelde, in Engels:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">ComfyUI-nodusse</a></li>
+</ul>
+
+<h2 id="try">Probeer voordat jy installeer</h2>
+<ul>
+<li>In jou blaaier: die <a {{demo}}>demo van die leesenjin</a>{{demo.note}} en die kode daarvan, oop op
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+(in Engels)</li>
+<li>In ’n notaboek:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> of
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(in Engels)</li>
+<li>Op ’n klaar bladsy:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> of
+<a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (in Engels)</li>
+</ul>
+<p>Soek jy ’n kode om mee te toets? <a href="https://qrcode-ai.com/af-ZA/qr-code-generator">Maak ’n
+QR-kode</a> of <a href="https://qrcode-ai.com/af-ZA/strepieskodegenerator">maak ’n strepieskode</a>, hou die
+teks wat jy getik het en vergelyk dit met die resultaat. Vir ’n kode wat reeds gedruk is, is daar gratis apps
+vir iPhone en Android: <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/app">vir QR-kodes</a> en
+<a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/app">vir strepieskodes</a>. Ander gidse wys die
+leser in jou gereedskap, <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations">met
+QR-kodes</a> en <a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations">met
+strepieskodes</a>.</p>
+
+<h2 id="problems">As die installasie nie werk nie</h2>
+<ul>
+<li><strong>Opdrag nie gevind nie:</strong> maak ’n nuwe terminaal oop sodat PATH weer gelaai word.</li>
+<li><strong>macOS blokkeer die argief wat jy afgelaai het:</strong> vergelyk die
+<span class="whole">SHA-256</span> daarvan met die waarde op die vrystellingsbladsy en voer dan <code>xattr -d
+com.apple.quarantine qrscan</code> in die vouer uit. Met Homebrew is dit nie nodig nie.</li>
+<li><strong>Termux kry nie die pakket nie:</strong> voer eers <code>pkg install tur-repo</code> uit.</li>
+<li><strong>Go of PHP kry nie <code>qrscan</code> nie:</strong> installeer een van die
+<a href="#command-line">pakkette vir die opdragreël</a>.</li>
+<li><strong>Geen kode gevind nie:</strong> probeer die foto van die pakkie hierbo en lees dan die
+<a href="/af/skandeer-qr-kode-van-foto/#scan-tips">skandeerwenke</a>.</li>
+</ul>
+<p>Vir enigiets anders kan jy <a href="/af/skandeer-qr-kode-van-foto/#issues">’n vraag vra of ’n probleem
+aanmeld</a>.</p>
