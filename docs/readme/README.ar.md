@@ -35,17 +35,17 @@
 ## البداية السريعة
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="طرد أصفر مربوط بشريط أزرق، على ملصقه رمز QR كحلي فوق خلفية صفراء وتحته باركود طويل" width="100%"></a>
+  <a href="../assets/scenes/ar/parcel.jpg"><img src="../assets/scenes/ar/parcel.jpg" alt="طرد وردي بين حبات التمر وبراعم الورد، على ملصقه رمز QR أخضر داكن فوق خلفية ذهبية وتحته باركود طويل" width="100%"></a>
 </p>
 
-على ملصق طرد الليمون هذا رمز QR واحد وباركود واحد. ثبّت <span dir="ltr">`qrscan`</span> عن طريق Homebrew على macOS أو Linux ([لنظام Windows والأنظمة الأخرى](#سطر-الأوامر))، ثم اقرأ الصورة:
+على ملصق طرد التمر وماء الورد هذا رمز QR واحد وباركود واحد. ثبّت <span dir="ltr">`qrscan`</span> عن طريق Homebrew على macOS أو Linux ([لنظام Windows والأنظمة الأخرى](#سطر-الأوامر))، ثم اقرأ الصورة:
 
 <div dir="ltr">
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ar/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
@@ -56,7 +56,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <div dir="ltr">
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ar-AE"]
 ["code128","STOCK-4827"]
 ```
 
@@ -71,9 +71,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="طاولة سوق من الأعلى: ليمون أخضر وريحان وهليون وثلاثة ملصقات وإيصال، وعليها خمسة رموز مطبوعة" width="100%"></a>
+      <a href="../assets/scenes/ar/market.jpg"><img src="../assets/scenes/ar/market.jpg" alt="طاولة سوق من الأعلى: رمان ونعناع وليمون وثلاثة ملصقات وإيصال، وعليها خمسة رموز مطبوعة" width="100%"></a>
       <p><b>عدة رموز دفعة واحدة</b><br>ثلاثة ملصقات وإيصال شراء، خمسة رموز من خمسة أنواع:</p>
-      <p>رمز QR: <span dir="ltr"><code>https://qrcode-ai.com</code></span><br>EAN-13: <span dir="ltr"><code>2400612002405</code></span><br>Data Matrix: <span dir="ltr"><code>CRATE-07</code></span><br>Code 128: <span dir="ltr"><code>48120612</code></span><br>Aztec: <span dir="ltr"><code>PAID 14.50</code></span>، أي «مدفوع 14.50»</p>
+      <p>رمز QR: <span dir="ltr"><code>https://qrcode-ai.com/ar-AE</code></span><br>EAN-13: <span dir="ltr"><code>2400612002405</code></span><br>Data Matrix: <span dir="ltr"><code>SANDUQ-07</code></span><br>Code 128: <span dir="ltr"><code>48120612</code></span><br>Aztec: <span dir="ltr"><code>AED 61.00</code></span>، أي «61 درهمًا»</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="ملصق باهت على جدار بنفسجي، لم يبقَ من رمز QR فيه سوى لون ليلكي فاتح على خلفية كريمية" width="100%"></a>
@@ -99,7 +99,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <div dir="ltr">
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ar/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

@@ -30,22 +30,22 @@ Quét mã QR và mã vạch ngay trên máy tính hoặc trong chương trình c
 ## Bắt đầu nhanh
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Kiện hàng màu vàng buộc ruy băng xanh. Trên nhãn có mã QR xanh đậm trên nền vàng và một mã vạch dài ở bên dưới" width="100%"></a>
+  <a href="../assets/scenes/vi/parcel.jpg"><img src="../assets/scenes/vi/parcel.jpg" alt="Kiện hàng màu ngọc lam giữa chôm chôm và măng cụt. Trên nhãn có mã QR tím đậm trên nền tím nhạt và một mã vạch dài ở bên dưới" width="100%"></a>
 </p>
 
-Nhãn của kiện chanh vàng này có một mã QR và một mã vạch. Cài `qrscan` bằng Homebrew trên macOS hoặc Linux ([Windows và hệ thống khác](#dòng-lệnh)), rồi đọc ảnh:
+Nhãn của kiện chôm chôm và măng cụt này có một mã QR và một mã vạch. Cài `qrscan` bằng Homebrew trên macOS hoặc Linux ([Windows và hệ thống khác](#dòng-lệnh)), rồi đọc ảnh:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/vi/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Chỉ một lần quét đã cho cả hai mã, gồm liên kết trong mã QR và mã hàng trong mã vạch:
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/vi-VN"]
 ["code128","STOCK-4827"]
 ```
 
@@ -58,9 +58,9 @@ Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.githu
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Quầy chợ nhìn từ trên xuống: chanh xanh, húng quế, măng tây, ba tấm nhãn và một hóa đơn, có in tất cả năm mã" width="100%"></a>
+      <a href="../assets/scenes/vi/market.jpg"><img src="../assets/scenes/vi/market.jpg" alt="Quầy chợ nhìn từ trên xuống: chanh, chuối cau, sả, ba tấm nhãn và một hóa đơn, có in tất cả năm mã" width="100%"></a>
       <p><b>Nhiều mã cùng lúc</b><br>Ba tấm nhãn và một hóa đơn, năm mã, năm định dạng:</p>
-      <p>Mã QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, nghĩa là “đã trả 14,50”</p>
+      <p>Mã QR: <code>https://qrcode-ai.com/vi-VN</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>THUNG-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>DA TRA 68.000</code>, nghĩa là “đã trả 68.000”</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Tấm áp phích bạc màu trên tường tím: mã QR chỉ còn màu tím nhạt trên nền kem" width="100%"></a>
@@ -84,7 +84,7 @@ Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.githu
 Để tự đọc ảnh quầy chợ, hãy bỏ giới hạn thời gian bằng `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/vi/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

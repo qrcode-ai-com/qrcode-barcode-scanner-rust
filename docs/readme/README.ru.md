@@ -30,22 +30,22 @@
 ## Быстрый старт
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Жёлтая посылка, перевязанная синей лентой. На этикетке тёмно-синий QR-код на жёлтом фоне, под ним длинный штрихкод" width="100%"></a>
+  <a href="../assets/scenes/ru/parcel.jpg"><img src="../assets/scenes/ru/parcel.jpg" alt="Фиолетовая посылка среди слив и мёда. На этикетке тёмный QR-код на голубом фоне, под ним длинный штрихкод" width="100%"></a>
 </p>
 
-На этикетке этой посылки с лимонами один QR-код и один штрихкод. Установите `qrscan` через Homebrew в macOS или Linux ([Windows и другие системы](#командная-строка)) и прочитайте фото:
+На этикетке этой посылки со сливами и мёдом один QR-код и один штрихкод. Установите `qrscan` через Homebrew в macOS или Linux ([Windows и другие системы](#командная-строка)) и прочитайте фото:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ru/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 За одно сканирование вы получаете оба кода: ссылку из QR-кода и код товара из штрихкода.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ru-RU"]
 ["code128","STOCK-4827"]
 ```
 
@@ -58,9 +58,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Рыночный прилавок, вид сверху: лаймы, базилик, спаржа, три ценника и чек, на них напечатано пять кодов" width="100%"></a>
+      <a href="../assets/scenes/ru/market.jpg"><img src="../assets/scenes/ru/market.jpg" alt="Рыночный прилавок, вид сверху: черешня, белая спаржа, укроп, три ценника и чек, на них напечатано пять кодов" width="100%"></a>
       <p><b>Несколько кодов сразу</b><br>Три ценника и чек, пять кодов, пять форматов:</p>
-      <p>QR-код: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, то есть «оплачено 14,50»</p>
+      <p>QR-код: <code>https://qrcode-ai.com/ru-RU</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KOROB-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>OPLACHENO 1425</code>, то есть «оплачено 1425»</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Выцветшая афиша на фиолетовой стене: от QR-кода остался только светло-сиреневый цвет на кремовом фоне" width="100%"></a>
@@ -84,7 +84,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 Чтобы самостоятельно прочитать фото рынка, снимите ограничение по времени параметром `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ru/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

@@ -30,22 +30,22 @@ Ten otwartoźródłowy skaner kodów QR i kodów kreskowych działa na Twoim kom
 ## Szybki start
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Żółta paczka przewiązana niebieską wstążką. Na etykiecie jest granatowy kod QR na żółtym tle, a pod nim długi kod kreskowy" width="100%"></a>
+  <a href="../assets/scenes/pl/parcel.jpg"><img src="../assets/scenes/pl/parcel.jpg" alt="Fioletowa paczka wśród śliwek i miodu. Na etykiecie jest ciemnozielony kod QR na jasnozielonym tle, a pod nim długi kod kreskowy" width="100%"></a>
 </p>
 
-Na etykiecie tej paczki cytryn jest jeden kod QR i jeden kod kreskowy. Zainstaluj `qrscan` przez Homebrew w systemie macOS lub Linux ([Windows i inne systemy](#wiersz-poleceń)), a potem odczytaj zdjęcie:
+Na etykiecie tej paczki śliwek i miodu jest jeden kod QR i jeden kod kreskowy. Zainstaluj `qrscan` przez Homebrew w systemie macOS lub Linux ([Windows i inne systemy](#wiersz-poleceń)), a potem odczytaj zdjęcie:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/pl/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Jedno skanowanie daje oba kody: link z kodu QR i kod towaru z kodu kreskowego.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/pl-PL"]
 ["code128","STOCK-4827"]
 ```
 
@@ -58,9 +58,9 @@ Chcesz spróbować bez instalowania? [Strona demonstracyjna](https://qrcode-ai-c
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Stragan widziany z góry: limonki, bazylia, szparagi, trzy etykiety i paragon, a na nich pięć wydrukowanych kodów" width="100%"></a>
+      <a href="../assets/scenes/pl/market.jpg"><img src="../assets/scenes/pl/market.jpg" alt="Stragan widziany z góry: czereśnie, białe szparagi, koperek, trzy etykiety i paragon, a na nich pięć wydrukowanych kodów" width="100%"></a>
       <p><b>Kilka kodów naraz</b><br>Trzy etykiety i paragon, pięć kodów, pięć formatów:</p>
-      <p>Kod QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, czyli „zapłacono 14,50”</p>
+      <p>Kod QR: <code>https://qrcode-ai.com/pl-PL</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>SKRZYNKA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>ZAPLACONO 49,00</code>, czyli „zapłacono 49,00”</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Wyblakły plakat na fioletowej ścianie: z kodu QR został tylko jasny lila na kremowym tle" width="100%"></a>
@@ -84,7 +84,7 @@ Chcesz spróbować bez instalowania? [Strona demonstracyjna](https://qrcode-ai-c
 Żeby samodzielnie odczytać zdjęcie straganu, wyłącz limit czasu opcją `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/pl/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
