@@ -35,20 +35,20 @@
   },
   "releaseManifest": {
     "name": "qrcode-barcode-scanner-cli-0.14.2-SHA256SUMS",
-    "sha256": "TODO"
+    "sha256": "ca865ef1d709a0c3c92fb7de5fcfa7d143ca84a1854fe7884b7202ce0029ef92"
   },
   "platforms": {
     "amd64": {
       "target": "x86_64-unknown-linux-gnu",
       "archive": "qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-gnu.tar.gz",
-      "sha256": "TODO",
-      "binarySha256": "TODO"
+      "sha256": "e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6",
+      "binarySha256": "3812e0bd9c9cbee17a46464b81b412816895b25d9be215740d5416b865314ef9"
     },
     "arm64": {
       "target": "aarch64-unknown-linux-gnu",
       "archive": "qrcode-barcode-scanner-cli-0.14.2-aarch64-unknown-linux-gnu.tar.gz",
-      "sha256": "TODO",
-      "binarySha256": "TODO"
+      "sha256": "9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7",
+      "binarySha256": "d286738b5baf87a0410624966cc93699310801661502d242a0f54f18644858f4"
     }
   },
   "sources": {
