@@ -57,7 +57,7 @@ except ValueError as error:
 De forma predeterminada, una imagen puede medir 10 000 píxeles por lado y tener 64 millones de píxeles en total. Baja los dos límites cuando te envíen archivos personas que no conoces. El tamaño se comprueba antes de leer los píxeles.
 
 ```{image} images/parcel.webp
-:alt: Un paquete amarillo sobre un escritorio amarillo. Su etiqueta lleva un código QR azul y un código de barras Code 128 ancho, junto a una caja de limones abierta
+:alt: Un paquete naranja sobre una superficie naranja a pleno sol. Su etiqueta lleva un código QR marrón y un código de barras Code 128 ancho, entre mandarinas y almendras
 :class: photo
 :width: 1280
 :height: 854

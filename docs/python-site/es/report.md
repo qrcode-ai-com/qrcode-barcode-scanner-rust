@@ -10,7 +10,7 @@ myst:
 En Python, cada lectura de un código QR o de barras devuelve un simple `dict` con cinco claves, tanto con `scan()` como con `scan_frame()`. Esta página recorre el informe de un paquete cuya etiqueta lleva un código QR y un código de barras Code 128.
 
 ```{image} images/parcel.webp
-:alt: Un paquete amarillo sobre un escritorio amarillo. Su etiqueta lleva un código QR azul y un código de barras Code 128 ancho, junto a una caja de limones abierta
+:alt: Un paquete naranja sobre una superficie naranja a pleno sol. Su etiqueta lleva un código QR marrón y un código de barras Code 128 ancho, entre mandarinas y almendras
 :class: photo
 :width: 1280
 :height: 854
@@ -48,7 +48,7 @@ print(sorted(report))
 ## Un código encontrado
 
 ```{image} images/report-light.webp
-:alt: Un paquete amarillo con su código QR numerado 1 y su código de barras numerado 2, junto a la entrada de cada uno en el informe: formato, texto, tipo y geometría
+:alt: Un paquete naranja con su código QR numerado 1 y su código de barras numerado 2, junto a la entrada de cada uno en el informe: formato, texto, tipo y geometría
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -56,7 +56,7 @@ print(sorted(report))
 ```
 
 ```{image} images/report-dark.webp
-:alt: Un paquete amarillo con su código QR numerado 1 y su código de barras numerado 2, junto a la entrada de cada uno en el informe: formato, texto, tipo y geometría
+:alt: Un paquete naranja con su código QR numerado 1 y su código de barras numerado 2, junto a la entrada de cada uno en el informe: formato, texto, tipo y geometría
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
@@ -149,7 +149,7 @@ print(json.dumps(code["occurrences"][0]["geometry"]))
 
 ```text
 True
-{"kind": "segment", "points": [{"x": 301.0, "y": 673.5}, {"x": 782.5, "y": 673.5}], "reader": "rxing"}
+{"kind": "segment", "points": [{"x": 323.5, "y": 659.5}, {"x": 819.5, "y": 659.5}], "reader": "rxing"}
 ```
 
 Los puntos están en píxeles de la imagen leída. Un código de barras tiene dos, los extremos de la línea que se ha leído; un código QR o un Data Matrix tiene sus cuatro esquinas.

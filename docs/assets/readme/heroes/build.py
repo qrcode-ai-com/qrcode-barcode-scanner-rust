@@ -10,7 +10,7 @@ The design is the one of docs/assets/brand/scanner-hero-*, kept outside this rep
   MARKS    the folder of the platform marks
   SCENES   the translated photographs, one folder for each language, with their scenes.json
   SOURCES  what makes the photographs: painted backgrounds, label pages, fonts, compositor
-This program changes the words alone. The words are in words.json. Nothing is painted again: the drink and the
+This program changes the words and the concert photograph, which is the one of the country. The words are in words.json. Nothing is painted again: the drink and the
 boarding pass get their label in the language, printed on the same background. Every banner is read again with the
 scanner after compression, and the program fails when one of its three codes does not come back.
 
@@ -109,6 +109,18 @@ def photographs(options, language, words, work):
     return work / 'fixtures', [(code['symbology'], code['text']) for entry in entries for code in entry['codes']]
 
 
+def poster(options, language):
+    """The part of the concert photograph the banner shows: the poster of a country hangs elsewhere on its wall,
+    so the frame of the English banner moves with the QR code and stays inside the photograph."""
+    def middle(book):
+        entry = next(one for one in json.loads(book.read_text())['scenes'] if one['name'] == 'concert')
+        points = entry['codes'][0]['geometry']['points']
+        return [(min(p[axis] for p in points) + max(p[axis] for p in points)) / 2 for axis in 'xy']
+    english = middle(REPOSITORY / 'docs/assets/scenes/scenes.json')
+    own = middle(options.scenes / SITE.get(language, language) / 'scenes.json')
+    return min(max(0, round(190 + own[0] - english[0])), 1500 - 799), min(298, round(298 + own[1] - english[1]))
+
+
 def kit(options, language, words, work):
     """The banner program, with the title, the sentence and the labels of the language."""
     folder = work / 'kit'
@@ -123,6 +135,8 @@ def kit(options, language, words, work):
                 f"{{ mark: 'lang:javascript-typescript', label: {json.dumps(words['browser'])} }},\n"
                 "  { mark: 'lang:python'")
     text = swap(text, '${tile.label} · engine', f'${{tile.label}} · {words["engine"]}')
+    text = swap(text, "shots: [{ scene: 'concert', x: 190, y: 298, w: 799",
+                "shots: [{ scene: 'concert', x: %d, y: %d, w: 799" % poster(options, language))
     size = 56 if len(words['title']) < 42 else 52
     style = f'.hero .editorial {{ margin-top: 28px; font-size: {size}px; white-space: nowrap; }}'
     if language == 'ja':

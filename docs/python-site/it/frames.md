@@ -10,7 +10,7 @@ myst:
 Per leggere in Python i QR code di un’immagine già in memoria, passa i suoi pixel a `scan_frame()`. La funzione prende byte RGBA, una larghezza e un’altezza, e restituisce lo stesso rapporto di `scan()`. Questo esempio apre la foto di un pacco con [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} images/parcel.webp
-:alt: Un pacco giallo su una scrivania gialla. Sull’etichetta ci sono un QR code blu e un largo codice a barre Code 128, accanto a una cassetta di limoni aperta
+:alt: Una scatola di cartone su un piano color terracotta. Sull’etichetta ci sono un QR code marrone scuro e un largo codice a barre Code 128, tra bergamotti, olive e pasta corta
 :class: photo
 :width: 1280
 :height: 854

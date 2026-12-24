@@ -71,13 +71,13 @@
     "parcel": {
       "label": "Pacco",
       "name": "foto del pacco",
-      "alt": "Un pacco giallo visto dall’alto su un tavolo giallo, chiuso con nastro blu cobalto; l’etichetta di spedizione porta un QR code blu su giallo e un largo codice a barre, accanto a una cassetta di limoni aperta.",
-      "about": "L’etichetta di un pacco di limoni Primofiore. Il QR code apre il sito di QR Code AI, il codice a barre contiene il riferimento di magazzino."
+      "alt": "Una scatola di cartone vista dall’alto su un piano color terracotta: l’etichetta bianca porta un QR code marrone scuro su fondo verde chiaro e un codice a barre largo. Intorno ci sono bergamotti, un rametto d’ulivo, una ciotola di olive scure e della pasta corta che esce da un cartoccio azzurro.",
+      "about": "L’etichetta di un pacco di bergamotti e olive. Il QR code apre il sito di QR Code AI, il codice a barre contiene il riferimento di magazzino."
     },
     "concert": {
       "label": "Concerto",
       "name": "foto della locandina",
-      "alt": "La locandina incorniciata di un concerto su una parete di piastrelle viola bagnata, di notte: un’onda di vetro colorato davanti a un sole al tramonto, un grande QR code per i biglietti e riflessi rosa al neon sulla strada.",
+      "alt": "Un manifesto di concerto con cornice di ferro su un muro ocra scrostato: una grande luna dorata sopra onde arancioni con un nastro blu, il nome Ondaluna e un QR code grande per i biglietti. A destra, un arco di pietra si apre su un cortile con un limone in vaso e sedie di legno.",
       "about": "La locandina di un concerto in strada. Accanto a «Biglietti qui», un grande QR code apre il sito di QR Code AI."
     },
     "drink": {
@@ -89,7 +89,7 @@
     "cafe": {
       "label": "Bar",
       "name": "foto del bar",
-      "alt": "Un cartoncino da tavolo arancione con un grande QR code marrone sul tavolino soleggiato di un bar, accanto a un cappuccino, un cornetto e un ranuncolo arancione in un vaso ambrato; sul cartoncino si legge «Scopri il menù».",
+      "alt": "Un cartoncino rosa con un QR code grande su un tavolino di marmo rosa, accanto a un espresso, un bicchiere d’acqua e un cornetto alla marmellata; si legge «Buon caffè, buongiorno.» e «Scopri il menù».",
       "about": "Un cartoncino da tavolo che dice «Scopri il menù». Il suo QR code apre il generatore di QR code."
     },
     "boarding": {
@@ -113,7 +113,7 @@
     "market": {
       "label": "Mercato",
       "name": "foto del mercato",
-      "alt": "Un banco del mercato verde foglia visto dall’alto, con lime, basilico, asparagi, una lattuga e un ravanello attorno a cinque codici: un codice a barre sull’etichetta dei lime, un QR code sul cartellino del pesto, un Data Matrix sul cartoncino rosso del basilico, e un secondo codice a barre e un codice Aztec sullo scontrino.",
+      "alt": "Un banco del mercato di legno azzurro visto dall’alto, con pomodorini, zucchine con il fiore, basilico, cipollotti e un pezzo di pecorino intorno a cinque codici: un codice a barre su un’etichetta di pomodorini, un QR code su un’etichetta «Fiori ripieni», un Data Matrix su un cartellino rosso del basilico, un secondo codice a barre e un codice Aztec su uno scontrino da 14,50 €.",
       "about": "Cinque codici in una sola foto: un adesivo del prezzo, un cartellino, il cartoncino di una cassetta e uno scontrino."
     },
     "coffee": {

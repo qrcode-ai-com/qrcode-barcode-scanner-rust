@@ -39,22 +39,22 @@
 ## 快速開始
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="綁著藍色緞帶的黃色包裹，標籤的黃底上有深藍色的 QR Code，下方是一條長長的條碼" width="100%"></a>
+  <a href="../assets/scenes/zh-tw/parcel.jpg"><img src="../assets/scenes/zh-tw/parcel.jpg" alt="甜柿與紅茶之間的灰綠色包裹，標籤的黃底上有深綠色的 QR Code，下方是一條長長的條碼" width="100%"></a>
 </p>
 
-這箱檸檬的標籤上有一個 QR Code 和一個條碼。在 macOS 或 Linux 上用 Homebrew 安裝 `qrscan`（[Windows 與其他系統](#命令列)），然後讀取這張照片：
+這箱甜柿與紅茶的標籤上有一個 QR Code 和一個條碼。在 macOS 或 Linux 上用 Homebrew 安裝 `qrscan`（[Windows 與其他系統](#命令列)），然後讀取這張照片：
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-tw/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 掃描一次，兩個碼都讀到了：QR Code 裡的連結，以及條碼裡的料號。
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/zh-TW"]
 ["code128","STOCK-4827"]
 ```
 
@@ -67,9 +67,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="從上方拍攝的市場攤位：萊姆、羅勒、蘆筍、三張標籤與一張收據，上面共印有五個碼" width="100%"></a>
+      <a href="../assets/scenes/zh-tw/market.jpg"><img src="../assets/scenes/zh-tw/market.jpg" alt="從上方拍攝的市場攤位：橘子、大白菜、青蔥、三張標籤與一張收據，上面共印有五個碼" width="100%"></a>
       <p><b>一次讀取多個碼</b><br>三張標籤加一張收據，五個碼，五種格式：</p>
-      <p>QR Code：<code>https://qrcode-ai.com</code><br>EAN-13：<code>2400612002405</code><br>Data Matrix：<code>CRATE-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>PAID 14.50</code>，意思是「已付 14.50」</p>
+      <p>QR Code：<code>https://qrcode-ai.com/zh-TW</code><br>EAN-13：<code>2400612002405</code><br>Data Matrix：<code>XIANG-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>TWD 320</code>，意思是「320 元」</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="紫色牆上一張褪色的海報，QR Code 只剩下米色底上的淡紫色" width="100%"></a>
@@ -93,7 +93,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 想親自讀取市場的照片，請用 `--budget-ms 0` 取消時間限制：
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-tw/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

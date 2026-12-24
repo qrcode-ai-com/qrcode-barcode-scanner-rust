@@ -10,7 +10,7 @@ myst:
 Liegt ein Bild schon im Speicher, übergibst du zum Scannen in Python seine Pixel an `scan_frame()`. Die Funktion nimmt RGBA-Bytes, eine Breite und eine Höhe und gibt denselben Bericht zurück wie `scan()`. Das Beispiel öffnet das Foto eines Pakets mit [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} images/parcel.webp
-:alt: Ein gelbes Paket auf einem gelben Schreibtisch. Auf dem Etikett stehen ein blauer QR-Code und ein breiter Code-128-Barcode, daneben eine offene Kiste Zitronen
+:alt: Ein violettes Paket auf einem pflaumenfarbenen Tisch. Auf dem Etikett stehen ein dunkelvioletter QR-Code und ein breiter Code-128-Barcode, ringsum liegen Zwetschgen, Honig und eine Honigwabe
 :class: photo
 :width: 1280
 :height: 854

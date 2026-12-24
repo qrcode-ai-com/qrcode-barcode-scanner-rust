@@ -10,7 +10,7 @@ myst:
 Wenn du in Python einen QR-Code oder Barcode scannst, bekommst du ein einfaches `dict` mit fünf Schlüsseln, bei `scan()` genauso wie bei `scan_frame()`. Diese Seite liest den Bericht eines Pakets, auf dessen Etikett ein QR-Code und ein Code-128-Barcode stehen.
 
 ```{image} images/parcel.webp
-:alt: Ein gelbes Paket auf einem gelben Schreibtisch. Auf dem Etikett stehen ein blauer QR-Code und ein breiter Code-128-Barcode, daneben eine offene Kiste Zitronen
+:alt: Ein violettes Paket auf einem pflaumenfarbenen Tisch. Auf dem Etikett stehen ein dunkelvioletter QR-Code und ein breiter Code-128-Barcode, ringsum liegen Zwetschgen, Honig und eine Honigwabe
 :class: photo
 :width: 1280
 :height: 854
@@ -48,7 +48,7 @@ print(sorted(report))
 ## Ein gefundener Code
 
 ```{image} images/report-light.webp
-:alt: Ein gelbes Paket, sein QR-Code mit 1 und sein Barcode mit 2 nummeriert, daneben die Einträge im Bericht: Format, Text, Typ und Geometrie
+:alt: Ein violettes Paket, sein QR-Code mit 1 und sein Barcode mit 2 nummeriert, daneben die Einträge im Bericht: Format, Text, Typ und Geometrie
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -56,7 +56,7 @@ print(sorted(report))
 ```
 
 ```{image} images/report-dark.webp
-:alt: Ein gelbes Paket, sein QR-Code mit 1 und sein Barcode mit 2 nummeriert, daneben die Einträge im Bericht: Format, Text, Typ und Geometrie
+:alt: Ein violettes Paket, sein QR-Code mit 1 und sein Barcode mit 2 nummeriert, daneben die Einträge im Bericht: Format, Text, Typ und Geometrie
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
@@ -149,7 +149,7 @@ print(json.dumps(code["occurrences"][0]["geometry"]))
 
 ```text
 True
-{"kind": "segment", "points": [{"x": 301.0, "y": 673.5}, {"x": 782.5, "y": 673.5}], "reader": "rxing"}
+{"kind": "segment", "points": [{"x": 311.0, "y": 644.5}, {"x": 799.5, "y": 644.5}], "reader": "rxing"}
 ```
 
 Die Punkte sind Pixel des gescannten Bildes. Ein Barcode hat zwei, die Enden der gelesenen Linie. Ein QR-Code oder Data Matrix hat vier, seine Ecken.

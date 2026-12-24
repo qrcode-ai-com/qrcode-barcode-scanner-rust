@@ -26,7 +26,7 @@ locale = "fr"
 region = "fr-FR"
 title = "Scanner de QR codes et de codes-barres pour Python"
 languages = "Langues"
-preview = "Un colis jaune avec un QR code et un code-barres, à côté de l’appel Python qui lit les deux textes"
+preview = "Un colis vert avec un QR code et un code-barres, à côté de l’appel Python qui lit les deux textes"
 
 [fr.words]
 "Back to top" = "Haut de la page"
@@ -67,7 +67,7 @@ locale = "de"
 region = "de-DE"
 title = "QR-Code- und Barcode-Scanner für Python"
 languages = "Sprachen"
-preview = "Ein gelbes Paket mit einem QR-Code und einem Barcode, daneben der Python-Aufruf, der beide Texte liest"
+preview = "Ein violettes Paket mit einem QR-Code und einem Barcode, daneben der Python-Aufruf, der beide Texte liest"
 
 [de.words]
 "Back to top" = "Nach oben"
@@ -110,7 +110,7 @@ locale = "es"
 region = "es-ES"
 title = "Lector de códigos QR y de barras para Python"
 languages = "Idiomas"
-preview = "Un paquete amarillo con un código QR y un código de barras, junto a la llamada de Python que lee los dos textos"
+preview = "Un paquete naranja con un código QR y un código de barras, junto a la llamada de Python que lee los dos textos"
 
 [es.words]
 "Back to top" = "Volver arriba"
@@ -153,7 +153,7 @@ locale = "pt_BR"
 region = "pt-BR"
 title = "Leitor de QR Code e código de barras para Python"
 languages = "Idiomas"
-preview = "Uma encomenda amarela com um QR Code e um código de barras, ao lado da chamada em Python que lê os dois textos"
+preview = "Uma encomenda cor-de-rosa com um QR Code e um código de barras, ao lado da chamada em Python que lê os dois textos"
 
 [pt-br.words]
 "Back to top" = "Voltar ao topo"
@@ -194,7 +194,7 @@ locale = "it"
 region = "it-IT"
 title = "Lettore di QR code e codici a barre per Python"
 languages = "Lingue"
-preview = "Un pacco giallo con un QR code e un codice a barre, accanto alla chiamata Python che legge i due testi"
+preview = "Un pacco di cartone con un QR code e un codice a barre, accanto alla chiamata Python che legge i due testi"
 
 [it.words]
 "Back to top" = "Torna su"
@@ -237,7 +237,7 @@ locale = "ja"
 region = "ja-JP"
 title = "Python用QRコード・バーコードスキャナー"
 languages = "言語"
-preview = "QRコードとバーコードが付いた黄色い小包と、2つの文字列を読み取るPythonのコード"
+preview = "QRコードとバーコードが付いたクラフト紙色の小包と、2つの文字列を読み取るPythonのコード"
 
 [ja.words]
 "Back to top" = "ページの先頭へ"

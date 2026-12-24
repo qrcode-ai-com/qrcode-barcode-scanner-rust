@@ -105,7 +105,7 @@ Die zweite Zeile zeigt den Fehler: `int()` verliert die Null, und die Nummer pas
 Code 128 steht oft auf Lager- und Versandetiketten und kann auch Buchstaben enthalten. Auf dem Etikett dieses Pakets steht einer neben einem QR-Code.
 
 ```{image} images/parcel.webp
-:alt: Ein gelbes Paket auf einem gelben Schreibtisch. Auf dem Etikett stehen ein blauer QR-Code und ein breiter Code-128-Barcode, daneben eine offene Kiste Zitronen
+:alt: Ein violettes Paket auf einem pflaumenfarbenen Tisch. Auf dem Etikett stehen ein dunkelvioletter QR-Code und ein breiter Code-128-Barcode, ringsum liegen Zwetschgen, Honig und eine Honigwabe
 :class: photo
 :width: 1280
 :height: 854

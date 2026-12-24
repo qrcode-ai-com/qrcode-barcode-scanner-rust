@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Paczka śliwek gotowa do wysyłki",
+      "alt": "Fioletowa paczka widziana z góry na śliwkowym stole: na białej etykiecie ciemnozielony kod QR na jasnozielonym tle i szeroki kod kreskowy. Dookoła śliwki, słoik miodu z drewnianym nabierakiem i kawałek plastra miodu.",
+      "dominant_color": "#72466f",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 257338,
+        "sha256": "7eb4992a886024a0194621a0ee9f13f2c369f5d3950edb4592602c7e5179285d"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22772,
+        "sha256": "d53278de635b924240d988c7c1c3ef86ffd1a2f5b2e76d473d14d4d88c9cc9e3"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pl-PL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 697.0478,
+                "y": 231.7792
+              },
+              {
+                "x": 988.67206,
+                "y": 250.99794
+              },
+              {
+                "x": 968.97723,
+                "y": 542.98517
+              },
+              {
+                "x": 675.3632,
+                "y": 523.6317
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 311.0,
+                "y": 644.5
+              },
+              {
+                "x": 799.5,
+                "y": 644.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Plakat koncertu na dziedzińcu starej fabryki",
+      "alt": "Oprawiony plakat koncertowy na ścianie z czerwonej cegły, oświetlony lampą: koralowy księżyc między wielkimi zielonymi liśćmi, nazwa Ondaluna i duży kod QR do biletów. Po lewej mokry od deszczu dziedziniec z girlandą żarówek, ławkami i rowerem.",
+      "dominant_color": "#823e2c",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289488,
+        "sha256": "79b762fc494f71452c80ce84987d9bb02c1d0870f1364da981c30cf9ad4579e6"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24336,
+        "sha256": "6549423cb2cb71dae995a49344f80765b2ac45fcd94ff8a36a4c98f32bb9f60d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pl-PL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1108.8052,
+                "y": 593.9134
+              },
+              {
+                "x": 1425.273,
+                "y": 592.9629
+              },
+              {
+                "x": 1425.8696,
+                "y": 910.01416
+              },
+              {
+                "x": 1108.7233,
+                "y": 910.88617
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Stojak z menu w turkusowej kawiarni",
+      "alt": "Łososiowy stojak z dużym ciemnym kodem QR na niebieskozielonym stoliku kawiarni, obok filiżanka kawy przelewowej, kawałek ciasta ze śliwkami i kruszonką z bitą śmietaną oraz chaber. Napisy: „Dobra kawa, dobry dzień.” i „Zeskanuj i zobacz menu”.",
+      "dominant_color": "#40656f",
+      "score": 84,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 269236,
+        "sha256": "7cc74dd656ae10ece3aa7f07728f74401255b447bcff706eb9b711c029c13e21"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24380,
+        "sha256": "97273231b73d8ccd329fd8d2552a92de68c77ff1936e1bc6c12c4ff9c36fd05a"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pl-PL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 929.97766,
+                "y": 319.23685
+              },
+              {
+                "x": 1344.7168,
+                "y": 329.83426
+              },
+              {
+                "x": 1323.052,
+                "y": 752.5504
+              },
+              {
+                "x": 911.8279,
+                "y": 721.8166
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Pięć kodów na miętowym stole targowym",
+      "alt": "Miętowy stół targowy widziany z góry, a na nim białe szparagi, czereśnie, kalarabka, koperek, rzodkiewki i chleb żytni wokół pięciu kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie na 49,00 zł.",
+      "dominant_color": "#b6d3b1",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293974,
+        "sha256": "96de42a0635fece1537af456d42423c8ab5d2bf5146b012223258fa2f35f92ef"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24458,
+        "sha256": "8ce4a040556ab356f9076f33b256dfa37a12189aca3e93564c8f452c6d0d94a8"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pl-PL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 424.07825,
+                "y": 345.32996
+              },
+              {
+                "x": 767.41296,
+                "y": 348.56833
+              },
+              {
+                "x": 767.59845,
+                "y": 689.6282
+              },
+              {
+                "x": 423.99994,
+                "y": 689.6275
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 992.0,
+                "y": 445.5
+              },
+              {
+                "x": 1351.0,
+                "y": 445.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "SKRZYNKA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1186.1567,
+                "y": 581.8437
+              },
+              {
+                "x": 1355.2878,
+                "y": 581.69696
+              },
+              {
+                "x": 1355.1465,
+                "y": 750.1464
+              },
+              {
+                "x": 1187.1407,
+                "y": 750.14545
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 55.0,
+                "y": 544.5
+              },
+              {
+                "x": 297.0,
+                "y": 544.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "ZAPLACONO 49,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 64.18537,
+                "y": 703.5137
+              },
+              {
+                "x": 293.7571,
+                "y": 703.36896
+              },
+              {
+                "x": 293.4495,
+                "y": 933.0736
+              },
+              {
+                "x": 61.77764,
+                "y": 935.0195
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

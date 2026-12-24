@@ -37,22 +37,22 @@
 ## 빠른 시작
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="파란 리본을 두른 노란 택배 상자. 라벨에는 노란 바탕의 남색 QR코드가 있고 그 아래에 긴 바코드가 있습니다" width="100%"></a>
+  <a href="../assets/scenes/ko/parcel.jpg"><img src="../assets/scenes/ko/parcel.jpg" alt="단감과 홍차 잎 사이에 놓인 연둣빛 택배 상자. 라벨에는 연한 살구색 바탕의 짙은 갈색 QR코드가 있고 그 아래에 긴 바코드가 있습니다" width="100%"></a>
 </p>
 
-이 레몬 상자의 라벨에는 QR코드와 바코드가 하나씩 있습니다. macOS나 Linux에서 Homebrew로 `qrscan`을 설치하고([Windows와 다른 시스템](#명령줄)) 사진을 읽어 보세요.
+이 단감과 홍차 상자의 라벨에는 QR코드와 바코드가 하나씩 있습니다. macOS나 Linux에서 Homebrew로 `qrscan`을 설치하고([Windows와 다른 시스템](#명령줄)) 사진을 읽어 보세요.
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ko/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 한 번만 스캔해도 QR코드의 링크와 바코드의 품목 코드가 함께 나옵니다.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ko-KR"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="위에서 내려다본 시장 진열대. 라임, 바질, 아스파라거스, 라벨 세 장, 영수증 한 장에 코드가 모두 다섯 개 인쇄되어 있습니다" width="100%"></a>
+      <a href="../assets/scenes/ko/market.jpg"><img src="../assets/scenes/ko/market.jpg" alt="위에서 내려다본 시장 진열대. 감귤, 배추, 쪽파, 라벨 세 장, 영수증 한 장에 코드가 모두 다섯 개 인쇄되어 있습니다" width="100%"></a>
       <p><b>한 번에 여러 개</b><br>라벨 세 장과 영수증 한 장, 코드 다섯 개, 형식도 다섯 가지입니다.</p>
-      <p>QR코드: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code> (“14.50 결제 완료”라는 뜻)</p>
+      <p>QR코드: <code>https://qrcode-ai.com/ko-KR</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>SANGJA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>KRW 22,500</code></p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="보라색 벽에 붙은 빛바랜 포스터. QR코드가 크림색 바탕에 연한 보라색으로만 남아 있습니다" width="100%"></a>
@@ -91,7 +91,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 시장 사진을 직접 읽어 보려면 `--budget-ms 0`으로 시간 제한을 푸세요.
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ko/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

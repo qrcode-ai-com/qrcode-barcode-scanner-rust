@@ -71,14 +71,14 @@
     "parcel": {
       "label": "Pakket",
       "name": "foto van het pakket",
-      "alt": "Een geel pakket op een gele tafel, van bovenaf gezien en dichtgeplakt met kobaltblauwe tape. Op het label staan een blauwe QR-code op geel en een brede streepjescode, naast een open kist citroenen.",
-      "about": "Het label van een pakket citroenen. De QR-code bevat een korte link naar QR Code AI, de streepjescode een voorraadnummer."
+      "alt": "Een paars pakket van bovenaf op een pruimkleurige tafel: op het witte etiket staan een donkerblauwe QR-code op een lichtoranje vlak en een brede streepjescode. Eromheen liggen pruimen, een pot honing met een houten honinglepel en een stuk honingraat.",
+      "about": "Het label van een pakket pruimen en honing. De QR-code opent de site van QR Code AI, de streepjescode bevat een voorraadnummer."
     },
     "concert": {
       "label": "Concert",
       "name": "foto van de concertposter",
-      "alt": "Een ingelijste concertposter op een natte, paars betegelde muur in de nacht: een golf van gekleurd glas voor een ondergaande zon, een grote QR-code voor de kaartjes en weerspiegeld roze neonlicht op straat.",
-      "about": "Een concertposter op straat. De QR-code naast “Tickets here” (kaartjes hier) opent de QR-codescanner."
+      "alt": "Een ingelijste concertposter op een muur van rode baksteen, verlicht door een lamp: een oranje maan tussen zwevende doorzichtige schijven in blauw, groen en roze, de naam Ondaluna en een grote QR-code voor kaarten. Links een plein, nat van de regen, met een lichtsnoer, banken en een fiets.",
+      "about": "Een concertposter op een fabrieksplein. De QR-code naast “Kaarten hier” opent de site van QR Code AI."
     },
     "drink": {
       "label": "Drankje",
@@ -89,8 +89,8 @@
     "cafe": {
       "label": "Café",
       "name": "foto van het café",
-      "alt": "Een oranje tafelkaart met een grote bruine QR-code op een zonnige cafétafel, naast een koffie met melk, een croissant en een oranje ranonkel in een amberkleurige vaas. Op de kaart staat “Scan for the menu”.",
-      "about": "Een kaart op een cafétafel met de tekst “Scan for the menu” (scan voor de menukaart). De QR-code opent de QR-codegenerator."
+      "alt": "Een gele tafelkaart met een grote donkere QR-code op een petrolblauw cafétafeltje, naast een kop filterkoffie, een stuk pruimenkruimeltaart met slagroom en een korenbloem. Erop staat ‘Goede koffie, goedemorgen.’ en ‘Scan voor de kaart’.",
+      "about": "Een kaart op een cafétafel met de tekst “Scan voor de kaart”. De QR-code opent de site van QR Code AI."
     },
     "boarding": {
       "label": "Vlucht",
@@ -113,8 +113,8 @@
     "market": {
       "label": "Markt",
       "name": "foto van de markt",
-      "alt": "Een groene marktkraam van bovenaf gezien, met limoenen, basilicum, asperges, sla en radijzen rond vijf codes: een streepjescode op een sticker met limoenen, een QR-code op het kaartje van de pesto, een Data Matrix op een rode basilicumkaart en, op de kassabon, een tweede streepjescode en een Aztec-code.",
-      "about": "Vijf codes op één foto: een prijssticker, een hangkaartje, een kratkaart en een kassabon."
+      "alt": "Een mintgroene markttafel van bovenaf met witte asperges, kersen, koolrabi, dille, radijsjes en roggebrood rond vijf codes: een streepjescode op een kersenetiket, een QR-code op een bordje ‘Vandaag asperges’, een Data Matrix op een blauwe dillekaart, en een tweede streepjescode en een Aztec-code op een kassabon van € 19,05.",
+      "about": "Vijf codes op één foto: een prijssticker, een bordje, een kratkaart en een kassabon."
     },
     "coffee": {
       "label": "Geen code",

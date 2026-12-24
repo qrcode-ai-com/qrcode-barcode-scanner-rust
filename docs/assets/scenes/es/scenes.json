@@ -3,24 +3,24 @@
   "scenes": [
     {
       "name": "parcel",
-      "title": "Una caja de limones lista para enviar",
-      "alt": "Un paquete amarillo visto desde arriba sobre una mesa amarilla, cerrado con cinta azul cobalto; su etiqueta de envío lleva un código QR azul sobre amarillo y un código de barras ancho, junto a una caja de limones abierta.",
-      "dominant_color": "#f3c021",
+      "title": "Un paquete de mandarinas listo para salir",
+      "alt": "Un paquete naranja visto desde arriba sobre una superficie naranja a pleno sol: su etiqueta blanca lleva un código QR marrón sobre fondo amarillo y un código de barras ancho. Alrededor hay mandarinas con hojas, almendras, un cuenco verde y una rama en flor.",
+      "dominant_color": "#f06812",
       "score": 73,
       "grade": "good",
       "image": {
         "file": "parcel.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 250807,
-        "sha256": "2c64e3760b0ac7e74818e579ff4737731e4ee5bea4ed12a944392fcb3d8eb298"
+        "bytes": 291567,
+        "sha256": "f6e8c148e297895ee29f9f59992b92d0fc36eda9b8149057e107b55a7e0a7421"
       },
       "thumbnail": {
         "file": "parcel-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24210,
-        "sha256": "51658665874eb4e8280702945bfd8b01bbbdc496e732b81a90982e53487c4fe7"
+        "bytes": 24260,
+        "sha256": "3576a8f873cbd208b99c01e0731a371ef08a86b6e93471fcf08baa90bcb479ca"
       },
       "codes": [
         {
@@ -31,20 +31,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 684.77686,
-                "y": 286.51633
+                "x": 675.70374,
+                "y": 237.61063
               },
               {
-                "x": 961.56244,
-                "y": 303.9222
+                "x": 967.5229,
+                "y": 223.0928
               },
               {
-                "x": 947.1728,
-                "y": 577.4486
+                "x": 980.1715,
+                "y": 511.33945
               },
               {
-                "x": 668.34045,
-                "y": 560.4094
+                "x": 687.3357,
+                "y": 526.6119
               }
             ],
             "reader": "rxing"
@@ -58,12 +58,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 301.0,
-                "y": 673.5
+                "x": 323.5,
+                "y": 659.5
               },
               {
-                "x": 782.5,
-                "y": 673.5
+                "x": 819.5,
+                "y": 659.5
               }
             ],
             "reader": "rxing"
@@ -73,24 +73,24 @@
     },
     {
       "name": "concert",
-      "title": "El cartel de una noche en el puerto",
-      "alt": "Un cartel de concierto enmarcado en una pared de azulejos violetas mojada, de noche: una ola de cristal de colores ante una puesta de sol, un gran código QR para las entradas y reflejos de neón rosa en la calle.",
-      "dominant_color": "#551591",
-      "score": 72,
+      "title": "El cartel de una noche en el patio",
+      "alt": "Un cartel de concierto con marco de madera en la pared rosa de un patio, iluminado por un farol: una luna dorada sobre olas de cerámica magenta y naranja, el nombre Ondaluna y un código QR grande para las entradas. A la derecha, geranios, un helecho, buganvilla y una silla de enea.",
+      "dominant_color": "#c46e78",
+      "score": 71,
       "grade": "good",
       "image": {
         "file": "concert.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 287966,
-        "sha256": "01339384556fbdf551998c6cdcd8a6466809579c0b4b37e420812e76accff1e7"
+        "bytes": 267297,
+        "sha256": "ba838c4502df5fa918e31190030955a7bf663bc68120b8321ddc07f518d2ef6e"
       },
       "thumbnail": {
         "file": "concert-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23878,
-        "sha256": "e47b81f0ab625c9d79705c994b22ddf1df0a1af7bae60a4cedd455d8018db2b2"
+        "bytes": 24048,
+        "sha256": "475053627c091f59282ec9e3e79915d869a84bf2740841092ba60d06c5d74278"
       },
       "codes": [
         {
@@ -101,20 +101,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 461.75195,
-                "y": 581.1532
+                "x": 319.4719,
+                "y": 577.9211
               },
               {
-                "x": 782.6055,
-                "y": 581.3642
+                "x": 620.7389,
+                "y": 578.00464
               },
               {
-                "x": 782.0018,
-                "y": 900.5418
+                "x": 620.0633,
+                "y": 878.71313
               },
               {
-                "x": 463.95496,
-                "y": 903.0631
+                "x": 319.6909,
+                "y": 879.8716
               }
             ],
             "reader": "rxing"
@@ -124,24 +124,24 @@
     },
     {
       "name": "cafe",
-      "title": "Un cartel de mesa en una cafetería",
-      "alt": "Un cartel de mesa naranja con un gran código QR marrón en la mesa soleada de una cafetería, junto a un café con leche, un cruasán y un ranúnculo naranja en un jarrón ámbar; el cartel dice «Escanea la carta».",
-      "dominant_color": "#f07f20",
-      "score": 77,
-      "grade": "good",
+      "title": "El cartel de mesa de un bar amarillo",
+      "alt": "Un cartel de mesa amarillo con un código QR grande en una mesa amarilla al sol, junto a un cortado en vaso, una tostada con tomate y sal y una aceitera de vidrio; se lee «Buen café, buenos días.» y «Escanea la carta».",
+      "dominant_color": "#f8be36",
+      "score": 80,
+      "grade": "excellent",
       "image": {
         "file": "cafe.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 225166,
-        "sha256": "f123107357af4c4293f3036ca5b23aa5809936c52b86a5bdb249b43674371d5e"
+        "bytes": 237361,
+        "sha256": "defb23357b161edfb2275992365fed357790eab0fb8cb4965316857a8dc5fa3d"
       },
       "thumbnail": {
         "file": "cafe-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23104,
-        "sha256": "0c0d70940001a583a443142d062cb742d9a2e6f492d2aaf9bc9fe2bb51b3a74f"
+        "bytes": 24368,
+        "sha256": "efc554935d56a2bf6a790b22a5c32f9027235789dc3e1376afdd79324beefb63"
       },
       "codes": [
         {
@@ -152,20 +152,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 282.48117,
-                "y": 327.63135
+                "x": 269.05417,
+                "y": 341.5809
               },
               {
-                "x": 674.8381,
-                "y": 323.64813
+                "x": 665.9455,
+                "y": 334.32462
               },
               {
-                "x": 690.0962,
-                "y": 711.6379
+                "x": 681.2192,
+                "y": 721.31335
               },
               {
-                "x": 299.003,
-                "y": 725.5861
+                "x": 291.9046,
+                "y": 737.8767
               }
             ],
             "reader": "rxing"
@@ -226,24 +226,24 @@
     },
     {
       "name": "market",
-      "title": "Cinco códigos en una mesa de mercado",
-      "alt": "Una mesa de mercado verde hoja vista desde arriba, con limas, albahaca, espárragos, un cogollo y un rabanito alrededor de cinco códigos: un código de barras en una etiqueta de limas, un código QR en una etiqueta de pesto, un Data Matrix en una tarjeta roja de albahaca, y un segundo código de barras y un código Aztec en un tique.",
-      "dominant_color": "#90af3d",
-      "score": 72,
+      "title": "Cinco códigos en una mesa de mercado roja",
+      "alt": "Una mesa de mercado roja vista desde arriba, con tomates, pimientos verdes, aceitunas, pepinos, romero y un queso fresco alrededor de cinco códigos: un código de barras en una etiqueta de tomates, un código QR en una etiqueta que dice «Hoy gazpacho», un Data Matrix en una tarjeta verde de romero, un segundo código de barras y un código Aztec en un tique de 14,50 €.",
+      "dominant_color": "#c93624",
+      "score": 75,
       "grade": "good",
       "image": {
         "file": "market.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 287602,
-        "sha256": "9d497e2d8c581625b2bc8514e780d21f2dc9eaa88c0e7ef2c8a8d97d46cfb53a"
+        "bytes": 289923,
+        "sha256": "9b469d044e87e43bc6121ae196beca2df823bc820067bf7dba5f490a71f67961"
       },
       "thumbnail": {
         "file": "market-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23832,
-        "sha256": "acd5f0294b24b0ce098fd36a236d0f31c3b90b4fe335e68cf54f2fdf49b24dde"
+        "bytes": 24270,
+        "sha256": "1ccb3529458108824d372c836e32093b43c54612a4d9d1977a9457ce47097260"
       },
       "codes": [
         {
@@ -254,20 +254,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 600.97845,
-                "y": 382.5196
+                "x": 100.42667,
+                "y": 174.7533
               },
               {
-                "x": 889.11957,
-                "y": 383.05133
+                "x": 400.89584,
+                "y": 175.7586
               },
               {
-                "x": 889.5798,
-                "y": 670.06
+                "x": 400.9876,
+                "y": 474.43103
               },
               {
-                "x": 599.84546,
-                "y": 670.6754
+                "x": 101.5114,
+                "y": 474.52594
               }
             ],
             "reader": "rxing"
@@ -281,12 +281,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 326.0,
-                "y": 210.5
+                "x": 552.5,
+                "y": 364.5
               },
               {
-                "x": 571.0,
-                "y": 210.5
+                "x": 947.0,
+                "y": 364.5
               }
             ],
             "reader": "rxing"
@@ -300,20 +300,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 285.69348,
-                "y": 729.3411
+                "x": 266.04,
+                "y": 584.8464
               },
               {
-                "x": 454.28833,
-                "y": 728.46356
+                "x": 437.60388,
+                "y": 584.74664
               },
               {
-                "x": 454.14493,
-                "y": 894.82404
+                "x": 434.96228,
+                "y": 757.10974
               },
               {
-                "x": 286.2337,
-                "y": 896.2759
+                "x": 263.70245,
+                "y": 757.21814
               }
             ],
             "reader": "rxing"
@@ -327,12 +327,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 1081.0,
-                "y": 568.5
+                "x": 1191.0,
+                "y": 598.5
               },
               {
-                "x": 1281.5,
-                "y": 568.5
+                "x": 1420.0,
+                "y": 598.5
               }
             ],
             "reader": "rxing"
@@ -346,20 +346,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 1102.0173,
-                "y": 892.96265
+                "x": 1417.7125,
+                "y": 892.3907
               },
               {
-                "x": 1102.0056,
-                "y": 727.9624
+                "x": 1200.1841,
+                "y": 892.79297
               },
               {
-                "x": 1267.0842,
-                "y": 727.9624
+                "x": 1200.1881,
+                "y": 673.89716
               },
               {
-                "x": 1266.862,
-                "y": 892.96265
+                "x": 1417.6364,
+                "y": 673.9182
               }
             ],
             "reader": "rxing"

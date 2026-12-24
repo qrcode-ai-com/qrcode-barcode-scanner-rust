@@ -37,22 +37,22 @@
 ## เริ่มต้นอย่างรวดเร็ว
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="กล่องพัสดุสีเหลืองผูกริบบิ้นสีน้ำเงิน บนฉลากมีคิวอาร์โค้ดสีน้ำเงินเข้มบนพื้นเหลือง และมีบาร์โค้ดยาวอยู่ด้านล่าง" width="100%"></a>
+  <a href="../assets/scenes/th/parcel.jpg"><img src="../assets/scenes/th/parcel.jpg" alt="กล่องพัสดุสีเขียวน้ำทะเลท่ามกลางเงาะและมังคุด บนฉลากมีคิวอาร์โค้ดสีน้ำตาลเข้มบนพื้นสีเหลืองทอง และมีบาร์โค้ดยาวอยู่ด้านล่าง" width="100%"></a>
 </p>
 
-ฉลากของกล่องเลมอนนี้มีคิวอาร์โค้ดหนึ่งตัวและบาร์โค้ดหนึ่งตัว ติดตั้ง `qrscan` ด้วย Homebrew บน macOS หรือ Linux ([Windows และระบบอื่น](#บรรทัดคำสั่ง)) แล้วอ่านรูปนี้:
+ฉลากของกล่องเงาะและมังคุดนี้มีคิวอาร์โค้ดหนึ่งตัวและบาร์โค้ดหนึ่งตัว ติดตั้ง `qrscan` ด้วย Homebrew บน macOS หรือ Linux ([Windows และระบบอื่น](#บรรทัดคำสั่ง)) แล้วอ่านรูปนี้:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/th/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 สแกนครั้งเดียวได้ครบทั้งสองโค้ด คือลิงก์จากคิวอาร์โค้ดและรหัสสินค้าจากบาร์โค้ด:
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/th-TH"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="แผงขายของในตลาดเมื่อมองจากด้านบน มีมะนาว โหระพา หน่อไม้ฝรั่ง ป้ายสามใบ และใบเสร็จ รวมแล้วมีโค้ดพิมพ์อยู่ห้าตัว" width="100%"></a>
+      <a href="../assets/scenes/th/market.jpg"><img src="../assets/scenes/th/market.jpg" alt="แผงขายของในตลาดเมื่อมองจากด้านบน มีมะนาว กล้วยไข่ ตะไคร้ ป้ายสามใบ และใบเสร็จ รวมแล้วมีโค้ดพิมพ์อยู่ห้าตัว" width="100%"></a>
       <p><b>หลายโค้ดในภาพเดียว</b><br>ป้ายสามใบกับใบเสร็จหนึ่งใบ ห้าโค้ด ห้ารูปแบบ:</p>
-      <p>คิวอาร์โค้ด: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code> แปลว่า “จ่ายแล้ว 14.50”</p>
+      <p>คิวอาร์โค้ด: <code>https://qrcode-ai.com/th-TH</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LANG-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>THB 145</code> หมายถึง 145 บาท</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="โปสเตอร์สีซีดบนผนังสีม่วง คิวอาร์โค้ดเหลือเพียงสีม่วงอ่อนบนพื้นสีครีม" width="100%"></a>
@@ -91,7 +91,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ถ้าอยากอ่านรูปตลาดด้วยตัวเอง ให้ยกเลิกการจำกัดเวลาด้วย `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/th/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

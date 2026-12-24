@@ -10,7 +10,7 @@ myst:
 En Python, chaque scan de QR code ou de code-barres renvoie un simple `dict` à cinq clés, avec `scan()` comme avec `scan_frame()`. Cette page lit celui d’un colis, dont l’étiquette porte un QR code et un code-barres Code 128.
 
 ```{image} images/parcel.webp
-:alt: Un colis jaune sur un bureau jaune. Son étiquette porte un QR code bleu et un large code-barres Code 128, à côté d’une cagette de citrons ouverte
+:alt: Un colis vert sur une table en bois vert. Son étiquette porte un QR code vert foncé et un large code-barres Code 128, au milieu de poires, de noix et d’un sécateur rouge
 :class: photo
 :width: 1280
 :height: 854
@@ -48,7 +48,7 @@ print(sorted(report))
 ## Une détection
 
 ```{image} images/report-light.webp
-:alt: Un colis jaune, son QR code numéroté 1 et son code-barres numéroté 2, à côté de l’entrée de chacun dans le rapport : format, texte, type et géométrie
+:alt: Un colis vert, son QR code numéroté 1 et son code-barres numéroté 2, à côté de l’entrée de chacun dans le rapport : format, texte, type et géométrie
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -56,7 +56,7 @@ print(sorted(report))
 ```
 
 ```{image} images/report-dark.webp
-:alt: Un colis jaune, son QR code numéroté 1 et son code-barres numéroté 2, à côté de l’entrée de chacun dans le rapport : format, texte, type et géométrie
+:alt: Un colis vert, son QR code numéroté 1 et son code-barres numéroté 2, à côté de l’entrée de chacun dans le rapport : format, texte, type et géométrie
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
@@ -149,7 +149,7 @@ print(json.dumps(code["occurrences"][0]["geometry"]))
 
 ```text
 True
-{"kind": "segment", "points": [{"x": 301.0, "y": 673.5}, {"x": 782.5, "y": 673.5}], "reader": "rxing"}
+{"kind": "segment", "points": [{"x": 397.0, "y": 658.5}, {"x": 864.5, "y": 658.5}], "reader": "rxing"}
 ```
 
 Les points sont en pixels de l’image scannée. Un code-barres en a deux, les bouts de la ligne qui a été lue ; un QR code ou un Data Matrix a ses quatre coins.

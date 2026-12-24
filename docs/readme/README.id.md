@@ -37,22 +37,22 @@ Scan barcode dan QR code langsung di komputer atau di dalam program Anda sendiri
 ## Mulai cepat
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Paket kuning berpita biru. Labelnya memuat kode QR biru tua di atas latar kuning dan, di bawahnya, sebuah barcode panjang" width="100%"></a>
+  <a href="../assets/scenes/id/parcel.jpg"><img src="../assets/scenes/id/parcel.jpg" alt="Paket warna toska di antara rambutan dan manggis. Labelnya memuat kode QR merah tua di atas latar merah muda dan, di bawahnya, sebuah barcode panjang" width="100%"></a>
 </p>
 
-Label pada paket lemon ini memuat satu kode QR dan satu barcode. Pasang `qrscan` dengan Homebrew di macOS atau Linux ([Windows dan sistem lain](#baris-perintah)), lalu baca fotonya:
+Label pada paket rambutan dan manggis ini memuat satu kode QR dan satu barcode. Pasang `qrscan` dengan Homebrew di macOS atau Linux ([Windows dan sistem lain](#baris-perintah)), lalu baca fotonya:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/id/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Sekali scan, kedua kode langsung terbaca: tautan dari kode QR dan kode barang dari barcode.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/id-ID"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Ingin mencoba tanpa memasang apa pun? [Halaman demo](https://qrcode-ai-com.githu
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Meja pasar dilihat dari atas: jeruk nipis, kemangi, asparagus, tiga label, dan selembar struk, dengan lima kode tercetak" width="100%"></a>
+      <a href="../assets/scenes/id/market.jpg"><img src="../assets/scenes/id/market.jpg" alt="Meja pasar dilihat dari atas: jeruk nipis, pisang kecil, serai, tiga label, dan selembar struk, dengan lima kode tercetak" width="100%"></a>
       <p><b>Beberapa kode sekaligus</b><br>Tiga label dan satu struk belanja, lima kode, lima format:</p>
-      <p>Kode QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, artinya “lunas 14,50”</p>
+      <p>Kode QR: <code>https://qrcode-ai.com/id-ID</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>PETI-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>LUNAS 53.000</code></p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Poster pudar di dinding ungu: kode QR-nya tinggal berwarna ungu muda di atas krem" width="100%"></a>
@@ -91,7 +91,7 @@ Ingin mencoba tanpa memasang apa pun? [Halaman demo](https://qrcode-ai-com.githu
 Untuk membaca sendiri foto pasar itu, hapus batas waktu dengan `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/id/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

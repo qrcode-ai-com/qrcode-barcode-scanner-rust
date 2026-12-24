@@ -10,7 +10,7 @@ myst:
 Pour scanner en Python une image déjà en mémoire, passez ses pixels à `scan_frame()`. La fonction prend des octets RGBA, une largeur et une hauteur, et renvoie le même rapport que `scan()`. Cet exemple ouvre la photo d’un colis avec [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} images/parcel.webp
-:alt: Un colis jaune sur un bureau jaune. Son étiquette porte un QR code bleu et un large code-barres Code 128, à côté d’une cagette de citrons ouverte
+:alt: Un colis vert sur une table en bois vert. Son étiquette porte un QR code vert foncé et un large code-barres Code 128, au milieu de poires, de noix et d’un sécateur rouge
 :class: photo
 :width: 1280
 :height: 854

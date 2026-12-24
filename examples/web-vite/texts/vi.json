@@ -71,14 +71,14 @@
     "parcel": {
       "label": "Gói hàng",
       "name": "ảnh gói hàng",
-      "alt": "Gói hàng màu vàng nhìn từ trên xuống, đặt trên mặt bàn vàng và dán băng keo xanh coban. Nhãn gói hàng có mã QR xanh trên nền vàng và một mã vạch dài, bên cạnh là thùng chanh vàng đang mở.",
-      "about": "Nhãn của một gói chanh vàng. Mã QR chứa liên kết ngắn đến QR Code AI, mã vạch chứa mã số kho."
+      "alt": "Kiện hàng màu ngọc lam nhìn từ trên xuống, đặt trên bàn gỗ màu ngọc lam: nhãn trắng có mã QR tím đậm trên nền tím nhạt và một mã vạch dài. Xung quanh là chôm chôm đỏ, măng cụt tím sẫm, một quả bổ đôi, và tàu lá chuối đọng nước.",
+      "about": "Nhãn của một kiện chôm chôm và măng cụt. Mã QR mở trang web QR Code AI, mã vạch chứa mã số kho."
     },
     "concert": {
       "label": "Hòa nhạc",
       "name": "ảnh áp phích hòa nhạc",
-      "alt": "Áp phích hòa nhạc đóng khung trên bức tường ốp gạch tím ướt mưa trong đêm: một làn sóng thủy tinh nhiều màu trước mặt trời lặn, mã QR lớn để mua vé và ánh đèn neon hồng phản chiếu trên phố.",
-      "about": "Áp phích hòa nhạc trên phố. Mã QR cạnh dòng chữ “Tickets here” (vé ở đây) mở trang quét mã QR."
+      "alt": "Áp phích đêm nhạc đóng khung trên bức tường vàng, dưới ánh đèn nhỏ: vầng trăng đỏ son sau những lá tre vàng kiểu tranh sơn mài, tên Ondaluna và mã QR lớn để mua vé. Bên trái là khoảng sân sau mưa với lá chuối, dây đèn, ghế gỗ và một chiếc xe máy cũ.",
+      "about": "Áp phích hòa nhạc trong sân vườn. Mã QR cạnh dòng chữ “Mua vé tại đây” mở trang web QR Code AI."
     },
     "drink": {
       "label": "Đồ uống",
@@ -89,8 +89,8 @@
     "cafe": {
       "label": "Cà phê",
       "name": "ảnh quán cà phê",
-      "alt": "Tấm thẻ để bàn màu cam với mã QR lớn màu nâu trên bàn cà phê đầy nắng, bên cạnh là ly cà phê sữa, bánh sừng bò và một bông mao lương cam trong lọ màu hổ phách. Trên thẻ có dòng chữ “Scan for the menu”.",
-      "about": "Tấm thẻ trên bàn cà phê có dòng chữ “Scan for the menu” (quét để xem thực đơn). Mã QR trên thẻ mở trang tạo mã QR."
+      "alt": "Thẻ để bàn màu hồng với mã QR lớn màu đậm trên bàn gỗ xanh lá, bên cạnh ly cà phê sữa đá, phin nhôm và bánh nếp gói lá chuối. Trên thẻ ghi “Cà phê ngon, ngày mới vui.” và “Quét mã xem thực đơn”.",
+      "about": "Tấm thẻ trên bàn cà phê có dòng chữ “Quét mã xem thực đơn”. Mã QR trên thẻ mở trang web QR Code AI."
     },
     "boarding": {
       "label": "Chuyến bay",
@@ -113,8 +113,8 @@
     "market": {
       "label": "Chợ",
       "name": "ảnh quầy chợ",
-      "alt": "Mặt bàn chợ màu xanh lá nhìn từ trên xuống, có chanh xanh, húng quế, măng tây, xà lách và củ cải quanh năm mã: mã vạch trên nhãn chanh, mã QR trên thẻ treo hũ pesto, mã Data Matrix trên thẻ húng quế màu đỏ, cùng một mã vạch nữa và mã Aztec trên hóa đơn.",
-      "about": "Năm mã trong một ảnh: nhãn giá, thẻ treo, thẻ thùng hàng và hóa đơn."
+      "alt": "Tấm khăn chợ màu hồng tươi nhìn từ trên xuống, có chanh, chuối cau, ngò rí, sả, ớt hiểm, măng cụt và hành tím quanh năm mã: mã vạch trên nhãn chanh, mã QR trên bảng “Bún bò hôm nay”, Data Matrix trên thẻ sả màu xanh dương, mã vạch thứ hai và mã Aztec trên hóa đơn 68.000đ.",
+      "about": "Năm mã trong một ảnh: nhãn giá, tấm bảng nhỏ, thẻ thùng hàng và hóa đơn."
     },
     "coffee": {
       "label": "Không có mã",

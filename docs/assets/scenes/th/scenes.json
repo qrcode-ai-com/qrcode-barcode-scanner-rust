@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "กล่องเงาะและมังคุดพร้อมส่ง",
+      "alt": "กล่องพัสดุสีเขียวน้ำทะเลมองจากด้านบน วางบนโต๊ะไม้สีเดียวกัน ฉลากสีขาวมีคิวอาร์โค้ดสีน้ำตาลเข้มบนพื้นสีเหลืองทองและบาร์โค้ดแถบยาว รอบกล่องมีเงาะสีแดง มังคุดสีม่วงเข้มที่ผ่าไว้หนึ่งลูก และใบตองที่มีหยดน้ำเกาะ",
+      "dominant_color": "#33a6a0",
+      "score": 81,
+      "grade": "excellent",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294362,
+        "sha256": "a0291a751f04ccfd24988dac6743b3ae5f53e8598bea7080520fd24b8ff4b184"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24350,
+        "sha256": "cb222f9ded9ecadbb7eb40d854817ce38e887778c08acbdf7a408e3f7d5f7360"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/th-TH",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 730.0747,
+                "y": 248.6265
+              },
+              {
+                "x": 1041.7825,
+                "y": 221.45882
+              },
+              {
+                "x": 1073.7546,
+                "y": 536.26416
+              },
+              {
+                "x": 757.20154,
+                "y": 560.94775
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 390.0,
+                "y": 705.5
+              },
+              {
+                "x": 915.0,
+                "y": 705.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "โปสเตอร์คอนเสิร์ตในลานบ้านยามค่ำ",
+      "alt": "โปสเตอร์คอนเสิร์ตใส่กรอบบนผนังสีเหลืองมะม่วง มีโคมไฟดวงเล็กส่องอยู่ ในภาพเป็นพระจันทร์สีชมพูล้อมด้วยพัดกระดาษพับหลากสี ชื่อ Ondaluna และคิวอาร์โค้ดขนาดใหญ่สำหรับซื้อบัตร ด้านซ้ายเป็นลานหลังฝนตก มีใบตอง ไฟราว ม้านั่งไม้ และสกูตเตอร์คันเก่า",
+      "dominant_color": "#e08b05",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295870,
+        "sha256": "743aeb5dcef650258a1093fb70584084b7bfb4fcb91108bbe4379a5d1e1ae27a"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24338,
+        "sha256": "493adfaa6bf01e6762992a5156346e5cdc9bb58260fe769d00851e73748899aa"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/th-TH",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1059.6414,
+                "y": 612.56287
+              },
+              {
+                "x": 1372.9044,
+                "y": 612.87476
+              },
+              {
+                "x": 1374.0072,
+                "y": 928.3207
+              },
+              {
+                "x": 1059.2285,
+                "y": 925.77466
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "ป้ายเมนูตั้งโต๊ะในคาเฟ่กลางสวน",
+      "alt": "ป้ายตั้งโต๊ะสีเหลืองมีคิวอาร์โค้ดขนาดใหญ่สีเขียวเข้ม ตั้งบนโต๊ะไม้สีเขียว ข้างกันมีกาแฟเย็นใส่นมข้นหวานในแก้วทรงสูง ที่กรองกาแฟโลหะใบเล็ก และขนมข้าวเหนียวห่อใบตอง บนป้ายเขียนว่า “กาแฟหอมๆ เช้าสบายๆ” และ “สแกนดูเมนู”",
+      "dominant_color": "#637d50",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289905,
+        "sha256": "f3829244fabefa8b27f7ca13cba0ff99ab946b4abdda0ef9ed2da6465d9faf19"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24176,
+        "sha256": "fc918702c13e972782a5ef0ceeb67a567628bd6e24ce7a4af11af4413b89c04c"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/th-TH",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 207.15855,
+                "y": 315.01187
+              },
+              {
+                "x": 614.8373,
+                "y": 311.72324
+              },
+              {
+                "x": 624.3747,
+                "y": 713.25714
+              },
+              {
+                "x": 215.35469,
+                "y": 731.3477
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "โค้ดห้าแบบบนผ้าปูแผงตลาดสีชมพู",
+      "alt": "ผ้าปูแผงตลาดสีชมพูสดมองจากด้านบน มีมะนาว กล้วยไข่ ผักชี ตะไคร้ พริกขี้หนู มังคุด และหอมแดงวางรอบโค้ดห้าแบบ ได้แก่ บาร์โค้ดบนป้ายมะนาว คิวอาร์โค้ดบนป้าย “วันนี้ ต้มยำ” Data Matrix บนการ์ดตะไคร้สีเขียว บาร์โค้ดอีกแถบและโค้ด Aztec บนใบเสร็จ 145 บาท",
+      "dominant_color": "#e01e6d",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290642,
+        "sha256": "105f84d5227f825de800d91240c182152a02741e9b56829b2ed7750c57164753"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24086,
+        "sha256": "8811208a37637a6acbd9e0b5581da7c80ae4f19b83f7cc1b2862a820a1b205bf"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/th-TH",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1041.218,
+                "y": 350.26862
+              },
+              {
+                "x": 1334.6393,
+                "y": 350.21872
+              },
+              {
+                "x": 1336.6206,
+                "y": 646.1902
+              },
+              {
+                "x": 1040.9647,
+                "y": 645.82104
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 471.0,
+                "y": 254.5
+              },
+              {
+                "x": 890.0,
+                "y": 254.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "LANG-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 694.89233,
+                "y": 586.9074
+              },
+              {
+                "x": 902.1109,
+                "y": 585.3701
+              },
+              {
+                "x": 900.6334,
+                "y": 791.888
+              },
+              {
+                "x": 694.8344,
+                "y": 792.7434
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 116.0,
+                "y": 562.5
+              },
+              {
+                "x": 331.0,
+                "y": 562.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "THB 145",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 324.4007,
+                "y": 905.4995
+              },
+              {
+                "x": 122.59,
+                "y": 905.2312
+              },
+              {
+                "x": 124.316345,
+                "y": 702.9989
+              },
+              {
+                "x": 327.34195,
+                "y": 704.13513
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}
