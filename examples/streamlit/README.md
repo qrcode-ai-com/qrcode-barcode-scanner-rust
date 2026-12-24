@@ -41,11 +41,14 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 | Bahasa Melayu | <https://qrcode-barcode-scanner.streamlit.app/?lang=ms> |
 | Čeština | <https://qrcode-barcode-scanner.streamlit.app/?lang=cs> |
 | Dansk | <https://qrcode-barcode-scanner.streamlit.app/?lang=da> |
+| Lietuvių | <https://qrcode-barcode-scanner.streamlit.app/?lang=lt> |
 | Magyar | <https://qrcode-barcode-scanner.streamlit.app/?lang=hu> |
 | Nederlands | <https://qrcode-barcode-scanner.streamlit.app/?lang=nl> |
 | Norsk bokmål | <https://qrcode-barcode-scanner.streamlit.app/?lang=nb> |
 | Polski | <https://qrcode-barcode-scanner.streamlit.app/?lang=pl> |
 | Română | <https://qrcode-barcode-scanner.streamlit.app/?lang=ro> |
+| Slovenčina | <https://qrcode-barcode-scanner.streamlit.app/?lang=sk> |
+| Slovenščina | <https://qrcode-barcode-scanner.streamlit.app/?lang=sl> |
 | Suomi | <https://qrcode-barcode-scanner.streamlit.app/?lang=fi> |
 | Svenska | <https://qrcode-barcode-scanner.streamlit.app/?lang=sv> |
 | Tiếng Việt | <https://qrcode-barcode-scanner.streamlit.app/?lang=vi> |
