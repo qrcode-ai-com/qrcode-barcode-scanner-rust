@@ -731,6 +731,69 @@
           "type": "number",
           "minimum": 0,
           "description": "The red light the dark part of the copy sends back over the red light its light part does, estimated from the red channel of the picture in linear light: 0 for black on white, over 1 when the dark part holds more red. Not a measure of ink. Absent when it is not measured (01-report.md § Occurrences)."
+        },
+        "surface": {
+          "$ref": "#/$defs/OccurrenceSurface",
+          "description": "What the pixels of the picture say of this copy of a QR Code. Absent for another symbology, a geometry that is no quad, a picture read over a background the scanner chose, an outline on which the function patterns of the symbol are not found, and older reports (01-report.md § Occurrences)."
+        }
+      }
+    },
+    "OccurrenceSurface": {
+      "type": "object",
+      "description": "What the picture shows of one copy of a QR Code: a description, with no grade and no limit. Nothing in the scanner reads it.",
+      "required": [
+        "light_on_dark",
+        "dark_reflectance",
+        "light_reflectance",
+        "quiet_zone"
+      ],
+      "properties": {
+        "light_on_dark": {
+          "type": "boolean",
+          "description": "The modules ISO/IEC 18004 draws dark are the lighter ones here."
+        },
+        "dark_reflectance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The median reflectance of the darker of its two tones: the linear light of the picture's grey, not what a verifier measures of a print."
+        },
+        "light_reflectance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "The median reflectance of the lighter of its two tones, the same way."
+        },
+        "quiet_zone": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "$ref": "#/$defs/QuietSide"
+          },
+          "description": "The space beside each side of the symbol, to four modules: side i runs from geometry.points[i] to the next point, so the first is the top of an upright symbol and the others follow clockwise. The corners between two sides are not read."
+        }
+      }
+    },
+    "QuietSide": {
+      "type": "object",
+      "description": "The space beside one side of a QR Code, in modules of the symbol.",
+      "required": [
+        "clear",
+        "seen"
+      ],
+      "properties": {
+        "clear": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "How far out the space keeps the tone of the symbol's ground. Equal to seen when nothing else stands there."
+        },
+        "seen": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "How far out the space lies in the picture. Under 4, the picture ends before the quiet zone does, and what stands further is unknown."
         }
       }
     },

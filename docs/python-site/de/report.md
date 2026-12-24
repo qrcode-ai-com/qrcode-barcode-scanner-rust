@@ -82,7 +82,7 @@ code128
 | `content.text` | der Text des Codes |
 | `content.raw` | die Bytes hinter dem Text, als Base64. Nimm sie, wenn `charset` den Wert `unknown` hat |
 | `payload` | was der Text bedeutet: sein Typ, `kind`, und Felder wie `url`, `ssid` oder `gtin` |
-| `occurrences` | wo jeder gedruckte Code steht, in Pixeln des Originalbildes, und in einem Farbbild sein `red_ratio`: das rote Licht des dunklen Teils im Verhältnis zu dem des hellen Teils, `0.0` für Schwarz auf Weiß |
+| `occurrences` | wo jeder gedruckte Code steht, in Pixeln des Originalbildes, und in einem Farbbild sein `red_ratio`: das rote Licht des dunklen Teils im Verhältnis zu dem des hellen Teils, `0.0` für Schwarz auf Weiß; und bei einem QR-Code, was das Bild an dieser Stelle zeigt (`surface`): hell auf dunkel oder nicht, seine zwei Töne und wie viel seiner Ruhezone auf jeder Seite frei ist |
 | `meta` | bei einem QR-Code Version, Fehlerkorrektur und Maske |
 
 Die ursprünglichen Bytes bekommst du, indem du `raw` dekodierst:

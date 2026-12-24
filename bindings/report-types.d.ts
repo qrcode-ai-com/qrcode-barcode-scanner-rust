@@ -262,6 +262,37 @@ export interface Occurrence {
    * background, when kind is neither quad nor segment, and when the pixels cannot be parted or hold no red to compare.
    */
   red_ratio?: number;
+  /**
+   * What the pixels of the picture say of this copy of a QR Code. Absent for another symbology, a geometry that is no
+   * quad, a transparent picture, an outline on which the symbol's function patterns are not found, and older reports.
+   */
+  surface?: OccurrenceSurface;
+}
+
+/** What the picture shows of one copy of a QR Code: a description, with no grade and no limit. */
+export interface OccurrenceSurface {
+  /** The symbol is light on a dark ground. */
+  light_on_dark: boolean;
+  /**
+   * The median reflectance of the darker of its two tones, 0 to 1: the linear light of the picture's grey, not what a
+   * verifier measures of a print.
+   */
+  dark_reflectance: number;
+  /** The median reflectance of the lighter of its two tones, the same way. */
+  light_reflectance: number;
+  /**
+   * The space beside each side of the symbol: side i runs from geometry.points[i] to the next point, so the first is
+   * the top of an upright symbol and the others follow clockwise.
+   */
+  quiet_zone: [QuietSide, QuietSide, QuietSide, QuietSide];
+}
+
+/** The space beside one side of a QR Code, in modules of the symbol, 0 to 4. */
+export interface QuietSide {
+  /** How far out it keeps the tone of the symbol's ground: equal to seen when nothing else stands there. */
+  clear: number;
+  /** How far out it lies in the picture. Under 4, the picture ends before the quiet zone: what follows is unknown. */
+  seen: number;
 }
 
 /** How far one stress axis goes before the code stops reading. */

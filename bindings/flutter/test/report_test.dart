@@ -338,6 +338,35 @@ void main() {
       expect(occurrences.map((o) => o.redRatio).toList(), [0.631, 0.0, null]);
     });
 
+    test('what the picture shows of a copy, or null where it was not read', () {
+      final r = report(
+        ',"occurrences":['
+        '{"geometry":{"kind":"quad","points":[{"x":8,"y":4},{"x":108,"y":4},{"x":108,"y":104},{"x":8,"y":104}],"reader":"rxing"},'
+        '"surface":{"light_on_dark":true,"dark_reflectance":0.007,"light_reflectance":1.0,'
+        '"quiet_zone":[{"clear":1,"seen":1},{"clear":1.5,"seen":4},{"clear":4,"seen":4},{"clear":2.3,"seen":2.3}]}},'
+        '{"geometry":{"kind":"unavailable","points":[],"reader":null}}]',
+        bare,
+      );
+      final occurrences = r.detections.single.occurrences!;
+      final surface = occurrences[0].surface!;
+      expect(surface.lightOnDark, isTrue);
+      expect(surface.darkReflectance, 0.007);
+      expect(surface.lightReflectance, 1.0);
+      expect(surface.quietZone.map((s) => s.clear).toList(), [
+        1.0,
+        1.5,
+        4.0,
+        2.3,
+      ]);
+      expect(surface.quietZone.map((s) => s.seen).toList(), [
+        1.0,
+        4.0,
+        4.0,
+        2.3,
+      ]);
+      expect(occurrences[1].surface, isNull);
+    });
+
     test('unavailable has no reader; a newer kind reads as unknown', () {
       final r = report(
         ',"occurrences":['

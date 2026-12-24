@@ -68,7 +68,30 @@ expression: full_report()
             ],
             "reader": "rqrr"
           },
-          "red_ratio": 0.631
+          "red_ratio": 0.631,
+          "surface": {
+            "light_on_dark": false,
+            "dark_reflectance": 0.012,
+            "light_reflectance": 0.956,
+            "quiet_zone": [
+              {
+                "clear": 4.0,
+                "seen": 4.0
+              },
+              {
+                "clear": 1.5,
+                "seen": 4.0
+              },
+              {
+                "clear": 2.3,
+                "seen": 2.3
+              },
+              {
+                "clear": 4.0,
+                "seen": 4.0
+              }
+            ]
+          }
         }
       ]
     }

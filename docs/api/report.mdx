@@ -183,7 +183,16 @@ Machine-readable mirrors — load these directly in tools and agents:
   red on white, and over `1` when the dark part holds more red. It is an
   estimate from the red channel of the picture, not a measure of ink: a deep
   red ink can look dark on a screen, so a low number proves nothing about a
-  print. The key is absent when nothing was measured. Rules:
+  print. The key is absent when nothing was measured.
+
+  A `quad` of a QR Code can also have a `surface`, what the picture shows
+  there: `light_on_dark`, the reflectance of its two tones
+  (`dark_reflectance`, `light_reflectance`, from 0 to 1), and its
+  `quiet_zone`, one `{ clear, seen }` for each side from the top clockwise, in
+  modules up to 4. `clear` is how far out the space keeps the tone of the
+  ground, and `seen` how far out it lies in the picture: a picture cut one
+  module after the code says `1` and `1`. These are numbers, not grades, and a
+  picture does not say what a verifier would measure of a print. Rules:
   [`spec/01-report.md` § Occurrences](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md).
 </ResponseField>
 
