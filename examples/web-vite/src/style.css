@@ -465,6 +465,9 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
 /* The three searches stay on one line on the narrowest phones, in every language. */
 @media (max-width: 23.5rem) {
   .segments span { padding-inline: 0.5rem; font-size: 0.875rem; }
+  /* The name alone beside the logo: the picture and its button stay in the first window. */
+  .brand > span > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .menu-button { padding-inline: 0.75rem; }
 }
 @media (min-width: 48rem) {
   .cards { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }

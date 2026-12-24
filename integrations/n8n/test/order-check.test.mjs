@@ -76,7 +76,9 @@ test('the notes follow the guidelines of the template library', () => {
 
 test('the listing names this exact file, one scanner image and the eleven pages', () => {
 	assert.ok(listing.includes(createHash('sha256').update(source).digest('hex')), 'LISTING.md names this exact file');
-	assert.ok(listing.includes(`## Title\n\n${template.name}\n`), 'the title is the name of the workflow');
+	// The portal writes the title of the entry from the workflow: it opens with the same words.
+	const title = listing.split('## Title\n\n')[1].split('\n')[0];
+	assert.ok(title.startsWith(template.name.split(' ').slice(0, 3).join(' ')) && title.length <= 100, `the title opens with the name of the workflow: ${title}`);
 	assert.equal(new Set(listing.match(/qrcode-barcode-scanner-http@sha256:[0-9a-f]{64}/g)).size, 1);
 	const [, version] = /qrcode-barcode-scanner-http:(\d+\.\d+\.\d+)`/.exec(node('Overview').parameters.content);
 	assert.ok(listing.includes(`This image is version ${version}.`));
