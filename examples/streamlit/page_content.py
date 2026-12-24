@@ -20,9 +20,9 @@ from urllib.parse import quote, urlencode
 LANGUAGES = {
     "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
     "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
-    "ar": "العربية", "cs": "Čeština", "hu": "Magyar", "nl": "Nederlands", "pl": "Polski", "ro": "Română",
-    "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe", "el": "Ελληνικά", "uk": "Українська", "he": "עברית",
-    "th": "ไทย", "zh-tw": "繁體中文",
+    "ar": "العربية", "cs": "Čeština", "da": "Dansk", "hu": "Magyar", "nl": "Nederlands", "pl": "Polski",
+    "ro": "Română", "fi": "Suomi", "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe", "el": "Ελληνικά",
+    "uk": "Українська", "he": "עברית", "hi": "हिन्दी", "th": "ไทย", "zh-tw": "繁體中文",
 }
 RIGHT_TO_LEFT = {"ar", "he"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
@@ -132,16 +132,19 @@ BANNERS = {
     "ru": shared("ru-RU"),
     "ar": shared("ar-AE"),
     "cs": shared("cs-CZ"),
+    "da": shared("da-DK"),
     "hu": shared("hu-HU"),
     "nl": shared("nl-NL"),
     "pl": shared("pl-PL"),
     "ro": shared("ro-RO"),
+    "fi": shared("fi-FI"),
     "sv": shared("sv-SE"),
     "vi": shared("vi-VN"),
     "tr": shared("tr-TR"),
     "el": shared("el-GR"),
     "uk": shared("uk-UA"),
     "he": shared("he-IL"),
+    "hi": shared("hi-IN"),
     "th": shared("th-TH"),
     "zh-tw": shared("zh-TW"),
 }

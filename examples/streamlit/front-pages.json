@@ -12,6 +12,12 @@
   "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.cs.md#časté-otázky",
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.cs.md#příkazový-řádek"
  },
+ "da": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.da.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.da.md#understøttede-formater",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.da.md#ofte-stillede-spørgsmål",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.da.md#kommandolinjen"
+ },
  "de": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md",
   "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md#unterstützte-formate",
@@ -32,6 +38,12 @@
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#línea-de-comandos",
   "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/es"
  },
+ "fi": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fi.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fi.md#tuetut-muodot",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fi.md#usein-kysyttyä",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fi.md#komentorivi"
+ },
  "fr": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md",
   "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md#formats-reconnus",
@@ -44,6 +56,12 @@
   "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.he.md#סוגי-הקודים-הנתמכים",
   "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.he.md#שאלות-נפוצות",
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.he.md#שורת-הפקודה"
+ },
+ "hi": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hi.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hi.md#कौन-से-फ़ॉर्मैट-पढ़े-जाते-हैं",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hi.md#अक्सर-पूछे-जाने-वाले-सवाल",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hi.md#कमांड-लाइन"
  },
  "hu": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hu.md",

@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "fi",
+    "folder": "fi",
+    "name": "Suomi",
+    "site": "fi-FI",
+    "og": "fi_FI",
+    "label": "Kieli",
+    "more": "Lisää kieliä"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/fi-FI",
+    "qr_scanner": "https://qrcode-ai.com/fi-FI/qr-koodinlukija",
+    "bc_scanner": "https://qrcode-ai.com/fi-FI/viivakoodinlukija",
+    "qr_app": "https://qrcode-ai.com/fi-FI/qr-koodinlukija/app",
+    "bc_app": "https://qrcode-ai.com/fi-FI/viivakoodinlukija/app",
+    "qr_create": "https://qrcode-ai.com/fi-FI/qr-koodi-generaattori",
+    "bc_create": "https://qrcode-ai.com/fi-FI/viivakoodigeneraattori",
+    "qr_guides": "https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations",
+    "bc_guides": "https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations"
+  },
+  "meta": {
+    "title": "Viivakoodinlukija ja QR-koodinlukija kuville | QR Code AI",
+    "description": "Ilmainen viivakoodinlukija selaimessa: lue viivakoodi tai QR-koodi valokuvasta tai kuvakaappauksesta. Avointa lähdekoodia, ja kuva pysyy omalla laitteellasi.",
+    "share": "Lue viivakoodi tai QR-koodi valokuvasta tai kuvakaappauksesta suoraan selaimessa. Ilmainen, avointa lähdekoodia, eikä kuvaa lähetetä palvelimelle.",
+    "image": "Sivu lukemisen jälkeen: paketin osoitelapussa on kehys QR-koodin ja viivakoodin ympärillä, ja kummankin koodin teksti näkyy omalla kortillaan",
+    "app": "Avoimen lähdekoodin demo, joka lukee selaimessa kuvan kaikki viivakoodit ja QR-koodit. Kuva pysyy laitteella.",
+    "features": [
+      "Viivakoodin lukeminen kuvasta",
+      "QR-koodin lukeminen kuvasta",
+      "Monta koodia yhdestä kuvasta",
+      "Toimii selaimessa, kuvaa ei lähetetä palvelimelle"
+    ]
+  },
+  "header": {
+    "by": "tekijä QR Code AI",
+    "button": "Valikko",
+    "label": "Lukijan sivut",
+    "menu": [
+      "[QR-koodinlukija](qr_scanner)",
+      "[Viivakoodinlukija](bc_scanner)",
+      "[Ohjeet](qr_guides)",
+      "[Paketit](#packages)",
+      "[Lähdekoodi](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Viivakoodinlukija ja QR-koodinlukija kuville",
+    "text": "Tämä viivakoodinlukija on avointa lähdekoodia ja lukee myös QR-koodit suoraan selaimessa. Kuva pysyy omalla laitteellasi."
+  },
+  "scanner": {
+    "label": "Lukija",
+    "empty": "Vedä kuva tähän",
+    "drop": "Pudota kuva, niin se luetaan",
+    "choose": "Valitse kuva",
+    "paste": "Liitä",
+    "hint": "PNG, JPEG, WebP tai GIF. Voit pudottaa kuvan mihin tahansa kohtaan sivua.",
+    "gallery": "Kokeilukuvat",
+    "result": "Tulos",
+    "search": "Tila",
+    "frame": "Nopein",
+    "fast": "Nopea",
+    "full": "Perusteellinen",
+    "report": "Koko raportti (JSON)",
+    "reportLabel": "Koko raportti",
+    "compare": "Vertaa kolmea tilaa tällä kuvalla",
+    "compareHint": "Kun avaat tämän osan, kuva luetaan kolme kertaa.",
+    "codes": "Luetut koodit",
+    "time": "Aika"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Paketti",
+      "name": "kuva paketista",
+      "alt": "Keltainen paketti ylhäältä kuvattuna keltaisella pöydällä, suljettu koboltinsinisellä teipillä. Osoitelapussa on sininen QR-koodi keltaisella pohjalla ja leveä viivakoodi, ja vieressä on avoin laatikko sitruunoita.",
+      "about": "Sitruunapaketin osoitelappu. QR-koodissa on lyhyt linkki QR Code AI:n sivulle, viivakoodissa varastonumero."
+    },
+    "concert": {
+      "label": "Konsertti",
+      "name": "kuva konserttijulisteesta",
+      "alt": "Kehystetty konserttijuliste yöllä märällä violetilla kaakeliseinällä: värillisestä lasista tehty aalto laskevan auringon edessä, iso QR-koodi lippuja varten ja vaaleanpunaisia neonvalojen heijastuksia kadulla.",
+      "about": "Konserttijuliste kadulla. Sanojen ”Tickets here” (liput täältä) vieressä oleva QR-koodi avaa QR-koodinlukijan."
+    },
+    "drink": {
+      "label": "Limu",
+      "name": "kuva limutölkistä",
+      "alt": "Kylmä limutölkki korallinpunaisella pohjalla halkaistujen veriappelsiinien ja jäiden keskellä. Etiketissä naurava kettu halaa appelsiinin puolikasta, vieressä on viivakoodi.",
+      "about": "Veriappelsiinilimun tölkki. Sen viivakoodi on kolmetoistanumeroinen EAN-13, kuten kaupan tuotteissa."
+    },
+    "cafe": {
+      "label": "Kahvila",
+      "name": "kuva kahvilasta",
+      "alt": "Oranssi pöytäkortti, jossa on iso ruskea QR-koodi, kahvilan aurinkoisella pöydällä. Vieressä on maitokahvi, croissant ja oranssi leinikki meripihkanvärisessä maljakossa. Kortissa lukee ”Scan for the menu”.",
+      "about": "Kahvilan pöydällä oleva kortti, jossa lukee ”Scan for the menu” (skannaa ruokalista). Sen QR-koodi avaa QR-koodigeneraattorin."
+    },
+    "boarding": {
+      "label": "Lento",
+      "name": "kuva tarkastuskortista",
+      "alt": "Demo Airin valko-oranssi tarkastuskortti, lähtöpaikka SUN ja kohde SEA, keltaisessa kannassa Aztec-koodi. Kortti on punaisen passikotelon päällä koboltinsinisellä pohjalla, vieressä meripihkanväriset aurinkolasit ja vaaleansininen huivi.",
+      "about": "Tarkastuskortti lentoyhtiöltä, jota ei ole olemassa. Aztec-koodissa on lennon numero ja istumapaikka."
+    },
+    "skincare": {
+      "label": "Voide",
+      "name": "kuva voiteesta",
+      "alt": "Korkea vaaleanpunainen kosmetiikkapakkaus, jossa on paperista leikattu pioni ja tumma neliönmuotoinen Data Matrix -koodi, kiiltävällä vaaleanpunaisella pinnalla. Vieressä on vaaleanpunainen putkilo, avoin voidepurkki ja kukkiva pioni.",
+      "about": "Pionivoiteen pakkaus. Pienessä neliönmuotoisessa koodissa on tuotenumero ja eränumero."
+    },
+    "museum": {
+      "label": "Museo",
+      "name": "kuva museosta",
+      "alt": "Valkoinen kyltti, jossa lukee ”Room 4”, gallerian turkoosilla seinällä. Kyltissä on pyöristetty sininen QR-koodi, jonka keskellä on QR Code AI:n logo, ja vieressä on veistos korallinpunaisista, keltaisista ja sinisistä silmukoista.",
+      "about": "Salin 4 kyltti museon seinällä. QR-koodi, jonka keskellä on logo, avaa viivakoodinlukijan."
+    },
+    "market": {
+      "label": "Tori",
+      "name": "kuva torilta",
+      "alt": "Vihreä toripöytä ylhäältä kuvattuna: limettejä, basilikaa, parsaa, salaatti ja retiisi viiden koodin ympärillä. Viivakoodi on limetin tarrassa, QR-koodi peston lapussa, Data Matrix punaisessa basilikakortissa, ja kuitissa on vielä yksi viivakoodi ja Aztec-koodi.",
+      "about": "Viisi koodia yhdessä kuvassa: hintatarra, lappu, laatikon kortti ja kuitti."
+    },
+    "coffee": {
+      "label": "Ei koodia",
+      "name": "kuva kahvista",
+      "alt": "Maitokahvi ja croissant kahvilan aurinkoisella pöydällä, kuvassa ei ole koodia.",
+      "about": "Kahvi, croissant eikä mitään luettavaa. Lukija vastaa, ettei koodia löytynyt."
+    }
+  },
+  "samples": {
+    "title": "Mitä kokeilukuvissa on",
+    "text": "Paina kuvaa, niin se luetaan sivun yläosassa. Jokaisen kuvan vieressä on tarkka teksti, jonka lukija siitä saa."
+  },
+  "how": {
+    "title": "Näin luet QR-koodin tai viivakoodin kuvasta",
+    "giveTitle": "Anna lukijalle kuva",
+    "give": "Valitse valokuva tai kuvakaappaus, liitä se näppäimillä Ctrl+V tai pudota se mihin tahansa kohtaan sivua.",
+    "seeTitle": "Katso, mitä löytyi",
+    "see": "Jokainen viivakoodi ja QR-koodi saa kuvaan kehyksen sekä kortin, jossa on koodin muoto ja tarkka teksti.",
+    "useTitle": "Käytä tekstiä",
+    "use": "Kopioi se tai avaa verkko-osoite. Kortti näyttää etukäteen, mille sivustolle osoite vie, eikä mikään avaudu itsestään."
+  },
+  "families": {
+    "title": "Viivakoodit ja QR-koodit, jotka se lukee",
+    "qr": {
+      "name": "QR-koodit",
+      "formats": "QR-koodi, Micro QR, suorakulmainen Micro QR (rMQR)",
+      "alt": "QR-koodi paketin osoitelapussa"
+    },
+    "matrix": {
+      "name": "Muut 2D-koodit",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Data Matrix -koodi voidepakkauksessa"
+    },
+    "retail": {
+      "name": "Kauppa",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Viivakoodi limutölkissä"
+    },
+    "other": {
+      "name": "Muut viivakoodit",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Viivakoodi paketin osoitelapussa"
+    },
+    "text": "Samassa kuvassa olevat eri muotojen koodit tulevat yhteen raporttiin. [Tuettujen muotojen luettelo](supported) kertoo tunnetut rajoitukset."
+  },
+  "privacy": {
+    "title": "Kuva pysyy sinulla",
+    "uploadTitle": "Kuvaa ei lähetetä",
+    "upload": "Selain lataa sivun mukana lukijan, joka on WebAssembly-moduuli. Kuva luetaan omalla laitteellasi.",
+    "trackerTitle": "Ei tiliä, ei seurantaa",
+    "tracker": "Sinun ei tarvitse rekisteröityä. Sivu ei kerää kävijätietoja eikä lataa komentosarjoja tai fontteja muilta sivustoilta.",
+    "openTitle": "Mikään ei avaudu itsestään",
+    "open": "Kaikki, mitä koodi sisältää, näytetään tekstinä. Sivu ei avaa verkko-osoitteita puolestasi eikä hae niistä esikatselua."
+  },
+  "add": {
+    "title": "Lisää lukija omalle sivullesi",
+    "text": "Tämä sivu käyttää npm-pakettia [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) workerissa. Asenna se ja lue tiedosto neljällä koodirivillä.",
+    "guides": "[QR-koodinlukijan ohjeet](qr_guides) ja [viivakoodinlukijan ohjeet](bc_guides) näyttävät, missä voit käyttää sitä. Englanniksi on tarjolla [selainopas](tutorial), jossa rakennetaan lukijasivu vaihe vaiheelta, ja [tämän sivun lähdekoodi](page_source), pieni Vite-projekti, jonka voit kopioida.",
+    "fold": "Näytä koodi",
+    "terminal": "Pääte",
+    "logs": "Paketin kuvasta konsoliin tulostuu:"
+  },
+  "packages": {
+    "title": "Sama lukija omalla ohjelmointikielelläsi",
+    "fold": "Näytä paketit",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) npm:ssä (englanniksi)",
+    "python": "[`qrcode-barcode-scanner`](pypi) PyPI:ssä (englanniksi)",
+    "rust": "[`qrcode-barcode-scanner`](crates) crates.io:ssa (englanniksi)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (englanniksi), asennetun qrscan-komennon kautta",
+    "php": "[`qrcode-barcode-scanner-php`](php) (englanniksi), asennetun qrscan-komennon kautta",
+    "commandTitle": "Komentorivi",
+    "command": "[`qrscan`](command_line) macOS:lle, Linuxille ja Windowsille"
+  },
+  "more": {
+    "title": "Lue koodi kameralla tai tee testikoodi",
+    "cards": [
+      {
+        "title": "Lue kameralla",
+        "rows": [
+          "[QR-koodinlukija verkossa](qr_scanner)",
+          "[Viivakoodinlukija verkossa](bc_scanner)",
+          "[Sovellus QR-koodien lukemiseen](qr_app)",
+          "[Sovellus viivakoodien lukemiseen](bc_app)"
+        ]
+      },
+      {
+        "title": "Tee koodi",
+        "rows": [
+          "[QR-koodigeneraattori](qr_create) linkille, wifi-verkolle tai yhteystiedolle",
+          "[Viivakoodigeneraattori](bc_create) EAN-, UPC- ja Code 128 -koodeille"
+        ]
+      },
+      {
+        "title": "Lue lisää",
+        "rows": [
+          "[Näin lisäät QR-koodinlukijan](qr_guides)",
+          "[Näin lisäät viivakoodinlukijan](bc_guides)",
+          "[QR Code AI](home), etusivu ja kaikki työkalut"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Usein kysyttyä",
+    "list": [
+      {
+        "question": "Lähetetäänkö kuvani palvelimelle?",
+        "answer": "Ei. Lukija on WebAssembly-moduuli, joka toimii tällä sivulla, ja selain lukee kuvan omassa muistissaan. Sivu ei lähetä kuvaa eikä sen koodeja minnekään."
+      },
+      {
+        "question": "Voiko QR-koodin lukea kuvakaappauksesta tai valokuvasta?",
+        "answer": "Kyllä. Valitse tiedosto, liitä se näppäimillä Ctrl+V tai pudota se sivulle. PNG-, JPEG-, WebP- ja GIF-kuvat käyvät 32\u00a0MiB:n kokoon asti, myös kuvat, jotka puhelin on tallentanut kyljelleen."
+      },
+      {
+        "question": "Lukeeko se monta koodia samasta kuvasta?",
+        "answer": "Kyllä. Eri muotojen QR-koodit ja viivakoodit luetaan yhdellä kertaa, ja jokainen saa oman korttinsa ja paikkansa kuvassa."
+      },
+      {
+        "question": "Mitä teen, jos koodia ei löydy?",
+        "answer": "Valitse tila Perusteellinen, se etsii eniten. Kokeile sitten terävämpää tai lähempää otettua kuvaa, jossa näkyy [tyhjä reunus koodin ympärillä](quiet_zone) (englanninkielinen sivu)."
+      },
+      {
+        "question": "Onko luetun linkin avaaminen turvallista?",
+        "answer": "Sivu näyttää koko osoitteen ja sivuston, jolle se vie. Linkki avautuu vasta, kun painat Avaa. Sivu ei tarkista, mitä osoitteen takana on, joten lue osoite ensin."
+      },
+      {
+        "question": "Voinko käyttää lukijaa kaupallisessa tuotteessa?",
+        "answer": "Kyllä. Lukija on avointa lähdekoodia. Tämän sivun npm-paketilla on MIT- ja Apache-2.0-lisenssit, ja molemmat sallivat kaupallisen käytön, kun säilytät lisenssitekstit."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Kysy tekoälyltä ja katso, mitä täällä toimii",
+    "title": "Kysy tekoälyltä",
+    "text": "ChatGPT, Claude, Grok ja Perplexity avautuvat tätä sivua koskevan kysymyksen kanssa. Jos käytät Geminiä, Copilotia, DeepSeekiä, Meta AI:ta tai Qweniä, liitä siihen alla oleva teksti. Saatat joutua kirjautumaan. Vertaa vastausta dokumentaatioon.",
+    "copy": "Kopioi kysymys pelkkänä tekstinä",
+    "select": "Valitse koko teksti ja liitä se tekoälyavustajaasi.",
+    "prompt": "Miten lisään tämän selaimessa toimivan QR-koodien ja viivakoodien lukijan omalle verkkosivulleni? Kyse on QR Code & Barcode Scannerin demosivusta, joka on avointa lähdekoodia ja jonka julkaisee QR Code AI. Taustatiedot (tarkista ne lähteistä): sivu lukee QR-koodin tai viivakoodin kuvasta selaimessa. WebAssembly-moduuli purkaa kuvan laitteella, eikä kuvaa koskaan lähetetä palvelimelle. Puretut linkit näytetään tekstinä, eivätkä ne avaudu itsestään. Lue ensin alla olevat julkiset sivut ja viittaa niihin; kerro, jos sivu ei ole saatavilla tai jotain ei voi tarkistaa. Anna lyhin toimiva esimerkki ja tulos, joka minun pitäisi nähdä, ja sen jälkeen rajoitukset ja lisenssi. Älä keksi asennuskomentoja, mittaustuloksia tai vertailuja. Vastaa suomeksi. Julkiset lähteet:"
+  },
+  "runs": {
+    "title": "Mitä tällä sivulla toimii",
+    "name": "Npm-paketti",
+    "version": "Paketin versio",
+    "module": "WASM-tiedoston SHA-256",
+    "engine": "Moottorin versio",
+    "waiting": "ei vielä ladattu",
+    "text": "Nimi, versio ja SHA-256 tulevat asennetusta paketista. Moottorin version kertoo moduuli, joka toimii tällä sivulla."
+  },
+  "footer": {
+    "license": "Lukijan moottorilla eli npm-paketilla `@qrcode-ai-com/qrcode-barcode-scanner-wasm` on MIT- ja Apache-2.0-lisenssit. [MIT-lisenssi](license_mit), [Apache-lisenssi 2.0](license_apache) ja [GS1-ilmoitus](license_notice) ovat sivun mukana englanniksi.",
+    "makers": "QR Code & Barcode Scanner on avointa lähdekoodia. Sen tekivät [QR Code AI](home) -palvelua varten Thibaut Mélen ja Nicolas Cella, SuperNovae Studio.",
+    "marks": "Ohjelmointikielten ja tuotteiden nimet kuuluvat omistajilleen, eivätkä ne tarkoita, että omistajat tukevat tätä sivua.",
+    "languages": "Tämä sivu muilla kielillä"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR-koodi",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Lukijaa ladataan…",
+    "waiting": "Seuraavana: {name}.",
+    "ready": "Valmis lukemaan",
+    "readyHint": "Paina kuvaa tai valitse oma kuvasi.",
+    "scanning": "Luetaan…",
+    "searching": {
+      "frame": "Nopein tila, {name}.",
+      "fast": "Nopea tila, {name}.",
+      "full": "Perusteellinen tila, {name}."
+    },
+    "searches": {
+      "frame": "Kevyin haku, kameran kuville.",
+      "fast": "Etsii enemmän kuin Nopein ja pisteyttää ensimmäisen koodin.",
+      "full": "Etsii eniten ja pisteyttää ensimmäisen koodin."
+    },
+    "found": {
+      "one": "{count} koodi löytyi",
+      "other": "{count} koodia löytyi"
+    },
+    "none": "Koodia ei löytynyt",
+    "unlisted": "Ei koodeja luettelossa",
+    "where": "Kuva: {name}. Aika: {time}.",
+    "whereSized": "Kuva: {name}, {width} × {height} pikseliä. Aika: {time}.",
+    "stopped": "Kuva: {name}. Lukeminen pysähtyi ennen loppua, joten kuvassa voi yhä olla koodi.",
+    "maybeMore": "Kuvassa voi olla lisää koodeja.",
+    "next": {
+      "title": "Kokeile seuraavaksi",
+      "frame": "Nopein tila ei kokeile kaikkea.",
+      "fast": "Nopea tila ei kokeile kaikkea.",
+      "thorough": "Lue perusteellisesti",
+      "closer": "Ota kuva lähempää, suoraan edestä ja ilman heijastuksia, ja jätä koodin ympärille tyhjä reunus.",
+      "another": "Valitse toinen kuva",
+      "guide": "Lue kuvallinen opas: ",
+      "guideName": "Miksi QR-koodia tai viivakoodia ei saa luettua",
+      "guideEnd": " (englanniksi).",
+      "sample": "Katso, mitä lukeminen näyttää kuvasta, jossa on kaksi koodia.",
+      "scan": "Lue kuva: {name}"
+    },
+    "kinds": {
+      "url": "Verkko-osoite",
+      "wifi": "Wifi-verkko",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Sisäinen numero",
+      "product": "Tuotenumero",
+      "gs1": "GS1-tiedot",
+      "contact": "Yhteystieto",
+      "event": "Kalenteritapahtuma",
+      "email": "Sähköposti",
+      "sms": "Tekstiviesti",
+      "tel": "Puhelinnumero",
+      "geo": "Sijainti",
+      "payment": "Maksuosoite",
+      "text": "Teksti",
+      "none": "Ei tekstiä"
+    },
+    "fields": {
+      "network": "Verkko",
+      "password": "Salasana",
+      "security": "Suojaus",
+      "hidden": "Piilotettu verkko",
+      "yes": "kyllä",
+      "gtin": "GTIN",
+      "check": "Tarkistus",
+      "name": "Nimi",
+      "phone": "Puhelin",
+      "email": "Sähköposti",
+      "address": "Osoite",
+      "to": "Vastaanottaja",
+      "subject": "Aihe",
+      "message": "Viesti",
+      "number": "Numero",
+      "latitude": "Leveysaste",
+      "longitude": "Pituusaste",
+      "scheme": "Tyyppi",
+      "amount": "Summa"
+    },
+    "elements": {
+      "10": "Erä",
+      "11": "Valmistettu, vvkkpp",
+      "15": "Parasta ennen, vvkkpp",
+      "17": "Viimeinen käyttöpäivä, vvkkpp",
+      "21": "Sarjanumero"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Numero on yksilöllinen vain yhden alueen sisällä.",
+      "company": "Numero on yksilöllinen vain yhden yrityksen sisällä."
+    },
+    "places": {
+      "one": "{count} kohdassa kuvassa.",
+      "other": "{count} kohdassa kuvassa."
+    },
+    "noText": "Tässä koodissa ei ole tekstiä.",
+    "line": "Kuvan viiva näyttää, mistä kohdasta lukija luki viivakoodin.",
+    "dots": "Kuvan pisteet ovat lukijan mittaamia kohtia. Se ei voinut varmistaa tämän koodin reunaa.",
+    "tag": "Koodi {code}: siirry sen korttiin",
+    "open": "Avaa {host}",
+    "newTab": " uudessa välilehdessä",
+    "quality": "Lukemisen laatu: {value}/100, {grade}",
+    "grades": {
+      "excellent": "erinomainen",
+      "good": "hyvä",
+      "acceptable": "hyväksyttävä",
+      "fair": "heikko",
+      "poor": "huono"
+    },
+    "copy": "Kopioi",
+    "copyAll": "Kopioi kaikki",
+    "copied": "Kopioitu",
+    "notCopied": "Ei kopioitu",
+    "copyRefused": "Selain ei sallinut kopiointia. Teksti on valittu: kopioi se näppäimistöllä.",
+    "copies": {
+      "text": " teksti",
+      "code": " koodin {number} teksti",
+      "network": " verkon nimi",
+      "password": " salasana",
+      "install": " asennuskomento",
+      "snippet": " esimerkkikoodi"
+    },
+    "saidCopied": {
+      "text": "Teksti on kopioitu.",
+      "code": "Koodin {number} teksti on kopioitu.",
+      "network": "Verkon nimi on kopioitu.",
+      "password": "Salasana on kopioitu.",
+      "install": "Asennuskomento on kopioitu.",
+      "snippet": "Esimerkkikoodi on kopioitu."
+    },
+    "chosenAlt": "Valittu kuva: {name}",
+    "pasted": "liitetty kuva",
+    "clipboardEmpty": "Leikepöydällä ei ole kuvaa. Kopioi kuva ja liitä se sitten tähän.",
+    "clipboardRefused": "Selain ei antanut käyttää leikepöytää. Paina Ctrl+V tai Macissa ⌘V.",
+    "tooLarge": "Kuva on liian suuri",
+    "tooLargeHint": "{name} on yli 32\u00a0MiB. Valitse pienempi kuva.",
+    "fileUnread": "Tiedostoa ei voitu lukea",
+    "fileUnreadHint": "{name}: tiedostoa ei voitu lukea. Valitse se uudelleen.",
+    "pictureUnread": "Kuva ei latautunut",
+    "pictureUnreadHint": "Mitään ei luettu, koska {cause}. Lataa sivu uudelleen tai valitse oma kuvasi.",
+    "causes": {
+      "unreachable": "kuvan osoite ei vastannut",
+      "status": "palvelin vastasi HTTP {status}",
+      "type": "palvelin ei lähettänyt kuvaa",
+      "changed": "palvelin lähetti toisen tiedoston"
+    },
+    "notLoaded": "Lukija ei latautunut",
+    "notLoadedHint": "Mitään ei luettu. Lataa sivu uudelleen.",
+    "noWorker": "Lukijan worker ei käynnistynyt.",
+    "refused": "Tätä tiedostoa ei voi lukea",
+    "refusals": {
+      "QRS-001": "{name} ei ole kuva, jonka lukija voi avata. Valitse PNG-, JPEG-, WebP- tai GIF-tiedosto. ({code})",
+      "QRS-002": "{name}: kuva on liian leveä tai liian korkea lukijalle. Valitse pienempi kuva. ({code})",
+      "QRS-003": "{name}: kuvassa on liikaa pikseleitä lukijalle. Valitse pienempi kuva. ({code})"
+    },
+    "refusedOther": "{name}: tiedostoa ei hyväksytty. {message} ({code})",
+    "fault": "Lukija pysähtyi",
+    "faultHint": "Lukija pysähtyi kesken lukemisen. Kuva: {name}. Lataa sivu uudelleen ennen seuraavaa kuvaa. ({message})",
+    "comparing": "Luetaan jokaisessa tilassa: {name}…",
+    "compareNone": "ei yhtään",
+    "compared": "Luetut koodit ja kunkin lukukerran kesto tällä laitteella. Kuva: {name}.",
+    "compareStopped": "Vertailu pysähtyi: {message}"
+  }
+}
