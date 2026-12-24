@@ -328,6 +328,6 @@ Podrobna dokumentacija je v angleščini: [vodnik z vajami](https://qrcode-ai-co
 
 Imate kodo, ki se ne prebere? Odprite [prijavo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) s fotografijo in različico, ki jo uporabljate. Varnostne ranljivosti prijavite po [varnostnih pravilih](../../SECURITY.md) (v angleščini).
 
-Izvorna koda projekta je pod [licenco MIT](../../LICENSE), paketi, ki vsebujejo pogon, pa pod `MIT AND Apache-2.0`. Lahko jih uporabljate, spreminjate in razširjate, tudi v plačljivem izdelku, če ohranite besedila licenc. [Vodnik po licencah](../../LICENSING.md) (v angleščini) obravnava vsak paket.
+Izvorna koda projekta je pod [licenco MIT](../../LICENSE), paketi, ki vsebujejo pogon, pa pod `MIT AND Apache-2.0 AND ISC`. Lahko jih uporabljate, spreminjate in razširjate, tudi v plačljivem izdelku, če ohranite besedila licenc. [Vodnik po licencah](../../LICENSING.md) (v angleščini) obravnava vsak paket.
 
 <sub>Imena in logotipi jezikov ter orodij pripadajo njihovim lastnikom. Tu le označujejo orodje in ne pomenijo partnerstva. Znamke, dogodek in cene na slikah so izmišljeni.</sub>

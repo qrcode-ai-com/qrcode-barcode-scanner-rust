@@ -1,3 +1,9 @@
+## Unreleased
+
+* The package is `MIT AND Apache-2.0 AND ISC`: `LICENSE` adds the ISC text of
+  quirc, from which parts of the QR code search derive, so pub.dev names the
+  three licenses.
+
 ## 0.14.2
 
 * The example app opens on the photo of a parcel, whose label holds a QR code

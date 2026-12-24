@@ -20,9 +20,10 @@ const EXAMPLE_FILES = ["headless.html", "headless.js", "camera.html", "camera.js
 pkg.name = "@qrcode-ai-com/qrcode-barcode-scanner-wasm";
 pkg.description =
   "QR code scanner and barcode reader for the browser, in JavaScript, from an image or the camera: QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more. WebAssembly, on the device, with TypeScript types.";
-// The module holds the engine: its MIT source and its Apache-2.0 parts, the GS1 Barcode Syntax
-// Dictionary and the reader code derived from rxing (LICENSING.md).
-pkg.license = "MIT AND Apache-2.0";
+// The module holds the engine: its MIT source, its Apache-2.0 parts (the GS1 Barcode Syntax
+// Dictionary and the reader code derived from rxing) and its ISC part, the QR code search derived
+// from quirc (LICENSING.md).
+pkg.license = "MIT AND Apache-2.0 AND ISC";
 pkg.homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript";
 pkg.repository = {
   type: "git",

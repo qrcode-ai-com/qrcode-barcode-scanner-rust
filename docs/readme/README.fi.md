@@ -328,6 +328,6 @@ Tarkempi dokumentaatio on englanniksi: [opas harjoituksineen](https://qrcode-ai-
 
 Onko sinulla koodi, jota ei saa luettua? Avaa [tiketti](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) ja liitä mukaan kuva ja käyttämäsi versio. Tietoturva-aukosta ilmoitetaan [tietoturvakäytännön](../../SECURITY.md) mukaan (englanniksi).
 
-Projektin lähdekoodi on [MIT-lisenssin](../../LICENSE) alainen, ja moottorin sisältävät paketit ovat lisenssin `MIT AND Apache-2.0` alaisia. Saat käyttää, muokata ja levittää niitä, myös maksullisessa tuotteessa, kunhan säilytät lisenssitekstit. [Lisenssiopas](../../LICENSING.md) (englanniksi) käy läpi jokaisen paketin.
+Projektin lähdekoodi on [MIT-lisenssin](../../LICENSE) alainen, ja moottorin sisältävät paketit ovat lisenssin `MIT AND Apache-2.0 AND ISC` alaisia. Saat käyttää, muokata ja levittää niitä, myös maksullisessa tuotteessa, kunhan säilytät lisenssitekstit. [Lisenssiopas](../../LICENSING.md) (englanniksi) käy läpi jokaisen paketin.
 
 <sub>Kielten ja työkalujen nimet ja logot kuuluvat omistajilleen. Tässä ne vain kertovat, mistä työkalusta on kyse, eivätkä tarkoita kumppanuutta. Kuvien merkit, tapahtuma ja hinnat ovat keksittyjä.</sub>

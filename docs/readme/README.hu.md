@@ -328,6 +328,6 @@ A részletes dokumentáció angol nyelvű: az [útmutató és gyakorlatai](https
 
 Nem olvasható egy kód? Nyisson egy [hibajegyet](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) a fényképpel és a használt verzióval. A biztonsági réseket a [biztonsági szabályzat](../../SECURITY.md) (angolul) szerint jelentse.
 
-A projekt kódja [MIT-licencű](../../LICENSE), a motort tartalmazó csomagoké `MIT AND Apache-2.0`. Használhatja, módosíthatja és továbbadhatja őket, fizetős termékben is, amíg a licencszövegek mellettük maradnak. A [licencútmutató](../../LICENSING.md) (angolul) minden csomagra kitér.
+A projekt kódja [MIT-licencű](../../LICENSE), a motort tartalmazó csomagoké `MIT AND Apache-2.0 AND ISC`. Használhatja, módosíthatja és továbbadhatja őket, fizetős termékben is, amíg a licencszövegek mellettük maradnak. A [licencútmutató](../../LICENSING.md) (angolul) minden csomagra kitér.
 
 <sub>A nyelvek és eszközök neve és logója a tulajdonosaiké. Itt csak az adott eszközt jelölik, és nem jelentenek együttműködést. A képeken látható márkák, az esemény és az árak kitaláltak.</sub>

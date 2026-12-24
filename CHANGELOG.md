@@ -176,6 +176,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `conformant: false` and names each issue. A link whose GS1 data has an issue
   stays out, and so does a link in a symbology that carries none, or a
   compressed one, whose GTIN has no check digit.
+- **Packages that hold the engine declare `MIT AND Apache-2.0 AND ISC`**, not
+  `MIT AND Apache-2.0`. MIT covers the project's source, Apache-2.0 the GS1
+  Barcode Syntax Dictionary and the reader code derived from rxing, and ISC the
+  parts of the QR code search derived from quirc. The Flutter `LICENSE` gains the
+  ISC text, and the Ruby gems list the three identifiers. The crate `qrcode-ai-gs1`,
+  which holds none of the reader code, stays `MIT AND Apache-2.0`.
 
 ### Fixed
 

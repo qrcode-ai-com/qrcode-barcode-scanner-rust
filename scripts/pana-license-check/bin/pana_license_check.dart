@@ -1,4 +1,5 @@
-// Fails unless pub.dev would detect exactly MIT and Apache-2.0 in a package.
+// Fails unless pub.dev would detect exactly MIT, Apache-2.0 and ISC in a
+// package.
 //
 // pub.dev learns a package's licenses from pana, its analyzer. pana reads the
 // one file named LICENSE at the package root: detectLicenseInDir keeps each
@@ -8,16 +9,17 @@
 // license tags. This program calls those same functions, from the pana that
 // pubspec.lock resolves, on one package directory, prints what pana keeps
 // with its confidences and tags, and exits 1 unless the licenses it keeps
-// are exactly MIT and Apache-2.0.
+// are exactly MIT, Apache-2.0 and ISC.
 //
 // It reads local files only: pana's SPDX corpus ships inside the pana
 // package, which `dart run` resolves (a compiled executable would not find
 // it). pana's own license_detector_bin is not used: in pana 0.23.19 it casts
 // its --threshold option string to a double and crashes.
 //
-// pana finds both texts whichever comes first, so the order is not checked
-// here: scripts/stage-flutter-package.py holds the Flutter LICENSE to its
-// exact bytes (the MIT text, a blank line, the Apache-2.0 text).
+// pana finds the texts in any order, so the order is not checked here:
+// scripts/stage-flutter-package.py holds the Flutter LICENSE to its exact
+// bytes (the MIT text, the Apache-2.0 text and the ISC text, with a blank line
+// between two).
 //
 // Usage: dart run bin/pana_license_check.dart <package-directory>
 
@@ -30,7 +32,7 @@ import 'package:pana/src/license_detection/license_detector.dart'
     show detectLicense;
 import 'package:pana/src/tag/license_tags.dart' show LicenseTags;
 
-const expected = {'MIT', 'Apache-2.0'};
+const expected = {'MIT', 'Apache-2.0', 'ISC'};
 
 // The threshold detectLicenseInDir applies; used here only to print the
 // confidence of each match, never to decide.
@@ -77,7 +79,7 @@ Future<void> main(List<String> args) async {
   final missing = expected.difference(found);
   final extra = found.difference(expected);
   if (missing.isEmpty && extra.isEmpty) {
-    stdout.writeln('ok: pana detects ${expected.join(' and ')}');
+    stdout.writeln('ok: pana detects ${expected.join(', ')}');
     return;
   }
   final reasons = [
@@ -89,7 +91,7 @@ Future<void> main(List<String> args) async {
       : '';
   stderr.writeln(
     '${annotation}pana would not record exactly '
-    '${expected.join(' and ')} for this package: ${reasons.join('; ')}',
+    '${expected.join(', ')} for this package: ${reasons.join('; ')}',
   );
   exit(1);
 }

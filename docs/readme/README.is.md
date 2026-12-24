@@ -328,6 +328,6 @@ Einnig er til stuttur leiðarvísir á íslensku: [að skanna QR-kóða eða str
 
 Ertu með kóða sem ekki er hægt að lesa? Opnaðu [mál](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) með myndinni og útgáfunni sem þú notar. Öryggisgalla á að tilkynna samkvæmt [öryggisstefnunni](../../SECURITY.md) (á ensku).
 
-Kóði verkefnisins er með [MIT-leyfi](../../LICENSE) og pakkarnir sem innihalda vélina eru með `MIT AND Apache-2.0`. Þú mátt nota þá, breyta þeim og dreifa þeim, líka í vöru sem kostar, svo lengi sem þú heldur leyfistextunum. [Leyfishandbókin](../../LICENSING.md) (á ensku) fer yfir hvern pakka.
+Kóði verkefnisins er með [MIT-leyfi](../../LICENSE) og pakkarnir sem innihalda vélina eru með `MIT AND Apache-2.0 AND ISC`. Þú mátt nota þá, breyta þeim og dreifa þeim, líka í vöru sem kostar, svo lengi sem þú heldur leyfistextunum. [Leyfishandbókin](../../LICENSING.md) (á ensku) fer yfir hvern pakka.
 
 <sub>Heiti og merki forritunarmála og verkfæra tilheyra eigendum þeirra. Hér sýna þau aðeins hvaða verkfæri um ræðir og þýða ekki að um samstarf sé að ræða. Vörumerkin, viðburðurinn og verðin á myndunum eru uppspuni.</sub>

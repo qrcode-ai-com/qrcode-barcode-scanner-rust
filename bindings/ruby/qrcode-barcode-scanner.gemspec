@@ -25,9 +25,10 @@ Gem::Specification.new do |spec|
                      'PDF417, Code 128, EAN, UPC and more from an image, in process, with the open-source ' \
                      "engine's native library inside the gem. No command to install, no network call, " \
                      'and the JSON report is returned unchanged.'
-  # MIT AND Apache-2.0: the native library holds the MIT engine and its Apache-2.0 parts, both
-  # at once (LICENSE-NOTES.md). RubyGems takes one SPDX identifier per entry, not an expression.
-  spec.licenses = %w[MIT Apache-2.0]
+  # MIT AND Apache-2.0 AND ISC: the native library holds the MIT engine, its Apache-2.0 parts and its
+  # ISC part, all at once (LICENSE-NOTES.md). RubyGems takes one SPDX identifier per entry, not an
+  # expression.
+  spec.licenses = %w[MIT Apache-2.0 ISC]
   spec.homepage = 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk'
   spec.metadata = {
     'homepage_uri' => 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk',

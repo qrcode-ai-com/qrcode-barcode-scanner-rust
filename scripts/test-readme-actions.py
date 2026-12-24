@@ -386,16 +386,18 @@ class ReadmeActions(unittest.TestCase):
         self.assertTrue(all(link.endswith('/docker') for link in canonical_links(path)[2:4]))
         # The page states the license of the program its image runs in its own License section, not
         # the source-license section of the READMEs, and names one version: the 0.11 releases and earlier
-        # were AGPL-3.0-or-later, the 0.12 releases MIT, and from 0.13 the engine holds Apache-2.0 GS1
-        # material, so the program is MIT AND Apache-2.0 (docs/guides/license-history.mdx, LICENSING.md).
+        # were AGPL-3.0-or-later, the 0.12 releases MIT, from 0.13 the engine holds Apache-2.0 GS1
+        # material, so the program is MIT AND Apache-2.0, and later releases add ISC for the QR code
+        # search derived from quirc (docs/guides/license-history.mdx, LICENSING.md).
         self.assertNotIn('qrscan-source-license', text)
         runs = re.search(r'This image runs `qrscan` (\d+\.\d+\.\d+)', text)[1]
         licensed, terms = re.search(
             r'The (\d+\.\d+\.\d+) program in this image is licensed `?([A-Za-z0-9.-]+(?: AND [A-Za-z0-9.-]+)*)`?[.:]',
             text).groups()
         self.assertEqual(runs, licensed)
-        version = tuple(map(int, licensed.split('.')))[:2]
-        expected = ('MIT AND Apache-2.0' if version >= (0, 13)
+        version = tuple(map(int, licensed.split('.')))
+        expected = ('MIT AND Apache-2.0 AND ISC' if version > (0, 14, 2)
+                    else 'MIT AND Apache-2.0' if version >= (0, 13)
                     else 'MIT' if version >= (0, 12) else 'AGPL-3.0-or-later')
         self.assertEqual(terms, expected)
 

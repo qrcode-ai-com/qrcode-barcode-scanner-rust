@@ -16,8 +16,9 @@ name = "qrcode_ai_scanner"
 version = "0.14.2"
 edition = "2021"
 rust-version = "1.95"
-# The library it builds holds the engine: MIT AND Apache-2.0, as the workspace (LICENSING.md).
-license = "MIT AND Apache-2.0"
+# The library it builds holds the engine: MIT AND Apache-2.0 AND ISC, as the workspace
+# (LICENSING.md).
+license = "MIT AND Apache-2.0 AND ISC"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 description = "Flutter and Dart bindings for qrcode-barcode-scanner: read QR codes and barcodes from images and camera frames."
 publish = false

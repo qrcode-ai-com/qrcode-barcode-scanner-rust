@@ -328,6 +328,6 @@ Išsami dokumentacija yra anglų kalba: [vadovas su pratimais](https://qrcode-ai
 
 Turite kodą, kurio nepavyksta nuskaityti? Sukurkite [pranešimą apie problemą](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) su nuotrauka ir nurodykite naudojamą versiją. Apie saugumo spragas praneškite pagal [saugumo taisykles](../../SECURITY.md) (anglų kalba).
 
-Projekto kodui taikoma [MIT licencija](../../LICENSE), o paketams, kuriuose yra variklis, `MIT AND Apache-2.0`. Galite juos naudoti, keisti ir platinti, taip pat ir mokamame produkte, jei išsaugote licencijų tekstus. [Licencijų vadove](../../LICENSING.md) (anglų kalba) aptartas kiekvienas paketas.
+Projekto kodui taikoma [MIT licencija](../../LICENSE), o paketams, kuriuose yra variklis, `MIT AND Apache-2.0 AND ISC`. Galite juos naudoti, keisti ir platinti, taip pat ir mokamame produkte, jei išsaugote licencijų tekstus. [Licencijų vadove](../../LICENSING.md) (anglų kalba) aptartas kiekvienas paketas.
 
 <sub>Kalbų ir įrankių pavadinimai bei logotipai priklauso jų savininkams. Čia jie tik nurodo įrankį ir nereiškia partnerystės. Vaizduose matomi prekių ženklai, renginys ir kainos yra išgalvoti.</sub>

@@ -120,11 +120,12 @@ publishing {
                 )
                 url.set("https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android")
                 licenses {
-                    // One entry, the SPDX expression: the native library holds the MIT engine and
-                    // its Apache-2.0 parts (the GS1 Barcode Syntax Dictionary and the reader code
-                    // derived from rxing). Several entries would read as a choice between them.
+                    // One entry, the SPDX expression: the native library holds the MIT engine, its
+                    // Apache-2.0 parts (the GS1 Barcode Syntax Dictionary and the reader code
+                    // derived from rxing) and its ISC part, the QR code search derived from
+                    // quirc. Several entries would read as a choice between them.
                     license {
-                        name.set("MIT AND Apache-2.0")
+                        name.set("MIT AND Apache-2.0 AND ISC")
                         url.set("https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md")
                     }
                 }

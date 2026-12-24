@@ -4,7 +4,7 @@
 Each target is packed or built locally the way its publish job does it, and
 the resulting archive is read back: the MIT LICENSE text (byte-identical to
 the root copy, where PEP 639 says it is for Python; the Flutter package's
-LICENSE adds the Apache-2.0 text after it), the README, the type
+LICENSE adds the Apache-2.0 and ISC texts after it), the README, the type
 files, the version strings, the file set, and the absence of private or stray
 files. The file set is exact for npm packages and wheels (a Linux wheel may
 add the libraries auditwheel grafts, listed in RECORD); a .crate or an sdist
@@ -130,9 +130,12 @@ NODE_DIR = ROOT / "crates" / "qrcode-ai-scanner-node"
 WASM_DIR = ROOT / "crates" / "qrcode-ai-scanner-wasm"
 PY_DIR = ROOT / "crates" / "qrcode-ai-scanner-py"
 FLUTTER_DIR = ROOT / "bindings" / "flutter"
-# Every package that ships the engine: its MIT source and its Apache-2.0 parts, the vendored GS1
-# Barcode Syntax Dictionary with what is generated from it and the reader code derived from rxing.
-SPDX = "MIT AND Apache-2.0"
+# Every package that ships the engine: its MIT source, its Apache-2.0 parts (the vendored GS1 Barcode
+# Syntax Dictionary with what is generated from it and the reader code derived from rxing) and its ISC
+# part, the QR code search derived from quirc.
+SPDX = "MIT AND Apache-2.0 AND ISC"
+# The GS1 crate holds the dictionary and none of the reader code.
+GS1_SPDX = "MIT AND Apache-2.0"
 # The decoder package the engine links: the qrcode-ai-rxing fork of rxing, whose library keeps the
 # name `rxing`. Profile tables, unit graphs, Cargo.lock and build-info name the package.
 DECODER = "qrcode-ai-rxing"
@@ -183,8 +186,8 @@ LICENSE_COPIES = (
     "crates/qrcode-ai-scanner-wasm/LICENSE",
     "crates/qrcode-ai-scanner-py/LICENSE",
 )
-# The Flutter package's LICENSE holds the MIT text, then the Apache-2.0 text: pub.dev's analyzer
-# reads that one file. stage-flutter-package.py's flutter_license is the one definition.
+# The Flutter package's LICENSE holds the MIT text, the Apache-2.0 text, then the ISC text: pub.dev's
+# analyzer reads that one file. stage-flutter-package.py's flutter_license is the one definition.
 FLUTTER_LICENSE = "bindings/flutter/LICENSE"
 
 # In publication order: each crate after the crates it depends on.
@@ -582,8 +585,11 @@ def check_license(art: Artifact, data, where: str) -> None:
 
 
 def flutter_license_bytes() -> bytes:
-    """What the Flutter package's LICENSE holds: the root MIT text, then the core's Apache-2.0 text."""
-    return flutter_staging().flutter_license(LICENSE.read_bytes(), NOTICE_SOURCES["LICENSE-APACHE-2.0"].read_bytes())
+    """What the Flutter package's LICENSE holds: the root MIT text, the core's Apache-2.0 text, then the
+    ISC text the core's THIRD-PARTY.md quotes."""
+    staging = flutter_staging()
+    return staging.flutter_license(LICENSE.read_bytes(), NOTICE_SOURCES["LICENSE-APACHE-2.0"].read_bytes(),
+                                   staging.isc_text(THIRD_PARTY.read_bytes()))
 
 
 def check_flutter_license(art: Artifact, data, where: str) -> None:
@@ -593,7 +599,7 @@ def check_flutter_license(art: Artifact, data, where: str) -> None:
         return
     got = sha256(data)
     art.check(
-        "LICENSE is the root MIT text, then the Apache-2.0 text (pub.dev reads this one file)",
+        "LICENSE is the root MIT text, the Apache-2.0 text, then the ISC text (pub.dev reads this one file)",
         got == want,
         f"{where} sha256 {got[:16]}…" + ("" if got == want else f" ≠ expected {want[:16]}…"),
     )
@@ -750,7 +756,8 @@ def inspect_crate(host: Host, path: pathlib.Path, notes=()) -> Artifact:
     art.check("archive root is <name>-<version>", top == f"{package.get('name')}-{package.get('version')}", top)
     art.check(f"version = {host.version} (workspace)", package.get("version") == host.version,
               f"Cargo.toml version {package.get('version')}")
-    art.check(f"license = {SPDX}", package.get("license") == SPDX, f"{package.get('license')}")
+    terms = GS1_SPDX if directory == CRATE_DIRS[GS1_CRATE] else SPDX
+    art.check(f"license = {terms}", package.get("license") == terms, f"{package.get('license')}")
     for required in ("Cargo.toml", "Cargo.toml.orig", "README.md"):
         art.check(f"{required} present", required in files)
     entry = "src/main.rs" if name.endswith("-cli") else "src/lib.rs"
@@ -2555,7 +2562,8 @@ def cmd_licenses(host: Host) -> None:
         path.write_bytes(flutter)
         same = True
         art.notes.append(f"synced {FLUTTER_LICENSE}")
-    art.check(f"{FLUTTER_LICENSE} is LICENSE, then {rel(NOTICE_SOURCES['LICENSE-APACHE-2.0'])}", same,
+    art.check(f"{FLUTTER_LICENSE} is LICENSE, {rel(NOTICE_SOURCES['LICENSE-APACHE-2.0'])}, then the ISC text of "
+              f"{rel(THIRD_PARTY)}", same,
               "" if same else "missing or different (--sync)")
     # The Apache-2.0 text, the GS1 notice and, where the package root holds the engine without its
     # source, the notices of the derived reader code, beside each LICENSE.
@@ -3793,7 +3801,7 @@ def _clean_crate(version: str) -> dict:
 
 def _clean_gs1_crate(version: str) -> dict:
     gs1 = ROOT / CRATE_DIRS[GS1_CRATE]
-    manifest = f'[package]\nname = "{GS1_CRATE}"\nversion = "{version}"\nlicense = "{SPDX}"\n'
+    manifest = f'[package]\nname = "{GS1_CRATE}"\nversion = "{version}"\nlicense = "{GS1_SPDX}"\n'
     return {
         "Cargo.toml": manifest.encode(), "Cargo.toml.orig": (gs1 / "Cargo.toml").read_bytes(),
         ".cargo_vcs_info.json": b'{"git": {"sha1": "0"}, "path_in_vcs": "crates/qrcode-ai-gs1"}\n',
@@ -5300,10 +5308,12 @@ def flutter_self_test():
         ("a screenshot the pubspec does not declare", clean | {extra_shot: png}, names + [extra_shot], 0, "", FAIL,
          undeclared, True, f"{extra_shot}: a screenshot the pubspec does not declare"),
     ]
-    # pub.dev reads one LICENSE: a package whose LICENSE is not the MIT text then the Apache-2.0
-    # text fails, whether only the stage holds it or the candidate it was staged from does too.
-    licensed = "LICENSE is the root MIT text, then the Apache-2.0 text"
-    for label, wrong in (("the MIT text alone", mit), ("the two texts swapped", staging.flutter_license(apache, mit))):
+    # pub.dev reads one LICENSE: a package whose LICENSE is not the MIT text, the Apache-2.0 text,
+    # then the ISC text fails, whether only the stage holds it or the candidate it was staged from does too.
+    licensed = "LICENSE is the root MIT text, the Apache-2.0 text, then the ISC text"
+    isc = staging.isc_text(third)
+    for label, wrong in (("the MIT text alone", mit), ("no ISC text", staging.flutter_license(mit, apache)),
+                         ("two texts swapped", staging.flutter_license(apache, mit, isc))):
         scenarios += [
             (f"a Flutter LICENSE holding {label}", clean | {"LICENSE": wrong}, names, 0, "", FAIL, snapshot, True,
              licensed),

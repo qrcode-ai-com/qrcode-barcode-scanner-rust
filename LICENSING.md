@@ -14,24 +14,38 @@ commercial license is not required for project-authored MIT source.
 
 ## Packages that ship the engine
 
-The engine holds third-party material under the Apache License 2.0: the
-[GS1 Barcode Syntax Dictionary](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt),
-copied unchanged, the tables and checks generated or rewritten from it, and the reader code
-derived from rxing. A package built from this source that holds the engine (the Rust crates, the
-`qrscan` archives, the Node.js addon and its platform packages, the WebAssembly package, the
-Python wheel, the Flutter package, the Android AAR, the iOS xcframework, the Ruby gems and the
-.NET package) therefore declares `MIT AND Apache-2.0`: MIT for the project-authored source,
-Apache-2.0 for that material, both at once. Each carries the MIT `LICENSE`, the Apache-2.0 text
-`LICENSE-APACHE-2.0`, the GS1
+The packages that hold the engine declare `MIT AND Apache-2.0 AND ISC`: the three licenses apply
+together, each to its own part.
+
+- **MIT**: the source written for this project, and the parts of its QR code search derived from
+  rqrr.
+- **Apache-2.0**: the
+  [GS1 Barcode Syntax Dictionary](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/gs1-syntax-dictionary.txt),
+  copied unchanged, the tables and checks generated or rewritten from it, and the reader code derived
+  from rxing.
+- **ISC**: the parts of the QR code search that rqrr takes from quirc.
+
+These packages are the Rust crates `qrcode-barcode-scanner` and `qrcode-barcode-scanner-cli`, the
+`qrscan` archives, the Node.js addon and its platform packages, the WebAssembly package, the Python
+wheel, the Flutter package, the Android AAR, the iOS xcframework, the Ruby gems and the .NET package.
+Each carries the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0`, the GS1
 [NOTICE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE) and
-`THIRD-PARTY.md`, the notices of the reader code derived from rxing, rqrr and quirc; keep them with
-any copy. The Flutter package's `LICENSE` holds the MIT text, then the Apache-2.0 text, because
-pub.dev reads licenses from that one file; its `THIRD-PARTY.md` is with the engine source it bundles.
-On crates.io the GS1 material is a crate of its own, `qrcode-ai-gs1`, which carries the first three;
-the core crate `qrcode-barcode-scanner` depends on it, holds no GS1 material of its own and carries
-`LICENSE`, `LICENSE-APACHE-2.0` and `THIRD-PARTY.md`. RubyGems takes one license identifier per
-entry, so the gems list `MIT` and `Apache-2.0`, which apply together. A wrapper that holds no engine (the Go and PHP packages,
-which run `qrscan`) stays MIT, and the engine it runs keeps its own terms.
+`THIRD-PARTY.md`, which holds the notices of the reader code derived from rxing, rqrr and quirc, the
+ISC text included. Keep them with any copy.
+
+Some registries and crates differ:
+
+- pub.dev reads licenses from one file, so the Flutter package's `LICENSE` holds the MIT text, the
+  Apache-2.0 text, then the ISC text. Its `THIRD-PARTY.md` is with the engine source it bundles.
+- RubyGems takes one license identifier per entry, so the gems list `MIT`, `Apache-2.0` and `ISC`,
+  which apply together.
+- On crates.io the GS1 material is a crate of its own, `qrcode-ai-gs1`. It holds none of the reader
+  code: it declares `MIT AND Apache-2.0` and carries `LICENSE`, `LICENSE-APACHE-2.0` and the notice.
+  The core crate `qrcode-barcode-scanner` depends on it, holds no GS1 material of its own and carries
+  `LICENSE`, `LICENSE-APACHE-2.0` and `THIRD-PARTY.md`.
+
+A wrapper that holds no engine (the Go and PHP packages, which run `qrscan`) stays MIT, and the
+engine it runs keeps its own terms.
 
 ## Published versions and pinned dependencies
 

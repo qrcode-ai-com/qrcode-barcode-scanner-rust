@@ -328,6 +328,6 @@ Den detaljerte dokumentasjonen er på engelsk: [veiledningen med øvelser](https
 
 Har du en kode som ikke lar seg lese? Opprett en [sak](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) med fotoet og versjonen du bruker. Sikkerhetshull rapporteres etter [sikkerhetsreglene](../../SECURITY.md) (på engelsk).
 
-Koden i prosjektet har [MIT-lisens](../../LICENSE), og pakkene som inneholder motoren, har `MIT AND Apache-2.0`. Du kan bruke, endre og dele dem, også i et betalt produkt, så lenge du tar vare på lisenstekstene. [Lisensveiledningen](../../LICENSING.md) (på engelsk) går gjennom hver pakke.
+Koden i prosjektet har [MIT-lisens](../../LICENSE), og pakkene som inneholder motoren, har `MIT AND Apache-2.0 AND ISC`. Du kan bruke, endre og dele dem, også i et betalt produkt, så lenge du tar vare på lisenstekstene. [Lisensveiledningen](../../LICENSING.md) (på engelsk) går gjennom hver pakke.
 
 <sub>Navnene og logoene til språk og verktøy tilhører eierne sine. Her viser de bare hvilket verktøy det gjelder, og de betyr ikke at det finnes et partnerskap. Merkene, arrangementet og prisene i bildene er oppdiktet.</sub>

@@ -272,7 +272,8 @@ jobs:
         run: |
           # Keep one xcframework at the archive root, with its license materials
           # inside the bundle so they travel with the binary SwiftPM extracts:
-          # the engine is MIT AND Apache-2.0 (the GS1 dictionary, the rxing-derived parts).
+          # the engine is MIT AND Apache-2.0 AND ISC (the GS1 dictionary, the rxing-derived parts,
+          # the quirc-derived QR code search).
           cp LICENSE LICENSING.md crates/qrcode-ai-scanner/LICENSE-APACHE-2.0 \
             crates/qrcode-ai-scanner/THIRD-PARTY.md \
             crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE \

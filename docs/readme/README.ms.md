@@ -328,6 +328,6 @@ Dokumentasi terperinci adalah dalam bahasa Inggeris: [panduan dengan latihan](ht
 
 Ada kod yang tidak dapat dibaca? Buka satu [isu](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) dengan gambar dan versi yang anda gunakan. Kelemahan keselamatan dilaporkan mengikut [dasar keselamatan](../../SECURITY.md) (dalam bahasa Inggeris).
 
-Kod projek ini di bawah [lesen MIT](../../LICENSE), dan pakej yang mengandungi enjin di bawah `MIT AND Apache-2.0`. Anda boleh menggunakan, mengubah dan mengedarkannya, termasuk dalam produk berbayar, selagi anda mengekalkan teks lesen. [Panduan lesen](../../LICENSING.md) (dalam bahasa Inggeris) menerangkan setiap pakej.
+Kod projek ini di bawah [lesen MIT](../../LICENSE), dan pakej yang mengandungi enjin di bawah `MIT AND Apache-2.0 AND ISC`. Anda boleh menggunakan, mengubah dan mengedarkannya, termasuk dalam produk berbayar, selagi anda mengekalkan teks lesen. [Panduan lesen](../../LICENSING.md) (dalam bahasa Inggeris) menerangkan setiap pakej.
 
 <sub>Nama dan logo bahasa serta alat adalah milik pemiliknya. Di sini ia hanya menunjukkan alat yang dimaksudkan dan tidak bermaksud ada kerjasama. Jenama, acara dan harga dalam gambar adalah rekaan.</sub>

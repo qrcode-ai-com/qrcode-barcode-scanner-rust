@@ -328,6 +328,6 @@ Podrobná dokumentácia je v angličtine: [príručka s cvičeniami](https://qrc
 
 Máte kód, ktorý sa nedá prečítať? Založte [hlásenie](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) s fotkou a verziou, ktorú používate. Bezpečnostné chyby hláste podľa [bezpečnostných zásad](../../SECURITY.md) (po anglicky).
 
-Zdrojový kód projektu má [licenciu MIT](../../LICENSE), balíčky, ktoré obsahujú jadro, majú `MIT AND Apache-2.0`. Môžete ich používať, upravovať aj šíriť ďalej, a to aj v platenom produkte, ak zachováte texty licencií. [Sprievodca licenciami](../../LICENSING.md) (po anglicky) preberá každý balíček.
+Zdrojový kód projektu má [licenciu MIT](../../LICENSE), balíčky, ktoré obsahujú jadro, majú `MIT AND Apache-2.0 AND ISC`. Môžete ich používať, upravovať aj šíriť ďalej, a to aj v platenom produkte, ak zachováte texty licencií. [Sprievodca licenciami](../../LICENSING.md) (po anglicky) preberá každý balíček.
 
 <sub>Názvy a logá jazykov a nástrojov patria ich vlastníkom. Tu iba označujú daný nástroj a neznamenajú partnerstvo. Značky, podujatie a ceny na obrázkoch sú vymyslené.</sub>

@@ -218,9 +218,9 @@ the five platform gems, installs each one in a clean Ruby and scans a test image
 
 ## License
 
-The gem is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE); the
-reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0. Each gem
-ships `LICENSE`, `LICENSE-NOTES.md`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md`, and
+The gem is `MIT AND Apache-2.0 AND ISC`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE); the
+reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the QR
+code search derived from quirc is under ISC. Each gem ships `LICENSE`, `LICENSE-NOTES.md`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md`, and
 the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.

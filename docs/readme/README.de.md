@@ -328,6 +328,6 @@ Die ausführliche Dokumentation ist auf Englisch: [Anleitung und Tutorials](http
 
 Ein Code lässt sich nicht lesen? Eröffne ein [Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) mit dem Foto und deiner Version. Sicherheitslücken meldest du nach der [Sicherheitsrichtlinie](../../SECURITY.md) (auf Englisch).
 
-Der Quellcode steht unter der [MIT-Lizenz](../../LICENSE), die Pakete mit der Engine unter `MIT AND Apache-2.0`. Du darfst alles nutzen, ändern und weitergeben, auch in einem bezahlten Produkt, solange die Lizenztexte erhalten bleiben. Der [Lizenzleitfaden](../../LICENSING.md) (auf Englisch) beschreibt jedes Paket.
+Der Quellcode steht unter der [MIT-Lizenz](../../LICENSE), die Pakete mit der Engine unter `MIT AND Apache-2.0 AND ISC`. Du darfst alles nutzen, ändern und weitergeben, auch in einem bezahlten Produkt, solange die Lizenztexte erhalten bleiben. Der [Lizenzleitfaden](../../LICENSING.md) (auf Englisch) beschreibt jedes Paket.
 
 <sub>Namen und Logos der Sprachen und Werkzeuge gehören ihren Inhabern. Sie bezeichnen ein Werkzeug und bedeuten keine Partnerschaft. Marken, Konzert und Preise auf den Bildern sind erfunden.</sub>

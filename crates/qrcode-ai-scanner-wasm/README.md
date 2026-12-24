@@ -493,9 +493,10 @@ installed `qrscan` command and hand you its report.
 
 Releases up to 0.10.1 were published as `@supernovae-st/qrcode-ai-scanner-wasm`.
 
-The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
-the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0. The
-package carries both texts and the GS1 notice, and the
+The package is `MIT AND Apache-2.0 AND ISC`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
+the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and
+the QR code search derived from quirc is under ISC. The package carries the three texts and the GS1
+notice, and the
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part. Report a problem in the
 [issue tracker](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues); read what changed in the [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md).
 

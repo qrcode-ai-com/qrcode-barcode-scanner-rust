@@ -92,6 +92,6 @@ All of them are made by [QR Code AI](https://qrcode-ai.com/en-US), like this pac
 
 ## License
 
-The package is free for commercial use under `MIT AND Apache-2.0`. The project's own code is MIT. The GS1 Barcode Syntax Dictionary and the reader code derived from rxing keep their Apache-2.0 license, and their notices are in the wheel.
+The package is free for commercial use under `MIT AND Apache-2.0 AND ISC`. The project's own code is MIT. The GS1 Barcode Syntax Dictionary and the reader code derived from rxing keep their Apache-2.0 license, the QR code search derived from quirc keeps its ISC license, and their notices are in the wheel.
 
 Next: [read a QR code](read-qr-codes.md) or [read a barcode](read-barcodes.md).

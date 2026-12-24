@@ -328,6 +328,6 @@ La documentación detallada está en inglés: la [guía y sus tutoriales](https:
 
 ¿Un código se resiste? Abre una [incidencia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) con la foto y la versión que usas. Para avisar de un fallo de seguridad, sigue la [política de seguridad](../../SECURITY.md) (en inglés).
 
-El código del proyecto tiene [licencia MIT](../../LICENSE), y los paquetes que llevan el motor, `MIT AND Apache-2.0`. Puedes usarlo, modificarlo y redistribuirlo, también en un producto de pago, si conservas los textos de licencia. La [guía de licencias](../../LICENSING.md) (en inglés) detalla cada paquete.
+El código del proyecto tiene [licencia MIT](../../LICENSE), y los paquetes que llevan el motor, `MIT AND Apache-2.0 AND ISC`. Puedes usarlo, modificarlo y redistribuirlo, también en un producto de pago, si conservas los textos de licencia. La [guía de licencias](../../LICENSING.md) (en inglés) detalla cada paquete.
 
 <sub>Los nombres y logotipos de los lenguajes y herramientas pertenecen a sus propietarios. Señalan una herramienta y no indican ninguna colaboración. Las marcas, el concierto y los precios de las imágenes son inventados.</sub>

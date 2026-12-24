@@ -328,6 +328,6 @@ Tài liệu chi tiết bằng tiếng Anh: [hướng dẫn và các bài thực 
 
 Có mã không quét được? Hãy mở một [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) kèm ảnh và phiên bản bạn dùng. Nếu phát hiện lỗ hổng bảo mật, hãy báo theo [chính sách bảo mật](../../SECURITY.md) (bằng tiếng Anh).
 
-Mã nguồn của dự án theo [giấy phép MIT](../../LICENSE), còn các gói chứa bộ giải mã theo `MIT AND Apache-2.0`. Bạn được dùng, sửa và phân phối lại, kể cả trong sản phẩm trả phí, miễn là giữ lại văn bản giấy phép. [Hướng dẫn về giấy phép](../../LICENSING.md) (bằng tiếng Anh) trình bày từng gói.
+Mã nguồn của dự án theo [giấy phép MIT](../../LICENSE), còn các gói chứa bộ giải mã theo `MIT AND Apache-2.0 AND ISC`. Bạn được dùng, sửa và phân phối lại, kể cả trong sản phẩm trả phí, miễn là giữ lại văn bản giấy phép. [Hướng dẫn về giấy phép](../../LICENSING.md) (bằng tiếng Anh) trình bày từng gói.
 
 <sub>Tên và logo của các ngôn ngữ và công cụ thuộc về chủ sở hữu của chúng. Chúng chỉ dùng để gọi tên công cụ và không có nghĩa là có quan hệ hợp tác. Thương hiệu, sự kiện và giá trên ảnh đều là hư cấu.</sub>

@@ -47,8 +47,9 @@ LIBRARY = "libqrcode_ai_scanner_uniffi.so"
 NOTICES = {"LICENSE": b"MIT License", "LICENSE-NOTES.md": b"# License notes",
            "LICENSE-APACHE-2.0": b"Apache License", "THIRD-PARTY.md": b"rxing",
            "NOTICE": b"GS1 Barcode Syntax Dictionary"}
-# The POM's one license: the native library holds the MIT engine and its Apache-2.0 parts.
-LICENSE = "MIT AND Apache-2.0"
+# The POM's one license: the native library holds the MIT engine, its Apache-2.0 parts and its ISC
+# part.
+LICENSE = "MIT AND Apache-2.0 AND ISC"
 ABIS = ("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
 DIGESTS = ("md5", "sha1", "sha256", "sha512")
 POM_NS = {"m": "http://maven.apache.org/POM/4.0.0"}

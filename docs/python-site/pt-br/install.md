@@ -1,5 +1,5 @@
 ---
-english: ad83eff94128
+english: c3ce3e78b747
 myst:
   html_meta:
     description: Instale pelo PyPI o leitor de QR Code e código de barras para Python. Wheels prontos para Linux, macOS e Windows, CPython 3.9 ou mais recente, sem biblioteca do sistema.
@@ -93,6 +93,6 @@ Todas essas ferramentas são do [QR Code AI](https://qrcode-ai.com/pt-BR), assim
 
 ## Licença
 
-O pacote é gratuito, inclusive para uso comercial, sob `MIT AND Apache-2.0`. O código do projeto usa a licença MIT. O GS1 Barcode Syntax Dictionary e o código de leitura que vem do rxing mantêm a licença Apache-2.0, e os avisos deles estão no wheel.
+O pacote é gratuito, inclusive para uso comercial, sob `MIT AND Apache-2.0 AND ISC`. O código do projeto usa a licença MIT. O GS1 Barcode Syntax Dictionary e o código de leitura que vem do rxing mantêm a licença Apache-2.0, a busca de QR Codes que vem do quirc mantém a licença ISC, e os avisos de todos estão no wheel.
 
 Continue com [ler um QR Code](read-qr-codes.md) ou [ler um código de barras](read-barcodes.md).

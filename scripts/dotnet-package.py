@@ -46,8 +46,8 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PACKAGE = "QRCodeAI.QRCodeBarcodeScanner"
 FRAMEWORK = "net8.0"
-# The native libraries hold the MIT engine and its Apache-2.0 parts.
-LICENSE = "MIT AND Apache-2.0"
+# The native libraries hold the MIT engine, its Apache-2.0 parts and its ISC part.
+LICENSE = "MIT AND Apache-2.0 AND ISC"
 # The license texts at the package's root, each the bytes of its source in this checkout.
 NOTICES = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
            "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
