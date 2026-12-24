@@ -68,7 +68,7 @@
     "Not the right result? Try another reading mode:": "올바른 결과가 아닌가요? 다른 스캔 모드를 사용해 보세요:",
     "Full report (JSON)": "전체 보고서(JSON)",
     "Scanner": "스캐너",
-    "Reading mode chosen first": "처음 스캔 모드",
+    "Reading mode chosen first": "처음 선택되는 스캔 모드",
     "Visitors can change it under the results.": "방문자는 결과 아래에서 바꿀 수 있습니다.",
     "Show the full report": "전체 보고서 표시",
     "A section under the results, with the complete JSON report of the last scan.": "결과 아래에 마지막 스캔의 전체 JSON 보고서를 표시합니다.",

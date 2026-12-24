@@ -29,7 +29,7 @@
     "The scan stopped before it finished. Try the thorough reading mode.": "De scan is gestopt voordat hij klaar was. Probeer de grondige scanmodus.",
     "This file type is not supported. Choose a PNG, JPEG, WebP or GIF image.": "Dit bestandstype wordt niet ondersteund. Kies een PNG-, JPEG-, WebP- of GIF-afbeelding.",
     "This file could not be read as a PNG, JPEG, WebP or GIF image. Choose another file.": "Dit bestand kon niet als PNG-, JPEG-, WebP- of GIF-afbeelding worden gelezen. Kies een ander bestand.",
-    "This site does not allow WebAssembly, so the scanner cannot start. A site administrator can allow it with the wasm-unsafe-eval source of the Content Security Policy.": "Deze site staat WebAssembly niet toe, dus de scanner kan niet starten. Een beheerder van de site kan dit toestaan met de bron wasm-unsafe-eval in het Content Security Policy.",
+    "This site does not allow WebAssembly, so the scanner cannot start. A site administrator can allow it with the wasm-unsafe-eval source of the Content Security Policy.": "Deze site staat WebAssembly niet toe, dus de scanner kan niet starten. Een beheerder van de site kan dit toestaan met de bron wasm-unsafe-eval in de Content Security Policy.",
     "The scanner could not start in this browser (%s). Reload the page to try again.": "De scanner kon niet starten in deze browser (%s). Laad de pagina opnieuw om het nog eens te proberen.",
     "The scan failed (%s). Try another image.": "De scan is mislukt (%s). Probeer een andere afbeelding.",
     "Copy text": "Tekst kopiëren",

@@ -2,7 +2,7 @@
   "plural": "nplurals=1; plural=0;",
   "serves": [],
   "title": "QR Code AI – Pengimbas kod QR dan kod bar",
-  "pluginDescription": "Pelawat boleh membaca kod QR atau kod bar daripada foto atau imej, pada mana-mana halaman. Satu blok dan satu shortcode. Imej kekal dalam penyemak imbas mereka.",
+  "pluginDescription": "Pelawat boleh membaca kod QR atau kod bar daripada foto atau imej, pada mana-mana halaman. Satu blok dan satu kod ringkas. Imej kekal dalam penyemak imbas mereka.",
   "blockDescription": "Pelawat membaca kod QR dan kod bar dalam imej atau foto. Imej dibaca dalam penyemak imbas mereka dan tidak pernah dimuat naik.",
   "keywords": [
     "kod qr",

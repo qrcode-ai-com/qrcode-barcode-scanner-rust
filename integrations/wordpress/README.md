@@ -80,21 +80,32 @@ How do I add a QR code and barcode scanner to a WordPress page, and where are th
 
 ## The language of your site
 
-The scanner, its messages and the block settings follow the language of the WordPress site:
+The scanner, its messages and the block settings follow the language of the WordPress site. They speak 38 languages: English in the code, and the others in 41 files.
 
 | Site | Texts |
 | --- | --- |
-| English | English |
 | French, of France, Canada and Belgium | French |
 | German | German with du, or with Sie on a formal or a Swiss site |
-| Spanish of Spain | Spanish of Spain |
-| Spanish of Latin America | Spanish of Mexico |
-| Brazilian Portuguese, Italian, Japanese | the same language |
+| Spanish | Spanish of Spain, or of Mexico for Latin America |
+| Portuguese | Portuguese of Brazil, or of Portugal for the other countries |
+| Chinese | simplified, or traditional for Taiwan and Hong Kong |
+| Dutch of the Netherlands and Belgium, Norwegian Bokmål and Nynorsk, Arabic and Moroccan Arabic | Dutch, Norwegian Bokmål, Arabic |
+| Afrikaans, Bulgarian, Catalan, Czech, Danish, Finnish, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Lithuanian, Malay, Polish, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Tamil, Thai, Turkish, Ukrainian, Vietnamese | the same language |
 | Another language | English, until its translation on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/qr-code-ai-qr-barcode-scanner/) is complete |
 
 A translation from translate.wordpress.org, or your own in `wp-content/languages/plugins`, always comes before the one of the plugin.
 
-Each language is one file of [languages](languages), named by its WordPress locale. To add one, copy a file, translate it and build the zip: no code changes. The build stops when a text is missing or has lost a placeholder. The addresses of [QR Code AI](https://qrcode-ai.com/en-US) in 48 languages and regions are in [site-pages.json](site-pages.json).
+In Arabic and in Hebrew the block and the scanner read from right to left. The text of a code keeps its own direction, so an address still starts at its left.
+
+### Add a language
+
+1. Copy a file of [languages](languages) under the [WordPress locale](https://make.wordpress.org/polyglots/teams/) of the language, such as `et.json`, and translate its texts. A text keeps its placeholders, such as `%1$s`.
+2. Write the plural rule that WordPress uses for the language in `plural`, and one form for each of its results. A form may leave its number out only when it answers for one number, as Arabic does for one code and for two.
+3. Name in `serves` the other locales this file answers for.
+4. Add the language to the two tables of [test/languages.test.mjs](test/languages.test.mjs): the form of 0, 1, 2, 3, 5, 11, 21 and 101 codes, and the site its links open.
+5. Run `npm run build` and `npm test`. The build stops when a text is missing or has lost a placeholder. No code changes.
+
+The addresses of [QR Code AI](https://qrcode-ai.com/en-US) in 48 languages and regions are in [site-pages.json](site-pages.json).
 
 ## Try it with two known codes
 
@@ -172,7 +183,7 @@ node node_modules/playwright/cli.js install chromium
 npm run test:playground
 ```
 
-With Docker, `npm run test:wordpress` does the same on WordPress with Apache and MariaDB, in French and in Japanese. `node test/wordpress.mjs --locales de_DE,es_MX` takes other languages.
+With Docker, `npm run test:wordpress` does the same on WordPress with Apache and MariaDB, in Polish, Japanese, Korean, Arabic and Hebrew. `node test/wordpress.mjs --locales de_DE,es_MX` takes other languages.
 
 [LISTING.md](LISTING.md) explains how a version reaches the WordPress Plugin Directory.
 

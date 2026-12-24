@@ -24,7 +24,7 @@
       "Našlo sa %s kódov"
     ],
     "Codes found: %d.": "Nájdené kódy: %d.",
-    "No QR code or barcode was found in this image. Try a sharper photo, taken closer, with the whole code in view.": "Na tomto obrázku sa nenašiel žiadny QR kód ani čiarový kód. Skúste ostrejšiu fotografiu odfotenú zblízka, na ktorej vidno celý kód.",
+    "No QR code or barcode was found in this image. Try a sharper photo, taken closer, with the whole code in view.": "Na tomto obrázku sa nenašiel žiadny QR kód ani čiarový kód. Skúste ostrejšiu fotografiu urobenú zblízka, na ktorej vidno celý kód.",
     "The scan stopped before it finished. Try the thorough reading mode.": "Skenovanie sa zastavilo pred dokončením. Skúste dôkladný režim skenovania.",
     "This file type is not supported. Choose a PNG, JPEG, WebP or GIF image.": "Tento typ súboru nie je podporovaný. Vyberte obrázok PNG, JPEG, WebP alebo GIF.",
     "This file could not be read as a PNG, JPEG, WebP or GIF image. Choose another file.": "Tento súbor sa nedá prečítať ako obrázok PNG, JPEG, WebP alebo GIF. Vyberte iný súbor.",

@@ -2,7 +2,7 @@
   "plural": "nplurals=2; plural=(n % 10 != 1 || n % 100 == 11);",
   "serves": [],
   "title": "QR Code AI – QR-kóðaskanni og strikamerkjaskanni",
-  "pluginDescription": "Gestir lesa QR-kóða eða strikamerki af ljósmynd eða mynd á hvaða síðu sem er. Kubbur og stuttkóði. Myndin fer aldrei úr vafranum þeirra.",
+  "pluginDescription": "Gestir lesa QR-kóða eða strikamerki af ljósmynd eða mynd á hvaða síðu sem er. Blokk og stuttkóði. Myndin fer aldrei úr vafranum þeirra.",
   "blockDescription": "Gestir lesa QR-kóða og strikamerki af mynd eða ljósmynd. Myndin er lesin í vafranum þeirra og er aldrei send á netið.",
   "keywords": [
     "qr-kóði",
@@ -62,7 +62,7 @@
     "barcode guide": "leiðbeiningum um strikamerki",
     "Thorough, for difficult images": "Ítarleg, fyrir erfiðar myndir",
     "Fast, for clear images": "Hröð, fyrir skýrar myndir",
-    "Quickest, for very clear images": "Hraðasta, fyrir mjög skýrar myndir",
+    "Quickest, for very clear images": "Hröðust, fyrir mjög skýrar myndir",
     "Choose an image or take a photo of a QR code or a barcode. The image is read in your browser and is never uploaded.": "Veldu mynd eða taktu mynd af QR-kóða eða strikamerki. Myndin er lesin í vafranum þínum og er aldrei send á netið.",
     "Choose an image": "Velja mynd",
     "Take a photo": "Taka mynd",
