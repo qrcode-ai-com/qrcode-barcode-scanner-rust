@@ -203,22 +203,32 @@ header {
   white-space: nowrap;
 }
 
+/* When the list is longer than the window it scrolls, and a shade at its edge says that names follow:
+   the two first layers move with the names and hide the shade at the start and at the end. */
 .languages ul {
+  --shade: color-mix(in srgb, var(--text) 20%, transparent);
+
   position: absolute;
   top: calc(100% + 0.4rem);
   inset-inline-end: 0;
   z-index: 2;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   width: max-content;
   max-width: calc(100vw - 2.5rem);
   max-height: min(38rem, 78vh);
   overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 0.4rem;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: var(--background);
+  background:
+    linear-gradient(var(--background) 50%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--background) 50%) bottom / 100% 2rem no-repeat local,
+    linear-gradient(var(--shade), transparent) top / 100% 0.8rem no-repeat,
+    linear-gradient(transparent, var(--shade)) bottom / 100% 0.8rem no-repeat,
+    var(--background);
   box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
   list-style: none;
 }
@@ -250,6 +260,10 @@ header {
     margin-inline-start: auto;
   }
 
+  .languages ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
   .site {
     order: 1;
     width: 100%;
@@ -267,7 +281,8 @@ header {
   }
 
   .languages li a {
-    padding-block: 0.6rem;
+    padding: 0.65rem 0.45rem;
+    font-size: 0.95rem;
   }
 
   header {
@@ -990,8 +1005,9 @@ body:lang(ja) {
   margin-inline: 0;
 }
 
-/* The Chinese and the Thai letters fill their line more than the Latin ones, and no title in them, in
-   Korean or in Arabic is set tight. Each language names the fonts of the systems its readers use. */
+/* The Chinese, the Thai, the Hindi and the Tamil letters fill their line more than the Latin ones, and no
+   title in them, in Korean, in Arabic or in Hebrew is set tight. Each language names the fonts of the
+   systems its readers use. */
 body:lang(zh-CN) {
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
   line-height: 1.8;
@@ -1019,12 +1035,27 @@ body:lang(ar) {
   line-height: 1.85;
 }
 
-:is(h1, h2, h3, h4):is(:lang(zh), :lang(ko), :lang(th), :lang(ar)) {
+body:lang(he) {
+  font-family: system-ui, "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+body:lang(hi) {
+  font-family: system-ui, "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+  line-height: 1.85;
+}
+
+body:lang(ta) {
+  font-family: system-ui, "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif;
+  line-height: 1.85;
+}
+
+:is(h1, h2, h3, h4):is(:lang(zh), :lang(ko), :lang(th), :lang(ar), :lang(he), :lang(hi), :lang(ta)) {
   line-height: 1.45;
   letter-spacing: 0;
 }
 
-:is(.hero, .guide) h1:is(:lang(zh), :lang(ko), :lang(th), :lang(ar)) {
+:is(.hero, .guide) h1:is(:lang(zh), :lang(ko), :lang(th), :lang(ar), :lang(he), :lang(hi), :lang(ta)) {
   font-size: clamp(1.95rem, 4.2vw, 3.2rem);
   line-height: 1.35;
 }
@@ -1042,7 +1073,9 @@ body:lang(ar) {
 }
 
 /* The long words of these languages: a title a little smaller keeps them whole on a phone. */
-:is(.hero, .guide) h1:is(:lang(id), :lang(nl), :lang(pl), :lang(ru), :lang(sv), :lang(tr)) {
+:is(.hero, .guide) h1:is(:lang(af), :lang(bg), :lang(cs), :lang(da), :lang(el), :lang(fi), :lang(hu),
+  :lang(id), :lang(is), :lang(lt), :lang(ms), :lang(nb), :lang(nl), :lang(pl), :lang(ru), :lang(sk),
+  :lang(sl), :lang(sr), :lang(sv), :lang(tr), :lang(uk)) {
   font-size: clamp(2.05rem, 4.4vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.035em;

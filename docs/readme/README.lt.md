@@ -71,7 +71,7 @@ Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcod
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Išblukęs plakatas ant violetinės sienos: iš QR kodo liko tik šviesiai violetinė spalva kreminiame fone" width="100%"></a>
-      <p><b>Išblukęs kodas</b><br>Šis plakatas ištisus mėnesius kabojo saulėje. Dažai išbluko, QR kodas dar nuskaitomas, bet jo įvertinimas nukrito iki 55 iš 100. <a href="../assets/samples/poster-clear.jpg">Naujas plakatas</a> gavo 92.</p>
+      <p><b>Išblukęs kodas</b><br>Šis plakatas ištisus mėnesius kabojo saulėje. Dažai išbluko, QR kodas dar nuskaitomas, bet jo įvertinimas nukrito iki 55 iš 100. <a href="../assets/samples/poster-clear.jpg">Kai buvo naujas</a>, plakatas gavo 92.</p>
       <p>QR kodas: <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>
@@ -239,7 +239,7 @@ Funkcijas `showCodes` ir `showMessage` parašote patys. Naršyklė įjungia kame
 
 ## QR kodo kokybės patikra
 
-Ekrane nuskaitomas QR kodas gali būti nebenuskaitomas, kai išspausdinamas mažas. Profilis `full` išbando dydį, neryškumą, kontrastą, perspektyvą, pasukimą, apšvietimą, baltą paraštę ir klaidų taisymo atsargą. Gaunate įvertinimą nuo 0 iki 100 ir kelis patarimus. Scenarijuje ši eilutė pavyksta tik tada, kai plakatas gauna bent 70:
+Ekrane nuskaitomas QR kodas gali būti nebenuskaitomas, kai išspausdinamas mažas. Profilis `full` išbando kodą įvairiais atžvilgiais: dydis, neryškumas, kontrastas, perspektyva, pasukimas, apšvietimas, balta paraštė ir klaidų taisymo atsarga. Gaunate įvertinimą nuo 0 iki 100 ir kelis patarimus. Scenarijuje ši eilutė pavyksta tik tada, kai plakatas gauna bent 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -272,7 +272,7 @@ Aztec kodas ne vaizdo centre arba labai pakrypęs Aztec ar PDF417 kodas kartais 
 | `exceeds limit`<br>`QRS-002` arba `QRS-003` | Viena vaizdo kraštinė ilgesnė nei 10&nbsp;000 pikselių arba visame vaizde daugiau nei 64 milijonai pikselių | Sumažinkite vaizdą arba padidinkite ribą failams, kuriais pasitikite |
 | `buffer length … does not match expected …`<br>`QRS-004` | Kameros vaizdas nėra RGBA formato | Siųskite tiksliai `width * height * 4` baitų RGBA tvarka |
 | ``unknown symbology `qrcode` ``<br>`QRS-006` | Formatų pavadinimai turi būti tokie kaip ataskaitoje | Rašykite `qr_code`. Klaidos pranešime išvardyti visi pavadinimai |
-| Trūksta kodų, o `trace.budget_exhausted` reikšmė yra `true` | Paiešką sustabdė laiko riba | Duokite daugiau laiko: `--budget-ms 0`, JavaScript kalboje `budgetMs: 0`, Python kalboje `budget_ms=0` |
+| Trūksta kodų, o `trace.budget_exhausted` reikšmė yra `true` | Paiešką sustabdė laiko riba | Skirkite daugiau laiko: `--budget-ms 0`, JavaScript kalboje `budgetMs: 0`, Python kalboje `budget_ms=0` |
 
 ## Dažni klausimai
 
@@ -280,9 +280,9 @@ Aztec kodas ne vaizdo centre arba labai pakrypęs Aztec ar PDF417 kodas kartais 
 
 **Ar galima iš vienos nuotraukos nuskaityti kelis kodus?**<br>Taip. Vienas nuskaitymas ieško visų formatų ir grąžina kiekvieną kodą su jo vieta. Jei laukiate tik tam tikrų formatų, nurodykite juos: `--formats ean13,code128`.
 
-**O jei QR kodas pažeistas arba uždengtas logotipu?**<br>Paprastai jis nuskaitomas, nes klaidų taisymas užpildo tai, ko trūksta. Jei uždengta per didelė dalis, teksto neatkurs joks skaitytuvas.
+**O jei QR kodas pažeistas arba uždengtas logotipu?**<br>Dažnai jis vis tiek nuskaitomas, nes klaidų taisymas užpildo tai, ko trūksta. Jei uždengta per didelė dalis, teksto neatkurs joks skaitytuvas.
 
-**Ar mano vaizdai siunčiami į internetą?**<br>Ne. Skaitytuvas veikia jūsų programoje, neatidaro jokio ryšio ir nesiunčia vaizdų. Tinklo reikia tik diegiant.
+**Ar mano vaizdai siunčiami į internetą?**<br>Ne. Skaitytuvas veikia jūsų programoje, neužmezga jokio ryšio ir nesiunčia vaizdų. Tinklo reikia tik diegiant.
 
 **Kaip nuskaityti QR kodą iš PDF?**<br>Pirmiausia kiekvieną puslapį paverskite vaizdu, pavyzdžiui, su `pdftoppm -r 200 -png file.pdf page`, o tada nuskaitykite vaizdus.
 
@@ -298,7 +298,7 @@ Variklis sukurtas svetainei QR Code AI. Jei norite ką nors nuskaityti dabar, at
 
 Išsami dokumentacija yra anglų kalba: [vadovas su pratimais](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [komanda `qrscan`](../api/cli.mdx), puslapiai apie [Node.js](../api/node.mdx), [naršyklę](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) ir [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [ataskaita laukas po lauko](../api/report.mdx) ir [palyginimas su kitais skaitytuvais](../comparison.mdx).
 
-Turite kodą, kurio nepavyksta nuskaityti? Sukurkite [užklausą](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) su nuotrauka ir nurodykite naudojamą versiją. Apie saugumo spragas praneškite pagal [saugumo taisykles](../../SECURITY.md) (anglų kalba).
+Turite kodą, kurio nepavyksta nuskaityti? Sukurkite [pranešimą apie problemą](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) su nuotrauka ir nurodykite naudojamą versiją. Apie saugumo spragas praneškite pagal [saugumo taisykles](../../SECURITY.md) (anglų kalba).
 
 Projekto kodui taikoma [MIT licencija](../../LICENSE), o paketams, kuriuose yra variklis, `MIT AND Apache-2.0`. Galite juos naudoti, keisti ir platinti, taip pat ir mokamame produkte, jei išsaugote licencijų tekstus. [Licencijų vadove](../../LICENSING.md) (anglų kalba) aptartas kiekvienas paketas.
 

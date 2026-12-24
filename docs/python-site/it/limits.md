@@ -57,7 +57,7 @@ except ValueError as error:
 Se non indichi altro, un’immagine può avere 10.000 pixel per lato e 64 milioni di pixel in tutto. Abbassa entrambi i limiti quando a mandarti i file sono sconosciuti. La dimensione viene controllata prima di leggere i pixel.
 
 ```{image} images/parcel.webp
-:alt: Un pacco giallo su una scrivania gialla. Sull’etichetta ci sono un QR code blu e un largo codice a barre Code 128, accanto a una cassetta di limoni aperta
+:alt: Una scatola di cartone su un piano color terracotta. Sull’etichetta ci sono un QR code marrone scuro e un largo codice a barre Code 128, tra bergamotti, olive e pasta corta
 :class: photo
 :width: 1280
 :height: 854

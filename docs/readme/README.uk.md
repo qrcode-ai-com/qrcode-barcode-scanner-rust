@@ -71,7 +71,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Вицвіла афіша на фіолетовій стіні: від QR-коду лишився блідо-бузковий малюнок на кремовому тлі" width="100%"></a>
-      <p><b>Вицвілий код</b><br>Ця афіша кілька місяців провисіла на сонці. Фарба вицвіла, QR-код ще читається, але його оцінка впала до 55 зі 100. <a href="../assets/samples/poster-clear.jpg">Нова афіша</a> мала 92.</p>
+      <p><b>Вицвілий код</b><br>Ця афіша кілька місяців провисіла на сонці. Фарба вицвіла, QR-код ще читається, але його оцінка впала до 55 зі 100. <a href="../assets/samples/poster-clear.jpg">Коли афіша була новою</a>, вона мала 92.</p>
       <p>QR-код: <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>
@@ -202,7 +202,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 
 | Де | Що можна зробити |
 |---|---|
-| [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), а для подібних редакторів [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Клацніть правою кнопкою зображення в проєкті, і з’явиться текст кожного коду<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
+| [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), а для подібних редакторів [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Клацніть зображення в проєкті правою кнопкою миші, і з’явиться текст кожного коду<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/uk/firefox/addon/qr-code-barcode-scanner/) | Прочитати QR-код або штрихкод на вебсторінці, знімку екрана чи у файлі |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Вставити в нотатку текст кодів із зображення у вашому сховищі |
 | [WordPress](https://uk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Додати сканер на сторінку сайту за допомогою блока або шорткоду |
@@ -210,7 +210,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Зупинити випуск, якщо на зображенні в репозиторії бракує очікуваного коду |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Читати зображення в робочому процесі на власному сервері. Встановлюється з меню community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | Читати зображення, які проходять через потік<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
-| [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Клацніть правою кнопкою зображення поруч із вашими блокнотами<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
+| [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Клацніть правою кнопкою миші зображення, що лежить поруч із вашими блокнотами<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
 | [Агенти для програмування](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | ШІ-агент читає коди на зображеннях проєкту через сервер MCP<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |
 
 [Повний список](../../distribution/README.md) (англійською) показує стан кожного пакета й розширення.
@@ -239,7 +239,7 @@ stopButton.addEventListener('click', () => camera.stop());
 
 ## Перевірка якості QR-коду
 
-QR-код може читатися на екрані й не читатися, коли його надрукували малим. Профіль `full` випробовує розмір, розмитість, контраст, перспективу, поворот, освітлення, біле поле та запас корекції помилок. Ви отримуєте оцінку від 0 до 100 і поради. У скрипті цей рядок виконається успішно, лише якщо афіша набере щонайменше 70:
+QR-код може читатися на екрані й не читатися, коли його надрукували малим. Профіль `full` випробовує код за розміром, розмитістю, контрастом, перспективою, поворотом, освітленням, білим полем і запасом корекції помилок. Ви отримуєте оцінку від 0 до 100 і поради. У скрипті цей рядок виконається успішно, лише якщо афіша набере щонайменше 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -268,7 +268,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 | Що ви бачите | Чому | Що робити |
 |---|---|---|
-| `unsupported or corrupt image`<br>`QRS-001` | Файл є PDF, фотографією HEIC або вебсторінкою, збереженою як `.png` | Перетворіть його на PNG, JPEG, WebP або GIF |
+| `unsupported or corrupt image`<br>`QRS-001` | Це PDF, фотографія HEIC або вебсторінка, збережена як `.png` | Перетворіть його на PNG, JPEG, WebP або GIF |
 | `exceeds limit`<br>`QRS-002` або `QRS-003` | Одна зі сторін зображення довша за 10&nbsp;000 пікселів або в усьому зображенні понад 64&nbsp;мільйони пікселів | Зменште зображення або підвищте обмеження для файлів, яким довіряєте |
 | `buffer length … does not match expected …`<br>`QRS-004` | Зображення з камери не у форматі RGBA | Передавайте рівно `width * height * 4` байтів у порядку RGBA |
 | ``unknown symbology `qrcode` ``<br>`QRS-006` | Назви форматів мають бути такими, як у звіті | Напишіть `qr_code`. Повідомлення про помилку перелічує всі назви |
@@ -280,7 +280,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 **Чи можна прочитати кілька кодів з одного фото?**<br>Так. Одне сканування шукає всі формати й повертає кожен код із його розташуванням. Якщо вам потрібні лише певні формати, назвіть їх: `--formats ean13,code128`.
 
-**А якщо QR-код пошкоджений або закритий логотипом?**<br>Здебільшого він читається, бо корекція помилок відновлює те, чого бракує. Та якщо закрито забагато, текст не поверне жоден сканер.
+**А якщо QR-код пошкоджений або закритий логотипом?**<br>Часто він усе одно читається, бо корекція помилок відновлює те, чого бракує. Та якщо закрито забагато, текст не поверне жоден сканер.
 
 **Чи потрапляють мої зображення в інтернет?**<br>Ні. Сканер працює у вашій програмі, не відкриває з’єднань і не надсилає зображень. Мережа потрібна лише для встановлення.
 
@@ -295,6 +295,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 Цей проєкт читає коди, але не створює їх. Для цього можна [створити QR-код](https://qrcode-ai.com/uk-UA/%D1%81%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8-qr-%D0%BA%D0%BE%D0%B4) зі своїм логотипом і кольорами або взяти [генератор штрихкодів](https://qrcode-ai.com/uk-UA/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2) для EAN-13, UPC-A, Code 128 чи Data Matrix. Посібники українською пояснюють, як додати [читання QR-кодів](https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations) та [читання штрихкодів](https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations) до інструментів, якими ви вже користуєтеся. Усе інше на [qrcode-ai.com](https://qrcode-ai.com/uk-UA).
 
 ## Документація, допомога та ліцензія
+
+Є й короткий посібник українською: [як сканувати QR-код або штрихкод із фото](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/uk).
 
 Докладна документація англійською: [посібник із вправами](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [команда `qrscan`](../api/cli.mdx), сторінки про [Node.js](../api/node.mdx), [браузер](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) і [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [усі поля звіту](../api/report.mdx) та [порівняння з іншими сканерами](../comparison.mdx).
 

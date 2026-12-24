@@ -3,24 +3,24 @@
   "scenes": [
     {
       "name": "parcel",
-      "title": "Una cassetta di limoni pronta da spedire",
-      "alt": "Un pacco giallo visto dall’alto su un tavolo giallo, chiuso con nastro blu cobalto; l’etichetta di spedizione porta un QR code blu su giallo e un largo codice a barre, accanto a una cassetta di limoni aperta.",
-      "dominant_color": "#f3c021",
+      "title": "Un pacco di bergamotti e olive pronto a partire",
+      "alt": "Una scatola di cartone vista dall’alto su un piano color terracotta: l’etichetta bianca porta un QR code marrone scuro su fondo verde chiaro e un codice a barre largo. Intorno ci sono bergamotti, un rametto d’ulivo, una ciotola di olive scure e della pasta corta che esce da un cartoccio azzurro.",
+      "dominant_color": "#d3723f",
       "score": 73,
       "grade": "good",
       "image": {
         "file": "parcel.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 251844,
-        "sha256": "6119df7a0f63e4390f05c48688f9aee24a9c7e6543d01a835c6b708b005f8641"
+        "bytes": 289420,
+        "sha256": "e653fdfb5e867bd32c0ec57b889339cfd956d5bfbdea95bbb653007efa19fa0e"
       },
       "thumbnail": {
         "file": "parcel-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24242,
-        "sha256": "ee60882bb6cb7b42072c4dba665ad1e4fbb1c72fe334ea9020555122c2715a77"
+        "bytes": 24438,
+        "sha256": "39b5a603878082d2766ca21b69b12eeb3223a7139f03e04bde9dd6fbd3650df5"
       },
       "codes": [
         {
@@ -31,20 +31,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 684.6963,
-                "y": 286.47284
+                "x": 681.8653,
+                "y": 234.3561
               },
               {
-                "x": 962.1552,
-                "y": 303.67252
+                "x": 965.69446,
+                "y": 219.18266
               },
               {
-                "x": 947.0697,
-                "y": 577.03815
+                "x": 978.4955,
+                "y": 502.87543
               },
               {
-                "x": 668.31433,
-                "y": 560.3908
+                "x": 696.03925,
+                "y": 517.3922
               }
             ],
             "reader": "rxing"
@@ -58,12 +58,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 301.0,
-                "y": 673.5
+                "x": 341.0,
+                "y": 648.5
               },
               {
-                "x": 782.5,
-                "y": 673.5
+                "x": 826.0,
+                "y": 648.5
               }
             ],
             "reader": "rxing"
@@ -73,24 +73,24 @@
     },
     {
       "name": "concert",
-      "title": "La locandina di una sera al porto",
-      "alt": "La locandina incorniciata di un concerto su una parete di piastrelle viola bagnata, di notte: un’onda di vetro colorato davanti a un sole al tramonto, un grande QR code per i biglietti e riflessi rosa al neon sulla strada.",
-      "dominant_color": "#541591",
-      "score": 72,
+      "title": "Il manifesto di una sera nel cortile",
+      "alt": "Un manifesto di concerto con cornice di ferro su un muro ocra scrostato: una grande luna dorata sopra onde arancioni con un nastro blu, il nome Ondaluna e un QR code grande per i biglietti. A destra, un arco di pietra si apre su un cortile con un limone in vaso e sedie di legno.",
+      "dominant_color": "#c47b2f",
+      "score": 71,
       "grade": "good",
       "image": {
         "file": "concert.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 286285,
-        "sha256": "f1c05774c400f80824950d7b4312c80162b0886afcb4cd1f8e5c821cbfa64006"
+        "bytes": 288308,
+        "sha256": "a775ea5ec6141d0d78137758154dcdb96617a641d1ce01d74135cf15cc51982e"
       },
       "thumbnail": {
         "file": "concert-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23624,
-        "sha256": "0510c89681f53716f1df0e44a03440dd67d7eda9232e7660e84f01ee20ed9ba8"
+        "bytes": 23916,
+        "sha256": "cec436573432aee0973c76dcad5dbcda7c545815fe66d78e582eaaf6cdd81ee9"
       },
       "codes": [
         {
@@ -101,20 +101,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 461.96365,
-                "y": 581.22217
+                "x": 302.14545,
+                "y": 595.85205
               },
               {
-                "x": 782.76917,
-                "y": 581.19885
+                "x": 611.2466,
+                "y": 594.6741
               },
               {
-                "x": 782.4899,
-                "y": 902.0531
+                "x": 613.5673,
+                "y": 906.2622
               },
               {
-                "x": 464.11783,
-                "y": 902.89856
+                "x": 301.5395,
+                "y": 904.4203
               }
             ],
             "reader": "rxing"
@@ -124,24 +124,24 @@
     },
     {
       "name": "cafe",
-      "title": "Il cartoncino del menù sul tavolino di un bar",
-      "alt": "Un cartoncino da tavolo arancione con un grande QR code marrone sul tavolino soleggiato di un bar, accanto a un cappuccino, un cornetto e un ranuncolo arancione in un vaso ambrato; sul cartoncino si legge «Scopri il menù».",
-      "dominant_color": "#f07f20",
-      "score": 77,
-      "grade": "good",
+      "title": "Il cartoncino da tavolo di un bar",
+      "alt": "Un cartoncino rosa con un QR code grande su un tavolino di marmo rosa, accanto a un espresso, un bicchiere d’acqua e un cornetto alla marmellata; si legge «Buon caffè, buongiorno.» e «Scopri il menù».",
+      "dominant_color": "#e29b89",
+      "score": 80,
+      "grade": "excellent",
       "image": {
         "file": "cafe.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 225921,
-        "sha256": "bebf9c06e6f411d90a264e13e0991fbd69fb48aa4c41dbee0eb91c93247c65a4"
+        "bytes": 265401,
+        "sha256": "223f00533cab21d91deb848b648b000b386363a017a7aa8cfeefa340e6bdff35"
       },
       "thumbnail": {
         "file": "cafe-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23286,
-        "sha256": "32d265ffa613d3fcd484a0a4fc35a16506f66454a90d79b9cf1cefa86bc39579"
+        "bytes": 23506,
+        "sha256": "9ddb85e0900affd64f05d71e9c796685252b9e8e5cf74669e28cd25c9d3881fe"
       },
       "codes": [
         {
@@ -152,20 +152,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 282.63263,
-                "y": 327.72275
+                "x": 179.03343,
+                "y": 319.6194
               },
               {
-                "x": 674.8346,
-                "y": 323.6516
+                "x": 597.0546,
+                "y": 313.87866
               },
               {
-                "x": 690.1495,
-                "y": 711.7033
+                "x": 610.715,
+                "y": 720.66547
               },
               {
-                "x": 299.01917,
-                "y": 725.57
+                "x": 197.51117,
+                "y": 743.97406
               }
             ],
             "reader": "rxing"
@@ -226,24 +226,24 @@
     },
     {
       "name": "market",
-      "title": "Cinque codici su un banco del mercato",
-      "alt": "Un banco del mercato verde foglia visto dall’alto, con lime, basilico, asparagi, una lattuga e un ravanello attorno a cinque codici: un codice a barre sull’etichetta dei lime, un QR code sul cartellino del pesto, un Data Matrix sul cartoncino rosso del basilico, e un secondo codice a barre e un codice Aztec sullo scontrino.",
-      "dominant_color": "#90af3d",
-      "score": 69,
-      "grade": "acceptable",
+      "title": "Cinque codici su un banco del mercato azzurro",
+      "alt": "Un banco del mercato di legno azzurro visto dall’alto, con pomodorini, zucchine con il fiore, basilico, cipollotti e un pezzo di pecorino intorno a cinque codici: un codice a barre su un’etichetta di pomodorini, un QR code su un’etichetta «Fiori ripieni», un Data Matrix su un cartellino rosso del basilico, un secondo codice a barre e un codice Aztec su uno scontrino da 14,50 €.",
+      "dominant_color": "#376b91",
+      "score": 72,
+      "grade": "good",
       "image": {
         "file": "market.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 288401,
-        "sha256": "761a930f02ae91927f9014483d5f239d7c798d213c7da1e89c5906e1f09456b7"
+        "bytes": 295349,
+        "sha256": "1af4cf4450d8eb6eb747d01c4797a2d02a80292d611c27daa53d9a1f5d66cc24"
       },
       "thumbnail": {
         "file": "market-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24028,
-        "sha256": "b8d278ca72876ef2908884eea3e831906f9d444e4fac25ab7c0233272848ba5b"
+        "bytes": 24156,
+        "sha256": "bdf9921bf9aa4ed373337fd1e82f12f270124d9518235e1aef31462e87f6d3f3"
       },
       "codes": [
         {
@@ -254,20 +254,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 600.97845,
-                "y": 382.5196
+                "x": 716.51654,
+                "y": 602.79926
               },
               {
-                "x": 889.11957,
-                "y": 383.05133
+                "x": 1006.0782,
+                "y": 603.01953
               },
               {
-                "x": 889.5798,
-                "y": 670.06
+                "x": 1005.64886,
+                "y": 891.43744
               },
               {
-                "x": 599.84546,
-                "y": 670.6754
+                "x": 716.2098,
+                "y": 892.92975
               }
             ],
             "reader": "rxing"
@@ -281,12 +281,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 326.0,
-                "y": 210.5
+                "x": 129.0,
+                "y": 424.5
               },
               {
-                "x": 571.0,
-                "y": 210.5
+                "x": 574.0,
+                "y": 424.5
               }
             ],
             "reader": "rxing"
@@ -300,20 +300,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 285.9005,
-                "y": 729.3289
+                "x": 364.08813,
+                "y": 586.46875
               },
               {
-                "x": 454.25943,
-                "y": 728.381
+                "x": 580.64545,
+                "y": 585.47284
               },
               {
-                "x": 454.1261,
-                "y": 894.8448
+                "x": 579.3494,
+                "y": 801.992
               },
               {
-                "x": 285.8296,
-                "y": 896.3294
+                "x": 362.10855,
+                "y": 803.45966
               }
             ],
             "reader": "rxing"
@@ -327,12 +327,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 1081.0,
-                "y": 568.5
+                "x": 1180.0,
+                "y": 618.5
               },
               {
-                "x": 1281.5,
-                "y": 568.5
+                "x": 1417.0,
+                "y": 618.5
               }
             ],
             "reader": "rxing"
@@ -346,20 +346,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 1102.0173,
-                "y": 892.96265
+                "x": 1190.1248,
+                "y": 696.2919
               },
               {
-                "x": 1102.0056,
-                "y": 727.9624
+                "x": 1415.1256,
+                "y": 696.9693
               },
               {
-                "x": 1267.0842,
-                "y": 727.9624
+                "x": 1415.1256,
+                "y": 923.4171
               },
               {
-                "x": 1266.862,
-                "y": 892.96265
+                "x": 1190.1248,
+                "y": 921.9539
               }
             ],
             "reader": "rxing"

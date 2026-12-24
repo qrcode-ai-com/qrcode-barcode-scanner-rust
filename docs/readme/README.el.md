@@ -205,7 +205,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), και [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) για παρόμοιους επεξεργαστές | Κάνετε δεξί κλικ σε μια εικόνα του έργου και εμφανίζεται το κείμενο κάθε κωδικού<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/el/firefox/addon/qr-code-barcode-scanner/) | Διαβάζετε έναν κωδικό QR ή ένα barcode από ιστοσελίδα, στιγμιότυπο οθόνης ή αρχείο |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Εισάγετε στη σημείωση το κείμενο των κωδικών μιας εικόνας από το θησαυροφυλάκιό σας |
-| [WordPress](https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Βάζετε έναν σαρωτή σε μια σελίδα του ιστότοπού σας, με μπλοκ ή με σύντομο κώδικα |
+| [WordPress](https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Βάζετε έναν σαρωτή σε μια σελίδα του ιστότοπού σας, με μπλοκ ή με shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Προσθέτετε ένα ένθεμα σαρωτή στις σελίδες του ιστότοπου |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Σταματάτε την κυκλοφορία μιας έκδοσης όταν λείπει ένας αναμενόμενος κωδικός από εικόνα του αποθετηρίου |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Διαβάζετε εικόνες σε μια ροή εργασίας, στον δικό σας διακομιστή. Εγκατάσταση από το μενού community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ stopButton.addEventListener('click', () => camera.stop());
 
 ## Έλεγχος ποιότητας ενός κωδικού QR
 
-Ένας κωδικός QR που διαβάζεται στην οθόνη μπορεί να μη διαβάζεται όταν τυπωθεί μικρός. Το προφίλ `full` δοκιμάζει το μέγεθος, το θόλωμα, την αντίθεση, την προοπτική, την περιστροφή, τον φωτισμό, το λευκό περιθώριο και το απόθεμα διόρθωσης σφαλμάτων. Παίρνετε μια βαθμολογία από 0 έως 100 και συμβουλές. Σε ένα σενάριο εντολών, αυτή η γραμμή πετυχαίνει μόνο αν η αφίσα πάρει τουλάχιστον 70:
+Ένας κωδικός QR που διαβάζεται στην οθόνη μπορεί να μη διαβάζεται όταν τυπωθεί μικρός. Το προφίλ `full` δοκιμάζει τον κωδικό σε μέγεθος, θόλωμα, αντίθεση, προοπτική, περιστροφή, φωτισμό, λευκό περιθώριο και απόθεμα διόρθωσης σφαλμάτων. Παίρνετε μια βαθμολογία από 0 έως 100 και συμβουλές. Σε ένα σενάριο εντολών, αυτή η γραμμή πετυχαίνει μόνο αν η αφίσα πάρει τουλάχιστον 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 **Μπορεί να διαβάσει πολλούς κωδικούς σε μία φωτογραφία;**<br>Ναι. Μία σάρωση ψάχνει όλες τις μορφές και επιστρέφει κάθε κωδικό με τη θέση του. Αν περιμένετε μόνο ορισμένες μορφές, δώστε τα ονόματά τους: `--formats ean13,code128`.
 
-**Και αν ο κωδικός QR είναι φθαρμένος ή καλυμμένος από λογότυπο;**<br>Συνήθως διαβάζεται, γιατί η διόρθωση σφαλμάτων συμπληρώνει ό,τι λείπει. Αν έχει καλυφθεί πολύ μεγάλο μέρος, κανένας σαρωτής δεν μπορεί να ανακτήσει το κείμενο.
+**Και αν ο κωδικός QR είναι φθαρμένος ή καλυμμένος από λογότυπο;**<br>Συχνά διαβάζεται, γιατί η διόρθωση σφαλμάτων συμπληρώνει ό,τι λείπει. Αν έχει καλυφθεί πολύ μεγάλο μέρος, κανένας σαρωτής δεν μπορεί να ανακτήσει το κείμενο.
 
 **Στέλνονται οι εικόνες μου στο διαδίκτυο;**<br>Όχι. Ο σαρωτής εκτελείται μέσα στο πρόγραμμά σας, δεν ανοίγει καμία σύνδεση και δεν στέλνει εικόνες. Δίκτυο χρειάζεται μόνο για την εγκατάσταση.
 
@@ -295,6 +295,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 Αυτό το έργο διαβάζει κωδικούς, δεν δημιουργεί. Για τη [δημιουργία QR code](https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-qr-code) με το δικό σας λογότυπο και χρώματα υπάρχει το QR Code AI, και για EAN-13, UPC-A, Code 128 ή Data Matrix η [γεννήτρια barcode](https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-barcode). Οδηγοί στα ελληνικά εξηγούν πώς να προσθέσετε την [ανάγνωση κωδικών QR](https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations) και την [ανάγνωση barcode](https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/integrations) στα εργαλεία που ήδη χρησιμοποιείτε. Όλα τα υπόλοιπα βρίσκονται στο [qrcode-ai.com](https://qrcode-ai.com/el-GR).
 
 ## Τεκμηρίωση, βοήθεια και άδεια χρήσης
+
+Υπάρχει και σύντομος οδηγός στα ελληνικά: [σκανάρισμα QR code ή barcode από φωτογραφία](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/el).
 
 Η αναλυτική τεκμηρίωση είναι στα αγγλικά: ο [οδηγός με τις ασκήσεις](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), η [εντολή `qrscan`](../api/cli.mdx), οι σελίδες για [Node.js](../api/node.mdx), [πρόγραμμα περιήγησης](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) και [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), η [αναφορά πεδίο προς πεδίο](../api/report.mdx) και η [σύγκριση με άλλους σαρωτές](../comparison.mdx).
 

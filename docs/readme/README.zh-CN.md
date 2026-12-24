@@ -39,22 +39,22 @@
 ## 快速开始
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="系着蓝色丝带的黄色包裹，标签的黄底上印着深蓝色二维码，下面是一条长长的条形码" width="100%"></a>
+  <a href="../assets/scenes/zh-cn/parcel.jpg"><img src="../assets/scenes/zh-cn/parcel.jpg" alt="甜柿和红茶之间的灰绿色包裹，标签的浅粉色底上印着深红色二维码，下面是一条长长的条形码" width="100%"></a>
 </p>
 
-这箱柠檬的标签上有一个二维码和一个条形码。在 macOS 或 Linux 上用 Homebrew 安装 `qrscan`（[Windows 和其他系统](#命令行)），然后读取这张照片：
+这箱甜柿和红茶的标签上有一个二维码和一个条形码。在 macOS 或 Linux 上用 Homebrew 安装 `qrscan`（[Windows 和其他系统](#命令行)），然后读取这张照片：
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-cn/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 扫描一次，两个码都读到了：二维码里的链接，以及条形码里的物料编码。
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/zh-CN"]
 ["code128","STOCK-4827"]
 ```
 
@@ -67,9 +67,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="俯拍的集市摊位：青柠、罗勒、芦笋、三张标签和一张小票，上面一共印着五个码" width="100%"></a>
+      <a href="../assets/scenes/zh-cn/market.jpg"><img src="../assets/scenes/zh-cn/market.jpg" alt="俯拍的集市摊位：橘子、大白菜、小葱、三张标签和一张小票，上面一共印着五个码" width="100%"></a>
       <p><b>一次读取多个码</b><br>三张标签加一张小票，五个码，五种格式：</p>
-      <p>二维码：<code>https://qrcode-ai.com</code><br>EAN-13：<code>2400612002405</code><br>Data Matrix：<code>CRATE-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>PAID 14.50</code>，意思是“已付 14.50”</p>
+      <p>二维码：<code>https://qrcode-ai.com/zh-CN</code><br>EAN-13：<code>2400612002405</code><br>Data Matrix：<code>XIANG-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>CNY 45.00</code>，意思是“45.00 元”</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="紫色墙上一张褪色的海报，二维码只剩下米色底上的淡紫色" width="100%"></a>
@@ -93,7 +93,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 想自己读取集市的照片，请用 `--budget-ms 0` 取消时间限制：
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-cn/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

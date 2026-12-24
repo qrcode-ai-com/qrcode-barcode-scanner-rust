@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Paczka",
       "name": "zdjęcie paczki",
-      "alt": "Żółta paczka na żółtym stole widziana z góry, zaklejona kobaltową taśmą. Na etykiecie jest niebieski kod QR na żółtym tle i szeroki kod kreskowy, a obok stoi otwarta skrzynka cytryn.",
-      "about": "Etykieta paczki z cytrynami. Kod QR zawiera krótki link do QR Code AI, a kod kreskowy numer magazynowy."
+      "alt": "Fioletowa paczka widziana z góry na śliwkowym stole: na białej etykiecie ciemnozielony kod QR na jasnozielonym tle i szeroki kod kreskowy. Dookoła śliwki, słoik miodu z drewnianym nabierakiem i kawałek plastra miodu.",
+      "about": "Etykieta paczki ze śliwkami i miodem. Kod QR otwiera stronę QR Code AI, a kod kreskowy zawiera numer magazynowy."
     },
     "concert": {
       "label": "Koncert",
       "name": "zdjęcie plakatu koncertu",
-      "alt": "Plakat koncertu w ramie na mokrej ścianie z fioletowych kafelków nocą: fala z kolorowego szkła na tle zachodzącego słońca, duży kod QR do biletów i różowe neony odbite na ulicy.",
-      "about": "Plakat koncertu na ulicy. Kod QR obok napisu „Tickets here” (bilety tutaj) otwiera skaner kodów QR."
+      "alt": "Oprawiony plakat koncertowy na ścianie z czerwonej cegły, oświetlony lampą: koralowy księżyc między wielkimi zielonymi liśćmi, nazwa Ondaluna i duży kod QR do biletów. Po lewej mokry od deszczu dziedziniec z girlandą żarówek, ławkami i rowerem.",
+      "about": "Plakat koncertu na dziedzińcu starej fabryki. Kod QR obok napisu „Bilety tutaj” otwiera stronę QR Code AI."
     },
     "drink": {
       "label": "Napój",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kawiarnia",
       "name": "zdjęcie z kawiarni",
-      "alt": "Pomarańczowa stojąca karta z dużym brązowym kodem QR na słonecznym stoliku w kawiarni, obok kawa z mlekiem, croissant i pomarańczowy jaskier w bursztynowym wazonie. Na karcie jest napis „Scan for the menu”.",
-      "about": "Karta na stoliku w kawiarni z napisem „Scan for the menu” (zeskanuj, aby zobaczyć menu). Jej kod QR otwiera generator kodów QR."
+      "alt": "Łososiowy stojak z dużym ciemnym kodem QR na niebieskozielonym stoliku kawiarni, obok filiżanka kawy przelewowej, kawałek ciasta ze śliwkami i kruszonką z bitą śmietaną oraz chaber. Napisy: „Dobra kawa, dobry dzień.” i „Zeskanuj i zobacz menu”.",
+      "about": "Karta na stoliku w kawiarni z napisem „Zeskanuj i zobacz menu”. Jej kod QR otwiera stronę QR Code AI."
     },
     "boarding": {
       "label": "Lot",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Targ",
       "name": "zdjęcie z targu",
-      "alt": "Zielony stół targowy widziany z góry: limonki, bazylia, szparagi, sałata i rzodkiewki wokół pięciu kodów. Kod kreskowy jest na naklejce z limonkami, kod QR na zawieszce pesto, Data Matrix na czerwonej karcie bazylii, a na paragonie drugi kod kreskowy i kod Aztec.",
-      "about": "Pięć kodów na jednym zdjęciu: naklejka z ceną, zawieszka, karta skrzynki i paragon."
+      "alt": "Miętowy stół targowy widziany z góry, a na nim białe szparagi, czereśnie, kalarabka, koperek, rzodkiewki i chleb żytni wokół pięciu kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie na 49,00 zł.",
+      "about": "Pięć kodów na jednym zdjęciu: naklejka z ceną, karteczka, karta skrzynki i paragon."
     },
     "coffee": {
       "label": "Bez kodu",

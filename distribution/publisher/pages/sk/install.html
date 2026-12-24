@@ -1,0 +1,164 @@
+<h1>Inštalácia čítačky čiarových kódov a QR kódov</h1>
+<p class="lead">Táto čítačka čiarových kódov s otvoreným zdrojovým kódom číta aj QR kódy. Nainštalujete ju
+jedným príkazom a je zadarmo. Vyberte riadok pre svoj počítač, programovací jazyk alebo nástroj. Jadro je
+všade rovnaké a obrázky zostávajú vo vašom počítači, ak nie je napísané inak. Máte len jeden kód a nechcete
+nič inštalovať? Otvorte
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov">online čítačku
+čiarových kódov</a> alebo <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov">online
+čítačku QR kódov</a>.</p>
+
+<h2 id="command-line">Príkazový riadok pre macOS, Linux a Windows</h2>
+<p>Tieto balíky nainštalujú príkaz <code>qrscan</code>. Ten prečíta obrázok a vypíše správu vo formáte JSON s
+formátom a textom každého kódu. Odkazované stránky sú v angličtine.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew pre macOS a Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop pre Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey pre Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix a NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, z AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">Balík pre Debian a Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, z COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, pre každý novší Linux</a>Nastavte súbor ako spustiteľný príkazom <code>chmod +x</code> a potom ho spustite</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux pre Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, zo zdrojového kódu</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, ako modul WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Balíky a kontrolné súčty pre jednotlivé systémy sú na
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">stránke
+vydaní</a> (po anglicky).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (po
+anglicky) ukazuje, akú verziu teraz ponúkajú niektoré z uvedených repozitárov. Dva návody v slovenčine
+vysvetľujú voľby príkazu:
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/cli">čítanie QR kódov z príkazového
+riadka</a> a
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/cli">čítanie
+čiarových kódov z príkazového riadka</a>.</p>
+
+<h3 id="first-scan">Vyskúšajte inštaláciu na jednej fotke</h3>
+<p>Fotka, ktorú stiahnete, ukazuje balík s dvoma kódmi na štítku. Koniec príkazu s nástrojom <code>jq</code>
+nechá iba formát a text každého kódu.</p>
+<pre tabindex="0" aria-label="Príkazy, ktoré prečítajú fotku balíka, a ich výsledok"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Fotka, ktorú stiahne prvý príkaz.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Obrazy kontajnera</h2>
+<p>Obraz spustí <code>qrscan</code> v Linuxe AMD64 a ARM64 bez ďalšej inštalácie. Na všetkých troch adresách
+je ten istý obraz, vyberte teda register, ktorý už vaše servery používajú. Stránky sú v angličtine.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>Na príjem obrázkov cez HTTP použite
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">obraz
+so službou HTTP</a> (stránka je v angličtine).
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/docker">Návod pre Docker v
+slovenčine</a> ukazuje, ako pripojiť priečinok a ako čítať správu.</p>
+
+<h2 id="libraries">Knižnice pre váš program</h2>
+<p>Každá knižnica jadro obsahuje alebo ho volá na tom istom počítači, takže vaša aplikácia číta obrázky bez
+servera. Stránky balíkov sú v angličtine.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript v prehliadači</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, z JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift pre iOS a macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin pre Android, z JitPacku</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# a .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Balíky pre Go a PHP volajú príkaz <code>qrscan</code>, najprv teda nainštalujte ten. Webová stránka môže
+načítať balík pre prehliadač z
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+alebo
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a> bez
+zostavovania (po anglicky).</p>
+
+<h2 id="agents">Agenti umelej inteligencie</h2>
+<p>So serverom MCP alebo zručnosťou (skill) prečíta AI asistent kódy na obrázkoch vo vašom počítači.
+Odkazované stránky sú v angličtine.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">Server MCP</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Zručnosť pre všetkých programovacích agentov</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Zručnosť, z Tesslu</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Rozšírenie pre Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Aplikácie, editory a automatizácia</h2>
+<p>Tieto verzie sa inštalujú z obchodu daného nástroja. <a href="/sk/#integrations">Úvodná stránka</a> opisuje
+každú z nich a ukazuje, ktoré ešte čakajú na schválenie.</p>
+<ul>
+<li>Prehliadač: <a href="https://addons.mozilla.org/sk/firefox/addon/qr-code-barcode-scanner/">rozšírenie pre
+Firefox</a></li>
+<li>Web: <a href="https://sk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">doplnok pre WordPress</a>
+(opis v angličtine) a <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">modul pre
+Joomla</a></li>
+<li>Editor alebo notebook, po anglicky:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> a
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Automatizácia, po anglicky:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Obrázky z umelej inteligencie, po anglicky:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">uzly pre
+ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Vyskúšajte pred inštaláciou</h2>
+<ul>
+<li>V prehliadači: <a {{demo}}>demo čítacieho jadra</a>{{demo.note}} a jeho kód otvorený na
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+(po anglicky)</li>
+<li>V notebooku:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> alebo
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(po anglicky)</li>
+<li>Na hotovej stránke:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>
+alebo <a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (po anglicky)</li>
+</ul>
+<p>Potrebujete kód na skúšku? <a href="https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d">Vytvorte si QR
+kód</a> alebo <a href="https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov">vytvorte si
+čiarový kód</a>, poznačte si zadaný text a porovnajte ho s výsledkom. Pre kód, ktorý je už vytlačený, sú
+bezplatné aplikácie pre iPhone a Android:
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/app">na QR kódy</a> a
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/app">na čiarové
+kódy</a>. Ďalšie návody ukazujú čítačku vo vašich nástrojoch,
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations">s QR kódmi</a> aj
+<a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/integrations">s
+čiarovými kódmi</a>.</p>
+
+<h2 id="problems">Keď sa inštalácia nepodarí</h2>
+<ul>
+<li><strong>Príkaz sa nenašiel:</strong> otvorte nový terminál, aby sa znova načítala premenná PATH.</li>
+<li><strong>macOS blokuje stiahnutý archív:</strong> porovnajte jeho <span class="whole">SHA-256</span> s
+hodnotou na stránke vydaní a potom v priečinku spustite <code>xattr -d com.apple.quarantine qrscan</code>. S
+Homebrew to nie je potrebné.</li>
+<li><strong>Termux nenájde balík:</strong> najprv spustite <code>pkg install tur-repo</code>.</li>
+<li><strong>Go alebo PHP nenájde <code>qrscan</code>:</strong> nainštalujte jeden z
+<a href="#command-line">balíkov pre príkazový riadok</a>.</li>
+<li><strong>Nenašiel sa žiadny kód:</strong> vyskúšajte fotku balíka uvedenú vyššie a potom si prečítajte
+<a href="/sk/nacitanie-qr-kodu-z-obrazka/#scan-tips">rady na skenovanie</a>.</li>
+</ul>
+<p>V ostatných prípadoch <a href="/sk/nacitanie-qr-kodu-z-obrazka/#issues">položte otázku alebo nahláste
+problém</a>.</p>

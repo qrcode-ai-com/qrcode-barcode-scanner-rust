@@ -204,8 +204,8 @@ Lebih suka bermula dengan bahasa pengaturcaraan anda? Halaman bahasa Melayu tent
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), dan [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) untuk editor yang serupa | Klik kanan imej dalam projek untuk melihat teks setiap kod<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (dalam bahasa Inggeris) | Baca kod QR atau kod bar daripada halaman web, tangkapan skrin atau fail |
-| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Masukkan teks kod daripada imej dalam peti simpanan anda ke dalam nota |
-| [WordPress](https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Letakkan pengimbas pada halaman laman anda dengan blok atau kod pendek |
+| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Masukkan teks kod daripada imej dalam peti nota anda ke dalam nota |
+| [WordPress](https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Letakkan pengimbas pada halaman laman anda dengan blok atau kod ringkas |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Tambahkan modul pengimbas pada halaman laman web |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Hentikan keluaran apabila kod yang dijangka tiada pada imej dalam repositori |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Baca imej dalam aliran kerja pada pelayan anda sendiri. Dipasang daripada menu community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Fungsi `showCodes` dan `showMessage` anda tulis sendiri. Pelayar hanya membuka k
 
 ## Semak kualiti kod QR
 
-Kod QR yang boleh dibaca pada skrin mungkin tidak dapat dibaca lagi apabila dicetak kecil. Profil `full` menguji saiz, kekaburan, kontras, perspektif, putaran, pencahayaan, jidar putih dan baki pembetulan ralat. Anda mendapat markah daripada 0 hingga 100 serta beberapa nasihat. Dalam skrip, baris ini hanya berjaya jika poster mendapat sekurang-kurangnya 70:
+Kod QR yang boleh dibaca pada skrin mungkin tidak dapat dibaca lagi apabila dicetak kecil. Profil `full` menguji kod itu dari segi saiz, kekaburan, kontras, perspektif, putaran, pencahayaan, jidar putih dan baki pembetulan ralat. Anda mendapat markah daripada 0 hingga 100 serta beberapa nasihat. Dalam skrip, baris ini hanya berjaya jika poster mendapat sekurang-kurangnya 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Kod Aztec yang tersasar dari tengah gambar, atau kod Aztec atau PDF417 yang terl
 
 **Bolehkah ia membaca beberapa kod dalam satu gambar?**<br>Boleh. Satu imbasan mencari semua format dan memulangkan setiap kod bersama kedudukannya. Jika anda hanya menjangkakan format tertentu, namakannya: `--formats ean13,code128`.
 
-**Bagaimana dengan kod QR yang rosak atau ditutup logo?**<br>Biasanya masih boleh dibaca, kerana pembetulan ralat mengisi bahagian yang hilang. Jika terlalu banyak yang tertutup, tiada pengimbas yang dapat memulihkan teksnya.
+**Bagaimana dengan kod QR yang rosak atau ditutup logo?**<br>Kerap kali masih boleh dibaca, kerana pembetulan ralat mengisi bahagian yang hilang. Jika terlalu banyak yang tertutup, tiada pengimbas yang dapat memulihkan teksnya.
 
 **Adakah imej saya dihantar ke internet?**<br>Tidak. Pengimbas berjalan di dalam program anda, tidak membuka sebarang sambungan dan tidak menghantar imej. Rangkaian hanya diperlukan semasa pemasangan.
 

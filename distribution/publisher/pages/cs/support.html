@@ -1,0 +1,129 @@
+<h1>Jak načíst QR kód z obrázku: nápověda</h1>
+<p class="lead">Načíst QR kód z obrázku se podaří, když je kód ostrý, celý a má kolem sebe prázdný okraj. Tady
+zjistíte, co dělat, když kód nejde přečíst nebo se objeví hlášení, a kde <a href="#issues">položit
+otázku</a>.</p>
+
+<h2 id="image-files">Formáty a velikosti obrázků</h2>
+<p>Čtečka přijímá soubory PNG, JPEG, WebP a GIF. Každý nástroj má vlastní omezení:</p>
+<ul>
+<li><strong>Rozšíření pro prohlížeč:</strong> 32 MB na obrázek.</li>
+<li><strong>Adobe Express:</strong> 32 MB na soubor, 10 000 pixelů na stranu a celkem 64 megapixelů.</li>
+<li><strong>Photoshop:</strong> 32 MiB na soubor. Nad 16 777 216 pixelů čte plugin zmenšený náhled dokumentu
+nebo výběru.</li>
+<li><strong>Canva:</strong> aplikace čte původní soubor, před oříznutím a filtry.</li>
+</ul>
+<p>Je soubor moc velký? Exportujte etikety jednu po druhé.</p>
+
+<h2 id="several-codes">Více kódů na jednom obrázku</h2>
+<p>Čtečka ukáže všechny nalezené kódy, každý s formátem a textem. Nemusíte nic nastavovat.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Rozšíření pro prohlížeč přečetlo na fotce stolu z tržiště pět kódů: QR kód,
+<span class="whole">EAN-13</span>, Data Matrix, Code 128 a kód Aztec.</p>
+</figcaption>
+</figure>
+<p>Zajímá vás jen jeden kód? Před skenováním obrázek ořízněte. Ve Photoshopu stačí výběr.</p>
+
+<h2 id="scan-tips">Žádný kód nebyl nalezen</h2>
+<ol>
+<li><strong>Použijte ostřejší obrázek.</strong> Příliš malý, rozmazaný nebo hodně komprimovaný kód ztrácí
+detaily. Původní soubor je lepší než snímek obrazovky.</li>
+<li><strong>Nechte okraj.</strong> Kolem kódu má zůstat světlý prázdný pruh bez textu a rámečku.</li>
+<li><strong>Zvolte nejdůkladnější režim:</strong> „Důkladný“ v rozšíření, <strong lang="en">Full</strong> v
+panelech pro Canvu, Adobe Express a Photoshop. „Rychlý“ (<strong lang="en">Fast</strong>) se hodí na ostré
+obrázky, „Nejrychlejší“ (<strong lang="en">Frame</strong>) na velké a dobře viditelné kódy.</li>
+<li><strong>Vyzkoušejte exportovaný soubor.</strong> Odlesk, stín nebo prvek přes kód může způsobit, že ho
+nepůjde přečíst.</li>
+<li><strong>Porovnejte s funkčním příkladem:</strong> na
+<a href="/cs/instalace-ctecky-qr-kodu/#first-scan">fotce balíku</a> jsou dva známé kódy.</li>
+</ol>
+
+<h2 id="text">Přečtený text není ten, který jste čekali</h2>
+<p>Porovnání rozlišuje velká a malá písmena, mezery i neviditelné znaky: <code>STOCK-4827</code> není totéž co
+<code>stock-4827</code>. Webová adresa se zobrazí jako text, před otevřením si ji přečtěte. Žádný panel
+neotevře odkaz sám.</p>
+
+<h2 id="errors">Chybová hlášení</h2>
+<dl>
+<dt>„Žádný kód nebyl nalezen.“</dt>
+<dd>Obrázek se otevřel, ale žádný kód na něm nebyl rozpoznán. Projděte si <a href="#scan-tips">rady
+výše</a>.</dd>
+<dt>„Skenování nebylo dokončeno. Zkuste důkladný režim.“</dt>
+<dd>Čas vyhrazený pro tento režim vypršel. Zvolte „Důkladný“ nebo ořízněte obrázek kolem kódu.</dd>
+<dt>„Obrázek je větší než 32 MB.“</dt>
+<dd>Exportujte menší obrázek nebo jen část s kódem.</dd>
+<dt>„Povolte přístup k obrázkům na tomto webu nebo obrázek uložte a přetáhněte sem.“</dt>
+<dd>Web nedovolí rozšíření obrázek načíst. Uložte ho a přetáhněte do okna rozšíření.</dd>
+<dt><code>qrscan</code> skončí s kódem 1 nebo 2</dt>
+<dd>0: našel se aspoň jeden kód. 1: na obrázku žádný kód není. 2: soubor chybí, je poškozený nebo to není
+podporovaný obrázek. Důvod vysvětlí hlášení v terminálu, které je v angličtině.</dd>
+</dl>
+
+<h2 id="canva">V Canvě</h2>
+<p>Nevidíte tlačítko pro skenování? Vyberte jediný obrázek PNG nebo JPEG. Aplikaci ještě kontroluje Canva a
+její tlačítka jsou zatím v angličtině. <a href="/cs/nacteni-qr-kodu-canva/">Návod pro Canvu</a> ukazuje každý
+krok.</p>
+
+<h2 id="adobe-express">V Adobe Express</h2>
+<p>Doplněk ještě kontroluje Adobe. Pokud už máte přístup, otevřete návrh, přejděte k doplňkům a zvolte
+<strong lang="en">QR Code Barcode Scanner</strong>. Panel se řídí jazykem Adobe Express, pokud je tento jazyk
+k dispozici.</p>
+<ol>
+<li>Etiketu nebo odkaz zkontrolujete tak, že do pole „Očekávaný text“ napíšete přesnou hodnotu.</li>
+<li>Zvolte „Skenovat tuto stránku“ nebo „Skenovat prvních 20 stránek“. Od 21. stránky dál otevírejte a
+skenujte stránky po jedné.</li>
+<li>Přečtěte si formát a text pod každou stránkou. Pokud po skenování více stránek některý kód chybí, otevřete
+danou stránku a naskenujte ji zvlášť: u stránky, kterou jste ještě neotevřeli, dává Adobe Express někdy méně
+ostrý obrázek.</li>
+</ol>
+<p>Čtečka vidí to, co je na obrazovce. U velmi malého nebo částečně zakrytého kódu použijte „Skenovat soubor s
+obrázkem“ a vyberte původní soubor.</p>
+
+<h2 id="photoshop">Ve Photoshopu</h2>
+<p>Plugin je ve vývoji a vyžaduje Photoshop 25.0 nebo novější.</p>
+<ol>
+<li>„Skenovat dokument“ přečte všechny viditelné vrstvy najednou a dokument nijak nezmění.</li>
+<li>„Skenovat výběr“ přečte jen to, co jste vybrali. U výběru volného tvaru přečte obdélník, který ho
+obklopuje.</li>
+<li>Výsledky porovnejte s polem „Očekávaný text“. U obálky knihy napište ISBN bez pomlček: čárový kód obsahuje
+jen 13 číslic.</li>
+</ol>
+
+<h2 id="online">Přečíst nebo vytvořit kód online</h2>
+<p>Tyto stránky QR Code AI jsou v češtině a nemusíte nic instalovat.</p>
+<ul>
+<li>Čtení kamerou nebo z obrázku:
+<a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF">čtečka QR kódů</a> a
+<a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF">čtečka čárových
+kódů</a></li>
+<li>Čtení telefonem: <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/app">aplikace
+čtečka QR kódů</a> a
+<a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/app">aplikace
+čtečka čárových kódů</a></li>
+<li>Kód na zkoušku: <a href="https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF">generátor QR
+kódů</a> a
+<a href="https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF">vytvoření čárového
+kódu</a></li>
+<li>Návody s obrázky:
+<a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations">integrace pro QR
+kódy</a> a
+<a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/integrations">integrace
+pro čárové kódy</a></li>
+</ul>
+
+<h2 id="issues">Položit otázku nebo nahlásit problém</h2>
+<p>Podívejte se, zda už se o tom nemluvilo, a potom založte nový záznam v
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">seznamu
+problémů</a> na GitHubu (anglicky). Napište nástroj nebo balíček, jeho verzi a svůj systém, co jste čekali a
+co se stalo.</p>
+<p>Záznamy jsou veřejné. Přiložte zkušební obrázek se smyšlenými údaji a ze snímků obrazovky, názvů souborů a
+zpráv odstraňte osobní údaje.</p>
+
+<h2 id="security">Nahlásit bezpečnostní problém</h2>
+<p>Nezakládejte o něm veřejný záznam. Postupujte podle
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">bezpečnostních
+zásad</a> (anglicky), které popisují, jak ho poslat soukromě.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

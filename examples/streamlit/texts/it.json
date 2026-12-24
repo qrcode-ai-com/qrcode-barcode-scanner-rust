@@ -8,12 +8,12 @@
   "samples": {
     "parcel": {
       "label": "Pacco",
-      "alt": "Un pacco giallo di limoni, con un QR code e un codice a barre Code 128 sull’etichetta",
+      "alt": "Un pacco di cartone con bergamotti e olive, con un QR code e un codice a barre Code 128 sull’etichetta",
       "holds": "Un’etichetta di spedizione con due codici: un QR code e un codice a barre Code 128."
     },
     "concert": {
       "label": "Concerto",
-      "alt": "La locandina di un concerto, di notte, con un QR code per i biglietti",
+      "alt": "La locandina di un concerto su un muro ocra, con un QR code per i biglietti",
       "holds": "Una locandina fotografata di notte, con un QR code dalle forme arrotondate."
     },
     "drink": {
@@ -23,7 +23,7 @@
     },
     "cafe": {
       "label": "Bar",
-      "alt": "Un cartoncino arancione con un QR code sul tavolino di un bar, accanto a una tazza di caffè",
+      "alt": "Un cartoncino rosa con un QR code sul tavolino di un bar, accanto a un espresso e un cornetto",
       "holds": "Il menù di un bar. Il suo QR code contiene un link."
     },
     "boarding": {
@@ -43,7 +43,7 @@
     },
     "market": {
       "label": "Mercato",
-      "alt": "Un banco del mercato con cinque codici su etichette, un prezzo e uno scontrino",
+      "alt": "Un banco del mercato azzurro con cinque codici su tre etichette e uno scontrino",
       "holds": "Cinque codici di cinque formati, letti in una volta sola."
     },
     "coffee-without-code": {

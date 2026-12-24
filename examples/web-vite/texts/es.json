@@ -72,13 +72,13 @@
     "parcel": {
       "label": "Paquete",
       "name": "la foto del paquete",
-      "alt": "Un paquete amarillo visto desde arriba sobre una mesa amarilla, cerrado con cinta azul cobalto; su etiqueta de envío lleva un código QR azul sobre amarillo y un código de barras ancho, junto a una caja de limones abierta.",
-      "about": "La etiqueta de un paquete de limones de invierno. El código QR abre el sitio de QR Code AI y el de barras contiene la referencia de almacén."
+      "alt": "Un paquete naranja visto desde arriba sobre una superficie naranja a pleno sol: su etiqueta blanca lleva un código QR marrón sobre fondo amarillo y un código de barras ancho. Alrededor hay mandarinas con hojas, almendras, un cuenco verde y una rama en flor.",
+      "about": "La etiqueta de un paquete de mandarinas y almendras. El código QR abre el sitio de QR Code AI y el de barras contiene la referencia de almacén."
     },
     "concert": {
       "label": "Concierto",
       "name": "la foto del cartel",
-      "alt": "Un cartel de concierto enmarcado en una pared de azulejos violetas mojada, de noche: una ola de cristal de colores ante una puesta de sol, un gran código QR para las entradas y reflejos de neón rosa en la calle.",
+      "alt": "Un cartel de concierto con marco de madera en la pared rosa de un patio, iluminado por un farol: una luna dorada sobre olas de cerámica magenta y naranja, el nombre Ondaluna y un código QR grande para las entradas. A la derecha, geranios, un helecho, buganvilla y una silla de enea.",
       "about": "Un cartel de concierto en la calle. Junto a «Entradas aquí», un gran código QR abre el lector QR."
     },
     "drink": {
@@ -90,7 +90,7 @@
     "cafe": {
       "label": "Café",
       "name": "la foto del café",
-      "alt": "Un cartel de mesa naranja con un gran código QR marrón en la mesa soleada de una cafetería, junto a un café con leche, un cruasán y un ranúnculo naranja en un jarrón ámbar; el cartel dice «Escanea la carta».",
+      "alt": "Un cartel de mesa amarillo con un código QR grande en una mesa amarilla al sol, junto a un cortado en vaso, una tostada con tomate y sal y una aceitera de vidrio; se lee «Buen café, buenos días.» y «Escanea la carta».",
       "about": "Un cartel de mesa que dice «Escanea la carta». Su código QR abre el sitio de QR Code AI."
     },
     "boarding": {
@@ -114,7 +114,7 @@
     "market": {
       "label": "Mercado",
       "name": "la foto del mercado",
-      "alt": "Una mesa de mercado verde hoja vista desde arriba, con limas, albahaca, espárragos, un cogollo y un rabanito alrededor de cinco códigos: un código de barras en una etiqueta de limas, un código QR en una etiqueta de pesto, un Data Matrix en una tarjeta roja de albahaca, y un segundo código de barras y un código Aztec en un tique.",
+      "alt": "Una mesa de mercado roja vista desde arriba, con tomates, pimientos verdes, aceitunas, pepinos, romero y un queso fresco alrededor de cinco códigos: un código de barras en una etiqueta de tomates, un código QR en una etiqueta que dice «Hoy gazpacho», un Data Matrix en una tarjeta verde de romero, un segundo código de barras y un código Aztec en un tique de 14,50 €.",
       "about": "Cinco códigos en una sola foto: una pegatina de precio, una etiqueta, la ficha de una caja y un recibo."
     },
     "coffee": {

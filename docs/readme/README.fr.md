@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/fr-FR">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-dark.webp?v=ddaaee31dd6f">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-light.webp?v=28be6258a19a" alt="Un seul moteur écrit en Rust lit le QR code d’une affiche de concert, le code-barres EAN-13 d’une canette et le code Aztec d’une carte d’embarquement, pour Rust, Node.js, le navigateur, Python, Go, PHP et la ligne de commande" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-dark.webp?v=9d72f3796d4f">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-light.webp?v=22784a250030" alt="Un seul moteur écrit en Rust lit le QR code d’une affiche de concert, le code-barres EAN-13 d’une canette et le code Aztec d’une carte d’embarquement, pour Rust, Node.js, le navigateur, Python, Go, PHP et la ligne de commande" width="100%">
     </picture>
   </a>
 </p>
@@ -37,22 +37,22 @@ Un scanner QR code open source, à installer sur votre ordinateur ou à intégre
 ## Démarrage rapide
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Un colis jaune fermé par un ruban bleu. Son étiquette porte un QR code bleu nuit sur fond jaune et, dessous, un long code-barres" width="100%"></a>
+  <a href="../assets/scenes/fr/parcel.jpg"><img src="../assets/scenes/fr/parcel.jpg" alt="Un colis vert vu de dessus, entouré de poires et de noix. Son étiquette porte un QR code vert foncé sur fond vert clair et, dessous, un long code-barres" width="100%"></a>
 </p>
 
-Sur l’étiquette de ce colis de citrons, il y a un QR code et un code-barres. Installez `qrscan` avec Homebrew, sur macOS ou Linux ([Windows et autres systèmes](#ligne-de-commande)), puis lisez la photo :
+Sur l’étiquette de ce colis de poires et de noix, il y a un QR code et un code-barres. Installez `qrscan` avec Homebrew, sur macOS ou Linux ([Windows et autres systèmes](#ligne-de-commande)), puis lisez la photo :
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Une seule lecture donne les deux codes, le lien du QR code et la référence du code-barres :
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/fr-FR"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Rien à installer pour essayer : cette [page de démonstration](https://qrcode-
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Une table de marché vue de dessus : citrons verts, basilic, asperges, trois étiquettes et un ticket de caisse, avec cinq codes imprimés" width="100%"></a>
+      <a href="../assets/scenes/fr/market.jpg"><img src="../assets/scenes/fr/market.jpg" alt="Une nappe de marché couleur abricot vue de dessus : abricots, courgettes, thym, fromages de chèvre, trois étiquettes et un ticket de caisse, avec cinq codes imprimés" width="100%"></a>
       <p><b>Plusieurs codes à la fois</b><br>Trois étiquettes et un ticket de caisse, cinq codes, cinq formats :</p>
-      <p>QR code : <code>https://qrcode-ai.com</code><br>EAN-13 : <code>2400612002405</code><br>Data Matrix : <code>CRATE-07</code><br>Code 128 : <code>48120612</code><br>Aztec : <code>PAID 14.50</code>, « payé 14,50 »</p>
+      <p>QR code : <code>https://qrcode-ai.com/fr-FR</code><br>EAN-13 : <code>2400612002405</code><br>Data Matrix : <code>CAGETTE-07</code><br>Code 128 : <code>48120612</code><br>Aztec : <code>PAYE 14,50</code></p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Une affiche pâlie sur un mur violet : le QR code n’est plus que mauve clair sur crème" width="100%"></a>
@@ -91,7 +91,7 @@ Rien à installer pour essayer : cette [page de démonstration](https://qrcode-
 Pour lire vous-même la photo du marché, retirez la limite de temps avec `--budget-ms 0` :
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

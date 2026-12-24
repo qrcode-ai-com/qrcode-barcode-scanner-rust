@@ -57,7 +57,7 @@ except ValueError as error:
 Por padrão, uma imagem pode ter 10.000 pixels de lado e 64 milhões de pixels no total. Diminua os dois limites quando desconhecidos enviam arquivos. O tamanho é conferido antes da leitura dos pixels.
 
 ```{image} images/parcel.webp
-:alt: Uma encomenda amarela sobre uma mesa amarela. A etiqueta traz um QR Code azul e um código de barras Code 128 largo, ao lado de uma caixa de limões aberta
+:alt: Uma encomenda cor-de-rosa sobre uma mesa cor-de-rosa. A etiqueta traz um QR Code roxo-escuro e um código de barras Code 128 largo, entre goiabas, cajus e grãos de café
 :class: photo
 :width: 1280
 :height: 854

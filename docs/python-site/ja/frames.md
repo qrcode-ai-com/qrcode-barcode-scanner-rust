@@ -10,7 +10,7 @@ myst:
 画像がすでにメモリにあるときは、PythonでのQRコード読み取りに`scan_frame()`を使い、ピクセルをそのまま渡します。RGBAのバイト列、幅、高さを受け取り、`scan()`と同じレポートを返します。この例では、小包の写真を[Pillow](https://pypi.org/project/pillow/)で開きます。
 
 ```{image} images/parcel.webp
-:alt: 黄色い机の上の黄色い小包。ラベルには青いQRコードと横長のCode 128バーコードがあり、隣にはふたの開いたレモンの箱
+:alt: 藍色の布の上のクラフト紙色の箱。ラベルには紺色のQRコードと横長のCode 128バーコードがあり、まわりには柚子と煎茶
 :class: photo
 :width: 1280
 :height: 854

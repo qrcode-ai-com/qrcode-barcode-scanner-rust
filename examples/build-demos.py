@@ -271,13 +271,31 @@ def families(scenes):
     return "\n".join(rows)
 
 
-def cut_crops(folder, target_folder, names):
+def followed(shown, english, scene):
+    """The crop of a photograph made for a country: its code stands elsewhere, at another size, and is seen
+    as in the English crop, as large and as far from the edges, inside the photograph."""
+    def box(one):
+        points = next(code for code in one["codes"] if code["symbology"] == shown[1])["geometry"]["points"]
+        xs, ys = [point["x"] for point in points], [point["y"] for point in points]
+        return min(xs), min(ys), max(xs) - min(xs)
+    (x, y, wide), (new_x, new_y, new_wide) = box(english), box(scene)
+    width, height, left, top = map(int, re.findall(r"\d+", shown[2]))
+    larger = min(new_wide / wide, scene["image"]["width"] / width, scene["image"]["height"] / height)
+    width, height = round(width * larger), round(height * larger)
+    left = min(max(0, round(new_x - (x - left) * larger)), scene["image"]["width"] - width)
+    top = min(max(0, round(new_y - (y - top) * larger)), scene["image"]["height"] - height)
+    return f"{width}x{height}+{left}+{top}"
+
+
+def cut_crops(folder, target_folder, english, own=None):
+    """Cut the pictures of the formats section from a folder; own holds the scenes of a language, by name."""
     for *_, shown in FAMILIES:
-        if shown[0] not in names:
+        if own is not None and shown[0] not in own:
             continue
+        crop = shown[2] if own is None else followed(shown, english[shown[0]], own[shown[0]])
         target = target_folder / crop_name(shown)
         target.parent.mkdir(parents=True, exist_ok=True)
-        subprocess.run(["magick", str(folder / f"{shown[0]}.jpg"), "-crop", shown[2], "+repage",
+        subprocess.run(["magick", str(folder / f"{shown[0]}.jpg"), "-crop", crop, "+repage",
                         "-resize", f"{CROP[0]}x{CROP[1]}!", "-strip", "-quality", "82", str(target)], check=True)
         print(f"cut   {target.relative_to(ROOT)}")
 
@@ -420,11 +438,13 @@ def main():
     parser.add_argument("--crops", action="store_true")
     args = parser.parse_args()
     if args.crops:
-        cut_crops(SCENES, SITE / "public/found", [shown[0] for _, shown in FAMILIES])
+        english = {scene["name"]: scene for scene in scenes_of(SCENES)}
+        cut_crops(SCENES, SITE / "public/found", english)
         for folder in folders_of_languages().values():
             if not (SCENES / folder).is_dir():
                 continue
-            cut_crops(SCENES / folder, SITE / "public/found" / folder, [scene["name"] for scene in scenes_of(SCENES / folder)])
+            own = {scene["name"]: scene for scene in scenes_of(SCENES / folder)}
+            cut_crops(SCENES / folder, SITE / "public/found" / folder, english, own)
     files = outputs()
     frozen = frozen_problems()
     stale = [path for path, content in files.items() if not path.exists() or path.read_bytes() != content]

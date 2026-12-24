@@ -1,0 +1,158 @@
+<h1>Setja upp <span class="whole">QR-kóðalesara</span> og strikamerkjalesara</h1>
+<p class="lead">Þessi QR-kóðalesari með opnum kóða er líka strikamerkjalesari. Þú setur hann upp með einni
+skipun og hann er ókeypis. Veldu línuna fyrir tölvuna þína, forritunarmálið eða verkfærið. Vélin er alls
+staðar sú sama og myndirnar fara ekki úr tölvunni þinni nema annað sé tekið fram. Ertu bara með einn kóða og
+vilt ekki setja neitt upp? Opnaðu
+<a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni">strikamerkjalesarann á netinu</a> eða
+<a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni">QR-kóðalesarann á netinu</a>.</p>
+
+<h2 id="command-line">Skipanalína fyrir macOS, Linux og Windows</h2>
+<p>Þessir pakkar setja upp skipunina <code>qrscan</code>. Hún les mynd og skrifar út JSON-skýrslu með sniði og
+texta hvers kóða. Síðurnar sem vísað er á eru á ensku.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew fyrir macOS og Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop fyrir Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey fyrir Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix og NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, frá AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">Pakki fyrir Debian og Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, frá COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, fyrir allar nýlegar útgáfur af Linux</a>Gerðu skrána keyranlega með <code>chmod +x</code> og ræstu hana svo</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux fyrir Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, úr frumkóðanum</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, sem WebAssembly-eining</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Pakkar og gátsummur fyrir hvert kerfi eru á
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">útgáfusíðunni</a>
+(á ensku). <a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>
+(á ensku) sýnir hvaða útgáfu nokkur af þessum pakkasöfnum bjóða núna. Tvennar leiðbeiningar á íslensku útskýra
+valkostina: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/cli">lesa QR-kóða í
+skipanalínunni</a> og <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/cli">lesa strikamerki í
+skipanalínunni</a>.</p>
+
+<h3 id="first-scan">Prófaðu uppsetninguna á einni mynd</h3>
+<p>Myndin sem þú sækir sýnir pakka með tveimur kóðum á miðanum. Endirinn á skipuninni, með <code>jq</code>,
+heldur aðeins eftir sniði og texta hvers kóða.</p>
+<pre tabindex="0" aria-label="Skipanirnar sem lesa myndina af pakkanum og útkoman úr þeim"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Myndin sem fyrsta skipunin sækir.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Gámamyndir</h2>
+<p>Gámamyndin (container image) keyrir <code>qrscan</code> á Linux AMD64 og ARM64 án annarrar uppsetningar. Hún er eins á öllum
+þremur slóðunum, svo þú velur þann stað sem þjónarnir þínir nota nú þegar. Síðurnar eru á ensku.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>Til að taka við myndum yfir HTTP notar þú
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP-gámamyndina</a>
+(síðan er á ensku).
+<a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/docker">Docker-leiðbeiningarnar á íslensku</a>
+sýna hvernig þú tengir möppu og lest skýrsluna.</p>
+
+<h2 id="libraries">Söfn fyrir forritið þitt</h2>
+<p>Hvert safn inniheldur vélina eða kallar á hana á sömu tölvu, svo forritið þitt les myndir án þjóns. Síður
+pakkanna eru á ensku.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript í vafranum</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, frá JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift fyrir iOS og macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin fyrir Android, frá JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# og .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Pakkarnir fyrir Go og PHP kalla á skipunina <code>qrscan</code>, svo settu hana upp fyrst. Vefsíða getur
+sótt vafrapakkann frá
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+eða <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>
+án þýðingarskrefs (á ensku).</p>
+
+<h2 id="agents">Gervigreindarfulltrúar</h2>
+<p>Með MCP-þjóni eða færni (skill) les gervigreindin kóðana á myndum sem eru í tölvunni þinni. Síðurnar sem
+vísað er á eru á ensku.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP-þjónn</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Færni fyrir alla forritunarfulltrúa</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Færni, frá Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Viðbót fyrir Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Forrit, ritlar og sjálfvirkni</h2>
+<p>Þessar útgáfur eru settar upp úr verslun hvers verkfæris. <a href="/is/#integrations">Forsíðan</a> lýsir
+hverri þeirra og sýnir hverjar eru enn í yfirferð.</p>
+<ul>
+<li>Vafri:
+<a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">viðbót fyrir
+Firefox</a> (síða verslunarinnar er á ensku)</li>
+<li>Vefur: <a href="https://is.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">viðbót fyrir
+WordPress</a> (lýsing á ensku) og
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">eining fyrir Joomla</a></li>
+<li>Ritill eða vinnubók, á ensku:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> og
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Sjálfvirkni, á ensku:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Gervigreindarmyndir, á ensku:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">hnútar fyrir
+ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Prófaðu áður en þú setur upp</h2>
+<ul>
+<li>Í vafranum: <a {{demo}}>prufuútgáfa lestrarvélarinnar</a>{{demo.note}} og kóðinn hennar opinn á
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+(á ensku)</li>
+<li>Í vinnubók:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> eða
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(á ensku)</li>
+<li>Á tilbúinni síðu:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>
+eða <a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (á ensku)</li>
+</ul>
+<p>Vantar þig kóða til að prófa? <a href="https://qrcode-ai.com/is-IS/qr-code-generator">Búðu til QR-kóða</a>
+eða <a href="https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki">búðu til strikamerki</a>, geymdu textann
+sem þú slóst inn og berðu hann saman við niðurstöðuna. Fyrir kóða sem þegar er prentaður eru til ókeypis
+forrit fyrir iPhone og Android: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app">fyrir
+QR-kóða</a> og <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/app">fyrir strikamerki</a>. Aðrar
+leiðbeiningar sýna lesarann í verkfærunum þínum,
+<a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations">með QR-kóðum</a> og
+<a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations">með strikamerkjum</a>.</p>
+
+<h2 id="problems">Ef uppsetningin gengur ekki</h2>
+<ul>
+<li><strong>Skipunin finnst ekki:</strong> opnaðu nýjan glugga í skipanalínunni svo PATH hlaðist aftur.</li>
+<li><strong>macOS lokar á skrána sem þú sóttir:</strong> berðu <span class="whole">SHA-256</span> hennar saman
+við gildið á útgáfusíðunni og keyrðu svo <code>xattr -d com.apple.quarantine qrscan</code> í möppunni. Með
+Homebrew þarf þess ekki.</li>
+<li><strong>Termux finnur ekki pakkann:</strong> keyrðu fyrst <code>pkg install tur-repo</code>.</li>
+<li><strong>Go eða PHP finnur ekki <code>qrscan</code>:</strong> settu upp einn af
+<a href="#command-line">pökkunum fyrir skipanalínuna</a>.</li>
+<li><strong>Enginn kóði fannst:</strong> prófaðu myndina af pakkanum hér að ofan og lestu svo
+<a href="/is/skanna-qr-koda-af-mynd/#scan-tips">ráðin um skönnun</a>.</li>
+</ul>
+<p>Í öllum öðrum tilvikum getur þú <a href="/is/skanna-qr-koda-af-mynd/#issues">spurt eða tilkynnt um
+vandamál</a>.</p>

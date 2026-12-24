@@ -20,7 +20,7 @@
 
 # Scanare cod QR și cod de bare, cu sursă deschisă
 
-Acest cititor cu sursă deschisă este făcut pentru scanare de coduri QR și coduri de bare, pe calculatorul tău sau în propriul tău program. Îi dai o fotografie, o captură de ecran sau imaginea unei camere și primești textul, formatul și poziția fiecărui cod QR și ale fiecărui cod de bare. Îl folosești prin comanda `qrscan` sau ca bibliotecă pentru JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin și Flutter. Citirea se face pe dispozitivul tău și nicio imagine nu este trimisă nicăieri.
+Acest cititor cu sursă deschisă scanează coduri QR și coduri de bare, pe calculatorul tău sau în propriul tău program. Îi dai o fotografie, o captură de ecran sau imaginea unei camere și primești textul, formatul și poziția fiecărui cod QR și ale fiecărui cod de bare. Îl folosești prin comanda `qrscan` sau ca bibliotecă pentru JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin și Flutter. Citirea se face pe dispozitivul tău și nicio imagine nu este trimisă nicăieri.
 
 [![Versiune](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versiune&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licență MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licen%C8%9B%C4%83)](../../LICENSING.md)
 
@@ -65,7 +65,7 @@ Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="O masă de piață văzută de sus: lime, busuioc, sparanghel, trei etichete și un bon, cu cinci coduri tipărite în total" width="100%"></a>
+      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="O tarabă din piață văzută de sus: lime, busuioc, sparanghel, trei etichete și un bon, cu cinci coduri tipărite în total" width="100%"></a>
       <p><b>Mai multe coduri deodată</b><br>Trei etichete și un bon, cinci coduri, cinci formate:</p>
       <p>Cod QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, adică „plătit 14,50”</p>
     </td>
@@ -194,7 +194,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
 
-Pachetele pentru Go și PHP pornesc comanda `qrscan`, așa că instaleaz-o mai întâi. Pentru Android, adaugă în Gradle depozitul `https://jitpack.io`. Sistemele pe care au fost încercate pachetele pentru Flutter, Android și iOS sunt trecute în [ghidul de alegere a pachetului](../guides/choosing-a-surface.mdx) (în engleză).
+Pachetele pentru Go și PHP pornesc comanda `qrscan`, așa că instaleaz-o mai întâi. Pentru Android, adaugă în Gradle depozitul `https://jitpack.io`. Sistemele pe care au fost testate pachetele pentru Flutter, Android și iOS sunt trecute în [ghidul de alegere a pachetului](../guides/choosing-a-surface.mdx) (în engleză).
 
 Preferi să pornești de la limbajul tău de programare? Paginile în română despre [SDK-ul pentru coduri QR](https://qrcode-ai.com/ro-RO/scanare-cod-qr/sdk) și [SDK-ul pentru coduri de bare](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/sdk) prezintă pe rând fiecare pachet, cu un prim exemplu de cod.
 
@@ -239,7 +239,7 @@ Funcțiile `showCodes` și `showMessage` le scrii tu. Browserul pornește camera
 
 ## Verificarea calității unui cod QR
 
-Un cod QR care se citește pe ecran poate să nu se mai citească atunci când este tipărit mic. Profilul `full` încearcă dimensiunea, neclaritatea, contrastul, perspectiva, rotația, lumina, marginea albă și rezerva de corectare a erorilor. Primești o notă de la 0 la 100 și câteva sfaturi. Într-un script, linia aceasta reușește doar dacă afișul obține cel puțin 70:
+Un cod QR care se citește pe ecran poate să nu se mai citească atunci când este tipărit mic. Profilul `full` pune codul la încercare: dimensiune, neclaritate, contrast, perspectivă, rotație, lumină, margine albă și rezerva de corectare a erorilor. Primești o notă de la 0 la 100 și câteva sfaturi. Într-un script, linia aceasta reușește doar dacă afișul obține cel puțin 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Un cod Aztec care nu se află în centrul imaginii, precum și un Aztec sau un P
 
 **Poate citi mai multe coduri dintr-o singură fotografie?**<br>Da. O scanare caută toate formatele și întoarce fiecare cod cu poziția lui. Dacă aștepți doar anumite formate, numește-le: `--formats ean13,code128`.
 
-**Dar un cod QR deteriorat sau acoperit de un logo?**<br>De obicei se citește, pentru că mecanismul de corectare a erorilor completează ce lipsește. Dacă este acoperită o parte prea mare, niciun cititor nu mai poate recupera textul.
+**Dar un cod QR deteriorat sau acoperit de un logo?**<br>Adesea se citește, pentru că mecanismul de corectare a erorilor completează ce lipsește. Dacă este acoperită o parte prea mare, niciun cititor nu mai poate recupera textul.
 
 **Imaginile mele ajung pe internet?**<br>Nu. Scanerul rulează în programul tău, nu deschide nicio conexiune și nu trimite imagini. Ai nevoie de rețea doar la instalare.
 
@@ -295,6 +295,8 @@ Motorul a fost scris pentru QR Code AI. Dacă vrei să scanezi ceva chiar acum, 
 Proiectul acesta citește coduri, nu le creează. Pentru asta poți [crea un cod QR](https://qrcode-ai.com/ro-RO/creare-cod-qr) cu logoul și culorile tale sau poți folosi [generatorul de coduri de bare](https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare) pentru EAN-13, UPC-A, Code 128 ori Data Matrix. Ghidurile în română îți arată cum să adaugi [citirea codurilor QR](https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations) și [citirea codurilor de bare](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations) în instrumentele pe care le folosești deja. Restul se găsește pe [qrcode-ai.com](https://qrcode-ai.com/ro-RO).
 
 ## Documentație, ajutor și licență
+
+Există și un ghid scurt în română: [scanarea unui cod QR sau de bare dintr-o fotografie](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ro).
 
 Documentația detaliată este în engleză: [ghidul cu exerciții](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [comanda `qrscan`](../api/cli.mdx), paginile despre [Node.js](../api/node.mdx), [browser](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) și [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [raportul câmp cu câmp](../api/report.mdx) și [comparația cu alte cititoare](../comparison.mdx).
 

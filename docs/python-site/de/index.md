@@ -23,7 +23,7 @@ curl -fsSL -o parcel.jpg \
 ```
 
 ```{image} images/parcel.webp
-:alt: Ein gelbes Paket auf einem gelben Schreibtisch. Auf dem Etikett stehen ein blauer QR-Code und ein breiter Code-128-Barcode, daneben eine offene Kiste Zitronen
+:alt: Ein violettes Paket auf einem pflaumenfarbenen Tisch. Auf dem Etikett stehen ein dunkelvioletter QR-Code und ein breiter Code-128-Barcode, ringsum liegen Zwetschgen, Honig und eine Honigwabe
 :class: photo
 :width: 1280
 :height: 854
@@ -50,7 +50,7 @@ code128 STOCK-4827
 ```
 
 ```{image} images/scan-light.webp
-:alt: Fünf Codes auf einem Markttisch, ein QR-Code, ein Data Matrix, ein Aztec-Code, ein EAN-13 und ein Code 128, jeder dort markiert, wo der Scanner ihn gemessen hat, neben dem Python-Aufruf und den fünf gelesenen Texten
+:alt: Fünf Codes auf einem mintgrünen Markttisch, ein QR-Code, ein Data Matrix, ein Aztec-Code, ein EAN-13 und ein Code 128, jeder dort markiert, wo der Scanner ihn gemessen hat, neben dem Python-Aufruf und den fünf gelesenen Texten
 :class: scan only-light-scan
 :width: 1920
 :height: 840
@@ -58,14 +58,14 @@ code128 STOCK-4827
 ```
 
 ```{image} images/scan-dark.webp
-:alt: Fünf Codes auf einem Markttisch, ein QR-Code, ein Data Matrix, ein Aztec-Code, ein EAN-13 und ein Code 128, jeder dort markiert, wo der Scanner ihn gemessen hat, neben dem Python-Aufruf und den fünf gelesenen Texten
+:alt: Fünf Codes auf einem mintgrünen Markttisch, ein QR-Code, ein Data Matrix, ein Aztec-Code, ein EAN-13 und ein Code 128, jeder dort markiert, wo der Scanner ihn gemessen hat, neben dem Python-Aufruf und den fünf gelesenen Texten
 :class: scan only-dark-scan
 :width: 1920
 :height: 840
 :loading: lazy
 ```
 
-Derselbe Aufruf liest alle Codes eines Fotos, hier fünf Formate auf einem Markttisch. Es ist eines von fünf [Testfotos auf Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/de), die du herunterladen und scannen kannst.
+Derselbe Aufruf liest alle Codes eines Fotos, hier fünf Formate zwischen Spargel, Kirschen und Dill. Es ist eines von fünf [Testfotos auf Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/de), die du herunterladen und scannen kannst.
 
 Ein Bild ohne Code ist kein Fehler: `report["detections"]` ist dann eine leere Liste. Siehst du im Bild trotzdem einen Code, lies [warum sich ein QR-Code oder Barcode nicht scannen lässt](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (auf Englisch).
 

@@ -40,7 +40,7 @@ Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimi
   <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Keltainen paketti, jossa on sinistä teippiä. Osoitelapussa on tummansininen QR-koodi keltaisella pohjalla ja sen alla pitkä viivakoodi" width="100%"></a>
 </p>
 
-Tämän sitruunapaketin osoitelapussa on yksi QR-koodi ja yksi viivakoodi. Asenna `qrscan` Homebrewlla macOS- tai Linux-koneelle ([Windows ja muut järjestelmät](#komentorivi)) ja lue sitten kuva:
+Tämän sitruunapaketin osoitelapussa on yksi QR-koodi ja yksi viivakoodi. Asenna `qrscan` Homebrew'lla macOS- tai Linux-koneelle ([Windows ja muut järjestelmät](#komentorivi)) ja lue sitten kuva:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
@@ -239,7 +239,7 @@ Funktiot `showCodes` ja `showMessage` kirjoitat itse. Selain avaa kameran vain H
 
 ## QR-koodin laadun tarkistus
 
-Ruudulla luettava QR-koodi voi jäädä lukematta, kun se painetaan pienenä. Profiili `full` kokeilee kokoa, epätarkkuutta, kontrastia, perspektiiviä, kiertoa, valaistusta, valkoista reunusta ja virheenkorjauksen varaa. Saat pisteet nollasta sataan ja muutaman neuvon. Skriptissä tämä rivi onnistuu vain, jos juliste saa vähintään 70 pistettä:
+Ruudulla luettava QR-koodi voi jäädä lukematta, kun se painetaan pienenä. Profiili `full` panee koodin koetukselle: koko, epätarkkuus, kontrasti, perspektiivi, kierto, valaistus, valkoinen reunus ja virheenkorjauksen vara. Saat pisteet nollasta sataan ja muutaman neuvon. Skriptissä tämä rivi onnistuu vain, jos juliste saa vähintään 70 pistettä:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Kuvan keskeltä sivussa oleva Aztec-koodi tai hyvin vino Aztec- tai PDF417-koodi
 
 **Voiko yhdestä kuvasta lukea monta koodia?**<br>Kyllä. Yksi lukukerta etsii kaikkia muotoja ja palauttaa jokaisen koodin sijainteineen. Jos odotat vain tiettyjä muotoja, nimeä ne: `--formats ean13,code128`.
 
-**Entä vaurioitunut tai logon peittämä QR-koodi?**<br>Yleensä se on luettavissa, koska virheenkorjaus täydentää puuttuvan osan. Jos liian suuri osa on peitossa, mikään lukija ei saa tekstiä takaisin.
+**Entä vaurioitunut tai logon peittämä QR-koodi?**<br>Usein se on silti luettavissa, koska virheenkorjaus täydentää puuttuvan osan. Jos liian suuri osa on peitossa, mikään lukija ei saa tekstiä takaisin.
 
 **Lähetetäänkö kuvani internetiin?**<br>Ei. Lukija toimii ohjelmasi sisällä, ei avaa yhteyksiä eikä lähetä kuvia. Verkkoa tarvitaan vain asennukseen.
 

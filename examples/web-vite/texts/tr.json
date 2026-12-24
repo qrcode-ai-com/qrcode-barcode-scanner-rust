@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Paket",
       "name": "paket görseli",
-      "alt": "Sarı bir masanın üzerinde yukarıdan görülen, kobalt mavisi bantla kapatılmış sarı bir paket. Etiketinde sarı zemin üzerinde mavi bir QR kod ve geniş bir barkod var; yanında açık bir limon kasası duruyor.",
-      "about": "Bir limon paketinin etiketi. QR kodda QR Code AI’ye giden kısa bir bağlantı, barkodda ise stok numarası var."
+      "alt": "Güneş altındaki turuncu bir zeminde yukarıdan görünen turuncu bir koli: beyaz etiketinde açık mavi zemin üzerinde lacivert bir QR kod ve geniş bir barkod var. Çevresinde yapraklı mandalinalar, bademler, yeşil bir kâse ve çiçekli bir dal duruyor.",
+      "about": "Bir mandalina ve badem kolisinin etiketi. QR kod, QR Code AI sitesini açar; barkodda ise stok numarası var."
     },
     "concert": {
       "label": "Konser",
       "name": "konser afişi görseli",
-      "alt": "Gece, ıslak mor fayanslı bir duvarda çerçeveli bir konser afişi: batan güneşin önünde renkli camdan bir dalga, biletler için büyük bir QR kod ve sokakta pembe neon yansımaları.",
-      "about": "Sokakta bir konser afişi. “Tickets here” (biletler burada) yazısının yanındaki QR kod, QR kod okuyucuyu açar."
+      "alt": "Bir avlunun pembe duvarında, bir lambanın aydınlattığı ahşap çerçeveli konser afişi: ebru desenleri içinde soluk sarı bir ay, Ondaluna adı ve biletler için büyük bir QR kod. Sağda sardunyalar, bir eğrelti otu, begonvil ve hasır bir sandalye.",
+      "about": "Bir avluda konser afişi. “Biletler burada” yazısının yanındaki QR kod, QR Code AI sitesini açar."
     },
     "drink": {
       "label": "İçecek",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kafe",
       "name": "kafe görseli",
-      "alt": "Güneşli bir kafe masasında, üzerinde büyük kahverengi bir QR kod olan turuncu bir masa kartı. Yanında sütlü kahve, kruvasan ve kehribar rengi vazoda turuncu bir düğün çiçeği var; kartta “Scan for the menu” yazıyor.",
-      "about": "Kafe masasında, üzerinde “Scan for the menu” (menü için tarayın) yazan bir kart. QR kodu, QR kod oluşturucuyu açar."
+      "alt": "Turkuaz ahşap bir masada, büyük ve koyu renkli QR kodu olan mercan rengi bir masa kartı; yanında ince belli bardakta çay, simit, beyaz peynir, zeytin ve domates. Kartta “Çayınız hazır, günaydın.” ve “Menü için okutun” yazıyor.",
+      "about": "Çay bahçesinde, masanın üzerinde “Menü için okutun” yazan bir kart. QR kodu, QR Code AI sitesini açar."
     },
     "boarding": {
       "label": "Uçuş",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Pazar",
       "name": "pazar görseli",
-      "alt": "Yukarıdan görülen yaprak yeşili bir pazar tezgâhı. Misket limonları, fesleğen, kuşkonmaz, marul ve turpun arasında beş kod var: misket limonu etiketinde bir barkod, pesto etiketinde bir QR kod, kırmızı fesleğen kartında bir Data Matrix, fişte ise ikinci bir barkod ve bir Aztec kodu.",
-      "about": "Tek görselde beş kod: bir fiyat etiketi, bir askılı etiket, bir kasa kartı ve bir fiş."
+      "alt": "Yukarıdan görünen kırmızı bir pazar tezgâhı: domates, yeşil biber, zeytin, salatalık, biberiye ve taze peynirin arasında beş kod var: domates etiketinde bir barkod, “Bugün çoban salata” yazan etikette bir QR kod, turkuaz biberiye kartında bir Data Matrix, 520 liralık fişte ikinci bir barkod ve bir Aztec kodu.",
+      "about": "Tek görselde beş kod: bir fiyat etiketi, küçük bir tabela, bir kasa kartı ve bir fiş."
     },
     "coffee": {
       "label": "Kodsuz",

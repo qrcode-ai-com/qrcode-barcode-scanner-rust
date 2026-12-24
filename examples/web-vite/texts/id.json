@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Paket",
       "name": "gambar paket",
-      "alt": "Paket kuning di atas meja kuning, dilihat dari atas dan ditutup selotip biru kobalt. Labelnya memuat kode QR biru di atas warna kuning dan barcode yang lebar, di dekat kotak lemon yang terbuka.",
-      "about": "Label sebuah paket lemon. Kode QR berisi tautan pendek ke QR Code AI, dan barcode berisi nomor stok."
+      "alt": "Paket warna toska dilihat dari atas di meja papan warna toska: label putihnya memuat kode QR merah tua di atas latar merah muda dan barcode yang lebar. Di sekelilingnya ada rambutan merah, manggis ungu tua, satu di antaranya terbelah, dan daun pisang dengan tetesan air.",
+      "about": "Label sebuah paket rambutan dan manggis. Kode QR membuka situs QR Code AI, dan barcode berisi nomor stok."
     },
     "concert": {
       "label": "Konser",
       "name": "gambar poster konser",
-      "alt": "Poster konser berbingkai di dinding keramik ungu yang basah pada malam hari: gelombang kaca warna-warni di depan matahari terbenam, kode QR besar untuk tiket, dan pantulan neon merah muda di jalan.",
-      "about": "Poster konser di jalan. Kode QR di samping tulisan “Tickets here” (tiket di sini) membuka pemindai kode QR."
+      "alt": "Poster konser berbingkai di dinding kuning mangga, diterangi lampu kecil: bulan kuning di balik untaian manik kaca warna-warni, nama Ondaluna, dan kode QR besar untuk tiket. Di kiri, halaman sehabis hujan dengan daun pisang, rangkaian lampu, bangku kayu, dan skuter tua.",
+      "about": "Poster konser di halaman terbuka. Kode QR di samping tulisan “Tiket di sini” membuka situs QR Code AI."
     },
     "drink": {
       "label": "Minuman",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kafe",
       "name": "gambar kafe",
-      "alt": "Kartu meja oranye dengan kode QR cokelat yang besar di meja kafe yang cerah, di samping kopi susu, croissant, dan bunga ranunculus oranye dalam vas berwarna amber. Pada kartu tertulis “Scan for the menu”.",
-      "about": "Kartu di meja kafe bertuliskan “Scan for the menu” (scan untuk melihat menu). Kode QR di kartu ini membuka pembuat kode QR."
+      "alt": "Kartu meja warna jingga dengan kode QR besar berwarna gelap di meja kayu hijau, di samping segelas es kopi susu, saringan kopi logam kecil, dan kue ketan berbungkus daun pisang. Tulisannya “Ada kopi, ada cerita.” dan “Scan untuk lihat menu”.",
+      "about": "Kartu di meja kafe bertuliskan “Scan untuk lihat menu”. Kode QR di kartu ini membuka situs QR Code AI."
     },
     "boarding": {
       "label": "Pesawat",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Pasar",
       "name": "gambar pasar",
-      "alt": "Meja pasar berwarna hijau daun dilihat dari atas, dengan jeruk nipis, basil, asparagus, selada, dan lobak di sekitar lima kode: barcode pada stiker jeruk nipis, kode QR pada label pesto, Data Matrix pada kartu basil merah, serta barcode kedua dan kode Aztec pada struk belanja.",
-      "about": "Lima kode dalam satu gambar: stiker harga, label gantung, kartu peti, dan struk belanja."
+      "alt": "Taplak pasar merah muda cerah dilihat dari atas, dengan jeruk nipis, pisang kecil, ketumbar, serai, cabai rawit, manggis, dan bawang merah di sekeliling lima kode: barcode pada label jeruk nipis, kode QR pada papan “Sambal hari ini”, Data Matrix pada kartu serai warna hijau, serta barcode kedua dan kode Aztec pada struk Rp53.000.",
+      "about": "Lima kode dalam satu gambar: stiker harga, papan kecil, kartu peti, dan struk belanja."
     },
     "coffee": {
       "label": "Tanpa kode",

@@ -9,7 +9,8 @@ What fails:
              line and the others in the folded list below, that links itself, or whose names can break in two
   site       a page without one of the eleven QR Code AI pages of its language (the nine of the table and
              the SDK page of each scanner), or with any other page of the site
-  commands   code that neither README.md nor the README of a package shows
+  commands   code that neither README.md nor the README of a package shows. A page may read the photographs of
+             its language, docs/assets/scenes/CODE/, and then shows the texts their scenes.json states
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
   links      a relative link, an anchor or a picture that does not exist, or a picture with an old ?v=
   english    a sentence left in English
@@ -33,6 +34,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = 'docs/readme'
+SCENES = 'docs/assets/scenes'
 SITE_PAGES = 'scripts/site-pages.json'  # the addresses of the site, copied byte for byte
 PINS = 'distribution/releases/pins.toml'
 RAW = 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/'
@@ -174,7 +176,24 @@ def published(sources):
             '\n'.join(plain(html.unescape(body)) for body in sources))
 
 
-def check_commands(text, texts):
+@functools.lru_cache
+def scenes(folder=''):
+    """The texts of the codes of each photograph: name -> format -> text. The folder of a language may not exist."""
+    path = ROOT / SCENES / folder / 'scenes.json'
+    return {scene['name']: {code['symbology']: code['text'] for code in scene['codes']}
+            for scene in json.loads(path.read_text())['scenes']} if path.is_file() else {}
+
+
+def check_commands(code, text, texts):
+    own, english = scenes(code.lower()), scenes()
+    text = text.replace(f'{SCENES}/{code.lower()}/', f'{SCENES}/') if own else text
+    said = {plain(one) for codes in own.values() for one in codes.values()}
+
+    def as_english(lines, name):
+        for symbology, one in own[name].items():
+            lines = [line.replace(json.dumps(one, ensure_ascii=False), json.dumps(english[name][symbology])) for line in lines]
+        return lines
+
     blocks, shown = published(tuple(body for path, body in texts.items()
                                     if path.endswith('README.md') and not path.startswith(FOLDER)))
     problems = []
@@ -182,10 +201,12 @@ def check_commands(text, texts):
         lines = code_lines(block)
         # A shell block is a list of commands, each of them known. Any other block is known whole.
         for part in ([line] for line in lines) if language in ('sh', 'powershell') else [lines]:
-            if not any(part == known[at:at + len(part)] for known in blocks for at in range(len(known))):
+            same = [part] + [as_english(part, name) for name in own if language == 'text']
+            if not any(one == known[at:at + len(one)] for one in same for known in blocks for at in range(len(known))):
                 problems.append(f'no README shows this code: {part[0]!r}')
     for _, tick, tag in INLINE.findall(FENCE.sub('', text)):
-        if plain(html.unescape(tick or tag)) not in shown:
+        one = plain(html.unescape(tick or tag))
+        if one not in shown and one not in said:
             problems.append(f'no README shows `{html.unescape(tick or tag)}`')
     return problems
 
@@ -286,7 +307,7 @@ def problems(texts, only=None):
             continue
         told = check_languages(code, text)
         if site:
-            told += check_site(site, text, texts) + check_commands(text, texts) + check_links(path, text, texts)
+            told += check_site(site, text, texts) + check_commands(code, text, texts) + check_links(path, text, texts)
             told += check_version(path, text, texts, rules) + check_english(code, text, texts)
             told += check_direction(code, text) if code in RIGHT_TO_LEFT else []
             told += check_block(f'lang="{code}"', text) if code.startswith('zh') else []
@@ -334,7 +355,10 @@ def self_test():
         ('an old picture', french, 'light.webp?v=', 'light.webp?v=0', 'old or missing ?v='),
         ('a sentence in English', italian, '\n## Installazione\n',
          '\nInstall one package and read every code in the image.\n\n## Installazione\n', 'still English'),
-        ('a picture described in English', french, 'alt="Un colis jaune', 'alt="A yellow parcel with a label. Un colis',
+        ('the text of another photograph', french, '<code>CAGETTE-07</code>', '<code>KISTE-07</code>', 'no README shows `KISTE-07`'),
+        ('the output of another photograph', french, '"https://qrcode-ai.com/fr-FR"]', '"https://qrcode-ai.com/de-DE"]',
+         'no README shows this code'),
+        ('a picture described in English', french, 'alt="Un colis vert', 'alt="A yellow parcel with a label. Un colis',
          'still English'),
         ('a page that reads from the left', arabic, '<div dir="rtl" lang="ar">\n\n# ', '# ', 'is not inside <div dir="rtl" lang="ar">'),
         ('a heading that reads from the left', arabic, '### لغة Rust', '### Rust', "the heading 'Rust' begins"),

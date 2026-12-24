@@ -109,13 +109,68 @@
    "codes": []
   }
  },
+ "ar": {
+  "parcel": {
+   "large": "/scenes/ar/parcel.jpg",
+   "small": "/scenes/ar/parcel-thumb.webp",
+   "sha256": "d0aace2b73b3583bacd3b833e1f9ca6d326d64053f80b6a61c45f111eb3f0878",
+   "hue": 22,
+   "chroma": 0.107,
+   "codes": [
+    "https://qrcode-ai.com/ar-AE",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/ar/parcel-qr-code.webp",
+    "code128": "/found/ar/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/ar/concert.jpg",
+   "small": "/scenes/ar/concert-thumb.webp",
+   "sha256": "4d641904372b0e84b927c3b2d50a39015b9755ce15e998a7d243483225280b24",
+   "hue": 62,
+   "chroma": 0.088,
+   "codes": [
+    "https://qrcode-ai.com/ar-AE"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/ar/cafe.jpg",
+   "small": "/scenes/ar/cafe-thumb.webp",
+   "sha256": "a48050ffc62e1824e6d1cefba2f3c5859a22d48059944d504c28666294130474",
+   "hue": 145,
+   "chroma": 0.035,
+   "codes": [
+    "https://qrcode-ai.com/ar-AE"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/ar/market.jpg",
+   "small": "/scenes/ar/market-thumb.webp",
+   "sha256": "6de665adcf0077da1c1a12ceb349ae4552a73193c129053de18aa2d040e73b02",
+   "hue": 202,
+   "chroma": 0.099,
+   "codes": [
+    "https://qrcode-ai.com/ar-AE",
+    "2400612002405",
+    "SANDUQ-07",
+    "48120612",
+    "AED 61.00"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
  "de": {
   "parcel": {
    "large": "/scenes/de/parcel.jpg",
    "small": "/scenes/de/parcel-thumb.webp",
-   "sha256": "bfc6331b57fb262a1a448717ab164e3818f2bcc506c7f355e8534dfff7ad4b14",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "ca78d48cd679f36708300232f4dd7d6f0cdfae3ee9bf8ff4a6858a7ad70e3f0e",
+   "hue": 336,
+   "chroma": 0.078,
    "codes": [
     "https://qrcode-ai.com/de-DE",
     "STOCK-4827"
@@ -129,9 +184,9 @@
   "concert": {
    "large": "/scenes/de/concert.jpg",
    "small": "/scenes/de/concert-thumb.webp",
-   "sha256": "d73a935d0d0957bd7a8a25fc5ef4d2e9988d9391018002ceddfd7810be3754ab",
-   "hue": 300,
-   "chroma": 0.181,
+   "sha256": "73443d9cdee9562d7bc53fbd97277810b0fc660179c5700d33457b2757e6637c",
+   "hue": 40,
+   "chroma": 0.098,
    "codes": [
     "https://qrcode-ai.com/de-DE/qr-code-scanner"
    ],
@@ -140,9 +195,9 @@
   "cafe": {
    "large": "/scenes/de/cafe.jpg",
    "small": "/scenes/de/cafe-thumb.webp",
-   "sha256": "70823ec8ee4c2bd6747b35ccbb1d3095a3f9a8ddd2106c10dce8248dc1c763eb",
-   "hue": 54,
-   "chroma": 0.168,
+   "sha256": "fa65145e139c9d0d7ada960d233063e3f8b07a2c71863db3d5f0d3b36273697c",
+   "hue": 204,
+   "chroma": 0.059,
    "codes": [
     "https://qrcode-ai.com/de-DE"
    ],
@@ -162,9 +217,9 @@
   "market": {
    "large": "/scenes/de/market.jpg",
    "small": "/scenes/de/market-thumb.webp",
-   "sha256": "7fe02415e97dc6eb3dae30cf21743074ec44ed841d3c796922ab75f45f12e31e",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "f16ba8a9746b465a0041d2b2f98c23c449c5b4703f39ccd8e93c3820195fdfa7",
+   "hue": 131,
+   "chroma": 0.1,
    "codes": [
     "https://qrcode-ai.com/de-DE",
     "2400612002405",
@@ -179,9 +234,9 @@
   "parcel": {
    "large": "/scenes/es/parcel.jpg",
    "small": "/scenes/es/parcel-thumb.webp",
-   "sha256": "2c64e3760b0ac7e74818e579ff4737731e4ee5bea4ed12a944392fcb3d8eb298",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "f6e8c148e297895ee29f9f59992b92d0fc36eda9b8149057e107b55a7e0a7421",
+   "hue": 45,
+   "chroma": 0.187,
    "codes": [
     "https://qrcode-ai.com/es-ES",
     "STOCK-4827"
@@ -195,9 +250,9 @@
   "concert": {
    "large": "/scenes/es/concert.jpg",
    "small": "/scenes/es/concert-thumb.webp",
-   "sha256": "01339384556fbdf551998c6cdcd8a6466809579c0b4b37e420812e76accff1e7",
-   "hue": 301,
-   "chroma": 0.182,
+   "sha256": "ba838c4502df5fa918e31190030955a7bf663bc68120b8321ddc07f518d2ef6e",
+   "hue": 13,
+   "chroma": 0.109,
    "codes": [
     "https://qrcode-ai.com/es-ES/lector-qr"
    ],
@@ -206,9 +261,9 @@
   "cafe": {
    "large": "/scenes/es/cafe.jpg",
    "small": "/scenes/es/cafe-thumb.webp",
-   "sha256": "f123107357af4c4293f3036ca5b23aa5809936c52b86a5bdb249b43674371d5e",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "defb23357b161edfb2275992365fed357790eab0fb8cb4965316857a8dc5fa3d",
+   "hue": 84,
+   "chroma": 0.156,
    "codes": [
     "https://qrcode-ai.com/es-ES"
    ],
@@ -228,9 +283,9 @@
   "market": {
    "large": "/scenes/es/market.jpg",
    "small": "/scenes/es/market-thumb.webp",
-   "sha256": "9d497e2d8c581625b2bc8514e780d21f2dc9eaa88c0e7ef2c8a8d97d46cfb53a",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "9b469d044e87e43bc6121ae196beca2df823bc820067bf7dba5f490a71f67961",
+   "hue": 31,
+   "chroma": 0.187,
    "codes": [
     "https://qrcode-ai.com/es-ES",
     "2400612002405",
@@ -245,9 +300,9 @@
   "parcel": {
    "large": "/scenes/fr/parcel.jpg",
    "small": "/scenes/fr/parcel-thumb.webp",
-   "sha256": "b85977bcc65dee19ee0dd55e654bb0d0c0533abb0d9422fd20233a07526c07cb",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "035d339afb7a799fea26f3be9b920f7f82e0a04958fbfbebecdc7af1f4a21be4",
+   "hue": 109,
+   "chroma": 0.105,
    "codes": [
     "https://qrcode-ai.com/fr-FR",
     "STOCK-4827"
@@ -261,9 +316,9 @@
   "concert": {
    "large": "/scenes/fr/concert.jpg",
    "small": "/scenes/fr/concert-thumb.webp",
-   "sha256": "73d4f9602fcba152507998e2bfb60d30a821b648d24c54ae7a4c4d8f978a9709",
-   "hue": 300,
-   "chroma": 0.181,
+   "sha256": "0e31d53fa0219cff696444fab1850a1951a0ca5124077a6d969080ce1fa16d5d",
+   "hue": 261,
+   "chroma": 0.139,
    "codes": [
     "https://qrcode-ai.com/fr-FR"
    ],
@@ -272,9 +327,9 @@
   "cafe": {
    "large": "/scenes/fr/cafe.jpg",
    "small": "/scenes/fr/cafe-thumb.webp",
-   "sha256": "767bfe330a3d886c01a5961f5396616e904da050b4317a4e1ed3538633aef7e5",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "f26474259e15d1413632492c6f7a28837ee87faf45607618c874daa5c858834b",
+   "hue": 28,
+   "chroma": 0.121,
    "codes": [
     "https://qrcode-ai.com/fr-FR"
    ],
@@ -294,9 +349,9 @@
   "market": {
    "large": "/scenes/fr/market.jpg",
    "small": "/scenes/fr/market-thumb.webp",
-   "sha256": "6efdb62cb01ab0662e361f7cb646470af7d4256c8772c4dcab2525caf17832b6",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "c688d07263a72c4b4e7a3884ee20c94d391245181d0abb1e98e287007af3553f",
+   "hue": 53,
+   "chroma": 0.137,
    "codes": [
     "https://qrcode-ai.com/fr-FR",
     "2400612002405",
@@ -307,13 +362,68 @@
    "host": "qrcode-ai.com"
   }
  },
+ "id": {
+  "parcel": {
+   "large": "/scenes/id/parcel.jpg",
+   "small": "/scenes/id/parcel-thumb.webp",
+   "sha256": "9d0a8df5b67c420956275be399ca948ce1c190de869126b043c06ec7b296a6c9",
+   "hue": 190,
+   "chroma": 0.1,
+   "codes": [
+    "https://qrcode-ai.com/id-ID",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/id/parcel-qr-code.webp",
+    "code128": "/found/id/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/id/concert.jpg",
+   "small": "/scenes/id/concert-thumb.webp",
+   "sha256": "4532ea175a49b3d58b951f3ab94f83f0befd22ee2bd07329edf22ef18b09b5d6",
+   "hue": 68,
+   "chroma": 0.155,
+   "codes": [
+    "https://qrcode-ai.com/id-ID"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/id/cafe.jpg",
+   "small": "/scenes/id/cafe-thumb.webp",
+   "sha256": "2c5a8fedb9e803dd94d1753bf52e0fed67b1f518cd6d13d0cbdccf70e0eeb40d",
+   "hue": 133,
+   "chroma": 0.075,
+   "codes": [
+    "https://qrcode-ai.com/id-ID"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/id/market.jpg",
+   "small": "/scenes/id/market-thumb.webp",
+   "sha256": "0b2ffab6f65ef5882e4d439fe07f730e49a4e7d8ab21e0222247ad94bf00629a",
+   "hue": 5,
+   "chroma": 0.2,
+   "codes": [
+    "https://qrcode-ai.com/id-ID",
+    "2400612002405",
+    "PETI-07",
+    "48120612",
+    "LUNAS 53.000"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
  "it": {
   "parcel": {
    "large": "/scenes/it/parcel.jpg",
    "small": "/scenes/it/parcel-thumb.webp",
-   "sha256": "6119df7a0f63e4390f05c48688f9aee24a9c7e6543d01a835c6b708b005f8641",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "e653fdfb5e867bd32c0ec57b889339cfd956d5bfbdea95bbb653007efa19fa0e",
+   "hue": 47,
+   "chroma": 0.138,
    "codes": [
     "https://qrcode-ai.com/it-IT",
     "STOCK-4827"
@@ -327,9 +437,9 @@
   "concert": {
    "large": "/scenes/it/concert.jpg",
    "small": "/scenes/it/concert-thumb.webp",
-   "sha256": "f1c05774c400f80824950d7b4312c80162b0886afcb4cd1f8e5c821cbfa64006",
-   "hue": 300,
-   "chroma": 0.182,
+   "sha256": "a775ea5ec6141d0d78137758154dcdb96617a641d1ce01d74135cf15cc51982e",
+   "hue": 63,
+   "chroma": 0.127,
    "codes": [
     "https://qrcode-ai.com/it-IT"
    ],
@@ -338,9 +448,9 @@
   "cafe": {
    "large": "/scenes/it/cafe.jpg",
    "small": "/scenes/it/cafe-thumb.webp",
-   "sha256": "bebf9c06e6f411d90a264e13e0991fbd69fb48aa4c41dbee0eb91c93247c65a4",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "223f00533cab21d91deb848b648b000b386363a017a7aa8cfeefa340e6bdff35",
+   "hue": 35,
+   "chroma": 0.09,
    "codes": [
     "https://qrcode-ai.com/it-IT/crea-qr-code"
    ],
@@ -360,9 +470,9 @@
   "market": {
    "large": "/scenes/it/market.jpg",
    "small": "/scenes/it/market-thumb.webp",
-   "sha256": "761a930f02ae91927f9014483d5f239d7c798d213c7da1e89c5906e1f09456b7",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "1af4cf4450d8eb6eb747d01c4797a2d02a80292d611c27daa53d9a1f5d66cc24",
+   "hue": 242,
+   "chroma": 0.082,
    "codes": [
     "https://qrcode-ai.com/it-IT",
     "2400612002405",
@@ -377,9 +487,9 @@
   "parcel": {
    "large": "/scenes/ja/parcel.jpg",
    "small": "/scenes/ja/parcel-thumb.webp",
-   "sha256": "918be09d8e3d6e74544b0b701fd07c07b65a63b8b3e1173bccbbe945f8502903",
-   "hue": 88,
-   "chroma": 0.163,
+   "sha256": "3242c907b47e3c9eb2248841a9aaa83250ba9fda97e2f8f65bbb8870b8a9728a",
+   "hue": 260,
+   "chroma": 0.097,
    "codes": [
     "https://qrcode-ai.com/ja-JP",
     "STOCK-4827"
@@ -393,9 +503,9 @@
   "concert": {
    "large": "/scenes/ja/concert.jpg",
    "small": "/scenes/ja/concert-thumb.webp",
-   "sha256": "562d6a455bc3090968cb0a3123e677d0b1d36e65bf250c19f4f3e8f55495d46f",
-   "hue": 301,
-   "chroma": 0.181,
+   "sha256": "a93dc8d95d37d7b1242efdf3b3af4a277a276de2db3c4fe53d91fbc96eddaca3",
+   "hue": 139,
+   "chroma": 0.089,
    "codes": [
     "https://qrcode-ai.com/ja-JP"
    ],
@@ -404,9 +514,9 @@
   "cafe": {
    "large": "/scenes/ja/cafe.jpg",
    "small": "/scenes/ja/cafe-thumb.webp",
-   "sha256": "dd4ee3d65185a6f27754ec0544816400e220f8f75939d0248bf727421a302113",
-   "hue": 53,
-   "chroma": 0.168,
+   "sha256": "2bb10e2220b4d72ef2ed54d418d8e54cba201c584f49c6bf05b9911fd9c7edf0",
+   "hue": 75,
+   "chroma": 0.119,
    "codes": [
     "https://qrcode-ai.com/ja-JP"
    ],
@@ -426,9 +536,9 @@
   "market": {
    "large": "/scenes/ja/market.jpg",
    "small": "/scenes/ja/market-thumb.webp",
-   "sha256": "5516bc4c58463cd6b50927163005100a4a952c1d970c212d975f7555956f9f13",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "a46a31e2b8b1aac6f010bbe566110dfef1078ab6af5e554e86a9c1d3a1a4f277",
+   "hue": 334,
+   "chroma": 0.093,
    "codes": [
     "https://qrcode-ai.com/ja-JP",
     "2400612002405",
@@ -439,12 +549,177 @@
    "host": "qrcode-ai.com"
   }
  },
+ "ko": {
+  "parcel": {
+   "large": "/scenes/ko/parcel.jpg",
+   "small": "/scenes/ko/parcel-thumb.webp",
+   "sha256": "2a372a7d34f67cca1cbbbb9256f143818ae85184d696cf4c8ae026e85cd239f7",
+   "hue": 128,
+   "chroma": 0.038,
+   "codes": [
+    "https://qrcode-ai.com/ko-KR",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/ko/parcel-qr-code.webp",
+    "code128": "/found/ko/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/ko/concert.jpg",
+   "small": "/scenes/ko/concert-thumb.webp",
+   "sha256": "54f9addf129e909fa3ba0771f398933e559116322f08014703478dabc1c05c78",
+   "hue": 316,
+   "chroma": 0.134,
+   "codes": [
+    "https://qrcode-ai.com/ko-KR"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/ko/cafe.jpg",
+   "small": "/scenes/ko/cafe-thumb.webp",
+   "sha256": "810a96150379b8f26b4ecc41bcc90aeecded3a679eb36c7395c6e5e814e55572",
+   "hue": 232,
+   "chroma": 0.047,
+   "codes": [
+    "https://qrcode-ai.com/ko-KR"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/ko/market.jpg",
+   "small": "/scenes/ko/market-thumb.webp",
+   "sha256": "3ed399b5cc04ac0a8df1d913d81bafa65ad83c66d9a64a1dbffc0e8f489e719b",
+   "hue": 86,
+   "chroma": 0.166,
+   "codes": [
+    "https://qrcode-ai.com/ko-KR",
+    "2400612002405",
+    "SANGJA-07",
+    "48120612",
+    "KRW 22,500"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "nl": {
+  "parcel": {
+   "large": "/scenes/nl/parcel.jpg",
+   "small": "/scenes/nl/parcel-thumb.webp",
+   "sha256": "6fce8d9389a72c5d4445ff15f7567136aff5440fa6b39267703ed34312c6ea74",
+   "hue": 329,
+   "chroma": 0.084,
+   "codes": [
+    "https://qrcode-ai.com/nl-NL",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/nl/parcel-qr-code.webp",
+    "code128": "/found/nl/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/nl/concert.jpg",
+   "small": "/scenes/nl/concert-thumb.webp",
+   "sha256": "528b45fac12d806a40626c01fdfe684ab54c7b47e8fd6ea0beef80e2e7e8cb46",
+   "hue": 37,
+   "chroma": 0.098,
+   "codes": [
+    "https://qrcode-ai.com/nl-NL"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/nl/cafe.jpg",
+   "small": "/scenes/nl/cafe-thumb.webp",
+   "sha256": "d6630f4895492504e46d9ee1d7b1f00ef057983db60a945b574bb35c7d41eba6",
+   "hue": 216,
+   "chroma": 0.046,
+   "codes": [
+    "https://qrcode-ai.com/nl-NL"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/nl/market.jpg",
+   "small": "/scenes/nl/market-thumb.webp",
+   "sha256": "f55dad5368b4c1f5325d78e7a7778c407014d10ab884f93b011b1440da6c89a5",
+   "hue": 140,
+   "chroma": 0.057,
+   "codes": [
+    "https://qrcode-ai.com/nl-NL",
+    "2400612002405",
+    "KRAT-07",
+    "48120612",
+    "BETAALD 19,05"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "pl": {
+  "parcel": {
+   "large": "/scenes/pl/parcel.jpg",
+   "small": "/scenes/pl/parcel-thumb.webp",
+   "sha256": "7eb4992a886024a0194621a0ee9f13f2c369f5d3950edb4592602c7e5179285d",
+   "hue": 329,
+   "chroma": 0.084,
+   "codes": [
+    "https://qrcode-ai.com/pl-PL",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/pl/parcel-qr-code.webp",
+    "code128": "/found/pl/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/pl/concert.jpg",
+   "small": "/scenes/pl/concert-thumb.webp",
+   "sha256": "79b762fc494f71452c80ce84987d9bb02c1d0870f1364da981c30cf9ad4579e6",
+   "hue": 36,
+   "chroma": 0.099,
+   "codes": [
+    "https://qrcode-ai.com/pl-PL"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/pl/cafe.jpg",
+   "small": "/scenes/pl/cafe-thumb.webp",
+   "sha256": "7cc74dd656ae10ece3aa7f07728f74401255b447bcff706eb9b711c029c13e21",
+   "hue": 217,
+   "chroma": 0.045,
+   "codes": [
+    "https://qrcode-ai.com/pl-PL"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/pl/market.jpg",
+   "small": "/scenes/pl/market-thumb.webp",
+   "sha256": "96de42a0635fece1537af456d42423c8ab5d2bf5146b012223258fa2f35f92ef",
+   "hue": 141,
+   "chroma": 0.056,
+   "codes": [
+    "https://qrcode-ai.com/pl-PL",
+    "2400612002405",
+    "SKRZYNKA-07",
+    "48120612",
+    "ZAPLACONO 49,00"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
  "pt-BR": {
   "parcel": {
    "large": "/scenes/pt-br/parcel.jpg",
    "small": "/scenes/pt-br/parcel-thumb.webp",
-   "sha256": "a05fe55f11749572cb0ee6e3093e2cc3156da2e95b69963f29e69d0c8cfee98f",
-   "hue": 88,
+   "sha256": "c51178bcdd2661976870f43d5ddd303459e2e1e8e459f5155d18623320eda05a",
+   "hue": 15,
    "chroma": 0.163,
    "codes": [
     "https://qrcode-ai.com/pt-BR",
@@ -459,9 +734,9 @@
   "concert": {
    "large": "/scenes/pt-br/concert.jpg",
    "small": "/scenes/pt-br/concert-thumb.webp",
-   "sha256": "8960ac2fe931df5d35181bc7639f7411eb1b45f14b944480e4ac77a7f726f2ff",
-   "hue": 300,
-   "chroma": 0.182,
+   "sha256": "f1850d0a754e6650e1863ad6a87b213b81967a2bb29cb7e197c7a384b286d2f9",
+   "hue": 188,
+   "chroma": 0.113,
    "codes": [
     "https://qrcode-ai.com/pt-BR/leitor-qr-code"
    ],
@@ -470,9 +745,9 @@
   "cafe": {
    "large": "/scenes/pt-br/cafe.jpg",
    "small": "/scenes/pt-br/cafe-thumb.webp",
-   "sha256": "f0c7e9a10b05429ffbfdec3f19a104235900e4c84ba59eb94af6a2bc56d6ede8",
-   "hue": 54,
-   "chroma": 0.169,
+   "sha256": "0125c91b9bc087ad53ec4aff5daabc43caf2cbb344afd3686ea26f63e8fec275",
+   "hue": 126,
+   "chroma": 0.098,
    "codes": [
     "https://qrcode-ai.com/pt-BR"
    ],
@@ -492,15 +767,400 @@
   "market": {
    "large": "/scenes/pt-br/market.jpg",
    "small": "/scenes/pt-br/market-thumb.webp",
-   "sha256": "dd8fb90e722ed4e489304abf387815991a0ede69d940c05a26e90c6d9319e7f6",
-   "hue": 123,
-   "chroma": 0.144,
+   "sha256": "4ebfe51b3c8bf0f524e7bdb23d905290ce72cccce7db528d82e0d3664bc984ef",
+   "hue": 85,
+   "chroma": 0.158,
    "codes": [
     "https://qrcode-ai.com/pt-BR",
     "2400612002405",
     "CAIXA-07",
     "48121009",
     "PAGO 43,50"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "ru": {
+  "parcel": {
+   "large": "/scenes/ru/parcel.jpg",
+   "small": "/scenes/ru/parcel-thumb.webp",
+   "sha256": "a9d5146fbdc8975fe6e12f015becb440c8496070e8fd575d79efd9180b4c2e59",
+   "hue": 328,
+   "chroma": 0.084,
+   "codes": [
+    "https://qrcode-ai.com/ru-RU",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/ru/parcel-qr-code.webp",
+    "code128": "/found/ru/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/ru/concert.jpg",
+   "small": "/scenes/ru/concert-thumb.webp",
+   "sha256": "389cf917d1c784a3b0060be71eb9baaacd39cc75e5af686fd5b232e9353df809",
+   "hue": 36,
+   "chroma": 0.099,
+   "codes": [
+    "https://qrcode-ai.com/ru-RU"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/ru/cafe.jpg",
+   "small": "/scenes/ru/cafe-thumb.webp",
+   "sha256": "78439978cb2eaf2236ef9f2da84acde9203f5b7eb19191db8c6b8afd8e21b054",
+   "hue": 217,
+   "chroma": 0.045,
+   "codes": [
+    "https://qrcode-ai.com/ru-RU"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/ru/market.jpg",
+   "small": "/scenes/ru/market-thumb.webp",
+   "sha256": "adf29c3fcf4d19d25e11f4e04efe904487db90ccc5a960d2b5622619f28ba7f9",
+   "hue": 141,
+   "chroma": 0.056,
+   "codes": [
+    "https://qrcode-ai.com/ru-RU",
+    "2400612002405",
+    "KOROB-07",
+    "48120612",
+    "OPLACHENO 1425"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "sv": {
+  "parcel": {
+   "large": "/scenes/sv/parcel.jpg",
+   "small": "/scenes/sv/parcel-thumb.webp",
+   "sha256": "b67ccfaaf757b1327e3eda7d1babeb200d08797f8bf3bae2fc0b502c3042c0aa",
+   "hue": 329,
+   "chroma": 0.085,
+   "codes": [
+    "https://qrcode-ai.com/sv-SE",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/sv/parcel-qr-code.webp",
+    "code128": "/found/sv/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/sv/concert.jpg",
+   "small": "/scenes/sv/concert-thumb.webp",
+   "sha256": "467e2a93bf1baaf4ff0ead61629ec6146668f37e07400b5ed97869888ef80ef1",
+   "hue": 35,
+   "chroma": 0.098,
+   "codes": [
+    "https://qrcode-ai.com/sv-SE"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/sv/cafe.jpg",
+   "small": "/scenes/sv/cafe-thumb.webp",
+   "sha256": "1021895845ad91a2bdc38c2796eb3c4b5bcb12cf732ac459bcc0804b46f54745",
+   "hue": 219,
+   "chroma": 0.046,
+   "codes": [
+    "https://qrcode-ai.com/sv-SE"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/sv/market.jpg",
+   "small": "/scenes/sv/market-thumb.webp",
+   "sha256": "9f5cde057bc2c53a53314ca104016fad4cc1ada64c9740e34c88e3b23dadf971",
+   "hue": 142,
+   "chroma": 0.055,
+   "codes": [
+    "https://qrcode-ai.com/sv-SE",
+    "2400612002405",
+    "BACK-07",
+    "48120612",
+    "BETALT 204,00"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "th": {
+  "parcel": {
+   "large": "/scenes/th/parcel.jpg",
+   "small": "/scenes/th/parcel-thumb.webp",
+   "sha256": "a0291a751f04ccfd24988dac6743b3ae5f53e8598bea7080520fd24b8ff4b184",
+   "hue": 190,
+   "chroma": 0.1,
+   "codes": [
+    "https://qrcode-ai.com/th-TH",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/th/parcel-qr-code.webp",
+    "code128": "/found/th/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/th/concert.jpg",
+   "small": "/scenes/th/concert-thumb.webp",
+   "sha256": "743aeb5dcef650258a1093fb70584084b7bfb4fcb91108bbe4379a5d1e1ae27a",
+   "hue": 67,
+   "chroma": 0.155,
+   "codes": [
+    "https://qrcode-ai.com/th-TH"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/th/cafe.jpg",
+   "small": "/scenes/th/cafe-thumb.webp",
+   "sha256": "f3829244fabefa8b27f7ca13cba0ff99ab946b4abdda0ef9ed2da6465d9faf19",
+   "hue": 133,
+   "chroma": 0.073,
+   "codes": [
+    "https://qrcode-ai.com/th-TH"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/th/market.jpg",
+   "small": "/scenes/th/market-thumb.webp",
+   "sha256": "105f84d5227f825de800d91240c182152a02741e9b56829b2ed7750c57164753",
+   "hue": 5,
+   "chroma": 0.2,
+   "codes": [
+    "https://qrcode-ai.com/th-TH",
+    "2400612002405",
+    "LANG-07",
+    "48120612",
+    "THB 145"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "tr": {
+  "parcel": {
+   "large": "/scenes/tr/parcel.jpg",
+   "small": "/scenes/tr/parcel-thumb.webp",
+   "sha256": "e8c4dab404eabd93d43ec31f358aeec5a5ea5355bebf180f0fdaa8d6c68ef7fe",
+   "hue": 46,
+   "chroma": 0.191,
+   "codes": [
+    "https://qrcode-ai.com/tr-TR",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/tr/parcel-qr-code.webp",
+    "code128": "/found/tr/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/tr/concert.jpg",
+   "small": "/scenes/tr/concert-thumb.webp",
+   "sha256": "0218037cd857c9d0bb2a4c85625bea6eb280b48d34040215f791d12e1c4dd9d3",
+   "hue": 10,
+   "chroma": 0.107,
+   "codes": [
+    "https://qrcode-ai.com/tr-TR"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/tr/cafe.jpg",
+   "small": "/scenes/tr/cafe-thumb.webp",
+   "sha256": "796700e0e1732a7b3eb1f9222f22f78016cf6a1c187df104b487c6820dd8e988",
+   "hue": 208,
+   "chroma": 0.074,
+   "codes": [
+    "https://qrcode-ai.com/tr-TR"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/tr/market.jpg",
+   "small": "/scenes/tr/market-thumb.webp",
+   "sha256": "ea6a4c4f4c29e634eccb340d7cdabfa5c6d58d3883b2a2665ad7b1cdf8cf44d6",
+   "hue": 30,
+   "chroma": 0.191,
+   "codes": [
+    "https://qrcode-ai.com/tr-TR",
+    "2400612002405",
+    "KASA-07",
+    "48120612",
+    "TRY 520,00"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "vi": {
+  "parcel": {
+   "large": "/scenes/vi/parcel.jpg",
+   "small": "/scenes/vi/parcel-thumb.webp",
+   "sha256": "eccb4d7ca068aa12afc7ec20002aba9006bbc0cbca3d2d9cb40df9d6adc755ef",
+   "hue": 190,
+   "chroma": 0.101,
+   "codes": [
+    "https://qrcode-ai.com/vi-VN",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/vi/parcel-qr-code.webp",
+    "code128": "/found/vi/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/vi/concert.jpg",
+   "small": "/scenes/vi/concert-thumb.webp",
+   "sha256": "a84f67c83f6f2819f26fcdc770a765c2fe39b7e6296580e7a2d68432053dc6e2",
+   "hue": 68,
+   "chroma": 0.155,
+   "codes": [
+    "https://qrcode-ai.com/vi-VN"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/vi/cafe.jpg",
+   "small": "/scenes/vi/cafe-thumb.webp",
+   "sha256": "7ad0b58ef42366387c3b3931244fb6656a90ee18b8ac7a9c8c05bd8c2d829d39",
+   "hue": 133,
+   "chroma": 0.075,
+   "codes": [
+    "https://qrcode-ai.com/vi-VN"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/vi/market.jpg",
+   "small": "/scenes/vi/market-thumb.webp",
+   "sha256": "6c65045623e6f6c920e7513263a10984a283aa52e11d01b1bf95130898780338",
+   "hue": 5,
+   "chroma": 0.2,
+   "codes": [
+    "https://qrcode-ai.com/vi-VN",
+    "2400612002405",
+    "THUNG-07",
+    "48120612",
+    "DA TRA 68.000"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "zh-CN": {
+  "parcel": {
+   "large": "/scenes/zh-cn/parcel.jpg",
+   "small": "/scenes/zh-cn/parcel-thumb.webp",
+   "sha256": "75ca8d7c43b289b5f753d7052f11bd26730a45dd76d7a63cb1d0d998e72607eb",
+   "hue": 129,
+   "chroma": 0.039,
+   "codes": [
+    "https://qrcode-ai.com/zh-CN",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/zh-cn/parcel-qr-code.webp",
+    "code128": "/found/zh-cn/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/zh-cn/concert.jpg",
+   "small": "/scenes/zh-cn/concert-thumb.webp",
+   "sha256": "e7cb6a5cf4e4e1953cb89a40f4ff8abf0d2412a5e31a32a90108de9c045fa740",
+   "hue": 316,
+   "chroma": 0.134,
+   "codes": [
+    "https://qrcode-ai.com/zh-CN"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/zh-cn/cafe.jpg",
+   "small": "/scenes/zh-cn/cafe-thumb.webp",
+   "sha256": "3cf08186fdacbb4c479a38e58b8a86302b9c5a8f34cadd0b36bfd6bdd9dd1841",
+   "hue": 232,
+   "chroma": 0.047,
+   "codes": [
+    "https://qrcode-ai.com/zh-CN"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/zh-cn/market.jpg",
+   "small": "/scenes/zh-cn/market-thumb.webp",
+   "sha256": "3b13754d608266415cec5cced8e5ed6b05ce965c75c2d39ebbc78fa3b93ac522",
+   "hue": 86,
+   "chroma": 0.166,
+   "codes": [
+    "https://qrcode-ai.com/zh-CN",
+    "2400612002405",
+    "XIANG-07",
+    "48120612",
+    "CNY 45.00"
+   ],
+   "host": "qrcode-ai.com"
+  }
+ },
+ "zh-TW": {
+  "parcel": {
+   "large": "/scenes/zh-tw/parcel.jpg",
+   "small": "/scenes/zh-tw/parcel-thumb.webp",
+   "sha256": "7c89b030f046b86a70e902af56c54d2ceedd19e6a27956ade032b9c5d422223a",
+   "hue": 131,
+   "chroma": 0.039,
+   "codes": [
+    "https://qrcode-ai.com/zh-TW",
+    "STOCK-4827"
+   ],
+   "cut": {
+    "qr_code": "/found/zh-tw/parcel-qr-code.webp",
+    "code128": "/found/zh-tw/parcel-code128.webp"
+   },
+   "host": "qrcode-ai.com"
+  },
+  "concert": {
+   "large": "/scenes/zh-tw/concert.jpg",
+   "small": "/scenes/zh-tw/concert-thumb.webp",
+   "sha256": "dc46789252d0408bf7b4bc14482f085a8e8423d093f4f5b6d8a34e01de31bd82",
+   "hue": 316,
+   "chroma": 0.134,
+   "codes": [
+    "https://qrcode-ai.com/zh-TW"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "cafe": {
+   "large": "/scenes/zh-tw/cafe.jpg",
+   "small": "/scenes/zh-tw/cafe-thumb.webp",
+   "sha256": "1e94cd054ee50af40f28409aa8e91cfd5fd708e9e482cb1440ca71d569fcf991",
+   "hue": 228,
+   "chroma": 0.046,
+   "codes": [
+    "https://qrcode-ai.com/zh-TW"
+   ],
+   "host": "qrcode-ai.com"
+  },
+  "market": {
+   "large": "/scenes/zh-tw/market.jpg",
+   "small": "/scenes/zh-tw/market-thumb.webp",
+   "sha256": "be1e2f1b214b6b98fe667cf451c21cb8800e8ab061572f4a5e7e32df34e79c78",
+   "hue": 86,
+   "chroma": 0.166,
+   "codes": [
+    "https://qrcode-ai.com/zh-TW",
+    "2400612002405",
+    "XIANG-07",
+    "48120612",
+    "TWD 320"
    ],
    "host": "qrcode-ai.com"
   }

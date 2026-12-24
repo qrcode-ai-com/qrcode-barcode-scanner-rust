@@ -105,7 +105,7 @@ La segunda línea muestra el error: `int()` pierde el cero, y el número ya no c
 El Code 128 es habitual en las etiquetas de almacén y de envío, y admite letras. La etiqueta de este paquete lleva uno junto a un código QR.
 
 ```{image} images/parcel.webp
-:alt: Un paquete amarillo sobre un escritorio amarillo. Su etiqueta lleva un código QR azul y un código de barras Code 128 ancho, junto a una caja de limones abierta
+:alt: Un paquete naranja sobre una superficie naranja a pleno sol. Su etiqueta lleva un código QR marrón y un código de barras Code 128 ancho, entre mandarinas y almendras
 :class: photo
 :width: 1280
 :height: 854

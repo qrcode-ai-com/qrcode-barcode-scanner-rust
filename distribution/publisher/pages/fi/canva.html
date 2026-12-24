@@ -1,0 +1,74 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">Skannaa <span class="whole">QR-koodi</span> Canvassa</h1>
+<p class="lead">Skannaa QR-koodi Canvassa valitsemalla kuva työstäsi. Sovellus lukee myös etiketin viivakoodin
+ja vertaa sitä tuotenumeroosi.</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">Katso video, 24 sekuntia
+(englanniksi)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide.jpg" width="1200" height="675" alt="Keltainen paketti ylhäältä kuvattuna, suljettu sinisellä teipillä. Etiketissä on sininen QR-koodi ja viivakoodi STOCK-4827, vieressä laatikollinen sitruunoita.">
+<figcaption>Esimerkin paketti.</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">Skannaa esimerkkikuva</h2>
+<p>Sovellus <strong lang="en">QR Barcode Scanner</strong> on vielä Canvan tarkistettavana. Ennen kuin se
+avataan kaikille, editorin vaiheet vaativat pääsyn esiversioon. Painikkeet ovat toistaiseksi englanniksi.</p>
+<ol class="guide-steps">
+<li><strong>Lisää kuva.</strong> Lataa <a href="{{parcel.original}}">kuva paketista</a>, lisää se Canva-työhön
+ja napsauta sitä sivulla.</li>
+<li><strong>Kirjoita odotettu teksti.</strong> Avaa <strong lang="en">QR Barcode Scanner</strong>, valitse
+profiili <strong lang="en">Full</strong> ja kirjoita <code>STOCK-4827</code> kohtaan
+<strong lang="en">Expected text</strong> (odotettu teksti).</li>
+<li><strong>Lue molemmat koodit.</strong> Napsauta <strong lang="en">Scan selected image</strong> (skannaa
+valittu kuva). Paneeli näyttää kunkin koodin muodon ja tekstin ja vertaa tekstiä omaasi merkki merkiltä.</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">Tulos</h2>
+<p>Odotettu teksti: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">Täsmää
+(<span lang="en">Matches</span>)</span></dd>
+<dt>QR-koodi</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">Eroaa
+(<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>Viivakoodi täsmää tuotenumeroon. QR-koodissa on linkki, joten on luonnollista, että se eroaa. Paneeli
+näyttää osoitteen mutta ei avaa sitä.</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">Minkä kuvan sovellus lukee?</h2>
+<p>Alkuperäisen tiedoston täydellä tarkkuudella. Siksi tuloksissa voi näkyä myös koodi, jonka olet jo rajannut
+pois työstäsi. Suodattimia ja kuvan päällä olevia osia ei oteta huomioon.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">Tarkista työ ennen painamista</h2>
+<p>Jos haluat tarkistaa QR-koodin tuotenumeron sijaan, liitä oikea linkki kohtaan <strong lang="en">Expected
+text</strong> ja skannaa uudelleen. Yksikin eri kirjain riittää siihen, että tulos on
+<strong lang="en">Differs</strong>.</p>
+<p>Jos haluat ottaa huomioon myös rajauksen, varjot ja koodin päällä olevat osat, vie valmis sivu tiedostoksi
+ja skannaa se. Tulosta lopuksi oikeankokoinen vedos ja skannaa se puhelimella.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">Tee koodi ja lue se</h2>
+<ul>
+<li>Työhösi: <a href="https://qrcode-ai.com/fi-FI/qr-koodi-generaattori">luo oma QR-koodi</a> tai
+<a href="https://qrcode-ai.com/fi-FI/viivakoodigeneraattori">luo oma viivakoodi</a></li>
+<li>Selaimessa: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija">skannaa QR-koodi</a> tai
+<a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija">skannaa viivakoodi</a></li>
+<li>Puhelimella painetusta etiketistä:
+<a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/app">QR-koodisovellus</a> ja
+<a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/app">viivakoodisovellus</a></li>
+<li>Oppaat muille ohjelmille:
+<a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations">QR-koodeille</a> ja
+<a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations">viivakoodeille</a></li>
+</ul>
+<p>Onko sinulla kysyttävää? <a href="/fi/skannaa-qr-koodi-kuvasta/">Ohjesivu</a> kertoo myös Adobe Expressistä
+ja Photoshopista. Jos et käytä Canvaa, <a href="/fi/asenna-viivakoodinlukija/">asenna lukija</a> selaimeesi
+tai omaan sovellukseesi.</p>
+</section>

@@ -1,0 +1,125 @@
+<h1>Skanna <span class="whole">QR-kóða</span> af mynd: hjálp</h1>
+<p class="lead">Þú getur skannað QR-kóða af mynd þegar kóðinn er skýr, heill og með auðan kant í kringum sig.
+Hér sérðu hvað þú getur gert þegar ekki tekst að lesa kóða eða skilaboð birtast og hvar þú getur
+<a href="#issues">spurt</a>.</p>
+
+<h2 id="image-files">Snið og stærð mynda</h2>
+<p>Lesarinn tekur við PNG-, JPEG-, WebP- og GIF-skrám. Hvert verkfæri hefur sín mörk:</p>
+<ul>
+<li><strong>Vafraviðbót:</strong> 32 MB á mynd.</li>
+<li><strong>Adobe Express:</strong> 32 MB á skrá, 10.000 dílar á breidd og hæð og alls 64 milljónir díla.</li>
+<li><strong>Photoshop:</strong> 32 MiB á skrá. Þegar dílarnir eru fleiri en 16.777.216 les viðbótin smækkaða
+mynd af skjalinu eða valinu.</li>
+<li><strong>Canva:</strong> forritið les upprunalegu skrána, eins og hún var áður en hún var skorin og síur
+settar á.</li>
+</ul>
+<p>Er skráin of stór? Flyttu merkimiðana út einn í einu.</p>
+
+<h2 id="several-codes">Margir kóðar á sömu mynd</h2>
+<p>Lesarinn sýnir alla kóða sem hann finnur, hvern með sniði og texta. Þú þarft ekki að stilla neitt.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Vafraviðbótin las fimm kóða á myndinni af markaðsborðinu: QR-kóða, <span class="whole">EAN-13</span>, Data
+Matrix, Code 128 og Aztec-kóða.</p>
+</figcaption>
+</figure>
+<p>Þarftu bara einn kóðanna? Skerðu myndina til áður en þú skannar. Í Photoshop nægir að velja svæði.</p>
+
+<h2 id="scan-tips">Enginn kóði fannst</h2>
+<ol>
+<li><strong>Notaðu skýrari mynd.</strong> Kóði sem er of lítill, óskýr eða mikið þjappaður tapar smáatriðum.
+Upprunalega skráin er betri en skjámynd.</li>
+<li><strong>Skildu eftir kant.</strong> Hafðu ljósa, auða rönd í kringum kóðann, án texta og ramma.</li>
+<li><strong>Veldu ítarlegustu stillinguna:</strong> „Ítarleg“ í viðbótinni, <strong lang="en">Full</strong> í
+Canva, Adobe Express og Photoshop. „Hröð“ (<strong lang="en">Fast</strong>) hentar skýrum myndum og „Hraðasta“
+(<strong lang="en">Frame</strong>) stórum og greinilegum kóðum.</li>
+<li><strong>Prófaðu útfluttu skrána.</strong> Glampi, skuggi eða hlutur ofan á kóðanum getur gert hann
+ólæsilegan.</li>
+<li><strong>Berðu saman við dæmi sem virkar:</strong> á
+<a href="/is/setja-upp-strikamerkjalesara/#first-scan">myndinni af pakkanum</a> eru tveir þekktir kóðar.</li>
+</ol>
+
+<h2 id="text">Textinn er ekki sá sem þú áttir von á</h2>
+<p>Samanburðurinn gerir greinarmun á há- og lágstöfum, bilum og ósýnilegum stöfum: <code>STOCK-4827</code> er
+ekki það sama og <code>stock-4827</code>. Vefslóð birtist sem texti, svo lestu hana áður en þú opnar hana.
+Ekkert af verkfærunum opnar tengil sjálfkrafa.</p>
+
+<h2 id="errors">Villuskilaboð</h2>
+<dl>
+<dt>„Enginn kóði fannst.“</dt>
+<dd>Myndin opnaðist en enginn kóði þekktist á henni. Farðu eftir <a href="#scan-tips">ráðunum hér að
+ofan</a>.</dd>
+<dt>„Skönnun lauk ekki. Prófaðu ítarlega skönnun.“</dt>
+<dd>Tíminn sem þessi stilling hefur er liðinn. Veldu „Ítarleg“ eða skerðu myndina til í kringum kóðann.</dd>
+<dt>„Myndin er stærri en 32 MB.“</dt>
+<dd>Flyttu út minni mynd eða aðeins þann hluta þar sem kóðinn er.</dd>
+<dt>„Leyfðu aðgang að myndum á þessum vef eða vistaðu myndina og dragðu hana hingað.“</dt>
+<dd>Vefurinn leyfir viðbótinni ekki að sækja myndina. Vistaðu hana og dragðu hana í glugga viðbótarinnar.</dd>
+<dt><code>qrscan</code> hættir með kóða 1 eða 2</dt>
+<dd>0: að minnsta kosti einn kóði fannst. 1: enginn kóði er á myndinni. 2: skrána vantar, hún er skemmd eða er
+ekki mynd á studdu sniði. Skilaboðin í skipanalínunni, sem eru á ensku, útskýra ástæðuna.</dd>
+</dl>
+
+<h2 id="canva">Í Canva</h2>
+<p>Sérðu ekki skannahnappinn? Veldu bara eina PNG- eða JPEG-mynd. Forritið er enn í yfirferð hjá Canva og
+hnapparnir eru á ensku í bili. <a href="/is/skanna-qr-koda-canva/">Canva-leiðbeiningarnar</a> sýna hvert
+skref.</p>
+
+<h2 id="adobe-express">Í Adobe Express</h2>
+<p>Viðbótin er enn í yfirferð hjá Adobe. Ef þú ert þegar með aðgang skaltu opna hönnun, fara í viðbæturnar og
+velja <strong lang="en">QR Code Barcode Scanner</strong>. Viðbótin birtist á sama tungumáli og Adobe Express
+þegar það tungumál er í boði.</p>
+<ol>
+<li>Til að athuga merkimiða eða tengil skrifar þú nákvæmt gildi í „Væntur texti“.</li>
+<li>Veldu „Skanna þessa síðu“ eða „Skanna fyrstu 20 síðurnar“. Frá og með síðu 21 opnar þú og skannar eina
+síðu í einu.</li>
+<li>Lestu sniðið og textann undir hverri síðu. Ef kóða vantar eftir að þú skannaðir margar síður skaltu opna
+þá síðu og skanna hana sérstaklega: Adobe Express gefur stundum óskýrari mynd af síðu sem hefur ekki verið
+opnuð.</li>
+</ol>
+<p>Lesarinn les það sem sést á skjánum. Ef kóðinn er mjög lítill eða hulinn að hluta notar þú „Skanna
+myndskrá“ með upprunalegu skránni.</p>
+
+<h2 id="photoshop">Í Photoshop</h2>
+<p>Viðbótin er í þróun og þarf Photoshop 25.0 eða nýrra. Hún er á ensku í bili.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> (skanna skjalið) les öll sýnileg lög í einu og breytir ekki
+skjalinu.</li>
+<li><strong lang="en">Scan the selection</strong> (skanna valið) les aðeins það sem þú hefur valið. Ef valið
+er fríhendis er rétthyrningurinn utan um það lesinn.</li>
+<li>Berðu niðurstöðurnar saman við textann í <strong lang="en">Expected text</strong> (væntur texti). Fyrir
+bókarkápu skrifar þú ISBN-númerið án bandstrika: strikamerkið inniheldur aðeins tölustafina 13.</li>
+</ol>
+
+<h2 id="online">Lesa eða búa til kóða á netinu</h2>
+<p>Þessar síður QR Code AI eru á íslensku og þú þarft ekki að setja neitt upp.</p>
+<ul>
+<li>Lesa með myndavél eða af mynd:
+<a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni">QR-kóðalesari</a> og
+<a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni">strikamerkjalesari</a></li>
+<li>Lesa með símanum: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app">forrit sem les
+QR-kóða</a> og <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/app">forrit sem les
+strikamerki</a></li>
+<li>Búa til kóða til að prófa: <a href="https://qrcode-ai.com/is-IS/qr-code-generator">QR-kóðagerð</a> og
+<a href="https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki">strikamerkjagerð</a></li>
+<li>Leiðbeiningar með myndum:
+<a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations">tengingar fyrir QR-kóða</a> og
+<a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations">tengingar fyrir strikamerki</a></li>
+</ul>
+
+<h2 id="issues">Spyrja eða tilkynna um vandamál</h2>
+<p>Athugaðu hvort búið er að ræða málið og opnaðu svo nýtt mál á
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">málalista
+lesarans</a> á GitHub (á ensku). Segðu frá verkfærinu eða pakkanum, útgáfunni og kerfinu þínu, hverju þú áttir
+von á og hvað gerðist.</p>
+<p>Málin eru öllum sýnileg. Láttu fylgja prufumynd með tilbúnum gögnum og fjarlægðu persónuupplýsingar af
+skjámyndum, úr skráarheitum og skýrslum.</p>
+
+<h2 id="security">Tilkynna um öryggisvandamál</h2>
+<p>Ekki opna opinbert mál um það. Farðu eftir
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">öryggisstefnunni</a>
+(á ensku), sem útskýrir hvernig þú sendir tilkynningu í trúnaði.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

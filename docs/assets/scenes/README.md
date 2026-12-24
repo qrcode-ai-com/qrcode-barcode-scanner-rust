@@ -56,24 +56,36 @@ Which of these sample photographs should I scan first, and what text should each
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## The same scenes in six languages
+## Scenes in other languages
 
-The parcel, the poster, the cafe card, the museum panel and the market table also exist with their labels in French, German, Spanish, Brazilian Portuguese, Italian and Japanese. Their QR codes open QR Code AI in the language of the label.
+The parcel, the poster, the cafe card and the market table also exist in the languages below. Each language has photographs of its own, with products, prices and labels of the country, and codes of the same formats. The museum panel, where a folder has one, is the English photograph with its label translated. The QR codes open QR Code AI in the language of the label.
 
 | Language | Folder | Parcel |
 | --- | --- | --- |
-| French | [`fr/`](fr/) | ![The yellow parcel with its label in French](fr/parcel-thumb.webp) |
-| German | [`de/`](de/) | ![The yellow parcel with its label in German](de/parcel-thumb.webp) |
-| Spanish | [`es/`](es/) | ![The yellow parcel with its label in Spanish](es/parcel-thumb.webp) |
-| Brazilian Portuguese | [`pt-br/`](pt-br/) | ![The yellow parcel with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
-| Italian | [`it/`](it/) | ![The yellow parcel with its label in Italian](it/parcel-thumb.webp) |
-| Japanese | [`ja/`](ja/) | ![The yellow parcel with its label in Japanese](ja/parcel-thumb.webp) |
+| French | [`fr/`](fr/) | ![A pear green parcel of pears and walnuts, with its label in French](fr/parcel-thumb.webp) |
+| German | [`de/`](de/) | ![A violet parcel of plums and honey, with its label in German](de/parcel-thumb.webp) |
+| Spanish | [`es/`](es/) | ![An orange parcel of mandarins and almonds, with its label in Spanish](es/parcel-thumb.webp) |
+| Brazilian Portuguese | [`pt-br/`](pt-br/) | ![A pink parcel of coffee, cashew fruit and guava, with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
+| Italian | [`it/`](it/) | ![A cardboard parcel of bergamots and olives, with its label in Italian](it/parcel-thumb.webp) |
+| Japanese | [`ja/`](ja/) | ![A kraft paper parcel of yuzu and green tea, with its label in Japanese](ja/parcel-thumb.webp) |
+| Polish | [`pl/`](pl/) | ![A violet parcel of plums and honey, with its label in Polish](pl/parcel-thumb.webp) |
+| Swedish | [`sv/`](sv/) | ![A violet parcel of plums and honey, with its label in Swedish](sv/parcel-thumb.webp) |
+| Dutch | [`nl/`](nl/) | ![A violet parcel of plums and honey, with its label in Dutch](nl/parcel-thumb.webp) |
+| Russian | [`ru/`](ru/) | ![A violet parcel of plums and honey, with its label in Russian](ru/parcel-thumb.webp) |
+| Indonesian | [`id/`](id/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Indonesian](id/parcel-thumb.webp) |
+| Vietnamese | [`vi/`](vi/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Vietnamese](vi/parcel-thumb.webp) |
+| Thai | [`th/`](th/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Thai](th/parcel-thumb.webp) |
+| Korean | [`ko/`](ko/) | ![A sage green parcel of persimmons and tea, with its label in Korean](ko/parcel-thumb.webp) |
+| Traditional Chinese | [`zh-tw/`](zh-tw/) | ![A sage green parcel of persimmons and tea, with its label in Traditional Chinese](zh-tw/parcel-thumb.webp) |
+| Simplified Chinese | [`zh-cn/`](zh-cn/) | ![A sage green parcel of persimmons and tea, with its label in Simplified Chinese](zh-cn/parcel-thumb.webp) |
+| Turkish | [`tr/`](tr/) | ![An orange parcel of mandarins and almonds, with its label in Turkish](tr/parcel-thumb.webp) |
+| Arabic | [`ar/`](ar/) | ![A pink parcel of dates and rose water, with its label in Arabic](ar/parcel-thumb.webp) |
 
 Each folder has its own `scenes.json`, with the title and the alternative text in that language. The [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) shows these photographs in each language.
 
 ## How they were made
 
-An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the glass wave on the poster. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
+An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the artwork of the posters. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
 
 ## Check them
 

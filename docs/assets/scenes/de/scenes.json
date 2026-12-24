@@ -3,24 +3,24 @@
   "scenes": [
     {
       "name": "parcel",
-      "title": "Eine Kiste Zitronen, fertig zum Versand",
-      "alt": "Ein gelbes Paket von oben auf einem gelben Tisch, mit kobaltblauem Klebeband verschlossen; auf dem Versandetikett ein blauer QR-Code auf Gelb und ein breiter Barcode, daneben eine offene Kiste Zitronen.",
-      "dominant_color": "#f3c021",
-      "score": 73,
+      "title": "Ein Paket Zwetschgen, bereit zum Versand",
+      "alt": "Ein violettes Paket von oben auf einem pflaumenfarbenen Tisch: Das weiße Etikett trägt einen dunkelvioletten QR-Code auf honiggelbem Grund und einen breiten Barcode. Ringsum liegen Zwetschgen, ein Glas Honig mit Honiglöffel und ein Stück Honigwabe.",
+      "dominant_color": "#6b3f61",
+      "score": 76,
       "grade": "good",
       "image": {
         "file": "parcel.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 249290,
-        "sha256": "bfc6331b57fb262a1a448717ab164e3818f2bcc506c7f355e8534dfff7ad4b14"
+        "bytes": 265258,
+        "sha256": "ca78d48cd679f36708300232f4dd7d6f0cdfae3ee9bf8ff4a6858a7ad70e3f0e"
       },
       "thumbnail": {
         "file": "parcel-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24026,
-        "sha256": "d3d455a88e04f15da7aa8e4896270e765e01c36b2ee3b2c7d7776f22b7b741a6"
+        "bytes": 24190,
+        "sha256": "5a362f0ac8991b3db31daf80cfbfde76b0a74fdaa400289ddbb6c5b7146d047a"
       },
       "codes": [
         {
@@ -31,20 +31,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 684.7651,
-                "y": 286.55096
+                "x": 696.763,
+                "y": 231.61508
               },
               {
-                "x": 961.57263,
-                "y": 303.9198
+                "x": 988.5932,
+                "y": 251.09387
               },
               {
-                "x": 947.20435,
-                "y": 577.4668
+                "x": 968.42255,
+                "y": 541.5236
               },
               {
-                "x": 668.3254,
-                "y": 560.3815
+                "x": 675.2553,
+                "y": 523.87537
               }
             ],
             "reader": "rxing"
@@ -58,12 +58,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 301.0,
-                "y": 673.5
+                "x": 311.0,
+                "y": 644.5
               },
               {
-                "x": 782.5,
-                "y": 673.5
+                "x": 799.5,
+                "y": 644.5
               }
             ],
             "reader": "rxing"
@@ -73,24 +73,24 @@
     },
     {
       "name": "concert",
-      "title": "Das Plakat für einen Abend am Hafen",
-      "alt": "Ein gerahmtes Konzertplakat an einer nassen, violett gekachelten Wand bei Nacht: eine Welle aus farbigem Glas vor einer untergehenden Sonne, ein großer QR-Code für die Tickets und rosa Neonlicht auf der Straße.",
-      "dominant_color": "#541590",
-      "score": 72,
+      "title": "Das Plakat für einen Abend im Fabrikhof",
+      "alt": "Ein gerahmtes Konzertplakat an einer roten Backsteinmauer, von einer Lampe beleuchtet: ein gelber Mond über roten, rosa und cremefarbenen Wellen, der Name Ondaluna und ein großer QR-Code für Tickets. Links ein regennasser Hof mit Lichterkette, Bänken und einem Fahrrad.",
+      "dominant_color": "#8c4931",
+      "score": 71,
       "grade": "good",
       "image": {
         "file": "concert.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 290542,
-        "sha256": "d73a935d0d0957bd7a8a25fc5ef4d2e9988d9391018002ceddfd7810be3754ab"
+        "bytes": 294491,
+        "sha256": "73443d9cdee9562d7bc53fbd97277810b0fc660179c5700d33457b2757e6637c"
       },
       "thumbnail": {
         "file": "concert-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24136,
-        "sha256": "de36819eb649d2a7e769b7f39783cc26c4d0ba6718922176909f1bc11ae300f0"
+        "bytes": 24104,
+        "sha256": "8d559b81d7d8a344e4bcfe481650e3a640b4b1e75a48361ea7078b9d9cfd2a11"
       },
       "codes": [
         {
@@ -101,20 +101,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 460.28885,
-                "y": 579.71484
+                "x": 1107.3314,
+                "y": 591.6854
               },
               {
-                "x": 784.73676,
-                "y": 579.0492
+                "x": 1427.2876,
+                "y": 589.8884
               },
               {
-                "x": 784.61615,
-                "y": 902.42505
+                "x": 1428.2845,
+                "y": 912.47723
               },
               {
-                "x": 461.22995,
-                "y": 906.5426
+                "x": 1107.2194,
+                "y": 912.1986
               }
             ],
             "reader": "rxing"
@@ -124,24 +124,24 @@
     },
     {
       "name": "cafe",
-      "title": "Ein Aufsteller auf einem Cafétisch",
-      "alt": "Ein orangefarbener Aufsteller mit großem braunem QR-Code auf einem sonnigen Cafétisch, daneben ein Cappuccino, ein Croissant und eine orange Ranunkel in einer bernsteinfarbenen Vase; darauf steht „Hier geht’s zur Karte“.",
-      "dominant_color": "#ef7f20",
-      "score": 77,
-      "grade": "good",
+      "title": "Der Tischaufsteller im petrolblauen Café",
+      "alt": "Ein hellblauer Tischaufsteller mit einem großen dunklen QR-Code auf einem petrolblauen Cafétisch, neben einer Tasse Filterkaffee, einem Stück Zwetschgenkuchen mit Streuseln und Sahne und einer Kornblume. Darauf steht „Guter Kaffee, guter Morgen.“ und „Hier geht’s zur Karte“.",
+      "dominant_color": "#91cad0",
+      "score": 84,
+      "grade": "excellent",
       "image": {
         "file": "cafe.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 231318,
-        "sha256": "70823ec8ee4c2bd6747b35ccbb1d3095a3f9a8ddd2106c10dce8248dc1c763eb"
+        "bytes": 269553,
+        "sha256": "fa65145e139c9d0d7ada960d233063e3f8b07a2c71863db3d5f0d3b36273697c"
       },
       "thumbnail": {
         "file": "cafe-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24400,
-        "sha256": "348446798d4de6d4b0c3ba66db5d17d5a8293146ef194eb3ab5acde4d502c447"
+        "bytes": 24294,
+        "sha256": "0514d82c8934f8a8f9ab88b4583c9f74c5df40b488002314115f9553ceb64ff3"
       },
       "codes": [
         {
@@ -152,20 +152,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 282.4704,
-                "y": 327.6215
+                "x": 930.0069,
+                "y": 319.2085
               },
               {
-                "x": 674.84326,
-                "y": 323.64206
+                "x": 1344.7479,
+                "y": 329.80396
               },
               {
-                "x": 690.0268,
-                "y": 711.5702
+                "x": 1323.0442,
+                "y": 752.56
               },
               {
-                "x": 299.04816,
-                "y": 725.54016
+                "x": 911.84735,
+                "y": 721.79767
               }
             ],
             "reader": "rxing"
@@ -226,24 +226,24 @@
     },
     {
       "name": "market",
-      "title": "Fünf Codes auf einem Marktstand",
-      "alt": "Ein blattgrüner Markttisch von oben mit Limetten, Basilikum, Spargel, einem Romanasalat und einem Radieschen, dazwischen fünf Codes: ein Barcode auf einem Limettenetikett, ein QR-Code auf einem Pesto-Anhänger, ein Data-Matrix-Code auf einer roten Basilikumkarte, ein zweiter Barcode und ein Aztec-Code auf einem Kassenbon.",
-      "dominant_color": "#90af3d",
-      "score": 72,
+      "title": "Fünf Codes auf einem mintgrünen Markttisch",
+      "alt": "Ein mintgrüner Markttisch von oben mit weißem Spargel, Kirschen, Kohlrabi, Dill, Radieschen und Roggenbrot rund um fünf Codes: ein Barcode auf einem Kirschenetikett, ein QR-Code auf einem Schild „Heute Spargel“, ein Data Matrix auf einer roten Dillkarte, ein zweiter Barcode und ein Aztec-Code auf einem Kassenbon über 14,50 €.",
+      "dominant_color": "#618241",
+      "score": 77,
       "grade": "good",
       "image": {
         "file": "market.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 288684,
-        "sha256": "7fe02415e97dc6eb3dae30cf21743074ec44ed841d3c796922ab75f45f12e31e"
+        "bytes": 292939,
+        "sha256": "f16ba8a9746b465a0041d2b2f98c23c449c5b4703f39ccd8e93c3820195fdfa7"
       },
       "thumbnail": {
         "file": "market-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24226,
-        "sha256": "9edf1fd2dc38debe46ef2d3e9fab1bbd48f00ecbb453b2811d33da346c69b04c"
+        "bytes": 24466,
+        "sha256": "3d13cf2dc23c4e4133382128ff4ad9e85e8faf56af5ade787e377143d9de9116"
       },
       "codes": [
         {
@@ -254,20 +254,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 601.08856,
-                "y": 382.6292
+                "x": 399.6499,
+                "y": 350.38116
               },
               {
-                "x": 889.6206,
-                "y": 381.98483
+                "x": 719.08307,
+                "y": 351.4352
               },
               {
-                "x": 889.813,
-                "y": 670.29236
+                "x": 717.7682,
+                "y": 671.5088
               },
               {
-                "x": 599.9941,
-                "y": 670.6059
+                "x": 399.4789,
+                "y": 670.31354
               }
             ],
             "reader": "rxing"
@@ -281,12 +281,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 326.0,
-                "y": 210.5
+                "x": 929.5,
+                "y": 443.5
               },
               {
-                "x": 571.0,
-                "y": 210.5
+                "x": 1265.5,
+                "y": 443.5
               }
             ],
             "reader": "rxing"
@@ -300,20 +300,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 285.96707,
-                "y": 729.35504
+                "x": 1110.53,
+                "y": 569.8952
               },
               {
-                "x": 454.28836,
-                "y": 728.42096
+                "x": 1269.2505,
+                "y": 569.80023
               },
               {
-                "x": 454.14496,
-                "y": 894.8172
+                "x": 1269.132,
+                "y": 728.1465
               },
               {
-                "x": 285.79883,
-                "y": 896.2383
+                "x": 1111.9862,
+                "y": 728.14484
               }
             ],
             "reader": "rxing"
@@ -327,12 +327,12 @@
             "kind": "segment",
             "points": [
               {
-                "x": 1081.0,
-                "y": 568.5
+                "x": 57.5,
+                "y": 538.5
               },
               {
-                "x": 1281.5,
-                "y": 568.5
+                "x": 272.0,
+                "y": 538.5
               }
             ],
             "reader": "rxing"
@@ -346,20 +346,20 @@
             "kind": "quad",
             "points": [
               {
-                "x": 1102.0173,
-                "y": 892.96265
+                "x": 66.58181,
+                "y": 693.0432
               },
               {
-                "x": 1102.0056,
-                "y": 727.9624
+                "x": 269.08963,
+                "y": 691.0331
               },
               {
-                "x": 1267.0842,
-                "y": 727.9624
+                "x": 269.08963,
+                "y": 896.32227
               },
               {
-                "x": 1266.862,
-                "y": 892.96265
+                "x": 66.58181,
+                "y": 896.21643
               }
             ],
             "reader": "rxing"

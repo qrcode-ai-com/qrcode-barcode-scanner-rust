@@ -10,7 +10,7 @@ myst:
 Para escanear en Python una imagen que ya está en memoria, pasa sus píxeles a `scan_frame()`. La función recibe bytes RGBA, un ancho y un alto, y devuelve el mismo informe que `scan()`. Este ejemplo abre la foto de un paquete con [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} images/parcel.webp
-:alt: Un paquete amarillo sobre un escritorio amarillo. Su etiqueta lleva un código QR azul y un código de barras Code 128 ancho, junto a una caja de limones abierta
+:alt: Un paquete naranja sobre una superficie naranja a pleno sol. Su etiqueta lleva un código QR marrón y un código de barras Code 128 ancho, entre mandarinas y almendras
 :class: photo
 :width: 1280
 :height: 854

@@ -10,7 +10,7 @@ myst:
 Em Python, cada leitura de QR Code ou de código de barras devolve um simples `dict` com cinco chaves, tanto com `scan()` quanto com `scan_frame()`. Esta página percorre o relatório de uma encomenda cuja etiqueta traz um QR Code e um código de barras Code 128.
 
 ```{image} images/parcel.webp
-:alt: Uma encomenda amarela sobre uma mesa amarela. A etiqueta traz um QR Code azul e um código de barras Code 128 largo, ao lado de uma caixa de limões aberta
+:alt: Uma encomenda cor-de-rosa sobre uma mesa cor-de-rosa. A etiqueta traz um QR Code roxo-escuro e um código de barras Code 128 largo, entre goiabas, cajus e grãos de café
 :class: photo
 :width: 1280
 :height: 854
@@ -48,7 +48,7 @@ print(sorted(report))
 ## Um código encontrado
 
 ```{image} images/report-light.webp
-:alt: Uma encomenda amarela com o QR Code numerado 1 e o código de barras numerado 2, ao lado da entrada de cada um no relatório: formato, texto, tipo e geometria
+:alt: Uma encomenda cor-de-rosa com o QR Code numerado 1 e o código de barras numerado 2, ao lado da entrada de cada um no relatório: formato, texto, tipo e geometria
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -56,7 +56,7 @@ print(sorted(report))
 ```
 
 ```{image} images/report-dark.webp
-:alt: Uma encomenda amarela com o QR Code numerado 1 e o código de barras numerado 2, ao lado da entrada de cada um no relatório: formato, texto, tipo e geometria
+:alt: Uma encomenda cor-de-rosa com o QR Code numerado 1 e o código de barras numerado 2, ao lado da entrada de cada um no relatório: formato, texto, tipo e geometria
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
@@ -149,7 +149,7 @@ print(json.dumps(code["occurrences"][0]["geometry"]))
 
 ```text
 True
-{"kind": "segment", "points": [{"x": 301.0, "y": 673.5}, {"x": 782.5, "y": 673.5}], "reader": "rxing"}
+{"kind": "segment", "points": [{"x": 394.5, "y": 648.5}, {"x": 880.0, "y": 648.5}], "reader": "rxing"}
 ```
 
 Os pontos estão em pixels da imagem lida. Um código de barras tem dois, as pontas da linha que foi lida; um QR Code ou um Data Matrix tem os quatro cantos.

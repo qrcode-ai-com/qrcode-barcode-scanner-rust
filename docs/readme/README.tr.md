@@ -37,22 +37,22 @@ Bu, bilgisayarınıza kurabileceğiniz veya kendi programınıza ekleyebileceği
 ## Hızlı başlangıç
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Mavi kurdeleyle bağlanmış sarı bir koli. Etiketinde sarı zemin üzerine lacivert bir QR kod, altında da uzun bir barkod var" width="100%"></a>
+  <a href="../assets/scenes/tr/parcel.jpg"><img src="../assets/scenes/tr/parcel.jpg" alt="Mandalinalar ve bademler arasında turuncu bir koli. Etiketinde açık mavi zemin üzerine lacivert bir QR kod, altında da uzun bir barkod var" width="100%"></a>
 </p>
 
-Bu limon kolisinin etiketinde bir QR kod ve bir barkod var. macOS veya Linux’ta `qrscan` komutunu Homebrew ile kurun ([Windows ve diğer sistemler](#komut-satırı)), sonra fotoğrafı okutun:
+Bu mandalina ve badem kolisinin etiketinde bir QR kod ve bir barkod var. macOS veya Linux’ta `qrscan` komutunu Homebrew ile kurun ([Windows ve diğer sistemler](#komut-satırı)), sonra fotoğrafı okutun:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/tr/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Tek okumada iki kod da gelir: QR koddaki bağlantı ve barkoddaki ürün kodu.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/tr-TR"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Yukarıdan çekilmiş bir pazar tezgâhı: misket limonu, fesleğen, kuşkonmaz, üç etiket ve bir fiş. Üzerlerinde toplam beş kod var" width="100%"></a>
+      <a href="../assets/scenes/tr/market.jpg"><img src="../assets/scenes/tr/market.jpg" alt="Yukarıdan çekilmiş bir pazar tezgâhı: domates, yeşil biber, biberiye, üç etiket ve bir fiş. Üzerlerinde toplam beş kod var" width="100%"></a>
       <p><b>Aynı anda birden çok kod</b><br>Üç etiket ve bir kasa fişi, beş kod, beş biçim:</p>
-      <p>QR kod: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, yani “14,50 ödendi”</p>
+      <p>QR kod: <code>https://qrcode-ai.com/tr-TR</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KASA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>TRY 520,00</code>, yani “520 lira”</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Mor bir duvarda rengi solmuş bir afiş: QR kod krem zemin üzerinde artık yalnızca açık leylak rengi" width="100%"></a>
@@ -91,7 +91,7 @@ Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-
 Pazar fotoğrafını kendiniz okutmak için süre sınırını `--budget-ms 0` ile kaldırın:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/tr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

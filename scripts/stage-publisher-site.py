@@ -100,6 +100,8 @@ DATA = "application/ld+json"
 PRODUCT_SITE = "https://qrcode-ai.com"
 SCENES = "docs/assets/scenes"  # the sample photographs, with the text of their codes in scenes.json
 RAW = REPOSITORY.replace("https://github.com/", "https://raw.githubusercontent.com/")
+# The front page of the repository that a regional language reads.
+FRONT_PAGES = {"es-MX": "es", "fr-CA": "fr"}
 # The links whose address and words site.json holds once per language: they change when a page of
 # ours outside this site is translated.
 NAMED_LINKS = ("demo", "python_docs")
@@ -114,7 +116,9 @@ ENGLISH = "en"
 ENGLISH_WORDS = {"the", "and", "with", "your", "from", "this", "that", "are", "is", "of", "for", "you", "it", "its",
                  "which", "how", "can", "each", "when", "what", "to", "be", "if", "into", "every", "has", "not"}
 # The words above that another language writes the same way: they prove nothing in its texts.
-SHARED_WITH_ENGLISH = {"nl": {"is", "of"}, "pl": {"to"}, "vi": {"to"}}
+SHARED_WITH_ENGLISH = {"af": {"is", "of"}, "ca": {"has"}, "cs": {"to"}, "da": {"for", "to"}, "hu": {"be", "is"}, "lt": {"to"},
+                       "nb": {"for", "to"}, "nl": {"is", "of"}, "pl": {"to"}, "ro": {"are"}, "sk": {"to"}, "sl": {"to"},
+                       "sr": {"to"}, "vi": {"to"}}
 LONGEST_ENGLISH_NAME = 8  # words in one element marked lang="en" on a page of another language
 VOID_TAGS = {"area", "br", "col", "hr", "img", "link", "meta", "wbr"}
 INLINE_TAGS = {"a", "abbr", "b", "bdi", "br", "cite", "em", "i", "img", "kbd", "small", "span", "strong", "sub", "sup", "wbr"}
@@ -137,9 +141,21 @@ def commit_of(revision, root):
         raise Refused(f"{revision} is not a commit of this repository") from error
 
 
+@functools.lru_cache(maxsize=None)
+def committed(commit, path, root):
+    """The bytes of PATH at COMMIT. They never change, and the self-test stages one commit many times."""
+    return git("show", f"{commit}:{path}", root=root)
+
+
+@functools.lru_cache(maxsize=None)
+def committed_tree(commit, prefix, root):
+    """The files under PREFIX at COMMIT, read once for the same reason: copy the answer before a change."""
+    return tree(commit, prefix, root)
+
+
 def source_of(commit, root):
     """The files of distribution/publisher at COMMIT and its site.json."""
-    files = tree(commit, SOURCE, root)
+    files = dict(committed_tree(commit, SOURCE, root))
     try:
         config = json.loads(files["site.json"])
     except (KeyError, ValueError) as error:
@@ -186,7 +202,7 @@ def pictures_of_languages(config, files, commit, root):
             folder, _, file = origin.rpartition("/")
             if folder == SCENES or folder.startswith(f"{SCENES}/"):
                 if folder not in scenes:
-                    scenes[folder] = json.loads(git("show", f"{commit}:{folder}/scenes.json", root=root))["scenes"]
+                    scenes[folder] = json.loads(committed(commit, f"{folder}/scenes.json", root))["scenes"]
                 codes = next((scene["codes"] for scene in scenes[folder]
                               if file in (scene["image"]["file"], scene["thumbnail"]["file"])), [])
             else:
@@ -200,7 +216,7 @@ def originals(pictures, commit, root):
     files = {}
     for path, picture in sorted(pictures.items()):
         try:
-            original = git("show", f"{commit}:{picture['from']}", root=root)
+            original = committed(commit, picture["from"], root)
         except subprocess.CalledProcessError as error:
             raise Refused(f"{path} comes from {picture['from']}, which is not in this repository at {commit}") from error
         if "size" not in picture:
@@ -274,7 +290,8 @@ def check_routes(config):
             raise Refused(f"{path} holds an accent, which two systems write in two ways")
         if lang not in languages:
             raise Refused(f"{url} has an unsupported language {lang}")
-        if "poster" in page and page["poster"] not in (GUIDE_POSTER, GUIDE_POSTER.replace(".jpg", f"-{lang.lower()}.jpg")):
+        spoken = {lang.lower(), lang.split("-")[0]}  # the guide in es-MX may show the photograph of the one in es
+        if "poster" in page and page["poster"] not in {GUIDE_POSTER, *(GUIDE_POSTER.replace(".jpg", f"-{code}.jpg") for code in spoken)}:
             raise Refused(f"{url} must use its own local guide poster, or the one that languages share")
         if "group" in page:
             if lang in groups.setdefault(page["group"], {}):
@@ -348,7 +365,7 @@ def skill_files(archive, skill, root):
     if "SKILL.md" not in files:
         raise Refused("the skill archive has no SKILL.md at its root")
     try:
-        released = tree(skill["revision"], skill["path"], root)
+        released = committed_tree(skill["revision"], skill["path"], root)
     except subprocess.CalledProcessError as error:
         raise Refused(f"the skill's release commit {skill['revision']} is not in this clone: fetch it") from error
     if files != released:
@@ -521,6 +538,7 @@ def layout(config, page, body):
         metadata.append(f'<script type="{DATA}">{structured_data(config, page)}</script>')
     places = {"product": html.escape(language["product"]), "brand": html.escape(config["brand"]),
               "repository": REPOSITORY, "folder": f"{REPOSITORY}/tree/main/{SOURCE}", "source": SOURCE,
+              "readme": f"{REPOSITORY}/blob/main/docs/readme/README.{FRONT_PAGES.get(lang, lang)}.md",
               "website": f"{PRODUCT_SITE}/{language['regions'][0]}"}
     demo = language["demo"]
     body = language_pictures(named_links(body.strip(), language, lang), language, config["shown"])
@@ -756,11 +774,17 @@ def exists(commit, path, root):
     return True
 
 
+@functools.lru_cache(maxsize=None)
+def integration_folders(commit, root):
+    """The folders under integrations/ at COMMIT."""
+    listing = git("ls-tree", "-d", "--name-only", commit, "integrations/", root=root).decode()
+    return frozenset(line.split("/", 1)[1] for line in listing.splitlines() if line.startswith("integrations/"))
+
+
 def check_integrations(parsed, config, commit, root):
     """Every folder under integrations/ is linked from the index and has a privacy note, or is a part."""
     covered, parts = config.get("integrations", {}), config.get("integration_parts", {})
-    listing = git("ls-tree", "-d", "--name-only", commit, "integrations/", root=root).decode()
-    folders = {line.split("/", 1)[1] for line in listing.splitlines() if line.startswith("integrations/")}
+    folders = integration_folders(commit, root)
     for folder in sorted(set(covered) & set(parts)):
         raise Refused(f"site.json names integrations/{folder} both as an integration and as a part")
     for folder in sorted(folders - set(covered) - set(parts)):
@@ -856,6 +880,7 @@ def check_translations(parsed, config):
                 raise Refused(f"{path} names {other} as a translation, which does not name it back")
 
 
+@functools.lru_cache(maxsize=1024)
 def left_in_english(page, kept=()):
     """The sentences of a parsed page in another language that are still in English, but the KEPT ones."""
     words = ENGLISH_WORDS - SHARED_WITH_ENGLISH.get(page.lang, set())
@@ -883,7 +908,7 @@ def check_language(page, definition, config):
             if region not in language["regions"]:
                 problems.append(f"the link {link} does not open the pages of {PRODUCT_SITE} in {language['name']}")
     if lang != ENGLISH:
-        problems += [f"left in English: {sentence!r}" for sentence in left_in_english(page, config.get("kept_in_english", ()))]
+        problems += [f"left in English: {sentence!r}" for sentence in left_in_english(page, tuple(config.get("kept_in_english", ())))]
     return problems
 
 
@@ -993,7 +1018,7 @@ def staged(revision, archive, root=ROOT):
         if path.startswith("mirror/"):
             files[".github/workflows/" + path[len("mirror/"):]] = data
     try:
-        files["LICENSE"] = git("show", f"{commit}:LICENSE", root=root)
+        files["LICENSE"] = committed(commit, "LICENSE", root)
     except subprocess.CalledProcessError as error:
         raise Refused(f"LICENSE is missing at {commit}") from error
     files[".nojekyll"] = b""

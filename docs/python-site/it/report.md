@@ -10,7 +10,7 @@ myst:
 In Python, ogni lettura di un QR code o di un codice a barre restituisce un semplice `dict` con cinque chiavi, con `scan()` come con `scan_frame()`. Questa pagina esamina il rapporto di un pacco, con un QR code e un codice a barre Code 128 sull’etichetta.
 
 ```{image} images/parcel.webp
-:alt: Un pacco giallo su una scrivania gialla. Sull’etichetta ci sono un QR code blu e un largo codice a barre Code 128, accanto a una cassetta di limoni aperta
+:alt: Una scatola di cartone su un piano color terracotta. Sull’etichetta ci sono un QR code marrone scuro e un largo codice a barre Code 128, tra bergamotti, olive e pasta corta
 :class: photo
 :width: 1280
 :height: 854
@@ -48,7 +48,7 @@ print(sorted(report))
 ## Un codice trovato
 
 ```{image} images/report-light.webp
-:alt: Un pacco giallo con il QR code numerato 1 e il codice a barre numerato 2, accanto alla voce di ognuno nel rapporto: formato, testo, tipo e geometria
+:alt: Un pacco di cartone con il QR code numerato 1 e il codice a barre numerato 2, accanto alla voce di ognuno nel rapporto: formato, testo, tipo e geometria
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -56,7 +56,7 @@ print(sorted(report))
 ```
 
 ```{image} images/report-dark.webp
-:alt: Un pacco giallo con il QR code numerato 1 e il codice a barre numerato 2, accanto alla voce di ognuno nel rapporto: formato, testo, tipo e geometria
+:alt: Un pacco di cartone con il QR code numerato 1 e il codice a barre numerato 2, accanto alla voce di ognuno nel rapporto: formato, testo, tipo e geometria
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
@@ -149,7 +149,7 @@ print(json.dumps(code["occurrences"][0]["geometry"]))
 
 ```text
 True
-{"kind": "segment", "points": [{"x": 301.0, "y": 673.5}, {"x": 782.5, "y": 673.5}], "reader": "rxing"}
+{"kind": "segment", "points": [{"x": 341.0, "y": 648.5}, {"x": 826.0, "y": 648.5}], "reader": "rxing"}
 ```
 
 I punti sono in pixel dell’immagine letta. Un codice a barre ne ha due, le estremità della linea che è stata letta; un QR code o un Data Matrix ha i suoi quattro angoli.

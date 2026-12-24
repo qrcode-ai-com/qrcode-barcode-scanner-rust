@@ -1,0 +1,330 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">QR-kodescanner og stregkodescanner, gratis og open source</h1>
+<p class="lead">Med denne QR-kodescanner kan du scanne koder på et foto, et skærmbillede eller en etiket og se
+formatet og den nøjagtige tekst i hver af dem. Den er gratis og virker både i browseren og i din egen app.</p>
+<p class="actions"><a class="action" href="/da/installer-qr-kode-scanner/">Installer scanneren</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Du skal ikke oprette en konto. Læsemotoren virker uden internet, og det billede, du åbner i
+demoen, bliver på din enhed.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Version 0.14.1 læser fem koder på dette foto:</p>
+<dl>
+<dt>QR-kode</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Hvilke <span class="whole">QR-koder</span> og stregkoder kan den læse?</h2>
+<p>Én scanning kan give flere koder i forskellige formater. Hvor godt en beskadiget eller skæv kode kan læses,
+afhænger af formatet.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR-koder</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">På dette foto: QR-kode, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Matrixkoder og stablede koder</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">På dette foto: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Stregkoder på varer</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">På dette foto: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Andre stregkoder</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">På dette foto: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Scanneren i de værktøjer, du allerede bruger</h2>
+<p>Alle versionerne herunder bruger den samme læsemotor. Siden om
+<a href="/privacy/" hreflang="en">privatliv</a> (på engelsk) fortæller, hvad hver af dem læser, gemmer og
+sender.</p>
+
+<h3 id="browser">I browseren og på dit websted</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Browserudvidelse</h4>
+<p>Højreklik på et billede, og vælg ”Scan dette billede”. Du ser teksten i hver kode, før du åbner et link.
+Udvidelsen findes til Firefox. Versionerne til Chrome og Edge er endnu ikke i deres butikker.</p>
+<p class="links"><a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Føj
+til Firefox</a> <span>butikssiden er på engelsk</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress-plugin</h4>
+<p>Sæt scanneren ind på en side med en blok eller en shortcode. Den besøgende vælger et billede eller tager et
+foto.</p>
+<p class="links"><a href="https://da.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>beskrivelse på engelsk</span></p>
+</li>
+<li>
+<h4>Joomla-modul</h4>
+<p>Den samme scanner i en hvilken som helst modulposition i din Joomla-skabelon.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">I designprogrammet, før tryk</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner til Canva</h4>
+<p>Vælg billedet af en etiket i dit design, og sammenlign koderne med den rigtige værdi.</p>
+<p class="links"><span class="soon">Til gennemsyn hos Canva</span>
+<a href="/da/scan-qr-kode-canva/">Vejledning trin for trin</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Tilføjelse til Adobe Express</h4>
+<p>Læser koderne på én side i designet eller på de første 20 sider.</p>
+<p class="links"><span class="soon">Til gennemsyn hos Adobe</span>
+<a href="/da/scan-qr-kode-fra-billede/#adobe-express">Sådan bruger du den</a></p>
+</li>
+<li>
+<h4>Photoshop-plugin</h4>
+<p>Tjekker alle koder i dokumentet eller kun dem i det område, du markerer.</p>
+<p class="links"><span class="soon">Under udvikling</span>
+<a href="/da/scan-qr-kode-fra-billede/#photoshop">Sådan bruger du den</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">I en kodeeditor eller en notebook</h3>
+<ul class="rows">
+<li>
+<h4>VS Code-udvidelse</h4>
+<p>Højreklik på et billede i projektet, læs koderne, og kopiér teksten.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian-plugin</h4>
+<p>Læser koderne på et billede i din boks og sætter teksten ind i din note.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>JupyterLab-udvidelse</h4>
+<p>Højreklik på et billede i filoversigten. Alt sker i browserfanen.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari-plugin</h4>
+<p>Indrammer koderne i et billedlag og viser deres tekst.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI-noder</h4>
+<p>Tjekker, at et genereret billede stadig indeholder det rigtige link eller nummer.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Med en AI-agent</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP-server</h4>
+<p>Din AI-assistent læser koderne på billeder, der ligger på din computer.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Færdighed (skill) til kodeagenter</h4>
+<p>Lærer agenten at scanne billedet, før den bruger koden.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Plugin til Claude Code
+og Codex</a></p>
+</li>
+<li>
+<h4>OpenClaw-plugin</h4>
+<p>Læser koder på et foto, et skærmbillede eller en bon, som er sendt i samtalen.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw på
+ClawHub</a></p>
+</li>
+<li>
+<h4>Dify-plugin</h4>
+<p>Et værktøj til arbejdsgange og agenter i Dify: Et billede går ind, og teksten i koderne kommer ud.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pi-pakke</h4>
+<p>Læser koderne på et billede direkte fra kodeagenten Pi.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi på npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi-galleriet</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">I automatisering</h3>
+<ul class="rows">
+<li>
+<h4>HTTP-tjeneste på din egen server</h4>
+<p>En lille server: Du sender et billede og får en JSON-rapport tilbage.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Containerimage</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Scanner billederne i et kodearkiv og melder fejl, hvis en forventet tekst mangler.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>n8n-node</h4>
+<p>Læser koder på billederne i dit workflow på din egen n8n-server.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n på
+npm</a></p>
+</li>
+<li>
+<h4>Node-RED-node</h4>
+<p>Læser en billedfil eller dens bytes på den maskine, hvor Node-RED kører.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Activepieces-komponent</h4>
+<p>Føjer et trin, der læser koder på et billede, til dine flows.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+på npm</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Gennemgår en liste med billedadresser eller billedfiler og giver ét resultat pr. billede.</p>
+<p class="links"><span>På engelsk:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Versionerne til Raycast, Zapier, Make og Replicate er endnu ikke i deres kataloger.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">Kildekoden</a>
+er offentlig med en beskrivelse på engelsk.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Stregkodescanner i din egen app</h2>
+<div class="code">
+<div>
+<p>Pakkerne indeholder selve læsemotoren, så din app læser billeder uden en server.</p>
+<p>Eksemplet er skrevet i Python. Gem <a href="{{parcel.original}}">dette foto af en pakke</a> ved siden af
+scriptet. På etiketten er der en QR-kode og en Code 128-stregkode, og eksemplet udskriver en linje for hver af
+dem.</p>
+<p>Dokumentationen til Python ligger på <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. To
+andre sider på engelsk:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust-pakken på
+docs.rs</a> og <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">det første
+program i hvert sprog</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Eksempel i Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript i browseren</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Kommandolinje på macOS og Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Kommandolinje på Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Pakkerne til Flutter, Swift, Kotlin, .NET, Go, PHP, Docker og Linux står på
+<a href="/da/installer-qr-kode-scanner/">installationssiden</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Ofte stillede spørgsmål</h2>
+<dl class="questions">
+<div><dt>Hvordan scanner jeg en QR-kode på et billede?</dt>
+<dd>Højreklik på billedet i Firefox, og vælg ”Scan dette billede”. I terminalen skriver du <code>qrscan
+photo.jpg</code>.</dd></div>
+<div><dt>Bliver mit billede sendt nogen steder hen?</dt>
+<dd>Læsemotoren sender ikke noget. Nogle versioner kører på en server, du selv vælger, for eksempel Apify
+eller din egen HTTP-tjeneste. De er nævnt på <a href="/privacy/#integrations" hreflang="en">siden om privatliv</a> (på engelsk).</dd></div>
+<div><dt>Åbner scanneren linket i QR-koden?</dt>
+<dd>Nej. Du ser adressen som tekst, og den åbnes kun, hvis du selv gør det.</dd></div>
+<div><dt>Hvilke billeder kan jeg scanne?</dt>
+<dd>PNG, JPEG, WebP og GIF. Bliver der ikke fundet en kode, så følg
+<a href="/da/scan-qr-kode-fra-billede/#scan-tips">scanningstipsene</a>.</dd></div>
+<div><dt>Skal jeg være på nettet?</dt>
+<dd>Ikke for at læse en kode. Motoren ligger i den pakke, du installerer, og virker offline.</dd></div>
+<div><dt>Må jeg bruge den i et kommercielt produkt?</dt>
+<dd>Ja, hvis du beholder licensteksterne. Koden har MIT-licens, og enkelte dele har Apache-2.0. Se detaljerne
+på <a href="/terms/" hreflang="en">licenssiden</a> (på engelsk).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Har du kun ét billede? Scan det online</h2>
+<p>QR Code AI læser koder med kameraet eller fra et billede, uden at du installerer noget. Du kan også lave
+koder til at teste med.</p>
+<ul>
+<li>Læs en kode: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner">scan QR-kode online</a> eller
+<a href="https://qrcode-ai.com/da-DK/stregkodescanner">scan stregkode online</a></li>
+<li>På telefonen: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/app">app til QR-koder</a> og
+<a href="https://qrcode-ai.com/da-DK/stregkodescanner/app">app til stregkoder</a></li>
+<li>Lav din egen: <a href="https://qrcode-ai.com/da-DK/lav-qr-kode">lav QR-kode</a> eller
+<a href="https://qrcode-ai.com/da-DK/stregkodegenerator">lav stregkode</a></li>
+<li>Guider med billeder: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations">QR-koder i dine
+værktøjer</a> og <a href="https://qrcode-ai.com/da-DK/stregkodescanner/integrations">stregkoder i dine
+værktøjer</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>
