@@ -289,6 +289,8 @@ Proyek ini hanya membaca kode, tidak membuatnya. Untuk itu, Anda bisa [membuat Q
 
 ## Dokumentasi, bantuan, dan lisensi
 
+Ada panduan singkat dalam bahasa Indonesia: [scan QR code atau barcode dari foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/id).
+
 Dokumentasi lengkapnya berbahasa Inggris: [panduan dan tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [perintah `qrscan`](../api/cli.mdx), halaman [Node.js](../api/node.mdx), [browser](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/), dan [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [penjelasan setiap bagian laporan](../api/report.mdx), serta [perbandingan dengan pembaca lain](../comparison.mdx).
 
 Ada kode yang tidak mau terbaca? Buka [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) dengan fotonya dan versi yang Anda pakai. Laporkan celah keamanan sesuai [kebijakan keamanan](../../SECURITY.md) (dalam bahasa Inggris).

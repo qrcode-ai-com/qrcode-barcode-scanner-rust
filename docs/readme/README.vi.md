@@ -289,6 +289,8 @@ Dự án này chỉ đọc mã chứ không tạo mã. Khi cần, bạn có th�
 
 ## Tài liệu, hỗ trợ và giấy phép
 
+Có hướng dẫn ngắn bằng tiếng Việt: [quét mã QR hoặc mã vạch từ ảnh](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/vi).
+
 Tài liệu chi tiết bằng tiếng Anh: [hướng dẫn và các bài thực hành](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [lệnh `qrscan`](../api/cli.mdx), các trang [Node.js](../api/node.mdx), [trình duyệt](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) và [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [từng trường của báo cáo](../api/report.mdx) và [so sánh với các trình đọc khác](../comparison.mdx).
 
 Có mã không quét được? Hãy mở một [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) kèm ảnh và phiên bản bạn dùng. Nếu phát hiện lỗ hổng bảo mật, hãy báo theo [chính sách bảo mật](../../SECURITY.md) (bằng tiếng Anh).
