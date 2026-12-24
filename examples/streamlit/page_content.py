@@ -20,8 +20,9 @@ from urllib.parse import quote, urlencode
 LANGUAGES = {
     "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
     "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
-    "ar": "العربية", "hu": "Magyar", "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "vi": "Tiếng Việt",
-    "tr": "Türkçe", "uk": "Українська", "he": "עברית", "th": "ไทย", "zh-tw": "繁體中文",
+    "ar": "العربية", "cs": "Čeština", "hu": "Magyar", "nl": "Nederlands", "pl": "Polski", "ro": "Română",
+    "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe", "el": "Ελληνικά", "uk": "Українська", "he": "עברית",
+    "th": "ไทย", "zh-tw": "繁體中文",
 }
 RIGHT_TO_LEFT = {"ar", "he"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
@@ -55,18 +56,25 @@ def plural(code: str, count: int) -> str:
     """The form of a noun after COUNT, by the name Unicode gives it: 1 code is "one", 2 codes are "other"."""
     unit, rest = count % 10, count % 100
     teen = 10 < rest < 20
-    if code in ("id", "ja", "ko", "th", "vi", "zh-cn", "zh-tw"):
+    few = 2 <= unit <= 4 and not teen
+    if code in ("id", "ja", "ko", "ms", "th", "vi", "zh-cn", "zh-tw"):
         return "other"
     if code == "ar":
         return ({1: "one", 2: "two"}.get(count) or
                 ("few" if 3 <= rest <= 10 else "many" if rest >= 11 else "other"))
+    if code == "sl":
+        return {1: "one", 2: "two", 3: "few", 4: "few"}.get(rest, "other")
     if code == "he" and count == 2:
         return "two"
-    if code in ("ru", "uk") and unit == 1 and not teen:
+    # In these languages, 21 codes take the word of 1 code.
+    if count == 1 or code in ("is", "lt", "ru", "sr", "uk") and unit == 1 and not teen:
         return "one"
-    if code in ("pl", "ru", "uk") and count != 1:
-        return "few" if 2 <= unit <= 4 and not teen else "many"
-    return "one" if count == 1 else "other"
+    if code in ("pl", "ru", "uk"):
+        return "few" if few else "many"
+    if (code == "sr" and few or code in ("cs", "sk") and 2 <= count <= 4 or code == "lt" and unit > 1 and not teen
+            or code == "ro" and (count == 0 or 1 <= rest <= 19)):
+        return "few"
+    return "other"
 
 
 def texts_name(code: str) -> str:
@@ -123,12 +131,15 @@ BANNERS = {
     "zh-cn": shared("zh-CN"),
     "ru": shared("ru-RU"),
     "ar": shared("ar-AE"),
+    "cs": shared("cs-CZ"),
     "hu": shared("hu-HU"),
     "nl": shared("nl-NL"),
     "pl": shared("pl-PL"),
+    "ro": shared("ro-RO"),
     "sv": shared("sv-SE"),
     "vi": shared("vi-VN"),
     "tr": shared("tr-TR"),
+    "el": shared("el-GR"),
     "uk": shared("uk-UA"),
     "he": shared("he-IL"),
     "th": shared("th-TH"),

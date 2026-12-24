@@ -25,7 +25,7 @@ import { join } from 'node:path';
 // In the order of the menu, which is that of the first lines of README.md: the twelve languages it
 // shows, then those it folds under "More languages", by name. English is the model.
 const SHOWN = ['en', 'fr', 'de', 'es', 'pt-BR', 'it', 'id', 'ja', 'ko', 'zh-CN', 'ru', 'ar'];
-const FOLDED = ['hu', 'nl', 'pl', 'sv', 'vi', 'tr', 'uk', 'he', 'th', 'zh-TW'];
+const FOLDED = ['cs', 'hu', 'nl', 'pl', 'ro', 'sv', 'vi', 'tr', 'el', 'uk', 'he', 'th', 'zh-TW'];
 const LANGUAGES = [...SHOWN, ...FOLDED];
 const SITE = 'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/';
 // The pages of QR Code AI that a page in any language links.

@@ -38,12 +38,15 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 | 简体中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-cn> |
 | Русский | <https://qrcode-barcode-scanner.streamlit.app/?lang=ru> |
 | العربية | <https://qrcode-barcode-scanner.streamlit.app/?lang=ar> |
+| Čeština | <https://qrcode-barcode-scanner.streamlit.app/?lang=cs> |
 | Magyar | <https://qrcode-barcode-scanner.streamlit.app/?lang=hu> |
 | Nederlands | <https://qrcode-barcode-scanner.streamlit.app/?lang=nl> |
 | Polski | <https://qrcode-barcode-scanner.streamlit.app/?lang=pl> |
+| Română | <https://qrcode-barcode-scanner.streamlit.app/?lang=ro> |
 | Svenska | <https://qrcode-barcode-scanner.streamlit.app/?lang=sv> |
 | Tiếng Việt | <https://qrcode-barcode-scanner.streamlit.app/?lang=vi> |
 | Türkçe | <https://qrcode-barcode-scanner.streamlit.app/?lang=tr> |
+| Ελληνικά | <https://qrcode-barcode-scanner.streamlit.app/?lang=el> |
 | Українська | <https://qrcode-barcode-scanner.streamlit.app/?lang=uk> |
 | עברית | <https://qrcode-barcode-scanner.streamlit.app/?lang=he> |
 | ไทย | <https://qrcode-barcode-scanner.streamlit.app/?lang=th> |
@@ -131,7 +134,7 @@ To change a sentence, edit it in each file of `texts/`.
 
 To add a language:
 
-1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, `one`, `few` and `many` in Polish, Russian and Ukrainian, three forms in Hebrew, five in Arabic. `plural` in `page_content.py` chooses between them.
+1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, up to five in Arabic. `plural` in `page_content.py` chooses between them.
 2. In `page_content.py`, add its name to `LANGUAGES` and its banner to `BANNERS`, in the order of the names in the repository's README. `shared("da-DK")` is the English banner with a link to the home page in that language. A language written from right to left also goes in `RIGHT_TO_LEFT`.
 3. When it has its five translated pictures, put them in `docs/assets/scenes/da/` and add the language to `PHOTOS` in `scan_view.py`. Until then, it shows the English ones.
 

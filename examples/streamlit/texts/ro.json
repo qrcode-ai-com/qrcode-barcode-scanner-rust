@@ -1,0 +1,189 @@
+{
+  "tab_title": "Scanare cod QR și cod de bare din imagini",
+  "menu": "Limbă",
+  "title": "Scanare cod QR și cod de bare",
+  "intro": "Scanare cod QR sau cod de bare dintr-o imagine, chiar și mai multe coduri deodată. Pagina aceasta este demonstrația Python a unui cititor cu sursă deschisă. {pick}",
+  "pick": "Alege o fotografie și vezi ce conține.",
+  "pick_or_upload": "Alege o fotografie și vezi ce conține sau încarcă o imagine de-a ta.",
+  "samples": {
+    "parcel": {
+      "label": "Colet",
+      "alt": "Un colet galben văzut de sus pe un birou galben, închis cu bandă albastru-cobalt. Pe etichetă se văd un cod QR albastru pe fond galben și un cod de bare lat, iar alături e o cutie deschisă cu lămâi.",
+      "holds": "Eticheta unui colet cu lămâi. Codul QR conține un link scurt către QR Code AI, iar codul de bare un număr de stoc."
+    },
+    "concert": {
+      "label": "Concert",
+      "alt": "Un afiș de concert înrămat, noaptea, pe un perete ud cu plăci violete: un val de sticlă colorată în fața unui apus, un cod QR mare pentru bilete și reflexii roz de neon pe stradă.",
+      "holds": "Un afiș de concert pe stradă. Codul QR de lângă textul „Tickets here” (bilete aici) deschide cititorul de coduri QR."
+    },
+    "drink": {
+      "label": "Suc",
+      "alt": "O doză rece de suc pe un fond roșu-coral, printre portocale roșii tăiate și gheață. Pe etichetă, o vulpe care râde ține în brațe o jumătate de portocală, lângă un cod de bare.",
+      "holds": "O doză de suc de portocale roșii. Codul ei de bare EAN-13 are treisprezece cifre, ca pe orice produs din magazin."
+    },
+    "cafe": {
+      "label": "Cafenea",
+      "alt": "Un card de masă portocaliu cu un cod QR mare, maro, pe masa însorită a unei cafenele, lângă o cafea cu lapte, un croissant și un ranunculus portocaliu într-o vază de culoarea chihlimbarului. Pe card scrie „Scan for the menu”.",
+      "holds": "Un card pe masa unei cafenele, cu textul „Scan for the menu” (scanează pentru meniu). Codul lui QR deschide generatorul de coduri QR."
+    },
+    "boarding": {
+      "label": "Zbor",
+      "alt": "O carte de îmbarcare Demo Air, albă cu portocaliu, de la SUN la SEA, cu un cod Aztec pe cotorul galben. Stă pe coperta roșie a unui pașaport, pe un fond albastru-cobalt, lângă ochelari de soare de culoarea chihlimbarului și o eșarfă bleu.",
+      "holds": "Cartea de îmbarcare a unei companii aeriene care nu există. În codul Aztec se află zborul și locul."
+    },
+    "skincare": {
+      "label": "Cremă",
+      "alt": "O cutie înaltă, roz pal, cu un bujor decupat din hârtie și un cod Data Matrix pătrat și închis la culoare, pe o suprafață roz lucioasă, lângă un tub roz, un borcan de cremă deschis și un bujor înflorit.",
+      "holds": "Cutia unei creme cu bujor. În codul mic și pătrat se află numărul produsului și lotul."
+    },
+    "museum": {
+      "label": "Muzeu",
+      "alt": "O plăcuță albă cu textul „Room 4” pe peretele turcoaz al unei galerii, cu un cod QR albastru cu forme rotunjite și logoul QR Code AI în centru, lângă o sculptură din bucle coral, galbene și albastre.",
+      "holds": "Plăcuța sălii 4 pe peretele unui muzeu. Codul QR, cu un logo în mijloc, deschide cititorul de coduri de bare."
+    },
+    "market": {
+      "label": "Piață",
+      "alt": "O masă verde de piață văzută de sus, cu lime, busuioc, sparanghel, o salată și o ridiche în jurul a cinci coduri: un cod de bare pe o etichetă de lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un card roșu de busuioc, apoi încă un cod de bare și un cod Aztec pe un bon.",
+      "holds": "Cinci coduri într-o singură fotografie: un preț, o etichetă, cardul unei lădițe și un bon."
+    },
+    "coffee-without-code": {
+      "label": "Fără cod",
+      "alt": "O cafea cu lapte și un croissant pe masa însorită a unei cafenele, fără niciun cod în fotografie.",
+      "holds": "O cafea, un croissant și nimic de scanat. Scanerul răspunde că nu a găsit niciun cod."
+    }
+  },
+  "upload": "Încarcă o imagine",
+  "upload_label": "O imagine PNG, JPEG, WebP sau GIF",
+  "upload_browse": "Alege un fișier",
+  "upload_limit": "Până la {megabytes}\u00a0MB",
+  "upload_refused": "Fișierul nu a fost acceptat. Alege o imagine PNG, JPEG, WebP sau GIF de cel mult {megabytes}\u00a0MB.",
+  "upload_wait": "Alege o imagine de scanat.",
+  "reading": "Se citesc codurile…",
+  "sample_name": "„{label}”",
+  "found": {
+    "one": "S-a găsit {count} cod în {name}.",
+    "few": "S-au găsit {count} coduri în {name}.",
+    "other": "S-au găsit {count} de coduri în {name}."
+  },
+  "nothing": "În această imagine nu s-a găsit niciun cod QR și niciun cod de bare.",
+  "nothing_help": "Tu vezi totuși un cod? [Întrebările frecvente](questions) explică de ce un cod nu se citește și cum să refaci fotografia.",
+  "cut": "Limita de timp a oprit scanarea, așa că pot lipsi coduri. Mărește-o în fila „{options}”.",
+  "error_no_image": "Fișierul nu este o imagine pe care scanerul o poate citi. Alege un fișier PNG, JPEG, WebP sau GIF.",
+  "error_dimensions": "Imaginea este prea mare. Aplicația citește cel mult {side} de pixeli pe fiecare latură și {megapixels}\u00a0de milioane de pixeli în total.",
+  "error_other": "Imaginea aceasta nu poate fi citită.",
+  "marked_alt": "Imaginea încărcată, cu fiecare cod marcat și numerotat",
+  "marked_caption": "Fiecare cod este marcat acolo unde a fost găsit.",
+  "no_preview": "Imaginea aceasta nu are previzualizare aici, dar raportul de mai jos este complet.",
+  "formats": {
+    "qr_code": "Cod QR",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Adresă web",
+    "wifi": "Rețea Wi-Fi",
+    "gs1": "Date GS1",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-mail",
+    "sms": "SMS",
+    "tel": "Număr de telefon",
+    "geo": "Locație",
+    "me_card": "Contact",
+    "v_card": "Contact",
+    "v_event": "Eveniment în calendar",
+    "crypto": "Adresă de plată",
+    "text": "Text"
+  },
+  "fields": {
+    "ssid": "Rețea",
+    "password": "Parolă",
+    "security": "Securitate",
+    "01": "Număr de produs (GTIN)",
+    "10": "Lot",
+    "11": "Data fabricației",
+    "15": "De preferat înainte de",
+    "17": "Data expirării",
+    "21": "Număr de serie"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Format",
+  "column_text": "Text",
+  "tab_code": "Cod Python",
+  "tab_report": "Raport complet (JSON)",
+  "tab_options": "Opțiuni de scanare",
+  "code_intro": "Aceeași scanare în programul tău, după `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Raportul apare aici după o scanare.",
+  "report_download": "Descarcă raportul (JSON)",
+  "profile": "Mod de scanare",
+  "profiles": {
+    "fast": {
+      "label": "Rapid (fast)",
+      "help": "Pentru imagini încărcate, cu o notă de calitate simplificată."
+    },
+    "frame": {
+      "label": "Cel mai rapid (frame)",
+      "help": "Pentru imagini de la cameră, fără notă de calitate."
+    },
+    "full": {
+      "label": "Detaliat (full)",
+      "help": "Cea mai amănunțită căutare, cu nota de calitate completă."
+    }
+  },
+  "budget": "Limită de timp în milisecunde",
+  "budget_help": "Cu 0, scanarea merge până la capăt.",
+  "samples_only": "Pagina aceasta scanează doar fotografiile ei. Pentru o imagine de-a ta, deschide [cititorul de coduri QR online](https://qrcode-ai.com/ro-RO/scanare-cod-qr) sau [cititorul de coduri de bare online](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare) ori [rulează aplicația pe calculatorul tău](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (în engleză).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} rulează pe calculatorul care servește această pagină. Imaginea este citită în memorie, iar aplicația nu păstrează nimic. Pe Streamlit Community Cloud este vorba de un server Streamlit din Statele Unite, iar Streamlit strânge statistici de utilizare a paginii.",
+  "banner_alt": "Un singur motor scris în Rust citește codul QR de pe un afiș de concert, codul de bare EAN-13 de pe o doză de suc și codul Aztec de pe o carte de îmbarcare, pentru Rust, Node.js, browser, Python, Go, PHP și linia de comandă",
+  "links_title": "Scanează cu camera sau creează un cod de probă",
+  "links_camera": "Ca să scanezi cu camera, deschide în browser [cititorul de coduri QR](https://qrcode-ai.com/ro-RO/scanare-cod-qr) sau [cititorul de coduri de bare](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare). Pe telefon, folosește [aplicația de scanat coduri QR](https://qrcode-ai.com/ro-RO/scanare-cod-qr/app) sau [aplicația de scanat coduri de bare](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app).",
+  "links_make": "Ca să verifici cu un text pe care îl știi, poți [crea un cod QR](https://qrcode-ai.com/ro-RO/creare-cod-qr) pentru un link, Wi-Fi sau un contact ori poți folosi [generatorul de coduri de bare](https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare) pentru EAN-13 sau Code 128. Apoi compară cu textul citit aici.",
+  "links_more": "Ca să adaugi scanarea în site-ul sau în programul tău, urmează [ghidurile pentru coduri QR](https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations) și [ghidurile pentru coduri de bare](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations). Scanerul și aceste instrumente sunt făcute de [QR Code AI](https://qrcode-ai.com/ro-RO).",
+  "ask_title": "Întreabă un AI",
+  "ask_note": "ChatGPT, Claude, Grok și Perplexity se deschid cu o întrebare despre această aplicație. Pentru Gemini, Copilot, DeepSeek, Meta AI și Qwen, lipește textul de mai jos. S-ar putea să fie nevoie să te conectezi. Compară răspunsul cu documentația.",
+  "ask_open": "Copiază întrebarea ca text simplu",
+  "prompt": "Cum rulez această aplicație Streamlit pe calculatorul meu și cum o adaptez pentru imaginile mele? Este vorba despre demonstrația Python a proiectului QR Code & Barcode Scanner, cititorul cu sursă deschisă de la QR Code AI. Context oferit (verifică-l în surse): aplicația citește toate codurile QR și codurile de bare dintr-o imagine, arată fiecare cod lângă imagine, îl încadrează acolo unde l-a măsurat motorul și afișează raportul complet. Imaginea este citită în memorie, pe serverul aplicației, care nu păstrează nimic. Citește mai întâi paginile publice de mai jos și citează-le; dacă o pagină nu este disponibilă sau un fapt nu poate fi verificat, spune acest lucru. Dă-mi cel mai scurt exemplu care funcționează și rezultatul pe care ar trebui să-l văd, apoi limitele și licența. Nu inventa comenzi de instalare, rezultate de măsurători sau comparații. Răspunde în română. Surse publice: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ro.md https://qrcode-ai.com/ro-RO/scanare-cod-qr https://qrcode-ai.com/ro-RO/cititor-cod-de-bare",
+  "steps_title": "Cum funcționează",
+  "steps": [
+    {
+      "title": "Instalează pachetul",
+      "text": "`pip install qrcode-barcode-scanner` adaugă motorul în programul tău Python."
+    },
+    {
+      "title": "Dă-i o imagine",
+      "text": "Dă un fișier funcției `scan()` sau o imagine de la cameră funcției `scan_frame()`."
+    },
+    {
+      "title": "Citește raportul",
+      "text": "Pentru fiecare cod: formatul, textul exact și locul lui în imagine."
+    }
+  ],
+  "steps_text": "Aplicația trimite imaginea motorului, care rulează pe server, în procesul Python al aplicației, apoi desenează marcajele după raport.",
+  "returns_title": "Ce primești",
+  "returns_text": "Un singur raport pentru toată fotografia. Pentru fiecare cod, el dă formatul, textul exact și locul unde l-a măsurat motorul.",
+  "formats_title": "Codurile QR și codurile de bare pe care le citește",
+  "families": {
+    "qr": {
+      "label": "Coduri QR",
+      "text": "Cod QR, Micro QR, Micro QR dreptunghiular (rMQR)"
+    },
+    "matrix": {
+      "label": "Alte coduri 2D",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Comerț",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Alte coduri de bare",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Codurile de formate diferite din aceeași imagine ajung într-un singur raport. [Lista formatelor acceptate](supported) arată limitele cunoscute.",
+  "runtimes_title": "Același scaner în limbajul tău de programare",
+  "runtimes_text": "Pachetele pentru Rust, Node.js, browser și Python conțin motorul. Pachetele pentru Go și PHP nu au decodor: pornesc `qrscan` și îți dau raportul lui. Toate felurile de instalare sunt pe [pagina în română a scanerului](repository).",
+  "thousands": "."
+}
