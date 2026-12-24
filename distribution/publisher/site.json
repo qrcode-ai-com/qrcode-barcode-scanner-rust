@@ -2493,12 +2493,6 @@
       "size": [1080, 675],
       "made": "d09568023ade665f26faa690ff8e8ed1fa15bc82052d951714c029a6c153a20a"
     },
-    "assets/canva-guide.jpg": {
-      "from": "docs/assets/scenes/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
-      "made": "5a6e7e3156f2ad52ab06722177112099b09cab409d3197a487e81083c4c0aede"
-    },
     "assets/card-pl.jpg": {
       "from": "docs/assets/scenes/pl/parcel.jpg",
       "size": [1200, 630],
