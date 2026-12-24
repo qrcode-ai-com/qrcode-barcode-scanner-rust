@@ -1,0 +1,128 @@
+<h1>Cara imbas kod QR daripada gambar: bantuan</h1>
+<p class="lead">Cara imbas kod QR daripada gambar mudah: pastikan kod itu jelas, lengkap dan ada ruang kosong
+di sekelilingnya. Di sini anda dapat tahu apa yang perlu dibuat apabila kod tidak dapat dibaca atau mesej
+muncul, dan tempat untuk <a href="#issues">bertanya</a>.</p>
+
+<h2 id="image-files">Format dan saiz gambar</h2>
+<p>Pengimbas menerima fail PNG, JPEG, WebP dan GIF. Setiap alat ada hadnya sendiri:</p>
+<ul>
+<li><strong>Sambungan pelayar:</strong> 32 MB setiap gambar.</li>
+<li><strong>Adobe Express:</strong> 32 MB setiap fail, 10,000 piksel bagi lebar dan tinggi, dan 64 megapiksel
+semuanya.</li>
+<li><strong>Photoshop:</strong> 32 MiB setiap fail. Melebihi 16,777,216 piksel, pemalam membaca pratonton
+dokumen atau pilihan yang dikecilkan.</li>
+<li><strong>Canva:</strong> aplikasi membaca fail asal, sebelum dipangkas dan ditapis.</li>
+</ul>
+<p>Jika fail terlalu besar, eksport label satu demi satu.</p>
+
+<h2 id="several-codes">Beberapa kod dalam satu gambar</h2>
+<p>Pengimbas memaparkan semua kod yang ditemukan, setiap satu dengan format dan teksnya. Tiada apa-apa yang
+perlu ditetapkan.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Sambungan pelayar membaca lima kod dalam foto meja pasar: satu kod QR, satu
+<span class="whole">EAN-13</span>, satu Data Matrix, satu Code 128 dan satu kod Aztec.</p>
+</figcaption>
+</figure>
+<p>Perlukan satu kod sahaja? Pangkas gambar sebelum mengimbas. Dalam Photoshop, satu pilihan sudah
+memadai.</p>
+
+<h2 id="scan-tips">Tiada kod ditemukan</h2>
+<ol>
+<li><strong>Gunakan gambar yang lebih jelas.</strong> Kod yang terlalu kecil, kabur atau terlalu dimampatkan
+kehilangan butirannya. Fail asal lebih baik daripada tangkapan skrin.</li>
+<li><strong>Tinggalkan ruang.</strong> Kekalkan jalur kosong yang cerah di sekeliling kod, tanpa teks atau
+bingkai.</li>
+<li><strong>Pilih mod yang paling teliti:</strong> “Teliti” dalam sambungan, <strong lang="en">Full</strong>
+dalam panel Canva, Adobe Express dan Photoshop. “Pantas” (<strong lang="en">Fast</strong>) sesuai untuk gambar
+yang jelas, dan “Paling pantas” (<strong lang="en">Frame</strong>) untuk kod yang besar dan mudah
+dilihat.</li>
+<li><strong>Cuba fail yang dieksport.</strong> Pantulan, bayang atau unsur di atas kod boleh menyebabkannya
+tidak dapat dibaca.</li>
+<li><strong>Bandingkan dengan contoh yang berjaya:</strong>
+<a href="/ms/pasang-barcode-scanner/#first-scan">foto bungkusan</a> mempunyai dua kod yang diketahui.</li>
+</ol>
+
+<h2 id="text">Teksnya bukan seperti yang dijangka</h2>
+<p>Perbandingan mengambil kira huruf besar dan kecil, ruang dan aksara yang tidak kelihatan:
+<code>STOCK-4827</code> tidak sama dengan <code>stock-4827</code>. Alamat web dipaparkan sebagai teks, jadi
+baca dahulu sebelum membukanya. Tiada panel yang membuka pautan dengan sendirinya.</p>
+
+<h2 id="errors">Mesej ralat</h2>
+<dl>
+<dt>“Tiada kod ditemukan.”</dt>
+<dd>Gambar berjaya dibuka tetapi tiada kod yang dikenali. Ikuti <a href="#scan-tips">petua di atas</a>.</dd>
+<dt>“Imbasan tidak lengkap. Cuba mod Teliti.”</dt>
+<dd>Masa untuk mod ini sudah tamat. Pilih “Teliti” atau pangkas gambar di sekeliling kod.</dd>
+<dt>“Saiz imej melebihi 32 MB.”</dt>
+<dd>Eksport gambar yang lebih kecil, atau bahagian yang mengandungi kod sahaja.</dd>
+<dt>“Benarkan akses kepada imej di laman ini atau simpan imej dan lepaskannya di sini.”</dt>
+<dd>Laman web itu tidak membenarkan sambungan mengambil gambar. Simpan gambar dan seret ke dalam tetingkap
+sambungan.</dd>
+<dt><code>qrscan</code> tamat dengan kod 1 atau 2</dt>
+<dd>0: sekurang-kurangnya satu kod ditemukan. 1: tiada kod dalam gambar. 2: fail tiada, rosak atau bukan
+gambar yang disokong. Mesej bahasa Inggeris dalam terminal menerangkan sebabnya.</dd>
+</dl>
+
+<h2 id="canva">Dalam Canva</h2>
+<p>Tidak nampak butang imbas? Pilih satu gambar PNG atau JPEG sahaja. Aplikasi ini masih disemak oleh Canva
+dan butangnya buat masa ini dalam bahasa Inggeris. <a href="/ms/imbas-kod-qr-canva/">Panduan Canva</a>
+menunjukkan setiap langkah.</p>
+
+<h2 id="adobe-express">Dalam Adobe Express</h2>
+<p>Alat tambah ini masih disemak oleh Adobe. Jika anda sudah mempunyai akses, buka reka bentuk, pergi ke alat
+tambah dan pilih <strong lang="en">QR Code Barcode Scanner</strong>. Panel mengikut bahasa Adobe Express
+apabila bahasa itu tersedia.</p>
+<ol>
+<li>Untuk menyemak label atau pautan, taip nilai yang tepat dalam “Teks yang dijangka”.</li>
+<li>Pilih “Imbas halaman ini” atau “Imbas 20 halaman pertama”. Mulai halaman 21, buka dan imbas halaman satu
+demi satu.</li>
+<li>Baca format dan teks di bawah setiap halaman. Jika ada kod yang tiada selepas mengimbas beberapa halaman,
+buka halaman itu dan imbas secara berasingan: Adobe Express kadangkala memberikan gambar yang kurang jelas
+bagi halaman yang belum dibuka.</li>
+</ol>
+<p>Pengimbas membaca apa yang kelihatan pada skrin. Untuk kod yang sangat kecil atau terlindung sebahagiannya,
+gunakan “Pilih imej” dengan fail asal.</p>
+
+<h2 id="photoshop">Dalam Photoshop</h2>
+<p>Pemalam ini sedang dibangunkan dan memerlukan Photoshop 25.0 atau lebih baharu. Panelnya buat masa ini
+dalam bahasa Inggeris.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> (imbas dokumen) membaca semua lapisan yang kelihatan sekali
+gus dan tidak mengubah dokumen.</li>
+<li><strong lang="en">Scan the selection</strong> (imbas pilihan) membaca apa yang anda pilih sahaja. Untuk
+pilihan berbentuk bebas, segi empat yang mengelilinginya dibaca.</li>
+<li>Bandingkan hasilnya dengan teks dalam <strong lang="en">Expected text</strong> (teks yang dijangka). Untuk
+kulit buku, taip ISBN tanpa tanda sempang: kod bar hanya mengandungi 13 digit.</li>
+</ol>
+
+<h2 id="online">Baca atau buat kod dalam talian</h2>
+<p>Halaman QR Code AI ini dalam bahasa Melayu, dan anda tidak perlu memasang apa-apa.</p>
+<ul>
+<li>Baca dengan kamera atau daripada gambar: <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-qr">pengimbas
+kod QR</a> dan <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-bar">pengimbas kod bar</a></li>
+<li>Baca dengan telefon: <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/app">aplikasi pengimbas kod
+QR</a> dan <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/app">aplikasi pengimbas kod bar</a></li>
+<li>Buat kod percubaan: <a href="https://qrcode-ai.com/ms-MY/qr-code-generator">penjana kod QR</a> dan
+<a href="https://qrcode-ai.com/ms-MY/penjana-kod-bar">penjana kod bar</a></li>
+<li>Panduan bergambar: <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations">integrasi untuk kod
+QR</a> dan <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations">integrasi untuk kod
+bar</a></li>
+</ul>
+
+<h2 id="issues">Tanya soalan atau laporkan masalah</h2>
+<p>Semak dahulu sama ada perkara itu sudah dibangkitkan, kemudian buka isu baharu dalam
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">senarai isu
+pengimbas</a> di GitHub (dalam bahasa Inggeris). Nyatakan alat atau pakej, versinya dan sistem anda, apa yang
+anda jangka dan apa yang berlaku.</p>
+<p>Semua isu boleh dilihat oleh orang ramai. Lampirkan gambar ujian dengan data rekaan, dan buang maklumat
+peribadi daripada tangkapan skrin, nama fail dan laporan.</p>
+
+<h2 id="security">Laporkan masalah keselamatan</h2>
+<p>Jangan buka isu awam tentangnya. Ikuti
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">dasar
+keselamatan</a> (dalam bahasa Inggeris), yang menerangkan cara menghantar laporan secara peribadi.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

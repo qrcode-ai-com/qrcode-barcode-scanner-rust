@@ -118,6 +118,82 @@
         }
       }
     },
+    "ms": {
+      "name": "Bahasa Melayu",
+      "locale": "ms_MY",
+      "regions": [
+        "ms-MY"
+      ],
+      "product": "Pengimbas kod QR dan kod bar",
+      "card": "/assets/card.jpg",
+      "card_alt": "Meja pasar hijau terang dilihat dari atas. Antara limau nipis, selasih, asparagus, salad dan sebiji lobak ada lima kod: kod bar pada pelekat limau, kod QR pada label pesto, Data Matrix pada kad selasih merah, serta satu lagi kod bar dan kod Aztec pada resit.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Cuba demo (dalam bahasa Inggeris)",
+        "note": " (dalam bahasa Inggeris)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (dalam bahasa Inggeris)"
+      },
+      "words": {
+        "skip": "Terus ke kandungan",
+        "site": "Laman",
+        "contents": "Dalam halaman ini",
+        "language": "Bahasa",
+        "footer": [
+          "{product} ialah perisian sumber terbuka. Kodnya ada di <a href=\"{repository}\" hreflang=\"en\">repositori GitHub</a> (dalam bahasa Inggeris), dan laman ini dibina daripada folder <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Teks undang-undang hanya tersedia dalam bahasa Inggeris: <a href=\"/terms/\" hreflang=\"en\">Lesen</a> · <a href=\"/privacy/\" hreflang=\"en\">Privasi</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Laman ini tidak menggunakan kuki, tidak mengira pelawat dan tidak menjalankan skrip."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Meja pasar hijau terang dilihat dari atas. Antara limau nipis, selasih, asparagus, salad dan sebiji lobak ada lima kod: kod bar pada pelekat limau, kod QR pada label pesto, Data Matrix pada kad selasih merah, serta satu lagi kod bar dan kod Aztec pada resit."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Poster konsert berbingkai pada dinding jubin ungu yang basah pada waktu malam, dengan kod QR besar untuk tiket."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Kotak krim merah jambu dengan kod Data Matrix gelap, di sebelah tiub, balang krim yang terbuka dan bunga peoni."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Tin minuman sejuk di atas permukaan merah antara belahan oren merah dan ais, dengan kod bar pada labelnya."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Label pesto dengan kod QR dan resit dengan kod bar di atas meja pasar hijau."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Tetingkap sambungan di sebelah poster konsert: memaparkan alamat web yang dibaca daripada kod QR pada poster dan butang untuk menyalin teks."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Bungkusan kuning dilihat dari atas, ditutup dengan pita pelekat biru. Pada labelnya ada kod QR biru dan kod bar STOCK-4827, dan di sebelahnya sekotak lemon."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Bungkusan kuning dengan kod QR dan kod bar, satu soalan tentang kod itu, dan dua nilai yang dipulangkan oleh alat scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Papan tanda putih dengan kod QR biru yang besar pada dinding galeri turquoise, di sebelah arca melengkung berwarna merah, kuning dan biru."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Sambungan memaparkan foto meja pasar di sebelah kiri dan lima kod yang ditemukan di sebelah kanan, setiap satu dengan format dan teksnya."
+        }
+      }
+    },
     "cs": {
       "name": "Čeština",
       "locale": "cs_CZ",
@@ -551,6 +627,83 @@
         "report": {
           "src": "/assets/report.webp",
           "alt": "De extensie toont links een foto van een markttafel en rechts de vijf gevonden codes, elk met formaat en tekst."
+        }
+      }
+    },
+    "nb": {
+      "name": "Norsk bokmål",
+      "locale": "nb_NO",
+      "regions": [
+        "no-NO"
+      ],
+      "product": "Skanner for QR-koder og strekkoder",
+      "short": "QR- og strekkodeleser",
+      "card": "/assets/card.jpg",
+      "card_alt": "Et knallgrønt torgbord sett ovenfra. Mellom lime, basilikum, asparges, salat og en reddik er det fem koder: en strekkode på klistremerket til limefruktene, en QR-kode på en etikett for pesto, en Data Matrix på et rødt kort for basilikum, og enda en strekkode og en Aztec-kode på en kvittering.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Prøv demoen (på engelsk)",
+        "note": " (på engelsk)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (på engelsk)"
+      },
+      "words": {
+        "skip": "Gå til innholdet",
+        "site": "Nettsted",
+        "contents": "På denne siden",
+        "language": "Språk",
+        "footer": [
+          "{product} har åpen kildekode. Koden ligger i <a href=\"{repository}\" hreflang=\"en\">kodelageret på GitHub</a> (på engelsk), og dette nettstedet bygges fra mappen <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "De juridiske tekstene finnes bare på engelsk: <a href=\"/terms/\" hreflang=\"en\">Lisenser</a> · <a href=\"/privacy/\" hreflang=\"en\">Personvern</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Dette nettstedet bruker ingen informasjonskapsler, teller ikke besøk og kjører ingen skript."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Et knallgrønt torgbord sett ovenfra. Mellom lime, basilikum, asparges, salat og en reddik er det fem koder: en strekkode på klistremerket til limefruktene, en QR-kode på en etikett for pesto, en Data Matrix på et rødt kort for basilikum, og enda en strekkode og en Aztec-kode på en kvittering."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Innrammet konsertplakat på en våt vegg med lilla fliser om natten, med en stor QR-kode til billetter."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Rosa kremeske med en mørk Data Matrix-kode ved siden av en tube, en åpen krukke med krem og en peon."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "En kald brusboks på en rød flate mellom halve blodappelsiner og is, med en strekkode på etiketten."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "En etikett for pesto med en QR-kode og en kvittering med en strekkode på et grønt torgbord."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Vinduet til utvidelsen ved siden av en konsertplakat: Det viser nettadressen fra QR-koden på plakaten og en knapp som kopierer teksten."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "En gul pakke sett ovenfra, lukket med blå teip. På etiketten er det en blå QR-kode og strekkoden STOCK-4827, og ved siden av står en kasse sitroner."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "En gul pakke med en QR-kode og en strekkode, et spørsmål om kodene og de to verdiene som verktøyet scan_image svarte med."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Et hvitt skilt med en stor blå QR-kode på en turkis gallerivegg, ved siden av en buet skulptur i rødt, gult og blått."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Utvidelsen viser et bilde av et torgbord til venstre og de fem kodene den fant til høyre, hver med format og tekst."
         }
       }
     },
@@ -1118,6 +1271,82 @@
         "report": {
           "src": "/assets/report.webp",
           "alt": "Η επέκταση δείχνει αριστερά τη φωτογραφία ενός πάγκου λαϊκής και δεξιά τους πέντε κωδικούς που βρήκε, τον καθένα με τη μορφή και το κείμενό του."
+        }
+      }
+    },
+    "bg": {
+      "name": "Български",
+      "locale": "bg_BG",
+      "regions": [
+        "bg-BG"
+      ],
+      "product": "Четец за QR кодове и баркодове",
+      "card": "/assets/card.jpg",
+      "card_alt": "Яркозелена пазарна маса, гледана отгоре. Сред лайм, босилек, аспержи, салата и репичка има пет кода: баркод на стикера на лайма, QR код на етикет за песто, Data Matrix на червена картичка за босилек, още един баркод и код Aztec на касова бележка.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Демо (EN)",
+        "button": "Опитайте демото (на английски)",
+        "note": " (на английски)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (на английски)"
+      },
+      "words": {
+        "skip": "Към съдържанието",
+        "site": "Сайт",
+        "contents": "На тази страница",
+        "language": "Език",
+        "footer": [
+          "{product} е с отворен код. Кодът е в <a href=\"{repository}\" hreflang=\"en\">хранилището в GitHub</a> (на английски), а този сайт се създава от папката <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Правните текстове са само на английски: <a href=\"/terms/\" hreflang=\"en\">Лицензи</a> · <a href=\"/privacy/\" hreflang=\"en\">Поверителност</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Този сайт не използва бисквитки, не брои посещенията и не изпълнява скриптове."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Яркозелена пазарна маса, гледана отгоре. Сред лайм, босилек, аспержи, салата и репичка има пет кода: баркод на стикера на лайма, QR код на етикет за песто, Data Matrix на червена картичка за босилек, още един баркод и код Aztec на касова бележка."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Рамкиран плакат за концерт на мокра стена с лилави плочки през нощта, с голям QR код за билети."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Розова кутия за крем с тъмен код Data Matrix, до нея тубичка, отворено бурканче с крем и божур."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Студена кутийка безалкохолно на червена повърхност сред половинки червени портокали и лед, с баркод на етикета."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Етикет за песто с QR код и касова бележка с баркод върху зелена пазарна маса."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Прозорецът на разширението до плакат за концерт: показва адреса, прочетен от QR кода на плаката, и бутон за копиране на текста."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Жълта пратка, гледана отгоре и облепена със синьо тиксо. На етикета има син QR код и баркод STOCK-4827, а до нея има щайга с лимони."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Жълта пратка с QR код и баркод, въпрос за кодовете и двете стойности, които е върнал инструментът scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Бяла табела с голям син QR код на тюркоазена стена в галерия, до извита скулптура в червено, жълто и синьо."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Разширението показва вляво снимка на пазарна маса, а вдясно петте намерени кода, всеки с формата и текста си."
         }
       }
     },
@@ -2127,6 +2356,36 @@
       "description": "Ilmainen viivakoodinlukija ja QR-koodinlukija avoimella lähdekoodilla. Lukee koodit valokuvasta, kuvakaappauksesta tai etiketistä selaimessa ja sovelluksessasi."
     },
     {
+      "source": "pages/nb/home.html",
+      "path": "nb/index.html",
+      "url": "/nb/",
+      "group": "home",
+      "lang": "nb",
+      "nav": "Forside",
+      "title": "Strekkodeleser og QR-kodeleser, helt gratis",
+      "description": "Gratis strekkodeleser og QR-kodeleser med åpen kildekode. Leser koder på et bilde, et skjermbilde eller en etikett i nettleseren, i editoren og i din egen app."
+    },
+    {
+      "source": "pages/bg/home.html",
+      "path": "bg/index.html",
+      "url": "/bg/",
+      "group": "home",
+      "lang": "bg",
+      "nav": "Начало",
+      "title": "Сканиране на QR код и баркод безплатно",
+      "description": "Безплатно сканиране на QR код и баркод от снимка, екранна снимка или етикет. С отворен код, в браузъра, в редактора и направо във вашето приложение."
+    },
+    {
+      "source": "pages/ms/home.html",
+      "path": "ms/index.html",
+      "url": "/ms/",
+      "group": "home",
+      "lang": "ms",
+      "nav": "Utama",
+      "title": "Scan QR code dan barcode percuma tanpa akaun",
+      "description": "Scan QR code dan barcode percuma dengan pengimbas sumber terbuka. Imbas kod QR daripada foto, tangkapan skrin atau label, dalam pelayar atau aplikasi anda."
+    },
+    {
       "source": "pages/install.html",
       "path": "install/index.html",
       "url": "/install/",
@@ -2404,6 +2663,36 @@
       "nav": "Asennus",
       "title": "Asenna viivakoodinlukija ja QR-koodinlukija",
       "description": "Asenna viivakoodinlukija ja QR-koodinlukija yhdellä komennolla: Homebrew, Scoop, Docker, pip, npm tai Cargo. Kokeile sitä heti kuvaan, jossa on kaksi koodia."
+    },
+    {
+      "source": "pages/nb/install.html",
+      "path": "nb/installer-strekkodeleser/index.html",
+      "url": "/nb/installer-strekkodeleser/",
+      "group": "install",
+      "lang": "nb",
+      "nav": "Installering",
+      "title": "Installer strekkodeleser og QR-kodeleser",
+      "description": "Installer strekkodeleseren og QR-kodeleseren med én kommando: Homebrew, Scoop, Docker, pip, npm eller Cargo. Prøv den så på et bilde av en pakke med to koder."
+    },
+    {
+      "source": "pages/bg/install.html",
+      "path": "bg/instalirane-na-barkod-chetets/index.html",
+      "url": "/bg/instalirane-na-barkod-chetets/",
+      "group": "install",
+      "lang": "bg",
+      "nav": "Инсталиране",
+      "title": "Инсталиране на баркод четец и QR четец",
+      "description": "Инсталирайте баркод четец и QR четец с една команда: Homebrew, Scoop, Docker, pip, npm или Cargo. После го пробвайте със снимка на пратка с два кода."
+    },
+    {
+      "source": "pages/ms/install.html",
+      "path": "ms/pasang-barcode-scanner/index.html",
+      "url": "/ms/pasang-barcode-scanner/",
+      "group": "install",
+      "lang": "ms",
+      "nav": "Pasang",
+      "title": "Pasang barcode scanner dan pengimbas kod QR",
+      "description": "Pasang barcode scanner dan pengimbas kod QR dengan satu arahan: Homebrew, Scoop, Docker, pip, npm atau Cargo. Kemudian cuba pada foto bungkusan dengan dua kod."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -2741,6 +3030,42 @@
       "poster_alt": "Keltainen paketti ylhäältä kuvattuna, suljettu sinisellä teipillä. Etiketissä on sininen QR-koodi ja viivakoodi STOCK-4827, vieressä laatikollinen sitruunoita."
     },
     {
+      "source": "pages/nb/canva.html",
+      "path": "nb/skanne-qr-kode-canva/index.html",
+      "url": "/nb/skanne-qr-kode-canva/",
+      "group": "canva",
+      "lang": "nb",
+      "nav": "Canva-veiledning",
+      "title": "Skanne QR-kode og strekkode fra bilde i Canva",
+      "description": "Skanne en QR-kode og en strekkode fra et bilde i Canva-designet ditt, og sammenligne teksten med riktig varenummer. Med et bilde av en pakke å øve deg på.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "En gul pakke sett ovenfra, lukket med blå teip. På etiketten er det en blå QR-kode og strekkoden STOCK-4827, og ved siden av står en kasse sitroner."
+    },
+    {
+      "source": "pages/bg/canva.html",
+      "path": "bg/skanirane-na-qr-kod-canva/index.html",
+      "url": "/bg/skanirane-na-qr-kod-canva/",
+      "group": "canva",
+      "lang": "bg",
+      "nav": "Ръководство за Canva",
+      "title": "Сканиране на QR код и баркод в дизайн на Canva",
+      "description": "Сканиране на QR код и баркод от изображение във вашия дизайн в Canva и сравняване на текста с правилния артикулен номер. Със снимка на пратка за упражнение.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Жълта пратка, гледана отгоре и облепена със синьо тиксо. На етикета има син QR код и баркод STOCK-4827, а до нея има щайга с лимони."
+    },
+    {
+      "source": "pages/ms/canva.html",
+      "path": "ms/imbas-kod-qr-canva/index.html",
+      "url": "/ms/imbas-kod-qr-canva/",
+      "group": "canva",
+      "lang": "ms",
+      "nav": "Panduan Canva",
+      "title": "Cara imbas kod QR dan kod bar dalam Canva",
+      "description": "Cara imbas kod QR dan kod bar daripada gambar dalam reka bentuk Canva anda, dan bandingkan teksnya dengan nombor item yang betul. Ada foto untuk berlatih.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Bungkusan kuning dilihat dari atas, ditutup dengan pita pelekat biru. Pada labelnya ada kod QR biru dan kod bar STOCK-4827, dan di sebelahnya sekotak lemon."
+    },
+    {
       "source": "pages/support.html",
       "path": "support/index.html",
       "url": "/support/",
@@ -3018,6 +3343,36 @@
       "nav": "Ohjeet",
       "title": "Skannaa QR-koodi kuvasta: ohjeet ja ratkaisut",
       "description": "Näin skannaat QR-koodin kuvasta: tiedostomuodot ja koot, monta koodia samassa kuvassa, koodit joita ei voi lukea, virheilmoitukset ja paikka kysymyksille."
+    },
+    {
+      "source": "pages/nb/support.html",
+      "path": "nb/skanne-qr-kode-fra-bilde/index.html",
+      "url": "/nb/skanne-qr-kode-fra-bilde/",
+      "group": "support",
+      "lang": "nb",
+      "nav": "Hjelp",
+      "title": "Skanne QR-kode fra bilde: hjelp og løsninger",
+      "description": "Hjelp til å skanne en QR-kode fra et bilde: filformater og størrelser, flere koder på samme bilde, koder som ikke lar seg lese, feilmeldinger og spørsmål."
+    },
+    {
+      "source": "pages/bg/support.html",
+      "path": "bg/skanirane-na-qr-kod-ot-snimka/index.html",
+      "url": "/bg/skanirane-na-qr-kod-ot-snimka/",
+      "group": "support",
+      "lang": "bg",
+      "nav": "Помощ",
+      "title": "Сканиране на QR код от снимка: помощ и съвети",
+      "description": "Помощ за сканиране на QR код от снимка: формати и размери на файловете, няколко кода наведнъж, кодове, които не се разчитат, съобщения за грешки и въпроси."
+    },
+    {
+      "source": "pages/ms/support.html",
+      "path": "ms/imbas-kod-qr-daripada-gambar/index.html",
+      "url": "/ms/imbas-kod-qr-daripada-gambar/",
+      "group": "support",
+      "lang": "ms",
+      "nav": "Bantuan",
+      "title": "Cara imbas kod QR daripada gambar: bantuan",
+      "description": "Cara imbas kod QR daripada gambar: format dan saiz fail, beberapa kod dalam satu gambar, kod yang tidak dapat dibaca, mesej ralat dan tempat untuk bertanya."
     },
     {
       "source": "pages/terms.html",
@@ -4025,6 +4380,46 @@
     "https://qrcode-ai.com/fi-FI/viivakoodinlukija/cli": "QR Code AI guide in Finnish. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/fi-FI/qr-koodinlukija/docker": "QR Code AI guide in Finnish. HTTP 200 without a redirect, read on 24 December 2026",
     "https://addons.mozilla.org/fi/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
-    "https://fi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
+    "https://fi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO": "QR Code AI home page in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner": "QR Code AI QR code scanner in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/strekkodeleser": "QR Code AI barcode scanner in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/app": "QR Code AI QR code phone app page in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/strekkodeleser/app": "QR Code AI barcode phone app page in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/lag-qr-kode": "QR Code AI QR code generator in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/strekkodegenerator": "QR Code AI barcode generator in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations": "QR Code AI index of the QR code guides in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/strekkodeleser/integrations": "QR Code AI index of the barcode guides in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/cli": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/strekkodeleser/cli": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/no-NO/qr-kodeskanner/docker": "QR Code AI guide in Norwegian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/nb-NO/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://nb.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG": "QR Code AI home page in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80": "QR Code AI QR code scanner in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80": "QR Code AI barcode scanner in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app": "QR Code AI QR code phone app page in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app": "QR Code AI barcode phone app page in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/%D1%81%D1%8A%D0%B7%D0%B4%D0%B0%D0%B9%D1%82%D0%B5-qr-%D0%BA%D0%BE%D0%B4": "QR Code AI QR code generator in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80": "QR Code AI barcode generator in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations": "QR Code AI index of the QR code guides in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations": "QR Code AI index of the barcode guides in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/cli": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/cli": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/docker": "QR Code AI guide in Bulgarian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://bg.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY": "QR Code AI home page in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr": "QR Code AI QR code scanner in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar": "QR Code AI barcode scanner in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/app": "QR Code AI QR code phone app page in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/app": "QR Code AI barcode phone app page in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/qr-code-generator": "QR Code AI QR code generator in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/penjana-kod-bar": "QR Code AI barcode generator in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations": "QR Code AI index of the QR code guides in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations": "QR Code AI index of the barcode guides in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/cli": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/cli": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/docker": "QR Code AI guide in Malay. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
   }
 }

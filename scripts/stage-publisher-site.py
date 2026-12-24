@@ -114,7 +114,9 @@ ENGLISH = "en"
 ENGLISH_WORDS = {"the", "and", "with", "your", "from", "this", "that", "are", "is", "of", "for", "you", "it", "its",
                  "which", "how", "can", "each", "when", "what", "to", "be", "if", "into", "every", "has", "not"}
 # The words above that another language writes the same way: they prove nothing in its texts.
-SHARED_WITH_ENGLISH = {"nl": {"is", "of"}, "pl": {"to"}, "vi": {"to"}}
+SHARED_WITH_ENGLISH = {"af": {"is", "of"}, "ca": {"has"}, "cs": {"to"}, "da": {"for", "to"}, "hu": {"be", "is"}, "lt": {"to"},
+                       "nb": {"for", "to"}, "nl": {"is", "of"}, "pl": {"to"}, "ro": {"are"}, "sk": {"to"}, "sl": {"to"},
+                       "sr": {"to"}, "vi": {"to"}}
 LONGEST_ENGLISH_NAME = 8  # words in one element marked lang="en" on a page of another language
 VOID_TAGS = {"area", "br", "col", "hr", "img", "link", "meta", "wbr"}
 INLINE_TAGS = {"a", "abbr", "b", "bdi", "br", "cite", "em", "i", "img", "kbd", "small", "span", "strong", "sub", "sup", "wbr"}
