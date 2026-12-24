@@ -27,16 +27,30 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 | Language | Address |
 | --- | --- |
 | English | <https://qrcode-barcode-scanner.streamlit.app/?lang=en> |
-| Français | <https://qrcode-barcode-scanner.streamlit.app/?lang=fr> |
+| Bahasa Indonesia | <https://qrcode-barcode-scanner.streamlit.app/?lang=id> |
 | Deutsch | <https://qrcode-barcode-scanner.streamlit.app/?lang=de> |
 | Español | <https://qrcode-barcode-scanner.streamlit.app/?lang=es> |
-| Português (Brasil) | <https://qrcode-barcode-scanner.streamlit.app/?lang=pt-br> |
+| Français | <https://qrcode-barcode-scanner.streamlit.app/?lang=fr> |
 | Italiano | <https://qrcode-barcode-scanner.streamlit.app/?lang=it> |
+| Nederlands | <https://qrcode-barcode-scanner.streamlit.app/?lang=nl> |
+| Polski | <https://qrcode-barcode-scanner.streamlit.app/?lang=pl> |
+| Português (Brasil) | <https://qrcode-barcode-scanner.streamlit.app/?lang=pt-br> |
+| Svenska | <https://qrcode-barcode-scanner.streamlit.app/?lang=sv> |
+| Tiếng Việt | <https://qrcode-barcode-scanner.streamlit.app/?lang=vi> |
+| Türkçe | <https://qrcode-barcode-scanner.streamlit.app/?lang=tr> |
+| Русский | <https://qrcode-barcode-scanner.streamlit.app/?lang=ru> |
+| العربية | <https://qrcode-barcode-scanner.streamlit.app/?lang=ar> |
+| ไทย | <https://qrcode-barcode-scanner.streamlit.app/?lang=th> |
+| 한국어 | <https://qrcode-barcode-scanner.streamlit.app/?lang=ko> |
 | 日本語 | <https://qrcode-barcode-scanner.streamlit.app/?lang=ja> |
+| 简体中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-cn> |
+| 繁體中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-tw> |
 
 Without `?lang=`, the page takes the language of your browser, and English when it does not speak it. The menu at the top right changes the language and writes it in the address, so the link you share opens in the same one.
 
-Each language has its own parcel, concert poster, menu card, museum panel and market table: the words on them are translated, and their QR codes open a page of QR Code AI in that language. The four other pictures are the same everywhere, and the page says in its language what each one is.
+German, Spanish, French, Italian, Japanese and Portuguese have their own parcel, concert poster, menu card, museum panel and market table: the words on them are translated, and their QR codes open a page of QR Code AI in that language. The twelve languages added after them show the English photos for now. The four other pictures are the same everywhere, and the page says in its language what each picture holds.
+
+Arabic is mirrored: the page reads from right to left, while code, web addresses and the report keep their order from left to right.
 
 ## Run it on your machine
 
@@ -109,7 +123,15 @@ To add this scan to your own Python program, follow the [QR code scanner Python 
 | [`page_content.py`](page_content.py) | The list of languages, the pictures under the scanner and the assistants of Ask AI |
 | [`.streamlit/config.toml`](.streamlit/config.toml) | The light and dark colours, the 8 MB upload limit, and no usage statistics on your own machine |
 
-To change a sentence, edit it in each file of `texts/`. To add a language, copy `texts/en.json` under the name of the language, such as `nl.json`, translate it, then add its name to `LANGUAGES` and its banner to `BANNERS` in `page_content.py`. Its five translated pictures go in `docs/assets/scenes/nl/`. The tests name each text that is missing, unused or still in English, and each link that leads to another language.
+To change a sentence, edit it in each file of `texts/`.
+
+To add a language:
+
+1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, `one`, `few` and `many` in Polish and Russian, five forms in Arabic. `plural` in `page_content.py` chooses between them.
+2. In `page_content.py`, add its name to `LANGUAGES` and its banner to `BANNERS`. `shared("da-DK")` is the English banner with a link to the home page in that language. A language written from right to left also goes in `RIGHT_TO_LEFT`.
+3. When it has its five translated pictures, put them in `docs/assets/scenes/da/` and add the language to `PHOTOS` in `scan_view.py`. Until then, it shows the English ones.
+
+The tests name each text that is missing, unused or still in English, and each link that leads to another language.
 
 The tests drive the page as a visitor would, in every language:
 

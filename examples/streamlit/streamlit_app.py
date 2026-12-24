@@ -51,12 +51,19 @@ def picture(item: page.Picture, alt: str = "") -> None:
     st.image(item.url(DARK), alt=alt or item.alt, link=item.link, width="stretch")
 
 
-# Smaller titles and two families in a row on a phone. A Japanese title breaks between two words only.
+# Smaller titles and two families in a row on a phone. A Japanese title breaks between two words only, and
+# so does every Korean sentence. In Arabic the page is mirrored, and what a program reads stays as it is.
 PAGE_STYLE = """<style>
 [data-testid="stMainBlockContainer"] { padding-top: 4rem; }
 [data-testid="stMainBlockContainer"] :is(h1, h3) { text-wrap-style: balance; }
 [data-testid="stMainBlockContainer"] p { text-wrap-style: pretty; }
-:lang(ja) :is(h1, h3, .st-key-families strong) { word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja) :is(h1, h3, .st-key-families strong), :lang(ko) [data-testid="stMainBlockContainer"] :is(h1, h3, p) {
+  word-break: keep-all; overflow-wrap: anywhere; }
+[dir="rtl"] [data-testid="stElementContainer"] { text-align: start; }
+[dir="rtl"] :is(code, pre, [data-testid="stCode"], [data-testid="stJson"], [data-testid="stDataFrame"]) {
+  direction: ltr; unicode-bidi: isolate; text-align: left; }
+[dir="rtl"] .st-key-language [role="group"] { direction: ltr; }
+[dir="rtl"] [data-testid="stExpander"] summary [data-testid="stIconMaterial"] { transform: scaleX(-1); }
 @media (max-width: 640px) {
   [data-testid="stMainBlockContainer"] h1 { font-size: 2rem; }
   [data-testid="stMainBlockContainer"] h3 { font-size: 1.4rem; }
@@ -103,7 +110,8 @@ def choose_language() -> None:
 def language_menu() -> None:
     """The languages, each under its own name, at the top right of the page."""
     # The browser, screen readers and translators read the language of the page from its root element.
-    st.html(f"{PAGE_STYLE}<script>document.documentElement.lang = {json.dumps(LANGUAGE)}</script>",
+    root = {"lang": page.texts_name(LANGUAGE), "dir": "rtl" if LANGUAGE in page.RIGHT_TO_LEFT else "ltr"}
+    st.html(f"{PAGE_STYLE}<script>Object.assign(document.documentElement, {json.dumps(root)})</script>",
             unsafe_allow_javascript=True)
     st.session_state.language = LANGUAGE
     with st.container(horizontal=True, horizontal_alignment="right"):
@@ -254,7 +262,7 @@ def show_scan(name: str, data: bytes | None, profile: str, budget: int,
     found = len(report["detections"])
     with codes:
         if found:
-            st.success(say("found_one" if found == 1 else "found_many", count=number(found), name=name),
+            st.success(WORDS["found"][page.plural(LANGUAGE, found)].format(count=number(found), name=name),
                        icon=":material/check_circle:")
             code_cards(report)
         else:

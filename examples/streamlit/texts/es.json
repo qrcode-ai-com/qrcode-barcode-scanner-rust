@@ -60,8 +60,10 @@
   "upload_wait": "Elige una imagen para leer.",
   "reading": "Leyendo los códigos…",
   "sample_name": "«{label}»",
-  "found_one": "{count} código encontrado en {name}.",
-  "found_many": "{count} códigos encontrados en {name}.",
+  "found": {
+    "one": "{count} código encontrado en {name}.",
+    "other": "{count} códigos encontrados en {name}."
+  },
   "nothing": "No hay ningún código QR ni código de barras en esta imagen.",
   "nothing_help": "¿Tú sí ves un código? Las [preguntas frecuentes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md#preguntas-frecuentes) explican por qué un código no se lee y cómo repetir la foto.",
   "cut": "El límite de tiempo ha detenido la lectura y pueden faltar códigos. Auméntalo en «{options}».",

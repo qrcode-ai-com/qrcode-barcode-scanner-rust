@@ -40,6 +40,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 ENTRYPOINT = "examples/streamlit/streamlit_app.py"
 TESTS = "examples/streamlit/tests"
 TEXTS = ROOT / "examples/streamlit/texts"
+# The country of a language, when it does not have the same two letters.
+COUNTRY = {"ar": "AE", "en": "US", "ja": "JP", "ko": "KR", "sv": "SE", "vi": "VN"}
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
 
@@ -133,9 +135,11 @@ def check_languages(port):
         name = path.stem
         words = json.loads(path.read_text(encoding="utf-8"))
         # The website adds a country: fr is fr-FR, pt-BR is itself, and English is en-US.
-        [site] = [one for one in pages if one == name or one in ("en-US", "fr-FR", "de-DE", "es-ES", "it-IT", "ja-JP")
-                  and one.split("-")[0] == name]
-        scenes = ROOT / "docs/assets/scenes" / ("" if name == "en" else name.lower()) / "scenes.json"
+        site = name if "-" in name else f"{name}-{COUNTRY.get(name, name.upper())}"
+        # A language that has no photos of its own yet shows the English ones.
+        scenes = ROOT / "docs/assets/scenes" / name.lower() / "scenes.json"
+        if not scenes.is_file():
+            scenes = ROOT / "docs/assets/scenes/scenes.json"
         [parcel] = [scene for scene in json.loads(scenes.read_text(encoding="utf-8"))["scenes"]
                     if scene["name"] == "parcel"]
         for query, locale in ((f"lang={name.lower()}", "en-US"), ("", site)):

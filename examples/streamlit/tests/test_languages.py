@@ -19,9 +19,16 @@ ROOT = APP.parents[1]
 TRANSLATED = [code for code in page.LANGUAGES if code != "en"]
 TEXTS = {code: page.texts(code) for code in page.LANGUAGES}
 # How the website writes the same languages, and how a text says that a page of ours is in English.
-SITE = {"en": "en-US", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "pt-br": "pt-BR", "it": "it-IT", "ja": "ja-JP"}
-IN_ENGLISH = {"fr": "(en anglais)", "de": "(auf Englisch)", "es": "(en inglés)", "pt-br": "(em inglês)",
-              "it": "(in inglese)", "ja": "（英語）"}
+SITE = {"en": "en-US", "id": "id-ID", "de": "de-DE", "es": "es-ES", "fr": "fr-FR", "it": "it-IT", "nl": "nl-NL",
+        "pl": "pl-PL", "pt-br": "pt-BR", "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "ru": "ru-RU", "ar": "ar-AE",
+        "th": "th-TH", "ko": "ko-KR", "ja": "ja-JP", "zh-cn": "zh-CN", "zh-tw": "zh-TW"}
+IN_ENGLISH = {"id": "(dalam bahasa Inggris)", "de": "(auf Englisch)", "es": "(en inglés)", "fr": "(en anglais)",
+              "it": "(in inglese)", "nl": "(in het Engels)", "pl": "(po angielsku)", "pt-br": "(em inglês)",
+              "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)", "ru": "(на английском)",
+              "ar": "(بالإنجليزية)", "th": "(ภาษาอังกฤษ)", "ko": "(영어)", "ja": "（英語）", "zh-cn": "（英文）",
+              "zh-tw": "（英文）"}
+# The languages with a front page and a banner of their own. The others link the English page, and say so.
+WITH_README = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
 NINE = json.loads((ROOT / "scripts" / "site-pages.json").read_text(encoding="utf-8"))["languages"]
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
@@ -51,18 +58,26 @@ def read(app):
     return [element.value for element in (*app.markdown, *app.caption)]
 
 
+def scenes_of(code):
+    """What the photos of a page hold, from the file that describes them: its own photos, or the English ones."""
+    folder = scan_view.ASSETS / "scenes" / (code if code in scan_view.PHOTOS else "")
+    return {scene["name"]: scene for scene in json.loads((folder / "scenes.json").read_text(encoding="utf-8"))["scenes"]}
+
+
 # --- the texts -----------------------------------------------------------------------------------
 
 def test_there_is_one_file_for_each_language_of_the_menu():
-    names = {"en": "en", "fr": "fr", "de": "de", "es": "es", "pt-br": "pt-BR", "it": "it", "ja": "ja"}
+    names = {code: {"pt-br": "pt-BR", "zh-cn": "zh-CN", "zh-tw": "zh-TW"}.get(code, code) for code in SITE}
     assert sorted(path.stem for path in page.TEXTS.iterdir()) == sorted(names.values())
-    assert list(names) == list(page.LANGUAGES) == list(SITE) == list(page.BANNERS)
+    assert list(names) == list(page.LANGUAGES) == list(page.BANNERS)
+    assert {code: page.texts_name(code) for code in SITE} == names
 
 
 @pytest.mark.parametrize("code", TRANSLATED)
 def test_every_language_holds_the_texts_of_the_english_file(code):
-    english, texts = (dict(strings(TEXTS[one])) for one in ("en", code))
-    assert list(texts) == list(english), "the same keys, in the same order"
+    # The plural forms are not the same ones in two languages: the next test reads them.
+    english, texts = ({place: text for place, text in strings(TEXTS[one]) if place[0] != "found"} for one in ("en", code))
+    assert list(TEXTS[code]) == list(TEXTS["en"]) and list(texts) == list(english), "the same keys, in the same order"
     for place, text in texts.items():
         # The sign between thousands is a space in French, and nothing where four digits stand together.
         assert text.strip() or place == ("thousands",), place
@@ -71,6 +86,24 @@ def test_every_language_holds_the_texts_of_the_english_file(code):
         # A name can be the same in two languages. A sentence cannot: it was left in English.
         if len(english[place].split()) > 4 and place[0] != "families":
             assert text != english[place], place
+
+
+def test_a_number_of_codes_takes_the_plural_of_the_language():
+    """Each form the page can ask for is in the texts, and no other. The numbers are those of Unicode's rules."""
+    for code, texts in TEXTS.items():
+        assert set(texts["found"]) == {page.plural(code, count) for count in range(1, 200)}, code
+        for form, text in texts["found"].items():
+            # Arabic writes one and two with the noun alone.
+            values = {name for _, name, *_ in string.Formatter().parse(text) if name}
+            assert values == ({"name"} if code == "ar" and form in ("one", "two") else {"count", "name"}), (code, form)
+    for code, forms in {
+            "en": {1: "one", 2: "other", 11: "other", 21: "other"}, "fr": {1: "one", 2: "other"},
+            "ja": {1: "other", 2: "other"}, "zh-tw": {1: "other", 5: "other"},
+            "pl": {1: "one", 2: "few", 4: "few", 5: "many", 12: "many", 21: "many", 22: "few", 112: "many"},
+            "ru": {1: "one", 2: "few", 5: "many", 11: "many", 14: "many", 21: "one", 24: "few", 111: "many"},
+            "ar": {1: "one", 2: "two", 3: "few", 10: "few", 11: "many", 99: "many", 100: "other", 102: "other",
+                   103: "few"}}.items():
+        assert {count: page.plural(code, count) for count in forms} == forms, code
 
 
 def test_the_texts_name_what_the_scanner_can_return():
@@ -110,16 +143,24 @@ def test_every_link_leads_to_a_page_in_the_language(code):
             continue
         linked += SITE_LINK.findall(text)
         named += re.findall(r"\[([^\]]+)\]\(https://qrcode-ai\.com/", text)
-        # The only page of ours that these texts link in English says so after its link.
-        in_english = re.findall(r"\]\([^)]*#run-it-on-your-machine\)(.*)", text)
-        assert all(IN_ENGLISH[code] in after for after in in_english), place
-        for address in re.findall(r"\]\((https://(?!qrcode-ai\.com)[^)]+)\)", text):
-            assert f"/docs/readme/README.{page.texts_name(code)}.md" in address or "#run-it-on-your-machine" in address, place
+        for address, after in re.findall(r"\]\((https://(?!qrcode-ai\.com)[^)]+)\)([^\[]*)", text):
+            # A page of ours that exists in English only says so after its link.
+            if f"/docs/readme/README.{page.texts_name(code)}.md" not in address:
+                assert IN_ENGLISH[code] in after, (place, address)
+                assert code not in WITH_README or "#run-it-on-your-machine" in address, (place, address)
     assert set(linked) == set(nine.values()), "the nine pages of the language, and no other"
     assert len(set(named)) == len(named), "each link has its own words"
 
 
-@pytest.mark.parametrize("code", TRANSLATED)
+def test_a_language_without_a_banner_of_its_own_shows_the_english_one_and_leads_to_its_home_page():
+    english = (ROOT / "README.md").read_text(encoding="utf-8")
+    for code in set(TRANSLATED) - set(WITH_README):
+        banner = page.BANNERS[code]
+        assert banner.light in english and banner.dark in english, code
+        assert banner.link == NINE[SITE[code]]["home"], code
+
+
+@pytest.mark.parametrize("code", WITH_README)
 def test_the_readme_of_the_language_has_the_parts_that_are_linked(code):
     name = page.texts_name(code)
     readme = (ROOT / "docs" / "readme" / f"README.{name}.md").read_text(encoding="utf-8")
@@ -149,10 +190,10 @@ def test_an_assistant_opens_with_a_question_in_the_language(code):
 def test_the_page_in_a_language(code):
     """From the title to the last picture: the texts of the language and the codes of its photos."""
     texts, app = TEXTS[code], start(code)
-    folder = scan_view.ASSETS / "scenes" / code
-    scenes = {scene["name"]: scene for scene in json.loads((folder / "scenes.json").read_text(encoding="utf-8"))["scenes"]}
-    assert set(scenes) == {name for name, item in scan_view.SAMPLES.items() if item.translated}
-    assert texts["samples"]["museum"]["alt"] == scenes["museum"]["alt"]
+    scenes, own = scenes_of(code), code in scan_view.PHOTOS
+    translated = {name for name, item in scan_view.SAMPLES.items() if item.translated}
+    assert set(scenes) == translated if own else set(scenes) > translated
+    assert not own or texts["samples"]["museum"]["alt"] == scenes["museum"]["alt"]
     assert app.title[0].value == texts["title"] and app.selectbox(key="language").value == code
     assert [button.label for button in app.button] == [
         *(words["label"] for words in texts["samples"].values()), texts["upload"]]
@@ -169,22 +210,28 @@ def test_the_page_in_a_language(code):
     for name, item in scan_view.SAMPLES.items():
         if name != "parcel":
             app.button(key=f"sample-{name}").click().run()
-        assert not app.exception and item.place(code) == (f"scenes/{code}" if name in scenes else item.folder)
+        assert not app.exception and item.place(code) == (f"scenes/{code}" if own and item.translated else item.folder)
         listed = scan_view.rows(json.loads(app.json[0].value))
         if name == "coffee-without-code":
             assert not listed and [warning.value for warning in app.warning] == [texts["nothing"]]
             assert texts["nothing_help"] in read(app)
             continue
         assert not app.warning, name
-        key = "found_one" if len(listed) == 1 else "found_many"
         label = texts["sample_name"].format(label=texts["samples"][name]["label"])
-        assert app.success[0].value == texts[key].format(count=len(listed), name=label)
+        found = texts["found"][page.plural(code, len(listed))]
+        assert app.success[0].value == found.format(count=len(listed), name=label)
         if name in scenes:
             assert sorted((row["format"], row["text"]) for row in listed) == sorted(
                 (one["symbology"], one["text"]) for one in scenes[name]["codes"])
 
 
-@pytest.mark.parametrize("code", TRANSLATED)
+def test_every_folder_of_translated_photos_is_shown():
+    """A page describes the photos it shows: a new folder needs its descriptions in the texts, then its name here."""
+    assert scan_view.PHOTOS == {folder.parent.name for folder in (scan_view.ASSETS / "scenes").glob("*/scenes.json")}
+    assert scan_view.PHOTOS < set(page.LANGUAGES)
+
+
+@pytest.mark.parametrize("code", sorted(scan_view.PHOTOS))
 def test_the_photos_of_a_language_read_in_the_other_profiles(code):
     folder = scan_view.ASSETS / "scenes" / code
     for scene in json.loads((folder / "scenes.json").read_text(encoding="utf-8"))["scenes"]:
@@ -227,13 +274,26 @@ def wide_png():
 def test_the_address_wins_over_the_browser_and_english_serves_the_others():
     for asked, browser, expected in (
             (None, None, "en"), (None, "en-GB", "en"), (None, "fr-CA", "fr"), (None, "ja", "ja"), (None, "fr_FR", "fr"),
-            (None, "tr-TR", "en"), (None, "de-AT", "de"), (None, "es-419", "es"), (None, "it-CH", "it"),
-            (None, "pt-BR", "pt-br"), (None, "pt-PT", "pt-br"), ("pt-BR", "de-DE", "pt-br"), (None, "zh-CN", "en"),
+            (None, "uk-UA", "en"), (None, "de-AT", "de"), (None, "es-419", "es"), (None, "it-CH", "it"),
+            (None, "pt-BR", "pt-br"), (None, "pt-PT", "pt-br"), ("pt-BR", "de-DE", "pt-br"), (None, "tr-TR", "tr"),
+            (None, "ar", "ar"), (None, "ar-EG", "ar"), (None, "nl-BE", "nl"), (None, "sv-FI", "sv"), (None, "ru-KZ", "ru"),
+            # Chinese: traditional characters in Taiwan, Hong Kong and Macao, simplified ones elsewhere.
+            (None, "zh-CN", "zh-cn"), (None, "zh", "zh-cn"), (None, "zh-SG", "zh-cn"), (None, "zh-Hans-HK", "zh-cn"),
+            (None, "zh-TW", "zh-tw"), (None, "zh-HK", "zh-tw"), (None, "zh-MO", "zh-tw"), (None, "zh-Hant", "zh-tw"),
+            ("zh-tw", "zh-CN", "zh-tw"), ("zh-CN", "zh-TW", "zh-cn"),
             ("ja", "fr-FR", "ja"), ("en", "fr-FR", "en"), ("FR", "ja-JP", "fr"),
-            ("tr", "ja-JP", "ja"), ("", "ja-JP", "ja"), ("../fr", None, "en"), ("english", None, "en")):
+            ("uk", "ja-JP", "ja"), ("tr", "ja-JP", "tr"), ("", "ja-JP", "ja"), ("../fr", None, "en"), ("english", None, "en")):
         assert page.language(asked, browser) == expected, (asked, browser)
     assert start(locale="ja-JP").title[0].value == TEXTS["ja"]["title"]
     assert start("fr", "ja-JP").title[0].value == TEXTS["fr"]["title"]
+
+
+def test_the_page_says_its_language_and_its_direction():
+    """The browser and a screen reader take both from the root of the page. Arabic is written from right to left."""
+    for code, root in (("ar", {"lang": "ar", "dir": "rtl"}), ("zh-tw", {"lang": "zh-TW", "dir": "ltr"}),
+                       ("fr", {"lang": "fr", "dir": "ltr"})):
+        [script] = [element.proto.body for element in start(code).get("html") if "<script>" in element.proto.body]
+        assert f"Object.assign(document.documentElement, {json.dumps(root)})" in script, code
 
 
 def test_the_menu_writes_the_address_and_keeps_what_the_visitor_chose():

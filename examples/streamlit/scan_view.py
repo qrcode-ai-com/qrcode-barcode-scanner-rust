@@ -23,17 +23,20 @@ MAX_BUDGET_MS = 60_000
 UPLOAD_BUDGET_MS = 10_000
 ASSETS = pathlib.Path(__file__).resolve().parents[2] / "docs" / "assets"
 ASSETS_URL = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/"
+# The languages whose words are on photos of their own, each in its folder of docs/assets/scenes. The
+# others show the English photos, described in their language.
+PHOTOS = {"de", "es", "fr", "it", "ja", "pt-br"}
 
 
 class Sample(NamedTuple):
     """One of the repository's pictures: NAME.jpg to scan, NAME-thumb.webp to choose it."""
     name: str
     folder: str = "scenes"
-    translated: bool = False  # its words exist in each language, in a folder of its own
+    translated: bool = False  # its words exist in the languages of PHOTOS, in a folder for each
 
     def place(self, language: str) -> str:
         """The folder that holds the picture for a page in LANGUAGE."""
-        return f"{self.folder}/{language}" if self.translated and language != "en" else self.folder
+        return f"{self.folder}/{language}" if self.translated and language in PHOTOS else self.folder
 
     @property
     def file(self) -> str:

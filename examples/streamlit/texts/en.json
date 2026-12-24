@@ -60,8 +60,10 @@
   "upload_wait": "Choose an image to scan.",
   "reading": "Reading the codes…",
   "sample_name": "“{label}”",
-  "found_one": "{count} code found in {name}.",
-  "found_many": "{count} codes found in {name}.",
+  "found": {
+    "one": "{count} code found in {name}.",
+    "other": "{count} codes found in {name}."
+  },
   "nothing": "No QR code or barcode found in this picture.",
   "nothing_help": "If you can see a code in the picture, read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).",
   "cut": "The time limit stopped the scan, so codes may be missing. Raise it in “{options}”.",

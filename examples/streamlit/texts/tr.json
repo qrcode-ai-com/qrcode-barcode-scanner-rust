@@ -1,0 +1,188 @@
+{
+  "tab_title": "Görselden QR kod ve barkod okuma",
+  "menu": "Dil",
+  "title": "QR kod ve barkod okuyucu",
+  "intro": "Bu QR kod ve barkod okuyucu, bir görseldeki tüm kodları okur. Sayfa, açık kaynaklı okuyucunun Python demosudur. {pick}",
+  "pick": "Bir fotoğraf seçin ve içinde ne olduğunu görün.",
+  "pick_or_upload": "Bir fotoğraf seçip içinde ne olduğunu görün veya kendi görselinizi yükleyin.",
+  "samples": {
+    "parcel": {
+      "label": "Paket",
+      "alt": "Sarı bir masanın üzerinde yukarıdan görülen, kobalt mavisi bantla kapatılmış sarı bir paket. Etiketinde sarı zemin üzerinde mavi bir QR kod ve geniş bir barkod var; yanında açık bir limon kasası duruyor.",
+      "holds": "Bir limon paketinin etiketi. QR kodda QR Code AI’ye giden kısa bir bağlantı, barkodda ise stok numarası var."
+    },
+    "concert": {
+      "label": "Konser",
+      "alt": "Gece, ıslak mor fayanslı bir duvarda çerçeveli bir konser afişi: batan güneşin önünde renkli camdan bir dalga, biletler için büyük bir QR kod ve sokakta pembe neon yansımaları.",
+      "holds": "Sokakta bir konser afişi. “Tickets here” (biletler burada) yazısının yanındaki QR kod, QR kod okuyucuyu açar."
+    },
+    "drink": {
+      "label": "İçecek",
+      "alt": "Mercan kırmızısı bir zeminde, kesilmiş kan portakalları ve buzların arasında yatan soğuk bir içecek kutusu. Etiketinde gülen bir tilki, barkodun yanında yarım bir portakala sarılıyor.",
+      "holds": "Bir kutu kan portakallı gazoz. EAN-13 barkodunda, mağazalardaki ürünlerde olduğu gibi on üç rakam var."
+    },
+    "cafe": {
+      "label": "Kafe",
+      "alt": "Güneşli bir kafe masasında, üzerinde büyük kahverengi bir QR kod olan turuncu bir masa kartı. Yanında sütlü kahve, kruvasan ve kehribar rengi vazoda turuncu bir düğün çiçeği var; kartta “Scan for the menu” yazıyor.",
+      "holds": "Kafe masasında, üzerinde “Scan for the menu” (menü için tarayın) yazan bir kart. QR kodu, QR kod oluşturucuyu açar."
+    },
+    "boarding": {
+      "label": "Uçuş",
+      "alt": "Demo Air’in SUN’dan SEA’ye beyaz ve turuncu biniş kartı; sarı koçanında bir Aztec kodu var. Kart, kobalt mavisi zeminde kırmızı bir pasaport kılıfının üzerinde, kehribar camlı bir güneş gözlüğü ve gök mavisi bir fularla birlikte duruyor.",
+      "holds": "Gerçekte var olmayan bir hava yolunun biniş kartı. Aztec kodunda uçuş ve koltuk numarası var."
+    },
+    "skincare": {
+      "label": "Krem",
+      "alt": "Parlak pembe bir yüzeyde, kâğıt kesme bir şakayıkla süslü, üzerinde koyu renkli kare bir Data Matrix kodu olan uzun, açık pembe bir kozmetik kutusu. Yanında pembe bir tüp, açık bir krem kavanozu ve açmış bir şakayık var.",
+      "holds": "Şakayıklı bir kremin kutusu. Küçük kare kodda ürün numarası ve parti numarası var."
+    },
+    "museum": {
+      "label": "Müze",
+      "alt": "Turkuaz bir galeri duvarında “Room 4” yazan beyaz bir pano. Üzerinde, ortasında QR Code AI logosu bulunan yuvarlak hatlı mavi bir QR kod var; yanında mercan, sarı ve mavi halkalardan oluşan bir heykel duruyor.",
+      "holds": "Müze duvarında, 4 numaralı salonun panosu. Ortasında logo bulunan QR kod, barkod okuyucuyu açar."
+    },
+    "market": {
+      "label": "Pazar",
+      "alt": "Yukarıdan görülen yaprak yeşili bir pazar tezgâhı. Misket limonları, fesleğen, kuşkonmaz, marul ve turpun arasında beş kod var: misket limonu etiketinde bir barkod, pesto etiketinde bir QR kod, kırmızı fesleğen kartında bir Data Matrix, fişte ise ikinci bir barkod ve bir Aztec kodu.",
+      "holds": "Tek görselde beş kod: bir fiyat etiketi, bir askılı etiket, bir kasa kartı ve bir fiş."
+    },
+    "coffee-without-code": {
+      "label": "Kodsuz",
+      "alt": "Güneşli bir kafe masasında sütlü kahve ve kruvasan; görselde hiç kod yok.",
+      "holds": "Bir kahve, bir kruvasan ve okunacak hiçbir şey. Okuyucu, kod bulunamadığını söyler."
+    }
+  },
+  "upload": "Görsel yükle",
+  "upload_label": "PNG, JPEG, WebP veya GIF görseli",
+  "upload_browse": "Dosya seç",
+  "upload_limit": "En fazla {megabytes} MB",
+  "upload_refused": "Bu dosya kabul edilmedi. En fazla {megabytes} MB boyutunda bir PNG, JPEG, WebP veya GIF görseli seçin.",
+  "upload_wait": "Taranacak bir görsel seçin.",
+  "reading": "Kodlar okunuyor…",
+  "sample_name": "“{label}”",
+  "found": {
+    "one": "{name} görselinde {count} kod bulundu.",
+    "other": "{name} görselinde {count} kod bulundu."
+  },
+  "nothing": "Bu görselde QR kod veya barkod bulunamadı.",
+  "nothing_help": "Resimli kılavuzu okuyun: [QR kod veya barkod neden okunmaz](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (İngilizce).",
+  "cut": "Süre sınırı taramayı durdurdu, bu yüzden bazı kodlar eksik olabilir. Sınırı “{options}” bölümünden artırın.",
+  "error_no_image": "Bu dosya, okuyucunun okuyabileceği bir görsel değil. PNG, JPEG, WebP veya GIF dosyası seçin.",
+  "error_dimensions": "Bu görsel çok büyük. Uygulama, kenar başına en fazla {side} piksel ve toplamda en fazla {megapixels} milyon piksel okur.",
+  "error_other": "Bu görsel okunamıyor.",
+  "marked_alt": "Yüklenen görsel; her kod işaretlenmiş ve numaralandırılmış",
+  "marked_caption": "Her kod, bulunduğu yerde işaretlendi.",
+  "no_preview": "Bu görselin önizlemesi burada gösterilemiyor, ancak aşağıdaki rapor eksiksiz.",
+  "formats": {
+    "qr_code": "QR kod",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Web adresi",
+    "wifi": "Wi-Fi ağı",
+    "gs1": "GS1 verileri",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-posta",
+    "sms": "SMS",
+    "tel": "Telefon numarası",
+    "geo": "Konum",
+    "me_card": "Kişi",
+    "v_card": "Kişi",
+    "v_event": "Takvim etkinliği",
+    "crypto": "Ödeme adresi",
+    "text": "Metin"
+  },
+  "fields": {
+    "ssid": "Ağ",
+    "password": "Parola",
+    "security": "Güvenlik",
+    "01": "Ürün numarası (GTIN)",
+    "10": "Parti veya lot",
+    "11": "Üretim tarihi",
+    "15": "Tavsiye edilen tüketim tarihi",
+    "17": "Son kullanma tarihi",
+    "21": "Seri numarası"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Biçim",
+  "column_text": "Metin",
+  "tab_code": "Python kodu",
+  "tab_report": "Tam rapor (JSON)",
+  "tab_options": "Tarama seçenekleri",
+  "code_intro": "Aynı tarama kendi programınızda, `pip install qrcode-barcode-scanner` komutundan sonra:",
+  "report_wait": "Rapor, taramadan sonra burada görünür.",
+  "report_download": "Raporu indir (JSON)",
+  "profile": "Tarama modu",
+  "profiles": {
+    "fast": {
+      "label": "Hızlı (fast)",
+      "help": "Yüklenen görseller içindir, kalite puanını kısmen verir."
+    },
+    "frame": {
+      "label": "En hızlı (frame)",
+      "help": "Kamera görüntüleri içindir, kalite puanı vermez."
+    },
+    "full": {
+      "label": "Ayrıntılı (full)",
+      "help": "En kapsamlı aramayı yapar ve tam kalite puanı verir."
+    }
+  },
+  "budget": "Milisaniye cinsinden süre sınırı",
+  "budget_help": "0 değerinde tarama sonuna kadar sürer.",
+  "samples_only": "Bu sayfa yalnızca kendi örnek fotoğraflarını tarar. Kendi görselinizi okumak için [online QR kod okuyucuyu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) veya [online barkod okuyucuyu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) açın ya da [bu uygulamayı bilgisayarınızda çalıştırın](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (İngilizce).",
+  "note": "QR Code & Barcode Scanner {version}, bu sayfayı sunan bilgisayarda çalışır. Görsel bellekte okunur ve uygulama hiçbir şey saklamaz. Streamlit Community Cloud’da bu bilgisayar, Streamlit’in Amerika Birleşik Devletleri’ndeki bir sunucusudur ve Streamlit sayfanın kullanım istatistiklerini kaydeder.",
+  "banner_alt": "Rust ile yazılmış tek bir motor, bir konser afişindeki QR kodu, bir içecek kutusundaki EAN-13 barkodunu ve bir biniş kartındaki Aztec kodunu okuyor. Rust, Node.js, tarayıcı, Python, Go, PHP ve komut satırı için",
+  "links_title": "Kamerayla tarayın veya denemek için kod oluşturun",
+  "links_camera": "Kamerayla okumak için tarayıcınızda [QR kod okuyucuyu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) veya [barkod okuyucuyu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) açın. Telefonda [QR kod okuyucu uygulamasını](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app) veya [barkod okuyucu uygulamasını](https://qrcode-ai.com/tr-TR/barkod-okuyucu/app) kullanın.",
+  "links_make": "Bildiğiniz bir metinle denemek isterseniz bağlantı, Wi-Fi ağı veya kişi bilgisi içeren bir [QR kod oluşturun](https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma) ya da EAN-13 veya Code 128 için [barkod oluşturucuyu](https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma) kullanın. Ardından sonucu burada okunan metinle karşılaştırın.",
+  "links_more": "Okuyucuyu sitenize veya programınıza eklemek için [QR kod okuyucu kılavuzlarına](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations) ve [barkod okuyucu kılavuzlarına](https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations) bakın. Okuyucuyu ve bu araçları [QR Code AI](https://qrcode-ai.com/tr-TR) geliştiriyor.",
+  "ask_title": "Yapay zekâya sorun",
+  "ask_note": "ChatGPT, Claude, Grok ve Perplexity bu uygulamayla ilgili bir soruyla açılır. Gemini, Copilot, DeepSeek, Meta AI ve Qwen için aşağıdaki metni yapıştırın. Oturum açmanız istenebilir. Yanıtı belgelerle karşılaştırın.",
+  "ask_open": "Soruyu düz metin olarak kopyalayın",
+  "prompt": "Bu Streamlit uygulamasını bilgisayarımda nasıl çalıştırır ve kendi görsellerime nasıl uyarlarım? Uygulama, QR Code AI’ın açık kaynaklı okuyucusu QR Code & Barcode Scanner’ın Python demosu. Verilen bağlam (kaynaklardan doğrulayın): Uygulama, bir görseldeki tüm QR kodları ve barkodları okur, her kodu görselin yanında gösterir, motorun ölçtüğü yerde çerçeveler ve tam raporu verir. Görsel, uygulamanın sunucusunda bellekte okunur ve hiçbir şey saklanmaz. Önce aşağıdaki herkese açık sayfaları okuyun ve kaynak gösterin; bir sayfaya ulaşılamıyorsa veya bir bilgi doğrulanamıyorsa bunu söyleyin. Bana çalışan en kısa örneği ve görmem gereken çıktıyı, ardından sınırları ve lisansı verin. Kurulum komutu, ölçüm sonucu veya karşılaştırma uydurmayın. Türkçe yanıtlayın. Herkese açık kaynaklar: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/tr-TR/qr-kod-okuyucu https://qrcode-ai.com/tr-TR/barkod-okuyucu",
+  "steps_title": "Nasıl çalışır?",
+  "steps": [
+    {
+      "title": "Paketi kurun",
+      "text": "`pip install qrcode-barcode-scanner`, okuma motorunu Python programınıza ekler."
+    },
+    {
+      "title": "Bir görsel verin",
+      "text": "`scan()` işlevine bir dosya, `scan_frame()` işlevine ise bir kamera karesi verin."
+    },
+    {
+      "title": "Raporu okuyun",
+      "text": "Her kodun biçimi, tam metni ve görseldeki yeri yazar."
+    }
+  ],
+  "steps_text": "Uygulama, görselin baytlarını sunucudaki Python programının içinde çalışan motora verir, ardından işaretleri rapora göre çizer.",
+  "returns_title": "Ne elde edersiniz?",
+  "returns_text": "Fotoğrafın tamamı için tek bir rapor. Her kodun biçimi, tam metni ve motorun ölçtüğü yeri bu raporda yazar.",
+  "formats_title": "Okuduğu QR kod ve barkod türleri",
+  "families": {
+    "qr": {
+      "label": "QR",
+      "text": "QR kod, Micro QR, dikdörtgen Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Matris ve yığılmış kodlar",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Perakende",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Diğer barkodlar",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Bir görseldeki farklı biçimlerde kodlar tek bir raporda toplanır. [Desteklenen biçimlerin listesi](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (İngilizce), her birinin bilinen sınırlarını belirtir.",
+  "runtimes_title": "Aynı okuyucu, kendi programlama dilinizde",
+  "runtimes_text": "Rust, Node.js, tarayıcı ve Python paketleri motoru içerir. Go ve PHP paketlerinde kod çözücü yoktur: her biri `qrscan` komutunu çalıştırır ve raporunu size verir. Tüm kurulum yolları [okuyucunun kod deposunda](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (İngilizce) listelenir.",
+  "thousands": "."
+}

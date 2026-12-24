@@ -60,8 +60,9 @@
   "upload_wait": "読み取る画像を選んでください。",
   "reading": "コードを読み取っています…",
   "sample_name": "「{label}」",
-  "found_one": "{name}から{count}個のコードを読み取りました。",
-  "found_many": "{name}から{count}個のコードを読み取りました。",
+  "found": {
+    "other": "{name}から{count}個のコードを読み取りました。"
+  },
   "nothing": "この画像からは、QRコードもバーコードも見つかりませんでした。",
   "nothing_help": "コードが写っているのに見つからないときは、[よくある質問](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#よくある質問)で、読み取れない原因と写真の撮り直し方を確認できます。",
   "cut": "制限時間になったため、読み取りを途中で止めました。見つかっていないコードがあるかもしれません。「{options}」で制限時間を延ばしてください。",
