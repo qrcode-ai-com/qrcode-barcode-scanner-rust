@@ -65,7 +65,7 @@
     "other": "{count} Codes in {name} gefunden."
   },
   "nothing": "In diesem Bild ist weder ein QR-Code noch ein Barcode zu finden.",
-  "nothing_help": "Du siehst doch einen Code? Die [häufigen Fragen](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md#häufige-fragen) erklären, woran es liegt und wie das nächste Foto gelingt.",
+  "nothing_help": "Du siehst doch einen Code? Die [häufigen Fragen](questions) erklären, woran es liegt und wie das nächste Foto gelingt.",
   "cut": "Das Zeitlimit hat den Scan beendet, es können Codes fehlen. Erhöhe es unter „{options}“.",
   "error_no_image": "Diese Datei ist kein Bild, das der Scanner lesen kann. Wähle eine Datei im Format PNG, JPEG, WebP oder GIF.",
   "error_dimensions": "Dieses Bild ist zu groß. Die App liest bis zu {side} Pixel pro Seite und insgesamt {megapixels} Millionen Pixel.",
@@ -134,7 +134,7 @@
   "budget": "Zeitlimit in Millisekunden",
   "budget_help": "Mit 0 läuft der Scan bis zum Ende.",
   "samples_only": "Diese Seite liest nur ihre Beispielfotos. Für ein eigenes Bild öffnest du den [QR-Code-Scanner im Browser](https://qrcode-ai.com/de-DE/qr-code-scanner) oder den [Online-Barcode-Scanner](https://qrcode-ai.com/de-DE/barcode-scanner), oder du [startest diese App auf deinem Computer](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (auf Englisch).",
-  "note": "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) {version} läuft auf dem Rechner, der diese Seite ausliefert. Das Bild wird im Arbeitsspeicher gelesen, die App speichert nichts. Auf der Streamlit Community Cloud ist das ein Server von Streamlit in den USA, und Streamlit erfasst Nutzungsstatistiken der Seite.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} läuft auf dem Rechner, der diese Seite ausliefert. Das Bild wird im Arbeitsspeicher gelesen, die App speichert nichts. Auf der Streamlit Community Cloud ist das ein Server von Streamlit in den USA, und Streamlit erfasst Nutzungsstatistiken der Seite.",
   "banner_alt": "Eine einzige Engine in Rust liest den QR-Code eines Konzertplakats, den EAN-13-Barcode einer Getränkedose und den Aztec-Code einer Bordkarte, für Rust, Node.js, den Browser, Python, Go, PHP und die Kommandozeile",
   "links_title": "Mit der Kamera scannen oder einen Code zum Testen erstellen",
   "links_camera": "Mit der Kamera liest du einen Code direkt im Browser: mit dem [QR-Code-Scanner](https://qrcode-ai.com/de-DE/qr-code-scanner) oder dem [Barcode-Scanner](https://qrcode-ai.com/de-DE/barcode-scanner). Für das Handy gibt es die [App zum QR-Code-Scannen](https://qrcode-ai.com/de-DE/qr-code-scanner/app) und die [Barcode-Scanner-App](https://qrcode-ai.com/de-DE/barcode-scanner/app).",
@@ -181,8 +181,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "In einem Bild dürfen verschiedene Formate vorkommen: Alle Codes stehen dann in einem Bericht. Wo die Grenzen liegen, sagt der Abschnitt [Unterstützte Formate](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md#unterstützte-formate) der Dokumentation.",
+  "formats_text": "In einem Bild dürfen verschiedene Formate vorkommen: Alle Codes stehen dann in einem Bericht. Wo die Grenzen liegen, sagt der Abschnitt [Unterstützte Formate](supported) der Dokumentation.",
   "runtimes_title": "Dieselbe Engine in anderen Sprachen",
-  "runtimes_text": "Die Pakete für Rust, Node.js, den Browser und Python enthalten die Engine. Die Pakete für Go und PHP haben keinen eigenen Decoder: Sie starten `qrscan` und geben dir den Bericht zurück. Alle Installationswege stehen in der [deutschen Beschreibung des Scanners](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md).",
+  "runtimes_text": "Die Pakete für Rust, Node.js, den Browser und Python enthalten die Engine. Die Pakete für Go und PHP haben keinen eigenen Decoder: Sie starten `qrscan` und geben dir den Bericht zurück. Alle Installationswege stehen in der [deutschen Beschreibung des Scanners](repository).",
   "thousands": "."
 }

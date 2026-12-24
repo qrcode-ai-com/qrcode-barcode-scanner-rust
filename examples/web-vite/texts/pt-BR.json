@@ -5,7 +5,8 @@
     "name": "Português (Brasil)",
     "site": "pt-BR",
     "og": "pt_BR",
-    "label": "Idioma"
+    "label": "Idioma",
+    "more": "Mais idiomas"
   },
   "links": {
     "home": "https://qrcode-ai.com/pt-BR",
@@ -40,7 +41,7 @@
       "[Leitor de código de barras](bc_scanner)",
       "[Integrações](qr_guides)",
       "[Pacotes](#packages)",
-      "[Código (em inglês)](repository)"
+      "[Código](repository)"
     ]
   },
   "intro": {
@@ -158,7 +159,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "O código de barras da etiqueta da encomenda"
     },
-    "text": "Códigos de formatos diferentes na mesma imagem voltam em um só relatório. A [lista de formatos aceitos](supported) (em inglês) informa os limites conhecidos de cada um."
+    "text": "Códigos de formatos diferentes na mesma imagem voltam em um só relatório. A [lista de formatos aceitos](supported) informa os limites conhecidos de cada um."
   },
   "privacy": {
     "title": "Sua imagem continua privada",
@@ -186,7 +187,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (em inglês), com o comando qrscan instalado",
     "php": "[`qrcode-barcode-scanner-php`](php) (em inglês), com o comando qrscan instalado",
     "commandTitle": "Linha de comando",
-    "command": "[`qrscan`](command_line) (em inglês) para macOS, Linux e Windows"
+    "command": "[`qrscan`](command_line) para macOS, Linux e Windows"
   },
   "more": {
     "title": "Leia com a câmera ou crie um código para testar",
@@ -234,7 +235,7 @@
       },
       {
         "question": "O que fazer quando nenhum código é encontrado?",
-        "answer": "Use o modo completo, o que mais procura. Depois, tente uma foto mais nítida ou mais próxima, que mostre a [margem vazia ao redor do código](quiet_zone) (página em inglês)."
+        "answer": "Use o modo completo, o que mais procura. Depois, tente uma foto mais nítida ou mais próxima, que mostre a [margem vazia ao redor do código](guide)."
       },
       {
         "question": "É seguro abrir o link de um código?",
@@ -327,9 +328,9 @@
       "thorough": "Usar o modo completo",
       "closer": "Fotografe o código mais de perto e de frente, sem reflexo e com a margem vazia ao redor dele.",
       "another": "Escolher outra imagem",
-      "guide": "Leia o guia ilustrado: ",
-      "guideName": "Por que um QR Code ou código de barras não é lido",
-      "guideEnd": " (em inglês).",
+      "guide": "Leia no guia: ",
+      "guideName": "O código não é lido? Confira quatro pontos",
+      "guideEnd": ".",
       "sample": "Veja o resultado de uma foto que contém dois códigos.",
       "scan": "Ler a {name}"
     },

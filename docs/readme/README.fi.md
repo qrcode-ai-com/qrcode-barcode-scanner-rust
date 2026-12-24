@@ -58,7 +58,7 @@ Yksi lukukerta antaa molemmat koodit: QR-koodin linkin ja viivakoodin tuotekoodi
 
 Tässä [`jq`](https://jqlang.org) poimii raportista kaksi kenttää. Ilman sitä `qrscan parcel.jpg` tulostaa koko raportin JSON-muodossa ja kertoo, missä kohdassa kuvaa kukin koodi on, ja `qrscan parcel.jpg --pretty` näyttää helppolukuisen yhteenvedon.
 
-Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (englanniksi) lukee kuvasi suoraan selaimessa samalla moottorilla.
+Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fi/) lukee kuvasi suoraan selaimessa samalla moottorilla.
 
 ## Esimerkkejä valokuvista
 
@@ -295,6 +295,8 @@ Moottori tehtiin QR Code AI -palvelua varten. Haluatko lukea jotain heti? Avaa [
 Tämä projekti lukee koodeja, se ei tee niitä. Niitä varten voit [luoda QR-koodin](https://qrcode-ai.com/fi-FI/qr-koodi-generaattori) omalla logollasi ja omilla väreilläsi tai käyttää [viivakoodigeneraattoria](https://qrcode-ai.com/fi-FI/viivakoodigeneraattori), kun tarvitset EAN-13-, UPC-A-, Code 128- tai Data Matrix -koodin. Suomenkieliset ohjeet näyttävät, miten lisäät [QR-koodien lukemisen](https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations) ja [viivakoodien lukemisen](https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations) työkaluihin, joita jo käytät. Kaikki muu löytyy osoitteesta [qrcode-ai.com](https://qrcode-ai.com/fi-FI).
 
 ## Dokumentaatio, apu ja lisenssi
+
+Tarjolla on myös lyhyt opas suomeksi: [QR-koodin tai viivakoodin lukeminen kuvasta](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/fi).
 
 Tarkempi dokumentaatio on englanniksi: [opas harjoituksineen](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [komento `qrscan`](../api/cli.mdx), sivut aiheista [Node.js](../api/node.mdx), [selain](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) ja [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [raportti kenttä kentältä](../api/report.mdx) ja [vertailu muihin lukijoihin](../comparison.mdx).
 

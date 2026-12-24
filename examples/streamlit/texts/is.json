@@ -1,0 +1,188 @@
+{
+  "tab_title": "QR-kóðaskanni og strikamerkjaskanni fyrir myndir",
+  "menu": "Tungumál",
+  "title": "QR-kóðaskanni og strikamerkjaskanni",
+  "intro": "Þessi QR-kóðaskanni les QR-kóða og strikamerki af mynd, líka marga kóða í einu. Síðan er Python-sýnidæmi um skanna með opnum kóða. {pick}",
+  "pick": "Veldu mynd og sjáðu hvað er á henni.",
+  "pick_or_upload": "Veldu mynd og sjáðu hvað er á henni, eða hladdu upp þinni eigin.",
+  "samples": {
+    "parcel": {
+      "label": "Pakki",
+      "alt": "Gulur pakki séður að ofan á gulu borði, lokaður með kóbaltbláu límbandi. Á merkimiðanum er blár QR-kóði á gulum grunni og breitt strikamerki, við hlið opins sítrónukassa.",
+      "holds": "Merkimiði á pakka með sítrónum. Í QR-kóðanum er stuttur tengill á QR Code AI og í strikamerkinu lagernúmer."
+    },
+    "concert": {
+      "label": "Tónleikar",
+      "alt": "Innrammað tónleikaplakat að nóttu á blautum vegg með fjólubláum flísum: alda úr lituðu gleri fyrir framan sólsetur, stór QR-kóði fyrir miða og bleikt neonskin á götunni.",
+      "holds": "Tónleikaplakat úti á götu. QR-kóðinn við hliðina á „Tickets here“ (miðar hér) opnar QR-kóðaskannann."
+    },
+    "drink": {
+      "label": "Gos",
+      "alt": "Köld gosdós á kóralrauðum grunni innan um skornar blóðappelsínur og ís. Á miðanum faðmar hlæjandi refur hálfa appelsínu, við hliðina á strikamerki.",
+      "holds": "Gosdós með blóðappelsínubragði. EAN-13-strikamerkið á henni er þrettán tölustafir, eins og á hverri vöru í búðinni."
+    },
+    "cafe": {
+      "label": "Kaffihús",
+      "alt": "Appelsínugult borðspjald með stórum brúnum QR-kóða á sólríku kaffihúsaborði, við hliðina á kaffi með mjólk, smjördeigshorni og appelsínugulri sóley í rafgulum vasa. Á spjaldinu stendur „Scan for the menu“.",
+      "holds": "Borðspjald á kaffihúsi með textanum „Scan for the menu“ (skannaðu til að sjá matseðilinn). QR-kóðinn á því opnar QR-kóðagerðina."
+    },
+    "boarding": {
+      "label": "Flug",
+      "alt": "Hvítt og appelsínugult brottfararspjald frá Demo Air, frá SUN til SEA, með Aztec-kóða á gulum afrifumiða. Það liggur á rauðu vegabréfshulstri á kóbaltbláum grunni, við hliðina á rafgulum sólgleraugum og ljósbláum klút.",
+      "holds": "Brottfararspjald flugfélags sem er ekki til. Í Aztec-kóðanum eru flugnúmerið og sætið."
+    },
+    "skincare": {
+      "label": "Krem",
+      "alt": "Hár, fölbleikur kassi með bóndarós úr klipptum pappír og dökkum, ferningslaga Data Matrix-kóða á glansandi bleiku yfirborði, við hliðina á bleikri túpu, opinni kremkrukku og útsprunginni bóndarós.",
+      "holds": "Kassi utan af bóndarósakremi. Í litla ferningslaga kóðanum eru vörunúmerið og lotunúmerið."
+    },
+    "museum": {
+      "label": "Safn",
+      "alt": "Hvítt skilti með textanum „Room 4“ á grænbláum vegg í sýningarsal, með ávölum bláum QR-kóða og merki QR Code AI í miðjunni, við hliðina á skúlptúr úr kóralrauðum, gulum og bláum lykkjum.",
+      "holds": "Skilti við sal 4 á safnvegg. QR-kóðinn með merkinu í miðjunni opnar strikamerkjaskannann."
+    },
+    "market": {
+      "label": "Markaður",
+      "alt": "Grænt markaðsborð séð að ofan með súraldinum, basilíku, spergli, salati og radísu í kringum fimm kóða: strikamerki á súraldinlímmiða, QR-kóða á pestómiða, Data Matrix á rauðu basilíkuspjaldi og, á kvittun, annað strikamerki og Aztec-kóða.",
+      "holds": "Fimm kóðar á einni mynd: verðmiði, vörumiði, kassaspjald og kvittun."
+    },
+    "coffee-without-code": {
+      "label": "Enginn kóði",
+      "alt": "Kaffi með mjólk og smjördeigshorn á sólríku kaffihúsaborði, enginn kóði á myndinni.",
+      "holds": "Kaffi, smjördeigshorn og ekkert til að skanna. Skanninn svarar að enginn kóði hafi fundist."
+    }
+  },
+  "upload": "Hlaða upp mynd",
+  "upload_label": "PNG-, JPEG-, WebP- eða GIF-mynd",
+  "upload_browse": "Velja skrá",
+  "upload_limit": "Mest {megabytes}\u00a0MB",
+  "upload_refused": "Skránni var hafnað. Veldu PNG-, JPEG-, WebP- eða GIF-mynd sem er mest {megabytes}\u00a0MB.",
+  "upload_wait": "Veldu mynd til að skanna.",
+  "reading": "Les kóðana…",
+  "sample_name": "„{label}“",
+  "found": {
+    "one": "{count} kóði fannst á myndinni {name}.",
+    "other": "{count} kóðar fundust á myndinni {name}."
+  },
+  "nothing": "Hvorki QR-kóði né strikamerki fannst á þessari mynd.",
+  "nothing_help": "Sérðu samt kóða? [Algengar spurningar](questions) útskýra af hverju ekki tekst að lesa kóða og hvernig þú tekur myndina aftur.",
+  "cut": "Tímamörkin stöðvuðu skönnunina, svo kóða gæti vantað. Hækkaðu þau undir „{options}“.",
+  "error_no_image": "Þessi skrá er ekki mynd sem skanninn getur lesið. Veldu PNG-, JPEG-, WebP- eða GIF-skrá.",
+  "error_dimensions": "Myndin er of stór. Forritið les mest {side} díla á hvora hlið og alls {megapixels}\u00a0milljónir díla.",
+  "error_other": "Ekki er hægt að lesa þessa mynd.",
+  "marked_alt": "Myndin sem þú hlóðst upp, þar sem hver kóði er merktur og númeraður",
+  "marked_caption": "Hver kóði er merktur þar sem hann fannst.",
+  "no_preview": "Þessi mynd birtist ekki hér, en skýrslan fyrir neðan er heil.",
+  "formats": {
+    "qr_code": "QR-kóði",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Veffang",
+    "wifi": "Wi-Fi-net",
+    "gs1": "GS1-gögn",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "Tölvupóstur",
+    "sms": "SMS",
+    "tel": "Símanúmer",
+    "geo": "Staðsetning",
+    "me_card": "Tengiliður",
+    "v_card": "Tengiliður",
+    "v_event": "Dagbókarfærsla",
+    "crypto": "Greiðslufang",
+    "text": "Texti"
+  },
+  "fields": {
+    "ssid": "Net",
+    "password": "Lykilorð",
+    "security": "Öryggi",
+    "01": "Vörunúmer (GTIN)",
+    "10": "Lotunúmer",
+    "11": "Framleiðsludagur",
+    "15": "Best fyrir",
+    "17": "Síðasti notkunardagur",
+    "21": "Raðnúmer"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Snið",
+  "column_text": "Texti",
+  "tab_code": "Python-kóði",
+  "tab_report": "Heildarskýrsla (JSON)",
+  "tab_options": "Skönnunarstillingar",
+  "code_intro": "Sama skönnun í þínu eigin forriti, eftir `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Skýrslan birtist hér eftir skönnun.",
+  "report_download": "Sækja skýrsluna (JSON)",
+  "profile": "Skönnunarstilling",
+  "profiles": {
+    "fast": {
+      "label": "Hröð (fast)",
+      "help": "Fyrir myndir sem þú hleður upp, með einfaldri gæðaeinkunn."
+    },
+    "frame": {
+      "label": "Hraðasta (frame)",
+      "help": "Fyrir myndir úr myndavél, án gæðaeinkunnar."
+    },
+    "full": {
+      "label": "Ítarleg (full)",
+      "help": "Ítarlegasta leitin, með fullri gæðaeinkunn."
+    }
+  },
+  "budget": "Tímamörk í millisekúndum",
+  "budget_help": "Með 0 heldur skönnunin áfram þar til henni lýkur.",
+  "samples_only": "Þessi síða skannar aðeins sínar eigin myndir. Fyrir þína mynd skaltu opna [QR-kóðaskannann á netinu](https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni) eða [strikamerkjaskannann á netinu](https://qrcode-ai.com/is-IS/strikamerkjaskanni), eða [keyra forritið á þinni eigin tölvu](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (á ensku).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} keyrir á tölvunni sem birtir þessa síðu. Myndin er lesin í minni og forritið vistar ekkert. Á Streamlit Community Cloud er það netþjónn Streamlit í Bandaríkjunum, og Streamlit safnar tölum um notkun síðunnar.",
+  "banner_alt": "Ein vél, skrifuð í Rust, les QR-kóðann á tónleikaplakati, EAN-13-strikamerkið á gosdós og Aztec-kóðann á brottfararspjaldi, fyrir Rust, Node.js, vafrann, Python, Go, PHP og skipanalínuna",
+  "links_title": "Skannaðu með myndavél eða búðu til kóða til að prófa",
+  "links_camera": "Til að skanna með myndavél skaltu opna [QR-kóðaskannann](https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni) eða [strikamerkjaskannann](https://qrcode-ai.com/is-IS/strikamerkjaskanni) í vafranum. Í símanum geturðu notað [forrit sem skannar QR-kóða](https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app) eða [forrit sem skannar strikamerki](https://qrcode-ai.com/is-IS/strikamerkjaskanni/app).",
+  "links_make": "Til að prófa með texta sem þú þekkir geturðu [búið til QR-kóða](https://qrcode-ai.com/is-IS/qr-code-generator) fyrir tengil, Wi-Fi eða tengilið, eða [búið til strikamerki](https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki) fyrir EAN-13 eða Code 128. Berðu það svo saman við textann sem er lesinn hér.",
+  "links_more": "Til að bæta skönnun við vefinn þinn eða forritið þitt skaltu fylgja [leiðbeiningunum um QR-kóðaskannann](https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations) og [leiðbeiningunum um strikamerkjaskannann](https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations). [QR Code AI](https://qrcode-ai.com/is-IS) býr til skannann og þessi verkfæri.",
+  "ask_title": "Spurðu gervigreind",
+  "ask_note": "ChatGPT, Claude, Grok og Perplexity opnast með spurningu um þetta forrit. Fyrir Gemini, Copilot, DeepSeek, Meta AI og Qwen skaltu líma textann hér fyrir neðan. Þú gætir þurft að skrá þig inn. Berðu svarið saman við leiðbeiningarnar.",
+  "ask_open": "Afrita spurninguna sem hreinan texta",
+  "prompt": "Hvernig keyri ég þetta Streamlit-forrit á minni eigin tölvu og hvernig laga ég það að mínum myndum? Þetta snýst um Python-sýnidæmið fyrir QR Code & Barcode Scanner, skanna með opnum kóða frá QR Code AI. Samhengi (staðfestu það í heimildunum): forritið les alla QR-kóða og öll strikamerki á mynd, sýnir hvern kóða við hliðina á myndinni, setur ramma þar sem vélin mældi hann og birtir heildarskýrsluna. Myndin er lesin í minni á netþjóni forritsins, sem vistar ekkert. Lestu fyrst opinberu síðurnar hér fyrir neðan og vísaðu í þær; ef síða er ekki aðgengileg eða ekki er hægt að staðfesta eitthvað skaltu segja það. Gefðu mér stysta dæmið sem virkar og úttakið sem ég á að sjá, og svo takmarkanirnar og leyfið. Ekki búa til uppsetningarskipanir, mæliniðurstöður eða samanburð. Svaraðu á íslensku. Opinberar heimildir: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.is.md https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni https://qrcode-ai.com/is-IS/strikamerkjaskanni",
+  "steps_title": "Svona virkar þetta",
+  "steps": [
+    {
+      "title": "Settu upp pakkann",
+      "text": "`pip install qrcode-barcode-scanner` bætir vélinni við Python-forritið þitt."
+    },
+    {
+      "title": "Gefðu honum mynd",
+      "text": "Láttu `scan()` fá skrá, eða `scan_frame()` mynd úr myndavél."
+    },
+    {
+      "title": "Lestu skýrsluna",
+      "text": "Fyrir hvern kóða: snið, nákvæmur texti og staður á myndinni."
+    }
+  ],
+  "steps_text": "Forritið lætur vélina fá myndina. Vélin keyrir á netþjóninum í Python-ferli forritsins, sem teiknar svo merkin eftir skýrslunni.",
+  "returns_title": "Hvað þú færð",
+  "returns_text": "Eina skýrslu fyrir alla myndina. Fyrir hvern kóða gefur hún sniðið, nákvæman texta og staðinn þar sem vélin mældi hann.",
+  "formats_title": "QR-kóðar og strikamerki sem hann les",
+  "families": {
+    "qr": {
+      "label": "QR-kóðar",
+      "text": "QR-kóði, Micro QR, rétthyrndur Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Aðrir tvívíðir kóðar",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Verslun",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Önnur strikamerki",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Kóðar með ólíku sniði á einni mynd koma í einni skýrslu. [Listinn yfir studd snið](supported) segir frá þekktum takmörkunum.",
+  "runtimes_title": "Sami skanninn í þínu forritunarmáli",
+  "runtimes_text": "Pakkarnir fyrir Rust, Node.js, vafra og Python innihalda vélina. Í pökkunum fyrir Go og PHP er enginn afkóðari: þeir ræsa `qrscan` og skila þér skýrslunni frá því. Allar uppsetningarleiðir eru á [íslensku síðunni um skannann](repository).",
+  "thousands": "."
+}

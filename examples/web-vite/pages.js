@@ -5,25 +5,32 @@
 //   texts/fr.json    the texts of one language, its links to QR Code AI and its folder. `script`
 //                    holds what src/page.js says while it runs.
 //   addresses.json   the other links, the same in every language.
+//   front-pages.json the front page of the repository in each language, its parts and the guide in that
+//                    language, written by ../build-demos.py. A page leads there in place of the English
+//                    page of the same name in addresses.json.
 //   pictures.json    the pictures of each language, as {{photos.parcel.small}}, written by
 //                    ../build-demos.py. A picture that a language does not have is the English one.
 //
 // English is served at the address of the site, every other language in a folder of its own: fr/,
 // de/. Each page is whole in its HTML, before any script runs. In a text, [label](key) is a link of
-// `links` or addresses.json, `text` is code and {name} is filled in by the page.
+// `links`, front-pages.json or addresses.json, `text` is code and {name} is filled in by the page.
 //
 // The build stops when a language lacks a text of texts/en.json or holds one that the page does not
 // use, when a text and its translation do not hold the same {names}, when a number lacks one of the
 // plural forms of its language, and when a link to QR Code AI leads to another language. To add a
-// language, add its file and its name to LANGUAGES.
+// language, add its file and its name to FOLDED.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// In the order of the menu: by name, the languages of the Latin alphabet first. English is the model.
-const LANGUAGES = ['en', 'id', 'de', 'es', 'fr', 'it', 'nl', 'pl', 'pt-BR', 'sv', 'vi', 'tr', 'ru', 'ar', 'th', 'ko', 'ja', 'zh-CN', 'zh-TW'];
+// In the order of the menu, which is that of the first lines of README.md: the twelve languages it
+// shows, then those it folds under "More languages", by name. English is the model.
+const SHOWN = ['en', 'fr', 'de', 'es', 'pt-BR', 'it', 'id', 'ja', 'ko', 'zh-CN', 'ru', 'ar'];
+const FOLDED = ['af', 'ms', 'ca', 'cs', 'da', 'is', 'lt', 'hu', 'nl', 'nb', 'pl', 'ro', 'sk', 'sl', 'sr', 'fi', 'sv', 'vi', 'tr', 'el', 'bg', 'uk', 'he', 'hi', 'ta', 'th', 'zh-TW'];
+const LANGUAGES = [...SHOWN, ...FOLDED];
 const SITE = 'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/';
 // The pages of QR Code AI that a page in any language links.
 const NINE = ['home', 'qr_scanner', 'bc_scanner', 'qr_app', 'bc_app', 'qr_create', 'bc_create', 'qr_guides', 'bc_guides'];
+const DATA = ['addresses.json', 'front-pages.json', 'pictures.json'];
 const PLURAL = new Set(['zero', 'one', 'two', 'few', 'many', 'other']);
 // The languages written from right to left. The style sheet mirrors their page.
 const RIGHT_TO_LEFT = new Set(['ar', 'fa', 'he', 'ur']);
@@ -111,7 +118,7 @@ function problemsOfScripts(root, script) {
 
 function readAll(root) {
   const listed = readdirSync(join(root, 'texts')).map((name) => name.replace(/\.json$/, '')).sort();
-  if (listed.join() !== [...LANGUAGES].sort().join()) throw new Error(`texts/ holds ${listed.join(', ')}, and LANGUAGES in pages.js names ${LANGUAGES.join(', ')}`);
+  if (listed.join() !== [...LANGUAGES].sort().join()) throw new Error(`texts/ holds ${listed.join(', ')}, and SHOWN and FOLDED in pages.js name ${LANGUAGES.join(', ')}`);
   const all = LANGUAGES.map((name) => JSON.parse(readFileSync(join(root, 'texts', `${name}.json`), 'utf8')));
   const problems = all.flatMap((texts, index) => {
     const wrong = problemsOf(texts, all[0]);
@@ -125,8 +132,10 @@ function readAll(root) {
 
 // The page in one language. relative: the build does not know its address, so a link names the file
 // of the other page and not its folder, which some hosts do not open.
-function pageIn(template, texts, all, addresses, pictures, relative) {
+function pageIn(template, texts, all, { addresses, frontPages, pictures }, relative) {
   const { language, links } = texts;
+  // The pages of the repository and of the guide that exist in this language.
+  const own = frontPages[language.tag] ?? {};
   const shown = { ...texts, photos: { ...pictures.en, ...pictures[language.tag] } };
   const root = language.folder === '' ? '' : '../';
   const used = new Set();
@@ -141,17 +150,31 @@ function pageIn(template, texts, all, addresses, pictures, relative) {
   const link = (key, label) => {
     if (key.startsWith('#')) return `<a href="${key}">${label}</a>`;
     if (key in links) { used.add(`links.${key}`); return `<a href="${links[key]}" rel="noopener" target="_blank">${label}</a>`; }
-    if (!(key in addresses)) throw new Error(`texts/${language.tag}.json links ${key}, which is no key of its links or of addresses.json`);
+    if (key in own) return `<a href="${own[key]}" rel="noopener" target="_blank" hreflang="${language.tag}">${label}</a>`;
+    if (!(key in addresses)) throw new Error(`texts/${language.tag}.json links ${key}, which is no key of its links, of front-pages.json or of addresses.json`);
     const spoken = language.tag === 'en' ? '' : ' hreflang="en"';
     if (!addresses[key].startsWith('https://')) return `<a href="${root}${addresses[key]}"${spoken}>${label}</a>`;
     return `<a href="${addresses[key]}" rel="noopener" target="_blank"${spoken}>${label}</a>`;
   };
   const marked = (value) => escaped(value).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, key) => link(key, label));
   const html = (path) => marked(text(path));
-  const pageLinks = () => all.map(({ language: other }) => {
+  const pageLink = ({ language: other }) => {
     const folder = `${root}${other.folder === '' ? '' : `${other.folder}/`}`;
     return `<a href="${relative ? `${folder}index.html` : folder || './'}" lang="${other.tag}" hreflang="${other.tag}"${other.tag === language.tag ? ' aria-current="page"' : ''}>${escaped(other.name)}</a>`;
-  });
+  };
+  // The languages to choose from. The one of the page is always in sight: first, when it is one of
+  // those that the others fold.
+  const pageLinks = () => {
+    const [shown, folded] = [true, false].map((sight) => all.filter(({ language: { tag } }) => (SHOWN.includes(tag) || tag === language.tag) === sight).map(pageLink));
+    if (!SHOWN.includes(language.tag)) shown.unshift(shown.pop());
+    return `${shown.join('\n    ')}
+    <details class="more-languages">
+      <summary>${html('language.more')}</summary>
+      <div>
+        ${folded.join('\n        ')}
+      </div>
+    </details>`;
+  };
 
   const blocks = {
     alternates: () => [...all.map((one) => [one.language.tag, addressOf(one.language)]), ['x-default', SITE]]
@@ -171,9 +194,9 @@ function pageIn(template, texts, all, addresses, pictures, relative) {
     },
     languages: () => `<button type="button" class="language-button" popovertarget="languages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 0 17 8.5 8.5 0 0 0 0-17M3.5 12h17M12 3.5c2.4 2.3 3.6 5.1 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.1-3.6-8.5s1.2-6.2 3.6-8.5"/></svg><span class="offstage">${html('language.label')} </span><span>${html('language.name')}</span></button>
   <nav id="languages" popover aria-label="${html('language.label')}">
-    ${pageLinks().join('\n    ')}
+    ${pageLinks()}
   </nav>`,
-    'language-list': () => pageLinks().join('\n    '),
+    'language-list': pageLinks,
     cards: () => {
       const tints = ['camera', 'maker', 'builder'];
       return `<div class="links${texts.more.cards.length === 3 ? ' three' : ''}">\n${texts.more.cards.map((card, index) => `      <div class="${tints[index]}">
@@ -191,6 +214,8 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
     // the name of each assistant alone.
     assistants: () => {
       const question = encodeURIComponent(prompt()).replace(/[!'()*]/g, (letter) => `%${letter.charCodeAt(0).toString(16).toUpperCase()}`);
+      // Some servers refuse a longer address, and a letter of Tamil or Thai takes nine characters in one.
+      if (question.length > 7950) throw new Error(`texts/${language.tag}.json: ask.prompt takes ${question.length} characters in an address, and an assistant opens with at most 7950`);
       const row = ([name, badge, width, address, asks]) => {
         const href = `href="${address}${asks ? question : ''}"`;
         return language.tag === 'en'
@@ -208,8 +233,15 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
     return `${text('ask.prompt')} ${[addressOf(language), addresses.page_source, ...pages].join(' ')}`;
   };
 
+  // A guide in English is announced as such, in brackets, and one in the language is not.
+  if (language.tag !== 'en' && (own.guide === undefined) !== /[(（]/.test(text('script.next.guideEnd'))) {
+    throw new Error(`texts/${language.tag}.json: next.guideEnd does not say the language of the guide that front-pages.json gives`);
+  }
+
   const computed = { 'page.address': addressOf(language), 'page.card': cardOf(language),
-    'page.direction': RIGHT_TO_LEFT.has(language.tag.split('-')[0]) ? 'rtl' : 'ltr' };
+    'page.direction': RIGHT_TO_LEFT.has(language.tag.split('-')[0]) ? 'rtl' : 'ltr',
+    // Where an image without a code leads: the guide in the language, or the English page about it.
+    'page.guide': own.guide ?? addresses.not_scanning, 'page.guideLanguage': own.guide ? language.tag : 'en' };
   const filled = keptWhole(template
     .replace(/\{\{> ([\w-]+)\}\}/g, (_, name) => blocks[name]())
     // {{next.scan name=pictures.parcel.name}} puts another text in place of {name}.
@@ -245,8 +277,8 @@ export function languagePages() {
   const template = () => readFileSync(join(root, 'index.html'), 'utf8');
   const pages = () => {
     const all = readAll(root);
-    const [addresses, pictures] = ['addresses.json', 'pictures.json'].map((name) => JSON.parse(readFileSync(join(root, name), 'utf8')));
-    return new Map(all.map((texts) => [texts.language.folder, (html) => pageIn(html, texts, all, addresses, pictures, base === '' || base === './')]));
+    const [addresses, frontPages, pictures] = DATA.map((name) => JSON.parse(readFileSync(join(root, name), 'utf8')));
+    return new Map(all.map((texts) => [texts.language.folder, (html) => pageIn(html, texts, all, { addresses, frontPages, pictures }, base === '' || base === './')]));
   };
   const folders = readAll(root).map(({ language }) => language.folder);
   const files = new Map(folders.filter((folder) => folder !== '').map((folder) => {
@@ -279,7 +311,7 @@ export function languagePages() {
       });
     },
     handleHotUpdate({ file, server }) {
-      if (file.startsWith(join(root, 'texts')) || ['addresses.json', 'pictures.json'].some((name) => file === join(root, name))) server.ws.send({ type: 'full-reload' });
+      if (file.startsWith(join(root, 'texts')) || DATA.some((name) => file === join(root, name))) server.ws.send({ type: 'full-reload' });
     },
   };
 }

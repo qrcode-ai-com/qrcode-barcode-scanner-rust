@@ -11,6 +11,7 @@
   "go": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-go",
   "php": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-php",
   "tutorial": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/browser",
+  "not_scanning": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning",
   "quiet_zone": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/quiet-zone",
   "license_mit": "LICENSE.txt",
   "license_apache": "LICENSE-APACHE-2.0.txt",

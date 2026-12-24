@@ -65,7 +65,7 @@
     "other": "{count} codes gevonden in {name}."
   },
   "nothing": "Geen QR-code of streepjescode gevonden in deze afbeelding.",
-  "nothing_help": "Lees de handleiding met afbeeldingen: [Waarom een QR-code of streepjescode niet scant](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in het Engels).",
+  "nothing_help": "Lees in de handleiding: [Lukt het scannen niet? Controleer vier dingen](guide).",
   "cut": "De scan is gestopt door de tijdslimiet, dus er kunnen codes ontbreken. Verhoog de limiet onder “{options}”.",
   "error_no_image": "Dit bestand is geen afbeelding die de scanner kan lezen. Kies een PNG-, JPEG-, WebP- of GIF-bestand.",
   "error_dimensions": "Deze afbeelding is te groot. De app leest tot {side} pixels per zijde en {megapixels} miljoen pixels in totaal.",
@@ -134,7 +134,7 @@
   "budget": "Tijdslimiet in milliseconden",
   "budget_help": "Met 0 loopt de scan door tot het einde.",
   "samples_only": "Deze pagina scant alleen de voorbeeldfoto’s. Wil je je eigen afbeelding scannen? Open dan de [online QR-codescanner](https://qrcode-ai.com/nl-NL/qr-code-scanner) of de [online barcodescanner](https://qrcode-ai.com/nl-NL/barcode-scanner), of [start deze app op je eigen computer](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (in het Engels).",
-  "note": "QR Code & Barcode Scanner {version} draait op de computer die deze pagina aanbiedt. De afbeelding wordt in het geheugen gelezen en de app bewaart niets. Op Streamlit Community Cloud is dat een server van Streamlit in de Verenigde Staten, en Streamlit houdt gebruiksstatistieken van de pagina bij.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} draait op de computer die deze pagina aanbiedt. De afbeelding wordt in het geheugen gelezen en de app bewaart niets. Op Streamlit Community Cloud is dat een server van Streamlit in de Verenigde Staten, en Streamlit houdt gebruiksstatistieken van de pagina bij.",
   "banner_alt": "Eén engine, geschreven in Rust, leest de QR-code op een concertposter, de EAN-13-barcode op een blikje en de Aztec-code op een instapkaart, voor Rust, Node.js, de browser, Python, Go, PHP en de opdrachtregel",
   "links_title": "Scan met de camera of maak een code om te testen",
   "links_camera": "Scannen met de camera doe je in je browser, met de [QR-codescanner](https://qrcode-ai.com/nl-NL/qr-code-scanner) of de [barcodescanner](https://qrcode-ai.com/nl-NL/barcode-scanner). Op je telefoon gebruik je de [app om QR-codes te scannen](https://qrcode-ai.com/nl-NL/qr-code-scanner/app) of de [app om streepjescodes te scannen](https://qrcode-ai.com/nl-NL/barcode-scanner/app).",
@@ -143,7 +143,7 @@
   "ask_title": "Vraag het aan een AI",
   "ask_note": "ChatGPT, Claude, Grok en Perplexity openen met een vraag over deze app. Plak voor Gemini, Copilot, DeepSeek, Meta AI en Qwen de tekst hieronder. Misschien moet je inloggen. Vergelijk het antwoord met de documentatie.",
   "ask_open": "Kopieer de vraag als platte tekst",
-  "prompt": "Hoe start ik deze Streamlit-app op mijn computer en pas ik hem aan voor mijn eigen afbeeldingen? Het is de Python-demo van QR Code & Barcode Scanner, de open-sourcescanner van QR Code AI. Gegeven context (controleer die in de bronnen): de app leest alle QR-codes en streepjescodes in een afbeelding, toont elke code naast de afbeelding, omlijnt die waar de engine hem heeft gemeten en laat het volledige rapport zien. De afbeelding wordt in het geheugen gelezen, op de server van de app, die niets bewaart. Lees eerst de openbare pagina’s hieronder en noem ze als bron; zeg het als een pagina niet bereikbaar is of een feit niet te controleren is. Geef me het kortste voorbeeld dat werkt en de uitvoer die ik hoor te zien, daarna de grenzen en de licentie. Verzin geen installatiecommando’s, meetresultaten of vergelijkingen. Antwoord in het Nederlands. Openbare bronnen: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/nl-NL/qr-code-scanner https://qrcode-ai.com/nl-NL/barcode-scanner",
+  "prompt": "Hoe start ik deze Streamlit-app op mijn computer en pas ik hem aan voor mijn eigen afbeeldingen? Het is de Python-demo van QR Code & Barcode Scanner, de open-sourcescanner van QR Code AI. Gegeven context (controleer die in de bronnen): de app leest alle QR-codes en streepjescodes in een afbeelding, toont elke code naast de afbeelding, omlijnt die waar de engine hem heeft gemeten en laat het volledige rapport zien. De afbeelding wordt in het geheugen gelezen, op de server van de app, die niets bewaart. Lees eerst de openbare pagina’s hieronder en noem ze als bron; zeg het als een pagina niet bereikbaar is of een feit niet te controleren is. Geef me het kortste voorbeeld dat werkt en de uitvoer die ik hoor te zien, daarna de grenzen en de licentie. Verzin geen installatiecommando’s, meetresultaten of vergelijkingen. Antwoord in het Nederlands. Openbare bronnen: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nl.md https://qrcode-ai.com/nl-NL/qr-code-scanner https://qrcode-ai.com/nl-NL/barcode-scanner",
   "steps_title": "Zo werkt het",
   "steps": [
     {
@@ -181,8 +181,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Codes van verschillende formaten in één afbeelding komen samen in één rapport. De [lijst met ondersteunde formaten](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (in het Engels) noemt de bekende grenzen van elk formaat.",
+  "formats_text": "Codes van verschillende formaten in één afbeelding komen samen in één rapport. De [lijst met ondersteunde formaten](supported) noemt de bekende grenzen van elk formaat.",
   "runtimes_title": "Dezelfde scanner in jouw programmeertaal",
-  "runtimes_text": "De pakketten voor Rust, Node.js, de browser en Python bevatten de engine. De pakketten voor Go en PHP hebben geen decoder: ze starten `qrscan` en geven je het rapport daarvan. De [repository van de scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (in het Engels) noemt alle manieren om te installeren.",
+  "runtimes_text": "De pakketten voor Rust, Node.js, de browser en Python bevatten de engine. De pakketten voor Go en PHP hebben geen decoder: ze starten `qrscan` en geven je het rapport daarvan. De [repository van de scanner](repository) noemt alle manieren om te installeren.",
   "thousands": "."
 }

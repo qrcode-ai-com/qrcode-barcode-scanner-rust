@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ここでは[`jq`](https://jqlang.org)を使って、レポートから2つの項目だけを取り出しています。`qrscan parcel.jpg`だけで実行すると、写真の中での位置も含むレポート全体をJSONで出力します。`qrscan parcel.jpg --pretty`なら、読みやすい要約になります。
 
-インストールせずに試すこともできます。この[デモページ](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)（英語）では、同じエンジンがブラウザの中で画像を読み取ります。
+インストールせずに試すこともできます。この[デモページ](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ja/)では、同じエンジンがブラウザの中で画像を読み取ります。
 
 ## 写真で見る読み取り例
 

@@ -71,7 +71,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 כאן [`jq`](https://jqlang.org) בוחר שני שדות מתוך הדוח. בלעדיו, הפקודה <span dir="ltr">`qrscan parcel.jpg`</span> כותבת את הדוח המלא בפורמט JSON, כולל המיקום של כל קוד בצילום, והפקודה <span dir="ltr">`qrscan parcel.jpg --pretty`</span> מציגה סיכום קצר ונוח לקריאה.
 
-רוצים לנסות בלי להתקין? [דף ההדגמה](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) הזה (באנגלית) קורא את התמונות שלכם בתוך הדפדפן, עם אותו מנוע.
+רוצים לנסות בלי להתקין? [דף ההדגמה](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/he/) הזה קורא את התמונות שלכם בתוך הדפדפן, עם אותו מנוע.
 
 ## דוגמאות מצילומים
 

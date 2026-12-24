@@ -58,7 +58,7 @@ Jedno skeniranje daje oba koda: vezu iz QR koda i šifru artikla iz bar-koda.
 
 Ovde [`jq`](https://jqlang.org) bira dva polja iz izveštaja. Bez njega `qrscan parcel.jpg` ispisuje ceo izveštaj u formatu JSON, sa položajem svakog koda na fotografiji, a `qrscan parcel.jpg --pretty` prikazuje pregledan sažetak.
 
-Želite da probate bez instalacije? Ova [demo stranica](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (na engleskom) čita vaše slike direktno u pregledaču, istim mehanizmom.
+Želite da probate bez instalacije? Ova [demo stranica](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sr/) čita vaše slike direktno u pregledaču, istim mehanizmom.
 
 ## Primeri na fotografijama
 
@@ -295,6 +295,8 @@ Mehanizam je napisan za QR Code AI. Ako želite odmah nešto da skenirate, otvor
 Ovaj projekat čita kodove, ali ih ne pravi. Za to možete da [napravite QR kod](https://qrcode-ai.com/sr-RS/napravite-qr-kod) sa svojim logotipom i bojama ili da koristite [generator bar-kodova](https://qrcode-ai.com/sr-RS/generator-barkodova) za EAN-13, UPC-A, Code 128 ili Data Matrix. Vodiči na srpskom pokazuju kako da [čitanje QR kodova](https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations) i [čitanje bar-kodova](https://qrcode-ai.com/sr-RS/barkod-skener/integrations) dodate alatima koje već koristite. Sve ostalo je na [qrcode-ai.com](https://qrcode-ai.com/sr-RS).
 
 ## Dokumentacija, pomoć i licenca
+
+Postoji i kratak vodič na srpskom: [skeniranje QR koda ili bar koda sa fotografije](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sr).
 
 Detaljna dokumentacija je na engleskom: [vodič sa vežbama](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [komanda `qrscan`](../api/cli.mdx), stranice o temama [Node.js](../api/node.mdx), [pregledač](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) i [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [izveštaj polje po polje](../api/report.mdx) i [poređenje sa drugim skenerima](../comparison.mdx).
 

@@ -8,6 +8,7 @@ import { startPage } from './page.js';
 
 const byId = (id) => document.getElementById(id);
 const words = JSON.parse(byId('texts').textContent);
+const { guide, guideLanguage } = byId('texts').dataset;
 const worker = new Worker(new URL('./scanner.worker.js', import.meta.url), { type: 'module' });
 const pending = new Map(); // request id -> resolve
 let lastRequest = 0;
@@ -58,4 +59,4 @@ unfold();
 const small = new Map([...document.querySelectorAll('[data-picture]')].map((button) => [button.dataset.picture, button.querySelector('img').src]));
 const pictureUrl = (name, isSmall) => (isSmall ? small.get(name) : small.get(name).replace(/-thumb\.webp$/, '.jpg'));
 
-startPage({ engine: loadEngine(), pictureUrl, words, language: document.documentElement.lang });
+startPage({ engine: loadEngine(), pictureUrl, words, language: document.documentElement.lang, guide: { address: guide, language: guideLanguage } });

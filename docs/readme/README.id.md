@@ -58,7 +58,7 @@ Sekali scan, kedua kode langsung terbaca: tautan dari kode QR dan kode barang da
 
 Di sini [`jq`](https://jqlang.org) mengambil dua bagian dari laporan. Tanpa `jq`, `qrscan parcel.jpg` menulis seluruh laporan dalam format JSON, lengkap dengan posisi setiap kode di foto. Untuk ringkasan yang mudah dibaca, pakai `qrscan parcel.jpg --pretty`.
 
-Ingin mencoba tanpa memasang apa pun? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) ini (dalam bahasa Inggris) membaca gambar Anda di browser dengan mesin yang sama.
+Ingin mencoba tanpa memasang apa pun? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/id/) ini membaca gambar Anda di browser dengan mesin yang sama.
 
 ## Contoh pada foto
 

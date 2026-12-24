@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 Тут [`jq`](https://jqlang.org) вибирає зі звіту два поля. Без нього `qrscan parcel.jpg` виводить увесь звіт у форматі JSON із розташуванням кожного коду на фото, а `qrscan parcel.jpg --pretty` показує короткий підсумок, який легко прочитати.
 
-Хочете спробувати без встановлення? Ця [демосторінка](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (англійською) читає ваші зображення просто в браузері тим самим рушієм.
+Хочете спробувати без встановлення? Ця [демосторінка](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/uk/) читає ваші зображення просто в браузері тим самим рушієм.
 
 ## Приклади на фотографіях
 

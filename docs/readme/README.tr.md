@@ -58,7 +58,7 @@ Tek okumada iki kod da gelir: QR koddaki bağlantı ve barkoddaki ürün kodu.
 
 Burada [`jq`](https://jqlang.org) rapordan iki alan seçiyor. `jq` olmadan `qrscan parcel.jpg`, her kodun fotoğraftaki konumunu da içeren raporun tamamını JSON olarak yazar. `qrscan parcel.jpg --pretty` ise kolay okunan bir özet gösterir.
 
-Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (İngilizce) görsellerinizi aynı motorla tarayıcınızda okur.
+Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/tr/) görsellerinizi aynı motorla tarayıcınızda okur.
 
 ## Fotoğraflarla örnekler
 

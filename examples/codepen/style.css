@@ -51,14 +51,17 @@ h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
 :root:lang(zh-CN) { --letters: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
 :root:lang(ko) { --letters: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
 :root:lang(th) { --letters: "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif; }
+:root:lang(hi) { --letters: "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", sans-serif; }
+:root:lang(ta) { --letters: "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", sans-serif; }
 :root:lang(ar) { --letters: "SF Arabic", "Noto Sans Arabic", sans-serif; }
+:root:lang(he) { --letters: "SF Hebrew", "Arial Hebrew", "Noto Sans Hebrew", sans-serif; }
 /* Korean breaks a line between two words. Letters that join, or that carry signs above and below,
    keep their own space and a taller line. */
 :root:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
-:root:is(:lang(ko), :lang(zh)) :is(h1, h2, #headline) { letter-spacing: -0.01em; line-height: 1.2; }
-:root:is(:lang(ar), :lang(th)) :is(h1, h2, h3, summary, #headline, .drop-cue) { letter-spacing: 0; line-height: 1.4; }
+:root:is(:lang(he), :lang(ko), :lang(zh)) :is(h1, h2, #headline) { letter-spacing: -0.01em; line-height: 1.2; }
+:root:is(:lang(ar), :lang(hi), :lang(ta), :lang(th)) :is(h1, h2, h3, summary, #headline, .drop-cue) { letter-spacing: 0; line-height: 1.4; }
 :root:lang(vi) :is(h1, h2, #headline) { letter-spacing: -0.015em; line-height: 1.22; }
-:root:is(:lang(ar), :lang(th), :lang(vi)) .picture { line-height: 1.6; }
+:root:is(:lang(ar), :lang(hi), :lang(ta), :lang(th), :lang(vi)) .picture { line-height: 1.6; }
 /* In a page read from right to left, code, addresses and decoded texts keep their own direction. */
 [dir="rtl"] :is(code, pre, .mono) { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] :is(.value, .fields dd) { unicode-bidi: plaintext; }
@@ -114,15 +117,20 @@ html, body { overflow-x: clip; }
   position: fixed; inset-block: 4.25rem auto; inset-inline: auto max(var(--gutter), 50vw - 45rem + var(--gutter)); display: grid; min-width: 15rem; margin: 0; padding: 0.5rem;
   border: 1px solid var(--line); border-radius: 1.125rem; background: var(--surface); box-shadow: var(--shade);
 }
-/* Many names: side by side, and a window too low for them scrolls the menu alone. */
+/* Many names: side by side, most of them folded, and a window too low for them scrolls the menu alone. */
+#languages:popover-open, #languages .more-languages > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.125rem; }
 #languages:popover-open {
-  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.125rem; width: min(36rem, 100vw - 2 * var(--gutter));
+  width: min(36rem, 100vw - 2 * var(--gutter));
   max-height: calc(100dvh - 5.25rem); overflow-y: auto; overscroll-behavior: contain;
 }
 :is(#menu, #languages):popover-open a { padding: 0.6875rem 0.875rem; border-radius: 0.75rem; }
 :is(#menu, #languages):popover-open a:hover { background: var(--inset); }
 #languages a { color: var(--ink); font-weight: 550; text-decoration: none; }
 #languages a[aria-current] { background: var(--inset); font-weight: 700; }
+.more-languages { grid-column: 1 / -1; flex: 1 0 100%; }
+#languages .more-languages { margin-top: 0.375rem; padding-top: 0.375rem; }
+#languages .more-languages summary { padding: 0.6875rem 0.875rem; border-radius: 0.75rem; }
+#languages .more-languages summary:hover { background: var(--inset); }
 
 .intro { padding-block: 0.75rem 1.125rem; }
 .intro p { margin-top: 0.5rem; color: var(--soft); font-size: 1.0625rem; }
@@ -212,7 +220,7 @@ html, body { overflow-x: clip; }
   color: var(--soft); font: inherit; font-size: 0.8125rem; font-weight: 550; line-height: 1.3; text-align: center; cursor: pointer;
 }
 .picture img { display: block; width: 100%; height: auto; border-radius: 0.75rem; background: var(--surface); }
-.picture span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picture span { overflow: hidden; text-overflow: ellipsis; text-wrap: balance; }
 .picture:hover { color: var(--ink); }
 .picture:hover img { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--control); }
 .picture[aria-pressed="true"] { color: var(--ink); }
@@ -399,7 +407,10 @@ td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .prompt { max-height: 14rem; margin: 0.5rem 0 1rem; padding: 1rem; overflow: auto; border-radius: 1rem; background: var(--inset); font-size: 0.8125rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 footer { padding-block: 1.5rem 3rem; color: #575c6b; font-size: 0.9375rem; }
 footer p { max-width: 44rem; margin-bottom: 0.5rem; }
-.language-list { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
+.language-list, .language-list .more-languages > div { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+.language-list { margin-top: 1.25rem; }
+.language-list .more-languages { border: 0; }
+.language-list summary { padding: 0.375rem 0; }
 .language-list a { padding-block: 0.375rem; }
 .language-list a[aria-current] { color: inherit; font-weight: 650; text-decoration: none; }
 
@@ -421,8 +432,8 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .site { gap: 0.5rem; padding-block: 0.625rem; }
   /* A phone has room for the globe alone: its name stays for a screen reader. */
   .language-button { width: 2.75rem; justify-content: center; padding: 0; }
-  #languages:popover-open { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #languages a { padding-inline: 0.625rem; }
+  #languages:popover-open, #languages .more-languages > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #languages a, #languages .more-languages summary { padding-inline: 0.625rem; }
   .language-button span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   /* One row to swipe: the picture, the button and the first card share the window. */
   .gallery {
@@ -439,6 +450,8 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .families { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.875rem; }
   .families figcaption { padding: 0.5rem 0.75rem 0.625rem; font-size: 0.875rem; }
   .families p { font-size: 0.875rem; }
+  /* Beside a small picture, a long word breaks where its language allows it. */
+  .samples li p { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
   .facts-of-privacy { gap: 1rem; }
   .fold > summary { display: block; min-height: 3rem; padding: 0.75rem 1.25rem; border: 1px solid var(--control); border-radius: 0.875rem; text-align: center; }
   .fold[open] > summary { margin-bottom: 1.25rem; }
@@ -448,6 +461,10 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .runtimes { gap: 1rem; }
   .choose p { display: none; }
   .choose p[data-said] { display: block; }
+}
+/* The three searches stay on one line on the narrowest phones, in every language. */
+@media (max-width: 23.5rem) {
+  .segments span { padding-inline: 0.5rem; font-size: 0.875rem; }
 }
 @media (min-width: 48rem) {
   .cards { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }

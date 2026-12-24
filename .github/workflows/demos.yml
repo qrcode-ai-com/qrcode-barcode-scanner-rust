@@ -24,6 +24,9 @@ on:
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
       - docs/assets/readme/objects/coffee-without-code*
+      # Each language of the demos links the headings of its own front page.
+      - README.md
+      - docs/readme/**
       - tests/wasm-browser/package.json
       - tests/wasm-browser/package-lock.json
 

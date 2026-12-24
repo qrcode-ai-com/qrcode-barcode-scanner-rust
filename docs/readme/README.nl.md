@@ -58,7 +58,7 @@ Eén scan geeft beide codes: de link uit de QR-code en de artikelcode uit de bar
 
 Hier kiest [`jq`](https://jqlang.org) twee velden uit het rapport. Zonder `jq` schrijft `qrscan parcel.jpg` het hele rapport als JSON, met de plek van elke code in de foto. Met `qrscan parcel.jpg --pretty` krijg je een overzicht dat prettig leest.
 
-Liever eerst proberen zonder iets te installeren? Deze [demopagina](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (in het Engels) leest je afbeeldingen in de browser, met dezelfde engine.
+Liever eerst proberen zonder iets te installeren? Deze [demopagina](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nl/) leest je afbeeldingen in de browser, met dezelfde engine.
 
 ## Voorbeelden met foto’s
 

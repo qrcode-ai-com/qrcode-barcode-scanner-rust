@@ -58,7 +58,7 @@ O singură scanare îți dă ambele coduri: linkul din codul QR și codul artico
 
 Aici, [`jq`](https://jqlang.org) alege două câmpuri din raport. Fără el, `qrscan parcel.jpg` scrie tot raportul în format JSON, cu poziția fiecărui cod în fotografie, iar `qrscan parcel.jpg --pretty` afișează un rezumat ușor de citit.
 
-Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (în engleză) îți citește imaginile direct în browser, cu același motor.
+Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ro/) îți citește imaginile direct în browser, cu același motor.
 
 ## Exemple din fotografii
 

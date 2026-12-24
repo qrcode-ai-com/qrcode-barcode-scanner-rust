@@ -58,7 +58,7 @@ Satu imbasan memberikan kedua-dua kod: pautan daripada kod QR dan kod barang dar
 
 Di sini [`jq`](https://jqlang.org) memilih dua medan daripada laporan. Tanpanya, `qrscan parcel.jpg` menulis laporan penuh dalam JSON, termasuk kedudukan setiap kod dalam gambar, manakala `qrscan parcel.jpg --pretty` memaparkan ringkasan yang mudah dibaca.
 
-Mahu mencuba tanpa memasang apa-apa? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) ini (dalam bahasa Inggeris) membaca imej anda terus dalam pelayar dengan enjin yang sama.
+Mahu mencuba tanpa memasang apa-apa? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ms/) ini membaca imej anda terus dalam pelayar dengan enjin yang sama.
 
 ## Contoh pada gambar sebenar
 
@@ -295,6 +295,8 @@ Enjin ini ditulis untuk QR Code AI. Untuk mengimbas sesuatu sekarang, buka [peng
 Projek ini membaca kod, bukan membuatnya. Untuk itu, anda boleh [membuat kod QR](https://qrcode-ai.com/ms-MY/qr-code-generator) dengan logo dan warna anda sendiri, atau menggunakan [penjana kod bar](https://qrcode-ai.com/ms-MY/penjana-kod-bar) untuk EAN-13, UPC-A, Code 128 atau Data Matrix. Panduan bahasa Melayu menunjukkan cara menambahkan [pembacaan kod QR](https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations) dan [pembacaan kod bar](https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations) pada alat yang sudah anda gunakan. Yang lain semuanya ada di [qrcode-ai.com](https://qrcode-ai.com/ms-MY).
 
 ## Dokumentasi, bantuan dan lesen
+
+Terdapat juga panduan ringkas dalam bahasa Melayu: [imbas kod QR atau kod bar daripada gambar](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ms).
 
 Dokumentasi terperinci adalah dalam bahasa Inggeris: [panduan dengan latihan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [perintah `qrscan`](../api/cli.mdx), halaman tentang [Node.js](../api/node.mdx), [pelayar](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) dan [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [laporan medan demi medan](../api/report.mdx) dan [perbandingan dengan pengimbas lain](../comparison.mdx).
 

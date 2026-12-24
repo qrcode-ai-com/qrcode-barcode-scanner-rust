@@ -58,7 +58,7 @@ Een skandering gee albei kodes: die skakel uit die QR-kode en die artikelkode ui
 
 Hier kies [`jq`](https://jqlang.org) twee velde uit die verslag. Daarsonder skryf `qrscan parcel.jpg` die hele verslag as JSON, met die plek van elke kode op die foto, en `qrscan parcel.jpg --pretty` wys 'n opsomming wat maklik lees.
 
-Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (in Engels) lees jou beelde reg in die blaaier, met dieselfde enjin.
+Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/af/) lees jou beelde reg in die blaaier, met dieselfde enjin.
 
 ## Voorbeelde op foto's
 
@@ -295,6 +295,8 @@ Die enjin is vir QR Code AI geskryf. Wil jy nou dadelik iets skandeer? Maak die 
 Hierdie projek lees kodes, dit maak hulle nie. Daarvoor kan jy [self 'n QR-kode maak](https://qrcode-ai.com/af-ZA/qr-code-generator) met jou eie logo en kleure, of die [strepieskode-generator](https://qrcode-ai.com/af-ZA/strepieskodegenerator) gebruik vir EAN-13, UPC-A, Code 128 of Data Matrix. Afrikaanse gidse wys hoe om [die lees van QR-kodes](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations) en [die lees van strepieskodes](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations) te voeg by die gereedskap wat jy reeds gebruik. Al die res is op [qrcode-ai.com](https://qrcode-ai.com/af-ZA).
 
 ## Dokumentasie, hulp en lisensie
+
+Daar is ook ’n kort gids in Afrikaans: [skandeer ’n QR-kode of strepieskode uit ’n foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/af).
 
 Die uitvoerige dokumentasie is in Engels: die [gids met oefeninge](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), die [opdrag `qrscan`](../api/cli.mdx), die bladsye oor [Node.js](../api/node.mdx), die [blaaier](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) en [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), die [verslag veld vir veld](../api/report.mdx) en die [vergelyking met ander skandeerders](../comparison.mdx).
 

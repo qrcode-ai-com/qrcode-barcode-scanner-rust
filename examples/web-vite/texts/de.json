@@ -5,7 +5,8 @@
     "name": "Deutsch",
     "site": "de-DE",
     "og": "de_DE",
-    "label": "Sprache"
+    "label": "Sprache",
+    "more": "Weitere Sprachen"
   },
   "links": {
     "home": "https://qrcode-ai.com/de-DE",
@@ -40,7 +41,7 @@
       "[Barcode-Scanner](bc_scanner)",
       "[Integrationen](qr_guides)",
       "[Pakete](#packages)",
-      "[Quellcode (englisch)](repository)"
+      "[Quellcode](repository)"
     ]
   },
   "intro": {
@@ -158,7 +159,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Der Barcode auf dem Paketetikett"
     },
-    "text": "Codes verschiedener Formate in einem Bild stehen zusammen in einem Bericht. Die [Liste der unterstützten Formate](supported) (auf Englisch) nennt die bekannten Grenzen."
+    "text": "Codes verschiedener Formate in einem Bild stehen zusammen in einem Bericht. Die [Liste der unterstützten Formate](supported) nennt die bekannten Grenzen."
   },
   "privacy": {
     "title": "Dein Bild bleibt privat",
@@ -186,7 +187,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (englisch), nutzt den installierten Befehl qrscan",
     "php": "[`qrcode-barcode-scanner-php`](php) (englisch), nutzt den installierten Befehl qrscan",
     "commandTitle": "Kommandozeile",
-    "command": "[`qrscan`](command_line) (englisch) für macOS, Linux und Windows"
+    "command": "[`qrscan`](command_line) für macOS, Linux und Windows"
   },
   "more": {
     "title": "Mit der Kamera scannen oder einen Testcode erstellen",
@@ -234,7 +235,7 @@
       },
       {
         "question": "Was tun, wenn kein Code gefunden wird?",
-        "answer": "Nutze den Modus Gründlich, er sucht am genauesten. Versuche es danach mit einem schärferen oder näheren Foto, auf dem der [leere Rand um den Code](quiet_zone) (Seite auf Englisch) zu sehen ist."
+        "answer": "Nutze den Modus Gründlich, er sucht am genauesten. Versuche es danach mit einem schärferen oder näheren Foto, auf dem der [leere Rand um den Code](guide) zu sehen ist."
       },
       {
         "question": "Kann ich einen gescannten Link gefahrlos öffnen?",
@@ -327,9 +328,9 @@
       "thorough": "Gründlich scannen",
       "closer": "Fotografiere den Code näher und gerade, ohne Spiegelung und mit dem leeren Rand um ihn herum.",
       "another": "Anderes Bild auswählen",
-      "guide": "Der Ratgeber mit Bildern: ",
-      "guideName": "Warum sich ein QR-Code oder Barcode nicht scannen lässt",
-      "guideEnd": " (auf Englisch).",
+      "guide": "Lies im Ratgeber: ",
+      "guideName": "Der Code lässt sich nicht scannen? Prüfe vier Dinge",
+      "guideEnd": ".",
       "sample": "Sieh dir an, wie ein Scan mit zwei Codes aussieht.",
       "scan": "{name} scannen"
     },

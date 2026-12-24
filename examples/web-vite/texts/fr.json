@@ -5,7 +5,8 @@
     "name": "Français",
     "site": "fr-FR",
     "og": "fr_FR",
-    "label": "Langue"
+    "label": "Langue",
+    "more": "Autres langues"
   },
   "links": {
     "home": "https://qrcode-ai.com/fr-FR",
@@ -40,7 +41,7 @@
       "[Scanner code-barres](bc_scanner)",
       "[Intégrations](qr_guides)",
       "[Paquets](#packages)",
-      "[Code source (en anglais)](repository)"
+      "[Code source](repository)"
     ]
   },
   "intro": {
@@ -158,7 +159,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "Le code-barres de l’étiquette du colis"
     },
-    "text": "Des codes de formats différents sur une même image reviennent dans un seul rapport. La [liste des formats pris en charge](supported) (en anglais) précise les limites connues de chacun."
+    "text": "Des codes de formats différents sur une même image reviennent dans un seul rapport. La [liste des formats pris en charge](supported) précise les limites connues de chacun."
   },
   "privacy": {
     "title": "Votre image reste privée",
@@ -186,7 +187,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go) (en anglais), avec la commande qrscan installée",
     "php": "[`qrcode-barcode-scanner-php`](php) (en anglais), avec la commande qrscan installée",
     "commandTitle": "Ligne de commande",
-    "command": "[`qrscan`](command_line) (en anglais) pour macOS, Linux et Windows"
+    "command": "[`qrscan`](command_line) pour macOS, Linux et Windows"
   },
   "more": {
     "title": "Scanner avec la caméra, ou créer un code pour essayer",
@@ -234,7 +235,7 @@
       },
       {
         "question": "Que faire si aucun code n’est détecté ?",
-        "answer": "Passez en mode approfondi, celui qui cherche le plus. Essayez ensuite une photo plus nette ou plus proche, qui garde la [marge vide autour du code](quiet_zone) (page en anglais)."
+        "answer": "Passez en mode approfondi, celui qui cherche le plus. Essayez ensuite une photo plus nette ou plus proche, qui garde la [marge vide autour du code](guide)."
       },
       {
         "question": "Peut-on ouvrir sans risque un lien scanné ?",
@@ -327,9 +328,9 @@
       "thorough": "Passer en mode approfondi",
       "closer": "Photographiez le code de plus près, bien en face, sans reflet, et gardez la marge vide autour de lui.",
       "another": "Choisir une autre image",
-      "guide": "Lisez le guide illustré : ",
-      "guideName": "Pourquoi un QR code ou un code-barres ne se scanne pas",
-      "guideEnd": " (en anglais).",
+      "guide": "Lisez dans le guide : ",
+      "guideName": "Le code ne se lit pas ? Vérifiez quatre points",
+      "guideEnd": ".",
       "sample": "Voyez ce que donne la lecture d’une photo qui contient deux codes.",
       "scan": "Scanner {name}"
     },

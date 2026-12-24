@@ -58,7 +58,7 @@ Una sola lettura dà entrambi i codici, il link del QR code e la sigla del codic
 
 Qui [`jq`](https://jqlang.org) sceglie due campi del rapporto. Senza `jq`, `qrscan parcel.jpg` scrive tutto il rapporto in JSON, con la posizione di ogni codice nella foto, e `qrscan parcel.jpg --pretty` ne mostra un riassunto leggibile.
 
-Per provare senza installare nulla, questa [pagina dimostrativa](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (in inglese) legge le tue immagini nel browser, con lo stesso motore.
+Per provare senza installare nulla, questa [pagina dimostrativa](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/it/) legge le tue immagini nel browser, con lo stesso motore.
 
 ## Esempi con foto
 

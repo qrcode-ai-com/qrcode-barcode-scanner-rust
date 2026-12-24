@@ -1,6 +1,6 @@
 // Opens the page in each of its languages, in a real browser, and writes down what it finds:
 //
-//   node languages.mjs URL OUT_DIR [--only TAG,TAG] [--channel NAME] [--social]
+//   node languages.mjs URL OUT_DIR [--only TAG,TAG] [--channel NAME] [--lanes N] [--social]
 //
 // The languages are the files of ../texts, or those that --only names. Each page is opened by a
 // browser that asks for another language, scans the parcel by itself, then every picture of its
@@ -8,8 +8,8 @@
 // its texts, the codes of each picture next to those it announces, the pictures it fetched, what it
 // said at each step and what did not fit at 1280, 390 and 320 pixels. It judges
 // nothing: scripts/check-demo-page.py --languages does. --social also writes the picture that a
-// shared link shows, one for each language but English. Run it from a project that installed
-// Playwright.
+// shared link shows, one for each language but English. Four pages are open at a time, or as many as
+// --lanes says. Run it from a project that installed Playwright.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
@@ -23,9 +23,10 @@ if (social) args.splice(args.indexOf('--social'), 1);
 const option = (name) => (args.includes(name) ? args.splice(args.indexOf(name), 2)[1] : undefined);
 const channel = option('--channel');
 const only = option('--only')?.split(',');
+const lanes = Number(option('--lanes') ?? 4);
 const [url, out] = args;
 if (!url || !out) {
-  console.error('usage: node languages.mjs URL OUT_DIR [--only TAG,TAG] [--channel NAME] [--social]');
+  console.error('usage: node languages.mjs URL OUT_DIR [--only TAG,TAG] [--channel NAME] [--lanes N] [--social]');
   process.exit(2);
 }
 const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwright');
@@ -83,9 +84,18 @@ const misfits = () => {
 
 const browser = await chromium.launch({ channel });
 const pages = [];
-try {
-  await mkdir(out, { recursive: true });
-  for (const { tag, folder } of languages) {
+const waiting = [...languages.entries()];
+// The pages load one after the other, up to the end of their first scan: a small test server drops
+// requests that come at the same instant. The rest of their checks run side by side.
+let door = Promise.resolve();
+const inTurn = (load) => {
+  const mine = door.then(load);
+  door = mine.catch(() => {});
+  return mine;
+};
+const open = async () => {
+  for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
+    const [place, { tag, folder }] = next;
     const opened = new URL(folder === '' ? './' : `${folder}/`, url).href;
     // A visitor whose browser asks for another language stays on the page that was opened.
     const context = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: tag === 'en' ? 'fr-FR' : 'en-US', reducedMotion: 'reduce' });
@@ -93,11 +103,11 @@ try {
     await page.addInitScript(clipboard());
     const fetched = new Set();
     page.on('request', (request) => { if (/\.(jpg|webp|png|svg)$/.test(new URL(request.url()).pathname)) fetched.add(request.url().replace(new URL('./', url).href, '')); });
-    const answer = await page.goto(opened);
+    const [answer, scan] = await inTurn(async () => [await page.goto(opened), await lastScan(page, 0)])
+      .catch((error) => { throw new Error(`${opened} did not scan its first picture: ${error.message}`); });
     const row = { tag, opened, status: answer.status() };
     // A heading keeps a name such as QR-Code on one line with a span, which is no part of its text.
     const raw = (await answer.text()).replace(/<\/?span[^>]*>/g, '');
-    const scan = await lastScan(page, 0);
     row.scan = { state: scan.state, summary: scan.summary, codes: scan.report ? codesOf(scan.report) : [] };
     row.landed = page.url();
     Object.assign(row, await page.evaluate(facts));
@@ -123,13 +133,23 @@ try {
     const refused = await lastScan(page, before);
     row.refused = { state: refused.state, summary: refused.summary };
 
-    // The menu of languages, from the keyboard alone.
+    // The menu of languages, from the keyboard alone: the names in sight, then those that are folded.
     await page.focus('.language-button');
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => document.getElementById('languages').matches(':popover-open'), null, { timeout: 5000 });
-    await page.keyboard.press('Tab');
-    row.menu = await page.evaluate(() => ({ reached: document.activeElement.closest('#languages') !== null,
-      links: [...document.querySelectorAll('#languages a')].map((node) => ({ text: node.textContent.trim(), lang: node.lang, href: node.href, current: node.getAttribute('aria-current') })) }));
+    const reached = [];
+    for (let stop = ''; reached.length < 2 * languages.length + 60; reached.push(stop)) {
+      await page.keyboard.press('Tab');
+      stop = await page.evaluate(() => {
+        const node = document.activeElement;
+        return node.closest('#languages') === null ? null : node.lang || node.tagName.toLowerCase();
+      });
+      if (stop === null) break;
+      if (stop === 'summary') await page.keyboard.press('Enter');
+    }
+    row.menu = { reached, links: await page.$$eval('#languages a', (nodes) => nodes.map((node) => ({ text: node.textContent.trim(), lang: node.lang,
+      href: node.href, current: node.getAttribute('aria-current'), folded: node.closest('details') !== null }))) };
+    row.foot = await page.$$eval('.language-list a', (nodes) => nodes.map((node) => node.lang));
     await page.keyboard.press('Escape');
 
     // The pictures further down are fetched when they come near the window.
@@ -140,6 +160,11 @@ try {
     row.undrawn = await page.$$eval('img', (nodes) => nodes.filter((node) => !node.hidden && node.naturalWidth === 0).map((node) => node.src));
     row.fetched = [...fetched].sort();
 
+    // Every fold is open, and the menu of languages too: each name must fit.
+    await page.evaluate(() => {
+      for (const fold of document.querySelectorAll('.more-languages')) fold.open = true;
+      document.getElementById('languages').showPopover();
+    });
     row.misfits = {};
     for (const width of [1280, 390, 320]) {
       await page.setViewportSize({ width, height: 800 });
@@ -147,10 +172,14 @@ try {
       row.misfits[width] = await page.evaluate(misfits);
     }
     await context.close();
-    pages.push(row);
+    pages[place] = row;
     console.log(`${tag}  ${row.scan.summary} | ${row.none.summary} | ${row.copied}`);
     if (social && folder !== '') await socialCard(browser, opened, join(out, `social-card-${folder}.jpg`));
   }
+};
+try {
+  await mkdir(out, { recursive: true });
+  await Promise.all(Array.from({ length: lanes }, open));
   await writeFile(join(out, 'languages.json'), `${JSON.stringify({ site: url, pages }, null, 1)}\n`);
 } finally {
   await browser.close();

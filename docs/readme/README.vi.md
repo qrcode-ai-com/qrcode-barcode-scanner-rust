@@ -58,7 +58,7 @@ Chỉ một lần quét đã cho cả hai mã, gồm liên kết trong mã QR v�
 
 Ở đây, [`jq`](https://jqlang.org) chọn ra hai trường của báo cáo. Nếu không dùng `jq`, `qrscan parcel.jpg` ghi toàn bộ báo cáo dạng JSON, kèm vị trí của từng mã trong ảnh, còn `qrscan parcel.jpg --pretty` cho bản tóm tắt dễ đọc.
 
-Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) này (bằng tiếng Anh) đọc ảnh của bạn ngay trong trình duyệt, với cùng bộ giải mã đó.
+Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/vi/) này đọc ảnh của bạn ngay trong trình duyệt, với cùng bộ giải mã đó.
 
 ## Ví dụ qua ảnh chụp
 

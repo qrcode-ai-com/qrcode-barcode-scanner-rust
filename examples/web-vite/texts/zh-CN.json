@@ -5,7 +5,8 @@
     "name": "简体中文",
     "site": "zh-CN",
     "og": "zh_CN",
-    "label": "语言"
+    "label": "语言",
+    "more": "其他语言"
   },
   "links": {
     "home": "https://qrcode-ai.com/zh-CN",
@@ -40,7 +41,7 @@
       "[条形码扫描器](bc_scanner)",
       "[集成](qr_guides)",
       "[软件包](#packages)",
-      "[源代码（英文）](repository)"
+      "[源代码](repository)"
     ]
   },
   "intro": {
@@ -158,7 +159,7 @@
       "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
       "alt": "包裹标签上的条形码"
     },
-    "text": "同一张图片中不同格式的码会列在同一份报告里。[支持的格式列表](supported)（英文）说明了每种格式的已知限制。"
+    "text": "同一张图片中不同格式的码会列在同一份报告里。[支持的格式列表](supported)说明了每种格式的已知限制。"
   },
   "privacy": {
     "title": "图片只留在你的设备上",
@@ -186,7 +187,7 @@
     "go": "[`qrcode-barcode-scanner-go`](go)（英文），通过已安装的 qrscan 命令运行",
     "php": "[`qrcode-barcode-scanner-php`](php)（英文），通过已安装的 qrscan 命令运行",
     "commandTitle": "命令行",
-    "command": "[`qrscan`](command_line)（英文），支持 macOS、Linux 和 Windows"
+    "command": "[`qrscan`](command_line)，支持 macOS、Linux 和 Windows"
   },
   "more": {
     "title": "用相机扫描，或制作测试用的码",
@@ -234,7 +235,7 @@
       },
       {
         "question": "未识别到任何码时该怎么办？",
-        "answer": "请使用搜索最仔细的精细模式。然后试试更清晰或更近的照片，并保留[码四周的空白边距](quiet_zone)（英文页面）。"
+        "answer": "请使用搜索最仔细的精细模式。然后试试更清晰或更近的照片，并保留[码四周的空白边距](guide)。"
       },
       {
         "question": "打开扫描到的链接安全吗？",
@@ -326,9 +327,9 @@
       "thorough": "使用精细模式",
       "closer": "请靠近一些，从正面拍摄并避免反光，码的四周要留出空白边距。",
       "another": "选择其他图片",
-      "guide": "阅读图解指南：",
-      "guideName": "二维码或条形码为什么扫不出来",
-      "guideEnd": "（英文）。",
+      "guide": "请阅读指南中的“",
+      "guideName": "扫不出来？先检查四点",
+      "guideEnd": "”。",
       "sample": "看看含有两个码的照片扫描后的结果。",
       "scan": "扫描{name}"
     },

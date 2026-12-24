@@ -64,7 +64,7 @@
     "other": "在{name}中找到 {count} 个码。"
   },
   "nothing": "这张图片里没有找到二维码或条形码。",
-  "nothing_help": "阅读图解指南：[二维码或条形码为什么扫不出来](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英文）。",
+  "nothing_help": "请阅读指南中的“[扫不出来？先检查四点](guide)”。",
   "cut": "扫描因时间上限而停止，可能漏掉部分码。请在“{options}”里提高上限。",
   "error_no_image": "这个文件不是扫描器能读取的图片。请选择 PNG、JPEG、WebP 或 GIF 文件。",
   "error_dimensions": "这张图片太大。应用最多可读取每边 {side} 像素、总计 {megapixels}00 万像素的图片。",
@@ -133,7 +133,7 @@
   "budget": "时间上限（毫秒）",
   "budget_help": "设为 0 时，扫描会一直运行到完成。",
   "samples_only": "这个页面只扫描示例照片。要扫描自己的图片，请打开[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)，也可以[在你的电脑上运行这个应用](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
-  "note": "QR Code & Barcode Scanner {version} 在提供这个页面的电脑上运行。图片在内存中读取，应用不保存任何内容。在 Streamlit Community Cloud 上，这是 Streamlit 位于美国的服务器，Streamlit 还会记录页面的使用统计数据。",
+  "note": "[QR Code & Barcode Scanner](repository) {version} 在提供这个页面的电脑上运行。图片在内存中读取，应用不保存任何内容。在 Streamlit Community Cloud 上，这是 Streamlit 位于美国的服务器，Streamlit 还会记录页面的使用统计数据。",
   "banner_alt": "用 Rust 编写的同一个引擎，读出演唱会海报上的二维码、饮料罐上的 EAN-13 条形码和登机牌上的 Aztec 码，可用于 Rust、Node.js、浏览器、Python、Go、PHP 和命令行",
   "links_title": "用相机扫描，或制作测试用的码",
   "links_camera": "要用相机扫描，请在浏览器中打开[二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)。在手机上，请使用[二维码扫描应用](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app)或[条形码扫描应用](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app)。",
@@ -142,7 +142,7 @@
   "ask_title": "询问 AI",
   "ask_note": "ChatGPT、Claude、Grok 和 Perplexity 打开时会带上关于这个应用的问题。使用 Gemini、Copilot、DeepSeek、Meta AI 和 Qwen 时，请粘贴下面的文本。可能需要登录。请对照文档核实回答。",
   "ask_open": "以纯文本复制问题",
-  "prompt": "我怎样才能在自己的电脑上运行这个 Streamlit 应用，并调整成适合我自己的图片？这是 QR Code & Barcode Scanner 的 Python 演示，也就是 QR Code AI 的开源扫描器。已提供的背景信息（请对照来源核实）：应用会读取图片里所有的二维码和条形码，在图片旁列出每个码，在引擎测得的位置画出外框，并显示完整报告。图片在应用服务器的内存中读取，不会保存。请先阅读下面的公开页面并注明出处；如果有页面无法访问，或有事实无法核实，请直接说明。请给出最短的可运行示例和我应该看到的输出，然后说明限制和许可证。不要编造安装命令、测试数据或对比。请用简体中文回答。公开来源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi",
+  "prompt": "我怎样才能在自己的电脑上运行这个 Streamlit 应用，并调整成适合我自己的图片？这是 QR Code & Barcode Scanner 的 Python 演示，也就是 QR Code AI 的开源扫描器。已提供的背景信息（请对照来源核实）：应用会读取图片里所有的二维码和条形码，在图片旁列出每个码，在引擎测得的位置画出外框，并显示完整报告。图片在应用服务器的内存中读取，不会保存。请先阅读下面的公开页面并注明出处；如果有页面无法访问，或有事实无法核实，请直接说明。请给出最短的可运行示例和我应该看到的输出，然后说明限制和许可证。不要编造安装命令、测试数据或对比。请用简体中文回答。公开来源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi",
   "steps_title": "工作方式",
   "steps": [
     {
@@ -180,8 +180,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "同一张图片中不同格式的码会列在同一份报告里。[支持的格式列表](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)（英文）说明了每种格式的已知限制。",
+  "formats_text": "同一张图片中不同格式的码会列在同一份报告里。[支持的格式列表](supported)说明了每种格式的已知限制。",
   "runtimes_title": "同一个扫描器，多种编程语言",
-  "runtimes_text": "Rust、Node.js、浏览器和 Python 软件包内含引擎。Go 和 PHP 软件包没有解码器，而是启动 `qrscan`，再把它的报告交给你。[扫描器的代码仓库](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)（英文）列出了所有安装方式。",
+  "runtimes_text": "Rust、Node.js、浏览器和 Python 软件包内含引擎。Go 和 PHP 软件包没有解码器，而是启动 `qrscan`，再把它的报告交给你。[扫描器的代码仓库](repository)列出了所有安装方式。",
   "thousands": ","
 }

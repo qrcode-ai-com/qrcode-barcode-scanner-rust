@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "hu",
+    "folder": "hu",
+    "name": "Magyar",
+    "site": "hu-HU",
+    "og": "hu_HU",
+    "label": "Nyelv",
+    "more": "További nyelvek"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/hu-HU",
+    "qr_scanner": "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3",
+    "bc_scanner": "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3",
+    "qr_app": "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app",
+    "bc_app": "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app",
+    "qr_create": "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor",
+    "bc_create": "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor",
+    "qr_guides": "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations",
+    "bc_guides": "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations"
+  },
+  "meta": {
+    "title": "QR-kód-olvasó: beolvasás képről | QR Code AI",
+    "description": "Ingyenes QR-kód-olvasó a böngészőben: QR-kód és vonalkód beolvasása fényképről vagy képernyőképről. Nyílt forráskódú, és a képe az eszközén marad.",
+    "share": "Olvasson be QR-kódot vagy vonalkódot fényképről vagy képernyőképről, közvetlenül a böngészőben. Ingyenes, nyílt forráskódú, és nincs feltöltés.",
+    "image": "Az oldal beolvasás után: egy csomagcímke bekeretezett QR-kóddal és vonalkóddal, mellette egy-egy kártya a kódok szövegével",
+    "app": "Nyílt forráskódú bemutató, amely a böngészőben olvassa be egy kép összes QR-kódját és vonalkódját. A kép az eszközön marad.",
+    "features": [
+      "QR-kód beolvasása képről",
+      "Vonalkód beolvasása képről",
+      "Több kód beolvasása egyetlen képről",
+      "A böngészőben működik, feltöltés nélkül"
+    ]
+  },
+  "header": {
+    "by": "a QR Code AI-tól",
+    "button": "Menü",
+    "label": "Az olvasó oldalai",
+    "menu": [
+      "[QR-kód-olvasó](qr_scanner)",
+      "[Vonalkódolvasó](bc_scanner)",
+      "[Integrációk](qr_guides)",
+      "[Csomagok](#packages)",
+      "[Forráskód](repository)"
+    ]
+  },
+  "intro": {
+    "title": "QR-kód-olvasó képekhez",
+    "text": "Ez a nyílt forráskódú QR-kód-olvasó a böngészőben olvassa be a QR-kódokat és a vonalkódokat. A képe az eszközén marad."
+  },
+  "scanner": {
+    "label": "Olvasó",
+    "empty": "Húzzon ide egy képet",
+    "drop": "Engedje el a beolvasáshoz",
+    "choose": "Kép kiválasztása",
+    "paste": "Beillesztés",
+    "hint": "PNG, JPEG, WebP vagy GIF. A képet az oldal bármely pontjára ráhúzhatja.",
+    "gallery": "Próbafényképek",
+    "result": "Eredmény",
+    "search": "Mód",
+    "frame": "Leggyorsabb",
+    "fast": "Gyors",
+    "full": "Alapos",
+    "report": "Teljes jelentés (JSON)",
+    "reportLabel": "Teljes jelentés",
+    "compare": "A három mód összehasonlítása ezen a képen",
+    "compareHint": "Amikor megnyitja ezt a részt, az olvasó háromszor olvassa be a képet.",
+    "codes": "Beolvasott kódok",
+    "time": "Idő"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Csomag",
+      "name": "a csomag fényképe",
+      "alt": "Sárga csomag egy sárga asztalon, felülnézetben, kobaltkék szalaggal lezárva. A címkéjén kék QR-kód látható sárga alapon és egy széles vonalkód, mellette egy nyitott doboz citrom.",
+      "about": "Egy citromos csomag címkéje. A QR-kódban egy rövid hivatkozás van a QR Code AI oldalára, a vonalkódban egy készletszám."
+    },
+    "concert": {
+      "label": "Koncert",
+      "name": "a koncertplakát fényképe",
+      "alt": "Bekeretezett koncertplakát egy nedves, lila csempés falon, éjszaka: színes üvegből formált hullám a lemenő nap előtt, nagy QR-kód a jegyekhez, az utcán rózsaszín neonfények tükröződnek.",
+      "about": "Egy koncertplakát az utcán. A „Tickets here” (jegyek itt) felirat melletti QR-kód a QR-kód-olvasót nyitja meg."
+    },
+    "drink": {
+      "label": "Üdítő",
+      "name": "az üdítősdoboz fényképe",
+      "alt": "Hideg üdítősdoboz korallpiros alapon, félbevágott vérnarancsok és jégkockák között. A címkéjén egy nevető róka fél narancsot ölel, mellette vonalkód.",
+      "about": "Egy doboz vérnarancsos üdítő. A vonalkódja tizenhárom számjegyű EAN-13, mint a bolti termékeken."
+    },
+    "cafe": {
+      "label": "Kávézó",
+      "name": "a kávézó fényképe",
+      "alt": "Narancssárga asztali kártya nagy barna QR-kóddal egy napsütötte kávéházi asztalon, mellette tejeskávé, croissant és egy narancssárga boglárka borostyánszínű vázában. A kártyán ez áll: „Scan for the menu”.",
+      "about": "Egy kártya a kávézó asztalán, rajta: „Scan for the menu” (olvassa be az étlapért). A QR-kódja a QR-kód-generátort nyitja meg."
+    },
+    "boarding": {
+      "label": "Repülő",
+      "name": "a beszállókártya fényképe",
+      "alt": "A Demo Air fehér és narancssárga beszállókártyája SUN és SEA között, a sárga szelvényén Aztec-kóddal. Piros útlevéltokon fekszik kobaltkék alapon, borostyánszínű napszemüveg és égszínkék sál mellett.",
+      "about": "Egy nem létező légitársaság beszállókártyája. Az Aztec-kódban a járatszám és az ülőhely van."
+    },
+    "skincare": {
+      "label": "Krém",
+      "name": "a krém fényképe",
+      "alt": "Magas, halvány rózsaszín kozmetikai doboz papírból kivágott bazsarózsával és sötét, négyzet alakú Data Matrix-kóddal, fényes rózsaszín felületen, egy rózsaszín tubus, egy nyitott krémes tégely és egy kinyílt bazsarózsa mellett.",
+      "about": "Egy bazsarózsás krém doboza. A kis négyzet alakú kódban a cikkszám és a tételszám van."
+    },
+    "museum": {
+      "label": "Múzeum",
+      "name": "a múzeum fényképe",
+      "alt": "Fehér tábla „Room 4” felirattal egy kiállítóterem türkizkék falán, rajta lekerekített, kék QR-kód, közepén a QR Code AI logójával, mellette korallpiros, sárga és kék hurkokból álló szobor.",
+      "about": "A 4. terem táblája egy múzeum falán. A középen logóval díszített QR-kód a vonalkódolvasót nyitja meg."
+    },
+    "market": {
+      "label": "Piac",
+      "name": "a piac fényképe",
+      "alt": "Zöld piaci asztal felülnézetben: lime, bazsalikom, spárga, saláta és retek öt kód körül. Vonalkód egy lime matricáján, QR-kód a pesztó címkéjén, Data Matrix egy piros bazsalikomos kártyán, a nyugtán pedig még egy vonalkód és egy Aztec-kód.",
+      "about": "Öt kód egyetlen fényképen: egy árcímke, egy függőcímke, egy ládakártya és egy nyugta."
+    },
+    "coffee": {
+      "label": "Nincs kód",
+      "name": "a kávé fényképe",
+      "alt": "Tejeskávé és croissant egy napsütötte kávéházi asztalon, kód nélkül.",
+      "about": "Egy kávé, egy croissant, és semmi, amit be lehetne olvasni. Az olvasó azt válaszolja, hogy nem talált kódot."
+    }
+  },
+  "samples": {
+    "title": "Mi van a próbafényképeken",
+    "text": "Válasszon egy fényképet, és az olvasó az oldal tetején beolvassa. Minden fénykép mellett ott áll a kódok pontos szövege."
+  },
+  "how": {
+    "title": "Így olvashat be egy QR-kódot képről",
+    "giveTitle": "Adjon meg egy képet",
+    "give": "Válasszon ki egy fényképet vagy képernyőképet, illessze be a Ctrl+V billentyűkkel, vagy húzza az oldal bármely pontjára.",
+    "seeTitle": "Nézze meg, mit talált",
+    "see": "Minden QR-kód és vonalkód keretet kap a képen, és egy kártyát a formátumával és a pontos szövegével.",
+    "useTitle": "Használja a szöveget",
+    "use": "Másolja ki, vagy nyissa meg a webcímet. A kártya előre megmutatja, melyik webhelyre vezet, és semmi sem nyílik meg magától."
+  },
+  "families": {
+    "title": "A beolvasható QR-kódok és vonalkódok",
+    "qr": {
+      "name": "QR-kódok",
+      "formats": "QR-kód, Micro QR, téglalap alakú Micro QR (rMQR)",
+      "alt": "QR-kód a csomag címkéjén"
+    },
+    "matrix": {
+      "name": "Más 2D-kódok",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Data Matrix-kód a krém dobozán"
+    },
+    "retail": {
+      "name": "Kereskedelem",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Vonalkód az üdítősdobozon"
+    },
+    "other": {
+      "name": "Más vonalkódok",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Vonalkód a csomag címkéjén"
+    },
+    "text": "A különböző formátumú kódok egy képről egyetlen jelentésbe kerülnek. A [támogatott formátumok listája](supported) megadja az ismert korlátokat."
+  },
+  "privacy": {
+    "title": "A képe Önnél marad",
+    "uploadTitle": "Nincs feltöltés",
+    "upload": "A böngésző az oldallal együtt letölti az olvasót, egy WebAssembly-modult. A képet az Ön eszközén olvassa be.",
+    "trackerTitle": "Nincs fiók, nincs követés",
+    "tracker": "Nem kell regisztrálnia. Az oldal nem használ látogatottságmérést, és nem tölt be szkriptet vagy betűkészletet más webhelyről.",
+    "openTitle": "Semmi sem nyílik meg magától",
+    "open": "Mindaz, amit egy kód tartalmaz, szövegként jelenik meg. Az oldal nem nyitja meg Ön helyett a webcímeket, és előnézetet sem kér le hozzájuk."
+  },
+  "add": {
+    "title": "Tegye az olvasót a saját oldalára",
+    "text": "Ez az oldal a [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) npm-csomagot futtatja egy workerben. Telepítse, majd olvasson be egy fájlt négy sor kóddal.",
+    "guides": "A [QR-kód-olvasó integrációi](qr_guides) és a [vonalkódolvasó integrációi](bc_guides) megmutatják, hol használhatja. Angol nyelven egy [böngészős gyakorlat](tutorial) lépésről lépésre felépít egy beolvasó oldalt, az [oldal forráskódja](page_source) pedig egy kis Vite-projekt, amelyet lemásolhat.",
+    "fold": "A kód megjelenítése",
+    "terminal": "Terminál",
+    "logs": "A csomag fényképénél a konzolon ez jelenik meg:"
+  },
+  "packages": {
+    "title": "Ugyanez az olvasó az Ön programnyelvén",
+    "fold": "A csomagok megjelenítése",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) az npm-en (angolul)",
+    "python": "[`qrcode-barcode-scanner`](pypi) a PyPI-on (angolul)",
+    "rust": "[`qrcode-barcode-scanner`](crates) a crates.io-n (angolul)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (angolul), a telepített qrscan paranccsal",
+    "php": "[`qrcode-barcode-scanner-php`](php) (angolul), a telepített qrscan paranccsal",
+    "commandTitle": "Parancssor",
+    "command": "[`qrscan`](command_line) macOS, Linux és Windows rendszerre"
+  },
+  "more": {
+    "title": "Olvasson be kamerával, vagy készítsen próbakódot",
+    "cards": [
+      {
+        "title": "Beolvasás kamerával",
+        "rows": [
+          "[QR-kód-olvasó online](qr_scanner)",
+          "[Vonalkódolvasó online](bc_scanner)",
+          "[QR-kód-olvasó alkalmazás](qr_app)",
+          "[Vonalkódolvasó alkalmazás](bc_app)"
+        ]
+      },
+      {
+        "title": "Kód készítése",
+        "rows": [
+          "[QR-kód-generátor](qr_create) hivatkozáshoz, wifihez vagy névjegyhez",
+          "[Vonalkódgenerátor](bc_create) EAN-, UPC- és Code 128-kódokhoz"
+        ]
+      },
+      {
+        "title": "További olvasnivaló",
+        "rows": [
+          "[A QR-kód-olvasó beépítése](qr_guides)",
+          "[A vonalkódolvasó beépítése](bc_guides)",
+          "[QR Code AI](home), a kezdőlap az összes eszközzel"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Gyakori kérdések",
+    "list": [
+      {
+        "question": "Feltöltődik a képem?",
+        "answer": "Nem. Az olvasó egy WebAssembly-modul, amely ezen az oldalon fut, és a böngésző a saját memóriájában olvassa be a képet. Az oldal semmit sem küld el a képről vagy a kódjairól."
+      },
+      {
+        "question": "Beolvasható egy QR-kód képernyőképről vagy fényképről?",
+        "answer": "Igen. Válassza ki a fájlt, illessze be a Ctrl+V billentyűkkel, vagy húzza az oldalra. A PNG-, JPEG-, WebP- és GIF-képek 32\u00a0MiB méretig működnek, az elforgatva mentett telefonos fényképek is."
+      },
+      {
+        "question": "Több kódot is be tud olvasni egyetlen képről?",
+        "answer": "Igen. A különböző formátumú QR-kódokat és vonalkódokat egyszerre olvassa be, és mindegyik saját kártyát kap, a képen elfoglalt helyével együtt."
+      },
+      {
+        "question": "Mit tegyek, ha nem talál kódot?",
+        "answer": "Válassza az Alapos módot, az keres a legtovább. Utána próbáljon meg egy élesebb vagy közelebbi fényképet, amelyen a [kód körüli üres margó](quiet_zone) (angol nyelvű oldal) is látszik."
+      },
+      {
+        "question": "Biztonságos megnyitni egy beolvasott hivatkozást?",
+        "answer": "Az oldal a teljes címet megmutatja, és azt is, melyik webhelyre vezet. Csak akkor nyílik meg, ha a Megnyitás gombra kattint. Az oldal nem ellenőrzi, mi van a cím mögött, ezért előbb olvassa el."
+      },
+      {
+        "question": "Használhatom az olvasót kereskedelmi termékben?",
+        "answer": "Igen. Az olvasó nyílt forráskódú. Az oldalon futó npm-csomagra az MIT- és az Apache-2.0-licenc vonatkozik, és mindkettő engedi a kereskedelmi felhasználást, ha megtartja a licencszövegeket."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Kérdezzen egy AI-t, és nézze meg, mi fut itt",
+    "title": "Kérdezzen egy AI-t",
+    "text": "A ChatGPT, a Claude, a Grok és a Perplexity egy erről az oldalról szóló kérdéssel nyílik meg. A Gemini, a Copilot, a DeepSeek, a Meta AI és a Qwen esetén illessze be az alábbi szöveget. Előfordulhat, hogy be kell jelentkeznie. Vesse össze a választ a dokumentációval.",
+    "copy": "A kérdés másolása egyszerű szövegként",
+    "select": "Jelölje ki a teljes szöveget, majd illessze be a választott asszisztensbe.",
+    "prompt": "Hogyan építhetem be ezt a böngészőben futó QR-kód- és vonalkódolvasót a saját weboldalamba? A kérdés a QR Code & Barcode Scanner nyílt forráskódú bemutató oldaláról szól, amelyet a QR Code AI tesz közzé. Megadott háttér (ellenőrizd a források alapján): az oldal a böngészőben olvassa be a QR-kódot vagy a vonalkódot egy képről. A képet egy WebAssembly-modul dekódolja az eszközön, és soha nem töltődik fel. A dekódolt hivatkozások szövegként jelennek meg, és soha nem nyílnak meg maguktól. Először olvasd el az alábbi nyilvános oldalakat, és hivatkozz rájuk forrásként; szólj, ha egy oldal nem érhető el, vagy egy állítás nem ellenőrizhető. Add meg a legrövidebb működő példát és a várható kimenetet, utána a korlátokat és a licencet. Ne találj ki telepítési parancsokat, mérési eredményeket vagy összehasonlításokat. Magyarul válaszolj. Nyilvános források:"
+  },
+  "runs": {
+    "title": "Ez fut ezen az oldalon",
+    "name": "npm-csomag",
+    "version": "A csomag verziója",
+    "module": "A WASM SHA-256 értéke",
+    "engine": "A motor verziója",
+    "waiting": "még nincs betöltve",
+    "text": "A név, a verzió és az SHA-256 a telepített csomagból származik. A motor verzióját az oldalon futó modul adja meg."
+  },
+  "footer": {
+    "license": "Az olvasó motorjára, a `@qrcode-ai-com/qrcode-barcode-scanner-wasm` npm-csomagra az MIT- és az Apache-2.0-licenc vonatkozik. Az [MIT-licenc](license_mit), az [Apache-licenc 2.0](license_apache) és a [GS1-közlemény](license_notice) angol nyelven az oldallal együtt érhető el.",
+    "makers": "A QR Code & Barcode Scanner nyílt forráskódú, a [QR Code AI](home) számára készítette Thibaut Mélen és Nicolas Cella (SuperNovae Studio).",
+    "marks": "A programnyelvek és termékek neve a tulajdonosaiké, és nem jelenti azt, hogy ők támogatják ezt az oldalt.",
+    "languages": "Ez az oldal más nyelveken"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR-kód",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Az olvasó betöltése…",
+    "waiting": "Következik: {name}.",
+    "ready": "Beolvasásra kész",
+    "readyHint": "Válasszon egy próbafényképet vagy egy saját képet.",
+    "scanning": "Beolvasás…",
+    "searching": {
+      "frame": "Leggyorsabb mód, {name}.",
+      "fast": "Gyors mód, {name}.",
+      "full": "Alapos mód, {name}."
+    },
+    "searches": {
+      "frame": "A legkönnyebb keresés, kameraképekhez.",
+      "fast": "Többet keres, mint a Leggyorsabb, és pontozza az első kódot.",
+      "full": "A legalaposabb keresés, és pontozza az első kódot."
+    },
+    "found": {
+      "one": "{count} kódot találtunk",
+      "other": "{count} kódot találtunk"
+    },
+    "none": "Nem található kód",
+    "unlisted": "Nincs felsorolt kód",
+    "where": "Kép: {name}, idő: {time}.",
+    "whereSized": "Kép: {name}, {width} × {height} képpont, idő: {time}.",
+    "stopped": "Kép: {name}. A beolvasás a vége előtt megállt, ezért lehet még kód a képen.",
+    "maybeMore": "Lehet még kód a képen.",
+    "next": {
+      "title": "Ezt próbálja meg most",
+      "frame": "A Leggyorsabb mód nem próbál ki mindent.",
+      "fast": "A Gyors mód nem próbál ki mindent.",
+      "thorough": "Indítsa el az Alapos módot",
+      "closer": "Fényképezzen közelebbről, szemből és tükröződés nélkül, és hagyja meg a kód körüli üres margót.",
+      "another": "Másik kép kiválasztása",
+      "guide": "Olvassa el az útmutatóban: ",
+      "guideName": "Nem olvasható a kód? Négy dolgot nézzen meg",
+      "guideEnd": ".",
+      "sample": "Nézze meg, mit ad a beolvasás egy kétkódos fényképen.",
+      "scan": "Beolvasás: {name}"
+    },
+    "kinds": {
+      "url": "Webcím",
+      "wifi": "Wifihálózat",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Belső használatú szám",
+      "product": "Cikkszám",
+      "gs1": "GS1-adatok",
+      "contact": "Névjegy",
+      "event": "Naptáresemény",
+      "email": "E-mail",
+      "sms": "SMS",
+      "tel": "Telefonszám",
+      "geo": "Hely",
+      "payment": "Fizetési cím",
+      "text": "Szöveg",
+      "none": "Nincs szöveg"
+    },
+    "fields": {
+      "network": "Hálózat",
+      "password": "Jelszó",
+      "security": "Biztonság",
+      "hidden": "Rejtett hálózat",
+      "yes": "igen",
+      "gtin": "GTIN",
+      "check": "Ellenőrzés",
+      "name": "Név",
+      "phone": "Telefon",
+      "email": "E-mail",
+      "address": "Cím",
+      "to": "Címzett",
+      "subject": "Tárgy",
+      "message": "Üzenet",
+      "number": "Szám",
+      "latitude": "Földrajzi szélesség",
+      "longitude": "Földrajzi hosszúság",
+      "scheme": "Típus",
+      "amount": "Összeg"
+    },
+    "elements": {
+      "10": "Gyártási tétel",
+      "11": "Gyártva, ééhhnn",
+      "15": "Minőségét megőrzi, ééhhnn",
+      "17": "Lejárat, ééhhnn",
+      "21": "Sorozatszám"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Ez a szám csak egy régión belül egyedi.",
+      "company": "Ez a szám csak egy vállalaton belül egyedi."
+    },
+    "places": {
+      "one": "{count} helyen a képen.",
+      "other": "{count} helyen a képen."
+    },
+    "noText": "Ebben a kódban nincs szöveg.",
+    "line": "A képen lévő vonal mutatja, hol olvasta végig az olvasó a vonalakat.",
+    "dots": "A képen lévő pontok az olvasó mérési pontjai. A kód szélét nem sikerült megerősíteni.",
+    "tag": "{code}. kód: ugrás a kártyájára",
+    "open": "Megnyitás: {host}",
+    "newTab": " (új lapon)",
+    "quality": "Beolvasási minőség: 100-ból {value}, {grade}",
+    "grades": {
+      "excellent": "kiváló",
+      "good": "jó",
+      "acceptable": "elfogadható",
+      "fair": "gyenge",
+      "poor": "rossz"
+    },
+    "copy": "Másolás",
+    "copyAll": "Összes másolása",
+    "copied": "Másolva",
+    "notCopied": "Nincs másolva",
+    "copyRefused": "A böngésző nem engedte a másolást. A szöveg ki van jelölve: másolja ki a billentyűzettel.",
+    "copies": {
+      "text": ": szöveg",
+      "code": ": a(z) {number}. kód szövege",
+      "network": ": a hálózat neve",
+      "password": ": jelszó",
+      "install": ": telepítési parancs",
+      "snippet": ": példakód"
+    },
+    "saidCopied": {
+      "text": "A szöveg a vágólapra került.",
+      "code": "A(z) {number}. kód szövege a vágólapra került.",
+      "network": "A hálózat neve a vágólapra került.",
+      "password": "A jelszó a vágólapra került.",
+      "install": "A telepítési parancs a vágólapra került.",
+      "snippet": "A példakód a vágólapra került."
+    },
+    "chosenAlt": "A kiválasztott kép: {name}",
+    "pasted": "a beillesztett kép",
+    "clipboardEmpty": "Nincs kép a vágólapon. Másoljon ki egyet, majd illessze be ide.",
+    "clipboardRefused": "A böngésző nem adott hozzáférést a vágólaphoz. Nyomja meg a Ctrl+V, Macen a ⌘V billentyűket.",
+    "tooLarge": "Ez a kép túl nagy",
+    "tooLargeHint": "A(z) {name} nagyobb 32\u00a0MiB-nál. Válasszon kisebb képet.",
+    "fileUnread": "A fájl nem olvasható",
+    "fileUnreadHint": "A(z) {name} nem olvasható. Válassza ki újra.",
+    "pictureUnread": "A fénykép nem töltődött be",
+    "pictureUnreadHint": "Nem történt beolvasás, mert {cause}. Töltse be újra az oldalt, vagy válasszon egy saját képet.",
+    "causes": {
+      "unreachable": "a fénykép címe nem érhető el",
+      "status": "a kiszolgáló HTTP {status} választ adott",
+      "type": "a kiszolgáló nem küldte el a fényképet",
+      "changed": "a kiszolgáló másik fájlt küldött"
+    },
+    "notLoaded": "Az olvasó nem töltődött be",
+    "notLoadedHint": "Nem történt beolvasás. Töltse be újra az oldalt.",
+    "noWorker": "Az olvasó workere nem indult el.",
+    "refused": "Ez a fájl nem olvasható be",
+    "refusals": {
+      "QRS-001": "A(z) {name} nem olyan kép, amelyet az olvasó be tud olvasni. Válasszon PNG-, JPEG-, WebP- vagy GIF-fájlt. ({code})",
+      "QRS-002": "A(z) {name} túl széles vagy túl magas az olvasónak. Válasszon kisebb képet. ({code})",
+      "QRS-003": "A(z) {name} túl sok képpontból áll. Válasszon kisebb képet. ({code})"
+    },
+    "refusedOther": "A(z) {name} nem fogadható el: {message} ({code})",
+    "fault": "Az olvasó leállt",
+    "faultHint": "Az olvasó beolvasás közben leállt. Kép: {name}. Új beolvasás előtt töltse be újra az oldalt. ({message})",
+    "comparing": "Beolvasás mindhárom módban: {name}…",
+    "compareNone": "nincs",
+    "compared": "A beolvasott kódok és az egyes beolvasások ideje ezen az eszközön. Kép: {name}.",
+    "compareStopped": "Az összehasonlítás leállt: {message}"
+  }
+}

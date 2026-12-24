@@ -71,7 +71,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 هنا يختار [`jq`](https://jqlang.org) حقلين من التقرير. ومن دون <span dir="ltr">`jq`</span> يكتب الأمر <span dir="ltr">`qrscan parcel.jpg`</span> التقرير كاملًا بصيغة JSON مع موضع كل رمز في الصورة، بينما يعرض <span dir="ltr">`qrscan parcel.jpg --pretty`</span> ملخصًا سهل القراءة.
 
-هل تريد التجربة من غير تثبيت أي شيء؟ [صفحة التجربة](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) هذه (بالإنجليزية) تقرأ صورك داخل المتصفح بالمحرّك نفسه.
+هل تريد التجربة من غير تثبيت أي شيء؟ [صفحة التجربة](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ar/) هذه تقرأ صورك داخل المتصفح بالمحرّك نفسه.
 
 ## أمثلة من الصور
 

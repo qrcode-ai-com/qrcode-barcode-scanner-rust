@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 Her henter [`jq`](https://jqlang.org) to felter ud af rapporten. Uden den skriver `qrscan parcel.jpg` hele rapporten som JSON med hver kodes placering på fotoet, og `qrscan parcel.jpg --pretty` viser et letlæseligt overblik.
 
-Vil du prøve uden at installere noget? Denne [demoside](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (på engelsk) læser dine billeder direkte i browseren med den samme motor.
+Vil du prøve uden at installere noget? Denne [demoside](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/da/) læser dine billeder direkte i browseren med den samme motor.
 
 ## Eksempler på fotos
 
@@ -295,6 +295,8 @@ Motoren blev skrevet til QR Code AI. Vil du scanne noget med det samme, så åbn
 Dette projekt læser koder, det laver dem ikke. Til det kan du [lave en QR-kode](https://qrcode-ai.com/da-DK/lav-qr-kode) med dit eget logo og dine egne farver eller bruge [stregkodegeneratoren](https://qrcode-ai.com/da-DK/stregkodegenerator) til EAN-13, UPC-A, Code 128 eller Data Matrix. Danske vejledninger viser, hvordan du føjer [læsning af QR-koder](https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations) og [læsning af stregkoder](https://qrcode-ai.com/da-DK/stregkodescanner/integrations) til de værktøjer, du allerede bruger. Alt det andet finder du på [qrcode-ai.com](https://qrcode-ai.com/da-DK).
 
 ## Dokumentation, hjælp og licens
+
+Der er også en kort guide på dansk: [scan en QR-kode eller stregkode fra et billede](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/da).
 
 Den detaljerede dokumentation er på engelsk: [guiden med øvelser](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [kommandoen `qrscan`](../api/cli.mdx), siderne om [Node.js](../api/node.mdx), [browseren](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) og [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [rapporten felt for felt](../api/report.mdx) og [sammenligningen med andre scannere](../comparison.mdx).
 

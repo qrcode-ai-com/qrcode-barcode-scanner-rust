@@ -58,7 +58,7 @@ Jedno skanowanie daje oba kody: link z kodu QR i kod towaru z kodu kreskowego.
 
 Program [`jq`](https://jqlang.org) wybiera tu z raportu dwa pola. Bez niego `qrscan parcel.jpg` wypisuje cały raport w formacie JSON, razem z położeniem każdego kodu na zdjęciu, a `qrscan parcel.jpg --pretty` pokazuje czytelne podsumowanie.
 
-Chcesz spróbować bez instalowania? [Strona demonstracyjna](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (po angielsku) odczytuje Twoje obrazy w przeglądarce, tym samym silnikiem.
+Chcesz spróbować bez instalowania? [Strona demonstracyjna](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pl/) odczytuje Twoje obrazy w przeglądarce, tym samym silnikiem.
 
 ## Przykłady na zdjęciach
 

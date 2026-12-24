@@ -60,7 +60,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 這裡用 [`jq`](https://jqlang.org) 從報告中挑出兩個欄位。不用 `jq` 時，`qrscan parcel.jpg` 會以 JSON 輸出完整報告，包含每個碼在照片中的位置；`qrscan parcel.jpg --pretty` 則顯示容易閱讀的摘要。
 
-想先試用、不想安裝？這個[示範頁面](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)（英文）會用同一個引擎，直接在瀏覽器裡讀取您的圖片。
+想先試用、不想安裝？這個[示範頁面](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-tw/)會用同一個引擎，直接在瀏覽器裡讀取您的圖片。
 
 ## 照片範例
 

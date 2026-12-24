@@ -66,7 +66,7 @@
     "many": "Znaleziono {count} kodów na zdjęciu {name}."
   },
   "nothing": "Na tym obrazie nie znaleziono kodu QR ani kodu kreskowego.",
-  "nothing_help": "Przeczytaj poradnik z ilustracjami: [Dlaczego nie da się zeskanować kodu QR lub kreskowego](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (po angielsku).",
+  "nothing_help": "Przeczytaj w poradniku: [Kod się nie skanuje? Sprawdź cztery rzeczy](guide).",
   "cut": "Limit czasu przerwał skanowanie, więc może brakować części kodów. Zwiększ go w zakładce „{options}”.",
   "error_no_image": "Skaner nie może odczytać tego pliku jako obrazu. Wybierz plik PNG, JPEG, WebP lub GIF.",
   "error_dimensions": "Ten obraz jest za duży. Aplikacja odczytuje obrazy do {side} pikseli na bok i do {megapixels} milionów pikseli łącznie.",
@@ -135,7 +135,7 @@
   "budget": "Limit czasu w milisekundach",
   "budget_help": "Przy wartości 0 skanowanie trwa do końca.",
   "samples_only": "Ta strona skanuje tylko swoje przykładowe zdjęcia. Aby zeskanować własny obraz, otwórz [skaner kodów QR online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr) lub [skaner kodów kreskowych online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych) albo [uruchom tę aplikację na swoim komputerze](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (po angielsku).",
-  "note": "QR Code & Barcode Scanner {version} działa na komputerze, który udostępnia tę stronę. Obraz jest odczytywany w pamięci, a aplikacja niczego nie zapisuje. W Streamlit Community Cloud jest to serwer Streamlit w Stanach Zjednoczonych, a Streamlit zbiera statystyki korzystania ze strony.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} działa na komputerze, który udostępnia tę stronę. Obraz jest odczytywany w pamięci, a aplikacja niczego nie zapisuje. W Streamlit Community Cloud jest to serwer Streamlit w Stanach Zjednoczonych, a Streamlit zbiera statystyki korzystania ze strony.",
   "banner_alt": "Jeden silnik napisany w Ruście odczytuje kod QR na plakacie koncertu, kod kreskowy EAN-13 na puszce napoju i kod Aztec na karcie pokładowej, dla Rusta, Node.js, przeglądarki, Pythona, Go, PHP i wiersza poleceń",
   "links_title": "Skanuj aparatem albo utwórz kod do testów",
   "links_camera": "Aby skanować aparatem, otwórz w przeglądarce [skaner kodów QR](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr) lub [skaner kodów kreskowych](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych). Na telefonie użyj [aplikacji do skanowania kodów QR](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/app) lub [aplikacji do skanowania kodów kreskowych](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app).",
@@ -144,7 +144,7 @@
   "ask_title": "Zapytaj AI",
   "ask_note": "ChatGPT, Claude, Grok i Perplexity otwierają się z gotowym pytaniem o tę aplikację. Do Gemini, Copilot, DeepSeek, Meta AI i Qwen wklej tekst poniżej. Może być potrzebne logowanie. Porównaj odpowiedź z dokumentacją.",
   "ask_open": "Skopiuj pytanie jako zwykły tekst",
-  "prompt": "Jak uruchomić tę aplikację Streamlit na moim komputerze i dostosować ją do moich obrazów? To demo w Pythonie projektu QR Code & Barcode Scanner, skanera open source od QR Code AI. Podany kontekst (sprawdź go w źródłach): aplikacja odczytuje wszystkie kody QR i kody kreskowe na obrazie, pokazuje każdy kod obok obrazu, obrysowuje go tam, gdzie zmierzył go silnik, i wyświetla pełny raport. Obraz jest odczytywany w pamięci, na serwerze aplikacji, który niczego nie zapisuje. Najpierw przeczytaj poniższe publiczne strony i podaj je jako źródła; jeśli jakaś strona jest niedostępna albo faktu nie da się sprawdzić, powiedz to. Podaj najkrótszy działający przykład i wynik, który powinienem zobaczyć, a potem ograniczenia i licencję. Nie wymyślaj poleceń instalacji, wyników pomiarów ani porównań. Odpowiedz po polsku. Publiczne źródła: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych",
+  "prompt": "Jak uruchomić tę aplikację Streamlit na moim komputerze i dostosować ją do moich obrazów? To demo w Pythonie projektu QR Code & Barcode Scanner, skanera open source od QR Code AI. Podany kontekst (sprawdź go w źródłach): aplikacja odczytuje wszystkie kody QR i kody kreskowe na obrazie, pokazuje każdy kod obok obrazu, obrysowuje go tam, gdzie zmierzył go silnik, i wyświetla pełny raport. Obraz jest odczytywany w pamięci, na serwerze aplikacji, który niczego nie zapisuje. Najpierw przeczytaj poniższe publiczne strony i podaj je jako źródła; jeśli jakaś strona jest niedostępna albo faktu nie da się sprawdzić, powiedz to. Podaj najkrótszy działający przykład i wynik, który powinienem zobaczyć, a potem ograniczenia i licencję. Nie wymyślaj poleceń instalacji, wyników pomiarów ani porównań. Odpowiedz po polsku. Publiczne źródła: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych",
   "steps_title": "Jak to działa",
   "steps": [
     {
@@ -182,8 +182,8 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Kody w różnych formatach na jednym obrazie trafiają do jednego raportu. [Lista obsługiwanych formatów](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (po angielsku) podaje znane ograniczenia każdego z nich.",
+  "formats_text": "Kody w różnych formatach na jednym obrazie trafiają do jednego raportu. [Lista obsługiwanych formatów](supported) podaje znane ograniczenia każdego z nich.",
   "runtimes_title": "Ten sam skaner w twoim języku programowania",
-  "runtimes_text": "Pakiety dla Rusta, Node.js, przeglądarki i Pythona zawierają silnik. Pakiety dla Go i PHP nie mają dekodera: uruchamiają `qrscan` i zwracają jego raport. [Repozytorium skanera](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (po angielsku) wymienia wszystkie sposoby instalacji.",
+  "runtimes_text": "Pakiety dla Rusta, Node.js, przeglądarki i Pythona zawierają silnik. Pakiety dla Go i PHP nie mają dekodera: uruchamiają `qrscan` i zwracają jego raport. [Repozytorium skanera](repository) wymienia wszystkie sposoby instalacji.",
   "thousands": ""
 }

@@ -64,7 +64,7 @@
     "other": "{name}から{count}個のコードを読み取りました。"
   },
   "nothing": "この画像からは、QRコードもバーコードも見つかりませんでした。",
-  "nothing_help": "コードが写っているのに見つからないときは、[よくある質問](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#よくある質問)で、読み取れない原因と写真の撮り直し方を確認できます。",
+  "nothing_help": "コードが写っているのに見つからないときは、[よくある質問](questions)で、読み取れない原因と写真の撮り直し方を確認できます。",
   "cut": "制限時間になったため、読み取りを途中で止めました。見つかっていないコードがあるかもしれません。「{options}」で制限時間を延ばしてください。",
   "error_no_image": "このファイルは、読み取れる画像ではありません。PNG、JPEG、WebP、GIFのファイルを選んでください。",
   "error_dimensions": "この画像は大きすぎます。読み取れるのは、一辺{side}ピクセル、全体で{megapixels}メガピクセルまでです。",
@@ -133,7 +133,7 @@
   "budget": "制限時間（ミリ秒）",
   "budget_help": "0にすると、最後まで読み取ります。",
   "samples_only": "このページで読み取れるのは、用意した写真だけです。お手元の画像は、オンラインの[QRコード読み取り](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)か[バーコード読み取り](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)で読み取れます。[このアプリをお使いのパソコンで動かす](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)こともできます（英語）。",
-  "note": "[QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) {version}は、このページを配信しているサーバーで動いています。画像はメモリ上で読み取り、このアプリは何も保存しません。Streamlit Community Cloudでは、米国にあるStreamlitのサーバーで動き、Streamlitがページの利用統計を記録します。",
+  "note": "[QR Code & Barcode Scanner](repository) {version}は、このページを配信しているサーバーで動いています。画像はメモリ上で読み取り、このアプリは何も保存しません。Streamlit Community Cloudでは、米国にあるStreamlitのサーバーで動き、Streamlitがページの利用統計を記録します。",
   "banner_alt": "Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応",
   "links_title": "カメラで読み取る、試すためのコードを作る",
   "links_camera": "カメラで読み取るときは、ブラウザで[QRコードスキャナー](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)か[バーコードスキャナー](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)を開いてください。スマートフォンには、[QRコード読み取りアプリ](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)と[バーコード読み取りアプリ](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)があります。",
@@ -180,8 +180,8 @@
       "text": "Code 128、Code 39、Code 93、Codabar（NW-7）、ITF、GS1 DataBar、GS1 DataBar Limited、GS1 DataBar Expanded、Telepen"
     }
   },
-  "formats_text": "1枚の画像に種類の違うコードが混ざっていても、まとめて1つのレポートで返します。読み取りにくい条件は、[対応するコードの種類](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md#対応するコードの種類)の説明をご覧ください。",
+  "formats_text": "1枚の画像に種類の違うコードが混ざっていても、まとめて1つのレポートで返します。読み取りにくい条件は、[対応するコードの種類](supported)の説明をご覧ください。",
   "runtimes_title": "ほかの言語でも同じエンジン",
-  "runtimes_text": "Rust、Node.js、ブラウザ、Pythonのパッケージには、エンジンが入っています。GoとPHPのパッケージはデコーダーを持たず、`qrscan`を起動して、そのレポートを返します。それぞれのインストール方法は、[スキャナーの日本語の説明](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md)にあります。",
+  "runtimes_text": "Rust、Node.js、ブラウザ、Pythonのパッケージには、エンジンが入っています。GoとPHPのパッケージはデコーダーを持たず、`qrscan`を起動して、そのレポートを返します。それぞれのインストール方法は、[スキャナーの日本語の説明](repository)にあります。",
   "thousands": ","
 }

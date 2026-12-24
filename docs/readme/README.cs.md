@@ -58,7 +58,7 @@ Jedno skenování vrátí oba kódy: odkaz z QR kódu a kód zboží z čárové
 
 [`jq`](https://jqlang.org) tu ze zprávy vybírá dvě pole. Bez něj vypíše `qrscan parcel.jpg` celou zprávu ve formátu JSON včetně polohy každého kódu na fotce a `qrscan parcel.jpg --pretty` ukáže přehledné shrnutí.
 
-Chcete to zkusit bez instalace? Tato [ukázková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (anglicky) čte vaše obrázky přímo v prohlížeči stejným jádrem.
+Chcete to zkusit bez instalace? Tato [ukázková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/cs/) čte vaše obrázky přímo v prohlížeči stejným jádrem.
 
 ## Příklady na fotkách
 

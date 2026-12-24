@@ -58,7 +58,7 @@ Un sol escaneig dona els dos codis: l'enllaç del codi QR i la referència de l'
 
 Aquí, [`jq`](https://jqlang.org) tria dos camps de l'informe. Sense ell, `qrscan parcel.jpg` escriu tot l'informe en JSON, amb la posició de cada codi a la foto, i `qrscan parcel.jpg --pretty` mostra un resum fàcil de llegir.
 
-Ho vols provar sense instal·lar res? Aquesta [pàgina de demostració](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (en anglès) llegeix les teves imatges al navegador mateix, amb el mateix motor.
+Ho vols provar sense instal·lar res? Aquesta [pàgina de demostració](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ca/) llegeix les teves imatges al navegador mateix, amb el mateix motor.
 
 ## Exemples amb fotos
 
@@ -295,6 +295,8 @@ El motor es va escriure per a QR Code AI. Si vols escanejar alguna cosa ara mate
 Aquest projecte llegeix codis, no en crea. Per a això pots [crear un codi QR](https://qrcode-ai.com/ca-ES/crear-codi-qr) amb el teu logotip i els teus colors, o fer servir el [generador de codis de barres](https://qrcode-ai.com/ca-ES/generador-codis-barres) per a EAN-13, UPC-A, Code 128 o Data Matrix. Les guies en català expliquen com afegir la [lectura de codis QR](https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations) i la [lectura de codis de barres](https://qrcode-ai.com/ca-ES/lector-codis-barres/integrations) a les eines que ja fas servir. Tota la resta és a [qrcode-ai.com](https://qrcode-ai.com/ca-ES).
 
 ## Documentació, ajuda i llicència
+
+També hi ha una guia breu en català: [escanejar un codi QR o de barres des d’una foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ca).
 
 La documentació detallada és en anglès: la [guia amb exercicis](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), l'[ordre `qrscan`](../api/cli.mdx), les pàgines sobre [Node.js](../api/node.mdx), el [navegador](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) i [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), l'[informe camp per camp](../api/report.mdx) i la [comparació amb altres escàners](../comparison.mdx).
 
