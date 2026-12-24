@@ -166,7 +166,7 @@ with open("wifi-card.jpg", "rb") as image:
 WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 ```
 
-Ist auf dem Bild wirklich ein Code, prüfe drei Dinge. Der leere Rand um den Code muss mit im Bild sein. Der Code muss in der Größe, die du übergibst, scharf sein. Und der Scan muss fertig geworden sein: Steht `report["trace"]["budget_exhausted"]` auf `True`, scanne noch einmal mit `budget_ms=0`. Acht Ursachen mit Fotos findest du unter [warum sich ein QR-Code oder Barcode nicht scannen lässt](https://qrcode-ai-com.github.io/de/qr-code-funktioniert-nicht/).
+Ist auf dem Bild wirklich ein Code, prüfe drei Dinge. Der leere Rand um den Code muss mit im Bild sein. Der Code muss in der Größe, die du übergibst, scharf sein. Und der Scan muss fertig geworden sein: Steht `report["trace"]["budget_exhausted"]` auf `True`, scanne noch einmal mit `budget_ms=0`. Die Anleitung zeigt jede Ursache auf Fotos, unter [warum sich ein QR-Code oder Barcode nicht scannen lässt](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (auf Englisch).
 
 ## Einen Testcode erstellen
 

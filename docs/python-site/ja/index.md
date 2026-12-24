@@ -69,7 +69,7 @@ code128 STOCK-4827
 
 インストールせずに試すなら、[Google Colabの日本語ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)を開いてください。この5枚の写真のあとに、自分の画像も読み取れます。
 
-コードのない画像はエラーになりません。`report["detections"]`が空のリストになるだけです。画像にコードが見えているのに空になるときは、[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)をご覧ください。
+コードのない画像はエラーになりません。`report["detections"]`が空のリストになるだけです。画像にコードが見えているのに空になるときは、[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英語）をご覧ください。
 
 ## 次に読むページ
 

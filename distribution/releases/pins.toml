@@ -436,7 +436,7 @@ match = 'packagist\.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v'
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "SOURCE-AND-EXTRACTION.md", "docs/guides/agents.mdx"]
-match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine'
+match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine|^which sets up MCP \S+, both on engine|`\)\. These files are copies for installation'
 
 [[line]]
 keep = "The dated run that built the public Arch recipe: a later version needs its own run."

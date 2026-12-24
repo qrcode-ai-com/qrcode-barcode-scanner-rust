@@ -166,7 +166,7 @@ with open("wifi-card.jpg", "rb") as image:
 WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 ```
 
-画像にコードが写っているのに見つからないときは、3つのことを確かめます。コードのまわりの余白が画像に入っていること。渡す大きさで、コードがはっきり見えること。そして、読み取りが最後まで終わっていること。`report["trace"]["budget_exhausted"]`が`True`なら、`budget_ms=0`でもう一度読み取ってください。[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)では、原因を写真で説明しています。
+画像にコードが写っているのに見つからないときは、3つのことを確かめます。コードのまわりの余白が画像に入っていること。渡す大きさで、コードがはっきり見えること。そして、読み取りが最後まで終わっていること。`report["trace"]["budget_exhausted"]`が`True`なら、`budget_ms=0`でもう一度読み取ってください。[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英語）では、原因を写真で説明しています。
 
 ## テスト用のコードを作る
 

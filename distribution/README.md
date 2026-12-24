@@ -128,7 +128,7 @@ published to npm or crates.io.
 These independently versioned integrations reuse a published native engine:
 the MCP adapter 0.4.1 runs `@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`, licensed
 `MIT AND Apache-2.0`. ClawHub serves the skill 0.2.9 and the bundle 0.2.9,
-which sets up MCP 0.4.1, both on engine 0.14.2. Choose the interface your application or agent already
+which sets up MCP 0.4.1, both on engine 0.14.1. Choose the interface your application or agent already
 supports:
 
 | Integration | Public package | Install |
@@ -385,7 +385,7 @@ copies `SKILL.md`, `README.md`, `LICENSE`, `references/report.md` and
 `scripts/scan.mjs` into `<HERMES_HOME>/skills/qrcode-barcode-scanner`. The
 skill does not install the engine: follow its `SKILL.md` to install the
 engine it pins into a project-local runtime directory. The default branch holds
-skill 0.2.9, which pins `@qrcode-ai-com/qrcode-barcode-scanner@0.14.2`.
+skill 0.2.10, which pins `@qrcode-ai-com/qrcode-barcode-scanner@0.14.2`.
 
 After installing the engine, use the [Hermes QR code guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes)
 to check a link in a screenshot or the [Hermes barcode guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/hermes)
@@ -404,7 +404,7 @@ ClawHub listing of the same skill.
 
 The [agents-v0.4.1 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.1)
 carries the MCP adapter 0.4.1 archive and the skill 0.2.9, both MIT, on engine
-0.14.2 (`MIT AND Apache-2.0`). These files are copies for installation from a release page instead of a registry:
+0.14.1 (`MIT AND Apache-2.0`). These files are copies for installation from a release page instead of a registry:
 
 | File | What it is | SHA-256 |
 | --- | --- | --- |
