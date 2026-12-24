@@ -1,0 +1,42 @@
+{
+  "QRCodeAIScanCodes": {
+    "display_name": "QR Code 掃描器與條碼掃描器",
+    "description": "使用 QR Code & Barcode Scanner 引擎讀取每張圖片中的 QR Code 與條碼。輸出讀取到的文字、批次中每張圖片的 JSON 報告與碼的數量，並說明每張圖片是否都包含預期文字。引擎在 ComfyUI 的 Python 中執行，資料不會離開您的電腦。",
+    "inputs": {
+      "image": {
+        "name": "圖片",
+        "tooltip": "要讀取的圖片。批次中的每張圖片都會掃描。"
+      },
+      "profile": {
+        "name": "掃描設定檔",
+        "tooltip": "fast：讀取並給出簡化的評價。frame：只讀取，不評分。full：讀取並評估碼是否容易掃描（最慢）。"
+      },
+      "budget_ms": {
+        "name": "時限（毫秒）",
+        "tooltip": "每張圖片的時限，單位為毫秒。0 表示不限時，這樣結果不會受電腦忙碌程度影響。"
+      },
+      "expected_text": {
+        "name": "預期文字",
+        "tooltip": "每張圖片都應包含的確切文字。留空則只檢查每張圖片中是否有碼。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "讀取的文字",
+        "tooltip": "讀取到的所有文字，每行一筆，依批次順序排列。"
+      },
+      "1": {
+        "name": "JSON 報告",
+        "tooltip": "一個 JSON 陣列，包含引擎對每張圖片的報告，內容不變。"
+      },
+      "2": {
+        "name": "是否相符",
+        "tooltip": "有填寫預期文字時：每張圖片都有一個內容與它完全相同的碼，則為 true。未填寫時：每張圖片至少有一個碼，則為 true。"
+      },
+      "3": {
+        "name": "碼的數量",
+        "tooltip": "整個批次中找到的碼的數量。"
+      }
+    }
+  }
+}

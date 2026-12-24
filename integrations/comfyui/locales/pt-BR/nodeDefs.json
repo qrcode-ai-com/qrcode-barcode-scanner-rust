@@ -1,0 +1,42 @@
+{
+  "QRCodeAIScanCodes": {
+    "display_name": "Leitor de QR Code e código de barras",
+    "description": "Lê os QR Codes e os códigos de barras de cada imagem com o motor QR Code & Barcode Scanner. Devolve os textos lidos, o relatório JSON do motor para cada imagem do lote e a quantidade de códigos, e informa se cada imagem contém o texto esperado. Nada sai do seu computador: o motor roda dentro do Python do ComfyUI.",
+    "inputs": {
+      "image": {
+        "name": "imagem",
+        "tooltip": "As imagens a ler. Todas as imagens do lote são escaneadas."
+      },
+      "profile": {
+        "name": "perfil",
+        "tooltip": "fast: lê o código e faz uma avaliação reduzida. frame: só lê, sem nota. full: lê o código e avalia se ele é fácil de escanear (o mais lento)."
+      },
+      "budget_ms": {
+        "name": "limite de tempo (ms)",
+        "tooltip": "Tempo máximo por imagem, em milissegundos. 0 significa sem limite: assim o resultado não depende de quanto o computador está ocupado."
+      },
+      "expected_text": {
+        "name": "texto esperado",
+        "tooltip": "O texto exato que cada imagem deve conter. Deixe vazio para conferir apenas se cada imagem tem um código."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "textos lidos",
+        "tooltip": "Todos os textos lidos, um por linha, na ordem do lote."
+      },
+      "1": {
+        "name": "relatório JSON",
+        "tooltip": "Uma lista JSON com o relatório do motor para cada imagem, sem alterações."
+      },
+      "2": {
+        "name": "confere",
+        "tooltip": "Com um texto esperado: true se cada imagem tem um código com exatamente esse texto. Sem texto esperado: true se cada imagem tem pelo menos um código."
+      },
+      "3": {
+        "name": "quantidade de códigos",
+        "tooltip": "A quantidade de códigos encontrados no lote inteiro."
+      }
+    }
+  }
+}

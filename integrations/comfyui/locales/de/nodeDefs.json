@@ -1,0 +1,42 @@
+{
+  "QRCodeAIScanCodes": {
+    "display_name": "QR-Code scannen und Barcode lesen",
+    "description": "Liest die QR-Codes und Barcodes in jedem Bild mit der Engine von QR Code & Barcode Scanner. Gibt die gelesenen Texte, den JSON-Bericht der Engine für jedes Bild des Batches und die Anzahl der Codes aus und zeigt, ob jedes Bild den erwarteten Text enthält. Nichts verlässt Ihren Rechner: Die Engine läuft im Python von ComfyUI.",
+    "inputs": {
+      "image": {
+        "name": "Bild",
+        "tooltip": "Die Bilder, die gelesen werden. Jedes Bild des Batches wird gescannt."
+      },
+      "profile": {
+        "name": "Profil",
+        "tooltip": "fast: liest den Code und bewertet ihn verkürzt. frame: liest nur, ohne Bewertung. full: liest den Code und bewertet, wie gut er sich scannen lässt (am langsamsten)."
+      },
+      "budget_ms": {
+        "name": "Zeitlimit (ms)",
+        "tooltip": "Zeitlimit pro Bild in Millisekunden. 0 bedeutet kein Limit: Das Ergebnis hängt dann nicht davon ab, wie ausgelastet der Rechner ist."
+      },
+      "expected_text": {
+        "name": "erwarteter Text",
+        "tooltip": "Der exakte Text, den jedes Bild enthalten soll. Lassen Sie das Feld leer, um nur zu prüfen, ob jedes Bild einen Code enthält."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "gelesene Texte",
+        "tooltip": "Alle gelesenen Texte, einer pro Zeile, in der Reihenfolge des Batches."
+      },
+      "1": {
+        "name": "JSON-Bericht",
+        "tooltip": "Ein JSON-Array mit dem unveränderten Bericht der Engine für jedes Bild."
+      },
+      "2": {
+        "name": "Übereinstimmung",
+        "tooltip": "Mit erwartetem Text: true, wenn jedes Bild einen Code mit genau diesem Text enthält. Ohne erwarteten Text: true, wenn jedes Bild mindestens einen Code enthält."
+      },
+      "3": {
+        "name": "Anzahl der Codes",
+        "tooltip": "Die Anzahl der Codes im gesamten Batch."
+      }
+    }
+  }
+}
