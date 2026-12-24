@@ -83,7 +83,7 @@ Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qr
     </td>
     <td width="50%" valign="top">
       <a href="../assets/readme/objects/coffee-without-code.jpg"><img src="../assets/readme/objects/coffee-without-code.jpg" alt="'n Koppie koffie en 'n croissant op 'n sonnige kafeetafel, sonder enige kode in die beeld" width="100%"></a>
-      <p><b>Geen kode nie</b><br>'n Koffie, 'n croissant en niks om te skandeer nie. Die lys <code>detections</code> is leeg en <code>qrscan</code> eindig met die uittreekode <code>1</code>. Dit is 'n antwoord, nie 'n fout nie.</p>
+      <p><b>Geen kode nie</b><br>'n Koffie, 'n croissant en niks om te skandeer nie. Die lys <code>detections</code> is leeg en <code>qrscan</code> eindig met die afsluitkode <code>1</code>. Dit is 'n antwoord, nie 'n fout nie.</p>
     </td>
   </tr>
 </table>
@@ -194,7 +194,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
 
-Die Go- en PHP-pakkette roep die opdrag `qrscan` aan, so installeer dit eerste. Vir Android voeg jy die bewaarplek `https://jitpack.io` in Gradle by. Op watter stelsels die pakkette vir Flutter, Android en iOS probeer is, staan in die [gids om 'n pakket te kies](../guides/choosing-a-surface.mdx) (in Engels).
+Die Go- en PHP-pakkette roep die opdrag `qrscan` aan; installeer dit dus eerste. Vir Android voeg jy die bewaarplek `https://jitpack.io` in Gradle by. Op watter stelsels die pakkette vir Flutter, Android en iOS probeer is, staan in die [gids om 'n pakket te kies](../guides/choosing-a-surface.mdx) (in Engels).
 
 Begin jy liewer by jou programmeertaal? Die Afrikaanse bladsye oor die [SDK vir QR-kodes](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/sdk) en die [SDK vir strepieskodes](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/sdk) stel die pakkette een vir een voor, met 'n eerste kodevoorbeeld.
 
@@ -239,7 +239,7 @@ Die funksies `showCodes` en `showMessage` skryf jy self. Die blaaier maak die ka
 
 ## Kyk na die gehalte van 'n QR-kode
 
-'n QR-kode wat op die skerm gelees kan word, kan onleesbaar word wanneer dit klein gedruk word. Die profiel `full` toets grootte, vaagheid, kontras, perspektief, draaiing, lig, die wit rand en die reserwe vir foutkorreksie. Jy kry 'n punt van 0 tot 100 en 'n paar wenke. In 'n skrip slaag hierdie reël net as die plakkaat ten minste 70 kry:
+'n QR-kode wat op die skerm gelees kan word, kan onleesbaar word wanneer dit klein gedruk word. Die profiel `full` stel die kode op die proef: grootte, vaagheid, kontras, perspektief, draaiing, lig, wit rand en reserwe vir foutkorreksie. Jy kry 'n punt van 0 tot 100 en 'n paar wenke. In 'n skrip slaag hierdie reël net as die plakkaat ten minste 70 kry:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Die metings volg die beginsels van die standaard ISO 15415 en vervang nie 'n ser
 
 **Kan dit verskeie kodes op een foto lees?**<br>Ja. Een skandering soek na al die formate en gee elke kode met sy plek terug. As jy net sekere formate verwag, noem hulle: `--formats ean13,code128`.
 
-**En 'n QR-kode wat beskadig is of deur 'n logo bedek word?**<br>Dit kan gewoonlik gelees word, want die foutkorreksie vul aan wat ontbreek. As 'n te groot deel bedek is, kan geen skandeerder die teks terugkry nie.
+**En 'n QR-kode wat beskadig is of deur 'n logo bedek word?**<br>Dit kan dikwels steeds gelees word, want die foutkorreksie vul aan wat ontbreek. As 'n te groot deel bedek is, kan geen skandeerder die teks terugkry nie.
 
 **Word my beelde na die internet gestuur?**<br>Nee. Die skandeerder werk binne jou program, maak geen verbinding oop nie en stuur geen beelde nie. Jy het net 'n netwerk nodig om dit te installeer.
 

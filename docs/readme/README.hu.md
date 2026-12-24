@@ -13,7 +13,7 @@
   <a href="https://qrcode-ai.com/hu-HU">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ból és parancssorból" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ből és parancssorból" width="100%">
     </picture>
   </a>
 </p>
@@ -29,7 +29,7 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
 ## Mire jó
 
 - **Csomagok és raktárkészlet.** Egyetlen fénykép a címkéről, és megvan a csomagszám és a cikkszám. Semmit sem kell újra begépelni.
-- **Áruk a polcon.** Egy termék EAN-13 száma, vagy egy dobozon lévő GS1 Data Matrix a GTIN-számmal, a gyártási tétellel és a lejárati dátummal.
+- **Áruk a polcon.** Egy termék EAN-13 száma, vagy egy dobozon lévő GS1 Data Matrix a GTIN-számmal, a gyártási tételszámmal és a lejárati dátummal.
 - **Jegyek és beszállókártyák.** A QR-, Aztec- és PDF417-kódok szövege. Azt, hogy a jegy érvényes-e, már az Ön rendszere dönti el.
 - **Plakátok, étlapok és csomagolások.** Nyomtatás előtt ellenőrizheti, hogy a QR-kód a logóval és a színekkel együtt is olvasható-e.
 - **Képernyőképek.** Kiolvashatja a képernyőn látható QR-kód hivatkozását anélkül, hogy elővenné a telefonját.
@@ -204,7 +204,7 @@ Ha inkább a programozási nyelvéből indulna ki, a [QR-kód-olvasó SDK](https
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), hasonló szerkesztőkhöz pedig az [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Kattintson a jobb gombbal a projekt egyik képére, és megjelenik minden kód szövege<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/) | QR-kód vagy vonalkód beolvasása weboldalról, képernyőképről vagy fájlból |
-| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | A tárában lévő képek kódjainak szövegét közvetlenül a jegyzetbe illesztheti |
+| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | A széfben lévő képek kódjainak szövegét közvetlenül a jegyzetbe illesztheti |
 | [WordPress](https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Olvasó egy weboldalon, blokkal vagy rövidkóddal |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Olvasómodul a webhely oldalain |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Leállíthatja a kiadást, ha egy várt kód hiányzik a tároló valamelyik képéről |
@@ -239,7 +239,7 @@ A `showCodes` és a `showMessage` függvényt Ön írja meg. A böngésző csak 
 
 ## A QR-kód minőségének ellenőrzése
 
-Előfordul, hogy egy QR-kód a képernyőn olvasható, kis méretben kinyomtatva viszont már nem. A `full` profil próbára teszi a méretet, az elmosódást, a kontrasztot, a perspektívát, az elforgatást, a fényt, a fehér margót és a hibajavítás tartalékát. Az eredmény egy 0 és 100 közötti pontszám és néhány tanács. Szkriptben ez a sor csak akkor sikeres, ha a plakát legalább 70 pontot kap:
+Előfordul, hogy egy QR-kód a képernyőn olvasható, kis méretben kinyomtatva viszont már nem. A `full` profil több szempontból teszi próbára a kódot: méret, elmosódás, kontraszt, perspektíva, elforgatás, fény, fehér margó és a hibajavítás tartaléka. Az eredmény egy 0 és 100 közötti pontszám és néhány tanács. Szkriptben ez a sor csak akkor sikeres, ha a plakát legalább 70 pontot kap:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ A nem középen lévő Aztec-kód, illetve az erősen megdöntött Aztec vagy PD
 
 **Több kódot is be tud olvasni egy fényképről?**<br>Igen. Egy beolvasás minden formátumot keres, és minden kódot a helyével együtt ad vissza. Ha csak bizonyos formátumokra számít, nevezze meg őket: `--formats ean13,code128`.
 
-**Mi a helyzet a sérült vagy logóval takart QR-kóddal?**<br>Többnyire olvasható, mert a hibajavítás pótolja a hiányzó részt. Ha azonban túl nagy része takart, egyetlen olvasó sem tudja visszaállítani a szöveget.
+**Mi a helyzet a sérült vagy logóval takart QR-kóddal?**<br>Gyakran így is olvasható, mert a hibajavítás pótolja a hiányzó részt. Ha azonban túl nagy része takart, egyetlen olvasó sem tudja visszaállítani a szöveget.
 
 **Kikerülnek a képeim az internetre?**<br>Nem. Az olvasó a saját programjában fut, nem nyit kapcsolatot, és egyetlen képet sem küld el. Hálózatra csak a telepítéshez van szükség.
 

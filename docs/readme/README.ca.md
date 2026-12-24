@@ -204,7 +204,7 @@ T'estimes més començar pel teu llenguatge de programació? Les pàgines en cat
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), i [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) per a editors semblants | Fer clic amb el botó dret en una imatge del projecte i veure el text de cada codi<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (en anglès) | Llegir un codi QR o un codi de barres d'una pàgina web, d'una captura de pantalla o d'un fitxer |
-| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Inserir a la nota el text dels codis d'una imatge del teu cofre |
+| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Inserir a la nota el text dels codis d'una imatge de la teva arca |
 | [WordPress](https://ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Posar un escàner en una pàgina del teu lloc web, amb un bloc o un codi de substitució |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Afegir un mòdul d'escàner a les pàgines del lloc web |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Aturar una publicació quan falta un codi esperat en una imatge del repositori |
@@ -239,7 +239,7 @@ Les funcions `showCodes` i `showMessage` les escrius tu. El navegador només obr
 
 ## Comprovar la qualitat d'un codi QR
 
-Un codi QR que es llegeix a la pantalla pot deixar de llegir-se quan s'imprimeix petit. El perfil `full` prova la mida, el desenfocament, el contrast, la perspectiva, la rotació, la llum, el marge blanc i la reserva de correcció d'errors. Reps una puntuació de 0 a 100 i alguns consells. En un script, aquesta línia només té èxit si el cartell obté almenys 70:
+Un codi QR que es llegeix a la pantalla pot deixar de llegir-se quan s'imprimeix petit. El perfil `full` posa a prova el codi: mida, desenfocament, contrast, perspectiva, rotació, llum, marge blanc i reserva de correcció d'errors. Reps una puntuació de 0 a 100 i alguns consells. En un script, aquesta línia només té èxit si el cartell obté almenys 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Un codi Aztec que no és al centre de la imatge, o un codi Aztec o PDF417 molt i
 
 **Pot llegir diversos codis d'una sola foto?**<br>Sí. Un escaneig busca tots els formats i retorna cada codi amb la seva posició. Si només esperes alguns formats, digues quins: `--formats ean13,code128`.
 
-**I un codi QR malmès o tapat per un logotip?**<br>Normalment es llegeix, perquè la correcció d'errors completa el que falta. Si n'hi ha una part massa gran tapada, cap escàner no pot recuperar el text.
+**I un codi QR malmès o tapat per un logotip?**<br>Sovint es llegeix igualment, perquè la correcció d'errors completa el que falta. Si n'hi ha una part massa gran tapada, cap escàner no pot recuperar el text.
 
 **Les meves imatges s'envien a internet?**<br>No. L'escàner s'executa dins del teu programa, no obre cap connexió i no envia imatges. Només necessites xarxa per instal·lar-lo.
 

@@ -71,7 +71,7 @@ Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Vyblednutý plagát na fialovej stene: z QR kódu zostala už len svetlofialová na krémovom podklade" width="100%"></a>
-      <p><b>Vyblednutý kód</b><br>Tento plagát visel mesiace na slnku. Farba vybledla, QR kód sa ešte prečíta, ale jeho skóre kleslo na 55 zo 100. <a href="../assets/samples/poster-clear.jpg">Nový plagát</a> mal 92.</p>
+      <p><b>Vyblednutý kód</b><br>Tento plagát visel mesiace na slnku. Farba vybledla, QR kód sa ešte prečíta, ale jeho skóre kleslo na 55 zo 100. <a href="../assets/samples/poster-clear.jpg">Keď bol nový</a>, mal 92.</p>
       <p>QR kód: <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>
@@ -239,7 +239,7 @@ Funkcie `showCodes` a `showMessage` píšete vy. Prehliadač spustí kameru iba 
 
 ## Kontrola kvality QR kódu
 
-QR kód, ktorý sa prečíta na obrazovke, sa nemusí dať prečítať, keď ho vytlačíte malý. Profil `full` skúša veľkosť, rozostrenie, kontrast, perspektívu, natočenie, svetlo, biely okraj a rezervu na opravu chýb. Dostanete skóre od 0 do 100 a niekoľko rád. V skripte tento riadok uspeje, len ak plagát získa aspoň 70:
+QR kód, ktorý sa prečíta na obrazovke, sa nemusí dať prečítať, keď ho vytlačíte malý. Profil `full` podrobí kód skúške: veľkosť, rozostrenie, kontrast, perspektíva, natočenie, svetlo, biely okraj a rezerva na opravu chýb. Dostanete skóre od 0 do 100 a niekoľko rád. V skripte tento riadok uspeje, len ak plagát získa aspoň 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Kód Aztec mimo stredu snímky, prípadne veľmi naklonený Aztec alebo PDF417, 
 
 **Prečíta viac kódov z jednej fotky?**<br>Áno. Jedno skenovanie hľadá všetky formáty a vráti každý kód s jeho polohou. Ak čakáte iba niektoré formáty, vymenujte ich: `--formats ean13,code128`.
 
-**A čo poškodený QR kód alebo kód zakrytý logom?**<br>Väčšinou sa prečíta, pretože oprava chýb doplní, čo chýba. Keď je však zakrytá príliš veľká časť, text už neobnoví žiadna čítačka.
+**A čo poškodený QR kód alebo kód zakrytý logom?**<br>Často sa aj tak prečíta, pretože oprava chýb doplní, čo chýba. Keď je však zakrytá príliš veľká časť, text už neobnoví žiadna čítačka.
 
 **Posielajú sa moje obrázky na internet?**<br>Nie. Čítačka beží vo vašom programe, neotvára žiadne spojenie a žiadne obrázky neposiela. Sieť potrebujete iba pri inštalácii.
 

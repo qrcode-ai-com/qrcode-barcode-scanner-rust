@@ -88,7 +88,7 @@ Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-
   </tr>
 </table>
 
-Til að lesa markaðsmyndina á eigin spýtur skaltu fjarlægja tímamörkin með `--budget-ms 0`:
+Til að lesa myndina af markaðsborðinu á eigin spýtur skaltu fjarlægja tímamörkin með `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -211,7 +211,7 @@ Viltu frekar byrja á forritunarmálinu þínu? Íslensku síðurnar um [SDK fyr
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Lesa myndir í verkflæði á þínum eigin netþjóni. Sett upp úr valmyndinni community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | Lesa myndirnar sem fara í gegnum flæði<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
 | [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Hægrismella á mynd við hliðina á minnisbókunum þínum<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
-| [Forritunarþjarkar](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | Gervigreindarþjarkur les kóðana á mynd í verkefninu í gegnum MCP-þjón<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |
+| [Forritunarfulltrúar](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | Gervigreindarfulltrúi les kóðana á mynd í verkefninu í gegnum MCP-þjón<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |
 
 [Listinn í heild](../../distribution/README.md) (á ensku) sýnir stöðu hvers pakka og hverrar viðbótar.
 
@@ -239,7 +239,7 @@ Föllin `showCodes` og `showMessage` skrifar þú. Vafrinn opnar myndavélina a�
 
 ## Að kanna gæði QR-kóða
 
-QR-kóði sem hægt er að lesa á skjánum getur orðið ólæsilegur þegar hann er prentaður lítill. Forstillingin `full` prófar stærð, móðu, birtuskil, sjónarhorn, snúning, lýsingu, hvítu spássíuna og varasjóð villuleiðréttingar. Þú færð einkunn frá 0 til 100 og nokkur ráð. Í skriftu tekst þessi lína aðeins ef plakatið fær að minnsta kosti 70:
+QR-kóði sem hægt er að lesa á skjánum getur orðið ólæsilegur þegar hann er prentaður lítill. Forstillingin `full` reynir á kóðann: stærð, móða, birtuskil, sjónarhorn, snúningur, lýsing, hvít spássía og varasjóður villuleiðréttingar. Þú færð einkunn frá 0 til 100 og nokkur ráð. Í skriftu tekst þessi lína aðeins ef plakatið fær að minnsta kosti 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ Aztec-kóði sem er ekki á miðri mynd, eða mjög hallandi Aztec- eða PDF417-
 
 **Getur hann lesið marga kóða á einni mynd?**<br>Já. Ein skönnun leitar að öllum sniðum og skilar hverjum kóða með staðsetningu hans. Ef þú átt aðeins von á ákveðnum sniðum skaltu nefna þau: `--formats ean13,code128`.
 
-**En QR-kóði sem er skemmdur eða hulinn af merki?**<br>Yfirleitt er hægt að lesa hann, því villuleiðréttingin fyllir í eyðurnar. Ef of stór hluti er hulinn getur enginn skanni endurheimt textann.
+**En QR-kóði sem er skemmdur eða hulinn af merki?**<br>Oft er samt hægt að lesa hann, því villuleiðréttingin fyllir í eyðurnar. Ef of stór hluti er hulinn getur enginn skanni endurheimt textann.
 
 **Eru myndirnar mínar sendar á netið?**<br>Nei. Skanninn keyrir inni í forritinu þínu, opnar engar tengingar og sendir engar myndir. Aðeins þarf nettengingu við uppsetninguna.
 
