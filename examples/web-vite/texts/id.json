@@ -252,7 +252,7 @@
     "title": "Tanya AI",
     "text": "ChatGPT, Claude, Grok, dan Perplexity terbuka dengan pertanyaan tentang halaman ini. Untuk Gemini, Copilot, DeepSeek, Meta AI, dan Qwen, tempel teks di bawah. Anda mungkin diminta masuk ke akun. Cocokkan jawabannya dengan dokumentasi.",
     "copy": "Salin pertanyaan sebagai teks biasa",
-    "select": "Pilih seluruh teks, lalu tempel di asisten Anda.",
+    "select": "Pilih dan salin seluruh teks, lalu tempel di asisten Anda.",
     "prompt": "Bagaimana cara memasang pemindai kode QR dan barcode yang berjalan di browser ini di halaman web saya? Ini tentang halaman demo QR Code & Barcode Scanner, sumber terbuka dan diterbitkan oleh QR Code AI. Konteks yang diberikan (periksa di sumbernya): halaman ini memindai kode QR atau barcode dari gambar, di dalam browser. Gambar didekode di perangkat oleh modul WebAssembly dan tidak pernah diunggah. Tautan hasil dekode ditampilkan sebagai teks dan tidak pernah terbuka sendiri. Baca dulu halaman publik di bawah ini dan kutip sumbernya; jika ada halaman yang tidak bisa dibuka atau fakta yang tidak bisa diperiksa, katakan demikian. Berikan contoh terpendek yang berfungsi beserta hasil yang akan saya lihat, lalu batasan dan lisensinya. Jangan mengarang perintah instalasi, hasil pengukuran, atau perbandingan. Jawab dalam bahasa Indonesia. Sumber publik:"
   },
   "runs": {

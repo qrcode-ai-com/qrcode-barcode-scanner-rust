@@ -36,7 +36,7 @@
     "The site this link opens:": "Pautan ini membuka laman:",
     "This link was not opened. Read the address before you open it.": "Pautan ini belum dibuka. Semak alamat sebelum membukanya.",
     "This text holds %d invisible or direction-changing characters, shown by their code point. Copy keeps the exact text.": "Aksara yang tidak kelihatan atau yang mengubah arah teks: %d. Aksara ini dipaparkan dengan nilai Unicode. Teks asal dikekalkan apabila disalin.",
-    "Some bytes are not text in a known character set and are shown as a replacement character.": "Sesetengah bait bukan daripada set aksara yang dikenali dan dipaparkan sebagai aksara gantian.",
+    "Some bytes are not text in a known character set and are shown as a replacement character.": "Sesetengah bait tidak dapat dibaca sebagai teks dalam set aksara yang dikenali dan dipaparkan sebagai aksara gantian.",
     "Link": "Pautan",
     "Wi-Fi network": "Rangkaian Wi-Fi",
     "Email": "E-mel",

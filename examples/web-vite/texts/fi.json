@@ -252,7 +252,7 @@
     "title": "Kysy tekoälyltä",
     "text": "ChatGPT, Claude, Grok ja Perplexity avautuvat niin, että tätä sivua koskeva kysymys on valmiina. Jos käytät Geminiä, Copilotia, DeepSeekiä, Meta AI:ta tai Qweniä, liitä siihen alla oleva teksti. Saatat joutua kirjautumaan. Vertaa vastausta dokumentaatioon.",
     "copy": "Kopioi kysymys pelkkänä tekstinä",
-    "select": "Valitse koko teksti ja liitä se tekoälyavustajaasi.",
+    "select": "Valitse ja kopioi koko teksti ja liitä se tekoälyavustajaasi.",
     "prompt": "Miten lisään tämän selaimessa toimivan QR-koodien ja viivakoodien lukijan omalle verkkosivulleni? Kyse on QR Code & Barcode Scannerin demosivusta, joka on avointa lähdekoodia ja jonka julkaisee QR Code AI. Taustatiedot (tarkista ne lähteistä): sivu lukee QR-koodin tai viivakoodin kuvasta selaimessa. WebAssembly-moduuli purkaa kuvan laitteella, eikä kuvaa koskaan lähetetä palvelimelle. Puretut linkit näytetään tekstinä, eivätkä ne avaudu itsestään. Lue ensin alla olevat julkiset sivut ja viittaa niihin; kerro, jos sivu ei ole saatavilla tai jotain ei voi tarkistaa. Anna lyhin toimiva esimerkki ja tulos, joka minun pitäisi nähdä, ja sen jälkeen rajoitukset ja lisenssi. Älä keksi asennuskomentoja, mittaustuloksia tai vertailuja. Vastaa suomeksi. Julkiset lähteet:"
   },
   "runs": {

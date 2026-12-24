@@ -18,7 +18,7 @@
   </a>
 </p>
 
-# Imbas kod QR dan kod bar dengan sumber terbuka
+# Imbas kod QR dan kod bar dengan pengimbas sumber terbuka
 
 Imbas kod QR dan kod bar pada komputer anda sendiri atau di dalam program anda, dengan pengimbas sumber terbuka ini. Berikan gambar, tangkapan skrin atau imej daripada kamera, dan anda mendapat teks, format serta kedudukan setiap kod QR dan setiap kod bar. Ia tersedia sebagai perintah `qrscan` dan sebagai pustaka untuk JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin dan Flutter. Kod dibaca pada peranti anda sendiri dan tiada imej dihantar ke mana-mana.
 

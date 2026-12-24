@@ -252,7 +252,7 @@
     "title": "Spurðu gervigreind",
     "text": "ChatGPT, Claude, Grok og Perplexity opnast með spurningu um þessa síðu. Fyrir Gemini, Copilot, DeepSeek, Meta AI og Qwen skaltu líma textann hér fyrir neðan. Þú gætir þurft að skrá þig inn. Berðu svarið saman við leiðbeiningarnar.",
     "copy": "Afrita spurninguna sem hreinan texta",
-    "select": "Veldu allan textann og límdu hann inn hjá gervigreindinni.",
+    "select": "Veldu og afritaðu allan textann og límdu hann inn hjá gervigreindinni.",
     "prompt": "Hvernig set ég þennan QR-kóða- og strikamerkjaskanna, sem virkar í vafra, á mína eigin vefsíðu? Þetta snýst um sýnisíðu QR Code & Barcode Scanner, verkefnis með opnum kóða sem QR Code AI gefur út. Samhengi (staðfestu það í heimildunum): síðan skannar QR-kóða eða strikamerki af mynd í vafranum. WebAssembly-eining afkóðar myndina í tækinu og hún er aldrei send á netið. Afkóðaðir tenglar eru birtir sem texti og opnast ekki sjálfkrafa. Lestu fyrst opinberu síðurnar hér fyrir neðan og vísaðu í þær; ef síða er ekki aðgengileg eða ekki er hægt að staðfesta eitthvað skaltu segja það. Gefðu mér stysta dæmið sem virkar og úttakið sem ég á að sjá, og svo takmarkanirnar og leyfið. Ekki búa til uppsetningarskipanir, mæliniðurstöður eða samanburð. Svaraðu á íslensku. Opinberar heimildir:"
   },
   "runs": {

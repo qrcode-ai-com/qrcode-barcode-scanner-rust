@@ -252,7 +252,7 @@
     "title": "Pitajte AI",
     "text": "ChatGPT, Claude, Grok i Perplexity otvaraju se sa pitanjem o ovoj stranici. Za Gemini, Copilot, DeepSeek, Meta AI i Qwen nalepite tekst ispod. Možda ćete morati da se prijavite. Uporedite odgovor sa dokumentacijom.",
     "copy": "Kopiraj pitanje kao običan tekst",
-    "select": "Označite ceo tekst i nalepite ga svom asistentu.",
+    "select": "Označite i kopirajte ceo tekst, pa ga nalepite svom asistentu.",
     "prompt": "Kako da na svoju veb-stranicu dodam ovaj čitač bar-kodova i QR skener koji radi u pregledaču? Reč je o demonstracionoj stranici QR Code & Barcode Scanner, projekta otvorenog koda koji objavljuje QR Code AI. Dati podaci (proveri ih u izvorima): stranica u pregledaču skenira QR kod ili bar-kod sa slike. Sliku na uređaju dekodira modul WebAssembly i ona se nikada ne šalje na server. Dekodirane veze prikazuju se kao tekst i ne otvaraju se same. Prvo pročitaj javne stranice ispod i navedi ih; ako neka stranica nije dostupna ili tvrdnja ne može da se proveri, reci to. Daj najkraći primer koji radi i ispis koji treba da vidim, a zatim ograničenja i licencu. Ne izmišljaj komande za instalaciju, rezultate merenja ni poređenja. Odgovori na srpskom, latinicom. Javni izvori:"
   },
   "runs": {

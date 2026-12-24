@@ -252,7 +252,7 @@
     "title": "Eine KI fragen",
     "text": "ChatGPT, Claude, Grok und Perplexity öffnen sich mit einer Frage zu dieser Seite. Für Gemini, Copilot, DeepSeek, Meta AI und Qwen füge den Text unten ein. Eventuell musst du dich anmelden. Prüfe die Antwort anhand der Dokumentation.",
     "copy": "Frage als reinen Text kopieren",
-    "select": "Markiere den ganzen Text und füge ihn in deinen Assistenten ein.",
+    "select": "Markiere und kopiere den ganzen Text und füge ihn in deinen Assistenten ein.",
     "prompt": "Wie baue ich diesen Scanner für QR-Codes und Barcodes, der im Browser läuft, in meine Webseite ein? Es geht um die Demoseite von QR Code & Barcode Scanner, Open Source und veröffentlicht von QR Code AI. Kontext (bitte anhand der Quellen prüfen): Die Seite scannt QR-Codes und Barcodes aus einem Bild im Browser. Ein WebAssembly-Modul liest das Bild auf dem Gerät, es wird nie hochgeladen. Gelesene Links erscheinen als Text und öffnen sich nie von selbst. Lies zuerst die öffentlichen Seiten unten und zitiere sie. Wenn eine Seite nicht erreichbar ist oder sich eine Angabe nicht prüfen lässt, sag es. Gib mir das kürzeste funktionierende Beispiel und seine Ausgabe, danach Grenzen und Lizenz. Erfinde keine Installationsbefehle, Messwerte oder Vergleiche. Antworte auf Deutsch. Öffentliche Quellen:"
   },
   "runs": {

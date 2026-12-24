@@ -21,7 +21,7 @@
   },
   "meta": {
     "title": "Čtečka QR kódů z obrázku, přímo v prohlížeči | QR Code AI",
-    "description": "Bezplatná čtečka QR kódů v prohlížeči: načtěte QR kód nebo čárový kód z fotky či snímku obrazovky. Otevřený kód a obrázek zůstává na vašem zařízení.",
+    "description": "Bezplatná čtečka QR kódů v prohlížeči: načtěte QR kód nebo čárový kód z fotky či snímku obrazovky. Zdrojový kód je otevřený a obrázek zůstává na vašem zařízení.",
     "share": "Načtěte QR kód nebo čárový kód z fotky či snímku obrazovky přímo v prohlížeči. Zdarma, s otevřeným kódem a bez nahrávání na server.",
     "image": "Stránka po skenování: štítek balíku, na kterém jsou QR kód a čárový kód v rámečku, a karta s textem každého kódu",
     "app": "Ukázka s otevřeným kódem, která v prohlížeči přečte všechny QR kódy a čárové kódy na obrázku. Obrázek zůstává na zařízení.",
@@ -131,11 +131,11 @@
   "how": {
     "title": "Jak načíst QR kód z obrázku",
     "giveTitle": "Dejte čtečce obrázek",
-    "give": "Vyberte fotku nebo snímek obrazovky, vložte ho klávesami Ctrl+V, nebo ho přetáhněte kamkoli na stránku.",
+    "give": "Vyberte fotku nebo snímek obrazovky, vložte ho klávesami Ctrl+V nebo ho přetáhněte kamkoli na stránku.",
     "seeTitle": "Podívejte se, co našla",
     "see": "Každý QR kód i čárový kód dostane na obrázku rámeček a k němu kartu s formátem a přesným textem.",
     "useTitle": "Použijte text",
-    "use": "Zkopírujte ho, nebo otevřete webovou adresu. Karta předem ukáže, na který web vede, a nic se neotevře samo."
+    "use": "Zkopírujte ho nebo otevřete webovou adresu. Karta předem ukáže, na který web vede, a nic se neotevře samo."
   },
   "families": {
     "title": "QR kódy a čárové kódy, které přečte",
@@ -190,7 +190,7 @@
     "command": "[`qrscan`](command_line) pro macOS, Linux a Windows"
   },
   "more": {
-    "title": "Skenujte kamerou, nebo si vytvořte zkušební kód",
+    "title": "Skenujte kamerou nebo si vytvořte zkušební kód",
     "cards": [
       {
         "title": "Skenovat kamerou",
@@ -227,7 +227,7 @@
       },
       {
         "question": "Dá se QR kód načíst ze snímku obrazovky nebo z fotky?",
-        "answer": "Ano. Vyberte soubor, vložte ho klávesami Ctrl+V, nebo ho přetáhněte na stránku. Fungují obrázky PNG, JPEG, WebP a GIF do 32\u00a0MiB, i fotky, které telefon uložil otočené na bok."
+        "answer": "Ano. Vyberte soubor, vložte ho klávesami Ctrl+V nebo ho přetáhněte na stránku. Fungují obrázky PNG, JPEG, WebP a GIF do 32\u00a0MiB, i fotky, které telefon uložil otočené na bok."
       },
       {
         "question": "Přečte čtečka několik kódů na jednom obrázku?",
@@ -252,7 +252,7 @@
     "title": "Zeptejte se AI",
     "text": "ChatGPT, Claude, Grok a Perplexity se otevřou s otázkou o této stránce. Pro Gemini, Copilot, DeepSeek, Meta AI a Qwen vložte text níže. Možná se budete muset přihlásit. Odpověď porovnejte s dokumentací.",
     "copy": "Zkopírovat otázku jako prostý text",
-    "select": "Označte celý text a vložte ho do svého asistenta.",
+    "select": "Označte a zkopírujte celý text, potom ho vložte do svého asistenta.",
     "prompt": "Jak dám tuto čtečku QR kódů a čárových kódů, která běží v prohlížeči, na svou webovou stránku? Jde o ukázkovou stránku projektu QR Code & Barcode Scanner s otevřeným zdrojovým kódem, kterou zveřejňuje QR Code AI. Dodané souvislosti (ověř je podle zdrojů): stránka načte v prohlížeči QR kód nebo čárový kód z obrázku. Obrázek dekóduje na zařízení modul WebAssembly a nikdy se nenahrává na server. Dekódované odkazy se zobrazí jako text a samy se neotevírají. Nejdřív si přečti veřejné stránky uvedené níže a odkazuj na ně; pokud stránka není dostupná nebo tvrzení nejde ověřit, řekni to. Uveď nejkratší funkční příklad a výstup, který mám vidět, potom omezení a licenci. Nevymýšlej si instalační příkazy, výsledky měření ani srovnání. Odpověz česky. Veřejné zdroje:"
   },
   "runs": {
@@ -299,7 +299,7 @@
     "loading": "Čtečka se načítá…",
     "waiting": "Další: {name}.",
     "ready": "Připraveno ke skenování",
-    "readyHint": "Klepněte na fotku, nebo vyberte vlastní obrázek.",
+    "readyHint": "Klepněte na fotku nebo vyberte vlastní obrázek.",
     "scanning": "Skenování…",
     "searching": {
       "frame": "Nejrychlejší režim, {name}.",
@@ -307,7 +307,7 @@
       "full": "Důkladný režim, {name}."
     },
     "searches": {
-      "frame": "Nejlehčí hledání, pro obrázky z kamery.",
+      "frame": "Nejméně náročné hledání pro obrázky z kamery.",
       "fast": "Hledá víc než Nejrychlejší a ohodnotí první kód.",
       "full": "Hledá nejvíc a ohodnotí první kód."
     },
@@ -434,7 +434,7 @@
     "fileUnread": "Soubor nejde přečíst",
     "fileUnreadHint": "{name} nejde přečíst. Vyberte ho znovu.",
     "pictureUnread": "Fotka se nenačetla",
-    "pictureUnreadHint": "Nic se nenaskenovalo, protože {cause}. Načtěte stránku znovu, nebo vyberte vlastní obrázek.",
+    "pictureUnreadHint": "Nic se nenaskenovalo, protože {cause}. Načtěte stránku znovu nebo vyberte vlastní obrázek.",
     "causes": {
       "unreachable": "adresa fotky neodpovídá",
       "status": "server odpověděl HTTP {status}",

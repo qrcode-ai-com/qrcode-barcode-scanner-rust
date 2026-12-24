@@ -252,7 +252,7 @@
     "title": "Hỏi AI",
     "text": "ChatGPT, Claude, Grok và Perplexity mở ra với sẵn một câu hỏi về trang này. Với Gemini, Copilot, DeepSeek, Meta AI và Qwen, hãy dán đoạn văn bản bên dưới. Có thể bạn cần đăng nhập. Hãy đối chiếu câu trả lời với tài liệu.",
     "copy": "Sao chép câu hỏi dạng văn bản thuần",
-    "select": "Chọn toàn bộ văn bản rồi dán vào trợ lý của bạn.",
+    "select": "Chọn và sao chép toàn bộ văn bản rồi dán vào trợ lý của bạn.",
     "prompt": "Làm thế nào để đưa trình quét mã QR và mã vạch chạy trong trình duyệt này vào trang web của tôi? Câu hỏi này nói về trang demo của QR Code & Barcode Scanner, phần mềm mã nguồn mở do QR Code AI phát hành. Bối cảnh được cung cấp (hãy kiểm chứng với các nguồn): trang quét mã QR hoặc mã vạch từ ảnh, ngay trong trình duyệt. Ảnh được giải mã trên thiết bị bằng một mô-đun WebAssembly và không bao giờ được tải lên. Các liên kết giải mã được hiển thị dưới dạng văn bản và không bao giờ tự mở. Trước hết hãy đọc các trang công khai dưới đây và trích dẫn chúng; nếu có trang không truy cập được hoặc có thông tin không kiểm chứng được, hãy nói rõ. Hãy cho tôi ví dụ ngắn nhất chạy được và kết quả tôi sẽ thấy, sau đó là các giới hạn và giấy phép. Đừng tự bịa ra lệnh cài đặt, số liệu đo hay so sánh. Trả lời bằng tiếng Việt. Nguồn công khai:"
   },
   "runs": {

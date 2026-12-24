@@ -252,7 +252,7 @@
     "title": "Chiedi a un’IA",
     "text": "ChatGPT, Claude, Grok e Perplexity si aprono con una domanda su questa pagina. Per Gemini, Copilot, DeepSeek, Meta AI e Qwen, incolla il testo qui sotto. Potrebbe servire un accesso. Verifica la risposta con la documentazione.",
     "copy": "Copia la domanda come testo semplice",
-    "select": "Seleziona tutto il testo e incollalo nel tuo assistente.",
+    "select": "Seleziona e copia tutto il testo, poi incollalo nel tuo assistente.",
     "prompt": "Come aggiungo alla mia pagina web questo lettore di QR code e codici a barre che funziona nel browser? Si tratta della pagina dimostrativa di QR Code & Barcode Scanner, open source e pubblicato da QR Code AI. Contesto (da verificare nelle fonti): la pagina legge QR code e codici a barre da un’immagine, nel browser. Un modulo WebAssembly legge l’immagine sul dispositivo e non la carica mai online. I link letti appaiono come testo e non si aprono mai da soli. Leggi prima le pagine pubbliche qui sotto e citale; se una pagina non è disponibile o un dato non si può verificare, dillo. Dammi l’esempio più breve che funziona e il suo risultato, poi i limiti e la licenza. Non inventare comandi di installazione, misure o confronti. Rispondi in italiano. Fonti pubbliche:"
   },
   "runs": {

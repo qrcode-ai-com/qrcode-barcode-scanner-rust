@@ -252,7 +252,7 @@
     "title": "Demander à une IA",
     "text": "ChatGPT, Claude, Grok et Perplexity s’ouvrent avec une question sur cette page. Pour Gemini, Copilot, DeepSeek, Meta AI et Qwen, collez le texte ci-dessous. Une connexion peut être demandée. Vérifiez la réponse avec la documentation.",
     "copy": "Copier la question en texte simple",
-    "select": "Sélectionnez tout le texte, puis collez-le dans votre assistant.",
+    "select": "Sélectionnez et copiez tout le texte, puis collez-le dans votre assistant.",
     "prompt": "Comment intégrer à ma page web ce scanner de QR codes et de codes-barres qui fonctionne dans le navigateur ? Il s’agit de la page de démonstration de QR Code & Barcode Scanner, open source et publiée par QR Code AI. Contexte fourni (à vérifier dans les sources) : la page scanne un QR code ou un code-barres depuis une image, dans le navigateur. L’image est décodée sur l’appareil par un module WebAssembly et n’est jamais envoyée. Les liens décodés s’affichent comme du texte et ne s’ouvrent jamais seuls. Lisez d’abord les pages publiques ci-dessous et citez-les ; si une page est indisponible ou un fait impossible à vérifier, dites-le. Donnez-moi l’exemple le plus court qui fonctionne et le résultat attendu, puis les limites et la licence. N’inventez ni commande d’installation, ni mesure, ni comparaison. Répondez en français. Sources publiques :"
   },
   "runs": {

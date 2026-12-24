@@ -2,7 +2,7 @@
   "plural": "nplurals=1; plural=0;",
   "serves": [],
   "title": "QR Code AI – เครื่องสแกนคิวอาร์โค้ดและบาร์โค้ด",
-  "pluginDescription": "ให้ผู้เยี่ยมชมอ่านคิวอาร์โค้ดหรือบาร์โค้ดจากรูปถ่ายหรือภาพได้ในทุกหน้า ใช้เป็นบล็อกหรือ shortcode ก็ได้ ภาพจะอยู่ในเบราว์เซอร์ของผู้เยี่ยมชมเท่านั้น",
+  "pluginDescription": "ให้ผู้เยี่ยมชมอ่านคิวอาร์โค้ดหรือบาร์โค้ดจากรูปถ่ายหรือภาพได้ในทุกหน้า ใช้เป็นบล็อกหรือชอร์ตโค้ดก็ได้ ภาพจะอยู่ในเบราว์เซอร์ของผู้เยี่ยมชมเท่านั้น",
   "blockDescription": "ผู้เยี่ยมชมอ่านคิวอาร์โค้ดและบาร์โค้ดในภาพหรือรูปถ่ายได้ ระบบจะอ่านภาพในเบราว์เซอร์ของผู้เยี่ยมชมและไม่อัปโหลดภาพ",
   "keywords": [
     "คิวอาร์โค้ด",
@@ -36,7 +36,7 @@
     "The site this link opens:": "ลิงก์นี้จะเปิดเว็บไซต์:",
     "This link was not opened. Read the address before you open it.": "ยังไม่ได้เปิดลิงก์นี้ โปรดตรวจสอบที่อยู่ก่อนเปิด",
     "This text holds %d invisible or direction-changing characters, shown by their code point. Copy keeps the exact text.": "จำนวนอักขระที่มองไม่เห็นหรือเปลี่ยนทิศทางข้อความ: %d อักขระเหล่านี้แสดงเป็นรหัส Unicode เมื่อคัดลอกจะได้ข้อความต้นฉบับ",
-    "Some bytes are not text in a known character set and are shown as a replacement character.": "บางไบต์ไม่อยู่ในชุดอักขระที่รู้จัก จึงแสดงด้วยอักขระแทน",
+    "Some bytes are not text in a known character set and are shown as a replacement character.": "บางไบต์ไม่อยู่ในชุดอักขระที่รู้จัก จึงแสดงด้วยอักขระทดแทน",
     "Link": "ลิงก์",
     "Wi-Fi network": "เครือข่าย Wi-Fi",
     "Email": "อีเมล",

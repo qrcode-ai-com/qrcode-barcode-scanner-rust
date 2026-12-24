@@ -252,7 +252,7 @@
     "title": "Yapay zekâya sorun",
     "text": "ChatGPT, Claude, Grok ve Perplexity bu sayfayla ilgili bir soruyla açılır. Gemini, Copilot, DeepSeek, Meta AI ve Qwen için aşağıdaki metni yapıştırın. Oturum açmanız istenebilir. Yanıtı belgelerle karşılaştırın.",
     "copy": "Soruyu düz metin olarak kopyalayın",
-    "select": "Metnin tamamını seçin, ardından asistanınıza yapıştırın.",
+    "select": "Metnin tamamını seçip kopyalayın, ardından asistanınıza yapıştırın.",
     "prompt": "Tarayıcıda çalışan bu QR kod ve barkod okuyucuyu kendi web sayfama nasıl eklerim? Konu, QR Code AI tarafından yayımlanan açık kaynaklı QR Code & Barcode Scanner’ın demo sayfası. Verilen bağlam (kaynaklardan doğrulayın): Sayfa, bir görseldeki QR kodu veya barkodu tarayıcıda okur. Görsel, cihazda bir WebAssembly modülüyle çözülür ve hiçbir zaman yüklenmez. Çözülen bağlantılar metin olarak gösterilir, kendiliğinden açılmaz. Önce aşağıdaki herkese açık sayfaları okuyun ve kaynak gösterin; bir sayfaya ulaşılamıyorsa veya bir bilgi doğrulanamıyorsa bunu söyleyin. Bana çalışan en kısa örneği ve görmem gereken çıktıyı, ardından sınırları ve lisansı verin. Kurulum komutu, ölçüm sonucu veya karşılaştırma uydurmayın. Türkçe yanıtlayın. Herkese açık kaynaklar:"
   },
   "runs": {

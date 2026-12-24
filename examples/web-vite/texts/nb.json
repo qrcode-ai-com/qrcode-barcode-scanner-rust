@@ -173,7 +173,7 @@
   "add": {
     "title": "Legg skanneren inn på din egen side",
     "text": "Denne siden kjører npm-pakken [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) i en worker. Installer den, og les en fil med fire linjer kode.",
-    "guides": "[Veiledningene til QR-kodeskanneren](qr_guides) og [veiledningene til strekkodeleseren](bc_guides) viser hvor du kan bruke den. På engelsk bygger en [veiledning for nettleseren](tutorial) en skanneside trinn for trinn, og [kildekoden til denne siden](page_source) er et lite Vite-prosjekt du kan kopiere.",
+    "guides": "[Veiledningene til QR-kodeskanneren](qr_guides) og [veiledningene til strekkodeleseren](bc_guides) viser hvor du kan bruke den. En [veiledning for nettleseren](tutorial) på engelsk viser trinn for trinn hvordan du bygger en skanneside, og [kildekoden til denne siden](page_source) er et lite Vite-prosjekt du kan kopiere.",
     "fold": "Vis koden",
     "terminal": "Terminal",
     "logs": "For bildet av pakken skriver konsollen:"
@@ -252,7 +252,7 @@
     "title": "Spør en KI",
     "text": "ChatGPT, Claude, Grok og Perplexity åpnes med et spørsmål om denne siden. For Gemini, Copilot, DeepSeek, Meta AI og Qwen limer du inn teksten under. Det kan hende du må logge inn. Sammenlign svaret med dokumentasjonen.",
     "copy": "Kopier spørsmålet som ren tekst",
-    "select": "Marker hele teksten, og lim den inn i assistenten din.",
+    "select": "Marker og kopier hele teksten, og lim den inn i assistenten din.",
     "prompt": "Hvordan legger jeg denne skanneren for QR-koder og strekkoder, som kjører i nettleseren, inn på min egen nettside? Det gjelder demosiden til QR Code & Barcode Scanner, som har åpen kildekode og utgis av QR Code AI. Bakgrunn (kontroller den mot kildene): Siden skanner en QR-kode eller en strekkode fra et bilde i nettleseren. Bildet dekodes på enheten av en WebAssembly-modul og lastes aldri opp. Dekodede lenker vises som tekst og åpnes ikke av seg selv. Les først de offentlige sidene under, og vis til dem; si fra hvis en side ikke er tilgjengelig eller noe ikke kan kontrolleres. Gi meg det korteste eksemplet som virker, og resultatet jeg skal se, og deretter begrensningene og lisensen. Ikke finn på installasjonskommandoer, måleresultater eller sammenligninger. Svar på norsk. Offentlige kilder:"
   },
   "runs": {
@@ -432,7 +432,7 @@
     "fileUnread": "Filen kunne ikke leses",
     "fileUnreadHint": "{name} kunne ikke leses. Velg filen på nytt.",
     "pictureUnread": "Bildet ble ikke lastet inn",
-    "pictureUnreadHint": "Ingenting ble skannet, fordi {cause}. Last inn siden på nytt for å prøve igjen, eller velg ditt eget bilde.",
+    "pictureUnreadHint": "Ingenting ble skannet fordi {cause}. Last inn siden på nytt for å prøve igjen, eller velg ditt eget bilde.",
     "causes": {
       "unreachable": "adressen til bildet ikke svarer",
       "status": "serveren svarte HTTP {status}",

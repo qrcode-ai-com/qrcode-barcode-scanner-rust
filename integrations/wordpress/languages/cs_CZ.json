@@ -2,7 +2,7 @@
   "plural": "nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);",
   "serves": [],
   "title": "QR Code AI – Čtečka QR kódů a čárových kódů",
-  "pluginDescription": "Návštěvníci přečtou QR kód nebo čárový kód z fotografie či obrázku na kterékoli stránce. Blok a zkrácený kód. Obrázek zůstává v jejich prohlížeči.",
+  "pluginDescription": "Návštěvníci přečtou QR kód nebo čárový kód z fotografie či obrázku na kterékoli stránce. Blok a shortcode. Obrázek zůstává v jejich prohlížeči.",
   "blockDescription": "Návštěvníci čtou QR kódy a čárové kódy z obrázku nebo fotografie. Obrázek se přečte v jejich prohlížeči a nikdy se nenahrává na server.",
   "keywords": [
     "qr kód",
@@ -38,7 +38,7 @@
     "The site this link opens:": "Tento odkaz otevře web:",
     "This link was not opened. Read the address before you open it.": "Odkaz nebyl otevřen. Než ho otevřete, zkontrolujte adresu.",
     "This text holds %d invisible or direction-changing characters, shown by their code point. Copy keeps the exact text.": "Neviditelné znaky nebo znaky měnící směr textu: %d. Zobrazují se jako hodnoty Unicode. Při kopírování se zachová přesný text.",
-    "Some bytes are not text in a known character set and are shown as a replacement character.": "Některé bajty nepatří do žádné známé znakové sady a zobrazují se jako náhradní znak.",
+    "Some bytes are not text in a known character set and are shown as a replacement character.": "Některé bajty nelze přečíst v žádné známé znakové sadě a zobrazují se jako náhradní znak.",
     "Link": "Odkaz",
     "Wi-Fi network": "Síť Wi-Fi",
     "Email": "E-mail",
@@ -75,6 +75,6 @@
     "Show the full report": "Zobrazit úplný přehled",
     "A section under the results, with the complete JSON report of the last scan.": "Oddíl pod výsledky s úplným přehledem posledního skenování ve formátu JSON.",
     "Show a credit line": "Zobrazit údaj o autorovi",
-    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Věta o enginu s otevřeným zdrojovým kódem s odkazy na QR Code AI. Dokud ji nezapnete, nezobrazuje se."
+    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Věta o jádru s otevřeným zdrojovým kódem s odkazy na QR Code AI. Dokud ji nezapnete, nezobrazuje se."
   }
 }

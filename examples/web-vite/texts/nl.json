@@ -252,7 +252,7 @@
     "title": "Vraag het aan een AI",
     "text": "ChatGPT, Claude, Grok en Perplexity openen met een vraag over deze pagina. Plak voor Gemini, Copilot, DeepSeek, Meta AI en Qwen de tekst hieronder. Misschien moet je inloggen. Vergelijk het antwoord met de documentatie.",
     "copy": "Kopieer de vraag als platte tekst",
-    "select": "Selecteer de hele tekst en plak die in je assistent.",
+    "select": "Selecteer en kopieer de hele tekst en plak die in je assistent.",
     "prompt": "Hoe zet ik deze scanner voor QR-codes en streepjescodes, die in de browser werkt, op mijn eigen webpagina? Het gaat om de demopagina van QR Code & Barcode Scanner, open source en gepubliceerd door QR Code AI. Gegeven context (controleer die in de bronnen): de pagina scant een QR-code of streepjescode vanaf een afbeelding, in de browser. De afbeelding wordt op het apparaat gedecodeerd door een WebAssembly-module en nooit geüpload. Gedecodeerde links worden als tekst getoond en openen nooit vanzelf. Lees eerst de openbare pagina’s hieronder en noem ze als bron; zeg het als een pagina niet bereikbaar is of een feit niet te controleren is. Geef me het kortste voorbeeld dat werkt en de uitvoer die ik hoor te zien, daarna de grenzen en de licentie. Verzin geen installatiecommando’s, meetresultaten of vergelijkingen. Antwoord in het Nederlands. Openbare bronnen:"
   },
   "runs": {

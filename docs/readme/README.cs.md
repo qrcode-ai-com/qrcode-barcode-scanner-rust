@@ -29,7 +29,7 @@ Tato čtečka QR kódů a čárových kódů má otevřený zdrojový kód a bě
 ## K čemu se hodí
 
 - **Balíky a sklad.** Jediná fotka štítku vám dá číslo zásilky i kód zboží. Nic nemusíte přepisovat.
-- **Zboží v regálu.** Číslo EAN-13 výrobku, nebo GS1 Data Matrix na krabičce s GTIN, šarží a datem spotřeby.
+- **Zboží v regálu.** Číslo EAN-13 výrobku nebo GS1 Data Matrix na krabičce s GTIN, šarží a datem spotřeby.
 - **Vstupenky a palubní vstupenky.** Text z QR kódu, kódu Aztec nebo PDF417. Jestli vstupenka platí, už rozhodne váš systém.
 - **Plakáty, jídelní lístky a obaly.** Před tiskem si ověříte, že se QR kód s logem a barvami pořád dá přečíst.
 - **Snímky obrazovky.** Získáte odkaz z QR kódu na obrazovce, aniž byste vytahovali telefon.
@@ -269,7 +269,7 @@ Kód Aztec mimo střed snímku, případně hodně nakloněný Aztec nebo PDF417
 | Co vidíte | Proč | Co s tím |
 |---|---|---|
 | `unsupported or corrupt image`<br>`QRS-001` | Soubor je PDF, fotka HEIC nebo webová stránka uložená jako `.png` | Převeďte ho do PNG, JPEG, WebP nebo GIF |
-| `exceeds limit`<br>`QRS-002` nebo `QRS-003` | Jedna strana obrázku má přes 10&nbsp;000 pixelů, nebo má celý obrázek přes 64&nbsp;milionů pixelů | Zmenšete obrázek, nebo u souborů, kterým věříte, zvyšte limit |
+| `exceeds limit`<br>`QRS-002` nebo `QRS-003` | Jedna strana obrázku má přes 10&nbsp;000 pixelů nebo má celý obrázek přes 64&nbsp;milionů pixelů | Zmenšete obrázek nebo u souborů, kterým věříte, zvyšte limit |
 | `buffer length … does not match expected …`<br>`QRS-004` | Obraz z kamery není ve formátu RGBA | Pošlete přesně `width * height * 4` bajtů v pořadí RGBA |
 | ``unknown symbology `qrcode` ``<br>`QRS-006` | Názvy formátů musí být stejné jako ve zprávě | Napište `qr_code`. Chybová zpráva vypíše všechny názvy |
 | Některé kódy chybí a `trace.budget_exhausted` má hodnotu `true` | Hledání ukončil časový limit | Dejte mu víc času: `--budget-ms 0`, v JavaScriptu `budgetMs: 0`, v Pythonu `budget_ms=0` |

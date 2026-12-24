@@ -252,7 +252,7 @@
     "title": "Paklauskite DI",
     "text": "ChatGPT, Claude, Grok ir Perplexity atsiveria su klausimu apie šį puslapį. Naudodami Gemini, Copilot, DeepSeek, Meta AI ar Qwen, įklijuokite toliau pateiktą tekstą. Gali reikėti prisijungti. Palyginkite atsakymą su dokumentacija.",
     "copy": "Kopijuoti klausimą kaip paprastą tekstą",
-    "select": "Pažymėkite visą tekstą ir įklijuokite jį į savo DI asistentą.",
+    "select": "Pažymėkite ir nukopijuokite visą tekstą, tada įklijuokite jį į savo DI asistentą.",
     "prompt": "Kaip šį naršyklėje veikiantį QR kodų ir brūkšninių kodų skaitytuvą įdėti į savo tinklalapį? Klausimas apie atvirojo kodo projekto QR Code & Barcode Scanner demonstracinį puslapį, kurį skelbia QR Code AI. Pateikta informacija (patikrink ją šaltiniuose): puslapis naršyklėje nuskaito QR kodą arba brūkšninį kodą iš vaizdo. Vaizdą įrenginyje dekoduoja WebAssembly modulis, ir jis niekada neįkeliamas į serverį. Dekoduotos nuorodos rodomos kaip tekstas ir savaime neatsidaro. Pirmiausia perskaityk toliau nurodytus viešus puslapius ir juos cituok; jei puslapis nepasiekiamas arba ko nors patikrinti negalima, pasakyk. Pateik trumpiausią veikiantį pavyzdį ir rezultatą, kurį turėčiau pamatyti, tada apribojimus ir licenciją. Neišgalvok diegimo komandų, matavimų rezultatų ar palyginimų. Atsakyk lietuviškai. Vieši šaltiniai:"
   },
   "runs": {

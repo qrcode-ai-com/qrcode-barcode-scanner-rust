@@ -252,7 +252,7 @@
     "title": "Vprašajte UI",
     "text": "ChatGPT, Claude, Grok in Perplexity se odprejo z vprašanjem o tej strani. Za Gemini, Copilot, DeepSeek, Meta AI in Qwen prilepite spodnje besedilo. Morda se boste morali prijaviti. Odgovor primerjajte z dokumentacijo.",
     "copy": "Kopiraj vprašanje kot navadno besedilo",
-    "select": "Izberite celotno besedilo in ga prilepite v svojega pomočnika.",
+    "select": "Izberite in kopirajte celotno besedilo ter ga prilepite v svojega pomočnika.",
     "prompt": "Kako na svojo spletno stran dodam ta bralnik kod QR in črtnih kod, ki deluje v brskalniku? Gre za predstavitveno stran projekta z odprto kodo QR Code & Barcode Scanner, ki ga objavlja QR Code AI. Podane informacije (preveri jih v virih): stran v brskalniku skenira kodo QR ali črtno kodo s slike. Sliko na napravi dekodira modul WebAssembly, slika pa se nikoli ne naloži na strežnik. Dekodirane povezave se pokažejo kot besedilo in se ne odprejo same. Najprej preberi spodnje javne strani in jih navedi; če stran ni dostopna ali trditve ni mogoče preveriti, to povej. Podaj najkrajši delujoč primer in izpis, ki ga moram videti, nato omejitve in licenco. Ne izmišljuj si ukazov za namestitev, rezultatov meritev ali primerjav. Odgovori v slovenščini. Javni viri:"
   },
   "runs": {

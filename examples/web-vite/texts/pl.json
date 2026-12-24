@@ -252,7 +252,7 @@
     "title": "Zapytaj AI",
     "text": "ChatGPT, Claude, Grok i Perplexity otwierają się z gotowym pytaniem o tę stronę. Do Gemini, Copilot, DeepSeek, Meta AI i Qwen wklej tekst poniżej. Może być potrzebne logowanie. Porównaj odpowiedź z dokumentacją.",
     "copy": "Skopiuj pytanie jako zwykły tekst",
-    "select": "Zaznacz cały tekst, a potem wklej go w swoim asystencie.",
+    "select": "Zaznacz i skopiuj cały tekst, a potem wklej go w swoim asystencie.",
     "prompt": "Jak dodać do mojej strony internetowej ten skaner kodów QR i kodów kreskowych, który działa w przeglądarce? Chodzi o stronę demonstracyjną QR Code & Barcode Scanner, projektu open source wydanego przez QR Code AI. Podany kontekst (sprawdź go w źródłach): strona skanuje kod QR lub kod kreskowy z obrazu, w przeglądarce. Obraz jest dekodowany na urządzeniu przez moduł WebAssembly i nigdy nie jest wysyłany. Odczytane linki są pokazywane jako tekst i nigdy nie otwierają się same. Najpierw przeczytaj poniższe publiczne strony i podaj je jako źródła; jeśli jakaś strona jest niedostępna albo faktu nie da się sprawdzić, powiedz to. Podaj najkrótszy działający przykład i wynik, który powinienem zobaczyć, a potem ograniczenia i licencję. Nie wymyślaj poleceń instalacji, wyników pomiarów ani porównań. Odpowiedz po polsku. Publiczne źródła:"
   },
   "runs": {

@@ -90,7 +90,7 @@
     "cafe": {
       "label": "Kafe",
       "name": "gambar kafe",
-      "alt": "Kad meja hijau pudina dengan kod QR besar dan gelap di atas meja marmar bulat, di sebelah segelas teh tarik berbuih, roti bakar dengan kaya dan mentega, serta telur separuh masak dalam mangkuk kaca. Kad itu tertulis “Selamat pagi, teh tarik siap!” dan “Imbas menu”.",
+      "alt": "Kad meja hijau pudina dengan kod QR besar dan gelap di atas meja marmar bulat, di sebelah segelas teh tarik berbuih, roti bakar dengan kaya dan mentega, serta telur separuh masak dalam mangkuk kaca. Pada kad itu tertulis “Selamat pagi, teh tarik siap!” dan “Imbas menu”.",
       "about": "Kad di atas meja kedai kopi dengan tulisan “Imbas menu”. Kod QR padanya membuka laman QR Code AI."
     },
     "boarding": {
@@ -252,7 +252,7 @@
     "title": "Tanya AI",
     "text": "ChatGPT, Claude, Grok dan Perplexity dibuka dengan soalan tentang halaman ini. Untuk Gemini, Copilot, DeepSeek, Meta AI dan Qwen, tampalkan teks di bawah. Anda mungkin perlu log masuk. Bandingkan jawapannya dengan dokumentasi.",
     "copy": "Salin soalan sebagai teks biasa",
-    "select": "Pilih keseluruhan teks, kemudian tampalkan ke dalam pembantu anda.",
+    "select": "Pilih dan salin keseluruhan teks, kemudian tampalkan ke dalam pembantu anda.",
     "prompt": "Bagaimanakah saya meletakkan pengimbas kod QR dan kod bar yang berjalan dalam pelayar ini pada halaman web saya sendiri? Ini tentang halaman demo QR Code & Barcode Scanner, projek sumber terbuka yang diterbitkan oleh QR Code AI. Konteks yang diberikan (sahkan dengan sumbernya): halaman ini mengimbas kod QR atau kod bar daripada imej dalam pelayar. Imej dinyahkod pada peranti oleh modul WebAssembly dan tidak pernah dimuat naik. Pautan yang dinyahkod dipaparkan sebagai teks dan tidak terbuka dengan sendirinya. Baca dahulu halaman awam di bawah dan petik halaman itu; jika sesuatu halaman tidak tersedia atau sesuatu fakta tidak dapat disemak, nyatakan. Berikan contoh paling pendek yang berfungsi dan output yang sepatutnya saya lihat, kemudian had dan lesennya. Jangan reka perintah pemasangan, hasil ukuran atau perbandingan. Jawab dalam bahasa Melayu. Sumber awam:"
   },
   "runs": {

@@ -21,7 +21,7 @@
   },
   "meta": {
     "title": "Čítačka čiarových kódov a QR kódov z obrázka | QR Code AI",
-    "description": "Bezplatná čítačka čiarových kódov v prehliadači: načítajte čiarový kód alebo QR kód z fotky či snímky obrazovky. Otvorený kód a obrázok zostáva vo vašom zariadení.",
+    "description": "Bezplatná čítačka čiarových kódov v prehliadači: načítajte čiarový kód alebo QR kód z fotky či snímky obrazovky. Zdrojový kód je otvorený a obrázok zostáva vo vašom zariadení.",
     "share": "Načítajte čiarový kód alebo QR kód z fotky či snímky obrazovky priamo v prehliadači. Zadarmo, s otvoreným kódom a bez nahrávania na server.",
     "image": "Stránka po skenovaní: štítok balíka, na ktorom sú QR kód a čiarový kód v rámčeku, a karta s textom každého kódu",
     "app": "Ukážka s otvoreným kódom, ktorá v prehliadači prečíta všetky čiarové kódy a QR kódy na obrázku. Obrázok zostáva v zariadení.",
@@ -252,7 +252,7 @@
     "title": "Opýtajte sa AI",
     "text": "ChatGPT, Claude, Grok a Perplexity sa otvoria s otázkou o tejto stránke. Pre Gemini, Copilot, DeepSeek, Meta AI a Qwen prilepte text nižšie. Možno sa budete musieť prihlásiť. Odpoveď porovnajte s dokumentáciou.",
     "copy": "Skopírovať otázku ako obyčajný text",
-    "select": "Označte celý text a prilepte ho do svojho asistenta.",
+    "select": "Označte a skopírujte celý text a prilepte ho do svojho asistenta.",
     "prompt": "Ako dám túto čítačku QR kódov a čiarových kódov, ktorá beží v prehliadači, na svoju webovú stránku? Ide o ukážkovú stránku projektu QR Code & Barcode Scanner s otvoreným zdrojovým kódom, ktorú zverejňuje QR Code AI. Dodané súvislosti (over ich podľa zdrojov): stránka načíta v prehliadači QR kód alebo čiarový kód z obrázka. Obrázok dekóduje v zariadení modul WebAssembly a nikdy sa nenahráva na server. Dekódované odkazy sa zobrazia ako text a samy sa neotvárajú. Najprv si prečítaj verejné stránky uvedené nižšie a odkazuj na ne; ak stránka nie je dostupná alebo sa tvrdenie nedá overiť, povedz to. Uveď najkratší funkčný príklad a výstup, ktorý mám vidieť, potom obmedzenia a licenciu. Nevymýšľaj si inštalačné príkazy, výsledky meraní ani porovnania. Odpovedz po slovensky. Verejné zdroje:"
   },
   "runs": {

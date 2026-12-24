@@ -66,7 +66,7 @@
     "other": "Obrázek {name}: nalezeno {count} kódů."
   },
   "nothing": "Na tomto obrázku se nenašel žádný QR kód ani čárový kód.",
-  "nothing_help": "Vidíte přesto nějaký kód? [Časté otázky](questions) vysvětlují, proč se kód nepřečte a jak fotku vyfotit znovu.",
+  "nothing_help": "Vidíte přesto nějaký kód? [Časté otázky](questions) vysvětlují, proč se kód nepřečte a jak kód vyfotit znovu.",
   "cut": "Skenování zastavil časový limit, takže některé kódy mohou chybět. Zvyšte ho na kartě „{options}“.",
   "error_no_image": "Tento soubor není obrázek, který čtečka umí přečíst. Vyberte soubor PNG, JPEG, WebP nebo GIF.",
   "error_dimensions": "Obrázek je příliš velký. Aplikace čte nejvýš {side} pixelů na každé straně a {megapixels}\u00a0milionů pixelů celkem.",
@@ -137,7 +137,7 @@
   "samples_only": "Tato stránka skenuje jen své fotky. Pro vlastní obrázek otevřete [online čtečku QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF) nebo [online čtečku čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF), případně [spusťte aplikaci na svém počítači](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (anglicky).",
   "note": "[QR Code & Barcode Scanner](repository) {version} běží na počítači, který poskytuje tuto stránku. Obrázek se čte v paměti a aplikace nic neukládá. Na Streamlit Community Cloud je to server Streamlitu ve Spojených státech a Streamlit zaznamenává statistiky používání stránky.",
   "banner_alt": "Jediné jádro napsané v Rustu čte QR kód z koncertního plakátu, čárový kód EAN-13 z plechovky limonády a kód Aztec z palubní vstupenky, pro Rust, Node.js, prohlížeč, Python, Go, PHP a příkazový řádek",
-  "links_title": "Skenujte kamerou, nebo si vytvořte zkušební kód",
+  "links_title": "Skenujte kamerou nebo si vytvořte zkušební kód",
   "links_camera": "Chcete skenovat kamerou? Otevřete v prohlížeči [čtečku QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF) nebo [čtečku čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF). Na telefonu použijte [aplikaci na skenování QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/app) nebo [aplikaci na skenování čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/app).",
   "links_make": "Chcete čtečku vyzkoušet na textu, který znáte? Vytvořte si ho v [generátoru QR kódů](https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF) jako odkaz, Wi-Fi nebo kontakt, nebo v [generátoru čárových kódů](https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF) jako EAN-13 či Code 128. Potom ho porovnejte s textem přečteným zde.",
   "links_more": "Chcete skenování přidat na svůj web nebo do svého programu? Pomohou vám [návody ke čtečce QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations) a [návody ke čtečce čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/integrations). Čtečku i tyto nástroje vytváří [QR Code AI](https://qrcode-ai.com/cs-CZ).",
@@ -153,7 +153,7 @@
     },
     {
       "title": "Předejte obrázek",
-      "text": "Předejte soubor funkci `scan()`, nebo obrázek z kamery funkci `scan_frame()`."
+      "text": "Předejte soubor funkci `scan()` nebo obrázek z kamery funkci `scan_frame()`."
     },
     {
       "title": "Přečtěte si přehled",

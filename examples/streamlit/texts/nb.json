@@ -120,7 +120,7 @@
   "profiles": {
     "fast": {
       "label": "Rask (fast)",
-      "help": "For opplastede bilder, med forenklet kvalitetspoeng."
+      "help": "For opplastede bilder, med forenklet kvalitetsvurdering."
     },
     "frame": {
       "label": "Raskest (frame)",
@@ -128,7 +128,7 @@
     },
     "full": {
       "label": "Grundig (full)",
-      "help": "Det grundigste søket, med fullt kvalitetspoeng."
+      "help": "Det grundigste søket, med fullstendig kvalitetsvurdering."
     }
   },
   "budget": "Tidsgrense i millisekunder",

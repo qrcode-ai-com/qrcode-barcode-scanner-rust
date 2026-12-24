@@ -252,7 +252,7 @@
     "title": "Pregunta-ho a una IA",
     "text": "ChatGPT, Claude, Grok i Perplexity s'obren amb una pregunta sobre aquesta pàgina. Per a Gemini, Copilot, DeepSeek, Meta AI i Qwen, enganxa-hi el text de sota. Potser hauràs d'iniciar sessió. Compara la resposta amb la documentació.",
     "copy": "Copia la pregunta com a text sense format",
-    "select": "Selecciona tot el text i enganxa'l al teu assistent.",
+    "select": "Selecciona i copia tot el text, i enganxa'l al teu assistent.",
     "prompt": "Com afegeixo a la meva pàgina web aquest lector de codis QR i codis de barres que funciona al navegador? Es tracta de la pàgina de demostració de QR Code & Barcode Scanner, un projecte de codi obert publicat per QR Code AI. Context proporcionat (verifica'l amb les fonts): la pàgina escaneja al navegador un codi QR o un codi de barres d'una imatge. Un mòdul WebAssembly descodifica la imatge al dispositiu i no es puja mai. Els enllaços descodificats es mostren com a text i no s'obren sols. Llegeix primer les pàgines públiques de sota i cita-les; si una pàgina no està disponible o una dada no es pot comprovar, digues-ho. Dona'm l'exemple més curt que funcioni i la sortida que hauria de veure, i després els límits i la llicència. No t'inventis ordres d'instal·lació, resultats de mesures ni comparacions. Respon en català. Fonts públiques:"
   },
   "runs": {

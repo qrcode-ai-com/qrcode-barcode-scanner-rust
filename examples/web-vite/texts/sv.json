@@ -252,7 +252,7 @@
     "title": "Fråga en AI",
     "text": "ChatGPT, Claude, Grok och Perplexity öppnas med en fråga om den här sidan. För Gemini, Copilot, DeepSeek, Meta AI och Qwen klistrar du in texten nedan. Du kan behöva logga in. Jämför svaret med dokumentationen.",
     "copy": "Kopiera frågan som vanlig text",
-    "select": "Markera hela texten och klistra in den i din assistent.",
+    "select": "Markera och kopiera hela texten och klistra in den i din assistent.",
     "prompt": "Hur lägger jag till den här skannern för QR-koder och streckkoder, som körs i webbläsaren, på min egen webbsida? Det gäller demosidan för QR Code & Barcode Scanner, som har öppen källkod och publiceras av QR Code AI. Given bakgrund (kontrollera den mot källorna): sidan skannar en QR-kod eller streckkod från en bild, i webbläsaren. Bilden avkodas på enheten av en WebAssembly-modul och laddas aldrig upp. Avkodade länkar visas som text och öppnas aldrig av sig själva. Läs först de offentliga sidorna nedan och ange dem som källor; säg till om en sida inte går att nå eller om en uppgift inte går att kontrollera. Ge mig det kortaste exemplet som fungerar och den utdata jag ska se, och sedan begränsningarna och licensen. Hitta inte på installationskommandon, mätresultat eller jämförelser. Svara på svenska. Offentliga källor:"
   },
   "runs": {

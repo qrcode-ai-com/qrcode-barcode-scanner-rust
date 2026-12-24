@@ -2,7 +2,7 @@
   "plural": "nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : 2);",
   "serves": [],
   "title": "QR Code AI – Čítačka QR kódov a čiarových kódov",
-  "pluginDescription": "Návštevníci prečítajú QR kód alebo čiarový kód z fotografie či obrázka na ktorejkoľvek stránke. Blok a skrátený kód. Obrázok zostáva v ich prehliadači.",
+  "pluginDescription": "Návštevníci prečítajú QR kód alebo čiarový kód z fotografie či obrázka na ktorejkoľvek stránke. Blok a shortcode. Obrázok zostáva v ich prehliadači.",
   "blockDescription": "Návštevníci čítajú QR kódy a čiarové kódy z obrázka alebo fotografie. Obrázok sa prečíta v ich prehliadači a nikdy sa nenahráva na server.",
   "keywords": [
     "qr kód",
@@ -75,6 +75,6 @@
     "Show the full report": "Zobraziť úplný prehľad",
     "A section under the results, with the complete JSON report of the last scan.": "Časť pod výsledkami s úplným prehľadom posledného skenovania vo formáte JSON.",
     "Show a credit line": "Zobraziť údaj o autorovi",
-    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Veta o engine s otvoreným zdrojovým kódom s odkazmi na QR Code AI. Kým ju nezapnete, nezobrazuje sa."
+    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Veta o jadre s otvoreným zdrojovým kódom s odkazmi na QR Code AI. Kým ju nezapnete, nezobrazuje sa."
   }
 }
