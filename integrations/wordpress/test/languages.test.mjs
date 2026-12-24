@@ -15,8 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { readZip } from '../scripts/bytes.mjs';
 import { inspectPlugin } from '../scripts/inspect.mjs';
 import {
-  PAGES, languageFile, languageFiles, languageOf, locales, placeholders, readLanguage, regionOf,
-  sitePages, sourceStrings,
+  PAGES, languageFile, languageFiles, languageOf, locales, placeholders, pluralForm, readLanguage,
+  regionOf, sitePages, sourceStrings,
 } from '../scripts/languages.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,8 +24,29 @@ const SLUG = 'qr-code-ai-qr-barcode-scanner';
 const own = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
 const ZIP = join(HERE, 'build', `${SLUG}-${own.version}.zip`);
 const REGIONS = JSON.parse(readFileSync(join(HERE, 'site-pages.json'), 'utf8'));
-// The languages the listing promises.
-const PROMISED = ['de_DE', 'es_ES', 'es_MX', 'fr_FR', 'it_IT', 'ja', 'pt_BR'];
+// The languages the listing promises, by plural rule: the form of 0, 1, 2, 3, 5, 11, 21 and 101 codes.
+const PLURALS = [
+  // One form for every number.
+  ['0 0 0 0 0 0 0 0', ['ja', 'ko_KR', 'ms_MY', 'th', 'vi', 'zh_CN', 'zh_TW']],
+  // "0 code", "1 code", "2 codes".
+  ['0 0 1 1 1 1 1 1', ['fr_FR', 'id_ID', 'pt_BR', 'tr_TR']],
+  // "0 codes", "1 code", "2 codes".
+  ['1 0 1 1 1 1 1 1', ['af', 'bg_BG', 'ca', 'da_DK', 'de_DE', 'de_DE_formal', 'el', 'es_ES', 'es_MX', 'fi',
+    'he_IL', 'hi_IN', 'hu_HU', 'it_IT', 'nb_NO', 'nl_NL', 'pt_PT', 'sv_SE', 'ta_IN']],
+  // 21 and 101 end as 1 does, 11 does not.
+  ['1 0 1 1 1 1 0 0', ['is_IS']],
+  ['2 0 1 1 1 2 0 0', ['lt_LT']],
+  ['2 0 1 1 2 2 0 0', ['ru_RU', 'sr_RS', 'uk']],
+  // Only 1 is singular; 2 to 4 have a form of their own.
+  ['2 0 1 1 2 2 2 2', ['cs_CZ', 'pl_PL', 'sk_SK']],
+  // "20 de coduri".
+  ['1 0 1 1 1 1 2 2', ['ro_RO']],
+  // A form for one, for two and for three or four.
+  ['3 0 1 2 3 3 3 0', ['sl_SI']],
+  // None, one, two, a few, many and the hundreds.
+  ['0 1 2 3 3 4 4 5', ['ar']],
+];
+const PROMISED = PLURALS.flatMap(([, found]) => found).sort();
 // WordPress locales, the translation each one reads and the pages its links open.
 const SITES = [
   ['en_US', null, 'en-US'], ['en_GB', null, 'en-GB'], ['en_AU', null, 'en-US'],
@@ -33,13 +54,23 @@ const SITES = [
   ['de_DE', 'de_DE', 'de-DE'], ['de_DE_formal', 'de_DE_formal', 'de-DE'], ['de_AT', 'de_DE', 'de-DE'],
   ['de_CH', 'de_DE_formal', 'de-DE'], ['de_CH_informal', 'de_DE', 'de-DE'],
   ['es_ES', 'es_ES', 'es-ES'], ['es_MX', 'es_MX', 'es-MX'], ['es_AR', 'es_MX', 'es-MX'], ['es_CO', 'es_MX', 'es-MX'],
-  ['pt_BR', 'pt_BR', 'pt-BR'], ['pt_PT', null, 'pt-PT'], ['pt_PT_ao90', null, 'pt-PT'],
+  ['pt_BR', 'pt_BR', 'pt-BR'], ['pt_PT', 'pt_PT', 'pt-PT'], ['pt_PT_ao90', 'pt_PT', 'pt-PT'], ['pt_AO', 'pt_PT', 'pt-PT'],
   ['it_IT', 'it_IT', 'it-IT'], ['ja', 'ja', 'ja-JP'],
-  ['nl_NL', null, 'nl-NL'], ['nl_BE', null, 'nl-NL'], ['nb_NO', null, 'no-NO'], ['ar', null, 'ar-SA'],
-  ['zh_CN', null, 'zh-CN'], ['zh_TW', null, 'zh-TW'], ['ko_KR', null, 'ko-KR'], ['uk', null, 'uk-UA'],
-  // No page in Basque or Welsh: the English ones.
+  ['nl_NL', 'nl_NL', 'nl-NL'], ['nl_NL_formal', 'nl_NL', 'nl-NL'], ['nl_BE', 'nl_NL', 'nl-NL'],
+  ['nb_NO', 'nb_NO', 'no-NO'], ['nn_NO', 'nb_NO', 'no-NO'], ['da_DK', 'da_DK', 'da-DK'], ['sv_SE', 'sv_SE', 'sv-SE'],
+  ['fi', 'fi', 'fi-FI'], ['is_IS', 'is_IS', 'is-IS'], ['af', 'af', 'af-ZA'], ['ca', 'ca', 'ca-ES'], ['ca_valencia', 'ca', 'ca-ES'],
+  ['ar', 'ar', 'ar-SA'], ['ary', 'ar', 'ar-SA'], ['he_IL', 'he_IL', 'he-IL'], ['tr_TR', 'tr_TR', 'tr-TR'],
+  ['zh_CN', 'zh_CN', 'zh-CN'], ['zh_TW', 'zh_TW', 'zh-TW'], ['zh_HK', 'zh_TW', 'zh-HK'], ['ko_KR', 'ko_KR', 'ko-KR'],
+  ['id_ID', 'id_ID', 'id-ID'], ['ms_MY', 'ms_MY', 'ms-MY'], ['vi', 'vi', 'vi-VN'], ['th', 'th', 'th-TH'],
+  ['hi_IN', 'hi_IN', 'hi-IN'], ['ta_IN', 'ta_IN', 'ta-IN'], ['ta_LK', 'ta_IN', 'ta-IN'],
+  ['pl_PL', 'pl_PL', 'pl-PL'], ['cs_CZ', 'cs_CZ', 'cs-CZ'], ['sk_SK', 'sk_SK', 'sk-SK'], ['sl_SI', 'sl_SI', 'sl-SI'],
+  ['sr_RS', 'sr_RS', 'sr-RS'], ['ru_RU', 'ru_RU', 'ru-RU'], ['uk', 'uk', 'uk-UA'], ['bg_BG', 'bg_BG', 'bg-BG'],
+  ['ro_RO', 'ro_RO', 'ro-RO'], ['hu_HU', 'hu_HU', 'hu-HU'], ['el', 'el', 'el-GR'], ['lt_LT', 'lt_LT', 'lt-LT'],
+  // Neither a translation nor a page in Basque or Welsh: English ones.
   ['eu', null, 'en-US'], ['cy', null, 'en-US'],
 ];
+// The site writes Norwegian "no", WordPress "nb" and "nn".
+const siteName = (locale) => locale.split('_')[0].replace(/^n[bn]$/, 'no');
 
 /** A copy of the sources whose French file is changed by `edit`. */
 function changedFrench(edit) {
@@ -57,7 +88,7 @@ function changedFrench(edit) {
 test('every string of the plugin is translated in every language it ships', () => {
   const strings = sourceStrings();
   assert.ok(strings.size >= 55, strings.size);
-  assert.deepEqual(PROMISED.filter((locale) => !locales().includes(locale)), []);
+  assert.deepEqual(locales(), PROMISED);
   for (const locale of locales()) {
     const { texts } = readLanguage(locale);
     assert.deepEqual(Object.keys(texts).sort(), [...strings.keys()].sort(), locale);
@@ -80,6 +111,35 @@ test('a string without a translation, a lost placeholder and a leftover string s
   assert.throws(changedFrench(({ texts }) => { texts['An old text'] = 'Un ancien texte'; }), /not a string of the plugin/);
   assert.throws(changedFrench((language) => { language.keywords.pop(); }), /4 keywords/);
   assert.deepEqual(placeholders('%2$s, %1$s, %d'), ['%1$s', '%2$s', '%d']);
+});
+
+test('every language counts codes as it is spoken', () => {
+  for (const [forms, found] of PLURALS) {
+    for (const locale of found) {
+      const { plural, texts } = readLanguage(locale);
+      const seen = [0, 1, 2, 3, 5, 11, 21, 101].map((number) => pluralForm(plural, number));
+      assert.equal(seen.join(' '), forms, locale);
+      // No form is left that no number reads.
+      assert.equal(texts['%s code found'].length, Math.max(...seen) + 1, locale);
+    }
+  }
+  assert.throws(() => pluralForm('nplurals=2; plural=n;', 5), /gives 5 the form 5/);
+  assert.throws(() => pluralForm('nplurals=2; plural=(n != 1)', 1), /not a plural rule/);
+  assert.throws(() => pluralForm('nplurals=2; plural=process.exit(n);', 1), /not a plural rule/);
+});
+
+test('a form without its number is only accepted when it answers for that number alone', () => {
+  assert.match(readLanguage('he_IL').texts['%s code found'][0], /^[^%]+$/);
+  // German keeps its singular for 1, French for 0 and 1.
+  assert.throws(changedFrench(({ texts }) => { texts['%s code found'][0] = 'Un code trouvé'; }), /needs the placeholders %s/);
+  assert.doesNotThrow(changedFrench((language) => {
+    language.plural = 'nplurals=2; plural=(n != 1);';
+    language.texts['%s code found'][0] = 'Un code trouvé';
+  }));
+  assert.throws(changedFrench((language) => {
+    language.plural = 'nplurals=2; plural=(n != 1);';
+    language.texts['%s code found'][1] = 'Des codes trouvés';
+  }), /needs the placeholders %s/);
 });
 
 test('the texts are typeset as each language writes them', () => {
@@ -111,7 +171,7 @@ test('the pages of a language are the ones of the site, and every region has the
     assert.equal(regionOf(locale), region, locale);
     assert.equal(languageOf(locale), language, locale);
     // A translation and the pages it links are in one language.
-    if (language) assert.equal(region.split('-')[0], language.split('_')[0], locale);
+    if (language) assert.equal(region.split('-')[0], siteName(language), locale);
   }
 });
 
@@ -198,12 +258,12 @@ $seen = array(
 	'folder' => array(
 		qrcode_barcode_scanner_language_folder( false, ${domain}, 'fr_FR' ),
 		qrcode_barcode_scanner_language_folder( $pack, ${domain}, 'fr_FR' ),
-		qrcode_barcode_scanner_language_folder( false, ${domain}, 'nl_NL' ),
+		qrcode_barcode_scanner_language_folder( false, ${domain}, 'eu' ),
 		qrcode_barcode_scanner_language_folder( false, 'another-plugin', 'fr_FR' ),
 	),
 	'file' => array(
 		qrcode_barcode_scanner_language_mofile( $own . ${domain} . '-es_AR.mo', ${domain} ),
-		qrcode_barcode_scanner_language_mofile( $own . ${domain} . '-nl_NL.mo', ${domain} ),
+		qrcode_barcode_scanner_language_mofile( $own . ${domain} . '-eu.mo', ${domain} ),
 		qrcode_barcode_scanner_language_mofile( $pack . ${domain} . '-es_AR.mo', ${domain} ),
 		qrcode_barcode_scanner_language_mofile( $own . ${domain} . '-../../x.mo', ${domain} ),
 	),
@@ -215,12 +275,12 @@ $seen['script'] = array(
 	qrcode_barcode_scanner_script_translations( '{}', false, 'handle', ${domain} ),
 	qrcode_barcode_scanner_script_translations( null, false, 'handle', 'another-plugin' ),
 );
-$GLOBALS['locale'] = 'nl_NL';
+$GLOBALS['locale'] = 'eu';
 $seen['script'][] = qrcode_barcode_scanner_script_translations( null, false, 'handle', ${domain} );
 echo json_encode( $seen );`);
   const pack = '/wordpress/wp-content/languages/plugins/';
   assert.deepEqual(seen.folder, ['/plugin/languages/', pack, false, false]);
-  assert.deepEqual(seen.file, [`/plugin/languages/${SLUG}-es_MX.mo`, `/plugin/languages/${SLUG}-nl_NL.mo`,
+  assert.deepEqual(seen.file, [`/plugin/languages/${SLUG}-es_MX.mo`, `/plugin/languages/${SLUG}-eu.mo`,
     `${pack}${SLUG}-es_AR.mo`, `/plugin/languages/${SLUG}-../../x.mo`]);
   assert.deepEqual(seen.script.slice(1), [null, '{}', null, null]);
   const { messages } = JSON.parse(seen.script[0]).locale_data;
@@ -262,8 +322,9 @@ echo json_encode( $seen );`);
 
 test('the sites of the screenshots have the same words in every language of the listing', () => {
   const { en_US: english, ...others } = JSON.parse(readFileSync(join(HERE, 'scripts', 'sites.json'), 'utf8'));
-  assert.deepEqual(Object.keys(others).sort(), PROMISED);
+  // The pictures of a language wait for the photographs of its country.
   for (const [locale, words] of Object.entries(others)) {
+    assert.ok(PROMISED.includes(locale), locale);
     assert.deepEqual(Object.keys(words).sort(), Object.keys(english).sort(), locale);
     assert.notEqual(words.banner, english.banner, locale);
     for (const shot of ['desktop', 'editor', 'phone']) {
