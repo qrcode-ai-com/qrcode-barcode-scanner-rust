@@ -219,11 +219,11 @@ Contact and support: https://qrcode-ai-com.github.io/support/
 ### Release notes
 
 ```text
-The scanner shows the picture it read, with each code outlined on it, and the site of a link in bold before you open it.
+In Japanese and Korean, a line now ends between two words, so long sentences are easier to read.
 
-It speaks the language of Firefox, in 59 languages. Links to the online tools appear whenever a page exists in your language: Latin American Spanish and Australian English now have theirs.
+Seven more languages name the extension by the words people search for, and small wording errors are corrected. The scanner speaks the language of Firefox, in 59 languages.
 
-Engine 0.14.1 also reads GS1 DataBar Limited. The toolbar shows the QR Code AI palm.
+The engine is still 0.14.1: nothing changes in how a code is read.
 ```
 
 ## Addresses
