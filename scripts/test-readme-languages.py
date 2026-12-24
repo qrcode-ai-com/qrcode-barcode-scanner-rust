@@ -5,15 +5,16 @@
     python3 scripts/test-readme-languages.py --self-test  # one defect at a time, each must be told
 
 What fails:
-  languages  a page, or README.md, whose first line does not link every other language, links itself, or can
-             break inside a name
+  languages  a page, or README.md, that does not link every other language, the most read ones in its first
+             line and the others in the folded list below, that links itself, or whose names can break in two
   site       a page without one of the eleven QR Code AI pages of its language (the nine of the table and
              the SDK page of each scanner), or with any other page of the site
   commands   code that neither README.md nor the README of a package shows
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
   links      a relative link, an anchor or a picture that does not exist, or a picture with an old ?v=
   english    a sentence left in English
-  direction  a page of Arabic outside <div dir="rtl">, or a command on it that does not read from left to right
+  direction  a page of Arabic or Hebrew outside <div dir="rtl">, or a command on it that does not read from
+             left to right
   letters    a page of Chinese outside <div lang="...">: a browser would show it with the letters of another country
 """
 from __future__ import annotations
@@ -36,14 +37,18 @@ SITE_PAGES = 'scripts/site-pages.json'  # the addresses of the site, copied byte
 PINS = 'distribution/releases/pins.toml'
 RAW = 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/'
 SITE = re.compile(r'https?://(?:www\.)?qrcode-ai\.com(?=[/?#]|$)')
-# code, name in the language, language of the site. The order is the order of the first line.
+# code, name in the language, language of the site. The first LINE languages, the most read, stand in the first
+# line of each page; the others are in the list folded under it: Latin letters by name, then the other alphabets.
+LINE = 12
 LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deutsch', 'de-DE'),
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
-             ('nl', 'Nederlands', 'nl-NL'), ('sv', 'Svenska', 'sv-SE'), ('pl', 'Polski', 'pl-PL'),
-             ('tr', 'Türkçe', 'tr-TR'), ('id', 'Bahasa Indonesia', 'id-ID'), ('vi', 'Tiếng Việt', 'vi-VN'),
-             ('th', 'ไทย', 'th-TH'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
-             ('zh-TW', '繁體中文', 'zh-TW'), ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'),
-             ('ar', 'العربية', 'ar-AE'))
+             ('id', 'Bahasa Indonesia', 'id-ID'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
+             ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'), ('ar', 'العربية', 'ar-AE'),
+             ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'), ('pl', 'Polski', 'pl-PL'),
+             ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'), ('tr', 'Türkçe', 'tr-TR'),
+             ('uk', 'Українська', 'uk-UA'), ('he', 'עברית', 'he-IL'), ('th', 'ไทย', 'th-TH'),
+             ('zh-TW', '繁體中文', 'zh-TW'))
+RIGHT_TO_LEFT = ('ar', 'he')
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
                    'distribution/**/README.md')
@@ -60,7 +65,8 @@ VERSION = re.compile(r'(?<![\w.])\d+\.\d+\.\d+(?![\w.]*\d)')
 ENGLISH = frozenset('the and with your you this that from which when what how are its their every'.split())
 ENGLISH_PAIR = frozenset('is it of for not to each has have does can by or be only one all any read install '
                          'files library command license'.split())
-SHARED = {'nl': {'is', 'of'}}  # words of the second list that are also words of the language
+# Words of the two lists that are also words of the language.
+SHARED = {'nl': {'is', 'of'}, 'hu': {'is', 'be'}}
 
 
 def path_of(code):
@@ -111,21 +117,36 @@ def slugs(text):
     return set(found)
 
 
+def languages_of(code):
+    """The languages a page names, as two lists of (code, name): its first line, then the folded list. A page
+    whose own language is folded names it first in the line, or its reader would not see where he is."""
+    rows = [(other, name) for other, name, _ in LANGUAGES]
+    line, folded = rows[:LINE], rows[LINE:]
+    own = [row for row in folded if row[0] == code]
+    return own + line, [row for row in folded if row not in own]
+
+
 def check_languages(code, text):
-    line = re.match(r'<p align="center">\n(.*?)\n</p>', text, re.S)
-    if not line:
-        return ['the first line does not name the languages']
-    folder = posixpath.dirname(path_of(code))
-    expected = [f'<b>{name}</b>' if other == code else
-                f'<a href="{posixpath.relpath(path_of(other), folder or ".")}">{name}</a>'
-                for other, name, _ in LANGUAGES]
-    # A name stays on one line: &nbsp; for its spaces, &NoBreak; between the characters of Chinese, Japanese and Korean.
-    found = line[1].strip().replace('&nbsp;', ' ').replace('&NoBreak;', '').split(' · ')
-    loose = [name for _, name, _ in LANGUAGES if ' ' in name and f'>{name}<' in line[1] or
-             name[0] > '\u3000' and f">{'&NoBreak;'.join(name)}<" not in line[1]]
-    return [f'the first line lacks {part}' for part in expected if part not in found] + \
-           [f'the first line has {part}, which is not expected' for part in found if part not in expected] + \
-           [f'the first line can break inside {name}' for name in loose]
+    top = re.match(r'<p align="center">\n(.*?)\n</p>\n\n<details align="center">\n<summary>[^<\n]+</summary>\n'
+                   r'<p align="center">\n(.*?)\n</p>\n</details>\n\n', text, re.S)
+    if not top:
+        return ['the page does not open with a line of languages and the folded list of the others']
+    folder, problems = posixpath.dirname(path_of(code)), []
+    for part, shown, languages in zip(('the first line', 'the folded list'), top.groups(), languages_of(code)):
+        expected = [f'<b>{name}</b>' if other == code else
+                    f'<a href="{posixpath.relpath(path_of(other), folder or ".")}">{name}</a>'
+                    for other, name in languages]
+        # A name stays on one line: &nbsp; for its spaces, &NoBreak; between the characters of Chinese, Japanese
+        # and Korean.
+        found = shown.strip().replace('&nbsp;', ' ').replace('&NoBreak;', '').split(' · ')
+        loose = [name for _, name in languages if ' ' in name and f'>{name}<' in shown or
+                 name[0] > '\u3000' and f">{'&NoBreak;'.join(name)}<" not in shown]
+        problems += [f'{part} lacks {language}' for language in expected if language not in found]
+        problems += [f'{part} has {language}, which is not expected' for language in found if language not in expected]
+        problems += [f'{part} can break inside {name}' for name in loose]
+        if not problems and found != expected:
+            problems.append(f'{part} is not in the order of LANGUAGES')
+    return problems
 
 
 def check_site(site, text, texts):
@@ -209,8 +230,8 @@ def check_english(code, text, texts):
     english = {part for part in sentences(texts['README.md']) if re.search(r' [a-z]{3,}', part)}
     problems = []
     for part in sentences(text):
-        words = set(re.findall(r'[a-z]+(?![\w’\'])', part.lower()))
-        if part in english or words & ENGLISH or len(words & ENGLISH_PAIR - SHARED.get(code, set())) > 1:
+        words = set(re.findall(r'(?<!\w)[a-z]+(?![\w’\'])', part.lower())) - SHARED.get(code, set())
+        if part in english or words & ENGLISH or len(words & ENGLISH_PAIR) > 1:
             problems.append(f'still English: {part[:90]!r}')
     return problems
 
@@ -221,12 +242,12 @@ def check_block(attributes, text):
     return [] if whole else [f'the text from the title to the end is not inside <div {attributes}>']
 
 
-def check_direction(text):
+def check_direction(code, text):
     """GitHub reads each paragraph by its first letter. The block turns the page, tables and lists included; code
     and names that begin or end with a sign, such as C#, are turned back, or the sign lands on the wrong side."""
-    told = check_block('dir="rtl" lang="ar"', text)
+    told = check_block(f'dir="rtl" lang="{code}"', text)
     told += [f'the heading {heading!r} begins with a letter of another script' for heading in
-             re.findall(r'^#+ (.*)', FENCE.sub('', text), re.M) if unicodedata.bidirectional(heading[0]) != 'AL']
+             re.findall(r'^#+ (.*)', FENCE.sub('', text), re.M) if unicodedata.bidirectional(heading[0]) not in ('AL', 'R')]
     if len(FENCE.findall(text)) != len(re.findall(r'<div dir="ltr">\n\n```\w*\n(?:(?!```).)*\n```\n\n</div>', text, re.S)):
         told.append('a block of code is not inside <div dir="ltr">')
     prose = FENCE.sub('', text)
@@ -260,7 +281,7 @@ def problems(texts, only=None):
         if site:
             told += check_site(site, text, texts) + check_commands(text, texts) + check_links(path, text, texts)
             told += check_version(path, text, texts, rules) + check_english(code, text, texts)
-            told += check_direction(text) if code == 'ar' else []
+            told += check_direction(code, text) if code in RIGHT_TO_LEFT else []
             told += check_block(f'lang="{code}"', text) if code.startswith('zh') else []
         found += [f'{path}: {problem}' for problem in told]
     return found
@@ -270,12 +291,18 @@ def self_test():
     """The pages as they are pass; each defect below is told, on its page and in these words."""
     good = load()
     failures = [f'before any defect: {problem}' for problem in problems(good)]
-    french, italian, arabic = path_of('fr'), path_of('it'), path_of('ar')
+    french, italian, polish, arabic, hebrew = map(path_of, ('fr', 'it', 'pl', 'ar', 'he'))
     sites = json.loads(good[SITE_PAGES])['languages']
     quick = 'qrscan parcel.jpg | jq'
     cases = (
         ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.pl.md">Polski</a>', 'Polski',
-         'README.md: the first line lacks <a href="docs/readme/README.pl.md">'),
+         'README.md: the folded list lacks <a href="docs/readme/README.pl.md">'),
+        ('a page hides its own name in the folded list', polish, '<b>Polski</b>&nbsp;· ', '',
+         'the first line lacks <b>Polski</b>'),
+        ('two names change places', french, '<a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>',
+         '<a href="README.es.md">Español</a>&nbsp;· <a href="README.de.md">Deutsch</a>', 'is not in the order'),
+        ('a page without the folded list', french, '<details align="center">', '<details>', 'does not open with a line'),
+        ('the folded list in English', polish, '<summary>Więcej języków', '<summary>More languages', 'still English'),
         ('a page forgets a language', french, '<a href="README.de.md">Deutsch</a>&nbsp;· ', '', 'the first line lacks'),
         ('a name on two lines', french, '한&NoBreak;국&NoBreak;어', '한국어', 'can break inside 한국어'),
         ('a page links itself', italian, '<b>Italiano</b>', '<a href="README.it.md">Italiano</a>',
@@ -308,6 +335,10 @@ def self_test():
         ('an option from the right', arabic, '<span dir="ltr">`--budget-ms 0`', '<span>`--budget-ms 0`',
          '`--budget-ms 0` is not inside <span dir="ltr">'),
         ('Chinese without its language', path_of('zh-TW'), '<div lang="zh-TW">', '<div>', 'is not inside <div lang="zh-TW">'),
+        ('Hebrew that reads from the left', hebrew, '<div dir="rtl" lang="he">\n\n# ', '# ',
+         'is not inside <div dir="rtl" lang="he">'),
+        ('an option in Hebrew from the right', hebrew, '<span dir="ltr">`--budget-ms 0`', '<span>`--budget-ms 0`',
+         '`--budget-ms 0` is not inside <span dir="ltr">'),
         ('a name with a sign', arabic, '<span dir="ltr">C#', '<span>C#', 'C# is not inside <span dir="ltr">'),
     )
     count = len(cases) + 1
