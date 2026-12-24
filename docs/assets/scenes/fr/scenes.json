@@ -1,0 +1,371 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Un colis de poires prêt à partir",
+      "alt": "Un colis vert poire vu de dessus sur une table en bois peinte en vert, au soleil du matin : son étiquette blanche porte un QR code vert foncé sur fond vert clair et un large code-barres. Autour, des poires, des noix et un sécateur aux poignées rouges.",
+      "dominant_color": "#baba68",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294639,
+        "sha256": "035d339afb7a799fea26f3be9b920f7f82e0a04958fbfbebecdc7af1f4a21be4"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23836,
+        "sha256": "dd7d3044aa388525c162b4b2d5fcfccaebd2e36cde1867ac269b7a00fb3191d1"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 723.11224,
+                "y": 263.85303
+              },
+              {
+                "x": 993.617,
+                "y": 246.40338
+              },
+              {
+                "x": 1011.6131,
+                "y": 516.4583
+              },
+              {
+                "x": 739.07904,
+                "y": 532.8688
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 397.0,
+                "y": 658.5
+              },
+              {
+                "x": 864.5,
+                "y": 658.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "L’affiche d’un soir sur le quai",
+      "alt": "Une affiche de concert dans un cadre de zinc, éclairée par une lampe sur un mur de pierre, la nuit : une grosse lune orange en papier déchiré au-dessus d’une rivière bleue, le nom Ondaluna et un grand QR code pour réserver. À droite, une rivière et un pont de pierre flous, avec des reflets dorés.",
+      "dominant_color": "#1e4b9a",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295464,
+        "sha256": "0e31d53fa0219cff696444fab1850a1951a0ca5124077a6d969080ce1fa16d5d"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24264,
+        "sha256": "fe7a9b5cf3312fce0fa0efe87a3f3468a619ea9ebee4e7e4456388de6ee90b3a"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 307.59415,
+                "y": 596.83344
+              },
+              {
+                "x": 608.9844,
+                "y": 597.1131
+              },
+              {
+                "x": 607.99347,
+                "y": 896.52716
+              },
+              {
+                "x": 307.73245,
+                "y": 898.764
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Le chevalet de menu d’un café rouge cerise",
+      "alt": "Un chevalet rose avec un grand QR code bordeaux sur une table de café rouge cerise au soleil, à côté d’un café crème, d’une part de flan et de trois chouquettes ; on y lit « Bon café, bonne journée. » et « Scannez pour voir la carte ».",
+      "dominant_color": "#701a16",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 233324,
+        "sha256": "f26474259e15d1413632492c6f7a28837ee87faf45607618c874daa5c858834b"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23462,
+        "sha256": "d96a55debb5ce5f67ecf4383eb155a62353afeda7f0edc5055cfbcfa3e4e909d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 204.04655,
+                "y": 332.22098
+              },
+              {
+                "x": 571.0766,
+                "y": 326.56296
+              },
+              {
+                "x": 583.6455,
+                "y": 690.0046
+              },
+              {
+                "x": 215.46048,
+                "y": 702.56995
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "museum",
+      "title": "Un panneau dans une galerie turquoise",
+      "alt": "Un panneau blanc de la salle 4 sur le mur turquoise d’une galerie, occupé par un QR code bleu aux formes arrondies avec le logo de QR Code AI au centre, à côté d’une sculpture en boucles corail, jaune et bleue.",
+      "dominant_color": "#11c5c1",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295055,
+        "sha256": "b2bf0ed6eb29a9ae7f534a5b073858b6ea931aea3c36cd95a5d861d1c989fc51"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23530,
+        "sha256": "a1bc9269cbd64776c360981937261cae806fee92b800ae15ee1c6e2ba1ac7ee2"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR/scanner-code-barres",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 760.4734,
+                "y": 266.03284
+              },
+              {
+                "x": 1208.2891,
+                "y": 265.91708
+              },
+              {
+                "x": 1206.2335,
+                "y": 711.8924
+              },
+              {
+                "x": 761.5726,
+                "y": 713.70294
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinq codes sur une nappe abricot",
+      "alt": "Une nappe de lin abricot vue de dessus, avec des abricots, des courgettes, du thym, deux fromages de chèvre et de l’ail nouveau autour de cinq codes : un code-barres sur une étiquette d’abricots, un QR code sur une étiquette « Tarte ce soir », un Data Matrix sur une carte verte de thym, un second code-barres et un code Aztec sur un ticket de 14,50 €.",
+      "dominant_color": "#e28647",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291748,
+        "sha256": "c688d07263a72c4b4e7a3884ee20c94d391245181d0abb1e98e287007af3553f"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24482,
+        "sha256": "de4707cfab4ffe6cb071a41a10a82d9c19d3ac46fb2dd8eaacbaf0e90d06bea1"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-FR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 709.46643,
+                "y": 340.0813
+              },
+              {
+                "x": 1000.51117,
+                "y": 339.2333
+              },
+              {
+                "x": 1000.09973,
+                "y": 630.69324
+              },
+              {
+                "x": 710.60126,
+                "y": 631.9769
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 127.5,
+                "y": 294.5
+              },
+              {
+                "x": 462.0,
+                "y": 294.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CAGETTE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 265.26236,
+                "y": 617.8963
+              },
+              {
+                "x": 423.20068,
+                "y": 617.691
+              },
+              {
+                "x": 421.07336,
+                "y": 775.1442
+              },
+              {
+                "x": 262.86145,
+                "y": 775.1492
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1204.5,
+                "y": 649.5
+              },
+              {
+                "x": 1401.5,
+                "y": 649.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "PAYE 14,50",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1383.7957,
+                "y": 750.2992
+              },
+              {
+                "x": 1380.5127,
+                "y": 904.251
+              },
+              {
+                "x": 1226.9106,
+                "y": 905.4088
+              },
+              {
+                "x": 1228.5171,
+                "y": 752.78564
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

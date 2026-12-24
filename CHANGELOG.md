@@ -23,9 +23,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The guides, the gallery and the tutorial show everyday objects**: a faded
   poster, a carton, a gift card, a badge, a sticker, a logo too large for its code.
   Each picture stands beside the report the scanner returns for it.
-- **The front page of the repository reads in six more languages**: French, German,
-  Spanish, Brazilian Portuguese, Italian and Japanese, each with its own banner and the
-  pages of QR Code AI in that language.
+- **The front page of the repository reads in 39 languages.** Each has photographs of
+  its own country, with its products, its prices and its words, and leads to the pages
+  of QR Code AI in that language. Every package page names the other languages.
+- **The two online demos speak the same 39 languages**: the page that scans in the
+  browser and the Streamlit app, from right to left in Arabic and in Hebrew.
 - **The pages of earlier versions change too.** They load their pictures from `main`,
   where every one of those names now holds a photograph.
 - **The Flutter example opens on the market photo** and lists its five codes on one

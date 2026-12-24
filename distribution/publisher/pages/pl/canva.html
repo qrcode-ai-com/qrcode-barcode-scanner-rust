@@ -1,0 +1,76 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">Jak zeskanować kod QR w Canvie</h1>
+<p class="lead">Aby zeskanować kod QR w Canvie, zaznacz obraz w projekcie. Aplikacja odczyta też kod kreskowy
+z etykiety i porówna go z Twoim numerem produktu.</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">Obejrzyj film, 24 sekundy
+(po angielsku)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide-pl.jpg" width="1200" height="675" alt="Fioletowa paczka widziana z góry, wśród śliwek i miodu. Na etykiecie jest ciemnozielony kod QR i kod kreskowy STOCK-4827.">
+<figcaption>Paczka z przykładu.</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">Zeskanuj obraz z przykładu</h2>
+<p>Canva sprawdza jeszcze aplikację <strong lang="en">QR Barcode Scanner</strong>. Dopóki nie jest publiczna,
+do wykonania tych kroków w edytorze potrzebujesz dostępu do wersji próbnej. Przyciski są na razie po
+angielsku.</p>
+<ol class="guide-steps">
+<li><strong>Wstaw obraz.</strong> Pobierz <a href="{{parcel.original}}">zdjęcie paczki</a>, dodaj je do
+projektu w Canvie i kliknij je na stronie.</li>
+<li><strong>Wpisz oczekiwany tekst.</strong> Otwórz <strong lang="en">QR Barcode Scanner</strong>, wybierz
+profil <strong lang="en">Full</strong> i wpisz <code>STOCK-4827</code> w polu <strong lang="en">Expected
+text</strong> (oczekiwany tekst).</li>
+<li><strong>Odczytaj oba kody.</strong> Kliknij <strong lang="en">Scan selected image</strong> (skanuj
+zaznaczony obraz). Panel pokaże format i tekst każdego kodu i porówna go znak po znaku z wpisaną
+wartością.</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">Wynik skanowania</h2>
+<p>Oczekiwany tekst: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">Zgodny
+(<span lang="en">Matches</span>)</span></dd>
+<dt>Kod QR</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">Inny
+(<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>Kod kreskowy zgadza się z numerem produktu. Kod QR zawiera link, więc to normalne, że się różni. Panel
+pokazuje adres, ale go nie otwiera.</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">Który obraz jest odczytywany?</h2>
+<p>Aplikacja czyta oryginalny plik w pełnej rozdzielczości. Dlatego w wynikach może się pojawić kod, który
+został ukryty przez kadrowanie. Filtry i elementy położone na obrazie nie są brane pod uwagę.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">Sprawdź projekt przed drukiem</h2>
+<p>Aby sprawdzić kod QR zamiast numeru produktu, wklej właściwy adres w <strong lang="en">Expected
+text</strong> i zeskanuj obraz ponownie. Wystarczy jedna inna litera, a wynik zmieni się na
+<strong lang="en">Differs</strong>.</p>
+<p>Wpływ kadrowania, cienia lub elementu na kodzie sprawdzisz na gotowej stronie: wyeksportuj ją i zeskanuj
+ten plik. Na koniec wydrukuj próbkę w rzeczywistym rozmiarze i odczytaj ją telefonem.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">Twórz kody i odczytuj je ponownie</h2>
+<ul>
+<li>Do projektu: <a href="https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr">utwórz kod QR</a> lub
+<a href="https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych">utwórz kod kreskowy</a></li>
+<li>W przeglądarce: <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr">zeskanuj kod QR online</a> lub
+<a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych">zeskanuj kod kreskowy online</a></li>
+<li>Telefonem, z wydrukowanej etykiety:
+<a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/app">aplikacja do kodów QR</a> i
+<a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app">aplikacja do kodów kreskowych</a></li>
+<li>Przewodniki po innych programach:
+<a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations">kody QR</a> i
+<a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/integrations">kody kreskowe</a></li>
+</ul>
+<p>Masz pytania? <a href="/pl/jak-zeskanowac-kod-qr/">Strona pomocy</a> opisuje też Adobe Express i
+Photoshopa. Jeśli nie używasz Canvy, <a href="/pl/instalacja-skanera-qr/">zainstaluj skaner</a> w przeglądarce
+lub w swojej aplikacji.</p>
+</section>

@@ -1,6 +1,7 @@
 # The Python documentation site, built by Read the Docs from docs/python-site:
 # https://docs.readthedocs.com/platform/stable/config-file/v2.html
 # .github/workflows/python-site.yml builds it the same way and runs every example on the pages.
+# Each language of docs/python-site/languages.toml is a project of its own that reads this same file.
 version: 2
 
 build:

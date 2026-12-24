@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Uma encomenda de tangerinas pronta a enviar",
+      "alt": "Encomenda azul-escura vista de cima sobre uma mesa da mesma cor: a etiqueta branca traz um código QR azul-marinho sobre amarelo e um código de barras largo. À volta há tangerinas com folhas, amêndoas com casca e peladas e um ramo de oliveira.",
+      "dominant_color": "#184554",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294881,
+        "sha256": "64f3633d7acb15f118f7a092de9006a8809ee2dfe3d682f58bc25d961bb9b7f0"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24086,
+        "sha256": "80b9bcb359e103f285ed95f188b6b6381ebdf7d8719972fbea6c0a0457de7c60"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pt-PT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 736.62555,
+                "y": 251.29683
+              },
+              {
+                "x": 1045.0774,
+                "y": 232.94186
+              },
+              {
+                "x": 1063.2747,
+                "y": 541.82916
+              },
+              {
+                "x": 754.4797,
+                "y": 559.6191
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 368.0,
+                "y": 702.5
+              },
+              {
+                "x": 897.0,
+                "y": 702.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "O cartaz de um concerto num pátio cor de ocre",
+      "alt": "Cartaz de concerto emoldurado numa parede ocre, iluminado por um candeeiro: uma lua vermelho-alaranjada entre ondas de cacos de azulejo azuis, turquesa, amarelos e brancos, o nome Ondaluna e um código QR grande para os bilhetes. À direita, um arco de pedra, um limoeiro num vaso de barro e cadeiras num pátio ao sol da tarde.",
+      "dominant_color": "#c27a2e",
+      "score": 84,
+      "grade": "excellent",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292632,
+        "sha256": "d96bb8a3398675cde2e65e99830c7e6190910f89933b693dc60af9d303b7da73"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23902,
+        "sha256": "5f5a26732ea701320631755317f43f357e25a653378ce40b205ce3e12b0aa7c0"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pt-PT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 262.98267,
+                "y": 555.8987
+              },
+              {
+                "x": 614.0495,
+                "y": 556.9577
+              },
+              {
+                "x": 613.1688,
+                "y": 906.42255
+              },
+              {
+                "x": 263.4917,
+                "y": 904.97205
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "A ementa do pequeno-almoço num café cor-de-rosa",
+      "alt": "Cartão de mesa azul-claro com um código QR grande e escuro sobre uma mesa de mármore cor-de-rosa, ao lado de um café curto, um copo de água, um croissant com doce e peónias. Diz «Bom dia, o café está pronto!» e «Digitalize a ementa».",
+      "dominant_color": "#ce8d78",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 269189,
+        "sha256": "d3daf24141d2a3053bd0f34de033223ab67b84b63909cb2ce13fed0a294393a2"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23988,
+        "sha256": "b69c8ef31f40a46c5bd8553311d78a95bda5ed7b5fd444260d67f49727393050"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pt-PT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 185.19734,
+                "y": 311.32672
+              },
+              {
+                "x": 590.5054,
+                "y": 306.74658
+              },
+              {
+                "x": 603.7669,
+                "y": 703.24664
+              },
+              {
+                "x": 202.6552,
+                "y": 724.03876
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinco códigos numa mesa vermelha do mercado",
+      "alt": "Mesa vermelha de mercado vista de cima: tomates, pimentos verdes, azeitonas, pepinos, alecrim e um queijo fresco à volta de cinco códigos. Um código de barras na etiqueta dos tomates, um código QR no letreiro «Hoje sopa de tomate», um Data Matrix no cartão verde-azulado do alecrim, um segundo código de barras e um código Aztec no talão de 14 euros.",
+      "dominant_color": "#c83020",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294006,
+        "sha256": "96369f3397286480449dc85f03b57e2d747b472c1e03b570d2d3ab5c4f3ac475"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24480,
+        "sha256": "c663fb0e226d94f8aa75ca81a596370a5f2410512329acc26eda696b93c977a1"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/pt-PT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 100.42667,
+                "y": 174.7533
+              },
+              {
+                "x": 400.89584,
+                "y": 175.7586
+              },
+              {
+                "x": 400.9876,
+                "y": 474.43103
+              },
+              {
+                "x": 101.5114,
+                "y": 474.52594
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 552.5,
+                "y": 364.5
+              },
+              {
+                "x": 947.0,
+                "y": 364.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CAIXA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 266.05698,
+                "y": 584.8462
+              },
+              {
+                "x": 437.56824,
+                "y": 584.74664
+              },
+              {
+                "x": 434.93646,
+                "y": 757.13226
+              },
+              {
+                "x": 263.84695,
+                "y": 757.1721
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1191.0,
+                "y": 598.5
+              },
+              {
+                "x": 1420.0,
+                "y": 598.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "EUR 14,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1417.7169,
+                "y": 892.62054
+              },
+              {
+                "x": 1200.2593,
+                "y": 892.62054
+              },
+              {
+                "x": 1200.2578,
+                "y": 673.8704
+              },
+              {
+                "x": 1417.7437,
+                "y": 673.8704
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

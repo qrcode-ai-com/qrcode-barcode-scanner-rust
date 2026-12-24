@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Yola çıkmaya hazır bir mandalina kolisi",
+      "alt": "Güneş altındaki turuncu bir zeminde yukarıdan görünen turuncu bir koli: beyaz etiketinde açık mavi zemin üzerinde lacivert bir QR kod ve geniş bir barkod var. Çevresinde yapraklı mandalinalar, bademler, yeşil bir kâse ve çiçekli bir dal duruyor.",
+      "dominant_color": "#f66b0f",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290682,
+        "sha256": "e8c4dab404eabd93d43ec31f358aeec5a5ea5355bebf180f0fdaa8d6c68ef7fe"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24044,
+        "sha256": "505263eddd3aedf15591fb7ae23cdb601ff1be13ec98299f6fb54dab487e447b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/tr-TR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 675.678,
+                "y": 237.64014
+              },
+              {
+                "x": 968.03973,
+                "y": 222.43442
+              },
+              {
+                "x": 980.2855,
+                "y": 511.34158
+              },
+              {
+                "x": 687.41516,
+                "y": 526.51587
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 323.5,
+                "y": 659.5
+              },
+              {
+                "x": 819.5,
+                "y": 659.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Avluda bir yaz gecesinin afişi",
+      "alt": "Bir avlunun pembe duvarında, bir lambanın aydınlattığı ahşap çerçeveli konser afişi: ebru desenleri içinde soluk sarı bir ay, Ondaluna adı ve biletler için büyük bir QR kod. Sağda sardunyalar, bir eğrelti otu, begonvil ve hasır bir sandalye.",
+      "dominant_color": "#c67280",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290937,
+        "sha256": "0218037cd857c9d0bb2a4c85625bea6eb280b48d34040215f791d12e1c4dd9d3"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24214,
+        "sha256": "dad116b26b1ccdb543315cc64366970720bbf0befbacfb0a23bb0d6ea0039a10"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/tr-TR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 319.3389,
+                "y": 577.9148
+              },
+              {
+                "x": 620.66113,
+                "y": 578.03925
+              },
+              {
+                "x": 620.3328,
+                "y": 878.06824
+              },
+              {
+                "x": 320.35767,
+                "y": 879.5186
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Deniz kıyısında bir çay bahçesinin menü kartı",
+      "alt": "Turkuaz ahşap bir masada, büyük ve koyu renkli QR kodu olan mercan rengi bir masa kartı; yanında ince belli bardakta çay, simit, beyaz peynir, zeytin ve domates. Kartta “Çayınız hazır, günaydın.” ve “Menü için okutun” yazıyor.",
+      "dominant_color": "#4d95a0",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 273812,
+        "sha256": "796700e0e1732a7b3eb1f9222f22f78016cf6a1c187df104b487c6820dd8e988"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24230,
+        "sha256": "0c0b9e8bae03955a349638f4e368a638128b5040a06e57c671c2fa9a5fd4532c"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/tr-TR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 294.4985,
+                "y": 329.91592
+              },
+              {
+                "x": 686.67914,
+                "y": 330.11215
+              },
+              {
+                "x": 698.87085,
+                "y": 718.66125
+              },
+              {
+                "x": 303.66455,
+                "y": 730.6321
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Kırmızı bir pazar tezgâhında beş kod",
+      "alt": "Yukarıdan görünen kırmızı bir pazar tezgâhı: domates, yeşil biber, zeytin, salatalık, biberiye ve taze peynirin arasında beş kod var: domates etiketinde bir barkod, “Bugün çoban salata” yazan etikette bir QR kod, turkuaz biberiye kartında bir Data Matrix, 520 liralık fişte ikinci bir barkod ve bir Aztec kodu.",
+      "dominant_color": "#c83020",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295713,
+        "sha256": "ea6a4c4f4c29e634eccb340d7cdabfa5c6d58d3883b2a2665ad7b1cdf8cf44d6"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24482,
+        "sha256": "276e0edf34d2af3d7af3af7a6b0f3c33163ca9500912bc5a0126202a238ba978"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/tr-TR",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 100.396545,
+                "y": 174.72316
+              },
+              {
+                "x": 400.89587,
+                "y": 175.7586
+              },
+              {
+                "x": 400.97903,
+                "y": 474.4225
+              },
+              {
+                "x": 101.5114,
+                "y": 474.52597
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 552.5,
+                "y": 364.5
+              },
+              {
+                "x": 947.0,
+                "y": 364.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KASA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 266.09317,
+                "y": 584.84155
+              },
+              {
+                "x": 437.5845,
+                "y": 584.7772
+              },
+              {
+                "x": 434.93295,
+                "y": 757.13226
+              },
+              {
+                "x": 263.75345,
+                "y": 757.1722
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1191.0,
+                "y": 598.5
+              },
+              {
+                "x": 1420.0,
+                "y": 598.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "TRY 520,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1417.7169,
+                "y": 892.62054
+              },
+              {
+                "x": 1200.2593,
+                "y": 892.62054
+              },
+              {
+                "x": 1200.2578,
+                "y": 673.8704
+              },
+              {
+                "x": 1417.7437,
+                "y": 673.8704
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

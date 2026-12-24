@@ -1,0 +1,335 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Scan barcode dan QR code, gratis dan open source</h1>
+<p class="lead">Scan barcode dan QR code dari foto, tangkapan layar, atau label, lalu lihat format dan teks
+persis dari setiap kode. Pemindai ini gratis, bisa dipakai di browser maupun di dalam aplikasi Anda.</p>
+<p class="actions"><a class="action" href="/id/instal-scan-barcode-qr/">Instal pemindai</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Tanpa akun. Mesin pemindainya bekerja offline, dan gambar yang Anda buka di demo tetap berada
+di perangkat Anda.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Versi 0.14.1 membaca lima kode di foto ini:</p>
+<dl>
+<dt>QR Code</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">QR code dan barcode yang bisa dibaca</h2>
+<p>Sekali scan bisa menghasilkan beberapa kode dengan format berbeda. Kode yang rusak atau miring lebih mudah
+dibaca pada format tertentu daripada format lain.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR code</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Di foto ini: QR Code, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Kode matriks dan kode bertumpuk</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Di foto ini: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Barcode produk</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Di foto ini: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Barcode lainnya</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Di foto ini: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Pakai pemindai di aplikasi favorit Anda</h2>
+<p>Semua alat ini memakai mesin pembaca yang sama. Halaman <a href="/privacy/" hreflang="en">Privasi</a>
+(bahasa Inggris) menjelaskan apa yang dibaca, disimpan, dan dikirim oleh tiap alat.</p>
+
+<h3 id="browser">Di browser dan di situs web Anda</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Ekstensi browser</h4>
+<p>Klik kanan pada gambar, lalu pilih “Pindai gambar ini”. Teks setiap kode langsung terlihat sebelum Anda
+membuka tautan apa pun. Ekstensi ini sudah terbit untuk Firefox. Versi Chrome dan Edge belum ada di tokonya
+masing-masing.</p>
+<p class="links"><a href="https://addons.mozilla.org/id/firefox/addon/qr-code-barcode-scanner/">Pasang di
+Firefox</a> <span>halaman toko dalam bahasa Inggris</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Plugin WordPress</h4>
+<p>Tambahkan pemindai ke halaman dengan blok atau shortcode. Pengunjung tinggal memilih gambar atau mengambil
+foto.</p>
+<p class="links"><a href="https://id.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>deskripsi dalam bahasa Inggris</span></p>
+</li>
+<li>
+<h4>Modul Joomla</h4>
+<p>Pemindai yang sama, di posisi modul mana pun pada templat Joomla Anda.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">Di aplikasi desain, sebelum dicetak</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner untuk Canva</h4>
+<p>Pilih gambar label di desain Anda, lalu bandingkan kodenya dengan nomor atau tautan yang seharusnya.</p>
+<p class="links"><span class="soon">Sedang ditinjau Canva</span> <a href="/id/scan-qr-code-canva/">Panduan
+langkah demi langkah</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Add-on Adobe Express</h4>
+<p>Baca kode di satu halaman desain, atau di 20 halaman pertamanya.</p>
+<p class="links"><span class="soon">Sedang ditinjau Adobe</span>
+<a href="/id/cara-scan-qr-code/#adobe-express">Cara pakai</a></p>
+</li>
+<li>
+<h4>Plugin Photoshop</h4>
+<p>Periksa semua kode di dokumen, atau hanya kode di area yang Anda seleksi.</p>
+<p class="links"><span class="soon">Dalam pengembangan</span> <a href="/id/cara-scan-qr-code/#photoshop">Cara
+pakai</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Di editor kode atau notebook</h3>
+<ul class="rows">
+<li>
+<h4>Ekstensi VS Code</h4>
+<p>Klik kanan pada gambar di proyek untuk membaca kodenya dan menyalin teksnya.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Plugin Obsidian</h4>
+<p>Membaca kode dari gambar di vault Anda dan menyisipkan teksnya ke catatan.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>Ekstensi JupyterLab</h4>
+<p>Klik kanan pada gambar di daftar file. Semuanya diproses di dalam tab.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Plugin napari</h4>
+<p>Membingkai setiap kode pada layer gambar dan menampilkan teksnya.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Node ComfyUI</h4>
+<p>Memeriksa apakah gambar yang dibuat masih memuat tautan atau nomor yang benar.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Dengan agen AI</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>Server MCP</h4>
+<p>Asisten AI Anda membaca kode dari gambar yang tersimpan di komputer Anda.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Skill untuk agen coding</h4>
+<p>Mengajari agen untuk memindai gambar sebelum memakai isi sebuah kode.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Plugin untuk Claude
+Code dan Codex</a></p>
+</li>
+<li>
+<h4>Plugin OpenClaw</h4>
+<p>Membaca kode dari foto, tangkapan layar, atau struk yang masuk lewat percakapan.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw di
+ClawHub</a></p>
+</li>
+<li>
+<h4>Plugin Dify</h4>
+<p>Alat untuk workflow dan agen Dify: masukkan gambar, dapatkan teks dari setiap kodenya.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Paket Pi</h4>
+<p>Membaca kode dari gambar langsung di agen coding Pi.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi di npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Galeri Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">Di alur otomatis</h3>
+<ul class="rows">
+<li>
+<h4>Layanan HTTP di server sendiri</h4>
+<p>Server kecil: kirim sebuah gambar, terima laporan JSON.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Image
+kontainer</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Membaca gambar di repositori dan gagal jika teks yang seharusnya ada ternyata hilang.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>Node n8n</h4>
+<p>Membaca kode dari gambar dalam workflow, di server n8n milik Anda.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n di
+npm</a></p>
+</li>
+<li>
+<h4>Node untuk Node-RED</h4>
+<p>Membaca file gambar atau data byte-nya di mesin yang menjalankan Node-RED.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Piece Activepieces</h4>
+<p>Menambahkan langkah pembacaan gambar ke flow Anda.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+di npm</a></p>
+</li>
+<li>
+<h4>Actor Apify</h4>
+<p>Scan banyak alamat atau file gambar sekaligus, dengan satu hasil untuk setiap gambar.</p>
+<p class="links"><span>Dalam bahasa Inggris:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Integrasi untuk Raycast, Zapier, Make, dan Replicate belum ada di tokonya masing-masing.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">Kode
+sumbernya</a> sudah terbuka, dengan petunjuk dalam bahasa Inggris.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Barcode scanner di dalam kode Anda</h2>
+<div class="code">
+<div>
+<p>Paketnya berisi mesin pemindai itu sendiri, jadi aplikasi Anda membaca gambar tanpa memanggil server.</p>
+<p>Contoh ini ditulis dalam Python. Simpan <a href="{{parcel.original}}">foto paket ini</a> di folder yang
+sama dengan skripnya. Ada QR code dan barcode Code 128 di labelnya, dan contoh ini mencetak satu baris untuk
+masing-masing.</p>
+<p>Dokumentasi Python ada di <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Dua halaman lain
+juga berbahasa Inggris:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust di
+docs.rs</a> dan <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">program
+pertama untuk setiap bahasa</a>.</p>
+<p>Ada panduan singkat dalam bahasa Indonesia: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/id" hreflang="id">scan QR code atau barcode dari foto</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Contoh dalam Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript di browser</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Baris perintah di macOS dan Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Baris perintah di Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker, dan paket Linux ada di
+<a href="/id/instal-scan-barcode-qr/">halaman instalasi</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Pertanyaan yang sering diajukan</h2>
+<dl class="questions">
+<div><dt>Bagaimana cara scan QR code dari gambar?</dt>
+<dd>Di Firefox, klik kanan pada gambar dan pilih “Pindai gambar ini”. Di terminal, ketik <code>qrscan
+photo.jpg</code>.</dd></div>
+<div><dt>Apakah gambar saya dikirim ke suatu tempat?</dt>
+<dd>Mesin pemindainya tidak mengirim apa pun. Beberapa integrasi berjalan di server yang Anda pilih, misalnya
+Apify atau layanan HTTP Anda sendiri. <a href="/privacy/#integrations" hreflang="en">Catatan privasi</a>
+(bahasa Inggris) menyebutkan yang mana.</dd></div>
+<div><dt>Apakah pemindai membuka tautan di dalam QR code?</dt>
+<dd>Tidak. Alamatnya ditampilkan sebagai teks, dan tautan hanya terbuka kalau Anda sendiri yang
+membukanya.</dd></div>
+<div><dt>Gambar apa saja yang bisa dibaca?</dt>
+<dd>PNG, JPEG, WebP, dan GIF. Jika ada kode yang tidak ditemukan, ikuti
+<a href="/id/cara-scan-qr-code/#scan-tips">tips scan</a>.</dd></div>
+<div><dt>Apakah perlu koneksi internet?</dt>
+<dd>Tidak untuk membaca kode. Mesinnya sudah ada di dalam paket yang terpasang dan bekerja offline.</dd></div>
+<div><dt>Bolehkah dipakai di produk komersial?</dt>
+<dd>Boleh, asalkan keterangan lisensinya tetap disertakan. Kode sumbernya berlisensi MIT, dengan beberapa
+bagian berlisensi Apache-2.0. Rinciannya ada di <a href="/terms/" hreflang="en">halaman lisensi</a>, dalam
+bahasa Inggris.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Hanya satu gambar? Scan online saja</h2>
+<p>Situs QR Code AI membaca kode lewat kamera atau dari gambar, tanpa instalasi. Di sana Anda juga bisa
+membuat kode untuk keperluan uji coba.</p>
+<ul>
+<li>Membaca kode: <a href="https://qrcode-ai.com/id-ID/scan-qr-code">scan QR code online</a> atau
+<a href="https://qrcode-ai.com/id-ID/scan-barcode">scan barcode online</a></li>
+<li>Di ponsel: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/app">aplikasi scan QR code</a> dan
+<a href="https://qrcode-ai.com/id-ID/scan-barcode/app">aplikasi scan barcode</a></li>
+<li>Membuat kode: <a href="https://qrcode-ai.com/id-ID/buat-qr-code">buat QR code</a> atau
+<a href="https://qrcode-ai.com/id-ID/generator-barcode-batang">buat kode batang</a></li>
+<li>Mengikuti panduan bergambar: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/integrations">QR code di
+alat kerja Anda</a> dan <a href="https://qrcode-ai.com/id-ID/scan-barcode/integrations">barcode di alat kerja
+Anda</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

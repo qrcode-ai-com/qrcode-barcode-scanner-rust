@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "nb",
+    "folder": "nb",
+    "name": "Norsk bokmål",
+    "site": "no-NO",
+    "og": "nb_NO",
+    "label": "Språk",
+    "more": "Flere språk"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/no-NO",
+    "qr_scanner": "https://qrcode-ai.com/no-NO/qr-kodeskanner",
+    "bc_scanner": "https://qrcode-ai.com/no-NO/strekkodeleser",
+    "qr_app": "https://qrcode-ai.com/no-NO/qr-kodeskanner/app",
+    "bc_app": "https://qrcode-ai.com/no-NO/strekkodeleser/app",
+    "qr_create": "https://qrcode-ai.com/no-NO/lag-qr-kode",
+    "bc_create": "https://qrcode-ai.com/no-NO/strekkodegenerator",
+    "qr_guides": "https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations",
+    "bc_guides": "https://qrcode-ai.com/no-NO/strekkodeleser/integrations"
+  },
+  "meta": {
+    "title": "Strekkodeleser og QR-kodeskanner for bilder | QR Code AI",
+    "description": "Gratis strekkodeleser i nettleseren: skann en strekkode eller QR-kode fra et foto eller et skjermbilde. Åpen kildekode, og bildet blir værende på enheten din.",
+    "share": "Skann en strekkode eller QR-kode fra et foto eller skjermbilde, rett i nettleseren. Gratis, med åpen kildekode og uten opplasting.",
+    "image": "Siden etter en skanning: en pakkeetikett med ramme rundt QR-koden og strekkoden, og et kort med teksten fra hver kode",
+    "app": "Demo med åpen kildekode som leser alle strekkoder og QR-koder i et bilde i nettleseren. Bildet blir værende på enheten.",
+    "features": [
+      "Skanne strekkode fra et bilde",
+      "Skanne QR-kode fra et bilde",
+      "Flere koder fra ett bilde",
+      "Virker i nettleseren, uten opplasting"
+    ]
+  },
+  "header": {
+    "by": "fra QR Code AI",
+    "button": "Meny",
+    "label": "Sidene til skanneren",
+    "menu": [
+      "[QR-kodeskanner](qr_scanner)",
+      "[Strekkodeleser](bc_scanner)",
+      "[Veiledninger](qr_guides)",
+      "[Pakker](#packages)",
+      "[Kildekode](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Strekkodeleser og QR-kodeskanner for bilder",
+    "text": "Denne strekkodeleseren har åpen kildekode og leser også QR-koder, rett i nettleseren. Bildet blir værende på enheten din."
+  },
+  "scanner": {
+    "label": "Skanner",
+    "empty": "Dra et bilde hit",
+    "drop": "Slipp det for å skanne",
+    "choose": "Velg et bilde",
+    "paste": "Lim inn",
+    "hint": "PNG, JPEG, WebP eller GIF. Du kan slippe bildet hvor som helst på siden.",
+    "gallery": "Prøvebilder",
+    "result": "Resultat",
+    "search": "Modus",
+    "frame": "Raskest",
+    "fast": "Rask",
+    "full": "Grundig",
+    "report": "Full rapport (JSON)",
+    "reportLabel": "Full rapport",
+    "compare": "Sammenlign de tre modusene på dette bildet",
+    "compareHint": "Når du åpner denne delen, blir bildet skannet tre ganger.",
+    "codes": "Leste koder",
+    "time": "Tid"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Pakke",
+      "name": "bildet av pakken",
+      "alt": "Mosegrønn pakke sett ovenfra på et grønt trebord: På den hvite etiketten er det en mørkeblå QR-kode på lyseblå bunn og en bred strekkode. Rundt ligger blåbær i et emaljekrus, kvister med tyttebær, et glass blåbærsyltetøy med skje og biter av grovt knekkebrød.",
+      "about": "Etiketten på en pakke med blåbær og tyttebær. QR-koden åpner nettstedet QR Code AI, strekkoden har et lagernummer."
+    },
+    "concert": {
+      "label": "Konsert",
+      "name": "bildet av konsertplakaten",
+      "alt": "Innrammet konsertplakat på en rød bordvegg, opplyst av en lampe: en korallrød måne over fiolette og turkise fjell som speiler seg i vannet, navnet Ondaluna og en stor QR-kode til billettene. Til venstre en trebrygge med lykter og lyslenke ved stille vann under en rosa kveldshimmel.",
+      "about": "En konsertplakat på et rødt naust. QR-koden ved siden av ordene «Billetter her» åpner nettstedet QR Code AI."
+    },
+    "drink": {
+      "label": "Brus",
+      "name": "bildet av brusboksen",
+      "alt": "En kald brusboks på korallrød bunn mellom halve blodappelsiner og is. På etiketten klemmer en leende rev en halv appelsin ved siden av en strekkode.",
+      "about": "En boks blodappelsinbrus. Strekkoden er en EAN-13 med tretten sifre, som på alle varer i butikken."
+    },
+    "cafe": {
+      "label": "Kafé",
+      "name": "bildet fra kafeen",
+      "alt": "Lyseblått bordkort med en stor mørk QR-kode på et lyst trebord, ved siden av et koboltblått krus med filterkaffe, en kanelbolle med perlesukker, en hvit emaljekanne og en skål bringebær. På kortet står det «God morgen, kaffen er klar!» og «Skann menyen».",
+      "about": "Et kort på et kafébord med teksten «Skann menyen». QR-koden åpner nettstedet QR Code AI."
+    },
+    "boarding": {
+      "label": "Reise",
+      "name": "bildet av boardingkortet",
+      "alt": "Et hvitt og oransje boardingkort fra Demo Air, fra SUN til SEA, med en Aztec-kode på den gule kupongen. Det ligger på et rødt passomslag på koboltblå bunn, ved siden av ravfargede solbriller og et lyseblått skjerf.",
+      "about": "Boardingkortet til et flyselskap som ikke finnes. Aztec-koden inneholder flynummeret og setet."
+    },
+    "skincare": {
+      "label": "Krem",
+      "name": "bildet av kremen",
+      "alt": "En høy, lys rosa eske med en peon klippet i papir og en mørk, kvadratisk Data Matrix-kode på en blank rosa flate, ved siden av en rosa tube, en åpen krukke med krem og en peon i blomst.",
+      "about": "Esken til en peonkrem. Den lille kvadratiske koden inneholder et varenummer og et partinummer."
+    },
+    "museum": {
+      "label": "Museum",
+      "name": "bildet fra museet",
+      "alt": "Et hvitt skilt med teksten «Room 4» på en turkis vegg i et galleri, med en avrundet blå QR-kode med logoen til QR Code AI i midten, ved siden av en skulptur av korallrøde, gule og blå sløyfer.",
+      "about": "Skiltet til sal 4 på veggen i et museum. QR-koden med en logo i midten åpner strekkodeleseren."
+    },
+    "market": {
+      "label": "Marked",
+      "name": "bildet fra markedet",
+      "alt": "Himmelblått markedsbord sett ovenfra: nypoteter, dill, erter, reddiker, jordbær, rugbrød og blåbær rundt fem koder. En strekkode på jordbærlappen, en QR-kode på skiltet «I dag fiskesuppe», en Data Matrix på det grønne dillkortet, enda en strekkode og en Aztec-kode på kvitteringen på 260 kroner.",
+      "about": "Fem koder på ett bilde: en prislapp, et skilt, et kassekort og en kvittering."
+    },
+    "coffee": {
+      "label": "Ingen kode",
+      "name": "bildet av kaffen",
+      "alt": "En kaffe med melk og en croissant på et solfylt kafébord, uten noen kode i bildet.",
+      "about": "En kaffe, en croissant og ingenting å skanne. Skanneren svarer at den ikke fant noen kode."
+    }
+  },
+  "samples": {
+    "title": "Dette er på prøvebildene",
+    "text": "Trykk på et bilde for å skanne det øverst på siden. Ved hvert bilde står den nøyaktige teksten skanneren leser i det."
+  },
+  "how": {
+    "title": "Slik skanner du en QR-kode eller strekkode fra et bilde",
+    "giveTitle": "Gi den et bilde",
+    "give": "Velg et foto eller et skjermbilde, lim det inn med Ctrl+V, eller slipp det hvor som helst på siden.",
+    "seeTitle": "Se hva den fant",
+    "see": "Hver QR-kode og hver strekkode får en ramme på bildet og et kort med formatet og den nøyaktige teksten.",
+    "useTitle": "Bruk teksten",
+    "use": "Kopier den, eller åpne en nettadresse. Kortet viser på forhånd hvilket nettsted du kommer til, og ingenting åpnes av seg selv."
+  },
+  "families": {
+    "title": "QR-koder og strekkoder den leser",
+    "qr": {
+      "name": "QR-koder",
+      "formats": "QR-kode, Micro QR, rektangulær Micro QR (rMQR)",
+      "alt": "QR-koden på pakkens etikett"
+    },
+    "matrix": {
+      "name": "Andre 2D-koder",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Data Matrix-koden på kremesken"
+    },
+    "retail": {
+      "name": "Varehandel",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Strekkoden på brusboksen"
+    },
+    "other": {
+      "name": "Andre strekkoder",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Strekkoden på pakkens etikett"
+    },
+    "text": "Koder i forskjellige formater på samme bilde kommer i én rapport. [Listen over formater som støttes](supported) nevner de kjente begrensningene."
+  },
+  "privacy": {
+    "title": "Bildet blir hos deg",
+    "uploadTitle": "Ingen opplasting",
+    "upload": "Nettleseren henter skanneren, en WebAssembly-modul, sammen med siden. Bildet leses på din egen enhet.",
+    "trackerTitle": "Ingen konto og ingen sporing",
+    "tracker": "Du trenger ikke å registrere deg. Siden måler ikke besøk og henter verken skript eller skrifter fra andre nettsteder.",
+    "openTitle": "Ingenting åpnes av seg selv",
+    "open": "Alt en kode inneholder, vises som tekst. Siden åpner ikke nettadresser for deg og henter heller ingen forhåndsvisning av dem."
+  },
+  "add": {
+    "title": "Legg skanneren inn på din egen side",
+    "text": "Denne siden kjører npm-pakken [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) i en worker. Installer den, og les en fil med fire linjer kode.",
+    "guides": "[Veiledningene til QR-kodeskanneren](qr_guides) og [veiledningene til strekkodeleseren](bc_guides) viser hvor du kan bruke den. På engelsk bygger en [veiledning for nettleseren](tutorial) en skanneside trinn for trinn, og [kildekoden til denne siden](page_source) er et lite Vite-prosjekt du kan kopiere.",
+    "fold": "Vis koden",
+    "terminal": "Terminal",
+    "logs": "For bildet av pakken skriver konsollen:"
+  },
+  "packages": {
+    "title": "Den samme skanneren i ditt programmeringsspråk",
+    "fold": "Vis pakkene",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) på npm (på engelsk)",
+    "python": "[`qrcode-barcode-scanner`](pypi) på PyPI (på engelsk)",
+    "rust": "[`qrcode-barcode-scanner`](crates) på crates.io (på engelsk)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (på engelsk), via den installerte kommandoen qrscan",
+    "php": "[`qrcode-barcode-scanner-php`](php) (på engelsk), via den installerte kommandoen qrscan",
+    "commandTitle": "Kommandolinjen",
+    "command": "[`qrscan`](command_line) for macOS, Linux og Windows"
+  },
+  "more": {
+    "title": "Skann med kameraet, eller lag en kode å teste med",
+    "cards": [
+      {
+        "title": "Skann med kameraet",
+        "rows": [
+          "[QR-kodeskanner på nett](qr_scanner)",
+          "[Strekkodeleser på nett](bc_scanner)",
+          "[App som skanner QR-koder](qr_app)",
+          "[App som skanner strekkoder](bc_app)"
+        ]
+      },
+      {
+        "title": "Lag en kode",
+        "rows": [
+          "[Lag en QR-kode](qr_create) for en lenke, wifi eller en kontakt",
+          "[Lag en strekkode](bc_create) som EAN, UPC eller Code 128"
+        ]
+      },
+      {
+        "title": "Les mer",
+        "rows": [
+          "[Slik bygger du inn en QR-kodeskanner](qr_guides)",
+          "[Slik bygger du inn en strekkodeleser](bc_guides)",
+          "[QR Code AI](home), forsiden med alle verktøyene"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Vanlige spørsmål",
+    "list": [
+      {
+        "question": "Blir bildet mitt lastet opp?",
+        "answer": "Nei. Skanneren er en WebAssembly-modul som kjører på denne siden, og nettleseren leser bildet i sitt eget minne. Siden sender ingenting om bildet eller kodene i det noe sted."
+      },
+      {
+        "question": "Kan jeg skanne en QR-kode fra et skjermbilde eller et foto?",
+        "answer": "Ja. Velg filen, lim den inn med Ctrl+V, eller slipp den på siden. PNG-, JPEG-, WebP- og GIF-bilder på opptil 32\u00a0MiB virker, også foto som telefonen har lagret rotert."
+      },
+      {
+        "question": "Kan den lese flere koder i ett bilde?",
+        "answer": "Ja. QR-koder og strekkoder i forskjellige formater leses samtidig, og hver kode får sitt eget kort og sin plass på bildet."
+      },
+      {
+        "question": "Hva gjør jeg når den ikke finner noen kode?",
+        "answer": "Velg modusen Grundig, den leter mest. Prøv så et skarpere foto eller et foto tatt nærmere, der du ser [den tomme margen rundt koden](quiet_zone) (siden er på engelsk)."
+      },
+      {
+        "question": "Er det trygt å åpne en skannet lenke?",
+        "answer": "Siden viser hele adressen og nettstedet den fører til. Lenken åpnes først når du trykker på Åpne. Siden undersøker ikke hva som er bak adressen, så les den først."
+      },
+      {
+        "question": "Kan jeg bruke skanneren i et kommersielt produkt?",
+        "answer": "Ja. Skanneren har åpen kildekode. Npm-pakken på denne siden har lisensene MIT og Apache-2.0, og begge tillater kommersiell bruk når du tar vare på lisenstekstene."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Spør en KI, og se hva som kjører her",
+    "title": "Spør en KI",
+    "text": "ChatGPT, Claude, Grok og Perplexity åpnes med et spørsmål om denne siden. For Gemini, Copilot, DeepSeek, Meta AI og Qwen limer du inn teksten under. Det kan hende du må logge inn. Sammenlign svaret med dokumentasjonen.",
+    "copy": "Kopier spørsmålet som ren tekst",
+    "select": "Marker hele teksten, og lim den inn i assistenten din.",
+    "prompt": "Hvordan legger jeg denne skanneren for QR-koder og strekkoder, som kjører i nettleseren, inn på min egen nettside? Det gjelder demosiden til QR Code & Barcode Scanner, som har åpen kildekode og utgis av QR Code AI. Bakgrunn (kontroller den mot kildene): Siden skanner en QR-kode eller en strekkode fra et bilde i nettleseren. Bildet dekodes på enheten av en WebAssembly-modul og lastes aldri opp. Dekodede lenker vises som tekst og åpnes ikke av seg selv. Les først de offentlige sidene under, og vis til dem; si fra hvis en side ikke er tilgjengelig eller noe ikke kan kontrolleres. Gi meg det korteste eksemplet som virker, og resultatet jeg skal se, og deretter begrensningene og lisensen. Ikke finn på installasjonskommandoer, måleresultater eller sammenligninger. Svar på norsk. Offentlige kilder:"
+  },
+  "runs": {
+    "title": "Dette kjører på siden",
+    "name": "npm-pakke",
+    "version": "Pakkens versjon",
+    "module": "SHA-256 for WASM-filen",
+    "engine": "Motorens versjon",
+    "waiting": "ikke lastet inn ennå",
+    "text": "Navnet, versjonen og SHA-256 kommer fra den installerte pakken. Motorens versjon kommer fra modulen som kjører på denne siden."
+  },
+  "footer": {
+    "license": "Motoren i skanneren, npm-pakken `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, har lisensene MIT og Apache-2.0. [MIT-lisensen](license_mit), [Apache-lisensen 2.0](license_apache) og [GS1-merknaden](license_notice) følger med siden på engelsk.",
+    "makers": "QR Code & Barcode Scanner har åpen kildekode og er laget for [QR Code AI](home) av Thibaut Mélen og Nicolas Cella, SuperNovae Studio.",
+    "marks": "Navn på programmeringsspråk og produkter tilhører eierne sine og betyr ikke at de støtter denne siden.",
+    "languages": "Denne siden på andre språk"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR-kode",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Skanneren lastes inn…",
+    "waiting": "Neste: {name}.",
+    "ready": "Klar til å skanne",
+    "readyHint": "Trykk på et bilde, eller velg ditt eget.",
+    "scanning": "Skanner…",
+    "searching": {
+      "frame": "Raskeste modus, {name}.",
+      "fast": "Rask modus, {name}.",
+      "full": "Grundig modus, {name}."
+    },
+    "searches": {
+      "frame": "Det letteste søket, for kamerabilder.",
+      "fast": "Leter mer enn Raskest og gir den første koden poeng.",
+      "full": "Leter mest og gir den første koden poeng."
+    },
+    "found": {
+      "one": "Fant {count} kode",
+      "other": "Fant {count} koder"
+    },
+    "none": "Ingen kode funnet",
+    "unlisted": "Ingen koder i listen",
+    "where": "Bilde: {name}. Tid: {time}.",
+    "whereSized": "Bilde: {name}, {width} × {height} piksler. Tid: {time}.",
+    "stopped": "Bilde: {name}. Skanningen stoppet før den var ferdig, så det kan fortsatt være en kode i bildet.",
+    "maybeMore": "Det kan være flere koder i bildet.",
+    "next": {
+      "title": "Prøv dette",
+      "frame": "Modusen Raskest prøver ikke alt.",
+      "fast": "Modusen Rask prøver ikke alt.",
+      "thorough": "Skann grundig",
+      "closer": "Ta bildet nærmere, rett forfra og uten gjenskinn, og behold den tomme margen rundt koden.",
+      "another": "Velg et annet bilde",
+      "guide": "Les i veiledningen: ",
+      "guideName": "Lar ikke koden seg lese? Sjekk fire ting",
+      "guideEnd": ".",
+      "sample": "Se hva en skanning viser på et bilde med to koder.",
+      "scan": "Skann {name}"
+    },
+    "kinds": {
+      "url": "Nettadresse",
+      "wifi": "Wifi-nettverk",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Nummer til intern bruk",
+      "product": "Varenummer",
+      "gs1": "GS1-data",
+      "contact": "Kontakt",
+      "event": "Kalenderhendelse",
+      "email": "E-post",
+      "sms": "SMS",
+      "tel": "Telefonnummer",
+      "geo": "Sted",
+      "payment": "Betalingsadresse",
+      "text": "Tekst",
+      "none": "Ingen tekst"
+    },
+    "fields": {
+      "network": "Nettverk",
+      "password": "Passord",
+      "security": "Sikkerhet",
+      "hidden": "Skjult nettverk",
+      "yes": "ja",
+      "gtin": "GTIN",
+      "check": "Kontroll",
+      "name": "Navn",
+      "phone": "Telefon",
+      "email": "E-post",
+      "address": "Adresse",
+      "to": "Til",
+      "subject": "Emne",
+      "message": "Melding",
+      "number": "Nummer",
+      "latitude": "Breddegrad",
+      "longitude": "Lengdegrad",
+      "scheme": "Type",
+      "amount": "Beløp"
+    },
+    "elements": {
+      "10": "Parti",
+      "11": "Produsert, ååmmdd",
+      "15": "Best før, ååmmdd",
+      "17": "Utløper, ååmmdd",
+      "21": "Serienummer"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Nummeret er unikt bare innenfor én region.",
+      "company": "Nummeret er unikt bare innenfor én bedrift."
+    },
+    "places": {
+      "one": "På {count} sted i bildet.",
+      "other": "På {count} steder i bildet."
+    },
+    "noText": "Denne koden inneholder ingen tekst.",
+    "line": "Streken på bildet viser hvor skanneren leste tvers over strekkoden.",
+    "dots": "Prikkene på bildet er punktene skanneren målte. Den kunne ikke bekrefte kanten på denne koden.",
+    "tag": "Kode {code}: gå til kortet",
+    "open": "Åpne {host}",
+    "newTab": " i en ny fane",
+    "quality": "Skannekvalitet: {value} av 100, {grade}",
+    "grades": {
+      "excellent": "utmerket",
+      "good": "god",
+      "acceptable": "akseptabel",
+      "fair": "svak",
+      "poor": "dårlig"
+    },
+    "copy": "Kopier",
+    "copyAll": "Kopier alt",
+    "copied": "Kopiert",
+    "notCopied": "Ikke kopiert",
+    "copyRefused": "Nettleseren tillot ikke kopiering. Teksten er markert: Kopier den med tastaturet.",
+    "copies": {
+      "text": " teksten",
+      "code": " teksten fra kode {number}",
+      "network": " navnet på nettverket",
+      "password": " passordet",
+      "install": " installasjonskommandoen",
+      "snippet": " kodeeksemplet"
+    },
+    "saidCopied": {
+      "text": "Teksten er kopiert.",
+      "code": "Teksten fra kode {number} er kopiert.",
+      "network": "Navnet på nettverket er kopiert.",
+      "password": "Passordet er kopiert.",
+      "install": "Installasjonskommandoen er kopiert.",
+      "snippet": "Kodeeksemplet er kopiert."
+    },
+    "chosenAlt": "Bildet du valgte: {name}",
+    "pasted": "det innlimte bildet",
+    "clipboardEmpty": "Det er ikke noe bilde på utklippstavlen. Kopier ett, og lim det inn her.",
+    "clipboardRefused": "Nettleseren ga ikke tilgang til utklippstavlen. Trykk Ctrl+V, eller ⌘V på en Mac.",
+    "tooLarge": "Bildet er for stort",
+    "tooLargeHint": "{name} er større enn 32\u00a0MiB. Velg et mindre bilde.",
+    "fileUnread": "Filen kunne ikke leses",
+    "fileUnreadHint": "{name} kunne ikke leses. Velg filen på nytt.",
+    "pictureUnread": "Bildet ble ikke lastet inn",
+    "pictureUnreadHint": "Ingenting ble skannet, fordi {cause}. Last inn siden på nytt for å prøve igjen, eller velg ditt eget bilde.",
+    "causes": {
+      "unreachable": "adressen til bildet ikke svarer",
+      "status": "serveren svarte HTTP {status}",
+      "type": "serveren ikke sendte bildet",
+      "changed": "serveren sendte en annen fil"
+    },
+    "notLoaded": "Skanneren ble ikke lastet inn",
+    "notLoadedHint": "Ingenting ble skannet. Last inn siden på nytt for å prøve igjen.",
+    "noWorker": "Workeren til skanneren startet ikke.",
+    "refused": "Denne filen kan ikke skannes",
+    "refusals": {
+      "QRS-001": "{name} er ikke et bilde skanneren kan lese. Velg en PNG-, JPEG-, WebP- eller GIF-fil. ({code})",
+      "QRS-002": "{name} er for bredt eller for høyt for skanneren. Velg et mindre bilde. ({code})",
+      "QRS-003": "{name} har for mange piksler for skanneren. Velg et mindre bilde. ({code})"
+    },
+    "refusedOther": "{name} ble avvist: {message} ({code})",
+    "fault": "Skanneren stoppet",
+    "faultHint": "Skanneren stoppet midt i skanningen. Bilde: {name}. Last inn siden på nytt før du skanner igjen. ({message})",
+    "comparing": "Skanner i hver modus: {name}…",
+    "compareNone": "ingen",
+    "compared": "Kodene som ble lest, og tiden for hver skanning på denne enheten. Bilde: {name}.",
+    "compareStopped": "Sammenligningen stoppet: {message}"
+  }
+}

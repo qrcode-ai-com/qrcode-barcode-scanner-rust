@@ -51,6 +51,8 @@ For example, `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
+
 ### Ask AI
 
 [![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20add%20a%20QR%20code%20and%20barcode%20scanner%20to%20a%20WordPress%20page%2C%20and%20where%20are%20the%20images%20decoded%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20%C2%B7%20WordPress%20plugin%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20Add%20a%20QR%20code%20and%20barcode%20scanner%20to%20any%20WordPress%20page%2C%20with%20a%20block%20or%20a%20shortcode.%20A%20visitor%20takes%20a%20photo%20or%20chooses%20an%20image%2C%20and%20the%20page%20shows%20what%20each%20code%20says%2C%20with%20a%20button%20to%20copy%20the%20exact%20text.%20The%20image%20is%20read%20in%20the%20visitor%27s%20browser%20and%20is%20never%20uploaded.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fintegrations%2Fwordpress%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fintegrations%2Fwordpress%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
@@ -80,21 +82,32 @@ How do I add a QR code and barcode scanner to a WordPress page, and where are th
 
 ## The language of your site
 
-The scanner, its messages and the block settings follow the language of the WordPress site:
+The scanner, its messages and the block settings follow the language of the WordPress site. They speak 38 languages: English in the code, and the others in 41 files.
 
 | Site | Texts |
 | --- | --- |
-| English | English |
 | French, of France, Canada and Belgium | French |
 | German | German with du, or with Sie on a formal or a Swiss site |
-| Spanish of Spain | Spanish of Spain |
-| Spanish of Latin America | Spanish of Mexico |
-| Brazilian Portuguese, Italian, Japanese | the same language |
+| Spanish | Spanish of Spain, or of Mexico for Latin America |
+| Portuguese | Portuguese of Brazil, or of Portugal for the other countries |
+| Chinese | simplified, or traditional for Taiwan and Hong Kong |
+| Dutch of the Netherlands and Belgium, Norwegian Bokmål and Nynorsk, Arabic and Moroccan Arabic | Dutch, Norwegian Bokmål, Arabic |
+| Afrikaans, Bulgarian, Catalan, Czech, Danish, Finnish, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Lithuanian, Malay, Polish, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Tamil, Thai, Turkish, Ukrainian, Vietnamese | the same language |
 | Another language | English, until its translation on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/qr-code-ai-qr-barcode-scanner/) is complete |
 
 A translation from translate.wordpress.org, or your own in `wp-content/languages/plugins`, always comes before the one of the plugin.
 
-Each language is one file of [languages](languages), named by its WordPress locale. To add one, copy a file, translate it and build the zip: no code changes. The build stops when a text is missing or has lost a placeholder. The addresses of [QR Code AI](https://qrcode-ai.com/en-US) in 48 languages and regions are in [site-pages.json](site-pages.json).
+In Arabic and in Hebrew the block and the scanner read from right to left. The text of a code keeps its own direction, so an address still starts at its left.
+
+### Add a language
+
+1. Copy a file of [languages](languages) under the [WordPress locale](https://make.wordpress.org/polyglots/teams/) of the language, such as `et.json`, and translate its texts. A text keeps its placeholders, such as `%1$s`.
+2. Write the plural rule that WordPress uses for the language in `plural`, and one form for each of its results. A form may leave its number out only when it answers for one number, as Arabic does for one code and for two.
+3. Name in `serves` the other locales this file answers for.
+4. Add the language to the two tables of [test/languages.test.mjs](test/languages.test.mjs): the form of 0, 1, 2, 3, 5, 11, 21 and 101 codes, and the site its links open.
+5. Run `npm run build` and `npm test`. The build stops when a text is missing or has lost a placeholder. No code changes.
+
+The addresses of [QR Code AI](https://qrcode-ai.com/en-US) in 48 languages and regions are in [site-pages.json](site-pages.json).
 
 ## Try it with two known codes
 
@@ -172,7 +185,7 @@ node node_modules/playwright/cli.js install chromium
 npm run test:playground
 ```
 
-With Docker, `npm run test:wordpress` does the same on WordPress with Apache and MariaDB, in French and in Japanese. `node test/wordpress.mjs --locales de_DE,es_MX` takes other languages.
+With Docker, `npm run test:wordpress` does the same on WordPress with Apache and MariaDB, in Polish, Japanese, Korean, Arabic and Hebrew. `node test/wordpress.mjs --locales de_DE,es_MX` takes other languages.
 
 [LISTING.md](LISTING.md) explains how a version reaches the WordPress Plugin Directory.
 

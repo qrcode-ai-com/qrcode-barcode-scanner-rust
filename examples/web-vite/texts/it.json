@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "it",
+    "folder": "it",
+    "name": "Italiano",
+    "site": "it-IT",
+    "og": "it_IT",
+    "label": "Lingua",
+    "more": "Altre lingue"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/it-IT",
+    "qr_scanner": "https://qrcode-ai.com/it-IT/lettore-qr-code",
+    "bc_scanner": "https://qrcode-ai.com/it-IT/lettore-codice-barre",
+    "qr_app": "https://qrcode-ai.com/it-IT/lettore-qr-code/app",
+    "bc_app": "https://qrcode-ai.com/it-IT/lettore-codice-barre/app",
+    "qr_create": "https://qrcode-ai.com/it-IT/crea-qr-code",
+    "bc_create": "https://qrcode-ai.com/it-IT/generatore-barcode",
+    "qr_guides": "https://qrcode-ai.com/it-IT/lettore-qr-code/integrations",
+    "bc_guides": "https://qrcode-ai.com/it-IT/lettore-codice-barre/integrations"
+  },
+  "meta": {
+    "title": "Lettore QR code da immagine: demo open source | QR Code AI",
+    "description": "Demo open source di un lettore QR code e codici a barre: legge una foto o uno screenshot nel tuo browser. L’immagine resta sul tuo dispositivo.",
+    "share": "Leggi QR code e codici a barre da una foto o da uno screenshot, nel tuo browser. Demo gratuita e open source, senza caricare l’immagine online.",
+    "image": "La pagina dopo una lettura: l’etichetta di un pacco con il QR code e il codice a barre evidenziati, e per ognuno una scheda con il suo contenuto",
+    "app": "Demo open source che legge tutti i QR code e i codici a barre di un’immagine, nel browser. L’immagine resta sul dispositivo.",
+    "features": [
+      "Leggere un QR code da un’immagine",
+      "Leggere un codice a barre da un’immagine",
+      "Leggere più codici nella stessa immagine",
+      "Funziona nel browser, senza caricare l’immagine online"
+    ]
+  },
+  "header": {
+    "by": "di QR Code AI",
+    "button": "Menu",
+    "label": "Pagine del lettore",
+    "menu": [
+      "[Lettore QR code](qr_scanner)",
+      "[Lettore codice a barre](bc_scanner)",
+      "[Integrazioni](qr_guides)",
+      "[Pacchetti](#packages)",
+      "[Codice sorgente](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Lettore QR code da immagine",
+    "text": "La demo open source di un lettore QR code e codici a barre che funziona nel browser. L’immagine resta sul tuo dispositivo."
+  },
+  "scanner": {
+    "label": "Lettore",
+    "empty": "Trascina qui un’immagine",
+    "drop": "Rilasciala per leggerla",
+    "choose": "Scegli un’immagine",
+    "paste": "Incolla",
+    "hint": "PNG, JPEG, WebP o GIF. Puoi anche trascinare l’immagine sulla pagina.",
+    "gallery": "Foto da provare",
+    "result": "Risultato",
+    "search": "Modalità",
+    "frame": "Istantanea",
+    "fast": "Rapida",
+    "full": "Approfondita",
+    "report": "Rapporto completo (JSON)",
+    "reportLabel": "Rapporto completo",
+    "compare": "Confronta le tre modalità su questa foto",
+    "compareHint": "Quando apri questa parte, la foto viene letta tre volte.",
+    "codes": "Codici letti",
+    "time": "Durata"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Pacco",
+      "name": "foto del pacco",
+      "alt": "Una scatola di cartone vista dall’alto su un piano color terracotta: l’etichetta bianca porta un QR code marrone scuro su fondo verde chiaro e un codice a barre largo. Intorno ci sono bergamotti, un rametto d’ulivo, una ciotola di olive scure e della pasta corta che esce da un cartoccio azzurro.",
+      "about": "L’etichetta di un pacco di bergamotti e olive. Il QR code apre il sito di QR Code AI, il codice a barre contiene il riferimento di magazzino."
+    },
+    "concert": {
+      "label": "Concerto",
+      "name": "foto della locandina",
+      "alt": "Un manifesto di concerto con cornice di ferro su un muro ocra scrostato: una grande luna dorata sopra onde arancioni con un nastro blu, il nome Ondaluna e un QR code grande per i biglietti. A destra, un arco di pietra si apre su un cortile con un limone in vaso e sedie di legno.",
+      "about": "La locandina di un concerto in strada. Accanto a «Biglietti qui», un grande QR code apre il sito di QR Code AI."
+    },
+    "drink": {
+      "label": "Lattina",
+      "name": "foto della lattina",
+      "alt": "Una lattina fredda su un fondo rosso corallo, tra arance rosse tagliate e ghiaccio. Sull’etichetta una volpe che ride abbraccia mezza arancia, accanto a un codice a barre.",
+      "about": "Una lattina di aranciata rossa. Il suo codice a barre EAN-13 ha tredici cifre, come sui prodotti di un negozio."
+    },
+    "cafe": {
+      "label": "Bar",
+      "name": "foto del bar",
+      "alt": "Un cartoncino rosa con un QR code grande su un tavolino di marmo rosa, accanto a un espresso, un bicchiere d’acqua e un cornetto alla marmellata; si legge «Buon caffè, buongiorno.» e «Scopri il menù».",
+      "about": "Un cartoncino da tavolo che dice «Scopri il menù». Il suo QR code apre il generatore di QR code."
+    },
+    "boarding": {
+      "label": "Imbarco",
+      "name": "foto della carta d’imbarco",
+      "alt": "Una carta d’imbarco bianca e arancione di Demo Air, da SUN a SEA, con un codice Aztec sul tagliando giallo. È appoggiata su una custodia rossa per passaporto su fondo blu cobalto, con occhiali da sole color ambra e un foulard azzurro.",
+      "about": "La carta d’imbarco di una compagnia aerea inventata. Il suo codice Aztec contiene il volo e il posto."
+    },
+    "skincare": {
+      "label": "Crema",
+      "name": "foto della crema",
+      "alt": "Una scatola alta di cosmetici, rosa pallido, con una peonia di carta ritagliata e un codice quadrato Data Matrix scuro, su una superficie rosa lucida, accanto a un tubetto rosa, un vasetto di crema aperto e una peonia.",
+      "about": "La scatola di una crema alla peonia. Il piccolo codice quadrato contiene un numero di prodotto e un lotto."
+    },
+    "museum": {
+      "label": "Museo",
+      "name": "foto del museo",
+      "alt": "Un pannello bianco della sala 4 sulla parete turchese di una galleria, con un grande QR code blu dalle forme arrotondate e il logo di QR Code AI al centro, accanto a una scultura ad anelli color corallo, giallo e blu.",
+      "about": "Un pannello sulla parete di un museo, per la sala 4. Il suo QR code ha un logo al centro e apre il lettore codice a barre."
+    },
+    "market": {
+      "label": "Mercato",
+      "name": "foto del mercato",
+      "alt": "Un banco del mercato di legno azzurro visto dall’alto, con pomodorini, zucchine con il fiore, basilico, cipollotti e un pezzo di pecorino intorno a cinque codici: un codice a barre su un’etichetta di pomodorini, un QR code su un’etichetta «Fiori ripieni», un Data Matrix su un cartellino rosso del basilico, un secondo codice a barre e un codice Aztec su uno scontrino da 14,50 €.",
+      "about": "Cinque codici in una sola foto: un adesivo del prezzo, un cartellino, il cartoncino di una cassetta e uno scontrino."
+    },
+    "coffee": {
+      "label": "Colazione",
+      "name": "foto della colazione",
+      "alt": "Un cappuccino e un cornetto sul tavolino soleggiato di un bar, senza alcun codice nella foto.",
+      "about": "Un cappuccino, un cornetto e niente da leggere. Il lettore risponde che non ha trovato nessun codice."
+    }
+  },
+  "samples": {
+    "title": "Che cosa contiene ogni foto",
+    "text": "Fai clic su una foto per leggerla in alto nella pagina. Accanto c’è il testo esatto che il lettore vi legge."
+  },
+  "how": {
+    "title": "Come leggere un QR code da un’immagine",
+    "giveTitle": "Scegli un’immagine",
+    "give": "Seleziona una foto o uno screenshot, incollali con Ctrl+V o trascinali in qualsiasi punto della pagina.",
+    "seeTitle": "Guarda che cosa ha trovato",
+    "see": "Ogni QR code e ogni codice a barre viene evidenziato sull’immagine. Una scheda ne mostra il formato e il testo esatto.",
+    "useTitle": "Usa il testo",
+    "use": "Copialo o apri l’indirizzo web. La scheda ti dice prima il nome del sito, e niente si apre da solo."
+  },
+  "families": {
+    "title": "QR code e codici a barre riconosciuti",
+    "qr": {
+      "name": "QR",
+      "formats": "QR code, Micro QR, Micro QR rettangolare (rMQR)",
+      "alt": "Il QR code dell’etichetta del pacco"
+    },
+    "matrix": {
+      "name": "A matrice e impilati",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Il Data Matrix della scatola di crema"
+    },
+    "retail": {
+      "name": "Commercio",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Il codice a barre della lattina"
+    },
+    "other": {
+      "name": "Altri codici a barre",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Il codice a barre dell’etichetta del pacco"
+    },
+    "text": "I codici di formati diversi nella stessa immagine arrivano in un unico rapporto. L’[elenco dei formati supportati](supported) indica i limiti noti di ciascuno."
+  },
+  "privacy": {
+    "title": "La tua immagine resta privata",
+    "uploadTitle": "Nessun caricamento",
+    "upload": "Il browser scarica il lettore, un modulo WebAssembly, insieme alla pagina. L’immagine viene letta sul tuo dispositivo.",
+    "trackerTitle": "Nessun account, nessun tracciamento",
+    "tracker": "Non devi registrarti, e la pagina non carica strumenti di analisi, script o font di altri siti.",
+    "openTitle": "Niente si apre da solo",
+    "open": "Tutto quello che un codice contiene appare come testo. La pagina non apre, non mostra in anteprima e non controlla mai un indirizzo al posto tuo."
+  },
+  "add": {
+    "title": "Aggiungi il lettore alla tua pagina",
+    "text": "Questa pagina usa il pacchetto npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) in un worker. Installalo, poi leggi un file in quattro righe.",
+    "guides": "Le [integrazioni del lettore QR code](qr_guides) e le [integrazioni del lettore codice a barre](bc_guides) mostrano dove collegarlo. In inglese, il [tutorial per il browser](tutorial) costruisce una pagina di lettura passo dopo passo, e il [codice sorgente di questa pagina](page_source) è un piccolo progetto Vite da copiare.",
+    "fold": "Mostra il codice",
+    "terminal": "Terminale",
+    "logs": "Con la foto del pacco, la console mostra:"
+  },
+  "packages": {
+    "title": "Lo stesso lettore nel tuo linguaggio",
+    "fold": "Mostra i pacchetti",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) su npm (in inglese)",
+    "python": "[`qrcode-barcode-scanner`](pypi) su PyPI (in inglese)",
+    "rust": "[`qrcode-barcode-scanner`](crates) su crates.io (in inglese)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (in inglese), con il comando qrscan installato",
+    "php": "[`qrcode-barcode-scanner-php`](php) (in inglese), con il comando qrscan installato",
+    "commandTitle": "Riga di comando",
+    "command": "[`qrscan`](command_line) per macOS, Linux e Windows"
+  },
+  "more": {
+    "title": "Leggi con la fotocamera o crea un codice di prova",
+    "cards": [
+      {
+        "title": "Leggere con la fotocamera",
+        "rows": [
+          "[Lettore QR code online](qr_scanner)",
+          "[Lettore codice a barre online](bc_scanner)",
+          "[App lettore QR code](qr_app)",
+          "[App lettore codice a barre](bc_app)"
+        ]
+      },
+      {
+        "title": "Creare un codice",
+        "rows": [
+          "[Generatore di QR code](qr_create) per link, Wi-Fi e contatti",
+          "[Generatore di barcode](bc_create) per EAN, UPC e Code 128"
+        ]
+      },
+      {
+        "title": "Andare oltre",
+        "rows": [
+          "[Integrare un lettore QR code](qr_guides)",
+          "[Integrare un lettore codice a barre](bc_guides)",
+          "[QR Code AI](home), la pagina iniziale con tutti gli strumenti"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Domande frequenti",
+    "list": [
+      {
+        "question": "La mia immagine viene caricata online?",
+        "answer": "No. Il lettore è un modulo WebAssembly che gira dentro questa pagina, e il browser legge l’immagine nella propria memoria. La pagina non invia né l’immagine né il contenuto dei codici."
+      },
+      {
+        "question": "Posso leggere un QR code da uno screenshot o da una foto?",
+        "answer": "Sì. Scegli il file, incollalo con Ctrl+V o trascinalo sulla pagina. Vanno bene le immagini PNG, JPEG, WebP e GIF fino a 32 MiB, e anche una foto che il telefono ha salvato di lato."
+      },
+      {
+        "question": "Può leggere più codici nella stessa immagine?",
+        "answer": "Sì. I QR code e i codici a barre di formati diversi arrivano insieme, ognuno con la sua scheda e la sua posizione nell’immagine."
+      },
+      {
+        "question": "Che cosa faccio se non trova nessun codice?",
+        "answer": "Usa la modalità approfondita, quella che cerca di più. Poi prova con una foto più nitida o più ravvicinata, che comprenda il [margine vuoto intorno al codice](guide)."
+      },
+      {
+        "question": "È sicuro aprire il link di un codice?",
+        "answer": "La pagina mostra l’indirizzo completo e il nome del sito, e lo apre solo quando premi Apri. Non controlla che cosa c’è dietro: leggi prima l’indirizzo."
+      },
+      {
+        "question": "Posso usare il lettore in un prodotto commerciale?",
+        "answer": "Sì. Il lettore è open source. Il pacchetto npm di questa pagina ha le licenze MIT e Apache-2.0, che permettono entrambe l’uso commerciale se conservi i loro avvisi."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Chiedi a un’IA, e che cosa gira qui",
+    "title": "Chiedi a un’IA",
+    "text": "ChatGPT, Claude, Grok e Perplexity si aprono con una domanda su questa pagina. Per Gemini, Copilot, DeepSeek, Meta AI e Qwen, incolla il testo qui sotto. Potrebbe servire un accesso. Verifica la risposta con la documentazione.",
+    "copy": "Copia la domanda come testo semplice",
+    "select": "Seleziona tutto il testo e incollalo nel tuo assistente.",
+    "prompt": "Come aggiungo alla mia pagina web questo lettore di QR code e codici a barre che funziona nel browser? Si tratta della pagina dimostrativa di QR Code & Barcode Scanner, open source e pubblicato da QR Code AI. Contesto (da verificare nelle fonti): la pagina legge QR code e codici a barre da un’immagine, nel browser. Un modulo WebAssembly legge l’immagine sul dispositivo e non la carica mai online. I link letti appaiono come testo e non si aprono mai da soli. Leggi prima le pagine pubbliche qui sotto e citale; se una pagina non è disponibile o un dato non si può verificare, dillo. Dammi l’esempio più breve che funziona e il suo risultato, poi i limiti e la licenza. Non inventare comandi di installazione, misure o confronti. Rispondi in italiano. Fonti pubbliche:"
+  },
+  "runs": {
+    "title": "Che cosa gira qui",
+    "name": "Pacchetto npm",
+    "version": "Versione del pacchetto",
+    "module": "SHA-256 del WASM",
+    "engine": "Versione del motore",
+    "waiting": "non ancora caricato",
+    "text": "Il nome, la versione e lo SHA-256 vengono dal pacchetto installato. La versione del motore è indicata dal modulo che gira in questa pagina."
+  },
+  "footer": {
+    "license": "Il motore del lettore, il pacchetto npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ha le licenze MIT e Apache-2.0. La [licenza MIT](license_mit), la [licenza Apache 2.0](license_apache) e l’[avviso GS1](license_notice) accompagnano questa pagina, in inglese.",
+    "makers": "QR Code & Barcode Scanner è open source, creato per [QR Code AI](home) da Thibaut Mélen e Nicolas Cella, SuperNovae Studio.",
+    "marks": "I nomi di linguaggi e prodotti appartengono ai rispettivi proprietari e non implicano il loro sostegno.",
+    "languages": "Questa pagina in altre lingue"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR code",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value} ms",
+    "seconds": "{value} s",
+    "loading": "Caricamento del lettore…",
+    "waiting": "Tra poco: {name}.",
+    "ready": "Pronto per la lettura",
+    "readyHint": "Tocca una foto o scegli una tua immagine.",
+    "scanning": "Lettura in corso…",
+    "searching": {
+      "frame": "Modalità istantanea, {name}.",
+      "fast": "Modalità rapida, {name}.",
+      "full": "Modalità approfondita, {name}."
+    },
+    "searches": {
+      "frame": "La ricerca più leggera, pensata per le immagini di una fotocamera.",
+      "fast": "Cerca più della modalità istantanea e dà un voto al primo codice.",
+      "full": "È quella che cerca di più, e dà un voto al primo codice."
+    },
+    "found": {
+      "one": "{count} codice trovato",
+      "other": "{count} codici trovati"
+    },
+    "none": "Nessun codice trovato",
+    "unlisted": "Nessun codice elencato",
+    "where": "Immagine: {name}, in {time}.",
+    "whereSized": "Immagine: {name}, {width} × {height} pixel, in {time}.",
+    "stopped": "Immagine: {name}. La lettura si è fermata prima della fine, quindi l’immagine potrebbe contenere ancora un codice.",
+    "maybeMore": "L’immagine potrebbe contenerne altri.",
+    "next": {
+      "title": "Che cosa puoi fare ora",
+      "frame": "La modalità istantanea non prova tutto.",
+      "fast": "La modalità rapida non prova tutto.",
+      "thorough": "Usa la modalità approfondita",
+      "closer": "Fotografa il codice più da vicino e di fronte, senza riflessi e con il margine vuoto intorno.",
+      "another": "Scegli un’altra immagine",
+      "guide": "Leggi nella guida: ",
+      "guideName": "Il codice non si legge? Controlla quattro cose",
+      "guideEnd": ".",
+      "sample": "Guarda il risultato di una foto che contiene due codici.",
+      "scan": "Leggi la {name}"
+    },
+    "kinds": {
+      "url": "Indirizzo web",
+      "wifi": "Rete Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Numero per uso interno",
+      "product": "Numero di prodotto",
+      "gs1": "Dati GS1",
+      "contact": "Contatto",
+      "event": "Evento del calendario",
+      "email": "Email",
+      "sms": "SMS",
+      "tel": "Telefono",
+      "geo": "Posizione",
+      "payment": "Indirizzo di pagamento",
+      "text": "Testo",
+      "none": "Nessun testo"
+    },
+    "fields": {
+      "network": "Rete",
+      "password": "Password",
+      "security": "Sicurezza",
+      "hidden": "Rete nascosta",
+      "yes": "sì",
+      "gtin": "GTIN",
+      "check": "Controllo",
+      "name": "Nome",
+      "phone": "Telefono",
+      "email": "Email",
+      "address": "Indirizzo",
+      "to": "A",
+      "subject": "Oggetto",
+      "message": "Messaggio",
+      "number": "Numero",
+      "latitude": "Latitudine",
+      "longitude": "Longitudine",
+      "scheme": "Tipo",
+      "amount": "Importo"
+    },
+    "elements": {
+      "10": "Lotto",
+      "11": "Prodotto il, aammgg",
+      "15": "Da consumarsi preferibilmente entro il, aammgg",
+      "17": "Scade il, aammgg",
+      "21": "Numero di serie"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "È unico solo all’interno di una regione.",
+      "company": "È unico solo all’interno di un’azienda."
+    },
+    "places": {
+      "one": "In {count} punto dell’immagine.",
+      "other": "In {count} punti dell’immagine."
+    },
+    "noText": "Questo codice non contiene testo.",
+    "line": "La linea sulla foto mostra dove il lettore ha letto le barre.",
+    "dots": "I punti sulla foto sono quelli misurati dal lettore. Il bordo di questo codice non è stato confermato.",
+    "tag": "Codice {code}: vai alla scheda",
+    "open": "Apri {host}",
+    "newTab": " in una nuova scheda",
+    "quality": "Qualità di lettura: {value} su 100, {grade}",
+    "grades": {
+      "excellent": "eccellente",
+      "good": "buona",
+      "acceptable": "accettabile",
+      "fair": "discreta",
+      "poor": "scarsa"
+    },
+    "copy": "Copia",
+    "copyAll": "Copia tutto",
+    "copied": "Copiato",
+    "notCopied": "Non copiato",
+    "copyRefused": "Il browser non ha permesso la copia. Il testo è selezionato: copialo con la tastiera.",
+    "copies": {
+      "text": ": testo",
+      "code": ": testo del codice {number}",
+      "network": ": rete",
+      "password": ": password",
+      "install": ": comando di installazione",
+      "snippet": ": esempio"
+    },
+    "saidCopied": {
+      "text": "Testo copiato.",
+      "code": "Testo del codice {number} copiato.",
+      "network": "Rete copiata.",
+      "password": "Password copiata.",
+      "install": "Comando di installazione copiato.",
+      "snippet": "Esempio copiato."
+    },
+    "chosenAlt": "L’immagine scelta, {name}",
+    "pasted": "immagine incollata",
+    "clipboardEmpty": "Negli appunti non c’è un’immagine. Copiane una e incollala qui.",
+    "clipboardRefused": "Il browser non ha dato accesso agli appunti. Premi Ctrl+V, o ⌘V su un Mac.",
+    "tooLarge": "Questa immagine è troppo grande",
+    "tooLargeHint": "{name} supera i 32 MiB. Scegli un’immagine più leggera.",
+    "fileUnread": "Impossibile leggere il file",
+    "fileUnreadHint": "Non è stato possibile leggere {name}. Scegli di nuovo il file.",
+    "pictureUnread": "La foto non è stata caricata",
+    "pictureUnreadHint": "Non è stato letto nulla, perché {cause}. Ricarica la pagina per riprovare o scegli una tua immagine.",
+    "causes": {
+      "unreachable": "l’indirizzo della foto non è raggiungibile",
+      "status": "il server ha risposto HTTP {status}",
+      "type": "il server non ha inviato la foto",
+      "changed": "il server ha inviato un altro file al suo posto"
+    },
+    "notLoaded": "Il lettore non è stato caricato",
+    "notLoadedHint": "Non è stato letto nulla. Ricarica la pagina per riprovare.",
+    "noWorker": "Il worker del lettore non si è avviato.",
+    "refused": "Questo file non può essere letto",
+    "refusals": {
+      "QRS-001": "{name} non è un’immagine che il lettore riconosce. Scegli un file PNG, JPEG, WebP o GIF. ({code})",
+      "QRS-002": "{name} supera la larghezza o l’altezza massima del lettore. Scegli un’immagine più piccola. ({code})",
+      "QRS-003": "{name} supera il numero massimo di pixel del lettore. Scegli un’immagine più piccola. ({code})"
+    },
+    "refusedOther": "File rifiutato, {name}: {message} ({code})",
+    "fault": "Il lettore si è fermato",
+    "faultHint": "Immagine: {name}. La lettura si è interrotta. Ricarica la pagina prima di riprovare. ({message})",
+    "comparing": "Lettura in ogni modalità: {name}…",
+    "compareNone": "nessuno",
+    "compared": "Codici letti e durata di ogni lettura su questo dispositivo. Immagine: {name}.",
+    "compareStopped": "Il confronto si è fermato: {message}"
+  }
+}

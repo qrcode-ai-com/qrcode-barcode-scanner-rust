@@ -56,9 +56,60 @@ Which of these sample photographs should I scan first, and what text should each
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## Scenes in other languages
+
+The parcel, the poster, the cafe card and the market table also exist in the languages below. Each language has photographs of its own, with products, prices and labels of the country, and codes of the same formats. The museum panel, where a folder has one, is the English photograph with its label translated. The QR codes open QR Code AI in the language of the label.
+
+| Language | Folder | Parcel |
+| --- | --- | --- |
+| French | [`fr/`](fr/) | ![A pear green parcel of pears and walnuts, with its label in French](fr/parcel-thumb.webp) |
+| German | [`de/`](de/) | ![A violet parcel of plums and honey, with its label in German](de/parcel-thumb.webp) |
+| Spanish | [`es/`](es/) | ![An orange parcel of mandarins and almonds, with its label in Spanish](es/parcel-thumb.webp) |
+| Brazilian Portuguese | [`pt-br/`](pt-br/) | ![A pink parcel of coffee, cashew fruit and guava, with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
+| Italian | [`it/`](it/) | ![A cardboard parcel of bergamots and olives, with its label in Italian](it/parcel-thumb.webp) |
+| Japanese | [`ja/`](ja/) | ![A kraft paper parcel of yuzu and green tea, with its label in Japanese](ja/parcel-thumb.webp) |
+| Polish | [`pl/`](pl/) | ![A violet parcel of plums and honey, with its label in Polish](pl/parcel-thumb.webp) |
+| Swedish | [`sv/`](sv/) | ![A violet parcel of plums and honey, with its label in Swedish](sv/parcel-thumb.webp) |
+| Dutch | [`nl/`](nl/) | ![A violet parcel of plums and honey, with its label in Dutch](nl/parcel-thumb.webp) |
+| Russian | [`ru/`](ru/) | ![A violet parcel of plums and honey, with its label in Russian](ru/parcel-thumb.webp) |
+| Indonesian | [`id/`](id/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Indonesian](id/parcel-thumb.webp) |
+| Vietnamese | [`vi/`](vi/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Vietnamese](vi/parcel-thumb.webp) |
+| Thai | [`th/`](th/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Thai](th/parcel-thumb.webp) |
+| Korean | [`ko/`](ko/) | ![A sage green parcel of persimmons and tea, with its label in Korean](ko/parcel-thumb.webp) |
+| Traditional Chinese | [`zh-tw/`](zh-tw/) | ![A sage green parcel of persimmons and tea, with its label in Traditional Chinese](zh-tw/parcel-thumb.webp) |
+| Simplified Chinese | [`zh-cn/`](zh-cn/) | ![A sage green parcel of persimmons and tea, with its label in Simplified Chinese](zh-cn/parcel-thumb.webp) |
+| Turkish | [`tr/`](tr/) | ![An orange parcel of mandarins and almonds, with its label in Turkish](tr/parcel-thumb.webp) |
+| Arabic | [`ar/`](ar/) | ![A pink parcel of dates and rose water, with its label in Arabic](ar/parcel-thumb.webp) |
+| Hungarian | [`hu/`](hu/) | ![A lavender blue parcel of apricots and lavender, with its label in Hungarian](hu/parcel-thumb.webp) |
+| Ukrainian | [`uk/`](uk/) | ![A yellow parcel of honey and walnuts, with its label in Ukrainian](uk/parcel-thumb.webp) |
+| Hebrew | [`he/`](he/) | ![A deep blue parcel of clementines and almonds, with its label in Hebrew](he/parcel-thumb.webp) |
+| Romanian | [`ro/`](ro/) | ![A yellow parcel of honey and walnuts, with its label in Romanian](ro/parcel-thumb.webp) |
+| Greek | [`el/`](el/) | ![A deep blue parcel of mandarins and almonds, with its label in Greek](el/parcel-thumb.webp) |
+| Czech | [`cs/`](cs/) | ![A lavender blue parcel of apricots and lavender, with its label in Czech](cs/parcel-thumb.webp) |
+| Hindi | [`hi/`](hi/) | ![A pink parcel of tea and spices, with its label in Hindi](hi/parcel-thumb.webp) |
+| Danish | [`da/`](da/) | ![A moss green parcel of bilberries and lingonberries, with its label in Danish](da/parcel-thumb.webp) |
+| Finnish | [`fi/`](fi/) | ![A moss green parcel of bilberries and lingonberries, with its label in Finnish](fi/parcel-thumb.webp) |
+| Norwegian | [`nb/`](nb/) | ![A moss green parcel of bilberries and lingonberries, with its label in Norwegian](nb/parcel-thumb.webp) |
+| Bulgarian | [`bg/`](bg/) | ![A yellow parcel of honey and walnuts, with its label in Bulgarian](bg/parcel-thumb.webp) |
+| Malay | [`ms/`](ms/) | ![A turquoise parcel of rambutans and mangosteens, with its label in Malay](ms/parcel-thumb.webp) |
+| Lithuanian | [`lt/`](lt/) | ![A violet parcel of plums and honey, with its label in Lithuanian](lt/parcel-thumb.webp) |
+| Slovak | [`sk/`](sk/) | ![A lavender blue parcel of apricots and lavender, with its label in Slovak](sk/parcel-thumb.webp) |
+| Slovenian | [`sl/`](sl/) | ![A lavender blue parcel of apricots and lavender, with its label in Slovenian](sl/parcel-thumb.webp) |
+| Serbian | [`sr/`](sr/) | ![A yellow parcel of honey and walnuts, with its label in Serbian](sr/parcel-thumb.webp) |
+| Catalan | [`ca/`](ca/) | ![A deep blue parcel of mandarins and almonds, with its label in Catalan](ca/parcel-thumb.webp) |
+| Icelandic | [`is/`](is/) | ![A moss green parcel of bilberries and lingonberries, with its label in Icelandic](is/parcel-thumb.webp) |
+| Afrikaans | [`af/`](af/) | ![A deep blue parcel of mandarins and almonds, with its label in Afrikaans](af/parcel-thumb.webp) |
+| Mexican Spanish | [`es-mx/`](es-mx/) | ![A pink parcel of guavas and coffee, with its label in Mexican Spanish](es-mx/parcel-thumb.webp) |
+| European Portuguese | [`pt-pt/`](pt-pt/) | ![A deep blue parcel of tangerines and almonds, with its label in European Portuguese](pt-pt/parcel-thumb.webp) |
+| Canadian French | [`fr-ca/`](fr-ca/) | ![A moss green parcel of bilberries and lingonberries, with its label in Canadian French](fr-ca/parcel-thumb.webp) |
+| Traditional Chinese for Hong Kong | [`zh-hk/`](zh-hk/) | ![A sage green parcel of persimmons and tea, with its label in Traditional Chinese for Hong Kong](zh-hk/parcel-thumb.webp) |
+| Tamil | [`ta/`](ta/) | ![A pink parcel of tea and spices, with its label in Tamil](ta/parcel-thumb.webp) |
+
+Each folder has its own `scenes.json`, with the title and the alternative text in that language. The [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) shows these photographs in each language.
+
 ## How they were made
 
-An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the glass wave on the poster. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
+An image model painted the settings with blank labels, and was asked for no text, no code, no brand and no person. It also painted the fox on the can and the artwork of the posters. The labels were then typeset and printed onto the paper of the photograph in its own perspective and light. No image model drew a code: the QR codes come from the QR Code AI generator (Rust), and the other codes from zxing-cpp 3.1.1.
 
 ## Check them
 

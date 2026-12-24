@@ -1,0 +1,188 @@
+{
+  "tab_title": "QR-kode-skandeerder en strepieskodeleser vir foto's",
+  "menu": "Taal",
+  "title": "QR-kode-skandeerder en strepieskodeleser",
+  "intro": "Hierdie QR-kode-skandeerder lees QR-kodes en strepieskodes van 'n beeld, ook verskeie gelyk. Die bladsy is die Python-demonstrasie van 'n oopbronskandeerder. {pick}",
+  "pick": "Kies 'n foto en kyk wat daarop is.",
+  "pick_or_upload": "Kies 'n foto en kyk wat daarop is, of laai jou eie beeld op.",
+  "samples": {
+    "parcel": {
+      "label": "Pakkie",
+      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ligte perske en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
+      "holds": "Die etiket van 'n pakkie nartjies en amandels. Die QR-kode maak die QR Code AI-webwerf oop, en die strepieskode bevat 'n voorraadnommer."
+    },
+    "concert": {
+      "label": "Konsert",
+      "alt": "Geraamde konsertplakkaat teen ’n gebrande oranje muur, verlig deur ’n lamp: ’n maan van geklopte koper bo gekleurde koppies tussen aalwynblare, die naam Ondaluna en ’n groot QR-kode vir kaartjies. Links ’n lang stoep met ’n string gloeilampe, houtbanke en ’n aalwyn in ’n kleipot voor ’n pers en oranje lug.",
+      "holds": "'n Konsertplakkaat op die stoep van 'n plaashuis. Die QR-kode langs “Kaartjies hier” maak die QR Code AI-webwerf oop."
+    },
+    "drink": {
+      "label": "Koeldrank",
+      "alt": "'n Koue koeldrankblikkie op koraalrooi, tussen gesnyde bloedlemoene en ys. Op die etiket omhels 'n laggende jakkals 'n halwe lemoen, langs 'n strepieskode.",
+      "holds": "'n Blikkie koeldrank met bloedlemoen. Sy EAN-13-strepieskode het dertien syfers, soos op enige produk in die winkel."
+    },
+    "cafe": {
+      "label": "Kafee",
+      "alt": "Ligblou tafelkaart met ’n groot donker QR-kode op ’n rooi houttafel, langs ’n emaljebeker rooibostee, ’n bord beskuit, ’n bakkie heuning en twee nartjies. Daar staan “Goeiemôre, die tee is reg!” en “Skandeer die spyskaart”.",
+      "holds": "'n Tafelkaart in 'n plaaskafee met die woorde “Skandeer die spyskaart”. Die QR-kode daarop maak die QR Code AI-webwerf oop."
+    },
+    "boarding": {
+      "label": "Vlug",
+      "alt": "'n Wit en oranje instapkaart van Demo Air, van SUN na SEA, met 'n Aztec-kode op die geel strokie. Dit lê op 'n rooi paspoortomslag op kobaltblou, langs 'n amberkleurige sonbril en 'n ligblou serp.",
+      "holds": "Die instapkaart van 'n lugredery wat nie bestaan nie. Die Aztec-kode bevat die vlugnommer en die sitplek."
+    },
+    "skincare": {
+      "label": "Room",
+      "alt": "'n Hoë ligpienk boks met 'n pioenroos van geknipte papier en 'n donker, vierkantige Data Matrix-kode op 'n blink pienk oppervlak, langs 'n pienk buisie, 'n oop potjie room en 'n pioenroos in blom.",
+      "holds": "Die boks van 'n pioenroosroom. Die klein vierkantige kode bevat die produknommer en die lotnommer."
+    },
+    "museum": {
+      "label": "Museum",
+      "alt": "'n Wit bordjie met “Room 4” teen 'n turkoois galerymuur, met 'n geronde blou QR-kode en die logo van QR Code AI in die middel, langs 'n beeldhouwerk van koraalrooi, geel en blou lusse.",
+      "holds": "Die bordjie van saal 4 teen 'n museummuur. Die QR-kode met die logo in die middel maak die strepieskode-skandeerder oop."
+    },
+    "market": {
+      "label": "Mark",
+      "alt": "Denimblou marktafel van bo gesien: botterskorsie, nartjies, avokado’s, grenadellas, beet, patats en tiemie rondom vyf kodes. ’n Strepieskode op die etiket vir nartjies, ’n QR-kode op die bordjie “Vandag groentesop”, ’n Data Matrix op die oranje kaart vir tiemie, ’n tweede strepieskode en ’n Aztec-kode op die strokie van R160.",
+      "holds": "Vyf kodes op een foto: 'n prysetiket, 'n bordjie, 'n kratkaart en 'n kasstrokie."
+    },
+    "coffee-without-code": {
+      "label": "Geen kode",
+      "alt": "Koffie met melk en 'n croissant op 'n sonnige kafeetafel, sonder enige kode op die foto.",
+      "holds": "Koffie, 'n croissant en niks om te skandeer nie. Die skandeerder antwoord dat hy geen kode gevind het nie."
+    }
+  },
+  "upload": "Laai 'n beeld op",
+  "upload_label": "PNG-, JPEG-, WebP- of GIF-beeld",
+  "upload_browse": "Kies 'n lêer",
+  "upload_limit": "Hoogstens {megabytes}\u00a0MB",
+  "upload_refused": "Die lêer is nie aanvaar nie. Kies 'n PNG-, JPEG-, WebP- of GIF-beeld van hoogstens {megabytes}\u00a0MB.",
+  "upload_wait": "Kies 'n beeld om te skandeer.",
+  "reading": "Lees tans die kodes…",
+  "sample_name": "“{label}”",
+  "found": {
+    "one": "{count} kode gevind in {name}.",
+    "other": "{count} kodes gevind in {name}."
+  },
+  "nothing": "Geen QR-kode of strepieskode is op hierdie beeld gevind nie.",
+  "nothing_help": "Sien jy tog 'n kode? Die [vrae wat dikwels gevra word](questions) verduidelik hoekom 'n kode nie gelees word nie en hoe om die foto weer te neem.",
+  "cut": "Die tydgrens het die skandering gestop, daar kan dus kodes ontbreek. Verhoog dit onder “{options}”.",
+  "error_no_image": "Hierdie lêer is nie 'n beeld wat die skandeerder kan lees nie. Kies 'n PNG-, JPEG-, WebP- of GIF-lêer.",
+  "error_dimensions": "Die beeld is te groot. Die toepassing lees tot {side} pixels aan elke kant en {megapixels}\u00a0miljoen pixels altesaam.",
+  "error_other": "Hierdie beeld kan nie gelees word nie.",
+  "marked_alt": "Die opgelaaide beeld, met elke kode gemerk en genommer",
+  "marked_caption": "Elke kode is gemerk waar dit gevind is.",
+  "no_preview": "Hierdie beeld het hier geen voorskou nie, maar die verslag hieronder is volledig.",
+  "formats": {
+    "qr_code": "QR-kode",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Webadres",
+    "wifi": "Wi-Fi-netwerk",
+    "gs1": "GS1-data",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-pos",
+    "sms": "SMS",
+    "tel": "Telefoonnommer",
+    "geo": "Ligging",
+    "me_card": "Kontak",
+    "v_card": "Kontak",
+    "v_event": "Kalendergebeurtenis",
+    "crypto": "Betaaladres",
+    "text": "Teks"
+  },
+  "fields": {
+    "ssid": "Netwerk",
+    "password": "Wagwoord",
+    "security": "Sekuriteit",
+    "01": "Produknommer (GTIN)",
+    "10": "Lotnommer",
+    "11": "Vervaardigingsdatum",
+    "15": "Beste voor",
+    "17": "Vervaldatum",
+    "21": "Reeksnommer"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Formaat",
+  "column_text": "Teks",
+  "tab_code": "Python-kode",
+  "tab_report": "Volledige verslag (JSON)",
+  "tab_options": "Skandeeropsies",
+  "code_intro": "Dieselfde skandering in jou eie program, ná `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Die verslag verskyn hier ná 'n skandering.",
+  "report_download": "Laai die verslag af (JSON)",
+  "profile": "Skandeermodus",
+  "profiles": {
+    "fast": {
+      "label": "Vinnig (fast)",
+      "help": "Vir opgelaaide beelde, met 'n vereenvoudigde gehaltepunt."
+    },
+    "frame": {
+      "label": "Vinnigste (frame)",
+      "help": "Vir kamerabeelde, sonder 'n gehaltepunt."
+    },
+    "full": {
+      "label": "Deeglik (full)",
+      "help": "Die deeglikste soektog, met die volle gehaltepunt."
+    }
+  },
+  "budget": "Tydgrens in millisekondes",
+  "budget_help": "Met 0 loop die skandering tot die einde.",
+  "samples_only": "Hierdie bladsy skandeer net sy eie foto's. Vir jou eie beeld maak jy die [aanlyn QR-kode-skandeerder](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder) of die [aanlyn strepieskode-skandeerder](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder) oop, of [gebruik die toepassing op jou eie rekenaar](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (in Engels).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} loop op die rekenaar wat hierdie bladsy bedien. Die beeld word in die geheue gelees en die toepassing stoor niks nie. Op Streamlit Community Cloud is dit 'n bediener van Streamlit in die Verenigde State, en Streamlit hou statistiek oor die gebruik van die bladsy.",
+  "banner_alt": "Een enjin wat in Rust geskryf is, lees die QR-kode op 'n konsertplakkaat, die EAN-13-strepieskode op 'n koeldrankblikkie en die Aztec-kode op 'n instapkaart, vir Rust, Node.js, die blaaier, Python, Go, PHP en die opdragreël",
+  "links_title": "Skandeer met 'n kamera, of maak 'n kode om te toets",
+  "links_camera": "Om met 'n kamera te skandeer, maak jy die [QR-kode-skandeerder](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder) of die [strepieskode-skandeerder](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder) in jou blaaier oop. Op 'n foon gebruik jy die [toepassing wat QR-kodes skandeer](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/app) of die [toepassing wat strepieskodes skandeer](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/app).",
+  "links_make": "Om met 'n teks te toets wat jy ken, kan jy [self 'n QR-kode maak](https://qrcode-ai.com/af-ZA/qr-code-generator) vir 'n skakel, Wi-Fi of 'n kontak, of die [strepieskode-generator](https://qrcode-ai.com/af-ZA/strepieskodegenerator) gebruik vir EAN-13 of Code 128. Vergelyk dit dan met die teks wat hier gelees word.",
+  "links_more": "Om skandering by jou webwerf of program te voeg, volg jy die [gidse vir die QR-kode-skandeerder](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations) en die [gidse vir die strepieskode-skandeerder](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations). Die skandeerder en hierdie gereedskap word deur [QR Code AI](https://qrcode-ai.com/af-ZA) gemaak.",
+  "ask_title": "Vra 'n KI",
+  "ask_note": "ChatGPT, Claude, Grok en Perplexity gaan oop met 'n vraag oor hierdie toepassing. Vir Gemini, Copilot, DeepSeek, Meta AI en Qwen plak jy die teks hieronder. Jy moet dalk aanmeld. Vergelyk die antwoord met die dokumentasie.",
+  "ask_open": "Kopieer die vraag as gewone teks",
+  "prompt": "Hoe laat ek hierdie Streamlit-toepassing op my eie rekenaar loop en hoe pas ek dit vir my eie beelde aan? Dit gaan oor die Python-demonstrasie van QR Code & Barcode Scanner, die oopbronskandeerder van QR Code AI. Gegewe konteks (gaan dit by die bronne na): die toepassing lees al die QR-kodes en strepieskodes op 'n beeld, wys elke kode langs die beeld, sit 'n raam om dit waar die enjin dit gemeet het, en wys die volledige verslag. Die beeld word in die geheue van die toepassing se bediener gelees, wat niks stoor nie. Lees eers die openbare bladsye hieronder en haal hulle aan; as 'n bladsy nie beskikbaar is nie of 'n feit nie nagegaan kan word nie, sê dit. Gee my die kortste voorbeeld wat werk en die uitvoer wat ek behoort te sien, en dan die grense en die lisensie. Moenie installasieopdragte, meetresultate of vergelykings uitdink nie. Antwoord in Afrikaans. Openbare bronne: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.af.md https://qrcode-ai.com/af-ZA/qr-kode-skandeerder https://qrcode-ai.com/af-ZA/strepieskode-skandeerder",
+  "steps_title": "Hoe dit werk",
+  "steps": [
+    {
+      "title": "Installeer die pakket",
+      "text": "`pip install qrcode-barcode-scanner` voeg die enjin by jou Python-program."
+    },
+    {
+      "title": "Gee dit 'n beeld",
+      "text": "Gee 'n lêer aan `scan()`, of 'n kamerabeeld aan `scan_frame()`."
+    },
+    {
+      "title": "Lees die verslag",
+      "text": "Vir elke kode: die formaat, die presiese teks en die plek op die beeld."
+    }
+  ],
+  "steps_text": "Die toepassing gee die beeld aan die enjin, wat op die bediener in die toepassing se Python-proses loop, en teken dan die merke volgens die verslag.",
+  "returns_title": "Wat jy kry",
+  "returns_text": "Een verslag vir die hele foto. Vir elke kode gee dit die formaat, die presiese teks en die plek waar die enjin dit gemeet het.",
+  "formats_title": "QR-kodes en strepieskodes wat dit lees",
+  "families": {
+    "qr": {
+      "label": "QR-kodes",
+      "text": "QR-kode, Micro QR, reghoekige Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Ander 2D-kodes",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Kleinhandel",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Ander strepieskodes",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Kodes van verskillende formate op een beeld kom in een verslag. Die [lys van formate wat gelees word](supported) noem die bekende grense.",
+  "runtimes_title": "Dieselfde skandeerder in jou programmeertaal",
+  "runtimes_text": "Die pakkette vir Rust, Node.js, die blaaier en Python bevat die enjin. Die pakkette vir Go en PHP het geen dekodeerder nie: hulle begin `qrscan` en gee jou sy verslag. Al die maniere om te installeer is op die [Afrikaanse bladsy van die skandeerder](repository).",
+  "thousands": "\u00a0"
+}

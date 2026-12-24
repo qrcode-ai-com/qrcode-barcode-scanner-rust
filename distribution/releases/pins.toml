@@ -173,6 +173,7 @@ paths = [
   "docs/guides/choosing-a-surface.mdx",
   "docs/guides/nuxt-verify.mdx",
   "docs/python-site/*",
+  "docs/python-site/*/*.md",
   "distribution/README.md",
   "distribution/cli/README.md",
   "distribution/releases/README.md",

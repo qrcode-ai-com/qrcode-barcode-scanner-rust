@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Коробка слив, готовая к отправке",
+      "alt": "Фиолетовая посылка на сливовом столе, вид сверху: на белой этикетке тёмный QR-код на голубом фоне и широкий штрихкод. Вокруг лежат сливы, банка мёда с деревянной ложкой и кусочек медовых сот.",
+      "dominant_color": "#71466f",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 255677,
+        "sha256": "a9d5146fbdc8975fe6e12f015becb440c8496070e8fd575d79efd9180b4c2e59"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23862,
+        "sha256": "d8234d6e8c6fa1ec22799262f16adc1eaa3d423f778e6eb3eba8b635e22aebc4"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ru-RU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 696.97296,
+                "y": 231.74664
+              },
+              {
+                "x": 989.32227,
+                "y": 250.64708
+              },
+              {
+                "x": 968.85175,
+                "y": 542.65137
+              },
+              {
+                "x": 675.3613,
+                "y": 523.62445
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 311.0,
+                "y": 644.5
+              },
+              {
+                "x": 799.5,
+                "y": 644.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Афиша вечера во дворе старой фабрики",
+      "alt": "Концертная афиша в раме на стене из красного кирпича, освещённая лампой: кремовая луна среди эмалевых лент и перьев в бирюзовых, мятных и сиреневых тонах, название «Ондалуна» и большой QR-код для покупки билетов. Слева мокрый после дождя двор с гирляндой лампочек, скамейками и велосипедом.",
+      "dominant_color": "#823e2c",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295813,
+        "sha256": "389cf917d1c784a3b0060be71eb9baaacd39cc75e5af686fd5b232e9353df809"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23982,
+        "sha256": "caa1fdafe4eadbe0de5bca61075dc5dec23a3a33ba309b256a992908d424ba3f"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ru-RU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1108.8337,
+                "y": 593.94196
+              },
+              {
+                "x": 1425.2728,
+                "y": 592.96295
+              },
+              {
+                "x": 1425.8779,
+                "y": 910.0226
+              },
+              {
+                "x": 1108.7233,
+                "y": 910.8863
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Карточка с меню на столике сине-зелёного кафе",
+      "alt": "Кремовая карточка с большим тёмным QR-кодом на сине-зелёном столике кафе, рядом чашка фильтр-кофе, кусок сливового пирога со штрейзелем и взбитыми сливками и василёк. На карточке написано «Хороший кофе, доброе утро.» и «Меню по QR-коду».",
+      "dominant_color": "#40656f",
+      "score": 87,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 268466,
+        "sha256": "78439978cb2eaf2236ef9f2da84acde9203f5b7eb19191db8c6b8afd8e21b054"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24016,
+        "sha256": "f5954a18b140a9a30de2a7149e45c380672972618a640dddfa1499c05d9ee279"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ru-RU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 930.2173,
+                "y": 319.41473
+              },
+              {
+                "x": 1344.557,
+                "y": 329.42023
+              },
+              {
+                "x": 1323.3463,
+                "y": 753.06824
+              },
+              {
+                "x": 911.2844,
+                "y": 722.0989
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Пять кодов на мятном рыночном прилавке",
+      "alt": "Мятный рыночный прилавок, вид сверху: белая спаржа, черешня, кольраби, укроп, редис и ржаной хлеб вокруг пяти кодов. Это штрихкод на этикетке черешни, QR-код на табличке «Сегодня спаржа», Data Matrix на оранжевой карточке укропа, второй штрихкод и код Aztec на чеке на 1425 ₽.",
+      "dominant_color": "#b6d3b1",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293865,
+        "sha256": "adf29c3fcf4d19d25e11f4e04efe904487db90ccc5a960d2b5622619f28ba7f9"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24034,
+        "sha256": "c89dc04577ef92016cd5815ee3fc09d321b6aefa8fcdfbe25c96a8f083c33400"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ru-RU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 424.07825,
+                "y": 345.32996
+              },
+              {
+                "x": 767.38654,
+                "y": 348.59494
+              },
+              {
+                "x": 767.5983,
+                "y": 689.6281
+              },
+              {
+                "x": 423.9962,
+                "y": 689.6313
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 992.0,
+                "y": 445.5
+              },
+              {
+                "x": 1351.0,
+                "y": 445.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KOROB-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1186.6294,
+                "y": 581.8532
+              },
+              {
+                "x": 1355.2246,
+                "y": 581.71216
+              },
+              {
+                "x": 1355.1569,
+                "y": 750.14655
+              },
+              {
+                "x": 1186.9608,
+                "y": 750.1461
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 55.0,
+                "y": 544.5
+              },
+              {
+                "x": 297.0,
+                "y": 544.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "OPLACHENO 1425",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 61.786995,
+                "y": 935.0754
+              },
+              {
+                "x": 64.59902,
+                "y": 703.5664
+              },
+              {
+                "x": 293.67276,
+                "y": 703.4212
+              },
+              {
+                "x": 293.3317,
+                "y": 933.1609
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

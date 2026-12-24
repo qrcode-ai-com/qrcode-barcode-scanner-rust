@@ -1,0 +1,119 @@
+<h1>Hjälp att skanna QR-kod från en bild</h1>
+<p class="lead">För att skanna QR-kod från en bild behöver koden vara skarp och hel och ha en tom marginal
+runt om. Här står vad du gör när en kod inte läses eller ett meddelande visas, och var du kan
+<a href="#issues">ställa en fråga</a>.</p>
+
+<h2 id="image-files">Bildformat och storlek</h2>
+<p>Läsaren klarar PNG-, JPEG-, WebP- och GIF-filer. Varje verktyg har sin egen gräns:</p>
+<ul>
+<li><strong>Webbläsartillägget:</strong> 32 MB per bild.</li>
+<li><strong>Adobe Express:</strong> 32 MB per fil, 10 000 pixlar på bredden och höjden och 64 megapixlar.</li>
+<li><strong>Photoshop:</strong> 32 MiB per fil. Över 16 777 216 pixlar läser pluginet en förminskad
+förhandsvisning av dokumentet eller markeringen.</li>
+<li><strong>Canva:</strong> appen läser originalfilen, före beskärning och filter.</li>
+</ul>
+<p>Om filen är för stor kan du exportera en etikett i taget.</p>
+
+<h2 id="several-codes">Flera koder i samma bild</h2>
+<p>Läsaren visar alla koder den hittar, var och en med format och text. Du behöver inte ställa in något.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Webbläsartillägget har läst fem koder på fotot av marknadsbordet: en QR-kod, en
+<span class="whole">EAN-13</span>, en Data Matrix, en Code 128 och en Aztec-kod.</p>
+</figcaption>
+</figure>
+<p>Behöver du bara en av koderna beskär du bilden runt den före skanningen. I Photoshop räcker det med en
+markering.</p>
+
+<h2 id="scan-tips">Ingen kod hittades</h2>
+<ol>
+<li><strong>Använd en skarpare bild.</strong> En kod som är för liten, suddig eller hårt komprimerad tappar
+detaljer. Ta originalfilen i stället för en skärmbild.</li>
+<li><strong>Lämna en marginal.</strong> Låt det finnas en ljus, tom yta runt koden, utan text eller ram.</li>
+<li><strong>Välj det mest noggranna läget:</strong> ”Noggrant” i tillägget, <strong lang="en">Full</strong> i
+panelerna för Canva, Adobe Express och Photoshop. ”Snabbt” (<strong lang="en">Fast</strong>) passar skarpa
+bilder och ”Snabbast” (<strong lang="en">Frame</strong>) stora, tydliga koder.</li>
+<li><strong>Testa den exporterade filen.</strong> En reflex, en skugga eller ett element ovanpå koden kan göra
+den oläslig.</li>
+<li><strong>Jämför med ett exempel som fungerar:</strong>
+<a href="/sv/installera-qr-kod-lasare/#first-scan">fotot av paketet</a> innehåller två kända koder.</li>
+</ol>
+
+<h2 id="text">Den lästa texten är inte den väntade</h2>
+<p>Jämförelsen tar hänsyn till versaler, mellanslag och osynliga tecken: <code>STOCK-4827</code> är inte samma
+sak som <code>stock-4827</code>. En webbadress visas som text, så läs den innan du öppnar den. Ingen panel
+öppnar en länk på egen hand.</p>
+
+<h2 id="errors">Felmeddelanden</h2>
+<dl>
+<dt>”Ingen kod hittades.”</dt>
+<dd>Bilden har lästs, men ingen kod hittades i den. Följ <a href="#scan-tips">tipsen ovan</a>.</dd>
+<dt>”Skanningen slutfördes inte. Prova det noggranna läget.”</dt>
+<dd>Tiden för det här läget är slut. Välj ”Noggrant” eller beskär bilden till delen med koden.</dd>
+<dt>”Bilden är större än 32 MB.”</dt>
+<dd>Exportera en mindre bild, eller bara delen med koden.</dd>
+<dt>”Tillåt åtkomst till bilder på den här webbplatsen eller spara bilden och dra hit den.”</dt>
+<dd>Webbplatsen låter inte tillägget hämta bilden. Spara den och dra den sedan till tilläggets fönster.</dd>
+<dt><code>qrscan</code> avslutas med felkod 1 eller 2</dt>
+<dd>0: minst en kod hittades. 1: det finns ingen kod i bilden. 2: filen saknas, är skadad eller är inte en
+bild som stöds. Meddelandet i terminalen, på engelska, talar om varför.</dd>
+</dl>
+
+<h2 id="canva">I Canva</h2>
+<p>Om skanningsknappen inte syns markerar du en enda PNG- eller JPEG-bild. Appen granskas av Canva och
+knapparna är tills vidare på engelska. <a href="/sv/skanna-qr-kod-canva/">Guiden för Canva</a> visar varje
+steg.</p>
+
+<h2 id="adobe-express">I Adobe Express</h2>
+<p>Tillägget granskas av Adobe. Har du redan tillgång öppnar du en design, går till tilläggen och väljer
+<strong lang="en">QR Code Barcode Scanner</strong>. Panelen följer språket i Adobe Express om det finns.</p>
+<ol>
+<li>För att kontrollera en etikett eller en länk skriver du det exakta värdet i ”Förväntad text”.</li>
+<li>Välj ”Skanna den här sidan” eller ”Skanna de första 20 sidorna”. Från sida 21 öppnar och skannar du en
+sida i taget.</li>
+<li>Läs formatet och texten under varje sida. Saknas en kod när du har skannat flera sidor öppnar du den sidan
+och skannar den för sig: Adobe Express kan ge en mindre skarp bild av en sida som ännu inte har öppnats.</li>
+</ol>
+<p>Läsaren ser designen som den visas på skärmen. För en mycket liten eller täckt kod använder du ”Skanna en
+bildfil” med originalfilen.</p>
+
+<h2 id="photoshop">I Photoshop</h2>
+<p>Pluginet är under utveckling och kräver Photoshop 25.0 eller senare.</p>
+<ol>
+<li>”Skanna dokumentet” läser de synliga lagren tillsammans och ändrar inte dokumentet.</li>
+<li>”Skanna markeringen” läser bara det valda området. Vid en fri form läses rektangeln runt den.</li>
+<li>Jämför varje resultat med ”Förväntad text”. För ett bokomslag skriver du ISBN utan bindestreck:
+streckkoden innehåller bara de 13 siffrorna.</li>
+</ol>
+
+<h2 id="online">Läs eller skapa en kod online</h2>
+<p>De här sidorna hos QR Code AI är på svenska och kräver ingen installation.</p>
+<ul>
+<li>Läsa med kameran eller från en bild:
+<a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare">QR-kodsläsare</a> och
+<a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare">streckkodsläsare</a></li>
+<li>Läsa med mobilen: <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/app">app för QR-koder</a> och
+<a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/app">app för streckkoder</a></li>
+<li>Göra en testkod: <a href="https://qrcode-ai.com/sv-SE/skapa-qr-kod">QR-kodsgenerator</a> och
+<a href="https://qrcode-ai.com/sv-SE/skapa-streckkod">streckkodsgenerator</a></li>
+<li>Guider med bilder: <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations">integrationer för
+QR-koder</a> och <a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/integrations">integrationer för
+streckkoder</a></li>
+</ul>
+
+<h2 id="issues">Ställ en fråga eller rapportera ett problem</h2>
+<p>Se först om ämnet redan finns och öppna sedan ett ärende på
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">läsarens
+frågesida</a> på GitHub (på engelska). Ange verktyget eller paketet och dess version, ditt system, vad du
+väntade dig och vad som hände.</p>
+<p>Ärendena är offentliga. Bifoga en testbild med påhittade uppgifter och ta bort privat information från
+skärmbilder, filnamn och skanningsrapporter.</p>
+
+<h2 id="security">Rapportera en säkerhetsbrist</h2>
+<p>Skriv inte om den i ett offentligt ärende. Följ
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">säkerhetspolicyn</a>
+(på engelska), som förklarar hur du skickar den privat.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

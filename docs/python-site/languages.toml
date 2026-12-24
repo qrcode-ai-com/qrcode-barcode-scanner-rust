@@ -1,0 +1,274 @@
+# The languages of this documentation, in the order of its menu, and the words around the pages.
+#
+#   name     the language in its own words, for the menu
+#   lang     its code in the pages (lang, hreflang)
+#   locale   its code for Sphinx
+#   region   its folder on qrcode-ai.com
+#   words    what Sphinx has no translation of. The build stops when the theme asks for another word
+#   fixed    what the theme writes in English in its own HTML. The build stops when one is gone
+#   copy     the copy button of the examples
+#
+# A key is the code Read the Docs gives a project, and the folder of the pages. English has no folder.
+
+[en]
+name = "English"
+lang = "en"
+locale = "en"
+region = "en-US"
+title = "QR Code & Barcode Scanner for Python"
+languages = "Languages"
+preview = "A yellow parcel with a QR code and a barcode, beside the Python call that reads both texts"
+
+[fr]
+name = "Français"
+lang = "fr"
+locale = "fr"
+region = "fr-FR"
+title = "Scanner de QR codes et de codes-barres pour Python"
+languages = "Langues"
+preview = "Un colis vert avec un QR code et un code-barres, à côté de l’appel Python qui lit les deux textes"
+
+[fr.words]
+"Back to top" = "Haut de la page"
+"Copyright &#169; %(copyright)s" = "&#169; %(copyright)s"
+"Edit this page" = "Modifier cette page"
+"Home" = "Accueil"
+"Made with " = "Réalisé avec "
+"Next" = "Suivant"
+"On this page" = "Sur cette page"
+"Please activate JavaScript to enable the search functionality." = "Activez JavaScript pour utiliser la recherche."
+"Previous" = "Précédent"
+"Skip to content" = "Aller au contenu"
+
+[fr.fixed]
+"Toggle site navigation sidebar" = "Ouvrir ou fermer le menu du site"
+"Toggle table of contents sidebar" = "Ouvrir ou fermer le sommaire de la page"
+"Toggle Light / Dark / Auto color theme" = "Changer de thème : clair, sombre ou automatique"
+"Contents" = "Sommaire"
+"Menu" = "Menu"
+"Expand" = "Déplier"
+"Light mode" = "Thème clair"
+"Dark mode" = "Thème sombre"
+"Auto light/dark, in light mode" = "Thème automatique, clair en ce moment"
+"Auto light/dark, in dark mode" = "Thème automatique, sombre en ce moment"
+"Light Logo" = "Accueil de la documentation"
+"Dark Logo" = "Accueil de la documentation"
+
+[fr.copy]
+copy = "Copier"
+copy_to_clipboard = "Copier le code"
+copy_success = "Copié !"
+copy_failure = "La copie a échoué"
+
+[de]
+name = "Deutsch"
+lang = "de"
+locale = "de"
+region = "de-DE"
+title = "QR-Code- und Barcode-Scanner für Python"
+languages = "Sprachen"
+preview = "Ein violettes Paket mit einem QR-Code und einem Barcode, daneben der Python-Aufruf, der beide Texte liest"
+
+[de.words]
+"Back to top" = "Nach oben"
+"Copyright &#169; %(copyright)s" = "&#169; %(copyright)s"
+"Edit this page" = "Diese Seite bearbeiten"
+"Home" = "Startseite"
+"Link to this heading" = "Link zu dieser Überschrift"
+"Logo of %s" = "Logo von %s"
+"Made with " = "Erstellt mit "
+"Next" = "Weiter"
+"On this page" = "Auf dieser Seite"
+"Please activate JavaScript to enable the search functionality." = "Aktiviere JavaScript, um die Suche zu nutzen."
+"Previous" = "Zurück"
+"Skip to content" = "Zum Inhalt springen"
+
+[de.fixed]
+"Toggle site navigation sidebar" = "Navigation ein- oder ausblenden"
+"Toggle table of contents sidebar" = "Inhaltsverzeichnis ein- oder ausblenden"
+"Toggle Light / Dark / Auto color theme" = "Farbschema wechseln: hell, dunkel oder automatisch"
+"Contents" = "Inhalt"
+"Menu" = "Menü"
+"Expand" = "Aufklappen"
+"Light mode" = "Helles Farbschema"
+"Dark mode" = "Dunkles Farbschema"
+"Auto light/dark, in light mode" = "Automatisch, gerade hell"
+"Auto light/dark, in dark mode" = "Automatisch, gerade dunkel"
+"Light Logo" = "Startseite der Dokumentation"
+"Dark Logo" = "Startseite der Dokumentation"
+
+[de.copy]
+copy = "Kopieren"
+copy_to_clipboard = "Code kopieren"
+copy_success = "Kopiert"
+copy_failure = "Kopieren hat nicht geklappt"
+
+[es]
+name = "Español"
+lang = "es"
+locale = "es"
+region = "es-ES"
+title = "Lector de códigos QR y de barras para Python"
+languages = "Idiomas"
+preview = "Un paquete naranja con un código QR y un código de barras, junto a la llamada de Python que lee los dos textos"
+
+[es.words]
+"Back to top" = "Volver arriba"
+"Copyright &#169; %(copyright)s" = "&#169; %(copyright)s"
+"Edit this page" = "Editar esta página"
+"Home" = "Inicio"
+"Link to this heading" = "Enlace a este apartado"
+"Logo of %s" = "Logotipo de %s"
+"Made with " = "Hecho con "
+"Next" = "Siguiente"
+"On this page" = "En esta página"
+"Please activate JavaScript to enable the search functionality." = "Activa JavaScript para usar la búsqueda."
+"Previous" = "Anterior"
+"Skip to content" = "Ir al contenido"
+
+[es.fixed]
+"Toggle site navigation sidebar" = "Mostrar u ocultar el menú del sitio"
+"Toggle table of contents sidebar" = "Mostrar u ocultar el índice de la página"
+"Toggle Light / Dark / Auto color theme" = "Cambiar de tema: claro, oscuro o automático"
+"Contents" = "Contenido"
+"Menu" = "Menú"
+"Expand" = "Desplegar"
+"Light mode" = "Tema claro"
+"Dark mode" = "Tema oscuro"
+"Auto light/dark, in light mode" = "Tema automático, ahora claro"
+"Auto light/dark, in dark mode" = "Tema automático, ahora oscuro"
+"Light Logo" = "Inicio de la documentación"
+"Dark Logo" = "Inicio de la documentación"
+
+[es.copy]
+copy = "Copiar"
+copy_to_clipboard = "Copiar el código"
+copy_success = "Copiado"
+copy_failure = "No se ha podido copiar"
+
+[pt-br]
+name = "Português (Brasil)"
+lang = "pt-BR"
+locale = "pt_BR"
+region = "pt-BR"
+title = "Leitor de QR Code e código de barras para Python"
+languages = "Idiomas"
+preview = "Uma encomenda cor-de-rosa com um QR Code e um código de barras, ao lado da chamada em Python que lê os dois textos"
+
+[pt-br.words]
+"Back to top" = "Voltar ao topo"
+"Copyright &#169; %(copyright)s" = "&#169; %(copyright)s"
+"Edit this page" = "Editar esta página"
+"Home" = "Início"
+"Made with " = "Feito com "
+"Next" = "Próxima"
+"On this page" = "Nesta página"
+"Please activate JavaScript to enable the search functionality." = "Ative o JavaScript para usar a busca."
+"Previous" = "Anterior"
+"Skip to content" = "Ir para o conteúdo"
+
+[pt-br.fixed]
+"Toggle site navigation sidebar" = "Mostrar ou ocultar o menu do site"
+"Toggle table of contents sidebar" = "Mostrar ou ocultar o índice da página"
+"Toggle Light / Dark / Auto color theme" = "Trocar o tema: claro, escuro ou automático"
+"Contents" = "Conteúdo"
+"Menu" = "Menu"
+"Expand" = "Expandir"
+"Light mode" = "Tema claro"
+"Dark mode" = "Tema escuro"
+"Auto light/dark, in light mode" = "Tema automático, agora claro"
+"Auto light/dark, in dark mode" = "Tema automático, agora escuro"
+"Light Logo" = "Início da documentação"
+"Dark Logo" = "Início da documentação"
+
+[pt-br.copy]
+copy = "Copiar"
+copy_to_clipboard = "Copiar o código"
+copy_success = "Copiado"
+copy_failure = "Não foi possível copiar"
+
+[it]
+name = "Italiano"
+lang = "it"
+locale = "it"
+region = "it-IT"
+title = "Lettore di QR code e codici a barre per Python"
+languages = "Lingue"
+preview = "Un pacco di cartone con un QR code e un codice a barre, accanto alla chiamata Python che legge i due testi"
+
+[it.words]
+"Back to top" = "Torna su"
+"Copyright &#169; %(copyright)s" = "&#169; %(copyright)s"
+"Edit this page" = "Modifica questa pagina"
+"Home" = "Home"
+"Link to this heading" = "Link a questo titolo"
+"Logo of %s" = "Logo di %s"
+"Made with " = "Realizzato con "
+"Next" = "Successiva"
+"On this page" = "In questa pagina"
+"Please activate JavaScript to enable the search functionality." = "Attiva JavaScript per usare la ricerca."
+"Previous" = "Precedente"
+"Skip to content" = "Vai al contenuto"
+
+[it.fixed]
+"Toggle site navigation sidebar" = "Mostra o nascondi il menu del sito"
+"Toggle table of contents sidebar" = "Mostra o nascondi l’indice della pagina"
+"Toggle Light / Dark / Auto color theme" = "Cambia tema: chiaro, scuro o automatico"
+"Contents" = "Contenuto"
+"Menu" = "Menu"
+"Expand" = "Espandi"
+"Light mode" = "Tema chiaro"
+"Dark mode" = "Tema scuro"
+"Auto light/dark, in light mode" = "Tema automatico, ora chiaro"
+"Auto light/dark, in dark mode" = "Tema automatico, ora scuro"
+"Light Logo" = "Home della documentazione"
+"Dark Logo" = "Home della documentazione"
+
+[it.copy]
+copy = "Copia"
+copy_to_clipboard = "Copia il codice"
+copy_success = "Copiato"
+copy_failure = "Copia non riuscita"
+
+[ja]
+name = "日本語"
+lang = "ja"
+locale = "ja"
+region = "ja-JP"
+title = "Python用QRコード・バーコードスキャナー"
+languages = "言語"
+preview = "QRコードとバーコードが付いたクラフト紙色の小包と、2つの文字列を読み取るPythonのコード"
+
+[ja.words]
+"Back to top" = "ページの先頭へ"
+"Copyright &#169; %(copyright)s" = "&#169; %(copyright)s"
+"Edit this page" = "このページを編集"
+"Home" = "ホーム"
+"Link to this heading" = "この見出しへのリンク"
+"Logo of %s" = "%sのロゴ"
+"Made with " = "テーマ："
+"Next" = "次へ"
+"On this page" = "このページの内容"
+"Please activate JavaScript to enable the search functionality." = "検索を使うには、JavaScriptを有効にしてください。"
+"Previous" = "前へ"
+"Skip to content" = "本文へ移動"
+
+[ja.fixed]
+"Toggle site navigation sidebar" = "サイトのメニューを開閉"
+"Toggle table of contents sidebar" = "このページの目次を開閉"
+"Toggle Light / Dark / Auto color theme" = "配色を切り替え（ライト、ダーク、自動）"
+"Contents" = "目次"
+"Menu" = "メニュー"
+"Expand" = "開く"
+"Light mode" = "ライトモード"
+"Dark mode" = "ダークモード"
+"Auto light/dark, in light mode" = "自動（現在はライト）"
+"Auto light/dark, in dark mode" = "自動（現在はダーク）"
+"Light Logo" = "ドキュメントのトップページ"
+"Dark Logo" = "ドキュメントのトップページ"
+
+[ja.copy]
+copy = "コピー"
+copy_to_clipboard = "コードをコピー"
+copy_success = "コピーしました"
+copy_failure = "コピーできませんでした"

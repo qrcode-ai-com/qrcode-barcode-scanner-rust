@@ -1,0 +1,457 @@
+{
+  "language": {
+    "tag": "vi",
+    "folder": "vi",
+    "name": "Tiếng Việt",
+    "site": "vi-VN",
+    "og": "vi_VN",
+    "label": "Ngôn ngữ",
+    "more": "Ngôn ngữ khác"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/vi-VN",
+    "qr_scanner": "https://qrcode-ai.com/vi-VN/quet-ma-qr",
+    "bc_scanner": "https://qrcode-ai.com/vi-VN/quet-ma-vach",
+    "qr_app": "https://qrcode-ai.com/vi-VN/quet-ma-qr/app",
+    "bc_app": "https://qrcode-ai.com/vi-VN/quet-ma-vach/app",
+    "qr_create": "https://qrcode-ai.com/vi-VN/tao-ma-qr",
+    "bc_create": "https://qrcode-ai.com/vi-VN/tao-ma-vach",
+    "qr_guides": "https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations",
+    "bc_guides": "https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations"
+  },
+  "meta": {
+    "title": "Quét mã QR từ ảnh, đọc cả mã vạch | QR Code AI",
+    "description": "Quét mã QR và mã vạch từ ảnh hoặc ảnh chụp màn hình ngay trong trình duyệt. Bản demo miễn phí, mã nguồn mở. Ảnh vẫn nằm trên thiết bị của bạn.",
+    "share": "Quét mã QR và mã vạch từ ảnh hoặc ảnh chụp màn hình ngay trong trình duyệt. Miễn phí, mã nguồn mở, không cần tải ảnh lên.",
+    "image": "Trang web sau khi quét: nhãn gói hàng có mã QR và mã vạch được khoanh lại, kèm một thẻ cho nội dung của từng mã",
+    "app": "Bản demo mã nguồn mở đọc mọi mã QR và mã vạch trong một ảnh, ngay trong trình duyệt. Ảnh vẫn nằm trên thiết bị.",
+    "features": [
+      "Quét mã QR từ ảnh",
+      "Quét mã vạch từ ảnh",
+      "Đọc nhiều mã trong cùng một ảnh",
+      "Chạy trong trình duyệt, không tải ảnh lên"
+    ]
+  },
+  "header": {
+    "by": "của QR Code AI",
+    "button": "Menu",
+    "label": "Các trang của trình quét",
+    "menu": [
+      "[Quét mã QR](qr_scanner)",
+      "[Quét mã vạch](bc_scanner)",
+      "[Tích hợp](qr_guides)",
+      "[Gói cài đặt](#packages)",
+      "[Mã nguồn](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Quét mã QR từ ảnh",
+    "text": "Bản demo mã nguồn mở giúp bạn quét mã QR và mã vạch ngay trong trình duyệt. Ảnh vẫn nằm trên thiết bị của bạn."
+  },
+  "scanner": {
+    "label": "Trình quét",
+    "empty": "Thả ảnh vào đây",
+    "drop": "Thả ảnh để quét",
+    "choose": "Chọn ảnh",
+    "paste": "Dán",
+    "hint": "PNG, JPEG, WebP hoặc GIF. Bạn cũng có thể thả ảnh vào bất kỳ đâu trên trang.",
+    "gallery": "Ảnh để thử",
+    "result": "Kết quả",
+    "search": "Chế độ",
+    "frame": "Nhanh nhất",
+    "fast": "Nhanh",
+    "full": "Quét kỹ",
+    "report": "Báo cáo đầy đủ (JSON)",
+    "reportLabel": "Báo cáo đầy đủ",
+    "compare": "So sánh ba chế độ trên ảnh này",
+    "compareHint": "Ảnh được quét ba lần khi bạn mở phần này.",
+    "codes": "Mã đọc được",
+    "time": "Thời gian"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Gói hàng",
+      "name": "ảnh gói hàng",
+      "alt": "Kiện hàng màu ngọc lam nhìn từ trên xuống, đặt trên bàn gỗ màu ngọc lam: nhãn trắng có mã QR tím đậm trên nền tím nhạt và một mã vạch dài. Xung quanh là chôm chôm đỏ, măng cụt tím sẫm, một quả bổ đôi, và tàu lá chuối đọng nước.",
+      "about": "Nhãn của một kiện chôm chôm và măng cụt. Mã QR mở trang web QR Code AI, mã vạch chứa mã số kho."
+    },
+    "concert": {
+      "label": "Hòa nhạc",
+      "name": "ảnh áp phích hòa nhạc",
+      "alt": "Áp phích đêm nhạc đóng khung trên bức tường vàng, dưới ánh đèn nhỏ: vầng trăng đỏ son sau những lá tre vàng kiểu tranh sơn mài, tên Ondaluna và mã QR lớn để mua vé. Bên trái là khoảng sân sau mưa với lá chuối, dây đèn, ghế gỗ và một chiếc xe máy cũ.",
+      "about": "Áp phích hòa nhạc trong sân vườn. Mã QR cạnh dòng chữ “Mua vé tại đây” mở trang web QR Code AI."
+    },
+    "drink": {
+      "label": "Đồ uống",
+      "name": "ảnh lon nước",
+      "alt": "Lon nước lạnh nằm trên nền đỏ san hô giữa những lát cam đỏ và đá viên. Trên nhãn, một chú cáo đang cười ôm nửa quả cam bên cạnh mã vạch.",
+      "about": "Lon nước ngọt vị cam đỏ. Mã vạch EAN-13 trên lon có mười ba chữ số, như trên mọi sản phẩm trong cửa hàng."
+    },
+    "cafe": {
+      "label": "Cà phê",
+      "name": "ảnh quán cà phê",
+      "alt": "Thẻ để bàn màu hồng với mã QR lớn màu đậm trên bàn gỗ xanh lá, bên cạnh ly cà phê sữa đá, phin nhôm và bánh nếp gói lá chuối. Trên thẻ ghi “Cà phê ngon, ngày mới vui.” và “Quét mã xem thực đơn”.",
+      "about": "Tấm thẻ trên bàn cà phê có dòng chữ “Quét mã xem thực đơn”. Mã QR trên thẻ mở trang web QR Code AI."
+    },
+    "boarding": {
+      "label": "Chuyến bay",
+      "name": "ảnh thẻ lên máy bay",
+      "alt": "Thẻ lên máy bay màu trắng và cam của Demo Air, từ SUN đến SEA, có mã Aztec trên phần cuống vàng. Thẻ nằm trên bao hộ chiếu đỏ, trên nền xanh coban, cạnh cặp kính râm màu hổ phách và chiếc khăn xanh da trời.",
+      "about": "Thẻ lên máy bay của một hãng bay không có thật. Mã Aztec chứa số hiệu chuyến bay và số ghế."
+    },
+    "skincare": {
+      "label": "Kem dưỡng",
+      "name": "ảnh kem dưỡng da",
+      "alt": "Hộp mỹ phẩm cao màu hồng nhạt có hình hoa mẫu đơn bằng giấy cắt và mã Data Matrix vuông sẫm màu, đặt trên mặt bàn hồng bóng, bên cạnh tuýp kem hồng, hũ kem đang mở và một bông mẫu đơn nở rộ.",
+      "about": "Hộp kem dưỡng hoa mẫu đơn. Mã vuông nhỏ chứa mã sản phẩm và số lô."
+    },
+    "museum": {
+      "label": "Bảo tàng",
+      "name": "ảnh bảo tàng",
+      "alt": "Tấm bảng trắng ghi “Room 4” trên bức tường màu ngọc lam của phòng trưng bày, với mã QR xanh có nét bo tròn và logo QR Code AI ở giữa. Bên cạnh là tác phẩm điêu khắc uốn vòng màu san hô, vàng và xanh dương.",
+      "about": "Tấm bảng trên tường bảo tàng, của phòng số 4. Mã QR có logo ở giữa mở trang quét mã vạch."
+    },
+    "market": {
+      "label": "Chợ",
+      "name": "ảnh quầy chợ",
+      "alt": "Tấm khăn chợ màu hồng tươi nhìn từ trên xuống, có chanh, chuối cau, ngò rí, sả, ớt hiểm, măng cụt và hành tím quanh năm mã: mã vạch trên nhãn chanh, mã QR trên bảng “Bún bò hôm nay”, Data Matrix trên thẻ sả màu xanh dương, mã vạch thứ hai và mã Aztec trên hóa đơn 68.000đ.",
+      "about": "Năm mã trong một ảnh: nhãn giá, tấm bảng nhỏ, thẻ thùng hàng và hóa đơn."
+    },
+    "coffee": {
+      "label": "Không có mã",
+      "name": "ảnh cà phê",
+      "alt": "Ly cà phê sữa và bánh sừng bò trên bàn cà phê đầy nắng, trong ảnh không có mã nào.",
+      "about": "Một ly cà phê, một chiếc bánh sừng bò và không có gì để đọc. Trình quét trả lời rằng không tìm thấy mã."
+    }
+  },
+  "samples": {
+    "title": "Mỗi ảnh mẫu chứa gì",
+    "text": "Nhấn vào một ảnh để quét ở đầu trang. Bên cạnh mỗi ảnh là nội dung chính xác mà trình quét đọc được."
+  },
+  "how": {
+    "title": "Cách quét mã QR từ ảnh",
+    "giveTitle": "Đưa ảnh vào",
+    "give": "Chọn một bức ảnh hoặc ảnh chụp màn hình, dán bằng Ctrl+V hoặc thả vào bất kỳ đâu trên trang.",
+    "seeTitle": "Xem mã tìm thấy",
+    "see": "Mỗi mã QR và mã vạch được khoanh ngay trên ảnh, kèm một thẻ ghi định dạng và nội dung chính xác.",
+    "useTitle": "Dùng nội dung",
+    "use": "Sao chép nội dung hoặc mở địa chỉ web. Thẻ cho biết tên trang web trước khi bạn truy cập, và không có gì tự động mở."
+  },
+  "families": {
+    "title": "Các loại mã QR và mã vạch đọc được",
+    "qr": {
+      "name": "QR",
+      "formats": "Mã QR, Micro QR, Micro QR hình chữ nhật (rMQR)",
+      "alt": "Mã QR trên nhãn gói hàng"
+    },
+    "matrix": {
+      "name": "Ma trận và xếp chồng",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Mã Data Matrix trên hộp kem"
+    },
+    "retail": {
+      "name": "Bán lẻ",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Mã vạch trên lon nước"
+    },
+    "other": {
+      "name": "Mã vạch khác",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Mã vạch trên nhãn gói hàng"
+    },
+    "text": "Các mã khác định dạng trong cùng một ảnh được trả về trong một báo cáo. [Danh sách định dạng được hỗ trợ](supported) nêu rõ giới hạn đã biết của từng loại."
+  },
+  "privacy": {
+    "title": "Ảnh của bạn luôn riêng tư",
+    "uploadTitle": "Không tải ảnh lên",
+    "upload": "Trình duyệt tải trình quét, một mô-đun WebAssembly, về cùng với trang. Ảnh được đọc ngay trên thiết bị của bạn.",
+    "trackerTitle": "Không tài khoản, không theo dõi",
+    "tracker": "Bạn không cần đăng ký. Trang này không dùng công cụ phân tích và không tải tập lệnh hay phông chữ từ trang web khác.",
+    "openTitle": "Không có gì tự động mở",
+    "open": "Mọi nội dung trong mã đều hiển thị dưới dạng văn bản. Trang không bao giờ tự mở, xem trước hay tra cứu địa chỉ web thay bạn."
+  },
+  "add": {
+    "title": "Thêm trình quét vào trang web của bạn",
+    "text": "Trang này chạy gói npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) trong một worker. Hãy cài gói, rồi đọc một tệp chỉ với bốn dòng mã.",
+    "guides": "[Tích hợp trình quét mã QR](qr_guides) và [tích hợp trình quét mã vạch](bc_guides) cho biết bạn có thể dùng trình quét ở đâu. Bằng tiếng Anh, có [hướng dẫn cho trình duyệt](tutorial) dựng một trang quét theo từng bước, và [mã nguồn của trang này](page_source) là một dự án Vite nhỏ để bạn sao chép.",
+    "fold": "Xem mã",
+    "terminal": "Terminal",
+    "logs": "Với ảnh gói hàng, bảng điều khiển in ra:"
+  },
+  "packages": {
+    "title": "Cùng một trình quét, theo ngôn ngữ lập trình của bạn",
+    "fold": "Xem các gói",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) trên npm (tiếng Anh)",
+    "python": "[`qrcode-barcode-scanner`](pypi) trên PyPI (tiếng Anh)",
+    "rust": "[`qrcode-barcode-scanner`](crates) trên crates.io (tiếng Anh)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (tiếng Anh), dùng lệnh qrscan đã cài đặt",
+    "php": "[`qrcode-barcode-scanner-php`](php) (tiếng Anh), dùng lệnh qrscan đã cài đặt",
+    "commandTitle": "Dòng lệnh",
+    "command": "[`qrscan`](command_line) cho macOS, Linux và Windows"
+  },
+  "more": {
+    "title": "Quét bằng camera hoặc tạo mã để thử",
+    "cards": [
+      {
+        "title": "Quét bằng camera",
+        "rows": [
+          "[Quét mã QR online](qr_scanner)",
+          "[Quét mã vạch online](bc_scanner)",
+          "[Ứng dụng quét mã QR](qr_app)",
+          "[Ứng dụng quét mã vạch](bc_app)"
+        ]
+      },
+      {
+        "title": "Tạo mã",
+        "rows": [
+          "[Công cụ tạo mã QR](qr_create) cho liên kết, Wi-Fi hoặc danh bạ",
+          "[Công cụ tạo mã vạch](bc_create) cho EAN, UPC và Code 128"
+        ]
+      },
+      {
+        "title": "Tìm hiểu thêm",
+        "rows": [
+          "[Tích hợp quét mã QR](qr_guides)",
+          "[Tích hợp quét mã vạch](bc_guides)",
+          "[QR Code AI](home), trang chủ và mọi công cụ"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Câu hỏi thường gặp",
+    "list": [
+      {
+        "question": "Ảnh của tôi có bị tải lên không?",
+        "answer": "Không. Trình quét là một mô-đun WebAssembly chạy ngay trong trang này, và trình duyệt đọc ảnh trong bộ nhớ của chính nó. Trang không gửi đi bất kỳ thông tin nào về ảnh hay các mã trong ảnh."
+      },
+      {
+        "question": "Tôi có thể quét mã QR từ ảnh chụp màn hình không?",
+        "answer": "Có. Hãy chọn tệp, dán bằng Ctrl+V hoặc thả vào trang. Bạn có thể dùng ảnh PNG, JPEG, WebP và GIF đến 32 MiB, kể cả ảnh bị điện thoại lưu xoay ngang."
+      },
+      {
+        "question": "Có đọc được nhiều mã trong một ảnh không?",
+        "answer": "Có. Mã QR và mã vạch thuộc các định dạng khác nhau được đọc cùng lúc, mỗi mã có thẻ riêng và vị trí trên ảnh."
+      },
+      {
+        "question": "Làm gì khi không tìm thấy mã?",
+        "answer": "Hãy dùng chế độ Quét kỹ, chế độ tìm kỹ nhất. Sau đó thử một ảnh rõ hơn hoặc chụp gần hơn, vẫn thấy [phần lề trống quanh mã](guide)."
+      },
+      {
+        "question": "Mở liên kết vừa quét có an toàn không?",
+        "answer": "Trang hiển thị toàn bộ địa chỉ và tên trang web đích. Liên kết chỉ mở khi bạn nhấn Mở. Trang không kiểm tra nội dung phía sau địa chỉ, vì vậy hãy đọc địa chỉ trước."
+      },
+      {
+        "question": "Tôi có thể dùng trình quét trong sản phẩm thương mại không?",
+        "answer": "Có. Trình quét là phần mềm mã nguồn mở. Gói npm trên trang này theo giấy phép MIT và Apache-2.0, cả hai đều cho phép dùng thương mại nếu bạn giữ lại thông báo giấy phép."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Hỏi AI và những gì đang chạy ở đây",
+    "title": "Hỏi AI",
+    "text": "ChatGPT, Claude, Grok và Perplexity mở ra với sẵn một câu hỏi về trang này. Với Gemini, Copilot, DeepSeek, Meta AI và Qwen, hãy dán đoạn văn bản bên dưới. Có thể bạn cần đăng nhập. Hãy đối chiếu câu trả lời với tài liệu.",
+    "copy": "Sao chép câu hỏi dạng văn bản thuần",
+    "select": "Chọn toàn bộ văn bản rồi dán vào trợ lý của bạn.",
+    "prompt": "Làm thế nào để đưa trình quét mã QR và mã vạch chạy trong trình duyệt này vào trang web của tôi? Câu hỏi này nói về trang demo của QR Code & Barcode Scanner, phần mềm mã nguồn mở do QR Code AI phát hành. Bối cảnh được cung cấp (hãy kiểm chứng với các nguồn): trang quét mã QR hoặc mã vạch từ ảnh, ngay trong trình duyệt. Ảnh được giải mã trên thiết bị bằng một mô-đun WebAssembly và không bao giờ được tải lên. Các liên kết giải mã được hiển thị dưới dạng văn bản và không bao giờ tự mở. Trước hết hãy đọc các trang công khai dưới đây và trích dẫn chúng; nếu có trang không truy cập được hoặc có thông tin không kiểm chứng được, hãy nói rõ. Hãy cho tôi ví dụ ngắn nhất chạy được và kết quả tôi sẽ thấy, sau đó là các giới hạn và giấy phép. Đừng tự bịa ra lệnh cài đặt, số liệu đo hay so sánh. Trả lời bằng tiếng Việt. Nguồn công khai:"
+  },
+  "runs": {
+    "title": "Những gì đang chạy ở đây",
+    "name": "Gói npm",
+    "version": "Phiên bản gói",
+    "module": "SHA-256 của WASM",
+    "engine": "Bộ máy quét",
+    "waiting": "chưa tải",
+    "text": "Tên, phiên bản và SHA-256 lấy từ gói đã cài đặt. Phiên bản bộ máy quét lấy từ mô-đun đang chạy trong trang này."
+  },
+  "footer": {
+    "license": "Bộ máy quét, tức gói npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, theo giấy phép MIT và Apache-2.0. [Giấy phép MIT](license_mit), [Giấy phép Apache 2.0](license_apache) và [thông báo GS1](license_notice) được đăng kèm trang này, bằng tiếng Anh.",
+    "makers": "QR Code & Barcode Scanner là phần mềm mã nguồn mở, do Thibaut Mélen và Nicolas Cella, SuperNovae Studio, xây dựng cho [QR Code AI](home).",
+    "marks": "Tên ngôn ngữ lập trình và tên sản phẩm thuộc về chủ sở hữu tương ứng và không hàm ý họ bảo trợ trang này.",
+    "languages": "Trang này bằng các ngôn ngữ khác"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "Mã QR",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0giây",
+    "loading": "Đang tải trình quét…",
+    "waiting": "Tiếp theo: {name}.",
+    "ready": "Sẵn sàng quét",
+    "readyHint": "Nhấn vào một ảnh hoặc chọn ảnh của bạn.",
+    "scanning": "Đang quét…",
+    "searching": {
+      "frame": "Chế độ Nhanh nhất, {name}.",
+      "fast": "Chế độ Nhanh, {name}.",
+      "full": "Chế độ Quét kỹ, {name}."
+    },
+    "searches": {
+      "frame": "Cách tìm nhẹ nhất, dành cho hình ảnh từ camera.",
+      "fast": "Tìm kỹ hơn chế độ Nhanh nhất và chấm điểm mã đầu tiên.",
+      "full": "Tìm kỹ nhất và chấm điểm mã đầu tiên."
+    },
+    "found": {
+      "other": "Tìm thấy {count} mã"
+    },
+    "none": "Không tìm thấy mã",
+    "unlisted": "Chưa liệt kê được mã nào",
+    "where": "trong {name}, sau {time}.",
+    "whereSized": "trong {name}, {width} × {height} pixel, sau {time}.",
+    "stopped": "trong {name}, nhưng lượt quét dừng trước khi xong, nên có thể trong ảnh vẫn còn mã.",
+    "maybeMore": "Có thể trong ảnh còn mã khác.",
+    "next": {
+      "title": "Bước tiếp theo",
+      "frame": "Chế độ Nhanh nhất không thử mọi cách.",
+      "fast": "Chế độ Nhanh không thử mọi cách.",
+      "thorough": "Dùng chế độ Quét kỹ",
+      "closer": "Hãy chụp gần hơn, thẳng góc, không bị lóa và giữ phần lề trống quanh mã.",
+      "another": "Chọn ảnh khác",
+      "guide": "Đọc trong hướng dẫn: ",
+      "guideName": "Mã không quét được? Kiểm tra bốn điểm",
+      "guideEnd": ".",
+      "sample": "Xem kết quả quét một ảnh có hai mã.",
+      "scan": "Quét {name}"
+    },
+    "kinds": {
+      "url": "Địa chỉ web",
+      "wifi": "Mạng Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Mã số dùng nội bộ",
+      "product": "Mã số sản phẩm",
+      "gs1": "Dữ liệu GS1",
+      "contact": "Liên hệ",
+      "event": "Sự kiện trên lịch",
+      "email": "Email",
+      "sms": "Tin nhắn SMS",
+      "tel": "Số điện thoại",
+      "geo": "Vị trí",
+      "payment": "Địa chỉ thanh toán",
+      "text": "Văn bản",
+      "none": "Không có văn bản"
+    },
+    "fields": {
+      "network": "Mạng",
+      "password": "Mật khẩu",
+      "security": "Bảo mật",
+      "hidden": "Mạng ẩn",
+      "yes": "có",
+      "gtin": "GTIN",
+      "check": "Kiểm tra",
+      "name": "Tên",
+      "phone": "Điện thoại",
+      "email": "Email",
+      "address": "Địa chỉ",
+      "to": "Đến",
+      "subject": "Chủ đề",
+      "message": "Nội dung",
+      "number": "Số",
+      "latitude": "Vĩ độ",
+      "longitude": "Kinh độ",
+      "scheme": "Loại",
+      "amount": "Số tiền"
+    },
+    "elements": {
+      "10": "Số lô",
+      "11": "Sản xuất (năm, tháng, ngày)",
+      "15": "Tốt nhất trước (năm, tháng, ngày)",
+      "17": "Hết hạn (năm, tháng, ngày)",
+      "21": "Số sê-ri"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Mã số này chỉ là duy nhất trong một khu vực.",
+      "company": "Mã số này chỉ là duy nhất trong một công ty."
+    },
+    "places": {
+      "other": "Ở {count} vị trí trên ảnh."
+    },
+    "noText": "Mã này không chứa văn bản.",
+    "line": "Đường kẻ trên ảnh là nơi trình quét đọc ngang qua các vạch.",
+    "dots": "Các chấm trên ảnh là những điểm trình quét đo được. Chưa xác nhận được cạnh của mã này.",
+    "tag": "Mã {code}: đến thẻ của mã",
+    "open": "Mở {host}",
+    "newTab": " trong thẻ mới",
+    "quality": "Chất lượng quét: {value} trên 100, {grade}",
+    "grades": {
+      "excellent": "rất tốt",
+      "good": "tốt",
+      "acceptable": "đạt",
+      "fair": "trung bình",
+      "poor": "kém"
+    },
+    "copy": "Sao chép",
+    "copyAll": "Sao chép tất cả",
+    "copied": "Đã sao chép",
+    "notCopied": "Chưa sao chép",
+    "copyRefused": "Trình duyệt không cho sao chép. Văn bản đã được chọn: hãy sao chép bằng bàn phím.",
+    "copies": {
+      "text": " văn bản",
+      "code": " văn bản của mã {number}",
+      "network": " tên mạng",
+      "password": " mật khẩu",
+      "install": " lệnh cài đặt",
+      "snippet": " đoạn mã ví dụ"
+    },
+    "saidCopied": {
+      "text": "Đã sao chép văn bản.",
+      "code": "Đã sao chép văn bản của mã {number}.",
+      "network": "Đã sao chép tên mạng.",
+      "password": "Đã sao chép mật khẩu.",
+      "install": "Đã sao chép lệnh cài đặt.",
+      "snippet": "Đã sao chép đoạn mã ví dụ."
+    },
+    "chosenAlt": "Ảnh đã chọn, {name}",
+    "pasted": "ảnh vừa dán",
+    "clipboardEmpty": "Khay nhớ tạm không có ảnh. Hãy sao chép một ảnh rồi dán vào đây.",
+    "clipboardRefused": "Trình duyệt không cho truy cập khay nhớ tạm. Hãy nhấn Ctrl+V, hoặc ⌘V trên máy Mac.",
+    "tooLarge": "Ảnh này quá lớn",
+    "tooLargeHint": "{name} lớn hơn 32 MiB. Hãy chọn ảnh nhỏ hơn.",
+    "fileUnread": "Không đọc được tệp",
+    "fileUnreadHint": "Không đọc được {name}. Hãy chọn lại tệp.",
+    "pictureUnread": "Ảnh chưa tải được",
+    "pictureUnreadHint": "Chưa quét gì cả, vì {cause}. Hãy tải lại trang để thử lại, hoặc chọn ảnh của bạn.",
+    "causes": {
+      "unreachable": "không truy cập được địa chỉ của ảnh",
+      "status": "máy chủ trả về HTTP {status}",
+      "type": "máy chủ không gửi ảnh",
+      "changed": "máy chủ gửi một tệp khác thay cho ảnh"
+    },
+    "notLoaded": "Trình quét chưa tải được",
+    "notLoadedHint": "Chưa quét gì cả. Hãy tải lại trang để thử lại.",
+    "noWorker": "Worker của trình quét không khởi động.",
+    "refused": "Không thể quét tệp này",
+    "refusals": {
+      "QRS-001": "{name} không phải là ảnh mà trình quét đọc được. Hãy chọn tệp PNG, JPEG, WebP hoặc GIF. ({code})",
+      "QRS-002": "{name} quá rộng hoặc quá cao so với giới hạn của trình quét. Hãy chọn ảnh nhỏ hơn. ({code})",
+      "QRS-003": "{name} có quá nhiều pixel so với giới hạn của trình quét. Hãy chọn ảnh nhỏ hơn. ({code})"
+    },
+    "refusedOther": "{name} bị từ chối: {message} ({code})",
+    "fault": "Trình quét đã dừng",
+    "faultHint": "Trình quét dừng khi đang quét {name}. Hãy tải lại trang trước khi quét tiếp. ({message})",
+    "comparing": "Đang quét {name} ở từng chế độ…",
+    "compareNone": "không có",
+    "compared": "Các mã đọc được trong {name} và thời gian của mỗi lượt quét trên thiết bị này.",
+    "compareStopped": "So sánh bị dừng: {message}"
+  }
+}

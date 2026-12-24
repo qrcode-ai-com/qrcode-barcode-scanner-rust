@@ -1,0 +1,52 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">在 Canva <span class="whole">掃描二維碼</span></h1>
+<p class="lead">要在 Canva 掃描二維碼，只需在設計中選取圖片。應用程式也會一併讀取標籤上的條碼，並與您的產品編號比對。</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">觀看 24 秒影片（英文）</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide-zh-hk.jpg" width="1200" height="675" alt="從上方俯瞰的灰綠色包裹，周圍放着甜柿、一罐茶葉和轉紅的葉子。標籤上有深紅色二維碼和 STOCK-4827 條碼。">
+<figcaption>範例使用的包裹。</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">掃描範例圖片</h2>
+<p><strong lang="en">QR Barcode Scanner</strong> 應用程式正由 Canva 審查。在公開之前，您需要有預覽版的使用權限，才能在編輯器中照着這些步驟操作。按鈕目前為英文。</p>
+<ol class="guide-steps">
+<li><strong>放入圖片。</strong>下載<a href="{{parcel.original}}">包裹相片</a>，加入 Canva 設計，然後在頁面上按一下這張圖片。</li>
+<li><strong>輸入預期文字。</strong>開啟 <strong lang="en">QR Barcode Scanner</strong>，選擇 <strong lang="en">Full</strong> 模式，並在 <strong lang="en">Expected text</strong>（預期文字）輸入 <code>STOCK-4827</code>。</li>
+<li><strong>讀取兩個碼。</strong>按一下 <strong lang="en">Scan selected image</strong>（掃描選取的圖片）。面板會列出每個碼的格式和文字，並與您輸入的內容逐字比對。</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">掃描結果</h2>
+<p>預期文字：<code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">相符（<span lang="en">Matches</span>）</span></dd>
+<dt>QR Code</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">不同（<span lang="en">Differs</span>）</span></dd>
+</dl>
+<p>條碼與產品編號相符。二維碼的內容是連結，所以結果不同是正常的。面板只會顯示網址，不會開啟。</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">讀取的是哪一張圖片？</h2>
+<p>應用程式會以完整解析度讀取原始檔案，因此被您裁掉的碼仍可能出現在結果中。濾鏡和疊在圖片上的元素則不會列入。</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">付印前先檢查設計</h2>
+<p>如果要檢查的是二維碼而不是產品編號，請把正確的網址貼到 <strong lang="en">Expected text</strong>，再掃描一次。只要有一個字母不同，結果就會是 <strong lang="en">Differs</strong>。</p>
+<p>裁切、陰影或蓋在碼上的元素有沒有影響，要在完成的頁面上確認：請匯出頁面，再掃描匯出的檔案。最後，以實際尺寸試印一張，用手機掃描看看。</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">製作碼，再讀一次</h2>
+<ul>
+<li>用於設計：<a href="https://qrcode-ai.com/zh-HK/qr-code-generator">製作二維碼</a>或<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8">製作條碼</a></li>
+<li>在瀏覽器中：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">網上掃描二維碼</a>或<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">網上掃描條碼</a></li>
+<li>用手機檢查印好的標籤：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">二維碼掃描器 App</a> 和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">條碼掃描器 App</a></li>
+<li>其他工具的教學：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">二維碼</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">條碼</a></li>
+</ul>
+<p>還有問題嗎？<a href="/zh-hk/scan-qr-code-help/">說明頁面</a>也介紹 Adobe Express 和 Photoshop。如果您不使用 Canva，可以在瀏覽器或自己的應用程式中<a href="/zh-hk/install-qr-code-scanner/">安裝掃描器</a>。</p>
+</section>

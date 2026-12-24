@@ -1,12 +1,19 @@
 <p align="center">
-  <a href="../../README.md">English</a> · <b>Français</b> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.it.md">Italiano</a> · <a href="README.ja.md">日本語</a>
+  <a href="../../README.md">English</a>&nbsp;· <b>Français</b>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ru.md">Русский</a>&nbsp;· <a href="README.ar.md">العربية</a>
 </p>
+
+<details align="center">
+<summary>Autres langues</summary>
+<p align="center">
+  <a href="README.af.md">Afrikaans</a>&nbsp;· <a href="README.ms.md">Bahasa&nbsp;Melayu</a>&nbsp;· <a href="README.ca.md">Català</a>&nbsp;· <a href="README.cs.md">Čeština</a>&nbsp;· <a href="README.da.md">Dansk</a>&nbsp;· <a href="README.is.md">Íslenska</a>&nbsp;· <a href="README.lt.md">Lietuvių</a>&nbsp;· <a href="README.hu.md">Magyar</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.nb.md">Norsk&nbsp;bokmål</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.ro.md">Română</a>&nbsp;· <a href="README.sk.md">Slovenčina</a>&nbsp;· <a href="README.sl.md">Slovenščina</a>&nbsp;· <a href="README.sr.md">Srpski</a>&nbsp;· <a href="README.fi.md">Suomi</a>&nbsp;· <a href="README.sv.md">Svenska</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.el.md">Ελληνικά</a>&nbsp;· <a href="README.bg.md">Български</a>&nbsp;· <a href="README.uk.md">Українська</a>&nbsp;· <a href="README.he.md">עברית</a>&nbsp;· <a href="README.hi.md">हिन्दी</a>&nbsp;· <a href="README.ta.md">தமிழ்</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>
+</p>
+</details>
 
 <p align="center">
   <a href="https://qrcode-ai.com/fr-FR">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-dark.webp?v=ddaaee31dd6f">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-light.webp?v=28be6258a19a" alt="Un seul moteur écrit en Rust lit le QR code d’une affiche de concert, le code-barres EAN-13 d’une canette et le code Aztec d’une carte d’embarquement, pour Rust, Node.js, le navigateur, Python, Go, PHP et la ligne de commande" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-dark.webp?v=9d72f3796d4f">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fr-light.webp?v=22784a250030" alt="Un seul moteur écrit en Rust lit le QR code d’une affiche de concert, le code-barres EAN-13 d’une canette et le code Aztec d’une carte d’embarquement, pour Rust, Node.js, le navigateur, Python, Go, PHP et la ligne de commande" width="100%">
     </picture>
   </a>
 </p>
@@ -30,37 +37,37 @@ Un scanner QR code open source, à installer sur votre ordinateur ou à intégre
 ## Démarrage rapide
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Un colis jaune fermé par un ruban bleu. Son étiquette porte un QR code bleu nuit sur fond jaune et, dessous, un long code-barres" width="100%"></a>
+  <a href="../assets/scenes/fr/parcel.jpg"><img src="../assets/scenes/fr/parcel.jpg" alt="Un colis vert vu de dessus, entouré de poires et de noix. Son étiquette porte un QR code vert foncé sur fond vert clair et, dessous, un long code-barres" width="100%"></a>
 </p>
 
-Sur l’étiquette de ce colis de citrons, il y a un QR code et un code-barres. Installez `qrscan` avec Homebrew, sur macOS ou Linux ([Windows et autres systèmes](#ligne-de-commande)), puis lisez la photo :
+Sur l’étiquette de ce colis de poires et de noix, il y a un QR code et un code-barres. Installez `qrscan` avec Homebrew, sur macOS ou Linux ([Windows et autres systèmes](#ligne-de-commande)), puis lisez la photo :
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Une seule lecture donne les deux codes, le lien du QR code et la référence du code-barres :
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/fr-FR"]
 ["code128","STOCK-4827"]
 ```
 
 [`jq`](https://jqlang.org) choisit ici deux champs du rapport. Sans lui, `qrscan parcel.jpg` écrit tout le rapport en JSON, avec la position de chaque code dans la photo, et `qrscan parcel.jpg --pretty` en donne un résumé à lire.
 
-Rien à installer pour essayer : cette [page de démonstration](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (en anglais) lit vos images dans le navigateur, avec le même moteur.
+Rien à installer pour essayer : cette [page de démonstration](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fr/) lit vos images dans le navigateur, avec le même moteur.
 
 ## Exemples en photo
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Une table de marché vue de dessus : citrons verts, basilic, asperges, trois étiquettes et un ticket de caisse, avec cinq codes imprimés" width="100%"></a>
+      <a href="../assets/scenes/fr/market.jpg"><img src="../assets/scenes/fr/market.jpg" alt="Une nappe de marché couleur abricot vue de dessus : abricots, courgettes, thym, fromages de chèvre, trois étiquettes et un ticket de caisse, avec cinq codes imprimés" width="100%"></a>
       <p><b>Plusieurs codes à la fois</b><br>Trois étiquettes et un ticket de caisse, cinq codes, cinq formats :</p>
-      <p>QR code : <code>https://qrcode-ai.com</code><br>EAN-13 : <code>2400612002405</code><br>Data Matrix : <code>CRATE-07</code><br>Code 128 : <code>48120612</code><br>Aztec : <code>PAID 14.50</code>, « payé 14,50 »</p>
+      <p>QR code : <code>https://qrcode-ai.com/fr-FR</code><br>EAN-13 : <code>2400612002405</code><br>Data Matrix : <code>CAGETTE-07</code><br>Code 128 : <code>48120612</code><br>Aztec : <code>PAYE 14,50</code></p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Une affiche pâlie sur un mur violet : le QR code n’est plus que mauve clair sur crème" width="100%"></a>
@@ -84,7 +91,7 @@ Rien à installer pour essayer : cette [page de démonstration](https://qrcode-
 Pour lire vous-même la photo du marché, retirez la limite de temps avec `--budget-ms 0` :
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
@@ -189,6 +196,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 
 Go et PHP pilotent la commande `qrscan`, à installer d’abord. Pour Android, ajoutez le dépôt `https://jitpack.io` à Gradle. Pour Flutter, Android et iOS, le [guide de choix](../guides/choosing-a-surface.mdx) (en anglais) dit sur quels systèmes chaque paquet a été essayé.
 
+Pour partir de votre langage, ouvrez la page en français du [SDK scanner QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/sdk) ou celle du [SDK scanner code-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/sdk) : chacune présente les paquets un par un, avec un premier exemple de code.
+
 ### Éditeurs, navigateur et automatisation
 
 | Où | Ce que vous y faites |
@@ -286,6 +295,8 @@ Ce moteur a été écrit pour QR Code AI. Pour lire un code tout de suite, ouvre
 Ce projet lit les codes, il n’en fabrique pas. Pour cela, vous pouvez [créer un QR code](https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code) avec votre logo et vos couleurs, ou passer par le [générateur de codes-barres](https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres) pour un EAN-13, un UPC-A, un Code 128 ou un Data Matrix. Des guides en français expliquent comment brancher la [lecture des QR codes](https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations) et la [lecture des codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations) dans vos outils, et le reste est sur [qrcode-ai.com](https://qrcode-ai.com/fr-FR).
 
 ## Documentation, aide et licence
+
+Un guide court existe en français : [scanner un QR code ou un code-barres dans une photo](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/fr).
 
 La documentation détaillée est en anglais : le [guide et ses tutoriels](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), la [commande `qrscan`](../api/cli.mdx), les pages [Node.js](../api/node.mdx), [navigateur](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) et [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), le [rapport champ par champ](../api/report.mdx) et la [comparaison avec d’autres lecteurs](../comparison.mdx).
 

@@ -1,0 +1,155 @@
+<h1>Barkod okuyucu ve QR kod okuyucu kurulumu</h1>
+<p class="lead">Bu açık kaynaklı barkod okuyucu ve QR kod okuyucu tek komutla, ücretsiz kurulur.
+Bilgisayarınıza, programlama dilinize ya da aracınıza uygun satırı seçin. Motor her yerde aynıdır ve aksi
+belirtilmedikçe görselleriniz makinenizde kalır. Hiçbir şey kurmadan tek bir kod okutmak için
+<a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu">çevrimiçi QR kod okuyucuyu</a> ya da
+<a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu">çevrimiçi barkod okuyucuyu</a> açın.</p>
+
+<h2 id="command-line">Komut satırı: macOS, Linux ve Windows</h2>
+<p>Bu paketler <code>qrscan</code> komutunu kurar. Komut bir görseli okur ve her kodun biçimini ve metnini
+içeren bir JSON raporu yazdırır. Bağlantı verilen sayfalar İngilizcedir.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew (macOS ve Linux)</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop (Windows)</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey (Windows)</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix ve NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux (AUR)</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">Debian ve Ubuntu paketleri</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora (COPR)</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage (güncel tüm Linux dağıtımları)</a>Dosyayı <code>chmod +x</code> ile çalıştırılabilir yapın, sonra başlatın</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux (Android)</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo (kaynak koddan)</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer (WebAssembly modülü)</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Her sistemin arşivleri ve sağlama toplamları
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">sürümler
+sayfasındadır</a> (İngilizce).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (İngilizce),
+bu depoların bazılarında bugün hangi sürümün bulunduğunu gösterir. Seçenekleri iki Türkçe kılavuz anlatır:
+<a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/cli">terminalde QR kod okuma</a> ve
+<a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/cli">terminalde barkod okuma</a>.</p>
+
+<h3 id="first-scan">Kurulumu bir fotoğrafla deneyin</h3>
+<p>İndirilen fotoğrafta, etiketinde iki kod bulunan bir koli var. Komutun sonundaki <code>jq</code>, her kodun
+yalnızca biçimini ve metnini bırakır.</p>
+<pre tabindex="0" aria-label="Koli fotoğrafını tarayan komutlar ve sonucu"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>İlk komutun indirdiği fotoğraf.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Konteyner imajları</h2>
+<p>İmaj, başka bir şey kurmadan <code>qrscan</code> komutunu Linux AMD64 ve ARM64 üzerinde çalıştırır. Üç
+kayıt defteri de aynı imajı sunar; sunucularınızın zaten kullandığını seçin. Sayfaları İngilizcedir.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>Görselleri HTTP üzerinden alan bir hizmet için
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP
+imajını</a> kullanın (sayfa İngilizce). <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/docker">Türkçe
+Docker kılavuzu</a>, bir klasörün nasıl bağlanacağını ve raporun nasıl okunacağını gösterir.</p>
+
+<h2 id="libraries">Kodunuz için kitaplıklar</h2>
+<p>Her kitaplık motoru içerir ya da aynı makinede çağırır. Uygulamanız görselleri hiçbir sunucuya bağlanmadan
+okur. Paket sayfaları İngilizcedir.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">Tarayıcıda JavaScript</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno (JSR)</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">iOS ve macOS için Swift</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Android için Kotlin (JitPack)</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# ve .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Go ve PHP paketleri <code>qrscan</code> komutunu çağırır; önce onu kurun. Bir web sayfası, tarayıcı
+paketini derleme adımı olmadan
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+ya da
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>
+üzerinden yükleyebilir (İngilizce).</p>
+
+<h2 id="agents">Yapay zekâ ajanları</h2>
+<p>MCP sunucusu veya beceri ile yapay zekâ asistanı, bilgisayarınızda kayıtlı bir görselin kodlarını okur.
+Bağlantı verilen sayfalar İngilizcedir.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP sunucusu</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Tüm kodlama ajanları için beceri</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Beceri (Tessl)</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Gemini CLI uzantısı</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Uygulamalar, editörler ve otomasyonlar</h2>
+<p>Bu sürümler ilgili aracın mağazasından kurulur. <a href="/tr/#integrations">Ana sayfa</a> her birini
+tanıtır ve hangilerinin hâlâ incelemede olduğunu söyler.</p>
+<ul>
+<li>Tarayıcı: <a href="https://addons.mozilla.org/tr/firefox/addon/qr-code-barcode-scanner/">Firefox
+eklentisi</a></li>
+<li>Web sitesi: <a href="https://tr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress
+eklentisi</a> (açıklaması İngilizce) ve
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla modülü</a></li>
+<li>Editör veya not defteri, İngilizce:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> ve
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Otomasyon, İngilizce:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Yapay zekâ görselleri, İngilizce:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">ComfyUI
+düğümleri</a></li>
+</ul>
+
+<h2 id="try">Kurmadan önce deneyin</h2>
+<ul>
+<li>Tarayıcınızda: <a {{demo}}>okuma motorunun demosu</a>{{demo.note}} ve
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+üzerinde açık kodu (İngilizce)</li>
+<li>Not defterinde:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> veya
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(İngilizce)</li>
+<li>Hazır bir sayfada:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>
+veya <a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (İngilizce)</li>
+</ul>
+<p>Deneme kodu hazırlamak için <a href="https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma">QR kod
+oluşturun</a> ya da <a href="https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma">barkod oluşturun</a>,
+yazdığınız metni saklayın ve okuma sonucuyla karşılaştırın. Basılmış bir kod için ücretsiz
+<a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app">QR kod uygulaması</a> ve
+<a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/app">barkod uygulaması</a> iPhone ve Android’de çalışır.
+Diğer kılavuzlar okuyucunun araçlarınızda nasıl kullanıldığını gösterir:
+<a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations">QR kodlar</a> ve
+<a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations">barkodlar</a>.</p>
+
+<h2 id="problems">Kurulum başarısız olursa</h2>
+<ul>
+<li><strong>Komut bulunamıyor:</strong> PATH değişkeninin yeniden okunması için yeni bir terminal açın.</li>
+<li><strong>macOS indirilen arşivi engelliyor:</strong> <span class="whole">SHA-256</span> değerini sürümler
+sayfasındakiyle karşılaştırın, ardından arşivin klasöründe <code>xattr -d com.apple.quarantine qrscan</code>
+komutunu çalıştırın. Homebrew ile bu adım gerekmez.</li>
+<li><strong>Termux paketi bulamıyor:</strong> önce <code>pkg install tur-repo</code> komutunu çalıştırın.</li>
+<li><strong>Go veya PHP <code>qrscan</code> komutunu bulamıyor:</strong> <a href="#command-line">komut satırı
+paketlerinden</a> birini kurun.</li>
+<li><strong>Hiç kod bulunamıyor:</strong> yukarıdaki koli fotoğrafını deneyin, sonra
+<a href="/tr/qr-kod-okutma-yardim/#scan-tips">okutma ipuçlarını</a> okuyun.</li>
+</ul>
+<p>Diğer konular için <a href="/tr/qr-kod-okutma-yardim/#issues">soru sorun ya da sorunu bildirin</a>.</p>

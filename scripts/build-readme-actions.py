@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
+from readme_languages import language_line
 from readme_prose import canonical_links
 from readme_actions import (DEFAULT_ASK, PROVIDERS, action_block, badge_svg, brand_logo, file_access, insert_actions,
                             mcp_links, question, strip_actions)
@@ -51,6 +52,19 @@ STAGED_AS_README = ('distribution/publisher/REPOSITORY.md',)
 # Notebooks a host opens as their page (Colab, Binder, Kaggle): the block goes in the first cell,
 # which shows the notebook's title. Their code cells and outputs are never touched.
 NOTEBOOKS = ('examples/notebooks/scan-images.ipynb', 'examples/kaggle/qrcode-barcode-scanner-demo.ipynb')
+
+
+# Pages a registry, a store or a marketplace shows on its own, away from the repository and its line of
+# languages: they lead to the front page in the reader's language. GS1 rules have no translated page.
+SHOWN_ALONE = ('crates/', 'bindings/', 'integrations/', 'distribution/docker/', 'distribution/http/',
+               'distribution/mcpb/', 'distribution/jsr/', 'distribution/npm/', 'distribution/wasmer/',
+               'distribution/glama/', 'distribution/artifacthub/')
+NOT_THE_SCANNER = ('crates/qrcode-ai-gs1/',)
+
+
+def languages_of(path):
+    return (language_line() if path.startswith(SHOWN_ALONE) and not path.startswith(NOT_THE_SCANNER)
+            and '/example' not in path else '')
 
 
 def maintained_readmes():
@@ -105,11 +119,12 @@ def outputs():
         block = action_block(prompt_of(path, text), mcp_links(config) if config else (),
                              file_access(config['args'][2].rsplit('@', 1)[1]) if config else '', markdown_only=path in MARKDOWN_ONLY | TEXT_LINKS,
                              text_links=path in TEXT_LINKS | GALLERY_IMAGES, floated=path in BLOCK_IMAGES,
-                             line_breaks=path in GALLERY_IMAGES)
+                             line_breaks=path in GALLERY_IMAGES, languages=languages_of(path))
         result[path] = insert_actions(text, block)
     for path in LISTINGS:
         text = (ROOT / path).read_text()
-        result[path] = insert_actions(text, action_block(prompt_of(path, text), markdown_only=True))
+        result[path] = insert_actions(text, action_block(prompt_of(path, text), markdown_only=True,
+                                                         languages=languages_of(path)))
     for path in NOTEBOOKS:
         notebook = json.loads((ROOT / path).read_text())
         first = notebook['cells'][0]

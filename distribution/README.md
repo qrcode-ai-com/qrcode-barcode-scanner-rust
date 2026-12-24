@@ -458,6 +458,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.1 | Windows x64 |
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1) | 0.14.1-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.1-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
+| [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.14.1-2 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1) | 0.14.1-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.1) | 0.14.1 | Linux x86_64 and aarch64, with any C library or none |
 | [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.14.1 | Any machine that runs Wasmer, as a WebAssembly module |
@@ -492,9 +493,16 @@ public 0.14.1 recipe signed out at AUR commit `0005948`, built and installed the
 package it describes, read both codes in all three profiles, and removed it.
 The same recipe built and read both codes in an Arch Linux ARM aarch64 container.
 
-On Fedora 44, install the RPM for your architecture from the
-[RPM release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1).
-The [Fedora page](rpm/README.md) gives the exact command and says how to rebuild the file.
+On Fedora, install it from the [COPR project](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/):
+
+```sh
+sudo dnf copr enable thibautmelen/qrcode-barcode-scanner
+sudo dnf install qrcode-barcode-scanner
+```
+
+The [Fedora page](rpm/README.md) also gives the RPM files of the
+[release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1)
+and says how to rebuild them.
 
 On any other Linux system, the
 [AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.1)

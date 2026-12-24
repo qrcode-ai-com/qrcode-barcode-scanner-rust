@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Thùng chôm chôm và măng cụt sẵn sàng gửi đi",
+      "alt": "Kiện hàng màu ngọc lam nhìn từ trên xuống, đặt trên bàn gỗ màu ngọc lam: nhãn trắng có mã QR tím đậm trên nền tím nhạt và một mã vạch dài. Xung quanh là chôm chôm đỏ, măng cụt tím sẫm, một quả bổ đôi, và tàu lá chuối đọng nước.",
+      "dominant_color": "#32a6a0",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292164,
+        "sha256": "eccb4d7ca068aa12afc7ec20002aba9006bbc0cbca3d2d9cb40df9d6adc755ef"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24306,
+        "sha256": "815950419a401d1afdb40d0c8c1a16cf0cdeb54237051e01e8a2a10239240574"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/vi-VN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 729.6981,
+                "y": 247.82852
+              },
+              {
+                "x": 1041.6769,
+                "y": 221.58391
+              },
+              {
+                "x": 1074.3109,
+                "y": 536.9591
+              },
+              {
+                "x": 757.07227,
+                "y": 561.073
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 390.0,
+                "y": 705.5
+              },
+              {
+                "x": 915.0,
+                "y": 705.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Áp phích đêm nhạc trong sân vườn",
+      "alt": "Áp phích đêm nhạc đóng khung trên bức tường vàng, dưới ánh đèn nhỏ: vầng trăng đỏ son sau những lá tre vàng kiểu tranh sơn mài, tên Ondaluna và mã QR lớn để mua vé. Bên trái là khoảng sân sau mưa với lá chuối, dây đèn, ghế gỗ và một chiếc xe máy cũ.",
+      "dominant_color": "#df8b06",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294849,
+        "sha256": "a84f67c83f6f2819f26fcdc770a765c2fe39b7e6296580e7a2d68432053dc6e2"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24346,
+        "sha256": "e656d532cddbbf0033b0bbda33829e2258e27a084a9a91db96815c0e1cf1a6db"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/vi-VN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1059.7205,
+                "y": 612.6423
+              },
+              {
+                "x": 1373.2126,
+                "y": 612.25446
+              },
+              {
+                "x": 1374.1237,
+                "y": 928.43774
+              },
+              {
+                "x": 1059.289,
+                "y": 925.80005
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Thẻ thực đơn ở quán cà phê sân vườn",
+      "alt": "Thẻ để bàn màu hồng với mã QR lớn màu đậm trên bàn gỗ xanh lá, bên cạnh ly cà phê sữa đá, phin nhôm và bánh nếp gói lá chuối. Trên thẻ ghi “Cà phê ngon, ngày mới vui.” và “Quét mã xem thực đơn”.",
+      "dominant_color": "#698455",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294377,
+        "sha256": "7ad0b58ef42366387c3b3931244fb6656a90ee18b8ac7a9c8c05bd8c2d829d39"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24326,
+        "sha256": "0639cb90fad8b6b590e9169e3d7e58fcd9355972ec889862b291e4184c528204"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/vi-VN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 207.0955,
+                "y": 314.91653
+              },
+              {
+                "x": 614.76636,
+                "y": 311.79816
+              },
+              {
+                "x": 624.29285,
+                "y": 713.1873
+              },
+              {
+                "x": 215.3165,
+                "y": 731.36676
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Năm mã trên tấm khăn chợ màu hồng",
+      "alt": "Tấm khăn chợ màu hồng tươi nhìn từ trên xuống, có chanh, chuối cau, ngò rí, sả, ớt hiểm, măng cụt và hành tím quanh năm mã: mã vạch trên nhãn chanh, mã QR trên bảng “Bún bò hôm nay”, Data Matrix trên thẻ sả màu xanh dương, mã vạch thứ hai và mã Aztec trên hóa đơn 68.000đ.",
+      "dominant_color": "#e01e6d",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291838,
+        "sha256": "6c65045623e6f6c920e7513263a10984a283aa52e11d01b1bf95130898780338"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23842,
+        "sha256": "4d9d6536fa9de8b102f9f3e960ea95baf6caade97baf72425367ee0f6f64d667"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/vi-VN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1041.2268,
+                "y": 350.2774
+              },
+              {
+                "x": 1334.6425,
+                "y": 350.22183
+              },
+              {
+                "x": 1336.6394,
+                "y": 646.20905
+              },
+              {
+                "x": 1040.9415,
+                "y": 645.79803
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 471.0,
+                "y": 254.5
+              },
+              {
+                "x": 890.0,
+                "y": 254.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "THUNG-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 694.8732,
+                "y": 586.38666
+              },
+              {
+                "x": 902.33185,
+                "y": 585.53687
+              },
+              {
+                "x": 900.6092,
+                "y": 791.81396
+              },
+              {
+                "x": 694.8429,
+                "y": 793.11206
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 116.0,
+                "y": 562.5
+              },
+              {
+                "x": 331.0,
+                "y": 562.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "DA TRA 68.000",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 324.1812,
+                "y": 905.47974
+              },
+              {
+                "x": 122.60544,
+                "y": 905.2634
+              },
+              {
+                "x": 124.06847,
+                "y": 702.26965
+              },
+              {
+                "x": 327.12424,
+                "y": 704.53796
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

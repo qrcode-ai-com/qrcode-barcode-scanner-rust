@@ -353,8 +353,9 @@ function frameOfBars(image, [start, end], width, height) {
 // Each place the scanner measured: four corners for a 2D code. For a barcode, the frame around the
 // bars it crossed, or the line alone when the picture does not show where they end.
 // A code without a measured place has a card and no outline. tags is the layer of the numbers, one
-// button per place, shown when there are several codes.
-function drawOutlines(svg, tags, image, detections, orientation, isMatrix) {
+// button per place, shown when there are several codes, and nameOf(code) is what a screen reader says
+// of it.
+function drawOutlines(svg, tags, image, detections, orientation, isMatrix, nameOf) {
   const { naturalWidth: width, naturalHeight: height } = image;
   clearOutlines(svg, tags);
   if (!width || !height) return;
@@ -401,7 +402,7 @@ function drawOutlines(svg, tags, image, detections, orientation, isMatrix) {
         group.append(node('path', { class: 'ends', d: at }));
       }
       svg.append(group);
-      if (detections.length > 1) tags.append(numberTag(code, kind, points, width, height));
+      if (detections.length > 1) tags.append(numberTag(code, nameOf(code), kind, points, width, height));
     }
   });
 }
@@ -426,7 +427,7 @@ function standClear(points, kind, width) {
 
 // The number of a code, clear of the code itself: past its highest left corner, seen from its
 // middle, and never outside the image.
-function numberTag(code, kind, points, width, height) {
+function numberTag(code, name, kind, points, width, height) {
   const middle = [0, 1].map((axis) => points.reduce((sum, point) => sum + point[axis], 0) / points.length);
   const corner = [...points].sort((one, other) => (one[0] + one[1]) - (other[0] + other[1]))[0];
   const length = Math.hypot(corner[0] - middle[0], corner[1] - middle[1]) || 1;
@@ -435,7 +436,7 @@ function numberTag(code, kind, points, width, height) {
   tag.className = `tag ${kind}`;
   tag.dataset.code = code;
   tag.textContent = code;
-  tag.setAttribute('aria-label', `Code ${code}: go to its card`);
+  tag.setAttribute('aria-label', name);
   ['left', 'top'].forEach((side, axis) => {
     const at = corner[axis] / (axis === 0 ? width : height) * 100;
     const away = (corner[axis] - middle[axis]) / length * 1.3;
@@ -496,41 +497,18 @@ function colourOf(image) {
 
 // The page around the scanner: the gallery, the picture with its outlines, one card per code.
 //
-// It knows nothing of where the engine and the pictures come from. The caller hands it both, so the
-// same file runs in the Vite example and, joined to another loader, in the CodePen demo.
+// It knows nothing of where the engine and the pictures come from, nor of the language of the page.
+// The caller hands it all three, so the same file runs in the Vite example, in each of its languages,
+// and, joined to another loader, in the CodePen demo.
 //
 // Three rules hold everywhere below. Decoded text is written as text, never as markup. A decoded
 // address opens only when the visitor presses Open, and only when the whole text is one http or
 // https address. A card shows the fields the report states and adds no meaning of its own.
 
-// The names people know the formats by. A format that is not listed shows the report's own name.
-const FORMATS = {
-  qr_code: 'QR Code', micro_qr_code: 'Micro QR', rectangular_micro_qr_code: 'rMQR',
-  data_matrix: 'Data Matrix', aztec: 'Aztec', pdf417: 'PDF417', maxi_code: 'MaxiCode',
-  ean13: 'EAN-13', ean8: 'EAN-8', upc_a: 'UPC-A', upc_e: 'UPC-E', code128: 'Code 128',
-  code39: 'Code 39', code93: 'Code 93', codabar: 'Codabar', itf: 'ITF', telepen: 'Telepen',
-  data_bar: 'GS1 DataBar', data_bar_limited: 'GS1 DataBar Limited',
-  data_bar_expanded: 'GS1 DataBar Expanded',
-};
 const MATRIX = ['qr_code', 'micro_qr_code', 'rectangular_micro_qr_code', 'data_matrix', 'aztec',
   'pdf417', 'maxi_code'];
 
-// The three profiles of the package, in plain words, from the lightest search to the deepest.
-const PROFILES = {
-  frame: ['Quick', 'The lightest search, made for camera images.'],
-  fast: ['Normal', 'Searches more than Quick and scores the first code.'],
-  full: ['Thorough', 'Searches the most and scores the first code.'],
-};
-
-// The inputs a visitor can put right, by error code: what is wrong with the file, then what to do.
-const REFUSED = {
-  'QRS-001': 'is not an image the scanner can read. Choose a PNG, JPEG, WebP or GIF file.',
-  'QRS-002': 'is too wide or too high for the scanner. Choose a smaller image.',
-  'QRS-003': 'has too many pixels for the scanner. Choose a smaller image.',
-};
 const MAX_BYTES = 32 * 1024 * 1024;
-// The page of the guide for an image that gave no code.
-const GUIDE = 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning';
 
 // An empty image of the size of the small pictures.
 const NO_PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='320'/%3E";
@@ -567,10 +545,6 @@ function icon(name) {
   return svg;
 }
 
-// What a mark on the picture is, when it is not the edge of the code.
-const SHAPES = [['line', 'The line on the picture is where the scanner read across the bars.'],
-  ['dots', 'The dots on the picture are the points the scanner measured. It could not confirm the edge of this code.']];
-
 function emptyCard() {
   const card = element('li', 'card empty');
   card.setAttribute('aria-hidden', 'true');
@@ -580,8 +554,8 @@ function emptyCard() {
 const record = (value) => (value !== null && typeof value === 'object' ? value : {});
 const list = (value) => (Array.isArray(value) ? value : []);
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const duration = (ms) => (ms < 1000 ? `${Math.round(ms)}\u00a0ms` : `${(ms / 1000).toFixed(1)}\u00a0s`);
-const plural = (count) => (count === 1 ? '1 code' : `${count} codes`);
+// A text with its {names} filled in. What goes in is never read as part of the text.
+const filled = (text, values) => text.replace(/\{(\w+)\}/g, (whole, name) => String(values[name] ?? whole));
 
 // The address of a decoded text that is one whole http or https address, and nothing else.
 function webAddress(text) {
@@ -602,76 +576,75 @@ function isComplete(report) {
     && saturation.detections === false;
 }
 
-// The GS1 elements a label carries most often, by their application identifier. A date is the six
-// digits of the code, year first: the card does not guess its century.
-const ELEMENTS = { 10: 'Batch or lot', 11: 'Made, yymmdd', 15: 'Best before, yymmdd', 17: 'Expires, yymmdd', 21: 'Serial number' };
-
 // What a card says about the content, from the payload the report states and nothing else:
-// [icon, title, fields, note], a field being [label, value]. An unknown kind is plain text.
-function describeContent(detection) {
+// [icon, title, fields, note], a field being [label, value, key]. An unknown kind is plain text.
+function describeContent(detection, words) {
   const payload = record(detection.payload);
   const fields = [];
-  const field = (label, value) => {
+  const labelled = (label, value, key = null) => {
     if ((typeof value === 'string' && value !== '') || typeof value === 'number') {
-      fields.push([label, String(value)]);
+      fields.push([label, String(value), key]);
     }
   };
+  const field = (key, value) => labelled(words.fields[key], value, key);
   switch (payload.kind) {
     case 'url':
-      return ['link', 'Web address', fields];
+      return ['link', words.kinds.url, fields];
     case 'wifi':
-      field('Network', payload.ssid);
-      field('Password', payload.password);
-      field('Security', payload.security);
-      if (payload.hidden === true) field('Hidden network', 'yes');
-      return ['wifi', 'Wi-Fi network', fields];
+      field('network', payload.ssid);
+      field('password', payload.password);
+      field('security', payload.security);
+      if (payload.hidden === true) field('hidden', words.fields.yes);
+      return ['wifi', words.kinds.wifi, fields];
     case 'gs1':
     case 'gs1_digital_link': {
       // A number that a region or a company assigned for its own use is no product number.
-      const own = { region: 'one region', company: 'one company' }[payload.restricted_circulation];
+      const own = words.unique[payload.restricted_circulation];
       // The digits of a retail barcode are the number: they are not repeated as a field.
-      if (!own && !/^\d+$/.test(record(detection.content).text)) field('GTIN', payload.gtin);
+      if (!own && !/^\d+$/.test(record(detection.content).text)) field('gtin', payload.gtin);
+      // The elements a label carries most often have a name, by their application identifier. A date is
+      // the six digits of the code, year first: the card does not guess its century.
       for (const { ai, value } of list(payload.elements).map(record)) {
-        if (ai !== '01') field(ELEMENTS[ai] ?? `GS1 (${ai})`, value);
+        if (ai !== '01') labelled(words.elements[ai] ?? filled(words.element, { ai }), value);
       }
-      if (payload.conformant === false) field('Check', list(payload.issues)[0]);
-      if (payload.kind === 'gs1_digital_link') return ['link', 'GS1 Digital Link', fields];
-      if (own) return ['product', 'Number for internal use', fields, `It is unique inside ${own} only.`];
-      return ['product', payload.gtin ? 'Product number' : 'GS1 data', fields];
+      if (payload.conformant === false) field('check', list(payload.issues)[0]);
+      if (payload.kind === 'gs1_digital_link') return ['link', words.kinds.digitalLink, fields];
+      if (own) return ['product', words.kinds.internal, fields, own];
+      return ['product', payload.gtin ? words.kinds.product : words.kinds.gs1, fields];
     }
     case 'me_card':
-      field('Name', payload.name);
-      field('Phone', payload.tel);
-      field('Email', payload.email);
-      field('Address', payload.url);
-      return ['contact', 'Contact', fields];
+      field('name', payload.name);
+      field('phone', payload.tel);
+      field('email', payload.email);
+      field('address', payload.url);
+      return ['contact', words.kinds.contact, fields];
     case 'v_card':
-      return ['contact', 'Contact', fields];
+      return ['contact', words.kinds.contact, fields];
     case 'v_event':
-      return ['date', 'Calendar event', fields];
+      return ['date', words.kinds.event, fields];
     case 'email':
-      field('To', payload.to);
-      field('Subject', payload.subject);
-      field('Message', payload.body);
-      return ['mail', 'Email', fields];
+      field('to', payload.to);
+      field('subject', payload.subject);
+      field('message', payload.body);
+      return ['mail', words.kinds.email, fields];
     case 'sms':
-      field('Number', payload.number);
-      field('Message', payload.body);
-      return ['message', 'Text message', fields];
+      field('number', payload.number);
+      field('message', payload.body);
+      return ['message', words.kinds.sms, fields];
     case 'tel':
-      field('Number', payload.number);
-      return ['phone', 'Phone number', fields];
+      field('number', payload.number);
+      return ['phone', words.kinds.tel, fields];
     case 'geo':
-      field('Latitude', payload.lat);
-      field('Longitude', payload.lon);
-      return ['place', 'Location', fields];
+      field('latitude', payload.lat);
+      field('longitude', payload.lon);
+      return ['place', words.kinds.geo, fields];
     case 'crypto':
-      field('Scheme', payload.scheme);
-      field('Address', payload.address);
-      field('Amount', payload.amount);
-      return ['payment', 'Payment address', fields];
+      field('scheme', payload.scheme);
+      field('address', payload.address);
+      field('amount', payload.amount);
+      return ['payment', words.kinds.payment, fields];
     default:
-      return ['text', 'Text', fields];
+      return ['text', words.kinds.text, fields];
   }
 }
 
@@ -701,21 +674,21 @@ async function copyText(text) {
 // The bytes of a picture of the gallery, once they are known to be that picture. A preview that went
 // to sleep can answer with a web page in its place: that is a picture that did not load, never one
 // the scanner refused.
-async function openPicture(address, sha256) {
+async function openPicture(address, sha256, words) {
   let response;
   let blob;
   try {
     response = await fetch(address);
     blob = await response.blob();
   } catch {
-    throw new Error('its address could not be reached');
+    throw new Error(words.causes.unreachable);
   }
-  if (!response.ok) throw new Error(`the server answered HTTP ${response.status}`);
-  if (!blob.type.startsWith('image/')) throw new Error('the server did not send the picture');
+  if (!response.ok) throw new Error(filled(words.causes.status, { status: response.status }));
+  if (!blob.type.startsWith('image/')) throw new Error(words.causes.type);
   if (globalThis.crypto?.subtle) { // browsers offer it on https and on this computer only
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()));
     const found = [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-    if (found !== sha256) throw new Error('the server sent another file in its place');
+    if (found !== sha256) throw new Error(words.causes.changed);
   }
   return blob;
 }
@@ -723,7 +696,9 @@ async function openPicture(address, sha256) {
 // engine: a promise of { scan(bytes, profile) }, which resolves to { ok: true, report, ms } or
 //   { ok: false, phase: 'load' or 'scan', error: { name, message, code, qrs } }.
 // pictureUrl(name, small): the address of a picture of the gallery.
-function startPage({ engine, pictureUrl }) {
+// words: what the page says, `script` in examples/web-vite/texts, in the language of that tag.
+// guide: the address and the language of the page about an image that gave no code.
+function startPage({ engine, pictureUrl, words, language, guide }) {
   const byId = (id) => document.getElementById(id);
   const root = document.documentElement;
   const view = {
@@ -743,6 +718,16 @@ function startPage({ engine, pictureUrl }) {
   let shown = null; // the one whose image is on the page
   let previewUrl = null;
   let compared = null; // the picture the comparison table is about
+
+  // The digits 0 to 9 in every language, as the codes on the page write them.
+  const digits = { useGrouping: false, numberingSystem: 'latn' };
+  const numbers = new Intl.NumberFormat(language, digits);
+  const tenths = new Intl.NumberFormat(language, { ...digits, minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const rules = new Intl.PluralRules(language);
+  const counted = (forms, count) => filled(forms[rules.select(count)] ?? forms.other, { count: numbers.format(count) });
+  const duration = (ms) => (ms < 1000 ? filled(words.ms, { value: numbers.format(Math.round(ms)) }) : filled(words.seconds, { value: tenths.format(ms / 1000) }));
+  // The name people know a format by. A format without one shows the report's own name.
+  const formatOf = ({ symbology }) => words.formats[symbology] ?? String(symbology);
 
   // One place writes the result region: its state, what it says, the cards and the report.
   function show(state, headline, detail = '', { cards = null, next = null, report = null, keep = false, error, code } = {}) {
@@ -780,25 +765,24 @@ function startPage({ engine, pictureUrl }) {
       steps.append(row);
     };
     if (profile !== 'full') {
-      step(`The ${PROFILES[profile][0].toLowerCase()} search does not try everything.`, 'Run the thorough search', () => selectProfile('full'));
+      step(profile === 'frame' ? words.next.frame : words.next.fast, words.next.thorough, () => selectProfile('full'));
     }
     if (source.scene === null) {
-      step('Take the picture closer and straight, without glare, and keep the plain margin around the code.',
-        'Choose another image', () => view.file.click());
-      const why = element('a', '', 'Why a QR code or a barcode does not scan');
-      why.href = GUIDE;
+      step(words.next.closer, words.next.another, () => view.file.click());
+      const why = element('a', '', words.next.guideName);
+      why.href = guide.address;
       why.target = '_blank';
       why.rel = 'noopener';
-      const row = element('li', '', 'Read the guide, with pictures: ');
-      row.append(why, '.');
+      why.hreflang = guide.language;
+      const row = element('li', '', words.next.guide);
+      row.append(why, words.next.guideEnd);
       steps.append(row);
     }
     const sample = view.gallery.querySelector('[data-picture]');
     if (source.scene !== sample.dataset.picture) {
-      step('See what a scan shows on a picture that holds two codes.', `Scan the ${sample.dataset.title} picture`,
-        () => choosePicture(sample, true));
+      step(words.next.sample, filled(words.next.scan, { name: sample.dataset.name }), () => choosePicture(sample, true));
     }
-    return steps.children.length === 0 ? null : [element('h3', '', 'What to try next'), steps];
+    return steps.children.length === 0 ? null : [element('h3', '', words.next.title), steps];
   }
 
   // The card under the pointer or the focus and its outline light up together; the rest steps back.
@@ -826,24 +810,25 @@ function startPage({ engine, pictureUrl }) {
     node.addEventListener('focusout', () => pointAt(null));
   }
 
-  function copyButton(text, source, label, what) {
+  // what: the key of what is copied, in `copies` for the name of the button and in `saidCopied` for
+  // the sentence that a screen reader says.
+  function copyButton(text, source, label, what, number) {
     const button = element('button', 'button copy');
-    const words = element('span', '', label);
+    const said = element('span', '', label);
     let timer = null;
     button.type = 'button';
-    button.append(words, element('span', 'offstage', ` ${what}`));
+    button.append(said, element('span', 'offstage', filled(words.copies[what], { number })));
     button.addEventListener('click', async () => {
       let done = true;
       try { await copyText(text); } catch { done = false; }
       if (!done) getSelection().selectAllChildren(source);
       button.dataset.done = String(done);
-      words.textContent = done ? 'Copied' : 'Not copied';
-      view.notice.textContent = done ? `Copied ${what}.`
-        : 'The browser refused the copy. The text is selected: copy it with the keyboard.';
+      said.textContent = done ? words.copied : words.notCopied;
+      view.notice.textContent = done ? filled(words.saidCopied[what], { number }) : words.copyRefused;
       clearTimeout(timer);
       timer = setTimeout(() => {
         delete button.dataset.done;
-        words.textContent = label;
+        said.textContent = label;
         view.notice.textContent = '';
       }, 2000);
     });
@@ -855,7 +840,7 @@ function startPage({ engine, pictureUrl }) {
   function renderCard(detection, index, detections, report) {
     const text = record(detection.content).text;
     const known = typeof text === 'string' && text !== '';
-    const [picture, title, fields, note] = known ? describeContent(detection) : ['text', 'No text', []];
+    const [picture, title, fields, note] = known ? describeContent(detection, words) : ['text', words.kinds.none, []];
     const places = list(detection.occurrences).length;
     const card = element('li', `card ${MATRIX.includes(detection.symbology) ? 'matrix' : 'linear'}`);
     card.dataset.code = String(index + 1);
@@ -867,26 +852,26 @@ function startPage({ engine, pictureUrl }) {
     badge.append(icon(picture));
     const names = element('div', 'names');
     names.append(element('h3', '', title),
-      element('p', 'symbology', FORMATS[detection.symbology] ?? String(detection.symbology)));
+      element('p', 'symbology', formatOf(detection)));
     head.append(badge, names);
     if (detections.length > 1) head.append(element('span', 'tag', String(index + 1)));
     card.append(head);
-    if (places > 1) card.append(element('p', 'muted', `In ${places} places on the image.`));
+    if (places > 1) card.append(element('p', 'muted', counted(words.places, places)));
     if (!known) {
-      card.append(element('p', 'muted', 'This code holds no text.'));
+      card.append(element('p', 'muted', words.noText));
       return card;
     }
 
     const value = element('pre', 'value', text);
     if (fields.length > 0) {
       const facts = element('dl', 'fields');
-      for (const [label, content] of fields) {
+      for (const [label, content, key] of fields) {
         const row = element('div');
         const said = element('dd', '', content);
         row.append(element('dt', '', label), said);
-        if (label === 'Network' || label === 'Password') {
+        if (key === 'network' || key === 'password') {
           const cell = element('dd', 'cell');
-          cell.append(copyButton(content, said, 'Copy', `the ${label.toLowerCase()}`));
+          cell.append(copyButton(content, said, words.copy, key));
           row.append(cell);
         }
         facts.append(row);
@@ -900,11 +885,11 @@ function startPage({ engine, pictureUrl }) {
     const address = webAddress(text);
     if (address !== null) {
       // The host is the one the browser goes to, whatever the text looks like.
-      const link = element('a', 'button open', `Open ${address.host}`);
+      const link = element('a', 'button open', filled(words.open, { host: address.host }));
       link.href = address.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer nofollow';
-      link.append(element('span', 'offstage', ' in a new tab'));
+      link.append(element('span', 'offstage', words.newTab));
       if (address.origin === HOME) {
         const mark = document.querySelector('.brand img').cloneNode(); // the logo of the header
         mark.className = 'mark';
@@ -912,8 +897,8 @@ function startPage({ engine, pictureUrl }) {
       }
       actions.append(link);
     }
-    actions.append(copyButton(text, value, fields.length > 0 ? 'Copy all' : 'Copy',
-      detections.length > 1 ? `the text of code ${index + 1}` : 'the text'));
+    actions.append(copyButton(text, value, fields.length > 0 ? words.copyAll : words.copy,
+      detections.length > 1 ? 'code' : 'text', index + 1));
     card.append(actions);
 
     // The score judges the first code, and only some profiles compute one. null is not zero.
@@ -923,7 +908,8 @@ function startPage({ engine, pictureUrl }) {
       const meter = element('meter');
       Object.assign(meter, { min: 0, max: 100, value: score.value });
       meter.setAttribute('aria-hidden', 'true');
-      quality.append(element('span', '', `Scan quality ${score.value} out of 100, ${score.grade}`), meter);
+      quality.append(element('span', '', filled(words.quality,
+        { value: numbers.format(score.value), grade: words.grades[score.grade] ?? score.grade })), meter);
       card.append(quality);
     }
     pointsTo(card, index + 1);
@@ -935,25 +921,25 @@ function startPage({ engine, pictureUrl }) {
     const detections = list(report.detections);
     const whole = isComplete(report);
     const { naturalWidth: width, naturalHeight: height, hidden } = view.image;
-    const size = hidden || !width ? '' : `, ${width}\u00a0×\u00a0${height} pixels`;
-    const where = `in ${source.name}${size}, in\u00a0${duration(reply.ms)}.`;
+    const where = filled(hidden || !width ? words.where : words.whereSized,
+      { name: source.name, width: numbers.format(width), height: numbers.format(height), time: duration(reply.ms) });
     view.cards.classList.toggle('again', again);
     if (detections.length === 0) {
-      show(whole ? 'empty' : 'inconclusive', whole ? 'No code found' : 'No code listed', whole
-        ? where
-        : `in ${source.name}, but the scan stopped before its end, so the image may still hold one.`,
-      { report, next: nextSteps(source, profile) });
+      show(whole ? 'empty' : 'inconclusive', whole ? words.none : words.unlisted,
+        whole ? where : filled(words.stopped, { name: source.name }), { report, next: nextSteps(source, profile) });
     } else {
-      show('result', `${plural(detections.length)} found`, `${where}${whole ? '' : ' The image may hold more.'}`, {
+      show('result', counted(words.found, detections.length), whole ? where : `${where} ${words.maybeMore}`, {
         report, cards: detections.map((row, index, rows) => renderCard(row, index, rows, report)),
       });
       if (!hidden) {
         drawOutlines(view.outlines, view.tags, view.image, detections, orientation,
-          (row) => MATRIX.includes(row.symbology));
+          (row) => MATRIX.includes(row.symbology), (code) => filled(words.tag, { code }));
+        // What a mark on the picture is, when it is not the edge of the code.
+        const marks = [['line', words.line], ['dots', words.dots]];
         for (const shape of view.outlines.querySelectorAll('[data-code]')) {
           pointsTo(shape, Number(shape.dataset.code));
           const head = view.cards.children[Number(shape.dataset.code) - 1].querySelector('.card-head');
-          const said = SHAPES.find(([name]) => shape.classList.contains(name))?.[1];
+          const said = marks.find(([name]) => shape.classList.contains(name))?.[1];
           if (said && !head.nextElementSibling?.classList.contains('line-note')) head.after(element('p', 'muted line-note', said));
         }
         for (const tag of view.tags.children) {
@@ -982,18 +968,18 @@ function startPage({ engine, pictureUrl }) {
     view.json.dataset.scan = String(scans);
     view.json.dataset.profile = profile;
     if (reply.phase === 'size') {
-      show('error', 'This image is too large', `${name} is larger than 32 MiB. Choose a smaller image.`, { error: 'input' });
+      show('error', words.tooLarge, filled(words.tooLargeHint, { name }), { error: 'input' });
     } else if (reply.phase === 'read') {
-      show('error', source.scene === null ? 'The file could not be read' : 'The picture did not load',
+      show('error', source.scene === null ? words.fileUnread : words.pictureUnread,
         source.unread(error), { error: 'input' });
     } else if (reply.phase === 'load') {
-      show('error', 'The scanner did not load', `Nothing was scanned. Reload the page to try again. (${error.message})`,
+      show('error', words.notLoaded, `${words.notLoadedHint} (${error.message})`,
         { error: 'loading', code: error.code });
     } else if (error.qrs) {
-      show('error', 'This file cannot be scanned', `${name} ${REFUSED[error.qrs] ?? `was refused: ${error.message}`} (${error.qrs})`,
+      show('error', words.refused, filled(words.refusals[error.qrs] ?? words.refusedOther, { name, message: error.message, code: error.qrs }),
         { error: 'input', code: error.qrs });
     } else {
-      show('error', 'The scanner stopped', `It stopped while scanning ${name}. Reload the page before scanning again. (${error.message})`,
+      show('error', words.fault, filled(words.faultHint, { name, message: error.message }),
         { error: 'fault', code: error.code });
     }
   }
@@ -1027,7 +1013,7 @@ function startPage({ engine, pictureUrl }) {
     view.image.hidden = false;
     view.photo.classList.remove('unseen');
     source.displayed = (async () => {
-      if (view.image.getAttribute('src') !== address) {
+      if (view.image.src !== address) {
         view.image.removeAttribute('srcset');
         view.image.src = address;
       }
@@ -1063,11 +1049,11 @@ function startPage({ engine, pictureUrl }) {
     // A picture of the gallery is on the page at once, from its own address.
     if (source.scene !== null) display(source, pictureUrl(source.scene, false));
     if (failed) {
-      show('error', 'The scanner did not load', 'Nothing was scanned. Reload the page to try again.', { error: 'loading' });
+      show('error', words.notLoaded, words.notLoadedHint, { error: 'loading' });
       return;
     }
-    if (ready === null) show('loading', 'Loading the scanner…', `Next: ${source.name}.`); // scanned once it has loaded
-    else show('scanning', 'Scanning…', `${source.name}, ${PROFILES[profile][0].toLowerCase()} search.`, { keep: again });
+    if (ready === null) show('loading', words.loading, filled(words.waiting, { name: source.name })); // scanned once it has loaded
+    else show('scanning', words.scanning, filled(words.searching[profile], { name: source.name }), { keep: again });
 
     let reply;
     let orientation = 1;
@@ -1100,19 +1086,19 @@ function startPage({ engine, pictureUrl }) {
 
   function chooseFile(file, name = file.name) {
     chosen = {
-      name, scene: null, alt: `The chosen image, ${name}`, open: async () => file,
-      unread: () => `${name} could not be read. Choose it again.`,
+      name, scene: null, alt: filled(words.chosenAlt, { name }), open: async () => file,
+      unread: () => filled(words.fileUnreadHint, { name }),
     };
     scanChosen(true);
   }
 
   function choosePicture(button, byHand) {
-    const { picture, title, hue, chroma, sha256 } = button.dataset;
+    const { picture, name, hue, chroma, sha256 } = button.dataset;
     light({ hue, chroma });
     chosen = {
-      name: `the ${title} picture`, scene: picture, alt: button.dataset.alt,
-      open: () => openPicture(pictureUrl(picture, false), sha256),
-      unread: (error) => `Nothing was scanned, because ${error.message}. Reload the page to try again, or choose an image of your own.`,
+      name, scene: picture, alt: button.dataset.alt,
+      open: () => openPicture(pictureUrl(picture, false), sha256, words),
+      unread: (error) => filled(words.pictureUnreadHint, { cause: error.message }),
     };
     scanChosen(byHand);
   }
@@ -1130,13 +1116,13 @@ function startPage({ engine, pictureUrl }) {
       for (const item of await navigator.clipboard.read()) {
         const type = item.types.find(isImage);
         if (type) {
-          chooseFile(await item.getType(type), 'the pasted image');
+          chooseFile(await item.getType(type), words.pasted);
           return;
         }
       }
-      say('The clipboard holds no image. Copy one, then paste it here.');
+      say(words.clipboardEmpty);
     } catch {
-      say('The browser did not hand over the clipboard. Press Ctrl+V, or ⌘V on a Mac.');
+      say(words.clipboardRefused);
     }
   }
 
@@ -1146,7 +1132,7 @@ function startPage({ engine, pictureUrl }) {
     const source = chosen;
     compared = source;
     view.compareStatus.dataset.state = 'scanning';
-    view.compareStatus.textContent = `Scanning ${source.name} with each search…`;
+    view.compareStatus.textContent = filled(words.comparing, { name: source.name });
     try {
       const bytes = await (await source.open()).arrayBuffer();
       for (const row of view.compareTable.querySelectorAll('tr[data-profile]')) {
@@ -1158,16 +1144,15 @@ function startPage({ engine, pictureUrl }) {
         row.dataset.codes = JSON.stringify(found.map((one) => `${one.symbology}:${record(one.content).text}`).sort());
         row.dataset.engine = String(record(reply.report.versions).scanner);
         row.dataset.complete = String(isComplete(reply.report));
-        codes.textContent = found.length === 0 ? 'none'
-          : found.map((one) => FORMATS[one.symbology] ?? String(one.symbology)).join(', ');
+        codes.textContent = found.length === 0 ? words.compareNone : found.map(formatOf).join(words.comma);
         time.textContent = duration(reply.ms);
       }
       view.compareStatus.dataset.state = 'done';
-      view.compareStatus.textContent = `The codes read in ${source.name}, and the time each scan took on this device.`;
+      view.compareStatus.textContent = filled(words.compared, { name: source.name });
     } catch (error) {
       compared = null;
       view.compareStatus.dataset.state = 'error';
-      view.compareStatus.textContent = `The comparison stopped: ${error.message}`;
+      view.compareStatus.textContent = filled(words.compareStopped, { message: error.message });
     }
   }
 
@@ -1175,7 +1160,7 @@ function startPage({ engine, pictureUrl }) {
   function selectProfile(profile) {
     view.profile.value = profile;
     view.choices.querySelector(`input[value="${profile}"]`).checked = true;
-    view.profileHint.textContent = PROFILES[profile][1];
+    view.profileHint.textContent = words.searches[profile];
     if (chosen !== null) scanChosen(false);
   }
 
@@ -1203,7 +1188,7 @@ function startPage({ engine, pictureUrl }) {
     const file = [...(event.clipboardData?.files ?? [])].find(({ type }) => isImage(type));
     if (!file) return;
     event.preventDefault();
-    chooseFile(file, 'the pasted image');
+    chooseFile(file, words.pasted);
   });
 
   // The whole page takes a dropped file, and the picture shows it while the file is over the page.
@@ -1235,28 +1220,222 @@ function startPage({ engine, pictureUrl }) {
   view.compare.addEventListener('toggle', compareProfiles);
   for (const button of document.querySelectorAll('[data-copy]')) {
     const source = byId(button.dataset.copy);
-    button.replaceWith(copyButton(source.textContent, source, 'Copy', button.dataset.what));
+    button.replaceWith(copyButton(source.textContent, source, words.copy, button.dataset.copy));
   }
 
-  show('loading', 'Loading the scanner…');
+  // A picture of the page that is described further down is scanned from there too.
+  for (const button of document.querySelectorAll('[data-scan-picture]')) {
+    button.addEventListener('click', () => choosePicture(view.gallery.querySelector(`[data-picture="${button.dataset.scanPicture}"]`), true));
+  }
+
+  show('loading', words.loading);
   // The first picture of the gallery is the one on the page: it is scanned as soon as the scanner
   // has loaded, unless the visitor was faster or asked the browser to save data.
   engine.then((loaded) => {
     ready = loaded;
     if (chosen !== null) scanChosen(true);
-    else if (navigator.connection?.saveData) show('ready', 'Ready to scan', 'Press a picture, or choose one of yours.');
+    else if (navigator.connection?.saveData) show('ready', words.ready, words.readyHint);
     else choosePicture(view.gallery.querySelector('[data-picture]'), false);
   }, (error) => {
     failed = true;
-    show('error', 'The scanner did not load', `Nothing was scanned. Reload the page to try again. (${error.message})`,
+    show('error', words.notLoaded, `${words.notLoadedHint} (${error.message})`,
       { error: 'loading', code: error.code });
   });
 }
 
+// What the page says: `script` in examples/web-vite/texts/en.json.
+const WORDS = {
+  "formats": {
+    "qr_code": "QR Code",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "data_matrix": "Data Matrix",
+    "aztec": "Aztec",
+    "pdf417": "PDF417",
+    "maxi_code": "MaxiCode",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "upc_a": "UPC-A",
+    "upc_e": "UPC-E",
+    "code128": "Code 128",
+    "code39": "Code 39",
+    "code93": "Code 93",
+    "codabar": "Codabar",
+    "itf": "ITF",
+    "telepen": "Telepen",
+    "data_bar": "GS1 DataBar",
+    "data_bar_limited": "GS1 DataBar Limited",
+    "data_bar_expanded": "GS1 DataBar Expanded"
+  },
+  "comma": ", ",
+  "ms": "{value} ms",
+  "seconds": "{value} s",
+  "loading": "Loading the scanner…",
+  "waiting": "Next: {name}.",
+  "ready": "Ready to scan",
+  "readyHint": "Press a picture, or choose one of yours.",
+  "scanning": "Scanning…",
+  "searching": {
+    "frame": "{name}, quick search.",
+    "fast": "{name}, normal search.",
+    "full": "{name}, thorough search."
+  },
+  "searches": {
+    "frame": "The lightest search, made for camera images.",
+    "fast": "Searches more than Quick and scores the first code.",
+    "full": "Searches the most and scores the first code."
+  },
+  "found": {
+    "one": "{count} code found",
+    "other": "{count} codes found"
+  },
+  "none": "No code found",
+  "unlisted": "No code listed",
+  "where": "in {name}, in {time}.",
+  "whereSized": "in {name}, {width} × {height} pixels, in {time}.",
+  "stopped": "in {name}, but the scan stopped before its end, so the image may still hold one.",
+  "maybeMore": "The image may hold more.",
+  "next": {
+    "title": "What to try next",
+    "frame": "The quick search does not try everything.",
+    "fast": "The normal search does not try everything.",
+    "thorough": "Run the thorough search",
+    "closer": "Take the picture closer and straight, without glare, and keep the plain margin around the code.",
+    "another": "Choose another image",
+    "guide": "Read the guide, with pictures: ",
+    "guideName": "Why a QR code or a barcode does not scan",
+    "guideEnd": ".",
+    "sample": "See what a scan shows on a picture that holds two codes.",
+    "scan": "Scan {name}"
+  },
+  "kinds": {
+    "url": "Web address",
+    "wifi": "Wi-Fi network",
+    "digitalLink": "GS1 Digital Link",
+    "internal": "Number for internal use",
+    "product": "Product number",
+    "gs1": "GS1 data",
+    "contact": "Contact",
+    "event": "Calendar event",
+    "email": "Email",
+    "sms": "Text message",
+    "tel": "Phone number",
+    "geo": "Location",
+    "payment": "Payment address",
+    "text": "Text",
+    "none": "No text"
+  },
+  "fields": {
+    "network": "Network",
+    "password": "Password",
+    "security": "Security",
+    "hidden": "Hidden network",
+    "yes": "yes",
+    "gtin": "GTIN",
+    "check": "Check",
+    "name": "Name",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "to": "To",
+    "subject": "Subject",
+    "message": "Message",
+    "number": "Number",
+    "latitude": "Latitude",
+    "longitude": "Longitude",
+    "scheme": "Scheme",
+    "amount": "Amount"
+  },
+  "elements": {
+    "10": "Batch or lot",
+    "11": "Made, yymmdd",
+    "15": "Best before, yymmdd",
+    "17": "Expires, yymmdd",
+    "21": "Serial number"
+  },
+  "element": "GS1 ({ai})",
+  "unique": {
+    "region": "It is unique inside one region only.",
+    "company": "It is unique inside one company only."
+  },
+  "places": {
+    "one": "In {count} place on the image.",
+    "other": "In {count} places on the image."
+  },
+  "noText": "This code holds no text.",
+  "line": "The line on the picture is where the scanner read across the bars.",
+  "dots": "The dots on the picture are the points the scanner measured. It could not confirm the edge of this code.",
+  "tag": "Code {code}: go to its card",
+  "open": "Open {host}",
+  "newTab": " in a new tab",
+  "quality": "Scan quality {value} out of 100, {grade}",
+  "grades": {
+    "excellent": "excellent",
+    "good": "good",
+    "acceptable": "acceptable",
+    "fair": "fair",
+    "poor": "poor"
+  },
+  "copy": "Copy",
+  "copyAll": "Copy all",
+  "copied": "Copied",
+  "notCopied": "Not copied",
+  "copyRefused": "The browser refused the copy. The text is selected: copy it with the keyboard.",
+  "copies": {
+    "text": " the text",
+    "code": " the text of code {number}",
+    "network": " the network",
+    "password": " the password",
+    "install": " the install command",
+    "snippet": " the example"
+  },
+  "saidCopied": {
+    "text": "Copied the text.",
+    "code": "Copied the text of code {number}.",
+    "network": "Copied the network.",
+    "password": "Copied the password.",
+    "install": "Copied the install command.",
+    "snippet": "Copied the example."
+  },
+  "chosenAlt": "The chosen image, {name}",
+  "pasted": "the pasted image",
+  "clipboardEmpty": "The clipboard holds no image. Copy one, then paste it here.",
+  "clipboardRefused": "The browser did not hand over the clipboard. Press Ctrl+V, or ⌘V on a Mac.",
+  "tooLarge": "This image is too large",
+  "tooLargeHint": "{name} is larger than 32 MiB. Choose a smaller image.",
+  "fileUnread": "The file could not be read",
+  "fileUnreadHint": "{name} could not be read. Choose it again.",
+  "pictureUnread": "The picture did not load",
+  "pictureUnreadHint": "Nothing was scanned, because {cause}. Reload the page to try again, or choose an image of your own.",
+  "causes": {
+    "unreachable": "its address could not be reached",
+    "status": "the server answered HTTP {status}",
+    "type": "the server did not send the picture",
+    "changed": "the server sent another file in its place"
+  },
+  "notLoaded": "The scanner did not load",
+  "notLoadedHint": "Nothing was scanned. Reload the page to try again.",
+  "noWorker": "The scanner worker did not start.",
+  "refused": "This file cannot be scanned",
+  "refusals": {
+    "QRS-001": "{name} is not an image the scanner can read. Choose a PNG, JPEG, WebP or GIF file. ({code})",
+    "QRS-002": "{name} is too wide or too high for the scanner. Choose a smaller image. ({code})",
+    "QRS-003": "{name} has too many pixels for the scanner. Choose a smaller image. ({code})"
+  },
+  "refusedOther": "{name} was refused: {message} ({code})",
+  "fault": "The scanner stopped",
+  "faultHint": "It stopped while scanning {name}. Reload the page before scanning again. ({message})",
+  "comparing": "Scanning {name} with each search…",
+  "compareNone": "none",
+  "compared": "The codes read in {name}, and the time each scan took on this device.",
+  "compareStopped": "The comparison stopped: {message}"
+};
+
   function start() {
     const pictureUrl = (name, small) => `${PICTURES_URL}${name}${small ? '-thumb.webp' : '.jpg'}`;
     showPackage();
-    startPage({ engine: loadEngine(), pictureUrl });
+    const guide = { address: 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning', language: 'en' };
+    startPage({ engine: loadEngine(), pictureUrl, words: WORDS, language: 'en', guide });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

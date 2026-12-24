@@ -1,0 +1,188 @@
+{
+  "tab_title": "Skanna QR-kod och streckkod från en bild",
+  "menu": "Språk",
+  "title": "Skanna QR-kod och streckkod",
+  "intro": "Skanna en QR-kod eller streckkod i en bild, eller flera på en gång. Sidan är Python-demon av en skanner med öppen källkod. {pick}",
+  "pick": "Välj ett foto och se vad det innehåller.",
+  "pick_or_upload": "Välj ett foto och se vad det innehåller, eller ladda upp en egen bild.",
+  "samples": {
+    "parcel": {
+      "label": "Paket",
+      "alt": "Ett violett paket sett uppifrån på ett plommonfärgat bord: på den vita etiketten finns en mörkt vinröd QR-kod på rosa botten och en bred streckkod. Runt om ligger plommon, en burk honung med en honungsslev av trä och en bit vaxkaka.",
+      "holds": "Etiketten på ett paket med plommon och honung. QR-koden öppnar QR Code AI:s webbplats, och streckkoden innehåller ett lagernummer."
+    },
+    "concert": {
+      "label": "Konsert",
+      "alt": "En inramad konsertaffisch på en vägg av rött tegel, upplyst av en lampa: en citrongul måne över mjuka kullar i rosa och lila, sex fåglar, namnet Ondaluna och en stor QR-kod för biljetter. Till vänster en regnvåt gård med ljusslinga, bänkar och en cykel.",
+      "holds": "En konsertaffisch på en fabriksgård. QR-koden bredvid ”Biljetter här” öppnar QR Code AI:s webbplats."
+    },
+    "drink": {
+      "label": "Dryck",
+      "alt": "En kall läskburk på korallrött underlag bland delade blodapelsiner och isbitar. På etiketten kramar en skrattande räv en halv apelsin bredvid en streckkod.",
+      "holds": "En burk läsk med blodapelsin. Streckkoden är en EAN-13 med tretton siffror, som på varor i butiken."
+    },
+    "cafe": {
+      "label": "Kafé",
+      "alt": "Ett ljuslila bordskort med en stor mörk QR-kod på ett petrolblått kafébord, bredvid en kopp bryggkaffe, en bit plommonkaka med smuldeg och vispgrädde och en blåklint. På kortet står ”Gott kaffe, god morgon.” och ”Skanna för menyn”.",
+      "holds": "En skylt på ett kafébord med texten ”Skanna för menyn”. QR-koden öppnar QR Code AI:s webbplats."
+    },
+    "boarding": {
+      "label": "Flyg",
+      "alt": "Ett boardingkort i vitt och orange från Demo Air, från SUN till SEA, med en Aztec-kod på den gula talongen. Kortet ligger på ett rött passfodral på koboltblått underlag, bredvid solglasögon med bärnstensfärgade glas och en himmelsblå sjal.",
+      "holds": "Ett boardingkort från ett flygbolag som inte finns. Aztec-koden innehåller flygnumret och platsen."
+    },
+    "skincare": {
+      "label": "Kräm",
+      "alt": "En hög ljusrosa kartong med en pion klippt i papper och en mörk, fyrkantig Data Matrix-kod, på ett blankt rosa underlag bredvid en rosa tub, en öppen burk kräm och en utslagen pion.",
+      "holds": "Kartongen till en kräm med pion. Den lilla fyrkantiga koden innehåller artikelnumret och batchnumret."
+    },
+    "museum": {
+      "label": "Museum",
+      "alt": "En vit skylt med texten ”Room 4” på en turkos vägg i en utställningssal, med en blå QR-kod med rundade former och QR Code AI-logotypen i mitten, bredvid en skulptur av öglor i korall, gult och blått.",
+      "holds": "Skylten till sal 4 på en museivägg. QR-koden med en logotyp i mitten öppnar streckkodsläsaren."
+    },
+    "market": {
+      "label": "Marknad",
+      "alt": "Ett mintgrönt marknadsbord sett uppifrån med vit sparris, körsbär, kålrabbi, dill, rädisor och rågbröd runt fem koder: en streckkod på en körsbärsetikett, en QR-kod på en skylt med texten ”I dag sparris”, en Data Matrix på ett rosa dillkort, och en andra streckkod och en Aztec-kod på ett kvitto på 204 kronor.",
+      "holds": "Fem koder på ett foto: en prislapp, en skylt, ett lådkort och ett kvitto."
+    },
+    "coffee-without-code": {
+      "label": "Ingen kod",
+      "alt": "En latte och en croissant på ett soligt kafébord, utan någon kod på fotot.",
+      "holds": "En kaffe, en croissant och inget att läsa. Skannern svarar att ingen kod hittades."
+    }
+  },
+  "upload": "Ladda upp en bild",
+  "upload_label": "En bild i PNG, JPEG, WebP eller GIF",
+  "upload_browse": "Välj fil",
+  "upload_limit": "Högst {megabytes} MB",
+  "upload_refused": "Filen togs inte emot. Välj en bild i PNG, JPEG, WebP eller GIF på högst {megabytes} MB.",
+  "upload_wait": "Välj en bild att skanna.",
+  "reading": "Läser koderna…",
+  "sample_name": "”{label}”",
+  "found": {
+    "one": "{count} kod hittades i {name}.",
+    "other": "{count} koder hittades i {name}."
+  },
+  "nothing": "Ingen QR-kod eller streckkod hittades i den här bilden.",
+  "nothing_help": "Läs i guiden: [Går koden inte att läsa? Kontrollera fyra saker](guide).",
+  "cut": "Tidsgränsen stoppade skanningen, så koder kan saknas. Höj den under ”{options}”.",
+  "error_no_image": "Filen är inte en bild som skannern kan läsa. Välj en fil i PNG, JPEG, WebP eller GIF.",
+  "error_dimensions": "Bilden är för stor. Appen läser upp till {side} pixlar per sida och {megapixels} miljoner pixlar totalt.",
+  "error_other": "Det går inte att läsa den här bilden.",
+  "marked_alt": "Den uppladdade bilden med varje kod markerad och numrerad",
+  "marked_caption": "Varje kod är markerad där den hittades.",
+  "no_preview": "Bilden kan inte visas här, men rapporten nedan är fullständig.",
+  "formats": {
+    "qr_code": "QR-kod",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Webbadress",
+    "wifi": "Wifi-nätverk",
+    "gs1": "GS1-data",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-post",
+    "sms": "Sms",
+    "tel": "Telefonnummer",
+    "geo": "Plats",
+    "me_card": "Kontakt",
+    "v_card": "Kontakt",
+    "v_event": "Kalenderhändelse",
+    "crypto": "Betalningsadress",
+    "text": "Text"
+  },
+  "fields": {
+    "ssid": "Nätverk",
+    "password": "Lösenord",
+    "security": "Säkerhet",
+    "01": "Artikelnummer (GTIN)",
+    "10": "Batch eller parti",
+    "11": "Tillverkningsdatum",
+    "15": "Bäst före",
+    "17": "Utgångsdatum",
+    "21": "Serienummer"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Format",
+  "column_text": "Text",
+  "tab_code": "Python-kod",
+  "tab_report": "Fullständig rapport (JSON)",
+  "tab_options": "Skanningsalternativ",
+  "code_intro": "Samma skanning i ditt eget program, efter `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Rapporten visas här efter en skanning.",
+  "report_download": "Ladda ner rapporten (JSON)",
+  "profile": "Skanningsläge",
+  "profiles": {
+    "fast": {
+      "label": "Snabbt (fast)",
+      "help": "För uppladdade bilder, med en begränsad kvalitetspoäng."
+    },
+    "frame": {
+      "label": "Snabbast (frame)",
+      "help": "För kamerabilder, utan kvalitetspoäng."
+    },
+    "full": {
+      "label": "Noggrant (full)",
+      "help": "Den grundligaste sökningen, med fullständig kvalitetspoäng."
+    }
+  },
+  "budget": "Tidsgräns i millisekunder",
+  "budget_help": "Med 0 pågår skanningen tills den är klar.",
+  "samples_only": "Den här sidan skannar bara sina exempelfoton. Vill du skanna en egen bild kan du öppna [QR-skannern online](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare) eller [streckkodsläsaren online](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare), eller [köra appen på din egen dator](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (på engelska).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} körs på datorn som levererar den här sidan. Bilden läses i minnet och appen sparar ingenting. På Streamlit Community Cloud är det en av Streamlits servrar i USA, och Streamlit för statistik över hur sidan används.",
+  "banner_alt": "En enda motor, skriven i Rust, läser QR-koden på en konsertaffisch, EAN-13-streckkoden på en läskburk och Aztec-koden på ett boardingkort, för Rust, Node.js, webbläsaren, Python, Go, PHP och kommandoraden",
+  "links_title": "Skanna med kameran eller skapa en kod att testa",
+  "links_camera": "Vill du skanna med kameran öppnar du [QR-skannern](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare) eller [streckkodsläsaren](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare) i webbläsaren. I mobilen använder du [appen som skannar QR-koder](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/app) eller [appen som skannar streckkoder](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/app).",
+  "links_make": "Vill du testa med en text som du känner till kan du [skapa en QR-kod](https://qrcode-ai.com/sv-SE/skapa-qr-kod) för en länk, ett wifi eller en kontakt, eller använda [streckkodsgeneratorn](https://qrcode-ai.com/sv-SE/skapa-streckkod) för EAN-13 eller Code 128. Jämför sedan med texten som lästes här.",
+  "links_more": "För att lägga till skanning på din webbplats eller i ditt program följer du [guiderna till QR-skannern](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations) och [guiderna till streckkodsläsaren](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/integrations). Skannern och de här verktygen är gjorda av [QR Code AI](https://qrcode-ai.com/sv-SE).",
+  "ask_title": "Fråga en AI",
+  "ask_note": "ChatGPT, Claude, Grok och Perplexity öppnas med en fråga om den här appen. För Gemini, Copilot, DeepSeek, Meta AI och Qwen klistrar du in texten nedan. Du kan behöva logga in. Jämför svaret med dokumentationen.",
+  "ask_open": "Kopiera frågan som vanlig text",
+  "prompt": "Hur kör jag den här Streamlit-appen på min dator och anpassar den till mina egna bilder? Det är Python-demon av QR Code & Barcode Scanner, skannern med öppen källkod från QR Code AI. Given bakgrund (kontrollera den mot källorna): appen läser alla QR-koder och streckkoder i en bild, visar varje kod bredvid bilden, ramar in den där motorn mätte den och visar hela rapporten. Bilden läses i minnet, på appens server, som inte sparar någonting. Läs först de offentliga sidorna nedan och ange dem som källor; säg till om en sida inte går att nå eller om en uppgift inte går att kontrollera. Ge mig det kortaste exemplet som fungerar och den utdata jag ska se, och sedan begränsningarna och licensen. Hitta inte på installationskommandon, mätresultat eller jämförelser. Svara på svenska. Offentliga källor: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare",
+  "steps_title": "Så fungerar det",
+  "steps": [
+    {
+      "title": "Installera paketet",
+      "text": "`pip install qrcode-barcode-scanner` lägger till motorn i ditt Python-program."
+    },
+    {
+      "title": "Ge den en bild",
+      "text": "Skicka en fil till `scan()`, eller en kamerabild till `scan_frame()`."
+    },
+    {
+      "title": "Läs rapporten",
+      "text": "För varje kod: formatet, den exakta texten och platsen i bilden."
+    }
+  ],
+  "steps_text": "Appen skickar bilden till motorn, som körs i appens Python-process på servern, och ritar markeringarna utifrån rapporten.",
+  "returns_title": "Det här får du tillbaka",
+  "returns_text": "En enda rapport för hela fotot. För varje kod anges formatet, den exakta texten och platsen där motorn mätte den.",
+  "formats_title": "QR-koder och streckkoder som skannern läser",
+  "families": {
+    "qr": {
+      "label": "QR",
+      "text": "QR-kod, Micro QR, rektangulär Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Matris- och staplade koder",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Butik",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Andra streckkoder",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Koder i olika format i samma bild hamnar i en och samma rapport. [Listan över format som stöds](supported) anger de kända begränsningarna för varje format.",
+  "runtimes_title": "Samma skanner i ditt programmeringsspråk",
+  "runtimes_text": "Paketen för Rust, Node.js, webbläsaren och Python innehåller motorn. Paketen för Go och PHP har ingen avkodare: de startar `qrscan` och ger dig dess rapport. [Skannerns kodförråd](repository) listar alla sätt att installera.",
+  "thousands": " "
+}

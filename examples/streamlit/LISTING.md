@@ -1,8 +1,8 @@
 # Streamlit Community Cloud listing · QR Code & Barcode Scanner
 
 The app is online since 22 December 2026: <https://qrcode-barcode-scanner.streamlit.app>. It offers
-its sample pictures and takes no upload. It still shows the earlier black and white samples; the sync
-under "Later" brings the nine colourful ones.
+its sample pictures and takes no upload. It still shows the earlier black and white samples, in English
+only; the sync under "Later" brings the nine colourful ones and the languages.
 
 ## Two choices
 
@@ -59,6 +59,64 @@ Open <https://qrcode-barcode-scanner.streamlit.app> in a private window. If it s
 - The note under the result names version `0.14.1`.
 - With the secret set, there is no **Upload an image**.
 - The pictures and the nine assistant badges load.
+
+Then each language, once. Open its address, look at the first screen, press **Market** and follow one
+link to QR Code AI:
+
+| Address | Title of the page | End of the parcel's QR code | One code of the market table |
+| --- | --- | --- | --- |
+| `/?lang=fr` | Lecteur QR code et code-barres | `/fr-FR` | `PAYE 14,50` |
+| `/?lang=de` | QR-Code-Scanner und Barcode-Scanner | `/de-DE` | `BEZAHLT 14,50` |
+| `/?lang=es` | Lector QR y de códigos de barras | `/es-ES` | `PAGADO 14,50` |
+| `/?lang=pt-br` | Leitor de QR Code e código de barras | `/pt-BR` | `PAGO 43,50` |
+| `/?lang=it` | Lettore QR code e codici a barre | `/it-IT` | `PAGATO 14,50` |
+| `/?lang=ja` | QRコード読み取り・バーコードリーダー | `/ja-JP` | `JPY 1930` |
+| `/?lang=id` | Scan QR code dan barcode | `/id-ID` | `LUNAS 53.000` |
+| `/?lang=nl` | QR-code en barcode scannen | `/nl-NL` | `BETAALD 19,05` |
+| `/?lang=pl` | Skaner kodów QR i kodów kreskowych | `/pl-PL` | `ZAPLACONO 49,00` |
+| `/?lang=sv` | Skanna QR-kod och streckkod | `/sv-SE` | `BETALT 204,00` |
+| `/?lang=vi` | Quét mã QR và mã vạch | `/vi-VN` | `DA TRA 68.000` |
+| `/?lang=tr` | QR kod ve barkod okuyucu | `/tr-TR` | `TRY 520,00` |
+| `/?lang=ru` | Сканер QR-кодов и штрихкодов | `/ru-RU` | `OPLACHENO 1425` |
+| `/?lang=ar` | قارئ الباركود ورمز QR | `/ar-AE` | `AED 61.00` |
+| `/?lang=th` | สแกนคิวอาร์โค้ดและบาร์โค้ด | `/th-TH` | `THB 145` |
+| `/?lang=ko` | QR코드와 바코드 스캔 | `/ko-KR` | `KRW 22,500` |
+| `/?lang=zh-cn` | 二维码和条形码扫描器 | `/zh-CN` | `CNY 45.00` |
+| `/?lang=zh-tw` | QR Code 與條碼掃描器 | `/zh-TW` | `TWD 320` |
+| `/?lang=hu` | QR-kód- és vonalkódolvasó | `/hu-HU` | `HUF 5500` |
+| `/?lang=uk` | Сканер QR-кодів і штрихкодів | `/uk-UA` | `UAH 500` |
+| `/?lang=he` | סורק ברקוד ו־QR | `/he-IL` | `ILS 70` |
+| `/?lang=ro` | Scanare cod QR și cod de bare | `/ro-RO` | `RON 68` |
+| `/?lang=el` | QR code scanner και barcode scanner | `/el-GR` | `EUR 14,00` |
+| `/?lang=cs` | Čtečka QR kódů a čárových kódů | `/cs-CZ` | `CZK 360` |
+| `/?lang=hi` | क्यूआर कोड और बारकोड स्कैनर | `/hi-IN` | `INR 270` |
+| `/?lang=da` | Scan QR-kode og stregkode | `/da-DK` | `DKK 150` |
+| `/?lang=fi` | Viivakoodinlukija ja QR-koodinlukija | `/fi-FI` | `EUR 24,00` |
+| `/?lang=nb` | Strekkodeleser og QR-kodeskanner | `/no-NO` | `NOK 260` |
+| `/?lang=bg` | Сканиране на QR код и баркод | `/bg-BG` | `EUR 14,00` |
+| `/?lang=ms` | Imbas kod QR dan kod bar | `/ms-MY` | `MYR 32.00` |
+| `/?lang=lt` | QR kodo ir brūkšninių kodų skaitytuvas | `/lt-LT` | `EUR 14,00` |
+| `/?lang=sk` | Čítačka čiarových kódov a QR kódov | `/sk-SK` | `EUR 15,00` |
+| `/?lang=sl` | Skeniranje QR kode in črtne kode | `/sl-SI` | `EUR 16,00` |
+| `/?lang=sr` | Bar kod čitač i QR skener | `/sr-RS` | `RSD 970` |
+| `/?lang=ca` | Escanejar codi QR i codi de barres | `/ca-ES` | `EUR 15,00` |
+| `/?lang=is` | QR-kóðaskanni og strikamerkjaskanni | `/is-IS` | `ISK 3800` |
+| `/?lang=af` | QR-kode-skandeerder en strepieskodeleser | `/af-ZA` | `ZAR 160` |
+| `/?lang=ta` | QR கோடு ஸ்கேனர், பார்கோடு ஸ்கேனர் | `/ta-IN` | `INR 250` |
+
+- The banner under the scanner is in the language for the first six, in English for the others. It
+  comes from the branch `main` of the scanner repository, as the photos do when the fork lacks them.
+- In Arabic the page is mirrored, and code, addresses and the report read from left to right.
+- The menu at the top right names every language. Choose another one: the page changes, the picture
+  stays the one you had, and the address ends with the new `?lang=`.
+- With no `?lang=`, a browser in French opens the page in French. One in Chinese opens the simplified
+  page, or the traditional one for Taiwan, Hong Kong and Macao.
+- No page shows a red error. After an update, the host can keep the helper files of the version before
+  in memory: the app reads them again at each visit. If an error stays, use **Reboot app** in the **⋮**
+  menu.
+- Two things stay in English on every page: the menu, the tooltips and the bar of Streamlit itself, and
+  the instructions to run the app on a machine, whose link says so. In the twelve languages with English
+  photos, the guide and the list of formats are in English too, and their links say it.
 
 ## Later
 

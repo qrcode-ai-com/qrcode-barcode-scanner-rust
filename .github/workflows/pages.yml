@@ -91,7 +91,7 @@ jobs:
     name: Scan through the live page and judge the reports
     needs: [deploy]
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
@@ -147,6 +147,10 @@ jobs:
             --url "$SITE" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --receipt "$RUNNER_TEMP/reports/receipt.json"
+          # The other languages, each at its own address.
+          (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/languages.mjs" \
+            "$SITE" "$RUNNER_TEMP/reports" --channel chrome)
+          python3 scripts/check-demo-page.py --languages "$RUNNER_TEMP/reports/languages.json" --example examples/web-vite
           # A page installs nothing on the visitor's machine: there is no removal to record.
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt "$RUNNER_TEMP/reports/receipt.json"

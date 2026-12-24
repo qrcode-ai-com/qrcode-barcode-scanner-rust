@@ -473,12 +473,32 @@ test('the committed store images have the sizes the stores take', repositoryOnly
     'screenshot-4-report-1280x800.png': [1280, 800],
   };
   const folder = join(HERE, 'listing', 'images');
-  assert.deepEqual(readdirSync(folder).sort(), Object.keys(sizes));
-  for (const [name, [width, height]] of Object.entries(sizes)) {
-    const png = readFileSync(join(folder, name));
-    assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A],
-      name);
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [width, height], name);
+  const entries = readdirSync(folder).sort();
+  assert.deepEqual(entries.filter((name) => name.includes('.')), Object.keys(sizes));
+  const size = (path, name) => {
+    const bytes = readFileSync(path);
+    if (name.endsWith('.png')) {
+      assert.deepEqual([...bytes.subarray(0, 8)],
+        [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A], name);
+      return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+    }
+    assert.equal(bytes.toString('latin1', 0, 4) + bytes.toString('latin1', 8, 12), 'RIFFWEBP', name);
+    const kind = bytes.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1];
+    assert.equal(kind, 'VP8 ', name);
+    return [bytes.readUInt16LE(26) & 0x3FFF, bytes.readUInt16LE(28) & 0x3FFF];
+  };
+  for (const [name, expected] of Object.entries(sizes)) {
+    assert.deepEqual(size(join(folder, name), name), expected, name);
+  }
+  // The popup and the report of each other language, shown by the translated pages.
+  for (const language of entries.filter((name) => !name.includes('.'))) {
+    const pictures = readdirSync(join(folder, language)).sort();
+    assert.deepEqual(pictures.map((name) => name.replace(/\.(png|webp)$/, '')),
+      ['screenshot-2-popup-1280x800', 'screenshot-4-report-1280x800'], language);
+    for (const name of pictures) {
+      assert.deepEqual(size(join(folder, language, name), name), [1280, 800], `${language}/${name}`);
+    }
   }
 });
 

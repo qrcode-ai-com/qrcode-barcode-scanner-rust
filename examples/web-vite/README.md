@@ -11,7 +11,9 @@
 
 A small web page that reads every QR code and barcode in an image, in the browser. The image stays on the device. Copy this folder to start your own scanner page: it runs the published npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1) 0.14.1 in a worker.
 
-**[Open the page](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)**: it scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. To see the code and the page side by side:
+**[Open the page](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)**: it scans its first picture at once. Press another picture, choose your own, paste one or drop it on the page. It is also in 38 other languages, each at [its own address](#the-languages) and in its own words.
+
+To see the code and the page side by side:
 
 [![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner)
 
@@ -89,6 +91,12 @@ To test the page with a value you know, make a [QR code for a link](https://qrco
 | `src/page.js` | The page: the pictures, the cards, Copy, paste and drop. Every decoded text is written as text, never as HTML. |
 | `src/outlines.js` | Draws where each code was measured. For a barcode the report gives the line it was read along, and this file measures the height of the bars around it. |
 | `src/colour.js` | Takes the colour of the page from the picture. |
+| `index.html` | The page without its words: each `{{name}}` is a text, an address or a picture of the language being built. |
+| `texts/` | One file per language: its words, and the pages of QR Code AI it opens. |
+| `addresses.json` | The other links, the same in every language. |
+| `front-pages.json` | The front page of the repository in each language, its list of formats, its questions and its guide. `build-demos.py` writes it. |
+| `pictures.json` | The photos of each language and the codes they hold. `build-demos.py` writes it. |
+| `pages.js` | Writes one page per language when the site is built, so that each one arrives whole. A text that is missing or not used stops the build. |
 | `vite.config.js` | Two settings the package needs, below. |
 
 The two Vite settings:
@@ -97,6 +105,22 @@ The two Vite settings:
 - `worker.format: 'es'` builds the worker as a module, which the loader needs.
 
 Every scan runs to its end (`budget_ms` 0), so a slow phone takes longer but misses nothing. The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) and the [barcode scanner JavaScript guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) cover the camera, other bundlers and Node.js.
+
+## The languages
+
+[English](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) · [Français](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fr/) · [Deutsch](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/de/) · [Español](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/es/) · [Português (Brasil)](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pt-br/) · [Italiano](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/it/) · [Bahasa Indonesia](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/id/) · [日本語](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ja/) · [한국어](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ko/) · [简体中文](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-cn/) · [Русский](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ru/) · [العربية](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ar/) · [Afrikaans](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/af/) · [Bahasa Melayu](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ms/) · [Català](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ca/) · [Čeština](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/cs/) · [Dansk](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/da/) · [Íslenska](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/is/) · [Lietuvių](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/lt/) · [Magyar](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hu/) · [Nederlands](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nl/) · [Norsk bokmål](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nb/) · [Polski](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pl/) · [Română](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ro/) · [Slovenčina](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sk/) · [Slovenščina](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sl/) · [Srpski](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sr/) · [Suomi](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fi/) · [Svenska](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sv/) · [Tiếng Việt](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/vi/) · [Türkçe](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/tr/) · [Ελληνικά](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/el/) · [Български](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/bg/) · [Українська](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/uk/) · [עברית](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/he/) · [हिन्दी](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hi/) · [தமிழ்](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ta/) · [ไทย](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/th/) · [繁體中文](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-tw/)
+
+English keeps the address of the site. Each other language has a folder with its tag in small letters, such as `fr/` or `pt-br/`. The pages name one another in `hreflang`, the button at the top opens the others, and nobody is sent to another language without asking. The menu shows twelve languages, the first ones of the repository's README, and folds the others. A page opens one set of photos: its own, or the English one. Arabic and Hebrew are read from right to left, and their pages are mirrored.
+
+To keep fewer languages in your copy, delete their files in `texts/` and take their tags out of `SHOWN` and `FOLDED` in `pages.js`. English stays: it holds the list of texts that the others must have.
+
+To add a language:
+
+1. Copy `texts/en.json` under the tag of the language, such as `cs.json`. Write its name and its folder under `language`, the pages it opens under `links`, and every text. A number takes one text for each plural form of the language: the build names the forms it expects.
+2. Add its tag to `FOLDED` in `pages.js`, in the order of the names in the repository's README.
+3. Build the site, then make its sharing picture: `node test/languages.mjs ADDRESS OUT_DIR --social` writes one for each language.
+
+A language without photos of its own shows the English ones. The day `docs/assets/scenes/` holds a folder with its name, `python3 examples/build-demos.py` gives these photos to its page, and its texts then describe them.
 
 ## What it reads
 
@@ -128,7 +152,7 @@ each one starts `qrscan` and hands you its report.
 
 ## Tests
 
-[`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its lockfile, builds it and scans an image through the page with the `fast`, `frame` and `full` profiles. [`test/page.mjs`](test/page.mjs) then uses the page as a visitor does and reads it as a search engine does. [`pages.yml`](../../.github/workflows/pages.yml) publishes the page from `main`, repeats the three scans at its public address and reads there each picture that the CodePen demo takes from it. [LISTING.md](LISTING.md) has the steps for each public copy.
+[`demos.yml`](../../.github/workflows/demos.yml) installs this folder from its lockfile, builds it and scans an image through the page with the `fast`, `frame` and `full` profiles. [`test/page.mjs`](test/page.mjs) then uses the page as a visitor does and reads it as a search engine does. [`test/languages.mjs`](test/languages.mjs) opens each language, scans its nine pictures there and writes down what the page says, names and loads; [`check-demo-page.py --languages`](../../scripts/check-demo-page.py) refuses a page whose words, links or codes are not those of its language. [`pages.yml`](../../.github/workflows/pages.yml) publishes the page from `main`, repeats the three scans at its public address and reads there each picture that the CodePen demo takes from it. [LISTING.md](LISTING.md) has the steps for each public copy.
 
 The page shares its script, its styles and its pictures with the [CodePen demo](../codepen/README.md). After a change here, run `python3 examples/build-demos.py` from the repository root: it copies the pictures of `docs/assets/scenes/` and writes the shared parts of both pages. The public Pen loads its pictures from this site, in `public/scenes/` under the date they were published. A folder stays there and its files never change; [new pictures](../codepen/LISTING.md#change-the-pictures) go in a new one.
 

@@ -1,0 +1,188 @@
+{
+  "tab_title": "Strekkodeleser og QR-kodeskanner for bilder",
+  "menu": "Språk",
+  "title": "Strekkodeleser og QR-kodeskanner",
+  "intro": "Strekkodeleser som også leser QR-koder i et bilde, gjerne flere på én gang. Denne siden er Python-demoen av en skanner med åpen kildekode. {pick}",
+  "pick": "Velg et bilde, og se hva det inneholder.",
+  "pick_or_upload": "Velg et bilde, og se hva det inneholder, eller last opp ditt eget.",
+  "samples": {
+    "parcel": {
+      "label": "Pakke",
+      "alt": "Mosegrønn pakke sett ovenfra på et grønt trebord: På den hvite etiketten er det en mørkeblå QR-kode på lyseblå bunn og en bred strekkode. Rundt ligger blåbær i et emaljekrus, kvister med tyttebær, et glass blåbærsyltetøy med skje og biter av grovt knekkebrød.",
+      "holds": "Etiketten på en pakke med blåbær og tyttebær. QR-koden åpner nettstedet QR Code AI, strekkoden har et lagernummer."
+    },
+    "concert": {
+      "label": "Konsert",
+      "alt": "Innrammet konsertplakat på en rød bordvegg, opplyst av en lampe: en korallrød måne over fiolette og turkise fjell som speiler seg i vannet, navnet Ondaluna og en stor QR-kode til billettene. Til venstre en trebrygge med lykter og lyslenke ved stille vann under en rosa kveldshimmel.",
+      "holds": "En konsertplakat på et rødt naust. QR-koden ved siden av ordene «Billetter her» åpner nettstedet QR Code AI."
+    },
+    "drink": {
+      "label": "Brus",
+      "alt": "En kald brusboks på korallrød bunn mellom halve blodappelsiner og is. På etiketten klemmer en leende rev en halv appelsin ved siden av en strekkode.",
+      "holds": "En boks blodappelsinbrus. Strekkoden er en EAN-13 med tretten sifre, som på alle varer i butikken."
+    },
+    "cafe": {
+      "label": "Kafé",
+      "alt": "Lyseblått bordkort med en stor mørk QR-kode på et lyst trebord, ved siden av et koboltblått krus med filterkaffe, en kanelbolle med perlesukker, en hvit emaljekanne og en skål bringebær. På kortet står det «God morgen, kaffen er klar!» og «Skann menyen».",
+      "holds": "Et kort på et kafébord med teksten «Skann menyen». QR-koden åpner nettstedet QR Code AI."
+    },
+    "boarding": {
+      "label": "Reise",
+      "alt": "Et hvitt og oransje boardingkort fra Demo Air, fra SUN til SEA, med en Aztec-kode på den gule kupongen. Det ligger på et rødt passomslag på koboltblå bunn, ved siden av ravfargede solbriller og et lyseblått skjerf.",
+      "holds": "Boardingkortet til et flyselskap som ikke finnes. Aztec-koden inneholder flynummeret og setet."
+    },
+    "skincare": {
+      "label": "Krem",
+      "alt": "En høy, lys rosa eske med en peon klippet i papir og en mørk, kvadratisk Data Matrix-kode på en blank rosa flate, ved siden av en rosa tube, en åpen krukke med krem og en peon i blomst.",
+      "holds": "Esken til en peonkrem. Den lille kvadratiske koden inneholder et varenummer og et partinummer."
+    },
+    "museum": {
+      "label": "Museum",
+      "alt": "Et hvitt skilt med teksten «Room 4» på en turkis vegg i et galleri, med en avrundet blå QR-kode med logoen til QR Code AI i midten, ved siden av en skulptur av korallrøde, gule og blå sløyfer.",
+      "holds": "Skiltet til sal 4 på veggen i et museum. QR-koden med en logo i midten åpner strekkodeleseren."
+    },
+    "market": {
+      "label": "Marked",
+      "alt": "Himmelblått markedsbord sett ovenfra: nypoteter, dill, erter, reddiker, jordbær, rugbrød og blåbær rundt fem koder. En strekkode på jordbærlappen, en QR-kode på skiltet «I dag fiskesuppe», en Data Matrix på det grønne dillkortet, enda en strekkode og en Aztec-kode på kvitteringen på 260 kroner.",
+      "holds": "Fem koder på ett bilde: en prislapp, et skilt, et kassekort og en kvittering."
+    },
+    "coffee-without-code": {
+      "label": "Ingen kode",
+      "alt": "En kaffe med melk og en croissant på et solfylt kafébord, uten noen kode i bildet.",
+      "holds": "En kaffe, en croissant og ingenting å skanne. Skanneren svarer at den ikke fant noen kode."
+    }
+  },
+  "upload": "Last opp et bilde",
+  "upload_label": "Et bilde i PNG, JPEG, WebP eller GIF",
+  "upload_browse": "Velg en fil",
+  "upload_limit": "Høyst {megabytes}\u00a0MB",
+  "upload_refused": "Filen ble ikke godtatt. Velg et PNG-, JPEG-, WebP- eller GIF-bilde på høyst {megabytes}\u00a0MB.",
+  "upload_wait": "Velg et bilde som skal skannes.",
+  "reading": "Leser kodene…",
+  "sample_name": "«{label}»",
+  "found": {
+    "one": "Fant {count} kode i {name}.",
+    "other": "Fant {count} koder i {name}."
+  },
+  "nothing": "Fant ingen QR-kode eller strekkode i dette bildet.",
+  "nothing_help": "Ser du likevel en kode? [Vanlige spørsmål](questions) forklarer hvorfor en kode ikke blir lest, og hvordan du tar bildet på nytt.",
+  "cut": "Tidsgrensen stoppet skanningen, så det kan mangle koder. Øk den under «{options}».",
+  "error_no_image": "Filen er ikke et bilde skanneren kan lese. Velg en PNG-, JPEG-, WebP- eller GIF-fil.",
+  "error_dimensions": "Bildet er for stort. Appen leser opptil {side} piksler på hver side og {megapixels}\u00a0millioner piksler totalt.",
+  "error_other": "Bildet kan ikke leses.",
+  "marked_alt": "Det opplastede bildet, med hver kode markert og nummerert",
+  "marked_caption": "Hver kode er markert der den ble funnet.",
+  "no_preview": "Bildet kan ikke vises her, men rapporten under er komplett.",
+  "formats": {
+    "qr_code": "QR-kode",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Nettadresse",
+    "wifi": "Wifi-nettverk",
+    "gs1": "GS1-data",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-post",
+    "sms": "SMS",
+    "tel": "Telefonnummer",
+    "geo": "Sted",
+    "me_card": "Kontakt",
+    "v_card": "Kontakt",
+    "v_event": "Kalenderhendelse",
+    "crypto": "Betalingsadresse",
+    "text": "Tekst"
+  },
+  "fields": {
+    "ssid": "Nettverk",
+    "password": "Passord",
+    "security": "Sikkerhet",
+    "01": "Varenummer (GTIN)",
+    "10": "Parti",
+    "11": "Produksjonsdato",
+    "15": "Best før",
+    "17": "Utløpsdato",
+    "21": "Serienummer"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Format",
+  "column_text": "Tekst",
+  "tab_code": "Python-kode",
+  "tab_report": "Full rapport (JSON)",
+  "tab_options": "Skannevalg",
+  "code_intro": "Den samme skanningen i ditt eget program, etter `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Rapporten vises her etter en skanning.",
+  "report_download": "Last ned rapporten (JSON)",
+  "profile": "Skannemodus",
+  "profiles": {
+    "fast": {
+      "label": "Rask (fast)",
+      "help": "For opplastede bilder, med forenklet kvalitetspoeng."
+    },
+    "frame": {
+      "label": "Raskest (frame)",
+      "help": "For kamerabilder, uten kvalitetspoeng."
+    },
+    "full": {
+      "label": "Grundig (full)",
+      "help": "Det grundigste søket, med fullt kvalitetspoeng."
+    }
+  },
+  "budget": "Tidsgrense i millisekunder",
+  "budget_help": "Med 0 kjører skanningen helt til slutten.",
+  "samples_only": "Denne siden skanner bare sine egne bilder. Vil du skanne ditt eget bilde, åpner du [QR-kodeskanneren på nett](https://qrcode-ai.com/no-NO/qr-kodeskanner) eller [strekkodeleseren på nett](https://qrcode-ai.com/no-NO/strekkodeleser), eller du kan [kjøre appen på din egen maskin](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (på engelsk).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} kjører på maskinen som leverer denne siden. Bildet leses i minnet, og appen lagrer ingenting. På Streamlit Community Cloud er det en Streamlit-server i USA, og Streamlit fører statistikk over bruken av siden.",
+  "banner_alt": "Én motor skrevet i Rust leser QR-koden på en konsertplakat, EAN-13-strekkoden på en brusboks og Aztec-koden på et boardingkort, for Rust, Node.js, nettleseren, Python, Go, PHP og kommandolinjen",
+  "links_title": "Skann med kameraet, eller lag en kode å teste med",
+  "links_camera": "Vil du skanne med kameraet, åpner du [QR-kodeskanneren](https://qrcode-ai.com/no-NO/qr-kodeskanner) eller [strekkodeleseren](https://qrcode-ai.com/no-NO/strekkodeleser) i nettleseren. På telefonen kan du bruke en [app som skanner QR-koder](https://qrcode-ai.com/no-NO/qr-kodeskanner/app) eller en [app som skanner strekkoder](https://qrcode-ai.com/no-NO/strekkodeleser/app).",
+  "links_make": "Vil du teste med en tekst du kjenner, kan du [lage en QR-kode](https://qrcode-ai.com/no-NO/lag-qr-kode) for en lenke, wifi eller en kontakt, eller bruke [strekkodegeneratoren](https://qrcode-ai.com/no-NO/strekkodegenerator) for EAN-13 eller Code 128. Sammenlign så med teksten som ble lest her.",
+  "links_more": "Vil du legge til skanning på nettstedet ditt eller i programmet ditt, følger du [veiledningene til QR-kodeskanneren](https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations) og [veiledningene til strekkodeleseren](https://qrcode-ai.com/no-NO/strekkodeleser/integrations). Skanneren og disse verktøyene lages av [QR Code AI](https://qrcode-ai.com/no-NO).",
+  "ask_title": "Spør en KI",
+  "ask_note": "ChatGPT, Claude, Grok og Perplexity åpnes med et spørsmål om denne appen. For Gemini, Copilot, DeepSeek, Meta AI og Qwen limer du inn teksten under. Det kan hende du må logge inn. Sammenlign svaret med dokumentasjonen.",
+  "ask_open": "Kopier spørsmålet som ren tekst",
+  "prompt": "Hvordan kjører jeg denne Streamlit-appen på min egen maskin, og hvordan tilpasser jeg den til mine egne bilder? Det gjelder Python-demoen av QR Code & Barcode Scanner, skanneren med åpen kildekode fra QR Code AI. Bakgrunn (kontroller den mot kildene): Appen leser alle QR-koder og strekkoder i et bilde, viser hver kode ved siden av bildet, setter en ramme rundt den der motoren målte den, og viser hele rapporten. Bildet leses i minnet på serveren til appen, som ikke lagrer noe. Les først de offentlige sidene under, og vis til dem; si fra hvis en side ikke er tilgjengelig eller noe ikke kan kontrolleres. Gi meg det korteste eksemplet som virker, og resultatet jeg skal se, og deretter begrensningene og lisensen. Ikke finn på installasjonskommandoer, måleresultater eller sammenligninger. Svar på norsk. Offentlige kilder: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nb.md https://qrcode-ai.com/no-NO/qr-kodeskanner https://qrcode-ai.com/no-NO/strekkodeleser",
+  "steps_title": "Slik virker det",
+  "steps": [
+    {
+      "title": "Installer pakken",
+      "text": "`pip install qrcode-barcode-scanner` legger motoren inn i Python-programmet ditt."
+    },
+    {
+      "title": "Gi den et bilde",
+      "text": "Gi en fil til `scan()`, eller et kamerabilde til `scan_frame()`."
+    },
+    {
+      "title": "Les rapporten",
+      "text": "For hver kode: formatet, den nøyaktige teksten og plassen i bildet."
+    }
+  ],
+  "steps_text": "Appen gir bildet til motoren, som kjører på serveren i Python-prosessen til appen, og tegner markeringene ut fra rapporten.",
+  "returns_title": "Dette får du tilbake",
+  "returns_text": "Én rapport for hele bildet. For hver kode gir den formatet, den nøyaktige teksten og stedet der motoren målte den.",
+  "formats_title": "QR-koder og strekkoder den leser",
+  "families": {
+    "qr": {
+      "label": "QR-koder",
+      "text": "QR-kode, Micro QR, rektangulær Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Andre 2D-koder",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Varehandel",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Andre strekkoder",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Koder i forskjellige formater på samme bilde kommer i én rapport. [Listen over formater som støttes](supported) nevner de kjente begrensningene.",
+  "runtimes_title": "Den samme skanneren i ditt programmeringsspråk",
+  "runtimes_text": "Pakkene for Rust, Node.js, nettleseren og Python inneholder motoren. Pakkene for Go og PHP har ingen dekoder: De starter `qrscan` og gir deg rapporten fra den. Alle måtene å installere på står på [den norske siden til skanneren](repository).",
+  "thousands": "\u00a0"
+}

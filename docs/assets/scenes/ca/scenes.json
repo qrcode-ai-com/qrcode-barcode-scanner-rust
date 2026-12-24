@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Una caixa de mandarines a punt per enviar",
+      "alt": "Paquet blau fosc vist des de dalt sobre una taula del mateix color: a l’etiqueta blanca hi ha un codi QR verd fosc sobre verd clar i un codi de barres ample. Al voltant, mandarines amb les fulles, ametlles amb closca i pelades i una branca d’olivera.",
+      "dominant_color": "#164553",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294162,
+        "sha256": "61020994d82f927979a3a679c3327d381c4bcf47baeed2e45b6cd5f1d2f3aaf8"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24222,
+        "sha256": "278153be20c8e39e1974e5a419d5e3d8e1b51ba835807f28f402eabfc365dfa9"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ca-ES",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 736.8469,
+                "y": 251.36977
+              },
+              {
+                "x": 1045.3049,
+                "y": 232.67804
+              },
+              {
+                "x": 1063.1559,
+                "y": 542.5301
+              },
+              {
+                "x": 754.4648,
+                "y": 559.49677
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 368.0,
+                "y": 702.5
+              },
+              {
+                "x": 897.0,
+                "y": 702.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "El cartell d’un concert en un pati rosa",
+      "alt": "Cartell de concert emmarcat en una paret rosa, il·luminat per un llum: una lluna vermell taronja entre onades de ceràmica trencada blaves, turquesa, grogues i blanques, el nom Ondaluna i un codi QR gran per a les entrades. A la dreta, geranis, una falguera, una buguenvíl·lea i una cadira de boga.",
+      "dominant_color": "#c77380",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293077,
+        "sha256": "83660faa3f04f31324a3f5dff6d3053b734807d7daaecdfc23da9c206c8a065a"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24456,
+        "sha256": "4896a03a64918b7ee10221856ebf59c2e89953e554de1e306281c8c466ff9152"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ca-ES",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 282.72464,
+                "y": 543.3785
+              },
+              {
+                "x": 620.50073,
+                "y": 540.4058
+              },
+              {
+                "x": 623.6348,
+                "y": 882.5733
+              },
+              {
+                "x": 282.69073,
+                "y": 879.63684
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "La carta d’un bar en una terrassa al sol",
+      "alt": "Targeta de taula de color turquesa amb un codi QR gran i fosc sobre una taula groga al sol, al costat d’un tallat en got de vidre, pa amb tomàquet amb sal i una setrillera d’oli d’oliva. Hi diu «Bon dia, el cafè és a punt!» i «Escaneja la carta».",
+      "dominant_color": "#fabb2f",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 238745,
+        "sha256": "1a0c44f45aa20dadafdd9e4dfbaad79effef969093cd65de5ffcaa10e5be7eab"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24250,
+        "sha256": "5326b3dc147635d5b72b67dfc4159f1b872f598b6846693e344e7e8fcc2ede74"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ca-ES",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 274.5579,
+                "y": 341.5937
+              },
+              {
+                "x": 659.9205,
+                "y": 335.215
+              },
+              {
+                "x": 675.6683,
+                "y": 709.3171
+              },
+              {
+                "x": 297.14496,
+                "y": 726.68787
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinc codis sobre una taula vermella del mercat",
+      "alt": "Taula vermella de mercat vista des de dalt: tomàquets, pebrots verds, olives, cogombres, romaní i un formatge fresc al voltant de cinc codis. Un codi de barres a l’etiqueta dels tomàquets, un codi QR al rètol «Avui amanida», un Data Matrix a la targeta blava del romaní, un segon codi de barres i un codi Aztec al tiquet de 15 euros.",
+      "dominant_color": "#c83020",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290711,
+        "sha256": "e4711e262c440eeaec3547c7ac6425e8f3ff83ee58b61c5ec352fd2b3103d96b"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24288,
+        "sha256": "fa8e7e301a041dbb4afd8a589d54b3148a057d58c8bca7032cde2eb8902cdeca"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ca-ES",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 100.396545,
+                "y": 174.72318
+              },
+              {
+                "x": 400.9,
+                "y": 175.75447
+              },
+              {
+                "x": 400.97906,
+                "y": 474.42252
+              },
+              {
+                "x": 101.54164,
+                "y": 474.4957
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 552.5,
+                "y": 364.5
+              },
+              {
+                "x": 947.0,
+                "y": 364.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CAIXA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 266.02673,
+                "y": 584.8462
+              },
+              {
+                "x": 437.55695,
+                "y": 584.74664
+              },
+              {
+                "x": 434.97095,
+                "y": 757.13226
+              },
+              {
+                "x": 263.81982,
+                "y": 757.17206
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1191.0,
+                "y": 598.5
+              },
+              {
+                "x": 1420.0,
+                "y": 598.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "EUR 15,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1417.7125,
+                "y": 892.3907
+              },
+              {
+                "x": 1200.1841,
+                "y": 892.79297
+              },
+              {
+                "x": 1200.1881,
+                "y": 673.89716
+              },
+              {
+                "x": 1417.6364,
+                "y": 673.9182
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -78,7 +78,7 @@ def encoded(picture, name):
         ground.paste(picture, (0, 0), picture)
         picture = ground
     heaviest = HEAVIEST_CARD if name.endswith("/card.jpg") else HEAVIEST_PICTURE
-    for quality in range(82, 50, -4):
+    for quality in range(82, 38, -4):
         out = io.BytesIO()
         picture.save(out, kind, **{"WEBP": {"quality": quality, "method": 6}, "PNG": {"optimize": True},
                                    "JPEG": {"quality": quality, "optimize": True, "progressive": True}}[kind])
@@ -105,6 +105,7 @@ def main():
             continue
         old.append(name)
         if not options.check:
+            (SITE / name).parent.mkdir(parents=True, exist_ok=True)
             (SITE / name).write_bytes(encoded(reduced(source, recipe, name.endswith(".png")), name))
             recipe["made"] = made
     if options.check:

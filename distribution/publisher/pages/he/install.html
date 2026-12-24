@@ -1,0 +1,149 @@
+<h1>התקנת סורק ברקוד וסורק QR</h1>
+<p class="lead">סורק הברקוד הזה, בקוד פתוח, קורא גם קודי QR. מתקינים אותו בפקודה אחת, והוא חינמי. בוחרים את
+השורה שמתאימה למחשב, לשפת התכנות או לכלי שלכם. המנוע זהה בכולן, והתמונות נשארות במחשב שלכם, אלא אם כתוב אחרת.
+יש לכם רק קוד אחד ואין צורך להתקין? אפשר לפתוח את <a href="https://qrcode-ai.com/he-IL/sorek-barkod">סורק
+הברקוד המקוון</a> או את <a href="https://qrcode-ai.com/he-IL/sorek-qr-code">סורק ה-QR המקוון</a>.</p>
+
+<h2 id="command-line">שורת הפקודה ל-<bdi>macOS</bdi>, ל-Linux ול-Windows</h2>
+<p>החבילות האלה מתקינות את הפקודה <code>qrscan</code>. היא קוראת תמונה ומדפיסה דוח JSON עם הסוג והטקסט של כל
+קוד. העמודים המקושרים באנגלית.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew ל-macOS ול-Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop ל-Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey ל-Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix ו-NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin"><bdi>Arch Linux</bdi>, מתוך AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">חבילה ל-Debian ול-Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/"><bdi>Fedora</bdi>, מתוך COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/"><bdi>AppImage</bdi>, לכל Linux עדכני</a>הופכים את הקובץ לקובץ הרצה עם <code>chmod +x</code> ומריצים אותו</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux ל-Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli"><bdi>Cargo</bdi>, מקוד המקור</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner"><bdi>Wasmer</bdi>, כמודול WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>החבילות וסכומי הביקורת לכל מערכת נמצאים
+ב<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">עמוד
+הגרסאות</a> (באנגלית).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (באנגלית)
+מראה איזו גרסה מציעים עכשיו כמה מהמאגרים שלמעלה. שני מדריכים בעברית מסבירים את האפשרויות:
+<a href="https://qrcode-ai.com/he-IL/sorek-qr-code/cli">קריאת קודי QR משורת הפקודה</a>
+ו<a href="https://qrcode-ai.com/he-IL/sorek-barkod/cli">קריאת ברקודים משורת הפקודה</a>.</p>
+
+<h3 id="first-scan">בודקים את ההתקנה על תמונה אחת</h3>
+<p>התמונה שתורידו מראה חבילה עם שני קודים בתווית. סוף הפקודה, עם <code>jq</code>, משאיר רק את הסוג והטקסט של
+כל קוד.</p>
+<pre tabindex="0" aria-label="הפקודות שקוראות את תמונת החבילה, והתוצאה שלהן"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>התמונה שהפקודה הראשונה מורידה.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">אימג׳ים של קונטיינר</h2>
+<p>האימג׳ מריץ את <code>qrscan</code> ב-Linux AMD64 ו-ARM64 בלי התקנה נוספת. זה אותו אימג׳ בשלוש כתובות, אז
+כדאי לבחור במאגר שהשרתים שלכם כבר משתמשים בו. העמודים באנגלית.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+</ul>
+<p>כדי לקבל תמונות דרך HTTP משתמשים
+ב<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">אימג׳
+ה-HTTP</a> (העמוד באנגלית). <a href="https://qrcode-ai.com/he-IL/sorek-qr-code/docker">מדריך Docker בעברית</a>
+מראה איך מחברים תיקייה וקוראים את הדוח.</p>
+
+<h2 id="libraries">ספריות לתוכנה שלכם</h2>
+<p>כל ספרייה כוללת את המנוע או קוראת לו באותו מחשב, כך שהאפליקציה קוראת תמונות בלי שרת. עמודי החבילות
+באנגלית.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript בדפדפן</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner"><bdi>Deno</bdi>, מתוך JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift ל-iOS ול-macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin ל-<bdi>Android</bdi>, מתוך JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner"><bdi>C#</bdi> ו-<bdi>.NET</bdi></a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>החבילות ל-Go ול-PHP קוראות לפקודה <code>qrscan</code>, ולכן מתקינים אותה קודם. עמוד אינטרנט יכול לטעון את
+החבילה לדפדפן מתוך
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+או <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>
+בלי שלב בנייה (באנגלית).</p>
+
+<h2 id="agents">סוכני AI</h2>
+<p>עם שרת MCP או מיומנות (skill), עוזר ה-AI קורא את הקודים בתמונות ששמורות במחשב שלכם. העמודים המקושרים
+באנגלית.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">שרת MCP</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">מיומנות לכל סוכני הקוד</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">מיומנות, מתוך Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">תוסף ל-Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">אפליקציות, עורכים ואוטומציה</h2>
+<p>את הגרסאות האלה מתקינים מהחנות של כל כלי. <a href="/he/#integrations">העמוד הראשי</a> מתאר כל אחת ומציין
+אילו עדיין בבדיקה.</p>
+<ul>
+<li>דפדפן: <a href="https://addons.mozilla.org/he/firefox/addon/qr-code-barcode-scanner/">תוסף
+ל-Firefox</a></li>
+<li>אתר: <a href="https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">תוסף ל-WordPress</a> (תיאור
+באנגלית) ו<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">מודול ל-Joomla</a></li>
+<li>עורך או מחברת, באנגלית:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a>
+ו-<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>אוטומציה, באנגלית:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>תמונות שנוצרו ב-<bdi>AI</bdi>, באנגלית:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">צמתים ל-ComfyUI</a></li>
+</ul>
+
+<h2 id="try">מנסים לפני שמתקינים</h2>
+<ul>
+<li>בדפדפן: <a {{demo}}>הדגמה של המנוע</a>{{demo.note}}, וגם הקוד שלה פתוח
+ב-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+(באנגלית)</li>
+<li>במחברת:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> או
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(באנגלית)</li>
+<li>בעמוד מוכן:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> או
+<a href="https://qrcode-barcode-scanner.streamlit.app" hreflang="en">Streamlit</a> (באנגלית)</li>
+</ul>
+<p>צריך קוד לניסיון? אפשר <a href="https://qrcode-ai.com/he-IL/yetsirat-barkod-lamutsar">ליצור ברקוד</a> או
+<a href="https://qrcode-ai.com/he-IL/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%95%D7%93-qr">ליצור קוד QR</a>,
+לשמור את הטקסט שהקלדתם ולהשוות אותו לתוצאה. לקוד שכבר מודפס יש אפליקציות חינמיות ל-iPhone ול-Android:
+<a href="https://qrcode-ai.com/he-IL/sorek-qr-code/app">לקודי QR</a>
+ו<a href="https://qrcode-ai.com/he-IL/sorek-barkod/app">לברקודים</a>. מדריכים נוספים מראים את הסורק בכלים
+שלכם, <a href="https://qrcode-ai.com/he-IL/sorek-qr-code/integrations">עם קודי QR</a>
+ו<a href="https://qrcode-ai.com/he-IL/sorek-barkod/integrations">עם ברקודים</a>.</p>
+
+<h2 id="problems">אם ההתקנה לא מצליחה</h2>
+<ul>
+<li><strong>הפקודה לא נמצאת:</strong> פותחים מסוף חדש כדי לטעון שוב את PATH.</li>
+<li><strong>macOS חוסם את הארכיון שהורד:</strong> משווים את ה-SHA-256 שלו לזה שבעמוד הגרסאות, ואז מריצים
+בתיקייה <code>xattr -d com.apple.quarantine qrscan</code>. עם Homebrew אין בזה צורך.</li>
+<li><strong>Termux לא מוצא את החבילה:</strong> מריצים קודם <code>pkg install tur-repo</code>.</li>
+<li><strong>Go או PHP לא מוצאים את <code>qrscan</code>:</strong> מתקינים אחת מ<a href="#command-line">חבילות
+שורת הפקודה</a>.</li>
+<li><strong>לא נמצא קוד:</strong> מנסים את תמונת החבילה שלמעלה, ואז קוראים את
+<a href="/he/scan-barcode-help/#scan-tips">הטיפים לסריקה</a>.</li>
+</ul>
+<p>בכל מקרה אחר אפשר <a href="/he/scan-barcode-help/#issues">לשאול שאלה או לדווח על בעיה</a>.</p>

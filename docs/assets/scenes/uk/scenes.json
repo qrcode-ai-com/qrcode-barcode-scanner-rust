@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Коробка з медом і горіхами, готова до відправлення",
+      "alt": "Жовта посилка на потертому столі такого самого кольору, вигляд згори: на білій етикетці темно-зелений QR-код на світло-зеленому тлі та широкий штрихкод. Навколо волоські горіхи, банка меду з дерев’яною ложкою, шматок стільника і стиглий соняшник зі смугастим насінням.",
+      "dominant_color": "#db9a1c",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 286909,
+        "sha256": "ecb1f838b95abee8ade9ff509b6671aa99f4fa27f906ab40805735997e6d380e"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23974,
+        "sha256": "247d50ef9ce76682525531875eb62edc621bcc1ddb31addfd857a6dec7ebdec5"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/uk-UA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 805.0494,
+                "y": 247.84274
+              },
+              {
+                "x": 1093.0193,
+                "y": 234.88075
+              },
+              {
+                "x": 1111.0759,
+                "y": 525.7156
+              },
+              {
+                "x": 816.6293,
+                "y": 535.28876
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 466.0,
+                "y": 675.5
+              },
+              {
+                "x": 954.5,
+                "y": 675.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Афіша літнього вечора під виноградом",
+      "alt": "Афіша концерту в рамі на яскраво-синій стіні, освітлена лампою: персиковий місяць із паперу серед великих вирізаних квітів і трав, назва «Ондалуна» і великий QR-код для квитків. Праворуч вечірнє подвір’я з виноградом, гірляндою лампочок, довгими столами та геранню.",
+      "dominant_color": "#0d3484",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293142,
+        "sha256": "bce8e3d79dd1879bc7017a281eeb5a1c08b38006bceb06bd44880b6b8c5dd2d3"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24412,
+        "sha256": "a2c31bca9e1c51089e7e6cf543de6c3ce0487de757ebbfb15d594c2d59c165d2"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/uk-UA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 300.10214,
+                "y": 555.4611
+              },
+              {
+                "x": 663.1429,
+                "y": 555.95245
+              },
+              {
+                "x": 663.5696,
+                "y": 920.38
+              },
+              {
+                "x": 299.33438,
+                "y": 923.32947
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Картка з меню на літній терасі",
+      "alt": "Блакитна картка з великим темним QR-кодом на помаранчевому столі, поруч мідна джезва, чашечка кави, склянка води, шматок пирога з вишнями та мисочка вишень. На картці написано «Доброго ранку, кава готова!» і «Відскануйте меню».",
+      "dominant_color": "#d46a2f",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 265122,
+        "sha256": "63c7b97f236362bd606ed8aaa364bde08d670c8abb2939f4b04e461ee095461f"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23804,
+        "sha256": "50d14b0272d1078ca4ab385e2d3a53eea7991aa3016fd5f7a1f8ab0e5726acba"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/uk-UA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 948.2882,
+                "y": 315.35825
+              },
+              {
+                "x": 1335.5299,
+                "y": 324.76965
+              },
+              {
+                "x": 1311.3873,
+                "y": 718.75165
+              },
+              {
+                "x": 925.5303,
+                "y": 693.68195
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "П’ять кодів на смарагдовій скатертині",
+      "alt": "Смарагдова скатертина на ринку, вигляд згори: червоний перець, помідори, бринза, виноград, волоські горіхи, насіння соняшнику та фіолетова цибуля навколо п’яти кодів. Штрихкод на етикетці винограду, QR-код на табличці «Сьогодні рагу», Data Matrix на рожевій картці горіхів, другий штрихкод і код Aztec на чеку на 500 гривень.",
+      "dominant_color": "#125627",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289094,
+        "sha256": "34bf0b468445f8f560fabc4e2b491fd20494dd58d00fa8b084d65789b32fb80b"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24360,
+        "sha256": "4f4779027b6051db190387928391e771b5e80b7e5291162410f2383b146cf4dc"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/uk-UA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 444.49182,
+                "y": 167.68245
+              },
+              {
+                "x": 743.80676,
+                "y": 167.61246
+              },
+              {
+                "x": 742.9965,
+                "y": 467.78647
+              },
+              {
+                "x": 443.42007,
+                "y": 467.27554
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 905.0,
+                "y": 402.5
+              },
+              {
+                "x": 1377.0,
+                "y": 402.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "YASHCHYK-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1154.7941,
+                "y": 586.0318
+              },
+              {
+                "x": 1377.7378,
+                "y": 585.2651
+              },
+              {
+                "x": 1377.0687,
+                "y": 808.14606
+              },
+              {
+                "x": 1154.9767,
+                "y": 808.1463
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 117.0,
+                "y": 567.5
+              },
+              {
+                "x": 319.0,
+                "y": 567.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "UAH 500",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 124.68923,
+                "y": 734.18646
+              },
+              {
+                "x": 317.18826,
+                "y": 732.96277
+              },
+              {
+                "x": 313.76562,
+                "y": 925.6883
+              },
+              {
+                "x": 124.17895,
+                "y": 925.6383
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

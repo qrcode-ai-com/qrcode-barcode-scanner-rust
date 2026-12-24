@@ -1,0 +1,188 @@
+{
+  "tab_title": "QR-kód-olvasó és vonalkódolvasó képekhez",
+  "menu": "Nyelv",
+  "title": "QR-kód- és vonalkódolvasó",
+  "intro": "Olvasson be egy QR-kódot vagy vonalkódot egy képről, akár többet is egyszerre. Ez az oldal egy nyílt forráskódú olvasó Python-bemutatója. {pick}",
+  "pick": "Válasszon egy fényképet, és nézze meg, mi van rajta.",
+  "pick_or_upload": "Válasszon egy fényképet, és nézze meg, mi van rajta, vagy töltse fel a saját képét.",
+  "samples": {
+    "parcel": {
+      "label": "Csomag",
+      "alt": "Felülről fényképezett levendulakék csomag azonos színű asztalon: a fehér címkén sötétbarna QR-kód barackszínű alapon és széles vonalkód. Körülötte piros arcú sárgabarackok, zsineggel átkötött levendulacsokor és egy üveg baracklekvár kanállal.",
+      "holds": "Egy sárgabarackos, levendulás csomag címkéje. A QR-kód a QR Code AI oldalát nyitja meg, a vonalkódban egy készletszám van."
+    },
+    "concert": {
+      "label": "Koncert",
+      "alt": "Bekeretezett koncertplakát sötétzöld falon, lámpafényben: aranysárga hold hatalmas hímzett szirmok és levelek között, az Ondaluna név és egy nagy QR-kód a jegyekhez. Balra egy gangos ház esti udvara muskátlikkal, égősorral és kis kerek asztalokkal.",
+      "holds": "Egy koncertplakát egy gangos ház udvarán. A „Jegyek itt” felirat melletti QR-kód a QR Code AI oldalát nyitja meg."
+    },
+    "drink": {
+      "label": "Üdítő",
+      "alt": "Hideg üdítősdoboz korallpiros alapon, félbevágott vérnarancsok és jégkockák között. A címkéjén egy nevető róka fél narancsot ölel, mellette vonalkód.",
+      "holds": "Egy doboz vérnarancsos üdítő. A vonalkódja tizenhárom számjegyű EAN-13, mint a bolti termékeken."
+    },
+    "cafe": {
+      "label": "Kávézó",
+      "alt": "Aranysárga asztali kártya nagy, sötét QR-kóddal egy vörös márványasztalon, mellette tejhabos kávé és egy pohár víz ezüstszínű tálcán, két szelet mákos tekercs és egy tálka szilva. A kártyán ez áll: „Jó reggelt, kész a kávé!” és „Étlap QR-kóddal”.",
+      "holds": "Egy kártya a kávéház asztalán, rajta: „Étlap QR-kóddal”. A QR-kódja a QR Code AI oldalát nyitja meg."
+    },
+    "boarding": {
+      "label": "Repülő",
+      "alt": "A Demo Air fehér és narancssárga beszállókártyája SUN és SEA között, a sárga szelvényén Aztec-kóddal. Piros útlevéltokon fekszik kobaltkék alapon, borostyánszínű napszemüveg és égszínkék sál mellett.",
+      "holds": "Egy nem létező légitársaság beszállókártyája. Az Aztec-kódban a járatszám és az ülőhely van."
+    },
+    "skincare": {
+      "label": "Krém",
+      "alt": "Magas, halvány rózsaszín kozmetikai doboz papírból kivágott bazsarózsával és sötét, négyzet alakú Data Matrix-kóddal, fényes rózsaszín felületen, egy rózsaszín tubus, egy nyitott krémes tégely és egy kinyílt bazsarózsa mellett.",
+      "holds": "Egy bazsarózsás krém doboza. A kis négyzet alakú kódban a cikkszám és a tételszám van."
+    },
+    "museum": {
+      "label": "Múzeum",
+      "alt": "Fehér tábla „Room 4” felirattal egy kiállítóterem türkizkék falán, rajta lekerekített, kék QR-kód, közepén a QR Code AI logójával, mellette korallpiros, sárga és kék hurkokból álló szobor.",
+      "holds": "A 4. terem táblája egy múzeum falán. A középen logóval díszített QR-kód a vonalkódolvasót nyitja meg."
+    },
+    "market": {
+      "label": "Piac",
+      "alt": "Korallszínű piaci terítő felülről: piros és sárga paprika, szilva, fokhagyma, kukorica, mákgubók és rókagomba öt kód körül. Vonalkód a szilva címkéjén, QR-kód a „Ma lecsó” táblán, Data Matrix a zöld mákkártyán, második vonalkód és Aztec-kód az 5500 forintos blokkon.",
+      "holds": "Öt kód egyetlen fényképen: egy árcímke, egy tábla, egy ládakártya és egy nyugta."
+    },
+    "coffee-without-code": {
+      "label": "Nincs kód",
+      "alt": "Tejeskávé és croissant egy napsütötte kávéházi asztalon, kód nélkül.",
+      "holds": "Egy kávé, egy croissant, és semmi, amit be lehetne olvasni. Az olvasó azt válaszolja, hogy nem talált kódot."
+    }
+  },
+  "upload": "Kép feltöltése",
+  "upload_label": "PNG-, JPEG-, WebP- vagy GIF-kép",
+  "upload_browse": "Fájl kiválasztása",
+  "upload_limit": "Legfeljebb {megabytes}\u00a0MB",
+  "upload_refused": "A fájl nem fogadható el. Válasszon egy legfeljebb {megabytes}\u00a0MB méretű PNG-, JPEG-, WebP- vagy GIF-képet.",
+  "upload_wait": "Válassza ki a beolvasandó képet.",
+  "reading": "Kódok beolvasása…",
+  "sample_name": "„{label}”",
+  "found": {
+    "one": "{count} kódot találtunk ezen a képen: {name}.",
+    "other": "{count} kódot találtunk ezen a képen: {name}."
+  },
+  "nothing": "Ezen a képen nem található QR-kód vagy vonalkód.",
+  "nothing_help": "Ön mégis lát egy kódot? A [gyakori kérdések](questions) elmondják, miért nem olvasható be egy kód, és hogyan ismételje meg a fényképet.",
+  "cut": "Az időkorlát megállította a beolvasást, ezért hiányozhatnak kódok. Emelje meg a „{options}” lapon.",
+  "error_no_image": "Ez a fájl nem olyan kép, amelyet az olvasó be tud olvasni. Válasszon PNG-, JPEG-, WebP- vagy GIF-fájlt.",
+  "error_dimensions": "Ez a kép túl nagy. Az alkalmazás legfeljebb {side} képpont széles és magas, összesen {megapixels}\u00a0millió képpontos képeket olvas be.",
+  "error_other": "Ez a kép nem olvasható be.",
+  "marked_alt": "A feltöltött kép, minden kód megjelölve és megszámozva",
+  "marked_caption": "Minden kód ott van megjelölve, ahol az olvasó megtalálta.",
+  "no_preview": "Ehhez a képhez itt nincs előnézet, de az alábbi jelentés teljes.",
+  "formats": {
+    "qr_code": "QR-kód",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Webcím",
+    "wifi": "Wifihálózat",
+    "gs1": "GS1-adatok",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-mail",
+    "sms": "SMS",
+    "tel": "Telefonszám",
+    "geo": "Hely",
+    "me_card": "Névjegy",
+    "v_card": "Névjegy",
+    "v_event": "Naptáresemény",
+    "crypto": "Fizetési cím",
+    "text": "Szöveg"
+  },
+  "fields": {
+    "ssid": "Hálózat",
+    "password": "Jelszó",
+    "security": "Biztonság",
+    "01": "Cikkszám (GTIN)",
+    "10": "Gyártási tétel",
+    "11": "Gyártás dátuma",
+    "15": "Minőségét megőrzi",
+    "17": "Lejárat dátuma",
+    "21": "Sorozatszám"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Formátum",
+  "column_text": "Szöveg",
+  "tab_code": "Python-kód",
+  "tab_report": "Teljes jelentés (JSON)",
+  "tab_options": "Beolvasási beállítások",
+  "code_intro": "Ugyanez a beolvasás a saját programjában, a `pip install qrcode-barcode-scanner` parancs után:",
+  "report_wait": "A jelentés a beolvasás után itt jelenik meg.",
+  "report_download": "A jelentés letöltése (JSON)",
+  "profile": "Beolvasási mód",
+  "profiles": {
+    "fast": {
+      "label": "Gyors (fast)",
+      "help": "Feltöltött képekhez, egyszerűsített minőségi pontszámmal."
+    },
+    "frame": {
+      "label": "Leggyorsabb (frame)",
+      "help": "Kameraképekhez, minőségi pontszám nélkül."
+    },
+    "full": {
+      "label": "Alapos (full)",
+      "help": "A legalaposabb keresés, teljes minőségi pontszámmal."
+    }
+  },
+  "budget": "Időkorlát ezredmásodpercben",
+  "budget_help": "A 0 értékkel a beolvasás a végéig fut.",
+  "samples_only": "Ez az oldal csak a próbafényképeit olvassa be. Saját képhez nyissa meg az [online QR-kód-olvasót](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3) vagy az [online vonalkódolvasót](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3), vagy [futtassa az alkalmazást a saját gépén](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (angolul).",
+  "note": "A [QR Code & Barcode Scanner](repository) {version} azon a gépen fut, amely ezt az oldalt kiszolgálja. A képet a memóriában olvassa be, és az alkalmazás semmit sem tárol. A Streamlit Community Cloudon ez a Streamlit egyik egyesült államokbeli kiszolgálója, és a Streamlit statisztikát készít az oldal használatáról.",
+  "banner_alt": "Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ból és parancssorból",
+  "links_title": "Olvasson be kamerával, vagy készítsen próbakódot",
+  "links_camera": "Ha kamerával olvasna be, nyissa meg a böngészőben a [QR-kód-olvasót](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3) vagy a [vonalkódolvasót](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3). Telefonon használja a [QR-kód-olvasó alkalmazást](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app) vagy a [vonalkódolvasó alkalmazást](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app).",
+  "links_make": "Ha ismert szöveggel tesztelne, [készítsen QR-kódot](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor) egy hivatkozáshoz, wifihez vagy névjegyhez, vagy használja a [vonalkódgenerátort](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor) EAN-13- vagy Code 128-kódhoz. Utána hasonlítsa össze az itt beolvasott szöveggel.",
+  "links_more": "Ha a beolvasást a saját webhelyébe vagy programjába építené be, kövesse a [QR-kód-olvasó útmutatóit](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations) és a [vonalkódolvasó útmutatóit](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations). Az olvasót és ezeket az eszközöket a [QR Code AI](https://qrcode-ai.com/hu-HU) készíti.",
+  "ask_title": "Kérdezzen egy AI-t",
+  "ask_note": "A ChatGPT, a Claude, a Grok és a Perplexity egy erről az alkalmazásról szóló kérdéssel nyílik meg. A Gemini, a Copilot, a DeepSeek, a Meta AI és a Qwen esetén illessze be az alábbi szöveget. Előfordulhat, hogy be kell jelentkeznie. Vesse össze a választ a dokumentációval.",
+  "ask_open": "A kérdés másolása egyszerű szövegként",
+  "prompt": "Hogyan futtathatom ezt a Streamlit-alkalmazást a saját gépemen, és hogyan alakíthatom át a saját képeimhez? A QR Code & Barcode Scanner, a QR Code AI nyílt forráskódú olvasójának Python-bemutatójáról van szó. Megadott háttér (ellenőrizd a források alapján): az alkalmazás beolvassa egy kép összes QR-kódját és vonalkódját, minden kódot a kép mellett mutat, bekeretezi ott, ahol a motor megmérte, és a teljes jelentést is megjeleníti. A képet a memóriában olvassa be, az alkalmazás kiszolgálóján, amely semmit sem tárol. Először olvasd el az alábbi nyilvános oldalakat, és hivatkozz rájuk forrásként; szólj, ha egy oldal nem érhető el, vagy egy állítás nem ellenőrizhető. Add meg a legrövidebb működő példát és a várható kimenetet, utána a korlátokat és a licencet. Ne találj ki telepítési parancsokat, mérési eredményeket vagy összehasonlításokat. Magyarul válaszolj. Nyilvános források: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hu.md https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3 https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3",
+  "steps_title": "Így működik",
+  "steps": [
+    {
+      "title": "Telepítse a csomagot",
+      "text": "A `pip install qrcode-barcode-scanner` parancs hozzáadja a motort a Python-programjához."
+    },
+    {
+      "title": "Adjon meg egy képet",
+      "text": "Adjon át egy fájlt a `scan()`, vagy egy kameraképet a `scan_frame()` függvénynek."
+    },
+    {
+      "title": "Olvassa el a jelentést",
+      "text": "Minden kódhoz megkapja a formátumát, a pontos szövegét és a helyét a képen."
+    }
+  ],
+  "steps_text": "Az alkalmazás átadja a képet a motornak, amely a kiszolgálón, az alkalmazás Python-folyamatában fut, majd a jelentés alapján megrajzolja a jelöléseket.",
+  "returns_title": "Ezt kapja vissza",
+  "returns_text": "Egyetlen jelentést az egész fényképről. Minden kódhoz megadja a formátumot, a pontos szöveget és azt a helyet, ahol a motor megmérte.",
+  "formats_title": "A beolvasható QR-kódok és vonalkódok",
+  "families": {
+    "qr": {
+      "label": "QR-kódok",
+      "text": "QR-kód, Micro QR, téglalap alakú Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Más 2D-kódok",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Kereskedelem",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Más vonalkódok",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "A különböző formátumú kódok egy képről egyetlen jelentésbe kerülnek. A [támogatott formátumok listája](supported) megadja az ismert korlátokat.",
+  "runtimes_title": "Ugyanez az olvasó az Ön programnyelvén",
+  "runtimes_text": "A Rust-, a Node.js-, a böngészős és a Python-csomag tartalmazza a motort. A Go- és a PHP-csomagban nincs dekóder: a `qrscan` parancsot indítják el, és annak a jelentését adják vissza. Minden telepítési módot megtalál az [olvasó magyar nyelvű leírásában](repository).",
+  "thousands": "\u00a0"
+}

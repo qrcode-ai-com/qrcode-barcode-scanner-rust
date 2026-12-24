@@ -17,10 +17,10 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | `/` | What the scanner reads, its integrations with their listings and source, and its packages |
 | [`/install/`](https://qrcode-ai-com.github.io/install/) | Every command, image, library and store that installs the scanner, with a photo to check it |
 | [`/canva-qr-barcode-scanner/`](https://qrcode-ai-com.github.io/canva-qr-barcode-scanner/) | English tutorial for scanning two codes from one selected image in Canva |
-| [`/fr/scanner-qr-code-canva/`](https://qrcode-ai-com.github.io/fr/scanner-qr-code-canva/) | The same Canva tutorial and sample image in French |
 | `/privacy/` | What the scanner and each integration read, store and send |
 | `/terms/` | The licences of the source and of each published release |
 | `/support/` | Where to ask a question or report a problem or a vulnerability |
+| [`/fr/`](https://qrcode-ai-com.github.io/fr/), [`/de/`](https://qrcode-ai-com.github.io/de/), [`/es/`](https://qrcode-ai-com.github.io/es/), [`/pt-br/`](https://qrcode-ai-com.github.io/pt-br/), [`/it/`](https://qrcode-ai-com.github.io/it/), [`/ja/`](https://qrcode-ai-com.github.io/ja/), [`/id/`](https://qrcode-ai-com.github.io/id/), [`/tr/`](https://qrcode-ai-com.github.io/tr/), [`/vi/`](https://qrcode-ai-com.github.io/vi/), [`/th/`](https://qrcode-ai-com.github.io/th/), [`/ko/`](https://qrcode-ai-com.github.io/ko/), [`/pl/`](https://qrcode-ai-com.github.io/pl/), [`/nl/`](https://qrcode-ai-com.github.io/nl/), [`/ar/`](https://qrcode-ai-com.github.io/ar/), [`/zh-tw/`](https://qrcode-ai-com.github.io/zh-tw/), [`/sv/`](https://qrcode-ai-com.github.io/sv/), [`/ru/`](https://qrcode-ai-com.github.io/ru/), [`/zh-cn/`](https://qrcode-ai-com.github.io/zh-cn/), [`/af/`](https://qrcode-ai-com.github.io/af/), [`/ms/`](https://qrcode-ai-com.github.io/ms/), [`/ca/`](https://qrcode-ai-com.github.io/ca/), [`/cs/`](https://qrcode-ai-com.github.io/cs/), [`/da/`](https://qrcode-ai-com.github.io/da/), [`/es-mx/`](https://qrcode-ai-com.github.io/es-mx/), [`/fr-ca/`](https://qrcode-ai-com.github.io/fr-ca/), [`/is/`](https://qrcode-ai-com.github.io/is/), [`/lt/`](https://qrcode-ai-com.github.io/lt/), [`/hu/`](https://qrcode-ai-com.github.io/hu/), [`/nb/`](https://qrcode-ai-com.github.io/nb/), [`/pt-pt/`](https://qrcode-ai-com.github.io/pt-pt/), [`/ro/`](https://qrcode-ai-com.github.io/ro/), [`/sk/`](https://qrcode-ai-com.github.io/sk/), [`/sl/`](https://qrcode-ai-com.github.io/sl/), [`/sr/`](https://qrcode-ai-com.github.io/sr/), [`/fi/`](https://qrcode-ai-com.github.io/fi/), [`/el/`](https://qrcode-ai-com.github.io/el/), [`/bg/`](https://qrcode-ai-com.github.io/bg/), [`/uk/`](https://qrcode-ai-com.github.io/uk/), [`/he/`](https://qrcode-ai-com.github.io/he/), [`/hi/`](https://qrcode-ai-com.github.io/hi/), [`/ta/`](https://qrcode-ai-com.github.io/ta/), [`/zh-hk/`](https://qrcode-ai-com.github.io/zh-hk/) | The home, install, Canva and help pages in each language, written for its readers |
 | `/404.html` | The page shown for an unknown address; search engines are asked not to index it |
 | `/robots.txt`, `/sitemap.xml` | The site's pages, their translations and the browser demo, for search engines |
 | `/google1c3adbfccfc79ecd.html` | The proof of ownership Google Search Console reads. It is public by design and is not a page |
@@ -32,6 +32,19 @@ The site runs no scripts and has no cookies, no analytics and no external fonts.
 block of structured data, which a browser does not run. The pictures are smaller copies of pictures
 of the engine repository: `distribution/publisher/site.json` names the original of each one, and
 `scripts/build-publisher-pictures.py` makes a copy again when its original changes.
+
+The privacy notes and the licences are in English only: they are legal texts, and each translated page
+says so beside their links. `site.json` holds the languages of the site and groups each page with its
+translations. The address and the words of two links are in one entry per language: the online demo in
+`languages.<code>.demo` and the Python documentation in `languages.<code>.python_docs`. Change that
+entry when the page exists in the language. A language read from right to left has `"dir": "rtl"`: its
+pages are laid out in the mirror, apart from code and addresses. Each language shows photographs of its
+own country, with its products, prices and words. Mexican Spanish, European Portuguese, Canadian French
+and the Chinese of Hong Kong have a set of their region.
+The stage program refuses a page without one of its translations, a translation that is not named back,
+a link to a page of qrcode-ai.com in another language and a sentence left in English. Every language
+needs the home, install and help pages. Another page may wait for a translation when `not_translated`
+in `site.json` says so.
 
 The store listings prepared for the scanner's [browser extension](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/browser-extension/README.md) point to the pages of this site. The engine of that extension also runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner browser extension guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension) and the [barcode scanner browser extension guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension) explain the extension for each use. If a page is unavailable, the extension's README remains the reference.
 

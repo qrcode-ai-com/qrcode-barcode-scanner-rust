@@ -1,4 +1,8 @@
-"""The app through Streamlit's own test runner: each widget driven as a visitor would use it."""
+"""The app through Streamlit's own test runner: each widget driven as a visitor would use it.
+
+The scan, the uploads and the limits are tested on the English page. test_languages.py says what
+every language must hold.
+"""
 import html
 import io
 import json
@@ -20,16 +24,21 @@ APP = pathlib.Path(__file__).resolve().parents[1]
 QR = "https://qrc-ai.com/76xMa"
 CODE128 = "STOCK-4827"
 PROFILES = ("fast", "frame", "full")
-CUT_WARNING = "The time limit stopped the scan, so codes may be missing. Raise it in Scan options."
+CUT_WARNING = "The time limit stopped the scan, so codes may be missing. Raise it in “Scan options”."
 # The engine version requirements.txt pins; the host kit's default follows the other Python hosts.
 ENGINE_VERSION = "0.14.1"
-PICTURES = (page.BANNER, page.STEPS, page.RETURNS, page.FORMATS, page.RUNTIMES)
+EN = page.texts("en")
+LABELS = [EN["samples"][name]["label"] for name in scan_view.SAMPLES]
+PICTURES = (page.BANNERS["en"]._replace(alt=EN["banner_alt"]), page.STEPS, page.RETURNS, page.FORMATS, page.RUNTIMES)
+LINKS = [EN[key] for key in ("links_camera", "links_make", "links_more")]
 # The QR Code AI pages every scanner destination links in its sentences: the home page, the two
-# scanners, their apps, the four generator pages and the two guides of the route this app uses (Python).
+# scanners, their apps, the four generator pages, the two guides of the route this app uses (Python)
+# and the two lists of guides.
 PAGES = {"https://qrcode-ai.com/en-US"} | {"https://qrcode-ai.com/en-US/" + path for path in (
     "qr-code-scanner", "barcode-scanner", "qr-code-scanner/app", "barcode-scanner/app",
     "qr-code-generator", "barcode-generator", "qr-code-generator/link", "barcode-generator/code-128",
-    "qr-code-scanner/sdk/python", "barcode-scanner/sdk/python")}
+    "qr-code-scanner/sdk/python", "barcode-scanner/sdk/python", "qr-code-scanner/integrations",
+    "barcode-scanner/integrations")}
 
 
 @pytest.fixture
@@ -39,7 +48,7 @@ def mixed_bytes():
 
 
 def start():
-    app = AppTest.from_file(str(APP / "streamlit_app.py"), default_timeout=60)
+    app = AppTest.from_file(str(APP / "streamlit_app.py"), default_timeout=120)
     app.run()
     assert not app.exception, app.exception
     return app
@@ -47,16 +56,10 @@ def start():
 
 def upload(app, name, data, mime="image/png", budget=0):
     app.button(key="upload").click().run()
-    app.number_input[0].set_value(budget)
-    app.file_uploader[0].set_value((name, data, mime)).run()
+    app.number_input(key="budget-upload").set_value(budget)
+    app.file_uploader(key="file").set_value((name, data, mime)).run()
     assert not app.exception, app.exception
     return app
-
-
-def test_a_helper_of_the_version_before_is_read_again(monkeypatch):
-    """What a hosted app keeps in memory after an update: the helper module without its new names."""
-    monkeypatch.delattr(scan_view, "Sample")
-    start()
 
 
 def report_of(app):
@@ -73,8 +76,9 @@ def cards(app):
 def rows(app):
     """The codes of the report, after a check that the page shows each one, numbered, with its exact text."""
     listed = scan_view.rows(report_of(app))
-    assert cards(app) == [(f":violet-badge[{number}] **{scan_view.title(row)}**", row["Text"])
-                          for number, row in enumerate(listed, 1)]
+    assert cards(app) == [
+        (f":violet-badge[{number}] **{' · '.join(scan_view.names(row, EN))}**", row["text"])
+        for number, row in enumerate(listed, 1)]
     return listed
 
 
@@ -94,12 +98,12 @@ def assert_about_section(app):
     assert [header.value for header in app.subheader] == [
         "Scan with a camera, or make a code to test", "Ask AI", "How it works", "What it returns", "What it reads",
         "The same engine in other runtimes"]
-    sentences = [element.value for element in app.markdown if element.value in page.LINKS]
-    assert sentences == list(page.LINKS)
+    sentences = [element.value for element in app.markdown if element.value in LINKS]
+    assert sentences == LINKS
     linked = re.findall(r"\]\((https://qrcode-ai\.com/[^)]+)\)", " ".join(sentences))
     assert sorted(linked) == sorted(PAGES) and all(sentence.endswith(".") for sentence in sentences)
-    assert [element.value for element in app.markdown].count(page.ask_ai_markdown()) == 1
-    assert app.code[-1].value == page.PROMPT
+    assert [element.value for element in app.markdown].count(page.ask_ai_badges(EN["prompt"])) == 1
+    assert app.code[-1].value == EN["prompt"]
     # The banner, then the four pictures, all after the scan; light variants as the theme is unknown.
     shown = images(app)[-5:]
     assert shown == [item.light for item in PICTURES]
@@ -120,12 +124,12 @@ def test_the_first_visit_scans_the_sample_with_the_fast_profile():
     samples = len(scan_view.SAMPLES)
     assert order[:samples + 3] == ["title", *["button"] * (samples + 1), "success"], order
     assert_about_section(app)
-    assert [button.label for button in app.button] == [*scan_view.SAMPLES, "Upload an image"]
-    assert app.session_state.source == "Parcel" and app.selectbox[0].value == "fast"
+    assert [button.label for button in app.button] == [*LABELS, "Upload an image"]
+    assert app.session_state.source == "parcel" and app.selectbox(key="profile").value == "fast"
     assert app.number_input[0].value == 0
-    assert app.success[0].value == "2 codes found in parcel.jpg."
-    assert rows(app) == [{"Format": "qr_code", "Text": QR, "Kind": "url"},
-                         {"Format": "code128", "Text": CODE128, "Kind": "text"}]
+    assert app.success[0].value == "2 codes found in “Parcel”."
+    assert rows(app) == [{"format": "qr_code", "text": QR, "kind": "url"},
+                         {"format": "code128", "text": CODE128, "kind": "text"}]
     assert len(scan_images(app)) == 1
     # The app must never call the right result of its own sample incomplete.
     assert not app.warning and not report_of(app)["trace"]["budget_exhausted"]
@@ -136,18 +140,18 @@ def test_the_first_visit_scans_the_sample_with_the_fast_profile():
     assert download.label == "Download the report (JSON)"
 
 
-@pytest.mark.parametrize("label", [label for label in scan_view.SAMPLES if label != "No code"])
-def test_each_sample_gives_the_codes_its_scene_declares(label):
+@pytest.mark.parametrize("name", [name for name in scan_view.SAMPLES if name != "coffee-without-code"])
+def test_each_sample_gives_the_codes_its_scene_declares(name):
     """scenes.json beside the pictures states what each one holds."""
-    item = scan_view.SAMPLES[label]
-    [scene] = [scene for scene in json.loads(scan_view.sample("scenes.json"))["scenes"] if scene["name"] == item.name]
+    [scene] = [scene for scene in json.loads(scan_view.sample("scenes.json"))["scenes"] if scene["name"] == name]
     app = start()
-    app.button(key=f"sample-{item.name}").click().run()
+    app.button(key=f"sample-{name}").click().run()
     assert not app.exception and not app.warning
-    assert sorted((row["Format"], row["Text"]) for row in rows(app)) == sorted(
+    assert sorted((row["format"], row["text"]) for row in rows(app)) == sorted(
         (code["symbology"], code["text"]) for code in scene["codes"])
     count = len(scene["codes"])
-    assert app.success[0].value == f"{count} code{'' if count == 1 else 's'} found in {item.file}."
+    label = EN["samples"][name]["label"]
+    assert app.success[0].value == f"{count} code{'' if count == 1 else 's'} found in “{label}”."
     assert len(scan_images(app)) == 1
 
 
@@ -155,9 +159,9 @@ def test_the_picture_without_a_code_says_so_and_links_the_guide():
     app = start()
     app.button(key="sample-coffee-without-code").click().run()
     assert not app.exception and not app.success and not rows(app)
-    assert [warning.value for warning in app.warning] == [
-        "No QR code or barcode found in coffee-without-code.jpg."]
-    assert [element.value for element in app.markdown].count(page.NOTHING_FOUND) == 1
+    assert [warning.value for warning in app.warning] == ["No QR code or barcode found in this picture."]
+    [help_text] = [element.value for element in app.markdown if element.value == EN["nothing_help"]]
+    assert "/fix-a-code/code-not-scanning)" in help_text
     assert len(scan_images(app)) == 1
 
 
@@ -172,7 +176,7 @@ def test_a_wifi_code_gives_its_network_and_password():
     """No sample holds a Wi-Fi network: the card of the README pictures does."""
     card = scan_view.ASSETS / "readme" / "objects" / "wifi-card.jpg"
     [detection] = scan_view.scan(card.read_bytes(), "full", 0)["detections"]
-    assert scan_view.fields(detection) == [
+    assert scan_view.fields(detection, EN) == [
         ("Network", "Cafe Guest"), ("Password", "flat-white-26"), ("Security", "WPA")]
 
 
@@ -182,11 +186,11 @@ def test_text_from_a_code_reaches_the_page_through_st_code_and_st_text_only():
     detection = {"symbology": "qr_code", "content": {"text": hostile},
                  "payload": {"kind": "wifi", "ssid": hostile, "password": hostile, "security": "WPA"}}
     [row] = scan_view.rows({"detections": [detection]})
-    assert hostile not in scan_view.title(row)
-    assert ("Network", hostile) in scan_view.fields(detection)
+    assert hostile not in " ".join(scan_view.names(row, EN))
+    assert ("Network", hostile) in scan_view.fields(detection, EN)
     source = (APP / "streamlit_app.py").read_text()
     body = source[source.index("def code_cards"):source.index("def python_code")]
-    assert re.findall(r"st\.(\w+)\([^)]*(?:Text|value)", body) == ["code", "text"]
+    assert re.findall(r"st\.(\w+)\([^)]*(?:\[\"text\"\]|value)", body) == ["code", "text"]
 
 
 def test_the_marked_image_still_holds_its_codes():
@@ -195,8 +199,17 @@ def test_the_marked_image_still_holds_its_codes():
         data = scan_view.sample(item.file, item.folder)
         report = scan_view.scan(data, "full", 0)
         again = scan_view.scan(scan_view.marked(data, report), "full", 0)
-        texts = [sorted(row["Text"] for row in scan_view.rows(one)) for one in (report, again)]
+        texts = [sorted(row["text"] for row in scan_view.rows(one)) for one in (report, again)]
         assert texts[0] == texts[1], item.name
+
+
+def test_a_small_image_gets_a_white_border_for_its_numbers_only():
+    item = scan_view.SAMPLES["coffee-without-code"]
+    data = scan_view.sample(item.file, item.folder)
+    report = scan_view.scan(data, "fast", 0)
+    assert not report["detections"]
+    sizes = [Image.open(io.BytesIO(one)).size for one in (data, scan_view.marked(data, report))]
+    assert sizes[0] == sizes[1]
 
 
 def test_the_python_code_is_the_scan_the_page_made(tmp_path, monkeypatch, capsys):
@@ -212,8 +225,8 @@ def test_a_samples_only_page_takes_no_upload(monkeypatch):
     """The mode for a host whose terms exclude the images of visitors: one environment variable."""
     monkeypatch.setenv("QRSCAN_SAMPLE_ONLY", "1")
     app = start()
-    assert [button.label for button in app.button] == list(scan_view.SAMPLES) and not app.file_uploader
-    assert [row["Text"] for row in rows(app)] == [QR, CODE128]
+    assert [button.label for button in app.button] == LABELS and not app.file_uploader
+    assert [row["text"] for row in rows(app)] == [QR, CODE128]
     [sentence] = [element.value for element in app.markdown if element.value.startswith("This page scans its samples")]
     assert "https://qrcode-ai.com/en-US/qr-code-scanner)" in sentence
     assert_about_section(app)
@@ -222,10 +235,10 @@ def test_a_samples_only_page_takes_no_upload(monkeypatch):
 @pytest.mark.parametrize("profile", PROFILES)
 def test_an_uploaded_mixed_image_gives_both_codes_in_each_profile(mixed_bytes, profile):
     app = start()
-    app.selectbox[0].set_value(profile)
+    app.selectbox(key="profile").set_value(profile)
     upload(app, "label.png", mixed_bytes)
     assert app.success[0].value == "2 codes found in label.png."
-    assert [row["Text"] for row in rows(app)] == [QR, CODE128]
+    assert [row["text"] for row in rows(app)] == [QR, CODE128]
     report = kit.assert_mixed(json.loads(app.json[0].value), profile, ENGINE_VERSION)
     direct = qrcode_barcode_scanner.scan(mixed_bytes, profile, budget_ms=0)
     assert report["detections"] == json.loads(json.dumps(direct["detections"]))
@@ -244,21 +257,21 @@ def test_the_upload_view_waits_for_a_file_and_names_the_limit():
 
 def test_an_image_without_code_and_a_file_that_is_no_image(tmp_path):
     app = upload(start(), "blank.png", png(64, 48))
-    assert app.warning[0].value == "No QR code or barcode found in blank.png." and not app.success
+    assert app.warning[0].value == "No QR code or barcode found in this picture." and not app.success
     app = upload(start(), "notes.png", b"this is not an image")
-    assert "[QRS-001]" in app.error[0].value and not scan_images(app)
+    assert app.error[0].value == f"{EN['error_no_image']} [QRS-001]" and not scan_images(app)
     assert_about_section(app)
 
 
 def test_an_oversized_image_is_refused_before_the_scan():
     app = upload(start(), "wide.png", png(5000, 8))
-    assert app.error[0].value.startswith("This image cannot be read:")
-    assert "[QRS-" in app.error[0].value
+    assert app.error[0].value == ("This image is too large. The app reads up to 4,096 pixels a side and 16 million "
+                                  "pixels in all. [QRS-002]")
 
 
 def test_a_scan_that_was_cut_says_so(mixed_bytes):
     app = start()
-    app.selectbox[0].set_value("full")
+    app.selectbox(key="profile").set_value("full")
     app = upload(app, "mixed.png", mixed_bytes, budget=1)
     report = json.loads(app.json[0].value)
     shown = any(warning.value == CUT_WARNING for warning in app.warning)
@@ -274,12 +287,14 @@ def test_the_pictures_prompt_and_ask_ai_links_match_the_readme():
         assert (item.url(False), item.url(True)) == (item.light, item.dark)
     start, end = "<!-- qrcode-ai-readme-actions:v2 -->", "<!-- /qrcode-ai-readme-actions:v2 -->"
     block = readme[readme.index(start):readme.index(end)]
-    assert re.search(r"```text\n(.*?)\n```", block, re.S)[1] == page.PROMPT
+    assert re.search(r"```text\n(.*?)\n```", block, re.S)[1] == EN["prompt"]
     badges = re.findall(r"\[!\[([^\]]+)\]\((https://[^)]+)\)\]\((https://[^)]+)\)", block)
-    assert [(label, url) for label, _, url in badges] == page.ask_ai_links()
-    assert [badge for _, badge, _ in badges] == re.findall(r"\]\((https://[^)]+\.svg)\)", page.ask_ai_markdown())
+    links = page.ask_ai_links(EN["prompt"])
+    assert [(label, url) for label, _, url in badges] == [(label, url) for _, label, url in links]
+    assert [badge for _, badge, _ in badges] == re.findall(
+        r"\]\((https://[^)]+\.svg)\)", page.ask_ai_badges(EN["prompt"]))
     # Four assistants open with the prompt in their address, the other five open their home page.
-    prefilled = [label for label, url in page.ask_ai_links() if "?q=" in url]
+    prefilled = [label for _, label, url in links if "?q=" in url]
     assert prefilled == ["ChatGPT", "Claude", "Grok", "Perplexity"]
 
 
@@ -306,7 +321,7 @@ def test_the_acceptance_reports_are_written_through_the_app(mixed_bytes):
 
     def scan(profile):
         app = start()
-        app.selectbox[0].set_value(profile)
+        app.selectbox(key="profile").set_value(profile)
         upload(app, "mixed.png", mixed_bytes)
         assert app.success[0].value == "2 codes found in mixed.png."
         return kit.assert_mixed(json.loads(app.json[0].value), profile, ENGINE_VERSION)

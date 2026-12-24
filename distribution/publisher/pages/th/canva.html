@@ -1,0 +1,52 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">วิธีสแกน<span class="whole">คิวอาร์โค้ด</span>ใน Canva</h1>
+<p class="lead">หากต้องการสแกนคิวอาร์โค้ดใน Canva เพียงเลือกรูปภาพในงานออกแบบ แอปจะอ่านบาร์โค้ดบนฉลากด้วย แล้วเทียบกับรหัสสินค้าของคุณ</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">ดูวิดีโอ 24 วินาที (ภาษาอังกฤษ)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide-th.jpg" width="1200" height="675" alt="กล่องพัสดุสีเขียวน้ำทะเลมองจากด้านบน ท่ามกลางเงาะและมังคุด ฉลากมีคิวอาร์โค้ดสีน้ำตาลเข้มและบาร์โค้ด STOCK-4827">
+<figcaption>กล่องพัสดุที่ใช้เป็นตัวอย่าง</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">สแกนภาพตัวอย่าง</h2>
+<p>แอป <strong lang="en">QR Barcode Scanner</strong> อยู่ระหว่างการตรวจสอบของ Canva ระหว่างที่ยังไม่เปิดให้ใช้ทั่วไป คุณต้องมีสิทธิ์ใช้รุ่นทดลองจึงจะทำตามขั้นตอนเหล่านี้ในหน้าแก้ไขได้ ปุ่มต่าง ๆ ยังเป็นภาษาอังกฤษ</p>
+<ol class="guide-steps">
+<li><strong>วางรูปภาพ</strong> ดาวน์โหลด<a href="{{parcel.original}}">รูปกล่องพัสดุ</a> เพิ่มลงในงานออกแบบ Canva แล้วคลิกรูปนั้นบนหน้า</li>
+<li><strong>พิมพ์ข้อความที่ต้องการตรวจ</strong> เปิด <strong lang="en">QR Barcode Scanner</strong> เลือกโหมด <strong lang="en">Full</strong> แล้วพิมพ์ <code>STOCK-4827</code> ในช่อง <strong lang="en">Expected text</strong> (ข้อความที่ต้องการตรวจ)</li>
+<li><strong>อ่านทั้งสองโค้ด</strong> คลิก <strong lang="en">Scan selected image</strong> (สแกนภาพที่เลือก) แผงจะแสดงชนิดและข้อความของแต่ละโค้ด แล้วเทียบกับข้อความที่คุณพิมพ์ทีละตัวอักษร</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">ผลการสแกน</h2>
+<p>ข้อความที่ต้องการตรวจ: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">ตรงกัน (<span lang="en">Matches</span>)</span></dd>
+<dt>คิวอาร์โค้ด</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">ไม่ตรงกัน (<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>บาร์โค้ดตรงกับรหัสสินค้า ส่วนคิวอาร์โค้ดมีลิงก์อยู่ข้างใน จึงเป็นเรื่องปกติที่ผลจะไม่ตรงกัน แผงจะแสดงที่อยู่เว็บเท่านั้น ไม่เปิดลิงก์ให้</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">แอปอ่านภาพไหน</h2>
+<p>แอปอ่านไฟล์ต้นฉบับที่ความละเอียดเต็ม โค้ดที่คุณครอบตัดออกไปแล้วจึงอาจยังอยู่ในผลการสแกน ส่วนฟิลเตอร์และสิ่งที่วางทับบนภาพจะไม่ถูกนำมาคิด</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">ตรวจงานออกแบบก่อนพิมพ์</h2>
+<p>หากต้องการตรวจคิวอาร์โค้ดแทนรหัสสินค้า ให้วางที่อยู่เว็บที่ถูกต้องในช่อง <strong lang="en">Expected text</strong> แล้วสแกนอีกครั้ง ต่างกันเพียงตัวอักษรเดียว ผลก็จะเป็น <strong lang="en">Differs</strong></p>
+<p>ผลของการครอบตัด เงา หรือสิ่งที่ทับอยู่บนโค้ดต้องตรวจจากหน้าที่เสร็จแล้ว ให้ส่งออกหน้านั้นแล้วสแกนไฟล์ที่ได้ สุดท้าย ลองพิมพ์ตัวอย่างขนาดจริงหนึ่งแผ่นแล้วสแกนด้วยโทรศัพท์</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">สร้างโค้ดแล้วอ่านซ้ำ</h2>
+<ul>
+<li>สำหรับงานออกแบบ: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-QR-Code">สร้าง QR Code</a> หรือ <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94">สร้างบาร์โค้ด</a></li>
+<li>ในเบราว์เซอร์: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94">สแกนคิวอาร์โค้ดออนไลน์</a> หรือ <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94">สแกนบาร์โค้ดออนไลน์</a></li>
+<li>ใช้โทรศัพท์กับฉลากที่พิมพ์แล้ว: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app">แอปสแกนคิวอาร์โค้ด</a> และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app">แอปสแกนบาร์โค้ด</a></li>
+<li>คู่มือสำหรับเครื่องมืออื่น: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations">คิวอาร์โค้ด</a> และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations">บาร์โค้ด</a></li>
+</ul>
+<p>มีคำถามเพิ่มเติมใช่ไหม <a href="/th/scan-qr-code-help/">หน้าช่วยเหลือ</a>มีเรื่อง Adobe Express และ Photoshop ด้วย หากไม่ได้ใช้ Canva คุณ<a href="/th/install-qr-code-scanner/">ติดตั้งเครื่องสแกน</a>ในเบราว์เซอร์หรือในแอปของคุณเองได้</p>
+</section>

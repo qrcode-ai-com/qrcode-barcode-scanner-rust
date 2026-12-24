@@ -15,7 +15,7 @@ Add a QR code and barcode scanner to a Joomla page. A visitor chooses an image o
 
 You need Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later.
 
-1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.7/pkg_qrcodebarcodescanner-0.1.7.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
+1. [Download the package](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.8/pkg_qrcodebarcodescanner-0.1.8.zip) and keep it zipped. It is also listed in the [Joomla Extensions Directory](https://extensions.joomla.org/extension/qr-code-barcode-scanner/).
 2. In the Joomla administrator, open **System › Install › Extensions** and drop the zip under **Upload Package File**.
 3. Open **Content › Site Modules** and open **QR Code & Barcode Scanner**. Choose a **Position** (for the Cassiopeia template, `main-top` is above the article), set **Status** to **Published**, choose the pages under **Menu Assignment**, then **Save & Close**.
 
@@ -40,6 +40,8 @@ PAID 14.50
 To test with your own value, make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and compare the text the module shows with the text you typed. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -152,7 +154,7 @@ node node_modules/playwright/cli.js install chromium
 npm run test:page
 ```
 
-`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.8.zip` and its update file, which holds its SHA-256. Every site reads [updates.xml](updates.xml), so that file keeps the published version: until the next one is published, its update file is [updates-next.xml](updates-next.xml). The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:page` reads images with the built module on plain pages: keyboard, narrow and zoomed pages, right to left, light, dark and forced colours. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, in English, French and Japanese, then uninstalls it.
+`npm run build` writes `build/pkg_qrcodebarcodescanner-0.1.8.zip` and its update file, which holds its SHA-256. Every site reads [updates.xml](updates.xml), so that file keeps the published version: until the next one is published, its update file is `updates-next.xml`. The same inputs give the same bytes on Linux, macOS and Windows. `npm run test:page` reads images with the built module on plain pages: keyboard, narrow and zoomed pages, right to left, light, dark and forced colours. `npm run test:joomla` needs Docker: it installs the package on a new Joomla site, publishes the module, reads both codes as a visitor, in English, French and Japanese, then uninstalls it.
 
 To add a language, see [scripts/languages.mjs](scripts/languages.mjs). A test fails when a text has no translation, loses a placeholder or stays in English.
 

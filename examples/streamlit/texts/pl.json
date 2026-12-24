@@ -1,0 +1,189 @@
+{
+  "tab_title": "Skaner kodów QR i kodów kreskowych ze zdjęcia",
+  "menu": "Język",
+  "title": "Skaner kodów QR i kodów kreskowych",
+  "intro": "Ten skaner QR odczytuje wszystkie kody QR i kody kreskowe na obrazie. Strona to demo w Pythonie, a skaner jest open source. {pick}",
+  "pick": "Wybierz zdjęcie i zobacz, co zawiera.",
+  "pick_or_upload": "Wybierz zdjęcie i zobacz, co zawiera, albo prześlij własny obraz.",
+  "samples": {
+    "parcel": {
+      "label": "Paczka",
+      "alt": "Fioletowa paczka widziana z góry na śliwkowym stole: na białej etykiecie ciemnozielony kod QR na jasnozielonym tle i szeroki kod kreskowy. Dookoła śliwki, słoik miodu z drewnianym nabierakiem i kawałek plastra miodu.",
+      "holds": "Etykieta paczki ze śliwkami i miodem. Kod QR otwiera stronę QR Code AI, a kod kreskowy zawiera numer magazynowy."
+    },
+    "concert": {
+      "label": "Koncert",
+      "alt": "Oprawiony plakat koncertowy na ścianie z czerwonej cegły, oświetlony lampą: koralowy księżyc między wielkimi zielonymi liśćmi, nazwa Ondaluna i duży kod QR do biletów. Po lewej mokry od deszczu dziedziniec z girlandą żarówek, ławkami i rowerem.",
+      "holds": "Plakat koncertu na dziedzińcu starej fabryki. Kod QR obok napisu „Bilety tutaj” otwiera stronę QR Code AI."
+    },
+    "drink": {
+      "label": "Napój",
+      "alt": "Zimna puszka napoju na koralowym tle, wśród przekrojonych czerwonych pomarańczy i kostek lodu. Na etykiecie śmiejący się lis obejmuje połówkę pomarańczy obok kodu kreskowego.",
+      "holds": "Puszka napoju z czerwonych pomarańczy. Kod kreskowy EAN-13 ma trzynaście cyfr, jak na produktach w sklepie."
+    },
+    "cafe": {
+      "label": "Kawiarnia",
+      "alt": "Łososiowy stojak z dużym ciemnym kodem QR na niebieskozielonym stoliku kawiarni, obok filiżanka kawy przelewowej, kawałek ciasta ze śliwkami i kruszonką z bitą śmietaną oraz chaber. Napisy: „Dobra kawa, dobry dzień.” i „Zeskanuj i zobacz menu”.",
+      "holds": "Karta na stoliku w kawiarni z napisem „Zeskanuj i zobacz menu”. Jej kod QR otwiera stronę QR Code AI."
+    },
+    "boarding": {
+      "label": "Lot",
+      "alt": "Biało-pomarańczowa karta pokładowa Demo Air z SUN do SEA, z kodem Aztec na żółtym odcinku. Leży na czerwonej okładce paszportu na kobaltowym tle, obok okularów z bursztynowymi szkłami i błękitnej apaszki.",
+      "holds": "Karta pokładowa linii lotniczej, która nie istnieje. Kod Aztec zawiera numer lotu i miejsca."
+    },
+    "skincare": {
+      "label": "Krem",
+      "alt": "Wysokie jasnoróżowe pudełko kosmetyku z piwonią wyciętą z papieru i ciemnym kwadratowym kodem Data Matrix, na błyszczącym różowym blacie, obok różowej tubki, otwartego słoiczka kremu i rozwiniętej piwonii.",
+      "holds": "Pudełko kremu z piwonią. Mały kwadratowy kod zawiera numer produktu i numer partii."
+    },
+    "museum": {
+      "label": "Muzeum",
+      "alt": "Biała tabliczka z napisem „Room 4” na turkusowej ścianie galerii, z niebieskim kodem QR o zaokrąglonych kształtach i logo QR Code AI pośrodku, obok rzeźby z koralowych, żółtych i niebieskich pętli.",
+      "holds": "Tabliczka sali 4 na ścianie muzeum. Kod QR z logo pośrodku otwiera skaner kodów kreskowych."
+    },
+    "market": {
+      "label": "Targ",
+      "alt": "Miętowy stół targowy widziany z góry, a na nim białe szparagi, czereśnie, kalarabka, koperek, rzodkiewki i chleb żytni wokół pięciu kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie na 49,00 zł.",
+      "holds": "Pięć kodów na jednym zdjęciu: naklejka z ceną, karteczka, karta skrzynki i paragon."
+    },
+    "coffee-without-code": {
+      "label": "Bez kodu",
+      "alt": "Kawa z mlekiem i croissant na słonecznym stoliku w kawiarni, bez żadnego kodu na zdjęciu.",
+      "holds": "Kawa, croissant i nic do odczytania. Skaner odpowiada, że nie znaleziono kodu."
+    }
+  },
+  "upload": "Prześlij obraz",
+  "upload_label": "Obraz PNG, JPEG, WebP lub GIF",
+  "upload_browse": "Wybierz plik",
+  "upload_limit": "Maksymalnie {megabytes} MB",
+  "upload_refused": "Ten plik nie został przyjęty. Wybierz obraz PNG, JPEG, WebP lub GIF o rozmiarze do {megabytes} MB.",
+  "upload_wait": "Wybierz obraz do zeskanowania.",
+  "reading": "Odczytywanie kodów…",
+  "sample_name": "„{label}”",
+  "found": {
+    "one": "Znaleziono {count} kod na zdjęciu {name}.",
+    "few": "Znaleziono {count} kody na zdjęciu {name}.",
+    "many": "Znaleziono {count} kodów na zdjęciu {name}."
+  },
+  "nothing": "Na tym obrazie nie znaleziono kodu QR ani kodu kreskowego.",
+  "nothing_help": "Przeczytaj w poradniku: [Kod się nie skanuje? Sprawdź cztery rzeczy](guide).",
+  "cut": "Limit czasu przerwał skanowanie, więc może brakować części kodów. Zwiększ go w zakładce „{options}”.",
+  "error_no_image": "Skaner nie może odczytać tego pliku jako obrazu. Wybierz plik PNG, JPEG, WebP lub GIF.",
+  "error_dimensions": "Ten obraz jest za duży. Aplikacja odczytuje obrazy do {side} pikseli na bok i do {megapixels} milionów pikseli łącznie.",
+  "error_other": "Nie można odczytać tego obrazu.",
+  "marked_alt": "Przesłany obraz z oznaczonymi i ponumerowanymi kodami",
+  "marked_caption": "Każdy kod jest oznaczony w miejscu, w którym go znaleziono.",
+  "no_preview": "Podgląd tego obrazu jest tu niedostępny, ale raport poniżej jest pełny.",
+  "formats": {
+    "qr_code": "Kod QR",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Adres strony",
+    "wifi": "Sieć Wi-Fi",
+    "gs1": "Dane GS1",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-mail",
+    "sms": "SMS",
+    "tel": "Numer telefonu",
+    "geo": "Lokalizacja",
+    "me_card": "Kontakt",
+    "v_card": "Kontakt",
+    "v_event": "Wydarzenie w kalendarzu",
+    "crypto": "Adres płatności",
+    "text": "Tekst"
+  },
+  "fields": {
+    "ssid": "Sieć",
+    "password": "Hasło",
+    "security": "Zabezpieczenia",
+    "01": "Numer produktu (GTIN)",
+    "10": "Partia",
+    "11": "Data produkcji",
+    "15": "Najlepiej użyć przed",
+    "17": "Data ważności",
+    "21": "Numer seryjny"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Format",
+  "column_text": "Tekst",
+  "tab_code": "Kod w Pythonie",
+  "tab_report": "Pełny raport (JSON)",
+  "tab_options": "Opcje skanowania",
+  "code_intro": "To samo skanowanie w twoim programie, po `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Raport pojawi się tutaj po skanowaniu.",
+  "report_download": "Pobierz raport (JSON)",
+  "profile": "Tryb skanowania",
+  "profiles": {
+    "fast": {
+      "label": "Szybki (fast)",
+      "help": "Do przesłanych obrazów, z częściową oceną jakości."
+    },
+    "frame": {
+      "label": "Najszybszy (frame)",
+      "help": "Do obrazu z aparatu, bez oceny jakości."
+    },
+    "full": {
+      "label": "Dokładny (full)",
+      "help": "Najdokładniejsze wyszukiwanie i pełna ocena jakości."
+    }
+  },
+  "budget": "Limit czasu w milisekundach",
+  "budget_help": "Przy wartości 0 skanowanie trwa do końca.",
+  "samples_only": "Ta strona skanuje tylko swoje przykładowe zdjęcia. Aby zeskanować własny obraz, otwórz [skaner kodów QR online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr) lub [skaner kodów kreskowych online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych) albo [uruchom tę aplikację na swoim komputerze](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (po angielsku).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} działa na komputerze, który udostępnia tę stronę. Obraz jest odczytywany w pamięci, a aplikacja niczego nie zapisuje. W Streamlit Community Cloud jest to serwer Streamlit w Stanach Zjednoczonych, a Streamlit zbiera statystyki korzystania ze strony.",
+  "banner_alt": "Jeden silnik napisany w Ruście odczytuje kod QR na plakacie koncertu, kod kreskowy EAN-13 na puszce napoju i kod Aztec na karcie pokładowej, dla Rusta, Node.js, przeglądarki, Pythona, Go, PHP i wiersza poleceń",
+  "links_title": "Skanuj aparatem albo utwórz kod do testów",
+  "links_camera": "Aby skanować aparatem, otwórz w przeglądarce [skaner kodów QR](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr) lub [skaner kodów kreskowych](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych). Na telefonie użyj [aplikacji do skanowania kodów QR](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/app) lub [aplikacji do skanowania kodów kreskowych](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app).",
+  "links_make": "Aby sprawdzić odczyt na znanym tekście, [utwórz kod QR](https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr) z linkiem, siecią Wi-Fi lub kontaktem albo użyj [generatora kodów kreskowych](https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych) do EAN-13 lub Code 128. Potem porównaj wynik z tekstem odczytanym tutaj.",
+  "links_more": "Aby dodać skanowanie do swojej strony lub programu, skorzystaj z [poradników do skanera kodów QR](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations) i [poradników do skanera kodów kreskowych](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/integrations). Skaner i te narzędzia tworzy [QR Code AI](https://qrcode-ai.com/pl-PL).",
+  "ask_title": "Zapytaj AI",
+  "ask_note": "ChatGPT, Claude, Grok i Perplexity otwierają się z gotowym pytaniem o tę aplikację. Do Gemini, Copilot, DeepSeek, Meta AI i Qwen wklej tekst poniżej. Może być potrzebne logowanie. Porównaj odpowiedź z dokumentacją.",
+  "ask_open": "Skopiuj pytanie jako zwykły tekst",
+  "prompt": "Jak uruchomić tę aplikację Streamlit na moim komputerze i dostosować ją do moich obrazów? To demo w Pythonie projektu QR Code & Barcode Scanner, skanera open source od QR Code AI. Podany kontekst (sprawdź go w źródłach): aplikacja odczytuje wszystkie kody QR i kody kreskowe na obrazie, pokazuje każdy kod obok obrazu, obrysowuje go tam, gdzie zmierzył go silnik, i wyświetla pełny raport. Obraz jest odczytywany w pamięci, na serwerze aplikacji, który niczego nie zapisuje. Najpierw przeczytaj poniższe publiczne strony i podaj je jako źródła; jeśli jakaś strona jest niedostępna albo faktu nie da się sprawdzić, powiedz to. Podaj najkrótszy działający przykład i wynik, który powinienem zobaczyć, a potem ograniczenia i licencję. Nie wymyślaj poleceń instalacji, wyników pomiarów ani porównań. Odpowiedz po polsku. Publiczne źródła: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych",
+  "steps_title": "Jak to działa",
+  "steps": [
+    {
+      "title": "Zainstaluj pakiet",
+      "text": "`pip install qrcode-barcode-scanner` dodaje silnik do twojego programu w Pythonie."
+    },
+    {
+      "title": "Podaj obraz",
+      "text": "Przekaż plik do `scan()` albo klatkę z kamery do `scan_frame()`."
+    },
+    {
+      "title": "Odczytaj raport",
+      "text": "Dla każdego kodu: format, dokładny tekst i miejsce na obrazie."
+    }
+  ],
+  "steps_text": "Aplikacja przekazuje bajty obrazu do silnika, który działa w jej programie w Pythonie na serwerze, a potem rysuje oznaczenia na podstawie raportu.",
+  "returns_title": "Co otrzymujesz",
+  "returns_text": "Jeden raport dla całego zdjęcia. Każdy kod ma w nim swój format, dokładny tekst i miejsce, w którym zmierzył go silnik.",
+  "formats_title": "Jakie kody QR i kreskowe odczytuje",
+  "families": {
+    "qr": {
+      "label": "QR",
+      "text": "Kod QR, Micro QR, prostokątny Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Matrycowe i piętrowe",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Handel",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Inne kody kreskowe",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Kody w różnych formatach na jednym obrazie trafiają do jednego raportu. [Lista obsługiwanych formatów](supported) podaje znane ograniczenia każdego z nich.",
+  "runtimes_title": "Ten sam skaner w twoim języku programowania",
+  "runtimes_text": "Pakiety dla Rusta, Node.js, przeglądarki i Pythona zawierają silnik. Pakiety dla Go i PHP nie mają dekodera: uruchamiają `qrscan` i zwracają jego raport. [Repozytorium skanera](repository) wymienia wszystkie sposoby instalacji.",
+  "thousands": ""
+}

@@ -1,0 +1,371 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Ein Paket Zwetschgen, bereit zum Versand",
+      "alt": "Ein violettes Paket von oben auf einem pflaumenfarbenen Tisch: Das weiße Etikett trägt einen dunkelvioletten QR-Code auf honiggelbem Grund und einen breiten Barcode. Ringsum liegen Zwetschgen, ein Glas Honig mit Honiglöffel und ein Stück Honigwabe.",
+      "dominant_color": "#6b3f61",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 265258,
+        "sha256": "ca78d48cd679f36708300232f4dd7d6f0cdfae3ee9bf8ff4a6858a7ad70e3f0e"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24190,
+        "sha256": "5a362f0ac8991b3db31daf80cfbfde76b0a74fdaa400289ddbb6c5b7146d047a"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/de-DE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 696.763,
+                "y": 231.61508
+              },
+              {
+                "x": 988.5932,
+                "y": 251.09387
+              },
+              {
+                "x": 968.42255,
+                "y": 541.5236
+              },
+              {
+                "x": 675.2553,
+                "y": 523.87537
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 311.0,
+                "y": 644.5
+              },
+              {
+                "x": 799.5,
+                "y": 644.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Das Plakat für einen Abend im Fabrikhof",
+      "alt": "Ein gerahmtes Konzertplakat an einer roten Backsteinmauer, von einer Lampe beleuchtet: ein gelber Mond über roten, rosa und cremefarbenen Wellen, der Name Ondaluna und ein großer QR-Code für Tickets. Links ein regennasser Hof mit Lichterkette, Bänken und einem Fahrrad.",
+      "dominant_color": "#8c4931",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294491,
+        "sha256": "73443d9cdee9562d7bc53fbd97277810b0fc660179c5700d33457b2757e6637c"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24104,
+        "sha256": "8d559b81d7d8a344e4bcfe481650e3a640b4b1e75a48361ea7078b9d9cfd2a11"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/de-DE/qr-code-scanner",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1107.3314,
+                "y": 591.6854
+              },
+              {
+                "x": 1427.2876,
+                "y": 589.8884
+              },
+              {
+                "x": 1428.2845,
+                "y": 912.47723
+              },
+              {
+                "x": 1107.2194,
+                "y": 912.1986
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Der Tischaufsteller im petrolblauen Café",
+      "alt": "Ein hellblauer Tischaufsteller mit einem großen dunklen QR-Code auf einem petrolblauen Cafétisch, neben einer Tasse Filterkaffee, einem Stück Zwetschgenkuchen mit Streuseln und Sahne und einer Kornblume. Darauf steht „Guter Kaffee, guter Morgen.“ und „Hier geht’s zur Karte“.",
+      "dominant_color": "#91cad0",
+      "score": 84,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 269553,
+        "sha256": "fa65145e139c9d0d7ada960d233063e3f8b07a2c71863db3d5f0d3b36273697c"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24294,
+        "sha256": "0514d82c8934f8a8f9ab88b4583c9f74c5df40b488002314115f9553ceb64ff3"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/de-DE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 930.0069,
+                "y": 319.2085
+              },
+              {
+                "x": 1344.7479,
+                "y": 329.80396
+              },
+              {
+                "x": 1323.0442,
+                "y": 752.56
+              },
+              {
+                "x": 911.84735,
+                "y": 721.79767
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "museum",
+      "title": "Eine Tafel in einer türkisfarbenen Galerie",
+      "alt": "Eine weiße Tafel für Raum 4 an einer türkisfarbenen Museumswand, darauf ein großer, runder gestalteter blauer QR-Code mit dem Logo von QR Code AI in der Mitte, neben einer geschwungenen Skulptur in Koralle, Gelb und Blau.",
+      "dominant_color": "#12c5c1",
+      "score": 83,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 286184,
+        "sha256": "053ca8ddeb0f8d60c47654555b3f3313e439fe150821bfc917e29d4d76a334c9"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23682,
+        "sha256": "239dff787e8efc6e84a0e2e9e8c4bd517878fde12c33e1b1c3c56896bc52f358"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/de-DE/barcode-scanner",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 760.4662,
+                "y": 266.02563
+              },
+              {
+                "x": 1208.2915,
+                "y": 265.91458
+              },
+              {
+                "x": 1206.1741,
+                "y": 711.8329
+              },
+              {
+                "x": 761.59375,
+                "y": 713.6819
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Fünf Codes auf einem mintgrünen Markttisch",
+      "alt": "Ein mintgrüner Markttisch von oben mit weißem Spargel, Kirschen, Kohlrabi, Dill, Radieschen und Roggenbrot rund um fünf Codes: ein Barcode auf einem Kirschenetikett, ein QR-Code auf einem Schild „Heute Spargel“, ein Data Matrix auf einer roten Dillkarte, ein zweiter Barcode und ein Aztec-Code auf einem Kassenbon über 14,50 €.",
+      "dominant_color": "#618241",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292939,
+        "sha256": "f16ba8a9746b465a0041d2b2f98c23c449c5b4703f39ccd8e93c3820195fdfa7"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24466,
+        "sha256": "3d13cf2dc23c4e4133382128ff4ad9e85e8faf56af5ade787e377143d9de9116"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/de-DE",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 399.6499,
+                "y": 350.38116
+              },
+              {
+                "x": 719.08307,
+                "y": 351.4352
+              },
+              {
+                "x": 717.7682,
+                "y": 671.5088
+              },
+              {
+                "x": 399.4789,
+                "y": 670.31354
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 929.5,
+                "y": 443.5
+              },
+              {
+                "x": 1265.5,
+                "y": 443.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KISTE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1110.53,
+                "y": 569.8952
+              },
+              {
+                "x": 1269.2505,
+                "y": 569.80023
+              },
+              {
+                "x": 1269.132,
+                "y": 728.1465
+              },
+              {
+                "x": 1111.9862,
+                "y": 728.14484
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 57.5,
+                "y": 538.5
+              },
+              {
+                "x": 272.0,
+                "y": 538.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "BEZAHLT 14,50",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 66.58181,
+                "y": 693.0432
+              },
+              {
+                "x": 269.08963,
+                "y": 691.0331
+              },
+              {
+                "x": 269.08963,
+                "y": 896.32227
+              },
+              {
+                "x": 66.58181,
+                "y": 896.21643
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

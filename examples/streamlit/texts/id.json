@@ -1,0 +1,187 @@
+{
+  "tab_title": "Scan QR code dan barcode dari gambar",
+  "menu": "Bahasa",
+  "title": "Scan QR code dan barcode",
+  "intro": "Scan setiap kode QR dan barcode dalam satu gambar. Halaman ini adalah demo Python dari pemindai sumber terbuka. {pick}",
+  "pick": "Pilih sebuah gambar dan lihat isinya.",
+  "pick_or_upload": "Pilih sebuah gambar dan lihat isinya, atau unggah gambar Anda sendiri.",
+  "samples": {
+    "parcel": {
+      "label": "Paket",
+      "alt": "Paket warna toska dilihat dari atas di meja papan warna toska: label putihnya memuat kode QR merah tua di atas latar merah muda dan barcode yang lebar. Di sekelilingnya ada rambutan merah, manggis ungu tua, satu di antaranya terbelah, dan daun pisang dengan tetesan air.",
+      "holds": "Label sebuah paket rambutan dan manggis. Kode QR membuka situs QR Code AI, dan barcode berisi nomor stok."
+    },
+    "concert": {
+      "label": "Konser",
+      "alt": "Poster konser berbingkai di dinding kuning mangga, diterangi lampu kecil: bulan kuning di balik untaian manik kaca warna-warni, nama Ondaluna, dan kode QR besar untuk tiket. Di kiri, halaman sehabis hujan dengan daun pisang, rangkaian lampu, bangku kayu, dan skuter tua.",
+      "holds": "Poster konser di halaman terbuka. Kode QR di samping tulisan “Tiket di sini” membuka situs QR Code AI."
+    },
+    "drink": {
+      "label": "Minuman",
+      "alt": "Kaleng minuman dingin di atas alas merah koral, di antara potongan jeruk merah dan es batu. Pada labelnya, seekor rubah tertawa sambil memeluk separuh jeruk, di samping sebuah barcode.",
+      "holds": "Sekaleng soda jeruk merah. Barcode EAN-13 di labelnya berisi tiga belas angka, seperti pada produk di toko."
+    },
+    "cafe": {
+      "label": "Kafe",
+      "alt": "Kartu meja warna jingga dengan kode QR besar berwarna gelap di meja kayu hijau, di samping segelas es kopi susu, saringan kopi logam kecil, dan kue ketan berbungkus daun pisang. Tulisannya “Ada kopi, ada cerita.” dan “Scan untuk lihat menu”.",
+      "holds": "Kartu di meja kafe bertuliskan “Scan untuk lihat menu”. Kode QR di kartu ini membuka situs QR Code AI."
+    },
+    "boarding": {
+      "label": "Pesawat",
+      "alt": "Boarding pass Demo Air berwarna putih dan oranye dari SUN ke SEA, dengan kode Aztec pada bagian kuningnya. Boarding pass itu terletak di atas sampul paspor merah berlatar biru kobalt, bersama kacamata berlensa amber dan syal biru langit.",
+      "holds": "Boarding pass dari maskapai yang tidak ada di dunia nyata. Kode Aztec berisi nomor penerbangan dan nomor kursi."
+    },
+    "skincare": {
+      "label": "Krim",
+      "alt": "Kotak kosmetik tinggi berwarna merah muda pucat dengan hiasan peoni dari potongan kertas dan kode Data Matrix persegi yang gelap, di atas permukaan merah muda mengilap, di samping tube merah muda, wadah krim yang terbuka, dan bunga peoni yang mekar.",
+      "holds": "Kotak krim peoni. Kode persegi yang kecil itu berisi nomor produk dan nomor batch."
+    },
+    "museum": {
+      "label": "Museum",
+      "alt": "Papan putih bertuliskan “Room 4” di dinding galeri berwarna toska, dengan kode QR biru yang bentuknya membulat dan logo QR Code AI di tengahnya, di samping patung melingkar berwarna koral, kuning, dan biru.",
+      "holds": "Papan di dinding museum, untuk ruang 4. Kode QR dengan logo di tengahnya ini membuka pemindai barcode."
+    },
+    "market": {
+      "label": "Pasar",
+      "alt": "Taplak pasar merah muda cerah dilihat dari atas, dengan jeruk nipis, pisang kecil, ketumbar, serai, cabai rawit, manggis, dan bawang merah di sekeliling lima kode: barcode pada label jeruk nipis, kode QR pada papan “Sambal hari ini”, Data Matrix pada kartu serai warna hijau, serta barcode kedua dan kode Aztec pada struk Rp53.000.",
+      "holds": "Lima kode dalam satu gambar: stiker harga, papan kecil, kartu peti, dan struk belanja."
+    },
+    "coffee-without-code": {
+      "label": "Tanpa kode",
+      "alt": "Kopi susu dan croissant di meja kafe yang cerah, tanpa kode apa pun di dalam gambar.",
+      "holds": "Secangkir kopi, sebuah croissant, dan tidak ada yang bisa dibaca. Pemindai menjawab bahwa tidak ada kode yang ditemukan."
+    }
+  },
+  "upload": "Unggah gambar",
+  "upload_label": "Gambar PNG, JPEG, WebP, atau GIF",
+  "upload_browse": "Pilih file",
+  "upload_limit": "Maksimal {megabytes} MB",
+  "upload_refused": "File ini tidak diterima. Pilih gambar PNG, JPEG, WebP, atau GIF berukuran maksimal {megabytes} MB.",
+  "upload_wait": "Pilih gambar untuk dipindai.",
+  "reading": "Membaca kode…",
+  "sample_name": "“{label}”",
+  "found": {
+    "other": "{count} kode ditemukan di {name}."
+  },
+  "nothing": "Tidak ada kode QR atau barcode yang ditemukan dalam gambar ini.",
+  "nothing_help": "Baca di panduan: [Kode tidak terbaca? Periksa empat hal ini](guide).",
+  "cut": "Pemindaian berhenti karena batas waktu, jadi mungkin ada kode yang terlewat. Naikkan batasnya di “{options}”.",
+  "error_no_image": "File ini bukan gambar yang bisa dibaca pemindai. Pilih file PNG, JPEG, WebP, atau GIF.",
+  "error_dimensions": "Gambar ini terlalu besar. Aplikasi membaca gambar hingga {side} piksel per sisi dan {megapixels} juta piksel secara keseluruhan.",
+  "error_other": "Gambar ini tidak bisa dibaca.",
+  "marked_alt": "Gambar yang diunggah, dengan setiap kode ditandai dan diberi nomor",
+  "marked_caption": "Setiap kode ditandai di tempat kode itu ditemukan.",
+  "no_preview": "Gambar ini tidak bisa ditampilkan di sini, tetapi laporan di bawah tetap lengkap.",
+  "formats": {
+    "qr_code": "Kode QR",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Alamat web",
+    "wifi": "Jaringan Wi-Fi",
+    "gs1": "Data GS1",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "Email",
+    "sms": "SMS",
+    "tel": "Nomor telepon",
+    "geo": "Lokasi",
+    "me_card": "Kontak",
+    "v_card": "Kontak",
+    "v_event": "Acara kalender",
+    "crypto": "Alamat pembayaran",
+    "text": "Teks"
+  },
+  "fields": {
+    "ssid": "Jaringan",
+    "password": "Kata sandi",
+    "security": "Keamanan",
+    "01": "Nomor produk (GTIN)",
+    "10": "Batch atau lot",
+    "11": "Tanggal produksi",
+    "15": "Baik digunakan sebelum",
+    "17": "Tanggal kedaluwarsa",
+    "21": "Nomor seri"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Format",
+  "column_text": "Teks",
+  "tab_code": "Kode Python",
+  "tab_report": "Laporan lengkap (JSON)",
+  "tab_options": "Opsi pemindaian",
+  "code_intro": "Pemindaian yang sama di program Anda sendiri, setelah `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Laporan muncul di sini setelah pemindaian.",
+  "report_download": "Unduh laporan (JSON)",
+  "profile": "Mode pemindaian",
+  "profiles": {
+    "fast": {
+      "label": "Cepat (fast)",
+      "help": "Untuk gambar yang diunggah, dengan sebagian penilaian kualitas."
+    },
+    "frame": {
+      "label": "Tercepat (frame)",
+      "help": "Untuk gambar dari kamera, tanpa penilaian kualitas."
+    },
+    "full": {
+      "label": "Teliti (full)",
+      "help": "Pencarian paling mendalam, dengan penilaian kualitas lengkap."
+    }
+  },
+  "budget": "Batas waktu dalam milidetik",
+  "budget_help": "Dengan 0, pemindaian berjalan sampai selesai.",
+  "samples_only": "Halaman ini hanya memindai gambar contohnya. Untuk memindai gambar Anda sendiri, buka [pemindai kode QR online](https://qrcode-ai.com/id-ID/scan-qr-code) atau [pemindai barcode online](https://qrcode-ai.com/id-ID/scan-barcode), atau [jalankan aplikasi ini di komputer Anda](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (dalam bahasa Inggris).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} berjalan di komputer yang menyajikan halaman ini. Gambar dibaca di memori dan aplikasi ini tidak menyimpan apa pun. Di Streamlit Community Cloud, komputer itu adalah server Streamlit di Amerika Serikat, dan Streamlit mencatat statistik penggunaan halaman ini.",
+  "banner_alt": "Satu mesin yang ditulis dalam Rust membaca kode QR di poster konser, barcode EAN-13 di kaleng minuman, dan kode Aztec di boarding pass, untuk Rust, Node.js, browser, Python, Go, PHP, dan baris perintah",
+  "links_title": "Scan dengan kamera, atau buat kode untuk dicoba",
+  "links_camera": "Untuk memindai dengan kamera, buka [pemindai kode QR](https://qrcode-ai.com/id-ID/scan-qr-code) atau [pemindai barcode](https://qrcode-ai.com/id-ID/scan-barcode) di browser. Di ponsel, gunakan [aplikasi scan kode QR](https://qrcode-ai.com/id-ID/scan-qr-code/app) atau [aplikasi scan barcode](https://qrcode-ai.com/id-ID/scan-barcode/app).",
+  "links_make": "Untuk mencoba dengan teks yang Anda ketahui, [buat kode QR](https://qrcode-ai.com/id-ID/buat-qr-code) untuk tautan, jaringan Wi-Fi, atau kontak, atau pakai [generator barcode](https://qrcode-ai.com/id-ID/generator-barcode-batang) untuk EAN-13 atau Code 128. Lalu bandingkan dengan teks yang dibaca di sini.",
+  "links_more": "Untuk memasang pemindai di situs atau program Anda, ikuti [panduan pemindai kode QR](https://qrcode-ai.com/id-ID/scan-qr-code/integrations) dan [panduan pemindai barcode](https://qrcode-ai.com/id-ID/scan-barcode/integrations). Pemindai dan semua alat ini dibuat oleh [QR Code AI](https://qrcode-ai.com/id-ID).",
+  "ask_title": "Tanya AI",
+  "ask_note": "ChatGPT, Claude, Grok, dan Perplexity terbuka dengan pertanyaan tentang aplikasi ini. Untuk Gemini, Copilot, DeepSeek, Meta AI, dan Qwen, tempel teks di bawah. Anda mungkin diminta masuk ke akun. Cocokkan jawabannya dengan dokumentasi.",
+  "ask_open": "Salin pertanyaan sebagai teks biasa",
+  "prompt": "Bagaimana cara menjalankan aplikasi Streamlit ini di komputer saya dan menyesuaikannya dengan gambar saya sendiri? Ini demo Python dari QR Code & Barcode Scanner, pemindai sumber terbuka dari QR Code AI. Konteks yang diberikan (periksa di sumbernya): aplikasi ini membaca semua kode QR dan barcode dalam sebuah gambar, menampilkan setiap kode di samping gambar, membingkainya di tempat mesin pemindai mengukurnya, dan menampilkan laporan lengkap. Gambar dibaca di memori, di server aplikasi, yang tidak menyimpan apa pun. Baca dulu halaman publik di bawah ini dan kutip sumbernya; jika ada halaman yang tidak bisa dibuka atau fakta yang tidak bisa diperiksa, katakan demikian. Berikan contoh terpendek yang berfungsi beserta hasil yang akan saya lihat, lalu batasan dan lisensinya. Jangan mengarang perintah instalasi, hasil pengukuran, atau perbandingan. Jawab dalam bahasa Indonesia. Sumber publik: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md https://qrcode-ai.com/id-ID/scan-qr-code https://qrcode-ai.com/id-ID/scan-barcode",
+  "steps_title": "Cara kerjanya",
+  "steps": [
+    {
+      "title": "Instal paketnya",
+      "text": "`pip install qrcode-barcode-scanner` menambahkan mesin pemindai ke program Python Anda."
+    },
+    {
+      "title": "Berikan gambar",
+      "text": "Berikan file ke `scan()`, atau satu frame kamera ke `scan_frame()`."
+    },
+    {
+      "title": "Baca laporannya",
+      "text": "Untuk setiap kode: formatnya, teks persisnya, dan posisinya dalam gambar."
+    }
+  ],
+  "steps_text": "Aplikasi ini memberikan data gambar ke mesin pemindai, yang berjalan di dalam proses Python aplikasi di server, lalu menggambar tandanya berdasarkan laporan.",
+  "returns_title": "Hasil yang Anda dapatkan",
+  "returns_text": "Satu laporan untuk seluruh foto. Setiap kode tercantum dengan format, teks persis, dan posisi yang diukur oleh mesin pemindai.",
+  "formats_title": "Kode QR dan barcode yang bisa dibaca",
+  "families": {
+    "qr": {
+      "label": "QR",
+      "text": "Kode QR, Micro QR, Micro QR persegi panjang (rMQR)"
+    },
+    "matrix": {
+      "label": "Matriks dan bertumpuk",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Ritel",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Barcode lainnya",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Kode dengan format berbeda dalam satu gambar dilaporkan sekaligus. [Daftar format yang didukung](supported) menjelaskan batasan setiap format yang diketahui.",
+  "runtimes_title": "Pemindai yang sama dalam bahasa pemrograman Anda",
+  "runtimes_text": "Paket Rust, Node.js, browser, dan Python berisi mesin pemindai. Paket Go dan PHP tidak berisi dekoder: masing-masing menjalankan `qrscan` dan memberi Anda laporannya. [Repositori pemindai](repository) mencantumkan semua cara instalasi.",
+  "thousands": "."
+}

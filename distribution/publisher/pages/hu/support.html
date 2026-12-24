@@ -1,0 +1,126 @@
+<h1>QR-kód beolvasása képről: segítség</h1>
+<p class="lead">A QR-kód beolvasása képről akkor sikerül, ha a kód éles, teljes, és üres szegély veszi körül.
+Itt megtudja, mit tegyen, ha egy kód nem olvasható vagy üzenet jelenik meg, és hol <a href="#issues">tehet fel
+kérdést</a>.</p>
+
+<h2 id="image-files">Képformátumok és méretek</h2>
+<p>Az olvasó PNG-, JPEG-, WebP- és GIF-fájlokat kezel. Minden eszköznek megvan a maga korlátja:</p>
+<ul>
+<li><strong>Böngészőbővítmény:</strong> képenként 32 MB.</li>
+<li><strong>Adobe Express:</strong> fájlonként 32 MB, oldalanként 10 000 képpont és összesen 64
+megapixel.</li>
+<li><strong>Photoshop:</strong> fájlonként 32 MiB. 16 777 216 képpont felett a bővítmény a dokumentum vagy a
+kijelölés kicsinyített előnézetét olvassa.</li>
+<li><strong>Canva:</strong> az alkalmazás az eredeti fájlt olvassa, a vágás és a szűrők előtti
+állapotban.</li>
+</ul>
+<p>Ha a fájl túl nagy, exportálja egyenként a címkéket.</p>
+
+<h2 id="several-codes">Több kód egy képen</h2>
+<p>Az olvasó minden megtalált kódot megmutat, mindegyiket a formátumával és a szövegével. Nem kell semmit
+beállítani.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>A böngészőbővítmény öt kódot olvasott ki a piaci asztal fotójából: egy QR-kódot, egy
+<span class="whole">EAN-13</span>, egy Data Matrix, egy Code 128 és egy Aztec-kódot.</p>
+</figcaption>
+</figure>
+<p>Ha csak az egyik kód érdekli, beolvasás előtt vágja körül a képet. Photoshopban elég egy kijelölés.</p>
+
+<h2 id="scan-tips">Nem található kód</h2>
+<ol>
+<li><strong>Használjon élesebb képet.</strong> A túl kicsi, elmosódott vagy erősen tömörített kódból részletek
+vesznek el. Képernyőkép helyett az eredeti fájlt válassza.</li>
+<li><strong>Hagyjon szegélyt.</strong> Maradjon a kód körül világos, üres sáv, szöveg és keret nélkül.</li>
+<li><strong>Válassza a legalaposabb módot:</strong> a bővítményben ez az „Alapos”, a Canva, az Adobe Express
+és a Photoshop paneljén a <strong lang="en">Full</strong>. A „Gyors” (<strong lang="en">Fast</strong>) éles
+képekhez, a „Leggyorsabb” (<strong lang="en">Frame</strong>) nagy, tiszta kódokhoz való.</li>
+<li><strong>Próbálja ki az exportált fájlt.</strong> Egy tükröződés, árnyék vagy a kódra kerülő elem
+olvashatatlanná teheti.</li>
+<li><strong>Vesse össze egy működő mintával:</strong> a
+<a href="/hu/qr-kod-olvaso-telepitese/#first-scan">csomag fotóján</a> két ismert kód van.</li>
+</ol>
+
+<h2 id="text">Nem a várt szöveget kapta</h2>
+<p>Az összehasonlítás figyelembe veszi a kis- és nagybetűket, a szóközöket és a láthatatlan karaktereket is: a
+<code>STOCK-4827</code> nem ugyanaz, mint a <code>stock-4827</code>. A webcím szövegként jelenik meg, olvassa
+el, mielőtt megnyitja. Egyik panel sem nyit meg magától hivatkozást.</p>
+
+<h2 id="errors">Hibaüzenetek</h2>
+<dl>
+<dt>„Nem található kód.”</dt>
+<dd>A képet sikerült megnyitni, de nincs rajta felismerhető kód. Kövesse a <a href="#scan-tips">fenti
+tippeket</a>.</dd>
+<dt>„A beolvasás félbeszakadt. Próbálja ki az alapos módot.”</dt>
+<dd>Az ehhez a módhoz tartozó idő lejárt. Válassza az „Alapos” módot, vagy vágja a képet a kód köré.</dd>
+<dt>„A kép mérete meghaladja a 32 MB-ot.”</dt>
+<dd>Exportáljon kisebb képet, vagy csak a kódot tartalmazó részt.</dd>
+<dt>„Engedélyezze a hozzáférést a webhely képeihez, vagy mentse el a képet, és húzza ide.”</dt>
+<dd>A webhely nem engedi, hogy a bővítmény lekérje a képet. Mentse el, majd húzza a bővítmény ablakába.</dd>
+<dt>A <code>qrscan</code> 1-es vagy 2-es hibakóddal lép ki</dt>
+<dd>0: legalább egy kódot talált. 1: nincs kód a képen. 2: a fájl hiányzik, sérült, vagy nem támogatott kép.
+Az okot a terminálban megjelenő angol nyelvű üzenet írja le.</dd>
+</dl>
+
+<h2 id="canva">A Canvában</h2>
+<p>Ha a beolvasás gombja nem látszik, jelöljön ki egyetlen PNG- vagy JPEG-képet. Az alkalmazást a Canva még
+ellenőrzi, a gombjai egyelőre angol nyelvűek. A <a href="/hu/qr-kod-beolvasasa-canva/">Canva-útmutató</a>
+minden lépést megmutat.</p>
+
+<h2 id="adobe-express">Az Adobe Expressben</h2>
+<p>A bővítményt az Adobe még ellenőrzi. Ha már van hozzáférése, nyisson meg egy tervet, lépjen a
+bővítményekhez, és válassza a <strong lang="en">QR Code Barcode Scanner</strong> nevűt. A panel az Adobe
+Express nyelvét követi, ha az a nyelv elérhető.</p>
+<ol>
+<li>Címke vagy hivatkozás ellenőrzéséhez írja be a pontos értéket a „Várt szöveg” mezőbe.</li>
+<li>Válassza „Az oldal beolvasása” vagy „Az első 20 oldal beolvasása” gombot. A 21. oldaltól egyenként nyissa
+meg és olvassa be az oldalakat.</li>
+<li>Olvassa el az egyes oldalak alatt a formátumot és a szöveget. Ha több oldal beolvasása után hiányzik egy
+kód, nyissa meg azt az oldalt, és olvassa be külön: a még meg nem nyitott oldalról az Adobe Express néha
+kevésbé éles képet ad.</li>
+</ol>
+<p>Az olvasó azt látja, ami a képernyőn van. Nagyon kicsi vagy részben takart kódnál használja a „Kép
+kiválasztása” gombot az eredeti fájllal.</p>
+
+<h2 id="photoshop">A Photoshopban</h2>
+<p>A bővítmény fejlesztés alatt áll, és Photoshop 25.0 vagy újabb verziót igényel.</p>
+<ol>
+<li>A „Dokumentum beolvasása” egyszerre olvassa a látható rétegeket, és nem módosítja a dokumentumot.</li>
+<li>A „Kijelölés beolvasása” csak a kijelölt területet olvassa. Szabad alakú kijelölésnél a köré rajzolható
+téglalapot.</li>
+<li>Hasonlítsa össze az eredményeket a „Várt szöveg” mezővel. Könyvborítónál kötőjelek nélkül írja be az
+ISBN-t: a vonalkód csak a 13 számjegyet tartalmazza.</li>
+</ol>
+
+<h2 id="online">Kód olvasása vagy készítése online</h2>
+<p>A QR Code AI alábbi oldalai magyar nyelvűek, és nem kell hozzájuk telepíteni semmit.</p>
+<ul>
+<li>Olvasás kamerával vagy képről:
+<a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3">QR-kód-olvasó</a> és
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3">vonalkódolvasó</a></li>
+<li>Olvasás telefonnal: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app">alkalmazás
+QR-kódokhoz</a> és <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app">alkalmazás
+vonalkódokhoz</a></li>
+<li>Tesztkód készítése: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor">QR-kód-készítő</a> és
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor">vonalkódkészítő</a></li>
+<li>Képes útmutatók:
+<a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations">QR-kód-integrációk</a> és
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations">vonalkód-integrációk</a></li>
+</ul>
+
+<h2 id="issues">Kérdés feltevése vagy hiba jelentése</h2>
+<p>Nézze meg, felmerült-e már a téma, majd nyisson új bejegyzést az
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">olvasó
+hibakövetőjében</a> a GitHubon (angolul). Írja le az eszközt vagy a csomagot a verziójával együtt, a
+rendszerét, azt, hogy mit várt, és hogy mi történt.</p>
+<p>A bejegyzések nyilvánosak. Kitalált adatokat tartalmazó tesztképet csatoljon, és távolítsa el a személyes
+adatokat a képernyőképekből, a fájlnevekből és a jelentésekből.</p>
+
+<h2 id="security">Biztonsági hiba jelentése</h2>
+<p>Ne írjon róla nyilvános bejegyzést. Kövesse a
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">biztonsági
+szabályzatot</a> (angolul), amely leírja, hogyan küldheti el bizalmasan.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Feladásra kész doboz sárgabarack",
+      "alt": "Felülről fényképezett levendulakék csomag azonos színű asztalon: a fehér címkén sötétbarna QR-kód barackszínű alapon és széles vonalkód. Körülötte piros arcú sárgabarackok, zsineggel átkötött levendulacsokor és egy üveg baracklekvár kanállal.",
+      "dominant_color": "#959dcf",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291250,
+        "sha256": "d3ce018c8aef96df33e91093d580fc4ae42884965746153af0928c74eb105b5a"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24212,
+        "sha256": "36d9e2ee330f4d644be2d3aeb7883ed6a55322ef88d3fbfdac716d24e4f0e9cd"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hu-HU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 654.86847,
+                "y": 267.78955
+              },
+              {
+                "x": 940.9969,
+                "y": 251.12723
+              },
+              {
+                "x": 961.61456,
+                "y": 536.0489
+              },
+              {
+                "x": 674.45374,
+                "y": 553.9289
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 317.5,
+                "y": 685.5
+              },
+              {
+                "x": 809.5,
+                "y": 685.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Nyári est plakátja egy gangos ház udvarán",
+      "alt": "Bekeretezett koncertplakát sötétzöld falon, lámpafényben: aranysárga hold hatalmas hímzett szirmok és levelek között, az Ondaluna név és egy nagy QR-kód a jegyekhez. Balra egy gangos ház esti udvara muskátlikkal, égősorral és kis kerek asztalokkal.",
+      "dominant_color": "#1f3115",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 269666,
+        "sha256": "dfe09bcef00f926e37653a5c085f82eb9a319fe13b0a8add52cf0d138426f6b5"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23698,
+        "sha256": "d0d69f29c6093f72cc2b037cfa527ec7cd58e99e460ee8c1d42d42ef1adb8951"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hu-HU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1011.90295,
+                "y": 561.21625
+              },
+              {
+                "x": 1382.03,
+                "y": 557.91156
+              },
+              {
+                "x": 1379.0933,
+                "y": 929.28766
+              },
+              {
+                "x": 1011.6091,
+                "y": 929.15674
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Étlapkártya egy régi kávéház asztalán",
+      "alt": "Aranysárga asztali kártya nagy, sötét QR-kóddal egy vörös márványasztalon, mellette tejhabos kávé és egy pohár víz ezüstszínű tálcán, két szelet mákos tekercs és egy tálka szilva. A kártyán ez áll: „Jó reggelt, kész a kávé!” és „Étlap QR-kóddal”.",
+      "dominant_color": "#562221",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 280957,
+        "sha256": "2146fcf59bd38623dc4dea50e334bb2b8614de2c3dc1bb5a4e1774a21890506e"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24178,
+        "sha256": "af674227e2772c00d0bd7518c07f69070d7e184a54075eafd3c46f9c658ece33"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hu-HU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 227.79085,
+                "y": 334.30496
+              },
+              {
+                "x": 582.4082,
+                "y": 330.31512
+              },
+              {
+                "x": 592.2574,
+                "y": 675.6955
+              },
+              {
+                "x": 235.48543,
+                "y": 694.0139
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Öt kód egy korallszínű piaci terítőn",
+      "alt": "Korallszínű piaci terítő felülről: piros és sárga paprika, szilva, fokhagyma, kukorica, mákgubók és rókagomba öt kód körül. Vonalkód a szilva címkéjén, QR-kód a „Ma lecsó” táblán, Data Matrix a zöld mákkártyán, második vonalkód és Aztec-kód az 5500 forintos blokkon.",
+      "dominant_color": "#ef8c83",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289847,
+        "sha256": "47ff5479a54a41a477b8724dcb4cbdeae12ae777b11e217b20097878ece89eda"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24212,
+        "sha256": "74b84619da21365f2c92b07046f5db72ce0042cc07632a6a02e33efe7bc8dc59"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hu-HU",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 720.99805,
+                "y": 334.4531
+              },
+              {
+                "x": 1047.2258,
+                "y": 335.34485
+              },
+              {
+                "x": 1046.4882,
+                "y": 662.13904
+              },
+              {
+                "x": 721.0985,
+                "y": 659.98083
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 141.5,
+                "y": 280.5
+              },
+              {
+                "x": 556.0,
+                "y": 280.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "LADA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 402.81534,
+                "y": 554.1329
+              },
+              {
+                "x": 595.9893,
+                "y": 552.79694
+              },
+              {
+                "x": 596.79895,
+                "y": 746.8247
+              },
+              {
+                "x": 402.9334,
+                "y": 748.33905
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1193.0,
+                "y": 618.5
+              },
+              {
+                "x": 1424.0,
+                "y": 618.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "HUF 5500",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1203.1443,
+                "y": 694.4543
+              },
+              {
+                "x": 1421.3761,
+                "y": 695.5396
+              },
+              {
+                "x": 1420.1664,
+                "y": 914.86066
+              },
+              {
+                "x": 1201.3568,
+                "y": 913.0693
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

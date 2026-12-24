@@ -5,8 +5,9 @@ Three rules, on the files git tracks:
 
   language  A link leads to a page in the language of the text. An English text links /en-US/, a
             French one /fr-FR/, and so on. A page that exists in English only may be linked from any
-            text. The language comes from the file: README_ja_JP.md, the folder of a language file, the
-            keys of a translations JSON, the `lang` of an HTML page, the region of regions-data.js.
+            text. The language comes from the file: README_ja_JP.md, texts/ja.json, the folder of a
+            language file, the keys of a translations JSON, the `lang` of an HTML page, the region of
+            regions-data.js.
   address   A link is a page of scripts/site-pages.json, with its language: https://qrcode-ai.com
             alone, or without /en-US, redirects. Code samples and the text of a QR code are not
             links: in Markdown and HTML, neither what is written as code nor the description of a
@@ -71,6 +72,8 @@ OTHER_PAGES = (
     "integrations/browser-extension/listing/chromium-translations.json",
     "integrations/browser-extension/listing/firefox-translations.json",
     "integrations/wordpress/plugin/readme.txt",
+    "examples/web-vite/texts/*.json",            # the browser demo, one file for each language
+    "examples/streamlit/texts/*.json",           # the page of the online demo, in each language
 )
 # distribution/releases/pins.toml freezes the folder of each container image. The newest one still
 # holds the page of the public image, and is checked.
@@ -100,6 +103,7 @@ NOT_A_PAGE = {
         "integrations/adobe-express/src/**", "integrations/photoshop-uxp/src/**",
         "integrations/browser-extension/src/**", "docs/python-site/_templates/**"),
     "written by a script from pages that are checked": ("examples/codepen/prefill.html",),
+    "a page without its words, which are checked in one file for each language": ("examples/web-vite/index.html",),
     "copied from another project": ("bindings/flutter/cargokit/**",),
     # An owner's sheet: the fields of a form and the steps to publish. The text a visitor reads is
     # another file, a README or a PAGE.md, which is checked.
@@ -142,15 +146,18 @@ AROUND = {"distribution/publisher/pages/*": HOME}
 SEVERAL = {
     "integrations/canva/examples/packing-label/GALLERY.md": ("en-US", "fr-FR"),
     "integrations/dify/template/LISTING.md": ("en-US", "ja-JP", "zh-CN"),
+    "docs/python-site/LISTING.md": ("en-US", "fr-FR", "de-DE", "es-ES", "pt-BR", "it-IT", "ja-JP"),
 }
 # The object of each language, or of each region, holds the links of that language.
 BY_REGION = ("integrations/adobe-express/src/regions-data.js", "integrations/browser-extension/src/resources.js")
 # A folder where the name of each file is its language.
-BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json",)
+BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/texts/*.json",
+           "examples/streamlit/texts/*.json", "integrations/joomla/listing/*.md")
 # A folder where each language has its own folder.
-BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html")
+BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html",
+             "docs/python-site/*/*.md")
 # Codes that name a language the site has under another code.
-SAME = {"zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
+SAME = {"pt-br": "pt-BR", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
 
 # ------------------------------------------------------------------ which files hold public links
 
@@ -164,6 +171,9 @@ NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml"
            "**/package-lock.json", "**/CHANGELOG.md",
            # Written by a script from pages that are checked.
            "examples/codepen/prefill.html",
+           # What the photos of the browser demo hold, written by examples/build-demos.py from docs/assets/scenes.
+           # scripts/check-demo-page.py --languages checks that each one opens the site in its language.
+           "examples/web-vite/pictures.json",
            # The recipe of the first image, kept as its record.
            "distribution/docker/Dockerfile",
            # The record of the published Joomla package. Its address of the publisher takes its language
@@ -375,7 +385,7 @@ def check(site, files, read, frozen=()):
         kept = path == newest
         if matches(path, frozen) and not kept:
             continue
-        page = kept or path in OTHER_PAGES or matches(path, PAGE_NAMES) and not matches(path, set_aside)
+        page = kept or matches(path, OTHER_PAGES) or matches(path, PAGE_NAMES) and not matches(path, set_aside)
         if not page and path not in BY_REGION and (not matches(path, LINKING) or matches(path, NO_LINK)):
             continue
         try:

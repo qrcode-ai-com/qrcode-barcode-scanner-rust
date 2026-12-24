@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Een doos pruimen, klaar voor verzending",
+      "alt": "Een paars pakket van bovenaf op een pruimkleurige tafel: op het witte etiket staan een donkerblauwe QR-code op een lichtoranje vlak en een brede streepjescode. Eromheen liggen pruimen, een pot honing met een houten honinglepel en een stuk honingraat.",
+      "dominant_color": "#6e436c",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 266247,
+        "sha256": "6fce8d9389a72c5d4445ff15f7567136aff5440fa6b39267703ed34312c6ea74"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24158,
+        "sha256": "bf10b4a194b1074e10fa9a0e01109f932664dab74788f3503daf677916fa1419"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/nl-NL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 697.1007,
+                "y": 231.80591
+              },
+              {
+                "x": 989.42523,
+                "y": 250.65906
+              },
+              {
+                "x": 968.8618,
+                "y": 542.8001
+              },
+              {
+                "x": 675.3168,
+                "y": 523.0385
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 311.0,
+                "y": 644.5
+              },
+              {
+                "x": 799.5,
+                "y": 644.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "De poster van een avond op het fabrieksplein",
+      "alt": "Een ingelijste concertposter op een muur van rode baksteen, verlicht door een lamp: een oranje maan tussen zwevende doorzichtige schijven in blauw, groen en roze, de naam Ondaluna en een grote QR-code voor kaarten. Links een plein, nat van de regen, met een lichtsnoer, banken en een fiets.",
+      "dominant_color": "#823f2c",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293094,
+        "sha256": "528b45fac12d806a40626c01fdfe684ab54c7b47e8fd6ea0beef80e2e7e8cb46"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24162,
+        "sha256": "4e679c64f92f14daa3eda1354fe2fd5befd1901a04eb2e0d8a8c540ca2d9c4c5"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/nl-NL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1108.8978,
+                "y": 594.0058
+              },
+              {
+                "x": 1425.0785,
+                "y": 592.82544
+              },
+              {
+                "x": 1426.0137,
+                "y": 910.1579
+              },
+              {
+                "x": 1108.7423,
+                "y": 910.91296
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "De tafelkaart van een petrolblauw café",
+      "alt": "Een gele tafelkaart met een grote donkere QR-code op een petrolblauw cafétafeltje, naast een kop filterkoffie, een stuk pruimenkruimeltaart met slagroom en een korenbloem. Erop staat ‘Goede koffie, goedemorgen.’ en ‘Scan voor de kaart’.",
+      "dominant_color": "#3f656f",
+      "score": 84,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 273959,
+        "sha256": "d6630f4895492504e46d9ee1d7b1f00ef057983db60a945b574bb35c7d41eba6"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24016,
+        "sha256": "d00f6e87b64cb864ff723397ce1f649bbf0e330f55b2b0708baf1af71fd51931"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/nl-NL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 930.0027,
+                "y": 319.20444
+              },
+              {
+                "x": 1344.7615,
+                "y": 329.81772
+              },
+              {
+                "x": 1323.0808,
+                "y": 752.59686
+              },
+              {
+                "x": 911.862,
+                "y": 721.81244
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Vijf codes op een mintgroene markttafel",
+      "alt": "Een mintgroene markttafel van bovenaf met witte asperges, kersen, koolrabi, dille, radijsjes en roggebrood rond vijf codes: een streepjescode op een kersenetiket, een QR-code op een bordje ‘Vandaag asperges’, een Data Matrix op een blauwe dillekaart, en een tweede streepjescode en een Aztec-code op een kassabon van € 19,05.",
+      "dominant_color": "#b7d4b1",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293513,
+        "sha256": "f55dad5368b4c1f5325d78e7a7778c407014d10ab884f93b011b1440da6c89a5"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24408,
+        "sha256": "d52f8aaa7cb6a09a48f664549aae5c28ff2528746280f05ae09d7e72e10216cf"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/nl-NL",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 424.07825,
+                "y": 345.32996
+              },
+              {
+                "x": 767.38654,
+                "y": 348.59494
+              },
+              {
+                "x": 767.5983,
+                "y": 689.6281
+              },
+              {
+                "x": 423.9962,
+                "y": 689.6313
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 992.0,
+                "y": 445.5
+              },
+              {
+                "x": 1351.0,
+                "y": 445.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KRAT-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1186.6294,
+                "y": 581.8532
+              },
+              {
+                "x": 1355.2246,
+                "y": 581.71216
+              },
+              {
+                "x": 1355.1569,
+                "y": 750.14655
+              },
+              {
+                "x": 1186.9608,
+                "y": 750.1461
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 55.0,
+                "y": 544.5
+              },
+              {
+                "x": 297.0,
+                "y": 544.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "BETAALD 19,05",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 63.16156,
+                "y": 934.23926
+              },
+              {
+                "x": 64.55482,
+                "y": 703.8734
+              },
+              {
+                "x": 292.867,
+                "y": 703.96313
+              },
+              {
+                "x": 292.93097,
+                "y": 932.3551
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

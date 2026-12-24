@@ -1,6 +1,13 @@
 <p align="center">
-  <b>English</b> · <a href="docs/readme/README.fr.md">Français</a> · <a href="docs/readme/README.de.md">Deutsch</a> · <a href="docs/readme/README.es.md">Español</a> · <a href="docs/readme/README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="docs/readme/README.it.md">Italiano</a> · <a href="docs/readme/README.ja.md">日本語</a>
+  <b>English</b>&nbsp;· <a href="docs/readme/README.fr.md">Français</a>&nbsp;· <a href="docs/readme/README.de.md">Deutsch</a>&nbsp;· <a href="docs/readme/README.es.md">Español</a>&nbsp;· <a href="docs/readme/README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="docs/readme/README.it.md">Italiano</a>&nbsp;· <a href="docs/readme/README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <a href="docs/readme/README.ja.md">日&NoBreak;本&NoBreak;語</a>&nbsp;· <a href="docs/readme/README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="docs/readme/README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="docs/readme/README.ru.md">Русский</a>&nbsp;· <a href="docs/readme/README.ar.md">العربية</a>
 </p>
+
+<details align="center">
+<summary>More languages</summary>
+<p align="center">
+  <a href="docs/readme/README.af.md">Afrikaans</a>&nbsp;· <a href="docs/readme/README.ms.md">Bahasa&nbsp;Melayu</a>&nbsp;· <a href="docs/readme/README.ca.md">Català</a>&nbsp;· <a href="docs/readme/README.cs.md">Čeština</a>&nbsp;· <a href="docs/readme/README.da.md">Dansk</a>&nbsp;· <a href="docs/readme/README.is.md">Íslenska</a>&nbsp;· <a href="docs/readme/README.lt.md">Lietuvių</a>&nbsp;· <a href="docs/readme/README.hu.md">Magyar</a>&nbsp;· <a href="docs/readme/README.nl.md">Nederlands</a>&nbsp;· <a href="docs/readme/README.nb.md">Norsk&nbsp;bokmål</a>&nbsp;· <a href="docs/readme/README.pl.md">Polski</a>&nbsp;· <a href="docs/readme/README.ro.md">Română</a>&nbsp;· <a href="docs/readme/README.sk.md">Slovenčina</a>&nbsp;· <a href="docs/readme/README.sl.md">Slovenščina</a>&nbsp;· <a href="docs/readme/README.sr.md">Srpski</a>&nbsp;· <a href="docs/readme/README.fi.md">Suomi</a>&nbsp;· <a href="docs/readme/README.sv.md">Svenska</a>&nbsp;· <a href="docs/readme/README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="docs/readme/README.tr.md">Türkçe</a>&nbsp;· <a href="docs/readme/README.el.md">Ελληνικά</a>&nbsp;· <a href="docs/readme/README.bg.md">Български</a>&nbsp;· <a href="docs/readme/README.uk.md">Українська</a>&nbsp;· <a href="docs/readme/README.he.md">עברית</a>&nbsp;· <a href="docs/readme/README.hi.md">हिन्दी</a>&nbsp;· <a href="docs/readme/README.ta.md">தமிழ்</a>&nbsp;· <a href="docs/readme/README.th.md">ไทย</a>&nbsp;· <a href="docs/readme/README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>
+</p>
+</details>
 
 <p align="center">
   <a href="https://qrcode-ai.com/en-US">
@@ -360,10 +367,14 @@ On Android, Termux installs it from its user repository with `pkg install tur-re
 scan. The [install page](https://qrcode-ai-com.github.io/install/) lists every command, image and
 library in one place.
 
-On Fedora 44, download the [RPM 0.14.1-1.fc44](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1)
-for x86_64 or aarch64, verify its SHA-256 and install it with
-`sudo dnf install ./qrcode-barcode-scanner-0.14.1-1.fc44.x86_64.rpm`
-(use the aarch64 file on ARM64).
+On Fedora, install it from the [COPR project](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/):
+
+```sh
+sudo dnf copr enable thibautmelen/qrcode-barcode-scanner
+sudo dnf install qrcode-barcode-scanner
+```
+
+The [Fedora guide](distribution/rpm/README.md) shows a first scan and gives the RPM files of the release.
 
 With [Wasmer](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner), run `qrscan` as a WebAssembly module on an
 image of the current folder. The [Wasmer guide](distribution/wasmer/README.md) gives its limits.

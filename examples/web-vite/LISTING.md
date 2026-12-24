@@ -4,15 +4,21 @@ One folder, three public pages. They run the same files on engine 0.14.1.
 
 | Page | Follows | Address |
 |---|---|---|
-| GitHub Pages | `main` | <https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/> |
+| GitHub Pages | `main` | <https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/>, and the same address with the folder of a language, such as `fr/` or `pt-br/`: [texts/](texts/) holds one file for each |
 | StackBlitz | a fixed tag | the button of [README.md](README.md) |
 | Hugging Face | an upload | <https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner> |
 
 ## GitHub Pages
 
-Nothing to do by hand. A merge to `main` that changes this folder starts [`pages.yml`](../../.github/workflows/pages.yml): it builds the page, publishes it, opens it at its public address and scans an image with the three profiles. It also reads the pictures there: the CodePen demo takes them from this site, so publish here first, then [update the Pen](../codepen/LISTING.md).
+Nothing to do by hand. A merge to `main` that changes this folder starts [`pages.yml`](../../.github/workflows/pages.yml): it builds the page, publishes it, opens it at its public address and scans an image with the three profiles. It opens each language there and scans its pictures. It also reads the pictures there: the CodePen demo takes them from this site, so publish here first, then [update the Pen](../codepen/LISTING.md).
 
-**Check.** The last run of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/pages.yml> is green, and **What runs here** on the page reads `0.14.1`.
+**Check.** The last run of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/pages.yml> is green, and **What runs here** on the page reads `0.14.1`. To check the languages from a checkout:
+
+```sh
+(cd tests/wasm-browser && npm ci && node ../../examples/web-vite/test/languages.mjs \
+  https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ /tmp/page-languages)
+python3 scripts/check-demo-page.py --languages /tmp/page-languages/languages.json --example examples/web-vite
+```
 
 ## StackBlitz
 

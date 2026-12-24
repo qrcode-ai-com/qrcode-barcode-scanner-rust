@@ -1,88 +1,194 @@
-"""What the page shows around the scanner: its banner, the pictures, the QR Code AI links and Ask AI.
+"""What the page shows around the scanner: its languages and their texts, its pictures and Ask AI.
 
-The pictures are the files README.md beside this app shows, at their absolute raw.githubusercontent.com
-addresses: the browser loads them from GitHub, and the app reads no file of the repository to show them.
-The Ask AI prompt and links are the README's own; the tests hold both to it.
+Every word a visitor reads is in texts/, one file per language with the same keys. The pictures are
+at their absolute raw.githubusercontent.com addresses: the browser loads them from GitHub, and the
+app reads no file of the repository to show them. The English pictures, Ask AI prompt and links are
+those of the README.md beside this app; the tests hold both to it.
+
+In a text, [label](repository) leads to the front page of the repository in the language of the page,
+and [label](supported), [label](questions) and [label](guide) to its formats, its questions and the
+guide. Their addresses are in front-pages.json, which examples/build-demos.py writes.
 """
+import json
+import pathlib
+import re
 from typing import NamedTuple
 from urllib.parse import quote, urlencode
 
+# The languages of the page, as ?lang= writes them, each under its own name, in the order of the first
+# lines of the repository's README.md. English comes first: it serves the visitors whose language is not here.
+LANGUAGES = {
+    "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
+    "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
+    "ar": "العربية", "af": "Afrikaans", "ms": "Bahasa Melayu", "ca": "Català", "cs": "Čeština", "da": "Dansk",
+    "is": "Íslenska", "lt": "Lietuvių", "hu": "Magyar", "nl": "Nederlands", "nb": "Norsk bokmål",
+    "pl": "Polski", "ro": "Română", "sk": "Slovenčina", "sl": "Slovenščina", "sr": "Srpski", "fi": "Suomi",
+    "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe", "el": "Ελληνικά", "bg": "Български",
+    "uk": "Українська", "he": "עברית", "hi": "हिन्दी", "ta": "தமிழ்", "th": "ไทย", "zh-tw": "繁體中文",
+}
+RIGHT_TO_LEFT = {"ar", "he"}
+TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
+FRONT_PAGES = TEXTS.parent / "front-pages.json"
+
+RAW = "https://raw.githubusercontent.com/qrcode-ai-com/"
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
-PROFILE = "https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/"
-BRAND = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/"
-BADGES = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/"
+PROFILE = RAW + ".github/main/profile/assets/"
+ASSETS = RAW + "qrcode-barcode-scanner-rust/main/docs/assets/"
+BRAND = ASSETS + "brand/"
+BADGES = ASSETS + "actions/"
+
+
+def language(asked: str | None, browser: str | None) -> str:
+    """The language of the page: the one ?lang= asks for, else the browser's, else English.
+
+    fr-CA is served in French and pt-PT in the Portuguese the page has. Chinese has two pages: the places
+    that write traditional characters get theirs, and the others the simplified ones. Norwegian is written in
+    Bokmål, for a browser that asks for no or nn too.
+    """
+    for wanted in (asked, browser):
+        name, *rest = (wanted or "").strip().lower().replace("_", "-").split("-")
+        if name == "zh":
+            return "zh-tw" if {"hant", "tw", "hk", "mo"} & set(rest) and "hans" not in rest else "zh-cn"
+        name = "nb" if name in ("no", "nn") else name
+        for one in LANGUAGES:
+            if name == one.split("-")[0]:
+                return one
+    return next(iter(LANGUAGES))
+
+
+def plural(code: str, count: int) -> str:
+    """The form of a noun after COUNT, by the name Unicode gives it: 1 code is "one", 2 codes are "other"."""
+    unit, rest = count % 10, count % 100
+    teen = 10 < rest < 20
+    few = 2 <= unit <= 4 and not teen
+    if code in ("id", "ja", "ko", "ms", "th", "vi", "zh-cn", "zh-tw"):
+        return "other"
+    if code == "ar":
+        return ({1: "one", 2: "two"}.get(count) or
+                ("few" if 3 <= rest <= 10 else "many" if rest >= 11 else "other"))
+    if code == "sl":
+        return {1: "one", 2: "two", 3: "few", 4: "few"}.get(rest, "other")
+    if code == "he" and count == 2:
+        return "two"
+    # In these languages, 21 codes take the word of 1 code.
+    if count == 1 or code in ("is", "lt", "ru", "sr", "uk") and unit == 1 and not teen:
+        return "one"
+    if code in ("pl", "ru", "uk"):
+        return "few" if few else "many"
+    if (code == "sr" and few or code in ("cs", "sk") and 2 <= count <= 4 or code == "lt" and unit > 1 and not teen
+            or code == "ro" and (count == 0 or 1 <= rest <= 19)):
+        return "few"
+    return "other"
+
+
+def texts_name(code: str) -> str:
+    """A language as the website and the README files write it: pt-br is pt-BR."""
+    name, _, region = code.partition("-")
+    return f"{name}-{region.upper()}" if region else name
+
+
+def texts(code: str) -> dict:
+    """The texts of a language, read from the disk at each run: an update leaves no old one in memory."""
+    name = texts_name(code)
+    addresses = json.loads(FRONT_PAGES.read_text(encoding="utf-8")).get(name, {})
+    raw = (TEXTS / f"{name}.json").read_text(encoding="utf-8")
+    return json.loads(re.sub(r"\]\((\w+)\)", lambda link: f"]({addresses[link[1]]})", raw))
 
 
 class Picture(NamedTuple):
     light: str
     dark: str
-    alt: str
     link: str | None = None
+    alt: str = ""
 
     def url(self, dark: bool) -> str:
         """The variant drawn for the page's theme."""
         return self.dark if dark else self.light
 
 
-BANNER = Picture(
-    PROFILE + "banner-streamlit-light.gif?v=6206958e7980", PROFILE + "banner-streamlit-dark.gif?v=4fe13a27d06a",
-    "QR Code & Barcode Scanner in a Streamlit app: the Streamlit logo, the app's controls, "
-    "and a QR code and a barcode being read", REPOSITORY)
+def hero(code: str, light: str, dark: str) -> Picture:
+    """The banner of the README in a language, which leads to that README."""
+    return Picture(f"{ASSETS}readme/heroes/scanner-hero-{code}-light.webp?v={light}",
+                   f"{ASSETS}readme/heroes/scanner-hero-{code}-dark.webp?v={dark}",
+                   f"{REPOSITORY}/blob/main/docs/readme/README.{code}.md")
+
+
+def shared(region: str) -> Picture:
+    """The banner of the English README, for a language that has none of its own yet. It leads to the
+    home page of QR Code AI in that language."""
+    return Picture(BRAND + "scanner-hero-light.webp?v=fb84d7691c59", BRAND + "scanner-hero-dark.webp?v=b6391861e9e3",
+                   f"https://qrcode-ai.com/{region}")
+
+
+# The banner of each language. Its description is in the texts.
+BANNERS = {
+    "en": Picture(PROFILE + "banner-streamlit-light.gif?v=6206958e7980",
+                  PROFILE + "banner-streamlit-dark.gif?v=4fe13a27d06a", REPOSITORY),
+    "fr": hero("fr", "22784a250030", "9d72f3796d4f"),
+    "de": hero("de", "2374dd2f0c90", "16c6a45df0f7"),
+    "es": hero("es", "486870140ba2", "87bf880dbdf9"),
+    "pt-br": hero("pt-BR", "e811ff462963", "1f50130106a5"),
+    "it": hero("it", "5c3cf4b3a57a", "396683a0a1bd"),
+    "id": shared("id-ID"),
+    "ja": hero("ja", "9bad2552c1a7", "356315120a89"),
+    "ko": shared("ko-KR"),
+    "zh-cn": shared("zh-CN"),
+    "ru": shared("ru-RU"),
+    "ar": shared("ar-AE"),
+    "af": shared("af-ZA"),
+    "ms": shared("ms-MY"),
+    "ca": shared("ca-ES"),
+    "cs": shared("cs-CZ"),
+    "da": shared("da-DK"),
+    "is": shared("is-IS"),
+    "lt": shared("lt-LT"),
+    "hu": shared("hu-HU"),
+    "nl": shared("nl-NL"),
+    "nb": shared("no-NO"),
+    "pl": shared("pl-PL"),
+    "ro": shared("ro-RO"),
+    "sk": shared("sk-SK"),
+    "sl": shared("sl-SI"),
+    "sr": shared("sr-RS"),
+    "fi": shared("fi-FI"),
+    "sv": shared("sv-SE"),
+    "vi": shared("vi-VN"),
+    "tr": shared("tr-TR"),
+    "el": shared("el-GR"),
+    "bg": shared("bg-BG"),
+    "uk": shared("uk-UA"),
+    "he": shared("he-IL"),
+    "hi": shared("hi-IN"),
+    "ta": shared("ta-IN"),
+    "th": shared("th-TH"),
+    "zh-tw": shared("zh-TW"),
+}
+
+# English words are drawn in these four pictures: only the English page shows them. The others show the
+# sample pictures of their language in the same places.
 STEPS = Picture(
     PROFILE + "how-python-light.gif?v=bb48f1698ce2", PROFILE + "how-python-dark.gif?v=60b4945fed7e",
-    "How the Python package works, in three steps: install the package, pass an image or a camera frame "
-    "to the engine inside your process, and read the report")
+    alt="How the Python package works, in three steps: install the package, pass an image or a camera frame "
+        "to the engine inside your process, and read the report")
 RETURNS = Picture(
     BRAND + "examples-mixed-light.png?v=8f49f18f6114", BRAND + "examples-mixed-dark.png?v=f17e7cda09dd",
-    "A QR code and Code 128 decoded from the same image, each outlined where the engine measured it",
-    REPOSITORY + "#examples")
+    REPOSITORY + "#examples",
+    "A QR code and Code 128 decoded from the same image, each outlined where the engine measured it")
 FORMATS = Picture(
     BRAND + "formats-light.gif?v=e1461b6e7066", BRAND + "formats-dark.gif?v=5ff78a54fe52",
+    REPOSITORY + "#supported-formats",
     "The code families the engine reads: QR codes, matrix and stacked codes such as Data Matrix, retail "
-    "barcodes such as EAN-13, and other linear barcodes such as Code 128", REPOSITORY + "#supported-formats")
+    "barcodes such as EAN-13, and other linear barcodes such as Code 128")
 RUNTIMES = Picture(
     BRAND + "runtimes-light.png?v=6dbd5a8cf5ba", BRAND + "runtimes-dark.png?v=57c63428574b",
+    REPOSITORY + "#get-started",
     "One engine in the language you write: Rust on crates.io, Node.js and the browser on npm, Python on PyPI, "
-    "Go, PHP, and the qrscan command line", REPOSITORY + "#get-started")
+    "Go, PHP, and the qrscan command line")
+# The sample that shows each family of formats, on the pages in another language.
+FAMILIES = {"qr": "concert", "matrix": "skincare", "retail": "drink", "linear": "parcel"}
 
-SITE = "https://qrcode-ai.com/en-US/"
-# The QR Code AI pages, in sentences: scanners, apps, generators, Python guides and the home page.
-LINKS = (
-    f"To scan with a camera, open the online [QR code scanner]({SITE}qr-code-scanner) or "
-    f"[barcode scanner]({SITE}barcode-scanner). On a phone, take the "
-    f"[QR code scanner app]({SITE}qr-code-scanner/app) or the [barcode scanner app]({SITE}barcode-scanner/app).",
-    f"To test with a value you know, make a [QR code for a link]({SITE}qr-code-generator/link) or a "
-    f"[Code 128 barcode]({SITE}barcode-generator/code-128) and compare it with the text read here. The "
-    f"[QR code generator]({SITE}qr-code-generator) also makes codes for Wi-Fi, contacts and files, and the "
-    f"[barcode generator]({SITE}barcode-generator) makes EAN and UPC.",
-    f"To add this scan to your own Python program, follow the "
-    f"[QR code scanner Python guide]({SITE}qr-code-scanner/sdk/python) or the "
-    f"[barcode scanner Python guide]({SITE}barcode-scanner/sdk/python). The scanner and these tools are made by "
-    "[QR Code AI](https://qrcode-ai.com/en-US).",
-)
-
-# Under a scan that found nothing.
-NOTHING_FOUND = (
-    "If you can see a code in the picture, read [why a QR code or a barcode does not scan]"
-    "(https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).")
-
-PROMPT = (
-    "How do I run this Streamlit scanner app on my machine and change it for my own images? This is about "
-    "Scan images in a Streamlit app, part of the open-source QR Code & Barcode Scanner by QR Code AI. "
-    "Provided README context (verify against the sources): A small Streamlit app that reads every QR code "
-    "and barcode in an image. Take the sample or upload a picture, and the app lists each code beside the "
-    "image, outlines it where the engine measured it, and shows the full report. The image is read on the "
-    "server that runs the app, in memory, and the app stores nothing. Read the public pages below first "
-    "and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest "
-    "example that works and the output I should see, then the limits and the license. Do not invent "
-    "installation commands, benchmark results or comparisons. Answer in my language. Public sources: "
-    "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md "
-    "https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner "
-    "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python "
-    "https://qrcode-ai.com/en-US/barcode-scanner/sdk/python https://qrcode-ai.com/en-US/qr-code-generator "
-    "https://qrcode-ai.com/en-US/barcode-generator")
-
-# (badge file, label, address, query parameter that carries the prompt): the README's nine assistants.
+# (file of the logo and of the badge, name, address, query parameter that carries the prompt): the
+# README's nine assistants.
 ASSISTANTS = (
     ("chatgpt", "ChatGPT", "https://chatgpt.com/", "q"),
     ("claude", "Claude", "https://claude.ai/new", "q"),
@@ -94,19 +200,14 @@ ASSISTANTS = (
     ("meta-ai", "Meta AI", "https://www.meta.ai/", None),
     ("qwen", "Qwen", "https://qwen.ai/", None),
 )
-ASK_AI_NOTE = (
-    "ChatGPT, Claude, Grok and Perplexity open with a question about this app. For Gemini, Copilot, DeepSeek, "
-    "Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the "
-    "documentation.")
 
 
-def ask_ai_links(prompt: str = PROMPT) -> list[tuple[str, str]]:
-    """(label, address) of each assistant, the prompt in the address where the assistant reads one."""
-    return [(label, base + ("?" + urlencode({param: prompt}, quote_via=quote) if param else ""))
-            for _, label, base, param in ASSISTANTS]
+def ask_ai_links(prompt: str) -> list[tuple[str, str, str]]:
+    """(file, name, address) of each assistant, the prompt in the address where the assistant reads one."""
+    return [(key, name, base + ("?" + urlencode({param: prompt}, quote_via=quote) if param else ""))
+            for key, name, base, param in ASSISTANTS]
 
 
-def ask_ai_markdown(prompt: str = PROMPT) -> str:
-    """The nine assistants as the README's badges, each a link that opens the assistant."""
-    return "\n".join(f"[![Ask {label}]({BADGES}{key}-v2.svg)]({url})"
-                     for (key, *_), (label, url) in zip(ASSISTANTS, ask_ai_links(prompt), strict=True))
+def ask_ai_badges(prompt: str) -> str:
+    """The nine assistants as the README's badges, whose words are English: `Ask ChatGPT`."""
+    return "\n".join(f"[![Ask {name}]({BADGES}{key}-v2.svg)]({url})" for key, name, url in ask_ai_links(prompt))

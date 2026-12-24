@@ -1,0 +1,463 @@
+{
+  "language": {
+    "tag": "pl",
+    "folder": "pl",
+    "name": "Polski",
+    "site": "pl-PL",
+    "og": "pl_PL",
+    "label": "Język",
+    "more": "Więcej języków"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/pl-PL",
+    "qr_scanner": "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr",
+    "bc_scanner": "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych",
+    "qr_app": "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/app",
+    "bc_app": "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app",
+    "qr_create": "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr",
+    "bc_create": "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych",
+    "qr_guides": "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations",
+    "bc_guides": "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/integrations"
+  },
+  "meta": {
+    "title": "Skaner QR do zdjęć i zrzutów ekranu | QR Code AI",
+    "description": "Skaner QR i kodów kreskowych, który odczytuje zdjęcia i zrzuty ekranu w przeglądarce. Darmowe demo open source. Obraz zostaje na twoim urządzeniu.",
+    "share": "Skaner QR i kodów kreskowych, który odczytuje zdjęcia i zrzuty ekranu w przeglądarce. Darmowy, open source i bez wysyłania obrazu.",
+    "image": "Strona po skanowaniu: etykieta paczki z zaznaczonym kodem QR i kodem kreskowym oraz karta z tekstem każdego kodu",
+    "app": "Demo open source, które odczytuje w przeglądarce wszystkie kody QR i kody kreskowe z obrazu. Obraz zostaje na urządzeniu.",
+    "features": [
+      "Skanowanie kodu QR ze zdjęcia",
+      "Skanowanie kodu kreskowego ze zdjęcia",
+      "Odczyt kilku kodów z jednego obrazu",
+      "Działa w przeglądarce, bez wysyłania obrazu"
+    ]
+  },
+  "header": {
+    "by": "od QR Code AI",
+    "button": "Menu",
+    "label": "Strony skanera",
+    "menu": [
+      "[Skaner kodów QR](qr_scanner)",
+      "[Skaner kodów kreskowych](bc_scanner)",
+      "[Integracje](qr_guides)",
+      "[Pakiety](#packages)",
+      "[Kod źródłowy](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Skaner QR do zdjęć i\u00a0zrzutów ekranu",
+    "text": "Demo open source: skaner QR i kodów kreskowych w przeglądarce. Obraz zostaje na twoim urządzeniu."
+  },
+  "scanner": {
+    "label": "Skaner",
+    "empty": "Przeciągnij tutaj obraz",
+    "drop": "Upuść, aby zeskanować",
+    "choose": "Wybierz obraz",
+    "paste": "Wklej",
+    "hint": "PNG, JPEG, WebP lub GIF. Obraz możesz też upuścić w dowolnym miejscu strony.",
+    "gallery": "Zdjęcia do wypróbowania",
+    "result": "Wynik",
+    "search": "Tryb",
+    "frame": "Najszybszy",
+    "fast": "Szybki",
+    "full": "Dokładny",
+    "report": "Pełny raport (JSON)",
+    "reportLabel": "Pełny raport",
+    "compare": "Porównaj trzy tryby na tym obrazie",
+    "compareHint": "Po otwarciu tej części obraz jest skanowany trzy razy.",
+    "codes": "Odczytane kody",
+    "time": "Czas"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Paczka",
+      "name": "zdjęcie paczki",
+      "alt": "Fioletowa paczka widziana z góry na śliwkowym stole: na białej etykiecie ciemnozielony kod QR na jasnozielonym tle i szeroki kod kreskowy. Dookoła śliwki, słoik miodu z drewnianym nabierakiem i kawałek plastra miodu.",
+      "about": "Etykieta paczki ze śliwkami i miodem. Kod QR otwiera stronę QR Code AI, a kod kreskowy zawiera numer magazynowy."
+    },
+    "concert": {
+      "label": "Koncert",
+      "name": "zdjęcie plakatu koncertu",
+      "alt": "Oprawiony plakat koncertowy na ścianie z czerwonej cegły, oświetlony lampą: koralowy księżyc między wielkimi zielonymi liśćmi, nazwa Ondaluna i duży kod QR do biletów. Po lewej mokry od deszczu dziedziniec z girlandą żarówek, ławkami i rowerem.",
+      "about": "Plakat koncertu na dziedzińcu starej fabryki. Kod QR obok napisu „Bilety tutaj” otwiera stronę QR Code AI."
+    },
+    "drink": {
+      "label": "Napój",
+      "name": "zdjęcie puszki napoju",
+      "alt": "Zimna puszka napoju na koralowym tle, wśród przekrojonych czerwonych pomarańczy i kostek lodu. Na etykiecie śmiejący się lis obejmuje połówkę pomarańczy obok kodu kreskowego.",
+      "about": "Puszka napoju z czerwonych pomarańczy. Kod kreskowy EAN-13 ma trzynaście cyfr, jak na produktach w sklepie."
+    },
+    "cafe": {
+      "label": "Kawiarnia",
+      "name": "zdjęcie z kawiarni",
+      "alt": "Łososiowy stojak z dużym ciemnym kodem QR na niebieskozielonym stoliku kawiarni, obok filiżanka kawy przelewowej, kawałek ciasta ze śliwkami i kruszonką z bitą śmietaną oraz chaber. Napisy: „Dobra kawa, dobry dzień.” i „Zeskanuj i zobacz menu”.",
+      "about": "Karta na stoliku w kawiarni z napisem „Zeskanuj i zobacz menu”. Jej kod QR otwiera stronę QR Code AI."
+    },
+    "boarding": {
+      "label": "Lot",
+      "name": "zdjęcie karty pokładowej",
+      "alt": "Biało-pomarańczowa karta pokładowa Demo Air z SUN do SEA, z kodem Aztec na żółtym odcinku. Leży na czerwonej okładce paszportu na kobaltowym tle, obok okularów z bursztynowymi szkłami i błękitnej apaszki.",
+      "about": "Karta pokładowa linii lotniczej, która nie istnieje. Kod Aztec zawiera numer lotu i miejsca."
+    },
+    "skincare": {
+      "label": "Krem",
+      "name": "zdjęcie kremu",
+      "alt": "Wysokie jasnoróżowe pudełko kosmetyku z piwonią wyciętą z papieru i ciemnym kwadratowym kodem Data Matrix, na błyszczącym różowym blacie, obok różowej tubki, otwartego słoiczka kremu i rozwiniętej piwonii.",
+      "about": "Pudełko kremu z piwonią. Mały kwadratowy kod zawiera numer produktu i numer partii."
+    },
+    "museum": {
+      "label": "Muzeum",
+      "name": "zdjęcie z muzeum",
+      "alt": "Biała tabliczka z napisem „Room 4” na turkusowej ścianie galerii, z niebieskim kodem QR o zaokrąglonych kształtach i logo QR Code AI pośrodku, obok rzeźby z koralowych, żółtych i niebieskich pętli.",
+      "about": "Tabliczka sali 4 na ścianie muzeum. Kod QR z logo pośrodku otwiera skaner kodów kreskowych."
+    },
+    "market": {
+      "label": "Targ",
+      "name": "zdjęcie z targu",
+      "alt": "Miętowy stół targowy widziany z góry, a na nim białe szparagi, czereśnie, kalarabka, koperek, rzodkiewki i chleb żytni wokół pięciu kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie na 49,00 zł.",
+      "about": "Pięć kodów na jednym zdjęciu: naklejka z ceną, karteczka, karta skrzynki i paragon."
+    },
+    "coffee": {
+      "label": "Bez kodu",
+      "name": "zdjęcie kawy",
+      "alt": "Kawa z mlekiem i croissant na słonecznym stoliku w kawiarni, bez żadnego kodu na zdjęciu.",
+      "about": "Kawa, croissant i nic do odczytania. Skaner odpowiada, że nie znaleziono kodu."
+    }
+  },
+  "samples": {
+    "title": "Co jest na przykładowych zdjęciach",
+    "text": "Naciśnij zdjęcie, aby zeskanować je na górze strony. Obok każdego jest dokładny tekst, który odczytuje skaner."
+  },
+  "how": {
+    "title": "Jak zeskanować kod QR ze zdjęcia",
+    "giveTitle": "Dodaj obraz",
+    "give": "Wybierz zdjęcie lub zrzut ekranu, wklej go przez Ctrl+V albo upuść w dowolnym miejscu strony.",
+    "seeTitle": "Zobacz, co znaleziono",
+    "see": "Każdy kod QR i kod kreskowy ma na obrazie ramkę oraz kartę z formatem i dokładnym tekstem.",
+    "useTitle": "Użyj tekstu",
+    "use": "Skopiuj tekst albo otwórz adres strony. Karta podaje nazwę witryny, zanim do niej przejdziesz, i nic nie otwiera się samo."
+  },
+  "families": {
+    "title": "Jakie kody QR i\u00a0kreskowe odczytuje",
+    "qr": {
+      "name": "QR",
+      "formats": "Kod QR, Micro QR, prostokątny Micro QR (rMQR)",
+      "alt": "Kod QR na etykiecie paczki"
+    },
+    "matrix": {
+      "name": "Matrycowe i piętrowe",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Data Matrix na pudełku kremu"
+    },
+    "retail": {
+      "name": "Handel",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Kod kreskowy na puszce napoju"
+    },
+    "other": {
+      "name": "Inne kody kreskowe",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Kod kreskowy na etykiecie paczki"
+    },
+    "text": "Kody w różnych formatach na jednym obrazie trafiają do jednego raportu. [Lista obsługiwanych formatów](supported) podaje znane ograniczenia każdego z nich."
+  },
+  "privacy": {
+    "title": "Obraz zostaje u\u00a0ciebie",
+    "uploadTitle": "Bez wysyłania",
+    "upload": "Przeglądarka pobiera skaner, czyli moduł WebAssembly, razem ze stroną. Obraz jest odczytywany na twoim urządzeniu.",
+    "trackerTitle": "Bez konta i\u00a0śledzenia",
+    "tracker": "Nie musisz się rejestrować. Strona nie używa narzędzi analitycznych i nie pobiera skryptów ani czcionek z innych witryn.",
+    "openTitle": "Nic nie otwiera się samo",
+    "open": "Zawartość kodu jest zawsze pokazywana jako tekst. Strona nie otwiera adresów za ciebie, nie podgląda ich ani nie sprawdza."
+  },
+  "add": {
+    "title": "Dodaj skaner do swojej strony",
+    "text": "Ta strona uruchamia pakiet npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) w workerze. Zainstaluj go, a potem odczytaj plik czterema wierszami kodu.",
+    "guides": "[Integracje skanera kodów QR](qr_guides) i [integracje skanera kodów kreskowych](bc_guides) pokazują, gdzie można go użyć. Po angielsku są też [samouczek dla przeglądarki](tutorial), który krok po kroku buduje stronę skanera, oraz [kod źródłowy tej strony](page_source), mały projekt Vite do skopiowania.",
+    "fold": "Pokaż kod",
+    "terminal": "Terminal",
+    "logs": "Dla zdjęcia paczki konsola wypisuje:"
+  },
+  "packages": {
+    "title": "Ten sam skaner w\u00a0twoim języku programowania",
+    "fold": "Pokaż pakiety",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) w npm (po angielsku)",
+    "python": "[`qrcode-barcode-scanner`](pypi) w PyPI (po angielsku)",
+    "rust": "[`qrcode-barcode-scanner`](crates) w crates.io (po angielsku)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (po angielsku), korzysta z zainstalowanego polecenia qrscan",
+    "php": "[`qrcode-barcode-scanner-php`](php) (po angielsku), korzysta z zainstalowanego polecenia qrscan",
+    "commandTitle": "Wiersz poleceń",
+    "command": "[`qrscan`](command_line) dla systemów macOS, Linux i Windows"
+  },
+  "more": {
+    "title": "Skanuj aparatem albo utwórz kod do testów",
+    "cards": [
+      {
+        "title": "Skanuj aparatem",
+        "rows": [
+          "[Skaner kodów QR online](qr_scanner)",
+          "[Skaner kodów kreskowych online](bc_scanner)",
+          "[Aplikacja do skanowania kodów QR](qr_app)",
+          "[Aplikacja do skanowania kodów kreskowych](bc_app)"
+        ]
+      },
+      {
+        "title": "Utwórz kod",
+        "rows": [
+          "[Generator kodów QR](qr_create) do linku, Wi-Fi lub kontaktu",
+          "[Generator kodów kreskowych](bc_create) do EAN, UPC i Code 128"
+        ]
+      },
+      {
+        "title": "Dowiedz się więcej",
+        "rows": [
+          "[Jak dodać skaner kodów QR](qr_guides)",
+          "[Jak dodać skaner kodów kreskowych](bc_guides)",
+          "[QR Code AI](home), strona główna i wszystkie narzędzia"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Najczęstsze pytania",
+    "list": [
+      {
+        "question": "Czy mój obraz jest gdzieś wysyłany?",
+        "answer": "Nie. Skaner to moduł WebAssembly działający na tej stronie, a przeglądarka odczytuje obraz we własnej pamięci. Strona nie wysyła żadnych informacji o obrazie ani o kodach, które zawiera."
+      },
+      {
+        "question": "Czy mogę zeskanować kod QR ze zrzutu ekranu lub zdjęcia?",
+        "answer": "Tak. Wybierz plik, wklej go przez Ctrl+V albo upuść na stronie. Działają obrazy PNG, JPEG, WebP i GIF do 32 MiB, także zdjęcia, które telefon zapisał obrócone na bok."
+      },
+      {
+        "question": "Czy odczyta kilka kodów z\u00a0jednego obrazu?",
+        "answer": "Tak. Kody QR i kody kreskowe w różnych formatach są odczytywane razem, a każdy ma swoją kartę i miejsce na obrazie."
+      },
+      {
+        "question": "Co zrobić, gdy nie znaleziono kodu?",
+        "answer": "Użyj trybu Dokładny, który szuka najstaranniej. Potem spróbuj ostrzejszego lub bliższego zdjęcia, na którym widać [pusty margines wokół kodu](guide)."
+      },
+      {
+        "question": "Czy można bezpiecznie otworzyć zeskanowany link?",
+        "answer": "Strona pokazuje cały adres i nazwę witryny, do której prowadzi. Link otwiera się dopiero po naciśnięciu przycisku Otwórz. Strona nie sprawdza, co jest pod adresem, więc najpierw go przeczytaj."
+      },
+      {
+        "question": "Czy mogę użyć skanera w\u00a0produkcie komercyjnym?",
+        "answer": "Tak. Skaner jest open source. Pakiet npm z tej strony ma licencje MIT i Apache-2.0, a obie pozwalają na użycie komercyjne, jeśli zachowasz informacje o licencji."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Zapytaj AI i zobacz, co tu działa",
+    "title": "Zapytaj AI",
+    "text": "ChatGPT, Claude, Grok i Perplexity otwierają się z gotowym pytaniem o tę stronę. Do Gemini, Copilot, DeepSeek, Meta AI i Qwen wklej tekst poniżej. Może być potrzebne logowanie. Porównaj odpowiedź z dokumentacją.",
+    "copy": "Skopiuj pytanie jako zwykły tekst",
+    "select": "Zaznacz cały tekst, a potem wklej go w swoim asystencie.",
+    "prompt": "Jak dodać do mojej strony internetowej ten skaner kodów QR i kodów kreskowych, który działa w przeglądarce? Chodzi o stronę demonstracyjną QR Code & Barcode Scanner, projektu open source wydanego przez QR Code AI. Podany kontekst (sprawdź go w źródłach): strona skanuje kod QR lub kod kreskowy z obrazu, w przeglądarce. Obraz jest dekodowany na urządzeniu przez moduł WebAssembly i nigdy nie jest wysyłany. Odczytane linki są pokazywane jako tekst i nigdy nie otwierają się same. Najpierw przeczytaj poniższe publiczne strony i podaj je jako źródła; jeśli jakaś strona jest niedostępna albo faktu nie da się sprawdzić, powiedz to. Podaj najkrótszy działający przykład i wynik, który powinienem zobaczyć, a potem ograniczenia i licencję. Nie wymyślaj poleceń instalacji, wyników pomiarów ani porównań. Odpowiedz po polsku. Publiczne źródła:"
+  },
+  "runs": {
+    "title": "Co tu działa",
+    "name": "Pakiet npm",
+    "version": "Wersja pakietu",
+    "module": "SHA-256 WASM",
+    "engine": "Wersja silnika",
+    "waiting": "jeszcze nie wczytano",
+    "text": "Nazwa, wersja i SHA-256 pochodzą z zainstalowanego pakietu. Wersja silnika pochodzi z modułu działającego na tej stronie."
+  },
+  "footer": {
+    "license": "Silnik skanera, czyli pakiet npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ma licencje MIT i Apache-2.0. [Licencja MIT](license_mit), [licencja Apache 2.0](license_apache) i [informacja GS1](license_notice) są dołączone do tej strony po angielsku.",
+    "makers": "QR Code & Barcode Scanner jest open source. Dla [QR Code AI](home) tworzą go Thibaut Mélen i Nicolas Cella z SuperNovae Studio.",
+    "marks": "Nazwy języków programowania i produktów należą do ich właścicieli i nie oznaczają, że popierają oni tę stronę.",
+    "languages": "Ta strona w innych językach"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "Kod QR",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Wczytywanie skanera…",
+    "waiting": "Następne: {name}.",
+    "ready": "Gotowy do skanowania",
+    "readyHint": "Naciśnij zdjęcie albo wybierz własny obraz.",
+    "scanning": "Skanowanie…",
+    "searching": {
+      "frame": "Tryb Najszybszy, {name}.",
+      "fast": "Tryb Szybki, {name}.",
+      "full": "Tryb Dokładny, {name}."
+    },
+    "searches": {
+      "frame": "Najlżejsze wyszukiwanie, przeznaczone do obrazu z aparatu.",
+      "fast": "Szuka dokładniej niż tryb Najszybszy i ocenia pierwszy kod.",
+      "full": "Szuka najstaranniej i ocenia pierwszy kod."
+    },
+    "found": {
+      "one": "Znaleziono {count} kod",
+      "few": "Znaleziono {count} kody",
+      "many": "Znaleziono {count} kodów",
+      "other": "Znaleziono {count} kodu"
+    },
+    "none": "Nie znaleziono kodu",
+    "unlisted": "Brak kodów na liście",
+    "where": "Obraz: {name}. Czas: {time}.",
+    "whereSized": "Obraz: {name}, {width} × {height} pikseli. Czas: {time}.",
+    "stopped": "Obraz: {name}. Skanowanie przerwano przed końcem, więc na obrazie może nadal być kod.",
+    "maybeMore": "Na obrazie mogą być jeszcze inne kody.",
+    "next": {
+      "title": "Co teraz zrobić",
+      "frame": "Tryb Najszybszy nie próbuje wszystkich sposobów.",
+      "fast": "Tryb Szybki nie próbuje wszystkich sposobów.",
+      "thorough": "Użyj trybu Dokładny",
+      "closer": "Zrób zdjęcie z bliższej odległości, na wprost i bez odblasków, z pustym marginesem wokół kodu.",
+      "another": "Wybierz inny obraz",
+      "guide": "Przeczytaj w poradniku: ",
+      "guideName": "Kod się nie skanuje? Sprawdź cztery rzeczy",
+      "guideEnd": ".",
+      "sample": "Zobacz wynik skanowania zdjęcia z dwoma kodami.",
+      "scan": "Skanuj: {name}"
+    },
+    "kinds": {
+      "url": "Adres strony",
+      "wifi": "Sieć Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Numer do użytku wewnętrznego",
+      "product": "Numer produktu",
+      "gs1": "Dane GS1",
+      "contact": "Kontakt",
+      "event": "Wydarzenie w kalendarzu",
+      "email": "E-mail",
+      "sms": "SMS",
+      "tel": "Numer telefonu",
+      "geo": "Lokalizacja",
+      "payment": "Adres płatności",
+      "text": "Tekst",
+      "none": "Brak tekstu"
+    },
+    "fields": {
+      "network": "Sieć",
+      "password": "Hasło",
+      "security": "Zabezpieczenia",
+      "hidden": "Ukryta sieć",
+      "yes": "tak",
+      "gtin": "GTIN",
+      "check": "Kontrola",
+      "name": "Imię i nazwisko",
+      "phone": "Telefon",
+      "email": "E-mail",
+      "address": "Adres",
+      "to": "Do",
+      "subject": "Temat",
+      "message": "Wiadomość",
+      "number": "Numer",
+      "latitude": "Szerokość geograficzna",
+      "longitude": "Długość geograficzna",
+      "scheme": "Rodzaj",
+      "amount": "Kwota"
+    },
+    "elements": {
+      "10": "Partia",
+      "11": "Produkcja, rrmmdd",
+      "15": "Najlepiej użyć przed, rrmmdd",
+      "17": "Ważne do, rrmmdd",
+      "21": "Numer seryjny"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Ten numer jest niepowtarzalny tylko w obrębie jednego regionu.",
+      "company": "Ten numer jest niepowtarzalny tylko w obrębie jednej firmy."
+    },
+    "places": {
+      "one": "W {count} miejscu na obrazie.",
+      "few": "W {count} miejscach na obrazie.",
+      "many": "W {count} miejscach na obrazie.",
+      "other": "W {count} miejsca na obrazie."
+    },
+    "noText": "Ten kod nie zawiera tekstu.",
+    "line": "Linia na obrazie pokazuje, gdzie skaner odczytał kreski.",
+    "dots": "Punkty na obrazie to miejsca zmierzone przez skaner. Nie udało się potwierdzić krawędzi tego kodu.",
+    "tag": "Kod {code}: przejdź do karty",
+    "open": "Otwórz {host}",
+    "newTab": " w nowej karcie",
+    "quality": "Jakość skanu: {value} na 100, {grade}",
+    "grades": {
+      "excellent": "doskonała",
+      "good": "dobra",
+      "acceptable": "wystarczająca",
+      "fair": "średnia",
+      "poor": "słaba"
+    },
+    "copy": "Kopiuj",
+    "copyAll": "Kopiuj wszystko",
+    "copied": "Skopiowano",
+    "notCopied": "Nie skopiowano",
+    "copyRefused": "Przeglądarka nie zezwoliła na kopiowanie. Tekst jest zaznaczony: skopiuj go z klawiatury.",
+    "copies": {
+      "text": " tekst",
+      "code": " tekst kodu {number}",
+      "network": " nazwę sieci",
+      "password": " hasło",
+      "install": " polecenie instalacji",
+      "snippet": " przykładowy kod"
+    },
+    "saidCopied": {
+      "text": "Skopiowano tekst.",
+      "code": "Skopiowano tekst kodu {number}.",
+      "network": "Skopiowano nazwę sieci.",
+      "password": "Skopiowano hasło.",
+      "install": "Skopiowano polecenie instalacji.",
+      "snippet": "Skopiowano przykładowy kod."
+    },
+    "chosenAlt": "Wybrany obraz: {name}",
+    "pasted": "wklejony obraz",
+    "clipboardEmpty": "W schowku nie ma obrazu. Skopiuj obraz, a potem wklej go tutaj.",
+    "clipboardRefused": "Przeglądarka nie dała dostępu do schowka. Naciśnij Ctrl+V, a na Macu ⌘V.",
+    "tooLarge": "Ten obraz jest za duży",
+    "tooLargeHint": "Plik {name} przekracza 32 MiB. Wybierz mniejszy obraz.",
+    "fileUnread": "Nie udało się odczytać pliku",
+    "fileUnreadHint": "Nie udało się odczytać pliku {name}. Wybierz go jeszcze raz.",
+    "pictureUnread": "Nie udało się wczytać zdjęcia",
+    "pictureUnreadHint": "Niczego nie zeskanowano, bo {cause}. Odśwież stronę, aby spróbować ponownie, albo wybierz własny obraz.",
+    "causes": {
+      "unreachable": "adres zdjęcia jest nieosiągalny",
+      "status": "serwer odpowiedział HTTP {status}",
+      "type": "serwer nie wysłał zdjęcia",
+      "changed": "serwer wysłał inny plik"
+    },
+    "notLoaded": "Nie udało się wczytać skanera",
+    "notLoadedHint": "Niczego nie zeskanowano. Odśwież stronę, aby spróbować ponownie.",
+    "noWorker": "Worker skanera się nie uruchomił.",
+    "refused": "Nie można zeskanować tego pliku",
+    "refusals": {
+      "QRS-001": "Skaner nie rozpoznaje obrazu w pliku {name}. Wybierz plik PNG, JPEG, WebP lub GIF. ({code})",
+      "QRS-002": "Obraz w pliku {name} jest za szeroki lub za wysoki dla skanera. Wybierz mniejszy. ({code})",
+      "QRS-003": "Obraz w pliku {name} ma za dużo pikseli dla skanera. Wybierz mniejszy. ({code})"
+    },
+    "refusedOther": "Odrzucono plik {name}: {message} ({code})",
+    "fault": "Skaner przestał działać",
+    "faultHint": "Skaner zatrzymał się podczas skanowania. Obraz: {name}. Odśwież stronę przed kolejnym skanowaniem. ({message})",
+    "comparing": "Skanowanie w każdym trybie: {name}…",
+    "compareNone": "brak",
+    "compared": "Odczytane kody i czas każdego skanowania na tym urządzeniu. Obraz: {name}.",
+    "compareStopped": "Przerwano porównanie: {message}"
+  }
+}

@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "af",
+    "folder": "af",
+    "name": "Afrikaans",
+    "site": "af-ZA",
+    "og": "af_ZA",
+    "label": "Taal",
+    "more": "Meer tale"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/af-ZA",
+    "qr_scanner": "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder",
+    "bc_scanner": "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder",
+    "qr_app": "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/app",
+    "bc_app": "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/app",
+    "qr_create": "https://qrcode-ai.com/af-ZA/qr-code-generator",
+    "bc_create": "https://qrcode-ai.com/af-ZA/strepieskodegenerator",
+    "qr_guides": "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations",
+    "bc_guides": "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations"
+  },
+  "meta": {
+    "title": "QR-kode-skandeerder vir foto's, in jou blaaier | QR Code AI",
+    "description": "Gratis QR-kode-skandeerder in jou blaaier: lees 'n QR-kode of 'n strepieskode van 'n foto of skermskoot. Oopbron, en die beeld bly op jou toestel.",
+    "share": "Lees 'n QR-kode of 'n strepieskode van 'n foto of skermskoot, reguit in jou blaaier. Gratis, oopbron en sonder om iets op te laai.",
+    "image": "Die bladsy ná 'n skandering: 'n pakkie-etiket met 'n raam om die QR-kode en die strepieskode, en 'n kaart met die teks van elke kode",
+    "app": "Oopbrondemonstrasie wat al die QR-kodes en strepieskodes in 'n beeld in die blaaier lees. Die beeld bly op die toestel.",
+    "features": [
+      "'n QR-kode van 'n beeld lees",
+      "'n Strepieskode van 'n beeld lees",
+      "Verskeie kodes in een beeld",
+      "Werk in die blaaier, niks word opgelaai nie"
+    ]
+  },
+  "header": {
+    "by": "van QR Code AI",
+    "button": "Kieslys",
+    "label": "Bladsye van die skandeerder",
+    "menu": [
+      "[QR-kode-skandeerder](qr_scanner)",
+      "[Strepieskode-skandeerder](bc_scanner)",
+      "[Gidse](qr_guides)",
+      "[Pakkette](#packages)",
+      "[Bronkode](repository)"
+    ]
+  },
+  "intro": {
+    "title": "QR-kode-skandeerder vir foto's",
+    "text": "Hierdie QR-kode-skandeerder is oopbron en lees ook strepieskodes, reguit in jou blaaier. Jou beeld bly op jou toestel."
+  },
+  "scanner": {
+    "label": "Skandeerder",
+    "empty": "Sleep 'n beeld hierheen",
+    "drop": "Los dit om te skandeer",
+    "choose": "Kies 'n beeld",
+    "paste": "Plak",
+    "hint": "PNG, JPEG, WebP of GIF. Jy kan 'n beeld enige plek op die bladsy los.",
+    "gallery": "Toetsfoto's",
+    "result": "Resultaat",
+    "search": "Modus",
+    "frame": "Vinnigste",
+    "fast": "Vinnig",
+    "full": "Deeglik",
+    "report": "Volledige verslag (JSON)",
+    "reportLabel": "Volledige verslag",
+    "compare": "Vergelyk die drie modusse op hierdie beeld",
+    "compareHint": "Wanneer jy hierdie deel oopmaak, word die beeld drie keer geskandeer.",
+    "codes": "Kodes gelees",
+    "time": "Tyd"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Pakkie",
+      "name": "die foto van die pakkie",
+      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ligte perske en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
+      "about": "Die etiket van 'n pakkie nartjies en amandels. Die QR-kode maak die QR Code AI-webwerf oop, en die strepieskode bevat 'n voorraadnommer."
+    },
+    "concert": {
+      "label": "Konsert",
+      "name": "die foto van die konsertplakkaat",
+      "alt": "Geraamde konsertplakkaat teen ’n gebrande oranje muur, verlig deur ’n lamp: ’n maan van geklopte koper bo gekleurde koppies tussen aalwynblare, die naam Ondaluna en ’n groot QR-kode vir kaartjies. Links ’n lang stoep met ’n string gloeilampe, houtbanke en ’n aalwyn in ’n kleipot voor ’n pers en oranje lug.",
+      "about": "'n Konsertplakkaat op die stoep van 'n plaashuis. Die QR-kode langs “Kaartjies hier” maak die QR Code AI-webwerf oop."
+    },
+    "drink": {
+      "label": "Koeldrank",
+      "name": "die foto van die koeldrankblikkie",
+      "alt": "'n Koue koeldrankblikkie op koraalrooi, tussen gesnyde bloedlemoene en ys. Op die etiket omhels 'n laggende jakkals 'n halwe lemoen, langs 'n strepieskode.",
+      "about": "'n Blikkie koeldrank met bloedlemoen. Sy EAN-13-strepieskode het dertien syfers, soos op enige produk in die winkel."
+    },
+    "cafe": {
+      "label": "Kafee",
+      "name": "die foto van die kafee",
+      "alt": "Ligblou tafelkaart met ’n groot donker QR-kode op ’n rooi houttafel, langs ’n emaljebeker rooibostee, ’n bord beskuit, ’n bakkie heuning en twee nartjies. Daar staan “Goeiemôre, die tee is reg!” en “Skandeer die spyskaart”.",
+      "about": "'n Tafelkaart in 'n plaaskafee met die woorde “Skandeer die spyskaart”. Die QR-kode daarop maak die QR Code AI-webwerf oop."
+    },
+    "boarding": {
+      "label": "Vlug",
+      "name": "die foto van die instapkaart",
+      "alt": "'n Wit en oranje instapkaart van Demo Air, van SUN na SEA, met 'n Aztec-kode op die geel strokie. Dit lê op 'n rooi paspoortomslag op kobaltblou, langs 'n amberkleurige sonbril en 'n ligblou serp.",
+      "about": "Die instapkaart van 'n lugredery wat nie bestaan nie. Die Aztec-kode bevat die vlugnommer en die sitplek."
+    },
+    "skincare": {
+      "label": "Room",
+      "name": "die foto van die room",
+      "alt": "'n Hoë ligpienk boks met 'n pioenroos van geknipte papier en 'n donker, vierkantige Data Matrix-kode op 'n blink pienk oppervlak, langs 'n pienk buisie, 'n oop potjie room en 'n pioenroos in blom.",
+      "about": "Die boks van 'n pioenroosroom. Die klein vierkantige kode bevat die produknommer en die lotnommer."
+    },
+    "museum": {
+      "label": "Museum",
+      "name": "die foto van die museum",
+      "alt": "'n Wit bordjie met “Room 4” teen 'n turkoois galerymuur, met 'n geronde blou QR-kode en die logo van QR Code AI in die middel, langs 'n beeldhouwerk van koraalrooi, geel en blou lusse.",
+      "about": "Die bordjie van saal 4 teen 'n museummuur. Die QR-kode met die logo in die middel maak die strepieskode-skandeerder oop."
+    },
+    "market": {
+      "label": "Mark",
+      "name": "die foto van die mark",
+      "alt": "Denimblou marktafel van bo gesien: botterskorsie, nartjies, avokado’s, grenadellas, beet, patats en tiemie rondom vyf kodes. ’n Strepieskode op die etiket vir nartjies, ’n QR-kode op die bordjie “Vandag groentesop”, ’n Data Matrix op die oranje kaart vir tiemie, ’n tweede strepieskode en ’n Aztec-kode op die strokie van R160.",
+      "about": "Vyf kodes op een foto: 'n prysetiket, 'n bordjie, 'n kratkaart en 'n kasstrokie."
+    },
+    "coffee": {
+      "label": "Geen kode",
+      "name": "die foto van die koffie",
+      "alt": "Koffie met melk en 'n croissant op 'n sonnige kafeetafel, sonder enige kode op die foto.",
+      "about": "Koffie, 'n croissant en niks om te skandeer nie. Die skandeerder antwoord dat hy geen kode gevind het nie."
+    }
+  },
+  "samples": {
+    "title": "Wat op die toetsfoto's is",
+    "text": "Druk op 'n foto en dit word boaan die bladsy geskandeer. By elkeen staan die presiese teks wat die skandeerder daarop lees."
+  },
+  "how": {
+    "title": "Hoe om 'n QR-kode van 'n foto te lees",
+    "giveTitle": "Gee dit 'n beeld",
+    "give": "Kies 'n foto of skermskoot, plak dit met Ctrl+V of los dit enige plek op die bladsy.",
+    "seeTitle": "Kyk wat gevind is",
+    "see": "Elke QR-kode en elke strepieskode kry 'n raam op die beeld en 'n kaart met die formaat en die presiese teks.",
+    "useTitle": "Gebruik die teks",
+    "use": "Kopieer dit of maak 'n webadres oop. Die kaart wys eers na watter webwerf dit lei, en niks gaan vanself oop nie."
+  },
+  "families": {
+    "title": "QR-kodes en strepieskodes wat dit lees",
+    "qr": {
+      "name": "QR-kodes",
+      "formats": "QR-kode, Micro QR, reghoekige Micro QR (rMQR)",
+      "alt": "Die QR-kode op die pakkie se etiket"
+    },
+    "matrix": {
+      "name": "Ander 2D-kodes",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Die Data Matrix-kode op die boks room"
+    },
+    "retail": {
+      "name": "Kleinhandel",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Die strepieskode op die koeldrankblikkie"
+    },
+    "other": {
+      "name": "Ander strepieskodes",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Die strepieskode op die pakkie se etiket"
+    },
+    "text": "Kodes van verskillende formate op een beeld kom in een verslag. Die [lys van formate wat gelees word](supported) noem die bekende grense."
+  },
+  "privacy": {
+    "title": "Jou beeld bly by jou",
+    "uploadTitle": "Niks word opgelaai nie",
+    "upload": "Jou blaaier laai die skandeerder, 'n WebAssembly-module, saam met die bladsy af. Die beeld word op jou eie toestel gelees.",
+    "trackerTitle": "Geen rekening, geen volgery nie",
+    "tracker": "Jy hoef nie te registreer nie. Die bladsy versamel geen statistiek nie en laai geen skripte of lettertipes van ander webwerwe nie.",
+    "openTitle": "Niks gaan vanself oop nie",
+    "open": "Alles wat in 'n kode staan, word as teks gewys. Die bladsy maak nie webadresse namens jou oop nie en laai ook geen voorskou daarvan nie."
+  },
+  "add": {
+    "title": "Sit die skandeerder op jou eie bladsy",
+    "text": "Hierdie bladsy gebruik die npm-pakket [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) in 'n worker. Installeer dit en lees 'n lêer met vier reëls kode.",
+    "guides": "Die [gidse vir die QR-kode-skandeerder](qr_guides) en die [gidse vir die strepieskode-skandeerder](bc_guides) wys waar jy dit kan gebruik. In Engels is daar 'n [handleiding vir die blaaier](tutorial) wat stap vir stap 'n skandeerbladsy bou, en die [bronkode van hierdie bladsy](page_source) is 'n klein Vite-projek wat jy kan kopieer.",
+    "fold": "Wys die kode",
+    "terminal": "Terminaal",
+    "logs": "Vir die foto van die pakkie druk die konsole:"
+  },
+  "packages": {
+    "title": "Dieselfde skandeerder in jou programmeertaal",
+    "fold": "Wys die pakkette",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) op npm (in Engels)",
+    "python": "[`qrcode-barcode-scanner`](pypi) op PyPI (in Engels)",
+    "rust": "[`qrcode-barcode-scanner`](crates) op crates.io (in Engels)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (in Engels), deur die geïnstalleerde opdrag qrscan",
+    "php": "[`qrcode-barcode-scanner-php`](php) (in Engels), deur die geïnstalleerde opdrag qrscan",
+    "commandTitle": "Opdragreël",
+    "command": "[`qrscan`](command_line) vir macOS, Linux en Windows"
+  },
+  "more": {
+    "title": "Skandeer met 'n kamera, of maak 'n kode om te toets",
+    "cards": [
+      {
+        "title": "Skandeer met 'n kamera",
+        "rows": [
+          "[Aanlyn QR-kode-skandeerder](qr_scanner)",
+          "[Aanlyn strepieskode-skandeerder](bc_scanner)",
+          "[Toepassing wat QR-kodes skandeer](qr_app)",
+          "[Toepassing wat strepieskodes skandeer](bc_app)"
+        ]
+      },
+      {
+        "title": "Maak 'n kode",
+        "rows": [
+          "[Maak 'n QR-kode](qr_create) vir 'n skakel, Wi-Fi of 'n kontak",
+          "[Strepieskode-generator](bc_create) vir EAN, UPC en Code 128"
+        ]
+      },
+      {
+        "title": "Lees verder",
+        "rows": [
+          "[Hoe om 'n QR-kode-skandeerder by te voeg](qr_guides)",
+          "[Hoe om 'n strepieskode-skandeerder by te voeg](bc_guides)",
+          "[QR Code AI](home), die tuisblad met al die gereedskap"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Vrae wat dikwels gevra word",
+    "list": [
+      {
+        "question": "Word my beeld na 'n bediener gestuur?",
+        "answer": "Nee. Die skandeerder is 'n WebAssembly-module wat op hierdie bladsy loop, en jou blaaier lees die beeld in sy eie geheue. Die bladsy stuur niks van jou beeld of sy kodes êrens heen nie."
+      },
+      {
+        "question": "Kan ek 'n QR-kode van 'n skermskoot of 'n foto lees?",
+        "answer": "Ja. Kies die lêer, plak dit met Ctrl+V of los dit op die bladsy. PNG-, JPEG-, WebP- en GIF-beelde tot 32\u00a0MiB werk, ook foto's wat 'n foon skeef gestoor het."
+      },
+      {
+        "question": "Kan dit verskeie kodes op een beeld lees?",
+        "answer": "Ja. QR-kodes en strepieskodes van verskillende formate word saam gelees, en elkeen kry sy eie kaart en sy eie plek op die beeld."
+      },
+      {
+        "question": "Wat maak ek as geen kode gevind word nie?",
+        "answer": "Kies die modus Deeglik, dit soek die meeste. Probeer dan 'n skerper foto of een van nader, waarop die [leë rand om die kode](quiet_zone) te sien is (bladsy in Engels)."
+      },
+      {
+        "question": "Is dit veilig om 'n geskandeerde skakel oop te maak?",
+        "answer": "Die bladsy wys die volledige adres en die webwerf waarheen dit lei. 'n Skakel gaan net oop wanneer jy op Maak oop druk. Die bladsy kyk nie wat by daardie adres is nie, lees dit dus eers."
+      },
+      {
+        "question": "Mag ek die skandeerder in 'n kommersiële produk gebruik?",
+        "answer": "Ja. Die skandeerder is oopbron. Die npm-pakket op hierdie bladsy het die MIT- en Apache-2.0-lisensies, en albei laat kommersiële gebruik toe as jy die lisensietekste behou."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Vra 'n KI, en kyk wat hier loop",
+    "title": "Vra 'n KI",
+    "text": "ChatGPT, Claude, Grok en Perplexity gaan oop met 'n vraag oor hierdie bladsy. Vir Gemini, Copilot, DeepSeek, Meta AI en Qwen plak jy die teks hieronder. Jy moet dalk aanmeld. Vergelyk die antwoord met die dokumentasie.",
+    "copy": "Kopieer die vraag as gewone teks",
+    "select": "Kies die hele teks en plak dit in jou assistent.",
+    "prompt": "Hoe sit ek hierdie QR-kode- en strepieskode-skandeerder, wat in die blaaier werk, op my eie webblad? Dit gaan oor die demonstrasiebladsy van QR Code & Barcode Scanner, 'n oopbronprojek wat deur QR Code AI gepubliseer word. Gegewe konteks (gaan dit by die bronne na): die bladsy skandeer 'n QR-kode of 'n strepieskode van 'n beeld in die blaaier. 'n WebAssembly-module dekodeer die beeld op die toestel en dit word nooit opgelaai nie. Gedekodeerde skakels word as teks gewys en gaan nie vanself oop nie. Lees eers die openbare bladsye hieronder en haal hulle aan; as 'n bladsy nie beskikbaar is nie of 'n feit nie nagegaan kan word nie, sê dit. Gee my die kortste voorbeeld wat werk en die uitvoer wat ek behoort te sien, en dan die grense en die lisensie. Moenie installasieopdragte, meetresultate of vergelykings uitdink nie. Antwoord in Afrikaans. Openbare bronne:"
+  },
+  "runs": {
+    "title": "Wat op hierdie bladsy loop",
+    "name": "npm-pakket",
+    "version": "Weergawe van die pakket",
+    "module": "SHA-256 van die WASM-lêer",
+    "engine": "Weergawe van die enjin",
+    "waiting": "nog nie gelaai nie",
+    "text": "Die naam, die weergawe en die SHA-256 kom uit die geïnstalleerde pakket. Die weergawe van die enjin word gegee deur die module wat op hierdie bladsy loop."
+  },
+  "footer": {
+    "license": "Die enjin van die skandeerder, die npm-pakket `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, het die MIT- en Apache-2.0-lisensies. Die [MIT-lisensie](license_mit), die [Apache 2.0-lisensie](license_apache) en die [GS1-kennisgewing](license_notice) staan in Engels by die bladsy.",
+    "makers": "QR Code & Barcode Scanner is 'n oopbronprojek wat Thibaut Mélen en Nicolas Cella van SuperNovae Studio vir [QR Code AI](home) gebou het.",
+    "marks": "Die name van programmeertale en produkte behoort aan hul eienaars en beteken nie dat hulle hierdie bladsy ondersteun nie.",
+    "languages": "Hierdie bladsy in ander tale"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR-kode",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Laai tans die skandeerder…",
+    "waiting": "Volgende: {name}.",
+    "ready": "Gereed om te skandeer",
+    "readyHint": "Druk op 'n foto, of kies jou eie beeld.",
+    "scanning": "Skandeer tans…",
+    "searching": {
+      "frame": "Modus Vinnigste, {name}.",
+      "fast": "Modus Vinnig, {name}.",
+      "full": "Modus Deeglik, {name}."
+    },
+    "searches": {
+      "frame": "Die ligste soektog, vir kamerabeelde.",
+      "fast": "Soek meer as Vinnigste en gee die eerste kode 'n punt.",
+      "full": "Soek die meeste en gee die eerste kode 'n punt."
+    },
+    "found": {
+      "one": "{count} kode gevind",
+      "other": "{count} kodes gevind"
+    },
+    "none": "Geen kode gevind nie",
+    "unlisted": "Geen kode op die lys nie",
+    "where": "Beeld: {name}. Tyd: {time}.",
+    "whereSized": "Beeld: {name}, {width} × {height} pixels. Tyd: {time}.",
+    "stopped": "Beeld: {name}. Die skandering het voor die einde gestop, daar kan dus nog 'n kode op die beeld wees.",
+    "maybeMore": "Daar kan nog kodes op die beeld wees.",
+    "next": {
+      "title": "Wat om nou te probeer",
+      "frame": "Die modus Vinnigste probeer nie alles nie.",
+      "fast": "Die modus Vinnig probeer nie alles nie.",
+      "thorough": "Skandeer deeglik",
+      "closer": "Neem die foto van nader, reg van voor en sonder weerkaatsings, en hou 'n leë rand om die kode.",
+      "another": "Kies 'n ander beeld",
+      "guide": "Lees in die gids: ",
+      "guideName": "Lees die kode nie? Kyk na vier dinge",
+      "guideEnd": ".",
+      "sample": "Kyk wat 'n skandering wys op 'n foto met twee kodes.",
+      "scan": "Skandeer {name}"
+    },
+    "kinds": {
+      "url": "Webadres",
+      "wifi": "Wi-Fi-netwerk",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Nommer vir eie gebruik",
+      "product": "Produknommer",
+      "gs1": "GS1-data",
+      "contact": "Kontak",
+      "event": "Kalendergebeurtenis",
+      "email": "E-pos",
+      "sms": "SMS",
+      "tel": "Telefoonnommer",
+      "geo": "Ligging",
+      "payment": "Betaaladres",
+      "text": "Teks",
+      "none": "Geen teks nie"
+    },
+    "fields": {
+      "network": "Netwerk",
+      "password": "Wagwoord",
+      "security": "Sekuriteit",
+      "hidden": "Versteekte netwerk",
+      "yes": "ja",
+      "gtin": "GTIN",
+      "check": "Kontrole",
+      "name": "Naam",
+      "phone": "Telefoon",
+      "email": "E-pos",
+      "address": "Adres",
+      "to": "Aan",
+      "subject": "Onderwerp",
+      "message": "Boodskap",
+      "number": "Nommer",
+      "latitude": "Breedtegraad",
+      "longitude": "Lengtegraad",
+      "scheme": "Tipe",
+      "amount": "Bedrag"
+    },
+    "elements": {
+      "10": "Lotnommer",
+      "11": "Vervaardig, jjmmdd",
+      "15": "Beste voor, jjmmdd",
+      "17": "Vervaldatum, jjmmdd",
+      "21": "Reeksnommer"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Hierdie nommer is net binne een streek uniek.",
+      "company": "Hierdie nommer is net binne een maatskappy uniek."
+    },
+    "places": {
+      "one": "Op {count} plek op die beeld.",
+      "other": "Op {count} plekke op die beeld."
+    },
+    "noText": "Hierdie kode bevat geen teks nie.",
+    "line": "Die lyn op die beeld wys waar die skandeerder die strepe gelees het.",
+    "dots": "Die punte op die beeld is die plekke wat die skandeerder gemeet het. Die rand van hierdie kode kon nie bevestig word nie.",
+    "tag": "Kode {code}: gaan na sy kaart",
+    "open": "Maak {host} oop",
+    "newTab": " in 'n nuwe oortjie",
+    "quality": "Skandeergehalte: {value} uit 100, {grade}",
+    "grades": {
+      "excellent": "uitstekend",
+      "good": "goed",
+      "acceptable": "aanvaarbaar",
+      "fair": "swak",
+      "poor": "baie swak"
+    },
+    "copy": "Kopieer",
+    "copyAll": "Kopieer alles",
+    "copied": "Gekopieer",
+    "notCopied": "Nie gekopieer nie",
+    "copyRefused": "Die blaaier het nie die kopiëring toegelaat nie. Die teks is gekies: kopieer dit met die sleutelbord.",
+    "copies": {
+      "text": " die teks",
+      "code": " die teks van kode {number}",
+      "network": " die netwerknaam",
+      "password": " die wagwoord",
+      "install": " die installasieopdrag",
+      "snippet": " die kodevoorbeeld"
+    },
+    "saidCopied": {
+      "text": "Die teks is gekopieer.",
+      "code": "Die teks van kode {number} is gekopieer.",
+      "network": "Die netwerknaam is gekopieer.",
+      "password": "Die wagwoord is gekopieer.",
+      "install": "Die installasieopdrag is gekopieer.",
+      "snippet": "Die kodevoorbeeld is gekopieer."
+    },
+    "chosenAlt": "Gekose beeld: {name}",
+    "pasted": "die geplakte beeld",
+    "clipboardEmpty": "Daar is geen beeld op die knipbord nie. Kopieer een en plak dit hier.",
+    "clipboardRefused": "Die blaaier het nie toegang tot die knipbord gegee nie. Druk Ctrl+V, of ⌘V op 'n Mac.",
+    "tooLarge": "Die beeld is te groot",
+    "tooLargeHint": "{name} is groter as 32\u00a0MiB. Kies 'n kleiner beeld.",
+    "fileUnread": "Die lêer kon nie gelees word nie",
+    "fileUnreadHint": "{name} kon nie gelees word nie. Kies dit weer.",
+    "pictureUnread": "Die foto het nie gelaai nie",
+    "pictureUnreadHint": "Niks is geskandeer nie, want {cause}. Laai die bladsy weer of kies jou eie beeld.",
+    "causes": {
+      "unreachable": "die adres van die foto antwoord nie",
+      "status": "die bediener het HTTP {status} geantwoord",
+      "type": "die bediener het nie die foto gestuur nie",
+      "changed": "die bediener het 'n ander lêer gestuur"
+    },
+    "notLoaded": "Die skandeerder het nie gelaai nie",
+    "notLoadedHint": "Niks is geskandeer nie. Laai die bladsy weer.",
+    "noWorker": "Die worker van die skandeerder het nie begin nie.",
+    "refused": "Hierdie lêer kan nie geskandeer word nie",
+    "refusals": {
+      "QRS-001": "{name} is nie 'n beeld wat die skandeerder kan lees nie. Kies 'n PNG-, JPEG-, WebP- of GIF-lêer. ({code})",
+      "QRS-002": "{name} is te breed of te hoog vir die skandeerder. Kies 'n kleiner beeld. ({code})",
+      "QRS-003": "{name} het te veel pixels vir die skandeerder. Kies 'n kleiner beeld. ({code})"
+    },
+    "refusedOther": "{name} is geweier. {message} ({code})",
+    "fault": "Die skandeerder het gestop",
+    "faultHint": "Die skandeerder het tydens die skandering gestop. Beeld: {name}. Laai die bladsy weer voordat jy nog iets skandeer. ({message})",
+    "comparing": "Skandeer tans met elke modus: {name}…",
+    "compareNone": "geen",
+    "compared": "Die kodes wat gelees is en die tyd van elke skandering op hierdie toestel. Beeld: {name}.",
+    "compareStopped": "Die vergelyking het gestop: {message}"
+  }
+}

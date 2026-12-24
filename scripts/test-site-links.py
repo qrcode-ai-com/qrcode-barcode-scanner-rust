@@ -86,11 +86,17 @@ class Language(unittest.TestCase):
         self.assertEqual(len(problems("README_ja_JP.md", f"{nine(JA)}\n[x]({EN['qr_scanner']}/cli)")), 1)
 
     def test_the_language_of_a_code(self):
-        for code, served in {"de": {"de-DE"}, "pt_BR": {"pt-BR"}, "zh_Hans": {"zh-CN"}, "nb-NO": {"no-NO"},
+        for code, served in {"de": {"de-DE"}, "pt_BR": {"pt-BR"}, "pt-br": {"pt-BR"}, "zh_Hans": {"zh-CN"}, "nb-NO": {"no-NO"},
                              "nn-NO": {"no-NO"}, "es-419": {"es-ES", "es-MX"}, "fr-FR": {"fr-FR"},
                              "am": {"en-US"}, "en_AU": {"en-GB", "en-IN", "en-SG", "en-US"}}.items():
             with self.subTest(code):
                 self.assertEqual(SITE.serve(code), served)
+
+    def test_the_folder_of_a_translated_documentation(self):
+        self.assertEqual(problems("docs/python-site/limits.md", nine(EN)), [])
+        self.assertEqual(problems("docs/python-site/fr/limits.md", nine(FR)), [])
+        found = problems("docs/python-site/fr/limits.md", f"{nine(FR)}\n[x]({EN['qr_app']})")
+        self.assertEqual(found, [f"language: {EN['qr_app']} is in en-US, the text is for fr-CA or fr-FR"])
 
     def test_the_keys_of_a_translations_file(self):
         def entry(addresses):
@@ -105,6 +111,28 @@ class Language(unittest.TestCase):
             good = f'export const routes = {{\n  "fr-FR": {{\n    "A": "{FR["qr_scanner"]}"\n  }}\n}};\n'
             self.assertEqual(problems(path, good), [])
             self.assertEqual(len(problems(path, good.replace("fr-FR\": {", "de-DE\": {"))), 1)
+
+    def test_the_texts_of_the_browser_demo_name_their_language(self):
+        path = "examples/web-vite/texts/fr.json"
+        self.assertEqual(problems(path, json.dumps({"links": FR})), [])
+        self.assertEqual(problems(path, json.dumps({"links": FR, "answer": EN["qr_scanner"]})),
+                         [f"language: {EN['qr_scanner']} is in en-US, the text is for fr-CA or fr-FR"])
+        self.assertEqual(problems(path, json.dumps({"links": {**FR, "bc_app": ""}})),
+                         ["complete: no link to the barcode scanner app"])
+
+    def test_the_texts_of_the_streamlit_page(self):
+        def texts(addresses, **more):
+            return json.dumps({"links": nine(addresses), "samples": {"parcel": {"label": "x"}}, **more})
+        folder = "examples/streamlit/texts/"
+        PT = TABLE["languages"]["pt-BR"]
+        for name, addresses in {"en": EN, "fr": FR, "ja": JA, "pt-BR": PT}.items():
+            with self.subTest(name):
+                self.assertEqual(problems(f"{folder}{name}.json", texts(addresses)), [])
+                other = f"[x]({(JA if addresses is not JA else FR)['qr_app']})"
+                found = problems(f"{folder}{name}.json", texts(addresses, note=other))
+                self.assertEqual([message.split(":")[0] for message in found], ["language"])
+        self.assertEqual(problems(f"{folder}fr.json", json.dumps({"links": nine(FR, ["bc_guides"])})),
+                         ["complete: no link to a barcode guide"])
 
     def test_the_language_of_an_html_page(self):
         self.assertEqual(problems("a.html", f'<html lang="fr"><p>{nine(FR)}</p></html>'), [])

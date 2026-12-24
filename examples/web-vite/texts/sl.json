@@ -1,0 +1,463 @@
+{
+  "language": {
+    "tag": "sl",
+    "folder": "sl",
+    "name": "Slovenščina",
+    "site": "sl-SI",
+    "og": "sl_SI",
+    "label": "Jezik",
+    "more": "Drugi jeziki"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/sl-SI",
+    "qr_scanner": "https://qrcode-ai.com/sl-SI/bralnik-qr-kod",
+    "bc_scanner": "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod",
+    "qr_app": "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app",
+    "bc_app": "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app",
+    "qr_create": "https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo",
+    "bc_create": "https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod",
+    "qr_guides": "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations",
+    "bc_guides": "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations"
+  },
+  "meta": {
+    "title": "Skeniranje QR kode s slike, kar v brskalniku | QR Code AI",
+    "description": "Brezplačno skeniranje QR kode in črtne kode s fotografije ali posnetka zaslona, kar v brskalniku. Odprta koda, slika pa ostane na vaši napravi.",
+    "share": "Skeniranje QR kode ali črtne kode s fotografije ali posnetka zaslona, kar v brskalniku. Brezplačno, z odprto kodo in brez nalaganja na strežnik.",
+    "image": "Stran po skeniranju: nalepka paketa, na kateri sta koda QR in črtna koda obrobljeni, ter kartica z besedilom vsake kode",
+    "app": "Odprtokodna predstavitev, ki v brskalniku prebere vse kode QR in črtne kode na sliki. Slika ostane na napravi.",
+    "features": [
+      "Skeniranje kode QR s slike",
+      "Skeniranje črtne kode s slike",
+      "Več kod z ene slike",
+      "Deluje v brskalniku, brez nalaganja na strežnik"
+    ]
+  },
+  "header": {
+    "by": "od QR Code AI",
+    "button": "Meni",
+    "label": "Strani bralnika",
+    "menu": [
+      "[Bralnik kod QR](qr_scanner)",
+      "[Bralnik črtnih kod](bc_scanner)",
+      "[Vodniki](qr_guides)",
+      "[Paketi](#packages)",
+      "[Izvorna koda](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Skeniranje QR kode s slike",
+    "text": "Za skeniranje QR kode ali črtne kode ta odprtokodni bralnik deluje kar v brskalniku. Slika ostane na vaši napravi."
+  },
+  "scanner": {
+    "label": "Bralnik",
+    "empty": "Sem povlecite sliko",
+    "drop": "Spustite jo in slika se skenira",
+    "choose": "Izberi sliko",
+    "paste": "Prilepi",
+    "hint": "PNG, JPEG, WebP ali GIF. Sliko lahko spustite kamor koli na strani.",
+    "gallery": "Preizkusne fotografije",
+    "result": "Rezultat",
+    "search": "Način",
+    "frame": "Najhitrejši",
+    "fast": "Hiter",
+    "full": "Temeljit",
+    "report": "Celotno poročilo (JSON)",
+    "reportLabel": "Celotno poročilo",
+    "compare": "Primerjaj tri načine na tej sliki",
+    "compareHint": "Ko odprete ta del, se slika skenira trikrat.",
+    "codes": "Prebrane kode",
+    "time": "Čas"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Paket",
+      "name": "fotografija paketa",
+      "alt": "Sivkasto moder paket na mizi iste barve, pogled od zgoraj: na beli nalepki sta temno rdeča koda QR na rožnati podlagi in široka črtna koda. Okrog so rdečelične marelice, z vrvico povezan šopek sivke in kozarec marelične marmelade z žličko.",
+      "about": "Nalepka paketa z marelicami in sivko. Koda QR odpre spletno mesto QR Code AI, v črtni kodi pa je skladiščna številka."
+    },
+    "concert": {
+      "label": "Koncert",
+      "name": "fotografija koncertnega plakata",
+      "alt": "Uokvirjen koncertni plakat na temno zeleni steni, osvetljen s svetilko: limonasto rumena luna nad izrezljanimi in pobarvanimi gorskimi grebeni, ime Ondaluna in velika koda QR za vstopnice. Levo večerno dvorišče z gankom, pelargonijami, nizom žarnic in okroglimi mizicami.",
+      "about": "Koncertni plakat na dvorišču z gankom. Koda QR ob napisu »Vstopnice tukaj« odpre spletno mesto QR Code AI."
+    },
+    "drink": {
+      "label": "Pijača",
+      "name": "fotografija pločevinke",
+      "alt": "Hladna pločevinka pijače na koralno rdeči podlagi med prerezanimi rdečimi pomarančami in ledom. Na etiketi nasmejana lisica objema polovico pomaranče, ob njej je črtna koda.",
+      "about": "Pločevinka pijače iz rdečih pomaranč. Njena črtna koda EAN-13 ima trinajst števk, kot na vsakem izdelku v trgovini."
+    },
+    "cafe": {
+      "label": "Kavarna",
+      "name": "fotografija iz kavarne",
+      "alt": "Kremna kartica z veliko temno kodo QR na mizi iz rdečega marmorja, ob njej kava z mlečno peno in kozarec vode na pladnju, dve rezini makove potice in skledica sliv. Na kartici piše »Dobro jutro, kava že diši.« in »Skenirajte za meni«.",
+      "about": "Kartica na mizi v kavarni z napisom »Skenirajte za meni«. Njena koda QR odpre spletno mesto QR Code AI."
+    },
+    "boarding": {
+      "label": "Let",
+      "name": "fotografija vstopnega kupona",
+      "alt": "Belo-oranžen vstopni kupon Demo Air od SUN do SEA s kodo Aztec na rumenem odrezku. Leži na rdečem ovitku za potni list na kobaltno modri podlagi, ob sončnih očalih jantarne barve in svetlo modri ruti.",
+      "about": "Vstopni kupon letalske družbe, ki ne obstaja. V kodi Aztec sta številka leta in sedež."
+    },
+    "skincare": {
+      "label": "Krema",
+      "name": "fotografija kreme",
+      "alt": "Visoka bledo rožnata škatla s potoniko, izrezano iz papirja, in temno kvadratno kodo Data Matrix na sijoči rožnati površini, ob rožnati tubi, odprtem lončku kreme in razcveteli potoniki.",
+      "about": "Škatla kreme s potoniko. V mali kvadratni kodi sta številka izdelka in serija."
+    },
+    "museum": {
+      "label": "Muzej",
+      "name": "fotografija iz muzeja",
+      "alt": "Bela tablica z napisom »Room 4« na turkizni steni galerije, na njej zaobljena modra koda QR z logotipom QR Code AI na sredini, ob njej kip iz koralnih, rumenih in modrih zank.",
+      "about": "Tablica dvorane 4 na steni muzeja. Koda QR z logotipom na sredini odpre bralnik črtnih kod."
+    },
+    "market": {
+      "label": "Tržnica",
+      "name": "fotografija s tržnice",
+      "alt": "Koralni prt na tržnici, pogled od zgoraj: rdeča in rumena paprika, slive, česen, koruza, makove glavice in lisičke okrog petih kod. Črtna koda na nalepki za slive, koda QR na listku »Danes gobova juha«, Data Matrix na modrozeleni kartici za mak, druga črtna koda in koda Aztec na računu za 16 €.",
+      "about": "Pet kod na eni fotografiji: cenovna nalepka, listek, kartica z zaboja in račun."
+    },
+    "coffee": {
+      "label": "Brez kode",
+      "name": "fotografija kave",
+      "alt": "Bela kava in rogljiček na sončni mizi v kavarni, na fotografiji ni nobene kode.",
+      "about": "Kava, rogljiček in nič za skeniranje. Bralnik odgovori, da ni našel nobene kode."
+    }
+  },
+  "samples": {
+    "title": "Kaj je na preizkusnih fotografijah",
+    "text": "Pritisnite fotografijo in skenira se na vrhu strani. Ob vsaki je natančno besedilo, ki ga bralnik prebere na njej."
+  },
+  "how": {
+    "title": "Kako poteka skeniranje kode QR s slike",
+    "giveTitle": "Dodajte sliko",
+    "give": "Izberite fotografijo ali posnetek zaslona, prilepite ga s Ctrl+V ali ga spustite kamor koli na strani.",
+    "seeTitle": "Poglejte, kaj je našel",
+    "see": "Vsaka koda QR in vsaka črtna koda dobi na sliki okvir ter kartico z obliko zapisa in natančnim besedilom.",
+    "useTitle": "Uporabite besedilo",
+    "use": "Kopirajte ga ali odprite spletni naslov. Kartica vnaprej pokaže, na katero spletno mesto vodi, in nič se ne odpre samo."
+  },
+  "families": {
+    "title": "Kode QR in črtne kode, ki jih prebere",
+    "qr": {
+      "name": "Kode QR",
+      "formats": "Koda QR, Micro QR, pravokotna Micro QR (rMQR)",
+      "alt": "Koda QR na nalepki paketa"
+    },
+    "matrix": {
+      "name": "Druge 2D-kode",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Koda Data Matrix na škatli kreme"
+    },
+    "retail": {
+      "name": "Trgovina",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Črtna koda na pločevinki pijače"
+    },
+    "other": {
+      "name": "Druge črtne kode",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Črtna koda na nalepki paketa"
+    },
+    "text": "Kode različnih oblik z ene slike so zbrane v enem poročilu. [Seznam podprtih oblik zapisa](supported) navaja znane omejitve."
+  },
+  "privacy": {
+    "title": "Slika ostane pri vas",
+    "uploadTitle": "Nič se ne naloži na strežnik",
+    "upload": "Brskalnik skupaj s stranjo prenese bralnik, modul WebAssembly. Slika se prebere na vaši napravi.",
+    "trackerTitle": "Brez računa in brez sledenja",
+    "tracker": "Registracija ni potrebna. Stran ne meri obiska in ne nalaga skriptov ali pisav z drugih spletnih mest.",
+    "openTitle": "Nič se ne odpre samo",
+    "open": "Vse, kar vsebuje koda, se pokaže kot besedilo. Stran namesto vas ne odpira spletnih naslovov in ne nalaga njihovega predogleda."
+  },
+  "add": {
+    "title": "Dodajte bralnik na svojo stran",
+    "text": "Ta stran uporablja paket npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) v workerju. Namestite ga in preberite datoteko s štirimi vrsticami kode.",
+    "guides": "[Vodniki za bralnik kod QR](qr_guides) in [vodniki za bralnik črtnih kod](bc_guides) pokažejo, kje ga lahko uporabite. V angleščini je na voljo [vodnik za brskalnik](tutorial), ki korak za korakom zgradi stran za skeniranje, [izvorna koda te strani](page_source) pa je majhen projekt Vite, ki ga lahko kopirate.",
+    "fold": "Pokaži kodo",
+    "terminal": "Terminal",
+    "logs": "Pri fotografiji paketa konzola izpiše:"
+  },
+  "packages": {
+    "title": "Isti bralnik v vašem programskem jeziku",
+    "fold": "Pokaži pakete",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) na npm (v angleščini)",
+    "python": "[`qrcode-barcode-scanner`](pypi) na PyPI (v angleščini)",
+    "rust": "[`qrcode-barcode-scanner`](crates) na crates.io (v angleščini)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (v angleščini), z nameščenim ukazom qrscan",
+    "php": "[`qrcode-barcode-scanner-php`](php) (v angleščini), z nameščenim ukazom qrscan",
+    "commandTitle": "Ukazna vrstica",
+    "command": "[`qrscan`](command_line) za macOS, Linux in Windows"
+  },
+  "more": {
+    "title": "Skenirajte s kamero ali ustvarite kodo za preizkus",
+    "cards": [
+      {
+        "title": "Skeniranje s kamero",
+        "rows": [
+          "[Spletni bralnik kod QR](qr_scanner)",
+          "[Spletni bralnik črtnih kod](bc_scanner)",
+          "[Aplikacija za skeniranje kod QR](qr_app)",
+          "[Aplikacija za skeniranje črtnih kod](bc_app)"
+        ]
+      },
+      {
+        "title": "Ustvarjanje kode",
+        "rows": [
+          "[Ustvarite kodo QR](qr_create) za povezavo, Wi-Fi ali stik",
+          "[Generator črtnih kod](bc_create) za EAN, UPC in Code 128"
+        ]
+      },
+      {
+        "title": "Več o tem",
+        "rows": [
+          "[Kako vgraditi bralnik kod QR](qr_guides)",
+          "[Kako vgraditi bralnik črtnih kod](bc_guides)",
+          "[QR Code AI](home), začetna stran z vsemi orodji"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Pogosta vprašanja",
+    "list": [
+      {
+        "question": "Ali se moja slika naloži na strežnik?",
+        "answer": "Ne. Bralnik je modul WebAssembly, ki deluje na tej strani, brskalnik pa sliko prebere v svojem pomnilniku. Stran nikamor ne pošlje ne slike ne kod na njej."
+      },
+      {
+        "question": "Ali lahko skeniram kodo QR s posnetka zaslona ali fotografije?",
+        "answer": "Da. Izberite datoteko, prilepite jo s Ctrl+V ali jo spustite na stran. Delujejo slike PNG, JPEG, WebP in GIF do 32\u00a0MiB, tudi fotografije, ki jih je telefon shranil zasukane."
+      },
+      {
+        "question": "Ali prebere več kod na eni sliki?",
+        "answer": "Da. Kode QR in črtne kode različnih oblik prebere hkrati, vsaka pa dobi svojo kartico in svoje mesto na sliki."
+      },
+      {
+        "question": "Kaj naj naredim, če ne najde nobene kode?",
+        "answer": "Izberite način Temeljit, ki išče največ. Nato poskusite z ostrejšo ali bližjo fotografijo, na kateri je viden [prazen rob okoli kode](quiet_zone) (stran v angleščini)."
+      },
+      {
+        "question": "Je varno odpreti skenirano povezavo?",
+        "answer": "Stran pokaže celoten naslov in spletno mesto, na katero vodi. Povezava se odpre šele, ko pritisnete Odpri. Stran ne preverja, kaj je na tem naslovu, zato ga najprej preberite."
+      },
+      {
+        "question": "Ali lahko bralnik uporabim v komercialnem izdelku?",
+        "answer": "Da. Bralnik je odprtokoden. Paket npm na tej strani ima licenci MIT in Apache-2.0, obe pa dovoljujeta komercialno uporabo, če ohranite besedili licenc."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Vprašajte UI in poglejte, kaj deluje tukaj",
+    "title": "Vprašajte UI",
+    "text": "ChatGPT, Claude, Grok in Perplexity se odprejo z vprašanjem o tej strani. Za Gemini, Copilot, DeepSeek, Meta AI in Qwen prilepite spodnje besedilo. Morda se boste morali prijaviti. Odgovor primerjajte z dokumentacijo.",
+    "copy": "Kopiraj vprašanje kot navadno besedilo",
+    "select": "Izberite celotno besedilo in ga prilepite v svojega pomočnika.",
+    "prompt": "Kako na svojo spletno stran dodam ta bralnik kod QR in črtnih kod, ki deluje v brskalniku? Gre za predstavitveno stran projekta z odprto kodo QR Code & Barcode Scanner, ki ga objavlja QR Code AI. Podane informacije (preveri jih v virih): stran v brskalniku skenira kodo QR ali črtno kodo s slike. Sliko na napravi dekodira modul WebAssembly in se nikoli ne naloži na strežnik. Dekodirane povezave se pokažejo kot besedilo in se ne odprejo same. Najprej preberi spodnje javne strani in jih navedi; če stran ni dostopna ali trditve ni mogoče preveriti, to povej. Podaj najkrajši delujoč primer in izpis, ki ga moram videti, nato omejitve in licenco. Ne izmišljuj si ukazov za namestitev, rezultatov meritev ali primerjav. Odgovori v slovenščini. Javni viri:"
+  },
+  "runs": {
+    "title": "Kaj deluje na tej strani",
+    "name": "Paket npm",
+    "version": "Različica paketa",
+    "module": "SHA-256 datoteke WASM",
+    "engine": "Različica pogona",
+    "waiting": "še ni naloženo",
+    "text": "Ime, različica in SHA-256 so iz nameščenega paketa. Različico pogona sporoči modul, ki deluje na tej strani."
+  },
+  "footer": {
+    "license": "Pogon bralnika, paket npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ima licenci MIT in Apache-2.0. [Licenca MIT](license_mit), [licenca Apache 2.0](license_apache) in [obvestilo GS1](license_notice) so strani priloženi v angleščini.",
+    "makers": "QR Code & Barcode Scanner je odprtokoden projekt, ki sta ga za [QR Code AI](home) ustvarila Thibaut Mélen in Nicolas Cella, SuperNovae Studio.",
+    "marks": "Imena programskih jezikov in izdelkov pripadajo njihovim lastnikom in ne pomenijo, da podpirajo to stran.",
+    "languages": "Ta stran v drugih jezikih"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "Koda QR",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Bralnik se nalaga…",
+    "waiting": "Naslednja: {name}.",
+    "ready": "Pripravljeno za skeniranje",
+    "readyHint": "Pritisnite fotografijo ali izberite svojo sliko.",
+    "scanning": "Skeniranje…",
+    "searching": {
+      "frame": "Najhitrejši način, {name}.",
+      "fast": "Hiter način, {name}.",
+      "full": "Temeljit način, {name}."
+    },
+    "searches": {
+      "frame": "Najlažje iskanje, za slike iz kamere.",
+      "fast": "Išče več kot Najhitrejši in oceni prvo kodo.",
+      "full": "Išče največ in oceni prvo kodo."
+    },
+    "found": {
+      "one": "Najdena je {count} koda",
+      "two": "Najdeni sta {count} kodi",
+      "few": "Najdene so {count} kode",
+      "other": "Najdenih je {count} kod"
+    },
+    "none": "Najdena ni bila nobena koda",
+    "unlisted": "Na seznamu ni kod",
+    "where": "Slika: {name}. Čas: {time}.",
+    "whereSized": "Slika: {name}, {width} × {height} slikovnih pik. Čas: {time}.",
+    "stopped": "Slika: {name}. Skeniranje se je ustavilo pred koncem, zato je lahko na sliki še kakšna koda.",
+    "maybeMore": "Na sliki je lahko še več kod.",
+    "next": {
+      "title": "Kaj poskusiti zdaj",
+      "frame": "Najhitrejši način ne poskusi vsega.",
+      "fast": "Hiter način ne poskusi vsega.",
+      "thorough": "Skeniraj temeljito",
+      "closer": "Fotografirajte od blizu, naravnost od spredaj in brez odsevov ter okoli kode pustite prazen rob.",
+      "another": "Izberi drugo sliko",
+      "guide": "Preberite v vodniku: ",
+      "guideName": "Koda se ne prebere? Preverite štiri stvari",
+      "guideEnd": ".",
+      "sample": "Poglejte, kaj pokaže skeniranje fotografije z dvema kodama.",
+      "scan": "Skeniraj: {name}"
+    },
+    "kinds": {
+      "url": "Spletni naslov",
+      "wifi": "Omrežje Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Številka za interno rabo",
+      "product": "Številka izdelka",
+      "gs1": "Podatki GS1",
+      "contact": "Stik",
+      "event": "Dogodek v koledarju",
+      "email": "E-pošta",
+      "sms": "SMS",
+      "tel": "Telefonska številka",
+      "geo": "Lokacija",
+      "payment": "Naslov za plačilo",
+      "text": "Besedilo",
+      "none": "Ni besedila"
+    },
+    "fields": {
+      "network": "Omrežje",
+      "password": "Geslo",
+      "security": "Zaščita",
+      "hidden": "Skrito omrežje",
+      "yes": "da",
+      "gtin": "GTIN",
+      "check": "Preverjanje",
+      "name": "Ime",
+      "phone": "Telefon",
+      "email": "E-pošta",
+      "address": "Naslov",
+      "to": "Za",
+      "subject": "Zadeva",
+      "message": "Sporočilo",
+      "number": "Številka",
+      "latitude": "Zemljepisna širina",
+      "longitude": "Zemljepisna dolžina",
+      "scheme": "Vrsta",
+      "amount": "Znesek"
+    },
+    "elements": {
+      "10": "Serija",
+      "11": "Proizvedeno, llmmdd",
+      "15": "Uporabno najmanj do, llmmdd",
+      "17": "Rok uporabe, llmmdd",
+      "21": "Serijska številka"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Številka je edinstvena samo na enem območju.",
+      "company": "Številka je edinstvena samo v enem podjetju."
+    },
+    "places": {
+      "one": "Na {count} mestu na sliki.",
+      "two": "Na {count} mestih na sliki.",
+      "few": "Na {count} mestih na sliki.",
+      "other": "Na {count} mestih na sliki."
+    },
+    "noText": "Ta koda ne vsebuje besedila.",
+    "line": "Črta na sliki kaže, kje je bralnik prebral črtno kodo.",
+    "dots": "Pike na sliki so mesta, ki jih je bralnik izmeril. Roba te kode ni mogel potrditi.",
+    "tag": "Koda {code}: pojdi na njeno kartico",
+    "open": "Odpri {host}",
+    "newTab": " na novem zavihku",
+    "quality": "Kakovost skeniranja: {value} od 100, {grade}",
+    "grades": {
+      "excellent": "odlična",
+      "good": "dobra",
+      "acceptable": "sprejemljiva",
+      "fair": "šibka",
+      "poor": "slaba"
+    },
+    "copy": "Kopiraj",
+    "copyAll": "Kopiraj vse",
+    "copied": "Kopirano",
+    "notCopied": "Ni kopirano",
+    "copyRefused": "Brskalnik ni dovolil kopiranja. Besedilo je izbrano: kopirajte ga s tipkovnico.",
+    "copies": {
+      "text": " besedilo",
+      "code": " besedilo kode {number}",
+      "network": " ime omrežja",
+      "password": " geslo",
+      "install": " ukaz za namestitev",
+      "snippet": " primer kode"
+    },
+    "saidCopied": {
+      "text": "Besedilo je kopirano.",
+      "code": "Besedilo kode {number} je kopirano.",
+      "network": "Ime omrežja je kopirano.",
+      "password": "Geslo je kopirano.",
+      "install": "Ukaz za namestitev je kopiran.",
+      "snippet": "Primer kode je kopiran."
+    },
+    "chosenAlt": "Izbrana slika: {name}",
+    "pasted": "prilepljena slika",
+    "clipboardEmpty": "V odložišču ni slike. Kopirajte jo in jo prilepite sem.",
+    "clipboardRefused": "Brskalnik ni dovolil dostopa do odložišča. Pritisnite Ctrl+V, na Macu ⌘V.",
+    "tooLarge": "Slika je prevelika",
+    "tooLargeHint": "{name} presega 32\u00a0MiB. Izberite manjšo sliko.",
+    "fileUnread": "Datoteke ni mogoče prebrati",
+    "fileUnreadHint": "{name}: datoteke ni bilo mogoče prebrati. Izberite jo znova.",
+    "pictureUnread": "Fotografija se ni naložila",
+    "pictureUnreadHint": "Nič ni bilo skenirano, ker {cause}. Znova naložite stran ali izberite svojo sliko.",
+    "causes": {
+      "unreachable": "se naslov fotografije ne odziva",
+      "status": "je strežnik odgovoril s HTTP {status}",
+      "type": "strežnik ni poslal fotografije",
+      "changed": "je strežnik poslal drugo datoteko"
+    },
+    "notLoaded": "Bralnik se ni naložil",
+    "notLoadedHint": "Nič ni bilo skenirano. Znova naložite stran.",
+    "noWorker": "Worker bralnika se ni zagnal.",
+    "refused": "Te datoteke ni mogoče skenirati",
+    "refusals": {
+      "QRS-001": "{name} ni slika, ki bi jo bralnik lahko prebral. Izberite datoteko PNG, JPEG, WebP ali GIF. ({code})",
+      "QRS-002": "{name}: slika je za bralnik preširoka ali previsoka. Izberite manjšo. ({code})",
+      "QRS-003": "{name}: slika ima za bralnik preveč slikovnih pik. Izberite manjšo. ({code})"
+    },
+    "refusedOther": "{name}: datoteka ni bila sprejeta. {message} ({code})",
+    "fault": "Bralnik se je ustavil",
+    "faultHint": "Bralnik se je med skeniranjem ustavil. Slika: {name}. Pred naslednjim skeniranjem znova naložite stran. ({message})",
+    "comparing": "Skeniranje v vseh načinih: {name}…",
+    "compareNone": "nobena",
+    "compared": "Prebrane kode in čas vsakega skeniranja na tej napravi. Slika: {name}.",
+    "compareStopped": "Primerjava se je ustavila: {message}"
+  }
+}

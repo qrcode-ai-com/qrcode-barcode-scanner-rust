@@ -12,8 +12,8 @@ name: Integrations · Python hosts
 # is published. The node also runs in a real ComfyUI server, in integration-comfyui-server.
 # The kit job runs the Python host kit (scripts/python-host-consumer.py) on the published wheel.
 # The streamlit-served job starts the Streamlit app the way Community Cloud starts it, in a new
-# environment through the same kit, then scans through the app's file input with Streamlit's
-# test runner; it deploys nothing.
+# environment through the same kit, visits the page in each of its languages, then scans through the
+# app's file input with Streamlit's test runner; it deploys nothing.
 on:
   workflow_dispatch:
   pull_request:
@@ -36,6 +36,8 @@ on:
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
       - docs/assets/scenes/**
+      - docs/readme/**
+      - scripts/site-pages.json
       - fixtures/clean/gen_v5_q.png
 
 permissions:

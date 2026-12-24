@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Кутия с мед и орехи, готова за изпращане",
+      "alt": "Жълт колет, сниман отгоре върху протрита маса в същия цвят: на белия етикет има тъмнолилав QR код на светлолилав фон и широк баркод. Наоколо са пръснати орехи, буркан мед с дървена бъркалка, парче медена пита и узряла слънчогледова пита с раирани семки.",
+      "dominant_color": "#dc9a1d",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 287333,
+        "sha256": "fea9707227db0531bfab661150d187bb864518e3ec2a7b51d8ed21bbcaec4550"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24074,
+        "sha256": "6532c5a096e386608ae98b6087c5a4560186adcd3ff6e08195d9c04cb2dac493"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/bg-BG",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 804.9674,
+                "y": 248.29926
+              },
+              {
+                "x": 1093.364,
+                "y": 234.39568
+              },
+              {
+                "x": 1110.0557,
+                "y": 525.4303
+              },
+              {
+                "x": 816.91376,
+                "y": 534.8635
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 466.0,
+                "y": 674.5
+              },
+              {
+                "x": 955.0,
+                "y": 674.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Плакат за лятна вечер под асмата",
+      "alt": "Концертен плакат в рамка на синя стена, осветен от лампа: луна с цвят на мед сред розови листенца, името „Ондалуна“ и голям QR код за билети. Вдясно вечерен двор с асма, гирлянд от крушки, дълги маси и мушката.",
+      "dominant_color": "#0f3585",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288155,
+        "sha256": "8130cc3de5dc8389fe3ca22fab2d6216917e148be4ac486ff5da8a7e0c04ea28"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24124,
+        "sha256": "ad0274f39fad14783da8e5e90668102f678555516e7d034662ae6e309ba0d912"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/bg-BG",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 296.33374,
+                "y": 553.34863
+              },
+              {
+                "x": 667.0007,
+                "y": 553.69714
+              },
+              {
+                "x": 667.2884,
+                "y": 923.6175
+              },
+              {
+                "x": 295.37628,
+                "y": 925.8958
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Картичка с меню на лятна тераса",
+      "alt": "Бледожълта картичка с голям тъмен QR код на оранжева маса, до нея медно джезве, чашка кафе, чаша вода, парче пай с вишни и купичка вишни. На картичката пише „Добро утро, кафето е готово!“ и „Сканирайте менюто“.",
+      "dominant_color": "#d46a2f",
+      "score": 84,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 261116,
+        "sha256": "60a41223a72f863c830f2a4dfe461b8b2b81dc0ca3e1827c173393cc74bcb83a"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23944,
+        "sha256": "ab9330972b1748898827b65988edd8b19268af15430a49527e8f212f459e2599"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/bg-BG",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 948.30145,
+                "y": 315.37427
+              },
+              {
+                "x": 1335.5455,
+                "y": 324.78793
+              },
+              {
+                "x": 1311.5348,
+                "y": 718.9056
+              },
+              {
+                "x": 925.5269,
+                "y": 693.68085
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Пет кода върху смарагдова покривка",
+      "alt": "Смарагдова покривка на пазара, снимана отгоре: червени чушки, розови домати, сирене, грозде, орехи, слънчогледови семки и червен лук около пет кода. Баркод на етикета за грозде, QR код на табелка „Днес шопска“, Data Matrix на синята картичка за семки, втори баркод и код Aztec на касова бележка за 14 €.",
+      "dominant_color": "#115929",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291884,
+        "sha256": "f9158390588f596d2e874b48c6e1180ad39de404c1abef42036df924b4992236"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24296,
+        "sha256": "1aff3ab0764aa17bde35bac14d739288a85d45ed3e8aed01930b53bb96d30c25"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/bg-BG",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 430.13312,
+                "y": 154.14409
+              },
+              {
+                "x": 744.0327,
+                "y": 154.23042
+              },
+              {
+                "x": 742.9178,
+                "y": 467.37125
+              },
+              {
+                "x": 429.6289,
+                "y": 467.58856
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 911.5,
+                "y": 399.5
+              },
+              {
+                "x": 1403.5,
+                "y": 399.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "SHTAYGA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1171.7052,
+                "y": 590.2097
+              },
+              {
+                "x": 1404.6565,
+                "y": 589.5006
+              },
+              {
+                "x": 1403.1394,
+                "y": 821.1454
+              },
+              {
+                "x": 1173.0514,
+                "y": 821.14545
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 73.5,
+                "y": 566.5
+              },
+              {
+                "x": 298.0,
+                "y": 566.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "EUR 14,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 293.15723,
+                "y": 948.0269
+              },
+              {
+                "x": 81.81943,
+                "y": 948.0183
+              },
+              {
+                "x": 83.501175,
+                "y": 735.9014
+              },
+              {
+                "x": 294.2377,
+                "y": 733.9419
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

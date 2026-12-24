@@ -1,12 +1,19 @@
 <p align="center">
-  <a href="../../README.md">English</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.es.md">Español</a> · <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="README.it.md">Italiano</a> · <b>日本語</b>
+  <a href="../../README.md">English</a>&nbsp;· <a href="README.fr.md">Français</a>&nbsp;· <a href="README.de.md">Deutsch</a>&nbsp;· <a href="README.es.md">Español</a>&nbsp;· <a href="README.pt-BR.md">Português&nbsp;(Brasil)</a>&nbsp;· <a href="README.it.md">Italiano</a>&nbsp;· <a href="README.id.md">Bahasa&nbsp;Indonesia</a>&nbsp;· <b>日&NoBreak;本&NoBreak;語</b>&nbsp;· <a href="README.ko.md">한&NoBreak;국&NoBreak;어</a>&nbsp;· <a href="README.zh-CN.md">简&NoBreak;体&NoBreak;中&NoBreak;文</a>&nbsp;· <a href="README.ru.md">Русский</a>&nbsp;· <a href="README.ar.md">العربية</a>
 </p>
+
+<details align="center">
+<summary>ほかの言語</summary>
+<p align="center">
+  <a href="README.af.md">Afrikaans</a>&nbsp;· <a href="README.ms.md">Bahasa&nbsp;Melayu</a>&nbsp;· <a href="README.ca.md">Català</a>&nbsp;· <a href="README.cs.md">Čeština</a>&nbsp;· <a href="README.da.md">Dansk</a>&nbsp;· <a href="README.is.md">Íslenska</a>&nbsp;· <a href="README.lt.md">Lietuvių</a>&nbsp;· <a href="README.hu.md">Magyar</a>&nbsp;· <a href="README.nl.md">Nederlands</a>&nbsp;· <a href="README.nb.md">Norsk&nbsp;bokmål</a>&nbsp;· <a href="README.pl.md">Polski</a>&nbsp;· <a href="README.ro.md">Română</a>&nbsp;· <a href="README.sk.md">Slovenčina</a>&nbsp;· <a href="README.sl.md">Slovenščina</a>&nbsp;· <a href="README.sr.md">Srpski</a>&nbsp;· <a href="README.fi.md">Suomi</a>&nbsp;· <a href="README.sv.md">Svenska</a>&nbsp;· <a href="README.vi.md">Tiếng&nbsp;Việt</a>&nbsp;· <a href="README.tr.md">Türkçe</a>&nbsp;· <a href="README.el.md">Ελληνικά</a>&nbsp;· <a href="README.bg.md">Български</a>&nbsp;· <a href="README.uk.md">Українська</a>&nbsp;· <a href="README.he.md">עברית</a>&nbsp;· <a href="README.hi.md">हिन्दी</a>&nbsp;· <a href="README.ta.md">தமிழ்</a>&nbsp;· <a href="README.th.md">ไทย</a>&nbsp;· <a href="README.zh-TW.md">繁&NoBreak;體&NoBreak;中&NoBreak;文</a>
+</p>
+</details>
 
 <p align="center">
   <a href="https://qrcode-ai.com/ja-JP">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-dark.webp?v=e58f64bf2fca">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-light.webp?v=9fc481e88277" alt="Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-dark.webp?v=356315120a89">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ja-light.webp?v=9bad2552c1a7" alt="Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応" width="100%">
     </picture>
   </a>
 </p>
@@ -30,37 +37,37 @@ QRコード読み取りを、お使いのパソコンや自作のプログラム
 ## クイックスタート
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="青いリボンを巻いた黄色い小包。ラベルには、黄色の地に紺色で印刷されたQRコードと、その下に横長のバーコードがある" width="100%"></a>
+  <a href="../assets/scenes/ja/parcel.jpg"><img src="../assets/scenes/ja/parcel.jpg" alt="柚子と煎茶に囲まれた、クラフト紙色の小包。ラベルには、淡い黄色の地に紺色で印刷されたQRコードと、その下に横長のバーコードがある" width="100%"></a>
 </p>
 
-レモンが入ったこの小包のラベルには、QRコードとバーコードがひとつずつ付いています。macOSまたはLinuxでは、Homebrewで`qrscan`をインストールして、写真を読み取ります（[Windowsなどほかの環境はこちら](#コマンドライン)）。
+柚子と煎茶が入ったこの小包のラベルには、QRコードとバーコードがひとつずつ付いています。macOSまたはLinuxでは、Homebrewで`qrscan`をインストールして、写真を読み取ります（[Windowsなどほかの環境はこちら](#コマンドライン)）。
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 一度の読み取りで、QRコードのリンクとバーコードの管理番号の両方が返ってきます。
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ja-JP"]
 ["code128","STOCK-4827"]
 ```
 
 ここでは[`jq`](https://jqlang.org)を使って、レポートから2つの項目だけを取り出しています。`qrscan parcel.jpg`だけで実行すると、写真の中での位置も含むレポート全体をJSONで出力します。`qrscan parcel.jpg --pretty`なら、読みやすい要約になります。
 
-インストールせずに試すこともできます。この[デモページ](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)（英語）では、同じエンジンがブラウザの中で画像を読み取ります。
+インストールせずに試すこともできます。この[デモページ](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ja/)では、同じエンジンがブラウザの中で画像を読み取ります。
 
 ## 写真で見る読み取り例
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="真上から撮った市場のテーブル。ライム、バジル、アスパラガスのそばに3枚の札と1枚のレシートがあり、5つのコードが印刷されている" width="100%"></a>
+      <a href="../assets/scenes/ja/market.jpg"><img src="../assets/scenes/ja/market.jpg" alt="真上から撮った朝市のテーブル。なす、大葉、みょうがのそばに3枚の札と1枚のレシートがあり、5つのコードが印刷されている" width="100%"></a>
       <p><b>複数のコードを一度に</b><br>札が3枚、レシートが1枚。種類の違う5つのコードをまとめて読み取ります。</p>
-      <p>QRコード：<code>https://qrcode-ai.com</code><br>EAN-13（JAN）：<code>2400612002405</code><br>Data Matrix：<code>CRATE-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>PAID 14.50</code>（14.50 支払い済み）</p>
+      <p>QRコード：<code>https://qrcode-ai.com/ja-JP</code><br>EAN-13（JAN）：<code>2400612002405</code><br>Data Matrix：<code>HAKO-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>JPY 1930</code></p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="紫の壁に貼られた、色あせたポスター。QRコードはクリーム色の地に薄い藤色でかろうじて見える" width="100%"></a>
@@ -84,7 +91,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 市場の写真は、`--budget-ms 0`で時間制限を外すと、お手元でも同じ結果になります。
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
@@ -189,6 +196,8 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 
 GoとPHPのパッケージは`qrscan`コマンドを呼び出すため、先にコマンドをインストールしてください。Androidでは、Gradleのリポジトリに`https://jitpack.io`を追加します。Flutter、Android、iOSの動作を確認した環境は、[パッケージの選び方](../guides/choosing-a-surface.mdx)（英語）にまとめています。
 
+お使いのプログラミング言語から選びたいときは、日本語の[QRコード読み取りSDK](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/sdk)と[バーコード読み取りSDK](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/sdk)のページをご覧ください。言語ごとのパッケージと、最初のコード例を紹介しています。
+
 ### エディタ、ブラウザ、自動化ツール
 
 | 使う場所 | できること |
@@ -286,6 +295,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 このプロジェクトは読み取り専用で、コードを作る機能はありません。作るときは、ロゴや色を入れられる[QRコード作成](https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)のページや、EAN-13、UPC-A、Code 128、Data Matrixに対応した[バーコード作成](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)のページが便利です。普段のツールに組み込む手順は、日本語の[QRコード読み取りの連携ガイド](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)と[バーコード読み取りの連携ガイド](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)で紹介しています。サービス全体のご案内は[qrcode-ai.com](https://qrcode-ai.com/ja-JP)をご覧ください。
 
 ## ドキュメント、サポート、ライセンス
+
+日本語の短いガイドもあります：[写真の中のQRコードとバーコードを読み取る](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ja)。
 
 詳しいドキュメントは英語です：[ガイドとチュートリアル](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)、[`qrscan`コマンド](../api/cli.mdx)、[Node.js](../api/node.mdx)、[ブラウザ](../api/wasm.mdx)、[Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/)、[Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)、[レポートの全項目](../api/report.mdx)、[ほかのリーダーとの比較](../comparison.mdx)。
 
