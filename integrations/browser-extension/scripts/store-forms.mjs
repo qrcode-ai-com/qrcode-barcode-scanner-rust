@@ -77,6 +77,8 @@ const pictures = [...SCREENSHOTS.map(([name]) => name), SMALL_TILE, LARGE_TILE]
 const screenshotList = SCREENSHOTS.map(([name, what], index) =>
   `${index + 1}. \`images/${name}\`: ${what}.`).join('\n');
 
+const names = (codes) => codes.map((code) => `\`${code}\``).join(', ');
+
 /** The answers Chrome and Edge ask for in the same words, or nearly. */
 const privacyAnswers = `**Single purpose**
 
@@ -129,12 +131,13 @@ function descriptions(store) {
   return `The package holds ${rows.length - 1} languages. The store reads the name and the summary of each
 one from the package; only the description is typed. Choose a language in the form, then paste
 \`descriptions/<code>.txt\`. \`languages.csv\` names each code. ${without.length} languages have no pages on
-qrcode-ai.com, so their text gives the English page and says it is in English: ${without.map((code) => `\`${code}\``).join(', ')}.
+qrcode-ai.com, so their text gives the English page and says it is in English: ${names(without)}.
 
 ${shown.length === 0 ? '' : `These languages have their own pictures, with the words, the prices and the QR codes of their
-country, in \`images/<code>/\`: ${shown.map((code) => `\`${code}\``).join(', ')}. Upload the same six files there.
-
-`}If you paste by hand, start with these ${FIRST.length}: ${FIRST.map((code) => `\`${code}\``).join(', ')}.`;
+country, in \`images/<code>/\`: ${names(shown.filter((code) => !without.includes(code)))}. Upload the same six files there.
+${shown.some((code) => without.includes(code)) ? `Those of ${names(shown.filter((code) => without.includes(code)))} show the extension in their language, over the English pages.
+` : ''}
+`}If you paste by hand, start with these ${FIRST.length}: ${names(FIRST)}.`;
 }
 
 function chrome() {
