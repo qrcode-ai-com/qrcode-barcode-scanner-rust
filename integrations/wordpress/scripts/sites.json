@@ -9,7 +9,8 @@
       "page": "Check a parcel",
       "heading": "Check your parcel",
       "lead": "Choose a photo of the label. This page reads its codes for you.",
-      "hint": "The QR code opens the page of your order. The barcode is our stock number."
+      "hint": "The QR code opens the page of your order. The barcode is our stock number.",
+      "look": { "page": "#ffd21a", "text": "#0a1a5c", "button": "#0b2fd6", "label": "#ffffff", "ink": "#0a1a5c" }
     },
     "editor": {
       "scene": "boarding",
@@ -18,7 +19,8 @@
       "page": "Check in",
       "heading": "Is your pass ready?",
       "lead": "Choose a photo of your boarding pass and see what its code says.",
-      "hint": "The code holds your flight and your seat. Nothing leaves your phone."
+      "hint": "The code holds your flight and your seat. Nothing leaves your phone.",
+      "look": { "page": "#1238d6", "text": "#ffffff", "button": "#ff7a33", "label": "#0b1d6b", "ink": "#0b1d6b" }
     },
     "phone": {
       "scene": "cafe",
@@ -26,7 +28,8 @@
       "tagline": "Good coffee, good mornings",
       "page": "Menu",
       "heading": "See our menu",
-      "lead": "Take a photo of the card on your table."
+      "lead": "Take a photo of the card on your table.",
+      "look": { "page": "#ffc56e", "text": "#3a1708", "button": "#b23c0c", "label": "#fff8ee", "ink": "#3a1708" }
     }
   },
   "fr_FR": {
@@ -34,21 +37,23 @@
     "banner": "Scanner QR code et code-barres pour votre site",
     "desktop": {
       "scene": "parcel",
-      "title": "Agrumo",
-      "tagline": "Les agrumes de notre verger",
+      "title": "Vergelune",
+      "tagline": "Poires et noix de notre verger",
       "page": "Vérifier un colis",
       "heading": "Vérifiez votre colis",
       "lead": "Choisissez une photo de l’étiquette. Cette page lit ses codes pour vous.",
-      "hint": "Le QR code contient un lien, le code-barres notre référence de stock."
+      "hint": "Le QR code contient un lien, le code-barres notre référence de stock.",
+      "look": { "page": "#d3e47f", "text": "#26321c", "button": "#a03a17", "label": "#ffffff", "ink": "#26321c" }
     },
     "editor": {
       "scene": "concert",
       "title": "Ondaluna",
-      "tagline": "Nuits d’été sur le port",
+      "tagline": "Nuits d’été sur le quai",
       "page": "Billets",
       "heading": "Que dit cette affiche ?",
-      "lead": "Prenez l’affiche en photo et voyez où mène son QR code.",
-      "hint": "Vous voyez l’adresse avant d’ouvrir le lien."
+      "lead": "Prenez l’affiche en photo et voyez où mène son QR code.",
+      "hint": "Vous voyez l’adresse avant d’ouvrir le lien.",
+      "look": { "page": "#1c3f9e", "text": "#ffffff", "button": "#ff8f2e", "label": "#14204f", "ink": "#14204f" }
     },
     "phone": {
       "scene": "cafe",
@@ -56,7 +61,8 @@
       "tagline": "Bon café, bonne journée",
       "page": "La carte",
       "heading": "Voir la carte",
-      "lead": "Prenez en photo le QR code de votre table."
+      "lead": "Prenez en photo le QR code de votre table.",
+      "look": { "page": "#ffc6ba", "text": "#59161f", "button": "#b8192c", "label": "#ffffff", "ink": "#59161f" }
     }
   },
   "de_DE": {
@@ -64,21 +70,23 @@
     "banner": "QR-Code- und Barcode-Scanner für deine Website",
     "desktop": {
       "scene": "parcel",
-      "title": "Agrumo",
-      "tagline": "Zitrusfrüchte aus unserem Hain",
+      "title": "Blauobst",
+      "tagline": "Zwetschgen und Honig aus unserem Obsthain",
       "page": "Paket prüfen",
       "heading": "Prüfe dein Paket",
       "lead": "Wähle ein Foto vom Etikett aus. Diese Seite liest seine Codes für dich.",
-      "hint": "Im QR-Code steht ein Link, im Barcode unsere Lagernummer."
+      "hint": "Im QR-Code steht ein Link, im Barcode unsere Lagernummer.",
+      "look": { "page": "#f7c94f", "text": "#2c1a4c", "button": "#6424ae", "label": "#ffffff", "ink": "#2c1a4c" }
     },
     "editor": {
       "scene": "concert",
       "title": "Ondaluna",
-      "tagline": "Sommernächte am Hafen",
+      "tagline": "Sommernächte im Fabrikhof",
       "page": "Tickets",
       "heading": "Was steht im QR-Code?",
       "lead": "Fotografiere das Plakat und prüfe seinen QR-Code.",
-      "hint": "Du siehst die Adresse vor dem Öffnen."
+      "hint": "Du siehst die Adresse vor dem Öffnen.",
+      "look": { "page": "#a92a22", "text": "#ffffff", "button": "#ffd83d", "label": "#3b0f16", "ink": "#3b0f16" }
     },
     "phone": {
       "scene": "cafe",
@@ -86,7 +94,8 @@
       "tagline": "Guter Kaffee, guter Morgen",
       "page": "Speisekarte",
       "heading": "Zur Speisekarte",
-      "lead": "Fotografiere den QR-Code auf deinem Tisch."
+      "lead": "Fotografiere den QR-Code auf deinem Tisch.",
+      "look": { "page": "#93dcd9", "text": "#0f353d", "button": "#12646f", "label": "#ffffff", "ink": "#0f353d" }
     }
   },
   "es_ES": {
@@ -94,21 +103,23 @@
     "banner": "Lector de QR y códigos de barras para tu web",
     "desktop": {
       "scene": "parcel",
-      "title": "Agrumo",
-      "tagline": "Cítricos de nuestro huerto",
+      "title": "Mandalmo",
+      "tagline": "Mandarinas y almendras de nuestro huerto",
       "page": "Revisar un paquete",
       "heading": "Revisa tu paquete",
       "lead": "Elige una foto de la etiqueta. Esta página lee sus códigos por ti.",
-      "hint": "El código QR lleva un enlace y el de barras, nuestra referencia de almacén."
+      "hint": "El código QR lleva un enlace y el de barras, nuestra referencia de almacén.",
+      "look": { "page": "#ffba4a", "text": "#4b1c12", "button": "#17663a", "label": "#ffffff", "ink": "#4b1c12" }
     },
     "editor": {
       "scene": "concert",
       "title": "Ondaluna",
-      "tagline": "Noches de verano en el puerto",
+      "tagline": "Noches de verano en el patio",
       "page": "Entradas",
       "heading": "¿Qué dice este cartel?",
-      "lead": "Haz una foto del cartel y mira adónde lleva su código QR.",
-      "hint": "Ves la dirección antes de abrir el enlace."
+      "lead": "Haz una foto del cartel y mira adónde lleva su código QR.",
+      "hint": "Ves la dirección antes de abrir el enlace.",
+      "look": { "page": "#8f1f5c", "text": "#ffffff", "button": "#ffc94d", "label": "#45102f", "ink": "#45102f" }
     },
     "phone": {
       "scene": "cafe",
@@ -116,7 +127,8 @@
       "tagline": "Buen café, buenos días",
       "page": "La carta",
       "heading": "Mira la carta",
-      "lead": "Haz una foto del código QR de tu mesa."
+      "lead": "Haz una foto del código QR de tu mesa.",
+      "look": { "page": "#ffcf47", "text": "#3d2911", "button": "#b03a14", "label": "#ffffff", "ink": "#3d2911" }
     }
   },
   "es_MX": {
@@ -124,29 +136,32 @@
     "banner": "Lector de QR y códigos de barras para tu sitio",
     "desktop": {
       "scene": "parcel",
-      "title": "Agrumo",
-      "tagline": "Cítricos de nuestro huerto",
+      "title": "Guayabotlán",
+      "tagline": "Guayabas y café de nuestra huerta",
       "page": "Revisar un paquete",
       "heading": "Revisa tu paquete",
       "lead": "Elige una foto de la etiqueta. Esta página lee sus códigos por ti.",
-      "hint": "El código QR lleva un enlace y el de barras, nuestra referencia de almacén."
+      "hint": "El código QR lleva un enlace y el de barras, nuestra referencia de almacén.",
+      "look": { "page": "#aeeee6", "text": "#16373c", "button": "#176a6b", "label": "#ffffff", "ink": "#16373c" }
     },
     "editor": {
       "scene": "concert",
       "title": "Ondaluna",
-      "tagline": "Noches de verano en el puerto",
-      "page": "Entradas",
+      "tagline": "Noches de verano en el patio",
+      "page": "Boletos",
       "heading": "¿Qué dice este cartel?",
-      "lead": "Toma una foto del cartel y mira a dónde lleva su código QR.",
-      "hint": "Ves la dirección antes de abrir el enlace."
+      "lead": "Toma una foto del cartel y mira a dónde lleva su código QR.",
+      "hint": "Ves la dirección antes de abrir el enlace.",
+      "look": { "page": "#0d4b47", "text": "#ffffff", "button": "#ffb13d", "label": "#08312f", "ink": "#08312f" }
     },
     "phone": {
       "scene": "cafe",
-      "title": "Almagre",
-      "tagline": "Buen café, buenos días",
-      "page": "La carta",
-      "heading": "Mira la carta",
-      "lead": "Toma una foto del código QR de tu mesa."
+      "title": "Mañanita",
+      "tagline": "Buenos días, ya hay café",
+      "page": "El menú",
+      "heading": "Mira el menú",
+      "lead": "Toma una foto del código QR de tu mesa.",
+      "look": { "page": "#ffb3d3", "text": "#4b1a2f", "button": "#ab2052", "label": "#ffffff", "ink": "#4b1a2f" }
     }
   },
   "pt_BR": {
@@ -154,21 +169,23 @@
     "banner": "Leitor de QR Code e código de barras para seu site",
     "desktop": {
       "scene": "parcel",
-      "title": "Agrumo",
-      "tagline": "Frutas cítricas do nosso pomar",
+      "title": "Quintalim",
+      "tagline": "Café, caju e goiaba do nosso sítio",
       "page": "Conferir um pacote",
       "heading": "Confira seu pacote",
       "lead": "Escolha uma foto da etiqueta. Esta página lê os códigos para você.",
-      "hint": "O QR Code traz um link e o código de barras, nossa referência de estoque."
+      "hint": "O QR Code traz um link e o código de barras, nossa referência de estoque.",
+      "look": { "page": "#ffb3c6", "text": "#49182e", "button": "#146b42", "label": "#ffffff", "ink": "#49182e" }
     },
     "editor": {
       "scene": "concert",
       "title": "Ondaluna",
-      "tagline": "Noites de verão no porto",
+      "tagline": "Noites de verão no jardim",
       "page": "Ingressos",
       "heading": "O que diz este cartaz?",
-      "lead": "Tire uma foto do cartaz e veja para onde leva o QR Code.",
-      "hint": "Você vê o endereço antes de abrir o link."
+      "lead": "Tire uma foto do cartaz e veja para onde leva o QR Code.",
+      "hint": "Você vê o endereço antes de abrir o link.",
+      "look": { "page": "#046d69", "text": "#ffffff", "button": "#ffd23f", "label": "#0a3536", "ink": "#0a3536" }
     },
     "phone": {
       "scene": "cafe",
@@ -176,7 +193,8 @@
       "tagline": "Bom café, bom dia",
       "page": "Cardápio",
       "heading": "Veja o cardápio",
-      "lead": "Tire uma foto do QR Code da sua mesa."
+      "lead": "Tire uma foto do QR Code da sua mesa.",
+      "look": { "page": "#a9e58f", "text": "#1c361b", "button": "#226a2a", "label": "#ffffff", "ink": "#1c361b" }
     }
   },
   "it_IT": {
@@ -184,29 +202,32 @@
     "banner": "Lettore di QR code e codici a barre per il tuo sito",
     "desktop": {
       "scene": "parcel",
-      "title": "Agrumo",
-      "tagline": "Agrumi del nostro limoneto",
+      "title": "Bergolivo",
+      "tagline": "Bergamotti e olive del nostro podere",
       "page": "Controlla un pacco",
       "heading": "Controlla il tuo pacco",
       "lead": "Scegli una foto dell’etichetta. Questa pagina ne legge i codici per te.",
-      "hint": "Il QR code contiene un link, il codice a barre il nostro riferimento di magazzino."
+      "hint": "Il QR code contiene un link, il codice a barre il nostro riferimento di magazzino.",
+      "look": { "page": "#dde489", "text": "#471d11", "button": "#4f6420", "label": "#ffffff", "ink": "#471d11" }
     },
     "editor": {
       "scene": "concert",
       "title": "Ondaluna",
-      "tagline": "Notti d’estate sul porto",
+      "tagline": "Notti d’estate nel cortile",
       "page": "Biglietti",
       "heading": "Cosa dice la locandina?",
-      "lead": "Fotografa la locandina e scopri dove porta il QR code.",
-      "hint": "Vedi l’indirizzo prima di aprire il link."
+      "lead": "Fotografa la locandina e scopri dove porta il QR code.",
+      "hint": "Vedi l’indirizzo prima di aprire il link.",
+      "look": { "page": "#8f3a14", "text": "#ffffff", "button": "#ffd27a", "label": "#40180a", "ink": "#40180a" }
     },
     "phone": {
       "scene": "cafe",
-      "title": "Terra",
+      "title": "Mattinella",
       "tagline": "Buon caffè, buongiorno",
       "page": "Menù",
       "heading": "Guarda il menù",
-      "lead": "Fotografa il QR code sul tuo tavolo."
+      "lead": "Fotografa il QR code sul tuo tavolo.",
+      "look": { "page": "#ffb9bf", "text": "#4d1820", "button": "#a8253a", "label": "#ffffff", "ink": "#4d1820" }
     }
   },
   "ja": {
@@ -214,21 +235,23 @@
     "banner": "サイトに置ける<br>QRコード・<br>バーコード<br>スキャナー",
     "desktop": {
       "scene": "parcel",
-      "title": "Agrumo",
-      "tagline": "自社農園の柑橘",
+      "title": "柚灯舎",
+      "tagline": "自社農園の柚子と煎茶",
       "page": "荷物を確認",
       "heading": "ラベルを確認",
       "lead": "ラベルの写真を選ぶと、このページがコードを読み取ります。",
-      "hint": "QRコードはリンク、バーコードは在庫番号です。"
+      "hint": "QRコードはリンク、バーコードは在庫番号です。",
+      "look": { "page": "#f3df6d", "text": "#1d254c", "button": "#b83a1f", "label": "#ffffff", "ink": "#1d254c" }
     },
     "editor": {
       "scene": "concert",
       "title": "Ondaluna",
-      "tagline": "港の夏の夜",
+      "tagline": "路地裏の夏の夜",
       "page": "チケット",
       "heading": "QRコードの<br>行き先は？",
       "lead": "ポスターを撮ると、<br>リンク先がわかります。",
-      "hint": "開く前にアドレスを確認できます。"
+      "hint": "開く前にアドレスを確認できます。",
+      "look": { "page": "#0f5a40", "text": "#ffffff", "button": "#ffc9a6", "label": "#0b3325", "ink": "#0b3325" }
     },
     "phone": {
       "scene": "cafe",
@@ -236,7 +259,1163 @@
       "tagline": "朝の一杯を、ごゆっくり",
       "page": "メニュー",
       "heading": "メニューを見る",
-      "lead": "テーブルのQRコードを<br>撮影してください。"
+      "lead": "テーブルのQRコードを<br>撮影してください。",
+      "look": { "page": "#f4c178", "text": "#3a2313", "button": "#964817", "label": "#ffffff", "ink": "#3a2313" }
+    }
+  },
+  "nl_NL": {
+    "suffix": "nl",
+    "banner": "QR-code- en barcodescanner voor je site",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Blauwgaard",
+      "tagline": "Pruimen en honing uit onze boomgaard",
+      "page": "Pakket controleren",
+      "heading": "Controleer je pakket",
+      "lead": "Kies een foto van het etiket. Deze pagina leest de codes voor je.",
+      "hint": "In de QR-code zit een link, in de barcode ons voorraadnummer.",
+      "look": { "page": "#ffcb9c", "text": "#192853", "button": "#b23d16", "label": "#ffffff", "ink": "#192853" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Zomeravonden op het fabrieksplein",
+      "page": "Kaarten",
+      "heading": "Wat zegt deze poster?",
+      "lead": "Maak een foto van de poster en zie waar de QR-code naartoe gaat.",
+      "hint": "Je ziet het adres voordat je de link opent.",
+      "look": { "page": "#2a2196", "text": "#ffffff", "button": "#ff9534", "label": "#1b1550", "ink": "#1b1550" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Korenbloem",
+      "tagline": "Goede koffie, goedemorgen",
+      "page": "De kaart",
+      "heading": "Bekijk de kaart",
+      "lead": "Maak een foto van de QR-code op je tafel.",
+      "look": { "page": "#ffd23f", "text": "#3f2912", "button": "#9c4c0e", "label": "#ffffff", "ink": "#3f2912" }
+    }
+  },
+  "pl_PL": {
+    "suffix": "pl",
+    "banner": "Skaner kodów QR i kreskowych na Twoją stronę",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Miodosad",
+      "tagline": "Śliwki i miód z naszego sadu",
+      "page": "Sprawdź paczkę",
+      "heading": "Sprawdź swoją paczkę",
+      "lead": "Wybierz zdjęcie etykiety. Ta strona odczyta z niego kody.",
+      "hint": "W kodzie QR jest link, a w kodzie kreskowym nasz numer magazynowy.",
+      "look": { "page": "#c6eaaf", "text": "#18362e", "button": "#1a6243", "label": "#ffffff", "ink": "#18362e" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Letnie wieczory na dziedzińcu",
+      "page": "Bilety",
+      "heading": "Co mówi ten plakat?",
+      "lead": "Zrób zdjęcie plakatu i zobacz, dokąd prowadzi jego kod QR.",
+      "hint": "Zobaczysz adres, zanim otworzysz link.",
+      "look": { "page": "#0f4a3a", "text": "#ffffff", "button": "#ff8166", "label": "#0b2f25", "ink": "#0b2f25" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Chabrowa",
+      "tagline": "Dobra kawa, dobry dzień",
+      "page": "Karta",
+      "heading": "Zobacz menu",
+      "lead": "Zrób zdjęcie kodu QR na swoim stoliku.",
+      "look": { "page": "#ffb9a1", "text": "#591e18", "button": "#b13416", "label": "#ffffff", "ink": "#591e18" }
+    }
+  },
+  "sv_SE": {
+    "suffix": "sv",
+    "banner": "Läs QR-koder och streckkoder på din webbplats",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Plommonlund",
+      "tagline": "Plommon och honung från vår trädgård",
+      "page": "Kolla paketet",
+      "heading": "Kolla ditt paket",
+      "lead": "Välj ett foto av etiketten. Sidan läser av koderna åt dig.",
+      "hint": "QR-koden innehåller en länk, streckkoden vårt lagernummer.",
+      "look": { "page": "#ffc6de", "text": "#451731", "button": "#ac2767", "label": "#ffffff", "ink": "#451731" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Sommarkvällar på fabriksgården",
+      "page": "Biljetter",
+      "heading": "Vad säger affischen?",
+      "lead": "Ta ett foto av affischen och se vart QR-koden leder.",
+      "hint": "Du ser adressen innan du öppnar länken.",
+      "look": { "page": "#571540", "text": "#ffffff", "button": "#ffd84a", "label": "#3a0e2b", "ink": "#3a0e2b" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Blåklint",
+      "tagline": "Gott kaffe, god morgon",
+      "page": "Meny",
+      "heading": "Se menyn",
+      "lead": "Ta ett foto av QR-koden på ditt bord.",
+      "look": { "page": "#cfbbf7", "text": "#321a56", "button": "#6433b0", "label": "#ffffff", "ink": "#321a56" }
+    }
+  },
+  "tr_TR": {
+    "suffix": "tr",
+    "banner": "Siteniz için<br>QR kod ve barkod<br>okuyucu",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Güneşdalı",
+      "tagline": "Bahçemizden mandalina ve badem",
+      "page": "Koli kontrolü",
+      "heading": "Kolinizi kontrol edin",
+      "lead": "Etiketin bir fotoğrafını seçin. Bu sayfa kodları sizin için okur.",
+      "hint": "QR kodda bir bağlantı, barkodda stok numaramız var.",
+      "look": { "page": "#b2dafb", "text": "#172e4d", "button": "#185482", "label": "#ffffff", "ink": "#172e4d" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Avluda yaz geceleri",
+      "page": "Biletler",
+      "heading": "Bu afiş ne diyor?",
+      "lead": "Afişin fotoğrafını çekin, QR kodun nereye gittiğini görün.",
+      "hint": "Bağlantıyı açmadan önce adresi görürsünüz.",
+      "look": { "page": "#f8a9bc", "text": "#27273f", "button": "#23408f", "label": "#ffffff", "ink": "#27273f" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Kıyı Çay Bahçesi",
+      "tagline": "Çayınız hazır, günaydın",
+      "page": "Menü",
+      "heading": "Menüye bakın",
+      "lead": "Masanızdaki QR kodun fotoğrafını çekin.",
+      "look": { "page": "#ffa48f", "text": "#481615", "button": "#a8211a", "label": "#ffffff", "ink": "#481615" }
+    }
+  },
+  "id_ID": {
+    "suffix": "id",
+    "banner": "Pemindai kode QR dan barcode untuk situs Anda",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Rambumanis",
+      "tagline": "Rambutan dan manggis dari kebun kami",
+      "page": "Periksa paket",
+      "heading": "Periksa paket Anda",
+      "lead": "Pilih foto labelnya. Halaman ini membacakan kodenya untuk Anda.",
+      "hint": "Kode QR berisi tautan, barcode berisi nomor stok kami.",
+      "look": { "page": "#ffc1ba", "text": "#52151d", "button": "#b02132", "label": "#ffffff", "ink": "#52151d" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Malam akhir pekan di halaman",
+      "page": "Tiket",
+      "heading": "Apa isi<br>poster ini?",
+      "lead": "Foto posternya dan lihat ke mana kode QR-nya mengarah.",
+      "hint": "Anda melihat alamatnya sebelum membuka tautan.",
+      "look": { "page": "#f5b027", "text": "#2b1a06", "button": "#a01f4f", "label": "#ffffff", "ink": "#2b1a06" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Kopi Halaman",
+      "tagline": "Ada kopi, ada cerita",
+      "page": "Daftar menu",
+      "heading": "Lihat menu kami",
+      "lead": "Foto kode QR di meja Anda.",
+      "look": { "page": "#ffb651", "text": "#4c2311", "button": "#a53f0d", "label": "#ffffff", "ink": "#4c2311" }
+    }
+  },
+  "vi": {
+    "suffix": "vi",
+    "banner": "Trình quét mã QR và mã vạch cho trang web của bạn",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Trái Mưa",
+      "tagline": "Chôm chôm và măng cụt từ vườn nhà",
+      "page": "Kiểm tra kiện hàng",
+      "heading": "Kiểm tra kiện hàng",
+      "lead": "Chọn ảnh chụp nhãn. Trang này sẽ đọc các mã giúp bạn.",
+      "hint": "Mã QR chứa một liên kết, mã vạch là số kho của chúng tôi.",
+      "look": { "page": "#e3c5f6", "text": "#351640", "button": "#752586", "label": "#ffffff", "ink": "#351640" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Đêm mùa hạ ngoài trời",
+      "page": "Mua vé",
+      "heading": "Áp phích này nói gì?",
+      "lead": "Chụp áp phích để xem mã QR dẫn đến đâu.",
+      "hint": "Bạn thấy địa chỉ trước khi mở liên kết.",
+      "look": { "page": "#f7b52c", "text": "#37170c", "button": "#ab2a1b", "label": "#ffffff", "ink": "#37170c" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Hiên Mưa",
+      "tagline": "Cà phê ngon, ngày mới vui",
+      "page": "Thực đơn",
+      "heading": "Xem thực đơn",
+      "lead": "Chụp mã QR trên bàn của bạn.",
+      "look": { "page": "#ffb9c1", "text": "#571727", "button": "#b01c42", "label": "#ffffff", "ink": "#571727" }
+    }
+  },
+  "th": {
+    "suffix": "th",
+    "banner": "เครื่องสแกนคิวอาร์โค้ด<br>และบาร์โค้ด<br>สำหรับเว็บไซต์ของคุณ",
+    "desktop": {
+      "scene": "parcel",
+      "title": "สวนฝนฉ่ำ",
+      "tagline": "เงาะและมังคุดจากสวนของเรา",
+      "page": "ตรวจสอบพัสดุ",
+      "heading": "ตรวจสอบ<br>พัสดุของคุณ",
+      "lead": "เลือกภาพถ่ายฉลาก<br>หน้านี้จะอ่านรหัสให้คุณ",
+      "hint": "คิวอาร์โค้ดมีลิงก์ ส่วนบาร์โค้ดคือหมายเลขสต็อกของเรา",
+      "look": { "page": "#ffd76f", "text": "#452017", "button": "#a4440f", "label": "#ffffff", "ink": "#452017" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "ค่ำคืนหลังฝน",
+      "page": "บัตรเข้าชม",
+      "heading": "โปสเตอร์นี้<br>บอกอะไร",
+      "lead": "ถ่ายรูปโปสเตอร์เพื่อดูว่า<br>คิวอาร์โค้ดพาไปที่ใด",
+      "hint": "คุณเห็นที่อยู่ก่อนเปิดลิงก์",
+      "look": { "page": "#4a2583", "text": "#ffffff", "button": "#ffa8cf", "label": "#2b1550", "ink": "#2b1550" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "สวนยามเช้า",
+      "tagline": "กาแฟหอมๆ เช้าสบายๆ",
+      "page": "เมนู",
+      "heading": "ดูเมนูของเรา",
+      "lead": "ถ่ายรูปคิวอาร์โค้ดบนโต๊ะของคุณ",
+      "look": { "page": "#ffe278", "text": "#1e3a23", "button": "#236c2b", "label": "#ffffff", "ink": "#1e3a23" }
+    }
+  },
+  "ko_KR": {
+    "suffix": "ko",
+    "banner": "웹사이트에 넣는<br>QR 코드·바코드<br>스캐너",
+    "desktop": {
+      "scene": "parcel",
+      "title": "감빛뜰",
+      "tagline": "우리 농원의 단감과 홍차",
+      "page": "택배 확인",
+      "heading": "택배를<br>확인하세요",
+      "lead": "라벨 사진을 선택하면<br>이 페이지가 코드를 읽어 줍니다.",
+      "hint": "QR 코드에는 링크가, 바코드에는<br>재고 번호가 들어 있습니다.",
+      "look": { "page": "#ffd19b", "text": "#4a1f16", "button": "#a83615", "label": "#ffffff", "ink": "#4a1f16" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "골목의 한여름 밤",
+      "page": "티켓",
+      "heading": "이 포스터의<br>QR 코드는?",
+      "lead": "포스터를 촬영하면<br>QR 코드의 링크를 볼 수 있습니다.",
+      "hint": "링크를 열기 전에 주소를<br>확인할 수 있습니다.",
+      "look": { "page": "#58289a", "text": "#ffffff", "button": "#ffb357", "label": "#2c1356", "ink": "#2c1356" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "하늘찻집",
+      "tagline": "차 한 잔의 여유",
+      "page": "메뉴",
+      "heading": "메뉴 보기",
+      "lead": "테이블의 QR 코드를 촬영하세요.",
+      "look": { "page": "#ffaeca", "text": "#471a31", "button": "#ac1e54", "label": "#ffffff", "ink": "#471a31" }
+    }
+  },
+  "zh_TW": {
+    "suffix": "zh_TW",
+    "banner": "為您的網站加上<br>QR Code 與條碼<br>掃描器",
+    "desktop": {
+      "scene": "parcel",
+      "title": "柿暖",
+      "tagline": "自家果園的甜柿與紅茶",
+      "page": "檢查包裹",
+      "heading": "檢查您的包裹",
+      "lead": "選擇標籤的照片，<br>這個頁面就會為您讀取上面的碼。",
+      "hint": "QR Code 裡是連結，條碼是我們的庫存編號。",
+      "look": { "page": "#ffd667", "text": "#163726", "button": "#145c3b", "label": "#ffffff", "ink": "#163726" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "巷弄裡的夏夜",
+      "page": "購票",
+      "heading": "這張海報<br>說什麼？",
+      "lead": "拍下海報，<br>看看 QR Code 會帶您到哪裡。",
+      "hint": "開啟連結之前，您會先看到網址。",
+      "look": { "page": "#3f1a94", "text": "#ffffff", "button": "#ff8fc4", "label": "#221052", "ink": "#221052" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "天青茶館",
+      "tagline": "喝杯茶，慢慢來",
+      "page": "菜單",
+      "heading": "看看菜單",
+      "lead": "拍下桌上的 QR Code。",
+      "look": { "page": "#ffdf62", "text": "#193739", "button": "#11656c", "label": "#ffffff", "ink": "#193739" }
+    }
+  },
+  "zh_CN": {
+    "suffix": "zh_CN",
+    "banner": "为您的网站加上<br>二维码和条形码<br>扫描器",
+    "desktop": {
+      "scene": "parcel",
+      "title": "秋柿里",
+      "tagline": "自家果园的甜柿和红茶",
+      "page": "检查包裹",
+      "heading": "检查您的包裹",
+      "lead": "选择标签的照片，<br>本页面会为您读取上面的码。",
+      "hint": "二维码里是链接，条形码是我们的库存编号。",
+      "look": { "page": "#ffc8b8", "text": "#52171b", "button": "#b01c28", "label": "#ffffff", "ink": "#52171b" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "巷子里的夏夜",
+      "page": "购票",
+      "heading": "这张海报<br>说了什么？",
+      "lead": "拍下海报，<br>看看二维码通向哪里。",
+      "hint": "打开链接之前，您会先看到网址。",
+      "look": { "page": "#232c7c", "text": "#ffffff", "button": "#ff8a52", "label": "#161c50", "ink": "#161c50" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "天青茶馆",
+      "tagline": "先喝茶，慢慢聊",
+      "page": "菜单",
+      "heading": "看看菜单",
+      "lead": "拍下桌上的二维码。",
+      "look": { "page": "#ffb083", "text": "#421e12", "button": "#a63515", "label": "#ffffff", "ink": "#421e12" }
+    }
+  },
+  "ru_RU": {
+    "suffix": "ru",
+    "banner": "Сканер QR-кодов и штрихкодов для вашего сайта",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Медослив",
+      "tagline": "Сливы и мёд из нашего сада",
+      "page": "Проверить посылку",
+      "heading": "Проверьте посылку",
+      "lead": "Выберите фото этикетки. Эта страница прочитает коды за вас.",
+      "hint": "В QR-коде ссылка, в штрихкоде наш складской номер.",
+      "look": { "page": "#a9e2e6", "text": "#16313c", "button": "#17616f", "label": "#ffffff", "ink": "#16313c" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ондалуна",
+      "tagline": "Летние вечера во дворе фабрики",
+      "page": "Билеты",
+      "heading": "Что говорит афиша?",
+      "lead": "Сфотографируйте афишу и<br>узнайте, куда ведёт код.",
+      "hint": "Вы видите адрес до того, как откроете ссылку.",
+      "look": { "page": "#3b2170", "text": "#ffffff", "button": "#f3dca0", "label": "#241447", "ink": "#241447" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Василёк",
+      "tagline": "Хороший кофе, доброе утро",
+      "page": "Меню",
+      "heading": "Посмотрите меню",
+      "lead": "Сфотографируйте QR-код на своём столике.",
+      "look": { "page": "#f9dcb8", "text": "#4c1a25", "button": "#a61d39", "label": "#ffffff", "ink": "#4c1a25" }
+    }
+  },
+  "ar": {
+    "suffix": "ar",
+    "banner": "ماسح رموز QR والباركود لموقعك",
+    "desktop": {
+      "scene": "parcel",
+      "title": "وردة النخيل",
+      "tagline": "تمر وماء ورد من مزرعتنا",
+      "page": "تحقق من الطرد",
+      "heading": "تحقق من طردك",
+      "lead": "اختر صورة للملصق، وستقرأ هذه الصفحة رموزه لك.",
+      "hint": "في رمز QR رابط، وفي الباركود رقم المخزون لدينا.",
+      "look": { "page": "#ffdc8f", "text": "#103931", "button": "#11664b", "label": "#ffffff", "ink": "#103931" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "أوندالونا",
+      "tagline": "ليالي الشتاء في الفناء",
+      "page": "التذاكر",
+      "heading": "ماذا يقول هذا الملصق؟",
+      "lead": "صوّر الملصق واعرف إلى أين يقودك رمز QR.",
+      "hint": "ترى العنوان قبل أن تفتح الرابط.",
+      "look": { "page": "#24226f", "text": "#ffffff", "button": "#ffc23d", "label": "#17154a", "ink": "#17154a" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "مقهى الدلة",
+      "tagline": "قهوتنا ترحّب بكم",
+      "page": "القائمة",
+      "heading": "اطّلع على القائمة",
+      "lead": "صوّر رمز QR الموجود على طاولتك.",
+      "look": { "page": "#ffcf5e", "text": "#3f2612", "button": "#9c4410", "label": "#ffffff", "ink": "#3f2612" }
+    }
+  },
+  "he_IL": {
+    "suffix": "he",
+    "banner": "סורק קודי QR<br>וברקודים<br>לאתר שלך",
+    "desktop": {
+      "scene": "parcel",
+      "title": "שקדרינה",
+      "tagline": "קלמנטינות ושקדים מהפרדס שלנו",
+      "page": "בדיקת חבילה",
+      "heading": "בדיקת<br>החבילה שלך",
+      "lead": "בוחרים תמונה של התווית, והדף קורא את הקודים.",
+      "hint": "בקוד ה-QR יש קישור, ובברקוד מספר המלאי שלנו.",
+      "look": { "page": "#ecc9f5", "text": "#37173e", "button": "#80227a", "label": "#ffffff", "ink": "#37173e" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "אונדלונה",
+      "tagline": "ערבי קיץ בחצר",
+      "page": "כרטיסים",
+      "heading": "מה כתוב בכרזה?",
+      "lead": "מצלמים את הכרזה ורואים לאן מוביל קוד ה-QR.",
+      "hint": "הכתובת מופיעה לפני פתיחת הקישור.",
+      "look": { "page": "#74205f", "text": "#ffffff", "button": "#ffb482", "label": "#3b1032", "ink": "#3b1032" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "קפה נענע",
+      "tagline": "בוקר טוב, הקפה מוכן",
+      "page": "תפריט",
+      "heading": "לתפריט שלנו",
+      "lead": "מצלמים את קוד ה-QR שעל השולחן.",
+      "look": { "page": "#ffcab3", "text": "#471e24", "button": "#ab2d33", "label": "#ffffff", "ink": "#471e24" }
+    }
+  },
+  "hu_HU": {
+    "suffix": "hu",
+    "banner": "QR-kódok és vonalkódok olvasása a webhelyén",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Barackszél",
+      "tagline": "Sárgabarack és levendula a kertünkből",
+      "page": "Csomag ellenőrzése",
+      "heading": "Ellenőrizze csomagját",
+      "lead": "Válasszon egy fotót a címkéről. Az oldal beolvassa a kódjait.",
+      "hint": "A QR-kódban link van, a vonalkódban a raktári számunk.",
+      "look": { "page": "#ffcd9d", "text": "#3f2117", "button": "#a43d0f", "label": "#ffffff", "ink": "#3f2117" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Nyári esték a gangon",
+      "page": "Jegyek",
+      "heading": "Mit mond a plakát?",
+      "lead": "Fényképezze le a plakátot, és<br>nézze meg, hová vezet a kód.",
+      "hint": "A link megnyitása előtt látja a címet.",
+      "look": { "page": "#16543a", "text": "#ffffff", "button": "#ffc53d", "label": "#0c3222", "ink": "#0c3222" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Mákvirág",
+      "tagline": "Jó reggelt, kész a kávé",
+      "page": "Étlap",
+      "heading": "Nézze meg az étlapot",
+      "lead": "Fényképezze le az asztalán lévő QR-kódot.",
+      "look": { "page": "#f6cb52", "text": "#4b1918", "button": "#a5261f", "label": "#ffffff", "ink": "#4b1918" }
+    }
+  },
+  "uk": {
+    "suffix": "uk",
+    "banner": "Сканер QR-кодів і штрихкодів для вашого сайту",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Медогай",
+      "tagline": "Мед і горіхи з нашої пасіки",
+      "page": "Перевірити посилку",
+      "heading": "Перевірте посилку",
+      "lead": "Виберіть фото етикетки. Ця сторінка прочитає коди за вас.",
+      "hint": "У QR-коді посилання, у штрихкоді наш складський номер.",
+      "look": { "page": "#c2ecab", "text": "#193529", "button": "#186c3f", "label": "#ffffff", "ink": "#193529" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ондалуна",
+      "tagline": "Літні вечори у дворі",
+      "page": "Квитки",
+      "heading": "Що каже афіша?",
+      "lead": "Сфотографуйте афішу й<br>дізнайтеся, куди веде код.",
+      "hint": "Ви бачите адресу, перш ніж відкрити посилання.",
+      "look": { "page": "#1c3cab", "text": "#ffffff", "button": "#ffb088", "label": "#14205c", "ink": "#14205c" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Під виноградом",
+      "tagline": "Доброго ранку, кава готова",
+      "page": "Меню",
+      "heading": "Перегляньте меню",
+      "lead": "Сфотографуйте QR-код на своєму столику.",
+      "look": { "page": "#a9d3f9", "text": "#182d4c", "button": "#205a9f", "label": "#ffffff", "ink": "#182d4c" }
+    }
+  },
+  "cs_CZ": {
+    "suffix": "cs",
+    "banner": "Čtečka QR kódů a čárových kódů pro váš web",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Meruňkov",
+      "tagline": "Meruňky a levandule z našeho sadu",
+      "page": "Kontrola balíku",
+      "heading": "Zkontrolujte svůj balík",
+      "lead": "Vyberte fotku štítku. Tato stránka přečte jeho kódy za vás.",
+      "hint": "V QR kódu je odkaz, v čárovém kódu naše skladové číslo.",
+      "look": { "page": "#d8c9ff", "text": "#311d5a", "button": "#5e30b0", "label": "#ffffff", "ink": "#311d5a" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Letní večery na pavlači",
+      "page": "Vstupenky",
+      "heading": "Co říká plakát?",
+      "lead": "Vyfoťte plakát a zjistěte, kam vede jeho QR kód.",
+      "hint": "Adresu vidíte dřív, než odkaz otevřete.",
+      "look": { "page": "#6b1d33", "text": "#ffffff", "button": "#ffb52e", "label": "#42101f", "ink": "#42101f" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Makovka",
+      "tagline": "Dobré ráno, káva už voní",
+      "page": "Naše menu",
+      "heading": "Podívejte se na menu",
+      "lead": "Vyfoťte QR kód na svém stole.",
+      "look": { "page": "#a9e8ca", "text": "#183a2c", "button": "#1a6c48", "label": "#ffffff", "ink": "#183a2c" }
+    }
+  },
+  "el": {
+    "suffix": "el",
+    "banner": "Σαρωτής QR και barcode για τον ιστότοπό σας",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Ηλιομάνταρο",
+      "tagline": "Μανταρίνια και αμύγδαλα από το κτήμα μας",
+      "page": "Έλεγχος δέματος",
+      "heading": "Ελέγξτε το δέμα σας",
+      "lead": "Επιλέξτε μια φωτογραφία της ετικέτας. Η σελίδα διαβάζει τους κωδικούς της.",
+      "hint": "Ο κωδικός QR περιέχει έναν σύνδεσμο, ο γραμμωτός κώδικας τον αριθμό αποθήκης μας.",
+      "look": { "page": "#ffd49a", "text": "#3c2215", "button": "#a34713", "label": "#ffffff", "ink": "#3c2215" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ονταλούνα",
+      "tagline": "Βραδιές καλοκαιριού στην αυλή",
+      "page": "Εισιτήρια",
+      "heading": "Τι λέει η αφίσα;",
+      "lead": "Φωτογραφίστε την αφίσα και<br>δείτε πού οδηγεί ο κωδικός.",
+      "hint": "Βλέπετε τη διεύθυνση πριν ανοίξετε τον σύνδεσμο.",
+      "look": { "page": "#20406f", "text": "#ffffff", "button": "#ff9a7d", "label": "#13284a", "ink": "#13284a" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Η Κληματαριά",
+      "tagline": "Καλημέρα, έτοιμος ο καφές",
+      "page": "Μενού",
+      "heading": "Δείτε το μενού",
+      "lead": "Φωτογραφίστε τον κωδικό QR στο τραπέζι σας.",
+      "look": { "page": "#ffe263", "text": "#1a2c54", "button": "#235590", "label": "#ffffff", "ink": "#1a2c54" }
+    }
+  },
+  "ro_RO": {
+    "suffix": "ro",
+    "banner": "Cititor de coduri QR și coduri de bare pentru site",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Stupinuc",
+      "tagline": "Miere și nuci de la stupina noastră",
+      "page": "Verifică coletul",
+      "heading": "Verifică-ți coletul",
+      "lead": "Alege o fotografie a etichetei. Pagina îi citește codurile.",
+      "hint": "Codul QR conține un link, iar codul de bare, numărul nostru de stoc.",
+      "look": { "page": "#ffc4c6", "text": "#461823", "button": "#a72239", "label": "#ffffff", "ink": "#461823" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Seri de vară în curte",
+      "page": "Bilete",
+      "heading": "Ce spune afișul?",
+      "lead": "Fotografiază afișul și vezi unde duce codul QR.",
+      "hint": "Vezi adresa înainte de a deschide linkul.",
+      "look": { "page": "#1c3bab", "text": "#ffffff", "button": "#ffdca3", "label": "#13235f", "ink": "#13235f" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Sub viță",
+      "tagline": "Bună dimineața, cafeaua e gata",
+      "page": "Meniu",
+      "heading": "Vezi meniul",
+      "lead": "Fotografiază codul QR de pe masă.",
+      "look": { "page": "#a2e5c7", "text": "#153b2e", "button": "#186c4e", "label": "#ffffff", "ink": "#153b2e" }
+    }
+  },
+  "hi_IN": {
+    "suffix": "hi",
+    "banner": "आपकी साइट के लिए QR कोड और बारकोड स्कैनर",
+    "desktop": {
+      "scene": "parcel",
+      "title": "इलायचीपुर",
+      "tagline": "हमारे बागान की चाय और मसाले",
+      "page": "पार्सल जाँचें",
+      "heading": "अपना पार्सल जाँचें",
+      "lead": "लेबल की फ़ोटो चुनें। यह पेज उसके कोड आपके लिए पढ़ देता है।",
+      "hint": "QR कोड में एक लिंक है और बारकोड में हमारा स्टॉक नंबर।",
+      "look": { "page": "#dccbfb", "text": "#2c1853", "button": "#6830ad", "label": "#ffffff", "ink": "#2c1853" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "ओंदालूना",
+      "tagline": "आँगन में सर्दियों की शामें",
+      "page": "टिकट",
+      "heading": "यह पोस्टर क्या कहता है?",
+      "lead": "पोस्टर की फ़ोटो लें और देखें कि QR कोड कहाँ ले जाता है।",
+      "hint": "लिंक खोलने से पहले आपको पता दिख जाता है।",
+      "look": { "page": "#075450", "text": "#ffffff", "button": "#ffc93c", "label": "#07322f", "ink": "#07322f" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "गली की चाय",
+      "tagline": "सुप्रभात, चाय तैयार है",
+      "page": "मेन्यू",
+      "heading": "हमारा मेन्यू देखें",
+      "lead": "अपनी टेबल पर लगे QR कोड की फ़ोटो लें।",
+      "look": { "page": "#ffbf5e", "text": "#4a2314", "button": "#ad3b14", "label": "#ffffff", "ink": "#4a2314" }
+    }
+  },
+  "da_DK": {
+    "suffix": "da",
+    "banner": "Læs QR-koder og stregkoder på dit website",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Blåbærtoft",
+      "tagline": "Blåbær og tyttebær fra vores skov",
+      "page": "Tjek en pakke",
+      "heading": "Tjek din pakke",
+      "lead": "Vælg et foto af etiketten. Siden læser koderne for dig.",
+      "hint": "QR-koden indeholder et link, stregkoden vores lagernummer.",
+      "look": { "page": "#ffcad8", "text": "#3f1720", "button": "#a82143", "label": "#ffffff", "ink": "#3f1720" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Sommeraftener ved vandet",
+      "page": "Billetter",
+      "heading": "Hvad siger plakaten?",
+      "lead": "Tag et foto af plakaten, og se, hvor QR-koden fører hen.",
+      "hint": "Du ser adressen, før du åbner linket.",
+      "look": { "page": "#123a45", "text": "#ffffff", "button": "#ff9a4d", "label": "#0c2a33", "ink": "#0c2a33" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Kaffelugen",
+      "tagline": "Godmorgen, kaffen er klar",
+      "page": "Menukort",
+      "heading": "Se menukortet",
+      "lead": "Tag et foto af QR-koden på dit bord.",
+      "look": { "page": "#ffb7cb", "text": "#4c1825", "button": "#aa2545", "label": "#ffffff", "ink": "#4c1825" }
+    }
+  },
+  "nb_NO": {
+    "suffix": "nb",
+    "banner": "Les QR-koder og strekkoder på nettstedet ditt",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Tyttebærlia",
+      "tagline": "Blåbær og tyttebær fra skogen vår",
+      "page": "Sjekk en pakke",
+      "heading": "Sjekk pakken din",
+      "lead": "Velg et bilde av etiketten. Siden leser kodene for deg.",
+      "hint": "QR-koden inneholder en lenke, strekkoden lagernummeret vårt.",
+      "look": { "page": "#c5d6fb", "text": "#17234d", "button": "#2446a8", "label": "#ffffff", "ink": "#17234d" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Sommerkvelder ved vannet",
+      "page": "Billetter",
+      "heading": "Hva sier plakaten?",
+      "lead": "Ta et bilde av plakaten og se hvor QR-koden fører.",
+      "hint": "Du ser adressen før du åpner lenken.",
+      "look": { "page": "#2a2a7d", "text": "#ffffff", "button": "#ff8a80", "label": "#1a1a52", "ink": "#1a1a52" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Kaffekroken",
+      "tagline": "God morgen, kaffen er klar",
+      "page": "Meny",
+      "heading": "Se menyen",
+      "lead": "Ta et bilde av QR-koden på bordet ditt.",
+      "look": { "page": "#abd2f7", "text": "#182c4d", "button": "#21509f", "label": "#ffffff", "ink": "#182c4d" }
+    }
+  },
+  "fi": {
+    "suffix": "fi",
+    "banner": "Lue QR-koodit ja viivakoodit sivustollasi",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Marjakuura",
+      "tagline": "Mustikoita ja puolukoita metsästämme",
+      "page": "Tarkista paketti",
+      "heading": "Tarkista pakettisi",
+      "lead": "Valitse kuva etiketistä. Sivu lukee koodit puolestasi.",
+      "hint": "QR-koodissa on linkki, viivakoodissa varastonumeromme.",
+      "look": { "page": "#d5cbfa", "text": "#211b49", "button": "#4836a0", "label": "#ffffff", "ink": "#211b49" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Kesäillat rannalla",
+      "page": "Liput",
+      "heading": "Mitä juliste kertoo?",
+      "lead": "Ota kuva julisteesta ja katso, mihin QR-koodi vie.",
+      "hint": "Näet osoitteen ennen kuin avaat linkin.",
+      "look": { "page": "#145243", "text": "#ffffff", "button": "#ff9640", "label": "#0c3129", "ink": "#0c3129" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Aamukahvila",
+      "tagline": "Huomenta, kahvi on valmista",
+      "page": "Ruokalista",
+      "heading": "Katso menu",
+      "lead": "Ota kuva pöytäsi QR-koodista.",
+      "look": { "page": "#a6e7c8", "text": "#183a2a", "button": "#1a6a43", "label": "#ffffff", "ink": "#183a2a" }
+    }
+  },
+  "bg_BG": {
+    "suffix": "bg",
+    "banner": "Скенер за QR кодове и баркодове за вашия сайт",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Златопчел",
+      "tagline": "Мед и орехи от нашия пчелин",
+      "page": "Проверка на пратка",
+      "heading": "Проверете пратката си",
+      "lead": "Изберете снимка на етикета. Страницата прочита кодовете вместо вас.",
+      "hint": "В QR кода има връзка, а в баркода е складовият ни номер.",
+      "look": { "page": "#dccbfa", "text": "#2f1a53", "button": "#6933af", "label": "#ffffff", "ink": "#2f1a53" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ондалуна",
+      "tagline": "Летни вечери в двора",
+      "page": "Билети",
+      "heading": "Какво казва плакатът?",
+      "lead": "Снимайте плаката и вижте накъде води QR кодът.",
+      "hint": "Виждате адреса, преди да отворите връзката.",
+      "look": { "page": "#7a1430", "text": "#ffffff", "button": "#ffd27a", "label": "#430c1c", "ink": "#430c1c" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Под асмата",
+      "tagline": "Добро утро, кафето е готово",
+      "page": "Меню",
+      "heading": "Вижте менюто",
+      "lead": "Снимайте QR кода на масата си.",
+      "look": { "page": "#ffe98a", "text": "#3e2810", "button": "#96470f", "label": "#ffffff", "ink": "#3e2810" }
+    }
+  },
+  "ms_MY": {
+    "suffix": "ms",
+    "banner": "Pengimbas kod QR dan kod bar untuk laman anda",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Manggirasa",
+      "tagline": "Rambutan dan manggis dari kebun kami",
+      "page": "Semak bungkusan",
+      "heading": "Semak bungkusan anda",
+      "lead": "Pilih foto label. Halaman ini membaca kodnya untuk anda.",
+      "hint": "Kod QR mengandungi pautan, kod bar pula nombor stok kami.",
+      "look": { "page": "#e6c5fa", "text": "#341745", "button": "#84259b", "label": "#ffffff", "ink": "#341745" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Malam minggu di kaki lima",
+      "page": "Tiket",
+      "heading": "Apa kata poster ini?",
+      "lead": "Ambil foto poster dan lihat ke mana kod QR membawa anda.",
+      "hint": "Anda melihat alamatnya sebelum membuka pautan.",
+      "look": { "page": "#17614a", "text": "#ffffff", "button": "#ffb13d", "label": "#0c382a", "ink": "#0c382a" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Warung Pagi",
+      "tagline": "Selamat pagi, teh tarik siap",
+      "page": "Menu kami",
+      "heading": "Lihat menu kami",
+      "lead": "Ambil foto kod QR di meja anda.",
+      "look": { "page": "#a8e6c4", "text": "#173b2d", "button": "#196b4a", "label": "#ffffff", "ink": "#173b2d" }
+    }
+  },
+  "lt_LT": {
+    "suffix": "lt",
+    "banner": "QR ir brūkšninių kodų skaitytuvas jūsų svetainei",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Medslyvis",
+      "tagline": "Slyvos ir medus iš mūsų sodo",
+      "page": "Patikrinti siuntinį",
+      "heading": "Patikrinkite siuntinį",
+      "lead": "Pasirinkite etiketės nuotrauką. Šis puslapis nuskaitys jos kodus už jus.",
+      "hint": "QR kode yra nuoroda, o brūkšniniame kode mūsų sandėlio numeris.",
+      "look": { "page": "#ffdf9c", "text": "#3b2017", "button": "#8a4410", "label": "#ffffff", "ink": "#3b2017" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Vasaros vakarai kieme",
+      "page": "Bilietai",
+      "heading": "Ką sako plakatas?",
+      "lead": "Nufotografuokite plakatą ir pažiūrėkite, kur veda jo QR kodas.",
+      "hint": "Adresą pamatysite prieš atverdami nuorodą.",
+      "look": { "page": "#0f4a4a", "text": "#ffffff", "button": "#ffb45c", "label": "#0b2e30", "ink": "#0b2e30" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Rytmetis",
+      "tagline": "Labas rytas, kava paruošta",
+      "page": "Meniu",
+      "heading": "Pažiūrėkite meniu",
+      "lead": "Nufotografuokite QR kodą ant savo staliuko.",
+      "look": { "page": "#ffd775", "text": "#1c373e", "button": "#17605f", "label": "#ffffff", "ink": "#1c373e" }
+    }
+  },
+  "sk_SK": {
+    "suffix": "sk",
+    "banner": "Čítačka QR kódov a čiarových kódov pre váš web",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Marhuľkovo",
+      "tagline": "Marhule a levanduľa z nášho sadu",
+      "page": "Kontrola balíka",
+      "heading": "Skontrolujte svoj balík",
+      "lead": "Vyberte fotku štítka. Táto stránka prečíta jeho kódy za vás.",
+      "hint": "V QR kóde je odkaz, v čiarovom kóde naše skladové číslo.",
+      "look": { "page": "#bfeeb8", "text": "#19372d", "button": "#186444", "label": "#ffffff", "ink": "#19372d" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Letné večery na dvore",
+      "page": "Vstupenky",
+      "heading": "Čo hovorí plagát?",
+      "lead": "Odfoťte plagát a zistite, kam vedie jeho QR kód.",
+      "hint": "Adresu vidíte skôr, než odkaz otvoríte.",
+      "look": { "page": "#262a6b", "text": "#ffffff", "button": "#ff9db4", "label": "#181b48", "ink": "#181b48" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Makovka",
+      "tagline": "Dobré ráno, káva už vonia",
+      "page": "Naše menu",
+      "heading": "Pozrite si menu",
+      "lead": "Odfoťte QR kód na svojom stole.",
+      "look": { "page": "#b5d8f8", "text": "#152d53", "button": "#1f549a", "label": "#ffffff", "ink": "#152d53" }
+    }
+  },
+  "sl_SI": {
+    "suffix": "sl",
+    "banner": "Bralnik kod QR in črtnih kod za vaše spletno mesto",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Marelišče",
+      "tagline": "Marelice in sivka iz našega sadovnjaka",
+      "page": "Preverite paket",
+      "heading": "Preverite svoj paket",
+      "lead": "Izberite fotografijo nalepke. Stran bo namesto vas prebrala kode.",
+      "hint": "V kodi QR je povezava, v črtni kodi naša skladiščna številka.",
+      "look": { "page": "#ffc6d3", "text": "#4a1a28", "button": "#a32545", "label": "#ffffff", "ink": "#4a1a28" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Poletni večeri na dvorišču",
+      "page": "Vstopnice",
+      "heading": "Kaj pravi plakat?",
+      "lead": "Fotografirajte plakat in poglejte, kam vodi koda QR.",
+      "hint": "Naslov vidite, preden odprete povezavo.",
+      "look": { "page": "#0f4d52", "text": "#ffffff", "button": "#ffdd55", "label": "#0a3236", "ink": "#0a3236" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Pri lipi",
+      "tagline": "Dobro jutro, kava že diši",
+      "page": "Meni",
+      "heading": "Oglejte si meni",
+      "lead": "Fotografirajte kodo QR na svoji mizi.",
+      "look": { "page": "#ffd3a8", "text": "#461822", "button": "#a8213f", "label": "#ffffff", "ink": "#461822" }
+    }
+  },
+  "sr_RS": {
+    "suffix": "sr",
+    "banner": "Читач QR кодова и бар-кодова за ваш веб-сајт",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Orahomed",
+      "tagline": "Мед и ораси из нашег пчелињака",
+      "page": "Провера пакета",
+      "heading": "Проверите свој пакет",
+      "lead": "Изаберите фотографију етикете. Ова страница прочита кодове уместо вас.",
+      "hint": "У QR коду је линк, а у бар-коду наш магацински број.",
+      "look": { "page": "#bcd8fd", "text": "#172951", "button": "#2250a0", "label": "#ffffff", "ink": "#172951" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Летње вечери у дворишту",
+      "page": "Карте",
+      "heading": "Шта каже плакат?",
+      "lead": "Фотографишите плакат и погледајте куда води QR код.",
+      "hint": "Видите адресу пре него што отворите линк.",
+      "look": { "page": "#6a1b4d", "text": "#ffffff", "button": "#ffb37a", "label": "#3c0f2c", "ink": "#3c0f2c" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Pod lozom",
+      "tagline": "Добро јутро, кафа је спремна",
+      "page": "Мени",
+      "heading": "Погледајте мени",
+      "lead": "Фотографишите QR код на свом столу.",
+      "look": { "page": "#dcc6fb", "text": "#321d48", "button": "#652d96", "label": "#ffffff", "ink": "#321d48" }
+    }
+  },
+  "ca": {
+    "suffix": "ca",
+    "banner": "Lector de codis QR i de barres per al teu web",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Solmandarí",
+      "tagline": "Mandarines i ametlles del nostre hort",
+      "page": "Revisa un paquet",
+      "heading": "Revisa el teu paquet",
+      "lead": "Tria una foto de l’etiqueta. Aquesta pàgina en llegeix els codis per tu.",
+      "hint": "El codi QR porta un enllaç i el de barres, la nostra referència d’estoc.",
+      "look": { "page": "#c5eea2", "text": "#1c3724", "button": "#226b31", "label": "#ffffff", "ink": "#1c3724" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Nits d’estiu al pati",
+      "page": "Entrades",
+      "heading": "Què diu el cartell?",
+      "lead": "Fes una foto del cartell i mira on porta el codi QR.",
+      "hint": "Veus l’adreça abans d’obrir l’enllaç.",
+      "look": { "page": "#26268a", "text": "#ffffff", "button": "#ffb02e", "label": "#17174f", "ink": "#17174f" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "La Parra",
+      "tagline": "Bon dia, el cafè és a punt",
+      "page": "La carta",
+      "heading": "Mira la carta",
+      "lead": "Fes una foto del codi QR de la teva taula.",
+      "look": { "page": "#a3eadb", "text": "#153d3d", "button": "#156560", "label": "#ffffff", "ink": "#153d3d" }
+    }
+  },
+  "is_IS": {
+    "suffix": "is",
+    "banner": "Lestu QR-kóða og strikamerki á vefnum þínum",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Bláberjamói",
+      "tagline": "Bláber og týtuber úr skóginum okkar",
+      "page": "Skoða pakka",
+      "heading": "Skoðaðu pakkann þinn",
+      "lead": "Veldu mynd af miðanum. Þessi síða les kóðana fyrir þig.",
+      "hint": "Í QR-kóðanum er tengill og í strikamerkinu lagernúmerið okkar.",
+      "look": { "page": "#b6ecdf", "text": "#193133", "button": "#175f63", "label": "#ffffff", "ink": "#193133" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Sumarkvöld við vatnið",
+      "page": "Miðar",
+      "heading": "Hvað segir plakatið?",
+      "lead": "Taktu mynd af plakatinu og sjáðu hvert QR-kóðinn leiðir.",
+      "hint": "Þú sérð slóðina áður en þú opnar tengilinn.",
+      "look": { "page": "#163e50", "text": "#ffffff", "button": "#8fe3d0", "label": "#0d2833", "ink": "#0d2833" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Morgunkaffi",
+      "tagline": "Góðan daginn, kaffið er tilbúið",
+      "page": "Matseðill",
+      "heading": "Skoðaðu matseðilinn",
+      "lead": "Taktu mynd af QR-kóðanum á borðinu þínu.",
+      "look": { "page": "#d9ccfa", "text": "#2d1d4a", "button": "#5a36a0", "label": "#ffffff", "ink": "#2d1d4a" }
+    }
+  },
+  "af": {
+    "suffix": "af",
+    "banner": "Skandeer QR-kodes en strepieskodes op jou webwerf",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Nartjiedal",
+      "tagline": "Nartjies en amandels uit ons boord",
+      "page": "Gaan ’n pakkie na",
+      "heading": "Gaan jou pakkie na",
+      "lead": "Kies ’n foto van die etiket. Hierdie bladsy lees die kodes vir jou.",
+      "hint": "Die QR-kode bevat ’n skakel, die strepieskode ons voorraadnommer.",
+      "look": { "page": "#ffcfc2", "text": "#4a191d", "button": "#b0262a", "label": "#ffffff", "ink": "#4a191d" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Somersaande op die stoep",
+      "page": "Kaartjies",
+      "heading": "Wat sê die plakkaat?",
+      "lead": "Neem ’n foto van die plakkaat en kyk waarheen die<br>QR-kode lei.",
+      "hint": "Jy sien die adres voor jy die skakel oopmaak.",
+      "look": { "page": "#4b2350", "text": "#ffffff", "button": "#ffa45c", "label": "#2c1330", "ink": "#2c1330" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Die Stoep",
+      "tagline": "Goeiemôre, die tee is reg",
+      "page": "Spyskaart",
+      "heading": "Sien ons spyskaart",
+      "lead": "Neem ’n foto van die QR-kode op jou tafel.",
+      "look": { "page": "#a9dcee", "text": "#193248", "button": "#1f5a85", "label": "#ffffff", "ink": "#193248" }
+    }
+  },
+  "fr_CA": {
+    "suffix": "fr_CA",
+    "banner": "Scanner QR code et code-barres pour votre site",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Valbleuet",
+      "tagline": "Bleuets et airelles de notre ferme",
+      "page": "Vérifier un colis",
+      "heading": "Vérifiez votre colis",
+      "lead": "Choisissez une photo de l’étiquette. Cette page lit ses codes pour vous.",
+      "hint": "Le QR code contient un lien, le code-barres notre référence de stock.",
+      "look": { "page": "#ffd7a6", "text": "#432118", "button": "#9a3e10", "label": "#ffffff", "ink": "#432118" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Soirées d’été au bord de l’eau",
+      "page": "Billets",
+      "heading": "Que dit cette affiche?",
+      "lead": "Prenez l’affiche en photo et voyez où mène son QR code.",
+      "hint": "Vous voyez l’adresse avant d’ouvrir le lien.",
+      "look": { "page": "#54224d", "text": "#ffffff", "button": "#ffe066", "label": "#331430", "ink": "#331430" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Matinelle",
+      "tagline": "Bienvenue, le café est prêt",
+      "page": "Le menu",
+      "heading": "Voir le menu",
+      "lead": "Prenez en photo le QR code de votre table.",
+      "look": { "page": "#ffbcae", "text": "#4a1817", "button": "#a62820", "label": "#ffffff", "ink": "#4a1817" }
+    }
+  },
+  "pt_PT": {
+    "suffix": "pt",
+    "banner": "Leitor de códigos QR e de barras para o seu site",
+    "desktop": {
+      "scene": "parcel",
+      "title": "Tangeralva",
+      "tagline": "Tangerinas e amêndoas do nosso pomar",
+      "page": "Verificar encomenda",
+      "heading": "Verifique a sua encomenda",
+      "lead": "Escolha uma fotografia da etiqueta. Esta página lê os códigos por si.",
+      "hint": "O código QR tem uma ligação e o código de barras, o nosso número de armazém.",
+      "look": { "page": "#ffe07a", "text": "#172d54", "button": "#1f4f9b", "label": "#ffffff", "ink": "#172d54" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "Noites de verão no pátio",
+      "page": "Bilhetes",
+      "heading": "O que diz este cartaz?",
+      "lead": "Fotografe o cartaz e veja para onde leva o código QR.",
+      "hint": "Vê o endereço antes de abrir a ligação.",
+      "look": { "page": "#23307f", "text": "#ffffff", "button": "#ffab4a", "label": "#161f52", "ink": "#161f52" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "Café Peónia",
+      "tagline": "Bom dia, o café está pronto",
+      "page": "Ementa",
+      "heading": "Veja a ementa",
+      "lead": "Fotografe o código QR da sua mesa.",
+      "look": { "page": "#b9d7f7", "text": "#172846", "button": "#22498a", "label": "#ffffff", "ink": "#172846" }
+    }
+  },
+  "zh_HK": {
+    "suffix": "zh_HK",
+    "banner": "為您的網站加上<br>QR Code 與條碼<br>掃描器",
+    "desktop": {
+      "scene": "parcel",
+      "title": "柿暖",
+      "tagline": "自家果園的甜柿與紅茶",
+      "page": "檢查包裹",
+      "heading": "檢查您的包裹",
+      "lead": "選擇標籤的相片，<br>這個頁面就會為您讀取上面的碼。",
+      "hint": "QR Code 裏是連結，條碼是我們的庫存編號。",
+      "look": { "page": "#ffd3a6", "text": "#4b1a1d", "button": "#a22822", "label": "#ffffff", "ink": "#4b1a1d" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "Ondaluna",
+      "tagline": "老巷露天音樂會",
+      "page": "購票",
+      "heading": "這張海報<br>說甚麼？",
+      "lead": "拍下海報，<br>看看 QR Code 會帶您到哪裏。",
+      "hint": "開啟連結之前，您會先看到網址。",
+      "look": { "page": "#3a1f78", "text": "#ffffff", "button": "#ffa9d6", "label": "#251350", "ink": "#251350" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "天青茶館",
+      "tagline": "飲杯茶，慢慢來",
+      "page": "餐牌",
+      "heading": "看看餐牌",
+      "lead": "拍下枱上的 QR Code。",
+      "look": { "page": "#ffb9d8", "text": "#49192f", "button": "#ad2256", "label": "#ffffff", "ink": "#49192f" }
+    }
+  },
+  "ta_IN": {
+    "suffix": "ta",
+    "banner": "உங்கள் தளத்திற்கான QR குறியீடு மற்றும் பார்கோடு ஸ்கேனர்",
+    "desktop": {
+      "scene": "parcel",
+      "title": "இலைச்சாரல்",
+      "tagline": "எங்கள் தோட்டத்துத் தேயிலையும் மசாலாவும்",
+      "page": "பார்சல் சரிபார்ப்பு",
+      "heading": "பார்சலைச்<br>சரிபார்க்கவும்",
+      "lead": "லேபிளின் புகைப்படத்தைத் தேர்ந்தெடுக்கவும். இந்தப் பக்கம் குறியீடுகளைப் படித்துத் தரும்.",
+      "hint": "QR குறியீட்டில் இணைப்பும், பார்கோடில் எங்கள் இருப்பு எண்ணும் உள்ளன.",
+      "look": { "page": "#b3eee0", "text": "#153b3c", "button": "#17686a", "label": "#ffffff", "ink": "#153b3c" }
+    },
+    "editor": {
+      "scene": "concert",
+      "title": "ஒந்தாலூனா",
+      "tagline": "முற்றத்தில் குளிர்கால மாலைகள்",
+      "page": "டிக்கெட்",
+      "heading": "இந்தப் போஸ்டர் என்ன சொல்கிறது?",
+      "lead": "போஸ்டரைப் புகைப்படம் எடுத்து, QR குறியீடு எங்கே செல்கிறது என்று பாருங்கள்.",
+      "hint": "இணைப்பைத் திறக்கும் முன் முகவரியைப் பார்க்கலாம்.",
+      "look": { "page": "#0c5350", "text": "#ffffff", "button": "#ffc247", "label": "#083533", "ink": "#083533" }
+    },
+    "phone": {
+      "scene": "cafe",
+      "title": "காலைக் காபி",
+      "tagline": "காலை வணக்கம், காபி தயார்",
+      "page": "மெனு",
+      "heading": "எங்கள் மெனுவைப் பாருங்கள்",
+      "lead": "உங்கள் மேசையில் உள்ள QR குறியீட்டைப் புகைப்படம் எடுக்கவும்.",
+      "look": { "page": "#ffbaa5", "text": "#491c19", "button": "#a82822", "label": "#ffffff", "ink": "#491c19" }
     }
   }
 }

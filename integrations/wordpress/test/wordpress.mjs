@@ -1,22 +1,25 @@
 // The plugin zip on a real WordPress, Apache and MariaDB in Docker, in the languages of its sites.
 //
-//   node test/wordpress.mjs [--locales fr_FR,ja] [--wp 7.2] [--php 8.3] [--port 8930]
+//   node test/wordpress.mjs [--locales pl_PL,ja,ko_KR,ar,he_IL] [--wp 7.2] [--php 8.3] [--port 8930]
 //       [--zip build/qr-code-ai-qr-barcode-scanner-0.1.5.zip] [--out build/languages] [--plugin-check]
+//       [--scenes ../../docs/assets/scenes]
 //
 // It needs Docker and the network: WordPress downloads its own language packs. It starts two
 // containers and removes them at the end. For each locale, with the language pack of WordPress:
-//   visitor   the page is in the language of the site: the text, the buttons, the count of codes, a
-//             refused file, the reading modes and the report; the credit line opens the nine pages of
-//             QR Code AI for that language; no request leaves the site
+//   visitor   the page is in the language of the site: the text, the buttons, the count of one, two and
+//             five codes, a refused file, the reading modes and the report; in Arabic and in Hebrew it
+//             reads from right to left, and an address from left to right; the credit line opens the
+//             nine pages of QR Code AI for that language; no request leaves the site
 //   editor    the block, its search words, its settings and the credit line are in that language
 //   plugins   so are the name, the description and the links of the Plugins screen
 //   priority  a translation in wp-content/languages/plugins, where WordPress puts the ones of
 //             translate.wordpress.org, replaces the one of the plugin, on the page and in the editor
 // A locale without a translation of its own is checked against the one that serves it, or against
 // English. The debug log of WordPress must stay free of the plugin. --plugin-check also runs the
-// WordPress.org Plugin Check, every category, where a warning is a failure.
+// WordPress.org Plugin Check, every category, where a warning is a failure. The five codes are the
+// market table of the country in SCENES, or the English one.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,12 +36,13 @@ const option = (name, fallback) => {
   const index = args.indexOf(name);
   return index >= 0 && args[index + 1] ? args[index + 1] : fallback;
 };
-const locales = option('--locales', 'fr_FR,ja').split(',');
+const locales = option('--locales', 'pl_PL,ja,ko_KR,ar,he_IL').split(',');
 const wp = option('--wp', '7.2');
 const php = option('--php', '8.3');
 const port = Number(option('--port', '8930'));
 const zip = resolve(option('--zip', join(HERE, 'build', `${SLUG}-${version}.zip`)));
 const out = resolve(option('--out', join(HERE, 'build', 'languages')));
+const scenes = resolve(option('--scenes', join(HERE, '..', '..', 'docs', 'assets', 'scenes')));
 const base = `http://127.0.0.1:${port}`;
 
 let checks = 0;
@@ -127,6 +131,18 @@ const CREDIT_WORDS = ['QR code scanner', 'barcode scanner', 'QR codes', 'barcode
 const creditOf = ({ say }) => say(CREDIT).replace(/%(\d)\$s/g,
   (_, index) => (index === '1' ? 'QR Code AI' : say(CREDIT_WORDS[Number(index) - 2])));
 
+/** How the lines of a language break: between phrases in Japanese, at the spaces in Korean. */
+const breaksOf = (locale) => ({ ja: 'auto-phrase', ko_KR: 'keep-all' })[locale] ?? 'normal';
+
+/** The photograph of a market table of a locale's country, and the five codes on it. */
+function marketOf(locale) {
+  const folder = [locale.replace('_', '-').toLowerCase(), locale.split('_')[0], '']
+    .map((own) => join(scenes, own)).find((path) => existsSync(join(path, 'scenes.json')));
+  const { image, codes } = JSON.parse(readFileSync(join(folder, 'scenes.json'), 'utf8')).scenes
+    .find((scene) => scene.name === 'market');
+  return { path: join(folder, image.file), codes: codes.map(({ text }) => text).sort() };
+}
+
 // ------------------------------------------------------------------ one locale
 
 async function visitorChecks(browser, locale, url, texts) {
@@ -157,7 +173,7 @@ async function visitorChecks(browser, locale, url, texts) {
     && seen.other === say('Not the right result? Try another reading mode:') && seen.report === say('Full report (JSON)'),
   `${locale} visitor: the reading modes and the report`, seen);
   const lines = await page.locator('.qrbs').first().evaluate((scanner) => getComputedStyle(scanner).wordBreak);
-  check(lines === (locale === 'ja' ? 'auto-phrase' : 'normal'), `${locale} visitor: where the lines break`, lines);
+  check(lines === breaksOf(locale), `${locale} visitor: where the lines break`, lines);
   check(seen.credit === creditOf(texts), `${locale} visitor: the credit line`, seen.credit);
   check(same([...seen.links].sort(), PAGES.map((key) => pages[key]).sort()), `${locale} visitor: its links open ${regionOf(locale)}`, seen.links);
 
@@ -179,6 +195,20 @@ async function visitorChecks(browser, locale, url, texts) {
   check(cards.includes(`· ${say('Link')}`) && cards.includes(`· ${say('Text')}`), `${locale} visitor: the kinds of the codes`, cards);
   mkdirSync(out, { recursive: true });
   await page.screenshot({ path: join(out, `${wp}-${locale}-page.png`), fullPage: true, animations: 'disabled' });
+  const sides = await scanner.evaluate((root) => {
+    const style = (element) => { const { direction, textAlign } = getComputedStyle(element); return { direction, textAlign }; };
+    return { scanner: style(root.querySelector('.qrbs__summary')).direction,
+      address: style([...root.querySelectorAll('.qrbs__text')].find((element) => element.textContent.startsWith('https://'))) };
+  });
+  const right = /^(ar|he)/.test(locale);
+  check(sides.scanner === (right ? 'rtl' : 'ltr') && sides.address.direction === 'ltr'
+    && (right ? ['right'] : ['left', 'start']).includes(sides.address.textAlign),
+  `${locale} visitor: the page reads from the ${right ? 'right' : 'left'}, an address from the left`, sides);
+  const market = marketOf(locale);
+  const five = await read(market.path, 'result');
+  const listed = await scanner.locator('.qrbs__text').allTextContents();
+  check(five === texts.count(market.codes.length) && same(listed.sort(), market.codes), `${locale} visitor: "${five}"`, listed);
+  await page.screenshot({ path: join(out, `${wp}-${locale}-market.png`), fullPage: true, animations: 'disabled' });
   const one = await read(join(HERE, '..', '..', 'fixtures', 'clean', 'gen_v5_q.png'), 'result');
   check(one === texts.count(1), `${locale} visitor: "${one}"`, texts.count(1));
   const refused = await read(join(HERE, 'test', 'served.mjs'), 'error');
@@ -222,7 +252,7 @@ async function adminChecks(admin, locale, texts) {
   check(lead === say('Choose an image or take a photo of a QR code or a barcode. The image is read in your browser and is never uploaded.')
     && same(buttons.map((text) => text.trim()), [say('Choose an image'), say('Take a photo')]) && credit === creditOf(texts),
   `${locale} editor: the block shows itself as on the page`, { lead, buttons, credit });
-  check(lines === (locale === 'ja' ? 'auto-phrase' : 'normal'), `${locale} editor: where the lines break`, lines);
+  check(lines === breaksOf(locale), `${locale} editor: where the lines break`, lines);
   for (const text of ['Scanner', 'Reading mode chosen first', 'Visitors can change it under the results.',
     'Show the full report', 'A section under the results, with the complete JSON report of the last scan.',
     'Show a credit line', 'A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.']) {

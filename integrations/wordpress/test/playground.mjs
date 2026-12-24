@@ -269,8 +269,11 @@ try {
   // -------------------------------------------------------------- sign in
   // Playground's administrator account.
   await adminTab(`${base}/wp-login.php`);
-  await page.locator('#user_login').fill('admin');
-  await page.locator('#user_pass').fill('password');
+  // WordPress moves the cursor to the first field a moment later, and would take a typed password there.
+  await page.evaluate(() => {
+    document.querySelector('#user_login').value = 'admin';
+    document.querySelector('#user_pass').value = 'password';
+  });
   await page.locator('#wp-submit').click();
   // The dashboard is enough once it is there: its news boxes can hold the page's load event.
   await page.waitForURL(/\/wp-admin\/?$/, { waitUntil: 'commit' });

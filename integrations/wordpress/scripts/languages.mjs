@@ -10,7 +10,8 @@
 //   blockDescription   the description in the block editor
 //   keywords           the block's search words, as many as in block.json
 //   texts              every other string: the English text, then its translation; a string with a
-//                      plural has the list of its forms
+//                      plural has the list of its forms. A form that answers for one number only may
+//                      write it in words, without the placeholder: "one code" in Hebrew
 // The build reads the strings out of the PHP and JavaScript sources, so a string that is missing,
 // left over or without one of its placeholders stops it.
 //
@@ -36,8 +37,9 @@ const WORDPRESS_GUIDES = {
 const DEFAULT_REGIONS = {
   ar: 'ar-SA', en: 'en-US', es: 'es-MX', fr: 'fr-FR', pt: 'pt-PT', ru: 'ru-RU', zh: 'zh-CN',
 };
-// WordPress writes Norwegian as nb_NO and nn_NO, the site as no-NO.
-const OTHER_NAMES = { nb: 'no', nn: 'no' };
+// WordPress writes Norwegian as nb_NO and nn_NO, the site as no-NO, and gives Moroccan Arabic a
+// name of its own.
+const OTHER_NAMES = { nb: 'no', nn: 'no', ary: 'ar' };
 
 function fail(message) {
   throw new Error(`languages: ${message}`);
@@ -48,6 +50,16 @@ const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 /** The placeholders of a text, sorted: "%s", "%1$s". */
 export function placeholders(text) {
   return (text.match(/%(?:\d+\$)?[sd]/g) ?? []).sort();
+}
+
+/** The form a plural rule gives a number: 0 for the first. */
+export function pluralForm(rule, number) {
+  const [, count, expression] = /^nplurals=(\d); plural=([n\d\s%=!<>&|?:()]+);$/.exec(rule) ?? [];
+  if (!expression) fail(`"${rule}" is not a plural rule`);
+  // The rule is a C expression, and JavaScript reads the ones that pass this test in the same way.
+  const form = Number(new Function('n', `return ${expression};`)(number));
+  if (!(form >= 0 && form < count)) fail(`"${rule}" gives ${number} the form ${form}`);
+  return form;
 }
 
 /** The strings of the sources: a Map of the English text to its plural, or to null. */
@@ -85,8 +97,10 @@ export function readLanguage(locale, root = HERE, strings = sourceStrings(root))
   const block = readJson(join(root, 'plugin/src/scanner/block.json'));
   const problem = (text) => fail(`${locale}: ${text}`);
   if (!/^[a-z]{2,3}(_[A-Z]{2})?(_[a-z0-9]+)?$/.test(locale)) problem('is not a WordPress locale');
-  const forms = /^nplurals=(\d); plural=[^;]+;$/.exec(language.plural ?? '');
-  if (!forms) problem('has no plural rule');
+  if (!language.plural) problem('has no plural rule');
+  // How many numbers each form answers for, up to 200.
+  const numbers = Array(Number(/^nplurals=(\d)/.exec(language.plural)?.[1] ?? 0)).fill(0);
+  for (let number = 0; number <= 200; number += 1) numbers[pluralForm(language.plural, number)] += 1;
   for (const field of ['title', 'pluginDescription', 'blockDescription']) {
     if (!language[field]?.trim()) problem(`has no ${field}`);
   }
@@ -97,12 +111,13 @@ export function readLanguage(locale, root = HERE, strings = sourceStrings(root))
     const translation = language.texts[text];
     if (!translation) problem(`"${text}" has no translation`);
     if (Array.isArray(translation) !== (plural !== null)) problem(`"${text}" needs ${plural ? 'the list of its plural forms' : 'one text'}`);
-    if (plural && translation.length !== Number(forms[1])) {
-      problem(`"${text}" has ${translation.length} plural forms, not ${forms[1]}`);
+    if (plural && translation.length !== numbers.length) {
+      problem(`"${text}" has ${translation.length} plural forms, not ${numbers.length}`);
     }
-    for (const form of plural ? translation : [translation]) {
+    for (const [index, form] of (plural ? translation : [translation]).entries()) {
       if (!form.trim()) problem(`"${text}" has no translation`);
-      if (String(placeholders(form)) !== String(placeholders(text))) {
+      const inWords = plural && numbers[index] === 1 && placeholders(form).length === 0;
+      if (!inWords && String(placeholders(form)) !== String(placeholders(text))) {
         problem(`"${form}" needs the placeholders ${placeholders(text).join(' ') || '(none)'} of "${text}"`);
       }
     }

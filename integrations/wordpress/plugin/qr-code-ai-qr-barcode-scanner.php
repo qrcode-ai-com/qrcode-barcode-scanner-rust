@@ -45,8 +45,9 @@ function qrcode_barcode_scanner_register() {
 		array(),
 		QRCODE_BARCODE_SCANNER_VERSION
 	);
-	// Japanese has no spaces: where the browser can, a line ends between phrases, not inside a word.
-	wp_add_inline_style( 'qrcode-barcode-scanner', '.qrbs:lang(ja){word-break:auto-phrase}' );
+	// Browsers break Japanese and Korean lines inside words. Japanese has no spaces, so its lines end
+	// between phrases where the browser can; the lines of Korean end at its spaces.
+	wp_add_inline_style( 'qrcode-barcode-scanner', '.qrbs:lang(ja){word-break:auto-phrase}.qrbs:lang(ko){word-break:keep-all}' );
 	register_block_type( __DIR__ . '/build/scanner' );
 	add_shortcode( 'qrcode_barcode_scanner', 'qrcode_barcode_scanner_shortcode' );
 }

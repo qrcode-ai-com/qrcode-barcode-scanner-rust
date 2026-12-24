@@ -16,8 +16,8 @@ The plugin was approved on WordPress.org as **QR Code AI – QR & Barcode Scanne
    npm run svn
    ```
 
-   `npm run test:wordpress` needs Docker. It installs the zip on a new WordPress site, in French and
-   in Japanese, and reads a code there as a visitor.
+   `npm run test:wordpress` needs Docker. It installs the zip on a new WordPress site, in Polish,
+   Japanese, Korean, Arabic and Hebrew, and reads one, two and five codes there as a visitor.
 
 3. See what the upload would change. This needs Docker, no account, and sends nothing:
 
@@ -66,19 +66,20 @@ The directory shows a reader the pictures of their own language when they exist.
 full locale first (`screenshot-1-pt_BR.png`), then for its language (`screenshot-1-fr.png`), then
 takes the English picture. [How the names work](https://developer.wordpress.org/plugins/wordpress-org/plugin-assets/)
 
-| Language | Locale of the scripts | Ending |
-| --- | --- | --- |
-| French | `fr_FR` | `fr` |
-| German | `de_DE` | `de` |
-| Spanish of Spain | `es_ES` | `es_ES` |
-| Spanish of Latin America | `es_MX` | `es` |
-| Brazilian Portuguese | `pt_BR` | `pt_BR` |
-| Italian | `it_IT` | `it` |
-| Japanese | `ja` | `ja` |
+The plugin speaks 38 languages, and 42 sets of pictures cover them. The ending is the language, the
+first part of the locale, except for the regions that have a set of their own:
 
-The words of the three sites and of the banner are in [scripts/sites.json](scripts/sites.json).
-WordPress, the plugin and the site speak the language of the locale; the photographs come from a
-folder with its own `scenes.json`, whose labels are in that language:
+| Set | Endings |
+| --- | --- |
+| A language | `af`, `ar`, `bg`, `ca`, `cs`, `da`, `de`, `el`, `es`, `fi`, `fr`, `he`, `hi`, `hu`, `id`, `is`, `it`, `ja`, `ko`, `lt`, `ms`, `nb`, `nl`, `pl`, `pt`, `ro`, `ru`, `sk`, `sl`, `sr`, `sv`, `ta`, `th`, `tr`, `uk`, `vi` |
+| A region | `es_ES`, `fr_CA`, `pt_BR`, `zh_CN`, `zh_HK`, `zh_TW` |
+
+`es` is the Spanish of Latin America, made in the locale `es_MX`, and `pt` the Portuguese of Portugal.
+
+The words and the colours of the three sites, and the title of the banner, are in
+[scripts/sites.json](scripts/sites.json). WordPress, the plugin and the site speak the language of
+the locale; the photographs come from a folder with its own `scenes.json`, whose labels are in that
+language and whose codes open the site in that language:
 
 ```sh
 node scripts/screenshots.mjs --locale fr_FR --scenes FOLDER --out build/screenshots/fr_FR
@@ -86,9 +87,20 @@ node scripts/artwork.mjs --locale fr_FR --scenes FOLDER --out build/screenshots/
 npm run assets -- --screenshots build/screenshots/fr_FR
 ```
 
-A language comes with its two banners and its three screenshots, or not at all: `npm test` refuses
-an incomplete set. Do not add a copy of an English picture under another name, the directory
-already falls back to it.
+The last command makes the pictures about three times lighter with [pngquant](https://pngquant.org),
+then reads their codes with the scanner: a picture is refused when a code no longer reads.
+`npm run assets -- --read` reads again every picture of `directory-assets/`. Look at each picture
+yourself too, above all where a title wraps.
+
+Playground takes a few minutes for each language. For many of them, use one WordPress in Docker:
+`npm run test:wordpress -- --keep` leaves it running and says what to remove afterwards. Set its
+language in the settings, then add `--site http://127.0.0.1:8930` to the first command.
+
+To add a language, translate its texts first ([README.md](README.md#add-a-language)), then add its
+sites to `scripts/sites.json`. Take the colours of a page from its photograph: the panel around the
+QR code of the label for the page, the centre of its corners for the buttons. A language comes with
+its two banners and its three screenshots, or not at all: `npm test` refuses an incomplete set. Do
+not add a copy of an English picture under another name, the directory already falls back to it.
 
 ## Rules to keep
 

@@ -28,7 +28,9 @@ The plugin is made by [QR Code AI](https://qrcode-ai.com/en-US), which creates a
 
 = In the language of your site =
 
-The scanner, its messages and the block settings follow the language of your WordPress site: English, French, German, Spanish, Brazilian Portuguese, Italian and Japanese. German comes with du and with Sie, Spanish with the words of Spain and of Latin America.
+The scanner, its messages and the block settings follow the language of your WordPress site, in 38 languages: English, French, German, Spanish, Portuguese, Italian, Dutch, Catalan, Danish, Swedish, Norwegian, Finnish, Icelandic, Polish, Czech, Slovak, Slovenian, Hungarian, Romanian, Bulgarian, Serbian, Greek, Lithuanian, Ukrainian, Russian, Turkish, Hebrew, Arabic, Hindi, Tamil, Thai, Vietnamese, Indonesian, Malay, Chinese, Korean, Japanese and Afrikaans.
+
+German comes with du and with Sie, Spanish with the words of Spain and of Latin America, Portuguese with the ones of Brazil and of Portugal, Chinese in its simplified and its traditional script. Arabic and Hebrew pages read from right to left, and a link found in a code keeps its own direction.
 
 A site in another language shows the English texts until volunteers complete its translation on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/qr-code-ai-qr-barcode-scanner/). A translation from there always comes first.
 
@@ -118,6 +120,10 @@ Nothing. It creates no option, no table and no file.
 
 == Changelog ==
 
+= 0.1.6 =
+* The scanner speaks 31 more languages, 38 with English: from Afrikaans and Arabic to Ukrainian and Vietnamese, on the page and in the editor. Portuguese now has the words of Portugal too.
+* Numbers of codes are counted as each language counts them.
+
 = 0.1.5 =
 * The scanner speaks the language of your site: French, German, Spanish, Brazilian Portuguese, Italian and Japanese, on the page and in the editor.
 * The links of the credit line open the pages of QR Code AI in that language. The line also links the home page and the free phone app.
@@ -127,6 +133,9 @@ Nothing. It creates no option, no table and no file.
 * First public release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.14.0.
 
 == Upgrade Notice ==
+
+= 0.1.6 =
+The scanner now speaks 38 languages, with the words and the numbers each of them uses.
 
 = 0.1.5 =
 The scanner now speaks the language of your site: French, German, Spanish, Brazilian Portuguese, Italian and Japanese join English.

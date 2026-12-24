@@ -11,7 +11,7 @@ import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { readZip, writeZip } from '../scripts/bytes.mjs';
 import { SLUG, checkVersions, headers, scannerPackage } from '../scripts/build.mjs';
-import { ASSETS, BLUEPRINT, SCREENSHOTS, TRANSLATED, assetProblems } from '../scripts/directory-assets.mjs';
+import { ASSETS, BLUEPRINT, SCREENSHOTS, TRANSLATED, assetProblems, codeProblems } from '../scripts/directory-assets.mjs';
 import { EXPECTED_FILES, inspectPlugin } from '../scripts/inspect.mjs';
 import { svnTree } from '../scripts/svn-tree.mjs';
 import {
@@ -193,7 +193,9 @@ test('the directory folder is complete, and each readme caption has its screensh
 });
 
 test('the pictures of another language come whole, under the names the directory looks for', () => {
-  assert.deepEqual([...TRANSLATED.keys()].sort(), ['de', 'es', 'es_ES', 'fr', 'it', 'ja', 'pt_BR']);
+  assert.deepEqual([...TRANSLATED.keys()].sort(), ['af', 'ar', 'bg', 'ca', 'cs', 'da', 'de', 'el', 'es', 'es_ES', 'fi',
+    'fr', 'fr_CA', 'he', 'hi', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt_BR', 'ro',
+    'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'th', 'tr', 'uk', 'vi', 'zh_CN', 'zh_HK', 'zh_TW']);
   const copy = mkdtempSync(join(tmpdir(), 'qrbs-assets-'));
   const [last, ...others] = TRANSLATED.get('pt_BR').toReversed();
   // Start without the committed pictures of that language.
@@ -207,6 +209,14 @@ test('the pictures of another language come whole, under the names the directory
   assert.deepEqual(assetProblems(copy), []);
   cpSync(own(last), join(copy, 'banner-772x250-pt_BR.png'));
   assert.deepEqual(assetProblems(copy), ['banner-772x250-pt_BR.png is 780x1600']);
+});
+
+test('the codes of a localized picture open the site in its language', async () => {
+  assert.deepEqual(await codeProblems(['banner-1544x500-pt_BR.png']), []);
+  const copy = mkdtempSync(join(tmpdir(), 'qrbs-codes-'));
+  cpSync(join(ASSETS, 'banner-1544x500-fr.png'), join(copy, 'banner-1544x500-de.png'));
+  assert.deepEqual(await codeProblems(['banner-1544x500-de.png'], copy),
+    ['banner-1544x500-de.png reads as code128 STOCK-4827, qr_code https://qrcode-ai.com/fr-FR']);
 });
 
 test('the live preview installs this plugin and opens a page with the block', () => {
