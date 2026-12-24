@@ -42,8 +42,8 @@ Tra parentesi c’è il nome usato dall’API.
 - **`not found`**: nessun codice contiene esattamente il testo atteso. Confronta ogni carattere, comprese le maiuscole e la barra alla fine di un indirizzo.
 - **`missing from image 2`**: in un batch ogni immagine deve contenere il testo atteso. Il nodo indica il numero di quelle in cui manca.
 
-## Creare un codice o scansionare senza ComfyUI
+## Guide e altri strumenti
 
 Per provare con un testo che conosci già, puoi [creare un QR code](https://qrcode-ai.com/it-IT/crea-qr-code) o usare il [generatore di codici a barre](https://qrcode-ai.com/it-IT/generatore-barcode). Per controllare un’immagine esportata, apri il [lettore QR code online](https://qrcode-ai.com/it-IT/lettore-qr-code) o il [lettore di codici a barre online](https://qrcode-ai.com/it-IT/lettore-codice-barre). Sul telefono, l’[app per leggere i QR code](https://qrcode-ai.com/it-IT/lettore-qr-code/app) e l’[app per i codici a barre](https://qrcode-ai.com/it-IT/lettore-codice-barre/app) funzionano anche offline.
 
-Le guide in italiano spiegano come portare in altri strumenti la [lettura dei QR code](https://qrcode-ai.com/it-IT/lettore-qr-code/integrations) e la [lettura dei codici a barre](https://qrcode-ai.com/it-IT/lettore-codice-barre/integrations). Questo nodo è realizzato da [QR Code AI](https://qrcode-ai.com/it-IT).
+A questo nodo sono dedicate due guide, con l’installazione, un esempio e le domande più frequenti: una per [leggere i QR code in ComfyUI](https://qrcode-ai.com/it-IT/lettore-qr-code/integrations/comfyui), l’altra per [leggere i codici a barre in ComfyUI](https://qrcode-ai.com/it-IT/lettore-codice-barre/integrations/comfyui). Il nodo è realizzato da [QR Code AI](https://qrcode-ai.com/it-IT).

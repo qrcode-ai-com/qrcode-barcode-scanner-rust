@@ -42,8 +42,8 @@ Le nom entre parenthèses est celui que l’API utilise.
 - **`not found`** : aucun code ne porte exactement le texte attendu. Comparez chaque caractère, y compris les majuscules et la barre oblique à la fin d’une adresse.
 - **`missing from image 2`** : dans un lot, chaque image doit contenir le texte attendu. Le nœud donne le numéro de celles où il manque.
 
-## Créer un code ou scanner sans ComfyUI
+## Guides et autres outils
 
 Pour essayer avec un texte que vous connaissez, vous pouvez [créer un QR code](https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code) ou passer par le [générateur de codes-barres](https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres). Pour relire une image exportée, ouvrez le [scanner QR code en ligne](https://qrcode-ai.com/fr-FR/scanner-qr-code) ou le [lecteur de code-barres en ligne](https://qrcode-ai.com/fr-FR/scanner-code-barres). Sur téléphone, l’[application pour scanner un QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app) et l’[application pour les codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/app) marchent sans connexion.
 
-Des guides en français expliquent comment ajouter la [lecture des QR codes](https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations) et la [lecture des codes-barres](https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations) à d’autres outils. Ce nœud est fait par [QR Code AI](https://qrcode-ai.com/fr-FR).
+Deux guides présentent ce nœud plus en détail, de l’installation aux questions courantes : l’un pour [scanner un QR code dans ComfyUI](https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations/comfyui), l’autre pour [scanner un code-barres dans ComfyUI](https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations/comfyui). Le nœud est fait par [QR Code AI](https://qrcode-ai.com/fr-FR).

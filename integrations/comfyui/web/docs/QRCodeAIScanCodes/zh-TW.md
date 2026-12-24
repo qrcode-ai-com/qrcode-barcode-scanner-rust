@@ -42,8 +42,8 @@ expected 'STOCK-4827': found
 - **`not found`**：沒有任何碼的內容與預期文字完全相同。請逐字比對，包括大寫字母與網址結尾的斜線。
 - **`missing from image 2`**：在一個批次中，每張圖片都必須包含預期文字。節點會列出缺少該文字的圖片編號。
 
-## 製作碼，或不用 ComfyUI 掃描
+## 指南與其他工具
 
 想用已知的內容測試，可以[製作 QR Code](https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8)，或使用[條碼產生器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8)。想檢查匯出的圖片，請開啟[線上 QR Code 掃描器](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8)或[線上條碼掃描器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8)。在手機上，[QR Code 掃描器 App](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app) 與[條碼掃描器 App](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app) 離線也能使用。
 
-繁體中文指南說明如何在其他軟體中加入 [QR Code 讀取](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations)與[條碼讀取](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations)功能。這個節點由 [QR Code AI](https://qrcode-ai.com/zh-TW) 製作。
+想進一步了解這個節點，請看兩篇指南：[ComfyUI QR Code 掃描器節點](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations/comfyui)和[ComfyUI 條碼掃描器節點](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations/comfyui)，內容包括安裝、範例與常見問題。這個節點由 [QR Code AI](https://qrcode-ai.com/zh-TW) 製作。

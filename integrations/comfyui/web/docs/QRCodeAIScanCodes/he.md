@@ -61,10 +61,10 @@ expected 'STOCK-4827': found
 
 <span dir="ltr">`missing from image 2`</span>: באצווה, הטקסט הצפוי צריך להופיע בכל תמונה. הצומת מציג את מספרי התמונות שבהן הוא חסר.
 
-## ליצור קוד או לסרוק בלי ComfyUI
+## מדריכים וכלים נוספים
 
 כדי לנסות עם טקסט שאתם מכירים אפשר [ליצור קוד QR](https://qrcode-ai.com/he-IL/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%95%D7%93-qr) או להשתמש [במחולל הברקודים](https://qrcode-ai.com/he-IL/yetsirat-barkod-lamutsar). כדי לבדוק תמונה שייצאתם, פתחו את [סורק קודי ה־QR אונליין](https://qrcode-ai.com/he-IL/sorek-qr-code) או את [סורק הברקוד אונליין](https://qrcode-ai.com/he-IL/sorek-barkod). בטלפון, [האפליקציה לסריקת קודי QR](https://qrcode-ai.com/he-IL/sorek-qr-code/app) ו[האפליקציה לסריקת ברקוד](https://qrcode-ai.com/he-IL/sorek-barkod/app) עובדות גם בלי אינטרנט.
 
-מדריכים בעברית מסבירים איך להוסיף [קריאת קודי QR](https://qrcode-ai.com/he-IL/sorek-qr-code/integrations) ו[קריאת ברקודים](https://qrcode-ai.com/he-IL/sorek-barkod/integrations) לכלים אחרים. את הצומת הזה מפתחים ב־[QR Code AI](https://qrcode-ai.com/he-IL).
+לצומת הזה יש שני מדריכים, עם התקנה, דוגמה ושאלות נפוצות: האחד על [סריקת קודי QR ב־ComfyUI](https://qrcode-ai.com/he-IL/sorek-qr-code/integrations/comfyui) והשני על [סריקת ברקודים ב־ComfyUI](https://qrcode-ai.com/he-IL/sorek-barkod/integrations/comfyui). את הצומת מפתחים ב־[QR Code AI](https://qrcode-ai.com/he-IL).
 
 </div>

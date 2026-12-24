@@ -61,10 +61,10 @@ expected 'STOCK-4827': found
 
 <span dir="ltr">`missing from image 2`</span>: في الدفعة يجب أن تحتوي كل صورة على النص المتوقع. تعرض العقدة أرقام الصور التي ينقصها.
 
-## أنشئ رمزًا، أو امسح من غير ComfyUI
+## أدلة وأدوات أخرى
 
 للتجربة بنص تعرفه يمكنك [إنشاء رمز QR](https://qrcode-ai.com/ar-AE/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF) أو [عمل باركود](https://qrcode-ai.com/ar-AE/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA). ولفحص صورة صدّرتها افتح [ماسح رمز QR أونلاين](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr) أو [ماسح الباركود أونلاين](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF). وعلى الهاتف يعمل [تطبيق قارئ رمز QR](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/app) و[تطبيق قارئ الباركود](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/app) من غير إنترنت.
 
-وتشرح الأدلة العربية كيف تضيف [قراءة رموز QR](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations) و[قراءة الباركود](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/integrations) إلى برامج أخرى. هذه العقدة من إعداد [QR Code AI](https://qrcode-ai.com/ar-AE).
+لهذه العقدة دليلان يشرحان التثبيت ومثالًا عمليًا والأسئلة الشائعة: الأول عن [قراءة رموز QR في ComfyUI](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations/comfyui)، والثاني عن [قراءة الباركود في ComfyUI](https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/integrations/comfyui). هذه العقدة من إعداد [QR Code AI](https://qrcode-ai.com/ar-AE).
 
 </div>

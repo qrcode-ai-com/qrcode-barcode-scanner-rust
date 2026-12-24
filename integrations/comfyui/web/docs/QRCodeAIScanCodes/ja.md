@@ -42,8 +42,8 @@ expected 'STOCK-4827': found
 - **`not found`**：期待するテキストと完全に一致するコードがありません。大文字と小文字や、アドレスの末尾のスラッシュまで、1文字ずつ比べてください。
 - **`missing from image 2`**：バッチでは、すべての画像に期待するテキストが必要です。見つからなかった画像の番号が表示されます。
 
-## コードを作る、ComfyUIを使わずに読み取る
+## ガイドとほかのツール
 
 内容がわかっているコードで試すには、[QRコード作成](https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)や[バーコード作成](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90)のページが便利です。書き出した画像は、[オンラインのQRコード読み取り](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)や[オンラインのバーコードリーダー](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)でも確認できます。スマートフォンでは、[QRコード読み取りアプリ](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)と[バーコードリーダーアプリ](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app)がオフラインでも使えます。
 
-ほかのツールに組み込む手順は、日本語の[QRコード読み取りの連携ガイド](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)と[バーコード読み取りの連携ガイド](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations)で紹介しています。このノードは[QR Code AI](https://qrcode-ai.com/ja-JP)が開発しています。
+このノードの使い方は、[ComfyUI QRコード読み取りノードのガイド](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/comfyui)と[ComfyUI バーコード読み取りノードのガイド](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations/comfyui)でくわしく紹介しています。導入手順、試し方、よくある質問も載っています。開発元は[QR Code AI](https://qrcode-ai.com/ja-JP)です。

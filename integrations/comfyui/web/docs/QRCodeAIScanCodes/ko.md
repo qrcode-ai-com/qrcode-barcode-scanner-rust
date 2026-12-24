@@ -42,8 +42,8 @@ expected 'STOCK-4827': found
 - **`not found`**: 예상 텍스트와 정확히 같은 코드가 없습니다. 대문자와 주소 끝의 슬래시까지 한 글자씩 비교해 보세요.
 - **`missing from image 2`**: 배치에서는 모든 이미지에 예상 텍스트가 있어야 합니다. 노드가 텍스트가 없는 이미지의 번호를 알려 줍니다.
 
-## 코드 만들기, ComfyUI 없이 스캔하기
+## 가이드와 다른 도구
 
 내용을 아는 코드로 시험하려면 [QR코드 만들기](https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0)나 [바코드 생성기](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0)를 이용하세요. 내보낸 이미지는 [온라인 QR코드 스캐너](https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88)나 [온라인 바코드 스캐너](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88)에서도 확인할 수 있습니다. 휴대폰에서는 [QR코드 스캐너 앱](https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app)과 [바코드 스캐너 앱](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app)이 인터넷 없이도 작동합니다.
 
-다른 프로그램에 [QR코드 읽기 기능](https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations)과 [바코드 읽기 기능](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations)을 넣는 방법은 한국어 가이드에 있습니다. 이 노드는 [QR Code AI](https://qrcode-ai.com/ko-KR)에서 만듭니다.
+이 노드를 더 자세히 알아보려면 [ComfyUI QR코드 스캐너 노드 가이드](https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations/comfyui)와 [ComfyUI 바코드 스캐너 노드 가이드](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations/comfyui)를 참고하세요. 설치 방법, 예제, 자주 묻는 질문이 담겨 있습니다. 이 노드는 [QR Code AI](https://qrcode-ai.com/ko-KR)에서 만듭니다.

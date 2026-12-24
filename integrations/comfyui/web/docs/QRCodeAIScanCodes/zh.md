@@ -42,8 +42,8 @@ expected 'STOCK-4827': found
 - **`not found`**：没有任何码的内容与预期文本完全相同。请逐个字符比对，包括大写字母和网址末尾的斜杠。
 - **`missing from image 2`**：在一个批次中，每张图像都必须包含预期文本。节点会列出缺少该文本的图像编号。
 
-## 制作码，或不用 ComfyUI 扫码
+## 指南和其他工具
 
 想用已知的内容测试，可以[制作二维码](https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8)，或使用[条形码生成器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi)。想检查导出的图像，请打开[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)。在手机上，[二维码扫描器 App](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app) 和[条形码扫描器 App](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app) 离线也能用。
 
-简体中文指南介绍如何在其他软件中加入[二维码读取](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations)和[条形码读取](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations)功能。这个节点由 [QR Code AI](https://qrcode-ai.com/zh-CN) 制作。
+想进一步了解这个节点，请看两篇指南：[ComfyUI 二维码扫描器节点](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations/comfyui)和[ComfyUI 条形码扫描器节点](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations/comfyui)，内容包括安装、示例和常见问题。这个节点由 [QR Code AI](https://qrcode-ai.com/zh-CN) 制作。

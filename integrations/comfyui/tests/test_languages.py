@@ -28,6 +28,8 @@ REPOSITORY = NODE_ROOT.parents[1]
 SITE_PAGES = REPOSITORY / "scripts/site-pages.json"
 PHOTOGRAPHS = REPOSITORY / "docs/assets/scenes"
 HELP = NODE_ROOT / "web/docs" / NODE
+# Under each of the two scanners, the site has a guide to this node, in every language.
+GUIDE = "integrations/comfyui"
 
 
 def names_of(language):
@@ -119,6 +121,9 @@ def problems_in_help(language, names, page):
             found.append("a link leads to the pages of another country")
         if (len(pages), len(set(pages))) != (9, 9):
             found.append(f"{len(set(pages))} pages of QR Code AI are linked, not nine")
+        scanners = {link.removesuffix(f"/{GUIDE}") for link in pages if link.endswith(f"/{GUIDE}")}
+        if len(scanners) != 2 or not scanners < set(pages):
+            found.append("the guides to this node, one under each of the two scanners")
     elif pages != [f"{SITE}/en-US"]:
         found.append("a page without a site in its language links more than the home page")
     others = [link for link in links if not link.startswith(SITE)]
@@ -193,12 +198,27 @@ def test_the_result_box_speaks_the_same_languages():
     assert 'app.extensionManager?.setting?.get("Comfy.Locale")' in source
 
 
+def nine_pages(region):
+    """The nine pages a help page links in that country: its guides are those to this node."""
+    site = json.loads(SITE_PAGES.read_text(encoding="utf-8"))
+    assert GUIDE in site["under_each_scanner"]["in_every_language"]
+    pages = site["languages"][region]
+    return {**pages, "qr_guides": f"{pages['qr_scanner']}/{GUIDE}", "bc_guides": f"{pages['bc_scanner']}/{GUIDE}"}
+
+
 @pytest.mark.skipif(not SITE_PAGES.is_file(), reason="the list of pages is in the scanner repository")
 @pytest.mark.parametrize("language", [language for language in LANGUAGES if REGIONS[language]])
 def test_the_nine_links_are_the_pages_of_that_country(language):
-    pages = json.loads(SITE_PAGES.read_text(encoding="utf-8"))["languages"][REGIONS[language]]
     linked = re.findall(rf"\]\(({SITE}[^)\s]*)\)", help_of(language))
-    assert sorted(linked) == sorted(pages.values())
+    assert sorted(linked) == sorted(nine_pages(REGIONS[language]).values())
+
+
+@pytest.mark.skipif(not SITE_PAGES.is_file(), reason="the list of pages is in the scanner repository")
+@pytest.mark.parametrize("page", ["README.md", f"web/docs/{NODE}.md"])
+def test_an_english_page_links_the_english_guides_to_this_node(page):
+    text, pages = (NODE_ROOT / page).read_text(encoding="utf-8"), nine_pages("en-US")
+    assert set(re.findall(rf"\]\(({SITE}[^)\s]*/integrations[^)\s]*)\)", text)) == {pages["qr_guides"], pages["bc_guides"]}
+    assert not re.search(rf"{SITE}/(?!en-US\b)", text)
 
 
 @pytest.mark.skipif(not PHOTOGRAPHS.is_dir(), reason="the photographs are in the scanner repository")
@@ -247,6 +267,8 @@ def test_a_fault_in_the_names_is_found(node, display_name, path, value, message)
 @pytest.mark.parametrize("language, old, new, message", [
     ("fr", "https://qrcode-ai.com/fr-FR/scanner-qr-code/app", "https://qrcode-ai.com/fr-CA/scanner-qr-code/app", "another country"),
     ("fr", "https://qrcode-ai.com/fr-FR/scanner-qr-code/app", "https://qrcode-ai.com/fr-FR", "not nine"),
+    ("fr", "/scanner-qr-code/integrations/comfyui)", "/scanner-qr-code/integrations)", "guides to this node"),
+    ("ja", "/integrations/comfyui)", "/integrations/n8n)", "guides to this node"),
     ("fr", "**texte attendu** (`expected_text`)<br>", "**texte voulu** (`expected_text`)<br>", "expected_text"),
     ("fr", "`budget_ms`", "`budget`", "budget_ms"),
     ("fr", "expected 'STOCK-4827': found", "attendu 'STOCK-4827' : trouvé", "two lines"),

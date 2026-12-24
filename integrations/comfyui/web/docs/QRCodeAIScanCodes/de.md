@@ -42,8 +42,8 @@ In Klammern steht der Name, den die API verwendet.
 - **`not found`**: Kein Code enthält genau den erwarteten Text. Vergleichen Sie jedes Zeichen, auch Großbuchstaben und den Schrägstrich am Ende einer Adresse.
 - **`missing from image 2`**: In einem Batch muss jedes Bild den erwarteten Text enthalten. Der Node nennt die Nummern der Bilder, in denen er fehlt.
 
-## Codes erstellen oder ohne ComfyUI scannen
+## Anleitungen und weitere Werkzeuge
 
 Zum Testen mit einem bekannten Text gibt es den [QR-Code-Generator](https://qrcode-ai.com/de-DE/qr-code-generator) und den [Barcode-Generator](https://qrcode-ai.com/de-DE/barcode-generator). Ein exportiertes Bild prüfen Sie im [QR-Code-Scanner im Browser](https://qrcode-ai.com/de-DE/qr-code-scanner) oder im [Online-Barcode-Scanner](https://qrcode-ai.com/de-DE/barcode-scanner). Auf dem Smartphone funktionieren die [App zum QR-Code-Scannen](https://qrcode-ai.com/de-DE/qr-code-scanner/app) und die [Barcode-Scanner-App](https://qrcode-ai.com/de-DE/barcode-scanner/app) auch offline.
 
-Wie Sie das Lesen in andere Programme einbauen, erklären die deutschen Anleitungen für [QR-Codes](https://qrcode-ai.com/de-DE/qr-code-scanner/integrations) und für [Barcodes](https://qrcode-ai.com/de-DE/barcode-scanner/integrations). Dieser Node kommt von [QR Code AI](https://qrcode-ai.com/de-DE).
+Zu diesem Node gibt es zwei Anleitungen, von der Installation bis zu häufigen Fragen: eine zum [QR-Code-Scanner-Node für ComfyUI](https://qrcode-ai.com/de-DE/qr-code-scanner/integrations/comfyui) und eine zum [Barcode-Scanner-Node für ComfyUI](https://qrcode-ai.com/de-DE/barcode-scanner/integrations/comfyui). Der Node kommt von [QR Code AI](https://qrcode-ai.com/de-DE).

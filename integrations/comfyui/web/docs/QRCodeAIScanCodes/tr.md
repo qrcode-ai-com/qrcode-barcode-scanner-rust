@@ -42,8 +42,8 @@ Parantez içindeki ad, API’de kullanılan addır.
 - **`not found`**: hiçbir kod beklenen metni birebir taşımıyor. Büyük harfler ve adresin sonundaki eğik çizgi dahil her karakteri karşılaştırın.
 - **`missing from image 2`**: bir grupta her görüntüde beklenen metin bulunmalıdır. Düğüm, metnin eksik olduğu görüntülerin numarasını yazar.
 
-## Kod oluşturun veya ComfyUI olmadan tarayın
+## Kılavuzlar ve diğer araçlar
 
 Bildiğiniz bir metinle denemek için [QR kod oluşturabilir](https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma) ya da [barkod oluşturma sayfasını](https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma) kullanabilirsiniz. Dışa aktardığınız bir görüntüyü kontrol etmek için [online QR kod okuyucuyu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) veya [online barkod okuyucuyu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) açın. Telefonda [QR kod okuyucu uygulaması](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app) ve [barkod okuyucu uygulaması](https://qrcode-ai.com/tr-TR/barkod-okuyucu/app) internet olmadan da çalışır.
 
-Türkçe kılavuzlar, [QR kod okumayı](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations) ve [barkod okumayı](https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations) başka programlara nasıl ekleyeceğinizi anlatır. Bu düğümü [QR Code AI](https://qrcode-ai.com/tr-TR) geliştirdi.
+Bu düğüm için kurulumu, bir örneği ve sık sorulan soruları içeren iki kılavuz var: biri [ComfyUI’da QR kod okuma](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations/comfyui), diğeri [ComfyUI’da barkod okuma](https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations/comfyui) üzerine. Düğümü [QR Code AI](https://qrcode-ai.com/tr-TR) geliştirdi.
