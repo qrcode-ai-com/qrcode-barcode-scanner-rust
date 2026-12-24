@@ -66,7 +66,7 @@ const fn v(total: usize, apat: [usize; 7], ecc: [(usize, usize, usize); 4]) -> V
 /// per EC level in FORMAT-BITS order `[M, L, H, Q]` (matching rqrr's
 /// `ecc_level`). Index = version, entry 0 is a zero sentinel.
 #[rustfmt::skip]
-pub(super) const VERSIONS: [VersionDb; 41] = [
+pub(super) static VERSIONS: [VersionDb; 41] = [
     v(0, [0,0,0,0,0,0,0], [(0,0,0),(0,0,0),(0,0,0),(0,0,0)]),
     v(26, [0,0,0,0,0,0,0], [(26,16,1),(26,19,1),(26,9,1),(26,13,1)]),
     v(44, [6,18,0,0,0,0,0], [(44,28,1),(44,34,1),(44,16,1),(44,22,1)]),
@@ -109,6 +109,16 @@ pub(super) const VERSIONS: [VersionDb; 41] = [
     v(3532, [6,26,54,82,110,138,166], [(75,47,40),(147,117,20),(45,15,10),(54,24,43)]),
     v(3706, [6,30,58,86,114,142,170], [(75,47,18),(148,118,19),(45,15,20),(54,24,34)]),
 ];
+
+/// The rows, and columns, of the alignment pattern centers of `version`:
+/// none in a version 1, nor for a number that is no version.
+#[cfg(feature = "engine-rqrr")]
+pub(crate) fn alignment_centers(version: usize) -> &'static [usize] {
+    VERSIONS.get(version).map_or(&[], |db| {
+        let held = db.apat.iter().take_while(|&&center| center != 0).count();
+        &db.apat[..held]
+    })
+}
 
 /// Format-bits index for the table lookup (M=0 · L=1 · H=2 · Q=3).
 pub(crate) fn format_bits_index(ec: EcLevel) -> usize {

@@ -40,7 +40,8 @@ reading "NO" on valid product output is the documented trap.
   the image are bounded by the input limits (§ Anti-DoS limits), not by
   the budget.
 - Granularity is the ATTEMPT/CELL: an in-flight engine call is not
-  interruptible (which is why engine inputs are size-capped — see Limits).
+  interruptible (which is why engine inputs are size-capped — see Limits —
+  and why the search for QR Code grids is bounded, below).
 - Override per call: Rust `ScanProfile::Custom(config)` ·
   CLI `--budget-ms` · Node `budgetMs` ·
   WASM `budget_ms` (positional arg #5 of `scan_image`, #5 of `scan_frame`) ·
@@ -80,7 +81,16 @@ reading "NO" on valid product output is the documented trap.
   decoding (at most 4 per attempt, and once more at the end of the walk),
   the re-read (at most 16 per scan, the margin re-read among them: versions
   1 and 2 only, at most 12 format probes) — 07-pipeline.md property 6 —
-  the confirmation decode of a read the acceptance holds for
+  the search of an attempt's image for QR Code grids (at most 256 pixels
+  looked at for each pixel of the image while three finder patterns are
+  tried together, counted and not timed, so the same image gives the same
+  grids on every machine; past it the grids found so far are kept and the
+  other engine reads the same image: a sheet of 361 codes takes 174, a page
+  covered with patterns that belong to no code reaches it; beside one
+  pattern the 65,536 most even pairs of others are kept and tried, where a
+  sheet of 361 codes has 11,254 at most, which bounds the memory of the
+  search as well), the confirmation
+  decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, 07-pipeline.md
   § Acceptance), and the second lines of a UPC-E, EAN-8, EAN-13 or UPC-A
   read (at most four decodes of its symbology alone per read, each over a
@@ -231,7 +241,7 @@ for every surface (`RetailMode::from_name`).
 | `max_dimension` (px per side) | 10 000 | Rust `Limits` · Node `maxDimension` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_dimension` |
 | `max_pixels` (total) | 64 000 000 | Rust `Limits` · Node `maxPixels` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_pixels` |
 | `max_engine_side` (internal) | 2 048 | Rust `ScanConfig` only — engines NEVER see larger |
-| decoder allocation cap | `max_pixels × 8` bytes | automatic (decompression-bomb guard) |
+| decoder allocation cap | 8 bytes × the pixels the file states, + 3 × the file + 1 MiB | automatic (decompression-bomb guard) |
 | detections per report | 16 | fixed |
 | rescue candidates per scan | 4 | fixed |
 
@@ -244,6 +254,21 @@ Server guidance: lower `maxDimension`/`maxPixels` for untrusted uploads
 its default: `max_dimension: 0` and `max_pixels: 0` are refused with
 `QRS-006` before the input is read (§ Option domains). Leave a cap unset to
 keep its default.
+
+A file is opened in two readings. The first asks its size, and its decoder
+may hold three times the file and 1 MiB: a small file cannot unfold past
+that before the limits are asked. A PNG colour profile that would is passed
+over, and the picture opens without it. The second reads the pixels under
+the cap above: a GIF frame that takes more, larger than its page, is
+refused (`QRS-001`). So is a WebP whose picture says another size than the
+page or the frame that holds it, or comes after 1,024 other chunks, before
+the picture is read, and a PNG whose palette ends inside a colour. A
+decoder that panics refuses its picture the same way, and the panic does not
+reach the caller; a build whose panics abort, WebAssembly among them, stops
+there, for a decoder as for an engine (07-pipeline.md property 4). In all,
+the copies the scanner makes included, an opening holds up to 12 bytes a
+pixel, for four channels of 16 bits (10 for four channels of 8 bits), and up
+to 16 MiB more for a WebP: 768 MB at the default limits, 192 MB at 16M.
 
 ## Option domains (validated BEFORE the input)
 

@@ -4,7 +4,7 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
-## 0.14.2 — 2026-12-23
+## 0.14.2 — 2026-12-24
 
 ### Changed
 
@@ -35,7 +35,20 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The Flutter example opens on the market photo** and lists its five codes on one
   card, with the outline of each code drawn on the picture.
 
-The decoder, its reports and its scores are those of 0.14.1.
+### Fixed
+
+- **The search for the grids of QR codes is the scanner's own, and has a bound.** It
+  derives from rqrr, which still decodes each grid. It looks at a number of pixels that
+  the size of the image sets, the same on every machine, and keeps the grids it has
+  found.
+- **What opening a picture may hold follows from the file and from the pixels it
+  states.** A PNG whose palette ends inside a colour, and a WebP whose picture is not
+  the size of its page or its frame, are refused with `QRS-001`. The notes of the
+  release v0.14.2 on GitHub say more.
+- **Opening a picture holds up to 12 bytes a pixel, where it held up to 18.** The
+  decoded picture is let go before the planes the readers use are made.
+
+The reports and the scores of ordinary pictures are those of 0.14.1.
 
 ## 0.14.1 — 2026-12-22
 

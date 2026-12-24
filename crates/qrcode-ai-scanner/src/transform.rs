@@ -120,33 +120,7 @@ pub(crate) fn normalize_with(
             Ok(flatten_or_drop(data, width, height, alpha_background, true))
         }
         ImageInput::Encoded(bytes) => {
-            let reader = image::ImageReader::new(std::io::Cursor::new(bytes))
-                .with_guessed_format()
-                .map_err(|e| ScanError::InvalidImage {
-                    details: e.to_string(),
-                })?;
-            let (width, height) =
-                reader
-                    .into_dimensions()
-                    .map_err(|e| ScanError::InvalidImage {
-                        details: e.to_string(),
-                    })?;
-            validate_dims(width, height, limits)?;
-            let mut reader = image::ImageReader::new(std::io::Cursor::new(bytes))
-                .with_guessed_format()
-                .map_err(|e| ScanError::InvalidImage {
-                    details: e.to_string(),
-                })?;
-            // second wall behind the dimension probe: the decoder itself
-            // refuses allocations past our pixel budget (malformed headers)
-            let mut decode_limits = image::Limits::default();
-            decode_limits.max_image_width = Some(limits.max_dimension);
-            decode_limits.max_image_height = Some(limits.max_dimension);
-            decode_limits.max_alloc = Some(limits.max_pixels.saturating_mul(8));
-            reader.limits(decode_limits);
-            let img = reader.decode().map_err(|e| ScanError::InvalidImage {
-                details: e.to_string(),
-            })?;
+            let img = crate::encoded::decoded(bytes, limits)?;
             if alpha_background != AlphaBackground::None && img.color().has_alpha() {
                 // Borrow when the decoded image is already RGBA8 (the
                 // dominant PNG class) — only exotic variants (Rgba16,
@@ -156,16 +130,22 @@ pub(crate) fn normalize_with(
                 // by ±1 vs the historical conversion, and opaque bit-parity
                 // is contract.
                 let colored = img.color().has_color();
-                let converted;
-                let rgba = if let Some(borrowed) = img.as_rgba8() {
-                    borrowed
-                } else {
-                    converted = img.to_rgba8();
-                    &converted
-                };
+                let converted = img.as_rgba8().is_none().then(|| img.to_rgba8());
                 // early-exit routing test first: fully-opaque inputs (the
                 // common case) pay one alpha-byte scan, never the stats
-                if crate::alpha::has_transparency(rgba.as_raw()) {
+                let transparent = converted
+                    .as_ref()
+                    .or(img.as_rgba8())
+                    .is_some_and(|rgba| crate::alpha::has_transparency(rgba.as_raw()));
+                if transparent {
+                    // the planes are made of one copy: a picture that was
+                    // converted is let go before they are
+                    let rgba = if let Some(converted) = converted {
+                        drop(img);
+                        converted
+                    } else {
+                        img.into_rgba8()
+                    };
                     let stats = crate::alpha::content_stats(rgba.as_raw());
                     let (w, h) = (rgba.width(), rgba.height());
                     return Ok(flatten(

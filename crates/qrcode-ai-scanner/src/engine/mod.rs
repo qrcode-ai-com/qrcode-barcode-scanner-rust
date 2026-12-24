@@ -14,6 +14,8 @@ pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
 pub(crate) mod occurrence;
+#[cfg(feature = "engine-rqrr")]
+mod qr_grids;
 pub(crate) mod reconcile;
 #[cfg(feature = "engine-rqrr")]
 mod rqrr_engine;
@@ -283,7 +285,7 @@ impl RawDetection {
 }
 
 /// Run a closure with a panic boundary. `None` = the closure panicked.
-fn run_isolated<T>(f: impl FnOnce() -> T) -> Option<T> {
+pub(crate) fn run_isolated<T>(f: impl FnOnce() -> T) -> Option<T> {
     catch_unwind(AssertUnwindSafe(f)).ok()
 }
 

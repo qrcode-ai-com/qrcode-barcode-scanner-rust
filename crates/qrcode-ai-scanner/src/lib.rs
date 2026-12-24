@@ -58,6 +58,7 @@ compile_error!(
 
 mod alpha;
 mod capabilities;
+mod encoded;
 mod engine;
 mod error;
 use qrcode_ai_gs1 as gs1; // the GS1 layer: its own crate, `qrcode-ai-gs1`
