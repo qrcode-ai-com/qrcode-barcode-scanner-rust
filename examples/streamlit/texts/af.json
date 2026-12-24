@@ -8,7 +8,7 @@
   "samples": {
     "parcel": {
       "label": "Pakkie",
-      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ligte perske en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
+      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ’n ligte perskekleurige agtergrond en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
       "holds": "Die etiket van 'n pakkie nartjies en amandels. Die QR-kode maak die QR Code AI-webwerf oop, en die strepieskode bevat 'n voorraadnommer."
     },
     "concert": {
@@ -68,7 +68,7 @@
   "nothing_help": "Sien jy tog 'n kode? Die [vrae wat dikwels gevra word](questions) verduidelik hoekom 'n kode nie gelees word nie en hoe om die foto weer te neem.",
   "cut": "Die tydgrens het die skandering gestop, daar kan dus kodes ontbreek. Verhoog dit onder “{options}”.",
   "error_no_image": "Hierdie lêer is nie 'n beeld wat die skandeerder kan lees nie. Kies 'n PNG-, JPEG-, WebP- of GIF-lêer.",
-  "error_dimensions": "Die beeld is te groot. Die toepassing lees tot {side} pixels aan elke kant en {megapixels}\u00a0miljoen pixels altesaam.",
+  "error_dimensions": "Die beeld is te groot. Die toepassing lees tot {side} piksels aan elke kant en {megapiksels}\u00a0miljoen piksels altesaam.",
   "error_other": "Hierdie beeld kan nie gelees word nie.",
   "marked_alt": "Die opgelaaide beeld, met elke kode gemerk en genommer",
   "marked_caption": "Elke kode is gemerk waar dit gevind is.",

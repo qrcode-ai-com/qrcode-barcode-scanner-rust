@@ -172,7 +172,7 @@
   },
   "add": {
     "title": "Įdėkite skaitytuvą į savo puslapį",
-    "text": "Šis puslapis naudoja npm paketą [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm), kuris veikia worker gijoje. Įdiekite jį ir nuskaitykite failą keturiomis kodo eilutėmis.",
+    "text": "Šis puslapis naudoja npm paketą [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm), kuris veikia darbinėje gijoje. Įdiekite jį ir nuskaitykite failą keturiomis kodo eilutėmis.",
     "guides": "[QR kodų skaitytuvo vadovai](qr_guides) ir [brūkšninių kodų skaitytuvo vadovai](bc_guides) parodo, kur jį galima naudoti. Anglų kalba yra [vadovas naršyklei](tutorial), kuriame žingsnis po žingsnio kuriamas nuskaitymo puslapis, o [šio puslapio pirminis kodas](page_source) yra nedidelis Vite projektas, kurį galite nukopijuoti.",
     "fold": "Rodyti kodą",
     "terminal": "Terminalas",
@@ -235,7 +235,7 @@
       },
       {
         "question": "Ką daryti, jei kodas nerandamas?",
-        "answer": "Pasirinkite režimą „Išsamus“, jis ieško daugiausia. Tada išbandykite ryškesnę arba iš arčiau darytą nuotrauką, kurioje matyti [tuščia paraštė aplink kodą](quiet_zone) (puslapis anglų kalba)."
+        "answer": "Pasirinkite režimą „Išsamus“, jis ieško išsamiausiai. Tada išbandykite ryškesnę arba iš arčiau darytą nuotrauką, kurioje matyti [tuščia paraštė aplink kodą](quiet_zone) (puslapis anglų kalba)."
       },
       {
         "question": "Ar saugu atverti nuskaitytą nuorodą?",
@@ -309,7 +309,7 @@
     "searches": {
       "frame": "Lengviausia paieška, skirta kameros vaizdams.",
       "fast": "Ieško daugiau nei „Greičiausias“ ir įvertina pirmąjį kodą.",
-      "full": "Ieško daugiausia ir įvertina pirmąjį kodą."
+      "full": "Ieško išsamiausiai ir įvertina pirmąjį kodą."
     },
     "found": {
       "one": "Rastas {count} kodas",
@@ -392,7 +392,7 @@
     },
     "noText": "Šiame kode teksto nėra.",
     "line": "Linija vaizde rodo, kur skaitytuvas nuskaitė brūkšnius.",
-    "dots": "Taškai vaizde yra skaitytuvo išmatuotos vietos. Šio kodo krašto patvirtinti nepavyko.",
+    "dots": "Taškai vaizde žymi skaitytuvo nustatytas vietas. Šio kodo krašto patvirtinti nepavyko.",
     "tag": "{code} kodas: eiti prie jo kortelės",
     "open": "Atverti {host}",
     "newTab": " naujame skirtuke",
@@ -437,13 +437,13 @@
     "pictureUnreadHint": "Nieko nenuskaityta, nes {cause}. Įkelkite puslapį iš naujo arba pasirinkite savo vaizdą.",
     "causes": {
       "unreachable": "nuotraukos adresas neatsako",
-      "status": "serveris atsakė HTTP {status}",
+      "status": "serveris grąžino HTTP būseną {status}",
       "type": "serveris nuotraukos neatsiuntė",
       "changed": "serveris atsiuntė kitą failą"
     },
     "notLoaded": "Skaitytuvas neįkeltas",
     "notLoadedHint": "Nieko nenuskaityta. Įkelkite puslapį iš naujo.",
-    "noWorker": "Skaitytuvo worker gija nepasileido.",
+    "noWorker": "Skaitytuvo darbinė gija nepasileido.",
     "refused": "Šio failo nuskaityti negalima",
     "refusals": {
       "QRS-001": "{name} nėra vaizdas, kurį skaitytuvas gali nuskaityti. Pasirinkite PNG, JPEG, WebP arba GIF failą. ({code})",

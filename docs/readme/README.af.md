@@ -37,7 +37,7 @@ Hierdie QR-kode-skandeerder is oopbron, lees ook strepieskodes en werk op jou ei
 ## Vinnige begin
 
 <p align="center">
-  <a href="../assets/scenes/af/parcel.jpg"><img src="../assets/scenes/af/parcel.jpg" alt="'n Donkerblou pakkie tussen nartjies en amandels. Op die etiket is daar 'n donkerrooi QR-kode op 'n ligte perske agtergrond, met 'n lang strepieskode daaronder" width="100%"></a>
+  <a href="../assets/scenes/af/parcel.jpg"><img src="../assets/scenes/af/parcel.jpg" alt="'n Donkerblou pakkie tussen nartjies en amandels. Op die etiket is daar 'n donkerrooi QR-kode op 'n ligte perskekleurige agtergrond, met 'n lang strepieskode daaronder" width="100%"></a>
 </p>
 
 Die etiket op hierdie pakkie nartjies het een QR-kode en een strepieskode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en ander stelsels](#opdragreël)), en lees dan die foto:
@@ -269,7 +269,7 @@ Die metings volg die beginsels van die standaard ISO 15415 en vervang nie 'n ser
 | Wat jy sien | Hoekom | Wat jy doen |
 |---|---|---|
 | `unsupported or corrupt image`<br>`QRS-001` | Die lêer is 'n PDF, 'n HEIC-foto of 'n webblad wat as `.png` gestoor is | Skakel dit om na PNG, JPEG, WebP of GIF |
-| `exceeds limit`<br>`QRS-002` of `QRS-003` | Een kant van die beeld is meer as 10&nbsp;000 pieksels, of die hele beeld is meer as 64 miljoen pieksels | Maak die beeld kleiner, of verhoog die grens vir lêers wat jy vertrou |
+| `exceeds limit`<br>`QRS-002` of `QRS-003` | Een kant van die beeld is meer as 10&nbsp;000 piksels, of die hele beeld is meer as 64 miljoen piksels | Maak die beeld kleiner, of verhoog die grens vir lêers wat jy vertrou |
 | `buffer length … does not match expected …`<br>`QRS-004` | Die kamerabeeld is nie in RGBA nie | Stuur presies `width * height * 4` grepe in die volgorde RGBA |
 | ``unknown symbology `qrcode` ``<br>`QRS-006` | Die name van die formate moet dieselfde wees as in die verslag | Skryf `qr_code`. Die foutboodskap lys al die name |
 | Daar ontbreek kodes en `trace.budget_exhausted` is `true` | Die tydgrens het die soektog gestop | Gee dit meer tyd: `--budget-ms 0`, in JavaScript `budgetMs: 0`, in Python `budget_ms=0` |

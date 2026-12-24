@@ -20,7 +20,7 @@
 
 # Skeniranje QR kode in črtne kode: odprtokodni bralnik
 
-Ta odprtokodni bralnik je namenjen skeniranju QR kode in črtne kode, na vašem računalniku ali v vašem lastnem programu. Dajte mu fotografijo, posnetek zaslona ali sliko iz kamere in dobite besedilo, obliko zapisa in položaj vsake kode QR in vsake črtne kode. Uporabljate ga z ukazom `qrscan` ali kot knjižnico za JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin in Flutter. Kode se berejo na vaši napravi in nobena slika se nikamor ne pošlje.
+Ta odprtokodni bralnik je namenjen skeniranju QR kode in črtne kode na vašem računalniku ali v vašem lastnem programu. Dajte mu fotografijo, posnetek zaslona ali sliko iz kamere in dobite besedilo, obliko zapisa in položaj vsake kode QR in vsake črtne kode. Uporabljate ga z ukazom `qrscan` ali kot knjižnico za JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin in Flutter. Kode se berejo na vaši napravi in nobena slika se nikamor ne pošlje.
 
 [![Različica](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Razli%C4%8Dica&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licenca MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licenca)](../../LICENSING.md)
 
@@ -40,7 +40,7 @@ Ta odprtokodni bralnik je namenjen skeniranju QR kode in črtne kode, na vašem 
   <a href="../assets/scenes/sl/parcel.jpg"><img src="../assets/scenes/sl/parcel.jpg" alt="Sivkasto moder paket med marelicami in sivko. Na nalepki je temno rdeča koda QR na rožnati podlagi, pod njo pa dolga črtna koda" width="100%"></a>
 </p>
 
-Na nalepki tega paketa z marelicami sta ena koda QR in ena črtna koda. Namestite `qrscan` s Homebrew v sistemu macOS ali Linux ([Windows in drugi sistemi](#ukazna-vrstica)), nato preberite fotografijo:
+Na nalepki tega paketa z marelicami sta ena koda QR in ena črtna koda. Namestite `qrscan` z orodjem Homebrew v sistemu macOS ali Linux ([Windows in drugi sistemi](#ukazna-vrstica)), nato preberite fotografijo:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
@@ -196,7 +196,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 
 Paketa za Go in PHP zaženeta ukaz `qrscan`, zato najprej namestite njega. Za Android v Gradle dodajte repozitorij `https://jitpack.io`. V katerih sistemih so bili paketi za Flutter, Android in iOS preizkušeni, piše v [vodniku za izbiro paketa](../guides/choosing-a-surface.mdx) (v angleščini).
 
-Bi raje začeli pri svojem programskem jeziku? Slovenski strani o [SDK za kode QR](https://qrcode-ai.com/sl-SI/bralnik-qr-kod/sdk) in [SDK za črtne kode](https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/sdk) predstavita pakete enega za drugim, vsakega s prvim primerom kode.
+Bi raje začeli pri svojem programskem jeziku? Slovenski strani o [SDK-ju za kode QR](https://qrcode-ai.com/sl-SI/bralnik-qr-kod/sdk) in [SDK-ju za črtne kode](https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/sdk) predstavita pakete enega za drugim, vsakega s prvim primerom kode.
 
 ### Urejevalniki, brskalnik in avtomatizacija
 

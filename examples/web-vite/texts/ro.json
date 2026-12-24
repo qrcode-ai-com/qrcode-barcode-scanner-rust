@@ -102,7 +102,7 @@
     "skincare": {
       "label": "Cremă",
       "name": "fotografia cremei",
-      "alt": "O cutie înaltă, roz pal, cu un bujor decupat din hârtie și un cod Data Matrix pătrat și închis la culoare, pe o suprafață roz lucioasă, lângă un tub roz, un borcan de cremă deschis și un bujor înflorit.",
+      "alt": "O cutie înaltă, roz-pal, cu un bujor decupat din hârtie și un cod Data Matrix pătrat și închis la culoare, pe o suprafață roz lucioasă, lângă un tub roz, un borcan de cremă deschis și un bujor înflorit.",
       "about": "Cutia unei creme cu bujor. În codul mic și pătrat se află numărul produsului și lotul."
     },
     "museum": {
@@ -114,8 +114,8 @@
     "market": {
       "label": "Piață",
       "name": "fotografia din piață",
-      "alt": "O pânză verde smarald la piață, văzută de sus: ardei roșii, roșii, telemea, struguri, nuci, semințe de floarea-soarelui și ceapă roșie în jurul a cinci coduri. Cod de bare pe eticheta strugurilor, cod QR pe un cartonaș „Azi zacuscă”, Data Matrix pe cartonașul arămiu al nucilor, al doilea cod de bare și un cod Aztec pe bonul de 68 de lei.",
-      "about": "Cinci coduri într-o singură fotografie: un preț, un cartonaș, cardul unei lădițe și un bon."
+      "alt": "O pânză verde-smarald la piață, văzută de sus: ardei roșii, roșii, telemea, struguri, nuci, semințe de floarea-soarelui și ceapă roșie în jurul a cinci coduri. Cod de bare pe eticheta strugurilor, cod QR pe un cartonaș „Azi zacuscă”, Data Matrix pe cartonașul arămiu al nucilor, al doilea cod de bare și un cod Aztec pe bonul de 68 de lei.",
+      "about": "Cinci coduri într-o singură fotografie: o etichetă de preț, un cartonaș, eticheta unei lădițe și un bon."
     },
     "coffee": {
       "label": "Fără cod",
@@ -252,7 +252,7 @@
     "title": "Întreabă un AI",
     "text": "ChatGPT, Claude, Grok și Perplexity se deschid cu o întrebare despre această pagină. Pentru Gemini, Copilot, DeepSeek, Meta AI și Qwen, lipește textul de mai jos. S-ar putea să fie nevoie să te conectezi. Compară răspunsul cu documentația.",
     "copy": "Copiază întrebarea ca text simplu",
-    "select": "Selectează tot textul, apoi lipește-l în asistentul tău.",
+    "select": "Selectează tot textul, copiază-l, apoi lipește-l în asistentul tău.",
     "prompt": "Cum pun în pagina mea web acest cititor de coduri QR și coduri de bare care rulează în browser? Este vorba despre pagina demonstrativă a proiectului cu sursă deschisă QR Code & Barcode Scanner, publicată de QR Code AI. Context oferit (verifică-l în surse): pagina scanează în browser un cod QR sau un cod de bare dintr-o imagine. Imaginea este decodată pe dispozitiv de un modul WebAssembly și nu este încărcată niciodată pe un server. Linkurile decodate apar ca text și nu se deschid singure. Citește mai întâi paginile publice de mai jos și citează-le; dacă o pagină nu este disponibilă sau un fapt nu poate fi verificat, spune acest lucru. Dă-mi cel mai scurt exemplu care funcționează și rezultatul pe care ar trebui să-l văd, apoi limitele și licența. Nu inventa comenzi de instalare, rezultate de măsurători sau comparații. Răspunde în română. Surse publice:"
   },
   "runs": {
@@ -376,7 +376,7 @@
     "elements": {
       "10": "Lot",
       "11": "Fabricat, aallzz",
-      "15": "De preferat înainte de, aallzz",
+      "15": "A se consuma de preferință înainte de, aallzz",
       "17": "Expiră, aallzz",
       "21": "Număr de serie"
     },
@@ -437,7 +437,7 @@
     "pictureUnreadHint": "Nu s-a scanat nimic, pentru că {cause}. Reîncarcă pagina ca să încerci din nou sau alege o imagine de-a ta.",
     "causes": {
       "unreachable": "adresa fotografiei nu răspunde",
-      "status": "serverul a răspuns HTTP {status}",
+      "status": "serverul a răspuns cu codul HTTP {status}",
       "type": "serverul nu a trimis fotografia",
       "changed": "serverul a trimis alt fișier"
     },

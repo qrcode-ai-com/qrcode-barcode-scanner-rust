@@ -239,7 +239,7 @@ Föllin `showCodes` og `showMessage` skrifar þú. Vafrinn opnar myndavélina a�
 
 ## Að kanna gæði QR-kóða
 
-QR-kóði sem hægt er að lesa á skjánum getur orðið ólæsilegur þegar hann er prentaður lítill. Forstillingin `full` reynir á kóðann: stærð, móða, birtuskil, sjónarhorn, snúningur, lýsing, hvít spássía og varasjóður villuleiðréttingar. Þú færð einkunn frá 0 til 100 og nokkur ráð. Í skriftu tekst þessi lína aðeins ef plakatið fær að minnsta kosti 70:
+QR-kóði sem hægt er að lesa á skjánum getur orðið ólæsilegur þegar hann er prentaður lítill. Forstillingin `full` reynir á kóðann: stærð, móða, birtuskil, sjónarhorn, snúningur, lýsing, hvít spássía og svigrúm til villuleiðréttingar. Þú færð einkunn frá 0 til 100 og nokkur ráð. Í skriftu tekst þessi lína aðeins ef plakatið fær að minnsta kosti 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]

@@ -13,7 +13,7 @@
   <a href="https://qrcode-ai.com/lt-LT">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Vienas Rust kalba parašytas variklis nuskaito QR kodą nuo koncerto plakato, EAN-13 brūkšninį kodą nuo gėrimo skardinės ir Aztec kodą nuo įlaipinimo kortelės, skirtas Rust, Node.js, naršyklei, Python, Go, PHP ir komandų eilutei" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Vienas Rust kalba parašytas variklis nuskaito QR kodą nuo koncerto plakato, EAN-13 brūkšninį kodą nuo gėrimo skardinės ir Aztec kodą nuo įlaipinimo kortelės; jis skirtas Rust, Node.js, naršyklei, Python, Go, PHP ir komandų eilutei" width="100%">
     </picture>
   </a>
 </p>
@@ -239,7 +239,7 @@ Funkcijas `showCodes` ir `showMessage` parašote patys. Naršyklė įjungia kame
 
 ## QR kodo kokybės patikra
 
-Ekrane nuskaitomas QR kodas gali būti nebenuskaitomas, kai išspausdinamas mažas. Profilis `full` išbando kodą įvairiais atžvilgiais: dydis, neryškumas, kontrastas, perspektyva, pasukimas, apšvietimas, balta paraštė ir klaidų taisymo atsarga. Gaunate įvertinimą nuo 0 iki 100 ir kelis patarimus. Scenarijuje ši eilutė pavyksta tik tada, kai plakatas gauna bent 70:
+Ekrane nuskaitomas QR kodas gali būti nebenuskaitomas, kai išspausdinamas mažas. Profilis `full` išbando kodą įvairiais atžvilgiais: dydis, neryškumas, kontrastas, perspektyva, pasukimas, apšvietimas, balta paraštė ir klaidų taisymo atsarga. Gaunate įvertinimą nuo 0 iki 100 ir kelis patarimus. Scenarijuje ši eilutė sėkmingai įvykdoma tik tada, kai plakatas gauna bent 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -278,7 +278,7 @@ Aztec kodas ne vaizdo centre arba labai pakrypęs Aztec ar PDF417 kodas kartais 
 
 **Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Vadove yra puslapis apie [nenuskaitomus kodus](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (anglų kalba).
 
-**Ar galima iš vienos nuotraukos nuskaityti kelis kodus?**<br>Taip. Vienas nuskaitymas ieško visų formatų ir grąžina kiekvieną kodą su jo vieta. Jei laukiate tik tam tikrų formatų, nurodykite juos: `--formats ean13,code128`.
+**Ar galima iš vienos nuotraukos nuskaityti kelis kodus?**<br>Taip. Vienas nuskaitymas ieško visų formatų ir grąžina kiekvieną kodą su jo vieta. Jei tikitės tik tam tikrų formatų, nurodykite juos: `--formats ean13,code128`.
 
 **O jei QR kodas pažeistas arba uždengtas logotipu?**<br>Dažnai jis vis tiek nuskaitomas, nes klaidų taisymas užpildo tai, ko trūksta. Jei uždengta per didelė dalis, teksto neatkurs joks skaitytuvas.
 

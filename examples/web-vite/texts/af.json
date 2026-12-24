@@ -72,7 +72,7 @@
     "parcel": {
       "label": "Pakkie",
       "name": "die foto van die pakkie",
-      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ligte perske en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
+      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ’n ligte perskekleurige agtergrond en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
       "about": "Die etiket van 'n pakkie nartjies en amandels. Die QR-kode maak die QR Code AI-webwerf oop, en die strepieskode bevat 'n voorraadnommer."
     },
     "concert": {
@@ -252,7 +252,7 @@
     "title": "Vra 'n KI",
     "text": "ChatGPT, Claude, Grok en Perplexity gaan oop met 'n vraag oor hierdie bladsy. Vir Gemini, Copilot, DeepSeek, Meta AI en Qwen plak jy die teks hieronder. Jy moet dalk aanmeld. Vergelyk die antwoord met die dokumentasie.",
     "copy": "Kopieer die vraag as gewone teks",
-    "select": "Kies die hele teks en plak dit in jou assistent.",
+    "select": "Kies die hele teks, kopieer dit en plak dit in jou assistent.",
     "prompt": "Hoe sit ek hierdie QR-kode- en strepieskode-skandeerder, wat in die blaaier werk, op my eie webblad? Dit gaan oor die demonstrasiebladsy van QR Code & Barcode Scanner, 'n oopbronprojek wat deur QR Code AI gepubliseer word. Gegewe konteks (gaan dit by die bronne na): die bladsy skandeer 'n QR-kode of 'n strepieskode van 'n beeld in die blaaier. 'n WebAssembly-module dekodeer die beeld op die toestel en dit word nooit opgelaai nie. Gedekodeerde skakels word as teks gewys en gaan nie vanself oop nie. Lees eers die openbare bladsye hieronder en haal hulle aan; as 'n bladsy nie beskikbaar is nie of 'n feit nie nagegaan kan word nie, sê dit. Gee my die kortste voorbeeld wat werk en die uitvoer wat ek behoort te sien, en dan die grense en die lisensie. Moenie installasieopdragte, meetresultate of vergelykings uitdink nie. Antwoord in Afrikaans. Openbare bronne:"
   },
   "runs": {
@@ -318,7 +318,7 @@
     "none": "Geen kode gevind nie",
     "unlisted": "Geen kode op die lys nie",
     "where": "Beeld: {name}. Tyd: {time}.",
-    "whereSized": "Beeld: {name}, {width} × {height} pixels. Tyd: {time}.",
+    "whereSized": "Beeld: {name}, {width} × {height} piksels. Tyd: {time}.",
     "stopped": "Beeld: {name}. Die skandering het voor die einde gestop, daar kan dus nog 'n kode op die beeld wees.",
     "maybeMore": "Daar kan nog kodes op die beeld wees.",
     "next": {
@@ -399,8 +399,8 @@
       "excellent": "uitstekend",
       "good": "goed",
       "acceptable": "aanvaarbaar",
-      "fair": "swak",
-      "poor": "baie swak"
+      "fair": "redelik",
+      "poor": "swak"
     },
     "copy": "Kopieer",
     "copyAll": "Kopieer alles",
@@ -435,7 +435,7 @@
     "pictureUnreadHint": "Niks is geskandeer nie, want {cause}. Laai die bladsy weer of kies jou eie beeld.",
     "causes": {
       "unreachable": "die adres van die foto antwoord nie",
-      "status": "die bediener het HTTP {status} geantwoord",
+      "status": "die bediener het met HTTP-status {status} geantwoord",
       "type": "die bediener het nie die foto gestuur nie",
       "changed": "die bediener het 'n ander lêer gestuur"
     },
@@ -446,7 +446,7 @@
     "refusals": {
       "QRS-001": "{name} is nie 'n beeld wat die skandeerder kan lees nie. Kies 'n PNG-, JPEG-, WebP- of GIF-lêer. ({code})",
       "QRS-002": "{name} is te breed of te hoog vir die skandeerder. Kies 'n kleiner beeld. ({code})",
-      "QRS-003": "{name} het te veel pixels vir die skandeerder. Kies 'n kleiner beeld. ({code})"
+      "QRS-003": "{name} het te veel piksels vir die skandeerder. Kies 'n kleiner beeld. ({code})"
     },
     "refusedOther": "{name} is geweier. {message} ({code})",
     "fault": "Die skandeerder het gestop",

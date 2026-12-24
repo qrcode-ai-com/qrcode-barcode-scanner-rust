@@ -33,7 +33,7 @@
     },
     "skincare": {
       "label": "Cremă",
-      "alt": "O cutie înaltă, roz pal, cu un bujor decupat din hârtie și un cod Data Matrix pătrat și închis la culoare, pe o suprafață roz lucioasă, lângă un tub roz, un borcan de cremă deschis și un bujor înflorit.",
+      "alt": "O cutie înaltă, roz-pal, cu un bujor decupat din hârtie și un cod Data Matrix pătrat și închis la culoare, pe o suprafață roz lucioasă, lângă un tub roz, un borcan de cremă deschis și un bujor înflorit.",
       "holds": "Cutia unei creme cu bujor. În codul mic și pătrat se află numărul produsului și lotul."
     },
     "museum": {
@@ -43,8 +43,8 @@
     },
     "market": {
       "label": "Piață",
-      "alt": "O pânză verde smarald la piață, văzută de sus: ardei roșii, roșii, telemea, struguri, nuci, semințe de floarea-soarelui și ceapă roșie în jurul a cinci coduri. Cod de bare pe eticheta strugurilor, cod QR pe un cartonaș „Azi zacuscă”, Data Matrix pe cartonașul arămiu al nucilor, al doilea cod de bare și un cod Aztec pe bonul de 68 de lei.",
-      "holds": "Cinci coduri într-o singură fotografie: un preț, un cartonaș, cardul unei lădițe și un bon."
+      "alt": "O pânză verde-smarald la piață, văzută de sus: ardei roșii, roșii, telemea, struguri, nuci, semințe de floarea-soarelui și ceapă roșie în jurul a cinci coduri. Cod de bare pe eticheta strugurilor, cod QR pe un cartonaș „Azi zacuscă”, Data Matrix pe cartonașul arămiu al nucilor, al doilea cod de bare și un cod Aztec pe bonul de 68 de lei.",
+      "holds": "Cinci coduri într-o singură fotografie: o etichetă de preț, un cartonaș, eticheta unei lădițe și un bon."
     },
     "coffee-without-code": {
       "label": "Fără cod",
@@ -104,7 +104,7 @@
     "01": "Număr de produs (GTIN)",
     "10": "Lot",
     "11": "Data fabricației",
-    "15": "De preferat înainte de",
+    "15": "A se consuma de preferință înainte de",
     "17": "Data expirării",
     "21": "Număr de serie"
   },
