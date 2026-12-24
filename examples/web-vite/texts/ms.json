@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Bungkusan",
       "name": "gambar bungkusan",
-      "alt": "Bungkusan kuning dilihat dari atas di atas meja kuning, ditutup dengan pita biru kobalt. Labelnya memaparkan kod QR biru berlatar kuning dan kod bar yang lebar, di sebelah kotak lemon yang terbuka.",
-      "about": "Label sebuah bungkusan lemon. Kod QR mengandungi pautan pendek ke QR Code AI, kod bar pula nombor stok."
+      "alt": "Bungkusan warna firus dilihat dari atas di atas meja papan yang sama warna: label putihnya membawa kod QR ungu tua pada latar ungu muda dan kod bar yang lebar. Di sekelilingnya ada rambutan merah, manggis ungu gelap, sebiji sudah dibuka, dan daun pisang dengan titisan air.",
+      "about": "Label sebuah bungkusan rambutan dan manggis. Kod QR membuka laman QR Code AI, kod bar pula mengandungi nombor stok."
     },
     "concert": {
       "label": "Konsert",
       "name": "gambar poster konsert",
-      "alt": "Poster konsert berbingkai pada dinding jubin ungu yang basah pada waktu malam: ombak kaca berwarna di hadapan matahari terbenam, kod QR besar untuk tiket dan pantulan neon merah jambu di jalan.",
-      "about": "Poster konsert di tepi jalan. Kod QR di sebelah tulisan “Tickets here” (tiket di sini) membuka pengimbas kod QR."
+      "alt": "Poster konsert berbingkai di dinding hijau jed, diterangi lampu: bulan jingga keemasan di antara bunga raya, pakis dan daun lebar bergaya batik, nama Ondaluna dan kod QR besar untuk tiket. Di sebelah kanan, kaki lima yang basah selepas hujan dengan pasu paku-pakis, meja marmar kecil dan lampu mentol.",
+      "about": "Poster konsert di kaki lima rumah kedai lama. Kod QR di sebelah tulisan “Tiket di sini” membuka laman QR Code AI."
     },
     "drink": {
       "label": "Minuman",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kafe",
       "name": "gambar kafe",
-      "alt": "Kad meja jingga dengan kod QR besar berwarna perang di atas meja kafe yang disinari matahari, di sebelah kopi susu, croissant dan bunga ranunculus jingga dalam pasu berwarna ambar. Pada kad tertulis “Scan for the menu”.",
-      "about": "Kad di atas meja kafe dengan tulisan “Scan for the menu” (imbas untuk melihat menu). Kod QR padanya membuka penjana kod QR."
+      "alt": "Kad meja hijau pudina dengan kod QR besar dan gelap di atas meja marmar bulat, di sebelah segelas teh tarik berbuih, roti bakar dengan kaya dan mentega, serta telur separuh masak dalam mangkuk kaca. Kad itu tertulis “Selamat pagi, teh tarik siap!” dan “Imbas menu”.",
+      "about": "Kad di atas meja kedai kopi dengan tulisan “Imbas menu”. Kod QR padanya membuka laman QR Code AI."
     },
     "boarding": {
       "label": "Pesawat",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Pasar",
       "name": "gambar pasar",
-      "alt": "Meja pasar hijau dilihat dari atas dengan limau nipis, selasih, asparagus, salad dan lobak merah kecil di sekeliling lima kod: kod bar pada pelekat limau, kod QR pada label pesto, Data Matrix pada kad selasih merah, serta satu lagi kod bar dan kod Aztec pada resit.",
-      "about": "Lima kod dalam satu gambar: pelekat harga, label, kad kotak dan resit."
+      "alt": "Kain pasar merah jambu terang dilihat dari atas dengan limau nipis, pisang emas, daun ketumbar, serai, cili padi, manggis dan bawang merah di sekeliling lima kod: kod bar pada label limau, kod QR pada tanda “Hari ini sambal”, Data Matrix pada kad biru untuk serai, kod bar kedua dan kod Aztec pada resit RM32.",
+      "about": "Lima kod dalam satu gambar: label harga, tanda kecil, kad kotak dan resit."
     },
     "coffee": {
       "label": "Tiada kod",

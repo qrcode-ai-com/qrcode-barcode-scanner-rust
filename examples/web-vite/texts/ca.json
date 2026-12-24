@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Paquet",
       "name": "la foto del paquet",
-      "alt": "Un paquet groc vist des de dalt sobre una taula groga, tancat amb cinta blau cobalt. L'etiqueta porta un codi QR blau sobre fons groc i un codi de barres ample, al costat d'una caixa de llimones oberta.",
-      "about": "L'etiqueta d'un paquet de llimones. El codi QR conté un enllaç curt a QR Code AI i el codi de barres, un número de magatzem."
+      "alt": "Paquet blau fosc vist des de dalt sobre una taula del mateix color: a l’etiqueta blanca hi ha un codi QR verd fosc sobre verd clar i un codi de barres ample. Al voltant, mandarines amb les fulles, ametlles amb closca i pelades i una branca d’olivera.",
+      "about": "L'etiqueta d'un paquet de mandarines i ametlles. El codi QR obre el web de QR Code AI i el codi de barres conté un número de magatzem."
     },
     "concert": {
       "label": "Concert",
       "name": "la foto del cartell del concert",
-      "alt": "Un cartell de concert emmarcat, de nit, en una paret mullada de rajoles liles: una onada de vidre de colors davant la posta de sol, un codi QR gros per a les entrades i reflexos de neó roses al carrer.",
-      "about": "Un cartell de concert al carrer. El codi QR del costat de «Tickets here» (entrades aquí) obre el lector de codis QR."
+      "alt": "Cartell de concert emmarcat en una paret rosa, il·luminat per un llum: una lluna vermell taronja entre onades de ceràmica trencada blaves, turquesa, grogues i blanques, el nom Ondaluna i un codi QR gran per a les entrades. A la dreta, geranis, una falguera, una buguenvíl·lea i una cadira de boga.",
+      "about": "Un cartell de concert en un pati rosa. El codi QR del costat de «Entrades aquí» obre el web de QR Code AI."
     },
     "drink": {
       "label": "Refresc",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Cafeteria",
       "name": "la foto de la cafeteria",
-      "alt": "Una targeta taronja amb un codi QR marró i gros sobre una taula de cafeteria assolellada, al costat d'un cafè amb llet, un croissant i un ranuncle taronja en un gerro de color ambre. La targeta diu «Scan for the menu».",
-      "about": "Una targeta de taula amb el text «Scan for the menu» (escaneja per veure la carta). El codi QR obre el generador de codis QR."
+      "alt": "Targeta de taula de color turquesa amb un codi QR gran i fosc sobre una taula groga al sol, al costat d’un tallat en got de vidre, pa amb tomàquet amb sal i una setrillera d’oli d’oliva. Hi diu «Bon dia, el cafè és a punt!» i «Escaneja la carta».",
+      "about": "Una targeta de taula amb el text «Escaneja la carta». El codi QR obre el web de QR Code AI."
     },
     "boarding": {
       "label": "Vol",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Mercat",
       "name": "la foto del mercat",
-      "alt": "Una taula de mercat verda vista des de dalt, amb llimes, alfàbrega, espàrrecs, un enciam i un rave al voltant de cinc codis: un codi de barres en un adhesiu de llima, un codi QR en una etiqueta de pesto, un Data Matrix en una targeta vermella d'alfàbrega i, en un tiquet, un altre codi de barres i un codi Aztec.",
-      "about": "Cinc codis en una sola foto: un adhesiu de preu, una etiqueta, la targeta d'una caixa i un tiquet."
+      "alt": "Taula vermella de mercat vista des de dalt: tomàquets, pebrots verds, olives, cogombres, romaní i un formatge fresc al voltant de cinc codis. Un codi de barres a l’etiqueta dels tomàquets, un codi QR al rètol «Avui amanida», un Data Matrix a la targeta blava del romaní, un segon codi de barres i un codi Aztec al tiquet de 15 euros.",
+      "about": "Cinc codis en una sola foto: una etiqueta de preu, un rètol, la targeta d'una caixa i un tiquet."
     },
     "coffee": {
       "label": "Sense codi",

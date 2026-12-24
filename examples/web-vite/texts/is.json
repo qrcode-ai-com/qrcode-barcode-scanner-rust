@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Pakki",
       "name": "myndin af pakkanum",
-      "alt": "Gulur pakki séður að ofan á gulu borði, lokaður með kóbaltbláu límbandi. Á merkimiðanum er blár QR-kóði á gulum grunni og breitt strikamerki, við hlið opins sítrónukassa.",
-      "about": "Merkimiði á pakka með sítrónum. Í QR-kóðanum er stuttur tengill á QR Code AI og í strikamerkinu lagernúmer."
+      "alt": "Mosagrænn pakki séður ofan frá á grænu tréborði: á hvíta miðanum er dökkgrænn QR-kóði á ljósgrænum grunni og breitt strikamerki. Í kring eru bláber í emaleruðum bolla, greinar með týtuberjum, krukka af bláberjasultu með skeið og bitar af hrökkbrauði.",
+      "about": "Merkimiði á pakka með bláberjum og týtuberjum. QR-kóðinn opnar vef QR Code AI og í strikamerkinu er lagernúmer."
     },
     "concert": {
       "label": "Tónleikar",
       "name": "myndin af tónleikaplakatinu",
-      "alt": "Innrammað tónleikaplakat að nóttu á blautum vegg með fjólubláum flísum: alda úr lituðu gleri fyrir framan sólsetur, stór QR-kóði fyrir miða og bleikt neonskin á götunni.",
-      "about": "Tónleikaplakat úti á götu. QR-kóðinn við hliðina á „Tickets here“ (miðar hér) opnar QR-kóðaskannann."
+      "alt": "Innrammað tónleikaplakat á rauðum timburvegg, upplýst af lampa: fölbleikt tungl yfir jökulám í svörtum sandi og grænum mosa, nafnið Ondaluna og stór QR-kóði fyrir miða. Til vinstri trébryggja með luktum og ljósaseríu við lygnt vatn undir bleikum kvöldhimni.",
+      "about": "Tónleikaplakat á rauðu bátaskýli. QR-kóðinn við hliðina á „Miðar hér“ opnar vef QR Code AI."
     },
     "drink": {
       "label": "Gos",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kaffihús",
       "name": "myndin frá kaffihúsinu",
-      "alt": "Appelsínugult borðspjald með stórum brúnum QR-kóða á sólríku kaffihúsaborði, við hliðina á kaffi með mjólk, smjördeigshorni og appelsínugulri sóley í rafgulum vasa. Á spjaldinu stendur „Scan for the menu“.",
-      "about": "Borðspjald á kaffihúsi með textanum „Scan for the menu“ (skannaðu til að sjá matseðilinn). QR-kóðinn á því opnar QR-kóðagerðina."
+      "alt": "Fjólublátt borðspjald með stórum dökkum QR-kóða á ljósu tréborði, við hliðina á kóbaltblárri krús með uppáhelltu kaffi, kanilsnúði með perlusykri, hvítri emaleraðri könnu og skál af hindberjum. Á spjaldinu stendur „Góðan daginn, kaffið er tilbúið!“ og „Skannaðu matseðilinn“.",
+      "about": "Borðspjald á kaffihúsi með textanum „Skannaðu matseðilinn“. QR-kóðinn á því opnar vef QR Code AI."
     },
     "boarding": {
       "label": "Flug",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Markaður",
       "name": "myndin frá markaðnum",
-      "alt": "Grænt markaðsborð séð að ofan með súraldinum, basilíku, spergli, salati og radísu í kringum fimm kóða: strikamerki á súraldinlímmiða, QR-kóða á pestómiða, Data Matrix á rauðu basilíkuspjaldi og, á kvittun, annað strikamerki og Aztec-kóða.",
-      "about": "Fimm kóðar á einni mynd: verðmiði, vörumiði, kassaspjald og kvittun."
+      "alt": "Himinblátt markaðsborð séð ofan frá: nýjar kartöflur, dill, baunir, radísur, jarðarber, rúgbrauð og bláber í kringum fimm kóða. Strikamerki á miða jarðarberjanna, QR-kóði á skiltinu „Í dag plokkfiskur“, Data Matrix á brúnu dillspjaldi, annað strikamerki og Aztec-kóði á kvittun upp á 3.800 krónur.",
+      "about": "Fimm kóðar á einni mynd: verðmiði, skilti, kassaspjald og kvittun."
     },
     "coffee": {
       "label": "Enginn kóði",

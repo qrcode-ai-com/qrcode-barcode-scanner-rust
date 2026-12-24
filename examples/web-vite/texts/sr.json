@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Paket",
       "name": "fotografija paketa",
-      "alt": "Žuti paket odozgo na žutom stolu, zalepljen kobaltnoplavom trakom. Na nalepnici su plavi QR kod na žutoj podlozi i širok bar-kod, a pored stoji otvorena kutija limuna.",
-      "about": "Nalepnica paketa sa limunovima. U QR kodu je kratka veza ka QR Code AI, a u bar-kodu magacinski broj."
+      "alt": "Žuti paket snimljen odozgo na izlizanom stolu iste boje: na beloj nalepnici su tamnoplavi QR kod na svetloplavoj podlozi i širok bar-kod. Okolo su orasi, tegla meda sa drvenom kašikom, komad saća i zreo suncokret sa prugastim semenkama.",
+      "about": "Nalepnica paketa sa medom i orasima. QR kod otvara sajt QR Code AI, a u bar-kodu je magacinski broj."
     },
     "concert": {
       "label": "Koncert",
       "name": "fotografija koncertnog plakata",
-      "alt": "Uramljen koncertni plakat noću na mokrom zidu od ljubičastih pločica: talas od obojenog stakla ispred zalaska sunca, veliki QR kod za ulaznice i ružičasti odsjaji neona na ulici.",
-      "about": "Koncertni plakat na ulici. QR kod pored natpisa „Tickets here“ (karte ovde) otvara QR skener."
+      "alt": "Uramljen koncertni plakat na plavom zidu, osvetljen lampom: bledi ružičasto-zlatni mesec među debelim potezima boje u malini, narandžastoj, ljubičastoj i petrolej plavoj, ime Ondaluna i veliki QR kod za karte. Desno je večernje dvorište sa vinovom lozom, nizom sijalica, dugim stolovima i muškatlama.",
+      "about": "Koncertni plakat u dvorištu ispod vinove loze. QR kod pored natpisa „Karte ovde“ otvara sajt QR Code AI."
     },
     "drink": {
       "label": "Sok",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kafić",
       "name": "fotografija iz kafića",
-      "alt": "Narandžasta kartica sa velikim braon QR kodom na osunčanom stolu u kafiću, pored bele kafe, kroasana i narandžastog ranunkulusa u ćilibarskoj vazi. Na kartici piše „Scan for the menu“.",
-      "about": "Kartica na stolu u kafiću sa natpisom „Scan for the menu“ (skenirajte za jelovnik). Njen QR kod otvara generator QR kodova."
+      "alt": "Bledoljubičasta kartica sa velikim tamnim QR kodom na narandžastom stolu, pored bakarne džezve, šoljice kafe, čaše vode, parčeta pite sa višnjama i činijice višanja. Na kartici piše „Dobro jutro, kafa je spremna!“ i „Skenirajte meni“.",
+      "about": "Kartica na stolu letnje terase sa natpisom „Skenirajte meni“. Njen QR kod otvara sajt QR Code AI."
     },
     "boarding": {
       "label": "Let",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Pijaca",
       "name": "fotografija sa pijace",
-      "alt": "Zelena pijačna tezga odozgo sa limetama, bosiljkom, šparglama, zelenom salatom i rotkvicom oko pet kodova: bar-kod na nalepnici limete, QR kod na etiketi pesta, Data Matrix na crvenoj kartici za bosiljak, a na računu još jedan bar-kod i Aztec kod.",
-      "about": "Pet kodova na jednoj fotografiji: nalepnica sa cenom, etiketa, kartica sa gajbe i račun."
+      "alt": "Smaragdni stolnjak na pijaci, snimljen odozgo: crvene paprike, paradajz, beli sir, grožđe, orasi, semenke suncokreta i crveni luk oko pet kodova. Bar-kod na nalepnici za grožđe, QR kod na tablici „Danas ajvar“, Data Matrix na narandžastoj kartici za semenke, drugi bar-kod i Aztec kod na računu od 970 dinara.",
+      "about": "Pet kodova na jednoj fotografiji: nalepnica sa cenom, tablica, kartica sa gajbe i račun."
     },
     "coffee": {
       "label": "Bez koda",

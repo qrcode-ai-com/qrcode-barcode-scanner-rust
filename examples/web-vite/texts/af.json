@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Pakkie",
       "name": "die foto van die pakkie",
-      "alt": "'n Geel pakkie van bo gesien op 'n geel tafel, met kobaltblou band toegeplak. Op die etiket is 'n blou QR-kode op geel en 'n breë strepieskode, langs 'n oop kas suurlemoene.",
-      "about": "Die etiket van 'n pakkie suurlemoene. Die QR-kode bevat 'n kort skakel na QR Code AI, die strepieskode 'n voorraadnommer."
+      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ligte perske en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
+      "about": "Die etiket van 'n pakkie nartjies en amandels. Die QR-kode maak die QR Code AI-webwerf oop, en die strepieskode bevat 'n voorraadnommer."
     },
     "concert": {
       "label": "Konsert",
       "name": "die foto van die konsertplakkaat",
-      "alt": "'n Geraamde konsertplakkaat in die nag teen 'n nat muur van pers teëls: 'n golf van gekleurde glas voor 'n sonsondergang, 'n groot QR-kode vir kaartjies en pienk neonweerkaatsings in die straat.",
-      "about": "'n Konsertplakkaat in die straat. Die QR-kode langs “Tickets here” (kaartjies hier) maak die QR-kode-skandeerder oop."
+      "alt": "Geraamde konsertplakkaat teen ’n gebrande oranje muur, verlig deur ’n lamp: ’n maan van geklopte koper bo gekleurde koppies tussen aalwynblare, die naam Ondaluna en ’n groot QR-kode vir kaartjies. Links ’n lang stoep met ’n string gloeilampe, houtbanke en ’n aalwyn in ’n kleipot voor ’n pers en oranje lug.",
+      "about": "'n Konsertplakkaat op die stoep van 'n plaashuis. Die QR-kode langs “Kaartjies hier” maak die QR Code AI-webwerf oop."
     },
     "drink": {
       "label": "Koeldrank",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kafee",
       "name": "die foto van die kafee",
-      "alt": "'n Oranje tafelkaart met 'n groot bruin QR-kode op 'n sonnige kafeetafel, langs koffie met melk, 'n croissant en 'n oranje ranonkel in 'n amberkleurige vaas. Op die kaart staan “Scan for the menu”.",
-      "about": "'n Tafelkaart in 'n kafee met die woorde “Scan for the menu” (skandeer vir die spyskaart). Die QR-kode daarop maak die QR-kode-generator oop."
+      "alt": "Ligblou tafelkaart met ’n groot donker QR-kode op ’n rooi houttafel, langs ’n emaljebeker rooibostee, ’n bord beskuit, ’n bakkie heuning en twee nartjies. Daar staan “Goeiemôre, die tee is reg!” en “Skandeer die spyskaart”.",
+      "about": "'n Tafelkaart in 'n plaaskafee met die woorde “Skandeer die spyskaart”. Die QR-kode daarop maak die QR Code AI-webwerf oop."
     },
     "boarding": {
       "label": "Vlug",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Mark",
       "name": "die foto van die mark",
-      "alt": "'n Groen marktafel van bo gesien, met lemmetjies, basiliekruid, aspersies, 'n blaarslaai en 'n radys rondom vyf kodes: 'n strepieskode op 'n lemmetjieplakker, 'n QR-kode op 'n pesto-etiket, 'n Data Matrix op 'n rooi basiliekruidkaart en, op 'n kasstrokie, nog 'n strepieskode en 'n Aztec-kode.",
-      "about": "Vyf kodes op een foto: 'n prysplakker, 'n etiket, 'n kratkaart en 'n kasstrokie."
+      "alt": "Denimblou marktafel van bo gesien: botterskorsie, nartjies, avokado’s, grenadellas, beet, patats en tiemie rondom vyf kodes. ’n Strepieskode op die etiket vir nartjies, ’n QR-kode op die bordjie “Vandag groentesop”, ’n Data Matrix op die oranje kaart vir tiemie, ’n tweede strepieskode en ’n Aztec-kode op die strokie van R160.",
+      "about": "Vyf kodes op een foto: 'n prysetiket, 'n bordjie, 'n kratkaart en 'n kasstrokie."
     },
     "coffee": {
       "label": "Geen kode",
