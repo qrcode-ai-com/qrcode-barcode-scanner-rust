@@ -426,8 +426,10 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
 @media (max-width: 47.99rem) {
   h1 { font-size: min(1.875rem, 8.2vw); }
   :lang(ja) h1 { font-size: min(1.75rem, 7vw); }
-  .segments { max-width: 100%; }
-  .segments span { padding-inline: clamp(0.5rem, 3.4vw, 0.9375rem); font-size: clamp(0.8125rem, 4vw, 0.9375rem); }
+  /* The three searches share the width, so that their words fit in the wide letters of a Linux desktop too. */
+  .segments { flex: 0 1 24rem; }
+  .segments label { flex: 1 1 auto; }
+  .segments span { padding-inline: 0.25rem; font-size: clamp(0.8125rem, 4vw, 0.9375rem); }
   .brand strong { font-size: 0.9375rem; line-height: 1.2; }
   .site { gap: 0.5rem; padding-block: 0.625rem; }
   /* A phone has room for the globe alone: its name stays for a screen reader. */
@@ -450,8 +452,8 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .families { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 0.875rem; }
   .families figcaption { padding: 0.5rem 0.75rem 0.625rem; font-size: 0.875rem; }
   .families p { font-size: 0.875rem; }
-  /* Beside a small picture, a long word breaks where its language allows it. */
-  .samples li p { hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+  /* Beside a small picture, a long word breaks where its language allows it, or where it must. */
+  .samples li p, .families :is(h3, p, figcaption) { hyphens: auto; hyphenate-limit-chars: 10 4 4; overflow-wrap: anywhere; }
   .facts-of-privacy { gap: 1rem; }
   .fold > summary { display: block; min-height: 3rem; padding: 0.75rem 1.25rem; border: 1px solid var(--control); border-radius: 0.875rem; text-align: center; }
   .fold[open] > summary { margin-bottom: 1.25rem; }
@@ -464,7 +466,8 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
 }
 /* The three searches stay on one line on the narrowest phones, in every language. */
 @media (max-width: 23.5rem) {
-  .segments span { padding-inline: 0.5rem; font-size: 0.875rem; }
+  .segments span { font-size: 0.8125rem; }
+  th, td { padding-inline-end: 0.5rem; font-size: 0.875rem; overflow-wrap: anywhere; }
   /* The name alone beside the logo: the picture and its button stay in the first window. */
   .brand > span > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .menu-button { padding-inline: 0.75rem; }
@@ -504,6 +507,9 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
 }
 
 /* Nine names under a narrow stage: smaller letters rather than a name cut short. */
+@media (min-width: 64rem) and (max-width: 90rem) {
+  .picture { font-size: 0.75rem; letter-spacing: -0.01em; }
+}
 @media (min-width: 64rem) and (max-width: 74rem) {
   .gallery { gap: 0.25rem; }
   .picture { font-size: 0.6875rem; letter-spacing: -0.01em; }
