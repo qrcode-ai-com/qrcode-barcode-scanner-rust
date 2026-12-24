@@ -75,7 +75,7 @@ HOST_SUFFIX = ".githubusercontent.com"
 NPM_REGISTRY = "https://registry.npmjs.org/"
 PYPI_FILES = "https://files.pythonhosted.org/"
 LIMIT = 256 * 1024 * 1024  # one member of an archive
-# One public file. The source archive of 0.14.2 weighs 323 MB, the photographs of its pages included.
+# One public file. With the photographs of its pages, a source archive has weighed 323 MB.
 FILE_LIMIT = 512 * 1024 * 1024
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
