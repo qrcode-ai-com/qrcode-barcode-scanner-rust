@@ -233,6 +233,11 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
     return `${text('ask.prompt')} ${[addressOf(language), addresses.page_source, ...pages].join(' ')}`;
   };
 
+  // A guide in English is announced as such, in brackets, and one in the language is not.
+  if (language.tag !== 'en' && (own.guide === undefined) !== /[(（]/.test(text('script.next.guideEnd'))) {
+    throw new Error(`texts/${language.tag}.json: next.guideEnd does not say the language of the guide that front-pages.json gives`);
+  }
+
   const computed = { 'page.address': addressOf(language), 'page.card': cardOf(language),
     'page.direction': RIGHT_TO_LEFT.has(language.tag.split('-')[0]) ? 'rtl' : 'ltr',
     // Where an image without a code leads: the guide in the language, or the English page about it.

@@ -329,9 +329,9 @@
       "thorough": "Spustit důkladný režim",
       "closer": "Vyfoťte kód zblízka, přímo zepředu a bez odlesků a nechte kolem něj prázdný okraj.",
       "another": "Vybrat jiný obrázek",
-      "guide": "Přečtěte si příručku s obrázky: ",
-      "guideName": "Proč nejde QR kód nebo čárový kód naskenovat",
-      "guideEnd": " (anglicky).",
+      "guide": "Přečtěte si v příručce: ",
+      "guideName": "Kód se nenačte? Zkontrolujte čtyři věci",
+      "guideEnd": ".",
       "sample": "Podívejte se, co skenování ukáže na fotce se dvěma kódy.",
       "scan": "Naskenovat: {name}"
     },

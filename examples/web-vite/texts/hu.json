@@ -328,9 +328,9 @@
       "thorough": "Indítsa el az Alapos módot",
       "closer": "Fényképezzen közelebbről, szemből és tükröződés nélkül, és hagyja meg a kód körüli üres margót.",
       "another": "Másik kép kiválasztása",
-      "guide": "Olvassa el a képes útmutatót: ",
-      "guideName": "Miért nem olvasható be egy QR-kód vagy egy vonalkód",
-      "guideEnd": " (angolul).",
+      "guide": "Olvassa el az útmutatóban: ",
+      "guideName": "Nem olvasható a kód? Négy dolgot nézzen meg",
+      "guideEnd": ".",
       "sample": "Nézze meg, mit ad a beolvasás egy kétkódos fényképen.",
       "scan": "Beolvasás: {name}"
     },

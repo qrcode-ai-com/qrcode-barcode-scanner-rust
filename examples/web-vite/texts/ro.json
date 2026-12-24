@@ -329,9 +329,9 @@
       "thorough": "Scanează în modul Detaliat",
       "closer": "Fotografiază mai de aproape, drept din față și fără reflexii, și păstrează marginea goală din jurul codului.",
       "another": "Alege altă imagine",
-      "guide": "Citește ghidul cu imagini: ",
-      "guideName": "De ce nu se scanează un cod QR sau un cod de bare",
-      "guideEnd": " (în engleză).",
+      "guide": "Citește în ghid: ",
+      "guideName": "Codul nu se citește? Verifică patru lucruri",
+      "guideEnd": ".",
       "sample": "Vezi ce arată o scanare pe o fotografie cu două coduri.",
       "scan": "Scanează: {name}"
     },
