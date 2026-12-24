@@ -906,7 +906,7 @@
       "brand": "இலைச்சாரல்",
       "links": ["பெட்டிகள்", "எங்கள் தோட்டம்"],
       "basket": "கூடை 1",
-      "title": "தேயிலை, ஏலக்காய், பட்டை, 1 கிலோ",
+      "title": "தேயிலை, ஏலக்காய், பட்டை, 1\u00a0கிலோ",
       "order": "ஆர்டர் 4827, இன்று பேக் செய்யப்பட்டது",
       "follow": "பார்சலைக் கண்காணி",
       "steps": ["பேக் ஆனது", "வழியில்", "டெலிவரி ஆனது"]
@@ -972,6 +972,106 @@
       "path": "/ementa",
       "brand": "Manhãlume",
       "links": ["Ementa", "Reservas", "Horário"]
+    }
+  },
+  "is": {
+    "parcel": {
+      "host": "blaberjamoi.example",
+      "path": "/pantanir/4827",
+      "brand": "Bláberjamói",
+      "links": ["Berjakassar", "Býlið okkar"],
+      "basket": "Karfa 1",
+      "title": "Bláber og týtuber, 2 kg",
+      "order": "Pöntun 4827, pakkað í dag",
+      "follow": "Rekja sendingu",
+      "steps": ["Pakkað", "Á leiðinni", "Afhent"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agust",
+      "brand": "Ondaluna",
+      "links": ["Dagskrá", "Miðar", "Staðsetning"]
+    },
+    "cafe": {
+      "host": "bollaskin.example",
+      "path": "/matsedill",
+      "brand": "Bollaskin",
+      "links": ["Matseðill", "Bóka borð", "Opnunartími"]
+    }
+  },
+  "af": {
+    "parcel": {
+      "host": "nartjiedal.example",
+      "path": "/bestellings/4827",
+      "brand": "Nartjiedal",
+      "links": ["Vrugtekassies", "Ons boord"],
+      "basket": "Mandjie 1",
+      "title": "Nartjies en amandels, 4 kg",
+      "order": "Bestelling 4827, vandag verpak",
+      "follow": "Volg my pakkie",
+      "steps": ["Verpak", "Onderweg", "Afgelewer"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/16-januarie",
+      "brand": "Ondaluna",
+      "links": ["Program", "Kaartjies", "Ligging"]
+    },
+    "cafe": {
+      "host": "stoeplig.example",
+      "path": "/spyskaart",
+      "brand": "Stoeplig",
+      "links": ["Spyskaart", "Besprekings", "Ure"]
+    }
+  },
+  "fr_CA": {
+    "parcel": {
+      "host": "valbleuet.example",
+      "path": "/commandes/4827",
+      "brand": "Valbleuet",
+      "links": ["Boîtes", "La ferme"],
+      "basket": "Panier 1",
+      "title": "Bleuets et airelles, 2 kg",
+      "order": "Commande 4827, emballée aujourd’hui",
+      "follow": "Suivre mon colis",
+      "steps": ["Emballé", "En route", "Livré"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-aout",
+      "brand": "Ondaluna",
+      "links": ["Programme", "Billets", "S’y rendre"]
+    },
+    "cafe": {
+      "host": "matinelle.example",
+      "path": "/menu",
+      "brand": "Matinelle",
+      "links": ["Menu", "Réserver", "Heures d’ouverture"]
+    }
+  },
+  "zh_HK": {
+    "parcel": {
+      "host": "shinuan.example",
+      "path": "/orders/4827",
+      "brand": "柿暖",
+      "links": ["水果箱", "我們的果園"],
+      "basket": "購物車 1",
+      "title": "甜柿與紅茶，3 公斤",
+      "order": "訂單 4827，今日包裝",
+      "follow": "追蹤包裹",
+      "steps": ["已包裝", "運送中", "已送達"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/0814",
+      "brand": "Ondaluna",
+      "links": ["節目", "購票", "交通"]
+    },
+    "cafe": {
+      "host": "tianqing.example",
+      "path": "/menu",
+      "brand": "天青小茶",
+      "links": ["餐牌", "訂座", "營業時間"]
     }
   }
 }

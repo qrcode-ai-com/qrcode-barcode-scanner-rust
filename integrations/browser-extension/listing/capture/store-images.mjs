@@ -3,7 +3,7 @@
 //
 //   node listing/capture/store-images.mjs [--extension build/chrome] [--out listing/images]
 //        [--scenes ../../docs/assets/scenes] [--fonts DIR] [--only 1,2,3,4,tiles]
-//        [--language en_US]
+//        [--language en_US] [--sites en]
 //
 // Run `npm run build` first. The script loads the unpacked extension, opens the sites of
 // pages.mjs, in the words of sites.json, from a local server and writes, under OUT:
@@ -16,7 +16,10 @@
 // extension and its name are the translated ones, the tiles carry the name of the extension with a
 // line of tiles.json, and the sites around it take the entry of that language in sites.json, or the
 // English one. The labels in the photographs are in the language of the scenes: give --scenes a
-// folder made for it. Chromium has no interface of its own for en and en_AU: they have the words of
+// folder made for it. --sites takes another entry of sites.json: fr_CA around the French extension.
+// Chromium never opens a few languages of Firefox, Icelandic among them: the catalog of src then
+// stands in for the English one, in a copy of the extension, and shows what Firefox shows.
+// Chromium has no interface of its own for en and en_AU: they have the words of
 // en_US and en_GB, and take their pictures.
 //
 // Every extension page is a capture, and every code it shows is held to scenes.json. The sites
@@ -28,7 +31,7 @@
 // changes no pinned archive.
 import { execFileSync } from 'node:child_process';
 import {
-  existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
@@ -39,17 +42,28 @@ import {
 } from '../../test/page-contract.mjs';
 import { BAR, SITES, WINDOW, desktop, freeSide, marquee, smallTile } from './pages.mjs';
 
-const extensionDir = resolve(option('--extension', join(HERE, 'build', 'chrome')));
+const packaged = resolve(option('--extension', join(HERE, 'build', 'chrome')));
 const out = resolve(option('--out', join(HERE, 'listing', 'images')));
 const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')));
 const fonts = option('--fonts', '');
 const only = option('--only', '1,2,3,4,tiles').split(',');
 const code = option('--language', 'en_US');
+const work = mkdtempSync(join(tmpdir(), 'qrscan-store-images-'));
+const opened = existsSync(join(packaged, '_locales', code));
+let extensionDir = packaged;
+if (!opened) {
+  extensionDir = join(work, 'extension');
+  cpSync(packaged, extensionDir, { recursive: true });
+  for (const english of ['en', 'en_US']) {
+    cpSync(join(HERE, 'src', '_locales', code), join(extensionDir, '_locales', english),
+      { recursive: true });
+  }
+}
 // The folders no and nb hold the same words, and the browser's name for Norwegian is nb.
 const running = code === 'no' ? 'nb' : code;
-const language = running.replace('_', '-');
+const language = opened ? running.replace('_', '-') : 'en-US';
 const texts = Object.fromEntries(Object.entries(JSON.parse(readFileSync(
-  join(extensionDir, '_locales', code, 'messages.json'), 'utf8')))
+  join(HERE, 'src', '_locales', code, 'messages.json'), 'utf8')))
   .map(([key, { message }]) => [key, message]));
 const NAME = texts.extensionName;
 const tiles = JSON.parse(readFileSync(join(HERE, 'listing', 'capture', 'tiles.json'), 'utf8'));
@@ -57,7 +71,8 @@ const line = tiles.lines[code];
 const title = tiles.breaks[code] ?? NAME;
 // The sites stay in one language, words, lang and dir together: English until theirs is written.
 const sites = JSON.parse(readFileSync(join(HERE, 'listing', 'capture', 'sites.json'), 'utf8'));
-const spoken = Object.hasOwn(sites, code) ? code : 'en';
+const wanted = option('--sites', code);
+const spoken = Object.hasOwn(sites, wanted) ? wanted : 'en';
 const direction = (one) => (['ar', 'fa', 'he'].includes(one) ? 'rtl' : 'ltr');
 const whole = title.replaceAll('|', '').replaceAll('_', ' ');
 check([' ', ''].some((space) => whole.replaceAll('\n', space) === NAME),
@@ -97,7 +112,6 @@ function siteOf(name) {
     right: rightOf(name) }) };
 }
 
-const work = mkdtempSync(join(tmpdir(), 'qrscan-store-images-'));
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2',
   '-subj', '/CN=localhost', '-keyout', join(work, 'key.pem'), '-out', join(work, 'cert.pem')],
 { stdio: 'ignore' });
@@ -140,7 +154,7 @@ exec "${chromium.executablePath()}" "$@" -AppleLanguages '(${language})'
 const context = await chromium.launchPersistentContext('', {
   ...browserFile,
   headless: true,
-  env: { ...process.env, LANGUAGE: running },
+  env: { ...process.env, LANGUAGE: opened ? running : 'en_US' },
   viewport: WINDOW,
   deviceScaleFactor: SCALE,
   colorScheme: 'light',
