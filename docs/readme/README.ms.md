@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ms-MY">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Satu enjin yang ditulis dalam Rust membaca kod QR pada poster konsert, kod bar EAN-13 pada tin minuman dan kod Aztec pada pas masuk pesawat, untuk Rust, Node.js, pelayar, Python, Go, PHP dan baris perintah" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ms-dark.webp?v=c380f178d0ec">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ms-light.webp?v=307245ab26cb" alt="Satu enjin yang ditulis dalam Rust membaca kod QR pada poster konsert, kod bar EAN-13 pada tin minuman dan kod Aztec pada pas masuk pesawat, untuk Rust, Node.js, pelayar, Python, Go, PHP dan baris perintah" width="100%">
     </picture>
   </a>
 </p>

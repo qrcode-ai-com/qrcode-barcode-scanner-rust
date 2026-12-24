@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/cs-CZ">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Jediné jádro napsané v Rustu čte QR kód z koncertního plakátu, čárový kód EAN-13 z plechovky limonády a kód Aztec z palubní vstupenky, pro Rust, Node.js, prohlížeč, Python, Go, PHP a příkazový řádek" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-cs-dark.webp?v=d57ec6ac3402">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-cs-light.webp?v=4c23750e0c34" alt="Jediné jádro napsané v Rustu čte QR kód z koncertního plakátu, čárový kód EAN-13 z plechovky limonády a kód Aztec z palubní vstupenky, pro Rust, Node.js, prohlížeč, Python, Go, PHP a příkazový řádek" width="100%">
     </picture>
   </a>
 </p>

@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ro-RO">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Un singur motor scris în Rust citește codul QR de pe un afiș de concert, codul de bare EAN-13 de pe o doză de suc și codul Aztec de pe o carte de îmbarcare, pentru Rust, Node.js, browser, Python, Go, PHP și linia de comandă" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ro-dark.webp?v=320c688b1cb1">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ro-light.webp?v=3328b92fd693" alt="Un singur motor scris în Rust citește codul QR de pe un afiș de concert, codul de bare EAN-13 de pe o doză de suc și codul Aztec de pe o carte de îmbarcare, pentru Rust, Node.js, browser, Python, Go, PHP și linia de comandă" width="100%">
     </picture>
   </a>
 </p>

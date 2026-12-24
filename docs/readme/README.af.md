@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/af-ZA">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Een enjin wat in Rust geskryf is, lees die QR-kode op 'n konsertplakkaat, die EAN-13-strepieskode op 'n koeldrankblikkie en die Aztec-kode op 'n instapkaart, vir Rust, Node.js, die blaaier, Python, Go, PHP en die opdragreël" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-af-dark.webp?v=80fc2feca4fa">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-af-light.webp?v=95433d55d41a" alt="Een enjin wat in Rust geskryf is, lees die QR-kode op 'n konsertplakkaat, die EAN-13-strepieskode op 'n koeldrankblikkie en die Aztec-kode op 'n instapkaart, vir Rust, Node.js, die blaaier, Python, Go, PHP en die opdragreël" width="100%">
     </picture>
   </a>
 </p>

@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/hi-IN">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Rust में लिखा एक ही इंजन कॉन्सर्ट के पोस्टर का QR कोड, कोल्ड ड्रिंक के कैन का EAN-13 बारकोड और बोर्डिंग पास का Aztec कोड पढ़ता है, और Rust, Node.js, ब्राउज़र, Python, Go, PHP और कमांड लाइन के लिए मिलता है" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-hi-dark.webp?v=640d4b535e46">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-hi-light.webp?v=2959527b8665" alt="Rust में लिखा एक ही इंजन कॉन्सर्ट के पोस्टर का QR कोड, कोल्ड ड्रिंक के कैन का EAN-13 बारकोड और बोर्डिंग पास का Aztec कोड पढ़ता है, और Rust, Node.js, ब्राउज़र, Python, Go, PHP और कमांड लाइन के लिए मिलता है" width="100%">
     </picture>
   </a>
 </p>

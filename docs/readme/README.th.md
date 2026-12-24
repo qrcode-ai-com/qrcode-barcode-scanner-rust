@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/th-TH">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="เอนจินตัวเดียวที่เขียนด้วย Rust อ่านคิวอาร์โค้ดบนโปสเตอร์คอนเสิร์ต บาร์โค้ด EAN-13 บนกระป๋องเครื่องดื่ม และโค้ด Aztec บนบอร์ดดิ้งพาส ใช้ได้กับ Rust, Node.js, เบราว์เซอร์, Python, Go, PHP และบรรทัดคำสั่ง" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-th-dark.webp?v=ec7935a7a2f4">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-th-light.webp?v=cebafadbe164" alt="เอนจินตัวเดียวที่เขียนด้วย Rust อ่านคิวอาร์โค้ดบนโปสเตอร์คอนเสิร์ต บาร์โค้ด EAN-13 บนกระป๋องเครื่องดื่ม และโค้ด Aztec บนบอร์ดดิ้งพาส ใช้ได้กับ Rust, Node.js, เบราว์เซอร์, Python, Go, PHP และบรรทัดคำสั่ง" width="100%">
     </picture>
   </a>
 </p>

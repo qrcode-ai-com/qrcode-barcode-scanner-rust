@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/fi-FI">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Yksi Rustilla kirjoitettu moottori lukee konserttijulisteen QR-koodin, limutölkin EAN-13-viivakoodin ja tarkastuskortin Aztec-koodin, ja sen saa Rustille, Node.js:lle, selaimelle, Pythonille, Golle, PHP:lle ja komentoriville" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fi-dark.webp?v=f5498090fa5c">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-fi-light.webp?v=5deed69721be" alt="Yksi Rustilla kirjoitettu moottori lukee konserttijulisteen QR-koodin, limutölkin EAN-13-viivakoodin ja tarkastuskortin Aztec-koodin, ja sen saa Rustille, Node.js:lle, selaimelle, Pythonille, Golle, PHP:lle ja komentoriville" width="100%">
     </picture>
   </a>
 </p>

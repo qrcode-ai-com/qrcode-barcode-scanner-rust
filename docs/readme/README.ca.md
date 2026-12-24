@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ca-ES">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Un sol motor escrit en Rust llegeix el codi QR d'un cartell de concert, el codi de barres EAN-13 d'una llauna de refresc i el codi Aztec d'una targeta d'embarcament, per a Rust, Node.js, el navegador, Python, Go, PHP i la línia d'ordres" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ca-dark.webp?v=3d977f694903">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ca-light.webp?v=9845326d417f" alt="Un sol motor escrit en Rust llegeix el codi QR d'un cartell de concert, el codi de barres EAN-13 d'una llauna de refresc i el codi Aztec d'una targeta d'embarcament, per a Rust, Node.js, el navegador, Python, Go, PHP i la línia d'ordres" width="100%">
     </picture>
   </a>
 </p>

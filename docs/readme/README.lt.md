@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/lt-LT">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Vienas Rust kalba parašytas variklis nuskaito QR kodą nuo koncerto plakato, EAN-13 brūkšninį kodą nuo gėrimo skardinės ir Aztec kodą nuo įlaipinimo kortelės; jis skirtas Rust, Node.js, naršyklei, Python, Go, PHP ir komandų eilutei" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-lt-dark.webp?v=47fb10668ebd">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-lt-light.webp?v=b5eca542d83f" alt="Vienas Rust kalba parašytas variklis nuskaito QR kodą nuo koncerto plakato, EAN-13 brūkšninį kodą nuo gėrimo skardinės ir Aztec kodą nuo įlaipinimo kortelės; jis skirtas Rust, Node.js, naršyklei, Python, Go, PHP ir komandų eilutei" width="100%">
     </picture>
   </a>
 </p>

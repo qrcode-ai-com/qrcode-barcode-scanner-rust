@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/sr-RS">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Jedan mehanizam napisan u jeziku Rust čita QR kod sa koncertnog plakata, bar-kod EAN-13 sa limenke soka i kod Aztec sa karte za ukrcavanje, za Rust, Node.js, pregledač, Python, Go, PHP i komandnu liniju" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-sr-dark.webp?v=e63f41923451">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-sr-light.webp?v=215f6e97714a" alt="Jedan mehanizam napisan u jeziku Rust čita QR kod sa koncertnog plakata, bar-kod EAN-13 sa limenke soka i kod Aztec sa karte za ukrcavanje, za Rust, Node.js, pregledač, Python, Go, PHP i komandnu liniju" width="100%">
     </picture>
   </a>
 </p>

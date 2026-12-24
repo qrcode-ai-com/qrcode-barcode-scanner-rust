@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/bg-BG">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Един двигател, написан на Rust, чете QR кода от концертен плакат, баркода EAN-13 от кутийка безалкохолно и кода Aztec от бордна карта, за Rust, Node.js, браузъра, Python, Go, PHP и командния ред" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-bg-dark.webp?v=b9899c4ca229">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-bg-light.webp?v=18cebee7b350" alt="Един двигател, написан на Rust, чете QR кода от концертен плакат, баркода EAN-13 от кутийка безалкохолно и кода Aztec от бордна карта, за Rust, Node.js, браузъра, Python, Go, PHP и командния ред" width="100%">
     </picture>
   </a>
 </p>

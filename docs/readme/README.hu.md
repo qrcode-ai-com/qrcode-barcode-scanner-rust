@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/hu-HU">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ből és parancssorból" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-hu-dark.webp?v=ef94dc579538">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-hu-light.webp?v=2afecd7e3c3b" alt="Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ből és parancssorból" width="100%">
     </picture>
   </a>
 </p>

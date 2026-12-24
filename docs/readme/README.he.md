@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/he-IL">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="מנוע אחד שנכתב ב־Rust קורא קוד QR מכרזה של הופעה, ברקוד EAN-13 מפחית משקה וקוד Aztec מכרטיס עלייה למטוס, עבור Rust, ‏Node.js, הדפדפן, Python, ‏Go, ‏PHP ושורת הפקודה" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-he-dark.webp?v=5b1227e7f582">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-he-light.webp?v=cccff72d75a3" alt="מנוע אחד שנכתב ב־Rust קורא קוד QR מכרזה של הופעה, ברקוד EAN-13 מפחית משקה וקוד Aztec מכרטיס עלייה למטוס, עבור Rust, ‏Node.js, הדפדפן, Python, ‏Go, ‏PHP ושורת הפקודה" width="100%">
     </picture>
   </a>
 </p>

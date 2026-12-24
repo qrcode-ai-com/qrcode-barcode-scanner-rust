@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/el-GR">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Μία μηχανή γραμμένη σε Rust διαβάζει τον κωδικό QR μιας αφίσας συναυλίας, το barcode EAN-13 ενός κουτιού αναψυκτικού και τον κωδικό Aztec μιας κάρτας επιβίβασης, για Rust, Node.js, πρόγραμμα περιήγησης, Python, Go, PHP και γραμμή εντολών" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-el-dark.webp?v=ca69657701ac">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-el-light.webp?v=6afc4943ec21" alt="Μία μηχανή γραμμένη σε Rust διαβάζει τον κωδικό QR μιας αφίσας συναυλίας, το barcode EAN-13 ενός κουτιού αναψυκτικού και τον κωδικό Aztec μιας κάρτας επιβίβασης, για Rust, Node.js, πρόγραμμα περιήγησης, Python, Go, PHP και γραμμή εντολών" width="100%">
     </picture>
   </a>
 </p>

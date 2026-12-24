@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ar-AE">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="محرّك واحد مكتوب بلغة Rust يقرأ رمز QR على ملصق حفل، وباركود EAN-13 على علبة مشروب، ورمز Aztec على بطاقة صعود الطائرة، ويعمل مع Rust وNode.js والمتصفح وPython وGo وPHP وسطر الأوامر" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ar-dark.webp?v=c3f890c9fd0c">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ar-light.webp?v=dd124a7bd541" alt="محرّك واحد مكتوب بلغة Rust يقرأ رمز QR على ملصق حفل، وباركود EAN-13 على علبة مشروب، ورمز Aztec على بطاقة صعود الطائرة، ويعمل مع Rust وNode.js والمتصفح وPython وGo وPHP وسطر الأوامر" width="100%">
     </picture>
   </a>
 </p>

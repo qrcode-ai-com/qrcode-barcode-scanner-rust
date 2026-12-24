@@ -149,7 +149,7 @@ To change a sentence, edit it in each file of `texts/`.
 To add a language:
 
 1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, up to five in Arabic. `plural` in `page_content.py` chooses between them.
-2. In `page_content.py`, add its name to `LANGUAGES` and its banner to `BANNERS`, in the order of the names in the repository's README. `shared("da-DK")` is the English banner with a link to the home page in that language. A language written from right to left also goes in `RIGHT_TO_LEFT`.
+2. In `page_content.py`, add its name to `LANGUAGES` and its banner to `BANNERS`, in the order of the names in the repository's README. [build.py](../../docs/assets/readme/heroes/build.py) draws the banner of a language, and `hero` takes the first 12 characters of the SHA-256 of its light and dark files. A language written from right to left also goes in `RIGHT_TO_LEFT`.
 3. When it has its own parcel, concert poster, menu card and market table, put them in `docs/assets/scenes/da/`, add the language to `PHOTOS` in `scan_view.py` and describe them under `samples` in its texts. Until then, it shows the English ones.
 
 The tests name each text that is missing, unused or still in English, and each link that leads to another language.

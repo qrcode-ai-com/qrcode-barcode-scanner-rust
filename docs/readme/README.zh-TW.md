@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/zh-TW">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="同一個以 Rust 撰寫的引擎，讀出演唱會海報上的 QR Code、飲料罐上的 EAN-13 條碼，以及登機證上的 Aztec 碼，可用於 Rust、Node.js、瀏覽器、Python、Go、PHP 與命令列" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-zh-TW-dark.webp?v=f3cc05abab6c">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-zh-TW-light.webp?v=377ed1bd0988" alt="同一個以 Rust 撰寫的引擎，讀出演唱會海報上的 QR Code、飲料罐上的 EAN-13 條碼，以及登機證上的 Aztec 碼，可用於 Rust、Node.js、瀏覽器、Python、Go、PHP 與命令列" width="100%">
     </picture>
   </a>
 </p>

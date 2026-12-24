@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/zh-CN">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="用 Rust 编写的同一个引擎，读出演唱会海报上的二维码、饮料罐上的 EAN-13 条形码和登机牌上的 Aztec 码，可用于 Rust、Node.js、浏览器、Python、Go、PHP 和命令行" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-zh-CN-dark.webp?v=8b0f742348b5">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-zh-CN-light.webp?v=83dc4ffe9f2d" alt="用 Rust 编写的同一个引擎，读出演唱会海报上的二维码、饮料罐上的 EAN-13 条形码和登机牌上的 Aztec 码，可用于 Rust、Node.js、浏览器、Python、Go、PHP 和命令行" width="100%">
     </picture>
   </a>
 </p>

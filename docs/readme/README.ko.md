@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ko-KR">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Rust로 만든 엔진 하나가 콘서트 포스터의 QR코드, 음료 캔의 EAN-13 바코드, 탑승권의 Aztec 코드를 읽는 그림. Rust, Node.js, 브라우저, Python, Go, PHP, 명령줄에서 사용" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ko-dark.webp?v=f5fc88f4105f">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ko-light.webp?v=79e408516614" alt="Rust로 만든 엔진 하나가 콘서트 포스터의 QR코드, 음료 캔의 EAN-13 바코드, 탑승권의 Aztec 코드를 읽는 그림. Rust, Node.js, 브라우저, Python, Go, PHP, 명령줄에서 사용" width="100%">
     </picture>
   </a>
 </p>

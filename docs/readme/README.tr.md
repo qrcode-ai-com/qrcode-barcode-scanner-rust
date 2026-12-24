@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/tr-TR">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Rust ile yazılmış tek bir motor, bir konser afişindeki QR kodu, bir içecek kutusundaki EAN-13 barkodunu ve bir biniş kartındaki Aztec kodunu okuyor. Rust, Node.js, tarayıcı, Python, Go, PHP ve komut satırı için" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-tr-dark.webp?v=23c238d00a1a">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-tr-light.webp?v=2a1b8eaa8b61" alt="Rust ile yazılmış tek bir motor, bir konser afişindeki QR kodu, bir içecek kutusundaki EAN-13 barkodunu ve bir biniş kartındaki Aztec kodunu okuyor. Rust, Node.js, tarayıcı, Python, Go, PHP ve komut satırı için" width="100%">
     </picture>
   </a>
 </p>

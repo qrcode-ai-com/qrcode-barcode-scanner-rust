@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/vi-VN">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Một bộ giải mã viết bằng Rust đọc mã QR trên áp phích hòa nhạc, mã vạch EAN-13 trên lon nước và mã Aztec trên thẻ lên máy bay, dùng cho Rust, Node.js, trình duyệt, Python, Go, PHP và dòng lệnh" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-vi-dark.webp?v=1650d2f49f44">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-vi-light.webp?v=9d91717a3245" alt="Một bộ giải mã viết bằng Rust đọc mã QR trên áp phích hòa nhạc, mã vạch EAN-13 trên lon nước và mã Aztec trên thẻ lên máy bay, dùng cho Rust, Node.js, trình duyệt, Python, Go, PHP và dòng lệnh" width="100%">
     </picture>
   </a>
 </p>

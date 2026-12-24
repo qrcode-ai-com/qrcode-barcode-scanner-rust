@@ -12,8 +12,8 @@
 <p align="center">
   <a href="https://qrcode-ai.com/ta-IN">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-dark.webp?v=b6391861e9e3">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/scanner-hero-light.webp?v=fb84d7691c59" alt="Rust மொழியில் எழுதப்பட்ட ஒரே இயந்திரம் இசை நிகழ்ச்சி சுவரொட்டியின் QR குறியீட்டையும், குளிர்பான டின்னின் EAN-13 பார்கோடையும், போர்டிங் பாஸின் Aztec குறியீட்டையும் படிக்கிறது. Rust, Node.js, உலாவி, Python, Go, PHP மற்றும் கட்டளை வரிக்குக் கிடைக்கிறது" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ta-dark.webp?v=979998b83cbc">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/heroes/scanner-hero-ta-light.webp?v=d6e47a750044" alt="Rust மொழியில் எழுதப்பட்ட ஒரே இயந்திரம் இசை நிகழ்ச்சி சுவரொட்டியின் QR குறியீட்டையும், குளிர்பானக் கேனின் EAN-13 பார்கோடையும், போர்டிங் பாஸின் Aztec குறியீட்டையும் படிக்கிறது. Rust, Node.js, உலாவி, Python, Go, PHP மற்றும் கட்டளை வரிக்குக் கிடைக்கிறது" width="100%">
     </picture>
   </a>
 </p>

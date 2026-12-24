@@ -36,8 +36,6 @@ IN_ENGLISH = {"fr": "(en anglais)", "de": "(auf Englisch)", "es": "(en inglés)"
               "fi": "(englanniksi)", "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)",
               "el": "(στα αγγλικά)", "bg": "(на английски)", "uk": "(англійською)", "he": "(באנגלית)",
               "hi": "(अंग्रेज़ी में)", "ta": "(ஆங்கிலத்தில்)", "th": "(ภาษาอังกฤษ)", "zh-tw": "（英文）"}
-# The languages whose front page of the repository has a banner of its own. The others show the English one.
-WITH_BANNER = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
 FRONT_PAGES = json.loads(page.FRONT_PAGES.read_text(encoding="utf-8"))
 NINE = json.loads((ROOT / "scripts" / "site-pages.json").read_text(encoding="utf-8"))["languages"]
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
@@ -177,14 +175,6 @@ def test_every_link_leads_to_a_page_in_the_language(code):
     assert len(set(named)) == len(named), "each link has its own words"
 
 
-def test_a_language_without_a_banner_of_its_own_shows_the_english_one_and_leads_to_its_home_page():
-    english = (ROOT / "README.md").read_text(encoding="utf-8")
-    for code in set(TRANSLATED) - set(WITH_BANNER):
-        banner = page.BANNERS[code]
-        assert banner.light in english and banner.dark in english, code
-        assert banner.link == NINE[SITE[code]]["home"], code
-
-
 @pytest.mark.parametrize("code", TRANSLATED)
 def test_the_front_page_of_the_language_has_the_parts_that_are_linked(code):
     name = page.texts_name(code)
@@ -202,8 +192,8 @@ def test_the_front_page_of_the_language_has_the_parts_that_are_linked(code):
     guide = FRONT_PAGES[name].get("guide")
     assert (guide is not None) == (f"/languages/{code}" in readme)
     banner = page.BANNERS[code]
-    if code in WITH_BANNER:
-        assert banner.light in readme and banner.dark in readme and f'alt="{TEXTS[code]["banner_alt"]}"' in readme
+    assert f"/heroes/scanner-hero-{name}-light.webp" in banner.light
+    assert banner.light in readme and banner.dark in readme and f'alt="{TEXTS[code]["banner_alt"]}"' in readme
 
 
 @pytest.mark.parametrize("code", list(page.LANGUAGES))
