@@ -37,22 +37,22 @@ Ta odprtokodni bralnik je namenjen skeniranju QR kode in črtne kode, na vašem 
 ## Hitri začetek
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Rumen paket z modrim trakom. Na nalepki je temno modra koda QR na rumeni podlagi, pod njo pa dolga črtna koda" width="100%"></a>
+  <a href="../assets/scenes/sl/parcel.jpg"><img src="../assets/scenes/sl/parcel.jpg" alt="Sivkasto moder paket med marelicami in sivko. Na nalepki je temno rdeča koda QR na rožnati podlagi, pod njo pa dolga črtna koda" width="100%"></a>
 </p>
 
-Na nalepki tega paketa z limonami sta ena koda QR in ena črtna koda. Namestite `qrscan` s Homebrew v sistemu macOS ali Linux ([Windows in drugi sistemi](#ukazna-vrstica)), nato preberite fotografijo:
+Na nalepki tega paketa z marelicami sta ena koda QR in ena črtna koda. Namestite `qrscan` s Homebrew v sistemu macOS ali Linux ([Windows in drugi sistemi](#ukazna-vrstica)), nato preberite fotografijo:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sl/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Eno skeniranje vrne obe kodi: povezavo iz kode QR in šifro artikla iz črtne kode.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/sl-SI"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Tržna miza od zgoraj: limete, bazilika, beluši, tri nalepke in račun s skupaj petimi natisnjenimi kodami" width="100%"></a>
+      <a href="../assets/scenes/sl/market.jpg"><img src="../assets/scenes/sl/market.jpg" alt="Tržna miza od zgoraj: slive, paprika, lisičke, tri nalepke in račun s skupaj petimi natisnjenimi kodami" width="100%"></a>
       <p><b>Več kod hkrati</b><br>Tri nalepke in račun, pet kod, pet oblik zapisa:</p>
-      <p>Koda QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, torej »plačano 14,50«</p>
+      <p>Koda QR: <code>https://qrcode-ai.com/sl-SI</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>ZABOJ-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 16,00</code>, torej 16 evrov</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Zbledel plakat na vijolični steni: od kode QR je ostala le še svetlo vijolična na kremni podlagi" width="100%"></a>
@@ -91,7 +91,7 @@ Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai
 Če želite fotografijo s tržnice prebrati sami, odstranite časovno omejitev z `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sl/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

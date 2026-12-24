@@ -37,22 +37,22 @@ Aquest lector de codi obert serveix per escanejar codis QR i codis de barres al 
 ## Inici ràpid
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Un paquet groc amb cinta blava. A l'etiqueta hi ha un codi QR blau fosc sobre fons groc i, a sota, un codi de barres llarg" width="100%"></a>
+  <a href="../assets/scenes/ca/parcel.jpg"><img src="../assets/scenes/ca/parcel.jpg" alt="Un paquet blau fosc entre mandarines i ametlles. A l'etiqueta hi ha un codi QR verd fosc sobre fons verd clar i, a sota, un codi de barres llarg" width="100%"></a>
 </p>
 
-L'etiqueta d'aquest paquet de llimones porta un codi QR i un codi de barres. Instal·la `qrscan` amb Homebrew a macOS o Linux ([Windows i altres sistemes](#línia-dordres)) i llegeix la foto:
+L'etiqueta d'aquest paquet de mandarines porta un codi QR i un codi de barres. Instal·la `qrscan` amb Homebrew a macOS o Linux ([Windows i altres sistemes](#línia-dordres)) i llegeix la foto:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ca/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Un sol escaneig dona els dos codis: l'enllaç del codi QR i la referència de l'article del codi de barres.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ca-ES"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Ho vols provar sense instal·lar res? Aquesta [pàgina de demostració](https://
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Una taula de mercat vista des de dalt: llimes, alfàbrega, espàrrecs, tres etiquetes i un tiquet, amb cinc codis impresos en total" width="100%"></a>
+      <a href="../assets/scenes/ca/market.jpg"><img src="../assets/scenes/ca/market.jpg" alt="Una taula de mercat vista des de dalt: tomàquets, olives, pebrots verds, tres etiquetes i un tiquet, amb cinc codis impresos en total" width="100%"></a>
       <p><b>Diversos codis alhora</b><br>Tres etiquetes i un tiquet, cinc codis, cinc formats:</p>
-      <p>Codi QR: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, és a dir, «pagat 14,50»</p>
+      <p>Codi QR: <code>https://qrcode-ai.com/ca-ES</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CAIXA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 15,00</code>, és a dir, 15 euros</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Un cartell descolorit en una paret lila: del codi QR només en queda un lila pàl·lid sobre fons crema" width="100%"></a>
@@ -91,7 +91,7 @@ Ho vols provar sense instal·lar res? Aquesta [pàgina de demostració](https://
 Per llegir tu mateix la foto del mercat, treu el límit de temps amb `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ca/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

@@ -37,22 +37,22 @@ Scan QR-kode og stregkode på din egen computer eller i dit eget program med den
 ## Kom hurtigt i gang
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="En gul pakke med blå tape. På etiketten sidder en mørkeblå QR-kode på gul bund og en lang stregkode nedenunder" width="100%"></a>
+  <a href="../assets/scenes/da/parcel.jpg"><img src="../assets/scenes/da/parcel.jpg" alt="En mosgrøn pakke mellem blåbær og tyttebær. På etiketten sidder en mørkerød QR-kode på lyserød bund og en lang stregkode nedenunder" width="100%"></a>
 </p>
 
-Etiketten på denne pakke med citroner har én QR-kode og én stregkode. Installer `qrscan` med Homebrew på macOS eller Linux ([Windows og andre systemer](#kommandolinjen)), og læs så fotoet:
+Etiketten på denne pakke med bær har én QR-kode og én stregkode. Installer `qrscan` med Homebrew på macOS eller Linux ([Windows og andre systemer](#kommandolinjen)), og læs så fotoet:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/da/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Én scanning giver begge koder: linket fra QR-koden og varenummeret fra stregkoden.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/da-DK"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Vil du prøve uden at installere noget? Denne [demoside](https://qrcode-ai-com.g
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Et markedsbord set ovenfra: limefrugter, basilikum, asparges, tre etiketter og en bon med fem trykte koder i alt" width="100%"></a>
+      <a href="../assets/scenes/da/market.jpg"><img src="../assets/scenes/da/market.jpg" alt="Et markedsbord set ovenfra: jordbær, dild, nye kartofler, tre etiketter og en bon med fem trykte koder i alt" width="100%"></a>
       <p><b>Flere koder på én gang</b><br>Tre etiketter og en bon, fem koder, fem formater:</p>
-      <p>QR-kode: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, altså »betalt 14,50«</p>
+      <p>QR-kode: <code>https://qrcode-ai.com/da-DK</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KASSE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>DKK 150</code>, altså 150 kroner</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="En falmet plakat på en lilla væg: der er kun lys lilla tilbage af QR-koden på den cremefarvede bund" width="100%"></a>
@@ -91,7 +91,7 @@ Vil du prøve uden at installere noget? Denne [demoside](https://qrcode-ai-com.g
 Vil du selv læse fotoet fra markedet, så fjern tidsgrænsen med `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/da/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Csomag",
       "name": "a csomag fényképe",
-      "alt": "Sárga csomag egy sárga asztalon, felülnézetben, kobaltkék szalaggal lezárva. A címkéjén kék QR-kód látható sárga alapon és egy széles vonalkód, mellette egy nyitott doboz citrom.",
-      "about": "Egy citromos csomag címkéje. A QR-kódban egy rövid hivatkozás van a QR Code AI oldalára, a vonalkódban egy készletszám."
+      "alt": "Felülről fényképezett levendulakék csomag azonos színű asztalon: a fehér címkén sötétbarna QR-kód barackszínű alapon és széles vonalkód. Körülötte piros arcú sárgabarackok, zsineggel átkötött levendulacsokor és egy üveg baracklekvár kanállal.",
+      "about": "Egy sárgabarackos, levendulás csomag címkéje. A QR-kód a QR Code AI oldalát nyitja meg, a vonalkódban egy készletszám van."
     },
     "concert": {
       "label": "Koncert",
       "name": "a koncertplakát fényképe",
-      "alt": "Bekeretezett koncertplakát egy nedves, lila csempés falon, éjszaka: színes üvegből formált hullám a lemenő nap előtt, nagy QR-kód a jegyekhez, az utcán rózsaszín neonfények tükröződnek.",
-      "about": "Egy koncertplakát az utcán. A „Tickets here” (jegyek itt) felirat melletti QR-kód a QR-kód-olvasót nyitja meg."
+      "alt": "Bekeretezett koncertplakát sötétzöld falon, lámpafényben: aranysárga hold hatalmas hímzett szirmok és levelek között, az Ondaluna név és egy nagy QR-kód a jegyekhez. Balra egy gangos ház esti udvara muskátlikkal, égősorral és kis kerek asztalokkal.",
+      "about": "Egy koncertplakát egy gangos ház udvarán. A „Jegyek itt” felirat melletti QR-kód a QR Code AI oldalát nyitja meg."
     },
     "drink": {
       "label": "Üdítő",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kávézó",
       "name": "a kávézó fényképe",
-      "alt": "Narancssárga asztali kártya nagy barna QR-kóddal egy napsütötte kávéházi asztalon, mellette tejeskávé, croissant és egy narancssárga boglárka borostyánszínű vázában. A kártyán ez áll: „Scan for the menu”.",
-      "about": "Egy kártya a kávézó asztalán, rajta: „Scan for the menu” (olvassa be az étlapért). A QR-kódja a QR-kód-generátort nyitja meg."
+      "alt": "Aranysárga asztali kártya nagy, sötét QR-kóddal egy vörös márványasztalon, mellette tejhabos kávé és egy pohár víz ezüstszínű tálcán, két szelet mákos tekercs és egy tálka szilva. A kártyán ez áll: „Jó reggelt, kész a kávé!” és „Étlap QR-kóddal”.",
+      "about": "Egy kártya a kávéház asztalán, rajta: „Étlap QR-kóddal”. A QR-kódja a QR Code AI oldalát nyitja meg."
     },
     "boarding": {
       "label": "Repülő",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Piac",
       "name": "a piac fényképe",
-      "alt": "Zöld piaci asztal felülnézetben: lime, bazsalikom, spárga, saláta és retek öt kód körül. Vonalkód egy lime matricáján, QR-kód a pesztó címkéjén, Data Matrix egy piros bazsalikomos kártyán, a nyugtán pedig még egy vonalkód és egy Aztec-kód.",
-      "about": "Öt kód egyetlen fényképen: egy árcímke, egy függőcímke, egy ládakártya és egy nyugta."
+      "alt": "Korallszínű piaci terítő felülről: piros és sárga paprika, szilva, fokhagyma, kukorica, mákgubók és rókagomba öt kód körül. Vonalkód a szilva címkéjén, QR-kód a „Ma lecsó” táblán, Data Matrix a zöld mákkártyán, második vonalkód és Aztec-kód az 5500 forintos blokkon.",
+      "about": "Öt kód egyetlen fényképen: egy árcímke, egy tábla, egy ládakártya és egy nyugta."
     },
     "coffee": {
       "label": "Nincs kód",

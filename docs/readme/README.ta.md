@@ -37,22 +37,22 @@
 ## விரைவான தொடக்கம்
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="நீல நாடா ஒட்டிய மஞ்சள் பார்சல். அதன் லேபிளில் மஞ்சள் பின்னணியில் கருநீல QR குறியீடும் அதன் கீழே நீளமான பார்கோடும் உள்ளன" width="100%"></a>
+  <a href="../assets/scenes/ta/parcel.jpg"><img src="../assets/scenes/ta/parcel.jpg" alt="தேயிலையும் மசாலாப் பொருள்களும் சுற்றியுள்ள இளஞ்சிவப்புப் பார்சல். அதன் லேபிளில் வெளிர் பச்சைப் பின்னணியில் அடர் பச்சை QR குறியீடும் அதன் கீழே நீளமான பார்கோடும் உள்ளன" width="100%"></a>
 </p>
 
-எலுமிச்சை உள்ள இந்தப் பார்சலின் லேபிளில் ஒரு QR குறியீடும் ஒரு பார்கோடும் உள்ளன. macOS அல்லது Linux கணினியில் Homebrew மூலம் `qrscan` கட்டளையை நிறுவுங்கள் ([Windows மற்றும் பிற கணினிகள்](#கட்டளை-வரி)), பிறகு புகைப்படத்தைப் படியுங்கள்:
+தேயிலை உள்ள இந்தப் பார்சலின் லேபிளில் ஒரு QR குறியீடும் ஒரு பார்கோடும் உள்ளன. macOS அல்லது Linux கணினியில் Homebrew மூலம் `qrscan` கட்டளையை நிறுவுங்கள் ([Windows மற்றும் பிற கணினிகள்](#கட்டளை-வரி)), பிறகு புகைப்படத்தைப் படியுங்கள்:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ta/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 ஒரே ஸ்கேனில் இரண்டு குறியீடுகளும் கிடைக்கும்: QR குறியீட்டின் இணைப்பும் பார்கோடின் பொருள் குறியீடும்.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/ta-IN"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="மேலிருந்து தெரியும் சந்தை மேசை: எலுமிச்சை, துளசி, தண்ணீர்விட்டான் தண்டுகள், மூன்று லேபிள்கள், ஒரு ரசீது. மொத்தம் ஐந்து குறியீடுகள் அச்சிடப்பட்டுள்ளன" width="100%"></a>
+      <a href="../assets/scenes/ta/market.jpg"><img src="../assets/scenes/ta/market.jpg" alt="மேலிருந்து தெரியும் சந்தை மேசை: மாம்பழம், வெண்டைக்காய், தக்காளி, மூன்று லேபிள்கள், ஒரு ரசீது. மொத்தம் ஐந்து குறியீடுகள் அச்சிடப்பட்டுள்ளன" width="100%"></a>
       <p><b>ஒரே நேரத்தில் பல குறியீடுகள்</b><br>மூன்று லேபிள்கள், ஒரு ரசீது, ஐந்து குறியீடுகள், ஐந்து வடிவங்கள்:</p>
-      <p>QR குறியீடு: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, அதாவது “14.50 செலுத்தப்பட்டது”</p>
+      <p>QR குறியீடு: <code>https://qrcode-ai.com/ta-IN</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>PETTI-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>INR 250</code>, அதாவது 250 ரூபாய்</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="ஊதா சுவரில் மங்கிய சுவரொட்டி: QR குறியீட்டில் வெளிர் ஊதா நிறம் மட்டுமே கிரீம் பின்னணியில் மிஞ்சியுள்ளது" width="100%"></a>
@@ -91,7 +91,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 சந்தைப் புகைப்படத்தை நீங்களே படிக்க, `--budget-ms 0` மூலம் நேர வரம்பை நீக்குங்கள்:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ta/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

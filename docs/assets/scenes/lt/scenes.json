@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Slyvų dėžė, paruošta siųsti",
+      "alt": "Violetinė siunta iš viršaus ant slyvų spalvos stalo: baltoje etiketėje tamsiai rudas QR kodas gintariniame fone ir platus brūkšninis kodas. Aplink guli slyvos, stiklainis medaus su mediniu šaukštu medui ir gabalėlis korio.",
+      "dominant_color": "#72466f",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 260661,
+        "sha256": "6b02729423b040361b57a6c8a35039632e2fe14e2482b55b25b26b757b4341f8"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23258,
+        "sha256": "41efb4d8c0d76359b6b3dca5aea5c92ddab9c26b5b8897673bcbdb89608cb7a6"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/lt-LT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 696.9962,
+                "y": 231.67516
+              },
+              {
+                "x": 989.2556,
+                "y": 250.70784
+              },
+              {
+                "x": 968.8116,
+                "y": 542.8114
+              },
+              {
+                "x": 675.4063,
+                "y": 523.6197
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 311.0,
+                "y": 644.5
+              },
+              {
+                "x": 799.5,
+                "y": 644.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Koncerto plakatas senojo fabriko kieme",
+      "alt": "Įrėmintas koncerto plakatas ant raudonų plytų sienos, apšviestas lempos: gintarinis mėnulis tarp žalio ir mėlyno stiklo bangų ir lininių siūlų, pavadinimas „Ondaluna“ ir didelis QR kodas bilietams. Kairėje po lietaus šlapias kiemas su lempučių girlianda, suolais ir dviračiu.",
+      "dominant_color": "#833e2b",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290765,
+        "sha256": "000186c08432c30a539733277ec6af18a4df6197dc458fb062c671883de18aed"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24112,
+        "sha256": "a2a0a63dd2300a5e402833d46dc1cb543ec5cd0ac9621c54a49a3301ada0d729"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/lt-LT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1060.2963,
+                "y": 555.108
+              },
+              {
+                "x": 1418.9376,
+                "y": 553.1659
+              },
+              {
+                "x": 1417.1864,
+                "y": 908.72534
+              },
+              {
+                "x": 1060.5374,
+                "y": 912.9586
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Meniu kortelė kavinėje lietingą dieną",
+      "alt": "Geltona stalo kortelė su dideliu tamsiu QR kodu ant melsvai žalio kavinės stalo, šalia puodelis filtruotos kavos, gabalėlis trupininio slyvų pyrago su plakta grietinėle ir rugiagėlė. Kortelėje parašyta „Labas rytas, kava paruošta!“ ir „Nuskaitykite meniu“.",
+      "dominant_color": "#3b646d",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 274655,
+        "sha256": "3504e640b9fdb0032736ac7300daa49fc84b4e148637b643d22ba5770cb36c51"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24340,
+        "sha256": "66b03d5405ffe13ecff9189cd129e67c50d8713170ad1d652222d7725f76451e"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/lt-LT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 935.8336,
+                "y": 320.42874
+              },
+              {
+                "x": 1337.7953,
+                "y": 330.11682
+              },
+              {
+                "x": 1316.1987,
+                "y": 739.3876
+              },
+              {
+                "x": 917.9571,
+                "y": 711.8621
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Penki kodai ant žydro turgaus stalo",
+      "alt": "Žydras turgaus stalas iš viršaus: šviežios bulvės, krapai, žirniai, ridikėliai, braškės, juoda duona ir mėlynės aplink penkis kodus. Brūkšninis kodas braškių etiketėje, QR kodas kortelėje „Šiandien šaltibarščiai“, „Data Matrix“ kodas violetinėje krapų kortelėje, antras brūkšninis ir „Aztec“ kodas 14 eurų kvite.",
+      "dominant_color": "#5cb5e0",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289424,
+        "sha256": "c228c7b9c8bb1a53e567a410f831daa817491c0336170a88c1a2ae55e3767c28"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24140,
+        "sha256": "7650e310de9c5df517d95072b4b11b2ae610af1101c3e6090dd02d02808a6af0"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/lt-LT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 127.989624,
+                "y": 192.8936
+              },
+              {
+                "x": 412.8342,
+                "y": 192.82924
+              },
+              {
+                "x": 412.8418,
+                "y": 477.37225
+              },
+              {
+                "x": 129.1242,
+                "y": 479.3226
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 578.5,
+                "y": 267.5
+              },
+              {
+                "x": 1029.5,
+                "y": 267.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "DEZE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 289.85355,
+                "y": 688.8536
+              },
+              {
+                "x": 484.28787,
+                "y": 688.71216
+              },
+              {
+                "x": 484.14645,
+                "y": 883.1464
+              },
+              {
+                "x": 289.85355,
+                "y": 883.1464
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1182.5,
+                "y": 619.5
+              },
+              {
+                "x": 1415.5,
+                "y": 619.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "EUR 14,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1413.9214,
+                "y": 693.0876
+              },
+              {
+                "x": 1415.5637,
+                "y": 911.6919
+              },
+              {
+                "x": 1195.3685,
+                "y": 911.81134
+              },
+              {
+                "x": 1192.9375,
+                "y": 694.6492
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

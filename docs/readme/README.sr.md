@@ -37,22 +37,22 @@ Ovaj bar kod čitač i QR skener otvorenog koda radi na vašem računaru ili u v
 ## Brzi početak
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Žuti paket sa plavom trakom. Na nalepnici je tamnoplavi QR kod na žutoj podlozi, a ispod njega dugačak bar-kod" width="100%"></a>
+  <a href="../assets/scenes/sr/parcel.jpg"><img src="../assets/scenes/sr/parcel.jpg" alt="Žuti paket među orasima i medom. Na nalepnici je tamnoplavi QR kod na svetloplavoj podlozi, a ispod njega dugačak bar-kod" width="100%"></a>
 </p>
 
-Na nalepnici ovog paketa sa limunovima nalaze se jedan QR kod i jedan bar-kod. Instalirajte `qrscan` pomoću Homebrew na sistemu macOS ili Linux ([Windows i drugi sistemi](#komandna-linija)), pa pročitajte fotografiju:
+Na nalepnici ovog paketa sa medom i orasima nalaze se jedan QR kod i jedan bar-kod. Instalirajte `qrscan` pomoću Homebrew na sistemu macOS ili Linux ([Windows i drugi sistemi](#komandna-linija)), pa pročitajte fotografiju:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sr/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Jedno skeniranje daje oba koda: vezu iz QR koda i šifru artikla iz bar-koda.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/sr-RS"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Ovde [`jq`](https://jqlang.org) bira dva polja iz izveštaja. Bez njega `qrscan 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Pijačna tezga odozgo: limete, bosiljak, špargle, tri nalepnice i račun, sa ukupno pet odštampanih kodova" width="100%"></a>
+      <a href="../assets/scenes/sr/market.jpg"><img src="../assets/scenes/sr/market.jpg" alt="Pijačna tezga odozgo: grožđe, paprike, beli sir, tri nalepnice i račun, sa ukupno pet odštampanih kodova" width="100%"></a>
       <p><b>Više kodova odjednom</b><br>Tri nalepnice i račun, pet kodova, pet formata:</p>
-      <p>QR kod: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, to jest „plaćeno 14,50“</p>
+      <p>QR kod: <code>https://qrcode-ai.com/sr-RS</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>GAJBA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>RSD 970</code>, to jest 970 dinara</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Izbledeo plakat na ljubičastom zidu: od QR koda je ostala samo svetloljubičasta boja na krem podlozi" width="100%"></a>
@@ -91,7 +91,7 @@ Ovde [`jq`](https://jqlang.org) bira dva polja iz izveštaja. Bez njega `qrscan 
 Da biste sami pročitali fotografiju sa pijace, uklonite vremensko ograničenje pomoću `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Paketti",
       "name": "kuva paketista",
-      "alt": "Keltainen paketti ylhäältä kuvattuna keltaisella pöydällä, suljettu koboltinsinisellä teipillä. Osoitelapussa on sininen QR-koodi keltaisella pohjalla ja leveä viivakoodi, ja vieressä on avoin laatikko sitruunoita.",
-      "about": "Sitruunapaketin osoitelappu. QR-koodissa on lyhyt linkki QR Code AI:n sivulle, viivakoodissa varastonumero."
+      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaalean violetilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
+      "about": "Mustikka- ja puolukkapaketin osoitelappu. QR-koodi avaa QR Code AI:n sivuston, ja viivakoodissa on varastonumero."
     },
     "concert": {
       "label": "Konsertti",
       "name": "kuva konserttijulisteesta",
-      "alt": "Kehystetty konserttijuliste yöllä märällä violetilla kaakeliseinällä: värillisestä lasista tehty aalto laskevan auringon edessä, iso QR-koodi lippuja varten ja vaaleanpunaisia neonvalojen heijastuksia kadulla.",
-      "about": "Konserttijuliste kadulla. Sanojen ”Tickets here” (liput täältä) vieressä oleva QR-koodi avaa QR-koodinlukijan."
+      "alt": "Kehystetty konserttijuliste punaisella lautaseinällä lampun valossa: oranssi villainen kuu vihreiden, sinisten ja violettien villa-aaltojen keskellä, nimi Ondaluna ja suuri QR-koodi lippuja varten. Vasemmalla puulaituri lyhtyineen ja valonauhoineen tyynen veden äärellä vaaleanpunaisen iltataivaan alla.",
+      "about": "Konserttijuliste punaisen venevajan seinässä. Sanojen ”Liput täältä” vieressä oleva QR-koodi avaa QR Code AI:n sivuston."
     },
     "drink": {
       "label": "Limu",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kahvila",
       "name": "kuva kahvilasta",
-      "alt": "Oranssi pöytäkortti, jossa on iso ruskea QR-koodi, kahvilan aurinkoisella pöydällä. Vieressä on maitokahvi, croissant ja oranssi leinikki meripihkanvärisessä maljakossa. Kortissa lukee ”Scan for the menu”.",
-      "about": "Kahvilan pöydällä oleva kortti, jossa lukee ”Scan for the menu” (skannaa ruokalista). Sen QR-koodi avaa QR-koodigeneraattorin."
+      "alt": "Mintunvihreä pöytäkortti, jossa on suuri tumma QR-koodi, vaalealla puupöydällä. Vieressä on koboltinsininen muki suodatinkahvia, raesokerilla koristeltu kanelipulla, valkoinen emalikannu ja kulhollinen vadelmia. Kortissa lukee ”Huomenta, kahvi on valmista!” ja ”Skannaa menu”.",
+      "about": "Kahvilan pöydällä oleva kortti, jossa lukee ”Skannaa menu”. Sen QR-koodi avaa QR Code AI:n sivuston."
     },
     "boarding": {
       "label": "Lento",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Tori",
       "name": "kuva torilta",
-      "alt": "Vihreä toripöytä ylhäältä kuvattuna: limettejä, basilikaa, parsaa, salaatti ja retiisi viiden koodin ympärillä. Viivakoodi on limetin tarrassa, QR-koodi peston lapussa, Data Matrix punaisessa basilikakortissa, ja kuitissa on vielä yksi viivakoodi ja Aztec-koodi.",
-      "about": "Viisi koodia yhdessä kuvassa: hintatarra, lappu, laatikon kortti ja kuitti."
+      "alt": "Taivaansininen toripöytä ylhäältä kuvattuna: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
+      "about": "Viisi koodia yhdessä kuvassa: hintalappu, kyltti, laatikon kortti ja kuitti."
     },
     "coffee": {
       "label": "Ei koodia",

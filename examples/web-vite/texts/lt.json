@@ -72,14 +72,14 @@
     "parcel": {
       "label": "Siunta",
       "name": "siuntos nuotrauka",
-      "alt": "Geltona siunta iš viršaus ant geltono stalo, užklijuota kobalto mėlynumo juosta. Etiketėje matyti mėlynas QR kodas geltoname fone ir platus brūkšninis kodas, šalia stovi atvira citrinų dėžė.",
-      "about": "Citrinų siuntos etiketė. QR kode yra trumpa nuoroda į QR Code AI, brūkšniniame kode sandėlio numeris."
+      "alt": "Violetinė siunta iš viršaus ant slyvų spalvos stalo: baltoje etiketėje tamsiai rudas QR kodas gintariniame fone ir platus brūkšninis kodas. Aplink guli slyvos, stiklainis medaus su mediniu šaukštu medui ir gabalėlis korio.",
+      "about": "Slyvų ir medaus siuntos etiketė. QR kodas atveria QR Code AI svetainę, brūkšniniame kode yra sandėlio numeris."
     },
     "concert": {
       "label": "Koncertas",
       "name": "koncerto plakato nuotrauka",
-      "alt": "Įrėmintas koncerto plakatas naktį ant šlapios violetinių plytelių sienos: spalvoto stiklo banga besileidžiančios saulės fone, didelis QR kodas bilietams ir rožiniai neono atspindžiai gatvėje.",
-      "about": "Koncerto plakatas gatvėje. QR kodas šalia žodžių „Tickets here“ (bilietai čia) atveria QR kodo skaitytuvą."
+      "alt": "Įrėmintas koncerto plakatas ant raudonų plytų sienos, apšviestas lempos: gintarinis mėnulis tarp žalio ir mėlyno stiklo bangų ir lininių siūlų, pavadinimas „Ondaluna“ ir didelis QR kodas bilietams. Kairėje po lietaus šlapias kiemas su lempučių girlianda, suolais ir dviračiu.",
+      "about": "Koncerto plakatas senojo fabriko kieme. QR kodas šalia žodžių „Bilietai čia“ atveria QR Code AI svetainę."
     },
     "drink": {
       "label": "Gėrimas",
@@ -90,8 +90,8 @@
     "cafe": {
       "label": "Kavinė",
       "name": "kavinės nuotrauka",
-      "alt": "Oranžinė stalo kortelė su dideliu rudu QR kodu ant saulėto kavinės staliuko, šalia kava su pienu, kruasanas ir oranžinis vėdrynas gintaro spalvos vazoje. Kortelėje parašyta „Scan for the menu“.",
-      "about": "Kortelė ant kavinės staliuko su užrašu „Scan for the menu“ (nuskaitykite meniu). Jos QR kodas atveria QR kodų generatorių."
+      "alt": "Geltona stalo kortelė su dideliu tamsiu QR kodu ant melsvai žalio kavinės stalo, šalia puodelis filtruotos kavos, gabalėlis trupininio slyvų pyrago su plakta grietinėle ir rugiagėlė. Kortelėje parašyta „Labas rytas, kava paruošta!“ ir „Nuskaitykite meniu“.",
+      "about": "Kortelė ant kavinės staliuko su užrašu „Nuskaitykite meniu“. Jos QR kodas atveria QR Code AI svetainę."
     },
     "boarding": {
       "label": "Skrydis",
@@ -114,8 +114,8 @@
     "market": {
       "label": "Turgus",
       "name": "turgaus nuotrauka",
-      "alt": "Žalias turgaus stalas iš viršaus: žaliosios citrinos, bazilikas, smidrai, salota ir ridikėlis aplink penkis kodus. Brūkšninis kodas ant citrinos lipduko, QR kodas ant pesto etiketės, Data Matrix ant raudonos baziliko kortelės, o ant kvito dar vienas brūkšninis kodas ir Aztec kodas.",
-      "about": "Penki kodai vienoje nuotraukoje: kainos lipdukas, etiketė, dėžės kortelė ir kvitas."
+      "alt": "Žydras turgaus stalas iš viršaus: šviežios bulvės, krapai, žirniai, ridikėliai, braškės, juoda duona ir mėlynės aplink penkis kodus. Brūkšninis kodas braškių etiketėje, QR kodas kortelėje „Šiandien šaltibarščiai“, „Data Matrix“ kodas violetinėje krapų kortelėje, antras brūkšninis ir „Aztec“ kodas 14 eurų kvite.",
+      "about": "Penki kodai vienoje nuotraukoje: kainos etiketė, lentelė, dėžės kortelė ir kvitas."
     },
     "coffee": {
       "label": "Be kodo",

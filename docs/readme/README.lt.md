@@ -37,22 +37,22 @@
 ## Greita pradžia
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Geltona siunta su mėlyna juosta. Etiketėje yra tamsiai mėlynas QR kodas geltoname fone, o po juo ilgas brūkšninis kodas" width="100%"></a>
+  <a href="../assets/scenes/lt/parcel.jpg"><img src="../assets/scenes/lt/parcel.jpg" alt="Violetinė siunta tarp slyvų ir medaus. Etiketėje yra tamsiai rudas QR kodas gintariniame fone, o po juo ilgas brūkšninis kodas" width="100%"></a>
 </p>
 
-Šios citrinų siuntos etiketėje yra vienas QR kodas ir vienas brūkšninis kodas. macOS arba Linux sistemoje įdiekite `qrscan` naudodami Homebrew ([Windows ir kitos sistemos](#komandų-eilutė)), tada nuskaitykite nuotrauką:
+Šios slyvų ir medaus siuntos etiketėje yra vienas QR kodas ir vienas brūkšninis kodas. macOS arba Linux sistemoje įdiekite `qrscan` naudodami Homebrew ([Windows ir kitos sistemos](#komandų-eilutė)), tada nuskaitykite nuotrauką:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/lt/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Vienas nuskaitymas grąžina abu kodus: QR kodo nuorodą ir brūkšninio kodo prekės kodą.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/lt-LT"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcod
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Turgaus stalas iš viršaus: žaliosios citrinos, bazilikas, smidrai, trys etiketės ir kvitas, iš viso penki išspausdinti kodai" width="100%"></a>
+      <a href="../assets/scenes/lt/market.jpg"><img src="../assets/scenes/lt/market.jpg" alt="Turgaus stalas iš viršaus: braškės, krapai, šviežios bulvės, trys etiketės ir kvitas, iš viso penki išspausdinti kodai" width="100%"></a>
       <p><b>Keli kodai vienu metu</b><br>Trys etiketės ir kvitas, penki kodai, penki formatai:</p>
-      <p>QR kodas: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, tai yra „sumokėta 14,50“</p>
+      <p>QR kodas: <code>https://qrcode-ai.com/lt-LT</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>DEZE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 14,00</code>, tai yra 14 eurų</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Išblukęs plakatas ant violetinės sienos: iš QR kodo liko tik šviesiai violetinė spalva kreminiame fone" width="100%"></a>
@@ -91,7 +91,7 @@ Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcod
 Kad patys nuskaitytumėte turgaus nuotrauką, panaikinkite laiko ribą su `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/lt/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

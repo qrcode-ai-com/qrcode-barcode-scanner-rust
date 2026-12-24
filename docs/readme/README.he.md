@@ -42,17 +42,17 @@
 ## התחלה מהירה
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="חבילה צהובה עם סרט כחול. על התווית שלה קוד QR בכחול כהה על רקע צהוב, ומתחתיו ברקוד ארוך" width="100%"></a>
+  <a href="../assets/scenes/he/parcel.jpg"><img src="../assets/scenes/he/parcel.jpg" alt="חבילה כחולה כהה בין קלמנטינות ושקדים. על התווית שלה קוד QR סגול כהה על רקע ורוד, ומתחתיו ברקוד ארוך" width="100%"></a>
 </p>
 
-על התווית של חבילת הלימונים הזו יש קוד QR אחד וברקוד אחד. התקינו את <span dir="ltr">`qrscan`</span> באמצעות Homebrew ב־macOS או ב־Linux‏ ([Windows ומערכות אחרות](#שורת-הפקודה)), ואז קראו את הצילום:
+על התווית של חבילת הקלמנטינות הזו יש קוד QR אחד וברקוד אחד. התקינו את <span dir="ltr">`qrscan`</span> באמצעות Homebrew ב־macOS או ב־Linux‏ ([Windows ומערכות אחרות](#שורת-הפקודה)), ואז קראו את הצילום:
 
 <div dir="ltr">
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/he/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
@@ -63,7 +63,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <div dir="ltr">
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/he-IL"]
 ["code128","STOCK-4827"]
 ```
 
@@ -78,9 +78,9 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="שולחן בשוק במבט מלמעלה: ליים, בזיליקום, אספרגוס, שלוש תוויות וקבלה, ועליהם חמישה קודים מודפסים" width="100%"></a>
+      <a href="../assets/scenes/he/market.jpg"><img src="../assets/scenes/he/market.jpg" alt="שולחן בשוק במבט מלמעלה: תפוזים, נענע, עגבניות שרי, שלוש תוויות וקבלה, ועליהם חמישה קודים מודפסים" width="100%"></a>
       <p><b>כמה קודים בבת אחת</b><br>שלוש תוויות וקבלה, חמישה קודים, חמישה סוגים:</p>
-      <p>קוד QR: <span dir="ltr"><code>https://qrcode-ai.com</code></span><br>EAN-13: <span dir="ltr"><code>2400612002405</code></span><br>Data Matrix: <span dir="ltr"><code>CRATE-07</code></span><br>Code 128: <span dir="ltr"><code>48120612</code></span><br>Aztec: <span dir="ltr"><code>PAID 14.50</code></span>, כלומר ״שולם 14.50״</p>
+      <p>קוד QR: <span dir="ltr"><code>https://qrcode-ai.com/he-IL</code></span><br>EAN-13: <span dir="ltr"><code>2400612002405</code></span><br>Data Matrix: <span dir="ltr"><code>ARGAZ-07</code></span><br>Code 128: <span dir="ltr"><code>48120612</code></span><br>Aztec: <span dir="ltr"><code>ILS 70</code></span>, כלומר 70 שקלים</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="כרזה דהויה על קיר סגול: מקוד ה־QR נשאר רק סגול בהיר על רקע קרם" width="100%"></a>
@@ -106,7 +106,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <div dir="ltr">
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/he/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

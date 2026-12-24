@@ -37,22 +37,22 @@ Táto čítačka čiarových kódov a QR kódov má otvorený zdrojový kód a b
 ## Rýchly štart
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Žltý balík s modrou páskou. Na štítku je tmavomodrý QR kód na žltom podklade a pod ním dlhý čiarový kód" width="100%"></a>
+  <a href="../assets/scenes/sk/parcel.jpg"><img src="../assets/scenes/sk/parcel.jpg" alt="Levanduľovomodrý balík medzi marhuľami a levanduľou. Na štítku je tmavozelený QR kód na svetlozelenom podklade a pod ním dlhý čiarový kód" width="100%"></a>
 </p>
 
-Na štítku tohto balíka s citrónmi je jeden QR kód a jeden čiarový kód. Nainštalujte `qrscan` cez Homebrew v systéme macOS alebo Linux ([Windows a ďalšie systémy](#príkazový-riadok)) a potom prečítajte fotku:
+Na štítku tohto balíka s marhuľami je jeden QR kód a jeden čiarový kód. Nainštalujte `qrscan` cez Homebrew v systéme macOS alebo Linux ([Windows a ďalšie systémy](#príkazový-riadok)) a potom prečítajte fotku:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sk/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Jedno skenovanie vráti oba kódy: odkaz z QR kódu a kód tovaru z čiarového kódu.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/sk-SK"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Stôl na trhu pri pohľade zhora: limetky, bazalka, špargľa, tri štítky a účtenka, spolu päť vytlačených kódov" width="100%"></a>
+      <a href="../assets/scenes/sk/market.jpg"><img src="../assets/scenes/sk/market.jpg" alt="Stôl na trhu pri pohľade zhora: slivky, paprika, kuriatka, tri štítky a účtenka, spolu päť vytlačených kódov" width="100%"></a>
       <p><b>Niekoľko kódov naraz</b><br>Tri štítky a účtenka, päť kódov, päť formátov:</p>
-      <p>QR kód: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code>, teda „zaplatené 14,50“</p>
+      <p>QR kód: <code>https://qrcode-ai.com/sk-SK</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>DEBNA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 15,00</code>, teda 15 eur</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Vyblednutý plagát na fialovej stene: z QR kódu zostala už len svetlofialová na krémovom podklade" width="100%"></a>
@@ -91,7 +91,7 @@ Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode
 Chcete si fotku z trhu prečítať sami? Zrušte časový limit voľbou `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sk/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

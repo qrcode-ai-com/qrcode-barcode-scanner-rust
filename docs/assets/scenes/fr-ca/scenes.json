@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Une boîte de bleuets prête à partir",
+      "alt": "Colis vert mousse vu du dessus sur une table de bois verte : son étiquette blanche porte un code QR brun foncé sur fond abricot et un large code à barres. Autour, des bleuets dans une tasse émaillée, des branches d’airelles, un pot de confiture de bleuets avec sa cuillère et des morceaux de craquelin de seigle.",
+      "dominant_color": "#71764a",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294628,
+        "sha256": "6cbd23b318fe366bc141f4d2f81a86fd1f1d30db73118c76f719f0a53f83749f"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23906,
+        "sha256": "6f321250b3305fd55e3432d2d759722e193bec58b33fea913abfca1075adad5f"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-CA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 737.4414,
+                "y": 249.03954
+              },
+              {
+                "x": 1021.4846,
+                "y": 261.199
+              },
+              {
+                "x": 1010.02325,
+                "y": 546.53326
+              },
+              {
+                "x": 722.8081,
+                "y": 534.0509
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 354.0,
+                "y": 657.5
+              },
+              {
+                "x": 842.0,
+                "y": 657.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "L’affiche d’un concert au bord du lac",
+      "alt": "Affiche de concert encadrée sur un mur de planches rouges, éclairée par une lampe : un vol d’outardes devant une lune jaune au-dessus de collines de feutre framboise et violettes, le nom Ondaluna et un grand code QR pour les billets. À gauche, un quai de bois avec des lanternes et une guirlande d’ampoules sur l’eau calme, sous un ciel rose.",
+      "dominant_color": "#842922",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 273438,
+        "sha256": "7c77045196e9d6c0fad7bf574e0298b55546e5450bcf6b2e3fbeb35e589ba25c"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24250,
+        "sha256": "ade521bf34ce22af6fe4b739fae3cb485a3db7b6d681f72328ba9e811e0541a3"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-CA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1017.9975,
+                "y": 552.93524
+              },
+              {
+                "x": 1369.601,
+                "y": 553.088
+              },
+              {
+                "x": 1368.174,
+                "y": 901.945
+              },
+              {
+                "x": 1018.1945,
+                "y": 902.85925
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Le menu d’un café jaune et lumineux",
+      "alt": "Carton de table corail avec un grand code QR foncé sur une table de bois clair, à côté d’une tasse bleu cobalt de café filtre, d’une brioche à la cannelle, d’une cafetière émaillée blanche et d’un bol de framboises. On y lit « Bonjour, le café est prêt! » et « Numérisez le menu ».",
+      "dominant_color": "#d3ae58",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 248013,
+        "sha256": "4fd9daccc901b90dc7dd07de0515ca9ea2fbede04a19cb00e530563da9ba4ffa"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23518,
+        "sha256": "13d358f69b49cbd0ec03589094899b38c43772814dd37b98d32a03f366647164"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-CA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 166.35608,
+                "y": 321.85413
+              },
+              {
+                "x": 590.2379,
+                "y": 316.1755
+              },
+              {
+                "x": 608.9541,
+                "y": 736.7342
+              },
+              {
+                "x": 179.23233,
+                "y": 762.21814
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinq codes sur une table de marché bleu ciel",
+      "alt": "Table de marché bleu ciel vue du dessus : des patates nouvelles, de l’aneth, des petits pois, des radis, des fraises, du pain de seigle et des bleuets autour de cinq codes. Un code à barres sur l’étiquette des fraises, un code QR sur l’écriteau « Aujourd’hui tarte aux bleuets », un code Data Matrix sur la carte violette de l’aneth, un deuxième code à barres et un code Aztec sur le reçu de 29 dollars.",
+      "dominant_color": "#5cb5e0",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289317,
+        "sha256": "e0f9ce037b0e5d862016ab596d728a4551786a31463f8915174e9b2577f2c6b7"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24300,
+        "sha256": "f2d491e8fa56168da2a49c20928f1db797473501773fddd0b246101959322532"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fr-CA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 128.35353,
+                "y": 193.90518
+              },
+              {
+                "x": 412.9242,
+                "y": 192.93405
+              },
+              {
+                "x": 414.77902,
+                "y": 478.59964
+              },
+              {
+                "x": 129.33356,
+                "y": 477.68433
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 578.5,
+                "y": 267.5
+              },
+              {
+                "x": 1029.5,
+                "y": 267.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CAISSE-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 289.85355,
+                "y": 688.8536
+              },
+              {
+                "x": 484.28787,
+                "y": 688.71216
+              },
+              {
+                "x": 484.14645,
+                "y": 883.1464
+              },
+              {
+                "x": 289.85355,
+                "y": 883.1464
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1182.5,
+                "y": 619.5
+              },
+              {
+                "x": 1415.5,
+                "y": 619.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "CAD 29,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1413.916,
+                "y": 693.0978
+              },
+              {
+                "x": 1415.5618,
+                "y": 911.70184
+              },
+              {
+                "x": 1195.3477,
+                "y": 911.82117
+              },
+              {
+                "x": 1192.976,
+                "y": 694.65924
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

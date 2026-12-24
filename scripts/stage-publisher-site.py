@@ -101,7 +101,7 @@ PRODUCT_SITE = "https://qrcode-ai.com"
 SCENES = "docs/assets/scenes"  # the sample photographs, with the text of their codes in scenes.json
 RAW = REPOSITORY.replace("https://github.com/", "https://raw.githubusercontent.com/")
 # The front page of the repository that a regional language reads.
-FRONT_PAGES = {"es-MX": "es", "fr-CA": "fr"}
+FRONT_PAGES = {"es-MX": "es", "fr-CA": "fr", "zh-HK": "zh-TW"}
 # The links whose address and words site.json holds once per language: they change when a page of
 # ours outside this site is translated.
 NAMED_LINKS = ("demo", "python_docs")

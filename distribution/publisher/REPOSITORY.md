@@ -38,9 +38,9 @@ says so beside their links. `site.json` holds the languages of the site and grou
 translations. The address and the words of two links are in one entry per language: the online demo in
 `languages.<code>.demo` and the Python documentation in `languages.<code>.python_docs`. Change that
 entry when the page exists in the language. A language read from right to left has `"dir": "rtl"`: its
-pages are laid out in the mirror, apart from code and addresses. French, German, Spanish, Brazilian
-Portuguese, Italian and Japanese have photographs of their own. Mexican Spanish and Canadian French show
-those of their language where the words on them are also theirs, and the other languages share one set.
+pages are laid out in the mirror, apart from code and addresses. Each language shows photographs of its
+own country, with its products, prices and words. Mexican Spanish, European Portuguese, Canadian French
+and the Chinese of Hong Kong have a set of their region.
 The stage program refuses a page without one of its translations, a translation that is not named back,
 a link to a page of qrcode-ai.com in another language and a sentence left in English. Every language
 needs the home, install and help pages. Another page may wait for a translation when `not_translated`

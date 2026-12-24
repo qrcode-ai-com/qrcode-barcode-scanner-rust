@@ -37,22 +37,22 @@ Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimi
 ## Pika-aloitus
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Keltainen paketti, jossa on sinistä teippiä. Osoitelapussa on tummansininen QR-koodi keltaisella pohjalla ja sen alla pitkä viivakoodi" width="100%"></a>
+  <a href="../assets/scenes/fi/parcel.jpg"><img src="../assets/scenes/fi/parcel.jpg" alt="Sammalenvihreä paketti mustikoiden ja puolukoiden keskellä. Osoitelapussa on tummansininen QR-koodi vaalean violetilla pohjalla ja sen alla pitkä viivakoodi" width="100%"></a>
 </p>
 
-Tämän sitruunapaketin osoitelapussa on yksi QR-koodi ja yksi viivakoodi. Asenna `qrscan` Homebrew'lla macOS- tai Linux-koneelle ([Windows ja muut järjestelmät](#komentorivi)) ja lue sitten kuva:
+Tämän marjapaketin osoitelapussa on yksi QR-koodi ja yksi viivakoodi. Asenna `qrscan` Homebrew'lla macOS- tai Linux-koneelle ([Windows ja muut järjestelmät](#komentorivi)) ja lue sitten kuva:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
-  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fi/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
 Yksi lukukerta antaa molemmat koodit: QR-koodin linkin ja viivakoodin tuotekoodin.
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
+["qr_code","https://qrcode-ai.com/fi-FI"]
 ["code128","STOCK-4827"]
 ```
 
@@ -65,9 +65,9 @@ Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/market.jpg"><img src="../assets/scenes/market.jpg" alt="Toripöytä ylhäältä kuvattuna: limettejä, basilikaa, parsaa, kolme lappua ja kuitti, joihin on painettu yhteensä viisi koodia" width="100%"></a>
+      <a href="../assets/scenes/fi/market.jpg"><img src="../assets/scenes/fi/market.jpg" alt="Toripöytä ylhäältä kuvattuna: mansikoita, tilliä, uusia perunoita, kolme lappua ja kuitti, joihin on painettu yhteensä viisi koodia" width="100%"></a>
       <p><b>Monta koodia kerralla</b><br>Kolme lappua ja kuitti, viisi koodia, viisi muotoa:</p>
-      <p>QR-koodi: <code>https://qrcode-ai.com</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>CRATE-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>PAID 14.50</code> eli ”maksettu 14,50”</p>
+      <p>QR-koodi: <code>https://qrcode-ai.com/fi-FI</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LAATIKKO-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 24,00</code> eli 24 euroa</p>
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Haalistunut juliste violetilla seinällä: QR-koodista on jäljellä enää vaalea violetti kermanvärisellä pohjalla" width="100%"></a>
@@ -91,7 +91,7 @@ Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-
 Jos haluat lukea torikuvan itse, poista aikaraja valinnalla `--budget-ms 0`:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fi/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 

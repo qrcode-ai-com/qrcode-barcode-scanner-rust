@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Škatla marelic, pripravljena za pošiljanje",
+      "alt": "Sivkasto moder paket na mizi iste barve, pogled od zgoraj: na beli nalepki sta temno rdeča koda QR na rožnati podlagi in široka črtna koda. Okrog so rdečelične marelice, z vrvico povezan šopek sivke in kozarec marelične marmelade z žličko.",
+      "dominant_color": "#959dcf",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289155,
+        "sha256": "f779b7263d4c0f54c31321ffcbf6db34f5369b09cf4867f6e08f17213152698e"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24112,
+        "sha256": "ed86bf5a7e3461262c68e34e0c3644a962bcb717b2815eae476cf6b8ce99e71f"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sl-SI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 654.78406,
+                "y": 267.6391
+              },
+              {
+                "x": 941.0417,
+                "y": 251.08707
+              },
+              {
+                "x": 961.5736,
+                "y": 536.04
+              },
+              {
+                "x": 674.4853,
+                "y": 553.85333
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 317.5,
+                "y": 685.5
+              },
+              {
+                "x": 809.5,
+                "y": 685.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Plakat poletnega večera na dvorišču z gankom",
+      "alt": "Uokvirjen koncertni plakat na temno zeleni steni, osvetljen s svetilko: limonasto rumena luna nad izrezljanimi in pobarvanimi gorskimi grebeni, ime Ondaluna in velika koda QR za vstopnice. Levo večerno dvorišče z gankom, pelargonijami, nizom žarnic in okroglimi mizicami.",
+      "dominant_color": "#1f3216",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 246956,
+        "sha256": "d8e157c6e8acac351bffc969a41b71d5012fcad8d27f080232a761521aa4ef10"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23186,
+        "sha256": "dfcbf2701f682300cfc4e5278622a9d55b0c6d30049c80cc2b77623a36eab397"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sl-SI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1003.15173,
+                "y": 561.2847
+              },
+              {
+                "x": 1372.4939,
+                "y": 557.8202
+              },
+              {
+                "x": 1370.3945,
+                "y": 929.4326
+              },
+              {
+                "x": 1003.4354,
+                "y": 928.97705
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Kartica z menijem na mizi stare kavarne",
+      "alt": "Kremna kartica z veliko temno kodo QR na mizi iz rdečega marmorja, ob njej kava z mlečno peno in kozarec vode na pladnju, dve rezini makove potice in skledica sliv. Na kartici piše »Dobro jutro, kava že diši.« in »Skenirajte za meni«.",
+      "dominant_color": "#562326",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 279002,
+        "sha256": "5a71e18bff60814c98c89a61e957275dd282a052629406a70d6ee88d74951242"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24314,
+        "sha256": "ae9af3baa62baf1297ba8bd3ba9a65233a7a56b1985dbf0ff9214c3055222a70"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sl-SI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 227.7981,
+                "y": 334.31174
+              },
+              {
+                "x": 582.43695,
+                "y": 330.29083
+              },
+              {
+                "x": 592.2716,
+                "y": 675.70886
+              },
+              {
+                "x": 235.47089,
+                "y": 693.9909
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Pet kod na koralnem tržničnem prtu",
+      "alt": "Koralni prt na tržnici, pogled od zgoraj: rdeča in rumena paprika, slive, česen, koruza, makove glavice in lisičke okrog petih kod. Črtna koda na nalepki za slive, koda QR na listku »Danes gobova juha«, Data Matrix na modrozeleni kartici za mak, druga črtna koda in koda Aztec na računu za 16 €.",
+      "dominant_color": "#ef8c83",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289319,
+        "sha256": "3644f714d703c3ded9434f55ff78e298bdca9f5d767c05e34115828a2a57e784"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23950,
+        "sha256": "73a9716276f2c245160baea1a38c653b83b35a05971d1644d944400aa50ce77d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sl-SI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 720.9982,
+                "y": 334.45325
+              },
+              {
+                "x": 1047.4175,
+                "y": 335.15338
+              },
+              {
+                "x": 1046.4886,
+                "y": 662.13947
+              },
+              {
+                "x": 721.1246,
+                "y": 659.9551
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 141.5,
+                "y": 280.5
+              },
+              {
+                "x": 556.0,
+                "y": 280.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "ZABOJ-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 402.74402,
+                "y": 554.1332
+              },
+              {
+                "x": 596.0183,
+                "y": 552.7966
+              },
+              {
+                "x": 596.67584,
+                "y": 746.85596
+              },
+              {
+                "x": 403.0883,
+                "y": 748.39
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1193.0,
+                "y": 619.5
+              },
+              {
+                "x": 1424.0,
+                "y": 619.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "EUR 16,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1203.0667,
+                "y": 694.3495
+              },
+              {
+                "x": 1421.293,
+                "y": 696.02124
+              },
+              {
+                "x": 1420.0663,
+                "y": 914.7999
+              },
+              {
+                "x": 1201.2458,
+                "y": 913.0
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}
