@@ -65,6 +65,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `deno add` picked.
 - **The pages say how to read a photo of an iPhone.** Node.js, Python and the command
   line each name the tool that turns a HEIC file into one the scanner opens.
+- **Every package that holds the engine carries `THIRD-PARTY.md`**: the notices of
+  the reader code derived from rxing, rqrr and quirc. The command-line crate, the
+  Node.js packages and the Python wheel gain the file that the other packages
+  already ship, and the package inspections refuse an archive without it.
 
 ### Fixed
 

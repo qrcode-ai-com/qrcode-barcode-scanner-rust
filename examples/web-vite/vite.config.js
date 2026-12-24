@@ -7,12 +7,14 @@ import { languagePages } from './pages.js';
 const PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
 
 // The engine is licensed MIT AND Apache-2.0, and its package carries the GS1 NOTICE. The built
-// page serves the package's WebAssembly module, so it serves those three files beside it, named
-// .txt so that a browser shows them. The dev server answers the same addresses.
+// page serves the package's WebAssembly module, so it serves those three files beside it, and the
+// notices of the reader code derived from other projects, named .txt so that a browser shows them.
+// The dev server answers the same addresses.
 const LICENSE_FILES = {
   'LICENSE.txt': 'LICENSE',
   'LICENSE-APACHE-2.0.txt': 'LICENSE-APACHE-2.0',
   'NOTICE.txt': 'NOTICE',
+  'THIRD-PARTY.txt': 'THIRD-PARTY.md',
 };
 
 function packageLicenses() {

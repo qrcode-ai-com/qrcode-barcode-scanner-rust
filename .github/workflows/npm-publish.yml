@@ -139,8 +139,8 @@ jobs:
 
   # The npm packages assembled exactly as they publish, on every run: the
   # per-target dirs napi generates — each given the MIT LICENSE, the Apache-2.0
-  # text and the GS1 notice, since `napi create-npm-dirs` writes only
-  # package.json + README — the main
+  # text, the GS1 notice and THIRD-PARTY.md, since `napi create-npm-dirs` writes
+  # only package.json + README — the main
   # package pinning every one of them, then every tarball packed once and read
   # back. The tarballs are the artifact `publish-native` uploads, unchanged.
   pack-native:

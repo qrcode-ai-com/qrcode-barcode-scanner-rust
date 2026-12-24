@@ -35,6 +35,7 @@
     "LICENSE",
     "LICENSE-APACHE-2.0",
     "NOTICE",
+    "THIRD-PARTY.md",
     "index.js",
     "index.d.ts",
     "native.js",
