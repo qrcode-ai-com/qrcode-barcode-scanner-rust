@@ -92,7 +92,7 @@ To add this scan to your own Python program, follow the [QR code scanner Python 
 | [`page_content.py`](page_content.py) | The links and pictures under the scanner |
 | [`.streamlit/config.toml`](.streamlit/config.toml) | The light and dark colours, the 8 MB upload limit, and no usage statistics on your own machine |
 
-The tests drive the page as a visitor would:
+The tests drive the page as a visitor would, and share the cores of the machine:
 
 ```sh
 .venv/bin/python -m pip install -r examples/streamlit/tests/requirements.txt
