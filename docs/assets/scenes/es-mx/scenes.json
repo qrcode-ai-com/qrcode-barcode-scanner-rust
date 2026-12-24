@@ -124,8 +124,8 @@
     },
     {
       "name": "cafe",
-      "title": "La carta de una fonda frente al jardín",
-      "alt": "Tarjeta de mesa rosa con un código QR grande y oscuro sobre una mesa de madera verde, junto a una taza de café negro, un colador de tela con su jarra de peltre y una canasta de panecillos de queso. Dice “Hay chilaquiles y café de olla” y “Escanea el menú”.",
+      "title": "El menú de un café frente al jardín",
+      "alt": "Tarjeta de mesa rosa con un código QR grande y oscuro sobre una mesa de madera verde, junto a una taza de café negro, un colador de tela con su jarra de peltre y una canasta de panecillos de queso. Dice “Buenos días, ya hay café” y “Escanea el menú”.",
       "dominant_color": "#5c7a29",
       "score": 80,
       "grade": "excellent",
@@ -133,15 +133,15 @@
         "file": "cafe.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 290876,
-        "sha256": "dce19ff764f5491de96175aae31c2bfaba5b6ce56a63b54fb32479f38ffc78b9"
+        "bytes": 289202,
+        "sha256": "53d385aac5f7be298feec651acc908932e3651e54162081905d620fd890838f3"
       },
       "thumbnail": {
         "file": "cafe-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 24258,
-        "sha256": "0ec730239b1705f82b1b81ef155a1ebc9f3ecf3bef3635277175d21a33110e9b"
+        "bytes": 24416,
+        "sha256": "7dbb1b42231cd84cd93f04deae8ecb625d39012cc3c023997db8ee824ef52b1b"
       },
       "codes": [
         {
@@ -176,7 +176,7 @@
     {
       "name": "market",
       "title": "Cinco códigos sobre un mantel amarillo del tianguis",
-      "alt": "Puesto de tianguis con mantel amarillo visto desde arriba: papaya, mango, maracuyá, okra, berza y cilantro alrededor de cinco códigos. Un código de barras en la etiqueta de los mangos, un código QR en el letrero “Hoy aguachile”, un Data Matrix en la tarjeta azul del cilantro, otro código de barras y un código Aztec en el ticket de 200 pesos.",
+      "alt": "Puesto de tianguis con mantel amarillo visto desde arriba: papaya, mango, maracuyá, okra, hojas de col y cilantro alrededor de cinco códigos. Un código de barras en la etiqueta de los mangos, un código QR en el letrero “Hoy aguachile”, un Data Matrix en la tarjeta azul del cilantro, otro código de barras y un código Aztec en el ticket de 200 pesos.",
       "dominant_color": "#ecb20d",
       "score": 72,
       "grade": "good",
@@ -184,15 +184,15 @@
         "file": "market.jpg",
         "width": 1500,
         "height": 1000,
-        "bytes": 295077,
-        "sha256": "f522dd4f7f4d41efcd686bb1569a73b5fbade801ef99fdefca5f230c70261ca4"
+        "bytes": 295921,
+        "sha256": "f174c5802d26e090eea444533a80e0895108df04d49faa51b6b6382e47ec2300"
       },
       "thumbnail": {
         "file": "market-thumb.webp",
         "width": 480,
         "height": 320,
-        "bytes": 23946,
-        "sha256": "52bb41adb5b59bc52bf72eb95d860b1fffef7edf7dc4ad84dcf458546d84843f"
+        "bytes": 24066,
+        "sha256": "4006fff57f0c3f3bff1e3bb2b038c53257e32562f102d89a841715515f3dff19"
       },
       "codes": [
         {
