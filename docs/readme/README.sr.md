@@ -110,7 +110,7 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-Postoje i paketi za Debian, Ubuntu, Fedora, Arch Linux, Nix i Termux. Komanda za svaki sistem nalazi se na [stranici za instalaciju](https://qrcode-ai-com.github.io/install/) (na engleskom).
+Postoje i paketi za Debian, Ubuntu, Fedoru, Arch Linux, Nix i Termux. Komanda za svaki sistem nalazi se na [stranici za instalaciju](https://qrcode-ai-com.github.io/install/) (na engleskom).
 
 ### JavaScript
 
@@ -208,7 +208,7 @@ Radije biste krenuli od svog programskog jezika? Stranice na srpskom o [SDK za Q
 | [WordPress](https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Postavite skener na stranicu svog sajta pomoću bloka ili kratkog koda |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Dodate modul sa skenerom na stranice sajta |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Zaustavite objavljivanje verzije kada na slici u repozitorijumu nedostaje očekivani kod |
-| [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Čitate slike u toku rada na sopstvenom serveru. Instalira se iz menija community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
+| [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Čitate slike u radnom procesu (workflow) na sopstvenom serveru. Instalira se iz menija community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | Čitate slike koje prolaze kroz tok<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
 | [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Kliknete desnim tasterom na sliku pored svojih beležnica<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
 | [Agenti za programiranje](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | Agent veštačke inteligencije čita kodove sa slike u projektu preko MCP servera<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Funkcije `showCodes` i `showMessage` pišete sami. Pregledač uključuje kameru 
 
 ## Provera kvaliteta QR koda
 
-QR kod koji se čita na ekranu možda se više neće čitati kada se odštampa mali. Profil `full` ispituje veličinu, zamućenje, kontrast, perspektivu, rotaciju, osvetljenje, belu marginu i rezervu za ispravljanje grešaka. Dobijate ocenu od 0 do 100 i nekoliko saveta. U skripti ovaj red uspeva samo ako plakat dobije najmanje 70:
+QR kod koji se čita na ekranu možda se više neće čitati kada se odštampa mali. Profil `full` stavlja kod na probu: veličina, zamućenje, kontrast, perspektiva, rotacija, osvetljenje, bela margina i rezerva za ispravljanje grešaka. Dobijate ocenu od 0 do 100 i nekoliko saveta. U skripti ovaj red uspeva samo ako plakat dobije najmanje 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,9 +280,9 @@ Kod Aztec koji nije u sredini slike, kao i veoma nagnut Aztec ili PDF417, poneka
 
 **Može li da pročita više kodova sa jedne fotografije?**<br>Da. Jedno skeniranje traži sve formate i vraća svaki kod sa njegovim položajem. Ako očekujete samo određene formate, navedite ih: `--formats ean13,code128`.
 
-**A oštećen QR kod ili kod preko kojeg stoji logotip?**<br>Obično se čita, jer ispravljanje grešaka dopunjava ono što nedostaje. Ako je pokriven prevelik deo, nijedan skener ne može da povrati tekst.
+**A oštećen QR kod ili kod preko kojeg stoji logotip?**<br>Često se ipak čita, jer ispravljanje grešaka dopunjava ono što nedostaje. Ako je pokriven prevelik deo, nijedan skener ne može da povrati tekst.
 
-**Da li se moje slike šalju na internet?**<br>Ne. Skener radi u vašem programu, ne otvara nijednu vezu i ne šalje slike. Mreža je potrebna samo za instalaciju.
+**Da li se moje slike šalju na internet?**<br>Ne. Skener radi u vašem programu, ne povezuje se sa mrežom i ne šalje slike. Mreža je potrebna samo za instalaciju.
 
 **Kako da pročitam QR kod u PDF datoteci?**<br>Prvo svaku stranicu pretvorite u sliku, na primer pomoću `pdftoppm -r 200 -png file.pdf page`, pa onda pročitajte slike.
 

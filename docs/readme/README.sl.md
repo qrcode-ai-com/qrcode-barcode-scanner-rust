@@ -71,7 +71,7 @@ Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Zbledel plakat na vijolični steni: od kode QR je ostala le še svetlo vijolična na kremni podlagi" width="100%"></a>
-      <p><b>Zbledela koda</b><br>Ta plakat je bil več mesecev na soncu. Barva je zbledela, koda QR se še prebere, njena ocena pa je padla na 55 od 100. <a href="../assets/samples/poster-clear.jpg">Nov plakat</a> je dobil 92.</p>
+      <p><b>Zbledela koda</b><br>Ta plakat je bil več mesecev na soncu. Barva je zbledela, koda QR se še prebere, njena ocena pa je padla na 55 od 100. <a href="../assets/samples/poster-clear.jpg">Ko je bil nov</a>, je dobil 92.</p>
       <p>Koda QR: <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>
@@ -204,7 +204,7 @@ Bi raje začeli pri svojem programskem jeziku? Slovenski strani o [SDK za kode Q
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), za podobne urejevalnike pa [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Z desno tipko kliknete sliko v projektu in vidite besedilo vsake kode<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/sl/firefox/addon/qr-code-barcode-scanner/) | Preberete kodo QR ali črtno kodo s spletne strani, posnetka zaslona ali datoteke |
-| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | V zapisek vstavite besedilo kod s slike v svojem trezorju |
+| [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | V zapisek vstavite besedilo kod s slike v svojem sefu |
 | [WordPress](https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Na stran svojega spletišča postavite bralnik z blokom ali kratko kodo |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Na strani spletišča dodate modul z bralnikom |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Ustavite izdajo, ko na sliki v repozitoriju manjka pričakovana koda |
@@ -239,7 +239,7 @@ Funkciji `showCodes` in `showMessage` napišete sami. Brskalnik vklopi kamero sa
 
 ## Preverjanje kakovosti kode QR
 
-Koda QR, ki se prebere na zaslonu, se morda ne bo več prebrala, ko bo natisnjena majhna. Profil `full` preizkusi velikost, zamegljenost, kontrast, perspektivo, zasuk, svetlobo, beli rob in rezervo za popravljanje napak. Dobite oceno od 0 do 100 in nekaj nasvetov. V skriptu ta vrstica uspe le, če plakat dobi vsaj 70:
+Koda QR, ki se prebere na zaslonu, se morda ne bo več prebrala, ko bo natisnjena majhna. Profil `full` postavi kodo na preizkušnjo: velikost, zamegljenost, kontrast, perspektiva, zasuk, svetloba, beli rob in rezerva za popravljanje napak. Dobite oceno od 0 do 100 in nekaj nasvetov. V skriptu ta vrstica uspe le, če plakat dobi vsaj 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,9 +280,9 @@ Koda Aztec, ki ni na sredini slike, ter močno nagnjena koda Aztec ali PDF417 la
 
 **Ali lahko z ene fotografije prebere več kod?**<br>Da. Eno skeniranje išče vse oblike zapisa in vrne vsako kodo z njenim položajem. Če pričakujete le določene oblike, jih navedite: `--formats ean13,code128`.
 
-**Kaj pa poškodovana koda QR ali koda, ki jo prekriva logotip?**<br>Navadno se prebere, ker popravljanje napak zapolni, kar manjka. Če je prekrit prevelik del, besedila ne obnovi noben bralnik.
+**Kaj pa poškodovana koda QR ali koda, ki jo prekriva logotip?**<br>Pogosto se vseeno prebere, ker popravljanje napak zapolni, kar manjka. Če je prekrit prevelik del, besedila ne obnovi noben bralnik.
 
-**Ali se moje slike pošiljajo na internet?**<br>Ne. Bralnik teče v vašem programu, ne odpre nobene povezave in ne pošilja slik. Omrežje potrebujete samo za namestitev.
+**Ali se moje slike pošiljajo na internet?**<br>Ne. Bralnik teče v vašem programu, se ne povezuje z omrežjem in ne pošilja slik. Omrežje potrebujete samo za namestitev.
 
 **Kako preberem kodo QR v datoteki PDF?**<br>Najprej vsako stran pretvorite v sliko, na primer z `pdftoppm -r 200 -png file.pdf page`, nato preberite slike.
 

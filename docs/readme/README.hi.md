@@ -71,7 +71,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="बैंगनी दीवार पर फीका पड़ा पोस्टर: QR कोड का बस हल्का बैंगनी रंग क्रीम पृष्ठभूमि पर बचा है" width="100%"></a>
-      <p><b>फीका पड़ा कोड</b><br>यह पोस्टर महीनों धूप में रहा और इसकी स्याही फीकी पड़ गई। QR कोड अब भी पढ़ा जाता है, पर इसका स्कोर 100 में से 55 रह गया है। <a href="../assets/samples/poster-clear.jpg">नए पोस्टर</a> का स्कोर 92 था।</p>
+      <p><b>फीका पड़ा कोड</b><br>यह पोस्टर महीनों धूप में रहा और इसकी स्याही फीकी पड़ गई। QR कोड अब भी पढ़ा जाता है, पर इसका स्कोर 100 में से 55 रह गया है। <a href="../assets/samples/poster-clear.jpg">नया होने पर</a> इसका स्कोर 92 था।</p>
       <p>QR कोड: <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>

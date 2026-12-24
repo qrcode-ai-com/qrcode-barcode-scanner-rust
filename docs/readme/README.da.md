@@ -205,7 +205,7 @@ Vil du hellere gå ud fra dit programmeringssprog? De danske sider om [SDK til Q
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), og [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) til lignende editorer | Højreklikke på et billede i projektet og se teksten i hver kode<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (på engelsk) | Læse en QR-kode eller stregkode fra en webside, et skærmbillede eller en fil |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Indsætte teksten fra koderne i et billede fra din boks i en note |
-| [WordPress](https://da.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Sætte en scanner ind på en side med en blok eller en kortkode |
+| [WordPress](https://da.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Sætte en scanner ind på en side med en blok eller en shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Tilføje et scannermodul på webstedets sider |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Stoppe en udgivelse, når en forventet kode mangler på et billede i kodearkivet |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Læse billeder i et workflow på din egen server. Installeres fra menuen community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
@@ -239,7 +239,7 @@ Funktionerne `showCodes` og `showMessage` skriver du selv. Browseren åbner kun 
 
 ## Tjek kvaliteten af en QR-kode
 
-En QR-kode, der kan læses på skærmen, kan være umulig at læse, når den trykkes i lille format. Profilen `full` afprøver størrelse, uskarphed, kontrast, perspektiv, rotation, lys, den hvide margen og reserven til fejlretning. Du får en score fra 0 til 100 og et par gode råd. I et script lykkes denne linje kun, hvis plakaten får mindst 70:
+En QR-kode, der kan læses på skærmen, kan være umulig at læse, når den trykkes i lille format. Profilen `full` sætter koden på prøve: størrelse, uskarphed, kontrast, perspektiv, rotation, lys, hvid margen og reserven til fejlretning. Du får en score fra 0 til 100 og et par gode råd. I et script lykkes denne linje kun, hvis plakaten får mindst 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ En Aztec-kode uden for midten af billedet, eller en meget skrå Aztec- eller PDF
 
 **Kan den læse flere koder på ét foto?**<br>Ja. Én scanning leder efter alle formater og giver hver kode med dens placering. Forventer du kun bestemte formater, så nævn dem: `--formats ean13,code128`.
 
-**Hvad med en QR-kode, der er beskadiget eller dækket af et logo?**<br>Den kan som regel læses, fordi fejlretningen udfylder det, der mangler. Er en for stor del dækket, kan ingen scanner finde teksten igen.
+**Hvad med en QR-kode, der er beskadiget eller dækket af et logo?**<br>Den kan ofte læses alligevel, fordi fejlretningen udfylder det, der mangler. Er en for stor del dækket, kan ingen scanner finde teksten igen.
 
 **Bliver mine billeder sendt ud på internettet?**<br>Nej. Scanneren kører inde i dit program, åbner ingen forbindelser og sender ingen billeder. Du skal kun bruge netværk til installationen.
 

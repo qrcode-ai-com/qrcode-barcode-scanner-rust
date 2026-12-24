@@ -239,7 +239,7 @@ Funksjonene `showCodes` og `showMessage` skriver du selv. Nettleseren åpner bar
 
 ## Sjekk kvaliteten på en QR-kode
 
-En QR-kode som kan leses på skjermen, kan være umulig å lese når den trykkes i liten størrelse. Profilen `full` prøver størrelse, uskarphet, kontrast, perspektiv, rotasjon, lys, den hvite margen og reserven i feilrettingen. Du får en poengsum fra 0 til 100 og noen råd. I et skript lykkes denne linjen bare hvis plakaten får minst 70:
+En QR-kode som kan leses på skjermen, kan være umulig å lese når den trykkes i liten størrelse. Profilen `full` setter koden på prøve: størrelse, uskarphet, kontrast, perspektiv, rotasjon, lys, hvit marg og reserven i feilrettingen. Du får en poengsum fra 0 til 100 og noen råd. I et skript lykkes denne linjen bare hvis plakaten får minst 70:
 
 ```sh
 score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
@@ -280,7 +280,7 @@ En Aztec-kode utenfor midten av bildet, eller en svært skrå Aztec- eller PDF41
 
 **Kan den lese flere koder i ett foto?**<br>Ja. Én skanning leter etter alle formatene og gir deg hver kode med plasseringen. Venter du bare bestemte formater, kan du oppgi dem: `--formats ean13,code128`.
 
-**Hva med en QR-kode som er skadet eller dekket av en logo?**<br>Den kan som regel leses, fordi feilrettingen fyller ut det som mangler. Er en for stor del dekket, kan ingen skanner få teksten tilbake.
+**Hva med en QR-kode som er skadet eller dekket av en logo?**<br>Den kan ofte leses likevel, fordi feilrettingen fyller ut det som mangler. Er en for stor del dekket, kan ingen skanner få teksten tilbake.
 
 **Blir bildene mine sendt ut på internett?**<br>Nei. Skanneren kjører inne i programmet ditt, åpner ingen forbindelser og sender ingen bilder. Du trenger bare nettverk til installasjonen.
 

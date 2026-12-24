@@ -71,7 +71,7 @@ Chcete to zkusit bez instalace? Tato [ukázková stránka](https://qrcode-ai-com
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Vybledlý plakát na fialové stěně: z QR kódu zbyla jen světle fialová na krémovém podkladu" width="100%"></a>
-      <p><b>Vybledlý kód</b><br>Tento plakát visel měsíce na slunci. Barva vybledla, QR kód se ještě přečte, ale jeho skóre kleslo na 55 ze 100. <a href="../assets/samples/poster-clear.jpg">Nový plakát</a> měl 92.</p>
+      <p><b>Vybledlý kód</b><br>Tento plakát visel měsíce na slunci. Barva vybledla, QR kód se ještě přečte, ale jeho skóre kleslo na 55 ze 100. <a href="../assets/samples/poster-clear.jpg">Když byl nový</a>, měl 92.</p>
       <p>QR kód: <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>

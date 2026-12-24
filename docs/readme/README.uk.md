@@ -71,7 +71,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
     </td>
     <td width="50%" valign="top">
       <a href="../assets/samples/poster-faded.jpg"><img src="../assets/samples/poster-faded.jpg" alt="Вицвіла афіша на фіолетовій стіні: від QR-коду лишився блідо-бузковий малюнок на кремовому тлі" width="100%"></a>
-      <p><b>Вицвілий код</b><br>Ця афіша кілька місяців провисіла на сонці. Фарба вицвіла, QR-код ще читається, але його оцінка впала до 55 зі 100. <a href="../assets/samples/poster-clear.jpg">Нова афіша</a> мала 92.</p>
+      <p><b>Вицвілий код</b><br>Ця афіша кілька місяців провисіла на сонці. Фарба вицвіла, QR-код ще читається, але його оцінка впала до 55 зі 100. <a href="../assets/samples/poster-clear.jpg">Коли афіша була новою</a>, вона мала 92.</p>
       <p>QR-код: <code>https://qrcode-ai.com</code></p>
     </td>
   </tr>
