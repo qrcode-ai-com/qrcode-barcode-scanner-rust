@@ -1,0 +1,187 @@
+{
+  "tab_title": "圖片 QR Code 與條碼掃描",
+  "menu": "語言",
+  "title": "QR Code 與條碼掃描器",
+  "intro": "掃描圖片裡的每個 QR Code 和條碼。這個頁面是開放原始碼掃描器的 Python 示範。{pick}",
+  "pick": "選一張照片，看看裡面有什麼。",
+  "pick_or_upload": "選一張照片，看看裡面有什麼，或上傳您自己的圖片。",
+  "samples": {
+    "parcel": {
+      "label": "包裹",
+      "alt": "從上方拍攝的黃色包裹，放在黃色桌面上，以鈷藍色膠帶封箱。標籤上有黃底藍色的 QR Code 和一條長條碼，旁邊是一箱打開的檸檬。",
+      "holds": "一箱檸檬的包裹標籤。QR Code 內含前往 QR Code AI 的短網址，條碼內含庫存編號。"
+    },
+    "concert": {
+      "label": "演唱會",
+      "alt": "夜裡，潮濕的紫色磁磚牆上掛著裱框的演唱會海報：夕陽前有一道彩色玻璃波浪，還有購票用的大型 QR Code，街道上映著粉紅色霓虹燈光。",
+      "holds": "街頭的演唱會海報。「Tickets here」（在此購票）旁的 QR Code 會開啟 QR Code 掃描器。"
+    },
+    "drink": {
+      "label": "飲料",
+      "alt": "一罐冰涼的飲料放在珊瑚紅的檯面上，四周是切開的血橙和冰塊。標籤上有一隻笑著的狐狸抱著半顆血橙，旁邊是條碼。",
+      "holds": "一罐血橙汽水。條碼是 EAN-13，共有十三位數字，和店裡的商品一樣。"
+    },
+    "cafe": {
+      "label": "咖啡館",
+      "alt": "陽光灑落的咖啡館桌上立著一張橘色桌牌，上面有大型的棕色 QR Code，旁邊有拿鐵、可頌，以及插在琥珀色花瓶裡的橘色陸蓮花。桌牌上寫著「Scan for the menu」。",
+      "holds": "咖啡館桌上的桌牌寫著「Scan for the menu」（掃描看菜單）。它的 QR Code 會開啟 QR Code 產生器。"
+    },
+    "boarding": {
+      "label": "航班",
+      "alt": "Demo Air 從 SUN 飛往 SEA 的白橘色登機證，黃色票根上有 Aztec 碼。登機證放在鈷藍色檯面的紅色護照套上，旁邊有琥珀色鏡片的太陽眼鏡和天藍色圍巾。",
+      "holds": "一張虛構航空公司的登機證。Aztec 碼內含航班編號和座位。"
+    },
+    "skincare": {
+      "label": "乳霜",
+      "alt": "淡粉紅色的長型保養品紙盒，上面有剪紙牡丹和深色的方形 Data Matrix 碼，放在光亮的粉紅色檯面上，旁邊有粉紅色軟管、打開的乳霜罐和盛開的牡丹。",
+      "holds": "牡丹乳霜的包裝盒。這個小小的方形碼內含產品編號和批號。"
+    },
+    "museum": {
+      "label": "美術館",
+      "alt": "藍綠色展廳牆上的白色牌子寫著「Room 4」，上面有造型圓潤的藍色 QR Code，中央是 QR Code AI 標誌，旁邊是由珊瑚色、黃色和藍色圓環組成的雕塑。",
+      "holds": "美術館牆上的第 4 展間牌子。中央有標誌的 QR Code 會開啟條碼掃描器。"
+    },
+    "market": {
+      "label": "市集",
+      "alt": "從上方拍攝的綠色市集桌面，萊姆、羅勒、蘆筍、萵苣和櫻桃蘿蔔圍繞著五個碼：萊姆貼紙上的條碼、青醬吊牌上的 QR Code、紅色羅勒卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。",
+      "holds": "一張照片裡有五個碼：價格貼紙、吊牌、貨箱卡片和收據。"
+    },
+    "coffee-without-code": {
+      "label": "沒有碼",
+      "alt": "陽光灑落的咖啡館桌上有拿鐵和可頌，照片裡沒有任何碼。",
+      "holds": "一杯咖啡、一個可頌，沒有可以讀取的內容。掃描器會回答找不到任何碼。"
+    }
+  },
+  "upload": "上傳圖片",
+  "upload_label": "PNG、JPEG、WebP 或 GIF 圖片",
+  "upload_browse": "選擇檔案",
+  "upload_limit": "上限 {megabytes} MB",
+  "upload_refused": "無法接受這個檔案。請選擇 {megabytes} MB 以內的 PNG、JPEG、WebP 或 GIF 圖片。",
+  "upload_wait": "請選擇要掃描的圖片。",
+  "reading": "正在讀取…",
+  "sample_name": "「{label}」",
+  "found": {
+    "other": "在{name}中找到 {count} 個碼。"
+  },
+  "nothing": "在這張圖片中找不到 QR Code 或條碼。",
+  "nothing_help": "閱讀圖解指南：[QR Code 或條碼為什麼掃描不到](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning)（英文）。",
+  "cut": "掃描因時間上限而停止，可能漏掉部分的碼。請在「{options}」中提高上限。",
+  "error_no_image": "這個檔案不是掃描器能讀取的圖片。請選擇 PNG、JPEG、WebP 或 GIF 檔案。",
+  "error_dimensions": "這張圖片太大。應用程式最多可讀取每邊 {side} 像素、總計 {megapixels}00 萬像素的圖片。",
+  "error_other": "無法讀取這張圖片。",
+  "marked_alt": "上傳的圖片，每個碼都有標記和編號",
+  "marked_caption": "每個碼都在找到的位置加上標記。",
+  "no_preview": "這張圖片無法在此預覽，但下方的報告是完整的。",
+  "formats": {
+    "qr_code": "QR Code",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "網址",
+    "wifi": "Wi-Fi 網路",
+    "gs1": "GS1 資料",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "電子郵件",
+    "sms": "簡訊",
+    "tel": "電話號碼",
+    "geo": "位置",
+    "me_card": "聯絡人",
+    "v_card": "聯絡人",
+    "v_event": "行事曆活動",
+    "crypto": "收款地址",
+    "text": "文字"
+  },
+  "fields": {
+    "ssid": "網路",
+    "password": "密碼",
+    "security": "安全性",
+    "01": "產品編號（GTIN）",
+    "10": "批號",
+    "11": "製造日期",
+    "15": "最佳使用期限",
+    "17": "有效期限",
+    "21": "序號"
+  },
+  "field": "{name}：{value}",
+  "column_format": "格式",
+  "column_text": "文字",
+  "tab_code": "Python 程式碼",
+  "tab_report": "完整報告（JSON）",
+  "tab_options": "掃描選項",
+  "code_intro": "執行 `pip install qrcode-barcode-scanner` 之後，在您自己的程式中做同樣的掃描：",
+  "report_wait": "掃描後，報告會顯示在這裡。",
+  "report_download": "下載報告（JSON）",
+  "profile": "掃描模式",
+  "profiles": {
+    "fast": {
+      "label": "快速（fast）",
+      "help": "適合上傳的圖片，提供部分品質評分。"
+    },
+    "frame": {
+      "label": "極速（frame）",
+      "help": "適合相機畫面，不提供品質評分。"
+    },
+    "full": {
+      "label": "精細（full）",
+      "help": "搜尋最深入，並提供完整的品質評分。"
+    }
+  },
+  "budget": "時間上限（毫秒）",
+  "budget_help": "設為 0 時，掃描會執行到完成為止。",
+  "samples_only": "這個頁面只掃描範例照片。若要掃描自己的圖片，請開啟[線上 QR Code 掃描器](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8)或[線上條碼掃描器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8)，或[在您的電腦上執行這個應用程式](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
+  "note": "QR Code & Barcode Scanner {version} 在提供這個頁面的電腦上執行。圖片在記憶體中讀取，應用程式不會儲存任何內容。在 Streamlit Community Cloud 上，這是 Streamlit 位於美國的伺服器，Streamlit 也會記錄頁面的使用統計資料。",
+  "banner_alt": "同一個以 Rust 撰寫的引擎，讀出演唱會海報上的 QR Code、飲料罐上的 EAN-13 條碼，以及登機證上的 Aztec 碼，可用於 Rust、Node.js、瀏覽器、Python、Go、PHP 與命令列",
+  "links_title": "用相機掃描，或製作測試用的碼",
+  "links_camera": "若要用相機掃描，請在瀏覽器中開啟 [QR Code 掃描器](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8)或[條碼掃描器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8)。在手機上，請使用 [QR Code 掃描 App](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app) 或[條碼掃描 App](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app)。",
+  "links_make": "若要用已知的內容測試，請為連結、Wi-Fi 網路或聯絡人[製作 QR Code](https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8)，或用[條碼產生器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8)製作 EAN-13 或 Code 128，再與這裡讀出的文字比對。",
+  "links_more": "若要在網站或程式中加入掃描功能，請參考 [QR Code 掃描器整合指南](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations)和[條碼掃描器整合指南](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations)。掃描器和這些工具由 [QR Code AI](https://qrcode-ai.com/zh-TW) 製作。",
+  "ask_title": "詢問 AI",
+  "ask_note": "ChatGPT、Claude、Grok 和 Perplexity 開啟時會帶入與這個應用程式有關的問題。使用 Gemini、Copilot、DeepSeek、Meta AI 和 Qwen 時，請貼上下方文字。可能需要登入。請對照文件確認回答。",
+  "ask_open": "以純文字複製問題",
+  "prompt": "我要如何在自己的電腦上執行這個 Streamlit 應用程式，並調整成適合我自己的圖片？這是 QR Code & Barcode Scanner 的 Python 示範，也就是 QR Code AI 的開放原始碼掃描器。已提供的背景資訊（請對照來源確認）：應用程式會讀取圖片裡所有的 QR Code 和條碼，在圖片旁列出每個碼，在引擎測得的位置畫出外框，並顯示完整報告。圖片在應用程式伺服器的記憶體中讀取，不會儲存。請先閱讀下方的公開頁面並註明出處；如果有頁面無法開啟，或有事實無法查證，請直接說明。請給我最短的可執行範例和我應該看到的輸出，接著說明限制和授權。請勿捏造安裝指令、測試數據或比較。請用繁體中文回答。公開來源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8 https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8",
+  "steps_title": "運作方式",
+  "steps": [
+    {
+      "title": "安裝套件",
+      "text": "`pip install qrcode-barcode-scanner` 會把引擎加入您的 Python 程式。"
+    },
+    {
+      "title": "傳入圖片",
+      "text": "把檔案交給 `scan()`，或把相機畫面交給 `scan_frame()`。"
+    },
+    {
+      "title": "讀取報告",
+      "text": "每個碼都有格式、完整文字和在圖片中的位置。"
+    }
+  ],
+  "steps_text": "這個應用程式把圖片資料交給在伺服器 Python 程式中執行的引擎，再依照報告畫出標記。",
+  "returns_title": "掃描結果",
+  "returns_text": "整張照片只有一份報告，列出每個碼的格式、完整文字，以及引擎測得的位置。",
+  "formats_title": "可讀取的 QR Code 和條碼",
+  "families": {
+    "qr": {
+      "label": "QR",
+      "text": "QR Code、Micro QR、矩形 Micro QR（rMQR）"
+    },
+    "matrix": {
+      "label": "矩陣式與堆疊式",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "零售",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "其他條碼",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "同一張圖片中不同格式的碼會一起列在同一份報告裡。[支援格式清單](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats)（英文）說明每種格式的已知限制。",
+  "runtimes_title": "同一個掃描器，多種程式語言",
+  "runtimes_text": "Rust、Node.js、瀏覽器和 Python 套件內含引擎。Go 和 PHP 套件沒有解碼器，而是啟動 `qrscan`，再把它的報告交給您。[掃描器的儲存庫](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust)（英文）列出所有安裝方式。",
+  "thousands": ","
+}

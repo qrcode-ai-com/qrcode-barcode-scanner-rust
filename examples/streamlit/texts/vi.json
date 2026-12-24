@@ -1,0 +1,187 @@
+{
+  "tab_title": "Quét mã QR và mã vạch từ ảnh",
+  "menu": "Ngôn ngữ",
+  "title": "Quét mã QR và mã vạch",
+  "intro": "Quét mã QR và mã vạch có trong một bức ảnh. Trang này là bản demo Python của trình quét mã nguồn mở. {pick}",
+  "pick": "Chọn một bức ảnh để xem trong đó có gì.",
+  "pick_or_upload": "Chọn một bức ảnh để xem trong đó có gì, hoặc tải ảnh của bạn lên.",
+  "samples": {
+    "parcel": {
+      "label": "Gói hàng",
+      "alt": "Gói hàng màu vàng nhìn từ trên xuống, đặt trên mặt bàn vàng và dán băng keo xanh coban. Nhãn gói hàng có mã QR xanh trên nền vàng và một mã vạch dài, bên cạnh là thùng chanh vàng đang mở.",
+      "holds": "Nhãn của một gói chanh vàng. Mã QR chứa liên kết ngắn đến QR Code AI, mã vạch chứa mã số kho."
+    },
+    "concert": {
+      "label": "Hòa nhạc",
+      "alt": "Áp phích hòa nhạc đóng khung trên bức tường ốp gạch tím ướt mưa trong đêm: một làn sóng thủy tinh nhiều màu trước mặt trời lặn, mã QR lớn để mua vé và ánh đèn neon hồng phản chiếu trên phố.",
+      "holds": "Áp phích hòa nhạc trên phố. Mã QR cạnh dòng chữ “Tickets here” (vé ở đây) mở trang quét mã QR."
+    },
+    "drink": {
+      "label": "Đồ uống",
+      "alt": "Lon nước lạnh nằm trên nền đỏ san hô giữa những lát cam đỏ và đá viên. Trên nhãn, một chú cáo đang cười ôm nửa quả cam bên cạnh mã vạch.",
+      "holds": "Lon nước ngọt vị cam đỏ. Mã vạch EAN-13 trên lon có mười ba chữ số, như trên mọi sản phẩm trong cửa hàng."
+    },
+    "cafe": {
+      "label": "Cà phê",
+      "alt": "Tấm thẻ để bàn màu cam với mã QR lớn màu nâu trên bàn cà phê đầy nắng, bên cạnh là ly cà phê sữa, bánh sừng bò và một bông mao lương cam trong lọ màu hổ phách. Trên thẻ có dòng chữ “Scan for the menu”.",
+      "holds": "Tấm thẻ trên bàn cà phê có dòng chữ “Scan for the menu” (quét để xem thực đơn). Mã QR trên thẻ mở trang tạo mã QR."
+    },
+    "boarding": {
+      "label": "Chuyến bay",
+      "alt": "Thẻ lên máy bay màu trắng và cam của Demo Air, từ SUN đến SEA, có mã Aztec trên phần cuống vàng. Thẻ nằm trên bao hộ chiếu đỏ, trên nền xanh coban, cạnh cặp kính râm màu hổ phách và chiếc khăn xanh da trời.",
+      "holds": "Thẻ lên máy bay của một hãng bay không có thật. Mã Aztec chứa số hiệu chuyến bay và số ghế."
+    },
+    "skincare": {
+      "label": "Kem dưỡng",
+      "alt": "Hộp mỹ phẩm cao màu hồng nhạt có hình hoa mẫu đơn bằng giấy cắt và mã Data Matrix vuông sẫm màu, đặt trên mặt bàn hồng bóng, bên cạnh tuýp kem hồng, hũ kem đang mở và một bông mẫu đơn nở rộ.",
+      "holds": "Hộp kem dưỡng hoa mẫu đơn. Mã vuông nhỏ chứa mã sản phẩm và số lô."
+    },
+    "museum": {
+      "label": "Bảo tàng",
+      "alt": "Tấm bảng trắng ghi “Room 4” trên bức tường màu ngọc lam của phòng trưng bày, với mã QR xanh có nét bo tròn và logo QR Code AI ở giữa. Bên cạnh là tác phẩm điêu khắc uốn vòng màu san hô, vàng và xanh dương.",
+      "holds": "Tấm bảng trên tường bảo tàng, của phòng số 4. Mã QR có logo ở giữa mở trang quét mã vạch."
+    },
+    "market": {
+      "label": "Chợ",
+      "alt": "Mặt bàn chợ màu xanh lá nhìn từ trên xuống, có chanh xanh, húng quế, măng tây, xà lách và củ cải quanh năm mã: mã vạch trên nhãn chanh, mã QR trên thẻ treo hũ pesto, mã Data Matrix trên thẻ húng quế màu đỏ, cùng một mã vạch nữa và mã Aztec trên hóa đơn.",
+      "holds": "Năm mã trong một ảnh: nhãn giá, thẻ treo, thẻ thùng hàng và hóa đơn."
+    },
+    "coffee-without-code": {
+      "label": "Không mã",
+      "alt": "Ly cà phê sữa và bánh sừng bò trên bàn cà phê đầy nắng, trong ảnh không có mã nào.",
+      "holds": "Một ly cà phê, một chiếc bánh sừng bò và không có gì để đọc. Trình quét trả lời rằng không tìm thấy mã."
+    }
+  },
+  "upload": "Tải ảnh lên",
+  "upload_label": "Ảnh PNG, JPEG, WebP hoặc GIF",
+  "upload_browse": "Chọn tệp",
+  "upload_limit": "Tối đa {megabytes} MB",
+  "upload_refused": "Tệp này không được chấp nhận. Hãy chọn ảnh PNG, JPEG, WebP hoặc GIF, tối đa {megabytes} MB.",
+  "upload_wait": "Hãy chọn một ảnh để quét.",
+  "reading": "Đang đọc mã…",
+  "sample_name": "“{label}”",
+  "found": {
+    "other": "Tìm thấy {count} mã trong ảnh {name}."
+  },
+  "nothing": "Không tìm thấy mã QR hay mã vạch nào trong ảnh này.",
+  "nothing_help": "Đọc hướng dẫn có hình minh họa: [Vì sao không quét được mã QR hoặc mã vạch](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (tiếng Anh).",
+  "cut": "Quá trình quét đã dừng vì hết thời gian, nên có thể còn thiếu mã. Hãy tăng giới hạn trong “{options}”.",
+  "error_no_image": "Tệp này không phải là ảnh mà trình quét đọc được. Hãy chọn tệp PNG, JPEG, WebP hoặc GIF.",
+  "error_dimensions": "Ảnh này quá lớn. Ứng dụng đọc ảnh tối đa {side} pixel mỗi cạnh và tổng cộng {megapixels} triệu pixel.",
+  "error_other": "Không đọc được ảnh này.",
+  "marked_alt": "Ảnh đã tải lên, mỗi mã đều được đánh dấu và đánh số",
+  "marked_caption": "Mỗi mã được đánh dấu tại nơi tìm thấy.",
+  "no_preview": "Không xem trước được ảnh này ở đây, nhưng báo cáo bên dưới vẫn đầy đủ.",
+  "formats": {
+    "qr_code": "Mã QR",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Địa chỉ web",
+    "wifi": "Mạng Wi-Fi",
+    "gs1": "Dữ liệu GS1",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "Email",
+    "sms": "Tin nhắn SMS",
+    "tel": "Số điện thoại",
+    "geo": "Vị trí",
+    "me_card": "Liên hệ",
+    "v_card": "Liên hệ",
+    "v_event": "Sự kiện trên lịch",
+    "crypto": "Địa chỉ thanh toán",
+    "text": "Văn bản"
+  },
+  "fields": {
+    "ssid": "Mạng",
+    "password": "Mật khẩu",
+    "security": "Bảo mật",
+    "01": "Mã số sản phẩm (GTIN)",
+    "10": "Số lô",
+    "11": "Ngày sản xuất",
+    "15": "Sử dụng tốt nhất trước",
+    "17": "Ngày hết hạn",
+    "21": "Số sê-ri"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Định dạng",
+  "column_text": "Văn bản",
+  "tab_code": "Đoạn mã Python",
+  "tab_report": "Báo cáo đầy đủ (JSON)",
+  "tab_options": "Tùy chọn quét",
+  "code_intro": "Cùng lần quét đó trong chương trình của bạn, sau khi chạy `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Báo cáo sẽ hiện ở đây sau khi quét.",
+  "report_download": "Tải báo cáo xuống (JSON)",
+  "profile": "Chế độ quét",
+  "profiles": {
+    "fast": {
+      "label": "Nhanh (fast)",
+      "help": "Dành cho ảnh tải lên, chấm một phần điểm chất lượng."
+    },
+    "frame": {
+      "label": "Nhanh nhất (frame)",
+      "help": "Dành cho hình ảnh từ camera, không chấm điểm chất lượng."
+    },
+    "full": {
+      "label": "Quét kỹ (full)",
+      "help": "Tìm kỹ nhất và chấm đầy đủ điểm chất lượng."
+    }
+  },
+  "budget": "Giới hạn thời gian (mili giây)",
+  "budget_help": "Đặt 0 để quét cho đến khi xong.",
+  "samples_only": "Trang này chỉ quét các ảnh mẫu có sẵn. Để quét ảnh của bạn, hãy mở công cụ [quét mã QR online](https://qrcode-ai.com/vi-VN/quet-ma-qr) hoặc [quét mã vạch online](https://qrcode-ai.com/vi-VN/quet-ma-vach), hoặc [chạy ứng dụng này trên máy của bạn](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (tiếng Anh).",
+  "note": "QR Code & Barcode Scanner {version} chạy trên máy đang phục vụ trang này. Ảnh được đọc trong bộ nhớ và ứng dụng không lưu gì cả. Trên Streamlit Community Cloud, đó là một máy chủ của Streamlit tại Hoa Kỳ, và Streamlit ghi lại số liệu thống kê về việc sử dụng trang.",
+  "banner_alt": "Một bộ giải mã viết bằng Rust đọc mã QR trên áp phích hòa nhạc, mã vạch EAN-13 trên lon nước và mã Aztec trên thẻ lên máy bay, dùng cho Rust, Node.js, trình duyệt, Python, Go, PHP và dòng lệnh",
+  "links_title": "Quét bằng camera hoặc tạo mã để thử",
+  "links_camera": "Để quét bằng camera, hãy mở [trình quét mã QR](https://qrcode-ai.com/vi-VN/quet-ma-qr) hoặc [trình quét mã vạch](https://qrcode-ai.com/vi-VN/quet-ma-vach) trong trình duyệt. Trên điện thoại, hãy dùng [ứng dụng quét mã QR](https://qrcode-ai.com/vi-VN/quet-ma-qr/app) hoặc [ứng dụng quét mã vạch](https://qrcode-ai.com/vi-VN/quet-ma-vach/app).",
+  "links_make": "Để thử với một nội dung bạn đã biết, hãy [tạo mã QR](https://qrcode-ai.com/vi-VN/tao-ma-qr) cho liên kết, mạng Wi-Fi hoặc danh bạ, hoặc dùng [công cụ tạo mã vạch](https://qrcode-ai.com/vi-VN/tao-ma-vach) cho EAN-13 hay Code 128. Sau đó so sánh với văn bản đọc được ở đây.",
+  "links_more": "Để thêm tính năng quét vào trang web hoặc chương trình của bạn, hãy xem [hướng dẫn tích hợp quét mã QR](https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations) và [hướng dẫn tích hợp quét mã vạch](https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations). Trình quét và các công cụ này do [QR Code AI](https://qrcode-ai.com/vi-VN) phát triển.",
+  "ask_title": "Hỏi AI",
+  "ask_note": "ChatGPT, Claude, Grok và Perplexity mở ra với sẵn một câu hỏi về ứng dụng này. Với Gemini, Copilot, DeepSeek, Meta AI và Qwen, hãy dán đoạn văn bản bên dưới. Có thể bạn cần đăng nhập. Hãy đối chiếu câu trả lời với tài liệu.",
+  "ask_open": "Sao chép câu hỏi dạng văn bản thuần",
+  "prompt": "Làm thế nào để chạy ứng dụng Streamlit này trên máy tính của tôi và điều chỉnh cho ảnh của tôi? Đây là bản demo Python của QR Code & Barcode Scanner, trình quét mã nguồn mở của QR Code AI. Bối cảnh được cung cấp (hãy kiểm chứng với các nguồn): ứng dụng đọc mọi mã QR và mã vạch trong ảnh, hiển thị từng mã bên cạnh ảnh, đóng khung tại nơi bộ giải mã đo được và đưa ra báo cáo đầy đủ. Ảnh được đọc trong bộ nhớ, trên máy chủ của ứng dụng, và không được lưu lại. Trước hết hãy đọc các trang công khai dưới đây và trích dẫn chúng; nếu có trang không truy cập được hoặc có thông tin không kiểm chứng được, hãy nói rõ. Hãy cho tôi ví dụ ngắn nhất chạy được và kết quả tôi sẽ thấy, sau đó là các giới hạn và giấy phép. Đừng tự bịa ra lệnh cài đặt, số liệu đo hay so sánh. Trả lời bằng tiếng Việt. Nguồn công khai: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust https://qrcode-ai.com/vi-VN/quet-ma-qr https://qrcode-ai.com/vi-VN/quet-ma-vach",
+  "steps_title": "Cách hoạt động",
+  "steps": [
+    {
+      "title": "Cài gói",
+      "text": "`pip install qrcode-barcode-scanner` thêm bộ giải mã vào chương trình Python của bạn."
+    },
+    {
+      "title": "Đưa ảnh vào",
+      "text": "Truyền một tệp cho `scan()`, hoặc một khung hình từ camera cho `scan_frame()`."
+    },
+    {
+      "title": "Đọc báo cáo",
+      "text": "Với mỗi mã: định dạng, văn bản chính xác và vị trí trong ảnh."
+    }
+  ],
+  "steps_text": "Ứng dụng truyền dữ liệu ảnh cho bộ giải mã chạy ngay trong chương trình Python trên máy chủ, rồi vẽ các dấu dựa theo báo cáo.",
+  "returns_title": "Kết quả trả về",
+  "returns_text": "Một báo cáo cho cả bức ảnh. Mỗi mã đều có định dạng, văn bản chính xác và vị trí mà bộ giải mã đo được.",
+  "formats_title": "Các loại mã QR và mã vạch đọc được",
+  "families": {
+    "qr": {
+      "label": "QR",
+      "text": "Mã QR, Micro QR, Micro QR hình chữ nhật (rMQR)"
+    },
+    "matrix": {
+      "label": "Ma trận và xếp chồng",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Bán lẻ",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Mã vạch khác",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Các mã khác định dạng trong cùng một ảnh được trả về trong một báo cáo. [Danh sách định dạng được hỗ trợ](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats) (tiếng Anh) nêu rõ giới hạn đã biết của từng loại.",
+  "runtimes_title": "Cùng một trình quét, theo ngôn ngữ lập trình của bạn",
+  "runtimes_text": "Các gói Rust, Node.js, trình duyệt và Python có sẵn bộ giải mã. Các gói Go và PHP thì không: mỗi gói chạy `qrscan` rồi trả báo cáo về cho bạn. [Kho mã nguồn của trình quét](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) (tiếng Anh) liệt kê mọi cách cài đặt.",
+  "thousands": "."
+}

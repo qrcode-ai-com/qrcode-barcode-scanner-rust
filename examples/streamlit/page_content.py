@@ -11,9 +11,15 @@ from typing import NamedTuple
 from urllib.parse import quote, urlencode
 
 # The languages of the page, as ?lang= writes them, each under its own name. English comes first: it
-# serves the visitors whose language is not here.
-LANGUAGES = {"en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
-             "it": "Italiano", "ja": "日本語"}
+# serves the visitors whose language is not here. The others are in the alphabetical order of their names,
+# one script after the other.
+LANGUAGES = {
+    "en": "English", "id": "Bahasa Indonesia", "de": "Deutsch", "es": "Español", "fr": "Français",
+    "it": "Italiano", "nl": "Nederlands", "pl": "Polski", "pt-br": "Português (Brasil)", "sv": "Svenska",
+    "vi": "Tiếng Việt", "tr": "Türkçe", "ru": "Русский", "ar": "العربية", "th": "ไทย", "ko": "한국어",
+    "ja": "日本語", "zh-cn": "简体中文", "zh-tw": "繁體中文",
+}
+RIGHT_TO_LEFT = {"ar"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
 
 RAW = "https://raw.githubusercontent.com/qrcode-ai-com/"
@@ -27,14 +33,32 @@ BADGES = ASSETS + "actions/"
 def language(asked: str | None, browser: str | None) -> str:
     """The language of the page: the one ?lang= asks for, else the browser's, else English.
 
-    fr-CA is served in French and pt-PT in the Portuguese the page has.
+    fr-CA is served in French and pt-PT in the Portuguese the page has. Chinese has two pages: the places
+    that write traditional characters get theirs, and the others the simplified ones.
     """
     for wanted in (asked, browser):
-        code = (wanted or "").strip().lower().replace("_", "-")
+        name, *rest = (wanted or "").strip().lower().replace("_", "-").split("-")
+        if name == "zh":
+            return "zh-tw" if {"hant", "tw", "hk", "mo"} & set(rest) and "hans" not in rest else "zh-cn"
         for one in LANGUAGES:
-            if code and (code == one or code.split("-")[0] == one.split("-")[0]):
+            if name == one.split("-")[0]:
                 return one
     return next(iter(LANGUAGES))
+
+
+def plural(code: str, count: int) -> str:
+    """The form of a noun after COUNT, by the name Unicode gives it: 1 code is "one", 2 codes are "other"."""
+    if code in ("id", "ja", "ko", "th", "vi", "zh-cn", "zh-tw"):
+        return "other"
+    tens, hundreds = count % 10, count % 100
+    if code == "ar":
+        return ({1: "one", 2: "two"}.get(count) or
+                ("few" if 3 <= hundreds <= 10 else "many" if hundreds >= 11 else "other"))
+    if code == "ru" and tens == 1 and hundreds != 11:
+        return "one"
+    if code in ("pl", "ru") and count != 1:
+        return "few" if 2 <= tens <= 4 and not 12 <= hundreds <= 14 else "many"
+    return "one" if count == 1 else "other"
 
 
 def texts_name(code: str) -> str:
@@ -66,16 +90,35 @@ def hero(code: str, light: str, dark: str) -> Picture:
                    f"{REPOSITORY}/blob/main/docs/readme/README.{code}.md")
 
 
+def shared(region: str) -> Picture:
+    """The banner of the English README, for a language that has none of its own yet. It leads to the
+    home page of QR Code AI in that language."""
+    return Picture(BRAND + "scanner-hero-light.webp?v=fb84d7691c59", BRAND + "scanner-hero-dark.webp?v=b6391861e9e3",
+                   f"https://qrcode-ai.com/{region}")
+
+
 # The banner of each language. Its description is in the texts.
 BANNERS = {
     "en": Picture(PROFILE + "banner-streamlit-light.gif?v=6206958e7980",
                   PROFILE + "banner-streamlit-dark.gif?v=4fe13a27d06a", REPOSITORY),
-    "fr": hero("fr", "28be6258a19a", "ddaaee31dd6f"),
+    "id": shared("id-ID"),
     "de": hero("de", "f5529dbf65eb", "bece84574c6e"),
     "es": hero("es", "43c5e76cb044", "3d1e66a6a693"),
-    "pt-br": hero("pt-BR", "639d3af10286", "39dcc9716a51"),
+    "fr": hero("fr", "28be6258a19a", "ddaaee31dd6f"),
     "it": hero("it", "40327eb5e491", "f8e8bd6c3a9f"),
+    "nl": shared("nl-NL"),
+    "pl": shared("pl-PL"),
+    "pt-br": hero("pt-BR", "639d3af10286", "39dcc9716a51"),
+    "sv": shared("sv-SE"),
+    "vi": shared("vi-VN"),
+    "tr": shared("tr-TR"),
+    "ru": shared("ru-RU"),
+    "ar": shared("ar-AE"),
+    "th": shared("th-TH"),
+    "ko": shared("ko-KR"),
     "ja": hero("ja", "9fc481e88277", "e58f64bf2fca"),
+    "zh-cn": shared("zh-CN"),
+    "zh-tw": shared("zh-TW"),
 }
 
 # English words are drawn in these four pictures: only the English page shows them. The others show the

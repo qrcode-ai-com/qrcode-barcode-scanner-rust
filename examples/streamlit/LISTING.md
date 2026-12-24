@@ -72,16 +72,37 @@ link to QR Code AI:
 | `/?lang=it` | Lettore QR code e codici a barre | `/it-IT` | `PAGATO 14,50` |
 | `/?lang=ja` | QRコード読み取り・バーコードリーダー | `/ja-JP` | `JPY 1930` |
 
-- The banner under the scanner is in the language. It comes from the branch `main` of the scanner
-  repository, as the photos do when the fork lacks them.
+Twelve languages show the English photos until theirs are ready: the parcel's QR code holds
+`https://qrc-ai.com/76xMa` and one code of the market table is `PAID 14.50` on each page.
+
+| Address | Title of the page |
+| --- | --- |
+| `/?lang=id` | Scan QR code dan barcode |
+| `/?lang=nl` | QR-code en barcode scannen |
+| `/?lang=pl` | Skaner kodów QR i kodów kreskowych |
+| `/?lang=sv` | Skanna QR-kod och streckkod |
+| `/?lang=vi` | Quét mã QR và mã vạch |
+| `/?lang=tr` | QR kod ve barkod okuyucu |
+| `/?lang=ru` | Сканер QR-кодов и штрихкодов |
+| `/?lang=ar` | قارئ الباركود ورمز QR |
+| `/?lang=th` | สแกนคิวอาร์โค้ดและบาร์โค้ด |
+| `/?lang=ko` | QR코드와 바코드 스캔 |
+| `/?lang=zh-cn` | 二维码和条形码扫描器 |
+| `/?lang=zh-tw` | QR Code 與條碼掃描器 |
+
+- The banner under the scanner is in the language for the first six, in English for the twelve others. It
+  comes from the branch `main` of the scanner repository, as the photos do when the fork lacks them.
+- In Arabic the page is mirrored, and code, addresses and the report read from left to right.
 - The menu at the top right names every language. Choose another one: the page changes, the picture
   stays the one you had, and the address ends with the new `?lang=`.
-- With no `?lang=`, a browser in French opens the page in French.
+- With no `?lang=`, a browser in French opens the page in French. One in Chinese opens the simplified
+  page, or the traditional one for Taiwan, Hong Kong and Macao.
 - No page shows a red error. After an update, the host can keep the helper files of the version before
   in memory: the app reads them again at each visit. If an error stays, use **Reboot app** in the **⋮**
   menu.
 - Two things stay in English on every page: the menu, the tooltips and the bar of Streamlit itself, and
-  the instructions to run the app on a machine, whose link says so.
+  the instructions to run the app on a machine, whose link says so. In the twelve languages with English
+  photos, the guide and the list of formats are in English too, and their links say it.
 
 ## Later
 
