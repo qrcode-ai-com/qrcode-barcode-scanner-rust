@@ -257,7 +257,7 @@
   },
   "runs": {
     "title": "Co na této stránce běží",
-    "name": "Npm balíček",
+    "name": "npm balíček",
     "version": "Verze balíčku",
     "module": "SHA-256 souboru WASM",
     "engine": "Verze jádra",

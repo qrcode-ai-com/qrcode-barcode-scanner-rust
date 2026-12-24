@@ -295,7 +295,7 @@
     },
     "comma": ", ",
     "ms": "{value}\u00a0ms",
-    "seconds": "{value}\u00a0δευτ.",
+    "seconds": "{value}\u00a0s",
     "loading": "Φόρτωση του σαρωτή…",
     "waiting": "Επόμενο: {name}.",
     "ready": "Έτοιμος για σάρωση",

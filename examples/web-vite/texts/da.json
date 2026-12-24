@@ -257,7 +257,7 @@
   },
   "runs": {
     "title": "Det kører på denne side",
-    "name": "Npm-pakke",
+    "name": "npm-pakke",
     "version": "Pakkens version",
     "module": "SHA-256 for WASM-filen",
     "engine": "Motorens version",

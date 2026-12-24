@@ -257,7 +257,7 @@
   },
   "runs": {
     "title": "Hvað keyrir á þessari síðu",
-    "name": "Npm-pakki",
+    "name": "npm-pakki",
     "version": "Útgáfa pakkans",
     "module": "SHA-256 WASM-skrárinnar",
     "engine": "Útgáfa vélarinnar",

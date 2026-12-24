@@ -257,7 +257,7 @@
   },
   "runs": {
     "title": "Kas veikia šiame puslapyje",
-    "name": "Npm paketas",
+    "name": "npm paketas",
     "version": "Paketo versija",
     "module": "WASM failo SHA-256",
     "engine": "Variklio versija",

@@ -257,7 +257,7 @@
   },
   "runs": {
     "title": "Mitä tällä sivulla toimii",
-    "name": "Npm-paketti",
+    "name": "npm-paketti",
     "version": "Paketin versio",
     "module": "WASM-tiedoston SHA-256",
     "engine": "Moottorin versio",

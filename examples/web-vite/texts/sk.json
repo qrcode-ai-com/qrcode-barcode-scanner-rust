@@ -257,7 +257,7 @@
   },
   "runs": {
     "title": "Čo na tejto stránke beží",
-    "name": "Npm balíček",
+    "name": "npm balíček",
     "version": "Verzia balíčka",
     "module": "SHA-256 súboru WASM",
     "engine": "Verzia jadra",

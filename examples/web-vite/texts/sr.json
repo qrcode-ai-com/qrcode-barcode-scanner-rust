@@ -257,7 +257,7 @@
   },
   "runs": {
     "title": "Šta radi na ovoj stranici",
-    "name": "Npm paket",
+    "name": "npm paket",
     "version": "Verzija paketa",
     "module": "SHA-256 datoteke WASM",
     "engine": "Verzija mehanizma",
