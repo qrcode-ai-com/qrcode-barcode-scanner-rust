@@ -1,0 +1,235 @@
+{
+  "commit": "d835ee1999b4aa9395fb40041c5c0133eb40403d",
+  "crates": {
+    "qrcode-ai-gs1": {
+      "sha256": "aa63819a2f08a9d30f3ba168366b9051b1b8ca6274fbd9bbc8373fb499dcb84b",
+      "size": 130392,
+      "url": "https://static.crates.io/crates/qrcode-ai-gs1/qrcode-ai-gs1-0.14.2.crate",
+      "version": "0.14.2"
+    },
+    "qrcode-barcode-scanner": {
+      "sha256": "be94ec229d1a473e06d8232e671de8e4b29c08f791dc9699c539079a483db994",
+      "size": 666693,
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner/qrcode-barcode-scanner-0.14.2.crate",
+      "version": "0.14.2"
+    },
+    "qrcode-barcode-scanner-cli": {
+      "sha256": "cf120e79fc58a1e4e41845e2882ec553a1bc134f2f2467beba1512acba22b804",
+      "size": 46032,
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner-cli/qrcode-barcode-scanner-cli-0.14.2.crate",
+      "version": "0.14.2"
+    }
+  },
+  "npm": {
+    "@qrcode-ai-com/qrcode-barcode-scanner": {
+      "integrity": "sha512-86e/PHfGw85ndOTUUXSE8G1UGYdMmDJgCv/W6PiEgiP1PzoN9W9ERWN2iYDvjJALScoDGFiGpr1X3CW7jheocw==",
+      "platforms": [
+        "@qrcode-ai-com/qrcode-barcode-scanner-darwin-arm64",
+        "@qrcode-ai-com/qrcode-barcode-scanner-darwin-x64",
+        "@qrcode-ai-com/qrcode-barcode-scanner-linux-arm64-gnu",
+        "@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-gnu",
+        "@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-musl",
+        "@qrcode-ai-com/qrcode-barcode-scanner-win32-x64-msvc"
+      ],
+      "shasum": "d749a8b336161efdc06571fd4f2cd737f77be6d8",
+      "size": 30441,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner/-/qrcode-barcode-scanner-0.14.2.tgz",
+      "version": "0.14.2"
+    },
+    "@qrcode-ai-com/qrcode-barcode-scanner-darwin-arm64": {
+      "integrity": "sha512-8+pHBXt4nUG7biRi8rbT5rQKrK0vQ1sapKl6D/bZAA1eIrQp+OSXOYa6kY+cu9oPQh3rqV4ALq8qFoS7GhVY0A==",
+      "shasum": "cc08ccce140cbacc09d765652c9d19d8d4f251a4",
+      "size": 1903097,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-darwin-arm64/-/qrcode-barcode-scanner-darwin-arm64-0.14.2.tgz",
+      "version": "0.14.2"
+    },
+    "@qrcode-ai-com/qrcode-barcode-scanner-darwin-x64": {
+      "integrity": "sha512-P8yCGfuso4LmYXB1OOcZf3u0vslSDERdhbF8j3rgQ1yAexH/dCzfWUpVeDi3AwQR1Sl5RRZNYVceBdGDkD97yw==",
+      "shasum": "d965570459f7a2288d8ee54b6bd20f9a289ed35a",
+      "size": 1969948,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-darwin-x64/-/qrcode-barcode-scanner-darwin-x64-0.14.2.tgz",
+      "version": "0.14.2"
+    },
+    "@qrcode-ai-com/qrcode-barcode-scanner-linux-arm64-gnu": {
+      "integrity": "sha512-9pZofYWrlR/citunOsoIcoZ1twU4vJKQzNR0d2XIlnE0Pnn/29pR8kq0oro2PsRyhvnppTa1AQJWoEsti0H0fA==",
+      "shasum": "661e81f1c5349511a024b128d54d019e8958b6dd",
+      "size": 1956320,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-linux-arm64-gnu/-/qrcode-barcode-scanner-linux-arm64-gnu-0.14.2.tgz",
+      "version": "0.14.2"
+    },
+    "@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-gnu": {
+      "integrity": "sha512-qy+7Afpown79FbrjMEgBHiBXRYo8PCX6Ze1gFCo+a0iim1aqI40Vh91dBQ9PaYi8512YuKdnnSC02/fJDcuTWw==",
+      "shasum": "b7f7c4011d23bbcb2b95cc4d846a1b5d925b7ea8",
+      "size": 2048361,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-gnu/-/qrcode-barcode-scanner-linux-x64-gnu-0.14.2.tgz",
+      "version": "0.14.2"
+    },
+    "@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-musl": {
+      "integrity": "sha512-3frn+3vvfPbENS8IhSZ7BvSyPvjL7JLEqRSzsvGBMrEeaSc/8bQGnLjHhxjJ5rMALBD8liZOllL8SwKkKJ/AcA==",
+      "shasum": "e56562dfacd27c98bd1a2c32e73f1752977807a9",
+      "size": 2046410,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-linux-x64-musl/-/qrcode-barcode-scanner-linux-x64-musl-0.14.2.tgz",
+      "version": "0.14.2"
+    },
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": {
+      "files": {
+        "qrcode-barcode-scanner_bg.wasm": {
+          "sha256": "a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a",
+          "size": 2478132
+        }
+      },
+      "integrity": "sha512-UCMUvwQcNbGIV/kuAcKtyFTBQTGFusIVXxkGZ/1BD0CgprsaRb1ocmvPsAHx0Ne2TDWHOT0TRDvLgDATHVgOSA==",
+      "shasum": "add67398e9ec05f63a860bb50b27c2b086ab22d5",
+      "size": 1308670,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.14.2.tgz",
+      "version": "0.14.2"
+    },
+    "@qrcode-ai-com/qrcode-barcode-scanner-win32-x64-msvc": {
+      "integrity": "sha512-XjxGB6J39r5EaDlj0C3FytexyZ0DIEkltjvtWhg+WTwDgfK0V2zYsbJsRQslS2UH+8idXIRI0cPeuCR+fh7iiQ==",
+      "shasum": "9e95ae502af58ec96d0dc042414631d03c16d83b",
+      "size": 2077487,
+      "tarball": "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-win32-x64-msvc/-/qrcode-barcode-scanner-win32-x64-msvc-0.14.2.tgz",
+      "version": "0.14.2"
+    }
+  },
+  "pypi": {
+    "qrcode-barcode-scanner": {
+      "files": {
+        "qrcode_barcode_scanner-0.14.2-cp39-abi3-macosx_10_12_x86_64.whl": {
+          "kind": "bdist_wheel",
+          "sha256": "702b992c3434550822837b6402bb94e18d66b65d54a4cd6df2e4c635d2c219a7",
+          "size": 2136299,
+          "url": "https://files.pythonhosted.org/packages/81/c4/58379f8952ae600f3d08a26423c3bd38cd458628457313e8487a0e52a34c/qrcode_barcode_scanner-0.14.2-cp39-abi3-macosx_10_12_x86_64.whl"
+        },
+        "qrcode_barcode_scanner-0.14.2-cp39-abi3-macosx_11_0_arm64.whl": {
+          "kind": "bdist_wheel",
+          "sha256": "71430c36c7bb2c7862efc45b46358df8dd22e163de14a692a4763d508db17d7d",
+          "size": 2078209,
+          "url": "https://files.pythonhosted.org/packages/83/c6/a7a5e9047ca16f78c694dd8316f9f1b7e3b09d06c1bee9d5d5f2ba0754d5/qrcode_barcode_scanner-0.14.2-cp39-abi3-macosx_11_0_arm64.whl"
+        },
+        "qrcode_barcode_scanner-0.14.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": {
+          "kind": "bdist_wheel",
+          "sha256": "4a8d6ee0b4994331c4d122456a89344be54a4d20233c156f63965910d58f0333",
+          "size": 2228835,
+          "url": "https://files.pythonhosted.org/packages/78/04/010a254af53fdad03ea8775c03f412438a88a7acb06aad0ec10b1f6c91f8/qrcode_barcode_scanner-0.14.2-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
+        },
+        "qrcode_barcode_scanner-0.14.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": {
+          "kind": "bdist_wheel",
+          "sha256": "fde08553a4e28dc40099c580a43d7a55b72f7a3d1bd500e19a3ba4dba51be330",
+          "size": 2291167,
+          "url": "https://files.pythonhosted.org/packages/c3/1c/bc0bac587b2eb39d59ca178eb0011c5151ce34a4b52063ce8b8a08d4990f/qrcode_barcode_scanner-0.14.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl"
+        },
+        "qrcode_barcode_scanner-0.14.2-cp39-abi3-musllinux_1_2_x86_64.whl": {
+          "kind": "bdist_wheel",
+          "sha256": "c9c25000a6ac4a01bd0b4d7e1c077767f1de07fd36047eaf31d9da875f493387",
+          "size": 2507324,
+          "url": "https://files.pythonhosted.org/packages/d4/5e/9c697e4e4e779c9c4ea4863d5625e39551a817c5bedafab3a76a16121e4e/qrcode_barcode_scanner-0.14.2-cp39-abi3-musllinux_1_2_x86_64.whl"
+        },
+        "qrcode_barcode_scanner-0.14.2-cp39-abi3-win_amd64.whl": {
+          "kind": "bdist_wheel",
+          "sha256": "bca246ad327fbc3bcb474b4a469c3d250688269756c75b2d2ae0ed05b38b4430",
+          "size": 2000643,
+          "url": "https://files.pythonhosted.org/packages/32/80/9031c8dd853eaa0a0fdb84c74aa31b609fa6f07c38d56e6bfc78e8779d51/qrcode_barcode_scanner-0.14.2-cp39-abi3-win_amd64.whl"
+        },
+        "qrcode_barcode_scanner-0.14.2.tar.gz": {
+          "kind": "sdist",
+          "sha256": "dd8df4d38c6303b760e38653f6b7e4c10899db890608a08abe5d9f2c78cbcb2c",
+          "size": 843599,
+          "url": "https://files.pythonhosted.org/packages/51/10/da518906f882af723e5e6a659d83f9fefdff71bc629d0514cdf011b1b2a2/qrcode_barcode_scanner-0.14.2.tar.gz"
+        }
+      },
+      "version": "0.14.2"
+    }
+  },
+  "release": {
+    "assets": {
+      "qrcode-barcode-scanner-cli-0.14.2-aarch64-apple-darwin.tar.gz": {
+        "executable": {
+          "path": "qrscan",
+          "sha256": "ae0710343edb61cf509fd4a04487dbc188d129b0db9de9aa7a0efa23f7fc979f",
+          "size": 3972016
+        },
+        "sha256": "ba5b70289e817dc534920c8f3bb76752457c9a223f6314976e461139883e6c16",
+        "size": 2037675,
+        "target": "aarch64-apple-darwin"
+      },
+      "qrcode-barcode-scanner-cli-0.14.2-aarch64-unknown-linux-gnu.tar.gz": {
+        "executable": {
+          "path": "qrscan",
+          "sha256": "d286738b5baf87a0410624966cc93699310801661502d242a0f54f18644858f4",
+          "size": 4044984
+        },
+        "sha256": "9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7",
+        "size": 2066122,
+        "target": "aarch64-unknown-linux-gnu"
+      },
+      "qrcode-barcode-scanner-cli-0.14.2-aarch64-unknown-linux-musl.tar.gz": {
+        "executable": {
+          "path": "qrscan",
+          "sha256": "9346f1c567be1fb049608e8ce21f8b3bcae6ffbca69a922ff1967bb1108c0750",
+          "size": 3938872
+        },
+        "sha256": "ab232938798f35fbe4a171e149728abd790590a2ef6b146cb7bb1269c826f1d3",
+        "size": 2088717,
+        "target": "aarch64-unknown-linux-musl"
+      },
+      "qrcode-barcode-scanner-cli-0.14.2-source.tar.gz": {
+        "sha256": "227f4abb9c04fea533b69c60fdb57af50a0ca9aaee928a3956b2c0a8958e70bb",
+        "size": 322518811
+      },
+      "qrcode-barcode-scanner-cli-0.14.2-x86_64-apple-darwin.tar.gz": {
+        "executable": {
+          "path": "qrscan",
+          "sha256": "25fa61158acdbe9d5af3e3d79e9d5601dd4f35d614b08082a89f9c0729b4b63f",
+          "size": 4293416
+        },
+        "sha256": "c81c0d2917271ee93faf1b386b326929782cc3537c26ce8fa3a73dfa9b3aa007",
+        "size": 2148208,
+        "target": "x86_64-apple-darwin"
+      },
+      "qrcode-barcode-scanner-cli-0.14.2-x86_64-pc-windows-msvc.zip": {
+        "executable": {
+          "path": "qrscan.exe",
+          "sha256": "f1c796405e989e4dfaf3eeec526442435e56b2da852264a97459901336bcf962",
+          "size": 4840960
+        },
+        "sha256": "9a8c5a1614551c26964806f793f87a8f8d1c8c385f8bb754703196a041d1fcca",
+        "size": 2209637,
+        "target": "x86_64-pc-windows-msvc"
+      },
+      "qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-gnu.tar.gz": {
+        "executable": {
+          "path": "qrscan",
+          "sha256": "3812e0bd9c9cbee17a46464b81b412816895b25d9be215740d5416b865314ef9",
+          "size": 4632368
+        },
+        "sha256": "e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6",
+        "size": 2199757,
+        "target": "x86_64-unknown-linux-gnu"
+      },
+      "qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-musl.tar.gz": {
+        "executable": {
+          "path": "qrscan",
+          "sha256": "f36a46d358f1ba7a835e16026934ea8a1524d252ba65dfa214ee65beca00e196",
+          "size": 4713528
+        },
+        "sha256": "4db44553b35210e564843cff14e2ceabd0c5d879cde6dbf3b6c6f928eff43f69",
+        "size": 2256860,
+        "target": "x86_64-unknown-linux-musl"
+      }
+    },
+    "checksums": {
+      "name": "qrcode-barcode-scanner-cli-0.14.2-SHA256SUMS",
+      "sha256": "ca865ef1d709a0c3c92fb7de5fcfa7d143ca84a1854fe7884b7202ce0029ef92",
+      "size": 1028
+    },
+    "download": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/",
+    "page": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2"
+  },
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+  "schema": "qrscan-release-manifest/1",
+  "source_date_epoch": 1798134344,
+  "tag": "v0.14.2",
+  "tag_object": "e037771c2b34ef26ef2cdcc0d0ff2b79ddc1f55d",
+  "version": "0.14.2"
+}
