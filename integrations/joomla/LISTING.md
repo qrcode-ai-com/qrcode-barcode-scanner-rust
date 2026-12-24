@@ -61,7 +61,7 @@ edit the entry when one changes.
 
 ### Description
 
-The form holds one description per language, in Markdown: **+** adds a language. The English one is below. The others are in [listing/](listing), one file per language, each with links to the pages of its own language: paste the whole file. The Joomla guides exist in English only, so the other texts link the list of guides of their language.
+The form holds one description per language, in Markdown: **+** adds a language. The English one is below. The others are in [listing/](listing), one file per language, each with links to the pages of its own language: paste the whole file. The entry keeps ten languages beside English and drops the eleventh without a word: it holds French, German, Spanish, Italian, Dutch, Brazilian Portuguese, Polish, Japanese, Turkish and Vietnamese, the most searched ones. The other files wait for the day the form takes more. The Joomla guides exist in English only, so the other texts link the list of guides of their language.
 
 A text says what the published package does. When a version changes that, change every file of the folder with it.
 
