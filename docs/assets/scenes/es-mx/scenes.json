@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Una caja de guayabas y café lista para enviar",
+      "alt": "Paquete rosa visto desde arriba sobre una mesa rosa: la etiqueta blanca lleva un código QR verde azulado sobre turquesa claro y un código de barras ancho. Alrededor hay guayabas partidas, marañones, granos de café, una rama de cafeto y una hoja de plátano.",
+      "dominant_color": "#ec697c",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293347,
+        "sha256": "6d8f4257ca9cde76a144d2c7805c4d1844f25ad5d4f60d621814645a82761e72"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23782,
+        "sha256": "49997c26bf10d9eb05c515e33351aa3c602b18654a0176da9c52afab575af8e4"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/es-MX",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 724.5354,
+                "y": 235.55208
+              },
+              {
+                "x": 1008.53394,
+                "y": 215.83311
+              },
+              {
+                "x": 1027.4291,
+                "y": 498.796
+              },
+              {
+                "x": 745.076,
+                "y": 520.21094
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 394.5,
+                "y": 648.5
+              },
+              {
+                "x": 880.5,
+                "y": 648.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "El cartel de un concierto en un patio rosa",
+      "alt": "Cartel de concierto enmarcado en una pared rosa, iluminado por una lámpara: una luna bermellón entre olas turquesa y hojas de palma de colores modeladas en barro, el nombre Ondaluna y un código QR grande para los boletos. A la derecha, geranios, un helecho, una bugambilia y una silla de tule.",
+      "dominant_color": "#c8717f",
+      "score": 84,
+      "grade": "excellent",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 284695,
+        "sha256": "64cbdf8b80723c257d7943d6656b37e5889b458c788c735a33d184efe31e5297"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24264,
+        "sha256": "9d8b33bcf7f4a50dba95c458c767b2ea10fa73549edba929e4e50e2b28ea7de7"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/es-MX",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 282.44617,
+                "y": 543.1047
+              },
+              {
+                "x": 621.4426,
+                "y": 541.24304
+              },
+              {
+                "x": 622.4958,
+                "y": 881.4155
+              },
+              {
+                "x": 281.76923,
+                "y": 879.59174
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "La carta de una fonda frente al jardín",
+      "alt": "Tarjeta de mesa rosa con un código QR grande y oscuro sobre una mesa de madera verde, junto a una taza de café negro, un colador de tela con su jarra de peltre y una canasta de panecillos de queso. Dice “Hay chilaquiles y café de olla” y “Escanea el menú”.",
+      "dominant_color": "#5c7a29",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290876,
+        "sha256": "dce19ff764f5491de96175aae31c2bfaba5b6ce56a63b54fb32479f38ffc78b9"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24258,
+        "sha256": "0ec730239b1705f82b1b81ef155a1ebc9f3ecf3bef3635277175d21a33110e9b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/es-MX",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 795.76544,
+                "y": 319.5261
+              },
+              {
+                "x": 1203.0779,
+                "y": 322.06424
+              },
+              {
+                "x": 1182.8625,
+                "y": 738.80365
+              },
+              {
+                "x": 768.8375,
+                "y": 723.006
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinco códigos sobre un mantel amarillo del tianguis",
+      "alt": "Puesto de tianguis con mantel amarillo visto desde arriba: papaya, mango, maracuyá, okra, berza y cilantro alrededor de cinco códigos. Un código de barras en la etiqueta de los mangos, un código QR en el letrero “Hoy aguachile”, un Data Matrix en la tarjeta azul del cilantro, otro código de barras y un código Aztec en el ticket de 200 pesos.",
+      "dominant_color": "#ecb20d",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295077,
+        "sha256": "f522dd4f7f4d41efcd686bb1569a73b5fbade801ef99fdefca5f230c70261ca4"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23946,
+        "sha256": "52bb41adb5b59bc52bf72eb95d860b1fffef7edf7dc4ad84dcf458546d84843f"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/es-MX",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1057.1686,
+                "y": 217.3894
+              },
+              {
+                "x": 1336.8995,
+                "y": 212.8218
+              },
+              {
+                "x": 1337.1031,
+                "y": 490.47995
+              },
+              {
+                "x": 1053.5583,
+                "y": 488.0173
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 454.5,
+                "y": 431.5
+              },
+              {
+                "x": 915.5,
+                "y": 431.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CAJA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 732.1363,
+                "y": 600.86646
+              },
+              {
+                "x": 948.2879,
+                "y": 600.6789
+              },
+              {
+                "x": 948.1464,
+                "y": 822.1464
+              },
+              {
+                "x": 730.64575,
+                "y": 822.14764
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 101.0,
+                "y": 555.5
+              },
+              {
+                "x": 319.5,
+                "y": 555.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "MXN 200",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 110.9843,
+                "y": 702.66266
+              },
+              {
+                "x": 318.4881,
+                "y": 702.6631
+              },
+              {
+                "x": 318.4881,
+                "y": 916.2277
+              },
+              {
+                "x": 110.9843,
+                "y": 914.71326
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}
