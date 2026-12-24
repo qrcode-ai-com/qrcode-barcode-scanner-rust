@@ -209,7 +209,7 @@ QR Code & Barcode Scanner decodes files inside Firefox. The extension has no use
 
 Images you choose, paste or drop are read in memory and discarded when you close the scanner. When you select “Scan this image” on a web page, the extension requests that image from its original host. It requests without cookies first. If the origin refuses, it can retry with that origin’s cookies. If that also fails, the extension can ask you for access to that specific site. You can revoke this in the browser settings. No images or results are sent to QR Code AI.
 
-Decoded text is copied only when you choose Copy text. Links are never opened automatically. The extension remembers your last scanner profile (fast, frame or full) in local storage. Removing the extension removes this preference. All code, including the scanner engine, ships with the extension.
+Decoded text is copied only when you choose Copy text. Links are never opened automatically. The extension remembers your last scan mode (fast, frame or full) in local storage. Removing the extension removes this preference. All code, including the scanner engine, ships with the extension.
 
 Firefox’s language chooses the texts and the links to the online tools, inside the browser. Such a link opens only when you click it and carries no scanned value.
 
