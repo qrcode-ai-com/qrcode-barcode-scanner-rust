@@ -44,11 +44,11 @@ LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deut
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
              ('id', 'Bahasa Indonesia', 'id-ID'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
              ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'), ('ar', 'العربية', 'ar-AE'),
-             ('cs', 'Čeština', 'cs-CZ'), ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'),
-             ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'), ('sv', 'Svenska', 'sv-SE'),
-             ('vi', 'Tiếng Việt', 'vi-VN'), ('tr', 'Türkçe', 'tr-TR'), ('el', 'Ελληνικά', 'el-GR'),
-             ('uk', 'Українська', 'uk-UA'), ('he', 'עברית', 'he-IL'), ('th', 'ไทย', 'th-TH'),
-             ('zh-TW', '繁體中文', 'zh-TW'))
+             ('cs', 'Čeština', 'cs-CZ'), ('da', 'Dansk', 'da-DK'), ('hu', 'Magyar', 'hu-HU'),
+             ('nl', 'Nederlands', 'nl-NL'), ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'),
+             ('fi', 'Suomi', 'fi-FI'), ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'),
+             ('tr', 'Türkçe', 'tr-TR'), ('el', 'Ελληνικά', 'el-GR'), ('uk', 'Українська', 'uk-UA'),
+             ('he', 'עברית', 'he-IL'), ('hi', 'हिन्दी', 'hi-IN'), ('th', 'ไทย', 'th-TH'), ('zh-TW', '繁體中文', 'zh-TW'))
 RIGHT_TO_LEFT = ('ar', 'he')
 # The READMEs that publish a command: the front page, then the page of each package.
 PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/*/README.md',
