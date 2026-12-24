@@ -22,6 +22,23 @@ to create: both open the notebook from a tag of this repository.
 | Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1-r2/examples/notebooks/scan-images.ipynb` |
 | Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
 
+## Rebuild the notebook of each language
+
+`scan-images.fr.ipynb`, `.de`, `.es`, `.pt-BR`, `.it` and `.ja` hold the code cells of `scan-images.ipynb`,
+the photographs of their language and the words of `texts/<language>.md`. After a change of the English
+notebook, of these words or of the photographs, write and run them again:
+
+```sh
+python3 -m venv /tmp/notebooks
+/tmp/notebooks/bin/pip install -r binder/requirements.txt
+/tmp/notebooks/bin/pip install nbclient==0.11.0 ipykernel==7.4.0
+PATH=/tmp/notebooks/bin:$PATH python3 examples/notebooks/languages.py --run /tmp/notebooks/bin/jupyter-execute
+python3 examples/notebooks/languages.py --check
+```
+
+They open on Google Colab from `main`, so a merge puts them online:
+`https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.fr.ipynb`.
+
 ## Check that Colab is public
 
 Open the Colab address in a private window. Without an account the page must show the title

@@ -1,5 +1,5 @@
 ---
-english: 86151509157f
+english: 0f8ba7de5439
 myst:
   html_meta:
     description: QR-Code-Scanner und Barcode-Scanner für Python. Installiere ein Wheel, rufe scan() mit einem Bild auf und lies Text, Format und Position jedes Codes.
@@ -66,6 +66,8 @@ code128 STOCK-4827
 ```
 
 Derselbe Aufruf liest alle Codes eines Fotos, hier fünf Formate zwischen Spargel, Kirschen und Dill. Es ist eines von fünf [Testfotos auf Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/de), die du herunterladen und scannen kannst.
+
+Ohne Installation probierst du es im [deutschen Notebook auf Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.de.ipynb): Es liest diese Fotos und danach dein eigenes.
 
 Ein Bild ohne Code ist kein Fehler: `report["detections"]` ist dann eine leere Liste. Siehst du im Bild trotzdem einen Code, lies [warum sich ein QR-Code oder Barcode nicht scannen lässt](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (auf Englisch).
 

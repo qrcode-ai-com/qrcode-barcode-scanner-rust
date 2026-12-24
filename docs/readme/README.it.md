@@ -296,9 +296,9 @@ Questo progetto legge i codici, non li crea. Per quello puoi [creare un QR code]
 
 ## Documentazione, assistenza e licenza
 
-C’è una guida breve in italiano: [leggere un QR code o un codice a barre da una foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/it).
+C’è una guida breve in italiano: [leggere un QR code o un codice a barre da una foto](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/it). Sono in italiano anche la [documentazione Python](https://qrcode-barcode-scanner.readthedocs.io/it/latest/) e il [notebook per Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.it.ipynb), che legge un QR code e un codice a barre passo per passo.
 
-La documentazione dettagliata è in inglese: la [guida con i tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), il [comando `qrscan`](../api/cli.mdx), le pagine su [Node.js](../api/node.mdx), [browser](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) e [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), il [rapporto campo per campo](../api/report.mdx) e il [confronto con altri lettori](../comparison.mdx).
+La documentazione dettagliata è in inglese: la [guida con i tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), il [comando `qrscan`](../api/cli.mdx), le pagine su [Node.js](../api/node.mdx), [browser](../api/wasm.mdx) e [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), il [rapporto campo per campo](../api/report.mdx) e il [confronto con altri lettori](../comparison.mdx).
 
 Un codice non si lascia leggere? Apri una [segnalazione](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) con la foto e la versione che usi. Per una falla di sicurezza, segui la [politica di sicurezza](../../SECURITY.md) (in inglese).
 

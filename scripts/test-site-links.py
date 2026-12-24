@@ -202,6 +202,13 @@ class Complete(unittest.TestCase):
         self.assertEqual(problems("a.ipynb", notebook("markdown")), [])
         self.assertEqual(len(problems("a.ipynb", notebook("code"))), 1)
 
+    def test_the_name_of_a_notebook_gives_its_language(self):
+        def notebook(text):
+            return json.dumps({"cells": [{"cell_type": "markdown", "source": text.splitlines(True)}]})
+        self.assertEqual(problems("examples/notebooks/scan-images.fr.ipynb", notebook(nine(FR))), [])
+        found = problems("examples/notebooks/scan-images.fr.ipynb", notebook(f"{nine(FR)}\n[x]({EN['qr_app']})"))
+        self.assertEqual(found, [f"language: {EN['qr_app']} is in en-US, the text is for fr-CA or fr-FR"])
+
     def test_the_same_problem_in_several_languages_is_printed_once(self):
         found = links.together([("a", "complete [de]: no link to x"), ("a", "complete [fr]: no link to x"),
                                 ("a", "address: y")])

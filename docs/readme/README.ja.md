@@ -296,9 +296,9 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## ドキュメント、サポート、ライセンス
 
-日本語の短いガイドもあります：[写真の中のQRコードとバーコードを読み取る](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ja)。
+日本語の短いガイドもあります：[写真の中のQRコードとバーコードを読み取る](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ja)。[Python用ドキュメント](https://qrcode-barcode-scanner.readthedocs.io/ja/latest/)と、QRコードとバーコードを順に読み取る[Google Colab用ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)も日本語で読めます。
 
-詳しいドキュメントは英語です：[ガイドとチュートリアル](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)、[`qrscan`コマンド](../api/cli.mdx)、[Node.js](../api/node.mdx)、[ブラウザ](../api/wasm.mdx)、[Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/)、[Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)、[レポートの全項目](../api/report.mdx)、[ほかのリーダーとの比較](../comparison.mdx)。
+詳しいドキュメントは英語です：[ガイドとチュートリアル](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)、[`qrscan`コマンド](../api/cli.mdx)、[Node.js](../api/node.mdx)、[ブラウザ](../api/wasm.mdx)、[Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)、[レポートの全項目](../api/report.mdx)、[ほかのリーダーとの比較](../comparison.mdx)。
 
 うまく読み取れないコードがあれば、写真とお使いのバージョンを添えて[Issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)でお知らせください。脆弱性の報告は、[セキュリティポリシー](../../SECURITY.md)（英語）の手順でお願いします。
 

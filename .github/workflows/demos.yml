@@ -24,6 +24,7 @@ on:
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
       - docs/assets/readme/objects/coffee-without-code*
+      - docs/assets/readme/heroes/scanner-hero-*-light.webp
       # Each language of the demos links the headings of its own front page.
       - README.md
       - docs/readme/**
@@ -203,6 +204,18 @@ jobs:
           "$RUNNER_TEMP/session/bin/jupyter-execute" scan-images.ipynb --output executed.ipynb
           python "$GITHUB_WORKSPACE/scripts/check-demo-notebook.py" executed executed.ipynb \
             --saved "$GITHUB_WORKSPACE/examples/notebooks/scan-images.ipynb"
+      # The notebook of each language holds the same code on the photographs of that language.
+      - name: Run the notebook of each language and compare it with what it stores
+        run: |
+          python examples/notebooks/languages.py --check
+          mkdir "$RUNNER_TEMP/languages"
+          cd "$RUNNER_TEMP/languages"
+          for notebook in "$GITHUB_WORKSPACE"/examples/notebooks/scan-images.*.ipynb; do
+            name=$(basename "$notebook" .ipynb)
+            cp "$notebook" .
+            "$RUNNER_TEMP/session/bin/jupyter-execute" "$name.ipynb" --output "$name.executed.ipynb"
+            python "$GITHUB_WORKSPACE/scripts/check-demo-notebook.py" executed "$name.executed.ipynb" --saved "$notebook"
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
