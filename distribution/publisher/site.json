@@ -118,6 +118,82 @@
         }
       }
     },
+    "cs": {
+      "name": "Čeština",
+      "locale": "cs_CZ",
+      "regions": [
+        "cs-CZ"
+      ],
+      "product": "Čtečka QR kódů a čárových kódů",
+      "card": "/assets/card.jpg",
+      "card_alt": "Jasně zelený stůl na tržišti při pohledu shora. Mezi limetkami, bazalkou, chřestem, salátem a ředkvičkou je pět kódů: čárový kód na nálepce limetky, QR kód na etiketě pesta, Data Matrix na červené kartičce bazalky a na účtence další čárový kód a kód Aztec.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Vyzkoušet demo (anglicky)",
+        "note": " (anglicky)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (anglicky)"
+      },
+      "words": {
+        "skip": "Přejít na obsah",
+        "site": "Web",
+        "contents": "Na této stránce",
+        "language": "Jazyk",
+        "footer": [
+          "{product} má otevřený zdrojový kód. Najdete ho v <a href=\"{repository}\" hreflang=\"en\">repozitáři na GitHubu</a> (anglicky), tento web vzniká ze složky <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Právní texty jsou jen v angličtině: <a href=\"/terms/\" hreflang=\"en\">Licence</a> · <a href=\"/privacy/\" hreflang=\"en\">Ochrana soukromí</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Tento web nepoužívá soubory cookie, nepočítá návštěvníky a nespouští skripty."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Jasně zelený stůl na tržišti při pohledu shora. Mezi limetkami, bazalkou, chřestem, salátem a ředkvičkou je pět kódů: čárový kód na nálepce limetky, QR kód na etiketě pesta, Data Matrix na červené kartičce bazalky a na účtence další čárový kód a kód Aztec."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Zarámovaný plakát na koncert na mokré stěně s fialovými dlaždicemi, v noci, s velkým QR kódem na vstupenky."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Růžová krabička krému s tmavým kódem Data Matrix, vedle ní tuba, otevřená dóza krému a pivoňka."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Studená plechovka limonády na červeném povrchu mezi půlkami červených pomerančů a ledem, na etiketě čárový kód."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Etiketa pesta s QR kódem a účtenka s čárovým kódem na zeleném stole na tržišti."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Okno rozšíření vedle plakátu na koncert: ukazuje webovou adresu přečtenou z QR kódu na plakátu a tlačítko pro zkopírování textu."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Žlutý balík při pohledu shora, zalepený modrou páskou. Na štítku je modrý QR kód a čárový kód STOCK-4827, vedle stojí bedýnka citronů."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Žlutý balík s QR kódem a čárovým kódem, otázka na tyto kódy a dvě hodnoty, které vrátil nástroj scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Bílá tabule s velkým modrým QR kódem na tyrkysové stěně galerie, vedle zakřivené sochy v červené, žluté a modré."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Rozšíření ukazuje vlevo fotku stolu na tržišti a vpravo pět nalezených kódů, každý s formátem a textem."
+        }
+      }
+    },
     "de": {
       "name": "Deutsch",
       "locale": "de_DE",
@@ -511,6 +587,82 @@
         ]
       }
     },
+    "ro": {
+      "name": "Română",
+      "locale": "ro_RO",
+      "regions": [
+        "ro-RO"
+      ],
+      "product": "Cititor de coduri QR și coduri de bare",
+      "card": "/assets/card.jpg",
+      "card_alt": "Masă de piață de un verde aprins, văzută de sus. Printre lime, busuioc, sparanghel, salată și o ridiche sunt cinci coduri: un cod de bare pe abțibildul de pe lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un cartonaș roșu cu busuioc, încă un cod de bare și un cod Aztec pe un bon.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Încearcă demo-ul (în engleză)",
+        "note": " (în engleză)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (în engleză)"
+      },
+      "words": {
+        "skip": "Sari la conținut",
+        "site": "Site",
+        "contents": "În această pagină",
+        "language": "Limbă",
+        "footer": [
+          "{product} este un proiect open source. Codul se află în <a href=\"{repository}\" hreflang=\"en\">depozitul de pe GitHub</a> (în engleză), iar acest site este construit din dosarul <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Textele juridice sunt disponibile doar în engleză: <a href=\"/terms/\" hreflang=\"en\">Licențe</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidențialitate</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Acest site nu folosește cookie-uri, nu numără vizitatorii și nu rulează scripturi."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Masă de piață de un verde aprins, văzută de sus. Printre lime, busuioc, sparanghel, salată și o ridiche sunt cinci coduri: un cod de bare pe abțibildul de pe lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un cartonaș roșu cu busuioc, încă un cod de bare și un cod Aztec pe un bon."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Afiș de concert înrămat pe un perete ud, cu plăci mov, noaptea, cu un cod QR mare pentru bilete."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Cutie roz de cremă cu un cod Data Matrix închis la culoare, lângă un tub, un borcan de cremă deschis și un bujor."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Doză rece de suc pe o suprafață roșie, printre jumătăți de portocale roșii și gheață, cu un cod de bare pe etichetă."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Etichetă de pesto cu un cod QR și un bon cu un cod de bare, pe o masă verde de piață."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Fereastra extensiei lângă un afiș de concert: arată adresa web citită din codul QR de pe afiș și un buton pentru copierea textului."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Colet galben văzut de sus, închis cu bandă adezivă albastră. Pe etichetă sunt un cod QR albastru și codul de bare STOCK-4827, iar alături o ladă cu lămâi."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Colet galben cu un cod QR și un cod de bare, o întrebare despre coduri și cele două valori cu care a răspuns instrumentul scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Panou alb cu un cod QR albastru mare pe un perete turcoaz de galerie, lângă o sculptură curbată în roșu, galben și albastru."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Extensia arată în stânga o fotografie cu o masă de piață, iar în dreapta cele cinci coduri găsite, fiecare cu formatul și textul lui."
+        }
+      }
+    },
     "sv": {
       "name": "Svenska",
       "locale": "sv_SE",
@@ -737,6 +889,82 @@
         "report": {
           "src": "/assets/report.webp",
           "alt": "Eklentide solda pazar tezgâhının fotoğrafı, sağda bulunan beş kod, her birinin biçimi ve metniyle birlikte görünüyor."
+        }
+      }
+    },
+    "el": {
+      "name": "Ελληνικά",
+      "locale": "el_GR",
+      "regions": [
+        "el-GR"
+      ],
+      "product": "Σαρωτής QR code και barcode",
+      "card": "/assets/card.jpg",
+      "card_alt": "Ένας καταπράσινος πάγκος λαϊκής από ψηλά. Ανάμεσα σε λάιμ, βασιλικό, σπαράγγια, μαρούλι και ένα ραπανάκι υπάρχουν πέντε κωδικοί: ένα barcode στο αυτοκόλλητο ενός λάιμ, ένα QR code σε ετικέτα πέστο, ένα Data Matrix σε κόκκινη κάρτα βασιλικού, ένα δεύτερο barcode και ένας κωδικός Aztec σε απόδειξη.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Δοκιμάστε το demo (στα αγγλικά)",
+        "note": " (στα αγγλικά)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (στα αγγλικά)"
+      },
+      "words": {
+        "skip": "Μετάβαση στο περιεχόμενο",
+        "site": "Ιστότοπος",
+        "contents": "Σε αυτή τη σελίδα",
+        "language": "Γλώσσα",
+        "footer": [
+          "Το λογισμικό {product} είναι ανοιχτού κώδικα. Ο κώδικας βρίσκεται στο <a href=\"{repository}\" hreflang=\"en\">αποθετήριο στο GitHub</a> (στα αγγλικά) και αυτός ο ιστότοπος φτιάχνεται από τον φάκελο <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Τα νομικά κείμενα υπάρχουν μόνο στα αγγλικά: <a href=\"/terms/\" hreflang=\"en\">Άδειες χρήσης</a> · <a href=\"/privacy/\" hreflang=\"en\">Απόρρητο</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Αυτός ο ιστότοπος δεν χρησιμοποιεί cookies, δεν μετρά επισκέπτες και δεν εκτελεί σενάρια."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Ένας καταπράσινος πάγκος λαϊκής από ψηλά. Ανάμεσα σε λάιμ, βασιλικό, σπαράγγια, μαρούλι και ένα ραπανάκι υπάρχουν πέντε κωδικοί: ένα barcode στο αυτοκόλλητο ενός λάιμ, ένα QR code σε ετικέτα πέστο, ένα Data Matrix σε κόκκινη κάρτα βασιλικού, ένα δεύτερο barcode και ένας κωδικός Aztec σε απόδειξη."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Κορνιζαρισμένη αφίσα συναυλίας σε βρεγμένο τοίχο με μοβ πλακάκια, νύχτα, με μεγάλο QR code για τα εισιτήρια."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Ροζ κουτί κρέμας με σκούρο κωδικό Data Matrix, δίπλα σε ένα σωληνάριο, ένα ανοιχτό βαζάκι κρέμας και μια παιώνια."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Παγωμένο κουτάκι αναψυκτικού σε κόκκινη επιφάνεια, ανάμεσα σε μισά σαγκουίνια και πάγο, με barcode στην ετικέτα."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Ετικέτα πέστο με QR code και απόδειξη με barcode, πάνω σε πράσινο πάγκο λαϊκής."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Το παράθυρο της επέκτασης δίπλα σε αφίσα συναυλίας: δείχνει τη διεύθυνση που διαβάστηκε από το QR code της αφίσας και ένα κουμπί για την αντιγραφή του κειμένου."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Κίτρινο δέμα από ψηλά, κλεισμένο με μπλε ταινία. Στην ετικέτα υπάρχουν ένα μπλε QR code και το barcode STOCK-4827, και δίπλα ένα τελάρο λεμόνια."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Κίτρινο δέμα με QR code και barcode, μια ερώτηση για τους κωδικούς και οι δύο τιμές που επέστρεψε το εργαλείο scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Λευκή πινακίδα με μεγάλο μπλε QR code σε τιρκουάζ τοίχο γκαλερί, δίπλα σε καμπυλωτό γλυπτό σε κόκκινο, κίτρινο και μπλε."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Η επέκταση δείχνει αριστερά τη φωτογραφία ενός πάγκου λαϊκής και δεξιά τους πέντε κωδικούς που βρήκε, τον καθένα με τη μορφή και το κείμενό του."
         }
       }
     },
@@ -1609,6 +1837,36 @@
       "description": "סורק ברקוד וסורק QR בחינם ובקוד פתוח. קורא קודים מתמונה, מצילום מסך או מתווית, בדפדפן, בעורך הקוד או בתוך האפליקציה שלכם, והתמונות נשארות אצלכם במחשב."
     },
     {
+      "source": "pages/ro/home.html",
+      "path": "ro/index.html",
+      "url": "/ro/",
+      "group": "home",
+      "lang": "ro",
+      "nav": "Acasă",
+      "title": "Scanare cod QR și coduri de bare, gratuit",
+      "description": "Scanare cod QR și coduri de bare dintr-o poză, o captură de ecran sau o etichetă. Gratuit și open source, în browser, în editor sau în aplicația ta."
+    },
+    {
+      "source": "pages/el/home.html",
+      "path": "el/index.html",
+      "url": "/el/",
+      "group": "home",
+      "lang": "el",
+      "nav": "Αρχική",
+      "title": "QR code scanner και barcode scanner δωρεάν",
+      "description": "Δωρεάν QR code scanner και barcode scanner ανοιχτού κώδικα. Διαβάζει κωδικούς από φωτογραφία, στιγμιότυπο ή ετικέτα, στον browser ή στην εφαρμογή σας."
+    },
+    {
+      "source": "pages/cs/home.html",
+      "path": "cs/index.html",
+      "url": "/cs/",
+      "group": "home",
+      "lang": "cs",
+      "nav": "Úvod",
+      "title": "Čtečka QR kódů a čárových kódů zdarma",
+      "description": "Čtečka QR kódů a čárových kódů zdarma, s otevřeným zdrojovým kódem. Přečte kódy z fotky, snímku obrazovky i etikety v prohlížeči, v editoru a ve vaší aplikaci."
+    },
+    {
       "source": "pages/install.html",
       "path": "install/index.html",
       "url": "/install/",
@@ -1826,6 +2084,36 @@
       "nav": "התקנה",
       "title": "התקנת סורק ברקוד וסורק QR בפקודה אחת בלבד",
       "description": "התקנת סורק ברקוד וסורק QR בקוד פתוח בפקודה אחת: Homebrew, Scoop, Docker, pip, npm או Cargo. אחר כך בודקים אותו על תמונה של חבילה עם שני קודים בתווית."
+    },
+    {
+      "source": "pages/ro/install.html",
+      "path": "ro/instalare-cititor-coduri-de-bare/index.html",
+      "url": "/ro/instalare-cititor-coduri-de-bare/",
+      "group": "install",
+      "lang": "ro",
+      "nav": "Instalare",
+      "title": "Cititor de coduri de bare și QR: instalare",
+      "description": "Instalează cititorul de coduri de bare și coduri QR cu o singură comandă: Homebrew, Scoop, Docker, pip, npm sau Cargo. Apoi verifică-l pe poza unui colet."
+    },
+    {
+      "source": "pages/el/install.html",
+      "path": "el/egkatastasi-qr-code-scanner/index.html",
+      "url": "/el/egkatastasi-qr-code-scanner/",
+      "group": "install",
+      "lang": "el",
+      "nav": "Εγκατάσταση",
+      "title": "Εγκατάσταση QR code και barcode scanner",
+      "description": "Εγκατάσταση barcode scanner και QR code scanner με μία εντολή: Homebrew, Scoop, Docker, pip, npm ή Cargo. Δοκιμάστε το αμέσως με τη φωτογραφία ενός δέματος."
+    },
+    {
+      "source": "pages/cs/install.html",
+      "path": "cs/instalace-ctecky-qr-kodu/index.html",
+      "url": "/cs/instalace-ctecky-qr-kodu/",
+      "group": "install",
+      "lang": "cs",
+      "nav": "Instalace",
+      "title": "Instalace čtečky QR kódů a čárových kódů",
+      "description": "Nainstalujte čtečku QR kódů a čárových kódů jedním příkazem: Homebrew, Scoop, Docker, pip, npm nebo Cargo. Potom ji hned vyzkoušejte na fotce balíku."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -2091,6 +2379,42 @@
       "poster_alt": "חבילה צהובה מלמעלה, סגורה בסרט הדבקה כחול. על התווית קוד QR כחול והברקוד STOCK-4827, ולידה ארגז לימונים."
     },
     {
+      "source": "pages/ro/canva.html",
+      "path": "ro/scanare-cod-qr-canva/index.html",
+      "url": "/ro/scanare-cod-qr-canva/",
+      "group": "canva",
+      "lang": "ro",
+      "nav": "Ghid Canva",
+      "title": "Scanare cod QR și cod de bare în Canva",
+      "description": "Scanare cod QR și cod de bare dintr-o imagine din designul tău Canva, apoi comparație cu numărul corect al articolului. Cu poza unui colet pentru exersat.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Colet galben văzut de sus, închis cu bandă adezivă albastră. Pe etichetă sunt un cod QR albastru și codul de bare STOCK-4827, iar alături o ladă cu lămâi."
+    },
+    {
+      "source": "pages/el/canva.html",
+      "path": "el/skanarisma-qr-code-canva/index.html",
+      "url": "/el/skanarisma-qr-code-canva/",
+      "group": "canva",
+      "lang": "el",
+      "nav": "Οδηγός για το Canva",
+      "title": "Σκανάρισμα QR code και barcode στο Canva",
+      "description": "Σκανάρισμα QR code και barcode από μια εικόνα στο σχέδιό σας στο Canva και σύγκριση με τον σωστό κωδικό προϊόντος. Με φωτογραφία δέματος για εξάσκηση.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Κίτρινο δέμα από ψηλά, κλεισμένο με μπλε ταινία. Στην ετικέτα υπάρχουν ένα μπλε QR code και το barcode STOCK-4827, και δίπλα ένα τελάρο λεμόνια."
+    },
+    {
+      "source": "pages/cs/canva.html",
+      "path": "cs/nacteni-qr-kodu-canva/index.html",
+      "url": "/cs/nacteni-qr-kodu-canva/",
+      "group": "canva",
+      "lang": "cs",
+      "nav": "Návod pro Canvu",
+      "title": "Jak načíst QR kód a čárový kód v Canvě",
+      "description": "Jak načíst QR kód a čárový kód z obrázku ve vašem návrhu v Canvě a porovnat text se správným číslem položky. S fotkou balíku, na které si to vyzkoušíte.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Žlutý balík při pohledu shora, zalepený modrou páskou. Na štítku je modrý QR kód a čárový kód STOCK-4827, vedle stojí bedýnka citronů."
+    },
+    {
       "source": "pages/support.html",
       "path": "support/index.html",
       "url": "/support/",
@@ -2308,6 +2632,36 @@
       "nav": "עזרה",
       "title": "סריקת ברקוד וקוד QR מתמונה: עזרה ופתרונות",
       "description": "עזרה בסריקת ברקוד וקוד QR מתמונה: סוגי קבצים וגדלים, כמה קודים בתמונה אחת, קודים שלא נקראים, מה אומרות הודעות השגיאה ואיפה אפשר לשאול שאלה או לדווח."
+    },
+    {
+      "source": "pages/ro/support.html",
+      "path": "ro/scanare-cod-qr-din-imagine/index.html",
+      "url": "/ro/scanare-cod-qr-din-imagine/",
+      "group": "support",
+      "lang": "ro",
+      "nav": "Ajutor",
+      "title": "Scanare cod QR din imagine: ajutor și erori",
+      "description": "Ajutor pentru scanarea unui cod QR din imagine: formate și dimensiuni, mai multe coduri într-o poză, coduri care nu se citesc, mesaje de eroare și întrebări."
+    },
+    {
+      "source": "pages/el/support.html",
+      "path": "el/skanarisma-qr-code-apo-eikona/index.html",
+      "url": "/el/skanarisma-qr-code-apo-eikona/",
+      "group": "support",
+      "lang": "el",
+      "nav": "Βοήθεια",
+      "title": "Σκανάρισμα QR code από εικόνα: βοήθεια",
+      "description": "Βοήθεια για το σκανάρισμα QR code από εικόνα: μορφές και μεγέθη αρχείων, πολλοί κωδικοί μαζί, κωδικοί που δεν διαβάζονται, μηνύματα σφάλματος και ερωτήσεις."
+    },
+    {
+      "source": "pages/cs/support.html",
+      "path": "cs/nacteni-qr-kodu-z-obrazku/index.html",
+      "url": "/cs/nacteni-qr-kodu-z-obrazku/",
+      "group": "support",
+      "lang": "cs",
+      "nav": "Nápověda",
+      "title": "Jak načíst QR kód z obrázku nebo fotky: rady",
+      "description": "Jak načíst QR kód z obrázku: formáty a velikosti souborů, více kódů na jednom snímku, kódy, které nejdou přečíst, chybová hlášení a kam napsat dotaz."
     },
     {
       "source": "pages/terms.html",
@@ -3233,6 +3587,48 @@
     "https://qrcode-ai.com/he-IL/sorek-barkod/cli": "QR Code AI guide in Hebrew. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/he-IL/sorek-qr-code/docker": "QR Code AI guide in Hebrew. HTTP 200 without a redirect, read on 24 December 2026",
     "https://addons.mozilla.org/he/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
-    "https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
+    "https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO": "QR Code AI home page in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr": "QR Code AI QR code scanner in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare": "QR Code AI barcode scanner in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/app": "QR Code AI QR code phone app page in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app": "QR Code AI barcode phone app page in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/creare-cod-qr": "QR Code AI QR code generator in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare": "QR Code AI barcode generator in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations": "QR Code AI index of the QR code guides in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations": "QR Code AI index of the barcode guides in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/cli": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/cli": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ro-RO/scanare-cod-qr/docker": "QR Code AI guide in Romanian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/ro/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://ro.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR": "QR Code AI home page in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code": "QR Code AI QR code scanner in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode": "QR Code AI barcode scanner in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/app": "QR Code AI QR code phone app page in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/app": "QR Code AI barcode phone app page in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-qr-code": "QR Code AI QR code generator in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-barcode": "QR Code AI barcode generator in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations": "QR Code AI index of the QR code guides in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/integrations": "QR Code AI index of the barcode guides in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/cli": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/cli": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/docker": "QR Code AI guide in Greek. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/el/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ": "QR Code AI home page in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF": "QR Code AI QR code scanner in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF": "QR Code AI barcode scanner in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/app": "QR Code AI QR code phone app page in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/app": "QR Code AI barcode phone app page in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF": "QR Code AI QR code generator in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF": "QR Code AI barcode generator in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations": "QR Code AI index of the QR code guides in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/integrations": "QR Code AI index of the barcode guides in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/cli": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/cli": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/docker": "QR Code AI guide in Czech. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/cs/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://cs.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
   }
 }

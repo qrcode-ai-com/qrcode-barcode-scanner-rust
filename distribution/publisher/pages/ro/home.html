@@ -1,0 +1,332 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Scanare cod QR și cod de bare, gratuit și open source</h1>
+<p class="lead">Scanare cod QR și cod de bare dintr-o poză, o captură de ecran sau o etichetă: vezi formatul
+și textul exact al fiecărui cod. Este gratuit și funcționează atât în browser, cât și în aplicația ta.</p>
+<p class="actions"><a class="action" href="/ro/instalare-cititor-coduri-de-bare/">Instalează cititorul</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Nu ai nevoie de cont. Motorul de citire funcționează fără internet, iar imaginea pe care o
+deschizi în demo rămâne pe dispozitivul tău.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Versiunea 0.14.1 citește cinci coduri în această poză:</p>
+<dl>
+<dt>cod QR</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Ce coduri QR și ce coduri de bare citește?</h2>
+<p>O singură scanare poate returna mai multe coduri, în formate diferite. Cât de bine se citește un cod
+deteriorat sau înclinat depinde de formatul lui.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>Coduri QR</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">În această poză: cod QR, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Coduri matriciale și stivuite</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">În această poză: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Coduri de bare pentru produse</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">În această poză: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Alte coduri de bare</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">În această poză: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Cititorul în programele pe care le folosești deja</h2>
+<p>Toate aceste versiuni folosesc același motor de citire. Pagina de
+<a href="/privacy/" hreflang="en">confidențialitate</a> (în engleză) spune ce citește, ce păstrează și ce
+trimite fiecare.</p>
+
+<h3 id="browser">În browser și pe site-ul tău</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Extensie de browser</h4>
+<p>Dă clic dreapta pe o imagine și alege „Scanează această imagine”. Vezi textul fiecărui cod înainte să
+deschizi vreun link. Extensia este disponibilă pentru Firefox. Versiunile pentru Chrome și Edge nu sunt încă
+în magazinele lor.</p>
+<p class="links"><a href="https://addons.mozilla.org/ro/firefox/addon/qr-code-barcode-scanner/">Adaugă în
+Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Modul WordPress</h4>
+<p>Pune cititorul într-o pagină cu un bloc sau un cod scurt. Vizitatorul alege o imagine sau face o poză.</p>
+<p class="links"><a href="https://ro.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>descriere în engleză</span></p>
+</li>
+<li>
+<h4>Modul Joomla</h4>
+<p>Același cititor, în orice poziție de module din șablonul tău Joomla.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">În programul de design, înainte de tipar</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner pentru Canva</h4>
+<p>Selectează imaginea unei etichete din designul tău și compară codurile ei cu valoarea corectă.</p>
+<p class="links"><span class="soon">În verificare la Canva</span> <a href="/ro/scanare-cod-qr-canva/">Ghid pas
+cu pas</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Supliment Adobe Express</h4>
+<p>Citește codurile dintr-o pagină a designului sau din primele 20 de pagini.</p>
+<p class="links"><span class="soon">În verificare la Adobe</span>
+<a href="/ro/scanare-cod-qr-din-imagine/#adobe-express">Cum se folosește</a></p>
+</li>
+<li>
+<h4>Plugin Photoshop</h4>
+<p>Verifică toate codurile din document sau doar pe cele din zona selectată.</p>
+<p class="links"><span class="soon">În dezvoltare</span>
+<a href="/ro/scanare-cod-qr-din-imagine/#photoshop">Cum se folosește</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Într-un editor de cod sau într-un notebook</h3>
+<ul class="rows">
+<li>
+<h4>Extensie VS Code</h4>
+<p>Dă clic dreapta pe o imagine din proiect, citește codurile și copiază textul.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Plugin Obsidian</h4>
+<p>Citește codurile dintr-o imagine din seiful tău și adaugă textul în notiță.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>Extensie JupyterLab</h4>
+<p>Dă clic dreapta pe o imagine în lista de fișiere. Totul se întâmplă în fila browserului.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Plugin napari</h4>
+<p>Încadrează codurile dintr-un strat de imagine și arată textul lor.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Noduri ComfyUI</h4>
+<p>Verifică dacă o imagine generată conține în continuare linkul sau numărul corect.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Cu un agent AI</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>Server MCP</h4>
+<p>Asistentul tău AI citește codurile din imaginile de pe calculatorul tău.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Abilitate (skill) pentru agenți de programare</h4>
+<p>Îl învață pe agent să scaneze imaginea înainte să folosească codul.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Plugin pentru Claude
+Code și Codex</a></p>
+</li>
+<li>
+<h4>Plugin OpenClaw</h4>
+<p>Citește codurile dintr-o poză, o captură de ecran sau un bon trimis în conversație.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw pe
+ClawHub</a></p>
+</li>
+<li>
+<h4>Plugin Dify</h4>
+<p>Un instrument pentru fluxurile și agenții Dify: intră o imagine, iese textul codurilor.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pachet Pi</h4>
+<p>Citește codurile dintr-o imagine direct din agentul de programare Pi.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi pe npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Galeria Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">În automatizări</h3>
+<ul class="rows">
+<li>
+<h4>Serviciu HTTP pe serverul tău</h4>
+<p>Un server mic: îi trimiți o imagine și primești un raport JSON.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Imagine
+de container</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Scanează imaginile dintr-un depozit și semnalează o eroare dacă lipsește un text așteptat.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>Nod n8n</h4>
+<p>Citește codurile din imaginile fluxului tău, pe propriul server n8n.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n pe
+npm</a></p>
+</li>
+<li>
+<h4>Nod Node-RED</h4>
+<p>Citește un fișier imagine sau octeții lui pe calculatorul pe care rulează Node-RED.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Componentă Activepieces</h4>
+<p>Adaugă în fluxurile tale un pas care citește codurile dintr-o imagine.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+pe npm</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Prelucrează o listă de adrese sau de fișiere cu imagini și dă câte un rezultat pentru fiecare.</p>
+<p class="links"><span>În engleză:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Versiunile pentru Raycast, Zapier, Make și Replicate nu sunt încă în cataloagele lor.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">Codul
+lor sursă</a> este public, cu descrierea în engleză.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Cititor de coduri de bare în aplicația ta</h2>
+<div class="code">
+<div>
+<p>Pachetele conțin chiar motorul de citire, așa că aplicația ta citește imagini fără server.</p>
+<p>Exemplul este în Python. Salvează <a href="{{parcel.original}}">această poză cu un colet</a> lângă script.
+Pe etichetă sunt un cod QR și un cod de bare Code 128, iar exemplul afișează câte un rând pentru fiecare.</p>
+<p>Documentația Python se află pe <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Încă două
+pagini în engleză:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">pachetul Rust pe
+docs.rs</a> și <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">primul program
+în fiecare limbaj</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Exemplu în Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript în browser</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Linia de comandă pe macOS și Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Linia de comandă pe Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Pachetele pentru Flutter, Swift, Kotlin, .NET, Go, PHP, Docker și Linux sunt pe
+<a href="/ro/instalare-cititor-coduri-de-bare/">pagina de instalare</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Întrebări frecvente</h2>
+<dl class="questions">
+<div><dt>Cum scanez un cod QR dintr-o imagine?</dt>
+<dd>În Firefox, dă clic dreapta pe imagine și alege „Scanează această imagine”. În terminal, scrie
+<code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>Imaginea mea este trimisă undeva?</dt>
+<dd>Motorul de citire nu trimite nimic. Câteva versiuni rulează pe un server ales de tine, de exemplu Apify
+sau propriul serviciu HTTP. Lista lor este în <a href="/privacy/#integrations" hreflang="en">descrierea
+confidențialității</a> (în engleză).</dd></div>
+<div><dt>Cititorul deschide linkul din codul QR?</dt>
+<dd>Nu. Vezi adresa ca text, iar linkul se deschide doar dacă îl deschizi tu.</dd></div>
+<div><dt>Ce imagini pot scana?</dt>
+<dd>PNG, JPEG, WebP și GIF. Dacă nu se găsește niciun cod, urmează
+<a href="/ro/scanare-cod-qr-din-imagine/#scan-tips">sfaturile de scanare</a>.</dd></div>
+<div><dt>Am nevoie de internet?</dt>
+<dd>Ca să citești un cod, nu. Motorul se află în pachetul pe care îl instalezi și funcționează și
+offline.</dd></div>
+<div><dt>Îl pot folosi într-un produs comercial?</dt>
+<dd>Da, dacă păstrezi textele licențelor. Codul este sub licența MIT, iar unele părți sub Apache-2.0.
+Detaliile sunt pe <a href="/terms/" hreflang="en">pagina licențelor</a> (în engleză).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Ai o singură imagine? Scaneaz-o online</h2>
+<p>QR Code AI citește codul cu camera sau dintr-o imagine, fără să instalezi nimic. Tot acolo poți crea
+codurile de test.</p>
+<ul>
+<li>Citește un cod: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr">scanare cod QR online</a> sau
+<a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare">cititor de coduri de bare online</a></li>
+<li>Pe telefon: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/app">aplicație pentru coduri QR</a> și
+<a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app">aplicație pentru coduri de bare</a></li>
+<li>Creează unul: <a href="https://qrcode-ai.com/ro-RO/creare-cod-qr">generator de coduri QR</a> sau
+<a href="https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare">generator de coduri de bare</a></li>
+<li>Ghiduri cu imagini: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations">codurile QR în
+programele tale</a> și <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations">codurile de bare
+în programele tale</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

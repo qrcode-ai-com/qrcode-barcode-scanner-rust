@@ -1,0 +1,348 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">QR code scanner και barcode scanner, δωρεάν και ανοιχτού κώδικα</h1>
+<p class="lead">Αυτό το QR code scanner διαβάζει και barcode, από φωτογραφία, στιγμιότυπο οθόνης ή ετικέτα,
+και δείχνει τη μορφή και το ακριβές κείμενο κάθε κωδικού. Είναι δωρεάν και λειτουργεί στον browser και μέσα
+στην εφαρμογή σας.</p>
+<p class="actions"><a class="action" href="/el/egkatastasi-qr-code-scanner/">Εγκατάσταση</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Χωρίς λογαριασμό. Η μηχανή ανάγνωσης λειτουργεί χωρίς σύνδεση και η εικόνα που ανοίγετε στο
+demo μένει στη συσκευή σας.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Η έκδοση 0.14.1 διαβάζει πέντε κωδικούς σε αυτή τη φωτογραφία:</p>
+<dl>
+<dt>QR code</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Ποια QR code και barcode διαβάζει;</h2>
+<p>Με μία σάρωση μπορεί να πάρετε πολλούς κωδικούς διαφορετικής μορφής. Το πόσο καλά διαβάζεται ένας φθαρμένος
+ή πλάγιος κωδικός εξαρτάται από τη μορφή του.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR code</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Σε αυτή τη φωτογραφία: QR code, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Κωδικοί πίνακα και στοιβαγμένοι κωδικοί</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Σε αυτή τη φωτογραφία: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Barcode προϊόντων</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Σε αυτή τη φωτογραφία: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Άλλα barcode</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Σε αυτή τη φωτογραφία: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Το scanner στα εργαλεία που ήδη χρησιμοποιείτε</h2>
+<p>Όλες οι παρακάτω εκδόσεις έχουν την ίδια μηχανή ανάγνωσης. Η σελίδα για το
+<a href="/privacy/" hreflang="en">απόρρητο</a> (στα αγγλικά) εξηγεί τι διαβάζει, τι αποθηκεύει και τι στέλνει
+η καθεμία.</p>
+
+<h3 id="browser">Στον browser και στον ιστότοπό σας</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Επέκταση για browser</h4>
+<p>Κάντε δεξί κλικ σε μια εικόνα και επιλέξτε «Σάρωση αυτής της εικόνας». Βλέπετε το κείμενο κάθε κωδικού πριν
+ανοίξετε κάποιον σύνδεσμο. Η επέκταση υπάρχει για τον Firefox. Οι εκδόσεις για Chrome και Edge δεν βρίσκονται
+ακόμη στα καταστήματά τους.</p>
+<p class="links"><a href="https://addons.mozilla.org/el/firefox/addon/qr-code-barcode-scanner/">Προσθήκη στον
+Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Πρόσθετο WordPress</h4>
+<p>Βάλτε το scanner σε μια σελίδα με ένα μπλοκ ή έναν σύντομο κώδικα. Ο επισκέπτης επιλέγει εικόνα ή τραβά
+φωτογραφία.</p>
+<p class="links"><a href="https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>περιγραφή στα αγγλικά</span></p>
+</li>
+<li>
+<h4>Άρθρωμα Joomla</h4>
+<p>Το ίδιο scanner, σε όποια θέση αρθρωμάτων του προτύπου σας Joomla θέλετε.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">Στο πρόγραμμα σχεδίασης, πριν από την εκτύπωση</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner για το Canva</h4>
+<p>Επιλέξτε την εικόνα μιας ετικέτας στο σχέδιό σας και συγκρίνετε τους κωδικούς της με τη σωστή τιμή.</p>
+<p class="links"><span class="soon">Σε έλεγχο από το Canva</span>
+<a href="/el/skanarisma-qr-code-canva/">Οδηγός βήμα βήμα</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Πρόσθετο Adobe Express</h4>
+<p>Διαβάζει τους κωδικούς σε μία σελίδα του σχεδίου ή στις πρώτες 20 σελίδες.</p>
+<p class="links"><span class="soon">Σε έλεγχο από την Adobe</span>
+<a href="/el/skanarisma-qr-code-apo-eikona/#adobe-express">Πώς το χρησιμοποιείτε</a></p>
+</li>
+<li>
+<h4>Πρόσθετο Photoshop</h4>
+<p>Ελέγχει όλους τους κωδικούς του εγγράφου ή μόνο όσους βρίσκονται στην περιοχή που επιλέξατε.</p>
+<p class="links"><span class="soon">Υπό ανάπτυξη</span>
+<a href="/el/skanarisma-qr-code-apo-eikona/#photoshop">Πώς το χρησιμοποιείτε</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Σε επεξεργαστή κώδικα ή σημειωματάριο</h3>
+<ul class="rows">
+<li>
+<h4>Επέκταση VS Code</h4>
+<p>Κάντε δεξί κλικ σε μια εικόνα του έργου, διαβάστε τους κωδικούς και αντιγράψτε το κείμενο.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Πρόσθετο Obsidian</h4>
+<p>Διαβάζει τους κωδικούς μιας εικόνας από το θησαυροφυλάκιό σας και βάζει το κείμενο στη σημείωση.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>Επέκταση JupyterLab</h4>
+<p>Κάντε δεξί κλικ σε μια εικόνα στη λίστα αρχείων. Όλα γίνονται μέσα στην καρτέλα του browser.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Πρόσθετο napari</h4>
+<p>Πλαισιώνει τους κωδικούς σε ένα επίπεδο εικόνας και δείχνει το κείμενό τους.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Κόμβοι ComfyUI</h4>
+<p>Ελέγχουν αν μια εικόνα που δημιουργήθηκε έχει ακόμη τον σωστό σύνδεσμο ή αριθμό.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Με έναν πράκτορα τεχνητής νοημοσύνης</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>Διακομιστής MCP</h4>
+<p>Ο βοηθός τεχνητής νοημοσύνης διαβάζει τους κωδικούς σε εικόνες του υπολογιστή σας.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Δεξιότητα (skill) για πράκτορες προγραμματισμού</h4>
+<p>Μαθαίνει στον πράκτορα να σαρώνει την εικόνα πριν χρησιμοποιήσει τον κωδικό.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Πρόσθετο για Claude
+Code και Codex</a></p>
+</li>
+<li>
+<h4>Πρόσθετο OpenClaw</h4>
+<p>Διαβάζει κωδικούς από φωτογραφία, στιγμιότυπο οθόνης ή απόδειξη που στείλατε στη συνομιλία.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw στο
+ClawHub</a></p>
+</li>
+<li>
+<h4>Πρόσθετο Dify</h4>
+<p>Ένα εργαλείο για ροές εργασίας και πράκτορες Dify: μπαίνει μια εικόνα, βγαίνει το κείμενο των κωδικών.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Πακέτο Pi</h4>
+<p>Διαβάζει τους κωδικούς μιας εικόνας απευθείας από τον πράκτορα προγραμματισμού Pi.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi στο npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Συλλογή Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">Σε αυτοματισμούς</h3>
+<ul class="rows">
+<li>
+<h4>Υπηρεσία HTTP στον δικό σας διακομιστή</h4>
+<p>Ένας μικρός διακομιστής: του στέλνετε μια εικόνα και παίρνετε μια αναφορά JSON.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Εικόνα
+κοντέινερ</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Σαρώνει τις εικόνες ενός αποθετηρίου και αναφέρει σφάλμα αν λείπει κάποιο αναμενόμενο κείμενο.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>Κόμβος n8n</h4>
+<p>Διαβάζει κωδικούς από τις εικόνες της ροής σας, στον δικό σας διακομιστή n8n.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n στο
+npm</a></p>
+</li>
+<li>
+<h4>Κόμβος Node-RED</h4>
+<p>Διαβάζει ένα αρχείο εικόνας ή τα byte του, στον υπολογιστή όπου τρέχει το Node-RED.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Στοιχείο Activepieces</h4>
+<p>Προσθέτει στις ροές σας ένα βήμα που διαβάζει κωδικούς από εικόνα.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+στο npm</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Επεξεργάζεται μια λίστα με διευθύνσεις ή αρχεία εικόνων και δίνει ένα αποτέλεσμα για κάθε εικόνα.</p>
+<p class="links"><span>Στα αγγλικά:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Οι εκδόσεις για Raycast, Zapier, Make και Replicate δεν βρίσκονται ακόμη στους καταλόγους
+τους. Ο
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">πηγαίος
+κώδικάς τους</a> είναι ανοιχτός, με περιγραφή στα αγγλικά.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Barcode scanner μέσα στην εφαρμογή σας</h2>
+<div class="code">
+<div>
+<p>Τα πακέτα περιέχουν την ίδια τη μηχανή ανάγνωσης, οπότε η εφαρμογή σας διαβάζει εικόνες χωρίς
+διακομιστή.</p>
+<p>Το παράδειγμα είναι σε Python. Αποθηκεύστε <a href="{{parcel.original}}">αυτή τη φωτογραφία ενός
+δέματος</a> δίπλα στο script. Στην ετικέτα υπάρχουν ένα QR code και ένα barcode Code 128, και το παράδειγμα
+τυπώνει μία γραμμή για το καθένα.</p>
+<p>Η τεκμηρίωση για την Python βρίσκεται στο <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}.
+Δύο ακόμη σελίδες στα αγγλικά:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">το πακέτο Rust
+στο docs.rs</a> και <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">το πρώτο
+πρόγραμμα σε κάθε γλώσσα</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Παράδειγμα σε Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript στον browser</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Γραμμή εντολών σε macOS και Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Γραμμή εντολών σε Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Τα πακέτα για Flutter, Swift, Kotlin, .NET, Go, PHP, Docker και Linux βρίσκονται στη
+<a href="/el/egkatastasi-qr-code-scanner/">σελίδα εγκατάστασης</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Συχνές ερωτήσεις</h2>
+<dl class="questions">
+<div><dt>Πώς σκανάρω ένα QR code από εικόνα;</dt>
+<dd>Στον Firefox, κάντε δεξί κλικ στην εικόνα και επιλέξτε «Σάρωση αυτής της εικόνας». Στο τερματικό, γράψτε
+<code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>Στέλνεται κάπου η εικόνα μου;</dt>
+<dd>Η μηχανή ανάγνωσης δεν στέλνει τίποτα. Μερικές εκδόσεις τρέχουν σε διακομιστή που διαλέγετε εσείς, όπως το
+Apify ή η δική σας υπηρεσία HTTP. Θα τις βρείτε στην <a href="/privacy/#integrations" hreflang="en">περιγραφή
+του απορρήτου</a> (στα αγγλικά).</dd></div>
+<div><dt>Ανοίγει το scanner τον σύνδεσμο του QR code;</dt>
+<dd>Όχι. Βλέπετε τη διεύθυνση ως κείμενο και ανοίγει μόνο αν την ανοίξετε εσείς.</dd></div>
+<div><dt>Ποιες εικόνες μπορώ να σκανάρω;</dt>
+<dd>PNG, JPEG, WebP και GIF. Αν δεν βρεθεί κωδικός, δείτε τις
+<a href="/el/skanarisma-qr-code-apo-eikona/#scan-tips">συμβουλές σάρωσης</a>.</dd></div>
+<div><dt>Χρειάζομαι σύνδεση στο διαδίκτυο;</dt>
+<dd>Για να διαβάσετε έναν κωδικό, όχι. Η μηχανή βρίσκεται μέσα στο πακέτο που εγκαθιστάτε και λειτουργεί εκτός
+σύνδεσης.</dd></div>
+<div><dt>Μπορώ να το χρησιμοποιήσω σε εμπορικό προϊόν;</dt>
+<dd>Ναι, αρκεί να διατηρήσετε τα κείμενα των αδειών. Ο κώδικας διατίθεται με άδεια MIT και ορισμένα μέρη του
+με άδεια Apache-2.0. Οι λεπτομέρειες βρίσκονται στη <a href="/terms/" hreflang="en">σελίδα των αδειών</a> (στα
+αγγλικά).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Έχετε μόνο μία εικόνα; Σκανάρετέ την online</h2>
+<p>Το QR Code AI διαβάζει κωδικούς από την κάμερα ή από εικόνα, χωρίς εγκατάσταση. Εκεί μπορείτε να φτιάξετε
+και κωδικούς για δοκιμή.</p>
+<ul>
+<li>Διαβάστε έναν κωδικό:
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code">QR code scanner
+online</a> ή <a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode">barcode
+scanner online</a></li>
+<li>Στο κινητό:
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/app">εφαρμογή για QR
+code</a> και
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/app">εφαρμογή για
+barcode</a></li>
+<li>Φτιάξτε τον δικό σας:
+<a href="https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-qr-code">δημιουργία
+QR code</a> ή
+<a href="https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-barcode">δημιουργία
+barcode</a></li>
+<li>Οδηγοί με εικόνες:
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations">QR code
+στα εργαλεία σας</a> και
+<a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/integrations">barcode
+στα εργαλεία σας</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>
