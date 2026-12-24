@@ -93,6 +93,16 @@ const inTurn = (load) => {
   door = mine.catch(() => {});
   return mine;
 };
+// In the first minutes after a deployment the host sometimes answers one address with an error page.
+// Such an answer is asked for again, twice at most; an address that stays wrong keeps its status.
+const visit = async (page, address) => {
+  let answer = await page.goto(address);
+  for (let tries = 1; tries <= 2 && !answer.ok(); tries += 1) {
+    await page.waitForTimeout(tries * 5000);
+    answer = await page.goto(address);
+  }
+  return answer;
+};
 const open = async () => {
   for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
     const [place, { tag, folder }] = next;
@@ -103,7 +113,7 @@ const open = async () => {
     await page.addInitScript(clipboard());
     const fetched = new Set();
     page.on('request', (request) => { if (/\.(jpg|webp|png|svg)$/.test(new URL(request.url()).pathname)) fetched.add(request.url().replace(new URL('./', url).href, '')); });
-    const [answer, scan] = await inTurn(async () => [await page.goto(opened), await lastScan(page, 0)])
+    const [answer, scan] = await inTurn(async () => [await visit(page, opened), await lastScan(page, 0)])
       .catch((error) => { throw new Error(`${opened} did not scan its first picture: ${error.message}`); });
     const row = { tag, opened, status: answer.status() };
     // A heading keeps a name such as QR-Code on one line with a span, which is no part of its text.
