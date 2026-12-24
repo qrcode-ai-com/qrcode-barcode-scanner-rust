@@ -5,7 +5,8 @@
     "name": "简体中文",
     "site": "zh-CN",
     "og": "zh_CN",
-    "label": "语言"
+    "label": "语言",
+    "more": "其他语言"
   },
   "links": {
     "home": "https://qrcode-ai.com/zh-CN",

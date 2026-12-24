@@ -36,12 +36,14 @@ code, when a file is refused and when a text is copied. It reads the exact codes
 pictures and announces them, fetches no picture of another language, and a picture in its language
 opens QR Code AI in that language. It names its own canonical address and the same alternates as every
 other page, both ways, with English as x-default. Its links to qrcode-ai.com are those of its language
-and of no other. Nothing is cut at three widths.
+and of no other. Its two lists of languages hold the names that README.md shows and folds, in that
+order, with its own in sight, and the keyboard alone reaches each one. Nothing is cut at three widths.
 
 Stdlib only. Exit 0 when the page passes, 1 when it does not, 2 for usage or a missing input.
 """
 import argparse
 import hashlib
+import html
 import json
 import pathlib
 import re
@@ -52,7 +54,8 @@ SITE = "https://qrcode-ai.com/en-US"
 SITE_PAGES = pathlib.Path(__file__).resolve().with_name("site-pages.json")
 GUIDE = f"{SITE}/qr-code-scanner/"
 DEMO = "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"
-SCENES = pathlib.Path(__file__).resolve().parent.parent / "docs/assets/scenes"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCENES = ROOT / "docs/assets/scenes"
 # What a page in any language writes as the English one does: names, and the three words that the
 # scanner's own interface takes.
 SAME_IN_EVERY_LANGUAGE = {
@@ -128,24 +131,41 @@ def parts_of(value):
 def plural(tag, count):
     """The plural form of a count from 0 to 99 in a language of the page, as Intl.PluralRules names it."""
     language = tag.split("-")[0]
-    if language in ("id", "ja", "ko", "th", "vi", "zh"):
+    unit, teen = count % 10, 10 < count < 20
+    if language in ("id", "ja", "ko", "ms", "th", "vi", "zh"):
         return "other"
     if language == "ar":
         return ("zero", "one", "two")[count] if count < 3 else "few" if count < 11 else "many"
-    if language in ("pl", "ru"):
-        if count % 10 == 1 and (count == 1 or language == "ru" and count != 11):
+    if language in ("he", "sl") and count == 2:
+        return "two"
+    if language == "is":
+        return "one" if unit == 1 and not teen else "other"
+    if language == "lt":
+        return "other" if unit == 0 or teen else "one" if unit == 1 else "few"
+    if language in ("pl", "ru", "sr", "uk"):
+        if unit == 1 and (count == 1 or language != "pl" and not teen):
             return "one"
-        return "few" if count % 10 in (2, 3, 4) and count not in (12, 13, 14) else "many"
-    return "one" if count == 1 or count == 0 and language in ("fr", "pt") else "other"
+        return "few" if unit in (2, 3, 4) and not teen else "other" if language == "sr" else "many"
+    if language == "ro" and (count == 0 or 1 < count < 20) or language in ("cs", "sk") and count in (2, 3, 4) or language == "sl" and count in (3, 4):
+        return "few"
+    return "one" if count == 1 or count == 0 and language in ("fr", "hi", "pt") else "other"
 
 
-def judge_languages(rows, texts, held, translated):
+def menu_order(readme):
+    """The names of the languages as the first lines of README.md list them: those in sight, then the folded ones."""
+    rows = re.findall(r'<p align="center">(.*?)</p>', readme, re.S)[:2]
+    # A name keeps its words, or its signs, together with entities that a page of the demo does not write.
+    return [[" ".join(html.unescape(re.sub(r"<[^>]+>|&NoBreak;", "", name)).split()) for name in row.split("·")] for row in rows]
+
+
+def judge_languages(rows, texts, held, translated, order):
     """The problems of the pages in several languages, as text; none when they all pass.
 
     rows        the pages of languages.json
     texts       the language files of the example, by tag
     held        by tag, what each picture of its page holds, as symbology:text, in the order of the page
     translated  by tag, the pictures whose words are in that language
+    order       the names of the languages that a menu shows, and those that it folds
     """
     problems = []
     pages = {row.get("tag"): row for row in rows}
@@ -236,9 +256,17 @@ def judge_languages(rows, texts, held, translated):
         copied = script["saidCopied"]["code"].replace("{number}", "1")
         expect(row["copied"] == copied, f"after a copy it says {row['copied']!r}, not {copied!r}")
         # The menu of languages, and the room for the words.
-        listed = [(link["text"], link["lang"], link["current"] == "page") for link in row["menu"]["links"]]
-        expect(row["menu"]["reached"] and sorted(listed) == sorted((one["language"]["name"], other, other == tag) for other, one in texts.items()),
+        # The language of the page is always in sight, first when the others fold it. The Tab key goes
+        # through the names in sight, then the fold, which Enter opens, then the names it held.
+        named = {one["language"]["name"]: other for other, one in texts.items()}
+        shown, folded = ([named[name] for name in names if name in named] for names in order)
+        if tag in folded:
+            shown, folded = [tag, *shown], [other for other in folded if other != tag]
+        listed = [(link["text"], link["lang"], link["current"] == "page", link["folded"]) for link in row["menu"]["links"]]
+        expect(listed == [(texts[other]["language"]["name"], other, other == tag, other in folded) for other in [*shown, *folded]],
                f"the menu of languages holds {listed}")
+        expect(row["menu"]["reached"] == [*shown, "summary", *folded], f"the Tab key goes through {row['menu']['reached']} in the menu of languages")
+        expect(row["foot"] == [*shown, *folded], f"the foot of the page lists {row['foot']}")
         for width, cut in row["misfits"].items():
             for what in cut:
                 expect(False, f"{width} px wide: {what}")
@@ -304,6 +332,10 @@ def self_test_languages():
     held = {tag: {"parcel": codes[::-1], "drink": ["ean13:C"], "coffee": []} for tag in texts}
     held["fr"]["parcel"] = ["qr_code:https://qrcode-ai.com/fr-FR", "code128:A"]
     own = {"fr": {"parcel"}, "pt-BR": {}, "pl": {}, "ar": {}}
+    order = menu_order('<p align="center">\n  <b>English</b>&nbsp;· <a href="fr">Fran&NoBreak;çais</a>&nbsp;· <a href="es">Español</a>&nbsp;· <a href="pt">Português</a>\n</p>'
+                       '<p align="center"><a href="pl">Polski</a>&nbsp;· <a href="ar">العربية</a></p>')
+    menus = {tag: (["en", "fr", "pt-BR"], ["pl", "ar"]) for tag in ("en", "fr", "pt-BR")}
+    menus |= {"pl": (["pl", "en", "fr", "pt-BR"], ["ar"]), "ar": (["ar", "en", "fr", "pt-BR"], ["pl"])}
     address = {tag: DEMO + (f"{one['language']['folder']}/" if one["language"]["folder"] else "") for tag, one in texts.items()}
 
     def rows():
@@ -323,8 +355,10 @@ def self_test_languages():
                 "links": [{"href": href} for href in one["links"].values()], "lines": [f"{word} title", "Python", "English"],
                 "scan": {"state": "result", "summary": after[tag], "codes": sorted(held[tag]["parcel"])}, "none": {"state": "empty", "summary": f"{word} none"},
                 "refused": {"state": "error", "summary": f"{word} refused {word} notes.png (QRS-001)"}, "copied": f"{word} copied 1",
-                "menu": {"reached": True, "links": [{"text": other["language"]["name"], "lang": name, "current": "page" if name == tag else None}
-                                                    for name, other in texts.items()]},
+                "menu": {"reached": [*menus[tag][0], "summary", *menus[tag][1]],
+                         "links": [{"text": texts[name]["language"]["name"], "lang": name, "current": "page" if name == tag else None, "folded": name in menus[tag][1]}
+                                   for name in sum(menus[tag], [])]},
+                "foot": sum(menus[tag], []),
                 "misfits": {"390": []}})
         return made
 
@@ -360,13 +394,18 @@ def self_test_languages():
         ("english-refusal", lambda made: made[1]["refused"].update(summary="scan refused"), "fr: it refuses a file with"),
         ("english-copy", lambda made: made[1].update(copied="scan copied 1"), "fr: after a copy it says"),
         ("menu", lambda made: made[1]["menu"]["links"].pop(), "fr: the menu of languages holds"),
+        ("unmarked", lambda made: made[1]["menu"]["links"][1].update(current=None), "fr: the menu of languages holds"),
+        ("hidden-language", lambda made: made[3]["menu"]["links"][0].update(folded=True), "pl: the menu of languages holds"),
+        ("other-order", lambda made: made[0]["menu"]["links"].reverse(), "en: the menu of languages holds"),
+        ("fold-out-of-reach", lambda made: made[0]["menu"].update(reached=["en", "fr", "pt-BR"]), "en: the Tab key goes through"),
+        ("short-foot", lambda made: made[4]["foot"].pop(), "ar: the foot of the page lists"),
         ("cut", lambda made: made[2]["misfits"]["390"].append("p is too narrow"), "pt-BR: 390 px wide: p is too narrow"),
     )
     failures = []
     for name, change, needle in cases:
         made = json.loads(json.dumps(rows()))
         change(made)
-        problems = judge_languages(made, texts, held, own)
+        problems = judge_languages(made, texts, held, own, order)
         if (needle is None) != (not problems) or (needle and not any(needle in row for row in problems)):
             failures.append(f"languages {name}: {problems}")
     return failures, len(cases)
@@ -452,7 +491,7 @@ def main(argv=None):
         except (OSError, ValueError, KeyError, StopIteration) as error:
             print(f"check-demo-page: {error}", file=sys.stderr)
             return 2
-        problems = judge_languages(rows, texts, held, own)
+        problems = judge_languages(rows, texts, held, own, menu_order((ROOT / "README.md").read_text(encoding="utf-8")))
         for problem in problems:
             print(f"FAILED · {problem}", file=sys.stderr)
         print(f"{'FAILED' if problems else 'ok'}    {len(rows)} pages: {', '.join(row['tag'] for row in rows)}")

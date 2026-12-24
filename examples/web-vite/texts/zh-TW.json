@@ -5,7 +5,8 @@
     "name": "繁體中文",
     "site": "zh-TW",
     "og": "zh_TW",
-    "label": "語言"
+    "label": "語言",
+    "more": "其他語言"
   },
   "links": {
     "home": "https://qrcode-ai.com/zh-TW",

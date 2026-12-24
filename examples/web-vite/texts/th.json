@@ -5,7 +5,8 @@
     "name": "ไทย",
     "site": "th-TH",
     "og": "th_TH",
-    "label": "ภาษา"
+    "label": "ภาษา",
+    "more": "ภาษาอื่น"
   },
   "links": {
     "home": "https://qrcode-ai.com/th-TH",

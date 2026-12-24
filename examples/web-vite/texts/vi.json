@@ -5,7 +5,8 @@
     "name": "Tiếng Việt",
     "site": "vi-VN",
     "og": "vi_VN",
-    "label": "Ngôn ngữ"
+    "label": "Ngôn ngữ",
+    "more": "Ngôn ngữ khác"
   },
   "links": {
     "home": "https://qrcode-ai.com/vi-VN",

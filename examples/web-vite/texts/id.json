@@ -5,7 +5,8 @@
     "name": "Bahasa Indonesia",
     "site": "id-ID",
     "og": "id_ID",
-    "label": "Bahasa"
+    "label": "Bahasa",
+    "more": "Bahasa lainnya"
   },
   "links": {
     "home": "https://qrcode-ai.com/id-ID",

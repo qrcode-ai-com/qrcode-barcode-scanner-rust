@@ -5,7 +5,8 @@
     "name": "Polski",
     "site": "pl-PL",
     "og": "pl_PL",
-    "label": "Język"
+    "label": "Język",
+    "more": "Więcej języków"
   },
   "links": {
     "home": "https://qrcode-ai.com/pl-PL",

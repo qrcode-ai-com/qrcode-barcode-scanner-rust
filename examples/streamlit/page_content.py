@@ -15,14 +15,13 @@ import re
 from typing import NamedTuple
 from urllib.parse import quote, urlencode
 
-# The languages of the page, as ?lang= writes them, each under its own name. English comes first: it
-# serves the visitors whose language is not here. The others are in the alphabetical order of their names,
-# one script after the other.
+# The languages of the page, as ?lang= writes them, each under its own name, in the order of the first
+# lines of the repository's README.md. English comes first: it serves the visitors whose language is not here.
 LANGUAGES = {
-    "en": "English", "id": "Bahasa Indonesia", "de": "Deutsch", "es": "Español", "fr": "Français",
-    "it": "Italiano", "nl": "Nederlands", "pl": "Polski", "pt-br": "Português (Brasil)", "sv": "Svenska",
-    "vi": "Tiếng Việt", "tr": "Türkçe", "ru": "Русский", "ar": "العربية", "th": "ไทย", "ko": "한국어",
-    "ja": "日本語", "zh-cn": "简体中文", "zh-tw": "繁體中文",
+    "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
+    "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
+    "ar": "العربية", "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe",
+    "th": "ไทย", "zh-tw": "繁體中文",
 }
 RIGHT_TO_LEFT = {"ar"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
@@ -110,23 +109,23 @@ def shared(region: str) -> Picture:
 BANNERS = {
     "en": Picture(PROFILE + "banner-streamlit-light.gif?v=6206958e7980",
                   PROFILE + "banner-streamlit-dark.gif?v=4fe13a27d06a", REPOSITORY),
-    "id": shared("id-ID"),
+    "fr": hero("fr", "28be6258a19a", "ddaaee31dd6f"),
     "de": hero("de", "f5529dbf65eb", "bece84574c6e"),
     "es": hero("es", "43c5e76cb044", "3d1e66a6a693"),
-    "fr": hero("fr", "28be6258a19a", "ddaaee31dd6f"),
+    "pt-br": hero("pt-BR", "639d3af10286", "39dcc9716a51"),
     "it": hero("it", "40327eb5e491", "f8e8bd6c3a9f"),
+    "id": shared("id-ID"),
+    "ja": hero("ja", "9fc481e88277", "e58f64bf2fca"),
+    "ko": shared("ko-KR"),
+    "zh-cn": shared("zh-CN"),
+    "ru": shared("ru-RU"),
+    "ar": shared("ar-AE"),
     "nl": shared("nl-NL"),
     "pl": shared("pl-PL"),
-    "pt-br": hero("pt-BR", "639d3af10286", "39dcc9716a51"),
     "sv": shared("sv-SE"),
     "vi": shared("vi-VN"),
     "tr": shared("tr-TR"),
-    "ru": shared("ru-RU"),
-    "ar": shared("ar-AE"),
     "th": shared("th-TH"),
-    "ko": shared("ko-KR"),
-    "ja": hero("ja", "9fc481e88277", "e58f64bf2fca"),
-    "zh-cn": shared("zh-CN"),
     "zh-tw": shared("zh-TW"),
 }
 

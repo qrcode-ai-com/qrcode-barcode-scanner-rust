@@ -5,7 +5,8 @@
     "name": "العربية",
     "site": "ar-AE",
     "og": "ar_AE",
-    "label": "اللغة"
+    "label": "اللغة",
+    "more": "لغات أخرى"
   },
   "links": {
     "home": "https://qrcode-ai.com/ar-AE",

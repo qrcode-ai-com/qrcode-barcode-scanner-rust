@@ -5,7 +5,8 @@
     "name": "Svenska",
     "site": "sv-SE",
     "og": "sv_SE",
-    "label": "Språk"
+    "label": "Språk",
+    "more": "Fler språk"
   },
   "links": {
     "home": "https://qrcode-ai.com/sv-SE",

@@ -5,7 +5,8 @@
     "name": "한국어",
     "site": "ko-KR",
     "og": "ko_KR",
-    "label": "언어"
+    "label": "언어",
+    "more": "다른 언어"
   },
   "links": {
     "home": "https://qrcode-ai.com/ko-KR",

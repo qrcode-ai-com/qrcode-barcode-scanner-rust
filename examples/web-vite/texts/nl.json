@@ -5,7 +5,8 @@
     "name": "Nederlands",
     "site": "nl-NL",
     "og": "nl_NL",
-    "label": "Taal"
+    "label": "Taal",
+    "more": "Meer talen"
   },
   "links": {
     "home": "https://qrcode-ai.com/nl-NL",

@@ -5,7 +5,8 @@
     "name": "Türkçe",
     "site": "tr-TR",
     "og": "tr_TR",
-    "label": "Dil"
+    "label": "Dil",
+    "more": "Diğer diller"
   },
   "links": {
     "home": "https://qrcode-ai.com/tr-TR",

@@ -5,7 +5,8 @@
     "name": "Русский",
     "site": "ru-RU",
     "og": "ru_RU",
-    "label": "Язык"
+    "label": "Язык",
+    "more": "Другие языки"
   },
   "links": {
     "home": "https://qrcode-ai.com/ru-RU",

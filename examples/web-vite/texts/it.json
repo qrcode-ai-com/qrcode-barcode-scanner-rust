@@ -5,7 +5,8 @@
     "name": "Italiano",
     "site": "it-IT",
     "og": "it_IT",
-    "label": "Lingua"
+    "label": "Lingua",
+    "more": "Altre lingue"
   },
   "links": {
     "home": "https://qrcode-ai.com/it-IT",

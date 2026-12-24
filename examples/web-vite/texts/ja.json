@@ -5,7 +5,8 @@
     "name": "日本語",
     "site": "ja-JP",
     "og": "ja_JP",
-    "label": "言語"
+    "label": "言語",
+    "more": "ほかの言語"
   },
   "links": {
     "home": "https://qrcode-ai.com/ja-JP",

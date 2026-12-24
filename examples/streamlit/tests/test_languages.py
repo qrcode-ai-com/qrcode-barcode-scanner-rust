@@ -1,5 +1,6 @@
 """The page in each of its languages: its texts, its pictures, its links and the menu that changes them."""
 import ast
+import html
 import importlib
 import json
 import pathlib
@@ -20,14 +21,13 @@ ROOT = APP.parents[1]
 TRANSLATED = [code for code in page.LANGUAGES if code != "en"]
 TEXTS = {code: page.texts(code) for code in page.LANGUAGES}
 # How the website writes the same languages, and how a text says that a page of ours is in English.
-SITE = {"en": "en-US", "id": "id-ID", "de": "de-DE", "es": "es-ES", "fr": "fr-FR", "it": "it-IT", "nl": "nl-NL",
-        "pl": "pl-PL", "pt-br": "pt-BR", "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "ru": "ru-RU", "ar": "ar-AE",
-        "th": "th-TH", "ko": "ko-KR", "ja": "ja-JP", "zh-cn": "zh-CN", "zh-tw": "zh-TW"}
-IN_ENGLISH = {"id": "(dalam bahasa Inggris)", "de": "(auf Englisch)", "es": "(en inglés)", "fr": "(en anglais)",
-              "it": "(in inglese)", "nl": "(in het Engels)", "pl": "(po angielsku)", "pt-br": "(em inglês)",
-              "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)", "ru": "(на английском)",
-              "ar": "(بالإنجليزية)", "th": "(ภาษาอังกฤษ)", "ko": "(영어)", "ja": "（英語）", "zh-cn": "（英文）",
-              "zh-tw": "（英文）"}
+SITE = {"en": "en-US", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "pt-br": "pt-BR", "it": "it-IT", "id": "id-ID",
+        "ja": "ja-JP", "ko": "ko-KR", "zh-cn": "zh-CN", "ru": "ru-RU", "ar": "ar-AE", "nl": "nl-NL", "pl": "pl-PL",
+        "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "th": "th-TH", "zh-tw": "zh-TW"}
+IN_ENGLISH = {"fr": "(en anglais)", "de": "(auf Englisch)", "es": "(en inglés)", "pt-br": "(em inglês)",
+              "it": "(in inglese)", "id": "(dalam bahasa Inggris)", "ja": "（英語）", "ko": "(영어)", "zh-cn": "（英文）",
+              "ru": "(на английском)", "ar": "(بالإنجليزية)", "nl": "(in het Engels)", "pl": "(po angielsku)",
+              "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)", "th": "(ภาษาอังกฤษ)", "zh-tw": "（英文）"}
 # The languages whose front page of the repository has a banner of its own. The others show the English one.
 WITH_BANNER = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
 FRONT_PAGES = json.loads(page.FRONT_PAGES.read_text(encoding="utf-8"))
@@ -73,6 +73,14 @@ def test_there_is_one_file_for_each_language_of_the_menu():
     assert sorted(path.stem for path in page.TEXTS.iterdir()) == sorted(names.values())
     assert list(names) == list(page.LANGUAGES) == list(page.BANNERS)
     assert {code: page.texts_name(code) for code in SITE} == names
+
+
+def test_the_menu_has_the_order_of_the_front_page_of_the_repository():
+    # A name keeps its words, or its signs, together with entities that the menu does not write.
+    names = re.findall(r"<p align=\"center\">(.*?)</p>", (ROOT / "README.md").read_text(encoding="utf-8"), re.S)[:2]
+    listed = [html.unescape(re.sub(r"<[^>]+>|&NoBreak;", "", name)).replace("\u00a0", " ").strip()
+              for name in "·".join(names).split("·")]
+    assert list(page.LANGUAGES.values()) == [name for name in listed if name in page.LANGUAGES.values()]
 
 
 @pytest.mark.parametrize("code", TRANSLATED)

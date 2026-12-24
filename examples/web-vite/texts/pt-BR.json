@@ -5,7 +5,8 @@
     "name": "Português (Brasil)",
     "site": "pt-BR",
     "og": "pt_BR",
-    "label": "Idioma"
+    "label": "Idioma",
+    "more": "Mais idiomas"
   },
   "links": {
     "home": "https://qrcode-ai.com/pt-BR",
