@@ -320,19 +320,32 @@ echo json_encode( $seen );`);
 
 // ------------------------------------------------------------------ the zip
 
+/** How well a text reads on a colour, from 1 to 21, as WCAG 2.2 measures it. */
+function contrast(...colours) {
+  const [dark, light] = colours.map((colour) => [1, 3, 5].map((at) => Number.parseInt(colour.slice(at, at + 2), 16) / 255)
+    .map((part) => (part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4))
+    .reduce((sum, part, index) => sum + part * [0.2126, 0.7152, 0.0722][index], 0)).sort((a, b) => a - b);
+  return (light + 0.05) / (dark + 0.05);
+}
+
 test('the sites of the screenshots have the same words in every language of the listing', () => {
   const { en_US: english, ...others } = JSON.parse(readFileSync(join(HERE, 'scripts', 'sites.json'), 'utf8'));
   // The pictures of a language wait for the photographs of its country.
   for (const [locale, words] of Object.entries(others)) {
-    assert.ok(PROMISED.includes(locale), locale);
+    assert.ok(languageOf(locale), locale);
     assert.deepEqual(Object.keys(words).sort(), Object.keys(english).sort(), locale);
     assert.notEqual(words.banner, english.banner, locale);
     for (const shot of ['desktop', 'editor', 'phone']) {
+      const { look, ...texts } = words[shot];
       assert.deepEqual(Object.keys(words[shot]).sort(), Object.keys(english[shot]).sort(), `${locale} ${shot}`);
-      for (const [name, text] of Object.entries(words[shot])) {
+      for (const [name, text] of Object.entries(texts)) {
         assert.ok(text.trim(), `${locale} ${shot} ${name}`);
         // The names of the sites may stay; the sentences may not.
         if (!['scene', 'title'].includes(name)) assert.notEqual(text, english[shot][name], `${locale} ${shot} ${name}`);
+      }
+      assert.deepEqual(Object.keys(look), ['page', 'text', 'button', 'label', 'ink'], `${locale} ${shot}`);
+      for (const pair of [[look.page, look.text], [look.button, look.label], ['#ffffff', look.ink]]) {
+        assert.ok(contrast(...pair) >= 4.5, `${locale} ${shot}: ${pair.join(' on ')} is hard to read`);
       }
     }
   }
