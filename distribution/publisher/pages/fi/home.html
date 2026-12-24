@@ -1,0 +1,331 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Viivakoodinlukija ja <span class="whole">QR-koodinlukija</span>, ilmainen ja avoin</h1>
+<p class="lead">Tämä viivakoodinlukija lukee myös QR-koodit valokuvasta, kuvakaappauksesta tai etiketistä ja
+näyttää jokaisen koodin muodon ja täsmällisen tekstin. Se on ilmainen ja toimii selaimessa ja omassa
+sovelluksessasi.</p>
+<p class="actions"><a class="action" href="/fi/asenna-viivakoodinlukija/">Asenna lukija</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Et tarvitse tiliä. Lukumoottori toimii ilman verkkoyhteyttä, ja demossa avaamasi kuva pysyy
+laitteellasi.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Versio 0.14.1 lukee tästä kuvasta viisi koodia:</p>
+<dl>
+<dt>QR-koodi</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Mitä <span class="whole">QR-koodeja</span> ja viivakoodeja se lukee?</h2>
+<p>Yhdestä skannauksesta voi tulla monta eri muotoista koodia. Koodin muoto ratkaisee, kuinka hyvin
+vaurioitunut tai vino koodi luetaan.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR-koodit</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Tässä kuvassa: QR-koodi, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Matriisikoodit ja pinotut koodit</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Tässä kuvassa: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Tuotteiden viivakoodit</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Tässä kuvassa: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Muut viivakoodit</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Tässä kuvassa: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Lukija ohjelmissa, joita jo käytät</h2>
+<p>Kaikissa alla olevissa versioissa on sama lukumoottori.
+<a href="/privacy/" hreflang="en">Tietosuojasivu</a> (englanniksi) kertoo, mitä kukin niistä lukee, tallentaa
+ja lähettää.</p>
+
+<h3 id="browser">Selaimessa ja verkkosivustollasi</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Selainlaajennus</h4>
+<p>Napsauta kuvaa hiiren oikealla painikkeella ja valitse ”Skannaa tämä kuva”. Näet jokaisen koodin tekstin
+ennen kuin avaat linkkiä. Laajennus on saatavilla Firefoxiin. Chrome- ja Edge-versiot eivät ole vielä niiden
+kaupoissa.</p>
+<p class="links"><a href="https://addons.mozilla.org/fi/firefox/addon/qr-code-barcode-scanner/">Lisää
+Firefoxiin</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress-lisäosa</h4>
+<p>Lisää lukija sivulle lohkolla tai lyhytkoodilla. Kävijä valitsee kuvan tai ottaa uuden.</p>
+<p class="links"><a href="https://fi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>kuvaus englanniksi</span></p>
+</li>
+<li>
+<h4>Joomla-moduuli</h4>
+<p>Sama lukija missä tahansa Joomla-sivupohjasi moduulipaikassa.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">Suunnitteluohjelmassa ennen painamista</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner Canvaan</h4>
+<p>Valitse etiketin kuva työstäsi ja vertaa sen koodeja oikeaan arvoon.</p>
+<p class="links"><span class="soon">Canvan tarkistettavana</span> <a href="/fi/skannaa-qr-koodi-canva/">Opas
+vaihe vaiheelta</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Adobe Express -lisäosa</h4>
+<p>Lukee koodit työn yhdeltä sivulta tai 20 ensimmäiseltä sivulta.</p>
+<p class="links"><span class="soon">Adoben tarkistettavana</span>
+<a href="/fi/skannaa-qr-koodi-kuvasta/#adobe-express">Käyttöohje</a></p>
+</li>
+<li>
+<h4>Photoshop-liitännäinen</h4>
+<p>Tarkistaa kaikki asiakirjan koodit tai vain valitsemasi alueen koodit.</p>
+<p class="links"><span class="soon">Kehitteillä</span>
+<a href="/fi/skannaa-qr-koodi-kuvasta/#photoshop">Käyttöohje</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Koodieditorissa tai muistikirjassa</h3>
+<ul class="rows">
+<li>
+<h4>VS Code -laajennus</h4>
+<p>Napsauta projektin kuvaa hiiren oikealla painikkeella, lue koodit ja kopioi teksti.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian-liitännäinen</h4>
+<p>Lukee koodit holvisi kuvasta ja lisää tekstin muistiinpanoon.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>JupyterLab-laajennus</h4>
+<p>Napsauta kuvaa tiedostoluettelossa hiiren oikealla painikkeella. Kaikki tapahtuu selaimen välilehdellä.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari-liitännäinen</h4>
+<p>Kehystää kuvatason koodit ja näyttää niiden tekstin.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI-solmut</h4>
+<p>Tarkistavat, että luodussa kuvassa on edelleen oikea linkki tai numero.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Tekoälyagentin kanssa</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP-palvelin</h4>
+<p>Tekoälyavustajasi lukee koodit tietokoneellasi olevista kuvista.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Taito (skill) koodausagenteille</h4>
+<p>Opettaa agentin skannaamaan kuvan ennen kuin se käyttää koodia.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Liitännäinen Claude
+Codeen ja Codexiin</a></p>
+</li>
+<li>
+<h4>OpenClaw-liitännäinen</h4>
+<p>Lukee koodit keskusteluun lähetetystä valokuvasta, kuvakaappauksesta tai kuitista.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw
+ClawHubissa</a></p>
+</li>
+<li>
+<h4>Dify-liitännäinen</h4>
+<p>Työkalu Difyn työnkulkuihin ja agenteille: kuva sisään, koodien teksti ulos.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pi-paketti</h4>
+<p>Lukee kuvan koodit suoraan koodausagentti Pistä.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi npm:ssä</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi-galleria</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">Automaatiossa</h3>
+<ul class="rows">
+<li>
+<h4>HTTP-palvelu omalla palvelimellasi</h4>
+<p>Pieni palvelin: lähetät sille kuvan ja saat JSON-raportin.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Konttikuva</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Skannaa varaston kuvat ja ilmoittaa virheestä, jos odotettu teksti puuttuu.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>n8n-solmu</h4>
+<p>Lukee koodit työnkulkusi kuvista omalla n8n-palvelimellasi.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n
+npm:ssä</a></p>
+</li>
+<li>
+<h4>Node-RED-solmu</h4>
+<p>Lukee kuvatiedoston tai sen tavut koneella, jolla Node-RED toimii.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Activepieces-osa</h4>
+<p>Lisää työnkulkuihisi vaiheen, joka lukee koodit kuvasta.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+npm:ssä</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Käy läpi luettelon kuvien osoitteista tai kuvatiedostoista ja antaa jokaisesta oman tuloksen.</p>
+<p class="links"><span>Englanniksi:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Raycast-, Zapier-, Make- ja Replicate-versiot eivät ole vielä niiden luetteloissa. Niiden
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">lähdekoodi</a>
+on julkinen, ja kuvaus on englanniksi.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Viivakoodinlukija omaan sovellukseesi</h2>
+<div class="code">
+<div>
+<p>Paketeissa on itse lukumoottori, joten sovelluksesi lukee kuvia ilman palvelinta.</p>
+<p>Esimerkki on Pythonia. Tallenna <a href="{{parcel.original}}">tämä kuva paketista</a> skriptin viereen.
+Etiketissä on QR-koodi ja Code 128 -viivakoodi, ja esimerkki tulostaa kummastakin yhden rivin.</p>
+<p>Python-dokumentaatio on osoitteessa <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Kaksi
+muuta englanninkielistä sivua:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust-paketti
+docs.rs:ssä</a> ja <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">ensimmäinen
+ohjelma jokaisella kielellä</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Python-esimerkki"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript selaimessa</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Komentorivi macOS:ssä ja Linuxissa</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Komentorivi Windowsissa</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter-, Swift-, Kotlin-, .NET-, Go-, PHP-, Docker- ja Linux-paketit ovat
+<a href="/fi/asenna-viivakoodinlukija/">asennussivulla</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Usein kysyttyä</h2>
+<dl class="questions">
+<div><dt>Miten skannaan QR-koodin kuvasta?</dt>
+<dd>Napsauta kuvaa Firefoxissa hiiren oikealla painikkeella ja valitse ”Skannaa tämä kuva”. Kirjoita
+päätteeseen <code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>Lähetetäänkö kuvani jonnekin?</dt>
+<dd>Lukumoottori ei lähetä mitään. Jotkin versiot toimivat palvelimella, jonka valitset itse, kuten Apify tai
+oma HTTP-palvelusi. Ne on lueteltu <a href="/privacy/#integrations" hreflang="en">tietosuojakuvauksessa</a>
+(englanniksi).</dd></div>
+<div><dt>Avaako lukija QR-koodin linkin?</dt>
+<dd>Ei. Näet osoitteen tekstinä, ja se avautuu vain, jos avaat sen itse.</dd></div>
+<div><dt>Mitä kuvia voin skannata?</dt>
+<dd>PNG, JPEG, WebP ja GIF. Jos koodia ei löydy, katso
+<a href="/fi/skannaa-qr-koodi-kuvasta/#scan-tips">skannausvinkit</a>.</dd></div>
+<div><dt>Tarvitsenko verkkoyhteyden?</dt>
+<dd>Et koodin lukemiseen. Moottori on asentamassasi paketissa, ja se toimii ilman verkkoa.</dd></div>
+<div><dt>Voinko käyttää lukijaa kaupallisessa tuotteessa?</dt>
+<dd>Voit, kunhan säilytät lisenssitekstit. Koodi on MIT-lisenssillä, ja osa siitä on Apache-2.0-lisenssillä.
+Lisätietoja on <a href="/terms/" hreflang="en">lisenssisivulla</a> (englanniksi).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Onko sinulla vain yksi kuva? Lue se verkossa</h2>
+<p>QR Code AI lukee koodin kameralla tai kuvasta ilman asennusta. Voit myös luoda siellä koodeja
+kokeiluun.</p>
+<ul>
+<li>Lue koodi: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija">lue QR-koodi verkossa</a> tai
+<a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija">lue viivakoodi verkossa</a></li>
+<li>Puhelimella: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/app">sovellus QR-koodeille</a> ja
+<a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/app">sovellus viivakoodeille</a></li>
+<li>Tee oma: <a href="https://qrcode-ai.com/fi-FI/qr-koodi-generaattori">QR-koodigeneraattori</a> tai
+<a href="https://qrcode-ai.com/fi-FI/viivakoodigeneraattori">viivakoodigeneraattori</a></li>
+<li>Kuvalliset oppaat: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations">QR-koodit
+ohjelmissasi</a> ja <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations">viivakoodit
+ohjelmissasi</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

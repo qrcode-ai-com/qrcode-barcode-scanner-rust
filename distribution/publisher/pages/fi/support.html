@@ -1,0 +1,121 @@
+<h1>Skannaa <span class="whole">QR-koodi</span> kuvasta: ohjeet</h1>
+<p class="lead">Voit skannata QR-koodin kuvasta, kun koodi on terävä ja kokonainen ja sen ympärillä on tyhjä
+reunus. Täältä näet, mitä tehdä, kun koodia ei voi lukea tai näkyviin tulee ilmoitus, ja missä voit
+<a href="#issues">kysyä lisää</a>.</p>
+
+<h2 id="image-files">Kuvien muodot ja koot</h2>
+<p>Lukija hyväksyy PNG-, JPEG-, WebP- ja GIF-tiedostot. Jokaisella ohjelmalla on omat rajansa:</p>
+<ul>
+<li><strong>Selainlaajennus:</strong> 32 Mt kuvaa kohti.</li>
+<li><strong>Adobe Express:</strong> 32 Mt tiedostoa kohti, enintään 10 000 kuvapistettä leveys- ja
+korkeussuunnassa ja yhteensä 64 megapikseliä.</li>
+<li><strong>Photoshop:</strong> 32 MiB tiedostoa kohti. Kun kuvapisteitä on yli 16 777 216, liitännäinen lukee
+asiakirjan tai valinnan pienennetyn esikatselun.</li>
+<li><strong>Canva:</strong> sovellus lukee alkuperäisen tiedoston, ennen rajausta ja suodattimia.</li>
+</ul>
+<p>Jos tiedosto on liian suuri, vie etiketit yksi kerrallaan.</p>
+
+<h2 id="several-codes">Monta koodia samassa kuvassa</h2>
+<p>Lukija näyttää kaikki löytämänsä koodit ja jokaisen muodon ja tekstin. Mitään ei tarvitse säätää.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Selainlaajennus luki toripöydän kuvasta viisi koodia: QR-koodin, <span class="whole">EAN-13</span>-koodin,
+Data Matrixin, Code 128:n ja Aztec-koodin.</p>
+</figcaption>
+</figure>
+<p>Tarvitsetko vain yhden koodin? Rajaa kuva ennen skannausta. Photoshopissa riittää valinta.</p>
+
+<h2 id="scan-tips">Koodia ei löytynyt</h2>
+<ol>
+<li><strong>Käytä terävämpää kuvaa.</strong> Liian pienestä, epätarkasta tai vahvasti pakatusta koodista
+katoaa yksityiskohtia. Alkuperäinen tiedosto on parempi kuin kuvakaappaus.</li>
+<li><strong>Jätä reunus.</strong> Pidä koodin ympärillä vaalea, tyhjä alue ilman tekstiä tai kehystä.</li>
+<li><strong>Valitse perusteellisin tila:</strong> laajennuksessa ”Perusteellinen”, Canvan, Adobe Expressin ja
+Photoshopin paneeleissa <strong lang="en">Full</strong>. ”Nopea” (<strong lang="en">Fast</strong>) sopii
+teräville kuville, ”Nopein” (<strong lang="en">Frame</strong>) suurille ja selvästi näkyville koodeille.</li>
+<li><strong>Kokeile vietyä tiedostoa.</strong> Heijastus, varjo tai koodin päällä oleva osa voi tehdä siitä
+lukukelvottoman.</li>
+<li><strong>Vertaa toimivaan esimerkkiin:</strong> <a href="/fi/asenna-viivakoodinlukija/#first-scan">paketin
+kuvassa</a> on kaksi tunnettua koodia.</li>
+</ol>
+
+<h2 id="text">Teksti ei ole se, jota odotit</h2>
+<p>Vertailussa otetaan huomioon isot ja pienet kirjaimet, välilyönnit ja näkymättömät merkit:
+<code>STOCK-4827</code> ei ole sama kuin <code>stock-4827</code>. Verkko-osoite näytetään tekstinä, joten lue
+se ennen kuin avaat sen. Mikään paneeli ei avaa linkkiä itsestään.</p>
+
+<h2 id="errors">Virheilmoitukset</h2>
+<dl>
+<dt>”Koodia ei löytynyt.”</dt>
+<dd>Kuva avautui, mutta siitä ei tunnistettu koodia. Katso <a href="#scan-tips">vinkit yllä</a>.</dd>
+<dt>”Skannaus jäi kesken. Kokeile perusteellista tilaa.”</dt>
+<dd>Tälle tilalle varattu aika loppui. Valitse ”Perusteellinen” tai rajaa kuva koodin ympäriltä.</dd>
+<dt>”Kuva on yli 32 Mt.”</dt>
+<dd>Vie pienempi kuva tai vain se osa, jossa koodi on.</dd>
+<dt>”Salli tämän sivuston kuvien käyttö tai tallenna kuva ja vedä se tähän.”</dt>
+<dd>Sivusto ei anna laajennuksen hakea kuvaa. Tallenna kuva ja vedä se laajennuksen ikkunaan.</dd>
+<dt><code>qrscan</code> päättyy koodiin 1 tai 2</dt>
+<dd>0: ainakin yksi koodi löytyi. 1: kuvassa ei ole koodia. 2: tiedosto puuttuu, on vioittunut tai ei ole
+tuettu kuva. Päätteen englanninkielinen viesti kertoo syyn.</dd>
+</dl>
+
+<h2 id="canva">Canvassa</h2>
+<p>Etkö näe skannauspainiketta? Valitse yksi ainoa PNG- tai JPEG-kuva. Sovellus on vielä Canvan
+tarkistettavana, ja sen painikkeet ovat toistaiseksi englanniksi.
+<a href="/fi/skannaa-qr-koodi-canva/">Canva-opas</a> näyttää jokaisen vaiheen.</p>
+
+<h2 id="adobe-express">Adobe Expressissä</h2>
+<p>Lisäosa on vielä Adoben tarkistettavana. Jos sinulla on jo käyttöoikeus, avaa työ, siirry lisäosiin ja
+valitse <strong lang="en">QR Code Barcode Scanner</strong>. Paneeli käyttää Adobe Expressin kieltä, jos se on
+saatavilla.</p>
+<ol>
+<li>Kun haluat tarkistaa etiketin tai linkin, kirjoita täsmällinen arvo kohtaan ”Odotettu teksti”.</li>
+<li>Valitse ”Skannaa tämä sivu” tai ”Skannaa ensimmäiset 20 sivua”. Sivusta 21 alkaen avaa ja skannaa sivut
+yksi kerrallaan.</li>
+<li>Lue muoto ja teksti jokaisen sivun alta. Jos jokin koodi puuttuu usean sivun skannauksen jälkeen, avaa
+kyseinen sivu ja skannaa se erikseen: Adobe Express antaa joskus epätarkemman kuvan sivusta, jota ei ole vielä
+avattu.</li>
+</ol>
+<p>Lukija lukee sen, mikä näkyy näytöllä. Jos koodi on hyvin pieni tai osittain peitossa, valitse ”Skannaa
+kuvatiedosto” ja käytä alkuperäistä tiedostoa.</p>
+
+<h2 id="photoshop">Photoshopissa</h2>
+<p>Liitännäinen on kehitteillä ja vaatii Photoshop 25.0:n tai uudemman.</p>
+<ol>
+<li>”Skannaa dokumentti” lukee kaikki näkyvät tasot yhdessä eikä muuta asiakirjaa.</li>
+<li>”Skannaa valinta” lukee vain sen, mitä olet valinnut. Vapaamuotoisesta valinnasta luetaan sitä ympäröivä
+suorakulmio.</li>
+<li>Vertaa tuloksia kohtaan ”Odotettu teksti”. Kirjoita kirjan kannen ISBN ilman yhdysmerkkejä: viivakoodissa
+on vain 13 numeroa.</li>
+</ol>
+
+<h2 id="online">Lue tai luo koodi verkossa</h2>
+<p>Nämä QR Code AI:n sivut ovat suomeksi, eikä niitä varten tarvitse asentaa mitään.</p>
+<ul>
+<li>Lue kameralla tai kuvasta: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija">QR-koodinlukija</a> ja
+<a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija">viivakoodinlukija</a></li>
+<li>Lue puhelimella: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/app">QR-koodinlukijan sovellus</a>
+ja <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/app">viivakoodinlukijan sovellus</a></li>
+<li>Tee koodi kokeiluun: <a href="https://qrcode-ai.com/fi-FI/qr-koodi-generaattori">tee QR-koodi</a> ja
+<a href="https://qrcode-ai.com/fi-FI/viivakoodigeneraattori">tee viivakoodi</a></li>
+<li>Kuvalliset oppaat: <a href="https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations">QR-koodien
+integraatiot</a> ja <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations">viivakoodien
+integraatiot</a></li>
+</ul>
+
+<h2 id="issues">Kysy tai ilmoita ongelmasta</h2>
+<p>Katso, onko aiheesta jo puhuttu, ja avaa sitten uusi ilmoitus lukijan
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">ilmoituslistalla</a>
+GitHubissa (englanniksi). Kerro ohjelma tai paketti, sen versio ja käyttöjärjestelmäsi, mitä odotit ja mitä
+tapahtui.</p>
+<p>Ilmoitukset ovat julkisia. Liitä mukaan testikuva, jossa on keksittyjä tietoja, ja poista henkilötiedot
+kuvakaappauksista, tiedostonimistä ja raporteista.</p>
+
+<h2 id="security">Ilmoita tietoturvaongelmasta</h2>
+<p>Älä tee siitä julkista ilmoitusta. Noudata
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">tietoturvakäytäntöä</a>
+(englanniksi), jossa neuvotaan, miten lähetät ilmoituksen yksityisesti.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
