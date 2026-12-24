@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 여기서는 [`jq`](https://jqlang.org)로 결과에서 두 항목만 골랐습니다. `jq` 없이 `qrscan parcel.jpg`만 실행하면 사진 속 각 코드의 위치까지 담긴 전체 결과가 JSON으로 나옵니다. `qrscan parcel.jpg --pretty`는 읽기 쉬운 요약을 보여 줍니다.
 
-설치하지 않고 먼저 써 보고 싶다면 [데모 페이지](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/)(영어)를 열어 보세요. 같은 엔진이 브라우저 안에서 이미지를 읽습니다.
+설치하지 않고 먼저 써 보고 싶다면 [데모 페이지](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ko/)를 열어 보세요. 같은 엔진이 브라우저 안에서 이미지를 읽습니다.
 
 ## 사진으로 보는 예시
 

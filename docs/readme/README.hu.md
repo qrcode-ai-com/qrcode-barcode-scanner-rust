@@ -58,7 +58,7 @@ Egyetlen beolvasás mindkét kódot megadja: a QR-kódban lévő hivatkozást é
 
 Itt a [`jq`](https://jqlang.org) két mezőt választ ki a jelentésből. Nélküle a `qrscan parcel.jpg` a teljes jelentést írja ki JSON formátumban, minden kód helyével együtt, a `qrscan parcel.jpg --pretty` pedig könnyen olvasható összefoglalót ad.
 
-Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (angolul) ugyanezzel a motorral, a böngészőben olvassa be a képeit.
+Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hu/) ugyanezzel a motorral, a böngészőben olvassa be a képeit.
 
 ## Példák fényképeken
 

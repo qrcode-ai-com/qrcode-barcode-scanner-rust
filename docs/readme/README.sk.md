@@ -58,7 +58,7 @@ Jedno skenovanie vráti oba kódy: odkaz z QR kódu a kód tovaru z čiarového 
 
 [`jq`](https://jqlang.org) tu zo správy vyberá dve polia. Bez neho vypíše `qrscan parcel.jpg` celú správu vo formáte JSON aj s polohou každého kódu na fotke a `qrscan parcel.jpg --pretty` ukáže prehľadné zhrnutie.
 
-Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (po anglicky) číta vaše obrázky priamo v prehliadači tým istým jadrom.
+Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sk/) číta vaše obrázky priamo v prehliadači tým istým jadrom.
 
 ## Príklady na fotkách
 
@@ -295,6 +295,8 @@ Jadro vzniklo pre QR Code AI. Chcete niečo naskenovať hneď? Otvorte [online �
 Tento projekt kódy číta, ale nevytvára. Na to je [generátor QR kódov](https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d), kde kódu dáte vlastné logo a farby, a [generátor čiarových kódov](https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov) pre EAN-13, UPC-A, Code 128 alebo Data Matrix. Slovenské návody ukazujú, ako pridať [čítanie QR kódov](https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations) a [čítanie čiarových kódov](https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/integrations) do nástrojov, ktoré už používate. Všetko ostatné je na [qrcode-ai.com](https://qrcode-ai.com/sk-SK).
 
 ## Dokumentácia, pomoc a licencia
+
+Nájdete tu aj krátky návod v slovenčine: [ako načítať QR kód alebo čiarový kód z fotky](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sk).
 
 Podrobná dokumentácia je v angličtine: [príručka s cvičeniami](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [príkaz `qrscan`](../api/cli.mdx), stránky o [Node.js](../api/node.mdx), [prehliadači](../api/wasm.mdx), [Pythone](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) a [Ruste](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [správa pole po poli](../api/report.mdx) a [porovnanie s inými čítačkami](../comparison.mdx).
 

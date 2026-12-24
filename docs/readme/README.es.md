@@ -58,7 +58,7 @@ Una sola lectura da los dos códigos, el enlace del código QR y la referencia d
 
 [`jq`](https://jqlang.org) elige aquí dos campos del informe. Sin él, `qrscan parcel.jpg` escribe el informe completo en JSON, con la posición de cada código en la foto, y `qrscan parcel.jpg --pretty` muestra un resumen fácil de leer.
 
-Para probarlo sin instalar nada, esta [página de demostración](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (en inglés) lee tus imágenes en el navegador, con el mismo motor.
+Para probarlo sin instalar nada, esta [página de demostración](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/es/) lee tus imágenes en el navegador, con el mismo motor.
 
 ## Ejemplos con fotos
 

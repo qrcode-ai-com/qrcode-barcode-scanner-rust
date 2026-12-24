@@ -58,7 +58,7 @@ Vienas nuskaitymas grąžina abu kodus: QR kodo nuorodą ir brūkšninio kodo pr
 
 Čia [`jq`](https://jqlang.org) iš ataskaitos išrenka du laukus. Be jo `qrscan parcel.jpg` išveda visą ataskaitą JSON formatu su kiekvieno kodo vieta nuotraukoje, o `qrscan parcel.jpg --pretty` parodo lengvai skaitomą santrauką.
 
-Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (anglų kalba) nuskaito jūsų vaizdus tiesiai naršyklėje tuo pačiu varikliu.
+Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/lt/) nuskaito jūsų vaizdus tiesiai naršyklėje tuo pačiu varikliu.
 
 ## Pavyzdžiai su nuotraukomis
 
@@ -295,6 +295,8 @@ Variklis sukurtas svetainei QR Code AI. Jei norite ką nors nuskaityti dabar, at
 Šis projektas kodus nuskaito, bet jų nekuria. Tam galite [sukurti QR kodą](https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85) su savo logotipu ir spalvomis arba naudoti [brūkšninių kodų generatorių](https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius), kai reikia EAN-13, UPC-A, Code 128 ar Data Matrix. Vadovai lietuvių kalba rodo, kaip [QR kodų nuskaitymą](https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations) ir [brūkšninių kodų nuskaitymą](https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations) pridėti prie jau naudojamų įrankių. Visa kita rasite svetainėje [qrcode-ai.com](https://qrcode-ai.com/lt-LT).
 
 ## Dokumentacija, pagalba ir licencija
+
+Yra ir trumpas vadovas lietuvių kalba: [kaip nuskaityti QR ar brūkšninį kodą iš nuotraukos](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/lt).
 
 Išsami dokumentacija yra anglų kalba: [vadovas su pratimais](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [komanda `qrscan`](../api/cli.mdx), puslapiai apie [Node.js](../api/node.mdx), [naršyklę](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) ir [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [ataskaita laukas po lauko](../api/report.mdx) ir [palyginimas su kitais skaitytuvais](../comparison.mdx).
 

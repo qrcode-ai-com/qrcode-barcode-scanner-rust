@@ -51,11 +51,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "’n Heldergroen marktafel van bo af. Tussen lemmetjies, basiliekruid, aspersies, slaai en ’n radys is daar vyf kodes: ’n strepieskode op die lemmetjie se plakker, ’n QR-kode op ’n pesto-etiket, ’n Data Matrix op ’n rooi basiliekruidkaartjie, en op die strokie nog ’n strepieskode en ’n Aztec-kode.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Probeer die demo (in Engels)",
-        "note": " (in Engels)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/af/",
+        "lang": "af",
+        "menu": "Demo",
+        "button": "Probeer die demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -128,11 +128,11 @@
       "card": "/assets/card-id.jpg",
       "card_alt": "Paket warna toska dilihat dari atas, di antara rambutan dan manggis. Labelnya memuat QR code merah tua dan barcode STOCK-4827.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Coba demo (bahasa Inggris)",
-        "note": " (bahasa Inggris)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/id/",
+        "lang": "id",
+        "menu": "Demo",
+        "button": "Coba demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -205,11 +205,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Meja pasar hijau terang dilihat dari atas. Antara limau nipis, selasih, asparagus, salad dan sebiji lobak ada lima kod: kod bar pada pelekat limau, kod QR pada label pesto, Data Matrix pada kad selasih merah, serta satu lagi kod bar dan kod Aztec pada resit.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Cuba demo (dalam bahasa Inggeris)",
-        "note": " (dalam bahasa Inggeris)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ms/",
+        "lang": "ms",
+        "menu": "Demo",
+        "button": "Cuba demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -281,11 +281,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Una taula de mercat d’un verd viu vista des de dalt. Entre llimes, alfàbrega, espàrrecs, enciam i un rave hi ha cinc codis: un codi de barres a l’adhesiu de la llima, un codi QR a l’etiqueta del pesto, un Data Matrix en una targeta vermella d’alfàbrega i, al tiquet, un altre codi de barres i un codi Aztec.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Prova la demo (en anglès)",
-        "note": " (en anglès)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ca/",
+        "lang": "ca",
+        "menu": "Demo",
+        "button": "Prova la demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -357,11 +357,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Jasně zelený stůl na tržišti při pohledu shora. Mezi limetkami, bazalkou, chřestem, salátem a ředkvičkou je pět kódů: čárový kód na nálepce limetky, QR kód na etiketě pesta, Data Matrix na červené kartičce bazalky a na účtence další čárový kód a kód Aztec.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Vyzkoušet demo (anglicky)",
-        "note": " (anglicky)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/cs/",
+        "lang": "cs",
+        "menu": "Demo",
+        "button": "Vyzkoušet demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -434,11 +434,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Et knaldgrønt torvebord set oppefra. Mellem lime, basilikum, asparges, salat og en radise er der fem koder: en stregkode på limefrugternes klistermærke, en QR-kode på en etiket til pesto, en Data Matrix på et rødt kort med basilikum og endnu en stregkode og en Aztec-kode på en bon.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Prøv demoen (på engelsk)",
-        "note": " (på engelsk)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/da/",
+        "lang": "da",
+        "menu": "Demo",
+        "button": "Prøv demoen",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -761,11 +761,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Skærgrænt markaðsborð séð ofan frá. Innan um límónur, basilíku, aspas, salat og radísu eru fimm kóðar: strikamerki á límmiða límónunnar, QR-kóði á miða fyrir pestó, Data Matrix á rauðu basilíkuspjaldi og á kvittuninni annað strikamerki og Aztec-kóði.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Prufa (EN)",
-        "button": "Skoða prufuútgáfu (á ensku)",
-        "note": " (á ensku)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/is/",
+        "lang": "is",
+        "menu": "Prufa",
+        "button": "Skoða prufuútgáfu",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -870,11 +870,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Ryškiai žalias turgaus stalas iš viršaus. Tarp žaliųjų citrinų, bazilikų, smidrų, salotų ir ridikėlio matyti penki kodai: brūkšninis kodas ant žaliosios citrinos lipduko, QR kodas ant pesto etiketės, „Data Matrix“ ant raudonos bazilikų kortelės, dar vienas brūkšninis kodas ir „Aztec“ kodas ant kvito.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Išbandyti demonstraciją (anglų kalba)",
-        "note": " (anglų kalba)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/lt/",
+        "lang": "lt",
+        "menu": "Demo",
+        "button": "Išbandyti demonstraciją",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -946,11 +946,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Élénkzöld piaci asztal felülnézetből. A lime, a bazsalikom, a spárga, a saláta és egy retek között öt kód van: vonalkód a lime matricáján, QR-kód egy pesztó címkéjén, Data Matrix a bazsalikom piros kártyáján, valamint még egy vonalkód és egy Aztec-kód egy nyugtán.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demó (EN)",
-        "button": "Próbálja ki a demót (angolul)",
-        "note": " (angolul)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hu/",
+        "lang": "hu",
+        "menu": "Demó",
+        "button": "Próbálja ki a demót",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1023,11 +1023,11 @@
       "card": "/assets/card-nl.jpg",
       "card_alt": "Een paars pakket van bovenaf gezien, tussen pruimen en honing. Op het etiket staan een donkerblauwe QR-code en de barcode STOCK-4827.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Probeer de demo (Engels)",
-        "note": " (Engels)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nl/",
+        "lang": "nl",
+        "menu": "Demo",
+        "button": "Probeer de demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1100,11 +1100,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Et knallgrønt torgbord sett ovenfra. Mellom lime, basilikum, asparges, salat og en reddik er det fem koder: en strekkode på klistremerket til limefruktene, en QR-kode på en etikett for pesto, en Data Matrix på et rødt kort for basilikum, og enda en strekkode og en Aztec-kode på en kvittering.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Prøv demoen (på engelsk)",
-        "note": " (på engelsk)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nb/",
+        "lang": "nb",
+        "menu": "Demo",
+        "button": "Prøv demoen",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1177,11 +1177,11 @@
       "card": "/assets/card-pl.jpg",
       "card_alt": "Fioletowa paczka widziana z góry, wśród śliwek i miodu. Na etykiecie jest ciemnozielony kod QR i kod kreskowy STOCK-4827.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Wypróbuj demo (po angielsku)",
-        "note": " (po angielsku)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pl/",
+        "lang": "pl",
+        "menu": "Demo",
+        "button": "Wypróbuj demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1363,11 +1363,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Tarabă din piață, verde aprins, văzută de sus. Printre lime, busuioc, sparanghel, salată și o ridiche sunt cinci coduri: un cod de bare pe abțibildul de pe lime, un cod QR pe o etichetă de pesto, un Data Matrix pe un cartonaș roșu cu busuioc, încă un cod de bare și un cod Aztec pe un bon.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Încearcă demo-ul (în engleză)",
-        "note": " (în engleză)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ro/",
+        "lang": "ro",
+        "menu": "Demo",
+        "button": "Încearcă demo-ul",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1439,11 +1439,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Žiarivo zelený stôl na trhovisku pri pohľade zhora. Medzi limetkami, bazalkou, špargľou, šalátom a reďkovkou je päť kódov: čiarový kód na nálepke limetky, QR kód na etikete pesta, Data Matrix na červenej kartičke bazalky a na bločku ďalší čiarový kód a kód Aztec.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Vyskúšať demo (po anglicky)",
-        "note": " (po anglicky)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sk/",
+        "lang": "sk",
+        "menu": "Demo",
+        "button": "Vyskúšať demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1515,11 +1515,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Živo zelena tržnična miza, posneta od zgoraj. Med limetami, baziliko, šparglji, solato in redkvico je pet kod: črtna koda na nalepki limete, QR koda na etiketi za pesto, Data Matrix na rdeči kartici bazilike, na računu pa še ena črtna koda in koda Aztec.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Preizkusite demo (v angleščini)",
-        "note": " (v angleščini)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sl/",
+        "lang": "sl",
+        "menu": "Demo",
+        "button": "Preizkusite demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1591,11 +1591,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Jarkozelen pijačni sto snimljen odozgo. Između limete, bosiljka, špargli, salate i rotkvice ima pet kodova: bar-kod na nalepnici limete, QR kod na etiketi za pesto, Data Matrix na crvenoj kartici za bosiljak, a na računu još jedan bar-kod i kod Aztec.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Isprobajte demo (na engleskom)",
-        "note": " (na engleskom)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sr/",
+        "lang": "sr",
+        "menu": "Demo",
+        "button": "Isprobajte demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1667,11 +1667,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Kirkkaanvihreä toripöytä ylhäältä kuvattuna. Limettien, basilikan, parsan, salaatin ja retiisin joukossa on viisi koodia: viivakoodi limetin tarrassa, QR-koodi peston etiketissä, Data Matrix punaisessa basilikakortissa sekä toinen viivakoodi ja Aztec-koodi kuitissa.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Kokeile demoa (englanniksi)",
-        "note": " (englanniksi)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fi/",
+        "lang": "fi",
+        "menu": "Demo",
+        "button": "Kokeile demoa",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1744,11 +1744,11 @@
       "card": "/assets/card-sv.jpg",
       "card_alt": "Ett violett paket sett uppifrån, bland plommon och honung. På etiketten finns en mörkt vinröd QR-kod och streckkoden STOCK-4827.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Prova demon (på engelska)",
-        "note": " (på engelska)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sv/",
+        "lang": "sv",
+        "menu": "Demo",
+        "button": "Prova demon",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1820,11 +1820,11 @@
       "card": "/assets/card-vi.jpg",
       "card_alt": "Kiện hàng màu ngọc lam nhìn từ trên xuống, giữa chôm chôm và măng cụt. Nhãn có mã QR tím đậm và mã vạch STOCK-4827.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Bản thử (EN)",
-        "button": "Dùng thử (tiếng Anh)",
-        "note": " (tiếng Anh)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/vi/",
+        "lang": "vi",
+        "menu": "Bản thử",
+        "button": "Dùng thử",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1896,11 +1896,11 @@
       "card": "/assets/card-tr.jpg",
       "card_alt": "Turuncu bir kolinin üstten görünümü, çevresinde mandalinalar ve bademler var. Etiketinde lacivert bir QR kod ve STOCK-4827 barkodu görünüyor.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Demoyu deneyin (İngilizce)",
-        "note": " (İngilizce)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/tr/",
+        "lang": "tr",
+        "menu": "Demo",
+        "button": "Demoyu deneyin",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -1972,11 +1972,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Ένας καταπράσινος πάγκος λαϊκής από ψηλά. Ανάμεσα σε λάιμ, βασιλικό, σπαράγγια, μαρούλι και ένα ραπανάκι υπάρχουν πέντε κωδικοί: ένα barcode στο αυτοκόλλητο ενός λάιμ, ένα QR code σε ετικέτα πέστο, ένα Data Matrix σε κόκκινη κάρτα βασιλικού, ένα δεύτερο barcode και ένας κωδικός Aztec σε απόδειξη.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Demo (EN)",
-        "button": "Δοκιμάστε το demo (στα αγγλικά)",
-        "note": " (στα αγγλικά)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/el/",
+        "lang": "el",
+        "menu": "Demo",
+        "button": "Δοκιμάστε το demo",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2049,11 +2049,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Яркозелена пазарна маса, гледана отгоре. Сред лайм, босилек, аспержи, салата и репичка има пет кода: баркод на стикера на лайма, QR код на етикет за песто, Data Matrix на червена картичка за босилек, още един баркод и код Aztec на касова бележка.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Демо (EN)",
-        "button": "Опитайте демото (на английски)",
-        "note": " (на английски)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/bg/",
+        "lang": "bg",
+        "menu": "Демо",
+        "button": "Опитайте демото",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2125,11 +2125,11 @@
       "card": "/assets/card-ru.jpg",
       "card_alt": "Фиолетовая посылка, вид сверху, среди слив и мёда. На этикетке тёмный QR-код на голубом фоне и штрихкод STOCK-4827.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Демо (EN)",
-        "button": "Попробовать демо (на английском)",
-        "note": " (на английском)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ru/",
+        "lang": "ru",
+        "menu": "Демо",
+        "button": "Попробовать демо",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2202,11 +2202,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "Яскраво-зелений стіл на ринку, вигляд згори. Серед лаймів, базиліку, спаржі, салату й редиски видно п’ять кодів: штрихкод на наліпці лайма, QR-код на етикетці песто, Data Matrix на червоній картці з базиліком, ще один штрихкод і код Aztec на чеку.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "Демо (EN)",
-        "button": "Спробувати демо (англійською)",
-        "note": " (англійською)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/uk/",
+        "lang": "uk",
+        "menu": "Демо",
+        "button": "Спробувати демо",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2279,11 +2279,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "שולחן שוק בירוק עז, מבט מלמעלה. בין הליים, הבזיליקום, האספרגוס, החסה וצנונית אחת יש חמישה קודים: ברקוד על מדבקת הליים, קוד QR על תווית של פסטו, Data Matrix על כרטיס בזיליקום אדום, ועוד ברקוד וקוד Aztec על קבלה.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "הדגמה (EN)",
-        "button": "ניסיון ההדגמה (באנגלית)",
-        "note": " (באנגלית)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/he/",
+        "lang": "he",
+        "menu": "הדגמה",
+        "button": "ניסיון ההדגמה",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2356,11 +2356,11 @@
       "card": "/assets/card-ar.jpg",
       "card_alt": "طرد وردي من الأعلى، حوله حبات تمر وبراعم ورد. على الملصق رمز QR أخضر داكن والباركود STOCK-4827.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "تجربة (EN)",
-        "button": "جرّب النسخة التجريبية (بالإنجليزية)",
-        "note": " (بالإنجليزية)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ar/",
+        "lang": "ar",
+        "menu": "تجربة",
+        "button": "جرّب النسخة التجريبية",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2432,11 +2432,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "ऊपर से दिखती चटक हरी बाज़ार की मेज़। नींबू, तुलसी, शतावरी, सलाद पत्ते और एक मूली के बीच पाँच कोड हैं: नींबू के स्टिकर पर बारकोड, पेस्टो के लेबल पर क्यूआर कोड, तुलसी के लाल कार्ड पर Data Matrix, और रसीद पर एक और बारकोड व एक Aztec कोड।",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "डेमो (EN)",
-        "button": "डेमो आज़माएँ (अंग्रेज़ी में)",
-        "note": " (अंग्रेज़ी में)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hi/",
+        "lang": "hi",
+        "menu": "डेमो",
+        "button": "डेमो आज़माएँ",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2509,11 +2509,11 @@
       "card": "/assets/card.jpg",
       "card_alt": "மேலிருந்து எடுத்த, பளிச்சென்ற பச்சை நிறச் சந்தை மேசை. எலுமிச்சை, துளசி, அஸ்பாரகஸ், கீரை, முள்ளங்கி நடுவே ஐந்து குறியீடுகள்: பச்சை எலுமிச்சை ஸ்டிக்கரில் பார்கோடு, பெஸ்டோ லேபிளில் QR குறியீடு, சிவப்பு துளசி அட்டையில் Data Matrix, ரசீதில் இன்னொரு பார்கோடும் Aztec குறியீடும்.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "டெமோ (EN)",
-        "button": "டெமோவைப் பாருங்கள் (ஆங்கிலத்தில்)",
-        "note": " (ஆங்கிலத்தில்)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ta/",
+        "lang": "ta",
+        "menu": "டெமோ",
+        "button": "டெமோவைப் பாருங்கள்",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2586,11 +2586,11 @@
       "card": "/assets/card-th.jpg",
       "card_alt": "กล่องพัสดุสีเขียวน้ำทะเลมองจากด้านบน ท่ามกลางเงาะและมังคุด ฉลากมีคิวอาร์โค้ดสีน้ำตาลเข้มและบาร์โค้ด STOCK-4827",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "เดโม (EN)",
-        "button": "ลองเดโม (ภาษาอังกฤษ)",
-        "note": " (ภาษาอังกฤษ)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/th/",
+        "lang": "th",
+        "menu": "เดโม",
+        "button": "ลองเดโม",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2663,11 +2663,11 @@
       "card": "/assets/card-ko.jpg",
       "card_alt": "위에서 본 연둣빛 택배 상자. 주위에 단감과 찻잎 통이 있고, 라벨에 짙은 갈색 QR코드와 STOCK-4827 바코드가 있다.",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "데모 (EN)",
-        "button": "데모 써 보기 (영어)",
-        "note": " (영어)"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ko/",
+        "lang": "ko",
+        "menu": "데모",
+        "button": "데모 써 보기",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2773,11 +2773,11 @@
       "card": "/assets/card-zh-cn.jpg",
       "card_alt": "俯拍的灰绿色包裹，四周是甜柿和一罐茶叶。标签上有深红色二维码和条形码 STOCK-4827。",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "试用 (EN)",
-        "button": "在线试用（英文）",
-        "note": "（英文）"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-cn/",
+        "lang": "zh-CN",
+        "menu": "试用",
+        "button": "在线试用",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -2850,11 +2850,11 @@
       "card": "/assets/card-zh-tw.jpg",
       "card_alt": "從上方看的灰綠色包裹，四周是甜柿和一罐茶葉。標籤上有深綠色 QR Code 和條碼 STOCK-4827。",
       "demo": {
-        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
-        "lang": "en",
-        "menu": "試用 (EN)",
-        "button": "線上試用（英文）",
-        "note": "（英文）"
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-tw/",
+        "lang": "zh-TW",
+        "menu": "試用",
+        "button": "線上試用",
+        "note": ""
       },
       "python_docs": {
         "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
@@ -5894,6 +5894,19 @@
     "https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations": "Index of the QR code guides. HTTP 200 and canonical URL checked on 23 December 2026.",
     "https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations": "Index of the barcode guides. HTTP 200 and canonical URL checked on 23 December 2026.",
     "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner": "The install guide on GitBook. HTTP 200, indexable, read on 22 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ta": "The Tamil page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/af": "The Afrikaans page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/is": "The Icelandic page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ca": "The Catalan page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sr": "The Serbian page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sl": "The Slovenian page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sk": "The Slovak page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/lt": "The Lithuanian page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ms": "The Malay page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/bg": "The Bulgarian page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/nb": "The Norwegian page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/fi": "The Finnish page of the guide on GitBook. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/da": "The Danish page of the guide on GitBook. HTTP 200, read on 24 December 2026",
     "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/hi": "The Hindi page of the guide on GitBook. HTTP 200, read on 24 December 2026",
     "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/cs": "The Czech page of the guide on GitBook. HTTP 200, read on 24 December 2026",
     "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/el": "The Greek page of the guide on GitBook. HTTP 200, read on 24 December 2026",

@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 Тук [`jq`](https://jqlang.org) избира две полета от отчета. Без него `qrscan parcel.jpg` извежда целия отчет във формат JSON с мястото на всеки код в снимката, а `qrscan parcel.jpg --pretty` показва обобщение, което се чете лесно.
 
-Искате ли да опитате без инсталиране? Тази [демонстрационна страница](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (на английски) чете Вашите изображения направо в браузъра със същия двигател.
+Искате ли да опитате без инсталиране? Тази [демонстрационна страница](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/bg/) чете Вашите изображения направо в браузъра със същия двигател.
 
 ## Примери със снимки
 
@@ -295,6 +295,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 Този проект чете кодове, но не ги създава. За това можете да [създадете QR код](https://qrcode-ai.com/bg-BG/%D1%81%D1%8A%D0%B7%D0%B4%D0%B0%D0%B9%D1%82%D0%B5-qr-%D0%BA%D0%BE%D0%B4) със свое лого и цветове или да използвате [генератора на баркодове](https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80) за EAN-13, UPC-A, Code 128 или Data Matrix. Ръководства на български показват как да добавите [четене на QR кодове](https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations) и [четене на баркодове](https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations) към инструментите, които вече използвате. Всичко останало е на [qrcode-ai.com](https://qrcode-ai.com/bg-BG).
 
 ## Документация, помощ и лиценз
+
+Има и кратко ръководство на български: [сканиране на QR код или баркод от снимка](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/bg).
 
 Подробната документация е на английски: [ръководството с упражнения](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [командата `qrscan`](../api/cli.mdx), страниците за [Node.js](../api/node.mdx), [браузъра](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) и [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [отчетът поле по поле](../api/report.mdx) и [сравнението с други скенери](../comparison.mdx).
 

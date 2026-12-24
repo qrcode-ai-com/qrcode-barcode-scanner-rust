@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ในตัวอย่างนี้ [`jq`](https://jqlang.org) เลือกข้อมูลสองส่วนออกมาจากรายงาน ถ้าไม่ใช้ `jq` คำสั่ง `qrscan parcel.jpg` จะเขียนรายงานทั้งหมดเป็น JSON พร้อมตำแหน่งของแต่ละโค้ดในรูป ส่วน `qrscan parcel.jpg --pretty` จะแสดงสรุปที่อ่านง่าย
 
-อยากลองโดยไม่ต้องติดตั้งอะไรเลย [หน้าทดลองใช้](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (ภาษาอังกฤษ) อ่านภาพของคุณในเบราว์เซอร์ด้วยเอนจินตัวเดียวกัน
+อยากลองโดยไม่ต้องติดตั้งอะไรเลย [หน้าทดลองใช้](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/th/) อ่านภาพของคุณในเบราว์เซอร์ด้วยเอนจินตัวเดียวกัน
 
 ## ตัวอย่างจากภาพถ่าย
 

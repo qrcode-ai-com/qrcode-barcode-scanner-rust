@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 இங்கே [`jq`](https://jqlang.org) அறிக்கையிலிருந்து இரண்டு புலங்களைத் தேர்ந்தெடுக்கிறது. அது இல்லாமல் `qrscan parcel.jpg` முழு அறிக்கையையும் JSON வடிவில் எழுதும், புகைப்படத்தில் ஒவ்வொரு குறியீடும் எங்கே உள்ளது என்பதும் அதில் இருக்கும். `qrscan parcel.jpg --pretty` எளிதில் படிக்கக்கூடிய சுருக்கத்தைக் காட்டும்.
 
-எதையும் நிறுவாமல் முயன்று பார்க்க வேண்டுமா? இந்த [செயல்விளக்கப் பக்கம்](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (ஆங்கிலத்தில்) அதே இயந்திரத்தைக் கொண்டு உங்கள் படங்களை உலாவியிலேயே படிக்கும்.
+எதையும் நிறுவாமல் முயன்று பார்க்க வேண்டுமா? இந்த [செயல்விளக்கப் பக்கம்](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ta/) அதே இயந்திரத்தைக் கொண்டு உங்கள் படங்களை உலாவியிலேயே படிக்கும்.
 
 ## புகைப்படங்களில் எடுத்துக்காட்டுகள்
 
@@ -295,6 +295,8 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 இந்தத் திட்டம் குறியீடுகளைப் படிக்கும், உருவாக்காது. அதற்கு உங்கள் லோகோ மற்றும் நிறங்களுடன் [QR குறியீட்டை உருவாக்கலாம்](https://qrcode-ai.com/ta-IN/qr-code-generator), அல்லது EAN-13, UPC-A, Code 128, Data Matrix ஆகியவற்றுக்கு [பார்கோடு உருவாக்கியைப்](https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%9C%E0%AF%86%E0%AE%A9%E0%AE%B0%E0%AF%87%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B0%E0%AF%8D) பயன்படுத்தலாம். நீங்கள் ஏற்கெனவே பயன்படுத்தும் கருவிகளில் [QR குறியீடு படிப்பதை](https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations) அல்லது [பார்கோடு படிப்பதை](https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations) எப்படிச் சேர்ப்பது என்று தமிழ் வழிகாட்டிகள் விளக்குகின்றன. மற்ற எல்லாம் [qrcode-ai.com](https://qrcode-ai.com/ta-IN) தளத்தில் உள்ளன.
 
 ## ஆவணங்கள், உதவி, உரிமம்
+
+தமிழில் ஒரு சுருக்கமான வழிகாட்டியும் உள்ளது: [புகைப்படத்தில் உள்ள QR கோடு அல்லது பார்கோடை ஸ்கேன் செய்வது](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ta).
 
 விரிவான ஆவணங்கள் ஆங்கிலத்தில் உள்ளன: [பயிற்சிகளுடன் கூடிய வழிகாட்டி](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [`qrscan` கட்டளை](../api/cli.mdx), [Node.js](../api/node.mdx), [உலாவி](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/), [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) பற்றிய பக்கங்கள், [அறிக்கையின் ஒவ்வொரு புலமும்](../api/report.mdx), [பிற ஸ்கேனர்களுடன் ஒப்பீடு](../comparison.mdx).
 

@@ -58,7 +58,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 Her henter [`jq`](https://jqlang.org) to felter ut av rapporten. Uten den skriver `qrscan parcel.jpg` hele rapporten som JSON, med plasseringen til hver kode i fotoet, og `qrscan parcel.jpg --pretty` viser et lettlest sammendrag.
 
-Vil du prøve uten å installere noe? Denne [demosiden](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (på engelsk) leser bildene dine rett i nettleseren med den samme motoren.
+Vil du prøve uten å installere noe? Denne [demosiden](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nb/) leser bildene dine rett i nettleseren med den samme motoren.
 
 ## Eksempler på foto
 
@@ -295,6 +295,8 @@ Motoren ble skrevet for QR Code AI. Vil du skanne noe med en gang, åpner du [QR
 Dette prosjektet leser koder, det lager dem ikke. Til det kan du [lage en QR-kode](https://qrcode-ai.com/no-NO/lag-qr-kode) med din egen logo og dine egne farger, eller bruke [strekkodegeneratoren](https://qrcode-ai.com/no-NO/strekkodegenerator) for EAN-13, UPC-A, Code 128 eller Data Matrix. Norske veiledninger viser hvordan du legger til [lesing av QR-koder](https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations) og [lesing av strekkoder](https://qrcode-ai.com/no-NO/strekkodeleser/integrations) i verktøyene du allerede bruker. Alt annet finner du på [qrcode-ai.com](https://qrcode-ai.com/no-NO).
 
 ## Dokumentasjon, hjelp og lisens
+
+Det finnes også en kort veiledning på norsk: [skann en QR-kode eller strekkode fra et bilde](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/nb).
 
 Den detaljerte dokumentasjonen er på engelsk: [veiledningen med øvelser](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [kommandoen `qrscan`](../api/cli.mdx), sidene om [Node.js](../api/node.mdx), [nettleseren](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) og [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [rapporten felt for felt](../api/report.mdx) og [sammenligningen med andre skannere](../comparison.mdx).
 

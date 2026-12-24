@@ -58,7 +58,7 @@ Eno skeniranje vrne obe kodi: povezavo iz kode QR in šifro artikla iz črtne ko
 
 Tu [`jq`](https://jqlang.org) iz poročila izbere dve polji. Brez njega `qrscan parcel.jpg` izpiše celotno poročilo v zapisu JSON s položajem vsake kode na fotografiji, `qrscan parcel.jpg --pretty` pa pokaže povzetek, ki ga je lahko brati.
 
-Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (v angleščini) bere vaše slike kar v brskalniku z istim pogonom.
+Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sl/) bere vaše slike kar v brskalniku z istim pogonom.
 
 ## Primeri na fotografijah
 
@@ -295,6 +295,8 @@ Pogon je nastal za QR Code AI. Bi radi kaj skenirali takoj? Odprite [spletni bra
 Ta projekt kode bere, ne ustvarja pa jih. Za to lahko [ustvarite kodo QR](https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo) s svojim logotipom in barvami ali uporabite [generator črtnih kod](https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod) za EAN-13, UPC-A, Code 128 ali Data Matrix. Slovenski vodniki pokažejo, kako orodjem, ki jih že uporabljate, dodate [branje kod QR](https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations) in [branje črtnih kod](https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations). Vse drugo je na [qrcode-ai.com](https://qrcode-ai.com/sl-SI).
 
 ## Dokumentacija, pomoč in licenca
+
+Na voljo je tudi kratek vodnik v slovenščini: [skeniranje QR kode ali črtne kode s fotografije](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sl).
 
 Podrobna dokumentacija je v angleščini: [vodnik z vajami](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [ukaz `qrscan`](../api/cli.mdx), strani o [Node.js](../api/node.mdx), [brskalniku](../api/wasm.mdx), [Pythonu](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) in [Rustu](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [poročilo polje za poljem](../api/report.mdx) in [primerjava z drugimi bralniki](../comparison.mdx).
 

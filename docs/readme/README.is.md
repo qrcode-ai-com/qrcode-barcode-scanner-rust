@@ -58,7 +58,7 @@ Ein skönnun skilar báðum kóðunum: tenglinum úr QR-kóðanum og vörunúmer
 
 Hér velur [`jq`](https://jqlang.org) tvo reiti úr skýrslunni. Án þess skrifar `qrscan parcel.jpg` alla skýrsluna sem JSON, með staðsetningu hvers kóða á myndinni, og `qrscan parcel.jpg --pretty` sýnir samantekt sem er auðvelt að lesa.
 
-Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (á ensku) les myndirnar þínar beint í vafranum með sömu vél.
+Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/is/) les myndirnar þínar beint í vafranum með sömu vél.
 
 ## Dæmi á ljósmyndum
 
@@ -295,6 +295,8 @@ Vélin var skrifuð fyrir QR Code AI. Ef þú vilt skanna eitthvað strax skaltu
 Þetta verkefni les kóða en býr þá ekki til. Til þess geturðu [búið til QR-kóða](https://qrcode-ai.com/is-IS/qr-code-generator) með þínu eigin merki og litum eða notað [strikamerkjagerðina](https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki) fyrir EAN-13, UPC-A, Code 128 eða Data Matrix. Íslenskar leiðbeiningar sýna hvernig þú bætir [lestri QR-kóða](https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations) og [lestri strikamerkja](https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations) við verkfærin sem þú notar nú þegar. Allt annað er á [qrcode-ai.com](https://qrcode-ai.com/is-IS).
 
 ## Skjöl, hjálp og leyfi
+
+Einnig er til stuttur leiðarvísir á íslensku: [að skanna QR-kóða eða strikamerki af mynd](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/is).
 
 Ítarlegu skjölin eru á ensku: [handbókin með æfingum](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner), [skipunin `qrscan`](../api/cli.mdx), síðurnar um [Node.js](../api/node.mdx), [vafrann](../api/wasm.mdx), [Python](https://qrcode-barcode-scanner.readthedocs.io/en/latest/) og [Rust](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/), [skýrslan reit fyrir reit](../api/report.mdx) og [samanburður við aðra skanna](../comparison.mdx).
 

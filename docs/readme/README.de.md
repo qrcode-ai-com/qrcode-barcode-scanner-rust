@@ -58,7 +58,7 @@ Ein Scan liefert beide Codes, den Link aus dem QR-Code und die Artikelnummer aus
 
 [`jq`](https://jqlang.org) wählt hier zwei Felder des Berichts aus. Ohne `jq` schreibt `qrscan parcel.jpg` den ganzen Bericht als JSON, mit der Position jedes Codes im Foto. `qrscan parcel.jpg --pretty` zeigt eine lesbare Zusammenfassung.
 
-Ausprobieren geht auch ohne Installation: Diese [Demoseite](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) (auf Englisch) liest deine Bilder im Browser, mit derselben Engine.
+Ausprobieren geht auch ohne Installation: Diese [Demoseite](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/de/) liest deine Bilder im Browser, mit derselben Engine.
 
 ## Beispiele auf Fotos
 
