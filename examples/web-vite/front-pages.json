@@ -1,4 +1,10 @@
 {
+ "af": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.af.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.af.md#formate-wat-gelees-word",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.af.md#vrae-wat-dikwels-gevra-word",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.af.md#opdragreël"
+ },
  "ar": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md",
   "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md#الأنواع-التي-يقرؤها",
@@ -191,6 +197,12 @@
   "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md#vanliga-frågor",
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.sv.md#kommandoraden",
   "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sv"
+ },
+ "ta": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ta.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ta.md#படிக்கக்கூடிய-வடிவங்கள்",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ta.md#அடிக்கடி-கேட்கப்படும்-கேள்விகள்",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ta.md#கட்டளை-வரி"
  },
  "th": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.th.md",

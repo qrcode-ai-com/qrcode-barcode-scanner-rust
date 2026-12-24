@@ -25,7 +25,7 @@ import { join } from 'node:path';
 // In the order of the menu, which is that of the first lines of README.md: the twelve languages it
 // shows, then those it folds under "More languages", by name. English is the model.
 const SHOWN = ['en', 'fr', 'de', 'es', 'pt-BR', 'it', 'id', 'ja', 'ko', 'zh-CN', 'ru', 'ar'];
-const FOLDED = ['ms', 'ca', 'cs', 'da', 'is', 'lt', 'hu', 'nl', 'nb', 'pl', 'ro', 'sk', 'sl', 'sr', 'fi', 'sv', 'vi', 'tr', 'el', 'bg', 'uk', 'he', 'hi', 'th', 'zh-TW'];
+const FOLDED = ['af', 'ms', 'ca', 'cs', 'da', 'is', 'lt', 'hu', 'nl', 'nb', 'pl', 'ro', 'sk', 'sl', 'sr', 'fi', 'sv', 'vi', 'tr', 'el', 'bg', 'uk', 'he', 'hi', 'ta', 'th', 'zh-TW'];
 const LANGUAGES = [...SHOWN, ...FOLDED];
 const SITE = 'https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/';
 // The pages of QR Code AI that a page in any language links.
@@ -214,6 +214,8 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
     // the name of each assistant alone.
     assistants: () => {
       const question = encodeURIComponent(prompt()).replace(/[!'()*]/g, (letter) => `%${letter.charCodeAt(0).toString(16).toUpperCase()}`);
+      // Some servers refuse a longer address, and a letter of Tamil or Thai takes nine characters in one.
+      if (question.length > 7950) throw new Error(`texts/${language.tag}.json: ask.prompt takes ${question.length} characters in an address, and an assistant opens with at most 7950`);
       const row = ([name, badge, width, address, asks]) => {
         const href = `href="${address}${asks ? question : ''}"`;
         return language.tag === 'en'

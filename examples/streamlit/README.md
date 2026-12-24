@@ -38,6 +38,7 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 | 简体中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-cn> |
 | Русский | <https://qrcode-barcode-scanner.streamlit.app/?lang=ru> |
 | العربية | <https://qrcode-barcode-scanner.streamlit.app/?lang=ar> |
+| Afrikaans | <https://qrcode-barcode-scanner.streamlit.app/?lang=af> |
 | Bahasa Melayu | <https://qrcode-barcode-scanner.streamlit.app/?lang=ms> |
 | Català | <https://qrcode-barcode-scanner.streamlit.app/?lang=ca> |
 | Čeština | <https://qrcode-barcode-scanner.streamlit.app/?lang=cs> |
@@ -61,6 +62,7 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 | Українська | <https://qrcode-barcode-scanner.streamlit.app/?lang=uk> |
 | עברית | <https://qrcode-barcode-scanner.streamlit.app/?lang=he> |
 | हिन्दी | <https://qrcode-barcode-scanner.streamlit.app/?lang=hi> |
+| தமிழ் | <https://qrcode-barcode-scanner.streamlit.app/?lang=ta> |
 | ไทย | <https://qrcode-barcode-scanner.streamlit.app/?lang=th> |
 | 繁體中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-tw> |
 
