@@ -44,10 +44,11 @@ LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deut
              ('es', 'Español', 'es-ES'), ('pt-BR', 'Português (Brasil)', 'pt-BR'), ('it', 'Italiano', 'it-IT'),
              ('id', 'Bahasa Indonesia', 'id-ID'), ('ja', '日本語', 'ja-JP'), ('ko', '한국어', 'ko-KR'),
              ('zh-CN', '简体中文', 'zh-CN'), ('ru', 'Русский', 'ru-RU'), ('ar', 'العربية', 'ar-AE'),
-             ('cs', 'Čeština', 'cs-CZ'), ('da', 'Dansk', 'da-DK'), ('hu', 'Magyar', 'hu-HU'),
-             ('nl', 'Nederlands', 'nl-NL'), ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'),
-             ('fi', 'Suomi', 'fi-FI'), ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'),
-             ('tr', 'Türkçe', 'tr-TR'), ('el', 'Ελληνικά', 'el-GR'), ('uk', 'Українська', 'uk-UA'),
+             ('ms', 'Bahasa Melayu', 'ms-MY'), ('cs', 'Čeština', 'cs-CZ'), ('da', 'Dansk', 'da-DK'),
+             ('hu', 'Magyar', 'hu-HU'), ('nl', 'Nederlands', 'nl-NL'), ('nb', 'Norsk bokmål', 'no-NO'),
+             ('pl', 'Polski', 'pl-PL'), ('ro', 'Română', 'ro-RO'), ('fi', 'Suomi', 'fi-FI'),
+             ('sv', 'Svenska', 'sv-SE'), ('vi', 'Tiếng Việt', 'vi-VN'), ('tr', 'Türkçe', 'tr-TR'),
+             ('el', 'Ελληνικά', 'el-GR'), ('bg', 'Български', 'bg-BG'), ('uk', 'Українська', 'uk-UA'),
              ('he', 'עברית', 'he-IL'), ('hi', 'हिन्दी', 'hi-IN'), ('th', 'ไทย', 'th-TH'), ('zh-TW', '繁體中文', 'zh-TW'))
 RIGHT_TO_LEFT = ('ar', 'he')
 # The READMEs that publish a command: the front page, then the page of each package.
@@ -223,12 +224,14 @@ def sentences(text):
     text = INLINE.sub(' ', FENCE.sub('\n', text))
     text = '\n'.join([*ALT.findall(text), re.sub(r'<br>|</p>|</td>', '\n', text)])
     text = re.sub(r'<[^>]*>', '', MARKDOWN_LINK.sub(' ', text))
-    return [' '.join(part.split()) for part in re.split(r'\n|\|| · |(?<=[.!?:。])\s+', html.unescape(text)) if part.strip()]
+    parts = re.split(r'\n|\||[ \xa0]· |(?<=[.!?:。])\s+', html.unescape(text))
+    return [' '.join(part.split()) for part in parts if part.strip()]
 
 
 def check_english(code, text, texts):
     # A list of formats is the same in every language: a shared line needs a common word to count.
     english = {part for part in sentences(texts['README.md']) if re.search(r' [a-z]{3,}', part)}
+    english -= {name for _, name, _ in LANGUAGES}
     problems = []
     for part in sentences(text):
         words = set(re.findall(r'(?<!\w)[a-z]+(?![\w’\'])', part.lower())) - SHARED.get(code, set())
