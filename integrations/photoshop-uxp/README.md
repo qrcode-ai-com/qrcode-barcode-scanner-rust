@@ -9,7 +9,7 @@
 
 # QR Code & Barcode Scanner · Photoshop plugin 0.1.6
 
-A Photoshop plugin that reads the QR codes and barcodes in your document. Click Scan the document, Scan the selection or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.1 runs inside the plugin's panel, on your computer: the document is not sent anywhere, and a decoded link is never opened for you.
+A Photoshop plugin that reads the QR codes and barcodes in your document. Click Scan the document, Scan the selection or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.2 runs inside the plugin's panel, on your computer: the document is not sent anywhere, and a decoded link is never opened for you.
 
 Version 0.1.6 is built and tested in this folder with a stand-in for Photoshop. It has not been run in Photoshop yet, and it is not in the Creative Cloud Marketplace. Until it is, a developer can load a build of this folder with Adobe's UXP Developer Tool, as shown below. Read [WebAssembly in Photoshop](#webassembly-in-photoshop) first: Adobe does not officially support WebAssembly in plugins.
 
@@ -120,7 +120,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-The build checks that the installed scanner package is version 0.14.1 under `MIT AND Apache-2.0`, that it ships its `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE`, and that its WebAssembly module has the pinned SHA-256, then writes the plugin folder `dist/`, the same files in `build/qrcode-barcode-scanner-photoshop-0.1.6.zip`, and `build/build-receipt.json`.
+The build checks that the installed scanner package is version 0.14.2 under `MIT AND Apache-2.0`, that it ships its `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE`, and that its WebAssembly module has the pinned SHA-256, then writes the plugin folder `dist/`, the same files in `build/qrcode-barcode-scanner-photoshop-0.1.6.zip`, and `build/build-receipt.json`.
 
 Then, as Adobe's [UXP Developer Tool guide](https://github.com/adobedocs/uxp-photoshop/blob/main/src/pages/guides/devtool/plugin-workflows.md) describes: start Photoshop, enable Developer Mode when the UXP Developer Tool asks for it, click **Add Plugin** and choose `dist/manifest.json`, then choose **Load** in the plugin's **•••** menu. The panel opens in Photoshop. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you share a build.
 
@@ -198,7 +198,7 @@ The picture is a recorded scan of a parcel that holds a QR code and a Code 128 b
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The WebAssembly module of engine 0.14.1 reads these 20 formats, and codes of different formats in one image come back in one report.
+The WebAssembly module of engine 0.14.2 reads these 20 formats, and codes of different formats in one image come back in one report.
 
 - QR: QR Code, Micro QR Code, rectangular Micro QR Code (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
@@ -242,7 +242,7 @@ The stand-ins in `test/uxp-panel.mjs` and `test/unit.test.mjs` provide the parts
 
 ## License of the plugin
 
-The plugin's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The built plugin also holds engine 0.14.1, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, so the plugin as a whole is distributed under `MIT AND Apache-2.0`; it holds no Adobe code. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1, prepared with the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under AGPL-3.0-or-later, were never submitted. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part.
+The plugin's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The built plugin also holds engine 0.14.2, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, so the plugin as a whole is distributed under `MIT AND Apache-2.0`; it holds no Adobe code. The engine's search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in `THIRD-PARTY.md`. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1, prepared with the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under AGPL-3.0-or-later, were never submitted. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

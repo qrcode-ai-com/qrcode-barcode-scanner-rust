@@ -1,8 +1,8 @@
 // QR Code & Barcode Scanner, browser image demo for CodePen. MIT License.
 //
 // This file is glue only. The scanner engine is the published npm package
-// @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1, loaded from jsDelivr at that exact version
-// and licensed MIT AND Apache-2.0, with the GS1 NOTICE (source: tag v0.14.1 of
+// @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.2, loaded from jsDelivr at that exact version
+// and licensed MIT AND Apache-2.0, with the GS1 NOTICE (source: tag v0.14.2 of
 // https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust). Nothing of the engine is copied
 // here. The page fetches the WebAssembly module itself, refuses it unless its SHA-256 is the
 // pinned one, and hands those verified bytes to the package's own loader, in a module worker
@@ -21,10 +21,10 @@
   if (window.qrscanCodepenDemo) return;
   window.qrscanCodepenDemo = true;
 
-  const PACKAGE_URL = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
+  const PACKAGE_URL = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2/';
   const LOADER_URL = `${PACKAGE_URL}auto.js`;
-  // wasm.sha256 of the package's build-info.json at 0.14.1.
-  const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+  // wasm.sha256 of the package's build-info.json at 0.14.2.
+  const WASM_SHA256 = 'a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a';
   // The pictures of the gallery, on the site of this project, which lets a page on another site read
   // them. The folder carries its date and its files never change. index.html holds the SHA-256 of
   // each picture, and the page scans no other bytes.

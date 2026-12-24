@@ -3,7 +3,9 @@
 First-party scanner source is licensed under MIT. Two isolated parts of its rxing
 adapter derive from rxing 0.9.3 (`rxing-core/rxing`), a Rust port of ZXing, and
 retain their original Apache-2.0 copyright and license notices. The Apache
-license is included as `LICENSE-APACHE-2.0`. The GS1 validator uses Apache-2.0
+license is included as `LICENSE-APACHE-2.0`. The search for QR Code grids
+derives from rqrr, a Rust port of quirc, and retains their MIT and ISC notices
+([QR Code grid search](#qr-code-grid-search)). The GS1 validator uses Apache-2.0
 data and code of GS1 AISBL ([GS1 Barcode Syntax Dictionary](#gs1-barcode-syntax-dictionary)).
 
 The upstream repository is <https://github.com/rxing-core/rxing>.
@@ -56,6 +58,68 @@ of the file:
 Remove this local copy when an upstream release preserves equal linear copies
 and stable reads through the scanner's adapter and its occurrence tests.
 
+## QR Code grid search
+
+`src/engine/qr_grids.rs` derives from rqrr 0.11.0
+(<https://github.com/WanzenBug/rqrr>, `src/detect.rs`, `src/geometry.rs`,
+`src/prepare.rs` and `src/identify/`), a Rust port of quirc
+(<https://github.com/dlbeer/quirc>). It finds the grids; rqrr, a dependency,
+still decodes them. The local modifications are documented at the top of the
+file: the search for an alignment pattern stays in the image, a region is
+flooded once, the work on one image is bounded, and a perspective that has no
+answer gives no grid. The tests hold its grids to rqrr's own, module for
+module.
+
+Remove this local copy when an upstream release bounds that search and passes
+those tests.
+
+rqrr is licensed under (MIT OR Apache-2.0) AND ISC. Its notices:
+
+```text
+Copyright 2019 Moritz Wanzenböck <moritz@wanzenbug.xyz>
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject
+to the following conditions:
+
+The above copyright notice and this permission notice shall be included
+in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+```text
+quirc -- QR-code recognition library
+Copyright (C) 2010-2012 Daniel Beer <dlbeer@gmail.com>
+
+ISC License
+===========
+
+Permission to use, copy, modify, and/or distribute this software for
+any purpose with or without fee is hereby granted, provided that the
+above copyright notice and this permission notice appear in all
+copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL
+WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL
+DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR
+PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+```
+
 ## GS1 Barcode Syntax Dictionary
 
 The GS1 element-string validator is the crate `qrcode-ai-gs1`, which the scanner
@@ -83,6 +147,7 @@ qualifiers and data attributes from the dictionary.
 The compiled library, and so every binary and package built from the scanner,
 contains the dictionary table, the linters and their messages.
 
-This notice applies to the copied reader source and to the GS1 material above.
+This notice applies to the copied reader and search source and to the GS1
+material above.
 It does not change the license of the scanner or infer licensing terms for a
 consuming application.

@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.14.1.json"
+manifest = "v0.14.2.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -283,7 +283,7 @@ paths = [
 ]
 
 [[file]]
-held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
@@ -424,7 +424,7 @@ paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 
 [[line]]
-held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
 match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
 

@@ -164,7 +164,7 @@ npm ci --omit=dev --ignore-scripts
 node server.mjs
 ```
 
-The one dependency is the scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.1, with a native package for each platform. The lockfile pins each package by its sha512. To build the image yourself, run `docker build --tag qrscan-http .` at the root of that repository.
+The one dependency is the scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.2, with a native package for each platform. The lockfile pins each package by its sha512. To build the image yourself, run `docker build --tag qrscan-http .` at the root of that repository.
 
 ## Test labels and phones
 
@@ -196,7 +196,7 @@ To scan inside your own program instead of over HTTP, use the engine's packages 
 
 ## Upgrade
 
-Service 0.1.8 moves from the engine 0.14.0 to 0.14.1. The routes, the modes, the refusals, the limits, the port and the reports do not change: `versions.scanner` reads `0.14.1`, and `versions.pipeline` stays 5 and `versions.score_contract` 6. Its base image is newer, with the same Node.js 26.15.1.
+Service 0.1.9 moves from the engine 0.14.1 to the scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 
 From 0.1.6 or earlier, move to 0.1.7 or later. On 21 December 2026, Trivy found three known vulnerabilities in the image 0.1.6 and none in 0.1.7: CVE-2026-143945 in Node.js 26.15.0 and CVE-2026-136270 in glibc, both high, and CVE-2026-146838 in glibc, medium. Since 0.1.7, an image with any known vulnerability is not published. The engine 0.14.0, which came with 0.1.7, changed the reports of some GS1 codes: an in-store number (a Restricted Circulation Number, such as a price-embedded EAN-13) carries `restricted_circulation` and no `digital_link`, such a number inside a GS1 element string is reported as an issue, and a GS1 Digital Link may separate its query with `;`. The engine's [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists every change.
 
@@ -204,7 +204,7 @@ Reports are additive. Read unknown fields and unknown formats leniently, and an 
 
 ## Source and license
 
-The files of this folder are MIT. The image also holds the engine 0.14.1, under `MIT AND Apache-2.0`: its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keep their Apache-2.0 license, with their notices in `licenses/engine-0.14.1/`. Node.js and the base packages keep their own licenses. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part and where its text is in the image.
+The files of this folder are MIT. The image also holds the engine 0.14.2, under `MIT AND Apache-2.0`: its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keep their Apache-2.0 license, with their notices in `licenses/engine-0.14.2/`; its search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are there too. Node.js and the base packages keep their own licenses. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part and where its text is in the image.
 
 Every answer names the source that served it, in the `X-Source-Code` header, at its exact commit. If you change the service and let others use it, point that link at your own source.
 

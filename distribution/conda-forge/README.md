@@ -111,7 +111,7 @@ Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qr
 
 ## What the recipes build
 
-[The command recipe](recipes/qrcode-barcode-scanner-cli/recipe.yaml) compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, and collects the licenses of the crates it links. [The Python recipe](recipes/qrcode-barcode-scanner/recipe.yaml) builds the module from its PyPI source distribution. Each package is then tested on the mixed label in the `fast`, `frame` and `full` profiles, and must return both codes. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds and tests both on Linux.
+[The command recipe](recipes/qrcode-barcode-scanner-cli/recipe.yaml) compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz), whose SHA-256 it pins, and collects the licenses of the crates it links. [The Python recipe](recipes/qrcode-barcode-scanner/recipe.yaml) builds the module from its PyPI source distribution. Each package is then tested on the mixed label in the `fast`, `frame` and `full` profiles, and must return both codes. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds and tests both on Linux.
 
 ## What it reads
 
@@ -143,7 +143,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. Each package keeps the license texts, the GS1 `NOTICE` and the third-party notices.
+qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. Each package keeps the license texts, the GS1 `NOTICE` and the third-party notices.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

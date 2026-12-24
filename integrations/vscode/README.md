@@ -146,7 +146,7 @@ The output channel named **QR Code & Barcode Scanner** gives the answer for each
   1. QR Code: https://qrc-ai.com/76xMa
   2. Code 128: STOCK-4827
   Scan quality score: 76 (good)
-  Profile full · budget profile default · scanner 0.14.1
+  Profile full · budget profile default · scanner 0.14.2
 ```
 
 To get the full report, choose **Copy the engine report as JSON** in the list, or in the message for an image without a code. For each code, the report keeps its format, its exact text and bytes, how often it was seen and where it was measured. The scan quality score goes from 0 to 100. It says how much shrinking, blur, tilt, low contrast and poor light one code of the image still survives, be it a QR code or a barcode. An image without a code gives an empty list, which is different from a file the engine cannot read.
@@ -196,14 +196,14 @@ npm ci
 npm test
 npm run package
 npm run test:vsix
-code --install-extension out/qrcode-barcode-scanner-0.1.8.vsix
+code --install-extension out/qrcode-barcode-scanner-0.1.9.vsix
 ```
 
 `npm test` scans the test images with the bundled engine and drives every command against a stand-in for the editor. `npm run package` refuses an engine whose WebAssembly module does not match its published SHA-256, then writes the VSIX and `out/package-receipt.json`. The same sources, engine and Node.js version give the same bytes. `npm run test:vsix` checks the VSIX and runs the extension tests on its unpacked copy. `npm run test:editor -- --code <path to a VS Code binary>` installs that VSIX in a new profile of a real VS Code, right-clicks the test image and reads the list, the copied text and the output. `npm run test:languages -- --code <binary> --pack fr=<language pack VSIX>` does it in another display language.
 
 ## Licensing
 
-The extension's own code is MIT. The engine it bundles is the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1) 0.14.1, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its source is the [`v0.14.1` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1) of the scanner repository. The manifest therefore declares `MIT AND Apache-2.0`. `LICENSE.md` holds both licenses, and `dist/engine/` keeps the engine's license files, GS1 `NOTICE`, `THIRD-PARTY.md` and build record.
+The extension's own code is MIT. The engine it bundles is the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.2) 0.14.2, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in `THIRD-PARTY.md`. Its source is the [`v0.14.2` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.2) of the scanner repository. The manifest therefore declares `MIT AND Apache-2.0`. `LICENSE.md` holds both licenses, and `dist/engine/` keeps the engine's license files, GS1 `NOTICE`, `THIRD-PARTY.md` and build record.
 
 Older versions keep the license they shipped with: versions 0.1.1 to 0.1.3 are MIT, and version 0.1.0 bundled engine 0.11.0 under AGPL-3.0-or-later. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/vscode/CHANGELOG.md) names the engine of each version.
 

@@ -10,7 +10,7 @@ thumbnail: https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/social-ca
 short_description: Scan QR codes and barcodes from an image, in your browser
 license: other
 license_name: mit-and-apache-2.0
-license_link: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/LICENSING.md
+license_link: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/LICENSING.md
 tags:
   - qr-code
   - barcode
@@ -47,4 +47,4 @@ The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scann
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, GS1 DataBar Limited and GS1 DataBar Expanded.
 
-The engine is version 0.14.1, licensed MIT AND Apache-2.0. Its licence texts and the GS1 notice are in this Space.
+The engine is version 0.14.2, licensed MIT AND Apache-2.0. Its licence texts and the GS1 notice are in this Space.

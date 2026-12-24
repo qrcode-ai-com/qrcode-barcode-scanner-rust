@@ -1,4 +1,4 @@
-# Microsoft Edge Add-ons · QR Code & Barcode Scanner 0.1.9
+# Microsoft Edge Add-ons · QR Code & Barcode Scanner 0.1.10
 
 How to put this version on Microsoft Edge Add-ons. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the publish button are the publisher's.
@@ -7,11 +7,11 @@ store: the account, its agreement, the upload and the publish button are the pub
 
 | What | Value |
 |---|---|
-| File | `build/qrcode-barcode-scanner-edge-0.1.9.zip` |
-| SHA-256 | `2b40b85f5d3f545f1272a050cb0c8558dc14bc624d626b984d760e20f7ac5d12` |
+| File | `build/qrcode-barcode-scanner-edge-0.1.10.zip` |
+| SHA-256 | `2b807796d7385f45920b02cc4f19da1700dac0e93f2c97ecbc5fb773a9191ea9` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel msedge` in Microsoft Edge |
-| Manifest | Manifest V3, version 0.1.9, 57 language catalogs, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
+| Manifest | Manifest V3, version 0.1.10, 57 language catalogs, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`. Upload the Edge zip here, not the Chrome one.

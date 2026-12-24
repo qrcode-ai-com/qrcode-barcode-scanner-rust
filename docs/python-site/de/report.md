@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 5, 'scanner': '0.14.1', 'score_contract': 6}
+{'pipeline': 5, 'scanner': '0.14.2', 'score_contract': 6}
 ```
 
 Ist `budget_exhausted` gleich `True`, hat die Zeit nicht gereicht. Eine leere Liste heißt dann „nicht fertig“ und nicht „kein Code“.

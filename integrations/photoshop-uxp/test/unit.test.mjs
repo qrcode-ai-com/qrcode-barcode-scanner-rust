@@ -29,7 +29,7 @@ import { describeDetections, finalState, symbologyName } from '../src/results.js
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+const WASM_SHA256 = 'a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
 const fixturePath = execFileSync('python3', [join(ROOT, 'scripts/destination-acceptance.py'), 'stage',
@@ -283,7 +283,7 @@ test('the zip holds dist/ at its root with the same bytes each time', async () =
   assert.match(notice, /distributed under MIT AND Apache-2\.0/);
   assert.match(notice, /GS1 Barcode Syntax Dictionary/);
   assert.doesNotMatch(notice, /AGPL/);
-  assert.match(notice, /9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a/);
+  assert.match(notice, /d835ee1999b4aa9395fb40041c5c0133eb40403d/);
   assert.match(entries.get('LICENSE').toString('utf8'), /^MIT License\n/);
   assert.match(entries.get('LICENSE-APACHE-2.0').toString('utf8'), /Apache License/);
   assert.equal(entries.get('NOTICE').toString('utf8'), readFileSync(join(HERE, 'node_modules', ...'@qrcode-ai-com/qrcode-barcode-scanner-wasm'.split('/'), 'NOTICE'), 'utf8'));
@@ -335,7 +335,7 @@ test('the engine starts and reads the fixture in a context shaped like UXP', asy
   vm.runInContext(code.toString('utf8'), context, { filename: 'engine-entry.js' });
   const engine = context.engine;
   const started = engine.startEngine();
-  assert.equal(started.version, '0.14.1');
+  assert.equal(started.version, '0.14.2');
   assert.equal(started.engine.wasm_sha256, WASM_SHA256);
   assert.deepEqual([...started.polyfills], ['TextDecoder', 'TextEncoder', 'performance']);
   const image = decodePng(fixture);

@@ -1,11 +1,11 @@
 # README media
 
-## Pictures of 0.14.1 scans
+## Pictures of 0.14.2 scans
 
 The `examples-*` and `formats-*` pictures of the root README, in [`../brand/`](../brand/ABOUT.md), are made
 from the eight [sample scenes](../scenes/README.md) and from the nine objects below.
 [scene-results.json](scene-results.json) holds the whole report and the SHA-256 of each of the seventeen
-pictures. The reports come from the `qrcode-barcode-scanner` 0.14.1 package on PyPI, profile `full`,
+pictures. The reports come from the `qrcode-barcode-scanner` 0.14.2 package on PyPI, profile `full`,
 `budget_ms: 0`. The times in them come from a busy computer and measure nothing.
 
 | Object | Format | Exact text |
@@ -21,7 +21,7 @@ pictures. The reports come from the `qrcode-barcode-scanner` 0.14.1 package on P
 | [Cinema ticket](objects/cinema-ticket.jpg) | QR Code, event | `BEGIN:VEVENT`, title, date and place |
 
 One more picture, [a flat white and a croissant](objects/coffee-without-code.jpg), holds no code: it is the right side of
-the [cafe scene](../scenes/cafe.jpg), without its menu card. `qrscan` 0.14.1 finds nothing in it and exits with 1. The
+the [cafe scene](../scenes/cafe.jpg), without its menu card. `qrscan` 0.14.2 finds nothing in it and exits with 1. The
 package READMEs use it to show what a scan returns when there is nothing to read.
 
 An image model painted the settings with blank labels. The labels were then typeset and printed onto the

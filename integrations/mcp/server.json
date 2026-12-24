@@ -18,13 +18,13 @@
     "source": "github",
     "subfolder": "integrations/mcp"
   },
-  "version": "0.4.1",
+  "version": "0.4.2",
   "packages": [
     {
       "registryType": "npm",
       "registryBaseUrl": "https://registry.npmjs.org",
       "identifier": "@qrcode-ai-com/qrcode-barcode-scanner-mcp",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "transport": {
         "type": "stdio"
       },

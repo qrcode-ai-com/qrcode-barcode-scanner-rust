@@ -14,21 +14,21 @@ your code runs:
 
 | Your context | Surface | Install |
 |---|---|---|
-| Rust app / service | [`qrcode-barcode-scanner`](/api/rust) | `cargo add qrcode-barcode-scanner@=0.14.1` |
-| Shell scripts, CI gates | [CLI `qrscan`](/api/cli) | `cargo install qrcode-barcode-scanner-cli --version 0.14.1 --locked` |
-| A machine that runs Wasmer | [`qrscan` as a WASI module](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | `wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.1 -- /data/image.png` |
-| Node server (Nuxt/Next/worker) | [`@qrcode-ai-com/qrcode-barcode-scanner`](/api/node) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1` |
-| Browser | [`…-wasm`](/api/wasm) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1` |
-| Python | [`qrcode-barcode-scanner`](/api/python) | `python -m pip install qrcode-barcode-scanner==0.14.1` |
+| Rust app / service | [`qrcode-barcode-scanner`](/api/rust) | `cargo add qrcode-barcode-scanner@=0.14.2` |
+| Shell scripts, CI gates | [CLI `qrscan`](/api/cli) | `cargo install qrcode-barcode-scanner-cli --version 0.14.2 --locked` |
+| A machine that runs Wasmer | [`qrscan` as a WASI module](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | `wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/image.png` |
+| Node server (Nuxt/Next/worker) | [`@qrcode-ai-com/qrcode-barcode-scanner`](/api/node) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.2` |
+| Browser | [`…-wasm`](/api/wasm) | `npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2` |
+| Python | [`qrcode-barcode-scanner`](/api/python) | `python -m pip install qrcode-barcode-scanner==0.14.2` |
 | Go | [Go module](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP | [Composer package](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
 | C# and .NET | [NuGet package](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
-| Native Android | [Kotlin](/api/mobile) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")`, from the `https://jitpack.io` repository |
+| Native Android | [Kotlin](/api/mobile) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")`, from the `https://jitpack.io` repository |
 | Native iOS / macOS | [Swift `QRCodeBarcodeScanner`](/api/mobile) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | Cross-platform app | [Flutter](/api/flutter) | `flutter pub add qr_barcode_scanner`; signed precompiled native library, or Rust built at app-build time |
 
 <Note>
-The Rust, command line, Node.js, browser and Python packages are public in 0.14.1 under these names. Node selects
+The Rust, command line, Node.js, browser and Python packages are public in 0.14.2 under these names. Node selects
 one matching native platform dependency automatically; the browser package
 contains one portable WASM plus its included camera and overlay modules.
 The [migration guide](/guides/migrate-to-qrcode-barcode-scanner) keeps old

@@ -106,7 +106,7 @@ The last node returns the text of each code, its format and its bytes:
   "count": 5,
   "complete": true,
   "profile": "fast",
-  "engine": "0.14.0",
+  "engine": "0.14.2",
   "image": { "fileName": "market.jpg", "mimeType": "image/jpeg", "field": "data" }
 }
 ```
@@ -209,6 +209,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
+- **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 - **0.1.6**: the same node and the same engine as 0.1.5. The packages for n8n, Node-RED and Activepieces share one version number; nothing changes in this one.
 - **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` field says whether the scan had the time to finish. An AI Agent can use the node as a tool, with an expression that gives the image. The nodes panel shows the action **Read QR codes and barcodes in an image**, and also finds the node when you search for a format such as EAN, UPC or Data Matrix.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
@@ -230,7 +231,7 @@ The scan code in `scanCore.ts` is generated from `integrations/automation-js-cor
 
 ## Licensing
 
-The node's own source is under the MIT License. It installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. Read them before you distribute an n8n installation that includes it.
+The node's own source is under the MIT License. It installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.2 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. Read them before you distribute an n8n installation that includes it.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

@@ -18,9 +18,9 @@ The [Debian and Ubuntu package](../debian/README.md) of the release installs wit
 ```sh
 sudo apt install build-essential cargo-1.97 rustc-1.97 debhelper devscripts
 PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$PWD/ppa"
-cd ppa/qrcode-barcode-scanner-0.14.1
+cd ppa/qrcode-barcode-scanner-0.14.2
 dpkg-buildpackage --build=binary --unsigned-changes
-sudo apt install ../qrcode-barcode-scanner_0.14.1-*.deb
+sudo apt install ../qrcode-barcode-scanner_0.14.2-*.deb
 ```
 
 ## Scan an image
@@ -111,7 +111,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

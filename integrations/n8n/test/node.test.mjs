@@ -80,9 +80,9 @@ for (const profile of ['fast', 'frame', 'full']) {
 		assert.equal(item.json.count, 2);
 		assert.equal(item.json.complete, true);
 		assert.equal(item.json.profile, profile);
-		assert.equal(item.json.engine, '0.14.0');
+		assert.equal(item.json.engine, '0.14.2');
 		assert.deepEqual(item.json.image, { fileName: 'label.png', mimeType: 'image/png', field: 'data' });
-		assert.equal(item.json.report.versions.scanner, '0.14.0');
+		assert.equal(item.json.report.versions.scanner, '0.14.2');
 		assert.equal(item.json.report.trace.budget_exhausted, false);
 		assert.equal(item.json.report.score === null, profile === 'frame');
 		assert.equal(item.binary, items[0].binary, 'the image stays on the item');

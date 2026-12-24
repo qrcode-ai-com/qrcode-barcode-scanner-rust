@@ -10,7 +10,7 @@ its format and its exact text. It is open source, by QR Code AI, and the engine 
 <figure class="sample">
 <img src="/assets/market.webp" width="1080" height="720" fetchpriority="high" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.">
 <figcaption>
-<p>Version 0.14.1 reads five codes in this picture:</p>
+<p>Version 0.14.2 reads five codes in this picture:</p>
 <dl>
 <dt>QR code</dt><dd><code>https://qrcode-ai.com</code></dd>
 <dt>EAN-13</dt><dd><code>2400612002405</code></dd>
@@ -254,8 +254,8 @@ PHP packages run the <code>qrscan</code> command that you install beside them.</
 the <a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/">Rust API reference</a> and the
 <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner">install guide for each language</a>.</p>
 <p>Or run it online first: a <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo">Kaggle notebook</a>,
-a shorter notebook in <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1-r2/examples/notebooks/scan-images.ipynb">Google Colab</a>
-or on <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb">Binder</a>,
+a shorter notebook in <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2/examples/notebooks/scan-images.ipynb">Google Colab</a>
+or on <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb">Binder</a>,
 or the <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner">demo on Hugging Face</a>.</p>
 </div>
 <pre tabindex="0" aria-label="Python example"><code>import qrcode_barcode_scanner as qr
@@ -282,7 +282,7 @@ for code in report["detections"]:
 <li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
 <li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
 <li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift for iOS and macOS</a><code>github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md">Kotlin for Android</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md">Kotlin for Android</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
 <li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Command line on macOS and Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
 <li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Command line on Windows</a><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
 <li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Command line with Wasmer</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>

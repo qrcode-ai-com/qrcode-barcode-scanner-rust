@@ -37,14 +37,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
-- **The search for the grids of QR codes is the scanner's own, and has a bound.** It
-  derives from rqrr, which still decodes each grid. It looks at a number of pixels that
-  the size of the image sets, the same on every machine, and keeps the grids it has
-  found.
-- **What opening a picture may hold follows from the file and from the pixels it
-  states.** A PNG whose palette ends inside a colour, and a WebP whose picture is not
-  the size of its page or its frame, are refused with `QRS-001`. The notes of the
-  release v0.14.2 on GitHub say more.
+- **A page full of QR finder patterns no longer holds a scan.** The search for the
+  grids of QR codes had no bound of its own, so a small picture drawn for it could
+  keep a scan busy for a minute and more, whatever its budget, and take gigabytes
+  of memory. The search now ends after a number of looks that the size of the image
+  sets, the same on every machine, keeps the grids it has found, and holds its
+  memory. See [GHSA-rg3w-85hq-vm23](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories/GHSA-rg3w-85hq-vm23).
+- **A small file no longer unfolds into a large amount of memory before its size is
+  known.** A PNG whose colour profile unfolds opens without the profile, and a WebP
+  whose picture is not the size of its page is refused before the picture is read
+  (`QRS-001`). What a decoder may hold now follows from the file and from the pixels
+  it states, whatever the limits of the caller.
+- **A damaged picture no longer stops the caller.** A PNG whose palette ends inside a
+  colour, and an animated WebP whose picture is not the size of its frame, made their
+  decoder panic: a Node.js process ended inside its own `try`. Both are refused with
+  `QRS-001`, and any other panic of a picture decoder now gives the same answer, except
+  in a build whose panics abort, WebAssembly among them. For this entry and the one
+  above, see [GHSA-p2mx-g8r3-f2x6](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories/GHSA-p2mx-g8r3-f2x6).
 - **Opening a picture holds up to 12 bytes a pixel, where it held up to 18.** The
   decoded picture is let go before the planes the readers use are made.
 

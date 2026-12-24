@@ -58,9 +58,9 @@ paid plan would let a file named `screenshot.png` at the root replace it.
 - **Copy** puts the text on the clipboard and reads **Copied**. **Open** opens a new tab.
 - **Compare the three searches** fills three rows. For the parcel, each one reads
   `QR Code, Code 128` with its time.
-- Under **What runs here**, **Package version** and **Engine version** read `0.14.1`, and
+- Under **What runs here**, **Package version** and **Engine version** read `0.14.2`, and
   **WASM SHA-256** reads
-  `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`.
+  `a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a`.
 - A photo of a QR code dropped on the page shows its text in a card, with the code outlined.
 - The description shows its links, and no broken picture.
 - The same is true in a private window, signed out.
@@ -77,8 +77,8 @@ node ../../distribution/acceptance/drivers/web-page.mjs \
   "https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69" \
   "$image" /tmp/codepen-reports --wait 300 --channel chrome
 cd ../..
-python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.14.1 \
-  --wasm-sha256 b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3 \
+python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.14.2 \
+  --wasm-sha256 a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a \
   --page-key sdk/javascript --in-frame --ten-links
 ```
 

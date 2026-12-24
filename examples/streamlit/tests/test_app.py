@@ -26,7 +26,7 @@ CODE128 = "STOCK-4827"
 PROFILES = ("fast", "frame", "full")
 CUT_WARNING = "The time limit stopped the scan, so codes may be missing. Raise it in “Scan options”."
 # The engine version requirements.txt pins; the host kit's default follows the other Python hosts.
-ENGINE_VERSION = "0.14.1"
+ENGINE_VERSION = "0.14.2"
 EN = page.texts("en")
 LABELS = [EN["samples"][name]["label"] for name in scan_view.SAMPLES]
 PICTURES = (page.BANNERS["en"]._replace(alt=EN["banner_alt"]), page.STEPS, page.RETURNS, page.FORMATS, page.RUNTIMES)

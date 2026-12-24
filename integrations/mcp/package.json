@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/qrcode-barcode-scanner-mcp",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "QR code scanner and barcode reader as a local MCP server: AI agents read the codes in image files, offline, without an account.",
   "type": "module",
   "license": "MIT",
@@ -52,7 +52,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.3.1",
-    "@qrcode-ai-com/qrcode-barcode-scanner": "0.14.1",
+    "@qrcode-ai-com/qrcode-barcode-scanner": "0.14.2",
     "zod": "4.6.7"
   },
   "devDependencies": {

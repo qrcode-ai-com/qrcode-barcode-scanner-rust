@@ -99,7 +99,7 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 ## इंस्टॉल करना
 
-सभी पैकेज एक ही इंजन इस्तेमाल करते हैं और रिपोर्ट का ढाँचा हर जगह एक जैसा है। जारी किया गया संस्करण 0.14.1 है। पैकेज के पेज और एक्सटेंशन स्टोर ज़्यादातर अंग्रेज़ी में हैं।
+सभी पैकेज एक ही इंजन इस्तेमाल करते हैं और रिपोर्ट का ढाँचा हर जगह एक जैसा है। जारी किया गया संस्करण 0.14.2 है। पैकेज के पेज और एक्सटेंशन स्टोर ज़्यादातर अंग्रेज़ी में हैं।
 
 ### कमांड लाइन
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | प्लैटफ़ॉर्म | इंस्टॉल करना |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin में<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin में<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS और macOS, Swift में<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# और .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

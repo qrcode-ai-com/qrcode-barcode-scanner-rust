@@ -191,7 +191,8 @@ NOT_PAGES = {
 SAMPLES = {SITE, f"{SITE}/qr-code-scanner", f"{SITE}/barcode-scanner", f"{SITE}/qr-code-generator"}
 SHOW_SAMPLES = (
     "distribution/artifacthub/LISTING.md", "distribution/digitalocean/LISTING.md", "distribution/railway/LISTING.md",
-    "examples/streamlit/LISTING.md", "integrations/adobe-express/LISTING.md", "integrations/dify/template/LISTING.md",
+    "distribution/rpm/LISTING.md", "examples/streamlit/LISTING.md", "integrations/adobe-express/LISTING.md",
+    "integrations/dify/template/LISTING.md",
     "integrations/node-red/examples/scan-image.json", "integrations/raycast/LISTING.md",
     "integrations/zapier/LISTING.md",
 )

@@ -1,7 +1,7 @@
 [project]
 name = "qrcode-barcode-scanner-nodes"
-version = "0.1.7"
-description = """Scan QR codes and barcodes in ComfyUI, on your own machine. Connect an image to Scan QR Codes and Barcodes and run: the node shows every decoded text. Give it the link or the product number you expect, and it says whether each image still holds it. Reads QR Code, Data Matrix, EAN-13, UPC-A, Code 128 and 15 more formats. No upload, no account, no model to download.
+version = "0.1.8"
+description = """QR code scanner and barcode scanner for ComfyUI, on your own machine. Connect an image to Scan QR Codes and Barcodes and run: the node shows every decoded text. Give it the link or the product number you expect, and it says whether each image still holds it. Reads QR Code, Data Matrix, EAN-13, UPC-A, Code 128 and 15 more formats. No upload, no account, no model to download.
 
 Two ready workflows are in the template browser, with a guide in the node help.
 QR code guide: https://qrcode-ai.com/en-US/qr-code-scanner/integrations/comfyui
@@ -10,7 +10,7 @@ readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 # Written here in full, and equal to requirements.txt: the registry reads this list only.
-dependencies = ["qrcode-barcode-scanner==0.14.0"]
+dependencies = ["qrcode-barcode-scanner==0.14.2"]
 classifiers = [
   "Operating System :: MacOS",
   "Operating System :: Microsoft :: Windows",
@@ -34,5 +34,5 @@ DisplayName = "QR Code & Barcode Scanner"
 # The oldest and the newest ComfyUI that the server test runs are 0.3.75 and 0.49.0.
 requires-comfyui = ">=0.3.75"
 # Fixed revisions on a CDN that serves an SVG as an image and answers where GitHub's raw host is blocked.
-Icon = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.0/docs/favicon.svg"
+Icon = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.2/docs/favicon.svg"
 Banner = "https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@80637cf220679427985faee6cf5bc978e1f8aeaa/docs/assets/brand/comfyui-workflow.gif"

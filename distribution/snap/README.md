@@ -85,7 +85,7 @@ The snap reads images in your home folder, except hidden files and folders. For 
 
 ## What the snap holds
 
-[snapcraft.yaml](snapcraft.yaml) repacks the 0.14.1 program for amd64 and arm64 on the core24 base. A small [launcher](launcher/qrscan-launcher) adds the hint about folders and changes neither the report nor the exit status. [The workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-snap.yml) packs the snap on both architectures, installs it, scans the label in the `fast`, `frame` and `full` profiles and removes it.
+[snapcraft.yaml](snapcraft.yaml) repacks the 0.14.2 program for amd64 and arm64 on the core24 base. A small [launcher](launcher/qrscan-launcher) adds the hint about folders and changes neither the report nor the exit status. [The workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-snap.yml) packs the snap on both architectures, installs it, scans the label in the `fast`, `frame` and `full` profiles and removes it.
 
 ## What it reads
 
@@ -117,7 +117,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The snap carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source.
+qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The snap carries the license texts, the GS1 `NOTICE`, the third-party notices and the address of the source.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

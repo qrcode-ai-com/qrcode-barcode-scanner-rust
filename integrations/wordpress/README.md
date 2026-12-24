@@ -153,7 +153,7 @@ The step by step guides cover [QR codes in WordPress](https://qrcode-ai.com/en-U
 - Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
-The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
+The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.2. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
 
 ## Privacy and speed
 
@@ -174,7 +174,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-This writes `build/qr-code-ai-qr-barcode-scanner-0.1.6.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
+This writes `build/qr-code-ai-qr-barcode-scanner-0.1.7.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
 
 To run the tests, on a new WordPress site that starts on your computer:
 

@@ -4,7 +4,7 @@ description: Read QR codes and barcodes in image files, such as photos, screensh
 license: MIT
 compatibility: Needs Node.js 22 or later with npm. The first scan in a project downloads the scanner engine from npm. The scan itself runs on this computer.
 metadata:
-  engine: "@qrcode-ai-com/qrcode-barcode-scanner@0.14.1"
+  engine: "@qrcode-ai-com/qrcode-barcode-scanner@0.14.2"
 ---
 
 # Read QR codes and barcodes in a picture
@@ -16,7 +16,7 @@ Always scan the file. Do not read a code by looking at the picture: a model gues
 Work in the project folder. Tell the user that the first command downloads the scanner engine from npm, about 4 MB, and run it once per project:
 
 ```sh
-npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
+npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.2
 ```
 
 Then scan. Put the path of the picture on the last line:

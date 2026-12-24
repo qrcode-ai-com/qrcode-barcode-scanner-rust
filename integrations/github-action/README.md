@@ -78,7 +78,7 @@ It runs on GitHub-hosted Linux (x64 and arm64, glibc 2.28 or later), macOS (Appl
 | `budget-ms` | `0` | The time budget of one scan in milliseconds. `0` means no budget, the reproducible choice for CI. |
 | `fail-on` | `missing` | `missing` fails when an expected payload is not found, `no-code` also fails when a file holds no code, `never` only reports. |
 | `max-files` | `100` | The most files one run may scan. |
-| `version` | `0.14.1` | The `qrscan` release to install. The action pins 0.14.1, 0.14.0, 0.13.0, 0.12.3, 0.12.1, 0.12.0 and 0.11.0. |
+| `version` | `0.14.2` | The `qrscan` release to install. The action pins 0.14.2, 0.14.1, 0.14.0, 0.13.0, 0.12.3, 0.12.1, 0.12.0 and 0.11.0. |
 | `sums-sha256` | empty | For a version the action does not pin, the sha256 of that release's SHA256SUMS file. |
 
 A fault, an image `qrscan` cannot read and a pattern that matches no file always fail the step, whatever `fail-on` says.
@@ -116,12 +116,13 @@ List the codes of a repository without ever failing the build because of them:
 
 ### Choose the engine version
 
-With no `version` input, the action installs `qrscan` 0.14.1. `version: 0.14.0`, `0.13.0`, `0.12.3`, `0.12.1`, `0.12.0` or `0.11.0` installs that earlier release. The action holds the hashes of all seven. Another release can be installed without a new action version when you give its `sums-sha256`: the action then holds the SHA256SUMS file to that hash, and the archive to its line in the file.
+With no `version` input, the action installs `qrscan` 0.14.2. `version: 0.14.1`, `0.14.0`, `0.13.0`, `0.12.3`, `0.12.1`, `0.12.0` or `0.11.0` installs that earlier release. The action holds the hashes of all eight. Another release can be installed without a new action version when you give its `sums-sha256`: the action then holds the SHA256SUMS file to that hash, and the archive to its line in the file.
 
 The inputs, the outputs and the report schema, `qrcode-barcode-scanner-action/1`, have not changed since 1.0.0. The complete `qrscan` report kept in the `report-path` file grows with the engine: since 0.13.0 it gives each code's ISO/IEC 15424 symbology identifier, such as `]Q1`, in `content.symbology_identifier`. The engine's [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists what each release changed.
 
 | Action | Default `qrscan` | License of the installed archive |
 | --- | --- | --- |
+| 1.3.2 | 0.14.2 | MIT AND Apache-2.0 |
 | 1.3.1 | 0.14.1 | MIT AND Apache-2.0 |
 | 1.3.0 | 0.14.0 | MIT AND Apache-2.0 |
 | 1.2.0 | 0.13.0 | MIT AND Apache-2.0 |
@@ -205,7 +206,7 @@ The picture is the photo of the first example, with the five codes the engine fo
 ```json
 {
   "schema": "qrcode-barcode-scanner-action/1",
-  "qrscan": { "version": "0.14.1", "target": "aarch64-apple-darwin" },
+  "qrscan": { "version": "0.14.2", "target": "aarch64-apple-darwin" },
   "profile": "full",
   "budget_ms": 0,
   "fail_on": "missing",
@@ -300,7 +301,7 @@ The action runs the `qrscan` command line. The Rust, Node.js, browser and Python
 
 ## Licenses of what you install
 
-The action source is MIT, in [LICENSE](LICENSE). By default it downloads `qrscan` 0.14.1, whose published archives are `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the reader code derived from rxing, a Rust port of ZXing, both at once. Each archive holds the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0`, the GS1 `NOTICE`, the notices of the rxing-derived parts and the license texts of the crates and Rust standard library linked into the executable. The action runs `qrscan` as a separate program and changes none of these terms.
+The action source is MIT, in [LICENSE](LICENSE). By default it downloads `qrscan` 0.14.2, whose published archives are `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the reader code derived from rxing, a Rust port of ZXing, both at once. Each archive holds the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0`, the GS1 `NOTICE`, the notices of the rxing-derived parts, the MIT and ISC notices of rqrr and quirc, from which its search for QR Code grids derives, and the license texts of the crates and Rust standard library linked into the executable. The action runs `qrscan` as a separate program and changes none of these terms.
 
 The 0.11.0 archives, which `version: 0.11.0` still installs, keep the license they shipped with, AGPL-3.0-or-later, in the `LICENSE` file inside each archive.
 

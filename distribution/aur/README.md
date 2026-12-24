@@ -98,11 +98,11 @@ To read one code without installing anything, open the [QR code scanner](https:/
 
 ## What the recipe does
 
-The [`PKGBUILD`](PKGBUILD) downloads the [0.14.1 release archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) of your processor, checks its SHA-256 and installs the program without changing a byte. The license texts and the build record go to `/usr/share/licenses/qrcode-barcode-scanner-bin`. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+The [`PKGBUILD`](PKGBUILD) downloads the [0.14.2 release archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2) of your processor, checks its SHA-256 and installs the program without changing a byte. The license texts and the build record go to `/usr/share/licenses/qrcode-barcode-scanner-bin`. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
 
 The recipe is licensed under [0BSD](LICENSE). The program keeps its own license, `MIT AND Apache-2.0`, and the release publishes the
-[corresponding source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz)
-and the [SHA-256 list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-SHA256SUMS).
+[corresponding source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz)
+and the [SHA-256 list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-SHA256SUMS).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

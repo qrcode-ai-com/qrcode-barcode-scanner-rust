@@ -1,6 +1,6 @@
 name: integration-packaging-build
 
-# Builds the recipes of qrscan 0.14.1 (distribution/<channel>) with each package manager itself,
+# Builds the recipes of qrscan 0.14.2 (distribution/<channel>) with each package manager itself,
 # from the files of the public release: the recipe builds, its own tests run, the package is
 # installed, and the installed command must read the QR code and the Code 128 of the mixed fixture.
 # The Debian and Fedora recipes wrap the published program, and their packages are kept as workflow
@@ -37,10 +37,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERSION: 0.14.1
-  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1
-  SOURCE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz
-  SOURCE_SHA256: 6b8feb4d2aacd83c74b1a42c4eeaecd8f17128ed0a109045a59585b06ad4138c
+  VERSION: 0.14.2
+  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2
+  SOURCE_URL: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz
+  SOURCE_SHA256: 227f4abb9c04fea533b69c60fdb57af50a0ca9aaee928a3956b2c0a8958e70bb
   FIXTURE: fixtures/symbology/mixed-code128-qr.png
   # What the report of the fixture must hold, sorted.
   CODES: '[["code128","STOCK-4827"],["qr_code","https://qrc-ai.com/76xMa"]]'

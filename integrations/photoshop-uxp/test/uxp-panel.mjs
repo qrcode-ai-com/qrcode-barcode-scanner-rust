@@ -57,7 +57,7 @@ const scenePath = option('--scene', '');
 const headed = process.argv.includes('--headed');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+const WASM_SHA256 = 'a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a';
 const ORIGIN = 'https://plugin.example.com';
 const PANEL = { width: 300, height: 720 };
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -287,11 +287,11 @@ mkdirSync(out, { recursive: true });
 mkdirSync(shots, { recursive: true });
 
 // ------------------------------------------------------------------ load
-await page.waitForSelector('#about[data-engine-version="0.14.1"]', { state: 'attached', timeout: 60000 });
+await page.waitForSelector('#about[data-engine-version="0.14.2"]', { state: 'attached', timeout: 60000 });
 await page.waitForSelector('#result[data-state="ready"]', { state: 'attached' });
 const about = await page.evaluate(() => Object.fromEntries(['data-package', 'data-version', 'data-wasm-sha256',
   'data-engine-version'].map((name) => [name, document.querySelector('#about').getAttribute(name)])));
-check('load: the engine starts from index.js', about['data-engine-version'] === '0.14.1'
+check('load: the engine starts from index.js', about['data-engine-version'] === '0.14.2'
   && about['data-wasm-sha256'] === WASM_SHA256, JSON.stringify(about));
 const globals = await page.evaluate(() => [TextDecoder.name, TextEncoder.name, typeof performance.now, typeof Worker, typeof fetch]);
 check('load: the plugin brings its own TextDecoder, TextEncoder and performance; no worker, no fetch',

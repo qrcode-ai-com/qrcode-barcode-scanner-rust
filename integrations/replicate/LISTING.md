@@ -74,7 +74,7 @@ What it costs, read on the [pricing](https://replicate.com/pricing) page on 23 D
    }
    ```
 
-   Its report must hold the five codes of the table in `PAGE.md`, with the exact texts, and `versions.scanner` `0.14.1`.
+   Its report must hold the five codes of the table in `PAGE.md`, with the exact texts, and `versions.scanner` `0.14.2`.
 
 ## Check that it is public
 
@@ -107,7 +107,7 @@ For the acceptance receipt, run the [photo of a parcel](https://raw.githubuserco
 python3 scripts/destination-acceptance.py reports --kind server \
   --produced-by "Replicate prediction, version <version id>" \
   --fast fast.json --frame frame.json --full full.json \
-  --destination "Replicate model qrcode-ai-com/qrcode-barcode-scanner" --version 0.14.1 \
+  --destination "Replicate model qrcode-ai-com/qrcode-barcode-scanner" --version 0.14.2 \
   --url https://replicate.com/qrcode-ai-com/qrcode-barcode-scanner \
   --identifier "r8.im/qrcode-ai-com/qrcode-barcode-scanner:<version id>" \
   --receipt acceptance-replicate-live.json

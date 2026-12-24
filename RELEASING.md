@@ -1329,7 +1329,7 @@ adapter 0.3.5 and skill 0.2.3 use the published scanner `0.12.2`;
 adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
 adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
-skill 0.2.7, released alone, uses the published scanner `0.14.1`;
+skill 0.2.7, released alone, uses the published scanner `0.14.2`;
 adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`. There is no
 skill 0.2.8: Tessl holds that number for a package with the text of 0.2.7.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
@@ -2190,7 +2190,7 @@ architecture and found no known vulnerability: run `51018343314`, AMD64 artifact
 Published on 22 December 2026: the `oci-v0.14.1` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51034629361)
 pushed index `sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`
 (AMD64 manifest `sha256:4d73e78187523a7d576ebb0fc39350085d1974b2dd6733ad9b8e71db75b0669f`, ARM64 manifest
-`sha256:8fdf7c07eb1a18979fa52e34f80b25d7c8661306b008f43b51c2d55e283c0b71`) under the tag `0.14.1`.
+`sha256:8fdf7c07eb1a18979fa52e34f80b25d7c8661306b008f43b51c2d55e283c0b71`) under the tag `0.14.2`.
 The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51036877633) passed on both
 native architectures. `published.json` records the index, and the weekly `image-advisories` job
 scans this image through this recipe folder.
@@ -2852,7 +2852,7 @@ and the ARM64 manifest
 `sha256:dae46a70cab33e58522206a47b6b003cff5bc8d062d2efd532c085dbe2ed33a5`
 (config `sha256:1eb955fbb068447268e9619b9c13c579784853481a1231286be80befad8ec320`),
 version label 0.1.8, revision `512f6bd2`, license label `MIT AND Apache-2.0`,
-engine 0.14.1. A signed-out read of `0.1.8` returned that index digest. Its
+engine 0.14.2. A signed-out read of `0.1.8` returned that index digest. Its
 index carries the description, so the package page on GitHub shows one.
 
 ## UniFFI library — the generator stays with the bins

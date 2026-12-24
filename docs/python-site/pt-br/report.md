@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 5, 'scanner': '0.14.1', 'score_contract': 6}
+{'pipeline': 5, 'scanner': '0.14.2', 'score_contract': 6}
 ```
 
 Quando `budget_exhausted` vale `True`, faltou tempo. Nesse caso, uma lista vazia quer dizer “não terminou”, e não “nenhum código”.

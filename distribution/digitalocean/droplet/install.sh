@@ -9,7 +9,7 @@
 # package-lock.json, SOURCE.json, the notices). The script installs:
 #   - Node.js 22.24.0 from nodejs.org, checked against its sha256, in /opt/qrscan-http/node;
 #   - the service in /opt/qrscan-http/app with `npm ci --omit=dev --ignore-scripts`: the engine
-#     0.14.1 and its native package, each checked against the lockfile's sha512;
+#     0.14.2 and its native package, each checked against the lockfile's sha512;
 #   - the systemd unit qrscan-http (a dynamic unprivileged user that may bind port 80 only, on a
 #     read-only system), started and enabled;
 #   - ufw allowing SSH and port 80 only, and the login message 99-qrcode-barcode-scanner.
@@ -18,7 +18,7 @@ set -euo pipefail
 
 NODE_VERSION=22.24.0
 NODE_SHA256=d97f6cf3dcda8aac8401ffc168b0e6b6debb387a10816752e40e4bc88de33fa2
-ENGINE=0.14.1
+ENGINE=0.14.2
 PREFIX=/opt/qrscan-http
 HERE=$(cd "$(dirname "$0")" && pwd)
 

@@ -7,7 +7,7 @@
   },
   "metadata": {
     "description": "The QR Code & Barcode Scanner plugin from QR Code AI.",
-    "version": "0.3.8"
+    "version": "0.3.9"
   },
   "plugins": [
     {
@@ -15,7 +15,7 @@
       "displayName": "QR Code & Barcode Scanner",
       "source": "./",
       "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
-      "version": "0.3.8",
+      "version": "0.3.9",
       "author": {
         "name": "QR Code AI",
         "url": "https://qrcode-ai.com/en-US"

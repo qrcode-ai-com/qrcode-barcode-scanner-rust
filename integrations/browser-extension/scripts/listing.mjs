@@ -154,7 +154,8 @@ project-authored source (vendor/qrcode-barcode-scanner-wasm/LICENSE in the add-o
 the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, \
 and the parts of its reader derived from rxing, a Rust port of ZXing \
 (vendor/qrcode-barcode-scanner-wasm/LICENSE-APACHE-2.0, with the notices in NOTICE and \
-THIRD-PARTY.md beside it). The \
+THIRD-PARTY.md beside it). Its search for QR Code grids derives from rqrr and quirc, whose MIT and \
+ISC notices are in the same THIRD-PARTY.md. The \
 engine source is https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag \
 v${scanner.version} (revision ${scanner.source_revision}).
 

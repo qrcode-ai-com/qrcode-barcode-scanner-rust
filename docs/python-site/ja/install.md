@@ -22,7 +22,7 @@ print(qr.__version__)
 ```
 
 ```text
-0.14.1
+0.14.2
 ```
 
 `ModuleNotFoundError`が出るときは、別のPythonにインストールされています。単独の`pip`コマンドではなく、上のように、プログラムを動かす`python`でインストールしてください。`python -c "import sys; print(sys.executable)"`で、そのPythonの場所が表示されます。仮想環境なら、環境のフォルダーの中のパスになります。
@@ -32,7 +32,7 @@ print(qr.__version__)
 バージョンを正確に固定し、ソースからのビルドを行わないようにします。ビルド済みのwheelなら、Rustのコンパイラは必要ありません。
 
 ```sh
-python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.1
+python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.2
 ```
 
 ## ビルド済みwheelがある環境
@@ -46,9 +46,9 @@ python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.1
 
 合うwheelがないと、pipは次のエラーを出します。これはPython 3.8での例です。
 
-> ERROR: No matching distribution found for qrcode-barcode-scanner==0.14.1
+> ERROR: No matching distribution found for qrcode-barcode-scanner==0.14.2
 
-そのすぐ上の行に、お使いのPythonでインストールできるバージョンが並びます。Pythonのバージョンとシステムを[このリリースのファイル一覧](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/#files)と見比べて、新しいPythonを使ってください。ARM64のAlpine用のwheelはありません。Debianベースのイメージを使うか、Rustのコンパイラでソースからビルドしてください。
+そのすぐ上の行に、お使いのPythonでインストールできるバージョンが並びます。Pythonのバージョンとシステムを[このリリースのファイル一覧](https://pypi.org/project/qrcode-barcode-scanner/0.14.2/#files)と見比べて、新しいPythonを使ってください。ARM64のAlpine用のwheelはありません。Debianベースのイメージを使うか、Rustのコンパイラでソースからビルドしてください。
 
 ## 読み取れるコードの種類
 

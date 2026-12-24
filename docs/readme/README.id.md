@@ -99,7 +99,7 @@ Kedelapan [foto uji](../assets/scenes/README.md) dan teks persis dari setiap kod
 
 ## Instalasi
 
-Setiap paket memakai mesin yang sama, dan bentuk laporannya sama di mana pun. Versi yang tersedia saat ini adalah 0.14.1. Halaman paket di registri dan toko ekstensi sebagian besar berbahasa Inggris.
+Setiap paket memakai mesin yang sama, dan bentuk laporannya sama di mana pun. Versi yang tersedia saat ini adalah 0.14.2. Halaman paket di registri dan toko ekstensi sebagian besar berbahasa Inggris.
 
 ### Baris perintah
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Untuk | Instalasi |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS dan macOS dengan Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# dan .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

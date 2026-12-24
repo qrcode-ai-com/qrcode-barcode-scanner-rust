@@ -33,7 +33,7 @@ curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-bar
 Save this as `scan.js`:
 
 ```js
-import { loadScanner } from 'jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.1/auto';
+import { loadScanner } from 'jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.2/auto';
 
 const scanner = await loadScanner();
 const report = scanner.scan(await Deno.readFile(Deno.args[0]));

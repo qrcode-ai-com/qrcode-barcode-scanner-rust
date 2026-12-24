@@ -22,7 +22,7 @@ print(qr.__version__)
 ```
 
 ```text
-0.14.1
+0.14.2
 ```
 
 Si Python responde `ModuleNotFoundError`, el paquete se instaló en otro intérprete. Instálalo con el `python` que ejecuta tu programa, como arriba, y no con un comando `pip` suelto. `python -c "import sys; print(sys.executable)"` muestra la ruta de ese intérprete; en un entorno virtual, está dentro de la carpeta del entorno.
@@ -32,7 +32,7 @@ Si Python responde `ModuleNotFoundError`, el paquete se instaló en otro intérp
 Fija la versión exacta y no permitas la compilación desde el código fuente. Un wheel ya preparado no necesita el compilador de Rust:
 
 ```sh
-python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.1
+python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.2
 ```
 
 ## Sistemas con un wheel listo
@@ -46,9 +46,9 @@ python -m pip install --only-binary=:all: qrcode-barcode-scanner==0.14.1
 
 Si ningún wheel sirve, pip responde con este error. Aquí, con Python 3.8:
 
-> ERROR: No matching distribution found for qrcode-barcode-scanner==0.14.1
+> ERROR: No matching distribution found for qrcode-barcode-scanner==0.14.2
 
-La línea anterior indica las versiones que tu Python puede instalar. Compara tu versión de Python y tu sistema con los [archivos de esta versión](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/#files) y usa un Python más reciente. No hay wheel para Alpine en ARM64: parte de una imagen de Debian, o compila el código fuente con un compilador de Rust.
+La línea anterior indica las versiones que tu Python puede instalar. Compara tu versión de Python y tu sistema con los [archivos de esta versión](https://pypi.org/project/qrcode-barcode-scanner/0.14.2/#files) y usa un Python más reciente. No hay wheel para Alpine en ARM64: parte de una imagen de Debian, o compila el código fuente con un compilador de Rust.
 
 ## ¿Qué formatos lee?
 

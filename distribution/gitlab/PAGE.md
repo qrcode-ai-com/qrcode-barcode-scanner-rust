@@ -31,9 +31,9 @@ The program ends with 0 when it read a code, 1 when the image holds none and 2 w
 check-label:
   image: alpine:3.22
   variables:
-    ARCHIVE: qrcode-barcode-scanner-cli-0.14.1-x86_64-unknown-linux-musl
+    ARCHIVE: qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-musl
   before_script:
-    - wget -q "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/$ARCHIVE.tar.gz"
+    - wget -q "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/$ARCHIVE.tar.gz"
     - echo "80bdc8f0c713c3f77ab3516289cd4a06d5563cef2a72f0855cae8e95e627a686  $ARCHIVE.tar.gz" | sha256sum -c
     - tar -xzf "$ARCHIVE.tar.gz"
   script:

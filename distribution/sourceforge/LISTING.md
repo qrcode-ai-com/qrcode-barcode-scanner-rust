@@ -65,7 +65,7 @@ The folder of each release shows its own `README.md`, written from [FILES.md](FI
 5. From a checkout of `main`, stage the files and send them:
 
    ```sh
-   version=0.14.1
+   version=0.14.2
    python3 scripts/mirror-release.py files --version $version --out /tmp/qrscan-$version
    rsync -av -e ssh /tmp/qrscan-$version/ <sourceforge user>@frs.sourceforge.net:/home/frs/project/qrcode-barcode-scanner/v$version/
    ```
@@ -78,7 +78,7 @@ Repeat steps 5 and 6 for each release, with its version.
 ## Check that it is public
 
 ```sh
-version=0.14.1
+version=0.14.2
 python3 scripts/mirror-release.py files --version $version --check https://downloads.sourceforge.net/project/qrcode-barcode-scanner/v$version
 ```
 

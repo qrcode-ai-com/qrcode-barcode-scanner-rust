@@ -37,7 +37,7 @@ project, and asks for your permission as for any command:
 
 1. `npm install` of
    [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner)
-   at the exact version 0.14.1, once per project, about 4 MB from the public npm
+   at the exact version 0.14.2, once per project, about 4 MB from the public npm
    registry. Install scripts are switched off. The files go in
    `.qrcode-barcode-scanner-runtime`, a folder you can delete at any time.
 2. `node`, which reads the picture you named and prints the codes.

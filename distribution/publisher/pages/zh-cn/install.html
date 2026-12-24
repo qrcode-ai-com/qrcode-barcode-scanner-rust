@@ -51,12 +51,12 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
 <li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
 <li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">适用于 iOS 和 macOS 的 Swift</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
-<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">适用于 Android 的 Kotlin（JitPack）</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">适用于 Android 的 Kotlin（JitPack）</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
 <li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# 和 .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
 <li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
 <li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
 </ul>
-<p>Go 和 PHP 软件包会调用 <code>qrscan</code> 命令，请先安装该命令。网页可以从 <a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a> 或 <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1" hreflang="en">UNPKG</a>（英文）加载浏览器软件包，不需要构建步骤。</p>
+<p>Go 和 PHP 软件包会调用 <code>qrscan</code> 命令，请先安装该命令。网页可以从 <a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a> 或 <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>（英文）加载浏览器软件包，不需要构建步骤。</p>
 
 <h2 id="agents">AI 智能体</h2>
 <p>有了 MCP 服务器或技能，AI 助手就能读取电脑上图片中的码。链接的页面为英文。</p>
@@ -79,8 +79,8 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 
 <h2 id="try">先试用，再安装</h2>
 <ul>
-<li>在浏览器中：<a {{demo}}>识别引擎试用页</a>{{demo.note}}，以及在 <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite" hreflang="en">StackBlitz</a> 中打开的试用页源代码（英文）</li>
-<li>在笔记本中：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> 或 <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英文）</li>
+<li>在浏览器中：<a {{demo}}>识别引擎试用页</a>{{demo.note}}，以及在 <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a> 中打开的试用页源代码（英文）</li>
+<li>在笔记本中：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> 或 <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英文）</li>
 <li>在现成的页面上：<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>（英文）或 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=zh-cn" hreflang="zh-Hans">Streamlit</a></li>
 </ul>
 <p>需要测试用的码时，可以<a href="https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8">制作二维码</a>或<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi">制作条形码</a>，保留你输入的文本，再与扫描结果比较。如果码已经印好，可以使用 iPhone 和 Android 上的免费应用：<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app">二维码应用</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app">条形码应用</a>。其他教程介绍如何在你的工具中使用扫描器，分为<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations">二维码</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations">条形码</a>两类。</p>

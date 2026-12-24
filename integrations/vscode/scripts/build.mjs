@@ -74,7 +74,8 @@ writeFileSync(join(stage, 'LICENSE.md'), `# Licenses of this extension
 This extension holds its own code, under the MIT License, and the scanner engine it bundles, under
 \`MIT AND Apache-2.0\`: MIT for the engine's project-authored source, Apache-2.0 for the GS1 Barcode
 Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of
-its reader derived from rxing, a Rust port of ZXing. Those parts keep their original copyright and
+its reader derived from rxing, a Rust port of ZXing. Its search for QR Code grids derives from
+rqrr and quirc, under the MIT and ISC licenses. Those parts keep their original copyright and
 license notices.
 
 ## The extension's own code: MIT

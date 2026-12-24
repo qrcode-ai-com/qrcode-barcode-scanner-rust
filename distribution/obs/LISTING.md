@@ -70,7 +70,7 @@ osc mkpac qrcode-barcode-scanner && cd qrcode-barcode-scanner
 cp "$recipe"/qrcode-barcode-scanner.spec "$recipe"/qrcode-barcode-scanner.changes "$recipe"/_service .
 osc service manualrun
 osc addremove
-osc commit -m "qrscan 0.14.1"
+osc commit -m "qrscan 0.14.2"
 osc results --watch
 ```
 

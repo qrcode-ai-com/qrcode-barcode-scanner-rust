@@ -1,4 +1,4 @@
-# Store listings · QR Code & Barcode Scanner 0.1.9
+# Store listings · QR Code & Barcode Scanner 0.1.10
 
 The English texts every store shows. This file is the one copy of them: the build writes
 `build/amo-metadata.json` for Firefox Add-ons from it, `npm run store-forms` writes the folder to
@@ -122,7 +122,7 @@ Permissions: contextMenus for the menu item; activeTab to fetch the clicked imag
 
 Languages: the menu item, the page and the listing follow the browser's language. The links to the publisher's online tools appear only when a page exists in that language. The choice is made inside the browser. A link opens only on a click and carries no scanned value.
 
-Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.14.1, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
+Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.2: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.14.2, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
 ```
 
 ## Firefox Add-ons texts
@@ -219,11 +219,9 @@ Contact and support: https://qrcode-ai-com.github.io/support/
 ### Release notes
 
 ```text
-In Japanese and Korean, a line now ends between two words, so long sentences are easier to read.
+The scanner engine is now 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory. The codes it reads in ordinary pictures are the same.
 
-Seven more languages name the extension by the words people search for, and small wording errors are corrected. The scanner speaks the language of Firefox, in 59 languages.
-
-The engine is still 0.14.1: nothing changes in how a code is read.
+The help link opens the page of your language.
 ```
 
 ## Addresses

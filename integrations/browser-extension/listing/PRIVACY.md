@@ -51,4 +51,4 @@ QR Code AI, a product of SuperNovae Studio: <https://qrcode-ai.com/en-US>. Quest
 <contact@qrcode-ai.com>, <https://qrcode-ai-com.github.io/support/>, or
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues>.
 
-Effective 23 December 2026, for version 0.1.9.
+Effective 24 December 2026, for version 0.1.10.

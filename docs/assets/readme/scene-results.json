@@ -1,7 +1,7 @@
 {
   "schema": "qrscan-readme-media/2",
-  "engine_version": "0.14.1",
-  "package": "qrcode-barcode-scanner 0.14.1 from PyPI",
+  "engine_version": "0.14.2",
+  "package": "qrcode-barcode-scanner 0.14.2 from PyPI",
   "scan": {
     "profile": "full",
     "budget_ms": 0
@@ -173,22 +173,22 @@
           "stages": [
             {
               "detections_found": 2,
-              "ms": 118.123041,
+              "ms": 811.2145830000001,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 1,
-              "ms": 892.5426659999999,
+              "ms": 3607.50275,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 1011.206166
+          "total_ms": 4426.946833
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -319,22 +319,22 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 80.902209,
+              "ms": 295.47325,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 130.209291,
+              "ms": 516.972625,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 211.17370899999997
+          "total_ms": 813.041875
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -462,16 +462,16 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 207.16625,
+              "ms": 861.642,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 207.31725
+          "total_ms": 861.765583
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -598,22 +598,22 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 67.890458,
+              "ms": 389.692208,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 248.593333,
+              "ms": 774.956875,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 316.608833
+          "total_ms": 1170.4105419999999
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -738,16 +738,16 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 133.235084,
+              "ms": 79.96000000000001,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 133.40675
+          "total_ms": 80.40875
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -886,16 +886,16 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 126.355042,
+              "ms": 523.319792,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 126.526125
+          "total_ms": 523.477416
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -1022,22 +1022,22 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 171.698792,
+              "ms": 279.743917,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 157.29891700000002,
+              "ms": 579.2492080000001,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 329.26462499999997
+          "total_ms": 859.0656250000001
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -1358,22 +1358,22 @@
           "stages": [
             {
               "detections_found": 3,
-              "ms": 95.489666,
+              "ms": 1166.1625,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 4,
-              "ms": 4292.203542,
+              "ms": 11595.839667,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 4387.762167
+          "total_ms": 12768.619833
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -1496,22 +1496,22 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 969.810209,
+              "ms": 400.93620899999996,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 649.677292,
+              "ms": 659.560542,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 1619.6216670000001
+          "total_ms": 1060.57325
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -1640,34 +1640,34 @@
           "stages": [
             {
               "detections_found": 0,
-              "ms": 143.331166,
+              "ms": 292.52554200000003,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 650.477708,
+              "ms": 685.841458,
               "stage": "direct",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 2778.713917,
+              "ms": 3256.3624170000003,
               "stage": "enhance",
               "transforms_tried": 6
             },
             {
               "detections_found": 3,
-              "ms": 719.63725,
+              "ms": 845.246625,
               "stage": "deep",
               "transforms_tried": 25
             }
           ],
-          "total_ms": 4292.308083
+          "total_ms": 5080.0587909999995
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -1793,16 +1793,16 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 68.470167,
+              "ms": 279.92791700000004,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 68.510625
+          "total_ms": 279.967417
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -1920,22 +1920,22 @@
           "stages": [
             {
               "detections_found": 0,
-              "ms": 108.527208,
+              "ms": 293.61262500000004,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 2,
-              "ms": 1141.661458,
+              "ms": 1921.390417,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 1250.380708
+          "total_ms": 2215.081708
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -2062,16 +2062,16 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 327.158292,
+              "ms": 715.799459,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 327.2305
+          "total_ms": 715.8440830000001
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -2214,16 +2214,16 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 104.03025000000001,
+              "ms": 413.570375,
               "stage": "pyramid",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 104.06004200000001
+          "total_ms": 413.598708
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -2361,22 +2361,22 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 70.61066600000001,
+              "ms": 312.378917,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 123.28945800000001,
+              "ms": 577.6524159999999,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 193.952083
+          "total_ms": 890.0664579999999
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -2511,22 +2511,22 @@
           "stages": [
             {
               "detections_found": 1,
-              "ms": 83.496333,
+              "ms": 470.827584,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 105.721833,
+              "ms": 691.4774160000001,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 189.278083
+          "total_ms": 1162.4253330000001
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }
@@ -2703,22 +2703,22 @@
           "stages": [
             {
               "detections_found": 2,
-              "ms": 52.25875,
+              "ms": 247.313292,
               "stage": "pyramid",
               "transforms_tried": 1
             },
             {
               "detections_found": 0,
-              "ms": 106.07145799999999,
+              "ms": 459.965125,
               "stage": "direct",
               "transforms_tried": 1
             }
           ],
-          "total_ms": 158.417167
+          "total_ms": 707.333334
         },
         "versions": {
           "pipeline": 5,
-          "scanner": "0.14.1",
+          "scanner": "0.14.2",
           "score_contract": 6
         }
       }

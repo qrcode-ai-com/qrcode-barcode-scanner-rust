@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.8
+
+- Engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+
 ## 0.1.7
 
 - The node now speaks your language. Its name, its inputs and outputs, their tooltips, its help page and the empty result box follow the language of ComfyUI, in Arabic, Brazilian Portuguese, Simplified and Traditional Chinese, French, Hebrew, Italian, Japanese, Korean, Persian, Russian, Spanish and Turkish. German is ready for the day ComfyUI offers it.

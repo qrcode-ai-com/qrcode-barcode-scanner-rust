@@ -166,8 +166,9 @@ media/mod_qrcodebarcodescanner/vendor/qrcode-barcode-scanner-wasm/:
 They are licensed MIT AND Apache-2.0: MIT for the engine's project-authored source
 (vendor/qrcode-barcode-scanner-wasm/LICENSE), Apache-2.0 (LICENSE-APACHE-2.0 beside it) for the
 GS1 Barcode Syntax Dictionary the engine holds, the tables and checks generated or rewritten
-from it, and the parts of its reader derived from rxing. Their notices are NOTICE and
-THIRD-PARTY.md, beside them. Both licences are compatible with version 3 of the GNU GPL.
+from it, and the parts of its reader derived from rxing. Its search for QR Code
+grids derives from rqrr and quirc, under the MIT and ISC licences. The notices are NOTICE and
+THIRD-PARTY.md, beside them. These licences are compatible with version 3 of the GNU GPL.
 
 The compiled engine is not encoded or obfuscated. Its source is the public
 repository ${REPOSITORY}

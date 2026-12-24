@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 5, 'scanner': '0.14.1', 'score_contract': 6}
+{'pipeline': 5, 'scanner': '0.14.2', 'score_contract': 6}
 ```
 
 `budget_exhausted`が`True`なら、時間切れです。そのときの空のリストは、「コードがない」ではなく「まだ終わっていない」という意味です。

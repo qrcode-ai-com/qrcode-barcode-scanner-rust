@@ -18,7 +18,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "config": {
-    "wasmSha256": "b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3"
+    "wasmSha256": "a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -27,7 +27,7 @@
     "listing": "node scripts/listing-assets.mjs"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.1"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.2"
   },
   "devDependencies": {
     "esbuild": "0.28.2",

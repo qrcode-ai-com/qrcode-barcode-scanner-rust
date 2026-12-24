@@ -99,7 +99,7 @@ Aštuonios [bandomosios nuotraukos](../assets/scenes/README.md) ir tikslus kiekv
 
 ## Diegimas
 
-Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.14.1. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
+Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.14.2. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
 
 ### Komandų eilutė
 
@@ -188,7 +188,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Diegimas |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")` |
+| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
 | iOS ir macOS, Swift kalba<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")` |
 | C# ir .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

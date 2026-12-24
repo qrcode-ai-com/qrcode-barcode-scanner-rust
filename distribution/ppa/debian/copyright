@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: qrcode-barcode-scanner
 Upstream-Contact: QR Code AI <contact@qrcode-ai.com>
-Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz
+Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz
 Comment: The program is licensed MIT AND Apache-2.0: MIT for the source written
  for this project, Apache-2.0 for the GS1 Barcode Syntax Dictionary, the tables
  and checks generated or rewritten from it, and the reader code derived from

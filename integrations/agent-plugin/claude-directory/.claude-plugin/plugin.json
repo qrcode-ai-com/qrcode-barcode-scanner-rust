@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "qrcode-barcode-scanner",
   "displayName": "QR Code & Barcode Scanner",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "description": "QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account.",
   "author": {
     "name": "QRCodeAI",

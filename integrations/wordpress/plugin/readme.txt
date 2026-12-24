@@ -4,7 +4,7 @@ Tags: qr code, barcode, scanner, reader, scan
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.6
+Stable tag: 0.1.7
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -72,7 +72,7 @@ The image is read by code served from your own site and is forgotten when the pa
 
 The plugin and its engine are open source. The [source of the plugin and its build script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress) are public. The editor script in `build/` is compiled from `src/`, which is in the plugin.
 
-The file `qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
+The file `qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.2) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
 
 The plugin's own code is under the MIT License. The engine is under MIT AND Apache-2.0. `LICENSE-NOTES.txt` lists each part.
 
@@ -120,6 +120,9 @@ Nothing. It creates no option, no table and no file.
 
 == Changelog ==
 
+= 0.1.7 =
+* The scanner engine is now 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory.
+
 = 0.1.6 =
 * The scanner speaks 31 more languages, 38 with English: from Afrikaans and Arabic to Ukrainian and Vietnamese, on the page and in the editor. Portuguese now has the words of Portugal too.
 * Numbers of codes are counted as each language counts them.
@@ -133,6 +136,9 @@ Nothing. It creates no option, no table and no file.
 * First public release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.14.0.
 
 == Upgrade Notice ==
+
+= 0.1.7 =
+Security update: a crafted picture could hold a scan or exhaust the memory. The scanner engine is now 0.14.2.
 
 = 0.1.6 =
 The scanner now speaks 38 languages, with the words and the numbers each of them uses.

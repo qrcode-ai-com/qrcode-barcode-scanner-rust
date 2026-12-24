@@ -24,8 +24,8 @@ The page is [PAGE.md](PAGE.md), staged as the README of the package.
 2. From a checkout of `main`, with Node.js:
 
    ```sh
-   python3 distribution/jsr/stage-jsr-package.py stage --out /tmp/jsr-0.14.1
-   cd /tmp/jsr-0.14.1
+   python3 distribution/jsr/stage-jsr-package.py stage --out /tmp/jsr-0.14.2
+   cd /tmp/jsr-0.14.2
    npx --yes deno@2.9.9 publish --allow-dirty
    ```
 

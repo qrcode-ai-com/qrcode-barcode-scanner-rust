@@ -1,7 +1,7 @@
-qrcode-barcode-scanner (0.14.1-1~ppa1~ubuntu24.04.1) noble; urgency=medium
+qrcode-barcode-scanner (0.14.2-1~ppa1~ubuntu24.04.1) noble; urgency=medium
 
-  * Build qrscan 0.14.1 from the release source archive, with the crates of
+  * Build qrscan 0.14.2 from the release source archive, with the crates of
     its Cargo.lock vendored. What changed:
-    https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1
+    https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2
 
- -- QR Code AI <contact@qrcode-ai.com>  Tue, 22 Dec 2026 05:49:33 +0000
+ -- QR Code AI <contact@qrcode-ai.com>  Thu, 24 Dec 2026 17:45:44 +0000

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2 (24 December 2026)
+
+- Runs the published scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+
 ## 0.1.1 (22 December 2026)
 
 - First version for Zapier. The Scan Image action reads every QR code and barcode in an image file

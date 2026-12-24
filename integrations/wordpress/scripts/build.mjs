@@ -198,8 +198,9 @@ the MIT License, in LICENSE; the scanner engine it includes is licensed ${scanne
   npm package ${scanner.name} ${scanner.version}. That package is licensed
   ${scanner.license}: MIT for its project-authored source (LICENSE), Apache-2.0
   (LICENSE-APACHE-2.0) for the GS1 Barcode Syntax Dictionary it holds, the tables and checks
-  generated or rewritten from it, and the parts of its reader derived from rxing. Their notices
-  are NOTICE and THIRD-PARTY.md, beside them.
+  generated or rewritten from it, and the parts of its reader derived from rxing. Its
+  search for QR Code grids derives from rqrr and quirc, under the MIT and ISC licenses. The
+  notices are NOTICE and THIRD-PARTY.md, beside them.
 - qrcode-barcode-scanner_bg.wasm is compiled code. Its source is the public
   repository https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at revision
   ${scanner.source_revision} (tag v${scanner.version}); build-info.json records the compiler,

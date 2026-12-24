@@ -165,8 +165,8 @@ and a stock number with the
 | Part | Version | What it does |
 | --- | --- | --- |
 | MCP server `qrscan` | 0.4.1 | `scan_file` reads a picture by its path. `scan_image` reads picture bytes a program already holds. |
-| Skill `qrcode-barcode-scanner` | 0.2.9 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
-| Scanner engine | 0.14.1 | Decodes the picture. The server brings its own copy from npm. The helper of the skill uses 0.14.1. |
+| Skill `qrcode-barcode-scanner` | 0.2.10 | Tells the agent when to scan, how to report a value exactly and what to do when nothing is read. Its helper scans a file when the server is not available. |
+| Scanner engine | 0.14.2 | Decodes the picture. The server brings its own copy from npm. The helper of the skill uses 0.14.2. |
 
 By default `scan_file` reads pictures in the project that is open in your
 client, and nothing outside it. It never reads your home folder itself, its
@@ -198,7 +198,7 @@ npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1 --ver
 ```
 
 ```text
-qrscan-mcp 0.4.1, scanner engine 0.14.1
+qrscan-mcp 0.4.1, scanner engine 0.14.2
 ```
 
 The [server's page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/mcp/README.md#make-the-first-start-fast)
@@ -764,7 +764,7 @@ When a client has no MCP server, the skill scans with a small Node.js program.
 It uses an engine you install once in your project:
 
 ```sh
-npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
+npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.2
 ```
 
 The agent finds the exact commands in
@@ -777,16 +777,16 @@ The commands above take the current release. To stay on one, add its tag from th
 
 | Client | How |
 | --- | --- |
-| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.8` in the marketplace command, in quotes |
-| Codex | `--ref v0.3.8` after the marketplace name |
-| Gemini CLI | `--ref v0.3.8` after the address |
+| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.9` in the marketplace command, in quotes |
+| Codex | `--ref v0.3.9` after the marketplace name |
+| Gemini CLI | `--ref v0.3.9` after the address |
 | Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.0` |
-| OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.8` |
-| A Git clone | `git clone --branch v0.3.8 …` |
+| OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.9` |
+| A Git clone | `git clone --branch v0.3.9 …` |
 
 With a tag, Factory adds it to the name of the marketplace, so the install
 command becomes
-`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.8 --scope user`.
+`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.9 --scope user`.
 
 ## Remove it
 

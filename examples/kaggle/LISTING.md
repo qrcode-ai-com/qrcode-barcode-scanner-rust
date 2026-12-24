@@ -17,7 +17,7 @@ the same sample, and judges its three reports.
    without them. Read [Kaggle's terms](https://www.kaggle.com/terms) and
    [community guidelines](https://www.kaggle.com/community-guidelines) before you publish it.
 2. **License.** Kaggle shows a public notebook as released under Apache 2.0. The notebook's
-   own cells are project-authored MIT source in this repository; the engine 0.14.1 it installs
+   own cells are project-authored MIT source in this repository; the engine 0.14.2 it installs
    from PyPI ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`, with
    the GS1 NOTICE), and no engine source is pasted in a cell. Publishing means
    accepting that Kaggle shows the cells under Apache 2.0 as well.
@@ -51,7 +51,7 @@ Read a QR code and a Code 128 barcode with the open-source qrcode-barcode-scanne
 Short description, for a profile post or a discussion:
 
 ```text
-Read QR codes and barcodes in Python with the open-source package qrcode-barcode-scanner 0.14.1. The notebook installs it from PyPI, reads a QR code and a Code 128 barcode from the picture of a parcel, lets you pick seven other pictures, saves the reports as JSON, and scans every image you add to your copy. The decoder runs in the Kaggle session.
+Read QR codes and barcodes in Python with the open-source package qrcode-barcode-scanner 0.14.2. The notebook installs it from PyPI, reads a QR code and a Code 128 barcode from the picture of a parcel, lets you pick seven other pictures, saves the reports as JSON, and scans every image you add to your copy. The decoder runs in the Kaggle session.
 ```
 
 ### Privacy answers
@@ -114,9 +114,9 @@ verify a phone number. An update starts at step 3.
      --fast /tmp/kaggle-output/scan-reports/fast.json \
      --frame /tmp/kaggle-output/scan-reports/frame.json \
      --full /tmp/kaggle-output/scan-reports/full.json \
-     --destination "Kaggle Notebooks" --identifier qrcode-barcode-scanner --version 0.14.1 \
+     --destination "Kaggle Notebooks" --identifier qrcode-barcode-scanner --version 0.14.2 \
      --url https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo \
-     --install "%pip install qrcode-barcode-scanner==0.14.1, in the notebook" \
+     --install "%pip install qrcode-barcode-scanner==0.14.2, in the notebook" \
      --receipt /tmp/kaggle-receipt.json
    python3 scripts/destination-acceptance.py removed --not-applicable --receipt /tmp/kaggle-receipt.json
    ```

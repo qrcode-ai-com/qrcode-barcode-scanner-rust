@@ -44,7 +44,7 @@ runs two commands in the working folder, under its usual approval rules:
 
 1. `npm install` of
    [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner)
-   at the exact version 0.14.1, once per folder, about 4 MB from the public npm registry. Install
+   at the exact version 0.14.2, once per folder, about 4 MB from the public npm registry. Install
    scripts are switched off. The files go in `.qrcode-barcode-scanner-runtime`, a folder you can
    delete at any time. They hold the decoder, a compiled Rust module built by the public workflow of
    the [scanner's repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).

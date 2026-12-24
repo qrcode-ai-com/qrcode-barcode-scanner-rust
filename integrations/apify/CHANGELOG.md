@@ -2,6 +2,8 @@
 
 ## 0.1
 
+- Scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+
 - The engine moves from 0.14.0 to 0.14.1. The readings and the shape of the rows do not change.
 
 - Added the Orbit example, a second scannable mobile card and two illustrated guides. The engine and permissions are unchanged.

@@ -72,7 +72,8 @@ export function notice(version, inline) {
 This add-on package, by QR Code AI, is distributed under MIT AND Apache-2.0: the add-on's code
 and the engine's project-authored source under the MIT License, in LICENSE-MIT.txt and LICENSE,
 and the engine's GS1 Barcode Syntax Dictionary material and its parts derived from rxing under
-Apache-2.0, in LICENSE-APACHE-2.0, with the notices in NOTICE and THIRD-PARTY.md.
+Apache-2.0, in LICENSE-APACHE-2.0, with the notices in NOTICE and THIRD-PARTY.md. The engine's
+search for QR Code grids derives from rqrr and quirc: THIRD-PARTY.md holds their MIT and ISC notices.
 
 ## Its parts
 

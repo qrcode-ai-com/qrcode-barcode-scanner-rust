@@ -17,7 +17,7 @@ Each release includes a static musl program for Linux, which runs on Alpine as i
 
 ```sh
 apk add curl jq
-version=0.14.1
+version=0.14.2
 name="qrcode-barcode-scanner-cli-$version-$(uname -m)-unknown-linux-musl"
 curl -fLO "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$version/$name.tar.gz"
 tar -xzf "$name.tar.gz"
@@ -135,7 +135,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
