@@ -1,5 +1,5 @@
 {
-  "QR Code & Barcode Scanner": "QR 码与条形码扫描器",
+  "QR Code & Barcode Scanner": "二维码和条形码扫描器",
   "Choose an image to scan for QR codes and barcodes": "选择要扫描二维码和条形码的图片",
   "Scan": "扫描",
   "Images": "图片",
@@ -11,7 +11,7 @@
   "the file is empty": "文件为空",
   "the scanner stopped (exit code {0})": "扫描器已停止(退出代码 {0})",
   "The scanner could not start: {0}": "无法启动扫描器: {0}",
-  "The QR code and barcode scanner could not start: {0}": "无法启动 QR 码与条形码扫描器: {0}",
+  "The QR code and barcode scanner could not start: {0}": "无法启动二维码和条形码扫描器: {0}",
   "Scan cancelled.": "已取消扫描。",
   "Could not scan {0}": "无法扫描 {0}",
   "Could not scan {0}: {1}": "无法扫描 {0}: {1}",

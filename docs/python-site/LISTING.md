@@ -67,36 +67,37 @@ exists**. The first build starts. All six have the repository URL
 The language of the project decides which pages are built: with **English**, it would build the English ones.
 
 Then, in the **Settings** of each project: programming language Python, default version `latest`, tags
-`qr-code, barcode, scanner, python, ean, code128, datamatrix`, configuration file empty, and:
+`qr-code, barcode, scanner, python, ean, code128, datamatrix`, configuration file empty, and the words below. A
+description holds 150 characters at most: a longer one is refused, and the page shows the form again.
 
 **Français**
 
 - Name: `Scanner de QR codes et de codes-barres pour Python` (the address does not change)
-- Description: `Lisez les QR codes et les codes-barres d’une image en Python. Un appel renvoie le texte, le format et la position de chaque code. Wheels prêts, sans bibliothèque système.`
+- Description: `Lisez les QR codes et les codes-barres d’une image en Python : texte, format et position de chaque code. Wheels prêts, sans bibliothèque système.`
 - Project homepage: `https://qrcode-ai.com/fr-FR/scanner-qr-code/sdk/python`
 
 **Deutsch**
 
 - Name: `QR-Code- und Barcode-Scanner für Python` (the address does not change)
-- Description: `QR-Codes und Barcodes aus einem Bild lesen, in Python. Ein Aufruf liefert Text, Format und Position jedes Codes. Fertige Wheels, keine Systembibliothek.`
+- Description: `QR-Codes und Barcodes in Python aus einem Bild lesen: Text, Format und Position jedes Codes in einem Aufruf. Fertige Wheels, keine Systembibliothek.`
 - Project homepage: `https://qrcode-ai.com/de-DE/qr-code-scanner/sdk/python`
 
 **Español**
 
 - Name: `Lector de códigos QR y de barras para Python` (the address does not change)
-- Description: `Lee códigos QR y de barras de una imagen en Python. Una llamada devuelve el texto, el formato y la posición de cada código. Wheels listos, sin bibliotecas del sistema.`
+- Description: `Lee códigos QR y de barras de una imagen en Python: texto, formato y posición de cada código. Wheels listos, sin bibliotecas del sistema.`
 - Project homepage: `https://qrcode-ai.com/es-ES/lector-qr/sdk/python`
 
 **Português (Brasil)**
 
 - Name: `Leitor de QR Code e código de barras para Python` (the address does not change)
-- Description: `Leia QR Codes e códigos de barras de uma imagem em Python. Uma chamada devolve o texto, o formato e a posição de cada código. Wheels prontos, sem biblioteca do sistema.`
+- Description: `Leia QR Codes e códigos de barras de uma imagem em Python: texto, formato e posição de cada código. Wheels prontos, sem biblioteca do sistema.`
 - Project homepage: `https://qrcode-ai.com/pt-BR/leitor-qr-code/sdk/python`
 
 **Italiano**
 
 - Name: `Lettore di QR code e codici a barre per Python` (the address does not change)
-- Description: `Leggi QR code e codici a barre da un’immagine in Python. Una chiamata restituisce il testo, il formato e la posizione di ogni codice. Wheel pronti, senza librerie di sistema.`
+- Description: `Leggi QR code e codici a barre da un’immagine in Python: testo, formato e posizione di ogni codice. Wheel pronti, senza librerie di sistema.`
 - Project homepage: `https://qrcode-ai.com/it-IT/lettore-qr-code/sdk/python`
 
 **日本語**
@@ -104,6 +105,9 @@ Then, in the **Settings** of each project: programming language Python, default 
 - Name: `Python用QRコード・バーコードスキャナー` (the address does not change)
 - Description: `画像のQRコードとバーコードをPythonで読み取ります。1回の呼び出しで、それぞれの文字列、形式、位置を返します。ビルド済みwheelがあり、システムライブラリは不要です。`
 - Project homepage: `https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/sdk/python`
+
+Read the Docs also builds a version named `stable`, from the last tag of the engine: in **Versions**, make it
+inactive. The addresses of these pages all name `latest`.
 
 ### 2. Attach them to the English project
 

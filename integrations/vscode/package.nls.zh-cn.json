@@ -1,5 +1,5 @@
 {
-  "displayName": "QR 码与条形码扫描器",
+  "displayName": "二维码和条形码扫描器",
   "description": "读取工作区图片中的二维码和条形码：右键单击图片，即可查看并复制准确的文本。可离线使用，无需账户。",
   "command.scan.title": "扫描二维码和条形码",
   "setting.profile.description": "每次扫描使用的引擎配置。",
