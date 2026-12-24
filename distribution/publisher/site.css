@@ -203,7 +203,11 @@ header {
   white-space: nowrap;
 }
 
+/* When the list is longer than the window it scrolls, and a shade at its edge says that names follow:
+   the two first layers move with the names and hide the shade at the start and at the end. */
 .languages ul {
+  --shade: color-mix(in srgb, var(--text) 20%, transparent);
+
   position: absolute;
   top: calc(100% + 0.4rem);
   inset-inline-end: 0;
@@ -219,7 +223,12 @@ header {
   padding: 0.4rem;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: var(--background);
+  background:
+    linear-gradient(var(--background) 50%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--background) 50%) bottom / 100% 2rem no-repeat local,
+    linear-gradient(var(--shade), transparent) top / 100% 0.8rem no-repeat,
+    linear-gradient(transparent, var(--shade)) bottom / 100% 0.8rem no-repeat,
+    var(--background);
   box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
   list-style: none;
 }
@@ -272,7 +281,8 @@ header {
   }
 
   .languages li a {
-    padding-block: 0.6rem;
+    padding: 0.65rem 0.45rem;
+    font-size: 0.95rem;
   }
 
   header {
