@@ -15,6 +15,8 @@ Prepared while Adobe reviews 0.1.10, not submitted.
 - The QR Code AI pages at the end of the panel open for every reader. A region without pages gets
   the ones of the same language, such as Mexico for Argentina, and a language without pages gets the
   English ones. The heading names their language.
+- The QR Code AI pages at the end of the panel are now the two scanners, the two phone apps, the two
+  generators, the two lists of guides and the home page: nine pages for each of the 48 regions.
 - The words of the panel were read again in its 42 translations: one word for the scanner in each
   language, and the last line says in every language that no scan history is kept.
 

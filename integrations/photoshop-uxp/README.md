@@ -38,7 +38,7 @@ Photoshop shows the plugin as **QR Code Barcode Scanner**, or that name in your 
 4. Click **Scan the document** to read the active document, **Scan the selection** to read the rectangle around the current selection, or **Scan an image file** to read a PNG, JPEG, WebP or GIF file from your computer.
 5. Each code appears with its format (QR Code, Code 128 and so on), its kind (link, text, Wi-Fi network and others) and its exact text. Invisible characters are shown by their code point, such as `⟨U+200B⟩`.
 6. **Show the full report** shows the engine's JSON report, with where each code was measured.
-7. The links at the end of the panel open QR Code AI's own scanners and generators in your browser, in your language and region. Where a region has no pages, they open the ones of the same language, or the English ones. Photoshop asks you before it opens one.
+7. The links at the end of the panel open QR Code AI's own scanners, phone apps, generators, guides and home page in your browser, in your language and region. Where a region has no pages, they open the ones of the same language, or the English ones. Photoshop asks you before it opens one.
 
 The document is read as Photoshop draws it: every visible layer merged, converted to 8-bit sRGB, with transparent areas on white. A code hidden under another layer is not read. Photoshop converts documents of other colour modes and bit depths as it gives the pixels; the document itself is not changed. A selection is read as its bounding rectangle, so a lasso around a code reads the rectangle that holds it.
 

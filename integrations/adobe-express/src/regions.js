@@ -32,7 +32,7 @@ export function populateChoices(selector) {
   }
 }
 
-/** The six pages for a reader. The summary says, in the panel's language, which language they are in. */
+/** The nine pages for a reader. The summary says, in the panel's language, which language they are in. */
 export function updateTools(raw, locale) {
   const block = document.getElementById('web-tools');
   const list = block.querySelector('ul');

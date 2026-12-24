@@ -36,8 +36,8 @@ stop: the next route is a WebView panel, not a listing.
 | --- | --- |
 | Folder | `integrations/photoshop-uxp/dist/`, from the `photoshop-uxp-plugin` artifact of the `integration-photoshop-uxp` workflow run on `main`, or from `npm ci --ignore-scripts && npm run build` in this folder |
 | Zip of the folder | `build/qrcode-barcode-scanner-photoshop-0.1.6.zip`, to compare a build with the workflow's; Adobe takes the `.ccx`, not this zip |
-| Size | 3,497,019 bytes |
-| SHA-256 | `18e4f3733ecb30668fd10b079fd8dfda341d1fe50a533b7c3136d6c43827af27` |
+| Size | 3,515,207 bytes |
+| SHA-256 | `f7f0fb1d6edcb84a95ac19d4ec19fa402ae54377843c12f8371c3c16678c697b` |
 | Contents | 15 files, `manifest.json` first, the palm of the panel's title and four panel icons in `icons/`; no hidden file |
 | Engine inside | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1, module SHA-256 `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3` |
 | Permissions | `localFileSystem: "request"` for the file dialog, and `launchProcess` for `https` addresses only, for the QR Code AI links |

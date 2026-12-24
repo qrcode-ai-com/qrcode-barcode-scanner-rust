@@ -375,8 +375,8 @@ for (const [locale, strings] of Object.entries(locales)) {
     && [now.palm, now.badge, now.quiet].every((box) => box[near] < 20 && box[far] > 40)
     && now.texts.every((dir) => dir === 'ltr'), JSON.stringify(now, (key, value) => (key === 'links' ? undefined : value)));
   const expectedTools = webTools(locale, 'en_US');
-  check(`links: ${locale} has the six pages of ${expectedTools.region}`, now.region === expectedTools.region
-    && now.links.length === 6 && same(now.links, expectedTools.links), now.region);
+  check(`links: ${locale} has the nine pages of ${expectedTools.region}`, now.region === expectedTools.region
+    && now.links.length === 9 && same(now.links, expectedTools.links), now.region);
   if (rtl) await page.screenshot({ path: join(shots, `panel-${locale}.png`), fullPage: true });
 }
 

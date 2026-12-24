@@ -466,9 +466,9 @@ test('the QR Code AI links are in the region of the reader, else in the language
   assert.equal(webTools('nb', 'en_US').region, 'no-NO');
   for (const locale of Object.keys(locales)) {
     const { region, links } = webTools(locale, 'xx');
-    assert.equal(links.length, 6, locale);
+    assert.equal(links.length, 9, locale);
     for (const [label, url] of links) {
-      assert.ok(label.trim() && url.startsWith(`https://qrcode-ai.com/${region}/`), url);
+      assert.ok(label.trim() && `${url}/`.startsWith(`https://qrcode-ai.com/${region}/`), url);
       assert.equal(new URL(url).href, url);
       assert.equal(new URL(url).search, '');
     }
@@ -482,13 +482,15 @@ test('the store texts match the panel titles and carry the QR Code AI pages of t
     assert.equal(title, locales[code].title);
     assert.ok(title.length <= 45 && subtitle.length <= 30 && description.length <= 5000, code);
     const links = webTools(code, region).links.map(([, url]) => url);
-    const [qrScanner, barcodeScanner] = links;
     // The Photoshop guides exist in English only: the other languages open their list of guides.
     const guide = code === 'en' ? 'integrations/photoshop' : 'integrations';
-    assert.deepEqual(description.match(/https:\/\/[^\s]+/g), [
-      ...links, `${qrScanner}/app`, `${barcodeScanner}/app`,
-      `${qrScanner}/${guide}`, `${barcodeScanner}/${guide}`, `https://qrcode-ai.com/${region}`,
-    ], code);
+    const written = description.match(/https:\/\/[^\s]+/g);
+    // The nine pages of the panel, with the guide for Photoshop itself in English, and two generators more.
+    const pages = links.map((url) => url.replace(/integrations$/, guide));
+    assert.deepEqual(pages.filter((url) => !written.includes(url)), [], code);
+    assert.equal(written.length, 11, code);
+    assert.ok(written.every((url) => pages.includes(url) || url.startsWith(`${links[4]}/`) || url.startsWith(`${links[5]}/`)), code);
+    assert.equal(written.at(-1), `https://qrcode-ai.com/${region}`, 'the home page comes last');
     assert.doesNotMatch(description, /canva|figma/i, code);
   }
 });

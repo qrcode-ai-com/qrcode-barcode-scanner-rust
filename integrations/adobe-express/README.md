@@ -151,7 +151,7 @@ The engine runs in a dedicated worker, so the panel stays responsive while it re
 - Copies of one code in an image are one row. When an image holds several barcodes, the engine can miss some of them: scan each one, or a closer image, to be sure.
 - Cancel cannot interrupt Adobe Express while it renders a page: the panel drops that page, and the next scan waits for it.
 - A page is read as rendered by Adobe Express, at its rendition size.
-- The language menu offers 51 regional settings across 43 dictionaries. Automatic mode follows Adobe Express. Other languages use the English panel. Six links to qrcode-ai.com end the panel: in the reader's region for the 48 that have pages, in the same language for its other regions, and in English for the rest, Bengali, Welsh and Filipino included. Their heading names the language of the pages. A language change keeps the last result.
+- The language menu offers 51 regional settings across 43 dictionaries. Automatic mode follows Adobe Express. Other languages use the English panel. Nine links to qrcode-ai.com end the panel, for the scanners, the phone apps, the generators, the guides and the home page: in the reader's region for the 48 that have pages, in the same language for its other regions, and in English for the rest, Bengali, Welsh and Filipino included. Their heading names the language of the pages. A language change keeps the last result.
 - The tests run in Playwright's Chromium, Firefox and WebKit with a stand-in for Adobe Express. Firefox can take much longer than the others on a busy computer. Version 0.1.10 was run in Adobe Express on 22 December 2026, in Chrome on macOS, from a copy that differs only by its version number.
 
 ## How it works
