@@ -27,6 +27,18 @@
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md#ligne-de-commande",
   "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/fr"
  },
+ "he": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.he.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.he.md#סוגי-הקודים-הנתמכים",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.he.md#שאלות-נפוצות",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.he.md#שורת-הפקודה"
+ },
+ "hu": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hu.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hu.md#támogatott-formátumok",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hu.md#gyakori-kérdések",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.hu.md#parancssor"
+ },
  "id": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md",
   "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md#format-yang-didukung",
@@ -103,6 +115,12 @@
   "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md#sık-sorulan-sorular",
   "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md#komut-satırı",
   "guide": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/tr"
+ },
+ "uk": {
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.uk.md",
+  "supported": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.uk.md#підтримувані-формати",
+  "questions": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.uk.md#часті-запитання",
+  "command_line": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.uk.md#командний-рядок"
  },
  "vi": {
   "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.vi.md",

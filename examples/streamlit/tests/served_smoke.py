@@ -41,7 +41,7 @@ ENTRYPOINT = "examples/streamlit/streamlit_app.py"
 TESTS = "examples/streamlit/tests"
 TEXTS = ROOT / "examples/streamlit/texts"
 # The country of a language, when it does not have the same two letters.
-COUNTRY = {"ar": "AE", "en": "US", "ja": "JP", "ko": "KR", "sv": "SE", "vi": "VN"}
+COUNTRY = {"ar": "AE", "en": "US", "he": "IL", "ja": "JP", "ko": "KR", "sv": "SE", "uk": "UA", "vi": "VN"}
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
 

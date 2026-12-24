@@ -22,12 +22,14 @@ TRANSLATED = [code for code in page.LANGUAGES if code != "en"]
 TEXTS = {code: page.texts(code) for code in page.LANGUAGES}
 # How the website writes the same languages, and how a text says that a page of ours is in English.
 SITE = {"en": "en-US", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "pt-br": "pt-BR", "it": "it-IT", "id": "id-ID",
-        "ja": "ja-JP", "ko": "ko-KR", "zh-cn": "zh-CN", "ru": "ru-RU", "ar": "ar-AE", "nl": "nl-NL", "pl": "pl-PL",
-        "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "th": "th-TH", "zh-tw": "zh-TW"}
+        "ja": "ja-JP", "ko": "ko-KR", "zh-cn": "zh-CN", "ru": "ru-RU", "ar": "ar-AE", "hu": "hu-HU", "nl": "nl-NL",
+        "pl": "pl-PL", "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "uk": "uk-UA", "he": "he-IL", "th": "th-TH",
+        "zh-tw": "zh-TW"}
 IN_ENGLISH = {"fr": "(en anglais)", "de": "(auf Englisch)", "es": "(en inglés)", "pt-br": "(em inglês)",
               "it": "(in inglese)", "id": "(dalam bahasa Inggris)", "ja": "（英語）", "ko": "(영어)", "zh-cn": "（英文）",
-              "ru": "(на английском)", "ar": "(بالإنجليزية)", "nl": "(in het Engels)", "pl": "(po angielsku)",
-              "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)", "th": "(ภาษาอังกฤษ)", "zh-tw": "（英文）"}
+              "ru": "(на английском)", "ar": "(بالإنجليزية)", "hu": "(angolul)", "nl": "(in het Engels)",
+              "pl": "(po angielsku)", "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)",
+              "uk": "(англійською)", "he": "(באנגלית)", "th": "(ภาษาอังกฤษ)", "zh-tw": "（英文）"}
 # The languages whose front page of the repository has a banner of its own. The others show the English one.
 WITH_BANNER = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
 FRONT_PAGES = json.loads(page.FRONT_PAGES.read_text(encoding="utf-8"))
@@ -103,14 +105,16 @@ def test_a_number_of_codes_takes_the_plural_of_the_language():
     for code, texts in TEXTS.items():
         assert set(texts["found"]) == {page.plural(code, count) for count in range(1, 200)}, code
         for form, text in texts["found"].items():
-            # Arabic writes one and two with the noun alone.
+            # Arabic and Hebrew write one and two with the noun alone.
             values = {name for _, name, *_ in string.Formatter().parse(text) if name}
-            assert values == ({"name"} if code == "ar" and form in ("one", "two") else {"count", "name"}), (code, form)
+            assert values == ({"name"} if code in ("ar", "he") and form in ("one", "two") else {"count", "name"}), (code, form)
     for code, forms in {
             "en": {1: "one", 2: "other", 11: "other", 21: "other"}, "fr": {1: "one", 2: "other"},
             "ja": {1: "other", 2: "other"}, "zh-tw": {1: "other", 5: "other"},
             "pl": {1: "one", 2: "few", 4: "few", 5: "many", 12: "many", 21: "many", 22: "few", 112: "many"},
             "ru": {1: "one", 2: "few", 5: "many", 11: "many", 14: "many", 21: "one", 24: "few", 111: "many"},
+            "uk": {1: "one", 3: "few", 11: "many", 12: "many", 21: "one", 25: "many", 101: "one", 112: "many"},
+            "he": {1: "one", 2: "two", 3: "other", 12: "other", 22: "other"},
             "ar": {1: "one", 2: "two", 3: "few", 10: "few", 11: "many", 99: "many", 100: "other", 102: "other",
                    103: "few"}}.items():
         assert {count: page.plural(code, count) for count in forms} == forms, code
@@ -293,7 +297,7 @@ def wide_png():
 def test_the_address_wins_over_the_browser_and_english_serves_the_others():
     for asked, browser, expected in (
             (None, None, "en"), (None, "en-GB", "en"), (None, "fr-CA", "fr"), (None, "ja", "ja"), (None, "fr_FR", "fr"),
-            (None, "uk-UA", "en"), (None, "de-AT", "de"), (None, "es-419", "es"), (None, "it-CH", "it"),
+            (None, "cy-GB", "en"), (None, "uk-UA", "uk"), (None, "he-IL", "he"), (None, "de-AT", "de"), (None, "es-419", "es"), (None, "it-CH", "it"),
             (None, "pt-BR", "pt-br"), (None, "pt-PT", "pt-br"), ("pt-BR", "de-DE", "pt-br"), (None, "tr-TR", "tr"),
             (None, "ar", "ar"), (None, "ar-EG", "ar"), (None, "nl-BE", "nl"), (None, "sv-FI", "sv"), (None, "ru-KZ", "ru"),
             # Chinese: traditional characters in Taiwan, Hong Kong and Macao, simplified ones elsewhere.
@@ -301,15 +305,16 @@ def test_the_address_wins_over_the_browser_and_english_serves_the_others():
             (None, "zh-TW", "zh-tw"), (None, "zh-HK", "zh-tw"), (None, "zh-MO", "zh-tw"), (None, "zh-Hant", "zh-tw"),
             ("zh-tw", "zh-CN", "zh-tw"), ("zh-CN", "zh-TW", "zh-cn"),
             ("ja", "fr-FR", "ja"), ("en", "fr-FR", "en"), ("FR", "ja-JP", "fr"),
-            ("uk", "ja-JP", "ja"), ("tr", "ja-JP", "tr"), ("", "ja-JP", "ja"), ("../fr", None, "en"), ("english", None, "en")):
+            ("cy", "ja-JP", "ja"), ("tr", "ja-JP", "tr"), ("", "ja-JP", "ja"), ("../fr", None, "en"), ("english", None, "en")):
         assert page.language(asked, browser) == expected, (asked, browser)
     assert start(locale="ja-JP").title[0].value == TEXTS["ja"]["title"]
     assert start("fr", "ja-JP").title[0].value == TEXTS["fr"]["title"]
 
 
 def test_the_page_says_its_language_and_its_direction():
-    """The browser and a screen reader take both from the root of the page. Arabic is written from right to left."""
-    for code, root in (("ar", {"lang": "ar", "dir": "rtl"}), ("zh-tw", {"lang": "zh-TW", "dir": "ltr"}),
+    """The browser and a screen reader take both from the root of the page. Arabic and Hebrew are written from
+    right to left."""
+    for code, root in (("ar", {"lang": "ar", "dir": "rtl"}), ("he", {"lang": "he", "dir": "rtl"}), ("zh-tw", {"lang": "zh-TW", "dir": "ltr"}),
                        ("fr", {"lang": "fr", "dir": "ltr"})):
         [script] = [element.proto.body for element in start(code).get("html") if "<script>" in element.proto.body]
         assert f"Object.assign(document.documentElement, {json.dumps(root)})" in script, code

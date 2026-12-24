@@ -38,11 +38,14 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 | 简体中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-cn> |
 | Русский | <https://qrcode-barcode-scanner.streamlit.app/?lang=ru> |
 | العربية | <https://qrcode-barcode-scanner.streamlit.app/?lang=ar> |
+| Magyar | <https://qrcode-barcode-scanner.streamlit.app/?lang=hu> |
 | Nederlands | <https://qrcode-barcode-scanner.streamlit.app/?lang=nl> |
 | Polski | <https://qrcode-barcode-scanner.streamlit.app/?lang=pl> |
 | Svenska | <https://qrcode-barcode-scanner.streamlit.app/?lang=sv> |
 | Tiếng Việt | <https://qrcode-barcode-scanner.streamlit.app/?lang=vi> |
 | Türkçe | <https://qrcode-barcode-scanner.streamlit.app/?lang=tr> |
+| Українська | <https://qrcode-barcode-scanner.streamlit.app/?lang=uk> |
+| עברית | <https://qrcode-barcode-scanner.streamlit.app/?lang=he> |
 | ไทย | <https://qrcode-barcode-scanner.streamlit.app/?lang=th> |
 | 繁體中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-tw> |
 
@@ -50,7 +53,7 @@ Without `?lang=`, the page takes the language of your browser, and English when 
 
 German, Spanish, French, Italian, Japanese and Portuguese have their own parcel, concert poster, menu card, museum panel and market table: the words on them are translated, and their QR codes open a page of QR Code AI in that language. The other languages show the English photos for now. The four other pictures are the same everywhere, and the page says in its language what each picture holds.
 
-Arabic is mirrored: the page reads from right to left, while code, web addresses and the report keep their order from left to right.
+Arabic and Hebrew are mirrored: the page reads from right to left, while code, web addresses and the report keep their order from left to right.
 
 ## Run it on your machine
 
@@ -128,7 +131,7 @@ To change a sentence, edit it in each file of `texts/`.
 
 To add a language:
 
-1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, `one`, `few` and `many` in Polish and Russian, five forms in Arabic. `plural` in `page_content.py` chooses between them.
+1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, `one`, `few` and `many` in Polish, Russian and Ukrainian, three forms in Hebrew, five in Arabic. `plural` in `page_content.py` chooses between them.
 2. In `page_content.py`, add its name to `LANGUAGES` and its banner to `BANNERS`, in the order of the names in the repository's README. `shared("da-DK")` is the English banner with a link to the home page in that language. A language written from right to left also goes in `RIGHT_TO_LEFT`.
 3. When it has its five translated pictures, put them in `docs/assets/scenes/da/` and add the language to `PHOTOS` in `scan_view.py`. Until then, it shows the English ones.
 

@@ -85,6 +85,14 @@ const misfits = () => {
 const browser = await chromium.launch({ channel });
 const pages = [];
 const waiting = [...languages.entries()];
+// The pages load one after the other, up to the end of their first scan: a small test server drops
+// requests that come at the same instant. The rest of their checks run side by side.
+let door = Promise.resolve();
+const inTurn = (load) => {
+  const mine = door.then(load);
+  door = mine.catch(() => {});
+  return mine;
+};
 const open = async () => {
   for (let next = waiting.shift(); next !== undefined; next = waiting.shift()) {
     const [place, { tag, folder }] = next;
@@ -95,11 +103,11 @@ const open = async () => {
     await page.addInitScript(clipboard());
     const fetched = new Set();
     page.on('request', (request) => { if (/\.(jpg|webp|png|svg)$/.test(new URL(request.url()).pathname)) fetched.add(request.url().replace(new URL('./', url).href, '')); });
-    const answer = await page.goto(opened);
+    const [answer, scan] = await inTurn(async () => [await page.goto(opened), await lastScan(page, 0)])
+      .catch((error) => { throw new Error(`${opened} did not scan its first picture: ${error.message}`); });
     const row = { tag, opened, status: answer.status() };
     // A heading keeps a name such as QR-Code on one line with a span, which is no part of its text.
     const raw = (await answer.text()).replace(/<\/?span[^>]*>/g, '');
-    const scan = await lastScan(page, 0);
     row.scan = { state: scan.state, summary: scan.summary, codes: scan.report ? codesOf(scan.report) : [] };
     row.landed = page.url();
     Object.assign(row, await page.evaluate(facts));

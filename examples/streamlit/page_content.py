@@ -20,10 +20,10 @@ from urllib.parse import quote, urlencode
 LANGUAGES = {
     "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
     "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
-    "ar": "العربية", "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe",
-    "th": "ไทย", "zh-tw": "繁體中文",
+    "ar": "العربية", "hu": "Magyar", "nl": "Nederlands", "pl": "Polski", "sv": "Svenska", "vi": "Tiếng Việt",
+    "tr": "Türkçe", "uk": "Українська", "he": "עברית", "th": "ไทย", "zh-tw": "繁體中文",
 }
-RIGHT_TO_LEFT = {"ar"}
+RIGHT_TO_LEFT = {"ar", "he"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
 FRONT_PAGES = TEXTS.parent / "front-pages.json"
 
@@ -53,16 +53,19 @@ def language(asked: str | None, browser: str | None) -> str:
 
 def plural(code: str, count: int) -> str:
     """The form of a noun after COUNT, by the name Unicode gives it: 1 code is "one", 2 codes are "other"."""
+    unit, rest = count % 10, count % 100
+    teen = 10 < rest < 20
     if code in ("id", "ja", "ko", "th", "vi", "zh-cn", "zh-tw"):
         return "other"
-    tens, hundreds = count % 10, count % 100
     if code == "ar":
         return ({1: "one", 2: "two"}.get(count) or
-                ("few" if 3 <= hundreds <= 10 else "many" if hundreds >= 11 else "other"))
-    if code == "ru" and tens == 1 and hundreds != 11:
+                ("few" if 3 <= rest <= 10 else "many" if rest >= 11 else "other"))
+    if code == "he" and count == 2:
+        return "two"
+    if code in ("ru", "uk") and unit == 1 and not teen:
         return "one"
-    if code in ("pl", "ru") and count != 1:
-        return "few" if 2 <= tens <= 4 and not 12 <= hundreds <= 14 else "many"
+    if code in ("pl", "ru", "uk") and count != 1:
+        return "few" if 2 <= unit <= 4 and not teen else "many"
     return "one" if count == 1 else "other"
 
 
@@ -120,11 +123,14 @@ BANNERS = {
     "zh-cn": shared("zh-CN"),
     "ru": shared("ru-RU"),
     "ar": shared("ar-AE"),
+    "hu": shared("hu-HU"),
     "nl": shared("nl-NL"),
     "pl": shared("pl-PL"),
     "sv": shared("sv-SE"),
     "vi": shared("vi-VN"),
     "tr": shared("tr-TR"),
+    "uk": shared("uk-UA"),
+    "he": shared("he-IL"),
     "th": shared("th-TH"),
     "zh-tw": shared("zh-TW"),
 }

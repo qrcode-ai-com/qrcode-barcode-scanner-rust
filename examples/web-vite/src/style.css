@@ -52,10 +52,11 @@ h2 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); }
 :root:lang(ko) { --letters: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Noto Sans KR", sans-serif; }
 :root:lang(th) { --letters: "Thonburi", "Leelawadee UI", "Noto Sans Thai", sans-serif; }
 :root:lang(ar) { --letters: "SF Arabic", "Noto Sans Arabic", sans-serif; }
+:root:lang(he) { --letters: "SF Hebrew", "Arial Hebrew", "Noto Sans Hebrew", sans-serif; }
 /* Korean breaks a line between two words. Letters that join, or that carry signs above and below,
    keep their own space and a taller line. */
 :root:lang(ko) body { word-break: keep-all; overflow-wrap: break-word; }
-:root:is(:lang(ko), :lang(zh)) :is(h1, h2, #headline) { letter-spacing: -0.01em; line-height: 1.2; }
+:root:is(:lang(he), :lang(ko), :lang(zh)) :is(h1, h2, #headline) { letter-spacing: -0.01em; line-height: 1.2; }
 :root:is(:lang(ar), :lang(th)) :is(h1, h2, h3, summary, #headline, .drop-cue) { letter-spacing: 0; line-height: 1.4; }
 :root:lang(vi) :is(h1, h2, #headline) { letter-spacing: -0.015em; line-height: 1.22; }
 :root:is(:lang(ar), :lang(th), :lang(vi)) .picture { line-height: 1.6; }
@@ -458,6 +459,10 @@ footer p { max-width: 44rem; margin-bottom: 0.5rem; }
   .runtimes { gap: 1rem; }
   .choose p { display: none; }
   .choose p[data-said] { display: block; }
+}
+/* The three searches stay on one line on the narrowest phones, in every language. */
+@media (max-width: 23.5rem) {
+  .segments span { padding-inline: 0.5rem; font-size: 0.875rem; }
 }
 @media (min-width: 48rem) {
   .cards { grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
