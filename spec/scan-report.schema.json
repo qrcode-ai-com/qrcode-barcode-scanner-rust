@@ -726,6 +726,11 @@
       "properties": {
         "geometry": {
           "$ref": "#/$defs/OccurrenceGeometry"
+        },
+        "red_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The red light the dark part of the copy sends back over the red light its light part does, estimated from the red channel of the picture in linear light: 0 for black on white, over 1 when the dark part holds more red. Not a measure of ink. Absent when it is not measured (01-report.md § Occurrences)."
         }
       }
     },

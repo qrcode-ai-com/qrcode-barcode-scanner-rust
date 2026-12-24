@@ -528,8 +528,12 @@ const OCCURRENCE_OBJECTS: &str = r#"{"valid":[
 {"geometry":{"kind":"partial","points":[{"x":57.5,"y":153.5}],"reader":"rxing"}},
 {"geometry":{"kind":"partial","points":[{"x":57.5,"y":153.5},{"x":333.5,"y":153.5},{"x":365,"y":153.5},{"x":500,"y":153.5}],"reader":"rxing"}},
 {"geometry":{"kind":"partial","points":[{"x":1,"y":1},{"x":2,"y":1},{"x":3,"y":1},{"x":4,"y":1},{"x":5,"y":1},{"x":6,"y":1},{"x":7,"y":1},{"x":8,"y":1}],"reader":"rqrr"}},
-{"geometry":{"kind":"unavailable","points":[],"reader":null}}
+{"geometry":{"kind":"unavailable","points":[],"reader":null}},
+{"geometry":{"kind":"segment","points":[{"x":51,"y":393.5},{"x":293,"y":393.5}],"reader":"rxing"},"red_ratio":0},
+{"geometry":{"kind":"segment","points":[{"x":51,"y":393.5},{"x":293,"y":393.5}],"reader":"rxing"},"red_ratio":3.358}
 ],"invalid":[
+{"why":"a ratio under zero","value":{"geometry":{"kind":"unavailable","points":[],"reader":null},"red_ratio":-0.1}},
+{"why":"a ratio that is null and not absent","value":{"geometry":{"kind":"unavailable","points":[],"reader":null},"red_ratio":null}},
 {"why":"quad of three points","value":{"geometry":{"kind":"quad","points":[{"x":0,"y":0},{"x":9,"y":0},{"x":9,"y":9}],"reader":"rqrr"}}},
 {"why":"segment of three points","value":{"geometry":{"kind":"segment","points":[{"x":0,"y":0},{"x":5,"y":0},{"x":9,"y":0}],"reader":"rxing"}}},
 {"why":"partial without a point","value":{"geometry":{"kind":"partial","points":[],"reader":"rxing"}}},

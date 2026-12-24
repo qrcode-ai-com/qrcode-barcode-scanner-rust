@@ -66,6 +66,7 @@ mod ladder;
 mod matrix;
 pub mod options;
 mod payload;
+mod red_ratio;
 mod report;
 mod rescue;
 mod retail;
@@ -350,7 +351,7 @@ impl Scanner {
         let alpha_report =
             alpha_context.map(|context| context.into_report(fallback_used, envelope));
         let dl_legacy = self.config.gs1_digital_link_legacy;
-        let mut report = build_report(outcome, scored, alpha_report, dl_legacy);
+        let mut report = build_report(outcome, &planes, scored, alpha_report, dl_legacy);
         // the retail transmission reads the published detections only
         report.retail = retail::report(&report.detections, self.config.retail);
         Ok(report)
@@ -641,8 +642,12 @@ fn routed_payload(
 /// its observed account, `text` and `charset` per spec/01 rules 1-3. The
 /// payload is routed by FNC1 position, symbology and charset (spec/05): no
 /// structured reading is ever built from text the scanner could not read.
+/// Each occurrence's `red_ratio` is read from `planes`, except over a
+/// background the scanner chose itself (`alpha`): that red is not the
+/// picture's.
 fn build_report(
     outcome: ladder::LadderOutcome,
+    planes: &transform::SourcePlanes,
     scored: Option<(Score, Vec<Hint>)>,
     alpha: Option<report::AlphaReport>,
     dl_legacy: bool,
@@ -671,6 +676,7 @@ fn build_report(
             },
         });
     }
+    let colours = alpha.is_none().then_some(planes);
     let detections = outcome
         .merged
         .into_iter()
@@ -700,7 +706,15 @@ fn build_report(
                     inverted: m.corners.is_some().then_some(m.photometric_inverted),
                 },
                 engines: m.engines,
-                occurrences: m.occurrences.into_iter().map(wire_occurrence).collect(),
+                occurrences: m
+                    .occurrences
+                    .into_iter()
+                    .map(|footprint| {
+                        let red_ratio =
+                            colours.and_then(|planes| red_ratio::ratio(planes, &footprint));
+                        wire_occurrence(footprint, red_ratio)
+                    })
+                    .collect(),
             }
         })
         .collect();
@@ -715,8 +729,12 @@ fn build_report(
     }
 }
 
-/// A validated footprint as a published occurrence.
-fn wire_occurrence(footprint: engine::occurrence::Footprint) -> report::Occurrence {
+/// A validated footprint, and the red measured there, as a published
+/// occurrence.
+fn wire_occurrence(
+    footprint: engine::occurrence::Footprint,
+    red_ratio: Option<f32>,
+) -> report::Occurrence {
     use engine::occurrence::Kind;
     report::Occurrence {
         geometry: report::OccurrenceGeometry {
@@ -729,6 +747,7 @@ fn wire_occurrence(footprint: engine::occurrence::Footprint) -> report::Occurren
             points: footprint.points,
             reader: footprint.detector,
         },
+        red_ratio,
     }
 }
 

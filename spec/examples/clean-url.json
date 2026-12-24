@@ -64,7 +64,8 @@
               }
             ],
             "reader": "rxing"
-          }
+          },
+          "red_ratio": 0.0
         }
       ]
     }

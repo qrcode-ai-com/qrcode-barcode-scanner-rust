@@ -311,6 +311,10 @@ by `score_skip_checks: ["uec"]` still counts, so a skip never moves it.
 | `fixed_pattern_damage` | worst finder integrity; quiet-zone violation caps at `d` | a ≥0.95 · b ≥0.90 · c ≥0.80 · d ≥0.70 |
 | `unused_error_correction` | the UEC margin (above; `p` not subtracted) | ISO UEC bands |
 
+The card is measured in grey, so `symbol_contrast` can be `a` for a red code
+on white. The red of each copy is in `occurrences[].red_ratio`
+(01-report.md § Occurrences), which no grade reads.
+
 ## The honesty line (do not oversell)
 
 A conformant ISO 15415 grade requires calibrated reflectance, controlled

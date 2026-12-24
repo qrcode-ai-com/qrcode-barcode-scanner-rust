@@ -201,3 +201,12 @@ quiet zone. The ECI witness of the same family is `../eci/eci4-eci26-equal-text.
 |---|---|---|---|
 | `qr-twins-code128.png` | two identical QRs `https://qrc-ai.com/occurrences` (v3, 5 px modules) and the bwip-js Code 128 `STOCK-4827` beside them | QRs at (40, 40) and (265, 40), the Code 128 at (470, 60), 988 × 390: two contents, three occurrences | `4fe4cbd4b186dcab6f3f129b406010122975f3adf0cd8961e842ee849e4cf318` |
 | `qr-small-datamatrix.png` | a QR `https://qrc-ai.com/mixed-symbols` (v3, 12 px modules) and the bwip-js 4.11.4 Data Matrix `DM-4827` (`raw({bcid: "datamatrix", text: "DM-4827", scale: 1})`, 3 px modules, four-module quiet zone) | QR at (40, 40), the Data Matrix at (1300, 240), 1600 × 600 | `645add40ae7c2524e93d86f58d35c3b3933c0b691d7ab9bac9bfae433a4beeb6` |
+
+The red of a copy (`tests/red_ratio.rs`): `../clean/gs1-fnc1.png` at 3 pixels
+a module, its dark pixels `#d00000` and its light ones white, saved by Pillow
+12.2.0 as a JPEG whose colour is stored at half size
+(`save(path, quality=90, subsampling='4:2:0')`).
+
+| File | Symbol | sha256 |
+|---|---|---|
+| `qr-red-half-chroma.jpg` | the QR Code of `gs1-fnc1.png`, 111 × 111 | `8e7ddc104eb2d9fdea4f4dda890cdd2657b1e9982990830e302e555f55096d55` |

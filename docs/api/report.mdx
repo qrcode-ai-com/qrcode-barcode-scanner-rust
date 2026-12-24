@@ -172,7 +172,15 @@ Machine-readable mirrors — load these directly in tools and agents:
   validated shape, such as finder centres) · `unavailable` (nothing
   measured; `reader` is `null`). `reader` is `rxing` or `rqrr` — never
   `rescue`: a rescued grid is rqrr's. Independent of `corners`, which keep
-  rqrr's grid frame. Rules:
+  rqrr's grid frame.
+
+  In a colour picture, a copy measured as a `quad` or a `segment` also has a
+  `red_ratio`: the red light its dark part sends back over the red light its
+  light part does. It is `0` for black on white, about `0.63` for a `#d00000`
+  red on white, and over `1` when the dark part holds more red. It is an
+  estimate from the red channel of the picture, not a measure of ink: a deep
+  red ink can look dark on a screen, so a low number proves nothing about a
+  print. The key is absent when nothing was measured. Rules:
   [`spec/01-report.md` § Occurrences](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md).
 </ResponseField>
 
