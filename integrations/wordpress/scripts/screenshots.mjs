@@ -1,7 +1,7 @@
 // The screenshots of the plugin's directory page, taken on the small sites of three invented brands.
 //
 //   node scripts/screenshots.mjs [--locale en_US] [--scenes ../../docs/assets/scenes]
-//       [--zip build/qr-code-ai-qr-barcode-scanner-0.1.5.zip] [--out build/screenshots/LOCALE]
+//       [--zip build/qr-code-ai-qr-barcode-scanner-0.1.6.zip] [--out build/screenshots/LOCALE]
 //       [--wp latest] [--php 8.3] [--only desktop|editor|phone] [--port 9410] [--site URL]
 //
 // Run `npm run build` first. The script starts WordPress Playground in the language of LOCALE,

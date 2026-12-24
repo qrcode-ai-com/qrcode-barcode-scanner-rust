@@ -174,7 +174,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-This writes `build/qr-code-ai-qr-barcode-scanner-0.1.5.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
+This writes `build/qr-code-ai-qr-barcode-scanner-0.1.6.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
 
 To run the tests, on a new WordPress site that starts on your computer:
 

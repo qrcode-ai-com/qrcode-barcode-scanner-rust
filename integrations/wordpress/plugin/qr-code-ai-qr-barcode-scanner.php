@@ -3,7 +3,7 @@
  * Plugin Name:       QR Code AI – QR & Barcode Scanner
  * Plugin URI:        https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress
  * Description:       Let visitors read a QR code or a barcode from a photo or an image, on any page. A block and a shortcode. The image stays in their browser.
- * Version:           0.1.5
+ * Version:           0.1.6
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * Author:            QR Code AI
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QRCODE_BARCODE_SCANNER_VERSION', '0.1.5' );
+define( 'QRCODE_BARCODE_SCANNER_VERSION', '0.1.6' );
 define( 'QRCODE_BARCODE_SCANNER_FILE', __FILE__ );
 
 require_once __DIR__ . '/includes/languages.php';
