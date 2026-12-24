@@ -8,13 +8,13 @@
   "samples": {
     "parcel": {
       "label": "Paket",
-      "alt": "Ett gult paket på ett gult bord, sett uppifrån och förseglat med koboltblå tejp. På etiketten finns en blå QR-kod på gul botten och en bred streckkod, bredvid en öppen låda med citroner.",
-      "holds": "Etiketten på ett paket citroner. QR-koden innehåller en kort länk till QR Code AI, och streckkoden ett lagernummer."
+      "alt": "Ett violett paket sett uppifrån på ett plommonfärgat bord: på den vita etiketten finns en mörkt vinröd QR-kod på rosa botten och en bred streckkod. Runt om ligger plommon, en burk honung med en honungsslev av trä och en bit vaxkaka.",
+      "holds": "Etiketten på ett paket med plommon och honung. QR-koden öppnar QR Code AI:s webbplats, och streckkoden innehåller ett lagernummer."
     },
     "concert": {
       "label": "Konsert",
-      "alt": "En inramad konsertaffisch på en våt vägg med lila kakel på natten: en våg av färgat glas framför en solnedgång, en stor QR-kod för biljetter och rosa neonljus som speglas i gatan.",
-      "holds": "En konsertaffisch på stan. QR-koden bredvid ”Tickets here” (biljetter här) öppnar QR-skannern."
+      "alt": "En inramad konsertaffisch på en vägg av rött tegel, upplyst av en lampa: en citrongul måne över mjuka kullar i rosa och lila, sex fåglar, namnet Ondaluna och en stor QR-kod för biljetter. Till vänster en regnvåt gård med ljusslinga, bänkar och en cykel.",
+      "holds": "En konsertaffisch på en fabriksgård. QR-koden bredvid ”Biljetter här” öppnar QR Code AI:s webbplats."
     },
     "drink": {
       "label": "Dryck",
@@ -23,8 +23,8 @@
     },
     "cafe": {
       "label": "Kafé",
-      "alt": "En orange bordsskylt med en stor brun QR-kod på ett soligt kafébord, bredvid en latte, en croissant och en orange ranunkel i en bärnstensfärgad vas. På skylten står det ”Scan for the menu”.",
-      "holds": "En skylt på ett kafébord med texten ”Scan for the menu” (skanna för att se menyn). QR-koden öppnar QR-kodgeneratorn."
+      "alt": "Ett ljuslila bordskort med en stor mörk QR-kod på ett petrolblått kafébord, bredvid en kopp bryggkaffe, en bit plommonkaka med smuldeg och vispgrädde och en blåklint. På kortet står ”Gott kaffe, god morgon.” och ”Skanna för menyn”.",
+      "holds": "En skylt på ett kafébord med texten ”Skanna för menyn”. QR-koden öppnar QR Code AI:s webbplats."
     },
     "boarding": {
       "label": "Flyg",
@@ -43,8 +43,8 @@
     },
     "market": {
       "label": "Marknad",
-      "alt": "Ett grönt marknadsbord sett uppifrån, med lime, basilika, sparris, sallad och rädisor runt fem koder: en streckkod på en klisterlapp för lime, en QR-kod på pestons etikett, en Data Matrix på ett rött basilikakort och, på kvittot, en streckkod till och en Aztec-kod.",
-      "holds": "Fem koder på ett foto: en prislapp, en hängetikett, ett lådkort och ett kvitto."
+      "alt": "Ett mintgrönt marknadsbord sett uppifrån med vit sparris, körsbär, kålrabbi, dill, rädisor och rågbröd runt fem koder: en streckkod på en körsbärsetikett, en QR-kod på en skylt med texten ”I dag sparris”, en Data Matrix på ett rosa dillkort, och en andra streckkod och en Aztec-kod på ett kvitto på 204 kronor.",
+      "holds": "Fem koder på ett foto: en prislapp, en skylt, ett lådkort och ett kvitto."
     },
     "coffee-without-code": {
       "label": "Ingen kod",

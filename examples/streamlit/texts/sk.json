@@ -8,13 +8,13 @@
   "samples": {
     "parcel": {
       "label": "Balík",
-      "alt": "Žltý balík na žltom stole pri pohľade zhora, prelepený kobaltovomodrou páskou. Na štítku je modrý QR kód na žltom podklade a široký čiarový kód, vedľa stojí otvorená škatuľa citrónov.",
-      "holds": "Štítok balíka s citrónmi. V QR kóde je krátky odkaz na QR Code AI, v čiarovom kóde skladové číslo."
+      "alt": "Levanduľovomodrý balík na stole rovnakej farby pri pohľade zhora: na bielom štítku je tmavozelený QR kód na svetlozelenom podklade a široký čiarový kód. Okolo ležia červenolíce marhule, zväzok levandule previazaný špagátom a pohár marhuľového džemu s lyžičkou.",
+      "holds": "Štítok balíka s marhuľami a levanduľou. QR kód otvorí web QR Code AI, v čiarovom kóde je skladové číslo."
     },
     "concert": {
       "label": "Koncert",
-      "alt": "Zarámovaný koncertný plagát v noci na mokrej stene z fialových kachličiek: vlna z farebného skla pred zapadajúcim slnkom, veľký QR kód na vstupenky a ružové odlesky neónov na ulici.",
-      "holds": "Koncertný plagát na ulici. QR kód vedľa nápisu „Tickets here“ (vstupenky tu) otvorí čítačku QR kódov."
+      "alt": "Zarámovaný koncertný plagát na tmavozelenej stene, osvetlený lampou: malinovočervený mesiac medzi veľkými listami a kvetmi indigovej modrotlače, meno Ondaluna a veľký QR kód na vstupenky. Vľavo večerný dvor s pavlačou, muškátmi, reťazou žiaroviek a okrúhlymi stolíkmi.",
+      "holds": "Koncertný plagát na dvore s pavlačou. QR kód vedľa nápisu „Vstupenky tu“ otvorí web QR Code AI."
     },
     "drink": {
       "label": "Limonáda",
@@ -23,8 +23,8 @@
     },
     "cafe": {
       "label": "Kaviareň",
-      "alt": "Oranžová stolová kartička s veľkým hnedým QR kódom na slnečnom stolíku v kaviarni, vedľa káva s mliekom, croissant a oranžový iskerník v jantárovej váze. Na kartičke stojí „Scan for the menu“.",
-      "holds": "Kartička na stolíku v kaviarni s nápisom „Scan for the menu“ (naskenujte si ponuku). Jej QR kód otvorí generátor QR kódov."
+      "alt": "Nebovomodrá kartička s veľkým tmavým QR kódom na stole z červeného mramoru, vedľa káva s mliečnou penou a pohár vody na tácke, dva plátky makovníka a miska sliviek. Na kartičke stojí „Dobré ráno, káva už vonia.“ a „Naskenujte si menu“.",
+      "holds": "Kartička na stolíku v kaviarni s nápisom „Naskenujte si menu“. Jej QR kód otvorí web QR Code AI."
     },
     "boarding": {
       "label": "Let",
@@ -43,8 +43,8 @@
     },
     "market": {
       "label": "Trh",
-      "alt": "Zelený stôl na trhu pri pohľade zhora, na ňom limetky, bazalka, špargľa, šalát a reďkovka okolo piatich kódov: čiarový kód na nálepke limetky, QR kód na štítku pesta, Data Matrix na červenej kartičke bazalky a na účtenke ďalší čiarový kód a kód Aztec.",
-      "holds": "Päť kódov na jednej fotke: cenovka, štítok, kartička z debničky a účtenka."
+      "alt": "Koralový obrus na trhu pri pohľade zhora: červená a žltá paprika, slivky, cesnak, kukurica, makovice a kuriatka okolo piatich kódov. Čiarový kód na štítku sliviek, QR kód na tabuľke „Dnes lečo“, Data Matrix na fialovej kartičke s makom, druhý čiarový kód a kód Aztec na bločku za 15 €.",
+      "holds": "Päť kódov na jednej fotke: cenovka, tabuľka, kartička z debničky a účtenka."
     },
     "coffee-without-code": {
       "label": "Bez kódu",
