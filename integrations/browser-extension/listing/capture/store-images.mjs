@@ -37,7 +37,7 @@ import { chromium } from 'playwright';
 import {
   HERE, ROOT, check, finished, option, readState, ready, same,
 } from '../../test/page-contract.mjs';
-import { BAR, SITES, WINDOW, desktop, marquee, smallTile } from './pages.mjs';
+import { BAR, SITES, WINDOW, desktop, freeSide, marquee, smallTile } from './pages.mjs';
 
 const extensionDir = resolve(option('--extension', join(HERE, 'build', 'chrome')));
 const out = resolve(option('--out', join(HERE, 'listing', 'images')));
@@ -78,6 +78,13 @@ function sceneOf(name) {
     codes: found.codes.map(({ symbology, text }) => [symbology, text]).sort() };
 }
 
+/** Where the QR code of a scene ends, as a part of the width of the photograph. */
+function rightOf(name) {
+  const { codes, image } = kit.find((scene) => scene.name === name);
+  const { points } = codes.find((one) => one.symbology === 'qr_code').geometry;
+  return Math.max(...points.map(({ x }) => x)) / image.width;
+}
+
 // ------------------------------------------------------------------ the sites, on this machine
 
 /** The address of a site, as its language writes it, and its page. */
@@ -85,7 +92,8 @@ function siteOf(name) {
   const { host, path } = sites[spoken][name];
   return { host, path, url: `https://${host}${path}`, page: () => SITES[name]({
     words: sites[spoken][name], photo: `/photos/${encodeURIComponent(basename(sceneOf(name).path))}`,
-    fonts: Boolean(fonts), lang: spoken.replace('_', '-'), dir: direction(spoken) }) };
+    fonts: Boolean(fonts), lang: spoken.replace('_', '-'), dir: direction(spoken),
+    right: rightOf(name) }) };
 }
 
 const work = mkdtempSync(join(tmpdir(), 'qrscan-store-images-'));
@@ -304,7 +312,8 @@ if (only.includes('3')) {
     'the menu tab names the site of the image');
   await picture({ windows: [
     { x: 0, y: 0, ...WINDOW, ...behind },
-    { x: 576, y: 54, width: 424, height: height + BAR, front: true, icon: true, address: NAME,
+    { x: freeSide(rightOf('cafe')) === 'left' ? 24 : 576, y: 54, width: 424, height: height + BAR,
+      front: true, icon: true, address: NAME,
       image: await png(page) },
   ] }, 'screenshot-3-menu-1280x800.png');
   await page.close();

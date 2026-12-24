@@ -8,7 +8,7 @@ store: the account, its agreement, the upload and the submit button are the publ
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-chrome-0.1.9.zip` |
-| SHA-256 | `6be619e79816849c7b4e27b4aaebf4af4700be0c2644a2a58d6bd0f9b9b20182` |
+| SHA-256 | `234d7574b3779282009b38ff00bb29d6b2478e0734d80408ccdf51e52604398a` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
 | Manifest | Manifest V3, version 0.1.9, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
@@ -35,7 +35,8 @@ and [chromium-translations.json](chromium-translations.json).
   store asks.
 - **Screenshots.** One to five, at 1280 × 800 or 640 × 400. The four here are captured from the
   real build by `npm run store-images`, on the pages of invented sites whose names end in
-  `.example`.
+  `.example`. The form takes a set for each language: those of a language that has pages on
+  qrcode-ai.com show the extension, the labels and the prices in that language.
 - **Name and summary.** The store reads them from the catalogs of the package, in 55 languages:
   45 and 132 characters at most, which `npm test` checks.
 - **Languages without a page.** Thirteen languages have no page on qrcode-ai.com. Their

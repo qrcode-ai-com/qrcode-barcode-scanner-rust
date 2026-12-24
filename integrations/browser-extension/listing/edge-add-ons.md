@@ -8,7 +8,7 @@ store: the account, its agreement, the upload and the publish button are the pub
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-edge-0.1.9.zip` |
-| SHA-256 | `6720fec866a8dbf14b16ca4a19d5ca06791401f83e7849da3694c5bac19ba0d2` |
+| SHA-256 | `de73ce911258145ce0e4389685525042eca3994a52b6f3ab9d464f6da9949f2e` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel msedge` in Microsoft Edge |
 | Manifest | Manifest V3, version 0.1.9, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
@@ -35,12 +35,12 @@ and [chromium-translations.json](chromium-translations.json).
 - **Description length.** 250 to 10,000 characters; `npm test` checks each one, and that none
   names another browser.
 - **Pictures.** Logo 300 × 300; tiles 440 × 280 and 1400 × 560; at most six screenshots, at
-  1280 × 800 or 640 × 480. The screenshots show a neutral window, no browser's frame. French,
-  German, Spanish, Brazilian Portuguese, Italian and Japanese have their own set, with the
-  extension, the labels, the prices and the dates in that language; the other languages take the
-  English set.
-- **Search terms.** At most seven, each of 30 characters or fewer, 21 words in all. The same
-  languages have their own, in [edge-search-terms.json](edge-search-terms.json).
+  1280 × 800 or 640 × 480. The screenshots show a neutral window, no browser's frame. A language
+  that has pages on qrcode-ai.com has its own set, with the extension, the labels, the prices and
+  the dates in that language, on photographs of the country; the others take the English set.
+- **Search terms.** At most seven, each of 30 characters or fewer, 21 words in all. A language has
+  its own in [edge-search-terms.json](edge-search-terms.json), written from what people there
+  search; one that is not in that file takes the English ones.
 - **Privacy.** The answers are those of the Chrome Web Store's privacy tab. They must agree with
   the privacy page, which says the same.
 - **A higher version for each upload.** An update of a draft or of a public extension needs a

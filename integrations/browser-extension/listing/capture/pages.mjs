@@ -22,13 +22,15 @@ const sheet = (css, { fonts, lang = 'en', dir = 'ltr' }) => `<!doctype html>
 <link rel="icon" href="data:,">${fonts ? '<link rel="stylesheet" href="/fonts/fonts.css">' : ''}
 <style>* { box-sizing: border-box; margin: 0; } html, body { height: 100%; overflow: hidden; }
 body { font: 14px/1.45 ${family(lang)}; -webkit-font-smoothing: antialiased; } img { display: block; }
+:lang(ko) { word-break: keep-all; }
 .greek { font-family: ${SYSTEM}; }
 ${css}</style></head><body>`;
 
 // ------------------------------------------------------------------ the invented sites
 
 // Each takes the words of sites.json for one language, the address of its photograph, the language
-// and its direction, and whether fonts are served.
+// and its direction, whether fonts are served, and `right`, where the QR code of the photograph
+// ends, as a part of its width.
 const links = (words) => words.map((word) => `<span>${escape(word)}</span>`).join('');
 
 /** A fruit shop: the order page of a parcel of lemons. */
@@ -55,26 +57,36 @@ li:first-child { border-color: #ffc400; color: #0a1a5c; font-weight: 600; }
 <span class="go">${escape(words.follow)}</span>
 <ol>${words.steps.map((step) => `<li>${escape(step)}</li>`).join('')}</ol></section></body></html>`;
 
-// The extension covers the right of the two pages below: their words stay at its left in a language
-// written from right to left too.
+// The extension covers a side of the two pages below: their words stay at the other one, in a
+// language written from right to left too, and so does the card with the code.
 
-/** An open-air concert: its poster on a wall at night. */
-const concert = ({ words, photo, fonts, lang, dir }) => `${sheet(`
+/** An open-air concert: its poster on a wall at night. The popup hangs at the right, from x = 604:
+ * a photograph whose poster is there moves to the left, up to the end of the poster. */
+const concert = ({ words, photo, fonts, lang, dir, right }) => {
+  const moved = Math.max(0, Math.round(right * 808 + 26 - 588));
+  const fade = moved ? 588 : 560;
+  return `${sheet(`
 body { background: #170330; color: #ffe3f3; font-family: Archivo, ${family(lang)}; }
 header { height: 54px; display: flex; align-items: center; gap: 26px; padding: 0 28px;
   font-weight: 550; white-space: nowrap; } [dir=rtl] header { padding-right: 448px; }
 header b { font-size: 25px; font-weight: 850; letter-spacing: -.045em; margin-inline-end: 12px; }
-.photo { position: absolute; left: 0; width: 808px; height: 539px; }
-body::after { content: ''; position: absolute; left: 560px; top: 54px; width: 464px; height: 539px;
-  background: linear-gradient(90deg, #17033000, #170330 52%); }
+.photo { position: absolute; left: -${moved}px; width: 808px; height: 539px; }
+body::after { content: ''; position: absolute; left: ${fade}px; top: 54px; width: ${1024 - fade}px;
+  height: 539px; background: linear-gradient(90deg, #17033000, #170330 ${801 - moved - fade}px); }
 `, { fonts, lang, dir })}<header><b>${escape(words.brand)}</b>${links(words.links)}</header>
 <img class="photo" src="${photo}" alt=""></body></html>`;
+};
+
+/** The side of the café's page that the scanner's window takes: the one without the card. */
+export const freeSide = (right) => (right > 0.6 ? 'left' : 'right');
 
 /** A café: the page of its menu, with the card that stands on its tables. */
-const cafe = ({ words, photo, fonts, lang, dir }) => `${sheet(`
+const cafe = ({ words, photo, fonts, lang, dir, right }) => `${sheet(`
 body { background: #fff3e4; color: #5a1f0c; }
 header { height: 58px; display: flex; align-items: center; gap: 26px; padding: 0 28px;
-  font-weight: 550; white-space: nowrap; } [dir=rtl] header { padding-right: 476px; }
+  font-weight: 550; white-space: nowrap; }
+${freeSide(right) === 'right' ? '[dir=rtl] header { padding-right: 476px; }'
+    : '[dir=ltr] header { padding-left: 476px; }'}
 header b { font: 700 27px/1 Fraunces, ${lang === 'ja' ? "'Kaisei Decol'" : "'New York'"}, Georgia, serif;
   letter-spacing: -.02em; margin-inline-end: 12px; }
 .photo { width: 1024px; height: 534px; object-fit: cover; object-position: 50% ${lang === 'it' ? 31 : 40}%; }
