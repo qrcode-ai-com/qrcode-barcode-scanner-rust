@@ -328,9 +328,9 @@
       "thorough": "Escaneja en mode Exhaustiu",
       "closer": "Fes la foto de més a prop, ben de cara i sense reflexos, i deixa un marge buit al voltant del codi.",
       "another": "Tria una altra imatge",
-      "guide": "Llegeix la guia amb imatges: ",
-      "guideName": "Per què un codi QR o un codi de barres no s'escaneja",
-      "guideEnd": " (en anglès).",
+      "guide": "Llegeix a la guia: ",
+      "guideName": "El codi no es llegeix? Comprova quatre coses",
+      "guideEnd": ".",
       "sample": "Mira què mostra un escaneig d'una foto amb dos codis.",
       "scan": "Escaneja {name}"
     },

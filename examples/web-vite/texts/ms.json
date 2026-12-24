@@ -327,9 +327,9 @@
       "thorough": "Imbas dengan mod Teliti",
       "closer": "Ambil gambar dengan lebih dekat, tepat dari hadapan dan tanpa silau, serta kekalkan jidar kosong di sekeliling kod.",
       "another": "Pilih imej lain",
-      "guide": "Baca panduan bergambar: ",
-      "guideName": "Mengapa kod QR atau kod bar tidak dapat diimbas",
-      "guideEnd": " (dalam bahasa Inggeris).",
+      "guide": "Baca dalam panduan: ",
+      "guideName": "Kod tidak terbaca? Semak empat perkara",
+      "guideEnd": ".",
       "sample": "Lihat hasil imbasan pada gambar yang mempunyai dua kod.",
       "scan": "Imbas {name}"
     },

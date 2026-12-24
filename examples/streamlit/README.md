@@ -68,7 +68,7 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 
 Without `?lang=`, the page takes the language of your browser, and English when it does not speak it. The menu at the top right changes the language and writes it in the address, so the link you share opens in the same one.
 
-German, Spanish, French, Italian, Japanese and Portuguese have their own parcel, concert poster, menu card, museum panel and market table: the words on them are translated, and their QR codes open a page of QR Code AI in that language. The other languages show the English photos for now. The four other pictures are the same everywhere, and the page says in its language what each picture holds.
+Every language has its own parcel, concert poster, menu card and market table: photographs of its country, with its words, its products and its prices, and QR codes that open QR Code AI in that language. German, Spanish, French, Italian, Japanese and Portuguese also have their own museum panel. The other pictures are the same everywhere, and the page says in its language what each picture holds.
 
 Arabic and Hebrew are mirrored: the page reads from right to left, while code, web addresses and the report keep their order from left to right.
 
@@ -150,7 +150,7 @@ To add a language:
 
 1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, up to five in Arabic. `plural` in `page_content.py` chooses between them.
 2. In `page_content.py`, add its name to `LANGUAGES` and its banner to `BANNERS`, in the order of the names in the repository's README. `shared("da-DK")` is the English banner with a link to the home page in that language. A language written from right to left also goes in `RIGHT_TO_LEFT`.
-3. When it has its five translated pictures, put them in `docs/assets/scenes/da/` and add the language to `PHOTOS` in `scan_view.py`. Until then, it shows the English ones.
+3. When it has its own parcel, concert poster, menu card and market table, put them in `docs/assets/scenes/da/`, add the language to `PHOTOS` in `scan_view.py` and describe them under `samples` in its texts. Until then, it shows the English ones.
 
 The tests name each text that is missing, unused or still in English, and each link that leads to another language.
 

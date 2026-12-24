@@ -23,20 +23,24 @@ MAX_BUDGET_MS = 60_000
 UPLOAD_BUDGET_MS = 10_000
 ASSETS = pathlib.Path(__file__).resolve().parents[2] / "docs" / "assets"
 ASSETS_URL = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/"
-# The languages whose words are on photos of their own, each in its folder of docs/assets/scenes. The
-# others show the English photos, described in their language.
-PHOTOS = {"de", "es", "fr", "it", "ja", "pt-br"}
+# The languages whose words are on photos of their own, each in its folder of docs/assets/scenes: a
+# parcel, a concert poster, a menu card and a market table, and a museum panel for the first six. What a
+# language has no photo of, it shows in English, described in its language.
+MUSEUMS = frozenset({"de", "es", "fr", "it", "ja", "pt-br"})
+PHOTOS = MUSEUMS | {
+    "af", "ar", "bg", "ca", "cs", "da", "el", "fi", "he", "hi", "hu", "id", "is", "ko", "lt", "ms", "nb", "nl",
+    "pl", "ro", "ru", "sk", "sl", "sr", "sv", "ta", "th", "tr", "uk", "vi", "zh-cn", "zh-tw"}
 
 
 class Sample(NamedTuple):
     """One of the repository's pictures: NAME.jpg to scan, NAME-thumb.webp to choose it."""
     name: str
     folder: str = "scenes"
-    translated: bool = False  # its words exist in the languages of PHOTOS, in a folder for each
+    translated: frozenset[str] = frozenset()  # the languages that have it in their own folder
 
     def place(self, language: str) -> str:
         """The folder that holds the picture for a page in LANGUAGE."""
-        return f"{self.folder}/{language}" if self.translated and language in PHOTOS else self.folder
+        return f"{self.folder}/{language}" if language in self.translated else self.folder
 
     @property
     def file(self) -> str:
@@ -50,9 +54,9 @@ class Sample(NamedTuple):
 # Together they show five formats: QR Code, Code 128, EAN-13, Aztec, Data Matrix. The last one holds no
 # code, so a visitor also sees that answer.
 SAMPLES = {item.name: item for item in (
-    Sample("parcel", translated=True), Sample("concert", translated=True), Sample("drink"),
-    Sample("cafe", translated=True), Sample("boarding"), Sample("skincare"), Sample("museum", translated=True),
-    Sample("market", translated=True), Sample("coffee-without-code", "readme/objects"))}
+    Sample("parcel", translated=PHOTOS), Sample("concert", translated=PHOTOS), Sample("drink"),
+    Sample("cafe", translated=PHOTOS), Sample("boarding"), Sample("skincare"), Sample("museum", translated=MUSEUMS),
+    Sample("market", translated=PHOTOS), Sample("coffee-without-code", "readme/objects"))}
 
 # The names that every language writes the same way. The file of a language names the others.
 FORMATS = {
@@ -143,16 +147,22 @@ def _stroke(draw: ImageDraw.ImageDraw, points: list, width: float) -> None:
             draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=colour(x))
 
 
-def _tag_places(points: list, edge: float, size: tuple[int, int]) -> list[tuple[float, float]]:
-    """Where the number of a mark may go: outside a corner of an outline, or at an end of a line."""
+def _tag_places(points: list, edge: float, size: tuple[int, int], away: float) -> list[tuple[float, float]]:
+    """Where the number of a mark may go: outside a corner of an outline, or AWAY from an end of a line."""
     if len(points) == 5:
         cx, cy = sum(x for x, _ in points[:4]) / 4, sum(y for _, y in points[:4]) / 4
         places = [(x + math.copysign(edge * 0.9, x - cx), y + math.copysign(edge * 0.9, y - cy)) for x, y in points[:4]]
     else:
         (ax, ay), (bx, by) = sorted(points)[0], sorted(points)[-1]
-        # Away from the end of the line: a barcode is read with the empty margin beside its last bar.
-        places = [(ax - edge * 1.6, ay), (bx + edge * 1.6, by)]
+        places = [(ax - edge * away, ay), (bx + edge * away, by)]
     return [(min(max(x, edge), size[0] - edge), min(max(y, edge), size[1] - edge)) for x, y in places]
+
+
+def _covers(place: tuple[float, float], edge: float, boxes: list) -> bool:
+    """Whether a number placed there would lie on one of the boxes, each (left, top, right, bottom)."""
+    x, y = place
+    return any(x - edge < right and x + edge > left and y - edge < bottom and y + edge > top
+               for left, top, right, bottom in boxes)
 
 
 def _detail(image: Image.Image, place: tuple[float, float], edge: float) -> float:
@@ -184,23 +194,35 @@ def marked(data: bytes, report: dict) -> bytes:
     font = ImageFont.load_default(size=unit * 5 * zoom)
     half = unit * 4 * zoom
     edge = half * 1.2  # half the side of a number with its white casing
-    tags = []
+    found = []
     for number, row in enumerate(report["detections"], 1):
         for occurrence in row.get("occurrences") or []:
             points = [((point["x"] * scale + border) * zoom, (point["y"] * scale + border) * zoom)
                       for point in occurrence["geometry"].get("points") or []]
-            if len(points) < 2:
-                continue
-            if occurrence["geometry"]["kind"] == "quad" and len(points) == 4:
-                cx, cy = sum(x for x, _ in points) / 4, sum(y for _, y in points) / 4
-                points = [(x + math.copysign(unit * 1.6 * zoom, x - cx), y + math.copysign(unit * 1.6 * zoom, y - cy))
-                          for x, y in points]
-                points.append(points[0])
-            _stroke(draw, points, unit * zoom)
-            places = _tag_places(points, edge, canvas.size)
-            free = [(x, y) for x, y in places
-                    if all(max(abs(x - other_x), abs(y - other_y)) > 2 * edge for _, other_x, other_y in tags)]
-            tags.append((number, *min(free or places, key=lambda place: _detail(canvas, place, edge))))
+            if len(points) >= 2:
+                found.append((number, occurrence["geometry"]["kind"], points))
+    room = unit * 2.6 * zoom  # what an outline and its casing take around a code
+    boxes = [(min(x for x, _ in points) - room, min(y for _, y in points) - room,
+              max(x for x, _ in points) + room, max(y for _, y in points) + room) for _, _, points in found]
+    tags = []
+    for at, (number, kind, points) in enumerate(found):
+        line = kind != "quad" or len(points) != 4
+        if not line:
+            cx, cy = sum(x for x, _ in points) / 4, sum(y for _, y in points) / 4
+            points = [(x + math.copysign(unit * 1.6 * zoom, x - cx), y + math.copysign(unit * 1.6 * zoom, y - cy))
+                      for x, y in points]
+            points.append(points[0])
+        _stroke(draw, points, unit * zoom)
+        taken = [(x - edge, y - edge, x + edge, y + edge) for _, x, y in tags]
+        taken += [box for other, box in enumerate(boxes) if other != at or line]
+        # A barcode is read with the empty margin beside its last bar: its number leaves that margin free,
+        # or comes closer when another code stands there.
+        for away in (2.7, 1.6):
+            places = _tag_places(points, edge, canvas.size, away)
+            free = [place for place in places if not _covers(place, edge, taken)]
+            if free:
+                break
+        tags.append((number, *min(free or places, key=lambda place: _detail(canvas, place, edge))))
     for number, x, y in tags:
         draw.rounded_rectangle((x - edge, y - edge, x + edge, y + edge), half * 0.6, "white")
         draw.rounded_rectangle((x - half, y - half, x + half, y + half), half * 0.45, (91, 43, 255))

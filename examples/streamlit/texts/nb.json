@@ -8,13 +8,13 @@
   "samples": {
     "parcel": {
       "label": "Pakke",
-      "alt": "En gul pakke sett ovenfra på et gult skrivebord, lukket med koboltblå teip. Etiketten har en blå QR-kode på gul bunn og en bred strekkode, og ved siden av står en åpen kasse med sitroner.",
-      "holds": "Etiketten på en pakke med sitroner. QR-koden har en kort lenke til QR Code AI, strekkoden et lagernummer."
+      "alt": "Mosegrønn pakke sett ovenfra på et grønt trebord: På den hvite etiketten er det en mørkeblå QR-kode på lyseblå bunn og en bred strekkode. Rundt ligger blåbær i et emaljekrus, kvister med tyttebær, et glass blåbærsyltetøy med skje og biter av grovt knekkebrød.",
+      "holds": "Etiketten på en pakke med blåbær og tyttebær. QR-koden åpner nettstedet QR Code AI, strekkoden har et lagernummer."
     },
     "concert": {
       "label": "Konsert",
-      "alt": "En innrammet konsertplakat om natten på en våt vegg med lilla fliser: en bølge av farget glass foran en solnedgang, en stor QR-kode til billettene og rosa neonspeilinger på gata.",
-      "holds": "En konsertplakat på gata. QR-koden ved siden av ordene «Tickets here» (billetter her) åpner QR-kodeskanneren."
+      "alt": "Innrammet konsertplakat på en rød bordvegg, opplyst av en lampe: en korallrød måne over fiolette og turkise fjell som speiler seg i vannet, navnet Ondaluna og en stor QR-kode til billettene. Til venstre en trebrygge med lykter og lyslenke ved stille vann under en rosa kveldshimmel.",
+      "holds": "En konsertplakat på et rødt naust. QR-koden ved siden av ordene «Billetter her» åpner nettstedet QR Code AI."
     },
     "drink": {
       "label": "Brus",
@@ -23,8 +23,8 @@
     },
     "cafe": {
       "label": "Kafé",
-      "alt": "Et oransje bordkort med en stor brun QR-kode på et solfylt kafébord, ved siden av en kaffe med melk, en croissant og en oransje ranunkel i en ravfarget vase. På kortet står det «Scan for the menu».",
-      "holds": "Et kort på et kafébord med teksten «Scan for the menu» (skann for å se menyen). QR-koden åpner QR-kodegeneratoren."
+      "alt": "Lyseblått bordkort med en stor mørk QR-kode på et lyst trebord, ved siden av et koboltblått krus med filterkaffe, en kanelbolle med perlesukker, en hvit emaljekanne og en skål bringebær. På kortet står det «God morgen, kaffen er klar!» og «Skann menyen».",
+      "holds": "Et kort på et kafébord med teksten «Skann menyen». QR-koden åpner nettstedet QR Code AI."
     },
     "boarding": {
       "label": "Reise",
@@ -43,8 +43,8 @@
     },
     "market": {
       "label": "Marked",
-      "alt": "Et grønt markedsbord sett ovenfra med lime, basilikum, asparges, en salat og en reddik rundt fem koder: en strekkode på et limeklistremerke, en QR-kode på en pestoetikett, en Data Matrix på et rødt basilikumkort og enda en strekkode og en Aztec-kode på en kvittering.",
-      "holds": "Fem koder på ett bilde: et prismerke, en etikett, et kassekort og en kvittering."
+      "alt": "Himmelblått markedsbord sett ovenfra: nypoteter, dill, erter, reddiker, jordbær, rugbrød og blåbær rundt fem koder. En strekkode på jordbærlappen, en QR-kode på skiltet «I dag fiskesuppe», en Data Matrix på det grønne dillkortet, enda en strekkode og en Aztec-kode på kvitteringen på 260 kroner.",
+      "holds": "Fem koder på ett bilde: en prislapp, et skilt, et kassekort og en kvittering."
     },
     "coffee-without-code": {
       "label": "Ingen kode",

@@ -71,26 +71,40 @@ link to QR Code AI:
 | `/?lang=pt-br` | Leitor de QR Code e código de barras | `/pt-BR` | `PAGO 43,50` |
 | `/?lang=it` | Lettore QR code e codici a barre | `/it-IT` | `PAGATO 14,50` |
 | `/?lang=ja` | QRコード読み取り・バーコードリーダー | `/ja-JP` | `JPY 1930` |
+| `/?lang=id` | Scan QR code dan barcode | `/id-ID` | `LUNAS 53.000` |
+| `/?lang=nl` | QR-code en barcode scannen | `/nl-NL` | `BETAALD 19,05` |
+| `/?lang=pl` | Skaner kodów QR i kodów kreskowych | `/pl-PL` | `ZAPLACONO 49,00` |
+| `/?lang=sv` | Skanna QR-kod och streckkod | `/sv-SE` | `BETALT 204,00` |
+| `/?lang=vi` | Quét mã QR và mã vạch | `/vi-VN` | `DA TRA 68.000` |
+| `/?lang=tr` | QR kod ve barkod okuyucu | `/tr-TR` | `TRY 520,00` |
+| `/?lang=ru` | Сканер QR-кодов и штрихкодов | `/ru-RU` | `OPLACHENO 1425` |
+| `/?lang=ar` | قارئ الباركود ورمز QR | `/ar-AE` | `AED 61.00` |
+| `/?lang=th` | สแกนคิวอาร์โค้ดและบาร์โค้ด | `/th-TH` | `THB 145` |
+| `/?lang=ko` | QR코드와 바코드 스캔 | `/ko-KR` | `KRW 22,500` |
+| `/?lang=zh-cn` | 二维码和条形码扫描器 | `/zh-CN` | `CNY 45.00` |
+| `/?lang=zh-tw` | QR Code 與條碼掃描器 | `/zh-TW` | `TWD 320` |
+| `/?lang=hu` | QR-kód- és vonalkódolvasó | `/hu-HU` | `HUF 5500` |
+| `/?lang=uk` | Сканер QR-кодів і штрихкодів | `/uk-UA` | `UAH 500` |
+| `/?lang=he` | סורק ברקוד ו־QR | `/he-IL` | `ILS 70` |
+| `/?lang=ro` | Scanare cod QR și cod de bare | `/ro-RO` | `RON 68` |
+| `/?lang=el` | QR code scanner και barcode scanner | `/el-GR` | `EUR 14,00` |
+| `/?lang=cs` | Čtečka QR kódů a čárových kódů | `/cs-CZ` | `CZK 360` |
+| `/?lang=hi` | क्यूआर कोड और बारकोड स्कैनर | `/hi-IN` | `INR 270` |
+| `/?lang=da` | Scan QR-kode og stregkode | `/da-DK` | `DKK 150` |
+| `/?lang=fi` | Viivakoodinlukija ja QR-koodinlukija | `/fi-FI` | `EUR 24,00` |
+| `/?lang=nb` | Strekkodeleser og QR-kodeskanner | `/no-NO` | `NOK 260` |
+| `/?lang=bg` | Сканиране на QR код и баркод | `/bg-BG` | `EUR 14,00` |
+| `/?lang=ms` | Imbas kod QR dan kod bar | `/ms-MY` | `MYR 32.00` |
+| `/?lang=lt` | QR kodo ir brūkšninių kodų skaitytuvas | `/lt-LT` | `EUR 14,00` |
+| `/?lang=sk` | Čítačka čiarových kódov a QR kódov | `/sk-SK` | `EUR 15,00` |
+| `/?lang=sl` | Skeniranje QR kode in črtne kode | `/sl-SI` | `EUR 16,00` |
+| `/?lang=sr` | Bar kod čitač i QR skener | `/sr-RS` | `RSD 970` |
+| `/?lang=ca` | Escanejar codi QR i codi de barres | `/ca-ES` | `EUR 15,00` |
+| `/?lang=is` | QR-kóðaskanni og strikamerkjaskanni | `/is-IS` | `ISK 3800` |
+| `/?lang=af` | QR-kode-skandeerder en strepieskodeleser | `/af-ZA` | `ZAR 160` |
+| `/?lang=ta` | QR கோடு ஸ்கேனர், பார்கோடு ஸ்கேனர் | `/ta-IN` | `INR 250` |
 
-Twelve languages show the English photos until theirs are ready: the parcel's QR code holds
-`https://qrc-ai.com/76xMa` and one code of the market table is `PAID 14.50` on each page.
-
-| Address | Title of the page |
-| --- | --- |
-| `/?lang=id` | Scan QR code dan barcode |
-| `/?lang=nl` | QR-code en barcode scannen |
-| `/?lang=pl` | Skaner kodów QR i kodów kreskowych |
-| `/?lang=sv` | Skanna QR-kod och streckkod |
-| `/?lang=vi` | Quét mã QR và mã vạch |
-| `/?lang=tr` | QR kod ve barkod okuyucu |
-| `/?lang=ru` | Сканер QR-кодов и штрихкодов |
-| `/?lang=ar` | قارئ الباركود ورمز QR |
-| `/?lang=th` | สแกนคิวอาร์โค้ดและบาร์โค้ด |
-| `/?lang=ko` | QR코드와 바코드 스캔 |
-| `/?lang=zh-cn` | 二维码和条形码扫描器 |
-| `/?lang=zh-tw` | QR Code 與條碼掃描器 |
-
-- The banner under the scanner is in the language for the first six, in English for the twelve others. It
+- The banner under the scanner is in the language for the first six, in English for the others. It
   comes from the branch `main` of the scanner repository, as the photos do when the fork lacks them.
 - In Arabic the page is mirrored, and code, addresses and the report read from left to right.
 - The menu at the top right names every language. Choose another one: the page changes, the picture

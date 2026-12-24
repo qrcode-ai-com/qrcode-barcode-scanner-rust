@@ -328,9 +328,9 @@
       "thorough": "Skann grundig",
       "closer": "Ta bildet nærmere, rett forfra og uten gjenskinn, og behold den tomme margen rundt koden.",
       "another": "Velg et annet bilde",
-      "guide": "Les veiledningen med bilder: ",
-      "guideName": "Derfor lar en QR-kode eller strekkode seg ikke skanne",
-      "guideEnd": " (på engelsk).",
+      "guide": "Les i veiledningen: ",
+      "guideName": "Lar ikke koden seg lese? Sjekk fire ting",
+      "guideEnd": ".",
       "sample": "Se hva en skanning viser på et bilde med to koder.",
       "scan": "Skann {name}"
     },

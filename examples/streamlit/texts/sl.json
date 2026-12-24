@@ -8,13 +8,13 @@
   "samples": {
     "parcel": {
       "label": "Paket",
-      "alt": "Rumen paket od zgoraj na rumeni mizi, zalepljen s kobaltno modrim trakom. Na nalepki je modra koda QR na rumeni podlagi in široka črtna koda, zraven stoji odprta škatla limon.",
-      "holds": "Nalepka paketa z limonami. V kodi QR je kratka povezava do QR Code AI, v črtni kodi pa skladiščna številka."
+      "alt": "Sivkasto moder paket na mizi iste barve, pogled od zgoraj: na beli nalepki sta temno rdeča koda QR na rožnati podlagi in široka črtna koda. Okrog so rdečelične marelice, z vrvico povezan šopek sivke in kozarec marelične marmelade z žličko.",
+      "holds": "Nalepka paketa z marelicami in sivko. Koda QR odpre spletno mesto QR Code AI, v črtni kodi pa je skladiščna številka."
     },
     "concert": {
       "label": "Koncert",
-      "alt": "Uokvirjen koncertni plakat ponoči na mokri steni iz vijoličnih ploščic: val iz barvnega stekla pred sončnim zahodom, velika koda QR za vstopnice in rožnati neonski odsevi na ulici.",
-      "holds": "Koncertni plakat na ulici. Koda QR ob napisu »Tickets here« (vstopnice tukaj) odpre bralnik kod QR."
+      "alt": "Uokvirjen koncertni plakat na temno zeleni steni, osvetljen s svetilko: limonasto rumena luna nad izrezljanimi in pobarvanimi gorskimi grebeni, ime Ondaluna in velika koda QR za vstopnice. Levo večerno dvorišče z gankom, pelargonijami, nizom žarnic in okroglimi mizicami.",
+      "holds": "Koncertni plakat na dvorišču z gankom. Koda QR ob napisu »Vstopnice tukaj« odpre spletno mesto QR Code AI."
     },
     "drink": {
       "label": "Pijača",
@@ -23,8 +23,8 @@
     },
     "cafe": {
       "label": "Kavarna",
-      "alt": "Oranžna namizna kartica z veliko rjavo kodo QR na sončni mizi v kavarni, ob beli kavi, rogljičku in oranžni zlatici v jantarni vazi. Na kartici piše »Scan for the menu«.",
-      "holds": "Kartica na mizi v kavarni z napisom »Scan for the menu« (skenirajte za jedilnik). Njena koda QR odpre generator kod QR."
+      "alt": "Kremna kartica z veliko temno kodo QR na mizi iz rdečega marmorja, ob njej kava z mlečno peno in kozarec vode na pladnju, dve rezini makove potice in skledica sliv. Na kartici piše »Dobro jutro, kava že diši.« in »Skenirajte za meni«.",
+      "holds": "Kartica na mizi v kavarni z napisom »Skenirajte za meni«. Njena koda QR odpre spletno mesto QR Code AI."
     },
     "boarding": {
       "label": "Let",
@@ -43,8 +43,8 @@
     },
     "market": {
       "label": "Tržnica",
-      "alt": "Zelena tržna miza od zgoraj z limetami, baziliko, beluši, solato in redkvico okoli petih kod: črtna koda na nalepki limete, koda QR na etiketi pesta, Data Matrix na rdeči kartici za baziliko, na računu pa še ena črtna koda in koda Aztec.",
-      "holds": "Pet kod na eni fotografiji: cenovna nalepka, etiketa, kartica z zaboja in račun."
+      "alt": "Koralni prt na tržnici, pogled od zgoraj: rdeča in rumena paprika, slive, česen, koruza, makove glavice in lisičke okrog petih kod. Črtna koda na nalepki za slive, koda QR na listku »Danes gobova juha«, Data Matrix na modrozeleni kartici za mak, druga črtna koda in koda Aztec na računu za 16 €.",
+      "holds": "Pet kod na eni fotografiji: cenovna nalepka, listek, kartica z zaboja in račun."
     },
     "coffee-without-code": {
       "label": "Brez kode",

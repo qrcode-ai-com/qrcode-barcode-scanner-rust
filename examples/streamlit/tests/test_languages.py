@@ -226,9 +226,9 @@ def test_the_page_in_a_language(code):
     """From the title to the last picture: the texts of the language and the codes of its photos."""
     texts, app = TEXTS[code], start(code)
     scenes, own = scenes_of(code), code in scan_view.PHOTOS
-    translated = {name for name, item in scan_view.SAMPLES.items() if item.translated}
-    assert set(scenes) == translated if own else set(scenes) > translated
-    assert not own or texts["samples"]["museum"]["alt"] == scenes["museum"]["alt"]
+    translated = {name for name, item in scan_view.SAMPLES.items() if code in item.translated}
+    assert set(scenes) == translated if own else not translated
+    assert "museum" not in translated or texts["samples"]["museum"]["alt"] == scenes["museum"]["alt"]
     assert app.title[0].value == texts["title"] and app.selectbox(key="language").value == code
     assert [button.label for button in app.button] == [
         *(words["label"] for words in texts["samples"].values()), texts["upload"]]
@@ -245,7 +245,7 @@ def test_the_page_in_a_language(code):
     for name, item in scan_view.SAMPLES.items():
         if name != "parcel":
             app.button(key=f"sample-{name}").click().run()
-        assert not app.exception and item.place(code) == (f"scenes/{code}" if own and item.translated else item.folder)
+        assert not app.exception and item.place(code) == (f"scenes/{code}" if name in translated else item.folder)
         listed = scan_view.rows(json.loads(app.json[0].value))
         if name == "coffee-without-code":
             assert not listed and [warning.value for warning in app.warning] == [texts["nothing"]]
@@ -261,9 +261,21 @@ def test_the_page_in_a_language(code):
 
 
 def test_every_folder_of_translated_photos_is_shown():
-    """A page describes the photos it shows: a new folder needs its descriptions in the texts, then its name here."""
-    assert scan_view.PHOTOS == {folder.parent.name for folder in (scan_view.ASSETS / "scenes").glob("*/scenes.json")}
-    assert scan_view.PHOTOS < set(page.LANGUAGES)
+    """A page describes the photos it shows: a new folder needs its descriptions in the texts, then its name here.
+
+    The folder of a region, such as fr-ca, belongs to the site: the app has one page for each language."""
+    folders = {folder.parent.name for folder in (scan_view.ASSETS / "scenes").glob("*/scenes.json")}
+    assert scan_view.PHOTOS == folders & set(page.LANGUAGES)
+    assert folders - scan_view.PHOTOS == {"es-mx", "fr-ca", "pt-pt", "zh-hk"}
+    for name, item in scan_view.SAMPLES.items():
+        assert item.translated <= {folder for folder in folders if (scan_view.ASSETS / "scenes" / folder / item.file).is_file()}, name
+
+
+@pytest.mark.parametrize("code", sorted(scan_view.PHOTOS - scan_view.MUSEUMS))
+def test_the_photos_of_a_country_are_the_ones_described(code):
+    """The words that a screen reader says are those of the file that describes the photo."""
+    for name, scene in scenes_of(code).items():
+        assert TEXTS[code]["samples"][name]["alt"] == scene["alt"], name
 
 
 @pytest.mark.parametrize("code", sorted(scan_view.PHOTOS))

@@ -328,9 +328,9 @@
       "thorough": "Skanna ítarlega",
       "closer": "Taktu myndina nær, beint að framan og án glampa, og hafðu auða spássíu í kringum kóðann.",
       "another": "Velja aðra mynd",
-      "guide": "Lestu leiðbeiningarnar með myndum: ",
-      "guideName": "Af hverju ekki er hægt að skanna QR-kóða eða strikamerki",
-      "guideEnd": " (á ensku).",
+      "guide": "Lestu í leiðbeiningunum: ",
+      "guideName": "Les skanninn ekki kóðann? Athugaðu fernt",
+      "guideEnd": ".",
       "sample": "Sjáðu hvað skönnun sýnir á mynd með tveimur kóðum.",
       "scan": "Skanna: {name}"
     },

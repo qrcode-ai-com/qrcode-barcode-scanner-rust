@@ -328,9 +328,9 @@
       "thorough": "Skandeer deeglik",
       "closer": "Neem die foto van nader, reg van voor en sonder weerkaatsings, en hou 'n leë rand om die kode.",
       "another": "Kies 'n ander beeld",
-      "guide": "Lees die gids met prente: ",
-      "guideName": "Hoekom 'n QR-kode of strepieskode nie skandeer nie",
-      "guideEnd": " (in Engels).",
+      "guide": "Lees in die gids: ",
+      "guideName": "Lees die kode nie? Kyk na vier dinge",
+      "guideEnd": ".",
       "sample": "Kyk wat 'n skandering wys op 'n foto met twee kodes.",
       "scan": "Skandeer {name}"
     },
