@@ -26,12 +26,12 @@
   },
   "fr": {
     "parcel": {
-      "host": "agrumo.example",
+      "host": "vergelune.example",
       "path": "/commandes/4827",
-      "brand": "Agrumo",
+      "brand": "Vergelune",
       "links": ["Cagettes", "Le verger"],
       "basket": "Panier 1",
-      "title": "Citrons d’hiver, 4 kg",
+      "title": "Poires et noix, 3 kg",
       "order": "Commande 4827, emballée ce matin",
       "follow": "Suivre mon colis",
       "steps": ["Emballé", "En chemin", "Livré"]
@@ -51,12 +51,12 @@
   },
   "de": {
     "parcel": {
-      "host": "agrumo.example",
+      "host": "blauobst.example",
       "path": "/bestellungen/4827",
-      "brand": "Agrumo",
-      "links": ["Kisten", "Zitronenhain"],
+      "brand": "Blauobst",
+      "links": ["Kisten", "Obsthain"],
       "basket": "Warenkorb 1",
-      "title": "Winterzitronen, 4 kg",
+      "title": "Zwetschgen & Honig, 3 kg",
       "order": "Bestellung 4827, heute gepackt",
       "follow": "Paket verfolgen",
       "steps": ["Verpackt", "Unterwegs", "Zugestellt"]
@@ -76,12 +76,12 @@
   },
   "es": {
     "parcel": {
-      "host": "agrumo.example",
+      "host": "mandalmo.example",
       "path": "/pedidos/4827",
-      "brand": "Agrumo",
+      "brand": "Mandalmo",
       "links": ["Cajas", "El huerto"],
       "basket": "Cesta 1",
-      "title": "Limones de invierno, 4 kg",
+      "title": "Caja de mandarinas, 3 kg",
       "order": "Pedido 4827, preparado hoy",
       "follow": "Seguir mi pedido",
       "steps": ["Preparado", "En camino", "Entregado"]
@@ -101,12 +101,12 @@
   },
   "pt_BR": {
     "parcel": {
-      "host": "agrumo.example",
+      "host": "quintalim.example",
       "path": "/pedidos/4827",
-      "brand": "Agrumo",
-      "links": ["Caixas", "O pomar"],
+      "brand": "Quintalim",
+      "links": ["Caixas", "O sítio"],
       "basket": "Carrinho 1",
-      "title": "Limão-siciliano, 4 kg",
+      "title": "Café, caju e goiaba, 3 kg",
       "order": "Pedido 4827, embalado hoje",
       "follow": "Rastrear pedido",
       "steps": ["Embalado", "A caminho", "Entregue"]
@@ -126,12 +126,12 @@
   },
   "it": {
     "parcel": {
-      "host": "agrumo.example",
+      "host": "bergolivo.example",
       "path": "/ordini/4827",
-      "brand": "Agrumo",
-      "links": ["Cassette", "Il limoneto"],
+      "brand": "Bergolivo",
+      "links": ["Cassette", "Il podere"],
       "basket": "Carrello 1",
-      "title": "Limoni Primofiore, 4 kg",
+      "title": "Bergamotti e olive, 3 kg",
       "order": "Ordine 4827, confezionato oggi",
       "follow": "Segui il pacco",
       "steps": ["Confezionato", "In viaggio", "Consegnato"]
@@ -151,12 +151,12 @@
   },
   "ja": {
     "parcel": {
-      "host": "agrumo.example",
+      "host": "yuzuakari.example",
       "path": "/注文/4827",
-      "brand": "Agrumo",
-      "links": ["レモン箱", "農園だより"],
+      "brand": "柚灯舎",
+      "links": ["柚子箱", "農園だより"],
       "basket": "カート 1",
-      "title": "冬のレモン 4 kg",
+      "title": "柚子と煎茶 2kg",
       "order": "ご注文番号 4827、本日箱詰め",
       "follow": "配送状況を見る",
       "steps": ["箱詰め済み", "配送中", "お届け済み"]

@@ -328,10 +328,12 @@ if (only.includes('tiles')) {
   for (const row of await page.locator('.detection').all()) results.push(await png(row));
   await page.close();
   const photo = dataUrl(readFileSync(sceneOf('parcel').path), 'image/jpeg');
-  await save(marquee({ photo, results, logo, fonts, name: line ? 'QR Code AI' : NAME, words: { ...words,
+  const corners = kit.find((scene) => scene.name === 'parcel').codes
+    .find((one) => one.symbology === 'qr_code').geometry.points;
+  await save(marquee({ photo, corners, results, logo, fonts, name: line ? 'QR Code AI' : NAME, words: { ...words,
     title: line ? title : 'Scan QR codes and barcodes in images', line } }),
   'promo-marquee-1400x560.png', 1400, 560);
-  await save(smallTile({ photo, logo, fonts, words: { ...words,
+  await save(smallTile({ photo, corners, logo, fonts, words: { ...words,
     title: line ? title : 'Scan QR codes and barcodes' } }), 'promo-small-440x280.png', 440, 280);
 }
 

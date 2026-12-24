@@ -77,7 +77,7 @@ header { height: 58px; display: flex; align-items: center; gap: 26px; padding: 0
   font-weight: 550; white-space: nowrap; } [dir=rtl] header { padding-right: 476px; }
 header b { font: 700 27px/1 Fraunces, ${lang === 'ja' ? "'Kaisei Decol'" : "'New York'"}, Georgia, serif;
   letter-spacing: -.02em; margin-inline-end: 12px; }
-.photo { width: 1024px; height: 534px; object-fit: cover; object-position: 50% 40%; }
+.photo { width: 1024px; height: 534px; object-fit: cover; object-position: 50% ${lang === 'it' ? 31 : 40}%; }
 `, { fonts, lang, dir })}<header><b>${escape(words.brand)}</b>${links(words.links)}</header>
 <img class="photo" src="${photo}" alt=""></body></html>`;
 
@@ -150,11 +150,25 @@ dir="${dir}"${greek(title)} style="font-size:${most}px;${tight(title) ? ''
 >${broken(title)}</h1>${line ? `<div${greek(line)}><p class="line" lang="${language}" dir="${dir}">${
     escape(line).replaceAll('\n', '<br>')}</p></div>` : ''}`;
 
+/** Where the parcel's photo lies in the two tiles, from the corners of its QR code. In the wide tile
+ * it is enlarged until the label ends before the results; in the small one the code keeps its place. */
+function placed(corners) {
+  const [x, y] = ['x', 'y'].map((axis) => corners.map((point) => point[axis]));
+  const zoom = Math.min(1.27, Math.max(1, 276 / (776 - Math.max(...x) * 776 / 1500)));
+  const width = Math.round(776 * zoom);
+  const middle = (Math.min(...y) + Math.max(...y)) / 2 * width / 1500;
+  const within = (value, most) => Math.round(Math.min(most, Math.max(0, value)));
+  return { wide: { width, left: width - 776, top: within(middle - 191, width / 1.5 - 448) },
+    small: { left: within(Math.min(...x) * 562 / 1500 - 17, 562 - 264),
+      top: within(Math.min(...y) * 562 / 1500 - 35, 562 / 1.5 - 280) } };
+}
+
 /** The wide tile: the parcel, the two results the extension shows for it, and a few words. */
-export const marquee = ({ photo, results, logo, name, words, fonts }) => `${sheet(`
+export const marquee = ({ photo, corners, results, logo, name, words, fonts }) => `${sheet(`
 body { background: #0b2fd6; color: #fff; position: relative; }
-.photo { position: absolute; left: 0; top: 0; width: 776px; height: 448px; object-fit: cover;
-  object-position: 50% 44%; }
+.photo { position: absolute; left: 0; top: 0; width: 776px; height: 448px; overflow: hidden; }
+.photo img { position: absolute; width: ${placed(corners).wide.width}px;
+  left: -${placed(corners).wide.left}px; top: -${placed(corners).wide.top}px; }
 .words { position: absolute; left: 826px; top: 0; width: 272px; height: 448px; display: flex;
   flex-direction: column; justify-content: center; padding: 28px 0; }
 .name { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 16px;
@@ -165,19 +179,19 @@ h1 { line-height: 1; font-weight: 800; letter-spacing: -.045em; }
   background: #fff; padding: 9px; box-shadow: 0 24px 50px rgb(50 26 0 / 50%); }
 .results img { width: 256px; } .results img + img { margin-top: 8px; }
 `, { fonts,
-  lang: words.language })}<img class="photo" src="${photo}" alt=""><div class="results">${results.map((image) =>
+  lang: words.language })}<div class="photo"><img src="${photo}" alt=""></div><div class="results">${results.map((image) =>
     `<img src="${image}" alt="">`).join('')}</div>
 <div class="words"><p class="name" dir="${words.dir}"><img src="${logo}" width="44" height="44" alt="">
 <span>${escape(name).replace('Barcode', '<br>Barcode')}</span></p>${headline(words, 53)}</div>
 </body></html>`;
 
 /** The small tile, read at 440 x 280 and at half that size. */
-export const smallTile = ({ photo, logo, words, fonts }) => `${sheet(`
+export const smallTile = ({ photo, corners, logo, words, fonts }) => `${sheet(`
 body { display: flex; background: #0b2fd6; color: #fff; }
 .words { width: 176px; padding: 20px 14px 20px 20px; display: flex; flex-direction: column;
   justify-content: space-between; gap: 14px; }
 h1 { line-height: .98; font-weight: 800; letter-spacing: -.045em; }
-.photo { flex: 1; min-width: 0; height: 100%; background: url(${photo}) no-repeat -233px -72px / 562px; }
+.photo { flex: 1; min-width: 0; height: 100%; background: url(${photo}) no-repeat -${placed(corners).small.left}px -${placed(corners).small.top}px / 562px; }
 `, { fonts, lang: words.language })}<div class="words" style="${words.dir === 'rtl'
     ? 'order:1;padding:20px 20px 20px 14px' : ''}"><img src="${logo}" width="52"
 height="52" alt="" style="align-self:${words.dir === 'rtl' ? 'flex-end' : 'flex-start'}">
