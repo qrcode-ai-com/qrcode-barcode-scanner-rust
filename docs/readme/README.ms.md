@@ -280,7 +280,7 @@ Kod Aztec yang tersasar dari tengah gambar, atau kod Aztec atau PDF417 yang terl
 
 **Bolehkah ia membaca beberapa kod dalam satu gambar?**<br>Boleh. Satu imbasan mencari semua format dan memulangkan setiap kod bersama kedudukannya. Jika anda hanya menjangkakan format tertentu, namakannya: `--formats ean13,code128`.
 
-**Bagaimana dengan kod QR yang rosak atau ditutup logo?**<br>Selalunya masih boleh dibaca, kerana pembetulan ralat mengisi bahagian yang hilang. Jika terlalu banyak yang tertutup, tiada pengimbas yang dapat memulihkan teksnya.
+**Bagaimana dengan kod QR yang rosak atau ditutup logo?**<br>Kerap kali masih boleh dibaca, kerana pembetulan ralat mengisi bahagian yang hilang. Jika terlalu banyak yang tertutup, tiada pengimbas yang dapat memulihkan teksnya.
 
 **Adakah imej saya dihantar ke internet?**<br>Tidak. Pengimbas berjalan di dalam program anda, tidak membuka sebarang sambungan dan tidak menghantar imej. Rangkaian hanya diperlukan semasa pemasangan.
 
