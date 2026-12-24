@@ -125,6 +125,16 @@ jobs:
           "$tool" convert distribution/appimage/qrcode-barcode-scanner.appdata.xml "$RUNNER_TEMP/appdata.yaml"
           test -s "$RUNNER_TEMP/appdata.yaml"
           cat "$RUNNER_TEMP/appdata.yaml"
+          # A converter drops the description of a language that has fewer than three paragraphs.
+          python3 - "$RUNNER_TEMP/appdata.yaml" distribution/appimage/qrcode-barcode-scanner.appdata.xml <<'PY'
+          import re, sys
+          converted, source = (open(path, encoding="utf-8").read() for path in sys.argv[1:])
+          start = converted.index("Description:")
+          kept = set(re.findall(r"\n  ([A-Za-z-]+): ", converted[start:converted.index("\nCategories:", start)]))
+          wanted = {"C", *re.findall(r'<name xml:lang="([^"]+)">', source)}
+          print(len(kept), "languages")
+          sys.exit(f"dropped: {sorted(wanted - kept)}" if wanted - kept else 0)
+          PY
       - name: Inspect what the file holds
         run: |
           set -euo pipefail
