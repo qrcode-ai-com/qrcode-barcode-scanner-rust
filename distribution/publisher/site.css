@@ -990,8 +990,9 @@ body:lang(ja) {
   margin-inline: 0;
 }
 
-/* The Chinese and the Thai letters fill their line more than the Latin ones, and no title in them, in
-   Korean or in Arabic is set tight. Each language names the fonts of the systems its readers use. */
+/* The Chinese, the Thai, the Hindi and the Tamil letters fill their line more than the Latin ones, and no
+   title in them, in Korean, in Arabic or in Hebrew is set tight. Each language names the fonts of the
+   systems its readers use. */
 body:lang(zh-CN) {
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
   line-height: 1.8;
@@ -1019,12 +1020,27 @@ body:lang(ar) {
   line-height: 1.85;
 }
 
-:is(h1, h2, h3, h4):is(:lang(zh), :lang(ko), :lang(th), :lang(ar)) {
+body:lang(he) {
+  font-family: system-ui, "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+body:lang(hi) {
+  font-family: system-ui, "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+  line-height: 1.85;
+}
+
+body:lang(ta) {
+  font-family: system-ui, "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif;
+  line-height: 1.85;
+}
+
+:is(h1, h2, h3, h4):is(:lang(zh), :lang(ko), :lang(th), :lang(ar), :lang(he), :lang(hi), :lang(ta)) {
   line-height: 1.45;
   letter-spacing: 0;
 }
 
-:is(.hero, .guide) h1:is(:lang(zh), :lang(ko), :lang(th), :lang(ar)) {
+:is(.hero, .guide) h1:is(:lang(zh), :lang(ko), :lang(th), :lang(ar), :lang(he), :lang(hi), :lang(ta)) {
   font-size: clamp(1.95rem, 4.2vw, 3.2rem);
   line-height: 1.35;
 }
@@ -1042,7 +1058,9 @@ body:lang(ar) {
 }
 
 /* The long words of these languages: a title a little smaller keeps them whole on a phone. */
-:is(.hero, .guide) h1:is(:lang(id), :lang(nl), :lang(pl), :lang(ru), :lang(sv), :lang(tr)) {
+:is(.hero, .guide) h1:is(:lang(af), :lang(bg), :lang(cs), :lang(da), :lang(el), :lang(fi), :lang(hu),
+  :lang(id), :lang(is), :lang(lt), :lang(ms), :lang(nb), :lang(nl), :lang(pl), :lang(ru), :lang(sk),
+  :lang(sl), :lang(sr), :lang(sv), :lang(tr), :lang(uk)) {
   font-size: clamp(2.05rem, 4.4vw, 3.5rem);
   line-height: 1.1;
   letter-spacing: -0.035em;
