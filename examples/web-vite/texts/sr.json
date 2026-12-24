@@ -329,9 +329,9 @@
       "thorough": "Skeniraj temeljno",
       "closer": "Fotografišite izbliza, pravo spreda i bez odsjaja, i ostavite praznu marginu oko koda.",
       "another": "Izaberi drugu sliku",
-      "guide": "Pročitajte vodič sa slikama: ",
-      "guideName": "Zašto QR kod ili bar-kod ne može da se skenira",
-      "guideEnd": " (na engleskom).",
+      "guide": "Pročitajte u vodiču: ",
+      "guideName": "Kod ne može da se pročita? Proverite četiri stvari",
+      "guideEnd": ".",
       "sample": "Pogledajte šta skeniranje pokazuje na fotografiji sa dva koda.",
       "scan": "Skeniraj: {name}"
     },

@@ -330,9 +330,9 @@
       "thorough": "Skeniraj temeljito",
       "closer": "Fotografirajte od blizu, naravnost od spredaj in brez odsevov ter okoli kode pustite prazen rob.",
       "another": "Izberi drugo sliko",
-      "guide": "Preberite vodnik s slikami: ",
-      "guideName": "Zakaj se koda QR ali črtna koda ne skenira",
-      "guideEnd": " (v angleščini).",
+      "guide": "Preberite v vodniku: ",
+      "guideName": "Koda se ne prebere? Preverite štiri stvari",
+      "guideEnd": ".",
       "sample": "Poglejte, kaj pokaže skeniranje fotografije z dvema kodama.",
       "scan": "Skeniraj: {name}"
     },

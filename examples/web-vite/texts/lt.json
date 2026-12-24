@@ -329,9 +329,9 @@
       "thorough": "Nuskaityti išsamiai",
       "closer": "Fotografuokite iš arčiau, tiesiai iš priekio ir be atspindžių, o aplink kodą palikite tuščią paraštę.",
       "another": "Pasirinkti kitą vaizdą",
-      "guide": "Perskaitykite vadovą su paveikslėliais: ",
-      "guideName": "Kodėl QR kodas arba brūkšninis kodas nenuskaitomas",
-      "guideEnd": " (anglų kalba).",
+      "guide": "Skaitykite vadove: ",
+      "guideName": "Kodas neskaitomas? Patikrinkite keturis dalykus",
+      "guideEnd": ".",
       "sample": "Pažiūrėkite, ką parodo nuotraukos su dviem kodais nuskaitymas.",
       "scan": "Nuskaityti: {name}"
     },

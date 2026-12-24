@@ -328,9 +328,9 @@
       "thorough": "Lue perusteellisesti",
       "closer": "Ota kuva lähempää, suoraan edestä ja ilman heijastuksia, ja jätä koodin ympärille tyhjä reunus.",
       "another": "Valitse toinen kuva",
-      "guide": "Lue kuvallinen opas: ",
-      "guideName": "Miksi QR-koodia tai viivakoodia ei saa luettua",
-      "guideEnd": " (englanniksi).",
+      "guide": "Lue oppaasta: ",
+      "guideName": "Eikö koodi aukea? Tarkista neljä asiaa",
+      "guideEnd": ".",
       "sample": "Katso, mitä lukeminen näyttää kuvasta, jossa on kaksi koodia.",
       "scan": "Lue kuva: {name}"
     },
