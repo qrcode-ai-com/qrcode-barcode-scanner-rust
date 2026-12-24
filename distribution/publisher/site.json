@@ -194,6 +194,82 @@
         }
       }
     },
+    "ca": {
+      "name": "Català",
+      "locale": "ca_ES",
+      "regions": [
+        "ca-ES"
+      ],
+      "product": "Lector de codis QR i de barres",
+      "card": "/assets/card.jpg",
+      "card_alt": "Una taula de mercat d’un verd viu vista des de dalt. Entre llimes, alfàbrega, espàrrecs, enciam i un rave hi ha cinc codis: un codi de barres a l’adhesiu de la llima, un codi QR a l’etiqueta del pesto, un Data Matrix en una targeta vermella d’alfàbrega i, al tiquet, un altre codi de barres i un codi Aztec.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Prova la demo (en anglès)",
+        "note": " (en anglès)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (en anglès)"
+      },
+      "words": {
+        "skip": "Ves al contingut",
+        "site": "Lloc web",
+        "contents": "En aquesta pàgina",
+        "language": "Idioma",
+        "footer": [
+          "{product} és de codi obert. El codi és al <a href=\"{repository}\" hreflang=\"en\">repositori de GitHub</a> (en anglès), i aquest lloc web es genera a partir de la carpeta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Els textos legals només són en anglès: <a href=\"/terms/\" hreflang=\"en\">Llicències</a> · <a href=\"/privacy/\" hreflang=\"en\">Privadesa</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Aquest lloc web no fa servir galetes, no compta visites i no executa cap script."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Una taula de mercat d’un verd viu vista des de dalt. Entre llimes, alfàbrega, espàrrecs, enciam i un rave hi ha cinc codis: un codi de barres a l’adhesiu de la llima, un codi QR a l’etiqueta del pesto, un Data Matrix en una targeta vermella d’alfàbrega i, al tiquet, un altre codi de barres i un codi Aztec."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Cartell de concert emmarcat en una paret mullada de rajoles liles, de nit, amb un codi QR gran per a les entrades."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Caixa rosa de crema amb un codi Data Matrix fosc, al costat d’un tub, un pot de crema obert i una peònia."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Llauna de refresc freda sobre una superfície vermella, entre meitats de taronja sanguina i gel, amb un codi de barres a l’etiqueta."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Etiqueta de pesto amb un codi QR i tiquet amb un codi de barres sobre una taula de mercat verda."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "La finestra de l’extensió al costat d’un cartell de concert: mostra l’adreça web llegida al codi QR del cartell i un botó per copiar el text."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Un paquet groc vist des de dalt, tancat amb cinta adhesiva blava. A l’etiqueta hi ha un codi QR blau i el codi de barres STOCK-4827; al costat, una caixa de llimones."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Un paquet groc amb un codi QR i un codi de barres, una pregunta sobre els codis i els dos valors que ha tornat l’eina scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Un cartell blanc amb un codi QR blau i gran en una paret turquesa de galeria, al costat d’una escultura corbada en vermell, groc i blau."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "L’extensió mostra a l’esquerra la foto d’una taula de mercat i a la dreta els cinc codis trobats, cadascun amb el format i el text."
+        }
+      }
+    },
     "cs": {
       "name": "Čeština",
       "locale": "cs_CZ",
@@ -443,6 +519,82 @@
           "Textes juridiques, en anglais uniquement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
           "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’a ni cookies ni mesure d’audience, et il n’exécute aucun script."
         ]
+      }
+    },
+    "is": {
+      "name": "Íslenska",
+      "locale": "is_IS",
+      "regions": [
+        "is-IS"
+      ],
+      "product": "QR- og strikamerkjalesari",
+      "card": "/assets/card.jpg",
+      "card_alt": "Skærgrænt markaðsborð séð ofan frá. Innan um límónur, basilíku, aspas, salat og radísu eru fimm kóðar: strikamerki á límmiða límónunnar, QR-kóði á miða fyrir pestó, Data Matrix á rauðu basilíkuspjaldi og á kvittuninni annað strikamerki og Aztec-kóði.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Prufa (EN)",
+        "button": "Skoða prufuútgáfu (á ensku)",
+        "note": " (á ensku)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (á ensku)"
+      },
+      "words": {
+        "skip": "Beint í efnið",
+        "site": "Vefur",
+        "contents": "Á þessari síðu",
+        "language": "Tungumál",
+        "footer": [
+          "{product} er opinn hugbúnaður. Kóðinn er í <a href=\"{repository}\" hreflang=\"en\">hirslunni á GitHub</a> (á ensku) og þessi vefur er búinn til úr möppunni <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Lagalegir textar eru aðeins til á ensku: <a href=\"/terms/\" hreflang=\"en\">Leyfi</a> · <a href=\"/privacy/\" hreflang=\"en\">Persónuvernd</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Þessi vefur notar engar vafrakökur, telur ekki heimsóknir og keyrir engar skriftur."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Skærgrænt markaðsborð séð ofan frá. Innan um límónur, basilíku, aspas, salat og radísu eru fimm kóðar: strikamerki á límmiða límónunnar, QR-kóði á miða fyrir pestó, Data Matrix á rauðu basilíkuspjaldi og á kvittuninni annað strikamerki og Aztec-kóði."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Innrammað tónleikaplakat á blautum vegg með fjólubláum flísum að nóttu til, með stórum QR-kóða fyrir miða."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Bleik askja undir krem með dökkum Data Matrix-kóða, við hlið túpu, opinnar kremkrukku og bóndarósar."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Köld gosdós á rauðum fleti á milli hálfra blóðappelsína og íss, með strikamerki á miðanum."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Miði fyrir pestó með QR-kóða og kvittun með strikamerki á grænu markaðsborði."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Gluggi viðbótarinnar við hlið tónleikaplakats: hann sýnir vefslóðina sem lesin var úr QR-kóðanum á plakatinu og hnapp til að afrita textann."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Gulur pakki séður ofan frá, lokaður með bláu límbandi. Á miðanum eru blár QR-kóði og strikamerkið STOCK-4827 og við hliðina er kassi af sítrónum."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Gulur pakki með QR-kóða og strikamerki, spurning um kóðana og gildin tvö sem verkfærið scan_image skilaði."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Hvítt skilti með stórum bláum QR-kóða á grænbláum vegg í galleríi, við hlið sveigðs skúlptúrs í rauðu, gulu og bláu."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Viðbótin sýnir mynd af markaðsborði vinstra megin og kóðana fimm sem fundust hægra megin, hvern með sniði og texta."
+        }
       }
     },
     "it": {
@@ -1119,6 +1271,82 @@
         "report": {
           "src": "/assets/report.webp",
           "alt": "Razširitev na levi prikazuje fotografijo tržnične mize, na desni pa pet najdenih kod, vsako z obliko in besedilom."
+        }
+      }
+    },
+    "sr": {
+      "name": "Srpski",
+      "locale": "sr_RS",
+      "regions": [
+        "sr-RS"
+      ],
+      "product": "Čitač QR kodova i bar-kodova",
+      "card": "/assets/card.jpg",
+      "card_alt": "Jarkozelen pijačni sto snimljen odozgo. Između limete, bosiljka, špargli, salate i rotkvice ima pet kodova: bar-kod na nalepnici limete, QR kod na etiketi za pesto, Data Matrix na crvenoj kartici za bosiljak, a na računu još jedan bar-kod i kod Aztec.",
+      "demo": {
+        "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
+        "lang": "en",
+        "menu": "Demo (EN)",
+        "button": "Isprobajte demo (na engleskom)",
+        "note": " (na engleskom)"
+      },
+      "python_docs": {
+        "url": "https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
+        "lang": "en",
+        "name": "Read the Docs",
+        "note": " (na engleskom)"
+      },
+      "words": {
+        "skip": "Pređi na sadržaj",
+        "site": "Sajt",
+        "contents": "Na ovoj strani",
+        "language": "Jezik",
+        "footer": [
+          "{product} ima otvoren kod. Kod je u <a href=\"{repository}\" hreflang=\"en\">repozitorijumu na GitHubu</a> (na engleskom), a ovaj sajt nastaje iz foldera <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
+          "Pravni tekstovi su samo na engleskom: <a href=\"/terms/\" hreflang=\"en\">Licence</a> · <a href=\"/privacy/\" hreflang=\"en\">Privatnost</a>",
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Ovaj sajt ne koristi kolačiće, ne broji posete i ne pokreće skripte."
+        ]
+      },
+      "pictures": {
+        "market": {
+          "src": "/assets/market.webp",
+          "alt": "Jarkozelen pijačni sto snimljen odozgo. Između limete, bosiljka, špargli, salate i rotkvice ima pet kodova: bar-kod na nalepnici limete, QR kod na etiketi za pesto, Data Matrix na crvenoj kartici za bosiljak, a na računu još jedan bar-kod i kod Aztec."
+        },
+        "qr": {
+          "src": "/assets/scene-concert.webp",
+          "alt": "Uramljen plakat za koncert na mokrom zidu od ljubičastih pločica noću, sa velikim QR kodom za ulaznice."
+        },
+        "matrix": {
+          "src": "/assets/scene-skincare.webp",
+          "alt": "Ružičasta kutija kreme sa tamnim kodom Data Matrix, pored nje tuba, otvorena teglica kreme i božur."
+        },
+        "product": {
+          "src": "/assets/scene-drink.webp",
+          "alt": "Hladna limenka pića na crvenoj podlozi između polovina crvenih pomorandži i leda, sa bar-kodom na etiketi."
+        },
+        "label": {
+          "src": "/assets/scene-market.webp",
+          "alt": "Etiketa za pesto sa QR kodom i račun sa bar-kodom na zelenom pijačnom stolu."
+        },
+        "extension": {
+          "src": "/assets/firefox.webp",
+          "alt": "Prozor ekstenzije pored plakata za koncert: prikazuje veb-adresu pročitanu iz QR koda na plakatu i dugme za kopiranje teksta."
+        },
+        "parcel": {
+          "src": "/assets/parcel.webp",
+          "alt": "Žuti paket snimljen odozgo, zalepljen plavom trakom. Na nalepnici su plavi QR kod i bar-kod STOCK-4827, a pored stoji gajbica limuna."
+        },
+        "agents": {
+          "src": "/assets/agents.webp",
+          "alt": "Žuti paket sa QR kodom i bar-kodom, pitanje o kodovima i dve vrednosti koje je vratila alatka scan_image."
+        },
+        "online": {
+          "src": "/assets/museum.webp",
+          "alt": "Bela tabla sa velikim plavim QR kodom na tirkiznom zidu galerije, pored savijene skulpture u crvenoj, žutoj i plavoj boji."
+        },
+        "report": {
+          "src": "/assets/report.webp",
+          "alt": "Ekstenzija levo prikazuje fotografiju pijačnog stola, a desno pet pronađenih kodova, svaki sa formatom i tekstom."
         }
       }
     },
@@ -2645,6 +2873,36 @@
       "description": "Brezplačno skeniranje QR kode in črtne kode s fotografije, posnetka zaslona ali etikete. Odprta koda, za brskalnik, urejevalnik in vašo aplikacijo."
     },
     {
+      "source": "pages/sr/home.html",
+      "path": "sr/index.html",
+      "url": "/sr/",
+      "group": "home",
+      "lang": "sr",
+      "nav": "Početna",
+      "title": "Bar kod čitač i QR skener, besplatno i otvoreno",
+      "description": "Bar kod čitač i QR skener, besplatno i sa otvorenim kodom. Čita kodove sa fotografije, snimka ekrana ili etikete, u pregledaču i u vašoj aplikaciji."
+    },
+    {
+      "source": "pages/ca/home.html",
+      "path": "ca/index.html",
+      "url": "/ca/",
+      "group": "home",
+      "lang": "ca",
+      "nav": "Inici",
+      "title": "Escanejar codi QR i codi de barres, de franc",
+      "description": "Escanejar un codi QR o un codi de barres des d’una foto, una captura o una etiqueta. Lector gratuït i de codi obert per al navegador i per a la teva aplicació."
+    },
+    {
+      "source": "pages/is/home.html",
+      "path": "is/index.html",
+      "url": "/is/",
+      "group": "home",
+      "lang": "is",
+      "nav": "Forsíða",
+      "title": "Ókeypis QR-kóðalesari og strikamerkjalesari",
+      "description": "Ókeypis QR-kóðalesari og strikamerkjalesari með opnum kóða. Les kóða af ljósmynd, skjámynd eða merkimiða í vafranum, í ritlinum og í þínu eigin forriti."
+    },
+    {
       "source": "pages/install.html",
       "path": "install/index.html",
       "url": "/install/",
@@ -2982,6 +3240,36 @@
       "nav": "Namestitev",
       "title": "Čitalec črtne kode in QR kode: namestitev",
       "description": "Čitalec črtne kode in QR kode namestite z enim ukazom: Homebrew, Scoop, Docker, pip, npm ali Cargo. Nato ga preizkusite na fotografiji paketa z dvema kodama."
+    },
+    {
+      "source": "pages/sr/install.html",
+      "path": "sr/instalacija-bar-kod-citaca/index.html",
+      "url": "/sr/instalacija-bar-kod-citaca/",
+      "group": "install",
+      "lang": "sr",
+      "nav": "Instalacija",
+      "title": "Bar kod čitač i QR skener: instalacija",
+      "description": "Instalirajte bar kod čitač i QR skener jednom komandom: Homebrew, Scoop, Docker, pip, npm ili Cargo. Zatim ga isprobajte na fotografiji paketa sa dva koda."
+    },
+    {
+      "source": "pages/ca/install.html",
+      "path": "ca/installar-lector-codis-de-barres/index.html",
+      "url": "/ca/installar-lector-codis-de-barres/",
+      "group": "install",
+      "lang": "ca",
+      "nav": "Instal·lació",
+      "title": "Instal·la el lector de codi QR i de barres",
+      "description": "Instal·la el lector de codi QR i de codis de barres amb una sola ordre: Homebrew, Scoop, Docker, pip, npm o Cargo. Després, prova’l amb la foto d’un paquet."
+    },
+    {
+      "source": "pages/is/install.html",
+      "path": "is/setja-upp-strikamerkjalesara/index.html",
+      "url": "/is/setja-upp-strikamerkjalesara/",
+      "group": "install",
+      "lang": "is",
+      "nav": "Uppsetning",
+      "title": "Setja upp QR-kóðalesara og strikamerkjalesara",
+      "description": "Settu upp QR-kóðalesara og strikamerkjalesara með einni skipun: Homebrew, Scoop, Docker, pip, npm eða Cargo. Prófaðu hann svo á mynd af pakka með tveimur kóðum."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -3391,6 +3679,42 @@
       "poster_alt": "Rumen paket, posnet od zgoraj in zalepljen z modrim trakom. Na nalepki sta modra QR koda in črtna koda STOCK-4827, ob njem je zabojček limon."
     },
     {
+      "source": "pages/sr/canva.html",
+      "path": "sr/skeniranje-qr-koda-canva/index.html",
+      "url": "/sr/skeniranje-qr-koda-canva/",
+      "group": "canva",
+      "lang": "sr",
+      "nav": "Vodič za Canvu",
+      "title": "Skeniranje QR koda i bar-koda sa slike u Canvi",
+      "description": "Skeniranje QR koda i bar-koda sa slike u vašem dizajnu u Canvi i poređenje teksta sa tačnim brojem artikla. Uz fotografiju paketa na kojoj možete da vežbate.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Žuti paket snimljen odozgo, zalepljen plavom trakom. Na nalepnici su plavi QR kod i bar-kod STOCK-4827, a pored stoji gajbica limuna."
+    },
+    {
+      "source": "pages/ca/canva.html",
+      "path": "ca/escanejar-codi-qr-canva/index.html",
+      "url": "/ca/escanejar-codi-qr-canva/",
+      "group": "canva",
+      "lang": "ca",
+      "nav": "Guia de Canva",
+      "title": "Escanejar un codi QR i de barres a Canva",
+      "description": "Escanejar un codi QR i un codi de barres d’una imatge del teu disseny de Canva i comparar el text amb el número d’article correcte. Amb una foto per practicar.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Un paquet groc vist des de dalt, tancat amb cinta adhesiva blava. A l’etiqueta hi ha un codi QR blau i el codi de barres STOCK-4827; al costat, una caixa de llimones."
+    },
+    {
+      "source": "pages/is/canva.html",
+      "path": "is/skanna-qr-koda-canva/index.html",
+      "url": "/is/skanna-qr-koda-canva/",
+      "group": "canva",
+      "lang": "is",
+      "nav": "Canva-hjálp",
+      "title": "Skanna QR-kóða og strikamerki í Canva",
+      "description": "Skannaðu QR-kóða og strikamerki af mynd í Canva-hönnuninni þinni og berðu textann saman við rétt vörunúmer. Með mynd af pakka til að æfa sig á.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Gulur pakki séður ofan frá, lokaður með bláu límbandi. Á miðanum eru blár QR-kóði og strikamerkið STOCK-4827 og við hliðina er kassi af sítrónum."
+    },
+    {
       "source": "pages/support.html",
       "path": "support/index.html",
       "url": "/support/",
@@ -3728,6 +4052,36 @@
       "nav": "Pomoč",
       "title": "Skeniranje QR kode s slike: pomoč in nasveti",
       "description": "Pomoč za skeniranje QR kode s slike: oblike in velikosti datotek, več kod na eni sliki, kode, ki jih ni mogoče prebrati, sporočila o napakah in vprašanja."
+    },
+    {
+      "source": "pages/sr/support.html",
+      "path": "sr/skeniranje-qr-koda-sa-slike/index.html",
+      "url": "/sr/skeniranje-qr-koda-sa-slike/",
+      "group": "support",
+      "lang": "sr",
+      "nav": "Pomoć",
+      "title": "Skeniranje QR koda sa slike: pomoć i saveti",
+      "description": "Pomoć za skeniranje QR koda sa slike: formati i veličine fajlova, više kodova na jednoj slici, kodovi koji se ne čitaju, poruke o greškama i pitanja."
+    },
+    {
+      "source": "pages/ca/support.html",
+      "path": "ca/escanejar-codi-qr-imatge/index.html",
+      "url": "/ca/escanejar-codi-qr-imatge/",
+      "group": "support",
+      "lang": "ca",
+      "nav": "Ajuda",
+      "title": "Escanejar un codi QR d’una imatge: ajuda",
+      "description": "Ajuda per escanejar un codi QR d’una imatge: formats i mides dels fitxers, diversos codis alhora, codis que no es llegeixen, missatges d’error i on preguntar."
+    },
+    {
+      "source": "pages/is/support.html",
+      "path": "is/skanna-qr-koda-af-mynd/index.html",
+      "url": "/is/skanna-qr-koda-af-mynd/",
+      "group": "support",
+      "lang": "is",
+      "nav": "Hjálp",
+      "title": "Skanna QR-kóða af mynd: hjálp og góð ráð",
+      "description": "Hjálp við að skanna QR-kóða af mynd: skráarsnið og stærðir, margir kóðar á sömu mynd, kóðar sem ekki tekst að lesa, villuskilaboð og hvar má spyrja."
     },
     {
       "source": "pages/terms.html",
@@ -4816,6 +5170,46 @@
     "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/cli": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
     "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/docker": "QR Code AI guide in Slovenian. HTTP 200 without a redirect, read on 24 December 2026",
     "https://addons.mozilla.org/sl/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
-    "https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
+    "https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS": "QR Code AI home page in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda": "QR Code AI QR code scanner in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/barkod-skener": "QR Code AI barcode scanner in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/app": "QR Code AI QR code phone app page in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/barkod-skener/app": "QR Code AI barcode phone app page in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/napravite-qr-kod": "QR Code AI QR code generator in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/generator-barkodova": "QR Code AI barcode generator in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations": "QR Code AI index of the QR code guides in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/barkod-skener/integrations": "QR Code AI index of the barcode guides in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/cli": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/barkod-skener/cli": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/sr-RS/skener-qr-koda/docker": "QR Code AI guide in Serbian. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://addons.mozilla.org/sr/firefox/addon/qr-code-barcode-scanner/": "The page of the browser extension in this language. HTTP 200, read on 24 December 2026",
+    "https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES": "QR Code AI home page in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr": "QR Code AI QR code scanner in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/lector-codis-barres": "QR Code AI barcode scanner in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/app": "QR Code AI QR code phone app page in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/lector-codis-barres/app": "QR Code AI barcode phone app page in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/crear-codi-qr": "QR Code AI QR code generator in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/generador-codis-barres": "QR Code AI barcode generator in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations": "QR Code AI index of the QR code guides in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/lector-codis-barres/integrations": "QR Code AI index of the barcode guides in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/cli": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/lector-codis-barres/cli": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/docker": "QR Code AI guide in Catalan. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS": "QR Code AI home page in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni": "QR Code AI QR code scanner in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/strikamerkjaskanni": "QR Code AI barcode scanner in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app": "QR Code AI QR code phone app page in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/strikamerkjaskanni/app": "QR Code AI barcode phone app page in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-code-generator": "QR Code AI QR code generator in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki": "QR Code AI barcode generator in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations": "QR Code AI index of the QR code guides in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations": "QR Code AI index of the barcode guides in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/cli": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/strikamerkjaskanni/cli": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/docker": "QR Code AI guide in Icelandic. HTTP 200 without a redirect, read on 24 December 2026",
+    "https://is.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/": "The page of the WordPress plugin in this language's directory, its description in English. HTTP 200, read on 24 December 2026"
   }
 }

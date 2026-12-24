@@ -1,0 +1,331 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Bar kod čitač i QR skener, besplatno i sa otvorenim kodom</h1>
+<p class="lead">Ovaj bar kod čitač je i QR skener: čita kodove sa fotografije, snimka ekrana ili etikete i za
+svaki prikazuje format i tačan tekst. Besplatan je i radi u pregledaču, a i u vašoj aplikaciji.</p>
+<p class="actions"><a class="action" href="/sr/instalacija-bar-kod-citaca/">Instalirajte čitač</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Nalog nije potreban. Modul za čitanje radi bez interneta, a slika koju otvorite u demou ostaje
+na vašem uređaju.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Verzija 0.14.1 na ovoj fotografiji čita pet kodova:</p>
+<dl>
+<dt>QR kod</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Koje QR kodove i bar-kodove čita?</h2>
+<p>Jedno skeniranje može da vrati više kodova različitih formata. Koliko će se dobro pročitati oštećen ili
+nagnut kod, zavisi od formata.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR kodovi</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Na ovoj fotografiji: QR kod, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Matrični i složeni kodovi</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Na ovoj fotografiji: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Bar-kodovi na proizvodima</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Na ovoj fotografiji: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Ostali bar-kodovi</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Na ovoj fotografiji: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Čitač u alatkama koje već koristite</h2>
+<p>Sve verzije u nastavku koriste isti modul za čitanje. Strana o
+<a href="/privacy/" hreflang="en">privatnosti</a> (na engleskom) objašnjava šta svaka od njih čita, čuva i
+šalje.</p>
+
+<h3 id="browser">U pregledaču i na vašem sajtu</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Ekstenzija za pregledač</h4>
+<p>Kliknite desnim tasterom na sliku i izaberite „Skeniraj ovu sliku“ (ekstenzija je napisana ćirilicom).
+Tekst svakog koda vidite pre nego što otvorite link. Ekstenzija je dostupna za Firefox. Verzije za Chrome i
+Edge još nisu u njihovim prodavnicama.</p>
+<p class="links"><a href="https://addons.mozilla.org/sr/firefox/addon/qr-code-barcode-scanner/">Dodaj u
+Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Dodatak za WordPress</h4>
+<p>Postavite čitač na stranicu pomoću bloka ili kratkog koda. Posetilac bira sliku ili fotografiše.</p>
+<p class="links"><a href="https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>opis na engleskom</span></p>
+</li>
+<li>
+<h4>Modul za Joomlu</h4>
+<p>Isti čitač na bilo kojoj poziciji za module u vašem šablonu za Joomlu.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">U programu za dizajn, pre štampe</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner za Canvu</h4>
+<p>Izaberite sliku etikete u svom dizajnu i uporedite njene kodove sa tačnom vrednošću.</p>
+<p class="links"><span class="soon">Na proveri u Canvi</span> <a href="/sr/skeniranje-qr-koda-canva/">Vodič
+korak po korak</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Dodatak za Adobe Express</h4>
+<p>Čita kodove sa jedne stranice dizajna ili sa prvih 20 stranica.</p>
+<p class="links"><span class="soon">Na proveri u kompaniji Adobe</span>
+<a href="/sr/skeniranje-qr-koda-sa-slike/#adobe-express">Kako se koristi</a></p>
+</li>
+<li>
+<h4>Dodatak za Photoshop</h4>
+<p>Proverava sve kodove u dokumentu ili samo one u izabranoj oblasti.</p>
+<p class="links"><span class="soon">U razvoju</span> <a href="/sr/skeniranje-qr-koda-sa-slike/#photoshop">Kako
+se koristi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">U uređivaču koda ili svesci</h3>
+<ul class="rows">
+<li>
+<h4>Ekstenzija za VS Code</h4>
+<p>Kliknite desnim tasterom na sliku u projektu, pročitajte kodove i kopirajte tekst.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Dodatak za Obsidian</h4>
+<p>Čita kodove sa slike iz vašeg trezora i dodaje tekst u belešku.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>Ekstenzija za JupyterLab</h4>
+<p>Kliknite desnim tasterom na sliku u listi fajlova. Sve se odvija u kartici pregledača.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Dodatak za napari</h4>
+<p>Uokviruje kodove u sloju sa slikom i prikazuje njihov tekst.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Čvorovi za ComfyUI</h4>
+<p>Proveravaju da li generisana slika i dalje sadrži ispravan link ili broj.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Sa AI agentom</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP server</h4>
+<p>Vaš AI asistent čita kodove sa slika koje su na vašem računaru.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.1" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Veština (skill) za programerske agente</h4>
+<p>Uči agenta da prvo skenira sliku, pa tek onda koristi kod.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Dodatak za Claude Code
+i Codex</a></p>
+</li>
+<li>
+<h4>Dodatak za OpenClaw</h4>
+<p>Čita kodove sa fotografije, snimka ekrana ili računa poslatog u razgovoru.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw na
+ClawHubu</a></p>
+</li>
+<li>
+<h4>Dodatak za Dify</h4>
+<p>Alatka za radne tokove i agente u Difyju: ulazi slika, izlazi tekst kodova.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Paket za Pi</h4>
+<p>Čita kodove sa slike direktno iz programerskog agenta Pi.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi na npm-u</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Galerija za
+Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">U automatizaciji</h3>
+<ul class="rows">
+<li>
+<h4>HTTP servis na vašem serveru</h4>
+<p>Mali server: pošaljete mu sliku i dobijete izveštaj u JSON formatu.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Slika
+kontejnera</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Skenira slike u repozitorijumu i prijavljuje grešku kada očekivani tekst nedostaje.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>Čvor za n8n</h4>
+<p>Čita kodove sa slika u vašem radnom toku, na vašem n8n serveru.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n na
+npm-u</a></p>
+</li>
+<li>
+<h4>Čvor za Node-RED</h4>
+<p>Čita fajl sa slikom ili njegove bajtove na računaru na kojem radi Node-RED.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Komponenta za Activepieces</h4>
+<p>Dodaje vašim tokovima korak koji čita kodove sa slike.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+na npm-u</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Obrađuje listu adresa ili fajlova sa slikama i za svaku vraća rezultat.</p>
+<p class="links"><span>Na engleskom:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Verzije za Raycast, Zapier, Make i Replicate još nisu u njihovim katalozima. Njihov
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">izvorni
+kod</a> je javan, sa opisom na engleskom.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Bar kod čitač u vašoj aplikaciji</h2>
+<div class="code">
+<div>
+<p>Paketi sadrže sam modul za čitanje, pa vaša aplikacija čita slike bez servera.</p>
+<p>Primer je u Pythonu. Sačuvajte <a href="{{parcel.original}}">ovu fotografiju paketa</a> pored skripte. Na
+nalepnici su QR kod i bar-kod Code 128, a primer za svaki ispisuje po jedan red.</p>
+<p>Dokumentacija za Python je na sajtu <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Još
+dve strane na engleskom:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">paket za Rust na
+docs.rs</a> i <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">prvi program na
+svakom jeziku</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Primer u Pythonu"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript u pregledaču</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Komandna linija na macOS-u i Linuxu</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Komandna linija na Windowsu</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Paketi za Flutter, Swift, Kotlin, .NET, Go, PHP, Docker i Linux nalaze se na
+<a href="/sr/instalacija-bar-kod-citaca/">strani za instalaciju</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Česta pitanja</h2>
+<dl class="questions">
+<div><dt>Kako da skeniram QR kod sa slike?</dt>
+<dd>U Firefoxu kliknite desnim tasterom na sliku i izaberite „Skeniraj ovu sliku“. U terminalu otkucajte
+<code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>Da li se moja slika nekuda šalje?</dt>
+<dd>Modul za čitanje ne šalje ništa. Neke verzije rade na serveru koji sami izaberete, na primer Apify ili vaš
+HTTP servis. Navedene su u <a href="/privacy/#integrations" hreflang="en">opisu privatnosti</a> (na
+engleskom).</dd></div>
+<div><dt>Da li čitač otvara link iz QR koda?</dt>
+<dd>Ne. Adresu vidite kao tekst i ona se otvara samo ako je sami otvorite.</dd></div>
+<div><dt>Koje slike mogu da skeniram?</dt>
+<dd>PNG, JPEG, WebP i GIF. Ako nije pronađen nijedan kod, pogledajte
+<a href="/sr/skeniranje-qr-koda-sa-slike/#scan-tips">savete za skeniranje</a>.</dd></div>
+<div><dt>Da li mi treba internet?</dt>
+<dd>Za čitanje koda ne. Modul je u paketu koji instalirate i radi van mreže.</dd></div>
+<div><dt>Mogu li da ga koristim u komercijalnom proizvodu?</dt>
+<dd>Da, ako sačuvate tekstove licenci. Kod je pod licencom MIT, a pojedini delovi pod licencom Apache-2.0.
+Detalji su na <a href="/terms/" hreflang="en">strani sa licencama</a> (na engleskom).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Imate samo jednu sliku? Skenirajte je onlajn</h2>
+<p>QR Code AI čita kod kamerom ili sa slike, bez instalacije. Tamo možete i da napravite kodove za probu.</p>
+<ul>
+<li>Pročitajte kod: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda">QR skener onlajn</a> ili
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener">bar kod čitač onlajn</a></li>
+<li>Na telefonu: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/app">aplikacija za QR kodove</a> i
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener/app">aplikacija za bar-kodove</a></li>
+<li>Napravite svoj: <a href="https://qrcode-ai.com/sr-RS/napravite-qr-kod">napravi QR kod</a> ili
+<a href="https://qrcode-ai.com/sr-RS/generator-barkodova">napravi bar-kod</a></li>
+<li>Vodiči sa slikama: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations">QR kodovi u vašim
+alatkama</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/integrations">bar-kodovi u vašim
+alatkama</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>
