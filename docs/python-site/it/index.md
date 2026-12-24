@@ -23,7 +23,7 @@ curl -fsSL -o parcel.jpg \
 ```
 
 ```{image} images/parcel.webp
-:alt: Un pacco giallo su una scrivania gialla. Sull’etichetta ci sono un QR code blu e un largo codice a barre Code 128, accanto a una cassetta di limoni aperta
+:alt: Una scatola di cartone su un piano color terracotta. Sull’etichetta ci sono un QR code marrone scuro e un largo codice a barre Code 128, tra bergamotti, olive e pasta corta
 :class: photo
 :width: 1280
 :height: 854
@@ -50,7 +50,7 @@ code128 STOCK-4827
 ```
 
 ```{image} images/scan-light.webp
-:alt: Cinque codici su un banco del mercato, un QR code, un Data Matrix, un Aztec, un EAN-13 e un Code 128, ognuno segnato dove il lettore lo ha misurato, accanto alla chiamata Python e ai cinque testi ottenuti
+:alt: Cinque codici su un banco del mercato azzurro, un QR code, un Data Matrix, un Aztec, un EAN-13 e un Code 128, ognuno segnato dove il lettore lo ha misurato, accanto alla chiamata Python e ai cinque testi ottenuti
 :class: scan only-light-scan
 :width: 1920
 :height: 840
@@ -58,14 +58,14 @@ code128 STOCK-4827
 ```
 
 ```{image} images/scan-dark.webp
-:alt: Cinque codici su un banco del mercato, un QR code, un Data Matrix, un Aztec, un EAN-13 e un Code 128, ognuno segnato dove il lettore lo ha misurato, accanto alla chiamata Python e ai cinque testi ottenuti
+:alt: Cinque codici su un banco del mercato azzurro, un QR code, un Data Matrix, un Aztec, un EAN-13 e un Code 128, ognuno segnato dove il lettore lo ha misurato, accanto alla chiamata Python e ai cinque testi ottenuti
 :class: scan only-dark-scan
 :width: 1920
 :height: 840
 :loading: lazy
 ```
 
-La stessa chiamata legge tutti i codici di una foto: qui, cinque formati su un banco del mercato. È una delle cinque [foto di prova in italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/it) che puoi scaricare e leggere.
+La stessa chiamata legge tutti i codici di una foto: qui, cinque formati su un banco del mercato, tra basilico e pomodorini. È una delle cinque [foto di prova in italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/it) che puoi scaricare e leggere.
 
 Un’immagine senza codici non è un errore: `report["detections"]` è una lista vuota. Se invece nell’immagine vedi un codice, leggi [perché un QR code o un codice a barre non si legge](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in inglese).
 

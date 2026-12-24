@@ -10,7 +10,7 @@ myst:
 PythonでのQRコード読み取りの結果は、5つのキーを持つ普通の`dict`で返ります。`scan()`でも`scan_frame()`でも同じ形です。このページでは、ラベルにQRコードとCode 128のバーコードが付いた小包のレポートを見ていきます。
 
 ```{image} images/parcel.webp
-:alt: 黄色い机の上の黄色い小包。ラベルには青いQRコードと横長のCode 128バーコードがあり、隣にはふたの開いたレモンの箱
+:alt: 藍色の布の上のクラフト紙色の箱。ラベルには紺色のQRコードと横長のCode 128バーコードがあり、まわりには柚子と煎茶
 :class: photo
 :width: 1280
 :height: 854
@@ -48,7 +48,7 @@ print(sorted(report))
 ## 見つかったコードの項目
 
 ```{image} images/report-light.webp
-:alt: 黄色い小包のQRコードに1、バーコードに2の番号を付け、それぞれの種類、文字列、意味の種類、位置の形を横に並べた図
+:alt: クラフト紙色の小包のQRコードに1、バーコードに2の番号を付け、それぞれの種類、文字列、意味の種類、位置の形を横に並べた図
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -56,7 +56,7 @@ print(sorted(report))
 ```
 
 ```{image} images/report-dark.webp
-:alt: 黄色い小包のQRコードに1、バーコードに2の番号を付け、それぞれの種類、文字列、意味の種類、位置の形を横に並べた図
+:alt: クラフト紙色の小包のQRコードに1、バーコードに2の番号を付け、それぞれの種類、文字列、意味の種類、位置の形を横に並べた図
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
@@ -149,7 +149,7 @@ print(json.dumps(code["occurrences"][0]["geometry"]))
 
 ```text
 True
-{"kind": "segment", "points": [{"x": 301.0, "y": 673.5}, {"x": 782.5, "y": 673.5}], "reader": "rxing"}
+{"kind": "segment", "points": [{"x": 393.0, "y": 662.5}, {"x": 925.5, "y": 662.5}], "reader": "rxing"}
 ```
 
 点の座標は、読み取った画像のピクセルです。バーコードには読み取った線の両端の2点、QRコードやData Matrixには四隅の4点があります。

@@ -23,7 +23,7 @@ curl -fsSL -o parcel.jpg \
 ```
 
 ```{image} images/parcel.webp
-:alt: 黄色い机の上の黄色い小包。ラベルには青いQRコードと横長のCode 128バーコードがあり、隣にはふたの開いたレモンの箱
+:alt: 藍色の布の上のクラフト紙色の箱。ラベルには紺色のQRコードと横長のCode 128バーコードがあり、まわりには柚子と煎茶
 :class: photo
 :width: 1280
 :height: 854
@@ -50,7 +50,7 @@ code128 STOCK-4827
 ```
 
 ```{image} images/scan-light.webp
-:alt: 朝市の台にある5つのコード（QRコード、Data Matrix、Aztec、EAN-13、Code 128）。スキャナーが測った位置をそれぞれ枠や線で示し、横にPythonのコードと返ってきた5つの文字列を並べている
+:alt: 紫の布を敷いた朝市の台にある5つのコード（QRコード、Data Matrix、Aztec、EAN-13、Code 128）。スキャナーが測った位置をそれぞれ枠や線で示し、横にPythonのコードと返ってきた5つの文字列を並べている
 :class: scan only-light-scan
 :width: 1920
 :height: 840
@@ -58,7 +58,7 @@ code128 STOCK-4827
 ```
 
 ```{image} images/scan-dark.webp
-:alt: 朝市の台にある5つのコード（QRコード、Data Matrix、Aztec、EAN-13、Code 128）。スキャナーが測った位置をそれぞれ枠や線で示し、横にPythonのコードと返ってきた5つの文字列を並べている
+:alt: 紫の布を敷いた朝市の台にある5つのコード（QRコード、Data Matrix、Aztec、EAN-13、Code 128）。スキャナーが測った位置をそれぞれ枠や線で示し、横にPythonのコードと返ってきた5つの文字列を並べている
 :class: scan only-dark-scan
 :width: 1920
 :height: 840

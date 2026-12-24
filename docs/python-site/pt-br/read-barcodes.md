@@ -105,7 +105,7 @@ A segunda linha mostra o erro: `int()` perde o zero, e o número não correspond
 O Code 128 é comum em etiquetas de estoque e de envio, e aceita letras. A etiqueta desta encomenda tem um, ao lado de um QR Code.
 
 ```{image} images/parcel.webp
-:alt: Uma encomenda amarela sobre uma mesa amarela. A etiqueta traz um QR Code azul e um código de barras Code 128 largo, ao lado de uma caixa de limões aberta
+:alt: Uma encomenda cor-de-rosa sobre uma mesa cor-de-rosa. A etiqueta traz um QR Code roxo-escuro e um código de barras Code 128 largo, entre goiabas, cajus e grãos de café
 :class: photo
 :width: 1280
 :height: 854

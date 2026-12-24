@@ -57,7 +57,7 @@ except ValueError as error:
 Ohne Angabe darf ein Bild bis zu 10.000 Pixel breit und hoch sein und insgesamt 64 Millionen Pixel haben. Senke beide Werte, wenn dir Fremde Dateien schicken. Die Größe wird geprüft, bevor die Pixel gelesen werden.
 
 ```{image} images/parcel.webp
-:alt: Ein gelbes Paket auf einem gelben Schreibtisch. Auf dem Etikett stehen ein blauer QR-Code und ein breiter Code-128-Barcode, daneben eine offene Kiste Zitronen
+:alt: Ein violettes Paket auf einem pflaumenfarbenen Tisch. Auf dem Etikett stehen ein dunkelvioletter QR-Code und ein breiter Code-128-Barcode, ringsum liegen Zwetschgen, Honig und eine Honigwabe
 :class: photo
 :width: 1280
 :height: 854

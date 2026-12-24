@@ -105,7 +105,7 @@ La seconda riga mostra l’errore: `int()` perde lo zero, e il numero non corris
 Il Code 128 è comune sulle etichette di magazzino e di spedizione, e accetta le lettere. Sull’etichetta di questo pacco ce n’è uno accanto a un QR code.
 
 ```{image} images/parcel.webp
-:alt: Un pacco giallo su una scrivania gialla. Sull’etichetta ci sono un QR code blu e un largo codice a barre Code 128, accanto a una cassetta di limoni aperta
+:alt: Una scatola di cartone su un piano color terracotta. Sull’etichetta ci sono un QR code marrone scuro e un largo codice a barre Code 128, tra bergamotti, olive e pasta corta
 :class: photo
 :width: 1280
 :height: 854
