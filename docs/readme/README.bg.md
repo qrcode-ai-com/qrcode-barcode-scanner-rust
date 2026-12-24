@@ -37,7 +37,7 @@
 ## Бърз старт
 
 <p align="center">
-  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Жълта пратка с синя лента. На етикета има тъмносин QR код на жълт фон, а под него дълъг баркод" width="100%"></a>
+  <a href="../assets/scenes/parcel.jpg"><img src="../assets/scenes/parcel.jpg" alt="Жълта пратка със синя лента. На етикета има тъмносин QR код на жълт фон, а под него дълъг баркод" width="100%"></a>
 </p>
 
 На етикета на тази пратка с лимони има един QR код и един баркод. Инсталирайте `qrscan` с Homebrew на macOS или Linux ([Windows и други системи](#команден-ред)), после прочетете снимката:

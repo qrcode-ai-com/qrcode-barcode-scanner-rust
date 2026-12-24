@@ -272,7 +272,7 @@ Kod Aztec yang tersasar dari tengah gambar, atau kod Aztec atau PDF417 yang terl
 | `exceeds limit`<br>`QRS-002` atau `QRS-003` | Satu sisi imej melebihi 10,000 piksel, atau keseluruhan imej melebihi 64 juta piksel | Kecilkan imej, atau naikkan had untuk fail yang anda percayai |
 | `buffer length … does not match expected …`<br>`QRS-004` | Imej kamera bukan dalam format RGBA | Hantar tepat `width * height * 4` bait mengikut susunan RGBA |
 | ``unknown symbology `qrcode` ``<br>`QRS-006` | Nama format mesti sama seperti dalam laporan | Tulis `qr_code`. Mesej ralat menyenaraikan semua nama |
-| Ada kod yang tiada, dan `trace.budget_exhausted` bernilai `true` | Had masa menghentikan carian | Berikan lebih masa: `--budget-ms 0`, dalam JavaScript `budgetMs: 0`, dalam Python `budget_ms=0` |
+| Sesetengah kod tidak ditemui, dan `trace.budget_exhausted` bernilai `true` | Had masa menghentikan carian | Berikan lebih masa: `--budget-ms 0`, dalam JavaScript `budgetMs: 0`, dalam Python `budget_ms=0` |
 
 ## Soalan lazim
 

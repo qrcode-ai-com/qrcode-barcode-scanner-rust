@@ -49,7 +49,7 @@ curl -fsSL -o parcel.jpg \
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Yksi luku antaa molemmat koodit: QR-koodin linkin ja viivakoodin tuotekoodin.
+Yksi lukukerta antaa molemmat koodit: QR-koodin linkin ja viivakoodin tuotekoodin.
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
@@ -278,7 +278,7 @@ Kuvan keskeltä sivussa oleva Aztec-koodi tai hyvin vino Aztec- tai PDF417-koodi
 
 **Näen koodin, miksi lukija ei löydä sitä?**<br>Useimmiten koodi on liian pieni, epätarkka, rajautunut osittain pois tai painettu ilman valkoista reunusta. Ota kuva uudelleen lähempää ja suoraan edestä ja kokeile valintaa `--budget-ms 0`. Oppaassa on sivu [koodeista, joita ei saa luettua](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (englanniksi).
 
-**Voiko yhdestä kuvasta lukea monta koodia?**<br>Kyllä. Yksi luku etsii kaikkia muotoja ja palauttaa jokaisen koodin sijainteineen. Jos odotat vain tiettyjä muotoja, nimeä ne: `--formats ean13,code128`.
+**Voiko yhdestä kuvasta lukea monta koodia?**<br>Kyllä. Yksi lukukerta etsii kaikkia muotoja ja palauttaa jokaisen koodin sijainteineen. Jos odotat vain tiettyjä muotoja, nimeä ne: `--formats ean13,code128`.
 
 **Entä vaurioitunut tai logon peittämä QR-koodi?**<br>Yleensä se on luettavissa, koska virheenkorjaus täydentää puuttuvan osan. Jos liian suuri osa on peitossa, mikään lukija ei saa tekstiä takaisin.
 

@@ -78,7 +78,7 @@ Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai
   <tr>
     <td width="50%" valign="top">
       <a href="../assets/scenes/drink.jpg"><img src="../assets/scenes/drink.jpg" alt="Pločevinka pijače iz rdečih pomaranč z narisano lisico in ostro natisnjeno črtno kodo na boku" width="100%"></a>
-      <p><b>Jasna črtna koda</b><br>Pločevinka pijače, tako kot pri blagajni. Bralnik prebere vseh trinajst številk:</p>
+      <p><b>Jasna črtna koda</b><br>Pločevinka pijače, tako kot pri blagajni. Bralnik prebere vseh trinajst števk:</p>
       <p>EAN-13: <code>2400482700159</code></p>
     </td>
     <td width="50%" valign="top">
