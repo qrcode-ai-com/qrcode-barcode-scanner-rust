@@ -125,6 +125,7 @@
         "ms-MY"
       ],
       "product": "Pengimbas kod QR dan kod bar",
+      "short": "Pengimbas QR dan kod bar",
       "card": "/assets/card.jpg",
       "card_alt": "Meja pasar hijau terang dilihat dari atas. Antara limau nipis, selasih, asparagus, salad dan sebiji lobak ada lima kod: kod bar pada pelekat limau, kod QR pada label pesto, Data Matrix pada kad selasih merah, serta satu lagi kod bar dan kod Aztec pada resit.",
       "demo": {
@@ -1738,6 +1739,7 @@
         "bg-BG"
       ],
       "product": "Четец за QR кодове и баркодове",
+      "short": "QR и баркод четец",
       "card": "/assets/card.jpg",
       "card_alt": "Яркозелена пазарна маса, гледана отгоре. Сред лайм, босилек, аспержи, салата и репичка има пет кода: баркод на стикера на лайма, QR код на етикет за песто, Data Matrix на червена картичка за босилек, още един баркод и код Aztec на касова бележка.",
       "demo": {
@@ -2813,26 +2815,6 @@
       "description": "Gratis strekkodeleser og QR-kodeleser med åpen kildekode. Leser koder på et bilde, et skjermbilde eller en etikett i nettleseren, i editoren og i din egen app."
     },
     {
-      "source": "pages/bg/home.html",
-      "path": "bg/index.html",
-      "url": "/bg/",
-      "group": "home",
-      "lang": "bg",
-      "nav": "Начало",
-      "title": "Сканиране на QR код и баркод безплатно",
-      "description": "Безплатно сканиране на QR код и баркод от снимка, екранна снимка или етикет. С отворен код, в браузъра, в редактора и направо във вашето приложение."
-    },
-    {
-      "source": "pages/ms/home.html",
-      "path": "ms/index.html",
-      "url": "/ms/",
-      "group": "home",
-      "lang": "ms",
-      "nav": "Utama",
-      "title": "Scan QR code dan barcode percuma tanpa akaun",
-      "description": "Scan QR code dan barcode percuma dengan pengimbas sumber terbuka. Imbas kod QR daripada foto, tangkapan skrin atau label, dalam pelayar atau aplikasi anda."
-    },
-    {
       "source": "pages/hi/home.html",
       "path": "hi/index.html",
       "url": "/hi/",
@@ -2901,6 +2883,26 @@
       "nav": "Forsíða",
       "title": "Ókeypis QR-kóðalesari og strikamerkjalesari",
       "description": "Ókeypis QR-kóðalesari og strikamerkjalesari með opnum kóða. Les kóða af ljósmynd, skjámynd eða merkimiða í vafranum, í ritlinum og í þínu eigin forriti."
+    },
+    {
+      "source": "pages/bg/home.html",
+      "path": "bg/index.html",
+      "url": "/bg/",
+      "group": "home",
+      "lang": "bg",
+      "nav": "Начало",
+      "title": "Сканиране на QR код и баркод безплатно",
+      "description": "Безплатно сканиране на QR код и баркод от снимка, екранна снимка или етикет. С отворен код, в браузъра, в редактора и направо във вашето приложение."
+    },
+    {
+      "source": "pages/ms/home.html",
+      "path": "ms/index.html",
+      "url": "/ms/",
+      "group": "home",
+      "lang": "ms",
+      "nav": "Utama",
+      "title": "Scan QR code dan barcode percuma tanpa akaun",
+      "description": "Scan QR code dan barcode percuma dengan pengimbas sumber terbuka. Imbas kod QR daripada foto, tangkapan skrin atau label, dalam pelayar atau aplikasi anda."
     },
     {
       "source": "pages/install.html",
@@ -3182,26 +3184,6 @@
       "description": "Installer strekkodeleseren og QR-kodeleseren med én kommando: Homebrew, Scoop, Docker, pip, npm eller Cargo. Prøv den så på et bilde av en pakke med to koder."
     },
     {
-      "source": "pages/bg/install.html",
-      "path": "bg/instalirane-na-barkod-chetets/index.html",
-      "url": "/bg/instalirane-na-barkod-chetets/",
-      "group": "install",
-      "lang": "bg",
-      "nav": "Инсталиране",
-      "title": "Инсталиране на баркод четец и QR четец",
-      "description": "Инсталирайте баркод четец и QR четец с една команда: Homebrew, Scoop, Docker, pip, npm или Cargo. После го пробвайте със снимка на пратка с два кода."
-    },
-    {
-      "source": "pages/ms/install.html",
-      "path": "ms/pasang-barcode-scanner/index.html",
-      "url": "/ms/pasang-barcode-scanner/",
-      "group": "install",
-      "lang": "ms",
-      "nav": "Pasang",
-      "title": "Pasang barcode scanner dan pengimbas kod QR",
-      "description": "Pasang barcode scanner dan pengimbas kod QR dengan satu arahan: Homebrew, Scoop, Docker, pip, npm atau Cargo. Kemudian cuba pada foto bungkusan dengan dua kod."
-    },
-    {
       "source": "pages/hi/install.html",
       "path": "hi/install-qr-code-scanner/index.html",
       "url": "/hi/install-qr-code-scanner/",
@@ -3270,6 +3252,26 @@
       "nav": "Uppsetning",
       "title": "Setja upp QR-kóðalesara og strikamerkjalesara",
       "description": "Settu upp QR-kóðalesara og strikamerkjalesara með einni skipun: Homebrew, Scoop, Docker, pip, npm eða Cargo. Prófaðu hann svo á mynd af pakka með tveimur kóðum."
+    },
+    {
+      "source": "pages/bg/install.html",
+      "path": "bg/instalirane-na-barkod-chetets/index.html",
+      "url": "/bg/instalirane-na-barkod-chetets/",
+      "group": "install",
+      "lang": "bg",
+      "nav": "Инсталиране",
+      "title": "Инсталиране на баркод четец и QR четец",
+      "description": "Инсталирайте баркод четец и QR четец с една команда: Homebrew, Scoop, Docker, pip, npm или Cargo. После го пробвайте със снимка на пратка с два кода."
+    },
+    {
+      "source": "pages/ms/install.html",
+      "path": "ms/pasang-barcode-scanner/index.html",
+      "url": "/ms/pasang-barcode-scanner/",
+      "group": "install",
+      "lang": "ms",
+      "nav": "Pasang",
+      "title": "Pasang barcode scanner dan pengimbas kod QR",
+      "description": "Pasang barcode scanner dan pengimbas kod QR dengan satu arahan: Homebrew, Scoop, Docker, pip, npm atau Cargo. Kemudian cuba pada foto bungkusan dengan dua kod."
     },
     {
       "source": "pages/canva-guide-en.html",
@@ -3607,30 +3609,6 @@
       "poster_alt": "En gul pakke sett ovenfra, lukket med blå teip. På etiketten er det en blå QR-kode og strekkoden STOCK-4827, og ved siden av står en kasse sitroner."
     },
     {
-      "source": "pages/bg/canva.html",
-      "path": "bg/skanirane-na-qr-kod-canva/index.html",
-      "url": "/bg/skanirane-na-qr-kod-canva/",
-      "group": "canva",
-      "lang": "bg",
-      "nav": "Ръководство за Canva",
-      "title": "Сканиране на QR код и баркод в дизайн на Canva",
-      "description": "Сканиране на QR код и баркод от изображение във вашия дизайн в Canva и сравняване на текста с правилния артикулен номер. Със снимка на пратка за упражнение.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Жълта пратка, гледана отгоре и облепена със синьо тиксо. На етикета има син QR код и баркод STOCK-4827, а до нея има щайга с лимони."
-    },
-    {
-      "source": "pages/ms/canva.html",
-      "path": "ms/imbas-kod-qr-canva/index.html",
-      "url": "/ms/imbas-kod-qr-canva/",
-      "group": "canva",
-      "lang": "ms",
-      "nav": "Panduan Canva",
-      "title": "Cara imbas kod QR dan kod bar dalam Canva",
-      "description": "Cara imbas kod QR dan kod bar daripada gambar dalam reka bentuk Canva anda, dan bandingkan teksnya dengan nombor item yang betul. Ada foto untuk berlatih.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "Bungkusan kuning dilihat dari atas, ditutup dengan pita pelekat biru. Pada labelnya ada kod QR biru dan kod bar STOCK-4827, dan di sebelahnya sekotak lemon."
-    },
-    {
       "source": "pages/hi/canva.html",
       "path": "hi/canva-qr-code-scanner/index.html",
       "url": "/hi/canva-qr-code-scanner/",
@@ -3713,6 +3691,30 @@
       "description": "Skannaðu QR-kóða og strikamerki af mynd í Canva-hönnuninni þinni og berðu textann saman við rétt vörunúmer. Með mynd af pakka til að æfa sig á.",
       "poster": "/assets/canva-guide.jpg",
       "poster_alt": "Gulur pakki séður ofan frá, lokaður með bláu límbandi. Á miðanum eru blár QR-kóði og strikamerkið STOCK-4827 og við hliðina er kassi af sítrónum."
+    },
+    {
+      "source": "pages/bg/canva.html",
+      "path": "bg/skanirane-na-qr-kod-canva/index.html",
+      "url": "/bg/skanirane-na-qr-kod-canva/",
+      "group": "canva",
+      "lang": "bg",
+      "nav": "За Canva",
+      "title": "Сканиране на QR код и баркод в дизайн на Canva",
+      "description": "Сканиране на QR код и баркод от изображение във вашия дизайн в Canva и сравняване на текста с правилния артикулен номер. Със снимка на пратка за упражнение.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Жълта пратка, гледана отгоре и облепена със синьо тиксо. На етикета има син QR код и баркод STOCK-4827, а до нея има щайга с лимони."
+    },
+    {
+      "source": "pages/ms/canva.html",
+      "path": "ms/imbas-kod-qr-canva/index.html",
+      "url": "/ms/imbas-kod-qr-canva/",
+      "group": "canva",
+      "lang": "ms",
+      "nav": "Panduan Canva",
+      "title": "Cara imbas kod QR dan kod bar dalam Canva",
+      "description": "Cara imbas kod QR dan kod bar daripada gambar dalam reka bentuk Canva anda, dan bandingkan teksnya dengan nombor item yang betul. Ada foto untuk berlatih.",
+      "poster": "/assets/canva-guide.jpg",
+      "poster_alt": "Bungkusan kuning dilihat dari atas, ditutup dengan pita pelekat biru. Pada labelnya ada kod QR biru dan kod bar STOCK-4827, dan di sebelahnya sekotak lemon."
     },
     {
       "source": "pages/support.html",
@@ -3994,26 +3996,6 @@
       "description": "Hjelp til å skanne en QR-kode fra et bilde: filformater og størrelser, flere koder på samme bilde, koder som ikke lar seg lese, feilmeldinger og spørsmål."
     },
     {
-      "source": "pages/bg/support.html",
-      "path": "bg/skanirane-na-qr-kod-ot-snimka/index.html",
-      "url": "/bg/skanirane-na-qr-kod-ot-snimka/",
-      "group": "support",
-      "lang": "bg",
-      "nav": "Помощ",
-      "title": "Сканиране на QR код от снимка: помощ и съвети",
-      "description": "Помощ за сканиране на QR код от снимка: формати и размери на файловете, няколко кода наведнъж, кодове, които не се разчитат, съобщения за грешки и въпроси."
-    },
-    {
-      "source": "pages/ms/support.html",
-      "path": "ms/imbas-kod-qr-daripada-gambar/index.html",
-      "url": "/ms/imbas-kod-qr-daripada-gambar/",
-      "group": "support",
-      "lang": "ms",
-      "nav": "Bantuan",
-      "title": "Cara imbas kod QR daripada gambar: bantuan",
-      "description": "Cara imbas kod QR daripada gambar: format dan saiz fail, beberapa kod dalam satu gambar, kod yang tidak dapat dibaca, mesej ralat dan tempat untuk bertanya."
-    },
-    {
       "source": "pages/hi/support.html",
       "path": "hi/scan-qr-code-help/index.html",
       "url": "/hi/scan-qr-code-help/",
@@ -4082,6 +4064,26 @@
       "nav": "Hjálp",
       "title": "Skanna QR-kóða af mynd: hjálp og góð ráð",
       "description": "Hjálp við að skanna QR-kóða af mynd: skráarsnið og stærðir, margir kóðar á sömu mynd, kóðar sem ekki tekst að lesa, villuskilaboð og hvar má spyrja."
+    },
+    {
+      "source": "pages/bg/support.html",
+      "path": "bg/skanirane-na-qr-kod-ot-snimka/index.html",
+      "url": "/bg/skanirane-na-qr-kod-ot-snimka/",
+      "group": "support",
+      "lang": "bg",
+      "nav": "Помощ",
+      "title": "Сканиране на QR код от снимка: помощ и съвети",
+      "description": "Помощ за сканиране на QR код от снимка: формати и размери на файловете, няколко кода наведнъж, кодове, които не се разчитат, съобщения за грешки и въпроси."
+    },
+    {
+      "source": "pages/ms/support.html",
+      "path": "ms/imbas-kod-qr-daripada-gambar/index.html",
+      "url": "/ms/imbas-kod-qr-daripada-gambar/",
+      "group": "support",
+      "lang": "ms",
+      "nav": "Bantuan",
+      "title": "Cara imbas kod QR daripada gambar: bantuan",
+      "description": "Cara imbas kod QR daripada gambar: format dan saiz fail, beberapa kod dalam satu gambar, kod yang tidak dapat dibaca, mesej ralat dan tempat untuk bertanya."
     },
     {
       "source": "pages/terms.html",
