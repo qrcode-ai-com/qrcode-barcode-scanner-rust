@@ -1389,7 +1389,7 @@
       "pictures": {
         "market": {
           "src": "/assets/ro/market.webp",
-          "alt": "Pânză verde smarald la piață, văzută de sus. Printre ardei, roșii, telemea, struguri, nuci și ceapă roșie sunt cinci coduri: un cod de bare pe eticheta strugurilor, un cod QR pe cartonașul „Azi zacuscă”, un Data Matrix pe cartonașul arămiu al nucilor, încă un cod de bare și un cod Aztec pe un bon."
+          "alt": "Pânză verde-smarald la piață, văzută de sus. Printre ardei, roșii, telemea, struguri, nuci și ceapă roșie sunt cinci coduri: un cod de bare pe eticheta strugurilor, un cod QR pe cartonașul „Azi zacuscă”, un Data Matrix pe cartonașul arămiu al nucilor, încă un cod de bare și un cod Aztec pe un bon."
         },
         "qr": {
           "src": "/assets/ro/qr.webp",
