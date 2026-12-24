@@ -2483,11 +2483,6 @@
       "size": [1080, 675],
       "made": "9e31a5e51049dd4b877ee49d3cfb310500cc5ab0447f0350c8f77c1df5b0e485"
     },
-    "assets/parcel.webp": {
-      "from": "docs/assets/scenes/parcel.jpg",
-      "size": [960, 640],
-      "made": "1b6ddf8c6464b8ed1eb4e4ebe579d4676198f7677e2fd7b3e601ee98dfd8c09a"
-    },
     "assets/report.webp": {
       "from": "integrations/browser-extension/listing/images/screenshot-4-report-1280x800.png",
       "size": [1080, 675],
