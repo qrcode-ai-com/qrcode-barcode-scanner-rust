@@ -10,14 +10,20 @@ export const TARGETS = ['chrome', 'edge', 'firefox', 'safari'];
 export const NAME = 'QR Code & Barcode Scanner';
 export const ICON_SIZES = [16, 32, 48, 96, 128];
 
-// Chrome and Edge accept a closed list of extension languages, which leaves out Afrikaans,
-// Icelandic, Bokmål (`no` stands for it) and Hong Kong Chinese. Firefox and Safari take all.
-const NOT_IN_CHROMIUM = ['af', 'is', 'nb', 'zh_HK'];
+// Chromium has no interface in Icelandic, and opens zh_TW for Hong Kong: their catalogs would never
+// be read there. A Norwegian browser asks for `nb`, while the stores name the language `no`, so
+// the package holds both. Firefox and Safari take every catalog.
+const NOT_IN_CHROMIUM = ['is', 'zh_HK'];
 
 /** The catalogs of src/_locales that go into the package of `target`. */
 export function localesFor(target, all) {
   const chromium = target === 'chrome' || target === 'edge';
   return all.filter((code) => !(chromium && NOT_IN_CHROMIUM.includes(code)));
+}
+
+/** The languages of a Chromium store page: those of the package, less the two the stores do not list. */
+export function storeLanguages(all) {
+  return localesFor('chrome', all).filter((code) => code !== 'af' && code !== 'nb');
 }
 
 export const GECKO_ID = 'qrcode-barcode-scanner@qrcode-ai.com';

@@ -8,10 +8,10 @@ store: the account, its agreement, the upload and the submit button are the publ
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-chrome-0.1.9.zip` |
-| SHA-256 | `234d7574b3779282009b38ff00bb29d6b2478e0734d80408ccdf51e52604398a` |
+| SHA-256 | `f4dd3c9198e66e4936341bfbca390cf349e5a6ae0ce812ad7e2c2afb785768a0` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel chrome` in Google Chrome |
-| Manifest | Manifest V3, version 0.1.9, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
+| Manifest | Manifest V3, version 0.1.9, 57 language catalogs, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`, no `update_url` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`.
@@ -38,7 +38,8 @@ and [chromium-translations.json](chromium-translations.json).
   `.example`. The form takes a set for each language: those of a language that has pages on
   qrcode-ai.com show the extension, the labels and the prices in that language.
 - **Name and summary.** The store reads them from the catalogs of the package, in 55 languages:
-  45 and 132 characters at most, which `npm test` checks.
+  45 and 132 characters at most, which `npm test` checks. The package holds two more, `af` and `nb`:
+  the store does not list them, and a browser in Afrikaans or Norwegian reads them.
 - **Languages without a page.** Thirteen languages have no page on qrcode-ai.com. Their
   description gives the English page, and says in their language that it is in English.
 - **Links: nine pages, each one as an answer.** The store's

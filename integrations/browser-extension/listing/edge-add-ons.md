@@ -8,10 +8,10 @@ store: the account, its agreement, the upload and the publish button are the pub
 | What | Value |
 |---|---|
 | File | `build/qrcode-barcode-scanner-edge-0.1.9.zip` |
-| SHA-256 | `de73ce911258145ce0e4389685525042eca3994a52b6f3ab9d464f6da9949f2e` |
+| SHA-256 | `2ab84bcd60bbce880dd9a6141727a5e8c0db0ef627f8fe2ce79c79155ae92640` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel msedge` in Microsoft Edge |
-| Manifest | Manifest V3, version 0.1.9, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
+| Manifest | Manifest V3, version 0.1.9, 57 language catalogs, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`. Upload the Edge zip here, not the Chrome one.

@@ -45,8 +45,9 @@ const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')
 const fonts = option('--fonts', '');
 const only = option('--only', '1,2,3,4,tiles').split(',');
 const code = option('--language', 'en_US');
-// The browser's name for Norwegian is nb.
-const language = code === 'no' ? 'nb' : code.replace('_', '-');
+// The folders no and nb hold the same words, and the browser's name for Norwegian is nb.
+const running = code === 'no' ? 'nb' : code;
+const language = running.replace('_', '-');
 const texts = Object.fromEntries(Object.entries(JSON.parse(readFileSync(
   join(extensionDir, '_locales', code, 'messages.json'), 'utf8')))
   .map(([key, { message }]) => [key, message]));
@@ -139,7 +140,7 @@ exec "${chromium.executablePath()}" "$@" -AppleLanguages '(${language})'
 const context = await chromium.launchPersistentContext('', {
   ...browserFile,
   headless: true,
-  env: { ...process.env, LANGUAGE: code },
+  env: { ...process.env, LANGUAGE: running },
   viewport: WINDOW,
   deviceScaleFactor: SCALE,
   colorScheme: 'light',
@@ -151,8 +152,9 @@ context.setDefaultTimeout(180000);
 let [worker] = context.serviceWorkers();
 if (!worker) worker = await context.waitForEvent('serviceworker');
 const base = `chrome-extension://${new URL(worker.url()).host}`;
-check(await worker.evaluate(() => chrome.i18n.getMessage('uiLocale')) === code,
-  `the extension runs in ${code}`);
+const seen = await worker.evaluate(() => chrome.i18n.getMessage('uiLocale'));
+check(seen === running,
+  `the extension runs in ${running}, not ${seen}`);
 
 // ------------------------------------------------------------------ captures
 

@@ -582,7 +582,7 @@
       "links": ["Κιβώτια", "Το κτήμα μας"],
       "basket": "Καλάθι 1",
       "title": "Μανταρίνια και αμύγδαλα, 4 κιλά",
-      "order": "Παραγγελία 4827, συσκευασία σήμερα",
+      "order": "Παραγγελία 4827, συσκευάστηκε σήμερα",
       "follow": "Παρακολούθηση δέματος",
       "steps": ["Συσκευάστηκε", "Καθ’ οδόν", "Παραδόθηκε"]
     },
@@ -646,7 +646,7 @@
       "host": "bhorchai.example",
       "path": "/menu",
       "brand": "भोरचाय",
-      "links": ["मेन्यू", "टेबल बुक करें", "समय"]
+      "links": ["मेन्यू", "टेबल बुक करें", "खुलने का समय"]
     }
   },
   "da": {
@@ -759,7 +759,7 @@
       "title": "Rambutan dan manggis, 4 kg",
       "order": "Pesanan 4827, dibungkus hari ini",
       "follow": "Jejak bungkusan",
-      "steps": ["Dibungkus", "Dalam perjalanan", "Dihantar"]
+      "steps": ["Dibungkus", "Dalam perjalanan", "Sudah sampai"]
     },
     "concert": {
       "host": "ondaluna.example",
@@ -893,9 +893,9 @@
       "links": ["Programa", "Entrades", "Com arribar-hi"]
     },
     "cafe": {
-      "host": "cafealba.example",
+      "host": "matinalba.example",
       "path": "/carta",
-      "brand": "Cafealba",
+      "brand": "Matinalba",
       "links": ["La carta", "Reserves", "Horari"]
     }
   },
@@ -907,9 +907,9 @@
       "links": ["பெட்டிகள்", "எங்கள் தோட்டம்"],
       "basket": "கூடை 1",
       "title": "தேயிலை, ஏலக்காய், பட்டை, 1 கிலோ",
-      "order": "ஆர்டர் 4827, இன்று பேக் செய்தது",
+      "order": "ஆர்டர் 4827, இன்று பேக் செய்யப்பட்டது",
       "follow": "பார்சலைக் கண்காணி",
-      "steps": ["பேக் செய்தது", "வழியில்", "டெலிவரி ஆனது"]
+      "steps": ["பேக் ஆனது", "வழியில்", "டெலிவரி ஆனது"]
     },
     "concert": {
       "host": "ondaluna.example",
@@ -921,7 +921,57 @@
       "host": "kaalaithuli.example",
       "path": "/menu",
       "brand": "காலைத்துளி",
-      "links": ["மெனு", "முன்பதிவு", "நேரம்"]
+      "links": ["மெனு", "முன்பதிவு", "திறந்திருக்கும் நேரம்"]
+    }
+  },
+  "es_419": {
+    "parcel": {
+      "host": "guayabotlan.example",
+      "path": "/pedidos/4827",
+      "brand": "Guayabotlán",
+      "links": ["Cajas", "La huerta"],
+      "basket": "Carrito 1",
+      "title": "Guayabas y café, 3 kg",
+      "order": "Pedido 4827, empacado hoy",
+      "follow": "Rastrear mi paquete",
+      "steps": ["Empacado", "En camino", "Entregado"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agosto",
+      "brand": "Ondaluna",
+      "links": ["Cartel", "Boletos", "Cómo llegar"]
+    },
+    "cafe": {
+      "host": "ollaflor.example",
+      "path": "/menu",
+      "brand": "Ollaflor",
+      "links": ["El menú", "Reservaciones", "Horario"]
+    }
+  },
+  "pt_PT": {
+    "parcel": {
+      "host": "tangeralva.example",
+      "path": "/encomendas/4827",
+      "brand": "Tangeralva",
+      "links": ["Caixas", "O pomar"],
+      "basket": "Carrinho 1",
+      "title": "Tangerinas e amêndoas, 4 kg",
+      "order": "Encomenda 4827, embalada hoje",
+      "follow": "Seguir encomenda",
+      "steps": ["Embalada", "A caminho", "Entregue"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/10-julho",
+      "brand": "Ondaluna",
+      "links": ["Cartaz", "Bilhetes", "Como chegar"]
+    },
+    "cafe": {
+      "host": "manhalume.example",
+      "path": "/ementa",
+      "brand": "Manhãlume",
+      "links": ["Ementa", "Reservas", "Horário"]
     }
   }
 }

@@ -20,7 +20,7 @@ import {
 } from '../scripts/listing.mjs';
 import {
   CSP, GECKO_ID, ICON_SIZES, NAME, OPTIONAL_HOST_PERMISSIONS, PERMISSIONS, TARGETS, localesFor,
-  manifestFor,
+  manifestFor, storeLanguages,
 } from '../scripts/manifest.mjs';
 import { kindLabel } from '../src/i18n.js';
 import { asShown, jpegOrientation, outline, shapes } from '../src/picture.js';
@@ -382,11 +382,13 @@ test('every manifest asks for its short list of permissions and no site at insta
   assert.equal(CSP, "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'");
 });
 
-test('Chrome and Edge leave out the languages they refuse; Firefox and Safari take all', () => {
-  assert.equal(localesFor('chrome', CODES).length, 55);
+test('Chrome and Edge leave out the languages they never open; Firefox and Safari take all', () => {
+  assert.equal(localesFor('chrome', CODES).length, 57);
   assert.deepEqual(localesFor('edge', CODES), localesFor('chrome', CODES));
   assert.deepEqual(CODES.filter((code) => !localesFor('chrome', CODES).includes(code)),
-    ['af', 'is', 'nb', 'zh_HK']);
+    ['is', 'zh_HK']);
+  // Chrome 149 in Norwegian reads _locales/nb and shows English without it.
+  assert.ok(['nb', 'no'].every((code) => localesFor('chrome', CODES).includes(code)));
   assert.deepEqual(localesFor('firefox', CODES), CODES);
   assert.deepEqual(localesFor('safari', CODES), CODES);
 });
@@ -715,7 +717,7 @@ test('each Chrome and Edge text names its own browser and links pages in its own
   const texts = listingTexts();
   for (const target of ['chrome', 'edge']) {
     const listings = chromiumListings(texts, target);
-    assert.deepEqual(Object.keys(listings).sort(), localesFor(target, CODES));
+    assert.deepEqual(Object.keys(listings).sort(), storeLanguages(CODES));
     for (const [code, entry] of Object.entries(listings)) {
       const label = `${target} ${code}`;
       assert.ok(entry.description.length >= LIMITS.longMin
