@@ -63,11 +63,11 @@ The parcel, the poster, the cafe card and the market table also exist in the lan
 | Language | Folder | Parcel |
 | --- | --- | --- |
 | French | [`fr/`](fr/) | ![A pear green parcel of pears and walnuts, with its label in French](fr/parcel-thumb.webp) |
-| German | [`de/`](de/) | ![The yellow parcel with its label in German](de/parcel-thumb.webp) |
-| Spanish | [`es/`](es/) | ![The yellow parcel with its label in Spanish](es/parcel-thumb.webp) |
-| Brazilian Portuguese | [`pt-br/`](pt-br/) | ![The yellow parcel with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
-| Italian | [`it/`](it/) | ![The yellow parcel with its label in Italian](it/parcel-thumb.webp) |
-| Japanese | [`ja/`](ja/) | ![The yellow parcel with its label in Japanese](ja/parcel-thumb.webp) |
+| German | [`de/`](de/) | ![A violet parcel of plums and honey, with its label in German](de/parcel-thumb.webp) |
+| Spanish | [`es/`](es/) | ![An orange parcel of mandarins and almonds, with its label in Spanish](es/parcel-thumb.webp) |
+| Brazilian Portuguese | [`pt-br/`](pt-br/) | ![A pink parcel of coffee, cashew fruit and guava, with its label in Brazilian Portuguese](pt-br/parcel-thumb.webp) |
+| Italian | [`it/`](it/) | ![A cardboard parcel of bergamots and olives, with its label in Italian](it/parcel-thumb.webp) |
+| Japanese | [`ja/`](ja/) | ![A kraft paper parcel of yuzu and green tea, with its label in Japanese](ja/parcel-thumb.webp) |
 
 Each folder has its own `scenes.json`, with the title and the alternative text in that language. The [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) shows these photographs in each language.
 
