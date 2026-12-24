@@ -1,0 +1,457 @@
+{
+  "language": {
+    "tag": "ms",
+    "folder": "ms",
+    "name": "Bahasa Melayu",
+    "site": "ms-MY",
+    "og": "ms_MY",
+    "label": "Bahasa",
+    "more": "Bahasa lain"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/ms-MY",
+    "qr_scanner": "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr",
+    "bc_scanner": "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar",
+    "qr_app": "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/app",
+    "bc_app": "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/app",
+    "qr_create": "https://qrcode-ai.com/ms-MY/qr-code-generator",
+    "bc_create": "https://qrcode-ai.com/ms-MY/penjana-kod-bar",
+    "qr_guides": "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations",
+    "bc_guides": "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations"
+  },
+  "meta": {
+    "title": "Imbas kod QR daripada gambar, terus dalam pelayar | QR Code AI",
+    "description": "Imbas kod QR atau kod bar (scan QR code dan barcode) daripada gambar atau tangkapan skrin, percuma dan terus dalam pelayar. Sumber terbuka, dan imej kekal pada peranti anda.",
+    "share": "Imbas kod QR atau kod bar daripada gambar atau tangkapan skrin, terus dalam pelayar. Percuma, sumber terbuka dan tanpa muat naik.",
+    "image": "Halaman selepas imbasan: label bungkusan dengan bingkai pada kod QR dan kod bar, serta satu kad bagi teks setiap kod",
+    "app": "Demo sumber terbuka yang membaca semua kod QR dan kod bar dalam satu imej, terus dalam pelayar. Imej kekal pada peranti.",
+    "features": [
+      "Imbas kod QR daripada imej",
+      "Imbas kod bar daripada imej",
+      "Baca beberapa kod dalam satu imej",
+      "Berfungsi dalam pelayar, tanpa muat naik"
+    ]
+  },
+  "header": {
+    "by": "oleh QR Code AI",
+    "button": "Menu",
+    "label": "Halaman pengimbas",
+    "menu": [
+      "[Pengimbas kod QR](qr_scanner)",
+      "[Pengimbas kod bar](bc_scanner)",
+      "[Panduan](qr_guides)",
+      "[Pakej](#packages)",
+      "[Kod sumber](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Imbas kod QR daripada gambar",
+    "text": "Imbas kod QR atau kod bar terus dalam pelayar dengan pengimbas sumber terbuka ini. Imej anda kekal pada peranti anda."
+  },
+  "scanner": {
+    "label": "Pengimbas",
+    "empty": "Seret imej ke sini",
+    "drop": "Lepaskan untuk mengimbas",
+    "choose": "Pilih imej",
+    "paste": "Tampal",
+    "hint": "PNG, JPEG, WebP atau GIF. Imej boleh dilepaskan di mana-mana pada halaman ini.",
+    "gallery": "Gambar cubaan",
+    "result": "Hasil",
+    "search": "Mod",
+    "frame": "Paling pantas",
+    "fast": "Pantas",
+    "full": "Teliti",
+    "report": "Laporan penuh (JSON)",
+    "reportLabel": "Laporan penuh",
+    "compare": "Bandingkan tiga mod pada gambar ini",
+    "compareHint": "Apabila bahagian ini dibuka, gambar diimbas tiga kali.",
+    "codes": "Kod yang dibaca",
+    "time": "Masa"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Bungkusan",
+      "name": "gambar bungkusan",
+      "alt": "Bungkusan kuning dilihat dari atas di atas meja kuning, ditutup dengan pita biru kobalt. Labelnya memaparkan kod QR biru berlatar kuning dan kod bar yang lebar, di sebelah kotak lemon yang terbuka.",
+      "about": "Label sebuah bungkusan lemon. Kod QR mengandungi pautan pendek ke QR Code AI, kod bar pula nombor stok."
+    },
+    "concert": {
+      "label": "Konsert",
+      "name": "gambar poster konsert",
+      "alt": "Poster konsert berbingkai pada dinding jubin ungu yang basah pada waktu malam: ombak kaca berwarna di hadapan matahari terbenam, kod QR besar untuk tiket dan pantulan neon merah jambu di jalan.",
+      "about": "Poster konsert di tepi jalan. Kod QR di sebelah tulisan “Tickets here” (tiket di sini) membuka pengimbas kod QR."
+    },
+    "drink": {
+      "label": "Minuman",
+      "name": "gambar tin minuman",
+      "alt": "Tin minuman sejuk berlatar merah karang, di antara belahan oren merah dan ais. Pada labelnya, seekor rubah yang ketawa memeluk separuh oren di sebelah kod bar.",
+      "about": "Setin soda oren merah. Kod bar EAN-13 padanya mempunyai tiga belas digit, seperti pada semua barang di kedai."
+    },
+    "cafe": {
+      "label": "Kafe",
+      "name": "gambar kafe",
+      "alt": "Kad meja jingga dengan kod QR besar berwarna perang di atas meja kafe yang disinari matahari, di sebelah kopi susu, croissant dan bunga ranunculus jingga dalam pasu berwarna ambar. Pada kad tertulis “Scan for the menu”.",
+      "about": "Kad di atas meja kafe dengan tulisan “Scan for the menu” (imbas untuk melihat menu). Kod QR padanya membuka penjana kod QR."
+    },
+    "boarding": {
+      "label": "Pesawat",
+      "name": "gambar pas masuk pesawat",
+      "alt": "Pas masuk pesawat Demo Air berwarna putih dan jingga, dari SUN ke SEA, dengan kod Aztec pada keratan kuningnya. Pas itu terletak di atas sampul pasport merah berlatar biru kobalt, di sebelah cermin mata hitam berbingkai ambar dan selendang biru muda.",
+      "about": "Pas masuk pesawat bagi syarikat penerbangan yang tidak wujud. Kod Aztec mengandungi nombor penerbangan dan tempat duduk."
+    },
+    "skincare": {
+      "label": "Krim",
+      "name": "gambar krim",
+      "alt": "Kotak kosmetik tinggi berwarna merah jambu pucat dengan bunga peoni guntingan kertas dan kod Data Matrix gelap berbentuk segi empat sama, di atas permukaan merah jambu berkilat, di sebelah tiub merah jambu, balang krim yang terbuka dan bunga peoni yang mekar.",
+      "about": "Kotak krim peoni. Kod kecil berbentuk segi empat sama itu mengandungi nombor produk dan nombor kelompok."
+    },
+    "museum": {
+      "label": "Muzium",
+      "name": "gambar muzium",
+      "alt": "Papan tanda putih bertulis “Room 4” pada dinding galeri berwarna biru firus, dengan kod QR biru yang berbucu bulat dan logo QR Code AI di tengahnya, di sebelah arca berlingkar berwarna karang, kuning dan biru.",
+      "about": "Papan tanda Bilik 4 pada dinding muzium. Kod QR dengan logo di tengahnya membuka pengimbas kod bar."
+    },
+    "market": {
+      "label": "Pasar",
+      "name": "gambar pasar",
+      "alt": "Meja pasar hijau dilihat dari atas dengan limau nipis, selasih, asparagus, salad dan lobak merah kecil di sekeliling lima kod: kod bar pada pelekat limau, kod QR pada label pesto, Data Matrix pada kad selasih merah, serta satu lagi kod bar dan kod Aztec pada resit.",
+      "about": "Lima kod dalam satu gambar: pelekat harga, label, kad kotak dan resit."
+    },
+    "coffee": {
+      "label": "Tiada kod",
+      "name": "gambar kopi",
+      "alt": "Kopi susu dan croissant di atas meja kafe yang disinari matahari, tanpa sebarang kod dalam gambar.",
+      "about": "Secawan kopi, croissant dan tiada apa-apa untuk diimbas. Pengimbas menjawab bahawa tiada kod ditemui."
+    }
+  },
+  "samples": {
+    "title": "Kandungan gambar cubaan",
+    "text": "Tekan satu gambar untuk mengimbasnya di bahagian atas halaman. Di sebelah setiap gambar ada teks tepat yang dibaca oleh pengimbas."
+  },
+  "how": {
+    "title": "Cara mengimbas kod QR daripada gambar",
+    "giveTitle": "Berikan imej",
+    "give": "Pilih gambar atau tangkapan skrin, tampalkan dengan Ctrl+V, atau lepaskan di mana-mana pada halaman ini.",
+    "seeTitle": "Lihat apa yang ditemui",
+    "see": "Setiap kod QR dan kod bar dibingkai pada gambar, dengan satu kad yang memaparkan format dan teks tepatnya.",
+    "useTitle": "Gunakan teksnya",
+    "use": "Salin teks itu atau buka alamat web. Kad menunjukkan terlebih dahulu laman yang akan dibuka, dan tiada apa-apa yang terbuka dengan sendirinya."
+  },
+  "families": {
+    "title": "Kod QR dan kod bar yang boleh dibaca",
+    "qr": {
+      "name": "Kod QR",
+      "formats": "Kod QR, Micro QR, Micro QR segi empat tepat (rMQR)",
+      "alt": "Kod QR pada label bungkusan"
+    },
+    "matrix": {
+      "name": "Kod 2D lain",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Kod Data Matrix pada kotak krim"
+    },
+    "retail": {
+      "name": "Runcit",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Kod bar pada tin minuman"
+    },
+    "other": {
+      "name": "Kod bar lain",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Kod bar pada label bungkusan"
+    },
+    "text": "Kod dalam format berlainan pada satu imej masuk ke dalam satu laporan. [Senarai format yang disokong](supported) menyatakan had yang diketahui."
+  },
+  "privacy": {
+    "title": "Imej kekal dengan anda",
+    "uploadTitle": "Tiada muat naik",
+    "upload": "Pelayar memuat turun pengimbas, iaitu modul WebAssembly, bersama halaman ini. Imej dibaca pada peranti anda sendiri.",
+    "trackerTitle": "Tanpa akaun, tanpa penjejakan",
+    "tracker": "Anda tidak perlu mendaftar. Halaman ini tidak mengumpul statistik dan tidak memuatkan skrip atau fon daripada laman lain.",
+    "openTitle": "Tiada apa-apa terbuka dengan sendirinya",
+    "open": "Semua kandungan kod dipaparkan sebagai teks. Halaman ini tidak membuka alamat web bagi pihak anda dan tidak memuatkan pratontonnya."
+  },
+  "add": {
+    "title": "Letakkan pengimbas pada halaman anda",
+    "text": "Halaman ini menjalankan pakej npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) dalam satu worker. Pasang pakej itu, kemudian baca satu fail dengan empat baris kod.",
+    "guides": "[Panduan pengimbas kod QR](qr_guides) dan [panduan pengimbas kod bar](bc_guides) menunjukkan tempat anda boleh menggunakannya. Dalam bahasa Inggeris, ada [tutorial untuk pelayar](tutorial) yang membina halaman imbasan langkah demi langkah, dan [kod sumber halaman ini](page_source) ialah projek Vite kecil yang boleh anda salin.",
+    "fold": "Tunjukkan kod",
+    "terminal": "Terminal",
+    "logs": "Bagi gambar bungkusan, konsol memaparkan:"
+  },
+  "packages": {
+    "title": "Pengimbas yang sama dalam bahasa pengaturcaraan anda",
+    "fold": "Tunjukkan pakej",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) di npm (dalam bahasa Inggeris)",
+    "python": "[`qrcode-barcode-scanner`](pypi) di PyPI (dalam bahasa Inggeris)",
+    "rust": "[`qrcode-barcode-scanner`](crates) di crates.io (dalam bahasa Inggeris)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (dalam bahasa Inggeris), melalui perintah qrscan yang dipasang",
+    "php": "[`qrcode-barcode-scanner-php`](php) (dalam bahasa Inggeris), melalui perintah qrscan yang dipasang",
+    "commandTitle": "Baris perintah",
+    "command": "[`qrscan`](command_line) untuk macOS, Linux dan Windows"
+  },
+  "more": {
+    "title": "Imbas dengan kamera, atau buat kod untuk dicuba",
+    "cards": [
+      {
+        "title": "Imbas dengan kamera",
+        "rows": [
+          "[Pengimbas kod QR dalam talian](qr_scanner)",
+          "[Pengimbas kod bar dalam talian](bc_scanner)",
+          "[Aplikasi mengimbas kod QR](qr_app)",
+          "[Aplikasi mengimbas kod bar](bc_app)"
+        ]
+      },
+      {
+        "title": "Buat kod",
+        "rows": [
+          "[Penjana kod QR](qr_create) untuk pautan, Wi-Fi atau kenalan",
+          "[Penjana kod bar](bc_create) untuk EAN, UPC dan Code 128"
+        ]
+      },
+      {
+        "title": "Bacaan lanjut",
+        "rows": [
+          "[Cara menambahkan pengimbas kod QR](qr_guides)",
+          "[Cara menambahkan pengimbas kod bar](bc_guides)",
+          "[QR Code AI](home), laman utama dengan semua alat"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Soalan lazim",
+    "list": [
+      {
+        "question": "Adakah imej saya dimuat naik?",
+        "answer": "Tidak. Pengimbas ialah modul WebAssembly yang berjalan pada halaman ini, dan pelayar membaca imej dalam memorinya sendiri. Halaman ini tidak menghantar apa-apa tentang imej anda atau kodnya ke mana-mana."
+      },
+      {
+        "question": "Bolehkah saya mengimbas kod QR daripada tangkapan skrin atau gambar?",
+        "answer": "Boleh. Pilih fail, tampalkan dengan Ctrl+V, atau lepaskan pada halaman ini. Imej PNG, JPEG, WebP dan GIF sehingga 32\u00a0MiB boleh digunakan, termasuk gambar yang disimpan melintang oleh telefon."
+      },
+      {
+        "question": "Bolehkah ia membaca beberapa kod dalam satu imej?",
+        "answer": "Boleh. Kod QR dan kod bar dalam format berlainan dibaca serentak, dan setiap satu mendapat kad serta kedudukannya sendiri pada gambar."
+      },
+      {
+        "question": "Apa yang perlu dibuat jika tiada kod ditemui?",
+        "answer": "Pilih mod Teliti, yang mencari paling banyak. Kemudian cuba gambar yang lebih jelas atau lebih dekat, yang memperlihatkan [jidar kosong di sekeliling kod](quiet_zone) (halaman dalam bahasa Inggeris)."
+      },
+      {
+        "question": "Selamatkah membuka pautan yang diimbas?",
+        "answer": "Halaman ini memaparkan alamat penuh dan laman yang ditujunya. Pautan hanya terbuka apabila anda menekan Buka. Halaman ini tidak memeriksa kandungan di sebalik alamat itu, jadi baca alamatnya dahulu."
+      },
+      {
+        "question": "Bolehkah saya menggunakan pengimbas dalam produk komersial?",
+        "answer": "Boleh. Pengimbas ini sumber terbuka. Pakej npm pada halaman ini menggunakan lesen MIT dan Apache-2.0, dan kedua-duanya membenarkan penggunaan komersial selagi anda mengekalkan teks lesennya."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Tanya AI, dan lihat apa yang berjalan di sini",
+    "title": "Tanya AI",
+    "text": "ChatGPT, Claude, Grok dan Perplexity dibuka dengan soalan tentang halaman ini. Untuk Gemini, Copilot, DeepSeek, Meta AI dan Qwen, tampalkan teks di bawah. Anda mungkin perlu log masuk. Bandingkan jawapannya dengan dokumentasi.",
+    "copy": "Salin soalan sebagai teks biasa",
+    "select": "Pilih keseluruhan teks, kemudian tampalkan ke dalam pembantu anda.",
+    "prompt": "Bagaimanakah saya meletakkan pengimbas kod QR dan kod bar yang berjalan dalam pelayar ini pada halaman web saya sendiri? Ini tentang halaman demo QR Code & Barcode Scanner, projek sumber terbuka yang diterbitkan oleh QR Code AI. Konteks yang diberikan (sahkan dengan sumbernya): halaman ini mengimbas kod QR atau kod bar daripada imej dalam pelayar. Imej dinyahkod pada peranti oleh modul WebAssembly dan tidak pernah dimuat naik. Pautan yang dinyahkod dipaparkan sebagai teks dan tidak terbuka dengan sendirinya. Baca dahulu halaman awam di bawah dan petik halaman itu; jika sesuatu halaman tidak tersedia atau sesuatu fakta tidak dapat disemak, nyatakan. Berikan contoh paling pendek yang berfungsi dan output yang sepatutnya saya lihat, kemudian had dan lesennya. Jangan reka perintah pemasangan, hasil ukuran atau perbandingan. Jawab dalam bahasa Melayu. Sumber awam:"
+  },
+  "runs": {
+    "title": "Apa yang berjalan pada halaman ini",
+    "name": "Pakej npm",
+    "version": "Versi pakej",
+    "module": "SHA-256 bagi fail WASM",
+    "engine": "Versi enjin",
+    "waiting": "belum dimuatkan",
+    "text": "Nama, versi dan SHA-256 diambil daripada pakej yang dipasang. Versi enjin diberikan oleh modul yang berjalan pada halaman ini."
+  },
+  "footer": {
+    "license": "Enjin pengimbas, iaitu pakej npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, menggunakan lesen MIT dan Apache-2.0. [Lesen MIT](license_mit), [Lesen Apache 2.0](license_apache) dan [notis GS1](license_notice) disertakan bersama halaman ini dalam bahasa Inggeris.",
+    "makers": "QR Code & Barcode Scanner ialah projek sumber terbuka yang dibina untuk [QR Code AI](home) oleh Thibaut Mélen dan Nicolas Cella, SuperNovae Studio.",
+    "marks": "Nama bahasa pengaturcaraan dan produk ialah milik pemiliknya dan tidak bermaksud mereka menyokong halaman ini.",
+    "languages": "Halaman ini dalam bahasa lain"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "Kod QR",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Memuatkan pengimbas…",
+    "waiting": "Seterusnya: {name}.",
+    "ready": "Sedia untuk mengimbas",
+    "readyHint": "Tekan satu gambar, atau pilih imej anda sendiri.",
+    "scanning": "Mengimbas…",
+    "searching": {
+      "frame": "Mod Paling pantas, {name}.",
+      "fast": "Mod Pantas, {name}.",
+      "full": "Mod Teliti, {name}."
+    },
+    "searches": {
+      "frame": "Carian paling ringan, untuk imej kamera.",
+      "fast": "Mencari lebih banyak daripada Paling pantas dan memberi markah kepada kod pertama.",
+      "full": "Mencari paling banyak dan memberi markah kepada kod pertama."
+    },
+    "found": {
+      "other": "{count} kod ditemui"
+    },
+    "none": "Tiada kod ditemui",
+    "unlisted": "Tiada kod dalam senarai",
+    "where": "Imej: {name}. Masa: {time}.",
+    "whereSized": "Imej: {name}, {width} × {height} piksel. Masa: {time}.",
+    "stopped": "Imej: {name}. Imbasan terhenti sebelum selesai, jadi mungkin masih ada kod dalam imej.",
+    "maybeMore": "Mungkin ada lagi kod dalam imej.",
+    "next": {
+      "title": "Cuba langkah ini",
+      "frame": "Mod Paling pantas tidak mencuba semuanya.",
+      "fast": "Mod Pantas tidak mencuba semuanya.",
+      "thorough": "Imbas dengan mod Teliti",
+      "closer": "Ambil gambar dengan lebih dekat, tepat dari hadapan dan tanpa silau, serta kekalkan jidar kosong di sekeliling kod.",
+      "another": "Pilih imej lain",
+      "guide": "Baca panduan bergambar: ",
+      "guideName": "Mengapa kod QR atau kod bar tidak dapat diimbas",
+      "guideEnd": " (dalam bahasa Inggeris).",
+      "sample": "Lihat hasil imbasan pada gambar yang mempunyai dua kod.",
+      "scan": "Imbas {name}"
+    },
+    "kinds": {
+      "url": "Alamat web",
+      "wifi": "Rangkaian Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Nombor untuk kegunaan dalaman",
+      "product": "Nombor produk",
+      "gs1": "Data GS1",
+      "contact": "Kenalan",
+      "event": "Acara kalendar",
+      "email": "E-mel",
+      "sms": "SMS",
+      "tel": "Nombor telefon",
+      "geo": "Lokasi",
+      "payment": "Alamat pembayaran",
+      "text": "Teks",
+      "none": "Tiada teks"
+    },
+    "fields": {
+      "network": "Rangkaian",
+      "password": "Kata laluan",
+      "security": "Keselamatan",
+      "hidden": "Rangkaian tersembunyi",
+      "yes": "ya",
+      "gtin": "GTIN",
+      "check": "Semakan",
+      "name": "Nama",
+      "phone": "Telefon",
+      "email": "E-mel",
+      "address": "Alamat",
+      "to": "Kepada",
+      "subject": "Subjek",
+      "message": "Mesej",
+      "number": "Nombor",
+      "latitude": "Latitud",
+      "longitude": "Longitud",
+      "scheme": "Jenis",
+      "amount": "Jumlah"
+    },
+    "elements": {
+      "10": "Kelompok",
+      "11": "Dikeluarkan, ttbbhh",
+      "15": "Baik sebelum, ttbbhh",
+      "17": "Luput, ttbbhh",
+      "21": "Nombor siri"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Nombor ini unik dalam satu rantau sahaja.",
+      "company": "Nombor ini unik dalam satu syarikat sahaja."
+    },
+    "places": {
+      "other": "Di {count} tempat pada gambar."
+    },
+    "noText": "Kod ini tidak mengandungi teks.",
+    "line": "Garisan pada gambar menunjukkan tempat pengimbas membaca jalur kod bar.",
+    "dots": "Titik pada gambar ialah tempat yang diukur oleh pengimbas. Tepi kod ini tidak dapat disahkan.",
+    "tag": "Kod {code}: pergi ke kadnya",
+    "open": "Buka {host}",
+    "newTab": " dalam tab baharu",
+    "quality": "Kualiti imbasan: {value} daripada 100, {grade}",
+    "grades": {
+      "excellent": "cemerlang",
+      "good": "baik",
+      "acceptable": "memuaskan",
+      "fair": "sederhana",
+      "poor": "lemah"
+    },
+    "copy": "Salin",
+    "copyAll": "Salin semua",
+    "copied": "Disalin",
+    "notCopied": "Tidak disalin",
+    "copyRefused": "Pelayar tidak membenarkan penyalinan. Teks sudah dipilih: salin dengan papan kekunci.",
+    "copies": {
+      "text": " teks",
+      "code": " teks kod {number}",
+      "network": " nama rangkaian",
+      "password": " kata laluan",
+      "install": " perintah pemasangan",
+      "snippet": " contoh kod"
+    },
+    "saidCopied": {
+      "text": "Teks telah disalin.",
+      "code": "Teks kod {number} telah disalin.",
+      "network": "Nama rangkaian telah disalin.",
+      "password": "Kata laluan telah disalin.",
+      "install": "Perintah pemasangan telah disalin.",
+      "snippet": "Contoh kod telah disalin."
+    },
+    "chosenAlt": "Imej yang dipilih: {name}",
+    "pasted": "imej yang ditampal",
+    "clipboardEmpty": "Tiada imej pada papan keratan. Salin satu imej, kemudian tampalkan di sini.",
+    "clipboardRefused": "Pelayar tidak memberikan akses kepada papan keratan. Tekan Ctrl+V, atau ⌘V pada Mac.",
+    "tooLarge": "Imej ini terlalu besar",
+    "tooLargeHint": "{name} melebihi 32\u00a0MiB. Pilih imej yang lebih kecil.",
+    "fileUnread": "Fail tidak dapat dibaca",
+    "fileUnreadHint": "{name} tidak dapat dibaca. Pilih fail itu sekali lagi.",
+    "pictureUnread": "Gambar tidak dimuatkan",
+    "pictureUnreadHint": "Tiada apa-apa diimbas, kerana {cause}. Muatkan semula halaman untuk mencuba lagi, atau pilih imej anda sendiri.",
+    "causes": {
+      "unreachable": "alamat gambar tidak memberikan respons",
+      "status": "pelayan menjawab HTTP {status}",
+      "type": "pelayan tidak menghantar gambar",
+      "changed": "pelayan menghantar fail lain"
+    },
+    "notLoaded": "Pengimbas tidak dimuatkan",
+    "notLoadedHint": "Tiada apa-apa diimbas. Muatkan semula halaman untuk mencuba lagi.",
+    "noWorker": "Worker pengimbas tidak bermula.",
+    "refused": "Fail ini tidak dapat diimbas",
+    "refusals": {
+      "QRS-001": "{name} bukan imej yang boleh dibaca oleh pengimbas. Pilih fail PNG, JPEG, WebP atau GIF. ({code})",
+      "QRS-002": "{name} terlalu lebar atau terlalu tinggi untuk pengimbas. Pilih imej yang lebih kecil. ({code})",
+      "QRS-003": "{name} mempunyai terlalu banyak piksel untuk pengimbas. Pilih imej yang lebih kecil. ({code})"
+    },
+    "refusedOther": "{name} ditolak: {message} ({code})",
+    "fault": "Pengimbas terhenti",
+    "faultHint": "Pengimbas terhenti semasa mengimbas. Imej: {name}. Muatkan semula halaman sebelum mengimbas lagi. ({message})",
+    "comparing": "Mengimbas dengan setiap mod: {name}…",
+    "compareNone": "tiada",
+    "compared": "Kod yang dibaca dan masa setiap imbasan pada peranti ini. Imej: {name}.",
+    "compareStopped": "Perbandingan terhenti: {message}"
+  }
+}

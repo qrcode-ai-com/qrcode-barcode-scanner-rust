@@ -20,9 +20,10 @@ from urllib.parse import quote, urlencode
 LANGUAGES = {
     "en": "English", "fr": "Français", "de": "Deutsch", "es": "Español", "pt-br": "Português (Brasil)",
     "it": "Italiano", "id": "Bahasa Indonesia", "ja": "日本語", "ko": "한국어", "zh-cn": "简体中文", "ru": "Русский",
-    "ar": "العربية", "cs": "Čeština", "da": "Dansk", "hu": "Magyar", "nl": "Nederlands", "pl": "Polski",
-    "ro": "Română", "fi": "Suomi", "sv": "Svenska", "vi": "Tiếng Việt", "tr": "Türkçe", "el": "Ελληνικά",
-    "uk": "Українська", "he": "עברית", "hi": "हिन्दी", "th": "ไทย", "zh-tw": "繁體中文",
+    "ar": "العربية", "ms": "Bahasa Melayu", "cs": "Čeština", "da": "Dansk", "hu": "Magyar", "nl": "Nederlands",
+    "nb": "Norsk bokmål", "pl": "Polski", "ro": "Română", "fi": "Suomi", "sv": "Svenska", "vi": "Tiếng Việt",
+    "tr": "Türkçe", "el": "Ελληνικά", "bg": "Български", "uk": "Українська", "he": "עברית", "hi": "हिन्दी",
+    "th": "ไทย", "zh-tw": "繁體中文",
 }
 RIGHT_TO_LEFT = {"ar", "he"}
 TEXTS = pathlib.Path(__file__).resolve().parent / "texts"
@@ -40,12 +41,14 @@ def language(asked: str | None, browser: str | None) -> str:
     """The language of the page: the one ?lang= asks for, else the browser's, else English.
 
     fr-CA is served in French and pt-PT in the Portuguese the page has. Chinese has two pages: the places
-    that write traditional characters get theirs, and the others the simplified ones.
+    that write traditional characters get theirs, and the others the simplified ones. Norwegian is written in
+    Bokmål, for a browser that asks for no or nn too.
     """
     for wanted in (asked, browser):
         name, *rest = (wanted or "").strip().lower().replace("_", "-").split("-")
         if name == "zh":
             return "zh-tw" if {"hant", "tw", "hk", "mo"} & set(rest) and "hans" not in rest else "zh-cn"
+        name = "nb" if name in ("no", "nn") else name
         for one in LANGUAGES:
             if name == one.split("-")[0]:
                 return one
@@ -131,10 +134,12 @@ BANNERS = {
     "zh-cn": shared("zh-CN"),
     "ru": shared("ru-RU"),
     "ar": shared("ar-AE"),
+    "ms": shared("ms-MY"),
     "cs": shared("cs-CZ"),
     "da": shared("da-DK"),
     "hu": shared("hu-HU"),
     "nl": shared("nl-NL"),
+    "nb": shared("no-NO"),
     "pl": shared("pl-PL"),
     "ro": shared("ro-RO"),
     "fi": shared("fi-FI"),
@@ -142,6 +147,7 @@ BANNERS = {
     "vi": shared("vi-VN"),
     "tr": shared("tr-TR"),
     "el": shared("el-GR"),
+    "bg": shared("bg-BG"),
     "uk": shared("uk-UA"),
     "he": shared("he-IL"),
     "hi": shared("hi-IN"),

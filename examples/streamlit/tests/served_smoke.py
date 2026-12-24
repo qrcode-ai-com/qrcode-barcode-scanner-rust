@@ -42,7 +42,7 @@ TESTS = "examples/streamlit/tests"
 TEXTS = ROOT / "examples/streamlit/texts"
 # The country of a language, when it does not have the same two letters.
 COUNTRY = {"ar": "AE", "cs": "CZ", "da": "DK", "el": "GR", "en": "US", "he": "IL", "hi": "IN", "ja": "JP", "ko": "KR",
-           "sv": "SE", "uk": "UA", "vi": "VN"}
+           "ms": "MY", "nb": "NO", "sv": "SE", "uk": "UA", "vi": "VN"}
 SITE_LINK = re.compile(r"\]\((https://qrcode-ai\.com/[^)]+)\)")
 
 
@@ -135,17 +135,18 @@ def check_languages(port):
     for path in sorted(TEXTS.glob("*.json")):
         name = path.stem
         words = json.loads(path.read_text(encoding="utf-8"))
-        # The website adds a country: fr is fr-FR, pt-BR is itself, and English is en-US.
-        site = name if "-" in name else f"{name}-{COUNTRY.get(name, name.upper())}"
+        # The website adds a country: fr is fr-FR, pt-BR is itself, English is en-US, and it writes no for nb.
+        locale = name if "-" in name else f"{name}-{COUNTRY.get(name, name.upper())}"
+        site = locale.replace("nb-", "no-")
         # A language that has no photos of its own yet shows the English ones.
         scenes = ROOT / "docs/assets/scenes" / name.lower() / "scenes.json"
         if not scenes.is_file():
             scenes = ROOT / "docs/assets/scenes/scenes.json"
         [parcel] = [scene for scene in json.loads(scenes.read_text(encoding="utf-8"))["scenes"]
                     if scene["name"] == "parcel"]
-        for query, locale in ((f"lang={name.lower()}", "en-US"), ("", site)):
-            tab, title, texts, codes = visit(port, query, locale)
-            where = f"?{query}" if query else f"a browser in {locale}"
+        for query, browser in ((f"lang={name.lower()}", "en-US"), ("", locale)):
+            tab, title, texts, codes = visit(port, query, browser)
+            where = f"?{query}" if query else f"a browser in {browser}"
             if (tab, title) != (words["tab_title"], words["title"]):
                 raise Failed(f"{where}: the page is titled {title!r}, its tab {tab!r}")
             expected = [code["text"] for code in parcel["codes"]]

@@ -22,16 +22,18 @@ TRANSLATED = [code for code in page.LANGUAGES if code != "en"]
 TEXTS = {code: page.texts(code) for code in page.LANGUAGES}
 # How the website writes the same languages, and how a text says that a page of ours is in English.
 SITE = {"en": "en-US", "fr": "fr-FR", "de": "de-DE", "es": "es-ES", "pt-br": "pt-BR", "it": "it-IT", "id": "id-ID",
-        "ja": "ja-JP", "ko": "ko-KR", "zh-cn": "zh-CN", "ru": "ru-RU", "ar": "ar-AE", "cs": "cs-CZ", "da": "da-DK",
-        "hu": "hu-HU", "nl": "nl-NL", "pl": "pl-PL", "ro": "ro-RO", "fi": "fi-FI", "sv": "sv-SE", "vi": "vi-VN",
-        "tr": "tr-TR", "el": "el-GR", "uk": "uk-UA", "he": "he-IL", "hi": "hi-IN", "th": "th-TH", "zh-tw": "zh-TW"}
+        "ja": "ja-JP", "ko": "ko-KR", "zh-cn": "zh-CN", "ru": "ru-RU", "ar": "ar-AE", "ms": "ms-MY", "cs": "cs-CZ",
+        "da": "da-DK", "hu": "hu-HU", "nl": "nl-NL", "nb": "no-NO", "pl": "pl-PL", "ro": "ro-RO", "fi": "fi-FI",
+        "sv": "sv-SE", "vi": "vi-VN", "tr": "tr-TR", "el": "el-GR", "bg": "bg-BG", "uk": "uk-UA", "he": "he-IL",
+        "hi": "hi-IN", "th": "th-TH", "zh-tw": "zh-TW"}
 IN_ENGLISH = {"fr": "(en anglais)", "de": "(auf Englisch)", "es": "(en inglés)", "pt-br": "(em inglês)",
               "it": "(in inglese)", "id": "(dalam bahasa Inggris)", "ja": "（英語）", "ko": "(영어)", "zh-cn": "（英文）",
-              "ru": "(на английском)", "ar": "(بالإنجليزية)", "cs": "(anglicky)", "da": "(på engelsk)",
-              "hu": "(angolul)", "nl": "(in het Engels)", "pl": "(po angielsku)", "ro": "(în engleză)",
-              "fi": "(englanniksi)", "sv": "(på engelska)", "vi": "(tiếng Anh)", "tr": "(İngilizce)",
-              "el": "(στα αγγλικά)", "uk": "(англійською)", "he": "(באנגלית)", "hi": "(अंग्रेज़ी में)",
-              "th": "(ภาษาอังกฤษ)", "zh-tw": "（英文）"}
+              "ru": "(на английском)", "ar": "(بالإنجليزية)", "ms": "(dalam bahasa Inggeris)", "cs": "(anglicky)",
+              "da": "(på engelsk)", "hu": "(angolul)", "nl": "(in het Engels)", "nb": "(på engelsk)",
+              "pl": "(po angielsku)", "ro": "(în engleză)", "fi": "(englanniksi)", "sv": "(på engelska)",
+              "vi": "(tiếng Anh)", "tr": "(İngilizce)", "el": "(στα αγγλικά)", "bg": "(на английски)",
+              "uk": "(англійською)", "he": "(באנגלית)", "hi": "(अंग्रेज़ी में)", "th": "(ภาษาอังกฤษ)",
+              "zh-tw": "（英文）"}
 # The languages whose front page of the repository has a banner of its own. The others show the English one.
 WITH_BANNER = [code for code in TRANSLATED if "/heroes/" in page.BANNERS[code].light]
 FRONT_PAGES = json.loads(page.FRONT_PAGES.read_text(encoding="utf-8"))
@@ -310,6 +312,7 @@ def test_the_address_wins_over_the_browser_and_english_serves_the_others():
             (None, "ar", "ar"), (None, "ar-EG", "ar"), (None, "nl-BE", "nl"), (None, "sv-FI", "sv"), (None, "ru-KZ", "ru"),
             (None, "uk-UA", "uk"), (None, "he-IL", "he"), (None, "ro-MD", "ro"), (None, "el-CY", "el"), (None, "cs-CZ", "cs"),
             (None, "hi-IN", "hi"), (None, "da-DK", "da"), (None, "fi-FI", "fi"),
+            (None, "nb-NO", "nb"), (None, "no", "nb"), (None, "nn-NO", "nb"), (None, "bg-BG", "bg"), (None, "ms-SG", "ms"),
             # Chinese: traditional characters in Taiwan, Hong Kong and Macao, simplified ones elsewhere.
             (None, "zh-CN", "zh-cn"), (None, "zh", "zh-cn"), (None, "zh-SG", "zh-cn"), (None, "zh-Hans-HK", "zh-cn"),
             (None, "zh-TW", "zh-tw"), (None, "zh-HK", "zh-tw"), (None, "zh-MO", "zh-tw"), (None, "zh-Hant", "zh-tw"),
