@@ -318,6 +318,7 @@ mod lock {
     const LOCK_SH: i32 = 1;
     const LOCK_EX: i32 = 2;
     const LOCK_NB: i32 = 4;
+    const LOCK_UN: i32 = 8;
     /// `O_NOFOLLOW`: the open fails on a symbolic link instead of following
     /// it. The BSD family (macOS included) gives it one value; Linux gives
     /// it another on arm and powerpc than on every other architecture.
@@ -379,6 +380,15 @@ mod lock {
             Err(format!("flock: {err}"))
         }
     }
+
+    /// Release the lock of `file`, for every copy of its descriptor. Closing
+    /// the file is not enough: a child process started at the same moment
+    /// holds a copy until its `exec`, and the lock with it.
+    pub(super) fn unlock(file: &std::fs::File) {
+        // SAFETY: plain syscall on a descriptor `file` keeps open. It cannot
+        // block, and the close that follows releases what it could not.
+        let _ = unsafe { flock(file.as_raw_fd(), LOCK_UN) };
+    }
 }
 
 #[cfg(not(unix))]
@@ -386,13 +396,20 @@ mod lock {
     pub(super) fn try_lock(_file: &std::fs::File, _exclusive: bool) -> Result<bool, String> {
         Ok(true)
     }
+
+    pub(super) fn unlock(_file: &std::fs::File) {}
 }
 
 /// The host-wide bench lock, held for a whole run (released when dropped,
 /// or by the kernel when the process dies — never stale).
 pub(crate) struct HostLock {
-    #[cfg_attr(not(unix), allow(dead_code, reason = "held open; only unix reads it"))]
     file: std::fs::File,
+}
+
+impl Drop for HostLock {
+    fn drop(&mut self) {
+        lock::unlock(&self.file);
+    }
 }
 
 /// A file's identity: device and inode.
@@ -463,7 +480,9 @@ impl HostLock {
             return Ok(false);
         }
         let file = Self::open(path)?;
-        lock::try_lock(&file, false).map(|free| !free)
+        let free = lock::try_lock(&file, false)?;
+        lock::unlock(&file);
+        Ok(!free)
     }
 }
 
@@ -1148,6 +1167,22 @@ mod tests {
         );
         drop(first);
         assert!(!HostLock::held_elsewhere(&path).expect("probe"));
+        let _ = std::fs::remove_file(&path);
+    }
+
+    /// A child process started while the lock is held keeps a copy of its
+    /// descriptor until its `exec`. The release does not wait for it.
+    #[test]
+    #[cfg(unix)]
+    fn a_released_host_lock_leaves_no_copy_behind() {
+        let path =
+            std::env::temp_dir().join(format!("qrscan-bench-copy-test-{}", std::process::id()));
+        let _ = std::fs::remove_file(&path);
+        let held = HostLock::acquire(&path).expect("open").expect("free");
+        let copy = held.file.try_clone().expect("a second descriptor");
+        drop(held);
+        assert!(!HostLock::held_elsewhere(&path).expect("probe"));
+        drop(copy);
         let _ = std::fs::remove_file(&path);
     }
 
