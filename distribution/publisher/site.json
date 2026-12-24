@@ -2506,8 +2506,8 @@
       ],
       "product": "QR குறியீடு மற்றும் பார்கோடு ரீடர்",
       "short": "QR, பார்கோடு ரீடர்",
-      "card": "/assets/card.jpg",
-      "card_alt": "மேலிருந்து எடுத்த, பளிச்சென்ற பச்சை நிறச் சந்தை மேசை. எலுமிச்சை, துளசி, அஸ்பாரகஸ், கீரை, முள்ளங்கி நடுவே ஐந்து குறியீடுகள்: பச்சை எலுமிச்சை ஸ்டிக்கரில் பார்கோடு, பெஸ்டோ லேபிளில் QR குறியீடு, சிவப்பு துளசி அட்டையில் Data Matrix, ரசீதில் இன்னொரு பார்கோடும் Aztec குறியீடும்.",
+      "card": "/assets/card-ta.jpg",
+      "card_alt": "மேலிருந்து எடுத்த இளஞ்சிவப்புப் பார்சல், சுற்றிலும் தேயிலை, ஏலக்காய், பட்டை, இஞ்சி. லேபிளில் அடர் பச்சை QR குறியீடும் STOCK-4827 என்ற பார்கோடும் உள்ளன.",
       "demo": {
         "url": "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/",
         "lang": "en",
@@ -2534,36 +2534,36 @@
       },
       "pictures": {
         "market": {
-          "src": "/assets/market.webp",
-          "alt": "மேலிருந்து எடுத்த, பளிச்சென்ற பச்சை நிறச் சந்தை மேசை. எலுமிச்சை, துளசி, அஸ்பாரகஸ், கீரை, முள்ளங்கி நடுவே ஐந்து குறியீடுகள்: பச்சை எலுமிச்சை ஸ்டிக்கரில் பார்கோடு, பெஸ்டோ லேபிளில் QR குறியீடு, சிவப்பு துளசி அட்டையில் Data Matrix, ரசீதில் இன்னொரு பார்கோடும் Aztec குறியீடும்."
+          "src": "/assets/ta/market.webp",
+          "alt": "மேலிருந்து எடுத்த, ஊதா-நீலத் துணி விரித்த சந்தை மேசை. மாம்பழம், வெண்டைக்காய், கொத்தமல்லி, கத்திரிக்காய், தக்காளி நடுவே ஐந்து குறியீடுகள்: மாம்பழ லேபிளில் பார்கோடு, “இன்று சாம்பார்” அட்டையில் QR குறியீடு, செங்கல் நிறக் கொத்தமல்லி அட்டையில் Data Matrix, ரசீதில் இன்னொரு பார்கோடும் Aztec குறியீடும்."
         },
         "qr": {
-          "src": "/assets/scene-concert.webp",
-          "alt": "இரவில் ஈரமான ஊதா நிற ஓடுகள் பதித்த சுவரில் சட்டமிட்ட இசை நிகழ்ச்சிச் சுவரொட்டி, அதில் டிக்கெட்டுகளுக்கான பெரிய QR குறியீடு."
+          "src": "/assets/ta/qr.webp",
+          "alt": "விளக்குச் சரம் தொங்கும் முற்றத்தின் அருகே, பச்சைச் சுவரில் சட்டமிட்ட இசை நிகழ்ச்சிச் சுவரொட்டி, அதில் டிக்கெட்டுகளுக்கான பெரிய QR குறியீடு."
         },
         "matrix": {
-          "src": "/assets/scene-skincare.webp",
-          "alt": "அடர் நிற Data Matrix குறியீடு உள்ள இளஞ்சிவப்பு கிரீம் பெட்டி, அருகில் ஒரு டியூப், திறந்த கிரீம் ஜாடி, ஒரு பியோனி மலர்."
+          "src": "/assets/ta/matrix.webp",
+          "alt": "ஊதா-நீலத் துணியில் “கொத்தமல்லி, ₹15 ஒரு கட்டு” என்ற செங்கல் நிற அட்டை, அதில் Data Matrix குறியீடு."
         },
         "product": {
-          "src": "/assets/scene-drink.webp",
-          "alt": "சிவப்பு மேற்பரப்பில், வெட்டிய சிவப்பு ஆரஞ்சுகளுக்கும் பனிக்கட்டிகளுக்கும் நடுவே குளிர்பான கேன், அதன் லேபிளில் பார்கோடு."
+          "src": "/assets/ta/product.webp",
+          "alt": "ஊதா-நீலத் துணியில் “மாம்பழம், ₹100 கிலோ” என்ற வெளிர் பழுப்பு லேபிள், அதில் பார்கோடு."
         },
         "label": {
-          "src": "/assets/scene-market.webp",
-          "alt": "பச்சை நிறச் சந்தை மேசையில் QR குறியீடு உள்ள பெஸ்டோ லேபிளும் பார்கோடு உள்ள ரசீதும்."
+          "src": "/assets/ta/label.webp",
+          "alt": "இளஞ்சிவப்புப் பார்சலும் அதன் அனுப்புதல் லேபிளும், அதில் அடர் பச்சை QR குறியீடும் அகலமான பார்கோடும்."
         },
         "extension": {
           "src": "/assets/firefox.webp",
           "alt": "இசை நிகழ்ச்சிச் சுவரொட்டிக்கு அருகில் நீட்டிப்பின் சாளரம்: சுவரொட்டியின் QR குறியீட்டிலிருந்து படித்த இணைய முகவரியும் உரையை நகலெடுக்கும் பொத்தானும் தெரிகின்றன."
         },
         "parcel": {
-          "src": "/assets/parcel.webp",
-          "alt": "மேலிருந்து எடுத்த மஞ்சள் பார்சல், நீல நாடாவால் ஒட்டப்பட்டுள்ளது. லேபிளில் நீல QR குறியீடும் STOCK-4827 என்ற பார்கோடும் உள்ளன, அருகில் எலுமிச்சைப் பெட்டி."
+          "src": "/assets/ta/parcel.webp",
+          "alt": "மேலிருந்து எடுத்த இளஞ்சிவப்புப் பார்சல், சுற்றிலும் தேயிலை, ஏலக்காய், பட்டை, இஞ்சி. லேபிளில் அடர் பச்சை QR குறியீடும் STOCK-4827 என்ற பார்கோடும் உள்ளன."
         },
         "agents": {
-          "src": "/assets/agents.webp",
-          "alt": "QR குறியீடும் பார்கோடும் உள்ள மஞ்சள் பார்சல், குறியீடுகளைப் பற்றிய ஒரு கேள்வி, scan_image கருவி தந்த இரண்டு மதிப்புகள்."
+          "src": "/assets/ta/agents.webp",
+          "alt": "QR குறியீடும் பார்கோடும் உள்ள இளஞ்சிவப்புப் பார்சல், குறியீடுகளைப் பற்றிய ஒரு கேள்வி, scan_image கருவி தந்த இரண்டு மதிப்புகள்."
         },
         "online": {
           "src": "/assets/museum.webp",
@@ -4328,8 +4328,8 @@
       "nav": "Canva வழிகாட்டி",
       "title": "Canva இல் QR குறியீட்டை ஸ்கேன் செய்வது எப்படி",
       "description": "Canva வடிவமைப்பில் உள்ள படத்திலிருந்து QR குறியீட்டையும் பார்கோடையும் ஸ்கேன் செய்து, உரையைச் சரியான பொருள் எண்ணுடன் ஒப்பிடுங்கள். பயிற்சிக்கு ஒரு பார்சல் படமும் உள்ளது.",
-      "poster": "/assets/canva-guide.jpg",
-      "poster_alt": "மேலிருந்து எடுத்த மஞ்சள் பார்சல், நீல நாடாவால் ஒட்டப்பட்டுள்ளது. லேபிளில் நீல QR குறியீடும் STOCK-4827 என்ற பார்கோடும் உள்ளன, அருகில் எலுமிச்சைப் பெட்டி."
+      "poster": "/assets/canva-guide-ta.jpg",
+      "poster_alt": "மேலிருந்து எடுத்த இளஞ்சிவப்புப் பார்சல், சுற்றிலும் தேயிலை, ஏலக்காய், பட்டை, இஞ்சி. லேபிளில் அடர் பச்சை QR குறியீடும் STOCK-4827 என்ற பார்கோடும் உள்ளன."
     },
     {
       "source": "pages/es-mx/canva.html",
@@ -4833,17 +4833,6 @@
       "region": [0, 0.06, 1],
       "size": [1200, 630],
       "made": "44120d5cae4ce4e928ff1f220ef338506b60bba5e3ffb523d17b3a1866ee1e75"
-    },
-    "assets/canva-guide.jpg": {
-      "from": "docs/assets/scenes/parcel.jpg",
-      "region": [0, 0.12, 1],
-      "size": [1200, 675],
-      "made": "5a6e7e3156f2ad52ab06722177112099b09cab409d3197a487e81083c4c0aede"
-    },
-    "assets/parcel.webp": {
-      "from": "docs/assets/scenes/parcel.jpg",
-      "size": [960, 640],
-      "made": "1b6ddf8c6464b8ed1eb4e4ebe579d4676198f7677e2fd7b3e601ee98dfd8c09a"
     },
     "assets/market.webp": {
       "from": "docs/assets/scenes/market.jpg",
@@ -7403,6 +7392,56 @@
       "from": "docs/assets/scenes/zh-hk/cafe.jpg",
       "size": [960, 640],
       "made": "7f950d6620adae8b74381d2a05b04c2e0da6f44a627ebb9dd172bed5c4eb2c53"
+    },
+    "assets/card-ta.jpg": {
+      "from": "docs/assets/scenes/ta/parcel.jpg",
+      "size": [1200, 630],
+      "region": [0, 0.064, 1],
+      "made": "8c6210eaf1930272e1987289ba84c0a846547078aeb71e4492a7698ad2a5e5f6"
+    },
+    "assets/canva-guide-ta.jpg": {
+      "from": "docs/assets/scenes/ta/parcel.jpg",
+      "size": [1200, 675],
+      "region": [0, 0.035, 1],
+      "made": "118e7f2443f88c627081530d2ecd7420c172eacea18a14c6116b8606240fa8a8"
+    },
+    "assets/ta/market.webp": {
+      "from": "docs/assets/scenes/ta/market.jpg",
+      "size": [1080, 720],
+      "made": "702ecc6dccef2b2acd309ecac177c14fc96331ae0df9e663d969bb3ce682df49"
+    },
+    "assets/ta/qr.webp": {
+      "from": "docs/assets/scenes/ta/concert.jpg",
+      "size": [480, 320],
+      "made": "acb4ba78b50301ce042fea68b5893f955dca6ba81507ed902c877789f40c0648"
+    },
+    "assets/ta/matrix.webp": {
+      "from": "docs/assets/scenes/ta/market.jpg",
+      "size": [480, 320],
+      "region": [0.602, 0.213, 0.397],
+      "made": "1264af2bdd10e8170b2870a6c93e27de2296a202ffe50de8807cd55e6e68f7c3"
+    },
+    "assets/ta/product.webp": {
+      "from": "docs/assets/scenes/ta/market.jpg",
+      "size": [480, 320],
+      "region": [0.219, 0.046, 0.397],
+      "made": "734b9fc6ac0916a54ce5cba898cf23c14a3b38bd5087f24533ef8e44940e24b6"
+    },
+    "assets/ta/label.webp": {
+      "from": "docs/assets/scenes/ta/parcel.jpg",
+      "size": [720, 480],
+      "region": [0.212, 0.124, 0.666],
+      "made": "def81fa3d54e17e2af6440f73eea86cbacb8e56f2dd6d68a8dc3f1513e9b3317"
+    },
+    "assets/ta/agents.webp": {
+      "from": "docs/assets/brand/assistant-parcel-ta.webp",
+      "size": [720, 450],
+      "made": "421df1531919f3ee8cd3d495d7ceb451c29c7ba4c2c75c95de6c771960b5b9a7"
+    },
+    "assets/ta/parcel.webp": {
+      "from": "docs/assets/scenes/ta/parcel.jpg",
+      "size": [960, 640],
+      "made": "308079769f3bae2b3efb67752eaeb7aed2e3c3ebd5163c237873f19ab2ec7878"
     }
   },
   "skill": {
