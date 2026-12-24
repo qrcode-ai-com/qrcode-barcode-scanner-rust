@@ -1,0 +1,68 @@
+{
+  "schema": "qrscan-oci-inputs/2",
+  "version": "0.14.2",
+  "engineSource": "d835ee1999b4aa9395fb40041c5c0133eb40403d",
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+  "license": "MIT AND Apache-2.0",
+  "rustc": "1.99.1",
+  "baseImage": "cgr.dev/chainguard/glibc-dynamic@sha256:8d154854285799e1f29d173513103a977f92d5445dd67477cda6d81c63f6042d",
+  "base": {
+    "os": "wolfi",
+    "packages": [
+      "ca-certificates-bundle 20261118-r0",
+      "glibc-2.44 2.44-r39",
+      "glibc-2.44-locale-posix 2.44-r39",
+      "ld-linux-2.44 2.44-r39",
+      "libgcc 16.2.0-r5",
+      "libstdc++ 16.2.0-r5",
+      "wolfi-baselayout 20230201-r31"
+    ],
+    "programs": [
+      "etc/apk/commit_hooks.d/ldconfig-commit.sh",
+      "usr/bin/ld.so",
+      "usr/bin/ldconfig"
+    ],
+    "writable": [
+      "home/nonroot",
+      "tmp",
+      "var/tmp"
+    ]
+  },
+  "scanner": {
+    "image": "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+    "version": "0.76.2",
+    "maxDatabaseAgeHours": 72
+  },
+  "releaseManifest": {
+    "name": "qrcode-barcode-scanner-cli-0.14.2-SHA256SUMS",
+    "sha256": "TODO"
+  },
+  "platforms": {
+    "amd64": {
+      "target": "x86_64-unknown-linux-gnu",
+      "archive": "qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "TODO",
+      "binarySha256": "TODO"
+    },
+    "arm64": {
+      "target": "aarch64-unknown-linux-gnu",
+      "archive": "qrcode-barcode-scanner-cli-0.14.2-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "TODO",
+      "binarySha256": "TODO"
+    }
+  },
+  "sources": {
+    "qrcode-barcode-scanner-0.14.2.crate": {
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner/qrcode-barcode-scanner-0.14.2.crate",
+      "sha256": "be94ec229d1a473e06d8232e671de8e4b29c08f791dc9699c539079a483db994"
+    },
+    "qrcode-barcode-scanner-cli-0.14.2.crate": {
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner-cli/qrcode-barcode-scanner-cli-0.14.2.crate",
+      "sha256": "cf120e79fc58a1e4e41845e2882ec553a1bc134f2f2467beba1512acba22b804"
+    },
+    "qrcode-ai-gs1-0.14.2.crate": {
+      "url": "https://static.crates.io/crates/qrcode-ai-gs1/qrcode-ai-gs1-0.14.2.crate",
+      "sha256": "aa63819a2f08a9d30f3ba168366b9051b1b8ca6274fbd9bbc8373fb499dcb84b"
+    }
+  }
+}
