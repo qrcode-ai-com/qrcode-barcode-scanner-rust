@@ -205,7 +205,7 @@
         "title": "Kód készítése",
         "rows": [
           "[QR-kód-generátor](qr_create) hivatkozáshoz, wifihez vagy névjegyhez",
-          "[Vonalkódgenerátor](bc_create) EAN-, UPC- és Code 128-kódokhoz"
+          "[Vonalkód-generátor](bc_create) EAN-, UPC- és Code 128-kódokhoz"
         ]
       },
       {
@@ -252,7 +252,7 @@
     "title": "Kérdezzen egy AI-t",
     "text": "A ChatGPT, a Claude, a Grok és a Perplexity egy erről az oldalról szóló kérdéssel nyílik meg. A Gemini, a Copilot, a DeepSeek, a Meta AI és a Qwen esetén illessze be az alábbi szöveget. Előfordulhat, hogy be kell jelentkeznie. Vesse össze a választ a dokumentációval.",
     "copy": "A kérdés másolása egyszerű szövegként",
-    "select": "Jelölje ki a teljes szöveget, majd illessze be a választott asszisztensbe.",
+    "select": "Jelölje ki és másolja a teljes szöveget, majd illessze be a választott asszisztensbe.",
     "prompt": "Hogyan építhetem be ezt a böngészőben futó QR-kód- és vonalkódolvasót a saját weboldalamba? A kérdés a QR Code & Barcode Scanner nyílt forráskódú bemutató oldaláról szól, amelyet a QR Code AI tesz közzé. Megadott háttér (ellenőrizd a források alapján): az oldal a böngészőben olvassa be a QR-kódot vagy a vonalkódot egy képről. A képet egy WebAssembly-modul dekódolja az eszközön, és soha nem töltődik fel. A dekódolt hivatkozások szövegként jelennek meg, és soha nem nyílnak meg maguktól. Először olvasd el az alábbi nyilvános oldalakat, és hivatkozz rájuk forrásként; szólj, ha egy oldal nem érhető el, vagy egy állítás nem ellenőrizhető. Add meg a legrövidebb működő példát és a várható kimenetet, utána a korlátokat és a licencet. Ne találj ki telepítési parancsokat, mérési eredményeket vagy összehasonlításokat. Magyarul válaszolj. Nyilvános források:"
   },
   "runs": {
@@ -309,7 +309,7 @@
     "searches": {
       "frame": "A legkönnyebb keresés, kameraképekhez.",
       "fast": "Többet keres, mint a Leggyorsabb, és pontozza az első kódot.",
-      "full": "A legalaposabb keresés, és pontozza az első kódot."
+      "full": "A legalaposabban keres, és pontozza az első kódot."
     },
     "found": {
       "one": "{count} kódot találtunk",
@@ -390,7 +390,7 @@
     },
     "noText": "Ebben a kódban nincs szöveg.",
     "line": "A képen lévő vonal mutatja, hol olvasta végig az olvasó a vonalakat.",
-    "dots": "A képen lévő pontok az olvasó mérési pontjai. A kód szélét nem sikerült megerősíteni.",
+    "dots": "A képen lévő pontok az olvasó mérési pontjai. A kód szélét nem sikerült pontosan meghatározni.",
     "tag": "{code}. kód: ugrás a kártyájára",
     "open": "Megnyitás: {host}",
     "newTab": " (új lapon)",

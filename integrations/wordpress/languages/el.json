@@ -73,7 +73,7 @@
     "Visitors can change it under the results.": "Οι επισκέπτες μπορούν να την αλλάξουν κάτω από τα αποτελέσματα.",
     "Show the full report": "Εμφάνιση της πλήρους αναφοράς",
     "A section under the results, with the complete JSON report of the last scan.": "Μια ενότητα κάτω από τα αποτελέσματα, με την πλήρη αναφορά JSON της τελευταίας σάρωσης.",
-    "Show a credit line": "Εμφάνιση του δημιουργού",
+    "Show a credit line": "Εμφάνιση αναφοράς στον δημιουργό",
     "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Μια πρόταση για τη μηχανή ανοιχτού κώδικα με συνδέσμους προς το QR Code AI. Δεν εμφανίζεται μέχρι να την ενεργοποιήσετε."
   }
 }

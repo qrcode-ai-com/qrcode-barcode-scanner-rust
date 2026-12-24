@@ -24,7 +24,7 @@
       "Пронађено је %s кодова"
     ],
     "Codes found: %d.": "Пронађени кодови: %d.",
-    "No QR code or barcode was found in this image. Try a sharper photo, taken closer, with the whole code in view.": "На овој слици није пронађен ниједан QR код ни бар-код. Пробајте са оштријом фотографијом, снимљеном изближа, на којој се види цео код.",
+    "No QR code or barcode was found in this image. Try a sharper photo, taken closer, with the whole code in view.": "На овој слици није пронађен ниједан QR код ни бар-код. Пробајте са оштријом фотографијом, снимљеном изблиза, на којој се види цео код.",
     "The scan stopped before it finished. Try the thorough reading mode.": "Скенирање је прекинуто пре краја. Пробајте темељни режим скенирања.",
     "This file type is not supported. Choose a PNG, JPEG, WebP or GIF image.": "Ова врста датотеке није подржана. Изаберите PNG, JPEG, WebP или GIF слику.",
     "This file could not be read as a PNG, JPEG, WebP or GIF image. Choose another file.": "Ова датотека не може да се прочита као PNG, JPEG, WebP или GIF слика. Изаберите другу датотеку.",
@@ -75,6 +75,6 @@
     "Show the full report": "Прикажи цео извештај",
     "A section under the results, with the complete JSON report of the last scan.": "Одељак испод резултата са целим JSON извештајем последњег скенирања.",
     "Show a credit line": "Прикажи податак о аутору",
-    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Реченица о мотору отвореног кода са линковима ка QR Code AI. Не приказује се док је не укључите."
+    "A sentence about the open-source engine with links to QR Code AI. Off unless you turn it on.": "Реченица о механизму отвореног кода са линковима ка QR Code AI. Не приказује се док је не укључите."
   }
 }

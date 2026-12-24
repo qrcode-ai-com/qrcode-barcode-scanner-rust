@@ -78,7 +78,7 @@
     "concert": {
       "label": "Koncert",
       "name": "fotografija koncertnog plakata",
-      "alt": "Uramljen koncertni plakat na plavom zidu, osvetljen lampom: bledi ružičasto-zlatni mesec među debelim potezima boje u malini, narandžastoj, ljubičastoj i petrolej plavoj, ime Ondaluna i veliki QR kod za karte. Desno je večernje dvorište sa vinovom lozom, nizom sijalica, dugim stolovima i muškatlama.",
+      "alt": "Uramljen koncertni plakat na plavom zidu, osvetljen lampom: bledi ružičasto-zlatni mesec među debelim potezima malinaste, narandžaste, ljubičaste i petrolej plave boje, ime Ondaluna i veliki QR kod za karte. Desno je večernje dvorište sa vinovom lozom, nizom sijalica, dugim stolovima i muškatlama.",
       "about": "Koncertni plakat u dvorištu ispod vinove loze. QR kod pored natpisa „Karte ovde“ otvara sajt QR Code AI."
     },
     "drink": {
@@ -131,7 +131,7 @@
   "how": {
     "title": "Kako se čita QR kod ili bar-kod sa slike",
     "giveTitle": "Dodajte sliku",
-    "give": "Izaberite fotografiju ili snimak ekrana, nalepite ga sa Ctrl+V ili ga pustite bilo gde na stranici.",
+    "give": "Izaberite fotografiju ili snimak ekrana, nalepite ga prečicom Ctrl+V ili ga pustite bilo gde na stranici.",
     "seeTitle": "Pogledajte šta je pronađeno",
     "see": "Svaki QR kod i svaki bar-kod dobija okvir na slici i karticu sa formatom i tačnim tekstom.",
     "useTitle": "Upotrebite tekst",
@@ -173,7 +173,7 @@
   "add": {
     "title": "Dodajte skener na svoju stranicu",
     "text": "Ova stranica pokreće npm paket [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) u workeru. Instalirajte ga i pročitajte datoteku pomoću četiri reda koda.",
-    "guides": "[Vodiči za QR skener](qr_guides) i [vodiči za čitač bar-kodova](bc_guides) pokazuju gde možete da ga koristite. Na engleskom postoji [vodič za pregledač](tutorial) koji korak po korak pravi stranicu za skeniranje, a [izvorni kod ove stranice](page_source) je mali Vite projekat koji možete da kopirate.",
+    "guides": "[Vodiči za QR skener](qr_guides) i [vodiči za čitač bar-kodova](bc_guides) pokazuju gde možete da ga koristite. Na engleskom postoji [vodič za pregledač](tutorial) koji korak po korak pokazuje kako se pravi stranica za skeniranje, a [izvorni kod ove stranice](page_source) je mali Vite projekat koji možete da kopirate.",
     "fold": "Prikaži kod",
     "terminal": "Terminal",
     "logs": "Za fotografiju paketa konzola ispisuje:"
@@ -181,8 +181,8 @@
   "packages": {
     "title": "Isti skener u vašem programskom jeziku",
     "fold": "Prikaži pakete",
-    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) na npm (na engleskom)",
-    "python": "[`qrcode-barcode-scanner`](pypi) na PyPI (na engleskom)",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) na sajtu npm (na engleskom)",
+    "python": "[`qrcode-barcode-scanner`](pypi) na sajtu PyPI (na engleskom)",
     "rust": "[`qrcode-barcode-scanner`](crates) na crates.io (na engleskom)",
     "go": "[`qrcode-barcode-scanner-go`](go) (na engleskom), preko instalirane komande qrscan",
     "php": "[`qrcode-barcode-scanner-php`](php) (na engleskom), preko instalirane komande qrscan",
@@ -227,7 +227,7 @@
       },
       {
         "question": "Može li da se skenira QR kod sa snimka ekrana ili fotografije?",
-        "answer": "Da. Izaberite datoteku, nalepite je sa Ctrl+V ili je pustite na stranicu. Rade slike PNG, JPEG, WebP i GIF do 32\u00a0MiB, pa i fotografije koje je telefon sačuvao zarotirane."
+        "answer": "Da. Izaberite datoteku, nalepite je prečicom Ctrl+V ili je pustite na stranicu. Rade slike PNG, JPEG, WebP i GIF do 32\u00a0MiB, pa i fotografije koje je telefon sačuvao zarotirane."
       },
       {
         "question": "Može li da pročita više kodova na jednoj slici?",
@@ -437,7 +437,7 @@
     "pictureUnreadHint": "Ništa nije skenirano, jer {cause}. Ponovo učitajte stranicu ili izaberite svoju sliku.",
     "causes": {
       "unreachable": "adresa fotografije ne odgovara",
-      "status": "server je odgovorio sa HTTP {status}",
+      "status": "server je odgovorio HTTP statusom {status}",
       "type": "server nije poslao fotografiju",
       "changed": "server je poslao drugu datoteku"
     },

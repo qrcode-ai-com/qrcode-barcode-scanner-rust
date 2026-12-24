@@ -40,7 +40,7 @@ Ovaj bar kod čitač i QR skener otvorenog koda radi na vašem računaru ili u v
   <a href="../assets/scenes/sr/parcel.jpg"><img src="../assets/scenes/sr/parcel.jpg" alt="Žuti paket među orasima i medom. Na nalepnici je tamnoplavi QR kod na svetloplavoj podlozi, a ispod njega dugačak bar-kod" width="100%"></a>
 </p>
 
-Na nalepnici ovog paketa sa medom i orasima nalaze se jedan QR kod i jedan bar-kod. Instalirajte `qrscan` pomoću Homebrew na sistemu macOS ili Linux ([Windows i drugi sistemi](#komandna-linija)), pa pročitajte fotografiju:
+Na nalepnici ovog paketa sa medom i orasima nalaze se jedan QR kod i jedan bar-kod. Instalirajte `qrscan` pomoću alata Homebrew na sistemu macOS ili Linux ([Windows i drugi sistemi](#komandna-linija)), pa pročitajte fotografiju:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan
@@ -121,7 +121,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # pregledač
 ```
 
-Ovako se fotografija paketa čita pomoću Node.js:
+Ovako se fotografija paketa čita u okruženju Node.js:
 
 ```js
 import { readFile } from "node:fs/promises";
@@ -196,7 +196,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 
 Paketi za Go i PHP pokreću komandu `qrscan`, zato prvo instalirajte nju. Za Android dodajte u Gradle repozitorijum `https://jitpack.io`. Na kojim sistemima su isprobani paketi za Flutter, Android i iOS, piše u [vodiču za izbor paketa](../guides/choosing-a-surface.mdx) (na engleskom).
 
-Radije biste krenuli od svog programskog jezika? Stranice na srpskom o [SDK za QR kodove](https://qrcode-ai.com/sr-RS/skener-qr-koda/sdk) i [SDK za bar-kodove](https://qrcode-ai.com/sr-RS/barkod-skener/sdk) predstavljaju pakete jedan po jedan, sa prvim primerom koda.
+Radije biste krenuli od svog programskog jezika? Stranice na srpskom o [SDK-u za QR kodove](https://qrcode-ai.com/sr-RS/skener-qr-koda/sdk) i [SDK-u za bar-kodove](https://qrcode-ai.com/sr-RS/barkod-skener/sdk) predstavljaju pakete jedan po jedan, sa prvim primerom koda.
 
 ### Uređivači koda, pregledač i automatizacija
 
@@ -208,7 +208,7 @@ Radije biste krenuli od svog programskog jezika? Stranice na srpskom o [SDK za Q
 | [WordPress](https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Postavite skener na stranicu svog sajta pomoću bloka ili kratkog koda |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Dodate modul sa skenerom na stranice sajta |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | Zaustavite objavljivanje verzije kada na slici u repozitorijumu nedostaje očekivani kod |
-| [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Čitate slike u radnom procesu (workflow) na sopstvenom serveru. Instalira se iz menija community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
+| [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | Čitate slike u radnom toku (workflow) na sopstvenom serveru. Instalira se iz menija community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
 | [Node-RED](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner) | Čitate slike koje prolaze kroz tok<br>`npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner` |
 | [JupyterLab](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/) | Kliknete desnim tasterom na sliku pored svojih beležnica<br>`python -m pip install jupyterlab-qrcode-barcode-scanner` |
 | [Agenti za programiranje](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) | Agent veštačke inteligencije čita kodove sa slike u projektu preko MCP servera<br>`npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner` |

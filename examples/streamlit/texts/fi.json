@@ -8,7 +8,7 @@
   "samples": {
     "parcel": {
       "label": "Paketti",
-      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaalean violetilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
+      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaaleanvioletilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
       "holds": "Mustikka- ja puolukkapaketin osoitelappu. QR-koodi avaa QR Code AI:n sivuston, ja viivakoodissa on varastonumero."
     },
     "concert": {
@@ -44,7 +44,7 @@
     "market": {
       "label": "Tori",
       "alt": "Taivaansininen toripöytä ylhäältä kuvattuna: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
-      "holds": "Viisi koodia yhdessä kuvassa: hintalappu, kyltti, laatikon kortti ja kuitti."
+      "holds": "Viisi koodia yhdessä kuvassa: hintalapussa, kyltissä, laatikon kortissa ja kuitissa."
     },
     "coffee-without-code": {
       "label": "Ei koodia",
@@ -141,9 +141,9 @@
   "links_make": "Jos haluat kokeilla tutulla tekstillä, [luo QR-koodi](https://qrcode-ai.com/fi-FI/qr-koodi-generaattori) linkille, wifi-verkolle tai yhteystiedolle tai käytä [viivakoodigeneraattoria](https://qrcode-ai.com/fi-FI/viivakoodigeneraattori) EAN-13- tai Code 128 -koodia varten. Vertaa sitä sitten täällä luettuun tekstiin.",
   "links_more": "Jos haluat lisätä lukemisen omalle sivustollesi tai ohjelmaasi, seuraa [QR-koodinlukijan ohjeita](https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations) ja [viivakoodinlukijan ohjeita](https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations). Lukijan ja nämä työkalut tekee [QR Code AI](https://qrcode-ai.com/fi-FI).",
   "ask_title": "Kysy tekoälyltä",
-  "ask_note": "ChatGPT, Claude, Grok ja Perplexity avautuvat tätä sovellusta koskevan kysymyksen kanssa. Jos käytät Geminiä, Copilotia, DeepSeekiä, Meta AI:ta tai Qweniä, liitä siihen alla oleva teksti. Saatat joutua kirjautumaan. Vertaa vastausta dokumentaatioon.",
+  "ask_note": "ChatGPT, Claude, Grok ja Perplexity avautuvat niin, että tätä sovellusta koskeva kysymys on valmiina. Jos käytät Geminiä, Copilotia, DeepSeekiä, Meta AI:ta tai Qweniä, liitä siihen alla oleva teksti. Saatat joutua kirjautumaan. Vertaa vastausta dokumentaatioon.",
   "ask_open": "Kopioi kysymys pelkkänä tekstinä",
-  "prompt": "Miten käytän tätä Streamlit-sovellusta omalla koneellani ja miten muokkaan sen omille kuvilleni? Kyse on QR Code & Barcode Scannerin Python-demosta. QR Code & Barcode Scanner on QR Code AI:n avoimen lähdekoodin lukija. Taustatiedot (tarkista ne lähteistä): sovellus lukee kuvan kaikki QR-koodit ja viivakoodit, näyttää jokaisen koodin kuvan vieressä, piirtää kehyksen kohtaan, josta moottori mittasi koodin, ja näyttää koko raportin. Kuva luetaan muistissa sovelluksen palvelimella, joka ei tallenna mitään. Lue ensin alla olevat julkiset sivut ja viittaa niihin; kerro, jos sivu ei ole saatavilla tai jotain ei voi tarkistaa. Anna lyhin toimiva esimerkki ja tulos, joka minun pitäisi nähdä, ja sen jälkeen rajoitukset ja lisenssi. Älä keksi asennuskomentoja, mittaustuloksia tai vertailuja. Vastaa suomeksi. Julkiset lähteet: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fi.md https://qrcode-ai.com/fi-FI/qr-koodinlukija https://qrcode-ai.com/fi-FI/viivakoodinlukija",
+  "prompt": "Miten käytän tätä Streamlit-sovellusta omalla koneellani ja miten muokkaan sitä omia kuviani varten? Kyse on QR Code & Barcode Scannerin Python-demosta. QR Code & Barcode Scanner on QR Code AI:n avoimen lähdekoodin lukija. Taustatiedot (tarkista ne lähteistä): sovellus lukee kuvan kaikki QR-koodit ja viivakoodit, näyttää jokaisen koodin kuvan vieressä, piirtää kehyksen kohtaan, josta moottori mittasi koodin, ja näyttää koko raportin. Kuva luetaan muistissa sovelluksen palvelimella, joka ei tallenna mitään. Lue ensin alla olevat julkiset sivut ja viittaa niihin; kerro, jos sivu ei ole saatavilla tai jotain ei voi tarkistaa. Anna lyhin toimiva esimerkki ja tulos, joka minun pitäisi nähdä, ja sen jälkeen rajoitukset ja lisenssi. Älä keksi asennuskomentoja, mittaustuloksia tai vertailuja. Vastaa suomeksi. Julkiset lähteet: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fi.md https://qrcode-ai.com/fi-FI/qr-koodinlukija https://qrcode-ai.com/fi-FI/viivakoodinlukija",
   "steps_title": "Näin se toimii",
   "steps": [
     {

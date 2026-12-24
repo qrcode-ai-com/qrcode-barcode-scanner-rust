@@ -72,7 +72,7 @@
     "parcel": {
       "label": "Paketti",
       "name": "kuva paketista",
-      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaalean violetilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
+      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaaleanvioletilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
       "about": "Mustikka- ja puolukkapaketin osoitelappu. QR-koodi avaa QR Code AI:n sivuston, ja viivakoodissa on varastonumero."
     },
     "concert": {
@@ -115,7 +115,7 @@
       "label": "Tori",
       "name": "kuva torilta",
       "alt": "Taivaansininen toripöytä ylhäältä kuvattuna: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
-      "about": "Viisi koodia yhdessä kuvassa: hintalappu, kyltti, laatikon kortti ja kuitti."
+      "about": "Viisi koodia yhdessä kuvassa: hintalapussa, kyltissä, laatikon kortissa ja kuitissa."
     },
     "coffee": {
       "label": "Ei koodia",
@@ -248,15 +248,15 @@
     ]
   },
   "ask": {
-    "fold": "Kysy tekoälyltä ja katso, mitä täällä toimii",
+    "fold": "Kysy tekoälyltä ja katso, mitä täällä käytetään",
     "title": "Kysy tekoälyltä",
-    "text": "ChatGPT, Claude, Grok ja Perplexity avautuvat tätä sivua koskevan kysymyksen kanssa. Jos käytät Geminiä, Copilotia, DeepSeekiä, Meta AI:ta tai Qweniä, liitä siihen alla oleva teksti. Saatat joutua kirjautumaan. Vertaa vastausta dokumentaatioon.",
+    "text": "ChatGPT, Claude, Grok ja Perplexity avautuvat niin, että tätä sivua koskeva kysymys on valmiina. Jos käytät Geminiä, Copilotia, DeepSeekiä, Meta AI:ta tai Qweniä, liitä siihen alla oleva teksti. Saatat joutua kirjautumaan. Vertaa vastausta dokumentaatioon.",
     "copy": "Kopioi kysymys pelkkänä tekstinä",
     "select": "Valitse koko teksti ja liitä se tekoälyavustajaasi.",
     "prompt": "Miten lisään tämän selaimessa toimivan QR-koodien ja viivakoodien lukijan omalle verkkosivulleni? Kyse on QR Code & Barcode Scannerin demosivusta, joka on avointa lähdekoodia ja jonka julkaisee QR Code AI. Taustatiedot (tarkista ne lähteistä): sivu lukee QR-koodin tai viivakoodin kuvasta selaimessa. WebAssembly-moduuli purkaa kuvan laitteella, eikä kuvaa koskaan lähetetä palvelimelle. Puretut linkit näytetään tekstinä, eivätkä ne avaudu itsestään. Lue ensin alla olevat julkiset sivut ja viittaa niihin; kerro, jos sivu ei ole saatavilla tai jotain ei voi tarkistaa. Anna lyhin toimiva esimerkki ja tulos, joka minun pitäisi nähdä, ja sen jälkeen rajoitukset ja lisenssi. Älä keksi asennuskomentoja, mittaustuloksia tai vertailuja. Vastaa suomeksi. Julkiset lähteet:"
   },
   "runs": {
-    "title": "Mitä tällä sivulla toimii",
+    "title": "Mitä tällä sivulla käytetään",
     "name": "npm-paketti",
     "version": "Paketin versio",
     "module": "WASM-tiedoston SHA-256",
@@ -331,7 +331,7 @@
       "guide": "Lue oppaasta: ",
       "guideName": "Eikö koodi aukea? Tarkista neljä asiaa",
       "guideEnd": ".",
-      "sample": "Katso, mitä lukeminen näyttää kuvasta, jossa on kaksi koodia.",
+      "sample": "Katso, millaisen tuloksen saat kuvasta, jossa on kaksi koodia.",
       "scan": "Lue kuva: {name}"
     },
     "kinds": {

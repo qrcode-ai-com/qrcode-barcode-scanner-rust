@@ -79,7 +79,7 @@
       "label": "Concert",
       "name": "la foto del cartell del concert",
       "alt": "Cartell de concert emmarcat en una paret rosa, il·luminat per un llum: una lluna vermell taronja entre onades de ceràmica trencada blaves, turquesa, grogues i blanques, el nom Ondaluna i un codi QR gran per a les entrades. A la dreta, geranis, una falguera, una buguenvíl·lea i una cadira de boga.",
-      "about": "Un cartell de concert en un pati rosa. El codi QR del costat de «Entrades aquí» obre el web de QR Code AI."
+      "about": "Un cartell de concert en un pati rosa. El codi QR del costat d'«Entrades aquí» obre el web de QR Code AI."
     },
     "drink": {
       "label": "Refresc",
@@ -435,7 +435,7 @@
     "pictureUnreadHint": "No s'ha escanejat res perquè {cause}. Torna a carregar la pàgina o tria la teva pròpia imatge.",
     "causes": {
       "unreachable": "l'adreça de la foto no respon",
-      "status": "el servidor ha respost HTTP {status}",
+      "status": "el servidor ha respost amb el codi HTTP {status}",
       "type": "el servidor no ha enviat la foto",
       "changed": "el servidor ha enviat un altre fitxer"
     },

@@ -65,7 +65,7 @@
     "other": "{count} kódot találtunk ezen a képen: {name}."
   },
   "nothing": "Ezen a képen nem található QR-kód vagy vonalkód.",
-  "nothing_help": "Ön mégis lát egy kódot? A [gyakori kérdések](questions) elmondják, miért nem olvasható be egy kód, és hogyan ismételje meg a fényképet.",
+  "nothing_help": "Ön mégis lát egy kódot? A [gyakori kérdések](questions) elmondják, miért nem olvasható be egy kód, és hogyan készítsen jobb fényképet.",
   "cut": "Az időkorlát megállította a beolvasást, ezért hiányozhatnak kódok. Emelje meg a „{options}” lapon.",
   "error_no_image": "Ez a fájl nem olyan kép, amelyet az olvasó be tud olvasni. Válasszon PNG-, JPEG-, WebP- vagy GIF-fájlt.",
   "error_dimensions": "Ez a kép túl nagy. Az alkalmazás legfeljebb {side} képpont széles és magas, összesen {megapixels}\u00a0millió képpontos képeket olvas be.",
@@ -138,7 +138,7 @@
   "banner_alt": "Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ból és parancssorból",
   "links_title": "Olvasson be kamerával, vagy készítsen próbakódot",
   "links_camera": "Ha kamerával olvasna be, nyissa meg a böngészőben a [QR-kód-olvasót](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3) vagy a [vonalkódolvasót](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3). Telefonon használja a [QR-kód-olvasó alkalmazást](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app) vagy a [vonalkódolvasó alkalmazást](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app).",
-  "links_make": "Ha ismert szöveggel tesztelne, [készítsen QR-kódot](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor) egy hivatkozáshoz, wifihez vagy névjegyhez, vagy használja a [vonalkódgenerátort](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor) EAN-13- vagy Code 128-kódhoz. Utána hasonlítsa össze az itt beolvasott szöveggel.",
+  "links_make": "Ha ismert szöveggel tesztelne, [készítsen QR-kódot](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor) egy hivatkozáshoz, wifihez vagy névjegyhez, vagy használja a [vonalkód-generátort](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor) EAN-13- vagy Code 128-kódhoz. Utána hasonlítsa össze az itt beolvasott szöveggel.",
   "links_more": "Ha a beolvasást a saját webhelyébe vagy programjába építené be, kövesse a [QR-kód-olvasó útmutatóit](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations) és a [vonalkódolvasó útmutatóit](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations). Az olvasót és ezeket az eszközöket a [QR Code AI](https://qrcode-ai.com/hu-HU) készíti.",
   "ask_title": "Kérdezzen egy AI-t",
   "ask_note": "A ChatGPT, a Claude, a Grok és a Perplexity egy erről az alkalmazásról szóló kérdéssel nyílik meg. A Gemini, a Copilot, a DeepSeek, a Meta AI és a Qwen esetén illessze be az alábbi szöveget. Előfordulhat, hogy be kell jelentkeznie. Vesse össze a választ a dokumentációval.",
@@ -152,7 +152,7 @@
     },
     {
       "title": "Adjon meg egy képet",
-      "text": "Adjon át egy fájlt a `scan()`, vagy egy kameraképet a `scan_frame()` függvénynek."
+      "text": "Adjon át egy fájlt a `scan()`, illetve egy kameraképet a `scan_frame()` függvénynek."
     },
     {
       "title": "Olvassa el a jelentést",

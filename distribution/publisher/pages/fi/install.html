@@ -31,7 +31,7 @@ opasta selittää valitsimet: <a href="https://qrcode-ai.com/fi-FI/qr-koodinluki
 komentoriviltä</a> ja <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/cli">viivakoodien lukeminen
 komentoriviltä</a>.</p>
 
-<h3 id="first-scan">Kokeile asennusta yhteen kuvaan</h3>
+<h3 id="first-scan">Testaa asennus yhdellä kuvalla</h3>
 <p>Lataamassasi kuvassa on paketti, jonka etiketissä on kaksi koodia. Komennon loppuosa <code>jq</code> jättää
 jäljelle vain kunkin koodin muodon ja tekstin.</p>
 <pre tabindex="0" aria-label="Komennot, jotka lukevat kuvan paketista, ja niiden tulos"><code>curl -fLO {{parcel.original}}
@@ -47,7 +47,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 </figure>
 
 <h2 id="containers">Konttikuvat</h2>
-<p>Konttikuva suorittaa <code>qrscan</code>-komennon Linux AMD64- ja ARM64-koneilla ilman muuta asennusta.
+<p>Konttikuva suorittaa <code>qrscan</code>-komennon Linuxin AMD64- ja ARM64-koneilla ilman muuta asennusta.
 Kaikissa kolmessa osoitteessa on sama konttikuva, joten valitse rekisteri, jota palvelimesi jo käyttävät.
 Sivut ovat englanniksi.</p>
 <ul class="packages">

@@ -13,7 +13,7 @@
     },
     "concert": {
       "label": "Koncert",
-      "alt": "Uramljen koncertni plakat na plavom zidu, osvetljen lampom: bledi ružičasto-zlatni mesec među debelim potezima boje u malini, narandžastoj, ljubičastoj i petrolej plavoj, ime Ondaluna i veliki QR kod za karte. Desno je večernje dvorište sa vinovom lozom, nizom sijalica, dugim stolovima i muškatlama.",
+      "alt": "Uramljen koncertni plakat na plavom zidu, osvetljen lampom: bledi ružičasto-zlatni mesec među debelim potezima malinaste, narandžaste, ljubičaste i petrolej plave boje, ime Ondaluna i veliki QR kod za karte. Desno je večernje dvorište sa vinovom lozom, nizom sijalica, dugim stolovima i muškatlama.",
       "holds": "Koncertni plakat u dvorištu ispod vinove loze. QR kod pored natpisa „Karte ovde“ otvara sajt QR Code AI."
     },
     "drink": {
@@ -73,7 +73,7 @@
   "error_other": "Ova slika ne može da se pročita.",
   "marked_alt": "Otpremljena slika na kojoj je svaki kod obeležen i numerisan",
   "marked_caption": "Svaki kod je obeležen tamo gde je pronađen.",
-  "no_preview": "Ova slika ovde nema pregled, ali je izveštaj ispod potpun.",
+  "no_preview": "Ova slika ovde ne može da se prikaže, ali je izveštaj ispod potpun.",
   "formats": {
     "qr_code": "QR kod",
     "micro_qr_code": "Micro QR",
@@ -135,7 +135,7 @@
   "budget": "Vremensko ograničenje u milisekundama",
   "budget_help": "Sa vrednošću 0 skeniranje ide do kraja.",
   "samples_only": "Ova stranica skenira samo svoje fotografije. Za svoju sliku otvorite [onlajn QR skener](https://qrcode-ai.com/sr-RS/skener-qr-koda) ili [onlajn čitač bar-kodova](https://qrcode-ai.com/sr-RS/barkod-skener) ili [pokrenite aplikaciju na svom računaru](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (na engleskom).",
-  "note": "[QR Code & Barcode Scanner](repository) {version} radi na računaru koji isporučuje ovu stranicu. Slika se čita u memoriji, a aplikacija ništa ne čuva. Na Streamlit Community Cloud to je Streamlit server u Sjedinjenim Državama, a Streamlit beleži statistiku korišćenja stranice.",
+  "note": "[QR Code & Barcode Scanner](repository) {version} radi na računaru koji isporučuje ovu stranicu. Slika se čita u memoriji, a aplikacija ništa ne čuva. Na platformi Streamlit Community Cloud to je Streamlit server u Sjedinjenim Državama, a Streamlit beleži statistiku korišćenja stranice.",
   "banner_alt": "Jedan mehanizam napisan u jeziku Rust čita QR kod sa koncertnog plakata, bar-kod EAN-13 sa limenke soka i kod Aztec sa karte za ukrcavanje, za Rust, Node.js, pregledač, Python, Go, PHP i komandnu liniju",
   "links_title": "Skenirajte kamerom ili napravite kod za probu",
   "links_camera": "Za skeniranje kamerom otvorite u pregledaču [QR skener](https://qrcode-ai.com/sr-RS/skener-qr-koda) ili [čitač bar-kodova](https://qrcode-ai.com/sr-RS/barkod-skener). Na telefonu koristite [aplikaciju za skeniranje QR kodova](https://qrcode-ai.com/sr-RS/skener-qr-koda/app) ili [aplikaciju za skeniranje bar-kodova](https://qrcode-ai.com/sr-RS/barkod-skener/app).",
