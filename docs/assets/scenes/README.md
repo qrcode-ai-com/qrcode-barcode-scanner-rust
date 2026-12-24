@@ -103,6 +103,7 @@ The parcel, the poster, the cafe card and the market table also exist in the lan
 | European Portuguese | [`pt-pt/`](pt-pt/) | ![A deep blue parcel of tangerines and almonds, with its label in European Portuguese](pt-pt/parcel-thumb.webp) |
 | Canadian French | [`fr-ca/`](fr-ca/) | ![A moss green parcel of bilberries and lingonberries, with its label in Canadian French](fr-ca/parcel-thumb.webp) |
 | Traditional Chinese for Hong Kong | [`zh-hk/`](zh-hk/) | ![A sage green parcel of persimmons and tea, with its label in Traditional Chinese for Hong Kong](zh-hk/parcel-thumb.webp) |
+| Tamil | [`ta/`](ta/) | ![A pink parcel of tea and spices, with its label in Tamil](ta/parcel-thumb.webp) |
 
 Each folder has its own `scenes.json`, with the title and the alternative text in that language. The [online demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) shows these photographs in each language.
 
