@@ -139,9 +139,21 @@ def commit_of(revision, root):
         raise Refused(f"{revision} is not a commit of this repository") from error
 
 
+@functools.lru_cache(maxsize=None)
+def committed(commit, path, root):
+    """The bytes of PATH at COMMIT. They never change, and the self-test stages one commit many times."""
+    return git("show", f"{commit}:{path}", root=root)
+
+
+@functools.lru_cache(maxsize=None)
+def committed_tree(commit, prefix, root):
+    """The files under PREFIX at COMMIT, read once for the same reason: copy the answer before a change."""
+    return tree(commit, prefix, root)
+
+
 def source_of(commit, root):
     """The files of distribution/publisher at COMMIT and its site.json."""
-    files = tree(commit, SOURCE, root)
+    files = dict(committed_tree(commit, SOURCE, root))
     try:
         config = json.loads(files["site.json"])
     except (KeyError, ValueError) as error:
@@ -188,7 +200,7 @@ def pictures_of_languages(config, files, commit, root):
             folder, _, file = origin.rpartition("/")
             if folder == SCENES or folder.startswith(f"{SCENES}/"):
                 if folder not in scenes:
-                    scenes[folder] = json.loads(git("show", f"{commit}:{folder}/scenes.json", root=root))["scenes"]
+                    scenes[folder] = json.loads(committed(commit, f"{folder}/scenes.json", root))["scenes"]
                 codes = next((scene["codes"] for scene in scenes[folder]
                               if file in (scene["image"]["file"], scene["thumbnail"]["file"])), [])
             else:
@@ -202,7 +214,7 @@ def originals(pictures, commit, root):
     files = {}
     for path, picture in sorted(pictures.items()):
         try:
-            original = git("show", f"{commit}:{picture['from']}", root=root)
+            original = committed(commit, picture["from"], root)
         except subprocess.CalledProcessError as error:
             raise Refused(f"{path} comes from {picture['from']}, which is not in this repository at {commit}") from error
         if "size" not in picture:
@@ -351,7 +363,7 @@ def skill_files(archive, skill, root):
     if "SKILL.md" not in files:
         raise Refused("the skill archive has no SKILL.md at its root")
     try:
-        released = tree(skill["revision"], skill["path"], root)
+        released = committed_tree(skill["revision"], skill["path"], root)
     except subprocess.CalledProcessError as error:
         raise Refused(f"the skill's release commit {skill['revision']} is not in this clone: fetch it") from error
     if files != released:
@@ -759,11 +771,17 @@ def exists(commit, path, root):
     return True
 
 
+@functools.lru_cache(maxsize=None)
+def integration_folders(commit, root):
+    """The folders under integrations/ at COMMIT."""
+    listing = git("ls-tree", "-d", "--name-only", commit, "integrations/", root=root).decode()
+    return frozenset(line.split("/", 1)[1] for line in listing.splitlines() if line.startswith("integrations/"))
+
+
 def check_integrations(parsed, config, commit, root):
     """Every folder under integrations/ is linked from the index and has a privacy note, or is a part."""
     covered, parts = config.get("integrations", {}), config.get("integration_parts", {})
-    listing = git("ls-tree", "-d", "--name-only", commit, "integrations/", root=root).decode()
-    folders = {line.split("/", 1)[1] for line in listing.splitlines() if line.startswith("integrations/")}
+    folders = integration_folders(commit, root)
     for folder in sorted(set(covered) & set(parts)):
         raise Refused(f"site.json names integrations/{folder} both as an integration and as a part")
     for folder in sorted(folders - set(covered) - set(parts)):
@@ -859,6 +877,7 @@ def check_translations(parsed, config):
                 raise Refused(f"{path} names {other} as a translation, which does not name it back")
 
 
+@functools.lru_cache(maxsize=1024)
 def left_in_english(page, kept=()):
     """The sentences of a parsed page in another language that are still in English, but the KEPT ones."""
     words = ENGLISH_WORDS - SHARED_WITH_ENGLISH.get(page.lang, set())
@@ -886,7 +905,7 @@ def check_language(page, definition, config):
             if region not in language["regions"]:
                 problems.append(f"the link {link} does not open the pages of {PRODUCT_SITE} in {language['name']}")
     if lang != ENGLISH:
-        problems += [f"left in English: {sentence!r}" for sentence in left_in_english(page, config.get("kept_in_english", ()))]
+        problems += [f"left in English: {sentence!r}" for sentence in left_in_english(page, tuple(config.get("kept_in_english", ())))]
     return problems
 
 
@@ -996,7 +1015,7 @@ def staged(revision, archive, root=ROOT):
         if path.startswith("mirror/"):
             files[".github/workflows/" + path[len("mirror/"):]] = data
     try:
-        files["LICENSE"] = git("show", f"{commit}:LICENSE", root=root)
+        files["LICENSE"] = committed(commit, "LICENSE", root)
     except subprocess.CalledProcessError as error:
         raise Refused(f"LICENSE is missing at {commit}") from error
     files[".nojekyll"] = b""
