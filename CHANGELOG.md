@@ -27,6 +27,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   of the tag `vX.Y.Z`. Its page gives `gem install qrcode-barcode-scanner`, and
   the first push names the account that owns the gem, as rubygems.org asks.
 
+### Fixed
+
+- **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
+  two pixels a module too.** The ring was read half a pixel off, which is half
+  a module at one pixel a module: its inner row took a part of its light from
+  the symbol itself. A code with four light modules around it could answer
+  `false`, and one with a single light module on a dark ground `true`. From
+  two pixels a module on, the ring stays where it was.
+
 ## 0.15.0 — 2026-12-26
 
 ### Added

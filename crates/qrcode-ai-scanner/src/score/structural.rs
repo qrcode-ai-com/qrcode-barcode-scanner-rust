@@ -111,6 +111,37 @@ fn quiet_zone_ok(sampler: &GridSampler<'_>, modules: i32) -> bool {
     total > 0 && light * 100 >= total * 80
 }
 
+/// The smallest module, in pixels, whose ring is read where rqrr's bounds put
+/// it: half a pixel off, a sample still takes its light from its own module.
+const LEAST_RING_PITCH: f32 = 2.0;
+
+/// The grid bounds the ring is read from. rqrr anchors its grid at the index
+/// of a pixel, and the center of a module lies half a pixel back from there
+/// along the symbol's own first row and first column: ½((1, 1) − û − v̂) pixels
+/// put the anchor on the symbol's corner (`engine::occurrence`), less the half
+/// pixel between an edge and a center. Under two pixels a module, the inner
+/// row of the ring would take a part of its light from the symbol's own edge.
+/// `None`: degenerate bounds.
+#[expect(
+    clippy::cast_precision_loss,
+    reason = "a QR symbol has at most 177 modules a side, exact in f32"
+)]
+fn ring_bounds(bounds: [Point; 4], modules: u32) -> Option<[Point; 4]> {
+    let from_first = |to: Point| {
+        let (dx, dy) = (to.x - bounds[0].x, to.y - bounds[0].y);
+        let length = dx.hypot(dy);
+        (length.is_finite() && length > f32::EPSILON).then(|| (dx / length, dy / length, length))
+    };
+    let (row, column) = (from_first(bounds[1])?, from_first(bounds[3])?);
+    if row.2.min(column.2) >= LEAST_RING_PITCH * modules as f32 {
+        return Some(bounds);
+    }
+    Some(bounds.map(|p| Point {
+        x: p.x - f32::midpoint(row.0, column.0),
+        y: p.y - f32::midpoint(row.1, column.1),
+    }))
+}
+
 /// Run the structural checks. `None` when geometry is unusable.
 pub(crate) fn check(img: &LumaImage, corners: [Point; 4], version: u8) -> Option<StructuralReport> {
     let modules = u32::from(version) * 4 + 17;
@@ -123,9 +154,10 @@ pub(crate) fn check(img: &LumaImage, corners: [Point; 4], version: u8) -> Option
         finder_score(&sampler, n - 7, 0), // top-right
         finder_score(&sampler, 0, n - 7), // bottom-left
     ];
+    let around = GridSampler::new(img, ring_bounds(corners, modules)?, modules)?;
     Some(StructuralReport {
         finder_integrity,
-        quiet_zone_ok: quiet_zone_ok(&sampler, n),
+        quiet_zone_ok: quiet_zone_ok(&around, n),
     })
 }
 
@@ -330,6 +362,132 @@ mod tests {
             (score - 1.0).abs() < f32::EPSILON,
             "mean threshold 96 must split 90-dark from 110-light: {score}"
         );
+    }
+
+    /// A symbol of `scale` pixels a module on a light card that keeps `margin`
+    /// modules around it, on a dark ground, turned by `turn` quarter turns,
+    /// and the corners and version the ladder finds there.
+    fn on_a_card(
+        text: &str,
+        scale: u32,
+        margin: u32,
+        turn: u32,
+    ) -> Option<(LumaImage, [Point; 4], u8)> {
+        use crate::input::{ImageInput, Limits};
+        use crate::ladder::{self, CancelToken, ScanConfig};
+        use crate::transform::normalize;
+        let code = qrcode::QrCode::with_error_correction_level(text, qrcode::EcLevel::M).unwrap();
+        let (side, dark) = (code.width() as u32, code.to_colors());
+        let across = (side + 2 * margin + 12) * scale;
+        let drawn = image::GrayImage::from_fn(across, across, |x, y| {
+            let on_card = |at: u32| {
+                (at / scale)
+                    .checked_sub(6)
+                    .filter(|m| *m < side + 2 * margin)
+            };
+            let Some((column, row)) = on_card(x).zip(on_card(y)) else {
+                return image::Luma([20]);
+            };
+            let module = column
+                .checked_sub(margin)
+                .zip(row.checked_sub(margin))
+                .filter(|(c, r)| *c < side && *r < side)
+                .map(|(c, r)| dark[(r * side + c) as usize]);
+            image::Luma([if module == Some(qrcode::Color::Dark) {
+                20
+            } else {
+                255
+            }])
+        });
+        let drawn = match turn {
+            1 => image::imageops::rotate90(&drawn),
+            2 => image::imageops::rotate180(&drawn),
+            3 => image::imageops::rotate270(&drawn),
+            _ => drawn,
+        };
+        let mut file = Vec::new();
+        drawn
+            .write_to(
+                &mut std::io::Cursor::new(&mut file),
+                image::ImageFormat::Png,
+            )
+            .unwrap();
+        let planes = normalize(&ImageInput::encoded(&file), &Limits::default()).unwrap();
+        let outcome = ladder::run(&planes, &ScanConfig::full(), &CancelToken::new(), None).unwrap();
+        let read = outcome.merged.first()?;
+        Some((planes.luma.clone(), read.corners?, read.version?))
+    }
+
+    /// The ring is read at its own place whatever the size and the turn: a
+    /// card of four modules is a quiet zone, and one of a module is not.
+    #[test]
+    fn a_ring_is_read_beside_the_symbol_at_one_pixel_a_module_too() {
+        let mut measured = [0; 2];
+        for text in [
+            "https://example.com/menu",
+            "https://example.com/01/09506000134352",
+            "https://example.com/a/longer/address?of=a-page&in=a-book&at=the-end",
+            "structural pin",
+        ] {
+            for scale in [1, 2, 3, 6] {
+                for turn in 0..4 {
+                    for (counted, margin) in measured.iter_mut().zip([4, 1]) {
+                        let Some((luma, corners, version)) = on_a_card(text, scale, margin, turn)
+                        else {
+                            continue;
+                        };
+                        *counted += 1;
+                        assert_eq!(
+                            check(&luma, corners, version).unwrap().quiet_zone_ok,
+                            margin == 4,
+                            "{text}: {margin} modules at {scale} px, {turn} quarter turns"
+                        );
+                    }
+                }
+            }
+        }
+        assert_eq!(measured, [64, 64], "of 64 symbols of each margin");
+    }
+
+    /// From two pixels a module on, the ring is read where it was: a line that
+    /// starts in the middle of a module of the margin is still seen.
+    #[test]
+    fn from_two_pixels_a_module_on_the_ring_stays_where_it_was() {
+        let square = |side: f32| {
+            [
+                (3.0, 5.0),
+                (side, 5.0),
+                (side, side + 2.0),
+                (3.0, side + 2.0),
+            ]
+            .map(|(x, y)| Point { x, y })
+        };
+        let wide = square(3.0 + 2.0 * 21.0);
+        assert_eq!(ring_bounds(wide, 21), Some(wide));
+        let narrow = square(3.0 + 1.9 * 21.0);
+        assert_eq!(
+            ring_bounds(narrow, 21),
+            Some(narrow.map(|p| Point {
+                x: p.x - 0.5,
+                y: p.y - 0.5
+            }))
+        );
+        assert_eq!(ring_bounds([Point { x: 1.0, y: 1.0 }; 4], 21), None);
+
+        let (luma, corners, version) = decoded_clean();
+        // Eight pixels a module: a line of half a module, half a module away.
+        let (first, last) = (corners[0].x as u32, corners[1].x as u32);
+        let mut data = luma.data().to_vec();
+        for y in 0..luma.height() {
+            for x in 0..luma.width() {
+                let out = |at: u32| first.saturating_sub(at).max((at + 1).saturating_sub(last));
+                if (5..=8).contains(&out(x).max(out(y))) {
+                    data[(y * luma.width() + x) as usize] = 0;
+                }
+            }
+        }
+        let framed = LumaImage::new(data, luma.width(), luma.height());
+        assert!(!check(&framed, corners, version).unwrap().quiet_zone_ok);
     }
 
     #[test]
