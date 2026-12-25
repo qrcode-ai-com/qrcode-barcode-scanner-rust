@@ -8,7 +8,7 @@
   "samples": {
     "parcel": {
       "label": "Paketti",
-      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaaleanvioletilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
+      "alt": "Sammalenvihreä paketti ylhäältä nähtynä vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaaleanvioletilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
       "holds": "Mustikka- ja puolukkapaketin osoitelappu. QR-koodi avaa QR Code AI:n sivuston, ja viivakoodissa on varastonumero."
     },
     "concert": {
@@ -43,7 +43,7 @@
     },
     "market": {
       "label": "Tori",
-      "alt": "Taivaansininen toripöytä ylhäältä kuvattuna: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
+      "alt": "Taivaansininen toripöytä ylhäältä nähtynä: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
       "holds": "Viisi koodia yhdessä kuvassa: hintalapussa, kyltissä, laatikon kortissa ja kuitissa."
     },
     "coffee-without-code": {

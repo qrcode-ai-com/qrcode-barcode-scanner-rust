@@ -65,7 +65,7 @@ Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/tr/market.jpg"><img src="../assets/scenes/tr/market.jpg" alt="Yukarıdan çekilmiş bir pazar tezgâhı: domates, yeşil biber, biberiye, üç etiket ve bir fiş. Üzerlerinde toplam beş kod var" width="100%"></a>
+      <a href="../assets/scenes/tr/market.jpg"><img src="../assets/scenes/tr/market.jpg" alt="Yukarıdan görünen bir pazar tezgâhı: domates, yeşil biber, biberiye, üç etiket ve bir fiş. Üzerlerinde toplam beş kod var" width="100%"></a>
       <p><b>Aynı anda birden çok kod</b><br>Üç etiket ve bir kasa fişi, beş kod, beş biçim:</p>
       <p>QR kod: <code>https://qrcode-ai.com/tr-TR</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>KASA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>TRY 520,00</code>, yani “520 lira”</p>
     </td>

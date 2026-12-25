@@ -67,7 +67,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/zh-tw/market.jpg"><img src="../assets/scenes/zh-tw/market.jpg" alt="從上方拍攝的市場攤位：橘子、大白菜、青蔥、三張標籤與一張收據，上面共印有五個碼" width="100%"></a>
+      <a href="../assets/scenes/zh-tw/market.jpg"><img src="../assets/scenes/zh-tw/market.jpg" alt="從上方俯視的市場攤位：橘子、大白菜、青蔥、三張標籤與一張收據，上面共印有五個碼" width="100%"></a>
       <p><b>一次讀取多個碼</b><br>三張標籤加一張收據，五個碼，五種格式：</p>
       <p>QR Code：<code>https://qrcode-ai.com/zh-TW</code><br>EAN-13：<code>2400612002405</code><br>Data Matrix：<code>XIANG-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>TWD 320</code>，意思是「320 元」</p>
     </td>

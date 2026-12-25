@@ -8,7 +8,7 @@
   "samples": {
     "parcel": {
       "label": "Paket",
-      "alt": "Žuti paket snimljen odozgo na izlizanom stolu iste boje: na beloj nalepnici su tamnoplavi QR kod na svetloplavoj podlozi i širok bar-kod. Okolo su orasi, tegla meda sa drvenom kašikom, komad saća i zreo suncokret sa prugastim semenkama.",
+      "alt": "Žuti paket viđen odozgo na izlizanom stolu iste boje: na beloj nalepnici su tamnoplavi QR kod na svetloplavoj podlozi i širok bar-kod. Okolo su orasi, tegla meda sa drvenom kašikom, komad saća i zreo suncokret sa prugastim semenkama.",
       "holds": "Nalepnica paketa sa medom i orasima. QR kod otvara sajt QR Code AI, a u bar-kodu je magacinski broj."
     },
     "concert": {
@@ -43,7 +43,7 @@
     },
     "market": {
       "label": "Pijaca",
-      "alt": "Smaragdni stolnjak na pijaci, snimljen odozgo: crvene paprike, paradajz, beli sir, grožđe, orasi, semenke suncokreta i crveni luk oko pet kodova. Bar-kod na nalepnici za grožđe, QR kod na tablici „Danas ajvar“, Data Matrix na narandžastoj kartici za semenke, drugi bar-kod i Aztec kod na računu od 970 dinara.",
+      "alt": "Smaragdni stolnjak na pijaci, viđen odozgo: crvene paprike, paradajz, beli sir, grožđe, orasi, semenke suncokreta i crveni luk oko pet kodova. Bar-kod na nalepnici za grožđe, QR kod na tablici „Danas ajvar“, Data Matrix na narandžastoj kartici za semenke, drugi bar-kod i Aztec kod na računu od 970 dinara.",
       "holds": "Pet kodova na jednoj slici: nalepnica sa cenom, tablica, kartica sa gajbe i račun."
     },
     "coffee-without-code": {

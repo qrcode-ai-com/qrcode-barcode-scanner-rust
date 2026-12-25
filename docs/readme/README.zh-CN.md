@@ -67,7 +67,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/zh-cn/market.jpg"><img src="../assets/scenes/zh-cn/market.jpg" alt="俯拍的集市摊位：橘子、大白菜、小葱、三张标签和一张小票，上面一共印着五个码" width="100%"></a>
+      <a href="../assets/scenes/zh-cn/market.jpg"><img src="../assets/scenes/zh-cn/market.jpg" alt="从上方俯视的集市摊位：橘子、大白菜、小葱、三张标签和一张小票，上面一共印着五个码" width="100%"></a>
       <p><b>一次读取多个码</b><br>三张标签加一张小票，五个码，五种格式：</p>
       <p>二维码：<code>https://qrcode-ai.com/zh-CN</code><br>EAN-13：<code>2400612002405</code><br>Data Matrix：<code>XIANG-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>CNY 45.00</code>，意思是“45.00 元”</p>
     </td>

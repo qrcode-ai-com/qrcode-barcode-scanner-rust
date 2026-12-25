@@ -4,7 +4,7 @@
     {
       "name": "parcel",
       "title": "Marjalaatikko valmiina lähetettäväksi",
-      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaaleanvioletilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
+      "alt": "Sammalenvihreä paketti ylhäältä nähtynä vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaaleanvioletilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
       "dominant_color": "#71764a",
       "score": 76,
       "grade": "good",
@@ -176,7 +176,7 @@
     {
       "name": "market",
       "title": "Viisi koodia taivaansinisellä toripöydällä",
-      "alt": "Taivaansininen toripöytä ylhäältä kuvattuna: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
+      "alt": "Taivaansininen toripöytä ylhäältä nähtynä: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
       "dominant_color": "#5cb5e0",
       "score": 75,
       "grade": "good",

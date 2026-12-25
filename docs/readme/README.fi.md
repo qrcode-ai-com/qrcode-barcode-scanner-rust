@@ -65,7 +65,7 @@ Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/fi/market.jpg"><img src="../assets/scenes/fi/market.jpg" alt="Toripöytä ylhäältä kuvattuna: mansikoita, tilliä, uusia perunoita, kolme lappua ja kuitti, joihin on painettu yhteensä viisi koodia" width="100%"></a>
+      <a href="../assets/scenes/fi/market.jpg"><img src="../assets/scenes/fi/market.jpg" alt="Toripöytä ylhäältä nähtynä: mansikoita, tilliä, uusia perunoita, kolme lappua ja kuitti, joihin on painettu yhteensä viisi koodia" width="100%"></a>
       <p><b>Monta koodia kerralla</b><br>Kolme lappua ja kuitti, viisi koodia, viisi muotoa:</p>
       <p>QR-koodi: <code>https://qrcode-ai.com/fi-FI</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>LAATIKKO-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 24,00</code> eli 24 euroa</p>
     </td>

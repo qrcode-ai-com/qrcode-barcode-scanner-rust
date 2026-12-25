@@ -65,7 +65,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/ja/market.jpg"><img src="../assets/scenes/ja/market.jpg" alt="真上から撮った朝市のテーブル。なす、大葉、みょうがのそばに3枚の札と1枚のレシートがあり、5つのコードが印刷されている" width="100%"></a>
+      <a href="../assets/scenes/ja/market.jpg"><img src="../assets/scenes/ja/market.jpg" alt="真上から見た朝市のテーブル。なす、大葉、みょうがのそばに3枚の札と1枚のレシートがあり、5つのコードが印刷されている" width="100%"></a>
       <p><b>複数のコードを一度に</b><br>札が3枚、レシートが1枚。種類の違う5つのコードをまとめて読み取ります。</p>
       <p>QRコード：<code>https://qrcode-ai.com/ja-JP</code><br>EAN-13（JAN）：<code>2400612002405</code><br>Data Matrix：<code>HAKO-07</code><br>Code 128：<code>48120612</code><br>Aztec：<code>JPY 1930</code></p>
     </td>

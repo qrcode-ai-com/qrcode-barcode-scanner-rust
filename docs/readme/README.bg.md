@@ -65,7 +65,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="../assets/scenes/bg/market.jpg"><img src="../assets/scenes/bg/market.jpg" alt="Пазарна маса, снимана отгоре: грозде, чушки, сирене, три етикета и касова бележка с общо пет отпечатани кода" width="100%"></a>
+      <a href="../assets/scenes/bg/market.jpg"><img src="../assets/scenes/bg/market.jpg" alt="Пазарна маса, видяна отгоре: грозде, чушки, сирене, три етикета и касова бележка с общо пет отпечатани кода" width="100%"></a>
       <p><b>Няколко кода наведнъж</b><br>Три етикета и касова бележка, пет кода, пет формата:</p>
       <p>QR код: <code>https://qrcode-ai.com/bg-BG</code><br>EAN-13: <code>2400612002405</code><br>Data Matrix: <code>SHTAYGA-07</code><br>Code 128: <code>48120612</code><br>Aztec: <code>EUR 14,00</code>, тоест 14 евро</p>
     </td>
