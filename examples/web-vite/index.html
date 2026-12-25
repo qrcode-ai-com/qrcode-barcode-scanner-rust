@@ -169,7 +169,7 @@
 <div class="reading">
   <section aria-labelledby="how-title">
     <h2 id="how-title">{{how.title}}</h2>
-    <ol class="steps">
+    <ol class="steps" tabindex="0" aria-labelledby="how-title">
       <li>
         <div class="scene fan" aria-hidden="true"><img src="{{photos.museum.small}}" alt="" width="480" height="320" loading="lazy"><img src="{{photos.drink.small}}" alt="" width="480" height="320" loading="lazy"><img src="{{photos.concert.small}}" alt="" width="480" height="320" loading="lazy"></div>
         <h3>{{how.giveTitle}}</h3><p>{{how.give}}</p></li>
@@ -251,8 +251,8 @@
     </div>
     <details class="fold" open>
       <summary>{{add.fold}}</summary>
-      <div class="code"><p><span>{{add.terminal}}</span><button type="button" class="button copy" data-copy="install">{{script.copy}}</button></p><pre id="install"><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></pre></div>
-      <div class="code"><p><span>JavaScript</span><button type="button" class="button copy" data-copy="snippet">{{script.copy}}</button></p><pre id="snippet"><code><i>import</i> { createScannerLoader } <i>from</i> <b>'@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto'</b>;
+      <div class="code"><p><span>{{add.terminal}}</span><button type="button" class="button copy" data-copy="install">{{script.copy}}</button></p><pre id="install" tabindex="0" role="region" aria-label="{{add.terminal}}"><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></pre></div>
+      <div class="code"><p><span>JavaScript</span><button type="button" class="button copy" data-copy="snippet">{{script.copy}}</button></p><pre id="snippet" tabindex="0" role="region" aria-label="JavaScript"><code><i>import</i> { createScannerLoader } <i>from</i> <b>'@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto'</b>;
 <i>const</i> scanner = <i>await</i> createScannerLoader()();
 <i>const</i> { detections } = scanner.scan_image(<i>new</i> Uint8Array(<i>await</i> file.arrayBuffer()), <b>'full'</b>);
 <i>for</i> (<i>const</i> { symbology, content } <i>of</i> detections) console.log(symbology, content.text);</code></pre></div>
@@ -319,7 +319,7 @@ code128 {{photos.parcel.codes.1}}</code></pre>
     <details>
       <summary>{{ask.copy}}</summary>
       <p class="muted">{{ask.select}}</p>
-      <pre class="prompt">{{> prompt}}</pre>
+      <pre class="prompt" tabindex="0" role="region" aria-label="{{ask.copy}}">{{> prompt}}</pre>
     </details>
   </section>
 

@@ -292,7 +292,13 @@ legend { float: left; float: inline-start; padding: 0; font-weight: 650; }
 .segments span { display: block; padding: 0.3125rem 0.9375rem 0.4375rem; text-align: center; border-radius: 0.6875rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.4; }
 .segments small { display: block; font: 0.75rem/1.2 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; opacity: 0.86; }
 .segments input:checked + span { background: var(--press); color: #ffffff; }
+.segments input:checked + span small { opacity: 1; }
 .segments input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+/* The high contrast themes of Windows drop backgrounds and shadows: the chosen mode and picture keep a mark. */
+@media (forced-colors: active) {
+  .segments input:checked + span { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .picture[aria-pressed="true"] img { outline: 3px solid Highlight; outline-offset: 2px; }
+}
 
 details { border-top: 1px solid var(--line); }
 /* A part that is folded on a phone only: a wide window shows it whole, without its line to press. */

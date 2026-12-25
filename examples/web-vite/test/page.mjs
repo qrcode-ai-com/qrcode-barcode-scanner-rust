@@ -11,6 +11,8 @@
 //   4. Each picture has its size and its alternative text; those under the scanner load late.
 //   5. The formats section shows codes that the scanner reads in those pictures.
 //   6. What is long is folded on a phone and whole in a wide window.
+//   7. The keyboard reaches each part that scrolls sideways, and the chosen reading mode is readable
+//      in both themes and marked in a high contrast theme.
 // This is the English page: languages.mjs opens the page in every language.
 // It writes preview.png, preview-dark.png and social-card.jpg to OUT_DIR: the pictures of the README and
 // the one a shared link shows. Run it from a project that installed Playwright.
@@ -63,6 +65,26 @@ try {
     });
     const outside = requests.filter((address) => !/^(blob|data):/.test(address) && !address.startsWith(new URL(url).origin));
     check(read.state === 'result' && outside.length === 0, `${colorScheme}: the whole page asks nothing of another site (${outside.join(' ') || 'nothing'})`);
+    const contrast = await page.evaluate(() => {
+      const small = document.querySelector('.segments input:checked + span small');
+      const numbers = (colour) => colour.match(/[\d.]+/g).map(Number);
+      const light = (colour) => colour.map((value) => value / 255).map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
+        .reduce((sum, value, at) => sum + value * [0.2126, 0.7152, 0.0722][at], 0);
+      const back = numbers(getComputedStyle(small.parentElement).backgroundColor);
+      const { color, opacity } = getComputedStyle(small);
+      const text = numbers(color).map((value, at) => value * opacity + back[at] * (1 - opacity));
+      const [high, low] = [light(text), light(back)].sort((a, b) => b - a);
+      return (high + 0.05) / (low + 0.05);
+    });
+    check(contrast >= 4.5, `${colorScheme}: the name of the chosen reading mode is readable, ${contrast.toFixed(2)} to 1`);
+    await page.emulateMedia({ colorScheme, forcedColors: 'active' });
+    const marked = await page.evaluate(() => {
+      const text = (selector) => getComputedStyle(document.querySelector(selector)).color;
+      const ring = (selector) => getComputedStyle(document.querySelector(selector)).outlineStyle;
+      return [text('.segments input:checked + span') !== text('.segments input:not(:checked) + span'),
+        ring('.picture[aria-pressed="true"] img') !== ring('.picture[aria-pressed="false"] img')];
+    });
+    check(marked.every(Boolean), `${colorScheme}: a high contrast theme shows the chosen reading mode and picture (${marked})`);
     await context.close();
   }
 
@@ -147,6 +169,10 @@ try {
         await page.click('details.fold > summary >> nth=0');
         check(await page.isVisible('#snippet'), 'a folded part opens');
       }
+      const unreached = await page.evaluate(() => [...document.querySelectorAll('ol, pre')].filter((node) => node.clientWidth > 0
+        && (node.scrollWidth > node.clientWidth + 1 || node.scrollHeight > node.clientHeight + 1) && ['auto', 'scroll'].includes(getComputedStyle(node).overflowX)
+        && node.tabIndex < 0 && node.querySelector('a, button') === null).map((node) => `${node.localName}.${node.className || node.id}`));
+      check(unreached.length === 0, `${width} px wide: the keyboard reaches each part that scrolls (${unreached.join(' ') || 'all'})`);
       await context.close();
     }
   }
