@@ -86,7 +86,9 @@ reading "NO" on valid product output is the documented trap.
   decodes of its symbology alone per read, each over a strip of at most 32
   rows of the attempt's image and ended at its first matching read; in one
   pass over an image, of at most eight refused contents of a symbology,
-  07-pipeline.md § Acceptance rule 3). The end-of-walk pass may run after the deadline (at most
+  a short one up to three times), and the rows read past a refused linear
+  read (the 32nd one of a pass over an image ends them, 07-pipeline.md
+  § Acceptance rule 3). The end-of-walk pass may run after the deadline (at most
   4 error corrections, no sampling) so that a refusal stays a refusal;
   cancellation is checked before it, before every confirmation decode and
   before every second line.

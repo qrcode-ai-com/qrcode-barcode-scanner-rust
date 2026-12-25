@@ -65,9 +65,9 @@ macro adds to it (`rxing-one-d-proc-derive`), as published in
 `qrcode-ai-rxing` 0.10.1. The readers of each row stay the dependency's.
 Two local modifications are documented at the top of the file:
 
-1. a read the caller refuses does not end the loop: the same row is read
-   again without that format, then the next rows are, so a false read does
-   not hide the symbol another row reads;
+1. a read the caller refuses does not end the loop, up to a count of them:
+   the same row is read again without that format, then the next rows are,
+   so a false read does not hide the symbol another row reads;
 2. a Codabar or a Telepen read says where its bars start and end on the row,
    which upstream counts from the row's first light pixel.
 

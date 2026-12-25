@@ -1,5 +1,5 @@
-//! The digits of an EAN-13, a UPC-A or an EAN-8, asked of the light of the
-//! row that read them (07-pipeline § Acceptance, rule 3).
+//! The digits of an EAN-13, a UPC-A, an EAN-8 or a UPC-E, asked of the light
+//! of the row that read them (07-pipeline § Acceptance, rule 3).
 //!
 //! A reader takes the widths of the bars and of the spaces of a row, in
 //! whole pixels, and gives the digit whose four widths lie nearest. The
@@ -20,6 +20,12 @@
 //! half ([`CLEARLY`]) of the light the number read leaves unexplained, the
 //! read is refused. It is never replaced: the row says the number read is
 //! wrong, not that the other one is right.
+//!
+//! The two short symbols are also asked whether the row holds one at all
+//! ([`FOREIGN`]): the bars of a longer symbol, or of a `DataBar`, can give
+//! eight digits with a right check digit, and every row of it gives them.
+
+use crate::report::Symbology;
 
 /// The other number must leave less than this share of the light that the
 /// number read leaves unexplained. Measured on 6,030 true reads of synthetic
@@ -32,12 +38,15 @@ const CLEARLY: f64 = 0.5;
 /// number read and nothing else is asked.
 const SETTLED: f64 = 0.01;
 
-/// Over this share of its variation left unexplained, a row holds no EAN-8.
-/// The middle of a longer symbol, an EAN-13 or a UPC-A crossed at a slant,
-/// can give eight digits with a right check digit: a reader forgives each
-/// width a third of a module, and the widths of eight digits read there lie
-/// that far from any drawn ones.
-const FOREIGN: f64 = 0.6;
+/// Over this share of its variation left unexplained, a row holds no EAN-8
+/// and no UPC-E. The middle of a longer symbol, an EAN-13 or a UPC-A crossed
+/// at a slant, can give eight digits with a right check digit, and so can the
+/// bars of a `DataBar`: a reader forgives each width a third of a module, and
+/// the widths of eight digits read there lie that far from any drawn ones.
+/// Read on 36,000 drawn pictures of `DataBar` symbols, such digits left 0.35
+/// of the variation or more; those of a drawn or photographed symbol lose
+/// none of their reads at 0.2.
+const FOREIGN: f64 = 0.3;
 
 /// The light and dark modules of the digits 0 to 9 left of the middle guard,
 /// odd parity (set A), the first module on the high bit. Set C is their
@@ -52,6 +61,14 @@ const SET_A: [u8; 10] = [
 const FIRST_DIGIT: [u8; 10] = [
     0b00_0000, 0b00_1011, 0b00_1101, 0b00_1110, 0b01_0011, 0b01_1001, 0b01_1100, 0b01_0101,
     0b01_0110, 0b01_1010,
+];
+
+/// The check digit of a UPC-E, as the sets of its six digits when its first
+/// digit is 0: a bit for each, the first on the high one, set for set B. For
+/// a first digit 1 the two sets change places.
+const CHECK_DIGIT: [u8; 10] = [
+    0b11_1000, 0b11_0100, 0b11_0010, 0b11_0001, 0b10_1100, 0b10_0110, 0b10_0011, 0b10_1010,
+    0b10_1001, 0b10_0101,
 ];
 
 /// Modules of a digit.
@@ -90,7 +107,12 @@ impl Set {
 /// modules start and the sets it may be drawn in.
 struct Layout {
     places: Vec<(usize, &'static [Set])>,
+    /// The dark modules of its guards.
+    guards: Vec<usize>,
     modules: usize,
+    /// Where the second point of a read lies, in modules: the middle of the
+    /// end pattern.
+    end: f64,
 }
 
 impl Layout {
@@ -98,28 +120,38 @@ impl Layout {
     /// ones drawn in `left`.
     fn of(half: usize, left: &'static [Set]) -> Self {
         let right = 3 + half * DIGIT + 5;
+        let modules = right + half * DIGIT + 3;
+        #[expect(clippy::cast_precision_loss, reason = "at most 95 modules")]
+        let end = modules as f64 - 1.5;
         Self {
             places: (0..half)
                 .map(|i| (3 + i * DIGIT, left))
                 .chain((0..half).map(|i| (right + i * DIGIT, &[Set::C][..])))
                 .collect(),
-            modules: right + half * DIGIT + 3,
+            guards: vec![0, 2, right - 4, right - 2, modules - 3, modules - 1],
+            modules,
+            end,
+        }
+    }
+
+    /// A UPC-E: six digits after the start guard, and an end pattern of six
+    /// modules, three of them dark.
+    fn upce() -> Self {
+        Self {
+            places: (0..6)
+                .map(|i| (3 + i * DIGIT, &[Set::A, Set::B][..]))
+                .collect(),
+            guards: vec![0, 2, 46, 48, 50],
+            modules: 51,
+            end: 48.0,
         }
     }
 
     /// The modules of the symbol that carries `digits`, dark ones `true`.
     fn drawn(&self, digits: &[(Set, usize)]) -> Vec<bool> {
         let mut modules = vec![false; self.modules];
-        let middle = self.modules / 2;
-        for guard in [
-            0,
-            2,
-            middle - 1,
-            middle + 1,
-            self.modules - 3,
-            self.modules - 1,
-        ] {
-            modules[guard] = true;
+        for guard in &self.guards {
+            modules[*guard] = true;
         }
         for ((start, _), (set, digit)) in self.places.iter().zip(digits) {
             let pattern = set.modules(*digit);
@@ -131,14 +163,21 @@ impl Layout {
     }
 }
 
-/// The digits of `number` as they are drawn, and where: `None` when it is
-/// no number of 8, 12 or 13 digits.
-fn drawn_digits(number: &[u8]) -> Option<(Layout, Vec<(Set, usize)>)> {
+/// The digits of `number` as `symbology` draws them, and where: `None` when
+/// it is no number of the 8, 12 or 13 digits it holds.
+fn drawn_digits(symbology: Symbology, number: &[u8]) -> Option<(Layout, Vec<(Set, usize)>)> {
     let digits = number
         .iter()
         .map(|c| c.is_ascii_digit().then(|| usize::from(c - b'0')))
         .collect::<Option<Vec<usize>>>()?;
     let (first, rest) = match digits.len() {
+        8 if symbology == Symbology::UpcE => {
+            let sets = upce_sets(digits[0], digits[7])?;
+            return Some((
+                Layout::upce(),
+                sets.into_iter().zip(digits[1..7].iter().copied()).collect(),
+            ));
+        }
         8 => {
             let sets = [Set::A, Set::C].into_iter().flat_map(|set| [set; 4]);
             return Some((Layout::of(4, &[Set::A]), sets.zip(digits).collect()));
@@ -160,9 +199,45 @@ fn drawn_digits(number: &[u8]) -> Option<(Layout, Vec<(Set, usize)>)> {
     ))
 }
 
+/// The sets that draw the six digits of a UPC-E whose first digit is `first`
+/// and whose check digit is `check`; `None` for another first digit than 0
+/// and 1.
+fn upce_sets(first: usize, check: usize) -> Option<[Set; 6]> {
+    (first < 2).then(|| {
+        std::array::from_fn(|i| {
+            let set_b = usize::from(CHECK_DIGIT[check] >> (5 - i) & 1) != first;
+            if set_b { Set::B } else { Set::A }
+        })
+    })
+}
+
+/// Whether the six `digits` of a UPC-E are a number: their sets name a first
+/// digit and the check digit of the UPC-A they stand for.
+fn is_a_upce(digits: &[(Set, usize)]) -> bool {
+    let sets = |(first, check): &(usize, usize)| {
+        upce_sets(*first, *check)
+            .is_some_and(|sets| sets.iter().eq(digits.iter().map(|(set, _)| set)))
+    };
+    let Some((first, check)) = (0..2)
+        .flat_map(|first| (0..10).map(move |check| (first, check)))
+        .find(sets)
+    else {
+        return false;
+    };
+    let number: String = std::iter::once(first)
+        .chain(digits.iter().map(|(_, digit)| *digit))
+        .chain([check])
+        .map(|digit| char::from(b"0123456789"[digit]))
+        .collect();
+    crate::gs1::expand_upce_to_upca(&number).is_some_and(|upca| crate::gs1::check_digit_ok(&upca))
+}
+
 /// Whether `digits` are a number: the sets of its left half name a first
 /// digit, and its check digit is right.
 fn is_a_number(digits: &[(Set, usize)]) -> bool {
+    if digits.len() == 6 {
+        return is_a_upce(digits);
+    }
     let first = if digits.len() == 12 {
         let sets = digits[..6]
             .iter()
@@ -403,16 +478,21 @@ fn nearest(
 }
 
 /// Whether the light of the row that read `number` clearly says another one,
-/// or, for an EAN-8, none (module doc, [`FOREIGN`]). `row` holds the pixels
-/// of the row in the direction it was read, `start` and `end` the middles of
-/// its two guards. `false` for a number of no known layout, or a symbol
-/// under half a pixel a module: the row then says nothing of it.
-pub(crate) fn says_another_number(number: &[u8], row: &[u8], start: f32, end: f32) -> bool {
-    let Some((layout, own)) = drawn_digits(number) else {
+/// or, for an EAN-8 and a UPC-E, none (module doc, [`FOREIGN`]). `row` holds
+/// the pixels of the row in the direction it was read, `start` and `end` the
+/// middles of its two guards. `false` for a number of no known layout, or a
+/// symbol under half a pixel a module: the row then says nothing of it.
+pub(crate) fn says_another_number(
+    symbology: Symbology,
+    number: &[u8],
+    row: &[u8],
+    start: f32,
+    end: f32,
+) -> bool {
+    let Some((layout, own)) = drawn_digits(symbology, number) else {
         return false;
     };
-    #[expect(clippy::cast_precision_loss, reason = "at most 95 modules")]
-    let span = (layout.modules - 3) as f64;
+    let span = layout.end - 1.5;
     let module = f64::from(end - start) / span;
     if row.is_empty() || !module.is_finite() || module < 0.5 {
         return false;
@@ -441,7 +521,7 @@ pub(crate) fn says_another_number(number: &[u8], row: &[u8], start: f32, end: f3
     if left <= SETTLED * varies {
         return false;
     }
-    if own.len() == 8 && left > FOREIGN * varies {
+    if matches!(symbology, Symbology::Ean8 | Symbology::UpcE) && left > FOREIGN * varies {
         return true;
     }
     // where the modules lie is found from the whole number read, then from
@@ -482,15 +562,21 @@ mod tests {
 
     use super::*;
 
-    /// Two numbers with a right check digit that differ by three digits, a 2
-    /// and two 1s of the first an 8 and two 7s of the second.
-    const TWINS: (&str, &str) = ("3982597919071", "3988597979077");
+    /// Two numbers with a right check digit that differ by three digits: a 1 or
+    /// a 2 of the first is a 7 or an 8 of the second.
+    const TWINS: [(Symbology, &str, &str); 2] = [
+        (Symbology::Ean13, "3982597919071", "3988597979077"),
+        (Symbology::UpcE, "01113457", "07773457"),
+    ];
+
+    /// The pixels of a row, and the middles of its two guards.
+    type Drawn = (Vec<u8>, f32, f32);
 
     /// The pixels of a row across the symbol that carries `number`, 2.5 px a
     /// module between ten quiet ones, and where the middles of its guards
     /// lie: bars grown by `grown` modules on each side, light 220 on dark 40.
-    fn row(number: &[u8], grown: f64) -> (Vec<u8>, f32, f32) {
-        let (layout, own) = drawn_digits(number).expect("a number");
+    fn row(symbology: Symbology, number: &str, grown: f64) -> Drawn {
+        let (layout, own) = drawn_digits(symbology, number.as_bytes()).expect("a number");
         let modules = layout.drawn(&own);
         let count = u32::try_from(modules.len()).expect("few modules");
         let dark = |at: f64| {
@@ -522,51 +608,80 @@ mod tests {
             pixels.push((220.0 - 18.0 * ink).round() as u8);
             x += 1.0;
         }
-        #[expect(clippy::cast_precision_loss, reason = "at most 95 modules")]
-        let end = (count as f32 + 8.5) * 2.5;
+        #[expect(clippy::cast_possible_truncation, reason = "at most 95 modules")]
+        let end = (layout.end as f32 + 10.0) * 2.5;
         (pixels, 11.5 * 2.5, end)
+    }
+
+    /// Whether the row refuses `number`.
+    fn refuses(symbology: Symbology, number: &str, (pixels, start, end): &Drawn) -> bool {
+        says_another_number(symbology, number.as_bytes(), pixels, *start, *end)
     }
 
     #[test]
     fn grown_bars_say_the_number_drawn_and_not_its_twin() {
-        // three digits 1 and 2 of the first number read as 7 and 8 when bars
-        // are printed wide: both numbers have a right check digit
-        let (drawn, twin) = (TWINS.0.as_bytes(), TWINS.1.as_bytes());
-        for grown in [0.0, 0.1, 0.2, 0.25] {
-            let (pixels, start, end) = row(drawn, grown);
-            assert!(!says_another_number(drawn, &pixels, start, end), "{grown}");
-            assert!(says_another_number(twin, &pixels, start, end), "{grown}");
-        }
-        // and the other way about for thin ones
-        for grown in [0.0, -0.1, -0.2, -0.25] {
-            let (pixels, start, end) = row(twin, grown);
-            assert!(!says_another_number(twin, &pixels, start, end), "{grown}");
-            assert!(says_another_number(drawn, &pixels, start, end), "{grown}");
+        // bars printed wide read a 1 as a 7 and a 2 as an 8, thin ones the
+        // other way about: both numbers have a right check digit
+        for (symbology, narrow, wide) in TWINS {
+            for grown in [0.0, 0.1, 0.2, 0.25] {
+                for (drawn, twin, grown) in [(narrow, wide, grown), (wide, narrow, -grown)] {
+                    let row = row(symbology, drawn, grown);
+                    assert!(!refuses(symbology, drawn, &row), "{drawn} {grown}");
+                    assert!(refuses(symbology, twin, &row), "{drawn} {grown}");
+                }
+            }
         }
     }
 
     #[test]
-    fn a_row_with_no_ean8_says_so() {
+    fn a_row_with_no_short_symbol_says_so() {
         // eight digits with a right check digit claimed over the middle of
-        // an EAN-13, and over its own bars
-        let (pixels, _, _) = row(b"4006381333931", 0.0);
-        assert!(says_another_number(b"96385074", &pixels, 60.0, 220.0));
-        let (pixels, start, end) = row(b"96385074", 0.0);
-        assert!(!says_another_number(b"96385074", &pixels, start, end));
+        // an EAN-13, and over their own bars
+        let (longer, _, _) = row(Symbology::Ean13, "4006381333931", 0.0);
+        for (symbology, number) in [
+            (Symbology::Ean8, "96385074"),
+            (Symbology::UpcE, "01234565"),
+            (Symbology::UpcE, "11234562"),
+        ] {
+            assert!(refuses(symbology, number, &(longer.clone(), 60.0, 220.0)));
+            assert!(!refuses(symbology, number, &row(symbology, number, 0.0)));
+        }
     }
 
     #[test]
     fn a_row_says_nothing_of_what_it_cannot_measure() {
-        let (pixels, start, end) = row(b"4006381333931", 0.0);
-        // no number of these symbologies
-        assert!(!says_another_number(b"400638133393", &[], start, end));
-        assert!(!says_another_number(b"40063", &pixels, start, end));
-        assert!(!says_another_number(b"400638133393X", &pixels, start, end));
-        // no length, or under half a pixel a module
-        assert!(!says_another_number(b"4006381333931", &pixels, end, start));
-        assert!(!says_another_number(b"4006381333931", &pixels, 30.0, 70.0));
-        // one light all along
+        let (pixels, start, end) = row(Symbology::Ean13, "4006381333931", 0.0);
         let flat = vec![128; pixels.len()];
-        assert!(!says_another_number(b"4006381333931", &flat, start, end));
+        for (number, row) in [
+            // no number of these symbologies
+            ("400638133393", (vec![], start, end)),
+            ("40063", (pixels.clone(), start, end)),
+            ("400638133393X", (pixels.clone(), start, end)),
+            // no length, or under half a pixel a module
+            ("4006381333931", (pixels.clone(), end, start)),
+            ("4006381333931", (pixels, 30.0, 70.0)),
+            // one light all along
+            ("4006381333931", (flat, start, end)),
+        ] {
+            assert!(!refuses(Symbology::Ean13, number, &row), "{number}");
+        }
+        // a first digit no UPC-E has
+        let row = row(Symbology::UpcE, "01234565", 0.0);
+        assert!(!refuses(Symbology::UpcE, "21234565", &row));
+    }
+
+    #[test]
+    fn a_upce_says_its_first_digit_and_its_check_digit_by_its_sets() {
+        for (number, right) in [
+            // the check digit is the one of the UPC-A they stand for
+            ("01234505", true),
+            ("01234565", true),
+            ("11234562", true),
+            ("01234575", false),
+            ("11234565", false),
+        ] {
+            let (_, digits) = drawn_digits(Symbology::UpcE, number.as_bytes()).expect("a number");
+            assert_eq!(is_a_number(&digits), right, "{number}");
+        }
     }
 }

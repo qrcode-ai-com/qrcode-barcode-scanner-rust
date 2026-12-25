@@ -11,9 +11,10 @@
 //!    then stood for the image, and hid the symbol the next row reads. Here
 //!    `keep` is asked about each read, in the frame upstream would return it
 //!    in: the loop goes on past a read it refuses, on the same row without
-//!    that read's format, then on the next rows. What the questions cost is
-//!    the caller's to bound (`scan_line::Judge`). When no row gives a better
-//!    read, the first one refused comes back, as upstream would have
+//!    that read's format, then on the next rows, until the pass has refused
+//!    [`MOST_REFUSED`] reads. When no row gives a better
+//!    read, the first one it held to be worth something ([`Word::Held`])
+//!    comes back, or else the first one refused, as upstream would have
 //!    returned it: the caller decides what it is worth. A `keep` that
 //!    refuses nothing is upstream's loop.
 //! 2. **Codabar and Telepen say where they lie.** Upstream counts their
@@ -37,6 +38,8 @@
  * limitations under the License.
  */
 
+use std::cell::Cell;
+
 use rxing::BarcodeFormat as F;
 use rxing::RXingResultMetadataType as MetaKey;
 use rxing::RXingResultMetadataValue as MetaValue;
@@ -46,18 +49,45 @@ use rxing::{BarcodeFormat, Binarizer, BinaryBitmap, DecodeHints, Exceptions, RXi
 
 use super::multi_reader::{LINEAR, with_points};
 
-/// The first read of `image` that `keep` accepts, or the first one made when
-/// it accepts none (module doc).
+/// The refused read of a pass over one image, its regions counted together,
+/// that ends the rows it was made on, and so does every read after it, as
+/// upstream's do. Each one gone past reads its row again, for the readers
+/// left.
+///
+/// 32 is the round number above what was needed. On 11,000 drawn pages, 938
+/// pictures and 100 pages of many small codes, a count of 23 or more loses no
+/// code that is read without one, 16 loses one, 8 seven, and none read past
+/// 83. The count ends a case nothing else would end, and is no promise of
+/// time.
+pub(super) const MOST_REFUSED: usize = 32;
+
+/// What the caller says of a read of a row (module doc, change 1).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(super) enum Word {
+    /// The loop ends with it.
+    Kept,
+    /// The loop goes on while the pass does ([`MOST_REFUSED`]): another row
+    /// may give a better one, and this one comes back when none does.
+    Held,
+    /// The same, and it comes back when no row gave anything else.
+    Refused,
+}
+
+/// The first read of `image` that `keep` keeps; the first it held, or else
+/// the first one made, when it keeps none (module doc). `left`: the refused
+/// reads the pass still makes before one ends its rows ([`MOST_REFUSED`]).
 pub(super) fn read<B: Binarizer>(
     image: &mut BinaryBitmap<B>,
     hints: &DecodeHints,
-    keep: &dyn Fn(&RXingResult) -> bool,
+    keep: &dyn Fn(&RXingResult) -> Word,
+    left: &Cell<usize>,
 ) -> Result<RXingResult> {
-    let mut refused = None;
+    let mut refused = Refused { best: None, left };
     if let Some(result) = rows(image, hints, &mut refused, &|result| result, keep) {
         return Ok(result);
     }
-    if matches!(hints.TryHarder, Some(true)) && image.is_rotate_supported() {
+    let turns = matches!(hints.TryHarder, Some(true)) && image.is_rotate_supported();
+    if turns && !refused.end_the_rows() {
         let mut turned = image.rotate_counter_clockwise();
         #[expect(
             clippy::cast_precision_loss,
@@ -84,18 +114,44 @@ pub(super) fn read<B: Binarizer>(
             return Ok(result);
         }
     }
-    refused.ok_or(Exceptions::NOT_FOUND)
+    refused
+        .best
+        .map(|(result, _)| result)
+        .ok_or(Exceptions::NOT_FOUND)
+}
+
+/// The reads refused so far.
+struct Refused<'l> {
+    /// The one that comes back when none is kept.
+    best: Option<(RXingResult, Word)>,
+    /// The refused reads the pass still makes before one ends its rows.
+    left: &'l Cell<usize>,
+}
+
+impl Refused<'_> {
+    fn add(&mut self, result: RXingResult, word: Word) {
+        self.left.set(self.left.get().saturating_sub(1));
+        let before = self.best.as_ref().map(|(_, word)| *word);
+        if before.is_none() || word == Word::Held && before == Some(Word::Refused) {
+            self.best = Some((result, word));
+        }
+    }
+
+    /// Whether the pass has made as many of them as end its rows.
+    fn end_the_rows(&self) -> bool {
+        self.best.is_some() && self.left.get() == 0
+    }
 }
 
 /// The first read `keep` accepts over the rows of `image`, from the middle
-/// outward. `back` brings a read of a row into the caller's frame. The first
-/// read refused goes to `refused` when it holds none.
+/// outward. `back` brings a read of a row into the caller's frame. The reads
+/// refused go to `refused`, which may end the rows.
 fn rows<B: Binarizer>(
     image: &mut BinaryBitmap<B>,
     hints: &DecodeHints,
-    refused: &mut Option<RXingResult>,
+    refused: &mut Refused<'_>,
     back: &dyn Fn(RXingResult) -> RXingResult,
-    keep: &dyn Fn(&RXingResult) -> bool,
+    keep: &dyn Fn(&RXingResult) -> Word,
 ) -> Option<RXingResult> {
     let (width, height) = (image.get_width(), image.get_height());
     let try_harder = matches!(hints.TryHarder, Some(true));
@@ -147,12 +203,16 @@ fn rows<B: Binarizer>(
                     }
                 }
                 let result = back(result);
-                if keep(&result) {
+                let word = keep(&result);
+                if word == Word::Kept {
                     return Some(result);
                 }
                 let format = *result.getBarcodeFormat();
                 hidden.push(format);
-                refused.get_or_insert(result);
+                refused.add(result, word);
+                if refused.end_the_rows() {
+                    return None;
+                }
             }
         }
     }
@@ -287,17 +347,52 @@ mod tests {
 
     #[test]
     fn a_refused_read_gives_way_to_the_next_row_that_is_kept() {
-        let text = |keep: &dyn Fn(&RXingResult) -> bool| {
-            read(&mut image(), &hints(), keep).map(|result| result.getText().to_owned())
+        use Word::{Held, Kept, Refused};
+        let text = |[first, second]: [Word; 2]| {
+            let keep = |result: &RXingResult| match result.getText() {
+                "96385074" => first,
+                _ => second,
+            };
+            let left = Cell::new(MOST_REFUSED);
+            let read = read(&mut image(), &hints(), &keep, &left).expect("two rows read");
+            read.getText().to_owned()
         };
         // upstream's answer: the first row that reads
-        assert_eq!(text(&|_| true).as_deref(), Ok("96385074"));
-        assert_eq!(
-            text(&|result| result.getText() != "96385074").as_deref(),
-            Ok("01234565")
-        );
+        assert_eq!(text([Kept, Kept]), "96385074");
+        assert_eq!(text([Refused, Kept]), "01234565");
+        assert_eq!(text([Held, Kept]), "01234565");
         // none kept: the first read made comes back, for the caller to judge
-        assert_eq!(text(&|_| false).as_deref(), Ok("96385074"));
+        assert_eq!(text([Refused, Refused]), "96385074");
+        // but not before one it held, whichever row came first
+        assert_eq!(text([Refused, Held]), "01234565");
+        assert_eq!(text([Held, Refused]), "96385074");
+        assert_eq!(text([Held, Held]), "96385074");
+    }
+
+    #[test]
+    fn the_reads_a_pass_refuses_end_its_rows_once_they_are_as_many_as_the_count() {
+        let asked = Cell::new(0);
+        let refuses = |_: &RXingResult| {
+            asked.set(asked.get() + 1);
+            Word::Refused
+        };
+        let left = Cell::new(5);
+        for (asks, before) in [(5, 5), (1, 0), (1, 0)] {
+            assert_eq!(left.get(), before);
+            asked.set(0);
+            let read = read(&mut image(), &hints(), &refuses, &left).expect("a read");
+            // the first one made, as upstream's rows end at it
+            assert_eq!(read.getText(), "96385074");
+            assert_eq!(asked.get(), asks);
+        }
+        // a read that is kept on the rows before counts for nothing
+        let left = Cell::new(2);
+        let keep = |result: &RXingResult| match result.getText() {
+            "96385074" => Word::Refused,
+            _ => Word::Kept,
+        };
+        let read = read(&mut image(), &hints(), &keep, &left).expect("a read");
+        assert_eq!((read.getText(), left.get()), ("01234565", 1));
     }
 
     #[test]
@@ -324,7 +419,8 @@ mod tests {
             PossibleFormats: Some([F::CODABAR].into_iter().collect()),
             ..DecodeHints::default()
         };
-        let result = read(&mut image, &hints, &|_| true).expect("a Codabar");
+        let left = Cell::new(MOST_REFUSED);
+        let result = read(&mut image, &hints, &|_| Word::Kept, &left).expect("a Codabar");
         assert_eq!(result.getText(), "12");
         let along: Vec<f32> = result.getPoints().iter().map(|p| p.x).collect();
         #[expect(clippy::cast_precision_loss, reason = "a short row")]

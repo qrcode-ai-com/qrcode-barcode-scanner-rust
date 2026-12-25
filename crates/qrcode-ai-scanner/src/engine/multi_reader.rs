@@ -49,8 +49,8 @@
 //!    (`*_reads_nothing_of_one_value`). Upstream read it and found nothing.
 //! 8. **A linear read the caller refuses gives way to the next row.** The
 //!    rows of the linear readers are the scanner's own loop
-//!    (`linear_rows`), which goes on past a read the caller's `keep` refuses
-//!    and measures where a Codabar and a Telepen lie.
+//!    (`linear_rows`), which goes on past a read the caller's `keep` does
+//!    not keep and measures where a Codabar and a Telepen lie.
 
 /*
  * Copyright 2009 ZXing authors
@@ -68,6 +68,8 @@
  * limitations under the License.
  */
 
+use std::cell::Cell;
+
 use rxing::BarcodeFormat as F;
 use rxing::RXingResultMetadataType as MetaKey;
 use rxing::RXingResultMetadataValue as MetaValue;
@@ -83,7 +85,8 @@ use rxing::{
     Reader, point,
 };
 
-use super::{linear_rows, occurrence};
+use super::linear_rows::{self, Word};
+use super::occurrence;
 use crate::input::LumaImage;
 use crate::report::Point;
 
@@ -171,7 +174,10 @@ impl NodeReader for super::databar_expanded::RSSExpandedReader {
 /// rMQR has no reader here (`decode_rmqr`).
 pub(super) struct FormatReader<'k> {
     /// Asked of each linear read, in the image's frame (change 8).
-    keep: &'k dyn Fn(&RXingResult) -> bool,
+    keep: &'k dyn Fn(&RXingResult) -> Word,
+    /// The refused reads its pass still makes before one ends its rows
+    /// ([`linear_rows::MOST_REFUSED`]).
+    refusals: Cell<usize>,
     /// Where the node being read starts in the image.
     offset: (u32, u32),
     passed_over: Vec<BarcodeFormat>,
@@ -187,15 +193,16 @@ pub(super) struct FormatReader<'k> {
 #[cfg(test)]
 impl Default for FormatReader<'_> {
     fn default() -> Self {
-        Self::keeping(&|_| true)
+        Self::keeping(&|_| Word::Kept)
     }
 }
 
 impl<'k> FormatReader<'k> {
     /// A reader whose linear rows go on past a read `keep` refuses.
-    pub(super) fn keeping(keep: &'k dyn Fn(&RXingResult) -> bool) -> Self {
+    pub(super) fn keeping(keep: &'k dyn Fn(&RXingResult) -> Word) -> Self {
         Self {
             keep,
+            refusals: Cell::new(linear_rows::MOST_REFUSED),
             offset: (0, 0),
             passed_over: Vec::new(),
             qr_port: QrReader,
@@ -214,10 +221,11 @@ impl<'k> FormatReader<'k> {
         hints: &DecodeHints,
     ) -> Result<RXingResult> {
         let (width, height) = (image.get_width(), image.get_height());
-        linear_rows::read(image, hints, &|result| {
+        let keep = |result: &RXingResult| {
             let (result, _) = normalized(result.clone(), width, height);
             (self.keep)(&translated(result, self.offset.0, self.offset.1))
-        })
+        };
+        linear_rows::read(image, hints, &keep, &self.refusals)
     }
 
     fn decode_formats<B: Binarizer>(

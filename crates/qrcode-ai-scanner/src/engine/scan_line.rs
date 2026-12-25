@@ -48,7 +48,7 @@ fn short(symbology: Symbology, raw: &[u8]) -> bool {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct Bars {
     /// Modules between the two points of a read: for a UPC/EAN symbol, what
-    /// rxing 0.9.4 reports (`upc_ean_reader.rs`), the middle of the start
+    /// rxing 0.10.1 reports (`upc_ean_reader.rs`), the middle of the start
     /// guard, three modules wide, and the middle of the end pattern; for the
     /// others, about as many as the content takes.
     pub(crate) span: f32,
@@ -266,20 +266,40 @@ pub(crate) fn keeps(
 /// content of a refused one is kept when its line lies at least
 /// [`SECOND_LINE_NEAR`] modules from that one's, along the same bars, and
 /// refused without another question when it does not. A [`short`] content is
-/// refused either way.
+/// not kept on the word of another row. Its second lines are looked for again
+/// on a row [`SECOND_LINE_FAR`] modules or more from those already asked,
+/// [`MOST_AGAIN`] times in all: one damaged row does not speak for the whole
+/// symbol.
 ///
-/// The lines looked for are bounded whatever the image holds: past
-/// [`MOST_ASKED`] refused contents of a symbology, its rows alone answer.
+/// What is asked is bounded whatever the image holds: past [`MOST_ASKED`]
+/// refused contents of a symbology, its rows alone answer, and the rows of a
+/// pass end at a refused read once it has refused `linear_rows::MOST_REFUSED`
+/// of them.
 #[cfg(feature = "engine-rxing")]
 pub(crate) struct Judge<'i> {
     img: &'i LumaImage,
     asked: RefCell<Vec<Asked>>,
+    /// The reads refused by the light of their row, the first of each content
+    /// and bars, with the rows that were ([`MOST_LIT`]).
+    unlit: RefCell<Vec<(Asked, usize)>>,
     panics: Cell<u8>,
 }
 
 /// Refused contents of one symbology a [`Judge`] looks for second lines of.
 #[cfg(feature = "engine-rxing")]
 const MOST_ASKED: usize = 8;
+
+/// Rows of one content, along the same bars, whose light a [`Judge`] asks:
+/// when so many said another number, the others are refused unasked. A
+/// symbol two thousand rows tall, read wrong on every one, would ask the same
+/// question of each.
+#[cfg(feature = "engine-rxing")]
+const MOST_LIT: usize = 16;
+
+/// Rows of one [`short`] content, along the same bars, a [`Judge`] looks for
+/// second lines of.
+#[cfg(feature = "engine-rxing")]
+const MOST_AGAIN: usize = 3;
 
 /// A read a [`Judge`] was asked about.
 #[cfg(feature = "engine-rxing")]
@@ -288,16 +308,35 @@ struct Asked {
     raw: Vec<u8>,
     line: ScanLine,
     said: SecondLines,
+    /// Its second lines were looked for; past [`MOST_ASKED`] they are not.
+    looked: bool,
 }
 
 #[cfg(feature = "engine-rxing")]
 impl Asked {
+    fn of(hit: &RawDetection, line: ScanLine, said: SecondLines, looked: bool) -> Self {
+        Self {
+            symbology: hit.symbology,
+            raw: hit.raw.clone(),
+            line,
+            said,
+            looked,
+        }
+    }
+
     fn kept(&self) -> bool {
         self.said == SecondLines::Same
     }
 
     fn of_the_content_of(&self, hit: &RawDetection) -> bool {
         self.symbology == hit.symbology && self.raw == hit.raw
+    }
+
+    /// Whether `other` reads the same content along the same bars.
+    fn is_one_with(&self, other: &Self) -> bool {
+        self.symbology == other.symbology
+            && self.raw == other.raw
+            && self.line.crosses_the_bars_of(&other.line)
     }
 }
 
@@ -307,84 +346,139 @@ impl<'i> Judge<'i> {
         Self {
             img,
             asked: RefCell::new(Vec::new()),
+            unlit: RefCell::new(Vec::new()),
             panics: Cell::new(0),
         }
     }
 
-    /// Whether the rule keeps `hit`, a read of the image.
-    pub(crate) fn keeps(&self, hit: &RawDetection) -> bool {
+    /// What the rule says of `hit`, a read of the image: it keeps
+    /// [`SecondLines::Same`] alone, and leaves [`SecondLines::Alike`] for the
+    /// walk to keep at the image's own size ([`keeps`]).
+    pub(crate) fn says(&self, hit: &RawDetection) -> SecondLines {
         if !needs_second_line(hit.symbology, &hit.raw) {
-            return true;
+            return SecondLines::Same;
         }
         let Some(line) = ScanLine::of(hit) else {
-            return false;
+            return SecondLines::Nothing;
         };
         if let Some(said) = self.answered(hit, &line) {
-            return said == SecondLines::Same;
+            return said;
         }
-        if its_row_says_another_number(self.img, hit) {
-            // this row's light, and no other row's
-            return false;
+        if self.its_light_refuses(hit, line) {
+            return SecondLines::Another;
         }
-        // the line first refused along these bars
-        let first = self.read_along(hit, &line, false);
-        let said = if let Some(first) = first {
-            if short(hit.symbology, &hit.raw) || first.modules_to(&line) < SECOND_LINE_NEAR {
-                // it says nothing the first did not
-                return false;
+        self.its_lines_say(hit, line)
+    }
+
+    /// What the second lines of `hit`, read along `line`, say: those of the
+    /// image, or the rows refused along the same bars.
+    fn its_lines_say(&self, hit: &RawDetection, line: ScanLine) -> SecondLines {
+        let short = short(hit.symbology, &hit.raw);
+        let refused = self.refused_along(hit, &line);
+        let looks = if refused.is_empty() {
+            self.refused(hit.symbology) < MOST_ASKED
+        } else if short {
+            let again = refused.len() < MOST_AGAIN
+                && refused
+                    .iter()
+                    .all(|(modules, looked)| *looked && *modules >= SECOND_LINE_FAR);
+            if !again {
+                return SecondLines::Nothing;
             }
-            SecondLines::Same
-        } else if self.refused(hit.symbology) >= MOST_ASKED {
-            SecondLines::Nothing
+            true
         } else {
+            // held to the first refused, near which a row says nothing new
+            if refused[0].0 < SECOND_LINE_NEAR {
+                return SecondLines::Nothing;
+            }
+            self.remember(hit, line, SecondLines::Same, false);
+            return SecondLines::Same;
+        };
+        let said = if looks {
             let mut panics = self.panics.get();
             let said = ask_the_second_lines(self.img, hit, &|| false, &mut panics);
             self.panics.set(panics);
             said
+        } else {
+            SecondLines::Nothing
         };
-        self.remember(hit, line, said);
-        said == SecondLines::Same
+        self.remember(hit, line, said, looks);
+        said
     }
 
-    /// Refused contents of `symbology`.
+    /// Whether the light of `line`, the row that read `hit`, says another
+    /// number, or that of [`MOST_LIT`] rows before it did.
+    fn its_light_refuses(&self, hit: &RawDetection, line: ScanLine) -> bool {
+        if !has_a_light_to_ask(hit.symbology) {
+            return false;
+        }
+        let mut unlit = self.unlit.borrow_mut();
+        let before = unlit.iter_mut().find(|(first, _)| {
+            first.of_the_content_of(hit) && first.line.crosses_the_bars_of(&line)
+        });
+        if before.as_ref().is_some_and(|(_, rows)| *rows >= MOST_LIT) {
+            return true;
+        }
+        if !its_row_says_another_number(self.img, hit) {
+            return false;
+        }
+        if let Some((_, rows)) = before {
+            *rows += 1;
+        } else {
+            let first = Asked::of(hit, line, SecondLines::Another, false);
+            unlit.push((first, 1));
+        }
+        true
+    }
+
+    /// Refused contents of `symbology`, counted up to [`MOST_ASKED`]; a short
+    /// one asked again is one.
     fn refused(&self, symbology: Symbology) -> usize {
         let asked = self.asked.borrow();
-        asked
-            .iter()
-            .filter(|asked| !asked.kept() && asked.symbology == symbology)
-            .count()
+        let mut contents: Vec<&Asked> = Vec::with_capacity(MOST_ASKED);
+        for refused in asked.iter().filter(|asked| !asked.kept()) {
+            if contents.len() == MOST_ASKED {
+                break;
+            }
+            let again = contents.iter().any(|first| first.is_one_with(refused));
+            if refused.symbology == symbology && !again {
+                contents.push(refused);
+            }
+        }
+        contents.len()
     }
 
-    fn remember(&self, hit: &RawDetection, line: ScanLine, said: SecondLines) {
-        self.asked.borrow_mut().push(Asked {
-            symbology: hit.symbology,
-            raw: hit.raw.clone(),
-            line,
-            said,
-        });
+    fn remember(&self, hit: &RawDetection, line: ScanLine, said: SecondLines, looked: bool) {
+        let asked = Asked::of(hit, line, said, looked);
+        self.asked.borrow_mut().push(asked);
     }
 
     /// What was said of `hit`, read along `line`: [`SecondLines::Same`] when
     /// it was of a line that crosses the same bars, since two lines agree
     /// there, whichever of them read it first.
     fn answered(&self, hit: &RawDetection, line: &ScanLine) -> Option<SecondLines> {
-        if self.read_along(hit, line, true).is_some() {
+        let asked = self.asked.borrow();
+        let kept = |asked: &Asked| {
+            asked.kept() && asked.of_the_content_of(hit) && asked.line.crosses_the_bars_of(line)
+        };
+        if asked.iter().any(kept) {
             return Some(SecondLines::Same);
         }
-        let asked = self.asked.borrow();
         let same = |asked: &&Asked| asked.of_the_content_of(hit) && asked.line == *line;
         asked.iter().find(same).map(|asked| asked.said)
     }
 
-    /// The first line, kept or refused as asked, that read the content of
-    /// `hit` along the bars `line` crosses.
-    fn read_along(&self, hit: &RawDetection, line: &ScanLine, kept: bool) -> Option<ScanLine> {
+    /// The lines refused that read the content of `hit` along the bars `line`
+    /// crosses, the first one first: how many modules each lies from it, and
+    /// whether its second lines were looked for.
+    fn refused_along(&self, hit: &RawDetection, line: &ScanLine) -> Vec<(f32, bool)> {
         self.asked
             .borrow()
             .iter()
-            .filter(|asked| asked.kept() == kept && asked.of_the_content_of(hit))
-            .map(|asked| asked.line)
-            .find(|other| other.crosses_the_bars_of(line))
+            .filter(|asked| !asked.kept() && asked.of_the_content_of(hit))
+            .filter(|asked| asked.line.crosses_the_bars_of(line))
+            .map(|asked| (asked.line.modules_to(line), asked.looked))
+            .collect()
     }
 
     /// `hit` with what the pass was told of it, for the walk.
@@ -399,13 +493,19 @@ impl<'i> Judge<'i> {
     }
 }
 
-/// Whether the light of the row that read `hit`, an EAN-13, a UPC-A or an
-/// EAN-8, says another number than the one read.
+/// Whether the light of the row that reads a `symbology` is asked which
+/// number it says ([`its_row_says_another_number`]).
+fn has_a_light_to_ask(symbology: Symbology) -> bool {
+    matches!(
+        symbology,
+        Symbology::Ean13 | Symbology::UpcA | Symbology::Ean8 | Symbology::UpcE
+    )
+}
+
+/// Whether the light of the row that read `hit`, an EAN-13, a UPC-A, an
+/// EAN-8 or a UPC-E, says another number than the one read, or none.
 fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
-    if !matches!(
-        hit.symbology,
-        Symbology::Ean13 | Symbology::UpcA | Symbology::Ean8
-    ) {
+    if !has_a_light_to_ask(hit.symbology) {
         return false;
     }
     ScanLine::of(hit).is_some_and(|line| {
@@ -420,7 +520,7 @@ fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
             let length = pixels.len() as f32;
             (start, end) = (length - line.last, length - line.first);
         }
-        light::says_another_number(&hit.raw, &pixels, start, end)
+        light::says_another_number(hit.symbology, &hit.raw, &pixels, start, end)
     })
 }
 
@@ -842,6 +942,13 @@ mod tests {
         reads.into_iter().next().expect("one read")
     }
 
+    impl Judge<'_> {
+        /// Whether the pass keeps `hit` as it runs.
+        fn keeps(&self, hit: &RawDetection) -> bool {
+            self.says(hit) == SecondLines::Same
+        }
+    }
+
     /// `hit` as the row `rows` further down reads it.
     fn moved(hit: &RawDetection, rows: f32) -> RawDetection {
         let mut hit = hit.clone();
@@ -908,6 +1015,109 @@ mod tests {
         hit.raw = b"1274".to_vec();
         assert!(!judge.keeps(&hit));
         assert!(judge.keeps(&further(&hit)));
+    }
+
+    #[test]
+    fn a_damaged_row_does_not_speak_for_the_rest_of_a_short_code() {
+        // `*AB*` in Code 39, 4 px a module, on the rows 20 to 110, but for a
+        // band of dirt around the row that is read first
+        const BARS: &str = "100101101101011010100101101011010010110100101101101";
+        let picture = |dirt: std::ops::Range<u32>| {
+            let width = u32::try_from(BARS.len()).unwrap() * 4 + 160;
+            let data = (0..130u32)
+                .flat_map(|y| (0..width).map(move |x| (x, y)))
+                .map(|(x, y)| {
+                    let module = x.checked_sub(80).map(|inside| (inside / 4) as usize);
+                    let bar = module.and_then(|i| BARS.as_bytes().get(i)) == Some(&b'1');
+                    let read = y == 65 || (20..110).contains(&y) && !dirt.contains(&y);
+                    if bar && read { 0 } else { 255 }
+                })
+                .collect();
+            LumaImage::new(data, width, 130)
+        };
+        let read = |img: &LumaImage| {
+            let filter = FormatFilter::Only(Symbology::Code39);
+            let mut reads = decode_filtered(img, filter).detections;
+            reads.retain(|hit| keeps(img, hit, true, &|| false, &mut 0));
+            reads
+        };
+        let clean = read(&picture(0..0));
+        assert_eq!(clean.len(), 1);
+        let content = clean[0].raw.clone();
+        assert!(short(Symbology::Code39, &content), "{content:?}");
+        // nothing reads from 3 to 8 modules beside the middle row; the rows
+        // past the dirt hold all their bars
+        let damaged = read(&picture(40..91));
+        assert_eq!(damaged.len(), 1);
+        assert_eq!(damaged[0].raw, content);
+    }
+
+    #[test]
+    fn a_short_content_is_asked_three_times_on_rows_far_from_each_other() {
+        let plane = plane(400, 50..51, 0.0);
+        let mut hit = read(&plane);
+        hit.symbology = Symbology::Codabar;
+        hit.raw = b"127".to_vec();
+        let at = |row: f32| {
+            let mut hit = hit.clone();
+            hit.line = Some([Point { x: 100.0, y: row }, Point { x: 240.0, y: row }]);
+            hit
+        };
+        let module = ScanLine::of(&at(50.0)).unwrap().module;
+        let judge = Judge::of(&plane);
+        // the rows of the bands already asked are not asked again
+        let rows = [50.0, 50.0 + 7.5 * module, 50.0 + 8.5 * module];
+        for (row, asked) in rows.into_iter().zip([1, 1, 2]) {
+            assert!(!judge.keeps(&at(row)));
+            assert_eq!(judge.asked.borrow().len(), asked, "row {row}");
+        }
+        for (row, asked) in [(50.0 + 17.0 * module, 3), (50.0 + 25.5 * module, 3)] {
+            assert!(!judge.keeps(&at(row)));
+            assert_eq!(judge.asked.borrow().len(), asked, "row {row}");
+        }
+        // one content, whatever the rows
+        assert_eq!(judge.refused(Symbology::Codabar), 1);
+    }
+
+    #[test]
+    fn a_short_content_past_the_eighth_is_not_asked_on_another_row() {
+        let plane = plane(400, 50..51, 0.0);
+        let mut hit = read(&plane);
+        hit.symbology = Symbology::Codabar;
+        let at = |raw: &str, row: f32| {
+            let mut hit = hit.clone();
+            hit.raw = raw.as_bytes().to_vec();
+            hit.line = Some([Point { x: 100.0, y: row }, Point { x: 240.0, y: row }]);
+            hit
+        };
+        let judge = Judge::of(&plane);
+        for other in 0..=MOST_ASKED {
+            assert!(!judge.keeps(&at(&format!("12{other}"), 50.0)));
+        }
+        let looked = |judge: &Judge| judge.asked.borrow().iter().filter(|a| a.looked).count();
+        assert_eq!(looked(&judge), MOST_ASKED);
+        // the last one was never asked: nor is it on a row far from the first
+        assert!(!judge.keeps(&at("128", 250.0)));
+        assert_eq!(looked(&judge), MOST_ASKED);
+        assert!(!judge.keeps(&at("120", 250.0)));
+        assert_eq!(looked(&judge), MOST_ASKED + 1);
+    }
+
+    #[test]
+    fn past_sixteen_rows_the_light_of_one_number_is_not_asked_again() {
+        let plane = plane(100, 20..80, 0.0);
+        let hit = read(&plane);
+        // another number with a right check digit, on every row of the bars
+        let mut wrong = hit.clone();
+        wrong.raw = b"4006381333900".to_vec();
+        let judge = Judge::of(&plane);
+        for rows in 0..29u8 {
+            assert!(!judge.keeps(&moved(&wrong, f32::from(rows))), "row {rows}");
+        }
+        let refused: Vec<usize> = judge.unlit.borrow().iter().map(|(_, rows)| *rows).collect();
+        assert_eq!(refused, [MOST_LIT]);
+        // the number drawn there is another content
+        assert!(judge.keeps(&hit));
     }
 
     #[test]

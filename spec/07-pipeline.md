@@ -496,7 +496,10 @@ protects reads it agrees with and keeps re-derivation running.
    read. Those 29 renders of each symbology are the only ones lost: every
    other render read without the rule is read with it. Measured the same
    way at 4 to 12 px per module, a UPC-E loses bars five modules tall or
-   less at mid-height and three or less at its edge. The rule also refuses
+   less at mid-height and three or less at its edge. An ITF, a Codabar, a
+   Code 128 or a Telepen, a Code 39 of up to four characters and a Code 93
+   of one lose such bars too: it follows from the bands, and was not measured
+   on them. The rule also refuses
    a wrong read: 18 renders of the UPC-A, turned about ten degrees, that
    the build without it read as an EAN-8 of other digits read as nothing.
    Blurred, compressed and noisy captures were not measured with these
@@ -525,43 +528,56 @@ protects reads it agrees with and keeps re-derivation running.
    **The rows that follow.** rxing returns the first row that reads. The
    scanner goes on past a read the rule refuses, on the same row without
    that symbology and then on the next rows, so that a false read does not
-   hide the symbol beside it. A row that reads the content of a refused one
-   again, along the same bars (turned at most 0.5 pixel along per pixel
-   across), is a second line of it when it lies three modules or more from
-   the first refused one, and says nothing new when it lies nearer; a
-   content of up to three characters (four for a Code 39, one for a Code 93
-   or a Code 128) is refused either way. In one pass of the reader, second
-   lines are looked for of eight refused contents of a symbology at most;
-   past them the rows alone answer.
+   hide the symbol beside it. The 32nd refused read of one pass over an
+   image, its regions counted together, ends the rows it was made on, and
+   so does every read after it, as rxing's does. On the pages measured
+   below, on 938 pictures, 598 of them photographs, and on 100 pages of
+   many small codes, a count of 23 or more loses no code that is read
+   without one. A row that reads the content of a refused one again, along
+   the same bars (turned at most 0.5 pixel along per pixel across), is a
+   second line of it when it lies three modules or more from the first
+   refused one, and says nothing new when it lies nearer; a content of up
+   to three characters (four for a Code 39, one for a Code 93 or a Code
+   128) is not kept on the word of another row. Its own second lines are
+   looked for again on a row eight modules or more from those already
+   asked, three times in all: a damaged row does not speak for the whole
+   symbol. In one pass of the reader, second lines are looked for of eight
+   refused contents of a symbology at most; past them the rows alone
+   answer, and a short content is refused. When no row gives a read the
+   rule keeps, the read whose light lies on beside its row comes back
+   before one the rule refuses, whichever row came first.
 
-   **The light of the row.** An EAN-13, a UPC-A or an EAN-8 can be read
-   wrong on every one of its rows: the digits 1 and 7, and 2 and 8, have
-   the same four widths but for one module moved from each bar to the space
-   beside it, and two or three such changes can leave the check digit
+   **The light of the row.** An EAN-13, a UPC-A, an EAN-8 or a UPC-E can be
+   read wrong on every one of its rows: the digits 1 and 7, and 2 and 8,
+   have the same four widths but for one module moved from each bar to the
+   space beside it, and two or three such changes can leave the check digit
    right. The scanner lays the modules of the number read along its row and
    explains the light of each by an even light, an even dark, a slope, and
    what a module takes from a neighbour of the other colour. When the digit
    that explains each seven modules best makes another number with a right
    check digit, and that number leaves less than half of the light the
-   number read leaves unexplained, the read is refused. So is an EAN-8
-   whose own modules leave more than 60 % of its row's variation
-   unexplained: eight digits found in the middle of a longer symbol. The
-   other number is not published.
+   number read leaves unexplained, the read is refused. After sixteen rows
+   that read one number along the same bars and are refused so, the others
+   that read it there are refused without being looked at. Refused too is
+   an EAN-8 or a UPC-E whose own modules leave more than 30 % of its row's
+   variation unexplained: eight digits found in the middle of a longer
+   symbol, or in the bars of a DataBar, which give the same ones on every
+   row and at every size. The other number is not published.
 
    **What it was measured on.** Synthetic pages in random settings (one or
    two linear symbols of the symbologies above but Telepen, 1.25 to 6 px
    per module, turned up to 15 degrees or a quarter or half turn, blurred,
    noisy, low contrast, alone or on a textured page), none of which was
-   used to choose a value: 8,000
-   pages that hold 11,884 codes, and 3,000 that hold none. Against a build
-   without these additions, codes nobody drew went from 162 to 7 on the
-   first and from 82 to 1 on the second, and codes read from 7,846 to
-   7,998: 235 newly read and 83 (1.1 %) no longer read. The loss is of
-   small bars, 11 % of the codes read at 1.25 px per module, 3.0 % at 1.5
-   and 1.75, 1.4 % at 2 and 2.25, 0.3 % from 2.5 up, and of ITF first:
-   3.6 % of them, 2.3 % of the Codabar, 0.8 % of the Code 39, 0.7 % of the
-   Code 128, EAN-13 and UPC-A, 0.6 % of the Code 93 and UPC-E, 0.3 % of the
-   EAN-8. The light beside the row cannot give the ITF back: a part of one,
+   used to choose a value, but the count of refused reads: 8,000 pages that
+   hold 11,930 codes, and 3,000 that hold none. Against a build without
+   these additions, codes nobody drew went from 142 to 8 on the first and
+   from 74 to 0 on the second, and codes read from 8,134 to 8,282: 220
+   newly read and 72 (0.9 %) no longer read. The loss is of small bars,
+   10.6 % of the codes read at 1.25 px per module, 2.0 % at 1.5 and 1.75,
+   1.0 % at 2 and 2.25, 0.4 % from 2.5 up, and of ITF first: 2.8 % of them,
+   1.0 % of the Code 128, 0.9 % of the Codabar, 0.8 % of the EAN-8, 0.7 %
+   of the Code 39, EAN-13 and UPC-A, 0.4 % of the UPC-E, 0.3 % of the Code
+   93. The light beside the row cannot give the ITF back: a part of one,
    cut where the row leaves its bars, lies beside its row as a whole one
    does, and the reader checks no digit that would tell them apart.
    Score cells and envelope probes (property 7) ask whether a published

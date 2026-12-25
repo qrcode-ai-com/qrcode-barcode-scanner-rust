@@ -38,6 +38,7 @@ use rxing::RXingResultMetadataValue as MetaValue;
 use super::RawDetection;
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::identifier::{self as symbology_identifier, Stated};
+use super::linear_rows::Word;
 use super::locate::{Frame, LocateHint};
 use super::occurrence::{Footprint, Kind};
 use super::scan_line::SecondLines;
@@ -162,9 +163,17 @@ pub(super) fn decode(
     expanded_pass: bool,
 ) -> (Vec<RawDetection>, u8) {
     let judge = super::scan_line::Judge::of(luma);
-    let reads = decode_until(luma, filter, expanded_pass, &|_| false, &|read| {
-        judge.keeps(read)
-    });
+    let reads = decode_until(
+        luma,
+        filter,
+        expanded_pass,
+        &|_| false,
+        &|read| match judge.says(read) {
+            SecondLines::Same => Word::Kept,
+            SecondLines::Alike => Word::Held,
+            SecondLines::Another | SecondLines::Nothing => Word::Refused,
+        },
+    );
     let reads = reads.into_iter().map(|read| judge.sealed(read)).collect();
     (reads, judge.panics())
 }
@@ -173,7 +182,8 @@ pub(super) fn decode(
 /// The pass ends at the first such read ([`decode_until`]): the regions
 /// around it are not searched, and the answer is the one the whole pass
 /// would give (a read it filters out as a duplicate carries the content of
-/// the read that replaces it).
+/// the read that replaces it). A linear reader goes on past a row that reads
+/// something else, as the walk's goes on past a read it refuses.
 pub(super) fn probe(
     luma: &LumaImage,
     symbology: Symbology,
@@ -184,7 +194,13 @@ pub(super) fn probe(
         super::FormatFilter::Only(symbology),
         true,
         admits,
-        &|_| true,
+        &|read| {
+            if admits(read) {
+                Word::Kept
+            } else {
+                Word::Refused
+            }
+        },
     )
     .iter()
     .any(admits)
@@ -239,18 +255,18 @@ pub(super) fn rows_read(
 /// One rxing pass under `filter`, ended at the first read whose observation
 /// `stop` accepts: that read is then the only one returned. `expanded_pass`:
 /// the `DataBar` Expanded reader's own pass runs where the filter reads that
-/// symbology ([`decode`]). A linear reader goes on past a
-/// row whose read `keep` refuses (`linear_rows`).
+/// symbology ([`decode`]). A linear reader goes on past a row whose read
+/// `keep` does not keep (`linear_rows`).
 fn decode_until(
     luma: &LumaImage,
     filter: super::FormatFilter,
     expanded_pass: bool,
     stop: &dyn Fn(&RawDetection) -> bool,
-    keep: &dyn Fn(&RawDetection) -> bool,
+    keep: &dyn Fn(&RawDetection) -> Word,
 ) -> Vec<RawDetection> {
     use rxing::BarcodeFormat as F;
     let stop = |result: &rxing::RXingResult| observe(result).is_some_and(|read| stop(&read));
-    let keep = |result: &rxing::RXingResult| observe(result).is_none_or(|read| keep(&read));
+    let keep = |result: &rxing::RXingResult| observe(result).map_or(Word::Kept, |read| keep(&read));
     let possible = match filter {
         super::FormatFilter::All => None,
         super::FormatFilter::NonQr => Some(std::collections::HashSet::from([
@@ -374,7 +390,7 @@ fn decode_all(
     luma: &LumaImage,
     hints: &mut rxing::DecodeHints,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
-    keep: &dyn Fn(&rxing::RXingResult) -> bool,
+    keep: &dyn Fn(&rxing::RXingResult) -> Word,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     hints.TryHarder = hints.TryHarder.or(Some(true));
     let mut image = bitmap(luma)?;
@@ -3107,7 +3123,7 @@ mod tests {
                 &luma,
                 &mut rxing::DecodeHints::default(),
                 &|_| false,
-                &|_| true,
+                &|_| super::Word::Kept,
             )
             .unwrap_or_default();
             let upstream = rxing::helpers::detect_multiple_in_luma_with_hints(
@@ -3485,7 +3501,69 @@ mod tests {
             PossibleFormats: only.map(|format| std::collections::HashSet::from([format])),
             ..Default::default()
         };
-        super::decode_all(luma, &mut hints, &|_| false, &|_| true).unwrap_or_default()
+        super::decode_all(luma, &mut hints, &|_| false, &|_| super::Word::Kept).unwrap_or_default()
+    }
+
+    /// The modules of the EAN-8 of seven digits, `1` a bar.
+    fn ean8(number: u32) -> String {
+        const LEFT: [u8; 10] = [
+            0b000_1101, 0b001_1001, 0b001_0011, 0b011_1101, 0b010_0011, 0b011_0001, 0b010_1111,
+            0b011_1011, 0b011_0111, 0b000_1011,
+        ];
+        let mut digits: Vec<u32> = (0..7).rev().map(|i| number / 10u32.pow(i) % 10).collect();
+        let sum: u32 = digits
+            .iter()
+            .zip([3, 1].into_iter().cycle())
+            .map(|(d, w)| d * w)
+            .sum();
+        digits.push((10 - sum % 10) % 10);
+        let drawn = |digits: &[u32], flip: u8| -> String {
+            let one = |digit: &u32| format!("{:07b}", LEFT[*digit as usize] ^ flip);
+            digits.iter().map(one).collect()
+        };
+        let (left, right) = (drawn(&digits[..4], 0), drawn(&digits[4..], 0b111_1111));
+        format!("101{left}01010{right}101")
+    }
+
+    #[test]
+    fn a_pass_goes_on_past_a_bounded_number_of_refused_reads() {
+        // every row of the page says another number
+        let (width, height) = (67 * 3 + 80usize, 600u32);
+        let page = (0..height)
+            .flat_map(|row| {
+                let bars = ean8(1_234_567 + row * 7_919);
+                (0..width).map(move |x| {
+                    let module = x.checked_sub(40).map(|inside| inside / 3);
+                    let bar = module.and_then(|i| bars.as_bytes().get(i)) == Some(&b'1');
+                    if bar { 0u8 } else { 255 }
+                })
+            })
+            .collect();
+        let page = LumaImage::new(page, u32::try_from(width).expect("few pixels"), height);
+        // what a pass that says `word` of each read is asked, and gives
+        let pass = |word: super::Word| {
+            let asked = std::cell::Cell::new(0usize);
+            let keep = |_: &rxing::RXingResult| {
+                asked.set(asked.get() + 1);
+                word
+            };
+            let mut hints = rxing::DecodeHints {
+                AlsoInverted: Some(true),
+                PossibleFormats: Some(super::formats_for(Symbology::Ean8)),
+                ..Default::default()
+            };
+            let read = super::decode_all(&page, &mut hints, &|_| false, &keep);
+            let read = read.unwrap_or_default();
+            let read = reads(&read).into_iter().map(|(_, text)| text.to_owned());
+            (read.collect::<Vec<_>>(), asked.get())
+        };
+        // upstream's pass: one read a region
+        let (kept, regions) = pass(super::Word::Kept);
+        let (refused, asked) = pass(super::Word::Refused);
+        assert_eq!(refused, kept, "the first read of each region comes back");
+        let most = crate::engine::linear_rows::MOST_REFUSED;
+        assert!(asked > most, "{asked} asked of {most}");
+        assert!(asked < most + regions, "{asked} asked, {regions} regions");
     }
 
     /// `left` and `right` side by side on a white plane, top-aligned.

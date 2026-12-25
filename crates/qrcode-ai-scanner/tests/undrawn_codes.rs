@@ -1,8 +1,9 @@
 //! What no page carries is not published (07-pipeline § Acceptance, rule 3):
 //! digits read out of the grain of an empty page, a part of a turned symbol,
-//! a number the row's light contradicts; and what stands instead: the symbol
-//! another row reads. Public API only. Every page is drawn here, synthetic,
-//! with a fixed noise generator.
+//! a number the row's light contradicts, the number a cut symbol seems to
+//! have; and what stands instead: the symbol another row reads. Public API
+//! only. The pages are drawn here, synthetic, with a fixed noise generator;
+//! the last test reads four generated scenes of `fixtures/undrawn/`.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -355,6 +356,56 @@ fn a_number_the_rows_light_contradicts_gives_way_to_the_one_printed() {
     assert_eq!(small_ean13("012493827164", 2.0, 1.0, 0.2, 1).read(), []);
 }
 
+/// The left part of an EAN-13 in a picture that ends past its middle guard,
+/// eight pixels tall, black on white, each edge of a bar moved by up to two
+/// pixels. Its number, its size, where it is cut and the edges come from
+/// `seed`, by the same sequence as the grain.
+fn cut_ean13(mut seed: u64) -> (String, Page) {
+    let mut below = |n: u64| {
+        seed = seed
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        u32::try_from((seed >> 33) % n).unwrap()
+    };
+    let twelve = (0..9).fold("952".to_owned(), |digits, _| {
+        format!("{digits}{}", below(10))
+    });
+    let (number, modules) = ean13(&twelve);
+    let (scale, kept) = (4 + below(3), 53 + below(5));
+    let kept = &modules[..usize::try_from(kept).unwrap()];
+    // eleven light modules on the left, none added on the right
+    let mut edge = |module: f64| (11.0 + module) * f64::from(scale) + f64::from(below(4)) - 1.0;
+    let bars: Vec<(f64, f64)> = runs(kept)
+        .into_iter()
+        .map(|(from, to)| (edge(from), edge(to)))
+        .collect();
+    let width = (11 + u32::try_from(kept.len()).unwrap()) * scale;
+    let mut page = Page::blank(width, 8);
+    for (light, x) in page.light.iter_mut().zip((0..width).cycle()) {
+        let x = f64::from(x);
+        if bars.iter().any(|(from, to)| (*from..*to).contains(&x)) {
+            *light = 0.0;
+        }
+    }
+    (number, page)
+}
+
+#[test]
+fn a_cut_ean13_is_not_the_upce_of_another_product() {
+    // read from the cut to the left, the bars of these three have the digits,
+    // the sets and the check digit of a UPC-E, on every row: `12339211`,
+    // `02560218` and `18173215`
+    for (seed, number) in [
+        (209_597, "9521463333951"),
+        (218_630, "9528530313168"),
+        (394_749, "9527388773896"),
+    ] {
+        let (drawn, page) = cut_ean13(seed);
+        assert_eq!(drawn, number);
+        assert_eq!(page.read(), [], "{number}");
+    }
+}
+
 /// A Code 128 of 30 pixels.
 fn small_code128(text: &str, module: f64, degrees: f64, noise: Option<(u64, f64)>) -> Page {
     let at = (150.0, 45.0);
@@ -434,5 +485,83 @@ fn small_bars_one_row_alone_reads_are_kept_by_the_rows_beside_it() {
     ] {
         let page = small_ean13(&number[..12], module, degrees, grown, blurs);
         assert_eq!(page.read(), [(Symbology::Ean13, number.to_owned())]);
+    }
+}
+
+#[test]
+fn nothing_is_read_beside_the_codes_of_a_scene() {
+    // each picture, the linear code read in it that nobody drew, and the
+    // codes it holds
+    for (name, picture, undrawn, drawn) in [
+        // the first character of a turned symbol, whose second is its check
+        // character
+        (
+            "code128-s-in-stock-4827.jpg",
+            &include_bytes!("../../../fixtures/undrawn/code128-s-in-stock-4827.jpg")[..],
+            (Symbology::Code128, "S"),
+            &[
+                (Symbology::QrCode, "https://qrcode-ai.com/sr-RS"),
+                (Symbology::Code128, "STOCK-4827"),
+            ][..],
+        ),
+        (
+            "code39-y-in-a-market-scene.jpg",
+            include_bytes!("../../../fixtures/undrawn/code39-y-in-a-market-scene.jpg"),
+            (Symbology::Code39, "Y"),
+            &[
+                (Symbology::QrCode, "https://qrcode-ai.com/bg-BG"),
+                (Symbology::Ean13, "2400612002405"),
+                (Symbology::DataMatrix, "SHTAYGA-07"),
+                (Symbology::Aztec, "EUR 14,00"),
+                (Symbology::Code128, "48120612"),
+            ],
+        ),
+        (
+            "itf-638136-in-a-market-scene.jpg",
+            include_bytes!("../../../fixtures/undrawn/itf-638136-in-a-market-scene.jpg"),
+            (Symbology::Itf, "638136"),
+            &[
+                (Symbology::QrCode, "https://qrcode-ai.com/de-DE"),
+                (Symbology::DataMatrix, "KISTE-07"),
+                (Symbology::Aztec, "BEZAHLT 14,50"),
+                (Symbology::Ean13, "2400612002405"),
+                (Symbology::Code128, "48120612"),
+            ],
+        ),
+        // the lines of the frames drawn over the codes
+        (
+            "codabar-21-in-drawn-frames.webp",
+            include_bytes!("../../../fixtures/undrawn/codabar-21-in-drawn-frames.webp"),
+            (Symbology::Codabar, "21"),
+            &[
+                (Symbology::QrCode, "https://qrcode-ai.com/nl-NL"),
+                (Symbology::DataMatrix, "KRAT-07"),
+                (Symbology::Aztec, "BETAALD 19,05"),
+                (Symbology::Code128, "48120612"),
+                (Symbology::Ean13, "2400612002405"),
+            ],
+        ),
+    ] {
+        let mut config = ScanProfile::Full.config();
+        config.budget_ms = None;
+        config.score_depth = ScoreDepth::Off;
+        let read: Vec<(Symbology, String)> = Scanner::builder()
+            .profile(ScanProfile::Custom(config))
+            .build()
+            .scan(ImageInput::encoded(picture))
+            .unwrap()
+            .detections
+            .into_iter()
+            .map(|d| (d.symbology, d.content.text))
+            .collect();
+        let of = |(symbology, text): (Symbology, &str)| (symbology, text.to_owned());
+        assert!(!read.contains(&of(undrawn)), "{name}: {read:?}");
+        let left: Vec<_> = read
+            .iter()
+            .filter(|read| !drawn.iter().any(|drawn| **read == of(*drawn)))
+            .collect();
+        assert!(left.is_empty(), "{name}: {left:?}");
+        let missed = drawn.iter().find(|drawn| !read.contains(&of(**drawn)));
+        assert_eq!(missed, None, "{name}: {read:?}");
     }
 }

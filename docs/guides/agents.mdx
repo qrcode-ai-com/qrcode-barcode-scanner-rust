@@ -133,9 +133,11 @@ page must do so whenever `complete` is `false`.
    18004's misdecode reserve (an `rqrr` decode of a grid the scanner
    cannot error-correct counts as one, at any version), a UPC-E,
    DataBar, DataBar Limited, DataBar Expanded or low-EC PDF417 read no
-   independent read confirmed, and a UPC-E, EAN-8, EAN-13 or UPC-A read
-   whose digits read on no second scan line, beside the first or turned
-   six degrees from it. This
+   independent read confirmed, a UPC-E, EAN-8, EAN-13, UPC-A, ITF,
+   Codabar, Code 128, Telepen, short Code 39 or short Code 93 read whose
+   content reads on no second scan line, beside the first or turned six
+   degrees from it, and an EAN-13, UPC-A or EAN-8 read the light of its row
+   contradicts. This
    narrows wrong reads without ruling them out: reads with no measured
    margin (Micro QR, rMQR, other QR Code reads no parse measured) are
    published as read, and a correction inside the reserve can still be
