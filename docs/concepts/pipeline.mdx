@@ -142,11 +142,11 @@ settle a stage, stop S5 or be published:
   modules or less are refused and four or more are read. Every other
   render, bars of 6 to 12, 20, 40 and 69 modules turned up to 25 degrees,
   reads as before; blurred or noisy captures were not measured.
-- **The light of the row.** An EAN-13, UPC-A or EAN-8 can be read wrong on
-  every one of its rows, with a right check digit. Such a read is refused
-  when the light of the row says another number much better, and an EAN-8
-  when its modules explain too little of it. The other number is not
-  published.
+- **The light of the row.** An EAN-13, UPC-A, EAN-8 or UPC-E can be read
+  wrong on every one of its rows, with a right check digit. Such a read is
+  refused when the light of the row says another number much better, and an
+  EAN-8 or a UPC-E when its modules explain too little of it. The other
+  number is not published.
 - **Read checks.** A DataBar or DataBar Limited text is its GTIN-14
   (fourteen digits; the decoder takes the linkage flag of a symbol linked
   to a composite component off its value); a plain port read whose bytes
@@ -208,7 +208,7 @@ makes the *cut point* machine-dependent, and the report says when it cut:
 a planned stage, attempt or rescue candidate the deadline prevents sets
 `trace.budget_exhausted: true` (partial); `false` is the unbounded report.
 The grid re-derivations, the re-read, the end-of-walk pass, the
-confirmation decodes, the second lines of a UPC/EAN read and the measurement
+confirmation decodes, the second lines of a linear read and the measurement
 of the primary QR Code's correction margin in the image have no budget and
 never set it. Cross-platform, libm transcendentals may differ in
 the last ulp; rxing's PDF417 decoder breaks ties in randomized order (the

@@ -59,8 +59,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **What it costs: some codes read before are no longer read.** An ITF, a
   Codabar, a Code 128 or a Telepen whose bars are five modules tall or less
   has no second line, and is not given. On 8,000 drawn pages that hold 11,930
-  codes, 72 of the 8,134 codes read before are no longer read (0.9 %), 50 of
-  them under two and a half pixels a module, and ITF first; 221 others are
+  codes, 72 of the 8,135 codes read before are no longer read (0.9 %), 50 of
+  them under two and a half pixels a module, and ITF first; 220 others are
   newly read, and codes nobody drew go from 142 to 8. On 3,000 drawn pages
   without a code they go from 74 to 0. On 598 photographs of products, one
   EAN-8 read before is no longer read, and four EAN-13 are newly read.
