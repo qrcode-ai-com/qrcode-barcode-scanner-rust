@@ -5,7 +5,7 @@
 
 use std::io::Cursor;
 
-use image::{DynamicImage, ImageReader};
+use image::{DynamicImage, ImageFormat, ImageReader};
 
 use crate::error::{Result, ScanError};
 use crate::input::{Limits, validate_dims};
@@ -239,8 +239,81 @@ fn opened(bytes: &[u8], held: image::Limits) -> Result<ImageReader<Cursor<&[u8]>
     let mut reader = ImageReader::new(Cursor::new(bytes))
         .with_guessed_format()
         .map_err(|e| unreadable(&e))?;
+    if let Some(what) = instead_of_a_picture(bytes, reader.format()) {
+        return Err(unreadable(&what));
+    }
     reader.limits(held);
     Ok(reader)
+}
+
+/// Bytes at the start of a file looked at for what it is: past the comments
+/// of a drawing and what may come before a PDF.
+const HEAD: usize = 4_096;
+
+/// What a file given for a picture is instead, and what to do with it: two
+/// short sentences a person reads on every surface. `format` is what its
+/// first bytes say. `None` for a picture in a format read here, and for a
+/// file nobody can name, whose reason is the decoder's.
+fn instead_of_a_picture(bytes: &[u8], format: Option<ImageFormat>) -> Option<String> {
+    let head = &bytes[..bytes.len().min(HEAD)];
+    let format = match format {
+        Some(format) if format.reading_enabled() => return None,
+        Some(format) => *format.extensions_str().first()?,
+        None if head.is_empty() => {
+            return Some("the file is empty. Copy it or download it again".to_owned());
+        }
+        None if head.windows(5).any(|at| at == b"%PDF-") => {
+            let scan = "Save its page as PNG or JPEG and scan that picture";
+            return Some(format!("the file is a PDF document. {scan}"));
+        }
+        None => match first_tag(head) {
+            Some("<svg") => "svg",
+            Some(_) => {
+                let get = "Download the picture itself";
+                return Some(format!("the file is a web page, not a picture. {get}"));
+            }
+            None => phone_format(head)?,
+        },
+    };
+    Some(format!(
+        "the file is in the {} format, which the scanner does not read. Save it as PNG or JPEG \
+         first",
+        format.to_uppercase()
+    ))
+}
+
+/// The tag of a drawing or of a page in a text of tags, the first of them:
+/// each one may hold the other.
+fn first_tag(head: &[u8]) -> Option<&'static str> {
+    let text = String::from_utf8_lossy(head).to_ascii_lowercase();
+    let blank = |c: char| c.is_whitespace() || c == '\u{feff}';
+    if !text.trim_start_matches(blank).starts_with('<') {
+        return None;
+    }
+    ["<svg", "<html", "<!doctype html"]
+        .into_iter()
+        .filter_map(|tag| Some((text.find(tag)?, tag)))
+        .min()
+        .map(|(_, tag)| tag)
+}
+
+/// The format of a picture in an ISO media file, the one phones save photos
+/// in, by the brands it names.
+fn phone_format(head: &[u8]) -> Option<&'static str> {
+    let (&size, file) = head.split_first_chunk()?;
+    let size = usize::try_from(u32::from_be_bytes(size)).ok()?;
+    let brands = file.strip_prefix(b"ftyp")?;
+    let brands = &brands[..brands.len().min(size.checked_sub(8)?)];
+    [
+        (b"avif", "avif"),
+        (b"heic", "heic"),
+        (b"heix", "heic"),
+        (b"mif1", "heif"),
+        (b"msf1", "heif"),
+    ]
+    .into_iter()
+    .find(|(brand, _)| brands.as_chunks().0.contains(brand))
+    .map(|(_, name)| name)
 }
 
 fn unreadable(why: &dyn std::fmt::Display) -> ScanError {
@@ -276,5 +349,75 @@ mod tests {
         );
         // and the next one opens
         assert_eq!(scan().unwrap().detections, whole);
+    }
+
+    /// A picture the reader is given in a format it does not read is named by
+    /// its content, whatever the name of its file.
+    #[test]
+    fn a_file_that_is_no_picture_read_is_named_with_what_to_do() {
+        const SAVE: &str = "which the scanner does not read. Save it as PNG or JPEG first";
+        let refused = |bytes: &[u8]| {
+            let error = crate::Scanner::default()
+                .scan(crate::ImageInput::encoded(bytes))
+                .unwrap_err();
+            assert_eq!(error.code(), "QRS-001");
+            let said = error.to_string();
+            said.strip_prefix("unsupported or corrupt image: ")
+                .unwrap()
+                .to_owned()
+        };
+        for (bytes, name) in [
+            (&b"\0\0\0\x20ftypheic\0\0\0\0mif1MiHEheic"[..], "HEIC"),
+            (b"\0\0\0\x18ftypmif1\0\0\0\0heixmif1", "HEIC"),
+            (b"\0\0\0\x18ftypmif1\0\0\0\0mif1miaf", "HEIF"),
+            (b"\0\0\0\x1cftypmif1\0\0\0\0mif1avifmiaf", "AVIF"),
+            (b"\0\0\0\x18ftypavif\0\0\0\0avifmif1", "AVIF"),
+            (b"II*\0\x08\0\0\0", "TIFF"),
+            (b"BM\x36\0\0\0", "BMP"),
+            (b"<svg xmlns=\"http://www.w3.org/2000/svg\"/>", "SVG"),
+            (
+                b"\xEF\xBB\xBF<?xml version=\"1.0\"?>\n<!-- drawn by hand -->\n<!DOCTYPE svg>\n\
+                  <SVG><foreignObject><html/></foreignObject></SVG>",
+                "SVG",
+            ),
+        ] {
+            assert_eq!(
+                refused(bytes),
+                format!("the file is in the {name} format, {SAVE}")
+            );
+        }
+        for page in [
+            &b"\n <!DOCTYPE html><title>404</title><svg/>"[..],
+            b"<html lang=\"en\"><body><svg/></body></html>",
+        ] {
+            assert_eq!(
+                refused(page),
+                "the file is a web page, not a picture. Download the picture itself"
+            );
+        }
+        for document in [&b"%PDF-1.4\n"[..], b"\r\n%PDF-2.0\n"] {
+            assert_eq!(
+                refused(document),
+                "the file is a PDF document. Save its page as PNG or JPEG and scan that picture"
+            );
+        }
+        assert_eq!(
+            refused(b""),
+            "the file is empty. Copy it or download it again"
+        );
+        // nothing known is named: a text, a list of tags, a film, boxes cut short
+        for unknown in [
+            &b"not an image"[..],
+            b"<rss><channel/></rss>",
+            b"the <svg> tag",
+            b"\0\0\0\x18ftypisom\0\0\0\0isommp42",
+            b"\0\0\0\x04ftypheic",
+            b"\0\0\0\x10ftypisom\0\0\0\0heic",
+            b"\0\0\0",
+        ] {
+            assert_eq!(refused(unknown), "The image format could not be determined");
+        }
+        // a picture of a format read here keeps the reason of its decoder
+        assert!(refused(b"GIF89a").starts_with("Format error decoding Gif"));
     }
 }

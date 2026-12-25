@@ -45,8 +45,8 @@ Everything below is one `ScanReport`. `--pretty` renders it like an instrument:
 
 ```text
 content   https://qrc-ai.com/76xMa          ← decoded text
-symbology QrCode                             ← WHAT KIND of code (20 possible)
-payload   Url { url: "…" }                   ← WHAT IT MEANS, classified (13 kinds)
+symbology qr_code                            ← WHAT KIND of code (20 possible)
+payload   url                                ← WHAT IT MEANS, classified (13 kinds)
 symbol    v2 · 25x25 modules                 ← QR geometry
 engines   rxing+rqrr                          ← who decoded (or "rescue")
 score     89/100 (Excellent)                 ← the MARGIN, not "did it decode"
@@ -65,7 +65,7 @@ hint      …                                  ← machine-actionable fixes (gen
 qrscan fixtures/clean/OK_68ms_100_4e875a2c.png --pretty
 ```
 
-👀 **Expect:** `QrCode`, payload `Url`, **score `89/100 (Excellent)`**, every axis
+👀 **Expect:** `qr_code`, payload `url`, **score `89/100 (Excellent)`**, every axis
 maxed **except `rotation 1/5`**, `uec margin 1.00`, `iso15415 overall A`.
 
 💡 **Why it matters:** it decodes perfectly, yet the score is 89 — because the
@@ -83,7 +83,7 @@ it fails in the wild. A plain scanner just says "decoded".
 ```bash
 for f in fixtures/symbology/*; do echo "── $(basename "$f")"; qrscan "$f" --pretty | head -3; done
 ```
-👀 12 codes decode: `Ean13`, `DataMatrix`, `Aztec`, `Pdf417`, `Code128`, `MicroQr`… (of 20 supported).
+👀 12 codes decode: `ean13`, `data_matrix`, `aztec`, `pdf417`, `code128`, `micro_qr`… (of 20 supported).
 
 **(b) Payload** — what the content *means*. Mint one of each with `qrencode`:
 ```bash
@@ -91,14 +91,14 @@ qrencode -o /tmp/wifi.png 'WIFI:T:WPA;S:MyNetwork;P:secret123;;'
 qrencode -o /tmp/geo.png  'geo:48.8584,2.2945'
 qrencode -o /tmp/btc.png  'bitcoin:1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa?amount=0.5'
 qrencode -o /tmp/dl.png   'https://id.gs1.org/01/09506000134352/10/LOT1'
-for f in wifi geo btc dl; do echo "── $f"; qrscan "/tmp/$f.png" --pretty | grep '^payload'; done
+for f in wifi geo btc dl; do echo "── $f"; qrscan "/tmp/$f.png" --pretty | sed -n '/^payload/,/^symbol /p'; done
 ```
 👀 **Expect (verified):**
 ```
-wifi → Wifi { ssid: "MyNetwork", security: "WPA", password: "secret123", hidden: false }
-geo  → Geo { lat: 48.8584, lon: 2.2945 }
-btc  → Crypto { scheme: "bitcoin", address: "1A1zP1…", amount: "0.5" }
-dl   → Gs1DigitalLink { gtin: "09506000134352", conformant: true, … }   ← Sunrise-2027 retail form
+wifi → wifi · hidden false · password secret123 · security WPA · ssid MyNetwork
+geo  → geo · lat 48.8584 · lon 2.2945
+btc  → crypto · address 1A1zP1… · amount 0.5 · scheme bitcoin
+dl   → gs1_digital_link · conformant true · gtin 09506000134352 · …   ← Sunrise-2027 retail form
 ```
 💡 An `ean13` symbology carries a `gs1` payload; a `qr_code` might carry `url`,
 `wifi`, or `crypto`. Two questions, two fields.
@@ -114,7 +114,7 @@ qrscan fixtures/degraded/FAIL_1491ms_0_584c998c.png --pretty; echo "exit=$?"   #
 ```
 👀 **The rescue:** both standard engines fail; the S5 errors-and-erasures stage
 recovers the exact URL → `engines rescue`, **score `0` (Poor)**, `uec margin 0.00
-grade F`, and 4 hints incl. **`LowCorrectionMargin { errors: 11, capacity: 22 }`**.
+grade F`, and 4 hints incl. **`low_correction_margin · capacity 22 · errors 11`**.
 
 💡 **Honest by construction:** it decodes the undecodable *and* refuses to pretend
 it's healthy — "decodes, but unreliable, regenerate". Decoding and reliability are

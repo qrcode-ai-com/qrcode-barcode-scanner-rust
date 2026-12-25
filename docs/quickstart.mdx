@@ -105,6 +105,7 @@ browser package uses one portable WASM. See the
     | Command | What it prints |
     |---|---|
     | `qrscan image.png` | the full `ScanReport` in JSON |
+    | `qrscan image.png --plain` | one line for each code: its format and its text (from 0.15.0) |
     | `qrscan image.png --pretty` | a summary for a person, with the grade of each test |
     | `qrscan image.png -s` | the bare score, for a script |
     | `qrscan image.png -s --budget-ms 0` | the same score without a time limit, which never changes |

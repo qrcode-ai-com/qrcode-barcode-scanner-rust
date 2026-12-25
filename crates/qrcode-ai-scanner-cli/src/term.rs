@@ -1,7 +1,7 @@
 //! The colour seam — the ONLY home for raw ANSI in the `qrscan`
 //! binary (one seam per binary · semantic-not-decorative · gate
-//! `NO_COLOR > CLICOLOR_FORCE > TTY`). JSON and `--score-only` are
-//! machine surfaces and never route through here.
+//! `NO_COLOR > CLICOLOR_FORCE > TTY`). JSON, `--plain` and `--score-only`
+//! are machine surfaces and never route through here.
 
 use std::io::IsTerminal;
 

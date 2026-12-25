@@ -87,6 +87,25 @@ How do I read every QR code and barcode in a folder of images from the command l
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
+## One line for each code
+
+From version 0.15.0, `--plain` prints the format and the text of each code, without another program:
+
+```sh
+qrscan label.jpg --plain
+```
+
+```text
+qr_code	https://qrc-ai.com/76xMa
+code128	STOCK-4827
+```
+
+A tab separates the two, so `qrscan label.jpg --plain | cut -f 2` gives the texts alone. When there is no code,
+nothing goes to stdout, and `no code found` goes to stderr.
+
+A code stays on its line whatever its text holds. A line break is shown as `\n`, a tab as `\t`, a terminal sequence as
+`\u{1b}` and a backslash as `\\`. The JSON report holds the exact text and its bytes.
+
 ## Read five codes in one picture
 
 <p align="center">
@@ -151,6 +170,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 | Option | What it does |
 |---|---|
+| `--plain` | Prints one line for each code: its format, a tab and its text. From version 0.15.0. |
 | `--pretty` | Prints every code for a person to read. The score judges the first one. |
 | `--formats ean13,code128` | Looks for these formats only. The names are the ones a report uses. |
 | `--profile fast` | Spends less time on each image. `full` is the default; `frame` decodes without a score. |
@@ -168,11 +188,14 @@ and GS1 modes included.
 |---|---|
 | `0` | At least one code was found, of any format. |
 | `1` | No code was found. |
-| `2` | The file or an option is not valid. The message on stderr starts with a `QRS` code. |
+| `2` | The file or an option is not valid, or the answer could not be written. One line on stderr says why. |
 | `3` | With `--score-only`: a code was read, but the time limit ended before its score was ready. |
 
 When the time limit cuts a scan, `trace.budget_exhausted` is `true` in the report, and an empty
 result is then not final. Run it again with a larger `--budget-ms`, or with `0`.
+
+A program that stops reading early, as in `qrscan label.jpg | head -1`, changes nothing: the exit code is the one of the
+scan.
 
 ## Common errors
 

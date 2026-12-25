@@ -64,7 +64,7 @@ report and, with --public, the qrscan-cli-fetch/1 receipts. It requires one
 passing receipt per row; the release directory's SHA256SUMS sha256 (with
 --public, the anchor's, which the fetched SHA256SUMS must match); each archive
 equal to its SHA256SUMS line; each container's glibc and platform; the unwind
-case exiting 101; trace.engine_panics 0 and every case passing on the truth
+case exiting 2; trace.engine_panics 0 and every case passing on the truth
 set; the checkout's HEAD^{commit} as consumer and contract commit (with
 --public, one contract commit); each GNU unwinder in build-info.json equal to
 the floor report's; one identities digest (with --public, the anchor's). It
@@ -1887,8 +1887,8 @@ def consumer_problems(label, receipt, target, box, want):
     unwind = [case for case in cases if case.get("id") == "unwind"]
     if len(unwind) != 1:
         problems.append(f"{label}: {len(unwind)} unwind cases, expected 1")
-    elif (unwind[0].get("ok"), unwind[0].get("exit")) != (True, 101):
-        problems.append(f"{label}: unwind did not pass (exit {unwind[0].get('exit')}, expected 101): the panic must "
+    elif (unwind[0].get("ok"), unwind[0].get("exit")) != (True, 2):
+        problems.append(f"{label}: unwind did not pass (exit {unwind[0].get('exit')}, expected 2): the panic must "
                         "unwind")
     panics = dig(receipt, "truth", "engine_panics_total")
     if type(panics) is not int or panics != 0:
@@ -3499,7 +3499,7 @@ def consumer_fixture(release, target, box, contract=COMMIT):
     data = (release / name).read_bytes()
     system, machine = NATIVE_HOSTS[target] if box is None else ("linux", target.split("-")[0])
     cases = [{"id": case, "exit": code, "expected_exit": code, "ok": True, "detail": []}
-             for case, code in (("version", 0), ("unwind", 101), ("truth-set/qr", 0), ("truth-set/ean-13", 0),
+             for case, code in (("version", 0), ("unwind", 2), ("truth-set/qr", 0), ("truth-set/ean-13", 0),
                                 ("truth-set/aztec", 0))]
     container = None if box is None else {
         "image": image_ref(box[0]), "platform": box[1], "image_platform": box[1], "docker": "28.5.1",
@@ -3619,7 +3619,7 @@ def _qualify_cases(t, fx, release):
     linux, darwin, windows = LABELS[0], LABELS[2], LABELS[4]
     alma, deb = LABELS[len(TRIPLES)], LABELS[len(TRIPLES) + 3]
     alpine = LABELS[len(TRIPLES) + 4]
-    unwind_134 = {"id": "unwind", "exit": 134, "expected_exit": 101, "ok": False, "detail": ["exit 134, expected 101"]}
+    unwind_134 = {"id": "unwind", "exit": 134, "expected_exit": 2, "ok": False, "detail": ["exit 134, expected 2"]}
     member = f"{archive_file(darwin)}!qrcode-barcode-scanner-cli-0.11.0-{darwin}/qrscan"
 
     def receipt_of(label, *keys, value):
@@ -3650,7 +3650,7 @@ def _qualify_cases(t, fx, release):
         ("a wrong platform", receipt_of(alma, "container", "platform", value="linux/arm64"),
          [f"{alma}: glibc 2.28 on linux/arm64, expected 2.28 on linux/amd64"]),
         ("a failed unwind", receipt_of(linux, "cases", 1, value=unwind_134),
-         [f"{linux}: unwind did not pass (exit 134, expected 101): the panic must unwind"]),
+         [f"{linux}: unwind did not pass (exit 134, expected 2): the panic must unwind"]),
         ("no unwind case", lambda r: r[path[LABELS[1]]]["cases"].pop(1), [f"{LABELS[1]}: 0 unwind cases, expected 1"]),
         ("engine_panics 1", receipt_of(windows, "truth", "engine_panics_total", value=1),
          [f"{windows}: engine-panics: the truth set reports trace.engine_panics 1, expected 0"]),

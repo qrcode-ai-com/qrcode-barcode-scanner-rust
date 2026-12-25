@@ -67,9 +67,29 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   whose geometry is neither a `quad` nor a `segment`, and pixels too few or
   too even to compare (spec/01 § Occurrences). The TypeScript, Python and
   Flutter types follow (`Occurrence.redRatio` in Dart).
+- **`qrscan --plain` prints one line for each code**: its format, a tab and
+  its text. `qrscan photo.jpg --plain` answers at once, without another
+  program, and `cut`, `grep` or a loop take the lines as they are. A text
+  cannot end its line or act on the terminal: a line break, a tab, a terminal
+  sequence and the characters that hide or turn a text are shown escaped
+  (spec/03 § CLI `--plain` lines). Nothing is scored, so the whole time budget
+  goes to the codes. The JSON report stays the default and does not change.
+- **`qrscan --help` ends with a first scan that works in an empty folder**: the
+  command that downloads a photo, the one that reads it, and its five lines.
 
 ### Changed
 
+- **A file that is no picture is named, with what to do about it.** An empty
+  file, a PDF, a HEIC photo, an SVG drawing, a web page saved as a picture and
+  a picture in a format that is not read (AVIF, TIFF, BMP) each have their
+  sentence, by their content and not by their name. It is the message of
+  `QRS-001` in the library, so Node.js, Python, the browser and the mobile
+  bindings show it too. The code, its place and the exit code do not change.
+  `qrscan` also says so for a folder, a web address and a missing file.
+- **`qrscan --pretty` uses the words of the report.** A format is `qr_code`,
+  the name `--formats` takes, and no longer `QrCode`. The fields of a Wi-Fi
+  code, a contact or a GS1 code have a line each. A picture without a code is
+  `no code found`, since barcodes are read too.
 - **A scan ends closer to its time.** The time budget and the cancellation
   are now looked at inside a reading of the picture, and no longer only
   between two. What was read until then is kept, and
@@ -154,6 +174,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **`qrscan` no longer panics when its output is closed or full.**
+  `qrscan photo.jpg | head -1` ended with a Rust panic and exit code 101. It is
+  now silent, and the exit code is the one of the scan. An answer that cannot
+  be written for another reason, such as a full disk, is one sentence on stderr
+  and exit code 2. An error keeps its exit code when nobody reads its message.
 - **A reader that fails no longer hides the codes of the others.** When the
   reader of one symbology fails on a picture, what the other readers found
   there is kept. The failure is counted in `trace.engine_panics`, as before.

@@ -231,7 +231,7 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   strips terminal controls (`sanitize_terminal` in the CLI).
 - Colour only through `crates/qrcode-ai-scanner-cli/src/term.rs` (one
   seam per binary · `NO_COLOR > CLICOLOR_FORCE > TTY` · JSON and
-  `--score-only` never carry an escape).
+  `--score-only` never carry an escape, nor does `--plain`).
 
 ## Gotchas that have bitten before
 

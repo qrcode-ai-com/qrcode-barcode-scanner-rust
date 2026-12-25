@@ -20,7 +20,7 @@ unicode names and the shared truth set (fixtures/consumer-truth.json, judged by 
 Every case runs with PATH holding system directories only, new empty HOME and temporary
 directories, and no CARGO_*, RUST*, RAYON_*, colour or token variable unless the case sets it:
 version, help, capabilities, usage and read errors, the JSON, frame, score-only and pretty outputs,
-colour, paths, the PATH lookup, a panic that must unwind (exit 101, never an abort) and the truth
+colour, paths, the PATH lookup, a panic that must unwind (exit 2, never an abort) and the truth
 set, where every report must carry trace.engine_panics 0. With --container the same cases run in
 that digest-pinned image (docker run --network none --read-only --cap-drop ALL ...) on the extracted
 tree mounted read-only, and the image's libc must match --expect-glibc or --expect-musl. Not executed: exit 3 (budget-
@@ -536,12 +536,12 @@ def stderr_is(want):
     return check
 
 
-def stderr_matches(pattern, plain=True):
+def stderr_matches(pattern):
     regex = re.compile(pattern)
 
     def check(out, err, code):
         problems = [] if regex.fullmatch(err) else [f"stderr {err[:300]!r} does not match {pattern!r}"]
-        return problems + (["an ESC in stderr"] if plain and "\x1b" in err else [])
+        return problems + (["an ESC in stderr"] if "\x1b" in err else [])
     return check
 
 
@@ -552,17 +552,21 @@ def clap_error(*needles):
     return check
 
 
-def read_error(name, errno, colour=False):
-    """The CLI's unreadable-input line: the mark, the name as given, the OS text and its code."""
-    mark = "\x1b\\[1;31m✖\x1b\\[0m" if colour else "✖"
-    return mark + " cannot read " + re.escape(name) + r": [^\n\x1b]+ \(os error " + str(errno) + r"\)\n"
+MISSING_FILE = "No such file or directory. Check the name and the folder"
+FOLDER = "it is a folder. Name one picture in it"
+
+
+def read_error(name, why, colour=False):
+    """The CLI's unreadable-input line: the mark, the name as given, what it is and what to do."""
+    mark = "\x1b[1;31m✖\x1b[0m" if colour else "✖"
+    return f"{mark} cannot read {name}: {why}\n"
 
 
 def help_check(out, err, code):
     # help text may wrap anywhere: compare word runs
     words = " ".join(out.split())
-    problems = [f"help does not say {phrase!r}" for phrase in ("3 = a decoded QR the budget left unjudged", "exits 3")
-                if phrase not in words]
+    problems = [f"help does not say {phrase!r}" for phrase in ("3 = a decoded code the budget left unjudged", "exits 3",
+                                                             "qrscan market.jpg --plain") if phrase not in words]
     return problems + ([] if re.search(r"Usage: qrscan(\.exe)? \[OPTIONS\]", out) else ["no 'Usage: qrscan [OPTIONS]'"])
 
 
@@ -661,12 +665,12 @@ def colour_pretty_check(out, err, code):
 
 
 def unwind_check(out, err, code):
-    """A failed write to stdout panics in println!; the panic must unwind to exit 101."""
+    """An answer that cannot be written unwinds to main, as a panic does, and is exit 2 with its reason."""
     if code in ABORTS:
         return [f"the panic did not unwind (exit {code})"]
-    problems = [] if code == 101 else [f"exit {code}, expected 101"]
-    return problems + [f"stderr does not say {needle!r}" for needle in ("panicked", "failed printing to stdout")
-                       if needle not in err]
+    problems = [] if code == 2 else [f"exit {code}, expected 2"]
+    return problems + ([] if re.fullmatch(r"✖ cannot write the answer: [^\n]+\n", err)
+                       else [f"stderr {err[:200]!r} does not say why the answer cannot be written"])
 
 
 def where_check(binary):
@@ -736,8 +740,8 @@ def build_cases(ctx, versions, enums, truth_lib, truth, staged, tally):
         case("bad-budget", ["--budget-ms", "4294967296", control], 2, clap_error()),
         case("bad-preset", ["--score-preset", "nope", control], 2,
              stderr_is("✖ unknown score preset `nope` — expected design | capture\n")),
-        case("missing", ["absent.png"], 2, stderr_matches(read_error("absent.png", 2))),
-        case("directory", ["dir"], 2, stderr_matches(read_error("dir", 5 if system == "win32" else 21))),
+        case("missing", ["absent.png"], 2, stderr_is(read_error("absent.png", MISSING_FILE))),
+        case("directory", ["dir"], 2, stderr_is(read_error("dir", FOLDER))),
         case("malformed", ["invalid.png"], 2, stderr_matches(r"✖ [^\n]+ \[QRS-001\]\n")),
         case("control-json", full, 0, control_check(versions, identifier_required=required)),
         case("frame-json", [control, "--profile", "frame", "--budget-ms", "0"], 0, frame_check(versions)),
@@ -746,30 +750,32 @@ def build_cases(ctx, versions, enums, truth_lib, truth, staged, tally):
              stderr_is("✖ the frame profile computes no score (use --profile full|fast)\n")),
         case("empty-json", ["white.png", "--profile", "full", "--budget-ms", "0"], 1, empty_check(versions)),
         case("empty-score-only", ["white.png", "--score-only", "--budget-ms", "0"], 1,
-             stderr_is("no QR code found — no score\n"), stderr=True),
+             stderr_is("no code found — no score\n"), stderr=True),
+        case("plain", [control, "--plain", "--budget-ms", "0"], 0, stdout_is(f"qr_code\t{CONTROL_TEXT}\n")),
+        case("empty-plain", ["white.png", "--plain", "--budget-ms", "0"], 1, stderr_is("no code found\n"), stderr=True),
         case("pretty", pretty, 0, pretty_check("content   " + CONTROL_TEXT, True)),
-        case("pretty-empty", ["white.png", "--pretty", "--budget-ms", "0"], 1, pretty_check("no QR code found", False)),
-        case("colour-error", ["absent.png"], 2, stderr_matches(read_error("absent.png", 2, colour=True), plain=False),
+        case("pretty-empty", ["white.png", "--pretty", "--budget-ms", "0"], 1, pretty_check("no code found", False)),
+        case("colour-error", ["absent.png"], 2, stderr_is(read_error("absent.png", MISSING_FILE, colour=True)),
              env=colour),
-        case("colour-no-color", ["absent.png"], 2, stderr_matches(read_error("absent.png", 2)),
+        case("colour-no-color", ["absent.png"], 2, stderr_is(read_error("absent.png", MISSING_FILE)),
              env={**colour, "NO_COLOR": "1"}),
         case("colour-json", full, 0, control_check(versions, identifier_required=required), env=colour),
         case("colour-pretty", pretty, 0, colour_pretty_check, env=colour),
         case("absolute", [absolute, "--budget-ms", "0"], 0, content),
         case("unicode", [f"{UNICODE_DIR}/{UNICODE_FILE}", "--budget-ms", "0"], 0, content),
-        case("unicode-missing", [UNICODE_MISSING], 2, stderr_matches(read_error(UNICODE_MISSING, 2))),
+        case("unicode-missing", [UNICODE_MISSING], 2, stderr_is(read_error(UNICODE_MISSING, MISSING_FILE))),
     ]
     if ctx["box"]:
         box = ctx["box"]
         cases.append(case("path-lookup", ["--version"], 0, stdout_is(banner), entrypoint="qrscan",
                           env={"PATH": f"/opt/qrscan/{ctx['stem']}:/usr/bin:/bin"}))
-        cases.append(case("unwind", ["-c", 'exec "$0" --capabilities >/dev/full', box["binary"]], 101, unwind_check,
+        cases.append(case("unwind", ["-c", 'exec "$0" --capabilities >/dev/full', box["binary"]], 2, unwind_check,
                           entrypoint="/bin/sh", own_exit=True, stderr=True))
     else:
         for case_id, command in lookup_commands(system, ctx["env"].get("SystemRoot", "C:\\Windows")):
             check = where_check(ctx["binary"]) if case_id == "path-lookup-where" else stdout_is(banner)
             cases.append(case(case_id, [], 0, check, command=command, first=ctx["binary"].parent))
-        cases.append(case("unwind", ["--capabilities"], 101, unwind_check, sink=True, own_exit=True, stderr=True))
+        cases.append(case("unwind", ["--capabilities"], 2, unwind_check, sink=True, own_exit=True, stderr=True))
         if system == "linux":
             cases.append(case("non-utf8-name", [NON_UTF8, "--budget-ms", "0"], 0, content))
     if system == "win32":
@@ -807,17 +813,28 @@ def decode(data, name, problems):
         return data.decode("utf-8", "replace")
 
 
+def sink(system):
+    """[a stdout no write succeeds on, what stays open beside it]: the program must say so, where a reader
+    that stopped is no fault."""
+    if system == "linux":
+        return [open("/dev/full", "wb")]
+    if system == "win32":
+        # a handle that may only be read
+        return [open(os.devnull, "rb")]
+    # a full pipe that nobody reads and that does not wait
+    read, write = (os.fdopen(end, mode, 0) for end, mode in zip(os.pipe(), ("rb", "wb")))
+    os.set_blocking(write.fileno(), False)
+    while write.write(bytes(65536)):
+        pass
+    return [write, read]
+
+
 def run_case(ctx, case):
     """Run one case and judge it: its receipt record, whose detail names every problem."""
     argv, env, keys = prepare(ctx, case)
-    problems, code, out, err, sink, stdout = [], None, b"", b"", None, subprocess.PIPE
-    if case.get("sink") and ctx["system"] == "linux":
-        sink = stdout = open("/dev/full", "wb")
-    elif case.get("sink"):
-        # the write end of a pipe whose read end is closed before the spawn
-        read, sink = os.pipe()
-        os.close(read)
-        stdout = sink
+    problems, code, out, err, stdout, opened = [], None, b"", b"", subprocess.PIPE, []
+    if case.get("sink"):
+        stdout, *_ = opened = sink(ctx["system"])
     try:
         done = subprocess.run(argv, cwd=ctx["stage"], env=env, stdin=subprocess.DEVNULL, stdout=stdout,
                               stderr=subprocess.PIPE, timeout=TIMEOUT)
@@ -828,10 +845,8 @@ def run_case(ctx, case):
     except OSError as error:
         problems.append(f"cannot run: {error}")
     finally:
-        if isinstance(sink, int):
-            os.close(sink)
-        elif sink is not None:
-            sink.close()
+        for stream in opened:
+            stream.close()
     out_text, err_text = decode(out, "stdout", problems), decode(err, "stderr", problems)
     if code is not None:
         expected = case["exit"]
@@ -1255,11 +1270,10 @@ def out(text):
     except OSError as error:
         if DEFECT == "abort-unwind":
             os._exit(134)
-        sys.stderr.buffer.write(("\nthread 'main' (1) panicked at library/std/src/io/stdio.rs:1166:9:\n"
-                                 "failed printing to stdout: %s (os error %d)\n"
-                                 % (error.strerror, error.errno)).encode())
+        sys.stderr.buffer.write(("%s cannot write the answer: %s (os error %d)\n"
+                                 % (MARK, error.strerror, error.errno)).encode())
         sys.stderr.buffer.flush()
-        os._exit(101)
+        os._exit(2)
 
 
 def fail(text, code=2):
@@ -1285,7 +1299,7 @@ def main(args):
     options, image, rest = {"--profile": "full", "--budget-ms": "4000"}, None, list(args)
     while rest:
         arg = rest.pop(0)
-        if arg in ("--pretty", "-p", "--score-only", "-s"):
+        if arg in ("--plain", "--pretty", "-p", "--score-only", "-s"):
             options[{"-p": "--pretty", "-s": "--score-only"}.get(arg, arg)] = True
         elif arg in ("--profile", "--budget-ms", "--score-preset") and rest:
             options[arg] = rest.pop(0)
@@ -1306,7 +1320,8 @@ def main(args):
             data = handle.read()
     except OSError as error:
         name = image.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
-        fail("%s cannot read %s: %s (os error %d)\n" % (MARK, name, error.strerror, error.errno),
+        why = CONFIG["folder"] if os.path.isdir(image) else CONFIG["missing"]
+        fail("%s cannot read %s: %s\n" % (MARK, name, why),
              0 if DEFECT == "missing-exit-0" and error.errno == 2 else 2)
     if options.get("--score-preset", "design") not in ("design", "capture"):
         fail("%s unknown score preset `%s` — expected design | capture\n" % (MARK, options["--score-preset"]))
@@ -1332,10 +1347,14 @@ def main(args):
             out("%d\n" % report["score"]["value"])
             return 0
         if not detections:
-            fail("no QR code found — no score\n", 1)
+            fail("no code found — no score\n", 1)
         fail("%s the frame profile computes no score (use --profile full|fast)\n" % MARK)
-    if "--pretty" in options:
-        lines = ["content   " + detections[0]["content"]["text"] if detections else "no QR code found"]
+    if "--plain" in options:
+        if not detections:
+            fail("no code found\n", 1)
+        out("".join("%s\t%s\n" % (code["symbology"], code["content"]["text"]) for code in detections))
+    elif "--pretty" in options:
+        lines = ["content   " + detections[0]["content"]["text"] if detections else "no code found"]
         if report["score"] is not None:
             value = "%d/100" % report["score"]["value"]
             lines.append("score     %s (Excellent)" % ("\x1b[1;32m%s\x1b[0m" % value if COLOUR else value))
@@ -1350,13 +1369,14 @@ def main(args):
 sys.exit(main(sys.argv[1:]))
 '''
 # clap wraps help text anywhere; these lines wrap inside both phrases the help case looks for
-STUB_HELP = ("Scan a QR code image: decode + scannability score + hints\n\nUsage: qrscan [OPTIONS] [IMAGE]\n\n"
-             "Options:\n      --budget-ms <BUDGET_MS>  With --score-only, a decoded QR the budget left unjudged exits\n"
+STUB_HELP = ("Read every QR code and barcode in an image, and score how well a QR code scans\n\n"
+             "Usage: qrscan [OPTIONS] [IMAGE]\n\n"
+             "Options:\n      --budget-ms <BUDGET_MS>  With --score-only, a decoded code the budget left unjudged exits\n"
              "                               3 (spec/02, spec/03)\n"
-             "  -s, --score-only             Exit codes: 0 = the value on stdout · 1 = no QR found · 2 = no\n"
-             "                               score in this configuration · 3 = a decoded QR the budget left\n"
+             "  -s, --score-only             Exit codes: 0 = the value on stdout · 1 = no code found · 2 = no\n"
+             "                               score in this configuration · 3 = a decoded code the budget left\n"
              "                               unjudged (nothing on stdout)\n"
-             "  -V, --version                Print version\n")
+             "  -V, --version                Print version\n\nExample:\n  qrscan market.jpg --plain\n")
 STUB_DEFECTS = ("wrong-version", "missing-exit-0", "esc-json", "malformed-exit-1", "frame-text", "capabilities-key",
                 "truth-content", "engine-panics", "truth-stderr", "abort-unwind")
 
@@ -1493,22 +1513,10 @@ def unit_checks(checks, scratch):
                  image, "--version"])
     for code in (-6, 134, 0xC0000409):
         checks.equal(f"unwind exit {code}", unwind_check("", "", code), [f"the panic did not unwind (exit {code})"])
-    checks.equal("unwind exit 101", unwind_check("", "thread 'main' panicked at x:\nfailed printing to stdout: "
-                                                          "Broken pipe (os error 32)\n", 101), [])
+    full = "✖ cannot write the answer: No space left on device (os error 28)\n"
+    checks.equal("unwind exit 2", unwind_check("", full, 2), [])
     checks.equal("unwind without its message", unwind_check("", "", 101),
-                ["stderr does not say 'panicked'", "stderr does not say 'failed printing to stdout'"])
-    lines = ("✖ cannot read dir: Access is denied. (os error 5)\n",
-             "✖ cannot read dir: Is a directory (os error 21)\n",
-             "\x1b[1;31m✖\x1b[0m cannot read a.png: No such file or directory (os error 2)\n")
-    for label, pattern, text, matches in (
-            ("errno 5", read_error("dir", 5), lines[0], True),
-            ("errno 21", read_error("dir", 21), lines[1], True),
-            ("errno 5 where 21 is due", read_error("dir", 21), lines[0], False),
-            ("colour", read_error("a.png", 2, colour=True), lines[2], True),
-            ("colour where plain is due", read_error("a.png", 2), lines[2], False),
-            ("two lines", read_error("dir", 21), lines[1].replace(": ", ":\n", 1), False)):
-        checks.true(f"error line: {label}", bool(re.fullmatch(pattern, text)) == matches,
-                    f"{text!r} {'does not match' if matches else 'matches'} {pattern!r}")
+                ["exit 101, expected 2", "stderr '' does not say why the answer cannot be written"])
     checks.equal("help, wrapped", help_check(STUB_HELP, "", 0), [])
     checks.equal("help, qrscan.exe", help_check(STUB_HELP.replace("qrscan [", "qrscan.exe ["), "", 0), [])
     checks.equal("help without exit 3", help_check(STUB_HELP.replace("exits", "ends"), "", 0),
@@ -1549,9 +1557,9 @@ def digest_checks(checks):
 # every host and mode runs these first, in this order
 BASE_IDS = ["version", "version-short", "help", "capabilities", "capabilities-exclusive", "no-image", "unknown-flag",
             "bad-profile", "bad-budget", "bad-preset", "missing", "directory", "malformed", "control-json",
-            "frame-json", "score-only", "score-only-frame", "empty-json", "empty-score-only", "pretty", "pretty-empty",
-            "colour-error", "colour-no-color", "colour-json", "colour-pretty", "absolute", "unicode",
-            "unicode-missing"]
+            "frame-json", "score-only", "score-only-frame", "empty-json", "empty-score-only", "plain", "empty-plain",
+            "pretty", "pretty-empty", "colour-error", "colour-no-color", "colour-json", "colour-pretty", "absolute",
+            "unicode", "unicode-missing"]
 
 
 def plan_checks(checks, scratch):
@@ -1573,7 +1581,7 @@ def plan_checks(checks, scratch):
     checks.equal("win32 plan: paths", [cases[name]["argv"][0] for name in ("forward-slashes", "long-path", "verbatim")],
                  [str(stage / control).replace("\\", "/"), str(ctx["long_path"]), "\\\\?\\" + str(stage / control)])
     checks.equal("win32 plan: unwind", {key: cases["unwind"].get(key) for key in ("argv", "exit", "sink", "own_exit")},
-                 {"argv": ["--capabilities"], "exit": 101, "sink": True, "own_exit": True})
+                 {"argv": ["--capabilities"], "exit": 2, "sink": True, "own_exit": True})
     checks.equal("win32 plan: not executed", [(one["id"], one["reason"]) for one in not_executed(ctx)][2:],
                  [("non-utf8-name", "Windows names are UTF-16")])
     image = "debian@sha256:" + "e" * 64
@@ -1604,7 +1612,7 @@ def stub_checks(checks, scratch, target):
     truth, consts, enums, version = load_contract(ROOT, truth_lib)
     versions = {"scanner": version, **consts}
     table = stub_table(truth_lib, truth, versions)
-    config = {"version": version, "help": STUB_HELP, "table": table,
+    config = {"version": version, "help": STUB_HELP, "table": table, "missing": MISSING_FILE, "folder": FOLDER,
               "capabilities": {"versions": versions, "engines": enums[0], "symbologies": enums[1]}}
 
     def stub(defect=None):
@@ -1632,7 +1640,7 @@ def stub_checks(checks, scratch, target):
     checks.equal("clean: case ids", [record["id"] for record in receipt["cases"]], ids)
     checks.equal("clean: cases not ok", [record["id"] for record in receipt["cases"]
                                          if not record["ok"] or record["exit"] != record["expected_exit"]], [])
-    checks.equal("clean: unwind exit", (by_id["unwind"]["exit"], by_id["unwind"]["expected_exit"]), (101, 101))
+    checks.equal("clean: unwind exit", (by_id["unwind"]["exit"], by_id["unwind"]["expected_exit"]), (2, 2))
     checks.equal("clean: path-lookup argv", by_id["path-lookup"]["argv"], ["qrscan", "--version"])
     scrubbed = ["HOME", "PATH", "TEMP", "TMP", "TMPDIR", "USERPROFILE"]
     checks.equal("clean: env keys", (by_id["version"]["env"], by_id["colour-no-color"]["env"]),
