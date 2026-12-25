@@ -35,10 +35,10 @@ scanner</a>.</p>
 <a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/cli">ανάγνωση barcode
 από τη γραμμή εντολών</a>.</p>
 
-<h3 id="first-scan">Δοκιμάστε την εγκατάσταση με μία φωτογραφία</h3>
-<p>Η φωτογραφία που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Το τέλος της εντολής, με το
+<h3 id="first-scan">Δοκιμάστε την εγκατάσταση με μία εικόνα παραδείγματος</h3>
+<p>Η εικόνα που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Το τέλος της εντολής, με το
 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, κρατά μόνο τη μορφή και το κείμενο κάθε κωδικού.</p>
-<pre tabindex="0" aria-label="Οι εντολές που διαβάζουν τη φωτογραφία του δέματος και το αποτέλεσμά τους"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Οι εντολές που διαβάζουν την εικόνα του δέματος και το αποτέλεσμά τους"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -46,7 +46,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Η φωτογραφία που κατεβάζει η πρώτη εντολή.</p>
+<p>Η εικόνα που κατεβάζει η πρώτη εντολή.</p>
 </figcaption>
 </figure>
 
@@ -160,7 +160,7 @@ barcode</a>.</p>
 <li><strong>Το Termux δεν βρίσκει το πακέτο:</strong> εκτελέστε πρώτα <code>pkg install tur-repo</code>.</li>
 <li><strong>Η Go ή η PHP δεν βρίσκει το <code>qrscan</code>:</strong> εγκαταστήστε ένα από τα
 <a href="#command-line">πακέτα γραμμής εντολών</a>.</li>
-<li><strong>Δεν βρέθηκε κωδικός:</strong> δοκιμάστε τη φωτογραφία του δέματος πιο πάνω και μετά διαβάστε τις
+<li><strong>Δεν βρέθηκε κωδικός:</strong> δοκιμάστε την εικόνα του δέματος πιο πάνω και μετά διαβάστε τις
 <a href="/el/skanarisma-qr-code-apo-eikona/#scan-tips">συμβουλές σάρωσης</a>.</li>
 </ul>
 <p>Για οτιδήποτε άλλο, <a href="/el/skanarisma-qr-code-apo-eikona/#issues">κάντε μια ερώτηση ή αναφέρετε ένα

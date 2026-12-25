@@ -29,11 +29,11 @@ dépôts. Deux guides en français détaillent les options, pour les
 <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/cli">QR codes en ligne de commande</a> et pour les
 <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/cli">codes-barres en ligne de commande</a>.</p>
 
-<h3 id="first-scan">Vérifier l’installation avec une photo</h3>
-<p>La photo à télécharger montre un colis dont l’étiquette porte deux codes.
+<h3 id="first-scan">Vérifier l’installation avec une image d’exemple</h3>
+<p>L’image à télécharger montre un colis dont l’étiquette porte deux codes.
 La fin de la commande
 utilise <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> pour ne garder que le format et le texte de chacun.</p>
-<pre tabindex="0" aria-label="Commandes qui scannent la photo du colis, et leur résultat"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/parcel.jpg
+<pre tabindex="0" aria-label="Commandes qui scannent l’image du colis, et leur résultat"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","https://qrcode-ai.com/fr-FR"]
@@ -41,7 +41,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img src="/assets/fr/parcel.webp" width="960" height="640" loading="lazy" alt="Un colis vert vu de dessus sur une table en bois vert ; son étiquette en français porte un QR code vert foncé et un large code-barres. Autour, des poires, des noix et un sécateur aux poignées rouges.">
 <figcaption>
-<p>La photo que télécharge la première commande.</p>
+<p>L’image que télécharge la première commande.</p>
 </figcaption>
 </figure>
 
@@ -126,7 +126,7 @@ vos outils, pour les <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/integr
 <li><strong>Termux ne trouve pas le paquet :</strong> lancez d’abord <code>pkg install tur-repo</code>.</li>
 <li><strong>Go ou PHP ne trouve pas <code>qrscan</code> :</strong> installez l’un des
 <a href="#command-line">paquets en ligne de commande</a>.</li>
-<li><strong>Aucun code n’est trouvé :</strong> essayez la photo du colis, puis lisez les
+<li><strong>Aucun code n’est trouvé :</strong> essayez l’image du colis, puis lisez les
 <a href="/fr/aide-lire-qr-code/#scan-tips">conseils de lecture</a>.</li>
 </ul>
 <p>Pour le reste, <a href="/fr/aide-lire-qr-code/#issues">posez une question ou signalez le problème</a>.</p>

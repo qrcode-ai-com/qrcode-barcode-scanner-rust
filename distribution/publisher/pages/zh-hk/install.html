@@ -18,9 +18,9 @@
 </ul>
 <p>各系統的壓縮檔和檢查碼都在<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">版本發佈頁面</a>（英文）。<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英文）會顯示上述部分套件庫目前提供的版本。兩篇中文教學說明各項參數：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取二維碼</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取條碼</a>。</p>
 
-<h3 id="first-scan">用一張相片測試安裝結果</h3>
-<p>下載的相片是一個包裹，標籤上有兩個碼。指令最後用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只留下每個碼的格式和文字。</p>
-<pre tabindex="0" aria-label="掃描包裹相片的指令與結果"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">用一張範例圖片測試安裝結果</h3>
+<p>下載的圖片是一個包裹，標籤上有兩個碼。指令最後用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只留下每個碼的格式和文字。</p>
+<pre tabindex="0" aria-label="掃描包裹圖片的指令與結果"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -28,7 +28,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>第一行指令下載的相片。</p>
+<p>第一行指令下載的圖片。</p>
 </figcaption>
 </figure>
 
@@ -91,6 +91,6 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <li><strong>macOS 封鎖下載的壓縮檔：</strong>先與版本發佈頁面比對 <span class="whole">SHA-256</span>，再到檔案所在的資料夾執行 <code>xattr -d com.apple.quarantine qrscan</code>。使用 Homebrew 則毋須這個步驟。</li>
 <li><strong>Termux 找不到套件：</strong>請先執行 <code>pkg install tur-repo</code>。</li>
 <li><strong>Go 或 PHP 找不到 <code>qrscan</code>：</strong>請安裝任一個<a href="#command-line">命令列套件</a>。</li>
-<li><strong>完全找不到碼：</strong>先試試上方的包裹相片，再閱讀<a href="/zh-hk/scan-qr-code-help/#scan-tips">掃描貼士</a>。</li>
+<li><strong>完全找不到碼：</strong>先試試上方的包裹圖片，再閱讀<a href="/zh-hk/scan-qr-code-help/#scan-tips">掃描貼士</a>。</li>
 </ul>
 <p>其他情況，歡迎<a href="/zh-hk/scan-qr-code-help/#issues">提問或回報問題</a>。</p>

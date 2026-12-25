@@ -29,10 +29,10 @@ viser, hvilken version nogle af pakkearkiverne ovenfor tilbyder lige nu. To guid
 indstillingerne: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/cli">læs QR-koder fra kommandolinjen</a>
 og <a href="https://qrcode-ai.com/da-DK/stregkodescanner/cli">læs stregkoder fra kommandolinjen</a>.</p>
 
-<h3 id="first-scan">Test installationen på ét foto</h3>
-<p>Det foto, du henter, viser en pakke med to koder på etiketten. Slutningen af kommandoen med <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
+<h3 id="first-scan">Test installationen på ét eksempelbillede</h3>
+<p>Det billede, du henter, viser en pakke med to koder på etiketten. Slutningen af kommandoen med <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 beholder kun formatet og teksten i hver kode.</p>
-<pre tabindex="0" aria-label="Kommandoerne, der læser fotoet af pakken, og deres resultat"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Kommandoerne, der læser billedet af pakken, og deres resultat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -40,7 +40,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Fotoet, som den første kommando henter.</p>
+<p>Billedet, som den første kommando henter.</p>
 </figcaption>
 </figure>
 
@@ -148,7 +148,7 @@ er det ikke nødvendigt.</li>
 <li><strong>Termux kan ikke finde pakken:</strong> Kør først <code>pkg install tur-repo</code>.</li>
 <li><strong>Go eller PHP kan ikke finde <code>qrscan</code>:</strong> Installer en af
 <a href="#command-line">pakkerne til kommandolinjen</a>.</li>
-<li><strong>Der blev ikke fundet en kode:</strong> Prøv fotoet af pakken ovenfor, og læs så
+<li><strong>Der blev ikke fundet en kode:</strong> Prøv billedet af pakken ovenfor, og læs så
 <a href="/da/scan-qr-kode-fra-billede/#scan-tips">scanningstipsene</a>.</li>
 </ul>
 <p>Gælder det noget andet, kan du <a href="/da/scan-qr-kode-fra-billede/#issues">stille et spørgsmål eller

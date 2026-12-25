@@ -12,7 +12,7 @@ dans la démo reste sur votre appareil.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>La version 0.14.2 lit cinq codes sur cette photo :</p>
+<p>La version 0.14.2 lit cinq codes sur cette image :</p>
 <dl>
 <dt>Code QR</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -33,25 +33,25 @@ plus ou moins bien selon son format.</p>
 <img {{qr}} loading="lazy">
 <h3>Codes QR</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">Sur cette photo : Code QR, <code>{{qr.qr_code}}</code></p>
+<p class="read">Sur cette image : Code QR, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Codes matriciels et empilés</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">Sur cette photo : {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">Sur cette image : {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Codes-barres des produits</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">Sur cette photo : <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">Sur cette image : <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Autres codes-barres</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">Sur cette photo : {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">Sur cette image : {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -262,7 +262,7 @@ in the United States and/or other countries.</p>
 <div>
 <p>Les paquets contiennent le moteur de lecture lui-même : votre application lit donc des images sans
 serveur.</p>
-<p>L’exemple est en Python. Enregistrez <a href="{{parcel.original}}">cette photo d’un colis</a> à côté de
+<p>L’exemple est en Python. Enregistrez <a href="{{parcel.original}}">cette image d’un colis</a> à côté de
 votre script. L’étiquette porte un code QR et un code-barres Code 128, et l’exemple écrit une ligne pour
 chacun.</p>
 <p>La documentation pour Python est sur <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Deux

@@ -31,10 +31,10 @@ bahasa Melayu menerangkan pilihannya: <a href="https://qrcode-ai.com/ms-MY/pengi
 QR daripada baris arahan</a> dan <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/cli">membaca kod bar
 daripada baris arahan</a>.</p>
 
-<h3 id="first-scan">Uji pemasangan pada satu foto</h3>
-<p>Foto yang anda muat turun menunjukkan bungkusan dengan dua kod pada labelnya. Hujung arahan itu, dengan
+<h3 id="first-scan">Uji pemasangan pada satu gambar contoh</h3>
+<p>Gambar yang anda muat turun menunjukkan bungkusan dengan dua kod pada labelnya. Hujung arahan itu, dengan
 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, hanya menyimpan format dan teks setiap kod.</p>
-<pre tabindex="0" aria-label="Arahan yang membaca foto bungkusan dan hasilnya"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Arahan yang membaca gambar bungkusan dan hasilnya"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -42,7 +42,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Foto yang dimuat turun oleh arahan pertama.</p>
+<p>Gambar yang dimuat turun oleh arahan pertama.</p>
 </figcaption>
 </figure>
 
@@ -152,7 +152,7 @@ QR</a> dan <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations">
 <li><strong>Termux tidak menjumpai pakej:</strong> jalankan <code>pkg install tur-repo</code> dahulu.</li>
 <li><strong>Go atau PHP tidak menjumpai <code>qrscan</code>:</strong> pasang salah satu
 <a href="#command-line">pakej baris arahan</a>.</li>
-<li><strong>Tiada kod ditemukan:</strong> cuba foto bungkusan di atas, kemudian baca
+<li><strong>Tiada kod ditemukan:</strong> cuba gambar bungkusan di atas, kemudian baca
 <a href="/ms/imbas-kod-qr-daripada-gambar/#scan-tips">petua mengimbas</a>.</li>
 </ul>
 <p>Untuk perkara lain, <a href="/ms/imbas-kod-qr-daripada-gambar/#issues">tanya soalan atau laporkan

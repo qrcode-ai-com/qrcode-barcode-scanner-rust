@@ -11,7 +11,7 @@ demo oopmaak, bly op jou toestel.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>Weergawe 0.14.2 lees vyf kodes op hierdie foto:</p>
+<p>Weergawe 0.14.2 lees vyf kodes op hierdie prent:</p>
 <dl>
 <dt>QR-kode</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@ hang van die formaat af.</p>
 <img {{qr}} loading="lazy">
 <h3>QR-kodes</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">Op hierdie foto: QR-kode, <code>{{qr.qr_code}}</code></p>
+<p class="read">Op hierdie prent: QR-kode, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Matrikskodes en gestapelde kodes</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">Op hierdie foto: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">Op hierdie prent: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Strepieskodes op produkte</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">Op hierdie foto: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">Op hierdie prent: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Ander strepieskodes</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">Op hierdie foto: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">Op hierdie prent: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -254,7 +254,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Die pakkette bevat die leesenjin self, so jou app lees beelde sonder ’n bediener.</p>
-<p>Die voorbeeld is in Python. Stoor <a href="{{parcel.original}}">hierdie foto van ’n pakkie</a> langs jou
+<p>Die voorbeeld is in Python. Stoor <a href="{{parcel.original}}">hierdie prent van ’n pakkie</a> langs jou
 skrip. Op die etiket is ’n QR-kode en ’n Code 128-strepieskode, en die voorbeeld skryf vir elkeen een
 reël.</p>
 <p>Die Python-dokumentasie is op <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Nog twee

@@ -18,7 +18,7 @@
 </ul>
 <p>ไฟล์บีบอัดของแต่ละระบบพร้อมค่าตรวจสอบอยู่ใน<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">หน้ารุ่นที่เผยแพร่</a> (ภาษาอังกฤษ) ส่วน <a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (ภาษาอังกฤษ) แสดงเวอร์ชันที่มีอยู่ตอนนี้ในคลังแพ็กเกจบางแห่งข้างต้น คู่มือภาษาไทยสองฉบับอธิบายตัวเลือกต่าง ๆ ได้แก่ <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/cli">อ่านคิวอาร์โค้ดจากบรรทัดคำสั่ง</a> และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/cli">อ่านบาร์โค้ดจากบรรทัดคำสั่ง</a></p>
 
-<h3 id="first-scan">ทดสอบการติดตั้งด้วยรูปถ่าย</h3>
+<h3 id="first-scan">ทดสอบการติดตั้งด้วยรูปตัวอย่าง</h3>
 <p>รูปที่ดาวน์โหลดเป็นกล่องพัสดุที่มีโค้ดสองโค้ดบนฉลาก ส่วนท้ายของคำสั่งใช้ <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> เพื่อแสดงเฉพาะชนิดและข้อความของแต่ละโค้ด</p>
 <pre tabindex="0" aria-label="คำสั่งที่สแกนรูปกล่องพัสดุ และผลลัพธ์"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -28,7 +28,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>รูปถ่ายที่คำสั่งแรกดาวน์โหลดมา</p>
+<p>รูปที่คำสั่งแรกดาวน์โหลดมา</p>
 </figcaption>
 </figure>
 

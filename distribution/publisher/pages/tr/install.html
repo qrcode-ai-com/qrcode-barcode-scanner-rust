@@ -29,10 +29,10 @@ bu depoların bazılarında bugün hangi sürümün bulunduğunu gösterir. Seç
 <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/cli">terminalde QR kod okuma</a> ve
 <a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/cli">terminalde barkod okuma</a>.</p>
 
-<h3 id="first-scan">Kurulumu bir fotoğrafla deneyin</h3>
-<p>İndirilen fotoğrafta, etiketinde iki kod bulunan bir koli var. Komutun sonundaki <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, her kodun
+<h3 id="first-scan">Kurulumu bir örnek görselle deneyin</h3>
+<p>İndirilen görselde, etiketinde iki kod bulunan bir koli var. Komutun sonundaki <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, her kodun
 yalnızca biçimini ve metnini bırakır.</p>
-<pre tabindex="0" aria-label="Koli fotoğrafını tarayan komutlar ve sonucu"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Koli görselini tarayan komutlar ve sonucu"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -40,7 +40,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>İlk komutun indirdiği fotoğraf.</p>
+<p>İlk komutun indirdiği görsel.</p>
 </figcaption>
 </figure>
 
@@ -149,7 +149,7 @@ komutunu çalıştırın. Homebrew ile bu adım gerekmez.</li>
 <li><strong>Termux paketi bulamıyor:</strong> önce <code>pkg install tur-repo</code> komutunu çalıştırın.</li>
 <li><strong>Go veya PHP <code>qrscan</code> komutunu bulamıyor:</strong> <a href="#command-line">komut satırı
 paketlerinden</a> birini kurun.</li>
-<li><strong>Hiç kod bulunamıyor:</strong> yukarıdaki koli fotoğrafını deneyin, sonra
+<li><strong>Hiç kod bulunamıyor:</strong> yukarıdaki koli görselini deneyin, sonra
 <a href="/tr/qr-kod-okutma-yardim/#scan-tips">okutma ipuçlarını</a> okuyun.</li>
 </ul>
 <p>Diğer konular için <a href="/tr/qr-kod-okutma-yardim/#issues">soru sorun ya da sorunu bildirin</a>.</p>

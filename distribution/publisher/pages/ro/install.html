@@ -31,10 +31,10 @@ arată ce versiune oferă acum câteva dintre depozitele de mai sus. Două ghidu
 <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/cli">citirea codurilor de bare din linia de
 comandă</a>.</p>
 
-<h3 id="first-scan">Verifică instalarea pe o poză</h3>
-<p>Poza pe care o descarci arată un colet cu două coduri pe etichetă. Sfârșitul comenzii, cu <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
+<h3 id="first-scan">Verifică instalarea pe o imagine de exemplu</h3>
+<p>Imaginea pe care o descarci arată un colet cu două coduri pe etichetă. Sfârșitul comenzii, cu <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 păstrează doar formatul și textul fiecărui cod.</p>
-<pre tabindex="0" aria-label="Comenzile care citesc poza coletului și rezultatul lor"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Comenzile care citesc imaginea coletului și rezultatul lor"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -42,7 +42,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Poza descărcată de prima comandă.</p>
+<p>Imaginea descărcată de prima comandă.</p>
 </figcaption>
 </figure>
 
@@ -150,7 +150,7 @@ Homebrew nu este nevoie.</li>
 <li><strong>Termux nu găsește pachetul:</strong> rulează mai întâi <code>pkg install tur-repo</code>.</li>
 <li><strong>Go sau PHP nu găsește <code>qrscan</code>:</strong> instalează unul dintre
 <a href="#command-line">pachetele pentru linia de comandă</a>.</li>
-<li><strong>Nu s-a găsit niciun cod:</strong> încearcă poza coletului de mai sus, apoi citește
+<li><strong>Nu s-a găsit niciun cod:</strong> încearcă imaginea coletului de mai sus, apoi citește
 <a href="/ro/scanare-cod-qr-din-imagine/#scan-tips">sfaturile de scanare</a>.</li>
 </ul>
 <p>Pentru orice altceva, <a href="/ro/scanare-cod-qr-din-imagine/#issues">pune o întrebare sau raportează o

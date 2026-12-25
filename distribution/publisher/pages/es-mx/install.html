@@ -31,10 +31,10 @@ muestra qué versión ofrecen hoy algunos de estos repositorios. Dos guías en e
 <a href="https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras/cli">leer códigos de barras desde la línea de
 comandos</a>.</p>
 
-<h3 id="first-scan">Prueba la instalación con una foto</h3>
-<p>La foto que vas a descargar muestra un paquete con dos códigos en la etiqueta. El final del comando, con
+<h3 id="first-scan">Prueba la instalación con una imagen de ejemplo</h3>
+<p>La imagen que vas a descargar muestra un paquete con dos códigos en la etiqueta. El final del comando, con
 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, deja solo el formato y el texto de cada código.</p>
-<pre tabindex="0" aria-label="Los comandos que leen la foto del paquete y su resultado"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Los comandos que leen la imagen del paquete y su resultado"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -42,7 +42,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>La foto que descarga el primer comando.</p>
+<p>La imagen que descarga el primer comando.</p>
 </figcaption>
 </figure>
 
@@ -149,7 +149,7 @@ carpeta. Con Homebrew no hace falta.</li>
 <li><strong>Termux no encuentra el paquete:</strong> ejecuta primero <code>pkg install tur-repo</code>.</li>
 <li><strong>Go o PHP no encuentran <code>qrscan</code>:</strong> instala uno de los
 <a href="#command-line">paquetes para la línea de comandos</a>.</li>
-<li><strong>No aparece ningún código:</strong> prueba la foto del paquete de arriba y después lee los
+<li><strong>No aparece ningún código:</strong> prueba la imagen del paquete de arriba y después lee los
 <a href="/es-mx/escanear-codigo-qr-de-una-imagen/#scan-tips">consejos para escanear</a>.</li>
 </ul>
 <p>Para cualquier otra cosa, <a href="/es-mx/escanear-codigo-qr-de-una-imagen/#issues">haz una pregunta o

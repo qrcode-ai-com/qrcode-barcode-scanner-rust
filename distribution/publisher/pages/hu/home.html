@@ -12,7 +12,7 @@ az Ön eszközén marad.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>A 0.14.2-es verzió öt kódot olvas ki ebből a fotóból:</p>
+<p>A 0.14.2-es verzió öt kódot olvas ki ebből a képből:</p>
 <dl>
 <dt>QR-kód</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -33,25 +33,25 @@ kód mennyire olvasható.</p>
 <img {{qr}} loading="lazy">
 <h3>QR-kódok</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">Ezen a fotón: QR-kód, <code>{{qr.qr_code}}</code></p>
+<p class="read">Ezen a képen: QR-kód, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Mátrixkódok és többsoros kódok</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">Ezen a fotón: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">Ezen a képen: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Termékek vonalkódjai</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">Ezen a fotón: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">Ezen a képen: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Egyéb vonalkódok</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">Ezen a fotón: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">Ezen a képen: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -259,7 +259,7 @@ in the United States and/or other countries.</p>
 <div>
 <p>A csomagok magát az olvasómotort tartalmazzák, ezért az alkalmazása szerver nélkül olvassa a képeket.</p>
 <p>A példa Python nyelvű. Mentse a szkript mellé <a href="{{parcel.original}}">ezt a csomagról készült
-fotót</a>. A címkén egy QR-kód és egy Code 128 vonalkód van, a példa mindkettőről kiír egy sort.</p>
+képet</a>. A címkén egy QR-kód és egy Code 128 vonalkód van, a példa mindkettőről kiír egy sort.</p>
 <p>A Python-dokumentáció itt olvasható: <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}.
 További két angol nyelvű oldal:
 <a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">a Rust-csomag a

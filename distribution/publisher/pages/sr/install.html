@@ -30,10 +30,10 @@ objašnjavaju opcije: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/cli">�
 linije</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/cli">čitanje bar-kodova iz komandne
 linije</a>.</p>
 
-<h3 id="first-scan">Isprobajte instalaciju na jednoj fotografiji</h3>
-<p>Fotografija koju preuzimate prikazuje paket sa dva koda na nalepnici. Kraj komande, sa alatkom
+<h3 id="first-scan">Isprobajte instalaciju na jednoj oglednoj slici</h3>
+<p>Slika koju preuzimate prikazuje paket sa dva koda na nalepnici. Kraj komande, sa alatkom
 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, ostavlja samo format i tekst svakog koda.</p>
-<pre tabindex="0" aria-label="Komande koje čitaju fotografiju paketa i njihov rezultat"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Komande koje čitaju sliku paketa i njihov rezultat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -41,7 +41,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Fotografija koju preuzima prva komanda.</p>
+<p>Slika koju preuzima prva komanda.</p>
 </figcaption>
 </figure>
 
@@ -150,7 +150,7 @@ Homebrew to nije potrebno.</li>
 <li><strong>Termux ne nalazi paket:</strong> prvo pokrenite <code>pkg install tur-repo</code>.</li>
 <li><strong>Go ili PHP ne nalazi <code>qrscan</code>:</strong> instalirajte jedan od
 <a href="#command-line">paketa za komandnu liniju</a>.</li>
-<li><strong>Nije pronađen nijedan kod:</strong> isprobajte gornju fotografiju paketa, pa pročitajte
+<li><strong>Nije pronađen nijedan kod:</strong> isprobajte gornju sliku paketa, pa pročitajte
 <a href="/sr/skeniranje-qr-koda-sa-slike/#scan-tips">savete za skeniranje</a>.</li>
 </ul>
 <p>Za sve ostalo <a href="/sr/skeniranje-qr-koda-sa-slike/#issues">postavite pitanje ili prijavite

@@ -12,7 +12,7 @@ demo se queda en tu dispositivo.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>La versión 0.14.2 lee cinco códigos en esta foto:</p>
+<p>La versión 0.14.2 lee cinco códigos en esta imagen:</p>
 <dl>
 <dt>Código QR</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -33,25 +33,25 @@ dañado o chueco depende de su formato.</p>
 <img {{qr}} loading="lazy">
 <h3>Códigos QR</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">En esta foto: Código QR, <code>{{qr.qr_code}}</code></p>
+<p class="read">En esta imagen: Código QR, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Códigos matriciales y apilados</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">En esta foto: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">En esta imagen: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Códigos de barras de productos</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">En esta foto: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">En esta imagen: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Otros códigos de barras</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">En esta foto: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">En esta imagen: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -259,7 +259,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Los paquetes ya traen el motor de lectura, así que tu app lee imágenes sin depender de un servidor.</p>
-<p>El ejemplo está en Python. Guarda <a href="{{parcel.original}}">esta foto de un paquete</a> junto a tu
+<p>El ejemplo está en Python. Guarda <a href="{{parcel.original}}">esta imagen de un paquete</a> junto a tu
 script. En la etiqueta hay un código QR y un código de barras Code 128, y el ejemplo escribe una línea por
 cada uno.</p>
 <p>La documentación de Python está en <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Otras

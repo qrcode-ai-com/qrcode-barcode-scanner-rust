@@ -29,10 +29,10 @@ Afrikaans verduidelik die opsies: <a href="https://qrcode-ai.com/af-ZA/qr-kode-s
 vanaf die opdragreël</a> en <a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/cli">lees
 strepieskodes vanaf die opdragreël</a>.</p>
 
-<h3 id="first-scan">Toets die installasie op een foto</h3>
-<p>Die foto wat jy aflaai, wys ’n pakkie met twee kodes op die etiket. Die einde van die opdrag, met
+<h3 id="first-scan">Toets die installasie op een voorbeeldprent</h3>
+<p>Die prent wat jy aflaai, wys ’n pakkie met twee kodes op die etiket. Die einde van die opdrag, met
 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, hou net elke kode se formaat en teks.</p>
-<pre tabindex="0" aria-label="Die opdragte wat die foto van die pakkie lees, en die resultaat daarvan"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Die opdragte wat die prent van die pakkie lees, en die resultaat daarvan"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -40,7 +40,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Die foto wat die eerste opdrag aflaai.</p>
+<p>Die prent wat die eerste opdrag aflaai.</p>
 </figcaption>
 </figure>
 
@@ -150,7 +150,7 @@ com.apple.quarantine qrscan</code> in die vouer uit. Met Homebrew is dit nie nod
 <li><strong>Termux kry nie die pakket nie:</strong> voer eers <code>pkg install tur-repo</code> uit.</li>
 <li><strong>Go of PHP kry nie <code>qrscan</code> nie:</strong> installeer een van die
 <a href="#command-line">pakkette vir die opdragreël</a>.</li>
-<li><strong>Geen kode gevind nie:</strong> probeer die foto van die pakkie hierbo en lees dan die
+<li><strong>Geen kode gevind nie:</strong> probeer die prent van die pakkie hierbo en lees dan die
 <a href="/af/skandeer-qr-kode-van-foto/#scan-tips">skandeerwenke</a>.</li>
 </ul>
 <p>Vir enigiets anders kan jy <a href="/af/skandeer-qr-kode-van-foto/#issues">’n vraag vra of ’n probleem

@@ -28,9 +28,9 @@
 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/cli">명령줄로 바코드
 읽기</a>.</p>
 
-<h3 id="first-scan">사진 한 장으로 설치 확인하기</h3>
-<p>내려받는 사진에는 라벨에 코드가 두 개 있는 택배 상자가 있습니다. 명령 끝의 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>는 코드마다 형식과 텍스트만 남깁니다.</p>
-<pre tabindex="0" aria-label="택배 상자 사진을 스캔하는 명령과 그 결과"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">예시 이미지 한 장으로 설치 확인하기</h3>
+<p>내려받는 이미지에는 라벨에 코드가 두 개 있는 택배 상자가 있습니다. 명령 끝의 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>는 코드마다 형식과 텍스트만 남깁니다.</p>
+<pre tabindex="0" aria-label="택배 상자 이미지를 스캔하는 명령과 그 결과"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -38,7 +38,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>첫 번째 명령이 내려받는 사진입니다.</p>
+<p>첫 번째 명령이 내려받는 이미지입니다.</p>
 </figcaption>
 </figure>
 
@@ -141,7 +141,7 @@ Colab</a>,
 <li><strong>Termux가 패키지를 찾지 못함:</strong> <code>pkg install tur-repo</code>를 먼저 실행하세요.</li>
 <li><strong>Go나 PHP가 <code>qrscan</code>을 찾지 못함:</strong> <a href="#command-line">명령줄 패키지</a> 가운데 하나를
 설치하세요.</li>
-<li><strong>코드를 하나도 찾지 못함:</strong> 위의 택배 상자 사진으로 시험해 보고 <a href="/ko/scan-qr-code-help/#scan-tips">스캔 요령</a>을
+<li><strong>코드를 하나도 찾지 못함:</strong> 위의 택배 상자 이미지로 시험해 보고 <a href="/ko/scan-qr-code-help/#scan-tips">스캔 요령</a>을
 읽어 보세요.</li>
 </ul>
 <p>그 밖의 문제는 <a href="/ko/scan-qr-code-help/#issues">질문하거나 신고해 주세요</a>.</p>

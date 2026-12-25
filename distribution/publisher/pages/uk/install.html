@@ -35,10 +35,10 @@ QR-кодів у командному рядку</a> і
 <a href="https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/cli">зчитування
 штрихкодів у командному рядку</a>.</p>
 
-<h3 id="first-scan">Перевірте встановлення на одному фото</h3>
-<p>Фото, яке ви завантажите, показує посилку з двома кодами на етикетці. Кінець команди з <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
+<h3 id="first-scan">Перевірте встановлення на одному зображенні-прикладі</h3>
+<p>Зображення, яке ви завантажите, показує посилку з двома кодами на етикетці. Кінець команди з <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 залишає лише формат і текст кожного коду.</p>
-<pre tabindex="0" aria-label="Команди, що зчитують фото посилки, та їхній результат"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Команди, що зчитують зображення посилки, та їхній результат"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -46,7 +46,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Фото, яке завантажує перша команда.</p>
+<p>Зображення, яке завантажує перша команда.</p>
 </figcaption>
 </figure>
 
@@ -161,7 +161,7 @@ Homebrew це не потрібно.</li>
 <li><strong>Termux не знаходить пакет:</strong> спершу виконайте <code>pkg install tur-repo</code>.</li>
 <li><strong>Go або PHP не знаходить <code>qrscan</code>:</strong> встановіть один із
 <a href="#command-line">пакетів командного рядка</a>.</li>
-<li><strong>Не знайдено жодного коду:</strong> спробуйте фото посилки вище, а потім прочитайте
+<li><strong>Не знайдено жодного коду:</strong> спробуйте зображення посилки вище, а потім прочитайте
 <a href="/uk/skanuvaty-qr-kod-z-foto/#scan-tips">поради зі сканування</a>.</li>
 </ul>
 <p>В інших випадках <a href="/uk/skanuvaty-qr-kod-z-foto/#issues">поставте запитання або повідомте про

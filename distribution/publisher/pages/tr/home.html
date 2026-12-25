@@ -11,7 +11,7 @@ kalır.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>0.14.2 sürümü bu fotoğrafta beş kod okuyor:</p>
+<p>0.14.2 sürümü bu görselde beş kod okuyor:</p>
 <dl>
 <dt>QR kod</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@ okunduğu biçimine göre değişir.</p>
 <img {{qr}} loading="lazy">
 <h3>QR kodlar</h3>
 <p>QR Code (karekod), Micro QR Code, rMQR Code</p>
-<p class="read">Bu fotoğrafta: QR kod, <code>{{qr.qr_code}}</code></p>
+<p class="read">Bu görselde: QR kod, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Matris ve yığın kodlar</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">Bu fotoğrafta: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">Bu görselde: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Ürün barkodları</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">Bu fotoğrafta: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">Bu görselde: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Diğer barkodlar</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">Bu fotoğrafta: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">Bu görselde: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -255,7 +255,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Paketler okuma motorunun kendisini içerir. Uygulamanız görselleri hiçbir sunucuya bağlanmadan okur.</p>
-<p>Örnek Python ile yazıldı. <a href="{{parcel.original}}">Bu koli fotoğrafını</a> betiğin yanına kaydedin.
+<p>Örnek Python ile yazıldı. <a href="{{parcel.original}}">Bu koli görselini</a> betiğin yanına kaydedin.
 Üzerinde bir QR kod ve bir Code 128 barkodu var; örnek her biri için bir satır yazdırır.</p>
 <p>Python belgeleri <a {{python_docs}}>{{python_docs.name}}</a> üzerinde{{python_docs.note}}. İki sayfa daha
 İngilizcedir:

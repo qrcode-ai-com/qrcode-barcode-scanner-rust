@@ -29,10 +29,10 @@ pojasnjujeta možnosti: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/cli"
 vrstice</a> in <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/cli">branje črtnih kod iz ukazne
 vrstice</a>.</p>
 
-<h3 id="first-scan">Preizkusite namestitev na eni fotografiji</h3>
-<p>Fotografija, ki jo prenesete, prikazuje paket z dvema kodama na nalepki. Konec ukaza z orodjem
+<h3 id="first-scan">Preizkusite namestitev na eni vzorčni sliki</h3>
+<p>Slika, ki jo prenesete, prikazuje paket z dvema kodama na nalepki. Konec ukaza z orodjem
 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> obdrži samo obliko zapisa in besedilo vsake kode.</p>
-<pre tabindex="0" aria-label="Ukazi, ki preberejo fotografijo paketa, in njihov rezultat"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Ukazi, ki preberejo sliko paketa, in njihov rezultat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -40,7 +40,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Fotografija, ki jo prenese prvi ukaz.</p>
+<p>Slika, ki jo prenese prvi ukaz.</p>
 </figcaption>
 </figure>
 
@@ -149,7 +149,7 @@ Homebrewom to ni potrebno.</li>
 <li><strong>Termux ne najde paketa:</strong> najprej zaženite <code>pkg install tur-repo</code>.</li>
 <li><strong>Go ali PHP ne najde ukaza <code>qrscan</code>:</strong> namestite enega od
 <a href="#command-line">paketov za ukazno vrstico</a>.</li>
-<li><strong>Najdena ni bila nobena koda:</strong> preizkusite zgornjo fotografijo paketa in nato preberite
+<li><strong>Najdena ni bila nobena koda:</strong> preizkusite zgornjo sliko paketa in nato preberite
 <a href="/sl/skeniranje-qr-kode-s-slike/#scan-tips">nasvete za skeniranje</a>.</li>
 </ul>
 <p>Za vse drugo <a href="/sl/skeniranje-qr-kode-s-slike/#issues">postavite vprašanje ali prijavite

@@ -9,7 +9,7 @@
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>0.14.2 版从这张照片中读出五个码：</p>
+<p>0.14.2 版从这张图片中读出五个码：</p>
 <dl>
 <dt>二维码</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -29,25 +29,25 @@
 <img {{qr}} loading="lazy">
 <h3>二维码</h3>
 <p>QR Code、Micro QR Code、rMQR Code</p>
-<p class="read">这张照片中：二维码、<code>{{qr.qr_code}}</code></p>
+<p class="read">这张图片中：二维码、<code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>矩阵码和堆叠码</h3>
 <p>Data Matrix、Aztec、PDF417、MaxiCode</p>
-<p class="read">这张照片中：{{matrix.data_matrix.format}}、<code>{{matrix.data_matrix}}</code></p>
+<p class="read">这张图片中：{{matrix.data_matrix.format}}、<code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>商品条形码</h3>
 <p><span class="whole">EAN-13</span>、<span class="whole">EAN-8</span>、<span class="whole">UPC-A</span>、<span class="whole">UPC-E</span></p>
-<p class="read">这张照片中：<span class="whole">{{product.ean13.format}}</span>、<code>{{product.ean13}}</code></p>
+<p class="read">这张图片中：<span class="whole">{{product.ean13.format}}</span>、<code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>其他条形码</h3>
 <p>Code 128、Code 39、Code 93、Codabar、ITF、Telepen、GS1 DataBar、DataBar Limited、DataBar Expanded</p>
-<p class="read">这张照片中：{{label.code128.format}}、<code>{{label.code128}}</code></p>
+<p class="read">这张图片中：{{label.code128.format}}、<code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -211,7 +211,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>软件包自带识别引擎，你的应用无需调用服务器就能读取图片。</p>
-<p>示例使用 Python 编写。请把<a href="{{parcel.original}}">这张包裹照片</a>保存到脚本旁边。标签上有一个二维码和一个 Code 128 条形码，示例会为每个码输出一行。</p>
+<p>示例使用 Python 编写。请把<a href="{{parcel.original}}">这张包裹图片</a>保存到脚本旁边。标签上有一个二维码和一个 Code 128 条形码，示例会为每个码输出一行。</p>
 <p>Python 文档在 <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}。另外两个页面也是英文：<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">docs.rs 上的 Rust 文档</a>和<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">各种语言的第一个程序</a>。</p>
 <p>另有中文简短指南：<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/zh-cn" hreflang="zh-CN">从照片中识别二维码或条形码</a>。</p>
 </div>

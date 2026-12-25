@@ -31,10 +31,10 @@ options : <a href="https://qrcode-ai.com/fr-CA/lecteur-code-qr/cli">lire des co
 et <a href="https://qrcode-ai.com/fr-CA/lecteur-code-barres/cli">lire des codes-barres en ligne de
 commande</a>.</p>
 
-<h3 id="first-scan">Essayez l’installation sur une photo</h3>
-<p>La photo que vous téléchargez montre un colis avec deux codes sur l’étiquette. La fin de la commande, avec
+<h3 id="first-scan">Essayez l’installation sur une image d’exemple</h3>
+<p>L’image que vous téléchargez montre un colis avec deux codes sur l’étiquette. La fin de la commande, avec
 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, garde seulement le format et le texte de chaque code.</p>
-<pre tabindex="0" aria-label="Les commandes qui lisent la photo du colis et leur résultat"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Les commandes qui lisent l’image du colis et leur résultat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -42,7 +42,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>La photo que télécharge la première commande.</p>
+<p>L’image que télécharge la première commande.</p>
 </figcaption>
 </figure>
 
@@ -150,7 +150,7 @@ dossier. Avec Homebrew, ce n’est pas nécessaire.</li>
 <li><strong>Termux ne trouve pas le paquet :</strong> exécutez d’abord <code>pkg install tur-repo</code>.</li>
 <li><strong>Go ou PHP ne trouve pas <code>qrscan</code> :</strong> installez un des
 <a href="#command-line">paquets pour la ligne de commande</a>.</li>
-<li><strong>Aucun code n’est trouvé :</strong> essayez la photo du colis ci-dessus, puis lisez les
+<li><strong>Aucun code n’est trouvé :</strong> essayez l’image du colis ci-dessus, puis lisez les
 <a href="/fr-ca/scanner-code-qr-image/#scan-tips">conseils de lecture</a>.</li>
 </ul>
 <p>Pour toute autre chose, <a href="/fr-ca/scanner-code-qr-image/#issues">posez une question ou signalez un

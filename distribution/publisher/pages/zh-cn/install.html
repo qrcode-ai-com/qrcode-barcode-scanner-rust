@@ -18,9 +18,9 @@
 </ul>
 <p>各系统的压缩包和校验和都在<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">版本发布页面</a>（英文）。<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英文）显示上述部分软件源目前提供的版本。两篇中文教程介绍各项参数：<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/cli">用命令行读取二维码</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/cli">用命令行读取条形码</a>。</p>
 
-<h3 id="first-scan">用一张照片测试安装结果</h3>
-<p>下载的照片是一个包裹，标签上有两个码。命令末尾用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只保留每个码的格式和文本。</p>
-<pre tabindex="0" aria-label="扫描包裹照片的命令和结果"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">用一张示例图片测试安装结果</h3>
+<p>下载的图片是一个包裹，标签上有两个码。命令末尾用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只保留每个码的格式和文本。</p>
+<pre tabindex="0" aria-label="扫描包裹图片的命令和结果"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -28,7 +28,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>第一条命令下载的照片。</p>
+<p>第一条命令下载的图片。</p>
 </figcaption>
 </figure>
 
@@ -91,6 +91,6 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <li><strong>macOS 阻止下载的压缩包：</strong>先与版本发布页面核对 <span class="whole">SHA-256</span>，再在压缩包所在的文件夹中运行 <code>xattr -d com.apple.quarantine qrscan</code>。使用 Homebrew 时不需要这一步。</li>
 <li><strong>Termux 找不到软件包：</strong>请先运行 <code>pkg install tur-repo</code>。</li>
 <li><strong>Go 或 PHP 找不到 <code>qrscan</code>：</strong>请安装任意一个<a href="#command-line">命令行软件包</a>。</li>
-<li><strong>找不到任何码：</strong>先试试上面的包裹照片，再阅读<a href="/zh-cn/scan-qr-code-help/#scan-tips">扫描技巧</a>。</li>
+<li><strong>找不到任何码：</strong>先试试上面的包裹图片，再阅读<a href="/zh-cn/scan-qr-code-help/#scan-tips">扫描技巧</a>。</li>
 </ul>
 <p>其他情况，欢迎<a href="/zh-cn/scan-qr-code-help/#issues">提问或报告问题</a>。</p>
