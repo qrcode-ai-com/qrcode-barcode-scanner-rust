@@ -67,9 +67,18 @@ test('the notes follow the guidelines of the template library', () => {
 		assert.match(parameters.content, /^## [A-Z][a-z]+ [^\n]{3,28}\n\n[^\n]+$/);
 		assert.ok(words(parameters.content) <= 32, parameters.content);
 	}
-	// Every step sits in one section, and nothing overlaps another step.
-	const inside = (step, note) => step.position[0] >= note.position[0] && step.position[1] >= note.position[1]
-		&& step.position[0] + 96 <= note.position[0] + note.parameters.width && step.position[1] + 96 <= note.position[1] + note.parameters.height;
+	// No note covers another one: n8n returns a template whose notes overlap.
+	const frame = ({ position: [x, y], parameters: { width, height } }) => [x, y, x + width, y + height];
+	notes.forEach((note, index) => notes.slice(index + 1).forEach((other) => {
+		const [a, b] = [frame(note), frame(other)];
+		assert.ok(a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1], `${note.name} covers ${other.name}`);
+	}));
+	// Every step sits in one section with its name, half a step wider on each side and written below it,
+	// and under the two lines of the note. Nothing overlaps another step.
+	const inside = ({ position: [x, y] }, note) => {
+		const [left, top, right, bottom] = frame(note);
+		return x - 48 >= left && y - 96 >= top && x + 96 + 48 <= right && y + 96 + 64 <= bottom;
+	};
 	for (const step of steps) assert.equal(sections.filter((section) => inside(step, section)).length, 1, `${step.name} is in one section`);
 	for (const [index, step] of steps.entries()) for (const other of steps.slice(index + 1)) {
 		assert.ok(Math.abs(step.position[0] - other.position[0]) >= 96 || Math.abs(step.position[1] - other.position[1]) >= 96, `${step.name} covers ${other.name}`);

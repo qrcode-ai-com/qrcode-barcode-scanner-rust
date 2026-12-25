@@ -4,7 +4,7 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 
 | File | sha256 |
 |---|---|
-| [packed-order-check.json](packed-order-check.json) | `f93ff2541a9aa48eb88f24cd69eebb581ac2683cd7e8a7116ab0548e656cf4da` |
+| [packed-order-check.json](packed-order-check.json) | `431f2f2d9fe059b2b0f023c70d3601fba3c4e0ced9e9b882b998fa6cf61b269a` |
 
 ![The canvas of the workflow in n8n](../../../../docs/assets/n8n/packed-order-check.png)
 
@@ -54,7 +54,7 @@ docker run -d --restart unless-stopped --name label-scanner --network YOUR_N8N_N
 2. **Create the tables.** Execute **Run this once**. It creates three data tables and the example order 1042.
 3. **Fill in Settings** with the address of your team and the sender. Connect an SMTP credential to **Send the difference to the team** and **Send the daily summary**.
 4. **Publish**, open the production URL of **Packer sends photos** on the phone, sign in to n8n and allow access.
-5. **Try it.** Send order 1042 with this [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg). Its barcode is right. Its QR code holds a web address, which is reported as a wrong code. Follow the link in the email, choose **Ignore it on every parcel**, and send the photo again: the order is right.
+5. **Try it.** Send order 1042 with this [sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg). Its barcode is right. Its QR code holds a web address, which is reported as a wrong code. Follow the link in the email, choose **Ignore it on every parcel**, and send the picture again: the order is right.
 
 Then replace the example with your orders in `label_check_orders`: one row per code, with the number of labels to pack.
 
@@ -86,13 +86,13 @@ The scanner is [open source](https://github.com/qrcode-ai-com/qrcode-barcode-sca
 
 ## Note for the reviewer
 
-This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The last setup step tries a wrong code, the correction and a right order with one public test image. Tested on n8n 3.6.8 and 2.50.18.
+This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The last setup step tries a wrong code, the correction and a right order with one public test image. Tested on n8n 3.7.6 and 2.50.20: no note, node or name covers another one.
 
 ## How it was checked
 
-The [n8n template job](../../../../.github/workflows/integration-n8n-template.yml) follows the setup above in n8n 3.6.8 with the scanner image named above, in a browser the size of a phone. It compares the page, the email, the log and the branches of each check with exact values: a wrong code, the label of another order, two codes in one photo, a blank image, a file that is not an image, a missing label, a wrong number of labels, an unknown order, a 24 megapixel photo, a scan that takes too long, a stopped scanner and a stopped mail server. It teaches two codes, tries three lessons that must be refused, and reads the daily summary with and without checks. The node's test suite runs the workflow's own code on real reports and on hostile text.
+The [n8n template job](../../../../.github/workflows/integration-n8n-template.yml) follows the setup above in n8n 3.7.6 and 2.50.20 with the scanner image named above, in a browser the size of a phone. It compares the page, the email, the log and the branches of each check with exact values: a wrong code, the label of another order, two codes in one photo, a blank image, a file that is not an image, a missing label, a wrong number of labels, an unknown order, a 24 megapixel photo, a scan that takes too long, a stopped scanner and a stopped mail server. It teaches two codes, tries three lessons that must be refused, and reads the daily summary with and without checks. The node's test suite runs the workflow's own code on real reports and on hostile text.
 
-The same test passed once by hand on n8n 2.50.18, on 22 December 2026. The workflow was not tried with a physical phone, with n8n Cloud, or with Slack, Microsoft Teams or Telegram in place of email.
+It also measures the canvas as each version draws it: no note, node, name or line covers a text. The workflow was not tried with a physical phone, with n8n Cloud, or with Slack, Microsoft Teams or Telegram in place of email.
 
 ## What n8n asks for
 

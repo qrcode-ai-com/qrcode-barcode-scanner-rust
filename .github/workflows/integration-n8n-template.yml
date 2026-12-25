@@ -7,7 +7,7 @@ name: integration-n8n-template
 # an image without a code and a corrupt file, every branch compared with exact values, the editor
 # canvas captured, the workflows deleted and the node removed. The acceptance receipt judges the
 # three reports. The second job uses the packed order check, which has built-in nodes only, as a
-# person would: imported in the editor of n8n 3, set up, then opened as a form in a browser, against
+# person would: imported in the editor of n8n 3 and of n8n 2, its canvas measured, set up, then opened as a form in a browser, against
 # the published scanner image that its listing names.
 # No secrets, nothing published. Untrusted event fields never reach a shell script.
 on:
@@ -40,10 +40,6 @@ env:
   # index digest of n8nio/n8n:2.48.7 on Docker Hub.
   N8N_IMAGE: n8nio/n8n@sha256:fabce3e9678a07d2dde83bd8f5124017f3ec457d0a3fc6b63bb4cec465d63861
   N8N_VERSION: 2.48.7
-  # n8n 3.6.8, the `stable` and `latest` image on 22 December 2026, by the same kind of digest. n8n 3
-  # is published as an image only.
-  N8N_3_IMAGE: n8nio/n8n@sha256:e58f2e66fe8f22ddc13445a3eb7bdbb9417e68fb24565fd680b1db87767ede04
-  N8N_3_VERSION: 3.6.8
   PLAYWRIGHT_VERSION: 1.65.1
   PACKAGE: "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner"
   NODE_VERSION: 0.1.7
@@ -138,9 +134,21 @@ jobs:
           retention-days: 90
 
   order-check:
-    name: Packed order check in n8n 3.6.8
+    name: Packed order check in n8n ${{ matrix.version }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The images on 24 December 2026, by the same kind of digest: `stable` and `latest`, then `2`.
+        include:
+          - version: 3.7.6
+            image: n8nio/n8n@sha256:159f0a34add1ebc16dfc788997f2c2d7efafc505527ce735564245520df7d7b4
+          - version: 2.50.20
+            image: n8nio/n8n@sha256:3c9a1d50887db9e6b4ba90cc68528c92ec0bf13527be0ad9ef3220434e456899
+    env:
+      IMAGE: ${{ matrix.image }}
+      VERSION: ${{ matrix.version }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -152,9 +160,9 @@ jobs:
       - name: Pull the pinned n8n image
         run: |
           set -euo pipefail
-          docker pull "$N8N_3_IMAGE"
-          version="$(docker run --rm --entrypoint n8n "$N8N_3_IMAGE" --version)"
-          test "$version" = "$N8N_3_VERSION"
+          docker pull "$IMAGE"
+          version="$(docker run --rm --entrypoint n8n "$IMAGE" --version)"
+          test "$version" = "$VERSION"
       - name: Install Playwright and Chromium
         run: |
           set -euo pipefail
@@ -169,7 +177,7 @@ jobs:
           mkdir -p evidence
           cd "$RUNNER_TEMP/playwright"
           node "$GITHUB_WORKSPACE/integrations/n8n/test/order-check-in-n8n.mjs" \
-            --image "$N8N_3_IMAGE" \
+            --image "$IMAGE" \
             --work "$RUNNER_TEMP/order-check" \
             --screenshot "$GITHUB_WORKSPACE/evidence/canvas.png"
       - name: Record the files and their sha256
@@ -184,7 +192,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: packed-order-check-in-n8n-3.6.8
+          name: packed-order-check-in-n8n-${{ matrix.version }}
           path: evidence/
           if-no-files-found: error
           retention-days: 90
