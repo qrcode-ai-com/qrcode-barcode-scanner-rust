@@ -81,7 +81,7 @@ How do I make the Pi coding agent read the QR codes and barcodes in a picture? T
 
 ## Three things to ask
 
-**Read every code of a photo.** Save [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg) in the project and ask:
+**Read every code of a picture.** Save [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg) in the project and ask:
 
 > Read every code in market.jpg with the full profile. Give the format and the exact text of each one.
 
