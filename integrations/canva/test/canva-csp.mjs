@@ -640,6 +640,10 @@ await page.evaluate(() => window.__host.select(['notes.png']));
 state = await scanOnce(page, 'fast');
 check('states: a file that is not an image', state.state === 'error' && state.rows.length === 0
   && state.summary.includes('Choose a PNG, JPEG, WEBP, or GIF image.'), state.summary);
+// Canva's Alert speaks a moment after it shows: one live region holds the sentence, and only one.
+await page.waitForFunction(() => document.querySelector('[aria-live="assertive"]')?.textContent.includes('WEBP, or GIF image.'));
+check('states: a screen reader hears an error once', await page.evaluate(() => [...document.querySelectorAll('[aria-live], [role="status"], [role="alert"]')]
+  .filter((region) => region.textContent.includes('WEBP, or GIF image.')).length) === 1);
 await page.screenshot({ path: join(shots, 'error.png'), fullPage: true });
 await page.getByRole('button', { name: 'Dismiss' }).click();
 await page.waitForSelector('#result[data-state="ready"]', { state: 'attached' });

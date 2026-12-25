@@ -359,7 +359,10 @@ export function App({ scanner }) {
           </Text>
         </footer>
       </Rows>
-      <div id="spoken" role="status" style={SPOKEN}>{summaryText(intl, state)}</div>
+      {/* Canva's Alert says the error of a single image itself: this line would say it a second time. */}
+      <div id="spoken" role="status" style={SPOKEN}>
+        {state.phase === 'error' && state.items.length < 2 ? '' : summaryText(intl, state)}
+      </div>
     </Box>
   );
 }

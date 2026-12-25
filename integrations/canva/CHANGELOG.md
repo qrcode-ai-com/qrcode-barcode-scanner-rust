@@ -3,6 +3,13 @@
 Versions of the QR Barcode Scanner app for Canva. The version Canva shows in its portal is its own
 number: version 4 there is 0.1.7, version 5 is 0.1.8, and 0.1.9 is prepared as version 6.
 
+## 0.1.10 · not sent yet
+
+### Fixed
+
+- A screen reader hears the error of an image once. Canva's own message already says it, and the panel
+  said the same sentence a second time.
+
 ## 0.1.9 · 22 December 2026
 
 Canva reviewed 0.1.8 and asked for four changes: one scroll area instead of two, plural forms for
