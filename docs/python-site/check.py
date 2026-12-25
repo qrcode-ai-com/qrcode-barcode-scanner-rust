@@ -390,7 +390,7 @@ def self_test():
             raise SystemExit(f"self-test: after a change of limits.md only {behind} are behind")
     else:
         raise SystemExit("self-test: a change of the English page left no translation behind")
-    if edition("version 0.14.2") != edition("version 0.15.0"):
+    if edition("version 1.0.1") != edition("version 1.1.0"):
         raise SystemExit("self-test: a new version of the package leaves the translations behind")
     index = (HERE / "index.md").read_text()
     check_targets(index)
