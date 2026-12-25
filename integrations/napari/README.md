@@ -14,7 +14,7 @@ Scan QR codes and barcodes in a napari image layer. The plugin outlines each cod
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window-light.png">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A barcode scanner in napari: the photo of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png" alt="A barcode scanner in napari: the sample picture of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form" width="100%">
   </picture>
 </p>
 
@@ -32,7 +32,7 @@ The plugin needs Python 3.11 or later. It uses the napari and Qt you already hav
 
 ## Scan your first image
 
-1. Choose **File**, **Open Sample**, **QR Code & Barcode Scanner**, **A parcel with a QR code and a barcode**. In version 0.1.6 and earlier, save [the same photo](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) and open it in napari.
+1. Choose **File**, **Open Sample**, **QR Code & Barcode Scanner**, **A parcel with a QR code and a barcode**. In version 0.1.6 and earlier, save [the same picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) and open it in napari.
 2. Choose **Plugins**, **Scan QR codes and barcodes (QR Code & Barcode Scanner)**.
 3. Press **Run**. A layer named `parcel codes` appears, and a notification gives the exact texts:
 
