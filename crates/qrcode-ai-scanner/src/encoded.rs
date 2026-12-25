@@ -3,9 +3,11 @@
 //! picture it states, never from what a part of the file unfolds to
 //! (02-profiles § Anti-DoS limits).
 
+use std::borrow::Cow;
 use std::io::Cursor;
 
-use image::{DynamicImage, ImageFormat, ImageReader};
+use image::metadata::Orientation;
+use image::{DynamicImage, ImageDecoder, ImageFormat, ImageReader};
 
 use crate::error::{Result, ScanError};
 use crate::input::{Limits, validate_dims};
@@ -74,6 +76,61 @@ fn read(bytes: &[u8], limits: &Limits) -> Result<DynamicImage> {
             .saturating_add(held_for_the_file(bytes)),
     );
     opened(bytes, held)?.decode().map_err(|e| unreadable(&e))
+}
+
+/// The orientation the EXIF data of `bytes` ask for, as they number it: 1 to
+/// 8, and 1, upright, where they ask for none, as in a file without such data
+/// or with a number that names nothing. It is asked of a file [`decoded`] has
+/// opened, and refuses nothing.
+pub(crate) fn orientation(bytes: &[u8]) -> u8 {
+    crate::engine::run_isolated(|| {
+        let exif = exif(bytes)?;
+        // a WebP may keep the name a JPEG gives these bytes
+        Orientation::from_exif_chunk(exif.strip_prefix(b"Exif\0\0").unwrap_or(&exif))
+    })
+    .flatten()
+    .unwrap_or(Orientation::NoTransforms)
+    .to_exif()
+}
+
+/// The EXIF data of `bytes`. A PNG and a WebP keep them in a chunk, read
+/// where it lies and never past the end of the file, whatever size it says; a
+/// JPEG in a segment of 64 KiB at the most, which its decoder finds.
+fn exif(bytes: &[u8]) -> Option<Cow<'_, [u8]>> {
+    match image::guess_format(bytes).ok()? {
+        ImageFormat::Png => {
+            let mut rest = bytes.get(8..)?;
+            loop {
+                let (&size, from) = rest.split_first_chunk()?;
+                let size = usize::try_from(u32::from_be_bytes(size)).unwrap_or(usize::MAX);
+                let (name, held) = from.split_first_chunk()?;
+                match name {
+                    b"eXIf" => return Some(Cow::Borrowed(&held[..size.min(held.len())])),
+                    b"IEND" => return None,
+                    // what the chunk holds, its check sum
+                    _ => rest = held.get(size.saturating_add(4)..)?,
+                }
+            }
+        }
+        ImageFormat::WebP => {
+            let mut rest = bytes.get(12..)?;
+            loop {
+                let chunk = chunk(rest)?;
+                if chunk.name == *b"EXIF" {
+                    let held = chunk.size.min(chunk.from.len());
+                    return Some(Cow::Borrowed(&chunk.from[..held]));
+                }
+                rest = chunk.next();
+            }
+        }
+        ImageFormat::Jpeg => {
+            let mut held = image::Limits::no_limits();
+            held.max_alloc = Some(held_for_the_file(bytes));
+            let mut decoder = opened(bytes, held).ok()?.into_decoder().ok()?;
+            decoder.exif_metadata().ok()?.map(Cow::Owned)
+        }
+        _ => None,
+    }
 }
 
 /// What a decoder may hold before it says the size of the picture.
@@ -339,7 +396,9 @@ mod tests {
         let whole = scan().unwrap().detections;
         BROKEN.set(true);
         let refused = scan();
+        let kept = crate::Scanner::default().open(file.get_ref());
         BROKEN.set(false);
+        assert_eq!(kept.unwrap_err().code(), "QRS-001");
         let error = refused.unwrap_err();
         assert_eq!(error.code(), "QRS-001");
         // the answer says nothing the panic said

@@ -148,6 +148,7 @@ fn answer(report: &ScanReport) -> &'static str {
 | You have | Call |
 |---|---|
 | A PNG, JPEG, WebP or GIF file | `ImageInput::encoded(&bytes)` |
+| A file whose pixels you also need | `let picture = scanner.open(&bytes)?`, then `ImageInput::opened(&picture)` |
 | A camera frame in RGBA | `ImageInput::rgba8(&pixels, width, height)` |
 | Grayscale pixels | `ImageInput::luma8(&pixels, width, height)` |
 

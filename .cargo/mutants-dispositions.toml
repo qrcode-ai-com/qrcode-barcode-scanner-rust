@@ -764,7 +764,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/parse.rs"
-line = 152
+line = 153
 column = 27
 mutation = "replace < with <= in concatenated"
 category = "equivalent"
@@ -775,7 +775,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/parse.rs"
-line = 169
+line = 170
 column = 25
 mutation = "replace < with <= in concatenated"
 category = "equivalent"
@@ -836,7 +836,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/lib.rs"
-line = 171
+line = 176
 column = 9
 mutation = "replace Scanner::builder -> ScannerBuilder with Default::default()"
 category = "equivalent"
@@ -1026,7 +1026,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 374
+line = 393
 column = 87
 mutation = "replace + with * in downscale_to"
 category = "equivalent"
@@ -1036,7 +1036,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 377
+line = 396
 column = 96
 mutation = "replace + with * in downscale_to"
 category = "equivalent"
@@ -1046,7 +1046,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 486
+line = 505
 column = 45
 mutation = "replace - with + in windowed_extremum_strided"
 category = "equivalent"
@@ -1056,7 +1056,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 486
+line = 505
 column = 45
 mutation = "replace - with / in windowed_extremum_strided"
 category = "equivalent"
@@ -1066,7 +1066,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 487
+line = 506
 column = 31
 mutation = "replace + with * in windowed_extremum_strided"
 category = "equivalent"
@@ -1076,7 +1076,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 506
+line = 525
 column = 24
 mutation = "replace | with ^ in morph_filter"
 category = "equivalent"
@@ -1193,7 +1193,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-gs1/src/parse.rs"
-line = 170
+line = 171
 column = 23
 mutation = "replace += with *= in concatenated"
 category = "timeout-structural"
@@ -1225,7 +1225,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 499
+line = 518
 column = 18
 mutation = "replace += with *= in windowed_extremum_strided"
 category = "timeout-structural"

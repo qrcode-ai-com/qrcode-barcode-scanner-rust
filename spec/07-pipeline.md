@@ -1,7 +1,7 @@
 # 07 · The decode pipeline v6 (normative behavior)
 
 ```
-ImageInput (Encoded | Rgba8 | Luma8)
+ImageInput (Encoded | Opened | Rgba8 | Luma8)
   → validate Limits
   → alpha flatten (pipeline v2 — 01-report § Alpha): transparent pixels
     composite over the declared background BEFORE luma/RGB extraction;

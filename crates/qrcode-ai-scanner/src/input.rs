@@ -6,13 +6,20 @@
 //! rotation-tolerant; only corner coordinates are affected).
 
 use crate::error::{Result, ScanError};
+use crate::opened::OpenedImage;
 
 /// Borrowed image input for a scan.
 #[derive(Debug, Clone, Copy)]
 #[non_exhaustive]
 pub enum ImageInput<'a> {
     /// Encoded image bytes — PNG, JPEG, WebP or GIF.
+    ///
+    /// When you also need the pixels, open the file with [`Scanner::open`](crate::Scanner::open)
+    /// and give [`ImageInput::Opened`]: a decoder of your own has none of the scanner's checks.
     Encoded(&'a [u8]),
+    /// An image file [`Scanner::open`](crate::Scanner::open) opened. Its report is the one of the
+    /// bytes it was opened from.
+    Opened(&'a OpenedImage),
     /// Raw 8-bit RGBA pixels, row-major (browser `ImageData.data` shape).
     ///
     /// Their gray is made with BT.601 weights, the gray of an opaque picture file with BT.709
@@ -43,6 +50,13 @@ impl<'a> ImageInput<'a> {
     #[must_use]
     pub fn encoded(bytes: &'a [u8]) -> Self {
         Self::Encoded(bytes)
+    }
+
+    /// Input from an image file [`Scanner::open`](crate::Scanner::open) opened: the report of its
+    /// bytes, without opening them again.
+    #[must_use]
+    pub fn opened(image: &'a OpenedImage) -> Self {
+        Self::Opened(image)
     }
 
     /// Input from raw RGBA8 pixels (e.g. a camera frame's `ImageData`).

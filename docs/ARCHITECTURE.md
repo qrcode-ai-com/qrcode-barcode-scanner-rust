@@ -73,7 +73,7 @@ published (`qrcode-ai-scanner-node`, `qrcode-ai-scanner-wasm`,
 ## Decode pipeline
 
 ```
-ImageInput (Encoded | Rgba8 | Luma8)
+ImageInput (Encoded | Opened | Rgba8 | Luma8)
   → normalize        validate Limits · BT.601 luma · keep RGB planes lazily
   → ladder           deterministic stage sequence · budget + cancel between attempts, and
                      between regions of one (the budget past 16,777,216 pixels read)

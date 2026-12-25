@@ -29,6 +29,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   released engine to rubygems.org, on a commit whose engine sources are the ones
   of the tag `vX.Y.Z`. Its page gives `gem install qrcode-barcode-scanner`, and
   the first push names the account that owns the gem, as rubygems.org asks.
+- **Rust: `Scanner::open` hands over the picture the scanner opened.** A program
+  that also needs the pixels, to show the picture with the places of its codes
+  or to read it again at another size, opened the file a second time, and
+  without the checks of the scanner. `open` makes them once and refuses what a
+  scan refuses, with the same codes. The new `OpenedImage` gives the size, the
+  pixels in RGBA (`to_rgba8`) and the orientation the file asks for, which
+  nothing applies. `ImageInput::opened` scans it, as often as wanted and from
+  several threads, with the report of the bytes. A scan of bytes is as before.
 
 ### Fixed
 

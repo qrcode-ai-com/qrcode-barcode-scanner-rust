@@ -5,6 +5,10 @@
 //! score contract stand on. RGB access is LAZY: channels materialize only
 //! when the enhance stage actually runs (artistic-miss path).
 
+use std::borrow::Cow;
+
+use image::{DynamicImage, RgbaImage};
+
 use crate::error::{Result, ScanError};
 use crate::input::{ImageInput, Limits, LumaImage, bt601, validate_buffer, validate_dims};
 use crate::ladder::AlphaBackground;
@@ -127,54 +131,69 @@ pub(crate) fn normalize_with(
         }
         ImageInput::Encoded(bytes) => {
             let img = crate::encoded::decoded(bytes, limits)?;
-            if alpha_background != AlphaBackground::None && img.color().has_alpha() {
-                // Borrow when the decoded image is already RGBA8 (the
-                // dominant PNG class) — only exotic variants (Rgba16,
-                // LumaA…) pay a conversion copy. The original `img` stays
-                // intact for the opaque fall-through: routing a fully-
-                // opaque input through an RGBA round-trip could drift luma
-                // by ±1 vs the historical conversion, and opaque bit-parity
-                // is contract.
-                let colored = img.color().has_color();
-                let converted = img.as_rgba8().is_none().then(|| img.to_rgba8());
-                // early-exit routing test first: fully-opaque inputs (the
-                // common case) pay one alpha-byte scan, never the stats
-                let transparent = converted
-                    .as_ref()
-                    .or(img.as_rgba8())
-                    .is_some_and(|rgba| crate::alpha::has_transparency(rgba.as_raw()));
-                if transparent {
-                    // the planes are made of one copy: a picture that was
-                    // converted is let go before they are
-                    let rgba = if let Some(converted) = converted {
-                        drop(img);
-                        converted
-                    } else {
-                        img.into_rgba8()
-                    };
-                    let stats = crate::alpha::content_stats(rgba.as_raw());
-                    let (w, h) = (rgba.width(), rgba.height());
-                    return Ok(flatten(
-                        rgba.as_raw(),
-                        w,
-                        h,
-                        alpha_background,
-                        colored,
-                        &stats,
-                    ));
-                }
-            }
-            let rgb = img.color().has_color().then(|| img.to_rgb8().into_raw());
-            let luma = img.into_luma8();
-            let (w, h) = (luma.width(), luma.height());
-            Ok(NormalizedInput {
-                planes: SourcePlanes {
-                    luma: LumaImage::new(luma.into_raw(), w, h),
-                    rgb,
-                },
-                alpha: None,
-            })
+            Ok(picture_planes(Cow::Owned(img), alpha_background))
         }
+        ImageInput::Opened(image) => {
+            // another scanner may have opened it, under other limits
+            validate_dims(image.width(), image.height(), limits)?;
+            Ok(picture_planes(
+                Cow::Borrowed(image.pixels()),
+                alpha_background,
+            ))
+        }
+    }
+}
+
+/// The planes of a picture a decoder gave: one way for the picture of a file,
+/// let go as soon as it is read, and for one its caller keeps.
+fn picture_planes(
+    img: Cow<'_, DynamicImage>,
+    alpha_background: AlphaBackground,
+) -> NormalizedInput {
+    if alpha_background != AlphaBackground::None && img.color().has_alpha() {
+        // Borrow when the decoded image is already RGBA8 (the dominant PNG
+        // class) — only exotic variants (Rgba16, LumaA…) pay a conversion
+        // copy. The original `img` stays intact for the opaque fall-through:
+        // routing a fully-opaque input through an RGBA round-trip could drift
+        // luma by ±1 vs the historical conversion, and opaque bit-parity is
+        // contract.
+        let colored = img.color().has_color();
+        let converted = img.as_rgba8().is_none().then(|| img.to_rgba8());
+        // early-exit routing test first: fully-opaque inputs (the common
+        // case) pay one alpha-byte scan, never the stats
+        let transparent = converted
+            .as_ref()
+            .or(img.as_rgba8())
+            .is_some_and(|rgba| crate::alpha::has_transparency(rgba.as_raw()));
+        let flattened = |rgba: &RgbaImage| {
+            let stats = crate::alpha::content_stats(rgba.as_raw());
+            let (w, h) = (rgba.width(), rgba.height());
+            flatten(rgba.as_raw(), w, h, alpha_background, colored, &stats)
+        };
+        if transparent {
+            // the planes are made of one copy: a picture that was converted
+            // is let go before they are
+            if let Some(converted) = converted {
+                drop(img);
+                return flattened(&converted);
+            }
+            if let Some(rgba) = img.as_rgba8() {
+                return flattened(rgba);
+            }
+        }
+    }
+    let rgb = img.color().has_color().then(|| img.to_rgb8().into_raw());
+    let luma = match img {
+        Cow::Owned(img) => img.into_luma8(),
+        Cow::Borrowed(img) => img.to_luma8(),
+    };
+    let (w, h) = (luma.width(), luma.height());
+    NormalizedInput {
+        planes: SourcePlanes {
+            luma: LumaImage::new(luma.into_raw(), w, h),
+            rgb,
+        },
+        alpha: None,
     }
 }
 

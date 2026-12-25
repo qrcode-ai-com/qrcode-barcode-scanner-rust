@@ -10,7 +10,9 @@ use std::cell::Cell;
 
 use image::ImageEncoder;
 use image::codecs::png::PngEncoder;
-use qrcode_barcode_scanner::{CancelToken, ImageInput, Limits, ScanError, ScanReport, Scanner};
+use qrcode_barcode_scanner::{
+    CancelToken, ImageInput, Limits, OpenedImage, ScanError, ScanReport, Scanner,
+};
 
 /// The system's allocator, with the bytes each thread holds and the most it
 /// held: the opening of a picture stays on the thread that asked for it.
@@ -71,6 +73,15 @@ fn opening(file: &[u8]) -> usize {
     let (said, held) = cancellable(file, Limits::default(), &cancel);
     assert!(matches!(said, Err(ScanError::Cancelled)), "{said:?}");
     held
+}
+
+/// The picture of `file` kept by its caller, and the most bytes its opening
+/// held.
+fn kept(file: &[u8]) -> (OpenedImage, usize) {
+    let before = HELD.get();
+    MOST.set(before);
+    let picture = Scanner::default().open(file).unwrap();
+    (picture, MOST.get() - before)
 }
 
 /// The limits a server is told to lower, and lower ones.
@@ -251,6 +262,48 @@ fn an_opening_holds_no_more_than_its_page_takes() {
     }
 }
 
+/// A picture its caller keeps is held once, as its decoder gave it: opening
+/// it takes no more than opening it for a scan, and a scan of it holds its
+/// own copies alone.
+#[test]
+fn a_picture_that_is_kept_is_held_once() {
+    const SIDE: u32 = 2_000;
+    let pixels = (SIDE * SIDE) as usize;
+    let cancel = CancelToken::new();
+    cancel.cancel();
+    // the bytes a pixel of the picture, and the ones of what a scan makes of
+    // it: the planes it reads, and before them four channels of 8 bits where
+    // the transparent ones have 16
+    for (name, file, picture, copies) in [
+        ("16 bits, clear", four_channels(SIDE, 16, true), 8, 10),
+        ("16 bits, opaque", four_channels(SIDE, 16, false), 8, 5),
+        ("8 bits, clear", four_channels(SIDE, 8, true), 4, 7),
+        ("8 bits, opaque", four_channels(SIDE, 8, false), 4, 5),
+    ] {
+        let before = HELD.get();
+        let (opened, most) = kept(&file);
+        let held = HELD.get() - before;
+        assert!(
+            most <= picture * pixels + 3 * file.len() + MIB,
+            "{name}: {most} bytes to open {pixels} pixels"
+        );
+        assert!(
+            (picture * pixels..=picture * pixels + 1_024).contains(&held),
+            "{name}: {held} bytes kept for {pixels} pixels"
+        );
+        let before = HELD.get();
+        MOST.set(before);
+        let said = Scanner::default().scan_cancellable(ImageInput::opened(&opened), &cancel);
+        assert!(matches!(said, Err(ScanError::Cancelled)), "{said:?}");
+        let most = MOST.get() - before;
+        assert!(
+            most <= copies * pixels + 1_024,
+            "{name}: {most} bytes to scan {pixels} pixels that are held"
+        );
+        assert_eq!(HELD.get(), before, "{name}");
+    }
+}
+
 /// A chunk of a WebP file, on an even number of bytes.
 fn webp_chunk(name: [u8; 4], body: &[u8]) -> Vec<u8> {
     let size = u32::try_from(body.len()).unwrap().to_le_bytes();
@@ -364,5 +417,23 @@ fn a_webp_opens_within_what_its_page_takes() {
             held <= A_PIXEL * pixels + 3 * file.len() + MIB,
             "{name}: {held} bytes held for {pixels} pixels"
         );
+    }
+}
+
+/// The orientation of a picture is asked beside its pixels: the chunk that
+/// says it is read where it lies, whatever size it says.
+#[test]
+fn asking_the_orientation_of_a_picture_holds_nothing_more() {
+    const WITH_EXIF: u8 = 0b1000;
+    let picture = webp_chunk(*b"VP8 ", &lossy(16));
+    let mut exif = webp_chunk(
+        *b"EXIF",
+        b"II*\0\x08\0\0\0\x01\0\x12\x01\x03\0\x01\0\0\0\x06\0\0\0",
+    );
+    for says in [22, 1 << 20, u32::MAX - 1] {
+        exif[4..8].copy_from_slice(&says.to_le_bytes());
+        let (opened, held) = kept(&webp(WITH_EXIF, 16, &[picture.clone(), exif.clone()]));
+        assert_eq!(opened.orientation(), 6, "{says} bytes");
+        assert!(held < MIB, "{says} bytes said, {held} held");
     }
 }

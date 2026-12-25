@@ -295,6 +295,22 @@ the copies the scanner makes included, an opening holds up to 12 bytes a
 pixel, for four channels of 16 bits (10 for four channels of 8 bits), and up
 to 16 MiB more for a WebP: 768 MB at the default limits, 192 MB at 16M.
 
+A caller that needs the pixels beside the scan does not open the file again
+with a decoder of its own, which has none of this. It asks the scanner for the
+picture it opened (Rust `Scanner::open`) and scans that (`ImageInput::opened`):
+
+- the opening is the one above: it refuses what a scan of the bytes refuses,
+  with the same codes, and each scan of the picture asks the limits of its own
+  scanner again;
+- the report is the one of the bytes, `stages[].ms` and `total_ms` apart, and
+  the budget starts after the opening for both;
+- the picture is held as its decoder gave it, 1 to 8 bytes a pixel, for as long
+  as the caller keeps it, and what a scan makes of it is held beside it: up to
+  18 bytes a pixel in all for four channels of 16 bits, 11 for four of 8 bits;
+- the orientation its EXIF data ask for is stated, 1 to 8 as they number it and
+  1 where they ask for none. It is never applied: the pixels, their width and
+  height and the places of the report are those of the file as it is stored.
+
 ## Option domains (validated BEFORE the input)
 
 Every surface that exposes an option admits the same values and refuses the
