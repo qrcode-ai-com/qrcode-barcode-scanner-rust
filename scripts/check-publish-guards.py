@@ -286,9 +286,14 @@ Swatinem/rust-cache, sccache-action, mlugg/setup-zig whatever its inputs (its
 Zig tarball comes back from the Actions cache under a fixed key, and a hit
 skips the signature check), a setup action asked to cache (setup-node unless
 package-manager-cache is false, its default being true; setup-go unless cache
-is false) — carries an `if:` whose top-level conjunct is
-!startsWith(github.ref, 'refs/tags/'); maturin-action's sccache is false or
-that very expression.
+is false; setup-dart unless cache is false) — carries an `if:` whose top-level
+conjunct is !startsWith(github.ref, 'refs/tags/'); maturin-action's sccache is
+false or that very expression.
+
+A privileged job itself restores no cache at all, on a tag or not
+(publish-cache): what comes back from a cache was written by another run, and
+it would run beside the token that publishes. setup-dart restores the whole
+Dart SDK by default since its version 1.9.0.
 
 `napi pre-publish` with both --skip-optional-publish and --no-gh-release (or
 --dry-run) uploads nothing (@napi-rs/cli 3.7.3, cli/src/api/pre-publish.ts):
@@ -789,7 +794,8 @@ def npm_inspector(adapter) -> tuple:
 CACHE_ACTIONS = ("actions/cache", "Swatinem/rust-cache", "mlugg/setup-zig", "mozilla-actions/sccache-action")
 CACHE_INPUTS = {"actions/setup-node": ("package-manager-cache", "true"), "actions/setup-go": ("cache", "true"),
                 "actions/setup-python": ("cache", ""), "actions/setup-java": ("cache", ""),
-                "pnpm/action-setup": ("cache", "false"), "subosito/flutter-action": ("cache", "false")}
+                "pnpm/action-setup": ("cache", "false"), "subosito/flutter-action": ("cache", "false"),
+                "dart-lang/setup-dart": ("cache", "true")}
 NOT_ON_TAG = {"!startsWith(github.ref, 'refs/tags/')", "!startsWith(github.ref, 'refs/tags/v')"}
 
 # The job each publishing job must need: the one that inspects (for the iOS
@@ -1466,9 +1472,9 @@ def _cache(step) -> str:
         return f"{action} restores a cache"
     if action in CACHE_INPUTS:
         key, default = CACHE_INPUTS[action]
-        asked = {name: str(inputs.get(name, default if name == key else "")).strip() for name in {key, "cache"}}
-        if any(value not in ("", "false") for value in asked.values()):
-            return f"{action} caches ({', '.join(f'{name}: {value!r}' for name, value in sorted(asked.items()))})"
+        asked = {name: str(inputs.get(name, default if name == key else "")).strip() for name in {key, "cache", "pub-cache"}}
+        if on := [f"{name}: {value!r}" for name, value in sorted(asked.items()) if value not in ("", "false")]:
+            return f"{action} caches ({', '.join(on)})"
     if action == "PyO3/maturin-action":
         sccache = re.sub(r"\s+", "", str(inputs.get("sccache", "false")))
         if sccache != "false" and sccache not in {"${{" + cond.replace(" ", "") + "}}" for cond in NOT_ON_TAG}:
@@ -2788,6 +2794,10 @@ def check(workflows: pathlib.Path) -> tuple:
             findings += [Finding(name, OPERAND_PROOF, "operand-proof", message, step)
                          for message, step in _operand_proof_problems(wf, publishers, proof)]
         for job_id in privileged:
+            for i, step in enumerate(_steps(wf["jobs"][job_id])):
+                if what := _cache(step):
+                    findings.append(Finding(name, job_id, "publish-cache", f"{what}: a job that publishes restores no "
+                                            "cache, whatever the ref; turn it off or drop it", i))
             for producer in _artifact_lineage(wf, job_id):
                 for i, step in enumerate(_steps(wf["jobs"][producer])):
                     if (what := _cache(step)) and not _never_on_tag(step) and (producer, i) not in cached:
@@ -3047,6 +3057,7 @@ RUST_CACHE, RUST_CACHE_IOS = (("      - uses: " + tree_pin(workflow, job, "Swati
 PACK_NODE = ("          node-version: 22\n          package-manager-cache: false\n      - run: pnpm install "
              "--frozen-lockfile=false\n      # The native binaries only")
 PYPI = "      - uses: pypa/gh-action-pypi-publish"
+DART_CACHE_OFF = "          cache: false\n"
 PY_REINSPECT = ("      - name: re-inspect the exact set about to be uploaded\n"
                 "        run: python3 scripts/package-inspect.py archive dist/* --release-set --strict --quiet\n")
 PYPI_LIVE = ("      - name: compare the files PyPI already serves with the inspected set\n"
@@ -4173,6 +4184,22 @@ MUTATIONS = (
     ("rust-cache in the iOS build without its tag guard", P, [
         ("mobile.yml", RUST_CACHE_IOS, RUST_CACHE_IOS.split("\n", 1)[0] + "\n")], {}, 1,
      "mobile.yml › ios [tag-cache]"),
+    # -- no cache at all in a job that publishes
+    ("the Dart SDK of the publish job from the cache, by default", P, [("flutter.yml", DART_CACHE_OFF, "")], {}, 1,
+     "flutter.yml › publish [publish-cache] (step 5) dart-lang/setup-dart caches (cache: 'true')"),
+    ("the Dart SDK of the publish job from the cache, asked for", P, [
+        ("flutter.yml", DART_CACHE_OFF, "          cache: true\n")], {}, 1,
+     "flutter.yml › publish [publish-cache] (step 5)"),
+    ("the packages of the Flutter publish job from a cache", P, [
+        ("flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace("          flutter-version: 3.47.9\n",
+                                                                       "          flutter-version: 3.47.9\n"
+                                                                       "          pub-cache: true\n"))], {}, 1,
+     "flutter.yml › publish [publish-cache] (step 6) subosito/flutter-action caches"),
+    ("a cache in a publishing job, kept off every tag", P, [
+        ("python.yml", PYPI, "      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0\n"
+                             "        if: ${{ !startsWith(github.ref, 'refs/tags/') }}\n        with:\n"
+                             "          path: dist\n          key: dist\n" + PYPI)], {}, 1,
+     "python.yml › release [publish-cache]"),
     # -- the Flutter publish job: exact SDKs, the tracked lockfile, no exception
     ("an unlocked pub get in another publishing job", P, [("python.yml", PYPI, "      - run: flutter pub get\n" + PYPI)],
      {}, 1, "FAIL    python.yml › release [unlocked-pub-get]"),
@@ -4199,8 +4226,7 @@ MUTATIONS = (
         "flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace("          flutter-version: 3.47.9\n", ""))], {}, 1,
      "FAIL    flutter.yml › publish [floating-flutter-sdk]"),
     ("the Dart SDK of the publish job without an exact version", P, [(
-        "flutter.yml", tree_pin("flutter.yml", "publish", "dart-lang/setup-dart") + "\n        with:\n"
-                       "          sdk: 3.13.7\n", tree_pin("flutter.yml", "publish", "dart-lang/setup-dart") + "\n")], {}, 1,
+        "flutter.yml", "        with:\n          sdk: 3.13.7\n", "        with:\n")], {}, 1,
      "FAIL    flutter.yml › publish [floating-dart-sdk]"),
     ("the publish job resolving without the lockfile", P, [(
         "flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace(" --enforce-lockfile", ""))], {}, 1,

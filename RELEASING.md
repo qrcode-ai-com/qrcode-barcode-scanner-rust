@@ -628,6 +628,10 @@ check reads each point):
   arrive without a repository change, and the action and its version manifest
   are first-party; a step after the setup prints the resolved versions before
   anything is uploaded, and for npm asserts npm ≥ 11.5.1;
+- no cache, on a tag or not: what comes back from a cache was written by another
+  run. A setup action that caches by default is told not to, as
+  `dart-lang/setup-dart` is in flutter › publish (`cache: false`: since 1.9.0 it
+  restores the Dart SDK unless told not to);
 - no secret: no workflow references the `secrets` context at all;
 - one publish per workflow and tag at a time (the concurrency group
   `publish-<workflow>-<ref>`, never cancelling);
