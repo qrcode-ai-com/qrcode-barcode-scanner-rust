@@ -15,7 +15,7 @@ Scan the QR codes and barcodes in an image of your vault, then insert their exac
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note-light.gif?v=334f61aa3028">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=7ee5955ba04d" alt="A QR code scanner in Obsidian, in four steps: a note about a concert with the photo of its poster, the command Scan an image in this note, the window that shows the text of the poster's QR code, https://qrcode-ai.com/qr-code-scanner, and the same text inserted into the note under From the poster" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/obsidian/media/scan-in-a-note.gif?v=7ee5955ba04d" alt="A QR code scanner in Obsidian, in four steps: a note about a concert with the picture of its poster, the command Scan an image in this note, the window that shows the text of the poster's QR code, https://qrcode-ai.com/qr-code-scanner, and the same text inserted into the note under From the poster" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -29,7 +29,7 @@ You can also start from its [page in the Obsidian directory](https://community.o
 
 ## Scan your first image
 
-1. Save [this photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in your vault and embed it in a note. Its label holds one QR code and one Code 128 barcode.
+1. Save [this sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) in your vault and embed it in a note. Its label holds one QR code and one Code 128 barcode.
 2. Open the command palette and run **Scan an image in this note**.
 3. Read the codes in the window that opens, then choose **Insert into** the note, or **Copy**. Nothing is written before you choose.
 

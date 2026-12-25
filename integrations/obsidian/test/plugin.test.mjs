@@ -110,7 +110,7 @@ test('the callout format writes one callout titled with the image name', async (
 const PARCEL = join(HERE, '../../docs/assets/scenes/parcel.jpg');
 test('the README prints the real result of the photo that it asks the reader to scan', { skip: !existsSync(PARCEL) }, async () => {
   const readme = readFileSync(join(HERE, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
-  assert.match(readme, /^1\. Save \[this photo of a parcel\]\(https:\/\/\S+\/main\/docs\/assets\/scenes\/parcel\.jpg\)/m);
+  assert.match(readme, /^1\. Save \[this sample picture of a parcel\]\(https:\/\/\S+\/main\/docs\/assets\/scenes\/parcel\.jpg\)/m);
   assert.doesNotMatch(readme, /fixtures\/|mixed-code128/, 'no page shows or links a test image');
   const [list, callout] = [...readme.matchAll(/```markdown\n([\s\S]+?)\n```/g)].map((match) => match[1]);
   for (const [format, printed] of [['list', list], ['callout', callout]]) {
