@@ -599,9 +599,38 @@ fn occurrence_objects_validate_and_their_negatives_do_not() {
             "{count} occurrences"
         );
     }
-    // pipeline 5 always writes the field; older reports may omit it
+    // pipeline 5 and later always write the field; older reports may omit it
     detection.as_object_mut().unwrap().remove("occurrences");
     assert!(occurrences.is_valid(&detection), "an older detection");
+}
+
+/// The pages of the contract state the versions a report carries: the table
+/// and the title of the spec, its wire example, the schema, and the public page.
+#[test]
+fn the_contract_states_the_versions_of_a_report() {
+    let Versions {
+        pipeline,
+        score_contract,
+        ..
+    } = Versions::current();
+    let wire = format!("\"pipeline\": {pipeline}, \"score_contract\": {score_contract} }}");
+    let pipeline_row = format!("| `versions.pipeline` | `{pipeline}` |");
+    let score_row = format!("| `versions.score_contract` | `{score_contract}` |");
+    let title = format!("The decode pipeline v{pipeline} ");
+    let schema = format!("(versions.pipeline={pipeline}, score_contract={score_contract})");
+    let field = format!("`pipeline` ({pipeline}: ");
+    for (page, stated) in [
+        ("README.md", &pipeline_row),
+        ("README.md", &score_row),
+        ("07-pipeline.md", &title),
+        ("01-report.md", &wire),
+        ("scan-report.schema.json", &schema),
+        ("../docs/api/report.mdx", &wire),
+        ("../docs/api/report.mdx", &field),
+    ] {
+        let text = std::fs::read_to_string(spec_path(page)).unwrap();
+        assert!(text.contains(stated), "{page} does not state {stated}");
+    }
 }
 
 #[test]

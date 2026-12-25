@@ -1,4 +1,4 @@
-# 07 · The decode pipeline v5 (normative behavior)
+# 07 · The decode pipeline v6 (normative behavior)
 
 ```
 ImageInput (Encoded | Rgba8 | Luma8)

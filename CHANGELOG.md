@@ -79,6 +79,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
+- **`versions.pipeline` is 6: this version does not read as the one before.** The
+  entries of this section say what changes: the second line that more linear
+  codes need, the second look around the QR codes already read, and the small copy.
+  One picture can give more codes than with 0.14.2, or fewer. The fields of the
+  report keep their names and their meaning, and the score its contract, 6. A
+  program that compares `versions.pipeline` with 5 has to accept 6, and
+  `spec/scan-report.schema.json` asks for 6: check a report you stored with the
+  schema of the version that wrote it.
 - **A file that is no picture is named, with what to do about it.** An empty
   file, a PDF, a HEIC photo, an SVG drawing, a web page saved as a picture and
   a picture in a format that is not read (AVIF, TIFF, BMP) each have their

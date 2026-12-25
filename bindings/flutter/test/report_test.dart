@@ -33,9 +33,9 @@ void main() {
         final r = ScanReport.parse(f.readAsStringSync());
         expect(r.versions.scoreContract, 6, reason: f.path);
         expect(r.detections, isA<List<Detection>>(), reason: f.path);
-        // pipeline 5 writes both: every detection is located at least once
+        // pipeline 5 and later write both: every detection is located at least once
         // (an unavailable occurrence when no reader measured it)
-        expect(r.versions.pipeline, 5, reason: f.path);
+        expect(r.versions.pipeline, 6, reason: f.path);
         expect(r.trace.saturation, isNotNull, reason: f.path);
         for (final d in r.detections) {
           expect(d.occurrences, isNotEmpty, reason: f.path);
@@ -415,7 +415,7 @@ void main() {
         '"meta":{"version":null,"ec_level":null,"mask":null,"modules":null,"inverted":null},'
         '"engines":["rxing"]}],"score":null,"hints":[],'
         '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
-        '"versions":{"scanner":"0.14.2","pipeline":5,"score_contract":6}}',
+        '"versions":{"scanner":"0.14.2","pipeline":6,"score_contract":6}}',
       ).detections.single.content;
       final gs1 = content(
         '{"text":"0109506000134352","raw":"MDEwOTUwNjAwMDEzNDM1Mg==","charset":"utf8","fnc1":"first","symbology_identifier":"]Q3"}',
@@ -433,7 +433,7 @@ void main() {
     ScanReport withRetail(String retail) => ScanReport.parse(
       '{"detections":[],"score":null,"hints":[],'
       '"trace":{"stages":[],"engine_panics":0,"total_ms":0},'
-      '"versions":{"scanner":"0.14.2","pipeline":5,"score_contract":6}$retail}',
+      '"versions":{"scanner":"0.14.2","pipeline":6,"score_contract":6}$retail}',
     );
 
     test('a report without the option has no retail block', () {
