@@ -4154,7 +4154,8 @@ def self_test() -> int:
               FAIL, "outside the floor")
         # Tests, fixtures and replay tools sit beside the shipped modules and never ship.
         for planted in ("destination.test.mjs", "destination-node.test.mjs", "destination.browser.test.mjs",
-                        "destination-fixtures.mjs", "camera-replay.test.mjs", "replay/metrics.mjs", "scan.test.mjs"):
+                        "destination-fixtures.mjs", "camera-replay.test.mjs", "replay/metrics.mjs", "scan.test.mjs",
+                        "start-again.test.mjs"):
             judge(f"wasm package + {planted}",
                   [npm(f"wasm-plant-{re.sub(r'[^a-z0-9]+', '-', planted)}", _npm_wasm(version) | {planted: b"//\n"})],
                   FAIL, f"unexpected: {planted}")

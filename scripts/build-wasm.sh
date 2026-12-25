@@ -75,6 +75,8 @@ node test.mjs
 # Named options, isFinal, the loaders' retry rule and the Node entry, on the built pkg/: the
 # loader cases replace the global fetch with a fake, so no request leaves this machine.
 node scan.test.mjs
+# A call that is cut, and the calls after it on a fresh instance (scripts/wasm-start-again.mjs).
+node start-again.test.mjs
 node camera.test.mjs
 node camera-replay.test.mjs
 # The overlay's pure helpers and import contract (no browser needed).

@@ -237,7 +237,10 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
 
 - `crates/qrcode-ai-scanner-wasm/pkg/` is **generated** by wasm-pack —
   never hand-edit; `scripts/patch-wasm-pkg.mjs` owns package.json fields
-  (incl. the `files` allowlist — wasm-pack wipes manual edits).
+  (incl. the `files` allowlist — wasm-pack wipes manual edits) and adds to the
+  generated JavaScript the restart after a cut call
+  (`scripts/wasm-start-again.mjs`, which stops the build when a new
+  wasm-bindgen writes that file differently).
 - wasm-pack's own wasm-opt is off (the wasm crate's Cargo.toml): build-wasm.sh
   needs binaryen ≥130 on PATH (`brew install binaryen`). CI pins wasm-pack
   0.15.1 and binaryen version_134.a; the published bytes need those exact tools.

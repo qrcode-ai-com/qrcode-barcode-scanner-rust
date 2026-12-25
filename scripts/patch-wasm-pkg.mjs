@@ -2,6 +2,7 @@
 // Run from crates/qrcode-ai-scanner-wasm (CI + local publish path).
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { withRestart } from "./wasm-start-again.mjs";
 
 const path = join("pkg", "package.json");
 const pkg = JSON.parse(readFileSync(path, "utf8"));
@@ -80,6 +81,10 @@ for (const file of ["LICENSE-APACHE-2.0", "THIRD-PARTY.md"]) copyFileSync(join("
 // The notice of the vendored GS1 Barcode Syntax Dictionary, which Apache-2.0 asks every
 // redistribution to carry.
 copyFileSync(join("..", "qrcode-ai-gs1", "third_party", "gs1-syntax-dictionary", "NOTICE"), join("pkg", "NOTICE"));
+
+// The generated module gains the restart after a cut call, or this stops: see wasm-start-again.mjs.
+const glue = join("pkg", "qrcode-barcode-scanner.js");
+writeFileSync(glue, withRestart(readFileSync(glue, "utf8")));
 
 writeFileSync(path, `${JSON.stringify(pkg, null, 2)}\n`);
 console.log(`patched ${path} → ${pkg.name}@${pkg.version}`);
