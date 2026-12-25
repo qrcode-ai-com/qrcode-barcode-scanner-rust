@@ -76,8 +76,8 @@ jobs:
           - { runner: ubuntu-24.04, label: linux-x64, node: "22" }
           - { runner: ubuntu-24.04, label: linux-x64, node: "24" }
           - { runner: ubuntu-24.04-arm, label: linux-arm64, node: "22" }
-          - { runner: macos-26, label: darwin-arm64, node: "22" }
-          - { runner: macos-26, label: darwin-arm64, node: "24" }
+          - { runner: macos-latest, label: darwin-arm64, node: "22" }
+          - { runner: macos-latest, label: darwin-arm64, node: "24" }
           - { runner: macos-15-intel, label: darwin-x64, node: "22" }
           - { runner: windows-2025, label: win32-x64, node: "22" }
           - { runner: windows-2025, label: win32-x64, node: "24" }

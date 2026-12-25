@@ -727,6 +727,12 @@ remote SwiftPM consumer readiness.
   `macos-latest` and `windows-latest`). GitHub updates these images weekly,
   so the image, Xcode, SDK and MSVC versions are recorded in each archive's
   `build-info.json`, not pinned.
+- A job that only tries a finished file on an Apple Silicon Mac asks for
+  `macos-latest`, and a job that builds a published file keeps the label it
+  names. GitHub refuses many macOS jobs for want of a machine: on 23 and 24
+  December 2026, 32 % of the jobs that asked for `macos-latest`, 42 % for
+  `macos-15` and 55 % for `macos-26`. Rerun the failed jobs of the same run.
+  Intel Macs are `macos-15-intel`, 2 jobs of 81.
 - The `qrscan` binaries are not code-signed or notarized: there is no Apple
   Developer ID or Windows code-signing certificate to sign with. The macOS
   arm64 binary carries only the linker's ad-hoc signature, which names no

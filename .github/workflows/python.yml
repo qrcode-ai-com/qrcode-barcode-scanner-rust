@@ -225,7 +225,9 @@ jobs:
         platform:
           - { runner: ubuntu-24.04, tag: 'manylinux.*x86_64', label: linux-x64-gnu }
           - { runner: ubuntu-24.04-arm, tag: 'manylinux.*aarch64', label: linux-arm64-gnu }
-          - { runner: macos-15, tag: 'macosx.*arm64', label: darwin-arm64 }
+          # macos-latest: on 23 and 24 December 2026 GitHub gave no machine to 32% of the jobs that asked
+          # for it, 42% for macos-15 and 55% for macos-26.
+          - { runner: macos-latest, tag: 'macosx.*arm64', label: darwin-arm64 }
           - { runner: macos-15-intel, tag: 'macosx.*x86_64', label: darwin-x64 }
           - { runner: windows-2025, tag: 'win_amd64', label: win32-x64 }
     defaults:

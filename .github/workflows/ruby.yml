@@ -309,7 +309,9 @@ jobs:
           - { platform: x86_64-linux-gnu, runner: ubuntu-24.04, ruby: "4.0" }
           - { platform: aarch64-linux-gnu, runner: ubuntu-24.04-arm, ruby: "3.3" }
           - { platform: x86_64-darwin, runner: macos-15-intel, ruby: "3.3" }
-          - { platform: arm64-darwin, runner: macos-26, ruby: "3.3" }
+          # macos-latest: on 23 and 24 December 2026 GitHub gave no machine to 32% of the jobs that asked
+          # for it, 42% for macos-15 and 55% for macos-26.
+          - { platform: arm64-darwin, runner: macos-latest, ruby: "3.3" }
           - { platform: x64-mingw-ucrt, runner: windows-2025, ruby: "3.3" }
     env:
       PLATFORM: ${{ matrix.platform }}

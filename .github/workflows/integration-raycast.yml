@@ -42,7 +42,7 @@ defaults:
 jobs:
   extension:
     name: Build and test the extension on macOS
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -78,7 +78,7 @@ jobs:
 
   store:
     name: Stage the Store folder and check it the way raycast/extensions does
-    runs-on: macos-26
+    runs-on: macos-latest
     timeout-minutes: 20
     env:
       # Raycast's screenshot checker, as its Metadata Image Enforcer runs it.

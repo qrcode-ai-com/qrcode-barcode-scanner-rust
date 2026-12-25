@@ -614,7 +614,9 @@ jobs:
         platform:
           - { runner: ubuntu-24.04, suffix: linux-x64-gnu }
           - { runner: ubuntu-24.04-arm, suffix: linux-arm64-gnu }
-          - { runner: macos-15, suffix: darwin-arm64 }
+          # macos-latest: on 23 and 24 December 2026 GitHub gave no machine to 32% of the jobs that asked
+          # for it, 42% for macos-15 and 55% for macos-26.
+          - { runner: macos-latest, suffix: darwin-arm64 }
           - { runner: macos-15-intel, suffix: darwin-x64 }
           - { runner: windows-2025, suffix: win32-x64-msvc }
     defaults:
