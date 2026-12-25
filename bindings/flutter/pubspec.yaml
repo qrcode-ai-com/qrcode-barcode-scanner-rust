@@ -8,11 +8,11 @@ homepage: https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter
 documentation: https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter
 issue_tracker: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues
 topics:
-  - qr-code
   - qrcode
   - barcode
   - scanner
-  - ffi
+  - barcode-scanner
+  - qr-code-scanner
 
 # Captured by .github/workflows/flutter-qualification.yml after the example's
 # scan; scripts/stage-flutter-package.py checks each entry against pub.dev's
