@@ -12,7 +12,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -580,
+        -620,
         -400
       ]
     },
@@ -20,7 +20,7 @@
       "parameters": {
         "content": "## Choose the label images\nSettings holds the two values to change. The file step reads every image that matches `imageFiles`.",
         "height": 360,
-        "width": 620,
+        "width": 720,
         "color": 7
       },
       "id": "7a078ddc-ed0b-5a76-a115-761b0adfe214",
@@ -28,7 +28,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -60,
+        -100,
         -180
       ]
     },
@@ -36,7 +36,7 @@
       "parameters": {
         "content": "## Scan each image\nDecodes every QR code and barcode locally. A corrupt file takes the error output, so the run goes on.",
         "height": 360,
-        "width": 260,
+        "width": 300,
         "color": 7
       },
       "id": "06083fae-e039-58b5-ac8c-c4488cdf491c",
@@ -44,7 +44,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        600,
+        660,
         -180
       ]
     },
@@ -52,7 +52,7 @@
       "parameters": {
         "content": "## Sort the results\nEach image takes one branch, with its file name and the texts read. Connect your own report or alert after them.",
         "height": 840,
-        "width": 560,
+        "width": 660,
         "color": 7
       },
       "id": "aebb2c0e-3ea1-5cc0-a3f2-7f645fd5b54d",
@@ -60,7 +60,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        880,
+        1000,
         -400
       ]
     },
@@ -134,7 +134,7 @@
       "type": "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner.qrcodeBarcodeScanner",
       "typeVersion": 1,
       "position": [
-        660,
+        760,
         0
       ],
       "onError": "continueErrorOutput"
@@ -204,7 +204,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        920,
+        1100,
         -60
       ]
     },
@@ -233,7 +233,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1200,
+        1440,
         -220
       ]
     },
@@ -268,7 +268,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1200,
+        1440,
         -60
       ]
     },
@@ -309,7 +309,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1200,
+        1440,
         100
       ]
     },
@@ -350,7 +350,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1200,
+        1440,
         280
       ]
     }
