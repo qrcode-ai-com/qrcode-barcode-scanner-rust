@@ -15,10 +15,11 @@ readme = "README.md"
 # from rxing (LICENSING.md).
 license = "MIT AND Apache-2.0"
 # PEP 639: the license texts ship in the wheel (.dist-info/licenses/) and the
-# sdist: this directory's copies of the root LICENSE, of the Apache-2.0 text and
-# of the GS1 notice (maturin packs from here, so the root file never reached a
-# 0.9.0 archive).
-license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE"]
+# sdist: this directory's copies of the root LICENSE, of the Apache-2.0 text, of
+# the GS1 notice and of the notices of the reader code derived from rxing, rqrr
+# and quirc (maturin packs from here, so the root file never reached a 0.9.0
+# archive).
+license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE", "THIRD-PARTY.md"]
 keywords = [
   "qrcode", "qr code", "barcode", "scanner", "reader", "decoder",
   "data matrix", "pdf417", "aztec", "ean", "upc", "code128", "gs1", "opencv", "pillow",

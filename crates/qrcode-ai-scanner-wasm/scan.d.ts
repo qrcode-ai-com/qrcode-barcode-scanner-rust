@@ -83,6 +83,14 @@ export interface ScannerModule {
     score_preset?: string | null, formats?: string[] | null, retail?: string | null): ScanReport;
 }
 
+/**
+ * The two scan functions with named options, on the scanner that `loadScanner()` returns. Both
+ * block the calling thread until the report is ready: scan in a worker to keep a page responsive.
+ *
+ * ```ts
+ * const report = scanner.scan(bytes, { formats: ['qr_code'], budgetMs: 500 });
+ * ```
+ */
 export interface BoundScanner {
   /**
    * Scan encoded image bytes (PNG, JPEG, WebP, GIF). Returns the engine's report unchanged.

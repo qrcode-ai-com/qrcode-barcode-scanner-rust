@@ -84,6 +84,22 @@ Android, the **NDK (r28+)**, which aligns the native library for 16 KB memory
 pages. A one-time `rustup` install; no Rust knowledge required.
 </Warning>
 
+## CocoaPods on iOS
+
+On iOS the plugin is a CocoaPods pod: its build phase runs cargokit. Keep
+CocoaPods installed on the Mac that builds, even in an app that uses Swift
+Package Manager for its other plugins; `flutter build` runs both. The plugin does
+not support Swift Package Manager yet, and Flutter 3.50.1 says so when it builds:
+
+```text
+The following plugins do not support Swift Package Manager for ios:
+  - qr_barcode_scanner
+This will become an error in a future version of Flutter.
+```
+
+The app of the evidence below was made with that version of Flutter. It built
+and scanned with that line.
+
 ## Native consumer evidence
 
 On 22 December 2026, one [acceptance run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/50946765504)

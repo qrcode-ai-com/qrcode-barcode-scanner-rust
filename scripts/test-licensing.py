@@ -85,7 +85,7 @@ class LicensingTests(unittest.TestCase):
         self.assertIn(f'pkg.license = "{both}";', (ROOT / 'scripts/patch-wasm-pkg.mjs').read_text())
         python = tomllib.loads((ROOT / 'crates/qrcode-ai-scanner-py/pyproject.toml').read_text())['project']
         self.assertEqual(python['license'], both)
-        self.assertEqual(python['license-files'], ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE'])
+        self.assertEqual(python['license-files'], ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md'])
         project = ET.parse(ROOT / 'bindings/dotnet/src/QRCodeAI.QRCodeBarcodeScanner/QRCodeAI.QRCodeBarcodeScanner.csproj')
         self.assertEqual(project.find('.//PackageLicenseExpression').text, both)
         # RubyGems takes one SPDX identifier per entry: both are listed, and both apply.
@@ -119,6 +119,35 @@ class LicensingTests(unittest.TestCase):
             for name, source in sources.items():
                 with self.subTest(path=path, name=name):
                     self.assertEqual((ROOT / path / name).read_bytes(), source.read_bytes())
+
+    def test_engine_packages_carry_the_notices_of_the_derived_reader_code(self):
+        # THIRD-PARTY.md, in the core, holds the notices of rxing, rqrr and quirc: the reader code
+        # derives from them, so every package built from this source that holds the engine ships it.
+        # package-inspect.py checks the archives; this reads what each one is told to pack.
+        source = 'crates/qrcode-ai-scanner/THIRD-PARTY.md'
+        notices = ' '.join((ROOT / source).read_text().split())
+        for words in ('derive from rxing', 'derives from rqrr', 'Copyright 2019 Moritz Wanzenböck',
+                      'a Rust port of quirc', 'Copyright (C) 2010-2012 Daniel Beer',
+                      'Permission to use, copy, modify, and/or distribute this software'):
+            self.assertIn(words, notices)
+        for path in ('crates/qrcode-ai-scanner-cli', 'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-py'):
+            with self.subTest(path=path):
+                self.assertEqual((ROOT / path / 'THIRD-PARTY.md').read_bytes(), (ROOT / source).read_bytes())
+        self.assertIn('THIRD-PARTY.md',
+                      json.loads((ROOT / 'crates/qrcode-ai-scanner-node/package.json').read_text())['files'])
+        # Each program or workflow that packs the engine from this source names the file it copies.
+        for packer, words in (('scripts/add-npm-platform-notices.mjs', '"THIRD-PARTY.md"'),
+                              ('scripts/patch-wasm-pkg.mjs', '"THIRD-PARTY.md"'),
+                              ('scripts/cli-release.py', source), ('scripts/dotnet-package.py', source),
+                              ('scripts/stage-swift-package.py', source),
+                              ('bindings/dotnet/src/QRCodeAI.QRCodeBarcodeScanner/'
+                               'QRCodeAI.QRCodeBarcodeScanner.csproj', source),
+                              ('bindings/ruby/qrcode-barcode-scanner.gemspec', 'THIRD-PARTY.md'),
+                              ('bindings/kotlin/qrcodeaiscanner/build.gradle.kts', source),
+                              ('.github/workflows/mobile.yml', source),
+                              ('.github/workflows/swift-package.yml', source)):
+            with self.subTest(packer=packer):
+                self.assertIn(words, (ROOT / packer).read_text())
 
     def test_swift_package_carries_the_apache_text_and_the_gs1_notice(self):
         # The xcframework holds the engine: the workflow copies the notices into it, pack refuses

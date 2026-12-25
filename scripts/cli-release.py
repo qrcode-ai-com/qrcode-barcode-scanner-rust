@@ -129,6 +129,11 @@ BINARY = "qrscan"
 WORKFLOW = ".github/workflows/cli-archives.yml"
 # The corresponding source ships as a release asset: a git archive of the commit.
 SOURCE_ASSET = True
+# Without the pictures of the pages and store listings: they weigh nine tenths of the tree, and every
+# package that builds from source downloads the archive. scripts/package-inspect.py holds the same rule.
+PAGE_FOLDERS = ("distribution", "docs", "examples", "integrations")
+PICTURES = ("avif", "gif", "ico", "jpeg", "jpg", "mp4", "png", "webp")
+SOURCE_PATHS = (".", *(f":(exclude,glob){folder}/**/*.{kind}" for folder in PAGE_FOLDERS for kind in PICTURES))
 ZIG_VERSION = "0.14.1"
 CARGO_ZIGBUILD_VERSION = "0.23.4"
 GLIBC = "2.28"
@@ -174,7 +179,7 @@ TARGETS = {
         "build_runner": "macos-15", "build_host": "aarch64-apple-darwin",
         "linker": "apple-ld", "unwinder": None, "deployment_target": "11.0",
         "adhoc_signature": True, "rustflags": [],
-        "consumer_runner": "macos-15", "containers": []},
+        "consumer_runner": "macos-latest", "containers": []},
     "x86_64-pc-windows-msvc": {
         "ext": "zip", "label": "Windows x86_64",
         "build_runner": "windows-2025", "build_host": "x86_64-pc-windows-msvc",
@@ -1143,8 +1148,9 @@ def source_md(info):
     if SOURCE_ASSET:
         gate = f"{source_name(version)} (its sha256 is in {sums_name(version)})"
         how = [f"{source_name(version)}, published with this archive, is a `git archive` of the commit",
-               "above: every file the repository tracks at that commit, the build recipe included,",
-               f"under `{PACKAGE}-{version}-source/`. Its pax header names the commit."]
+               "above: every file the repository tracks at that commit, the build recipe included, but",
+               "for the pictures of the documentation and of the store listings, which no build reads.",
+               f"The files are under `{PACKAGE}-{version}-source/`. The pax header names the commit."]
     else:
         gate = "the repository tree at the commit above"
         how = [f"The repository tree at {repository}/tree/{commit} is the corresponding source,",
@@ -1181,10 +1187,11 @@ def source_md(info):
 
 
 def source_asset(env, root, version, commit):
-    """(tar, problems): `git archive` of COMMIT under <name>-source/, whatever the local eol or umask."""
+    """(tar, problems): `git archive` of COMMIT under <name>-source/, whatever the local eol or umask, without
+    the pictures of the pages (SOURCE_PATHS)."""
     prefix = f"{PACKAGE}-{version}-source/"
     tar = git(env, root, "-c", "core.autocrlf=false", "-c", "core.eol=lf", "-c", "tar.umask=0002",
-              "archive", "--format=tar", f"--prefix={prefix}", commit, raw=True)
+              "archive", "--format=tar", f"--prefix={prefix}", commit, "--", *SOURCE_PATHS, raw=True)
     try:
         with tarfile.open(fileobj=io.BytesIO(tar)) as archive:
             members = archive.getmembers()
@@ -2893,7 +2900,9 @@ def _assemble_clean(t, fx):
     t.check("assemble: git archive call", [call["argv"] for call in calls if call["tool"] == "git" and
                                            "archive" in call["argv"]], [
         ["-C", str(fx.root), "-c", "core.autocrlf=false", "-c", "core.eol=lf", "-c", "tar.umask=0002", "archive",
-         "--format=tar", "--prefix=qrcode-barcode-scanner-cli-0.11.0-source/", COMMIT]])
+         "--format=tar", "--prefix=qrcode-barcode-scanner-cli-0.11.0-source/", COMMIT, "--", ".",
+         *(f":(exclude,glob){folder}/**/*.{kind}" for folder in ("distribution", "docs", "examples", "integrations")
+           for kind in ("avif", "gif", "ico", "jpeg", "jpg", "mp4", "png", "webp"))]])
     cargo = [call["argv"] for call in calls if call["tool"] == "cargo"]
     t.check("assemble: cargo calls", (len(cargo), cargo[:2]), (15, [
         ["metadata", "--format-version", "1", "--locked", "--offline"],
@@ -3138,7 +3147,7 @@ def _command_cases(t, fx):
         ("x86_64-apple-darwin", "tar.gz", "macos-15", "aarch64-apple-darwin", "apple-ld", None, "10.15", [],
          "macos-15-intel"),
         ("aarch64-apple-darwin", "tar.gz", "macos-15", "aarch64-apple-darwin", "apple-ld", None, "11.0", [],
-         "macos-15"),
+         "macos-latest"),
         ("x86_64-pc-windows-msvc", "zip", "windows-2025", "x86_64-pc-windows-msvc", "msvc-link", None, None,
          ["-Ctarget-feature=+crt-static"], "windows-2025"),
         ("x86_64-unknown-linux-musl", "tar.gz", "ubuntu-24.04", "x86_64-unknown-linux-gnu", "musl-cc", None, None,
@@ -3878,7 +3887,7 @@ CLI_RUNNERS = {  # (build runner, consumer runner) of each target, written out
     "x86_64-unknown-linux-gnu": ("ubuntu-24.04", "ubuntu-24.04"),
     "aarch64-unknown-linux-gnu": ("ubuntu-24.04", "ubuntu-24.04-arm"),
     "x86_64-apple-darwin": ("macos-15", "macos-15-intel"),
-    "aarch64-apple-darwin": ("macos-15", "macos-15"),
+    "aarch64-apple-darwin": ("macos-15", "macos-latest"),
     "x86_64-pc-windows-msvc": ("windows-2025", "windows-2025"),
     "x86_64-unknown-linux-musl": ("ubuntu-24.04", "ubuntu-24.04"),
     "aarch64-unknown-linux-musl": ("ubuntu-24.04-arm", "ubuntu-24.04-arm"),

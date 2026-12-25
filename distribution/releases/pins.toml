@@ -149,7 +149,7 @@ paths = [
   "crates/qrcode-ai-scanner-wasm/*.d.ts",
   "crates/qrcode-ai-scanner-wasm/*.mjs",
   "crates/qrcode-ai-scanner-wasm/replay/generate.mjs",
-  "crates/qrcode-ai-scanner/THIRD-PARTY.md",
+  "crates/*/THIRD-PARTY.md",
   "crates/qrcode-ai-scanner/src/**",
   "crates/qrcode-ai-scanner/tests/rqrr_upgrade.rs",
   "spec/01-report.md",
@@ -245,7 +245,7 @@ paths = ["distribution/publisher/**", "scripts/stage-publisher-site.py", ".githu
 
 [[file]]
 held = "the Python host kit: the engine the Python hosts under integrations/ and examples/ run, moved with them"
-paths = ["scripts/python_host_kit.py", "scripts/python-host-consumer.py"]
+paths = ["scripts/python_host_kit.py", "scripts/python-host-consumer.py", ".github/workflows/integration-python-kit.yml"]
 
 [[file]]
 held = "the MCP Bundle, under its own tag mcpb-v: it carries the published server and engine it was built from"
@@ -607,7 +607,7 @@ match = 'with 0\.11\.0'
 keep = "The version of another product."
 paths = [
   "Cargo.toml",
-  "crates/qrcode-ai-scanner/THIRD-PARTY.md",
+  "crates/*/THIRD-PARTY.md",
   "crates/qrcode-ai-scanner/src/engine/qr_grids.rs",
   "crates/qrcode-ai-scanner/src/engine/rqrr_engine.rs",
 ]

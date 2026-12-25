@@ -65,6 +65,19 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `deno add` picked.
 - **The pages say how to read a photo of an iPhone.** Node.js, Python and the command
   line each name the tool that turns a HEIC file into one the scanner opens.
+- **Every package that holds the engine carries `THIRD-PARTY.md`**: the notices of
+  the reader code derived from rxing, rqrr and quirc. The command-line crate, the
+  Node.js packages and the Python wheel gain the file that the other packages
+  already ship, and the package inspections refuse an archive without it.
+- **The source archive is fifteen times lighter**: 22 MB instead of 322 MB. It leaves out
+  the photographs of the package pages, which nothing in the program or its tests reads.
+  Nix, conda, Termux, FreeBSD, MSYS2 and the Fedora build download that archive.
+- **Every type of the JavaScript packages says what it holds**: its unit or range,
+  and when it is absent. An editor shows it as you type. No type, name or
+  behavior changes.
+- **The JSR package is published by a workflow of this repository, with a
+  signature**, and its page names no version: Deno refuses by default an exact
+  version on the day it comes out.
 
 ### Fixed
 

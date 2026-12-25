@@ -22,12 +22,14 @@ derived from rxing. A package built from this source that holds the engine (the 
 Python wheel, the Flutter package, the Android AAR, the iOS xcframework, the Ruby gems and the
 .NET package) therefore declares `MIT AND Apache-2.0`: MIT for the project-authored source,
 Apache-2.0 for that material, both at once. Each carries the MIT `LICENSE`, the Apache-2.0 text
-`LICENSE-APACHE-2.0` and the GS1
-[NOTICE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE); keep them with
+`LICENSE-APACHE-2.0`, the GS1
+[NOTICE](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE) and
+`THIRD-PARTY.md`, the notices of the reader code derived from rxing, rqrr and quirc; keep them with
 any copy. The Flutter package's `LICENSE` holds the MIT text, then the Apache-2.0 text, because
-pub.dev reads licenses from that one file. On crates.io the GS1 material is a crate of its own,
-`qrcode-ai-gs1`, which carries all three; the core crate `qrcode-barcode-scanner` depends on it,
-holds no GS1 material of its own and carries `LICENSE` and `LICENSE-APACHE-2.0`. RubyGems takes one license identifier per
+pub.dev reads licenses from that one file; its `THIRD-PARTY.md` is with the engine source it bundles.
+On crates.io the GS1 material is a crate of its own, `qrcode-ai-gs1`, which carries the first three;
+the core crate `qrcode-barcode-scanner` depends on it, holds no GS1 material of its own and carries
+`LICENSE`, `LICENSE-APACHE-2.0` and `THIRD-PARTY.md`. RubyGems takes one license identifier per
 entry, so the gems list `MIT` and `Apache-2.0`, which apply together. A wrapper that holds no engine (the Go and PHP packages,
 which run `qrscan`) stays MIT, and the engine it runs keeps its own terms.
 
@@ -61,7 +63,7 @@ notices; its library keeps the name `rxing`. UniFFI dependencies include MPL-2.0
 components; other dependencies retain their declared licenses. Our MIT grant does not relicense
 those dependencies, third-party fixtures, datasets or the separate QR Code AI service.
 
-CLI archives carry LICENSE, LICENSE-APACHE-2.0, the GS1 NOTICE, this guide, source references
+CLI archives carry LICENSE, LICENSE-APACHE-2.0, the GS1 NOTICE, THIRD-PARTY.md, this guide, source references
 and third-party license material.
 Their build-info.json records dependencies and checksums; SOURCE.md identifies the corresponding
 source and registry crates. Keep this material with redistributed archives. AUR, AppImage and

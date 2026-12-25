@@ -28,8 +28,6 @@ on:
       - crates/qrcode-ai-scanner/THIRD-PARTY.md
       - crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE
       - scripts/dotnet-release.py
-      - scripts/test-dotnet-release.py
-      - scripts/check-publish-guards.py
       - scripts/native-floor.py
       - crates/qrcode-ai-scanner-uniffi/**
       - scripts/destination-acceptance.py
@@ -90,7 +88,7 @@ jobs:
           - runner: ubuntu-24.04
             target: x86_64-unknown-linux-gnu
             library: libqrcode_ai_scanner_uniffi.so
-          - runner: macos-26
+          - runner: macos-latest
             target: aarch64-apple-darwin
             library: libqrcode_ai_scanner_uniffi.dylib
           - runner: windows-2025
@@ -337,7 +335,9 @@ jobs:
           - { rid: linux-x64, runner: ubuntu-24.04 }
           - { rid: linux-arm64, runner: ubuntu-24.04-arm }
           - { rid: osx-x64, runner: macos-15-intel }
-          - { rid: osx-arm64, runner: macos-26 }
+          # macos-latest: on 23 and 24 December 2026 GitHub gave no machine to 32% of the jobs that asked
+          # for it, 42% for macos-15 and 55% for macos-26.
+          - { rid: osx-arm64, runner: macos-latest }
           - { rid: win-x64, runner: windows-2025 }
     env:
       RID: ${{ matrix.rid }}
@@ -493,7 +493,9 @@ jobs:
           - { rid: linux-x64, runner: ubuntu-24.04 }
           - { rid: linux-arm64, runner: ubuntu-24.04-arm }
           - { rid: osx-x64, runner: macos-15-intel }
-          - { rid: osx-arm64, runner: macos-26 }
+          # macos-latest: on 23 and 24 December 2026 GitHub gave no machine to 32% of the jobs that asked
+          # for it, 42% for macos-15 and 55% for macos-26.
+          - { rid: osx-arm64, runner: macos-latest }
           - { rid: win-x64, runner: windows-2025 }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

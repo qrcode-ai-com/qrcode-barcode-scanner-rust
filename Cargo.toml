@@ -27,7 +27,7 @@ license = "MIT AND Apache-2.0"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk"
 authors = [
-  "Thibaut MÉLEN <thibaut@supernovae.studio>",
+  "Thibaut MÉLEN <contact@qrcode-ai.com>",
   "SuperNovae <contact@supernovae.studio>",
 ]
 

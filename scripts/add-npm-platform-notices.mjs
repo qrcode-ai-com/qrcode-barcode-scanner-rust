@@ -1,7 +1,8 @@
 // The license material of each napi platform package, which holds the engine's addon.
 // `napi create-npm-dirs` writes only package.json and a README, and npm packs a LICENSE by
-// itself but no other notice file. Each platform package gets the MIT text, the Apache-2.0 text
-// and the GS1 notice of the main package, and lists the last two in its `files` allowlist.
+// itself but no other notice file. Each platform package gets the MIT text, the Apache-2.0 text,
+// the GS1 notice and the notices of the reader code derived from other projects (THIRD-PARTY.md),
+// all from the main package, and lists the last three in its `files` allowlist.
 // It also gets a description of its own: with the main package's, npm's search shows seven
 // identical entries and a reader installs the wrong one.
 // scripts/package-inspect.py holds every platform tarball to that exact set and description.
@@ -11,7 +12,7 @@
 import { copyFileSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const NOTICES = ["LICENSE-APACHE-2.0", "NOTICE"];
+const NOTICES = ["LICENSE-APACHE-2.0", "NOTICE", "THIRD-PARTY.md"];
 const SYSTEMS = {
   "darwin-arm64": "macOS on Apple silicon",
   "darwin-x64": "macOS on Intel",

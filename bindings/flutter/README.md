@@ -293,6 +293,10 @@ decoder on both systems, works on images your app already holds, and adds a qual
 **How do I scan a picture from the gallery?** Take the bytes from your image picker and pass them to `scan`. With
 [`image_picker`](https://pub.dev/packages/image_picker), that is `QrcodeAiScanner.scan(await file.readAsBytes())`.
 
+**Does it work with Swift Package Manager?** Not yet: on iOS the plugin is a CocoaPods pod. Keep
+[CocoaPods](https://guides.cocoapods.org/using/getting-started.html) installed on the Mac that builds, and `flutter build` runs it for this
+plugin. Recent Flutter versions print a line that names the plugin for that reason. The app builds and scans.
+
 **Does it run on the web or on desktop?** This package covers Android and iOS. For a web page, use the
 [browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm).
 

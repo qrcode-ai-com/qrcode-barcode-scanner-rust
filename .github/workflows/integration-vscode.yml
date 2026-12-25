@@ -19,13 +19,21 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: integration-vscode-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-26, windows-2025]
+        os: [ubuntu-24.04, macos-latest, windows-2025]
         node: ["22", "24"]
+        # macOS keeps the oldest supported Node.js; Linux and Windows run both.
+        exclude:
+          - os: macos-latest
+            node: "24"
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     defaults:

@@ -10,9 +10,17 @@ import type {
 } from './destination.js';
 
 // ----------------------------------------------------------------------- projection
+/**
+ * How the video fills its box, as the CSS `object-fit` value of the same name. `none` keeps the
+ * video's own size; `scale-down` is the smaller of `none` and `contain`.
+ */
 export type OverlayFit = 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
 /** One axis of object-position: origin = fraction * (view - media) + offset (CSS px). */
 export interface ObjectPositionAxis { readonly fraction: number; readonly offset: number }
+/**
+ * A parsed CSS `object-position`. The center, 50% 50%, is a `fraction` of 0.5 and an `offset` of 0
+ * on both axes.
+ */
 export interface ObjectPosition { readonly x: ObjectPositionAxis; readonly y: ObjectPositionAxis }
 /**
  * Computed-style <position> forms: one or two keyword, % or px values; the four-value
@@ -22,6 +30,10 @@ export interface ObjectPosition { readonly x: ObjectPositionAxis; readonly y: Ob
  */
 export function parseObjectPosition(value: string): ObjectPosition | null;
 
+/**
+ * The video's own size, the box it is drawn in, and how it fills that box. The projection functions
+ * read nothing else, so they also run without a page.
+ */
 export interface OverlayView {
   /** Intrinsic media size, CSS px (videoWidth, videoHeight). */
   mediaWidth: number;
@@ -40,10 +52,18 @@ export interface OverlayView {
 export interface MediaRect {
   readonly x: number; readonly y: number; readonly width: number; readonly height: number;
 }
+/**
+ * Where the video is drawn in the view. With `cover` it is larger than the view and `x` or `y` can
+ * be negative. Throws a RangeError for a size that is not positive and finite.
+ */
 export function overlayMediaRect(view: OverlayView): MediaRect;
 /** Normalized point (x / frame width, y / frame height) to view CSS px. */
 export function projectOverlayPoint(point: Point, view: OverlayView): Point;
 
+/**
+ * A track's geometry in CSS pixels, and how much of it the user can see. Draw it only when `valid`
+ * is true.
+ */
 export interface OverlayGeometry {
   readonly kind: TrackGeometryKind;
   /** View CSS px, vertex order kept. */
@@ -57,6 +77,9 @@ export interface OverlayGeometry {
   /** geometry.precise && valid && inView. */
   readonly precise: boolean;
 }
+/**
+ * Moves a track's geometry to CSS pixels in the view, for every `object-fit` and `object-position`.
+ */
 export function projectOverlayGeometry(
   geometry: Pick<TrackGeometry, 'kind' | 'points' | 'precise'>,
   view: OverlayView,
@@ -65,21 +88,31 @@ export function projectOverlayGeometry(
 ): OverlayGeometry;
 
 // ------------------------------------------------------------------------- outlines
+/**
+ * Size and shape of the four corner marks drawn around a code. A value out of its range throws a
+ * RangeError.
+ */
 export interface OutlineOptions {
   /** CSS px from each measured edge, 0-16. Default 5.5. */
   offset?: number;
-  /** Fraction of the offset edge, (0, 0.45]. Default 0.27. */
+  /** Length of a corner arm, as a fraction of the edge, (0, 0.45]. Default 0.27. */
   arm?: number;
-  /** 0-24. Default 6. */
+  /** Shortest corner arm, CSS px, 0-24. Default 6. */
   minArm?: number;
-  /** Default max(23, minArm); an explicit value must lie in [minArm, 64], otherwise
-   *  RangeError. */
+  /**
+   * Longest corner arm, CSS px. Default max(23, minArm); an explicit value must lie in [minArm,
+   * 64], otherwise RangeError.
+   */
   maxArm?: number;
   /** Corner radius cap, 0-16, never above 0.27 x the shorter arm. Default 4.2. */
   radius?: number;
   /** An offset corner moves at most miterLimit x offset, 1-10. Default 4. */
   miterLimit?: number;
 }
+/**
+ * The corner marks of one code. Put `bracket` in the `d` attribute of an SVG `path` whose
+ * coordinates are CSS pixels of the view.
+ */
 export interface QuadOutline {
   /** Offset corners in input order, unrounded. */
   readonly corners: readonly Point[];
@@ -104,6 +137,11 @@ export type SymbologyFamily = 'matrix' | 'stacked' | 'linear';
 /** null for data_bar and data_bar_expanded (one wire value each for linear and stacked
  *  prints) and for a symbology this version does not know. */
 export function symbologyFamily(symbology: string): SymbologyFamily | null;
+/**
+ * A piece of decoded text. `text`: show it as it is. `break`: a line end. `escape`: one character
+ * that has no visible form or can reorder the text around it, with its Unicode `name`, or `U+` and
+ * its code when it has none here.
+ */
 export type TextSegment =
   | { readonly type: 'text'; readonly text: string }
   | { readonly type: 'break'; readonly text: '\n' | '\r\n' | '\r' }
@@ -111,6 +149,7 @@ export type TextSegment =
       readonly name: string };
 /** Lossless: the segments' text joined equals the input. */
 export function segmentText(text: string): readonly TextSegment[];
+/** The web address a code holds. Show `encoded` to the user, never `href`: the two can differ. */
 export interface EncodedUrl {
   /** payload.url exactly as decoded. */
   readonly encoded: string;
@@ -119,25 +158,31 @@ export interface EncodedUrl {
   /** ASCII host from the URL parser (IDNA: a homograph shows as xn--). */
   readonly host: string;
 }
+/** One parsed value of the payload, such as the network name of a Wi-Fi code. */
 export interface ReadoutField {
   /** Payload field name, or 'gs1:' + AI. */
   readonly key: string;
+  /** Text of `labels.fields` for this key; for a GS1 element, its AI in parentheses. */
   readonly label: string;
   /** Exact text; numbers are parsed values via String(); booleans as the yes/no labels. */
   readonly value: string;
 }
+/** An ECI designator, and the byte of `content.raw` where it takes effect. */
 export interface ReadoutEci { readonly designator: number; readonly start: number }
+/** What the readout shows of a detection, as plain data, for a page that draws its own. Frozen. */
 export interface DetectionReadout {
   readonly symbology: string;
   /** Exact label, or the wire value when unknown. */
   readonly symbologyLabel: string;
   readonly family: SymbologyFamily | null;
+  /** null when `family` is null. */
   readonly familyLabel: string | null;
   /** Wire value; an unknown kind is labeled as text. */
   readonly kind: string;
   readonly kindLabel: string;
   /** content.text unchanged. */
   readonly text: string;
+  /** `text` cut by `segmentText()`: join the `text` of each to get it back. */
   readonly segments: readonly TextSegment[];
   /** false exactly when content.charset === 'unknown'. */
   readonly complete: boolean;
@@ -157,6 +202,7 @@ export interface DetectionReadout {
   readonly candidate: DestinationCandidate;
   /** payload.gtin when present; never a product identity. */
   readonly gtin: string | null;
+  /** Parsed values in the order of the payload; empty for a plain text. */
   readonly fields: readonly ReadoutField[];
   /** GS1 issues verbatim, in engine order. */
   readonly issues: readonly string[];
@@ -164,6 +210,14 @@ export interface DetectionReadout {
    *  symbol on the same item may meet. They do not affect conformance and are not drawn. */
   readonly requisites: readonly string[];
 }
+/**
+ * Turns a detection into labels, text, bytes, URL and fields, without a page. Throws a TypeError
+ * for a value that is not a detection.
+ *
+ * ```ts
+ * const { symbologyLabel, kindLabel, text } = describeDetection(report.detections[0]);
+ * ```
+ */
 export function describeDetection(
   detection: Detection, labels?: OverlayLabelOverrides,
 ): DetectionReadout;
@@ -177,11 +231,19 @@ export function describeDetection(
  */
 export type OverlayDestinations =
   Pick<DestinationVerifier, 'canResolve' | 'get' | 'resolve' | 'cancel' | 'subscribe'>;
+/**
+ * Reasons that `labels.destination.reasons` must name. `cleared` is not one: no stored result
+ * carries it.
+ */
 export type OverlayDestinationReason =
   | DestinationFailureReason | DestinationUnavailableReason
   | Exclude<DestinationCancelReason, 'cleared'>;
 
 // --------------------------------------------------------------------------- labels
+/**
+ * The parts of the sentence a screen reader hears when the selection changes. `labels.announce`
+ * puts them together. A part with nothing to say is null.
+ */
 export interface OverlayAnnouncement {
   /** null: the selection ended. */
   readonly target: string | null;
@@ -192,59 +254,98 @@ export interface OverlayAnnouncement {
   /** First 48 code points, chips by name; null unless announceContent is 'preview'. */
   readonly preview: string | null;
 }
+/** Texts of the destination row. Each function receives values and returns the text to show. */
 export interface OverlayDestinationLabels {
   heading: string;
+  /** Names the payload the URL comes from, when it is no plain URL. */
   sources: { me_card: string; gs1_digital_link: string };
   requestUrl: string;
   ineligible: Record<Exclude<DestinationIneligibleReason, 'no_url'>, string>;
+  /** `queued`: the check waits for its turn, and no request has left. */
   unverified: string; queued: string; resolving: string;
+  /** `example` replaces `observed` when the result is prepared data. */
   observed: string; example: string; failed: string; canceled: string; unavailable: string;
+  /** Shown after `destinations` threw, until `setOptions()` gives one again. */
   providerError: string;
   reasons: Record<OverlayDestinationReason, string>;
   httpStatus(status: number): string;
   redirects: string;
+  /** `oneNotFollowed`: the last redirect was refused. */
   hops(followed: number, oneNotFollowed: boolean): string;
+  /** For a browser that hides the redirects. `atLeastOne`: it said there was one. */
   hopsUnknown(atLeastOne: boolean): string;
   refusedScheme(scheme: string): string;
   invalidLocation: string;
   detail: string;
   /** time: Intl-formatted wall time of settledAt in the overlay's lang. */
   observedAt(time: string, durationMs: number): string;
+  /** As `observedAt`, for prepared data. */
   exampleAt(time: string, durationMs: number): string;
+  /** As `observedAt`, for a check that observed no destination. */
   endedAt(time: string): string;
   provenance: { fixture: string; simulated: string };
+  /**
+   * Whether a request left: `none`, no; `maybe`, unknown; `response`, the browser received an
+   * answer; `sent`, yes.
+   */
   request: { none: string; maybe: string; response: string; sent: string };
   check: string; checkAgain: string; cancel: string;
 }
+/**
+ * Every text the overlay shows or announces. `DEFAULT_LABELS` holds the English ones: pass the ones
+ * you change as `labels`, and their language as `lang`.
+ */
 export interface OverlayLabels {
+  /** Names the list of codes for screen readers; `choose` names the choice inside it. */
   targets: string;
   choose: string;
+  /** Name of a code. `slot` starts at 0: the default writes `slot + 1`. */
   target(track: Track, slot: number): string;
+  /** Heads the contents whose code is no longer in view. */
   earlier: string;
   readout: string;
   none: string;
+  /** Place of a code among the others. `index` starts at 1. */
   position(name: string, index: number, count: number): string;
   previous: string; next: string; more: string; less: string;
   states: { inView: string; readNow: string; lost: string; notRecent: string };
+  /**
+   * For a code that is gone while other copies of its content are in view; `targets` are their
+   * names.
+   */
   stillReadAs(targets: readonly string[]): string;
+  /** For a code whose content other codes in view share; `targets` are their names. */
   sameContentAs(targets: readonly string[]): string;
   geometry: { segment: string; partial: string; none: string; offscreen: string };
   symbologies: Record<Symbology, string>;
   families: Record<SymbologyFamily, string>;
+  /** Keyed by `payload.kind`; an unknown kind uses `text`. */
   kinds: Record<Payload['kind'], string>;
+  /** Keyed by payload field name. A field without a label shows its name. */
   fields: Record<string, string>;
   parsedFields: string;
   yes: string; no: string; unknown: string;
+  /**
+   * Shown in place of a text that is not a complete decoding; `incompleteEci` when an ECI is the
+   * cause.
+   */
   incomplete: string; incompleteEci: string;
   charset: string; bytes: string; eci: string; eciUnlocated: string;
   eciAt(designator: number, start: number): string;
   fnc1: string; fnc1Positions: Record<Fnc1Position, string>;
+  /** Names an invisible character. `name` is its Unicode abbreviation, `codePoint` its number. */
   character(name: string, codePoint: number): string;
   copy: string; copyBytes: string; copied: string; copyFailed: string;
   details: string; open: string; encodedUrl: string; host: string;
   conformant: string; issues: string;
+  /**
+   * Shown and announced when the tracker leaves codes out, and `saturatedOccurrences` when it leaves
+   * out copies of one content.
+   */
   saturated: string; saturatedOccurrences: string;
+  /** Announces how many codes are in view. */
   count(live: number): string;
+  /** Announces a selection. Return the sentence to speak. */
   announce(entry: OverlayAnnouncement): string;
   destination: OverlayDestinationLabels;
 }
@@ -253,6 +354,13 @@ export type LabelOverrides<T> = {
   readonly [K in keyof T]?: T[K] extends (...args: never[]) => unknown ? T[K]
     : T[K] extends string ? string : LabelOverrides<T[K]>;
 };
+/**
+ * The texts to change, at any depth; the others stay in English.
+ *
+ * ```ts
+ * overlay.setOptions({ lang: 'fr', labels: { copy: 'Copier', states: { lost: 'Perdu' } } });
+ * ```
+ */
 export type OverlayLabelOverrides = LabelOverrides<OverlayLabels>;
 /** Deeply frozen English defaults. */
 export const DEFAULT_LABELS: Readonly<OverlayLabels>;
@@ -263,21 +371,34 @@ export const TRACK_COLORS:
   readonly [string, string, string, string, string, string, string, string];
 /** The injected stylesheet, for styles: 'none' under a strict style-src. */
 export const CAMERA_OVERLAY_CSS: string;
+/**
+ * Which codes stay sharp while the rest of the picture is dimmed: `all`; `selected`, the selected
+ * one; `auto`, all until the user picks one, then that one; `off`, no dimming.
+ */
 export type OverlayFocus = 'auto' | 'all' | 'selected' | 'off';
+/**
+ * When the list of codes shows: `multiple`, for two codes or more; `auto`, then too, and when no
+ * code is selected; `always`, as soon as there is one; `never`. Inside the video it also needs a
+ * view of at least 360 by 380 CSS px.
+ */
 export type OverlayRail = 'auto' | 'multiple' | 'always' | 'never';
 /** The failure states are listed in precedence order (the first that applies wins);
  *  anything but 'aligned' hides markers and effects, never the rail. */
 export type OverlayAlignment =
   | 'aligned' | 'no-frame' | 'no-size' | 'unsupported-transform' | 'object-view-box'
   | 'unsupported-fit' | 'unsupported-position' | 'no-media' | 'frame-mismatch';
+/**
+ * Dimming, blur, color and glow around the marked codes. They change the display only, never the
+ * pixels the scanner reads. A value out of its range throws a RangeError.
+ */
 export interface OverlayEffects {
-  /** 0-0.85. Default 0.42. */
+  /** Darkness of the picture around the codes, 0-0.85. Default 0.42. */
   dim?: number;
-  /** CSS px, 0-24. Default 8. */
+  /** Blur of the picture around the codes, CSS px, 0-24. Default 8. */
   blur?: number;
-  /** 0-0.25. Default 0. */
+  /** Strength of the color laid over the picture around the codes, 0-0.25. Default 0, none. */
   wash?: number;
-  /** 0-1. Default 0.7. */
+  /** Strength of the glow on the outlines, 0-1. Default 0.7. */
   glow?: number;
   /** Continuous eligibility before effects switch on, 300-5000 ms. Default 500. */
   dwellMs?: number;
@@ -285,20 +406,31 @@ export interface OverlayEffects {
    *  Default 1000. */
   cooldownMs?: number;
 }
+/**
+ * Outlines, plus the area left sharp around a code, the area that reacts to a tap and the marks of
+ * a code without a full outline. A value out of its range throws a RangeError.
+ */
 export interface OverlayMarkers extends OutlineOptions {
-  /** 0-24. Default 9 (offset 5.5 + selected casing 2.5 + 1). */
+  /**
+   * Margin left sharp around a code, CSS px, 0-24. Default 9 (offset 5.5 + selected casing 2.5 +
+   * 1).
+   */
   cutoutMargin?: number;
-  /** 0-16. Default 6. */
+  /** Corner radius of the sharp area, CSS px, 0-16. Default 6. */
   cutoutRadius?: number;
-  /** 0-24. Default 12. */
+  /** How far outside a code a tap still selects it, CSS px, 0-24. Default 12. */
   hitSlop?: number;
-  /** Default 'line'. */
+  /** How a code read along one scan line is marked. Default 'line'. */
   segment?: 'line' | 'none';
-  /** Default 'points'. */
+  /** How a code with a partial position is marked. Default 'points'. */
   partial?: 'points' | 'none';
   /** Badge on the view edge for a measured code entirely outside the view. Default true. */
   edgeHints?: boolean;
 }
+/**
+ * Size and pace of the crops in the list of codes. The overlay never reads the video: give it each
+ * frame with `setFrameImage()`.
+ */
 export interface OverlayThumbnails {
   /** Longest CSS side, 24-96. Default 48. */
   size?: number;
@@ -307,19 +439,30 @@ export interface OverlayThumbnails {
 }
 /** Each defaults to true; check shows only with a provider that can resolve. */
 export interface OverlayActions { open?: boolean; copy?: boolean; check?: boolean }
+/**
+ * What the user is about to do, given to `onAction`. `resolve` checks a destination, `cancel` stops
+ * that check, `copy-bytes` copies the exact bytes as hexadecimal.
+ */
 export interface OverlayAction {
   readonly type: 'open' | 'copy' | 'copy-bytes' | 'resolve' | 'cancel';
   readonly track: Track | null;
+  /** null when the code's content is not kept as a result. */
   readonly result: TrackedResult | null;
   /** Exact content text (copy), the hex bytes (copy-bytes), or the exact encoded URL. */
   readonly value: string;
+  /** true after `preventDefault()`. */
   readonly defaultPrevented: boolean;
   /** Skips the overlay's own window.open, clipboard write, resolve or cancel call. */
   preventDefault(): void;
 }
+/**
+ * A copy of a scanned frame. Not a canvas, which could be drawn over before the overlay uses it.
+ */
 export type FrameImage = ImageData | ImageBitmap;
+/** Identity of that frame: pass the `context.frame` that `scanFrame` receives. */
 export type FrameImageFrame =
   Pick<TrackerFrame, 'width' | 'height' | 'observedAt' | 'epoch' | 'sequence'>;
+/** What `setOptions()` can change at any time. Every setting is optional. */
 export interface CameraOverlaySettings {
   /** Fires after the DOM is consistent whenever the selected track id, the readout's result
    *  id or the presence of a readout subject changes. */
@@ -367,6 +510,10 @@ export interface CameraOverlaySettings {
   /** color-scheme of the root and parts. Default 'dark'. */
   scheme?: 'dark' | 'light' | 'inherit';
 }
+/**
+ * Settings of `createCameraOverlay()`: `video` and `container` are required, and are fixed with
+ * `mount`, `styles`, `styleNonce` and `clock` for the life of the overlay.
+ */
 export interface CameraOverlayOptions extends CameraOverlaySettings {
   video: HTMLVideoElement;
   /** Contains the video and establishes a positioned containing block. With its ancestors it
@@ -375,12 +522,17 @@ export interface CameraOverlayOptions extends CameraOverlaySettings {
   /** Render the rail and/or readout into these elements (same document, outside container,
    *  any tree scope). Recommended: below the video. */
   mount?: { rail?: HTMLElement; readout?: HTMLElement };
-  /** Default 'inject'. */
+  /** Default 'inject'. With 'none', serve `CAMERA_OVERLAY_CSS` in your own stylesheet. */
   styles?: 'inject' | 'none';
+  /** Nonce of the page's `style-src` policy, for the injected stylesheet. */
   styleNonce?: string;
   /** UI timers only: announcements, copy feedback, locks, frame-request pacing. */
   clock?: Clock;
 }
+/**
+ * How one track is drawn at this moment, for tests and bug reports. Lengths are CSS pixels of the
+ * view.
+ */
 export interface OverlayTargetInspection {
   readonly id: TrackId;
   readonly slot: number;
@@ -390,10 +542,13 @@ export interface OverlayTargetInspection {
   readonly state: Track['state'];
   readonly basis: Track['basis'];
   readonly kind: TrackGeometryKind | null;
+  /** `edge`: a badge on the edge of the view, for a code outside it. */
   readonly drawn: 'outline' | 'line' | 'points' | 'edge' | 'none';
   readonly selected: boolean;
+  /** true when the readout still shows this content after its selected code ended. */
   readonly related: boolean;
   readonly precise: boolean;
+  /** true when the picture stays sharp around the code while the rest is dimmed. */
   readonly cutout: boolean;
   /** Applied cutout margin, null without a cutout. */
   readonly margin: number | null;
@@ -401,39 +556,54 @@ export interface OverlayTargetInspection {
   /** The visible state text. */
   readonly stateText: string;
   readonly points: readonly Point[] | null;
+  /** SVG path of the corner marks, null when none are drawn. */
   readonly bracket: string | null;
   readonly badge: Point | null;
 }
+/** State of the overlay at this moment, for tests and bug reports. Frozen. */
 export interface OverlayInspection {
   readonly alignment: OverlayAlignment;
+  /** null while no view can be read. */
   readonly view: (Required<OverlayView> & { readonly rect: MediaRect }) | null;
   /** In-video arrangement, or 'mounted' when both parts are mounted. */
   readonly arrangement: 'regular' | 'compact' | 'minimal' | 'mounted';
   /** CSS px of view height taken by in-video controls, measured from the bottom edge. */
   readonly controlsHeight: number;
   readonly focus: 'all' | 'selected' | 'off';
+  /** Times in ms on the tracker's clock; `activations` counts the times the effects came on. */
   readonly effects: {
     readonly active: boolean; readonly eligibleSince: number | null;
     readonly offSince: number | null; readonly activations: number;
   };
+  /** `unsupported`: this browser cannot cut the blur around a code. */
   readonly blur: 'on' | 'off' | 'unsupported';
   /** Even-odd region shared by the scrim, the wash and the blur clip. */
   readonly clip: string | null;
   readonly selectionMode: 'auto' | 'manual';
   readonly selected: TrackId | ResultId | null;
+  /** Result the readout still shows after its selected code ended. */
   readonly held: ResultId | null;
+  /** Tracks the user passed over: the automatic choice leaves them out until `select(null)`. */
   readonly declined: readonly TrackId[];
+  /** true while a pointer or the focus on a control keeps the automatic choice from moving. */
   readonly locks: { readonly pointer: boolean; readonly focus: boolean };
+  /** Snapshots refused because a later one was already applied. */
   readonly ignored: {
     readonly count: number; readonly last: 'stale_epoch' | 'stale_time' | 'stale_frame' | null;
   };
+  /** `failed`: the provider threw, and no destination is checked. */
   readonly destinations: 'none' | 'ready' | 'failed';
+  /** `pending`: an image waits for its update. `crops`: thumbnails kept. */
   readonly frameImage: { readonly pending: boolean; readonly crops: number };
   /** Rail order. */
   readonly entries: readonly (TrackId | ResultId)[];
   /** Slot order. */
   readonly targets: readonly OverlayTargetInspection[];
 }
+/**
+ * Outlines over the video, a list of the codes and a readout of the selected one. Give it every
+ * snapshot of the tracker, in order.
+ */
 export interface CameraOverlay {
   /** The selected live track from the latest snapshot; null for none or a result selection. */
   readonly selected: Track | null;
@@ -442,7 +612,9 @@ export interface CameraOverlay {
   /** The readout subject: selectedResult's detection, else the selected track's own
    *  detection. Feed a ./destination createDestinationSelection binder from it. */
   readonly detection: Detection | null;
+  /** `manual` once the user or `select(id)` chose a code. */
   readonly selectionMode: 'auto' | 'manual';
+  /** Anything but `aligned` says why no marker is drawn. */
   readonly alignment: OverlayAlignment;
   readonly destroyed: boolean;
   /** TypeError for an array or a non-snapshot. Ignores a snapshot older than the last applied

@@ -28,6 +28,11 @@ on:
 permissions:
   contents: read
 
+# One run per pull request: a new push cancels the run it replaces. A tag's run always finishes.
+concurrency:
+  group: mcpb-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   bundle:
     name: Build the bundle twice
@@ -72,15 +77,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
+        label: [linux-x64, linux-arm64, darwin-arm64, darwin-x64, win32-x64]
+        node: ["22", "24"]
+        # On macOS a pull request keeps the oldest supported Node.js; the tag, whose attest needs
+        # every row, and a manual run add Node.js 24.
+        exclude:
+          - { label: linux-arm64, node: "24" }
+          - { label: darwin-x64, node: "24" }
+          - label: ${{ github.event_name == 'pull_request' && 'darwin-arm64' || 'none' }}
+            node: "24"
         include:
-          - { runner: ubuntu-24.04, label: linux-x64, node: "22" }
-          - { runner: ubuntu-24.04, label: linux-x64, node: "24" }
-          - { runner: ubuntu-24.04-arm, label: linux-arm64, node: "22" }
-          - { runner: macos-26, label: darwin-arm64, node: "22" }
-          - { runner: macos-26, label: darwin-arm64, node: "24" }
-          - { runner: macos-15-intel, label: darwin-x64, node: "22" }
-          - { runner: windows-2025, label: win32-x64, node: "22" }
-          - { runner: windows-2025, label: win32-x64, node: "24" }
+          - { label: linux-x64, runner: ubuntu-24.04 }
+          - { label: linux-arm64, runner: ubuntu-24.04-arm }
+          - { label: darwin-arm64, runner: macos-latest }
+          - { label: darwin-x64, runner: macos-15-intel }
+          - { label: win32-x64, runner: windows-2025 }
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 20
     defaults:

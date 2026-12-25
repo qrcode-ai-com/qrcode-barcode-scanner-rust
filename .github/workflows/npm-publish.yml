@@ -139,8 +139,8 @@ jobs:
 
   # The npm packages assembled exactly as they publish, on every run: the
   # per-target dirs napi generates — each given the MIT LICENSE, the Apache-2.0
-  # text and the GS1 notice, since `napi create-npm-dirs` writes only
-  # package.json + README — the main
+  # text, the GS1 notice and THIRD-PARTY.md, since `napi create-npm-dirs` writes
+  # only package.json + README — the main
   # package pinning every one of them, then every tarball packed once and read
   # back. The tarballs are the artifact `publish-native` uploads, unchanged.
   pack-native:
@@ -602,7 +602,11 @@ jobs:
   # (linux-x64-musl in Node's Alpine images: consume-native-musl, below) and
   # Node 18, 20, 22 and 24: from the floor the main package advertises
   # (engines.node >= 18) through the current majors. No registry fallback,
-  # lifecycle script or OIDC.
+  # lifecycle script or OIDC. On Linux and Windows each version is a job of its
+  # own. On macOS one job per machine takes the four versions one after the
+  # other, because GitHub has few Macs to give: each version keeps its own
+  # steps and its own receipt, one that fails never skips the next, and the
+  # job is red as soon as one failed.
   consume-native:
     needs: pack-native
     runs-on: ${{ matrix.platform.runner }}
@@ -614,9 +618,12 @@ jobs:
         platform:
           - { runner: ubuntu-24.04, suffix: linux-x64-gnu }
           - { runner: ubuntu-24.04-arm, suffix: linux-arm64-gnu }
-          - { runner: macos-15, suffix: darwin-arm64 }
-          - { runner: macos-15-intel, suffix: darwin-x64 }
           - { runner: windows-2025, suffix: win32-x64-msvc }
+        include:
+          # macos-latest: on 23 and 24 December 2026 GitHub gave no machine to 32% of the jobs that asked
+          # for it, 42% for macos-15 and 55% for macos-26.
+          - { node: '18, 20, 22 and 24', platform: { runner: macos-latest, suffix: darwin-arm64 } }
+          - { node: '18, 20, 22 and 24', platform: { runner: macos-15-intel, suffix: darwin-x64 } }
     defaults:
       run:
         shell: bash
@@ -625,15 +632,18 @@ jobs:
         with:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: runner.os != 'macOS'
         with:
           node-version: ${{ matrix.node }}
           package-manager-cache: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        id: tarballs
         with:
           name: npm-native-tarballs
           path: ${{ runner.temp }}/native-tarballs
       - name: clean offline install + exact consumer assertions
         id: consumer
+        if: runner.os != 'macOS'
         env:
           NAPI_SUFFIX: ${{ matrix.platform.suffix }}
         run: |
@@ -642,9 +652,112 @@ jobs:
           node scripts/packed-node-consumer.mjs native "$RUNNER_TEMP/native-tarballs" \
             fixtures/clean/gen_v5_q.png "$version" "$NAPI_SUFFIX"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: runner.os != 'macOS'
         with:
           name: consumer-node-${{ matrix.node }}-${{ matrix.platform.suffix }}
           path: ${{ steps.consumer.outputs.receipt }}
+          if-no-files-found: error
+      # The Mac's four versions. `!cancelled()` runs a version after another one
+      # failed; each of its steps still needs the step before it to have passed.
+      - name: 'Node.js 18: setup'
+        id: setup18
+        if: ${{ !cancelled() && runner.os == 'macOS' && steps.tarballs.outcome == 'success' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '18'
+          package-manager-cache: false
+      - name: 'Node.js 18: clean offline install + exact consumer assertions'
+        id: node18
+        if: ${{ !cancelled() && steps.setup18.outcome == 'success' }}
+        env:
+          NAPI_SUFFIX: ${{ matrix.platform.suffix }}
+        run: |
+          set -euo pipefail
+          [[ "$(node --version)" == v18.* ]] || { echo "::error::Node.js 18 expected, $(node --version) found"; exit 1; }
+          version=$(node -p "require('./crates/qrcode-ai-scanner-node/package.json').version")
+          node scripts/packed-node-consumer.mjs native "$RUNNER_TEMP/native-tarballs" \
+            fixtures/clean/gen_v5_q.png "$version" "$NAPI_SUFFIX"
+      - name: 'Node.js 18: receipt'
+        if: ${{ !cancelled() && steps.node18.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: consumer-node-18-${{ matrix.platform.suffix }}
+          path: ${{ steps.node18.outputs.receipt }}
+          if-no-files-found: error
+      - name: 'Node.js 20: setup'
+        id: setup20
+        if: ${{ !cancelled() && runner.os == 'macOS' && steps.tarballs.outcome == 'success' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '20'
+          package-manager-cache: false
+      - name: 'Node.js 20: clean offline install + exact consumer assertions'
+        id: node20
+        if: ${{ !cancelled() && steps.setup20.outcome == 'success' }}
+        env:
+          NAPI_SUFFIX: ${{ matrix.platform.suffix }}
+        run: |
+          set -euo pipefail
+          [[ "$(node --version)" == v20.* ]] || { echo "::error::Node.js 20 expected, $(node --version) found"; exit 1; }
+          version=$(node -p "require('./crates/qrcode-ai-scanner-node/package.json').version")
+          node scripts/packed-node-consumer.mjs native "$RUNNER_TEMP/native-tarballs" \
+            fixtures/clean/gen_v5_q.png "$version" "$NAPI_SUFFIX"
+      - name: 'Node.js 20: receipt'
+        if: ${{ !cancelled() && steps.node20.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: consumer-node-20-${{ matrix.platform.suffix }}
+          path: ${{ steps.node20.outputs.receipt }}
+          if-no-files-found: error
+      - name: 'Node.js 22: setup'
+        id: setup22
+        if: ${{ !cancelled() && runner.os == 'macOS' && steps.tarballs.outcome == 'success' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: 'Node.js 22: clean offline install + exact consumer assertions'
+        id: node22
+        if: ${{ !cancelled() && steps.setup22.outcome == 'success' }}
+        env:
+          NAPI_SUFFIX: ${{ matrix.platform.suffix }}
+        run: |
+          set -euo pipefail
+          [[ "$(node --version)" == v22.* ]] || { echo "::error::Node.js 22 expected, $(node --version) found"; exit 1; }
+          version=$(node -p "require('./crates/qrcode-ai-scanner-node/package.json').version")
+          node scripts/packed-node-consumer.mjs native "$RUNNER_TEMP/native-tarballs" \
+            fixtures/clean/gen_v5_q.png "$version" "$NAPI_SUFFIX"
+      - name: 'Node.js 22: receipt'
+        if: ${{ !cancelled() && steps.node22.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: consumer-node-22-${{ matrix.platform.suffix }}
+          path: ${{ steps.node22.outputs.receipt }}
+          if-no-files-found: error
+      - name: 'Node.js 24: setup'
+        id: setup24
+        if: ${{ !cancelled() && runner.os == 'macOS' && steps.tarballs.outcome == 'success' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: 'Node.js 24: clean offline install + exact consumer assertions'
+        id: node24
+        if: ${{ !cancelled() && steps.setup24.outcome == 'success' }}
+        env:
+          NAPI_SUFFIX: ${{ matrix.platform.suffix }}
+        run: |
+          set -euo pipefail
+          [[ "$(node --version)" == v24.* ]] || { echo "::error::Node.js 24 expected, $(node --version) found"; exit 1; }
+          version=$(node -p "require('./crates/qrcode-ai-scanner-node/package.json').version")
+          node scripts/packed-node-consumer.mjs native "$RUNNER_TEMP/native-tarballs" \
+            fixtures/clean/gen_v5_q.png "$version" "$NAPI_SUFFIX"
+      - name: 'Node.js 24: receipt'
+        if: ${{ !cancelled() && steps.node24.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: consumer-node-24-${{ matrix.platform.suffix }}
+          path: ${{ steps.node24.outputs.receipt }}
           if-no-files-found: error
 
   consume-native-musl:

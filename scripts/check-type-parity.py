@@ -49,6 +49,9 @@ PAYLOAD_RS = "crates/qrcode-ai-scanner/src/payload.rs"
 GS1_RS = "crates/qrcode-ai-gs1/src/lib.rs"
 CAPABILITIES_RS = "crates/qrcode-ai-scanner/src/capabilities.rs"
 TS_PATH = "bindings/report-types.d.ts"
+# The copy the Node package ships. Its prepack writes it again, so a stale copy in the tree goes unseen
+# until the next release build leaves the checkout dirty.
+NODE_TS_PATH = "crates/qrcode-ai-scanner-node/report-types.d.ts"
 DART_PATH = "bindings/flutter/lib/report.dart"
 PYI_PATH = "crates/qrcode-ai-scanner-py/qrcode_barcode_scanner.pyi"
 
@@ -320,6 +323,8 @@ def dart_fromjson_keys(cls: str) -> set[str]:
 
 
 def main() -> None:
+    if _read(NODE_TS_PATH) != _read(TS_PATH):
+        fail(f"{NODE_TS_PATH} is not a copy of {TS_PATH}: run node scripts/sync-report-types.mjs", {NODE_TS_PATH})
     doc = json.loads(_read("spec/scan-report.schema.json"))
 
     # ---- payload kinds (rust ↔ ts ↔ schema ↔ dart) ----

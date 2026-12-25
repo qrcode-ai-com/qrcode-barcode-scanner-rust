@@ -1,5 +1,6 @@
-// Copy the canonical report-types contract into both npm packages and retype
-// the wasm scan functions from `any` to `ScanReport`. All paths resolve from
+// Copy the canonical report-types contract into both npm packages, retype
+// the wasm scan functions from `any` to `ScanReport` and document the types
+// that wasm-bindgen writes without a comment. All paths resolve from
 // the repo root (this file lives in scripts/), so it runs correctly from ANY
 // cwd — including npm's prepack hook, which runs from the package directory.
 //
@@ -28,6 +29,24 @@ if (args.includes("--require-wasm") && !existsSync(wasmDts)) {
 // node package: plain copy next to index.d.ts (which re-exports it)
 copyFileSync(CANON, join(ROOT, "crates/qrcode-ai-scanner-node/report-types.d.ts"));
 console.log("synced → crates/qrcode-ai-scanner-node/report-types.d.ts");
+
+// The types wasm-bindgen adds to the declarations. No source of ours holds them, so their
+// documentation is written here, above each declaration.
+const GENERATED_DOCS = {
+  "export type InitInput = ": `/**
+ * What the default export of this module loads: the address of the \`.wasm\` file, a \`Response\`
+ * for it, its bytes, or a compiled module. Without it, the file beside this module is loaded.
+ * \`loadScanner()\` of the \`/auto\` entry does all of this in one call.
+ */`,
+  "export interface InitOutput {": `/**
+ * The raw exports of the WebAssembly instance. They change from one version to the next: call
+ * \`scan_image\`, \`scan_frame\`, \`capabilities\` and \`version\` of this module instead.
+ */`,
+  "export type SyncInitInput = ": `/**
+ * What \`initSync\` starts from: the bytes of the \`.wasm\` file, or a compiled module. Nothing is
+ * fetched: read the file first.
+ */`,
+};
 
 // wasm package (one module): copy into pkg/ + retype the two scan functions
 if (existsSync(wasmDts)) {
@@ -61,6 +80,15 @@ if (existsSync(wasmDts)) {
       /export function scan_image\(([^)]*)\): any;/,
       "export function scan_image($1): ScanReport;"
     );
+  for (const [declaration, comment] of Object.entries(GENERATED_DOCS)) {
+    const at = dts.indexOf(`\n${declaration}`);
+    if (at === -1 || dts.indexOf(`\n${declaration}`, at + 1) !== -1) {
+      console.error(`error: ${wasmDts} does not declare "${declaration.trim()}" once: wasm-bindgen writes ` +
+        "it another way; correct GENERATED_DOCS");
+      process.exit(1);
+    }
+    if (!dts.slice(0, at).endsWith("*/")) dts = `${dts.slice(0, at)}\n${comment}${dts.slice(at)}`;
+  }
   writeFileSync(wasmDts, dts);
   console.log(`synced + retyped → ${wasmDts}`);
 }

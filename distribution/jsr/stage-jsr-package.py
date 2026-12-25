@@ -28,10 +28,10 @@ The camera modules name browser types (HTMLVideoElement, MediaDevices). JSR refu
 compilerOptions for the check that `jsr publish` runs.
 
 Without --tarball the tarball is downloaded from the npm registry. The page JSR shows is
-distribution/jsr/PAGE.md, staged as README.md: it imports the package from JSR, where the README of
-this folder tells how to use the npm package until then. DIR also receives SOURCE.json: the tarball, its integrity, and for every
-staged file its npm path, both SHA-256 and the change made, if any. Stdlib only. Exit 0 when the
-step passes, 1 when it fails, 2 for usage.
+distribution/jsr/PAGE.md, staged as README.md. DIR also receives SOURCE.json, which JSR does not get:
+the tarball, its integrity, and for every staged file its npm path, both SHA-256 and the change made,
+if any. The same tarball and page always give the same bytes, so scripts/jsr-release.py compares the
+public version with a stage. Stdlib only. Exit 0 when the step passes, 1 when it fails, 2 for usage.
 """
 import argparse
 import base64
@@ -48,6 +48,9 @@ import urllib.request
 HERE = pathlib.Path(__file__).resolve().parent
 NAME = "@qrcode-ai-com/qrcode-barcode-scanner"
 VERSION = "0.14.2"
+# What a user types. Deno refuses an exact version younger than a day and answers a range with the
+# newest one it accepts, so the descriptions, and the page beside `deno add`, name the major version.
+RANGE = f"{NAME}@{VERSION.split('.')[0]}"
 NPM = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
 TARBALL = "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.14.2.tgz"
 INTEGRITY = "sha512-UCMUvwQcNbGIV/kuAcKtyFTBQTGFusIVXxkGZ/1BD0CgprsaRb1ocmvPsAHx0Ne2TDWHOT0TRDvLgDATHVgOSA=="
@@ -65,7 +68,7 @@ MODULE_DOCS = {
     "auto": f"""Load the scanner once, then read QR codes and barcodes from image bytes.
 
 ```ts
-import {{ loadScanner }} from "jsr:{NAME}@{VERSION}/auto";
+import {{ loadScanner }} from "jsr:{RANGE}/auto";
 
 const scanner = await loadScanner();
 const report = scanner.scan(await Deno.readFile("label.png"));
@@ -75,8 +78,8 @@ for (const code of report.detections) console.log(code.symbology, code.content.t
 nothing at run time.
 
 ```ts
-import * as module from "jsr:{NAME}@{VERSION}";
-import {{ bindScanner }} from "jsr:{NAME}@{VERSION}/scan";
+import * as module from "jsr:{RANGE}";
+import {{ bindScanner }} from "jsr:{RANGE}/scan";
 
 await module.default();
 const scanner = bindScanner(module);
@@ -277,7 +280,7 @@ def self_test():
     if b"'./report-types.d.ts'" not in files["camera.d.ts"] or b'"./report-types.d.ts"' not in files["camera.d.ts"]:
         failures.append("the relative type imports were not made explicit")
     page = (HERE / "PAGE.md").read_text()
-    if f"jsr:{NAME}@{VERSION}" not in page or "npm:" in page or "not serve" in page:
+    if f"jsr:{RANGE}/" not in page or f"jsr:{NAME}@{VERSION}" in page or "npm:" in page or "not serve" in page:
         failures.append("PAGE.md does not show the package as JSR serves it")
     record = json.loads(files["SOURCE.json"])
     if record["files"][WASM]["change"] is not None or record["files"]["camera.js"]["change"] is None:

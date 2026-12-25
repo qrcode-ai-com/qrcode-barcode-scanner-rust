@@ -34,7 +34,7 @@ Xcode 26.3, 12.0 with Xcode 27.2), where the App Store would offer an app that c
 ## What CI proves
 
 The `safari` job of `.github/workflows/integration-browser-extension.yml` runs on GitHub's
-`macos-15` runner with the newest Xcode 26 there:
+`macos-latest` runner with the newest Xcode 26 there:
 
 1. `npm run check:pins`: the Safari zip has the pinned bytes.
 2. `node scripts/safari.mjs`: Apple's packager writes a macOS-only Xcode project from

@@ -100,7 +100,7 @@ jobs:
             target: aarch64-linux-android
           - check: iOS consumer of a signed binary
             platform: ios
-            runner: macos-15
+            runner: macos-latest
             target: aarch64-apple-ios
     runs-on: ${{ matrix.runner }}
     env:
@@ -357,7 +357,7 @@ jobs:
             runner: ubuntu-24.04
             targets: armv7-linux-androideabi,aarch64-linux-android,i686-linux-android,x86_64-linux-android
           - platform: ios
-            runner: macos-15
+            runner: macos-latest
             targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
     runs-on: ${{ matrix.runner }}
     env:

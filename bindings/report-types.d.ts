@@ -22,6 +22,10 @@ export type Symbology =
  * codewords as half-price erasures (e + 2t ≤ d − p).
  */
 export type EngineKind = "rxing" | "rqrr" | "rescue";
+/**
+ * Error correction level a QR symbol states, from `l`, which repairs the least damage, through `m`
+ * and `q`, to `h`, which repairs the most.
+ */
 export type EcLevel = "l" | "m" | "q" | "h";
 /**
  * How content.text relates to content.raw (spec/01 § Content). utf8 · shift_jis · latin1 · gb18030 (latin1 = WHATWG
@@ -33,8 +37,21 @@ export type EcLevel = "l" | "m" | "q" | "h";
 export type Charset = "utf8" | "shift_jis" | "latin1" | "gb18030" | "eci" | "unknown";
 /** FNC1 position: first = GS1 mode; second = AIM application mode (raw starts with the application indicator). */
 export type Fnc1Position = "first" | "second";
+/**
+ * Band of `score.value`: `excellent` from 80, `good` 70 to 79, `acceptable` 60 to 69, `fair` 40 to
+ * 59, `poor` under 40.
+ */
 export type Grade = "excellent" | "good" | "acceptable" | "fair" | "poor";
+/**
+ * Band of the correction margin `score.uec.margin`: `a` from 0.62, `b` from 0.50, `c` from 0.37,
+ * `d` from 0.25, `f` under 0.25.
+ */
 export type UecGrade = "a" | "b" | "c" | "d" | "f";
+/**
+ * A way the score degrades the image before it reads the code again. Its weight in the score, out
+ * of 100: `resolution` 22, `blur` 18, `contrast` 15, `perspective` 20, `rotation` 10, `lighting`
+ * 15.
+ */
 export type StressAxis = "resolution" | "blur" | "contrast" | "perspective" | "rotation" | "lighting";
 
 /** One GS1 `(AI, value)` element string. */
@@ -49,12 +66,30 @@ export interface Gs1Element { ai: string; value: string }
  */
 export type RestrictedCirculation = "region" | "company";
 
+/**
+ * What the content is for. Test `kind`, then read the fields of that kind. Text fields are not
+ * percent-decoded, except the GS1 values of a Digital Link. A later version can add a kind: treat
+ * one you do not know as `text`.
+ *
+ * ```ts
+ * const { payload, content } = report.detections[0];
+ * const label = payload.kind === "wifi" ? payload.ssid : content.text;
+ * ```
+ */
 export type Payload =
+  /** An `http` or `https` address, as written. The scanner never opens it. */
   | { kind: "url"; url: string }
+  /**
+   * `security` is the word the code holds, such as `WPA`, or `nopass` when it holds none.
+   * `password` is null when the code holds none.
+   */
   | { kind: "wifi"; ssid: string; security: string; password: string | null; hidden: boolean }
+  /** `subject` and `body` are null when the code holds none. */
   | { kind: "email"; to: string; subject: string | null; body: string | null }
+  /** `body` is null when the code holds none. */
   | { kind: "sms"; number: string; body: string | null }
   | { kind: "tel"; number: string }
+  /** Decimal degrees: `lat` from -90 to 90, `lon` from -180 to 180. */
   | { kind: "geo"; lat: number; lon: number }
   /**
    * GS1 element string: an FNC1-in-first-position symbol (QR ]Q3/]Q4,
@@ -98,10 +133,18 @@ export type Payload =
    * absent when false.
    */
   | { kind: "gs1_digital_link"; url: string; elements: Gs1Element[]; gtin: string | null; conformant: boolean; issues: string[]; requisites?: string[]; element_string?: string; canonical?: string; ignored?: string[]; compressed?: true }
+  /** A contact in the MeCard format. A field that is missing or empty is null. */
   | { kind: "me_card"; name: string | null; tel: string | null; email: string | null; url: string | null }
+  /**
+   * `scheme` is `bitcoin` or `ethereum`. `amount` is the payment amount as written, null when the
+   * code states none.
+   */
   | { kind: "crypto"; scheme: string; address: string; amount: string | null }
+  /** `raw` is the whole contact card, not parsed. */
   | { kind: "v_card"; raw: string }
+  /** `raw` is the whole calendar entry, not parsed. */
   | { kind: "v_event"; raw: string }
+  /** Everything else: read `content.text`. */
   | { kind: "text" };
 
 /** One ECI designator observed in the symbol data (ISO/IEC 18004 §7.4.2). */
@@ -141,9 +184,13 @@ export interface DecodedContent {
  * (spec/04-score.md § The correction margin). That detection can state them beside null corners.
  */
 export interface QrMeta {
+  /** 1 to 40, null when not measured. */
   version: number | null;
+  /** Level the symbol states. It can be known while the other three are null. */
   ec_level: EcLevel | null;
+  /** 0 to 7, null when not measured. */
   mask: number | null;
+  /** Modules on one side: `version * 4 + 17`, null when not measured. */
   modules: number | null;
   /**
    * Symbol is photometrically inverted (light-on-dark), measured from the
@@ -152,14 +199,30 @@ export interface QrMeta {
   inverted: boolean | null;
 }
 
+/**
+ * One distinct content of the image, with what was measured of it. Two printed copies of one
+ * content are one detection with two `occurrences`. The first detection of a report is the one the
+ * score judges: the QR family first, then the earliest read.
+ */
 export interface Detection {
   /** The symbology this detection was read as. */
   symbology: Symbology;
   /** One reading of the symbol's data; detections are the distinct contents the scanner can tell apart. */
   content: DecodedContent;
+  /** What the content is for: a link, a contact, a GS1 element string, or plain text. */
   payload: Payload;
+  /**
+   * Clockwise from the top left of the symbol, in stored pixels (EXIF orientation is not applied).
+   * null for a QR Code whose grid no reader measured, and for every other symbology: `occurrences`
+   * says where those were seen.
+   */
   corners: [Point, Point, Point, Point] | null;
+  /** Facts of a QR symbol. Every field is null outside the QR family. */
   meta: QrMeta;
+  /**
+   * The readers that agree on this content, at least one. With `rescue` alone, both decoders failed
+   * and error correction rebuilt the data: check it before you use it.
+   */
   engines: EngineKind[];
   /**
    * Where each physical copy of this content was measured (spec/01 § Occurrences): 1 to 16, earliest observed
@@ -192,9 +255,15 @@ export interface Occurrence {
   geometry: OccurrenceGeometry;
 }
 
+/** How far one stress axis goes before the code stops reading. */
 export interface AxisScore {
   axis: StressAxis;
+  /**
+   * Steps the code survived. An axis stops at its first failure, except `lighting`, whose defects
+   * have no order.
+   */
   passed: number;
+  /** Steps planned: 5 in the `full` profile, 2 in `fast`. */
   total: number;
   /** Wire label of the first failed cell ("blur 2.5", "glare", "128px"…) — null when every cell passed. */
   failed_at: string | null;
@@ -206,7 +275,21 @@ export interface AxisScore {
    */
   refined_failed_at?: string;
 }
-export interface StructuralReport { finder_integrity: [number, number, number]; quiet_zone_ok: boolean }
+/**
+ * The two parts of a QR symbol that a design breaks most often. Each caps the score when it fails.
+ */
+export interface StructuralReport {
+  /**
+   * Integrity of the finder pattern at the top left, top right and bottom left, from 0 to 1. Under
+   * 0.5, the score is at most 40.
+   */
+  finder_integrity: [number, number, number];
+  /**
+   * true when the border of 2 modules around the symbol is clear. When false, the score is at most
+   * 60.
+   */
+  quiet_zone_ok: boolean;
+}
 /**
  * Synthetic ISO 15415 unused-error-correction margin (1 − 2t/d, worst RS
  * block), measured on the stream of the orientation the decode verified,
@@ -220,6 +303,10 @@ export interface StructuralReport { finder_integrity: [number, number, number]; 
  * (spec/04-score.md § Synthetic UEC).
  */
 export interface UecReport {
+  /**
+   * Share of the correction still unused in the worst block, from 0 (none left) to 1. At 0 the
+   * report carries the warning `low_correction_margin`.
+   */
   margin: number;
   grade: UecGrade;
   /**
@@ -228,6 +315,7 @@ export interface UecReport {
    * marker (typically margin 0), not errors corrected.
    */
   worst_block_errors: number;
+  /** Correction codewords of that block. It repairs half as many errors. */
   worst_block_capacity: number;
 }
 
@@ -284,12 +372,33 @@ export interface Score {
   iso15415: Iso15415Report | null;
 }
 
+/**
+ * One change that makes a code you produce easier to read. Test `hint`, then read its fields. A
+ * later version can add a hint: ignore one you do not know.
+ */
 export type Hint =
+  /**
+   * Make the code again at a higher level than `current`: the score is under 70 before the margin
+   * cap, or the correction margin grades `d` or `f`.
+   */
   | { hint: "raise_error_correction"; current: EcLevel }
+  /**
+   * Darken the modules or lighten the background: the code survives 40 % of the contrast steps or
+   * less.
+   */
   | { hint: "increase_contrast" }
+  /**
+   * Render larger, or put less data in the code: it survives 40 % of the resolution steps or less.
+   */
   | { hint: "enlarge_modules" }
+  /**
+   * Clear the artwork off a finder pattern: `corner` is 0 for the top left, 1 for the top right, 2
+   * for the bottom left.
+   */
   | { hint: "fix_finder_pattern"; corner: number }
+  /** Leave a clear margin around the symbol: its border of 2 modules is not clean. */
   | { hint: "restore_quiet_zone" }
+  /** Lighten the texture over the data: the code fails at the mildest blur. */
   | { hint: "reduce_art_texture" }
   /**
    * The published UEC margin is 0: the worst RS block's errors spent all its
@@ -449,9 +558,30 @@ export interface RetailReport {
   restricted_circulation?: RetailRestricted[];
 }
 
-export interface StageTrace { stage: string; transforms_tried: number; ms: number; detections_found: number }
+/**
+ * One stage of the scan. Most scans stop after the first stage that finds a code, so the later ones
+ * can be missing.
+ */
+export interface StageTrace {
+  /** `pyramid`, `direct`, `enhance`, `deep` or `rescue`. */
+  stage: string;
+  /** Attempts made in this stage. */
+  transforms_tried: number;
+  /** Wall-clock milliseconds, different on each run. */
+  ms: number;
+  /**
+   * Raw reads, before the scanner merges, checks or refuses them. To know what was found, read
+   * `detections`.
+   */
+  detections_found: number;
+}
+/** What the scan did and whether it finished. Read it when a scan finds nothing. */
 export interface PipelineTrace {
+  /** Stages that ran, in order. */
   stages: StageTrace[];
+  /**
+   * Crashes of a decoding engine that the scanner caught. The scan went on without that attempt.
+   */
   engine_panics: number;
   /** Wall-clock milliseconds of the ladder walk(s) only. */
   total_ms: number;
@@ -475,7 +605,15 @@ export interface Saturation {
   /** Some detection's occurrences are incomplete: copies past a capacity, or copies kept together unproven. */
   occurrences: boolean;
 }
-export interface Versions { scanner: string; pipeline: number; score_contract: number }
+/** Which scanner and which contracts wrote a report. Store it beside a report you keep. */
+export interface Versions {
+  /** Release of the scanner, such as `1.2.3`. */
+  scanner: string;
+  /** Rises when the way codes are read changes meaning. */
+  pipeline: number;
+  /** Rises when the score changes meaning. */
+  score_contract: number;
+}
 
 /**
  * The readers compiled into a build (spec/01 § Capabilities) — what a
@@ -491,6 +629,17 @@ export interface Capabilities {
   symbologies: Symbology[];
 }
 
+/**
+ * The result of one scan, the same JSON shape in every package. An image without a code gives an
+ * empty `detections`, not an error. A later version can add fields: ignore the ones you do not
+ * know.
+ *
+ * ```ts
+ * for (const { symbology, content } of report.detections) {
+ *   console.log(symbology, content.text);
+ * }
+ * ```
+ */
 export interface ScanReport {
   /** Empty = no QR found (a valid outcome, not an error) — final only when trace.budget_exhausted === false. */
   detections: Detection[];
@@ -500,10 +649,11 @@ export interface ScanReport {
    * with a larger or no budget); a contained fault (native; wasm throws). Never partial; never read null as 0.
    */
   score: Score | null;
+  /** What to change in a code you produce, in a stable order. Can be empty. */
   hints: Hint[];
   /** ABSENT (not null) for opaque inputs and under alphaBackground "none". */
   alpha?: AlphaReport;
-  /** ABSENT (not null) unless the scan's retail mode is "mode1" or "mode2". */
+  /** ABSENT (not null) while the scan's retail mode is "off". */
   retail?: RetailReport;
   trace: PipelineTrace;
   versions: Versions;

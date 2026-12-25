@@ -25,8 +25,8 @@ than a local workflow of the same directory, which this check reads.
 A job is PRIVILEGED when it publishes (cargo publish/yank/owner, npm
 publish/unpublish/deprecate/dist-tag/owner/access/stage, pnpm/yarn/bun
 publish, napi pre-publish unless it uploads nothing, pub publish,
-gem push/yank/owner, twine/uv/maturin/poetry publish, gh release create/upload/edit/delete or a
-`gh api` call naming a release, an HTTP client (curl, wget, Invoke-WebRequest,
+gem push/yank/owner, twine/uv/maturin/poetry publish, deno/jsr publish even with --dry-run,
+gh release create/upload/edit/delete or a `gh api` call naming a release, an HTTP client (curl, wget, Invoke-WebRequest,
 Invoke-RestMethod, iwr, irm) on a line naming the GitHub API,
 pypa/gh-action-pypi-publish, rust-lang/crates-io-auth-action,
 rubygems/configure-rubygems-credentials or a release action: RELEASE_ACTIONS), with options before the subcommand (gh's before
@@ -150,6 +150,20 @@ mint registry tokens). Every privileged job must:
                adapter. It requires its separate protected environment,
                canonical repository, read-only preflight and the exact
                rechecking helper. No other job inherits this exception.
+  JSR          jsr-publish.yml > publish uploads the JSR package on a jsr-v* tag
+               only, in the protected environment jsr, with exactly contents
+               read and id-token write. It needs stage, which proves that
+               environment exists, stages the public npm package once and runs
+               JSR's dry run. Its seven steps are exactly JSR_STEPS: the
+               checkout, the gate, the pinned Deno, one download of the stage
+               with digest-mismatch error, its re-inspection against stage's
+               digest and the npm tarball, the upload of a version JSR lacks
+               with its readback, and the receipt. JSR lets any job of the linked
+               repository that holds an OIDC token publish, whatever its ref or
+               environment: so `deno publish` or `jsr publish` in any other job
+               is refused here, with --dry-run too, since that word can sit beside
+               a real upload on the same line. The one dry run is in
+               `jsr-release.py qualify`, which stage runs without an OIDC token.
   MCPB         mcpb.yml > attest records the build provenance of the MCP Bundle
                on an mcpb-v* tag only, in the protected environment mcpb, with
                exactly contents read, id-token write and attestations write.
@@ -272,13 +286,19 @@ Swatinem/rust-cache, sccache-action, mlugg/setup-zig whatever its inputs (its
 Zig tarball comes back from the Actions cache under a fixed key, and a hit
 skips the signature check), a setup action asked to cache (setup-node unless
 package-manager-cache is false, its default being true; setup-go unless cache
-is false) — carries an `if:` whose top-level conjunct is
-!startsWith(github.ref, 'refs/tags/'); maturin-action's sccache is false or
-that very expression.
+is false; setup-dart unless cache is false) — carries an `if:` whose top-level
+conjunct is !startsWith(github.ref, 'refs/tags/'); maturin-action's sccache is
+false or that very expression.
+
+A privileged job itself restores no cache at all, on a tag or not
+(publish-cache): what comes back from a cache was written by another run, and
+it would run beside the token that publishes. setup-dart restores the whole
+Dart SDK by default since its version 1.9.0.
 
 `napi pre-publish` with both --skip-optional-publish and --no-gh-release (or
 --dry-run) uploads nothing (@napi-rs/cli 3.7.3, cli/src/api/pre-publish.ts):
-it only writes optionalDependencies, so it does not make a job privileged.
+it only writes optionalDependencies, so it does not make a job privileged when
+it is the only command of its line.
 
 NO JOB IS EXCEPTED. flutter.yml › publish was the one job on floating tools;
 its Flutter and Dart SDKs are now exact versions and its `flutter pub get`
@@ -365,6 +385,49 @@ PI_PREFLIGHT_RUN = ('python3 scripts/pi-release.py preflight --ref "$GITHUB_REF"
 PI_REINSPECT_RUN = ('python3 scripts/pi-release.py inspect "$PWD"/npm-pi/*.tgz --strict '
                     '--receipt "$PWD/npm-pi/receipt.json" --expected-receipt "$PI_RECEIPT_SHA256" '
                     '--record "$RUNNER_TEMP/npm-inspected.sha256"')
+# The JSR package: the stage of the npm browser package, uploaded by a pinned Deno.
+JSR_JOB = ("jsr-publish.yml", "publish")
+JSR_GUARD = "startsWith(github.ref, 'refs/tags/jsr-v')"
+JSR_GATE_RUN = 'python3 scripts/jsr-release.py gate --ref "$GITHUB_REF" --environment jsr'
+JSR_SET = "jsr-qualified"
+JSR_DOWNLOAD = {"name": JSR_SET, "path": "${{ runner.temp }}/jsr", "digest-mismatch": "error"}
+# What stage runs, in this order, and the id of the step that gives each of its outputs.
+JSR_STAGE_RUNS = (
+    ("preflight", 'python3 scripts/jsr-release.py preflight --ref "$GITHUB_REF" --event "$GITHUB_EVENT_NAME" '
+                  '--mode "$JSR_MODE" --github-output "$GITHUB_OUTPUT"'),
+    ("stage", 'python3 scripts/jsr-release.py stage --out "$RUNNER_TEMP/jsr" --github-output "$GITHUB_OUTPUT"'),
+    (None, 'python3 scripts/jsr-release.py qualify "$RUNNER_TEMP/jsr" --deno "$RUNNER_TEMP/deno/deno"'),
+)
+JSR_OUTPUTS = {"publish_allowed": "${{ steps.preflight.outputs.publish_allowed }}",
+               "sha256": "${{ steps.stage.outputs.sha256 }}"}
+JSR_STAGE_UPLOAD = {"name": JSR_SET, "path": "${{ runner.temp }}/jsr/", "if-no-files-found": "error",
+                    "retention-days": "14"}
+JSR_PUBLISH_RUN = "\n".join((
+    "set -euo pipefail",
+    'state=$(python3 scripts/jsr-release.py registry "$RUNNER_TEMP/jsr" --out "$RUNNER_TEMP/jsr-publication.json")',
+    'case "$state" in',
+    '  present) echo "JSR already serves these files; nothing is uploaded." ;;',
+    "  missing)",
+    '    (cd "$RUNNER_TEMP/jsr"; "$RUNNER_TEMP/deno/deno" publish)',
+    '    python3 scripts/jsr-release.py registry "$RUNNER_TEMP/jsr" --out "$RUNNER_TEMP/jsr-publication.json" --uploaded',
+    "    ;;",
+    '  *) echo "::error::unknown registry state"; exit 1 ;;',
+    "esac",
+    'cat "$RUNNER_TEMP/jsr-publication.json" >> "$GITHUB_STEP_SUMMARY"',
+))
+# Every step of publish, without its name: the action or the script, then its inputs or its env.
+JSR_STEPS = (
+    {"uses": "actions/checkout", "with": {"persist-credentials": "false"}},
+    {"run": JSR_GATE_RUN},
+    {"run": 'python3 scripts/jsr-release.py deno --out "$RUNNER_TEMP/deno"'},
+    {"uses": "actions/download-artifact", "with": JSR_DOWNLOAD},
+    {"run": 'python3 scripts/jsr-release.py inspect "$RUNNER_TEMP/jsr" --sha256 "$JSR_STAGE_SHA256"',
+     "env": {"JSR_STAGE_SHA256": "${{ needs.stage.outputs.sha256 }}"}},
+    {"run": JSR_PUBLISH_RUN},
+    {"uses": "actions/upload-artifact", "with": {"name": "jsr-publication-receipt",
+                                                 "path": "${{ runner.temp }}/jsr-publication.json",
+                                                 "if-no-files-found": "error"}},
+)
 MCP_REGISTRY_JOB = ("mcp-registry-publish.yml", "publish")
 MCP_REGISTRY_GUARD = "github.ref == 'refs/heads/main'"
 MCP_REGISTRY_CONTEXT = (MCP_REGISTRY_GUARD + " && github.event_name == 'workflow_dispatch'"
@@ -731,7 +794,8 @@ def npm_inspector(adapter) -> tuple:
 CACHE_ACTIONS = ("actions/cache", "Swatinem/rust-cache", "mlugg/setup-zig", "mozilla-actions/sccache-action")
 CACHE_INPUTS = {"actions/setup-node": ("package-manager-cache", "true"), "actions/setup-go": ("cache", "true"),
                 "actions/setup-python": ("cache", ""), "actions/setup-java": ("cache", ""),
-                "pnpm/action-setup": ("cache", "false"), "subosito/flutter-action": ("cache", "false")}
+                "pnpm/action-setup": ("cache", "false"), "subosito/flutter-action": ("cache", "false"),
+                "dart-lang/setup-dart": ("cache", "true")}
 NOT_ON_TAG = {"!startsWith(github.ref, 'refs/tags/')", "!startsWith(github.ref, 'refs/tags/v')"}
 
 # The job each publishing job must need: the one that inspects (for the iOS
@@ -742,6 +806,7 @@ INSPECTION = {
     MCP_JOB: "pack",
     AUTOMATION_JOB: "pack",
     PI_JOB: "pack",
+    JSR_JOB: "stage",
     MCP_REGISTRY_JOB: "verify",
     OCI_JOB: "inspect",
     PAGES_JOB: "build",
@@ -815,6 +880,7 @@ GITHUB_API = re.compile(r"\b(?:api|uploads)\.github\.com\b|\bGITHUB_(?:API|GRAPH
                         r"|\bgithub\.(?:api|graphql)_url\b", re.I)
 HTTP_CLIENT = re.compile(r"\b(?:curl|wget|Invoke-WebRequest|Invoke-RestMethod|iwr|irm)\b", re.I)
 RELEASE = "gh release"
+JSR_UPLOAD = "JSR publish"
 OWNER_CREATES = "the owner creates the one draft release before the tag (RELEASING.md § 5); a job only uploads into it"
 # `gh release new` is gh's alias of create.
 GH_CREATE = re.compile(GH_RELEASE + r"(?:create|new)\b")
@@ -847,6 +913,9 @@ PUBLISHING_RUN = (
     (re.compile(r"\bpython3\s+distribution/docker/publish\.py\s+publish\b"), "docker publish"),
     (re.compile(r"\bnapi\s+pre-?publish\b"), "napi pre-publish"),
     (re.compile(r"\bpub\s+(publish|lish)\b"), "pub publish"),
+    # The program may carry its version (npx deno@2 publish). Like the tools above, any later word
+    # `publish` of the line counts: a separator before it can sit inside a quoted option.
+    (re.compile(r"\b(?:deno|jsr)(?:@[^\s\"']+)?[\"']?\s(?:.*\s)?publish\b"), JSR_UPLOAD),
     (re.compile(GH_RELEASE + r"(create|new|upload|edit|delete)\b"), RELEASE),
     (GH_API_RELEASE, RELEASE),
     (re.compile(HTTP_CLIENT.pattern + r".*(?:" + GITHUB_API.pattern + r")", re.I), RELEASE),
@@ -1403,9 +1472,9 @@ def _cache(step) -> str:
         return f"{action} restores a cache"
     if action in CACHE_INPUTS:
         key, default = CACHE_INPUTS[action]
-        asked = {name: str(inputs.get(name, default if name == key else "")).strip() for name in {key, "cache"}}
-        if any(value not in ("", "false") for value in asked.values()):
-            return f"{action} caches ({', '.join(f'{name}: {value!r}' for name, value in sorted(asked.items()))})"
+        asked = {name: str(inputs.get(name, default if name == key else "")).strip() for name in {key, "cache", "pub-cache"}}
+        if on := [f"{name}: {value!r}" for name, value in sorted(asked.items()) if value not in ("", "false")]:
+            return f"{action} caches ({', '.join(on)})"
     if action == "PyO3/maturin-action":
         sccache = re.sub(r"\s+", "", str(inputs.get("sccache", "false")))
         if sccache != "false" and sccache not in {"${{" + cond.replace(" ", "") + "}}" for cond in NOT_ON_TAG}:
@@ -1589,6 +1658,19 @@ def _creating_action(step) -> str:
     return ""
 
 
+# One simple command and its known options: a second command on the line, a substitution or any
+# other word leaves the exemption, so the line counts as a publication.
+NAPI_ALONE = re.compile(r"(?:pnpm exec |npx )?napi pre-?publish(?: (?:-t npm|--dry-run|--skip-optional-publish"
+                        r"|--no-gh-release|--gh-release[= ]false))+")
+
+
+def _napi_writes_only(line: str) -> bool:
+    """LINE is one `napi pre-publish` that uploads nothing, and nothing else."""
+    line = " ".join(line.split())
+    return bool(NAPI_ALONE.fullmatch(line)) and ("--dry-run" in line or (
+        "--skip-optional-publish" in line and bool(re.search(r"--no-gh-release\b|--gh-release[= ]false\b", line))))
+
+
 def publishing_steps(steps) -> list:
     """(index, what) of every step that publishes."""
     found = []
@@ -1604,9 +1686,7 @@ def publishing_steps(steps) -> list:
             for pattern, what in PUBLISHING_RUN:
                 if not (pattern.search(line) or pattern.search(plain)):
                     continue
-                if what == "napi pre-publish" and ("--dry-run" in line or (
-                        "--skip-optional-publish" in line and
-                        re.search(r"--no-gh-release\b|--gh-release[= ]false\b", line))):
+                if what == "napi pre-publish" and _napi_writes_only(line):
                     continue  # writes optionalDependencies, uploads nothing
                 found.append((index, what))
     return found
@@ -2095,6 +2175,53 @@ def _mcp_registry_contract_problems(wf: dict) -> list:
     return out
 
 
+def _jsr_contract_problems(wf: dict, job: dict) -> list:
+    """(message, step index or -1) for each way jsr-publish.yml › publish could upload other files than
+    the ones stage checked, skip a check, or let other code hold its OIDC token."""
+    out, steps = [], _steps(job)
+    jobs = {k: v if isinstance(v, dict) else {} for k, v in wf["jobs"].items()}
+
+    def fail(message: str, index: int = -1) -> None:
+        out.append((message, index))
+
+    def shape(step: dict) -> dict:
+        kept = {key: value for key, value in step.items() if key != "name"}
+        if "uses" in kept:
+            kept["uses"] = _uses(step)[0]
+        if "run" in kept:
+            kept["run"] = _block(kept["run"])
+        return kept
+
+    for condition in ("github.repository == 'qrcode-ai-com/qrcode-barcode-scanner-rust'",
+                      "github.repository_id == '1126991539'", "needs.stage.outputs.publish_allowed == 'true'"):
+        if problem := _conjunct(job.get("if"), {condition}):
+            fail(f"publish only from the canonical repository, once stage proved the protected environment: {problem}")
+    if "env" in wf or set(job) - {"needs", "if", "runs-on", "timeout-minutes", "environment", "concurrency",
+                                  "permissions", "steps"}:
+        fail("publish takes no env, container, defaults or other key: what its steps run is what is read here")
+    if len(steps) != len(JSR_STEPS):
+        fail(f"publish is exactly the {len(JSR_STEPS)} steps of JSR_STEPS, got {len(steps)}")
+    for i, (step, wanted) in enumerate(zip(steps, JSR_STEPS)):
+        if shape(step) != wanted:
+            fail(f"this step must be exactly {wanted}, with no other key but name", i)
+    stage = jobs.get("stage", {})
+    stage_steps = _steps(stage)
+    if set(stage) - {"runs-on", "timeout-minutes", "outputs", "steps"} or stage.get("outputs") != JSR_OUTPUTS or \
+            any({"if", "continue-on-error"} & set(step) for step in stage_steps):
+        fail("stage reads only, never skips or ignores a step, and gives the outputs of its preflight and its stage")
+    at = [next((i for i, step in enumerate(stage_steps) if step.get("id") == wanted and
+                _block(step.get("run")) == run and _bare(step.get("env")) ==
+                ({"JSR_MODE": "${{inputs.mode||'inspect'}}"} if wanted == "preflight" else {})), None)
+          for wanted, run in JSR_STAGE_RUNS]
+    uploads = [(name, i, step.get("with")) for name, body in jobs.items() for i, step in enumerate(_steps(body))
+               if _action_in(_uses(step)[0], ("actions/upload-artifact",)) and
+               not str((step.get("with") or {}).get("name", "artifact")).startswith("jsr-publication-")]
+    order = [*at, uploads[0][1]] if len(uploads) == 1 and uploads[0][0] == "stage" else [None]
+    if None in order or order != sorted(order) or uploads[0][2] != JSR_STAGE_UPLOAD:
+        fail(f"stage runs JSR_STAGE_RUNS in order, then uploads {JSR_SET} once, and no other job uploads it")
+    return out
+
+
 def _pages_contract_problems(wf: dict) -> list:
     """Bind the Pages exception to its three jobs: build uploads the example, deploy holds the
     token in one pinned step, verify reads."""
@@ -2407,7 +2534,8 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
     plugin = PYPI_PLUGINS.get((workflow, job_id))
     http = (workflow, job_id) == HTTP_JOB
     swift = (workflow, job_id) == SWIFT_JOB
-    guard = (MCP_REGISTRY_GUARD if mcp_registry else PAGES_GUARD if pages else adapter["guard"] if adapter
+    jsr = (workflow, job_id) == JSR_JOB
+    guard = (JSR_GUARD if jsr else MCP_REGISTRY_GUARD if mcp_registry else PAGES_GUARD if pages else adapter["guard"] if adapter
              else OCI_GUARD if oci else MCPB_GUARD if mcpb else HTTP_GUARD if http
              else pypi_plugin(plugin)["guard"] if plugin else SWIFT_GUARD if swift else GUARD)
     condition_check = _conjunct(job.get("if"), {guard})
@@ -2425,7 +2553,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
             flag("needs", f"needs {needs}: must include {consumer!r}, the clean installed-package gate")
     env = job.get("environment")
     env_name = env.get("name") if isinstance(env, dict) else env
-    allowed_environments = ({"mcp-registry"} if mcp_registry else {"github-pages"} if pages
+    allowed_environments = ({"jsr"} if jsr else {"mcp-registry"} if mcp_registry else {"github-pages"} if pages
                             else {adapter["environment"]} if adapter else {"nuget"} if dotnet else {"rubygems"} if ruby else {"container"} if oci
                             else {"mcpb"} if mcpb else {"container-http"} if http
                             else {plugin["environment"]} if plugin else {"swift"} if swift else ENVIRONMENTS)
@@ -2439,7 +2567,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
     elif oci:
         if perms != {"contents": "read", "actions": "read", "packages": "write"}:
             flag("permissions", "OCI publisher needs exactly contents read, actions read and packages write; no id-token")
-    elif mcp_registry or dotnet or ruby:
+    elif mcp_registry or dotnet or ruby or jsr:
         if perms != {"contents": "read", "id-token": "write"}:
             flag("permissions", "this publisher needs exactly contents read and id-token write")
     elif pages:
@@ -2540,7 +2668,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
             flag("floating-rust", f"{level} env RUST_TOOLCHAIN {value!r} is not an exact x.y.z")
     checkout = next((i for i, step in enumerate(steps) if _uses(step)[0] == "actions/checkout"), None)
     gate = steps[checkout + 1] if checkout is not None and checkout + 1 < len(steps) else {}
-    required_gate = (MCP_REGISTRY_PUBLISH_RUN if mcp_registry else adapter["gate"] if adapter
+    required_gate = (JSR_GATE_RUN if jsr else MCP_REGISTRY_PUBLISH_RUN if mcp_registry else adapter["gate"] if adapter
                      else OCI_GATE_RUN if oci else MCPB_GATE_RUN if mcpb else HTTP_GATE_RUN if http
                      else plugin["gate"] if plugin else SWIFT_GATE_RUN if swift else GATE_RUN)
     # The Pages deployment checks nothing out and runs no script: its contract holds its one step.
@@ -2557,6 +2685,11 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
     if ruby:
         for code, message, index in _ruby_contract_problems(wf, job, first_publish):
             flag(code, message, index)
+    if jsr:
+        for message, index in _jsr_contract_problems(wf, job):
+            flag("jsr-contract", message, index)
+    elif any(what == JSR_UPLOAD for _, what in publishing):
+        flag("jsr-contract", f"only {' › '.join(JSR_JOB)} uploads to JSR, which accepts any OIDC job of this repository")
     if adapter:
         for code, message, index in _npm_adapter_contract_problems(wf, job, first_publish, adapter):
             flag(code, message, index)
@@ -2661,6 +2794,10 @@ def check(workflows: pathlib.Path) -> tuple:
             findings += [Finding(name, OPERAND_PROOF, "operand-proof", message, step)
                          for message, step in _operand_proof_problems(wf, publishers, proof)]
         for job_id in privileged:
+            for i, step in enumerate(_steps(wf["jobs"][job_id])):
+                if what := _cache(step):
+                    findings.append(Finding(name, job_id, "publish-cache", f"{what}: a job that publishes restores no "
+                                            "cache, whatever the ref; turn it off or drop it", i))
             for producer in _artifact_lineage(wf, job_id):
                 for i, step in enumerate(_steps(wf["jobs"][producer])):
                     if (what := _cache(step)) and not _never_on_tag(step) and (producer, i) not in cached:
@@ -2920,6 +3057,7 @@ RUST_CACHE, RUST_CACHE_IOS = (("      - uses: " + tree_pin(workflow, job, "Swati
 PACK_NODE = ("          node-version: 22\n          package-manager-cache: false\n      - run: pnpm install "
              "--frozen-lockfile=false\n      # The native binaries only")
 PYPI = "      - uses: pypa/gh-action-pypi-publish"
+DART_CACHE_OFF = "          cache: false\n"
 PY_REINSPECT = ("      - name: re-inspect the exact set about to be uploaded\n"
                 "        run: python3 scripts/package-inspect.py archive dist/* --release-set --strict --quiet\n")
 PYPI_LIVE = ("      - name: compare the files PyPI already serves with the inspected set\n"
@@ -2983,6 +3121,12 @@ OIDC_PNPM = """
           persist-credentials: false
       - run: python3 scripts/package-inspect.py versions --tag "$GITHUB_REF" --strict --quiet
       - run: pnpm publish --no-git-checks
+"""
+JSR_ELSEWHERE = """
+  elsewhere:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: {line}
 """
 REUSABLE = """
   elsewhere:
@@ -3254,6 +3398,70 @@ MUTATIONS = (
     ("Official MCP Registry checkout moved in both jobs", P,
      [(MCP_REGISTRY_JOB[0], MCP_CHECKOUT, "actions/checkout@" + "c" * 40 + " # v7.9.9")] * 2, {}, 0,
      "0 violation(s)"),
+    # The JSR package: seven exact steps after the job that stages it; no other job uploads to JSR.
+    ("JSR uses an engine tag", P, [(JSR_JOB[0], JSR_GUARD, "startsWith(github.ref, 'refs/tags/v')")], {}, 1,
+     "jsr-publish.yml › publish [guard]"),
+    ("JSR guard under OR", P, [(JSR_JOB[0], "    if: " + JSR_GUARD,
+                               "    if: github.event_name == 'workflow_dispatch' || " + JSR_GUARD)], {}, 1,
+     "jsr-publish.yml › publish [guard]"),
+    ("JSR in the npm environment", P, [(JSR_JOB[0], "    environment: jsr\n", "    environment: npm\n")], {}, 1,
+     "jsr-publish.yml › publish [environment]"),
+    ("JSR ignores immutable repository ID", P, [(JSR_JOB[0], " && github.repository_id == '1126991539'", "")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract]"),
+    ("JSR ignores the environment preflight", P, [
+        (JSR_JOB[0], " && needs.stage.outputs.publish_allowed == 'true'", "")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract]"),
+    ("JSR preflight output faked", P, [
+        (JSR_JOB[0], "publish_allowed: ${{ steps.preflight.outputs.publish_allowed }}", "publish_allowed: 'true'")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract]"),
+    ("JSR does not need the stage", P, [(JSR_JOB[0], "    needs: [stage]\n", "")], {}, 1,
+     "jsr-publish.yml › publish [needs] needs []: must include 'stage'"),
+    ("JSR grants contents write", P, [
+        (JSR_JOB[0], "      contents: read\n      id-token: write\n", "      contents: write\n      id-token: write\n")],
+     {}, 1, "jsr-publish.yml › publish [permissions]"),
+    ("JSR gate omitted", P, [(JSR_JOB[0], "      - run: " + JSR_GATE_RUN + "\n", "")], {}, 1,
+     "jsr-publish.yml › publish [gate]"),
+    ("JSR stage downloaded without its digest", P, [
+        (JSR_JOB[0], "          digest-mismatch: error", "          digest-mismatch: warn")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract] (step 4)"),
+    ("JSR re-inspection omitted", P, [
+        (JSR_JOB[0], "        run: " + JSR_STEPS[4]["run"], "        run: echo skipped")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract] (step 5)"),
+    ("JSR publishes without a signature", P, [
+        (JSR_JOB[0], '"$RUNNER_TEMP/deno/deno" publish)', '"$RUNNER_TEMP/deno/deno" publish --no-provenance)')], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract] (step 6)"),
+    ("JSR runs one more step while privileged", P, [
+        (JSR_JOB[0], "      - name: the pinned Deno, checked by its SHA-256\n",
+         "      - run: python3 other.py\n      - name: the pinned Deno, checked by its SHA-256\n")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract]"),
+    ("JSR publishes with a Deno fetched on demand", P, [
+        (JSR_JOB[0], '"$RUNNER_TEMP/deno/deno" publish)', "npx --yes deno@2.9.9 publish)")], {}, 1,
+     "jsr-publish.yml › publish [unlocked-install]"),
+    ("JSR job takes an environment variable", P, [
+        (JSR_JOB[0], "    environment: jsr\n", "    environment: jsr\n    env:\n      BASH_ENV: other.sh\n")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract]"),
+    ("JSR stage skips the dry run and the sample", P, [
+        (JSR_JOB[0], "        run: " + JSR_STAGE_RUNS[2][1], "        run: echo skipped")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract]"),
+    ("JSR stage uploaded a second time", P, [
+        (JSR_JOB[0], "      - run: python3 scripts/jsr-release.py deno",
+         "      - uses: actions/upload-artifact@" + "a" * 40 + "\n        with:\n          name: jsr-qualified\n"
+         "          path: other\n      - run: python3 scripts/jsr-release.py deno")], {}, 1,
+     "jsr-publish.yml › publish [jsr-contract]"),
+    ("another publishing job uploads to JSR", P, [
+        ("crates-publish.yml", "      - run: " + GATE_RUN + "\n",
+         "      - run: " + GATE_RUN + "\n      - run: /opt/deno publish\n")], {}, 1,
+     "crates-publish.yml › publish [jsr-contract]"),
+    *((f"an unguarded job runs `{line}`", P, [("ci.yml", None, JSR_ELSEWHERE.format(line=line))], {}, 1,
+       "ci.yml › elsewhere [jsr-contract]")
+      for line in ("npx jsr publish", "deno --quiet publish", "npx deno@2.9.9 publish --allow-dirty",
+                   # --dry-run exempts nothing: the word can sit beside a real upload.
+                   "npx deno@2.9.9 publish --dry-run", "deno publish --dry-run && deno publish",
+                   "deno publish; echo --dry-run", "deno publish $(echo --dry-run)",
+                   "npx jsr publish --dry-run | deno publish", "deno --config 'a;b.json' publish")),
+    ("the JSR stage holds an OIDC token", P, [
+        (JSR_JOB[0], "permissions:\n  contents: read\n\ndefaults:", "permissions:\n  contents: read\n  id-token: write\n\ndefaults:")],
+     {}, 1, "jsr-publish.yml › (workflow) [permissions]"),
     # GitHub Pages serves the browser example from main: one pinned step holds its token.
     ("Pages deploys from any branch", P,
      [(PAGES_WORKFLOW, f"    if: {PAGES_CONTEXT}\n", "    if: github.repository != ''\n")], {}, 1,
@@ -3664,6 +3872,17 @@ MUTATIONS = (
                                            "pnpm exec napi pre-publish -t npm --no-gh-release --skip-optional-publish",
                                            "pnpm exec napi pre-publish -t npm --no-gh-release")], {}, 1,
      "npm-publish.yml › pack-native [guard]"),
+    # The exemption holds one command: a second one on the line, or a word in a substitution, ends it.
+    *((f"napi pre-publish that uploads behind an exempt word: `{line}`", P, [("npm-publish.yml",
+       "pnpm exec napi pre-publish -t npm --no-gh-release --skip-optional-publish", line)], {}, 1,
+       "npm-publish.yml › pack-native [guard]")
+      for line in ("pnpm exec napi pre-publish --dry-run && pnpm exec napi pre-publish",
+                   "pnpm exec napi pre-publish; echo --dry-run",
+                   "pnpm exec napi pre-publish $(echo --dry-run)",
+                   "pnpm exec napi pre-publish -t npm --no-gh-release --skip-optional-publish | napi pre-publish")),
+    ("napi pre-publish as a dry run uploads nothing", P, [("npm-publish.yml",
+      "pnpm exec napi pre-publish -t npm --no-gh-release --skip-optional-publish",
+      "pnpm exec napi pre-publish -t npm --dry-run")], {}, 0, "0 violation(s)"),
     # -- files and reusable workflows
     ("an unguarded publisher in a .yaml workflow", P, [], {".github/workflows/release.yaml": EXTRA_PUBLISHER}, 1,
      "release.yaml › publish [guard]"),
@@ -3965,6 +4184,22 @@ MUTATIONS = (
     ("rust-cache in the iOS build without its tag guard", P, [
         ("mobile.yml", RUST_CACHE_IOS, RUST_CACHE_IOS.split("\n", 1)[0] + "\n")], {}, 1,
      "mobile.yml › ios [tag-cache]"),
+    # -- no cache at all in a job that publishes
+    ("the Dart SDK of the publish job from the cache, by default", P, [("flutter.yml", DART_CACHE_OFF, "")], {}, 1,
+     "flutter.yml › publish [publish-cache] (step 5) dart-lang/setup-dart caches (cache: 'true')"),
+    ("the Dart SDK of the publish job from the cache, asked for", P, [
+        ("flutter.yml", DART_CACHE_OFF, "          cache: true\n")], {}, 1,
+     "flutter.yml › publish [publish-cache] (step 5)"),
+    ("the packages of the Flutter publish job from a cache", P, [
+        ("flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace("          flutter-version: 3.47.9\n",
+                                                                       "          flutter-version: 3.47.9\n"
+                                                                       "          pub-cache: true\n"))], {}, 1,
+     "flutter.yml › publish [publish-cache] (step 6) subosito/flutter-action caches"),
+    ("a cache in a publishing job, kept off every tag", P, [
+        ("python.yml", PYPI, "      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0\n"
+                             "        if: ${{ !startsWith(github.ref, 'refs/tags/') }}\n        with:\n"
+                             "          path: dist\n          key: dist\n" + PYPI)], {}, 1,
+     "python.yml › release [publish-cache]"),
     # -- the Flutter publish job: exact SDKs, the tracked lockfile, no exception
     ("an unlocked pub get in another publishing job", P, [("python.yml", PYPI, "      - run: flutter pub get\n" + PYPI)],
      {}, 1, "FAIL    python.yml › release [unlocked-pub-get]"),
@@ -3991,8 +4226,7 @@ MUTATIONS = (
         "flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace("          flutter-version: 3.47.9\n", ""))], {}, 1,
      "FAIL    flutter.yml › publish [floating-flutter-sdk]"),
     ("the Dart SDK of the publish job without an exact version", P, [(
-        "flutter.yml", tree_pin("flutter.yml", "publish", "dart-lang/setup-dart") + "\n        with:\n"
-                       "          sdk: 3.13.7\n", tree_pin("flutter.yml", "publish", "dart-lang/setup-dart") + "\n")], {}, 1,
+        "flutter.yml", "        with:\n          sdk: 3.13.7\n", "        with:\n")], {}, 1,
      "FAIL    flutter.yml › publish [floating-dart-sdk]"),
     ("the publish job resolving without the lockfile", P, [(
         "flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace(" --enforce-lockfile", ""))], {}, 1,
