@@ -40,7 +40,7 @@ const SCREENSHOTS = [
     + 'code of the poster, with its site in bold, shown before it is opened'],
   ['screenshot-3-menu-1280x800.png', 'The tab that "Scan this image" opens: the link in the QR code '
     + 'of a cafe menu card, and the site the image comes from'],
-  ['screenshot-4-report-1280x800.png', 'Five formats in one photo of a market stall: QR Code, Data '
+  ['screenshot-4-report-1280x800.png', 'Five formats in one picture of a market stall: QR Code, Data '
     + 'Matrix, Aztec, EAN-13 and Code 128, each outlined and listed'],
 ];
 const SMALL_TILE = 'promo-small-440x280.png';
