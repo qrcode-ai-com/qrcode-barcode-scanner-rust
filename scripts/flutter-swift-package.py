@@ -579,7 +579,7 @@ def self_test():
             self.temp = pathlib.Path(tempfile.mkdtemp())
             self.package = self.temp / "package"
             for name, data in {
-                "pubspec.yaml": "name: qr_barcode_scanner\nversion: 0.15.0\n",
+                "pubspec.yaml": "name: qr_barcode_scanner\nversion: 1.2.3\n",
                 "ios/qr_barcode_scanner.podspec": "Pod::Spec.new do |s|\n  s.platform = :ios, '13.0'\nend\n",
                 "rust/Cargo.toml": '[package]\nname = "qrcode_ai_scanner"\n',
                 "rust/src/lib.rs": "pub fn scan() {}\n",
