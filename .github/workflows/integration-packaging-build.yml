@@ -4,8 +4,8 @@ name: integration-packaging-build
 # from the files of the public release: the recipe builds, its own tests run, the package is
 # installed, and the installed command must read the QR code and the Code 128 of the mixed fixture.
 # The Debian and Fedora recipes wrap the published program, and their packages are kept as workflow
-# artifacts, ready for the owner's release; so are the sources that openSUSE and Launchpad build. The JSR package compiles nothing either: it is staged,
-# dry-run and scanned with Deno. Nothing is published and no secret is read.
+# artifacts, ready for the owner's release; so are the sources that openSUSE and Launchpad build.
+# Nothing is published and no secret is read. The JSR package has its own workflow, jsr-publish.yml.
 # integration-packaging-lint.yml holds the fast checks, integration-snap.yml the snap.
 on:
   workflow_dispatch:
@@ -15,9 +15,6 @@ on:
       - "distribution/conda-forge/recipes/**"
       - "distribution/debian/build.sh"
       - "distribution/freebsd/graphics/**"
-      - "distribution/jsr/*.py"
-      - "distribution/jsr/*.mjs"
-      - "distribution/jsr/PAGE.md"
       - "distribution/macports/graphics/**"
       - "distribution/msys2/mingw-w64-qrcode-barcode-scanner/**"
       - "distribution/nix/flake.*"
@@ -539,37 +536,3 @@ jobs:
             "$RUNNER_TEMP/rattler-build" build --channel conda-forge --variant-config "$RUNNER_TEMP/variants.yaml" \
               --output-dir "$RUNNER_TEMP/conda" --recipe "distribution/conda-forge/recipes/$name/recipe.yaml"
           done
-
-  jsr:
-    name: JSR package
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "24"
-      - name: stage the package, dry-run its publication and scan with Deno
-        run: |
-          set -euo pipefail
-          stage="$RUNNER_TEMP/jsr"
-          python3 distribution/jsr/stage-jsr-package.py stage --out "$stage"
-          test -s "$stage/NOTICE"
-          fixture="$PWD/$FIXTURE"
-          harness="$PWD/distribution/jsr/scan-with-deno.mjs"
-          cd "$stage"
-          npx --yes deno@2.9.9 publish --dry-run --allow-dirty
-          npx --yes deno@2.9.9 run --allow-read --allow-write="$RUNNER_TEMP/reports" "$harness" \
-            "$fixture" "$RUNNER_TEMP/reports" "file://$stage/qrcode-barcode-scanner.js" | tee "$RUNNER_TEMP/jsr.txt"
-          for profile in fast frame full; do
-            grep -qxF "$profile qr_code:https://qrc-ai.com/76xMa code128:STOCK-4827" "$RUNNER_TEMP/jsr.txt"
-          done
-          # The first example of the page JSR shows, with the staged files behind the name `deno add` writes.
-          awk '/^```js$/ { n++; on = n == 1; next } /^```$/ { on = 0 } on' README.md >"$RUNNER_TEMP/scan.js"
-          printf '{"imports":{"@qrcode-ai-com/qrcode-barcode-scanner/auto":"file://%s/auto.js"}}' \
-            "$stage" >"$RUNNER_TEMP/import-map.json"
-          npx --yes deno@2.9.9 run --import-map="$RUNNER_TEMP/import-map.json" --allow-read \
-            "$RUNNER_TEMP/scan.js" "$fixture" | tee "$RUNNER_TEMP/page.txt"
-          printf 'qr_code https://qrc-ai.com/76xMa\ncode128 STOCK-4827\n' | cmp - "$RUNNER_TEMP/page.txt"

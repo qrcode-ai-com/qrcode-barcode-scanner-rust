@@ -547,8 +547,8 @@ public; the Render Blueprint and the DigitalOcean routes are prepared, not submi
 
 These recipes package the 0.14.2 command line program, or the WebAssembly engine for JSR, for other
 systems. Each one pins the files of the public release by SHA-256 and moves with it, and this
-repository builds and tests it. The Termux User Repository serves its package. The others are not in
-their registry yet; each recipe page says how to install the scanner on that system today.
+repository builds and tests it. JSR and the Termux User Repository serve their package. The others are
+not in their registry yet; each recipe page says how to install the scanner on that system today.
 
 The Glama container and the MCP Bundle hold the published MCP server instead, with the engine it was
 released on, each package pinned by its npm integrity. Both are public: Glama lists the MCP server
@@ -559,7 +559,7 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | --- | --- | --- | --- |
 | Snap Store | [snap](snap/README.md) | prepared | packed, installed and judged on amd64 and arm64 |
 | Artifact Hub | [artifacthub](artifacthub/README.md) | prepared | index composed against the pinned GHCR digests |
-| JSR | [jsr](jsr/README.md) | prepared | staged, dry-run and scanned with Deno |
+| JSR | [jsr](jsr/README.md) | [public](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner) | [staged](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/jsr-publish.yml), dry-run and scanned with Deno |
 | Glama | [glama](glama/README.md) | [listed](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp) | MCP container built and judged offline on amd64 and arm64 |
 | MCP Bundle for Claude for macOS and Windows | [mcpb](mcpb/README.md) | [released](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases?q=mcpb-v) | `mcpb.yml` builds the MCP Bundle twice to the same bytes, runs `mcpb validate` and drives its server over MCP stdio on Linux, macOS and Windows runners and offline in glibc and musl containers |
 | conda-forge | [conda-forge](conda-forge/README.md) | under review: [CLI](https://github.com/conda-forge/staged-recipes/pull/35745), [Python](https://github.com/conda-forge/staged-recipes/pull/35746) | both recipes built and tested with `rattler-build` on Linux |

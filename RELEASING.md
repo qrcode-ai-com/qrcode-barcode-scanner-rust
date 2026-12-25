@@ -570,7 +570,8 @@ PyPI releases of the napari plugin and the JupyterLab extension: adding
 `napari-v*` and `jupyterlab-v*` is an owner step of
 [Python plugin packages](#python-plugin-packages). The ruleset also covers
 `automation-v*`, the tag that publishes the n8n, Node-RED and Activepieces
-packages ([Automation packages on npm](#automation-packages-on-npm)).
+packages ([Automation packages on npm](#automation-packages-on-npm)). Adding `jsr-v*`, the tag that
+publishes [the JSR package](#the-jsr-package), is an owner step of that section.
 
 **What npm reads as the operand.** npm reads a relative path with one slash
 (`npm-wasm/<file>.tgz`) as the GitHub repository of that name, not as a
@@ -1287,7 +1288,7 @@ request builds each one with its own package manager
 (`integration-packaging-build.yml`, `integration-snap.yml`, `appimage.yml` and
 `chocolatey-consumer.yml`). After the merge, start each workflow on `main`, and
 publish only what its green run built. Each step below is the owner's, with the
-owner's account. The first publication on COPR, FreeBSD, JSR, Launchpad, the
+owner's account. The first publication on COPR, FreeBSD, Launchpad, the
 openSUSE Build Service and the Snap Store follows the `LISTING.md` of its folder
 in `distribution/`: the account, the values to type and the check.
 
@@ -1299,7 +1300,7 @@ in `distribution/`: the account, the values to type and the check.
 | Homebrew, Scoop | A pull request in `homebrew-tap` and in `scoop-bucket` with the version and the hashes of the manifest. |
 | Fedora COPR | In the project, **New Build**, **From URLs**, with the raw address of `distribution/rpm/qrcode-barcode-scanner.spec` at a commit of `main`. |
 | FreeBSD | A report in FreeBSD Bugzilla with the patch of the port, in the owner's own words. |
-| JSR | `stage-jsr-package.py stage --out DIR`, then `npx deno publish` in DIR and the authorization in the browser. |
+| JSR | The tag `jsr-vX.Y.Z` on the merge commit: see [the JSR package](#the-jsr-package). |
 | Snap Store | `snapcraft login`, once `snapcraft register qrcode-barcode-scanner`, then `snapcraft upload --release=stable FILE.snap` for each architecture of the run's artifacts. |
 | openSUSE Build Service | In a home project: `osc mkpac qrcode-barcode-scanner`, copy the three files of `distribution/obs`, `osc service manualrun`, `osc addremove`, `osc commit`. |
 | Launchpad PPA | `prepare-source.sh noble DIR`, `debsign` on the `_source.changes` file, `dput ppa:OWNER/qrcode-barcode-scanner` on it, then the same for `resolute`. |
@@ -1322,6 +1323,52 @@ the latest release of this repository is the engine, which holds no AppImage.
    delete the files of the version before. The first time, create that release.
 4. Start `appimage.yml` with `release_tag=appimage-vX.Y.Z`: it judges the public
    files. Then move the download command of `distribution/appimage/README.md`.
+
+### The JSR package
+
+`@qrcode-ai-com/qrcode-barcode-scanner` on [JSR](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner)
+is the npm browser package of the same version, repacked by `distribution/jsr/stage-jsr-package.py`:
+nothing is compiled. `jsr-publish.yml` publishes it from its own tag, `jsr-vX.Y.Z`. The tag `vX.Y.Z`
+cannot serve: at that commit the staging script still pins the previous npm version, whose tarball
+and hashes are known only once npm serves the new one. So the order is:
+
+1. The release `vX.Y.Z` is published, and npm serves `@qrcode-ai-com/qrcode-barcode-scanner-wasm`
+   X.Y.Z.
+2. The pull request of `release-fanout.py render --engine vX.Y.Z.json` moves the pins of
+   `distribution/jsr`. `jsr-publish.yml` runs on it, without publishing.
+3. After its merge, tag the commit of `main` that holds those pins:
+
+   ```bash
+   python3 scripts/test-jsr-release.py
+   python3 scripts/check-publish-guards.py
+   git tag -a jsr-vX.Y.Z <commit> -m 'jsr package X.Y.Z'
+   git push origin jsr-vX.Y.Z
+   ```
+
+4. When the job `stage` is green, approve the job `publish`. A tag pushed by mistake publishes nothing
+   without that approval.
+
+`stage` holds no permission to publish. It compares the tag with the pinned version, requires the
+protected environment, makes the package folder once from the public npm tarball, runs JSR's dry run,
+prints the share of documented symbols, and reads both codes of
+`fixtures/symbology/mixed-code128-qr.png` with Deno from the staged files, then from the example of the
+page. `publish` runs in the environment `jsr` with `contents: read` and `id-token: write` only. It
+checks the tag and the environment again, takes one Deno pinned by its SHA-256, downloads the folder,
+makes it a second time from npm and compares every byte, then reads JSR: a version already there with the
+same files uploads nothing, one with other files stops the job, and a missing one goes up with
+`deno publish`, through OIDC. The job then reads the version back until JSR lists the same files, hash by
+hash, and shows a signature, for five minutes at most. `consume` downloads each public file, compares
+it, and reads both codes with the exact public version.
+
+JSR takes a version once. When the upload succeeds and its signature does not, the job fails, and a rerun
+finds the files there and uploads nothing: that version stays without a signature, and the next one gets
+its own. A dispatch in its default `inspect` mode runs `stage` alone. On the tag, `mode: publish` starts
+the publication again.
+
+**Owner steps, once.** The environment `jsr` allows the tag pattern `jsr-v*` only, with `ThibautMelen` as
+its sole required reviewer, no administrator bypass and no secret, and the tag ruleset of distribution
+tags gets `jsr-v*`. [`distribution/jsr/LISTING.md`](distribution/jsr/LISTING.md#settings-once) names each
+page and the settings of the scope on jsr.io.
 
 ## Independent MCP npm releases
 

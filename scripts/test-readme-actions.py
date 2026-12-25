@@ -163,7 +163,7 @@ class ReadmeActions(unittest.TestCase):
 
     def test_the_prompt_asks_a_question_of_that_page(self):
         config = json.loads((ROOT / 'distribution/readme-actions.json').read_text())
-        documents = [*builder.maintained_readmes(), *builder.LISTINGS]
+        documents = [*builder.maintained_readmes(), *builder.LISTINGS, *builder.FOLDED_LISTINGS]
         notebooks = [path for path in builder.NOTEBOOKS if path in config['readers']]
         self.assertEqual(sorted(config['readers']), sorted([*documents, *notebooks]), 'one question for each maintained document')
         asks = [config['readers'][path]['ask'] for path in documents]
@@ -214,7 +214,8 @@ class ReadmeActions(unittest.TestCase):
         samples = (('https://qrc-ai.com/76xMa', 'STOCK-4827'),
                    ('https://qrcode-ai.com', 'CRATE-07', 'PAID 14.50', '2400612002405', '48120612'))
         shown = [path for path in PACKAGE_PAGES if 'gs1' not in path]
-        for path in (*shown, 'distribution/artifacthub/LISTING.md', 'integrations/github-action/README.md'):
+        for path in (*shown, 'distribution/artifacthub/LISTING.md', 'distribution/jsr/PAGE.md',
+                     'integrations/github-action/README.md'):
             with self.subTest(path=path):
                 first = (ROOT / path).read_text().split(START)[0]
                 self.assertIn('```', first)
@@ -343,6 +344,19 @@ class ReadmeActions(unittest.TestCase):
                 self.assertEqual(row, ' · '.join(f'[Ask {label}]({url})' for _, label, url in ai_links(prompt)))
                 self.assertNotIn('/docs/assets/actions/', text)
                 self.assertEqual(text.count('<details>'), 1)
+
+    def test_the_jsr_page_keeps_its_pictures_and_folds_its_prompt(self):
+        # JSR cleans the README with ammonia: <details> stays, <picture> goes, Markdown images stay.
+        path = 'distribution/jsr/PAGE.md'
+        self.assertEqual(builder.FOLDED_LISTINGS, (path,))
+        text = builder.outputs()[path]
+        self.assertEqual(text, (ROOT / path).read_text())
+        self.assertEqual(sorted(set(re.findall(r'<([a-z]+)', re.sub(r'(?s)```.*?```', '', text)))), ['details', 'summary'])
+        self.assertEqual((text.count('### Ask AI'), text.count('<details>')), (1, 1))
+        pictures = [url.split('/')[-1] for url in re.findall(r'!\[[^\]]+\]\((https://[^)\s]+)\)', text)
+                    if '/docs/assets/actions/' not in url]
+        self.assertEqual(pictures, ['market.jpg', 'parcel.jpg', 'coffee-without-code.jpg'])
+        self.assertIn('https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner', re.search(r'```text\n(What|How)(.+)\n```', text)[2])
 
     def test_the_artifact_hub_listing_keeps_its_block_and_pictures_without_html(self):
         # Artifact Hub renders the page with react-markdown and skipHtml: any tag would vanish,

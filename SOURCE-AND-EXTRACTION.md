@@ -40,7 +40,9 @@ checksum: SwiftPM adds it by repository URL. A macOS SwiftPM consumer of that ta
 scanned a QR code; a scan on an iOS simulator or device is not qualified. It is
 listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
 
-JSR has no qualified publication here. The MCP server is on npm and in the Official MCP Registry, the
+JSR serves the WebAssembly engine as
+[`@qrcode-ai-com/qrcode-barcode-scanner`](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner),
+repacked from the npm package. The MCP server is on npm and in the Official MCP Registry, the
 agent skill and the OpenClaw bundle on ClawHub, the MCP Bundle on the releases of
 this repository, and the plugin for coding agents in
 [`qrcode-ai-com/qrcode-barcode-scanner-plugin`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin).

@@ -167,6 +167,13 @@
     "distribution/http/README.md": {
       "ask": "How do I host this scan service myself and send it an image over HTTP?"
     },
+    "distribution/jsr/PAGE.md": {
+      "ask": "How do I read QR codes and barcodes from an image in Deno or in a web page with the JSR package?",
+      "pages": [
+        "https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner",
+        "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/jsr/README.md"
+      ]
+    },
     "distribution/jsr/README.md": {
       "ask": "How do I use the browser scanner from JSR in Deno or in a web page?"
     },

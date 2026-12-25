@@ -72,6 +72,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The source archive is fifteen times lighter**: 22 MB instead of 322 MB. It leaves out
   the photographs of the package pages, which nothing in the program or its tests reads.
   Nix, conda, Termux, FreeBSD, MSYS2 and the Fedora build download that archive.
+- **Every type of the JavaScript packages says what it holds**: its unit or range,
+  and when it is absent. An editor shows it as you type. No type, name or
+  behavior changes.
+- **The JSR package is published by a workflow of this repository, with a
+  signature**, and its page names no version: Deno refuses by default an exact
+  version on the day it comes out.
 
 ### Fixed
 

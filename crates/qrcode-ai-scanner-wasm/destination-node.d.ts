@@ -19,6 +19,7 @@ export interface NodeTransportFixture {
   readonly port: number;
 }
 
+/** Settings of `createNodeTransport()`, all optional. A value out of its range throws. */
 export interface NodeTransportOptions {
   /** Default 'Server resolver (Node)', or 'Local fixture (Node resolver)' in fixture mode. */
   readonly label?: string;
@@ -71,6 +72,10 @@ export interface DestinationHttpResponse {
   on(event: 'close', listener: () => void): unknown;
 }
 
+/**
+ * Settings of `createDestinationEndpoint()`. `transport` and `allowedHosts` are required. Accept
+ * only your own pages: an open endpoint makes requests for anyone.
+ */
 export interface DestinationEndpointOptions {
   /** Kind 'fetch' or 'endpoint' is a TypeError: an endpoint must police every hop itself. */
   readonly transport: DestinationTransport;

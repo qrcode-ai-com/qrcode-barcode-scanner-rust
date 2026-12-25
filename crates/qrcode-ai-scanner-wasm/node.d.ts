@@ -11,6 +11,10 @@ export type {
   ScoreCheck, ScorePreset,
 } from './scan.js';
 
+/**
+ * Options of `createScannerLoader()`, for a build that keeps the `.wasm` file outside the package.
+ * `loadScanner()` needs none.
+ */
 export interface NodeScannerLoaderOptions {
   /**
    * The WASM file to read in place of the package's own: a path or a `file:` URL. Keep it on the

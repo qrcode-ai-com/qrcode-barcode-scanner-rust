@@ -1,0 +1,134 @@
+name: jsr-publish
+
+# The JSR package, on its own jsr-v tags: the npm browser package of the same version, staged by
+# distribution/jsr/stage-jsr-package.py. npm must serve that version first, and the tag goes on the
+# commit of main whose staging script pins it (RELEASING.md, "The JSR package"). JSR knows this
+# repository, so the upload holds no token and is signed. Nothing is built from the engine here.
+# Untrusted event fields enter scripts through env, never shell interpolation.
+on:
+  push:
+    tags: ["jsr-v*"]
+  pull_request:
+    paths:
+      - "distribution/jsr/*.py"
+      - "distribution/jsr/*.mjs"
+      - "distribution/jsr/PAGE.md"
+      - "scripts/jsr-release.py"
+      - "scripts/test-jsr-release.py"
+      - "scripts/mcp-release.py"
+      - "scripts/check-publish-guards.py"
+      - ".github/workflows/jsr-publish.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Inspect only, or publish from an exact jsr-v tag
+        type: choice
+        options: [inspect, publish]
+        default: inspect
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      publish_allowed: ${{ steps.preflight.outputs.publish_allowed }}
+      sha256: ${{ steps.stage.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: compare the tag with the pinned version and require the protected environment before scheduling publication
+        id: preflight
+        env:
+          JSR_MODE: ${{ inputs.mode || 'inspect' }}
+        run: python3 scripts/jsr-release.py preflight --ref "$GITHUB_REF" --event "$GITHUB_EVENT_NAME" --mode "$JSR_MODE" --github-output "$GITHUB_OUTPUT"
+      - name: negative release boundary tests and workflow guard
+        run: |
+          python3 scripts/test-jsr-release.py
+          python3 distribution/jsr/stage-jsr-package.py --self-test
+          python3 scripts/check-publish-guards.py
+      - name: stage the package once from the public npm tarball and record its files
+        id: stage
+        run: python3 scripts/jsr-release.py stage --out "$RUNNER_TEMP/jsr" --github-output "$GITHUB_OUTPUT"
+      - run: python3 scripts/jsr-release.py deno --out "$RUNNER_TEMP/deno"
+      - name: dry run of the publication, then both sample codes read with Deno from the staged files
+        run: python3 scripts/jsr-release.py qualify "$RUNNER_TEMP/jsr" --deno "$RUNNER_TEMP/deno/deno"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jsr-qualified
+          path: ${{ runner.temp }}/jsr/
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    needs: [stage]
+    if: startsWith(github.ref, 'refs/tags/jsr-v') && github.repository == 'qrcode-ai-com/qrcode-barcode-scanner-rust' && github.repository_id == '1126991539' && needs.stage.outputs.publish_allowed == 'true'
+    runs-on: ubuntu-24.04
+    # Above the worst case, about 8 minutes: the gates, the upload, then up to 5 minutes of
+    # readback (scripts/jsr-release.py READBACK_SECONDS).
+    timeout-minutes: 15
+    environment: jsr
+    concurrency:
+      group: publish-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/jsr-release.py gate --ref "$GITHUB_REF" --environment jsr
+      - name: the pinned Deno, checked by its SHA-256
+        run: python3 scripts/jsr-release.py deno --out "$RUNNER_TEMP/deno"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: jsr-qualified
+          path: ${{ runner.temp }}/jsr
+          digest-mismatch: error
+      - name: make the stage again from npm and compare every byte with the checked one
+        env:
+          JSR_STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
+        run: python3 scripts/jsr-release.py inspect "$RUNNER_TEMP/jsr" --sha256 "$JSR_STAGE_SHA256"
+      - name: publish only a version JSR does not have, then read it back with its signature
+        run: |
+          set -euo pipefail
+          state=$(python3 scripts/jsr-release.py registry "$RUNNER_TEMP/jsr" --out "$RUNNER_TEMP/jsr-publication.json")
+          case "$state" in
+            present) echo "JSR already serves these files; nothing is uploaded." ;;
+            missing)
+              (cd "$RUNNER_TEMP/jsr"; "$RUNNER_TEMP/deno/deno" publish)
+              python3 scripts/jsr-release.py registry "$RUNNER_TEMP/jsr" --out "$RUNNER_TEMP/jsr-publication.json" --uploaded
+              ;;
+            *) echo "::error::unknown registry state"; exit 1 ;;
+          esac
+          cat "$RUNNER_TEMP/jsr-publication.json" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: jsr-publication-receipt
+          path: ${{ runner.temp }}/jsr-publication.json
+          if-no-files-found: error
+
+  consume:
+    needs: [stage, publish]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: jsr-qualified
+          path: ${{ runner.temp }}/jsr
+          digest-mismatch: error
+      - run: python3 scripts/jsr-release.py deno --out "$RUNNER_TEMP/deno"
+      - name: every public file compared by hash, then both sample codes read with the public version
+        run: python3 scripts/jsr-release.py consume "$RUNNER_TEMP/jsr" --deno "$RUNNER_TEMP/deno/deno"
