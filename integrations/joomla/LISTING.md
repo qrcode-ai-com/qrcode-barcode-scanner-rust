@@ -17,7 +17,7 @@ The values of this page are those of 0.1.9, the published version. The steps nam
    ```
 
 4. In a pull request, rename `updates-next.xml` to `updates.xml`, over the old one, and put the new version, size and SHA-256 on this page and in the download link of the README. Merge it. From then on, **System › Update › Extensions** offers the new version to every site that runs an older one.
-5. Edit the directory entry with the values below. The listing owner signs in at `https://extensions.joomla.org`, opens the entry and chooses to edit it.
+5. Edit the directory entry with the values below: change both download addresses, the version and the attached file. The listing owner signs in at `https://extensions.joomla.org`, opens the entry and chooses to edit it.
 
 ## The package
 
@@ -45,6 +45,7 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
 | Developer and project link | `QR Code AI`, `https://qrcode-ai.com/en-US` |
 | Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.9/pkg_qrcodebarcodescanner-0.1.9.zip` |
+| Free Direct Download link | the same address: Joomla's own **Install from Web** screen uses it |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
 | Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Demo link | none |
