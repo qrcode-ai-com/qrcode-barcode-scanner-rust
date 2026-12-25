@@ -130,7 +130,7 @@ for (const profile of ['fast', 'frame', 'full']) {
 test('the README prints the real result of the photo that it asks the reader to scan', async () => {
   const readme = readFileSync(join(here, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
   const printed = /shows:\n\n```text\n(\d+ codes? found in [\s\S]+?)\n```/.exec(readme)[1];
-  assert.match(readme, /^1\. Save \[this photo of a parcel\]\(https:\/\/\S+\/main\/docs\/assets\/scenes\/parcel\.jpg\)/m);
+  assert.match(readme, /^1\. Save \[this sample picture of a parcel\]\(https:\/\/\S+\/main\/docs\/assets\/scenes\/parcel\.jpg\)/m);
   state.config = { 'qrcodeBarcodeScanner.budgetMs': 0 };
   await run(file('parcel.jpg'));
   const lines = channel().lines.filter((line) => line !== '').join('\n').replace('budget none', 'budget profile default');
