@@ -13,9 +13,10 @@ dynamic framework inside an XCFramework:
 The release builds it from the staged package (scripts/stage-flutter-package.py)
 and publishes it inside the pub.dev archive it was built for. An app therefore
 downloads nothing else, the version it resolves always holds the library of its
-own Rust sources, and pubspec.lock's sha256 covers both. The crate hash
-cargokit computes for those sources is written in the framework, and `check`
-refuses a package whose sources give another one.
+own Rust sources, and pubspec.lock's sha256 covers both. Two digests of those
+sources are written in the framework: the crate hash cargokit computes, which
+leaves the vendored engine out, and the SHA-256 of every file pub publishes
+under rust/. `check` refuses a package whose sources give another one.
 
 The repository holds no Package.swift: a checkout, a git dependency and a
 staged package without it build through CocoaPods and cargokit, as before.
@@ -65,6 +66,7 @@ FRAMEWORK = f"{LIBRARY}.framework"
 INSTALL_NAME = f"@rpath/{FRAMEWORK}/{LIBRARY}"
 BUNDLE_IDENTIFIER = "com.qrcode-ai.qr-barcode-scanner"
 CRATE_HASH_KEY = "QRCodeAICrateHash"
+RUST_DIGEST_KEY = "QRCodeAIRustSHA256"
 # XCFramework slice -> its rust targets, their architectures, the bundle's platform name, the
 # platform number LC_BUILD_VERSION records (2 iOS, 7 iOS simulator) and the variant.
 SLICES = {
@@ -145,12 +147,27 @@ def one(pattern, path, what):
     return found[0]
 
 
+def rust_digest(package):
+    """SHA-256 of rust/ as pub publishes it, the vendored engine included: no build folder, and no hidden
+    file but the commit cargo records beside each crate."""
+    root, files = package / "rust", {}
+    for path in root.rglob("*"):
+        parts = path.relative_to(root).parts
+        if parts[0] == "target" or any(part.startswith(".") and part != ".cargo_vcs_info.json" for part in parts):
+            continue
+        require(not path.is_symlink(), f"symlink in {root}: {path}")
+        if path.is_file():
+            files["/".join(parts)] = path.read_bytes()
+    return script("stage-flutter-package").digest(files)
+
+
 class Identity:
     """What the Swift package must repeat of the staged package it belongs to."""
 
     def __init__(self, package):
         package = pathlib.Path(package)
         self.crate_hash = script("flutter-precompiled").crate_hash(package / "rust")
+        self.rust_digest = rust_digest(package)
         # CFBundleShortVersionString takes three numbers: a pre-release suffix stays out of it.
         self.version = one(r"^version:\s*(\d+\.\d+\.\d+)(?:[-+]\S+)?\s*$", package / "pubspec.yaml", "the version")
         self.ios = one(r"^\s*s\.platform\s*=\s*:ios,\s*'([0-9.]+)'", package / "ios" / f"{PLUGIN}.podspec",
@@ -172,6 +189,7 @@ class Identity:
             "CFBundleVersion": self.version,
             "MinimumOSVersion": self.ios,
             CRATE_HASH_KEY: self.crate_hash,
+            RUST_DIGEST_KEY: self.rust_digest,
         }
 
 
@@ -311,6 +329,8 @@ def check_files(files, identity):
         info = plist(files, f"{XCFRAMEWORK}/{name}/{FRAMEWORK}/Info.plist")
         require(info.get(CRATE_HASH_KEY) == identity.crate_hash,
                 f"{name} was built from crate {info.get(CRATE_HASH_KEY)}, this package's is {identity.crate_hash}")
+        require(info.get(RUST_DIGEST_KEY) == identity.rust_digest, f"{name} was built from other files of rust/: "
+                f"sha256 {info.get(RUST_DIGEST_KEY)}, this package's is {identity.rust_digest}")
         require(info == identity.info_plist(platform), f"{name}: Info.plist is not the one this package gives")
         require(plist(files, f"{XCFRAMEWORK}/{name}/{FRAMEWORK}/PrivacyInfo.xcprivacy") == PRIVACY,
                 f"{name}: PrivacyInfo.xcprivacy is not the declared one")
@@ -452,8 +472,9 @@ def judge_app(app, simulator, log, files):
     source = f"{XCFRAMEWORK}/{slice_name}/{FRAMEWORK}"
     built = {name: (embedded / name).read_bytes() for name in (LIBRARY, "Info.plist", "PrivacyInfo.xcprivacy")}
     require(plistlib.loads(built["PrivacyInfo.xcprivacy"]) == PRIVACY, "the embedded privacy manifest differs")
-    key = plistlib.loads(built["Info.plist"]).get(CRATE_HASH_KEY)
-    require(key == plistlib.loads(files[f"{source}/Info.plist"])[CRATE_HASH_KEY], f"the app embeds crate {key}")
+    embedded_info, info = plistlib.loads(built["Info.plist"]), plistlib.loads(files[f"{source}/Info.plist"])
+    for key in (CRATE_HASH_KEY, RUST_DIGEST_KEY):
+        require(embedded_info.get(key) == info[key], f"the app embeds a library whose {key} is {embedded_info.get(key)}")
     # Xcode signs the library again and can drop an architecture: the UUID of each one stays.
     held, taken = library_facts(files, f"{source}/{LIBRARY}"), library_facts(built, LIBRARY)
     given = {name: facts["uuid"] for name, facts in held.items()}
@@ -513,7 +534,8 @@ def consume(package, app, simulator, device):
 
 def report(files, identity, verb):
     size = sum(map(len, files.values()))
-    print(f"{verb}: {PLUGIN} {identity.version}, crate hash {identity.crate_hash}, {len(files)} files, {size} bytes")
+    print(f"{verb}: {PLUGIN} {identity.version}, crate hash {identity.crate_hash}, rust/ sha256 {identity.rust_digest}, "
+          f"{len(files)} files, {size} bytes")
     for name in SLICES:
         path = f"{XCFRAMEWORK}/{name}/{FRAMEWORK}/{LIBRARY}"
         print(f"  {path} {len(files[path])} bytes sha256 {hashlib.sha256(files[path]).hexdigest()}")
@@ -583,6 +605,7 @@ def self_test():
                 "ios/qr_barcode_scanner.podspec": "Pod::Spec.new do |s|\n  s.platform = :ios, '13.0'\nend\n",
                 "rust/Cargo.toml": '[package]\nname = "qrcode_ai_scanner"\n',
                 "rust/src/lib.rs": "pub fn scan() {}\n",
+                "rust/vendor/qrcode-barcode-scanner/src/lib.rs": "pub fn decode() {}\n",
             }.items():
                 (self.package / name).parent.mkdir(parents=True, exist_ok=True)
                 (self.package / name).write_text(data)
@@ -626,6 +649,29 @@ def self_test():
                 check_files(files, changed)
             with self.assertRaisesRegex(Refused, f"built from crate {self.identity.crate_hash}"):
                 check_files(files | {"Package.swift": changed.package_swift()}, changed)
+
+        def test_binary_of_another_engine_is_refused(self):
+            # cargokit's crate hash reads src and the root files of rust/, never the vendored crates.
+            files, engine = self.files(), self.package / "rust" / "vendor" / "qrcode-barcode-scanner"
+            for path in (engine / "src" / "lib.rs", engine / "src" / "new.rs", engine / ".cargo_vcs_info.json"):
+                before = path.read_bytes() if path.exists() else None
+                path.write_text("changed\n")
+                changed = Identity(self.package)
+                self.assertEqual(changed.crate_hash, self.identity.crate_hash)
+                with self.subTest(path=path.name), self.assertRaisesRegex(Refused, "built from other files of rust/"):
+                    check_files(files, changed)
+                path.write_bytes(before) if before is not None else path.unlink()
+            check_files(files, Identity(self.package))
+
+        def test_rust_digest_reads_what_pub_publishes(self):
+            # pub leaves out rust/target and hidden files, but for the commit cargo records beside each crate.
+            for name in (".gitignore", "target/release/libqrcode_ai_scanner.dylib"):
+                (self.package / "rust" / name).parent.mkdir(parents=True, exist_ok=True)
+                (self.package / "rust" / name).write_text("local\n")
+            check_files(self.files(), Identity(self.package))
+            (self.package / "rust" / "src" / "link.rs").symlink_to("lib.rs")
+            with self.assertRaisesRegex(Refused, "symlink"):
+                Identity(self.package)
 
         def test_exact_file_list(self):
             self.refused("unexpected .*Sources/plugin.swift", **{"Sources/plugin.swift": b""})

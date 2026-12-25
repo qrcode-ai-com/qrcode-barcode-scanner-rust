@@ -1201,12 +1201,15 @@ an app is the one pub.dev publishes for the archive, which the app's
 `pubspec.lock` records. The precompiled binaries below stay necessary before the
 approval of `pub`: Android and CocoaPods download them.
 
-The library and the sources of one archive are always the same version: the
-program writes the package's crate hash in the `Info.plist` of the library when
-it builds it, and `add` and the inspection refuse any other. They also refuse a
-missing or unknown file, other architectures or another minimum iOS version than
-the podspec's, a library that needs one iOS does not have, and one that calls an
-Apple required reason API its privacy manifest does not declare.
+The library and the sources of one archive are always the same version: when the
+program builds the library, it writes two digests of the package in its
+`Info.plist`, and `add` and the inspection refuse any other. The first is
+cargokit's crate hash, which does not read `rust/vendor`. The second is the
+SHA-256 of every file pub publishes under `rust/`, the engine included. They
+also refuse a missing or unknown file, other architectures or another minimum
+iOS version than the podspec's, a library that needs one iOS does not have, and
+one that calls an Apple required reason API its privacy manifest does not
+declare.
 
 The repository and the staged archive hold no `ios/qr_barcode_scanner`: they have
 no built library, and Flutter must then take the pod. The program's self-test
