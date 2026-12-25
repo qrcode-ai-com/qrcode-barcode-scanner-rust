@@ -117,7 +117,8 @@
 <!-- /gallery -->
     </div>
 
-    <section id="result" data-state="loading" data-scan="0" aria-label="{{scanner.result}}">
+    <section id="result" data-state="loading" data-scan="0" aria-labelledby="result-title">
+      <h2 id="result-title" class="offstage">{{scanner.result}}</h2>
       <p id="summary" role="status"><strong id="headline">{{script.loading}}</strong><span id="detail"></span></p>
       <ol id="detections" class="cards"><li class="card empty" aria-hidden="true"></li><li class="card empty" aria-hidden="true"></li></ol>
       <div id="next" class="card next" hidden></div>

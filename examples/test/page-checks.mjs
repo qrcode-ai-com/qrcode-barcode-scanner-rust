@@ -171,6 +171,8 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
       same(qr.open, [{ href: 'https://qrc-ai.com/76xMa', target: '_blank', rel: 'noopener noreferrer nofollow', label: 'Open qrc-ai.com' }]),
       `the card of the QR code: ${JSON.stringify(qr)}`);
     check(bar?.title === 'Text' && bar.format === 'Code 128' && bar.text === 'STOCK-4827' && bar.open.length === 0, `the card of the barcode has no link: ${JSON.stringify(bar)}`);
+    const levels = await page.evaluate(() => [...document.querySelectorAll('h1, h2, h3')].filter((node) => !node.closest('[hidden]')).map((node) => Number(node.tagName[1])));
+    check(levels.every((level, index) => index === 0 || level <= levels[index - 1] + 1), `the cards of a scan skip no heading level: ${levels.slice(0, 5).join(' ')}`);
     const drawn = await outlines(page);
     const quad = first.report.detections[0].occurrences[0].geometry.points.map(({ x, y }) => [x, y]);
     const side = Math.hypot(quad[1][0] - quad[0][0], quad[1][1] - quad[0][1]);
