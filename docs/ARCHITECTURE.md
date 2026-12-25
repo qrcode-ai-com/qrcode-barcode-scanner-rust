@@ -78,7 +78,9 @@ ImageInput (Encoded | Rgba8 | Luma8)
   → ladder           deterministic stage sequence · budget + cancel between attempts, and
                      between regions of one (the budget past 16,777,216 pixels read)
        S1 pyramid    ≤512px downscale attempt first (cheapest, often best)
-       S2 direct     full-resolution luma
+       S2 direct     full-resolution luma; then once more around the QR codes
+                     already read, painted over, for a small one beside a
+                     large one (full and fast; spec/07 property 2)
        S3 enhance    otsu · invert · contrast stretch · R/G/B channels
        S4 deep       15 deep rungs: 12 boosts (v0.2 empirical known-good:
                      resize × multiplicative contrast × light blur) + 3

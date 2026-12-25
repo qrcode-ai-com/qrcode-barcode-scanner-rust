@@ -70,6 +70,7 @@ set (a development build's markers can differ from the last release's —
 | [`examples/micro-qr.json`](examples/micro-qr.json) | `fixtures/symbology/microqr.png` | a Micro QR symbol |
 | [`examples/no-detection.json`](examples/no-detection.json) | `fixtures/degraded/FAIL_1491ms_0_584c998c.png` | no detection: an empty, final report |
 | [`examples/rescued-occluded.json`](examples/rescued-occluded.json) | `fixtures/degraded/logo-occluded-rescue.png` | the S5 rescue (`engines: ["rescue"]`) |
+| [`examples/small-beside-large.json`](examples/small-beside-large.json) | `fixtures/symbology/qr-small-beside-large.png` | two QR codes, the small one read by the look around the large one |
 | [`examples/sms.json`](examples/sms.json) | `fixtures/payloads/sms.png` | the `sms` payload |
 | [`examples/transparent-envelope.json`](examples/transparent-envelope.json) | `playground/public/samples/transparent.png` | the `alpha` block and the placement envelope |
 | [`examples/transparent-palette.json`](examples/transparent-palette.json) | `playground/public/samples/transparent.png` | the same scan with `--alpha-palette '#f5f5f4,#1c1917'`: per-color verdicts |

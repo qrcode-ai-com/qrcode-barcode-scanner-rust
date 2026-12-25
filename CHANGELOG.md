@@ -28,6 +28,32 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     added to it, and is then the first detection.
   - `trace.stages` names the look `small`. It follows the `pyramid` option,
     and does not run when `formats` lists no QR code (spec/07 property 9).
+- **A picture that holds several QR codes gives more of them.** The `full` and
+  `fast` profiles look at the picture once more, around the QR codes they
+  have read: a small code beside a large one was often missed. Of 536 real
+  photographs, 38 give more than before: `full` reads 684 codes, against
+  641, and finds 937 of the 1,232 places drawn by hand, against 768. `fast`
+  gains as many without a budget, and 33 codes within its 800 ms.
+  - Of the 2,261 pictures measured, none lost a code or a place, none gained
+    a wrong one, and those that hold no code still give none. Two codes with
+    the same text beside each other are two places of one content; the same
+    code read twice stays one place.
+  - The look takes about 25 ms of processor time in the scans that make it,
+    4 in 10 here. A real photograph with one code takes 4 % more time than
+    before, one with several 14 %. A code alone on a plain background costs
+    nothing more. The time budget and the cancellation hold there as
+    elsewhere.
+  - `frame`, the profile of a camera, does not make it: its reports and its
+    time are those of before. For a small code beside a large one, choose
+    `fast` or `full`.
+  - The order of the report is the same: QR codes first, then the earliest
+    read, and the score judges the first one. A code that only the look reads
+    comes after the QR codes already read. On one photograph of the 38, the
+    small size had read a code before the others, without the proof that the
+    scanner asks for: the look gives it, and that code now comes first.
+  - For a code read only at a small size, the report can now give its outline
+    and its version. `trace.stages` counts the look as a transform of `direct`
+    (spec/07 property 2).
 
 ### Changed
 

@@ -697,7 +697,6 @@ impl ReadStore {
     /// (Whether anything outside the QR Codes is left to read at all,
     /// 07-pipeline property 8, also counts the grids rqrr measured in the
     /// attempt it asks for.)
-    #[cfg(feature = "engine-rxing")]
     pub(crate) fn qr_regions(&self) -> Vec<MatrixRegion> {
         let mut regions = Vec::new();
         for read in self.accepted() {
@@ -713,6 +712,24 @@ impl ReadStore {
             }
         }
         regions
+    }
+
+    /// Whether an engine read of the QR family stands that the acceptance
+    /// admits.
+    pub(crate) fn reads_a_qr_code(&self) -> bool {
+        self.accepted()
+            .iter()
+            .any(|read| read.by_engine() && read.symbology.is_qr_family())
+    }
+
+    /// Whether each content `before` publishes is still published: its
+    /// symbology, with an account that agrees.
+    pub(crate) fn publishes_all_of(&self, before: &Self) -> bool {
+        let now = self.reconcile();
+        before.reconcile().iter().all(|own| {
+            now.iter()
+                .any(|d| d.symbology == own.symbology && d.key.agrees(&own.key))
+        })
     }
 
     /// Whether refused streams past every record closed the walk: its
@@ -2627,6 +2644,22 @@ mod tests {
                 "{refusal:?}"
             );
         }
+    }
+
+    #[test]
+    fn a_store_publishes_all_of_another_while_each_content_stands() {
+        let before = store([read(0, b"abc", NoEci, X, L)], &[]);
+        assert!(before.publishes_all_of(&before));
+        // another content, or another reader of the same one, takes nothing
+        let mut more = before.clone();
+        more.collect(read(1, b"def", NoEci, X, L));
+        more.collect(margin(parsed(read(1, b"abc", NoEci, Q, L)), 2));
+        assert!(more.publishes_all_of(&before));
+        assert!(!before.publishes_all_of(&more), "a content is missing");
+        // a word past the reserve refuses the content the first read gave
+        let mut less = before.clone();
+        less.collect(margin(parsed(read(1, b"abc", NoEci, Q, L)), -1));
+        assert!(!less.publishes_all_of(&before));
     }
 
     #[test]

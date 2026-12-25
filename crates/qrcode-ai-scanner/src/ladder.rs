@@ -114,7 +114,9 @@ pub struct ScanConfig {
     /// where the walk ends without a matrix code, a smaller copy for the QR
     /// family alone (the `small` stage, spec/07 property 9).
     pub pyramid: bool,
-    /// S2 — decode the full-resolution luma.
+    /// S2 — decode the full-resolution luma; then, in a walk that goes on
+    /// past this stage (`enhance` or `deep`), once more around the QR Codes
+    /// already read, for a small one beside a large one (spec/07 property 2).
     pub direct: bool,
     /// S3 — enhance set: otsu · invert · contrast · R/G/B channels.
     pub enhance: bool,
@@ -174,9 +176,10 @@ pub struct ScanConfig {
     /// them names those: no reader of another symbology runs in any stage,
     /// and the stages that exist for the others are not planned — the
     /// native-resolution completion after a QR pyramid read when no listed
-    /// symbology is outside the QR family, the deep stage and the small copy
-    /// when none is inside it. A listed symbology is read by the same readers,
-    /// judged and reported as in an unrestricted scan, with the one difference
+    /// symbology is outside the QR family, the look around the codes already
+    /// read, the deep stage and the small copy when none is inside it. A
+    /// listed symbology is read by the same readers, judged and reported as
+    /// in an unrestricted scan, with the one difference
     /// that fewer readers imply: an unrestricted scan sets each symbol it
     /// reads aside and reads again around it, so a symbol that shares its
     /// rows with one of an unlisted symbology (two linear codes side by
@@ -1543,7 +1546,6 @@ impl Run<'_> {
     /// of one value hold no transition, so no reader reads a symbol out of
     /// them: whatever another family would read in `img` lies over a
     /// QR-family symbol or within one module of its edge.
-    #[cfg(feature = "engine-rxing")]
     fn nothing_but_qr_codes(&self, img: &LumaImage, rqrr: &engine::EngineOutcome) -> bool {
         let dims = (img.width(), img.height());
         let admitted = self
@@ -1658,6 +1660,73 @@ impl Run<'_> {
             detections_found: found_total,
         });
         Ok(stop)
+    }
+
+    /// The measured places of the QR Codes the walk has read, on the plane
+    /// `work`.
+    fn known_places(&self, work: &LumaImage) -> Vec<[Point; 4]> {
+        let size = (work.width(), work.height());
+        self.store
+            .qr_regions()
+            .iter()
+            .map(|region| rescaled(region.corners, self.orig, size))
+            .collect()
+    }
+
+    /// Read the working plane once more for the QR family (`qr_family`;
+    /// `None` where the walk plans no such pass), around the codes the walk
+    /// has read, `least` of them or more: each is painted over, as in the
+    /// completion of the other families. The last transform of the direct
+    /// stage (07-pipeline property 2), not run where the page holds nothing
+    /// but those codes.
+    ///
+    /// It adds codes, and copies of a code already read. It takes none away:
+    /// a code the walk read at a smaller size without measuring its place is
+    /// not painted over, and this pass can read it again with a margin the
+    /// acceptance refuses. The reads are then what they were before it.
+    fn look_around(
+        &mut self,
+        luma: &LumaImage,
+        qr_family: Option<engine::FormatFilter>,
+        least: usize,
+        stages: &mut Vec<StageTrace>,
+    ) -> Result<()> {
+        let Some(qr_family) = qr_family else {
+            return Ok(());
+        };
+        let known = self.known_places(luma);
+        // a code read at a place no reader measured is one too
+        let codes = known.len().max(usize::from(self.store.reads_a_qr_code()));
+        if codes < least || self.nothing_but_qr_codes(luma, &engine::EngineOutcome::default()) {
+            return Ok(());
+        }
+        let before = self.store.clone();
+        let candidates = self.rescue_candidates.len();
+        let mut look = Vec::new();
+        self.stage(
+            "direct",
+            vec![Attempt::plain(|| exclude_matrix_regions(luma, &known))],
+            qr_family,
+            &mut look,
+        )?;
+        // what S5 and the end of the walk re-derive stays the walk's own
+        self.rescue_candidates.truncate(candidates);
+        if !self.store.publishes_all_of(&before) {
+            self.store = before;
+        }
+        match stages.last_mut() {
+            Some(direct) if direct.stage == "direct" => {
+                for pass in look {
+                    direct.transforms_tried += pass.transforms_tried;
+                    direct.ms += pass.ms;
+                    direct.detections_found = direct
+                        .detections_found
+                        .saturating_add(pass.detections_found);
+                }
+            }
+            _ => stages.append(&mut look),
+        }
+        Ok(())
     }
 
     /// Read the small copy of `work`, [`SMALL_SIDE`] pixels at most, for the
@@ -1842,7 +1911,6 @@ fn narrowed(filter: engine::FormatFilter) -> Option<Option<engine::RxingPass>> {
 
 /// The most modules along a side of a QR-family symbol: a version 40 QR
 /// Code's 177 (an rMQR has at most 139 along its long side, a Micro QR 17).
-#[cfg(feature = "engine-rxing")]
 const MOST_MODULES: u16 = 177;
 
 /// The QR-family symbol measured at `region` and how far past it one of
@@ -1851,7 +1919,6 @@ const MOST_MODULES: u16 = 177;
 /// and their mean side over [`MOST_MODULES`] — never more than one of its
 /// mean modules, whatever the symbol (under perspective, a module along the
 /// far edge is smaller than the mean).
-#[cfg(feature = "engine-rxing")]
 fn grown(region: engine::MatrixRegion) -> ([Point; 4], f32) {
     let (corners, modules) = region.grid.map_or((region.corners, MOST_MODULES), |grid| {
         (grid.outer, grid.modules)
@@ -1861,7 +1928,6 @@ fn grown(region: engine::MatrixRegion) -> ([Point; 4], f32) {
 
 /// The grid rqrr located at `candidate` by format information that reads:
 /// its corners, and its 17 + 4 × version modules along a side.
-#[cfg(feature = "engine-rxing")]
 fn located_region(candidate: &crate::rescue::RescueCandidate) -> engine::MatrixRegion {
     let modules = 17 + 4 * usize::from(candidate.version);
     engine::MatrixRegion {
@@ -1871,7 +1937,6 @@ fn located_region(candidate: &crate::rescue::RescueCandidate) -> engine::MatrixR
 }
 
 /// The mean length of the four sides of `quad`.
-#[cfg(feature = "engine-rxing")]
 fn mean_side(quad: [Point; 4]) -> f32 {
     (0..4)
         .map(|i| {
@@ -1887,7 +1952,6 @@ fn mean_side(quad: [Point; 4]) -> f32 {
 /// outward by its distance: a centre is inside when it is no farther than
 /// that outside each of the quad's four sides. A region that is no convex
 /// quad of finite points, or whose distance is not finite, holds no pixel.
-#[cfg(feature = "engine-rxing")]
 fn flat_outside(img: &LumaImage, regions: &[([Point; 4], f32)]) -> bool {
     let width = img.width() as usize;
     let sides: Vec<[[f32; 3]; 4]> = regions
@@ -1924,7 +1988,6 @@ fn flat_outside(img: &LumaImage, regions: &[([Point; 4], f32)]) -> bool {
 /// The four sides of a convex quad grown by `grown`, each as `[a, b, c]`: a
 /// point (x, y) is inside when `a·x + b·y + c ≥ 0` for each. `None` for a
 /// quad that is not convex, a point or a distance that is not finite.
-#[cfg(feature = "engine-rxing")]
 fn half_planes(quad: [Point; 4], grown: f32) -> Option<[[f32; 3]; 4]> {
     if !grown.is_finite() {
         return None;
@@ -1956,7 +2019,6 @@ fn half_planes(quad: [Point; 4], grown: f32) -> Option<[[f32; 3]; 4]> {
 
 /// The pixels of the row at `centre` whose centres are inside `planes`
 /// ([`half_planes`]), as `start..end` within `0..width`, empty when none is.
-#[cfg(feature = "engine-rxing")]
 #[expect(
     clippy::cast_precision_loss,
     clippy::cast_possible_truncation,
@@ -1982,11 +2044,10 @@ fn row_span(planes: &[[f32; 3]; 4], centre: f32, width: usize) -> (usize, usize)
     (start, end.max(start))
 }
 
-/// The non-QR completion searches outside already decoded QR symbols.
+/// The passes around the codes a walk has read search outside those symbols.
 /// Preserve every pixel outside the actual convex footprint: its bounding
 /// rectangle could also contain a genuine adjacent barcode. This plane is
 /// never used to measure or score the original symbols.
-#[cfg(feature = "engine-rxing")]
 #[expect(
     clippy::cast_precision_loss,
     clippy::cast_possible_truncation,
@@ -2081,6 +2142,15 @@ impl StageFormats {
         }
     }
 
+    /// What the look around the codes already read ([`Run::look_around`]) is
+    /// read for. It belongs to the direct stage of a walk that goes on past
+    /// it. A camera's walk (`frame`) ends there: its next picture is the
+    /// second look, and a person waits for each one.
+    fn look_around(&self, config: &ScanConfig) -> Option<engine::FormatFilter> {
+        self.qr_family
+            .filter(|_| config.direct && (config.enhance || config.deep))
+    }
+
     /// What the small copy ([`Run::small_copy`]) is read for, on a working
     /// plane whose longest side is `longest`. It belongs to the pyramid: one
     /// switch for both, and none where the pyramid's own copy, or the plane,
@@ -2161,27 +2231,24 @@ pub(crate) fn run_seeded(
                         .iter()
                         .any(|d| d.symbology.is_qr_family() || crate::retail::completes(d, config))
                 {
-                    let regions = run.store.qr_regions();
-                    let original = run.orig;
+                    let known = run.known_places(luma);
                     let _ = run.stage(
                         "direct",
-                        vec![Attempt::plain(move || {
-                            let work = (luma.width(), luma.height());
-                            let regions: Vec<_> = regions
-                                .iter()
-                                .map(|region| rescaled(region.corners, original, work))
-                                .collect();
-                            exclude_matrix_regions(luma, &regions)
-                        })],
+                        vec![Attempt::plain(|| exclude_matrix_regions(luma, &known))],
                         non_qr,
                         &mut stages,
                     )?;
+                }
+                // the downscale loses a small QR Code beside a large one the
+                // same way
+                if !stop {
+                    run.look_around(luma, reads.look_around(config), 1, &mut stages)?;
                 }
                 break 'ladder;
             }
         }
 
-        // S2 — direct full resolution.
+        // S2 — direct full resolution, and once more around the codes read.
         if config.direct && run.admit() {
             let stop = run.stage(
                 "direct",
@@ -2190,6 +2257,13 @@ pub(crate) fn run_seeded(
                 &mut stages,
             )?;
             if stop || run.store.settled() {
+                // This pass saw the whole page at its size: what it can have
+                // missed is a neighbor of a code it read, where it goes on in
+                // straight cuts beside each one. Two codes read say that the
+                // page may hold more of them.
+                if !stop {
+                    run.look_around(luma, reads.look_around(config), 2, &mut stages)?;
+                }
                 break 'ladder;
             }
         }
@@ -4499,6 +4573,107 @@ mod ladder_mutant_kills {
     }
 
     #[test]
+    fn a_look_around_never_takes_back_what_the_walk_published() {
+        // v1-L with three corrupted codewords: read, its word is one error
+        // past the reserve and the acceptance refuses the content. The walk
+        // has read it before, at a size that measured neither its margin nor
+        // its place
+        let data =
+            crate::rescue::test_symbols::stream("0100 00000011 01100001 01100010 01100011 0000");
+        let page = crate::rescue::test_symbols::from_corrupted_codewords(
+            qrcode::Version::Normal(1),
+            qrcode::EcLevel::L,
+            &data,
+            &[0, 2, 4],
+        );
+        let dims = (page.width(), page.height());
+        let cancel = CancelToken::new();
+        let read_before = || {
+            let mut run = fresh_run(&cancel, dims);
+            let rank = Rank {
+                attempt: run.next_attempt(),
+                ..Rank::default()
+            };
+            let key = ContentKey {
+                raw: b"abc".to_vec(),
+                eci: EciEvidence::NoEci,
+                fnc1: Fnc1::None,
+            };
+            let engine = Some(EngineKind::Rxing);
+            run.store
+                .collect(Read::new(Symbology::QrCode, key, engine, rank));
+            run
+        };
+        let texts = |run: &Run<'_>| -> Vec<String> {
+            let merged = run.published(&page).merged;
+            merged.into_iter().map(|d| d.text).collect()
+        };
+        let family = engine::FormatFilter::QrFamily;
+
+        // the pass on its own withdraws it
+        let mut run = read_before();
+        assert_eq!(texts(&run), ["abc"]);
+        let pass = vec![Attempt::plain(|| page.clone())];
+        run.stage("direct", pass, family, &mut Vec::new()).unwrap();
+        assert_eq!(texts(&run), Vec::<String>::new());
+
+        // the look keeps it, and leaves nothing to the end of the walk
+        let mut run = read_before();
+        let mut stages = Vec::new();
+        run.look_around(&page, Some(family), 1, &mut stages)
+            .unwrap();
+        assert_eq!(texts(&run), ["abc"]);
+        assert!(run.rescue_candidates.is_empty());
+        assert_eq!(stages[0].transforms_tried, 1);
+        assert!(stages[0].detections_found > 0, "{stages:?}");
+    }
+
+    #[test]
+    fn a_look_around_follows_the_deadline_and_the_cancellation() {
+        let code = crate::rescue::test_symbols::from_segments(
+            qrcode::Version::Normal(2),
+            qrcode::EcLevel::L,
+            |b| b.push_byte_data(b"https://qrc-ai.com/v2l"),
+        );
+        let dims = (code.width(), code.height());
+        let family = Some(engine::FormatFilter::QrFamily);
+        // a planned unit like any other: past the deadline it does not run,
+        // and the walk says that it was cut
+        let cancel = CancelToken::new();
+        let mut run = late_run(&cancel, dims);
+        let mut stages = Vec::new();
+        run.look_around(&code, family, 0, &mut stages).unwrap();
+        assert_eq!((stages.len(), stages[0].transforms_tried), (1, 0));
+        assert!(run.cut && !run.store.found());
+        // in time it reads, and the direct stage counts its work and its time
+        let mut run = fresh_run(&cancel, dims);
+        let mut stages = vec![StageTrace {
+            stage: "direct".to_owned(),
+            transforms_tried: 1,
+            ms: 1_000_000.0,
+            detections_found: 1,
+        }];
+        let started = Instant::now();
+        run.look_around(&code, family, 0, &mut stages).unwrap();
+        let most = 1_000_000.0 + started.elapsed().as_secs_f64() * 1_000.0;
+        assert!(!run.cut && run.store.found());
+        assert_eq!((stages.len(), stages[0].transforms_tried), (1, 2));
+        assert!(stages[0].detections_found > 1, "{stages:?}");
+        assert!(
+            (1_000_000.0..=most).contains(&stages[0].ms),
+            "{stages:?}, {most} ms at most"
+        );
+        // with fewer codes read than it asks for, it is not planned at all
+        let mut run = late_run(&cancel, dims);
+        run.look_around(&code, family, 1, &mut Vec::new()).unwrap();
+        assert!(!run.cut);
+        // and once cancelled, the walk ends there
+        cancel.cancel();
+        let ended = fresh_run(&cancel, dims).look_around(&code, family, 0, &mut Vec::new());
+        assert!(matches!(ended, Err(ScanError::Cancelled)), "{ended:?}");
+    }
+
+    #[test]
     fn ladder_completes_linear_reads_after_pyramid_qr_then_stops() {
         // A successful QR thumbnail still requires the enabled linear-only
         // direct pass, then ends the walk without artistic QR recovery.
@@ -6425,9 +6600,39 @@ mod qr_codes_alone {
         data[(side * side - 1) as usize] = 254;
         let luma = LumaImage::new(data, side, side);
         let (passes, published, stages) = walked(&luma, &[]);
-        assert_eq!(passes, [Whole(F::All), Whole(F::NonQr)]);
+        // the other families, then the QR family, around the code
+        assert_eq!(passes, [Whole(F::All), Whole(F::NonQr), Whole(F::QrFamily)]);
         assert_eq!(published, [(Symbology::QrCode, url.to_owned())]);
         assert_eq!(stages, ["pyramid", "direct"]);
+    }
+
+    #[test]
+    fn two_qr_codes_read_at_full_size_are_looked_around_and_one_is_not() {
+        let urls = ["https://qrcode-ai.com/one", "https://qrcode-ai.com/two"];
+        // under the pyramid's size, so that the direct stage reads first
+        let codes = urls.map(|url| qr_code(url, 4));
+        let (side, width) = (codes[0].width() as usize, 2 * codes[0].width() as usize);
+        assert!(width <= 512);
+        for shown in [1, 2] {
+            let mut data = vec![255; width * side];
+            for (n, code) in codes.iter().take(shown).enumerate() {
+                for (row, line) in code.data().chunks(side).enumerate() {
+                    let at = row * width + n * side;
+                    data[at..at + side].copy_from_slice(line);
+                }
+            }
+            // one pixel of the margin, a step darker: the page holds
+            // something else than the codes
+            data[width * side - 1] = 254;
+            let page = LumaImage::new(data, 2 * codes[0].width(), codes[0].height());
+            let (passes, mut published, stages) = walked(&page, &[]);
+            let expected = [Whole(F::All), Whole(F::QrFamily)];
+            assert_eq!(passes, expected[..shown], "{shown} shown");
+            published.sort_by(|a, b| a.1.cmp(&b.1));
+            let read: Vec<&str> = published.iter().map(|(_, text)| text.as_str()).collect();
+            assert_eq!(read, urls[..shown]);
+            assert_eq!(stages, ["direct"]);
+        }
     }
 
     #[test]

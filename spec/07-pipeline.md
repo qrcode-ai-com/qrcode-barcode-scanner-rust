@@ -10,7 +10,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
     picture with transparency, BT.709 weights for an opaque picture file
   → cap to max_engine_side (engines never see larger; corners rescale back)
   → S1 pyramid   ≤512px downscale (cheapest, often best on artistic)
-  → S2 direct    full-resolution luma
+  → S2 direct    full-resolution luma, and once more around the QR Codes
+                 already read (`full` and `fast`, property 2)
   → S3 enhance   otsu · invert · contrast stretch · R/G/B channel planes
   → S4 deep      15 rungs (12 contrast boosts + 3 morphological closes)
                  + size × stretch × {otsu, invert} grid
@@ -57,35 +58,58 @@ Normative properties:
    pyramid reads a GS1 Data Matrix pays that time. A pyramid that reads
    only linear symbols keeps the loss under the option too: an EAN-13 read
    alone still leaves a DataBar beside it unreported.
-   The pyramid's reads and those of the complementary pass enter the same
-   content reconciliation; the completion uses the
-   existing `direct` trace stage, and runs no reader where property 8
-   finds pixels of one value outside the QR Codes. Only during this
-   complementary pass, the
-   measured convex regions of already admitted QR reads are masked on its
-   cloned work plane, so their module texture cannot become a neighboring
-   non-QR detection (at most 16 regions per content, 256 in all). The
-   regions require four points measured by a reader; reconstructed
-   finder-center quadrilaterals are excluded. The original plane
-   and scoring input stay unchanged. The ladder then stops, unless among
-   the reads collected so far (refused and withheld reads excluded) there
-   is a QR Code read and every QR Code read only signals an ECI it could
-   not locate: then the later enabled stages run, within the budget, so
-   that a stage can parse the symbol and locate its declarations. A QR Code
-   read that a grid the scanner re-derived contains, with a matching
+
+   **The look around the codes already read.** The downscale loses a small
+   QR Code beside a large one the same way. A walk that goes on past the
+   direct stage (`enhance` or `deep` on: `full` and `fast`) therefore reads
+   the working plane once more, for the QR-family symbologies the scan looks
+   for and no other, with the measured regions of the QR Codes it has read
+   masked as below. It is the last transform of the `direct` stage. It runs
+   in two cases: after a pyramid that read a QR-family symbol, behind the
+   non-QR pass above; and after a direct stage that read two QR-family
+   symbols or more at places a reader measured, because the general engine
+   goes on beside each symbol it read in straight cuts, and a cut can run
+   through a neighbor. It does not run where every pixel outside the known
+   QR Codes has one value (property 8): a code alone on a plain background
+   pays nothing for it. It only adds: a content the walk had not read,
+   another copy of one it had, or what the full size tells of a code read at
+   a place no reader measured (its outline, its version, a second engine).
+   Where a content published before it would no longer be published after it
+   (a code read at the pyramid's size, read again past its correction
+   reserve), the walk keeps the reads it had before it. The `frame` profile
+   ends at the direct stage and has no such pass: a small QR Code beside one
+   its pyramid read stays unreported there, a known loss, because the pass
+   would take the milliseconds of the next picture. The report of a scan
+   that made the pass is in the example `small-beside-large.json`.
+
+   The pyramid's reads and those of these two passes enter the same content
+   reconciliation; both use the existing `direct` trace stage, and run no
+   reader where property 8 finds pixels of one value outside the QR Codes.
+   Only during these passes, the measured convex regions of already admitted
+   QR reads are masked on their cloned work plane, so their module texture
+   cannot become a neighboring detection (at most 16 regions per content,
+   256 in all). The regions require four points measured by a reader;
+   reconstructed finder-center quadrilaterals are excluded. The original
+   plane and scoring input stay unchanged. The ladder then stops, unless
+   among the reads collected so far (refused and withheld reads excluded)
+   there is a QR Code read and every QR Code read only signals an ECI it
+   could not locate: then the later enabled stages run, within the budget,
+   so that a stage can parse the symbol and locate its declarations. A QR
+   Code read that a grid the scanner re-derived contains, with a matching
    account, counts as located. Reads of other symbologies (Micro QR, rMQR
    and retail barcodes included) neither stop nor prolong the walk. A stage
    whose reads the acceptance holds (§ Acceptance) does not end the walk
-   either; held reads do not count for S5's trigger. S5 runs only when
-   S1–S4 published nothing: hits the scanner refused or withheld do not
-   count, so `trace.stages[].detections_found` may be non-zero on a walk
-   that went on (read `detections`, not the counter).
+   either; held reads do not count for S5's trigger. S5 runs only when S1–S4
+   published nothing: hits the scanner refused or withheld do not count, so
+   `trace.stages[].detections_found` may be non-zero on a walk that went on
+   (read `detections`, not the counter).
 
    **Under a `formats` restriction** (02-profiles.md § Formats) every stage
    reads the listed symbologies only, and a stage that exists for the
    others is not planned: the complementary non-QR pass above runs only
-   when a listed symbology is outside the QR family, and S4 and the small
-   copy (property 9) only when one is inside it. The stages keep their order
+   when a listed symbology is outside the QR family, and the look around the
+   codes already read, S4 and the small copy (property 9) only when one is
+   inside it. The stages keep their order
    and their attempts, and the exit rule above reads what the listed readers
    found: a restricted walk can go further than an unrestricted one that
    stopped on a symbology the restriction leaves out.

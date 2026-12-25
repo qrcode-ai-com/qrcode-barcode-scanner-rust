@@ -283,12 +283,32 @@ fn a_present_score_is_budget_independent() {
     }
 }
 
+/// A large code and, beside it, a small one that only the pass at full size
+/// after the pyramid reads.
+fn two_codes() -> Vec<u8> {
+    let mut page = image::GrayImage::from_pixel(1_600, 1_000, image::Luma([255u8]));
+    for (text, module, left, top) in [
+        ("https://qrcode-ai.com/large", 20, 40, 40),
+        ("https://qrcode-ai.com/small", 3, 1_200, 700),
+    ] {
+        let code = qrcode::QrCode::new(text)
+            .unwrap()
+            .render::<image::Luma<u8>>()
+            .module_dimensions(module, module)
+            .build();
+        image::imageops::replace(&mut page, &code, left, top);
+    }
+    png(&image::DynamicImage::ImageLuma8(page))
+}
+
 /// A report that says it is final is the unbounded report: a scene with
-/// nothing to find, a transparent design (its placement envelope), and a
-/// design only the opposite-background walk decodes.
+/// nothing to find, a transparent design (its placement envelope), a design
+/// only the opposite-background walk decodes, and a page of two codes where
+/// a cut can fall between the first and the second.
 #[test]
 fn flag_false_means_final() {
     sweep("blank 64 px", &white_png(64));
     sweep("transparent design", &transparent_qr());
     sweep("opposite-background design", &fallback_design());
+    sweep("two codes", &two_codes());
 }
