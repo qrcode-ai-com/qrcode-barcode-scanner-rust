@@ -1,6 +1,7 @@
 // The file browser route, in a running JupyterLab: right-click the sample in the file browser,
 // choose "Scan for QR codes and barcodes", and check that the panel reads that file (through the
 // Jupyter server's contents API) and lists both codes, first with the default profile, then full.
+// Then the keyboard opens the full report and enters its box.
 //
 //   node file-browser.mjs URL FILE_NAME OUT_JSON [--screenshot PNG] [--channel NAME]
 //   node file-browser.mjs URL FILE_NAME OUT_JSON --state STATE --summary TEXT [--channel NAME]
@@ -74,6 +75,17 @@ try {
     seen.push({ profile: now.profile, state: now.state, summary: now.summary, codes });
     if (now.state !== STATE || !now.summary.startsWith(SUMMARY) || JSON.stringify(codes) !== JSON.stringify(EXPECTED)) failed = true;
     console.log(`${now.profile ?? 'no report'}: ${now.state} · ${codes.join(' · ')} · ${now.summary}`);
+  }
+  if (!flags.state) {
+    // The full report scrolls in its own box: the keyboard opens it, enters it and hears its name.
+    await page.locator('#qrcode-barcode-scanner-panel details > summary').press('Enter');
+    await page.keyboard.press('Tab');
+    const box = await page.evaluate(() => { const { activeElement: node } = document;
+      return [node.id, node.getAttribute('role'), node.getAttribute('aria-label'), node.tabIndex].join(' · '); });
+    console.log(`keyboard: ${box}`);
+    if (box !== "report-json · region · The engine's full report (JSON) · 0") failed = true;
+    await page.keyboard.press('Shift+Tab');
+    await page.keyboard.press('Enter');
   }
   if (flags.screenshot) {
     // A new JupyterLab asks once about its news: answer No, as a person does before a picture.

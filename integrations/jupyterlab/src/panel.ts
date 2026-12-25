@@ -132,6 +132,10 @@ export class ScannerPanel extends Widget {
     this.reportJson = element('pre', '', 'jp-qrscan-mono');
     this.reportJson.id = 'report-json';
     this.reportJson.dataset.scan = '0';
+    // The report scrolls inside its box: every browser lets the keyboard into it, and it has a name.
+    this.reportJson.tabIndex = 0;
+    this.reportJson.setAttribute('role', 'region');
+    this.reportJson.setAttribute('aria-label', "The engine's full report (JSON)");
     this.details.append(element('summary', "The engine's full report (JSON)"), this.reportJson);
     output.append(element('h3', 'Result'), this.result, this.details);
 
