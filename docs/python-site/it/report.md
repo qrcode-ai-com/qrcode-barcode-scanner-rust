@@ -1,5 +1,5 @@
 ---
-english: cd0d0ef3af2b
+english: fbbf69c1a94a
 myst:
   html_meta:
     description: Tutti i campi del rapporto di lettura in Python. Codici trovati, testo esatto e byte, significato, posizione, voto, consigli, passaggi e versioni, con valori reali.
@@ -16,7 +16,7 @@ In Python, ogni lettura di un QR code o di un codice a barre restituisce un semp
 :height: 854
 ```
 
-Installa il lettore e scarica la foto:
+Installa il lettore e scarica l’immagine:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

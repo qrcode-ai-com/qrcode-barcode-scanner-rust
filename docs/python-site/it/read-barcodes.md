@@ -1,5 +1,5 @@
 ---
-english: 4db11454fe6e
+english: f061881165e0
 myst:
   html_meta:
     description: Lettore di codici a barre in Python per EAN-13, UPC-A, Code 128, GS1-128 e ITF-14. Mantieni gli zeri iniziali e ottieni il GTIN, il lotto e il numero di serie.
@@ -16,7 +16,7 @@ Per avere un lettore di codici a barre in Python basta la stessa chiamata, `scan
 :height: 800
 ```
 
-Installa il lettore e scarica la foto:
+Installa il lettore e scarica l’immagine:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

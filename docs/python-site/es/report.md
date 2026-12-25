@@ -1,5 +1,5 @@
 ---
-english: cd0d0ef3af2b
+english: fbbf69c1a94a
 myst:
   html_meta:
     description: Todos los campos del informe de lectura en Python. Códigos encontrados, texto exacto y bytes, significado, posición, nota, consejos, pasos y versiones, con valores reales.
@@ -16,7 +16,7 @@ En Python, cada lectura de un código QR o de barras devuelve un simple `dict` c
 :height: 854
 ```
 
-Instala el lector y descarga la foto:
+Instala el lector y descarga la imagen:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

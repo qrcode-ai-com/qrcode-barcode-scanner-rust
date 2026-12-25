@@ -15,7 +15,7 @@ myst:
 :height: 854
 ```
 
-Install the scanner and download the photo:
+Install the scanner and download the picture:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

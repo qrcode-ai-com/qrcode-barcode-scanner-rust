@@ -1,5 +1,5 @@
 ---
-english: 4db11454fe6e
+english: f061881165e0
 myst:
   html_meta:
     description: Scanner un code-barres EAN-13, UPC-A, Code 128, GS1-128 ou ITF-14 dans une image avec Python. Gardez les zéros du début et obtenez le GTIN, le lot et le numéro de série.
@@ -16,7 +16,7 @@ Pour scanner un code-barres en Python, le même appel `scan()` suffit. Voici une
 :height: 800
 ```
 
-Installez le scanner et téléchargez la photo :
+Installez le scanner et téléchargez l’image :
 
 ```sh
 python -m pip install qrcode-barcode-scanner

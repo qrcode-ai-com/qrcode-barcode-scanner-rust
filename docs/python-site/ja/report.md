@@ -1,5 +1,5 @@
 ---
-english: cd0d0ef3af2b
+english: fbbf69c1a94a
 myst:
   html_meta:
     description: Pythonの読み取りレポートの全項目。見つかったコード、正確な文字列とバイト列、文字列の意味、位置、点数、改善のヒント、処理の記録、バージョンを、実際の値で説明します。
@@ -16,7 +16,7 @@ PythonでのQRコード読み取りの結果は、5つのキーを持つ普通�
 :height: 854
 ```
 
-スキャナーをインストールして、写真をダウンロードします。
+スキャナーをインストールして、画像をダウンロードします。
 
 ```sh
 python -m pip install qrcode-barcode-scanner

@@ -1,5 +1,5 @@
 ---
-english: 0f8ba7de5439
+english: 86e33106ad69
 myst:
   html_meta:
     description: 画像からのQRコード読み取りとバーコード読み取りを、Pythonの関数ひとつで。wheelを1つ入れてscan()を呼ぶだけで、文字列、種類、位置がわかります。システムライブラリは不要です。
@@ -15,7 +15,7 @@ python -m pip install qrcode-barcode-scanner
 
 ## はじめての読み取り
 
-小包の写真をダウンロードします。ラベルには、QRコードとCode 128のバーコードが付いています。
+小包のサンプル画像をダウンロードします。ラベルには、QRコードとCode 128のバーコードが付いています。
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -30,7 +30,7 @@ curl -fsSL -o parcel.jpg \
 :loading: lazy
 ```
 
-写真を読み取ります。
+画像を読み取ります。
 
 ```python
 import qrcode_barcode_scanner as qr
@@ -65,9 +65,9 @@ code128 STOCK-4827
 :loading: lazy
 ```
 
-同じ呼び出しで、写真の中のコードがすべて読み取れます。上の例では、朝市の台にある5種類のコードを一度に読み取りました。この写真は、ダウンロードして試せる5枚の[日本語のテスト用写真](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/ja)のひとつです。
+同じ呼び出しで、画像の中のコードがすべて読み取れます。上の例では、朝市の台にある5種類のコードを一度に読み取りました。この画像は、ダウンロードして試せる5枚の[日本語のテスト用画像](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/ja)のひとつです。
 
-インストールせずに試すなら、[Google Colabの日本語ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)を開いてください。この5枚の写真のあとに、自分の画像も読み取れます。
+インストールせずに試すなら、[Google Colabの日本語ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)を開いてください。この5枚の画像のあとに、自分の画像も読み取れます。
 
 コードのない画像はエラーになりません。`report["detections"]`が空のリストになるだけです。画像にコードが見えているのに空になるときは、[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)をご覧ください。
 

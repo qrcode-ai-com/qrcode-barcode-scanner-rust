@@ -1,5 +1,5 @@
 ---
-english: fe4135b542fc
+english: a67399cb49cf
 myst:
   html_meta:
     description: Scansiona un QR code con Python da un’immagine, senza connessione. Ottieni il testo, il nome e la password di un Wi-Fi e i quattro angoli del codice in pixel.
@@ -16,7 +16,7 @@ Per scansionare un QR code con Python, passa i byte di un file PNG, JPEG, WebP o
 :height: 800
 ```
 
-Installa il lettore e scarica la foto:
+Installa il lettore e scarica l’immagine:
 
 ```sh
 python -m pip install qrcode-barcode-scanner
@@ -99,7 +99,7 @@ Gli altri tipi sono `url`, `email`, `sms`, `tel`, `geo`, `me_card`, `v_card`, `v
 :loading: lazy
 ```
 
-Ogni copia stampata di un codice è una voce di `occurrences`, con i punti in pixel dell’immagine originale. La prossima foto mostra un badge e una scatola con lo stesso QR code, e un codice a barre Code 128 sulla scatola.
+Ogni copia stampata di un codice è una voce di `occurrences`, con i punti in pixel dell’immagine originale. La prossima immagine mostra un badge e una scatola con lo stesso QR code, e un codice a barre Code 128 sulla scatola.
 
 ```{image} ../images/photo-badge-and-box.webp
 :alt: Un badge viola e una scatola di benvenuto arancione su un tavolo lilla. Tutti e due portano lo stesso QR code, e la scatola ha anche un codice a barre Code 128
@@ -166,7 +166,7 @@ with open("wifi-card.jpg", "rb") as image:
 WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 ```
 
-Se nell’immagine il codice c’è davvero, controlla tre cose. Il margine vuoto intorno al codice deve essere nell’immagine. Il codice deve essere nitido alla dimensione a cui lo invii. E la lettura deve essere arrivata in fondo: quando `report["trace"]["budget_exhausted"]` vale `True`, leggi di nuovo con `budget_ms=0`. Otto cause sono spiegate con le foto in [perché un QR code o un codice a barre non si legge](https://qrcode-ai-com.github.io/it/qr-code-non-funziona/).
+Se nell’immagine il codice c’è davvero, controlla tre cose. Il margine vuoto intorno al codice deve essere nell’immagine. Il codice deve essere nitido alla dimensione a cui lo invii. E la lettura deve essere arrivata in fondo: quando `report["trace"]["budget_exhausted"]` vale `True`, leggi di nuovo con `budget_ms=0`. Otto cause sono spiegate con immagini in [perché un QR code o un codice a barre non si legge](https://qrcode-ai-com.github.io/it/qr-code-non-funziona/).
 
 ## Preparare un codice di prova
 

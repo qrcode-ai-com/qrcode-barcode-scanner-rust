@@ -16,7 +16,7 @@ python -m pip install qrcode-barcode-scanner
 
 ## Your first scan
 
-Download a photo of a parcel, whose label holds a QR code and a Code 128 barcode:
+Download a sample picture of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
 curl -fsSL -o parcel.jpg \

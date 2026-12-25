@@ -6,7 +6,7 @@ myst:
 
 # Scan a Pillow image or camera frame in Python
 
-When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the photo of a parcel with [Pillow](https://pypi.org/project/pillow/).
+When the image is already in memory, pass its pixels to `scan_frame()`. It takes RGBA bytes, a width and a height, and returns the same report as `scan()`. This example opens the sample picture of a parcel with [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} _static/parcel.webp
 :alt: A yellow parcel on a yellow desk, its shipping label showing a blue QR code and a wide Code 128 barcode, beside an open box of lemons
@@ -15,7 +15,7 @@ When the image is already in memory, pass its pixels to `scan_frame()`. It takes
 :height: 854
 ```
 
-Install both packages and download the photo:
+Install both packages and download the picture:
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow

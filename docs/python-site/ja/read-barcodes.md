@@ -1,5 +1,5 @@
 ---
-english: 4db11454fe6e
+english: f061881165e0
 myst:
   html_meta:
     description: Pythonをバーコードリーダーに。画像からEAN-13（JAN）、UPC-A、Code 128、GS1-128、ITF-14を読み取り、先頭のゼロを残したまま、GTIN、ロット番号、シリアル番号を取り出せます。
@@ -16,7 +16,7 @@ Pythonのバーコードリーダーとしても、使うのは同じ`scan()`で
 :height: 800
 ```
 
-スキャナーをインストールして、写真をダウンロードします。
+スキャナーをインストールして、画像をダウンロードします。
 
 ```sh
 python -m pip install qrcode-barcode-scanner

@@ -1,5 +1,5 @@
 ---
-english: 7be3c7e0caf4
+english: 737bd767a68f
 myst:
   html_meta:
     description: Scanner une image Pillow, un tableau NumPy ou l’image d’une caméra en Python. Les QR codes et les codes-barres se lisent dans les pixels RGBA, sans fichier temporaire.
@@ -7,7 +7,7 @@ myst:
 
 # Scanner une image Pillow ou une caméra en Python
 
-Pour scanner en Python une image déjà en mémoire, passez ses pixels à `scan_frame()`. La fonction prend des octets RGBA, une largeur et une hauteur, et renvoie le même rapport que `scan()`. Cet exemple ouvre la photo d’un colis avec [Pillow](https://pypi.org/project/pillow/).
+Pour scanner en Python une image déjà en mémoire, passez ses pixels à `scan_frame()`. La fonction prend des octets RGBA, une largeur et une hauteur, et renvoie le même rapport que `scan()`. Cet exemple ouvre l’image d’exemple d’un colis avec [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} images/parcel.webp
 :alt: Un colis vert sur une table en bois vert. Son étiquette porte un QR code vert foncé et un large code-barres Code 128, au milieu de poires, de noix et d’un sécateur rouge
@@ -16,7 +16,7 @@ Pour scanner en Python une image déjà en mémoire, passez ses pixels à `scan_
 :height: 854
 ```
 
-Installez les deux paquets et téléchargez la photo :
+Installez les deux paquets et téléchargez l’image :
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow

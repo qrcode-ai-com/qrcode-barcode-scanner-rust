@@ -1,5 +1,5 @@
 ---
-english: 0f8ba7de5439
+english: 86e33106ad69
 myst:
   html_meta:
     description: Leitor de QR Code e de código de barras para Python. Instale um wheel, chame scan() com uma imagem e receba o texto, o formato e a posição de cada código.
@@ -15,7 +15,7 @@ python -m pip install qrcode-barcode-scanner
 
 ## Sua primeira leitura
 
-Baixe a foto de uma encomenda. A etiqueta traz um QR Code e um código de barras Code 128:
+Baixe a imagem de exemplo de uma encomenda. A etiqueta traz um QR Code e um código de barras Code 128:
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -30,7 +30,7 @@ curl -fsSL -o parcel.jpg \
 :loading: lazy
 ```
 
-Depois, leia a foto:
+Depois, leia a imagem:
 
 ```python
 import qrcode_barcode_scanner as qr
@@ -65,9 +65,9 @@ code128 STOCK-4827
 :loading: lazy
 ```
 
-A mesma chamada lê todos os códigos de uma foto: aqui, cinco formatos em uma mesa de feira, entre maracujás e quiabos. É uma das cinco [fotos de teste em português](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/pt-br) que você pode baixar e ler.
+A mesma chamada lê todos os códigos de uma imagem: aqui, cinco formatos em uma mesa de feira, entre maracujás e quiabos. É uma das cinco [imagens de teste em português](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/pt-br) que você pode baixar e ler.
 
-Para testar sem instalar nada, abra o [notebook em português no Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.pt-BR.ipynb): ele lê estas fotos e depois a sua.
+Para testar sem instalar nada, abra o [notebook em português no Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.pt-BR.ipynb): ele lê estas imagens e depois a sua.
 
 Uma imagem sem código não é um erro: `report["detections"]` é uma lista vazia. Se mesmo assim você vê um código na imagem, consulte [por que um QR Code ou código de barras não é lido](https://qrcode-ai-com.github.io/pt-br/celular-nao-le-qr-code/).
 

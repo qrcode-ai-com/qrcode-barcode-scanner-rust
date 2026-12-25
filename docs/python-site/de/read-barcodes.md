@@ -1,5 +1,5 @@
 ---
-english: 4db11454fe6e
+english: f061881165e0
 myst:
   html_meta:
     description: Barcode-Scanner in Python für EAN-13, UPC-A, Code 128, GS1-128 und ITF-14. Führende Nullen bleiben erhalten, dazu GTIN, Charge und Seriennummer.
@@ -16,7 +16,7 @@ Auch als Barcode-Scanner in Python nutzt du denselben Aufruf, `scan()`. Hier lie
 :height: 800
 ```
 
-Installiere den Scanner und lade das Foto herunter:
+Installiere den Scanner und lade das Bild herunter:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

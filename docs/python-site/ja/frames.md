@@ -1,5 +1,5 @@
 ---
-english: 7be3c7e0caf4
+english: 737bd767a68f
 myst:
   html_meta:
     description: Pillowの画像、NumPyの配列、カメラの映像から、PythonでQRコードとバーコードを読み取る方法。RGBAのピクセルをそのまま渡すので、一時ファイルは要りません。
@@ -7,7 +7,7 @@ myst:
 
 # Pythonでカメラの映像やPillowの画像を読み取る
 
-画像がすでにメモリにあるときは、PythonでのQRコード読み取りに`scan_frame()`を使い、ピクセルをそのまま渡します。RGBAのバイト列、幅、高さを受け取り、`scan()`と同じレポートを返します。この例では、小包の写真を[Pillow](https://pypi.org/project/pillow/)で開きます。
+画像がすでにメモリにあるときは、PythonでのQRコード読み取りに`scan_frame()`を使い、ピクセルをそのまま渡します。RGBAのバイト列、幅、高さを受け取り、`scan()`と同じレポートを返します。この例では、小包のサンプル画像を[Pillow](https://pypi.org/project/pillow/)で開きます。
 
 ```{image} images/parcel.webp
 :alt: 藍色の布の上のクラフト紙色の箱。ラベルには紺色のQRコードと横長のCode 128バーコードがあり、まわりには柚子と煎茶
@@ -16,7 +16,7 @@ myst:
 :height: 854
 ```
 
-2つのパッケージをインストールして、写真をダウンロードします。
+2つのパッケージをインストールして、画像をダウンロードします。
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow

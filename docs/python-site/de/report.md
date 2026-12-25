@@ -1,5 +1,5 @@
 ---
-english: cd0d0ef3af2b
+english: fbbf69c1a94a
 myst:
   html_meta:
     description: Alle Felder des Scan-Berichts in Python. Gefundene Codes, genauer Text und Bytes, Bedeutung, Position, Note, Hinweise, Ablauf und Versionen, mit echten Werten.
@@ -16,7 +16,7 @@ Wenn du in Python einen QR-Code oder Barcode scannst, bekommst du ein einfaches 
 :height: 854
 ```
 
-Installiere den Scanner und lade das Foto herunter:
+Installiere den Scanner und lade das Bild herunter:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

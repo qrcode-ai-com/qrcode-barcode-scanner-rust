@@ -1,5 +1,5 @@
 ---
-english: 0f8ba7de5439
+english: 86e33106ad69
 myst:
   html_meta:
     description: Un scanner QR code et codes-barres pour Python. Installez un wheel, appelez scan() sur une image, et lisez le texte, le format et la position de chaque code.
@@ -15,7 +15,7 @@ python -m pip install qrcode-barcode-scanner
 
 ## Votre premier scan
 
-Téléchargez la photo d’un colis, dont l’étiquette porte un QR code et un code-barres Code 128 :
+Téléchargez l’image d’exemple d’un colis, dont l’étiquette porte un QR code et un code-barres Code 128 :
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -65,9 +65,9 @@ code128 STOCK-4827
 :loading: lazy
 ```
 
-Le même appel lit tous les codes d’une photo : ici, cinq formats sur une table de marché, entre les abricots et le thym. C’est l’une des cinq [photos d’essai en français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/fr) que vous pouvez télécharger et scanner.
+Le même appel lit tous les codes d’une image : ici, cinq formats sur une table de marché, entre les abricots et le thym. C’est l’une des cinq [images d’essai en français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/fr) que vous pouvez télécharger et scanner.
 
-Pour essayer sans rien installer, ouvrez le [notebook en français dans Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.fr.ipynb) : il lit ces photos, puis la vôtre.
+Pour essayer sans rien installer, ouvrez le [notebook en français dans Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.fr.ipynb) : il lit ces images, puis la vôtre.
 
 Une image sans code n’est pas une erreur : `report["detections"]` est une liste vide. Si vous voyez pourtant un code dans l’image, lisez [pourquoi un QR code ou un code-barres ne se scanne pas](https://qrcode-ai-com.github.io/fr/qr-code-ne-fonctionne-pas/).
 

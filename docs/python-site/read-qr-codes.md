@@ -15,7 +15,7 @@ Pass the bytes of a PNG, JPEG, WebP or GIF file to `scan()`. This sample is the 
 :height: 800
 ```
 
-Install the scanner and download the photo:
+Install the scanner and download the picture:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

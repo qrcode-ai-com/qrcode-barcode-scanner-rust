@@ -63,7 +63,7 @@ By default an image may have 10,000 pixels on a side and 64 million pixels in al
 :loading: lazy
 ```
 
-This photo has 1,500 pixels on its long side, more than the limit set below:
+This picture has 1,500 pixels on its long side, more than the limit set below:
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -106,7 +106,7 @@ A `full` scan stops after 4000 ms, `fast` after 800 ms and `frame` after 80 ms. 
 :loading: lazy
 ```
 
-An EAN or UPC barcode cut close to its bars is not read, at any size. It needs a white margin about 4 bars of the thinnest kind wide on each side, and 7 for UPC-E. When your images are cropped, add the margin yourself. Here the crop is taken from the photo of a can:
+An EAN or UPC barcode cut close to its bars is not read, at any size. It needs a white margin about 4 bars of the thinnest kind wide on each side, and 7 for UPC-E. When your images are cropped, add the margin yourself. Here the crop is taken from the sample picture of a can:
 
 ```sh
 curl -fsSL -o drink.jpg \

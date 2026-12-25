@@ -1,5 +1,5 @@
 ---
-english: 7be3c7e0caf4
+english: 737bd767a68f
 myst:
   html_meta:
     description: Escanea una imagen de Pillow, un array de NumPy o la imagen de una cámara en Python. Los códigos QR y de barras se leen en los píxeles RGBA, sin archivo temporal.
@@ -7,7 +7,7 @@ myst:
 
 # Escanear una imagen de Pillow o de una cámara en Python
 
-Para escanear en Python una imagen que ya está en memoria, pasa sus píxeles a `scan_frame()`. La función recibe bytes RGBA, un ancho y un alto, y devuelve el mismo informe que `scan()`. Este ejemplo abre la foto de un paquete con [Pillow](https://pypi.org/project/pillow/).
+Para escanear en Python una imagen que ya está en memoria, pasa sus píxeles a `scan_frame()`. La función recibe bytes RGBA, un ancho y un alto, y devuelve el mismo informe que `scan()`. Este ejemplo abre la imagen de ejemplo de un paquete con [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} images/parcel.webp
 :alt: Un paquete naranja sobre una superficie naranja a pleno sol. Su etiqueta lleva un código QR marrón y un código de barras Code 128 ancho, entre mandarinas y almendras
@@ -16,7 +16,7 @@ Para escanear en Python una imagen que ya está en memoria, pasa sus píxeles a 
 :height: 854
 ```
 
-Instala los dos paquetes y descarga la foto:
+Instala los dos paquetes y descarga la imagen:
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow

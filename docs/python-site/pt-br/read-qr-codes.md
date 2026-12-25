@@ -1,5 +1,5 @@
 ---
-english: fe4135b542fc
+english: a67399cb49cf
 myst:
   html_meta:
     description: Ler QR Code com Python a partir de uma imagem, sem internet. Receba o texto, o nome e a senha de um Wi-Fi e os quatro cantos do código em pixels.
@@ -16,7 +16,7 @@ Para ler QR Code com Python, passe os bytes de um arquivo PNG, JPEG, WebP ou GIF
 :height: 800
 ```
 
-Instale o leitor e baixe a foto:
+Instale o leitor e baixe a imagem:
 
 ```sh
 python -m pip install qrcode-barcode-scanner
@@ -99,7 +99,7 @@ Os outros tipos são `url`, `email`, `sms`, `tel`, `geo`, `me_card`, `v_card`, `
 :loading: lazy
 ```
 
-Cada cópia impressa de um código é uma entrada de `occurrences`, com pontos em pixels da imagem original. A próxima foto mostra um crachá e uma caixa com o mesmo QR Code, e um código de barras Code 128 na caixa.
+Cada cópia impressa de um código é uma entrada de `occurrences`, com pontos em pixels da imagem original. A próxima imagem mostra um crachá e uma caixa com o mesmo QR Code, e um código de barras Code 128 na caixa.
 
 ```{image} ../images/photo-badge-and-box.webp
 :alt: Um crachá roxo e uma caixa de boas-vindas laranja sobre uma mesa lilás. Os dois têm o mesmo QR Code, e a caixa tem também um código de barras Code 128
@@ -166,7 +166,7 @@ with open("wifi-card.jpg", "rb") as image:
 WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 ```
 
-Se a imagem mostra mesmo um código, confira três coisas. A margem vazia em volta do código precisa estar na imagem. O código precisa estar nítido no tamanho que você envia. E a leitura precisa ter terminado: quando `report["trace"]["budget_exhausted"]` vale `True`, leia de novo com `budget_ms=0`. Oito causas estão explicadas com fotos em [por que um QR Code ou código de barras não é lido](https://qrcode-ai-com.github.io/pt-br/celular-nao-le-qr-code/).
+Se a imagem mostra mesmo um código, confira três coisas. A margem vazia em volta do código precisa estar na imagem. O código precisa estar nítido no tamanho que você envia. E a leitura precisa ter terminado: quando `report["trace"]["budget_exhausted"]` vale `True`, leia de novo com `budget_ms=0`. Oito causas estão explicadas com imagens em [por que um QR Code ou código de barras não é lido](https://qrcode-ai-com.github.io/pt-br/celular-nao-le-qr-code/).
 
 ## Criar um código de teste
 

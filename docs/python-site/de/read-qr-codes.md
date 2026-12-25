@@ -1,5 +1,5 @@
 ---
-english: fe4135b542fc
+english: a67399cb49cf
 myst:
   html_meta:
     description: QR-Code scannen mit Python, aus einem Bild und ohne Internet. Du bekommst den Text, den Namen und das Passwort eines WLANs und die vier Ecken des Codes in Pixeln.
@@ -16,7 +16,7 @@ Um mit Python einen QR-Code zu scannen, übergibst du die Bytes einer PNG-, JPEG
 :height: 800
 ```
 
-Installiere den Scanner und lade das Foto herunter:
+Installiere den Scanner und lade das Bild herunter:
 
 ```sh
 python -m pip install qrcode-barcode-scanner
@@ -99,7 +99,7 @@ Die übrigen Typen sind `url`, `email`, `sms`, `tel`, `geo`, `me_card`, `v_card`
 :loading: lazy
 ```
 
-Jeder gedruckte Code ist ein Eintrag in `occurrences`, mit Punkten in Pixeln des Originalbildes. Das nächste Foto zeigt ein Namensschild und eine Schachtel mit demselben QR-Code. Auf der Schachtel steht außerdem ein Code-128-Barcode.
+Jeder gedruckte Code ist ein Eintrag in `occurrences`, mit Punkten in Pixeln des Originalbildes. Das nächste Bild zeigt ein Namensschild und eine Schachtel mit demselben QR-Code. Auf der Schachtel steht außerdem ein Code-128-Barcode.
 
 ```{image} ../images/photo-badge-and-box.webp
 :alt: Ein violettes Namensschild und eine orangefarbene Willkommensbox auf einem fliederfarbenen Tisch. Beide tragen denselben QR-Code, die Box hat zusätzlich einen Code-128-Barcode
@@ -166,7 +166,7 @@ with open("wifi-card.jpg", "rb") as image:
 WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 ```
 
-Ist auf dem Bild wirklich ein Code, prüfe drei Dinge. Der leere Rand um den Code muss mit im Bild sein. Der Code muss in der Größe, die du übergibst, scharf sein. Und der Scan muss fertig geworden sein: Steht `report["trace"]["budget_exhausted"]` auf `True`, scanne noch einmal mit `budget_ms=0`. Acht Ursachen mit Fotos findest du unter [warum sich ein QR-Code oder Barcode nicht scannen lässt](https://qrcode-ai-com.github.io/de/qr-code-funktioniert-nicht/).
+Ist auf dem Bild wirklich ein Code, prüfe drei Dinge. Der leere Rand um den Code muss mit im Bild sein. Der Code muss in der Größe, die du übergibst, scharf sein. Und der Scan muss fertig geworden sein: Steht `report["trace"]["budget_exhausted"]` auf `True`, scanne noch einmal mit `budget_ms=0`. Acht Ursachen mit Bildern findest du unter [warum sich ein QR-Code oder Barcode nicht scannen lässt](https://qrcode-ai-com.github.io/de/qr-code-funktioniert-nicht/).
 
 ## Einen Testcode erstellen
 

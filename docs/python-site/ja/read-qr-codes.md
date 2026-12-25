@@ -1,5 +1,5 @@
 ---
-english: fe4135b542fc
+english: a67399cb49cf
 myst:
   html_meta:
     description: Pythonで画像からQRコードを読み取る方法。通信は不要です。文字列のほか、Wi-Fiの名前とパスワード、コードの四隅の位置をピクセルで取り出せます。
@@ -16,7 +16,7 @@ PythonでのQRコード読み取りは、PNG、JPEG、WebP、GIFのファイル�
 :height: 800
 ```
 
-スキャナーをインストールして、写真をダウンロードします。
+スキャナーをインストールして、画像をダウンロードします。
 
 ```sh
 python -m pip install qrcode-barcode-scanner
@@ -99,7 +99,7 @@ me_card | Fiore,Nina | +33639980077 | None
 :loading: lazy
 ```
 
-印刷されたコードひとつひとつが`occurrences`の項目になり、位置は元の画像のピクセルで表されます。次の写真には、同じQRコードが付いた名札と箱があり、箱にはCode 128のバーコードもあります。
+印刷されたコードひとつひとつが`occurrences`の項目になり、位置は元の画像のピクセルで表されます。次の画像には、同じQRコードが付いた名札と箱があり、箱にはCode 128のバーコードもあります。
 
 ```{image} ../images/photo-badge-and-box.webp
 :alt: 薄紫のテーブルに置かれた、紫色のイベントの名札とオレンジ色のウェルカムボックス。どちらにも同じQRコードがあり、箱にはCode 128のバーコードもある
@@ -166,7 +166,7 @@ with open("wifi-card.jpg", "rb") as image:
 WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 ```
 
-画像にコードが写っているのに見つからないときは、3つのことを確かめます。コードのまわりの余白が画像に入っていること。渡す大きさで、コードがはっきり見えること。そして、読み取りが最後まで終わっていること。`report["trace"]["budget_exhausted"]`が`True`なら、`budget_ms=0`でもう一度読み取ってください。[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)では、原因を写真で説明しています。
+画像にコードが写っているのに見つからないときは、3つのことを確かめます。コードのまわりの余白が画像に入っていること。渡す大きさで、コードがはっきり見えること。そして、読み取りが最後まで終わっていること。`report["trace"]["budget_exhausted"]`が`True`なら、`budget_ms=0`でもう一度読み取ってください。[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)では、原因を画像で説明しています。
 
 ## テスト用のコードを作る
 

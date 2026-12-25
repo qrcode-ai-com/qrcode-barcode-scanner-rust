@@ -1,5 +1,5 @@
 ---
-english: 4837ed1a3021
+english: 0f002b53536b
 myst:
   html_meta:
     description: Límites y errores del lector QR y de códigos de barras para Python. Tiempo límite, tamaño de las imágenes, entradas rechazadas, archivos ajenos y lo que no se lee.
@@ -64,7 +64,7 @@ De forma predeterminada, una imagen puede medir 10 000 píxeles por lado y tene
 :loading: lazy
 ```
 
-El lado largo de esta foto mide 1500 píxeles, más que el límite del siguiente ejemplo:
+El lado largo de esta imagen mide 1500 píxeles, más que el límite del siguiente ejemplo:
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -107,7 +107,7 @@ Una lectura `full` se detiene a los 4000 ms, `fast` a los 800 ms y `frame` a los
 :loading: lazy
 ```
 
-Un código de barras EAN o UPC recortado justo en las barras no se lee, sea cual sea su tamaño. Necesita a cada lado un margen blanco de unas 4 veces la barra más fina, y de 7 veces para el UPC-E. Si tus imágenes vienen recortadas, añade tú el margen. Aquí, el recorte sale de la foto de una lata:
+Un código de barras EAN o UPC recortado justo en las barras no se lee, sea cual sea su tamaño. Necesita a cada lado un margen blanco de unas 4 veces la barra más fina, y de 7 veces para el UPC-E. Si tus imágenes vienen recortadas, añade tú el margen. Aquí, el recorte sale de la imagen de ejemplo de una lata:
 
 ```sh
 curl -fsSL -o drink.jpg \

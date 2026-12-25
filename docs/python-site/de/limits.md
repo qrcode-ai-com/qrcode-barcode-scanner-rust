@@ -1,5 +1,5 @@
 ---
-english: 4837ed1a3021
+english: 0f002b53536b
 myst:
   html_meta:
     description: Grenzen und Fehler des QR-Code- und Barcode-Scanners für Python. Zeitlimit, Bildgröße, abgelehnte Eingaben, unbekannte Dateien und was sich nicht lesen lässt.
@@ -64,7 +64,7 @@ Ohne Angabe darf ein Bild bis zu 10.000 Pixel breit und hoch sein und insgesamt 
 :loading: lazy
 ```
 
-Die lange Seite dieses Fotos hat 1.500 Pixel, mehr als die Grenze im nächsten Beispiel:
+Die lange Seite dieses Bildes hat 1.500 Pixel, mehr als die Grenze im nächsten Beispiel:
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -107,7 +107,7 @@ Ein Scan mit `full` endet nach 4000 ms, mit `fast` nach 800 ms und mit `frame` n
 :loading: lazy
 ```
 
-Ein EAN- oder UPC-Barcode, der direkt an den Strichen abgeschnitten ist, wird in keiner Größe gelesen. Er braucht links und rechts weißen Rand, etwa 4-mal so breit wie der feinste Strich, bei UPC-E 7-mal. Sind deine Bilder zugeschnitten, füge den Rand selbst hinzu. Hier stammt der Ausschnitt aus dem Foto einer Dose:
+Ein EAN- oder UPC-Barcode, der direkt an den Strichen abgeschnitten ist, wird in keiner Größe gelesen. Er braucht links und rechts weißen Rand, etwa 4-mal so breit wie der feinste Strich, bei UPC-E 7-mal. Sind deine Bilder zugeschnitten, füge den Rand selbst hinzu. Hier stammt der Ausschnitt aus dem Beispielbild einer Dose:
 
 ```sh
 curl -fsSL -o drink.jpg \

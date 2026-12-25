@@ -15,7 +15,7 @@ The same `scan()` call reads linear barcodes. This sample is a can of soda with 
 :height: 800
 ```
 
-Install the scanner and download the photo:
+Install the scanner and download the picture:
 
 ```sh
 python -m pip install qrcode-barcode-scanner

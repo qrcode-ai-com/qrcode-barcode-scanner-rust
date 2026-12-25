@@ -1,5 +1,5 @@
 ---
-english: 7be3c7e0caf4
+english: 737bd767a68f
 myst:
   html_meta:
     description: Leia uma imagem do Pillow, um array do NumPy ou a imagem de uma câmera em Python. QR Codes e códigos de barras são lidos nos pixels RGBA, sem arquivo temporário.
@@ -7,7 +7,7 @@ myst:
 
 # Ler uma imagem do Pillow ou de uma câmera em Python
 
-Para ler em Python um QR Code de uma imagem que já está na memória, passe os pixels para `scan_frame()`. A função recebe bytes RGBA, uma largura e uma altura, e devolve o mesmo relatório que `scan()`. Este exemplo abre a foto de uma encomenda com o [Pillow](https://pypi.org/project/pillow/).
+Para ler em Python um QR Code de uma imagem que já está na memória, passe os pixels para `scan_frame()`. A função recebe bytes RGBA, uma largura e uma altura, e devolve o mesmo relatório que `scan()`. Este exemplo abre a imagem de exemplo de uma encomenda com o [Pillow](https://pypi.org/project/pillow/).
 
 ```{image} images/parcel.webp
 :alt: Uma encomenda cor-de-rosa sobre uma mesa cor-de-rosa. A etiqueta traz um QR Code roxo-escuro e um código de barras Code 128 largo, entre goiabas, cajus e grãos de café
@@ -16,7 +16,7 @@ Para ler em Python um QR Code de uma imagem que já está na memória, passe os 
 :height: 854
 ```
 
-Instale os dois pacotes e baixe a foto:
+Instale os dois pacotes e baixe a imagem:
 
 ```sh
 python -m pip install qrcode-barcode-scanner pillow

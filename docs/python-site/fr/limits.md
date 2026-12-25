@@ -1,5 +1,5 @@
 ---
-english: 4837ed1a3021
+english: 0f002b53536b
 myst:
   html_meta:
     description: Limites et erreurs du scanner QR code et code-barres pour Python. Temps accordé, taille des images, entrées refusées, fichiers inconnus et ce qui ne se lit pas.
@@ -64,7 +64,7 @@ Par défaut, une image peut faire 10 000 pixels de côté et 64 millions de pix
 :loading: lazy
 ```
 
-Cette photo fait 1 500 pixels sur son grand côté, plus que la limite fixée ci-dessous :
+Cette image fait 1 500 pixels sur son grand côté, plus que la limite fixée ci-dessous :
 
 ```sh
 curl -fsSL -o parcel.jpg \
@@ -107,7 +107,7 @@ Un scan `full` s’arrête après 4000 ms, `fast` après 800 ms et `frame` aprè
 :loading: lazy
 ```
 
-Un code-barres EAN ou UPC coupé au ras des barres n’est pas lu, quelle que soit sa taille. Il lui faut de chaque côté une marge blanche d’environ 4 fois la largeur de la barre la plus fine, et 7 fois pour l’UPC-E. Quand vos images sont recadrées, ajoutez la marge vous-même. Ici, le recadrage vient de la photo d’une canette :
+Un code-barres EAN ou UPC coupé au ras des barres n’est pas lu, quelle que soit sa taille. Il lui faut de chaque côté une marge blanche d’environ 4 fois la largeur de la barre la plus fine, et 7 fois pour l’UPC-E. Quand vos images sont recadrées, ajoutez la marge vous-même. Ici, le recadrage vient de l’image d’exemple d’une canette :
 
 ```sh
 curl -fsSL -o drink.jpg \
