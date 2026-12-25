@@ -9,7 +9,8 @@
 //! generated query attributes
 //! are in the lexical order of their AIs (4.12; the reference keeps the predefined-length
 //! ones first). Query parameters are separated by `&` or `;`, as the grammar of URI Syntax
-//! 1.7.0 §4.11 allows (the reference separates them by `&` only).
+//! 1.7.0 §4.11 allows (the reference separates them by `&` only). A primary key of four digits
+//! and nothing after them is no Digital Link key (§6.1.1; the reference reads and writes one).
 //!
 //! The reference's test GTINs, 12312312312333 and 12312312312326, are Restricted Circulation
 //! Numbers (GS1 Prefix 23 after the indicator digit, Table 1-4), which no AI may carry
@@ -227,8 +228,8 @@ fn the_rightmost_valid_primary_key_roots_the_path() {
 
 #[test]
 fn a_path_that_looks_like_a_free_text_key_is_a_digital_link() {
-    // (401), (8004) and (8010) take any value of their set whose first four characters are
-    // digits: nothing tells these paths from a Digital Link, as the standard reads them
+    // (401), (8004) and (8010) take any value of their set that starts with four digits and
+    // goes on: nothing tells these paths from a Digital Link, as the standard reads them
     assert_conformant(
         "https://example.com/reports/8004/2024-q3",
         &[("8004", "2024-q3")],
@@ -247,8 +248,85 @@ fn a_path_that_looks_like_a_free_text_key_is_a_digital_link() {
         "80102024-Q3",
         "https://id.gs1.org/8010/2024-Q3",
     );
+    // five digits: a company prefix of four and a reference of one
+    assert_conformant(
+        "https://example.com/401/20245",
+        &[("401", "20245")],
+        "40120245",
+        "https://id.gs1.org/401/20245",
+    );
     // three digits do not make a company prefix
     assert_plain("https://example.com/reports/8004/202-q3");
+}
+
+/// The reason of a primary key of four digits and nothing after them.
+fn short_key(ai: &str, raw: &str) -> DigitalLinkRefusal {
+    DigitalLinkRefusal::KeyValueRefused {
+        ai: ai.to_owned(),
+        issue: format!(
+            "AI ({ai}) value '{raw}' is four digits and nothing after them: the key of a \
+             Digital Link path starts with four digits and holds at least one more character \
+             (DL URI Syntax 1.7.0 §6.1.1)"
+        ),
+    }
+}
+
+#[test]
+fn a_path_that_ends_in_a_year_is_a_plain_url() {
+    // §6.1.1: RE1 asks a key value for `\d{4}[^\/]+`, and a URI it does not match is no
+    // uncompressed Digital Link URI: an archive page of a year is a web address
+    for (uri, ai, raw) in [
+        ("https://example.com/401/2024", "401", "2024"),
+        ("https://example.com/8004/2024", "8004", "2024"),
+        ("https://example.com/8010/2024", "8010", "2024"),
+        ("https://blog.example.com/archive/401/2024", "401", "2024"),
+        // the value is judged alone: neither a trailing slash, nor a query string, nor a
+        // qualifier, nor an escape makes the reference it lacks
+        ("https://example.com/401/2024/", "401", "2024"),
+        ("https://example.com/8004/2024?page=2", "8004", "2024"),
+        ("https://example.com/8004/2024?17=271231", "8004", "2024"),
+        ("https://example.com/8004/2024#top", "8004", "2024"),
+        ("https://example.com/8010/2024/8011/123", "8010", "2024"),
+        ("https://example.com/8004/202%34", "8004", "202%34"),
+    ] {
+        assert_plain(uri);
+        assert_eq!(parse(uri, true), None, "{uri}: the legacy option");
+        assert_eq!(refusal(uri, false), Some(short_key(ai, raw)), "{uri}");
+    }
+    // the values of the AI keep their own reasons
+    assert_eq!(
+        refusal("https://example.com/8004/202", false),
+        Some(refused_key("8004", "202"))
+    );
+    // the walk goes on to the key before it, as RE1 does
+    let dl = link("https://example.com/01/09520123456788/401/2024");
+    assert_eq!(
+        dl.issues,
+        [wire(
+            IssueCode::DlKeyQualifiers,
+            &format!("AI (01) does not take (401) in the path in this order: {GTIN_RULE}")
+        )]
+    );
+    // the same four digits as a data attribute, or in an element string, are read as the
+    // dictionary reads them: only a path has to be told from a web address
+    assert_conformant(
+        "https://example.com/01/09520123456788?8004=2024",
+        &[("01", "09520123456788"), ("8004", "2024")],
+        "010952012345678880042024",
+        "https://id.gs1.org/01/09520123456788?8004=2024",
+    );
+    for ai in ["401", "8004", "8010"] {
+        let data = parse_element_string(&format!("{ai}2024"));
+        assert_eq!(data.issues, Vec::<String>::new(), "({ai})");
+        // and no URI is written that would read back as a plain URL
+        assert_eq!(generate(&data.elements, CANONICAL_STEM), None, "({ai})");
+        let data = parse_element_string(&format!("{ai}20245"));
+        assert_eq!(
+            generate(&data.elements, CANONICAL_STEM),
+            Some(format!("https://id.gs1.org/{ai}/20245")),
+            "({ai})"
+        );
+    }
 }
 
 #[test]
@@ -802,9 +880,18 @@ fn values_are_percent_decoded_then_checked() {
         "011952312312333622ABC-123|99ABC|98XYZ/987",
         "https://id.gs1.org/01/19523123123336/22/ABC-123?98=XYZ%2F987&99=ABC",
     );
-    // `+` is a literal in the path
+    // `+` is a literal in the path, where the reference reads this vector without a word: the
+    // value is its own, with the issue of a sign that §4.2 has the URI write as `%2B`
+    let dl = link("https://a/01/19523123123336/10/A+B");
+    assert_eq!(pairs(&dl), [("01", "19523123123336"), ("10", "A+B")]);
+    assert_eq!(dl.issues, [unescaped_issue("10", "A+B", "'+' as '%2B'")]);
+    assert_eq!(dl.element_string.as_deref(), Some("011952312312333610A+B"));
+    assert_eq!(
+        dl.canonical.as_deref(),
+        Some("https://id.gs1.org/01/19523123123336/10/A%2BB")
+    );
     assert_conformant(
-        "https://a/01/19523123123336/10/A+B",
+        "https://a/01/19523123123336/10/A%2BB",
         &[("01", "19523123123336"), ("10", "A+B")],
         "011952312312333610A+B",
         "https://id.gs1.org/01/19523123123336/10/A%2BB",
@@ -819,6 +906,116 @@ fn values_are_percent_decoded_then_checked() {
         ]
     );
     assert_eq!(dl.element_string, None);
+}
+
+/// The issue of a value whose signs the URI writes as they are.
+fn unescaped_issue(ai: &str, raw: &str, signs: &str) -> String {
+    format!(
+        "AI ({ai}) value '{raw}': the URI must percent-encode {signs} (DL URI Syntax 1.7.0 §4.2)"
+    )
+}
+
+#[test]
+fn a_sign_the_uri_must_percent_encode_is_named_with_its_value() {
+    // the signs of §4.2 that a path segment can hold as they are, each beside its escape
+    for (sign, escape) in [
+        ('&', "%26"),
+        ('+', "%2B"),
+        (',', "%2C"),
+        ('!', "%21"),
+        ('(', "%28"),
+        (')', "%29"),
+        ('*', "%2A"),
+        ('\'', "%27"),
+        (':', "%3A"),
+        (';', "%3B"),
+        ('=', "%3D"),
+    ] {
+        let value = format!("LOT{sign}1");
+        let written = format!("https://example.com/01/09520123456788/10/{value}");
+        let escaped = format!("https://example.com/01/09520123456788/10/LOT{escape}1");
+        let canonical = format!("https://id.gs1.org/01/09520123456788/10/LOT{escape}1");
+        let dl = link(&written);
+        assert_eq!(
+            dl.issues,
+            [unescaped_issue(
+                "10",
+                &value,
+                &format!("'{sign}' as '{escape}'")
+            )],
+            "{written}"
+        );
+        // the value, the element string and the URI to print are those of the escaped form
+        let twin = link(&escaped);
+        assert_eq!(twin.issues, Vec::<String>::new(), "{escaped}");
+        assert_eq!(pairs(&dl), [("01", "09520123456788"), ("10", &*value)]);
+        assert_eq!(pairs(&dl), pairs(&twin));
+        assert_eq!(dl.gtin.as_deref(), Some("09520123456788"));
+        assert_eq!(
+            dl.element_string.as_deref(),
+            Some(&*format!("010952012345678810{value}"))
+        );
+        assert_eq!(dl.element_string, twin.element_string);
+        assert_eq!(dl.canonical.as_deref(), Some(&*canonical), "{written}");
+        assert_eq!(dl.canonical, twin.canonical);
+        assert_eq!(refusal(&written, false), None);
+    }
+    // the signs of one value are one issue, each sign once in the order it is met
+    let dl = link("https://example.com/01/09520123456788/10/L(1)(2),3/21/A:B");
+    assert_eq!(
+        dl.issues,
+        [
+            unescaped_issue(
+                "10",
+                "L(1)(2),3",
+                "'(' as '%28', ')' as '%29' and ',' as '%2C'"
+            ),
+            unescaped_issue("21", "A:B", "':' as '%3A'"),
+        ]
+    );
+    // a value of the query string: `/` and `?` too, and `=` after the first
+    for (raw, signs) in [
+        ("XYZ/987", "'/' as '%2F'"),
+        ("A?B", "'?' as '%3F'"),
+        ("A=B", "'=' as '%3D'"),
+        ("A(B", "'(' as '%28'"),
+    ] {
+        let dl = link(&format!("https://example.com/01/09520123456788?98={raw}"));
+        assert_eq!(dl.issues, [unescaped_issue("98", raw, signs)], "{raw}");
+        assert_eq!(pairs(&dl).get(1), Some(&("98", raw)));
+        assert!(dl.canonical.is_some() && dl.element_string.is_some());
+    }
+    // the key itself
+    let dl = link("https://example.com/8004/9520(24)");
+    assert_eq!(
+        dl.issues,
+        [unescaped_issue(
+            "8004",
+            "9520(24)",
+            "'(' as '%28' and ')' as '%29'"
+        )]
+    );
+}
+
+#[test]
+fn a_sign_outside_the_values_or_written_as_the_grammar_writes_it_is_no_issue() {
+    for uri in [
+        // the path stem, a parameter that is no AI, and the fragment are the site's own
+        "https://example.com/shop(eu)/a+b;c=1/01/09520123456788",
+        "https://example.com/01/09520123456788?linkType=gs1:pip&next=/a,b(c)",
+        "https://example.com/01/09520123456788#a(b)",
+        // the unreserved signs
+        "https://example.com/01/09520123456788/10/A-B.C_D",
+        // `birthSequenceParameter = "7258=" 1DIGIT "/" 1DIGIT` (4.10) holds its slash as it is
+        "https://example.com/8018/952012345678901233?7259=ANNA&7258=1/2",
+        "https://example.com/8018/952012345678901233?7259=ANNA&7258=1%2F2",
+    ] {
+        assert_eq!(link(uri).issues, Vec::<String>::new(), "{uri}");
+    }
+    // a space of a query value is written `+`
+    let dl = link("https://example.com/01/09520123456788?99=A+B");
+    assert_eq!(dl.issues.len(), 1, "{:?}", dl.issues);
+    assert!(!dl.issues[0].contains("percent-encode"), "{:?}", dl.issues);
 }
 
 #[test]
@@ -1495,7 +1692,27 @@ const GENERATION_CASES: &[GenerationCase] = &[
             ("3300", "000000"),
             ("01", "04065093955756"),
         ],
-        Some("https://example.com/8010/0200?01=04065093955756&10=0&3133=333333&3300=000000&99=57"),
+        // the reference writes `/8010/0200?01=…`: four digits and nothing after them, which
+        // RE1 (§6.1.1) says is no Digital Link URI
+        None,
+    ),
+    // the same data with a key that holds a reference
+    (
+        "https://example.com",
+        &[
+            ("8010", "0200A"),
+            ("3133", "333333"),
+            ("3300", "000000"),
+            ("99", "57"),
+            ("3133", "333333"),
+            ("3300", "000000"),
+            ("01", "04065093955756"),
+            ("10", "0"),
+            ("3133", "333333"),
+            ("3300", "000000"),
+            ("01", "04065093955756"),
+        ],
+        Some("https://example.com/8010/0200A?01=04065093955756&10=0&3133=333333&3300=000000&99=57"),
     ),
     // no primary key
     ("https://example.com", &[("99", "XYZ789")], None),
@@ -1676,7 +1893,8 @@ proptest! {
     fn a_canonical_form_is_conformant_and_reads_back_to_itself(
         stem in "(/[a-z0-9]{1,4}){0,2}",
         key in proptest::option::of(
-            "/(01/09520123456788|00/006141411234567890|414/9520123456788|gtin/09520123456788)"
+            "/(01/09520123456788|00/006141411234567890|414/9520123456788|gtin/09520123456788\
+             |(401|8004|8010)/[0-9]{3,6})"
         ),
         tail in "(/(10|21|22|235|254|99|17|01|8020|gtin|lot|[0-9A-Za-z%+~<]{0,6})){0,6}",
         query in proptest::option::of("[0-9A-Za-z=&;%+]{0,24}"),
@@ -1702,6 +1920,22 @@ proptest! {
                 );
                 prop_assert_eq!(again.and_then(|again| again.canonical), Some(canon));
             }
+        }
+    }
+
+    #[test]
+    fn a_generated_uri_is_one_the_crate_reads(
+        ai in proptest::sample::select(vec!["401", "8004", "8010"]),
+        value in "[0-9]{4,7}[A-Z]{0,2}",
+        lot in proptest::option::of("[A-Z0-9]{1,5}"),
+    ) {
+        let mut data = vec![(ai, value.as_str())];
+        data.extend(lot.as_deref().map(|lot| ("99", lot)));
+        let uri = generate(&elements(&data), CANONICAL_STEM);
+        prop_assert_eq!(uri.is_some(), value.len() > 4, "{:?}", uri);
+        if let Some(uri) = uri {
+            let again = parse(&uri, false);
+            prop_assert_eq!(again.and_then(|again| again.canonical), Some(uri));
         }
     }
 }

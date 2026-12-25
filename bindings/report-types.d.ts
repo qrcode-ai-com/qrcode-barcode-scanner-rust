@@ -62,7 +62,7 @@ export interface Gs1Element { ai: string; value: string }
  * `region`, one geographic region under rules its GS1 Member Organisation
  * sets (GS1 Prefixes 02 and 20 to 29); `company`, one company for its own
  * use (GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to
- * 299).
+ * 299, and the UPC-E numbers GenSpecs 2.1.11.3 keeps for it).
  */
 export type RestrictedCirculation = "region" | "company";
 
@@ -103,15 +103,17 @@ export type Payload =
    * `digital_link`: the GS1 Digital Link URI of the element string on
    * https://id.gs1.org (DL URI Syntax 1.7.0 §4.12), absent when the element
    * string has an issue, no primary key, an AI a Digital Link does not
-   * carry as a data attribute, or a key without the qualifier its path
-   * requires (a payment slip, 415, without its reference, 8020), and for a
-   * Restricted Circulation Number.
+   * carry as a data attribute, a key without the qualifier its path
+   * requires (a payment slip, 415, without its reference, 8020), or a key
+   * of four digits and nothing after them (§6.1.1), and for a Restricted
+   * Circulation Number.
    * `restricted_circulation`: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose
    * digits are a Restricted Circulation Number, not a GTIN (GenSpecs
    * 1.2.2.2.1): the scope it is valid in. Only these four symbols may carry
    * one, so it is no issue there; under an AI (any other GS1 carrier, a
-   * Digital Link URI) it is an issue. `gtin` keeps the digits zero-filled to
-   * 14. Absent otherwise.
+   * Digital Link URI) it is an issue. A UPC-E also carries numbers for one
+   * company's own use that are a GTIN in a UPC-A (2.1.11.3, 7.10). `gtin`
+   * keeps the digits zero-filled to 14. Absent otherwise.
    */
   | { kind: "gs1"; elements: Gs1Element[]; gtin: string | null; restricted_circulation?: RestrictedCirculation; conformant: boolean; issues: string[]; requisites?: string[]; digital_link?: string }
   /**
@@ -494,7 +496,7 @@ export type RetailMode = "off" | "mode1" | "mode2" | "mode3";
  */
 export type TransmitSyntax = "plain" | "element_string";
 
-/** One item of the image: the conformant GS1 symbols that carry one GTIN (spec/01 § Retail). */
+/** One item of the image: the GS1 symbols without a data issue that carry one GTIN (spec/01 § Retail). */
 export interface RetailPack {
   /** The GTIN-14 every member carries. */
   gtin: string;
@@ -545,8 +547,8 @@ export interface RetailRestricted {
 
 /**
  * What a point-of-sale scanner in a GS1 retail mode transmits for the image:
- * its conformant GS1 symbols, one pack per GTIN-14. Present ONLY when the
- * scan's retail mode is not "off".
+ * its GS1 symbols without an issue of their data, one pack per GTIN-14.
+ * Present ONLY when the scan's retail mode is not "off".
  */
 export interface RetailReport {
   mode: Exclude<RetailMode, "off">;

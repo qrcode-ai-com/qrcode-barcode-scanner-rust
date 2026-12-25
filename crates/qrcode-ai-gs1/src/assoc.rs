@@ -10,6 +10,16 @@
 //! - a GTIN with indicator digit 9 needs a variable measure, or for AI (01) a made-to-order
 //!   variation, 4.13.2 Table 4-5.
 //!
+//! The dictionary of release 2026-01-27 leaves out some of what Table 4-5 (4.13.2) states. The
+//! General Specifications win, and these are the differences:
+//!
+//! - an amount payable (393n) and an amount payable per unit of measure (395n) occur with the
+//!   GTIN (01) they are the price of, as (392n) does (3.6.9, 3.6.11): the dictionary gives
+//!   them their count or measure and no `req=01` ([`UNSTATED_REQUIREMENTS`]);
+//! - a made-to-order variation number (242) goes only with a GTIN whose first digit is 9
+//!   (2.6.8.1.5, 3.5.7): the dictionary's `req=01,02,8006,8026` does not look at the digit
+//!   ([`made_to_order`]).
+//!
 //! The first three rules and the digital signature rule follow the reference GS1 Syntax
 //! Engine (validateAImutex, validateAIrequisites, validateAIrepeats,
 //! validateDigSigRequiresSerialisedKey). Unlike the reference, every violation is reported,
@@ -18,12 +28,13 @@
 //! A scanner reads one symbol, and another symbol on the same item may carry what a
 //! requirement asks for: an unmet requirement (`req=`, indicator digit 9) says so, and the
 //! report lists it among the item's requisites, not among the symbol's issues
-//! ([`IssueCode::is_requisite`]). Exclusions, repeats and the digital signature rule are
-//! wrong within one symbol whatever the item: they stay issues.
+//! ([`IssueCode::is_requisite`]). Exclusions, repeats, the digital signature rule and a (242)
+//! beside a GTIN of another indicator digit are wrong within one symbol whatever the item: they
+//! stay issues.
 
 use std::collections::BTreeSet;
 
-use super::dict::token_matches;
+use super::dict::{Requirement, token_matches};
 use super::element::Element;
 use super::issue::{Issue, IssueCode};
 
@@ -38,6 +49,22 @@ const SERIALISED_KEYS: [&str; 3] = ["253", "255", "8003"];
 /// 35nn and 36nn).
 const VARIABLE_MEASURE_TOKENS: [&str; 6] = ["30", "31nn", "32nn", "35nn", "36nn", "8001"];
 
+/// The AIs that Table 4-5 lets a made-to-order variation number (242) accompany: the value of
+/// each starts with a GTIN of 14 digits. (03) is not one of them.
+const MADE_TO_ORDER_GTINS: [&str; 4] = ["01", "02", "8006", "8026"];
+
+/// The companions Table 4-5 asks for and the dictionary leaves out, by the AIs that need them:
+/// checked as a `req=` of the dictionary is, ahead of the ones it states. A row goes once a
+/// dictionary release states it, or the same requirement would be said twice
+/// (`syntax_tests::dictionary` fails then).
+pub(crate) const UNSTATED_REQUIREMENTS: [(&str, Requirement); 2] =
+    [("393n", REQUIRES_GTIN), ("395n", REQUIRES_GTIN)];
+
+/// `req=01`.
+const REQUIRES_GTIN: Requirement = Requirement {
+    alternatives: &[&["01"]],
+};
+
 /// Checks the association rules over the elements of one symbol.
 pub(crate) fn check_associations(elements: &[Element<'_>]) -> Vec<Issue> {
     let mut issues = Vec::new();
@@ -46,6 +73,7 @@ pub(crate) fn check_associations(elements: &[Element<'_>]) -> Vec<Issue> {
     repeats(elements, &mut issues);
     digital_signature(elements, &mut issues);
     variable_measure(elements, &mut issues);
+    made_to_order(elements, &mut issues);
     issues
 }
 
@@ -87,7 +115,11 @@ fn requirements(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
         if !checked.insert(element.ai()) {
             continue;
         }
-        for requirement in element.entry().requirements() {
+        let unstated = UNSTATED_REQUIREMENTS
+            .iter()
+            .filter(|(token, _)| token_matches(token, element.ai()))
+            .map(|(_, requirement)| requirement);
+        for requirement in unstated.chain(element.entry().requirements()) {
             let satisfied = requirement.alternatives().iter().any(|group| {
                 group
                     .iter()
@@ -187,5 +219,35 @@ fn variable_measure(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
                 ),
             ));
         }
+    }
+}
+
+/// A made-to-order variation number (242) identifies a custom trade item together with its
+/// GTIN, whose first digit is 9 (Table 4-5: (01), (02), (8006) or (8026) "with N1 = 9"), and
+/// may not be used with a GTIN-8, a GTIN-12, a GTIN-13 or a GTIN-14 of another indicator digit.
+/// An issue rather than a requisite: every occurrence of the GTIN on one item has the same value
+/// (4.13), so no other symbol on it can bring the one this rule asks for. Without a GTIN in the
+/// symbol, the dictionary's own requirement of (242) stays open; a value that does not start with
+/// 14 digits is left to the checks of its value.
+fn made_to_order(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
+    if !elements.iter().any(|element| element.ai() == "242") {
+        return;
+    }
+    let gtins: Vec<(&str, &str)> = elements
+        .iter()
+        .filter(|element| MADE_TO_ORDER_GTINS.contains(&element.ai()))
+        .filter_map(|element| Some((element.ai(), element.value().get(..14)?)))
+        .filter(|(_, gtin)| gtin.bytes().all(|byte| byte.is_ascii_digit()))
+        .collect();
+    if gtins.iter().any(|(_, gtin)| gtin.starts_with('9')) {
+        return;
+    }
+    if let Some((ai, gtin)) = gtins.first() {
+        issues.push(Issue::new(
+            IssueCode::MadeToOrderOfOtherIndicator,
+            format!(
+                "AI (242) goes only with the GTIN of a made-to-order trade item, whose first digit is 9: the GTIN of AI ({ai}) is '{gtin}'"
+            ),
+        ));
     }
 }

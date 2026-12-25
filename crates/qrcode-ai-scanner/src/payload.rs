@@ -82,7 +82,9 @@ pub enum Payload {
         /// Specifications 1.2.2.2.1, Tables 1-4 and 1-5): the scope it is
         /// valid in. These four symbols are the only ones that may carry
         /// one, so it is no issue there; under an AI (any other GS1
-        /// carrier, a Digital Link URI) it is. Key absent otherwise.
+        /// carrier, a Digital Link URI) it is. A UPC-E also carries numbers
+        /// for one company's own use that are a GTIN in a UPC-A (2.1.11.3,
+        /// 7.10). Key absent otherwise.
         #[cfg_attr(
             feature = "serde",
             serde(default, skip_serializing_if = "Option::is_none")
@@ -108,9 +110,10 @@ pub enum Payload {
         /// qualifiers the element string holds in the path, every other AI
         /// in the query string, in the lexical order of the AIs. Key absent
         /// when the element string has an issue, no primary key, an AI that
-        /// a Digital Link does not carry as a data attribute, or a key
+        /// a Digital Link does not carry as a data attribute, a key
         /// without the qualifier its path requires (a payment slip, 415,
-        /// without its reference, 8020), and for a Restricted Circulation
+        /// without its reference, 8020), or a key of four digits and nothing
+        /// after them (§6.1.1), and for a Restricted Circulation
         /// Number, which no AI, so no Digital Link, may carry.
         #[cfg_attr(
             feature = "serde",
@@ -233,17 +236,25 @@ pub enum RestrictedCirculation {
     /// Prefixes 02 and 20 to 29.
     Region,
     /// Within one company, for its own use: GS1 Prefixes 04 and 0000000,
-    /// GS1-8 Prefixes 000 to 099 and 200 to 299.
+    /// GS1-8 Prefixes 000 to 099 and 200 to 299, and the numbers of a UPC-E
+    /// that [`crate::gs1::upce_prefix_range`] tells.
     Company,
 }
 
 impl RestrictedCirculation {
     /// The scope of `gtin` (8, 12, 13 or 14 digits, as
     /// [`crate::gs1::gs1_prefix_range`] reads them) when it is a Restricted
-    /// Circulation Number; `None` for any other number.
+    /// Circulation Number; `None` for any other number. A UPC-E's number for
+    /// a company's own use is told by the symbol, not by these digits.
     #[must_use]
     pub fn of(gtin: &str) -> Option<Self> {
-        match crate::gs1::gs1_prefix_range(gtin)? {
+        Self::of_range(crate::gs1::gs1_prefix_range(gtin)?)
+    }
+
+    /// The scope of the numbers in `range`; `None` when they are not
+    /// restricted.
+    fn of_range(range: crate::gs1::Gs1PrefixRange) -> Option<Self> {
+        match range {
             crate::gs1::Gs1PrefixRange::RestrictedWithinRegion => Some(Self::Region),
             crate::gs1::Gs1PrefixRange::RestrictedWithinCompany => Some(Self::Company),
             _ => None,
@@ -554,7 +565,9 @@ fn gs1_payload(parsed: crate::gs1::Gs1Data, restricted: Option<RestrictedCircula
 /// UPC-E is special: the decoder yields the COMPRESSED 8-digit form, but its
 /// check digit and GTIN are defined by the 12-digit UPC-A expansion — so a
 /// UPC-E symbol is expanded FIRST, then check-digited and padded from the
-/// expansion. Every other retail symbology is already in GTIN form.
+/// expansion. Every other retail symbology is already in GTIN form. Its
+/// compressed form also says whether the number is one GS1 keeps for a
+/// company's own use, which the expansion alone does not.
 pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload {
     let digits = text.trim();
     if digits.is_empty() || !digits.bytes().all(|b| b.is_ascii_digit()) || digits.len() > 14 {
@@ -574,7 +587,11 @@ pub(crate) fn classify_retail_gtin(text: &str, symbology: Symbology) -> Payload 
     if !symbology.is_retail_gtin() {
         return gs1_payload(crate::gs1::parse_gtin(&gtin14), None);
     }
-    let restricted = RestrictedCirculation::of(&gtin14);
+    let restricted = if symbology == Symbology::UpcE {
+        crate::gs1::upce_prefix_range(digits).and_then(RestrictedCirculation::of_range)
+    } else {
+        RestrictedCirculation::of(&gtin14)
+    };
     gs1_payload(crate::gs1::parse_ean_upc(&gtin14), restricted)
 }
 
@@ -1349,6 +1366,53 @@ mod tests {
                 .is_none()
                 .then(|| format!("https://id.gs1.org/01/{gtin14}"));
             assert_eq!(digital_link, expected_link, "{digits}");
+        }
+    }
+
+    #[test]
+    fn a_upc_e_number_for_company_use_is_restricted_and_its_upc_a_is_a_gtin() {
+        // GS1 General Specifications 2.1.11.3 (Figure 2-1) and 7.10 (Figure 7-16): the lowest
+        // and the highest local assigned code, a retailer zero-suppression code and a velocity
+        // code, for a company's own use in a UPC-E; then the first code of each kind that is a
+        // GTIN, and an ordinary one. The last column is the scope of the same twelve digits in a
+        // UPC-A: Tables 1-4 and 1-6 give U.P.C. Prefixes 001 to 007 to companies.
+        let company = Some(RestrictedCirculation::Company);
+        for (symbol, number, scope, scope_in_upc_a) in [
+            ("00100052", "001000000052", company, None),
+            ("00799997", "007999000097", company, None),
+            ("00110004", "001000001004", company, None),
+            ("00599902", "005000009992", company, None),
+            ("00099907", "000000009997", company, company),
+            ("00800051", "008000000051", None, None),
+            ("00600002", "006000000002", None, None),
+            ("00100016", "001100000006", None, None),
+            ("01234565", "012345000065", None, None),
+            ("04252614", "042100005264", None, None),
+        ] {
+            for (digits, symbology, scope) in [
+                (symbol, Symbology::UpcE, scope),
+                (number, Symbology::UpcA, scope_in_upc_a),
+            ] {
+                let payload = classify_retail_gtin(digits, symbology);
+                let Payload::Gs1 {
+                    gtin,
+                    restricted_circulation,
+                    conformant,
+                    issues,
+                    digital_link,
+                    ..
+                } = payload
+                else {
+                    panic!("{digits}: {payload:?}");
+                };
+                assert!(conformant, "{digits}: {issues:?}");
+                assert_eq!(gtin, Some(format!("00{number}")), "{digits}");
+                assert_eq!(restricted_circulation, scope, "{digits} in {symbology:?}");
+                let expected_link = scope
+                    .is_none()
+                    .then(|| format!("https://id.gs1.org/01/00{number}"));
+                assert_eq!(digital_link, expected_link, "{digits} in {symbology:?}");
+            }
         }
     }
 

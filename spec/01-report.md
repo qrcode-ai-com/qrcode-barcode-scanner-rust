@@ -885,19 +885,32 @@ budget and the trace are those of the same scan without the option.
 
 Semantics, normative:
 
-- **Members.** A detection joins a pack when its payload is conformant
-  GS1 data that carries a GTIN: a `gs1` payload with `conformant: true`
-  and a `gtin` (an EAN/UPC symbol, a GS1 `DataBar`, an ITF-14, FNC1 data in
-  a GS1 carrier), or a `gs1_digital_link` payload with `conformant: true`,
-  a `gtin` and an `element_string` (spec/05). Anything else stays out of
-  every pack and is never transmitted: a URL, text, GS1 syntax read
-  without FNC1 in first position, GS1 data or a Digital Link in a
-  symbology that does not carry it, a compressed Digital Link URI, a
-  `DataBar` known to continue in a 2D component that was not read (its
-  payload is then not conformant), an EAN/UPC symbol whose digits are a
-  Restricted Circulation Number (`restricted_circulation` below). Every
-  detection stays in `detections`, members included. A `DataBar` whose decoder does not report that link is
-  its GTIN alone (05-payloads.md) and joins the pack of that GTIN.
+- **Members.** A detection joins a pack when its payload is GS1 data
+  without an issue that carries a GTIN: a `gs1` payload with
+  `conformant: true` and a `gtin` (an EAN/UPC symbol, a GS1 `DataBar`, an
+  ITF-14, FNC1 data in a GS1 carrier), or a `gs1_digital_link` payload with
+  a `gtin` and an `element_string` (spec/05) in a QR Code or a Data Matrix.
+  Anything else stays out of every pack and is never transmitted: a URL,
+  text, GS1 syntax read without FNC1 in first position, GS1 data or a
+  Digital Link in a symbology that does not carry it, a Digital Link whose
+  GS1 data has an issue, a compressed Digital Link URI, a `DataBar` known to
+  continue in a 2D component that was not read (its payload is then not
+  conformant), an EAN/UPC symbol whose digits are a Restricted Circulation
+  Number (`restricted_circulation` below). Every detection stays in
+  `detections`, members included. A `DataBar` whose decoder does not report
+  that link is its GTIN alone (05-payloads.md) and joins the pack of that
+  GTIN.
+- **A Digital Link with issues of the URI's form alone is a member**,
+  although it is not conformant: a sign to percent-encode, an invalid
+  escape, a character outside the URI character set, a host that no domain
+  name writes, a trailing slash, a legacy form that the option reads
+  (05-payloads.md § GS1 Digital Link). Its GTIN and its other values are read
+  and checked as those of a conformant link, so to leave it out would lose
+  the product at the till for a fault of the address. Its payload still says
+  `conformant: false` and names each issue, for whoever prints the next
+  label. The compressed URI is the one form that stays out: it carries no
+  check digit, so its GTIN is in doubt, and its payload states neither a
+  `gtin` nor an `element_string`.
 - **Grouping.** Members with the same `gtin` form one pack; packs come in
   the order of their first member, and each lists its members in
   detection order. Two physical items with the same GTIN in one image are

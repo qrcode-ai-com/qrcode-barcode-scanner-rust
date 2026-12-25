@@ -49,6 +49,8 @@ pub(crate) enum IssueCode {
     /// A GTIN with indicator digit 9 without the variable measure (or, for AI 01, the
     /// made-to-order variation) that it requires.
     VariableMeasureWithoutMeasure,
+    /// A made-to-order variation number (242) beside a GTIN whose first digit is not 9.
+    MadeToOrderOfOtherIndicator,
     /// An AI that carries a GTIN holds a Restricted Circulation Number, which only an
     /// EAN/UPC symbol may carry and no AI.
     RestrictedCirculationNumber,
@@ -56,6 +58,8 @@ pub(crate) enum IssueCode {
     DlIllegalCharacter,
     /// A Digital Link URI holds a `%` that two hexadecimal digits do not follow.
     DlInvalidEscape,
+    /// A Digital Link value holds a sign that the URI must percent-encode, written as it is.
+    DlUnescapedSign,
     /// A Digital Link URI's host holds a character that a domain name does not.
     DlIllegalDomain,
     /// A Digital Link URI's path ends with `/`.
@@ -68,6 +72,9 @@ pub(crate) enum IssueCode {
     DlUnknownQueryAi,
     /// Percent-decoding a Digital Link value gives a NUL character.
     DlDecodedNul,
+    /// The value of a Digital Link path's primary key is four digits and nothing after them:
+    /// the URI is a plain URL, so this is only ever the reason it is refused.
+    DlKeyTooShort,
     /// The key qualifiers of a Digital Link path are not a sequence its key allows.
     DlKeyQualifiers,
     /// The same AI appears more than once in a Digital Link URI.
@@ -101,6 +108,7 @@ impl IssueCode {
             self,
             Self::DlIllegalCharacter
                 | Self::DlInvalidEscape
+                | Self::DlUnescapedSign
                 | Self::DlIllegalDomain
                 | Self::DlTrailingSlash
                 | Self::DlLegacyAlpha
@@ -180,13 +188,16 @@ fn citation(code: IssueCode) -> &'static str {
         | IssueCode::Lint(_) => "GenSpecs 3.2, Table 3-1",
         IssueCode::DecimalPositionOutOfRange => "GenSpecs 7.8.7",
         IssueCode::InvalidAiPair => "GenSpecs 4.13.1, Table 4-4",
-        IssueCode::RequiredAiMissing | IssueCode::VariableMeasureWithoutMeasure => {
-            "GenSpecs 4.13.2, Table 4-5"
-        }
+        IssueCode::RequiredAiMissing
+        | IssueCode::VariableMeasureWithoutMeasure
+        | IssueCode::MadeToOrderOfOtherIndicator => "GenSpecs 4.13.2, Table 4-5",
         IssueCode::RepeatedAiDifferentValues => "GenSpecs 4.13",
         IssueCode::SerialNotPresent => "GenSpecs 2.6.16, 3.9.19",
         IssueCode::RestrictedCirculationNumber => "GenSpecs 1.2.2.2.1",
-        IssueCode::DlIllegalCharacter | IssueCode::DlDecodedNul => "DL URI Syntax 1.7.0 §4.2",
+        IssueCode::DlIllegalCharacter | IssueCode::DlUnescapedSign | IssueCode::DlDecodedNul => {
+            "DL URI Syntax 1.7.0 §4.2"
+        }
+        IssueCode::DlKeyTooShort => "DL URI Syntax 1.7.0 §6.1.1",
         IssueCode::DlInvalidEscape => "DL URI Syntax 1.7.0 §4.2; RFC 3986 §2.1",
         IssueCode::DlIllegalDomain | IssueCode::DlTrailingSlash => "DL URI Syntax 1.7.0 §4.11",
         IssueCode::DlLegacyAlpha => "DL URI Syntax 1.7.0 §4.1",
