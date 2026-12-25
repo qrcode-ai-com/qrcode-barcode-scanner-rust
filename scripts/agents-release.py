@@ -151,6 +151,11 @@ def moved_links(text, old, new):
     return re.sub(r"(?<=config=)eyJ[A-Za-z0-9+/]+(?:%3D|=)*", link, text)
 
 
+def installed(text, package):
+    """The versions of PACKAGE that the commands and configurations of TEXT install."""
+    return set(re.findall(rf"(?<![\w/-]){re.escape(package)}@(\d+\.\d+\.\d+)", text))
+
+
 def sha256(data):
     return hashlib.sha256(data).hexdigest()
 
@@ -369,6 +374,12 @@ def check(root=ROOT):
                   (root / path).read_text(encoding="utf-8")]
         if silent:
             raise Refused(f"no mention of engine {engine} in {', '.join(silent)}")
+        for path in paths:
+            # One right mention is not enough: a command left behind still installs the older engine.
+            wanted = {engine, skill} if path == PLUGIN_PAGE else {engine}
+            behind = installed((root / path).read_text(encoding="utf-8"), ENGINE) - wanted
+            if behind:
+                raise Refused(f"{path} still installs the engine {', '.join(sorted(behind))}, not {engine}")
     if SKILL_INSTALL % skill not in (root / PLUGIN_PAGE).read_text(encoding="utf-8"):
         raise Refused(f"{PLUGIN_PAGE} does not install the skill's engine {skill}")
     held = helper_digests((root / HELPER).read_text(encoding="utf-8"))
@@ -395,6 +406,9 @@ def self_test():
         check()
     except Refused as error:
         failures.append(str(error))
+    page = f"npm install {ENGINE}@0.14.1\nnpx {ADAPTER}@0.4.1\n@{ENGINE}@9.9.9 {ENGINE}-wasm@0.1.0 {ENGINE}@latest"
+    if installed(page, ENGINE) != {"0.14.1", "9.9.9"} or installed(page, ADAPTER) != {"0.4.1"}:
+        failures.append(f"installed read {installed(page, ENGINE)} and {installed(page, ADAPTER)}")
     link = lambda server: "?config=" + urllib.parse.quote(base64.b64encode(f'{{"args":["mcp@{server}"]}}'.encode()).decode(), safe="+/") + ")"
     if moved_links(link("0.4.0"), "0.4.0", "0.4.1") != link("0.4.1") or moved_links(link("0.4.0"), "0.3.9", "0.4.1") != link("0.4.0"):
         failures.append("moved_links does not move the server of a Cursor link")
@@ -425,6 +439,10 @@ def self_test():
                   if listed not in (ROOT / path).read_text(encoding="utf-8")]
         if absent:
             failures.append(f"these files do not name the listed server: {', '.join(absent)}")
+        for path in LAUNCH_FILES:
+            behind = installed((ROOT / path).read_text(encoding="utf-8"), ADAPTER) - {listed}
+            if behind:
+                failures.append(f"{path} still starts the server {', '.join(sorted(behind))}, not {listed}")
     except Refused as error:
         failures.append(str(error))
     for failure in failures:
