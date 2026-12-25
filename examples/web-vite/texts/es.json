@@ -55,7 +55,7 @@
     "choose": "Elegir una imagen",
     "paste": "Pegar",
     "hint": "PNG, JPEG, WebP o GIF. También puedes soltar la imagen en la página.",
-    "gallery": "Fotos para probar",
+    "gallery": "Imágenes para probar",
     "result": "Resultado",
     "search": "Modo",
     "frame": "Exprés",
@@ -63,70 +63,70 @@
     "full": "Exhaustivo",
     "report": "Informe completo (JSON)",
     "reportLabel": "Informe completo",
-    "compare": "Comparar los tres modos con esta foto",
-    "compareHint": "Al abrir esta parte, la foto se escanea tres veces.",
+    "compare": "Comparar los tres modos con esta imagen",
+    "compareHint": "Al abrir esta parte, la imagen se escanea tres veces.",
     "codes": "Códigos leídos",
     "time": "Duración"
   },
   "pictures": {
     "parcel": {
       "label": "Paquete",
-      "name": "la foto del paquete",
+      "name": "la imagen del paquete",
       "alt": "Un paquete naranja visto desde arriba sobre una superficie naranja a pleno sol: su etiqueta blanca lleva un código QR marrón sobre fondo amarillo y un código de barras ancho. Alrededor hay mandarinas con hojas, almendras, un cuenco verde y una rama en flor.",
       "about": "La etiqueta de un paquete de mandarinas y almendras. El código QR abre el sitio de QR Code AI y el de barras contiene la referencia de almacén."
     },
     "concert": {
       "label": "Concierto",
-      "name": "la foto del cartel",
+      "name": "la imagen del cartel",
       "alt": "Un cartel de concierto con marco de madera en la pared rosa de un patio, iluminado por un farol: una luna dorada sobre olas de cerámica magenta y naranja, el nombre Ondaluna y un código QR grande para las entradas. A la derecha, geranios, un helecho, buganvilla y una silla de enea.",
       "about": "Un cartel de concierto en la calle. Junto a «Entradas aquí», un gran código QR abre el lector QR."
     },
     "drink": {
       "label": "Lata",
-      "name": "la foto de la lata",
+      "name": "la imagen de la lata",
       "alt": "Una lata fría sobre un fondo rojo coral, entre naranjas sanguinas cortadas y hielo. En la etiqueta, un zorro que ríe abraza media naranja junto a un código de barras.",
       "about": "Una lata de refresco de naranja sanguina. Su código de barras EAN-13 tiene trece cifras, como los de cualquier tienda."
     },
     "cafe": {
       "label": "Café",
-      "name": "la foto del café",
+      "name": "la imagen del café",
       "alt": "Un cartel de mesa amarillo con un código QR grande en una mesa amarilla al sol, junto a un cortado en vaso, una tostada con tomate y sal y una aceitera de vidrio; se lee «Buen café, buenos días.» y «Escanea la carta».",
       "about": "Un cartel de mesa que dice «Escanea la carta». Su código QR abre el sitio de QR Code AI."
     },
     "boarding": {
       "label": "Embarque",
-      "name": "la foto de la tarjeta de embarque",
+      "name": "la imagen de la tarjeta de embarque",
       "alt": "Una tarjeta de embarque blanca y naranja de Demo Air, de SUN a SEA, con un código Aztec en su talón amarillo. Está sobre una funda de pasaporte roja en un fondo azul cobalto, con gafas de sol color ámbar y un pañuelo celeste.",
       "about": "La tarjeta de embarque de una aerolínea inventada. Su código Aztec contiene el vuelo y el asiento."
     },
     "skincare": {
       "label": "Crema",
-      "name": "la foto de la crema",
+      "name": "la imagen de la crema",
       "alt": "Una caja alta de cosmética, rosa pálido, con una peonía de papel recortado y un código cuadrado Data Matrix oscuro, sobre una superficie rosa brillante, junto a un tubo rosa, un tarro de crema abierto y una peonía.",
       "about": "La caja de una crema de peonía. El pequeño código cuadrado contiene un número de producto y un lote."
     },
     "museum": {
       "label": "Museo",
-      "name": "la foto del museo",
+      "name": "la imagen del museo",
       "alt": "Un cartel blanco de la sala 4 en la pared turquesa de una galería, con un gran código QR azul de formas redondeadas y el logo de QR Code AI en el centro, junto a una escultura de lazos en coral, amarillo y azul.",
       "about": "Un cartel en la pared de un museo, para la sala 4. Su código QR lleva un logo en el centro y abre el lector de código de barras."
     },
     "market": {
       "label": "Mercado",
-      "name": "la foto del mercado",
+      "name": "la imagen del mercado",
       "alt": "Una mesa de mercado roja vista desde arriba, con tomates, pimientos verdes, aceitunas, pepinos, romero y un queso fresco alrededor de cinco códigos: un código de barras en una etiqueta de tomates, un código QR en una etiqueta que dice «Hoy gazpacho», un Data Matrix en una tarjeta verde de romero, un segundo código de barras y un código Aztec en un tique de 14,50 €.",
-      "about": "Cinco códigos en una sola foto: una pegatina de precio, una etiqueta, la ficha de una caja y un recibo."
+      "about": "Cinco códigos en una sola imagen: una pegatina de precio, una etiqueta, la ficha de una caja y un recibo."
     },
     "coffee": {
       "label": "Sin código",
-      "name": "la foto del desayuno",
-      "alt": "Un café con leche y un cruasán en la mesa soleada de un café, sin ningún código en la foto.",
+      "name": "la imagen del desayuno",
+      "alt": "Un café con leche y un cruasán en la mesa soleada de un café, sin ningún código en la imagen.",
       "about": "Un café, un cruasán y nada que leer. El lector responde que no ha encontrado ningún código."
     }
   },
   "samples": {
-    "title": "Qué contiene cada foto",
-    "text": "Haz clic en una foto para escanearla en la parte de arriba. A su lado está el texto exacto que el lector encuentra en ella."
+    "title": "Qué contiene cada imagen",
+    "text": "Haz clic en una imagen para escanearla en la parte de arriba. A su lado está el texto exacto que el lector encuentra en ella."
   },
   "how": {
     "title": "Cómo escanear un código QR de una imagen",
@@ -176,7 +176,7 @@
     "guides": "Las [integraciones del lector QR](qr_guides) y las [integraciones del lector de código de barras](bc_guides) muestran dónde conectarlo. En inglés, el [tutorial para el navegador](tutorial) construye una página de lectura paso a paso, y el [código fuente de esta página](page_source) es un pequeño proyecto Vite que puedes copiar.",
     "fold": "Ver el código",
     "terminal": "Terminal",
-    "logs": "Con la foto del paquete, la consola muestra:"
+    "logs": "Con la imagen del paquete, la consola muestra:"
   },
   "packages": {
     "title": "El mismo lector en tu lenguaje",
@@ -299,7 +299,7 @@
     "loading": "Cargando el lector…",
     "waiting": "A continuación: {name}.",
     "ready": "Listo para escanear",
-    "readyHint": "Toca una foto o elige una imagen tuya.",
+    "readyHint": "Toca una imagen de ejemplo o elige una tuya.",
     "scanning": "Escaneando…",
     "searching": {
       "frame": "Modo exprés, {name}.",
@@ -331,7 +331,7 @@
       "guide": "Lee en la guía: ",
       "guideName": "¿El código no se lee? Revisa cuatro cosas",
       "guideEnd": ".",
-      "sample": "Mira el resultado de una foto que contiene dos códigos.",
+      "sample": "Mira el resultado de una imagen que contiene dos códigos.",
       "scan": "Escanear {name}"
     },
     "kinds": {
@@ -389,8 +389,8 @@
       "other": "En {count} lugares de la imagen."
     },
     "noText": "Este código no contiene texto.",
-    "line": "La línea de la foto muestra dónde leyó el lector las barras.",
-    "dots": "Los puntos de la foto son los que midió el lector. No pudo confirmar el borde de este código.",
+    "line": "La línea de la imagen muestra dónde leyó el lector las barras.",
+    "dots": "Los puntos de la imagen son los que midió el lector. No pudo confirmar el borde de este código.",
     "tag": "Código {code}: ir a su ficha",
     "open": "Abrir {host}",
     "newTab": " en una pestaña nueva",
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} supera los 32 MiB. Elige una imagen más ligera.",
     "fileUnread": "No se ha podido leer el archivo",
     "fileUnreadHint": "No se puede leer {name}. Vuelve a elegirlo.",
-    "pictureUnread": "La foto no se ha cargado",
+    "pictureUnread": "La imagen no se ha cargado",
     "pictureUnreadHint": "No se ha escaneado nada, porque {cause}. Vuelve a cargar la página para intentarlo de nuevo o elige una imagen tuya.",
     "causes": {
       "unreachable": "no se puede acceder a su dirección",
       "status": "el servidor respondió HTTP {status}",
-      "type": "el servidor no envió la foto",
+      "type": "el servidor no envió la imagen",
       "changed": "el servidor envió otro archivo en su lugar"
     },
     "notLoaded": "El lector no se ha cargado",

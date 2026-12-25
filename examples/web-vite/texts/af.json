@@ -55,7 +55,7 @@
     "choose": "Kies 'n beeld",
     "paste": "Plak",
     "hint": "PNG, JPEG, WebP of GIF. Jy kan 'n beeld enige plek op die bladsy los.",
-    "gallery": "Toetsfoto's",
+    "gallery": "Voorbeeldprente",
     "result": "Resultaat",
     "search": "Modus",
     "frame": "Vinnigste",
@@ -71,62 +71,62 @@
   "pictures": {
     "parcel": {
       "label": "Pakkie",
-      "name": "die foto van die pakkie",
+      "name": "die prent van die pakkie",
       "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ’n ligte perskekleurige agtergrond en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
       "about": "Die etiket van 'n pakkie nartjies en amandels. Die QR-kode maak die QR Code AI-webwerf oop, en die strepieskode bevat 'n voorraadnommer."
     },
     "concert": {
       "label": "Konsert",
-      "name": "die foto van die konsertplakkaat",
+      "name": "die prent van die konsertplakkaat",
       "alt": "Geraamde konsertplakkaat teen ’n gebrande oranje muur, verlig deur ’n lamp: ’n maan van geklopte koper bo gekleurde koppies tussen aalwynblare, die naam Ondaluna en ’n groot QR-kode vir kaartjies. Links ’n lang stoep met ’n string gloeilampe, houtbanke en ’n aalwyn in ’n kleipot voor ’n pers en oranje lug.",
       "about": "'n Konsertplakkaat op die stoep van 'n plaashuis. Die QR-kode langs “Kaartjies hier” maak die QR Code AI-webwerf oop."
     },
     "drink": {
       "label": "Koeldrank",
-      "name": "die foto van die koeldrankblikkie",
+      "name": "die prent van die koeldrankblikkie",
       "alt": "'n Koue koeldrankblikkie op koraalrooi, tussen gesnyde bloedlemoene en ys. Op die etiket omhels 'n laggende jakkals 'n halwe lemoen, langs 'n strepieskode.",
       "about": "'n Blikkie koeldrank met bloedlemoen. Sy EAN-13-strepieskode het dertien syfers, soos op enige produk in die winkel."
     },
     "cafe": {
       "label": "Kafee",
-      "name": "die foto van die kafee",
+      "name": "die prent van die kafee",
       "alt": "Ligblou tafelkaart met ’n groot donker QR-kode op ’n rooi houttafel, langs ’n emaljebeker rooibostee, ’n bord beskuit, ’n bakkie heuning en twee nartjies. Daar staan “Goeiemôre, die tee is reg!” en “Skandeer die spyskaart”.",
       "about": "'n Tafelkaart in 'n plaaskafee met die woorde “Skandeer die spyskaart”. Die QR-kode daarop maak die QR Code AI-webwerf oop."
     },
     "boarding": {
       "label": "Vlug",
-      "name": "die foto van die instapkaart",
+      "name": "die prent van die instapkaart",
       "alt": "'n Wit en oranje instapkaart van Demo Air, van SUN na SEA, met 'n Aztec-kode op die geel strokie. Dit lê op 'n rooi paspoortomslag op kobaltblou, langs 'n amberkleurige sonbril en 'n ligblou serp.",
       "about": "Die instapkaart van 'n lugredery wat nie bestaan nie. Die Aztec-kode bevat die vlugnommer en die sitplek."
     },
     "skincare": {
       "label": "Room",
-      "name": "die foto van die room",
+      "name": "die prent van die room",
       "alt": "'n Hoë ligpienk boks met 'n pioenroos van geknipte papier en 'n donker, vierkantige Data Matrix-kode op 'n blink pienk oppervlak, langs 'n pienk buisie, 'n oop potjie room en 'n pioenroos in blom.",
       "about": "Die boks van 'n pioenroosroom. Die klein vierkantige kode bevat die produknommer en die lotnommer."
     },
     "museum": {
       "label": "Museum",
-      "name": "die foto van die museum",
+      "name": "die prent van die museum",
       "alt": "'n Wit bordjie met “Room 4” teen 'n turkoois galerymuur, met 'n geronde blou QR-kode en die logo van QR Code AI in die middel, langs 'n beeldhouwerk van koraalrooi, geel en blou lusse.",
       "about": "Die bordjie van saal 4 teen 'n museummuur. Die QR-kode met die logo in die middel maak die strepieskode-skandeerder oop."
     },
     "market": {
       "label": "Mark",
-      "name": "die foto van die mark",
+      "name": "die prent van die mark",
       "alt": "Denimblou marktafel van bo gesien: botterskorsie, nartjies, avokado’s, grenadellas, beet, patats en tiemie rondom vyf kodes. ’n Strepieskode op die etiket vir nartjies, ’n QR-kode op die bordjie “Vandag groentesop”, ’n Data Matrix op die oranje kaart vir tiemie, ’n tweede strepieskode en ’n Aztec-kode op die strokie van R160.",
-      "about": "Vyf kodes op een foto: 'n prysetiket, 'n bordjie, 'n kratkaart en 'n kasstrokie."
+      "about": "Vyf kodes op een prent: 'n prysetiket, 'n bordjie, 'n kratkaart en 'n kasstrokie."
     },
     "coffee": {
       "label": "Geen kode",
-      "name": "die foto van die koffie",
-      "alt": "Koffie met melk en 'n croissant op 'n sonnige kafeetafel, sonder enige kode op die foto.",
+      "name": "die prent van die koffie",
+      "alt": "Koffie met melk en 'n croissant op 'n sonnige kafeetafel, sonder enige kode op die prent.",
       "about": "Koffie, 'n croissant en niks om te skandeer nie. Die skandeerder antwoord dat hy geen kode gevind het nie."
     }
   },
   "samples": {
-    "title": "Wat op die toetsfoto's is",
-    "text": "Druk op 'n foto en dit word boaan die bladsy geskandeer. By elkeen staan die presiese teks wat die skandeerder daarop lees."
+    "title": "Wat op die voorbeeldprente is",
+    "text": "Druk op 'n prent en dit word boaan die bladsy geskandeer. By elkeen staan die presiese teks wat die skandeerder daarop lees."
   },
   "how": {
     "title": "Hoe om 'n QR-kode van 'n foto te lees",
@@ -176,7 +176,7 @@
     "guides": "Die [gidse vir die QR-kode-skandeerder](qr_guides) en die [gidse vir die strepieskode-skandeerder](bc_guides) wys waar jy dit kan gebruik. In Engels is daar 'n [handleiding vir die blaaier](tutorial) wat stap vir stap 'n skandeerbladsy bou, en die [bronkode van hierdie bladsy](page_source) is 'n klein Vite-projek wat jy kan kopieer.",
     "fold": "Wys die kode",
     "terminal": "Terminaal",
-    "logs": "Vir die foto van die pakkie druk die konsole:"
+    "logs": "Vir die prent van die pakkie druk die konsole:"
   },
   "packages": {
     "title": "Dieselfde skandeerder in jou programmeertaal",
@@ -299,7 +299,7 @@
     "loading": "Laai tans die skandeerder…",
     "waiting": "Volgende: {name}.",
     "ready": "Gereed om te skandeer",
-    "readyHint": "Druk op 'n foto, of kies jou eie beeld.",
+    "readyHint": "Druk op 'n voorbeeldprent, of kies jou eie beeld.",
     "scanning": "Skandeer tans…",
     "searching": {
       "frame": "Modus Vinnigste, {name}.",
@@ -331,7 +331,7 @@
       "guide": "Lees in die gids: ",
       "guideName": "Lees die kode nie? Kyk na vier dinge",
       "guideEnd": ".",
-      "sample": "Kyk wat 'n skandering wys op 'n foto met twee kodes.",
+      "sample": "Kyk wat 'n skandering wys op 'n prent met twee kodes.",
       "scan": "Skandeer {name}"
     },
     "kinds": {
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} is groter as 32\u00a0MiB. Kies 'n kleiner beeld.",
     "fileUnread": "Die lêer kon nie gelees word nie",
     "fileUnreadHint": "{name} kon nie gelees word nie. Kies dit weer.",
-    "pictureUnread": "Die foto het nie gelaai nie",
+    "pictureUnread": "Die prent het nie gelaai nie",
     "pictureUnreadHint": "Niks is geskandeer nie, want {cause}. Laai die bladsy weer of kies jou eie beeld.",
     "causes": {
-      "unreachable": "die adres van die foto antwoord nie",
+      "unreachable": "die adres van die prent antwoord nie",
       "status": "die bediener het met HTTP-status {status} geantwoord",
-      "type": "die bediener het nie die foto gestuur nie",
+      "type": "die bediener het nie die prent gestuur nie",
       "changed": "die bediener het 'n ander lêer gestuur"
     },
     "notLoaded": "Die skandeerder het nie gelaai nie",

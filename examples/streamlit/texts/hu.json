@@ -3,12 +3,12 @@
   "menu": "Nyelv",
   "title": "QR-kód- és vonalkódolvasó",
   "intro": "Olvasson be egy QR-kódot vagy vonalkódot egy képről, akár többet is egyszerre. Ez az oldal egy nyílt forráskódú olvasó Python-bemutatója. {pick}",
-  "pick": "Válasszon egy fényképet, és nézze meg, mi van rajta.",
-  "pick_or_upload": "Válasszon egy fényképet, és nézze meg, mi van rajta, vagy töltse fel a saját képét.",
+  "pick": "Válasszon egy képet, és nézze meg, mi van rajta.",
+  "pick_or_upload": "Válasszon egy képet, és nézze meg, mi van rajta, vagy töltse fel a sajátját.",
   "samples": {
     "parcel": {
       "label": "Csomag",
-      "alt": "Felülről fényképezett levendulakék csomag azonos színű asztalon: a fehér címkén sötétbarna QR-kód barackszínű alapon és széles vonalkód. Körülötte piros arcú sárgabarackok, zsineggel átkötött levendulacsokor és egy üveg baracklekvár kanállal.",
+      "alt": "Levendulakék csomag felülnézetben, azonos színű asztalon: a fehér címkén sötétbarna QR-kód barackszínű alapon és széles vonalkód. Körülötte piros arcú sárgabarackok, zsineggel átkötött levendulacsokor és egy üveg baracklekvár kanállal.",
       "holds": "Egy sárgabarackos, levendulás csomag címkéje. A QR-kód a QR Code AI oldalát nyitja meg, a vonalkódban egy készletszám van."
     },
     "concert": {
@@ -44,7 +44,7 @@
     "market": {
       "label": "Piac",
       "alt": "Korallszínű piaci terítő felülről: piros és sárga paprika, szilva, fokhagyma, kukorica, mákgubók és rókagomba öt kód körül. Vonalkód a szilva címkéjén, QR-kód a „Ma lecsó” táblán, Data Matrix a zöld mákkártyán, második vonalkód és Aztec-kód az 5500 forintos blokkon.",
-      "holds": "Öt kód egyetlen fényképen: egy árcímke, egy tábla, egy ládakártya és egy nyugta."
+      "holds": "Öt kód egyetlen képen: egy árcímke, egy tábla, egy ládakártya és egy nyugta."
     },
     "coffee-without-code": {
       "label": "Nincs kód",
@@ -133,7 +133,7 @@
   },
   "budget": "Időkorlát ezredmásodpercben",
   "budget_help": "A 0 értékkel a beolvasás a végéig fut.",
-  "samples_only": "Ez az oldal csak a próbafényképeit olvassa be. Saját képhez nyissa meg az [online QR-kód-olvasót](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3) vagy az [online vonalkódolvasót](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3), vagy [futtassa az alkalmazást a saját gépén](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (angolul).",
+  "samples_only": "Ez az oldal csak a mintaképeit olvassa be. Saját képhez nyissa meg az [online QR-kód-olvasót](https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3) vagy az [online vonalkódolvasót](https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3), vagy [futtassa az alkalmazást a saját gépén](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (angolul).",
   "note": "A [QR Code & Barcode Scanner](repository) {version} azon a gépen fut, amely ezt az oldalt kiszolgálja. A képet a memóriában olvassa be, és az alkalmazás semmit sem tárol. A Streamlit Community Cloudon ez a Streamlit egyik egyesült államokbeli kiszolgálója, és a Streamlit statisztikát készít az oldal használatáról.",
   "banner_alt": "Egyetlen, Rust nyelven írt motor olvassa be egy koncertplakát QR-kódját, egy üdítősdoboz EAN-13 vonalkódját és egy beszállókártya Aztec-kódját; használható Rustból, Node.js-ből, böngészőből, Pythonból, Go-ból, PHP-ből és parancssorból",
   "links_title": "Olvasson be kamerával, vagy készítsen próbakódot",
@@ -161,7 +161,7 @@
   ],
   "steps_text": "Az alkalmazás átadja a képet a motornak, amely a kiszolgálón, az alkalmazás Python-folyamatában fut, majd a jelentés alapján megrajzolja a jelöléseket.",
   "returns_title": "Ezt kapja vissza",
-  "returns_text": "Egyetlen jelentést az egész fényképről. Minden kódhoz megadja a formátumot, a pontos szöveget és azt a helyet, ahol a motor megmérte.",
+  "returns_text": "Egyetlen jelentést az egész képről. Minden kódhoz megadja a formátumot, a pontos szöveget és azt a helyet, ahol a motor megmérte.",
   "formats_title": "A beolvasható QR-kódok és vonalkódok",
   "families": {
     "qr": {

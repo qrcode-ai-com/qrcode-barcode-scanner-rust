@@ -55,7 +55,7 @@
     "choose": "Choisir une image",
     "paste": "Coller",
     "hint": "PNG, JPEG, WebP ou GIF. Vous pouvez aussi déposer l’image sur la page.",
-    "gallery": "Photos à essayer",
+    "gallery": "Images à essayer",
     "result": "Résultat",
     "search": "Mode",
     "frame": "Express",
@@ -63,70 +63,70 @@
     "full": "Approfondi",
     "report": "Rapport complet (JSON)",
     "reportLabel": "Rapport complet",
-    "compare": "Comparer les trois modes sur cette photo",
-    "compareHint": "La photo est scannée trois fois quand vous ouvrez cette partie.",
+    "compare": "Comparer les trois modes sur cette image",
+    "compareHint": "L’image est scannée trois fois quand vous ouvrez cette partie.",
     "codes": "Codes lus",
     "time": "Durée"
   },
   "pictures": {
     "parcel": {
       "label": "Colis",
-      "name": "la photo du colis",
+      "name": "l’image du colis",
       "alt": "Un colis vert poire vu de dessus sur une table en bois peinte en vert, au soleil du matin : son étiquette blanche porte un QR code vert foncé sur fond vert clair et un large code-barres. Autour, des poires, des noix et un sécateur aux poignées rouges.",
       "about": "L’étiquette d’un colis de poires et de noix. Le QR code ouvre le site QR Code AI, le code-barres contient la référence de stock."
     },
     "concert": {
       "label": "Concert",
-      "name": "la photo de l’affiche",
+      "name": "l’image de l’affiche",
       "alt": "Une affiche de concert dans un cadre de zinc, éclairée par une lampe sur un mur de pierre, la nuit : une grosse lune orange en papier déchiré au-dessus d’une rivière bleue, le nom Ondaluna et un grand QR code pour réserver. À droite, une rivière et un pont de pierre flous, avec des reflets dorés.",
       "about": "Une affiche de concert dans la rue. À côté de « Réservez ici », un grand QR code ouvre le site QR Code AI."
     },
     "drink": {
       "label": "Canette",
-      "name": "la photo de la canette",
+      "name": "l’image de la canette",
       "alt": "Une canette fraîche posée sur un fond rouge corail, parmi des oranges sanguines coupées et des glaçons. Sur l’étiquette, un renard rieur serre une demi-orange contre lui, à côté d’un code-barres.",
       "about": "Une canette de soda à l’orange sanguine. Son code-barres EAN-13 compte treize chiffres, comme sur les produits d’un magasin."
     },
     "cafe": {
       "label": "Café",
-      "name": "la photo du café",
+      "name": "l’image du café",
       "alt": "Un chevalet rose avec un grand QR code bordeaux sur une table de café rouge cerise au soleil, à côté d’un café crème, d’une part de flan et de trois chouquettes ; on y lit « Bon café, bonne journée. » et « Scannez pour voir la carte ».",
       "about": "Un chevalet de table qui dit « Scannez pour voir la carte ». Son QR code ouvre le site QR Code AI."
     },
     "boarding": {
       "label": "Avion",
-      "name": "la photo de la carte d’embarquement",
+      "name": "l’image de la carte d’embarquement",
       "alt": "Une carte d’embarquement blanche et orange de Demo Air, de SUN à SEA, avec un code Aztec sur son talon jaune. Elle est posée sur un étui de passeport rouge, sur fond bleu cobalt, avec des lunettes de soleil ambrées et un foulard bleu ciel.",
       "about": "La carte d’embarquement d’une compagnie imaginaire. Son code Aztec contient le numéro du vol et le siège."
     },
     "skincare": {
       "label": "Crème",
-      "name": "la photo de la crème",
+      "name": "l’image de la crème",
       "alt": "Un haut étui rose pâle orné d’une pivoine en papier découpé et d’un code carré Data Matrix foncé, sur une surface rose brillante, à côté d’un tube rose, d’un pot de crème ouvert et d’une pivoine en fleur.",
       "about": "L’étui d’une crème à la pivoine. Le petit code carré contient un numéro de produit et un numéro de lot."
     },
     "museum": {
       "label": "Musée",
-      "name": "la photo du musée",
+      "name": "l’image du musée",
       "alt": "Un panneau blanc de la salle 4 sur le mur turquoise d’une galerie, occupé par un QR code bleu aux formes arrondies avec le logo de QR Code AI au centre, à côté d’une sculpture en boucles corail, jaune et bleue.",
       "about": "Un panneau au mur d’un musée, pour la salle 4. Son QR code porte un logo au centre et ouvre le scanner code-barres."
     },
     "market": {
       "label": "Marché",
-      "name": "la photo du marché",
+      "name": "l’image du marché",
       "alt": "Une nappe de lin abricot vue de dessus, avec des abricots, des courgettes, du thym, deux fromages de chèvre et de l’ail nouveau autour de cinq codes : un code-barres sur une étiquette d’abricots, un QR code sur une étiquette « Tarte ce soir », un Data Matrix sur une carte verte de thym, un second code-barres et un code Aztec sur un ticket de 14,50 €.",
-      "about": "Cinq codes sur une seule photo : deux étiquettes, une fiche de cagette et un ticket de caisse."
+      "about": "Cinq codes sur une seule image : deux étiquettes, une fiche de cagette et un ticket de caisse."
     },
     "coffee": {
       "label": "Sans code",
-      "name": "la photo du petit-déjeuner",
-      "alt": "Un café au lait et un croissant sur une table de café au soleil, sans aucun code sur la photo.",
+      "name": "l’image du petit-déjeuner",
+      "alt": "Un café au lait et un croissant sur une table de café au soleil, sans aucun code sur l’image.",
       "about": "Un café, un croissant et rien à lire. Le scanner répond qu’il n’a détecté aucun code."
     }
   },
   "samples": {
-    "title": "Ce que contient chaque photo",
-    "text": "Cliquez sur une photo pour la scanner en haut de la page. À côté de chacune, voici le texte exact que le scanner y lit."
+    "title": "Ce que contient chaque image",
+    "text": "Cliquez sur une image pour la scanner en haut de la page. À côté de chacune, voici le texte exact que le scanner y lit."
   },
   "how": {
     "title": "Comment scanner un QR code sur une image",
@@ -176,7 +176,7 @@
     "guides": "Les [intégrations du scanner QR code](qr_guides) et les [intégrations du scanner code-barres](bc_guides) montrent où le brancher. En anglais, le [tutoriel pour le navigateur](tutorial) construit une page de scan pas à pas, et le [code source de cette page](page_source) est un petit projet Vite à copier.",
     "fold": "Voir le code",
     "terminal": "Terminal",
-    "logs": "Avec la photo du colis, la console affiche :"
+    "logs": "Avec l’image du colis, la console affiche :"
   },
   "packages": {
     "title": "Le même scanner dans votre langage",
@@ -299,7 +299,7 @@
     "loading": "Chargement du scanner…",
     "waiting": "À suivre : {name}.",
     "ready": "Prêt à scanner",
-    "readyHint": "Touchez une photo, ou choisissez une des vôtres.",
+    "readyHint": "Touchez une image d’exemple, ou choisissez une des vôtres.",
     "scanning": "Lecture en cours…",
     "searching": {
       "frame": "Mode express, {name}.",
@@ -331,7 +331,7 @@
       "guide": "Lisez dans le guide : ",
       "guideName": "Le code ne se lit pas ? Vérifiez quatre points",
       "guideEnd": ".",
-      "sample": "Voyez ce que donne la lecture d’une photo qui contient deux codes.",
+      "sample": "Voyez ce que donne la lecture d’une image qui contient deux codes.",
       "scan": "Scanner {name}"
     },
     "kinds": {
@@ -389,8 +389,8 @@
       "other": "À {count} endroits de l’image."
     },
     "noText": "Ce code ne contient pas de texte.",
-    "line": "Le trait sur la photo montre où le scanner a lu les barres.",
-    "dots": "Les points sur la photo sont ceux que le scanner a mesurés. Il n’a pas pu confirmer le bord de ce code.",
+    "line": "Le trait sur l’image montre où le scanner a lu les barres.",
+    "dots": "Les points sur l’image sont ceux que le scanner a mesurés. Il n’a pas pu confirmer le bord de ce code.",
     "tag": "Code {code} : aller à sa fiche",
     "open": "Ouvrir {host}",
     "newTab": " dans un nouvel onglet",
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} dépasse 32 Mio. Choisissez une image plus légère.",
     "fileUnread": "Le fichier n’a pas pu être lu",
     "fileUnreadHint": "Impossible de lire {name}. Choisissez-le à nouveau.",
-    "pictureUnread": "La photo ne s’est pas chargée",
+    "pictureUnread": "L’image ne s’est pas chargée",
     "pictureUnreadHint": "Rien n’a été scanné, car {cause}. Rechargez la page pour réessayer, ou choisissez une de vos images.",
     "causes": {
       "unreachable": "son adresse est injoignable",
       "status": "le serveur a répondu HTTP {status}",
-      "type": "le serveur n’a pas envoyé la photo",
+      "type": "le serveur n’a pas envoyé l’image",
       "changed": "le serveur a envoyé un autre fichier à sa place"
     },
     "notLoaded": "Le scanner ne s’est pas chargé",

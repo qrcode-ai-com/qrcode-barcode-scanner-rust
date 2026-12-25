@@ -3,8 +3,8 @@
   "menu": "言語",
   "title": "QRコード読み取り・バーコードリーダー",
   "intro": "画像に写っているQRコードとバーコードをすべて読み取り、中の文字列をそのまま表示します。オープンソースのスキャナーのPythonデモです。{pick}",
-  "pick": "写真を選んで、コードの中身を確かめてください。",
-  "pick_or_upload": "写真を選んで、コードの中身を確かめてください。お手元の画像もアップロードできます。",
+  "pick": "画像を選んで、コードの中身を確かめてください。",
+  "pick_or_upload": "画像を選んで、コードの中身を確かめてください。お手元の画像もアップロードできます。",
   "samples": {
     "parcel": {
       "label": "荷物",
@@ -49,7 +49,7 @@
     "coffee-without-code": {
       "label": "コードなし",
       "alt": "日の当たるカフェのテーブルに置かれたコーヒーとクロワッサン。コードは写っていない",
-      "holds": "コードが写っていない写真です。何も見つからないまま、読み取りが終わります。"
+      "holds": "コードが写っていない画像です。何も見つからないまま、読み取りが終わります。"
     }
   },
   "upload": "画像をアップロード",
@@ -132,7 +132,7 @@
   },
   "budget": "制限時間（ミリ秒）",
   "budget_help": "0にすると、最後まで読み取ります。",
-  "samples_only": "このページで読み取れるのは、用意した写真だけです。お手元の画像は、オンラインの[QRコード読み取り](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)か[バーコード読み取り](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)で読み取れます。[このアプリをお使いのパソコンで動かす](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)こともできます（英語）。",
+  "samples_only": "このページで読み取れるのは、用意したサンプル画像だけです。お手元の画像は、オンラインの[QRコード読み取り](https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)か[バーコード読み取り](https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A)で読み取れます。[このアプリをお使いのパソコンで動かす](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)こともできます（英語）。",
   "note": "[QR Code & Barcode Scanner](repository) {version}は、このページを配信しているサーバーで動いています。画像はメモリ上で読み取り、このアプリは何も保存しません。Streamlit Community Cloudでは、米国にあるStreamlitのサーバーで動き、Streamlitがページの利用統計を記録します。",
   "banner_alt": "Rustで書かれたひとつのエンジンが、コンサートのポスターのQRコード、飲み物の缶のEAN-13バーコード、搭乗券のAztecコードを読み取っている図。Rust、Node.js、ブラウザ、Python、Go、PHP、コマンドラインに対応",
   "links_title": "カメラで読み取る、試すためのコードを作る",
@@ -160,7 +160,7 @@
   ],
   "steps_text": "このアプリは、サーバーのPythonプロセスで動くエンジンに画像を渡し、返ってきたレポートをもとに印を描いています。",
   "returns_title": "読み取りの結果",
-  "returns_text": "1枚の写真につき、レポートは1つです。コードごとに、種類、正確な文字列、エンジンが測った位置が入っています。",
+  "returns_text": "1枚の画像につき、レポートは1つです。コードごとに、種類、正確な文字列、エンジンが測った位置が入っています。",
   "formats_title": "対応するコードの種類",
   "families": {
     "qr": {

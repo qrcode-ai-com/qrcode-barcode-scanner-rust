@@ -55,7 +55,7 @@
     "choose": "Izberi sliko",
     "paste": "Prilepi",
     "hint": "PNG, JPEG, WebP ali GIF. Sliko lahko spustite kamor koli na strani.",
-    "gallery": "Preizkusne fotografije",
+    "gallery": "Vzorčne slike",
     "result": "Rezultat",
     "search": "Način",
     "frame": "Najhitrejši",
@@ -71,62 +71,62 @@
   "pictures": {
     "parcel": {
       "label": "Paket",
-      "name": "fotografija paketa",
+      "name": "slika paketa",
       "alt": "Sivkasto moder paket na mizi iste barve, pogled od zgoraj: na beli nalepki sta temno rdeča koda QR na rožnati podlagi in široka črtna koda. Okrog so rdečelične marelice, z vrvico povezan šopek sivke in kozarec marelične marmelade z žličko.",
       "about": "Nalepka paketa z marelicami in sivko. Koda QR odpre spletno mesto QR Code AI, v črtni kodi pa je skladiščna številka."
     },
     "concert": {
       "label": "Koncert",
-      "name": "fotografija koncertnega plakata",
+      "name": "slika koncertnega plakata",
       "alt": "Uokvirjen koncertni plakat na temno zeleni steni, osvetljen s svetilko: limonasto rumena luna nad izrezljanimi in pobarvanimi gorskimi grebeni, ime Ondaluna in velika koda QR za vstopnice. Levo večerno dvorišče z gankom, pelargonijami, nizom žarnic in okroglimi mizicami.",
       "about": "Koncertni plakat na dvorišču z gankom. Koda QR ob napisu »Vstopnice tukaj« odpre spletno mesto QR Code AI."
     },
     "drink": {
       "label": "Pijača",
-      "name": "fotografija pločevinke",
+      "name": "slika pločevinke",
       "alt": "Hladna pločevinka pijače na koralno rdeči podlagi med prerezanimi rdečimi pomarančami in ledom. Na etiketi nasmejana lisica objema polovico pomaranče, ob njej je črtna koda.",
       "about": "Pločevinka pijače iz rdečih pomaranč. Njena črtna koda EAN-13 ima trinajst števk, kot na vsakem izdelku v trgovini."
     },
     "cafe": {
       "label": "Kavarna",
-      "name": "fotografija iz kavarne",
+      "name": "slika iz kavarne",
       "alt": "Kremna kartica z veliko temno kodo QR na mizi iz rdečega marmorja, ob njej kava z mlečno peno in kozarec vode na pladnju, dve rezini makove potice in skledica sliv. Na kartici piše »Dobro jutro, kava že diši.« in »Skenirajte za meni«.",
       "about": "Kartica na mizi v kavarni z napisom »Skenirajte za meni«. Njena koda QR odpre spletno mesto QR Code AI."
     },
     "boarding": {
       "label": "Let",
-      "name": "fotografija vstopnega kupona",
+      "name": "slika vstopnega kupona",
       "alt": "Belo-oranžen vstopni kupon Demo Air od SUN do SEA s kodo Aztec na rumenem odrezku. Leži na rdečem ovitku za potni list na kobaltno modri podlagi, ob sončnih očalih jantarne barve in svetlo modri ruti.",
       "about": "Vstopni kupon letalske družbe, ki ne obstaja. V kodi Aztec sta številka leta in sedež."
     },
     "skincare": {
       "label": "Krema",
-      "name": "fotografija kreme",
+      "name": "slika kreme",
       "alt": "Visoka bledo rožnata škatla s potoniko, izrezano iz papirja, in temno kvadratno kodo Data Matrix na sijoči rožnati površini, ob rožnati tubi, odprtem lončku kreme in razcveteli potoniki.",
       "about": "Škatla kreme s potoniko. V mali kvadratni kodi sta številka izdelka in serija."
     },
     "museum": {
       "label": "Muzej",
-      "name": "fotografija iz muzeja",
+      "name": "slika iz muzeja",
       "alt": "Bela tablica z napisom »Room 4« na turkizni steni galerije, na njej zaobljena modra koda QR z logotipom QR Code AI na sredini, ob njej kip iz koralnih, rumenih in modrih zank.",
       "about": "Tablica dvorane 4 na steni muzeja. Koda QR z logotipom na sredini odpre bralnik črtnih kod."
     },
     "market": {
       "label": "Tržnica",
-      "name": "fotografija s tržnice",
+      "name": "slika s tržnice",
       "alt": "Koralni prt na tržnici, pogled od zgoraj: rdeča in rumena paprika, slive, česen, koruza, makove glavice in lisičke okrog petih kod. Črtna koda na nalepki za slive, koda QR na listku »Danes gobova juha«, Data Matrix na modrozeleni kartici za mak, druga črtna koda in koda Aztec na računu za 16 €.",
-      "about": "Pet kod na eni fotografiji: cenovna nalepka, listek, kartica z zaboja in račun."
+      "about": "Pet kod na eni sliki: cenovna nalepka, listek, kartica z zaboja in račun."
     },
     "coffee": {
       "label": "Brez kode",
-      "name": "fotografija kave",
-      "alt": "Bela kava in rogljiček na sončni mizi v kavarni, na fotografiji ni nobene kode.",
+      "name": "slika kave",
+      "alt": "Bela kava in rogljiček na sončni mizi v kavarni, na sliki ni nobene kode.",
       "about": "Kava, rogljiček in nič za skeniranje. Bralnik odgovori, da ni našel nobene kode."
     }
   },
   "samples": {
-    "title": "Kaj je na preizkusnih fotografijah",
-    "text": "Pritisnite fotografijo in skenira se na vrhu strani. Ob vsaki je natančno besedilo, ki ga bralnik prebere na njej."
+    "title": "Kaj je na vzorčnih slikah",
+    "text": "Pritisnite sliko in skenira se na vrhu strani. Ob vsaki je natančno besedilo, ki ga bralnik prebere na njej."
   },
   "how": {
     "title": "Kako poteka skeniranje kode QR s slike",
@@ -176,7 +176,7 @@
     "guides": "[Vodniki za bralnik kod QR](qr_guides) in [vodniki za bralnik črtnih kod](bc_guides) pokažejo, kje ga lahko uporabite. V angleščini je na voljo [vodnik za brskalnik](tutorial), ki korak za korakom zgradi stran za skeniranje, [izvorna koda te strani](page_source) pa je majhen projekt Vite, ki ga lahko kopirate.",
     "fold": "Pokaži kodo",
     "terminal": "Terminal",
-    "logs": "Pri fotografiji paketa konzola izpiše:"
+    "logs": "Pri sliki paketa konzola izpiše:"
   },
   "packages": {
     "title": "Isti bralnik v vašem programskem jeziku",
@@ -299,7 +299,7 @@
     "loading": "Bralnik se nalaga…",
     "waiting": "Naslednja: {name}.",
     "ready": "Pripravljeno za skeniranje",
-    "readyHint": "Pritisnite fotografijo ali izberite svojo sliko.",
+    "readyHint": "Pritisnite vzorčno sliko ali izberite svojo.",
     "scanning": "Skeniranje…",
     "searching": {
       "frame": "Najhitrejši način, {name}.",
@@ -319,9 +319,9 @@
     },
     "none": "Najdena ni bila nobena koda",
     "unlisted": "Na seznamu ni kod",
-    "where": "Slika: {name}. Čas: {time}.",
-    "whereSized": "Slika: {name}, {width} × {height} slikovnih pik. Čas: {time}.",
-    "stopped": "Slika: {name}. Skeniranje se je ustavilo pred koncem, zato je lahko na sliki še kakšna koda.",
+    "where": "Vir: {name}. Čas: {time}.",
+    "whereSized": "Vir: {name}, {width} × {height} slikovnih pik. Čas: {time}.",
+    "stopped": "Vir: {name}. Skeniranje se je ustavilo pred koncem, zato je lahko na sliki še kakšna koda.",
     "maybeMore": "Na sliki je lahko še več kod.",
     "next": {
       "title": "Kaj poskusiti zdaj",
@@ -333,7 +333,7 @@
       "guide": "Preberite v vodniku: ",
       "guideName": "Koda se ne prebere? Preverite štiri stvari",
       "guideEnd": ".",
-      "sample": "Poglejte, kaj pokaže skeniranje fotografije z dvema kodama.",
+      "sample": "Poglejte, kaj pokaže skeniranje slike z dvema kodama.",
       "scan": "Skeniraj: {name}"
     },
     "kinds": {
@@ -435,12 +435,12 @@
     "tooLargeHint": "{name} presega 32\u00a0MiB. Izberite manjšo sliko.",
     "fileUnread": "Datoteke ni mogoče prebrati",
     "fileUnreadHint": "{name}: datoteke ni bilo mogoče prebrati. Izberite jo znova.",
-    "pictureUnread": "Fotografija se ni naložila",
+    "pictureUnread": "Slika se ni naložila",
     "pictureUnreadHint": "Nič ni bilo skenirano, ker {cause}. Znova naložite stran ali izberite svojo sliko.",
     "causes": {
-      "unreachable": "se naslov fotografije ne odziva",
+      "unreachable": "se naslov slike ne odziva",
       "status": "je strežnik odgovoril s HTTP {status}",
-      "type": "strežnik ni poslal fotografije",
+      "type": "strežnik ni poslal slike",
       "changed": "je strežnik poslal drugo datoteko"
     },
     "notLoaded": "Bralnik se ni naložil",
@@ -454,10 +454,10 @@
     },
     "refusedOther": "{name}: datoteka ni bila sprejeta. {message} ({code})",
     "fault": "Bralnik se je ustavil",
-    "faultHint": "Bralnik se je med skeniranjem ustavil. Slika: {name}. Pred naslednjim skeniranjem znova naložite stran. ({message})",
+    "faultHint": "Bralnik se je med skeniranjem ustavil. Vir: {name}. Pred naslednjim skeniranjem znova naložite stran. ({message})",
     "comparing": "Skeniranje v vseh načinih: {name}…",
     "compareNone": "nobena",
-    "compared": "Prebrane kode in čas vsakega skeniranja na tej napravi. Slika: {name}.",
+    "compared": "Prebrane kode in čas vsakega skeniranja na tej napravi. Vir: {name}.",
     "compareStopped": "Primerjava se je ustavila: {message}"
   }
 }

@@ -3,8 +3,8 @@
   "menu": "Dil",
   "title": "QR kod ve barkod okuyucu",
   "intro": "Bu QR kod ve barkod okuyucu, bir görseldeki tüm kodları okur. Sayfa, açık kaynaklı okuyucunun Python demosudur. {pick}",
-  "pick": "Bir fotoğraf seçin ve içinde ne olduğunu görün.",
-  "pick_or_upload": "Bir fotoğraf seçip içinde ne olduğunu görün veya kendi görselinizi yükleyin.",
+  "pick": "Bir görsel seçin ve içinde ne olduğunu görün.",
+  "pick_or_upload": "Bir görsel seçip içinde ne olduğunu görün veya kendi görselinizi yükleyin.",
   "samples": {
     "parcel": {
       "label": "Paket",
@@ -133,7 +133,7 @@
   },
   "budget": "Milisaniye cinsinden süre sınırı",
   "budget_help": "0 değerinde tarama sonuna kadar sürer.",
-  "samples_only": "Bu sayfa yalnızca kendi örnek fotoğraflarını tarar. Kendi görselinizi okumak için [online QR kod okuyucuyu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) veya [online barkod okuyucuyu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) açın ya da [bu uygulamayı bilgisayarınızda çalıştırın](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (İngilizce).",
+  "samples_only": "Bu sayfa yalnızca kendi örnek görsellerini tarar. Kendi görselinizi okumak için [online QR kod okuyucuyu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) veya [online barkod okuyucuyu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) açın ya da [bu uygulamayı bilgisayarınızda çalıştırın](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (İngilizce).",
   "note": "[QR Code & Barcode Scanner](repository) {version}, bu sayfayı sunan bilgisayarda çalışır. Görsel bellekte okunur ve uygulama hiçbir şey saklamaz. Streamlit Community Cloud’da bu bilgisayar, Streamlit’in Amerika Birleşik Devletleri’ndeki bir sunucusudur ve Streamlit sayfanın kullanım istatistiklerini kaydeder.",
   "banner_alt": "Rust ile yazılmış tek bir motor, bir konser afişindeki QR kodu, bir içecek kutusundaki EAN-13 barkodunu ve bir biniş kartındaki Aztec kodunu okuyor. Rust, Node.js, tarayıcı, Python, Go, PHP ve komut satırı için",
   "links_title": "Kamerayla tarayın veya denemek için kod oluşturun",
@@ -161,7 +161,7 @@
   ],
   "steps_text": "Uygulama, görselin baytlarını sunucudaki Python programının içinde çalışan motora verir, ardından işaretleri rapora göre çizer.",
   "returns_title": "Ne elde edersiniz?",
-  "returns_text": "Fotoğrafın tamamı için tek bir rapor. Her kodun biçimi, tam metni ve motorun ölçtüğü yeri bu raporda yazar.",
+  "returns_text": "Görselin tamamı için tek bir rapor. Her kodun biçimi, tam metni ve motorun ölçtüğü yeri bu raporda yazar.",
   "formats_title": "Okuduğu QR kod ve barkod türleri",
   "families": {
     "qr": {

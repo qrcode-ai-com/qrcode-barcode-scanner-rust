@@ -3,8 +3,8 @@
   "menu": "Sprog",
   "title": "Scan QR-kode og stregkode",
   "intro": "Scan QR-kode eller stregkode fra et billede, også flere koder på én gang. Denne side er Python-demoen af en scanner, der er open source. {pick}",
-  "pick": "Vælg et foto, og se, hvad det indeholder.",
-  "pick_or_upload": "Vælg et foto, og se, hvad det indeholder, eller upload dit eget billede.",
+  "pick": "Vælg et billede, og se, hvad det indeholder.",
+  "pick_or_upload": "Vælg et billede, og se, hvad det indeholder, eller upload dit eget.",
   "samples": {
     "parcel": {
       "label": "Pakke",
@@ -44,7 +44,7 @@
     "market": {
       "label": "Marked",
       "alt": "Himmelblåt markedsbord set oppefra: nye kartofler, dild, ærter, radiser, jordbær, rugbrød og blåbær rundt om fem koder. En stregkode på jordbærrenes mærke, en QR-kode på skiltet »I dag koldskål«, en Data Matrix på det røde kort med dild, endnu en stregkode og en Aztec-kode på bonen på 150 kroner.",
-      "holds": "Fem koder på ét foto: et prismærke, et skilt, et kassekort og en bon."
+      "holds": "Fem koder på ét billede: et prismærke, et skilt, et kassekort og en bon."
     },
     "coffee-without-code": {
       "label": "Ingen kode",
@@ -133,7 +133,7 @@
   },
   "budget": "Tidsgrænse i millisekunder",
   "budget_help": "Med 0 kører scanningen helt til ende.",
-  "samples_only": "Denne side scanner kun sine egne fotos. Vil du scanne dit eget billede, så åbn [QR-kodescanneren online](https://qrcode-ai.com/da-DK/qr-kode-scanner) eller [stregkodescanneren online](https://qrcode-ai.com/da-DK/stregkodescanner), eller [kør appen på din egen computer](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (på engelsk).",
+  "samples_only": "Denne side scanner kun sine egne eksempelbilleder. Vil du scanne dit eget billede, så åbn [QR-kodescanneren online](https://qrcode-ai.com/da-DK/qr-kode-scanner) eller [stregkodescanneren online](https://qrcode-ai.com/da-DK/stregkodescanner), eller [kør appen på din egen computer](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (på engelsk).",
   "note": "[QR Code & Barcode Scanner](repository) {version} kører på den computer, der leverer denne side. Billedet læses i hukommelsen, og appen gemmer ikke noget. På Streamlit Community Cloud er det en Streamlit-server i USA, og Streamlit fører statistik over brugen af siden.",
   "banner_alt": "Én motor skrevet i Rust læser QR-koden på en koncertplakat, EAN-13-stregkoden på en sodavandsdåse og Aztec-koden på et boardingkort, til Rust, Node.js, browseren, Python, Go, PHP og kommandolinjen",
   "links_title": "Scan med kameraet, eller lav en kode at teste med",
@@ -161,7 +161,7 @@
   ],
   "steps_text": "Appen giver billedet til motoren, som kører på serveren i appens Python-proces, og tegner markeringerne ud fra rapporten.",
   "returns_title": "Det får du tilbage",
-  "returns_text": "Én rapport for hele fotoet. For hver kode giver den formatet, den nøjagtige tekst og det sted, hvor motoren målte den.",
+  "returns_text": "Én rapport for hele billedet. For hver kode giver den formatet, den nøjagtige tekst og det sted, hvor motoren målte den.",
   "formats_title": "QR-koder og stregkoder, den kan læse",
   "families": {
     "qr": {

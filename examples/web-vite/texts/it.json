@@ -55,7 +55,7 @@
     "choose": "Scegli un’immagine",
     "paste": "Incolla",
     "hint": "PNG, JPEG, WebP o GIF. Puoi anche trascinare l’immagine sulla pagina.",
-    "gallery": "Foto da provare",
+    "gallery": "Immagini da provare",
     "result": "Risultato",
     "search": "Modalità",
     "frame": "Istantanea",
@@ -63,70 +63,70 @@
     "full": "Approfondita",
     "report": "Rapporto completo (JSON)",
     "reportLabel": "Rapporto completo",
-    "compare": "Confronta le tre modalità su questa foto",
-    "compareHint": "Quando apri questa parte, la foto viene letta tre volte.",
+    "compare": "Confronta le tre modalità su questa immagine",
+    "compareHint": "Quando apri questa parte, l’immagine viene letta tre volte.",
     "codes": "Codici letti",
     "time": "Durata"
   },
   "pictures": {
     "parcel": {
       "label": "Pacco",
-      "name": "foto del pacco",
+      "name": "immagine del pacco",
       "alt": "Una scatola di cartone vista dall’alto su un piano color terracotta: l’etichetta bianca porta un QR code marrone scuro su fondo verde chiaro e un codice a barre largo. Intorno ci sono bergamotti, un rametto d’ulivo, una ciotola di olive scure e della pasta corta che esce da un cartoccio azzurro.",
       "about": "L’etichetta di un pacco di bergamotti e olive. Il QR code apre il sito di QR Code AI, il codice a barre contiene il riferimento di magazzino."
     },
     "concert": {
       "label": "Concerto",
-      "name": "foto della locandina",
+      "name": "immagine della locandina",
       "alt": "Un manifesto di concerto con cornice di ferro su un muro ocra scrostato: una grande luna dorata sopra onde arancioni con un nastro blu, il nome Ondaluna e un QR code grande per i biglietti. A destra, un arco di pietra si apre su un cortile con un limone in vaso e sedie di legno.",
       "about": "La locandina di un concerto in strada. Accanto a «Biglietti qui», un grande QR code apre il sito di QR Code AI."
     },
     "drink": {
       "label": "Lattina",
-      "name": "foto della lattina",
+      "name": "immagine della lattina",
       "alt": "Una lattina fredda su un fondo rosso corallo, tra arance rosse tagliate e ghiaccio. Sull’etichetta una volpe che ride abbraccia mezza arancia, accanto a un codice a barre.",
       "about": "Una lattina di aranciata rossa. Il suo codice a barre EAN-13 ha tredici cifre, come sui prodotti di un negozio."
     },
     "cafe": {
       "label": "Bar",
-      "name": "foto del bar",
+      "name": "immagine del bar",
       "alt": "Un cartoncino rosa con un QR code grande su un tavolino di marmo rosa, accanto a un espresso, un bicchiere d’acqua e un cornetto alla marmellata; si legge «Buon caffè, buongiorno.» e «Scopri il menù».",
       "about": "Un cartoncino da tavolo che dice «Scopri il menù». Il suo QR code apre il generatore di QR code."
     },
     "boarding": {
       "label": "Imbarco",
-      "name": "foto della carta d’imbarco",
+      "name": "immagine della carta d’imbarco",
       "alt": "Una carta d’imbarco bianca e arancione di Demo Air, da SUN a SEA, con un codice Aztec sul tagliando giallo. È appoggiata su una custodia rossa per passaporto su fondo blu cobalto, con occhiali da sole color ambra e un foulard azzurro.",
       "about": "La carta d’imbarco di una compagnia aerea inventata. Il suo codice Aztec contiene il volo e il posto."
     },
     "skincare": {
       "label": "Crema",
-      "name": "foto della crema",
+      "name": "immagine della crema",
       "alt": "Una scatola alta di cosmetici, rosa pallido, con una peonia di carta ritagliata e un codice quadrato Data Matrix scuro, su una superficie rosa lucida, accanto a un tubetto rosa, un vasetto di crema aperto e una peonia.",
       "about": "La scatola di una crema alla peonia. Il piccolo codice quadrato contiene un numero di prodotto e un lotto."
     },
     "museum": {
       "label": "Museo",
-      "name": "foto del museo",
+      "name": "immagine del museo",
       "alt": "Un pannello bianco della sala 4 sulla parete turchese di una galleria, con un grande QR code blu dalle forme arrotondate e il logo di QR Code AI al centro, accanto a una scultura ad anelli color corallo, giallo e blu.",
       "about": "Un pannello sulla parete di un museo, per la sala 4. Il suo QR code ha un logo al centro e apre il lettore codice a barre."
     },
     "market": {
       "label": "Mercato",
-      "name": "foto del mercato",
+      "name": "immagine del mercato",
       "alt": "Un banco del mercato di legno azzurro visto dall’alto, con pomodorini, zucchine con il fiore, basilico, cipollotti e un pezzo di pecorino intorno a cinque codici: un codice a barre su un’etichetta di pomodorini, un QR code su un’etichetta «Fiori ripieni», un Data Matrix su un cartellino rosso del basilico, un secondo codice a barre e un codice Aztec su uno scontrino da 14,50 €.",
-      "about": "Cinque codici in una sola foto: un adesivo del prezzo, un cartellino, il cartoncino di una cassetta e uno scontrino."
+      "about": "Cinque codici in una sola immagine: un adesivo del prezzo, un cartellino, il cartoncino di una cassetta e uno scontrino."
     },
     "coffee": {
       "label": "Colazione",
-      "name": "foto della colazione",
-      "alt": "Un cappuccino e un cornetto sul tavolino soleggiato di un bar, senza alcun codice nella foto.",
+      "name": "immagine della colazione",
+      "alt": "Un cappuccino e un cornetto sul tavolino soleggiato di un bar, senza alcun codice nell’immagine.",
       "about": "Un cappuccino, un cornetto e niente da leggere. Il lettore risponde che non ha trovato nessun codice."
     }
   },
   "samples": {
-    "title": "Che cosa contiene ogni foto",
-    "text": "Fai clic su una foto per leggerla in alto nella pagina. Accanto c’è il testo esatto che il lettore vi legge."
+    "title": "Che cosa contiene ogni immagine",
+    "text": "Fai clic su un’immagine per leggerla in alto nella pagina. Accanto c’è il testo esatto che il lettore vi legge."
   },
   "how": {
     "title": "Come leggere un QR code da un’immagine",
@@ -176,7 +176,7 @@
     "guides": "Le [integrazioni del lettore QR code](qr_guides) e le [integrazioni del lettore codice a barre](bc_guides) mostrano dove collegarlo. In inglese, il [tutorial per il browser](tutorial) costruisce una pagina di lettura passo dopo passo, e il [codice sorgente di questa pagina](page_source) è un piccolo progetto Vite da copiare.",
     "fold": "Mostra il codice",
     "terminal": "Terminale",
-    "logs": "Con la foto del pacco, la console mostra:"
+    "logs": "Con l’immagine del pacco, la console mostra:"
   },
   "packages": {
     "title": "Lo stesso lettore nel tuo linguaggio",
@@ -299,7 +299,7 @@
     "loading": "Caricamento del lettore…",
     "waiting": "Tra poco: {name}.",
     "ready": "Pronto per la lettura",
-    "readyHint": "Tocca una foto o scegli una tua immagine.",
+    "readyHint": "Tocca un’immagine di esempio o scegline una tua.",
     "scanning": "Lettura in corso…",
     "searching": {
       "frame": "Modalità istantanea, {name}.",
@@ -317,9 +317,9 @@
     },
     "none": "Nessun codice trovato",
     "unlisted": "Nessun codice elencato",
-    "where": "Immagine: {name}, in {time}.",
-    "whereSized": "Immagine: {name}, {width} × {height} pixel, in {time}.",
-    "stopped": "Immagine: {name}. La lettura si è fermata prima della fine, quindi l’immagine potrebbe contenere ancora un codice.",
+    "where": "Fonte: {name}, in {time}.",
+    "whereSized": "Fonte: {name}, {width} × {height} pixel, in {time}.",
+    "stopped": "Fonte: {name}. La lettura si è fermata prima della fine, quindi l’immagine potrebbe contenere ancora un codice.",
     "maybeMore": "L’immagine potrebbe contenerne altri.",
     "next": {
       "title": "Che cosa puoi fare ora",
@@ -331,8 +331,8 @@
       "guide": "Leggi nella guida: ",
       "guideName": "Il codice non si legge? Controlla quattro cose",
       "guideEnd": ".",
-      "sample": "Guarda il risultato di una foto che contiene due codici.",
-      "scan": "Leggi la {name}"
+      "sample": "Guarda il risultato di un’immagine che contiene due codici.",
+      "scan": "Leggi l’{name}"
     },
     "kinds": {
       "url": "Indirizzo web",
@@ -389,8 +389,8 @@
       "other": "In {count} punti dell’immagine."
     },
     "noText": "Questo codice non contiene testo.",
-    "line": "La linea sulla foto mostra dove il lettore ha letto le barre.",
-    "dots": "I punti sulla foto sono quelli misurati dal lettore. Il bordo di questo codice non è stato confermato.",
+    "line": "La linea sull’immagine mostra dove il lettore ha letto le barre.",
+    "dots": "I punti sull’immagine sono quelli misurati dal lettore. Il bordo di questo codice non è stato confermato.",
     "tag": "Codice {code}: vai alla scheda",
     "open": "Apri {host}",
     "newTab": " in una nuova scheda",
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} supera i 32 MiB. Scegli un’immagine più leggera.",
     "fileUnread": "Impossibile leggere il file",
     "fileUnreadHint": "Non è stato possibile leggere {name}. Scegli di nuovo il file.",
-    "pictureUnread": "La foto non è stata caricata",
+    "pictureUnread": "L’immagine non è stata caricata",
     "pictureUnreadHint": "Non è stato letto nulla, perché {cause}. Ricarica la pagina per riprovare o scegli una tua immagine.",
     "causes": {
-      "unreachable": "l’indirizzo della foto non è raggiungibile",
+      "unreachable": "l’indirizzo dell’immagine non è raggiungibile",
       "status": "il server ha risposto HTTP {status}",
-      "type": "il server non ha inviato la foto",
+      "type": "il server non ha inviato l’immagine",
       "changed": "il server ha inviato un altro file al suo posto"
     },
     "notLoaded": "Il lettore non è stato caricato",
@@ -450,10 +450,10 @@
     },
     "refusedOther": "File rifiutato, {name}: {message} ({code})",
     "fault": "Il lettore si è fermato",
-    "faultHint": "Immagine: {name}. La lettura si è interrotta. Ricarica la pagina prima di riprovare. ({message})",
+    "faultHint": "Fonte: {name}. La lettura si è interrotta. Ricarica la pagina prima di riprovare. ({message})",
     "comparing": "Lettura in ogni modalità: {name}…",
     "compareNone": "nessuno",
-    "compared": "Codici letti e durata di ogni lettura su questo dispositivo. Immagine: {name}.",
+    "compared": "Codici letti e durata di ogni lettura su questo dispositivo. Fonte: {name}.",
     "compareStopped": "Il confronto si è fermato: {message}"
   }
 }

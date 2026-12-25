@@ -3,8 +3,8 @@
   "menu": "Limbă",
   "title": "Scanare cod QR și cod de bare",
   "intro": "Scanare cod QR sau cod de bare dintr-o imagine, chiar și mai multe coduri deodată. Pagina aceasta este demonstrația Python a unui cititor cu sursă deschisă. {pick}",
-  "pick": "Alege o fotografie și vezi ce conține.",
-  "pick_or_upload": "Alege o fotografie și vezi ce conține sau încarcă o imagine de-a ta.",
+  "pick": "Alege o imagine și vezi ce conține.",
+  "pick_or_upload": "Alege o imagine și vezi ce conține sau încarcă una de-a ta.",
   "samples": {
     "parcel": {
       "label": "Colet",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Piață",
       "alt": "O pânză verde-smarald la piață, văzută de sus: ardei roșii, roșii, telemea, struguri, nuci, semințe de floarea-soarelui și ceapă roșie în jurul a cinci coduri. Cod de bare pe eticheta strugurilor, cod QR pe un cartonaș „Azi zacuscă”, Data Matrix pe cartonașul arămiu al nucilor, al doilea cod de bare și un cod Aztec pe bonul de 68 de lei.",
-      "holds": "Cinci coduri într-o singură fotografie: o etichetă de preț, un cartonaș, eticheta unei lădițe și un bon."
+      "holds": "Cinci coduri într-o singură imagine: o etichetă de preț, un cartonaș, eticheta unei lădițe și un bon."
     },
     "coffee-without-code": {
       "label": "Fără cod",
-      "alt": "O cafea cu lapte și un croissant pe masa însorită a unei cafenele, fără niciun cod în fotografie.",
+      "alt": "O cafea cu lapte și un croissant pe masa însorită a unei cafenele, fără niciun cod în imagine.",
       "holds": "O cafea, un croissant și nimic de scanat. Scanerul răspunde că nu a găsit niciun cod."
     }
   },
@@ -134,7 +134,7 @@
   },
   "budget": "Limită de timp în milisecunde",
   "budget_help": "Cu 0, scanarea merge până la capăt.",
-  "samples_only": "Pagina aceasta scanează doar fotografiile ei. Pentru o imagine de-a ta, deschide [cititorul de coduri QR online](https://qrcode-ai.com/ro-RO/scanare-cod-qr) sau [cititorul de coduri de bare online](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare) ori [rulează aplicația pe calculatorul tău](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (în engleză).",
+  "samples_only": "Pagina aceasta scanează doar imaginile ei de exemplu. Pentru o imagine de-a ta, deschide [cititorul de coduri QR online](https://qrcode-ai.com/ro-RO/scanare-cod-qr) sau [cititorul de coduri de bare online](https://qrcode-ai.com/ro-RO/cititor-cod-de-bare) ori [rulează aplicația pe calculatorul tău](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (în engleză).",
   "note": "[QR Code & Barcode Scanner](repository) {version} rulează pe calculatorul care servește această pagină. Imaginea este citită în memorie, iar aplicația nu păstrează nimic. Pe Streamlit Community Cloud este vorba de un server Streamlit din Statele Unite, iar Streamlit strânge statistici de utilizare a paginii.",
   "banner_alt": "Un singur motor scris în Rust citește codul QR de pe un afiș de concert, codul de bare EAN-13 de pe o doză de suc și codul Aztec de pe o carte de îmbarcare, pentru Rust, Node.js, browser, Python, Go, PHP și linia de comandă",
   "links_title": "Scanează cu camera sau creează un cod de probă",
@@ -162,7 +162,7 @@
   ],
   "steps_text": "Aplicația trimite imaginea motorului, care rulează pe server, în procesul Python al aplicației, apoi desenează marcajele după raport.",
   "returns_title": "Ce primești",
-  "returns_text": "Un singur raport pentru toată fotografia. Pentru fiecare cod, el dă formatul, textul exact și locul unde l-a măsurat motorul.",
+  "returns_text": "Un singur raport pentru toată imaginea. Pentru fiecare cod, el dă formatul, textul exact și locul unde l-a măsurat motorul.",
   "formats_title": "Codurile QR și codurile de bare pe care le citește",
   "families": {
     "qr": {

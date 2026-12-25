@@ -3,8 +3,8 @@
   "menu": "Jezik",
   "title": "Bar kod čitač i QR skener",
   "intro": "Bar kod čitač i QR skener koji čita kodove sa slike, i više njih odjednom. Ova stranica je Python demonstracija skenera otvorenog koda. {pick}",
-  "pick": "Izaberite fotografiju i pogledajte šta je na njoj.",
-  "pick_or_upload": "Izaberite fotografiju i pogledajte šta je na njoj ili otpremite svoju sliku.",
+  "pick": "Izaberite sliku i pogledajte šta je na njoj.",
+  "pick_or_upload": "Izaberite sliku i pogledajte šta je na njoj ili otpremite svoju.",
   "samples": {
     "parcel": {
       "label": "Paket",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Pijaca",
       "alt": "Smaragdni stolnjak na pijaci, snimljen odozgo: crvene paprike, paradajz, beli sir, grožđe, orasi, semenke suncokreta i crveni luk oko pet kodova. Bar-kod na nalepnici za grožđe, QR kod na tablici „Danas ajvar“, Data Matrix na narandžastoj kartici za semenke, drugi bar-kod i Aztec kod na računu od 970 dinara.",
-      "holds": "Pet kodova na jednoj fotografiji: nalepnica sa cenom, tablica, kartica sa gajbe i račun."
+      "holds": "Pet kodova na jednoj slici: nalepnica sa cenom, tablica, kartica sa gajbe i račun."
     },
     "coffee-without-code": {
       "label": "Bez koda",
-      "alt": "Bela kafa i kroasan na osunčanom stolu u kafiću, bez ijednog koda na fotografiji.",
+      "alt": "Bela kafa i kroasan na osunčanom stolu u kafiću, bez ijednog koda na slici.",
       "holds": "Kafa, kroasan i ništa za skeniranje. Skener odgovara da nije našao nijedan kod."
     }
   },
@@ -134,7 +134,7 @@
   },
   "budget": "Vremensko ograničenje u milisekundama",
   "budget_help": "Sa vrednošću 0 skeniranje ide do kraja.",
-  "samples_only": "Ova stranica skenira samo svoje fotografije. Za svoju sliku otvorite [onlajn QR skener](https://qrcode-ai.com/sr-RS/skener-qr-koda) ili [onlajn čitač bar-kodova](https://qrcode-ai.com/sr-RS/barkod-skener) ili [pokrenite aplikaciju na svom računaru](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (na engleskom).",
+  "samples_only": "Ova stranica skenira samo svoje ogledne slike. Za svoju sliku otvorite [onlajn QR skener](https://qrcode-ai.com/sr-RS/skener-qr-koda) ili [onlajn čitač bar-kodova](https://qrcode-ai.com/sr-RS/barkod-skener) ili [pokrenite aplikaciju na svom računaru](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (na engleskom).",
   "note": "[QR Code & Barcode Scanner](repository) {version} radi na računaru koji isporučuje ovu stranicu. Slika se čita u memoriji, a aplikacija ništa ne čuva. Na platformi Streamlit Community Cloud to je Streamlit server u Sjedinjenim Državama, a Streamlit beleži statistiku korišćenja stranice.",
   "banner_alt": "Jedan mehanizam napisan u jeziku Rust čita QR kod sa koncertnog plakata, bar-kod EAN-13 sa limenke soka i kod Aztec sa karte za ukrcavanje, za Rust, Node.js, pregledač, Python, Go, PHP i komandnu liniju",
   "links_title": "Skenirajte kamerom ili napravite kod za probu",
@@ -162,7 +162,7 @@
   ],
   "steps_text": "Aplikacija prosleđuje sliku mehanizmu, koji na serveru radi u njenom Python procesu, i po izveštaju crta oznake.",
   "returns_title": "Šta dobijate",
-  "returns_text": "Jedan izveštaj za celu fotografiju. Za svaki kod navodi format, tačan tekst i mesto na kojem ga je mehanizam izmerio.",
+  "returns_text": "Jedan izveštaj za celu sliku. Za svaki kod navodi format, tačan tekst i mesto na kojem ga je mehanizam izmerio.",
   "formats_title": "Bar-kodovi i QR kodovi koje čita",
   "families": {
     "qr": {

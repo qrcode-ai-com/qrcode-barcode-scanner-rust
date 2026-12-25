@@ -3,8 +3,8 @@
   "menu": "Språk",
   "title": "Skanna QR-kod och streckkod",
   "intro": "Skanna en QR-kod eller streckkod i en bild, eller flera på en gång. Sidan är en Python-demo av en skanner med öppen källkod. {pick}",
-  "pick": "Välj ett foto och se vad det innehåller.",
-  "pick_or_upload": "Välj ett foto och se vad det innehåller, eller ladda upp en egen bild.",
+  "pick": "Välj en bild och se vad den innehåller.",
+  "pick_or_upload": "Välj en bild och se vad den innehåller, eller ladda upp en egen.",
   "samples": {
     "parcel": {
       "label": "Paket",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Marknad",
       "alt": "Ett mintgrönt marknadsbord sett uppifrån med vit sparris, körsbär, kålrabbi, dill, rädisor och rågbröd runt fem koder: en streckkod på en körsbärsetikett, en QR-kod på en skylt med texten ”I dag sparris”, en Data Matrix på ett rosa dillkort, och en andra streckkod och en Aztec-kod på ett kvitto på 204 kronor.",
-      "holds": "Fem koder på ett foto: en prislapp, en skylt, ett lådkort och ett kvitto."
+      "holds": "Fem koder i en enda bild: en prislapp, en skylt, ett lådkort och ett kvitto."
     },
     "coffee-without-code": {
       "label": "Ingen kod",
-      "alt": "En latte och en croissant på ett soligt kafébord, utan någon kod på fotot.",
+      "alt": "En latte och en croissant på ett soligt kafébord, utan någon kod i bilden.",
       "holds": "En kaffe, en croissant och inget att läsa. Skannern svarar att ingen kod hittades."
     }
   },
@@ -133,7 +133,7 @@
   },
   "budget": "Tidsgräns i millisekunder",
   "budget_help": "Med 0 pågår skanningen tills den är klar.",
-  "samples_only": "Den här sidan skannar bara sina exempelfoton. Vill du skanna en egen bild kan du öppna [QR-skannern online](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare) eller [streckkodsläsaren online](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare), eller [köra appen på din egen dator](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (på engelska).",
+  "samples_only": "Den här sidan skannar bara sina exempelbilder. Vill du skanna en egen bild kan du öppna [QR-skannern online](https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare) eller [streckkodsläsaren online](https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare), eller [köra appen på din egen dator](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (på engelska).",
   "note": "[QR Code & Barcode Scanner](repository) {version} körs på datorn som levererar den här sidan. Bilden läses i minnet och appen sparar ingenting. På Streamlit Community Cloud är det en av Streamlits servrar i USA, och Streamlit för statistik över hur sidan används.",
   "banner_alt": "En enda motor, skriven i Rust, läser QR-koden på en konsertaffisch, EAN-13-streckkoden på en läskburk och Aztec-koden på ett boardingkort, för Rust, Node.js, webbläsaren, Python, Go, PHP och kommandoraden",
   "links_title": "Skanna med kameran eller skapa en kod att testa",
@@ -161,7 +161,7 @@
   ],
   "steps_text": "Appen skickar bilden till motorn, som körs i appens Python-process på servern, och ritar markeringarna utifrån rapporten.",
   "returns_title": "Det här får du tillbaka",
-  "returns_text": "En enda rapport för hela fotot. För varje kod anges formatet, den exakta texten och platsen där motorn mätte den.",
+  "returns_text": "En enda rapport för hela bilden. För varje kod anges formatet, den exakta texten och platsen där motorn mätte den.",
   "formats_title": "QR-koder och streckkoder som skannern läser",
   "families": {
     "qr": {

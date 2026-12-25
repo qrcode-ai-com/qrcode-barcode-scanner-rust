@@ -3,8 +3,8 @@
   "menu": "Kalba",
   "title": "QR kodo ir brūkšninių kodų skaitytuvas",
   "intro": "Šis QR kodo skaitytuvas iš vaizdo nuskaito ir brūkšninius kodus, net kelis vienu metu. Puslapis yra atvirojo kodo skaitytuvo Python demonstracija. {pick}",
-  "pick": "Pasirinkite nuotrauką ir pažiūrėkite, kas joje įrašyta.",
-  "pick_or_upload": "Pasirinkite nuotrauką ir pažiūrėkite, kas joje įrašyta, arba įkelkite savo vaizdą.",
+  "pick": "Pasirinkite vaizdą ir pažiūrėkite, kas jame įrašyta.",
+  "pick_or_upload": "Pasirinkite vaizdą ir pažiūrėkite, kas jame įrašyta, arba įkelkite savo.",
   "samples": {
     "parcel": {
       "label": "Siunta",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Turgus",
       "alt": "Žydras turgaus stalas iš viršaus: šviežios bulvės, krapai, žirniai, ridikėliai, braškės, juoda duona ir mėlynės aplink penkis kodus. Brūkšninis kodas braškių etiketėje, QR kodas kortelėje „Šiandien šaltibarščiai“, „Data Matrix“ kodas violetinėje krapų kortelėje, antras brūkšninis ir „Aztec“ kodas 14 eurų kvite.",
-      "holds": "Penki kodai vienoje nuotraukoje: kainos etiketė, lentelė, dėžės kortelė ir kvitas."
+      "holds": "Penki kodai viename vaizde: kainos etiketė, lentelė, dėžės kortelė ir kvitas."
     },
     "coffee-without-code": {
       "label": "Be kodo",
-      "alt": "Kava su pienu ir kruasanas ant saulėto kavinės staliuko, nuotraukoje nėra jokio kodo.",
+      "alt": "Kava su pienu ir kruasanas ant saulėto kavinės staliuko, vaizde nėra jokio kodo.",
       "holds": "Kava, kruasanas ir nieko, ką būtų galima nuskaityti. Skaitytuvas atsako, kad kodo nerado."
     }
   },
@@ -134,7 +134,7 @@
   },
   "budget": "Laiko riba milisekundėmis",
   "budget_help": "Nurodžius 0, nuskaitymas vyksta iki galo.",
-  "samples_only": "Šis puslapis nuskaito tik savo nuotraukas. Norėdami nuskaityti savo vaizdą, atverkite [QR kodų skaitytuvą internete](https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas) arba [brūkšninių kodų skaitytuvą internete](https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas), arba [paleiskite programą savo kompiuteryje](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (anglų kalba).",
+  "samples_only": "Šis puslapis nuskaito tik savo pavyzdinius vaizdus. Norėdami nuskaityti savo vaizdą, atverkite [QR kodų skaitytuvą internete](https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas) arba [brūkšninių kodų skaitytuvą internete](https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas), arba [paleiskite programą savo kompiuteryje](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (anglų kalba).",
   "note": "[QR Code & Barcode Scanner](repository) {version} veikia kompiuteryje, kuris pateikia šį puslapį. Vaizdas nuskaitomas atmintyje, o programa nieko nesaugo. „Streamlit Community Cloud“ aplinkoje tai „Streamlit“ serveris Jungtinėse Valstijose, o „Streamlit“ renka puslapio naudojimo statistiką.",
   "banner_alt": "Vienas Rust kalba parašytas variklis nuskaito QR kodą nuo koncerto plakato, EAN-13 brūkšninį kodą nuo gėrimo skardinės ir Aztec kodą nuo įlaipinimo kortelės; jis skirtas Rust, Node.js, naršyklei, Python, Go, PHP ir komandų eilutei",
   "links_title": "Nuskaitykite kamera arba sukurkite bandomąjį kodą",
@@ -162,7 +162,7 @@
   ],
   "steps_text": "Programa perduoda vaizdą varikliui, kuris veikia serveryje, programos Python procese, ir pagal ataskaitą nupiešia žymas.",
   "returns_title": "Ką gaunate",
-  "returns_text": "Vieną ataskaitą apie visą nuotrauką. Joje kiekvienam kodui nurodytas formatas, tikslus tekstas ir vieta, kurią nustatė variklis.",
+  "returns_text": "Vieną ataskaitą apie visą vaizdą. Joje kiekvienam kodui nurodytas formatas, tikslus tekstas ir vieta, kurią nustatė variklis.",
   "formats_title": "Kokius QR kodus ir brūkšninius kodus nuskaito",
   "families": {
     "qr": {

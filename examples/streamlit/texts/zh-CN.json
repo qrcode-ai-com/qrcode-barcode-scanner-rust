@@ -3,8 +3,8 @@
   "menu": "语言",
   "title": "二维码和条形码扫描器",
   "intro": "扫描图片里的每个二维码和条形码。这个页面是开源扫描器的 Python 演示。{pick}",
-  "pick": "选一张照片，看看里面有什么。",
-  "pick_or_upload": "选一张照片，看看里面有什么，或上传你自己的图片。",
+  "pick": "选一张图片，看看里面有什么。",
+  "pick_or_upload": "选一张图片，看看里面有什么，或上传你自己的图片。",
   "samples": {
     "parcel": {
       "label": "包裹",
@@ -44,11 +44,11 @@
     "market": {
       "label": "集市",
       "alt": "从上方俯视铺着鲜黄色布的菜市场摊位，橘子、大白菜、生姜、小葱、大蒜、红辣椒和香菇之间有五种码：橘子标签上的条形码、“今天吃醋溜白菜”牌子上的二维码、红色小葱卡片上的 Data Matrix 码，以及45元小票上的另一个条形码和 Aztec 码。",
-      "holds": "一张照片里有五个码：价格贴纸、牌子、货箱卡片和小票。"
+      "holds": "一张图片里有五个码：价格贴纸、牌子、货箱卡片和小票。"
     },
     "coffee-without-code": {
       "label": "没有码",
-      "alt": "阳光下的咖啡馆桌上放着拿铁和可颂，照片里没有任何码。",
+      "alt": "阳光下的咖啡馆桌上放着拿铁和可颂，图片里没有任何码。",
       "holds": "一杯咖啡、一个可颂，没有可以读取的内容。扫描器会回答未识别到任何码。"
     }
   },
@@ -132,7 +132,7 @@
   },
   "budget": "时间上限（毫秒）",
   "budget_help": "设为 0 时，扫描会一直运行到完成。",
-  "samples_only": "这个页面只扫描示例照片。要扫描自己的图片，请打开[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)，也可以[在你的电脑上运行这个应用](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
+  "samples_only": "这个页面只扫描示例图片。要扫描自己的图片，请打开[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)，也可以[在你的电脑上运行这个应用](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
   "note": "[QR Code & Barcode Scanner](repository) {version} 在提供这个页面的电脑上运行。图片在内存中读取，应用不保存任何内容。在 Streamlit Community Cloud 上，这是 Streamlit 位于美国的服务器，Streamlit 还会记录页面的使用统计数据。",
   "banner_alt": "用 Rust 编写的同一个引擎，读出演唱会海报上的二维码、饮料罐上的 EAN-13 条形码和登机牌上的 Aztec 码，可用于 Rust、Node.js、浏览器、Python、Go、PHP 和命令行",
   "links_title": "用相机扫描，或制作测试用的码",
@@ -160,7 +160,7 @@
   ],
   "steps_text": "这个应用把图片数据交给在服务器 Python 程序中运行的引擎，再按照报告画出标记。",
   "returns_title": "扫描结果",
-  "returns_text": "整张照片只有一份报告，列出每个码的格式、完整文本，以及引擎测得的位置。",
+  "returns_text": "整张图片只有一份报告，列出每个码的格式、完整文本，以及引擎测得的位置。",
   "formats_title": "可以读取的二维码和条形码",
   "families": {
     "qr": {

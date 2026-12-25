@@ -55,7 +55,7 @@
     "choose": "Vælg et billede",
     "paste": "Indsæt",
     "hint": "PNG, JPEG, WebP eller GIF. Du kan slippe billedet hvor som helst på siden.",
-    "gallery": "Prøvefotos",
+    "gallery": "Eksempelbilleder",
     "result": "Resultat",
     "search": "Tilstand",
     "frame": "Hurtigst",
@@ -71,62 +71,62 @@
   "pictures": {
     "parcel": {
       "label": "Pakke",
-      "name": "foto af pakken",
+      "name": "billedet af pakken",
       "alt": "Mosgrøn pakke set oppefra på et grønt træbord: På den hvide etiket er der en mørkerød QR-kode på lyserød bund og en bred stregkode. Rundt om ligger blåbær i et emaljekrus, kviste med tyttebær, et glas blåbærsyltetøj med en ske og stykker af rugknækbrød.",
       "about": "Etiketten på en pakke med blåbær og tyttebær. QR-koden åbner webstedet QR Code AI, stregkoden har et lagernummer."
     },
     "concert": {
       "label": "Koncert",
-      "name": "foto af koncertplakaten",
+      "name": "billedet af koncertplakaten",
       "alt": "Indrammet koncertplakat på en rød bræddevæg, oplyst af en lampe: en måne af lyst træ mellem bløde buer i orange, rosa og blåt, navnet Ondaluna og en stor QR-kode til billetterne. Til venstre en træbro med lanterner og lyskæde ved stille vand under en lyserød aftenhimmel.",
       "about": "En koncertplakat på et rødt bådehus. QR-koden ved siden af ordene »Billetter her« åbner webstedet QR Code AI."
     },
     "drink": {
       "label": "Sodavand",
-      "name": "foto af sodavandsdåsen",
+      "name": "billedet af sodavandsdåsen",
       "alt": "En kold sodavandsdåse på koralrød bund mellem halve blodappelsiner og is. På etiketten krammer en grinende ræv en halv appelsin ved siden af en stregkode.",
       "about": "En dåse sodavand med blodappelsin. Stregkoden er en EAN-13 med tretten cifre, som på alle varer i butikken."
     },
     "cafe": {
       "label": "Café",
-      "name": "foto fra caféen",
+      "name": "billedet fra caféen",
       "alt": "Lyserødt bordkort med en stor mørk QR-kode på et lyst træbord ved siden af et koboltblåt krus med filterkaffe, en kanelsnegl med perlesukker, en hvid emaljekande og en skål hindbær. På kortet står der »Godmorgen, kaffen er klar!« og »Scan menuen«.",
       "about": "Et kort på et cafébord med teksten »Scan menuen«. QR-koden åbner webstedet QR Code AI."
     },
     "boarding": {
       "label": "Rejse",
-      "name": "foto af boardingkortet",
+      "name": "billedet af boardingkortet",
       "alt": "Et hvidt og orange boardingkort fra Demo Air, fra SUN til SEA, med en Aztec-kode på den gule kupon. Det ligger på et rødt pasomslag på koboltblå bund ved siden af ravfarvede solbriller og et lyseblåt tørklæde.",
       "about": "Boardingkortet fra et flyselskab, der ikke findes. Aztec-koden indeholder flynummeret og sædet."
     },
     "skincare": {
       "label": "Creme",
-      "name": "foto af cremen",
+      "name": "billedet af cremen",
       "alt": "En høj, lys lyserød æske med en pæon klippet i papir og en mørk, kvadratisk Data Matrix-kode på en blank lyserød flade ved siden af en lyserød tube, en åben krukke creme og en pæon i blomst.",
       "about": "Æsken til en pæoncreme. Den lille kvadratiske kode indeholder et varenummer og et batchnummer."
     },
     "museum": {
       "label": "Museum",
-      "name": "foto fra museet",
+      "name": "billedet fra museet",
       "alt": "Et hvidt skilt med teksten »Room 4« på en turkis væg i et galleri, med en afrundet blå QR-kode med QR Code AI-logoet i midten, ved siden af en skulptur af koralrøde, gule og blå sløjfer.",
       "about": "Skiltet til sal 4 på væggen i et museum. QR-koden med et logo i midten åbner stregkodescanneren."
     },
     "market": {
       "label": "Marked",
-      "name": "foto fra markedet",
+      "name": "billedet fra markedet",
       "alt": "Himmelblåt markedsbord set oppefra: nye kartofler, dild, ærter, radiser, jordbær, rugbrød og blåbær rundt om fem koder. En stregkode på jordbærrenes mærke, en QR-kode på skiltet »I dag koldskål«, en Data Matrix på det røde kort med dild, endnu en stregkode og en Aztec-kode på bonen på 150 kroner.",
-      "about": "Fem koder på ét foto: et prismærke, et skilt, et kassekort og en bon."
+      "about": "Fem koder på ét billede: et prismærke, et skilt, et kassekort og en bon."
     },
     "coffee": {
       "label": "Ingen kode",
-      "name": "foto af kaffen",
+      "name": "billedet af kaffen",
       "alt": "En kaffe med mælk og en croissant på et solbeskinnet cafébord, uden nogen kode på billedet.",
       "about": "En kop kaffe, en croissant og intet at scanne. Scanneren svarer, at den ikke fandt nogen kode."
     }
   },
   "samples": {
-    "title": "Det viser prøvefotoene",
-    "text": "Tryk på et foto for at scanne det øverst på siden. Ved hvert foto står den nøjagtige tekst, som scanneren læser i det."
+    "title": "Det viser eksempelbillederne",
+    "text": "Tryk på et billede for at scanne det øverst på siden. Ved hvert billede står den nøjagtige tekst, som scanneren læser i det."
   },
   "how": {
     "title": "Sådan scanner du en QR-kode fra et billede",
@@ -176,7 +176,7 @@
     "guides": "[Vejledningerne til QR-kodescanneren](qr_guides) og [vejledningerne til stregkodescanneren](bc_guides) viser, hvor du kan bruge den. På engelsk bygger en [vejledning til browseren](tutorial) en scanningsside trin for trin, og [kildekoden til denne side](page_source) er et lille Vite-projekt, du kan kopiere.",
     "fold": "Vis koden",
     "terminal": "Terminal",
-    "logs": "For fotoet af pakken skriver konsollen:"
+    "logs": "For billedet af pakken skriver konsollen:"
   },
   "packages": {
     "title": "Den samme scanner i dit programmeringssprog",
@@ -299,7 +299,7 @@
     "loading": "Scanneren indlæses…",
     "waiting": "Næste: {name}.",
     "ready": "Klar til at scanne",
-    "readyHint": "Tryk på et foto, eller vælg dit eget billede.",
+    "readyHint": "Tryk på et eksempelbillede, eller vælg dit eget.",
     "scanning": "Scanner…",
     "searching": {
       "frame": "Hurtigste tilstand, {name}.",
@@ -317,9 +317,9 @@
     },
     "none": "Ingen kode fundet",
     "unlisted": "Ingen koder på listen",
-    "where": "Billede: {name}. Tid: {time}.",
-    "whereSized": "Billede: {name}, {width} × {height} pixel. Tid: {time}.",
-    "stopped": "Billede: {name}. Scanningen stoppede før tid, så der kan stadig være en kode på billedet.",
+    "where": "Kilde: {name}. Tid: {time}.",
+    "whereSized": "Kilde: {name}, {width} × {height} pixel. Tid: {time}.",
+    "stopped": "Kilde: {name}. Scanningen stoppede før tid, så der kan stadig være en kode på billedet.",
     "maybeMore": "Der kan være flere koder på billedet.",
     "next": {
       "title": "Prøv dette",
@@ -331,7 +331,7 @@
       "guide": "Læs i guiden: ",
       "guideName": "Kan koden ikke læses? Tjek fire ting",
       "guideEnd": ".",
-      "sample": "Se, hvad en scanning viser på et foto med to koder.",
+      "sample": "Se, hvad en scanning viser på et billede med to koder.",
       "scan": "Scan {name}"
     },
     "kinds": {
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} er større end 32\u00a0MiB. Vælg et mindre billede.",
     "fileUnread": "Filen kunne ikke læses",
     "fileUnreadHint": "{name} kunne ikke læses. Vælg filen igen.",
-    "pictureUnread": "Fotoet blev ikke indlæst",
+    "pictureUnread": "Billedet blev ikke indlæst",
     "pictureUnreadHint": "Intet blev scannet, fordi {cause}. Genindlæs siden for at prøve igen, eller vælg dit eget billede.",
     "causes": {
-      "unreachable": "fotoets adresse ikke svarer",
+      "unreachable": "billedets adresse ikke svarer",
       "status": "serveren svarede HTTP {status}",
-      "type": "serveren ikke sendte fotoet",
+      "type": "serveren ikke sendte billedet",
       "changed": "serveren sendte en anden fil"
     },
     "notLoaded": "Scanneren blev ikke indlæst",
@@ -450,10 +450,10 @@
     },
     "refusedOther": "{name} blev afvist: {message} ({code})",
     "fault": "Scanneren stoppede",
-    "faultHint": "Scanneren stoppede midt i scanningen. Billede: {name}. Genindlæs siden, før du scanner igen. ({message})",
+    "faultHint": "Scanneren stoppede midt i scanningen. Kilde: {name}. Genindlæs siden, før du scanner igen. ({message})",
     "comparing": "Scanner i hver tilstand: {name}…",
     "compareNone": "ingen",
-    "compared": "De læste koder og tiden for hver scanning på denne enhed. Billede: {name}.",
+    "compared": "De læste koder og tiden for hver scanning på denne enhed. Kilde: {name}.",
     "compareStopped": "Sammenligningen stoppede: {message}"
   }
 }

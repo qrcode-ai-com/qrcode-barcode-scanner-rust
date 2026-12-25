@@ -160,7 +160,7 @@
   ],
   "steps_text": "Aplikasi ini memberikan data gambar ke mesin pemindai, yang berjalan di dalam proses Python aplikasi di server, lalu menggambar tandanya berdasarkan laporan.",
   "returns_title": "Hasil yang Anda dapatkan",
-  "returns_text": "Satu laporan untuk seluruh foto. Setiap kode tercantum dengan format, teks persis, dan posisi yang diukur oleh mesin pemindai.",
+  "returns_text": "Satu laporan untuk seluruh gambar. Setiap kode tercantum dengan format, teks persis, dan posisi yang diukur oleh mesin pemindai.",
   "formats_title": "Kode QR dan barcode yang bisa dibaca",
   "families": {
     "qr": {

@@ -3,8 +3,8 @@
   "menu": "Taal",
   "title": "QR-kode-skandeerder en strepieskodeleser",
   "intro": "Hierdie QR-kode-skandeerder lees QR-kodes en strepieskodes van 'n beeld, ook verskeie gelyk. Die bladsy is die Python-demonstrasie van 'n oopbronskandeerder. {pick}",
-  "pick": "Kies 'n foto en kyk wat daarop is.",
-  "pick_or_upload": "Kies 'n foto en kyk wat daarop is, of laai jou eie beeld op.",
+  "pick": "Kies 'n prent en kyk wat daarop is.",
+  "pick_or_upload": "Kies 'n prent en kyk wat daarop is, of laai jou eie beeld op.",
   "samples": {
     "parcel": {
       "label": "Pakkie",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Mark",
       "alt": "Denimblou marktafel van bo gesien: botterskorsie, nartjies, avokado’s, grenadellas, beet, patats en tiemie rondom vyf kodes. ’n Strepieskode op die etiket vir nartjies, ’n QR-kode op die bordjie “Vandag groentesop”, ’n Data Matrix op die oranje kaart vir tiemie, ’n tweede strepieskode en ’n Aztec-kode op die strokie van R160.",
-      "holds": "Vyf kodes op een foto: 'n prysetiket, 'n bordjie, 'n kratkaart en 'n kasstrokie."
+      "holds": "Vyf kodes op een prent: 'n prysetiket, 'n bordjie, 'n kratkaart en 'n kasstrokie."
     },
     "coffee-without-code": {
       "label": "Geen kode",
-      "alt": "Koffie met melk en 'n croissant op 'n sonnige kafeetafel, sonder enige kode op die foto.",
+      "alt": "Koffie met melk en 'n croissant op 'n sonnige kafeetafel, sonder enige kode op die prent.",
       "holds": "Koffie, 'n croissant en niks om te skandeer nie. Die skandeerder antwoord dat hy geen kode gevind het nie."
     }
   },
@@ -133,7 +133,7 @@
   },
   "budget": "Tydgrens in millisekondes",
   "budget_help": "Met 0 loop die skandering tot die einde.",
-  "samples_only": "Hierdie bladsy skandeer net sy eie foto's. Vir jou eie beeld maak jy die [aanlyn QR-kode-skandeerder](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder) of die [aanlyn strepieskode-skandeerder](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder) oop, of [gebruik die toepassing op jou eie rekenaar](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (in Engels).",
+  "samples_only": "Hierdie bladsy skandeer net sy eie voorbeeldprente. Vir jou eie beeld maak jy die [aanlyn QR-kode-skandeerder](https://qrcode-ai.com/af-ZA/qr-kode-skandeerder) of die [aanlyn strepieskode-skandeerder](https://qrcode-ai.com/af-ZA/strepieskode-skandeerder) oop, of [gebruik die toepassing op jou eie rekenaar](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (in Engels).",
   "note": "[QR Code & Barcode Scanner](repository) {version} loop op die rekenaar wat hierdie bladsy bedien. Die beeld word in die geheue gelees en die toepassing stoor niks nie. Op Streamlit Community Cloud is dit 'n bediener van Streamlit in die Verenigde State, en Streamlit hou statistiek oor die gebruik van die bladsy.",
   "banner_alt": "Een enjin wat in Rust geskryf is, lees die QR-kode op 'n konsertplakkaat, die EAN-13-strepieskode op 'n koeldrankblikkie en die Aztec-kode op 'n instapkaart, vir Rust, Node.js, die blaaier, Python, Go, PHP en die opdragreël",
   "links_title": "Skandeer met 'n kamera, of maak 'n kode om te toets",
@@ -161,7 +161,7 @@
   ],
   "steps_text": "Die toepassing gee die beeld aan die enjin, wat op die bediener in die toepassing se Python-proses loop, en teken dan die merke volgens die verslag.",
   "returns_title": "Wat jy kry",
-  "returns_text": "Een verslag vir die hele foto. Vir elke kode gee dit die formaat, die presiese teks en die plek waar die enjin dit gemeet het.",
+  "returns_text": "Een verslag vir die hele beeld. Vir elke kode gee dit die formaat, die presiese teks en die plek waar die enjin dit gemeet het.",
   "formats_title": "QR-kodes en strepieskodes wat dit lees",
   "families": {
     "qr": {

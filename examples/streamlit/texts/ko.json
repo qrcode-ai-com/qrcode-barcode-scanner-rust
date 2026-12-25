@@ -3,8 +3,8 @@
   "menu": "언어",
   "title": "QR코드와 바코드 스캔",
   "intro": "이미지에 있는 QR코드와 바코드를 모두 스캔합니다. 이 페이지는 오픈소스 스캐너의 Python 데모입니다. {pick}",
-  "pick": "사진을 골라 무엇이 들어 있는지 확인해 보세요.",
-  "pick_or_upload": "사진을 골라 무엇이 들어 있는지 확인하거나 내 이미지를 업로드해 보세요.",
+  "pick": "이미지를 골라 무엇이 들어 있는지 확인해 보세요.",
+  "pick_or_upload": "이미지를 골라 무엇이 들어 있는지 확인하거나 내 이미지를 업로드해 보세요.",
   "samples": {
     "parcel": {
       "label": "택배",
@@ -44,11 +44,11 @@
     "market": {
       "label": "시장",
       "alt": "노란 천을 깐 시장 좌판을 위에서 내려다본 모습. 감귤, 배추, 생강, 쪽파, 마늘, 홍고추, 표고버섯 사이에 다섯 가지 코드가 있다. 감귤 라벨의 바코드, ‘오늘은 겉절이’ 팻말의 QR코드, 빨간 쪽파 카드의 Data Matrix, 22,500원 영수증의 바코드와 Aztec 코드.",
-      "holds": "사진 한 장에 코드가 다섯 개 있습니다. 가격 스티커, 팻말, 상자 카드, 영수증에 있습니다."
+      "holds": "이미지 한 장에 코드가 다섯 개 있습니다. 가격 스티커, 팻말, 상자 카드, 영수증에 있습니다."
     },
     "coffee-without-code": {
       "label": "코드 없음",
-      "alt": "햇살이 드는 카페 테이블 위의 라테와 크루아상. 사진에 코드가 없습니다.",
+      "alt": "햇살이 드는 카페 테이블 위의 라테와 크루아상. 이미지에 코드가 없습니다.",
       "holds": "커피 한 잔과 크루아상뿐이고 읽을 코드는 없습니다. 스캐너는 코드를 찾지 못했다고 답합니다."
     }
   },
@@ -132,7 +132,7 @@
   },
   "budget": "제한 시간(밀리초)",
   "budget_help": "0으로 두면 스캔이 끝날 때까지 진행합니다.",
-  "samples_only": "이 페이지는 예시 사진만 스캔합니다. 내 이미지를 스캔하려면 [온라인 QR코드 스캐너](https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88)나 [온라인 바코드 스캐너](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88)를 열거나, [내 컴퓨터에서 이 앱을 실행](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)(영어)해 보세요.",
+  "samples_only": "이 페이지는 예시 이미지만 스캔합니다. 내 이미지를 스캔하려면 [온라인 QR코드 스캐너](https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88)나 [온라인 바코드 스캐너](https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88)를 열거나, [내 컴퓨터에서 이 앱을 실행](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)(영어)해 보세요.",
   "note": "[QR Code & Barcode Scanner](repository) {version} 버전이 이 페이지를 제공하는 컴퓨터에서 실행됩니다. 이미지는 메모리에서 읽고, 이 앱은 아무것도 저장하지 않습니다. Streamlit Community Cloud에서는 미국에 있는 Streamlit 서버에서 실행되며, Streamlit이 페이지 이용 통계를 기록합니다.",
   "banner_alt": "Rust로 만든 엔진 하나가 콘서트 포스터의 QR코드, 음료 캔의 EAN-13 바코드, 탑승권의 Aztec 코드를 읽는 그림. Rust, Node.js, 브라우저, Python, Go, PHP, 명령줄에서 사용",
   "links_title": "카메라로 스캔하거나 시험용 코드 만들기",
@@ -160,7 +160,7 @@
   ],
   "steps_text": "이 앱은 이미지 데이터를 서버의 Python 프로그램 안에서 실행되는 엔진에 넘기고, 보고서를 바탕으로 표시를 그립니다.",
   "returns_title": "스캔 결과",
-  "returns_text": "사진 한 장에 보고서 하나가 나옵니다. 코드마다 형식, 정확한 텍스트, 엔진이 측정한 위치가 담겨 있습니다.",
+  "returns_text": "이미지 한 장에 보고서 하나가 나옵니다. 코드마다 형식, 정확한 텍스트, 엔진이 측정한 위치가 담겨 있습니다.",
   "formats_title": "읽을 수 있는 QR코드와 바코드",
   "families": {
     "qr": {

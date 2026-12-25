@@ -3,8 +3,8 @@
   "menu": "Jazyk",
   "title": "Čítačka čiarových kódov a QR kódov",
   "intro": "Čítačka čiarových kódov, ktorá z obrázka prečíta aj QR kódy, pokojne niekoľko naraz. Táto stránka je ukážka čítačky s otvoreným zdrojovým kódom v Pythone. {pick}",
-  "pick": "Vyberte fotku a pozrite sa, čo na nej je.",
-  "pick_or_upload": "Vyberte fotku a pozrite sa, čo na nej je, alebo nahrajte vlastný obrázok.",
+  "pick": "Vyberte obrázok a pozrite sa, čo na ňom je.",
+  "pick_or_upload": "Vyberte obrázok a pozrite sa, čo na ňom je, alebo nahrajte vlastný.",
   "samples": {
     "parcel": {
       "label": "Balík",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Trh",
       "alt": "Koralový obrus na trhu pri pohľade zhora: červená a žltá paprika, slivky, cesnak, kukurica, makovice a kuriatka okolo piatich kódov. Čiarový kód na štítku sliviek, QR kód na tabuľke „Dnes lečo“, Data Matrix na fialovej kartičke s makom, druhý čiarový kód a kód Aztec na bločku za 15 €.",
-      "holds": "Päť kódov na jednej fotke: cenovka, tabuľka, kartička z debničky a účtenka."
+      "holds": "Päť kódov na jednom obrázku: cenovka, tabuľka, kartička z debničky a účtenka."
     },
     "coffee-without-code": {
       "label": "Bez kódu",
-      "alt": "Káva s mliekom a croissant na slnečnom stolíku v kaviarni, na fotke nie je žiadny kód.",
+      "alt": "Káva s mliekom a croissant na slnečnom stolíku v kaviarni, na obrázku nie je žiadny kód.",
       "holds": "Káva, croissant a nič na skenovanie. Čítačka odpovie, že žiadny kód nenašla."
     }
   },
@@ -134,7 +134,7 @@
   },
   "budget": "Časový limit v milisekundách",
   "budget_help": "S hodnotou 0 skenovanie dobehne až do konca.",
-  "samples_only": "Táto stránka skenuje iba svoje fotky. Pre vlastný obrázok otvorte [online čítačku QR kódov](https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov) alebo [online čítačku čiarových kódov](https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov), prípadne [spustite aplikáciu vo svojom počítači](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (po anglicky).",
+  "samples_only": "Táto stránka skenuje iba svoje ukážkové obrázky. Pre vlastný obrázok otvorte [online čítačku QR kódov](https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov) alebo [online čítačku čiarových kódov](https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov), prípadne [spustite aplikáciu vo svojom počítači](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (po anglicky).",
   "note": "[QR Code & Barcode Scanner](repository) {version} beží na počítači, ktorý poskytuje túto stránku. Obrázok sa číta v pamäti a aplikácia nič neukladá. Na Streamlit Community Cloud je to server Streamlitu v Spojených štátoch a Streamlit zaznamenáva štatistiky používania stránky.",
   "banner_alt": "Jedno jadro napísané v Ruste číta QR kód z koncertného plagátu, čiarový kód EAN-13 z plechovky limonády a kód Aztec z palubnej vstupenky, pre Rust, Node.js, prehliadač, Python, Go, PHP a príkazový riadok",
   "links_title": "Skenujte kamerou alebo si vytvorte skúšobný kód",
@@ -162,7 +162,7 @@
   ],
   "steps_text": "Aplikácia odovzdá obrázok jadru, ktoré beží na serveri v jej procese Pythonu, a podľa prehľadu nakreslí značky.",
   "returns_title": "Čo dostanete",
-  "returns_text": "Jeden prehľad za celú fotku. Pri každom kóde uvádza formát, presný text a miesto, kde ho jadro zmeralo.",
+  "returns_text": "Jeden prehľad za celý obrázok. Pri každom kóde uvádza formát, presný text a miesto, kde ho jadro zmeralo.",
   "formats_title": "Čiarové kódy a QR kódy, ktoré prečíta",
   "families": {
     "qr": {

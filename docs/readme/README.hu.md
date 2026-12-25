@@ -24,7 +24,7 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
 
 [![Verzió](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Verzi%C3%B3&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-licenc](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licenc)](../../LICENSING.md)
 
-[Gyors kezdés](#gyors-kezdés) · [Példák](#példák-fényképeken) · [Telepítés](#telepítés) · [Kamera](#beolvasás-kamerával) · [Formátumok](#támogatott-formátumok) · [Hibák](#gyakori-hibák) · [Kérdések](#gyakori-kérdések)
+[Gyors kezdés](#gyors-kezdés) · [Példák](#példák-képeken) · [Telepítés](#telepítés) · [Kamera](#beolvasás-kamerával) · [Formátumok](#támogatott-formátumok) · [Hibák](#gyakori-hibák) · [Kérdések](#gyakori-kérdések)
 
 ## Mire jó
 
@@ -40,7 +40,7 @@ Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számít
   <a href="../assets/scenes/hu/parcel.jpg"><img src="../assets/scenes/hu/parcel.jpg" alt="Levendulakék csomag sárgabarackok és levendula között. A címkéjén sötétbarna QR-kód látható barackszínű alapon, alatta egy hosszú vonalkód" width="100%"></a>
 </p>
 
-Ezen a sárgabarackos csomagon egy QR-kód és egy vonalkód van. Telepítse a `qrscan` parancsot a Homebrew segítségével macOS vagy Linux rendszeren ([Windows és más rendszerek](#parancssor)), majd olvassa be a fényképet:
+Ezen a sárgabarackos csomagon egy QR-kód és egy vonalkód van. Telepítse a `qrscan` parancsot a Homebrew segítségével macOS vagy Linux rendszeren ([Windows és más rendszerek](#parancssor)), majd olvassa be a képet:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -60,7 +60,7 @@ Itt a [`jq`](https://jqlang.org) két mezőt választ ki a jelentésből. Nélk�
 
 Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hu/) ugyanezzel a motorral, a böngészőben olvassa be a képeit.
 
-## Példák fényképeken
+## Példák képeken
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai
   </tr>
 </table>
 
-Ha Ön is be szeretné olvasni a piaci fényképet, kapcsolja ki az időkorlátot a `--budget-ms 0` kapcsolóval:
+Ha Ön is be szeretné olvasni a piaci képet, kapcsolja ki az időkorlátot a `--budget-ms 0` kapcsolóval:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hu/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-A nyolc [próbafénykép](../assets/scenes/README.md) és a kódjaik pontos szövege a tárolóban található (angolul).
+A nyolc [mintakép](../assets/scenes/README.md) és a kódjaik pontos szövege a tárolóban található (angolul).
 
 ## Telepítés
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Így olvassa be a csomag fényképét Node.js alatt:
+Így olvassa be a csomag képét Node.js alatt:
 
 ```js
 // scan.mjs
@@ -330,4 +330,4 @@ Nem olvasható egy kód? Nyisson egy [hibajegyet](https://github.com/qrcode-ai-c
 
 A projekt kódja [MIT-licencű](../../LICENSE), a motort tartalmazó csomagoké `MIT AND Apache-2.0`. Használhatja, módosíthatja és továbbadhatja őket, fizetős termékben is, amíg a licencszövegek mellettük maradnak. A [licencútmutató](../../LICENSING.md) (angolul) minden csomagra kitér.
 
-<sub>A nyelvek és eszközök neve és logója a tulajdonosaiké. Itt csak az adott eszközt jelölik, és nem jelentenek együttműködést. A fényképeken látható márkák, az esemény és az árak kitaláltak.</sub>
+<sub>A nyelvek és eszközök neve és logója a tulajdonosaiké. Itt csak az adott eszközt jelölik, és nem jelentenek együttműködést. A képeken látható márkák, az esemény és az árak kitaláltak.</sub>

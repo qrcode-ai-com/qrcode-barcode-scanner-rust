@@ -55,7 +55,7 @@
     "choose": "Escolher imagem",
     "paste": "Colar",
     "hint": "PNG, JPEG, WebP ou GIF. Você também pode soltar a imagem na página.",
-    "gallery": "Fotos para testar",
+    "gallery": "Imagens para testar",
     "result": "Resultado",
     "search": "Modo",
     "frame": "Expresso",
@@ -63,70 +63,70 @@
     "full": "Completo",
     "report": "Relatório completo (JSON)",
     "reportLabel": "Relatório completo",
-    "compare": "Comparar os três modos nesta foto",
-    "compareHint": "Ao abrir esta parte, a foto é lida três vezes.",
+    "compare": "Comparar os três modos nesta imagem",
+    "compareHint": "Ao abrir esta parte, a imagem é lida três vezes.",
     "codes": "Códigos lidos",
     "time": "Duração"
   },
   "pictures": {
     "parcel": {
       "label": "Encomenda",
-      "name": "foto da encomenda",
+      "name": "imagem da encomenda",
       "alt": "Uma caixa cor-de-rosa vista de cima sobre uma mesa cor-de-rosa: a etiqueta branca traz um QR Code roxo-escuro sobre fundo rosa-claro e um código de barras largo. Em volta há goiabas cortadas, cajus, grãos de café, um ramo de cafeeiro e uma folha de bananeira.",
       "about": "A etiqueta de uma encomenda de café, caju e goiaba. O QR Code abre o site da QR Code AI, e o código de barras traz a referência de estoque."
     },
     "concert": {
       "label": "Show",
-      "name": "foto do cartaz",
+      "name": "imagem do cartaz",
       "alt": "Um cartaz de show com moldura de madeira clara numa parede turquesa: uma lua amarela atrás de grandes folhas verdes e uma flor vermelha, o nome Ondaluna e um QR Code grande para os ingressos. À esquerda, folhas molhadas de costela-de-adão e palmeira e uma helicônia vermelha.",
       "about": "Um cartaz de show na rua. Ao lado de “Ingressos aqui”, um QR Code grande abre o leitor de QR Code."
     },
     "drink": {
       "label": "Lata",
-      "name": "foto da lata",
+      "name": "imagem da lata",
       "alt": "Uma lata gelada sobre um fundo vermelho-coral, entre laranjas sanguíneas cortadas e gelo. No rótulo, uma raposa sorridente abraça meia laranja ao lado de um código de barras.",
       "about": "Uma lata de refrigerante de laranja sanguínea. O código de barras EAN-13 tem treze dígitos, como nos produtos do supermercado."
     },
     "cafe": {
       "label": "Café",
-      "name": "foto do café",
+      "name": "imagem do café",
       "alt": "Um display de mesa verde com um QR Code grande sobre uma mesa de madeira verde, ao lado de um café preto, de um coador de pano com bule esmaltado e de uma cesta de pães de queijo; nele se lê “Bom café, bom dia.” e “Escaneie o cardápio”.",
       "about": "Um display de mesa que diz “Escaneie o cardápio”. O QR Code abre o site da QR Code AI."
     },
     "boarding": {
       "label": "Embarque",
-      "name": "foto do cartão de embarque",
+      "name": "imagem do cartão de embarque",
       "alt": "Um cartão de embarque branco e laranja da Demo Air, de SUN para SEA, com um código Aztec no canhoto amarelo. Ele está sobre uma capa de passaporte vermelha em um fundo azul-cobalto, com óculos de sol cor de âmbar e um lenço azul-claro.",
       "about": "O cartão de embarque de uma companhia aérea fictícia. O código Aztec contém o voo e o assento."
     },
     "skincare": {
       "label": "Creme",
-      "name": "foto do creme",
+      "name": "imagem do creme",
       "alt": "Uma caixa alta de cosmético, rosa-claro, com uma peônia de papel recortado e um código quadrado Data Matrix escuro, em uma superfície rosa brilhante, ao lado de um tubo rosa, um pote de creme aberto e uma peônia.",
       "about": "A caixa de um creme de peônia. O pequeno código quadrado contém um número de produto e um lote."
     },
     "museum": {
       "label": "Museu",
-      "name": "foto do museu",
+      "name": "imagem do museu",
       "alt": "Uma placa branca da sala 4 na parede turquesa de uma galeria, com um grande QR Code azul de formas arredondadas e o logo da QR Code AI no centro, ao lado de uma escultura em laços coral, amarelos e azuis.",
       "about": "Uma placa na parede de um museu, para a sala 4. O QR Code tem um logo no centro e abre o leitor de código de barras."
     },
     "market": {
       "label": "Feira",
-      "name": "foto da feira",
+      "name": "imagem da feira",
       "alt": "Uma mesa de feira com toalha amarela vista de cima, com mamão, maracujá, manga, quiabo, couve e coentro em volta de cinco códigos: um código de barras numa etiqueta de maracujá, um QR Code numa etiqueta “Suco do dia”, um Data Matrix num cartão roxo de couve, um segundo código de barras e um código Aztec num recibo de R$ 43,50.",
-      "about": "Cinco códigos em uma só foto: um adesivo de preço, uma etiqueta, o cartão de um caixote e um recibo."
+      "about": "Cinco códigos em uma só imagem: um adesivo de preço, uma etiqueta, o cartão de um caixote e um recibo."
     },
     "coffee": {
       "label": "Sem código",
-      "name": "foto do café da manhã",
-      "alt": "Um café com leite e um croissant na mesa ensolarada de um café, sem nenhum código na foto.",
+      "name": "imagem do café da manhã",
+      "alt": "Um café com leite e um croissant na mesa ensolarada de um café, sem nenhum código na imagem.",
       "about": "Um café, um croissant e nada para ler. O leitor responde que não encontrou nenhum código."
     }
   },
   "samples": {
-    "title": "O que há em cada foto",
-    "text": "Clique em uma foto para fazer a leitura no alto da página. Ao lado dela está o texto exato que o leitor encontra."
+    "title": "O que há em cada imagem",
+    "text": "Clique em uma imagem para fazer a leitura no alto da página. Ao lado dela está o texto exato que o leitor encontra."
   },
   "how": {
     "title": "Como ler QR Code de uma imagem",
@@ -176,7 +176,7 @@
     "guides": "As [integrações do leitor de QR Code](qr_guides) e as [integrações do leitor de código de barras](bc_guides) mostram onde usar o leitor. Em inglês, o [tutorial para o navegador](tutorial) monta uma página de leitura passo a passo, e o [código-fonte desta página](page_source) é um pequeno projeto Vite para copiar.",
     "fold": "Ver o código",
     "terminal": "Terminal",
-    "logs": "Com a foto da encomenda, o console mostra:"
+    "logs": "Com a imagem da encomenda, o console mostra:"
   },
   "packages": {
     "title": "O mesmo leitor na sua linguagem",
@@ -299,7 +299,7 @@
     "loading": "Carregando o leitor…",
     "waiting": "A seguir: {name}.",
     "ready": "Pronto para ler",
-    "readyHint": "Toque em uma foto ou escolha uma imagem sua.",
+    "readyHint": "Toque em uma imagem de exemplo ou escolha uma sua.",
     "scanning": "Lendo…",
     "searching": {
       "frame": "Modo expresso, {name}.",
@@ -317,9 +317,9 @@
     },
     "none": "Nenhum código encontrado",
     "unlisted": "Nenhum código listado",
-    "where": "Imagem: {name}, em {time}.",
-    "whereSized": "Imagem: {name}, {width} × {height} pixels, em {time}.",
-    "stopped": "Imagem: {name}. A leitura parou antes do fim, e a imagem ainda pode conter um código.",
+    "where": "Origem: {name}, em {time}.",
+    "whereSized": "Origem: {name}, {width} × {height} pixels, em {time}.",
+    "stopped": "Origem: {name}. A leitura parou antes do fim, e a imagem ainda pode conter um código.",
     "maybeMore": "A imagem pode conter outros.",
     "next": {
       "title": "O que fazer agora",
@@ -331,7 +331,7 @@
       "guide": "Leia no guia: ",
       "guideName": "O código não é lido? Confira quatro pontos",
       "guideEnd": ".",
-      "sample": "Veja o resultado de uma foto que contém dois códigos.",
+      "sample": "Veja o resultado de uma imagem que contém dois códigos.",
       "scan": "Ler a {name}"
     },
     "kinds": {
@@ -389,8 +389,8 @@
       "other": "Em {count} lugares da imagem."
     },
     "noText": "Este código não contém texto.",
-    "line": "A linha na foto mostra onde o leitor leu as barras.",
-    "dots": "Os pontos na foto são os que o leitor mediu. Ele não conseguiu confirmar a borda deste código.",
+    "line": "A linha na imagem mostra onde o leitor leu as barras.",
+    "dots": "Os pontos na imagem são os que o leitor mediu. Ele não conseguiu confirmar a borda deste código.",
     "tag": "Código {code}: ir para o cartão",
     "open": "Abrir {host}",
     "newTab": " em uma nova guia",
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} passa de 32 MiB. Escolha uma imagem menor.",
     "fileUnread": "Não foi possível ler o arquivo",
     "fileUnreadHint": "Não deu para ler {name}. Escolha o arquivo de novo.",
-    "pictureUnread": "A foto não carregou",
+    "pictureUnread": "A imagem não carregou",
     "pictureUnreadHint": "Nada foi lido, porque {cause}. Recarregue a página para tentar de novo ou escolha uma imagem sua.",
     "causes": {
-      "unreachable": "não foi possível acessar o endereço da foto",
+      "unreachable": "não foi possível acessar o endereço da imagem",
       "status": "o servidor respondeu HTTP {status}",
-      "type": "o servidor não enviou a foto",
+      "type": "o servidor não enviou a imagem",
       "changed": "o servidor enviou outro arquivo no lugar"
     },
     "notLoaded": "O leitor não carregou",
@@ -450,10 +450,10 @@
     },
     "refusedOther": "Arquivo recusado, {name}: {message} ({code})",
     "fault": "O leitor parou",
-    "faultHint": "Imagem: {name}. A leitura foi interrompida. Recarregue a página antes de tentar de novo. ({message})",
+    "faultHint": "Origem: {name}. A leitura foi interrompida. Recarregue a página antes de tentar de novo. ({message})",
     "comparing": "Lendo em cada modo: {name}…",
     "compareNone": "nenhum",
-    "compared": "Códigos lidos e tempo de cada leitura neste aparelho. Imagem: {name}.",
+    "compared": "Códigos lidos e tempo de cada leitura neste aparelho. Origem: {name}.",
     "compareStopped": "A comparação parou: {message}"
   }
 }

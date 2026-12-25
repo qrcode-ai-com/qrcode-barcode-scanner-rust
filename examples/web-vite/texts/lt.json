@@ -55,7 +55,7 @@
     "choose": "Pasirinkti vaizdą",
     "paste": "Įklijuoti",
     "hint": "PNG, JPEG, WebP arba GIF. Vaizdą galite nuvilkti į bet kurią puslapio vietą.",
-    "gallery": "Bandomosios nuotraukos",
+    "gallery": "Pavyzdiniai vaizdai",
     "result": "Rezultatas",
     "search": "Režimas",
     "frame": "Greičiausias",
@@ -71,62 +71,62 @@
   "pictures": {
     "parcel": {
       "label": "Siunta",
-      "name": "siuntos nuotrauka",
+      "name": "siuntos vaizdas",
       "alt": "Violetinė siunta iš viršaus ant slyvų spalvos stalo: baltoje etiketėje tamsiai rudas QR kodas gintariniame fone ir platus brūkšninis kodas. Aplink guli slyvos, stiklainis medaus su mediniu šaukštu medui ir gabalėlis korio.",
       "about": "Slyvų ir medaus siuntos etiketė. QR kodas atveria QR Code AI svetainę, brūkšniniame kode yra sandėlio numeris."
     },
     "concert": {
       "label": "Koncertas",
-      "name": "koncerto plakato nuotrauka",
+      "name": "koncerto plakato vaizdas",
       "alt": "Įrėmintas koncerto plakatas ant raudonų plytų sienos, apšviestas lempos: gintarinis mėnulis tarp žalio ir mėlyno stiklo bangų ir lininių siūlų, pavadinimas „Ondaluna“ ir didelis QR kodas bilietams. Kairėje po lietaus šlapias kiemas su lempučių girlianda, suolais ir dviračiu.",
       "about": "Koncerto plakatas senojo fabriko kieme. QR kodas šalia žodžių „Bilietai čia“ atveria QR Code AI svetainę."
     },
     "drink": {
       "label": "Gėrimas",
-      "name": "gėrimo skardinės nuotrauka",
+      "name": "gėrimo skardinės vaizdas",
       "alt": "Šalta gėrimo skardinė koralų raudonumo fone tarp perpjautų raudonųjų apelsinų ir ledo. Etiketėje besijuokianti lapė apkabinusi pusę apelsino, šalia yra brūkšninis kodas.",
       "about": "Raudonųjų apelsinų gėrimo skardinė. Jos brūkšniniame kode EAN-13 yra trylika skaitmenų, kaip ant bet kurios parduotuvės prekės."
     },
     "cafe": {
       "label": "Kavinė",
-      "name": "kavinės nuotrauka",
+      "name": "kavinės vaizdas",
       "alt": "Geltona stalo kortelė su dideliu tamsiu QR kodu ant melsvai žalio kavinės stalo, šalia puodelis filtruotos kavos, gabalėlis trupininio slyvų pyrago su plakta grietinėle ir rugiagėlė. Kortelėje parašyta „Labas rytas, kava paruošta!“ ir „Nuskaitykite meniu“.",
       "about": "Kortelė ant kavinės staliuko su užrašu „Nuskaitykite meniu“. Jos QR kodas atveria QR Code AI svetainę."
     },
     "boarding": {
       "label": "Skrydis",
-      "name": "įlaipinimo kortelės nuotrauka",
+      "name": "įlaipinimo kortelės vaizdas",
       "alt": "Balta ir oranžinė „Demo Air“ įlaipinimo kortelė iš SUN į SEA su Aztec kodu ant geltonos šaknelės. Ji guli ant raudono paso viršelio kobalto mėlynumo fone, šalia gintaro spalvos akinių nuo saulės ir žydros skaros.",
       "about": "Neegzistuojančios oro linijų bendrovės įlaipinimo kortelė. Aztec kode įrašytas skrydžio numeris ir vieta."
     },
     "skincare": {
       "label": "Kremas",
-      "name": "kremo nuotrauka",
+      "name": "kremo vaizdas",
       "alt": "Aukšta blyškiai rožinė dėžutė su iš popieriaus iškirptu bijūnu ir tamsiu kvadratiniu Data Matrix kodu ant blizgaus rožinio paviršiaus, šalia rožinės tūbelės, atviro kremo indelio ir pražydusio bijūno.",
       "about": "Bijūnų kremo dėžutė. Mažame kvadratiniame kode įrašytas prekės numeris ir partija."
     },
     "museum": {
       "label": "Muziejus",
-      "name": "muziejaus nuotrauka",
+      "name": "muziejaus vaizdas",
       "alt": "Balta lentelė su užrašu „Room 4“ ant turkio spalvos galerijos sienos, joje apvalainas mėlynas QR kodas su QR Code AI logotipu viduryje, šalia skulptūra iš koralų, geltonos ir mėlynos spalvos kilpų.",
       "about": "4 salės lentelė ant muziejaus sienos. QR kodas su logotipu viduryje atveria brūkšninių kodų skaitytuvą."
     },
     "market": {
       "label": "Turgus",
-      "name": "turgaus nuotrauka",
+      "name": "turgaus vaizdas",
       "alt": "Žydras turgaus stalas iš viršaus: šviežios bulvės, krapai, žirniai, ridikėliai, braškės, juoda duona ir mėlynės aplink penkis kodus. Brūkšninis kodas braškių etiketėje, QR kodas kortelėje „Šiandien šaltibarščiai“, „Data Matrix“ kodas violetinėje krapų kortelėje, antras brūkšninis ir „Aztec“ kodas 14 eurų kvite.",
-      "about": "Penki kodai vienoje nuotraukoje: kainos etiketė, lentelė, dėžės kortelė ir kvitas."
+      "about": "Penki kodai viename vaizde: kainos etiketė, lentelė, dėžės kortelė ir kvitas."
     },
     "coffee": {
       "label": "Be kodo",
-      "name": "kavos nuotrauka",
-      "alt": "Kava su pienu ir kruasanas ant saulėto kavinės staliuko, nuotraukoje nėra jokio kodo.",
+      "name": "kavos vaizdas",
+      "alt": "Kava su pienu ir kruasanas ant saulėto kavinės staliuko, vaizde nėra jokio kodo.",
       "about": "Kava, kruasanas ir nieko, ką būtų galima nuskaityti. Skaitytuvas atsako, kad kodo nerado."
     }
   },
   "samples": {
-    "title": "Kas yra bandomosiose nuotraukose",
-    "text": "Paspauskite nuotrauką, ir ji bus nuskaityta puslapio viršuje. Prie kiekvienos nurodytas tikslus tekstas, kurį joje nuskaito skaitytuvas."
+    "title": "Kas yra pavyzdiniuose vaizduose",
+    "text": "Paspauskite vaizdą, ir jis bus nuskaitytas puslapio viršuje. Prie kiekvieno nurodytas tikslus tekstas, kurį jame nuskaito skaitytuvas."
   },
   "how": {
     "title": "Kaip nuskaityti QR kodą iš nuotraukos",
@@ -176,7 +176,7 @@
     "guides": "[QR kodų skaitytuvo vadovai](qr_guides) ir [brūkšninių kodų skaitytuvo vadovai](bc_guides) parodo, kur jį galima naudoti. Anglų kalba yra [vadovas naršyklei](tutorial), kuriame žingsnis po žingsnio kuriamas nuskaitymo puslapis, o [šio puslapio pirminis kodas](page_source) yra nedidelis Vite projektas, kurį galite nukopijuoti.",
     "fold": "Rodyti kodą",
     "terminal": "Terminalas",
-    "logs": "Siuntos nuotraukai konsolėje rodoma:"
+    "logs": "Siuntos vaizdui konsolėje rodoma:"
   },
   "packages": {
     "title": "Tas pats skaitytuvas jūsų programavimo kalba",
@@ -299,7 +299,7 @@
     "loading": "Skaitytuvas įkeliamas…",
     "waiting": "Toliau: {name}.",
     "ready": "Galima nuskaityti",
-    "readyHint": "Paspauskite nuotrauką arba pasirinkite savo vaizdą.",
+    "readyHint": "Paspauskite pavyzdinį vaizdą arba pasirinkite savo.",
     "scanning": "Nuskaitoma…",
     "searching": {
       "frame": "Greičiausias režimas, {name}.",
@@ -318,9 +318,9 @@
     },
     "none": "Kodų nerasta",
     "unlisted": "Sąraše kodų nėra",
-    "where": "Vaizdas: {name}. Laikas: {time}.",
-    "whereSized": "Vaizdas: {name}, {width} × {height} piks. Laikas: {time}.",
-    "stopped": "Vaizdas: {name}. Nuskaitymas sustojo nepasibaigęs, todėl vaizde dar gali būti kodas.",
+    "where": "Šaltinis: {name}. Laikas: {time}.",
+    "whereSized": "Šaltinis: {name}, {width} × {height} piks. Laikas: {time}.",
+    "stopped": "Šaltinis: {name}. Nuskaitymas sustojo nepasibaigęs, todėl vaizde dar gali būti kodas.",
     "maybeMore": "Vaizde gali būti daugiau kodų.",
     "next": {
       "title": "Ką dabar išbandyti",
@@ -332,7 +332,7 @@
       "guide": "Skaitykite vadove: ",
       "guideName": "Kodas neskaitomas? Patikrinkite keturis dalykus",
       "guideEnd": ".",
-      "sample": "Pažiūrėkite, ką parodo nuotraukos su dviem kodais nuskaitymas.",
+      "sample": "Pažiūrėkite, ką parodo vaizdo su dviem kodais nuskaitymas.",
       "scan": "Nuskaityti: {name}"
     },
     "kinds": {
@@ -433,12 +433,12 @@
     "tooLargeHint": "{name} yra didesnis nei 32\u00a0MiB. Pasirinkite mažesnį vaizdą.",
     "fileUnread": "Nepavyko perskaityti failo",
     "fileUnreadHint": "{name}: nepavyko perskaityti failo. Pasirinkite jį dar kartą.",
-    "pictureUnread": "Nuotrauka neįkelta",
+    "pictureUnread": "Vaizdas neįkeltas",
     "pictureUnreadHint": "Nieko nenuskaityta, nes {cause}. Įkelkite puslapį iš naujo arba pasirinkite savo vaizdą.",
     "causes": {
-      "unreachable": "nuotraukos adresas neatsako",
+      "unreachable": "vaizdo adresas neatsako",
       "status": "serveris grąžino HTTP būseną {status}",
-      "type": "serveris nuotraukos neatsiuntė",
+      "type": "serveris vaizdo neatsiuntė",
       "changed": "serveris atsiuntė kitą failą"
     },
     "notLoaded": "Skaitytuvas neįkeltas",
@@ -452,10 +452,10 @@
     },
     "refusedOther": "{name}: failas nepriimtas. {message} ({code})",
     "fault": "Skaitytuvas sustojo",
-    "faultHint": "Skaitytuvas sustojo nuskaitymo metu. Vaizdas: {name}. Prieš kitą nuskaitymą įkelkite puslapį iš naujo. ({message})",
+    "faultHint": "Skaitytuvas sustojo nuskaitymo metu. Šaltinis: {name}. Prieš kitą nuskaitymą įkelkite puslapį iš naujo. ({message})",
     "comparing": "Nuskaitoma kiekvienu režimu: {name}…",
     "compareNone": "nėra",
-    "compared": "Nuskaityti kodai ir kiekvieno nuskaitymo laikas šiame įrenginyje. Vaizdas: {name}.",
+    "compared": "Nuskaityti kodai ir kiekvieno nuskaitymo laikas šiame įrenginyje. Šaltinis: {name}.",
     "compareStopped": "Palyginimas sustojo: {message}"
   }
 }

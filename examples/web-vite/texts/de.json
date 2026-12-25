@@ -55,7 +55,7 @@
     "choose": "Bild auswählen",
     "paste": "Einfügen",
     "hint": "PNG, JPEG, WebP oder GIF. Du kannst das Bild auch auf die Seite ziehen.",
-    "gallery": "Fotos zum Ausprobieren",
+    "gallery": "Bilder zum Ausprobieren",
     "result": "Ergebnis",
     "search": "Modus",
     "frame": "Am schnellsten",
@@ -63,70 +63,70 @@
     "full": "Gründlich",
     "report": "Vollständiger Bericht (JSON)",
     "reportLabel": "Vollständiger Bericht",
-    "compare": "Die drei Modi mit diesem Foto vergleichen",
-    "compareHint": "Wenn du diesen Teil öffnest, wird das Foto dreimal gescannt.",
+    "compare": "Die drei Modi mit diesem Bild vergleichen",
+    "compareHint": "Wenn du diesen Teil öffnest, wird das Bild dreimal gescannt.",
     "codes": "Gelesene Codes",
     "time": "Dauer"
   },
   "pictures": {
     "parcel": {
       "label": "Paket",
-      "name": "Foto vom Paket",
+      "name": "Bild vom Paket",
       "alt": "Ein violettes Paket von oben auf einem pflaumenfarbenen Tisch: Das weiße Etikett trägt einen dunkelvioletten QR-Code auf honiggelbem Grund und einen breiten Barcode. Ringsum liegen Zwetschgen, ein Glas Honig mit Honiglöffel und ein Stück Honigwabe.",
       "about": "Das Etikett eines Pakets mit Zwetschgen und Honig. Der QR-Code öffnet die Website von QR Code AI, der Barcode enthält die Lagernummer."
     },
     "concert": {
       "label": "Konzert",
-      "name": "Foto vom Konzertplakat",
+      "name": "Bild vom Konzertplakat",
       "alt": "Ein gerahmtes Konzertplakat an einer roten Backsteinmauer, von einer Lampe beleuchtet: ein gelber Mond über roten, rosa und cremefarbenen Wellen, der Name Ondaluna und ein großer QR-Code für Tickets. Links ein regennasser Hof mit Lichterkette, Bänken und einem Fahrrad.",
       "about": "Ein Konzertplakat auf der Straße. Neben „Tickets hier“ steht ein großer QR-Code, der den QR-Code-Scanner öffnet."
     },
     "drink": {
       "label": "Dose",
-      "name": "Foto von der Dose",
+      "name": "Bild von der Dose",
       "alt": "Eine kalte Getränkedose auf korallenrotem Grund zwischen aufgeschnittenen Blutorangen und Eis. Auf dem Etikett umarmt ein lachender Fuchs eine halbe Orange, daneben steht ein Barcode.",
       "about": "Eine Dose Blutorangenlimo. Ihr EAN-13-Barcode hat dreizehn Ziffern, wie auf Produkten im Supermarkt."
     },
     "cafe": {
       "label": "Café",
-      "name": "Foto aus dem Café",
+      "name": "Bild aus dem Café",
       "alt": "Ein hellblauer Tischaufsteller mit einem großen dunklen QR-Code auf einem petrolblauen Cafétisch, neben einer Tasse Filterkaffee, einem Stück Zwetschgenkuchen mit Streuseln und Sahne und einer Kornblume. Darauf steht „Guter Kaffee, guter Morgen.“ und „Hier geht’s zur Karte“.",
       "about": "Ein Tischaufsteller mit dem Text „Hier geht’s zur Karte“. Sein QR-Code öffnet die Website von QR Code AI."
     },
     "boarding": {
       "label": "Bordkarte",
-      "name": "Foto von der Bordkarte",
+      "name": "Bild von der Bordkarte",
       "alt": "Eine weiß-orange Bordkarte von Demo Air, von SUN nach SEA, mit einem Aztec-Code auf dem gelben Abschnitt. Sie liegt auf einer roten Passhülle vor kobaltblauem Grund, mit einer bernsteinfarbenen Sonnenbrille und einem hellblauen Tuch.",
       "about": "Die Bordkarte einer erfundenen Airline. Ihr Aztec-Code enthält Flugnummer und Sitzplatz."
     },
     "skincare": {
       "label": "Creme",
-      "name": "Foto von der Creme",
+      "name": "Bild von der Creme",
       "alt": "Eine hohe, blassrosa Kosmetikschachtel mit einer Pfingstrose als Scherenschnitt und einem dunklen, quadratischen Data-Matrix-Code auf glänzendem rosa Grund, neben einer Tube, einem offenen Cremetiegel und einer Pfingstrose.",
       "about": "Die Schachtel einer Pfingstrosencreme. Der kleine quadratische Code enthält Artikelnummer und Charge."
     },
     "museum": {
       "label": "Museum",
-      "name": "Foto aus dem Museum",
+      "name": "Bild aus dem Museum",
       "alt": "Eine weiße Tafel für Raum 4 an einer türkisfarbenen Museumswand, darauf ein großer, runder gestalteter blauer QR-Code mit dem Logo von QR Code AI in der Mitte, neben einer geschwungenen Skulptur in Koralle, Gelb und Blau.",
       "about": "Eine Tafel an der Museumswand, für Raum 4. Ihr QR-Code trägt ein Logo in der Mitte und öffnet den Barcode-Scanner."
     },
     "market": {
       "label": "Markt",
-      "name": "Foto vom Markt",
+      "name": "Bild vom Markt",
       "alt": "Ein mintgrüner Markttisch von oben mit weißem Spargel, Kirschen, Kohlrabi, Dill, Radieschen und Roggenbrot rund um fünf Codes: ein Barcode auf einem Kirschenetikett, ein QR-Code auf einem Schild „Heute Spargel“, ein Data Matrix auf einer roten Dillkarte, ein zweiter Barcode und ein Aztec-Code auf einem Kassenbon über 14,50 €.",
-      "about": "Fünf Codes in einem Foto: ein Preisaufkleber, ein Schild, eine Kistenkarte und ein Kassenbon."
+      "about": "Fünf Codes in einem Bild: ein Preisaufkleber, ein Schild, eine Kistenkarte und ein Kassenbon."
     },
     "coffee": {
       "label": "Kein Code",
-      "name": "Foto vom Frühstück",
+      "name": "Bild vom Frühstück",
       "alt": "Ein Flat White und ein Croissant auf einem sonnigen Cafétisch, ohne einen Code im Bild.",
       "about": "Ein Kaffee, ein Croissant und nichts zu lesen. Der Scanner antwortet, dass er keinen Code gefunden hat."
     }
   },
   "samples": {
-    "title": "Was jedes Foto enthält",
-    "text": "Klicke auf ein Foto, um es oben auf der Seite zu scannen. Daneben steht genau der Text, den der Scanner darin liest."
+    "title": "Was jedes Beispielbild enthält",
+    "text": "Klicke auf ein Bild, um es oben auf der Seite zu scannen. Daneben steht genau der Text, den der Scanner darin liest."
   },
   "how": {
     "title": "QR-Code aus einem Bild scannen: so geht’s",
@@ -176,7 +176,7 @@
     "guides": "Wo er sich einbinden lässt, zeigen die [Integrationen des QR-Code-Scanners](qr_guides) und die [Integrationen des Barcode-Scanners](bc_guides). Auf Englisch führt ein [Tutorial für den Browser](tutorial) Schritt für Schritt zur Scannerseite. Der [Quellcode dieser Seite](page_source) ist ein kleines Vite-Projekt zum Kopieren.",
     "fold": "Code anzeigen",
     "terminal": "Terminal",
-    "logs": "Mit dem Foto vom Paket gibt die Konsole aus:"
+    "logs": "Mit dem Bild vom Paket gibt die Konsole aus:"
   },
   "packages": {
     "title": "Derselbe Scanner für deine Sprache",
@@ -299,7 +299,7 @@
     "loading": "Scanner wird geladen…",
     "waiting": "Als Nächstes: {name}.",
     "ready": "Bereit zum Scannen",
-    "readyHint": "Tippe auf ein Foto oder wähle ein eigenes Bild.",
+    "readyHint": "Tippe auf ein Beispielbild oder wähle ein eigenes Bild.",
     "scanning": "Scan läuft…",
     "searching": {
       "frame": "Schnellster Modus, {name}.",
@@ -389,8 +389,8 @@
       "other": "An {count} Stellen im Bild."
     },
     "noText": "Dieser Code enthält keinen Text.",
-    "line": "Die Linie im Foto zeigt, wo der Scanner die Striche gelesen hat.",
-    "dots": "Die Punkte im Foto hat der Scanner gemessen. Den Rand dieses Codes konnte er nicht bestätigen.",
+    "line": "Die Linie im Bild zeigt, wo der Scanner die Striche gelesen hat.",
+    "dots": "Die Punkte im Bild hat der Scanner gemessen. Den Rand dieses Codes konnte er nicht bestätigen.",
     "tag": "Code {code}: zur Karte",
     "open": "{host} öffnen",
     "newTab": " in neuem Tab",
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} ist größer als 32 MiB. Wähle ein kleineres Bild.",
     "fileUnread": "Die Datei konnte nicht gelesen werden",
     "fileUnreadHint": "{name} lässt sich nicht lesen. Wähle die Datei noch einmal aus.",
-    "pictureUnread": "Das Foto wurde nicht geladen",
+    "pictureUnread": "Das Bild wurde nicht geladen",
     "pictureUnreadHint": "Es wurde nichts gescannt, denn {cause}. Lade die Seite neu oder wähle ein eigenes Bild.",
     "causes": {
-      "unreachable": "die Adresse des Fotos ist nicht erreichbar",
+      "unreachable": "die Adresse des Bildes ist nicht erreichbar",
       "status": "der Server hat mit HTTP {status} geantwortet",
-      "type": "der Server hat das Foto nicht gesendet",
+      "type": "der Server hat das Bild nicht gesendet",
       "changed": "der Server hat eine andere Datei gesendet"
     },
     "notLoaded": "Der Scanner wurde nicht geladen",

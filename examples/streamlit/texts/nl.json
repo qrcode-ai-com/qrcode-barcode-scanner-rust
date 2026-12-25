@@ -3,8 +3,8 @@
   "menu": "Taal",
   "title": "QR-code en barcode scannen",
   "intro": "Scan elke QR-code en streepjescode in een afbeelding. Deze pagina is de Python-demo van de open-sourcescanner. {pick}",
-  "pick": "Kies een foto en bekijk welke codes erop staan.",
-  "pick_or_upload": "Kies een foto en bekijk welke codes erop staan, of upload je eigen afbeelding.",
+  "pick": "Kies een afbeelding en bekijk welke codes erin staan.",
+  "pick_or_upload": "Kies een afbeelding en bekijk welke codes erin staan, of upload je eigen afbeelding.",
   "samples": {
     "parcel": {
       "label": "Pakket",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Markt",
       "alt": "Een mintgroene markttafel van bovenaf met witte asperges, kersen, koolrabi, dille, radijsjes en roggebrood rond vijf codes: een streepjescode op een kersenetiket, een QR-code op een bordje ‘Vandaag asperges’, een Data Matrix op een blauwe dillekaart, en een tweede streepjescode en een Aztec-code op een kassabon van € 19,05.",
-      "holds": "Vijf codes op één foto: een prijssticker, een bordje, een kratkaart en een kassabon."
+      "holds": "Vijf codes in één afbeelding: een prijssticker, een bordje, een kratkaart en een kassabon."
     },
     "coffee-without-code": {
       "label": "Geen code",
-      "alt": "Een koffie met melk en een croissant op een zonnige cafétafel, zonder code op de foto.",
+      "alt": "Een koffie met melk en een croissant op een zonnige cafétafel, zonder code in de afbeelding.",
       "holds": "Een koffie, een croissant en niets om te lezen. De scanner antwoordt dat er geen code is gevonden."
     }
   },
@@ -133,7 +133,7 @@
   },
   "budget": "Tijdslimiet in milliseconden",
   "budget_help": "Met 0 loopt de scan door tot het einde.",
-  "samples_only": "Deze pagina scant alleen de voorbeeldfoto’s. Wil je je eigen afbeelding scannen? Open dan de [online QR-codescanner](https://qrcode-ai.com/nl-NL/qr-code-scanner) of de [online barcodescanner](https://qrcode-ai.com/nl-NL/barcode-scanner), of [start deze app op je eigen computer](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (in het Engels).",
+  "samples_only": "Deze pagina scant alleen de voorbeeldafbeeldingen. Wil je je eigen afbeelding scannen? Open dan de [online QR-codescanner](https://qrcode-ai.com/nl-NL/qr-code-scanner) of de [online barcodescanner](https://qrcode-ai.com/nl-NL/barcode-scanner), of [start deze app op je eigen computer](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (in het Engels).",
   "note": "[QR Code & Barcode Scanner](repository) {version} draait op de computer die deze pagina aanbiedt. De afbeelding wordt in het geheugen gelezen en de app bewaart niets. Op Streamlit Community Cloud is dat een server van Streamlit in de Verenigde Staten, en Streamlit houdt gebruiksstatistieken van de pagina bij.",
   "banner_alt": "Eén engine, geschreven in Rust, leest de QR-code op een concertposter, de EAN-13-barcode op een blikje en de Aztec-code op een instapkaart, voor Rust, Node.js, de browser, Python, Go, PHP en de opdrachtregel",
   "links_title": "Scan met de camera of maak een code om te testen",
@@ -161,7 +161,7 @@
   ],
   "steps_text": "De app geeft de bytes van de afbeelding aan de engine, die op de server in het Python-programma van de app draait, en tekent de markeringen op basis van het rapport.",
   "returns_title": "Wat je terugkrijgt",
-  "returns_text": "Eén rapport voor de hele foto. Elke code staat erin met het formaat, de exacte tekst en de plek waar de engine de code heeft gemeten.",
+  "returns_text": "Eén rapport voor de hele afbeelding. Elke code staat erin met het formaat, de exacte tekst en de plek waar de engine de code heeft gemeten.",
   "formats_title": "QR-codes en streepjescodes die de scanner leest",
   "families": {
     "qr": {

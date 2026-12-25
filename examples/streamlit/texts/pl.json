@@ -3,8 +3,8 @@
   "menu": "Język",
   "title": "Skaner kodów QR i kodów kreskowych",
   "intro": "Ten skaner QR odczytuje wszystkie kody QR i kody kreskowe na obrazie. Strona to demo w Pythonie, a skaner jest open source. {pick}",
-  "pick": "Wybierz zdjęcie i zobacz, co zawiera.",
-  "pick_or_upload": "Wybierz zdjęcie i zobacz, co zawiera, albo prześlij własny obraz.",
+  "pick": "Wybierz obraz i zobacz, co zawiera.",
+  "pick_or_upload": "Wybierz obraz i zobacz, co zawiera, albo prześlij własny.",
   "samples": {
     "parcel": {
       "label": "Paczka",
@@ -44,11 +44,11 @@
     "market": {
       "label": "Targ",
       "alt": "Miętowy stół targowy widziany z góry, a na nim białe szparagi, czereśnie, kalarabka, koperek, rzodkiewki i chleb żytni wokół pięciu kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie na 49,00 zł.",
-      "holds": "Pięć kodów na jednym zdjęciu: naklejka z ceną, karteczka, karta skrzynki i paragon."
+      "holds": "Pięć kodów na jednym obrazie: naklejka z ceną, karteczka, karta skrzynki i paragon."
     },
     "coffee-without-code": {
       "label": "Bez kodu",
-      "alt": "Kawa z mlekiem i croissant na słonecznym stoliku w kawiarni, bez żadnego kodu na zdjęciu.",
+      "alt": "Kawa z mlekiem i croissant na słonecznym stoliku w kawiarni, bez żadnego kodu na obrazie.",
       "holds": "Kawa, croissant i nic do odczytania. Skaner odpowiada, że nie znaleziono kodu."
     }
   },
@@ -61,9 +61,9 @@
   "reading": "Odczytywanie kodów…",
   "sample_name": "„{label}”",
   "found": {
-    "one": "Znaleziono {count} kod na zdjęciu {name}.",
-    "few": "Znaleziono {count} kody na zdjęciu {name}.",
-    "many": "Znaleziono {count} kodów na zdjęciu {name}."
+    "one": "Znaleziono {count} kod na obrazie {name}.",
+    "few": "Znaleziono {count} kody na obrazie {name}.",
+    "many": "Znaleziono {count} kodów na obrazie {name}."
   },
   "nothing": "Na tym obrazie nie znaleziono kodu QR ani kodu kreskowego.",
   "nothing_help": "Przeczytaj w poradniku: [Kod się nie skanuje? Sprawdź cztery rzeczy](guide).",
@@ -134,7 +134,7 @@
   },
   "budget": "Limit czasu w milisekundach",
   "budget_help": "Przy wartości 0 skanowanie trwa do końca.",
-  "samples_only": "Ta strona skanuje tylko swoje przykładowe zdjęcia. Aby zeskanować własny obraz, otwórz [skaner kodów QR online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr) lub [skaner kodów kreskowych online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych) albo [uruchom tę aplikację na swoim komputerze](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (po angielsku).",
+  "samples_only": "Ta strona skanuje tylko swoje przykładowe obrazy. Aby zeskanować własny obraz, otwórz [skaner kodów QR online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr) lub [skaner kodów kreskowych online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych) albo [uruchom tę aplikację na swoim komputerze](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (po angielsku).",
   "note": "[QR Code & Barcode Scanner](repository) {version} działa na komputerze, który udostępnia tę stronę. Obraz jest odczytywany w pamięci, a aplikacja niczego nie zapisuje. W Streamlit Community Cloud jest to serwer Streamlit w Stanach Zjednoczonych, a Streamlit zbiera statystyki korzystania ze strony.",
   "banner_alt": "Jeden silnik napisany w Ruście odczytuje kod QR na plakacie koncertu, kod kreskowy EAN-13 na puszce napoju i kod Aztec na karcie pokładowej, dla Rusta, Node.js, przeglądarki, Pythona, Go, PHP i wiersza poleceń",
   "links_title": "Skanuj aparatem albo utwórz kod do testów",
@@ -162,7 +162,7 @@
   ],
   "steps_text": "Aplikacja przekazuje bajty obrazu do silnika, który działa w jej programie w Pythonie na serwerze, a potem rysuje oznaczenia na podstawie raportu.",
   "returns_title": "Co otrzymujesz",
-  "returns_text": "Jeden raport dla całego zdjęcia. Każdy kod ma w nim swój format, dokładny tekst i miejsce, w którym zmierzył go silnik.",
+  "returns_text": "Jeden raport dla całego obrazu. Każdy kod ma w nim swój format, dokładny tekst i miejsce, w którym zmierzył go silnik.",
   "formats_title": "Jakie kody QR i kreskowe odczytuje",
   "families": {
     "qr": {

@@ -3,8 +3,8 @@
   "menu": "語言",
   "title": "QR Code 與條碼掃描器",
   "intro": "掃描圖片裡的每個 QR Code 和條碼。這個頁面是開放原始碼掃描器的 Python 示範。{pick}",
-  "pick": "選一張照片，看看裡面有什麼。",
-  "pick_or_upload": "選一張照片，看看裡面有什麼，或上傳您自己的圖片。",
+  "pick": "選一張圖片，看看裡面有什麼。",
+  "pick_or_upload": "選一張圖片，看看裡面有什麼，或上傳您自己的圖片。",
   "samples": {
     "parcel": {
       "label": "包裹",
@@ -44,11 +44,11 @@
     "market": {
       "label": "市集",
       "alt": "從上方俯視鋪著鮮黃色布的市場攤位，橘子、大白菜、薑、青蔥、蒜頭、紅辣椒和香菇之間有五種條碼：橘子標籤上的條碼、「今天吃白菜滷」牌子上的 QR Code、綠色青蔥卡片上的 Data Matrix，以及 320 元收據上的另一條條碼和 Aztec 碼。",
-      "holds": "一張照片裡有五個碼：價格貼紙、牌子、貨箱卡片和收據。"
+      "holds": "一張圖片裡有五個碼：價格貼紙、牌子、貨箱卡片和收據。"
     },
     "coffee-without-code": {
       "label": "沒有碼",
-      "alt": "陽光灑落的咖啡館桌上有拿鐵和可頌，照片裡沒有任何碼。",
+      "alt": "陽光灑落的咖啡館桌上有拿鐵和可頌，圖片裡沒有任何碼。",
       "holds": "一杯咖啡、一個可頌，沒有可以讀取的內容。掃描器會回答找不到任何碼。"
     }
   },
@@ -132,7 +132,7 @@
   },
   "budget": "時間上限（毫秒）",
   "budget_help": "設為 0 時，掃描會執行到完成為止。",
-  "samples_only": "這個頁面只掃描範例照片。若要掃描自己的圖片，請開啟[線上 QR Code 掃描器](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8)或[線上條碼掃描器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8)，或[在您的電腦上執行這個應用程式](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
+  "samples_only": "這個頁面只掃描範例圖片。若要掃描自己的圖片，請開啟[線上 QR Code 掃描器](https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8)或[線上條碼掃描器](https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8)，或[在您的電腦上執行這個應用程式](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
   "note": "[QR Code & Barcode Scanner](repository) {version} 在提供這個頁面的電腦上執行。圖片在記憶體中讀取，應用程式不會儲存任何內容。在 Streamlit Community Cloud 上，這是 Streamlit 位於美國的伺服器，Streamlit 也會記錄頁面的使用統計資料。",
   "banner_alt": "同一個以 Rust 撰寫的引擎，讀出演唱會海報上的 QR Code、飲料罐上的 EAN-13 條碼，以及登機證上的 Aztec 碼，可用於 Rust、Node.js、瀏覽器、Python、Go、PHP 與命令列",
   "links_title": "用相機掃描，或製作測試用的碼",
@@ -160,7 +160,7 @@
   ],
   "steps_text": "這個應用程式把圖片資料交給在伺服器 Python 程式中執行的引擎，再依照報告畫出標記。",
   "returns_title": "掃描結果",
-  "returns_text": "整張照片只有一份報告，列出每個碼的格式、完整文字，以及引擎測得的位置。",
+  "returns_text": "整張圖片只有一份報告，列出每個碼的格式、完整文字，以及引擎測得的位置。",
   "formats_title": "可讀取的 QR Code 和條碼",
   "families": {
     "qr": {

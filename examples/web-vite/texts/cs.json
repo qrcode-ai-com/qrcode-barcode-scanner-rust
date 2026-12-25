@@ -55,7 +55,7 @@
     "choose": "Vybrat obrázek",
     "paste": "Vložit",
     "hint": "PNG, JPEG, WebP nebo GIF. Obrázek můžete přetáhnout kamkoli na stránku.",
-    "gallery": "Zkušební fotky",
+    "gallery": "Ukázkové obrázky",
     "result": "Výsledek",
     "search": "Režim",
     "frame": "Nejrychlejší",
@@ -71,62 +71,62 @@
   "pictures": {
     "parcel": {
       "label": "Balík",
-      "name": "fotka balíku",
+      "name": "obrázek balíku",
       "alt": "Levandulově modrý balík na stole stejné barvy při pohledu shora: na bílém štítku je tmavě fialový QR kód na světle fialovém podkladu a široký čárový kód. Kolem leží červenolící meruňky, svazek levandule převázaný provázkem a sklenice meruňkové marmelády se lžičkou.",
       "about": "Štítek balíku s meruňkami a levandulí. QR kód otevře web QR Code AI, v čárovém kódu je skladové číslo."
     },
     "concert": {
       "label": "Koncert",
-      "name": "fotka koncertního plakátu",
+      "name": "obrázek koncertního plakátu",
       "alt": "Zarámovaný koncertní plakát na tmavě zelené zdi, osvětlený lampou: jantarový skleněný měsíc mezi vlnami barevného skla, jméno Ondaluna a velký QR kód na vstupenky. Vlevo večerní dvůr s pavlačí, muškáty, řetězem žárovek a kulatými stolky.",
       "about": "Koncertní plakát na dvoře s pavlačemi. QR kód vedle nápisu „Vstupenky zde“ otevře web QR Code AI."
     },
     "drink": {
       "label": "Limonáda",
-      "name": "fotka plechovky limonády",
+      "name": "obrázek plechovky limonády",
       "alt": "Studená plechovka limonády na korálově červeném podkladu mezi rozříznutými červenými pomeranči a ledem. Na etiketě smějící se liška objímá půlku pomeranče, vedle je čárový kód.",
       "about": "Plechovka limonády z červených pomerančů. Její čárový kód EAN-13 má třináct číslic jako na každém zboží v obchodě."
     },
     "cafe": {
       "label": "Kavárna",
-      "name": "fotka z kavárny",
+      "name": "obrázek z kavárny",
       "alt": "Mátově zelená kartička s velkým tmavým QR kódem na stole z červeného mramoru, vedle káva s mléčnou pěnou a sklenice vody na tácku, dva plátky makového závinu a miska švestek. Na kartičce stojí „Dobré ráno, káva už voní.“ a „Naskenujte si menu“.",
       "about": "Kartička na stolku v kavárně s nápisem „Naskenujte si menu“. Její QR kód otevře web QR Code AI."
     },
     "boarding": {
       "label": "Let",
-      "name": "fotka palubní vstupenky",
+      "name": "obrázek palubní vstupenky",
       "alt": "Bílo-oranžová palubní vstupenka Demo Air ze SUN do SEA s kódem Aztec na žlutém ústřižku. Leží na červeném obalu na pas na kobaltově modrém podkladu, vedle slunečních brýlí s jantarovými skly a světle modrého šátku.",
       "about": "Palubní vstupenka letecké společnosti, která neexistuje. V kódu Aztec je číslo letu a sedadlo."
     },
     "skincare": {
       "label": "Krém",
-      "name": "fotka krému",
+      "name": "obrázek krému",
       "alt": "Vysoká bledě růžová krabička s pivoňkou vystřiženou z papíru a tmavým čtvercovým kódem Data Matrix na lesklé růžové ploše, vedle růžová tuba, otevřený kelímek krému a rozkvetlá pivoňka.",
       "about": "Krabička pivoňkového krému. V malém čtvercovém kódu je číslo výrobku a šarže."
     },
     "museum": {
       "label": "Muzeum",
-      "name": "fotka z muzea",
+      "name": "obrázek z muzea",
       "alt": "Bílá cedulka s nápisem „Room 4“ na tyrkysové stěně galerie, na ní zaoblený modrý QR kód s logem QR Code AI uprostřed, vedle socha z korálových, žlutých a modrých smyček.",
       "about": "Cedulka sálu 4 na stěně muzea. QR kód s logem uprostřed otevře čtečku čárových kódů."
     },
     "market": {
       "label": "Trh",
-      "name": "fotka z trhu",
+      "name": "obrázek z trhu",
       "alt": "Korálový ubrus na trhu při pohledu shora: červené a žluté papriky, švestky, česnek, kukuřice, makovice a lišky kolem pěti kódů. Čárový kód na štítku švestek, QR kód na cedulce „Dnes lečo“, Data Matrix na modré kartičce s mákem, druhý čárový kód a kód Aztec na účtence za 360 Kč.",
-      "about": "Pět kódů na jedné fotce: cenovka, cedulka, kartička z přepravky a účtenka."
+      "about": "Pět kódů na jednom obrázku: cenovka, cedulka, kartička z přepravky a účtenka."
     },
     "coffee": {
       "label": "Bez kódu",
-      "name": "fotka kávy",
-      "alt": "Káva s mlékem a croissant na sluncem zalitém stolku v kavárně, na fotce není žádný kód.",
+      "name": "obrázek kávy",
+      "alt": "Káva s mlékem a croissant na sluncem zalitém stolku v kavárně, na obrázku není žádný kód.",
       "about": "Káva, croissant a nic ke čtení. Čtečka odpoví, že žádný kód nenašla."
     }
   },
   "samples": {
-    "title": "Co je na zkušebních fotkách",
-    "text": "Klepněte na fotku a nahoře na stránce se naskenuje. U každé stojí přesný text, který na ní čtečka přečte."
+    "title": "Co je na ukázkových obrázcích",
+    "text": "Klepněte na obrázek a nahoře na stránce se naskenuje. U každého stojí přesný text, který na něm čtečka přečte."
   },
   "how": {
     "title": "Jak načíst QR kód z obrázku",
@@ -176,7 +176,7 @@
     "guides": "[Návody ke čtečce QR kódů](qr_guides) a [návody ke čtečce čárových kódů](bc_guides) ukazují, kde ji můžete použít. Anglicky je k dispozici [návod pro prohlížeč](tutorial), který krok za krokem staví stránku se čtečkou, a [zdrojový kód této stránky](page_source), malý projekt Vite, který si můžete zkopírovat.",
     "fold": "Zobrazit kód",
     "terminal": "Terminál",
-    "logs": "U fotky balíku konzole vypíše:"
+    "logs": "U obrázku balíku konzole vypíše:"
   },
   "packages": {
     "title": "Stejná čtečka ve vašem programovacím jazyce",
@@ -299,7 +299,7 @@
     "loading": "Čtečka se načítá…",
     "waiting": "Další: {name}.",
     "ready": "Připraveno ke skenování",
-    "readyHint": "Klepněte na fotku nebo vyberte vlastní obrázek.",
+    "readyHint": "Klepněte na ukázkový obrázek nebo vyberte vlastní.",
     "scanning": "Skenování…",
     "searching": {
       "frame": "Nejrychlejší režim, {name}.",
@@ -318,9 +318,9 @@
     },
     "none": "Žádný kód nebyl nalezen",
     "unlisted": "Žádný kód v seznamu",
-    "where": "Obrázek: {name}. Čas: {time}.",
-    "whereSized": "Obrázek: {name}, {width} × {height} pixelů. Čas: {time}.",
-    "stopped": "Obrázek: {name}. Skenování se zastavilo před koncem, takže na obrázku ještě může být kód.",
+    "where": "Zdroj: {name}. Čas: {time}.",
+    "whereSized": "Zdroj: {name}, {width} × {height} pixelů. Čas: {time}.",
+    "stopped": "Zdroj: {name}. Skenování se zastavilo před koncem, takže na obrázku ještě může být kód.",
     "maybeMore": "Na obrázku mohou být další kódy.",
     "next": {
       "title": "Co zkusit teď",
@@ -332,7 +332,7 @@
       "guide": "Přečtěte si v příručce: ",
       "guideName": "Kód se nenačte? Zkontrolujte čtyři věci",
       "guideEnd": ".",
-      "sample": "Podívejte se, co skenování ukáže na fotce se dvěma kódy.",
+      "sample": "Podívejte se, co skenování ukáže na obrázku se dvěma kódy.",
       "scan": "Naskenovat: {name}"
     },
     "kinds": {
@@ -433,12 +433,12 @@
     "tooLargeHint": "{name} má víc než 32\u00a0MiB. Vyberte menší obrázek.",
     "fileUnread": "Soubor nejde přečíst",
     "fileUnreadHint": "{name} nejde přečíst. Vyberte ho znovu.",
-    "pictureUnread": "Fotka se nenačetla",
+    "pictureUnread": "Obrázek se nenačetl",
     "pictureUnreadHint": "Nic se nenaskenovalo, protože {cause}. Načtěte stránku znovu nebo vyberte vlastní obrázek.",
     "causes": {
-      "unreachable": "adresa fotky neodpovídá",
+      "unreachable": "adresa obrázku neodpovídá",
       "status": "server odpověděl HTTP {status}",
-      "type": "server fotku neposlal",
+      "type": "server obrázek neposlal",
       "changed": "server poslal jiný soubor"
     },
     "notLoaded": "Čtečka se nenačetla",
@@ -452,10 +452,10 @@
     },
     "refusedOther": "{name}: soubor nebyl přijat. {message} ({code})",
     "fault": "Čtečka se zastavila",
-    "faultHint": "Čtečka se zastavila během skenování. Obrázek: {name}. Před dalším skenováním načtěte stránku znovu. ({message})",
+    "faultHint": "Čtečka se zastavila během skenování. Zdroj: {name}. Před dalším skenováním načtěte stránku znovu. ({message})",
     "comparing": "Skenování ve všech režimech: {name}…",
     "compareNone": "žádné",
-    "compared": "Přečtené kódy a čas každého skenování na tomto zařízení. Obrázek: {name}.",
+    "compared": "Přečtené kódy a čas každého skenování na tomto zařízení. Zdroj: {name}.",
     "compareStopped": "Porovnání se zastavilo: {message}"
   }
 }

@@ -55,7 +55,7 @@
     "choose": "Wybierz obraz",
     "paste": "Wklej",
     "hint": "PNG, JPEG, WebP lub GIF. Obraz możesz też upuścić w dowolnym miejscu strony.",
-    "gallery": "Zdjęcia do wypróbowania",
+    "gallery": "Obrazy do wypróbowania",
     "result": "Wynik",
     "search": "Tryb",
     "frame": "Najszybszy",
@@ -71,62 +71,62 @@
   "pictures": {
     "parcel": {
       "label": "Paczka",
-      "name": "zdjęcie paczki",
+      "name": "obraz paczki",
       "alt": "Fioletowa paczka widziana z góry na śliwkowym stole: na białej etykiecie ciemnozielony kod QR na jasnozielonym tle i szeroki kod kreskowy. Dookoła śliwki, słoik miodu z drewnianym nabierakiem i kawałek plastra miodu.",
       "about": "Etykieta paczki ze śliwkami i miodem. Kod QR otwiera stronę QR Code AI, a kod kreskowy zawiera numer magazynowy."
     },
     "concert": {
       "label": "Koncert",
-      "name": "zdjęcie plakatu koncertu",
+      "name": "obraz plakatu koncertu",
       "alt": "Oprawiony plakat koncertowy na ścianie z czerwonej cegły, oświetlony lampą: koralowy księżyc między wielkimi zielonymi liśćmi, nazwa Ondaluna i duży kod QR do biletów. Po lewej mokry od deszczu dziedziniec z girlandą żarówek, ławkami i rowerem.",
       "about": "Plakat koncertu na dziedzińcu starej fabryki. Kod QR obok napisu „Bilety tutaj” otwiera stronę QR Code AI."
     },
     "drink": {
       "label": "Napój",
-      "name": "zdjęcie puszki napoju",
+      "name": "obraz puszki napoju",
       "alt": "Zimna puszka napoju na koralowym tle, wśród przekrojonych czerwonych pomarańczy i kostek lodu. Na etykiecie śmiejący się lis obejmuje połówkę pomarańczy obok kodu kreskowego.",
       "about": "Puszka napoju z czerwonych pomarańczy. Kod kreskowy EAN-13 ma trzynaście cyfr, jak na produktach w sklepie."
     },
     "cafe": {
       "label": "Kawiarnia",
-      "name": "zdjęcie z kawiarni",
+      "name": "obraz z kawiarni",
       "alt": "Łososiowy stojak z dużym ciemnym kodem QR na niebieskozielonym stoliku kawiarni, obok filiżanka kawy przelewowej, kawałek ciasta ze śliwkami i kruszonką z bitą śmietaną oraz chaber. Napisy: „Dobra kawa, dobry dzień.” i „Zeskanuj i zobacz menu”.",
       "about": "Karta na stoliku w kawiarni z napisem „Zeskanuj i zobacz menu”. Jej kod QR otwiera stronę QR Code AI."
     },
     "boarding": {
       "label": "Lot",
-      "name": "zdjęcie karty pokładowej",
+      "name": "obraz karty pokładowej",
       "alt": "Biało-pomarańczowa karta pokładowa Demo Air z SUN do SEA, z kodem Aztec na żółtym odcinku. Leży na czerwonej okładce paszportu na kobaltowym tle, obok okularów z bursztynowymi szkłami i błękitnej apaszki.",
       "about": "Karta pokładowa linii lotniczej, która nie istnieje. Kod Aztec zawiera numer lotu i miejsca."
     },
     "skincare": {
       "label": "Krem",
-      "name": "zdjęcie kremu",
+      "name": "obraz kremu",
       "alt": "Wysokie jasnoróżowe pudełko kosmetyku z piwonią wyciętą z papieru i ciemnym kwadratowym kodem Data Matrix, na błyszczącym różowym blacie, obok różowej tubki, otwartego słoiczka kremu i rozwiniętej piwonii.",
       "about": "Pudełko kremu z piwonią. Mały kwadratowy kod zawiera numer produktu i numer partii."
     },
     "museum": {
       "label": "Muzeum",
-      "name": "zdjęcie z muzeum",
+      "name": "obraz z muzeum",
       "alt": "Biała tabliczka z napisem „Room 4” na turkusowej ścianie galerii, z niebieskim kodem QR o zaokrąglonych kształtach i logo QR Code AI pośrodku, obok rzeźby z koralowych, żółtych i niebieskich pętli.",
       "about": "Tabliczka sali 4 na ścianie muzeum. Kod QR z logo pośrodku otwiera skaner kodów kreskowych."
     },
     "market": {
       "label": "Targ",
-      "name": "zdjęcie z targu",
+      "name": "obraz z targu",
       "alt": "Miętowy stół targowy widziany z góry, a na nim białe szparagi, czereśnie, kalarabka, koperek, rzodkiewki i chleb żytni wokół pięciu kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie na 49,00 zł.",
-      "about": "Pięć kodów na jednym zdjęciu: naklejka z ceną, karteczka, karta skrzynki i paragon."
+      "about": "Pięć kodów na jednym obrazie: naklejka z ceną, karteczka, karta skrzynki i paragon."
     },
     "coffee": {
       "label": "Bez kodu",
-      "name": "zdjęcie kawy",
-      "alt": "Kawa z mlekiem i croissant na słonecznym stoliku w kawiarni, bez żadnego kodu na zdjęciu.",
+      "name": "obraz kawy",
+      "alt": "Kawa z mlekiem i croissant na słonecznym stoliku w kawiarni, bez żadnego kodu na obrazie.",
       "about": "Kawa, croissant i nic do odczytania. Skaner odpowiada, że nie znaleziono kodu."
     }
   },
   "samples": {
-    "title": "Co jest na przykładowych zdjęciach",
-    "text": "Naciśnij zdjęcie, aby zeskanować je na górze strony. Obok każdego jest dokładny tekst, który odczytuje skaner."
+    "title": "Co jest na przykładowych obrazach",
+    "text": "Naciśnij obraz, aby go zeskanować na górze strony. Obok każdego jest dokładny tekst, który odczytuje skaner."
   },
   "how": {
     "title": "Jak zeskanować kod QR ze zdjęcia",
@@ -176,7 +176,7 @@
     "guides": "[Integracje skanera kodów QR](qr_guides) i [integracje skanera kodów kreskowych](bc_guides) pokazują, gdzie można go użyć. Po angielsku są też [samouczek dla przeglądarki](tutorial), który krok po kroku buduje stronę skanera, oraz [kod źródłowy tej strony](page_source), mały projekt Vite do skopiowania.",
     "fold": "Pokaż kod",
     "terminal": "Terminal",
-    "logs": "Dla zdjęcia paczki konsola wypisuje:"
+    "logs": "Dla obrazu paczki konsola wypisuje:"
   },
   "packages": {
     "title": "Ten sam skaner w\u00a0twoim języku programowania",
@@ -299,7 +299,7 @@
     "loading": "Wczytywanie skanera…",
     "waiting": "Następne: {name}.",
     "ready": "Gotowy do skanowania",
-    "readyHint": "Naciśnij zdjęcie albo wybierz własny obraz.",
+    "readyHint": "Naciśnij przykładowy obraz albo wybierz własny.",
     "scanning": "Skanowanie…",
     "searching": {
       "frame": "Tryb Najszybszy, {name}.",
@@ -319,9 +319,9 @@
     },
     "none": "Nie znaleziono kodu",
     "unlisted": "Brak kodów na liście",
-    "where": "Obraz: {name}. Czas: {time}.",
-    "whereSized": "Obraz: {name}, {width} × {height} pikseli. Czas: {time}.",
-    "stopped": "Obraz: {name}. Skanowanie przerwano przed końcem, więc na obrazie może nadal być kod.",
+    "where": "Źródło: {name}. Czas: {time}.",
+    "whereSized": "Źródło: {name}, {width} × {height} pikseli. Czas: {time}.",
+    "stopped": "Źródło: {name}. Skanowanie przerwano przed końcem, więc na obrazie może nadal być kod.",
     "maybeMore": "Na obrazie mogą być jeszcze inne kody.",
     "next": {
       "title": "Co teraz zrobić",
@@ -333,7 +333,7 @@
       "guide": "Przeczytaj w poradniku: ",
       "guideName": "Kod się nie skanuje? Sprawdź cztery rzeczy",
       "guideEnd": ".",
-      "sample": "Zobacz wynik skanowania zdjęcia z dwoma kodami.",
+      "sample": "Zobacz wynik skanowania obrazu z dwoma kodami.",
       "scan": "Skanuj: {name}"
     },
     "kinds": {
@@ -435,12 +435,12 @@
     "tooLargeHint": "Plik {name} przekracza 32 MiB. Wybierz mniejszy obraz.",
     "fileUnread": "Nie udało się odczytać pliku",
     "fileUnreadHint": "Nie udało się odczytać pliku {name}. Wybierz go jeszcze raz.",
-    "pictureUnread": "Nie udało się wczytać zdjęcia",
+    "pictureUnread": "Nie udało się wczytać obrazu",
     "pictureUnreadHint": "Niczego nie zeskanowano, bo {cause}. Odśwież stronę, aby spróbować ponownie, albo wybierz własny obraz.",
     "causes": {
-      "unreachable": "adres zdjęcia jest nieosiągalny",
+      "unreachable": "adres obrazu jest nieosiągalny",
       "status": "serwer odpowiedział HTTP {status}",
-      "type": "serwer nie wysłał zdjęcia",
+      "type": "serwer nie wysłał obrazu",
       "changed": "serwer wysłał inny plik"
     },
     "notLoaded": "Nie udało się wczytać skanera",
@@ -454,10 +454,10 @@
     },
     "refusedOther": "Odrzucono plik {name}: {message} ({code})",
     "fault": "Skaner przestał działać",
-    "faultHint": "Skaner zatrzymał się podczas skanowania. Obraz: {name}. Odśwież stronę przed kolejnym skanowaniem. ({message})",
+    "faultHint": "Skaner zatrzymał się podczas skanowania. Źródło: {name}. Odśwież stronę przed kolejnym skanowaniem. ({message})",
     "comparing": "Skanowanie w każdym trybie: {name}…",
     "compareNone": "brak",
-    "compared": "Odczytane kody i czas każdego skanowania na tym urządzeniu. Obraz: {name}.",
+    "compared": "Odczytane kody i czas każdego skanowania na tym urządzeniu. Źródło: {name}.",
     "compareStopped": "Przerwano porównanie: {message}"
   }
 }

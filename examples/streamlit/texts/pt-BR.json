@@ -3,8 +3,8 @@
   "menu": "Idioma",
   "title": "Leitor de QR Code e código de barras",
   "intro": "Este leitor de QR Code encontra todos os QR Codes e códigos de barras de uma imagem e mostra o texto exato de cada um. É a demo em Python do nosso leitor de código aberto. {pick}",
-  "pick": "Escolha uma foto e veja o que há nos códigos dela.",
-  "pick_or_upload": "Escolha uma foto e veja o que há nos códigos dela, ou envie a sua própria imagem.",
+  "pick": "Escolha uma imagem e veja o que há nos códigos dela.",
+  "pick_or_upload": "Escolha uma imagem e veja o que há nos códigos dela, ou envie a sua.",
   "samples": {
     "parcel": {
       "label": "Encomenda",
@@ -14,7 +14,7 @@
     "concert": {
       "label": "Show",
       "alt": "O cartaz de um show em uma parede turquesa, com um QR Code para os ingressos",
-      "holds": "Um cartaz fotografado à noite, com um QR Code de formas arredondadas."
+      "holds": "Um cartaz à noite, com um QR Code de formas arredondadas."
     },
     "drink": {
       "label": "Lata",
@@ -49,7 +49,7 @@
     "coffee-without-code": {
       "label": "Sem código",
       "alt": "Um café e um croissant na mesa ensolarada de uma cafeteria, sem nenhum código na imagem",
-      "holds": "Não há código nesta foto: a leitura termina sem encontrar nada."
+      "holds": "Não há código nesta imagem: a leitura termina sem encontrar nada."
     }
   },
   "upload": "Enviar uma imagem",
@@ -133,7 +133,7 @@
   },
   "budget": "Limite de tempo em milissegundos",
   "budget_help": "Com 0, a leitura vai até o fim.",
-  "samples_only": "Esta página lê apenas as fotos de exemplo. Para ler a sua própria imagem, abra o [leitor de QR Code online](https://qrcode-ai.com/pt-BR/leitor-qr-code) ou o [leitor de código de barras online](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras), ou [rode este aplicativo no seu computador](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (em inglês).",
+  "samples_only": "Esta página lê apenas as imagens de exemplo. Para ler a sua própria imagem, abra o [leitor de QR Code online](https://qrcode-ai.com/pt-BR/leitor-qr-code) ou o [leitor de código de barras online](https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras), ou [rode este aplicativo no seu computador](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (em inglês).",
   "note": "[QR Code & Barcode Scanner](repository) {version} roda na máquina que serve esta página. A imagem é lida na memória e o aplicativo não guarda nada. No Streamlit Community Cloud, essa máquina é um servidor do Streamlit nos Estados Unidos, e o Streamlit registra estatísticas de uso da página.",
   "banner_alt": "Um só motor escrito em Rust lê o QR Code de um cartaz de show, o código de barras EAN-13 de uma lata e o código Aztec de um cartão de embarque, para Rust, Node.js, navegador, Python, Go, PHP e linha de comando",
   "links_title": "Ler com a câmera ou criar um código de teste",
@@ -161,7 +161,7 @@
   ],
   "steps_text": "Este aplicativo passa a imagem ao motor, que roda dentro do processo Python dele no servidor, e desenha as marcas a partir do relatório.",
   "returns_title": "O que você recebe",
-  "returns_text": "Um só relatório para a foto inteira. Cada código aparece com o formato, o texto exato e o lugar onde o motor o mediu.",
+  "returns_text": "Um só relatório para a imagem inteira. Cada código aparece com o formato, o texto exato e o lugar onde o motor o mediu.",
   "formats_title": "Formatos lidos",
   "families": {
     "qr": {

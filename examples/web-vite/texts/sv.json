@@ -55,7 +55,7 @@
     "choose": "Välj en bild",
     "paste": "Klistra in",
     "hint": "PNG, JPEG, WebP eller GIF. Du kan också släppa en bild var som helst på sidan.",
-    "gallery": "Foton att prova",
+    "gallery": "Bilder att prova",
     "result": "Resultat",
     "search": "Läge",
     "frame": "Snabbast",
@@ -71,62 +71,62 @@
   "pictures": {
     "parcel": {
       "label": "Paket",
-      "name": "fotot av paketet",
+      "name": "bilden av paketet",
       "alt": "Ett violett paket sett uppifrån på ett plommonfärgat bord: på den vita etiketten finns en mörkt vinröd QR-kod på rosa botten och en bred streckkod. Runt om ligger plommon, en burk honung med en honungsslev av trä och en bit vaxkaka.",
       "about": "Etiketten på ett paket med plommon och honung. QR-koden öppnar QR Code AI:s webbplats, och streckkoden innehåller ett lagernummer."
     },
     "concert": {
       "label": "Konsert",
-      "name": "fotot av konsertaffischen",
+      "name": "bilden av konsertaffischen",
       "alt": "En inramad konsertaffisch på en vägg av rött tegel, upplyst av en lampa: en citrongul måne över mjuka kullar i rosa och lila, sex fåglar, namnet Ondaluna och en stor QR-kod för biljetter. Till vänster en regnvåt gård med ljusslinga, bänkar och en cykel.",
       "about": "En konsertaffisch på en fabriksgård. QR-koden bredvid ”Biljetter här” öppnar QR Code AI:s webbplats."
     },
     "drink": {
       "label": "Dryck",
-      "name": "fotot av burken",
+      "name": "bilden av burken",
       "alt": "En kall läskburk på korallrött underlag bland delade blodapelsiner och isbitar. På etiketten kramar en skrattande räv en halv apelsin bredvid en streckkod.",
       "about": "En burk läsk med blodapelsin. Streckkoden är en EAN-13 med tretton siffror, som på varor i butiken."
     },
     "cafe": {
       "label": "Kafé",
-      "name": "fotot från kaféet",
+      "name": "bilden från kaféet",
       "alt": "Ett ljuslila bordskort med en stor mörk QR-kod på ett petrolblått kafébord, bredvid en kopp bryggkaffe, en bit plommonkaka med smuldeg och vispgrädde och en blåklint. På kortet står ”Gott kaffe, god morgon.” och ”Skanna för menyn”.",
       "about": "En skylt på ett kafébord med texten ”Skanna för menyn”. QR-koden öppnar QR Code AI:s webbplats."
     },
     "boarding": {
       "label": "Flyg",
-      "name": "fotot av boardingkortet",
+      "name": "bilden av boardingkortet",
       "alt": "Ett boardingkort i vitt och orange från Demo Air, från SUN till SEA, med en Aztec-kod på den gula talongen. Kortet ligger på ett rött passfodral på koboltblått underlag, bredvid solglasögon med bärnstensfärgade glas och en himmelsblå sjal.",
       "about": "Ett boardingkort från ett flygbolag som inte finns. Aztec-koden innehåller flygnumret och platsen."
     },
     "skincare": {
       "label": "Kräm",
-      "name": "fotot av krämen",
+      "name": "bilden av krämen",
       "alt": "En hög ljusrosa kartong med en pion klippt i papper och en mörk, fyrkantig Data Matrix-kod, på ett blankt rosa underlag bredvid en rosa tub, en öppen burk kräm och en utslagen pion.",
       "about": "Kartongen till en kräm med pion. Den lilla fyrkantiga koden innehåller artikelnumret och batchnumret."
     },
     "museum": {
       "label": "Museum",
-      "name": "fotot från museet",
+      "name": "bilden från museet",
       "alt": "En vit skylt med texten ”Room 4” på en turkos vägg i en utställningssal, med en blå QR-kod med rundade former och QR Code AI-logotypen i mitten, bredvid en skulptur av öglor i korall, gult och blått.",
       "about": "Skylten till sal 4 på en museivägg. QR-koden med en logotyp i mitten öppnar streckkodsläsaren."
     },
     "market": {
       "label": "Marknad",
-      "name": "fotot från marknaden",
+      "name": "bilden från marknaden",
       "alt": "Ett mintgrönt marknadsbord sett uppifrån med vit sparris, körsbär, kålrabbi, dill, rädisor och rågbröd runt fem koder: en streckkod på en körsbärsetikett, en QR-kod på en skylt med texten ”I dag sparris”, en Data Matrix på ett rosa dillkort, och en andra streckkod och en Aztec-kod på ett kvitto på 204 kronor.",
-      "about": "Fem koder på ett foto: en prislapp, en skylt, ett lådkort och ett kvitto."
+      "about": "Fem koder i en enda bild: en prislapp, en skylt, ett lådkort och ett kvitto."
     },
     "coffee": {
       "label": "Ingen kod",
-      "name": "fotot av kaffet",
-      "alt": "En latte och en croissant på ett soligt kafébord, utan någon kod på fotot.",
+      "name": "bilden av kaffet",
+      "alt": "En latte och en croissant på ett soligt kafébord, utan någon kod i bilden.",
       "about": "En kaffe, en croissant och inget att läsa. Skannern svarar att ingen kod hittades."
     }
   },
   "samples": {
-    "title": "Det här finns på exempelfotona",
-    "text": "Tryck på ett foto för att skanna det högst upp på sidan. Bredvid varje foto står exakt den text som skannern läser."
+    "title": "Det här finns på exempelbilderna",
+    "text": "Tryck på en bild för att skanna den högst upp på sidan. Bredvid varje bild står exakt den text som skannern läser."
   },
   "how": {
     "title": "Så skannar du en QR-kod från en bild",
@@ -176,7 +176,7 @@
     "guides": "[QR-skannerns integrationer](qr_guides) och [streckkodsläsarens integrationer](bc_guides) visar var du kan använda den. En [guide för webbläsaren](tutorial) (på engelska) bygger en skanningssida steg för steg. [Källkoden till den här sidan](page_source) (också på engelska) är ett litet Vite-projekt som du kan kopiera.",
     "fold": "Visa koden",
     "terminal": "Terminal",
-    "logs": "Med fotot av paketet visar konsolen:"
+    "logs": "Med bilden av paketet visar konsolen:"
   },
   "packages": {
     "title": "Samma skanner i ditt programmeringsspråk",
@@ -299,7 +299,7 @@
     "loading": "Skannern läses in…",
     "waiting": "Härnäst: {name}.",
     "ready": "Redo att skanna",
-    "readyHint": "Tryck på ett foto eller välj en egen bild.",
+    "readyHint": "Tryck på en exempelbild eller välj en egen.",
     "scanning": "Skannar…",
     "searching": {
       "frame": "Läget Snabbast, {name}.",
@@ -317,9 +317,9 @@
     },
     "none": "Ingen kod hittades",
     "unlisted": "Inga koder i listan",
-    "where": "Bild: {name}, på {time}.",
-    "whereSized": "Bild: {name}, {width} × {height} pixlar, på {time}.",
-    "stopped": "Bild: {name}. Skanningen avbröts innan den var klar, så det kan finnas en kod till i bilden.",
+    "where": "Källa: {name}, på {time}.",
+    "whereSized": "Källa: {name}, {width} × {height} pixlar, på {time}.",
+    "stopped": "Källa: {name}. Skanningen avbröts innan den var klar, så det kan finnas en kod till i bilden.",
     "maybeMore": "Det kan finnas fler koder i bilden.",
     "next": {
       "title": "Det här kan du prova nu",
@@ -331,7 +331,7 @@
       "guide": "Läs i guiden: ",
       "guideName": "Går koden inte att läsa? Kontrollera fyra saker",
       "guideEnd": ".",
-      "sample": "Se en skanning av ett foto med två koder.",
+      "sample": "Se en skanning av en bild med två koder.",
       "scan": "Skanna {name}"
     },
     "kinds": {
@@ -431,12 +431,12 @@
     "tooLargeHint": "{name} är större än 32 MiB. Välj en mindre bild.",
     "fileUnread": "Filen gick inte att läsa",
     "fileUnreadHint": "{name} gick inte att läsa. Välj filen igen.",
-    "pictureUnread": "Fotot lästes inte in",
+    "pictureUnread": "Bilden lästes inte in",
     "pictureUnreadHint": "Inget har skannats eftersom {cause}. Ladda om sidan för att försöka igen, eller välj en egen bild.",
     "causes": {
-      "unreachable": "fotots adress inte gick att nå",
+      "unreachable": "bildens adress inte gick att nå",
       "status": "servern svarade HTTP {status}",
-      "type": "servern inte skickade fotot",
+      "type": "servern inte skickade bilden",
       "changed": "servern skickade en annan fil"
     },
     "notLoaded": "Skannern lästes inte in",
