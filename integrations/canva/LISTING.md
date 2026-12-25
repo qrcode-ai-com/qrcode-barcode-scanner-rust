@@ -79,7 +79,7 @@ workflow's `canva-app` artifact.
 
 Canva takes two featured images at most. Remove the two images of version 5: their panel is dark, and
 Canva's reviewer asks for the light theme, with a white panel. Its published page still asks for dark
-gray; the review decides. Each new image pairs a capture of the panel with the photograph it reads,
+gray; the review decides. Each new image pairs a capture of the panel with the picture it reads,
 from [docs/assets/scenes](../../docs/assets/scenes/README.md), in colors of one family. The panel of
 the script comes from the test page, which does not have Canva's typeface: for the images to upload,
 capture the same two panels in the Canva editor in its light theme, 900 × 1800 pixels each, and pass
@@ -121,7 +121,7 @@ Repeat in a Canva Doc and check both themes.
   listing: [localization](https://www.canva.dev/docs/apps/localization/). Our own translations are
   not accepted. When the portal shows the translated version, try it in two languages and release it.
 - The walkthrough video of version 6 shows an earlier panel. Record the 0.1.9 panel before the next
-  version: the sample with `STOCK-4827`, then one photograph, no sound needed.
+  version: the sample with `STOCK-4827`, then one picture, no sound needed.
 - Replace the sentences of the README and of the publisher pages that say the app waits for Canva by
   the address of its page.
 
@@ -138,7 +138,7 @@ Repeat in a Canva Doc and check both themes.
 5. Enable the design editor intent and both mandatory read permissions listed above.
 6. Upload `dist/app.js` as the app's bundle, after checking its SHA-256.
 7. Upload `dist/messages_en.json` where the portal takes the app's UI strings for translation.
-8. Open the app in the editor from the portal’s preview. Add the [photo of a parcel](../../docs/assets/scenes/parcel.jpg)
+8. Open the app in the editor from the portal’s preview. Add the [sample picture of a parcel](../../docs/assets/scenes/parcel.jpg)
    to the design, select it, and click **Scan selected image** in the light and dark themes.
    The panel should show the QR code `https://qrc-ai.com/76xMa` and Code 128 `STOCK-4827`.
 9. Fill **Release > App listing details** (details, media, links) with the values above.

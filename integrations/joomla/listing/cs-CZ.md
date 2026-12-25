@@ -1,6 +1,6 @@
 Přidejte na stránku webu v systému Joomla 5.4 nebo Joomla 6 čtečku QR kódů a čárových kódů. Návštěvník vybere obrázek nebo pořídí fotografii telefonem. Modul ukáže obrázek s vyznačením každého kódu a pod ním jednu kartu pro každý kód: formát, přesný text a tlačítko ke zkopírování.
 
-Hodí se ke kontrole etikety před tiskem, k přečtení čísla zboží z dodávky nebo ke zjištění, kam QR kód vede, než ho otevřete. Na fotografii tržního stánku s pěti kódy ukáže modul pět karet, mezi nimi adresu z QR kódu a číslo EAN-13 2400612002405. Nuly na začátku čísla zboží zůstanou zachovány.
+Hodí se ke kontrole etikety před tiskem, k přečtení čísla zboží z dodávky nebo ke zjištění, kam QR kód vede, než ho otevřete. Na ukázkovém obrázku tržního stánku s pěti kódy ukáže modul pět karet, mezi nimi adresu z QR kódu a číslo EAN-13 2400612002405. Nuly na začátku čísla zboží zůstanou zachovány.
 
 Obrázek nikdy neopustí zařízení návštěvníka, protože ho čte přímo jeho prohlížeč. Modul nekomunikuje s žádným jiným serverem, neukládá soubory cookie ani nic do vaší databáze. Přečtený odkaz se zobrazí jako text s názvem webu a tlačítkem. Nikdy se neotevře sám.
 

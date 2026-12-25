@@ -1,6 +1,6 @@
 Thêm trình quét mã QR và mã vạch vào một trang trên website dùng Joomla 5.4 hoặc Joomla 6. Người truy cập chọn một hình ảnh hoặc chụp ảnh bằng điện thoại. Mô-đun hiển thị hình ảnh với khung quanh từng mã, và bên dưới là một thẻ cho mỗi mã: định dạng, nội dung chính xác và nút sao chép.
 
-Mô-đun giúp kiểm tra nhãn trước khi in, đọc mã hàng của sản phẩm vừa nhận hoặc xem mã QR dẫn đến đâu trước khi mở. Với ảnh chụp một quầy chợ có năm mã, mô-đun hiển thị năm thẻ, trong đó có địa chỉ trong mã QR và số EAN-13 2400612002405. Các số 0 ở đầu mã hàng được giữ nguyên.
+Mô-đun giúp kiểm tra nhãn trước khi in, đọc mã hàng của sản phẩm vừa nhận hoặc xem mã QR dẫn đến đâu trước khi mở. Với ảnh mẫu của một quầy chợ có năm mã, mô-đun hiển thị năm thẻ, trong đó có địa chỉ trong mã QR và số EAN-13 2400612002405. Các số 0 ở đầu mã hàng được giữ nguyên.
 
 Hình ảnh không bao giờ rời khỏi thiết bị của người truy cập, vì chính trình duyệt đọc hình. Mô-đun không kết nối với máy chủ nào khác, không dùng cookie và không lưu gì vào cơ sở dữ liệu của bạn. Liên kết đọc được hiện dưới dạng văn bản, kèm tên trang web và một nút. Liên kết không bao giờ tự mở.
 

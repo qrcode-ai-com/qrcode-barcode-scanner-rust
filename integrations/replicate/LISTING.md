@@ -101,7 +101,7 @@ print(version["id"], version["cog_version"], version["created_at"])'
 
 The version id must be the one in `replicate-push.json`, and Cog's version `0.23.1`.
 
-For the acceptance receipt, run the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg), whose label holds a QR code and a Code 128 barcode, with the profiles `fast`, `frame` and `full`, save each `output` as `fast.json`, `frame.json` and `full.json`, then:
+For the acceptance receipt, run the [sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg), whose label holds a QR code and a Code 128 barcode, with the profiles `fast`, `frame` and `full`, save each `output` as `fast.json`, `frame.json` and `full.json`, then:
 
 ```sh
 python3 scripts/destination-acceptance.py reports --kind server \

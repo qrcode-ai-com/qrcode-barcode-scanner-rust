@@ -23,7 +23,7 @@ The extension finds `qrscan` in `/opt/homebrew/bin`, `/usr/local/bin` and `~/.ca
    - **Copy All Texts** copies every text of the image, one per line.
    - **Copy Scan Report** copies the engine's JSON report: formats, exact bytes, positions and the quality score.
 
-To try it, save [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/market.jpg). The list must show five codes: `https://qrcode-ai.com` (QR Code), `CRATE-07` (Data Matrix), `PAID 14.50` (Aztec), `2400612002405` (EAN-13) and `48120612` (Code 128). The guides show each step [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast).
+To try it, save [this sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/c87bdfd1052edf98e3450c386477860137f895e0/docs/assets/scenes/market.jpg). The list must show five codes: `https://qrcode-ai.com` (QR Code), `CRATE-07` (Data Matrix), `PAID 14.50` (Aztec), `2400612002405` (EAN-13) and `48120612` (Code 128). The guides show each step [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/raycast) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/raycast).
 
 Several codes of different formats in one image come back together. With the Full and Fast profiles, the first code carries a score tag that says how well it scans, from 0 to 100.
 

@@ -105,7 +105,7 @@ link to QR Code AI:
 | `/?lang=ta` | QR கோடு ஸ்கேனர், பார்கோடு ஸ்கேனர் | `/ta-IN` | `INR 250` |
 
 - The banner under the scanner is in the language for the first six, in English for the others. It
-  comes from the branch `main` of the scanner repository, as the photos do when the fork lacks them.
+  comes from the branch `main` of the scanner repository, as the pictures do when the fork lacks them.
 - In Arabic the page is mirrored, and code, addresses and the report read from left to right.
 - The menu at the top right names every language. Choose another one: the page changes, the picture
   stays the one you had, and the address ends with the new `?lang=`.
@@ -116,7 +116,7 @@ link to QR Code AI:
   menu.
 - Two things stay in English on every page: the menu, the tooltips and the bar of Streamlit itself, and
   the instructions to run the app on a machine, whose link says so. In the twelve languages with English
-  photos, the guide and the list of formats are in English too, and their links say it.
+  pictures, the guide and the list of formats are in English too, and their links say it.
 
 ## Later
 

@@ -1,6 +1,6 @@
 Fügen Sie einer Seite Ihrer Website mit Joomla 5.4 oder Joomla 6 einen QR-Code-Scanner und Barcode-Scanner hinzu. Besucher wählen ein Bild aus oder machen ein Foto mit dem Smartphone. Das Modul zeigt das Bild mit jedem umrahmten Code und darunter je Code eine Karte: das Format, den genauen Text und eine Schaltfläche zum Kopieren.
 
-So prüfen Sie ein Etikett vor dem Druck, lesen die Artikelnummer einer Lieferung oder sehen, wohin ein QR-Code führt, bevor Sie ihn öffnen. Auf dem Foto eines Marktstands mit fünf Codes zeigt das Modul fünf Karten, darunter die Adresse des QR-Codes und die EAN-13 2400612002405. Führende Nullen einer Artikelnummer bleiben erhalten.
+So prüfen Sie ein Etikett vor dem Druck, lesen die Artikelnummer einer Lieferung oder sehen, wohin ein QR-Code führt, bevor Sie ihn öffnen. Auf dem Beispielbild eines Marktstands mit fünf Codes zeigt das Modul fünf Karten, darunter die Adresse des QR-Codes und die EAN-13 2400612002405. Führende Nullen einer Artikelnummer bleiben erhalten.
 
 Das Bild verlässt das Gerät nie, denn der Browser liest es selbst. Das Modul ruft keinen anderen Server auf, setzt keine Cookies und speichert nichts in Ihrer Datenbank. Ein gelesener Link erscheint als Text, mit dem Namen der Website und einer Schaltfläche. Er öffnet sich nie von allein.
 

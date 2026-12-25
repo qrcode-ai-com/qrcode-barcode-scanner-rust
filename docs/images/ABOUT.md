@@ -10,7 +10,7 @@
 | `cli-*.webp`, `node-*.webp`, `browser-*.webp`, `mobile-*.webp` | The page of each package | A call and its answer on `tool-case.jpg`, `drink.jpg`, `concert.jpg` and `cafe.jpg`. |
 | `python-*.webp` | Python | The rMQR code of `sample-tube.jpg`. |
 
-The photos are the [sample scenes](../assets/scenes/README.md), the [objects](../assets/readme/README.md) and the
+The pictures are the [sample scenes](../assets/scenes/README.md), the [objects](../assets/readme/README.md) and the
 [pictures of the guides](../assets/samples/ABOUT.md) of this repository. The outlines, texts and scores come from the
 scanner 0.14.1 on these files, with no time limit (`budget_ms=0`); those of the agent picture come from the answer it
 names. Each finished picture was scanned again, and its code still reads.

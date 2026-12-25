@@ -1,6 +1,6 @@
 Lägg till en skanner för QR-koder och streckkoder på en sida på din webbplats med Joomla 5.4 eller Joomla 6. Besökaren väljer en bild eller tar ett foto med mobilen. Modulen visar bilden med en ram runt varje kod och under den ett kort per kod: formatet, den exakta texten och en knapp för att kopiera den.
 
-Använd den för att kontrollera en etikett före tryck, läsa artikelnumret på en leverans eller se vart en QR-kod leder innan du öppnar den. På ett foto av ett marknadsstånd med fem koder visar modulen fem kort, bland dem adressen i QR-koden och EAN-13-numret 2400612002405. Inledande nollor i ett artikelnummer behålls.
+Använd den för att kontrollera en etikett före tryck, läsa artikelnumret på en leverans eller se vart en QR-kod leder innan du öppnar den. På en exempelbild av ett marknadsstånd med fem koder visar modulen fem kort, bland dem adressen i QR-koden och EAN-13-numret 2400612002405. Inledande nollor i ett artikelnummer behålls.
 
 Bilden lämnar aldrig besökarens enhet, eftersom webbläsaren läser den själv. Modulen anropar ingen annan server, sätter inga kakor och sparar ingenting i din databas. En läst länk visas som text, med webbplatsens namn och en knapp. Den öppnas aldrig av sig själv.
 

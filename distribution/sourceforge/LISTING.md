@@ -19,7 +19,7 @@ The project `https://sourceforge.net/projects/qrcode-barcode-scanner/` answered 
 | Support page | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Icon | `integrations/vscode/images/icon.png`, 512 by 512 pixels |
 | Features | the list below, one line per feature |
-| Screenshots | six at most. The first shows one photo and every code read in it, the second a real terminal. Never a bare code on a white background |
+| Screenshots | six at most. The first shows one picture and every code read in it, the second a real terminal. Never a bare code on a white background |
 
 ### Full description
 

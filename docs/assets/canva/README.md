@@ -50,7 +50,7 @@ How do I use these sample images to check a QR code and a barcode in a Canva des
 
 ## Check a label before printing
 
-Download the [parcel photograph](Studio-Parcel.webp) or the [flat label](Studio-Label.webp). Add it to a design as a single image. In QR Barcode Scanner, select the image, enter `STOCK-4827` in **Expected text** and choose **Scan selected image**.
+Download the [parcel picture](Studio-Parcel.webp) or the [flat label](Studio-Label.webp). Add it to a design as a single image. In QR Barcode Scanner, select the image, enter `STOCK-4827` in **Expected text** and choose **Scan selected image**.
 
 | Code | Decoded value | Comparison |
 | --- | --- | --- |

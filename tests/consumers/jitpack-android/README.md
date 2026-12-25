@@ -15,7 +15,7 @@ The workflow [`binding-consumers.yml`](../../../.github/workflows/binding-consum
 out of the checkout, builds it there with a cold Gradle cache and runs it on an emulator. It scans the shared mixed fixture (`fixtures/symbology/mixed-code128-qr.png`,
 case `qr-and-code128` of `fixtures/consumer-truth.json`) with the `fast`, `full` and `frame`
 profiles and expects both contents each time: the QR code `https://qrc-ai.com/76xMa` and the
-Code 128 `STOCK-4827`. The instrumented test also reads the two photos of the package's page: the
+Code 128 `STOCK-4827`. The instrumented test also reads the two pictures of the package's page: the
 market table with five codes (`docs/assets/scenes/market.jpg`) and the cafe table without a code
 (`docs/assets/readme/objects/coffee-without-code.jpg`).
 
@@ -32,7 +32,7 @@ app.
 | `-PscannerRepo=<directory or URL>` | Resolve the binding from that Maven repository instead of JitPack. The binding's group resolves from that one repository only. |
 | `-PscannerGroup=io.github.qrcode-ai-com` | The group of the publication under test: the Maven Central bundle's. JitPack's `com.github.qrcode-ai-com` otherwise. |
 
-To run it by hand, copy the fixture and the two photos into `app/src/main/assets/`, start an emulator and run
+To run it by hand, copy the fixture and the two pictures into `app/src/main/assets/`, start an emulator and run
 `gradle :app:connectedDebugAndroidTest` with Gradle 8.9 and JDK 17. No Gradle
 wrapper is committed.
 

@@ -48,10 +48,10 @@ receipt and a `SHA256SUMS` file covering them.
 2. In a clean self-hosted n8n 2.48.7, open **Settings**, **Community nodes**, select **Install**,
    enter `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner`, accept the risk notice and install.
 3. Open **Workflows**, choose **Import from File** and select `qr-barcode-label-check.json`. Put the
-   [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
+   [sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
    an image without a code and a file that is not an image in `~/.n8n-files/labels`, set
    `imageFiles` to `/home/node/.n8n-files/labels/*` and `expectedText` to `STOCK-4827`, then select
-   **Execute workflow**. The photo must reach **Expected value found**, the blank image
+   **Execute workflow**. The picture must reach **Expected value found**, the blank image
    **No code found** and the corrupt file **Unreadable image**. The CI run takes the same three
    branches with its own images and the node packed from the checkout; here the package comes from npm.
 4. Download the artifact `n8n-template-in-n8n-2.48.7` of the latest green run of the n8n template

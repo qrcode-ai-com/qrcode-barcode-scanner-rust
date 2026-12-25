@@ -68,7 +68,7 @@ The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample
 
 Without `?lang=`, the page takes the language of your browser, and English when it does not speak it. The menu at the top right changes the language and writes it in the address, so the link you share opens in the same one.
 
-Every language has its own parcel, concert poster, menu card and market table: photographs of its country, with its words, its products and its prices, and QR codes that open QR Code AI in that language. German, Spanish, French, Italian, Japanese and Portuguese also have their own museum panel. The other pictures are the same everywhere, and the page says in its language what each picture holds.
+Every language has its own parcel, concert poster, menu card and market table: pictures of its country, with its words, its products and its prices, and QR codes that open QR Code AI in that language. German, Spanish, French, Italian, Japanese and Portuguese also have their own museum panel. The other pictures are the same everywhere, and the page says in its language what each picture holds.
 
 Arabic and Hebrew are mirrored: the page reads from right to left, while code, web addresses and the report keep their order from left to right.
 

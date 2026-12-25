@@ -125,13 +125,13 @@ written, the Description is the place.
    Metadata** and capture. Keep one colorful wallpaper and one appearance for all of them, and show
    no private data. First set **Time Limit** to **No Limit** in the preferences of the extension, so
    that a busy Mac does not cut a scan. The command reads the image selected in Finder, so each
-   picture starts there, with a photo of `docs/assets/scenes`:
+   picture starts there, with a picture of `docs/assets/scenes`:
 
    | Picture | Select in Finder | What the window must show |
    |---|---|---|
    | 1. Five codes at once | `market.jpg` | `https://qrcode-ai.com`, QR Code, with the tag **Score 72 · good**, then `CRATE-07`, Data Matrix, `PAID 14.50`, Aztec, `2400612002405`, EAN-13, and `48120612`, Code 128 |
    | 2. The actions | `parcel.jpg`, then ⌘K on the first code | **Copy Text**, **Paste Text**, **Copy All Texts**, **Copy Scan Report**, over `https://qrc-ai.com/76xMa` and `STOCK-4827` |
-   | 3. A code in a photo | `museum.jpg` | `https://qrcode-ai.com/barcode-scanner`, QR Code, with the tag **Score 80 · excellent** |
+   | 3. A code in a picture | `museum.jpg` | `https://qrcode-ai.com/barcode-scanner`, QR Code, with the tag **Score 80 · excellent** |
    | 4. First use | any image, with **qrscan Path** set to `/nowhere/qrscan` in the preferences | **qrscan is not installed** and the install command. Clear both preferences afterwards |
 
    Window Capture writes 2000 × 1250 PNG files into `integrations/raycast/metadata/`. Commit them

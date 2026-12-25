@@ -45,7 +45,7 @@ The parcel carries a QR code and a Code 128 barcode, and one scan returns both:
 ["code128","STOCK-4827"]
 ```
 
-The photo stays on your computer. Without `jq`, the command prints the full JSON report, with the place of each code in the picture. `qrscan --pretty parcel.jpg` prints a short summary for a person. The [command line tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/command-line) goes further, with a folder of photos.
+The picture stays on your computer. Without `jq`, the command prints the full JSON report, with the place of each code in the picture. `qrscan --pretty parcel.jpg` prints a short summary for a person. The [command line tutorial](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/command-line) goes further, with a folder of photos.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">

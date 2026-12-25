@@ -17,7 +17,7 @@ docker run --rm --network none --read-only --cap-drop ALL \
   jq -r '.detections[] | "\(.symbology) \(.content.text)"'
 ```
 
-The photograph shows a market table with five codes on its labels. The image prints a JSON report,
+The picture shows a market table with five codes on its labels. The image prints a JSON report,
 and `jq` on your machine picks two fields of each code:
 
 ```text
@@ -28,7 +28,7 @@ ean13 2400612002405
 code128 48120612
 ```
 
-[![A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
+[![A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples)
 
 <!-- qrcode-ai-readme-actions:v2 -->
 

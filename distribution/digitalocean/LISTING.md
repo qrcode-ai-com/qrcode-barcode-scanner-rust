@@ -129,7 +129,7 @@ curl -fsSL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-
 curl --data-binary @market.jpg -H 'content-type: image/jpeg' 'http://<droplet address>/scan?mode=full'
 ```
 
-The photograph shows a market table. Its report holds five codes: `https://qrcode-ai.com` (`qr_code`),
+The picture shows a market table. Its report holds five codes: `https://qrcode-ai.com` (`qr_code`),
 `CRATE-07` (`data_matrix`), `PAID 14.50` (`aztec`), `2400612002405` (`ean13`) and `48120612` (`code128`).
 `mode` is `fast` (the default), `frame` or `full`. Settings that lower the limits (input size,
 image size, scans at once) go in `/etc/qrscan-http.env`, then `systemctl restart qrscan-http`.

@@ -36,7 +36,7 @@ replays reports: it is not a camera, and it does not measure the speed of a scan
 
 ## Names that earlier versions show
 
-The README of the tag 0.11.0 loads eight pictures of this folder from `main`. They now show the photographed
+The README of the tag 0.11.0 loads eight pictures of this folder from `main`. They now show the painted
 scenes, so that an old page and a current one look alike.
 
 | File | What it shows |

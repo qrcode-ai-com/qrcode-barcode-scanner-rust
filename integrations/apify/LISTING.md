@@ -16,7 +16,7 @@ On 25 December the Store's search still did not return it: search is a separate 
 - [STORE.md](STORE.md) follows Apify's README guidance: H2 and H3 headings only (the Store uses
   the title as H1), more than 300 words, and the sections it lists: what the Actor does, how to use
   it, its cost, input and output examples, and a FAQ. Two animations show the scan and
-  the input-to-output workflow. Both test photos use the same pinned asset revision.
+  the input-to-output workflow. Both test pictures use the same pinned asset revision.
   The README links to eleven QR Code AI pages, the scanner repository and the online demo.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
   0.14.2, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and

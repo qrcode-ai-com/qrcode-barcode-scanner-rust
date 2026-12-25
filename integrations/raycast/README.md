@@ -15,7 +15,7 @@ Scan the QR codes and barcodes in an image on your Mac, from Raycast. Select the
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt" width="640">
 </p>
 
-This photo is the test image used below. It holds five codes of five formats, and one scan lists them all.
+This picture is the test image used below. It holds five codes of five formats, and one scan lists them all.
 
 ## Install
 
@@ -38,7 +38,7 @@ npm run dev
 
 ## Scan your first image
 
-1. Save [the photo above](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg).
+1. Save [the picture above](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg).
 2. Select it in Finder, open Raycast and run **Scan Image for Codes**.
 3. The list shows these five texts, character for character:
 

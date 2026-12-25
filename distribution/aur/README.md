@@ -24,7 +24,7 @@ makepkg -si
 
 With an AUR helper, `yay -S qrcode-barcode-scanner-bin` or `paru -S qrcode-barcode-scanner-bin` does the same.
 
-Scan the photo of a parcel. `jq` picks the format and the text of each code (`sudo pacman -S jq`):
+Scan the sample picture of a parcel. `jq` picks the format and the text of each code (`sudo pacman -S jq`):
 
 ```sh
 curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
@@ -45,7 +45,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
   </a>
 </p>
 
-`qrscan parcel.jpg` alone prints the full report, and `qrscan --pretty parcel.jpg` prints a short summary for a person. The photo stays on your computer. A picture without a code gives an empty list and the exit code 1; a file that is not a picture gives the exit code 2.
+`qrscan parcel.jpg` alone prints the full report, and `qrscan --pretty parcel.jpg` prints a short summary for a person. The picture stays on your computer. A picture without a code gives an empty list and the exit code 1; a file that is not a picture gives the exit code 2.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 

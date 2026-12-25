@@ -78,7 +78,7 @@ first part of the locale, except for the regions that have a set of their own:
 
 The words and the colours of the three sites, and the title of the banner, are in
 [scripts/sites.json](scripts/sites.json). WordPress, the plugin and the site speak the language of
-the locale; the photographs come from a folder with its own `scenes.json`, whose labels are in that
+the locale; the pictures come from a folder with its own `scenes.json`, whose labels are in that
 language and whose codes open the site in that language:
 
 ```sh
@@ -97,7 +97,7 @@ Playground takes a few minutes for each language. For many of them, use one Word
 language in the settings, then add `--site http://127.0.0.1:8930` to the first command.
 
 To add a language, translate its texts first ([README.md](README.md#add-a-language)), then add its
-sites to `scripts/sites.json`. Take the colours of a page from its photograph: the panel around the
+sites to `scripts/sites.json`. Take the colours of a page from its picture: the panel around the
 QR code of the label for the page, the centre of its corners for the buttons. A language comes with
 its two banners and its three screenshots, or not at all: `npm test` refuses an incomplete set. Do
 not add a copy of an English picture under another name, the directory already falls back to it.

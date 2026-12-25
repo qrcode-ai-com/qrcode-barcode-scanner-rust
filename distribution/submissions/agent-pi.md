@@ -41,11 +41,11 @@ model chooses the tool; the skill itself was tried with real agents.
 npmjs.com on the day of the tag, so that the workflow uploads the archive with npm provenance.
 
 The page of a version never changes after its publication, so 0.1.0 keeps its first README. The next one
-shows a photo with five codes and the scan of each, a picture without a code, and five questions. Its
+shows a picture with five codes and the scan of each, a picture without a code, and five questions. Its
 entry in `CHANGELOG.md`, which Pi shows after an update:
 
 ```markdown
-- The page shows real photos to scan, with the exact text of each code, and answers five questions.
+- The page shows sample pictures to scan, with the exact text of each code, and answers five questions.
 ```
 
 The gallery searches the names, the texts and the keywords that npm search holds. On 2026-12-22 npm

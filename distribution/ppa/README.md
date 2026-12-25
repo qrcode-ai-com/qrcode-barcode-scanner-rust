@@ -30,7 +30,7 @@ curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-bar
 qrscan label.jpg | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
-The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and one scan returns both:
+The picture shows a parcel. Its label holds a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]

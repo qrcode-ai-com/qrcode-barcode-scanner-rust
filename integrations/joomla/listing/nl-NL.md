@@ -1,6 +1,6 @@
 Voeg een QR-codescanner en barcodescanner toe aan een pagina van je website met Joomla 5.4 of Joomla 6. Een bezoeker kiest een afbeelding of maakt een foto met de telefoon. De module toont de afbeelding met een kader om elke code en daaronder één kaart per code: het formaat, de exacte tekst en een knop om die te kopiëren.
 
-Handig om een etiket te controleren voordat je het afdrukt, het artikelnummer van een levering te lezen of te zien waar een QR-code heen gaat voordat je hem opent. Op de foto van een marktkraam met vijf codes toont de module vijf kaarten, waaronder het adres van de QR-code en het EAN-13-nummer 2400612002405. Voorloopnullen van een artikelnummer blijven staan.
+Handig om een etiket te controleren voordat je het afdrukt, het artikelnummer van een levering te lezen of te zien waar een QR-code heen gaat voordat je hem opent. Op de voorbeeldafbeelding van een marktkraam met vijf codes toont de module vijf kaarten, waaronder het adres van de QR-code en het EAN-13-nummer 2400612002405. Voorloopnullen van een artikelnummer blijven staan.
 
 De afbeelding verlaat het apparaat van de bezoeker nooit: de browser leest hem zelf. De module roept geen andere server aan, plaatst geen cookies en slaat niets op in je database. Een gelezen link verschijnt als tekst, met de naam van de site en een knop. Hij gaat nooit vanzelf open.
 

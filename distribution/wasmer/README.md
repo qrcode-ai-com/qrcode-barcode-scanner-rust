@@ -11,7 +11,7 @@
 
 Read every QR code and barcode in an image with Wasmer. This folder builds the Wasmer package of `qrscan` 0.14.2, the scanner's command line compiled to WebAssembly (`wasm32-wasip1`). It reads an image file and prints a JSON report, on any machine that runs Wasmer, without a network connection.
 
-The package is public in the [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner). From the root of a checkout of this repository, run it on the [photo of a market table](../../docs/assets/scenes/market.jpg):
+The package is public in the [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner). From the root of a checkout of this repository, run it on the [sample picture of a market table](../../docs/assets/scenes/market.jpg):
 
 ```sh
 wasmer run --volume "$PWD/docs/assets/scenes:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/market.jpg
@@ -22,11 +22,11 @@ Wasmer downloads the package the first time.
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
   </picture>
 </p>
 
-The photo holds five codes. The report's `detections` list has them all:
+The picture holds five codes. The report's `detections` list has them all:
 
 | `symbology` | `content.text` |
 |---|---|

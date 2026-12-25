@@ -2,9 +2,9 @@
 
 Send an image and get back every QR code and barcode in it: the format, the text, the raw bytes and the position of each code, as JSON.
 
-![A market table photographed from above, and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
+![A market table seen from above, and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
 
-The example on this page is [a photograph of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). The report has five detections:
+The example on this page is [a sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). The report has five detections:
 
 | `symbology` | `content.text` |
 |---|---|

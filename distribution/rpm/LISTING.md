@@ -13,7 +13,7 @@ The values and the steps of the [COPR project](https://copr.fedorainfracloud.org
 | Contact | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Internet access during builds | off |
 | Generate AppStream metadata | off: the package is a command, not a desktop application |
-| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. It shows a picture at its own width, over the right column when it is wider than 690 pixels: the two photos are the 680-pixel copies, and the commands download the full ones. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
+| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. It shows a picture at its own width, over the right column when it is wider than 690 pixels: the two pictures are the 680-pixel copies, and the commands download the full ones. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
 
 ### Description
 
@@ -65,7 +65,7 @@ https://qrc-ai.com/76xMa
 STOCK-4827
 ```
 
-## Read five codes in one photo
+## Read five codes in one picture
 
 ![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market-680.jpg)
 
@@ -88,7 +88,7 @@ code128 48120612
 
 ![A cup of coffee and a croissant on a table, with no code in the picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg)
 
-For this photo the `detections` list is empty and the command ends with 1. That is an answer, not an error.
+For this picture the `detections` list is empty and the command ends with 1. That is an answer, not an error.
 
 ## In a script
 

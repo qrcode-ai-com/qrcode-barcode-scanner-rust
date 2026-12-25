@@ -1,6 +1,6 @@
 Joomla 5.4 veya Joomla 6 kullanan sitenizin bir sayfasına karekod ve barkod okuyucu ekleyin. Ziyaretçi bir görsel seçer veya telefonuyla fotoğraf çeker. Modül, görseli her kodun çevresinde bir çerçeveyle gösterir. Altında her kod için bir kart yer alır: biçimi, tam metni ve kopyalama düğmesi.
 
-Bir etiketi basmadan önce kontrol etmek, gelen bir ürünün numarasını okumak veya bir QR kodunun nereye gittiğini açmadan görmek için kullanılır. Üzerinde beş kod bulunan bir pazar tezgâhı fotoğrafında modül beş kart gösterir. Bunların arasında QR kodundaki adres ve 2400612002405 EAN-13 numarası da vardır. Ürün numarasının başındaki sıfırlar korunur.
+Bir etiketi basmadan önce kontrol etmek, gelen bir ürünün numarasını okumak veya bir QR kodunun nereye gittiğini açmadan görmek için kullanılır. Üzerinde beş kod bulunan bir pazar tezgâhının örnek görselinde modül beş kart gösterir. Bunların arasında QR kodundaki adres ve 2400612002405 EAN-13 numarası da vardır. Ürün numarasının başındaki sıfırlar korunur.
 
 Görsel ziyaretçinin cihazından hiç çıkmaz, çünkü onu tarayıcı okur. Modül başka bir sunucuya bağlanmaz, çerez kullanmaz ve veritabanınıza hiçbir şey kaydetmez. Okunan bağlantı, site adı ve bir düğmeyle birlikte metin olarak görünür. Hiçbir zaman kendiliğinden açılmaz.
 

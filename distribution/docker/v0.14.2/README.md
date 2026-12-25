@@ -42,7 +42,7 @@ to a finding is a new image. See [Scan again later](#scan-again-later).
 The [GHCR image 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
 supports Linux AMD64 and ARM64, under `MIT AND Apache-2.0`. The digest below
 names the verified multi-platform index. The first command downloads a
-photograph of a market table with five codes on it.
+sample picture of a market table with five codes on it.
 
 ```sh
 curl -fsSL -o market.jpg \

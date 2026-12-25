@@ -29,7 +29,7 @@ Read QR codes and barcodes from an image or a camera frame, in Rust, Node.js, th
 
 ## Quick start
 
-Read every code of a photo on the command line, with Homebrew on macOS or Linux
+Read every code of a picture on the command line, with Homebrew on macOS or Linux
 ([Windows, Debian, Arch, Fedora and others](#command-line)):
 
 ```sh
@@ -39,7 +39,7 @@ curl -fsSL -O \
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-The photo shows a market table with five codes in five formats. `qrscan` writes a JSON report, and
+The picture shows a market table with five codes in five formats. `qrscan` writes a JSON report, and
 [`jq`](https://jqlang.org) picks two fields of each code:
 
 ```text
@@ -59,7 +59,7 @@ The photo shows a market table with five codes in five formats. `qrscan` writes 
   </a>
 </p>
 
-<sub>Each outline follows the position 0.14.2 returned for that photo. The animation replays two results, the market table and a gig poster: it is not a live camera and it does not show how long a scan takes. Take the photos from the [sample scenes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md).</sub>
+<sub>Each outline follows the position 0.14.2 returned for that picture. The animation replays two results, the market table and a gig poster: it is not a live camera and it does not show how long a scan takes. Take the pictures from the [sample scenes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md).</sub>
 
 In a program, install the package of your language:
 
@@ -174,7 +174,7 @@ happens next.
 
 [Reports of these pictures](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/readme/scene-results.json) · [GS1 guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/concepts/gs1.mdx)
 
-### A photo with no code
+### A picture with no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
@@ -325,7 +325,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 cargo run --release
 ```
 
-The program reads the photo of the [quick start](#quick-start). Use encoded images or raw `ImageInput::rgba8(&frame, width, height)`.
+The program reads the picture of the [quick start](#quick-start). Use encoded images or raw `ImageInput::rgba8(&frame, width, height)`.
 An empty `detections` list is a valid scan result. [Rust API](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)
 
 ### Command line
@@ -399,7 +399,7 @@ You can also build with Cargo or download a
 cargo install qrcode-barcode-scanner-cli@0.14.2 --locked
 ```
 
-Try this [photo of a parcel with a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg).
+Try this [sample picture of a parcel with a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg).
 The JSON report includes the QR URL and Code 128 `STOCK-4827`.
 
 ```sh
@@ -677,8 +677,8 @@ languages, the position of each printed copy, or a judgment of how well a QR des
 
 ## Documentation
 
-New to barcodes, or in a hurry? The [guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) teaches the scanner with real
-photos: [ten tutorials by language and tool](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials), [each format](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats),
+New to barcodes, or in a hurry? The [guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) teaches the scanner with sample
+pictures: [ten tutorials by language and tool](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials), [each format](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats),
 [jobs such as tickets, shelves and parcels](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/use-cases) and [codes that print well](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code).
 
 [Choose a runtime](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/choosing-a-surface.mdx) · [Rust API](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/) · [Node API](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/node.mdx) · [Python documentation](https://qrcode-barcode-scanner.readthedocs.io/) · [Python guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/python.mdx) · [Nuxt integration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/guides/nuxt-verify.mdx)

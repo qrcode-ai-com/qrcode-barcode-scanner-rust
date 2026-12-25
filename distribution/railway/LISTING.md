@@ -83,7 +83,7 @@ The service is MIT and the engine is MIT AND Apache-2.0. Every answer names the 
 
 ### Implementation Details
 
-Download a photograph of a market table with five codes on its labels and send it, with your
+Download a sample picture of a market table with five codes on its labels and send it, with your
 service's address in place of example.com:
 
 ```sh
@@ -102,7 +102,7 @@ ean13 2400612002405
 code128 48120612
 ```
 
-![A market table photographed from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
+![A market table seen from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
 
 `POST /scan` also takes the image as the field `image` of a multipart form. `mode` chooses `fast`
 (the default), `frame` or `full`. Images up to 8 MiB and 16 megapixels are accepted.

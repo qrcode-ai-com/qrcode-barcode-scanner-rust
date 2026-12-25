@@ -13,7 +13,7 @@ This package reads QR codes and barcodes from image bytes in Deno and in the bro
 
 ## Use it today in Deno
 
-Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
+Download this sample picture of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
 curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg

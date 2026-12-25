@@ -37,7 +37,7 @@ Read QR codes and barcodes from images on your own machine. One Rust engine, the
 
 ## Guides and tools
 
-- Learn with real photos: [the guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)
+- Learn with sample pictures: [the guide](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)
 - The command, step by step: [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/cli)
 - Scan in the browser: [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner)
 - Scan with a phone, offline: [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app)

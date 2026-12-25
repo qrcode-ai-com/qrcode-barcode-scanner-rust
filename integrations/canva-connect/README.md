@@ -13,7 +13,7 @@ Install Node.js 22.6 or later and `qrscan` 0.13.0 on the server. With Rust insta
 3. Set `CANVA_CLIENT_ID` and `CANVA_CLIENT_SECRET` from the developer portal in your server environment through your secret manager. Set `PUBLIC_ORIGIN=http://127.0.0.1:3000`.
 4. From this directory run `node server.mjs`, then open `http://127.0.0.1:3000/`. Select **Connect to Canva**, review the two permissions, and select any design you own that supports PNG export. **More designs** loads the next 25 entries. **First designs** returns to the most recently modified entries.
 
-For a reproducible check, place the [photo of a parcel](../../docs/assets/scenes/parcel.jpg) on the first page of a design. The results should include the Code 128 value `STOCK-4827` and the QR value `https://qrc-ai.com/76xMa`. Canva Docs and other formats that cannot be exported to PNG show an export error. The [export formats table](https://www.canva.dev/docs/apps/rest-apis/reference/exports/) lists the formats Canva supports for each design type.
+For a reproducible check, place the [sample picture of a parcel](../../docs/assets/scenes/parcel.jpg) on the first page of a design. The results should include the Code 128 value `STOCK-4827` and the QR value `https://qrc-ai.com/76xMa`. Canva Docs and other formats that cannot be exported to PNG show an export error. The [export formats table](https://www.canva.dev/docs/apps/rest-apis/reference/exports/) lists the formats Canva supports for each design type.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 

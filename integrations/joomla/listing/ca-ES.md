@@ -1,6 +1,6 @@
 Afegeix un lector de codis QR i de codis de barres a una pàgina del teu lloc web amb Joomla 5.4 o Joomla 6. El visitant tria una imatge o fa una foto amb el mòbil. El mòdul mostra la imatge amb cada codi emmarcat i, a sota, una fitxa per codi: el format, el text exacte i un botó per copiar-lo.
 
-Serveix per revisar una etiqueta abans d’imprimir-la, llegir la referència d’un producte rebut o veure on porta un codi QR abans d’obrir-lo. A la foto d’una parada de mercat amb cinc codis, el mòdul mostra cinc fitxes, entre elles l’adreça del codi QR i el número EAN-13 2400612002405. Els zeros inicials d’una referència es conserven.
+Serveix per revisar una etiqueta abans d’imprimir-la, llegir la referència d’un producte rebut o veure on porta un codi QR abans d’obrir-lo. A la imatge d’exemple d’una parada de mercat amb cinc codis, el mòdul mostra cinc fitxes, entre elles l’adreça del codi QR i el número EAN-13 2400612002405. Els zeros inicials d’una referència es conserven.
 
 La imatge no surt mai del dispositiu del visitant, perquè es llegeix al seu navegador. El mòdul no es connecta amb cap altre servidor, no fa servir galetes i no desa res a la teva base de dades. Un enllaç llegit apareix com a text, amb el nom del lloc i un botó. No s’obre mai sol.
 

@@ -45,7 +45,7 @@ const report = await scan(Buffer.from(input.image, 'base64'), { profile: 'full' 
 return report.detections.map((code) => ({ format: code.symbology, text: code.content.text }));
 ```
 
-For this [photo of a market table](../../docs/assets/scenes/market.jpg) the code returns:
+For this [sample picture of a market table](../../docs/assets/scenes/market.jpg) the code returns:
 
 ```json
 [

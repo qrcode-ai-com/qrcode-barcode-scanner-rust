@@ -36,7 +36,7 @@ The parcel carries a QR code and a Code 128 barcode, and one scan returns both:
 ["code128","STOCK-4827"]
 ```
 
-The photo stays on your computer. Without `jq`, the command prints the full JSON report, with the place of each code in the picture. `./qrscan.AppImage --pretty parcel.jpg` prints a short summary for a person.
+The picture stays on your computer. Without `jq`, the command prints the full JSON report, with the place of each code in the picture. `./qrscan.AppImage --pretty parcel.jpg` prints a short summary for a person.
 
 ![A yellow parcel with a QR code and a Code 128 barcode, each outlined, next to a terminal where qrscan prints https://qrc-ai.com/76xMa and STOCK-4827](screenshot.png)
 

@@ -13,7 +13,7 @@ docker run --rm --network none --read-only --cap-drop ALL \
   quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/label.jpg
 ```
 
-The photo shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
+The picture shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
 
 | `symbology` | `content.text` |
 |---|---|

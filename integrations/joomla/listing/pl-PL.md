@@ -1,6 +1,6 @@
 Dodaj skaner kodów QR i kodów kreskowych do strony w witrynie Joomla 5.4 lub Joomla 6. Odwiedzający wybiera obraz albo robi zdjęcie telefonem. Moduł pokazuje obraz z zaznaczonym każdym kodem, a pod nim jedną kartę na kod: format, dokładny tekst i przycisk do kopiowania.
 
-Pomaga sprawdzić etykietę przed drukiem, odczytać numer artykułu z dostawy albo zobaczyć, dokąd prowadzi kod QR, zanim ktoś go otworzy. Na zdjęciu straganu z pięcioma kodami moduł pokazuje pięć kart, w tym adres z kodu QR i numer EAN-13 2400612002405. Zera na początku numeru artykułu zostają zachowane.
+Pomaga sprawdzić etykietę przed drukiem, odczytać numer artykułu z dostawy albo zobaczyć, dokąd prowadzi kod QR, zanim ktoś go otworzy. Na przykładowym obrazie straganu z pięcioma kodami moduł pokazuje pięć kart, w tym adres z kodu QR i numer EAN-13 2400612002405. Zera na początku numeru artykułu zostają zachowane.
 
 Obraz nigdy nie opuszcza urządzenia odwiedzającego, bo odczytuje go przeglądarka. Moduł nie łączy się z żadnym innym serwerem, nie zapisuje plików cookie ani niczego w bazie danych witryny. Odczytany link pojawia się jako tekst, z nazwą witryny i przyciskiem. Nigdy nie otwiera się sam.
 

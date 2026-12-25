@@ -16,7 +16,7 @@ There is no build step. Three files load the published WebAssembly package from 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="screenshot-dark.png">
-    <img src="screenshot.png" alt="The Pen after a scan of its first picture, a yellow parcel: the QR code and the Code 128 barcode are outlined, a card for each gives https://qrc-ai.com/76xMa with Open and Copy and STOCK-4827 with Copy, and a row of other pictures waits under the photo" width="960">
+    <img src="screenshot.png" alt="The Pen after a scan of its first picture, a yellow parcel: the QR code and the Code 128 barcode are outlined, a card for each gives https://qrc-ai.com/76xMa with Open and Copy and STOCK-4827 with Copy, and a row of other pictures waits under the parcel" width="960">
   </picture>
 </p>
 

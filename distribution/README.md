@@ -336,7 +336,7 @@ On 25 December 2026, Skills CLI 1.10.1 installed skill 0.2.10 in an empty projec
 with Node.js 22.22.2. The CLI cloned the pinned tree from GitHub over HTTPS at the release commit.
 All five files in `.agents/skills/qrcode-barcode-scanner` matched the tag byte for byte, and
 `skills-lock.json` recorded that commit. Skill 0.2.9 installed the same way on 23 December 2026: its
-helper read the QR payload and Code 128 `STOCK-4827` of one photo together in `fast`, `frame` and
+helper read the QR payload and Code 128 `STOCK-4827` of one picture together in `fast`, `frame` and
 `full` with engine 0.14.1, and removal deleted the directory and left an empty `.agents/skills` and a
 `skills-lock.json` listing no skills. Skill 0.2.7 installed the same way
 on 22 December 2026 from the commit of `skill-v0.2.7`. On 4 December 2026, the
@@ -368,7 +368,7 @@ The [publisher site](https://qrcode-ai-com.github.io/) serves the same skill, fo
 for one on a site: `npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner`.
 The same day, Skills CLI 1.10.1 installed skill 0.2.9 from it into an empty folder on macOS
 ARM64, for Claude Code. All five files equal the `agents-v0.4.1` release, and the helper read the
-five codes of the [market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes)
+five codes of the [market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes)
 in `full` with engine 0.14.1.
 
 ### Install the portable skill in Hermes

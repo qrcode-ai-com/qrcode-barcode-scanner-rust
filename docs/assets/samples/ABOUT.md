@@ -2,7 +2,7 @@
 
 A guide uses one of the eight [sample scenes](../scenes/README.md) when it can. The pictures here hold the codes that
 the scenes do not have: a GS1-128 barcode, a UPC-A, a contact card, two copies of one QR code, a
-photograph under the dots, a print that has faded.
+picture under the dots, a print that has faded.
 
 | File | What it shows | Codes and exact text | Score |
 | --- | --- | --- | --- |

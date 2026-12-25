@@ -25,8 +25,8 @@ to create: both open the notebook from a tag of this repository.
 ## Rebuild the notebook of each language
 
 `scan-images.fr.ipynb`, `.de`, `.es`, `.pt-BR`, `.it` and `.ja` hold the code cells of `scan-images.ipynb`,
-the photographs of their language and the words of `texts/<language>.md`. After a change of the English
-notebook, of these words or of the photographs, write and run them again:
+the pictures of their language and the words of `texts/<language>.md`. After a change of the English
+notebook, of these words or of the pictures, write and run them again:
 
 ```sh
 python3 -m venv /tmp/notebooks

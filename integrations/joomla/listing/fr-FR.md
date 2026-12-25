@@ -1,6 +1,6 @@
 Ajoutez un scanner QR code et code-barres à une page de votre site Joomla 5.4 ou Joomla 6. Un visiteur choisit une image ou prend une photo avec son téléphone. Le module affiche l’image avec chaque code entouré, puis une fiche par code : son format, son texte exact et un bouton pour le copier.
 
-Il sert à vérifier une étiquette avant de l’imprimer, à lire la référence d’un produit reçu ou à voir où mène un QR code avant de l’ouvrir. Sur la photo d’un étal de marché qui porte cinq codes, le module affiche cinq fiches, dont l’adresse du QR code et le numéro EAN-13 2400612002405. Les zéros au début d’une référence sont conservés.
+Il sert à vérifier une étiquette avant de l’imprimer, à lire la référence d’un produit reçu ou à voir où mène un QR code avant de l’ouvrir. Sur l’image d’exemple d’un étal de marché qui porte cinq codes, le module affiche cinq fiches, dont l’adresse du QR code et le numéro EAN-13 2400612002405. Les zéros au début d’une référence sont conservés.
 
 L’image ne quitte jamais l’appareil du visiteur : elle est lue dans son navigateur. Le module n’appelle aucun autre serveur, ne dépose aucun cookie et n’enregistre rien dans votre base de données. Un lien décodé s’affiche en texte, avec le nom du site et un bouton. Il ne s’ouvre jamais tout seul.
 

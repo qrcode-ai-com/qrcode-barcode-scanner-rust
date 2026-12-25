@@ -22,12 +22,12 @@ You need Joomla 5.4 with PHP 8.1 or later, or Joomla 6 with PHP 8.3 or later.
 To update later, open **System › Update › Extensions**. Your module settings are kept.
 
 <p align="center">
-  <img src="listing-assets/module-visitor.png" alt="The scanner module on the Joomla 6.2 site of an invented gallery, with the Cassiopeia template in blue and turquoise, after reading the photo of a placard: the photo with its QR code outlined, 1 code found, then a card with the link https://qrcode-ai.com/barcode-scanner and the Copy text and Open link buttons" width="80%">
+  <img src="listing-assets/module-visitor.png" alt="The scanner module on the Joomla 6.2 site of an invented gallery, with the Cassiopeia template in blue and turquoise, after reading the sample picture of a placard: the picture with its QR code outlined, 1 code found, then a card with the link https://qrcode-ai.com/barcode-scanner and the Copy text and Open link buttons" width="80%">
 </p>
 
 ## Try it with a known result
 
-Save [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) on your device, open the page and choose it. It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode. The module shows one card for each:
+Save [this sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) on your device, open the page and choose it. It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode. The module shows one card for each:
 
 ```text
 https://qrcode-ai.com

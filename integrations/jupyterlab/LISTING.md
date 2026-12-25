@@ -143,12 +143,12 @@ of a PyPI release cannot change after its upload.
 
 ## Screenshot
 
-![A QR code and barcode scanner in JupyterLab: a notebook shows the photo of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png)
+![A QR code and barcode scanner in JupyterLab: a notebook shows the sample picture of a market table, the panel beside it lists its five codes (QR code, Data Matrix, Aztec, EAN-13 and Code 128) with their texts, and a pandas table looks three of them up](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/jupyterlab/media/scanner-panel.png)
 
 `media/scanner-panel.png` is a real JupyterLab 4.7.0 in Chrome with the published version 0.1.4,
 1440 by 920 at device scale 2; `media/scanner-panel-dark.png` is the same page in JupyterLab Dark,
-which the README shows to readers in a dark page. The photo is the scene `market` of
-`docs/assets/scenes`. `tests/capture_notebook.py` runs the notebook, right-clicks the photo in the
+which the README shows to readers in a dark page. The picture is the scene `market` of
+`docs/assets/scenes`. `tests/capture_notebook.py` runs the notebook, right-clicks the picture in the
 file browser, chooses **Scan for QR codes and barcodes**, switches the profile to `full`, checks the
 five codes and moves the panel beside the notebook. To take both again, in an environment with
 JupyterLab, pandas and the extension, after `npm ci` in `tests/wasm-browser`:

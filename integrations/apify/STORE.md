@@ -1,14 +1,14 @@
 ## What does QR Code & Barcode Scanner do?
 
-Read the URL on an event pass and the stock ID on its parcel in a single photo. QR Code AI returns **one dataset row per image**, even when the image contains several codes. The Actor reads the text without opening the decoded link.
+Read the URL on an event pass and the stock ID on its parcel in a single picture. QR Code AI returns **one dataset row per image**, even when the image contains several codes. The Actor reads the text without opening the decoded link.
 
 [![QR Code AI on Apify scans the Orbit badge and shipping label, then displays two readings in a single row](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-qr-barcode-scan.gif)](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg)
 
-[Open the full-size Orbit photo](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg) · [Check the QR workflow](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) · [Check the barcode workflow](https://qrcode-ai.com/en-US/barcode-scanner/integrations/apify)
+[Open the full-size Orbit picture](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/orbit-labels.jpg) · [Check the QR workflow](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) · [Check the barcode workflow](https://qrcode-ai.com/en-US/barcode-scanner/integrations/apify)
 
 ## How to scan images
 
-![Three steps on Apify. Paste the photo URL, start the Fast scan and open the output dataset.](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-image-to-dataset.gif)
+![Three steps on Apify. Paste the picture URL, start the Fast scan and open the output dataset.](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-image-to-dataset.gif)
 
 1. **Input** · Keep the Orbit example in **Image URLs**. If you have saved input from a previous run, replace it with the JSON below.
 2. **Start** · Choose **Fast**. When the run finishes, open **Output** and switch to the JSON view.
@@ -66,7 +66,7 @@ Before printing a batch, filter for `ok: true` and `complete: true`, then compar
 
 [![Miro café card beside a latte. Scan the teal QR code or tap the image to open the QR Code AI mobile scanner page.](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-miro-mobile.jpg)](https://qrcode-ai.com/en-US/qr-code-scanner/app)
 
-**In Apify** · Add the [Miro card photo](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-miro-mobile.jpg) as a second URL. Expect **two rows and three codes** in total. The card returns the QR Code AI mobile app page.
+**In Apify** · Add the [Miro card picture](https://cdn.jsdelivr.net/gh/qrcode-ai-com/.github@9c2c45c33c02a488ea424c4e434103e9e777a344/profile/assets/apify-miro-mobile.jpg) as a second URL. Expect **two rows and three codes** in total. The card returns the QR Code AI mobile app page.
 
 **On paper** · Scan the card from another screen, or open the [QR Code AI mobile scanner for iPhone and Android](https://qrcode-ai.com/en-US/qr-code-scanner/app) on this device. For parcel labels, see the [mobile barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner/app).
 

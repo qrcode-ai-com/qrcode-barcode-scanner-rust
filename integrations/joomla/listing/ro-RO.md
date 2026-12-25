@@ -1,6 +1,6 @@
 Adaugă un cititor de coduri QR și coduri de bare pe o pagină a site-ului tău cu Joomla 5.4 sau Joomla 6. Vizitatorul alege o imagine sau face o fotografie cu telefonul. Modulul arată imaginea cu un chenar în jurul fiecărui cod și, dedesubt, câte un card pentru fiecare: formatul, textul exact și un buton de copiere.
 
-Ajută la verificarea unei etichete înainte de tipărire, la citirea codului unui produs primit sau pentru a vedea unde duce un cod QR înainte de a-l deschide. În fotografia unei tarabe de piață cu cinci coduri, modulul arată cinci carduri, printre care adresa din codul QR și numărul EAN-13 2400612002405. Zerourile de la începutul unui cod de produs se păstrează.
+Ajută la verificarea unei etichete înainte de tipărire, la citirea codului unui produs primit sau pentru a vedea unde duce un cod QR înainte de a-l deschide. În imaginea de exemplu a unei tarabe de piață cu cinci coduri, modulul arată cinci carduri, printre care adresa din codul QR și numărul EAN-13 2400612002405. Zerourile de la începutul unui cod de produs se păstrează.
 
 Imaginea nu părăsește niciodată dispozitivul vizitatorului, pentru că o citește browserul. Modulul nu contactează niciun alt server, nu folosește cookie-uri și nu salvează nimic în baza de date. Un link citit apare ca text, cu numele site-ului și un buton. Nu se deschide niciodată singur.
 

@@ -4,7 +4,7 @@ QR Code & Barcode Scanner is open source and maintained by [QR Code AI](https://
 
 | You want to | Go to |
 |---|---|
-| Learn the scanner with real photos | [Guide and tutorials](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) |
+| Learn the scanner with sample pictures | [Guide and tutorials](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner) |
 | Understand an error message | [Common errors](README.md#common-errors) and [Questions](README.md#questions) |
 | Find why a printed code does not scan | [A code that does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) |
 | Check a code now, with nothing to install | The online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |

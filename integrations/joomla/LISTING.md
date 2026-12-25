@@ -81,7 +81,7 @@ A text says what the published package does. When a version changes that, change
 
 The directory asks for 16:7 pictures, so each one stands on a wider background. The form has no caption field; these are the descriptions:
 
-1. `module-visitor-16x7.png`: The module on a gallery's Joomla 6.2 site, after reading the photo of a placard: the picture with its QR code outlined, then the link with a button to copy it.
+1. `module-visitor-16x7.png`: The module on a gallery's Joomla 6.2 site, after reading the sample picture of a placard: the picture with its QR code outlined, then the link with a button to copy it.
 2. `photo-16x7.jpg`: A market table with five codes on its labels. The scanner reads all five in this file.
 3. `module-settings-16x7.png`: The module's settings: the reading mode chosen first, the full report and the credit line.
 

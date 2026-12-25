@@ -3,19 +3,19 @@
   "A parcel label: the link in its QR code and the stock number in its Code 128 barcode, each with its exact text.",
   "Check the QR link in the extension popup before opening it.",
   "Right-click a web image and choose “Scan this image”.",
-  "Five formats in one photo: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Five formats in one picture: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "cs": [
   "Štítek na balíku: odkaz z QR kódu a skladové číslo z kódu Code 128, obojí s přesným textem.",
   "Před otevřením zkontrolujte odkaz z QR kódu v okně rozšíření.",
   "Klikněte na obrázek na webu pravým tlačítkem a vyberte „Naskenovat tento obrázek“.",
-  "Pět formátů na jedné fotce: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Pět formátů na jednom obrázku: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "de": [
   "Ein Paketetikett: der Link im QR-Code und die Lagernummer im Code 128, jeweils mit dem genauen Text.",
   "Prüfe den Link aus dem QR-Code im Erweiterungsfenster, bevor du ihn öffnest.",
   "Klicke mit der rechten Maustaste auf ein Bild im Web und wähle „Dieses Bild scannen“.",
-  "Fünf Formate auf einem Foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Fünf Formate auf einem Bild: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "dsb": [
   "QR Code + Code 128",
@@ -27,49 +27,49 @@
   "Ετικέτα δέματος: ο σύνδεσμος του κωδικού QR και ο αριθμός αποθέματος του Code 128, με το ακριβές κείμενό τους.",
   "Ελέγξτε τον σύνδεσμο του κωδικού QR στο παράθυρο της επέκτασης πριν τον ανοίξετε.",
   "Κάντε δεξί κλικ σε μια εικόνα σε ιστοσελίδα και επιλέξτε «Σάρωση αυτής της εικόνας».",
-  "Πέντε μορφές σε μία φωτογραφία: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Πέντε μορφές σε μία εικόνα: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "en-CA": [
   "A parcel label: the link in its QR code and the stock number in its Code 128 barcode, each with its exact text.",
   "Check the QR link in the extension popup before opening it.",
   "Right-click a web image and choose “Scan this image”.",
-  "Five formats in one photo: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Five formats in one picture: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "en-GB": [
   "A parcel label: the link in its QR code and the stock number in its Code 128 barcode, each with its exact text.",
   "Check the QR link in the extension popup before opening it.",
   "Right-click a web image and select “Scan this image”.",
-  "Five formats in one photo: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Five formats in one picture: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "es-AR": [
   "Una etiqueta de envío: el enlace del QR y el número de stock del Code 128, cada uno con su texto exacto.",
   "Revisá el enlace del QR en la ventana de la extensión antes de abrirlo.",
   "Hacé clic derecho en una imagen de la web y elegí «Escanear esta imagen».",
-  "Cinco formatos en una sola foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinco formatos en una sola imagen: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "es-CL": [
   "Una etiqueta de despacho: el enlace del QR y el número de stock del Code 128, cada uno con su texto exacto.",
   "Revisa el enlace del QR en la ventana de la extensión antes de abrirlo.",
   "Haz clic derecho en una imagen de la web y selecciona «Escanear esta imagen».",
-  "Cinco formatos en una sola foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinco formatos en una sola imagen: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "es-ES": [
   "Una etiqueta de envío: el enlace del QR y la referencia del Code 128, cada uno con su texto exacto.",
   "Comprueba el enlace del QR en la ventana de la extensión antes de abrirlo.",
   "Haz clic con el botón derecho en una imagen web y elige «Escanear esta imagen».",
-  "Cinco formatos en una sola foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinco formatos en una sola imagen: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "es-MX": [
   "Una etiqueta de envío: el enlace del QR y el número de inventario del Code 128, cada uno con su texto exacto.",
   "Revisa el enlace del QR en la ventana de la extensión antes de abrirlo.",
   "Haz clic derecho en una imagen de la web y selecciona «Escanear esta imagen».",
-  "Cinco formatos en una sola foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinco formatos en una sola imagen: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "fa": [
   "برچسب بسته: پیوند کد QR و شمارهٔ کالا در بارکد Code 128، هر کدام با متن دقیق.",
   "پیش از باز کردن پیوند کد QR، آن را در پنجرهٔ افزونه بررسی کنید.",
   "روی تصویری در یک صفحهٔ وب راست‌کلیک کنید و «اسکن این تصویر» را انتخاب کنید.",
-  "پنج قالب در یک عکس: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "پنج قالب در یک تصویر: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "fi": [
   "Pakettitarra: QR-koodin linkki ja Code 128 -viivakoodin varastonumero, kumpikin tarkkana tekstinä.",
@@ -81,7 +81,7 @@
   "Une étiquette de colis : le lien du QR code et la référence du code-barres Code 128, chacun avec son texte exact.",
   "Vérifiez le lien du QR code dans la fenêtre de l’extension avant de l’ouvrir.",
   "Faites un clic droit sur une image web, puis choisissez « Scanner cette image ».",
-  "Cinq formats sur une seule photo : QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinq formats sur une seule image : QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "fur": [
   "QR Code + Code 128",
@@ -105,7 +105,7 @@
   "Naljepnica paketa: poveznica iz QR koda i skladišni broj iz koda Code 128, svaki s točnim tekstom.",
   "Prije otvaranja provjerite poveznicu iz QR koda u prozoru proširenja.",
   "Desnom tipkom kliknite sliku na webu pa odaberite „Skeniraj ovu sliku”.",
-  "Pet formata na jednoj fotografiji: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Pet formata na jednoj slici: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "hsb": [
   "QR Code + Code 128",
@@ -117,7 +117,7 @@
   "Csomagcímke: a QR-kód hivatkozása és a Code 128 vonalkód cikkszáma, pontos szöveggel.",
   "Megnyitás előtt ellenőrizze a QR-kódban található hivatkozást a bővítmény ablakában.",
   "Kattintson a jobb gombbal egy weboldalon lévő képre, majd válassza a „Kép beolvasása” menüpontot.",
-  "Öt kódformátum egyetlen fotón: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Öt kódformátum egyetlen képen: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "ia": [
   "QR Code + Code 128",
@@ -129,13 +129,13 @@
   "Un’etichetta di spedizione: il link del codice QR e il codice di magazzino del Code 128, ciascuno con il testo esatto.",
   "Controlla il link del codice QR nel pannello dell’estensione prima di aprirlo.",
   "Fai clic con il tasto destro su un’immagine sul web e scegli «Scansiona questa immagine».",
-  "Cinque formati in una sola foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinque formati in una sola immagine: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "ja": [
   "配送ラベルの QR コードのリンクと Code 128 の在庫番号を、記録されている文字列のまま表示します。",
   "QR コードのリンク先を開く前に、拡張機能のポップアップでアドレスを確認します。",
   "ウェブページの画像を右クリックし、「この画像をスキャン」を選びます。",
-  "1枚の写真に5種類のコード：QR Code、Data Matrix、Aztec、EAN-13、Code 128。"
+  "1枚の画像に5種類のコード：QR Code、Data Matrix、Aztec、EAN-13、Code 128。"
  ],
  "ka": [
   "QR Code + Code 128",
@@ -153,7 +153,7 @@
   "택배 라벨의 QR 코드 링크와 Code 128 바코드의 재고 번호를 정확한 텍스트로 보여 줍니다.",
   "QR 코드의 링크를 열기 전에 확장 기능 팝업에서 주소를 확인하세요.",
   "웹페이지의 이미지를 마우스 오른쪽 버튼으로 클릭한 후 ‘이 이미지 스캔’을 선택하세요.",
-  "사진 한 장에 다섯 가지 형식: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "이미지 한 장에 다섯 가지 형식: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "nb-NO": [
   "En pakkeetikett: lenken i QR-koden og lagernummeret i Code 128-strekkoden, begge med nøyaktig tekst.",
@@ -165,7 +165,7 @@
   "Een pakketlabel: de link in de QR-code en het voorraadnummer in de Code 128-streepjescode, elk met de exacte tekst.",
   "Controleer de link uit de QR-code in het venster van de extensie voordat je de link opent.",
   "Klik met de rechtermuisknop op een afbeelding op een webpagina en kies ‘Deze afbeelding scannen’.",
-  "Vijf formaten op één foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Vijf formaten op één afbeelding: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "nn-NO": [
   "Ein pakkeetikett: lenkja i QR-koden og lagernummeret i Code 128-strekkoden, begge med nøyaktig tekst.",
@@ -177,73 +177,73 @@
   "Etykieta paczki: link z kodu QR i numer magazynowy z kodu Code 128, oba z dokładnym tekstem.",
   "Przed otwarciem linku z kodu QR sprawdź jego adres w oknie rozszerzenia.",
   "Kliknij prawym przyciskiem myszy obraz na stronie internetowej i wybierz „Zeskanuj ten obraz”.",
-  "Pięć formatów na jednym zdjęciu: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Pięć formatów na jednym obrazie: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "pt-BR": [
   "Uma etiqueta de envio: o link do QR code e o número de estoque do Code 128, cada um com o texto exato.",
   "Confira o link do QR code na janela da extensão antes de abri-lo.",
   "Clique com o botão direito em uma imagem da página e escolha “Escanear esta imagem”.",
-  "Cinco formatos em uma única foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinco formatos em uma única imagem: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "pt-PT": [
   "Uma etiqueta de encomenda: a ligação do código QR e o número de stock do Code 128, cada um com o texto exato.",
   "Verifique a ligação do código QR na janela da extensão antes de a abrir.",
   "Clique com o botão direito do rato numa imagem de uma página web e escolha «Ler esta imagem».",
-  "Cinco formatos numa só fotografia: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinco formatos numa só imagem: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "ro": [
   "O etichetă de colet: linkul din codul QR și numărul de stoc din codul Code 128, fiecare cu textul exact.",
   "Verifică linkul din codul QR în fereastra extensiei înainte de a-l deschide.",
   "Dă clic dreapta pe o imagine dintr-o pagină web și alege „Scanează această imagine”.",
-  "Cinci formate într-o singură fotografie: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Cinci formate într-o singură imagine: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "ru": [
   "Этикетка посылки: ссылка из QR-кода и складской номер из штрихкода Code 128, каждый с точным текстом.",
   "Проверьте ссылку из QR-кода в окне расширения, прежде чем открывать её.",
   "Щёлкните правой кнопкой мыши по изображению на веб-странице и выберите «Сканировать это изображение».",
-  "Пять форматов на одной фотографии: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Пять форматов на одном изображении: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "sk": [
   "Štítok na balíku: odkaz z QR kódu a skladové číslo z kódu Code 128, oboje s presným textom.",
   "Pred otvorením skontrolujte odkaz z QR kódu v okne rozšírenia.",
   "Kliknite pravým tlačidlom myši na obrázok na webovej stránke a vyberte „Naskenovať tento obrázok“.",
-  "Päť formátov na jednej fotke: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Päť formátov na jednom obrázku: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "sl": [
   "Nalepka paketa: povezava iz kode QR in šifra artikla iz kode Code 128, obe s točnim besedilom.",
   "Preden odprete povezavo iz kode QR, jo preverite v oknu razširitve.",
   "Z desno tipko miške kliknite sliko na spletni strani in izberite »Preglej to sliko«.",
-  "Pet vrst kod na eni fotografiji: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Pet vrst kod na eni sliki: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "sq": [
   "Një etiketë pakoje: lidhja e kodit QR dhe numri i stokut i kodit Code 128, secili me tekstin e saktë.",
   "Kontrolloni lidhjen e kodit QR në dritaren e shtesës para se ta hapni.",
   "Klikoni me të djathtën mbi një imazh në një faqe interneti dhe zgjidhni “Scan this image”.",
-  "Pesë formate në një foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Pesë formate në një imazh: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "sr": [
   "Налепница пакета: веза из QR кода и шифра артикла из кода Code 128, обоје са тачним текстом.",
   "Проверите везу из QR кода у прозору додатка пре него што је отворите.",
   "Кликните десним тастером миша на слику на веб-страници и изаберите „Скенирај ову слику“.",
-  "Пет формата на једној фотографији: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Пет формата на једној слици: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "sv-SE": [
   "En paketetikett: länken i QR-koden och lagernumret i Code 128-streckkoden, båda med exakt text.",
   "Kontrollera länken från QR-koden i tilläggets popupfönster innan du öppnar den.",
   "Högerklicka på en bild på en webbsida och välj ”Skanna den här bilden”.",
-  "Fem format på ett foto: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Fem format på en bild: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "tr": [
   "Bir kargo etiketi: QR kodundaki bağlantı ve Code 128 barkodundaki stok numarası, tam metinleriyle.",
   "QR kodundaki bağlantıyı açmadan önce eklenti penceresinde kontrol edin.",
   "Web sayfasındaki görsele sağ tıklayın ve “Bu görseli tara” komutunu seçin.",
-  "Tek fotoğrafta beş biçim: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "Tek görselde beş biçim: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "uk": [
   "Етикетка посилки: посилання з QR-коду та складський номер зі штрихкоду Code 128, кожен із точним текстом.",
   "Перш ніж відкривати посилання з QR-коду, перевірте його у вікні розширення.",
   "Клацніть правою кнопкою миші зображення на вебсторінці й виберіть «Сканувати це зображення».",
-  "П’ять форматів на одному фото: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
+  "П’ять форматів на одному зображенні: QR Code, Data Matrix, Aztec, EAN-13, Code 128."
  ],
  "vi": [
   "Một nhãn bưu kiện: liên kết trong mã QR và mã hàng trong mã vạch Code 128, kèm nội dung chính xác.",
@@ -255,12 +255,12 @@
   "一张快递面单：二维码中的链接和 Code 128 条形码中的货号，均按原样显示。",
   "在扩展弹出窗口中核对二维码里的链接，再决定是否打开。",
   "右键单击网页上的图片，选择“扫描此图片”。",
-  "一张照片中的五种格式：QR Code、Data Matrix、Aztec、EAN-13、Code 128。"
+  "一张图片中的五种格式：QR Code、Data Matrix、Aztec、EAN-13、Code 128。"
  ],
  "zh-TW": [
   "一張貨運標籤：QR Code 裡的連結和 Code 128 條碼裡的貨號，都顯示確切文字。",
   "在擴充套件的彈出視窗中確認 QR Code 裡的連結，再決定是否開啟。",
   "在網頁圖片上按滑鼠右鍵，選擇「掃描這張圖片」。",
-  "一張照片中的五種格式：QR Code、Data Matrix、Aztec、EAN-13、Code 128。"
+  "一張圖片中的五種格式：QR Code、Data Matrix、Aztec、EAN-13、Code 128。"
  ]
 }

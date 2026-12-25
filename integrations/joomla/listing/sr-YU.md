@@ -1,6 +1,6 @@
 Dodajte čitač QR kodova i bar-kodova na stranicu sajta sa Joomla 5.4 ili Joomla 6. Posetilac bira sliku ili fotografiše telefonom. Modul prikazuje sliku sa okvirom oko svakog koda, a ispod nje po jednu karticu za svaki kod: format, tačan tekst i dugme za kopiranje.
 
-Pomaže da proverite etiketu pre štampe, pročitate šifru primljenog proizvoda ili vidite kuda vodi QR kod pre nego što ga otvorite. Na fotografiji pijačne tezge sa pet kodova modul prikazuje pet kartica, među njima adresu iz QR koda i broj EAN-13 2400612002405. Nule na početku šifre ostaju sačuvane.
+Pomaže da proverite etiketu pre štampe, pročitate šifru primljenog proizvoda ili vidite kuda vodi QR kod pre nego što ga otvorite. Na oglednoj slici pijačne tezge sa pet kodova modul prikazuje pet kartica, među njima adresu iz QR koda i broj EAN-13 2400612002405. Nule na početku šifre ostaju sačuvane.
 
 Slika nikada ne napušta uređaj posetioca, jer je čita sam pregledač. Modul se ne povezuje ni sa jednim drugim serverom, ne koristi kolačiće i ništa ne upisuje u bazu podataka. Pročitani link se prikazuje kao tekst, sa imenom sajta i dugmetom. Nikada se ne otvara sam.
 

@@ -12,7 +12,7 @@ Its [package page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/
 
 ## Scan an image
 
-This downloads a photograph of a market table and reads it. The folder is mounted read-only and the network is off:
+This downloads a sample picture of a market table and reads it. The folder is mounted read-only and the network is off:
 
 ```sh
 curl -fsSL -o market.jpg \
@@ -33,7 +33,7 @@ ean13 2400612002405
 code128 48120612
 ```
 
-![A market table photographed from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
+![A market table seen from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
 
 The [container README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker) lists every published version with its digest.
 

@@ -37,7 +37,7 @@ and [chromium-translations.json](chromium-translations.json).
 - **Pictures.** Logo 300 × 300; tiles 440 × 280 and 1400 × 560; at most six screenshots, at
   1280 × 800 or 640 × 480. The screenshots show a neutral window, no browser's frame. A language
   that has pages on qrcode-ai.com has its own set, with the extension, the labels, the prices and
-  the dates in that language, on photographs of the country; the others take the English set.
+  the dates in that language, on pictures of the country; the others take the English set.
 - **Search terms.** At most seven, each of 30 characters or fewer, 21 words in all. A language has
   its own in [edge-search-terms.json](edge-search-terms.json), written from what people there
   search; one that is not in that file takes the English ones.

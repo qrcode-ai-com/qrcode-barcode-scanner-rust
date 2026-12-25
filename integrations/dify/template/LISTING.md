@@ -115,7 +115,7 @@ For the three languages:
    Marketplace.
 3. In **Studio**, choose **Import DSL file** and select the file of the language. Dify warns
    that the file's DSL version (0.3.1) is older than its own; confirm the import.
-4. Run the app once with the market photo (`docs/assets/scenes/market.jpg`): the run must end in
+4. Run the app once with the market picture (`docs/assets/scenes/market.jpg`): the run must end in
    **Codes** with `count` 5 and the texts `https://qrcode-ai.com`, `CRATE-07`, `PAID 14.50`,
    `2400612002405` and `48120612`. Dify asks for one run before submitting. Keep a capture of this
    run for the plugin's page.

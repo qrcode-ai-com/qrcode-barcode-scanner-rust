@@ -144,11 +144,11 @@ of a PyPI release cannot change after its upload.
 
 ## Screenshot
 
-![A barcode scanner in napari: the photo of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png)
+![A barcode scanner in napari: the sample picture of a pink cosmetic carton is open as an image layer, its Data Matrix code is outlined and labelled Data Matrix: 010950600013435210AB12 in a new shapes layer, and napari's features table lists the text beside the plugin's form](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/napari/media/napari-window.png)
 
 `media/napari-window.png` is the window of a real napari 0.10.0 with the published version 0.1.6,
 1440 by 800 points at two pixels a point, in napari's dark theme; `media/napari-window-light.png` is
-the same window in the light theme, which the README shows to readers in a light page. The photo is
+the same window in the light theme, which the README shows to readers in a light page. The picture is
 the scene `skincare` of `docs/assets/scenes`. To take them again, in an environment with the plugin,
 napari and PyQt6, on a screen with two pixels a point:
 

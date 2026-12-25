@@ -1,6 +1,6 @@
 Aggiungi un lettore QR code e codice a barre a una pagina del tuo sito Joomla 5.4 o Joomla 6. Il visitatore sceglie un’immagine o scatta una foto con il telefono. Il modulo mostra l’immagine con ogni codice evidenziato e, sotto, una scheda per codice: il formato, il testo esatto e un pulsante per copiarlo.
 
-Serve a controllare un’etichetta prima della stampa, a leggere il riferimento di un prodotto ricevuto o a vedere dove porta un QR code prima di aprirlo. Nella foto di un banco del mercato con cinque codici, il modulo mostra cinque schede, tra cui l’indirizzo del QR code e il numero EAN-13 2400612002405. Gli zeri iniziali di un riferimento restano.
+Serve a controllare un’etichetta prima della stampa, a leggere il riferimento di un prodotto ricevuto o a vedere dove porta un QR code prima di aprirlo. Nell’immagine di esempio di un banco del mercato con cinque codici, il modulo mostra cinque schede, tra cui l’indirizzo del QR code e il numero EAN-13 2400612002405. Gli zeri iniziali di un riferimento restano.
 
 L’immagine non lascia mai il dispositivo del visitatore, perché viene letta nel suo browser. Il modulo non chiama nessun altro server, non usa cookie e non salva nulla nel tuo database. Un link letto appare come testo, con il nome del sito e un pulsante. Non si apre mai da solo.
 
