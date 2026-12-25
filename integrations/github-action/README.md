@@ -15,16 +15,16 @@ Read the QR codes and barcodes in the images of a repository, on every push. Nam
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-dark.png?v=6910ba784f99">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-light.png?v=192cf999da34" alt="Job summary of the QR code and barcode scanner GitHub Action, under the four photos it checked: a table gives each file, its format and its decoded text, from the QR code https://qrc-ai.com/76xMa to the Aztec code DEMO AIR QA042 SEAT 12A, and the four expected texts are found" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-light.png?v=192cf999da34" alt="Job summary of the QR code and barcode scanner GitHub Action, under the four pictures it checked: a table gives each file, its format and its decoded text, from the QR code https://qrc-ai.com/76xMa to the Aztec code DEMO AIR QA042 SEAT 12A, and the four expected texts are found" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The action writes this summary on the page of each run. The photos above it are the files it checked; GitHub shows the text only.
+The action writes this summary on the page of each run. The pictures above it are the files it checked; GitHub shows the text only.
 
 ## Use
 
-Save this [photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), which holds five codes, in your repository as `labels/market.jpg`, and add this file as `.github/workflows/codes.yml`:
+Save this [sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), which holds five codes, in your repository as `labels/market.jpg`, and add this file as `.github/workflows/codes.yml`:
 
 ```yaml
 name: Codes
@@ -195,13 +195,13 @@ The action follows the three steps in the picture:
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The picture is the photo of the first example, with the five codes the engine found in it. One report holds them all, each with its format and its exact text. With the two expected texts of the example, the `report` output is:
+The picture is the one of the first example, with the five codes the engine found in it. One report holds them all, each with its format and its exact text. With the two expected texts of the example, the `report` output is:
 
 ```json
 {
