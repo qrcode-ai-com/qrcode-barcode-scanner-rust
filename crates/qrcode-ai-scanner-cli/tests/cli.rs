@@ -7,6 +7,7 @@
 
 use std::path::PathBuf;
 use std::process::Command;
+use std::sync::OnceLock;
 
 fn qrscan() -> Command {
     Command::new(env!("CARGO_BIN_EXE_qrscan"))
@@ -16,15 +17,23 @@ fn fixture(rel: &str) -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../fixtures/{rel}"))
 }
 
+/// A white picture, written once by this process: the tests run at the same
+/// time, and one that wrote it again let another read half a file.
 fn white_png() -> PathBuf {
-    let path = std::env::temp_dir().join("qrscan-cli-white.png");
-    let img = image::DynamicImage::ImageLuma8(image::ImageBuffer::from_pixel(
-        64,
-        64,
-        image::Luma([255u8]),
-    ));
-    img.save(&path).unwrap();
-    path
+    static WHITE: OnceLock<PathBuf> = OnceLock::new();
+    WHITE
+        .get_or_init(|| {
+            let name = format!("qrscan-cli-white-{}.png", std::process::id());
+            let path = std::env::temp_dir().join(name);
+            let img = image::DynamicImage::ImageLuma8(image::ImageBuffer::from_pixel(
+                64,
+                64,
+                image::Luma([255u8]),
+            ));
+            img.save(&path).unwrap();
+            path
+        })
+        .clone()
 }
 
 #[test]
