@@ -69,6 +69,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   the reader code derived from rxing, rqrr and quirc. The command-line crate, the
   Node.js packages and the Python wheel gain the file that the other packages
   already ship, and the package inspections refuse an archive without it.
+- **The source archive is fifteen times lighter**: 22 MB instead of 322 MB. It leaves out
+  the photographs of the package pages, which nothing in the program or its tests reads.
+  Nix, conda, Termux, FreeBSD, MSYS2 and the Fedora build download that archive.
 
 ### Fixed
 

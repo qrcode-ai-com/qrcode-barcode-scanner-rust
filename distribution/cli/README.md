@@ -305,9 +305,10 @@ not change an older binary’s grant. Next to the program, each archive holds:
 
 The corresponding source of the binaries is the release asset
 `qrcode-barcode-scanner-cli-X.Y.Z-source.tar.gz`, whose SHA-256 is a line of the
-checksum file. It is a `git archive` of the whole tree of the commit the
-binaries were built from, including the workflow and script that build and
-package them (`.github/workflows/cli-archives.yml`, `scripts/cli-release.py`).
+checksum file. It is a `git archive` of the commit the binaries were built from,
+including the workflow and script that build and package them
+(`.github/workflows/cli-archives.yml`, `scripts/cli-release.py`). It leaves out the
+pictures of the documentation and of the store listings, which no build reads.
 With git installed, this prints that commit, which `SOURCE.md` and
 `build-info.json` also name:
 
@@ -315,7 +316,7 @@ With git installed, this prints that commit, which `SOURCE.md` and
 gzip -dc qrcode-barcode-scanner-cli-X.Y.Z-source.tar.gz | git get-tar-commit-id
 ```
 
-The same tree is at
+The whole tree is at
 `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/<commit>`.
 Third-party crates are not bundled: `SOURCE.md` gives the crates.io download
 address of each crate listed in `build-info.json`, whose checksum there and in

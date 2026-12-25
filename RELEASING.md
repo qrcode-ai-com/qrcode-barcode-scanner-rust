@@ -349,8 +349,10 @@ before the gates of § 4.
 
 The CLI assets carry the corresponding source,
 `qrcode-barcode-scanner-cli-X.Y.Z-source.tar.gz`, a `git archive` of the tagged
-commit (`SOURCE_ASSET` in `scripts/cli-release.py`). A published release takes
-no later asset, so that choice, and the `LICENSING.md` wording that describes
+commit without the pictures of the documentation and of the store listings
+(`SOURCE_ASSET` and `SOURCE_PATHS` in `scripts/cli-release.py`): with them it weighed
+322 MB in December 2026, and every package that builds from source downloads it. A published
+release takes no later asset, so that choice, and the `LICENSING.md` wording that describes
 it, are settled before the tag, never after.
 
 ## 6 · What fires, and what to expect (state: 2026-11-02)
@@ -986,7 +988,8 @@ assets, all named `qrcode-barcode-scanner-cli-X.Y.Z-…`:
   directory named like the archive, with `qrscan` (`qrscan.exe`), its license
   material, `SOURCE.md` and `build-info.json`;
 - `…-source.tar.gz`, the corresponding source: a `git archive` of the tagged
-  commit, which holds the workflow and the script that build the archives;
+  commit without the pictures of the pages, which holds the workflow and the script
+  that build the archives;
 - `…-SHA256SUMS`, one line for each of the eight other assets.
 
 The musl archives first ship with engine 0.12. They keep the current allocator

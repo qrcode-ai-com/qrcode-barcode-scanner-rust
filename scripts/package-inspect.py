@@ -2761,6 +2761,8 @@ CLI_TARGETS = {  # triple: archive extension
 CLI_KINDS = frozenset({"cli", "cli-source", "cli-sums"})
 CLI_ARCHIVE = re.compile(r"qrcode-barcode-scanner-cli-(?P<version>[^-]+)-(?P<triple>.+?)\.(?P<ext>tar\.gz|zip)")
 CLI_SOURCE = re.compile(r"qrcode-barcode-scanner-cli-(?P<version>.+)-source\.tar\.gz")
+PAGE_FOLDERS = frozenset({"distribution", "docs", "examples", "integrations"})
+PICTURES = frozenset({"avif", "gif", "ico", "jpeg", "jpg", "mp4", "png", "webp"})
 CLI_SUMS = re.compile(r"qrcode-barcode-scanner-cli-(?P<version>.+)-SHA256SUMS")
 CLI_SUMS_LINE = re.compile(r"(?P<sha256>[0-9a-f]{64})  (?P<name>[^\s/\\]+)")
 FULL_COMMIT = re.compile(r"[0-9a-f]{40}|[0-9a-f]{64}")
@@ -3530,6 +3532,19 @@ def parse_check_attr(output: bytes) -> dict:
     return found
 
 
+def in_source_archive(name: str) -> bool:
+    """Whether the release source archive holds this file: all but the pictures of the pages and store listings,
+    which weigh nine tenths of the tree. scripts/cli-release.py (SOURCE_PATHS) holds the same rule."""
+    return not (name.split("/", 1)[0] in PAGE_FOLDERS and name.rsplit(".", 1)[-1] in PICTURES and "/" in name)
+
+
+def source_archive_entries(entries: list) -> list:
+    """The ls-tree rows the source archive holds: its files, and each folder that keeps one."""
+    kept = {row[3] for row in entries if row[1] != "tree" and in_source_archive(row[3])}
+    folders = {parent.as_posix() for name in kept for parent in pathlib.PurePosixPath(name).parents}
+    return [row for row in entries if row[3] in (folders if row[1] == "tree" else kept)]
+
+
 def source_tree_problems(entries: list, attributes: dict) -> list:
     """Why a commit's tree cannot map one to one onto a source archive: a symlink or a submodule, or an entry
     git archive drops (export-ignore) or rewrites (export-subst)."""
@@ -3594,7 +3609,8 @@ def git_tree(directory: pathlib.Path, commit: str, scratch: pathlib.Path) -> dic
 
 def inspect_cli_source(host: Host, path: pathlib.Path, notes=()) -> Artifact:
     """The source archive: `git archive --prefix=<stem>/` of --commit, gzipped by the one writer. Its members
-    map one to one onto the commit's tree, read from --source-tree. Its content is the public tree, so the
+    map one to one onto the commit's tree, read from --source-tree, without the pictures of the pages
+    (in_source_archive). Its content is the public tree, so the
     leak scan of the archives does not apply."""
     art = host.add(Artifact(f"CLI source {path.name}", "cli-source"))
     art.notes.extend(notes)
@@ -3634,8 +3650,9 @@ def inspect_cli_source(host: Host, path: pathlib.Path, notes=()) -> Artifact:
     problems = source_tree_problems(tree["entries"], tree["attributes"])
     art.check("the commit's tree has no symlink, submodule, export-ignore or export-subst entry", not problems,
               "; ".join(problems[:6]))
-    rows = {prefix + name + ("/" if kind == "tree" else ""): (mode, oid) for mode, kind, oid, name in tree["entries"]}
-    check_exact_set(art, names, frozenset({prefix, *rows}), f"commit's tree under {prefix}")
+    rows = {prefix + name + ("/" if kind == "tree" else ""): (mode, oid)
+            for mode, kind, oid, name in source_archive_entries(tree["entries"])}
+    check_exact_set(art, names, frozenset({prefix, *rows}), f"commit's tree without its page pictures, under {prefix}")
     modes = {m.name: m.mode for m in members if m.isfile()}
     altered = [name for name, data in sorted(files.items())
                if name in rows and data != tree["blobs"].get(rows[name][1])]
@@ -5578,7 +5595,9 @@ def cli_self_test():
             archives = {triple: put("set", f"{stem(triple)}.{ext}", archive_bytes(triple, inner(triple)))
                         for triple, ext in CLI_TARGETS.items()}
             git_tar = subprocess.run(["git", "-c", "core.autocrlf=false", "-c", "core.eol=lf", "archive",
-                                      "--format=tar", f"--prefix={CLI_PACKAGE}-{version}-source/", commit],
+                                      "--format=tar", f"--prefix={CLI_PACKAGE}-{version}-source/", commit, "--", ".",
+                                      *(f":(exclude,glob){folder}/**/*.{kind}" for folder in sorted(PAGE_FOLDERS)
+                                        for kind in sorted(PICTURES))],
                                      cwd=ROOT, capture_output=True, check=True).stdout
             source = put("set", f"{CLI_PACKAGE}-{version}-source.tar.gz", _gzip(git_tar))
             release = [*archives.values(), source]
@@ -6023,9 +6042,9 @@ def cli_self_test():
                             for info, body in members]
                 return edit
 
-            def extra_member(kind=tarfile.REGTYPE):
+            def extra_member(kind=tarfile.REGTYPE, name="extra.txt"):
                 def edit(members):
-                    info = tarfile.TarInfo(prefix + "extra.txt")
+                    info = tarfile.TarInfo(prefix + name)
                     info.type, info.size, info.linkname = kind, 2 if kind == tarfile.REGTYPE else 0, "README.md"
                     return members + [(info, b"x\n" if kind == tarfile.REGTYPE else b"")]
                 return edit
@@ -6033,11 +6052,16 @@ def cli_self_test():
             with tarfile.open(fileobj=io.BytesIO(git_tar)) as src:
                 executable = next(m.name for m in src.getmembers() if m.isfile() and m.mode & 0o111)
             altered = (ROOT / "LICENSING.md").read_bytes() + b"\nedited\n"
+            kept_picture, page_picture = "fixtures/symbology/mixed-code128-qr.png", "docs/assets/scenes/parcel.jpg"
             for label, data, needle, at, src_tree in (
                     ("an extra file", retar(extra_member()), f"unexpected: {prefix}extra.txt", None, None),
                     ("a symlink", retar(extra_member(tarfile.SYMTYPE)), "extra.txt (symlink)", None, None),
                     ("a missing file", retar(lambda m: [r for r in m if r[0].name != prefix + "README.md"]),
                      f"missing: {prefix}README.md", None, None),
+                    ("a missing test picture", retar(lambda m: [r for r in m if r[0].name != prefix + kept_picture]),
+                     f"missing: {prefix}{kept_picture}", None, None),
+                    ("a picture of the pages", retar(extra_member(name=page_picture)),
+                     f"unexpected: {prefix}{page_picture}", None, None),
                     ("an altered file", retar(changed("LICENSING.md", size=len(altered), data=altered)),
                      f"differ: {prefix}LICENSING.md", None, None),
                     ("an exec bit added", retar(changed("README.md", mode=0o775)),
@@ -6077,7 +6101,13 @@ def cli_self_test():
                         parse_ls_tree(listing), parse_check_attr(attributes)),
                      ["link: a symlink", "vendor/sub: a submodule", "README.md: export-subst set",
                       "docs: export-ignore set"]),
-                    ("a clean tree", source_tree_problems(parse_ls_tree(listing)[:3], {}), [])):
+                    ("a clean tree", source_tree_problems(parse_ls_tree(listing)[:3], {}), []),
+                    ("the files a source archive holds", [row[3] for row in source_archive_entries([
+                        ("040000", "tree", oid, "docs"), ("040000", "tree", oid, "docs/assets"),
+                        ("100644", "blob", oid, "docs/assets/photo.jpg"), ("100644", "blob", oid, "docs/index.mdx"),
+                        ("040000", "tree", oid, "fixtures"), ("100644", "blob", oid, "fixtures/qr.png"),
+                        ("100644", "blob", oid, "docs.png")])],
+                     ["docs", "docs/index.mdx", "fixtures", "fixtures/qr.png", "docs.png"])):
                 count += 1
                 if got != want:
                     failures.append(f"CLI {label}: {got!r} (want {want!r})")
