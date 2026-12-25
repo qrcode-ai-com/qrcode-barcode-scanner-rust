@@ -13,14 +13,14 @@ The values and the steps of the [COPR project](https://copr.fedorainfracloud.org
 | Contact | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Internet access during builds | off |
 | Generate AppStream metadata | off: the package is a command, not a desktop application |
-| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
+| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. It shows a picture at its own width, over the right column when it is wider than 690 pixels: the two photos are the 680-pixel copies, and the commands download the full ones. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
 
 ### Description
 
 ```markdown
 Read every QR code and barcode in an image file, on your own computer. **qrscan** prints a JSON report with the text, the format and the position of each code. No account, no upload, no network.
 
-![A yellow parcel with a label that carries a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
+![A yellow parcel with a label that carries a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel-680.jpg)
 
 One scan of this picture returns `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
@@ -67,7 +67,7 @@ STOCK-4827
 
 ## Read five codes in one photo
 
-![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
+![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market-680.jpg)
 
 ```bash
 curl -fL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg

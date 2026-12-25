@@ -1,6 +1,6 @@
 # Wasmer registry page
 
-The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Version 0.14.1 is public since 22 December 2026, 16:47 UTC. Version 0.14.2 is the one to publish next.
+The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Version 0.14.2 is public since 25 December 2026, 02:53 UTC: run from the registry with a new Wasmer home, it read the five codes of the market photo.
 
 No workflow publishes, and this repository stores no Wasmer token. The package comes from a workflow run that built and tested it.
 
@@ -59,7 +59,7 @@ The account and the namespace are both `qrcode-ai-com`, on the free Hobby plan: 
    ```
 
    When `main` has no run yet, start one first: `gh workflow run wasmer.yml --ref main`.
-4. Look, then publish. A published version cannot be replaced: a fix is a new version. The dry run refuses a package the registry has never received, so it works from the second version on.
+4. Look, then publish. A published version cannot be replaced: a fix is a new version. The dry run of 7.6.0 ends with `Can't tag, no matching package found in the registry` for every new version, because it uploads nothing: that line is expected, any other error is not.
 
    ```sh
    wasmer publish --dry-run /tmp/qrscan-wasmer-package

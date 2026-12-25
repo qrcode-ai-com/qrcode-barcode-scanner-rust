@@ -456,7 +456,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.2 | Windows x64 |
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2) | 0.14.2-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.2-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
-| [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.14.2-2 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
+| [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.14.2-1 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2) | 0.14.2-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.2) | 0.14.2 | Linux x86_64 and aarch64, with any C library or none |
 | [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.14.2 | Any machine that runs Wasmer, as a WebAssembly module |
@@ -591,10 +591,10 @@ Tell us in an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-ru
 public: we answer packaging questions there, and we link your package from this page.
 
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
-WASI (`wasm32-wasip1`) from the source of tag v0.14.1, twice to the same module, and runs it under
-Wasmer on the shared truth set beside the native 0.14.1 command: the same exit code and detections
+WASI (`wasm32-wasip1`) from the source of tag v0.14.2, twice to the same module, and runs it under
+Wasmer on the shared truth set beside the native 0.14.2 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. Version 0.14.2 is on the
-[Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) since 22 December 2026
+[Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) since 25 December 2026
 ([LISTING.md](wasmer/LISTING.md)).
 
 <details>
