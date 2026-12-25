@@ -9,7 +9,7 @@
 	<creationDate>2026-11</creationDate>
 	<copyright>(C) 2026 SuperNovae Studio, QR Code AI</copyright>
 	<license>GNU General Public License version 3 or later; the bundled scanner engine files in media/mod_qrcodebarcodescanner/vendor are MIT AND Apache-2.0, see LICENSE-ENGINE.txt</license>
-	<version>0.1.9</version>
+	<version>0.1.10</version>
 	<description>PKG_QRCODEBARCODESCANNER_XML_DESCRIPTION</description>
 	<blockChildUninstall>true</blockChildUninstall>
 	<files folder="packages">

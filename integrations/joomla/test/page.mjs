@@ -393,6 +393,16 @@ try {
   const described = await scanner(page).locator('.qrbs__copy').first().evaluate((button) =>
     document.getElementById(button.getAttribute('aria-describedby')).textContent);
   check(EXPECTED.some(([, text]) => text === described), 'keyboard: Copy text is described by its own code', described);
+  // The full report scrolls in its own box: the keyboard goes into it, and hears its title.
+  await page.keyboard.press('Tab');
+  const title = (await focused()).name;
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  const box = await page.evaluate(() => { const { activeElement: element } = document;
+    return { part: element.dataset.qrbs, role: element.getAttribute('role'), label: element.getAttribute('aria-label'),
+      own: element.tabIndex, scrolls: element.scrollHeight > element.clientHeight }; });
+  check(same(box, { part: 'report', role: 'region', label: title, own: 0, scrolls: true }) && (await focused()).ring,
+    'keyboard: the full report opens with Enter, and Tab enters its box, named and with a ring', { title, box });
   await close(page, 'keyboard');
 
   page = await open('/two');

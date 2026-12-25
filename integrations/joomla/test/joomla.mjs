@@ -1,6 +1,6 @@
 // The package on a new Joomla site, installed and removed the way a site administrator does it.
 //
-//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.9.zip]
+//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.10.zip]
 //       [--image joomla:6.2.0-php8.4-apache] [--db-image mariadb:11.8] [--port 8090]
 //       [--out build/acceptance] [--screenshots DIR] [--scenes ../../docs/assets/scenes]
 //       [--headed] [--keep]
