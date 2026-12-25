@@ -54,6 +54,9 @@ export const readState = (page) => page.evaluate(() => {
     json: report.textContent,
     shown: [...document.querySelectorAll('.detection')].map((item) => [item.dataset.symbology,
       item.querySelector('.text').textContent]).sort(),
+    nested: [...document.querySelectorAll('output, [aria-live], [role=status], [role=alert]')]
+      .filter((part) => part.parentElement.closest('output, [aria-live], [role=status], [role=alert]'))
+      .map((part) => part.id || part.className || part.localName),
   };
 });
 
@@ -88,6 +91,8 @@ export function judge(seen, label, profile) {
   { trace: report.trace.budget_exhausted, versions: report.versions });
   check(same(seen.shown, EXPECTED), `${label} ${profile}: the page shows both exact texts`,
     seen.shown);
+  check(same(seen.nested, []), `${label} ${profile}: a screen reader hears each part once`,
+    seen.nested);
   return report;
 }
 
