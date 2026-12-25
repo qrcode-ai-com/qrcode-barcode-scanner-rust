@@ -15,7 +15,7 @@ Read the QR codes and barcodes in an image from an Activepieces flow. The piece 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-dark.png?v=d44be9319fe7">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-light.png?v=8e6f8878eba8" alt="QR code and barcode scanner piece in an Activepieces flow: the Scan Image step reads the photo of a green market stall, shown in a note beside the flow, and its output lists five decoded texts, https://qrcode-ai.com, CRATE-07, PAID 14.50, 2400612002405 and 48120612" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-light.png?v=8e6f8878eba8" alt="QR code and barcode scanner piece in an Activepieces flow: the Scan Image step reads the sample picture of a green market stall, shown in a note beside the flow, and its output lists five decoded texts, https://qrcode-ai.com, CRATE-07, PAID 14.50, 2400612002405 and 48120612" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -38,7 +38,7 @@ Activepieces waits until every package of a piece is three days old. If the inst
 ## Try it with a known result
 
 1. Create a flow with any trigger, then add **QR Code & Barcode Scanner › Scan Image**.
-2. Paste the address of the photo above as **Image**:
+2. Paste the address of the picture above as **Image**:
 
    ```text
    https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -46,7 +46,7 @@ Activepieces waits until every package of a piece is three days old. If the inst
 
 3. Turn off **Include the full report** and test the step.
 
-The photo shows a market table with a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128. The action returns all five. Here is its answer, with the last three entries of `codes` left out:
+The picture shows a market table with a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128. The action returns all five. Here is its answer, with the last three entries of `codes` left out:
 
 ```json
 {
@@ -196,7 +196,7 @@ node build.mjs --activepieces /path/to/activepieces
 npm run test:built
 ```
 
-The picture at the top shows the published piece in Activepieces 0.95.0, started from a checkout with `npm run dev`. The flow has a **Schedule** trigger, **Scan Image** with the address of [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg) in the `Full` profile, and a **Code** step that reads `{{step_1['output']['texts']}}`; a note holds the same photo as a Markdown image. After a test of each step and **Publish**, choose **Edit flow**, select **Scan Image** and open **Show Data**, in a window of 1360 by 880 pixels at twice the resolution.
+The picture at the top shows the published piece in Activepieces 0.95.0, started from a checkout with `npm run dev`. The flow has a **Schedule** trigger, **Scan Image** with the address of [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg) in the `Full` profile, and a **Code** step that reads `{{step_1['output']['texts']}}`; a note holds the same picture as a Markdown image. After a test of each step and **Publish**, choose **Edit flow**, select **Scan Image** and open **Show Data**, in a window of 1360 by 880 pixels at twice the resolution.
 
 The scan code in `src/lib/scan-core.ts` is generated from `integrations/automation-js-core`. Change it there, then run `node integrations/automation-js-core/sync.mjs`.
 
