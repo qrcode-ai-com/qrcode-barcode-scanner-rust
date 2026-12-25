@@ -143,6 +143,7 @@
 .qrbs .qrbs__button:focus-within,
 .qrbs .qrbs__button:focus-visible,
 .qrbs select:focus-visible,
+.qrbs pre:focus-visible,
 .qrbs summary:focus-visible {
   outline: 2px solid var(--qrbs-text, currentColor);
   outline-offset: 2px;

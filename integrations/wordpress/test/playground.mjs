@@ -1,6 +1,6 @@
 // The plugin zip on a new WordPress site, installed and removed the way a site owner does it.
 //
-//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.7.zip] [--wp latest]
+//   node test/playground.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.8.zip] [--wp latest]
 //       [--php 8.3] [--out build/acceptance] [--port 9400] [--screenshots DIR] [--headed]
 //
 // It starts WordPress Playground (WordPress on PHP compiled to WebAssembly, with SQLite) with
@@ -413,6 +413,14 @@ try {
   const loadedBefore = requests.filter((url) => url.endsWith('.wasm'));
   check(loadedBefore.length === 0, 'block: the engine is not downloaded with the page', loadedBefore);
   const blockReports = await threeScans(visit, 'block');
+  // The full report scrolls in its own box: the keyboard goes into it, and hears its title.
+  await visit.locator('[data-qrbs-root] .qrbs__report summary').press('Enter');
+  await visit.keyboard.press('Tab');
+  const box = await visit.evaluate(() => { const { activeElement: element } = document;
+    return { part: element.dataset.qrbs, role: element.getAttribute('role'), label: element.getAttribute('aria-label'),
+      own: element.tabIndex, ring: getComputedStyle(element).outlineStyle }; });
+  check(same(box, { part: 'report', role: 'region', label: 'Full report (JSON)', own: 0, ring: 'solid' }),
+    'block: the keyboard enters the full report, named and with a ring', box);
   const blockFacts = await pageFacts(visit, blockUrl);
   check(blockFacts.package.engine_version === ENGINE, `block: the engine ${ENGINE} is loaded`, blockFacts.package);
   check(await visit.locator('[data-qrbs-root] .qrbs__credit').count() === 0, 'block: no credit line by default');

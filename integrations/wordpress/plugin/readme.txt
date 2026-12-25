@@ -4,7 +4,7 @@ Tags: qr code, barcode, scanner, reader, scan
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -120,6 +120,9 @@ Nothing. It creates no option, no table and no file.
 
 == Changelog ==
 
+= 0.1.8 =
+* The keyboard enters the full report in every browser, Safari included, and a screen reader says its title.
+
 = 0.1.7 =
 * The scanner engine is now 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory.
 
@@ -136,6 +139,9 @@ Nothing. It creates no option, no table and no file.
 * First public release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.14.0.
 
 == Upgrade Notice ==
+
+= 0.1.8 =
+The keyboard and screen readers now reach the full report in every browser.
 
 = 0.1.7 =
 Security update: a crafted picture could hold a scan or exhaust the memory. The scanner engine is now 0.14.2.

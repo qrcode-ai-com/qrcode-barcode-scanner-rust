@@ -145,6 +145,10 @@ function setup(root) {
   root.append(status);
   result.removeAttribute('aria-live');
   controls.hidden = true;
+  // The report scrolls inside its box: every browser lets the keyboard into it, under its title.
+  report.tabIndex = 0;
+  report.setAttribute('role', 'region');
+  report.setAttribute('aria-label', report.parentElement.querySelector('summary')?.textContent ?? 'JSON');
 
   let current = null; // { bytes: Uint8Array, name: string, frame: object }
   let read = null; // The report of the current image.
