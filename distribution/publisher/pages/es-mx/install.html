@@ -33,7 +33,7 @@ comandos</a>.</p>
 
 <h3 id="first-scan">Prueba la instalación con una foto</h3>
 <p>La foto que vas a descargar muestra un paquete con dos códigos en la etiqueta. El final del comando, con
-<code>jq</code>, deja solo el formato y el texto de cada código.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, deja solo el formato y el texto de cada código.</p>
 <pre tabindex="0" aria-label="Los comandos que leen la foto del paquete y su resultado"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

@@ -43,7 +43,7 @@ Quét mã QR và mã vạch ngay trên máy tính hoặc trong chương trình c
 Nhãn của kiện chôm chôm và măng cụt này có một mã QR và một mã vạch. Cài `qrscan` bằng Homebrew trên macOS hoặc Linux ([Windows và hệ thống khác](#dòng-lệnh)), rồi đọc ảnh:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/vi/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -117,13 +117,17 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix và Termux cũng có gói riêng. [Trang
 Có một gói [cho Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) và một gói [cho trình duyệt](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) chạy bằng WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # trình duyệt
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 Đọc ảnh kiện hàng bằng Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Trên trang web, `file` là tệp mà người truy cập chọn. Tệp này không rời khỏi trình duyệt của họ:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Bản thân bộ giải mã là một [thư viện trên crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Container Docker

@@ -11,6 +11,8 @@
 
 Scan QR codes and barcodes in a Flutter app, on Android and iOS, from an image or from camera pixels. You get typed Dart objects with the text, the format and the position of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is native and works offline.
 
+Add it to your app. For a new one, run `flutter create first_scan` and `cd first_scan` first:
+
 ```sh
 flutter pub add qr_barcode_scanner
 ```

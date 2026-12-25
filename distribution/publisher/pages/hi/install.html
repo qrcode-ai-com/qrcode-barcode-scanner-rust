@@ -34,7 +34,7 @@
 लाइन से बारकोड पढ़ना</a>।</p>
 
 <h3 id="first-scan">एक फ़ोटो पर इंस्टॉलेशन जाँचें</h3>
-<p>डाउनलोड होने वाली फ़ोटो में एक पार्सल है, जिसके लेबल पर दो कोड हैं। कमांड के आखिर में <code>jq</code>
+<p>डाउनलोड होने वाली फ़ोटो में एक पार्सल है, जिसके लेबल पर दो कोड हैं। कमांड के आखिर में <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 सिर्फ़ हर कोड का प्रकार और टेक्स्ट रखता है।</p>
 <pre tabindex="0" aria-label="पार्सल की फ़ोटो पढ़ने वाली कमांड और उनका नतीजा"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

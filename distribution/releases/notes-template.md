@@ -33,7 +33,7 @@ Read QR codes and barcodes from images on your own machine. One Rust engine, the
 
 ## First scan
 
-<The picture of the market table, the command, and the five lines it prints: copy them from the README after running them with this version.>
+<The picture of the market table, the command, and the five lines it prints: copy them from the README after running them with this version. A reader of this page holds an archive, so open it with `tar -xzf` or `Expand-Archive` first, enter its folder and write `./qrscan`.>
 
 ## Guides and tools
 

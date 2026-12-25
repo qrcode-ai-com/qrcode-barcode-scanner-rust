@@ -32,7 +32,7 @@ dépôts. Deux guides en français détaillent les options, pour les
 <h3 id="first-scan">Vérifier l’installation avec une photo</h3>
 <p>La photo à télécharger montre un colis dont l’étiquette porte deux codes.
 La fin de la commande
-utilise <code>jq</code> pour ne garder que le format et le texte de chacun.</p>
+utilise <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> pour ne garder que le format et le texte de chacun.</p>
 <pre tabindex="0" aria-label="Commandes qui scannent la photo du colis, et leur résultat"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

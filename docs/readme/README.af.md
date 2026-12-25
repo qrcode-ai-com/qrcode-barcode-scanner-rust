@@ -43,7 +43,7 @@ Hierdie QR-kode-skandeerder is oopbron, lees ook strepieskodes en werk op jou ei
 Die etiket op hierdie pakkie nartjies het een QR-kode en een strepieskode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en ander stelsels](#opdragreël)), en lees dan die foto:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/af/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -117,13 +117,17 @@ Daar is ook pakkette vir Debian, Ubuntu, Fedora, Arch Linux, Nix en Termux. Die 
 Daar is een pakket [vir Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) en nog een [vir die blaaier](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), wat op WebAssembly gebou is:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # blaaier
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 So lees jy die foto van die pakkie met Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 Op 'n webblad is `file` die lêer wat die besoeker kies. Die lêer verlaat nooit sy blaaier nie:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 Die enjin self is 'n [biblioteek op crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker-houer

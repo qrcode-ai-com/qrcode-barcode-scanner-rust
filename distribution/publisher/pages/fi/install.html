@@ -32,7 +32,7 @@ komentoriviltä</a> ja <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/cl
 komentoriviltä</a>.</p>
 
 <h3 id="first-scan">Testaa asennus yhdellä kuvalla</h3>
-<p>Lataamassasi kuvassa on paketti, jonka etiketissä on kaksi koodia. Komennon loppuosa <code>jq</code> jättää
+<p>Lataamassasi kuvassa on paketti, jonka etiketissä on kaksi koodia. Komennon loppuosa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> jättää
 jäljelle vain kunkin koodin muodon ja tekstin.</p>
 <pre tabindex="0" aria-label="Komennot, jotka lukevat kuvan paketista, ja niiden tulos"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

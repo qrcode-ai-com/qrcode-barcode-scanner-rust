@@ -31,7 +31,7 @@ menjelaskan opsinya: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/cli">baca
 
 <h3 id="first-scan">Uji hasil instalasi dengan sebuah foto</h3>
 <p>Foto yang diunduh memperlihatkan paket dengan dua kode di labelnya. Bagian akhir perintah memakai
-<code>jq</code> untuk mengambil format dan teks masing-masing saja.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> untuk mengambil format dan teks masing-masing saja.</p>
 <pre tabindex="0" aria-label="Perintah untuk scan foto paket, dan hasilnya"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

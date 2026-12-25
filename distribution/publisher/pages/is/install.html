@@ -31,7 +31,7 @@ skipanalínunni</a> og <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/c
 skipanalínunni</a>.</p>
 
 <h3 id="first-scan">Prófaðu uppsetninguna á einni mynd</h3>
-<p>Myndin sem þú sækir sýnir pakka með tveimur kóðum á miðanum. Endirinn á skipuninni, með <code>jq</code>,
+<p>Myndin sem þú sækir sýnir pakka með tveimur kóðum á miðanum. Endirinn á skipuninni, með <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 heldur aðeins eftir sniði og texta hvers kóða.</p>
 <pre tabindex="0" aria-label="Skipanirnar sem lesa myndina af pakkanum og útkoman úr þeim"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

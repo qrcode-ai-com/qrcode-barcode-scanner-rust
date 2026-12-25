@@ -100,13 +100,17 @@ browser package uses one portable WASM. See the
   <Tab title="CLI">
     ```bash
     cargo install qrcode-barcode-scanner-cli --version 0.14.2 --locked
-
-    qrscan image.png            # full ScanReport JSON on stdout
-    qrscan image.png --pretty   # human summary (incl. the ISO grade card)
-    qrscan image.png -s         # bare score value for scripts
-    qrscan image.png -s --budget-ms 0   # unbounded: reproducible, never cut
-    # exit codes: 0 found · 1 none · 2 invalid input/usage · 3 (-s) not judged within the budget
     ```
+
+    | Command | What it prints |
+    |---|---|
+    | `qrscan image.png` | the full `ScanReport` in JSON |
+    | `qrscan image.png --pretty` | a summary for a person, with the grade of each test |
+    | `qrscan image.png -s` | the bare score, for a script |
+    | `qrscan image.png -s --budget-ms 0` | the same score without a time limit, which never changes |
+
+    It exits with `0` when it found a code, `1` when it found none, `2` for a file or an option it cannot use, and `3`
+    when `-s` had no time to judge.
 
     From 0.11.0, `qrscan` ships in the `qrcode-barcode-scanner-cli` crate. Both
     crates install the same `qrscan` command: uninstall `qrcode-ai-scanner-cli`

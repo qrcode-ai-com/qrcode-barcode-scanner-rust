@@ -19,7 +19,7 @@
 <p>各系統的壓縮檔和檢查碼都在<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">版本發佈頁面</a>（英文）。<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英文）會顯示上述部分套件庫目前提供的版本。兩篇中文教學說明各項參數：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取二維碼</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取條碼</a>。</p>
 
 <h3 id="first-scan">用一張相片測試安裝結果</h3>
-<p>下載的相片是一個包裹，標籤上有兩個碼。指令最後用 <code>jq</code> 只留下每個碼的格式和文字。</p>
+<p>下載的相片是一個包裹，標籤上有兩個碼。指令最後用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只留下每個碼的格式和文字。</p>
 <pre tabindex="0" aria-label="掃描包裹相片的指令與結果"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

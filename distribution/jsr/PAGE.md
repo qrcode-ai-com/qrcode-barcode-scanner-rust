@@ -20,7 +20,7 @@ One scan of this photo returns its five codes:
 deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner
 ```
 
-Deno can also import it by its full name, with nothing to add, as below. For a web page built with npm, install [the same engine from npm](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm).
+It writes the name in `deno.json`, and the script below imports it by that name. For a web page built with npm, install [the same engine from npm](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm).
 
 ## Scan an image with Deno
 
@@ -33,7 +33,7 @@ curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-bar
 Save this as `scan.js`:
 
 ```js
-import { loadScanner } from 'jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.2/auto';
+import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner/auto';
 
 const scanner = await loadScanner();
 const report = scanner.scan(await Deno.readFile(Deno.args[0]));
@@ -67,6 +67,10 @@ unsupported or corrupt image: The image format could not be determined [QRS-001]
 ```
 
 ## Questions
+
+**Can a script use it without `deno add`?** Yes, by its full name: `import { loadScanner } from 'jsr:@qrcode-ai-com/qrcode-barcode-scanner@0.14.2/auto'`.
+Deno waits 24 hours before it takes a new release. On the day of a release, it answers `Could not find version … that matches`
+for the newest number; `deno add` picks the release before it.
 
 **Why does it miss a code in a photo?** The code is often too small, blurred or cut. Send the original file rather than a preview, and keep the white margin around the code.
 

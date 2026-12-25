@@ -31,7 +31,7 @@ opdrachtregel</a>.</p>
 
 <h3 id="first-scan">Test de installatie met een foto</h3>
 <p>Op de foto die je downloadt, staat een pakket met twee codes op het etiket. Het laatste deel van de
-opdracht gebruikt <code>jq</code> om alleen het formaat en de tekst van elke code over te houden.</p>
+opdracht gebruikt <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> om alleen het formaat en de tekst van elke code over te houden.</p>
 <pre tabindex="0" aria-label="De opdrachten die de foto van het pakket scannen, met het resultaat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

@@ -34,7 +34,7 @@
 الباركود من سطر الأوامر</a>.</p>
 
 <h3 id="first-scan">اختبر التثبيت بصورة</h3>
-<p>تُظهر الصورة التي تنزّلها طردًا على ملصقه رمزان. يستخدم آخر الأمر الأداة <code>jq</code> ليُبقي على نوع كل
+<p>تُظهر الصورة التي تنزّلها طردًا على ملصقه رمزان. يستخدم آخر الأمر الأداة <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> ليُبقي على نوع كل
 رمز ونصه فقط.</p>
 <pre tabindex="0" aria-label="أوامر مسح صورة الطرد ونتيجتها"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

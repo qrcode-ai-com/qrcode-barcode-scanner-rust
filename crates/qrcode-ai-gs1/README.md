@@ -9,6 +9,8 @@ Read the data inside GS1 barcodes and GS1 QR codes: the GTIN, the batch, the exp
   </picture>
 </p>
 
+Add it to your project. For a new one, run `cargo new first-parse` and `cd first-parse` first:
+
 ```sh
 cargo add qrcode-ai-gs1
 ```
@@ -16,21 +18,23 @@ cargo add qrcode-ai-gs1
 ## Read an element string
 
 An element string is a list of Application Identifiers (AIs) and their values. A GS character
-(`\u{1d}`) ends a value of variable length.
+(`\u{1d}`) ends a value of variable length. Put this in `src/main.rs`:
 
 ```rust
 use qrcode_ai_gs1::parse_element_string;
 
-let data = parse_element_string("010950600013435210ABC123\u{1d}17261231");
+fn main() {
+    let data = parse_element_string("010950600013435210ABC123\u{1d}17261231");
 
-for element in &data.elements {
-    println!("({}) {}", element.ai, element.value);
+    for element in &data.elements {
+        println!("({}) {}", element.ai, element.value);
+    }
+    println!("GTIN: {}", data.gtin.as_deref().unwrap_or("none"));
+    println!("issues: {}", data.issues.len());
 }
-println!("GTIN: {}", data.gtin.as_deref().unwrap_or("none"));
-println!("issues: {}", data.issues.len());
 ```
 
-It prints the product number, the batch and the expiry date (31 December 2026):
+`cargo run` prints the product number, the batch and the expiry date (31 December 2026):
 
 ```text
 (01) 09506000134352

@@ -29,7 +29,7 @@
 읽기</a>.</p>
 
 <h3 id="first-scan">사진 한 장으로 설치 확인하기</h3>
-<p>내려받는 사진에는 라벨에 코드가 두 개 있는 택배 상자가 있습니다. 명령 끝의 <code>jq</code>는 코드마다 형식과 텍스트만 남깁니다.</p>
+<p>내려받는 사진에는 라벨에 코드가 두 개 있는 택배 상자가 있습니다. 명령 끝의 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>는 코드마다 형식과 텍스트만 남깁니다.</p>
 <pre tabindex="0" aria-label="택배 상자 사진을 스캔하는 명령과 그 결과"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

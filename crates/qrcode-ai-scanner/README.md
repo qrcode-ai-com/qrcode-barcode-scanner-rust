@@ -11,6 +11,8 @@
 
 Read QR codes and barcodes from an image or a camera frame in Rust. One scan returns the text, the format and the position of each code it finds: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is Rust code inside your program and makes no network request.
 
+Add it to your project. For a new one, run `cargo new first-scan` and `cd first-scan` first:
+
 ```sh
 cargo add qrcode-barcode-scanner
 ```
@@ -48,7 +50,8 @@ qr_code https://qrc-ai.com/76xMa
 code128 STOCK-4827
 ```
 
-An image without a code is not an error: `scan` returns `Ok` with an empty `detections` list.
+An image without a code is not an error: `scan` returns `Ok` with an empty `detections` list, so this
+program prints nothing.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -173,7 +176,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Do you already hold an image of the [`image`](https://crates.io/crates/image) crate? Pass its pixels, without encoding it again:
+Do you already hold an image of the [`image`](https://crates.io/crates/image) crate (`cargo add image`)? Pass its pixels, without
+encoding it again:
 
 ```rust,no_run
 use qrcode_barcode_scanner::{ImageInput, Scanner};
@@ -299,11 +303,12 @@ for iPhone and Android. The [QR code guide for Rust](https://qrcode-ai.com/en-US
 
 | What you see | Why | What to do |
 |---|---|---|
-| `unsupported or corrupt image` (`QRS-001`) | The bytes are not a PNG, JPEG, WebP or GIF: a PDF, a HEIC photo, or a web page saved as `.png` | Convert the file, or decode it yourself and pass its pixels with `ImageInput::rgba8` |
+| `unsupported or corrupt image` (`QRS-001`), printed as `Error: InvalidImage` by a `main` that returns the error | The bytes are not a PNG, JPEG, WebP or GIF: a PDF, a HEIC photo, or a web page saved as `.png` | Convert the file, or decode it yourself and pass its pixels with `ImageInput::rgba8` |
 | `image 12000x9000 exceeds limit 10000` (`QRS-002`), or the pixel count (`QRS-003`) | The image is larger than the default `Limits`: 10,000 pixels a side, 64 million in all | Make it smaller, or raise `Limits` in the builder for files you trust |
 | `buffer length … does not match expected …` (`QRS-004`) | A camera frame with padding at the end of each row, or RGB where RGBA is expected | Send exactly `width * height * 4` bytes to `rgba8`, or `width * height` to `luma8` |
 | An empty report, and `budget_exhausted` is `Some(true)` | The time budget ended first. A debug build is much slower than a release build | Run with `--release`, or give more time with `.budget_ms(Some(10_000))` |
-| `requires rustc 1.95` | Your toolchain is older than the crate supports | `rustup update stable` |
+| `could not find Cargo.toml` | The folder holds no Rust project | `cargo new first-scan`, then `cd first-scan` |
+| `requires rustc 1.95`, or ``feature `edition2024` is required`` | Your toolchain is older than the crate supports, as the one of `apt` often is | `rustup update stable`, with Rust from [rustup.rs](https://rustup.rs) |
 
 ## Questions
 

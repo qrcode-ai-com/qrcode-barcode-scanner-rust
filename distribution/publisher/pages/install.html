@@ -32,7 +32,7 @@ through the options.</p>
 
 <h3 id="first-scan">Check the installation with one photo</h3>
 <p>This photo of a market table holds five codes. The last part of the command uses
-<code>jq</code> to keep the format and the text of each one.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> to keep the format and the text of each one.</p>
 <pre tabindex="0" aria-label="Commands that scan the sample photo, and their result"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 qrscan --budget-ms 0 market.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

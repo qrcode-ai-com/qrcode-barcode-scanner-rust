@@ -32,7 +32,7 @@ parancssorból</a> és <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%
 parancssorból</a>.</p>
 
 <h3 id="first-scan">Próbálja ki a telepítést egy fotón</h3>
-<p>A letöltött fotó egy csomagot ábrázol, két kóddal a címkéjén. A parancs vége a <code>jq</code> segítségével
+<p>A letöltött fotó egy csomagot ábrázol, két kóddal a címkéjén. A parancs vége a <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> segítségével
 csak a kódok formátumát és szövegét tartja meg.</p>
 <pre tabindex="0" aria-label="A csomag fotóját beolvasó parancsok és az eredményük"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

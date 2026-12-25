@@ -32,7 +32,7 @@ mostra quina versió ofereixen ara alguns d’aquests repositoris. Dues guies en
 d’ordres</a>.</p>
 
 <h3 id="first-scan">Prova la instal·lació amb una foto</h3>
-<p>La foto que baixes mostra un paquet amb dos codis a l’etiqueta. El final de l’ordre, amb <code>jq</code>,
+<p>La foto que baixes mostra un paquet amb dos codis a l’etiqueta. El final de l’ordre, amb <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 només deixa el format i el text de cada codi.</p>
 <pre tabindex="0" aria-label="Les ordres que llegeixen la foto del paquet i el resultat que donen"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

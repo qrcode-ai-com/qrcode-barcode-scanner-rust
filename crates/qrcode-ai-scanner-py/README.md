@@ -15,6 +15,15 @@ Read QR codes and barcodes from an image in Python. One call returns the text, t
 pip install qrcode-barcode-scanner
 ```
 
+If `pip` is not found, or answers `externally-managed-environment`, make a virtual environment first. This is usual on
+a Mac and on recent Linux systems:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install qrcode-barcode-scanner
+```
+
 ## Scan an image
 
 Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
@@ -45,8 +54,8 @@ qr_code 'https://qrc-ai.com/76xMa'
 code128 'STOCK-4827'
 ```
 
-An image without a code gives an empty `detections` list. Keep the text as a string: a product
-number can start with a zero.
+An image without a code gives an empty `detections` list, so this script prints nothing. Keep the text
+as a string: a product number can start with a zero.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -90,17 +99,12 @@ How do I read QR codes and barcodes from an image in Python, and what does each 
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats:
+One call reads every code of a picture, whatever their formats. Download the photo under the name the script reads, and
+run it again:
 
 ```sh
-curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-```
-
-```python
-report = qr.scan(Path("market.jpg").read_bytes(), budget_ms=0)
-
-for code in report["detections"]:
-    print(code["symbology"], repr(code["content"]["text"]))
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+python scan.py
 ```
 
 ```text
@@ -133,9 +137,10 @@ def read(image: bytes) -> str:
 ## Scan a Pillow image or a camera frame
 
 `scan` takes the bytes of a PNG, JPEG, WebP or GIF file. `scan_frame` takes raw RGBA pixels, so an
-image already open in Pillow needs no second encoding:
+image already open in Pillow (`pip install pillow`) needs no second encoding:
 
 ```python
+import qrcode_barcode_scanner as qr
 from PIL import Image
 
 image = Image.open("label.jpg").convert("RGBA")
@@ -245,15 +250,17 @@ Codes of different formats in one image come back in one report. The
 | What you see | Why | What to do |
 |---|---|---|
 | `TypeError: 'str' object is not an instance of 'bytes'` | `scan` received a path | Pass the content: `qr.scan(Path("label.jpg").read_bytes())` |
-| `ValueError: unsupported or corrupt image … [QRS-001]` | The bytes are a PDF, a HEIC photo, or a web page saved as `.png` | Open the file with Pillow or a PDF library and use `scan_frame` |
+| `ValueError: unsupported or corrupt image … [QRS-001]` | The bytes are a PDF, a HEIC photo, or a web page saved as `.png` | Open the file with a PDF library, or with Pillow, and use `scan_frame`. For a HEIC photo, [Pillow needs one more package](#questions) |
 | `ValueError: buffer length … does not match expected … [QRS-004]` | The pixels are RGB or BGR, not RGBA | Convert first: `image.convert("RGBA")` in Pillow, `cv2.COLOR_BGR2RGBA` in OpenCV |
 | ``ValueError: … unknown symbology `qrcode` … [QRS-006]`` | `formats` takes the names a report uses | Write `qr_code`. The message lists every name |
 | `ValueError: image … exceeds limit … [QRS-002]` | A side is longer than 10,000 pixels | Make the image smaller, or raise `max_dimension` for files you trust |
+| `error: externally-managed-environment` | The Python of your system keeps its packages for itself | Make a virtual environment, with the three lines under the first command of this page. On Debian and Ubuntu, `sudo apt install python3-venv` adds what it needs |
 | pip builds from source and asks for Rust | There is no wheel for your platform | See the list of wheels just below |
 
 ## Questions
 
-**How do I scan a barcode with OpenCV in Python?** Convert the frame from BGR to RGBA and pass its pixels. The same lines read a
+**How do I scan a barcode with OpenCV in Python?** On a server, install it with `pip install opencv-python-headless`: the other package
+needs the libraries of a screen. Convert the frame from BGR to RGBA and pass its pixels. The same lines read a
 webcam, with `cv2.VideoCapture(0)` in place of `cv2.imread`:
 
 ```python
@@ -268,15 +275,30 @@ report = qr.scan_frame(rgba.tobytes(), width, height, profile="full")
 
 For live video, leave `profile` out: a frame then takes 80 ms at most and gets no score.
 
+**How do I read a HEIC photo, as an iPhone takes them?** Pillow opens it after `pip install pillow pillow-heif`:
+
+```python
+from PIL import Image
+from pillow_heif import register_heif_opener
+
+import qrcode_barcode_scanner as qr
+
+register_heif_opener()
+image = Image.open("photo.heic").convert("RGBA")
+report = qr.scan_frame(image.tobytes(), image.width, image.height, profile="full")
+```
+
 **How do I read a QR code from a PDF in Python?** Turn each page into an image. With
-[`pypdfium2`](https://pypi.org/project/pypdfium2/) and Pillow:
+[`pypdfium2`](https://pypi.org/project/pypdfium2/) and Pillow, from `pip install pypdfium2 pillow`:
 
 ```python
 import pypdfium2
+import qrcode_barcode_scanner as qr
 
 for page in pypdfium2.PdfDocument("invoice.pdf"):
     image = page.render(scale=3).to_pil().convert("RGBA")
     report = qr.scan_frame(image.tobytes(), image.width, image.height, profile="full")
+    print([code["content"]["text"] for code in report["detections"]])
 ```
 
 **pyzbar says that it cannot find zbar. Is it needed here?** No. [`pyzbar`](https://pypi.org/project/pyzbar/) calls the ZBar library,

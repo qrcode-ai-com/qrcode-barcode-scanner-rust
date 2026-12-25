@@ -19,7 +19,7 @@
 <p>各系统的压缩包和校验和都在<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">版本发布页面</a>（英文）。<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英文）显示上述部分软件源目前提供的版本。两篇中文教程介绍各项参数：<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/cli">用命令行读取二维码</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/cli">用命令行读取条形码</a>。</p>
 
 <h3 id="first-scan">用一张照片测试安装结果</h3>
-<p>下载的照片是一个包裹，标签上有两个码。命令末尾用 <code>jq</code> 只保留每个码的格式和文本。</p>
+<p>下载的照片是一个包裹，标签上有两个码。命令末尾用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只保留每个码的格式和文本。</p>
 <pre tabindex="0" aria-label="扫描包裹照片的命令和结果"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

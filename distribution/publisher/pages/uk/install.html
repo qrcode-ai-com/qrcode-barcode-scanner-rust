@@ -36,7 +36,7 @@ QR-кодів у командному рядку</a> і
 штрихкодів у командному рядку</a>.</p>
 
 <h3 id="first-scan">Перевірте встановлення на одному фото</h3>
-<p>Фото, яке ви завантажите, показує посилку з двома кодами на етикетці. Кінець команди з <code>jq</code>
+<p>Фото, яке ви завантажите, показує посилку з двома кодами на етикетці. Кінець команди з <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 залишає лише формат і текст кожного коду.</p>
 <pre tabindex="0" aria-label="Команди, що зчитують фото посилки, та їхній результат"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

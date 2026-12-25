@@ -33,7 +33,7 @@ commande</a>.</p>
 
 <h3 id="first-scan">Essayez l’installation sur une photo</h3>
 <p>La photo que vous téléchargez montre un colis avec deux codes sur l’étiquette. La fin de la commande, avec
-<code>jq</code>, garde seulement le format et le texte de chaque code.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, garde seulement le format et le texte de chaque code.</p>
 <pre tabindex="0" aria-label="Les commandes qui lisent la photo du colis et leur résultat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

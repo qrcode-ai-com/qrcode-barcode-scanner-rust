@@ -43,7 +43,7 @@ QRコード読み取りを、お使いのパソコンや自作のプログラム
 柚子と煎茶が入ったこの小包のラベルには、QRコードとバーコードがひとつずつ付いています。macOSまたはLinuxでは、Homebrewで`qrscan`をインストールして、写真を読み取ります（[Windowsなどほかの環境はこちら](#コマンドライン)）。
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -117,13 +117,17 @@ Debian、Ubuntu、Fedora、Arch Linux、Nix、Termux用のパッケージもあ�
 [Node.js用](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner)と、WebAssemblyで動く[ブラウザ用](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm)の2つのパッケージがあります。
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # ブラウザ
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 Node.jsで小包の写真を読み取る例です。
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 ウェブページでは、`file`が利用者の選んだファイルです。ファイルはブラウザの外に出ません。
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 エンジン本体は[crates.ioで公開しているライブラリ](https://crates.io/crates/qrcode-barcode-scanner)です。
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Dockerコンテナ

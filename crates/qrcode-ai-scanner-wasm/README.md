@@ -17,17 +17,19 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 
 ## Scan an image
 
+With `<input type="file">` in the page:
+
 ```js
 import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
 
-const scanner = await loadScanner();
+document.querySelector('input[type=file]').addEventListener('change', async ({ target }) => {
+  const scanner = await loadScanner(); // downloads the module once
+  const report = scanner.scan(await target.files[0].arrayBuffer(), { budgetMs: 0 });
 
-// file comes from <input type="file"> or from a drop
-const report = scanner.scan(await file.arrayBuffer(), { budgetMs: 0 });
-
-for (const { symbology, content } of report.detections) {
-  console.log(symbology, content.text);
-}
+  for (const { symbology, content } of report.detections) {
+    console.log(symbology, content.text);
+  }
+});
 ```
 
 Choose [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), and the
@@ -91,18 +93,27 @@ This is a whole page. Save it as `index.html`, serve the folder with any web ser
 `npx serve` or `python3 -m http.server`, and choose an image:
 
 ```html
-<input type="file" id="image" accept="image/*">
+<input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif">
 <pre id="codes"></pre>
 
 <script type="module">
-  import { loadScanner } from 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2/auto.js';
+  const image = document.querySelector('#image');
+  const codes = document.querySelector('#codes');
 
-  const scanner = await loadScanner();
-  document.querySelector('#image').addEventListener('change', async ({ target }) => {
-    const report = scanner.scan(await target.files[0].arrayBuffer(), { budgetMs: 0 });
-    document.querySelector('#codes').textContent = report.detections
-      .map(({ symbology, content }) => `${symbology} ${content.text}`)
-      .join('\n') || 'No code found';
+  image.addEventListener('change', async () => {
+    const [file] = image.files;
+    if (!file) return;
+    codes.textContent = 'Reading the image';
+    try {
+      const { loadScanner } = await import('https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2/auto.js');
+      const scanner = await loadScanner(); // downloads the module once
+      const report = scanner.scan(await file.arrayBuffer(), { budgetMs: 0 });
+      codes.textContent = report.detections
+        .map(({ symbology, content }) => `${symbology} ${content.text}`)
+        .join('\n') || 'No code found';
+    } catch (error) {
+      codes.textContent = error.message; // not an image, or the scanner did not load
+    }
   });
 </script>
 ```
@@ -179,15 +190,19 @@ Run the scanner in a module worker, with the same import:
 import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
 
 self.onmessage = async ({ data }) => {
-  const scanner = await loadScanner(); // loads once, then returns the same scanner
-  self.postMessage(scanner.scan(data));
+  try {
+    const scanner = await loadScanner(); // loads once, then returns the same scanner
+    self.postMessage({ report: scanner.scan(data) });
+  } catch (error) {
+    self.postMessage({ error: error.message }); // not an image, or the scanner did not load
+  }
 };
 ```
 
 ```js
 // page.js
 const worker = new Worker(new URL('./scan.worker.js', import.meta.url), { type: 'module' });
-worker.onmessage = ({ data: report }) => showCodes(report.detections);
+worker.onmessage = ({ data }) => (data.error ? showMessage(data.error) : showCodes(data.report.detections));
 input.onchange = async () => worker.postMessage(await input.files[0].arrayBuffer());
 ```
 
@@ -359,17 +374,26 @@ import { loadScanner } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
 
 export function CodeReader() {
   const [codes, setCodes] = useState([]);
+  const [message, setMessage] = useState('');
 
   async function read(event) {
     const [file] = event.target.files;
     if (!file) return;
-    const scanner = await loadScanner(); // downloads the module once
-    setCodes(scanner.scan(await file.arrayBuffer(), { budgetMs: 0 }).detections);
+    try {
+      const scanner = await loadScanner(); // downloads the module once
+      const { detections } = scanner.scan(await file.arrayBuffer(), { budgetMs: 0 });
+      setCodes(detections);
+      setMessage(detections.length > 0 ? '' : 'No code in this image');
+    } catch (error) {
+      setCodes([]);
+      setMessage(error.message); // not an image, or the scanner did not load
+    }
   }
 
   return (
     <>
-      <input type="file" accept="image/*" onChange={read} />
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={read} />
+      <p role="status">{message}</p>
       <ul>
         {codes.map(({ symbology, content }) => (
           <li key={symbology + content.raw}>{symbology}: {content.text}</li>
@@ -383,7 +407,7 @@ export function CodeReader() {
 In Vue or Svelte, do the same: call `loadScanner()` in the handler, not at the top of the component.
 
 **How do I read a HEIC photo, an AVIF file or an SVG?** Let the browser decode it, then pass the
-pixels. This works for every format that the browser itself can show; HEIC is one of them in Safari:
+pixels. Write `accept="image/*"` in the page, so that the visitor can choose such a file. This works for every format that the browser itself can show; HEIC is one of them in Safari:
 
 ```js
 async function scanWithCanvas(scanner, file) {

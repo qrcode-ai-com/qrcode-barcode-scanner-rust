@@ -16,7 +16,8 @@
 Flakes must be enabled in your Nix configuration.
 
 ```sh
-nix run 'github:qrcode-ai-com/qrcode-barcode-scanner-rust?dir=distribution/nix' -- --pretty photo.jpg
+curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+nix run 'github:qrcode-ai-com/qrcode-barcode-scanner-rust?dir=distribution/nix' -- --pretty market.jpg
 ```
 
 To keep the command in your profile:

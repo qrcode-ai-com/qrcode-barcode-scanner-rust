@@ -30,7 +30,7 @@ viser hvilken versjon noen av lagrene ovenfor tilbyr akkurat nå. To veiledninge
 <a href="https://qrcode-ai.com/no-NO/strekkodeleser/cli">lese strekkoder fra kommandolinjen</a>.</p>
 
 <h3 id="first-scan">Test installasjonen på ett bilde</h3>
-<p>Bildet du laster ned, viser en pakke med to koder på etiketten. Slutten av kommandoen, med <code>jq</code>,
+<p>Bildet du laster ned, viser en pakke med to koder på etiketten. Slutten av kommandoen, med <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 beholder bare formatet og teksten i hver kode.</p>
 <pre tabindex="0" aria-label="Kommandoene som leser bildet av pakken, og resultatet av dem"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

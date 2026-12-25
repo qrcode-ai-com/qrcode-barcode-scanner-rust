@@ -84,11 +84,12 @@ For each runtime you use:
 4. Rebuild your lockfiles, and clear CI caches that hold the previous package.
 5. Run one scan and check that the report's `versions.scanner` is `"0.11.0"`.
 
-The commands that remove the previous packages:
+The commands that remove the previous packages: the Rust library of your project, the installed `qrscan` 0.10.x, then
+the npm and Python packages.
 
 ```bash
-cargo remove qrcode-ai-scanner              # the Rust library, in your project
-cargo uninstall qrcode-ai-scanner-cli       # the installed qrscan 0.10.x
+cargo remove qrcode-ai-scanner
+cargo uninstall qrcode-ai-scanner-cli
 npm uninstall @supernovae-st/qrcode-ai-scanner @supernovae-st/qrcode-ai-scanner-wasm
 python -m pip uninstall qrcode-ai-scanner
 ```

@@ -28,7 +28,7 @@ repository. Due guide in italiano spiegano le opzioni: <a href="https://qrcode-a
 
 <h3 id="first-scan">Prova l’installazione con una foto</h3>
 <p>La foto da scaricare mostra un pacco con due codici sull’etichetta.
-La fine del comando usa <code>jq</code> per tenere
+La fine del comando usa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> per tenere
 solo il formato e il testo di ognuno.</p>
 <pre tabindex="0" aria-label="Comandi che scansionano la foto del pacco e il loro risultato"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/it/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

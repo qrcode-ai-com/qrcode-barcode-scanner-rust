@@ -29,7 +29,7 @@ comandos</a> y <a href="https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/cl
 <h3 id="first-scan">Comprueba la instalación con una foto</h3>
 <p>La foto que descargas muestra un paquete con dos códigos en la etiqueta.
 El final del comando usa
-<code>jq</code> para dejar solo el formato y el texto de cada uno.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> para dejar solo el formato y el texto de cada uno.</p>
 <pre tabindex="0" aria-label="Comandos que escanean la foto del paquete, y su resultado"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/es/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

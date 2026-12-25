@@ -31,7 +31,7 @@ polsku: <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/cli">kody QR w
 poleceń</a>.</p>
 
 <h3 id="first-scan">Sprawdź instalację na zdjęciu</h3>
-<p>Pobierane zdjęcie przedstawia paczkę z dwoma kodami na etykiecie. Końcówka polecenia używa <code>jq</code>,
+<p>Pobierane zdjęcie przedstawia paczkę z dwoma kodami na etykiecie. Końcówka polecenia używa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 żeby zostawić tylko format i tekst każdego z nich.</p>
 <pre tabindex="0" aria-label="Polecenia skanujące zdjęcie paczki i ich wynik"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

@@ -30,7 +30,7 @@ cho biết phiên bản hiện có trong một số kho nói trên. Hai hướng
 <a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/cli">đọc mã vạch bằng dòng lệnh</a>.</p>
 
 <h3 id="first-scan">Kiểm tra bằng một bức ảnh</h3>
-<p>Ảnh tải về chụp một gói hàng có hai mã trên nhãn. Phần cuối của lệnh dùng <code>jq</code> để chỉ giữ lại
+<p>Ảnh tải về chụp một gói hàng có hai mã trên nhãn. Phần cuối của lệnh dùng <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> để chỉ giữ lại
 định dạng và nội dung của từng mã.</p>
 <pre tabindex="0" aria-label="Các lệnh quét ảnh gói hàng và kết quả"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

@@ -29,7 +29,7 @@
 ו<a href="https://qrcode-ai.com/he-IL/sorek-barkod/cli">קריאת ברקודים משורת הפקודה</a>.</p>
 
 <h3 id="first-scan">בודקים את ההתקנה על תמונה אחת</h3>
-<p>התמונה שתורידו מראה חבילה עם שני קודים בתווית. סוף הפקודה, עם <code>jq</code>, משאיר רק את הסוג והטקסט של
+<p>התמונה שתורידו מראה חבילה עם שני קודים בתווית. סוף הפקודה, עם <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, משאיר רק את הסוג והטקסט של
 כל קוד.</p>
 <pre tabindex="0" aria-label="הפקודות שקוראות את תמונת החבילה, והתוצאה שלהן"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

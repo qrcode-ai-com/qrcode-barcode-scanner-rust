@@ -18,7 +18,7 @@ cargo install qrcode-barcode-scanner-cli --locked
 Without Rust, use Homebrew on macOS and Linux, or Scoop on Windows:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 ```
 
 ```powershell
@@ -41,10 +41,11 @@ The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and 
 ["code128","STOCK-4827"]
 ```
 
-Without `jq`, `qrscan label.jpg` prints the whole report. It accepts PNG, JPEG, WebP and GIF files.
+[`jq`](https://jqlang.org/download/) is a separate program that picks two fields of the report. Without it, `qrscan --pretty label.jpg`
+prints each code for a person to read, and `qrscan label.jpg` prints the whole report. The image can be a PNG, JPEG, WebP or GIF file.
 
 A stranger may have written the text of a code, and it can hold sequences that change your terminal. `jq -a` shows them
-escaped, and so does `qrscan --pretty`. Keep `jq -r`, which prints the text as it is, for a file or another program.
+escaped, and accents too, as `\u00e9`. `qrscan --pretty` escapes them and shows accents as they are. Keep `jq -r`, which prints the text as it is, for a file or another program.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -178,7 +179,7 @@ result is then not final. Run it again with a larger `--budget-ms`, or with `0`.
 | Message | Why | What to do |
 |---|---|---|
 | `command not found` | Cargo's `bin` folder is not on your `PATH` | Add `$HOME/.cargo/bin` to `PATH`, then open a new terminal |
-| `unsupported or corrupt image … [QRS-001]` | The file is a PDF, a HEIC photo, or a web page saved as `.png` | Convert it first. For a PDF: `pdftoppm -r 200 -png file.pdf page` |
+| `unsupported or corrupt image … [QRS-001]` | The file is a PDF, a HEIC photo, or a web page saved as `.png` | Convert it first. For a PDF: `pdftoppm -r 200 -png file.pdf page`. For a HEIC photo on a Mac: `sips -s format jpeg photo.heic --out photo.jpg`; on Debian and Ubuntu: `heif-convert photo.heic photo.jpg`, from the packages `libheif-examples` and `libheif-plugin-libde265` |
 | `cannot read label.jpg: No such file or directory` | The path is wrong, or the download failed | Check the file with `ls -l label.jpg` |
 | ``unknown symbology `qrcode` … [QRS-006]`` | `--formats` takes the names a report uses | Write `qr_code`. The message lists every name |
 | Exit `1` on an image where you see a code | The time limit ended first, or the code is too small, blurred or cropped | Add `--budget-ms 0`, then try a larger or closer picture |

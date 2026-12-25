@@ -33,7 +33,7 @@ příkazového řádku</a> a
 čárových kódů z příkazového řádku</a>.</p>
 
 <h3 id="first-scan">Vyzkoušejte instalaci na jedné fotce</h3>
-<p>Fotka, kterou stáhnete, ukazuje balík se dvěma kódy na štítku. Konec příkazu s nástrojem <code>jq</code>
+<p>Fotka, kterou stáhnete, ukazuje balík se dvěma kódy na štítku. Konec příkazu s nástrojem <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 nechá jen formát a text každého kódu.</p>
 <pre tabindex="0" aria-label="Příkazy, které přečtou fotku balíku, a jejich výsledek"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

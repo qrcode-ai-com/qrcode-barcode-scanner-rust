@@ -31,7 +31,7 @@ och <a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/cli">läsa streck
 kommandoraden</a>.</p>
 
 <h3 id="first-scan">Testa installationen med ett foto</h3>
-<p>Fotot som hämtas visar ett paket med två koder på etiketten. Slutet av kommandot använder <code>jq</code>
+<p>Fotot som hämtas visar ett paket med två koder på etiketten. Slutet av kommandot använder <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 för att bara behålla varje kods format och text.</p>
 <pre tabindex="0" aria-label="Kommandona som skannar fotot av paketet, och resultatet"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'

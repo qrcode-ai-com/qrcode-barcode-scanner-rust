@@ -32,7 +32,7 @@ comandos</a>.</p>
 
 <h3 id="first-scan">Teste a instalação com uma fotografia</h3>
 <p>A fotografia que vai transferir mostra uma encomenda com dois códigos na etiqueta. O fim do comando, com
-<code>jq</code>, deixa apenas o formato e o texto de cada código.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, deixa apenas o formato e o texto de cada código.</p>
 <pre tabindex="0" aria-label="Os comandos que leem a fotografia da encomenda e o respetivo resultado"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

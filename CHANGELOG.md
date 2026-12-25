@@ -48,6 +48,19 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   of the file. The specification named BT.601 for both. No code changed.
 - **The notebooks try a download again.** A sample picture that a busy server
   refuses is asked a second and a third time, in the eight notebooks.
+- **The first commands of each page work in an empty folder.** The pages of Rust,
+  .NET, Go, PHP, Flutter and Python name the project or the virtual environment to
+  make first, the packages an example needs and the file a program goes in. Go and
+  PHP show how a Linux server takes `qrscan` from the release. No command carries a
+  comment any more: the shell of a Mac handed it to `npm`, `pip` or `cargo`, which
+  refused it. A check keeps it so.
+- **The browser examples answer when no code is read.** They wait for the module if a
+  visitor chooses a picture first, and show the message of a file the scanner refuses.
+- **The Deno example runs on the day of a release.** Deno waits 24 hours before it takes
+  a new version, and the example named that version: it now uses the one that
+  `deno add` picked.
+- **The pages say how to read a photo of an iPhone.** Node.js, Python and the command
+  line each name the tool that turns a HEIC file into one the scanner opens.
 
 ### Fixed
 

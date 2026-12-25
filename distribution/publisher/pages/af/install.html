@@ -31,7 +31,7 @@ strepieskodes vanaf die opdragreël</a>.</p>
 
 <h3 id="first-scan">Toets die installasie op een foto</h3>
 <p>Die foto wat jy aflaai, wys ’n pakkie met twee kodes op die etiket. Die einde van die opdrag, met
-<code>jq</code>, hou net elke kode se formaat en teks.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, hou net elke kode se formaat en teks.</p>
 <pre tabindex="0" aria-label="Die opdragte wat die foto van die pakkie lees, en die resultaat daarvan"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

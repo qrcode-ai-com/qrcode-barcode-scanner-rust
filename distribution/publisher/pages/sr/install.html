@@ -32,7 +32,7 @@ linije</a>.</p>
 
 <h3 id="first-scan">Isprobajte instalaciju na jednoj fotografiji</h3>
 <p>Fotografija koju preuzimate prikazuje paket sa dva koda na nalepnici. Kraj komande, sa alatkom
-<code>jq</code>, ostavlja samo format i tekst svakog koda.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, ostavlja samo format i tekst svakog koda.</p>
 <pre tabindex="0" aria-label="Komande koje čitaju fotografiju paketa i njihov rezultat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

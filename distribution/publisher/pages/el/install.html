@@ -37,7 +37,7 @@ scanner</a>.</p>
 
 <h3 id="first-scan">Δοκιμάστε την εγκατάσταση με μία φωτογραφία</h3>
 <p>Η φωτογραφία που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Το τέλος της εντολής, με το
-<code>jq</code>, κρατά μόνο τη μορφή και το κείμενο κάθε κωδικού.</p>
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, κρατά μόνο τη μορφή και το κείμενο κάθε κωδικού.</p>
 <pre tabindex="0" aria-label="Οι εντολές που διαβάζουν τη φωτογραφία του δέματος και το αποτέλεσμά τους"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

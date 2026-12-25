@@ -30,7 +30,7 @@ Anleitungen erklären die Optionen: <a href="https://qrcode-ai.com/de-DE/qr-code
 <h3 id="first-scan">Mit einem Foto testen</h3>
 <p>Das Foto zum Herunterladen zeigt ein Paket mit zwei Codes auf dem Etikett.
 Der letzte Teil des Befehls behält
-mit <code>jq</code> nur das Format und den Text.</p>
+mit <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> nur das Format und den Text.</p>
 <pre tabindex="0" aria-label="Befehle, die das Foto des Pakets scannen, und ihr Ergebnis"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/de/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 

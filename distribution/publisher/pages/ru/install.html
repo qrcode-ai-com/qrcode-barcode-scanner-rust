@@ -36,7 +36,7 @@ QR-кода из командной строки</a> и
 штрихкода из командной строки</a>.</p>
 
 <h3 id="first-scan">Проверьте установку на фотографии</h3>
-<p>На скачанной фотографии посылка с двумя кодами на этикетке. В конце команды <code>jq</code> оставляет
+<p>На скачанной фотографии посылка с двумя кодами на этикетке. В конце команды <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> оставляет
 только формат и текст каждого из них.</p>
 <pre tabindex="0" aria-label="Команды, которые сканируют фото посылки, и их результат"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
