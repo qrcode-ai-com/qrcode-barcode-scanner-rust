@@ -21,8 +21,14 @@ LANGUAGES = (('en', 'English', None), ('fr', 'Français', 'fr-FR'), ('de', 'Deut
 FRONT_PAGE = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust'
 
 
-def language_line():
-    """One paragraph of Markdown links to the front page in its most read languages, for a page in English."""
-    listed = [f'[{name}]({FRONT_PAGE}/blob/main/docs/readme/README.{code}.md)' for code, name, _ in LANGUAGES[1:LINE]]
+# The languages of that line whose own name is written in Chinese, Japanese or Korean characters.
+IN_ENGLISH = {'ja': 'Japanese', 'ko': 'Korean', 'zh-CN': 'Simplified Chinese'}
+
+
+def language_line(in_english=False):
+    """One paragraph of Markdown links to the front page in its most read languages, for a page in English.
+    IN_ENGLISH names those three in English, for a marketplace that refuses their characters in an English page."""
+    listed = [f'[{IN_ENGLISH.get(code, name) if in_english else name}]({FRONT_PAGE}/blob/main/docs/readme/README.{code}.md)'
+              for code, name, _ in LANGUAGES[1:LINE]]
     return ('**The scanner in your language:** ' + ' · '.join(listed)
             + f' · [{len(LANGUAGES) - LINE} more]({FRONT_PAGE}#readme)')

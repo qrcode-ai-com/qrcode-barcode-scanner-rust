@@ -60,10 +60,13 @@ SHOWN_ALONE = ('crates/', 'bindings/', 'integrations/', 'distribution/docker/', 
                'distribution/mcpb/', 'distribution/jsr/', 'distribution/npm/', 'distribution/wasmer/',
                'distribution/glama/', 'distribution/artifacthub/')
 NOT_THE_SCANNER = ('crates/qrcode-ai-gs1/',)
+# The check of the Dify Marketplace refuses a README.md that holds a Chinese or Japanese character, the name
+# of a language included: this page names those languages in English.
+NAMED_IN_ENGLISH = {'integrations/dify/README.md'}
 
 
 def languages_of(path):
-    return (language_line() if path.startswith(SHOWN_ALONE) and not path.startswith(NOT_THE_SCANNER)
+    return (language_line(path in NAMED_IN_ENGLISH) if path.startswith(SHOWN_ALONE) and not path.startswith(NOT_THE_SCANNER)
             and '/example' not in path else '')
 
 

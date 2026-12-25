@@ -19,6 +19,8 @@ from conftest import CODE128, PLUGIN_ROOT, QR
 PROFILES = ("fast", "frame", "full")
 # Dify's languages beside English, and the language folder of qrcode-ai.com each page links to.
 LANGUAGES = {"zh_Hans": "zh-CN", "ja_JP": "ja-JP", "pt_BR": "pt-BR"}
+# The Marketplace's own check: the English page holds no character of these scripts.
+CJK = re.compile("[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff]")
 ANSWER = re.compile(r"^Found \d+ codes?\. .+$", re.MULTILINE)
 # The plugin daemon's rules (pkg/entities/plugin_entities/plugin_declaration.go, manifest_entities/tags.go).
 DAEMON_NAME = re.compile(r"^[a-z0-9_-]{1,128}$")
@@ -235,3 +237,8 @@ def test_the_acceptance_reports_are_written_through_invoke(tool, files, mixed_im
     for profile in PROFILES:
         report = invoke(tool, image=as_file(url), profile=profile, budget_ms=0)["json"][0]
         (pathlib.Path(out_dir) / f"{profile}.json").write_text(json.dumps(report), encoding="utf-8")
+
+
+def test_the_english_page_holds_no_chinese_japanese_or_korean_character():
+    found = CJK.findall((PLUGIN_ROOT / "README.md").read_text(encoding="utf-8"))
+    assert not found, f"the Marketplace refuses the package: {found}"
