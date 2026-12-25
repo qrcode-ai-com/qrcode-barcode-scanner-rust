@@ -103,11 +103,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   follows its modules one by one from the three corner patterns, by the edges
   around each. Where the three patterns do not stand as those of a flat code
   do, the timing patterns between them lead from one to the others. A read
-  found so must keep a part of the error correction
-  unspent, like any read that stands alone. A code that reads flat, with
-  either engine, is not followed. It is published without `corners`, which frame a flat grid:
-  `occurrences` says where it is. The stress tests of a score follow no
-  surface, so a score keeps its meaning.
+  found so must keep a part of the error correction unspent, like any read
+  that stands alone. A code that reads flat, with either engine, is not
+  followed, unless rxing's read of it leaves no such part and is refused. A
+  code read so has no `corners`, which frame a flat grid: `occurrences` says
+  where it is. The stress tests of a score follow no surface, so a score
+  keeps its meaning, and neither do the deep attempts of the full profile.
 
 ### Fixed
 

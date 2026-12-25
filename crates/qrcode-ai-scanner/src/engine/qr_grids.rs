@@ -261,6 +261,15 @@ impl Left<'_> {
         self.work.cut
     }
 
+    /// Whether a pattern that no flat grid read lies in the code with these
+    /// corners.
+    pub(super) fn holds(&self, code: &[super::Point; 4]) -> bool {
+        let groups = self.unread.iter().flat_map(|(group, _)| group);
+        groups
+            .chain(&self.stones)
+            .any(|stone| is_within(code, stone.center))
+    }
+
     /// Shows `each` the codes that are not flat: the grids that did not read,
     /// their modules followed one by one ([`Surface`]), then those that the
     /// timing patterns of the patterns no grid took lead to ([`led`]). They

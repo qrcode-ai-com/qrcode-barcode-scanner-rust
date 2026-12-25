@@ -758,14 +758,21 @@ mod tests {
     }
 
     fn code_of(version: i16, level: qrcode::EcLevel) -> Code {
-        let text = format!("bent, version {version}").into_bytes();
+        code_saying(
+            format!("bent, version {version}").as_bytes(),
+            version,
+            level,
+        )
+    }
+
+    fn code_saying(text: &[u8], version: i16, level: qrcode::EcLevel) -> Code {
         let version = qrcode::Version::Normal(version);
-        let code = qrcode::QrCode::with_version(&text, version, level).unwrap();
+        let code = qrcode::QrCode::with_version(text, version, level).unwrap();
         let dark = |&color: &qrcode::Color| color == qrcode::Color::Dark;
         Code {
             size: code.width(),
             dark: code.to_colors().iter().map(dark).collect(),
-            text,
+            text: text.to_vec(),
         }
     }
 
@@ -1043,6 +1050,45 @@ mod tests {
             by_rxing += usize::from(!ours);
         }
         assert_eq!((by_rxing, cases.len()), (3, 28));
+    }
+
+    /// But a bent code is followed when what rxing read of it spends the
+    /// correction, which a scan does not publish: with each module at its
+    /// place, it reads inside the reserve. Counted, not timed.
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_bent_code_whose_other_read_is_refused_is_followed() {
+        use crate::engine::{FormatFilter, decode_filtered};
+        use crate::report::{EngineKind, Symbology};
+        use crate::rescue::Margin;
+        let bottle = |arc, fall| Bend::Bottle { arc, fall };
+        for (version, level, bend) in [
+            (1, qrcode::EcLevel::L, bottle(1.6, 0.2)),
+            (1, qrcode::EcLevel::M, bottle(0.6, 0.6)),
+            (2, qrcode::EcLevel::L, bottle(1.2, 0.2)),
+        ] {
+            let code = code_saying(b"bent page", version, level);
+            let (light, width, height) = bend.page(&code, 6.0).light();
+            let luma = crate::input::LumaImage::new(light.clone(), width, height);
+            FOLLOWED.set(0);
+            let pass = decode_filtered(&luma, FormatFilter::Only(Symbology::QrCode));
+            assert_eq!(FOLLOWED.get(), 1, "version {version}, {level:?}");
+            let [other, ours] = &pass.detections[..] else {
+                panic!("version {version}, {level:?}: {:?}", pass.detections);
+            };
+            assert_eq!(
+                (other.engine, other.margin),
+                (EngineKind::Rxing, Margin::Known(-1))
+            );
+            assert_eq!(ours.engine, EngineKind::Rqrr);
+            assert!(ours.margin.within_reserve());
+            assert_eq!((&other.raw, &ours.raw), (&code.text, &code.text));
+            // so the scan publishes it, with what both readers read
+            let input = crate::ImageInput::luma8(&light, width, height);
+            let report = crate::Scanner::default().scan(input).unwrap();
+            assert_eq!(report.detections.len(), 1);
+            assert_eq!(report.detections[0].content.raw, code.text);
+        }
     }
 
     /// The modules of a version 1 at level L with `wrong` wrong codewords:

@@ -152,8 +152,17 @@ pub(crate) fn locate_spending(
     hint: &LocateHint,
     payload: &[u8],
 ) -> (Located, Spent) {
+    locate_in(&Binarized::of(img), hint, payload)
+}
+
+/// [`locate_spending`] in an image several reads share.
+pub(crate) fn locate_in(
+    black: &Binarized<'_>,
+    hint: &LocateHint,
+    payload: &[u8],
+) -> (Located, Spent) {
     let mut spent = Spent::default();
-    let black = Binarized::of(img);
+    let img = black.img;
     let versions: Vec<u8> = hint
         .versions
         .clone()
@@ -173,7 +182,7 @@ pub(crate) fn locate_spending(
     for pass in passes {
         for mirrored in [false, true] {
             for &version in &versions {
-                let Some(grid) = Grid::new(img, &black, hint, version, pass, mirrored) else {
+                let Some(grid) = Grid::new(img, black, hint, version, pass, mirrored) else {
                     continue;
                 };
                 if spent.format_probes >= MAX_PROBES {
@@ -246,16 +255,16 @@ enum Pass {
     },
 }
 
-/// The attempt image binarized as rxing binarizes it — computed at most once
-/// per call, and only when a pass needs it.
-struct Binarized<'a> {
+/// The attempt image binarized as rxing binarizes it — computed at most
+/// once, and only when a pass needs it.
+pub(crate) struct Binarized<'a> {
     img: &'a LumaImage,
     #[cfg(feature = "engine-rxing")]
     matrix: std::cell::OnceCell<Option<rxing::common::BitMatrix>>,
 }
 
 impl<'a> Binarized<'a> {
-    fn of(img: &'a LumaImage) -> Self {
+    pub(crate) fn of(img: &'a LumaImage) -> Self {
         Self {
             img,
             #[cfg(feature = "engine-rxing")]

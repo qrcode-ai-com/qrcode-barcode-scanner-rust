@@ -660,11 +660,7 @@ fn decode_lying(
     // goes without
     #[cfg(feature = "engine-qr-grid")]
     if let Some(left) = left_over.filter(|_| !outcome.cut) {
-        let others = outcome
-            .detections
-            .iter()
-            .filter(|read| read.engine == EngineKind::Rxing && read.symbology == Symbology::QrCode);
-        let read: Vec<[Point; 4]> = others.filter_map(|read| read.location).collect();
+        let read = standing(luma, &mut outcome.detections, &left);
         let found = run_engine(&mut outcome.panics, || {
             qr_grid_engine::read_bent(left, &read)
         });
@@ -675,6 +671,50 @@ fn decode_lying(
     }
 
     outcome
+}
+
+/// The reads of rxing's that one pass asks about, at most ([`standing`]).
+#[cfg(feature = "engine-qr-grid")]
+const MOST_ASKED: usize = 16;
+
+/// Where the QR Codes lie that rxing read, among those with a pattern `left`:
+/// what the look for the codes on surfaces that are not flat leaves aside. A
+/// code whose read spends the Annex B reserve is not one of them. The walk
+/// refuses that read ([`crate::rescue::Margin`], 07-pipeline § Acceptance),
+/// and one of the same code with its modules at their places may keep the
+/// reserve. The margin is the one the walk would measure; it stays with the
+/// read, and the walk measures none of zero or more again.
+#[cfg(feature = "engine-qr-grid")]
+fn standing(
+    luma: &LumaImage,
+    reads: &mut [RawDetection],
+    left: &qr_grids::Left<'_>,
+) -> Vec<[Point; 4]> {
+    let plane = locate::Binarized::of(luma);
+    let mut standing = Vec::new();
+    let mut asked = 0;
+    for read in reads {
+        if read.engine != EngineKind::Rxing || read.symbology != Symbology::QrCode {
+            continue;
+        }
+        let Some(code) = read.location.filter(|code| left.holds(code)) else {
+            continue;
+        };
+        if asked < MOST_ASKED
+            && let Some(hint) = read.locate.as_ref().and_then(LocateHint::for_margin)
+        {
+            asked += 1;
+            let located = run_isolated(|| locate::locate_in(&plane, &hint, &read.raw).0);
+            if let Some(Located::Parsed { margin, .. }) = located {
+                read.margin = crate::rescue::Margin::Known(margin);
+                if margin < 0 {
+                    continue;
+                }
+            }
+        }
+        standing.push(code);
+    }
+    standing
 }
 
 /// What one reader answered a probe ([`probe`]).

@@ -158,20 +158,23 @@ Normative properties:
      read and no refusal: it is an input of S5, as sampled, when its format
      information decodes there.
 
-     Outside S4, score cells and probes, and once both engines have read the
-     image, a grid that gave no read with a correction margin of zero or
-     more (§ Acceptance) and no refusal is sampled once more, as a surface
-     that is not flat bends it, unless one of its finder patterns lies in
-     a QR Code that rxing read there: from the three finder patterns
-     outward, each module is put beside the ones already placed and moved
-     to where the edges around it lie on the lines between modules,
-     whatever the modules say. Then the finder patterns no grid took,
-     outside those codes too, are tried as the first of a code: the timing
-     patterns beside it and below it are followed the same way, and when
-     each ends at another of these patterns, as many modules away, the
-     grid of the three is sampled so. A grid sampled so is a read when it
-     parses with a correction margin of zero or more, and nothing
-     otherwise, neither a refusal nor an input of S5;
+     Outside S4, score cells and probes, and once both engines have read
+     the image, a grid that gave no read with a correction margin of
+     zero or more (§ Acceptance) and no refusal is sampled once more, as
+     a surface that is not flat bends it, unless one of its finder
+     patterns lies in a QR Code that rxing read there. A read of rxing's
+     whose margin is negative, which the acceptance refuses, does not
+     count for that: the margin is asked then, as the re-read below
+     measures it, of at most 16 reads of the pass. From the three finder
+     patterns outward, each module is put beside the ones already placed
+     and moved to where the edges around it lie on the lines between
+     modules, whatever the modules say. Then the finder patterns no grid
+     took, outside those codes too, are tried as the first of a code:
+     the timing patterns beside it and below it are followed the same
+     way, and when each ends at another of these patterns, as many
+     modules away, the grid of the three is sampled so. A grid sampled
+     so is a read when it parses with a correction margin of zero or
+     more, and nothing otherwise, neither a refusal nor an input of S5;
    - the codewords of `rxing`'s ZXing-lineage reader, which runs only when
      its zxing-cpp-port reader finds nothing, accepted only when the
      byte-mode segments equal the reader's own;
@@ -225,7 +228,9 @@ Normative properties:
    per content in a walk and once more in its small copy (property 9),
    within the 16 re-reads per scan. Such a re-read
    changes nothing else of the read; a re-read that locates a read records
-   the margin of the word it read.
+   the margin of the word it read. A margin of zero or more that the look
+   for bent codes asked for (above) is not measured again, and is none of
+   the 16.
    - The scanner samples the attempt image at the four outer symbol
      corners the engine reports. Candidates are versions 1–40 in both
      orientations, through three sampler passes
