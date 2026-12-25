@@ -1,5 +1,5 @@
 ---
-english: fbbf69c1a94a
+english: 36c5ba4613b9
 myst:
   html_meta:
     description: Tutti i campi del rapporto di lettura in Python. Codici trovati, testo esatto e byte, significato, posizione, voto, consigli, passaggi e versioni, con valori reali.
@@ -82,7 +82,7 @@ code128
 | `content.text` | il testo del codice |
 | `content.raw` | i byte dietro il testo, in base64. Usali quando `charset` vale `unknown` |
 | `payload` | il significato del testo: il suo tipo, `kind`, e campi come `url`, `ssid` o `gtin` |
-| `occurrences` | dove si trova ogni copia stampata, in pixel dell’immagine originale |
+| `occurrences` | dove si trova ogni copia stampata, in pixel dell’immagine originale, e in un’immagine a colori il suo `red_ratio`: la luce rossa della parte scura divisa per quella della parte chiara, `0.0` per il nero su bianco |
 | `meta` | per un QR code, la versione, il livello di correzione degli errori e la maschera |
 
 Per ritrovare i byte originali, decodifica `raw`:
