@@ -286,6 +286,66 @@ pub(crate) struct EngineOutcome {
     /// The scan ended before the pass did ([`Ends`]): what it did not read
     /// is unknown, not absent.
     pub cut: bool,
+    /// What the pass leaves to look at again, when it looked for bent codes
+    /// too and was not cut.
+    pub unread: Option<Unread>,
+}
+
+/// The finder patterns that an image shows and no code read in it holds: they
+/// say that the light may hide a code there ([`look_again`]).
+#[derive(Debug, Clone)]
+#[cfg_attr(
+    not(feature = "engine-qr-grid"),
+    allow(dead_code, reason = "only the scanner's own reader finds them")
+)]
+pub(crate) struct Unread {
+    /// Their middles, never none of them.
+    patterns: Vec<(i32, i32)>,
+    /// The pixels that may still be looked at for them.
+    work: u64,
+}
+
+impl Unread {
+    /// These, for a walk's tests.
+    #[cfg(test)]
+    pub(crate) fn at(patterns: &[(i32, i32)], work: u64) -> Self {
+        Self {
+            patterns: patterns.to_vec(),
+            work,
+        }
+    }
+
+    /// How many there are.
+    pub(crate) fn patterns(&self) -> usize {
+        self.patterns.len()
+    }
+
+    /// Whether one lies outside the codes with the corners `read`.
+    #[cfg(feature = "engine-qr-grid")]
+    pub(crate) fn is_outside(&self, read: &[[Point; 4]]) -> bool {
+        let mut patterns = self.patterns.iter();
+        patterns.any(|&(x, y)| !qr_grids::is_read(read, qr_grids::Point { x, y }))
+    }
+}
+
+/// A second look at an image that a pass left with patterns `unread`: the
+/// codes that the light hid from it ([`qr_grid_engine::read_near`]), outside
+/// those with the corners `read`, until `ends` ends the scan. It is the price
+/// of a second pass, so the walk takes it last, in the time that is left.
+#[cfg(feature = "engine-qr-grid")]
+pub(crate) fn look_again(
+    luma: &LumaImage,
+    unread: &Unread,
+    read: &[[Point; 4]],
+    ends: Ends<'_>,
+) -> EngineOutcome {
+    let mut outcome = EngineOutcome::default();
+    let near = || qr_grid_engine::read_near(luma, unread.work, read, ends);
+    if let Some((found, cut)) = run_engine(&mut outcome.panics, near) {
+        outcome.detections = found;
+        outcome.cut = cut;
+    }
+    outcome
 }
 
 /// What ends a pass before its end: the walks of rxing's between two of their
@@ -664,9 +724,15 @@ fn decode_lying(
         let found = run_engine(&mut outcome.panics, || {
             qr_grid_engine::read_bent(left, &read)
         });
-        if let Some((found, cut)) = found {
+        if let Some((found, rest)) = found {
             outcome.detections.extend(found);
-            outcome.cut |= cut;
+            outcome.cut |= rest.cut;
+            let unread = Unread {
+                work: rest.work(),
+                patterns: rest.patterns.iter().map(|at| (at.x, at.y)).collect(),
+            };
+            let is_some = !rest.cut && !unread.patterns.is_empty() && unread.work > 0;
+            outcome.unread = is_some.then_some(unread);
         }
     }
 

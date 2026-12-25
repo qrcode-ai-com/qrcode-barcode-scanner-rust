@@ -628,7 +628,7 @@ export interface PipelineTrace {
    * Crashes of a decoding engine that the scanner caught. The scan went on without that attempt.
    */
   engine_panics: number;
-  /** Wall-clock milliseconds of the ladder walk(s) only. */
+  /** Wall-clock milliseconds of the ladder walk(s) and of the second look at an image that a scan may take last. */
   total_ms: number;
   /** true: the budget cut planned work (partial). false: final. Absent before score_contract 5 (unknown); test === false. */
   budget_exhausted?: boolean;

@@ -668,6 +668,17 @@ impl ReadStore {
         })
     }
 
+    /// Where the QR-family reads that the acceptance admits lie, in original
+    /// image space: the patterns there are explained.
+    #[cfg(feature = "engine-qr-grid")]
+    pub(crate) fn qr_places(&self) -> Vec<[Point; 4]> {
+        let accepted = self.accepted().into_iter();
+        accepted
+            .filter(|read| read.symbology.is_qr_family())
+            .filter_map(|read| read.location)
+            .collect()
+    }
+
     /// Whether refused streams past every record closed the walk: its
     /// unparsed QR Code reads up to then are withheld for want of records,
     /// not refused (saturation of the reads).

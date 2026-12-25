@@ -955,6 +955,54 @@ pub(crate) mod test_symbols {
             })
             .collect()
     }
+
+    /// The pixels a module of the codes below, and what they leave around.
+    pub(crate) const MODULE: usize = 5;
+    pub(crate) const PAPER: usize = 4 * MODULE;
+
+    /// Codes side by side, 60 grey levels darker than their paper, in the
+    /// shade but for a lamp to the right of each `lit` one, as high as its
+    /// first corner patterns: its light says that the paper beside it is dark.
+    pub(crate) fn shaded(codes: &[(&[qrcode::Color], bool)]) -> LumaImage {
+        inked(codes, 30)
+    }
+
+    /// [`shaded`], the ink of so many grey levels on paper of 90.
+    pub(crate) fn inked(codes: &[(&[qrcode::Color], bool)], ink: u8) -> LumaImage {
+        let sides: Vec<usize> = codes.iter().map(|(code, _)| code.len().isqrt()).collect();
+        let lamp = 60;
+        let widths = sides.iter().map(|side| side * MODULE + 2 * PAPER + lamp);
+        let width: usize = widths.sum();
+        let height = sides.iter().max().unwrap() * MODULE + 2 * PAPER;
+        let mut data = vec![90; width * height];
+        let mut from = PAPER;
+        for (&(code, lit), side) in codes.iter().zip(sides) {
+            for y in 0..height {
+                for x in 0..side * MODULE + PAPER + lamp {
+                    let pixel = &mut data[y * width + from + x];
+                    let (row, column) = (y.wrapping_sub(PAPER) / MODULE, x / MODULE);
+                    if row < side && column < side {
+                        *pixel = [90, ink]
+                            [usize::from(code[row * side + column] == qrcode::Color::Dark)];
+                    } else if lit && x >= side * MODULE + PAPER && y < PAPER + 8 * MODULE {
+                        *pixel = 255;
+                    }
+                }
+            }
+            from += side * MODULE + 2 * PAPER + lamp;
+        }
+        LumaImage::new(
+            data,
+            u32::try_from(width).unwrap(),
+            u32::try_from(height).unwrap(),
+        )
+    }
+
+    pub(crate) fn code_of(text: &[u8], version: i16) -> Vec<qrcode::Color> {
+        let (version, level) = (qrcode::Version::Normal(version), qrcode::EcLevel::M);
+        let code = qrcode::QrCode::with_version(text, version, level).unwrap();
+        code.into_colors()
+    }
 }
 
 #[cfg(all(test, feature = "engine-qr-grid"))]

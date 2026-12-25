@@ -60,8 +60,9 @@ reads can read after both, and far more of its cells read after a close,
 which fills the gaps between the dots.
 A cell passes when any image of its class reads under any reader of the
 symbology, and the first read ends it. The reader of QR grids follows no
-curved surface there (07-pipeline.md property 6): a cell asks how far the
-symbol is from being lost to a reader of flat grids. The passes are tried cheapest
+curved surface there and takes no second look (07-pipeline.md property 6):
+a cell asks how far the symbol is from being lost to a reader of flat grids
+in even light. The passes are tried cheapest
 expected first, from the wall time of the judgment's earlier passes: that
 order decides what a judgment costs, never a verdict. A pass on a plane
 of the same width and height, byte for byte equal to one the judgment

@@ -177,7 +177,28 @@ Normative properties:
      stand less than three pixels a module apart, along the row and down
      the column alike. A grid sampled so is a read when it parses with a
      correction margin of zero or more, and nothing otherwise, neither a
-     refusal nor an input of S5;
+     refusal nor an input of S5.
+
+     A finder pattern left then, in no QR Code read there, says that the
+     light may hide a code from the threshold, which holds a pixel to the
+     mean of an eighth of its row on either side. A walk that goes on past
+     the direct stage (`enhance` or `deep` on: `full` and `fast`) keeps
+     one such image: the one with the most of these patterns, then the one
+     with the most pixels, then the first. The `frame` profile keeps none:
+     the next picture of a camera is its second look. The last thing a
+     scan does, after the walks, the score and the envelope, is a second
+     look at it, when one of its patterns still lies in no QR-family
+     symbol read. A pixel is dark there under 95 % of the mean of the
+     square of 21 pixels a side around it, or of the part of that square
+     inside the image, and the grids of that bitmap are found and sampled
+     as above, flat ones first, past the patterns that lie in those
+     symbols. They are reads and no refusals under the same rule as the
+     grids of a bent surface, and are published after the reads of the
+     walk, the QR family first as ever: only a scan whose first detection
+     becomes another one is scored then, or again. A second look takes no
+     time from what comes before it: it does not start past the deadline,
+     and ends there. Its reads and its time count with the stage of its
+     image in `trace.stages[]`;
    - the codewords of `rxing`'s ZXing-lineage reader, which runs only when
      its zxing-cpp-port reader finds nothing, accepted only when the
      byte-mode segments equal the reader's own;

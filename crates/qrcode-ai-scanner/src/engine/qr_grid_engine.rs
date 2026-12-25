@@ -20,7 +20,7 @@
 
 use super::content::{EciEvidence, EngineReading, Segments};
 use super::occurrence::{UNIT_PIXEL, grid_footprint};
-use super::qr_grids::{self, Bitmap, Left};
+use super::qr_grids::{self, Bitmap, Left, Rest};
 use super::qr_modules::{Modules, Orientation, Reading};
 use super::{Ends, Grid, MatrixRegion, RawDetection, Refusal};
 use crate::input::LumaImage;
@@ -125,6 +125,64 @@ fn binarize_with(luma: &LumaImage, span: u64, decay: impl Fn(u64) -> u64) -> Vec
     black
 }
 
+/// The side of the square around a pixel that [`binarize_near`] holds it to,
+/// in pixels. Measured on photographs of codes under shadows, reflections and
+/// strong light, looked at again where [`binarize`] left a finder pattern: any
+/// side from 11 to 25 pixels reads about as many codes more, 21 the most and
+/// none that is not there. A finder pattern has seven modules a side, so the
+/// square goes past one of modules up to three pixels wide; the dark of wider
+/// ones comes out hollow from seven pixels on, and those codes are found in a
+/// smaller copy only.
+const NEAR: usize = 21;
+
+/// A luma plane, `true` where a pixel is darker than what stands right around
+/// it: under 95 % of the mean of the square of [`NEAR`] pixels a side whose
+/// middle it is, or of the part of that square the image holds.
+///
+/// [`binarize`] holds a pixel to an eighth of its row on either side. Where
+/// the light changes in less than that, at the edge of a shadow or beside a
+/// reflection, it paints paper black or ink white: this one looks nearer, up
+/// and down as well as along the row.
+fn binarize_near(luma: &LumaImage) -> Vec<bool> {
+    let (width, height) = (luma.width() as usize, luma.height() as usize);
+    let reach = NEAR / 2;
+    let row = |y: usize| &luma.data()[y * width..][..width];
+    let mut black = Vec::with_capacity(luma.data().len());
+    // what each column holds of the rows of the square, and all the columns
+    // before each one together
+    let mut columns = vec![0_u64; width];
+    let mut before = vec![0_u64; width + 1];
+    for y in 0..reach.min(height) {
+        for (column, &pixel) in columns.iter_mut().zip(row(y)) {
+            *column += u64::from(pixel);
+        }
+    }
+    for y in 0..height {
+        if y + reach < height {
+            for (column, &pixel) in columns.iter_mut().zip(row(y + reach)) {
+                *column += u64::from(pixel);
+            }
+        }
+        if y > reach {
+            for (column, &pixel) in columns.iter_mut().zip(row(y - reach - 1)) {
+                *column -= u64::from(pixel);
+            }
+        }
+        let mut sum = 0;
+        for (all, column) in before[1..].iter_mut().zip(&columns) {
+            sum += column;
+            *all = sum;
+        }
+        let rows = (y + reach + 1).min(height) - y.saturating_sub(reach);
+        black.extend(row(y).iter().enumerate().map(|(x, &pixel)| {
+            let (from, to) = (x.saturating_sub(reach), (x + reach + 1).min(width));
+            let pixels = (rows * (to - from)) as u64;
+            u64::from(pixel) * pixels * 100 < (before[to] - before[from]) * 95
+        }));
+    }
+    black
+}
+
 /// One pass over an image: every flat grid it holds, read, until `ends` ends
 /// it. The codes on surfaces that are not flat are left aside.
 pub(super) fn decode_within(luma: &LumaImage, ends: Ends<'_>) -> Pass {
@@ -193,36 +251,62 @@ pub(super) fn read_flat<'b>(image: Bitmap<'b>, ends: Ends<'b>) -> (Pass, Left<'b
 
 /// The codes on surfaces that are not flat ([`super::qr_surface`]), looked
 /// for in what [`read_flat`] left and outside the codes that another reader
-/// read, whose corners `read` holds. `true` when the scan ended first.
-pub(super) fn read_bent(left: Left<'_>, read: &[[Point; 4]]) -> (Vec<RawDetection>, bool) {
+/// read, whose corners `read` holds, and what is left then ([`read_near`]).
+pub(super) fn read_bent(left: Left<'_>, read: &[[Point; 4]]) -> (Vec<RawDetection>, Rest) {
     let mut found = Vec::new();
-    let cut = left.bent(read, |grid| {
-        let read = bent_read(grid);
-        found.extend(read.clone());
-        read.is_some()
-    });
-    (found, cut)
+    let rest = left.bent(read, |grid| show(&mut found, late_read(grid)));
+    (found, rest)
 }
 
-/// What the modules followed one by one of a code whose grid does not read
-/// give ([`super::qr_surface`]): a read inside the Annex B reserve, or
-/// nothing. One that spends the reserve is not kept for another read to
-/// confirm, and a malformed stream refuses nothing. Its corners say where
-/// the code is and frame no flat grid, so the read publishes none: the score
-/// would measure the patterns of a bent code where a flat one has them. Nor
-/// its stream: the score would take what the walk misread for what the code
-/// leaves of its correction, on a code that other reads find whole.
-fn bent_read(grid: &qr_grids::Grid) -> Option<RawDetection> {
+/// The codes of an image that the light hides from [`binarize`], looked for
+/// where a pixel is held to what stands right around it ([`binarize_near`]),
+/// for `most` pixels and outside the codes read, whose corners `read` holds.
+/// `true` when `ends` ended the scan first.
+pub(super) fn read_near(
+    luma: &LumaImage,
+    most: u64,
+    read: &[[Point; 4]],
+    ends: Ends<'_>,
+) -> (Vec<RawDetection>, bool) {
+    let mut found = Vec::new();
+    let black = binarize_near(luma);
+    let image = Bitmap::new(luma.width() as usize, &black);
+    let rest = qr_grids::find_again(image, ends, most, read, |grid| {
+        show(&mut found, late_read(grid))
+    });
+    (found, rest.cut)
+}
+
+/// Keeps a read, if it is one, and says whether it is.
+fn show(found: &mut Vec<RawDetection>, read: Option<RawDetection>) -> bool {
+    let is_one = read.is_some();
+    found.extend(read);
+    is_one
+}
+
+/// What a grid gives that was looked for after the flat ones of the image,
+/// and does not read there: a read inside the Annex B reserve, or nothing.
+/// One that spends the reserve is not kept for another read to confirm, and
+/// a malformed stream refuses nothing. The corners of a grid that is not flat
+/// ([`super::qr_surface`]) say where the code is and frame no flat grid, so
+/// the read publishes none: the score would measure the patterns of a bent
+/// code where a flat one has them. Nor its stream: the score would take what
+/// the walk misread for what the code leaves of its correction, on a code
+/// that other reads find whole.
+fn late_read(grid: &qr_grids::Grid) -> Option<RawDetection> {
     match decide(&grid.modules) {
         Decision::Read {
             way,
             parsed,
             margin,
-        } if margin >= 0 => Some(RawDetection {
-            corners: None,
-            masked_stream: None,
-            ..detection(grid, way.reading, parsed, margin)
-        }),
+        } if margin >= 0 => {
+            let read = detection(grid, way.reading, parsed, margin);
+            Some(RawDetection {
+                corners: read.corners.filter(|_| grid.flat),
+                masked_stream: read.masked_stream.filter(|_| grid.flat),
+                ..read
+            })
+        }
         _ => None,
     }
 }
@@ -386,16 +470,17 @@ pub(super) mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
     use super::{
-        Decision, Modules, Orientation, Reading, Way, binarize, decide, decode, qr_grids, quotient,
+        Bitmap, Decision, Ends, Modules, NEAR, Orientation, RawDetection, Reading, Way, binarize,
+        binarize_near, decide, decode, qr_grids, quotient, read_bent, read_flat, read_near,
         reciprocal, settle,
     };
     use crate::engine::content::{ContentKey, EciEvidence, EciMark, Fnc1};
-    use crate::engine::qr_grids::Bitmap;
-    use crate::engine::{Ends, qr_record};
+    use crate::engine::qr_record;
     use crate::input::LumaImage;
     use crate::report::{EcLevel, EngineKind, Symbology};
     use crate::rescue::bitstream::{Parsed, PortRead};
-    use crate::rescue::{Acceptance, Margin, Rederived, RescueCandidate, test_symbols};
+    use crate::rescue::test_symbols::{self, MODULE, code_of, shaded};
+    use crate::rescue::{Acceptance, Margin, Rederived, RescueCandidate};
 
     fn parsed_bytes(bytes: &[u8]) -> Rederived {
         Rederived::Parsed {
@@ -1470,6 +1555,173 @@ pub(super) mod tests {
                 (name.as_str(), qr_record::hash(&ours)),
                 (theirs.0.as_str(), theirs.1)
             );
+        }
+    }
+
+    /// The square, counted pixel by pixel, in images smaller and larger than
+    /// it.
+    #[test]
+    fn a_pixel_is_held_to_the_square_around_it() {
+        let wide = |side: usize| u32::try_from(side).unwrap();
+        let sides = [
+            (1, 1),
+            (1, 30),
+            (30, 1),
+            (9, 12),
+            (NEAR, NEAR),
+            (64, 33),
+            (33, 64),
+        ];
+        for (seed, (width, height)) in (0..).zip(sides) {
+            let luma = textured(wide(width), wide(height), seed);
+            let reach = NEAR / 2;
+            let around =
+                |at: usize, side: usize| at.saturating_sub(reach)..(at + reach + 1).min(side);
+            let counted: Vec<bool> = (0..width * height)
+                .map(|at| {
+                    let (mut sum, mut pixels) = (0, 0);
+                    for y in around(at / width, height) {
+                        for x in around(at % width, width) {
+                            sum += usize::from(luma.data()[y * width + x]);
+                            pixels += 1;
+                        }
+                    }
+                    usize::from(luma.data()[at]) * pixels * 100 < sum * 95
+                })
+                .collect();
+            assert_eq!(binarize_near(&luma), counted, "{width}×{height}");
+        }
+    }
+
+    /// What each look at an image reads, the flat ones together with the bent
+    /// ones, and the second one until `ends` ends it; `None` when the first
+    /// one leaves no pattern to look at again.
+    fn looks(
+        luma: &LumaImage,
+        ends: Ends<'_>,
+    ) -> (Vec<RawDetection>, Option<(Vec<RawDetection>, bool)>) {
+        let black = binarize(luma);
+        let image = Bitmap::new(luma.width() as usize, &black);
+        let (pass, left) = read_flat(image, Ends::NEVER);
+        let mut first = pass.found;
+        let (bent, rest) = read_bent(left, &[]);
+        first.extend(bent);
+        let read: Vec<_> = first.iter().filter_map(|read| read.location).collect();
+        let second = (!rest.patterns.is_empty()).then(|| read_near(luma, rest.work(), &read, ends));
+        (first, second)
+    }
+
+    /// The light of a lamp takes a corner pattern from a code, and the second
+    /// look finds it: a flat read like any other.
+    #[test]
+    fn a_code_beside_a_lamp_reads_at_the_second_look() {
+        for version in [1, 2, 5, 10] {
+            let text = format!("lit {version}").into_bytes();
+            let luma = shaded(&[(&code_of(&text, version), true)]);
+            let (first, second) = looks(&luma, Ends::NEVER);
+            let (second, cut) = second.expect("a pattern no code holds");
+            assert!(first.is_empty() && !cut, "version {version}");
+            let [read] = &second[..] else {
+                panic!("version {version}: {} reads", second.len());
+            };
+            assert_eq!(read.raw, text);
+            assert_eq!(read.version, u8::try_from(version).ok());
+            // a grid is framed one module past its last one
+            let side = f32::from(18 + 4 * version) * MODULE as f32;
+            let [corner, _, across, _] = read.corners.expect("the corners of a flat code");
+            assert!((across.x - corner.x - side).abs() < 3.0, "{across:?}");
+            assert!((across.y - corner.y - side).abs() < 3.0, "{across:?}");
+        }
+    }
+
+    /// An image whose patterns are all in codes that read is not looked at
+    /// twice; one that has another code is, and gives each code once.
+    #[test]
+    fn a_second_look_is_for_the_patterns_no_code_holds() {
+        let (one, other) = (code_of(b"in the shade", 2), code_of(b"beside a lamp", 3));
+        for (lit, second_ones) in [(false, vec![]), (true, vec![b"beside a lamp".to_vec()])] {
+            let luma = shaded(&[(&one, false), (&other, lit)]);
+            let (first, second) = looks(&luma, Ends::NEVER);
+            assert_eq!(second.is_some(), lit);
+            assert_eq!(first.len(), 2 - second_ones.len());
+            let second = second.into_iter().flat_map(|(read, _)| read);
+            let raws: Vec<_> = second.map(|read| read.raw).collect();
+            assert_eq!(raws, second_ones);
+        }
+    }
+
+    /// What the general engine reads is not looked for again.
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_code_that_rxing_reads_takes_no_second_look() {
+        use crate::engine::{FormatFilter, decode_filtered};
+        let luma = shaded(&[(&code_of(b"beside a lamp", 3), true)]);
+        assert!(looks(&luma, Ends::NEVER).1.is_some());
+        let pass = decode_filtered(&luma, FormatFilter::Only(Symbology::QrCode));
+        let engines: Vec<_> = pass.detections.iter().map(|read| read.engine).collect();
+        assert_eq!(engines, [EngineKind::Rxing]);
+        assert!(pass.unread.is_none());
+    }
+
+    /// A read that spends all of the correction is not kept, and is no input
+    /// of the rescue: nothing confirms it.
+    #[test]
+    fn a_second_look_keeps_no_read_that_spends_its_correction() {
+        let (version, level) = (qrcode::Version::Normal(1), qrcode::EcLevel::L);
+        let stream = [0x40, 0x36, 0xC6, 0x97, 0x40];
+        for (wrong, reads) in [(0, 1), (2, 1), (3, 0)] {
+            let wrong: Vec<usize> = (3..3 + wrong).collect();
+            let (colors, _) = test_symbols::codeword_colors(version, level, &stream, &wrong);
+            let (first, second) = looks(&shaded(&[(&colors, true)]), Ends::NEVER);
+            let (second, _) = second.expect("a pattern no code holds");
+            assert!(first.is_empty());
+            assert_eq!(second.len(), reads, "{} wrong", wrong.len());
+            assert!(second.iter().all(|read| read.raw == b"lit"));
+        }
+    }
+
+    /// Noise between the patterns of a code beside a lamp gives no read.
+    #[test]
+    fn noise_beside_a_lamp_does_not_read() {
+        let mut grain = 0x9E37_79B9_7F4A_7C15_u64;
+        for round in 0..300 {
+            let mut code = code_of(b"noise", [1, 1, 2, 3][round % 4]);
+            let size = code.len().isqrt();
+            for (at, color) in code.iter_mut().enumerate() {
+                let (x, y) = (at % size, at / size);
+                let held = (x < 8 || x >= size - 8) && y < 8 || x < 8 && y >= size - 8;
+                grain ^= grain << 13;
+                grain ^= grain >> 7;
+                grain ^= grain << 17;
+                if !held && x != 6 && y != 6 {
+                    *color =
+                        [qrcode::Color::Dark, qrcode::Color::Light][(grain >> 40 & 1) as usize];
+                }
+            }
+            let (first, second) = looks(&shaded(&[(&code, true)]), Ends::NEVER);
+            let (second, _) = second.expect("a pattern no code holds");
+            assert_eq!((first.len(), second.len()), (0, 0), "round {round}");
+        }
+    }
+
+    /// A second look ends with the scan, cancelled or past its deadline, and
+    /// says so: no work is done whatever the time.
+    #[test]
+    fn a_second_look_ends_with_the_scan() {
+        let luma = shaded(&[(&code_of(b"beside a lamp", 3), true)]);
+        for ends in [
+            Ends {
+                cancelled: &|| true,
+                ..Ends::NEVER
+            },
+            Ends {
+                late: &|| true,
+                ..Ends::NEVER
+            },
+        ] {
+            let (_, second) = looks(&luma, ends);
+            let (read, cut) = second.expect("a pattern no code holds");
+            assert!(read.is_empty() && cut);
         }
     }
 

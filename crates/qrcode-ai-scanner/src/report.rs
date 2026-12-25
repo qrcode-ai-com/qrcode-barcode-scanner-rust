@@ -1143,17 +1143,19 @@ pub struct PipelineTrace {
     pub stages: Vec<StageTrace>,
     /// Engine panics caught and isolated during this scan.
     pub engine_panics: u8,
-    /// Wall-clock milliseconds of the ladder walk(s) only.
+    /// Wall-clock milliseconds of the ladder walk(s) and of the second look at
+    /// an image that a scan may take last.
     pub total_ms: f64,
     /// `Some(true)`: the wall-clock budget prevented planned work — a
     /// ladder attempt or stage, the opposite-background walk, a rescue
     /// candidate, a score calibration step or stress cell, a knee bisection,
-    /// an envelope probe, a region of the image an attempt reads — and the
-    /// report is PARTIAL. What was read before the cut is kept: an attempt's
-    /// own codes can be some of those it holds. `Some(false)`: every
-    /// planned unit ran and the report is final, equal to the unbounded one
-    /// (wall clock aside). `None`: unknown, a report older than this field;
-    /// this crate always writes `Some`, and an unbounded scan `Some(false)`.
+    /// an envelope probe, a region of the image an attempt reads, the second
+    /// look at an image — and the report is PARTIAL. What was read before the
+    /// cut is kept: an attempt's own codes can be some of those it holds.
+    /// `Some(false)`: every planned unit ran and the report is final, equal to
+    /// the unbounded one (wall clock aside). `None`: unknown, a report older
+    /// than this field; this crate always writes `Some`, and an unbounded scan
+    /// `Some(false)`.
     #[cfg_attr(
         feature = "serde",
         serde(default, skip_serializing_if = "Option::is_none")

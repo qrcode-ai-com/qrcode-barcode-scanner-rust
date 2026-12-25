@@ -13,6 +13,7 @@
 | S4 deep (15 rungs + grid) | ✓ | — | — |
 | S5 rescue (errors-and-erasures) | ✓ | ✓¹ | ✓¹ |
 | Small copy (≤224px, QR family, last: 07-pipeline.md property 9) | ✓ | ✓ | ✓ |
+| Second look at an image, after everything else (07-pipeline.md property 6) | ✓ | ✓ | — |
 | Scoring depth | Full (5 cells/axis) | Reduced (2 cells/axis) | Off (`score: null`) |
 | Alpha placement envelope (01-report § Alpha) | ✓ | — | — |
 
@@ -58,7 +59,9 @@ a large one needs `fast` or `full`.
   inputs are size-capped — see Limits). The search for QR Code grids is
   asked as well: it stops once the scan is cancelled and, past the deadline,
   once it has looked at 33,554,432 pixels, eight for each of the same
-  picture. The grids found are then read, for as many again.
+  picture. The grids found are then read, for as many again. The second look
+  at an image, which a scan takes last (07-pipeline.md property 6), has no
+  such share: it stops at the deadline.
 - Override per call: Rust `ScanProfile::Custom(config)` ·
   CLI `--budget-ms` · Node `budgetMs` ·
   WASM `budget_ms` (positional arg #5 of `scan_image`, #5 of `scan_frame`) ·
@@ -77,9 +80,9 @@ a large one needs `fast` or `full`.
   stage (including a stage the walk continues to because every QR Code
   read so far only signals an ECI it could not locate — 07-pipeline.md
   property 2), the opposite-background walk, a rescue candidate, a score
-  calibration step or stress cell, a knee bisection, an envelope probe, a
-  region, a reader or a QR Code grid of an attempt's image past what is read
-  whatever the time (above).
+  calibration step or stress cell, a knee bisection, an envelope probe, the
+  second look at an image, a region, a reader or a QR Code grid of an
+  attempt's image past what is read whatever the time (above).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
   - `false` = **FINAL**: the report equals the unbounded report for the
@@ -105,7 +108,8 @@ a large one needs `fast` or `full`.
   looked at for each pixel of the image while three finder patterns are
   tried together, where each grid they give also counts for its settling
   and its reading, both ways round, and up to 72 of what is left of them
-  for the codes on surfaces that are not flat, looked for last, 07-pipeline.md
+  for the codes on surfaces that are not flat and for the second look at an
+  image, which come last, 07-pipeline.md
   property 6; counted and not timed, so the same
   image gives an unbounded scan the same grids on every machine; past it the
   grids found so

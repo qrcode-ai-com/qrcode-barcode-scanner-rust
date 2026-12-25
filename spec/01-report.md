@@ -716,7 +716,8 @@ detection, score, grade or hint reads them.
   "stages": [{
     "stage":            "pyramid"|"direct"|"enhance"|"deep"|"rescue"|"small",
     "transforms_tried": number,  // attempts executed in this stage
-    "ms":               number,  // wall-clock (NOT deterministic)
+    "ms":               number,  // wall-clock (NOT deterministic), with that of a second
+                                 // look at an image of this stage (07-pipeline.md property 6)
     "detections_found": number   // RAW engine hits, PRE-merge (rxing+qr_grid on one symbol = 2),
                                  // before the re-read, refusals of other reads and
                                  // reconciliation — it includes hits the scanner later
@@ -726,7 +727,7 @@ detection, score, grade or hint reads them.
                                  // property 6) and the reads of a confirmation decode
   }],
   "engine_panics":    number,    // third-party decoder panics caught + isolated
-  "total_ms":         number,    // wall clock of the ladder walk(s) only
+  "total_ms":         number,    // wall clock of the ladder walk(s) and the second look only
   "budget_exhausted": boolean,   // score_contract ≥ 5: true = the budget prevented planned work,
                                  // the report is partial; false = final (02-profiles.md § Budget).
                                  // ABSENT on older reports: unknown, never false

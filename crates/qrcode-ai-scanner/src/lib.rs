@@ -314,6 +314,45 @@ impl Scanner {
         } else {
             outcome.adopt_small_copy();
         }
+        let mut judged = self.judge(
+            &planes.luma,
+            alpha_context.as_ref(),
+            &mut outcome,
+            cancel,
+            deadline,
+        )?;
+        // Last, in the time that everything above leaves: it is delayed by
+        // nothing here, whatever the light hides in the image. Only another
+        // primary detection than the one judged asks for a judgment again.
+        if outcome.look_again(&planes.luma, cancel, deadline)? {
+            judged = self.judge(
+                &planes.luma,
+                alpha_context.as_ref(),
+                &mut outcome,
+                cancel,
+                deadline,
+            )?;
+        }
+        let alpha_report =
+            alpha_context.map(|context| context.into_report(fallback_used, judged.envelope));
+        let dl_legacy = self.config.gs1_digital_link_legacy;
+        let mut report = build_report(outcome, &planes, judged.scored, alpha_report, dl_legacy);
+        // the retail transmission reads the published detections only
+        report.retail = retail::report(&report.detections, self.config.retail);
+        Ok(report)
+    }
+
+    /// The report's judgment of the primary detection, if there is one: its
+    /// margin, its score and its placement envelope. The decoder panics and
+    /// the cuts of these go into the trace.
+    fn judge(
+        &self,
+        luma: &input::LumaImage,
+        alpha: Option<&alpha::AlphaContext>,
+        outcome: &mut ladder::LadderOutcome,
+        cancel: &CancelToken,
+        deadline: Option<web_time::Instant>,
+    ) -> Result<Judged> {
         // Score the primary (first) detection when the profile asks for it;
         // its stress cells and envelope probes match its content (aligned
         // with it in `contents`), never its text. Each stage runs under its
@@ -324,7 +363,7 @@ impl Scanner {
         // on wasm panics trap regardless — documented limitation). A
         // contained panic is a fault, not a cut: the judgment is absent
         // whatever the budget, and no envelope is planned after it.
-        self.measure_margin(&planes.luma, &mut outcome);
+        self.measure_margin(luma, outcome);
         let primary = outcome
             .merged
             .first()
@@ -335,12 +374,16 @@ impl Scanner {
         let mut cut = false;
         let mut probe_panics = 0u8;
         let mut faulted = false;
+        #[cfg(test)]
+        if primary.is_some() {
+            ladder::DONE.with_borrow_mut(|done| done.push("judge"));
+        }
         let scored = match (primary, self.config.score_depth) {
             (Some((detection, key)), depth @ (ScoreDepth::Reduced | ScoreDepth::Full)) => {
                 let mut bound = score::Bound::new(cancel, deadline);
                 let attempt = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                     score::evaluate(
-                        &planes.luma,
+                        luma,
                         detection,
                         key,
                         depth,
@@ -368,7 +411,7 @@ impl Scanner {
         // scoring: the sweep shares the score module's math path, so a panic
         // there degrades to "no envelope", never a crash out of the public
         // API.
-        let envelope = match (&alpha_context, primary) {
+        let envelope = match (alpha, primary) {
             (Some(context), Some((detection, key)))
                 if !faulted
                     && self.config.score_depth == ScoreDepth::Full
@@ -405,13 +448,7 @@ impl Scanner {
         if cut {
             outcome.trace.budget_exhausted = Some(true);
         }
-        let alpha_report =
-            alpha_context.map(|context| context.into_report(fallback_used, envelope));
-        let dl_legacy = self.config.gs1_digital_link_legacy;
-        let mut report = build_report(outcome, &planes, scored, alpha_report, dl_legacy);
-        // the retail transmission reads the published detections only
-        report.retail = retail::report(&report.detections, self.config.retail);
-        Ok(report)
+        Ok(Judged { scored, envelope })
     }
 
     /// Scan a batch — the generator best-of-N gate. Parallel under the
@@ -458,6 +495,12 @@ impl Scanner {
             detection.adopt(measured);
         }
     }
+}
+
+/// What the report says of its primary detection ([`Scanner::judge`]).
+struct Judged {
+    scored: Option<(Score, Vec<Hint>)>,
+    envelope: Option<AlphaEnvelope>,
 }
 
 impl Default for Scanner {

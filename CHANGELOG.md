@@ -114,6 +114,18 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   keeps its meaning. It can still fall for a styled code read before without a
   place in the picture: the code now has one, so its margin is measured. The
   deep attempts of the full profile follow no surface either.
+- **A QR Code beside a reflection, a shadow or a strong light reads more
+  often.** The scanner tells the ink from the paper by the light of the row
+  around a pixel. Where the light changes within a code, that paints paper
+  black or ink white, and one of the three corner patterns is lost. When a
+  corner pattern belongs to no code read, the scanner now looks at the same
+  picture again and holds each pixel to the few around it. A picture whose
+  corner patterns are all in codes read gets no second look. What it reads
+  must keep a part of the error correction unspent. It is the last thing a
+  scan does, in the time its budget has left, so nothing else waits for it.
+  A scan whose budget ends before it says so in `trace.budget_exhausted`.
+  `fast` and `full` take this second look. `frame` does not: the next picture
+  of the camera is one.
 
 ### Fixed
 
