@@ -137,7 +137,7 @@
       }
     },
     "RestrictedCirculation": {
-      "description": "Where a Restricted Circulation Number is valid (GS1 General Specifications 1.2.2.2.1): region (one geographic region, under rules its GS1 Member Organisation sets: GS1 Prefixes 02 and 20 to 29), company (one company, for its own use: GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299).",
+      "description": "Where a Restricted Circulation Number is valid (GS1 General Specifications 1.2.2.2.1): region (one geographic region, under rules its GS1 Member Organisation sets: GS1 Prefixes 02 and 20 to 29), company (one company, for its own use: GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299, and the UPC-E numbers 2.1.11.3 keeps for it).",
       "enum": [
         "region",
         "company"
@@ -241,7 +241,7 @@
                 ]
               },
               "restricted_circulation": {
-                "description": "gs1 only: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose digits are a Restricted Circulation Number, not a GTIN (GS1 General Specifications 1.2.2.2.1, Tables 1-4 and 1-5): the scope it is valid in. These four symbols are the only ones that may carry one, so it is no issue there; under an AI (any other GS1 carrier, a Digital Link URI) it is an issue. gtin keeps the digits zero-filled to 14, and digital_link is absent. Key absent otherwise.",
+                "description": "gs1 only: an EAN-13, EAN-8, UPC-A or UPC-E symbol whose digits are a Restricted Circulation Number, not a GTIN (GS1 General Specifications 1.2.2.2.1, Tables 1-4 and 1-5): the scope it is valid in. These four symbols are the only ones that may carry one, so it is no issue there; under an AI (any other GS1 carrier, a Digital Link URI) it is an issue. A UPC-E also carries numbers for one company's own use that are a GTIN in a UPC-A (2.1.11.3, 7.10). gtin keeps the digits zero-filled to 14, and digital_link is absent. Key absent otherwise.",
                 "$ref": "#/$defs/RestrictedCirculation"
               },
               "conformant": {
@@ -261,7 +261,7 @@
                 }
               },
               "digital_link": {
-                "description": "gs1 only: the GS1 Digital Link URI of the element string on https://id.gs1.org (GS1 Digital Link URI Syntax 1.7.0 §4.12). Key absent when the element string has an issue, no primary key, an AI that a Digital Link does not carry as a data attribute, or a key without the qualifier its path requires (a payment slip, 415, without its reference, 8020), and for a Restricted Circulation Number, which no AI, so no Digital Link, may carry.",
+                "description": "gs1 only: the GS1 Digital Link URI of the element string on https://id.gs1.org (GS1 Digital Link URI Syntax 1.7.0 §4.12). Key absent when the element string has an issue, no primary key, an AI that a Digital Link does not carry as a data attribute, a key without the qualifier its path requires (a payment slip, 415, without its reference, 8020), or a key of four digits and nothing after them (§6.1.1), and for a Restricted Circulation Number, which no AI, so no Digital Link, may carry.",
                 "type": "string"
               },
               "element_string": {
@@ -1500,7 +1500,7 @@
     },
     "RetailPack": {
       "type": "object",
-      "description": "One item of the image: the conformant GS1 symbols that carry one GTIN, and what is transmitted for them.",
+      "description": "One item of the image: the GS1 symbols without an issue of their data that carry one GTIN, and what is transmitted for them. A Digital Link whose issues are all of the URI's form is one of them.",
       "required": [
         "gtin",
         "members",
@@ -1625,7 +1625,7 @@
     },
     "RetailReport": {
       "type": "object",
-      "description": "The GS1 retail transmission of a scan: its conformant GS1 symbols grouped into one pack per GTIN-14, and its EAN/UPC symbols of a Restricted Circulation Number set aside. It reads the published detections; under the option, a GS1 Data Matrix read on the downscaled pyramid also gets the input-resolution pass of the other symbologies (07-pipeline.md property 2).",
+      "description": "The GS1 retail transmission of a scan: its GS1 symbols without an issue of their data grouped into one pack per GTIN-14, and its EAN/UPC symbols of a Restricted Circulation Number set aside. It reads the published detections; under the option, a GS1 Data Matrix read on the downscaled pyramid also gets the input-resolution pass of the other symbologies (07-pipeline.md property 2).",
       "required": [
         "mode",
         "gtin_conflict",

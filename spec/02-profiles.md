@@ -212,7 +212,7 @@ A point-of-sale scanner sends its host one message per item it reads, in
 one of three GS1 retail scanning modes: mode 1 sends the item's GTIN, mode 2
 its richest GS1 data, mode 3 every symbol of the item under one label
 identification. The `retail` option names the mode, and the report gains a
-`retail` block: the image's conformant GS1 symbols grouped into one pack per
+`retail` block: the image's GS1 symbols whose data has no issue, one pack per
 GTIN, with the data that mode sends for each pack, and its EAN/UPC symbols
 of a Restricted Circulation Number set aside, in every mode, since an RCN is
 no GTIN (01-report.md § Retail).

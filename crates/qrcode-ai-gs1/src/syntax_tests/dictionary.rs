@@ -1,9 +1,10 @@
 //! The generated table against the vendored dictionary text, read again here by an
 //! independent parser, and against the AI length tables of the GS1 General Specifications.
 
+use crate::assoc::UNSTATED_REQUIREMENTS;
 use crate::dict::{
-    AiEntry, Component, Cset, DICTIONARY_RELEASE, ai_length_for_prefix, entries, lookup,
-    lookup_prefix, predefined_total_length,
+    AiEntry, Component, Cset, DICTIONARY_RELEASE, Requirement, ai_length_for_prefix, entries,
+    lookup, lookup_prefix, predefined_total_length, token_matches,
 };
 use crate::dict_generated::ENTRY_LINES;
 use crate::lint::Linter;
@@ -158,6 +159,35 @@ fn every_line_is_in_the_table() {
                 .collect();
             assert_eq!(table_requirements, requirements, "{at}");
             assert_eq!(entry.exclusions(), exclusions.as_slice(), "{at}");
+        }
+    }
+}
+
+#[test]
+fn the_dictionary_still_leaves_out_what_the_parser_adds() {
+    // General Specifications 26.0, Table 4-5, asks for (01) beside (392n), (393n) and (395n).
+    // When a release states it for a row of `UNSTATED_REQUIREMENTS` too, this test fails: drop
+    // the row, or the report says the same requirement twice.
+    let states_gtin = |entry: &AiEntry| {
+        entry
+            .requirements()
+            .iter()
+            .flat_map(Requirement::alternatives)
+            .any(|group| group.contains(&"01"))
+    };
+    let of = |token: &str| -> Vec<&AiEntry> {
+        entries()
+            .iter()
+            .filter(|entry| token_matches(token, entry.ai()))
+            .collect()
+    };
+    assert_eq!(of("392n").len(), 10);
+    assert!(of("392n").into_iter().all(states_gtin));
+    for (token, requirement) in UNSTATED_REQUIREMENTS {
+        assert_eq!(requirement.alternatives(), [["01"]], "{token}");
+        assert!(!of(token).is_empty(), "{token} names no AI");
+        for entry in of(token) {
+            assert!(!states_gtin(entry), "AI {} states its GTIN", entry.ai());
         }
     }
 }

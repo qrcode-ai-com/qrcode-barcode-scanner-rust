@@ -129,6 +129,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The JSR package is published by a workflow of this repository, with a
   signature**, and its page names no version: Deno refuses by default an exact
   version on the day it comes out.
+- **A retail mode sends an item whose Digital Link has a fault in its address
+  alone.** A trailing slash, a sign that the URI must percent-encode, an
+  invalid escape, an illegal character, a host that no domain name writes or a
+  legacy form read by the option left the whole link out of its pack, although its GTIN, its
+  lot and its dates were read and checked: a till lost the product for a sign
+  in the address. Such a link now joins its pack. Its payload still has
+  `conformant: false` and names each issue. A link whose GS1 data has an issue
+  stays out, and so does a link in a symbology that carries none, or a
+  compressed one, whose GTIN has no check digit.
 
 ### Fixed
 
@@ -141,6 +150,45 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   no such symbol is there, and the read is refused (spec/07 § Acceptance,
   rule 3). An EAN-13 that the picture cuts just past its middle guard is no
   longer read as the UPC-E of another product either.
+- **An amount payable asks for its GTIN, whatever its form.** (393n), with a
+  currency, and (395n), per unit of measure, now list `requires (01)` in
+  `requisites` when the symbol holds no (01), as (392n) did. GS1 General
+  Specifications 26.0 state the same companions for the three (4.13.2, Table
+  4-5); the GS1 Barcode Syntax Dictionary 2026-01-27 states the (01) of (392n)
+  alone. The symbol stays conformant: another symbol on the item may carry
+  the GTIN.
+- **A web address that ends in a year is a web address.**
+  `https://example.com/401/2024`, `/8004/2024` and `/8010/2024` were read as
+  GS1 Digital Links of a consignment, an asset and a component. GS1 Digital
+  Link URI Syntax 1.7.0 asks the key of a path for four digits and at least
+  one more character (§6.1.1), so they are now a plain `url`, and
+  `digital_link_refusal` says why. `/401/20245` and `/8004/2024-q3` are read
+  as before. A `gs1` element string whose first key is four digits, such as
+  `(8010)0200`, no longer gets a `digital_link` that would read back as a
+  plain address.
+- **A made-to-order number beside an ordinary GTIN is an issue.** A variation
+  number (242) goes only with the GTIN of a made-to-order trade item, whose
+  first digit is 9 (GS1 General Specifications 26.0, 4.13.2, Table 4-5;
+  3.5.7). `(01)09520123456788(242)123` was conformant without a word: its
+  payload now has one issue that names the GTIN, `conformant` is `false`, and
+  no `digital_link` is given. `(01)99520123456781(242)123` is conformant as
+  before, and (242) alone still lists its missing GTIN in `requisites`.
+- **A UPC-E number kept for a company's own use is no GTIN.** `00100052` and
+  `00799997` were given a Digital Link and joined a retail pack. GS1 keeps
+  these numbers for use inside one company (GS1 General Specifications 26.0,
+  2.1.11.3 and the test of 7.10), so their payload now has
+  `restricted_circulation: "company"` and no `digital_link`, and a retail
+  mode sets them aside. They stay conformant. `01234565` is a GTIN as before,
+  and so are the same twelve digits in a UPC-A, `001000000052`. The new
+  `qrcode_ai_gs1::upce_prefix_range` reads the 8 digits of a UPC-E.
+- **A Digital Link that writes a sign as it is where it must be
+  percent-encoded has an issue.** `!`, `&`, `'`, `(`, `)`, `*`, `+`, `,`, `/`,
+  `:`, `;`, `=` and `?` in the value of an AI are written as an escape (GS1
+  Digital Link URI Syntax 1.7.0, 4.2). `/01/09520123456788/10/A+B` was
+  conformant: it now has one issue that names the sign and its escape, `%2B`,
+  and `conformant` is `false`. The values, `element_string` and `canonical`,
+  the address to print, do not change, and a retail mode sends the item as
+  before (see below).
 
 ## 0.14.2 — 2026-12-24
 

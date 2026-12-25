@@ -10,12 +10,30 @@
 //!
 //! The primary keys and the order of their qualifiers come from the `dlpkey` attributes of
 //! the GS1 Barcode Syntax Dictionary, and the AIs permitted in the query string from its `?`
-//! flag. The one rule of the URI grammar that the dictionary does not state is added here: a
-//! payment slip key (415) takes its payment reference (8020) in the path (4.9, `payTo-path`).
+//! flag. Two rules of the URI Syntax that the dictionary does not state are added here:
+//!
+//! - a payment slip key (415) takes its payment reference (8020) in the path (4.9,
+//!   `payTo-path`);
+//! - a key holds at least one character after its first four digits (6.1.1, RE1), or the URI
+//!   is an ordinary web address: `/401/2024` ends in a year. A GS1 Company Prefix takes four
+//!   digits at least (General Specifications 1.2.3.3), so four digits alone hold no reference.
+//!   The grammar of the values (4.5, `1*30XCHAR`) is looser, and the reference engine reads
+//!   such a path; RE1 is the text's own test of what a Digital Link URI is not, and the web is
+//!   full of paths that end in a year.
 //!
 //! Values are percent-decoded (`+` is a literal in the path and a space in the query string,
 //! an invalid escape stays literal and is an issue of the URI's form), then checked like
 //! element string values. Parameters whose key is not all digits are ignored and reported.
+//!
+//! §4.2 says which signs a URI must percent-encode in a value. One that is written as it is gets
+//! an issue of the URI's form that names it ([`unescaped_signs`]); the value, the element string
+//! and the canonical URI are those of the encoded form. The reference engine reads these signs
+//! without a word, and §6.1.4 warns that the tools GS1 publishes may not detect a character the
+//! URI should not hold. The issue is there for whoever is about to print the URI. A browser
+//! keeps the signs in a path, but the software that finds an address in a text may cut it at a
+//! parenthesis, or leave out a comma or an exclamation mark at its end; in a query string `+`
+//! is a space, `&` ends the value, and a browser rewrites `'`.
+//!
 //! Nothing here touches the network: a compressed URI (an EPC binary string, `eh` or `ex`)
 //! is decompressed offline when it holds an SGTIN-96, and is a plain URL otherwise.
 
@@ -37,6 +55,16 @@ const SCHEMES: [&str; 2] = ["https://", "http://"];
 /// Key qualifiers the URI grammar requires although the dictionary marks every qualifier
 /// optional: `payTo-path = payTo-comp refNo-comp` (4.9).
 const REQUIRED_QUALIFIERS: [(&str, &str); 1] = [("415", "8020")];
+
+/// The digits every primary key starts with, and what RE1 (6.1.1, `\d{4}[^\/]+`) asks a key
+/// value to go beyond.
+const KEY_LEADING_DIGITS: usize = 4;
+
+/// The signs that a URI must percent-encode in a value (4.2) and that a value written as it is
+/// can hold: `#` would start the fragment, `%` is an escape of its own
+/// ([`IssueCode::DlInvalidEscape`]), and `<` and `>` are outside the URI character set
+/// ([`IssueCode::DlIllegalCharacter`]).
+const ENCODED_SIGNS: &str = "!&'()*+,/:;=?";
 
 /// The convenience alphas of GS1 Digital Link 1.1, removed in URI Syntax 1.3.0 (4.1), read
 /// only by the legacy option. Sorted by alpha.
@@ -161,7 +189,8 @@ pub enum DigitalLinkRefusal {
         /// The AI, in digits.
         ai: String,
     },
-    /// The path names this primary key, but its value fails a check of the AI.
+    /// The path names this primary key, but its value fails a check of the AI, or is four
+    /// digits and nothing after them (6.1.1): `/401/2024` ends in a year.
     KeyValueRefused {
         /// The primary key's AI, in digits.
         ai: String,
@@ -391,7 +420,25 @@ fn key_value_issues(entry: &AiEntry, raw: &str, legacy: bool) -> Vec<Issue> {
         return vec![decoded_nul(entry, raw)];
     }
     let (value, _) = legacy_gtin(entry, decoded, legacy);
-    check_value(entry.ai(), &value)
+    let issues = check_value(entry.ai(), &value);
+    if issues.is_empty() && !is_long_enough_for_a_key(&value) {
+        return vec![Issue::new(
+            IssueCode::DlKeyTooShort,
+            format!(
+                "AI ({}) value '{raw}' is four digits and nothing after them: the key of a \
+                 Digital Link path starts with four digits and holds at least one more character",
+                entry.ai()
+            ),
+        )];
+    }
+    issues
+}
+
+/// Whether a primary key's value goes beyond its first four digits (6.1.1, RE1). The value is
+/// judged alone: RE1 runs on into a query string (`/401/2024?page=2` matches it), which adds no
+/// reference to the key. Only the keys of free text (401, 8004, 8010) have values this short.
+fn is_long_enough_for_a_key(value: &str) -> bool {
+    value.len() > KEY_LEADING_DIGITS
 }
 
 /// The issue of a value whose percent-decoding gives a NUL, which no AI value holds.
@@ -653,6 +700,7 @@ fn element_value(
         issues.push(decoded_nul(entry, raw));
         return None;
     }
+    issues.extend(unescaped_signs(entry, raw, place));
     let (value, padded) = legacy_gtin(entry, decoded.clone(), legacy);
     if padded {
         issues.push(Issue::new(
@@ -666,6 +714,42 @@ fn element_value(
     }
     issues.extend(check_value(entry.ai(), &value));
     Some(value)
+}
+
+/// The issue of a value that holds, written as they are, signs the URI must percent-encode
+/// (4.2): one for the value, each sign once in the order it is met. Two signs are read as the
+/// grammar writes them: `+` in the query string, a space there, and the `/` of a birth sequence
+/// (7258), `1DIGIT "/" 1DIGIT` (4.10).
+fn unescaped_signs(entry: &AiEntry, raw: &str, place: Place) -> Option<Issue> {
+    let mut signs: Vec<char> = Vec::new();
+    for sign in raw.chars().filter(|&c| ENCODED_SIGNS.contains(c)) {
+        let as_the_grammar_writes_it =
+            (sign == '+' && place == Place::Query) || (sign == '/' && entry.ai() == "7258");
+        if !as_the_grammar_writes_it && !signs.contains(&sign) {
+            signs.push(sign);
+        }
+    }
+    let named: Vec<String> = signs
+        .iter()
+        .map(|sign| {
+            let mut escape = String::new();
+            escape_into(sign.encode_utf8(&mut [0; 4]), place, &mut escape);
+            format!("'{sign}' as '{escape}'")
+        })
+        .collect();
+    let (last, others) = named.split_last()?;
+    let escapes = if others.is_empty() {
+        last.clone()
+    } else {
+        format!("{} and {last}", others.join(", "))
+    };
+    Some(Issue::new(
+        IssueCode::DlUnescapedSign,
+        format!(
+            "AI ({}) value '{raw}': the URI must percent-encode {escapes}",
+            entry.ai()
+        ),
+    ))
 }
 
 /// The rules of the URI's structure: the key-qualifier sequence of the path, repeated AIs,
@@ -878,9 +962,9 @@ fn render(stem: &str, path: &[(&str, &str)], mut query: Vec<(&str, &str)>) -> St
 /// The Digital Link URI of an element string's elements under `stem`, as the reference
 /// engine builds it: the first AI that is a primary key, the longest sequence of its
 /// qualifiers that the elements hold in the path (the first in lexical order of the sequence
-/// on a tie), every other element in the query string. `None` without a primary key, or when
-/// a remaining AI is not permitted as a data attribute. Repeats of an element are written
-/// once.
+/// on a tie), every other element in the query string. `None` without a primary key, when the
+/// key is four digits that [`parse`] would read as a plain URL, or when a remaining AI is not
+/// permitted as a data attribute. Repeats of an element are written once.
 pub(crate) fn generate(elements: &[Gs1Element], stem: &str) -> Option<String> {
     let mut unique: Vec<(&'static AiEntry, &str)> = Vec::new();
     for element in elements {
@@ -895,7 +979,10 @@ pub(crate) fn generate(elements: &[Gs1Element], stem: &str) -> Option<String> {
     let key_index = unique
         .iter()
         .position(|(entry, _)| entry.dl_key().is_some())?;
-    let (key_entry, _) = *unique.get(key_index)?;
+    let (key_entry, key_value) = *unique.get(key_index)?;
+    if !is_long_enough_for_a_key(key_value) {
+        return None;
+    }
     let present = |ai: &str| unique.iter().position(|(entry, _)| entry.ai() == ai);
     let mut best: Vec<&str> = Vec::new();
     for sequence in sequences(key_entry) {

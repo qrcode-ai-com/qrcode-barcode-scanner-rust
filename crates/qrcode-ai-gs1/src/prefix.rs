@@ -2,6 +2,22 @@
 //! §1.2.3.1 (Table 1-4, the GS1 Prefix of a 13-digit form) and §1.2.3.2 (Table 1-5, the GS1-8
 //! Prefix of an 8-digit GTIN), with §1.2.2.2.1 for Restricted Circulation Numbers, which only
 //! an EAN/UPC symbol may carry and no AI.
+//!
+//! One range hangs on the symbol, not on the digits alone. §2.1.11.3 keeps some of the numbers
+//! that a UPC-E can write for a company's own use, "U.P.C. Company Prefixes 000000 and 001000 to
+//! 007999", and three places of the standard say what these prefixes are for:
+//!
+//! - §2.1.11.3 (Figure 2-1) and §7.10 (Figure 7-16) for a UPC-E: position by position, which
+//!   symbols are restricted. [`upce_range`] follows them;
+//! - Tables 1-4 and 1-6: GS1 Prefixes 0001 to 0009 and U.P.C. Prefixes 0001 to 1999 give company
+//!   prefixes, 001000 to 007999 with them;
+//! - §7.7 (Figure 7-6), an overview of ranges by symbol, marks U.P.C. 001 to 007 as restricted
+//!   distribution in a "UPC-A or UPC-E".
+//!
+//! The same twelve digits in a UPC-A, and in every field that states no symbol, are read on the
+//! tables: the number of a company, a GTIN. §2.1.11.3 names the UPC-E as the one carrier of its
+//! numbers, and the tables are where the standard says what a prefix is for. A wrong "restricted"
+//! would also cost a company its GTIN: no AI could carry it, and no Digital Link.
 
 use std::collections::BTreeSet;
 use std::iter;
@@ -76,6 +92,35 @@ pub(crate) fn range(gtin: &str) -> Option<Gs1PrefixRange> {
         return Some(gs1_8_prefix(leading(form.get(5..)?, 3)));
     }
     Some(gs1_prefix(leading(&form, 3)))
+}
+
+/// The range of the number a UPC-E symbol writes, from its 8 digits (number system, six data
+/// digits, check digit): restricted within a company where Figure 7-16 (§7.10) says so, else
+/// the range of its UPC-A expansion. `None` unless `upce` holds 8 ASCII digits.
+pub(crate) fn upce_range(upce: &str) -> Option<Gs1PrefixRange> {
+    let expanded = crate::expand_upce_to_upca(upce)?;
+    if is_company_upce(upce.as_bytes()) {
+        return Some(Gs1PrefixRange::RestrictedWithinCompany);
+    }
+    range(&expanded)
+}
+
+/// The "restricted" outcome of Figure 7-16, on the six data digits of a UPC-E of number system
+/// 0 (positions 1 to 6 there):
+///
+/// - position 6 is 0, position 1 is 0 and position 2 is 0 to 5: a velocity code (`00....`) or a
+///   retailer zero-suppression code;
+/// - position 6 is 5 to 9, position 1 is 0 and position 2 is 1 to 7: a local assigned code.
+///
+/// Figure 2-1 (§2.1.11.3) lists the same numbers, except that it starts a retailer
+/// zero-suppression code at `001000001004`, position 3 at 1. The test of §7.10 is the one a
+/// decoder runs, so the 500 codes with a 0 there are restricted too.
+fn is_company_upce(digits: &[u8]) -> bool {
+    match digits {
+        [b'0', b'0', second, _, _, _, b'0', _] => (b'0'..=b'5').contains(second),
+        [b'0', b'0', second, _, _, _, b'5'..=b'9', _] => (b'1'..=b'7').contains(second),
+        _ => false,
+    }
 }
 
 /// The number the first `n` digits of `digits` write.
@@ -264,6 +309,76 @@ mod tests {
     }
 
     #[test]
+    fn a_upc_e_number_for_company_use_is_told_from_a_gtin() {
+        let cases = [
+            // the ends of the three ranges of Figure 2-1
+            ("00100052", RestrictedWithinCompany),
+            ("00799997", RestrictedWithinCompany),
+            ("00110004", RestrictedWithinCompany),
+            ("00599902", RestrictedWithinCompany),
+            ("00000000", RestrictedWithinCompany),
+            ("00099907", RestrictedWithinCompany),
+            // position 3 at 0, below the range of Figure 2-1, restricted in Figure 7-16
+            ("00100007", RestrictedWithinCompany),
+            // past their edges: position 2 at 8 and at 6, position 6 at 1 to 4, position 1 at 1
+            ("00800051", UpcCompanyPrefix),
+            ("00600002", UpcCompanyPrefix),
+            ("00100016", UpcCompanyPrefix),
+            ("00100025", UpcCompanyPrefix),
+            ("00123430", UpcCompanyPrefix),
+            ("00123444", UpcCompanyPrefix),
+            ("01000054", UpcCompanyPrefix),
+            ("01234565", UpcCompanyPrefix),
+            ("04252614", UpcCompanyPrefix),
+        ];
+        for (upce, expected) in cases {
+            assert_eq!(upce_range(upce), Some(expected), "{upce}");
+        }
+        // the same twelve digits, in a UPC-A or a field that states no symbol, are read on
+        // Table 1-4
+        for upca in ["001000000052", "007999000097", "00001000000052"] {
+            assert_eq!(range(upca), Some(UpcCompanyPrefix), "{upca}");
+        }
+        for upce in ["", "0010005", "001000520", "0010005a", "００１０００５２"] {
+            assert_eq!(upce_range(upce), None, "{upce}");
+        }
+    }
+
+    #[test]
+    fn the_company_upc_e_numbers_are_as_many_as_figure_2_1_counts() {
+        // Figure 2-1: 35000 local assigned codes, 4500 retailer zero-suppression codes, 1000
+        // velocity codes; and the 500 codes of Figure 7-16 below the second range
+        let (mut lac, mut rzsc, mut below, mut velocity) = (0, 0, 0, 0);
+        for data in 0..1_000_000_u32 {
+            let symbol = format!("0{data:06}0");
+            let number = crate::expand_upce_to_upca(&symbol).unwrap();
+            if !is_company_upce(symbol.as_bytes()) {
+                assert_eq!(upce_range(&symbol), range(&number), "{symbol}");
+                continue;
+            }
+            assert_eq!(
+                upce_range(&symbol),
+                Some(RestrictedWithinCompany),
+                "{symbol}"
+            );
+            // position 6, then the U.P.C. Company Prefix and the item reference of the
+            // expansion. By position, because 25 numbers have two compressed forms:
+            // 00100050 and 00100500 are both 00100000005
+            let position_6 = data % 10;
+            let prefix: u32 = number[..6].parse().unwrap();
+            let rest: u32 = number[6..11].parse().unwrap();
+            match (position_6, prefix, rest) {
+                (5..=9, 1000..=7999, 5..=9) => lac += 1,
+                (0, 1000 | 2000 | 3000 | 4000 | 5000, 100..=999) => rzsc += 1,
+                (0, 1000 | 2000 | 3000 | 4000 | 5000, 0..=99) => below += 1,
+                (0, 0, 0..=999) => velocity += 1,
+                _ => panic!("{symbol} is {number}: outside Figure 2-1"),
+            }
+        }
+        assert_eq!((lac, rzsc, below, velocity), (35_000, 4_500, 500, 1_000));
+    }
+
+    #[test]
     fn only_8_12_13_or_14_ascii_digits_are_classified() {
         for gtin in [
             "",
@@ -309,6 +424,13 @@ mod tests {
     }
 
     proptest! {
+        #[test]
+        fn a_upc_e_of_any_text_never_panics(text in ".*", digits in "[0-9]{8}") {
+            let read = upce_range(&text);
+            prop_assert_eq!(read.is_some(), crate::expand_upce_to_upca(&text).is_some());
+            prop_assert!(upce_range(&digits).is_some());
+        }
+
         #[test]
         fn a_gtin_reads_the_same_in_every_length_that_holds_it(
             gtin8 in "[0-9]{8}",

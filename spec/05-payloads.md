@@ -69,11 +69,19 @@ Both GS1 kinds carry the same verdict shape:
   02 and 20 to 29: one geographic region, under rules its GS1 Member
   Organisation sets, such as variable-measure items) or `company` (GS1
   Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099 and 200 to 299: one
-  company, for its own use). These four symbols are the only ones that may
-  carry an RCN, so it is no issue there and the payload stays conformant,
-  with `elements` and `gtin` as for a GTIN; it has no `digital_link`, since
-  no AI may carry an RCN. The key is absent for any other number and any
-  other payload, so a report without an RCN keeps its bytes.
+  company, for its own use). A UPC-E also carries company numbers that its
+  digits alone do not show (GenSpecs 2.1.11.3: local assigned, retailer
+  zero-suppression and velocity codes): those that the test of 7.10
+  (Figure 7-16) calls restricted, such as `00100052` and `00799997`, are
+  `company`. The same twelve digits in a UPC-A (`001000000052`) are a GTIN:
+  2.1.11.3 gives these numbers to the UPC-E alone, and Tables 1-4 and 1-6
+  give their prefixes to companies, though the overview of Figure 7-6 marks
+  U.P.C. 001 to 007 as restricted in both symbols. These four symbols are the
+  only ones that may carry an RCN, so it is no issue there and the payload
+  stays conformant, with `elements` and `gtin` as for a GTIN; it has no
+  `digital_link`, since no AI may carry an RCN. The key is absent for any
+  other number and any other payload, so a report without an RCN keeps its
+  bytes.
 - `conformant`: `true` exactly when `issues` is empty: every element was
   read and validated against the GS1 Barcode Syntax Dictionary (below),
   the elements of the symbol satisfy the association rules that hold
@@ -122,8 +130,16 @@ Syntax Engine checks them:
   positions may not exceed the digits of the field (GenSpecs 7.8.7).
 - **Associations within one symbol** (GenSpecs 4.13), issues: AIs that
   must not appear together (`ex=`, 4.13.1), repeated AIs with different
-  values, and a serial component required beside a digital signature
-  (8030, which signs the symbol's own data).
+  values, a serial component required beside a digital signature
+  (8030, which signs the symbol's own data), and a made-to-order variation
+  number (242) beside a GTIN, in (01), (02), (8006) or (8026), whose first
+  digit is not 9: `"AI (242) goes only with the GTIN of a made-to-order
+  trade item, whose first digit is 9: the GTIN of AI (01) is
+  '09520123456788' (GenSpecs 4.13.2, Table 4-5)"`. The dictionary asks (242)
+  for one of these AIs without looking at the digit, so this rule is read
+  from Table 4-5 (and 2.6.8.1.5, 3.5.7). It is an issue, not a requisite: the
+  GTIN of an item is the same in each of its symbols (4.13), so none of
+  them can meet it.
 - **Restricted Circulation Numbers** (GenSpecs 1.2.2.2.1), issues: only an
   EAN-13, EAN-8, UPC-A or UPC-E symbol may carry an RCN, never an AI. A
   GTIN-keyed AI, (01), (02), (03) and the GTIN part of (8006) and (8026),
@@ -142,7 +158,10 @@ Syntax Engine checks them:
   companion may be printed in another symbol on the same item, so these
   go to `requisites` and the symbol stays conformant. A Digital Link is
   checked by the same rules over all of its elements, path and query
-  string.
+  string. The dictionary leaves out one companion that Table 4-5 states,
+  so the scanner adds it: an amount payable with its currency (393n) and
+  an amount payable per unit of measure (395n) require the GTIN (01) they
+  are the price of, as (392n) does (3.6.9, 3.6.11).
 - **Separators** (GenSpecs 7.8.6.3): two separators in a row are an
   error; data that starts with a separator gets an issue (the elements are
   still read).
@@ -180,9 +199,16 @@ per GS1 Digital Link URI Syntax 1.7.0:
   `8006` → `[22] [10] [21]`; …); a payment slip (`415`) requires its
   payment reference (`8020`) in the path. Another sequence is an issue.
   The free-text keys (`401`, `8004`, `8010`) take any value of their
-  character set whose first four characters are digits, so a path that
+  character set that starts with four digits and goes on, so a path that
   only looks like one (`/reports/8004/2024-q3`) is a conformant Digital
-  Link: nothing in the URI tells the two apart.
+  Link: nothing in the URI tells the two apart. Four digits and nothing
+  after them are no key of a path (URI Syntax 1.7.0 §6.1.1: a URI that
+  its RE1 does not match is no uncompressed Digital Link URI), so
+  `/reports/8004/2024` is a plain `url`, whatever query string follows.
+  This rule is the scanner's reading of the URI Syntax, not of the
+  dictionary: the reference GS1 Syntax Engine reads such a path. In an
+  element string or a data attribute the same four digits are read as the
+  dictionary reads them.
 - **Query string.** Parameters are separated by `&` or `;`, the two
   delimiters of the URI grammar (URI Syntax 1.7.0 §4.11,
   `queryStringDelim`), where the reference GS1 Syntax Engine splits on
@@ -200,9 +226,23 @@ per GS1 Digital Link URI Syntax 1.7.0:
   form), then checked as an element string value (above). A decoded NUL
   is an issue, and so is an AI stated twice.
 - **The URI's form.** A character outside the URI character set, an
-  invalid escape, a host character no domain holds, the trailing slash and
+  invalid escape, a sign that a value writes as it is and that the URI must
+  percent-encode, a host character no domain holds, the trailing slash and
   a compressed path are issues of the URI's form: they leave the GS1 data
-  readable.
+  readable. A retail mode takes a link that has no other issue into its
+  pack, the compressed one excepted (01-report.md § Retail).
+- **Signs to percent-encode** (DL URI Syntax 1.7.0 §4.2): `!`, `&`, `'`,
+  `(`, `)`, `*`, `+`, `,`, `/`, `:`, `;`, `=` and `?` in the value of an AI,
+  in the path or the query string. One issue for a value, with each sign once
+  and its escape: `"AI (10) value 'A+B': the URI must percent-encode '+' as
+  '%2B' (DL URI Syntax 1.7.0 §4.2)"`. The value is read as its encoded form
+  would be, and `canonical` holds that form. The reference engine reads these
+  signs without a word; the issue is for whoever is about to print the URI,
+  since the software that finds an address in a text may cut it at one of
+  them. No issue for `+` in the query string (a space there), for the `/` of a
+  birth sequence (7258), which the grammar writes as it is (§4.10), nor
+  outside the AI values: the path before the key, a parameter in `ignored`,
+  the fragment.
 - **Conversion, offline.** When the GS1 data has no issue (an issue of
   the URI's form alone allows it) and the path is not compressed,
   `element_string` is what a reader
@@ -217,8 +257,9 @@ per GS1 Digital Link URI Syntax 1.7.0:
   the lexical order of the AIs, as in `canonical` (the reference engine
   writes the predefined-length ones first); absent without a primary key,
   when an AI is no data attribute, or when the key lacks a qualifier its
-  path requires: no Digital Link URI states a payment slip (`415`) without
-  its payment reference (`8020`).
+  path requires (no Digital Link URI states a payment slip (`415`) without
+  its payment reference (`8020`)), or when the key is four digits and
+  nothing after them.
 - **Compressed URIs.** A final path segment of `eh` and 24 lower-case
   hexadecimal digits, or `ex` and 16 base64url characters, can carry a
   96-bit EPC binary string (GS1 Digital Link compression of EPC binary
@@ -272,7 +313,7 @@ per GS1 Digital Link URI Syntax 1.7.0:
 | EAN/UPC symbol whose digits are a Restricted Circulation Number | `gs1` | `true` | `restricted_circulation` (`region` or `company`) | a number valid only in its region or company (variable-measure or in-store items), not a GTIN: no `digital_link`. The same number under an AI (a GS1 DataBar, an ITF-14, an element string, a Digital Link URI) is `false`, with the RCN issue: GS1 permits it in EAN/UPC symbols only. |
 | GS1 Digital Link URI, valid | `gs1_digital_link` | `true` | — | the Sunrise-2027 retail form; also a working URL |
 | GS1 Digital Link URI in a symbology that is no Digital Link carrier (Aztec Code, PDF417, Code 128, rMQR …) | `gs1_digital_link` | `false` + the carrier issue first | `symbology` | the URI works as a link, but GS1 applications expect a Digital Link in a QR Code or a Data Matrix only: print `canonical` in one of them |
-| GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |
+| GS1 Digital Link URI, valid data in a nonconformant form (an illegal character, an invalid escape, a sign to percent-encode, a trailing slash, a legacy form read by the option) | `gs1_digital_link` | `false` | `element_string` and `canonical` present | the GS1 data is sound: `canonical` is the URI to encode instead |
 | compressed GS1 Digital Link URI (an SGTIN-96) | `gs1_digital_link` | `false` | `compressed` = `true`, `gtin` `null`, `requisites`, `element_string` and `canonical` absent | decompressed offline, keys unverified: the compressed form has no check digit, so an ordinary word can decode to a GTIN. Verify the keys before using them. |
 | GS1 SYNTAX in a plain QR Code (no FNC1) | `gs1` | `false` + the FNC1 issue | `symbology` `qr_code` and `content.fnc1` absent | the classic generator mistake: the issue advises "regenerate with GS1 mode enabled" (ISO 18004 §7.4.9) |
 | GS1 SYNTAX without FNC1 in another symbology | `gs1` | `false` + the FNC1 issue, citing the symbology's criterion | `symbology` and `content.fnc1` absent | the same sentence with no advice: other symbologies may leave `fnc1` absent because they do not report it, so never advise regenerating them from this row alone |

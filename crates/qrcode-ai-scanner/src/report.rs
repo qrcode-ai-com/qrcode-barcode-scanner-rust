@@ -1295,8 +1295,9 @@ pub struct RetailPack {
     )]
     pub gtin_native: Option<String>,
     /// The detections that carry the GTIN, by index in
-    /// [`ScanReport::detections`], ascending: each a conformant GS1 element
-    /// string or GS1 Digital Link URI.
+    /// [`ScanReport::detections`], ascending: each a GS1 element string or
+    /// GS1 Digital Link URI whose data has no issue (a Digital Link may have
+    /// issues of the URI's form alone).
     pub members: Vec<u32>,
     /// The member whose data is transmitted: in mode 1 the first EAN/UPC
     /// member, else the first member; in modes 2 and 3 a QR Code or Data

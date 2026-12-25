@@ -25,6 +25,7 @@ const fn is_association(code: IssueCode) -> bool {
             | IssueCode::RepeatedAiDifferentValues
             | IssueCode::SerialNotPresent
             | IssueCode::VariableMeasureWithoutMeasure
+            | IssueCode::MadeToOrderOfOtherIndicator
             | IssueCode::RestrictedCirculationNumber
     )
 }

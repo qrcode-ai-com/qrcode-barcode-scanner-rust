@@ -73,17 +73,21 @@ fit it, and every linter the dictionary names passes (check digits, dates
 such as `yymmd0`, where day 00 is allowed and 31 February is not, times,
 country and currency codes). Then the association rules that hold within one
 symbol: AIs that must not appear together, a repeated AI with different
-values, a serial beside a digital signature. A Restricted Circulation Number
+values, a serial beside a digital signature, a made-to-order variation (242)
+only beside a GTIN that starts with 9. A Restricted Circulation Number
 (GS1 Prefixes 02, 04 and 20 to 29, and their GS1-8 counterparts) may only be
 printed in an EAN-13, EAN-8, UPC-A or UPC-E symbol, never under an AI: in one
 of those four symbols the payload names its scope in `restricted_circulation`
-(`region` or `company`) and stays conformant, without a Digital Link; in a GS1
+(`region` or `company`) and stays conformant, without a Digital Link (a UPC-E
+such as `00100052` too, which GS1 keeps for a company's own use); in a GS1
 DataBar, an ITF-14, an element string or a Digital Link URI it is an issue
 (GenSpecs 1.2.2.2.1). Digital Link (DL URI Syntax
 1.7.0) adds its own grammar: the 16 primary keys and the order of their
 qualifiers (`01 → 22 → 10 → 21`, or `01 → 235`), a 14-digit GTIN, only data
 attributes in the query string, an AI only once. Its values are
-percent-decoded before they are checked. A URL whose path holds no primary
+percent-decoded before they are checked, and a sign that the URI must
+percent-encode, such as the `+` of `/10/A+B`, is an issue that gives its escape
+(`%2B`). A URL whose path holds no primary
 key with a valid value, such as `/2024/01/` and fourteen digits whose check
 digit fails, is a plain `url`. A compressed URI (`eh…`, `ex…`) holding an
 SGTIN-96 is decompressed offline, `compressed: true`, with an issue of its
@@ -250,9 +254,12 @@ qrscan item.png --retail mode2
 }
 ```
 
-Only conformant GS1 data with a GTIN joins a pack: a URL, a text, GS1 syntax
-without FNC1 or GS1 data in a symbology that does not carry it is never sent,
-and every detection stays in `detections`. Two symbols of one item that state
+Only GS1 data without an issue and with a GTIN joins a pack: a URL, a text, GS1
+syntax without FNC1 or GS1 data in a symbology that does not carry it is never
+sent, and every detection stays in `detections`. A Digital Link whose only
+issues are about the form of the address, such as a trailing slash or the `+`
+of `/10/A+B`, joins too: its GTIN and its lot are checked, and a till should not
+lose the product for a sign in the address. It still says `conformant: false`. Two symbols of one item that state
 an attribute with different values (a lot, an expiry) are listed in the
 pack's `conflicts`; two GTINs in one image are two packs and set
 `gtin_conflict`, since a still image cannot tell two items from one item whose

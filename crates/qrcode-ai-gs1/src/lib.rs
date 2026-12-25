@@ -157,7 +157,7 @@ pub fn parse_gtin(gtin14: &str) -> Gs1Data {
 /// except for one rule: a Restricted Circulation Number is no issue here. These four symbols
 /// are the only ones that may carry one (GS1 General Specifications 1.2.2.2.1), and they carry
 /// no AI. The element `(01)` and `gtin` still hold the 14 digits, as for a GTIN;
-/// [`gs1_prefix_range`] tells an RCN apart.
+/// [`gs1_prefix_range`] tells an RCN apart, and [`upce_prefix_range`] in a UPC-E.
 ///
 /// ```
 /// use qrcode_ai_gs1::{gs1_prefix_range, parse_ean_upc, parse_gtin};
@@ -269,8 +269,8 @@ pub enum Gs1PrefixRange {
     /// 953 to 976.
     Gtin8,
     /// A Restricted Circulation Number that a company assigns for its own use: GS1 Prefixes
-    /// 0000000 and 04, GS1-8 Prefixes 000 to 099 and 200 to 299. No GTIN, and no AI may carry
-    /// it (§1.2.2.2.1).
+    /// 0000000 and 04, GS1-8 Prefixes 000 to 099 and 200 to 299, and the numbers of a UPC-E
+    /// that [`upce_prefix_range`] tells. No GTIN, and no AI may carry it (§1.2.2.2.1).
     RestrictedWithinCompany,
     /// A Restricted Circulation Number for one geographic area, its structure set by the GS1
     /// Member Organisation there (variable-measure items, for instance): GS1 Prefixes 02 and 20
@@ -312,8 +312,8 @@ impl Gs1PrefixRange {
 /// or 14 ASCII digits. The check digit is not checked here ([`check_digit_ok`] does that), and
 /// nothing else of the number is read.
 ///
-/// - 8 digits are a GTIN-8 (an EAN-8 symbol's digits; expand a UPC-E symbol's with
-///   [`expand_upce_to_upca`] first), read on Table 1-5 by its GS1-8 Prefix, its first three
+/// - 8 digits are a GTIN-8 (an EAN-8 symbol's digits; read a UPC-E symbol's with
+///   [`upce_prefix_range`]), read on Table 1-5 by its GS1-8 Prefix, its first three
 ///   digits.
 /// - 12, 13 and 14 digits are read on Table 1-4 in their 13-digit form: a GTIN-12 takes a
 ///   leading zero, a 14-digit value drops its indicator digit.
@@ -342,6 +342,42 @@ pub fn gs1_prefix_range(gtin: &str) -> Option<Gs1PrefixRange> {
     prefix::range(gtin)
 }
 
+/// What the 8 digits of a UPC-E symbol say its number is for: the range of its UPC-A expansion
+/// ([`gs1_prefix_range`]), except for the numbers GS1 keeps, in a UPC-E, for a company's own use
+/// (local assigned codes, retailer zero-suppression codes, velocity codes): Restricted
+/// Circulation Numbers, told as the General Specifications 26.0 test them (§7.10, Figure 7-16;
+/// §2.1.11.3, Figure 2-1). `None` unless `upce` holds 8 ASCII digits; the check digit is not
+/// checked here.
+///
+/// The same twelve digits in a UPC-A are a GTIN: the UPC-E is the carrier §2.1.11.3 gives these
+/// numbers, and Tables 1-4 and 1-6 give their prefixes to companies.
+///
+/// ```
+/// use qrcode_ai_gs1::{Gs1PrefixRange, expand_upce_to_upca, gs1_prefix_range, upce_prefix_range};
+///
+/// // a local assigned code: a number for use inside one company
+/// assert_eq!(
+///     upce_prefix_range("00100052"),
+///     Some(Gs1PrefixRange::RestrictedWithinCompany)
+/// );
+/// // its twelve digits, printed as a UPC-A
+/// let upca = expand_upce_to_upca("00100052");
+/// assert_eq!(upca.as_deref(), Some("001000000052"));
+/// assert_eq!(
+///     gs1_prefix_range("001000000052"),
+///     Some(Gs1PrefixRange::UpcCompanyPrefix)
+/// );
+/// // an ordinary UPC-E
+/// assert_eq!(
+///     upce_prefix_range("01234565"),
+///     Some(Gs1PrefixRange::UpcCompanyPrefix)
+/// );
+/// ```
+#[must_use]
+pub fn upce_prefix_range(upce: &str) -> Option<Gs1PrefixRange> {
+    prefix::upce_range(upce)
+}
+
 /// Read `url` as a GS1 Digital Link URI (GS1 Digital Link URI Syntax 1.7.0, any host, any
 /// path prefix). `None`: a plain URL (no allowed scheme, no host, or no path whose walk from
 /// its end finds a primary key with a valid value, nor a compressed path that decompresses to
@@ -355,8 +391,8 @@ pub fn parse_digital_link(url: &str, legacy: bool) -> Option<DigitalLink> {
 /// `None` exactly when it reads `url` as a GS1 Digital Link URI. A caller can then tell an
 /// ordinary web address from one that names a GS1 key it cannot read: an AI that is no
 /// Digital Link primary key, a primary key whose value fails a check (with that check's
-/// issue), or a form URI Syntax 1.3.0 removed. What [`parse_digital_link`] returns does not
-/// change.
+/// issue) or is four digits and nothing after them, or a form URI Syntax 1.3.0 removed. What
+/// [`parse_digital_link`] returns does not change.
 ///
 /// ```
 /// use qrcode_ai_gs1::{DigitalLinkRefusal, digital_link_refusal};
@@ -367,6 +403,9 @@ pub fn parse_digital_link(url: &str, legacy: bool) -> Option<DigitalLink> {
 ///     reason,
 ///     Some(DigitalLinkRefusal::NotAPrimaryKey { ai: "02".to_owned() })
 /// );
+/// // a page of the year 2024, not an asset (8004)
+/// let reason = digital_link_refusal("https://example.com/8004/2024", false);
+/// assert!(matches!(reason, Some(DigitalLinkRefusal::KeyValueRefused { ai, .. }) if ai == "8004"));
 /// // a Digital Link URI is read, so nothing refused it
 /// assert_eq!(
 ///     digital_link_refusal("https://example.com/01/09520123456788", false),
@@ -380,8 +419,9 @@ pub fn digital_link_refusal(url: &str, legacy: bool) -> Option<DigitalLinkRefusa
 
 /// The Digital Link URI of an element string's elements on the canonical resolver
 /// (`https://id.gs1.org`): `None` without a primary key, when an AI outside the path is not
-/// permitted as a data attribute, or when the key lacks a qualifier its path requires (a
-/// payment slip, 415, without its reference, 8020: no Digital Link URI states it).
+/// permitted as a data attribute, when the key lacks a qualifier its path requires (a
+/// payment slip, 415, without its reference, 8020: no Digital Link URI states it), or when the
+/// key is four digits and nothing after them, which [`parse_digital_link`] reads as a plain URL.
 #[must_use]
 pub fn digital_link_of(elements: &[Gs1Element]) -> Option<String> {
     digital_link::generate(elements, digital_link::CANONICAL_STEM)

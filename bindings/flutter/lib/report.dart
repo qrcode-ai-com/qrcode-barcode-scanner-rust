@@ -463,7 +463,8 @@ class PayloadGs1 implements Payload {
   /// Circulation Number, not a GTIN (GS1 General Specifications 1.2.2.2.1):
   /// the scope it is valid in. Only these four symbols may carry one, so it
   /// is no issue there; under an AI (any other GS1 carrier, a Digital Link
-  /// URI) it is. Null otherwise.
+  /// URI) it is. A UPC-E also carries numbers for one company's own use that
+  /// are a GTIN in a UPC-A (2.1.11.3, 7.10). Null otherwise.
   final RestrictedCirculation? restrictedCirculation;
   final bool conformant;
   final List<String> issues;
@@ -477,9 +478,10 @@ class PayloadGs1 implements Payload {
   /// The GS1 Digital Link URI of this element string on
   /// `https://id.gs1.org` (DL URI Syntax 1.7.0 §4.12). Null when the element
   /// string has an issue, no primary key, an AI that a Digital Link does not
-  /// carry as a data attribute, or a key without the qualifier its path
-  /// requires (a payment slip, 415, without its reference, 8020), and for a
-  /// Restricted Circulation Number.
+  /// carry as a data attribute, a key without the qualifier its path
+  /// requires (a payment slip, 415, without its reference, 8020), or a key
+  /// of four digits and nothing after them (§6.1.1), and for a Restricted
+  /// Circulation Number.
   final String? digitalLink;
   const PayloadGs1({
     required this.elements,
@@ -979,7 +981,7 @@ enum RetailMode {
 /// Specifications 1.2.2.2.1): one geographic region, under rules its GS1
 /// Member Organisation sets (GS1 Prefixes 02 and 20 to 29), or one company,
 /// for its own use (GS1 Prefixes 04 and 0000000, GS1-8 Prefixes 000 to 099
-/// and 200 to 299). [unknown]: a value newer than this mirror.
+/// and 200 to 299, and the UPC-E numbers 2.1.11.3 keeps for it). [unknown]: a value newer than this mirror.
 enum RestrictedCirculation {
   region,
   company,
@@ -1007,8 +1009,9 @@ enum TransmitSyntax {
   };
 }
 
-/// One item of the image: the conformant GS1 symbols that carry one GTIN,
-/// and what a point-of-sale host receives for them (spec/01 § Retail).
+/// One item of the image: the GS1 symbols without a data issue that carry
+/// one GTIN, and what a point-of-sale host receives for them (spec/01
+/// § Retail).
 class RetailPack {
   /// The GTIN-14 every member carries.
   final String gtin;
@@ -1120,8 +1123,8 @@ class RetailRestricted {
 }
 
 /// What a point-of-sale scanner in a GS1 retail mode transmits for the image:
-/// its conformant GS1 symbols, one pack per GTIN-14, and its EAN/UPC symbols
-/// of a Restricted Circulation Number set aside. Null unless the scan's
+/// its GS1 symbols without a data issue, one pack per GTIN-14, and its EAN/UPC
+/// symbols of a Restricted Circulation Number set aside. Null unless the scan's
 /// retail mode is mode1, mode2 or mode3 (the wire omits the key).
 class RetailReport {
   final RetailMode mode;
