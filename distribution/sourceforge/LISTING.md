@@ -30,7 +30,15 @@ It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, 
 
 The files here are the qrscan command line for Windows, macOS and Linux, copied from the GitHub releases. The same engine is a package for Rust, Node.js, browsers and Python.
 
-Open source from QR Code AI, licensed MIT AND Apache-2.0. To scan without installing anything, use the online QR code scanner at https://qrcode-ai.com/en-US/qr-code-scanner or the barcode scanner at https://qrcode-ai.com/en-US/barcode-scanner
+To scan without installing anything, use the online QR code scanner at https://qrcode-ai.com/en-US/qr-code-scanner or the barcode scanner at https://qrcode-ai.com/en-US/barcode-scanner
+
+On a phone, the free app reads codes offline: https://qrcode-ai.com/en-US/qr-code-scanner/app for QR codes and https://qrcode-ai.com/en-US/barcode-scanner/app for barcodes
+
+To make a code whose text you know, open https://qrcode-ai.com/en-US/qr-code-generator or https://qrcode-ai.com/en-US/barcode-generator
+
+The guides show the command step by step: https://qrcode-ai.com/en-US/qr-code-scanner/cli and https://qrcode-ai.com/en-US/barcode-scanner/cli
+
+Open source from QR Code AI, licensed MIT AND Apache-2.0: https://qrcode-ai.com/en-US
 ```
 
 ### Features
@@ -57,7 +65,7 @@ The folder of each release shows its own `README.md`, written from [FILES.md](FI
 5. From a checkout of `main`, stage the files and send them:
 
    ```sh
-   version=0.14.1
+   version=0.14.2
    python3 scripts/mirror-release.py files --version $version --out /tmp/qrscan-$version
    rsync -av -e ssh /tmp/qrscan-$version/ <sourceforge user>@frs.sourceforge.net:/home/frs/project/qrcode-barcode-scanner/v$version/
    ```
@@ -70,7 +78,7 @@ Repeat steps 5 and 6 for each release, with its version.
 ## Check that it is public
 
 ```sh
-version=0.14.1
+version=0.14.2
 python3 scripts/mirror-release.py files --version $version --check https://downloads.sourceforge.net/project/qrcode-barcode-scanner/v$version
 ```
 

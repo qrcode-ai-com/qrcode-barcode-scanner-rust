@@ -11,6 +11,15 @@ at REV, read from git and never from the working tree:
 
   - each page of site.json, its body fragment from pages/ in the one layout below, as
     `<path>/index.html`, with site.css as `assets/site.css` and the pictures of assets/;
+  - the languages of site.json, English first: a page that carries a `group` exists once in each of
+    them, names each translation with `hreflang`, English as `x-default`, and every page shows the
+    one menu of languages. `not_translated` lists the languages that still wait for a page of a group,
+    and those pages name only the translations that exist. The home, install and help pages wait for
+    none. The privacy and licences pages have no group: they are in English only;
+  - the pictures of a language, where site.json holds them under `languages.<code>.pictures`: a page
+    writes `<img {{market}}>` and the stage fills its file, its true size and its description. The
+    text of a code comes from the scenes.json beside the photograph ({{market.data_matrix}}), and so
+    does the address of the original ({{market.original}}). Another photograph is another entry there;
   - the page GitHub Pages shows for an unknown address (404.html, not indexed), the icons,
     robots.txt, and sitemap.xml with the site's pages, their translations and the demo,
     and the pages of site.json's `beside`, which other repositories serve under this origin;
@@ -29,13 +38,16 @@ at REV, read from git and never from the working tree:
 
 Before writing, the stage checks every page: nothing that runs, no frame, form, remote image or
 inline style, the one stylesheet, the declared guide poster, canonical URL, translations, language,
-viewport and color-scheme declarations, a title of 50 to 60 characters and a description of 140 to
-160, no two alike. The one <script> a page holds is a block of JSON-LD data, which no browser runs:
+viewport and color-scheme declarations, a title of 50 to 60 columns and a description of 140 to
+160, where a Chinese, Japanese or Korean character takes two and a sign above or below a letter
+none, no two alike. In another language than English, no
+sentence is left in English, apart from the short names of buttons marked `lang="en"`, and each link
+to qrcode-ai.com opens the pages of that language. The one <script> a page holds is a block of JSON-LD data, which no browser runs:
 it is written from site.json and compared with it. Each picture is a file of assets/ that a page
 shows with its true size and a text alternative. site.json names the picture of this repository it
 comes from: the same bytes, or a smaller copy that scripts/build-publisher-pictures.py makes again
 when that source changes. Each internal link and anchor resolves in the staged tree, every page is linked
-from another one, no page holds more than ten links to qrcode-ai.com, and each external link is a
+from another one, no page holds more than twelve links to qrcode-ai.com, and each external link is a
 file of this repository at REV or appears in a file of this repository outside
 distribution/publisher and this program (or in site.json, as the skill's release or in its short list
 of links read outside this repository).
@@ -48,6 +60,7 @@ Exit 0 when the step passes, 1 when it fails, 2 for usage. Stdlib only.
 """
 import argparse
 import datetime
+import functools
 import hashlib
 import html
 import html.parser
@@ -59,7 +72,9 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from satellite_stage import REPOSITORY, ROOT, Refused, git, tree
@@ -83,8 +98,30 @@ SERVED_TYPES = {".html": ("text/html",), ".css": ("text/css",), ".json": ("appli
 NOT_SERVED = ("README.md", "LICENSE", "SOURCE.json", ".nojekyll")
 DATA = "application/ld+json"
 PRODUCT_SITE = "https://qrcode-ai.com"
-MOST_PRODUCT_LINKS = 10
+SCENES = "docs/assets/scenes"  # the sample photographs, with the text of their codes in scenes.json
+RAW = REPOSITORY.replace("https://github.com/", "https://raw.githubusercontent.com/")
+# The front page of the repository that a regional language reads.
+FRONT_PAGES = {"es-MX": "es", "fr-CA": "fr", "zh-HK": "zh-TW"}
+# The links whose address and words site.json holds once per language: they change when a page of
+# ours outside this site is translated.
+NAMED_LINKS = ("demo", "python_docs")
+# A language of the site always has these pages. Another group may wait for a translation.
+IN_EVERY_LANGUAGE = ("home", "install", "support")
+GUIDE_POSTER = "/assets/canva-guide.jpg"  # shared; a language with a photograph of its own has canva-guide-<code>.jpg
+MOST_PRODUCT_LINKS = 12
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
+ENGLISH = "en"
+# Words of English prose that no other language of the site uses. Two of them in one sentence are a
+# sentence that was not translated.
+ENGLISH_WORDS = {"the", "and", "with", "your", "from", "this", "that", "are", "is", "of", "for", "you", "it", "its",
+                 "which", "how", "can", "each", "when", "what", "to", "be", "if", "into", "every", "has", "not"}
+# The words above that another language writes the same way: they prove nothing in its texts.
+SHARED_WITH_ENGLISH = {"af": {"is", "of"}, "ca": {"has"}, "cs": {"to"}, "da": {"for", "to"}, "hu": {"be", "is"}, "lt": {"to"},
+                       "nb": {"for", "to"}, "nl": {"is", "of"}, "pl": {"to"}, "ro": {"are"}, "sk": {"to"}, "sl": {"to"},
+                       "sr": {"to"}, "vi": {"to"}}
+LONGEST_ENGLISH_NAME = 8  # words in one element marked lang="en" on a page of another language
+VOID_TAGS = {"area", "br", "col", "hr", "img", "link", "meta", "wbr"}
+INLINE_TAGS = {"a", "abbr", "b", "bdi", "br", "cite", "em", "i", "img", "kbd", "small", "span", "strong", "sub", "sup", "wbr"}
 ICON, TOUCH_ICON, CARD = "/assets/icon-96.png", "/assets/apple-touch-icon.png", "/assets/card.jpg"
 CARD_SIZE = (1200, 630)
 HEAVIEST_PICTURE = 100_000
@@ -104,9 +141,21 @@ def commit_of(revision, root):
         raise Refused(f"{revision} is not a commit of this repository") from error
 
 
+@functools.lru_cache(maxsize=None)
+def committed(commit, path, root):
+    """The bytes of PATH at COMMIT. They never change, and the self-test stages one commit many times."""
+    return git("show", f"{commit}:{path}", root=root)
+
+
+@functools.lru_cache(maxsize=None)
+def committed_tree(commit, prefix, root):
+    """The files under PREFIX at COMMIT, read once for the same reason: copy the answer before a change."""
+    return tree(commit, prefix, root)
+
+
 def source_of(commit, root):
     """The files of distribution/publisher at COMMIT and its site.json."""
-    files = tree(commit, SOURCE, root)
+    files = dict(committed_tree(commit, SOURCE, root))
     try:
         config = json.loads(files["site.json"])
     except (KeyError, ValueError) as error:
@@ -118,6 +167,7 @@ def source_of(commit, root):
     named.update(page["source"] for page in config["pages"])
     named.update(page["poster"][1:] for page in config["pages"] if "poster" in page)
     named.update(path for path, picture in config["pictures"].items() if "size" in picture)
+    named.update(language["card"][1:] for language in config["languages"].values())
     for path in files:
         if path not in named and not path.startswith("mirror/"):
             raise Refused(f"{SOURCE}/{path} is neither a page of site.json nor a file the stage uses")
@@ -132,7 +182,33 @@ def source_of(commit, root):
                 raise Refused(f"{path} weighs {len(files[path])} bytes, more than {heaviest}")
     if not files["assets/favicon.ico"].startswith(b"\0\0\1\0"):
         raise Refused("assets/favicon.ico is not an icon file")
+    config["shown"] = pictures_of_languages(config, files, commit, root)
     return files, config
+
+
+def pictures_of_languages(config, files, commit, root):
+    """What the pages say of the pictures of `languages.<code>.pictures`, by file: the true size, the
+    original in this repository and, for a sample scene, the format and the text of each code."""
+    shown, scenes = {}, {}
+    for lang, language in config["languages"].items():
+        texts = [files[page["source"]].decode() for page in config["pages"] if language_of(page) == lang]
+        for name, entry in language.get("pictures", {}).items():
+            if not any(f"{{{{{name}}}}}" in text for text in texts):
+                raise Refused(f"site.json holds a picture {name} in {lang}, which no page in {lang} shows")
+            path = entry["src"].lstrip("/")
+            if path not in config["pictures"]:
+                raise Refused(f"the picture {name} in {lang}, {entry['src']}, is not one of `pictures`")
+            origin = config["pictures"][path]["from"]
+            folder, _, file = origin.rpartition("/")
+            if folder == SCENES or folder.startswith(f"{SCENES}/"):
+                if folder not in scenes:
+                    scenes[folder] = json.loads(committed(commit, f"{folder}/scenes.json", root))["scenes"]
+                codes = next((scene["codes"] for scene in scenes[folder]
+                              if file in (scene["image"]["file"], scene["thumbnail"]["file"])), [])
+            else:
+                codes = []
+            shown[entry["src"]] = {"size": picture_size(path, files[path]), "from": origin, "codes": codes}
+    return shown
 
 
 def originals(pictures, commit, root):
@@ -140,7 +216,7 @@ def originals(pictures, commit, root):
     files = {}
     for path, picture in sorted(pictures.items()):
         try:
-            original = git("show", f"{commit}:{picture['from']}", root=root)
+            original = committed(commit, picture["from"], root)
         except subprocess.CalledProcessError as error:
             raise Refused(f"{path} comes from {picture['from']}, which is not in this repository at {commit}") from error
         if "size" not in picture:
@@ -178,31 +254,63 @@ def picture_size(path, data):
     raise Refused(f"{path} is not a readable {kind[1:].upper()} picture")
 
 
+def language_of(page):
+    return page.get("lang", ENGLISH)
+
+
+def translations(config, page):
+    """The address of PAGE in each language, by hreflang, and of the English one for all the others."""
+    if "group" not in page:
+        return {}
+    group = {language_of(other): other["url"] for other in config["pages"] if other.get("group") == page["group"]}
+    ordered = {language: group[language] for language in config["languages"] if language in group}
+    return dict(ordered, **{"x-default": group[ENGLISH]}) if ENGLISH in group else ordered
+
+
+def home_of(config, language):
+    """The address of the home page in LANGUAGE."""
+    return next(page["url"] for page in config["pages"] if page.get("group") == "home" and language_of(page) == language)
+
+
 def check_routes(config):
-    """Canonical pages, reciprocal translations and the only posters served by this site."""
+    """Canonical pages, one page of each group in each language and the only posters of this site."""
     if config["origin"] != ORIGIN:
         raise Refused(f"site.json must use the publisher origin {ORIGIN}")
-    routes = {page["url"]: page for page in config["pages"]}
-    if len(routes) != len(config["pages"]):
+    languages = config["languages"]
+    if next(iter(languages), None) != ENGLISH:
+        raise Refused(f"the first language of site.json must be {ENGLISH}, the default one")
+    if len({page["url"] for page in config["pages"]}) != len(config["pages"]):
         raise Refused("site.json repeats a page URL")
-    for url, page in routes.items():
-        if not re.fullmatch(r"(?:[a-z0-9-]+/)*index\.html", page["path"]) or served(page["path"]) != url:
-            raise Refused(f"the URL {url} does not match the output path {page['path']}")
-        lang = page.get("lang", "en")
-        if lang not in ("en", "fr"):
+    groups = {}
+    for page in config["pages"]:
+        url, path, lang = page["url"], page["path"], language_of(page)
+        if not re.fullmatch(r"(?:[\w-]+/)*index\.html", path) or path != path.lower() or served(path) != url:
+            raise Refused(f"the URL {url} does not match the output path {path}")
+        if unicodedata.normalize("NFD", path) != path:
+            raise Refused(f"{path} holds an accent, which two systems write in two ways")
+        if lang not in languages:
             raise Refused(f"{url} has an unsupported language {lang}")
-        if "poster" in page and page["poster"] != f"/assets/canva-guide-{lang}.jpg":
-            raise Refused(f"{url} must use its own local guide poster")
-        if "alternates" in page:
-            group = page["alternates"]
-            if not isinstance(group, dict) or set(group) != {"en", "fr", "x-default"}:
-                raise Refused(f"{url} needs en, fr and x-default alternates")
-            if group[lang] != url or group["x-default"] != group["en"]:
-                raise Refused(f"{url} has the wrong self or default alternate")
-            for other_lang in ("en", "fr"):
-                other = routes.get(group[other_lang])
-                if not other or other.get("lang", "en") != other_lang or other.get("alternates") != group:
-                    raise Refused(f"{url} has a missing or nonreciprocal {other_lang} alternate")
+        spoken = {lang.lower(), lang.split("-")[0]}  # the guide in es-MX may show the photograph of the one in es
+        if "poster" in page and page["poster"] not in {GUIDE_POSTER, *(GUIDE_POSTER.replace(".jpg", f"-{code}.jpg") for code in spoken)}:
+            raise Refused(f"{url} must use its own local guide poster, or the one that languages share")
+        if "group" in page:
+            if lang in groups.setdefault(page["group"], {}):
+                raise Refused(f"the group {page['group']} has two pages in {lang}")
+            groups[page["group"]][lang] = url
+        elif lang != ENGLISH:
+            raise Refused(f"{url} is in {lang} and belongs to no group of translations")
+    waiting = config.get("not_translated", {})
+    for group in waiting:
+        if group in IN_EVERY_LANGUAGE or group not in groups or ENGLISH in waiting[group]:
+            raise Refused(f"site.json cannot let the group {group} wait for a translation")
+    for group, urls in groups.items():
+        for lang in languages:
+            if lang not in urls and lang not in waiting.get(group, []):
+                raise Refused(f"the group {group} has no page in {lang}")
+            if lang in urls and lang in waiting.get(group, []):
+                raise Refused(f"the group {group} has a page in {lang}, which site.json still waits for")
+    if "home" not in groups:
+        raise Refused("site.json has no home page")
 
 
 def search_console(config):
@@ -257,7 +365,7 @@ def skill_files(archive, skill, root):
     if "SKILL.md" not in files:
         raise Refused("the skill archive has no SKILL.md at its root")
     try:
-        released = tree(skill["revision"], skill["path"], root)
+        released = committed_tree(skill["revision"], skill["path"], root)
     except subprocess.CalledProcessError as error:
         raise Refused(f"the skill's release commit {skill['revision']} is not in this clone: fetch it") from error
     if files != released:
@@ -275,6 +383,13 @@ def full_title(config, page):
     return f"{page['title']} · {config['brand']}"
 
 
+def columns(text):
+    """The width of TEXT in a list of results: a Chinese, Japanese or Korean character takes the room
+    of two letters, and a sign above or below a letter, as in Thai, takes none."""
+    return sum(0 if unicodedata.category(character) == "Mn" else
+               2 if unicodedata.east_asian_width(character) in "WF" else 1 for character in text)
+
+
 def page_metadata(config, page):
     """The icons, and for an indexed page its public URL, its translations and its social card."""
     tags = [("link", {"rel": "icon", "href": ICON, "type": "image/png", "sizes": "96x96"}),
@@ -284,13 +399,14 @@ def page_metadata(config, page):
     address = ORIGIN + page["url"]
     if config.get("canonical_urls"):
         tags.append(("link", {"rel": "canonical", "href": address}))
-    for language, url in page.get("alternates", {}).items():
+    for language, url in translations(config, page).items():
         tags.append(("link", {"rel": "alternate", "hreflang": language, "href": ORIGIN + url}))
-    image = ORIGIN + page.get("poster", CARD)
-    alternative = page.get("poster_alt", config["card_alt"])
+    language = config["languages"][language_of(page)]
+    image = ORIGIN + page.get("poster", language["card"])
+    alternative = page.get("poster_alt", language["card_alt"])
     for key, value in {
         "og:type": "article" if "poster" in page else "website", "og:site_name": config["brand"],
-        "og:locale": "fr_FR" if page.get("lang") == "fr" else "en_US", "og:title": page["title"],
+        "og:locale": language["locale"], "og:title": page["title"],
         "og:description": page["description"], "og:url": address, "og:image": image,
         "og:image:alt": alternative,
         "twitter:card": "summary_large_image", "twitter:title": page["title"],
@@ -305,28 +421,29 @@ def structured_data(config, page):
     """The JSON-LD of an indexed page: who publishes it, what the scanner is and where the page sits.
 
     Each value is on the page or in site.json. It holds no rating, no review and no price."""
-    address, language = ORIGIN + page["url"], page.get("lang", "en")
+    address, language = ORIGIN + page["url"], language_of(page)
+    home, product = ORIGIN + home_of(config, language), config["languages"][language]["product"]
     publisher = {"@type": "Organization", "@id": f"{PRODUCT_SITE}/#organization", "name": config["brand"],
                  "url": f"{PRODUCT_SITE}/", "logo": ORIGIN + TOUCH_ICON,
                  "sameAs": [REPOSITORY.rsplit("/", 1)[0]]}
-    site = {"@type": "WebSite", "@id": f"{ORIGIN}/#website", "url": f"{ORIGIN}/", "name": config["product"],
-            "publisher": {"@id": publisher["@id"]}}
+    site = {"@type": "WebSite", "@id": f"{home}#website", "url": home, "name": product,
+            "inLanguage": language, "publisher": {"@id": publisher["@id"]}}
     about = {"@type": "WebPage", "@id": f"{address}#page", "url": address, "name": page["title"],
              "description": page["description"], "inLanguage": language, "isPartOf": {"@id": site["@id"]}}
     graph = [publisher, site, about]
-    if page["url"] == "/":
+    if page.get("group") == "home":
         site["description"] = page["description"]
         about["about"] = {"@id": f"{REPOSITORY}#code"}
         graph.append({"@type": "SoftwareSourceCode", "@id": f"{REPOSITORY}#code", "name": config["product"],
                       "description": page["description"], "codeRepository": REPOSITORY,
                       "programmingLanguage": "Rust", "license": f"{ORIGIN}/terms/",
-                      "image": ORIGIN + CARD, "author": {"@id": publisher["@id"]}})
+                      "image": ORIGIN + config["languages"][language]["card"], "author": {"@id": publisher["@id"]}})
     else:
         if "poster" in page:
             about.update({"@type": "TechArticle", "headline": page["title"], "image": ORIGIN + page["poster"],
                           "author": {"@id": publisher["@id"]}, "publisher": {"@id": publisher["@id"]}})
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": config["product"], "item": f"{ORIGIN}/"},
+            {"@type": "ListItem", "position": 1, "name": product, "item": home},
             {"@type": "ListItem", "position": 2, "name": page["title"], "item": address}]})
     text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return text.replace("<", "\\u003c")
@@ -338,49 +455,102 @@ def on_this_page(body):
                    for anchor, name in re.findall(r'<h2 id="([a-z0-9-]+)">([^<]+)</h2>', body))
 
 
+def language_links(config, page):
+    """The menu of languages: this page in each language or, for a page in English only, the home."""
+    addresses = translations(config, page)
+    return [(language, addresses.get(language) or home_of(config, language), record["name"])
+            for language, record in config["languages"].items()]
+
+
+def language_menu(config, page):
+    """The menu in the header. <details> opens it with a click, a tap or the keyboard, with no script."""
+    lang = language_of(page)
+    record = config["languages"][lang]
+    lines = [f'<nav class="languages" aria-label="{html.escape(record["words"]["language"])}">', "<details>",
+             f'<summary><span class="sign" aria-hidden="true">文A</span> '
+             f'<span class="said">{html.escape(record["words"]["language"])}: </span>{html.escape(record["name"].partition(" (")[0])}</summary>',
+             "<ul>"]
+    for language, url, name in language_links(config, page):
+        current = ' aria-current="true"' if language == lang else ""
+        lines.append(f'<li><a href="{html.escape(url)}" hreflang="{language}" lang="{language}"{current}>'
+                     f'{html.escape(name)}</a></li>')
+    return [*lines, "</ul>", "</details>", "</nav>"]
+
+
+def demos(config):
+    """The addresses of the online demo, one for each language that has its own."""
+    return list(dict.fromkeys(language["demo"]["url"] for language in config["languages"].values()))
+
+
+def attributes_of(entry, lang):
+    """The attributes of a link to ENTRY of site.json, {url, lang, words…}, in a page in LANG."""
+    spoken = f' hreflang="{entry["lang"]}"' if entry["lang"] != lang else ""
+    return f'href="{html.escape(entry["url"])}"{spoken}'
+
+
+def named_links(body, language, lang):
+    """BODY with the links that site.json holds once per language: {{demo}} stands for the attributes
+    of the link to the demo and {{demo.button}} for its words, and so on for {{python_docs}}."""
+    for name in NAMED_LINKS:
+        for key, value in language.get(name, {}).items():
+            body = body.replace(f"{{{{{name}.{key}}}}}", html.escape(value))
+        if name in language:
+            body = body.replace(f"{{{{{name}}}}}", attributes_of(language[name], lang))
+    return body
+
+
+def language_pictures(body, language, shown):
+    """BODY with the pictures that site.json holds for the language: {{market}} stands for the file,
+    the size and the description of one, {{market.original}} for the address of its original,
+    {{market.ean13}} for the text of a code in it and {{market.ean13.format}} for its format."""
+    for name, entry in language.get("pictures", {}).items():
+        facts = shown[entry["src"]]
+        width, height = facts["size"]
+        words = {name: f'src="{entry["src"]}" width="{width}" height="{height}" alt="{html.escape(entry["alt"])}"',
+                 f"{name}.original": f"{RAW}/main/{facts['from']}"}
+        for code in facts["codes"]:
+            words[f"{name}.{code['symbology']}"] = html.escape(code["text"])
+            words[f"{name}.{code['symbology']}.format"] = html.escape(code["format"])
+        for key, value in words.items():
+            body = body.replace(f"{{{{{key}}}}}", value)
+    return body
+
+
 def layout(config, page, body):
     """One page of the site: the shared head, header and footer around the body fragment."""
     def nav(other):
-        url = other.get("alternates", {}).get(lang, other["url"])
-        current = ' aria-current="page"' if url == page.get("url") else ""
-        translations = {"Home": "Accueil", "Privacy": "Confidentialité", "Licences": "Licences",
-                        "Support": "Assistance", "Canva guide": "Guide Canva"}
-        label = translations.get(other["nav"], other["nav"]) if french else other["nav"]
-        return f'<li><a href="{html.escape(url)}"{current}>{html.escape(label)}</a></li>'
-    lang = page.get("lang", "en")
-    french = lang == "fr"
-    skip = "Aller au contenu" if french else "Skip to the content"
-    kind = "guide" if "poster" in page else {"/": "home", None: "lost"}.get(page.get("url"), "reference")
+        current = ' aria-current="page"' if other["url"] == page.get("url") else ""
+        return f'<li><a href="{html.escape(other["url"])}"{current}>{html.escape(other["nav"])}</a></li>'
+    lang = language_of(page)
+    language = config["languages"][lang]
+    words = language["words"]
+    if "poster" in page:
+        kind = "guide"
+    elif "url" not in page:
+        kind = "lost"
+    else:
+        kind = "home" if page.get("group") == "home" else "reference"
     metadata = []
     for tag, attributes in page_metadata(config, page):
         rendered = " ".join(f'{key}="{html.escape(value)}"' for key, value in attributes.items())
         metadata.append(f"<{tag} {rendered}>")
     if "url" in page:
         metadata.append(f'<script type="{DATA}">{structured_data(config, page)}</script>')
-    demo = config["demo"]
-    if french:
-        footer = [
-            f'<p>Le code source de {html.escape(config["product"])} est disponible dans le '
-            f'<a href="{REPOSITORY}">dépôt du scanner</a>. Ce site est généré depuis son dossier '
-            f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
-            f'<p>{html.escape(config["brand"])} · <a href="{PRODUCT_SITE}/fr-FR">qrcode-ai.com</a>. '
-            "Ce site ne contient ni cookies, ni outils de mesure d’audience, et n’exécute aucun script.</p>",
-        ]
-    else:
-        footer = [
-            f'<p>{html.escape(config["product"])} is open source. Its source code is in the '
-            f'<a href="{REPOSITORY}">scanner\'s repository</a>, and this site is generated from its folder '
-            f'<a href="{REPOSITORY}/tree/main/{SOURCE}">{SOURCE}</a>.</p>',
-            f'<p>{html.escape(config["brand"])}: <a href="{PRODUCT_SITE}/en-US">qrcode-ai.com</a>. '
-            "This site has no cookies and no analytics, and it runs no scripts.</p>",
-        ]
-    body = body.strip()
+    places = {"product": html.escape(language["product"]), "brand": html.escape(config["brand"]),
+              "repository": REPOSITORY, "folder": f"{REPOSITORY}/tree/main/{SOURCE}", "source": SOURCE,
+              "readme": f"{REPOSITORY}/blob/main/docs/readme/README.{FRONT_PAGES.get(lang, lang)}.md",
+              "website": f"{PRODUCT_SITE}/{language['regions'][0]}"}
+    demo = language["demo"]
+    body = language_pictures(named_links(body.strip(), language, lang), language, config["shown"])
+    direction = f' dir="{language["dir"]}"' if "dir" in language else ""
+    if "{{" in body:
+        raise Refused(f"{page['source']} holds a name in braces that the stage program does not know")
     if kind == "reference":
-        body = "\n".join(['<nav class="contents" aria-label="On this page">', "<ul>", on_this_page(body).rstrip(),
-                          "</ul>", "</nav>", '<div class="text">', body, "</div>"])
+        body = "\n".join([f'<nav class="contents" aria-label="{html.escape(words["contents"])}">', "<ul>",
+                          on_this_page(body).rstrip(), "</ul>", "</nav>", '<div class="text">', body, "</div>"])
     return "\n".join([
         "<!doctype html>",
-        f'<html lang="{lang}">',
+        f'<html lang="{lang}"{direction}>',
         "<head>",
         '<meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
@@ -391,22 +561,23 @@ def layout(config, page, body):
         '<link rel="stylesheet" href="/assets/site.css">',
         "</head>",
         f'<body class="{kind}">',
-        f'<a class="skip" href="#main">{skip}</a>',
+        f'<a class="skip" href="#main">{html.escape(words["skip"])}</a>',
         "<header>",
-        f'<p class="brand"><a href="/"><img src="{ICON}" alt="" width="96" height="96"> '
-        f'<span>{html.escape(config["product"])}</span></a></p>',
-        '<nav aria-label="Site">',
+        f'<p class="brand"><a href="{html.escape(home_of(config, lang))}"><img src="{ICON}" alt="" width="96" height="96"> '
+        f'<span>{html.escape(language.get("short", language["product"]))}</span></a></p>',  # one line at 1100 px
+        f'<nav class="site" aria-label="{html.escape(words["site"])}">',
         "<ul>",
-        *[nav(other) for other in config["pages"] if other.get("nav")],
-        f'<li><a class="demo" href="{html.escape(demo["url"])}">{html.escape(demo["nav_fr" if french else "nav"])}</a></li>',
+        *[nav(other) for other in config["pages"] if other.get("nav") and language_of(other) == lang],
+        f'<li><a class="demo" {attributes_of(demo, lang)}>{html.escape(demo["menu"])}</a></li>',
         "</ul>",
         "</nav>",
+        *language_menu(config, page),
         "</header>",
         '<main id="main">',
         body,
         "</main>",
         "<footer>",
-        *footer,
+        *[f"<p>{line.format(**places)}</p>" for line in words["footer"]],
         "</footer>",
         "</body>",
         "</html>",
@@ -422,9 +593,9 @@ def sitemap(config):
     for page in config["pages"]:
         lines += ["<url>", f"<loc>{html.escape(ORIGIN + page['url'])}</loc>"]
         lines += [f'<xhtml:link rel="alternate" hreflang="{language}" href="{html.escape(ORIGIN + url)}"/>'
-                  for language, url in page.get("alternates", {}).items()]
+                  for language, url in translations(config, page).items()]
         lines.append("</url>")
-    for url in [config["demo"]["url"], *config.get("beside", [])]:
+    for url in [*demos(config), *config.get("beside", [])]:
         if not url.startswith(f"{ORIGIN}/"):
             raise Refused(f"{url} is not an address of {ORIGIN}: a sitemap names its own site only")
         lines += ["<url>", f"<loc>{html.escape(url)}</loc>", "</url>"]
@@ -438,12 +609,39 @@ class Page(html.parser.HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.problems, self.ids, self.links, self.counts = [], set(), [], {}
-        self.lang = self.charset = self.viewport = self.scheme = None
+        self.lang = self.dir = self.charset = self.viewport = self.scheme = None
         self.title, self.description, self.in_title, self.stylesheets = "", "", False, []
         self.metadata, self.images, self.data, self.in_data = [], [], [], False
+        self.menu, self.in_menu = [], False
+        # The prose, one text for each block: what is code or marked lang="en" stands apart.
+        self.prose, self.block, self.open, self.names, self.name = [], "", [], [], ""
+
+    def end_block(self):
+        text = " ".join(self.block.split())
+        if text:
+            self.prose.append(text)
+        self.block = ""
+
+    def quiet(self):
+        """What the text at this point is: "code", "name" for lang="en" on another page, or None."""
+        return next((kind for _, kind in reversed(self.open) if kind), None)
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
+        if tag not in INLINE_TAGS and tag != "code":
+            self.end_block()
+        if tag not in VOID_TAGS:
+            kind = "code" if tag in ("code", "pre", "script") else None
+            if attributes.get("lang") == ENGLISH and tag != "html" and self.lang != ENGLISH:
+                kind = "name"
+            self.open.append((tag, kind))
+        for name in ("alt", "aria-label", "title"):
+            if attributes.get(name) and self.quiet() != "name":
+                self.prose.append(attributes[name])
+        if tag == "nav":
+            self.in_menu = attributes.get("class") == "languages"
+        elif tag == "a" and self.in_menu:
+            self.menu.append([attributes.get("hreflang"), attributes.get("href"), ""])
         self.counts[tag] = self.counts.get(tag, 0) + 1
         if len(attributes) != len(attrs):
             self.problems.append(f"duplicate attributes on <{tag}>")
@@ -458,7 +656,7 @@ class Page(html.parser.HTMLParser):
         if "id" in attributes:
             self.ids.add(attributes["id"])
         if tag == "html":
-            self.lang = attributes.get("lang")
+            self.lang, self.dir = attributes.get("lang"), attributes.get("dir")
         elif tag == "meta":
             name = attributes.get("name") or ""
             if (attributes.get("property") or "").startswith("og:") or name.startswith("twitter:") or name == "robots":
@@ -491,19 +689,38 @@ class Page(html.parser.HTMLParser):
             self.in_title = True
 
     def handle_endtag(self, tag):
+        while self.open and any(name == tag for name, _ in self.open):
+            name, kind = self.open.pop()
+            if kind == "name" and self.quiet() != "name":
+                self.names.append(" ".join(self.name.split()))
+                self.name = ""
+            if name == tag:
+                break
+        if tag not in INLINE_TAGS and tag != "code":
+            self.end_block()
+        if tag == "nav":
+            self.in_menu = False
         if tag == "title":
             self.in_title = False
         elif tag == "script":
             self.in_data = False
 
     def handle_data(self, data):
+        if self.quiet() is None:
+            self.block += data
+        elif self.quiet() == "name":
+            self.name += data
+        if self.in_menu and self.menu and self.open and self.open[-1][0] == "a":
+            self.menu[-1][2] += data
         if self.in_title:
             self.title += data
         elif self.in_data:
             self.data[-1] += data
 
 
+@functools.lru_cache(maxsize=512)
 def parse(text):
+    """The page in TEXT. The same text gives the same object, which no check changes."""
     page = Page()
     page.feed(text)
     page.close()
@@ -511,7 +728,8 @@ def parse(text):
 
 
 def served(path):
-    """The URL path a staged file is served at."""
+    """The URL path a staged file is served at, percent-encoded."""
+    path = urllib.parse.quote(path)
     if path == "index.html":
         return "/"
     if path.endswith("/index.html"):
@@ -521,12 +739,13 @@ def served(path):
 
 def target_of(url, files):
     """The staged file an absolute path of this site names, or None."""
-    path = url.lstrip("/")
+    path = urllib.parse.unquote(url.lstrip("/"))
     if path == "" or path.endswith("/"):
         path += "index.html"
     return path if path in files else None
 
 
+@functools.lru_cache
 def engine_urls(urls, commit, root):
     """The URLS that appear in a file of this repository at COMMIT, outside distribution/publisher
     and this program (whose self-test names addresses that must be refused)."""
@@ -543,22 +762,30 @@ def engine_urls(urls, commit, root):
     found = set()
     for line in html.unescape(lines.decode(errors="replace")).splitlines():
         found.update(match.rstrip(".,;:!?*") for match in URL.findall(line))
-    return found & set(urls)
+    return found & urls
+
+
+@functools.lru_cache(maxsize=4)
+def paths(commit, root):
+    """Every file and folder of COMMIT."""
+    return frozenset(git("ls-tree", "-r", "-t", "-z", "--name-only", commit, root=root).decode().split("\0")) - {""}
 
 
 def exists(commit, path, root):
-    try:
-        git("cat-file", "-e", f"{commit}:{path}", root=root)
-    except subprocess.CalledProcessError:
-        return False
-    return True
+    return path.rstrip("/") in paths(commit, root)
+
+
+@functools.lru_cache(maxsize=None)
+def integration_folders(commit, root):
+    """The folders under integrations/ at COMMIT."""
+    listing = git("ls-tree", "-d", "--name-only", commit, "integrations/", root=root).decode()
+    return frozenset(line.split("/", 1)[1] for line in listing.splitlines() if line.startswith("integrations/"))
 
 
 def check_integrations(parsed, config, commit, root):
     """Every folder under integrations/ is linked from the index and has a privacy note, or is a part."""
     covered, parts = config.get("integrations", {}), config.get("integration_parts", {})
-    listing = git("ls-tree", "-d", "--name-only", commit, "integrations/", root=root).decode()
-    folders = {line.split("/", 1)[1] for line in listing.splitlines() if line.startswith("integrations/")}
+    folders = integration_folders(commit, root)
     for folder in sorted(set(covered) & set(parts)):
         raise Refused(f"site.json names integrations/{folder} both as an integration and as a part")
     for folder in sorted(folders - set(covered) - set(parts)):
@@ -608,14 +835,82 @@ def check_site(parsed, files, config):
         others = [page for path, page in parsed.items() if path not in (definition["path"], "404.html")]
         if definition["url"] != "/" and not any(definition["url"] in page.links for page in others):
             raise Refused(f"no page links {definition['url']}")
-    shown = {image.get("src") for page in parsed.values() for image in page.images} | {ICON, TOUCH_ICON, CARD}
+    for sentence in config.get("kept_in_english", {}):
+        if not any(sentence in page.names for page in parsed.values()):
+            raise Refused(f"site.json keeps a sentence in English, but no page shows {sentence!r}")
+    cards = {language["card"] for language in config["languages"].values()}
+    shown = {image.get("src") for page in parsed.values() for image in page.images} | {ICON, TOUCH_ICON} | cards
     for path in sorted(set(config["pictures"]) - {name[1:] for name in shown if name}):
         raise Refused(f"no page shows {path}")
-    if picture_size(CARD, files[CARD[1:]]) != CARD_SIZE:
-        raise Refused(f"{CARD[1:]} is not {CARD_SIZE[0]} by {CARD_SIZE[1]}")
+    for card in sorted(cards):
+        if picture_size(card, files[card[1:]]) != CARD_SIZE:
+            raise Refused(f"{card[1:]} is not {CARD_SIZE[0]} by {CARD_SIZE[1]}")
     index = files["index.html"].decode()
     if skill["release"] not in parsed["index.html"].links or f"skill {skill['version']}" not in index:
         raise Refused(f"index.html does not name the skill {skill['version']} and link its release")
+
+
+def check_translations(parsed, config):
+    """What the staged pages say of their translations: each names a page in every language that has
+    one, itself included, and each of those pages names the same ones back."""
+    named = {}
+    for path, page in parsed.items():
+        links = [attributes for tag, attributes in page.metadata if tag == "link" and attributes.get("rel") == "alternate"]
+        group = {attributes.get("hreflang"): attributes.get("href") for attributes in links}
+        if len(group) != len(links):
+            raise Refused(f"{path} names two pages for one language")
+        named[ORIGIN + served(path)] = (path, page.lang, group)
+    grouped = {page["path"]: translations(config, page) for page in config["pages"] if "group" in page}
+    for address, (path, lang, group) in named.items():
+        if not group and path not in grouped:
+            continue
+        for language in grouped.get(path, ()):
+            if language not in group:
+                raise Refused(f"{path} names no translation for {language}")
+        for language, target in group.items():
+            if target not in named:
+                raise Refused(f"{path} names {target}, which is no page of the site")
+            other, spoken, _ = named[target]
+            if language != "x-default" and spoken != language:
+                raise Refused(f"{path} names {other} as its page in {language}, which is in {spoken}")
+        if group.get(lang) != address or group["x-default"] != group[ENGLISH]:
+            raise Refused(f"{path} does not name itself, or not English as the default")
+    for path, _, group in named.values():
+        for other, _, back in (named[target] for target in group.values()):
+            if back != group:
+                raise Refused(f"{path} names {other} as a translation, which does not name it back")
+
+
+@functools.lru_cache(maxsize=1024)
+def left_in_english(page, kept=()):
+    """The sentences of a parsed page in another language that are still in English, but the KEPT ones."""
+    words = ENGLISH_WORDS - SHARED_WITH_ENGLISH.get(page.lang, set())
+    texts = [page.title, page.description, *page.prose]
+    texts += [attributes["content"] for tag, attributes in page.metadata if tag == "meta" and attributes.get("content")]
+    left = [sentence.strip() for text in texts for sentence in re.split(r"(?<=[.!?:;])\s+|(?<=[。！？])", text)
+            if len(words & set(re.findall(r"[^\W\d_]+", sentence.lower()))) > 1]
+    return left + [name for name in page.names if len(name.split()) > LONGEST_ENGLISH_NAME and name not in kept]
+
+
+def check_language(page, definition, config):
+    """What breaks the rules of a translated site on one parsed page."""
+    lang = language_of(definition)
+    language = config["languages"][lang]
+    problems = []
+    if page.lang != lang:
+        problems.append("wrong language on <html>")
+    if page.dir != language.get("dir"):
+        problems.append("wrong writing direction on <html>")
+    if [tuple(link) for link in page.menu] != language_links(config, definition):
+        problems.append("the menu of languages differs from site.json")
+    for link in page.links:
+        if link == PRODUCT_SITE or link.startswith(f"{PRODUCT_SITE}/"):
+            region = link[len(PRODUCT_SITE):].strip("/").split("/")[0]
+            if region not in language["regions"]:
+                problems.append(f"the link {link} does not open the pages of {PRODUCT_SITE} in {language['name']}")
+    if lang != ENGLISH:
+        problems += [f"left in English: {sentence!r}" for sentence in left_in_english(page, tuple(config.get("kept_in_english", ())))]
+    return problems
 
 
 def check_pages(files, config, commit, root):
@@ -623,22 +918,22 @@ def check_pages(files, config, commit, root):
     pages = {page["path"]: page for page in config["pages"]}
     pages["404.html"] = config["not_found"]
     parsed = {path: parse(files[path].decode()) for path in pages}
+    check_translations(parsed, config)
     external = set()
     for path, page in parsed.items():
         where = f"{path}"
         problems = list(page.problems)
         definition = pages[path]
-        if page.lang != definition.get("lang", "en"):
-            problems.append("wrong language on <html>")
+        problems += check_language(page, definition, config)
         if page.metadata != page_metadata(config, definition):
             problems.append("canonical, alternate or social metadata differs from site.json")
         if page.data != ([structured_data(config, definition)] if "url" in definition else []):
             problems.append("the structured data differs from site.json")
         problems += check_images(page, definition, files)
-        if "url" in definition and len(page.title) not in TITLE_LENGTH:
-            problems.append(f"a title of {len(page.title)} characters")
-        if "url" in definition and len(page.description) not in DESCRIPTION_LENGTH:
-            problems.append(f"a description of {len(page.description)} characters")
+        if "url" in definition and columns(page.title) not in TITLE_LENGTH:
+            problems.append(f"a title of {columns(page.title)} columns")
+        if "url" in definition and columns(page.description) not in DESCRIPTION_LENGTH:
+            problems.append(f"a description of {columns(page.description)} columns")
         products = sum(link == PRODUCT_SITE or link.startswith(f"{PRODUCT_SITE}/") for link in page.links)
         if products > MOST_PRODUCT_LINKS:
             problems.append(f"{products} links to {PRODUCT_SITE}")
@@ -680,9 +975,9 @@ def check_pages(files, config, commit, root):
         raise Refused(f"site.json lists {url} as read outside the engine, but no page links it")
     prefix = f"{REPOSITORY}/"
     unread = external - set(allowed) - {config["skill"]["release"]}
-    found = engine_urls(unread, commit, root)
+    found = engine_urls(frozenset(unread), commit, root)
     for url in sorted(unread):
-        own = re.match(re.escape(prefix) + r"(?:blob|tree)/main/([^#?]+)$", url)
+        own = re.match(f"(?:{re.escape(prefix)}(?:blob|tree)|{re.escape(RAW)})/main/([^#?]+)$", url)
         if own:
             if not exists(commit, own[1], root):
                 raise Refused(f"the link {url} names a path that is not in this repository at {commit}")
@@ -724,7 +1019,7 @@ def staged(revision, archive, root=ROOT):
         if path.startswith("mirror/"):
             files[".github/workflows/" + path[len("mirror/"):]] = data
     try:
-        files["LICENSE"] = git("show", f"{commit}:LICENSE", root=root)
+        files["LICENSE"] = committed(commit, "LICENSE", root)
     except subprocess.CalledProcessError as error:
         raise Refused(f"LICENSE is missing at {commit}") from error
     files[".nojekyll"] = b""
@@ -881,7 +1176,7 @@ def self_test(archive):
             if '<meta name="robots" content="noindex">' not in lost or 'rel="canonical"' in lost:
                 failures.append("the page for an unknown address could be indexed")
             listed = re.findall(r"<loc>([^<]+)</loc>", (good / "sitemap.xml").read_text())
-            if listed != [ORIGIN + page["url"] for page in config["pages"]] + [config["demo"]["url"]] + config.get("beside", []):
+            if listed != [ORIGIN + page["url"] for page in config["pages"]] + demos(config) + config.get("beside", []):
                 failures.append("the sitemap does not list the site's pages, the demo and the pages beside it")
             if f"Sitemap: {ORIGIN}/sitemap.xml" not in (good / "robots.txt").read_text():
                 failures.append("robots.txt does not name the sitemap")
@@ -989,6 +1284,23 @@ def self_test(archive):
             card = config["pictures"][CARD[1:]]
             refused("a picture older than its source", lambda: originals({CARD[1:]: dict(card, made="0" * 64)}, commit, ROOT),
                     "is older than")
+            def with_pictures(pictures):
+                language = dict(config["languages"][ENGLISH], pictures=pictures)
+                return lambda: pictures_of_languages(dict(config, languages={ENGLISH: language}), source, commit, ROOT)
+
+            stall = {"src": "/assets/market.webp", "alt": "A market table with five codes."}
+            refused("a picture of a language that no page shows", with_pictures({"market": stall}),
+                    "holds a picture market in en, which no page in en shows")
+            shown = "pages/index.html"
+            before, source[shown] = source[shown], source[shown] + b"<img {{market}}> {{market.aztec}} {{market.original}}"
+            refused("a picture of a language that is no picture of the site",
+                    with_pictures({"market": dict(stall, src="/assets/none.webp")}), "is not one of `pictures`")
+            facts = with_pictures({"market": stall})()
+            sample = language_pictures(source[shown].decode(), {"pictures": {"market": stall}}, facts)
+            if not sample.endswith(f'<img src="/assets/market.webp" width="1080" height="720" alt="{stall["alt"]}"> '
+                                   f"PAID 14.50 {RAW}/main/{SCENES}/market.jpg"):
+                failures.append(f"a picture that site.json holds for a language became {sample[-200:]}")
+            source[shown] = before
             refused("a picture from a file that is not here", lambda: originals({"assets/x.webp": {"from": "no/such.png"}}, commit, ROOT),
                     "which is not in this repository")
             refused("a file that is not a picture", lambda: picture_size("assets/x.webp", b"RIFF"), "not a readable WEBP")
@@ -1001,6 +1313,9 @@ def self_test(archive):
                     "appears in no file of this repository")
             refused("a repository file that does not exist",
                     with_index(index.replace("</main>", f'<a href="{REPOSITORY}/blob/main/no/such/file.md">x</a></main>')),
+                    "names a path that is not in this repository")
+            refused("a photo to download that does not exist",
+                    with_index(index.replace("</main>", f'<a href="{RAW}/main/no/such/photo.jpg">x</a></main>')),
                     "names a path that is not in this repository")
             refused("a link to no page", with_index(index.replace("</main>", '<a href="/nowhere/">x</a></main>')),
                     "names no file of the site")
@@ -1033,7 +1348,105 @@ def self_test(archive):
                 refused("another social preview", lambda: changed_guide(f'property="og:image" content="{ORIGIN}{poster}"',
                                                                        'property="og:image" content="/wrong.jpg"'),
                         "metadata differs")
-                refused("untranslated alternate", lambda: changed_guide('hreflang="fr"', 'hreflang="en"'), "metadata differs")
+                refused("untranslated alternate", lambda: changed_guide('hreflang="fr"', 'hreflang="en"'),
+                        "names two pages for one language")
+            # Every language but English: the same mistakes, on its own help page and its own words.
+            helps = {language_of(page): page for page in config["pages"] if page.get("group") == "support"}
+            others = [lang for lang in config["languages"] if lang != ENGLISH]
+            for place, lang in enumerate(others):
+                own, neighbour = helps[lang]["path"], others[place - 1]
+                heads = {language: f'<link rel="alternate" hreflang="{language}" href="{html.escape(ORIGIN + page["url"])}">'
+                         for language, page in helps.items()}
+                for group in IN_EVERY_LANGUAGE:
+                    without = [page for page in config["pages"] if (page.get("group"), language_of(page)) != (group, lang)]
+                    refused(f"no {group} page in {lang}", lambda: check_routes(dict(config, pages=without)),
+                            f"the group {group} has no page in {lang}")
+                refused(f"a page in {lang} that does not name a translation",
+                        with_page(own, heads[neighbour], ""), f"names no translation for {neighbour}")
+                install = next(page for page in config["pages"]
+                               if page.get("group") == "install" and language_of(page) == lang)
+                refused(f"a page that names one in {lang}, which does not name it back",
+                        with_page("support/index.html", heads[lang],
+                                  f'<link rel="alternate" hreflang="{lang}" href="{html.escape(ORIGIN + install["url"])}">'),
+                        "which does not name it back")
+                region = config["languages"][neighbour]["regions"][0]
+                refused(f"a link in {lang} to the product's pages in {neighbour}",
+                        with_page(own, "</main>", f'<a href="{PRODUCT_SITE}/{region}">x</a></main>'), "does not open the pages of")
+                refused(f"a sentence in English in {lang}",
+                        with_page(own, "</main>", "<p>Keep the code sharp and large, with its quiet zone.</p></main>"),
+                        "left in English: 'Keep the code")
+                written = config["languages"][lang].get("dir")
+                refused(f"another writing direction in {lang}",
+                        with_page(own, f'<html lang="{lang}"' + (f' dir="{written}"' if written else ""),
+                                  f'<html lang="{lang}"' + ("" if written else ' dir="rtl"')), "wrong writing direction")
+            still = config.get("not_translated", {})
+            for group, waiting, needle in (
+                    ("support", [others[0]], "cannot let the group support wait"),
+                    ("no-such-group", [others[0]], "cannot let the group no-such-group wait"),
+                    ("canva", [ENGLISH], "cannot let the group canva wait"),
+                    ("canva", ["fr"], "has a page in fr, which site.json still waits for")):
+                refused(f"{waiting[0]} waiting for {group}",
+                        lambda: check_routes(dict(config, not_translated={group: [*still.get(group, []), *waiting]})), needle)
+            borrowed = [dict(page, poster="/assets/canva-guide-de.jpg") if (page.get("group"), language_of(page)) == ("canva", others[-1])
+                        else page for page in config["pages"]]
+            refused(f"a guide in {others[-1]} with the photograph of another language",
+                    lambda: check_routes(dict(config, pages=borrowed)), "or the one that languages share")
+            refused("a guide that is missing and that site.json does not wait for", lambda: check_routes(
+                dict(config, pages=[page for page in config["pages"] if (page.get("group"), language_of(page)) != ("canva", "fr")])),
+                "the group canva has no page in fr")
+            for text, width in (("สแกนคิวอาร์โค้ด", 12), ("掃描 QR", 7), ("قارئ", 4), ("đọc mã", 6)):
+                if columns(text) != width:
+                    failures.append(f"{text} counts for {columns(text)} columns instead of {width}")
+            # The rules of a site in several languages, on its French help page.
+            translated = next(page for page in config["pages"] if page.get("group") == "support" and language_of(page) == "fr")
+            help_page, last = translated["path"], list(config["languages"])[-1]
+            alternates = translations(config, translated)
+
+            def alternate(language, url):
+                return f'<link rel="alternate" hreflang="{language}" href="{html.escape(ORIGIN + url)}">'
+
+            def with_help(more):
+                return with_page(help_page, "</main>", f"{more}</main>")
+
+            docs = {"url": "https://docs.example/fr/", "lang": "fr", "name": "Read the Docs"}
+            moved = named_links("<a {{python_docs}}>{{python_docs.name}}</a>", {"python_docs": docs}, "fr")
+            if moved != '<a href="https://docs.example/fr/">Read the Docs</a>':
+                failures.append(f"a link that site.json moves to the page's language became {moved}")
+            refused("a link that site.json does not hold for the language",
+                    lambda: layout(config, translated, "<main id=\"main\"><a {{python_docs.words}}>x</a></main>"),
+                    "that the stage program does not know")
+            alone = [page for page in config["pages"] if (page.get("group"), language_of(page)) != ("support", last)]
+            refused("a page that is not translated into one language", lambda: check_routes(dict(config, pages=alone)),
+                    f"has no page in {last}")
+            refused("a page that does not name one of its translations",
+                    with_page(help_page, alternate(last, alternates[last]), ""), f"names no translation for {last}")
+            refused("a translation that is not named back",
+                    with_page("support/index.html", alternate("fr", translated["url"]),
+                              alternate("fr", next(page["url"] for page in config["pages"]
+                                                   if page.get("group") == "install" and language_of(page) == "fr"))),
+                    "which does not name it back")
+            refused("a translation in another language",
+                    with_page(help_page, alternate(last, alternates[last]), alternate(last, alternates[ENGLISH])),
+                    f"as its page in {last}, which is in {ENGLISH}")
+            refused("a page of the product's site in another language",
+                    with_help(f'<a href="{PRODUCT_SITE}/en-US/qr-code-scanner">x</a>'), "does not open the pages of")
+            refused("a sentence left in English", with_help("<p>Keep the code sharp and large in the picture.</p>"),
+                    "left in English")
+            refused("a long text marked as English",
+                    with_help('<p lang="en">Keep the quiet zone clear around every code that you print.</p>'), "left in English")
+            refused("a description left in English",
+                    with_help(f'<img src="{ICON}" width="96" height="96" alt="The icon of the scanner and its frame">'), "left in English")
+            refused("a menu of languages without one of them",
+                    with_page(help_page, f'<li><a href="{html.escape(alternates[last])}" hreflang="{last}" lang="{last}">'
+                                         f'{html.escape(config["languages"][last]["name"])}</a></li>\n', ""),
+                    "the menu of languages differs")
+            refused("a page that names another language", with_page(help_page, '<html lang="fr">', '<html lang="en">'),
+                    "which is in en")
+            refused("a notice in English that site.json does not keep", lambda: check_pages(
+                files, dict(config, kept_in_english={}), commit, ROOT), "left in English")
+            refused("a sentence kept in English that no page shows", lambda: check_pages(
+                files, dict(config, kept_in_english=dict(config["kept_in_english"], **{"Shown nowhere.": "x"})), commit, ROOT),
+                "no page shows 'Shown nowhere.'")
             folder = "zapier"
             link = f'href="{REPOSITORY}/tree/main/integrations/{folder}"'
 

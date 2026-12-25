@@ -1,0 +1,329 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Ókeypis <span class="whole">QR-kóðalesari</span> og strikamerkjalesari með opnum kóða</h1>
+<p class="lead">Þessi QR-kóðalesari er líka strikamerkjalesari. Hann les ljósmynd, skjámynd eða merkimiða og
+sýnir snið og nákvæman texta hvers kóða. Hann er ókeypis og virkar bæði í vafranum og í þínu eigin
+forriti.</p>
+<p class="actions"><a class="action" href="/is/setja-upp-strikamerkjalesara/">Setja lesarann upp</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Þú þarft engan aðgang. Lestrarvélin virkar án nettengingar og myndin sem þú opnar í
+prufuútgáfunni fer ekki úr tækinu þínu.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Útgáfa 0.14.2 les fimm kóða á þessari mynd:</p>
+<dl>
+<dt>QR-kóði</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Hvaða <span class="whole">QR-kóða</span> og strikamerki les hann?</h2>
+<p>Ein skönnun getur skilað mörgum kóðum á ólíkum sniðum. Það fer eftir sniðinu hversu vel gengur að lesa
+skemmdan eða skakkan kóða.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR-kóðar</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Á þessari mynd: QR-kóði, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Fylkiskóðar og staflaðir kóðar</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Á þessari mynd: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Strikamerki á vörum</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Á þessari mynd: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Önnur strikamerki</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Á þessari mynd: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Lesarinn í verkfærunum sem þú notar nú þegar</h2>
+<p>Allar útgáfurnar hér að neðan nota sömu lestrarvélina. Síðan um
+<a href="/privacy/" hreflang="en">persónuvernd</a> (á ensku) segir hvað hver þeirra les, geymir og sendir.</p>
+
+<h3 id="browser">Í vafranum og á vefnum þínum</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Vafraviðbót</h4>
+<p>Hægrismelltu á mynd og veldu „Skanna þessa mynd“. Þú sérð texta hvers kóða áður en þú opnar tengil.
+Viðbótin er til fyrir Firefox. Útgáfurnar fyrir Chrome og Edge eru ekki enn komnar í verslanir þeirra.</p>
+<p class="links"><a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Bæta
+við Firefox</a> <span>síða verslunarinnar er á ensku</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Viðbót fyrir WordPress</h4>
+<p>Settu lesarann á síðu með blokk eða stuttkóða. Gesturinn velur mynd eða tekur nýja.</p>
+<p class="links"><a href="https://is.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>lýsing á ensku</span></p>
+</li>
+<li>
+<h4>Eining fyrir Joomla</h4>
+<p>Sami lesari á hvaða einingarstað sem er í Joomla-sniðmátinu þínu.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">Í hönnunarforritinu, áður en þú prentar</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner fyrir Canva</h4>
+<p>Veldu mynd af merkimiða í hönnuninni þinni og berðu kóðana saman við rétt gildi.</p>
+<p class="links"><span class="soon">Í yfirferð hjá Canva</span>
+<a href="/is/skanna-qr-koda-canva/">Leiðbeiningar skref fyrir skref</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Viðbót fyrir Adobe Express</h4>
+<p>Les kóðana á einni síðu hönnunarinnar eða á fyrstu 20 síðunum.</p>
+<p class="links"><span class="soon">Í yfirferð hjá Adobe</span>
+<a href="/is/skanna-qr-koda-af-mynd/#adobe-express">Svona er hún notuð</a></p>
+</li>
+<li>
+<h4>Viðbót fyrir Photoshop</h4>
+<p>Skoðar alla kóða í skjalinu eða aðeins þá sem eru á svæðinu sem þú velur.</p>
+<p class="links"><span class="soon">Í þróun</span> <a href="/is/skanna-qr-koda-af-mynd/#photoshop">Svona er hún notuð</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Í kóðaritli eða vinnubók</h3>
+<ul class="rows">
+<li>
+<h4>Viðbót fyrir VS Code</h4>
+<p>Hægrismelltu á mynd í verkefninu, lestu kóðana og afritaðu textann.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Viðbót fyrir Obsidian</h4>
+<p>Les kóðana á mynd í hvelfingunni þinni og setur textann í glósuna.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>Viðbót fyrir JupyterLab</h4>
+<p>Hægrismelltu á mynd í skráalistanum. Allt gerist í vafraflipanum.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Viðbót fyrir napari</h4>
+<p>Rammar inn kóðana í myndlagi og sýnir texta þeirra.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Hnútar fyrir ComfyUI</h4>
+<p>Athuga hvort mynd sem gervigreind bjó til inniheldur enn réttan tengil eða rétt númer.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Með gervigreindarfulltrúa</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP-þjónn</h4>
+<p>Gervigreindin les kóðana á myndum sem eru í tölvunni þinni.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Færni (skill) fyrir forritunarfulltrúa</h4>
+<p>Kennir fulltrúanum að skanna myndina áður en hann notar kóðann.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Viðbót fyrir Claude
+Code og Codex</a></p>
+</li>
+<li>
+<h4>Viðbót fyrir OpenClaw</h4>
+<p>Les kóða af ljósmynd, skjámynd eða kvittun sem send er í samtalinu.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw á
+ClawHub</a></p>
+</li>
+<li>
+<h4>Viðbót fyrir Dify</h4>
+<p>Verkfæri fyrir verkflæði og fulltrúa í Dify: mynd fer inn og texti kóðanna kemur út.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pakki fyrir Pi</h4>
+<p>Les kóðana á mynd beint úr forritunarfulltrúanum Pi.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi á npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi-safnið</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">Í sjálfvirkum verkum</h3>
+<ul class="rows">
+<li>
+<h4>HTTP-þjónusta á þínum eigin þjóni</h4>
+<p>Lítill þjónn: þú sendir honum mynd og færð JSON-skýrslu til baka.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Gámamynd</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Skannar myndirnar í kóðasafni og lætur vita ef texta sem átti að finnast vantar.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>Hnútur fyrir n8n</h4>
+<p>Les kóða af myndunum í verkflæðinu þínu, á þínum eigin n8n-þjóni.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n á
+npm</a></p>
+</li>
+<li>
+<h4>Hnútur fyrir Node-RED</h4>
+<p>Les myndskrá, eða bætin í henni, á vélinni þar sem Node-RED keyrir.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Eining fyrir Activepieces</h4>
+<p>Bætir við flæðin þín skrefi sem les kóða af mynd.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+á npm</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Fer yfir lista af myndaslóðum eða myndskrám og skilar niðurstöðu fyrir hverja mynd.</p>
+<p class="links"><span>Á ensku:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Útgáfurnar fyrir Raycast, Zapier, Make og Replicate eru ekki enn komnar í söfn þeirra.
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">Frumkóðinn</a>
+er opinn, með lýsingu á ensku.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Strikamerkjalesari í þínu eigin forriti</h2>
+<div class="code">
+<div>
+<p>Lestrarvélin sjálf er í pökkunum, svo forritið þitt les myndir án þjóns.</p>
+<p>Dæmið er í Python. Vistaðu <a href="{{parcel.original}}">þessa mynd af pakka</a> við hliðina á skriftunni.
+Á miðanum eru QR-kóði og Code 128-strikamerki og dæmið skrifar út eina línu fyrir hvort þeirra.</p>
+<p>Leiðbeiningar fyrir Python eru á <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Tvær
+síður í viðbót á ensku:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust-pakkinn á
+docs.rs</a> og <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">fyrsta forritið
+á hverju máli</a>.</p>
+<p>Einnig er til stuttur leiðarvísir á íslensku: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/is" hreflang="is">að skanna QR-kóða eða strikamerki af mynd</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Dæmi í Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript í vafranum</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Skipanalína í macOS og Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Skipanalína í Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Pakkarnir fyrir Flutter, Swift, Kotlin, .NET, Go, PHP, Docker og Linux eru á
+<a href="/is/setja-upp-strikamerkjalesara/">uppsetningarsíðunni</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Algengar spurningar</h2>
+<dl class="questions">
+<div><dt>Hvernig skanna ég QR-kóða af mynd?</dt>
+<dd>Hægrismelltu á myndina í Firefox og veldu „Skanna þessa mynd“. Í skipanalínunni skrifar þú <code>qrscan
+photo.jpg</code>.</dd></div>
+<div><dt>Er myndin mín send eitthvert?</dt>
+<dd>Lestrarvélin sendir ekkert. Sumar útgáfur keyra á þjóni sem þú velur, til dæmis Apify eða þinni eigin
+HTTP-þjónustu. Þær eru taldar upp í <a href="/privacy/#integrations" hreflang="en">lýsingunni á
+persónuvernd</a> (á ensku).</dd></div>
+<div><dt>Opnar lesarinn tengilinn í QR-kóðanum?</dt>
+<dd>Nei. Þú sérð slóðina sem texta og hún opnast aðeins ef þú opnar hana.</dd></div>
+<div><dt>Hvaða myndir get ég skannað?</dt>
+<dd>PNG, JPEG, WebP og GIF. Ef enginn kóði finnst skaltu skoða
+<a href="/is/skanna-qr-koda-af-mynd/#scan-tips">ráðin um skönnun</a>.</dd></div>
+<div><dt>Þarf ég nettengingu?</dt>
+<dd>Ekki til að lesa kóða. Vélin er í pakkanum sem þú setur upp og virkar án nettengingar.</dd></div>
+<div><dt>Má ég nota lesarann í vöru sem ég sel?</dt>
+<dd>Já, ef þú heldur leyfistextunum. Kóðinn er með MIT-leyfi og sumir hlutar með Apache-2.0-leyfi. Nánari
+upplýsingar eru á <a href="/terms/" hreflang="en">leyfissíðunni</a> (á ensku).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Bara ein mynd? Skannaðu hana á netinu</h2>
+<p>QR Code AI les kóða með myndavélinni eða af mynd án þess að þú setjir neitt upp. Þar getur þú líka búið til
+kóða til að prófa.</p>
+<ul>
+<li>Lesa kóða: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni">QR-kóðalesari á netinu</a> eða
+<a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni">strikamerkjalesari á netinu</a></li>
+<li>Í símanum: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app">forrit fyrir QR-kóða</a> og
+<a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/app">forrit fyrir strikamerki</a></li>
+<li>Búa til kóða: <a href="https://qrcode-ai.com/is-IS/qr-code-generator">búa til QR-kóða</a> eða
+<a href="https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki">búa til strikamerki</a></li>
+<li>Leiðbeiningar með myndum:
+<a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations">QR-kóðar í verkfærunum þínum</a> og
+<a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations">strikamerki í verkfærunum þínum</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

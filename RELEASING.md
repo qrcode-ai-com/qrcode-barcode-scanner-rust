@@ -1330,7 +1330,8 @@ adapter 0.3.6 and skill 0.2.4 use the published scanner `0.12.3`;
 adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
 adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
 skill 0.2.7, released alone, uses the published scanner `0.14.1`;
-adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`. There is no
+adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`;
+adapter 0.4.2 and skill 0.2.10 use the published scanner `0.14.2`. There is no
 skill 0.2.8: Tessl holds that number for a package with the text of 0.2.7.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
 engine of the skill in this source: the skill can move alone, as
@@ -1633,10 +1634,10 @@ adapter and the skill back to one engine.
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.4.1 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.4.2 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.4.1` (commit `512f6bd2`), whose commit and
+`server.json` from `agents-v0.4.2` (commit `f6750d52`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
@@ -2177,7 +2178,26 @@ Linux CLI archives of an engine release without recompilation, under its own
    `image-advisories` job and `destination-acceptance.yml` at the new image, and add the
    tag to the repository in the Artifact Hub control panel.
 
-### OCI 0.14.1 — the current image
+### OCI 0.14.2 — the current image
+
+The [0.14.2 recipe](distribution/docker/v0.14.2/README.md) repackages the public
+`v0.14.2` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 21 December 2026.
+Its C library packages are `glibc` 2.44-r39. It carries the three published crates as its source,
+and no archive of the repository. The build on `main` at
+`1fcdcabd` ran 52 commands and 40 profile runs per
+architecture and found no known vulnerability: run `51685879212`, AMD64 artifact
+`17808699834`, ARM64 artifact `17809121285`. The
+[record](distribution/docker/v0.14.2/release-0.14.2.json) names them.
+
+Published on 25 December 2026: the `oci-v0.14.2` [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51699491047)
+pushed index `sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682`
+(AMD64 manifest `sha256:6dffd5410b7a3b95be101e6591aea2bbe39ef9941a290e5252c315530f36ebfd`, ARM64 manifest
+`sha256:b22b88a6e88fa0711dc0ea52bbf41520a795116d46225380285192792cbec595`) under the tag `0.14.2`.
+The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51700052216) passed on both
+native architectures. `published.json` records the index, and the weekly `image-advisories` job
+scans this image through this recipe folder.
+
+### OCI 0.14.1 — the previous MIT AND Apache-2.0 image, retained
 
 The [0.14.1 recipe](distribution/docker/v0.14.1/README.md) repackages the public
 `v0.14.1` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 21 December 2026.
@@ -2192,8 +2212,8 @@ pushed index `sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf5058
 (AMD64 manifest `sha256:4d73e78187523a7d576ebb0fc39350085d1974b2dd6733ad9b8e71db75b0669f`, ARM64 manifest
 `sha256:8fdf7c07eb1a18979fa52e34f80b25d7c8661306b008f43b51c2d55e283c0b71`) under the tag `0.14.1`.
 The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51036877633) passed on both
-native architectures. `published.json` records the index, and the weekly `image-advisories` job
-scans this image through this recipe folder.
+native architectures. `published.json` records the index. The weekly `image-advisories` job
+scanned this image until 25 December 2026, and scans the image above since.
 
 ### OCI 0.14.0 — the previous MIT AND Apache-2.0 image, retained
 
@@ -2569,10 +2589,12 @@ engine's report, unchanged. Its image runs Node.js 26 on Chainguard's
 by digest, and installs the engine and its six native packages from the
 lockfile's sha512, so it compiles nothing. It is a packaging release with its
 own version (`SERVICE_VERSION` in `server.mjs`, the same in `package.json` and
-the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.1`
+the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.2`
 and its packages stay as published.
-Service 0.1.8 runs the engine 0.14.1, under
+Service 0.1.9 runs the engine 0.14.2, under
 `MIT AND Apache-2.0`, which is also its image's license label.
+Service 0.1.8 runs the engine 0.14.1, under
+the same license.
 Service 0.1.7 runs the engine 0.14.0, under
 the same license.
 Service 0.1.6 runs the engine 0.13.0, under
@@ -2592,9 +2614,13 @@ Chainguard's public image carries no Node.js version tag, only `latest` and
 `latest-dev`, so the base is pinned as a digest of `latest`: a new base is a
 new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
-`scripts/http-service-release.py` together. Service 0.1.8 is built on the index
+`scripts/http-service-release.py` together. The recipe names the index
+`sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52`,
+`latest` on 25 December 2026, with Node.js 26.15.1 and npm 12.2.3-r6, which repairs
+CVE-2026-144684: the next service carries it. Services 0.1.9 and 0.1.8 are built on
 `sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe`,
-`latest` on 23 December 2026, with Node.js 26.15.1; the image 0.1.7 was built on
+`latest` on 23 December 2026, with Node.js 26.15.1 and the npm before that repair, which
+the running service never starts; the image 0.1.7 was built on
 `sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094`,
 `latest` on 21 December 2026, with Node.js 26.15.1; the image 0.1.6 was built on
 `sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100`,
@@ -2629,9 +2655,9 @@ to a local registry and pulls them back, as the release does.
 On a pull request or a dispatch, nothing more runs. On a tag `http-v*`,
 `publish` runs in the protected environment `container-http`. It runs the gate
 first (`http-service-release.py gate`: the tag must be `http-v` and the service
-version, and the engine pin 0.14.1), downloads the images the consumers judged,
+version, and the engine pin 0.14.2), downloads the images the consumers judged,
 requires their sha256 and config digest to be the ones the consumers recorded,
-then pushes them as `0.1.8-amd64` and `0.1.8-arm64` and their index as `0.1.8`
+then pushes them as `0.1.9-amd64` and `0.1.9-arm64` and their index as `0.1.9`
 to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http` with the job's own
 `github.token`, and reads each back. The index carries the images' own OCI labels
 as its annotations: GitHub shows the description of a multi-platform image from
@@ -2652,14 +2678,14 @@ Both are in place: the environment `container-http` holds these rules, and
 1. Merge the change to `main`, with `http-service.yml` green on its pull
    request.
 2. Tag the merged commit and push the tag:
-   `git tag -a http-v0.1.8 <commit> -m 'HTTP service 0.1.8'`, then
-   `git push origin http-v0.1.8`.
+   `git tag -a http-v0.1.9 <commit> -m 'HTTP service 0.1.9'`, then
+   `git push origin http-v0.1.9`.
 3. Approve `publish` in the environment once the consumers are green. Its
    artifact `http-published` records the digests it pushed.
 4. A new GitHub package starts private: in the package settings of
    `qrcode-barcode-scanner-http`, link it to this repository and make it
    public.
-5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8`
+5. Signed out, pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.9`
    and compare its index digest with the receipt, and read the description on the
    package page. Only then may a README name the image as published.
 6. Merge the change that names it: the version and the index digest in
@@ -2854,6 +2880,22 @@ and the ARM64 manifest
 version label 0.1.8, revision `512f6bd2`, license label `MIT AND Apache-2.0`,
 engine 0.14.1. A signed-out read of `0.1.8` returned that index digest. Its
 index carries the description, so the package page on GitHub shows one.
+
+**Published: 0.1.9, 25 December 2026.** The annotated tag `http-v0.1.9` is on
+`f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7`, the merge of pull request #575. Its
+[run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703376227)
+passed, then `publish`, approved in `container-http`, pushed
+`ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http`. Its receipt
+`http-published` records the index `0.1.9`,
+`sha256:43138f35672c016399a22dcdba1b6ce80a9a7019984658bcf1810b29c3dbbff1`,
+with the AMD64 manifest
+`sha256:06924a092852cd416b81973218dd61cdd5844364b0dd2b80b5549ba3aaf05461`
+(config `sha256:2d4e29cf4f086d963b15eb7bda1dea99a37d53c133738e1bb75378b79daba723`)
+and the ARM64 manifest
+`sha256:7bfbcc26ef525cff94cd086b69de0a0fbd51d97fdb917f2e404d93c34a790e6d`
+(config `sha256:0ecaba76c5ea5d182590eb4bb28134259a9441c012cfc6ccaf6cfc8b351c46e2`),
+version label 0.1.9, revision `f6750d52`, license label `MIT AND Apache-2.0`,
+engine 0.14.2. A signed-out read of `0.1.9` returned that index digest.
 
 ## UniFFI library — the generator stays with the bins
 
@@ -3158,6 +3200,16 @@ removes a maintained README adds or removes its path in
 `scripts/maintained-readmes.txt` (sorted); both README tests compare that list with
 what the generator finds, so two pull requests adding two READMEs change two lines
 instead of racing on one shared count.
+
+## Links to QR Code AI
+
+Every page that a visitor of a store, a registry or a site reads links nine pages of
+QR Code AI, in the language of its text: the home page, the two scanners, the two phone
+app pages, the two generators, and one guide for QR codes and one for barcodes.
+`python3 scripts/check-site-links.py` refuses a missing one, an address without a
+language, an address that is not in `scripts/site-pages.json`, and a link to a page of
+another language. A page that holds fewer links, because of a platform's limit, has its
+entry and its reason in the lists at the top of that program.
 
 Before freezing any package or archive, review each maintained README separately.
 Its introduction must explain that directory's actual role, prerequisites and

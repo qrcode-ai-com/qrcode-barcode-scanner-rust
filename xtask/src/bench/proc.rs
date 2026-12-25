@@ -169,6 +169,20 @@ pub(crate) fn stop_epoch() -> u64 {
     STOPS.load(SeqCst)
 }
 
+/// A pause was taken and its continue is not counted yet. The threads of a
+/// continued process can run before its SIGCONT handler does: for that
+/// moment a clock already holds the stopped time and the epoch does not
+/// tell.
+static PAUSED: AtomicBool = AtomicBool::new(false);
+
+/// Whether a clock read just before this call holds no stopped time: no
+/// stop since `epoch`, and none that is still to be counted. The pause is
+/// looked at first — the continue handler moves the epoch before it ends
+/// the pause.
+fn no_stop_since(epoch: u64) -> bool {
+    !PAUSED.load(SeqCst) && stop_epoch() == epoch
+}
+
 /// The resource failure that ended a call, if one did: the watchdog's
 /// verdict, a signal, an exit in the middle of a call — or, for a call
 /// that returned, a kernel peak above the memory cap or an elapsed time
@@ -729,6 +743,7 @@ mod sys {
     /// once its child is registered.
     extern "C" fn on_pause(_signal: i32) {
         super::STOPS.fetch_add(1, super::SeqCst);
+        super::PAUSED.store(true, super::SeqCst);
         super::live::each(SIGSTOP);
         if super::live::pause_now() {
             pause();
@@ -739,6 +754,7 @@ mod sys {
     /// child continues with the harness.
     extern "C" fn on_continue(_signal: i32) {
         super::STOPS.fetch_add(1, super::SeqCst);
+        super::PAUSED.store(false, super::SeqCst);
         super::live::resume();
         super::live::each(SIGCONT);
     }
@@ -1142,7 +1158,7 @@ fn watchdog(pid: u32, watch: &Watch, sample: Sampler) {
             let epoch = stop_epoch();
             if epoch != watch.epoch.load(Acquire) {
                 watch.rearm(deadline, epoch);
-            } else if nanos(watch.base) >= deadline && stop_epoch() == epoch {
+            } else if nanos(watch.base) >= deadline && no_stop_since(epoch) {
                 // past the wall with no stop in between: the clock read
                 // above holds no stopped time
                 watch.killed.store(KILLED_WALL, Release);
@@ -1165,6 +1181,33 @@ struct Supervised {
     /// The wait failed: the pid may be someone else's now, so it is never
     /// signalled again.
     lost: bool,
+}
+
+/// How often a program still open for writing is tried again, and the pause
+/// between two tries: a tenth of a second in all.
+const BUSY_TRIES: u32 = 50;
+const BUSY_PAUSE: Duration = Duration::from_millis(2);
+
+/// Start `command`, with the instant just before the start that succeeded.
+///
+/// Linux refuses to run a file that is open for writing. A program the
+/// harness has just written can be in that state although the harness closed
+/// it: a child another thread started meanwhile holds a copy of the
+/// descriptor until its own `exec`. That lasts an instant, so it is tried
+/// again; any other error, or a file that stays busy, is returned.
+fn start(command: &mut Command) -> std::io::Result<(Instant, Child)> {
+    let mut tries = 1;
+    loop {
+        let base = Instant::now();
+        match command.spawn() {
+            Ok(child) => return Ok((base, child)),
+            Err(e) if e.kind() == std::io::ErrorKind::ExecutableFileBusy && tries < BUSY_TRIES => {
+                tries += 1;
+                std::thread::sleep(BUSY_PAUSE);
+            }
+            Err(e) => return Err(e),
+        }
+    }
 }
 
 impl Supervised {
@@ -1200,13 +1243,12 @@ impl Supervised {
         }
         #[cfg(not(unix))]
         let _ = cpu;
-        let base = Instant::now();
         // the child runs before spawn() returns: a signal meanwhile is held
         // until it is registered (or known never to have started), then
         // acted on with it in the table
         let spawning = live::Spawning::begin();
-        let child = match command.spawn() {
-            Ok(child) => child,
+        let (base, child) = match start(command) {
+            Ok(started) => started,
             Err(e) => {
                 drop(spawning);
                 return Err(format!("spawn: {e}"));
@@ -1621,7 +1663,7 @@ impl Server {
             let now = stop_epoch();
             if now != seen {
                 (since, seen) = (Instant::now(), now);
-            } else if since.elapsed() >= limit && stop_epoch() == seen {
+            } else if since.elapsed() >= limit && no_stop_since(seen) {
                 self.child.watch.killed.store(KILLED_WALL, Release);
                 return Err(self.died(started, wall, epoch));
             }
@@ -2525,6 +2567,37 @@ pub(crate) mod tests {
         drop(server);
     }
 
+    /// A program still open for writing is started as soon as it is closed;
+    /// one that stays open is an error, after a bounded wait. Only Linux
+    /// refuses to run such a file.
+    #[test]
+    #[cfg(target_os = "linux")]
+    fn a_program_still_being_closed_is_started_once_it_is() {
+        use std::os::unix::fs::PermissionsExt as _;
+        let path = std::env::temp_dir().join(format!("qrscan-busy-test-{}", std::process::id()));
+        std::fs::write(&path, "#!/bin/sh\nexit 7\n").expect("script");
+        std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o755)).expect("chmod");
+        let open = || {
+            std::fs::OpenOptions::new()
+                .append(true)
+                .open(&path)
+                .expect("open for writing")
+        };
+
+        let held = open();
+        let refused = start(&mut Command::new(&path)).expect_err("still open");
+        assert_eq!(refused.kind(), std::io::ErrorKind::ExecutableFileBusy);
+
+        let closing = std::thread::spawn(move || {
+            std::thread::sleep(BUSY_PAUSE * 5);
+            drop(held);
+        });
+        let (_, mut child) = start(&mut Command::new(&path)).expect("closed meanwhile");
+        assert_eq!(child.wait().expect("wait").code(), Some(7));
+        closing.join().expect("the thread that closes it");
+        let _ = std::fs::remove_file(&path);
+    }
+
     /// With a fake child: SIGTERM lands while the child already runs but
     /// its spawn has not returned. The handler holds it until the child
     /// is registered, then kills its group and exits 128 + 15 — nothing
@@ -2602,6 +2675,45 @@ pub(crate) mod tests {
         let _ = harness.wait();
         assert!(ready, "the helper started");
         assert_eq!(outcome, "None true");
+    }
+
+    /// The helper side of the uncounted-continue test: a pause is taken, and
+    /// its continue is counted 1.5 s into a 2 s call whose 1 s wall cap is
+    /// past by then.
+    #[test]
+    #[ignore = "a helper process of a_wall_waits_for_the_continue_to_be_counted"]
+    fn late_continue_helper() {
+        if helper_role().as_deref() != Some("late-continue") {
+            return;
+        }
+        PAUSED.store(true, SeqCst);
+        let continued = std::thread::spawn(|| {
+            std::thread::sleep(Duration::from_millis(1500));
+            // as the SIGCONT handler: the epoch first, then the pause ends;
+            // the wall that starts again outlasts what is left of the call
+            STOPS.fetch_add(1, SeqCst);
+            PAUSED.store(false, SeqCst);
+        });
+        let done = run_once(&mut sh("sleep 2"), caps(64, Duration::from_secs(1))).expect("runs");
+        continued.join().expect("the continue");
+        println!(
+            "outcome {:?} {}",
+            done.failure.map(|f| f.kind),
+            done.interrupted
+        );
+    }
+
+    /// The threads of a continued harness can run before its SIGCONT handler
+    /// counts the continue: the time stood stopped is on the clock, the epoch
+    /// has not moved, and the wall must not be judged.
+    #[test]
+    fn a_wall_waits_for_the_continue_to_be_counted() {
+        let out = helper("bench::proc::tests::late_continue_helper", "late-continue")
+            .output()
+            .expect("helper");
+        let text = String::from_utf8_lossy(&out.stdout);
+        let outcome = text.lines().find_map(|l| l.strip_prefix("outcome "));
+        assert_eq!(outcome, Some("None true"), "{text}");
     }
 
     /// The helper side of the interrupted-worker test: two measured calls

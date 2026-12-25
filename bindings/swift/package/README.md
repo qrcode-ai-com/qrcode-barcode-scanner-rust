@@ -28,8 +28,8 @@ target. The library comes prebuilt, so you do not need Rust.
 
 ## Scan an image
 
-Take the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.0/fixtures/symbology/mixed-code128-qr.png),
-which holds a QR code and a Code 128 barcode, and pass its bytes to `scan`:
+Take the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
+whose label holds a QR code and a Code 128 barcode, and pass its bytes to `scan`:
 
 ```swift
 import Foundation
@@ -44,7 +44,7 @@ struct Report: Decodable {
     let detections: [Detection]
 }
 
-let image = try Data(contentsOf: URL(fileURLWithPath: "label.png"))
+let image = try Data(contentsOf: URL(fileURLWithPath: "label.jpg"))
 let json = try scan(image: image, profile: "full")
 let report = try JSONDecoder().decode(Report.self, from: Data(json.utf8))
 
@@ -67,6 +67,8 @@ PNG, JPEG, WebP or GIF file; convert a HEIC photo first, for example with `jpegD
 the scan is done, so call it off the main thread, for example in a `Task.detached`.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -347,7 +349,7 @@ Apache License 2.0 of the GS1 Barcode Syntax Dictionary and the rxing-derived re
 holds, and `NOTICE` the GS1 notice. [LICENSE-NOTES.md](LICENSE-NOTES.md) says which part of the
 package each license covers.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

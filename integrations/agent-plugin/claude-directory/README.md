@@ -37,7 +37,7 @@ project, and asks for your permission as for any command:
 
 1. `npm install` of
    [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner)
-   at the exact version 0.14.1, once per project, about 4 MB from the public npm
+   at the exact version 0.14.2, once per project, about 4 MB from the public npm
    registry. Install scripts are switched off. The files go in
    `.qrcode-barcode-scanner-runtime`, a folder you can delete at any time.
 2. `node`, which reads the picture you named and prints the codes.
@@ -69,6 +69,8 @@ command:
 | No code is read | Use the original picture at its full size, or a closer one, with the empty margin around the code |
 | The first command fails | Your network or your organization blocks the npm registry. Use the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | The file is refused | Convert a HEIC photo, a PDF page or an SVG file to PNG |
+| The code is on paper, with no picture of it | Read it with a phone: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free and work offline |
+| You have no code to try | Make one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then ask Claude to read it back |
 
 ## Documentation and support
 

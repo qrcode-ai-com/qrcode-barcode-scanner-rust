@@ -6,7 +6,9 @@ description: "The five stages of the scanner, always in the same order: from a q
 
 The ladder replaces brute-force retry loops with a **fixed, declared
 attempt order** — no RNG anywhere. Budget and cancellation are honored
-between attempts; engines are panic-isolated.
+between attempts. Inside one, a cancelled scan reads no other region of the
+image, and one past its budget no other once the attempt has read 16,777,216
+pixels; engines are panic-isolated.
 
 ```text
 ImageInput (Encoded | Rgba8 | Luma8)
@@ -22,6 +24,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
                 then a size × stretch × binarization grid
   S5 rescue     errors-and-erasures RS over grids the engines read
                 but could not decode
+  small copy    ≤224px downscale — QR codes only, where no stage found a
+                matrix code
   → (alpha auto, zero detections) retry over the OPPOSITE background
   → reconcile reads by content identity → score → alpha placement
     envelope → ScanReport
@@ -42,7 +46,15 @@ documented failure class:
 | S4 boosts | low-contrast art texture (multiplicative contrast crush) |
 | S4 morphological closes | **blob/dot pixel styles** — gaps between sub-module blobs read as noise until closed |
 | S5 rescue | **logo-occluded symbols** past the engines' RS error wall |
+| Small copy | artistic codes whose texture hides them at full size, in the `frame` profile above all, which has no S3 or S4 |
 | alpha flatten + retry | **transparent exports** — the class where the verdict used to depend on which tool wrote the PNG (canvas stores black under the alpha, editors often white); the flatten pins it, the opposite-background retry kills the false "no detection", and `report.alpha.envelope` answers *over which backgrounds the design keeps decoding* with tested probes |
+
+The small copy is read last, and only by a scan that found no QR code or
+other matrix code. A picture that a stage reads keeps its report, its score
+and its time. The others cost about two milliseconds more: the copy is so
+small that a count of pixels bounds it, and a scan whose budget has run out
+still reads it. Barcodes are never looked for in it, because a number that
+only so small a copy gives is too often wrong.
 
 A host that handles only some symbologies names them with the `formats`
 option: every stage then reads those alone, a stage that exists for the
@@ -57,9 +69,7 @@ grids `rqrr` just measured, each grown by one of its modules) has one value,
 the passes that read no QR code are skipped: the completion for the other
 symbologies after a pyramid read, and the DataBar Expanded reader's own
 pass. The pass that reads the QR codes always runs every reader, so every QR
-code is read as it would be without the skip, and where the skipped DataBar
-Expanded pass would have failed and discarded the reads of that attempt,
-they are now kept. A symbol of another family drawn inside a QR code, or
+code is read as it would be without the skip. A symbol of another family drawn inside a QR code, or
 less than one module from its edge, can be missed when only a skipped pass
 would have read it.
 
@@ -187,8 +197,8 @@ If you draw the code yourself, do not count on this stage: a phone may have no s
 [custom QR code](https://qrcode-ai.com/en-US/custom-qr-code) small, scan the result, and treat `rescue` in `engines` as a
 reason to draw it again.
 
-<Frame caption="A logo disk over the center: both engines die here — the rescue stage recovers the exact URL, then honestly scores it 0 with a low_correction_margin hint. See it scored in the gallery.">
-  <img src="/images/gallery-rescue.png" width="200" height="200" alt="QR code with a logo occluding the center, recovered by the rescue stage" />
+<Frame caption="A drawing covers the centre and both engines fail. The rescue stage recovers the exact URL, then scores it 0 with a low_correction_margin hint. See it scored in the gallery.">
+  <img src="/assets/samples/logo-too-large.jpg" width="1500" height="1000" loading="lazy" alt="Poster on a green tiled wall whose QR code is covered in the centre by a large drawing of a fox" />
 </Frame>
 
 <Note>
@@ -207,3 +217,16 @@ one engine exception).
 
 The normative version of this page is
 [`spec/07-pipeline.md`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/07-pipeline.md).
+
+## QR Code AI
+
+You can run the same picture elsewhere to judge a hard case: in the browser with the [QR code
+scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner), or on paper with the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app). For an easy case to start from, export a
+code from the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator).
+
+The guides of [QR Code AI](https://qrcode-ai.com/en-US) start from the command line, [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [for
+barcodes](https://qrcode-ai.com/en-US/barcode-scanner/cli).

@@ -108,6 +108,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder"
     ],
     [
+      "Toepassing wat QR-kodes skandeer",
+      "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/app"
+    ],
+    [
+      "Toepassing wat strepieskodes skandeer",
+      "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/app"
+    ],
+    [
       "Skep gratis ’n QR Code: kies uit 60 tipes",
       "https://qrcode-ai.com/af-ZA/qr-code-generator"
     ],
@@ -116,12 +124,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/af-ZA/strepieskodegenerator"
     ],
     [
-      "Skakel-na-QR-kodegenerator",
-      "https://qrcode-ai.com/af-ZA/qr-code-generator/link"
+      "Hoe om ’n QR-kode-skandeerder by te voeg",
+      "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations"
     ],
     [
-      "Code 128-strepieskodegenerator",
-      "https://qrcode-ai.com/af-ZA/strepieskodegenerator/code-128"
+      "Hoe om ’n strepieskode-skandeerder by te voeg",
+      "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/af-ZA"
     ]
   ],
   "ar-AE": [
@@ -134,6 +146,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF"
     ],
     [
+      "تطبيق مسح رمز QR",
+      "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/app"
+    ],
+    [
+      "تطبيق قارئ الباركود",
+      "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/app"
+    ],
+    [
       "عمل باركود: اختر من 60 نوعًا",
       "https://qrcode-ai.com/ar-AE/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF"
     ],
@@ -142,12 +162,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ar-AE/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA"
     ],
     [
-      "تحويل الرابط الى باركود",
-      "https://qrcode-ai.com/ar-AE/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/%D8%B1%D8%A7%D8%A8%D8%B7"
+      "إضافة ماسح رمز QR إلى مشروعك",
+      "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations"
     ],
     [
-      "مولد باركود Code 128",
-      "https://qrcode-ai.com/ar-AE/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA/code-128"
+      "إضافة قارئ الباركود إلى مشروعك",
+      "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ar-AE"
     ]
   ],
   "ar-SA": [
@@ -160,6 +184,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ar-SA/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF"
     ],
     [
+      "تطبيق مسح رمز QR",
+      "https://qrcode-ai.com/ar-SA/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/app"
+    ],
+    [
+      "تطبيق قارئ الباركود",
+      "https://qrcode-ai.com/ar-SA/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/app"
+    ],
+    [
       "عمل باركود: اختر من 60 نوعًا",
       "https://qrcode-ai.com/ar-SA/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF"
     ],
@@ -168,12 +200,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ar-SA/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA"
     ],
     [
-      "تحويل الرابط الى باركود",
-      "https://qrcode-ai.com/ar-SA/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/%D8%B1%D8%A7%D8%A8%D8%B7"
+      "إضافة ماسح رمز QR إلى مشروعك",
+      "https://qrcode-ai.com/ar-SA/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations"
     ],
     [
-      "مولد باركود Code 128",
-      "https://qrcode-ai.com/ar-SA/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA/code-128"
+      "إضافة قارئ الباركود إلى مشروعك",
+      "https://qrcode-ai.com/ar-SA/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ar-SA"
     ]
   ],
   "bg-BG": [
@@ -186,6 +222,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80"
     ],
     [
+      "Приложение за сканиране на QR кодове",
+      "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app"
+    ],
+    [
+      "Приложение за сканиране на баркодове",
+      "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app"
+    ],
+    [
       "Създаване на QR код: изберете от 60 типа",
       "https://qrcode-ai.com/bg-BG/%D1%81%D1%8A%D0%B7%D0%B4%D0%B0%D0%B9%D1%82%D0%B5-qr-%D0%BA%D0%BE%D0%B4"
     ],
@@ -194,12 +238,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80"
     ],
     [
-      "Генератор на QR Код за URL",
-      "https://qrcode-ai.com/bg-BG/%D1%81%D1%8A%D0%B7%D0%B4%D0%B0%D0%B9%D1%82%D0%B5-qr-%D0%BA%D0%BE%D0%B4/url"
+      "Как се вгражда скенер за QR кодове",
+      "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations"
     ],
     [
-      "Генератор на баркодове Code 128",
-      "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80/code-128"
+      "Как се вгражда скенер за баркодове",
+      "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/bg-BG"
     ]
   ],
   "ca-ES": [
@@ -212,6 +260,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ca-ES/lector-codis-barres"
     ],
     [
+      "Aplicació per escanejar codis QR",
+      "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/app"
+    ],
+    [
+      "Aplicació per escanejar codis de barres",
+      "https://qrcode-ai.com/ca-ES/lector-codis-barres/app"
+    ],
+    [
       "Generar un codi QR gratis: 60 tipus",
       "https://qrcode-ai.com/ca-ES/crear-codi-qr"
     ],
@@ -220,12 +276,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ca-ES/generador-codis-barres"
     ],
     [
-      "Generador de Codis QR URL",
-      "https://qrcode-ai.com/ca-ES/crear-codi-qr/url"
+      "Com integrar un lector de codis QR",
+      "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations"
     ],
     [
-      "Generador de codis de barres Code 128",
-      "https://qrcode-ai.com/ca-ES/generador-codis-barres/code-128"
+      "Com integrar un lector de codis de barres",
+      "https://qrcode-ai.com/ca-ES/lector-codis-barres/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ca-ES"
     ]
   ],
   "cs-CZ": [
@@ -238,6 +298,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF"
     ],
     [
+      "Aplikace na skenování QR kódů",
+      "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/app"
+    ],
+    [
+      "Aplikace na skenování čárových kódů",
+      "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/app"
+    ],
+    [
       "Tvorba QR kódů: vyberte si ze 60 typů",
       "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF"
     ],
@@ -246,12 +314,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF"
     ],
     [
-      "Generátor QR Kódu URL",
-      "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF/url"
+      "Jak zabudovat čtečku QR kódů",
+      "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations"
     ],
     [
-      "Generátor čárových kódů Code 128",
-      "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/code-128"
+      "Jak zabudovat čtečku čárových kódů",
+      "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/cs-CZ"
     ]
   ],
   "da-DK": [
@@ -264,6 +336,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/da-DK/stregkodescanner"
     ],
     [
+      "App, der scanner QR-koder",
+      "https://qrcode-ai.com/da-DK/qr-kode-scanner/app"
+    ],
+    [
+      "App, der scanner stregkoder",
+      "https://qrcode-ai.com/da-DK/stregkodescanner/app"
+    ],
+    [
       "Lav en QR-kode: vælg mellem 60 typer",
       "https://qrcode-ai.com/da-DK/lav-qr-kode"
     ],
@@ -272,12 +352,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/da-DK/stregkodegenerator"
     ],
     [
-      "Lav et link om til en QR-kode",
-      "https://qrcode-ai.com/da-DK/lav-qr-kode/link"
+      "Sådan indbygger du en QR-kodescanner",
+      "https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations"
     ],
     [
-      "Code 128-stregkodegenerator",
-      "https://qrcode-ai.com/da-DK/stregkodegenerator/code-128"
+      "Sådan indbygger du en stregkodescanner",
+      "https://qrcode-ai.com/da-DK/stregkodescanner/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/da-DK"
     ]
   ],
   "de-DE": [
@@ -290,6 +374,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/de-DE/barcode-scanner"
     ],
     [
+      "QR-Code-Scanner-App",
+      "https://qrcode-ai.com/de-DE/qr-code-scanner/app"
+    ],
+    [
+      "Barcode-Scanner-App",
+      "https://qrcode-ai.com/de-DE/barcode-scanner/app"
+    ],
+    [
       "QR Code kostenlos erstellen: Wählen Sie aus 60 Typen",
       "https://qrcode-ai.com/de-DE/qr-code-generator"
     ],
@@ -298,12 +390,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/de-DE/barcode-generator"
     ],
     [
-      "Link zu QR Code",
-      "https://qrcode-ai.com/de-DE/qr-code-generator/link"
+      "QR-Code-Scanner einbinden",
+      "https://qrcode-ai.com/de-DE/qr-code-scanner/integrations"
     ],
     [
-      "Code 128 Barcode Generator",
-      "https://qrcode-ai.com/de-DE/barcode-generator/code-128"
+      "Barcode-Scanner einbinden",
+      "https://qrcode-ai.com/de-DE/barcode-scanner/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/de-DE"
     ]
   ],
   "el-GR": [
@@ -316,6 +412,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode"
     ],
     [
+      "Εφαρμογή για σάρωση QR code",
+      "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/app"
+    ],
+    [
+      "Εφαρμογή για σάρωση barcode",
+      "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/app"
+    ],
+    [
       "Δημιουργία QR code δωρεάν: 60 τύποι",
       "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-qr-code"
     ],
@@ -324,12 +428,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-barcode"
     ],
     [
-      "Δημιουργία QR code από σύνδεσμο",
-      "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-qr-code/link"
+      "Πώς ενσωματώνετε τον QR code scanner",
+      "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations"
     ],
     [
-      "Δημιουργία barcode Code 128",
-      "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-barcode/code-128"
+      "Πώς ενσωματώνετε τον barcode scanner",
+      "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/el-GR"
     ]
   ],
   "en-GB": [
@@ -342,6 +450,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-GB/barcode-scanner"
     ],
     [
+      "QR code scanner app",
+      "https://qrcode-ai.com/en-GB/qr-code-scanner/app"
+    ],
+    [
+      "Barcode scanner app",
+      "https://qrcode-ai.com/en-GB/barcode-scanner/app"
+    ],
+    [
       "Create a QR Code Free (60 Types)",
       "https://qrcode-ai.com/en-GB/qr-code-generator"
     ],
@@ -350,12 +466,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-GB/barcode-generator"
     ],
     [
-      "Link to QR Code Generator",
-      "https://qrcode-ai.com/en-GB/qr-code-generator/link"
+      "Add a QR code scanner to your app",
+      "https://qrcode-ai.com/en-GB/qr-code-scanner/integrations"
     ],
     [
-      "Code 128 Barcode Generator",
-      "https://qrcode-ai.com/en-GB/barcode-generator/code-128"
+      "Add a barcode scanner to your app",
+      "https://qrcode-ai.com/en-GB/barcode-scanner/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/en-GB"
     ]
   ],
   "en-IN": [
@@ -368,6 +488,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-IN/barcode-scanner"
     ],
     [
+      "QR code scanner app",
+      "https://qrcode-ai.com/en-IN/qr-code-scanner/app"
+    ],
+    [
+      "Barcode scanner app",
+      "https://qrcode-ai.com/en-IN/barcode-scanner/app"
+    ],
+    [
       "Generate a QR Code Free (60 Types)",
       "https://qrcode-ai.com/en-IN/qr-code-generator"
     ],
@@ -376,12 +504,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-IN/barcode-generator"
     ],
     [
-      "Link to QR Code Generator",
-      "https://qrcode-ai.com/en-IN/qr-code-generator/link"
+      "Add a QR code scanner to your app",
+      "https://qrcode-ai.com/en-IN/qr-code-scanner/integrations"
     ],
     [
-      "Code 128 Barcode Generator",
-      "https://qrcode-ai.com/en-IN/barcode-generator/code-128"
+      "Add a barcode scanner to your app",
+      "https://qrcode-ai.com/en-IN/barcode-scanner/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/en-IN"
     ]
   ],
   "en-SG": [
@@ -394,6 +526,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-SG/barcode-scanner"
     ],
     [
+      "QR code scanner app",
+      "https://qrcode-ai.com/en-SG/qr-code-scanner/app"
+    ],
+    [
+      "Barcode scanner app",
+      "https://qrcode-ai.com/en-SG/barcode-scanner/app"
+    ],
+    [
       "Generate a QR Code Free (60 Types)",
       "https://qrcode-ai.com/en-SG/qr-code-generator"
     ],
@@ -402,12 +542,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-SG/barcode-generator"
     ],
     [
-      "Link to QR Code Generator",
-      "https://qrcode-ai.com/en-SG/qr-code-generator/link"
+      "Add a QR code scanner to your app",
+      "https://qrcode-ai.com/en-SG/qr-code-scanner/integrations"
     ],
     [
-      "Code 128 Barcode Generator",
-      "https://qrcode-ai.com/en-SG/barcode-generator/code-128"
+      "Add a barcode scanner to your app",
+      "https://qrcode-ai.com/en-SG/barcode-scanner/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/en-SG"
     ]
   ],
   "en-US": [
@@ -420,6 +564,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-US/barcode-scanner"
     ],
     [
+      "QR code scanner app",
+      "https://qrcode-ai.com/en-US/qr-code-scanner/app"
+    ],
+    [
+      "Barcode scanner app",
+      "https://qrcode-ai.com/en-US/barcode-scanner/app"
+    ],
+    [
       "QR Code Maker: Choose from 60 Types",
       "https://qrcode-ai.com/en-US/qr-code-generator"
     ],
@@ -428,12 +580,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/en-US/barcode-generator"
     ],
     [
-      "Link to QR Code Generator",
-      "https://qrcode-ai.com/en-US/qr-code-generator/link"
+      "Add a QR code scanner to your app",
+      "https://qrcode-ai.com/en-US/qr-code-scanner/integrations"
     ],
     [
-      "Code 128 Barcode Generator",
-      "https://qrcode-ai.com/en-US/barcode-generator/code-128"
+      "Add a barcode scanner to your app",
+      "https://qrcode-ai.com/en-US/barcode-scanner/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/en-US"
     ]
   ],
   "es-ES": [
@@ -446,6 +602,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras"
     ],
     [
+      "App lector QR",
+      "https://qrcode-ai.com/es-ES/lector-qr/app"
+    ],
+    [
+      "App lector de código de barras",
+      "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app"
+    ],
+    [
       "Generador QR gratis: elige entre 60 tipos",
       "https://qrcode-ai.com/es-ES/generador-qr"
     ],
@@ -454,12 +618,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras"
     ],
     [
-      "Enlace a QR (Generador URL)",
-      "https://qrcode-ai.com/es-ES/generador-qr/enlace"
+      "Integrar un lector QR",
+      "https://qrcode-ai.com/es-ES/lector-qr/integrations"
     ],
     [
-      "Generador de códigos de barras Code 128",
-      "https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras/code-128"
+      "Integrar un lector de código de barras",
+      "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/es-ES"
     ]
   ],
   "es-MX": [
@@ -472,6 +640,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras"
     ],
     [
+      "App lector QR",
+      "https://qrcode-ai.com/es-MX/lector-qr/app"
+    ],
+    [
+      "App lector de código de barras",
+      "https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras/app"
+    ],
+    [
       "Generar códigos QR: elige entre 60 tipos",
       "https://qrcode-ai.com/es-MX/generador-de-qr"
     ],
@@ -480,12 +656,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/es-MX/generador-c%C3%B3digos-barras"
     ],
     [
-      "Convertir Link a QR",
-      "https://qrcode-ai.com/es-MX/generador-de-qr/link"
+      "Integrar un lector QR",
+      "https://qrcode-ai.com/es-MX/lector-qr/integrations"
     ],
     [
-      "Generador de códigos de barras Code 128",
-      "https://qrcode-ai.com/es-MX/generador-c%C3%B3digos-barras/code-128"
+      "Integrar un lector de código de barras",
+      "https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/es-MX"
     ]
   ],
   "fi-FI": [
@@ -498,6 +678,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/fi-FI/viivakoodinlukija"
     ],
     [
+      "Sovellus QR-koodien lukemiseen",
+      "https://qrcode-ai.com/fi-FI/qr-koodinlukija/app"
+    ],
+    [
+      "Sovellus viivakoodien lukemiseen",
+      "https://qrcode-ai.com/fi-FI/viivakoodinlukija/app"
+    ],
+    [
       "Luo QR-koodi: valitse 60 tyypistä",
       "https://qrcode-ai.com/fi-FI/qr-koodi-generaattori"
     ],
@@ -506,12 +694,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/fi-FI/viivakoodigeneraattori"
     ],
     [
-      "Luo QR-koodi linkistä",
-      "https://qrcode-ai.com/fi-FI/qr-koodi-generaattori/linkki"
+      "Näin lisäät QR-koodinlukijan",
+      "https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations"
     ],
     [
-      "Code 128 -viivakoodigeneraattori",
-      "https://qrcode-ai.com/fi-FI/viivakoodigeneraattori/code-128"
+      "Näin lisäät viivakoodinlukijan",
+      "https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/fi-FI"
     ]
   ],
   "fr-CA": [
@@ -524,6 +716,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/fr-CA/lecteur-code-barres"
     ],
     [
+      "Application scanner QR code",
+      "https://qrcode-ai.com/fr-CA/lecteur-code-qr/app"
+    ],
+    [
+      "Application scanner code-barres",
+      "https://qrcode-ai.com/fr-CA/lecteur-code-barres/app"
+    ],
+    [
       "Générateur de code QR : choisissez parmi 60 types",
       "https://qrcode-ai.com/fr-CA/cr%C3%A9er-code-qr"
     ],
@@ -532,12 +732,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/fr-CA/g%C3%A9n%C3%A9rateur-codes-barres"
     ],
     [
-      "Créer un Code QR avec un Lien",
-      "https://qrcode-ai.com/fr-CA/cr%C3%A9er-code-qr/lien"
+      "Intégrer un scanner QR code",
+      "https://qrcode-ai.com/fr-CA/lecteur-code-qr/integrations"
     ],
     [
-      "Générateur de codes-barres Code 128",
-      "https://qrcode-ai.com/fr-CA/g%C3%A9n%C3%A9rateur-codes-barres/code-128"
+      "Intégrer un scanner code-barres",
+      "https://qrcode-ai.com/fr-CA/lecteur-code-barres/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/fr-CA"
     ]
   ],
   "fr-FR": [
@@ -550,6 +754,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/fr-FR/scanner-code-barres"
     ],
     [
+      "Application scanner QR code",
+      "https://qrcode-ai.com/fr-FR/scanner-qr-code/app"
+    ],
+    [
+      "Application scanner code-barres",
+      "https://qrcode-ai.com/fr-FR/scanner-code-barres/app"
+    ],
+    [
       "Générer un QR code gratuit : choisissez parmi 60 types",
       "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code"
     ],
@@ -558,12 +770,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres"
     ],
     [
-      "Créer un QR Code avec un Lien",
-      "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code/lien"
+      "Intégrer un scanner QR code",
+      "https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations"
     ],
     [
-      "Générateur de codes-barres Code 128",
-      "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres/code-128"
+      "Intégrer un scanner code-barres",
+      "https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/fr-FR"
     ]
   ],
   "he-IL": [
@@ -576,6 +792,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/he-IL/sorek-barkod"
     ],
     [
+      "אפליקציה לסריקת קודי QR",
+      "https://qrcode-ai.com/he-IL/sorek-qr-code/app"
+    ],
+    [
+      "אפליקציה לסריקת ברקוד",
+      "https://qrcode-ai.com/he-IL/sorek-barkod/app"
+    ],
+    [
       "יצירת קוד QR חינם: 60 סוגים",
       "https://qrcode-ai.com/he-IL/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%95%D7%93-qr"
     ],
@@ -584,12 +808,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/he-IL/yetsirat-barkod-lamutsar"
     ],
     [
-      "יצירת קוד QR לקישור",
-      "https://qrcode-ai.com/he-IL/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%95%D7%93-qr/%D7%A7%D7%99%D7%A9%D7%95%D7%A8"
+      "איך משלבים סורק QR",
+      "https://qrcode-ai.com/he-IL/sorek-qr-code/integrations"
     ],
     [
-      "מחולל ברקוד Code 128",
-      "https://qrcode-ai.com/he-IL/yetsirat-barkod-lamutsar/code-128"
+      "איך משלבים סורק ברקוד",
+      "https://qrcode-ai.com/he-IL/sorek-barkod/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/he-IL"
     ]
   ],
   "hi-IN": [
@@ -602,6 +830,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0"
     ],
     [
+      "QR कोड स्कैन करने वाला ऐप",
+      "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/app"
+    ],
+    [
+      "बारकोड स्कैन करने वाला ऐप",
+      "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/app"
+    ],
+    [
       "QR कोड बनाएं: 60 प्रकारों में से चुनें",
       "https://qrcode-ai.com/hi-IN/qr-code-generator"
     ],
@@ -610,12 +846,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%9C%E0%A4%A8%E0%A4%B0%E0%A5%87%E0%A4%9F%E0%A4%B0"
     ],
     [
-      "लिंक को QR कोड में बदलें",
-      "https://qrcode-ai.com/hi-IN/qr-code-generator/link"
+      "QR कोड स्कैनर कैसे जोड़ें",
+      "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations"
     ],
     [
-      "Code 128 बारकोड जनरेटर",
-      "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%9C%E0%A4%A8%E0%A4%B0%E0%A5%87%E0%A4%9F%E0%A4%B0/code-128"
+      "बारकोड स्कैनर कैसे जोड़ें",
+      "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/hi-IN"
     ]
   ],
   "hu-HU": [
@@ -628,6 +868,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3"
     ],
     [
+      "QR-kód-olvasó alkalmazás",
+      "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app"
+    ],
+    [
+      "Vonalkódolvasó alkalmazás",
+      "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app"
+    ],
+    [
       "Készíts QR kódot ingyen: 60 típus",
       "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor"
     ],
@@ -636,12 +884,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor"
     ],
     [
-      "URL QR Kód Generátor",
-      "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor/url"
+      "A QR-kód-olvasó beépítése",
+      "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations"
     ],
     [
-      "Code 128 vonalkód-generátor",
-      "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor/code-128"
+      "A vonalkódolvasó beépítése",
+      "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/hu-HU"
     ]
   ],
   "id-ID": [
@@ -654,6 +906,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/id-ID/scan-barcode"
     ],
     [
+      "Aplikasi scan kode QR",
+      "https://qrcode-ai.com/id-ID/scan-qr-code/app"
+    ],
+    [
+      "Aplikasi scan barcode",
+      "https://qrcode-ai.com/id-ID/scan-barcode/app"
+    ],
+    [
       "Buat QR Code Gratis: Pilih dari 60 Jenis",
       "https://qrcode-ai.com/id-ID/buat-qr-code"
     ],
@@ -662,12 +922,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/id-ID/generator-barcode-batang"
     ],
     [
-      "Ubah Link ke QR Code",
-      "https://qrcode-ai.com/id-ID/buat-qr-code/link"
+      "Memasang pemindai kode QR",
+      "https://qrcode-ai.com/id-ID/scan-qr-code/integrations"
     ],
     [
-      "Generator barcode Code 128",
-      "https://qrcode-ai.com/id-ID/generator-barcode-batang/code-128"
+      "Memasang pemindai barcode",
+      "https://qrcode-ai.com/id-ID/scan-barcode/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/id-ID"
     ]
   ],
   "is-IS": [
@@ -680,6 +944,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/is-IS/strikamerkjaskanni"
     ],
     [
+      "Forrit sem skannar QR-kóða",
+      "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app"
+    ],
+    [
+      "Forrit sem skannar strikamerki",
+      "https://qrcode-ai.com/is-IS/strikamerkjaskanni/app"
+    ],
+    [
       "Búðu til QR-kóða: veldu úr 60 gerðum",
       "https://qrcode-ai.com/is-IS/qr-code-generator"
     ],
@@ -688,12 +960,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki"
     ],
     [
-      "Breyttu tengli í QR-kóða",
-      "https://qrcode-ai.com/is-IS/qr-code-generator/link"
+      "Svona bætirðu við QR-kóðaskanna",
+      "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations"
     ],
     [
-      "Búa til Code 128 strikamerki",
-      "https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki/code-128"
+      "Svona bætirðu við strikamerkjaskanna",
+      "https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/is-IS"
     ]
   ],
   "it-IT": [
@@ -706,6 +982,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/it-IT/lettore-codice-barre"
     ],
     [
+      "App lettore QR code",
+      "https://qrcode-ai.com/it-IT/lettore-qr-code/app"
+    ],
+    [
+      "App lettore codice a barre",
+      "https://qrcode-ai.com/it-IT/lettore-codice-barre/app"
+    ],
+    [
       "Generatore di QR code gratis: scegli tra 60 tipi",
       "https://qrcode-ai.com/it-IT/crea-qr-code"
     ],
@@ -714,12 +998,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/it-IT/generatore-barcode"
     ],
     [
-      "Crea QR Code da Link",
-      "https://qrcode-ai.com/it-IT/crea-qr-code/link"
+      "Integrare un lettore QR code",
+      "https://qrcode-ai.com/it-IT/lettore-qr-code/integrations"
     ],
     [
-      "Generatore di codici a barre Code 128",
-      "https://qrcode-ai.com/it-IT/generatore-barcode/code-128"
+      "Integrare un lettore codice a barre",
+      "https://qrcode-ai.com/it-IT/lettore-codice-barre/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/it-IT"
     ]
   ],
   "ja-JP": [
@@ -732,6 +1020,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A"
     ],
     [
+      "QRコード読み取りアプリ",
+      "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app"
+    ],
+    [
+      "バーコードリーダーアプリ",
+      "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app"
+    ],
+    [
       "QRコード生成 無料（60種類）",
       "https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90"
     ],
@@ -740,12 +1036,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90"
     ],
     [
-      "URLをQRコードに",
-      "https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90/url"
+      "QRコード読み取りを組み込む",
+      "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations"
     ],
     [
-      "Code 128 バーコード作成",
-      "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90/code-128"
+      "バーコード読み取りを組み込む",
+      "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ja-JP"
     ]
   ],
   "ko-KR": [
@@ -758,6 +1058,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88"
     ],
     [
+      "QR코드 스캐너 앱",
+      "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app"
+    ],
+    [
+      "바코드 스캐너 앱",
+      "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app"
+    ],
+    [
       "무료 QR코드 생성기: 60가지 유형",
       "https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0"
     ],
@@ -766,12 +1074,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0"
     ],
     [
-      "URL QR코드 만들기",
-      "https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0/url"
+      "QR코드 스캐너 연동하기",
+      "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations"
     ],
     [
-      "Code 128 바코드 생성기",
-      "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0/code-128"
+      "바코드 스캐너 연동하기",
+      "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ko-KR"
     ]
   ],
   "lt-LT": [
@@ -784,6 +1096,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas"
     ],
     [
+      "Programėlė QR kodams nuskaityti",
+      "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app"
+    ],
+    [
+      "Programėlė brūkšniniams kodams nuskaityti",
+      "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app"
+    ],
+    [
       "Sukurkite QR kodą: pasirinkite iš 60 tipų",
       "https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85"
     ],
@@ -792,12 +1112,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius"
     ],
     [
-      "URL QR Kodo Generatorius",
-      "https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85/url"
+      "Kaip įdiegti QR kodų skaitytuvą",
+      "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations"
     ],
     [
-      "Code 128 brūkšninių kodų generatorius",
-      "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius/code-128"
+      "Kaip įdiegti brūkšninių kodų skaitytuvą",
+      "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/lt-LT"
     ]
   ],
   "ms-MY": [
@@ -810,6 +1134,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar"
     ],
     [
+      "Aplikasi mengimbas kod QR",
+      "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/app"
+    ],
+    [
+      "Aplikasi mengimbas kod bar",
+      "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/app"
+    ],
+    [
       "Buat QR Code: Pilih daripada 60 Jenis",
       "https://qrcode-ai.com/ms-MY/qr-code-generator"
     ],
@@ -818,12 +1150,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ms-MY/penjana-kod-bar"
     ],
     [
-      "Tukar Pautan kepada QR Code",
-      "https://qrcode-ai.com/ms-MY/qr-code-generator/link"
+      "Cara menambahkan pengimbas kod QR",
+      "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations"
     ],
     [
-      "Penjana kod bar Code 128",
-      "https://qrcode-ai.com/ms-MY/penjana-kod-bar/code-128"
+      "Cara menambahkan pengimbas kod bar",
+      "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ms-MY"
     ]
   ],
   "nl-NL": [
@@ -836,6 +1172,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/nl-NL/barcode-scanner"
     ],
     [
+      "App om QR-codes te scannen",
+      "https://qrcode-ai.com/nl-NL/qr-code-scanner/app"
+    ],
+    [
+      "App om barcodes te scannen",
+      "https://qrcode-ai.com/nl-NL/barcode-scanner/app"
+    ],
+    [
       "Gratis online QR Code Generator: kies uit 60 typen",
       "https://qrcode-ai.com/nl-NL/qr-code-maken"
     ],
@@ -844,12 +1188,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/nl-NL/barcodegenerator"
     ],
     [
-      "QR Code Maken van Link",
-      "https://qrcode-ai.com/nl-NL/qr-code-maken/link"
+      "QR-codescanner integreren",
+      "https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations"
     ],
     [
-      "Code 128-barcodegenerator",
-      "https://qrcode-ai.com/nl-NL/barcodegenerator/code-128"
+      "Barcodescanner integreren",
+      "https://qrcode-ai.com/nl-NL/barcode-scanner/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/nl-NL"
     ]
   ],
   "no-NO": [
@@ -862,6 +1210,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/no-NO/strekkodeleser"
     ],
     [
+      "App som skanner QR-koder",
+      "https://qrcode-ai.com/no-NO/qr-kodeskanner/app"
+    ],
+    [
+      "App som skanner strekkoder",
+      "https://qrcode-ai.com/no-NO/strekkodeleser/app"
+    ],
+    [
       "Lag en QR-kode: velg blant 60 typer",
       "https://qrcode-ai.com/no-NO/lag-qr-kode"
     ],
@@ -870,12 +1226,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/no-NO/strekkodegenerator"
     ],
     [
-      "Gjør en lenke til QR-kode",
-      "https://qrcode-ai.com/no-NO/lag-qr-kode/link"
+      "Slik bygger du inn en QR-kodeskanner",
+      "https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations"
     ],
     [
-      "Code 128-strekkodegenerator",
-      "https://qrcode-ai.com/no-NO/strekkodegenerator/code-128"
+      "Slik bygger du inn en strekkodeleser",
+      "https://qrcode-ai.com/no-NO/strekkodeleser/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/no-NO"
     ]
   ],
   "pl-PL": [
@@ -888,6 +1248,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych"
     ],
     [
+      "Aplikacja do skanowania kodów QR",
+      "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/app"
+    ],
+    [
+      "Aplikacja do skanowania kodów kreskowych",
+      "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app"
+    ],
+    [
       "Wygeneruj kod QR za darmo (60 typów)",
       "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr"
     ],
@@ -896,12 +1264,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych"
     ],
     [
-      "Generator Kodu QR z Linku",
-      "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr/link"
+      "Jak dodać skaner kodów QR",
+      "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations"
     ],
     [
-      "Generator kodów kreskowych Code 128",
-      "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych/code-128"
+      "Jak dodać skaner kodów kreskowych",
+      "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/pl-PL"
     ]
   ],
   "pt-BR": [
@@ -914,6 +1286,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras"
     ],
     [
+      "App leitor de QR Code",
+      "https://qrcode-ai.com/pt-BR/leitor-qr-code/app"
+    ],
+    [
+      "App leitor de código de barras",
+      "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/app"
+    ],
+    [
       "Gerador de QR Code: escolha entre 60 tipos",
       "https://qrcode-ai.com/pt-BR/gerador-qr-code"
     ],
@@ -922,12 +1302,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras"
     ],
     [
-      "Transformar Link em QR Code",
-      "https://qrcode-ai.com/pt-BR/gerador-qr-code/link"
+      "Integrar um leitor de QR Code",
+      "https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations"
     ],
     [
-      "Gerador de código de barras Code 128",
-      "https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras/code-128"
+      "Integrar um leitor de código de barras",
+      "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/pt-BR"
     ]
   ],
   "pt-PT": [
@@ -940,6 +1324,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras"
     ],
     [
+      "Aplicação para ler códigos QR",
+      "https://qrcode-ai.com/pt-PT/leitor-qr-code/app"
+    ],
+    [
+      "Aplicação para ler códigos de barras",
+      "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/app"
+    ],
+    [
       "Gerar um QR code grátis: escolha entre 60 tipos",
       "https://qrcode-ai.com/pt-PT/criar-qr-code"
     ],
@@ -948,12 +1340,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/pt-PT/gerador-c%C3%B3digo-barras"
     ],
     [
-      "Criar QR Code de Link",
-      "https://qrcode-ai.com/pt-PT/criar-qr-code/link"
+      "Integrar um leitor de códigos QR",
+      "https://qrcode-ai.com/pt-PT/leitor-qr-code/integrations"
     ],
     [
-      "Gerador de código de barras Code 128",
-      "https://qrcode-ai.com/pt-PT/gerador-c%C3%B3digo-barras/code-128"
+      "Integrar um leitor de códigos de barras",
+      "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/pt-PT"
     ]
   ],
   "ro-RO": [
@@ -966,6 +1362,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare"
     ],
     [
+      "Aplicația de scanat coduri QR",
+      "https://qrcode-ai.com/ro-RO/scanare-cod-qr/app"
+    ],
+    [
+      "Aplicația de scanat coduri de bare",
+      "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app"
+    ],
+    [
       "Generator cod QR gratuit: 60 de tipuri",
       "https://qrcode-ai.com/ro-RO/creare-cod-qr"
     ],
@@ -974,12 +1378,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare"
     ],
     [
-      "Creare Cod QR URL",
-      "https://qrcode-ai.com/ro-RO/creare-cod-qr/url"
+      "Cum integrezi scanarea codurilor QR",
+      "https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations"
     ],
     [
-      "Generator de coduri de bare Code 128",
-      "https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare/code-128"
+      "Cum integrezi scanarea codurilor de bare",
+      "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ro-RO"
     ]
   ],
   "ru-KZ": [
@@ -992,6 +1400,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ru-KZ/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2"
     ],
     [
+      "Приложение для сканирования QR-кодов",
+      "https://qrcode-ai.com/ru-KZ/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/app"
+    ],
+    [
+      "Приложение для сканирования штрихкодов",
+      "https://qrcode-ai.com/ru-KZ/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/app"
+    ],
+    [
       "Сделать QR код бесплатно: 60 типов",
       "https://qrcode-ai.com/ru-KZ/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4"
     ],
@@ -1000,12 +1416,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ru-KZ/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2"
     ],
     [
-      "QR код из Ссылки",
-      "https://qrcode-ai.com/ru-KZ/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4/%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0"
+      "Встроить сканер QR-кодов",
+      "https://qrcode-ai.com/ru-KZ/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/integrations"
     ],
     [
-      "Генератор штрихкодов Code 128",
-      "https://qrcode-ai.com/ru-KZ/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/code-128"
+      "Встроить сканер штрихкодов",
+      "https://qrcode-ai.com/ru-KZ/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ru-KZ"
     ]
   ],
   "ru-RU": [
@@ -1018,6 +1438,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2"
     ],
     [
+      "Приложение для сканирования QR-кодов",
+      "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/app"
+    ],
+    [
+      "Приложение для сканирования штрихкодов",
+      "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/app"
+    ],
+    [
       "Сгенерировать QR код бесплатно (60 типов)",
       "https://qrcode-ai.com/ru-RU/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4"
     ],
@@ -1026,12 +1454,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ru-RU/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2"
     ],
     [
-      "QR код из Ссылки",
-      "https://qrcode-ai.com/ru-RU/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4/%D1%81%D1%81%D1%8B%D0%BB%D0%BA%D0%B0"
+      "Встроить сканер QR-кодов",
+      "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/integrations"
     ],
     [
-      "Генератор штрихкодов Code 128",
-      "https://qrcode-ai.com/ru-RU/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/code-128"
+      "Встроить сканер штрихкодов",
+      "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ru-RU"
     ]
   ],
   "sk-SK": [
@@ -1044,6 +1476,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov"
     ],
     [
+      "Aplikácia na skenovanie QR kódov",
+      "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/app"
+    ],
+    [
+      "Aplikácia na skenovanie čiarových kódov",
+      "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/app"
+    ],
+    [
       "Vytvorenie QR kódu: vyberte si zo 60 typov",
       "https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d"
     ],
@@ -1052,12 +1492,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov"
     ],
     [
-      "Generátor QR kódov pre URL",
-      "https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d/url"
+      "Ako zabudovať čítačku QR kódov",
+      "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations"
     ],
     [
-      "Generátor čiarových kódov Code 128",
-      "https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov/code-128"
+      "Ako zabudovať čítačku čiarových kódov",
+      "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/sk-SK"
     ]
   ],
   "sl-SI": [
@@ -1070,6 +1514,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod"
     ],
     [
+      "Aplikacija za skeniranje kod QR",
+      "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app"
+    ],
+    [
+      "Aplikacija za skeniranje črtnih kod",
+      "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app"
+    ],
+    [
       "Ustvarjanje QR kod: izberite med 60 vrstami",
       "https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo"
     ],
@@ -1078,12 +1530,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod"
     ],
     [
-      "Generator QR Kode za URL",
-      "https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo/url"
+      "Kako vgraditi bralnik kod QR",
+      "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations"
     ],
     [
-      "Generator črtnih kod Code 128",
-      "https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod/code-128"
+      "Kako vgraditi bralnik črtnih kod",
+      "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/sl-SI"
     ]
   ],
   "sr-RS": [
@@ -1096,6 +1552,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/sr-RS/barkod-skener"
     ],
     [
+      "Aplikacija za skeniranje QR kodova",
+      "https://qrcode-ai.com/sr-RS/skener-qr-koda/app"
+    ],
+    [
+      "Aplikacija za skeniranje bar-kodova",
+      "https://qrcode-ai.com/sr-RS/barkod-skener/app"
+    ],
+    [
       "Napravite QR kod: izaberite među 60 tipova",
       "https://qrcode-ai.com/sr-RS/napravite-qr-kod"
     ],
@@ -1104,12 +1568,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/sr-RS/generator-barkodova"
     ],
     [
-      "Pretvorite link u QR kod",
-      "https://qrcode-ai.com/sr-RS/napravite-qr-kod/link"
+      "Kako da ugradite QR skener",
+      "https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations"
     ],
     [
-      "Generator barkodova Code 128",
-      "https://qrcode-ai.com/sr-RS/generator-barkodova/code-128"
+      "Kako da ugradite čitač bar-kodova",
+      "https://qrcode-ai.com/sr-RS/barkod-skener/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/sr-RS"
     ]
   ],
   "sv-SE": [
@@ -1122,6 +1590,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare"
     ],
     [
+      "App för att skanna QR-koder",
+      "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/app"
+    ],
+    [
+      "App för att skanna streckkoder",
+      "https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/app"
+    ],
+    [
       "QR Code Generator: välj bland 60 typer",
       "https://qrcode-ai.com/sv-SE/skapa-qr-kod"
     ],
@@ -1130,12 +1606,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/sv-SE/skapa-streckkod"
     ],
     [
-      "Gör en länk till QR-kod",
-      "https://qrcode-ai.com/sv-SE/skapa-qr-kod/l%C3%A4nk"
+      "Integrera QR-skannern",
+      "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations"
     ],
     [
-      "Code 128-streckkodsgenerator",
-      "https://qrcode-ai.com/sv-SE/skapa-streckkod/code-128"
+      "Integrera streckkodsläsaren",
+      "https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/sv-SE"
     ]
   ],
   "ta-IN": [
@@ -1148,6 +1628,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D"
     ],
     [
+      "QR குறியீடுகளை ஸ்கேன் செய்யும் செயலி",
+      "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app"
+    ],
+    [
+      "பார்கோடுகளை ஸ்கேன் செய்யும் செயலி",
+      "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app"
+    ],
+    [
       "QR குறியீடு உருவாக்குங்கள்: 60 வகைகளில் தேர்ந்தெடுங்கள்",
       "https://qrcode-ai.com/ta-IN/qr-code-generator"
     ],
@@ -1156,12 +1644,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%9C%E0%AF%86%E0%AE%A9%E0%AE%B0%E0%AF%87%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B0%E0%AF%8D"
     ],
     [
-      "இணைப்பை QR குறியீடாக மாற்றுங்கள்",
-      "https://qrcode-ai.com/ta-IN/qr-code-generator/link"
+      "QR கோடு ஸ்கேனரை எப்படிச் சேர்ப்பது",
+      "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations"
     ],
     [
-      "Code 128 பார்கோடு ஜெனரேட்டர்",
-      "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%9C%E0%AF%86%E0%AE%A9%E0%AE%B0%E0%AF%87%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B0%E0%AF%8D/code-128"
+      "பார்கோடு ஸ்கேனரை எப்படிச் சேர்ப்பது",
+      "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/ta-IN"
     ]
   ],
   "th-TH": [
@@ -1174,6 +1666,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94"
     ],
     [
+      "แอปสแกนคิวอาร์โค้ด",
+      "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app"
+    ],
+    [
+      "แอปสแกนบาร์โค้ด",
+      "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app"
+    ],
+    [
       "QR Code Generator: เลือกจาก 60 ประเภท",
       "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-QR-Code"
     ],
@@ -1182,12 +1682,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94"
     ],
     [
-      "แปลงลิงก์เป็น QR Code",
-      "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-QR-Code/%E0%B8%A5%E0%B8%B4%E0%B8%87%E0%B8%81%E0%B9%8C"
+      "นำเครื่องสแกนคิวอาร์โค้ดไปใช้",
+      "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations"
     ],
     [
-      "สร้างบาร์โค้ด Code 128",
-      "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/code-128"
+      "นำเครื่องสแกนบาร์โค้ดไปใช้",
+      "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/th-TH"
     ]
   ],
   "tr-TR": [
@@ -1200,6 +1704,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/tr-TR/barkod-okuyucu"
     ],
     [
+      "QR kod okuyucu uygulaması",
+      "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app"
+    ],
+    [
+      "Barkod okuyucu uygulaması",
+      "https://qrcode-ai.com/tr-TR/barkod-okuyucu/app"
+    ],
+    [
       "Ücretsiz QR Kod Oluşturucu: 60 Tür",
       "https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma"
     ],
@@ -1208,12 +1720,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma"
     ],
     [
-      "Link Karekod / QR Kod Oluşturma",
-      "https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma/link"
+      "QR kod okuyucuyu entegre edin",
+      "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations"
     ],
     [
-      "Code 128 barkod oluşturucu",
-      "https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma/code-128"
+      "Barkod okuyucuyu entegre edin",
+      "https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/tr-TR"
     ]
   ],
   "uk-UA": [
@@ -1226,6 +1742,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2"
     ],
     [
+      "Застосунок для сканування QR-кодів",
+      "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/app"
+    ],
+    [
+      "Застосунок для сканування штрихкодів",
+      "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/app"
+    ],
+    [
       "Безкоштовний генератор QR кодів: 60 типів",
       "https://qrcode-ai.com/uk-UA/%D1%81%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8-qr-%D0%BA%D0%BE%D0%B4"
     ],
@@ -1234,12 +1758,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/uk-UA/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2"
     ],
     [
-      "QR код з Посилання",
-      "https://qrcode-ai.com/uk-UA/%D1%81%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8-qr-%D0%BA%D0%BE%D0%B4/%D0%BF%D0%BE%D1%81%D0%B8%D0%BB%D0%B0%D0%BD%D0%BD%D1%8F"
+      "Як вбудувати QR-сканер",
+      "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations"
     ],
     [
-      "Генератор штрихкодів Code 128",
-      "https://qrcode-ai.com/uk-UA/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/code-128"
+      "Як вбудувати сканер штрихкодів",
+      "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/uk-UA"
     ]
   ],
   "vi-VN": [
@@ -1252,6 +1780,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/vi-VN/quet-ma-vach"
     ],
     [
+      "Ứng dụng quét mã QR",
+      "https://qrcode-ai.com/vi-VN/quet-ma-qr/app"
+    ],
+    [
+      "Ứng dụng quét mã vạch",
+      "https://qrcode-ai.com/vi-VN/quet-ma-vach/app"
+    ],
+    [
       "QR Code Generator: Chọn trong 60 loại",
       "https://qrcode-ai.com/vi-VN/tao-ma-qr"
     ],
@@ -1260,12 +1796,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/vi-VN/tao-ma-vach"
     ],
     [
-      "Tạo Mã QR cho Link",
-      "https://qrcode-ai.com/vi-VN/tao-ma-qr/link"
+      "Tích hợp quét mã QR",
+      "https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations"
     ],
     [
-      "Tạo mã vạch Code 128",
-      "https://qrcode-ai.com/vi-VN/tao-ma-vach/code-128"
+      "Tích hợp quét mã vạch",
+      "https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/vi-VN"
     ]
   ],
   "zh-CN": [
@@ -1278,6 +1818,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi"
     ],
     [
+      "二维码扫描应用",
+      "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app"
+    ],
+    [
+      "条形码扫描应用",
+      "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app"
+    ],
+    [
       "二维码生成器：选择 60 种类型",
       "https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8"
     ],
@@ -1286,12 +1834,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi"
     ],
     [
-      "网址 二维码生成器",
-      "https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8/url"
+      "集成二维码扫描器",
+      "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations"
     ],
     [
-      "Code 128 条形码生成器",
-      "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi/code-128"
+      "集成条形码扫描器",
+      "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/zh-CN"
     ]
   ],
   "zh-HK": [
@@ -1304,6 +1856,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8"
     ],
     [
+      "QR Code 掃描 App",
+      "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app"
+    ],
+    [
+      "條碼掃描 App",
+      "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app"
+    ],
+    [
       "製作 QR Code：選擇 60 種類型",
       "https://qrcode-ai.com/zh-HK/qr-code-generator"
     ],
@@ -1312,12 +1872,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8"
     ],
     [
-      "網址轉 QR Code",
-      "https://qrcode-ai.com/zh-HK/qr-code-generator/link"
+      "整合 QR Code 掃描器",
+      "https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations"
     ],
     [
-      "Code 128 條碼產生器",
-      "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8/code-128"
+      "整合條碼掃描器",
+      "https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/zh-HK"
     ]
   ],
   "zh-TW": [
@@ -1330,6 +1894,14 @@ export const regionalTools = {
       "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8"
     ],
     [
+      "QR Code 掃描 App",
+      "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app"
+    ],
+    [
+      "條碼掃描 App",
+      "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app"
+    ],
+    [
       "生成 QR Code：選擇 60 種類型",
       "https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8"
     ],
@@ -1338,12 +1910,16 @@ export const regionalTools = {
       "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8"
     ],
     [
-      "網址轉QR Code產生器",
-      "https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8/%E7%B6%B2%E5%9D%80"
+      "整合 QR Code 掃描器",
+      "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations"
     ],
     [
-      "Code 128 產生器",
-      "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8/code-128"
+      "整合條碼掃描器",
+      "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations"
+    ],
+    [
+      "QR Code AI",
+      "https://qrcode-ai.com/zh-TW"
     ]
   ]
 };

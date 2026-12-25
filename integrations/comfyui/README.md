@@ -28,7 +28,7 @@ git clone https://github.com/qrcode-ai-com/qrcode-barcode-scanner-comfyui.git
 python -m pip install -r qrcode-barcode-scanner-comfyui/requirements.txt
 ```
 
-The portable Windows build has its own Python: use `python_embeded\python.exe` in the last command. The node needs ComfyUI 0.3.75 or later. Its dependency, [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.0/) 0.14.0, has ready builds for macOS, 64-bit Windows, and Linux on x86-64 and ARM64. On any other system pip builds it from source, which needs a Rust toolchain.
+The portable Windows build has its own Python: use `python_embeded\python.exe` in the last command. The node needs ComfyUI 0.3.75 or later. Its dependency, [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.2/) 0.14.2, has ready builds for macOS, 64-bit Windows, and Linux on x86-64 and ARM64. On any other system pip builds it from source, which needs a Rust toolchain.
 
 ## Scan your first image
 
@@ -51,7 +51,7 @@ The workflow **check-a-qr-code** does the same with the [event pass picture](htt
 
 ### Two codes in one image
 
-[This test image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png) holds a QR code and a Code 128 barcode. With `STOCK-4827` as the expected text, the node shows:
+[This photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg) holds a QR code and a Code 128 barcode on its label. With `STOCK-4827` as the expected text, the node shows:
 
 ```text
 image 1: 2 found: qr_code 'https://qrc-ai.com/76xMa', code128 'STOCK-4827'
@@ -61,6 +61,8 @@ expected 'STOCK-4827': found
 An image without a code is a normal answer, `image 1: no code found`, not an error. A file that is not an image stops at **Load Image**, before the scan.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -113,9 +115,17 @@ Find the node by typing "qr code" or "barcode" in the node search, or in the cat
 | `matches` | True when every image holds the expected text. Without an expected text, true when every image holds a code. |
 | `count` | The number of codes in the whole batch. |
 
-The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/report.mdx) describes each field of a report: the format, the exact text and bytes, the place in the image and, with `fast` and `full`, a score from 0 to 100 that says how well the code scans.
+The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/report.mdx) describes each field of a report: the format, the exact text and bytes, the place in the image and, with `fast` and `full`, a score from 0 to 100 that says how well the code scans.
 
 To run the node from a program, send the [two-node prompt](api/scan-mixed-fixture.json) to the ComfyUI API.
+
+## Languages
+
+The node and its help follow the language you chose in ComfyUI: Arabic, Brazilian Portuguese, Simplified or Traditional Chinese, English, French, Hebrew, Italian, Japanese, Korean, Persian, Russian, Spanish or Turkish. German is in the package too, and will show once ComfyUI offers it.
+
+Only the names on the screen change, as they do on the nodes that come with ComfyUI. A saved workflow and the API keep `expected_text`, `report_json` and the other names of the tables above, so a workflow made in Japanese runs in French without a change. Each help page gives both names. The profiles `fast`, `full` and `frame` and the lines of a result are the same in every language, because a script may compare them.
+
+An older ComfyUI can keep the English names on the node: with the interface of 0.3.75, the help page and the empty result box are in your language, but most names are not. To correct a sentence, open an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## What it reads
 
@@ -139,7 +149,7 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 
 ## Limits
 
-- An image may measure up to 10,000 pixels on a side and 64 million pixels. A larger one stops the node with an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/errors.mdx) that starts with `QRS-` and the number of the image in the batch.
+- An image may measure up to 10,000 pixels on a side and 64 million pixels. A larger one stops the node with an [error code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx) that starts with `QRS-` and the number of the image in the batch.
 - The scan runs on the processor, not on the graphics card.
 - The node never opens the address a code holds, and it does not change the image it receives.
 
@@ -176,9 +186,9 @@ This node is developed in the [scanner repository](https://github.com/qrcode-ai-
 
 ## Licensing
 
-The node's own code is MIT; see [LICENSE](LICENSE). It installs the engine from PyPI and does not ship it. Engine 0.14.0 is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Version 0.1.0 of the node installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+The node's own code is MIT; see [LICENSE](LICENSE). It installs the engine from PyPI and does not ship it. Engine 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in the engine's [THIRD-PARTY.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/crates/qrcode-ai-scanner/THIRD-PARTY.md). Version 0.1.0 of the node installed engine 0.11.0, which keeps the license it shipped with, AGPL-3.0-or-later. Read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

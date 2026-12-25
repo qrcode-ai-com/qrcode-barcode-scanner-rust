@@ -87,9 +87,11 @@ report = QrcodeBarcodeScanner.scan(image, profile: :fast, formats: %i[qr_code ea
 | `score_skip_axes:`, `score_skip_checks:`, `score_preset:` | Which QR quality tests are left out. A preset and skipped axes cannot be given together. |
 | `alpha_background:`, `alpha_palette:` | What a transparent image is laid over, and the backgrounds a transparent code must scan over. |
 
-The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/02-profiles.md) gives the values each one takes.
+The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/02-profiles.md) gives the values each one takes.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -134,7 +136,7 @@ format and the place where the engine measured it.
 | `json`, `to_h` | The whole report, as the text the engine wrote and as a Hash with string keys. |
 | `engine_version` | The engine that wrote the report. |
 
-The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field. A code can hold any
+The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field. A code can hold any
 text, so check a link before your application follows it.
 
 ## When something fails
@@ -157,7 +159,7 @@ end
 
 A profile that is not one of the three raises `ArgumentError`, and an image that is not a String
 raises `TypeError`, before the engine is called. The
-[error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) explains each code.
+[error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx) explains each code.
 
 ## What it reads
 
@@ -221,7 +223,7 @@ reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under A
 ships `LICENSE`, `LICENSE-NOTES.md`, `LICENSE-APACHE-2.0`, the GS1 `NOTICE` and `THIRD-PARTY.md`, and
 the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

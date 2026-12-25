@@ -1,10 +1,10 @@
-# Snap Store recipe for qrscan 0.14.1. It repacks the published Linux release archives of tag
-# v0.14.1 without rebuilding them: each archive and its qrscan executable are checked against the
+# Snap Store recipe for qrscan 0.14.2. It repacks the published Linux release archives of tag
+# v0.14.2 without rebuilding them: each archive and its qrscan executable are checked against the
 # SHA-256 of the release manifest before anything is installed. Build it from this folder with
 # `snapcraft pack` on Ubuntu 24.04, or `snapcraft remote-build`; see README.md.
 name: qrcode-barcode-scanner
 title: QR Code & Barcode Scanner
-version: '0.14.1'
+version: '0.14.2'
 summary: Offline QR code and barcode scanner for the command line
 description: |
   qrscan reads every QR code and barcode in an image file and prints a JSON report. It works
@@ -33,13 +33,30 @@ description: |
   image from there into your home folder first. For /media and /mnt, run
   `sudo snap connect qrcode-barcode-scanner:removable-media`.
 
-  The 0.14.1 program is licensed MIT AND Apache-2.0. Its license texts, NOTICE, third-party
+  The 0.14.2 program is licensed MIT AND Apache-2.0. Its license texts, NOTICE, third-party
   notices and source reference are in $SNAP/usr/share/doc/qrcode-barcode-scanner.
 
-  Guides:
+  The command, step by step:
 
-  * QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner/cli
-  * Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner/cli
+  * QR codes: https://qrcode-ai.com/en-US/qr-code-scanner/cli
+  * Barcodes: https://qrcode-ai.com/en-US/barcode-scanner/cli
+
+  Read a picture in the browser, with nothing to install:
+
+  * QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner
+  * Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner
+
+  Read a printed label with a phone, offline:
+
+  * QR code scanner app: https://qrcode-ai.com/en-US/qr-code-scanner/app
+  * Barcode scanner app: https://qrcode-ai.com/en-US/barcode-scanner/app
+
+  Make a code to test with:
+
+  * QR code generator: https://qrcode-ai.com/en-US/qr-code-generator
+  * Barcode generator: https://qrcode-ai.com/en-US/barcode-generator
+
+  Made by QR Code AI: https://qrcode-ai.com/en-US
 icon: icon.png
 license: MIT AND Apache-2.0
 website: https://qrcode-ai.com/en-US/qr-code-scanner/cli
@@ -69,24 +86,24 @@ parts:
       - curl
     override-pull: |
       set -eu
-      base=https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1
+      base=https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2
       case "$CRAFT_ARCH_BUILD_FOR" in
         amd64)
           triple=x86_64-unknown-linux-gnu
-          archive_sha256=d462930655c196faaa218048f84ede3a805adab49bc434e77b199f50d775e875
-          executable_sha256=a90c4c28e6e86e93e85b7bb21814fcb4822c7dfb98e431a0b4e9d8c86ef32a69
+          archive_sha256=e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6
+          executable_sha256=3812e0bd9c9cbee17a46464b81b412816895b25d9be215740d5416b865314ef9
           ;;
         arm64)
           triple=aarch64-unknown-linux-gnu
-          archive_sha256=eef1c4304606d514175b78db99c20181ca45a90af8eb480956e52cf50f3b52d4
-          executable_sha256=0f90f5350431f4c8874bdd0620e525ac6c55c3f78433e70719e015e45342831e
+          archive_sha256=9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7
+          executable_sha256=d286738b5baf87a0410624966cc93699310801661502d242a0f54f18644858f4
           ;;
         *)
-          echo "qrscan 0.14.1 has no release archive for $CRAFT_ARCH_BUILD_FOR" >&2
+          echo "qrscan 0.14.2 has no release archive for $CRAFT_ARCH_BUILD_FOR" >&2
           exit 1
           ;;
       esac
-      archive="qrcode-barcode-scanner-cli-0.14.1-$triple"
+      archive="qrcode-barcode-scanner-cli-0.14.2-$triple"
       curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
         --retry 3 --output "$archive.tar.gz" "$base/$archive.tar.gz"
       echo "$archive_sha256  $archive.tar.gz" | sha256sum --check --strict -

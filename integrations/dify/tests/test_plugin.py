@@ -19,6 +19,8 @@ from conftest import CODE128, PLUGIN_ROOT, QR
 PROFILES = ("fast", "frame", "full")
 # Dify's languages beside English, and the language folder of qrcode-ai.com each page links to.
 LANGUAGES = {"zh_Hans": "zh-CN", "ja_JP": "ja-JP", "pt_BR": "pt-BR"}
+# The Marketplace's own check: the English page holds no character of these scripts.
+CJK = re.compile("[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uac00-\ud7af\uf900-\ufaff]")
 ANSWER = re.compile(r"^Found \d+ codes?\. .+$", re.MULTILINE)
 # The plugin daemon's rules (pkg/entities/plugin_entities/plugin_declaration.go, manifest_entities/tags.go).
 DAEMON_NAME = re.compile(r"^[a-z0-9_-]{1,128}$")
@@ -71,7 +73,7 @@ def png(width, height, color="white"):
 
 def test_the_runtime_loads_the_declaration_and_the_classes(registration):
     manifest = registration.configuration
-    assert (manifest.author, manifest.name, manifest.version) == ("qrcode-ai-com", "qrcode-barcode-scanner", "0.1.6")
+    assert (manifest.author, manifest.name, manifest.version) == ("qrcode-ai-com", "qrcode-barcode-scanner", "0.1.7")
     assert [arch.value for arch in manifest.meta.arch] == ["amd64", "arm64"]
     assert (manifest.meta.runner.language.value, manifest.meta.runner.version,
             manifest.meta.runner.entrypoint) == ("python", "3.12", "main")
@@ -103,7 +105,7 @@ def test_the_manifest_meets_the_daemon_and_marketplace_rules():
     assert (PLUGIN_ROOT / "README.md").is_file()
     requirements = (PLUGIN_ROOT / "requirements.txt").read_text().split()
     assert requirements == ["dify_plugin==0.11.1", f"qrcode-barcode-scanner=={qrcode_barcode_scanner.__version__}"]
-    assert requirements[1] == "qrcode-barcode-scanner==0.14.1"
+    assert requirements[1] == "qrcode-barcode-scanner==0.14.2"
     assert not (PLUGIN_ROOT / "pyproject.toml").exists(), "the daemon would prefer it to requirements.txt"
     ignored = (PLUGIN_ROOT / ".difyignore").read_text().split()
     assert {"tests/", "template/", "mirror/", ".env"} <= set(ignored)
@@ -169,7 +171,7 @@ def test_the_mixed_sample_returns_both_codes_through_invoke(tool, files, mixed_i
     assert sorted((row["symbology"], row["content"]["text"]) for row in report["detections"]) == [
         ("code128", CODE128), ("qr_code", QR)]
     assert report["trace"]["budget_exhausted"] is False and report["trace"]["engine_panics"] == 0
-    assert report["versions"]["scanner"] == "0.14.1"
+    assert report["versions"]["scanner"] == "0.14.2"
     assert (report["score"] is None) == (profile == "frame")
     assert out["variables"] == {"texts": [QR, CODE128], "count": 2, "complete": True}
     # The JSON message is the engine's report, unchanged.
@@ -235,3 +237,8 @@ def test_the_acceptance_reports_are_written_through_invoke(tool, files, mixed_im
     for profile in PROFILES:
         report = invoke(tool, image=as_file(url), profile=profile, budget_ms=0)["json"][0]
         (pathlib.Path(out_dir) / f"{profile}.json").write_text(json.dumps(report), encoding="utf-8")
+
+
+def test_the_english_page_holds_no_chinese_japanese_or_korean_character():
+    found = CJK.findall((PLUGIN_ROOT / "README.md").read_text(encoding="utf-8"))
+    assert not found, f"the Marketplace refuses the package: {found}"

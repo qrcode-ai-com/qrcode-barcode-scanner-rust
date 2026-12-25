@@ -1,0 +1,10 @@
+{
+  "displayName": "Lector QR y de códigos de barras",
+  "description": "Lector de códigos QR y de barras para las imágenes de tu área de trabajo: haz clic derecho en una imagen, lee el texto exacto y cópialo. Funciona sin conexión y sin cuenta.",
+  "command.scan.title": "Escanear códigos QR y de barras",
+  "setting.profile.description": "Perfil del motor que se usa en cada escaneo.",
+  "setting.profile.full": "Todas las etapas de decodificación y la puntuación completa de calidad de lectura. Es el valor predeterminado del motor.",
+  "setting.profile.fast": "Menos etapas de decodificación y una puntuación de calidad de lectura reducida.",
+  "setting.profile.frame": "Solo decodificación, con las etapas pensadas para los fotogramas de una cámara. Sin puntuación de calidad.",
+  "setting.budgetMs.description": "Tiempo límite de un escaneo, en milisegundos. Déjalo vacío para usar el del perfil (4000 para `full`, 800 para `fast`, 80 para `frame`). Con `0`, el escaneo no tiene límite."
+}

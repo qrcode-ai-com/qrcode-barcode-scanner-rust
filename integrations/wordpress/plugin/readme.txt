@@ -1,28 +1,38 @@
 === QR Code AI – QR & Barcode Scanner ===
 Contributors: qrcodeai
-Tags: qr code, barcode, scanner, barcode scanner, scan
+Tags: qr code, barcode, scanner, reader, scan
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.4
+Stable tag: 0.1.7
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
-Let visitors read a QR code or a barcode from a photo or an image on your site. It runs in their browser: nothing is uploaded.
+QR code scanner and barcode reader for your site. Visitors read a code from a photo or an image in their browser: nothing is uploaded.
 
 == Description ==
 
-Add a scanner to any page of your site. A visitor takes a photo or chooses an image, and the page shows what each code says: the link in a QR code, the number under a product barcode, the stock reference on a label. The picture stays in view with each code marked on it, and one button copies the exact text.
+Add a QR code scanner and barcode scanner to any page of your site. A visitor takes a photo or chooses an image, and the page shows what each code says: the link in a QR code, the number under a product barcode, the stock reference on a label. The picture stays in view with each code marked on it, and one button copies the exact text.
 
 The buttons take the colour and the corners of your theme's own buttons, on a light or a dark page. When a text would be hard to read on them, the scanner uses its own colours.
 
-It helps when:
+Use it as a QR code reader or a barcode reader when:
 
 * a customer wants to see where a QR code leads before opening it;
 * you want to check a label, a poster or a package before you print it;
 * your team needs the text of a barcode, such as `STOCK-4827`, without typing it.
 
 There is no account, no API key and no limit on the number of scans. The image stays on the visitor's device, and a link found in a code is never opened by itself.
+
+The plugin is made by [QR Code AI](https://qrcode-ai.com/en-US), which creates and reads QR codes and barcodes.
+
+= In the language of your site =
+
+The scanner, its messages and the block settings follow the language of your WordPress site, in 38 languages: English, French, German, Spanish, Portuguese, Italian, Dutch, Catalan, Danish, Swedish, Norwegian, Finnish, Icelandic, Polish, Czech, Slovak, Slovenian, Hungarian, Romanian, Bulgarian, Serbian, Greek, Lithuanian, Ukrainian, Russian, Turkish, Hebrew, Arabic, Hindi, Tamil, Thai, Vietnamese, Indonesian, Malay, Chinese, Korean, Japanese and Afrikaans.
+
+German comes with du and with Sie, Spanish with the words of Spain and of Latin America, Portuguese with the ones of Brazil and of Portugal, Chinese in its simplified and its traditional script. Arabic and Hebrew pages read from right to left, and a link found in a code keeps its own direction.
+
+A site in another language shows the English texts until volunteers complete its translation on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/qr-code-ai-qr-barcode-scanner/). A translation from there always comes first.
 
 = Use it on a page =
 
@@ -33,7 +43,7 @@ The block settings, and the shortcode, choose three things:
 
 * the reading mode offered first: thorough (`profile="full"`), fast (`profile="fast"`) or quickest (`profile="frame"`). Visitors can change it under the results;
 * a section with the full technical report (`report="yes"`);
-* a credit line with links to QR Code AI (`credit="yes"`). It is off unless you turn it on.
+* a credit line with links to QR Code AI, to its pages in the language of your site (`credit="yes"`). It is off unless you turn it on.
 
 = Check it with a code you know =
 
@@ -52,7 +62,7 @@ An image can hold several codes of different kinds: all of them are listed.
 
 Step by step guides for this plugin: [QR codes on a WordPress page](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/wordpress) and [barcodes on a WordPress page](https://qrcode-ai.com/en-US/barcode-scanner/integrations/wordpress).
 
-This plugin reads photos and images, not a live camera. To scan with a live camera, open the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or install the free iPhone and Android app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app). The plugin works without any of them.
+This plugin reads photos and images, not a live camera. To scan a QR code or a barcode with a live camera, open the [online QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [online barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or install the free iPhone and Android app for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/app) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/app). The plugin works without any of them.
 
 = Privacy =
 
@@ -62,7 +72,7 @@ The image is read by code served from your own site and is forgotten when the pa
 
 The plugin and its engine are open source. The [source of the plugin and its build script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress) are public. The editor script in `build/` is compiled from `src/`, which is in the plugin.
 
-`qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.14.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.0) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
+The file `qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.2) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
 
 The plugin's own code is under the MIT License. The engine is under MIT AND Apache-2.0. `LICENSE-NOTES.txt` lists each part.
 
@@ -81,6 +91,10 @@ No. The visitor's browser reads the file. Nothing is sent to your server or to a
 = Which images can it read? =
 
 PNG, JPEG, WebP and GIF. A photo taken with the camera button of a phone is a JPEG. Another type, such as HEIC, AVIF or BMP, is refused with a message that names the four types.
+
+= Does it work as a barcode reader on a phone? =
+
+Yes. On a phone, **Take a photo** opens the camera, and the page reads the QR code or the barcode in the photo. There is no app to install.
 
 = The scanner finds no code. What can I do? =
 
@@ -106,10 +120,31 @@ Nothing. It creates no option, no table and no file.
 
 == Changelog ==
 
+= 0.1.7 =
+* The scanner engine is now 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory.
+
+= 0.1.6 =
+* The scanner speaks 31 more languages, 38 with English: from Afrikaans and Arabic to Ukrainian and Vietnamese, on the page and in the editor. Portuguese now has the words of Portugal too.
+* Numbers of codes are counted as each language counts them.
+
+= 0.1.5 =
+* The scanner speaks the language of your site: French, German, Spanish, Brazilian Portuguese, Italian and Japanese, on the page and in the editor.
+* The links of the credit line open the pages of QR Code AI in that language. The line also links the home page and the free phone app.
+* The scanner engine is now 0.14.1. It reads the same codes as before.
+
 = 0.1.4 =
 * First public release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.14.0.
 
 == Upgrade Notice ==
+
+= 0.1.7 =
+Security update: a crafted picture could hold a scan or exhaust the memory. The scanner engine is now 0.14.2.
+
+= 0.1.6 =
+The scanner now speaks 38 languages, with the words and the numbers each of them uses.
+
+= 0.1.5 =
+The scanner now speaks the language of your site: French, German, Spanish, Brazilian Portuguese, Italian and Japanese join English.
 
 = 0.1.4 =
 First public release.

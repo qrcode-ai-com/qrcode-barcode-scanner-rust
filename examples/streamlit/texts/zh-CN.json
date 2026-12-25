@@ -1,0 +1,187 @@
+{
+  "tab_title": "图片二维码和条形码扫描",
+  "menu": "语言",
+  "title": "二维码和条形码扫描器",
+  "intro": "扫描图片里的每个二维码和条形码。这个页面是开源扫描器的 Python 演示。{pick}",
+  "pick": "选一张照片，看看里面有什么。",
+  "pick_or_upload": "选一张照片，看看里面有什么，或上传你自己的图片。",
+  "samples": {
+    "parcel": {
+      "label": "包裹",
+      "alt": "从上方俯视绿色桌面上的灰绿色包裹：白色标签上有深红色二维码和一条长长的条形码。周围放着橙色的甜柿、一个切开的柿子、一罐带小木勺的茶叶，还有一枝变红的叶子。",
+      "holds": "一箱甜柿和红茶的包裹标签。二维码会打开 QR Code AI 网站，条形码里是库存编号。"
+    },
+    "concert": {
+      "label": "演唱会",
+      "alt": "紫色墙上一幅带框的音乐会海报，小灯从上方照亮：釉面陶瓷做成的橙色月亮、云朵和青绿色山峦，Ondaluna 的名字，以及购票用的大二维码。右边是雨后的巷子，有瓦片屋顶、圆灯、自行车、小木桌和粉色绣球花。",
+      "holds": "老巷子里的演唱会海报。“扫码购票”旁边的二维码会打开 QR Code AI 网站。"
+    },
+    "drink": {
+      "label": "饮料",
+      "alt": "珊瑚红的台面上放着一罐冰镇饮料，周围是切开的血橙和冰块。标签上有一只大笑的狐狸抱着半个血橙，旁边是条形码。",
+      "holds": "一罐血橙汽水。条形码是 EAN-13，共十三位数字，和商店里的商品一样。"
+    },
+    "cafe": {
+      "label": "咖啡馆",
+      "alt": "浅色木桌上立着一张橙色桌牌，上面有深色的大二维码；旁边是盛着淡金色茶汤的玻璃壶、白色茶杯和红豆馅芝麻饼。桌牌上写着“先喝茶，慢慢聊。”和“扫码看菜单”。",
+      "holds": "茶馆桌上的桌牌写着“扫码看菜单”。上面的二维码会打开 QR Code AI 网站。"
+    },
+    "boarding": {
+      "label": "航班",
+      "alt": "Demo Air 从 SUN 飞往 SEA 的白橙色登机牌，黄色票根上有一个 Aztec 码。登机牌放在钴蓝色台面的红色护照夹上，旁边是琥珀色镜片的太阳镜和天蓝色围巾。",
+      "holds": "一张虚构航空公司的登机牌。Aztec 码里有航班号和座位号。"
+    },
+    "skincare": {
+      "label": "面霜",
+      "alt": "浅粉色的长方形护肤品纸盒，上面有一朵剪纸牡丹和一个深色的方形 Data Matrix 码，放在光亮的粉色台面上，旁边是粉色软管、打开的面霜罐和盛开的牡丹。",
+      "holds": "牡丹面霜的包装盒。这个小小的方形码里有商品编号和批次号。"
+    },
+    "museum": {
+      "label": "美术馆",
+      "alt": "青绿色展厅墙上的白色标牌写着“Room 4”，上面有一个造型圆润的蓝色二维码，中间是 QR Code AI 标志，旁边是由珊瑚色、黄色和蓝色圆环组成的雕塑。",
+      "holds": "美术馆墙上的 4 号展厅标牌。中间带标志的二维码会打开条形码扫描器。"
+    },
+    "market": {
+      "label": "集市",
+      "alt": "从上方俯视铺着鲜黄色布的菜市场摊位，橘子、大白菜、生姜、小葱、大蒜、红辣椒和香菇之间有五种码：橘子标签上的条形码、“今天吃醋溜白菜”牌子上的二维码、红色小葱卡片上的 Data Matrix 码，以及45元小票上的另一个条形码和 Aztec 码。",
+      "holds": "一张照片里有五个码：价格贴纸、牌子、货箱卡片和小票。"
+    },
+    "coffee-without-code": {
+      "label": "没有码",
+      "alt": "阳光下的咖啡馆桌上放着拿铁和可颂，照片里没有任何码。",
+      "holds": "一杯咖啡、一个可颂，没有可以读取的内容。扫描器会回答未识别到任何码。"
+    }
+  },
+  "upload": "上传图片",
+  "upload_label": "PNG、JPEG、WebP 或 GIF 图片",
+  "upload_browse": "选择文件",
+  "upload_limit": "最大 {megabytes} MB",
+  "upload_refused": "无法接受这个文件。请选择不超过 {megabytes} MB 的 PNG、JPEG、WebP 或 GIF 图片。",
+  "upload_wait": "请选择要扫描的图片。",
+  "reading": "正在读取…",
+  "sample_name": "“{label}”",
+  "found": {
+    "other": "在{name}中找到 {count} 个码。"
+  },
+  "nothing": "这张图片里没有找到二维码或条形码。",
+  "nothing_help": "请阅读指南中的“[扫不出来？先检查四点](guide)”。",
+  "cut": "扫描因时间上限而停止，可能漏掉部分码。请在“{options}”里提高上限。",
+  "error_no_image": "这个文件不是扫描器能读取的图片。请选择 PNG、JPEG、WebP 或 GIF 文件。",
+  "error_dimensions": "这张图片太大。应用最多可读取每边 {side} 像素、总计 {megapixels}00 万像素的图片。",
+  "error_other": "无法读取这张图片。",
+  "marked_alt": "上传的图片，每个码都有标记和编号",
+  "marked_caption": "每个码都标记在找到它的位置。",
+  "no_preview": "这张图片无法在这里预览，但下方的报告是完整的。",
+  "formats": {
+    "qr_code": "二维码",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "网址",
+    "wifi": "Wi-Fi 网络",
+    "gs1": "GS1 数据",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "电子邮件",
+    "sms": "短信",
+    "tel": "电话号码",
+    "geo": "位置",
+    "me_card": "联系人",
+    "v_card": "联系人",
+    "v_event": "日历日程",
+    "crypto": "收款地址",
+    "text": "文本"
+  },
+  "fields": {
+    "ssid": "网络",
+    "password": "密码",
+    "security": "安全性",
+    "01": "商品编号（GTIN）",
+    "10": "批次号",
+    "11": "生产日期",
+    "15": "最佳使用期限",
+    "17": "有效期至",
+    "21": "序列号"
+  },
+  "field": "{name}：{value}",
+  "column_format": "格式",
+  "column_text": "文本",
+  "tab_code": "Python 代码",
+  "tab_report": "完整报告（JSON）",
+  "tab_options": "扫描选项",
+  "code_intro": "运行 `pip install qrcode-barcode-scanner` 之后，在你自己的程序里做同样的扫描：",
+  "report_wait": "扫描后，报告会显示在这里。",
+  "report_download": "下载报告（JSON）",
+  "profile": "扫描模式",
+  "profiles": {
+    "fast": {
+      "label": "快速（fast）",
+      "help": "适合上传的图片，给出部分质量评分。"
+    },
+    "frame": {
+      "label": "极速（frame）",
+      "help": "适合相机画面，不给出质量评分。"
+    },
+    "full": {
+      "label": "精细（full）",
+      "help": "搜索最深入，并给出完整的质量评分。"
+    }
+  },
+  "budget": "时间上限（毫秒）",
+  "budget_help": "设为 0 时，扫描会一直运行到完成。",
+  "samples_only": "这个页面只扫描示例照片。要扫描自己的图片，请打开[在线二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[在线条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)，也可以[在你的电脑上运行这个应用](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine)（英文）。",
+  "note": "[QR Code & Barcode Scanner](repository) {version} 在提供这个页面的电脑上运行。图片在内存中读取，应用不保存任何内容。在 Streamlit Community Cloud 上，这是 Streamlit 位于美国的服务器，Streamlit 还会记录页面的使用统计数据。",
+  "banner_alt": "用 Rust 编写的同一个引擎，读出演唱会海报上的二维码、饮料罐上的 EAN-13 条形码和登机牌上的 Aztec 码，可用于 Rust、Node.js、浏览器、Python、Go、PHP 和命令行",
+  "links_title": "用相机扫描，或制作测试用的码",
+  "links_camera": "要用相机扫描，请在浏览器中打开[二维码扫描器](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi)或[条形码扫描器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi)。在手机上，请使用[二维码扫描应用](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app)或[条形码扫描应用](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app)。",
+  "links_make": "要用已知内容测试，请为链接、Wi-Fi 网络或联系人[制作二维码](https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8)，或用[条形码生成器](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi)制作 EAN-13 或 Code 128，再与这里读出的文本对比。",
+  "links_more": "要在网站或程序中加入扫描功能，请参考[二维码扫描器集成指南](https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations)和[条形码扫描器集成指南](https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations)。扫描器和这些工具由 [QR Code AI](https://qrcode-ai.com/zh-CN) 制作。",
+  "ask_title": "询问 AI",
+  "ask_note": "ChatGPT、Claude、Grok 和 Perplexity 打开时会带上关于这个应用的问题。使用 Gemini、Copilot、DeepSeek、Meta AI 和 Qwen 时，请粘贴下面的文本。可能需要登录。请对照文档核实回答。",
+  "ask_open": "以纯文本复制问题",
+  "prompt": "我怎样才能在自己的电脑上运行这个 Streamlit 应用，并调整成适合我自己的图片？这是 QR Code & Barcode Scanner 的 Python 演示，也就是 QR Code AI 的开源扫描器。已提供的背景信息（请对照来源核实）：应用会读取图片里所有的二维码和条形码，在图片旁列出每个码，在引擎测得的位置画出外框，并显示完整报告。图片在应用服务器的内存中读取，不会保存。请先阅读下面的公开页面并注明出处；如果有页面无法访问，或有事实无法核实，请直接说明。请给出最短的可运行示例和我应该看到的输出，然后说明限制和许可证。不要编造安装命令、测试数据或对比。请用简体中文回答。公开来源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi",
+  "steps_title": "工作方式",
+  "steps": [
+    {
+      "title": "安装软件包",
+      "text": "`pip install qrcode-barcode-scanner` 会把引擎加入你的 Python 程序。"
+    },
+    {
+      "title": "传入图片",
+      "text": "把文件交给 `scan()`，或把相机画面交给 `scan_frame()`。"
+    },
+    {
+      "title": "读取报告",
+      "text": "每个码都有格式、完整文本和在图片中的位置。"
+    }
+  ],
+  "steps_text": "这个应用把图片数据交给在服务器 Python 程序中运行的引擎，再按照报告画出标记。",
+  "returns_title": "扫描结果",
+  "returns_text": "整张照片只有一份报告，列出每个码的格式、完整文本，以及引擎测得的位置。",
+  "formats_title": "可以读取的二维码和条形码",
+  "families": {
+    "qr": {
+      "label": "QR",
+      "text": "二维码（QR Code）、Micro QR、矩形 Micro QR（rMQR）"
+    },
+    "matrix": {
+      "label": "矩阵式和堆叠式",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "零售",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "其他条形码",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "同一张图片中不同格式的码会列在同一份报告里。[支持的格式列表](supported)说明了每种格式的已知限制。",
+  "runtimes_title": "同一个扫描器，多种编程语言",
+  "runtimes_text": "Rust、Node.js、浏览器和 Python 软件包内含引擎。Go 和 PHP 软件包没有解码器，而是启动 `qrscan`，再把它的报告交给你。[扫描器的代码仓库](repository)列出了所有安装方式。",
+  "thousands": ","
+}

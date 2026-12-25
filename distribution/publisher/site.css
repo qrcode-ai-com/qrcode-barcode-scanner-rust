@@ -65,7 +65,7 @@ img {
 
 .skip {
   position: absolute;
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: -4rem;
   z-index: 1;
   padding: 0.5rem 0.75rem;
@@ -92,7 +92,7 @@ header {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.5rem clamp(1.25rem, 2.2vw, 2rem);
   padding-block: 1rem;
   border-bottom: 1px solid var(--border);
 }
@@ -115,37 +115,191 @@ header {
   height: 2rem;
 }
 
-header ul {
+.site ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0 1.25rem;
+  gap: 0 clamp(1.05rem, 1.6vw, 1.25rem);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-header li a {
+.site a {
   display: inline-block;
   padding: 0.45rem 0;
   color: var(--text);
   text-decoration: none;
 }
 
-header li a:hover {
+.site a:hover {
   text-decoration: underline;
 }
 
-header li a[aria-current="page"] {
+.site a[aria-current="page"] {
   font-weight: 650;
 }
 
-header li a.demo {
+.site a.demo {
   padding: 0.35rem 0.85rem;
   border-radius: 2rem;
   background: var(--action);
   color: var(--on-action);
   font-weight: 650;
+}
+
+/* The menu of languages opens with a click, a tap or the keyboard: <details> needs no script. */
+.site {
+  margin-inline-start: auto;
+}
+
+.languages {
+  position: relative;
+}
+
+.languages summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.languages summary::-webkit-details-marker {
+  display: none;
+}
+
+.languages summary::after {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-block: -0.2rem 0;
+  margin-inline: 0.15rem 0;
+  border: solid currentcolor;
+  border-width: 0 1.5px 1.5px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.languages summary:hover,
+.languages details[open] summary {
+  border-color: currentcolor;
+}
+
+.sign {
+  color: var(--muted);
+  font-size: 0.85em;
+  letter-spacing: -0.05em;
+}
+
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* When the list is longer than the window it scrolls, and a shade at its edge says that names follow:
+   the two first layers move with the names and hide the shade at the start and at the end. */
+.languages ul {
+  --shade: color-mix(in srgb, var(--text) 20%, transparent);
+
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  inset-inline-end: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: max-content;
+  max-width: calc(100vw - 2.5rem);
+  max-height: min(38rem, 78vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(var(--background) 50%, transparent) top / 100% 2rem no-repeat local,
+    linear-gradient(transparent, var(--background) 50%) bottom / 100% 2rem no-repeat local,
+    linear-gradient(var(--shade), transparent) top / 100% 0.8rem no-repeat,
+    linear-gradient(transparent, var(--shade)) bottom / 100% 0.8rem no-repeat,
+    var(--background);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.18);
+  list-style: none;
+}
+
+/* Each name reads in its own direction and starts on the side where this page starts. */
+.languages li a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  text-align: left;
+  unicode-bidi: plaintext;
+  border-radius: 0.45rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.languages li a:hover {
+  background: var(--surface);
+  text-decoration: underline;
+}
+
+.languages li a[aria-current] {
+  background: var(--surface);
+  font-weight: 650;
+}
+
+/* Narrower than this, the pages of the site take the line under its name and the languages. */
+@media (max-width: 68rem) {
+  .languages {
+    margin-inline-start: auto;
+  }
+
+  .languages ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .site {
+    order: 1;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+/* On a phone, the name of the site shares its line with the menu of languages, whose list has two
+   columns of names, each as tall as a finger. */
+@media (max-width: 34rem) {
+  .languages ul {
+    grid-template-columns: repeat(2, 1fr);
+    width: calc(100vw - 2.5rem);
+    max-width: 24rem;
+  }
+
+  .languages li a {
+    padding: 0.65rem 0.45rem;
+    font-size: 0.95rem;
+  }
+
+  header {
+    gap: 0.5rem 0.75rem;
+  }
+
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+    font-size: 0.97rem;
+    line-height: 1.3;
+  }
+
+  .site ul {
+    column-gap: 1rem;
+    font-size: 0.98rem;
+  }
 }
 
 main {
@@ -195,6 +349,7 @@ a {
 }
 
 a:focus-visible,
+summary:focus-visible,
 pre:focus-visible {
   outline: 2px solid var(--link);
   outline-offset: 3px;
@@ -407,6 +562,10 @@ footer p {
   background: var(--surface);
 }
 
+.text .sample {
+  margin-block: 1.25rem;
+}
+
 .sample img {
   width: 100%;
 }
@@ -419,6 +578,10 @@ footer p {
   margin: 0 0 0.5rem;
   color: var(--muted);
   font-size: 0.95rem;
+}
+
+.sample p:last-child {
+  margin-bottom: 0;
 }
 
 .sample dl {
@@ -439,7 +602,7 @@ footer p {
 
 .formats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.75rem 1.5rem;
   margin: 1.5rem 0 0;
   padding: 0;
@@ -504,6 +667,11 @@ footer p {
   gap: 0.3rem 1rem;
 }
 
+.links span {
+  color: var(--muted);
+}
+
+.links .soon,
 .soon {
   padding: 0.08rem 0.5rem;
   border-radius: 0.35rem;
@@ -531,6 +699,17 @@ footer p {
 .split .rows {
   align-content: start;
   margin: 0;
+}
+
+/* One picture beside two short entries. */
+.pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 3rem;
+}
+
+.pair .cards,
+.pair .rows {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .rows li {
@@ -620,9 +799,14 @@ pre code {
   margin: 0;
 }
 
-@media (max-width: 34rem) {
+@media (max-width: 60rem) {
   .formats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 34rem) {
+  .formats {
     gap: 1.5rem 1rem;
   }
 
@@ -641,12 +825,6 @@ pre code {
 }
 
 /* The Canva guide pairs the tutorial cover with the results from its sample. */
-.guide-language {
-  margin-bottom: 1.25rem;
-  font-size: 0.94rem;
-  text-align: right;
-}
-
 .guide-hero,
 .guide-content {
   display: grid;
@@ -682,7 +860,14 @@ pre code {
 
 .guide-poster {
   display: block;
+  margin: 0;
   border-radius: 1rem;
+}
+
+.guide-poster figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 .guide-poster img {
@@ -706,11 +891,16 @@ pre code {
   display: grid;
   gap: 0.85rem;
   margin: 0;
-  padding-left: 1.55rem;
+  padding-inline-start: 1.55rem;
 }
 
 .guide-steps li {
-  padding-left: 0.25rem;
+  padding-inline-start: 0.25rem;
+}
+
+/* The value to type is read in one piece. */
+.guide-steps code {
+  white-space: nowrap;
 }
 
 .guide-steps li::marker {
@@ -774,4 +964,166 @@ pre code {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.6rem;
   }
+}
+
+/* The name of a format and a compound of a German title each keep to their line. The largest title in
+   German is a little smaller, for the same compounds. */
+.whole {
+  white-space: nowrap;
+}
+
+:is(.hero, .guide) h1:lang(de) {
+  font-size: clamp(2.2rem, 4.4vw, 3.5rem);
+}
+
+/* Japanese breaks its headings between phrases, where the browser knows them, and needs more room. */
+body:lang(ja) {
+  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+:is(h1, h2, h3, h4, .brand):lang(ja) {
+  word-break: auto-phrase;
+}
+
+:is(h1, h2, h3, h4):lang(ja) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+:is(.hero, .guide) h1:lang(ja) {
+  font-size: clamp(1.85rem, 3.9vw, 3rem);
+  line-height: 1.3;
+}
+
+:is(p, li, dt, strong):lang(ja) > code {
+  margin-inline: 0.2em;
+}
+
+.packages li:lang(ja) > a + code,
+.packages li:lang(ja) > br + code {
+  margin-inline: 0;
+}
+
+/* The Chinese, the Thai, the Hindi and the Tamil letters fill their line more than the Latin ones, and no
+   title in them, in Korean, in Arabic or in Hebrew is set tight. Each language names the fonts of the
+   systems its readers use. */
+body:lang(zh-CN) {
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+body:lang(zh-TW) {
+  font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans CJK TC", system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+body:lang(zh-HK) {
+  font-family: "PingFang HK", "Microsoft JhengHei", "Noto Sans HK", "Noto Sans CJK HK", system-ui, sans-serif;
+  line-height: 1.8;
+}
+
+body:lang(ko) {
+  font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+body:lang(th) {
+  font-family: system-ui, "Sukhumvit Set", Thonburi, "Leelawadee UI", "Noto Sans Thai", sans-serif;
+  line-height: 1.8;
+}
+
+body:lang(ar) {
+  font-family: system-ui, "Geeza Pro", "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+  line-height: 1.85;
+}
+
+body:lang(he) {
+  font-family: system-ui, "Arial Hebrew", "Segoe UI", "Noto Sans Hebrew", Arial, sans-serif;
+  line-height: 1.7;
+}
+
+body:lang(hi) {
+  font-family: system-ui, "Kohinoor Devanagari", "Nirmala UI", "Noto Sans Devanagari", Mangal, sans-serif;
+  line-height: 1.85;
+}
+
+body:lang(ta) {
+  font-family: system-ui, "Tamil Sangam MN", "Nirmala UI", "Noto Sans Tamil", Latha, sans-serif;
+  line-height: 1.85;
+}
+
+:is(h1, h2, h3, h4):is(:lang(zh), :lang(ko), :lang(th), :lang(ar), :lang(he), :lang(hi), :lang(ta)) {
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+:is(.hero, .guide) h1:is(:lang(zh), :lang(ko), :lang(th), :lang(ar), :lang(he), :lang(hi), :lang(ta)) {
+  font-size: clamp(1.95rem, 4.2vw, 3.2rem);
+  line-height: 1.35;
+}
+
+/* Two signs above one letter, as in Vietnamese, need more room between the lines of a title. */
+:is(h1, h2, h3, h4):lang(vi) {
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+}
+
+:is(.hero, .guide) h1:lang(vi) {
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+/* The long words of these languages: a title a little smaller keeps them whole on a phone. */
+:is(.hero, .guide) h1:is(:lang(af), :lang(bg), :lang(cs), :lang(da), :lang(el), :lang(fi), :lang(hu),
+  :lang(id), :lang(is), :lang(lt), :lang(ms), :lang(nb), :lang(nl), :lang(pl), :lang(ru), :lang(sk),
+  :lang(sl), :lang(sr), :lang(sv), :lang(tr), :lang(uk)) {
+  font-size: clamp(2.05rem, 4.4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+:is(p, li, dt, strong):is(:lang(zh), :lang(th)) > code {
+  margin-inline: 0.2em;
+}
+
+.packages li:is(:lang(zh), :lang(th)) > a + code,
+.packages li:is(:lang(zh), :lang(th)) > br + code {
+  margin-inline: 0;
+}
+
+/* A page that reads from right to left. Code, addresses and numbers keep their own direction. */
+[dir="rtl"] :is(code, pre) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* Latin names and numbers that follow each other are read from right to left like the words around them. */
+[dir="rtl"] :is(a, strong) {
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] pre {
+  text-align: left;
+}
+
+[dir="rtl"] .packages code {
+  display: inline-block;
+  text-align: left;
+}
+
+[dir="rtl"] .languages li a {
+  text-align: right;
+}
+
+[dir="rtl"] [lang="en"] {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+[dir="rtl"] p[lang="en"] {
+  text-align: left;
 }

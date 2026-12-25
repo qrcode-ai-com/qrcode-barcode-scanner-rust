@@ -5,7 +5,7 @@ description: "Install the scanner and read a first QR code or barcode from an im
 ---
 
 <Note>
-The five runtime entry points below are public in **0.14.1**: Rust core, CLI,
+The five runtime entry points below are public in **0.14.2**: Rust core, CLI,
 Node native, browser WASM and Python. Install and import the new package names
 together. Native Node platform dependencies are selected automatically; the
 browser package uses one portable WASM. See the
@@ -15,7 +15,7 @@ browser package uses one portable WASM. See the
 <Tabs>
   <Tab title="Rust">
     ```bash
-    cargo add qrcode-barcode-scanner@=0.14.1
+    cargo add qrcode-barcode-scanner@=0.14.2
     ```
 
     ```rust
@@ -43,7 +43,7 @@ browser package uses one portable WASM. See the
 
   <Tab title="Node">
     ```bash
-    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
+    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.2
     ```
 
     ```js
@@ -69,7 +69,7 @@ browser package uses one portable WASM. See the
 
   <Tab title="Browser (WASM)">
     ```bash
-    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1
+    npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2
     ```
 
     ```ts
@@ -99,7 +99,7 @@ browser package uses one portable WASM. See the
 
   <Tab title="CLI">
     ```bash
-    cargo install qrcode-barcode-scanner-cli --version 0.14.1 --locked
+    cargo install qrcode-barcode-scanner-cli --version 0.14.2 --locked
 
     qrscan image.png            # full ScanReport JSON on stdout
     qrscan image.png --pretty   # human summary (incl. the ISO grade card)
@@ -117,7 +117,7 @@ browser package uses one portable WASM. See the
     Install the public PyPI package; a matching wheel needs no Rust toolchain:
 
     ```bash
-    python -m pip install qrcode-barcode-scanner==0.14.1
+    python -m pip install qrcode-barcode-scanner==0.14.2
     ```
 
     ```python
@@ -130,7 +130,7 @@ browser package uses one portable WASM. See the
         print(d["content"]["text"], d["payload"]["kind"], (report["score"] or {}).get("value"))
     ```
 
-    The 0.14.1 `abi3` wheel tags declare CPython 3.9 → 3.14 compatibility;
+    The 0.14.2 `abi3` wheel tags declare CPython 3.9 → 3.14 compatibility;
     this is not a test of every interpreter version. Types ship (`qrcode_barcode_scanner.pyi`).
   </Tab>
 </Tabs>
@@ -156,11 +156,11 @@ Mobile bindings use the same report contract. The public
 [Flutter package](/api/flutter) installs from pub.dev; an app build links its
 signed precompiled native library or compiles its bundled Rust core. The Android
 library installs from JitPack with one Gradle line:
-`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1")`. Both
+`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")`. Both
 scanned in clean apps on emulators and, for Flutter, an iPhone simulator; neither
 has a recorded scan on a physical device. The Swift package
-`QRCodeBarcodeScanner` 0.14.1 installs with SwiftPM from its repository URL:
-`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")`.
+`QRCodeBarcodeScanner` 0.14.2 installs with SwiftPM from its repository URL:
+`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")`.
 See the [native mobile API page](/api/mobile).
 
 ## Choosing a profile
@@ -189,3 +189,9 @@ far the ladder walked before giving up) — log it when debugging recall.
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **SDK guides** | [QR code scanner SDKs](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) | [Barcode scanner SDKs](https://qrcode-ai.com/en-US/barcode-scanner/sdk) |
 | **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Data Matrix generator](https://qrcode-ai.com/en-US/barcode-generator/data-matrix) |
+
+To check your first result against a value you chose, print a label from the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator) and read it twice: with your code,
+then with the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). The [QR
+code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) does the same for a link or a
+Wi-Fi code. All of these are pages of [QR Code AI](https://qrcode-ai.com/en-US).

@@ -1,0 +1,157 @@
+<h1>Instalează cititorul de coduri de bare și QR</h1>
+<p class="lead">Acest cititor de coduri de bare open source citește și coduri QR. Se instalează cu o singură
+comandă și este gratuit. Alege rândul potrivit pentru calculatorul, limbajul sau programul tău. Motorul este
+același peste tot, iar imaginile rămân pe calculatorul tău, dacă nu scrie altceva. Ai un singur cod și nu vrei
+să instalezi nimic? Deschide <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare">cititorul online de
+coduri de bare</a> sau <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr">scanarea de coduri QR
+online</a>.</p>
+
+<h2 id="command-line">Linia de comandă pentru macOS, Linux și Windows</h2>
+<p>Aceste pachete instalează comanda <code>qrscan</code>. Ea citește o imagine și afișează un raport JSON cu
+formatul și textul fiecărui cod. Paginile din linkuri sunt în engleză.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew pentru macOS și Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop pentru Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey pentru Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix și NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, din AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Pachet Debian și Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, din COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, pentru orice Linux recent</a>Fă fișierul executabil cu <code>chmod +x</code>, apoi pornește-l</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux pentru Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, din codul sursă</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, ca modul WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Pachetele și sumele de control pentru fiecare sistem sunt pe
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">pagina
+versiunilor</a> (în engleză).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (în engleză)
+arată ce versiune oferă acum câteva dintre depozitele de mai sus. Două ghiduri în română explică opțiunile:
+<a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/cli">citirea codurilor QR din linia de comandă</a> și
+<a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/cli">citirea codurilor de bare din linia de
+comandă</a>.</p>
+
+<h3 id="first-scan">Verifică instalarea pe o poză</h3>
+<p>Poza pe care o descarci arată un colet cu două coduri pe etichetă. Sfârșitul comenzii, cu <code>jq</code>,
+păstrează doar formatul și textul fiecărui cod.</p>
+<pre tabindex="0" aria-label="Comenzile care citesc poza coletului și rezultatul lor"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Poza descărcată de prima comandă.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Imagini de container</h2>
+<p>Imaginea de container rulează <code>qrscan</code> pe Linux AMD64 și ARM64, fără altă instalare. Este
+aceeași imagine la trei adrese, așa că alege registrul pe care îl folosesc deja serverele tale. Paginile sunt
+în engleză.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>Ca să primești imagini prin HTTP, folosește
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">imaginea
+HTTP</a> (pagină în engleză). <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/docker">Ghidul Docker în
+română</a> arată cum conectezi un dosar și cum citești raportul.</p>
+
+<h2 id="libraries">Biblioteci pentru programul tău</h2>
+<p>Fiecare bibliotecă include motorul sau îl apelează pe același calculator, așa că aplicația ta citește
+imagini fără server. Paginile pachetelor sunt în engleză.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript în browser</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, din JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift pentru iOS și macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin pentru Android, din JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# și .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Pachetele Go și PHP apelează comanda <code>qrscan</code>, deci instaleaz-o mai întâi. O pagină web poate
+încărca pachetul pentru browser din
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+sau <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>,
+fără pas de build (în engleză).</p>
+
+<h2 id="agents">Agenți AI</h2>
+<p>Cu un server MCP sau o abilitate (skill), asistentul AI citește codurile din imaginile de pe calculatorul
+tău. Paginile din linkuri sunt în engleză.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">Server MCP</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Abilitate pentru toți agenții de programare</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Abilitate, din Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Extensie pentru Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Aplicații, editoare și automatizări</h2>
+<p>Aceste versiuni se instalează din magazinul fiecărui program. <a href="/ro/#integrations">Pagina
+principală</a> le descrie pe rând și arată care sunt încă în verificare.</p>
+<ul>
+<li>Browser: <a href="https://addons.mozilla.org/ro/firefox/addon/qr-code-barcode-scanner/">extensia pentru
+Firefox</a></li>
+<li>Site: <a href="https://ro.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">modulul WordPress</a>
+(descriere în engleză) și <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">modulul
+Joomla</a></li>
+<li>Editor sau notebook, în engleză:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> și
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Automatizare, în engleză:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Imagini AI, în engleză:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">nodurile
+ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Încearcă înainte să instalezi</h2>
+<ul>
+<li>În browser: <a {{demo}}>demoul motorului</a>{{demo.note}} și codul lui deschis pe
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+(în engleză)</li>
+<li>Într-un notebook:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> sau
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(în engleză)</li>
+<li>Pe o pagină gata făcută:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (în engleză)
+sau <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=ro" hreflang="ro">Streamlit</a></li>
+</ul>
+<p>Dacă îți trebuie un cod de test, <a href="https://qrcode-ai.com/ro-RO/creare-cod-qr">creează un cod QR</a>
+sau <a href="https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare">creează un cod de bare</a>, păstrează
+textul introdus și compară-l cu rezultatul. Pentru un cod deja tipărit există aplicații gratuite pentru iPhone
+și Android: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/app">pentru coduri QR</a> și
+<a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app">pentru coduri de bare</a>. Alte ghiduri arată
+cititorul în programele tale, <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations">cu coduri
+QR</a> și <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations">cu coduri de bare</a>.</p>
+
+<h2 id="problems">Dacă instalarea nu reușește</h2>
+<ul>
+<li><strong>Comanda nu este găsită:</strong> deschide un terminal nou, ca să se încarce din nou PATH.</li>
+<li><strong>macOS blochează arhiva descărcată:</strong> compară valoarea ei <span class="whole">SHA-256</span>
+cu cea de pe pagina versiunilor, apoi rulează în dosar <code>xattr -d com.apple.quarantine qrscan</code>. Cu
+Homebrew nu este nevoie.</li>
+<li><strong>Termux nu găsește pachetul:</strong> rulează mai întâi <code>pkg install tur-repo</code>.</li>
+<li><strong>Go sau PHP nu găsește <code>qrscan</code>:</strong> instalează unul dintre
+<a href="#command-line">pachetele pentru linia de comandă</a>.</li>
+<li><strong>Nu s-a găsit niciun cod:</strong> încearcă poza coletului de mai sus, apoi citește
+<a href="/ro/scanare-cod-qr-din-imagine/#scan-tips">sfaturile de scanare</a>.</li>
+</ul>
+<p>Pentru orice altceva, <a href="/ro/scanare-cod-qr-din-imagine/#issues">pune o întrebare sau raportează o
+problemă</a>.</p>

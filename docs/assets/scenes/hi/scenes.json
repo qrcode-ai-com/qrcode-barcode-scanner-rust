@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "भेजने के लिए तैयार चाय और मसालों का डिब्बा",
+      "alt": "गुलाबी मेज़ पर रखा उसी रंग का पार्सल, ऊपर से ली गई तस्वीर: सफ़ेद लेबल पर हल्के बैंगनी आधार पर गहरे बैंगनी रंग का QR कोड और एक चौड़ा बारकोड है। चारों ओर छोटे चम्मच के साथ काली चाय से भरा पीतल का डिब्बा, हरी इलायची, दालचीनी, अदरक और ब्लॉक प्रिंट वाला सूती कपड़ा है।",
+      "dominant_color": "#d5335b",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290660,
+        "sha256": "a3662292d5b911155de6f722e834eb6e645db3bafc9bd1cc08402b12685a6d22"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24002,
+        "sha256": "b97bd0b1f673709eb519bc563843928c8ff64e5d607b749cb31d739c759ab81e"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hi-IN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 824.9036,
+                "y": 245.2013
+              },
+              {
+                "x": 1113.611,
+                "y": 218.21066
+              },
+              {
+                "x": 1137.1592,
+                "y": 506.7052
+              },
+              {
+                "x": 847.70825,
+                "y": 532.5127
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 499.0,
+                "y": 662.5
+              },
+              {
+                "x": 987.5,
+                "y": 662.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "पुराने घर के आँगन में संगीत संध्या का पोस्टर",
+      "alt": "मोरपंखी रंग की दीवार पर लैंप की रोशनी में फ़्रेम किया हुआ संगीत कार्यक्रम का पोस्टर: मैजेंटा, नारंगी और नीले रेशम की लहरों के बीच आम जैसा पीला चाँद, ओंदालूना नाम और टिकट के लिए बड़ा QR कोड। दाईं ओर लकड़ी के नक्काशीदार खंभों, केले के पौधे और बल्बों की लड़ी वाला आँगन।",
+      "dominant_color": "#064d4a",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 277400,
+        "sha256": "41fe430873049aa4c3cd4db97c82ecb136432700a3fc8df63b08e048512e8e82"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24240,
+        "sha256": "cd169978b3bafc0ec7c877296024776795985057f30d1551fb35208ad25f0632"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hi-IN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 257.20377,
+                "y": 532.3123
+              },
+              {
+                "x": 642.86865,
+                "y": 532.61835
+              },
+              {
+                "x": 642.0853,
+                "y": 918.1465
+              },
+              {
+                "x": 256.95694,
+                "y": 917.5645
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "मोहल्ले की चाय की दुकान में मेन्यू कार्ड",
+      "alt": "पिस्ता-हरी लकड़ी की मेज़ पर नारंगी-पीले रंग का कार्ड, जिस पर बड़ा गहरा QR कोड है। पास में कुल्हड़ में भाप उठती दूध वाली चाय, पीतल की केतली और थाली में हरी चटनी के साथ समोसे हैं। कार्ड पर लिखा है “सुप्रभात, चाय तैयार है!” और “मेन्यू स्कैन करें”।",
+      "dominant_color": "#94ad65",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 264337,
+        "sha256": "9e09b3730649dd06e5ffcb6ed716b003ef2c24dc89a45618eb4c2d8cbdf38bdb"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24030,
+        "sha256": "3db456de7844d8ce0f74366d22b69a3f61a1f95786c4ce077bde512f958fc60d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hi-IN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 934.03424,
+                "y": 307.95245
+              },
+              {
+                "x": 1341.6461,
+                "y": 312.34552
+              },
+              {
+                "x": 1327.4215,
+                "y": 726.04126
+              },
+              {
+                "x": 920.899,
+                "y": 706.245
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "बाज़ार के बैंगनी-नीले कपड़े पर पाँच कोड",
+      "alt": "ऊपर से दिखता बाज़ार का बैंगनी-नीला कपड़ा: आम, भिंडी, हरी मिर्च, धनिया, बैंगन, टमाटर, छोटे प्याज़ और करी पत्ते, बीच में पाँच कोड। आम के लेबल पर बारकोड, “आज भिंडी मसाला” वाली पर्ची पर QR कोड, धनिये के गुलाबी कार्ड पर Data Matrix, और 270 रुपये की रसीद पर दूसरा बारकोड और Aztec कोड।",
+      "dominant_color": "#312471",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291754,
+        "sha256": "470c83925ab0612dc93ce37f40ab76072d4bfc03a3e9c1c3aeb6d030369489dc"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24206,
+        "sha256": "b13d1b600e95a56b9ede618cda2fc7234c0be4dd6a888871d860722e6f4d1a6b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/hi-IN",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 481.182,
+                "y": 525.86194
+              },
+              {
+                "x": 771.8778,
+                "y": 524.05505
+              },
+              {
+                "x": 772.898,
+                "y": 815.68646
+              },
+              {
+                "x": 482.06387,
+                "y": 816.7563
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 405.5,
+                "y": 236.5
+              },
+              {
+                "x": 851.5,
+                "y": 236.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "PETI-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1222.0514,
+                "y": 289.63422
+              },
+              {
+                "x": 1438.053,
+                "y": 288.37286
+              },
+              {
+                "x": 1435.7877,
+                "y": 508.04788
+              },
+              {
+                "x": 1220.5608,
+                "y": 509.47678
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 65.5,
+                "y": 571.5
+              },
+              {
+                "x": 272.0,
+                "y": 571.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "INR 270",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 269.38156,
+                "y": 634.2951
+              },
+              {
+                "x": 269.30624,
+                "y": 825.9183
+              },
+              {
+                "x": 75.71457,
+                "y": 829.04395
+              },
+              {
+                "x": 73.79743,
+                "y": 634.10486
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -52,6 +52,8 @@ or rewritten from it keep the Apache-2.0 license and the
 The copied rxing/ZXing reader source keeps its Apache-2.0
 notices and [license text](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/LICENSE-APACHE-2.0), as described in
 [THIRD-PARTY.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/crates/qrcode-ai-scanner/THIRD-PARTY.md).
+The search for the grids of QR codes derives from [rqrr](https://crates.io/crates/rqrr) and, through
+it, from quirc. The same file holds their notices, the ISC one included.
 The decoder the engine depends on is [qrcode-ai-rxing](https://github.com/qrcode-ai-com/rxing),
 our fork of [rxing](https://github.com/rxing-core/rxing) by its authors, a Rust port of ZXing. It
 is published under that package name with rxing's Apache-2.0 license and keeps its upstream

@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Kutija meda i oraha spremna za slanje",
+      "alt": "Žuti paket snimljen odozgo na izlizanom stolu iste boje: na beloj nalepnici su tamnoplavi QR kod na svetloplavoj podlozi i širok bar-kod. Okolo su orasi, tegla meda sa drvenom kašikom, komad saća i zreo suncokret sa prugastim semenkama.",
+      "dominant_color": "#dc9a1d",
+      "score": 81,
+      "grade": "excellent",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290591,
+        "sha256": "c6e294b030d354ea3a1592dfdc85674adaed8f50df864c83bece7c1eb582202a"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24170,
+        "sha256": "0cf93fc7f9649c53c18c7a8433d31afd1b818b989b21d0648e171689aa7822cd"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sr-RS",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 796.39246,
+                "y": 248.11034
+              },
+              {
+                "x": 1084.7181,
+                "y": 233.95728
+              },
+              {
+                "x": 1103.376,
+                "y": 525.8055
+              },
+              {
+                "x": 808.6266,
+                "y": 535.6711
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 458.0,
+                "y": 675.5
+              },
+              {
+                "x": 946.5,
+                "y": 675.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Plakat letnje večeri ispod vinove loze",
+      "alt": "Uramljen koncertni plakat na plavom zidu, osvetljen lampom: bledi ružičasto-zlatni mesec među debelim potezima malinaste, narandžaste, ljubičaste i petrolej plave boje, ime Ondaluna i veliki QR kod za karte. Desno je večernje dvorište sa vinovom lozom, nizom sijalica, dugim stolovima i muškatlama.",
+      "dominant_color": "#0e3585",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288876,
+        "sha256": "08fdab7d91ab980c54a2d2b49ec83a24df4e58e051a197b6cdabd92f50690f1e"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24434,
+        "sha256": "4b322d9e5484f5f73e5bb956fa91e164c82052841aef2b7d885008e72e984194"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sr-RS",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 304.98563,
+                "y": 552.40436
+              },
+              {
+                "x": 675.62866,
+                "y": 553.86346
+              },
+              {
+                "x": 675.959,
+                "y": 923.5594
+              },
+              {
+                "x": 303.98004,
+                "y": 926.0444
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Kartica sa menijem na letnjoj terasi",
+      "alt": "Bledoljubičasta kartica sa velikim tamnim QR kodom na narandžastom stolu, pored bakarne džezve, šoljice kafe, čaše vode, parčeta pite sa višnjama i činijice višanja. Na kartici piše „Dobro jutro, kafa je spremna!“ i „Skenirajte meni“.",
+      "dominant_color": "#d46a2f",
+      "score": 84,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 261972,
+        "sha256": "0cacfb4b5366404bc0f8eadb3ac65192c2769635a451790902349b1beda1015c"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24054,
+        "sha256": "0dd14e4ea0006a1f4118103501c220208467fcdcebbc6475450a3b5924ffc7a0"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sr-RS",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 948.2584,
+                "y": 315.32855
+              },
+              {
+                "x": 1335.5002,
+                "y": 324.74026
+              },
+              {
+                "x": 1311.399,
+                "y": 718.7635
+              },
+              {
+                "x": 925.5341,
+                "y": 693.686
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Pet kodova na smaragdnom stolnjaku",
+      "alt": "Smaragdni stolnjak na pijaci, snimljen odozgo: crvene paprike, paradajz, beli sir, grožđe, orasi, semenke suncokreta i crveni luk oko pet kodova. Bar-kod na nalepnici za grožđe, QR kod na tablici „Danas ajvar“, Data Matrix na narandžastoj kartici za semenke, drugi bar-kod i Aztec kod na računu od 970 dinara.",
+      "dominant_color": "#125928",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292944,
+        "sha256": "3186d3071e3d1a0bb63acf0e3b0100f5584e6dd3f0da77b2b17268293e059d08"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24434,
+        "sha256": "9bf20769c5c7ab93cc42642f357a1a2839f841f67cd7bb5d720f16a680e1e950"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/sr-RS",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 430.13312,
+                "y": 154.14409
+              },
+              {
+                "x": 744.0327,
+                "y": 154.23042
+              },
+              {
+                "x": 742.9178,
+                "y": 467.37125
+              },
+              {
+                "x": 429.6289,
+                "y": 467.58856
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 911.5,
+                "y": 399.5
+              },
+              {
+                "x": 1403.5,
+                "y": 399.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "GAJBA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1171.5352,
+                "y": 590.10516
+              },
+              {
+                "x": 1404.6576,
+                "y": 589.55066
+              },
+              {
+                "x": 1403.2007,
+                "y": 821.14545
+              },
+              {
+                "x": 1172.892,
+                "y": 821.1454
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 73.5,
+                "y": 566.5
+              },
+              {
+                "x": 298.0,
+                "y": 566.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "RSD 970",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 293.23648,
+                "y": 948.10956
+              },
+              {
+                "x": 81.847946,
+                "y": 948.00073
+              },
+              {
+                "x": 83.50762,
+                "y": 735.92914
+              },
+              {
+                "x": 294.14563,
+                "y": 733.97046
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

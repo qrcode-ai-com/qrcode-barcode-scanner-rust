@@ -1,0 +1,189 @@
+{
+  "tab_title": "Čtečka QR kódů a čárových kódů pro obrázky",
+  "menu": "Jazyk",
+  "title": "Čtečka QR kódů a čárových kódů",
+  "intro": "Čtečka QR kódů, která z obrázku přečte i čárové kódy, klidně několik najednou. Tato stránka je ukázka čtečky s otevřeným zdrojovým kódem v Pythonu. {pick}",
+  "pick": "Vyberte fotku a podívejte se, co na ní je.",
+  "pick_or_upload": "Vyberte fotku a podívejte se, co na ní je, nebo nahrajte vlastní obrázek.",
+  "samples": {
+    "parcel": {
+      "label": "Balík",
+      "alt": "Levandulově modrý balík na stole stejné barvy při pohledu shora: na bílém štítku je tmavě fialový QR kód na světle fialovém podkladu a široký čárový kód. Kolem leží červenolící meruňky, svazek levandule převázaný provázkem a sklenice meruňkové marmelády se lžičkou.",
+      "holds": "Štítek balíku s meruňkami a levandulí. QR kód otevře web QR Code AI, v čárovém kódu je skladové číslo."
+    },
+    "concert": {
+      "label": "Koncert",
+      "alt": "Zarámovaný koncertní plakát na tmavě zelené zdi, osvětlený lampou: jantarový skleněný měsíc mezi vlnami barevného skla, jméno Ondaluna a velký QR kód na vstupenky. Vlevo večerní dvůr s pavlačí, muškáty, řetězem žárovek a kulatými stolky.",
+      "holds": "Koncertní plakát na dvoře s pavlačemi. QR kód vedle nápisu „Vstupenky zde“ otevře web QR Code AI."
+    },
+    "drink": {
+      "label": "Limonáda",
+      "alt": "Studená plechovka limonády na korálově červeném podkladu mezi rozříznutými červenými pomeranči a ledem. Na etiketě smějící se liška objímá půlku pomeranče, vedle je čárový kód.",
+      "holds": "Plechovka limonády z červených pomerančů. Její čárový kód EAN-13 má třináct číslic jako na každém zboží v obchodě."
+    },
+    "cafe": {
+      "label": "Kavárna",
+      "alt": "Mátově zelená kartička s velkým tmavým QR kódem na stole z červeného mramoru, vedle káva s mléčnou pěnou a sklenice vody na tácku, dva plátky makového závinu a miska švestek. Na kartičce stojí „Dobré ráno, káva už voní.“ a „Naskenujte si menu“.",
+      "holds": "Kartička na stolku v kavárně s nápisem „Naskenujte si menu“. Její QR kód otevře web QR Code AI."
+    },
+    "boarding": {
+      "label": "Let",
+      "alt": "Bílo-oranžová palubní vstupenka Demo Air ze SUN do SEA s kódem Aztec na žlutém ústřižku. Leží na červeném obalu na pas na kobaltově modrém podkladu, vedle slunečních brýlí s jantarovými skly a světle modrého šátku.",
+      "holds": "Palubní vstupenka letecké společnosti, která neexistuje. V kódu Aztec je číslo letu a sedadlo."
+    },
+    "skincare": {
+      "label": "Krém",
+      "alt": "Vysoká bledě růžová krabička s pivoňkou vystřiženou z papíru a tmavým čtvercovým kódem Data Matrix na lesklé růžové ploše, vedle růžová tuba, otevřený kelímek krému a rozkvetlá pivoňka.",
+      "holds": "Krabička pivoňkového krému. V malém čtvercovém kódu je číslo výrobku a šarže."
+    },
+    "museum": {
+      "label": "Muzeum",
+      "alt": "Bílá cedulka s nápisem „Room 4“ na tyrkysové stěně galerie, na ní zaoblený modrý QR kód s logem QR Code AI uprostřed, vedle socha z korálových, žlutých a modrých smyček.",
+      "holds": "Cedulka sálu 4 na stěně muzea. QR kód s logem uprostřed otevře čtečku čárových kódů."
+    },
+    "market": {
+      "label": "Trh",
+      "alt": "Korálový ubrus na trhu při pohledu shora: červené a žluté papriky, švestky, česnek, kukuřice, makovice a lišky kolem pěti kódů. Čárový kód na štítku švestek, QR kód na cedulce „Dnes lečo“, Data Matrix na modré kartičce s mákem, druhý čárový kód a kód Aztec na účtence za 360 Kč.",
+      "holds": "Pět kódů na jedné fotce: cenovka, cedulka, kartička z přepravky a účtenka."
+    },
+    "coffee-without-code": {
+      "label": "Bez kódu",
+      "alt": "Káva s mlékem a croissant na sluncem zalitém stolku v kavárně, na fotce není žádný kód.",
+      "holds": "Káva, croissant a nic ke čtení. Čtečka odpoví, že žádný kód nenašla."
+    }
+  },
+  "upload": "Nahrát obrázek",
+  "upload_label": "Obrázek PNG, JPEG, WebP nebo GIF",
+  "upload_browse": "Vybrat soubor",
+  "upload_limit": "Nejvýš {megabytes}\u00a0MB",
+  "upload_refused": "Soubor nebyl přijat. Vyberte obrázek PNG, JPEG, WebP nebo GIF do {megabytes}\u00a0MB.",
+  "upload_wait": "Vyberte obrázek ke skenování.",
+  "reading": "Čtu kódy…",
+  "sample_name": "„{label}“",
+  "found": {
+    "one": "Obrázek {name}: nalezen {count} kód.",
+    "few": "Obrázek {name}: nalezeny {count} kódy.",
+    "other": "Obrázek {name}: nalezeno {count} kódů."
+  },
+  "nothing": "Na tomto obrázku se nenašel žádný QR kód ani čárový kód.",
+  "nothing_help": "Vidíte přesto nějaký kód? [Časté otázky](questions) vysvětlují, proč se kód nepřečte a jak kód vyfotit znovu.",
+  "cut": "Skenování zastavil časový limit, takže některé kódy mohou chybět. Zvyšte ho na kartě „{options}“.",
+  "error_no_image": "Tento soubor není obrázek, který čtečka umí přečíst. Vyberte soubor PNG, JPEG, WebP nebo GIF.",
+  "error_dimensions": "Obrázek je příliš velký. Aplikace čte nejvýš {side} pixelů na každé straně a {megapixels}\u00a0milionů pixelů celkem.",
+  "error_other": "Tento obrázek nejde přečíst.",
+  "marked_alt": "Nahraný obrázek, každý kód je označený a očíslovaný",
+  "marked_caption": "Každý kód je označený tam, kde ho čtečka našla.",
+  "no_preview": "Tento obrázek tu nemá náhled, ale přehled níže je úplný.",
+  "formats": {
+    "qr_code": "QR kód",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Webová adresa",
+    "wifi": "Síť Wi-Fi",
+    "gs1": "Data GS1",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-mail",
+    "sms": "SMS",
+    "tel": "Telefonní číslo",
+    "geo": "Poloha",
+    "me_card": "Kontakt",
+    "v_card": "Kontakt",
+    "v_event": "Událost v kalendáři",
+    "crypto": "Platební adresa",
+    "text": "Text"
+  },
+  "fields": {
+    "ssid": "Síť",
+    "password": "Heslo",
+    "security": "Zabezpečení",
+    "01": "Číslo výrobku (GTIN)",
+    "10": "Šarže",
+    "11": "Datum výroby",
+    "15": "Minimální trvanlivost do",
+    "17": "Datum spotřeby",
+    "21": "Sériové číslo"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Formát",
+  "column_text": "Text",
+  "tab_code": "Kód v Pythonu",
+  "tab_report": "Úplný přehled (JSON)",
+  "tab_options": "Možnosti skenování",
+  "code_intro": "Stejné skenování ve vašem programu, po příkazu `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Přehled se zde objeví po skenování.",
+  "report_download": "Stáhnout přehled (JSON)",
+  "profile": "Režim skenování",
+  "profiles": {
+    "fast": {
+      "label": "Rychlý (fast)",
+      "help": "Pro nahrané obrázky, se zjednodušeným skóre kvality."
+    },
+    "frame": {
+      "label": "Nejrychlejší (frame)",
+      "help": "Pro obrázky z kamery, bez skóre kvality."
+    },
+    "full": {
+      "label": "Důkladný (full)",
+      "help": "Nejdůkladnější hledání s úplným skóre kvality."
+    }
+  },
+  "budget": "Časový limit v milisekundách",
+  "budget_help": "S hodnotou 0 skenování doběhne až do konce.",
+  "samples_only": "Tato stránka skenuje jen své fotky. Pro vlastní obrázek otevřete [online čtečku QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF) nebo [online čtečku čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF), případně [spusťte aplikaci na svém počítači](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (anglicky).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} běží na počítači, který poskytuje tuto stránku. Obrázek se čte v paměti a aplikace nic neukládá. Na Streamlit Community Cloud je to server Streamlitu ve Spojených státech a Streamlit zaznamenává statistiky používání stránky.",
+  "banner_alt": "Jediné jádro napsané v Rustu čte QR kód z koncertního plakátu, čárový kód EAN-13 z plechovky limonády a kód Aztec z palubní vstupenky, pro Rust, Node.js, prohlížeč, Python, Go, PHP a příkazový řádek",
+  "links_title": "Skenujte kamerou nebo si vytvořte zkušební kód",
+  "links_camera": "Chcete skenovat kamerou? Otevřete v prohlížeči [čtečku QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF) nebo [čtečku čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF). Na telefonu použijte [aplikaci na skenování QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/app) nebo [aplikaci na skenování čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/app).",
+  "links_make": "Chcete čtečku vyzkoušet na textu, který znáte? Vytvořte si ho v [generátoru QR kódů](https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF) jako odkaz, Wi-Fi nebo kontakt, nebo v [generátoru čárových kódů](https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF) jako EAN-13 či Code 128. Potom ho porovnejte s textem přečteným zde.",
+  "links_more": "Chcete skenování přidat na svůj web nebo do svého programu? Pomohou vám [návody ke čtečce QR kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations) a [návody ke čtečce čárových kódů](https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/integrations). Čtečku i tyto nástroje vytváří [QR Code AI](https://qrcode-ai.com/cs-CZ).",
+  "ask_title": "Zeptejte se AI",
+  "ask_note": "ChatGPT, Claude, Grok a Perplexity se otevřou s otázkou o této aplikaci. Pro Gemini, Copilot, DeepSeek, Meta AI a Qwen vložte text níže. Možná se budete muset přihlásit. Odpověď porovnejte s dokumentací.",
+  "ask_open": "Zkopírovat otázku jako prostý text",
+  "prompt": "Jak spustím tuto aplikaci Streamlit na svém počítači a jak ji upravím pro své obrázky? Jde o ukázku QR Code & Barcode Scanner v Pythonu, čtečky s otevřeným zdrojovým kódem od QR Code AI. Dodané souvislosti (ověř je podle zdrojů): aplikace přečte všechny QR kódy a čárové kódy na obrázku, ukáže každý kód vedle obrázku, orámuje ho tam, kde ho jádro změřilo, a zobrazí úplný přehled. Obrázek se čte v paměti na serveru aplikace, která nic neukládá. Nejdřív si přečti veřejné stránky uvedené níže a odkazuj na ně; pokud stránka není dostupná nebo tvrzení nejde ověřit, řekni to. Uveď nejkratší funkční příklad a výstup, který mám vidět, potom omezení a licenci. Nevymýšlej si instalační příkazy, výsledky měření ani srovnání. Odpověz česky. Veřejné zdroje: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.cs.md https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF",
+  "steps_title": "Jak to funguje",
+  "steps": [
+    {
+      "title": "Nainstalujte balíček",
+      "text": "Příkaz `pip install qrcode-barcode-scanner` přidá jádro do vašeho programu v Pythonu."
+    },
+    {
+      "title": "Předejte obrázek",
+      "text": "Předejte soubor funkci `scan()` nebo obrázek z kamery funkci `scan_frame()`."
+    },
+    {
+      "title": "Přečtěte si přehled",
+      "text": "U každého kódu: formát, přesný text a místo na obrázku."
+    }
+  ],
+  "steps_text": "Aplikace předá obrázek jádru, které běží na serveru v jejím procesu Pythonu, a podle přehledu nakreslí značky.",
+  "returns_title": "Co dostanete",
+  "returns_text": "Jeden přehled za celou fotku. U každého kódu uvádí formát, přesný text a místo, kde ho jádro změřilo.",
+  "formats_title": "QR kódy a čárové kódy, které přečte",
+  "families": {
+    "qr": {
+      "label": "QR kódy",
+      "text": "QR kód, Micro QR, obdélníkový Micro QR (rMQR)"
+    },
+    "matrix": {
+      "label": "Další 2D kódy",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Obchod",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Další čárové kódy",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Kódy různých formátů z jednoho obrázku se vrátí v jednom přehledu. [Seznam podporovaných formátů](supported) uvádí známá omezení.",
+  "runtimes_title": "Stejná čtečka ve vašem programovacím jazyce",
+  "runtimes_text": "Balíčky pro Rust, Node.js, prohlížeč a Python obsahují jádro. Balíčky pro Go a PHP dekodér nemají: spustí `qrscan` a vrátí vám jeho přehled. Všechny způsoby instalace najdete na [české stránce čtečky](repository).",
+  "thousands": "\u00a0"
+}

@@ -14,7 +14,7 @@ The image of distribution/http is built by .github/workflows/http-service.yml fr
 scripts/stage-http-satellite.py writes, once per architecture, and saved as a tar archive:
 
   gate      REF is refs/tags/http-vX.Y.Z, X.Y.Z is the version of distribution/http/package.json
-            and of server.mjs, and the service pins the engine 0.14.1.
+            and of server.mjs, and the service pins the engine 0.14.2.
   save      `docker save` of TAG into DIR/qrscan-http-ARCH.tar, with DIR/ARCH.json: the tar's
             sha256, the image config digest read from the tar, the architecture and the commit.
   consume   loads the tar after checking its sha256, checks the image (non-root, labels,
@@ -65,14 +65,14 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SERVICE = ROOT / "distribution/http"
 IMAGE = "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http"
-ENGINE = "0.14.1"
+ENGINE = "0.14.2"
 ARCHITECTURES = ("amd64", "arm64")
 TAG = re.compile(r"refs/tags/http-v(\d+\.\d+\.\d+)")
 HEX = re.compile(r"[0-9a-f]{64}")
 COMMIT = re.compile(r"[0-9a-f]{40}")
 FIXTURE_SHA256 = "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
 # The judge runs in this image, the one the service is built on, with node as its entrypoint.
-NODE_IMAGE = "cgr.dev/chainguard/node:latest@sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe"
+NODE_IMAGE = "cgr.dev/chainguard/node:latest@sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52"
 REGISTRY_IMAGE = "registry:3.0.0@sha256:6c5666b861f3505b116bb9aa9b25175e71210414bd010d92035ff64018f9457e"
 # Trivy 0.76.2, the scanner of distribution/docker, with the oldest database it may judge with.
 SCANNER_IMAGE = "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
@@ -584,7 +584,7 @@ def self_test():
             failures.append("the tag of this version did not gate to it")
     except Refused as error:
         failures.append(f"the tag of this version was refused: {error}")
-    refused("an engine tag", lambda: gate("refs/tags/v0.14.1"), "is not a refs/tags/http-vX.Y.Z tag")
+    refused("an engine tag", lambda: gate("refs/tags/v0.14.2"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("a branch", lambda: gate("refs/heads/main"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("another version", lambda: gate("refs/tags/http-v9.9.9"), "must be one version")
     with tempfile.TemporaryDirectory() as temporary:

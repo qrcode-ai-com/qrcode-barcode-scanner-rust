@@ -1,0 +1,66 @@
+<h1>No puedo escanear un código QR: causas y soluciones</h1>
+<p class="lead">Si no puedes escanear un código QR, muchas veces la causa es sencilla: una foto movida, un reflejo, una esquina tapada o una tinta muy clara. Cuatro pruebas te dicen dónde está el problema y ocho causas te explican qué cambiar.</p>
+
+<h2 id="tests">Cuatro pruebas para encontrar la causa</h2>
+<ol>
+<li><strong>Escanea otro código con el mismo celular.</strong> ¿Tampoco se puede? El problema es el celular: limpia el lente y permite el acceso a la cámara en la configuración.</li>
+<li><strong>Escanea el mismo código con otro celular.</strong> ¿Ese sí lo lee? El código está bien y hay que revisar el primer celular.</li>
+<li><strong>Hazle sombra al código con la mano.</strong> ¿Ahora sí? Lo tapaba un reflejo.</li>
+<li><strong>Lee el texto que aparece, letra por letra.</strong> ¿Sale el texto, pero la página no abre? El código está bien, lo que falla es el enlace.</li>
+</ol>
+<p>¿No tienes otro celular a la mano? Toma una foto y <a href="https://qrcode-ai.com/es-MX/lector-qr">escanea el código QR desde la imagen</a> o <a href="https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras">lee el código de barras en línea</a>, en tu navegador.</p>
+
+<h2 id="now">Cinco causas que puedes arreglar ahí mismo</h2>
+<p>En cada imagen ves la misma foto dos veces. Donde está el tache, nuestro lector no encuentra ningún código QR. Donde está la palomita, te da el texto.</p>
+<h3>Se te movió la mano</h3>
+<figure class="sample">
+<img {{scan_moved}}>
+<figcaption><p>Agarra el celular con las dos manos y espera un segundo a que la imagen se vea nítida. Si está oscuro, pon más luz.</p></figcaption>
+</figure>
+<h3>El celular está muy lejos</h3>
+<figure class="sample">
+<img {{scan_far}} loading="lazy">
+<figcaption><p>Acércate hasta que el código ocupe más o menos la mitad de la pantalla. Si la gente tiene que agacharse para escanearlo, el código es muy chico para ese lugar.</p></figcaption>
+</figure>
+<h3>Un reflejo tapa una parte</h3>
+<figure class="sample">
+<img {{scan_reflection}} loading="lazy">
+<figcaption><p>Da un paso a un lado o inclina el letrero. Para la próxima impresión, elige papel mate.</p></figcaption>
+</figure>
+<h3>Lo tapa una cinta, un dedo o la suciedad</h3>
+<figure class="sample">
+<img {{scan_covered}} loading="lazy">
+<figcaption><p>Primero destapa los tres cuadros grandes de las esquinas: con ellos, el lector encuentra un código QR. El código de barras de esta etiqueta se lee en las dos fotos, porque cada código se lee por separado.</p></figcaption>
+</figure>
+<h3>La superficie es curva</h3>
+<p>Gira el objeto hasta ver el código completo, o alisa la etiqueta. En una lata o un tubo, imprime el código de barras a lo largo, no alrededor.</p>
+
+<h2 id="print">Tres causas que hay que arreglar antes de imprimir</h2>
+<ul>
+<li><strong>No hay margen.</strong> Deja un espacio vacío alrededor de todo el código. Un marco, un texto o una imagen que lo toque puede bastar para que ya no se lea.</li>
+<li><strong>La tinta es muy clara.</strong> Usa un color muy oscuro sobre un fondo muy claro.</li>
+<li><strong>Los colores están al revés.</strong> Algunos aparatos leen un código claro sobre fondo oscuro y otros no. Mejor usa barras oscuras sobre fondo claro, sobre todo en un producto.</li>
+</ul>
+<p>Imprime una sola copia en el tamaño final y escanéala con dos celulares, en el lugar donde se va a usar.</p>
+
+<h2 id="barcode">El código de barras no se puede escanear</h2>
+<p>Ponte justo enfrente, con todas las barras y un poco de blanco a cada lado dentro de la imagen. Si el código está cortado en una orilla o le falta una barra de arriba abajo, perdió parte de sus números.</p>
+<p>Si de todos modos no se lee, escribe los números que vienen impresos abajo. La cámara de un celular muchas veces solo lee códigos QR: para un producto, usa <a href="https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras/app">una app que lea códigos de barras</a>.</p>
+
+<h2 id="phone">El celular no lee códigos QR</h2>
+<ul>
+<li><strong>En un iPhone.</strong> Abre Cámara, quédate en el modo Foto y toca el enlace que aparece en la parte de abajo de la pantalla. En el centro de control, “Escanear código” también tiene linterna.</li>
+<li><strong>En Android.</strong> La cámara cambia de una marca a otra. Si no muestra nada, prueba con <a href="https://qrcode-ai.com/es-MX/lector-qr/app">una app para escanear códigos QR</a>.</li>
+<li><strong>El código está en una imagen que te mandaron.</strong> Abre la imagen en el <a href="https://qrcode-ai.com/es-MX/lector-qr">lector QR en línea</a>. No necesitas imprimirla.</li>
+</ul>
+
+<h2 id="link">El código se lee, pero la página no abre</h2>
+<p>El código está bien. Revisa la dirección: un error de dedo, una página borrada o un enlace vencido no se notan en el papel. Si la dirección es tuya, arregla la página o vuelve a hacer el código. Si no conoces el sitio, no abras el enlace.</p>
+
+<h2 id="again">Vuelve a hacer el código y revísalo</h2>
+<ul>
+<li>Empieza con un archivo limpio: <a href="https://qrcode-ai.com/es-MX/generador-de-qr">generador de códigos QR</a> o <a href="https://qrcode-ai.com/es-MX/generador-c%C3%B3digos-barras">generador de códigos de barras</a></li>
+<li>Lee el resultado antes de imprimir: <a {{demo}}>la demo de nuestro lector</a> abre tu imagen en el navegador y muestra cada texto que encuentra</li>
+<li>Lee códigos en tus herramientas: <a href="https://qrcode-ai.com/es-MX/lector-qr/integrations">guías para códigos QR</a> y <a href="https://qrcode-ai.com/es-MX/lector-c%C3%B3digo-barras/integrations">guías para códigos de barras</a></li>
+</ul>
+<p>Estas páginas son de <a href="https://qrcode-ai.com/es-MX">QR Code AI</a>. La <a href="/es-mx/escanear-codigo-qr-de-una-imagen/">página de ayuda</a> explica los formatos y los mensajes de error. La <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/es">guía ilustrada</a> muestra cómo leer un código a partir de una foto.</p>

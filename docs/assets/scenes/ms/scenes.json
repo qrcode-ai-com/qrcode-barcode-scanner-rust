@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Sekotak buah-buahan sedia dihantar",
+      "alt": "Bungkusan warna firus dilihat dari atas di atas meja papan yang sama warna: label putihnya membawa kod QR ungu tua pada latar ungu muda dan kod bar yang lebar. Di sekelilingnya ada rambutan merah, manggis ungu gelap, sebiji sudah dibuka, dan daun pisang dengan titisan air.",
+      "dominant_color": "#32a6a0",
+      "score": 81,
+      "grade": "excellent",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294266,
+        "sha256": "76ded7acc475c8c4e68bff36a43baaf6eb20eb1b003209f5280e92b29c1ea87c"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24490,
+        "sha256": "e4b4f78b3bc07fc83de49666323369ee352dd4631b9c8834067ad6269728c10a"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ms-MY",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 730.14685,
+                "y": 248.66191
+              },
+              {
+                "x": 1041.7866,
+                "y": 221.3912
+              },
+              {
+                "x": 1073.9757,
+                "y": 536.60657
+              },
+              {
+                "x": 757.23956,
+                "y": 560.8927
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 390.0,
+                "y": 705.5
+              },
+              {
+                "x": 915.0,
+                "y": 705.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Poster konsert di kaki lima rumah kedai lama",
+      "alt": "Poster konsert berbingkai di dinding hijau jed, diterangi lampu: bulan jingga keemasan di antara bunga raya, pakis dan daun lebar bergaya batik, nama Ondaluna dan kod QR besar untuk tiket. Di sebelah kanan, kaki lima yang basah selepas hujan dengan pasu paku-pakis, meja marmar kecil dan lampu mentol.",
+      "dominant_color": "#41815a",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293816,
+        "sha256": "8527d09e380a0ecaf024dbc8220a2110457a56f06ccc392ed2130b3fb2e50e1c"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24190,
+        "sha256": "2edf8af69e7240186544ffe0062902c0667a5f9ec2dee3e9fb67470d11504798"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ms-MY",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 270.55557,
+                "y": 535.1634
+              },
+              {
+                "x": 633.7187,
+                "y": 535.62866
+              },
+              {
+                "x": 633.0981,
+                "y": 894.9563
+              },
+              {
+                "x": 271.75488,
+                "y": 898.95667
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Kad menu di kedai kopi lama",
+      "alt": "Kad meja hijau pudina dengan kod QR besar dan gelap di atas meja marmar bulat, di sebelah segelas teh tarik berbuih, roti bakar dengan kaya dan mentega, serta telur separuh masak dalam mangkuk kaca. Pada kad itu tertulis “Selamat pagi, teh tarik siap!” dan “Imbas menu”.",
+      "dominant_color": "#da7a78",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 254193,
+        "sha256": "cd888e92fe1504e3dc566f7d84e690affdf5ce7aa92a4ecf86095d49a8699a85"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23642,
+        "sha256": "90bb63ca0fd13f2686cc747792fa8ed71502bea46d12a448527624cd0ca46299"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ms-MY",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 873.38025,
+                "y": 318.44046
+              },
+              {
+                "x": 1281.8359,
+                "y": 315.5504
+              },
+              {
+                "x": 1271.2388,
+                "y": 737.9551
+              },
+              {
+                "x": 858.29645,
+                "y": 722.18665
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Lima kod di atas kain pasar merah jambu",
+      "alt": "Kain pasar merah jambu terang dilihat dari atas dengan limau nipis, pisang emas, daun ketumbar, serai, cili padi, manggis dan bawang merah di sekeliling lima kod: kod bar pada label limau, kod QR pada tanda “Hari ini sambal”, Data Matrix pada kad biru untuk serai, kod bar kedua dan kod Aztec pada resit RM32.",
+      "dominant_color": "#e01e6d",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289929,
+        "sha256": "58b3de92bf595ec15a1bd2a42988682d53f6abd778d57462ebd547bba6128e88"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23886,
+        "sha256": "c2ccff690c7bd23f667079c5290e7d61552a861f1074018f84619a544d11e89d"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ms-MY",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1041.1904,
+                "y": 350.20078
+              },
+              {
+                "x": 1334.6857,
+                "y": 350.172
+              },
+              {
+                "x": 1336.4586,
+                "y": 646.3237
+              },
+              {
+                "x": 1041.0116,
+                "y": 645.7738
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 471.0,
+                "y": 254.5
+              },
+              {
+                "x": 890.0,
+                "y": 254.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KOTAK-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 694.89185,
+                "y": 586.51294
+              },
+              {
+                "x": 902.38446,
+                "y": 585.57916
+              },
+              {
+                "x": 900.5096,
+                "y": 791.8204
+              },
+              {
+                "x": 694.8341,
+                "y": 793.0057
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 116.0,
+                "y": 562.5
+              },
+              {
+                "x": 331.0,
+                "y": 562.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "MYR 32.00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 324.221,
+                "y": 905.5238
+              },
+              {
+                "x": 122.41499,
+                "y": 905.30963
+              },
+              {
+                "x": 124.12012,
+                "y": 702.31726
+              },
+              {
+                "x": 327.11926,
+                "y": 704.5832
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

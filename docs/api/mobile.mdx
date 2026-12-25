@@ -30,7 +30,7 @@ module name `QrcodeAiScanner`.
 
 <Note>
 JitPack builds the AAR from a release tag. Add the `https://jitpack.io`
-repository, then `com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1`; the
+repository, then `com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2`; the
 [Kotlin README](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/kotlin/README.md)
 gives the Gradle lines, a complete example and the commands that build the AAR
 from source. A clean project scanned with this AAR on Android 14 and 15 emulators,
@@ -58,7 +58,7 @@ link its `QRCodeBarcodeScanner` library:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1"),
+    .package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -68,10 +68,10 @@ targets: [
 ```
 
 <Note>
-Version 0.14.1 is the tag `0.14.1` of
+Version 0.14.2 is the tag `0.14.2` of
 [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
 Its `Package.swift` pins the prebuilt xcframework of the release
-[`swift-v0.14.1`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.1)
+[`swift-v0.14.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.2)
 by its checksum, so no Rust toolchain is needed. On 22 December 2026 a clean
 SwiftPM consumer on macOS resolved that tag, built it and read a QR code and a
 Code 128 in the three profiles, with no time budget; a scan on an iOS simulator or device is not yet
@@ -132,3 +132,20 @@ Each case carries one message and nothing else:
 `scan failed: … [QRS-001]`, `unknown profile: turbo`. Up to 0.11.0 a case
 also held its value as a separate unnamed field (`v1` in Kotlin), and the
 message repeated that name. Read the message, and match the case.
+
+## QR Code AI
+
+Four guides build a scan in an app: [QR codes on
+Android](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/android), [barcodes on
+Android](https://qrcode-ai.com/en-US/barcode-scanner/sdk/android), [QR codes on
+iOS](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ios) and [barcodes on
+iOS](https://qrcode-ai.com/en-US/barcode-scanner/sdk/ios). [QR Code
+AI](https://qrcode-ai.com/en-US) also publishes a finished scanner to compare with: the [QR code
+scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) read offline.
+
+To prepare test images, use the [QR code
+generator](https://qrcode-ai.com/en-US/qr-code-generator) and the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator), then check them in the online [QR
+code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner) before they go into your test suite.

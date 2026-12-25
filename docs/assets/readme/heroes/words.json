@@ -1,0 +1,306 @@
+{
+  "fr": {
+    "title": "QR codes. Codes-barres. Un seul moteur Rust.",
+    "lead": "Lisez une image ou une caméra. Vérifiez la qualité d’un QR code.",
+    "browser": "Navigateur",
+    "engine": "moteur",
+    "can": "Soda<br>orange<br>sanguine",
+    "pass": ["Carte d’embarquement", "Vol", "Embarquement", "Porte", "Siège", "Hublot"]
+  },
+  "de": {
+    "title": "QR-Codes. Barcodes. Eine Engine in Rust.",
+    "lead": "Bilder und Kamera lesen. Die Qualität eines QR-Codes prüfen.",
+    "browser": "Browser",
+    "engine": "Engine",
+    "can": "Blut-<br>orangen-<br>limo",
+    "pass": ["Bordkarte", "Flug", "Boarding", "Gate", "Sitz", "Fenster"]
+  },
+  "es": {
+    "title": "QR y códigos de barras. Un solo motor en Rust.",
+    "lead": "Lee imágenes y la cámara. Comprueba la calidad de un código QR.",
+    "browser": "Navegador",
+    "engine": "motor",
+    "can": "Refresco<br>de naranja<br>sanguina",
+    "pass": ["Tarjeta de embarque", "Vuelo", "Embarque", "Puerta", "Asiento", "Ventanilla"]
+  },
+  "pt-BR": {
+    "title": "QR Code e código de barras. Um só motor em Rust.",
+    "lead": "Leia imagens e a câmera. Confira a qualidade de um QR Code.",
+    "browser": "Navegador",
+    "engine": "motor",
+    "can": "Soda de<br>laranja-<br>sanguínea",
+    "pass": ["Cartão de embarque", "Voo", "Embarque", "Portão", "Assento", "Janela"]
+  },
+  "it": {
+    "title": "QR code. Codici a barre. Un solo motore in Rust.",
+    "lead": "Leggi immagini e fotocamera. Controlla la qualità di un QR code.",
+    "browser": "Browser",
+    "engine": "motore",
+    "can": "Aranciata<br>rossa",
+    "pass": ["Carta d’imbarco", "Volo", "Imbarco", "Uscita", "Posto", "Finestrino"]
+  },
+  "ja": {
+    "title": "QRコードもバーコードも、ひとつのRustエンジンで。",
+    "lead": "画像やカメラの映像から読み取り、QRコードの品質も確かめられます。",
+    "browser": "ブラウザ",
+    "engine": "エンジン",
+    "can": "ブラッド<br>オレンジ<br>ソーダ",
+    "pass": ["搭乗券", "便名", "搭乗時刻", "ゲート", "座席", "窓側"]
+  },
+  "af": {
+    "title": "QR-kodes. Strepieskodes. Een Rust-enjin.",
+    "lead": "Lees foto’s en kamerabeelde. Toets die gehalte van ’n QR-kode.",
+    "browser": "Blaaier",
+    "engine": "enjin",
+    "can": "Bloed-<br>lemoen-<br>soda",
+    "pass": ["Instapkaart", "Vlug", "Instaptyd", "Hek", "Sitplek", "Venster"]
+  },
+  "ar": {
+    "title": "رموز QR والباركود. محرّك Rust واحد.",
+    "lead": "اقرأ الصور ولقطات الكاميرا، وتحقّق من جودة رمز QR.",
+    "browser": "المتصفح",
+    "engine": "محرّك",
+    "can": "صودا<br>برتقال<br>أحمر",
+    "pass": ["بطاقة صعود الطائرة", "الرحلة", "الصعود", "البوابة", "المقعد", "نافذة"]
+  },
+  "bg": {
+    "title": "QR кодове. Баркодове. Един двигател на Rust.",
+    "lead": "Чете снимки и кадри от камера. Проверява качеството на QR код.",
+    "browser": "Браузър",
+    "engine": "двигател",
+    "can": "Лимонада<br>с червен<br>портокал",
+    "pass": ["Бордна карта", "Полет", "Качване", "Изход", "Място", "Прозорец"]
+  },
+  "ca": {
+    "title": "Codis QR i codis de barres. Un sol motor en Rust.",
+    "lead": "Llegeix imatges i fotogrames de la càmera. Comprova la qualitat d’un codi QR.",
+    "browser": "Navegador",
+    "engine": "motor",
+    "can": "Refresc<br>de taronja<br>sanguina",
+    "pass": ["Targeta d’embarcament", "Vol", "Embarcament", "Porta", "Seient", "Finestra"]
+  },
+  "cs": {
+    "title": "QR kódy. Čárové kódy. Jediné jádro v Rustu.",
+    "lead": "Čte obrázky i snímky z kamery. Zkontroluje kvalitu QR kódu.",
+    "browser": "Prohlížeč",
+    "engine": "jádro",
+    "can": "Limonáda<br>červený<br>pomeranč",
+    "pass": ["Palubní vstupenka", "Let", "Nástup", "Východ", "Sedadlo", "Okno"]
+  },
+  "da": {
+    "title": "QR-koder. Stregkoder. Én motor i Rust.",
+    "lead": "Læser billeder og kamerabilleder. Tjekker kvaliteten af en QR-kode.",
+    "browser": "Browser",
+    "engine": "motor",
+    "can": "Blod-<br>appelsin-<br>sodavand",
+    "pass": ["Boardingkort", "Fly", "Boarding", "Gate", "Sæde", "Vindue"]
+  },
+  "el": {
+    "title": "QR code και barcode. Μία μηχανή σε Rust.",
+    "lead": "Διαβάζει εικόνες και καρέ από κάμερα. Ελέγχει την ποιότητα ενός QR code.",
+    "browser": "Browser",
+    "engine": "μηχανή",
+    "can": "Αναψυκτικό<br>σαγκουίνι",
+    "pass": ["Κάρτα επιβίβασης", "Πτήση", "Επιβίβαση", "Πύλη", "Θέση", "Παράθυρο"]
+  },
+  "fi": {
+    "title": "QR-koodit. Viivakoodit. Yksi Rust-moottori.",
+    "lead": "Lukee kuvia ja kamerakuvia. Tarkistaa QR-koodin laadun.",
+    "browser": "Selain",
+    "engine": "moottori",
+    "can": "Veri-<br>appelsiini-<br>limonadi",
+    "pass": ["Tarkastuskortti", "Lento", "Nousu", "Portti", "Paikka", "Ikkuna"]
+  },
+  "he": {
+    "title": "קודי QR. ברקודים. מנוע אחד ב־Rust.",
+    "lead": "קריאה מתמונות ומהמצלמה, ובדיקת האיכות של קוד QR.",
+    "browser": "דפדפן",
+    "engine": "מנוע",
+    "can": "סודה<br>תפוז דם",
+    "pass": ["כרטיס עלייה למטוס", "טיסה", "עלייה", "שער", "מושב", "חלון"]
+  },
+  "hi": {
+    "title": "QR कोड। बारकोड। एक ही Rust इंजन।",
+    "lead": "तस्वीर और कैमरे से कोड पढ़ें। QR कोड की क्वालिटी जाँचें।",
+    "browser": "ब्राउज़र",
+    "engine": "इंजन",
+    "can": "ब्लड<br>ऑरेंज<br>सोडा",
+    "pass": ["बोर्डिंग पास", "फ़्लाइट", "बोर्डिंग", "गेट", "सीट", "विंडो"]
+  },
+  "hu": {
+    "title": "QR-kódok. Vonalkódok. Egyetlen motor Rustban.",
+    "lead": "Képről és kameráról olvas. Ellenőrzi a QR-kód minőségét.",
+    "browser": "Böngésző",
+    "engine": "motor",
+    "can": "Vérnarancs<br>üdítő",
+    "pass": ["Beszállókártya", "Járat", "Beszállás", "Kapu", "Ülés", "Ablak"]
+  },
+  "id": {
+    "title": "QR code. Barcode. Satu mesin Rust.",
+    "lead": "Baca gambar dan frame kamera. Periksa kualitas QR code.",
+    "browser": "Browser",
+    "engine": "mesin",
+    "can": "Soda<br>jeruk<br>merah",
+    "pass": ["Boarding pass", "Penerbangan", "Boarding", "Gerbang", "Kursi", "Jendela"]
+  },
+  "is": {
+    "title": "QR-kóðar. Strikamerki. Ein vél í Rust.",
+    "lead": "Les myndir og myndramma úr myndavél. Kannar gæði QR-kóða.",
+    "browser": "Vafri",
+    "engine": "vél",
+    "can": "Blóð-<br>appelsínu-<br>gos",
+    "pass": ["Brottfararspjald", "Flug", "Um borð", "Hlið", "Sæti", "Gluggi"]
+  },
+  "ko": {
+    "title": "QR코드도 바코드도, 하나의 Rust 엔진으로.",
+    "lead": "이미지와 카메라 화면을 읽고, QR코드의 품질도 확인합니다.",
+    "browser": "브라우저",
+    "engine": "엔진",
+    "can": "블러드<br>오렌지<br>소다",
+    "pass": ["탑승권", "편명", "탑승 시각", "탑승구", "좌석", "창가"]
+  },
+  "lt": {
+    "title": "QR kodai. Brūkšniniai kodai. Vienas Rust variklis.",
+    "lead": "Skaito vaizdus ir kameros kadrus. Patikrina QR kodo kokybę.",
+    "browser": "Naršyklė",
+    "engine": "variklis",
+    "can": "Raudonųjų<br>apelsinų<br>gėrimas",
+    "pass": ["Įlaipinimo kortelė", "Skrydis", "Įlaipinimas", "Vartai", "Vieta", "Langas"]
+  },
+  "ms": {
+    "title": "Kod QR. Kod bar. Satu enjin Rust.",
+    "lead": "Baca gambar dan bingkai video daripada kamera. Semak kualiti kod QR.",
+    "browser": "Pelayar",
+    "engine": "enjin",
+    "can": "Soda<br>oren<br>merah",
+    "pass": ["Pas masuk pesawat", "Penerbangan", "Masuk", "Pintu", "Tempat duduk", "Tingkap"]
+  },
+  "nb": {
+    "title": "QR-koder. Strekkoder. Én motor i Rust.",
+    "lead": "Leser bilder og kamerabilder. Sjekker kvaliteten på en QR-kode.",
+    "browser": "Nettleser",
+    "engine": "motor",
+    "can": "Blod-<br>appelsin-<br>brus",
+    "pass": ["Boardingkort", "Fly", "Boarding", "Gate", "Sete", "Vindu"]
+  },
+  "nl": {
+    "title": "QR-codes. Barcodes. Eén engine in Rust.",
+    "lead": "Leest foto’s en camerabeeld. Controleert de kwaliteit van een QR-code.",
+    "browser": "Browser",
+    "engine": "engine",
+    "can": "Frisdrank<br>bloed-<br>sinaasappel",
+    "pass": ["Instapkaart", "Vlucht", "Boarding", "Gate", "Stoel", "Raam"]
+  },
+  "pl": {
+    "title": "Kody QR. Kody kreskowe. Jeden silnik w Ruście.",
+    "lead": "Odczytuje obrazy i klatki z kamery. Sprawdza jakość kodu QR.",
+    "browser": "Przeglądarka",
+    "engine": "silnik",
+    "can": "Napój<br>z czerwonej<br>pomarańczy",
+    "pass": ["Karta pokładowa", "Lot", "Wejście", "Bramka", "Miejsce", "Okno"]
+  },
+  "ro": {
+    "title": "Coduri QR. Coduri de bare. Un singur motor în Rust.",
+    "lead": "Citește imagini și cadre de la cameră. Verifică și calitatea unui cod QR.",
+    "browser": "Browser",
+    "engine": "motor",
+    "can": "Suc de<br>portocale<br>roșii",
+    "pass": ["Carte de îmbarcare", "Zbor", "Îmbarcare", "Poartă", "Loc", "Fereastră"]
+  },
+  "ru": {
+    "title": "QR-коды. Штрихкоды. Один движок на Rust.",
+    "lead": "Считывает изображения и видео с камеры. Проверяет качество QR-кода.",
+    "browser": "Браузер",
+    "engine": "движок",
+    "can": "Газировка<br>красный<br>апельсин",
+    "pass": ["Посадочный талон", "Рейс", "Посадка", "Выход", "Место", "Окно"]
+  },
+  "sk": {
+    "title": "QR kódy. Čiarové kódy. Jediné jadro v Ruste.",
+    "lead": "Číta obrázky aj snímky z kamery. Skontroluje kvalitu QR kódu.",
+    "browser": "Prehliadač",
+    "engine": "jadro",
+    "can": "Limonáda<br>červený<br>pomaranč",
+    "pass": ["Palubná vstupenka", "Let", "Nástup", "Východ", "Sedadlo", "Okno"]
+  },
+  "sl": {
+    "title": "QR kode. Črtne kode. En pogon v Rustu.",
+    "lead": "Bere slike in sličice iz kamere. Preveri kakovost QR kode.",
+    "browser": "Brskalnik",
+    "engine": "pogon",
+    "can": "Pijača<br>iz rdeče<br>pomaranče",
+    "pass": ["Vstopni kupon", "Let", "Vkrcanje", "Izhod", "Sedež", "Okno"]
+  },
+  "sr": {
+    "title": "QR kodovi. Bar-kodovi. Jedan mehanizam u Rustu.",
+    "lead": "Čita slike i kadrove sa kamere. Proverava kvalitet QR koda.",
+    "browser": "Pregledač",
+    "engine": "mehanizam",
+    "can": "Sok od<br>crvene<br>pomorandže",
+    "pass": ["Karta za ukrcavanje", "Let", "Ukrcavanje", "Izlaz", "Sedište", "Prozor"]
+  },
+  "sv": {
+    "title": "QR-koder. Streckkoder. En enda motor i Rust.",
+    "lead": "Läser bilder och kamerabilder. Kontrollerar kvaliteten på en QR-kod.",
+    "browser": "Webbläsare",
+    "engine": "motor",
+    "can": "Blod-<br>apelsin-<br>läsk",
+    "pass": ["Boardingkort", "Flyg", "Boarding", "Gate", "Plats", "Fönster"]
+  },
+  "ta": {
+    "title": "QR கோடு. பார்கோடு. ஒரே Rust இயந்திரம்.",
+    "lead": "படங்களையும் கேமரா காட்சிகளையும் படிக்கும். QR கோடின் தரத்தைச் சரிபார்க்கும்.",
+    "browser": "உலாவி",
+    "engine": "இயந்திரம்",
+    "can": "பிளட்<br>ஆரஞ்சு<br>சோடா",
+    "pass": ["போர்டிங் பாஸ்", "விமானம்", "போர்டிங்", "கேட்", "இருக்கை", "ஜன்னல்"]
+  },
+  "th": {
+    "title": "คิวอาร์โค้ด บาร์โค้ด เอนจิน Rust ตัวเดียว",
+    "lead": "อ่านจากภาพและกล้อง พร้อมตรวจคุณภาพของคิวอาร์โค้ด",
+    "browser": "เบราว์เซอร์",
+    "engine": "เอนจิน",
+    "can": "โซดา<br>บลัด<br>ออเรนจ์",
+    "pass": ["บอร์ดดิ้งพาส", "เที่ยวบิน", "ขึ้นเครื่อง", "ประตู", "ที่นั่ง", "ริมหน้าต่าง"]
+  },
+  "tr": {
+    "title": "QR kodlar. Barkodlar. Tek bir Rust motoru.",
+    "lead": "Görselleri ve kamera karelerini okur. QR kodun kalitesini denetler.",
+    "browser": "Tarayıcı",
+    "engine": "motor",
+    "can": "Kan<br>portakallı<br>gazoz",
+    "pass": ["Biniş kartı", "Uçuş", "Biniş", "Kapı", "Koltuk", "Pencere"]
+  },
+  "uk": {
+    "title": "QR-коди. Штрихкоди. Один рушій на Rust.",
+    "lead": "Читає зображення й відео з камери. Перевіряє якість QR-коду.",
+    "browser": "Браузер",
+    "engine": "рушій",
+    "can": "Газованка<br>червоний<br>апельсин",
+    "pass": ["Посадковий талон", "Рейс", "Посадка", "Вихід", "Місце", "Вікно"]
+  },
+  "vi": {
+    "title": "Mã QR. Mã vạch. Một bộ giải mã viết bằng Rust.",
+    "lead": "Đọc ảnh và camera. Kiểm tra chất lượng mã QR.",
+    "browser": "Trình duyệt",
+    "engine": "bộ giải mã",
+    "can": "Nước ngọt<br>cam đỏ",
+    "pass": ["Thẻ lên máy bay", "Chuyến bay", "Lên máy bay", "Cửa", "Ghế", "Cửa sổ"]
+  },
+  "zh-CN": {
+    "title": "二维码和条形码，同一个 Rust 引擎。",
+    "lead": "读取图片和摄像头画面，还能检查二维码的质量。",
+    "browser": "浏览器",
+    "engine": "引擎",
+    "can": "血橙<br>汽水",
+    "pass": ["登机牌", "航班", "登机时间", "登机口", "座位", "靠窗"]
+  },
+  "zh-TW": {
+    "title": "QR Code 與條碼，同一個 Rust 引擎。",
+    "lead": "讀取圖片與相機畫面，也能檢查 QR Code 的品質。",
+    "browser": "瀏覽器",
+    "engine": "引擎",
+    "can": "血橙<br>汽水",
+    "pass": ["登機證", "航班", "登機時間", "登機門", "座位", "靠窗"]
+  }
+}

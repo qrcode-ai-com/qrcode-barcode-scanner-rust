@@ -40,6 +40,7 @@ use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::identifier::{self as symbology_identifier, Stated};
 use super::linear_rows::Word;
 use super::locate::{Frame, LocateHint};
+use super::multi_reader::Reach;
 use super::occurrence::{Footprint, Kind};
 use super::scan_line::SecondLines;
 use crate::input::LumaImage;
@@ -147,10 +148,11 @@ fn formats_for(only: Symbology) -> std::collections::HashSet<rxing::BarcodeForma
     std::collections::HashSet::from([format])
 }
 
-/// One rxing pass under `filter`, then the decoder panics caught on the
-/// second lines of its linear reads. The rows of a linear reader go on past
-/// a read the walk will not collect (`scan_line::Judge`): it gives way to a
-/// better one of another row. The reads carry what was answered of them.
+/// One rxing pass under `filter`, ended as `reach` says. The decoder panics
+/// caught on the second lines of its linear reads are counted there. The rows
+/// of a linear reader go on past a read the walk will not collect
+/// (`scan_line::Judge`): it gives way to a better one of another row. The
+/// reads carry what was answered of them.
 ///
 /// `expanded_pass`: with the `DataBar` Expanded reader's own pass over the
 /// image, or without it (07-pipeline property 8): the readers of the
@@ -161,7 +163,8 @@ pub(super) fn decode(
     luma: &LumaImage,
     filter: super::FormatFilter,
     expanded_pass: bool,
-) -> (Vec<RawDetection>, u8) {
+    reach: &Reach<'_>,
+) -> Vec<RawDetection> {
     let judge = super::scan_line::Judge::of(luma);
     let reads = decode_until(
         luma,
@@ -173,9 +176,11 @@ pub(super) fn decode(
             SecondLines::Alike => Word::Held,
             SecondLines::Another | SecondLines::Nothing => Word::Refused,
         },
+        reach,
     );
     let reads = reads.into_iter().map(|read| judge.sealed(read)).collect();
-    (reads, judge.panics())
+    reach.count(judge.panics());
+    reads
 }
 
 /// Whether a pass restricted to `symbology` makes a read `admits` accepts.
@@ -188,6 +193,7 @@ pub(super) fn probe(
     luma: &LumaImage,
     symbology: Symbology,
     admits: &dyn Fn(&RawDetection) -> bool,
+    reach: &Reach<'_>,
 ) -> bool {
     decode_until(
         luma,
@@ -201,6 +207,7 @@ pub(super) fn probe(
                 Word::Refused
             }
         },
+        reach,
     )
     .iter()
     .any(admits)
@@ -263,6 +270,7 @@ fn decode_until(
     expanded_pass: bool,
     stop: &dyn Fn(&RawDetection) -> bool,
     keep: &dyn Fn(&RawDetection) -> Word,
+    reach: &Reach<'_>,
 ) -> Vec<RawDetection> {
     use rxing::BarcodeFormat as F;
     let stop = |result: &rxing::RXingResult| observe(result).is_some_and(|read| stop(&read));
@@ -340,7 +348,7 @@ fn decode_until(
     };
 
     let mut results = if general {
-        decode_all(luma, &mut hints, &stop, &keep).unwrap_or_default()
+        decode_all(luma, &mut hints, &stop, &keep, reach).unwrap_or_default()
     } else {
         Vec::new()
     };
@@ -350,7 +358,7 @@ fn decode_until(
             PossibleFormats: Some(formats_for(Symbology::RectangularMicroQrCode)),
             ..Default::default()
         };
-        results.extend(decode_rmqr(luma, &mut hints, &stop).unwrap_or_default());
+        results.extend(decode_rmqr(luma, &mut hints, &stop, reach).unwrap_or_default());
     }
     if expanded
         && !results
@@ -360,7 +368,7 @@ fn decode_until(
         // The upstream reader can stop at an internal false finder. The
         // patched reader retains checksums, stacked rows and independent
         // confirmation; it only rejects incorrectly spaced finders.
-        if let Ok(expanded) = decode_expanded(luma, &stop) {
+        if let Ok(expanded) = decode_expanded(luma, &stop, reach) {
             results.extend(expanded);
         }
     }
@@ -391,16 +399,21 @@ fn decode_all(
     hints: &mut rxing::DecodeHints,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
     keep: &dyn Fn(&rxing::RXingResult) -> Word,
+    reach: &Reach<'_>,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     hints.TryHarder = hints.TryHarder.or(Some(true));
     let mut image = bitmap(luma)?;
-    let mut reader = super::multi_reader::FormatReader::keeping(keep);
-    super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop)
+    let mut reader = super::multi_reader::FormatReader::keeping(keep).within(reach);
+    let reads =
+        super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop, reach);
+    reach.count(reader.panics());
+    reads
 }
 
 fn decode_expanded(
     luma: &LumaImage,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
+    reach: &Reach<'_>,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     let mut image = bitmap(luma)?;
     // The patched reader reads only TryHarder; the ladder retries inverted images.
@@ -409,7 +422,7 @@ fn decode_expanded(
         ..Default::default()
     };
     let mut reader = super::databar_expanded::RSSExpandedReader::default();
-    super::multi_reader::decode_multiple(&mut reader, &mut image, &hints, luma, stop)
+    super::multi_reader::decode_multiple(&mut reader, &mut image, &hints, luma, stop, reach)
 }
 
 /// The pass of an rMQR-only filter (score cells, envelope probes): the
@@ -425,11 +438,12 @@ fn decode_rmqr(
     luma: &LumaImage,
     hints: &mut rxing::DecodeHints,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
+    reach: &Reach<'_>,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     hints.TryHarder = hints.TryHarder.or(Some(true));
     let mut image = bitmap(luma)?;
     let mut reader = rxing::MultiFormatReader::default();
-    super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop)
+    super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop, reach)
 }
 
 /// Which rxing QR reader produced a result — it decides what
@@ -1416,26 +1430,13 @@ fn locate_hint(
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
-    use super::{MetaKey, MetaValue, Reader, location, observe, reader};
-    use crate::engine::FormatFilter;
+    use super::{MetaKey, MetaValue, Reach, Reader, location, observe, reader};
     use crate::engine::content::{EciEvidence, EciMark, Fnc1, Segments};
     use crate::engine::identifier::Stated;
+    use crate::engine::{Ends, FormatFilter};
     use crate::input::LumaImage;
     use crate::report::{EcLevel, EngineKind, Symbology};
     use crate::rescue::test_symbols;
-
-    /// The reads of a whole pass.
-    fn decode(luma: &LumaImage, filter: FormatFilter) -> Vec<crate::engine::RawDetection> {
-        super::decode(luma, filter, true).0
-    }
-
-    /// The reads of a pass without the `DataBar` Expanded reader's own.
-    fn decode_without_expanded(
-        luma: &LumaImage,
-        filter: FormatFilter,
-    ) -> Vec<crate::engine::RawDetection> {
-        super::decode(luma, filter, false).0
-    }
 
     /// Render a QR to a luma plane (default 4-module quiet zone, 6px modules).
     fn render(content: &[u8], ec: qrcode::EcLevel) -> LumaImage {
@@ -1446,6 +1447,24 @@ mod tests {
             .build();
         let (w, h) = (img.width(), img.height());
         LumaImage::new(img.into_raw(), w, h)
+    }
+
+    /// A pass nothing ends early.
+    fn whole() -> Reach<'static> {
+        Reach::new(Ends::NEVER)
+    }
+
+    /// The reads of a whole pass.
+    fn decode(luma: &LumaImage, filter: FormatFilter) -> Vec<crate::engine::RawDetection> {
+        super::decode(luma, filter, true, &whole())
+    }
+
+    /// The reads of a pass without the `DataBar` Expanded reader's own.
+    fn decode_without_expanded(
+        luma: &LumaImage,
+        filter: FormatFilter,
+    ) -> Vec<crate::engine::RawDetection> {
+        super::decode(luma, filter, false, &whole())
     }
 
     /// Render an FNC1-in-first-position (GS1) symbol from an explicit bitstream.
@@ -2552,9 +2571,8 @@ mod tests {
                 "{name}"
             );
         }
-        assert!(super::probe(&luma, Symbology::Code128, &|d| {
-            d.raw == expected && d.fnc1 == Fnc1::First
-        }));
+        let scored = |d: &crate::engine::RawDetection| d.raw == expected && d.fnc1 == Fnc1::First;
+        assert!(super::probe(&luma, Symbology::Code128, &scored, &whole()));
     }
 
     #[test]
@@ -3124,6 +3142,7 @@ mod tests {
                 &mut rxing::DecodeHints::default(),
                 &|_| false,
                 &|_| super::Word::Kept,
+                &whole(),
             )
             .unwrap_or_default();
             let upstream = rxing::helpers::detect_multiple_in_luma_with_hints(
@@ -3501,7 +3520,14 @@ mod tests {
             PossibleFormats: only.map(|format| std::collections::HashSet::from([format])),
             ..Default::default()
         };
-        super::decode_all(luma, &mut hints, &|_| false, &|_| super::Word::Kept).unwrap_or_default()
+        super::decode_all(
+            luma,
+            &mut hints,
+            &|_| false,
+            &|_| super::Word::Kept,
+            &whole(),
+        )
+        .unwrap_or_default()
     }
 
     /// The modules of the EAN-8 of seven digits, `1` a bar.
@@ -3552,7 +3578,7 @@ mod tests {
                 PossibleFormats: Some(super::formats_for(Symbology::Ean8)),
                 ..Default::default()
             };
-            let read = super::decode_all(&page, &mut hints, &|_| false, &keep);
+            let read = super::decode_all(&page, &mut hints, &|_| false, &keep, &whole());
             let read = read.unwrap_or_default();
             let read = reads(&read).into_iter().map(|(_, text)| text.to_owned());
             (read.collect::<Vec<_>>(), asked.get())
@@ -3596,7 +3622,7 @@ mod tests {
             [(RSS_EXPANDED, EXPANDED_TEXT)]
         );
         assert_eq!(
-            reads(&super::decode_expanded(&quarter, &|_| false).unwrap()),
+            reads(&super::decode_expanded(&quarter, &|_| false, &whole()).unwrap()),
             [(RSS_EXPANDED, EXPANDED_TEXT)],
             "the patched pass reads the quarter-size symbol as well"
         );

@@ -19,7 +19,7 @@ that reads `mcpServers`:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1"],
+      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2"],
       "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/Users/me/Pictures/labels" }
     }
   }
@@ -97,11 +97,13 @@ inspector with this path, and you get the five values:
 { "path": "/samples/market.jpg" }
 ```
 
-A second, plain image has a QR code and the Code 128 barcode `STOCK-4827`:
-`/samples/qr-code-and-code-128.png`. Any other path is refused with
+A second photo shows a parcel. Its label has a QR code and the Code 128 barcode
+`STOCK-4827`: `/samples/parcel.jpg`. Any other path is refused with
 `QRSMCP_PATH_DENIED`: the server reads the folder it was given and nothing else.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -192,7 +194,7 @@ The MCP server is under the MIT License. The scanner engine is
 `MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is under
 Apache-2.0. npm installs both with their license files.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->

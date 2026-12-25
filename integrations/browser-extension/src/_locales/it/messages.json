@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Lettore di codici QR e codici a barre"
+    "message": "Lettore QR code e codici a barre"
   },
   "extensionDescription": {
-    "message": "Leggi codici QR e codici a barre da immagini sul web o sul computer. Controlla il testo prima di aprire un link."
+    "message": "Scansiona un QR code o un codice a barre da immagini, screenshot e file. Controlla il testo prima di aprire un link."
   },
   "scanMenu": {
     "message": "Scansiona questa immagine"

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-debian-dark.gif?v=1d7d9cf4c4e5">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-debian-light.gif?v=dddc6916e22b" alt="QR Code &amp; Barcode Scanner CLI for Debian and Ubuntu: the Debian logo, the apt commands, and a QR code and a barcode being read" width="100%">
@@ -15,12 +15,12 @@
 
 ```sh
 arch=$(dpkg --print-architecture)
-curl -fLO "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/linux-packages-v0.14.1/qrcode-barcode-scanner_0.14.1-1_$arch.deb"
-sudo apt install jq "./qrcode-barcode-scanner_0.14.1-1_$arch.deb"
+curl -fLO "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/linux-packages-v0.14.2/qrcode-barcode-scanner_0.14.2-1_$arch.deb"
+sudo apt install jq "./qrcode-barcode-scanner_0.14.2-1_$arch.deb"
 qrscan --version
 ```
 
-The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1). `sudo apt purge qrcode-barcode-scanner` removes the package.
+The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2). `sudo apt purge qrcode-barcode-scanner` removes the package.
 
 ## Read five codes in one photo
 
@@ -89,7 +89,7 @@ How do I build and install the qrscan package on Debian or Ubuntu? This is about
 
 ## Build the package
 
-The recipe wraps the 0.14.1 Linux archives and keeps the program as published. Put `qrcode-barcode-scanner-cli-0.14.1-SHA256SUMS`, the two GNU/Linux archives and the source archive of the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) in one folder. On Debian 12 with Bash, GNU tar, gzip and `dpkg-deb`:
+The recipe wraps the 0.14.2 Linux archives and keeps the program as published. Put `qrcode-barcode-scanner-cli-0.14.2-SHA256SUMS`, the two GNU/Linux archives and the source archive of the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2) in one folder. On Debian 12 with Bash, GNU tar, gzip and `dpkg-deb`:
 
 ```sh
 mkdir out
@@ -97,13 +97,13 @@ distribution/debian/build.sh amd64 ./input ./out
 distribution/debian/build.sh arm64 ./input ./out
 ```
 
-[build.sh](build.sh) checks every input before it writes a package. The [source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz) of the program stays on the release. Its SHA-256 is:
+[build.sh](build.sh) checks every input before it writes a package. The [source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz) of the program stays on the release. Its SHA-256 is:
 
-`6b8feb4d2aacd83c74b1a42c4eeaecd8f17128ed0a109045a59585b06ad4138c`.
+`227f4abb9c04fea533b69c60fdb57af50a0ca9aaee928a3956b2c0a8958e70bb`.
 
 ## What an official Debian package needs
 
-Debian packages each Rust crate on its own, so a `qrscan` package in the Debian archive needs its crates there first. On Linux, `qrscan` 0.14.1 uses 92 crates from crates.io. On 21 December 2026, Debian sid had 81 of them in a compatible version.
+Debian packages each Rust crate on its own, so a `qrscan` package in the Debian archive needs its crates there first. On Linux, `qrscan` 0.14.2 uses 92 crates from crates.io. On 21 December 2026, Debian sid had 81 of them in a compatible version.
 
 7 crates are in sid only in another major version:
 
@@ -151,9 +151,9 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

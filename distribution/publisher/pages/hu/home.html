@@ -1,0 +1,335 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">QR-kód-olvasó és vonalkódolvasó, ingyen, nyílt forráskóddal</h1>
+<p class="lead">Ez a QR-kód-olvasó egy fotóról, képernyőképről vagy címkéről olvassa ki a kódokat, és
+megmutatja mindegyik formátumát és pontos szövegét. Ingyenes, és a böngészőben meg a saját alkalmazásában is
+működik.</p>
+<p class="actions"><a class="action" href="/hu/qr-kod-olvaso-telepitese/">Az olvasó telepítése</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Nem kell hozzá fiók. Az olvasómotor internet nélkül is működik, a demóban megnyitott kép pedig
+az Ön eszközén marad.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>A 0.14.2-es verzió öt kódot olvas ki ebből a fotóból:</p>
+<dl>
+<dt>QR-kód</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Milyen <span class="whole">QR-kódokat</span> és vonalkódokat olvas?</h2>
+<p>Egyetlen beolvasás több, különböző formátumú kódot is adhat. A formátumtól függ, hogy egy sérült vagy ferde
+kód mennyire olvasható.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR-kódok</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Ezen a fotón: QR-kód, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Mátrixkódok és többsoros kódok</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Ezen a fotón: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Termékek vonalkódjai</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Ezen a fotón: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Egyéb vonalkódok</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Ezen a fotón: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Az olvasó a megszokott eszközeiben</h2>
+<p>Az alábbi változatok mind ugyanazt az olvasómotort használják. Az
+<a href="/privacy/" hreflang="en">adatvédelmi oldal</a> (angolul) leírja, hogy melyik mit olvas, mit tárol és
+mit küld el.</p>
+
+<h3 id="browser">A böngészőben és a webhelyén</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Böngészőbővítmény</h4>
+<p>Kattintson jobb gombbal egy képre, és válassza a „Kép beolvasása” parancsot. Így még a hivatkozás
+megnyitása előtt látja a kódok szövegét. A bővítmény Firefoxhoz érhető el. A Chrome- és az Edge-változat még
+nem került be az áruházakba.</p>
+<p class="links"><a href="https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/">Hozzáadás a
+Firefoxhoz</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress-bővítmény</h4>
+<p>Blokkal vagy rövidkóddal illeszthető be az olvasó egy oldalra. A látogató kiválaszt egy képet, vagy készít
+egy fotót.</p>
+<p class="links"><a href="https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>angol nyelvű leírás</span></p>
+</li>
+<li>
+<h4>Joomla-modul</h4>
+<p>Ugyanez az olvasó a Joomla-sablon egyik modulpozíciójában.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">A tervezőprogramban, nyomtatás előtt</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner a Canvához</h4>
+<p>Jelölje ki egy címke képét a tervében, és vesse össze a kódjait a helyes értékkel.</p>
+<p class="links"><span class="soon">A Canva ellenőrzi</span> <a href="/hu/qr-kod-beolvasasa-canva/">Útmutató
+lépésről lépésre</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Adobe Express-bővítmény</h4>
+<p>Beolvassa a terv egyik oldalán vagy az első 20 oldalán lévő kódokat.</p>
+<p class="links"><span class="soon">Az Adobe ellenőrzi</span>
+<a href="/hu/qr-kod-beolvasas-segitseg/#adobe-express">Így használja</a></p>
+</li>
+<li>
+<h4>Photoshop-bővítmény</h4>
+<p>Ellenőrzi a dokumentum összes kódját, vagy csak a kijelölt területen lévőket.</p>
+<p class="links"><span class="soon">Fejlesztés alatt</span>
+<a href="/hu/qr-kod-beolvasas-segitseg/#photoshop">Így használja</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Kódszerkesztőben vagy notebookban</h3>
+<ul class="rows">
+<li>
+<h4>VS Code-bővítmény</h4>
+<p>Kattintson jobb gombbal a projekt egyik képére, olvassa ki a kódokat, és másolja a szöveget.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian-bővítmény</h4>
+<p>Kiolvassa a széfben lévő kép kódjait, és beilleszti a szöveget a jegyzetbe.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>JupyterLab-bővítmény</h4>
+<p>Jobb kattintás egy képre a fájlböngészőben. Minden a böngészőlapon belül történik.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari-bővítmény</h4>
+<p>Bekeretezi a képréteg kódjait, és megmutatja a szövegüket.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI-csomópontok</h4>
+<p>Ellenőrzik, hogy a generált képen megmaradt-e a helyes hivatkozás vagy szám.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">AI-ügynökkel</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP-szerver</h4>
+<p>Az AI-asszisztense kiolvassa a számítógépén lévő kép kódjait.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Képesség (skill) kódoló ügynököknek</h4>
+<p>Megtanítja az ügynököt arra, hogy előbb beolvassa a képet, és csak utána használja a kódot.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Bővítmény a Claude
+Code-hoz és a Codexhez</a></p>
+</li>
+<li>
+<h4>OpenClaw-bővítmény</h4>
+<p>Kiolvassa a beszélgetésben érkező fotó, képernyőkép vagy nyugta kódjait.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw a
+ClawHubon</a></p>
+</li>
+<li>
+<h4>Dify-bővítmény</h4>
+<p>Eszköz a Dify-munkafolyamatokhoz és -ügynökökhöz: egy kép megy be, a kódok szövege jön ki.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pi-csomag</h4>
+<p>Közvetlenül a Pi kódoló ügynökből olvassa ki egy kép kódjait.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi az
+npm-en</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi-galéria</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">Automatizálásban</h3>
+<ul class="rows">
+<li>
+<h4>HTTP-szolgáltatás a saját szerverén</h4>
+<p>Kis szerver: elküld neki egy képet, és JSON-jelentést kap vissza.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Konténerkép</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Beolvassa egy tároló képeit, és hibát jelez, ha egy elvárt szöveg hiányzik.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>n8n-csomópont</h4>
+<p>Kiolvassa a munkafolyamat képeinek kódjait a saját n8n-szerverén.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n az
+npm-en</a></p>
+</li>
+<li>
+<h4>Node-RED-csomópont</h4>
+<p>Képfájlt vagy annak bájtjait olvassa azon a gépen, amelyen a Node-RED fut.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Activepieces-elem</h4>
+<p>Képolvasó lépést ad a folyamataihoz.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+az npm-en</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Képek webcímeinek vagy képfájloknak a listáját dolgozza fel, és képenként egy eredményt ad.</p>
+<p class="links"><span>Angolul:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">A Raycast-, a Zapier-, a Make- és a Replicate-változat még nem került be az áruházakba. A
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">forráskódjuk</a>
+nyilvános, angol nyelvű leírással.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Vonalkódolvasó a saját programjában</h2>
+<div class="code">
+<div>
+<p>A csomagok magát az olvasómotort tartalmazzák, ezért az alkalmazása szerver nélkül olvassa a képeket.</p>
+<p>A példa Python nyelvű. Mentse a szkript mellé <a href="{{parcel.original}}">ezt a csomagról készült
+fotót</a>. A címkén egy QR-kód és egy Code 128 vonalkód van, a példa mindkettőről kiír egy sort.</p>
+<p>A Python-dokumentáció itt olvasható: <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}.
+További két angol nyelvű oldal:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">a Rust-csomag a
+docs.rs-en</a> és <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">az első
+program minden nyelven</a>.</p>
+<p>Van egy rövid útmutató magyarul is: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/hu" hreflang="hu">QR-kód vagy vonalkód beolvasása fényképről</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Python-példa"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript a böngészőben</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Parancssor macOS-en és Linuxon</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Parancssor Windowson</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>A Flutter-, Swift-, Kotlin-, .NET-, Go-, PHP-, Docker- és Linux-csomagok a
+<a href="/hu/qr-kod-olvaso-telepitese/">telepítési oldalon</a> találhatók.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Gyakori kérdések</h2>
+<dl class="questions">
+<div><dt>Hogyan olvashatok be egy QR-kódot képről?</dt>
+<dd>Firefoxban kattintson jobb gombbal a képre, és válassza a „Kép beolvasása” parancsot. Terminálban írja be:
+<code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>Elküldi valahová a képemet?</dt>
+<dd>Az olvasómotor semmit sem küld el. Néhány változat az Ön által választott szerveren fut, ilyen az Apify
+vagy a saját HTTP-szolgáltatása. Az <a href="/privacy/#integrations" hreflang="en">adatvédelmi leírás</a>
+(angolul) felsorolja ezeket.</dd></div>
+<div><dt>Megnyitja az olvasó a QR-kódban lévő hivatkozást?</dt>
+<dd>Nem. A címet szövegként látja, és a hivatkozás csak akkor nyílik meg, ha Ön megnyitja.</dd></div>
+<div><dt>Milyen képeket tud beolvasni?</dt>
+<dd>PNG, JPEG, WebP és GIF. Ha nem talál kódot, kövesse a
+<a href="/hu/qr-kod-beolvasas-segitseg/#scan-tips">beolvasási tippeket</a>.</dd></div>
+<div><dt>Kell hozzá internetkapcsolat?</dt>
+<dd>A kód kiolvasásához nem. A motor a telepített csomagban van, és internet nélkül is működik.</dd></div>
+<div><dt>Használhatom kereskedelmi termékben?</dt>
+<dd>Igen, ha megtartja a licencszövegeket. A forráskód MIT-licencű, egyes részei Apache-2.0-licencűek. A
+részletek a <a href="/terms/" hreflang="en">licencoldalon</a> olvashatók, angolul.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Csak egy képe van? Olvassa be online</h2>
+<p>A QR Code AI kamerával vagy képről olvassa ki a kódot, telepítés nélkül. A próbához szükséges kódokat is
+elkészítheti ott.</p>
+<ul>
+<li>Kód olvasása: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3">QR-kód-olvasó online</a> vagy
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3">vonalkódolvasó online</a></li>
+<li>Telefonon: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app">QR-kód-olvasó alkalmazás</a>
+és <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app">vonalkódolvasó alkalmazás</a></li>
+<li>Kód készítése: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor">QR-kód-generátor</a> vagy
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor">vonalkód-generátor</a></li>
+<li>Képes útmutatók: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations">QR-kódok a
+mindennapi eszközeiben</a> és
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations">vonalkódok a mindennapi
+eszközeiben</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

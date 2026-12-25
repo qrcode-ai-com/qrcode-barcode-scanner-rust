@@ -46,9 +46,10 @@ export async function startEngine(): Promise<void> {
   }
 }
 
+/** What the engine says of an error, or nothing when it gives no words. */
 function message(error: unknown): string {
   if (error instanceof Error) return error.message;
-  return typeof error === 'string' ? error : 'the engine refused the image';
+  return typeof error === 'string' ? error : '';
 }
 
 /** The codes of one report, in the engine's order. */

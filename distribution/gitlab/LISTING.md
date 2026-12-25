@@ -10,7 +10,7 @@ Read signed out on 22 December 2026 (UTC 21 December): the group and the project
 |---|---|
 | Group | `qrcode-ai-com`, named `QR Code AI`, public |
 | Project | `qrcode-barcode-scanner`, named `QR Code and Barcode Scanner`, public |
-| Description | `Read QR codes and barcodes from images and camera frames on your own machine: one Rust engine for the command line, Rust, Node.js, browsers and Python. Mirror of the [GitHub repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and releases live. Made by QR Code AI: [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner).` |
+| Description | `Read QR codes and barcodes from images and camera frames on your own machine: one Rust engine for the command line, Rust, Node.js, browsers and Python. Mirror of the [GitHub repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and releases live. Made by [QR Code AI](https://qrcode-ai.com/en-US): scan in the browser with the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or on a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). Make a test image with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and follow the command step by step for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/cli) or [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/cli).` |
 | Topics | `barcode`, `qr-code`, `rust`, `barcode-scanner`, `qr-code-scanner` |
 | Issues, merge requests | off, in **Settings › General › Visibility, project features, permissions** |
 | Container registry | on, **Everyone with access** |
@@ -61,4 +61,4 @@ python3 scripts/mirror-release.py image --to registry.gitlab.com/qrcode-ai-com/q
 python3 scripts/mirror-release.py repository --to https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner.git --check
 ```
 
-The first prints `sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.
+The first prints `sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.

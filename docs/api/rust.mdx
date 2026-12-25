@@ -5,14 +5,14 @@ description: "Read QR codes and barcodes in Rust with the qrcode-barcode-scanner
 ---
 
 <Note>
-[`qrcode-barcode-scanner` 0.14.1](https://crates.io/crates/qrcode-barcode-scanner/0.14.1)
+[`qrcode-barcode-scanner` 0.14.2](https://crates.io/crates/qrcode-barcode-scanner/0.14.2)
 is public on crates.io. The examples below use its `qrcode_barcode_scanner`
 import. The old `qrcode-ai-scanner` crate remains a separate historical package;
 see the [migration guide](/guides/migrate-to-qrcode-barcode-scanner).
 </Note>
 
 ```bash
-cargo add qrcode-barcode-scanner@=0.14.1
+cargo add qrcode-barcode-scanner@=0.14.2
 ```
 
 Features: `engine-rxing` + `engine-rqrr` (default — at least one
@@ -53,7 +53,7 @@ let scanner = Scanner::builder()
 // the standard call — "no QR" is Ok(empty), never Err
 let report = scanner.scan(ImageInput::encoded(&bytes))?;
 
-// cooperative cancellation (checked between attempts/cells)
+// cooperative cancellation (checked between attempts/cells, and between the regions one reads)
 let cancel = CancelToken::new();
 let handle = cancel.clone();           // fire from another thread
 let report = scanner.scan_cancellable(ImageInput::encoded(&bytes), &cancel)?;
@@ -147,3 +147,9 @@ feature OFF and the crate is wasm32-clean (`web_time` clocks, no threads).
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **Rust guide** | [QR code scanner for Rust](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/rust) | [Barcode scanner for Rust](https://qrcode-ai.com/en-US/barcode-scanner/sdk/rust) |
 | **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Code 128 generator](https://qrcode-ai.com/en-US/barcode-generator/code-128) |
+
+The [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) covers the other linear
+formats. To compare your program with a finished scanner, point the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) of [QR Code
+AI](https://qrcode-ai.com/en-US) at the same print.

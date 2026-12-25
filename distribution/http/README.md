@@ -13,10 +13,10 @@ Send an image to `POST /scan` and get back every QR code and barcode it holds, a
 
 ```sh
 docker run --rm --read-only --cap-drop ALL --security-opt no-new-privileges \
-  --publish 127.0.0.1:8080:8080 ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8
+  --publish 127.0.0.1:8080:8080 ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.9
 ```
 
-The image is public on the [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http) for Linux AMD64 and ARM64. It runs as an unprivileged user, writes no file and needs no database, no disk and no secret. There is no `latest` tag: name the version you deploy, or pin its exact bytes with `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:b80f08d016109bb1e975034e85c441824d342752eface6d2f1e9d0f3c0764228`, the index of 0.1.8.
+The image is public on the [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http) for Linux AMD64 and ARM64. It runs as an unprivileged user, writes no file and needs no database, no disk and no secret. There is no `latest` tag: name the version you deploy, or pin its exact bytes with `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:43138f35672c016399a22dcdba1b6ce80a9a7019984658bcf1810b29c3dbbff1`, the index of 0.1.9.
 
 ## Scan your first image
 
@@ -50,6 +50,8 @@ A web form works too: `curl -F mode=full -F image=@market.jpg http://localhost:8
 Before you deploy anything, try the same engine in your browser with the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). If you prefer a command in a container job to a running server, read the [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker).
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -162,7 +164,7 @@ npm ci --omit=dev --ignore-scripts
 node server.mjs
 ```
 
-The one dependency is the scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.1, with a native package for each platform. The lockfile pins each package by its sha512. To build the image yourself, run `docker build --tag qrscan-http .` at the root of that repository.
+The one dependency is the scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner` 0.14.2, with a native package for each platform. The lockfile pins each package by its sha512. To build the image yourself, run `docker build --tag qrscan-http .` at the root of that repository.
 
 ## Test labels and phones
 
@@ -194,7 +196,7 @@ To scan inside your own program instead of over HTTP, use the engine's packages 
 
 ## Upgrade
 
-Service 0.1.8 moves from the engine 0.14.0 to 0.14.1. The routes, the modes, the refusals, the limits, the port and the reports do not change: `versions.scanner` reads `0.14.1`, and `versions.pipeline` stays 5 and `versions.score_contract` 6. Its base image is newer, with the same Node.js 26.15.1.
+Service 0.1.9 moves from the engine 0.14.1 to the scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 
 From 0.1.6 or earlier, move to 0.1.7 or later. On 21 December 2026, Trivy found three known vulnerabilities in the image 0.1.6 and none in 0.1.7: CVE-2026-143945 in Node.js 26.15.0 and CVE-2026-136270 in glibc, both high, and CVE-2026-146838 in glibc, medium. Since 0.1.7, an image with any known vulnerability is not published. The engine 0.14.0, which came with 0.1.7, changed the reports of some GS1 codes: an in-store number (a Restricted Circulation Number, such as a price-embedded EAN-13) carries `restricted_circulation` and no `digital_link`, such a number inside a GS1 element string is reported as an issue, and a GS1 Digital Link may separate its query with `;`. The engine's [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) lists every change.
 
@@ -202,13 +204,13 @@ Reports are additive. Read unknown fields and unknown formats leniently, and an 
 
 ## Source and license
 
-The files of this folder are MIT. The image also holds the engine 0.14.1, under `MIT AND Apache-2.0`: its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keep their Apache-2.0 license, with their notices in `licenses/engine-0.14.1/`. Node.js and the base packages keep their own licenses. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part and where its text is in the image.
+The files of this folder are MIT. The image also holds the engine 0.14.2, under `MIT AND Apache-2.0`: its GS1 Barcode Syntax Dictionary and two reader parts derived from rxing keep their Apache-2.0 license, with their notices in `licenses/engine-0.14.2/`; its search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are there too. Node.js and the base packages keep their own licenses. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part and where its text is in the image.
 
 Every answer names the source that served it, in the `X-Source-Code` header, at its exact commit. If you change the service and let others use it, point that link at your own source.
 
 The repository [qrcode-barcode-scanner-http](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http) is generated from the folder `distribution/http` of the [engine repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and changes are welcome.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

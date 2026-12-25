@@ -15,8 +15,8 @@ report with the format and the text of each code.</p>
 <li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey, on Windows</a><code>choco install qrcode-barcode-scanner</code></li>
 <li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix and NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
 <li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, from the AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.1">Debian and Ubuntu packages</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.1-1_amd64.deb</code></li>
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1">Fedora packages</a><code>sudo dnf install ./qrcode-barcode-scanner-0.14.1-1.fc44.x86_64.rpm</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Debian and Ubuntu packages</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, from COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
 <li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, for any recent Linux</a><code>chmod +x</code> the downloaded file, then run it</li>
 <li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux, on Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
 <li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, from source</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
@@ -47,9 +47,9 @@ qrscan --budget-ms 0 market.jpg | jq -ac '.detections[] | [.symbology, .content.
 <p>The image runs <code>qrscan</code> on Linux AMD64 and ARM64 without installing it. The three
 registries serve the same image, so take the one your servers already reach.</p>
 <ul class="packages">
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
-<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1</code></li>
-<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
 </ul>
 <p><a href="https://artifacthub.io/packages/container/qrcode-barcode-scanner/qrcode-barcode-scanner">Artifact Hub</a>
 lists the image with its versions. For a service that scans the images you send it over HTTP, use the
@@ -68,7 +68,7 @@ a network call.</p>
 <li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
 <li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
 <li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift for iOS and macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
-<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin for Android, from JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.1</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin for Android, from JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
 <li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# and .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
 <li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
 <li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
@@ -76,7 +76,7 @@ a network call.</p>
 <p>The Go and PHP packages call the <code>qrscan</code> command, so install it first. A web page can
 load the browser package without a build step, from
 <a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm">jsDelivr</a> or
-<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1">UNPKG</a>. The
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2">UNPKG</a>. The
 <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner">install guide for each language</a>
 has a first program and its result.</p>
 
@@ -103,7 +103,8 @@ says which stores are still reviewing theirs.</p>
 <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner">Obsidian</a>,
 <a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/">JupyterLab</a> and
 <a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html">napari</a></li>
-<li>On a website: <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla module</a></li>
+<li>On a website: <a href="https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress plugin</a> and
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla module</a></li>
 <li>In a pipeline or a workflow: <a href="https://github.com/marketplace/actions/qr-code-barcode-scanner">GitHub Action</a>,
 <a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner">n8n</a>,
 <a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner">Node-RED</a>,
@@ -117,11 +118,11 @@ says which stores are still reviewing theirs.</p>
 
 <h2 id="try">Try it before you install</h2>
 <ul>
-<li>In your browser: the <a href="https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/">demo of the engine</a>,
-or its code open in <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.1-r2/examples/web-vite">StackBlitz</a></li>
+<li>In your browser: the <a {{demo}}>demo of the engine</a>,
+or its code open in <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite">StackBlitz</a></li>
 <li>In a notebook: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb">Google Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo">Kaggle</a> or
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb">Binder</a></li>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb">Binder</a></li>
 <li>On a hosted page: the <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner">Hugging Face demo</a>,
 from the <a href="https://huggingface.co/qrcode-ai-com">QR Code AI page there</a>, or
 <a href="https://qrcode-barcode-scanner.streamlit.app">the Streamlit app</a></li>
@@ -130,7 +131,9 @@ from the <a href="https://huggingface.co/qrcode-ai-com">QR Code AI page there</a
 <p>To make a code to test with, use the
 <a href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a> or the
 <a href="https://qrcode-ai.com/en-US/barcode-generator">barcode generator</a>, keep the text you
-typed, and compare it with the text of the scan.</p>
+typed, and compare it with the text of the scan. For a code already on paper, nothing to install on
+a computer: the <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app">QR code scanner app</a> and the
+<a href="https://qrcode-ai.com/en-US/barcode-scanner/app">barcode scanner app</a> are free on iPhone and Android.</p>
 
 <h2 id="problems">If the installation fails</h2>
 <ul>

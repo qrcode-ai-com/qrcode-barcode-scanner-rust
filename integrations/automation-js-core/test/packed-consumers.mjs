@@ -21,7 +21,7 @@ import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 
 const ENGINE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
-const ENGINE_VERSION = '0.14.0';
+const ENGINE_VERSION = '0.14.2';
 const fixture = readFileSync(new URL('../../../fixtures/symbology/mixed-code128-qr.png', import.meta.url));
 const EXPECTED = ['https://qrc-ai.com/76xMa', 'STOCK-4827'];
 const PROFILES = ['fast', 'frame', 'full'];
@@ -29,6 +29,13 @@ const PROFILES = ['fast', 'frame', 'full'];
 const DEFAULT_PROFILE = 'fast';
 /** A report without its timings, which differ from one scan to the next. */
 const untimed = ({ trace, ...report }) => ({ ...report, trace: { ...trace, total_ms: 0, stages: trace.stages.map((stage) => ({ ...stage, ms: 0 })) } });
+
+// The languages of the Node-RED editor; scan.html itself holds the English help.
+const EDITOR_LANGUAGES = ['de', 'es-ES', 'fr', 'ja', 'ko', 'pt-BR', 'ru', 'zh-CN', 'zh-TW'];
+const EDITOR_TEXTS = ['en-US/scan.json', ...EDITOR_LANGUAGES.flatMap((language) => [`${language}/scan.json`, `${language}/scan.html`])];
+
+// The languages of Activepieces besides English.
+const BUILDER_TEXTS = ['ar', 'de', 'es', 'fr', 'ja', 'nl', 'pt', 'zh', 'zh-TW'].map((language) => `src/i18n/${language}.json`);
 
 const HOSTS = {
   n8n: {
@@ -46,14 +53,15 @@ const HOSTS = {
   },
   'node-red': {
     name: '@qrcode-ai-com/node-red-qrcode-barcode-scanner',
-    files: ['LICENSE', 'README.md', 'package.json', 'nodes/scan.js', 'nodes/scan.html', 'nodes/scan-core.js', 'examples/scan-image.json'],
-    allowed: /^(LICENSE|README\.md|package\.json|nodes\/scan(-core)?\.js|nodes\/scan\.html|examples\/[^/]+\.json)$/,
+    files: ['LICENSE', 'README.md', 'package.json', 'nodes/scan.js', 'nodes/scan.html', 'nodes/scan-core.js', 'examples/scan-image.json',
+      ...EDITOR_TEXTS.map((name) => `nodes/locales/${name}`)],
+    allowed: /^(LICENSE|README\.md|package\.json|nodes\/scan(-core)?\.js|nodes\/scan\.html|nodes\/locales\/[a-z]{2}(-[A-Z]{2})?\/scan\.(json|html)|examples\/[^/]+\.json)$/,
     scan: scanWithNodeRed,
   },
   activepieces: {
     name: '@qrcode-ai-com/piece-qrcode-barcode-scanner',
-    files: ['LICENSE', 'README.md', 'package.json', 'src/index.js', 'THIRD-PARTY-NOTICES.txt'],
-    allowed: /^(LICENSE|README\.md|package\.json|src\/index\.js|THIRD-PARTY-NOTICES\.txt)$/,
+    files: ['LICENSE', 'README.md', 'package.json', 'src/index.js', 'THIRD-PARTY-NOTICES.txt', ...BUILDER_TEXTS],
+    allowed: /^(LICENSE|README\.md|package\.json|src\/index\.js|src\/i18n\/[a-z]{2}(-[A-Z]{2})?\.json|THIRD-PARTY-NOTICES\.txt)$/,
     scan: scanWithActivepieces,
   },
 };

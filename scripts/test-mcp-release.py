@@ -60,7 +60,7 @@ class ReleaseBoundaries(unittest.TestCase):
     def test_exact_archive(self):
         value = release.archive_info(self.archive)
         self.assertEqual(value["package"], release.PACKAGE)
-        self.assertEqual(value["engine"]["version"], "0.14.1")
+        self.assertEqual(value["engine"]["version"], "0.14.2")
         self.assertEqual(set(value["files"]), set(release.FILES))
 
     def test_product_links_precede_installation(self):
@@ -198,7 +198,7 @@ class ReleaseBoundaries(unittest.TestCase):
         package_file = root / "integrations/mcp/package.json"
         original = package_file.read_bytes()
         package = json.loads(original)
-        package["dependencies"][release.ENGINE] = "^0.14.1"
+        package["dependencies"][release.ENGINE] = "^0.14.2"
         package_file.write_text(json.dumps(package))
         with self.assertRaisesRegex(ValueError, "exact qualified pins"):
             release.metadata(root)
@@ -223,7 +223,7 @@ class ReleaseBoundaries(unittest.TestCase):
         version = release.metadata()["version"]
         self.assertEqual(release.gate(f"refs/tags/agents-v{version}")["version"], version)
         self.assertEqual(release.gate("refs/heads/rehearsal")["version"], version)
-        for ref in ("refs/tags/v0.14.1", "refs/tags/agents-v999.0.0", f"refs/tags/agents-v{version}-wrong"):
+        for ref in ("refs/tags/v0.14.2", "refs/tags/agents-v999.0.0", f"refs/tags/agents-v{version}-wrong"):
             with self.subTest(ref=ref), self.assertRaisesRegex(ValueError, "independent adapter version"):
                 release.gate(ref)
 
@@ -378,6 +378,35 @@ class ReleaseBoundaries(unittest.TestCase):
         version = json.loads((release.ROOT / "integrations/mcp/package.json").read_text())["version"]
         self.assertEqual(said, [f"{release.PACKAGE}@{version} is not served by npm yet; read again every 10 s, {minutes} minute(s) left" for minutes in (15, 14)])
 
+    def test_accepted_upload_waits_for_its_archive_behind_a_public_manifest(self):
+        elapsed = 0
+        manifest = self.manifest()
+        manifest["dist"]["attestations"] = {"provenance": {"predicateType": "https://slsa.dev/provenance/v1"}}
+        published = self.getter(manifest)
+
+        def get(url):
+            if url.endswith(".tgz") and elapsed < 40:
+                raise urllib.error.HTTPError(url, 404, "fixture", {}, io.BytesIO())
+            return published(url)
+
+        def sleep(seconds):
+            nonlocal elapsed
+            elapsed += seconds
+
+        out = self.directory / "public.json"
+        said = []
+        identity = {"ACTIONS_ID_TOKEN_REQUEST_URL": "fixture", "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "fixture"}
+        with patch.dict(os.environ, identity, clear=True):
+            self.assertEqual(release.registry_after_upload(self.archive, out, get=get, clock=lambda: elapsed, sleep=sleep, say=said.append), "present")
+        self.assertEqual(elapsed, 40)
+        self.assertEqual(json.loads(out.read_text())["outcome"], "PUBLISHED_OIDC_AND_PUBLIC_BYTES")
+        self.assertEqual(len(said), 1)
+        self.assertRegex(said[0], "^the archive of .* is not served by npm yet")
+        # A version that was public before this run has no upload to wait for.
+        elapsed = 0
+        with self.assertRaisesRegex(urllib.error.HTTPError, "404"):
+            release.registry_probe(self.archive, self.directory / "before.json", get=get)
+
     def test_accepted_upload_grace_expires_without_a_success_receipt(self):
         elapsed = 0
         attempts = []
@@ -412,13 +441,6 @@ class ReleaseBoundaries(unittest.TestCase):
         valid = self.manifest()
         valid["dist"]["attestations"] = {"provenance": {"predicateType": "https://slsa.dev/provenance/v1"}}
 
-        def tarball_missing(url):
-            if url.endswith(".tgz"):
-                error = urllib.error.HTTPError(url, 404, "fixture", {}, io.BytesIO())
-                error.close()
-                raise error
-            return json.dumps(valid).encode()
-
         def changed_tarball(url):
             return b"wrong archive" if url.endswith(".tgz") else json.dumps(valid).encode()
 
@@ -430,7 +452,6 @@ class ReleaseBoundaries(unittest.TestCase):
             (self.getter(wrong), ValueError, "different integrity"),
             (self.getter(self.manifest()), ValueError, "provenance"),
             (changed_tarball, ValueError, "public registry tarball differs"),
-            (tarball_missing, urllib.error.HTTPError, "404"),
             (server_error, urllib.error.HTTPError, "503"),
         ):
             with self.subTest(message=message), patch.dict(os.environ, identity, clear=True), self.assertRaisesRegex(error, message):

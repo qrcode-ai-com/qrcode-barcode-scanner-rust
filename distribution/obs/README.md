@@ -13,29 +13,29 @@
 
 ## Install it today
 
-The [AppImage](../appimage/README.md) and the [Linux archives](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) run on openSUSE without a build. To build the RPM on Tumbleweed instead, from a checkout of this repository:
+The [AppImage](../appimage/README.md) and the [Linux archives](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2) run on openSUSE without a build. To build the RPM on Tumbleweed instead, from a checkout of this repository:
 
 ```sh
 sudo zypper install rpm-build cargo-packaging cargo rust gcc zstd
 sources=$(rpm --eval '%{_sourcedir}')
 mkdir -p "$sources" vendoring
-curl -fL -o "$sources/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz" \
-  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz
-tar -xzf "$sources/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz" -C vendoring --strip-components=1
+curl -fL -o "$sources/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz" \
+  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz
+tar -xzf "$sources/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz" -C vendoring --strip-components=1
 (cd vendoring && cargo vendor --locked vendor > config.toml && mv config.toml .cargo/ \
   && tar --zstd -cf "$sources/vendor.tar.zst" vendor .cargo/config.toml)
 rpmbuild -ba distribution/obs/qrcode-barcode-scanner.spec
-sudo zypper install --allow-unsigned-rpm "$(rpm --eval '%{_rpmdir}/%{_arch}')"/qrcode-barcode-scanner-0.14.1-*.rpm
+sudo zypper install --allow-unsigned-rpm "$(rpm --eval '%{_rpmdir}/%{_arch}')"/qrcode-barcode-scanner-0.14.2-*.rpm
 ```
 
 ## Scan an image
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
+The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
@@ -84,7 +84,7 @@ How do I build the qrscan package on the openSUSE Build Service and test it? Thi
 
 ## What the package builds
 
-[The spec file](qrcode-barcode-scanner.spec) uses the `cargo-packaging` macros. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1/qrcode-barcode-scanner-cli-0.14.1-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. rpmbuild then runs the tests of the crate, and scans the mixed label in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The crates come from a vendored archive, so the build itself needs no network. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) runs these commands on Tumbleweed for x86_64, installs the RPM and scans the label.
+[The spec file](qrcode-barcode-scanner.spec) uses the `cargo-packaging` macros. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. rpmbuild then runs the tests of the crate, and scans the mixed label in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The crates come from a vendored archive, so the build itself needs no network. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) runs these commands on Tumbleweed for x86_64, installs the RPM and scans the label.
 
 ## What it reads
 
@@ -116,9 +116,9 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The RPM installs the license texts, the GS1 `NOTICE` and the third-party notices. Its license field also names the licenses of the crates linked into the program.
+qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The RPM installs the license texts, the GS1 `NOTICE` and the third-party notices. Its license field also names the licenses of the crates linked into the program.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -1015,7 +1015,7 @@ pub enum PlateColor {
 #[non_exhaustive]
 pub struct StageTrace {
     /// Stage name (stable identifiers: `pyramid` · `direct` · `enhance` ·
-    /// `deep` · `rescue`).
+    /// `deep` · `rescue` · `small`).
     pub stage: String,
     /// Number of transform attempts executed in this stage.
     pub transforms_tried: u32,
@@ -1044,7 +1044,9 @@ pub struct PipelineTrace {
     /// `Some(true)`: the wall-clock budget prevented planned work — a
     /// ladder attempt or stage, the opposite-background walk, a rescue
     /// candidate, a score calibration step or stress cell, a knee bisection,
-    /// an envelope probe — and the report is PARTIAL. `Some(false)`: every
+    /// an envelope probe, a region of the image an attempt reads — and the
+    /// report is PARTIAL. What was read before the cut is kept: an attempt's
+    /// own codes can be some of those it holds. `Some(false)`: every
     /// planned unit ran and the report is final, equal to the unbounded one
     /// (wall clock aside). `None`: unknown, a report older than this field;
     /// this crate always writes `Some`, and an unbounded scan `Some(false)`.

@@ -36,9 +36,9 @@ inputs:
     required: false
     default: '100'
   version:
-    description: The qrscan release to install. Versions pinned in this action (0.14.1, 0.14.0, 0.13.0, 0.12.3, 0.12.1, 0.12.0 and 0.11.0) need nothing else.
+    description: The qrscan release to install. Versions pinned in this action (0.14.2, 0.14.1, 0.14.0, 0.13.0, 0.12.3, 0.12.1, 0.12.0 and 0.11.0) need nothing else.
     required: false
-    default: 0.14.1
+    default: 0.14.2
   sums-sha256:
     description: The sha256 of the SHA256SUMS file of a version this action does not pin.
     required: false

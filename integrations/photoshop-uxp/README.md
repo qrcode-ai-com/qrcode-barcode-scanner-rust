@@ -9,13 +9,15 @@
 
 # QR Code & Barcode Scanner · Photoshop plugin 0.1.6
 
-A Photoshop plugin that reads the QR codes and barcodes in your document. Click Scan the document, Scan the selection or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.1 runs inside the plugin's panel, on your computer: the document is not sent anywhere, and a decoded link is never opened for you.
+A Photoshop plugin that reads the QR codes and barcodes in your document. Click Scan the document, Scan the selection or Scan an image file: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.14.2 runs inside the plugin's panel, on your computer: the document is not sent anywhere, and a decoded link is never opened for you.
 
 Version 0.1.6 is built and tested in this folder with a stand-in for Photoshop. It has not been run in Photoshop yet, and it is not in the Creative Cloud Marketplace. Until it is, a developer can load a build of this folder with Adobe's UXP Developer Tool, as shown below. Read [WebAssembly in Photoshop](#webassembly-in-photoshop) first: Adobe does not officially support WebAssembly in plugins.
 
 The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of QR Code AI. The [QR code scanner Photoshop guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/photoshop) and the [barcode scanner Photoshop guide](https://qrcode-ai.com/en-US/barcode-scanner/integrations/photoshop) explain this plugin for each use. If a page is unavailable, this README and the listing kit in [LISTING.md](LISTING.md) remain the reference.
 
 To make a test document with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place the code in a document, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
+
+After export, take a proof to the light it will be read in and scan it by phone: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free on iPhone and Android and need no connection.
 
 <p align="center">
   <picture>
@@ -36,11 +38,13 @@ Photoshop shows the plugin as **QR Code Barcode Scanner**, or that name in your 
 4. Click **Scan the document** to read the active document, **Scan the selection** to read the rectangle around the current selection, or **Scan an image file** to read a PNG, JPEG, WebP or GIF file from your computer.
 5. Each code appears with its format (QR Code, Code 128 and so on), its kind (link, text, Wi-Fi network and others) and its exact text. Invisible characters are shown by their code point, such as `⟨U+200B⟩`.
 6. **Show the full report** shows the engine's JSON report, with where each code was measured.
-7. The links at the end of the panel open QR Code AI's own scanners and generators in your browser, in your language and region. Where a region has no pages, they open the ones of the same language, or the English ones. Photoshop asks you before it opens one.
+7. The links at the end of the panel open QR Code AI's own scanners, phone apps, generators, guides and home page in your browser, in your language and region. Where a region has no pages, they open the ones of the same language, or the English ones. Photoshop asks you before it opens one.
 
 The document is read as Photoshop draws it: every visible layer merged, converted to 8-bit sRGB, with transparent areas on white. A code hidden under another layer is not read. Photoshop converts documents of other colour modes and bit depths as it gives the pixels; the document itself is not changed. A selection is read as its bounding rectangle, so a lasso around a code reads the rectangle that holds it.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -116,7 +120,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-The build checks that the installed scanner package is version 0.14.1 under `MIT AND Apache-2.0`, that it ships its `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE`, and that its WebAssembly module has the pinned SHA-256, then writes the plugin folder `dist/`, the same files in `build/qrcode-barcode-scanner-photoshop-0.1.6.zip`, and `build/build-receipt.json`.
+The build checks that the installed scanner package is version 0.14.2 under `MIT AND Apache-2.0`, that it ships its `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE`, and that its WebAssembly module has the pinned SHA-256, then writes the plugin folder `dist/`, the same files in `build/qrcode-barcode-scanner-photoshop-0.1.6.zip`, and `build/build-receipt.json`.
 
 Then, as Adobe's [UXP Developer Tool guide](https://github.com/adobedocs/uxp-photoshop/blob/main/src/pages/guides/devtool/plugin-workflows.md) describes: start Photoshop, enable Developer Mode when the UXP Developer Tool asks for it, click **Add Plugin** and choose `dist/manifest.json`, then choose **Load** in the plugin's **•••** menu. The panel opens in Photoshop. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you share a build.
 
@@ -194,7 +198,7 @@ The picture is a recorded scan of a parcel that holds a QR code and a Code 128 b
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The WebAssembly module of engine 0.14.1 reads these 20 formats, and codes of different formats in one image come back in one report.
+The WebAssembly module of engine 0.14.2 reads these 20 formats, and codes of different formats in one image come back in one report.
 
 - QR: QR Code, Micro QR Code, rectangular Micro QR Code (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
@@ -238,9 +242,9 @@ The stand-ins in `test/uxp-panel.mjs` and `test/unit.test.mjs` provide the parts
 
 ## License of the plugin
 
-The plugin's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The built plugin also holds engine 0.14.1, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, so the plugin as a whole is distributed under `MIT AND Apache-2.0`; it holds no Adobe code. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1, prepared with the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under AGPL-3.0-or-later, were never submitted. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part.
+The plugin's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The built plugin also holds engine 0.14.2, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, so the plugin as a whole is distributed under `MIT AND Apache-2.0`; it holds no Adobe code. The engine's search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in `THIRD-PARTY.md`. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1, prepared with the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under AGPL-3.0-or-later, were never submitted. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

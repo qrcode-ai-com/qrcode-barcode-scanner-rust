@@ -11,7 +11,7 @@ name: integration-browser-extension
 # upload for each store is written. The reports are judged by the repository's page and acceptance
 # judges, and the packages are rebuilt from the source zip. Three more jobs: safari builds the
 # Safari app on macOS, wasm-rebuild builds the WebAssembly module again from its Rust source at tag
-# v0.14.1 and requires the same bytes, and reproduce rebuilds the packages on Linux, macOS and
+# v0.14.2 and requires the same bytes, and reproduce rebuilds the packages on Linux, macOS and
 # Windows with Node.js 22 and 24 in two time zones, each time to the pinned bytes.
 # Nothing is uploaded to a store.
 on:
@@ -175,7 +175,7 @@ jobs:
   # App Store Connect are the owner's.
   safari:
     name: Safari · Xcode project, unsigned macOS app, WebKit page
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 30
     defaults:
       run:
@@ -222,26 +222,26 @@ jobs:
             integrations/browser-extension/build/acceptance/webkit-page-run.json
           if-no-files-found: error
 
-  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.14.1 with
+  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.14.2 with
   # the release job's own pinned tools (npm-publish.yml, build-wasm, at that tag) and held to the
   # SHA-256 that package.json pins (config.wasmSha256; a unit test keeps the two equal). SOURCE.md
   # gives a Firefox Add-ons reviewer the same steps. Nothing is published.
   wasm-rebuild:
-    name: Rebuild the WebAssembly module from tag v0.14.1
+    name: Rebuild the WebAssembly module from tag v0.14.2
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      # The Rust of the v0.14.1 release (npm-publish.yml at that tag). It equals the repository's
+      # The Rust of the v0.14.2 release (npm-publish.yml at that tag). It equals the repository's
       # RUST_TOOLCHAIN today, and check-publish-guards.py wants one value: when the repository
-      # moves on, the next engine release's tag replaces v0.14.1 here.
+      # moves on, the next engine release's tag replaces v0.14.2 here.
       RUST_TOOLCHAIN: "1.99.1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: v0.14.1
+          ref: v0.14.2
           persist-credentials: false
       - name: The tag is the revision the package records
-        run: test "$(git rev-parse HEAD)" = 9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a
+        run: test "$(git rev-parse HEAD)" = d835ee1999b4aa9395fb40041c5c0133eb40403d
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
@@ -250,9 +250,9 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      # wasm-pack and binaryen are those of the v0.14.1 release too (npm-publish.yml at that tag),
+      # wasm-pack and binaryen are those of the v0.14.2 release too (npm-publish.yml at that tag),
       # not the repository's current pins: other tools build other bytes. They move with the tag.
-      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: wasm-pack@0.15.1
       - name: binaryen version_134.a, sha256-verified
@@ -275,7 +275,7 @@ jobs:
           set -euo pipefail
           module=crates/qrcode-ai-scanner-wasm/pkg/qrcode-barcode-scanner_bg.wasm
           sha256sum "$module"
-          echo "b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3  $module" \
+          echo "a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a  $module" \
             | sha256sum -c -
 
   # The same bytes everywhere: three systems, the two supported Node.js lines and two time zones,
@@ -286,7 +286,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        os: [ubuntu-24.04, macos-26, windows-2025]
         node: ["22", "24"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15

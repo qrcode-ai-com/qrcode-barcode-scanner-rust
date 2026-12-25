@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "tr",
+    "folder": "tr",
+    "name": "Türkçe",
+    "site": "tr-TR",
+    "og": "tr_TR",
+    "label": "Dil",
+    "more": "Diğer diller"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/tr-TR",
+    "qr_scanner": "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu",
+    "bc_scanner": "https://qrcode-ai.com/tr-TR/barkod-okuyucu",
+    "qr_app": "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app",
+    "bc_app": "https://qrcode-ai.com/tr-TR/barkod-okuyucu/app",
+    "qr_create": "https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma",
+    "bc_create": "https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma",
+    "qr_guides": "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations",
+    "bc_guides": "https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations"
+  },
+  "meta": {
+    "title": "Görselden QR kod ve barkod okuyucu | QR Code AI",
+    "description": "Fotoğraf ve ekran görüntülerindeki QR kodları ve barkodları tarayıcınızda okuyun. Ücretsiz ve açık kaynaklı demo. Görsel cihazınızdan çıkmaz.",
+    "share": "Fotoğraf ve ekran görüntülerindeki QR kodları ve barkodları tarayıcınızda okuyun. Ücretsiz, açık kaynaklı ve görsel yüklemeden.",
+    "image": "Taramadan sonra sayfa: QR kodu ve barkodu çerçeve içine alınmış bir paket etiketi ve her kodun metnini gösteren birer kart",
+    "app": "Bir görseldeki tüm QR kodları ve barkodları tarayıcıda okuyan açık kaynaklı demo. Görsel cihazda kalır.",
+    "features": [
+      "Görselden QR kod okuma",
+      "Görselden barkod okuma",
+      "Tek görselde birden fazla kod okuma",
+      "Tarayıcıda çalışır, görsel yüklenmez"
+    ]
+  },
+  "header": {
+    "by": "QR Code AI tarafından",
+    "button": "Menü",
+    "label": "Okuyucu sayfaları",
+    "menu": [
+      "[QR kod okuyucu](qr_scanner)",
+      "[Barkod okuyucu](bc_scanner)",
+      "[Entegrasyonlar](qr_guides)",
+      "[Paketler](#packages)",
+      "[Kaynak kodu](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Görselden QR kod ve barkod okuyucu",
+    "text": "Tarayıcınızda çalışan, açık kaynaklı bir QR kod ve barkod okuyucu demosu. Görseliniz cihazınızda kalır."
+  },
+  "scanner": {
+    "label": "Okuyucu",
+    "empty": "Görseli buraya bırakın",
+    "drop": "Taramak için bırakın",
+    "choose": "Görsel seç",
+    "paste": "Yapıştır",
+    "hint": "PNG, JPEG, WebP veya GIF. Görseli sayfanın herhangi bir yerine de bırakabilirsiniz.",
+    "gallery": "Denenecek görseller",
+    "result": "Sonuç",
+    "search": "Mod",
+    "frame": "En hızlı",
+    "fast": "Hızlı",
+    "full": "Ayrıntılı",
+    "report": "Tam rapor (JSON)",
+    "reportLabel": "Tam rapor",
+    "compare": "Üç modu bu görselde karşılaştırın",
+    "compareHint": "Bu bölümü açtığınızda görsel üç kez taranır.",
+    "codes": "Okunan kodlar",
+    "time": "Süre"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Paket",
+      "name": "paket görseli",
+      "alt": "Güneş altındaki turuncu bir zeminde yukarıdan görünen turuncu bir koli: beyaz etiketinde açık mavi zemin üzerinde lacivert bir QR kod ve geniş bir barkod var. Çevresinde yapraklı mandalinalar, bademler, yeşil bir kâse ve çiçekli bir dal duruyor.",
+      "about": "Bir mandalina ve badem kolisinin etiketi. QR kod, QR Code AI sitesini açar; barkodda ise stok numarası var."
+    },
+    "concert": {
+      "label": "Konser",
+      "name": "konser afişi görseli",
+      "alt": "Bir avlunun pembe duvarında, bir lambanın aydınlattığı ahşap çerçeveli konser afişi: ebru desenleri içinde soluk sarı bir ay, Ondaluna adı ve biletler için büyük bir QR kod. Sağda sardunyalar, bir eğrelti otu, begonvil ve hasır bir sandalye.",
+      "about": "Bir avluda konser afişi. “Biletler burada” yazısının yanındaki QR kod, QR Code AI sitesini açar."
+    },
+    "drink": {
+      "label": "İçecek",
+      "name": "içecek kutusu görseli",
+      "alt": "Mercan kırmızısı bir zeminde, kesilmiş kan portakalları ve buzların arasında yatan soğuk bir içecek kutusu. Etiketinde gülen bir tilki, barkodun yanında yarım bir portakala sarılıyor.",
+      "about": "Bir kutu kan portakallı gazoz. EAN-13 barkodunda, mağazalardaki ürünlerde olduğu gibi on üç rakam var."
+    },
+    "cafe": {
+      "label": "Kafe",
+      "name": "kafe görseli",
+      "alt": "Turkuaz ahşap bir masada, büyük ve koyu renkli QR kodu olan mercan rengi bir masa kartı; yanında ince belli bardakta çay, simit, beyaz peynir, zeytin ve domates. Kartta “Çayınız hazır, günaydın.” ve “Menü için okutun” yazıyor.",
+      "about": "Çay bahçesinde, masanın üzerinde “Menü için okutun” yazan bir kart. QR kodu, QR Code AI sitesini açar."
+    },
+    "boarding": {
+      "label": "Uçuş",
+      "name": "biniş kartı görseli",
+      "alt": "Demo Air’in SUN’dan SEA’ye beyaz ve turuncu biniş kartı; sarı koçanında bir Aztec kodu var. Kart, kobalt mavisi zeminde kırmızı bir pasaport kılıfının üzerinde, kehribar camlı bir güneş gözlüğü ve gök mavisi bir fularla birlikte duruyor.",
+      "about": "Gerçekte var olmayan bir hava yolunun biniş kartı. Aztec kodunda uçuş ve koltuk numarası var."
+    },
+    "skincare": {
+      "label": "Krem",
+      "name": "krem görseli",
+      "alt": "Parlak pembe bir yüzeyde, kâğıt kesme bir şakayıkla süslü, üzerinde koyu renkli kare bir Data Matrix kodu olan uzun, açık pembe bir kozmetik kutusu. Yanında pembe bir tüp, açık bir krem kavanozu ve açmış bir şakayık var.",
+      "about": "Şakayıklı bir kremin kutusu. Küçük kare kodda ürün numarası ve parti numarası var."
+    },
+    "museum": {
+      "label": "Müze",
+      "name": "müze görseli",
+      "alt": "Turkuaz bir galeri duvarında “Room 4” yazan beyaz bir pano. Üzerinde, ortasında QR Code AI logosu bulunan yuvarlak hatlı mavi bir QR kod var; yanında mercan, sarı ve mavi halkalardan oluşan bir heykel duruyor.",
+      "about": "Müze duvarında, 4 numaralı salonun panosu. Ortasında logo bulunan QR kod, barkod okuyucuyu açar."
+    },
+    "market": {
+      "label": "Pazar",
+      "name": "pazar görseli",
+      "alt": "Yukarıdan görünen kırmızı bir pazar tezgâhı: domates, yeşil biber, zeytin, salatalık, biberiye ve taze peynirin arasında beş kod var: domates etiketinde bir barkod, “Bugün çoban salata” yazan etikette bir QR kod, turkuaz biberiye kartında bir Data Matrix, 520 liralık fişte ikinci bir barkod ve bir Aztec kodu.",
+      "about": "Tek görselde beş kod: bir fiyat etiketi, küçük bir tabela, bir kasa kartı ve bir fiş."
+    },
+    "coffee": {
+      "label": "Kodsuz",
+      "name": "kahve görseli",
+      "alt": "Güneşli bir kafe masasında sütlü kahve ve kruvasan; görselde hiç kod yok.",
+      "about": "Bir kahve, bir kruvasan ve okunacak hiçbir şey. Okuyucu, kod bulunamadığını söyler."
+    }
+  },
+  "samples": {
+    "title": "Örnek görsellerde neler var?",
+    "text": "Bir görsele basın, yukarıda taransın. Her görselin yanında, okuyucunun okuduğu metin aynen yazıyor."
+  },
+  "how": {
+    "title": "Görseldeki QR kod nasıl okutulur?",
+    "giveTitle": "Bir görsel verin",
+    "give": "Bir fotoğraf veya ekran görüntüsü seçin, Ctrl+V ile yapıştırın ya da sayfanın herhangi bir yerine bırakın.",
+    "seeTitle": "Bulunanlara bakın",
+    "see": "Her QR kod ve barkod görselin üzerinde çerçeve içine alınır. Kartında biçimi ve metni aynen yer alır.",
+    "useTitle": "Metni kullanın",
+    "use": "Metni kopyalayın veya web adresini açın. Kart, siteye gitmeden önce adını gösterir; hiçbir şey kendiliğinden açılmaz."
+  },
+  "families": {
+    "title": "Okuduğu QR kod ve barkod türleri",
+    "qr": {
+      "name": "QR",
+      "formats": "QR kod, Micro QR, dikdörtgen Micro QR (rMQR)",
+      "alt": "Paket etiketindeki QR kod"
+    },
+    "matrix": {
+      "name": "Matris ve yığılmış kodlar",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Krem kutusundaki Data Matrix"
+    },
+    "retail": {
+      "name": "Perakende",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "İçecek kutusundaki barkod"
+    },
+    "other": {
+      "name": "Diğer barkodlar",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Paket etiketindeki barkod"
+    },
+    "text": "Bir görseldeki farklı biçimlerde kodlar tek bir raporda toplanır. [Desteklenen biçimlerin listesi](supported), her birinin bilinen sınırlarını belirtir."
+  },
+  "privacy": {
+    "title": "Görseliniz sizde kalır",
+    "uploadTitle": "Yükleme yok",
+    "upload": "Tarayıcınız, bir WebAssembly modülü olan okuyucuyu sayfayla birlikte indirir. Görsel cihazınızda okunur.",
+    "trackerTitle": "Hesap yok, izleyici yok",
+    "tracker": "Kaydolmanız gerekmez. Sayfa hiçbir analiz aracı yüklemez, başka bir siteden komut dosyası veya yazı tipi de almaz.",
+    "openTitle": "Hiçbir şey kendiliğinden açılmaz",
+    "open": "Bir kodun içindeki her şey metin olarak gösterilir. Web adresleri sizin yerinize açılmaz, önizlenmez ve sorgulanmaz."
+  },
+  "add": {
+    "title": "Okuyucuyu sayfanıza ekleyin",
+    "text": "Bu sayfa, npm paketi [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) ile bir worker içinde çalışır. Paketi kurun, ardından bir dosyayı dört satırla okuyun.",
+    "guides": "[QR kod okuyucu entegrasyonları](qr_guides) ve [barkod okuyucu entegrasyonları](bc_guides), okuyucuyu nerelere ekleyebileceğinizi gösterir. İngilizce [tarayıcı eğitimi](tutorial) adım adım bir okuyucu sayfası kurar; yine İngilizce olan [bu sayfanın kaynak kodu](page_source) ise kopyalayabileceğiniz küçük bir Vite projesidir.",
+    "fold": "Kodu göster",
+    "terminal": "Terminal",
+    "logs": "Paket görseliyle konsolda şunlar yazar:"
+  },
+  "packages": {
+    "title": "Aynı okuyucu, kendi programlama dilinizde",
+    "fold": "Paketleri göster",
+    "node": "npm’de [`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) (İngilizce)",
+    "python": "PyPI’de [`qrcode-barcode-scanner`](pypi) (İngilizce)",
+    "rust": "crates.io’da [`qrcode-barcode-scanner`](crates) (İngilizce)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (İngilizce), kurulu qrscan komutuyla çalışır",
+    "php": "[`qrcode-barcode-scanner-php`](php) (İngilizce), kurulu qrscan komutuyla çalışır",
+    "commandTitle": "Komut satırı",
+    "command": "macOS, Linux ve Windows için [`qrscan`](command_line)"
+  },
+  "more": {
+    "title": "Kamerayla tarayın veya denemek için kod oluşturun",
+    "cards": [
+      {
+        "title": "Kamerayla tarayın",
+        "rows": [
+          "[Online QR kod okuyucu](qr_scanner)",
+          "[Online barkod okuyucu](bc_scanner)",
+          "[QR kod okuyucu uygulaması](qr_app)",
+          "[Barkod okuyucu uygulaması](bc_app)"
+        ]
+      },
+      {
+        "title": "Kod oluşturun",
+        "rows": [
+          "Bağlantı, Wi-Fi veya kişi bilgisi için [QR kod oluşturucu](qr_create)",
+          "EAN, UPC ve Code 128 için [barkod oluşturucu](bc_create)"
+        ]
+      },
+      {
+        "title": "Daha fazlası",
+        "rows": [
+          "[QR kod okuyucuyu entegre edin](qr_guides)",
+          "[Barkod okuyucuyu entegre edin](bc_guides)",
+          "[QR Code AI](home) ana sayfası ve tüm araçlar"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Sık sorulan sorular",
+    "list": [
+      {
+        "question": "Görselim bir yere yükleniyor mu?",
+        "answer": "Hayır. Okuyucu, bu sayfanın içinde çalışan bir WebAssembly modülüdür ve tarayıcınız görseli kendi belleğinde okur. Sayfa, görseliniz veya içindeki kodlar hakkında hiçbir yere bilgi göndermez."
+      },
+      {
+        "question": "Ekran görüntüsündeki veya fotoğraftaki bir QR kodu okutabilir miyim?",
+        "answer": "Evet. Dosyayı seçin, Ctrl+V ile yapıştırın veya sayfaya bırakın. 32 MiB’ye kadar PNG, JPEG, WebP ve GIF görselleri okunur; telefonun yan kaydettiği fotoğraflar da olur."
+      },
+      {
+        "question": "Tek görselde birden fazla kod okuyabilir mi?",
+        "answer": "Evet. Farklı biçimlerdeki QR kodlar ve barkodlar birlikte okunur; her birinin kendi kartı ve görseldeki yeri gösterilir."
+      },
+      {
+        "question": "Kod bulunamazsa ne yapabilirim?",
+        "answer": "En kapsamlı aramayı yapan Ayrıntılı modu seçin. Ardından, [kodun çevresindeki boş kenar payı](guide) görünen, daha net veya daha yakından çekilmiş bir fotoğraf deneyin."
+      },
+      {
+        "question": "Okunan bir bağlantıyı açmak güvenli mi?",
+        "answer": "Sayfa, adresin tamamını metin olarak gösterir ve hangi siteye gittiğini belirtir. Adres yalnızca siz Aç düğmesine basınca açılır. Sayfa, adresin arkasında ne olduğunu denetlemez; bu yüzden önce adresi okuyun."
+      },
+      {
+        "question": "Okuyucuyu ticari bir üründe kullanabilir miyim?",
+        "answer": "Evet. Okuyucu açık kaynaklıdır. Bu sayfadaki npm paketi MIT ve Apache-2.0 lisanslıdır; bildirimlerini koruduğunuz sürece iki lisans da ticari kullanıma izin verir."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Yapay zekâya sorun, çalışan sürümleri görün",
+    "title": "Yapay zekâya sorun",
+    "text": "ChatGPT, Claude, Grok ve Perplexity bu sayfayla ilgili bir soruyla açılır. Gemini, Copilot, DeepSeek, Meta AI ve Qwen için aşağıdaki metni yapıştırın. Oturum açmanız istenebilir. Yanıtı belgelerle karşılaştırın.",
+    "copy": "Soruyu düz metin olarak kopyalayın",
+    "select": "Metnin tamamını seçip kopyalayın, ardından asistanınıza yapıştırın.",
+    "prompt": "Tarayıcıda çalışan bu QR kod ve barkod okuyucuyu kendi web sayfama nasıl eklerim? Konu, QR Code AI tarafından yayımlanan açık kaynaklı QR Code & Barcode Scanner’ın demo sayfası. Verilen bağlam (kaynaklardan doğrulayın): Sayfa, bir görseldeki QR kodu veya barkodu tarayıcıda okur. Görsel, cihazda bir WebAssembly modülüyle çözülür ve hiçbir zaman yüklenmez. Çözülen bağlantılar metin olarak gösterilir, kendiliğinden açılmaz. Önce aşağıdaki herkese açık sayfaları okuyun ve kaynak gösterin; bir sayfaya ulaşılamıyorsa veya bir bilgi doğrulanamıyorsa bunu söyleyin. Bana çalışan en kısa örneği ve görmem gereken çıktıyı, ardından sınırları ve lisansı verin. Kurulum komutu, ölçüm sonucu veya karşılaştırma uydurmayın. Türkçe yanıtlayın. Herkese açık kaynaklar:"
+  },
+  "runs": {
+    "title": "Burada ne çalışıyor?",
+    "name": "npm paketi",
+    "version": "Paket sürümü",
+    "module": "WASM SHA-256",
+    "engine": "Motor sürümü",
+    "waiting": "henüz yüklenmedi",
+    "text": "Ad, sürüm ve SHA-256 değeri kurulu paketten gelir. Motor sürümü, bu sayfada çalışan modülden gelir."
+  },
+  "footer": {
+    "license": "Okuyucunun motoru olan `@qrcode-ai-com/qrcode-barcode-scanner-wasm` npm paketi, MIT ve Apache-2.0 lisanslıdır. [MIT Lisansı](license_mit), [Apache Lisansı 2.0](license_apache) ve [GS1 bildirimi](license_notice) bu sayfayla birlikte İngilizce olarak sunulur.",
+    "makers": "QR Code & Barcode Scanner açık kaynaklıdır; [QR Code AI](home) için Thibaut Mélen ve Nicolas Cella (SuperNovae Studio) tarafından geliştirilmiştir.",
+    "marks": "Programlama dili ve ürün adları sahiplerine aittir; bu sayfayı destekledikleri anlamına gelmez.",
+    "languages": "Bu sayfanın diğer dilleri"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR kod",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0sn",
+    "loading": "Okuyucu yükleniyor…",
+    "waiting": "Sırada: {name}.",
+    "ready": "Taramaya hazır",
+    "readyHint": "Bir görsele basın veya kendi görselinizi seçin.",
+    "scanning": "Taranıyor…",
+    "searching": {
+      "frame": "En hızlı mod, {name}.",
+      "fast": "Hızlı mod, {name}.",
+      "full": "Ayrıntılı mod, {name}."
+    },
+    "searches": {
+      "frame": "Kamera görüntüleri için hazırlanmış en hafif arama.",
+      "fast": "En hızlı moddan daha kapsamlı arar ve ilk kodu puanlar.",
+      "full": "En kapsamlı aramayı yapar ve ilk kodu puanlar."
+    },
+    "found": {
+      "one": "{count} kod bulundu",
+      "other": "{count} kod bulundu"
+    },
+    "none": "Kod bulunamadı",
+    "unlisted": "Listelenen kod yok",
+    "where": "Kaynak: {name}. Süre: {time}.",
+    "whereSized": "Kaynak: {name}, {width} × {height} piksel. Süre: {time}.",
+    "stopped": "Kaynak: {name}. Tarama sonuna gelmeden durdu, bu yüzden görselde hâlâ bir kod olabilir.",
+    "maybeMore": "Görselde başka kodlar da olabilir.",
+    "next": {
+      "title": "Şimdi ne deneyebilirsiniz?",
+      "frame": "En hızlı mod her yolu denemez.",
+      "fast": "Hızlı mod her yolu denemez.",
+      "thorough": "Ayrıntılı modu kullan",
+      "closer": "Fotoğrafı daha yakından, tam karşıdan ve parlama olmadan çekin; kodun çevresindeki boş kenar payı da görünsün.",
+      "another": "Başka bir görsel seç",
+      "guide": "Kılavuzda okuyun: ",
+      "guideName": "Kod okunmuyor mu? Dört şeyi kontrol edin",
+      "guideEnd": ".",
+      "sample": "İki kod içeren bir görselde taramanın sonucunu görün.",
+      "scan": "Tara: {name}"
+    },
+    "kinds": {
+      "url": "Web adresi",
+      "wifi": "Wi-Fi ağı",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "İç kullanım numarası",
+      "product": "Ürün numarası",
+      "gs1": "GS1 verileri",
+      "contact": "Kişi",
+      "event": "Takvim etkinliği",
+      "email": "E-posta",
+      "sms": "SMS",
+      "tel": "Telefon numarası",
+      "geo": "Konum",
+      "payment": "Ödeme adresi",
+      "text": "Metin",
+      "none": "Metin yok"
+    },
+    "fields": {
+      "network": "Ağ",
+      "password": "Parola",
+      "security": "Güvenlik",
+      "hidden": "Gizli ağ",
+      "yes": "evet",
+      "gtin": "GTIN",
+      "check": "Denetim",
+      "name": "Ad",
+      "phone": "Telefon",
+      "email": "E-posta",
+      "address": "Adres",
+      "to": "Kime",
+      "subject": "Konu",
+      "message": "Mesaj",
+      "number": "Numara",
+      "latitude": "Enlem",
+      "longitude": "Boylam",
+      "scheme": "Tür",
+      "amount": "Tutar"
+    },
+    "elements": {
+      "10": "Parti veya lot",
+      "11": "Üretim, yyaagg",
+      "15": "Tavsiye edilen tüketim, yyaagg",
+      "17": "Son kullanma, yyaagg",
+      "21": "Seri numarası"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Bu numara yalnızca bir bölge içinde benzersizdir.",
+      "company": "Bu numara yalnızca bir şirket içinde benzersizdir."
+    },
+    "places": {
+      "one": "Görselde {count} yerde.",
+      "other": "Görselde {count} yerde."
+    },
+    "noText": "Bu kodda metin yok.",
+    "line": "Görseldeki çizgi, okuyucunun çubukları boydan boya okuduğu yeri gösterir.",
+    "dots": "Görseldeki noktalar okuyucunun ölçtüğü noktalardır. Bu kodun kenarı doğrulanamadı.",
+    "tag": "Kod {code}: kartına git",
+    "open": "{host} sitesini aç",
+    "newTab": " (yeni sekmede)",
+    "quality": "Tarama kalitesi: 100 üzerinden {value}, {grade}",
+    "grades": {
+      "excellent": "mükemmel",
+      "good": "iyi",
+      "acceptable": "yeterli",
+      "fair": "orta",
+      "poor": "zayıf"
+    },
+    "copy": "Kopyala",
+    "copyAll": "Tümünü kopyala",
+    "copied": "Kopyalandı",
+    "notCopied": "Kopyalanamadı",
+    "copyRefused": "Tarayıcı kopyalamaya izin vermedi. Metin seçili: klavyeyle kopyalayın.",
+    "copies": {
+      "text": ": metin",
+      "code": ": {number} numaralı kodun metni",
+      "network": ": ağ adı",
+      "password": ": parola",
+      "install": ": kurulum komutu",
+      "snippet": ": örnek kod"
+    },
+    "saidCopied": {
+      "text": "Metin kopyalandı.",
+      "code": "{number} numaralı kodun metni kopyalandı.",
+      "network": "Ağ adı kopyalandı.",
+      "password": "Parola kopyalandı.",
+      "install": "Kurulum komutu kopyalandı.",
+      "snippet": "Örnek kod kopyalandı."
+    },
+    "chosenAlt": "Seçilen görsel: {name}",
+    "pasted": "yapıştırılan görsel",
+    "clipboardEmpty": "Panoda görsel yok. Bir görsel kopyalayıp buraya yapıştırın.",
+    "clipboardRefused": "Tarayıcı panoya erişim vermedi. Ctrl+V’ye, Mac’te ⌘V’ye basın.",
+    "tooLarge": "Bu görsel çok büyük",
+    "tooLargeHint": "{name}, 32 MiB sınırını aşıyor. Daha küçük bir görsel seçin.",
+    "fileUnread": "Dosya okunamadı",
+    "fileUnreadHint": "{name} okunamadı. Dosyayı yeniden seçin.",
+    "pictureUnread": "Görsel yüklenmedi",
+    "pictureUnreadHint": "Tarama yapılmadı, çünkü {cause}. Yeniden denemek için sayfayı yenileyin veya kendi görselinizi seçin.",
+    "causes": {
+      "unreachable": "görselin adresine ulaşılamadı",
+      "status": "sunucu HTTP {status} yanıtını verdi",
+      "type": "sunucu görseli göndermedi",
+      "changed": "sunucu yerine başka bir dosya gönderdi"
+    },
+    "notLoaded": "Okuyucu yüklenmedi",
+    "notLoadedHint": "Tarama yapılmadı. Yeniden denemek için sayfayı yenileyin.",
+    "noWorker": "Okuyucunun worker’ı başlamadı.",
+    "refused": "Bu dosya taranamıyor",
+    "refusals": {
+      "QRS-001": "{name}, okuyucunun tanıdığı bir görsel değil. Bir PNG, JPEG, WebP veya GIF dosyası seçin. ({code})",
+      "QRS-002": "{name}, okuyucu için fazla geniş veya fazla yüksek. Daha küçük bir görsel seçin. ({code})",
+      "QRS-003": "{name}, okuyucu için fazla piksel içeriyor. Daha küçük bir görsel seçin. ({code})"
+    },
+    "refusedOther": "{name} kabul edilmedi: {message} ({code})",
+    "fault": "Okuyucu durdu",
+    "faultHint": "Okuyucu tarama sırasında durdu. Kaynak: {name}. Yeniden taramadan önce sayfayı yenileyin. ({message})",
+    "comparing": "Her modda taranıyor: {name}…",
+    "compareNone": "yok",
+    "compared": "Okunan kodlar ve her taramanın bu cihazdaki süresi. Kaynak: {name}.",
+    "compareStopped": "Karşılaştırma durdu: {message}"
+  }
+}

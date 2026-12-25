@@ -1,0 +1,88 @@
+<h1>掃描圖片中的二維碼：說明</h1>
+<p class="lead">要成功掃描圖片中的二維碼，碼必須清晰、完整，而且四周要留白。本頁說明讀不到碼或出現訊息時該怎麼做，以及<a href="#issues">在哪裏提問</a>。</p>
+
+<h2 id="image-files">圖片格式與大小</h2>
+<p>掃描器可讀取 PNG、JPEG、WebP 和 GIF 檔。每項工具各有上限：</p>
+<ul>
+<li><strong>瀏覽器擴充功能：</strong>每張圖片 32 MB。</li>
+<li><strong>Adobe Express：</strong>每個檔案 32 MB、每邊 10,000 像素，總計 6,400 萬像素。</li>
+<li><strong>Photoshop：</strong>每個檔案 32 MiB。超過 16,777,216 像素時，外掛程式會讀取文件或選取範圍的縮小預覽。</li>
+<li><strong>Canva：</strong>讀取裁切和套用濾鏡之前的原始檔案。</li>
+</ul>
+<p>檔案太大時，請一次匯出一張標籤。</p>
+
+<h2 id="several-codes">一張圖片有多個碼</h2>
+<p>掃描器會列出找到的每個碼，並附上格式和文字，毋須做任何設定。</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>瀏覽器擴充功能從街市檔口相片讀到五個碼：QR Code、<span class="whole">EAN-13</span>、Data Matrix、Code 128 和 Aztec。</p>
+</figcaption>
+</figure>
+<p>如果只需要其中一個碼，請在掃描前把圖片裁切到該碼周圍。在 Photoshop 中，只要建立選取範圍即可。</p>
+
+<h2 id="scan-tips">找不到碼</h2>
+<ol>
+<li><strong>使用更清晰的圖片。</strong>太小、模糊或過度壓縮的碼會失去細節。請用原始檔案，不要用螢幕截圖。</li>
+<li><strong>四周留白。</strong>在碼的周圍保留明亮的空白，不要有文字或邊框。</li>
+<li><strong>選擇最仔細的模式：</strong>在擴充功能中是「精細」，在 Canva、Adobe Express 和 Photoshop 面板中是 <strong lang="en">Full</strong>。「快速」（<strong lang="en">Fast</strong>）適合清晰的圖片，「極速」（<strong lang="en">Frame</strong>）適合又大又清楚的碼。</li>
+<li><strong>測試匯出後的檔案。</strong>反光、陰影或蓋在碼上的元素都可能讓碼無法讀取。</li>
+<li><strong>與確定可用的範例比較：</strong><a href="/zh-hk/install-qr-code-scanner/#first-scan">包裹相片</a>中有兩個內容已知的碼。</li>
+</ol>
+<p>八個原因，附相片：<a href="/zh-hk/qr-code-not-scanning/">為甚麼掃描不到二維碼</a>。</p>
+
+<h2 id="text">讀到的文字與預期不同</h2>
+<p>比對時會區分大小寫、空格和看不見的字元：<code>STOCK-4827</code> 和 <code>stock-4827</code> 並不相同。網址會以文字顯示，請先看清楚再開啟。沒有任何面板會自動開啟連結。</p>
+
+<h2 id="errors">錯誤訊息</h2>
+<dl>
+<dt>「找不到任何碼。」</dt>
+<dd>圖片已讀取，但沒有找到碼。請依照<a href="#scan-tips">上方的貼士</a>操作。</dd>
+<dt>「掃描未完成。請嘗試精細模式。」</dt>
+<dd>這個模式的時間已用完。請選擇「精細」，或把圖片裁切到只剩有碼的部分。</dd>
+<dt>「圖片大小超過 32 MB。」</dt>
+<dd>請匯出較小的圖片，或只匯出有碼的部分。</dd>
+<dt>「請允許存取這個網站上的圖片，或儲存圖片後將其拖曳至此。」</dt>
+<dd>網站不允許擴充功能取得圖片。請先儲存圖片，再拖放到擴充功能視窗。</dd>
+<dt><code>qrscan</code> 以結束代碼 1 或 2 結束</dt>
+<dd>0：至少找到一個碼。1：圖片中沒有碼。2：檔案不存在、已損毀，或不是支援的圖片。終端機的英文訊息會說明原因。</dd>
+</dl>
+
+<h2 id="canva">在 Canva 中</h2>
+<p>如果看不到掃描按鈕，請只選取一張 PNG 或 JPEG 圖片。這個應用程式正由 Canva 審查，按鈕目前為英文。<a href="/zh-hk/canva-qr-code-scanner/">Canva 教學</a>示範每個步驟。</p>
+
+<h2 id="adobe-express">在 Adobe Express 中</h2>
+<p>這個附加元件正由 Adobe 審查。如果您已經可以使用，請開啟設計，前往附加元件，選擇 <strong lang="en">QR Code Barcode Scanner</strong>。如果有對應的語言，面板會跟着 Adobe Express 的語言顯示。</p>
+<ol>
+<li>要檢查標籤或連結時，請在「預期文字」輸入完全正確的值。</li>
+<li>選擇「掃描此頁」或「掃描前 20 頁」。從第 21 頁起，請逐頁開啟並掃描。</li>
+<li>查看每一頁下方的格式和文字。如果掃描多頁後少了某個碼，請開啟該頁單獨掃描。對於還沒開啟過的頁面，Adobe Express 可能會提供較不清晰的圖片。</li>
+</ol>
+<p>掃描器看到的設計與畫面上顯示的相同。如果碼很小或被遮住，請用「掃描影像檔」讀取原始檔案。</p>
+
+<h2 id="photoshop">在 Photoshop 中</h2>
+<p>這個外掛程式仍在開發中，需要 Photoshop 25.0 或更新版本。</p>
+<ol>
+<li>「掃描文件」會一併讀取所有可見圖層，不會變更文件。</li>
+<li>「掃描選取範圍」只讀取選取的區域。如果選取範圍是不規則形狀，會讀取包住它的矩形。</li>
+<li>將每個結果與「預期文字」比對。如果是書籍封面，請輸入不含連字號的 ISBN，因為條碼內只有 13 位數字。</li>
+</ol>
+
+<h2 id="online">網上讀取或製作</h2>
+<p>QR Code AI 網站的這些頁面都是中文，毋須安裝。</p>
+<ul>
+<li>用相機或圖片讀取：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">二維碼掃描</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">條碼掃描</a></li>
+<li>用手機讀取：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">二維碼掃描應用程式</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">條碼掃描應用程式</a></li>
+<li>製作測試用的碼：<a href="https://qrcode-ai.com/zh-HK/qr-code-generator">二維碼產生器</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8">條碼產生器</a></li>
+<li>圖解教學：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">二維碼整合</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">條碼整合</a></li>
+</ul>
+
+<h2 id="issues">提問或回報問題</h2>
+<p>請先查看是否已有相同主題，再到 GitHub 的<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">掃描器問題頁面</a>（英文）建立新主題。請寫明使用的工具或套件及其版本、您的系統、預期的結果和實際發生的情況。</p>
+<p>所有主題都是公開的。請附上使用虛構資料的測試圖片，並移除螢幕截圖、檔名和掃描報告中的個人資料。</p>
+
+<h2 id="security">回報安全漏洞</h2>
+<p>請勿在公開主題中提及漏洞。請依照<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">安全政策</a>（英文），其中說明如何私下回報。</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

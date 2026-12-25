@@ -246,7 +246,7 @@ export async function sharedChecks({ browser, url, fixture, notImage, scenes, ch
     await page.click('#compare > summary');
     await page.waitForFunction(() => ['done', 'error'].includes(document.getElementById('compare-status').dataset.state), null, { timeout: 120000 });
     const rows = await page.evaluate(() => [...document.querySelectorAll('#compare-table tr[data-profile]')].map((row) => ({ ...row.dataset, text: row.textContent })));
-    check(same(rows.map(({ profile }) => profile), ['frame', 'fast', 'full']) && rows.every(({ codes, complete, engine }) => codes === JSON.stringify(PARCEL) && complete === 'true' && engine === '0.14.1'),
+    check(same(rows.map(({ profile }) => profile), ['frame', 'fast', 'full']) && rows.every(({ codes, complete, engine }) => codes === JSON.stringify(PARCEL) && complete === 'true' && engine === '0.14.2'),
       `the comparison: ${rows.map(({ text }) => text).join(' | ')}`);
 
     // 4. Images of the visitor.

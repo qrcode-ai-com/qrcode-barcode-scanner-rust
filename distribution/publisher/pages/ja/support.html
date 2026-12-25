@@ -1,0 +1,88 @@
+<h1>QRコードリーダーの使い方と、読み取れないときの対処</h1>
+<p class="lead">QRコードリーダーで画像を読み取るには、コード全体がはっきり写り、周りに明るい余白があることが大切です。コードが見つからないときやメッセージが出たときの対処と、<a href="#issues">問い合わせ先</a>をまとめました。</p>
+
+<h2 id="image-files">画像の形式とサイズ</h2>
+<p>PNG、JPEG、WebP、GIFを読み取れます。上限はツールによって異なります。</p>
+<ul>
+<li><strong>ブラウザー拡張機能：</strong>画像1枚につき32 MBまで。</li>
+<li><strong>Adobe Express：</strong>ファイルは32 MBまで、1辺10,000ピクセル、合計6,400万画素まで。</li>
+<li><strong>Photoshop：</strong>ファイルは32 MiBまで。ドキュメントや選択範囲が合計16,777,216ピクセルを超えると、縮小したプレビューを読み取ります。</li>
+<li><strong>Canva：</strong>トリミングやフィルターをかける前の、元のファイルを読み取ります。</li>
+</ul>
+<p>ファイルが大きすぎる場合は、ラベルを1枚ずつ書き出してください。</p>
+
+<h2 id="several-codes">1枚の画像に複数のコードがある場合</h2>
+<p>見つけたコードをすべて、形式と文字列つきで一覧にします。設定は必要ありません。</p>
+<figure class="sample">
+<img src="/assets/ja/report.webp" width="1080" height="675" loading="lazy" alt="日本語表示の拡張機能。左に市場の写真、右に見つかった5つのコードの形式と文字列が並んでいる。">
+<figcaption>
+<p>ブラウザー拡張機能で市場の写真を読み取った例。QRコード、<span class="whole">EAN-13</span>、Data Matrix、Code 128、Aztecの5つが見つかりました。</p>
+</figcaption>
+</figure>
+<p>1つだけ読み取りたいときは、そのコードの周りで画像を切り抜いてからスキャンします。Photoshopなら、選択範囲を作るだけです。</p>
+
+<h2 id="scan-tips">コードが見つからないとき</h2>
+<ol>
+<li><strong>もっと鮮明な画像を使う。</strong>小さすぎるコード、ぼけたコード、強く圧縮されたコードは細部が失われています。スクリーンショットより、元のファイルがおすすめです。</li>
+<li><strong>余白を残す。</strong>コードの周りには文字や枠を入れず、明るい余白を空けます。</li>
+<li><strong>最も詳しく読み取るモードを選ぶ。</strong>拡張機能では「精密」、Canva、Adobe Express、Photoshopのパネルでは<strong lang="en">Full</strong>です。鮮明な画像には「高速」（<strong lang="en">Fast</strong>）、大きくはっきりしたコードには「最速」（<strong lang="en">Frame</strong>）が向いています。</li>
+<li><strong>書き出したファイルで試す。</strong>反射や影、コードに重なった要素が、読み取りを妨げることがあります。</li>
+<li><strong>読み取れる見本と比べる。</strong><a href="/ja/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB/#first-scan">荷物の写真</a>には、中身のわかっているコードが2つあります。</li>
+</ol>
+<p>8つの原因を写真つきで説明：<a href="/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/">QRコードが読み取れない原因と対処法</a>。</p>
+
+<h2 id="text">読み取った文字列が予定と違うとき</h2>
+<p>照合では、大文字と小文字、空白、目に見えない文字も区別します。<code>STOCK-4827</code>と<code>stock-4827</code>は別の文字列です。ウェブアドレスは文字列として表示されるので、開く前に確認してください。パネルがリンクを自動で開くことはありません。</p>
+
+<h2 id="errors">エラーメッセージ</h2>
+<dl>
+<dt>「コードが見つかりませんでした。」</dt>
+<dd>画像は読み込めましたが、コードがありませんでした。<a href="#scan-tips">上のコツ</a>を試してください。</dd>
+<dt>「スキャンが完了しませんでした。精密モードをお試しください。」</dt>
+<dd>そのモードの制限時間を超えました。「精密」を選ぶか、コードの部分だけに切り抜いてください。</dd>
+<dt>「画像が 32 MB を超えています。」</dt>
+<dd>軽い画像を書き出すか、コードのある部分だけを使ってください。</dd>
+<dt>「このサイトの画像へのアクセスを許可するか、画像を保存してここにドロップしてください。」</dt>
+<dd>サイトの設定により、拡張機能が画像を取得できません。画像を保存し、拡張機能のウィンドウにドロップしてください。</dd>
+<dt><code>qrscan</code>が終了コード1または2で終わる</dt>
+<dd>0は1つ以上のコードが見つかった場合、1は画像にコードがない場合です。2は、ファイルがない、壊れている、または対応していない形式の場合で、理由がターミナルに英語で表示されます。</dd>
+</dl>
+
+<h2 id="canva">Canvaで使う</h2>
+<p>スキャンのボタンが出ないときは、PNGまたはJPEGの画像を1枚だけ選んでください。アプリはCanvaの審査中で、ボタンの表示は今のところ英語です。手順は<a href="/ja/canva-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/">日本語のCanvaガイド</a>にあります。</p>
+
+<h2 id="adobe-express">Adobe Expressで使う</h2>
+<p>アドオンはAdobeの審査中です。利用できる方は、デザインを開いてアドオンの一覧から<strong lang="en">QR Code Barcode Scanner</strong>を選びます。パネルの言語は、対応していればAdobe Expressの言語に合わせて切り替わります。</p>
+<ol>
+<li>ラベルやリンクを確認するときは、「照合するテキスト」に正確な文字列を入力します。</li>
+<li>「このページをスキャン」または「最初の20ページをスキャン」を選びます。21ページ目からは、ページを開いて1枚ずつスキャンします。</li>
+<li>ページごとに形式と文字列を確認します。まとめてスキャンしてコードが抜けたときは、そのページを開いて、もう一度スキャンしてください。まだ開いていないページは、Adobe Expressから届く画像が粗いことがあります。</li>
+</ol>
+<p>スキャナーが見ているのは、画面に表示されたデザインです。コードが小さすぎる、または隠れている場合は、「画像ファイルをスキャン」で元のファイルを選んでください。</p>
+
+<h2 id="photoshop">Photoshopで使う</h2>
+<p>プラグインは開発中です。Photoshop 25.0以降が必要です。</p>
+<ol>
+<li>「ドキュメントをスキャン」は、表示中のレイヤーをまとめて読み取ります。ドキュメントは変更しません。</li>
+<li>「選択範囲をスキャン」は、選んだ部分だけを読み取ります。長方形以外の選択範囲では、それを囲む長方形を読み取ります。</li>
+<li>結果を「照合するテキスト」と比べます。書籍のカバーでは、ISBNをハイフンなしで入力してください。バーコードに入っているのは13桁の数字だけです。</li>
+</ol>
+
+<h2 id="online">オンラインで読み取る、作る</h2>
+<p>次のQR Code AIのページは日本語で、インストールは不要です。</p>
+<ul>
+<li>カメラや画像から読み取る：<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">QRコード読み取り</a>、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">バーコード読み取り</a></li>
+<li>スマートフォンで読み取る：<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">QRコードリーダーのアプリ</a>、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">バーコードリーダーのアプリ</a></li>
+<li>テスト用のコードを作る：<a href="https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">QRコード作成ツール</a>、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">バーコード作成ツール</a></li>
+<li>図解つきのガイドを見る：<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">QRコードの連携ガイド</a>、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">バーコードの連携ガイド</a></li>
+</ul>
+
+<h2 id="issues">質問する、不具合を報告する</h2>
+<p>同じ内容がないかを確かめてから、GitHubの<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">スキャナーの質問・報告ページ</a>（英語）に投稿してください。ツールやパッケージの名前とバージョン、OS、期待した動作、実際に起きたことを書いていただくと、早く確認できます。</p>
+<p>投稿は誰でも読めます。画像は架空のデータを使った見本にし、スクリーンショット、ファイル名、スキャンのレポートから個人情報を取り除いてください。</p>
+
+<h2 id="security">セキュリティの問題を報告する</h2>
+<p>公開の投稿には書かないでください。非公開で送る方法は、<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">セキュリティポリシー</a>（英語）で説明しています。</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

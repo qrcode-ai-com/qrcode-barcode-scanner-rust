@@ -295,7 +295,7 @@ jobs:
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-mutants,cargo-nextest
       # --in-place: no scratch tree copy (same mode as the local truth-pass
@@ -406,7 +406,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.FUZZ_TOOLCHAIN }}
-      - uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-fuzz
       # Run every registered target. `fuzz/corpus/` is gitignored (absent on a
@@ -553,8 +553,8 @@ jobs:
       - name: scan the published image with the pinned scanner
         run: |
           set -euo pipefail
-          python3 distribution/docker/v0.14.1/scan.py --self-test
-          python3 distribution/docker/v0.14.1/scan.py --published --receipt published-scan/scan.json
+          python3 distribution/docker/v0.14.2/scan.py --self-test
+          python3 distribution/docker/v0.14.2/scan.py --published --receipt published-scan/scan.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ !cancelled() && hashFiles('published-scan/scan.json') != '' }}
         with:

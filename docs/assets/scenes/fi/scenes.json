@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Marjalaatikko valmiina lähetettäväksi",
+      "alt": "Sammalenvihreä paketti ylhäältä kuvattuna vihreällä puupöydällä: valkoisessa etiketissä on tummansininen QR-koodi vaaleanvioletilla pohjalla ja leveä viivakoodi. Ympärillä on mustikoita emalimukissa, puolukanoksia, purkki mustikkahilloa lusikan kera ja paloja näkkileipää.",
+      "dominant_color": "#71764a",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291723,
+        "sha256": "2a9102358eef9e716cf859cb49095896b67467edf6ef1b25b220da78c2fc1a7b"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24156,
+        "sha256": "9d77632a8f80754688d847ba22b7214239bdf9f069675c57503262d93c4738d5"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fi-FI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 737.4711,
+                "y": 248.91148
+              },
+              {
+                "x": 1021.63586,
+                "y": 261.06888
+              },
+              {
+                "x": 1009.0294,
+                "y": 546.15454
+              },
+              {
+                "x": 722.85846,
+                "y": 533.9436
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 354.0,
+                "y": 657.5
+              },
+              {
+                "x": 842.0,
+                "y": 657.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Konserttijuliste punaisen venevajan seinässä",
+      "alt": "Kehystetty konserttijuliste punaisella lautaseinällä lampun valossa: oranssi villainen kuu vihreiden, sinisten ja violettien villa-aaltojen keskellä, nimi Ondaluna ja suuri QR-koodi lippuja varten. Vasemmalla puulaituri lyhtyineen ja valonauhoineen tyynen veden äärellä vaaleanpunaisen iltataivaan alla.",
+      "dominant_color": "#852922",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 285153,
+        "sha256": "11a12770dd6c1c5562e20b740fb9943dd2ec984380b314af90f36a6a9333f5e1"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23988,
+        "sha256": "2cee953fa5348dd9d16c36a0a68974f0d7e2ac39b2573107ed80e0dc735d344f"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fi-FI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1018.42993,
+                "y": 548.76904
+              },
+              {
+                "x": 1369.6511,
+                "y": 549.44885
+              },
+              {
+                "x": 1367.5698,
+                "y": 898.1013
+              },
+              {
+                "x": 1018.2438,
+                "y": 898.30023
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Menukortti valoisassa keltaisessa kahvilassa",
+      "alt": "Mintunvihreä pöytäkortti, jossa on suuri tumma QR-koodi, vaalealla puupöydällä. Vieressä on koboltinsininen muki suodatinkahvia, raesokerilla koristeltu kanelipulla, valkoinen emalikannu ja kulhollinen vadelmia. Kortissa lukee ”Huomenta, kahvi on valmista!” ja ”Skannaa menu”.",
+      "dominant_color": "#d3ae58",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 243866,
+        "sha256": "10ee28e9070ff96b7bf69257cd825800ac143214e75b8aa7a8634c4935d4dee9"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24124,
+        "sha256": "e514b176e869432ab15da8c87e582e146fcd9e39166de654932379dd2ee2e7e7"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fi-FI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 166.20386,
+                "y": 321.85437
+              },
+              {
+                "x": 590.115,
+                "y": 316.30206
+              },
+              {
+                "x": 608.8456,
+                "y": 735.83246
+              },
+              {
+                "x": 179.09325,
+                "y": 762.42114
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Viisi koodia taivaansinisellä toripöydällä",
+      "alt": "Taivaansininen toripöytä ylhäältä kuvattuna: uusia perunoita, tilliä, herneitä, retiisejä, mansikoita, ruisleipää ja mustikoita viiden koodin ympärillä. Viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa, toinen viivakoodi ja Aztec-koodi 24 euron kuitissa.",
+      "dominant_color": "#5cb5e0",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 293696,
+        "sha256": "596e27c7eacc0d492414fb4c69365c9f47f6088260380f058f2c02a1cd59aea9"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24000,
+        "sha256": "2b7939b4a558b702e2b1542706ab8b185542b8fe0abcaa1da98bcb83b9f5c897"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/fi-FI",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 128.38097,
+                "y": 193.93245
+              },
+              {
+                "x": 413.39194,
+                "y": 192.32066
+              },
+              {
+                "x": 414.83795,
+                "y": 478.65814
+              },
+              {
+                "x": 129.35573,
+                "y": 477.68155
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 578.5,
+                "y": 267.5
+              },
+              {
+                "x": 1029.5,
+                "y": 267.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "LAATIKKO-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 289.85358,
+                "y": 688.8808
+              },
+              {
+                "x": 484.28787,
+                "y": 688.7035
+              },
+              {
+                "x": 484.14645,
+                "y": 883.1464
+              },
+              {
+                "x": 289.85355,
+                "y": 883.1464
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1182.5,
+                "y": 619.5
+              },
+              {
+                "x": 1415.5,
+                "y": 619.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "EUR 24,00",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1413.8479,
+                "y": 693.12976
+              },
+              {
+                "x": 1415.5652,
+                "y": 911.73334
+              },
+              {
+                "x": 1195.3132,
+                "y": 911.85156
+              },
+              {
+                "x": 1193.0677,
+                "y": 694.69025
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

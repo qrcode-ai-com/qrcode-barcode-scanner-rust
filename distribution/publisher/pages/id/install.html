@@ -1,0 +1,154 @@
+<h1>Instal barcode scanner dan pembaca QR code</h1>
+<p class="lead">Barcode scanner open source ini, yang juga membaca QR code, terpasang dengan satu perintah dan
+gratis. Pilih baris yang sesuai dengan komputer, bahasa pemrograman, atau alat Anda. Mesinnya sama di mana
+pun, dan gambar tetap berada di komputer Anda kecuali ada keterangan lain. Kalau hanya ada satu kode dan Anda
+tidak ingin memasang apa pun, buka <a href="https://qrcode-ai.com/id-ID/scan-qr-code">pemindai QR code
+online</a> atau <a href="https://qrcode-ai.com/id-ID/scan-barcode">pemindai barcode online</a>.</p>
+
+<h2 id="command-line">Baris perintah: macOS, Linux, dan Windows</h2>
+<p>Paket-paket ini memasang perintah <code>qrscan</code>. Perintah ini membaca satu gambar dan menampilkan
+laporan JSON berisi format dan teks setiap kode. Halaman yang ditautkan berbahasa Inggris.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew di macOS dan Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop di Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey di Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix dan NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux dari AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Paket Debian dan Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, dari COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage untuk semua Linux terbaru</a>Beri izin eksekusi pada file dengan <code>chmod +x</code>, lalu jalankan</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux di Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, dari kode sumber</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, sebagai modul WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Arsip untuk setiap sistem beserta checksum-nya ada di
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">halaman
+rilis</a> (bahasa Inggris).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (bahasa
+Inggris) menunjukkan versi yang saat ini tersedia di sebagian repositori itu. Dua panduan berbahasa Indonesia
+menjelaskan opsinya: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/cli">baca QR code dari terminal</a> dan
+<a href="https://qrcode-ai.com/id-ID/scan-barcode/cli">baca barcode dari terminal</a>.</p>
+
+<h3 id="first-scan">Uji hasil instalasi dengan sebuah foto</h3>
+<p>Foto yang diunduh memperlihatkan paket dengan dua kode di labelnya. Bagian akhir perintah memakai
+<code>jq</code> untuk mengambil format dan teks masing-masing saja.</p>
+<pre tabindex="0" aria-label="Perintah untuk scan foto paket, dan hasilnya"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Foto yang diunduh oleh perintah pertama.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Image kontainer</h2>
+<p>Image ini menjalankan <code>qrscan</code> di Linux AMD64 dan ARM64 tanpa perlu memasang apa pun lagi.
+Ketiga registry menyediakan image yang sama, jadi pilih yang sudah dipakai server Anda. Halamannya berbahasa
+Inggris.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>Untuk layanan yang menerima gambar lewat HTTP, pakai
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">image
+HTTP</a> (halaman bahasa Inggris). <a href="https://qrcode-ai.com/id-ID/scan-qr-code/docker">Panduan Docker
+berbahasa Indonesia</a> menunjukkan cara memasang folder dan membaca laporannya.</p>
+
+<h2 id="libraries">Pustaka untuk kode Anda</h2>
+<p>Setiap pustaka berisi mesin pemindai, atau memanggilnya di komputer yang sama. Aplikasi Anda membaca gambar
+tanpa memanggil server. Halaman registry-nya berbahasa Inggris.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript di browser</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno dari JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift untuk iOS dan macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin untuk Android dari JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# dan .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Paket Go dan PHP memanggil perintah <code>qrscan</code>, jadi pasang perintah itu lebih dulu. Halaman web
+bisa memuat paket browser tanpa proses build dari
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+atau <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>
+(bahasa Inggris).</p>
+
+<h2 id="agents">Agen AI</h2>
+<p>Dengan server MCP atau skill, asisten AI membaca kode dari gambar yang tersimpan di komputer Anda. Halaman
+yang ditautkan berbahasa Inggris.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">Server MCP</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Skill untuk agen coding apa pun</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Skill dari Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Ekstensi Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Aplikasi, editor, dan otomatisasi</h2>
+<p>Versi-versi ini dipasang dari toko masing-masing alat. <a href="/id/#integrations">Halaman beranda</a>
+menjelaskan semuanya dan menyebutkan mana yang masih ditinjau.</p>
+<ul>
+<li>Browser: <a href="https://addons.mozilla.org/id/firefox/addon/qr-code-barcode-scanner/">ekstensi
+Firefox</a> (halaman toko dalam bahasa Inggris)</li>
+<li>Situs web: <a href="https://id.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">plugin WordPress</a>
+(deskripsi dalam bahasa Inggris) dan
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">modul Joomla</a></li>
+<li>Editor atau notebook, dalam bahasa Inggris:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a>, dan
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Otomatisasi, dalam bahasa Inggris:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Gambar buatan AI, dalam bahasa Inggris:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">node ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Coba dulu sebelum memasang</h2>
+<ul>
+<li>Di browser: <a {{demo}}>demo mesin pemindai</a>{{demo.note}} dan kode sumbernya yang terbuka di
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+(bahasa Inggris)</li>
+<li>Di notebook:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a>, atau
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(bahasa Inggris)</li>
+<li>Di halaman yang sudah di-hosting:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (bahasa Inggris)
+atau <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=id" hreflang="id">Streamlit</a></li>
+</ul>
+<p>Untuk membuat kode uji, <a href="https://qrcode-ai.com/id-ID/buat-qr-code">buat QR code</a> atau
+<a href="https://qrcode-ai.com/id-ID/generator-barcode-batang">buat kode batang</a>, simpan teks yang Anda
+ketik, lalu bandingkan dengan hasil scan. Untuk kode yang sudah tercetak, aplikasi gratis
+<a href="https://qrcode-ai.com/id-ID/scan-qr-code/app">untuk QR code</a> dan
+<a href="https://qrcode-ai.com/id-ID/scan-barcode/app">untuk barcode</a> berjalan di iPhone dan Android.
+Panduan lain menunjukkan cara memakai pemindai di alat kerja Anda, untuk
+<a href="https://qrcode-ai.com/id-ID/scan-qr-code/integrations">QR code</a> dan untuk
+<a href="https://qrcode-ai.com/id-ID/scan-barcode/integrations">barcode</a>.</p>
+
+<h2 id="problems">Jika instalasi gagal</h2>
+<ul>
+<li><strong>Perintah tidak ditemukan:</strong> buka terminal baru supaya PATH dibaca ulang.</li>
+<li><strong>macOS memblokir arsip yang diunduh:</strong> cocokkan <span class="whole">SHA-256</span> dengan
+yang ada di halaman rilis, lalu jalankan <code>xattr -d com.apple.quarantine qrscan</code> di foldernya.
+Dengan Homebrew, langkah ini tidak perlu.</li>
+<li><strong>Termux tidak menemukan paketnya:</strong> jalankan dulu <code>pkg install tur-repo</code>.</li>
+<li><strong>Go atau PHP tidak menemukan <code>qrscan</code>:</strong> pasang salah satu
+<a href="#command-line">paket baris perintah</a>.</li>
+<li><strong>Tidak ada kode yang ditemukan:</strong> coba foto paket di atas, lalu baca
+<a href="/id/cara-scan-qr-code/#scan-tips">tips scan</a>.</li>
+</ul>
+<p>Untuk hal lain, <a href="/id/cara-scan-qr-code/#issues">ajukan pertanyaan atau laporkan masalahnya</a>.</p>

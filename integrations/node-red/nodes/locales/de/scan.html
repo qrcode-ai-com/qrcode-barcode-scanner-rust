@@ -1,0 +1,60 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>Liest QR-Codes und Barcodes in einem Bild, auf diesem Rechner, mit der Engine von QR Code &amp; Barcode
+    Scanner.</p>
+
+  <h3>Eingangsdaten</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">buffer | string</span></dt>
+    <dd>Die Bytes des kodierten Bildes (PNG, JPEG, WebP oder GIF) oder der Pfad einer Bilddatei. Ein relativer Pfad
+      beginnt im Arbeitsverzeichnis von Node-RED. Höchstens 8 MiB und 4096 Pixel pro Seite.</dd>
+    <dt class="optional">profile <span class="property-type">string</span></dt>
+    <dd>Ersetzt das eingestellte Profil: <code>fast</code>, <code>frame</code> oder <code>full</code>.</dd>
+    <dt class="optional">budgetMs <span class="property-type">number</span></dt>
+    <dd>Wie lange dieses Bild dauern darf, von 0 bis 60000 Millisekunden. Standard ist 60000. 0 hebt das Limit auf:
+      Verwenden Sie das nur für vertrauenswürdige Bilder.</dd>
+  </dl>
+
+  <h3>Ausgangsdaten</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">object</span></dt>
+    <dd>Der vollständige Bericht des Scanners, unverändert: Erkennungen, Bewertungen, Hinweise, Ablauf und
+      Versionen.</dd>
+    <dt>texts <span class="property-type">array</span></dt>
+    <dd>Die dekodierten Texte, einer pro Code, in der Reihenfolge des Berichts. Ein Bild ohne Code ergibt ein leeres
+      Array.</dd>
+    <dt>codes <span class="property-type">array</span></dt>
+    <dd>Ein Objekt pro Code: <code>symbology</code>, <code>text</code>, die exakten Bytes in Base64 als
+      <code>raw</code>, <code>charset</code> und der ausgewertete <code>payload</code>.</dd>
+    <dt class="optional">scanWarning <span class="property-type">string</span></dt>
+    <dd>Nur vorhanden, wenn das Zeitlimit den Scan vorzeitig beendet hat: Ein Code kann fehlen. Scannen Sie ein
+      kleineres Bild oder geben Sie dem Scan mehr Zeit. Der Status ist dann gelb.</dd>
+  </dl>
+
+  <h3>Details</h3>
+  <p>Die Engine läuft in einem eigenen Thread, sodass ein langer Scan die anderen Flows nicht blockiert. Dekodierte
+    Inhalte sind nicht vertrauenswürdig: Der Node öffnet nie einen dekodierten Link. Ein beschädigtes Bild, eine
+    fehlende Datei oder eine Eingabe über den Grenzwerten löst einen Fehler aus, den ein catch-Node empfängt, mit
+    einem Code wie <code>QRS-001</code> oder <code>QRSCAN_INPUT_LIMIT</code>. Ein Bild, das den Scanner mehr als 10
+    Sekunden über sein Zeitlimit hinaus beschäftigt, wird mit <code>QRSCAN_TIMEOUT</code> abgebrochen, und das nächste
+    Bild wird wie gewohnt gelesen.</p>
+  <p>Das Profil <code>fast</code>, der Standard, dekodiert und liefert eine reduzierte QR-Bewertung. Das Profil
+    <code>frame</code> dekodiert ohne Bewertung und lässt <code>payload.score</code> auf null. Mit <code>full</code>
+    messen Sie, wie gut sich ein QR-Code scannen lässt. Ein Node, der vor Version 0.1.2 gespeichert wurde, behält das
+    Profil, das in seinem Flow steht.</p>
+
+  <h3>Referenzen</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">README und Beispiel-Flow (auf Englisch)</a></li>
+    <li><a href="https://qrcode-ai.com/de-DE/qr-code-scanner/integrations">Anleitungen zum QR-Code-Scanner</a></li>
+    <li><a href="https://qrcode-ai.com/de-DE/barcode-scanner/integrations">Anleitungen zum Barcode-Scanner</a></li>
+  </ul>
+  <p>Um einen Flow mit einem bekannten Wert zu testen, erstellen Sie ein Bild mit dem
+    <a href="https://qrcode-ai.com/de-DE/qr-code-generator">QR-Code-Generator</a> oder dem
+    <a href="https://qrcode-ai.com/de-DE/barcode-generator">Barcode-Generator</a>. Findet der Node keinen Code, öffnen
+    Sie dasselbe Bild im <a href="https://qrcode-ai.com/de-DE/qr-code-scanner">QR-Code-Scanner</a> oder
+    <a href="https://qrcode-ai.com/de-DE/barcode-scanner">Barcode-Scanner</a> online, oder lesen Sie den Druck mit der
+    <a href="https://qrcode-ai.com/de-DE/qr-code-scanner/app">QR-Code-Scanner-App</a> oder der
+    <a href="https://qrcode-ai.com/de-DE/barcode-scanner/app">Barcode-Scanner-App</a>. Der Node und diese Werkzeuge
+    stammen von <a href="https://qrcode-ai.com/de-DE">QR Code AI</a>.</p>
+</script>

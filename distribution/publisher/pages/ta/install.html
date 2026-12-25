@@ -1,0 +1,167 @@
+<h1>QR குறியீடு மற்றும் பார்கோடு ஸ்கேனரை நிறுவுதல்</h1>
+<p class="lead">இந்தத் திறந்த மூல QR குறியீடு, பார்கோடு ஸ்கேனரை ஒரே கட்டளையில் நிறுவலாம், இது இலவசம். உங்கள்
+கணினி, நிரல் மொழி அல்லது கருவிக்கான வரியைத் தேர்ந்தெடுங்கள். எல்லா இடத்திலும் ஒரே இயந்திரம். வேறுவிதமாகச்
+சொல்லாவிட்டால் படங்கள் உங்கள் கணினியிலேயே இருக்கும். ஒரே ஒரு குறியீடுதானா, எதையும் நிறுவ விருப்பமில்லையா?
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D">இணையத்தில்
+QR குறியீடு ஸ்கேனர்</a> அல்லது
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D">இணையத்தில்
+பார்கோடு ஸ்கேனர்</a> பக்கத்தைத் திறக்கவும்.</p>
+
+<h2 id="command-line">macOS, Linux, Windows க்கான கட்டளை வரி</h2>
+<p>இந்தத் தொகுப்புகள் <code>qrscan</code> கட்டளையை நிறுவுகின்றன. அது ஒரு படத்தைப் படித்து, ஒவ்வொரு
+குறியீட்டின் வகை, உரையுடன் JSON அறிக்கையைத் தரும். இணைக்கப்பட்ட பக்கங்கள் ஆங்கிலத்தில் உள்ளன.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">macOS, Linux க்கான Homebrew</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Windows க்கான Scoop</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Windows க்கான Chocolatey</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix, NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, AUR இலிருந்து</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Debian, Ubuntu தொகுப்பு</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, COPR இலிருந்து</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, எல்லாப் புதிய Linux க்கும்</a><code>chmod +x</code> மூலம் கோப்பை இயக்கக்கூடியதாக மாற்றி, பிறகு இயக்குங்கள்</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Android க்கான Termux</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, மூல நிரலிலிருந்து</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, WebAssembly தொகுதியாக</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>ஒவ்வொரு இயங்குதளத்துக்கும் உரிய தொகுப்புகளும் சரிபார்ப்புத் தொகைகளும்
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">வெளியீடுகள்
+பக்கத்தில்</a> (ஆங்கிலத்தில்) உள்ளன. மேலே உள்ள சில களஞ்சியங்கள் இப்போது எந்தப் பதிப்பைத் தருகின்றன என்பதை
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>
+(ஆங்கிலத்தில்) காட்டுகிறது. தமிழில் உள்ள இரண்டு வழிகாட்டிகள் விருப்பங்களை விளக்குகின்றன:
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/cli">கட்டளை
+வரியில் QR குறியீடுகளைப் படித்தல்</a>,
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/cli">கட்டளை
+வரியில் பார்கோடுகளைப் படித்தல்</a>.</p>
+
+<h3 id="first-scan">ஒரு படத்தில் நிறுவலைச் சோதியுங்கள்</h3>
+<p>நீங்கள் பதிவிறக்கும் படத்தில், லேபிளில் இரண்டு குறியீடுகள் உள்ள ஒரு பார்சல் இருக்கும். கட்டளையின் இறுதியில்
+உள்ள <code>jq</code> பகுதி ஒவ்வொரு குறியீட்டின் வகையையும் உரையையும் மட்டும் வைத்துக்கொள்ளும்.</p>
+<pre tabindex="0" aria-label="பார்சல் படத்தைப் படிக்கும் கட்டளைகளும் அவற்றின் முடிவும்"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>முதல் கட்டளை பதிவிறக்கும் படம்.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">கண்டெய்னர் இமேஜ்கள்</h2>
+<p>வேறு எதையும் நிறுவாமல் Linux AMD64, ARM64 இல் <code>qrscan</code> ஐ இந்தக் கண்டெய்னர் இமேஜ் இயக்கும்.
+மூன்று முகவரிகளிலும் ஒரே இமேஜ்தான், உங்கள் சேவையகங்கள் ஏற்கெனவே பயன்படுத்தும் ரெஜிஸ்ட்ரியைத் தேர்ந்தெடுங்கள்.
+பக்கங்கள் ஆங்கிலத்தில் உள்ளன.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>HTTP மூலம் படங்களைப் பெற
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP
+இமேஜைப்</a> (பக்கம் ஆங்கிலத்தில்) பயன்படுத்துங்கள். கோப்புறையை இணைப்பது, அறிக்கையைப் படிப்பது எப்படி என்று
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/docker">தமிழில்
+உள்ள Docker வழிகாட்டி</a> காட்டுகிறது.</p>
+
+<h2 id="libraries">உங்கள் நிரலுக்கான நூலகங்கள்</h2>
+<p>ஒவ்வொரு நூலகமும் இயந்திரத்தைக் கொண்டிருக்கும் அல்லது அதே கணினியில் அதை அழைக்கும். அதனால் உங்கள் செயலி
+சேவையகம் இல்லாமல் படங்களைப் படிக்கும். தொகுப்புகளின் பக்கங்கள் ஆங்கிலத்தில் உள்ளன.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">உலாவியில் JavaScript</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, JSR இலிருந்து</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">iOS, macOS க்கான Swift</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Android க்கான Kotlin, JitPack இலிருந்து</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C#, .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Go, PHP தொகுப்புகள் <code>qrscan</code> கட்டளையை அழைக்கின்றன, எனவே முதலில் அதை நிறுவுங்கள். ஒரு இணையப்
+பக்கம் உலாவித் தொகுப்பை
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+அல்லது
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>
+தளத்திலிருந்து பில்டு இல்லாமல் ஏற்றலாம் (ஆங்கிலத்தில்).</p>
+
+<h2 id="agents">AI ஏஜென்ட்டுகள்</h2>
+<p>MCP சேவையகம் அல்லது திறன் (skill) இருந்தால், உங்கள் கணினியில் உள்ள படங்களின் குறியீடுகளை AI உதவியாளர்
+படிக்கும். இணைக்கப்பட்ட பக்கங்கள் ஆங்கிலத்தில் உள்ளன.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP சேவையகம்</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">எல்லா நிரலாக்க ஏஜென்ட்டுகளுக்கும் திறன்</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">திறன், Tessl இலிருந்து</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Gemini CLI நீட்டிப்பு</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">செயலிகள், திருத்திகள், தானியக்கம்</h2>
+<p>இந்தப் பதிப்புகளை அந்தந்தக் கருவியின் கடையிலிருந்து நிறுவலாம். <a href="/ta/#integrations">முகப்புப்
+பக்கம்</a> ஒவ்வொன்றையும் விளக்குகிறது, எவை இன்னும் பரிசீலனையில் உள்ளன என்பதையும் காட்டுகிறது.</p>
+<ul>
+<li>உலாவி:
+<a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Firefox
+நீட்டிப்பு</a> (கடைப் பக்கம் ஆங்கிலத்தில்)</li>
+<li>இணையதளம்: <a href="https://ta.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress
+செருகுநிரல்</a> (விளக்கம் ஆங்கிலத்தில்),
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla தொகுதி</a></li>
+<li>திருத்தி அல்லது நோட்புக், ஆங்கிலத்தில்:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a>,
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>தானியக்கம், ஆங்கிலத்தில்:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>AI படங்கள், ஆங்கிலத்தில்:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">ComfyUI நோடுகள்</a></li>
+</ul>
+
+<h2 id="try">நிறுவும் முன் முயன்று பாருங்கள்</h2>
+<ul>
+<li>உலாவியில்: <a {{demo}}>படிக்கும் இயந்திரத்தின் டெமோ</a>{{demo.note}}, அதன் நிரல்
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+தளத்தில் (ஆங்கிலத்தில்)</li>
+<li>நோட்புக்கில்:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> அல்லது
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(ஆங்கிலத்தில்)</li>
+<li>தயாராக உள்ள பக்கத்தில்:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (ஆங்கிலத்தில்)
+அல்லது <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=ta" hreflang="ta">Streamlit</a></li>
+</ul>
+<p>சோதிக்க ஒரு குறியீடு வேண்டுமா? <a href="https://qrcode-ai.com/ta-IN/qr-code-generator">ஒரு QR
+குறியீட்டை</a> அல்லது
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%9C%E0%AF%86%E0%AE%A9%E0%AE%B0%E0%AF%87%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B0%E0%AF%8D">ஒரு
+பார்கோடை</a> உருவாக்குங்கள், தட்டச்சு செய்த உரையை வைத்திருந்து முடிவுடன் ஒப்பிடுங்கள். ஏற்கெனவே அச்சிட்ட
+குறியீட்டுக்கு iPhone, Android இல் இலவசச் செயலிகள் உள்ளன:
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app">QR
+குறியீட்டுக்கு</a>,
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app">பார்கோடுக்கு</a>.
+உங்கள் கருவிகளில் ரீடரைக் காட்டும் மற்ற வழிகாட்டிகள்:
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations">QR
+குறியீடுகளுடன்</a>,
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations">பார்கோடுகளுடன்</a>.</p>
+
+<h2 id="problems">நிறுவ முடியாவிட்டால்</h2>
+<ul>
+<li><strong>கட்டளை கிடைக்கவில்லை:</strong> PATH மீண்டும் ஏற்றப்பட, புதிய டெர்மினலைத் திறக்கவும்.</li>
+<li><strong>பதிவிறக்கிய கோப்பை macOS தடுக்கிறது:</strong> அதன் <span class="whole">SHA-256</span> மதிப்பை
+வெளியீடுகள் பக்கத்தில் உள்ள மதிப்புடன் ஒப்பிட்டு, பிறகு அந்தக் கோப்புறையில் <code>xattr -d
+com.apple.quarantine qrscan</code> இயக்கவும். Homebrew பயன்படுத்தினால் இது தேவையில்லை.</li>
+<li><strong>Termux தொகுப்பைக் கண்டுபிடிக்கவில்லை:</strong> முதலில் <code>pkg install tur-repo</code>
+இயக்கவும்.</li>
+<li><strong>Go அல்லது PHP <code>qrscan</code> ஐக் கண்டுபிடிக்கவில்லை:</strong> <a href="#command-line">கட்டளை
+வரித் தொகுப்புகளில்</a> ஒன்றை நிறுவவும்.</li>
+<li><strong>குறியீடு எதுவும் கிடைக்கவில்லை:</strong> மேலே உள்ள பார்சல் படத்தை முயன்று பார்த்து, பிறகு
+<a href="/ta/padathil-qr-code-scan/#scan-tips">ஸ்கேன் குறிப்புகளைப்</a> படிக்கவும்.</li>
+</ul>
+<p>மற்ற எதற்கும் <a href="/ta/padathil-qr-code-scan/#issues">ஒரு கேள்வி கேளுங்கள் அல்லது சிக்கலைத்
+தெரிவியுங்கள்</a>.</p>

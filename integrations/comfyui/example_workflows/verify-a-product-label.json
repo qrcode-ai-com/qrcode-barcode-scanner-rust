@@ -86,7 +86,7 @@
       "properties": {
         "Node name for S&R": "QRCodeAIScanCodes",
         "cnr_id": "qrcode-barcode-scanner-nodes",
-        "ver": "0.1.6"
+        "ver": "0.1.8"
       },
       "widgets_values": [
         "fast",

@@ -1,0 +1,1077 @@
+{
+  "en": {
+    "parcel": {
+      "host": "agrumo.example",
+      "path": "/orders/4827",
+      "brand": "Agrumo",
+      "links": ["Boxes", "Orchard"],
+      "basket": "Basket 1",
+      "title": "Winter lemons, 4 kg",
+      "order": "Order 4827, packed today",
+      "follow": "Follow my parcel",
+      "steps": ["Packed", "On its way", "At your door"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["Line-up", "Tickets", "Getting there"]
+    },
+    "cafe": {
+      "host": "terra.example",
+      "path": "/menu",
+      "brand": "Terra",
+      "links": ["Menu", "Our tables", "Opening hours"]
+    }
+  },
+  "fr": {
+    "parcel": {
+      "host": "vergelune.example",
+      "path": "/commandes/4827",
+      "brand": "Vergelune",
+      "links": ["Cagettes", "Le verger"],
+      "basket": "Panier 1",
+      "title": "Poires et noix, 3 kg",
+      "order": "Commande 4827, emballée ce matin",
+      "follow": "Suivre mon colis",
+      "steps": ["Emballé", "En chemin", "Livré"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-aout",
+      "brand": "Ondaluna",
+      "links": ["Programme", "Billetterie", "Venir"]
+    },
+    "cafe": {
+      "host": "matinelle.example",
+      "path": "/carte",
+      "brand": "Matinelle",
+      "links": ["La carte", "Réserver", "Horaires"]
+    }
+  },
+  "de": {
+    "parcel": {
+      "host": "blauobst.example",
+      "path": "/bestellungen/4827",
+      "brand": "Blauobst",
+      "links": ["Kisten", "Obsthain"],
+      "basket": "Warenkorb 1",
+      "title": "Zwetschgen & Honig, 3 kg",
+      "order": "Bestellung 4827, heute gepackt",
+      "follow": "Paket verfolgen",
+      "steps": ["Verpackt", "Unterwegs", "Zugestellt"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["Programm", "Tickets", "Anfahrt"]
+    },
+    "cafe": {
+      "host": "fruehgold.example",
+      "path": "/speisekarte",
+      "brand": "Frühgold",
+      "links": ["Speisekarte", "Reservieren", "Öffnungszeiten"]
+    }
+  },
+  "es": {
+    "parcel": {
+      "host": "mandalmo.example",
+      "path": "/pedidos/4827",
+      "brand": "Mandalmo",
+      "links": ["Cajas", "El huerto"],
+      "basket": "Cesta 1",
+      "title": "Caja de mandarinas, 3 kg",
+      "order": "Pedido 4827, preparado hoy",
+      "follow": "Seguir mi pedido",
+      "steps": ["Preparado", "En camino", "Entregado"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agosto",
+      "brand": "Ondaluna",
+      "links": ["Cartel", "Entradas", "Cómo llegar"]
+    },
+    "cafe": {
+      "host": "almagre.example",
+      "path": "/carta",
+      "brand": "Almagre",
+      "links": ["La carta", "Reservas", "Horario"]
+    }
+  },
+  "pt_BR": {
+    "parcel": {
+      "host": "quintalim.example",
+      "path": "/pedidos/4827",
+      "brand": "Quintalim",
+      "links": ["Caixas", "O sítio"],
+      "basket": "Carrinho 1",
+      "title": "Café, caju e goiaba, 3 kg",
+      "order": "Pedido 4827, embalado hoje",
+      "follow": "Rastrear pedido",
+      "steps": ["Embalado", "A caminho", "Entregue"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/16-janeiro",
+      "brand": "Ondaluna",
+      "links": ["Atrações", "Ingressos", "Como chegar"]
+    },
+    "cafe": {
+      "host": "manhazinha.example",
+      "path": "/cardapio",
+      "brand": "Manhãzinha",
+      "links": ["Cardápio", "Reservas", "Horários"]
+    }
+  },
+  "it": {
+    "parcel": {
+      "host": "bergolivo.example",
+      "path": "/ordini/4827",
+      "brand": "Bergolivo",
+      "links": ["Cassette", "Il podere"],
+      "basket": "Carrello 1",
+      "title": "Bergamotti e olive, 3 kg",
+      "order": "Ordine 4827, confezionato oggi",
+      "follow": "Segui il pacco",
+      "steps": ["Confezionato", "In viaggio", "Consegnato"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agosto",
+      "brand": "Ondaluna",
+      "links": ["Programma", "Biglietti", "Come arrivare"]
+    },
+    "cafe": {
+      "host": "terra.example",
+      "path": "/menu",
+      "brand": "Terra",
+      "links": ["Menù", "Prenota", "Orari"]
+    }
+  },
+  "ja": {
+    "parcel": {
+      "host": "yuzuakari.example",
+      "path": "/注文/4827",
+      "brand": "柚灯舎",
+      "links": ["柚子箱", "農園だより"],
+      "basket": "カート 1",
+      "title": "柚子と煎茶 2kg",
+      "order": "ご注文番号 4827、本日箱詰め",
+      "follow": "配送状況を見る",
+      "steps": ["箱詰め済み", "配送中", "お届け済み"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/8月14日",
+      "brand": "Ondaluna",
+      "links": ["出演者", "チケット", "アクセス"]
+    },
+    "cafe": {
+      "host": "asairo.example",
+      "path": "/メニュー",
+      "brand": "朝いろ珈琲",
+      "links": ["メニュー", "ご予約", "営業時間"]
+    }
+  },
+  "nl": {
+    "parcel": {
+      "host": "blauwgaard.example",
+      "path": "/bestellingen/4827",
+      "brand": "Blauwgaard",
+      "links": ["Kisten", "De boomgaard"],
+      "basket": "Winkelmand 1",
+      "title": "Pruimen en honing, 3 kg",
+      "order": "Bestelling 4827, vandaag ingepakt",
+      "follow": "Volg mijn pakket",
+      "steps": ["Ingepakt", "Onderweg", "Bezorgd"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-augustus",
+      "brand": "Ondaluna",
+      "links": ["Programma", "Kaarten", "Route"]
+    },
+    "cafe": {
+      "host": "kopjelicht.example",
+      "path": "/menukaart",
+      "brand": "Kopjelicht",
+      "links": ["Menukaart", "Reserveren", "Openingstijden"]
+    }
+  },
+  "pl": {
+    "parcel": {
+      "host": "miodosad.example",
+      "path": "/zamowienia/4827",
+      "brand": "Miodosad",
+      "links": ["Skrzynki", "Nasz sad"],
+      "basket": "Koszyk 1",
+      "title": "Śliwki i miód, 3 kg",
+      "order": "Zamówienie 4827, spakowane dziś",
+      "follow": "Śledź paczkę",
+      "steps": ["Spakowane", "W drodze", "Doręczone"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-sierpnia",
+      "brand": "Ondaluna",
+      "links": ["Program", "Bilety", "Dojazd"]
+    },
+    "cafe": {
+      "host": "kawoswit.example",
+      "path": "/menu",
+      "brand": "Kawoświt",
+      "links": ["Menu", "Rezerwacja", "Godziny otwarcia"]
+    }
+  },
+  "sv": {
+    "parcel": {
+      "host": "plommonlund.example",
+      "path": "/ordrar/4827",
+      "brand": "Plommonlund",
+      "links": ["Lådor", "Vår lund"],
+      "basket": "Varukorg 1",
+      "title": "Plommon och honung, 3 kg",
+      "order": "Order 4827, packad i dag",
+      "follow": "Spåra paketet",
+      "steps": ["Packat", "På väg", "Levererat"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-augusti",
+      "brand": "Ondaluna",
+      "links": ["Program", "Biljetter", "Hitta hit"]
+    },
+    "cafe": {
+      "host": "gryningskoppen.example",
+      "path": "/meny",
+      "brand": "Gryningskoppen",
+      "links": ["Meny", "Boka bord", "Öppettider"]
+    }
+  },
+  "tr": {
+    "parcel": {
+      "host": "gunesdali.example",
+      "path": "/siparisler/4827",
+      "brand": "Güneşdalı",
+      "links": ["Kasalar", "Bahçemiz"],
+      "basket": "Sepet 1",
+      "title": "Mandalina ve badem, 3 kg",
+      "order": "Sipariş 4827, bugün paketlendi",
+      "follow": "Kargomu takip et",
+      "steps": ["Paketlendi", "Yolda", "Teslim edildi"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agustos",
+      "brand": "Ondaluna",
+      "links": ["Program", "Biletler", "Ulaşım"]
+    },
+    "cafe": {
+      "host": "kiyidem.example",
+      "path": "/menu",
+      "brand": "Kıyıdem",
+      "links": ["Menü", "Rezervasyon", "Çalışma saatleri"]
+    }
+  },
+  "id": {
+    "parcel": {
+      "host": "rambumanis.example",
+      "path": "/pesanan/4827",
+      "brand": "Rambumanis",
+      "links": ["Paket buah", "Kebun kami"],
+      "basket": "Keranjang 1",
+      "title": "Rambutan dan manggis, 3 kg",
+      "order": "Pesanan 4827, dikemas hari ini",
+      "follow": "Lacak paket",
+      "steps": ["Dikemas", "Dalam perjalanan", "Tiba di tujuan"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agustus",
+      "brand": "Ondaluna",
+      "links": ["Pengisi acara", "Tiket", "Lokasi"]
+    },
+    "cafe": {
+      "host": "rindangan.example",
+      "path": "/menu",
+      "brand": "Rindangan",
+      "links": ["Menu", "Reservasi", "Jam buka"]
+    }
+  },
+  "vi": {
+    "parcel": {
+      "host": "traimua.example",
+      "path": "/don-hang/4827",
+      "brand": "Trái Mưa",
+      "links": ["Thùng trái cây", "Nhà vườn"],
+      "basket": "Giỏ hàng 1",
+      "title": "Chôm chôm, măng cụt, 3 kg",
+      "order": "Đơn hàng 4827, đóng gói hôm nay",
+      "follow": "Theo dõi đơn hàng",
+      "steps": ["Đã đóng gói", "Đang giao", "Đã giao"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-thang-8",
+      "brand": "Ondaluna",
+      "links": ["Chương trình", "Vé", "Đường đi"]
+    },
+    "cafe": {
+      "host": "vuonsom.example",
+      "path": "/thuc-don",
+      "brand": "Vườn Sớm",
+      "links": ["Thực đơn", "Đặt bàn", "Giờ mở cửa"]
+    }
+  },
+  "th": {
+    "parcel": {
+      "host": "suanfonchum.example",
+      "path": "/orders/4827",
+      "brand": "สวนฝนฉ่ำ",
+      "links": ["กล่องผลไม้", "สวนของเรา"],
+      "basket": "ตะกร้า 1",
+      "title": "เงาะและมังคุด 3 กก.",
+      "order": "คำสั่งซื้อ 4827 แพ็กวันนี้",
+      "follow": "ติดตามพัสดุ",
+      "steps": ["แพ็กแล้ว", "กำลังจัดส่ง", "จัดส่งสำเร็จ"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["ศิลปิน", "บัตร", "การเดินทาง"]
+    },
+    "cafe": {
+      "host": "suanrung.example",
+      "path": "/menu",
+      "brand": "สวนรุ่ง",
+      "links": ["เมนู", "จองโต๊ะ", "เวลาเปิดร้าน"]
+    }
+  },
+  "ko": {
+    "parcel": {
+      "host": "gambitteul.example",
+      "path": "/orders/4827",
+      "brand": "감빛뜰",
+      "links": ["과일 상자", "농원 소개"],
+      "basket": "장바구니 1",
+      "title": "단감과 홍차, 3kg",
+      "order": "주문 4827, 오늘 포장",
+      "follow": "배송 조회",
+      "steps": ["포장 완료", "배송 중", "배송 완료"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/0814",
+      "brand": "Ondaluna",
+      "links": ["출연진", "티켓", "오시는 길"]
+    },
+    "cafe": {
+      "host": "haneulchat.example",
+      "path": "/menu",
+      "brand": "하늘찻결",
+      "links": ["메뉴", "예약", "영업시간"]
+    }
+  },
+  "zh_TW": {
+    "parcel": {
+      "host": "shinuan.example",
+      "path": "/orders/4827",
+      "brand": "柿暖",
+      "links": ["水果箱", "我們的果園"],
+      "basket": "購物車 1",
+      "title": "甜柿與紅茶，3 公斤",
+      "order": "訂單 4827，今日包裝",
+      "follow": "查詢配送進度",
+      "steps": ["已包裝", "配送中", "已送達"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/0814",
+      "brand": "Ondaluna",
+      "links": ["演出陣容", "購票", "交通資訊"]
+    },
+    "cafe": {
+      "host": "tianqing.example",
+      "path": "/menu",
+      "brand": "天青小茶",
+      "links": ["菜單", "訂位", "營業時間"]
+    }
+  },
+  "zh_CN": {
+    "parcel": {
+      "host": "qiushili.example",
+      "path": "/orders/4827",
+      "brand": "秋柿里",
+      "links": ["水果礼盒", "我们的果园"],
+      "basket": "购物车 1",
+      "title": "甜柿和红茶，3公斤",
+      "order": "订单 4827，今日打包",
+      "follow": "查看物流",
+      "steps": ["已打包", "配送中", "已送达"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/0814",
+      "brand": "Ondaluna",
+      "links": ["演出阵容", "购票", "交通指南"]
+    },
+    "cafe": {
+      "host": "tianqing.example",
+      "path": "/menu",
+      "brand": "天青小茶",
+      "links": ["菜单", "订座", "营业时间"]
+    }
+  },
+  "ru": {
+    "parcel": {
+      "host": "medosliv.example",
+      "path": "/zakazy/4827",
+      "brand": "Медослив",
+      "links": ["Наборы", "Наш сад"],
+      "basket": "Корзина 1",
+      "title": "Сливы и мёд, 3 кг",
+      "order": "Заказ 4827, собран сегодня",
+      "follow": "Отследить посылку",
+      "steps": ["Собран", "В пути", "Доставлен"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-avgusta",
+      "brand": "Ондалуна",
+      "links": ["Программа", "Билеты", "Как добраться"]
+    },
+    "cafe": {
+      "host": "sineutro.example",
+      "path": "/menu",
+      "brand": "Синеутро",
+      "links": ["Меню", "Забронировать", "Часы работы"]
+    }
+  },
+  "ar": {
+    "parcel": {
+      "host": "wardat-alnakhil.example",
+      "path": "/orders/4827",
+      "brand": "وردة النخيل",
+      "links": ["الصناديق", "مزرعتنا"],
+      "basket": "السلة 1",
+      "title": "تمر وماء ورد، 3 كجم",
+      "order": "الطلب 4827، عُبّئ اليوم",
+      "follow": "تتبّع الشحنة",
+      "steps": ["تم التغليف", "في الطريق", "تم التسليم"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/16-january",
+      "brand": "أوندالونا",
+      "links": ["البرنامج", "التذاكر", "الوصول"]
+    },
+    "cafe": {
+      "host": "zill-almarsa.example",
+      "path": "/menu",
+      "brand": "ظل المرسى",
+      "links": ["القائمة", "الحجز", "ساعات العمل"]
+    }
+  },
+  "hu": {
+    "parcel": {
+      "host": "barackszel.example",
+      "path": "/rendelesek/4827",
+      "brand": "Barackszél",
+      "links": ["Ládák", "A gyümölcsös"],
+      "basket": "Kosár 1",
+      "title": "Sárgabarack és levendula, 3 kg",
+      "order": "4827-es rendelés, ma csomagolva",
+      "follow": "Csomag követése",
+      "steps": ["Becsomagolva", "Úton", "Kézbesítve"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/augusztus-14",
+      "brand": "Ondaluna",
+      "links": ["Program", "Jegyek", "Megközelítés"]
+    },
+    "cafe": {
+      "host": "cseszefeny.example",
+      "path": "/etlap",
+      "brand": "Csészefény",
+      "links": ["Étlap", "Asztalfoglalás", "Nyitvatartás"]
+    }
+  },
+  "uk": {
+    "parcel": {
+      "host": "medohai.example",
+      "path": "/zamovlennia/4827",
+      "brand": "Медогай",
+      "links": ["Набори", "Наша пасіка"],
+      "basket": "Кошик 1",
+      "title": "Мед і волоські горіхи, 2 кг",
+      "order": "Замовлення 4827, запаковано сьогодні",
+      "follow": "Відстежити посилку",
+      "steps": ["Запаковано", "У дорозі", "Доставлено"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-serpnia",
+      "brand": "Ондалуна",
+      "links": ["Програма", "Квитки", "Як дістатися"]
+    },
+    "cafe": {
+      "host": "vyshneranok.example",
+      "path": "/menu",
+      "brand": "Вишнеранок",
+      "links": ["Меню", "Забронювати", "Години роботи"]
+    }
+  },
+  "he": {
+    "parcel": {
+      "host": "shkedrina.example",
+      "path": "/orders/4827",
+      "brand": "שקדרינה",
+      "links": ["ארגזים", "הפרדס שלנו"],
+      "basket": "סל 1",
+      "title": "קלמנטינות ושקדים, 4 ק״ג",
+      "order": "הזמנה 4827, נארזה היום",
+      "follow": "מעקב אחר המשלוח",
+      "steps": ["נארז", "בדרך", "נמסר"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/12-august",
+      "brand": "אונדלונה",
+      "links": ["תוכנית", "כרטיסים", "דרכי הגעה"]
+    },
+    "cafe": {
+      "host": "gal-venana.example",
+      "path": "/menu",
+      "brand": "גל ונענע",
+      "links": ["תפריט", "הזמנת שולחן", "שעות פתיחה"]
+    }
+  },
+  "ro": {
+    "parcel": {
+      "host": "stupinuc.example",
+      "path": "/comenzi/4827",
+      "brand": "Stupinuc",
+      "links": ["Cutii", "Stupina"],
+      "basket": "Coș 1",
+      "title": "Miere și nuci, 2 kg",
+      "order": "Comanda 4827, ambalată azi",
+      "follow": "Urmărește coletul",
+      "steps": ["Ambalat", "Pe drum", "Livrat"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["Program", "Bilete", "Cum ajungi"]
+    },
+    "cafe": {
+      "host": "zoricafea.example",
+      "path": "/meniu",
+      "brand": "Zoricafea",
+      "links": ["Meniu", "Rezervări", "Program"]
+    }
+  },
+  "el": {
+    "parcel": {
+      "host": "iliomantaro.example",
+      "path": "/paraggelies/4827",
+      "brand": "Ηλιομάνταρο",
+      "links": ["Κιβώτια", "Το κτήμα μας"],
+      "basket": "Καλάθι 1",
+      "title": "Μανταρίνια και αμύγδαλα, 4 κιλά",
+      "order": "Παραγγελία 4827, συσκευάστηκε σήμερα",
+      "follow": "Παρακολούθηση δέματος",
+      "steps": ["Συσκευάστηκε", "Καθ’ οδόν", "Παραδόθηκε"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/10-iouliou",
+      "brand": "Ονταλούνα",
+      "links": ["Πρόγραμμα", "Εισιτήρια", "Πρόσβαση"]
+    },
+    "cafe": {
+      "host": "proinada.example",
+      "path": "/menu",
+      "brand": "Πρωινάδα",
+      "links": ["Μενού", "Κρατήσεις", "Ωράριο"]
+    }
+  },
+  "cs": {
+    "parcel": {
+      "host": "merunkov.example",
+      "path": "/objednavky/4827",
+      "brand": "Meruňkov",
+      "links": ["Bedýnky", "Náš sad"],
+      "basket": "Košík 1",
+      "title": "Meruňky a levandule, 3 kg",
+      "order": "Objednávka 4827, zabaleno dnes",
+      "follow": "Sledovat zásilku",
+      "steps": ["Zabaleno", "Na cestě", "Doručeno"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-srpna",
+      "brand": "Ondaluna",
+      "links": ["Program", "Vstupenky", "Jak k nám"]
+    },
+    "cafe": {
+      "host": "kavosvit.example",
+      "path": "/menu",
+      "brand": "Kávosvit",
+      "links": ["Nabídka", "Rezervace", "Otevírací doba"]
+    }
+  },
+  "hi": {
+    "parcel": {
+      "host": "elaichipur.example",
+      "path": "/orders/4827",
+      "brand": "इलायचीपुर",
+      "links": ["डिब्बे", "हमारा बाग़ान"],
+      "basket": "कार्ट 1",
+      "title": "चाय और साबुत मसाले, 1 किलो",
+      "order": "ऑर्डर 4827, आज पैक किया गया",
+      "follow": "पार्सल ट्रैक करें",
+      "steps": ["पैक हो गया", "रास्ते में", "डिलीवर हो गया"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/13-february",
+      "brand": "ओंदालूना",
+      "links": ["कार्यक्रम", "टिकट", "कैसे पहुँचें"]
+    },
+    "cafe": {
+      "host": "bhorchai.example",
+      "path": "/menu",
+      "brand": "भोरचाय",
+      "links": ["मेन्यू", "टेबल बुक करें", "खुलने का समय"]
+    }
+  },
+  "da": {
+    "parcel": {
+      "host": "blaabaertoft.example",
+      "path": "/ordrer/4827",
+      "brand": "Blåbærtoft",
+      "links": ["Kasser", "Bærmarken"],
+      "basket": "Kurv 1",
+      "title": "Blåbær og tyttebær, 2 kg",
+      "order": "Ordre 4827, pakket i dag",
+      "follow": "Følg min pakke",
+      "steps": ["Pakket", "På vej", "Leveret"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["Program", "Billetter", "Find vej"]
+    },
+    "cafe": {
+      "host": "morgenkrus.example",
+      "path": "/menukort",
+      "brand": "Morgenkrus",
+      "links": ["Menukort", "Book bord", "Åbningstider"]
+    }
+  },
+  "fi": {
+    "parcel": {
+      "host": "marjakuura.example",
+      "path": "/tilaukset/4827",
+      "brand": "Marjakuura",
+      "links": ["Marjalaatikot", "Marjatila"],
+      "basket": "Ostoskori 1",
+      "title": "Mustikoita ja puolukoita, 2 kg",
+      "order": "Tilaus 4827, pakattu tänään",
+      "follow": "Seuraa pakettia",
+      "steps": ["Pakattu", "Matkalla", "Toimitettu"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-elokuuta",
+      "brand": "Ondaluna",
+      "links": ["Ohjelma", "Liput", "Saapuminen"]
+    },
+    "cafe": {
+      "host": "kuppikajo.example",
+      "path": "/ruokalista",
+      "brand": "Kuppikajo",
+      "links": ["Ruokalista", "Varaa pöytä", "Aukioloajat"]
+    }
+  },
+  "no": {
+    "parcel": {
+      "host": "tyttebaerlia.example",
+      "path": "/bestillinger/4827",
+      "brand": "Tyttebærlia",
+      "links": ["Kasser", "Bærmarka"],
+      "basket": "Handlekurv 1",
+      "title": "Blåbær og tyttebær, 2 kg",
+      "order": "Bestilling 4827, pakket i dag",
+      "follow": "Spor pakken",
+      "steps": ["Pakket", "På vei", "Levert"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-august",
+      "brand": "Ondaluna",
+      "links": ["Program", "Billetter", "Finn veien"]
+    },
+    "cafe": {
+      "host": "morgenlia.example",
+      "path": "/meny",
+      "brand": "Morgenlia",
+      "links": ["Meny", "Bestill bord", "Åpningstider"]
+    }
+  },
+  "bg": {
+    "parcel": {
+      "host": "zlatopchel.example",
+      "path": "/porachki/4827",
+      "brand": "Златопчел",
+      "links": ["Кутии", "Нашият пчелин"],
+      "basket": "Количка 1",
+      "title": "Мед и орехи, 2 кг",
+      "order": "Поръчка 4827, опакована днес",
+      "follow": "Проследи пратката",
+      "steps": ["Опакована", "На път", "Доставена"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-avgust",
+      "brand": "Ондалуна",
+      "links": ["Програма", "Билети", "Как да стигнете"]
+    },
+    "cafe": {
+      "host": "kafezora.example",
+      "path": "/menu",
+      "brand": "Кафезора",
+      "links": ["Меню", "Резервации", "Работно време"]
+    }
+  },
+  "ms": {
+    "parcel": {
+      "host": "manggirasa.example",
+      "path": "/pesanan/4827",
+      "brand": "Manggirasa",
+      "links": ["Kotak buah", "Kebun kami"],
+      "basket": "Troli 1",
+      "title": "Rambutan dan manggis, 4 kg",
+      "order": "Pesanan 4827, dibungkus hari ini",
+      "follow": "Jejak bungkusan",
+      "steps": ["Dibungkus", "Dalam perjalanan", "Sudah sampai"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-ogos",
+      "brand": "Ondaluna",
+      "links": ["Barisan artis", "Tiket", "Cara ke sini"]
+    },
+    "cafe": {
+      "host": "pagiteh.example",
+      "path": "/menu",
+      "brand": "Pagiteh",
+      "links": ["Menu", "Tempahan", "Waktu operasi"]
+    }
+  },
+  "lt": {
+    "parcel": {
+      "host": "medslyvis.example",
+      "path": "/uzsakymai/4827",
+      "brand": "Medslyvis",
+      "links": ["Dėžutės", "Mūsų sodas"],
+      "basket": "Krepšelis 1",
+      "title": "Slyvos ir medus, 3 kg",
+      "order": "Užsakymas 4827, supakuota šiandien",
+      "follow": "Sekti siuntą",
+      "steps": ["Supakuota", "Pakeliui", "Pristatyta"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/rugpjucio-14",
+      "brand": "Ondaluna",
+      "links": ["Programa", "Bilietai", "Kaip atvykti"]
+    },
+    "cafe": {
+      "host": "rytkave.example",
+      "path": "/meniu",
+      "brand": "Rytkavė",
+      "links": ["Meniu", "Rezervacija", "Darbo laikas"]
+    }
+  },
+  "sk": {
+    "parcel": {
+      "host": "marhulkovo.example",
+      "path": "/objednavky/4827",
+      "brand": "Marhuľkovo",
+      "links": ["Debničky", "Náš sad"],
+      "basket": "Košík 1",
+      "title": "Marhule a levanduľa, 3 kg",
+      "order": "Objednávka 4827, zabalené dnes",
+      "follow": "Sledovať zásielku",
+      "steps": ["Zabalené", "Na ceste", "Doručené"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-augusta",
+      "brand": "Ondaluna",
+      "links": ["Program", "Vstupenky", "Ako k nám"]
+    },
+    "cafe": {
+      "host": "salkovo.example",
+      "path": "/menu",
+      "brand": "Šálkovo",
+      "links": ["Ponuka", "Rezervácie", "Otváracie hodiny"]
+    }
+  },
+  "sl": {
+    "parcel": {
+      "host": "marelisce.example",
+      "path": "/narocila/4827",
+      "brand": "Marelišče",
+      "links": ["Zabojčki", "Naš sadovnjak"],
+      "basket": "Košarica 1",
+      "title": "Marelice in sivka, 3 kg",
+      "order": "Naročilo 4827, pakirano danes",
+      "follow": "Sledi paketu",
+      "steps": ["Pakirano", "Na poti", "Dostavljeno"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-avgust",
+      "brand": "Ondaluna",
+      "links": ["Program", "Vstopnice", "Kako do nas"]
+    },
+    "cafe": {
+      "host": "jutrokava.example",
+      "path": "/meni",
+      "brand": "Jutrokava",
+      "links": ["Meni", "Rezervacije", "Delovni čas"]
+    }
+  },
+  "sr": {
+    "parcel": {
+      "host": "orahomed.example",
+      "path": "/porudzbine/4827",
+      "brand": "Orahomed",
+      "links": ["Kutije", "Naš pčelinjak"],
+      "basket": "Korpa 1",
+      "title": "Med i orasi, 2 kg",
+      "order": "Porudžbina 4827, spakovana danas",
+      "follow": "Prati pošiljku",
+      "steps": ["Spakovano", "Na putu", "Isporučeno"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-avgust",
+      "brand": "Ondaluna",
+      "links": ["Program", "Karte", "Kako do nas"]
+    },
+    "cafe": {
+      "host": "jutrokafa.example",
+      "path": "/meni",
+      "brand": "Jutrokafa",
+      "links": ["Meni", "Rezervacije", "Radno vreme"]
+    }
+  },
+  "ca": {
+    "parcel": {
+      "host": "solmandari.example",
+      "path": "/comandes/4827",
+      "brand": "Solmandarí",
+      "links": ["Caixes", "L’hort"],
+      "basket": "Cistella 1",
+      "title": "Mandarines i ametlles, 4 kg",
+      "order": "Comanda 4827, empaquetada avui",
+      "follow": "Segueix el paquet",
+      "steps": ["Empaquetat", "En camí", "Lliurat"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/10-juliol",
+      "brand": "Ondaluna",
+      "links": ["Programa", "Entrades", "Com arribar-hi"]
+    },
+    "cafe": {
+      "host": "matinalba.example",
+      "path": "/carta",
+      "brand": "Matinalba",
+      "links": ["La carta", "Reserves", "Horari"]
+    }
+  },
+  "ta": {
+    "parcel": {
+      "host": "ilaicharal.example",
+      "path": "/orders/4827",
+      "brand": "இலைச்சாரல்",
+      "links": ["பெட்டிகள்", "எங்கள் தோட்டம்"],
+      "basket": "கூடை 1",
+      "title": "தேயிலை, ஏலக்காய், பட்டை, 1\u00a0கிலோ",
+      "order": "ஆர்டர் 4827, இன்று பேக் செய்யப்பட்டது",
+      "follow": "பார்சலைக் கண்காணி",
+      "steps": ["பேக் ஆனது", "வழியில்", "டெலிவரி ஆனது"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/13-february",
+      "brand": "ஒந்தாலூனா",
+      "links": ["நிகழ்ச்சிகள்", "டிக்கெட்", "வரும் வழி"]
+    },
+    "cafe": {
+      "host": "kaalaithuli.example",
+      "path": "/menu",
+      "brand": "காலைத்துளி",
+      "links": ["மெனு", "முன்பதிவு", "திறந்திருக்கும் நேரம்"]
+    }
+  },
+  "es_419": {
+    "parcel": {
+      "host": "guayabotlan.example",
+      "path": "/pedidos/4827",
+      "brand": "Guayabotlán",
+      "links": ["Cajas", "La huerta"],
+      "basket": "Carrito 1",
+      "title": "Guayabas y café, 3 kg",
+      "order": "Pedido 4827, empacado hoy",
+      "follow": "Rastrear mi paquete",
+      "steps": ["Empacado", "En camino", "Entregado"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agosto",
+      "brand": "Ondaluna",
+      "links": ["Cartel", "Boletos", "Cómo llegar"]
+    },
+    "cafe": {
+      "host": "ollaflor.example",
+      "path": "/menu",
+      "brand": "Ollaflor",
+      "links": ["El menú", "Reservaciones", "Horario"]
+    }
+  },
+  "pt_PT": {
+    "parcel": {
+      "host": "tangeralva.example",
+      "path": "/encomendas/4827",
+      "brand": "Tangeralva",
+      "links": ["Caixas", "O pomar"],
+      "basket": "Carrinho 1",
+      "title": "Tangerinas e amêndoas, 4 kg",
+      "order": "Encomenda 4827, embalada hoje",
+      "follow": "Seguir encomenda",
+      "steps": ["Embalada", "A caminho", "Entregue"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/10-julho",
+      "brand": "Ondaluna",
+      "links": ["Cartaz", "Bilhetes", "Como chegar"]
+    },
+    "cafe": {
+      "host": "manhalume.example",
+      "path": "/ementa",
+      "brand": "Manhãlume",
+      "links": ["Ementa", "Reservas", "Horário"]
+    }
+  },
+  "is": {
+    "parcel": {
+      "host": "blaberjamoi.example",
+      "path": "/pantanir/4827",
+      "brand": "Bláberjamói",
+      "links": ["Berjakassar", "Býlið okkar"],
+      "basket": "Karfa 1",
+      "title": "Bláber og týtuber, 2 kg",
+      "order": "Pöntun 4827, pakkað í dag",
+      "follow": "Rekja sendingu",
+      "steps": ["Pakkað", "Á leiðinni", "Afhent"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-agust",
+      "brand": "Ondaluna",
+      "links": ["Dagskrá", "Miðar", "Staðsetning"]
+    },
+    "cafe": {
+      "host": "bollaskin.example",
+      "path": "/matsedill",
+      "brand": "Bollaskin",
+      "links": ["Matseðill", "Bóka borð", "Opnunartími"]
+    }
+  },
+  "af": {
+    "parcel": {
+      "host": "nartjiedal.example",
+      "path": "/bestellings/4827",
+      "brand": "Nartjiedal",
+      "links": ["Vrugtekassies", "Ons boord"],
+      "basket": "Mandjie 1",
+      "title": "Nartjies en amandels, 4 kg",
+      "order": "Bestelling 4827, vandag verpak",
+      "follow": "Volg my pakkie",
+      "steps": ["Verpak", "Onderweg", "Afgelewer"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/16-januarie",
+      "brand": "Ondaluna",
+      "links": ["Program", "Kaartjies", "Ligging"]
+    },
+    "cafe": {
+      "host": "stoeplig.example",
+      "path": "/spyskaart",
+      "brand": "Stoeplig",
+      "links": ["Spyskaart", "Besprekings", "Ure"]
+    }
+  },
+  "fr_CA": {
+    "parcel": {
+      "host": "valbleuet.example",
+      "path": "/commandes/4827",
+      "brand": "Valbleuet",
+      "links": ["Boîtes", "La ferme"],
+      "basket": "Panier 1",
+      "title": "Bleuets et airelles, 2 kg",
+      "order": "Commande 4827, emballée aujourd’hui",
+      "follow": "Suivre mon colis",
+      "steps": ["Emballé", "En route", "Livré"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/14-aout",
+      "brand": "Ondaluna",
+      "links": ["Programme", "Billets", "S’y rendre"]
+    },
+    "cafe": {
+      "host": "matinelle.example",
+      "path": "/menu",
+      "brand": "Matinelle",
+      "links": ["Menu", "Réserver", "Heures d’ouverture"]
+    }
+  },
+  "zh_HK": {
+    "parcel": {
+      "host": "shinuan.example",
+      "path": "/orders/4827",
+      "brand": "柿暖",
+      "links": ["水果箱", "我們的果園"],
+      "basket": "購物車 1",
+      "title": "甜柿與紅茶，3 公斤",
+      "order": "訂單 4827，今日包裝",
+      "follow": "追蹤包裹",
+      "steps": ["已包裝", "運送中", "已送達"]
+    },
+    "concert": {
+      "host": "ondaluna.example",
+      "path": "/0814",
+      "brand": "Ondaluna",
+      "links": ["節目", "購票", "交通"]
+    },
+    "cafe": {
+      "host": "tianqing.example",
+      "path": "/menu",
+      "brand": "天青小茶",
+      "links": ["餐牌", "訂座", "營業時間"]
+    }
+  }
+}

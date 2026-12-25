@@ -1,6 +1,6 @@
 // The package on a new Joomla site, installed and removed the way a site administrator does it.
 //
-//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.7.zip]
+//   node test/joomla.mjs [--zip build/pkg_qrcodebarcodescanner-0.1.9.zip]
 //       [--image joomla:6.2.0-php8.4-apache] [--db-image mariadb:11.8] [--port 8090]
 //       [--out build/acceptance] [--screenshots DIR] [--scenes ../../docs/assets/scenes]
 //       [--headed] [--keep]
@@ -32,6 +32,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { iniTexts } from '../scripts/languages.mjs';
+import { language } from './layout.mjs';
 import { pageCheckArgs } from './page-check.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -129,6 +131,25 @@ function stopSite() {
     try { docker('rm', '--force', '--volumes', name); } catch { /* not started */ }
   }
   try { docker('network', 'rm', network); } catch { /* not created */ }
+}
+
+/** Makes the two folders and the record of a language pack, with the files each folder must hold. */
+function installLanguage(tag, name, native) {
+  const metadata = join(stageDir, 'langmetadata.xml');
+  const rtl = 0;
+  writeFileSync(metadata, `<?xml version="1.0" encoding="UTF-8"?>
+<metafile client="site"><name>${name}</name><version>6.0.0</version>
+<metadata><name>${name}</name><nativeName>${native}</nativeName><tag>${tag}</tag><rtl>${rtl}</rtl><locale>${tag.replace('-', '_')}.utf8</locale><firstDay>1</firstDay><weekEnd>0,6</weekEnd><calendar>gregorian</calendar></metadata>
+</metafile>`);
+  for (const [client, folder] of [[0, 'language'], [1, 'administrator/language']]) {
+    const target = `/var/www/html/${folder}/${tag}`;
+    docker('exec', webName, 'mkdir', '-p', target);
+    docker('cp', metadata, `${webName}:${target}/langmetadata.xml`);
+    docker('exec', webName, 'chmod', '-R', 'a+rX', target);
+    sql(`INSERT INTO ${PREFIX}extensions (package_id, name, type, element, folder, client_id, enabled, access, protected, locked, manifest_cache, params, custom_data) `
+      + `VALUES (0, '${tag}', 'language', '${tag}', '', ${client}, 1, 1, 0, 0, '{"version":"6.0.0"}', '{}', '')`);
+  }
+  docker('exec', webName, 'sh', '-c', 'rm -rf /var/www/html/administrator/cache/* /var/www/html/cache/*');
 }
 
 async function waitForSite(base) {
@@ -417,7 +438,7 @@ try {
   check(loadedBefore.length === 0, 'visitor: the engine is not downloaded with the page', loadedBefore);
   const moduleReports = await threeScans(visit, 'visitor');
   const moduleFacts = await pageFacts(visit, `${base}/`);
-  check(moduleFacts.package.engine_version === '0.14.0', 'visitor: the engine 0.14.0 is loaded', moduleFacts.package);
+  check(moduleFacts.package.engine_version === '0.14.2', 'visitor: the engine 0.14.2 is loaded', moduleFacts.package);
   check(await visit.locator('[data-qrbs-root] .qrbs__credit').count() === 0, 'visitor: no credit line by default');
   check(moduleFacts.links.every((link) => link.href === 'https://qrc-ai.com/76xMa'
     && link.rel === 'noopener noreferrer nofollow'), 'visitor: the only link is the decoded one, marked nofollow',
@@ -449,11 +470,49 @@ try {
   check(String(creditParams.show_credit) === '1', 'credit: the credit line is turned on', creditParams);
   await visit.goto(`${base}/`);
   const creditLinks = await visit.$$eval('[data-qrbs-root] .qrbs__credit a', (links) => links.map((link) => link.href));
-  check(same(creditLinks, ['https://qrcode-ai.com/']), 'credit: one publisher link when turned on', creditLinks);
+  check(same(creditLinks, ['https://qrcode-ai.com/en-GB']), 'credit: one publisher link when turned on', creditLinks);
   // The page names its engine once loaded: one scan loads it.
   await visit.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(fixture);
   await waitFinished(visit, 0);
   await writeReports(join(out, 'credit'), {}, await pageFacts(visit, `${base}/`), browser, visit);
+
+  // -------------------------------------------------------------- other languages
+  // The site of a French owner, then of a Japanese one. A site reads the language folder of its own
+  // language, which its language pack makes; the pack itself translates Joomla, not this module, so a
+  // folder with the pack's metadata file is enough here and nothing is downloaded.
+  for (const [tag, name, native] of [['fr-FR', 'French (fr-FR)', 'Français (France)'], ['ja-JP', 'Japanese (ja-JP)', '日本語 (Japan)']]) {
+    installLanguage(tag, name, native);
+    sql(`UPDATE ${PREFIX}extensions SET params = JSON_SET(params, '$.site', '${tag}', '$.administrator', '${tag}') WHERE type = 'component' AND element = 'com_languages'`);
+    const texts = language(tag);
+    const text = (key) => texts.get(`MOD_QRCODEBARCODESCANNER_${key}`);
+    await visit.goto(`${base}/`);
+    check(await visit.locator('html').getAttribute('lang') === tag.toLowerCase(), `${tag}: the site is in this language`);
+    const words = await visit.evaluate(() => {
+      const root = document.querySelector('[data-qrbs-root]');
+      return { page: root.textContent.replace(/[ \t\n]+/g, ' '), texts: JSON.parse(root.dataset.qrbsTexts),
+        credit: [...root.querySelectorAll('.qrbs__credit a')].map((link) => link.href) };
+    });
+    for (const key of ['LEAD', 'CHOOSE', 'CAMERA', 'JS_IDLE', 'MODE_QUESTION', 'PROFILE_FULL']) {
+      check(words.page.includes(text(key)), `${tag}: the page says ${key}`, words.page);
+    }
+    check(same(words.credit, [text('CREDIT_URL')]), `${tag}: the credit line opens the home page of this language`, words.credit);
+    check(words.texts.counts[0] === text('JS_COUNT_1').replace('%d', 1) && words.texts.counts[4] === text('JS_COUNT').replace('%d', 5),
+      `${tag}: the number of codes is in this language`, words.texts.counts);
+    await visit.locator('[data-qrbs-root] [data-qrbs="file"]').first().setInputFiles(fixture);
+    const seen = await waitFinished(visit, 0);
+    check(seen.state === 'result' && same(contents(JSON.parse(seen.json)), EXPECTED), `${tag}: both codes are read, their text unchanged`, seen.shown);
+    check(await visit.getByRole('button', { name: text('JS_COPY') }).count() === EXPECTED.length, `${tag}: each code has its button`);
+    if (screenshots) await shot(visit.locator('[data-qrbs-root]'), join(screenshots, `module-${tag}.png`));
+    // The administrator's list of modules and the settings of this one, from the same files.
+    await adminTab(admin(`?option=com_modules&task=module.edit&id=${moduleId}`));
+    const settingsPage = await page.locator('body').innerText();
+    const system = iniTexts(readFileSync(join(HERE, 'extension', MODULE, 'language', tag, `${MODULE}.sys.ini`), 'utf8'), [], tag);
+    for (const [key, words_] of [['FIELD_PROFILE_LABEL', text('FIELD_PROFILE_LABEL')], ['XML_DESCRIPTION', system.get('MOD_QRCODEBARCODESCANNER_XML_DESCRIPTION')]]) {
+      check(settingsPage.includes(words_), `${tag}: the settings say ${key}`, settingsPage.slice(0, 2000));
+    }
+    if (screenshots) await shot(page, join(screenshots, `module-settings-${tag}.png`));
+  }
+  sql(`UPDATE ${PREFIX}extensions SET params = JSON_SET(params, '$.site', 'en-GB', '$.administrator', 'en-GB') WHERE type = 'component' AND element = 'com_languages'`);
 
   const elsewhere = [...new Set(requests.filter((url) => new URL(url).origin !== origin))];
   check(elsewhere.length === 0, 'network: every request of the visitor goes to the site itself', elsewhere);
@@ -531,7 +590,7 @@ try {
     '--fast', join(reports, 'fast.json'), '--frame', join(reports, 'frame.json'),
     '--full', join(reports, 'full.json'),
     '--destination', `Joomla package, site module, Joomla ${joomla} on PHP ${php} (${image})`,
-    '--identifier', `pkg_qrcodebarcodescanner-${VERSION}.zip`, '--version', '0.14.0', '--url', sourceUrl,
+    '--identifier', `pkg_qrcodebarcodescanner-${VERSION}.zip`, '--version', '0.14.2', '--url', sourceUrl,
     '--install', 'System > Install > Extensions > Upload Package File, then Content > Site Modules > New',
     ...(runUrl ? ['--run-url', runUrl] : []), '--receipt', receipt);
   judge('destination-acceptance.py', 'removed', '--gone', `${process.execPath} ${SERVED} ${wasmUrl} ${WASM_SHA256}`,

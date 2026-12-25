@@ -17,8 +17,8 @@ flutter pub add qr_barcode_scanner
 
 ## Scan an image
 
-Save the [test label](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png),
-which holds a QR code and a Code 128 barcode, as `assets/label.png`, and list it under
+Save the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
+whose label holds a QR code and a Code 128 barcode, as `assets/label.jpg`, and list it under
 `flutter: assets:` in your `pubspec.yaml`. Then:
 
 ```dart
@@ -30,7 +30,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await QrcodeAiScanner.init(); // once, before any scan
 
-  final label = await rootBundle.load('assets/label.png');
+  final label = await rootBundle.load('assets/label.jpg');
   final report = await QrcodeAiScanner.scan(label.buffer.asUint8List());
 
   for (final code in report.detections) {
@@ -52,6 +52,8 @@ An image without a code gives an empty `detections` list, not an error. The scan
 worker thread, so `await` does not block the interface.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -234,7 +236,7 @@ but an emulator is still much slower than a phone, and the 80 ms of `'frame'` ca
 </p>
 
 This is a recorded scan of a parcel that holds the same two codes: each one comes back with its
-format and the place where the engine measured it. [`ScanReport`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/bindings/flutter/lib/report.dart) is fully typed:
+format and the place where the engine measured it. [`ScanReport`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/bindings/flutter/lib/report.dart) is fully typed:
 
 | Member | Meaning |
 |---|---|
@@ -336,10 +338,10 @@ installed `qrscan` command and hand you its report.
 
 ## Documentation and license
 
-[Flutter guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/flutter.mdx) ·
+[Flutter guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/flutter.mdx) ·
 [Example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example) ·
-[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/SECURITY.md) ·
+[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
@@ -347,7 +349,7 @@ the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are und
 `LICENSE` file of the package holds both texts, with the GS1 `NOTICE` beside it, and the
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Developed by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "O cutie cu miere și nuci, gata de trimis",
+      "alt": "Un colet galben văzut de sus, pe o masă uzată de aceeași culoare: pe eticheta albă, un cod QR vișiniu pe fond roz și un cod de bare lat. În jur, nuci, un borcan de miere cu lingură de lemn, o bucată de fagure și o floarea-soarelui coaptă, cu semințe în dungi.",
+      "dominant_color": "#dc9a1c",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288313,
+        "sha256": "03317477e5ff79d8a05b7d29e119ca78df54a1837c683301fdbd0988195ed5c9"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24486,
+        "sha256": "c5346afe82dba32b99a2ec3874db59950f510af47ad84ad131ebdb354edc9423"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ro-RO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 804.9439,
+                "y": 248.29176
+              },
+              {
+                "x": 1093.3411,
+                "y": 234.40912
+              },
+              {
+                "x": 1110.0645,
+                "y": 525.35034
+              },
+              {
+                "x": 816.9301,
+                "y": 534.9162
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 466.0,
+                "y": 674.5
+              },
+              {
+                "x": 955.0,
+                "y": 674.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Afișul unei seri de vară sub vița-de-vie",
+      "alt": "Un afiș de concert înrămat pe un perete albastru, luminat de o lampă: o lună crem-aurie țesută între valuri de lână roșie, portocalie și turcoaz, numele Ondaluna și un cod QR mare pentru bilete. În dreapta, o curte seara, cu viță-de-vie, un șir de becuri, mese lungi și mușcate.",
+      "dominant_color": "#0d3585",
+      "score": 83,
+      "grade": "excellent",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289969,
+        "sha256": "5aace356f4563f62f29a33a300857c5ff23bf7f5eb4bc226bdbbcaaaba0e6908"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24196,
+        "sha256": "628bcf6ad874b6a8df07454a1b8fe085ec8efcb12e6a609007e895319e03d515"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ro-RO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 314.42358,
+                "y": 553.5235
+              },
+              {
+                "x": 685.1583,
+                "y": 553.4082
+              },
+              {
+                "x": 684.93915,
+                "y": 923.61536
+              },
+              {
+                "x": 312.9471,
+                "y": 925.89923
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Cartonașul cu meniul pe o terasă de vară",
+      "alt": "Un cartonaș verde-mentă cu un cod QR mare și închis la culoare, pe o masă portocalie, lângă un ibric de aramă, o ceșcuță de cafea, un pahar cu apă, o felie de plăcintă cu vișine și un bol cu vișine. Pe el scrie „Bună dimineața, cafeaua e gata!” și „Scanează meniul”.",
+      "dominant_color": "#d46a2f",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 263216,
+        "sha256": "cee087f97f9a309c5fdbf201c0235eb76d3d4b3189036aa4e5d9f5be8342d113"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23924,
+        "sha256": "5c61b03db883ed996329d3facbe4e8b8d64de464c17ba5ce0f9e6220873f7c7b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ro-RO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 948.2928,
+                "y": 315.3633
+              },
+              {
+                "x": 1335.5402,
+                "y": 324.73517
+              },
+              {
+                "x": 1311.3978,
+                "y": 718.76306
+              },
+              {
+                "x": 925.5349,
+                "y": 693.68115
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinci coduri pe o pânză verde-smarald",
+      "alt": "O pânză verde-smarald la piață, văzută de sus: ardei roșii, roșii, telemea, struguri, nuci, semințe de floarea-soarelui și ceapă roșie în jurul a cinci coduri. Cod de bare pe eticheta strugurilor, cod QR pe un cartonaș „Azi zacuscă”, Data Matrix pe cartonașul arămiu al nucilor, al doilea cod de bare și un cod Aztec pe bonul de 68 de lei.",
+      "dominant_color": "#125a28",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 290254,
+        "sha256": "e17d1a879ee893d6efafb5c54ccdf387b217e51d3ed17b9ee8ccd029f5eeec3d"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24360,
+        "sha256": "2022368983e7c3451ed29664b21c1fa7b0dbdeb0f86d97b93c79f278c03d4183"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ro-RO",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 430.13312,
+                "y": 154.14409
+              },
+              {
+                "x": 744.0327,
+                "y": 154.23042
+              },
+              {
+                "x": 742.9178,
+                "y": 467.37125
+              },
+              {
+                "x": 429.6289,
+                "y": 467.58856
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 911.0,
+                "y": 398.5
+              },
+              {
+                "x": 1403.5,
+                "y": 398.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "LADA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1171.5525,
+                "y": 590.19574
+              },
+              {
+                "x": 1404.6554,
+                "y": 589.50183
+              },
+              {
+                "x": 1403.091,
+                "y": 821.1454
+              },
+              {
+                "x": 1173.0316,
+                "y": 821.1453
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 73.5,
+                "y": 566.5
+              },
+              {
+                "x": 298.0,
+                "y": 566.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "RON 68",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 293.24524,
+                "y": 948.0919
+              },
+              {
+                "x": 81.87081,
+                "y": 947.98376
+              },
+              {
+                "x": 83.431946,
+                "y": 735.9138
+              },
+              {
+                "x": 294.1604,
+                "y": 733.953
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

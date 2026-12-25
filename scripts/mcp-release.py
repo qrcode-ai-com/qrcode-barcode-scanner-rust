@@ -27,7 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.14.1"
+ENGINE_VERSION = "0.14.2"
 MCP_NAME = "io.github.qrcode-ai-com/qrcode-barcode-scanner"
 REPOSITORY = "qrcode-ai-com/qrcode-barcode-scanner-rust"
 REPOSITORY_ID = "1126991539"
@@ -245,8 +245,8 @@ def pack(out: Path, cli: str | None, github_output: Path | None) -> None:
     print(json.dumps({"archive": str(archive), "receiptSha256": digest, "version": receipt["version"]}))
 
 
-class RegistryManifestPending(ValueError):
-    """The exact public version still returns HTTP 404 after an accepted upload."""
+class RegistryPending(ValueError):
+    """The manifest or the archive of the version still returns HTTP 404 after an accepted upload."""
 
 
 def registry_probe(archive: Path, out: Path, uploaded: bool = False, get=fetch, info=archive_info) -> str:
@@ -263,14 +263,21 @@ def registry_probe(archive: Path, out: Path, uploaded: bool = False, get=fetch, 
         if error.code != 404:
             raise
         if uploaded:
-            raise RegistryManifestPending(f"{package}@{version} is not served by npm yet") from error
+            raise RegistryPending(f"{package}@{version} is not served by npm yet") from error
         write_json(out, {**measured, "outcome": "MISSING", "oidcUploadExercised": False})
         return "missing"
     require(manifest.get("name") == package and manifest.get("version") == version, "registry identity/version differs")
     require(manifest.get("dist", {}).get("integrity") == measured["archiveIntegrity"], "existing registry version has different integrity; never overwrite it")
     tarball = f"https://registry.npmjs.org/{package}/-/{package.split('/')[1]}-{version}.tgz"
     require(manifest["dist"].get("tarball") == tarball, "unexpected registry tarball URL")
-    require(sha(get(tarball)) == measured["archiveSha256"], "public registry tarball differs from the qualified archive")
+    try:
+        served = get(tarball)
+    except urllib.error.HTTPError as error:
+        error.close()
+        if error.code != 404 or not uploaded:
+            raise
+        raise RegistryPending(f"the archive of {package}@{version} is not served by npm yet") from error
+    require(sha(served) == measured["archiveSha256"], "public registry tarball differs from the qualified archive")
     attestations = manifest["dist"].get("attestations")
     if uploaded:
         require(isinstance(attestations, dict) and attestations.get("provenance"), "new OIDC upload must expose npm provenance metadata")
@@ -284,13 +291,14 @@ def progress(line: str) -> None:
 
 def registry_after_upload(archive: Path, out: Path, *, get=fetch, info=archive_info, clock=time.monotonic, sleep=time.sleep, say=progress) -> str:
     # npm processes a version it accepted before serving it (staged publishing):
-    # an engine platform package answered 404 for 3.5 minutes on 22 November 2026.
+    # an engine platform package answered 404 for 3.5 minutes on 22 November 2026, and the archive
+    # of a version whose manifest was public answered 404 for some minutes on 23 December 2026.
     deadline = clock() + READBACK_SECONDS
     reported = None
     while clock() < deadline:
         try:
             return registry_probe(archive, out, uploaded=True, get=get, info=info)
-        except RegistryManifestPending as pending:
+        except RegistryPending as pending:
             now = clock()
             if reported is None or now - reported >= 60:
                 say(f"{pending}; read again every 10 s, {int((deadline - now + 59) // 60)} minute(s) left")
@@ -298,7 +306,7 @@ def registry_after_upload(archive: Path, out: Path, *, get=fetch, info=archive_i
             remaining = deadline - clock()
             if remaining > 0:
                 sleep(min(10, remaining))
-    raise ValueError("npm accepted the upload, but its version manifest still returned HTTP 404 after 15 minutes. Verify public bytes before rerunning.")
+    raise ValueError("npm accepted the upload, but the version still returned HTTP 404 after 15 minutes. Verify public bytes before rerunning.")
 
 
 def consume(archive: Path, receipt: Path, expected: str, out: Path, registry: bool, cli: str | None) -> None:

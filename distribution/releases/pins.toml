@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.14.1.json"
+manifest = "v0.14.2.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -56,6 +56,10 @@ why = "The recipe and record of the 0.14.1 container image: its inputs, labels a
 paths = ["distribution/docker/v0.14.1/**"]
 
 [[frozen]]
+why = "The recipe and record of the 0.14.2 container image: its inputs, labels and receipts pin the 0.14.2 release by hash, and its release BOM pins the recipe files."
+paths = ["distribution/docker/v0.14.2/**"]
+
+[[frozen]]
 why = "Written by its package manager. Regenerate it with that tool."
 paths = ["Cargo.lock", "**/Cargo.lock", "**/package-lock.json", "**/pubspec.lock"]
 
@@ -77,8 +81,8 @@ why = "Written from the built command by scripts/prepare-release.py."
 paths = ["spec/examples/*.json"]
 
 [[frozen]]
-why = "Written by scripts/readme-media.py, with the record of that run."
-paths = ["docs/assets/readme/scan-results.json", "docs/assets/readme/README.md"]
+why = "Names the version that read each object and the tags whose README shows a picture."
+paths = ["docs/assets/readme/README.md"]
 
 [[frozen]]
 why = "The reports behind the README pictures, with the version that returned them."
@@ -145,6 +149,7 @@ paths = [
   "crates/qrcode-ai-scanner-wasm/*.d.ts",
   "crates/qrcode-ai-scanner-wasm/*.mjs",
   "crates/qrcode-ai-scanner-wasm/replay/generate.mjs",
+  "crates/qrcode-ai-scanner/THIRD-PARTY.md",
   "crates/qrcode-ai-scanner/src/**",
   "crates/qrcode-ai-scanner/tests/rqrr_upgrade.rs",
   "spec/01-report.md",
@@ -159,6 +164,7 @@ paths = [
 train = "engine"
 paths = [
   "README.md",
+  "docs/readme/*.md",
   "AGENTS.md",
   "LICENSING.md",
   "RELEASING.md",
@@ -172,6 +178,7 @@ paths = [
   "docs/guides/choosing-a-surface.mdx",
   "docs/guides/nuxt-verify.mdx",
   "docs/python-site/*",
+  "docs/python-site/*/*.md",
   "distribution/README.md",
   "distribution/cli/README.md",
   "distribution/releases/README.md",
@@ -280,7 +287,7 @@ paths = [
 ]
 
 [[file]]
-held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/wasmer/**", ".github/workflows/wasmer.yml"]
 
 [[file]]
@@ -294,8 +301,8 @@ paths = ["examples/**", "binder/requirements.txt", ".github/workflows/demos.yml"
          ".github/workflows/demo-codepen.yml"]
 
 [[file]]
-held = "the sample scenes: the scanner that measured their scores and positions, moved when they are scanned again"
-paths = ["docs/assets/scenes/**"]
+held = "the sample pictures: the scanner that measured their scores and positions, moved when they are scanned again"
+paths = ["docs/assets/scenes/**", "docs/assets/samples/**", "docs/assets/scan-problems/**"]
 
 [[file]]
 held = "the JitPack build of a tag, judged by its consumer"
@@ -381,7 +388,7 @@ match = 'docker/v\d+\.\d+\.\d+[/)]'
 
 [[line]]
 held = "the container image, under its own tag"
-paths = ["README.md"]
+paths = ["README.md", "docs/readme/*.md"]
 match = 'ghcr\.io/qrcode-ai-com/qrcode-barcode-scanner:\d'
 
 [[line]]
@@ -421,7 +428,7 @@ paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 
 [[line]]
-held = "the Wasmer package, built from the source of tag v0.14.1 and published by the owner: moved when a later source is packaged"
+held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
 match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
 
@@ -433,7 +440,7 @@ match = 'packagist\.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v'
 [[line]]
 held = "the agent integrations: they name the engine they were released on"
 paths = ["README.md", "distribution/README.md", "SOURCE-AND-EXTRACTION.md", "docs/guides/agents.mdx"]
-match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine'
+match = 'agent integrations are published|with engine \d|^engine \S+ and returned|among them engine|^which sets up MCP \S+, both on engine|`\)\. These files are copies for installation'
 
 [[line]]
 keep = "The dated run that built the public Arch recipe: a later version needs its own run."
@@ -510,8 +517,8 @@ match = '0\.11\.0'
 # release swift-vX.Y.Z: it moves when the package is published again, not with the engine.
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
-paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx"]
-match = '`QRCodeBarcodeScanner` 0\.14\.1|swift-v0\.14\.1|qrcode-barcode-scanner-swift\.git", from: "0\.14\.1"|tag `0\.14\.1`|Swift package 0\.14\.1|SwiftPM, 0\.14\.1'
+paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx", "docs/readme/*.md"]
+match = '`QRCodeBarcodeScanner` 0\.14\.2|swift-v0\.14\.2|qrcode-barcode-scanner-swift\.git", from: "0\.14\.2"|tag `0\.14\.2`|Swift package 0\.14\.2|SwiftPM, 0\.14\.2'
 
 # ------------------------------------------------------------------ lines that follow another source than their file
 
@@ -556,6 +563,11 @@ paths = ["RELEASING.md"]
 match = '0\.11\.0|Engine source remains'
 
 [[line]]
+keep = "The dated record of a published skill, container image or service image: it names the engine or the tag of its own day, whatever the current version."
+paths = ["RELEASING.md"]
+match = '^skill 0\.2\.7, released alone, uses the published scanner|`\) under the tag `0\.1[2-9]\.\d+`\.$|^engine 0\.1[2-9]\.\d+\. A signed-out read of `'
+
+[[line]]
 keep = "The runbook records which Artifact Hub tag was still missing on the day an image was published."
 paths = ["RELEASING.md"]
 match = '^this image again\. On that date the tag `'
@@ -592,8 +604,13 @@ match = 'with 0\.11\.0'
 
 [[line]]
 keep = "The version of another product."
-paths = ["Cargo.toml", "crates/qrcode-ai-scanner/src/engine/rqrr_engine.rs"]
-match = '^rqrr = |verified on 0\.11\.0|0\.11\.0 still writes'
+paths = [
+  "Cargo.toml",
+  "crates/qrcode-ai-scanner/THIRD-PARTY.md",
+  "crates/qrcode-ai-scanner/src/engine/qr_grids.rs",
+  "crates/qrcode-ai-scanner/src/engine/rqrr_engine.rs",
+]
+match = '^rqrr = |verified on 0\.11\.0|0\.11\.0 still writes|`rqrr` 0\.11\.0 \(|derives from rqrr 0\.11\.0'
 
 [[line]]
 keep = "The version that added the entry."

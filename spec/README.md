@@ -15,6 +15,8 @@ The [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and [barcode 
 
 To prepare an illustrative input alongside the normative report examples, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Keep the original payload with the exported image so that you can compare the scan result with the value you intended to encode.
 
+The report described here is for programs. A person who wants the text of one code can use the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) on iPhone and Android.
+
 This directory is the **normative contract** of the scanner. If code and
 spec disagree, one of them has a bug — file it. Everything here is
 versioned by the markers every report carries:
@@ -138,7 +140,7 @@ The spec cannot silently drift from the code:
 integration questions. The schema + examples are the ground truth a tool
 can load directly.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.1.8
+
+- Engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+
+## 0.1.7
+
+- The node now speaks your language. Its name, its inputs and outputs, their tooltips, its help page and the empty result box follow the language of ComfyUI, in Arabic, Brazilian Portuguese, Simplified and Traditional Chinese, French, Hebrew, Italian, Japanese, Korean, Persian, Russian, Spanish and Turkish. German is ready for the day ComfyUI offers it.
+- Only the names on the screen change. Saved workflows, the API and the lines of a result stay the same in every language.
+- Each help page starts with the photo of a parcel label in its language, and gives the two lines the node must show.
+- Engine 0.14.0, as before.
+
 ## 0.1.6
 
 - The node now shows its result in the graph: one line for each image, then whether the expected text was found. In earlier versions the outputs were right, but the graph showed nothing after a run.

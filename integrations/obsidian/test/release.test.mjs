@@ -2,7 +2,7 @@
 // What a release carries: the three files Obsidian downloads, their metadata rules, and the
 // engine's license texts, byte for byte as the published engine package ships them.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
@@ -41,7 +41,9 @@ test('the plugin version is the same in manifest.json, package.json and versions
 });
 
 test('the source uses no Node or Electron module, so the plugin can run on mobile', () => {
-  for (const file of ['main.ts', 'scanner.ts', 'images.ts', 'modals.ts', 'settings.ts', 'format.ts']) {
+  const files = readdirSync(join(HERE, 'src')).filter((name) => name.endsWith('.ts') && !name.endsWith('.d.ts'));
+  assert.ok(files.includes('main.ts') && files.includes('texts.ts'), String(files));
+  for (const file of files) {
     const source = readFileSync(join(HERE, 'src', file), 'utf8');
     const imports = [...source.matchAll(/from '([^']+)'/g)].map((match) => match[1]);
     for (const name of imports) {

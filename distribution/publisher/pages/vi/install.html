@@ -1,0 +1,152 @@
+<h1>Cài đặt trình quét mã QR và mã vạch</h1>
+<p class="lead">Trình quét mã QR và mã vạch mã nguồn mở này cài đặt bằng một lệnh, hoàn toàn miễn phí. Hãy
+chọn dòng phù hợp với máy tính, ngôn ngữ lập trình hoặc công cụ của bạn. Bộ đọc mã ở đâu cũng như nhau, và ảnh
+luôn ở trên máy của bạn trừ khi có ghi chú khác. Nếu chỉ có một mã và không muốn cài gì, hãy mở
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-qr">trình quét mã QR online</a> hoặc
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach">trình quét mã vạch online</a>.</p>
+
+<h2 id="command-line">Dòng lệnh: macOS, Linux và Windows</h2>
+<p>Các gói này cài lệnh <code>qrscan</code>. Lệnh đọc một ảnh và in báo cáo JSON gồm định dạng và nội dung của
+từng mã. Các trang được liên kết viết bằng tiếng Anh.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew trên macOS và Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop trên Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey trên Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix và NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, từ AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Gói cho Debian và Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, từ COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, cho mọi bản Linux gần đây</a>Cấp quyền chạy cho tệp bằng <code>chmod +x</code> rồi khởi chạy</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux trên Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, từ mã nguồn</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, dạng mô-đun WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Tệp nén cho từng hệ điều hành và mã kiểm tra nằm ở
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">trang phát
+hành</a> (tiếng Anh).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (tiếng Anh)
+cho biết phiên bản hiện có trong một số kho nói trên. Hai hướng dẫn tiếng Việt giải thích các tùy chọn:
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/cli">đọc mã QR bằng dòng lệnh</a> và
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/cli">đọc mã vạch bằng dòng lệnh</a>.</p>
+
+<h3 id="first-scan">Kiểm tra bằng một bức ảnh</h3>
+<p>Ảnh tải về chụp một gói hàng có hai mã trên nhãn. Phần cuối của lệnh dùng <code>jq</code> để chỉ giữ lại
+định dạng và nội dung của từng mã.</p>
+<pre tabindex="0" aria-label="Các lệnh quét ảnh gói hàng và kết quả"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Bức ảnh mà lệnh đầu tiên tải về.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Image container</h2>
+<p>Image này chạy <code>qrscan</code> trên Linux AMD64 và ARM64 mà không cần cài thêm gì. Cả ba kho cung cấp
+cùng một image, hãy chọn kho mà máy chủ của bạn đang dùng. Các trang này viết bằng tiếng Anh.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>Nếu cần một dịch vụ nhận ảnh qua HTTP, hãy dùng
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">image
+HTTP</a> (trang tiếng Anh). <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/docker">Hướng dẫn Docker bằng
+tiếng Việt</a> chỉ cách gắn thư mục và đọc báo cáo.</p>
+
+<h2 id="libraries">Thư viện cho mã nguồn của bạn</h2>
+<p>Mỗi thư viện chứa bộ đọc mã, hoặc gọi bộ đọc trên cùng một máy. Ứng dụng của bạn đọc ảnh mà không cần gọi
+máy chủ. Trang của các kho gói viết bằng tiếng Anh.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript trong trình duyệt</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, từ JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift cho iOS và macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin cho Android, từ JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# và .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Gói Go và PHP gọi lệnh <code>qrscan</code>, vì vậy hãy cài lệnh này trước. Trang web có thể tải gói dành
+cho trình duyệt mà không cần bước build, từ
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+hoặc <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>
+(tiếng Anh).</p>
+
+<h2 id="agents">Tác nhân AI</h2>
+<p>Với máy chủ MCP hoặc skill, trợ lý AI đọc được các mã trong ảnh lưu trên máy tính của bạn. Các trang được
+liên kết viết bằng tiếng Anh.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">Máy chủ MCP</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Skill cho mọi tác nhân lập trình</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Skill, từ Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Tiện ích mở rộng Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Ứng dụng, trình soạn thảo và tự động hóa</h2>
+<p>Những phiên bản này được cài từ cửa hàng của từng công cụ. <a href="/vi/#integrations">Trang chủ</a> giới
+thiệu từng phiên bản và cho biết phiên bản nào còn đang xét duyệt.</p>
+<ul>
+<li>Trình duyệt: <a href="https://addons.mozilla.org/vi/firefox/addon/qr-code-barcode-scanner/">tiện ích
+Firefox</a></li>
+<li>Trang web: <a href="https://vi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">plugin WordPress</a>
+(mô tả bằng tiếng Anh) và <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">mô-đun
+Joomla</a></li>
+<li>Trình soạn thảo hoặc notebook, bằng tiếng Anh:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> và
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Tự động hóa, bằng tiếng Anh:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Ảnh do AI tạo, bằng tiếng Anh:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">node ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Dùng thử trước khi cài</h2>
+<ul>
+<li>Trong trình duyệt: <a {{demo}}>bản thử của bộ đọc mã</a>{{demo.note}} và mã nguồn mở sẵn trong
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+(tiếng Anh)</li>
+<li>Trong notebook:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> hoặc
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(tiếng Anh)</li>
+<li>Trên trang có sẵn:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (tiếng Anh)
+hoặc <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=vi" hreflang="vi">Streamlit</a></li>
+</ul>
+<p>Để có mã thử, hãy <a href="https://qrcode-ai.com/vi-VN/tao-ma-qr">tạo mã QR</a> hoặc
+<a href="https://qrcode-ai.com/vi-VN/tao-ma-vach">tạo mã vạch</a>, giữ lại nội dung bạn đã nhập rồi so với kết
+quả quét. Với mã đã in, các ứng dụng miễn phí <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/app">cho mã
+QR</a> và <a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/app">cho mã vạch</a> chạy trên iPhone và Android.
+Các hướng dẫn khác cho thấy cách dùng trình quét trong công cụ của bạn, với
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations">mã QR</a> và với
+<a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations">mã vạch</a>.</p>
+
+<h2 id="problems">Nếu cài đặt không thành công</h2>
+<ul>
+<li><strong>Không tìm thấy lệnh:</strong> mở một terminal mới để hệ thống đọc lại biến PATH.</li>
+<li><strong>macOS chặn tệp nén đã tải:</strong> đối chiếu <span class="whole">SHA-256</span> với trang phát
+hành, rồi chạy <code>xattr -d com.apple.quarantine qrscan</code> trong thư mục chứa tệp. Nếu dùng Homebrew thì
+không cần bước này.</li>
+<li><strong>Termux không tìm thấy gói:</strong> chạy <code>pkg install tur-repo</code> trước.</li>
+<li><strong>Go hoặc PHP không tìm thấy <code>qrscan</code>:</strong> cài một trong các
+<a href="#command-line">gói dòng lệnh</a>.</li>
+<li><strong>Không tìm thấy mã nào:</strong> thử với ảnh gói hàng ở trên, rồi đọc
+<a href="/vi/tro-giup-quet-ma-qr/#scan-tips">mẹo quét mã</a>.</li>
+</ul>
+<p>Với các vấn đề khác, hãy <a href="/vi/tro-giup-quet-ma-qr/#issues">đặt câu hỏi hoặc báo lỗi</a>.</p>

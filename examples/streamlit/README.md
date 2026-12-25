@@ -22,6 +22,56 @@ A small Streamlit app that reads every QR code and barcode in an image. Take the
 
 The [online app](https://qrcode-barcode-scanner.streamlit.app) scans nine sample pictures: a parcel, a concert poster, a drink can, a café menu card, a boarding pass, a skincare box, a museum label, a market table and a coffee without any code. Run it on your machine to scan your own images.
 
+## In your language
+
+| Language | Address |
+| --- | --- |
+| English | <https://qrcode-barcode-scanner.streamlit.app/?lang=en> |
+| Français | <https://qrcode-barcode-scanner.streamlit.app/?lang=fr> |
+| Deutsch | <https://qrcode-barcode-scanner.streamlit.app/?lang=de> |
+| Español | <https://qrcode-barcode-scanner.streamlit.app/?lang=es> |
+| Português (Brasil) | <https://qrcode-barcode-scanner.streamlit.app/?lang=pt-br> |
+| Italiano | <https://qrcode-barcode-scanner.streamlit.app/?lang=it> |
+| Bahasa Indonesia | <https://qrcode-barcode-scanner.streamlit.app/?lang=id> |
+| 日本語 | <https://qrcode-barcode-scanner.streamlit.app/?lang=ja> |
+| 한국어 | <https://qrcode-barcode-scanner.streamlit.app/?lang=ko> |
+| 简体中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-cn> |
+| Русский | <https://qrcode-barcode-scanner.streamlit.app/?lang=ru> |
+| العربية | <https://qrcode-barcode-scanner.streamlit.app/?lang=ar> |
+| Afrikaans | <https://qrcode-barcode-scanner.streamlit.app/?lang=af> |
+| Bahasa Melayu | <https://qrcode-barcode-scanner.streamlit.app/?lang=ms> |
+| Català | <https://qrcode-barcode-scanner.streamlit.app/?lang=ca> |
+| Čeština | <https://qrcode-barcode-scanner.streamlit.app/?lang=cs> |
+| Dansk | <https://qrcode-barcode-scanner.streamlit.app/?lang=da> |
+| Íslenska | <https://qrcode-barcode-scanner.streamlit.app/?lang=is> |
+| Lietuvių | <https://qrcode-barcode-scanner.streamlit.app/?lang=lt> |
+| Magyar | <https://qrcode-barcode-scanner.streamlit.app/?lang=hu> |
+| Nederlands | <https://qrcode-barcode-scanner.streamlit.app/?lang=nl> |
+| Norsk bokmål | <https://qrcode-barcode-scanner.streamlit.app/?lang=nb> |
+| Polski | <https://qrcode-barcode-scanner.streamlit.app/?lang=pl> |
+| Română | <https://qrcode-barcode-scanner.streamlit.app/?lang=ro> |
+| Slovenčina | <https://qrcode-barcode-scanner.streamlit.app/?lang=sk> |
+| Slovenščina | <https://qrcode-barcode-scanner.streamlit.app/?lang=sl> |
+| Srpski | <https://qrcode-barcode-scanner.streamlit.app/?lang=sr> |
+| Suomi | <https://qrcode-barcode-scanner.streamlit.app/?lang=fi> |
+| Svenska | <https://qrcode-barcode-scanner.streamlit.app/?lang=sv> |
+| Tiếng Việt | <https://qrcode-barcode-scanner.streamlit.app/?lang=vi> |
+| Türkçe | <https://qrcode-barcode-scanner.streamlit.app/?lang=tr> |
+| Ελληνικά | <https://qrcode-barcode-scanner.streamlit.app/?lang=el> |
+| Български | <https://qrcode-barcode-scanner.streamlit.app/?lang=bg> |
+| Українська | <https://qrcode-barcode-scanner.streamlit.app/?lang=uk> |
+| עברית | <https://qrcode-barcode-scanner.streamlit.app/?lang=he> |
+| हिन्दी | <https://qrcode-barcode-scanner.streamlit.app/?lang=hi> |
+| தமிழ் | <https://qrcode-barcode-scanner.streamlit.app/?lang=ta> |
+| ไทย | <https://qrcode-barcode-scanner.streamlit.app/?lang=th> |
+| 繁體中文 | <https://qrcode-barcode-scanner.streamlit.app/?lang=zh-tw> |
+
+Without `?lang=`, the page takes the language of your browser, and English when it does not speak it. The menu at the top right changes the language and writes it in the address, so the link you share opens in the same one.
+
+Every language has its own parcel, concert poster, menu card and market table: photographs of its country, with its words, its products and its prices, and QR codes that open QR Code AI in that language. German, Spanish, French, Italian, Japanese and Portuguese also have their own museum panel. The other pictures are the same everywhere, and the page says in its language what each picture holds.
+
+Arabic and Hebrew are mirrored: the page reads from right to left, while code, web addresses and the report keep their order from left to right.
+
 ## Run it on your machine
 
 You need Python 3.11 or later. From the root of a clone of the repository:
@@ -34,7 +84,7 @@ python3 -m venv .venv
 
 Streamlit opens the app in your browser with the first picture already read: the QR code holds `https://qrc-ai.com/76xMa` and the Code 128 barcode holds `STOCK-4827`. Pick another picture, or **Upload an image** for your own.
 
-The app uses the Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/) 0.14.1 and Streamlit 1.67.0, pinned in [`requirements.txt`](requirements.txt).
+The app uses the Python package [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.14.2/) 0.14.2 and Streamlit 1.67.0, pinned in [`requirements.txt`](requirements.txt).
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -89,10 +139,22 @@ To add this scan to your own Python program, follow the [QR code scanner Python 
 | --- | --- |
 | [`streamlit_app.py`](streamlit_app.py) | The page |
 | [`scan_view.py`](scan_view.py) | The scan with its limits, the samples, the decoded fields and the marked image. It does not import Streamlit, so you can reuse it. |
-| [`page_content.py`](page_content.py) | The links and pictures under the scanner |
+| [`texts/`](texts/) | Every word of the page and its links, one file for each language, with the same keys |
+| [`front-pages.json`](front-pages.json) | The front page of the repository in each language, its list of formats, its questions and its guide, written by `examples/build-demos.py` |
+| [`page_content.py`](page_content.py) | The list of languages, the pictures under the scanner and the assistants of Ask AI |
 | [`.streamlit/config.toml`](.streamlit/config.toml) | The light and dark colours, the 8 MB upload limit, and no usage statistics on your own machine |
 
-The tests drive the page as a visitor would:
+To change a sentence, edit it in each file of `texts/`.
+
+To add a language:
+
+1. Copy `texts/en.json` under the name of the language, such as `da.json`, and translate it. `found` holds one sentence for each plural form of the language: `one` and `other` in English, up to five in Arabic. `plural` in `page_content.py` chooses between them.
+2. In `page_content.py`, add its name to `LANGUAGES` and its banner to `BANNERS`, in the order of the names in the repository's README. [build.py](../../docs/assets/readme/heroes/build.py) draws the banner of a language, and `hero` takes the first 12 characters of the SHA-256 of its light and dark files. A language written from right to left also goes in `RIGHT_TO_LEFT`.
+3. When it has its own parcel, concert poster, menu card and market table, put them in `docs/assets/scenes/da/`, add the language to `PHOTOS` in `scan_view.py` and describe them under `samples` in its texts. Until then, it shows the English ones.
+
+The tests name each text that is missing, unused or still in English, and each link that leads to another language.
+
+The tests drive the page as a visitor would, in every language, and share the cores of the machine:
 
 ```sh
 .venv/bin/python -m pip install -r examples/streamlit/tests/requirements.txt
@@ -140,10 +202,10 @@ The app shows:
 
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -195,9 +257,9 @@ each one starts `qrscan` and hands you its report.
 
 ## Licence
 
-Project-authored example source is MIT; see [LICENSE](LICENSE). It installs the engine wheel `qrcode-barcode-scanner` 0.14.1 from PyPI. The published engine 0.14.1 ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`), with the GS1 NOTICE; read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
+Project-authored example source is MIT; see [LICENSE](LICENSE). It installs the engine wheel `qrcode-barcode-scanner` 0.14.2 from PyPI. The published engine 0.14.2 ships under the MIT License and the Apache License 2.0 (`MIT AND Apache-2.0`), with the GS1 NOTICE; read the license packaged with the version you install and the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

@@ -1,0 +1,128 @@
+<h1>Scanare cod QR din imagine: ajutor</h1>
+<p class="lead">O scanare de cod QR din imagine reușește când codul este clar, întreg și înconjurat de o
+margine goală. Aici afli ce poți face când un cod nu se citește sau apare un mesaj și unde poți
+<a href="#issues">pune o întrebare</a>.</p>
+
+<h2 id="image-files">Formate și dimensiuni de imagini</h2>
+<p>Cititorul acceptă fișiere PNG, JPEG, WebP și GIF. Fiecare program are limitele lui:</p>
+<ul>
+<li><strong>Extensia de browser:</strong> 32 MB pe imagine.</li>
+<li><strong>Adobe Express:</strong> 32 MB pe fișier, 10.000 de pixeli pe latură și 64 de megapixeli în
+total.</li>
+<li><strong>Photoshop:</strong> 32 MiB pe fișier. Peste 16.777.216 pixeli, pluginul citește o previzualizare
+micșorată a documentului sau a selecției.</li>
+<li><strong>Canva:</strong> aplicația citește fișierul original, dinainte de decupare și filtre.</li>
+</ul>
+<p>Dacă fișierul este prea mare, exportă etichetele una câte una.</p>
+
+<h2 id="several-codes">Mai multe coduri într-o imagine</h2>
+<p>Cititorul arată toate codurile găsite, fiecare cu formatul și textul lui. Nu ai nimic de setat.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Extensia de browser a citit cinci coduri în poza tarabei din piață: un cod QR, un
+<span class="whole">EAN-13</span>, un Data Matrix, un Code 128 și un cod Aztec.</p>
+</figcaption>
+</figure>
+<p>Te interesează un singur cod? Decupează imaginea înainte de scanare. În Photoshop ajunge o selecție.</p>
+
+<h2 id="scan-tips">Nu s-a găsit niciun cod</h2>
+<ol>
+<li><strong>Folosește o imagine mai clară.</strong> Un cod prea mic, neclar sau foarte comprimat își pierde
+detaliile. Fișierul original este mai bun decât o captură de ecran.</li>
+<li><strong>Lasă o margine.</strong> Păstrează în jurul codului o bandă deschisă la culoare, fără text și fără
+chenar.</li>
+<li><strong>Alege modul cel mai amănunțit:</strong> „Detaliat” în extensie, <strong lang="en">Full</strong> în
+panourile Canva, Adobe Express și Photoshop. „Rapid” (<strong lang="en">Fast</strong>) e potrivit pentru
+imagini clare, iar „Cel mai rapid” (<strong lang="en">Frame</strong>) pentru coduri mari și bine
+vizibile.</li>
+<li><strong>Încearcă fișierul exportat.</strong> Un reflex, o umbră sau un element așezat peste cod îl poate
+face de necitit.</li>
+<li><strong>Compară cu un exemplu care merge:</strong>
+<a href="/ro/instalare-cititor-coduri-de-bare/#first-scan">poza coletului</a> conține două coduri
+cunoscute.</li>
+</ol>
+<p>Opt cauze cu poze: <a href="/ro/codul-qr-nu-functioneaza/">de ce nu funcționează un cod QR</a>.</p>
+
+<h2 id="text">Textul citit nu este cel așteptat</h2>
+<p>Comparația ține cont de majuscule, de spații și de caracterele invizibile: <code>STOCK-4827</code> este
+diferit de <code>stock-4827</code>. O adresă web apare ca text, citește-o înainte să o deschizi. Niciun panou
+nu deschide singur un link.</p>
+
+<h2 id="errors">Mesaje de eroare</h2>
+<dl>
+<dt>„Nu s-a găsit niciun cod.”</dt>
+<dd>Imaginea s-a deschis, dar nu a fost recunoscut niciun cod. Urmează <a href="#scan-tips">sfaturile de mai
+sus</a>.</dd>
+<dt>„Scanare incompletă. Încearcă modul detaliat.”</dt>
+<dd>Timpul acordat acestui mod s-a terminat. Alege „Detaliat” sau decupează imaginea în jurul codului.</dd>
+<dt>„Imaginea depășește 32 MB.”</dt>
+<dd>Exportă o imagine mai mică sau numai partea cu codul.</dd>
+<dt>„Permite accesul la imaginile de pe acest site sau salvează imaginea și trage-o aici.”</dt>
+<dd>Site-ul nu lasă extensia să preia imaginea. Salveaz-o și trage-o în fereastra extensiei.</dd>
+<dt><code>qrscan</code> se termină cu codul 1 sau 2</dt>
+<dd>0: s-a găsit cel puțin un cod. 1: nu este niciun cod în imagine. 2: fișierul lipsește, este deteriorat sau
+nu este o imagine acceptată. Mesajul în engleză din terminal explică motivul.</dd>
+</dl>
+
+<h2 id="canva">În Canva</h2>
+<p>Nu vezi butonul de scanare? Selectează o singură imagine PNG sau JPEG. Aplicația este încă în verificare la
+Canva, iar butoanele ei sunt deocamdată în engleză. <a href="/ro/scanare-cod-qr-canva/">Ghidul pentru
+Canva</a> arată fiecare pas.</p>
+
+<h2 id="adobe-express">În Adobe Express</h2>
+<p>Suplimentul este încă în verificare la Adobe. Dacă ai deja acces, deschide un design, mergi la suplimente
+și alege <strong lang="en">QR Code Barcode Scanner</strong>. Panoul folosește aceeași limbă ca Adobe Express, atunci când limba este disponibilă.</p>
+<ol>
+<li>Ca să verifici o etichetă sau un link, scrie valoarea exactă în „Text așteptat”.</li>
+<li>Alege „Scanează această pagină” sau „Scanează primele 20 de pagini”. De la pagina 21 încolo, deschide și
+scanează paginile una câte una.</li>
+<li>Citește formatul și textul de sub fiecare pagină. Dacă lipsește un cod după scanarea mai multor pagini,
+deschide pagina respectivă și scaneaz-o separat: Adobe Express dă uneori o imagine mai puțin clară pentru o
+pagină care nu a fost încă deschisă.</li>
+</ol>
+<p>Cititorul vede ce este pe ecran. Pentru un cod foarte mic sau acoperit parțial, folosește „Alege o imagine”
+cu fișierul original.</p>
+
+<h2 id="photoshop">În Photoshop</h2>
+<p>Pluginul este în dezvoltare și are nevoie de Photoshop 25.0 sau mai nou. Panoul lui este deocamdată în
+engleză.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> (scanează documentul) citește toate straturile vizibile
+împreună, fără să modifice documentul.</li>
+<li><strong lang="en">Scan the selection</strong> (scanează selecția) citește numai ce ai selectat. La o
+selecție cu formă liberă, citește dreptunghiul din jurul ei.</li>
+<li>Compară rezultatele cu textul din <strong lang="en">Expected text</strong>. Pentru coperta unei cărți,
+scrie ISBN-ul fără cratime: codul de bare conține doar cele 13 cifre.</li>
+</ol>
+
+<h2 id="online">Citește sau creează un cod online</h2>
+<p>Aceste pagini QR Code AI sunt în română și nu trebuie să instalezi nimic.</p>
+<ul>
+<li>Citește cu camera sau dintr-o imagine: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr">scanare cod
+QR</a> și <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare">scanare cod de bare</a></li>
+<li>Citește cu telefonul: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/app">aplicația de scanat coduri
+QR</a> și <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app">aplicația de scanat coduri de
+bare</a></li>
+<li>Creează un cod de test: <a href="https://qrcode-ai.com/ro-RO/creare-cod-qr">generator cod QR</a> și
+<a href="https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare">generator cod de bare</a></li>
+<li>Ghiduri cu imagini: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations">integrări pentru
+coduri QR</a> și <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations">integrări pentru
+coduri de bare</a></li>
+</ul>
+
+<h2 id="issues">Pune o întrebare sau raportează o problemă</h2>
+<p>Vezi dacă subiectul există deja, apoi deschide unul nou în
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">lista de
+tichete</a> de pe GitHub (în engleză). Spune ce program sau pachet folosești, ce versiune și ce sistem, la ce
+te așteptai și ce s-a întâmplat.</p>
+<p>Tichetele sunt publice. Atașează o imagine de test cu date inventate și scoate datele personale din
+capturi, din numele fișierelor și din rapoarte.</p>
+
+<h2 id="security">Raportează o problemă de securitate</h2>
+<p>Nu deschide un tichet public. Urmează
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">politica
+de securitate</a> (în engleză), care explică cum trimiți raportul în privat.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

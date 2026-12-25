@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-fedora-dark.gif?v=661af61590a8">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-fedora-light.gif?v=64ad0a34939a" alt="QR Code &amp; Barcode Scanner CLI for Fedora: the Fedora logo, the dnf commands, and a QR code and a barcode being read" width="100%">
@@ -9,28 +9,44 @@
 
 # QR Code & Barcode Scanner for Fedora
 
-`qrscan` reads QR codes and barcodes from image files on Fedora and prints a JSON report. This RPM installs the official Linux program of the release, for x86_64 and aarch64. Download it from the release: it is not in the Fedora repositories.
+`qrscan` reads QR codes and barcodes from image files on Fedora and prints a JSON report. Install it with two commands from the [COPR project](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/). The package holds the official Linux program of the release, for x86_64 and aarch64.
 
 ## Install
 
-On Fedora 44:
-
 ```sh
-sudo dnf install jq \
-  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/rpm-packages-v0.14.1/qrcode-barcode-scanner-0.14.1-1.fc44.$(uname -m).rpm"
+sudo dnf copr enable thibautmelen/qrcode-barcode-scanner
+sudo dnf install qrcode-barcode-scanner jq
 qrscan --version
 ```
 
-The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.1). `sudo dnf remove qrcode-barcode-scanner` removes the package.
+COPR serves Fedora 43, 44, 45 and Rawhide, and Enterprise Linux 9 and 10 with EPEL. `sudo dnf upgrade` then brings each new version. The package is not in the official Fedora repositories.
+
+To remove it:
+
+```sh
+sudo dnf remove qrcode-barcode-scanner
+sudo dnf copr remove thibautmelen/qrcode-barcode-scanner
+```
+
+### Install one file
+
+On Fedora 44, without adding a repository:
+
+```sh
+sudo dnf install jq \
+  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/rpm-packages-v0.14.2/qrcode-barcode-scanner-0.14.2-1.fc44.$(uname -m).rpm"
+```
+
+The SHA-256 of each file is on the [package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2).
 
 ## Scan an image
 
 ```sh
-curl -fL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
-qrscan label.png | jq -c '.detections[] | [.symbology, .content.text]'
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+qrscan label.jpg | jq -c '.detections[] | [.symbology, .content.text]'
 ```
 
-This label holds a QR code and a Code 128 barcode, and one scan returns both:
+The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
@@ -51,11 +67,11 @@ Without `jq`, the command prints the full JSON report. It exits with 0 when it f
 
 ### Ask AI
 
-[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20This%20RPM%20installs%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Download%20it%20from%20the%20release%3A%20it%20is%20not%20in%20the%20Fedora%20repositories.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20This%20RPM%20installs%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Download%20it%20from%20the%20release%3A%20it%20is%20not%20in%20the%20Fedora%20repositories.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![ChatGPT](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/chatgpt-v2.svg)](https://chatgpt.com/?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20Install%20it%20with%20two%20commands%20from%20the%20COPR%20project.%20The%20package%20holds%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Claude](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/claude-v2.svg)](https://claude.ai/new?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20Install%20it%20with%20two%20commands%20from%20the%20COPR%20project.%20The%20package%20holds%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Gemini](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/gemini-v2.svg)](https://gemini.google.com/)
-[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20This%20RPM%20installs%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Download%20it%20from%20the%20release%3A%20it%20is%20not%20in%20the%20Fedora%20repositories.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
-[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20This%20RPM%20installs%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Download%20it%20from%20the%20release%3A%20it%20is%20not%20in%20the%20Fedora%20repositories.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Grok](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/grok-v2.svg)](https://grok.com/?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20Install%20it%20with%20two%20commands%20from%20the%20COPR%20project.%20The%20package%20holds%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
+[![Perplexity](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/perplexity-v2.svg)](https://www.perplexity.ai/?q=How%20do%20I%20build%20and%20install%20the%20qrscan%20package%20on%20Fedora%3F%20This%20is%20about%20QR%20Code%20%26%20Barcode%20Scanner%20for%20Fedora%2C%20open%20source%20and%20published%20by%20QR%20Code%20AI.%20Provided%20README%20context%20%28verify%20against%20the%20sources%29%3A%20qrscan%20reads%20QR%20codes%20and%20barcodes%20from%20image%20files%20on%20Fedora%20and%20prints%20a%20JSON%20report.%20Install%20it%20with%20two%20commands%20from%20the%20COPR%20project.%20The%20package%20holds%20the%20official%20Linux%20program%20of%20the%20release%2C%20for%20x86_64%20and%20aarch64.%20Read%20the%20public%20pages%20below%20first%20and%20cite%20them%3B%20if%20a%20page%20is%20unavailable%20or%20a%20fact%20cannot%20be%20checked%2C%20say%20so.%20Give%20me%20the%20shortest%20example%20that%20works%20and%20the%20output%20I%20should%20see%2C%20then%20the%20limits%20and%20the%20license.%20Do%20not%20invent%20installation%20commands%2C%20benchmark%20results%20or%20comparisons.%20Answer%20in%20my%20language.%20Public%20sources%3A%20https%3A%2F%2Fgithub.com%2Fqrcode-ai-com%2Fqrcode-barcode-scanner-rust%2Fblob%2Fmain%2Fdistribution%2Frpm%2FREADME.md%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-scanner%2Fcli%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fqr-code-generator%20https%3A%2F%2Fqrcode-ai.com%2Fen-US%2Fbarcode-generator)
 [![Copilot](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/copilot-v2.svg)](https://copilot.com/)
 [![DeepSeek](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/deepseek-v2.svg)](https://chat.deepseek.com/)
 [![Meta AI](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/meta-ai-v2.svg)](https://www.meta.ai/)
@@ -69,7 +85,7 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I build and install the qrscan package on Fedora? This is about QR Code & Barcode Scanner for Fedora, open source and published by QR Code AI. Provided README context (verify against the sources): qrscan reads QR codes and barcodes from image files on Fedora and prints a JSON report. This RPM installs the official Linux program of the release, for x86_64 and aarch64. Download it from the release: it is not in the Fedora repositories. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/rpm/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/cli https://qrcode-ai.com/en-US/barcode-scanner/cli https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
+How do I build and install the qrscan package on Fedora? This is about QR Code & Barcode Scanner for Fedora, open source and published by QR Code AI. Provided README context (verify against the sources): qrscan reads QR codes and barcodes from image files on Fedora and prints a JSON report. Install it with two commands from the COPR project. The package holds the official Linux program of the release, for x86_64 and aarch64. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/rpm/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/cli https://qrcode-ai.com/en-US/barcode-scanner/cli https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator
 ```
 
 </details>
@@ -78,7 +94,7 @@ How do I build and install the qrscan package on Fedora? This is about QR Code &
 
 ## Build the package
 
-The spec wraps the 0.14.1 Linux archives and keeps the program as published. On Fedora 44 with `rpm-build`, put both GNU/Linux archives and the source archive of the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1) in `rpm-build/SOURCES`, then run:
+The spec wraps the 0.14.2 Linux archives and keeps the program as published. On Fedora 44 with `rpm-build`, put both GNU/Linux archives and the source archive of the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2) in `rpm-build/SOURCES`, then run:
 
 ```sh
 rpmbuild -ba --define "_topdir $PWD/rpm-build" distribution/rpm/qrcode-barcode-scanner.spec
@@ -88,8 +104,8 @@ rpmbuild -ba --define "_topdir $PWD/rpm-build" distribution/rpm/qrcode-barcode-s
 
 ## Rebuild the published files
 
-The published `0.14.1-1.fc44` RPMs come from the spec of the tag
-`rpm-packages-v0.14.1` and two commands on Fedora 44. The spec on `main`
+The published `0.14.2-1.fc44` RPMs come from the spec of the tag
+`rpm-packages-v0.14.2` and two commands on Fedora 44. The spec on `main`
 can be at a later release. On aarch64, `rpmbuild -ba` writes the aarch64 RPM and the source RPM: two separate
 runs wrote the same bytes. On x86_64, `rpmbuild --rebuild` of that source RPM
 writes the x86_64 RPM. The build host, set
@@ -100,14 +116,14 @@ differ from the published bytes. Check the three files against the SHA-256
 manifest of the release.
 
 ```sh
-git checkout rpm-packages-v0.14.1
+git checkout rpm-packages-v0.14.2
 # aarch64, with the three engine archives in /tmp/rpm/SOURCES
 rpmbuild -ba --define "_topdir /tmp/rpm" --define "_buildhost reproducible.invalid" \
   distribution/rpm/qrcode-barcode-scanner.spec
 # x86_64, with the source RPM written above or the one of the release
 rpmbuild --rebuild --define "_topdir /tmp/rpm" --define "_buildhost reproducible.invalid" \
-  qrcode-barcode-scanner-0.14.1-1.fc44.src.rpm
-sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.14.1-1.fc44-SHA256SUMS
+  qrcode-barcode-scanner-0.14.2-1.fc44.src.rpm
+sha256sum --check --ignore-missing qrcode-barcode-scanner-rpm-0.14.2-1.fc44-SHA256SUMS
 ```
 
 ## What it reads
@@ -140,9 +156,9 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.1 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

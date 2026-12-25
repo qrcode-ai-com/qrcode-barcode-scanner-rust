@@ -1,0 +1,10 @@
+{
+  "displayName": "Leitor de QR Code e código de barras",
+  "description": "Leitor de QR Code e código de barras para as imagens do seu espaço de trabalho: clique com o botão direito em uma imagem, leia o texto exato e copie. Funciona offline e sem conta.",
+  "command.scan.title": "Ler QR Codes e códigos de barras",
+  "setting.profile.description": "Perfil do mecanismo usado em cada leitura.",
+  "setting.profile.full": "Todas as etapas de decodificação e a pontuação completa da qualidade de leitura. É o padrão do mecanismo.",
+  "setting.profile.fast": "Menos etapas de decodificação e uma pontuação reduzida da qualidade de leitura.",
+  "setting.profile.frame": "Somente decodificação, com as etapas pensadas para quadros de câmera. Sem pontuação de qualidade.",
+  "setting.budgetMs.description": "Tempo limite de uma leitura, em milissegundos. Deixe em branco para usar o do perfil (4000 para `full`, 800 para `fast`, 80 para `frame`). Com `0`, a leitura não tem limite de tempo."
+}

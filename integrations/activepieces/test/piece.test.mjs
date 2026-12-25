@@ -57,7 +57,7 @@ test('every output field has a name in the builder', async () => {
 
 test('the published manifest installs only the pinned engine', () => {
   assert.equal(published.main, './src/index.js');
-  assert.deepEqual(published.dependencies, { '@qrcode-ai-com/qrcode-barcode-scanner-wasm': '0.14.0' });
+  assert.deepEqual(published.dependencies, { '@qrcode-ai-com/qrcode-barcode-scanner-wasm': '0.14.2' });
   assert.equal(published.license, 'MIT');
   for (const key of ['scripts', 'devDependencies', 'bundleDeps', 'types']) assert.ok(!(key in published), `${key} is removed`);
   const source = readFileSync(bundlePath, 'utf8');
@@ -80,9 +80,9 @@ for (const profile of ['fast', 'frame', 'full']) {
     assert.deepEqual(result.codes.map((code) => code.symbology), ['qr_code', 'code128']);
     assert.equal(result.count, 2);
     assert.equal(result.complete, true);
-    assert.deepEqual([result.profile, result.engine], [profile, '0.14.0']);
+    assert.deepEqual([result.profile, result.engine], [profile, '0.14.2']);
     assert.deepEqual(result.file, { name: 'label.png', extension: 'png' });
-    assert.equal(result.report.versions.scanner, '0.14.0');
+    assert.equal(result.report.versions.scanner, '0.14.2');
     assert.equal(result.report.trace.budget_exhausted, false);
     assert.equal(result.report.score === null, profile === 'frame');
   });

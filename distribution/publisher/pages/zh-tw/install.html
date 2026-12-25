@@ -1,0 +1,96 @@
+<h1>安裝<span class="whole">條碼掃描器</span>與 <span class="whole">QR Code 掃描工具</span></h1>
+<p class="lead">這款開放原始碼的條碼掃描器也能讀取 QR Code，只要一行指令就能免費安裝。請選擇適合您電腦、程式語言或工具的那一行。各處使用的引擎都相同，除非另有註明，圖片都會留在您的電腦上。如果只有一個碼，又不想安裝任何東西，請開啟<a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8">線上 QR Code 掃描器</a>或<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">線上條碼掃描器</a>。</p>
+
+<h2 id="command-line">命令列：macOS、Linux 和 Windows</h2>
+<p>這些套件會安裝 <code>qrscan</code> 指令。它會讀取一張圖片，並輸出 JSON 報告，列出每個碼的格式和文字。連結的頁面為英文。</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">macOS 和 Linux 的 Homebrew</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Windows 的 Scoop</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Windows 的 Chocolatey</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix 和 NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux（AUR）</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Debian 和 Ubuntu 套件</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora（COPR）</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage，適用於較新的 Linux</a>用 <code>chmod +x</code> 賦予執行權限，再啟動檔案</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Android 的 Termux</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo（從原始碼編譯）</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer（WebAssembly 模組）</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>各系統的壓縮檔和檢查碼都在<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">版本發布頁面</a>（英文）。<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英文）會顯示上述部分套件庫目前提供的版本。兩篇繁體中文教學說明各項參數：<a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取 QR Code</a> 和<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取條碼</a>。</p>
+
+<h3 id="first-scan">用一張照片測試安裝結果</h3>
+<p>下載的照片是一個包裹，標籤上有兩個碼。指令最後用 <code>jq</code> 只留下每個碼的格式和文字。</p>
+<pre tabindex="0" aria-label="掃描包裹照片的指令與結果"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>第一行指令下載的照片。</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">容器映像檔</h2>
+<p>這個映像檔可在 Linux AMD64 和 ARM64 上執行 <code>qrscan</code>，不必再安裝其他東西。三個登錄庫提供的映像檔都相同，請選擇您的伺服器已在使用的那一個。各頁面為英文。</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>如果您需要透過 HTTP 接收圖片的服務，請使用 <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP 映像檔</a>（英文頁面）。<a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/docker">繁體中文 Docker 教學</a>示範如何掛載資料夾並查看報告。</p>
+
+<h2 id="libraries">供程式使用的函式庫</h2>
+<p>每個函式庫都包含引擎，或在同一台電腦上呼叫引擎，因此您的應用程式不必呼叫伺服器就能讀取圖片。套件頁面為英文。</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">瀏覽器中的 JavaScript</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno（JSR）</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">iOS 和 macOS 的 Swift</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Android 的 Kotlin（JitPack）</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# 和 .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Go 和 PHP 套件會呼叫 <code>qrscan</code> 指令，請先安裝該指令。網頁可以從 <a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a> 或 <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>（英文）載入瀏覽器套件，不需要建置步驟。</p>
+
+<h2 id="agents">AI 代理</h2>
+<p>透過 MCP 伺服器或技能，AI 助理就能讀取電腦中圖片裡的碼。連結的頁面為英文。</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP 伺服器</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">適用於各種程式開發代理的技能</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">技能（Tessl）</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Gemini CLI 擴充功能</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">應用程式、編輯器與自動化</h2>
+<p>這些版本要從各工具的商店安裝。<a href="/zh-tw/#integrations">首頁</a>介紹每個版本，也標明哪些仍在審查中。</p>
+<ul>
+<li>瀏覽器：<a href="https://addons.mozilla.org/zh-TW/firefox/addon/qr-code-barcode-scanner/">Firefox 擴充功能</a></li>
+<li>網站：<a href="https://tw.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress 外掛</a>（說明為英文）和 <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla 模組</a></li>
+<li>編輯器或筆記本（英文）：<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS Code</a>、<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a>、<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>、<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a>、<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>自動化（英文）：<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>、<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>、<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>、<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>、<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>AI 生成圖片（英文）：<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">ComfyUI 節點</a></li>
+</ul>
+
+<h2 id="try">先試用再安裝</h2>
+<ul>
+<li>在瀏覽器中：<a {{demo}}>辨識引擎試用頁</a>{{demo.note}}，以及在 <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a> 開啟的試用頁原始碼（英文）</li>
+<li>在筆記本中：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> 或 <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英文）</li>
+<li>在現成的頁面上：<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>（英文）或 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=zh-tw" hreflang="zh-Hant">Streamlit</a></li>
+</ul>
+<p>需要測試用的碼時，請<a href="https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8">產生 QR Code</a> 或<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8">產生條碼</a>，保留您輸入的文字，再與掃描結果比對。如果是已印好的碼，可以使用 iPhone 和 Android 的免費 App：<a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app">QR Code App</a> 和<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">條碼 App</a>。其他教學示範如何在您的工具中使用掃描器，分為 <a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">QR Code</a> 和<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">條碼</a>兩類。</p>
+
+<h2 id="problems">安裝失敗時</h2>
+<ul>
+<li><strong>找不到指令：</strong>開啟新的終端機，讓系統重新讀取 PATH。</li>
+<li><strong>macOS 封鎖下載的壓縮檔：</strong>先與版本發布頁面比對 <span class="whole">SHA-256</span>，再到檔案所在的資料夾執行 <code>xattr -d com.apple.quarantine qrscan</code>。使用 Homebrew 則不需要這個步驟。</li>
+<li><strong>Termux 找不到套件：</strong>請先執行 <code>pkg install tur-repo</code>。</li>
+<li><strong>Go 或 PHP 找不到 <code>qrscan</code>：</strong>請安裝任一個<a href="#command-line">命令列套件</a>。</li>
+<li><strong>完全找不到碼：</strong>先試試上方的包裹照片，再閱讀<a href="/zh-tw/scan-qr-code-help/#scan-tips">掃描訣竅</a>。</li>
+</ul>
+<p>其他狀況，歡迎<a href="/zh-tw/scan-qr-code-help/#issues">提問或回報問題</a>。</p>

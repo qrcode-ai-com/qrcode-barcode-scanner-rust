@@ -11,16 +11,33 @@ to create: both open the notebook from a tag of this repository.
 2. Cut the tag on that commit at once: until it exists, the buttons open nothing. Only the owner creates a `demos-v*` tag.
 
    ```sh
-   git fetch origin && git tag -a demos-v0.14.1-r2 origin/main -m 'Colourful examples on engine 0.14.1'
-   git push origin demos-v0.14.1-r2
+   git fetch origin && git tag -a demos-v0.14.2 origin/main -m 'Colourful examples on engine 0.14.2'
+   git push origin demos-v0.14.2
    ```
 
 3. Open both addresses once, before a visitor does.
 
 | Host | Address |
 | --- | --- |
-| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.1-r2/examples/notebooks/scan-images.ipynb` |
-| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
+| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2/examples/notebooks/scan-images.ipynb` |
+| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
+
+## Rebuild the notebook of each language
+
+`scan-images.fr.ipynb`, `.de`, `.es`, `.pt-BR`, `.it` and `.ja` hold the code cells of `scan-images.ipynb`,
+the photographs of their language and the words of `texts/<language>.md`. After a change of the English
+notebook, of these words or of the photographs, write and run them again:
+
+```sh
+python3 -m venv /tmp/notebooks
+/tmp/notebooks/bin/pip install -r binder/requirements.txt
+/tmp/notebooks/bin/pip install nbclient==0.11.0 ipykernel==7.4.0
+PATH=/tmp/notebooks/bin:$PATH python3 examples/notebooks/languages.py --run /tmp/notebooks/bin/jupyter-execute
+python3 examples/notebooks/languages.py --check
+```
+
+They open on Google Colab from `main`, so a merge puts them online:
+`https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.fr.ipynb`.
 
 ## Check that Colab is public
 
@@ -30,13 +47,13 @@ lines `qr_code https://qrc-ai.com/76xMa` and `code128 STOCK-4827`. Under step 4,
 line around each of its five codes.
 
 Then sign in to a Google account once and choose **Runtime › Run all**, then **Run anyway**. Every
-cell must finish without an error, and step 8 must print `qrcode-barcode-scanner 0.14.1` and the
+cell must finish without an error, and step 8 must print `qrcode-barcode-scanner 0.14.2` and the
 name of a `manylinux` wheel.
 
 ## Check that Binder is public
 
 ```sh
-curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.1-r2'
+curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2'
 ```
 
 `200` means that the launch page opens. Then open the address in a private window, wait for

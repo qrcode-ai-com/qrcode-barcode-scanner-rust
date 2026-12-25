@@ -1,6 +1,6 @@
 // The folder to upload for each store: every file, text and answer its form asks for.
 //
-//   node scripts/store-forms.mjs [--build build] [--out build/store-forms]
+//   node scripts/store-forms.mjs [--build build] [--out build/store-forms] [--images DIR]
 //
 // Run `npm run build` first. Writes, under OUT:
 //   chrome/ edge/      FIELDS.md (each field of the form, in order), the package, images/,
@@ -8,11 +8,14 @@
 //   firefox/           FIELDS.md, the add-on, the source package, amo-metadata.json, images/ and
 //                      texts/<language>.md
 //   SHA256SUMS         every file above
+// DIR holds one folder of pictures per language, named like its catalog (DIR/fr/), as
+// `npm run store-images -- --language CODE` writes them. Chrome and Edge show them in that language; a
+// language without a folder shows the English ones.
 // Nothing is uploaded: the store accounts, their agreements and the submit buttons are the
 // publisher's. listing/*.md give the reasons and the store pages each answer was read on.
 import { createHash } from 'node:crypto';
 import {
-  copyFileSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync,
+  copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -28,6 +31,7 @@ const option = (name, fallback) => {
 };
 const build = resolve(option('--build', join(HERE, 'build')));
 const out = resolve(option('--out', join(HERE, 'build', 'store-forms')));
+const localized = option('--images', null);
 
 const SCREENSHOTS = [
   ['screenshot-1-scan-1280x800.png', 'A parcel label read in the scanner tab: a QR code and a Code '
@@ -41,10 +45,12 @@ const SCREENSHOTS = [
 ];
 const SMALL_TILE = 'promo-small-440x280.png';
 const LARGE_TILE = 'promo-marquee-1400x560.png';
-// The name already holds "QR Code", "Barcode" and "Scanner": the terms add the words it lacks. At
-// most seven terms of 30 characters and 21 words in all.
-export const EDGE_SEARCH_TERMS = ['QR code reader', 'barcode reader', 'scan QR code from image',
-  'QR code screenshot', 'decode QR code', 'Data Matrix', 'EAN UPC barcode'];
+/**
+ * The search terms of Edge, by catalog. The name already holds "QR Code", "Barcode" and "Scanner":
+ * the terms add the words it lacks. At most seven terms of 30 characters and 21 words in all.
+ */
+export const EDGE_SEARCH_TERMS = JSON.parse(readFileSync(join(HERE, 'listing',
+  'edge-search-terms.json'), 'utf8'));
 /** The languages to fill first, when the texts are pasted by hand. */
 const FIRST = ['en', 'en_US', 'en_GB', 'es', 'es_419', 'pt_BR', 'de', 'fr', 'ja', 'ko', 'it', 'ru',
   'pl', 'tr', 'nl', 'zh_TW', 'zh_CN', 'id', 'vi', 'hi', 'ar'];
@@ -70,6 +76,8 @@ const pictures = [...SCREENSHOTS.map(([name]) => name), SMALL_TILE, LARGE_TILE]
   .map((name) => [name, `images/${name}`]);
 const screenshotList = SCREENSHOTS.map(([name, what], index) =>
   `${index + 1}. \`images/${name}\`: ${what}.`).join('\n');
+
+const names = (codes) => codes.map((code) => `\`${code}\``).join(', ');
 
 /** The answers Chrome and Edge ask for in the same words, or nearly. */
 const privacyAnswers = `**Single purpose**
@@ -101,11 +109,21 @@ or used for another purpose.
 
 function descriptions(store) {
   const listings = chromiumListings(texts, store);
-  const rows = [['code', 'language', 'tool links', 'name', 'summary', 'description file']];
+  const rows = [['code', 'language', 'tool links', 'name', 'summary', 'description file', 'pictures',
+    ...(store === 'edge' ? ['search terms'] : [])]];
+  const shown = [];
   for (const [code, entry] of Object.entries(listings)) {
     write(`${entry.description}\n`, store, 'descriptions', `${code}.txt`);
+    const pictured = localized && existsSync(join(localized, code));
+    if (pictured) {
+      shown.push(code);
+      for (const [name] of pictures) {
+        copyFileSync(join(localized, code, name), file(store, 'images', code, name));
+      }
+    }
     rows.push([code, entry.language, entry.region ?? 'en-US (English)', entry.name, entry.summary,
-      `descriptions/${code}.txt`]);
+      `descriptions/${code}.txt`, pictured ? `images/${code}/` : 'images/',
+      ...(store === 'edge' ? [(EDGE_SEARCH_TERMS[code] ?? EDGE_SEARCH_TERMS.en).join('; ')] : [])]);
   }
   write(csv(rows), store, 'languages.csv');
   const without = Object.entries(listings).filter(([, entry]) => !entry.region)
@@ -113,9 +131,13 @@ function descriptions(store) {
   return `The package holds ${rows.length - 1} languages. The store reads the name and the summary of each
 one from the package; only the description is typed. Choose a language in the form, then paste
 \`descriptions/<code>.txt\`. \`languages.csv\` names each code. ${without.length} languages have no pages on
-qrcode-ai.com, so their text gives the English page and says it is in English: ${without.map((code) => `\`${code}\``).join(', ')}.
+qrcode-ai.com, so their text gives the English page and says it is in English: ${names(without)}.
 
-If you paste by hand, start with these ${FIRST.length}: ${FIRST.map((code) => `\`${code}\``).join(', ')}.`;
+${shown.length === 0 ? '' : `These languages have their own pictures, with the words, the prices and the QR codes of their
+country, in \`images/<code>/\`: ${names(shown.filter((code) => !without.includes(code)))}. Upload the same six files there.
+${shown.some((code) => without.includes(code)) ? `Those of ${names(shown.filter((code) => without.includes(code)))} show the extension in their language, over the English pages.
+` : ''}
+`}If you paste by hand, start with these ${FIRST.length}: ${names(FIRST)}.`;
 }
 
 function chrome() {
@@ -213,12 +235,13 @@ ${privacyAnswers}
   languages**
 - **Small promotional tile:** \`images/${SMALL_TILE}\` (440 × 280), then duplicate it
 - **Large promotional tile:** \`images/${LARGE_TILE}\` (1400 × 560), then duplicate it
-- **Screenshots** (1280 × 800, in this order), then duplicate them:
+- **Screenshots** (1280 × 800, in this order), then duplicate them, and replace the pictures of the
+  languages that have their own:
 
 ${screenshotList}
 
 - **YouTube video:** empty
-- **Search terms:** ${EDGE_SEARCH_TERMS.map((term) => `\`${term}\``).join(', ')}
+- **Search terms**, those of each language in \`languages.csv\`; in English: ${EDGE_SEARCH_TERMS.en.map((term) => `\`${term}\``).join(', ')}
 
 ### Other languages
 

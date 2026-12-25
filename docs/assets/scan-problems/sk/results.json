@@ -1,0 +1,76 @@
+{
+ "scanner": "qrscan 0.14.1",
+ "program": "19d0e0ad82a311e936d47861428ac38a649d29e1a1b349a86c95e1fd3bd05446",
+ "pictures": {
+  "moved": {
+   "photograph": "concert.jpg",
+   "photograph_sha256": "4c3ba740d8cffff4f1f80423167aed3e17c1c92dd1a4cdc52d3a98c13d41bde5",
+   "sha256": "4f7a1d0ac8be00f738146f4858f5a011c0ad9da74fdea4e135381c90870098c3",
+   "strength": 2.4,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/sk-SK"
+    ]
+   ]
+  },
+  "far": {
+   "photograph": "market.jpg",
+   "photograph_sha256": "dec976cdbfd66dac442893b7a884a1f6c96cac34b6dab4d8febccdf62e82bc52",
+   "sha256": "613b1817cc0d21cbdf9f2e1d2327f28f5472f9246c2dd0e70bf681209916a1e5",
+   "strength": 1.0,
+   "before": [
+    [
+     "data_matrix",
+     "DEBNA-07"
+    ]
+   ],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/sk-SK"
+    ],
+    [
+     "data_matrix",
+     "DEBNA-07"
+    ]
+   ]
+  },
+  "reflection": {
+   "photograph": "cafe.jpg",
+   "photograph_sha256": "f70140031b45047883fa7dd50f426cb55532bce48477d454ebf2f315d7f9b03b",
+   "sha256": "97adb9be4ad3bb064a2ec71fc4c98d443435f7f1d388807e1a2c4d233c69cddf",
+   "strength": 0.2,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/sk-SK"
+    ]
+   ]
+  },
+  "covered": {
+   "photograph": "parcel.jpg",
+   "photograph_sha256": "2d03fc974ad03ebc7d58687e3857bd271e47ce7e76278965eac036f62e0a542a",
+   "sha256": "e4686d825fc8a886179017e32c6cafd8867005c4a529361e25ad0ab5e77e84a2",
+   "strength": 0.12,
+   "before": [
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/sk-SK"
+    ],
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ]
+  }
+ }
+}

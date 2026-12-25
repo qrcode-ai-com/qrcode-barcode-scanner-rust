@@ -1,0 +1,332 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">QR-kodeleser en strepieskodeleser, gratis en met oop bronkode</h1>
+<p class="lead">Hierdie QR-kodeleser is ook ’n strepieskodeleser. Dit lees ’n foto, skermskoot of etiket en
+wys die formaat en presiese teks van elke kode. Dit is gratis en werk in jou blaaier én in jou eie app.</p>
+<p class="actions"><a class="action" href="/af/installeer-strepieskodeleser/">Installeer die leser</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Jy het geen rekening nodig nie. Die leesenjin werk sonder internet, en die beeld wat jy in die
+demo oopmaak, bly op jou toestel.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Weergawe 0.14.2 lees vyf kodes op hierdie foto:</p>
+<dl>
+<dt>QR-kode</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Watter <span class="whole">QR-kodes</span> en strepieskodes kan dit lees?</h2>
+<p>Een skandering kan verskeie kodes in verskillende formate gee. Hoe goed ’n beskadigde of skewe kode lees,
+hang van die formaat af.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR-kodes</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Op hierdie foto: QR-kode, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Matrikskodes en gestapelde kodes</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Op hierdie foto: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Strepieskodes op produkte</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Op hierdie foto: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Ander strepieskodes</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Op hierdie foto: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Die leser in die gereedskap wat jy reeds gebruik</h2>
+<p>Al die weergawes hieronder gebruik dieselfde leesenjin. Die bladsy oor
+<a href="/privacy/" hreflang="en">privaatheid</a> (in Engels) sê wat elkeen lees, bewaar en stuur.</p>
+
+<h3 id="browser">In jou blaaier en op jou webwerf</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Blaaieruitbreiding</h4>
+<p>Regskliek op ’n beeld en kies “Skandeer hierdie beeld”. Jy sien elke kode se teks voordat jy ’n skakel
+oopmaak. Die uitbreiding is beskikbaar vir Firefox. Die weergawes vir Chrome en Edge is nog nie in hul winkels
+nie.</p>
+<p class="links"><a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Voeg
+by Firefox</a> <span>die winkelbladsy is in Engels</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress-inprop</h4>
+<p>Sit die leser met ’n blok of kortkode op ’n bladsy. Die besoeker kies ’n beeld of neem ’n foto.</p>
+<p class="links"><a href="https://af.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>beskrywing in Engels</span></p>
+</li>
+<li>
+<h4>Joomla-module</h4>
+<p>Dieselfde leser op enige moduleposisie van jou Joomla-sjabloon.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">In jou ontwerpprogram, voor jy druk</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner vir Canva</h4>
+<p>Kies die beeld van ’n etiket in jou ontwerp en vergelyk die kodes met die regte waarde.</p>
+<p class="links"><span class="soon">Word deur Canva nagegaan</span> <a href="/af/skandeer-qr-kode-canva/">Gids
+stap vir stap</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Byvoeging vir Adobe Express</h4>
+<p>Lees die kodes op een bladsy van jou ontwerp of op die eerste 20 bladsye.</p>
+<p class="links"><span class="soon">Word deur Adobe nagegaan</span>
+<a href="/af/skandeer-qr-kode-van-foto/#adobe-express">Hoe om dit te gebruik</a></p>
+</li>
+<li>
+<h4>Photoshop-inprop</h4>
+<p>Gaan al die kodes in die dokument na, of net dié in die gebied wat jy kies.</p>
+<p class="links"><span class="soon">In ontwikkeling</span>
+<a href="/af/skandeer-qr-kode-van-foto/#photoshop">Hoe om dit te gebruik</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">In ’n koderedigeerder of notaboek</h3>
+<ul class="rows">
+<li>
+<h4>VS Code-uitbreiding</h4>
+<p>Regskliek op ’n beeld in jou projek, lees die kodes en kopieer die teks.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian-inprop</h4>
+<p>Lees die kodes op ’n beeld in jou kluis en sit die teks in jou nota.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>JupyterLab-uitbreiding</h4>
+<p>Regskliek op ’n beeld in die lêerlys. Alles gebeur in jou blaaieroortjie.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari-inprop</h4>
+<p>Trek ’n raam om die kodes in ’n beeldlaag en wys hul teks.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI-nodusse</h4>
+<p>Kyk of ’n gegenereerde beeld nog die regte skakel of nommer bevat.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Met ’n KI-agent</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP-bediener</h4>
+<p>Jou KI-assistent lees die kodes op beelde wat op jou rekenaar is.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Vaardigheid (skill) vir kodeeragente</h4>
+<p>Leer die agent om eers die beeld te skandeer voordat hy die kode gebruik.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Inprop vir Claude Code
+en Codex</a></p>
+</li>
+<li>
+<h4>OpenClaw-inprop</h4>
+<p>Lees kodes van ’n foto, skermskoot of strokie wat in die gesprek gestuur is.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw op
+ClawHub</a></p>
+</li>
+<li>
+<h4>Dify-inprop</h4>
+<p>’n Hulpmiddel vir Dify se werkvloeie en agente: ’n beeld gaan in, die kodes se teks kom uit.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pi-pakket</h4>
+<p>Lees die kodes op ’n beeld direk vanuit die kodeeragent Pi.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi op npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi-galery</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">In outomatisering</h3>
+<ul class="rows">
+<li>
+<h4>HTTP-diens op jou eie bediener</h4>
+<p>’n Klein bediener: stuur vir hom ’n beeld en kry ’n JSON-verslag terug.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Houerbeeld</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Skandeer die beelde in ’n bewaarplek en meld ’n fout as ’n verwagte teks ontbreek.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>n8n-nodus</h4>
+<p>Lees kodes van die beelde in jou werkvloei, op jou eie n8n-bediener.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n op
+npm</a></p>
+</li>
+<li>
+<h4>Node-RED-nodus</h4>
+<p>Lees ’n beeldlêer, of die grepe daarvan, op die masjien waar Node-RED loop.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Activepieces-komponent</h4>
+<p>Voeg ’n stap by jou vloeie wat kodes van ’n beeld lees.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+op npm</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Werk deur ’n lys beeldadresse of beeldlêers en gee een resultaat vir elke beeld.</p>
+<p class="links"><span>In Engels:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Die weergawes vir Raycast, Zapier, Make en Replicate is nog nie in hul katalogusse nie. Hul
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">bronkode</a>
+is oop, met ’n beskrywing in Engels.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">’n Strepieskodeleser in jou eie app</h2>
+<div class="code">
+<div>
+<p>Die pakkette bevat die leesenjin self, so jou app lees beelde sonder ’n bediener.</p>
+<p>Die voorbeeld is in Python. Stoor <a href="{{parcel.original}}">hierdie foto van ’n pakkie</a> langs jou
+skrip. Op die etiket is ’n QR-kode en ’n Code 128-strepieskode, en die voorbeeld skryf vir elkeen een
+reël.</p>
+<p>Die Python-dokumentasie is op <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Nog twee
+bladsye in Engels:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">die Rust-pakket
+op docs.rs</a> en <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">die eerste
+program in elke taal</a>.</p>
+<p>Daar is ook ’n kort gids in Afrikaans: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/af" hreflang="af">skandeer ’n QR-kode of strepieskode uit ’n foto</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Voorbeeld in Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript in die blaaier</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Opdragreël op macOS en Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Opdragreël op Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Die pakkette vir Flutter, Swift, Kotlin, .NET, Go, PHP, Docker en Linux is op die
+<a href="/af/installeer-strepieskodeleser/">installasiebladsy</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Algemene vrae</h2>
+<dl class="questions">
+<div><dt>Hoe skandeer ek ’n QR-kode van ’n foto?</dt>
+<dd>Regskliek in Firefox op die foto en kies “Skandeer hierdie beeld”. In die terminaal tik jy <code>qrscan
+photo.jpg</code>.</dd></div>
+<div><dt>Word my beeld êrens heen gestuur?</dt>
+<dd>Die leesenjin stuur niks nie. Sommige weergawes loop op ’n bediener wat jy self kies, soos Apify of jou
+eie HTTP-diens. Hulle word in die <a href="/privacy/#integrations" hreflang="en">beskrywing van
+privaatheid</a> (in Engels) gelys.</dd></div>
+<div><dt>Maak die leser die skakel in die QR-kode oop?</dt>
+<dd>Nee. Jy sien die adres as teks, en dit gaan net oop as jy dit self oopmaak.</dd></div>
+<div><dt>Watter beelde kan ek skandeer?</dt>
+<dd>PNG, JPEG, WebP en GIF. As geen kode gevind word nie, volg die
+<a href="/af/skandeer-qr-kode-van-foto/#scan-tips">skandeerwenke</a>.</dd></div>
+<div><dt>Het ek internet nodig?</dt>
+<dd>Nie om ’n kode te lees nie. Die enjin is in die pakket wat jy installeer en werk sonder
+verbinding.</dd></div>
+<div><dt>Mag ek dit in ’n kommersiële produk gebruik?</dt>
+<dd>Ja, as jy die lisensietekste behou. Die kode het ’n MIT-lisensie, en sommige dele ’n Apache-2.0-lisensie.
+Die besonderhede is op die <a href="/terms/" hreflang="en">lisensiebladsy</a> (in Engels).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Net een beeld? Skandeer dit aanlyn</h2>
+<p>QR Code AI lees ’n kode met die kamera of van ’n beeld sonder dat jy iets installeer. Jy kan ook daar kodes
+maak om mee te toets.</p>
+<ul>
+<li>Lees ’n kode: <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder">aanlyn QR-kodeleser</a> of
+<a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder">aanlyn strepieskodeleser</a></li>
+<li>Op jou foon: <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/app">app vir QR-kodes</a> en
+<a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/app">app vir strepieskodes</a></li>
+<li>Maak jou eie: <a href="https://qrcode-ai.com/af-ZA/qr-code-generator">skep ’n QR-kode</a> of
+<a href="https://qrcode-ai.com/af-ZA/strepieskodegenerator">skep ’n strepieskode</a></li>
+<li>Gidse met prente: <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations">QR-kodes in jou
+gereedskap</a> en <a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations">strepieskodes in
+jou gereedskap</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

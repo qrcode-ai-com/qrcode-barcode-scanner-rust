@@ -93,21 +93,21 @@ Plus **GS1 awareness** (element strings + Digital Link with a per-criterion
 | `qrcode-barcode-scanner-cli` (`qrscan`) | crates.io | scripts, CI gates |
 | `@qrcode-ai-com/qrcode-barcode-scanner` | npm | Node servers (async, libuv pool) |
 | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` | npm | browsers (one portable WASM, no SIMD) |
-| `qrcode-barcode-scanner` | PyPI | Python — abi3 wheels, declared CPython 3.9 → 3.14 compatibility in 0.14.1 |
+| `qrcode-barcode-scanner` | PyPI | Python — abi3 wheels, declared CPython 3.9 → 3.14 compatibility in 0.14.2 |
 | [`qrcode-barcode-scanner`](/api/mobile) (Kotlin) | JitPack, under `com.github.qrcode-ai-com` | Android (UniFFI), prebuilt AAR |
-| [`QRCodeBarcodeScanner`](/api/mobile) (Swift) | SwiftPM, 0.14.1 public by repository URL | iOS and macOS (UniFFI), prebuilt xcframework |
+| [`QRCodeBarcodeScanner`](/api/mobile) (Swift) | SwiftPM, 0.14.2 public by repository URL | iOS and macOS (UniFFI), prebuilt xcframework |
 | [`qr_barcode_scanner`](/api/flutter) | pub.dev | Flutter — typed `ScanReport`, signed precompiled native library or Rust compiled at app-build time |
 
 <Note>
 The Rust core, CLI, Node native, browser WASM and Python packages are public in
-**0.14.1**. The six native npm platform packages are automatic dependencies of
+**0.14.2**. The six native npm platform packages are automatic dependencies of
 the Node parent. Mobile bindings, JSR, agent adapters and container images have
 separate publication and qualification gates. Flutter is public under verified
 publisher `qrcode-ai.com`; its [native consumer evidence](/api/flutter#native-consumer-evidence)
 records scans on an Android emulator and an iPhone simulator. The Android library
 is public on JitPack; a clean project scanned with it on Android 14 and 15
 emulators. Neither has a recorded scan on a physical device.
-The Swift package `QRCodeBarcodeScanner` 0.14.1 is public from its own
+The Swift package `QRCodeBarcodeScanner` 0.14.2 is public from its own
 repository and listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift); a macOS SwiftPM
 consumer scanned with it.
 Old package versions remain
@@ -135,7 +135,7 @@ payload and complete report when evaluating your own application.
 
 <Note>
 Project-authored development source is **MIT**, maintained by Thibaut Mélen & Nicolas Cella
-for QR Code AI, a product of SuperNovae Studio. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) separates
+for [QR Code AI](https://qrcode-ai.com/en-US), a product of SuperNovae Studio. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) separates
 this source grant, third-party notices and the original licenses retained by published archives.
 </Note>
 
@@ -146,3 +146,8 @@ this source grant, third-party notices and the original licenses retained by pub
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **SDK guides** | [QR code scanner SDKs](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) | [Barcode scanner SDKs](https://qrcode-ai.com/en-US/barcode-scanner/sdk) |
 | **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+
+On a phone, the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) read the same formats
+without a connection. They are made by [QR Code AI](https://qrcode-ai.com/en-US), like the
+scanner on this site.

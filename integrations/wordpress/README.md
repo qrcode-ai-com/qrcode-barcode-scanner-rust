@@ -41,7 +41,7 @@ The block settings and the shortcode choose the same three things:
 | --- | --- | --- |
 | Reading mode | `profile="full"`, `"fast"` or `"frame"` | The mode chosen first: thorough, fast or quickest. The visitor can change it under the results. |
 | Full report | `report="yes"` | Shows the engine's complete JSON report under the results. |
-| Credit line | `credit="yes"` | Shows a sentence with links to QR Code AI. It is off unless you turn it on. |
+| Credit line | `credit="yes"` | Shows two sentences with links to the pages of QR Code AI in the language of the site. It is off unless you turn it on. |
 
 For example, `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 
@@ -50,6 +50,8 @@ For example, `[qrcode_barcode_scanner profile="fast" report="yes"]`.
 </p>
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -77,6 +79,35 @@ How do I add a QR code and barcode scanner to a WordPress page, and where are th
 </details>
 
 <!-- /qrcode-ai-readme-actions:v2 -->
+
+## The language of your site
+
+The scanner, its messages and the block settings follow the language of the WordPress site. They speak 38 languages: English in the code, and the others in 41 files.
+
+| Site | Texts |
+| --- | --- |
+| French, of France, Canada and Belgium | French |
+| German | German with du, or with Sie on a formal or a Swiss site |
+| Spanish | Spanish of Spain, or of Mexico for Latin America |
+| Portuguese | Portuguese of Brazil, or of Portugal for the other countries |
+| Chinese | simplified, or traditional for Taiwan and Hong Kong |
+| Dutch of the Netherlands and Belgium, Norwegian Bokmål and Nynorsk, Arabic and Moroccan Arabic | Dutch, Norwegian Bokmål, Arabic |
+| Afrikaans, Bulgarian, Catalan, Czech, Danish, Finnish, Greek, Hebrew, Hindi, Hungarian, Icelandic, Indonesian, Italian, Japanese, Korean, Lithuanian, Malay, Polish, Romanian, Russian, Serbian, Slovak, Slovenian, Swedish, Tamil, Thai, Turkish, Ukrainian, Vietnamese | the same language |
+| Another language | English, until its translation on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/qr-code-ai-qr-barcode-scanner/) is complete |
+
+A translation from translate.wordpress.org, or your own in `wp-content/languages/plugins`, always comes before the one of the plugin.
+
+In Arabic and in Hebrew the block and the scanner read from right to left. The text of a code keeps its own direction, so an address still starts at its left.
+
+### Add a language
+
+1. Copy a file of [languages](languages) under the [WordPress locale](https://make.wordpress.org/polyglots/teams/) of the language, such as `et.json`, and translate its texts. A text keeps its placeholders, such as `%1$s`.
+2. Write the plural rule that WordPress uses for the language in `plural`, and one form for each of its results. A form may leave its number out only when it answers for one number, as Arabic does for one code and for two.
+3. Name in `serves` the other locales this file answers for.
+4. Add the language to the two tables of [test/languages.test.mjs](test/languages.test.mjs): the form of 0, 1, 2, 3, 5, 11, 21 and 101 codes, and the site its links open.
+5. Run `npm run build` and `npm test`. The build stops when a text is missing or has lost a placeholder. No code changes.
+
+The addresses of [QR Code AI](https://qrcode-ai.com/en-US) in 48 languages and regions are in [site-pages.json](site-pages.json).
 
 ## Try it with two known codes
 
@@ -122,7 +153,7 @@ The step by step guides cover [QR codes in WordPress](https://qrcode-ai.com/en-U
 - Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
-The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
+The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.2. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
 
 ## Privacy and speed
 
@@ -143,7 +174,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-This writes `build/qr-code-ai-qr-barcode-scanner-0.1.4.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
+This writes `build/qr-code-ai-qr-barcode-scanner-0.1.7.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
 
 To run the tests, on a new WordPress site that starts on your computer:
 
@@ -153,6 +184,8 @@ npm test
 node node_modules/playwright/cli.js install chromium
 npm run test:playground
 ```
+
+With Docker, `npm run test:wordpress` does the same on WordPress with Apache and MariaDB, in Polish, Japanese, Korean, Arabic and Hebrew. `node test/wordpress.mjs --locales de_DE,es_MX` takes other languages.
 
 [LISTING.md](LISTING.md) explains how a version reaches the WordPress Plugin Directory.
 

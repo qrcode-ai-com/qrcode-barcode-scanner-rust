@@ -1,0 +1,66 @@
+<h1>Får ikke skannet QR-kode: årsaker og løsninger</h1>
+<p class="lead">Får du ikke skannet en QR-kode, er årsaken ofte enkel: et uskarpt bilde, gjenskinn, et skjult hjørne eller for blek trykkfarge. Fire tester viser hvor problemet ligger. Deretter får du åtte årsaker og ser hva du må endre.</p>
+
+<h2 id="tests">Fire tester som finner årsaken</h2>
+<ol>
+<li><strong>Skann en annen kode med samme telefon.</strong> Går ikke det heller? Da ligger feilen i telefonen: Tørk av linsen, og gi tilgang til kameraet i innstillingene.</li>
+<li><strong>Skann samme kode med en annen telefon.</strong> Går det? Da er koden i orden, og det er den første telefonen du må se på.</li>
+<li><strong>Skygg for koden med hånden.</strong> Går det nå? Da var det gjenskinn som skjulte den.</li>
+<li><strong>Les teksten som vises, bokstav for bokstav.</strong> Vises teksten, men siden åpnes ikke? Da er koden i orden, og feilen ligger i lenken.</li>
+</ol>
+<p>Har du ingen annen telefon i nærheten? Ta et bilde, og <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner">skann QR-koden fra bildet</a> eller <a href="https://qrcode-ai.com/no-NO/strekkodeleser">les strekkoden på nett</a>, rett i nettleseren.</p>
+
+<h2 id="now">Fem årsaker du kan gjøre noe med på stedet</h2>
+<p>Hvert eksempel viser det samme bildet to ganger. Ved krysset finner leseren vår ingen QR-kode. Ved haken viser den teksten.</p>
+<h3>Hånden beveget seg</h3>
+<figure class="sample">
+<img {{scan_moved}}>
+<figcaption><p>Hold telefonen med begge hender, og vent et sekund til bildet er skarpt. Er det mørkt, trenger du mer lys.</p></figcaption>
+</figure>
+<h3>Telefonen er for langt unna</h3>
+<figure class="sample">
+<img {{scan_far}} loading="lazy">
+<figcaption><p>Gå nærmere til koden fyller omtrent halve skjermen. Må folk bøye seg ned for å skanne den, er koden for liten til å stå der.</p></figcaption>
+</figure>
+<h3>Gjenskinn skjuler en del av koden</h3>
+<figure class="sample">
+<img {{scan_reflection}} loading="lazy">
+<figcaption><p>Gå et skritt til siden, eller vipp på skiltet. Velg matt papir neste gang du trykker.</p></figcaption>
+</figure>
+<h3>Teip, en finger eller smuss dekker koden</h3>
+<figure class="sample">
+<img {{scan_covered}} loading="lazy">
+<figcaption><p>Få først fram de tre store firkantene i hjørnene: Det er dem leseren bruker for å finne en QR-kode. Strekkoden på denne etiketten blir lest på begge bildene, for hver kode leses for seg.</p></figcaption>
+</figure>
+<h3>Overflaten er buet</h3>
+<p>Vri på gjenstanden til du ser hele koden, eller glatt ut etiketten. På en boks eller en tube bør strekkoden trykkes på langs, ikke rundt.</p>
+
+<h2 id="print">Tre årsaker du bør gjøre noe med før trykking</h2>
+<ul>
+<li><strong>Ingen tom kant.</strong> La det være tomt hele veien rundt koden. En ramme, en tekst eller et bilde som berører den, kan være nok til å stoppe skanningen.</li>
+<li><strong>For blek farge.</strong> Bruk en svært mørk farge på en svært lys bakgrunn.</li>
+<li><strong>Omvendte farger.</strong> Noen enheter leser en lys kode på mørk bakgrunn, andre gjør det ikke. Hold deg til mørke streker på lys bakgrunn, særlig på et produkt.</li>
+</ul>
+<p>Trykk ett eksemplar i endelig størrelse, og skann det med to telefoner på stedet der koden skal brukes.</p>
+
+<h2 id="barcode">Strekkoden lar seg ikke skanne</h2>
+<p>Hold telefonen rett foran, slik at alle strekene og litt hvitt på hver side er med i bildet. En strekkode som er kuttet i kanten, eller som mangler en strek fra topp til bunn, har mistet noen av tallene sine.</p>
+<p>Går det fortsatt ikke, kan du taste inn tallene som står under koden. Kameraet på telefonen leser ofte bare QR-koder: Til et produkt trenger du <a href="https://qrcode-ai.com/no-NO/strekkodeleser/app">en app som leser strekkoder</a>.</p>
+
+<h2 id="phone">Telefonen skanner ikke QR-koder</h2>
+<ul>
+<li><strong>På en iPhone.</strong> Åpne Kamera, bli i Bilde-modus, og trykk på lenken nederst på skjermen. I Kontrollsenter har «Skann kode» også en lommelykt.</li>
+<li><strong>På Android.</strong> Kameraet varierer fra merke til merke. Viser det ingenting, kan du prøve <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner/app">en app som leser QR-koder</a>.</li>
+<li><strong>Koden er i et bilde du har fått.</strong> Åpne bildet i <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner">QR-kodeleseren på nett</a>. Du trenger ikke å skrive det ut.</li>
+</ul>
+
+<h2 id="link">Koden blir lest, men siden åpnes ikke</h2>
+<p>Koden er i orden. Se på adressen: En skrivefeil, en slettet side eller en utløpt lenke synes ikke på papiret. Er adressen din egen, kan du rette siden eller lage koden på nytt. Kjenner du ikke nettstedet, bør du ikke åpne lenken.</p>
+
+<h2 id="again">Lag koden på nytt og sjekk den</h2>
+<ul>
+<li>Start med en ren fil: <a href="https://qrcode-ai.com/no-NO/lag-qr-kode">QR-kodegenerator</a> eller <a href="https://qrcode-ai.com/no-NO/strekkodegenerator">strekkodegenerator</a></li>
+<li>Les resultatet før du trykker: <a {{demo}}>Demoen av leseren vår</a> åpner bildet ditt i nettleseren og viser hver tekst den finner</li>
+<li>Les koder i dine egne verktøy: <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations">veiledninger for QR-koder</a> og <a href="https://qrcode-ai.com/no-NO/strekkodeleser/integrations">veiledninger for strekkoder</a></li>
+</ul>
+<p>Disse sidene kommer fra <a href="https://qrcode-ai.com/no-NO">QR Code AI</a>. <a href="/nb/skanne-qr-kode-fra-bilde/">Hjelpesiden</a> forklarer formater og feilmeldinger. <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/nb">Veiledningen med bilder</a> viser hvordan du leser en kode fra et bilde.</p>

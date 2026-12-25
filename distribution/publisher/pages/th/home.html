@@ -1,0 +1,270 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">สแกน<span class="whole">คิวอาร์โค้ด</span>และ<span class="whole">บาร์โค้ด</span> ฟรี โอเพนซอร์ส</h1>
+<p class="lead">สแกนคิวอาร์โค้ดและบาร์โค้ดจากรูปถ่าย ภาพหน้าจอ หรือฉลาก แล้วดูชนิดและข้อความครบทุกตัวอักษรของทุกโค้ด ใช้ฟรีทั้งในเบราว์เซอร์และในแอปของคุณเอง</p>
+<p class="actions"><a class="action" href="/th/install-qr-code-scanner/">ติดตั้งเครื่องสแกน</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">ไม่ต้องมีบัญชี ตัวอ่านโค้ดทำงานแบบออฟไลน์ และภาพที่คุณเปิดในเดโมจะอยู่ในอุปกรณ์ของคุณเท่านั้น</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>เวอร์ชัน 0.14.2 อ่านโค้ดได้ห้าโค้ดจากภาพนี้:</p>
+<dl>
+<dt>คิวอาร์โค้ด</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">คิวอาร์โค้ดและบาร์โค้ดที่อ่านได้</h2>
+<p>สแกนครั้งเดียวอาจได้หลายโค้ดที่ต่างชนิดกัน โค้ดที่ชำรุดหรือเอียงจะอ่านได้ยากง่ายต่างกันไปตามชนิดของโค้ด</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>คิวอาร์โค้ด</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">ในภาพนี้: คิวอาร์โค้ด, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>โค้ดแบบเมทริกซ์และแบบซ้อนแถว</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">ในภาพนี้: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>บาร์โค้ดสินค้า</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">ในภาพนี้: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>บาร์โค้ดอื่น ๆ</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">ในภาพนี้: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">ใช้เครื่องสแกนกับโปรแกรมที่คุณใช้อยู่แล้ว</h2>
+<p>เครื่องมือทั้งหมดนี้ใช้ตัวอ่านโค้ดเดียวกัน หน้า<a href="/privacy/" hreflang="en">ความเป็นส่วนตัว</a> (ภาษาอังกฤษ) บอกว่าแต่ละเครื่องมืออ่าน เก็บ และส่งข้อมูลอะไรบ้าง</p>
+
+<h3 id="browser">ในเบราว์เซอร์และบนเว็บไซต์ของคุณ</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>ส่วนขยายเบราว์เซอร์</h4>
+<p>คลิกขวาที่รูปภาพแล้วเลือก “สแกนภาพนี้” คุณจะเห็นข้อความของทุกโค้ดก่อนเปิดลิงก์ใด ๆ ส่วนขยายนี้เผยแพร่สำหรับ Firefox แล้ว ส่วนเวอร์ชัน Chrome และ Edge ยังไม่มีในร้านค้า</p>
+<p class="links"><a href="https://addons.mozilla.org/th/firefox/addon/qr-code-barcode-scanner/">ติดตั้งใน Firefox</a> <span>หน้าร้านค้าเป็นภาษาอังกฤษ</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>ปลั๊กอิน WordPress</h4>
+<p>เพิ่มเครื่องสแกนลงในหน้าเว็บด้วยบล็อกหรือชอร์ตโค้ด ผู้เข้าชมเลือกรูปภาพหรือถ่ายรูปใหม่ได้เลย</p>
+<p class="links"><a href="https://th.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a> <span>คำอธิบายเป็นภาษาอังกฤษ</span></p>
+</li>
+<li>
+<h4>โมดูล Joomla</h4>
+<p>เครื่องสแกนเดียวกัน วางในตำแหน่งโมดูลของเทมเพลต Joomla ของคุณ</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">ในโปรแกรมออกแบบ ก่อนสั่งพิมพ์</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner สำหรับ Canva</h4>
+<p>เลือกภาพฉลากในงานออกแบบ แล้วเทียบโค้ดกับค่าที่ควรจะเป็น</p>
+<p class="links"><span class="soon">Canva กำลังตรวจสอบ</span> <a href="/th/canva-qr-code-scanner/">คู่มือทีละขั้นตอน</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>ส่วนเสริมสำหรับ Adobe Express</h4>
+<p>อ่านโค้ดในหน้าเดียวของงานออกแบบ หรือใน 20 หน้าแรก</p>
+<p class="links"><span class="soon">Adobe กำลังตรวจสอบ</span> <a href="/th/scan-qr-code-help/#adobe-express">วิธีใช้</a></p>
+</li>
+<li>
+<h4>ปลั๊กอิน Photoshop</h4>
+<p>ตรวจโค้ดทั้งเอกสาร หรือเฉพาะโค้ดในพื้นที่ที่คุณเลือก</p>
+<p class="links"><span class="soon">กำลังพัฒนา</span> <a href="/th/scan-qr-code-help/#photoshop">วิธีใช้</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">ในโปรแกรมแก้ไขโค้ดหรือโน้ตบุ๊ก</h3>
+<ul class="rows">
+<li>
+<h4>ส่วนขยาย VS Code</h4>
+<p>คลิกขวาที่รูปภาพในโปรเจกต์เพื่ออ่านโค้ดและคัดลอกข้อความ</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual Studio Marketplace</a> <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>ปลั๊กอิน Obsidian</h4>
+<p>อ่านโค้ดจากรูปภาพในคลังโน้ต แล้วแทรกข้อความลงในโน้ต</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian Community</a></p>
+</li>
+<li>
+<h4>ส่วนขยาย JupyterLab</h4>
+<p>คลิกขวาที่รูปภาพในรายการไฟล์ ทุกอย่างประมวลผลอยู่ภายในแท็บ</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>ปลั๊กอิน napari</h4>
+<p>ตีกรอบโค้ดแต่ละโค้ดบนเลเยอร์ภาพ และแสดงข้อความของโค้ด</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>โหนด ComfyUI</h4>
+<p>ตรวจว่าภาพที่สร้างขึ้นยังมีลิงก์หรือหมายเลขที่ถูกต้องอยู่หรือไม่</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">กับเอเจนต์ AI</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>เซิร์ฟเวอร์ MCP</h4>
+<p>ผู้ช่วย AI ของคุณอ่านโค้ดจากรูปภาพที่เก็บไว้ในคอมพิวเตอร์ของคุณ</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a> <a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a> <a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>สกิลสำหรับเอเจนต์เขียนโค้ด</h4>
+<p>สอนให้เอเจนต์สแกนรูปภาพก่อนนำข้อมูลจากโค้ดไปใช้</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">ปลั๊กอินสำหรับ Claude Code และ Codex</a></p>
+</li>
+<li>
+<h4>ปลั๊กอิน OpenClaw</h4>
+<p>อ่านโค้ดจากรูปถ่าย ภาพหน้าจอ หรือใบเสร็จที่ส่งเข้ามาในแชต</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw บน ClawHub</a></p>
+</li>
+<li>
+<h4>ปลั๊กอิน Dify</h4>
+<p>เครื่องมือสำหรับเวิร์กโฟลว์และเอเจนต์ใน Dify ใส่รูปภาพเข้าไป แล้วได้ข้อความของโค้ดกลับมา</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify Marketplace</a></p>
+</li>
+<li>
+<h4>แพ็กเกจ Pi</h4>
+<p>อ่านโค้ดจากรูปภาพได้ในเอเจนต์เขียนโค้ด Pi</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi บน npm</a> <a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">แกลเลอรี Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">ในระบบอัตโนมัติ</h3>
+<ul class="rows">
+<li>
+<h4>บริการ HTTP บนเซิร์ฟเวอร์ของคุณเอง</h4>
+<p>เซิร์ฟเวอร์ขนาดเล็ก ส่งรูปภาพไป แล้วรับรายงาน JSON กลับมา</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">คอนเทนเนอร์อิมเมจ</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>อ่านรูปภาพในคลังโค้ด และแจ้งว่าล้มเหลวหากไม่พบข้อความที่ต้องมี</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Marketplace</a></p>
+</li>
+<li>
+<h4>โหนด n8n</h4>
+<p>อ่านโค้ดจากรูปภาพในเวิร์กโฟลว์ บนเซิร์ฟเวอร์ n8n ของคุณเอง</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n บน npm</a></p>
+</li>
+<li>
+<h4>โหนด Node-RED</h4>
+<p>อ่านไฟล์รูปภาพหรือข้อมูลไบต์ของภาพ บนเครื่องที่รัน Node-RED</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED Library</a></p>
+</li>
+<li>
+<h4>Piece สำหรับ Activepieces</h4>
+<p>เพิ่มขั้นตอนอ่านรูปภาพลงในโฟลว์ของคุณ</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces บน npm</a></p>
+</li>
+<li>
+<h4>Actor บน Apify</h4>
+<p>สแกนที่อยู่รูปภาพหรือไฟล์ภาพหลายรายการ และให้ผลลัพธ์แยกตามภาพ</p>
+<p class="links"><span>ภาษาอังกฤษ:</span> <a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">การเชื่อมต่อสำหรับ Raycast, Zapier, Make และ Replicate ยังไม่มีในร้านค้าของแต่ละเครื่องมือ <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">ซอร์สโค้ด</a>เปิดเผยแล้ว พร้อมคำแนะนำภาษาอังกฤษ</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">เพิ่มตัวอ่านบาร์โค้ดในโค้ดของคุณ</h2>
+<div class="code">
+<div>
+<p>แพ็กเกจมีตัวอ่านโค้ดอยู่ในตัว แอปของคุณจึงอ่านรูปภาพได้โดยไม่ต้องเรียกเซิร์ฟเวอร์</p>
+<p>ตัวอย่างนี้เขียนด้วย Python บันทึก<a href="{{parcel.original}}">รูปถ่ายกล่องพัสดุนี้</a>ไว้ข้างไฟล์สคริปต์ บนฉลากมีคิวอาร์โค้ดหนึ่งโค้ดและบาร์โค้ด Code 128 หนึ่งโค้ด ตัวอย่างจะแสดงผลโค้ดละหนึ่งบรรทัด</p>
+<p>เอกสารสำหรับ Python อยู่ที่ <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}} และยังมีอีกสองหน้าเป็นภาษาอังกฤษ คือ <a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust บน docs.rs</a> และ<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">โปรแกรมแรกของแต่ละภาษา</a></p>
+<p>มีคู่มือฉบับย่อภาษาไทย: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/th" hreflang="th">สแกน QR code หรือบาร์โค้ดจากรูปภาพ</a></p>
+</div>
+<pre tabindex="0" aria-label="ตัวอย่างภาษา Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript ในเบราว์เซอร์</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">บรรทัดคำสั่งบน macOS และ Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">บรรทัดคำสั่งบน Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker และแพ็กเกจสำหรับ Linux อยู่ใน<a href="/th/install-qr-code-scanner/">หน้าติดตั้ง</a></p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">คำถามที่พบบ่อย</h2>
+<dl class="questions">
+<div><dt>สแกน QR code จากรูปภาพได้อย่างไร?</dt>
+<dd>ใน Firefox ให้คลิกขวาที่รูปภาพแล้วเลือก “สแกนภาพนี้” ในเทอร์มินัล ให้พิมพ์ <code>qrscan photo.jpg</code></dd></div>
+<div><dt>รูปภาพของฉันถูกส่งไปที่อื่นหรือไม่?</dt>
+<dd>ตัวอ่านโค้ดไม่ส่งข้อมูลใด ๆ การเชื่อมต่อบางรายการทำงานบนเซิร์ฟเวอร์ที่คุณเลือก เช่น Apify หรือบริการ HTTP ของคุณเอง ดูได้ใน<a href="/privacy/#integrations" hreflang="en">หมายเหตุเรื่องความเป็นส่วนตัว</a> (ภาษาอังกฤษ) ว่ามีรายการใดบ้าง</dd></div>
+<div><dt>เครื่องสแกนเปิดลิงก์ในคิวอาร์โค้ดให้เองหรือไม่?</dt>
+<dd>ไม่ คุณจะเห็นที่อยู่เป็นข้อความ และลิงก์จะเปิดก็ต่อเมื่อคุณเป็นคนเปิดเอง</dd></div>
+<div><dt>อ่านรูปภาพชนิดใดได้บ้าง?</dt>
+<dd>PNG, JPEG, WebP และ GIF หากหาโค้ดไม่พบ ให้ทำตาม<a href="/th/scan-qr-code-help/#scan-tips">เคล็ดลับการสแกน</a></dd></div>
+<div><dt>ต้องต่ออินเทอร์เน็ตหรือไม่?</dt>
+<dd>ไม่ต้องต่อเพื่ออ่านโค้ด ตัวอ่านโค้ดอยู่ในแพ็กเกจที่ติดตั้งแล้วและทำงานแบบออฟไลน์</dd></div>
+<div><dt>ใช้ในผลิตภัณฑ์เชิงพาณิชย์ได้หรือไม่?</dt>
+<dd>ได้ หากคุณคงข้อความแสดงสัญญาอนุญาตไว้ ซอร์สโค้ดใช้สัญญาอนุญาต MIT และบางส่วนใช้ Apache-2.0 รายละเอียดอยู่ใน<a href="/terms/" hreflang="en">หน้าสัญญาอนุญาต</a> ภาษาอังกฤษ</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">มีภาพเดียวใช่ไหม? สแกนออนไลน์ได้เลย</h2>
+<p>เว็บไซต์ QR Code AI อ่านโค้ดผ่านกล้องหรือจากรูปภาพได้โดยไม่ต้องติดตั้ง และยังสร้างโค้ดสำหรับทดสอบได้ด้วย</p>
+<ul>
+<li>อ่านโค้ด: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94">สแกนคิวอาร์โค้ดออนไลน์</a> หรือ <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94">สแกนบาร์โค้ดออนไลน์</a></li>
+<li>บนโทรศัพท์: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app">แอปสแกนคิวอาร์โค้ด</a> และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app">แอปสแกนบาร์โค้ด</a></li>
+<li>สร้างโค้ด: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-QR-Code">สร้าง QR Code</a> หรือ <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94">สร้างบาร์โค้ด</a></li>
+<li>ดูคู่มือพร้อมภาพ: <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations">คิวอาร์โค้ดในเครื่องมือของคุณ</a> และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations">บาร์โค้ดในเครื่องมือของคุณ</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

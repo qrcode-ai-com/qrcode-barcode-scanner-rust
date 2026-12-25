@@ -18,7 +18,7 @@ It works on Linux AMD64 and ARM64, and in Docker Desktop on macOS and Windows. T
 ```sh
 curl -fsSL -o market.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/market.jpg |
   jq -r '.detections[] | "\(.symbology) \(.content.text)"'
@@ -44,6 +44,8 @@ code128 48120612
 `jq` runs on your machine and picks two fields of each code. Without it you get the whole JSON report: the format, the text, the raw bytes and the position of each code, and for a QR code a score of how well it scans. Add `--pretty` for a summary to read in the terminal.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -108,14 +110,14 @@ The program needs only a C library, glibc 2.28 or later, which Debian 12 and Ubu
 
 ```dockerfile
 FROM debian:12-slim
-COPY --from=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /usr/local/bin/qrscan /usr/local/bin/qrscan
+COPY --from=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /usr/local/bin/qrscan /usr/local/bin/qrscan
 ```
 
-On Alpine, which has another C library, use the `musl` archive of the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1).
+On Alpine, which has another C library, use the `musl` archive of the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2).
 
 ## Fix a common error
 
-- **`manifest unknown`**: there is no `latest` tag. Name a version, as in `:0.14.1`.
+- **`manifest unknown`**: there is no `latest` tag. Name a version, as in `:0.14.2`.
 - **`cannot read /input/photo.jpg: No such file or directory`**: the folder you mounted does not hold that file, or the path is the one of your machine. Inside the container it starts with `/input/`.
 - **`Permission denied`**: the image runs as user 65532, not as you. Make the picture readable with `chmod a+r photo.jpg`, or add `--user "$(id -u):$(id -g)"`.
 - **`exec: "sh": executable file not found`**: the image has no shell, on purpose. Loops and pipes run on your machine.
@@ -123,7 +125,7 @@ On Alpine, which has another C library, use the `musl` archive of the [release](
 
 ## Check what you run
 
-To get the same bytes on every pull, use the digest of the [0.14.1 guide](v0.14.1/README.md#run-the-public-image). That page also says how the image is built, tested on both architectures and scanned for known vulnerabilities. The licenses, the notices and the source archive are inside the image, in `/usr/share/doc/qrscan/`.
+To get the same bytes on every pull, use the digest of the [0.14.2 guide](v0.14.2/README.md#run-the-public-image). That page also says how the image is built, tested on both architectures and scanned for known vulnerabilities. The licenses, the notices and the source archive are inside the image, in `/usr/share/doc/qrscan/`.
 
 ## Learn more
 
@@ -131,11 +133,13 @@ Try a picture first in the online [QR code scanner](https://qrcode-ai.com/en-US/
 
 To make a code to test with, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and keep the text you encoded to compare it with the report.
 
+Colleagues who check labels by hand can do it without a container. The [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free and work offline on iPhone and Android.
+
 A question or a picture that does not read: [open an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues). What each version changed is in the [changelog](../../CHANGELOG.md).
 
 ## The first recipe, for 0.10.0
 
-The `Dockerfile`, `verify.py` and `publish.py` of this folder made the 0.10.0 image and are kept as its record. Each later version has a folder of its own, from [v0.11](v0.11/README.md) to [v0.14.1](v0.14.1/README.md).
+The `Dockerfile`, `verify.py` and `publish.py` of this folder made the 0.10.0 image and are kept as its record. Each later version has a folder of its own, from [v0.11](v0.11/README.md) to [v0.14.2](v0.14.2/README.md).
 
 ```sh
 docker build -f distribution/docker/Dockerfile -t qrscan:0.10.0 .
@@ -144,7 +148,7 @@ python3 distribution/docker/verify.py qrscan:0.10.0 fixtures/clean/gen_v5_q.png
 
 The corresponding source of that image is in [SOURCE.md](SOURCE.md).
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

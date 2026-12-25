@@ -26,10 +26,10 @@ const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76x
 const payloads = (report) => report.detections.map((d) => [d.symbology, d.content.text]).sort();
 const schema = JSON.parse(readFileSync(join(repository, 'spec', 'scan-report.schema.json'), 'utf8')).$defs;
 
-test('the pinned module is the published 0.14.1 engine', () => {
-  assert.equal(scanner.version(), '0.14.1');
+test('the pinned module is the published 0.14.2 engine', () => {
+  assert.equal(scanner.version(), '0.14.2');
   const { versions } = scanner.capabilities();
-  assert.deepEqual(versions, { scanner: '0.14.1', pipeline: 5, score_contract: 6 });
+  assert.deepEqual(versions, { scanner: '0.14.2', pipeline: 5, score_contract: 6 });
 });
 
 for (const profile of PROFILES) {
@@ -39,7 +39,7 @@ for (const profile of PROFILES) {
     assert.deepEqual(options, { profile, budgetMs: 0 });
     assert.deepEqual(payloads(report), EXPECTED);
     assert.equal(report.trace.budget_exhausted, false);
-    assert.equal(report.versions.scanner, '0.14.1');
+    assert.equal(report.versions.scanner, '0.14.2');
     const qr = report.detections.find((d) => d.symbology === 'qr_code');
     assert.equal(Buffer.from(qr.content.raw, 'base64').toString('utf8'), 'https://qrc-ai.com/76xMa');
     assert.equal(report.detections.find((d) => d.symbology === 'code128').meta.version, null, 'a linear read carries no QR metadata');
@@ -254,12 +254,12 @@ test('the output lines open on the answer, then give each code, the score and th
   const result = scanBytes(scanner, MIXED, { profile: 'full', budgetMs: 0 });
   const lines = reportLines('fixtures/mixed.png', result);
   assert.equal(lines[0], '2 codes found in fixtures/mixed.png');
-  assert.equal(lines.at(-1), '  Profile full · budget none · scanner 0.14.1');
+  assert.equal(lines.at(-1), '  Profile full · budget none · scanner 0.14.2');
   assert.equal(lines.length, 5);
   assert.ok(lines.some((line) => /^ {2}\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)));
   assert.ok(lines.some((line) => /^ {2}\d\. Code 128: STOCK-4827$/.test(line)));
   assert.ok(lines.includes('  Scan quality score: 100 (excellent)'));
   const frame = reportLines('m.png', scanBytes(scanner, MIXED, { profile: 'frame' }));
-  assert.equal(frame.at(-1), '  Profile frame · budget profile default · scanner 0.14.1');
+  assert.equal(frame.at(-1), '  Profile frame · budget profile default · scanner 0.14.2');
   assert.ok(frame.includes('  Scan quality score: not measured by the frame profile.'));
 });

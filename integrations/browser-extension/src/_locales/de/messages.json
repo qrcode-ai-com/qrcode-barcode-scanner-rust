@@ -1,9 +1,9 @@
 {
   "extensionName": {
-    "message": "Scanner für QR-Codes und Barcodes"
+    "message": "QR-Code-Scanner & Barcode-Scanner"
   },
   "extensionDescription": {
-    "message": "Lies QR-Codes und Barcodes aus Bildern auf Webseiten oder deinem Computer direkt im Browser."
+    "message": "QR-Code scannen oder Barcode lesen: in Bildern, Screenshots und Dateien. Du siehst den Text, bevor du einen Link öffnest."
   },
   "scanMenu": {
     "message": "Dieses Bild scannen"

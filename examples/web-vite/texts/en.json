@@ -1,0 +1,455 @@
+{
+  "language": {
+    "tag": "en",
+    "folder": "",
+    "name": "English",
+    "site": "en-US",
+    "og": "en_US",
+    "label": "Language",
+    "more": "More languages"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/en-US",
+    "qr_scanner": "https://qrcode-ai.com/en-US/qr-code-scanner",
+    "bc_scanner": "https://qrcode-ai.com/en-US/barcode-scanner",
+    "qr_app": "https://qrcode-ai.com/en-US/qr-code-scanner/app",
+    "bc_app": "https://qrcode-ai.com/en-US/barcode-scanner/app",
+    "qr_create": "https://qrcode-ai.com/en-US/qr-code-generator",
+    "bc_create": "https://qrcode-ai.com/en-US/barcode-generator",
+    "qr_guides": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript",
+    "bc_guides": "https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript",
+    "qr_link": "https://qrcode-ai.com/en-US/qr-code-generator/link",
+    "bc_code128": "https://qrcode-ai.com/en-US/barcode-generator/code-128"
+  },
+  "meta": {
+    "title": "Scan a QR code or barcode from an image | QR Code AI",
+    "description": "Read every QR code and barcode in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device. EAN, UPC, Code 128 and more.",
+    "share": "Read every QR code and barcode in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device.",
+    "image": "The page after a scan: a parcel label with its QR code and its Code 128 barcode outlined, and a card for each with the text it holds",
+    "app": "Read every QR code and barcode in an image, in the browser. The image stays on the device.",
+    "features": [
+      "Scan a QR code from an image",
+      "Scan a barcode from an image",
+      "Read several codes in one image",
+      "Works in the browser, without an upload"
+    ]
+  },
+  "header": {
+    "by": "by QR Code AI",
+    "button": "Menu",
+    "label": "Scanner pages",
+    "menu": [
+      "[QR code scanner](qr_scanner)",
+      "[Barcode scanner](bc_scanner)",
+      "[JavaScript guide](qr_guides)",
+      "[Packages](packages)",
+      "[Source code](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Scan a QR code or barcode from an image",
+    "text": "Free and open source. Your image stays on this device."
+  },
+  "scanner": {
+    "label": "Scanner",
+    "empty": "Drop an image here",
+    "drop": "Drop it to scan it",
+    "choose": "Choose an image",
+    "paste": "Paste",
+    "hint": "PNG, JPEG, WebP or GIF, or drop one anywhere on the page.",
+    "gallery": "Pictures to try",
+    "result": "Result",
+    "search": "Search",
+    "frame": "Quick",
+    "fast": "Normal",
+    "full": "Thorough",
+    "report": "Full report (JSON)",
+    "reportLabel": "Full report",
+    "compare": "Compare the three searches on this picture",
+    "compareHint": "The picture is scanned three times when you open this.",
+    "codes": "Codes read",
+    "time": "Time"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Parcel",
+      "name": "the parcel picture",
+      "alt": "A yellow parcel seen from above on a yellow desk, closed with cobalt blue tape, its shipping label showing a blue QR code on yellow and a wide barcode, beside an open box of lemons.",
+      "about": "The label of a parcel of lemons. The QR code is a short link to QR Code AI, the barcode a stock reference."
+    },
+    "concert": {
+      "label": "Concert",
+      "name": "the concert picture",
+      "alt": "A framed gig poster on a wet violet tiled wall at night, a wave of coloured glass in front of a setting sun, with a large QR code for the tickets and pink neon reflections in the street.",
+      "about": "A poster in the street, with a QR code beside the words Tickets here. It opens the QR code scanner."
+    },
+    "drink": {
+      "label": "Drink",
+      "name": "the drink picture",
+      "alt": "A cold drink can lying on a coral red ground among cut blood oranges and ice, its label showing a laughing fox hugging half an orange next to a barcode.",
+      "about": "A can of blood orange soda. Its EAN-13 barcode holds thirteen digits, as on any product in a shop."
+    },
+    "cafe": {
+      "label": "Café",
+      "name": "the café picture",
+      "alt": "An orange tent card with a large brown QR code on a sunny cafe table, beside a flat white, a croissant and an orange ranunculus in an amber vase; the card says Scan for the menu.",
+      "about": "A card on a café table that says Scan for the menu. Its QR code opens the QR code generator."
+    },
+    "boarding": {
+      "label": "Boarding",
+      "name": "the boarding pass picture",
+      "alt": "A white and orange Demo Air boarding pass from SUN to SEA with an Aztec code on its yellow stub, lying over a red passport cover on a cobalt blue ground with amber sunglasses and a sky blue scarf.",
+      "about": "The boarding pass of an airline that does not exist. Its Aztec code holds the flight and the seat."
+    },
+    "skincare": {
+      "label": "Skincare",
+      "name": "the skincare picture",
+      "alt": "A tall pale pink cosmetic carton with a paper-cut peony and a dark square Data Matrix code, on a glossy pink surface beside a rose tube, an open jar of cream and a peony in bloom.",
+      "about": "The carton of a peony cream. The small square code holds a product number and a batch."
+    },
+    "museum": {
+      "label": "Museum",
+      "name": "the museum picture",
+      "alt": "A white placard for Room 4 on a turquoise gallery wall, filled by a rounded blue QR code with the QR Code AI logo in its centre, beside a looping sculpture in coral, yellow and blue.",
+      "about": "A placard on a museum wall. Its QR code has a logo in the middle and opens the barcode scanner."
+    },
+    "market": {
+      "label": "Market",
+      "name": "the market picture",
+      "alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt.",
+      "about": "Five codes in one picture: a price sticker, a tag, a crate card and a receipt."
+    },
+    "coffee": {
+      "label": "No code",
+      "name": "the coffee picture",
+      "alt": "A flat white and a croissant on a sunny cafe table, with no code in the picture.",
+      "about": "A coffee and a croissant, and nothing to read. The scanner answers that it found no code."
+    }
+  },
+  "samples": {
+    "title": "What each sample picture holds",
+    "text": "Press a picture to scan it above. Under each one is the exact text that the scanner reads in it."
+  },
+  "how": {
+    "title": "How to scan a code from an image",
+    "giveTitle": "Give it a picture",
+    "give": "Choose a photo or a screenshot, paste it with Ctrl+V, or drop it anywhere on the page.",
+    "seeTitle": "See what it found",
+    "see": "Each QR code and barcode is outlined on the picture, with a card for its format and its exact text.",
+    "useTitle": "Use the text",
+    "use": "Copy it, or open a web address. The card names the site before you go there, and nothing opens by itself."
+  },
+  "families": {
+    "title": "QR codes and barcodes it reads",
+    "qr": {
+      "name": "QR",
+      "formats": "QR Code, Micro QR, rectangular Micro QR (rMQR)",
+      "alt": "The QR code of the parcel label"
+    },
+    "matrix": {
+      "name": "Matrix and stacked",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "The Data Matrix of a cream carton"
+    },
+    "retail": {
+      "name": "Retail",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "The barcode of a drink can"
+    },
+    "other": {
+      "name": "Other barcodes",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "The barcode of the parcel label"
+    },
+    "text": "Codes of different formats in one image come back in one report. The [list of supported formats](supported) states the known limits of each one."
+  },
+  "privacy": {
+    "title": "Your image stays private",
+    "uploadTitle": "No upload",
+    "upload": "Your browser downloads the scanner, a WebAssembly module, with the page. It reads the image on your device.",
+    "trackerTitle": "No account, no tracker",
+    "tracker": "There is nothing to sign up for, and the page loads no analytics and no script or font from another site.",
+    "openTitle": "Nothing opens by itself",
+    "open": "Everything a code holds is shown as text. A web address is never opened, previewed or looked up for you."
+  },
+  "add": {
+    "title": "Add the scanner to your page",
+    "text": "This page runs the npm package [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) in a worker. Install it, then read a file in four lines.",
+    "guides": "The [QR code scanner JavaScript guide](qr_guides) and the [barcode scanner JavaScript guide](bc_guides) cover the camera, workers and bundlers. The [browser tutorial](tutorial) builds a scanner page step by step. The [source of this page](page_source) is a small Vite project you can copy.",
+    "fold": "Show the code",
+    "terminal": "Terminal",
+    "logs": "With the parcel picture, it logs:"
+  },
+  "packages": {
+    "title": "The same scanner in your language",
+    "fold": "Show the packages",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) on npm",
+    "python": "[`qrcode-barcode-scanner`](pypi) on PyPI",
+    "rust": "[`qrcode-barcode-scanner`](crates) on crates.io",
+    "go": "[`qrcode-barcode-scanner-go`](go), through the installed qrscan command",
+    "php": "[`qrcode-barcode-scanner-php`](php), through the installed qrscan command",
+    "commandTitle": "Command line",
+    "command": "[`qrscan`](command_line) for macOS, Linux and Windows"
+  },
+  "more": {
+    "title": "Use a camera, or make a code to test",
+    "cards": [
+      {
+        "title": "Scan with a camera",
+        "rows": [
+          "[QR code scanner](qr_scanner)",
+          "[Barcode scanner](bc_scanner)",
+          "[QR code scanner app](qr_app)",
+          "[Barcode scanner app](bc_app)"
+        ]
+      },
+      {
+        "title": "Make a code",
+        "rows": [
+          "[QR code for a link](qr_link)",
+          "[Code 128 barcode](bc_code128)",
+          "[QR code generator](qr_create) for Wi-Fi, contacts and files",
+          "[Barcode generator](bc_create) for EAN and UPC"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Questions",
+    "list": [
+      {
+        "question": "Is my image uploaded?",
+        "answer": "No. The scanner is a WebAssembly module that runs in this page, and your browser reads the image in its own memory. The page sends nothing about your image or its codes anywhere."
+      },
+      {
+        "question": "Can I scan a QR code from a screenshot or a photo?",
+        "answer": "Yes. Choose the file, paste it with Ctrl+V or drop it on the page. PNG, JPEG, WebP and GIF images up to 32 MiB work, and a photo that a phone stored on its side is read too."
+      },
+      {
+        "question": "Can it read several codes in one image?",
+        "answer": "Yes. QR codes and barcodes of different formats come back together, each with its own card and its place on the image."
+      },
+      {
+        "question": "What can I do when no code is found?",
+        "answer": "Run the thorough search, which tries the most. Then try a sharper or closer picture that keeps the [plain margin around the code](quiet_zone)."
+      },
+      {
+        "question": "Is it safe to open a scanned link?",
+        "answer": "The page shows the whole address as text and names the site it leads to. It opens only when you press Open. The page does not check what is behind the address, so read it first."
+      },
+      {
+        "question": "Can I use the scanner in a commercial product?",
+        "answer": "Yes. The scanner is open source. The npm package this page runs is licensed MIT AND Apache-2.0, and both licenses allow commercial use when you keep their notices."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Ask AI, and what runs here",
+    "title": "Ask AI",
+    "text": "ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.",
+    "copy": "Copy the plain-text prompt",
+    "select": "Select and copy the complete text, then paste it into your assistant.",
+    "prompt": "How do I put this in-browser scanner for QR codes and barcodes in my own web page? This is about the QR Code & Barcode Scanner demo page, open source and published by QR Code AI. Provided README context (verify against the sources): Scan a QR code or a barcode from an image, in your browser. The image is decoded on this device by a WebAssembly module: it is never uploaded. Decoded links are shown as text and never opened. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources:"
+  },
+  "runs": {
+    "title": "What runs here",
+    "name": "npm package",
+    "version": "Package version",
+    "module": "WASM SHA-256",
+    "engine": "Engine version",
+    "waiting": "not loaded yet",
+    "text": "The name, the version and the SHA-256 come from the installed package. The engine version comes from the module that runs in this page."
+  },
+  "footer": {
+    "license": "The scanner engine, the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, is licensed MIT AND Apache-2.0. Its [MIT License](license_mit), the [Apache License 2.0](license_apache) and the [GS1 NOTICE](license_notice) are served with this page.",
+    "makers": "The QR Code & Barcode Scanner is open source, built for [QR Code AI](home) by Thibaut Mélen and Nicolas Cella, SuperNovae Studio.",
+    "marks": "Language and product names belong to their owners and imply no endorsement.",
+    "languages": "This page in other languages"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR Code",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Loading the scanner…",
+    "waiting": "Next: {name}.",
+    "ready": "Ready to scan",
+    "readyHint": "Press a picture, or choose one of yours.",
+    "scanning": "Scanning…",
+    "searching": {
+      "frame": "{name}, quick search.",
+      "fast": "{name}, normal search.",
+      "full": "{name}, thorough search."
+    },
+    "searches": {
+      "frame": "The lightest search, made for camera images.",
+      "fast": "Searches more than Quick and scores the first code.",
+      "full": "Searches the most and scores the first code."
+    },
+    "found": {
+      "one": "{count} code found",
+      "other": "{count} codes found"
+    },
+    "none": "No code found",
+    "unlisted": "No code listed",
+    "where": "in {name}, in\u00a0{time}.",
+    "whereSized": "in {name}, {width}\u00a0×\u00a0{height} pixels, in\u00a0{time}.",
+    "stopped": "in {name}, but the scan stopped before its end, so the image may still hold one.",
+    "maybeMore": "The image may hold more.",
+    "next": {
+      "title": "What to try next",
+      "frame": "The quick search does not try everything.",
+      "fast": "The normal search does not try everything.",
+      "thorough": "Run the thorough search",
+      "closer": "Take the picture closer and straight, without glare, and keep the plain margin around the code.",
+      "another": "Choose another image",
+      "guide": "Read the guide, with pictures: ",
+      "guideName": "Why a QR code or a barcode does not scan",
+      "guideEnd": ".",
+      "sample": "See what a scan shows on a picture that holds two codes.",
+      "scan": "Scan {name}"
+    },
+    "kinds": {
+      "url": "Web address",
+      "wifi": "Wi-Fi network",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Number for internal use",
+      "product": "Product number",
+      "gs1": "GS1 data",
+      "contact": "Contact",
+      "event": "Calendar event",
+      "email": "Email",
+      "sms": "Text message",
+      "tel": "Phone number",
+      "geo": "Location",
+      "payment": "Payment address",
+      "text": "Text",
+      "none": "No text"
+    },
+    "fields": {
+      "network": "Network",
+      "password": "Password",
+      "security": "Security",
+      "hidden": "Hidden network",
+      "yes": "yes",
+      "gtin": "GTIN",
+      "check": "Check",
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "to": "To",
+      "subject": "Subject",
+      "message": "Message",
+      "number": "Number",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "scheme": "Scheme",
+      "amount": "Amount"
+    },
+    "elements": {
+      "10": "Batch or lot",
+      "11": "Made, yymmdd",
+      "15": "Best before, yymmdd",
+      "17": "Expires, yymmdd",
+      "21": "Serial number"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "It is unique inside one region only.",
+      "company": "It is unique inside one company only."
+    },
+    "places": {
+      "one": "In {count} place on the image.",
+      "other": "In {count} places on the image."
+    },
+    "noText": "This code holds no text.",
+    "line": "The line on the picture is where the scanner read across the bars.",
+    "dots": "The dots on the picture are the points the scanner measured. It could not confirm the edge of this code.",
+    "tag": "Code {code}: go to its card",
+    "open": "Open {host}",
+    "newTab": " in a new tab",
+    "quality": "Scan quality {value} out of 100, {grade}",
+    "grades": {
+      "excellent": "excellent",
+      "good": "good",
+      "acceptable": "acceptable",
+      "fair": "fair",
+      "poor": "poor"
+    },
+    "copy": "Copy",
+    "copyAll": "Copy all",
+    "copied": "Copied",
+    "notCopied": "Not copied",
+    "copyRefused": "The browser refused the copy. The text is selected: copy it with the keyboard.",
+    "copies": {
+      "text": " the text",
+      "code": " the text of code {number}",
+      "network": " the network",
+      "password": " the password",
+      "install": " the install command",
+      "snippet": " the example"
+    },
+    "saidCopied": {
+      "text": "Copied the text.",
+      "code": "Copied the text of code {number}.",
+      "network": "Copied the network.",
+      "password": "Copied the password.",
+      "install": "Copied the install command.",
+      "snippet": "Copied the example."
+    },
+    "chosenAlt": "The chosen image, {name}",
+    "pasted": "the pasted image",
+    "clipboardEmpty": "The clipboard holds no image. Copy one, then paste it here.",
+    "clipboardRefused": "The browser did not hand over the clipboard. Press Ctrl+V, or ⌘V on a Mac.",
+    "tooLarge": "This image is too large",
+    "tooLargeHint": "{name} is larger than 32 MiB. Choose a smaller image.",
+    "fileUnread": "The file could not be read",
+    "fileUnreadHint": "{name} could not be read. Choose it again.",
+    "pictureUnread": "The picture did not load",
+    "pictureUnreadHint": "Nothing was scanned, because {cause}. Reload the page to try again, or choose an image of your own.",
+    "causes": {
+      "unreachable": "its address could not be reached",
+      "status": "the server answered HTTP {status}",
+      "type": "the server did not send the picture",
+      "changed": "the server sent another file in its place"
+    },
+    "notLoaded": "The scanner did not load",
+    "notLoadedHint": "Nothing was scanned. Reload the page to try again.",
+    "noWorker": "The scanner worker did not start.",
+    "refused": "This file cannot be scanned",
+    "refusals": {
+      "QRS-001": "{name} is not an image the scanner can read. Choose a PNG, JPEG, WebP or GIF file. ({code})",
+      "QRS-002": "{name} is too wide or too high for the scanner. Choose a smaller image. ({code})",
+      "QRS-003": "{name} has too many pixels for the scanner. Choose a smaller image. ({code})"
+    },
+    "refusedOther": "{name} was refused: {message} ({code})",
+    "fault": "The scanner stopped",
+    "faultHint": "It stopped while scanning {name}. Reload the page before scanning again. ({message})",
+    "comparing": "Scanning {name} with each search…",
+    "compareNone": "none",
+    "compared": "The codes read in {name}, and the time each scan took on this device.",
+    "compareStopped": "The comparison stopped: {message}"
+  }
+}

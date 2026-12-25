@@ -1,0 +1,124 @@
+<h1>Skandeer ’n <span class="whole">QR-kode</span> van ’n foto: hulp</h1>
+<p class="lead">Jy kan ’n QR-kode van ’n foto skandeer as die kode skerp en heel is en ’n leë rand om hom het.
+Hier lees jy wat om te doen as ’n kode nie wil lees nie of ’n boodskap verskyn, en waar jy
+<a href="#issues">’n vraag kan vra</a>.</p>
+
+<h2 id="image-files">Beeldformate en groottes</h2>
+<p>Die leser aanvaar PNG-, JPEG-, WebP- en GIF-lêers. Elke hulpmiddel het sy eie perke:</p>
+<ul>
+<li><strong>Blaaieruitbreiding:</strong> 32 MB per beeld.</li>
+<li><strong>Adobe Express:</strong> 32 MB per lêer, 10 000 piksels in die breedte en in die hoogte, en altesaam
+64 megapiksels.</li>
+<li><strong>Photoshop:</strong> 32 MiB per lêer. Bo 16 777 216 piksels lees die inprop ’n verkleinde voorskou
+van die dokument of seleksie.</li>
+<li><strong>Canva:</strong> die app lees die oorspronklike lêer, voor enige snywerk en filters.</li>
+</ul>
+<p>Is die lêer te groot? Voer die etikette een vir een uit.</p>
+
+<h2 id="several-codes">Verskeie kodes op een beeld</h2>
+<p>Die leser wys al die kodes wat hy kry, elkeen met sy formaat en teks. Jy hoef niks in te stel nie.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Die blaaieruitbreiding het vyf kodes op die foto van die marktafel gelees: ’n QR-kode, ’n
+<span class="whole">EAN-13</span>, ’n Data Matrix, ’n Code 128 en ’n Aztec-kode.</p>
+</figcaption>
+</figure>
+<p>Soek jy net een van die kodes? Sny die beeld voordat jy skandeer. In Photoshop is ’n seleksie genoeg.</p>
+
+<h2 id="scan-tips">Geen kode gevind nie</h2>
+<ol>
+<li><strong>Gebruik ’n skerper beeld.</strong> ’n Kode wat te klein, dof of te sterk saamgepers is, verloor
+besonderhede. Die oorspronklike lêer is beter as ’n skermskoot.</li>
+<li><strong>Los ’n rand.</strong> Hou ’n ligte, leë strook om die kode, sonder teks of ’n raam.</li>
+<li><strong>Kies die deeglikste modus:</strong> “Deeglik” in die uitbreiding, <strong lang="en">Full</strong>
+in die panele vir Canva, Adobe Express en Photoshop. “Vinnig” (<strong lang="en">Fast</strong>) pas by skerp
+beelde, en “Vinnigste” (<strong lang="en">Frame</strong>) by groot, duidelike kodes.</li>
+<li><strong>Probeer die uitgevoerde lêer.</strong> ’n Weerkaatsing, skaduwee of element oor die kode kan dit
+onleesbaar maak.</li>
+<li><strong>Vergelyk met ’n voorbeeld wat werk:</strong> die
+<a href="/af/installeer-strepieskodeleser/#first-scan">foto van die pakkie</a> het twee bekende kodes.</li>
+</ol>
+<p>Agt oorsake met foto’s: <a href="/af/qr-kode-werk-nie/">hoekom ’n QR-kode nie werk nie</a>.</p>
+
+<h2 id="text">Die teks is nie wat jy verwag het nie</h2>
+<p>Die vergelyking let op hoof- en kleinletters, spasies en onsigbare karakters: <code>STOCK-4827</code> is
+nie dieselfde as <code>stock-4827</code> nie. ’n Webadres word as teks gewys, so lees dit voordat jy dit
+oopmaak. Geen paneel maak self ’n skakel oop nie.</p>
+
+<h2 id="errors">Foutboodskappe</h2>
+<dl>
+<dt>“Geen kode gevind nie.”</dt>
+<dd>Die beeld het oopgemaak, maar geen kode is daarop herken nie. Volg die <a href="#scan-tips">wenke
+hierbo</a>.</dd>
+<dt>“Skandering is onvolledig. Probeer die deeglike modus.”</dt>
+<dd>Die tyd vir hierdie modus is verstreke. Kies “Deeglik” of sny die beeld om die kode.</dd>
+<dt>“Die beeld is groter as 32 MB.”</dt>
+<dd>Voer ’n kleiner beeld uit, of net die deel met die kode.</dd>
+<dt>“Laat toegang tot beelde op hierdie werf toe of stoor die beeld en sleep dit hierheen.”</dt>
+<dd>Die webwerf laat nie toe dat die uitbreiding die beeld haal nie. Stoor dit en sleep dit na die uitbreiding
+se venster.</dd>
+<dt><code>qrscan</code> eindig met kode 1 of 2</dt>
+<dd>0: minstens een kode is gevind. 1: daar is geen kode op die beeld nie. 2: die lêer ontbreek, is beskadig
+of is nie ’n beeld wat ondersteun word nie. Die Engelse boodskap in die terminaal verduidelik hoekom.</dd>
+</dl>
+
+<h2 id="canva">In Canva</h2>
+<p>Sien jy nie die skandeerknoppie nie? Kies net een PNG- of JPEG-beeld. Canva gaan die app nog na, en die
+knoppies is voorlopig in Engels. Die <a href="/af/skandeer-qr-kode-canva/">Canva-gids</a> wys elke stap.</p>
+
+<h2 id="adobe-express">In Adobe Express</h2>
+<p>Adobe gaan die byvoeging nog na. As jy reeds toegang het, maak ’n ontwerp oop, gaan na die byvoegings en
+kies <strong lang="en">QR Code Barcode Scanner</strong>. Die paneel volg die taal van Adobe Express wanneer
+daardie taal beskikbaar is.</p>
+<ol>
+<li>Om ’n etiket of skakel na te gaan, tik jy die presiese waarde by “Verwagte teks”.</li>
+<li>Kies “Skandeer hierdie bladsy” of “Skandeer die eerste 20 bladsye”. Van bladsy 21 af maak jy die bladsye
+een vir een oop en skandeer hulle.</li>
+<li>Lees die formaat en teks onder elke bladsy. As ’n kode ontbreek nadat jy verskeie bladsye geskandeer het,
+maak daardie bladsy oop en skandeer dit apart: Adobe Express gee soms ’n minder skerp beeld van ’n bladsy wat
+nog nie oopgemaak is nie.</li>
+</ol>
+<p>Die leser lees wat op die skerm sigbaar is. Vir ’n baie klein of gedeeltelik bedekte kode gebruik jy
+“Skandeer ’n prentlêer” met die oorspronklike lêer.</p>
+
+<h2 id="photoshop">In Photoshop</h2>
+<p>Die inprop is in ontwikkeling en het Photoshop 25.0 of nuwer nodig. Die paneel is voorlopig in Engels.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> (skandeer die dokument) lees al die sigbare lae saam en
+verander nie die dokument nie.</li>
+<li><strong lang="en">Scan the selection</strong> (skandeer die seleksie) lees net wat jy gekies het. By ’n
+vryhandse seleksie word die reghoek daarom gelees.</li>
+<li>Vergelyk die resultate met die teks by <strong lang="en">Expected text</strong> (verwagte teks). Vir ’n
+boekomslag tik jy die ISBN sonder koppeltekens: die strepieskode bevat net die 13 syfers.</li>
+</ol>
+
+<h2 id="online">Lees of maak ’n kode aanlyn</h2>
+<p>Hierdie bladsye van QR Code AI is in Afrikaans, en jy hoef niks te installeer nie.</p>
+<ul>
+<li>Lees met die kamera of van ’n beeld:
+<a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder">QR-kodeleser</a> en
+<a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder">strepieskodeleser</a></li>
+<li>Lees met jou foon: <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/app">app wat QR-kodes lees</a>
+en <a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/app">app wat strepieskodes lees</a></li>
+<li>Maak ’n kode om te toets: <a href="https://qrcode-ai.com/af-ZA/qr-code-generator">QR-kodemaker</a> en
+<a href="https://qrcode-ai.com/af-ZA/strepieskodegenerator">strepieskodemaker</a></li>
+<li>Gidse met prente: <a href="https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations">integrasies vir
+QR-kodes</a> en <a href="https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations">integrasies vir
+strepieskodes</a></li>
+</ul>
+
+<h2 id="issues">Vra ’n vraag of meld ’n probleem aan</h2>
+<p>Kyk of die onderwerp reeds bespreek is, en open dan ’n nuwe kwessie in die
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">leser se lys van kwessies</a> op GitHub (in Engels). Noem die hulpmiddel of pakket, die weergawe en jou stelsel, wat jy verwag het
+en wat gebeur het.</p>
+<p>Die kwessies is openbaar. Heg ’n toetsbeeld met opgemaakte inligting aan, en verwyder persoonlike inligting uit
+skermskote, lêername en verslae.</p>
+
+<h2 id="security">Meld ’n sekuriteitsprobleem aan</h2>
+<p>Moenie ’n openbare kwessie daaroor open nie. Volg die
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">sekuriteitsbeleid</a>
+(in Engels), wat verduidelik hoe om die verslag privaat te stuur.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

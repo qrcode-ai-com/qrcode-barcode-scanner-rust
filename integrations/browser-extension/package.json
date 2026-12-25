@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-browser-extension",
-  "version": "0.1.8",
+  "version": "0.1.10",
   "private": true,
   "description": "Browser extension that reads QR codes and barcodes with the published WASM",
   "type": "module",
@@ -15,7 +15,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "config": {
-    "wasmSha256": "b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3"
+    "wasmSha256": "a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -35,7 +35,7 @@
     "lint:firefox": "node scripts/lint-firefox.mjs"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.1"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.2"
   },
   "devDependencies": {
     "playwright": "1.61.0",

@@ -41,9 +41,9 @@ jobs:
         with:
           node-version: 24
           package-manager-cache: false
-      # A hosted editor imports the example's folder alone, so the sample lives in it as a copy.
-      - name: The example's sample is the checked fixture
-        run: cmp fixtures/symbology/mixed-code128-qr.png examples/web-vite/public/samples/mixed-code128-qr.png
+      # A hosted editor imports the example's folder alone, so the pictures live in it as copies.
+      - name: The example's pictures are the checked scenes
+        run: python3 examples/build-demos.py --check
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       # The page is built for the address the README gives. With a custom domain Pages would serve
@@ -61,7 +61,7 @@ jobs:
         run: |
           npm ci
           npm run build -- --base /qrcode-barcode-scanner-rust/
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: examples/web-vite/dist
 
@@ -91,7 +91,7 @@ jobs:
     name: Scan through the live page and judge the reports
     needs: [deploy]
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: read
     steps:
@@ -147,6 +147,10 @@ jobs:
             --url "$SITE" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --receipt "$RUNNER_TEMP/reports/receipt.json"
+          # The other languages, each at its own address.
+          (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/languages.mjs" \
+            "$SITE" "$RUNNER_TEMP/reports" --channel chrome)
+          python3 scripts/check-demo-page.py --languages "$RUNNER_TEMP/reports/languages.json" --example examples/web-vite
           # A page installs nothing on the visitor's machine: there is no removal to record.
           python3 scripts/destination-acceptance.py removed --not-applicable \
             --receipt "$RUNNER_TEMP/reports/receipt.json"

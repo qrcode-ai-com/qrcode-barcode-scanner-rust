@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "ca",
+    "folder": "ca",
+    "name": "Català",
+    "site": "ca-ES",
+    "og": "ca_ES",
+    "label": "Llengua",
+    "more": "Més idiomes"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/ca-ES",
+    "qr_scanner": "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr",
+    "bc_scanner": "https://qrcode-ai.com/ca-ES/lector-codis-barres",
+    "qr_app": "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/app",
+    "bc_app": "https://qrcode-ai.com/ca-ES/lector-codis-barres/app",
+    "qr_create": "https://qrcode-ai.com/ca-ES/crear-codi-qr",
+    "bc_create": "https://qrcode-ai.com/ca-ES/generador-codis-barres",
+    "qr_guides": "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations",
+    "bc_guides": "https://qrcode-ai.com/ca-ES/lector-codis-barres/integrations"
+  },
+  "meta": {
+    "title": "Escanejar codi QR d'una imatge, al navegador | QR Code AI",
+    "description": "Escaneja un codi QR o un codi de barres d'una foto o d'una captura de pantalla, gratis i al navegador. Codi obert, i la imatge es queda al teu dispositiu.",
+    "share": "Escaneja un codi QR o un codi de barres d'una foto o d'una captura de pantalla, directament al navegador. Gratuït, de codi obert i sense pujar res.",
+    "image": "La pàgina després d'un escaneig: una etiqueta de paquet amb el codi QR i el codi de barres emmarcats i una targeta amb el text de cada codi",
+    "app": "Demostració de codi obert que llegeix al navegador tots els codis QR i codis de barres d'una imatge. La imatge es queda al dispositiu.",
+    "features": [
+      "Escanejar un codi QR d'una imatge",
+      "Escanejar un codi de barres d'una imatge",
+      "Diversos codis en una sola imatge",
+      "Funciona al navegador, sense pujar res"
+    ]
+  },
+  "header": {
+    "by": "de QR Code AI",
+    "button": "Menú",
+    "label": "Pàgines de l'escàner",
+    "menu": [
+      "[Lector de codis QR](qr_scanner)",
+      "[Lector de codis de barres](bc_scanner)",
+      "[Guies](qr_guides)",
+      "[Paquets](#packages)",
+      "[Codi font](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Escanejar codi QR d'una imatge",
+    "text": "Per escanejar un codi QR o un codi de barres, aquest lector de codi obert funciona directament al navegador. La imatge es queda al teu dispositiu."
+  },
+  "scanner": {
+    "label": "Escàner",
+    "empty": "Arrossega una imatge fins aquí",
+    "drop": "Deixa-la anar per escanejar-la",
+    "choose": "Tria una imatge",
+    "paste": "Enganxa",
+    "hint": "PNG, JPEG, WebP o GIF. Pots deixar anar la imatge en qualsevol punt de la pàgina.",
+    "gallery": "Fotos de prova",
+    "result": "Resultat",
+    "search": "Mode",
+    "frame": "Exprés",
+    "fast": "Ràpid",
+    "full": "Exhaustiu",
+    "report": "Informe complet (JSON)",
+    "reportLabel": "Informe complet",
+    "compare": "Compara els tres modes amb aquesta imatge",
+    "compareHint": "Quan obres aquesta part, la imatge s'escaneja tres vegades.",
+    "codes": "Codis llegits",
+    "time": "Temps"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Paquet",
+      "name": "la foto del paquet",
+      "alt": "Paquet blau fosc vist des de dalt sobre una taula del mateix color: a l’etiqueta blanca hi ha un codi QR verd fosc sobre verd clar i un codi de barres ample. Al voltant, mandarines amb les fulles, ametlles amb closca i pelades i una branca d’olivera.",
+      "about": "L'etiqueta d'un paquet de mandarines i ametlles. El codi QR obre el web de QR Code AI i el codi de barres conté un número de magatzem."
+    },
+    "concert": {
+      "label": "Concert",
+      "name": "la foto del cartell del concert",
+      "alt": "Cartell de concert emmarcat en una paret rosa, il·luminat per un llum: una lluna vermell taronja entre onades de ceràmica trencada blaves, turquesa, grogues i blanques, el nom Ondaluna i un codi QR gran per a les entrades. A la dreta, geranis, una falguera, una buguenvíl·lea i una cadira de boga.",
+      "about": "Un cartell de concert en un pati rosa. El codi QR del costat d'«Entrades aquí» obre el web de QR Code AI."
+    },
+    "drink": {
+      "label": "Refresc",
+      "name": "la foto de la llauna de refresc",
+      "alt": "Una llauna de refresc freda sobre un fons vermell corall, entre taronges sanguines tallades i gel. A l'etiqueta, una guineu que riu abraça mitja taronja, al costat d'un codi de barres.",
+      "about": "Una llauna de refresc de taronja sanguina. El codi de barres EAN-13 té tretze xifres, com el de qualsevol producte de la botiga."
+    },
+    "cafe": {
+      "label": "Cafeteria",
+      "name": "la foto de la cafeteria",
+      "alt": "Targeta de taula de color turquesa amb un codi QR gran i fosc sobre una taula groga al sol, al costat d’un tallat en got de vidre, pa amb tomàquet amb sal i una setrillera d’oli d’oliva. Hi diu «Bon dia, el cafè és a punt!» i «Escaneja la carta».",
+      "about": "Una targeta de taula amb el text «Escaneja la carta». El codi QR obre el web de QR Code AI."
+    },
+    "boarding": {
+      "label": "Vol",
+      "name": "la foto de la targeta d'embarcament",
+      "alt": "Una targeta d'embarcament blanca i taronja de Demo Air, de SUN a SEA, amb un codi Aztec al taló groc. És damunt d'una funda de passaport vermella, sobre fons blau cobalt, al costat d'unes ulleres de sol de color ambre i un mocador blau cel.",
+      "about": "La targeta d'embarcament d'una companyia aèria que no existeix. El codi Aztec conté el número de vol i el seient."
+    },
+    "skincare": {
+      "label": "Crema",
+      "name": "la foto de la crema",
+      "alt": "Una capsa alta de color rosa pàl·lid amb una peònia de paper retallat i un codi Data Matrix fosc i quadrat sobre una superfície rosa brillant, al costat d'un tub rosa, un pot de crema obert i una peònia florida.",
+      "about": "La capsa d'una crema de peònia. El codi quadrat petit conté el número de producte i el lot."
+    },
+    "museum": {
+      "label": "Museu",
+      "name": "la foto del museu",
+      "alt": "Un rètol blanc que diu «Room 4» en una paret de galeria turquesa, amb un codi QR blau arrodonit i el logotip de QR Code AI al centre, al costat d'una escultura de bagues de color corall, groc i blau.",
+      "about": "El rètol de la sala 4 a la paret d'un museu. El codi QR amb un logotip al centre obre el lector de codis de barres."
+    },
+    "market": {
+      "label": "Mercat",
+      "name": "la foto del mercat",
+      "alt": "Taula vermella de mercat vista des de dalt: tomàquets, pebrots verds, olives, cogombres, romaní i un formatge fresc al voltant de cinc codis. Un codi de barres a l’etiqueta dels tomàquets, un codi QR al rètol «Avui amanida», un Data Matrix a la targeta blava del romaní, un segon codi de barres i un codi Aztec al tiquet de 15 euros.",
+      "about": "Cinc codis en una sola foto: una etiqueta de preu, un rètol, la targeta d'una caixa i un tiquet."
+    },
+    "coffee": {
+      "label": "Sense codi",
+      "name": "la foto del cafè",
+      "alt": "Un cafè amb llet i un croissant en una taula de cafeteria assolellada, sense cap codi a la foto.",
+      "about": "Un cafè, un croissant i res per escanejar. L'escàner respon que no ha trobat cap codi."
+    }
+  },
+  "samples": {
+    "title": "Què hi ha a les fotos de prova",
+    "text": "Prem una foto i s'escaneja a dalt de la pàgina. Al costat de cadascuna hi ha el text exacte que l'escàner hi llegeix."
+  },
+  "how": {
+    "title": "Com escanejar un codi QR d'una imatge",
+    "giveTitle": "Dona-li una imatge",
+    "give": "Tria una foto o una captura de pantalla, enganxa-la amb Ctrl+V o deixa-la anar en qualsevol punt de la pàgina.",
+    "seeTitle": "Mira què ha trobat",
+    "see": "Cada codi QR i cada codi de barres rep un marc a la imatge i una targeta amb el format i el text exacte.",
+    "useTitle": "Fes servir el text",
+    "use": "Copia'l o obre una adreça web. La targeta mostra abans a quin lloc web porta, i res no s'obre sol."
+  },
+  "families": {
+    "title": "Codis QR i codis de barres que llegeix",
+    "qr": {
+      "name": "Codis QR",
+      "formats": "Codi QR, Micro QR, Micro QR rectangular (rMQR)",
+      "alt": "El codi QR de l'etiqueta del paquet"
+    },
+    "matrix": {
+      "name": "Altres codis 2D",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "El codi Data Matrix de la capsa de crema"
+    },
+    "retail": {
+      "name": "Comerç",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "El codi de barres de la llauna de refresc"
+    },
+    "other": {
+      "name": "Altres codis de barres",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "El codi de barres de l'etiqueta del paquet"
+    },
+    "text": "Els codis de formats diferents d'una mateixa imatge surten en un sol informe. La [llista de formats admesos](supported) indica els límits coneguts."
+  },
+  "privacy": {
+    "title": "La imatge es queda amb tu",
+    "uploadTitle": "No es puja res",
+    "upload": "El navegador baixa l'escàner, un mòdul WebAssembly, juntament amb la pàgina. La imatge es llegeix al teu dispositiu.",
+    "trackerTitle": "Sense compte ni seguiment",
+    "tracker": "No cal registrar-se. La pàgina no recull estadístiques ni carrega scripts o tipus de lletra d'altres llocs.",
+    "openTitle": "Res no s'obre sol",
+    "open": "Tot el que conté un codi es mostra com a text. La pàgina no obre cap adreça web per tu ni en carrega la previsualització."
+  },
+  "add": {
+    "title": "Afegeix l'escàner a la teva pàgina",
+    "text": "Aquesta pàgina executa el paquet npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) en un worker. Instal·la'l i llegeix un fitxer amb quatre línies de codi.",
+    "guides": "Les [guies del lector de codis QR](qr_guides) i les [guies del lector de codis de barres](bc_guides) expliquen on el pots fer servir. En anglès hi ha un [tutorial per al navegador](tutorial) que construeix una pàgina d'escaneig pas a pas, i el [codi font d'aquesta pàgina](page_source) és un petit projecte Vite que pots copiar.",
+    "fold": "Mostra el codi",
+    "terminal": "Terminal",
+    "logs": "Amb la foto del paquet, la consola escriu:"
+  },
+  "packages": {
+    "title": "El mateix escàner en el teu llenguatge de programació",
+    "fold": "Mostra els paquets",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) a npm (en anglès)",
+    "python": "[`qrcode-barcode-scanner`](pypi) a PyPI (en anglès)",
+    "rust": "[`qrcode-barcode-scanner`](crates) a crates.io (en anglès)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (en anglès), amb l'ordre qrscan instal·lada",
+    "php": "[`qrcode-barcode-scanner-php`](php) (en anglès), amb l'ordre qrscan instal·lada",
+    "commandTitle": "Línia d'ordres",
+    "command": "[`qrscan`](command_line) per a macOS, Linux i Windows"
+  },
+  "more": {
+    "title": "Escaneja amb la càmera o crea un codi de prova",
+    "cards": [
+      {
+        "title": "Escanejar amb la càmera",
+        "rows": [
+          "[Lector de codis QR en línia](qr_scanner)",
+          "[Lector de codis de barres en línia](bc_scanner)",
+          "[Aplicació per escanejar codis QR](qr_app)",
+          "[Aplicació per escanejar codis de barres](bc_app)"
+        ]
+      },
+      {
+        "title": "Crear un codi",
+        "rows": [
+          "[Crear un codi QR](qr_create) per a un enllaç, una Wi-Fi o un contacte",
+          "[Generador de codis de barres](bc_create) per a EAN, UPC i Code 128"
+        ]
+      },
+      {
+        "title": "Per llegir més",
+        "rows": [
+          "[Com integrar un lector de codis QR](qr_guides)",
+          "[Com integrar un lector de codis de barres](bc_guides)",
+          "[QR Code AI](home), la pàgina d'inici amb totes les eines"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Preguntes freqüents",
+    "list": [
+      {
+        "question": "La meva imatge es puja a un servidor?",
+        "answer": "No. L'escàner és un mòdul WebAssembly que s'executa en aquesta pàgina, i el navegador llegeix la imatge a la seva pròpia memòria. La pàgina no envia enlloc ni la imatge ni els codis que conté."
+      },
+      {
+        "question": "Es pot escanejar un codi QR d'una captura de pantalla o d'una foto?",
+        "answer": "Sí. Tria el fitxer, enganxa'l amb Ctrl+V o deixa'l anar a la pàgina. Funcionen les imatges PNG, JPEG, WebP i GIF de fins a 32\u00a0MiB, i també les fotos que el mòbil ha desat girades."
+      },
+      {
+        "question": "Pot llegir diversos codis d'una sola imatge?",
+        "answer": "Sí. Els codis QR i els codis de barres de formats diferents es llegeixen alhora, i cadascun té la seva targeta i el seu lloc a la imatge."
+      },
+      {
+        "question": "Què faig si no es troba cap codi?",
+        "answer": "Tria el mode Exhaustiu, que és el que busca més. Després prova una foto més nítida o de més a prop, on es vegi el [marge buit al voltant del codi](quiet_zone) (pàgina en anglès)."
+      },
+      {
+        "question": "És segur obrir un enllaç escanejat?",
+        "answer": "La pàgina mostra l'adreça completa i el lloc web on porta. L'enllaç només s'obre quan prems Obre. La pàgina no comprova què hi ha en aquella adreça, així que llegeix-la abans."
+      },
+      {
+        "question": "Puc fer servir l'escàner en un producte comercial?",
+        "answer": "Sí. L'escàner és de codi obert. El paquet npm d'aquesta pàgina té les llicències MIT i Apache-2.0, i totes dues permeten l'ús comercial si conserves els textos de les llicències."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Pregunta-ho a una IA i mira què s'executa aquí",
+    "title": "Pregunta-ho a una IA",
+    "text": "ChatGPT, Claude, Grok i Perplexity s'obren amb una pregunta sobre aquesta pàgina. Per a Gemini, Copilot, DeepSeek, Meta AI i Qwen, enganxa-hi el text de sota. Potser hauràs d'iniciar sessió. Compara la resposta amb la documentació.",
+    "copy": "Copia la pregunta com a text sense format",
+    "select": "Selecciona i copia tot el text, i enganxa'l al teu assistent.",
+    "prompt": "Com afegeixo a la meva pàgina web aquest lector de codis QR i codis de barres que funciona al navegador? Es tracta de la pàgina de demostració de QR Code & Barcode Scanner, un projecte de codi obert publicat per QR Code AI. Context proporcionat (verifica'l amb les fonts): la pàgina escaneja al navegador un codi QR o un codi de barres d'una imatge. Un mòdul WebAssembly descodifica la imatge al dispositiu i no es puja mai. Els enllaços descodificats es mostren com a text i no s'obren sols. Llegeix primer les pàgines públiques de sota i cita-les; si una pàgina no està disponible o una dada no es pot comprovar, digues-ho. Dona'm l'exemple més curt que funcioni i la sortida que hauria de veure, i després els límits i la llicència. No t'inventis ordres d'instal·lació, resultats de mesures ni comparacions. Respon en català. Fonts públiques:"
+  },
+  "runs": {
+    "title": "Què s'executa en aquesta pàgina",
+    "name": "Paquet npm",
+    "version": "Versió del paquet",
+    "module": "SHA-256 del fitxer WASM",
+    "engine": "Versió del motor",
+    "waiting": "encara no s'ha carregat",
+    "text": "El nom, la versió i el SHA-256 provenen del paquet instal·lat. La versió del motor la dona el mòdul que s'executa en aquesta pàgina."
+  },
+  "footer": {
+    "license": "El motor de l'escàner, el paquet npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, té les llicències MIT i Apache-2.0. La [llicència MIT](license_mit), la [llicència Apache 2.0](license_apache) i l'[avís de GS1](license_notice) acompanyen la pàgina en anglès.",
+    "makers": "QR Code & Barcode Scanner és un projecte de codi obert creat per a [QR Code AI](home) per Thibaut Mélen i Nicolas Cella, de SuperNovae Studio.",
+    "marks": "Els noms dels llenguatges de programació i dels productes pertanyen als seus propietaris i no volen dir que donin suport a aquesta pàgina.",
+    "languages": "Aquesta pàgina en altres llengües"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "Codi QR",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "S'està carregant l'escàner…",
+    "waiting": "Tot seguit: {name}.",
+    "ready": "A punt per escanejar",
+    "readyHint": "Prem una foto o tria la teva pròpia imatge.",
+    "scanning": "S'està escanejant…",
+    "searching": {
+      "frame": "Mode Exprés, {name}.",
+      "fast": "Mode Ràpid, {name}.",
+      "full": "Mode Exhaustiu, {name}."
+    },
+    "searches": {
+      "frame": "La cerca més lleugera, per a imatges de la càmera.",
+      "fast": "Busca més que Exprés i puntua el primer codi.",
+      "full": "És el que busca més i puntua el primer codi."
+    },
+    "found": {
+      "one": "S'ha trobat {count} codi",
+      "other": "S'han trobat {count} codis"
+    },
+    "none": "No s'ha trobat cap codi",
+    "unlisted": "No hi ha cap codi a la llista",
+    "where": "Imatge: {name}. Temps: {time}.",
+    "whereSized": "Imatge: {name}, {width} × {height} píxels. Temps: {time}.",
+    "stopped": "Imatge: {name}. L'escaneig s'ha aturat abans d'acabar, així que a la imatge encara hi pot haver algun codi.",
+    "maybeMore": "Pot ser que hi hagi més codis a la imatge.",
+    "next": {
+      "title": "Què pots provar ara",
+      "frame": "El mode Exprés no ho prova tot.",
+      "fast": "El mode Ràpid no ho prova tot.",
+      "thorough": "Escaneja en mode Exhaustiu",
+      "closer": "Fes la foto de més a prop, ben de cara i sense reflexos, i deixa un marge buit al voltant del codi.",
+      "another": "Tria una altra imatge",
+      "guide": "Llegeix a la guia: ",
+      "guideName": "El codi no es llegeix? Comprova quatre coses",
+      "guideEnd": ".",
+      "sample": "Mira què mostra un escaneig d'una foto amb dos codis.",
+      "scan": "Escaneja {name}"
+    },
+    "kinds": {
+      "url": "Adreça web",
+      "wifi": "Xarxa Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Número d'ús intern",
+      "product": "Número de producte",
+      "gs1": "Dades GS1",
+      "contact": "Contacte",
+      "event": "Esdeveniment del calendari",
+      "email": "Correu electrònic",
+      "sms": "SMS",
+      "tel": "Número de telèfon",
+      "geo": "Ubicació",
+      "payment": "Adreça de pagament",
+      "text": "Text",
+      "none": "Sense text"
+    },
+    "fields": {
+      "network": "Xarxa",
+      "password": "Contrasenya",
+      "security": "Seguretat",
+      "hidden": "Xarxa oculta",
+      "yes": "sí",
+      "gtin": "GTIN",
+      "check": "Comprovació",
+      "name": "Nom",
+      "phone": "Telèfon",
+      "email": "Correu electrònic",
+      "address": "Adreça",
+      "to": "Per a",
+      "subject": "Assumpte",
+      "message": "Missatge",
+      "number": "Número",
+      "latitude": "Latitud",
+      "longitude": "Longitud",
+      "scheme": "Tipus",
+      "amount": "Import"
+    },
+    "elements": {
+      "10": "Lot",
+      "11": "Fabricat, aammdd",
+      "15": "Consumiu-lo preferentment abans de, aammdd",
+      "17": "Data de caducitat, aammdd",
+      "21": "Número de sèrie"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "El número només és únic dins d'una regió.",
+      "company": "El número només és únic dins d'una empresa."
+    },
+    "places": {
+      "one": "En {count} lloc de la imatge.",
+      "other": "En {count} llocs de la imatge."
+    },
+    "noText": "Aquest codi no conté cap text.",
+    "line": "La línia de la imatge mostra on l'escàner ha llegit les barres.",
+    "dots": "Els punts de la imatge són els llocs que l'escàner ha mesurat. No s'ha pogut confirmar la vora d'aquest codi.",
+    "tag": "Codi {code}: ves a la seva targeta",
+    "open": "Obre {host}",
+    "newTab": " en una pestanya nova",
+    "quality": "Qualitat de l'escaneig: {value} sobre 100, {grade}",
+    "grades": {
+      "excellent": "excel·lent",
+      "good": "bona",
+      "acceptable": "acceptable",
+      "fair": "fluixa",
+      "poor": "dolenta"
+    },
+    "copy": "Copia",
+    "copyAll": "Copia-ho tot",
+    "copied": "Copiat",
+    "notCopied": "No copiat",
+    "copyRefused": "El navegador no ha permès copiar. El text està seleccionat: copia'l amb el teclat.",
+    "copies": {
+      "text": " el text",
+      "code": " el text del codi {number}",
+      "network": " el nom de la xarxa",
+      "password": " la contrasenya",
+      "install": " l'ordre d'instal·lació",
+      "snippet": " l'exemple de codi"
+    },
+    "saidCopied": {
+      "text": "S'ha copiat el text.",
+      "code": "S'ha copiat el text del codi {number}.",
+      "network": "S'ha copiat el nom de la xarxa.",
+      "password": "S'ha copiat la contrasenya.",
+      "install": "S'ha copiat l'ordre d'instal·lació.",
+      "snippet": "S'ha copiat l'exemple de codi."
+    },
+    "chosenAlt": "Imatge triada: {name}",
+    "pasted": "la imatge enganxada",
+    "clipboardEmpty": "No hi ha cap imatge al porta-retalls. Copia'n una i enganxa-la aquí.",
+    "clipboardRefused": "El navegador no ha donat accés al porta-retalls. Prem Ctrl+V, o ⌘V al Mac.",
+    "tooLarge": "La imatge és massa gran",
+    "tooLargeHint": "{name} supera els 32\u00a0MiB. Tria una imatge més petita.",
+    "fileUnread": "No s'ha pogut llegir el fitxer",
+    "fileUnreadHint": "{name}: no s'ha pogut llegir el fitxer. Torna'l a triar.",
+    "pictureUnread": "La foto no s'ha carregat",
+    "pictureUnreadHint": "No s'ha escanejat res perquè {cause}. Torna a carregar la pàgina o tria la teva pròpia imatge.",
+    "causes": {
+      "unreachable": "l'adreça de la foto no respon",
+      "status": "el servidor ha respost amb el codi HTTP {status}",
+      "type": "el servidor no ha enviat la foto",
+      "changed": "el servidor ha enviat un altre fitxer"
+    },
+    "notLoaded": "L'escàner no s'ha carregat",
+    "notLoadedHint": "No s'ha escanejat res. Torna a carregar la pàgina.",
+    "noWorker": "El worker de l'escàner no s'ha iniciat.",
+    "refused": "Aquest fitxer no es pot escanejar",
+    "refusals": {
+      "QRS-001": "{name} no és una imatge que l'escàner pugui llegir. Tria un fitxer PNG, JPEG, WebP o GIF. ({code})",
+      "QRS-002": "{name}: la imatge és massa ampla o massa alta per a l'escàner. Tria'n una de més petita. ({code})",
+      "QRS-003": "{name}: la imatge té massa píxels per a l'escàner. Tria'n una de més petita. ({code})"
+    },
+    "refusedOther": "{name}: no s'ha acceptat el fitxer. {message} ({code})",
+    "fault": "L'escàner s'ha aturat",
+    "faultHint": "L'escàner s'ha aturat mentre escanejava. Imatge: {name}. Torna a carregar la pàgina abans d'escanejar una altra vegada. ({message})",
+    "comparing": "S'està escanejant en tots els modes: {name}…",
+    "compareNone": "cap",
+    "compared": "Els codis llegits i el temps de cada escaneig en aquest dispositiu. Imatge: {name}.",
+    "compareStopped": "La comparació s'ha aturat: {message}"
+  }
+}

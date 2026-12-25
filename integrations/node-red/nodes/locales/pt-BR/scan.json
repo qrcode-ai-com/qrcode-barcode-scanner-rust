@@ -1,0 +1,15 @@
+{
+  "qrcode-barcode-scanner": {
+    "palette": "ler qr e código de barras",
+    "label": {
+      "image": "Imagem",
+      "profile": "Perfil",
+      "budget": "Limite (ms)"
+    },
+    "profile": {
+      "fast": "fast: leitura e pontuação QR reduzida (padrão)",
+      "frame": "frame: leitura sem pontuação",
+      "full": "full: leitura e pontuação QR completa"
+    }
+  }
+}

@@ -1,0 +1,347 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">QR குறியீடு ஸ்கேனர் மற்றும் பார்கோடு ஸ்கேனர், இலவசம், திறந்த மூலம்</h1>
+<p class="lead">இந்த QR குறியீடு ஸ்கேனர் பார்கோடுகளையும் படிக்கும். புகைப்படம், ஸ்கிரீன்ஷாட் அல்லது லேபிளைத்
+தாருங்கள்: ஒவ்வொரு குறியீட்டின் வகையையும் சரியான உரையையும் காட்டும். இது இலவசம், உலாவியிலும் உங்கள் சொந்தச்
+செயலியிலும் இயங்கும்.</p>
+<p class="actions"><a class="action" href="/ta/barcode-scanner-niruvuthal/">ரீடரை நிறுவுங்கள்</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">கணக்கு தேவையில்லை. படிக்கும் இயந்திரம் இணையம் இல்லாமலும் இயங்கும். டெமோவில் நீங்கள் திறக்கும்
+படம் உங்கள் சாதனத்திலேயே இருக்கும்.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>பதிப்பு 0.14.2 இந்தப் படத்தில் ஐந்து குறியீடுகளைப் படிக்கிறது:</p>
+<dl>
+<dt>QR குறியீடு</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">எந்த QR குறியீடுகளையும் பார்கோடுகளையும் படிக்கும்?</h2>
+<p>ஒரு ஸ்கேனில் வெவ்வேறு வகைகளில் பல குறியீடுகள் கிடைக்கலாம். சேதமடைந்த அல்லது சாய்ந்த குறியீடு எவ்வளவு
+நன்றாகப் படிக்கப்படும் என்பது அதன் வகையைப் பொறுத்தது.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR குறியீடுகள்</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">இந்தப் படத்தில்: QR குறியீடு, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>மேட்ரிக்ஸ், அடுக்குக் குறியீடுகள்</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">இந்தப் படத்தில்: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>பொருட்களின் பார்கோடுகள்</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">இந்தப் படத்தில்: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>மற்ற பார்கோடுகள்</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">இந்தப் படத்தில்: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">நீங்கள் ஏற்கெனவே பயன்படுத்தும் கருவிகளில் ரீடர்</h2>
+<p>கீழே உள்ள எல்லாப் பதிப்புகளும் ஒரே படிக்கும் இயந்திரத்தைப் பயன்படுத்துகின்றன. ஒவ்வொன்றும் எதைப் படிக்கிறது,
+எதைச் சேமிக்கிறது, எதை அனுப்புகிறது என்பதை <a href="/privacy/" hreflang="en">தனியுரிமைப் பக்கம்</a>
+(ஆங்கிலத்தில்) விளக்குகிறது.</p>
+
+<h3 id="browser">உலாவியிலும் உங்கள் இணையதளத்திலும்</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>உலாவி நீட்டிப்பு</h4>
+<p>ஒரு படத்தில் வலது கிளிக் செய்து “இந்தப் படத்தை ஸ்கேன் செய்” என்பதைத் தேர்ந்தெடுங்கள். எந்த இணைப்பையும்
+திறக்கும் முன் ஒவ்வொரு குறியீட்டின் உரையையும் பார்க்கலாம். நீட்டிப்பு Firefox உலாவிக்குக் கிடைக்கிறது. Chrome,
+Edge பதிப்புகள் இன்னும் அவற்றின் கடைகளில் வரவில்லை.</p>
+<p class="links"><a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Firefox
+உலாவியில் சேர்க்க</a> <span>கடைப் பக்கம் ஆங்கிலத்தில்</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress செருகுநிரல்</h4>
+<p>ஒரு தொகுதி அல்லது குறுங்குறியீடு மூலம் ரீடரைப் பக்கத்தில் வையுங்கள். பார்வையாளர் ஒரு படத்தைத் தேர்ந்தெடுப்பார்
+அல்லது புகைப்படம் எடுப்பார்.</p>
+<p class="links"><a href="https://ta.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>விளக்கம் ஆங்கிலத்தில்</span></p>
+</li>
+<li>
+<h4>Joomla தொகுதி</h4>
+<p>அதே ரீடர், உங்கள் Joomla வார்ப்புருவில் தொகுதிகளுக்கான எந்த இடத்திலும்.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">அச்சிடும் முன், வடிவமைப்பு மென்பொருளில்</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>Canva க்கான QR Barcode Scanner</h4>
+<p>உங்கள் வடிவமைப்பில் ஒரு லேபிளின் படத்தைத் தேர்ந்தெடுத்து, அதன் குறியீடுகளைச் சரியான மதிப்புடன்
+ஒப்பிடுங்கள்.</p>
+<p class="links"><span class="soon">Canva பரிசீலனையில்</span> <a href="/ta/canva-qr-code-scan/">படிப்படியான
+வழிகாட்டி</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Adobe Express துணைநிரல்</h4>
+<p>வடிவமைப்பின் ஒரு பக்கத்தில் அல்லது முதல் 20 பக்கங்களில் உள்ள குறியீடுகளைப் படிக்கும்.</p>
+<p class="links"><span class="soon">Adobe பரிசீலனையில்</span>
+<a href="/ta/padathil-qr-code-scan/#adobe-express">பயன்படுத்தும் முறை</a></p>
+</li>
+<li>
+<h4>Photoshop செருகுநிரல்</h4>
+<p>ஆவணத்தில் உள்ள எல்லாக் குறியீடுகளையும், அல்லது நீங்கள் தேர்ந்தெடுக்கும் பகுதியில் உள்ளவற்றை மட்டும்
+சரிபார்க்கும்.</p>
+<p class="links"><span class="soon">உருவாக்கத்தில்</span>
+<a href="/ta/padathil-qr-code-scan/#photoshop">பயன்படுத்தும் முறை</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">குறியீட்டுத் திருத்தியில் அல்லது நோட்புக்கில்</h3>
+<ul class="rows">
+<li>
+<h4>VS Code நீட்டிப்பு</h4>
+<p>உங்கள் திட்டத்தில் ஒரு படத்தை வலது கிளிக் செய்து, குறியீடுகளைப் படித்து, உரையை நகலெடுங்கள்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian செருகுநிரல்</h4>
+<p>உங்கள் பெட்டகத்தில் உள்ள படத்தின் குறியீடுகளைப் படித்து, உரையைக் குறிப்பில் சேர்க்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>JupyterLab நீட்டிப்பு</h4>
+<p>கோப்புப் பட்டியலில் ஒரு படத்தை வலது கிளிக் செய்யுங்கள். எல்லாம் உலாவித் தாவலிலேயே நடக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari செருகுநிரல்</h4>
+<p>பட அடுக்கில் உள்ள குறியீடுகளைக் கட்டமிட்டு அவற்றின் உரையைக் காட்டும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI நோடுகள்</h4>
+<p>உருவாக்கிய படத்தில் சரியான இணைப்பு அல்லது எண் இன்னும் உள்ளதா என்று சரிபார்க்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">AI ஏஜென்ட்டுடன்</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP சேவையகம்</h4>
+<p>உங்கள் கணினியில் உள்ள படங்களின் குறியீடுகளை உங்கள் AI உதவியாளர் படிக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>நிரலாக்க ஏஜென்ட்டுகளுக்கான திறன் (skill)</h4>
+<p>குறியீட்டைப் பயன்படுத்தும் முன் படத்தை ஸ்கேன் செய்ய ஏஜென்ட்டுக்குக் கற்றுத் தரும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Claude Code, Codex
+க்கான செருகுநிரல்</a></p>
+</li>
+<li>
+<h4>OpenClaw செருகுநிரல்</h4>
+<p>உரையாடலில் அனுப்பிய புகைப்படம், ஸ்கிரீன்ஷாட் அல்லது ரசீதில் உள்ள குறியீடுகளைப் படிக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">ClawHub இல்
+OpenClaw</a></p>
+</li>
+<li>
+<h4>Dify செருகுநிரல்</h4>
+<p>Dify பணிப்பாய்வுகளுக்கும் ஏஜென்ட்டுகளுக்கும் ஒரு கருவி: படத்தைத் தந்தால் குறியீடுகளின் உரை கிடைக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pi தொகுப்பு</h4>
+<p>நிரலாக்க ஏஜென்ட்டான Pi இலிருந்தே படத்தின் குறியீடுகளைப் படிக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">npm இல் Pi</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi தொகுப்பகம்</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">தானியக்கத்தில்</h3>
+<ul class="rows">
+<li>
+<h4>உங்கள் சொந்தச் சேவையகத்தில் HTTP சேவை</h4>
+<p>ஒரு சிறிய சேவையகம்: படத்தை அனுப்பினால் JSON அறிக்கை கிடைக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">கண்டெய்னர்
+இமேஜ்</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>களஞ்சியத்தில் உள்ள படங்களை ஸ்கேன் செய்து, எதிர்பார்த்த உரை இல்லாவிட்டால் பிழையைத் தெரிவிக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>n8n நோடு</h4>
+<p>உங்கள் சொந்த n8n சேவையகத்தில், பணிப்பாய்வில் வரும் படங்களின் குறியீடுகளைப் படிக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">npm இல்
+n8n</a></p>
+</li>
+<li>
+<h4>Node-RED நோடு</h4>
+<p>Node-RED இயங்கும் கணினியிலேயே படக் கோப்பை அல்லது அதன் பைட்டுகளைப் படிக்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Activepieces கூறு</h4>
+<p>படத்திலிருந்து குறியீடுகளைப் படிக்கும் ஒரு படியை உங்கள் பாய்வுகளில் சேர்க்கும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">npm இல்
+Activepieces</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>பட முகவரிகள் அல்லது கோப்புகளின் பட்டியலைச் செயலாக்கி, ஒவ்வொரு படத்துக்கும் ஒரு முடிவைத் தரும்.</p>
+<p class="links"><span>ஆங்கிலத்தில்:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Raycast, Zapier, Make, Replicate பதிப்புகள் இன்னும் அவற்றின் பட்டியல்களில் வரவில்லை. அவற்றின்
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">மூல
+நிரல்</a> எல்லோருக்கும் திறந்துள்ளது, விளக்கம் ஆங்கிலத்தில் உள்ளது.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">உங்கள் சொந்தச் செயலியில் பார்கோடு ஸ்கேனர்</h2>
+<div class="code">
+<div>
+<p>தொகுப்புகளில் படிக்கும் இயந்திரமே உள்ளது. அதனால் உங்கள் செயலி சேவையகம் இல்லாமல் படங்களைப் படிக்கும்.</p>
+<p>எடுத்துக்காட்டு Python மொழியில் உள்ளது. <a href="{{parcel.original}}">இந்தப் பார்சல் படத்தை</a> உங்கள்
+ஸ்கிரிப்டின் அருகில் சேமியுங்கள். லேபிளில் ஒரு QR குறியீடும் ஒரு Code 128 பார்கோடும் உள்ளன, ஒவ்வொன்றுக்கும்
+ஒரு வரி வெளியாகும்.</p>
+<p>Python ஆவணங்கள் <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}} தளத்தில் உள்ளன.
+ஆங்கிலத்தில் இன்னும் இரண்டு பக்கங்கள்:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">docs.rs இல் Rust
+தொகுப்பு</a>, <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">ஒவ்வொரு
+மொழியிலும் முதல் நிரல்</a>.</p>
+<p>தமிழில் ஒரு சுருக்கமான வழிகாட்டியும் உள்ளது: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ta" hreflang="ta">புகைப்படத்தில் உள்ள QR கோடு அல்லது பார்கோடை ஸ்கேன் செய்வது</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Python எடுத்துக்காட்டு"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">உலாவியில் JavaScript</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">macOS, Linux கட்டளை வரி</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Windows கட்டளை வரி</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker, Linux க்கான தொகுப்புகள்
+<a href="/ta/barcode-scanner-niruvuthal/">நிறுவல் பக்கத்தில்</a> உள்ளன.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">அடிக்கடி கேட்கப்படும் கேள்விகள்</h2>
+<dl class="questions">
+<div><dt>படத்திலிருந்து QR குறியீட்டை எப்படி ஸ்கேன் செய்வது?</dt>
+<dd>Firefox உலாவியில் படத்தை வலது கிளிக் செய்து “இந்தப் படத்தை ஸ்கேன் செய்” என்பதைத் தேர்ந்தெடுங்கள்.
+டெர்மினலில் <code>qrscan photo.jpg</code> என்று தட்டச்சு செய்யுங்கள்.</dd></div>
+<div><dt>என் படம் எங்காவது அனுப்பப்படுகிறதா?</dt>
+<dd>படிக்கும் இயந்திரம் எதையும் அனுப்பாது. சில பதிப்புகள் நீங்களே தேர்ந்தெடுக்கும் சேவையகத்தில் இயங்கும்,
+எடுத்துக்காட்டாக Apify அல்லது உங்கள் சொந்த HTTP சேவை. அவற்றின் பட்டியல்
+<a href="/privacy/#integrations" hreflang="en">தனியுரிமை விளக்கத்தில்</a> (ஆங்கிலத்தில்) உள்ளது.</dd></div>
+<div><dt>QR குறியீட்டில் உள்ள இணைப்பை ரீடர் திறக்குமா?</dt>
+<dd>இல்லை. முகவரி உரையாகத் தெரியும், நீங்கள் திறந்தால் மட்டுமே அது திறக்கும்.</dd></div>
+<div><dt>எந்தப் படங்களை ஸ்கேன் செய்யலாம்?</dt>
+<dd>PNG, JPEG, WebP, GIF. குறியீடு எதுவும் கிடைக்காவிட்டால்
+<a href="/ta/padathil-qr-code-scan/#scan-tips">ஸ்கேன் குறிப்புகளைப்</a> பாருங்கள்.</dd></div>
+<div><dt>இணைய இணைப்பு தேவையா?</dt>
+<dd>குறியீட்டைப் படிக்கத் தேவையில்லை. நீங்கள் நிறுவும் தொகுப்பிலேயே இயந்திரம் உள்ளது, அது இணைப்பு இல்லாமலும்
+இயங்கும்.</dd></div>
+<div><dt>விற்பனைக்கான தயாரிப்பில் இதைப் பயன்படுத்தலாமா?</dt>
+<dd>ஆம், உரிம உரைகளை உடன் வைத்திருந்தால் போதும். நிரல் MIT உரிமத்திலும், சில பகுதிகள் Apache-2.0 உரிமத்திலும்
+உள்ளன. விவரங்கள் <a href="/terms/" hreflang="en">உரிமப் பக்கத்தில்</a> (ஆங்கிலத்தில்) உள்ளன.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">ஒரே ஒரு படமா? ஆன்லைனில் ஸ்கேன் செய்யுங்கள்</h2>
+<p>QR Code AI எதையும் நிறுவாமல் கேமரா மூலமோ படத்திலிருந்தோ குறியீட்டைப் படிக்கும். சோதனைக்கான குறியீடுகளையும்
+அங்கே உருவாக்கலாம்.</p>
+<ul>
+<li>குறியீட்டைப் படிக்க:
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D">ஆன்லைன்
+QR குறியீடு ஸ்கேனர்</a> அல்லது
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D">ஆன்லைன்
+பார்கோடு ஸ்கேனர்</a></li>
+<li>தொலைபேசியில்:
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app">QR
+குறியீடுகளுக்கான செயலி</a>,
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app">பார்கோடுகளுக்கான
+செயலி</a></li>
+<li>புதிதாக உருவாக்க: <a href="https://qrcode-ai.com/ta-IN/qr-code-generator">QR குறியீடு உருவாக்கு</a> அல்லது
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%9C%E0%AF%86%E0%AE%A9%E0%AE%B0%E0%AF%87%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B0%E0%AF%8D">பார்கோடு
+உருவாக்கு</a></li>
+<li>படங்களுடன் வழிகாட்டிகள்:
+<a href="https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations">உங்கள்
+கருவிகளில் QR குறியீடுகள்</a>,
+<a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations">உங்கள்
+கருவிகளில் பார்கோடுகள்</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

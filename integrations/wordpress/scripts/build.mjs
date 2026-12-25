@@ -5,8 +5,9 @@
 // Run `npm ci --ignore-scripts` first. The engine files are copied from the exact npm package in
 // node_modules, after its version, its lockfile integrity and the SHA-256 of its WebAssembly
 // module are checked against the pins in package.json. The block's editor script is compiled
-// by @wordpress/scripts from plugin/src; its source ships in the zip next to it. Writes, under
-// DIR (default ./build):
+// by @wordpress/scripts from plugin/src; its source ships in the zip next to it. The translations
+// and the table of qrcode-ai.com pages come from languages/ and site-pages.json, checked by
+// languages.mjs. Writes, under DIR (default ./build):
 //   qr-code-ai-qr-barcode-scanner/                the unpacked plugin, as WordPress installs it
 //   qr-code-ai-qr-barcode-scanner-<version>.zip   the plugin zip for the directory and for upload
 //   build-receipt.json                     the zip's size and SHA-256, and the engine it holds
@@ -24,6 +25,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeZip } from './bytes.mjs';
+import { languageFiles } from './languages.mjs';
 
 export const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const SLUG = 'qr-code-ai-qr-barcode-scanner';
@@ -196,8 +198,9 @@ the MIT License, in LICENSE; the scanner engine it includes is licensed ${scanne
   npm package ${scanner.name} ${scanner.version}. That package is licensed
   ${scanner.license}: MIT for its project-authored source (LICENSE), Apache-2.0
   (LICENSE-APACHE-2.0) for the GS1 Barcode Syntax Dictionary it holds, the tables and checks
-  generated or rewritten from it, and the parts of its reader derived from rxing. Their notices
-  are NOTICE and THIRD-PARTY.md, beside them.
+  generated or rewritten from it, and the parts of its reader derived from rxing. Its
+  search for QR Code grids derives from rqrr and quirc, under the MIT and ISC licenses. The
+  notices are NOTICE and THIRD-PARTY.md, beside them.
 - qrcode-barcode-scanner_bg.wasm is compiled code. Its source is the public
   repository https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at revision
   ${scanner.source_revision} (tag v${scanner.version}); build-info.json records the compiler,
@@ -229,6 +232,7 @@ export function pluginFiles(scanner, version, editor, root = HERE) {
     add(`assets/vendor/qrcode-barcode-scanner-wasm/${name}`, readFileSync(join(scanner.directory, name)));
   }
   add('includes/engine.php', engineFile(scanner));
+  for (const [name, text] of languageFiles(root)) add(name, text);
   add('LICENSE', readFileSync(join(root, 'LICENSE')));
   add('LICENSE-NOTES.txt', licenseNotes(scanner, version));
   add('PROVENANCE.json', json({

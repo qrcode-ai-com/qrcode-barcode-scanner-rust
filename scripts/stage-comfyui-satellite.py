@@ -15,13 +15,19 @@ import sys
 
 from python_satellite_stage import Satellite, main
 
+# The languages of ComfyUI beside English. Each has its names, its help page and the picture of that page.
+LANGUAGES = ("ar", "de", "es", "fa", "fr", "he", "it", "ja", "ko", "pt-BR", "ru", "tr", "zh", "zh-TW")
+HELP = "web/docs/QRCodeAIScanCodes"
+
 COMFYUI = Satellite(
     name="stage-comfyui-satellite",
     slug="qrcode-ai-com/qrcode-barcode-scanner-comfyui",
     package="integrations/comfyui",
     schema="qrscan-comfyui-stage/1",
     required=("pyproject.toml", "__init__.py", "qrscan_node.py", "requirements.txt", ".comfyignore",
-              "README.md", ".github/workflows/tests.yml", ".github/workflows/publish.yml"),
+              "README.md", ".github/workflows/tests.yml", ".github/workflows/publish.yml",
+              "web/scan-result.js", f"{HELP}.md", *(path for language in LANGUAGES for path in (
+                  f"locales/{language}/nodeDefs.json", f"{HELP}/{language}.md", f"{HELP}/{language}.webp"))),
     edited="qrscan_node.py",
 )
 

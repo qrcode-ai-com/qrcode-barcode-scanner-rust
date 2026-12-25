@@ -1,21 +1,26 @@
 // The store pictures, captured from the real build in Playwright's Chromium, on the scenes of
-// docs/assets/scenes.
+// docs/assets/scenes or of another folder with a scenes.json of the same shape.
 //
 //   node listing/capture/store-images.mjs [--extension build/chrome] [--out listing/images]
 //        [--scenes ../../docs/assets/scenes] [--fonts DIR] [--only 1,2,3,4,tiles]
-//        [--language en_US]
+//        [--language en_US] [--sites en]
 //
 // Run `npm run build` first. The script loads the unpacked extension, opens the sites of
-// pages.mjs from a local server and writes, under OUT:
+// pages.mjs, in the words of sites.json, from a local server and writes, under OUT:
 //   screenshot-1-scan-1280x800.png    a shop page beside the scanner tab, which read its parcel
 //   screenshot-2-popup-1280x800.png   the toolbar popup over a concert page, dark
 //   screenshot-3-menu-1280x800.png    the tab "Scan this image" opens, over a café's page
 //   screenshot-4-report-1280x800.png  a wide tab with the five codes of a market stall, dark
 //   promo-marquee-1400x560.png and promo-small-440x280.png, the promotional tiles
 // --language takes a folder of the package's _locales: the browser runs in that language, so the
-// extension and its name are the translated ones, and the tiles carry the name of the extension
-// with a line of tiles.json. The pages around it stay in English. Chromium has no interface of its
-// own for en and en_AU: they have the words of en_US and en_GB, and take their pictures.
+// extension and its name are the translated ones, the tiles carry the name of the extension with a
+// line of tiles.json, and the sites around it take the entry of that language in sites.json, or the
+// English one. The labels in the photographs are in the language of the scenes: give --scenes a
+// folder made for it. --sites takes another entry of sites.json: fr_CA around the French extension.
+// Chromium never opens a few languages of Firefox, Icelandic among them: the catalog of src then
+// stands in for the English one, in a copy of the extension, and shows what Firefox shows.
+// Chromium has no interface of its own for en and en_AU: they have the words of
+// en_US and en_GB, and take their pictures.
 //
 // Every extension page is a capture, and every code it shows is held to scenes.json. The sites
 // are invented and their addresses end in .example: Chromium resolves them to the local server.
@@ -26,7 +31,7 @@
 // changes no pinned archive.
 import { execFileSync } from 'node:child_process';
 import {
-  existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+  cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
 } from 'node:fs';
 import { createServer } from 'node:https';
 import { tmpdir } from 'node:os';
@@ -35,25 +40,44 @@ import { chromium } from 'playwright';
 import {
   HERE, ROOT, check, finished, option, readState, ready, same,
 } from '../../test/page-contract.mjs';
-import { BAR, SITES, WINDOW, desktop, marquee, smallTile } from './pages.mjs';
+import { BAR, SITES, WINDOW, desktop, freeSide, marquee, smallTile } from './pages.mjs';
 
-const extensionDir = resolve(option('--extension', join(HERE, 'build', 'chrome')));
+const packaged = resolve(option('--extension', join(HERE, 'build', 'chrome')));
 const out = resolve(option('--out', join(HERE, 'listing', 'images')));
 const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')));
 const fonts = option('--fonts', '');
 const only = option('--only', '1,2,3,4,tiles').split(',');
 const code = option('--language', 'en_US');
-// The browser's name for Norwegian is nb.
-const language = code === 'no' ? 'nb' : code.replace('_', '-');
+const work = mkdtempSync(join(tmpdir(), 'qrscan-store-images-'));
+const opened = existsSync(join(packaged, '_locales', code));
+let extensionDir = packaged;
+if (!opened) {
+  extensionDir = join(work, 'extension');
+  cpSync(packaged, extensionDir, { recursive: true });
+  for (const english of ['en', 'en_US']) {
+    cpSync(join(HERE, 'src', '_locales', code), join(extensionDir, '_locales', english),
+      { recursive: true });
+  }
+}
+// The folders no and nb hold the same words, and the browser's name for Norwegian is nb.
+const running = code === 'no' ? 'nb' : code;
+const language = opened ? running.replace('_', '-') : 'en-US';
 const texts = Object.fromEntries(Object.entries(JSON.parse(readFileSync(
-  join(extensionDir, '_locales', code, 'messages.json'), 'utf8')))
+  join(HERE, 'src', '_locales', code, 'messages.json'), 'utf8')))
   .map(([key, { message }]) => [key, message]));
 const NAME = texts.extensionName;
 const tiles = JSON.parse(readFileSync(join(HERE, 'listing', 'capture', 'tiles.json'), 'utf8'));
 const line = tiles.lines[code];
 const title = tiles.breaks[code] ?? NAME;
-check(title.replaceAll('|', '').replaceAll('_', ' ') === NAME, `the tiles name the extension "${NAME}"`);
-const words = { language, dir: ['ar', 'fa', 'he'].includes(code) ? 'rtl' : 'ltr' };
+// The sites stay in one language, words, lang and dir together: English until theirs is written.
+const sites = JSON.parse(readFileSync(join(HERE, 'listing', 'capture', 'sites.json'), 'utf8'));
+const wanted = option('--sites', code);
+const spoken = Object.hasOwn(sites, wanted) ? wanted : 'en';
+const direction = (one) => (['ar', 'fa', 'he'].includes(one) ? 'rtl' : 'ltr');
+const whole = title.replaceAll('|', '').replaceAll('_', ' ');
+check([' ', ''].some((space) => whole.replaceAll('\n', space) === NAME),
+  `the tiles name the extension "${NAME}"`);
+const words = { language, dir: direction(code) };
 mkdirSync(out, { recursive: true });
 
 const SCALE = 1.25;
@@ -65,27 +89,43 @@ const logo = dataUrl(readFileSync(join(HERE, 'listing', 'assets', 'logo-300.png'
 
 function sceneOf(name) {
   const found = kit.find((scene) => scene.name === name);
-  if (!found) throw new Error(`docs/assets/scenes has no scene ${name}`);
+  if (!found) throw new Error(`${scenes} has no scene ${name}`);
   return { ...found, path: join(scenes, found.image.file),
     codes: found.codes.map(({ symbology, text }) => [symbology, text]).sort() };
 }
 
+/** Where the QR code of a scene ends, as a part of the width of the photograph. */
+function rightOf(name) {
+  const { codes, image } = kit.find((scene) => scene.name === name);
+  const { points } = codes.find((one) => one.symbology === 'qr_code').geometry;
+  return Math.max(...points.map(({ x }) => x)) / image.width;
+}
+
 // ------------------------------------------------------------------ the sites, on this machine
 
-const work = mkdtempSync(join(tmpdir(), 'qrscan-store-images-'));
+/** The address of a site, as its language writes it, and its page. */
+function siteOf(name) {
+  const { host, path } = sites[spoken][name];
+  return { host, path, url: `https://${host}${path}`, page: () => SITES[name]({
+    words: sites[spoken][name], photo: `/photos/${encodeURIComponent(basename(sceneOf(name).path))}`,
+    fonts: Boolean(fonts), lang: spoken.replace('_', '-'), dir: direction(spoken),
+    right: rightOf(name) }) };
+}
+
 execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '2',
   '-subj', '/CN=localhost', '-keyout', join(work, 'key.pem'), '-out', join(work, 'cert.pem')],
 { stdio: 'ignore' });
 const server = createServer({
   key: readFileSync(join(work, 'key.pem')), cert: readFileSync(join(work, 'cert.pem')),
 }, (request, response) => {
-  const path = new URL(request.url, 'https://x').pathname;
-  const site = Object.values(SITES).find(({ host }) => request.headers.host?.startsWith(host));
+  const path = decodeURIComponent(new URL(request.url, 'https://x').pathname);
+  const site = Object.keys(SITES).map(siteOf)
+    .find(({ host }) => request.headers.host?.startsWith(host));
   const file = path.startsWith('/photos/') ? join(scenes, basename(path))
     : fonts && path.startsWith('/fonts/') ? join(resolve(fonts), basename(path)) : null;
   if (site && path === site.path) {
     response.writeHead(200, { 'content-type': 'text/html' });
-    response.end(site.page(Boolean(fonts)));
+    response.end(site.page());
   } else if (file && existsSync(file)) {
     response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
       'access-control-allow-origin': '*' });
@@ -114,7 +154,7 @@ exec "${chromium.executablePath()}" "$@" -AppleLanguages '(${language})'
 const context = await chromium.launchPersistentContext('', {
   ...browserFile,
   headless: true,
-  env: { ...process.env, LANGUAGE: code },
+  env: { ...process.env, LANGUAGE: opened ? running : 'en_US' },
   viewport: WINDOW,
   deviceScaleFactor: SCALE,
   colorScheme: 'light',
@@ -126,8 +166,9 @@ context.setDefaultTimeout(180000);
 let [worker] = context.serviceWorkers();
 if (!worker) worker = await context.waitForEvent('serviceworker');
 const base = `chrome-extension://${new URL(worker.url()).host}`;
-check(await worker.evaluate(() => chrome.i18n.getMessage('uiLocale')) === code,
-  `the extension runs in ${code}`);
+const seen = await worker.evaluate(() => chrome.i18n.getMessage('uiLocale'));
+check(seen === running,
+  `the extension runs in ${running}, not ${seen}`);
 
 // ------------------------------------------------------------------ captures
 
@@ -135,10 +176,10 @@ const png = async (page, options) => dataUrl(await page.screenshot(options));
 
 /** The site around one scene, at the size of the window's page. */
 async function site(name, width, height) {
-  const { host, path } = SITES[name];
+  const { host, path, url } = siteOf(name);
   const page = await context.newPage();
   await page.setViewportSize({ width, height });
-  await page.goto(`https://${host}${path}`);
+  await page.goto(url);
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((image) => image.decode()));
@@ -193,6 +234,8 @@ async function settle(page, height) {
 async function save(html, name, width, height) {
   const page = await context.newPage();
   await page.setViewportSize({ width: width / SCALE, height: height / SCALE });
+  // From an address of the local server, so that the page may use the fonts it serves.
+  if (fonts) await page.goto('https://window.example/fonts/fonts.css');
   await page.setContent(html);
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -219,7 +262,8 @@ async function save(html, name, width, height) {
   await page.close();
   console.log(`wrote ${join(out, name)}`);
 }
-const picture = (scene, name) => save(desktop({ logo, ...scene }), name, 1280, 800);
+const picture = (scene, name) => save(desktop({ logo, fonts, lang: language, ...scene }), name,
+  1280, 800);
 const HEIGHT = WINDOW.height - BAR;
 
 // 1 · a shop page, and the scanner tab in a window beside it.
@@ -252,15 +296,15 @@ if (only.includes('2')) {
 // and the tab it opens, moved to a window of its own.
 if (only.includes('3')) {
   const scene = sceneOf('cafe');
-  const { host, path } = SITES.cafe;
+  const { host, url } = siteOf('cafe');
   const behind = await site('cafe', WINDOW.width, HEIGHT);
   const from = await context.newPage();
-  await from.goto(`https://${host}${path}`);
+  await from.goto(url);
   const opened = context.waitForEvent('page');
   await worker.evaluate(async ({ src, page }) => {
     const [tab] = (await chrome.tabs.query({})).sort((a, b) => b.id - a.id);
     await onMenuClicked({ menuItemId: 'scan-image', srcUrl: src, pageUrl: page }, tab);
-  }, { src: `https://${host}/photos/${scene.image.file}`, page: `https://${host}${path}` });
+  }, { src: new URL(`/photos/${encodeURIComponent(scene.image.file)}`, url).href, page: url });
   const page = await opened;
   await page.setViewportSize({ width: 424, height: 530 });
   await page.waitForFunction(() => Number(document.getElementById('report-json').dataset.scan) > 0);
@@ -284,7 +328,8 @@ if (only.includes('3')) {
     'the menu tab names the site of the image');
   await picture({ windows: [
     { x: 0, y: 0, ...WINDOW, ...behind },
-    { x: 576, y: 54, width: 424, height: height + BAR, front: true, icon: true, address: NAME,
+    { x: freeSide(rightOf('cafe')) === 'left' ? 24 : 576, y: 54, width: 424, height: height + BAR,
+      front: true, icon: true, address: NAME,
       image: await png(page) },
   ] }, 'screenshot-3-menu-1280x800.png');
   await page.close();
@@ -308,10 +353,12 @@ if (only.includes('tiles')) {
   for (const row of await page.locator('.detection').all()) results.push(await png(row));
   await page.close();
   const photo = dataUrl(readFileSync(sceneOf('parcel').path), 'image/jpeg');
-  await save(marquee({ photo, results, logo, name: line ? 'QR Code AI' : NAME, words: { ...words,
+  const corners = kit.find((scene) => scene.name === 'parcel').codes
+    .find((one) => one.symbology === 'qr_code').geometry.points;
+  await save(marquee({ photo, corners, results, logo, fonts, name: line ? 'QR Code AI' : NAME, words: { ...words,
     title: line ? title : 'Scan QR codes and barcodes in images', line } }),
   'promo-marquee-1400x560.png', 1400, 560);
-  await save(smallTile({ photo, logo, words: { ...words,
+  await save(smallTile({ photo, corners, logo, fonts, words: { ...words,
     title: line ? title : 'Scan QR codes and barcodes' } }), 'promo-small-440x280.png', 440, 280);
 }
 

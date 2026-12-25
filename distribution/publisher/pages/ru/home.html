@@ -1,0 +1,345 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">Бесплатный сканер QR-кода и штрихкода с открытым кодом</h1>
+<p class="lead">Этот сканер QR-кода читает и штрихкоды. Ему достаточно фотографии, снимка экрана или этикетки,
+чтобы показать формат и точный текст каждого кода. Он бесплатный и работает в браузере и в вашем
+приложении.</p>
+<p class="actions"><a class="action" href="/ru/ustanovka-skanera-qr/">Установить сканер</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Без регистрации. Сканер работает без интернета, а изображение, которое вы откроете в демо,
+останется на вашем устройстве.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>Версия 0.14.2 читает на этом фото пять кодов:</p>
+<dl>
+<dt>QR-код</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Какие QR-коды и штрихкоды он читает</h2>
+<p>За одно сканирование можно получить несколько кодов разных форматов. Насколько легко читается повреждённый
+или наклонённый код, зависит от формата.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR-коды</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">На этом фото: QR-код, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Матричные и многострочные коды</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">На этом фото: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Штрихкоды товаров</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">На этом фото: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Другие штрихкоды</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">На этом фото: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Добавьте сканер в свои программы</h2>
+<p>Во всех этих инструментах работает один и тот же модуль распознавания. На странице
+<a href="/privacy/" hreflang="en">Конфиденциальность</a> (на английском) сказано, что каждый из них читает,
+хранит и отправляет.</p>
+
+<h3 id="browser">В браузере и на вашем сайте</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Расширение для браузера</h4>
+<p>Нажмите на изображение правой кнопкой мыши и выберите «Сканировать это изображение». Текст каждого кода
+виден до того, как вы откроете ссылку. Расширение уже доступно для Firefox. Версий для Chrome и Edge в
+магазинах пока нет.</p>
+<p class="links"><a href="https://addons.mozilla.org/ru/firefox/addon/qr-code-barcode-scanner/">Добавить в
+Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Плагин WordPress</h4>
+<p>Добавьте сканер на страницу с помощью блока или шорткода. Посетители выбирают изображение или делают
+снимок.</p>
+<p class="links"><a href="https://ru.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>описание на английском</span></p>
+</li>
+<li>
+<h4>Модуль Joomla</h4>
+<p>Тот же сканер в одной из позиций модулей вашего шаблона Joomla.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">В программе для дизайна, перед печатью</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner для Canva</h4>
+<p>Выберите в макете изображение этикетки и сравните её коды с нужным значением.</p>
+<p class="links"><span class="soon">На проверке в Canva</span>
+<a href="/ru/skanirovat-qr-kod-canva/">Пошаговая инструкция</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Дополнение для Adobe Express</h4>
+<p>Прочитайте коды на одной странице макета или на первых 20 страницах.</p>
+<p class="links"><span class="soon">На проверке в Adobe</span>
+<a href="/ru/kak-skanirovat-qr-kod/#adobe-express">Как пользоваться</a></p>
+</li>
+<li>
+<h4>Плагин для Photoshop</h4>
+<p>Проверьте все коды в документе или только те, что попали в выделенную область.</p>
+<p class="links"><span class="soon">В разработке</span> <a href="/ru/kak-skanirovat-qr-kod/#photoshop">Как
+пользоваться</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">В редакторе кода или блокноте</h3>
+<ul class="rows">
+<li>
+<h4>Расширение VS Code</h4>
+<p>Нажмите на изображение в проекте правой кнопкой мыши, прочитайте коды и скопируйте текст.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Плагин Obsidian</h4>
+<p>Читает коды с изображения из вашего хранилища и вставляет их текст в заметку.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>Расширение JupyterLab</h4>
+<p>Нажмите на изображение в списке файлов правой кнопкой мыши. Вся работа идёт прямо во вкладке.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>Плагин napari</h4>
+<p>Обводит каждый код на слое изображения и показывает его текст.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>Узлы ComfyUI</h4>
+<p>Проверяют, что на сгенерированном изображении по-прежнему верная ссылка или номер.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">С ИИ-агентом</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>Сервер MCP</h4>
+<p>Ваш ИИ-ассистент читает коды с изображения, которое хранится на вашем компьютере.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Навык для агентов, которые пишут код</h4>
+<p>Учит агента сначала отсканировать изображение, а потом использовать код.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Плагин для Claude Code
+и Codex</a></p>
+</li>
+<li>
+<h4>Плагин OpenClaw</h4>
+<p>Читает коды с фото, снимка экрана или чека, присланного в чат.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">OpenClaw на
+ClawHub</a></p>
+</li>
+<li>
+<h4>Плагин Dify</h4>
+<p>Инструмент для процессов и агентов Dify: на входе изображение, на выходе текст кодов.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Пакет Pi</h4>
+<p>Читает коды с изображения прямо в агенте для программирования Pi.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi на npm</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Галерея Pi</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">В автоматизации</h3>
+<ul class="rows">
+<li>
+<h4>HTTP-сервис на своём сервере</h4>
+<p>Небольшой сервер: вы отправляете изображение, он отвечает отчётом JSON.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Образ
+контейнера</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Читает изображения в репозитории и завершается ошибкой, если нужного текста нет.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>Узел n8n</h4>
+<p>Читает коды с изображений в рабочем процессе на вашем сервере n8n.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n на
+npm</a></p>
+</li>
+<li>
+<h4>Узел Node-RED</h4>
+<p>Читает файл изображения или его байты на компьютере, где работает Node-RED.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Элемент Activepieces</h4>
+<p>Добавляет в ваши процессы шаг чтения изображения.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">Activepieces
+на npm</a></p>
+</li>
+<li>
+<h4>Actor для Apify</h4>
+<p>Сканирует список адресов или файлов изображений и даёт отдельный результат для каждого.</p>
+<p class="links"><span>На английском:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Интеграций с Raycast, Zapier, Make и Replicate пока нет в магазинах. Их
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">исходный
+код</a> открыт, инструкции на английском.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Сканер штрихкода в вашем коде</h2>
+<div class="code">
+<div>
+<p>Модуль распознавания уже внутри пакетов, поэтому приложение читает изображения, не обращаясь к серверу.</p>
+<p>Пример написан на Python. Сохраните <a href="{{parcel.original}}">эту фотографию посылки</a> рядом со
+скриптом. На этикетке есть QR-код и штрихкод Code 128, и пример выводит по строке для каждого.</p>
+<p>Документация для Python находится на <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Ещё
+две страницы тоже на английском:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">Rust на
+docs.rs</a> и <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">первая программа
+на каждом языке</a>.</p>
+<p>Есть краткое руководство на русском: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/ru" hreflang="ru">как сканировать QR-код или штрихкод по фото</a>.</p>
+</div>
+<pre tabindex="0" aria-label="Пример на Python"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript в браузере</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Командная строка в macOS и Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Командная строка в Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker и пакеты для Linux вы найдёте на
+<a href="/ru/ustanovka-skanera-qr/">странице установки</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Частые вопросы</h2>
+<dl class="questions">
+<div><dt>Как сканировать QR-код с изображения?</dt>
+<dd>В Firefox нажмите на изображение правой кнопкой мыши и выберите «Сканировать это изображение». В терминале
+введите <code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>Моё изображение куда-нибудь отправляется?</dt>
+<dd>Сам модуль распознавания ничего не отправляет. Некоторые интеграции работают на сервере, который выбираете
+вы, например Apify или ваш собственный HTTP-сервис. В <a href="/privacy/#integrations" hreflang="en">сведениях
+о конфиденциальности</a> (на английском) указано, какие именно.</dd></div>
+<div><dt>Открывает ли сканер ссылку из QR-кода?</dt>
+<dd>Нет. Адрес показан как текст, и ссылка откроется, только если вы сами её откроете.</dd></div>
+<div><dt>Какие изображения он читает?</dt>
+<dd>PNG, JPEG, WebP и GIF. Если код не найден, загляните в
+<a href="/ru/kak-skanirovat-qr-kod/#scan-tips">советы по сканированию</a>.</dd></div>
+<div><dt>Нужно ли подключение к интернету?</dt>
+<dd>Для чтения кода не нужно. Всё необходимое уже есть в установленном пакете и работает без сети.</dd></div>
+<div><dt>Можно ли использовать его в коммерческом продукте?</dt>
+<dd>Да, если сохранить тексты лицензий. Исходный код распространяется по лицензии MIT, некоторые части по
+Apache-2.0. Подробности на <a href="/terms/" hreflang="en">странице лицензий</a>, на английском.</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Всего одно изображение? Сканируйте онлайн</h2>
+<p>Сайт QR Code AI читает код через камеру или с изображения, без установки. Там же можно создать коды для
+проверки.</p>
+<ul>
+<li>Прочитать код:
+<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0">QR-сканер
+онлайн</a> или
+<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2">сканер
+штрихкода онлайн</a></li>
+<li>На телефоне:
+<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/app">приложение
+для QR-кодов</a> и
+<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/app">приложение
+для штрихкодов</a></li>
+<li>Сделать код:
+<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4">создать
+QR-код</a> или
+<a href="https://qrcode-ai.com/ru-RU/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2">создать
+штрихкод</a></li>
+<li>Инструкции с картинками:
+<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/integrations">QR-коды
+в ваших программах</a> и
+<a href="https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/integrations">штрихкоды
+в ваших программах</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

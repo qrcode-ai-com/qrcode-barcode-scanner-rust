@@ -1,0 +1,457 @@
+{
+  "language": {
+    "tag": "id",
+    "folder": "id",
+    "name": "Bahasa Indonesia",
+    "site": "id-ID",
+    "og": "id_ID",
+    "label": "Bahasa",
+    "more": "Bahasa lainnya"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/id-ID",
+    "qr_scanner": "https://qrcode-ai.com/id-ID/scan-qr-code",
+    "bc_scanner": "https://qrcode-ai.com/id-ID/scan-barcode",
+    "qr_app": "https://qrcode-ai.com/id-ID/scan-qr-code/app",
+    "bc_app": "https://qrcode-ai.com/id-ID/scan-barcode/app",
+    "qr_create": "https://qrcode-ai.com/id-ID/buat-qr-code",
+    "bc_create": "https://qrcode-ai.com/id-ID/generator-barcode-batang",
+    "qr_guides": "https://qrcode-ai.com/id-ID/scan-qr-code/integrations",
+    "bc_guides": "https://qrcode-ai.com/id-ID/scan-barcode/integrations"
+  },
+  "meta": {
+    "title": "Scan barcode dan kode QR dari gambar | QR Code AI",
+    "description": "Scan barcode atau kode QR dari foto dan tangkapan layar, langsung di browser. Demo gratis dan sumber terbuka. Gambar tetap berada di perangkat Anda.",
+    "share": "Scan barcode atau kode QR dari foto dan tangkapan layar, langsung di browser. Gratis dan sumber terbuka, tanpa mengunggah gambar.",
+    "image": "Halaman setelah pemindaian: label paket dengan kode QR dan barcode yang diberi bingkai, serta satu kartu untuk teks setiap kode",
+    "app": "Demo sumber terbuka yang membaca semua kode QR dan barcode dalam sebuah gambar, di browser. Gambar tetap berada di perangkat.",
+    "features": [
+      "Scan kode QR dari gambar",
+      "Scan barcode dari gambar",
+      "Membaca beberapa kode dalam satu gambar",
+      "Berjalan di browser, tanpa mengunggah gambar"
+    ]
+  },
+  "header": {
+    "by": "oleh QR Code AI",
+    "button": "Menu",
+    "label": "Halaman pemindai",
+    "menu": [
+      "[Scan kode QR](qr_scanner)",
+      "[Scan barcode](bc_scanner)",
+      "[Integrasi](qr_guides)",
+      "[Paket](#packages)",
+      "[Kode sumber](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Scan barcode dan kode QR dari gambar",
+    "text": "Demo sumber terbuka untuk scan barcode dan kode QR di browser. Gambar tetap berada di perangkat Anda."
+  },
+  "scanner": {
+    "label": "Pemindai",
+    "empty": "Letakkan gambar di sini",
+    "drop": "Lepaskan untuk memindai",
+    "choose": "Pilih gambar",
+    "paste": "Tempel",
+    "hint": "PNG, JPEG, WebP, atau GIF. Gambar juga bisa diseret ke halaman ini.",
+    "gallery": "Gambar untuk dicoba",
+    "result": "Hasil",
+    "search": "Mode",
+    "frame": "Tercepat",
+    "fast": "Cepat",
+    "full": "Teliti",
+    "report": "Laporan lengkap (JSON)",
+    "reportLabel": "Laporan lengkap",
+    "compare": "Bandingkan ketiga mode pada gambar ini",
+    "compareHint": "Gambar dipindai tiga kali saat bagian ini dibuka.",
+    "codes": "Kode terbaca",
+    "time": "Waktu"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Paket",
+      "name": "gambar paket",
+      "alt": "Paket warna toska dilihat dari atas di meja papan warna toska: label putihnya memuat kode QR merah tua di atas latar merah muda dan barcode yang lebar. Di sekelilingnya ada rambutan merah, manggis ungu tua, satu di antaranya terbelah, dan daun pisang dengan tetesan air.",
+      "about": "Label sebuah paket rambutan dan manggis. Kode QR membuka situs QR Code AI, dan barcode berisi nomor stok."
+    },
+    "concert": {
+      "label": "Konser",
+      "name": "gambar poster konser",
+      "alt": "Poster konser berbingkai di dinding kuning mangga, diterangi lampu kecil: bulan kuning di balik untaian manik kaca warna-warni, nama Ondaluna, dan kode QR besar untuk tiket. Di kiri, halaman sehabis hujan dengan daun pisang, rangkaian lampu, bangku kayu, dan skuter tua.",
+      "about": "Poster konser di halaman terbuka. Kode QR di samping tulisan “Tiket di sini” membuka situs QR Code AI."
+    },
+    "drink": {
+      "label": "Minuman",
+      "name": "gambar kaleng minuman",
+      "alt": "Kaleng minuman dingin di atas alas merah koral, di antara potongan jeruk merah dan es batu. Pada labelnya, seekor rubah tertawa sambil memeluk separuh jeruk, di samping sebuah barcode.",
+      "about": "Sekaleng soda jeruk merah. Barcode EAN-13 di labelnya berisi tiga belas angka, seperti pada produk di toko."
+    },
+    "cafe": {
+      "label": "Kafe",
+      "name": "gambar kafe",
+      "alt": "Kartu meja warna jingga dengan kode QR besar berwarna gelap di meja kayu hijau, di samping segelas es kopi susu, saringan kopi logam kecil, dan kue ketan berbungkus daun pisang. Tulisannya “Ada kopi, ada cerita.” dan “Scan untuk lihat menu”.",
+      "about": "Kartu di meja kafe bertuliskan “Scan untuk lihat menu”. Kode QR di kartu ini membuka situs QR Code AI."
+    },
+    "boarding": {
+      "label": "Pesawat",
+      "name": "gambar boarding pass",
+      "alt": "Boarding pass Demo Air berwarna putih dan oranye dari SUN ke SEA, dengan kode Aztec pada bagian kuningnya. Boarding pass itu terletak di atas sampul paspor merah berlatar biru kobalt, bersama kacamata berlensa amber dan syal biru langit.",
+      "about": "Boarding pass dari maskapai yang tidak ada di dunia nyata. Kode Aztec berisi nomor penerbangan dan nomor kursi."
+    },
+    "skincare": {
+      "label": "Krim",
+      "name": "gambar krim",
+      "alt": "Kotak kosmetik tinggi berwarna merah muda pucat dengan hiasan peoni dari potongan kertas dan kode Data Matrix persegi yang gelap, di atas permukaan merah muda mengilap, di samping tube merah muda, wadah krim yang terbuka, dan bunga peoni yang mekar.",
+      "about": "Kotak krim peoni. Kode persegi yang kecil itu berisi nomor produk dan nomor batch."
+    },
+    "museum": {
+      "label": "Museum",
+      "name": "gambar museum",
+      "alt": "Papan putih bertuliskan “Room 4” di dinding galeri berwarna toska, dengan kode QR biru yang bentuknya membulat dan logo QR Code AI di tengahnya, di samping patung melingkar berwarna koral, kuning, dan biru.",
+      "about": "Papan di dinding museum, untuk ruang 4. Kode QR dengan logo di tengahnya ini membuka pemindai barcode."
+    },
+    "market": {
+      "label": "Pasar",
+      "name": "gambar pasar",
+      "alt": "Taplak pasar merah muda cerah dilihat dari atas, dengan jeruk nipis, pisang kecil, ketumbar, serai, cabai rawit, manggis, dan bawang merah di sekeliling lima kode: barcode pada label jeruk nipis, kode QR pada papan “Sambal hari ini”, Data Matrix pada kartu serai warna hijau, serta barcode kedua dan kode Aztec pada struk Rp53.000.",
+      "about": "Lima kode dalam satu gambar: stiker harga, papan kecil, kartu peti, dan struk belanja."
+    },
+    "coffee": {
+      "label": "Tanpa kode",
+      "name": "gambar kopi",
+      "alt": "Kopi susu dan croissant di meja kafe yang cerah, tanpa kode apa pun di dalam gambar.",
+      "about": "Secangkir kopi, sebuah croissant, dan tidak ada yang bisa dibaca. Pemindai menjawab bahwa tidak ada kode yang ditemukan."
+    }
+  },
+  "samples": {
+    "title": "Isi setiap gambar contoh",
+    "text": "Tekan sebuah gambar untuk memindainya di bagian atas halaman. Di samping setiap gambar tertulis teks persis yang dibaca pemindai."
+  },
+  "how": {
+    "title": "Cara scan barcode dan kode QR dari gambar",
+    "giveTitle": "Berikan sebuah gambar",
+    "give": "Pilih foto atau tangkapan layar, tempel dengan Ctrl+V, atau letakkan di mana saja di halaman ini.",
+    "seeTitle": "Lihat yang ditemukan",
+    "see": "Setiap kode QR dan barcode diberi bingkai pada gambar, dengan kartu yang menampilkan format dan teks persisnya.",
+    "useTitle": "Gunakan teksnya",
+    "use": "Salin teksnya, atau buka alamat webnya. Kartu menyebutkan nama situs sebelum Anda membukanya, dan tidak ada yang terbuka sendiri."
+  },
+  "families": {
+    "title": "Kode QR dan barcode yang bisa dibaca",
+    "qr": {
+      "name": "QR",
+      "formats": "Kode QR, Micro QR, Micro QR persegi panjang (rMQR)",
+      "alt": "Kode QR pada label paket"
+    },
+    "matrix": {
+      "name": "Matriks dan bertumpuk",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Data Matrix pada kotak krim"
+    },
+    "retail": {
+      "name": "Ritel",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Barcode pada kaleng minuman"
+    },
+    "other": {
+      "name": "Barcode lainnya",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Barcode pada label paket"
+    },
+    "text": "Kode dengan format berbeda dalam satu gambar dilaporkan sekaligus. [Daftar format yang didukung](supported) menjelaskan batasan setiap format yang diketahui."
+  },
+  "privacy": {
+    "title": "Gambar Anda tetap pribadi",
+    "uploadTitle": "Tanpa unggahan",
+    "upload": "Browser mengunduh pemindai, yaitu modul WebAssembly, bersama halaman ini. Gambar dibaca di perangkat Anda.",
+    "trackerTitle": "Tanpa akun, tanpa pelacak",
+    "tracker": "Anda tidak perlu mendaftar. Halaman ini tidak memuat alat analitik, skrip, atau font dari situs lain.",
+    "openTitle": "Tidak ada yang terbuka sendiri",
+    "open": "Semua isi kode ditampilkan sebagai teks. Alamat web tidak pernah dibuka, dipratinjau, atau diperiksa atas nama Anda."
+  },
+  "add": {
+    "title": "Pasang pemindai di halaman Anda",
+    "text": "Halaman ini menjalankan paket npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) di dalam worker. Instal paketnya, lalu baca sebuah file dengan empat baris kode.",
+    "guides": "[Integrasi pemindai kode QR](qr_guides) dan [integrasi pemindai barcode](bc_guides) menunjukkan tempat memasangnya. Dalam bahasa Inggris, [tutorial untuk browser](tutorial) membuat halaman pemindai langkah demi langkah, dan [kode sumber halaman ini](page_source) adalah proyek Vite kecil yang bisa Anda salin.",
+    "fold": "Lihat kodenya",
+    "terminal": "Terminal",
+    "logs": "Dengan gambar paket, konsol menampilkan:"
+  },
+  "packages": {
+    "title": "Pemindai yang sama dalam bahasa pemrograman Anda",
+    "fold": "Lihat paketnya",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) di npm (dalam bahasa Inggris)",
+    "python": "[`qrcode-barcode-scanner`](pypi) di PyPI (dalam bahasa Inggris)",
+    "rust": "[`qrcode-barcode-scanner`](crates) di crates.io (dalam bahasa Inggris)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (dalam bahasa Inggris), melalui perintah qrscan yang sudah terinstal",
+    "php": "[`qrcode-barcode-scanner-php`](php) (dalam bahasa Inggris), melalui perintah qrscan yang sudah terinstal",
+    "commandTitle": "Baris perintah",
+    "command": "[`qrscan`](command_line) untuk macOS, Linux, dan Windows"
+  },
+  "more": {
+    "title": "Scan dengan kamera, atau buat kode untuk dicoba",
+    "cards": [
+      {
+        "title": "Scan dengan kamera",
+        "rows": [
+          "[Scan kode QR online](qr_scanner)",
+          "[Scan barcode online](bc_scanner)",
+          "[Aplikasi scan kode QR](qr_app)",
+          "[Aplikasi scan barcode](bc_app)"
+        ]
+      },
+      {
+        "title": "Buat kode",
+        "rows": [
+          "[Pembuat kode QR](qr_create) untuk tautan, Wi-Fi, atau kontak",
+          "[Generator barcode](bc_create) untuk EAN, UPC, dan Code 128"
+        ]
+      },
+      {
+        "title": "Lebih lanjut",
+        "rows": [
+          "[Memasang pemindai kode QR](qr_guides)",
+          "[Memasang pemindai barcode](bc_guides)",
+          "[QR Code AI](home), beranda dan semua alatnya"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Pertanyaan umum",
+    "list": [
+      {
+        "question": "Apakah gambar saya diunggah?",
+        "answer": "Tidak. Pemindai adalah modul WebAssembly yang berjalan di halaman ini, dan browser membaca gambar di memorinya sendiri. Halaman ini tidak mengirim apa pun tentang gambar Anda atau kode di dalamnya."
+      },
+      {
+        "question": "Bisakah scan kode QR dari tangkapan layar atau foto?",
+        "answer": "Bisa. Pilih filenya, tempel dengan Ctrl+V, atau letakkan di halaman ini. Gambar PNG, JPEG, WebP, dan GIF hingga 32 MiB bisa dipakai, termasuk foto yang disimpan ponsel dalam posisi miring."
+      },
+      {
+        "question": "Bisakah membaca beberapa kode dalam satu gambar?",
+        "answer": "Bisa. Kode QR dan barcode dengan format berbeda dibaca sekaligus, masing-masing dengan kartu dan letaknya pada gambar."
+      },
+      {
+        "question": "Apa yang bisa dilakukan jika tidak ada kode yang ditemukan?",
+        "answer": "Pakai mode Teliti, yang mencari paling saksama. Lalu coba gambar yang lebih tajam atau lebih dekat, dengan [tepi kosong di sekeliling kode](guide) yang masih terlihat."
+      },
+      {
+        "question": "Amankah membuka tautan hasil pemindaian?",
+        "answer": "Halaman ini menampilkan alamat lengkap dan nama situs tujuannya. Alamat itu hanya terbuka saat Anda menekan Buka. Halaman ini tidak memeriksa isi di balik alamat itu, jadi baca dulu alamatnya."
+      },
+      {
+        "question": "Bolehkah pemindai ini dipakai dalam produk komersial?",
+        "answer": "Boleh. Pemindai ini sumber terbuka. Paket npm di halaman ini berlisensi MIT dan Apache-2.0, dan keduanya mengizinkan penggunaan komersial selama Anda menyertakan pemberitahuan lisensinya."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Tanya AI, dan yang berjalan di sini",
+    "title": "Tanya AI",
+    "text": "ChatGPT, Claude, Grok, dan Perplexity terbuka dengan pertanyaan tentang halaman ini. Untuk Gemini, Copilot, DeepSeek, Meta AI, dan Qwen, tempel teks di bawah. Anda mungkin diminta masuk ke akun. Cocokkan jawabannya dengan dokumentasi.",
+    "copy": "Salin pertanyaan sebagai teks biasa",
+    "select": "Pilih dan salin seluruh teks, lalu tempel di asisten Anda.",
+    "prompt": "Bagaimana cara memasang pemindai kode QR dan barcode yang berjalan di browser ini di halaman web saya? Ini tentang halaman demo QR Code & Barcode Scanner, sumber terbuka dan diterbitkan oleh QR Code AI. Konteks yang diberikan (periksa di sumbernya): halaman ini memindai kode QR atau barcode dari gambar, di dalam browser. Gambar didekode di perangkat oleh modul WebAssembly dan tidak pernah diunggah. Tautan hasil dekode ditampilkan sebagai teks dan tidak pernah terbuka sendiri. Baca dulu halaman publik di bawah ini dan kutip sumbernya; jika ada halaman yang tidak bisa dibuka atau fakta yang tidak bisa diperiksa, katakan demikian. Berikan contoh terpendek yang berfungsi beserta hasil yang akan saya lihat, lalu batasan dan lisensinya. Jangan mengarang perintah instalasi, hasil pengukuran, atau perbandingan. Jawab dalam bahasa Indonesia. Sumber publik:"
+  },
+  "runs": {
+    "title": "Yang berjalan di sini",
+    "name": "Paket npm",
+    "version": "Versi paket",
+    "module": "SHA-256 WASM",
+    "engine": "Versi mesin",
+    "waiting": "belum dimuat",
+    "text": "Nama, versi, dan SHA-256 berasal dari paket yang terinstal. Versi mesin berasal dari modul yang berjalan di halaman ini."
+  },
+  "footer": {
+    "license": "Mesin pemindai, yaitu paket npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, berlisensi MIT dan Apache-2.0. [Lisensi MIT](license_mit), [Lisensi Apache 2.0](license_apache), dan [pemberitahuan GS1](license_notice) disertakan bersama halaman ini, dalam bahasa Inggris.",
+    "makers": "QR Code & Barcode Scanner bersifat sumber terbuka, dibuat untuk [QR Code AI](home) oleh Thibaut Mélen dan Nicolas Cella, SuperNovae Studio.",
+    "marks": "Nama bahasa pemrograman dan produk adalah milik pemiliknya masing-masing dan tidak berarti dukungan dari mereka.",
+    "languages": "Halaman ini dalam bahasa lain"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "Kode QR",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0detik",
+    "loading": "Memuat pemindai…",
+    "waiting": "Berikutnya: {name}.",
+    "ready": "Siap memindai",
+    "readyHint": "Tekan sebuah gambar, atau pilih gambar Anda sendiri.",
+    "scanning": "Memindai…",
+    "searching": {
+      "frame": "Mode Tercepat, {name}.",
+      "fast": "Mode Cepat, {name}.",
+      "full": "Mode Teliti, {name}."
+    },
+    "searches": {
+      "frame": "Pencarian paling ringan, dibuat untuk gambar dari kamera.",
+      "fast": "Mencari lebih jauh daripada mode Tercepat dan menilai kode pertama.",
+      "full": "Mencari paling saksama dan menilai kode pertama."
+    },
+    "found": {
+      "other": "{count} kode ditemukan"
+    },
+    "none": "Tidak ada kode yang ditemukan",
+    "unlisted": "Tidak ada kode dalam daftar",
+    "where": "di {name}, dalam {time}.",
+    "whereSized": "di {name}, {width} × {height} piksel, dalam {time}.",
+    "stopped": "di {name}, tetapi pemindaian berhenti sebelum selesai, jadi mungkin masih ada kode di gambar ini.",
+    "maybeMore": "Mungkin masih ada kode lain di gambar ini.",
+    "next": {
+      "title": "Langkah berikutnya",
+      "frame": "Mode Tercepat tidak mencoba semua cara.",
+      "fast": "Mode Cepat tidak mencoba semua cara.",
+      "thorough": "Pakai mode Teliti",
+      "closer": "Ambil foto lebih dekat dan lurus dari depan, tanpa pantulan cahaya, dan sisakan tepi kosong di sekeliling kode.",
+      "another": "Pilih gambar lain",
+      "guide": "Baca di panduan: ",
+      "guideName": "Kode tidak terbaca? Periksa empat hal ini",
+      "guideEnd": ".",
+      "sample": "Lihat hasil pemindaian gambar yang berisi dua kode.",
+      "scan": "Pindai {name}"
+    },
+    "kinds": {
+      "url": "Alamat web",
+      "wifi": "Jaringan Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Nomor untuk pemakaian internal",
+      "product": "Nomor produk",
+      "gs1": "Data GS1",
+      "contact": "Kontak",
+      "event": "Acara kalender",
+      "email": "Email",
+      "sms": "SMS",
+      "tel": "Nomor telepon",
+      "geo": "Lokasi",
+      "payment": "Alamat pembayaran",
+      "text": "Teks",
+      "none": "Tanpa teks"
+    },
+    "fields": {
+      "network": "Jaringan",
+      "password": "Kata sandi",
+      "security": "Keamanan",
+      "hidden": "Jaringan tersembunyi",
+      "yes": "ya",
+      "gtin": "GTIN",
+      "check": "Pemeriksaan",
+      "name": "Nama",
+      "phone": "Telepon",
+      "email": "Email",
+      "address": "Alamat",
+      "to": "Kepada",
+      "subject": "Subjek",
+      "message": "Pesan",
+      "number": "Nomor",
+      "latitude": "Lintang",
+      "longitude": "Bujur",
+      "scheme": "Jenis",
+      "amount": "Jumlah"
+    },
+    "elements": {
+      "10": "Batch atau lot",
+      "11": "Dibuat (tahun, bulan, hari)",
+      "15": "Baik sebelum (tahun, bulan, hari)",
+      "17": "Kedaluwarsa (tahun, bulan, hari)",
+      "21": "Nomor seri"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Nomor ini hanya unik di dalam satu wilayah.",
+      "company": "Nomor ini hanya unik di dalam satu perusahaan."
+    },
+    "places": {
+      "other": "Di {count} tempat pada gambar."
+    },
+    "noText": "Kode ini tidak berisi teks.",
+    "line": "Garis pada gambar menunjukkan tempat pemindai membaca batang-batang barcode.",
+    "dots": "Titik-titik pada gambar adalah titik yang diukur pemindai. Tepi kode ini tidak dapat dipastikan.",
+    "tag": "Kode {code}: buka kartunya",
+    "open": "Buka {host}",
+    "newTab": " di tab baru",
+    "quality": "Kualitas pemindaian {value} dari 100, {grade}",
+    "grades": {
+      "excellent": "sangat baik",
+      "good": "baik",
+      "acceptable": "cukup baik",
+      "fair": "sedang",
+      "poor": "buruk"
+    },
+    "copy": "Salin",
+    "copyAll": "Salin semua",
+    "copied": "Disalin",
+    "notCopied": "Gagal disalin",
+    "copyRefused": "Browser menolak penyalinan. Teksnya sudah dipilih: salin dengan keyboard.",
+    "copies": {
+      "text": " teks",
+      "code": " teks kode {number}",
+      "network": " nama jaringan",
+      "password": " kata sandi",
+      "install": " perintah instalasi",
+      "snippet": " contoh kode"
+    },
+    "saidCopied": {
+      "text": "Teks disalin.",
+      "code": "Teks kode {number} disalin.",
+      "network": "Nama jaringan disalin.",
+      "password": "Kata sandi disalin.",
+      "install": "Perintah instalasi disalin.",
+      "snippet": "Contoh kode disalin."
+    },
+    "chosenAlt": "Gambar yang dipilih, {name}",
+    "pasted": "gambar yang ditempel",
+    "clipboardEmpty": "Tidak ada gambar di papan klip. Salin sebuah gambar, lalu tempel di sini.",
+    "clipboardRefused": "Browser tidak memberi akses ke papan klip. Tekan Ctrl+V, atau ⌘V di Mac.",
+    "tooLarge": "Ukuran gambar ini terlalu besar",
+    "tooLargeHint": "{name} lebih besar dari 32 MiB. Pilih gambar yang lebih kecil.",
+    "fileUnread": "File tidak dapat dibaca",
+    "fileUnreadHint": "{name} tidak dapat dibaca. Pilih lagi file itu.",
+    "pictureUnread": "Gambar tidak termuat",
+    "pictureUnreadHint": "Tidak ada yang dipindai, karena {cause}. Muat ulang halaman untuk mencoba lagi, atau pilih gambar Anda sendiri.",
+    "causes": {
+      "unreachable": "alamatnya tidak dapat dijangkau",
+      "status": "server menjawab HTTP {status}",
+      "type": "server tidak mengirim gambarnya",
+      "changed": "server mengirim file lain sebagai gantinya"
+    },
+    "notLoaded": "Pemindai tidak termuat",
+    "notLoadedHint": "Tidak ada yang dipindai. Muat ulang halaman untuk mencoba lagi.",
+    "noWorker": "Worker pemindai tidak berjalan.",
+    "refused": "File ini tidak dapat dipindai",
+    "refusals": {
+      "QRS-001": "{name} bukan gambar yang bisa dibaca pemindai. Pilih file PNG, JPEG, WebP, atau GIF. ({code})",
+      "QRS-002": "{name} terlalu lebar atau terlalu tinggi untuk pemindai. Pilih gambar yang lebih kecil. ({code})",
+      "QRS-003": "Jumlah piksel {name} terlalu banyak untuk pemindai. Pilih gambar yang lebih kecil. ({code})"
+    },
+    "refusedOther": "{name} ditolak: {message} ({code})",
+    "fault": "Pemindai berhenti",
+    "faultHint": "Pemindai berhenti saat memindai {name}. Muat ulang halaman sebelum memindai lagi. ({message})",
+    "comparing": "Memindai {name} dengan setiap mode…",
+    "compareNone": "tidak ada",
+    "compared": "Kode yang terbaca di {name}, dan lama setiap pemindaian di perangkat ini.",
+    "compareStopped": "Perbandingan berhenti: {message}"
+  }
+}

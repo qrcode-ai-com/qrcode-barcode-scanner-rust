@@ -1,0 +1,123 @@
+<h1>Scan <span class="whole">QR-kode</span> fra billede: hjælp</h1>
+<p class="lead">Du kan scanne en QR-kode fra et billede, når koden er skarp, hel og har en tom kant omkring
+sig. Her ser du, hvad du gør, når en kode ikke kan læses, eller der kommer en besked, og hvor du
+<a href="#issues">stiller et spørgsmål</a>.</p>
+
+<h2 id="image-files">Billedformater og størrelser</h2>
+<p>Scanneren læser PNG-, JPEG-, WebP- og GIF-filer. Hvert værktøj har sine egne grænser:</p>
+<ul>
+<li><strong>Browserudvidelse:</strong> 32 MB pr. billede.</li>
+<li><strong>Adobe Express:</strong> 32 MB pr. fil, 10.000 pixel på hver led og 64 megapixel i alt.</li>
+<li><strong>Photoshop:</strong> 32 MiB pr. fil. Over 16.777.216 pixel læser pluginet en formindsket visning af
+dokumentet eller markeringen.</li>
+<li><strong>Canva:</strong> Appen læser den oprindelige fil, før beskæring og filtre.</li>
+</ul>
+<p>Er filen for stor, så eksportér etiketterne én ad gangen.</p>
+
+<h2 id="several-codes">Flere koder på samme billede</h2>
+<p>Scanneren viser alle de koder, den finder, hver med format og tekst. Du skal ikke indstille noget.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Browserudvidelsen læste fem koder på fotoet af torvebordet: en QR-kode, en
+<span class="whole">EAN-13</span>, en Data Matrix, en Code 128 og en Aztec-kode.</p>
+</figcaption>
+</figure>
+<p>Skal du kun bruge én af koderne, så beskær billedet, før du scanner. I Photoshop er en markering nok.</p>
+
+<h2 id="scan-tips">Der blev ikke fundet en kode</h2>
+<ol>
+<li><strong>Brug et skarpere billede.</strong> En kode, der er for lille, sløret eller hårdt komprimeret,
+mister detaljer. Den oprindelige fil er bedre end et skærmbillede.</li>
+<li><strong>Lad der være en kant.</strong> Hold en lys, tom stribe rundt om koden uden tekst eller ramme.</li>
+<li><strong>Vælg den grundigste indstilling:</strong> ”Grundig” i udvidelsen, <strong lang="en">Full</strong>
+i panelerne i Canva, Adobe Express og Photoshop. ”Hurtig” (<strong lang="en">Fast</strong>) passer til skarpe
+billeder, ”Hurtigst” (<strong lang="en">Frame</strong>) til store, tydelige koder.</li>
+<li><strong>Prøv den eksporterede fil.</strong> Genskin, skygge eller et element oven på koden kan gøre den
+ulæselig.</li>
+<li><strong>Sammenlign med et eksempel, der virker:</strong>
+<a href="/da/installer-qr-kode-scanner/#first-scan">Fotoet af pakken</a> har to kendte koder.</li>
+</ol>
+<p>Otte årsager med fotos: <a href="/da/qr-kode-virker-ikke/">derfor virker en QR-kode ikke</a>.</p>
+
+<h2 id="text">Teksten er ikke den, du ventede</h2>
+<p>Sammenligningen tager hensyn til store og små bogstaver, mellemrum og usynlige tegn:
+<code>STOCK-4827</code> er ikke det samme som <code>stock-4827</code>. En webadresse vises som tekst, så læs
+den, før du åbner den. Ingen af panelerne åbner selv et link.</p>
+
+<h2 id="errors">Fejlbeskeder</h2>
+<dl>
+<dt>”Ingen kode fundet.”</dt>
+<dd>Billedet blev åbnet, men der blev ikke genkendt nogen kode. Følg <a href="#scan-tips">tipsene
+ovenfor</a>.</dd>
+<dt>”Scanningen blev ikke fuldført. Prøv en grundig scanning.”</dt>
+<dd>Tiden til denne indstilling er gået. Vælg ”Grundig”, eller beskær billedet omkring koden.</dd>
+<dt>”Billedet er større end 32 MB.”</dt>
+<dd>Eksportér et mindre billede eller kun den del, hvor koden er.</dd>
+<dt>”Tillad adgang til billeder på dette websted, eller gem billedet, og træk det hertil.”</dt>
+<dd>Webstedet lader ikke udvidelsen hente billedet. Gem det, og træk det over i udvidelsens vindue.</dd>
+<dt><code>qrscan</code> slutter med kode 1 eller 2</dt>
+<dd>0: Der er fundet mindst én kode. 1: Der er ingen kode på billedet. 2: Filen mangler, er beskadiget eller
+er ikke et understøttet billede. Beskeden på engelsk i terminalen forklarer hvorfor.</dd>
+</dl>
+
+<h2 id="canva">I Canva</h2>
+<p>Mangler scanningsknappen? Vælg ét enkelt PNG- eller JPEG-billede. Appen er stadig til gennemsyn hos Canva,
+og knapperne er indtil videre på engelsk. <a href="/da/scan-qr-kode-canva/">Canva-vejledningen</a> viser hvert
+trin.</p>
+
+<h2 id="adobe-express">I Adobe Express</h2>
+<p>Tilføjelsen er stadig til gennemsyn hos Adobe. Har du allerede adgang, så åbn et design, gå til
+tilføjelserne, og vælg <strong lang="en">QR Code Barcode Scanner</strong>. Panelet følger sproget i Adobe
+Express, når det sprog findes.</p>
+<ol>
+<li>Vil du tjekke en etiket eller et link, så skriv den nøjagtige værdi i ”Forventet tekst”.</li>
+<li>Vælg ”Scan denne side” eller ”Scan de første 20 sider”. Fra side 21 åbner og scanner du siderne én ad
+gangen.</li>
+<li>Læs formatet og teksten under hver side. Mangler der en kode, når du har scannet flere sider, så åbn
+siden, og scan den alene: Adobe Express giver nogle gange et mindre skarpt billede af en side, der ikke har
+været åbnet.</li>
+</ol>
+<p>Scanneren læser det, der ses på skærmen. Er koden meget lille eller delvist dækket, så brug ”Scan en
+billedfil” med den oprindelige fil.</p>
+
+<h2 id="photoshop">I Photoshop</h2>
+<p>Pluginet er under udvikling og kræver Photoshop 25.0 eller nyere.</p>
+<ol>
+<li>”Scan dokumentet” læser alle synlige lag på én gang og ændrer ikke dokumentet.</li>
+<li>”Scan markeringen” læser kun det, du har markeret. Ved en markering på fri hånd læses rektanglet omkring
+den.</li>
+<li>Sammenlign resultaterne med ”Forventet tekst”. Til et bogomslag skriver du ISBN uden bindestreger:
+Stregkoden indeholder kun de 13 cifre.</li>
+</ol>
+
+<h2 id="online">Læs eller lav en kode online</h2>
+<p>Disse sider hos QR Code AI er på dansk, og du skal ikke installere noget.</p>
+<ul>
+<li>Læs med kameraet eller fra et billede:
+<a href="https://qrcode-ai.com/da-DK/qr-kode-scanner">QR-kodescanner</a> og
+<a href="https://qrcode-ai.com/da-DK/stregkodescanner">stregkodescanner</a></li>
+<li>Læs med telefonen: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/app">app med QR-kodescanner</a> og
+<a href="https://qrcode-ai.com/da-DK/stregkodescanner/app">app med stregkodescanner</a></li>
+<li>Lav en testkode: <a href="https://qrcode-ai.com/da-DK/lav-qr-kode">QR-kodegenerator</a> og
+<a href="https://qrcode-ai.com/da-DK/stregkodegenerator">stregkodegenerator</a></li>
+<li>Guider med billeder: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations">integrationer til
+QR-koder</a> og <a href="https://qrcode-ai.com/da-DK/stregkodescanner/integrations">integrationer til
+stregkoder</a></li>
+</ul>
+
+<h2 id="issues">Stil et spørgsmål, eller meld et problem</h2>
+<p>Se, om emnet allerede er taget op, og opret så en ny sag på
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">scannerens
+sagsliste</a> på GitHub (på engelsk). Fortæl, hvilket værktøj eller hvilken pakke det gælder, hvilken version
+og hvilket system, hvad du ventede, og hvad der skete.</p>
+<p>Sagerne er offentlige. Vedhæft et testbillede med opdigtede oplysninger, og fjern personlige oplysninger
+fra skærmbilleder, filnavne og rapporter.</p>
+
+<h2 id="security">Meld et sikkerhedsproblem</h2>
+<p>Opret ikke en offentlig sag om det. Følg
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">sikkerhedspolitikken</a>
+(på engelsk), som forklarer, hvordan du sender rapporten privat.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

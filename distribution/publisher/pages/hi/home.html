@@ -1,0 +1,341 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">क्यूआर कोड स्कैनर और बारकोड स्कैनर, मुफ़्त और ओपन सोर्स</h1>
+<p class="lead">यह क्यूआर कोड स्कैनर बारकोड भी पढ़ता है। फ़ोटो, स्क्रीनशॉट या लेबल चुनें और हर कोड का प्रकार
+और सही-सही टेक्स्ट देखें। यह मुफ़्त है और ब्राउज़र के साथ आपके अपने ऐप में भी चलता है।</p>
+<p class="actions"><a class="action" href="/hi/install-qr-code-scanner/">स्कैनर इंस्टॉल करें</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">खाता बनाने की ज़रूरत नहीं। कोड पढ़ने वाला इंजन इंटरनेट के बिना चलता है और डेमो में खोली गई
+तस्वीर आपके डिवाइस पर ही रहती है।</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>वर्शन 0.14.2 इस फ़ोटो में पाँच कोड पढ़ता है:</p>
+<dl>
+<dt>क्यूआर कोड</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">यह कौन-से क्यूआर कोड और बारकोड पढ़ता है?</h2>
+<p>एक बार स्कैन करने पर अलग-अलग प्रकार के कई कोड मिल सकते हैं। खराब या टेढ़ा कोड कितना पढ़ा जा सकेगा, यह उसके
+प्रकार पर निर्भर करता है।</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>क्यूआर कोड</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">इस फ़ोटो में: क्यूआर कोड, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>मैट्रिक्स और स्टैक्ड कोड</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">इस फ़ोटो में: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>सामान के बारकोड</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">इस फ़ोटो में: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>दूसरे बारकोड</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">इस फ़ोटो में: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">जिन टूल का आप इस्तेमाल करते हैं, उनमें स्कैनर</h2>
+<p>नीचे दिए सभी वर्शन में कोड पढ़ने वाला इंजन एक ही है। <a href="/privacy/" hreflang="en">निजता का पेज</a>
+(अंग्रेज़ी में) बताता है कि कौन-सा वर्शन क्या पढ़ता है, क्या रखता है और क्या भेजता है।</p>
+
+<h3 id="browser">ब्राउज़र में और आपकी वेबसाइट पर</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>ब्राउज़र एक्सटेंशन</h4>
+<p>किसी तस्वीर पर राइट क्लिक करके “यह तस्वीर स्कैन करें” चुनें। लिंक खोलने से पहले ही आपको हर कोड का टेक्स्ट
+दिख जाता है। एक्सटेंशन Firefox के लिए उपलब्ध है। Chrome और Edge वाले वर्शन अभी उनके स्टोर में नहीं आए हैं।</p>
+<p class="links"><a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Firefox
+में जोड़ें</a> <span>स्टोर का पेज अंग्रेज़ी में</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress प्लगिन</h4>
+<p>ब्लॉक या शॉर्टकोड से स्कैनर को किसी पेज पर लगाएँ। वेबसाइट पर आने वाला व्यक्ति तस्वीर चुनता है या फ़ोटो
+खींचता है।</p>
+<p class="links"><a href="https://hi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>विवरण अंग्रेज़ी में</span></p>
+</li>
+<li>
+<h4>Joomla मॉड्यूल</h4>
+<p>यही स्कैनर, आपके Joomla टेम्प्लेट की किसी भी मॉड्यूल पोज़िशन में।</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">डिज़ाइन प्रोग्राम में, छपाई से पहले</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>Canva के लिए QR Barcode Scanner</h4>
+<p>अपने डिज़ाइन में लेबल की तस्वीर चुनें और उसके कोड को सही वैल्यू से मिलाएँ।</p>
+<p class="links"><span class="soon">Canva में समीक्षा जारी है</span> <a href="/hi/canva-qr-code-scanner/">हर
+चरण की गाइड</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Adobe Express ऐड-ऑन</h4>
+<p>डिज़ाइन के एक पेज या पहले 20 पेज के कोड पढ़ता है।</p>
+<p class="links"><span class="soon">Adobe में समीक्षा जारी है</span>
+<a href="/hi/scan-qr-code-help/#adobe-express">इस्तेमाल कैसे करें</a></p>
+</li>
+<li>
+<h4>Photoshop प्लगिन</h4>
+<p>डॉक्यूमेंट के सारे कोड जाँचता है, या सिर्फ़ चुने हुए हिस्से के।</p>
+<p class="links"><span class="soon">अभी बन रहा है</span> <a href="/hi/scan-qr-code-help/#photoshop">इस्तेमाल
+कैसे करें</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">कोड एडिटर या नोटबुक में</h3>
+<ul class="rows">
+<li>
+<h4>VS Code एक्सटेंशन</h4>
+<p>अपने प्रोजेक्ट की किसी तस्वीर पर राइट क्लिक करें, कोड पढ़ें और टेक्स्ट कॉपी करें।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian प्लगिन</h4>
+<p>आपके वॉल्ट की तस्वीर से कोड पढ़कर उसका टेक्स्ट नोट में जोड़ता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>JupyterLab एक्सटेंशन</h4>
+<p>फ़ाइल ब्राउज़र में तस्वीर पर राइट क्लिक करें। सब कुछ आपके ब्राउज़र टैब के अंदर होता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari प्लगिन</h4>
+<p>तस्वीर की लेयर में मिले कोड पर घेरा बनाता है और उनका टेक्स्ट दिखाता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI नोड</h4>
+<p>जाँचते हैं कि बनाई गई तस्वीर में सही लिंक या नंबर अब भी मौजूद है या नहीं।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">AI एजेंट के साथ</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP सर्वर</h4>
+<p>आपका AI असिस्टेंट आपके कंप्यूटर की तस्वीरों में मौजूद कोड पढ़ता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>कोडिंग एजेंट के लिए स्किल</h4>
+<p>एजेंट को सिखाती है कि कोड इस्तेमाल करने से पहले तस्वीर स्कैन करे।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Claude Code और Codex के
+लिए प्लगिन</a></p>
+</li>
+<li>
+<h4>OpenClaw प्लगिन</h4>
+<p>बातचीत में भेजी गई फ़ोटो, स्क्रीनशॉट या रसीद से कोड पढ़ता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">ClawHub पर
+OpenClaw</a></p>
+</li>
+<li>
+<h4>Dify प्लगिन</h4>
+<p>Dify के वर्कफ़्लो और एजेंट के लिए एक टूल: तस्वीर दें, कोड का टेक्स्ट पाएँ।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>Pi पैकेज</h4>
+<p>कोडिंग एजेंट Pi से सीधे तस्वीर के कोड पढ़ता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">npm पर Pi</a>
+<a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi गैलरी</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">ऑटोमेशन में</h3>
+<ul class="rows">
+<li>
+<h4>आपके अपने सर्वर पर HTTP सेवा</h4>
+<p>एक छोटा सर्वर: इसे तस्वीर भेजें और JSON रिपोर्ट पाएँ।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">कंटेनर
+इमेज</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>रिपॉज़िटरी की तस्वीरें स्कैन करता है और अपेक्षित टेक्स्ट न मिलने पर गड़बड़ी बताता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>n8n नोड</h4>
+<p>आपके अपने n8n सर्वर पर, वर्कफ़्लो की तस्वीरों से कोड पढ़ता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">npm पर
+n8n</a></p>
+</li>
+<li>
+<h4>Node-RED नोड</h4>
+<p>जिस मशीन पर Node-RED चलता है, उसी पर तस्वीर की फ़ाइल या उसके बाइट पढ़ता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>Activepieces पीस</h4>
+<p>आपके फ़्लो में तस्वीर से कोड पढ़ने वाला चरण जोड़ता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">npm पर
+Activepieces</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>तस्वीरों के पतों या फ़ाइलों की सूची लेता है और हर तस्वीर का नतीजा देता है।</p>
+<p class="links"><span>अंग्रेज़ी में:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Raycast, Zapier, Make और Replicate वाले वर्शन अभी उनके कैटलॉग में नहीं आए हैं। उनका
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">सोर्स
+कोड</a> सबके लिए खुला है, विवरण अंग्रेज़ी में है।</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">आपके अपने ऐप में बारकोड स्कैनर</h2>
+<div class="code">
+<div>
+<p>पैकेज में कोड पढ़ने वाला पूरा इंजन शामिल है, इसलिए आपका ऐप बिना सर्वर के तस्वीरें पढ़ता है।</p>
+<p>यह उदाहरण Python में है। <a href="{{parcel.original}}">पार्सल की यह फ़ोटो</a> अपनी स्क्रिप्ट के साथ उसी
+फ़ोल्डर में सेव करें। लेबल पर एक क्यूआर कोड और एक Code 128 बारकोड है, और उदाहरण हर कोड के लिए एक लाइन दिखाता
+है।</p>
+<p>Python की जानकारी <a {{python_docs}}>{{python_docs.name}}</a> पर है{{python_docs.note}}। दो और पेज
+अंग्रेज़ी में हैं:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">docs.rs पर Rust
+पैकेज</a> और <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">हर भाषा में पहला
+प्रोग्राम</a>।</p>
+<p>हिन्दी में एक छोटी गाइड भी है: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/hi" hreflang="hi">फ़ोटो से QR कोड या बारकोड पढ़ना</a>।</p>
+</div>
+<pre tabindex="0" aria-label="Python का उदाहरण"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">ब्राउज़र में JavaScript</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">macOS और Linux की कमांड लाइन</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Windows की कमांड लाइन</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter, Swift, Kotlin, .NET, Go, PHP, Docker और Linux के पैकेज
+<a href="/hi/install-qr-code-scanner/">इंस्टॉल वाले पेज</a> पर हैं।</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">अक्सर पूछे जाने वाले सवाल</h2>
+<dl class="questions">
+<div><dt>तस्वीर से क्यूआर कोड कैसे स्कैन करें?</dt>
+<dd>Firefox में तस्वीर पर राइट क्लिक करके “यह तस्वीर स्कैन करें” चुनें। टर्मिनल में <code>qrscan
+photo.jpg</code> लिखें।</dd></div>
+<div><dt>क्या मेरी तस्वीर कहीं भेजी जाती है?</dt>
+<dd>कोड पढ़ने वाला इंजन कुछ नहीं भेजता। कुछ वर्शन आपके चुने हुए सर्वर पर चलते हैं, जैसे Apify या आपकी अपनी
+HTTP सेवा। उनकी सूची <a href="/privacy/#integrations" hreflang="en">निजता की जानकारी</a> (अंग्रेज़ी) में
+है।</dd></div>
+<div><dt>क्या स्कैनर क्यूआर कोड का लिंक खोल देता है?</dt>
+<dd>नहीं। आपको पता टेक्स्ट के रूप में दिखता है और वह तभी खुलता है जब आप खुद उसे खोलें।</dd></div>
+<div><dt>किस तरह की तस्वीरें स्कैन हो सकती हैं?</dt>
+<dd>PNG, JPEG, WebP और GIF। कोई कोड न मिले, तो <a href="/hi/scan-qr-code-help/#scan-tips">स्कैन करने के
+सुझाव</a> देखें।</dd></div>
+<div><dt>क्या इंटरनेट चाहिए?</dt>
+<dd>कोड पढ़ने के लिए नहीं। इंजन उसी पैकेज में है जिसे आप इंस्टॉल करते हैं, और वह ऑफ़लाइन चलता है।</dd></div>
+<div><dt>क्या इसे बेचे जाने वाले प्रॉडक्ट में इस्तेमाल किया जा सकता है?</dt>
+<dd>हाँ, बस लाइसेंस के टेक्स्ट साथ रखें। कोड MIT लाइसेंस में है और कुछ हिस्से Apache-2.0 में। पूरी जानकारी
+<a href="/terms/" hreflang="en">लाइसेंस के पेज</a> पर है (अंग्रेज़ी में)।</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">सिर्फ़ एक तस्वीर है? उसे ऑनलाइन स्कैन करें</h2>
+<p>QR Code AI कैमरे या तस्वीर से कोड पढ़ता है, कुछ इंस्टॉल किए बिना। आज़माने के लिए कोड भी वहीं बना सकते
+हैं।</p>
+<ul>
+<li>कोड पढ़ें:
+<a href="https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0">ऑनलाइन
+क्यूआर कोड स्कैनर</a> या
+<a href="https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0">ऑनलाइन
+बारकोड स्कैनर</a></li>
+<li>फ़ोन पर:
+<a href="https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/app">क्यूआर
+कोड वाला ऐप</a> और
+<a href="https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/app">बारकोड
+वाला ऐप</a></li>
+<li>अपना कोड: <a href="https://qrcode-ai.com/hi-IN/qr-code-generator">क्यूआर कोड बनाएँ</a> या
+<a href="https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%9C%E0%A4%A8%E0%A4%B0%E0%A5%87%E0%A4%9F%E0%A4%B0">बारकोड
+बनाएँ</a></li>
+<li>तस्वीरों वाली गाइड:
+<a href="https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations">आपके
+टूल में क्यूआर कोड</a> और
+<a href="https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations">आपके
+टूल में बारकोड</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

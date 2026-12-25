@@ -19,6 +19,7 @@ use rqrr::BitGrid as _;
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::locate::{Frame, LocateHint};
 use super::occurrence::{UNIT_PIXEL, rqrr_footprint};
+use super::qr_grids::{self, Bitmap};
 use super::{Grid, MaskedStream, MatrixRegion, RawDetection, Refusal};
 use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
@@ -144,10 +145,6 @@ fn binarize_with(luma: &LumaImage, span: usize, decay: impl Fn(usize) -> usize) 
 pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
     let width = luma.width() as usize;
     let black = binarize(luma);
-    let mut prepared =
-        rqrr::PreparedImage::prepare_from_bitmap(width, luma.height() as usize, |x, y| {
-            black[y * width + x]
-        });
 
     let mut pass = Pass {
         found: Vec::new(),
@@ -155,7 +152,7 @@ pub(super) fn decode(luma: &LumaImage, orient_candidates: bool) -> Pass {
         refused: Vec::new(),
     };
     let mut oriented = 0;
-    for grid in prepared.detect_grids() {
+    for grid in qr_grids::find(Bitmap::new(width, &black)) {
         let mut decoded = Vec::new();
         let Ok(meta) = grid.decode_to(&mut decoded) else {
             // RS or the parser gave up — but the grid + format info may

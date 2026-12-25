@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "is",
+    "folder": "is",
+    "name": "Íslenska",
+    "site": "is-IS",
+    "og": "is_IS",
+    "label": "Tungumál",
+    "more": "Fleiri tungumál"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/is-IS",
+    "qr_scanner": "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni",
+    "bc_scanner": "https://qrcode-ai.com/is-IS/strikamerkjaskanni",
+    "qr_app": "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app",
+    "bc_app": "https://qrcode-ai.com/is-IS/strikamerkjaskanni/app",
+    "qr_create": "https://qrcode-ai.com/is-IS/qr-code-generator",
+    "bc_create": "https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki",
+    "qr_guides": "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations",
+    "bc_guides": "https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations"
+  },
+  "meta": {
+    "title": "QR-kóðaskanni fyrir myndir, beint í vafranum | QR Code AI",
+    "description": "Ókeypis QR-kóðaskanni í vafranum: lestu QR-kóða eða strikamerki af ljósmynd eða skjámynd. Opinn kóði, og myndin verður eftir í þínu tæki.",
+    "share": "Lestu QR-kóða eða strikamerki af ljósmynd eða skjámynd, beint í vafranum. Ókeypis, með opnum kóða og án þess að senda neitt á netið.",
+    "image": "Síðan eftir skönnun: merkimiði á pakka þar sem rammi er utan um QR-kóðann og strikamerkið, og spjald með texta hvers kóða",
+    "app": "Sýnidæmi með opnum kóða sem les alla QR-kóða og öll strikamerki á mynd, beint í vafranum. Myndin verður eftir í tækinu.",
+    "features": [
+      "Lesa QR-kóða af mynd",
+      "Lesa strikamerki af mynd",
+      "Margir kóðar á einni mynd",
+      "Virkar í vafranum, ekkert er sent á netið"
+    ]
+  },
+  "header": {
+    "by": "frá QR Code AI",
+    "button": "Valmynd",
+    "label": "Síður skannans",
+    "menu": [
+      "[QR-kóðaskanni](qr_scanner)",
+      "[Strikamerkjaskanni](bc_scanner)",
+      "[Leiðbeiningar](qr_guides)",
+      "[Pakkar](#packages)",
+      "[Frumkóði](repository)"
+    ]
+  },
+  "intro": {
+    "title": "QR-kóðaskanni fyrir myndir",
+    "text": "Þessi QR-kóðaskanni er með opnum kóða og les líka strikamerki, beint í vafranum. Myndin verður eftir í þínu tæki."
+  },
+  "scanner": {
+    "label": "Skanni",
+    "empty": "Dragðu mynd hingað",
+    "drop": "Slepptu henni til að skanna",
+    "choose": "Velja mynd",
+    "paste": "Líma",
+    "hint": "PNG, JPEG, WebP eða GIF. Þú getur sleppt myndinni hvar sem er á síðunni.",
+    "gallery": "Prófunarmyndir",
+    "result": "Niðurstaða",
+    "search": "Stilling",
+    "frame": "Hröðust",
+    "fast": "Hröð",
+    "full": "Ítarleg",
+    "report": "Heildarskýrsla (JSON)",
+    "reportLabel": "Heildarskýrsla",
+    "compare": "Bera stillingarnar þrjár saman á þessari mynd",
+    "compareHint": "Þegar þú opnar þennan hluta er myndin skönnuð þrisvar.",
+    "codes": "Lesnir kóðar",
+    "time": "Tími"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Pakki",
+      "name": "myndin af pakkanum",
+      "alt": "Mosagrænn pakki séður ofan frá á grænu tréborði: á hvíta miðanum er dökkgrænn QR-kóði á ljósgrænum grunni og breitt strikamerki. Í kring eru bláber í emaleruðum bolla, greinar með týtuberjum, krukka af bláberjasultu með skeið og bitar af hrökkbrauði.",
+      "about": "Merkimiði á pakka með bláberjum og týtuberjum. QR-kóðinn opnar vef QR Code AI og í strikamerkinu er lagernúmer."
+    },
+    "concert": {
+      "label": "Tónleikar",
+      "name": "myndin af tónleikaplakatinu",
+      "alt": "Innrammað tónleikaplakat á rauðum timburvegg, upplýst af lampa: fölbleikt tungl yfir jökulám í svörtum sandi og grænum mosa, nafnið Ondaluna og stór QR-kóði fyrir miða. Til vinstri trébryggja með luktum og ljósaseríu við lygnt vatn undir bleikum kvöldhimni.",
+      "about": "Tónleikaplakat á rauðu bátaskýli. QR-kóðinn við hliðina á „Miðar hér“ opnar vef QR Code AI."
+    },
+    "drink": {
+      "label": "Gos",
+      "name": "myndin af gosdósinni",
+      "alt": "Köld gosdós á kóralrauðum grunni innan um skornar blóðappelsínur og ís. Á miðanum faðmar hlæjandi refur hálfa appelsínu, við hliðina á strikamerki.",
+      "about": "Gosdós með blóðappelsínubragði. EAN-13-strikamerkið á henni er þrettán tölustafir, eins og á hverri vöru í búðinni."
+    },
+    "cafe": {
+      "label": "Kaffihús",
+      "name": "myndin frá kaffihúsinu",
+      "alt": "Fjólublátt borðspjald með stórum dökkum QR-kóða á ljósu tréborði, við hliðina á kóbaltblárri krús með uppáhelltu kaffi, kanilsnúði með perlusykri, hvítri emaleraðri könnu og skál af hindberjum. Á spjaldinu stendur „Góðan daginn, kaffið er tilbúið!“ og „Skannaðu matseðilinn“.",
+      "about": "Borðspjald á kaffihúsi með textanum „Skannaðu matseðilinn“. QR-kóðinn á því opnar vef QR Code AI."
+    },
+    "boarding": {
+      "label": "Flug",
+      "name": "myndin af brottfararspjaldinu",
+      "alt": "Hvítt og appelsínugult brottfararspjald frá Demo Air, frá SUN til SEA, með Aztec-kóða á gulum afrifumiða. Það liggur á rauðu vegabréfshulstri á kóbaltbláum grunni, við hliðina á rafgulum sólgleraugum og ljósbláum klút.",
+      "about": "Brottfararspjald flugfélags sem er ekki til. Í Aztec-kóðanum eru flugnúmerið og sætið."
+    },
+    "skincare": {
+      "label": "Krem",
+      "name": "myndin af kreminu",
+      "alt": "Hár, fölbleikur kassi með bóndarós úr klipptum pappír og dökkum, ferningslaga Data Matrix-kóða á glansandi bleiku yfirborði, við hliðina á bleikri túpu, opinni kremkrukku og útsprunginni bóndarós.",
+      "about": "Kassi utan af bóndarósakremi. Í litla ferningslaga kóðanum eru vörunúmerið og lotunúmerið."
+    },
+    "museum": {
+      "label": "Safn",
+      "name": "myndin frá safninu",
+      "alt": "Hvítt skilti með textanum „Room 4“ á grænbláum vegg í sýningarsal, með ávölum bláum QR-kóða og merki QR Code AI í miðjunni, við hliðina á skúlptúr úr kóralrauðum, gulum og bláum lykkjum.",
+      "about": "Skilti við sal 4 á safnvegg. QR-kóðinn með merkinu í miðjunni opnar strikamerkjaskannann."
+    },
+    "market": {
+      "label": "Markaður",
+      "name": "myndin frá markaðnum",
+      "alt": "Himinblátt markaðsborð séð ofan frá: nýjar kartöflur, dill, baunir, radísur, jarðarber, rúgbrauð og bláber í kringum fimm kóða. Strikamerki á miða jarðarberjanna, QR-kóði á skiltinu „Í dag plokkfiskur“, Data Matrix á brúnu dillspjaldi, annað strikamerki og Aztec-kóði á kvittun upp á 3.800 krónur.",
+      "about": "Fimm kóðar á einni mynd: verðmiði, skilti, kassaspjald og kvittun."
+    },
+    "coffee": {
+      "label": "Enginn kóði",
+      "name": "myndin af kaffinu",
+      "alt": "Kaffi með mjólk og smjördeigshorn á sólríku kaffihúsaborði, enginn kóði á myndinni.",
+      "about": "Kaffi, smjördeigshorn og ekkert til að skanna. Skanninn svarar að enginn kóði hafi fundist."
+    }
+  },
+  "samples": {
+    "title": "Hvað er á prófunarmyndunum",
+    "text": "Ýttu á mynd og hún er skönnuð efst á síðunni. Við hverja mynd er nákvæmur textinn sem skanninn les á henni."
+  },
+  "how": {
+    "title": "Svona lestu QR-kóða af mynd",
+    "giveTitle": "Gefðu skannanum mynd",
+    "give": "Veldu ljósmynd eða skjámynd, límdu hana inn með Ctrl+V eða slepptu henni hvar sem er á síðunni.",
+    "seeTitle": "Skoðaðu hvað fannst",
+    "see": "Hver QR-kóði og hvert strikamerki fær ramma á myndinni og spjald með sniðinu og nákvæmum texta.",
+    "useTitle": "Notaðu textann",
+    "use": "Afritaðu hann eða opnaðu veffang. Spjaldið sýnir fyrst á hvaða vef það vísar og ekkert opnast af sjálfu sér."
+  },
+  "families": {
+    "title": "QR-kóðar og strikamerki sem hann les",
+    "qr": {
+      "name": "QR-kóðar",
+      "formats": "QR-kóði, Micro QR, rétthyrndur Micro QR (rMQR)",
+      "alt": "QR-kóðinn á merkimiða pakkans"
+    },
+    "matrix": {
+      "name": "Aðrir tvívíðir kóðar",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Data Matrix-kóðinn á kremkassanum"
+    },
+    "retail": {
+      "name": "Verslun",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Strikamerkið á gosdósinni"
+    },
+    "other": {
+      "name": "Önnur strikamerki",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Strikamerkið á merkimiða pakkans"
+    },
+    "text": "Kóðar með ólíku sniði á einni mynd koma í einni skýrslu. [Listinn yfir studd snið](supported) segir frá þekktum takmörkunum."
+  },
+  "privacy": {
+    "title": "Myndin verður eftir hjá þér",
+    "uploadTitle": "Ekkert er sent á netið",
+    "upload": "Vafrinn sækir skannann, WebAssembly-einingu, um leið og síðuna. Myndin er lesin í þínu tæki.",
+    "trackerTitle": "Enginn aðgangur, engin rakning",
+    "tracker": "Þú þarft ekki að skrá þig. Síðan safnar engum tölum um notkun og hleður hvorki skriftum né letri frá öðrum vefjum.",
+    "openTitle": "Ekkert opnast af sjálfu sér",
+    "open": "Allt sem er í kóða er birt sem texti. Síðan opnar ekki vefföng fyrir þig og hleður ekki forskoðun af þeim."
+  },
+  "add": {
+    "title": "Settu skannann á síðuna þína",
+    "text": "Þessi síða keyrir npm-pakkann [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) í worker. Settu hann upp og lestu skrá með fjórum línum af kóða.",
+    "guides": "[Leiðbeiningar um QR-kóðaskannann](qr_guides) og [leiðbeiningar um strikamerkjaskannann](bc_guides) sýna hvar þú getur notað hann. Á ensku eru [leiðbeiningar fyrir vafrann](tutorial) þar sem skönnunarsíða er smíðuð skref fyrir skref, og [frumkóði þessarar síðu](page_source) er lítið Vite-verkefni sem þú mátt afrita.",
+    "fold": "Sýna kóðann",
+    "terminal": "Skipanalína",
+    "logs": "Fyrir myndina af pakkanum skrifar stjórnborðið:"
+  },
+  "packages": {
+    "title": "Sami skanninn í þínu forritunarmáli",
+    "fold": "Sýna pakkana",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) á npm (á ensku)",
+    "python": "[`qrcode-barcode-scanner`](pypi) á PyPI (á ensku)",
+    "rust": "[`qrcode-barcode-scanner`](crates) á crates.io (á ensku)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (á ensku), með uppsettu skipuninni qrscan",
+    "php": "[`qrcode-barcode-scanner-php`](php) (á ensku), með uppsettu skipuninni qrscan",
+    "commandTitle": "Skipanalína",
+    "command": "[`qrscan`](command_line) fyrir macOS, Linux og Windows"
+  },
+  "more": {
+    "title": "Skannaðu með myndavél eða búðu til kóða til að prófa",
+    "cards": [
+      {
+        "title": "Skanna með myndavél",
+        "rows": [
+          "[QR-kóðaskanni á netinu](qr_scanner)",
+          "[Strikamerkjaskanni á netinu](bc_scanner)",
+          "[Forrit sem skannar QR-kóða](qr_app)",
+          "[Forrit sem skannar strikamerki](bc_app)"
+        ]
+      },
+      {
+        "title": "Búa til kóða",
+        "rows": [
+          "[Búa til QR-kóða](qr_create) fyrir tengil, Wi-Fi eða tengilið",
+          "[Búa til strikamerki](bc_create) fyrir EAN, UPC eða Code 128"
+        ]
+      },
+      {
+        "title": "Meira lesefni",
+        "rows": [
+          "[Svona bætirðu við QR-kóðaskanna](qr_guides)",
+          "[Svona bætirðu við strikamerkjaskanna](bc_guides)",
+          "[QR Code AI](home), forsíðan með öllum verkfærunum"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Algengar spurningar",
+    "list": [
+      {
+        "question": "Er myndin mín send á netþjón?",
+        "answer": "Nei. Skanninn er WebAssembly-eining sem keyrir á þessari síðu og vafrinn les myndina í sínu eigin minni. Síðan sendir hvorki myndina né kóðana á henni neitt."
+      },
+      {
+        "question": "Get ég lesið QR-kóða af skjámynd eða ljósmynd?",
+        "answer": "Já. Veldu skrána, límdu hana inn með Ctrl+V eða slepptu henni á síðuna. PNG-, JPEG-, WebP- og GIF-myndir allt að 32\u00a0MiB virka, líka ljósmyndir sem síminn vistaði á hlið."
+      },
+      {
+        "question": "Getur hann lesið marga kóða á einni mynd?",
+        "answer": "Já. QR-kóðar og strikamerki með ólíku sniði eru lesin saman og hver kóði fær sitt spjald og sinn stað á myndinni."
+      },
+      {
+        "question": "Hvað geri ég ef enginn kóði finnst?",
+        "answer": "Veldu stillinguna Ítarleg, hún leitar mest. Prófaðu svo skarpari mynd eða mynd sem er tekin nær, þar sem [auða spássían í kringum kóðann](quiet_zone) sést (síða á ensku)."
+      },
+      {
+        "question": "Er óhætt að opna skannaðan tengil?",
+        "answer": "Síðan sýnir alla vefslóðina og vefinn sem hún vísar á. Tengillinn opnast aðeins þegar þú ýtir á Opna. Síðan athugar ekki hvað er á þeirri slóð, svo lestu hana fyrst."
+      },
+      {
+        "question": "Má ég nota skannann í söluvöru?",
+        "answer": "Já. Skanninn er með opnum kóða. Npm-pakkinn á þessari síðu er með MIT- og Apache-2.0-leyfi og bæði leyfa notkun í atvinnuskyni ef þú heldur leyfistextunum."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Spurðu gervigreind og sjáðu hvað keyrir hér",
+    "title": "Spurðu gervigreind",
+    "text": "ChatGPT, Claude, Grok og Perplexity opnast með spurningu um þessa síðu. Fyrir Gemini, Copilot, DeepSeek, Meta AI og Qwen skaltu líma textann hér fyrir neðan. Þú gætir þurft að skrá þig inn. Berðu svarið saman við leiðbeiningarnar.",
+    "copy": "Afrita spurninguna sem hreinan texta",
+    "select": "Veldu og afritaðu allan textann og límdu hann inn hjá gervigreindinni.",
+    "prompt": "Hvernig set ég þennan QR-kóða- og strikamerkjaskanna, sem virkar í vafra, á mína eigin vefsíðu? Þetta snýst um sýnisíðu QR Code & Barcode Scanner, verkefnis með opnum kóða sem QR Code AI gefur út. Samhengi (staðfestu það í heimildunum): síðan skannar QR-kóða eða strikamerki af mynd í vafranum. WebAssembly-eining afkóðar myndina í tækinu og hún er aldrei send á netið. Afkóðaðir tenglar eru birtir sem texti og opnast ekki sjálfkrafa. Lestu fyrst opinberu síðurnar hér fyrir neðan og vísaðu í þær; ef síða er ekki aðgengileg eða ekki er hægt að staðfesta eitthvað skaltu segja það. Gefðu mér stysta dæmið sem virkar og úttakið sem ég á að sjá, og svo takmarkanirnar og leyfið. Ekki búa til uppsetningarskipanir, mæliniðurstöður eða samanburð. Svaraðu á íslensku. Opinberar heimildir:"
+  },
+  "runs": {
+    "title": "Hvað keyrir á þessari síðu",
+    "name": "npm-pakki",
+    "version": "Útgáfa pakkans",
+    "module": "SHA-256 WASM-skrárinnar",
+    "engine": "Útgáfa vélarinnar",
+    "waiting": "ekki hlaðið enn",
+    "text": "Nafnið, útgáfan og SHA-256 koma úr uppsetta pakkanum. Útgáfa vélarinnar kemur frá einingunni sem keyrir á þessari síðu."
+  },
+  "footer": {
+    "license": "Vél skannans, npm-pakkinn `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, er með MIT- og Apache-2.0-leyfi. [MIT-leyfið](license_mit), [Apache 2.0-leyfið](license_apache) og [tilkynning GS1](license_notice) fylgja síðunni á ensku.",
+    "makers": "QR Code & Barcode Scanner er verkefni með opnum kóða sem Thibaut Mélen og Nicolas Cella hjá SuperNovae Studio smíðuðu fyrir [QR Code AI](home).",
+    "marks": "Heiti forritunarmála og vara tilheyra eigendum þeirra og þýða ekki að þeir styðji þessa síðu.",
+    "languages": "Þessi síða á öðrum tungumálum"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR-kóði",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Hleð skannanum…",
+    "waiting": "Næst: {name}.",
+    "ready": "Tilbúinn að skanna",
+    "readyHint": "Ýttu á mynd eða veldu þína eigin.",
+    "scanning": "Skanna…",
+    "searching": {
+      "frame": "Stillingin Hröðust, {name}.",
+      "fast": "Stillingin Hröð, {name}.",
+      "full": "Stillingin Ítarleg, {name}."
+    },
+    "searches": {
+      "frame": "Léttasta leitin, fyrir myndir úr myndavél.",
+      "fast": "Leitar meira en Hröðust og gefur fyrsta kóðanum einkunn.",
+      "full": "Leitar mest og gefur fyrsta kóðanum einkunn."
+    },
+    "found": {
+      "one": "{count} kóði fannst",
+      "other": "{count} kóðar fundust"
+    },
+    "none": "Enginn kóði fannst",
+    "unlisted": "Enginn kóði á listanum",
+    "where": "Mynd: {name}. Tími: {time}.",
+    "whereSized": "Mynd: {name}, {width} × {height} dílar. Tími: {time}.",
+    "stopped": "Mynd: {name}. Skönnunin stöðvaðist áður en henni lauk, svo enn gæti verið kóði á myndinni.",
+    "maybeMore": "Fleiri kóðar gætu verið á myndinni.",
+    "next": {
+      "title": "Hvað er best að prófa núna",
+      "frame": "Stillingin Hröðust prófar ekki allt.",
+      "fast": "Stillingin Hröð prófar ekki allt.",
+      "thorough": "Skanna ítarlega",
+      "closer": "Taktu myndina nær, beint að framan og án glampa, og hafðu auða spássíu í kringum kóðann.",
+      "another": "Velja aðra mynd",
+      "guide": "Lestu í leiðbeiningunum: ",
+      "guideName": "Les skanninn ekki kóðann? Athugaðu fernt",
+      "guideEnd": ".",
+      "sample": "Sjáðu hvað skönnun sýnir á mynd með tveimur kóðum.",
+      "scan": "Skanna: {name}"
+    },
+    "kinds": {
+      "url": "Veffang",
+      "wifi": "Wi-Fi-net",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Innanhússnúmer",
+      "product": "Vörunúmer",
+      "gs1": "GS1-gögn",
+      "contact": "Tengiliður",
+      "event": "Dagbókarfærsla",
+      "email": "Tölvupóstur",
+      "sms": "SMS",
+      "tel": "Símanúmer",
+      "geo": "Staðsetning",
+      "payment": "Greiðslufang",
+      "text": "Texti",
+      "none": "Enginn texti"
+    },
+    "fields": {
+      "network": "Net",
+      "password": "Lykilorð",
+      "security": "Öryggi",
+      "hidden": "Falið net",
+      "yes": "já",
+      "gtin": "GTIN",
+      "check": "Athugun",
+      "name": "Nafn",
+      "phone": "Sími",
+      "email": "Netfang",
+      "address": "Heimilisfang",
+      "to": "Til",
+      "subject": "Efni",
+      "message": "Skilaboð",
+      "number": "Númer",
+      "latitude": "Breiddargráða",
+      "longitude": "Lengdargráða",
+      "scheme": "Tegund",
+      "amount": "Upphæð"
+    },
+    "elements": {
+      "10": "Lotunúmer",
+      "11": "Framleitt, áámmdd",
+      "15": "Best fyrir, áámmdd",
+      "17": "Síðasti notkunardagur, áámmdd",
+      "21": "Raðnúmer"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Númerið er aðeins einkvæmt innan eins svæðis.",
+      "company": "Númerið er aðeins einkvæmt innan eins fyrirtækis."
+    },
+    "places": {
+      "one": "Á {count} stað á myndinni.",
+      "other": "Á {count} stöðum á myndinni."
+    },
+    "noText": "Þessi kóði inniheldur engan texta.",
+    "line": "Línan á myndinni sýnir hvar skanninn las strikin.",
+    "dots": "Punktarnir á myndinni eru staðirnir sem skanninn mældi. Ekki tókst að staðfesta brún þessa kóða.",
+    "tag": "Kóði {code}: fara á spjaldið",
+    "open": "Opna {host}",
+    "newTab": " í nýjum flipa",
+    "quality": "Gæði skönnunar: {value} af 100, {grade}",
+    "grades": {
+      "excellent": "frábær",
+      "good": "góð",
+      "acceptable": "viðunandi",
+      "fair": "slök",
+      "poor": "léleg"
+    },
+    "copy": "Afrita",
+    "copyAll": "Afrita allt",
+    "copied": "Afritað",
+    "notCopied": "Ekki afritað",
+    "copyRefused": "Vafrinn leyfði ekki afritun. Textinn er valinn: afritaðu hann með lyklaborðinu.",
+    "copies": {
+      "text": " textann",
+      "code": " texta kóða {number}",
+      "network": " heiti netsins",
+      "password": " lykilorðið",
+      "install": " uppsetningarskipunina",
+      "snippet": " kóðadæmið"
+    },
+    "saidCopied": {
+      "text": "Textinn var afritaður.",
+      "code": "Texti kóða {number} var afritaður.",
+      "network": "Heiti netsins var afritað.",
+      "password": "Lykilorðið var afritað.",
+      "install": "Uppsetningarskipunin var afrituð.",
+      "snippet": "Kóðadæmið var afritað."
+    },
+    "chosenAlt": "Valin mynd: {name}",
+    "pasted": "mynd sem þú límdir inn",
+    "clipboardEmpty": "Engin mynd er á klemmuspjaldinu. Afritaðu mynd og límdu hana hér.",
+    "clipboardRefused": "Vafrinn veitti ekki aðgang að klemmuspjaldinu. Ýttu á Ctrl+V, eða ⌘V á Mac.",
+    "tooLarge": "Myndin er of stór",
+    "tooLargeHint": "{name} er stærri en 32\u00a0MiB. Veldu minni mynd.",
+    "fileUnread": "Ekki tókst að lesa skrána",
+    "fileUnreadHint": "{name}: ekki tókst að lesa skrána. Veldu hana aftur.",
+    "pictureUnread": "Myndin hlóðst ekki",
+    "pictureUnreadHint": "Ekkert var skannað því {cause}. Endurhladdu síðuna eða veldu þína eigin mynd.",
+    "causes": {
+      "unreachable": "slóð myndarinnar svarar ekki",
+      "status": "netþjónninn svaraði HTTP {status}",
+      "type": "netþjónninn sendi ekki myndina",
+      "changed": "netþjónninn sendi aðra skrá"
+    },
+    "notLoaded": "Skanninn hlóðst ekki",
+    "notLoadedHint": "Ekkert var skannað. Endurhladdu síðuna.",
+    "noWorker": "Worker skannans fór ekki í gang.",
+    "refused": "Ekki er hægt að skanna þessa skrá",
+    "refusals": {
+      "QRS-001": "{name} er ekki mynd sem skanninn getur lesið. Veldu PNG-, JPEG-, WebP- eða GIF-skrá. ({code})",
+      "QRS-002": "{name}: myndin er of breið eða of há fyrir skannann. Veldu minni mynd. ({code})",
+      "QRS-003": "{name}: of margir dílar eru í myndinni fyrir skannann. Veldu minni mynd. ({code})"
+    },
+    "refusedOther": "{name}: skránni var hafnað. {message} ({code})",
+    "fault": "Skanninn stöðvaðist",
+    "faultHint": "Skanninn stöðvaðist í miðri skönnun. Mynd: {name}. Endurhladdu síðuna áður en þú skannar aftur. ({message})",
+    "comparing": "Skanna með öllum stillingum: {name}…",
+    "compareNone": "enginn",
+    "compared": "Lesnir kóðar og tími hverrar skönnunar í þessu tæki. Mynd: {name}.",
+    "compareStopped": "Samanburðurinn stöðvaðist: {message}"
+  }
+}

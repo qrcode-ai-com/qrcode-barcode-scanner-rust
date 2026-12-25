@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cargo 1.0
 
 name                qrcode-barcode-scanner
-version             0.14.1
+version             0.14.2
 revision            0
 categories          graphics
 installs_libs       no
@@ -27,8 +27,8 @@ distname            qrcode-barcode-scanner-cli-${version}-source
 conflicts           qrscan
 
 checksums-append    ${distname}${extract.suffix} \
-                    sha256  6b8feb4d2aacd83c74b1a42c4eeaecd8f17128ed0a109045a59585b06ad4138c \
-                    size    68570392
+                    sha256  227f4abb9c04fea533b69c60fdb57af50a0ca9aaee928a3956b2c0a8958e70bb \
+                    size    322518811
 
 # The archive holds the whole workspace and its Cargo.lock; only the qrscan crate is built.
 # Keep the workspace release profile (overflow checks in the rxing reader) and never set

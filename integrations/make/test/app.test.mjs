@@ -102,10 +102,14 @@ test('the review rules a file can show hold', () => {
   assert.equal(apiCall.label, 'Make an API call');
   assert.equal(apiCall.description, 'Performs an arbitrary authorized API call.');
   assert.equal(read(apiCall.codeFiles.communication).url, '/{{parameters.url}}');
-  // The base URL is the user's own service: no address of a hosted service anywhere in the app.
+  // The base URL is the user's own service: no address of a hosted service anywhere in the app. Only
+  // its text page links the web pages of QR Code AI.
   for (const { path } of files) {
     const urls = readFileSync(join(app, path), 'utf8').match(/https?:\/\/[^\s"'`)]+/g) ?? [];
-    for (const url of urls) assert.match(url, /^https:\/\/((scan\.)?example\.com|github\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust)/, `${path}: ${url}`);
+    for (const url of urls) {
+      if (path === 'general/readme.md' && /^https:\/\/qrcode-ai\.com\/en-US(\/|$)/.test(url)) continue;
+      assert.match(url, /^https:\/\/((scan\.)?example\.com|github\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust)/, `${path}: ${url}`);
+    }
   }
   // Every module has a group, a label and a description.
   const grouped = read(manifest.generalCodeFiles.groups).flatMap((group) => group.modules).sort();
@@ -116,8 +120,8 @@ test('the connection is validated against GET /healthz', async () => {
   const answer = await send({ communication: read(connection.codeFiles.communication), connection: {}, parameters: { baseUrl: service } });
   assert.equal(answer.statusCode, 200);
   assert.equal(answer.body.status, 'ok');
-  assert.equal(answer.body.engine, '0.14.1');
-  assert.deepEqual(answer.metadata, { type: 'text', value: `scan service ${answer.body.service}, engine 0.14.1` });
+  assert.equal(answer.body.engine, '0.14.2');
+  assert.deepEqual(answer.metadata, { type: 'text', value: `scan service ${answer.body.service}, engine 0.14.2` });
 });
 
 test('a connection to an address with no scan service fails', async () => {
@@ -160,7 +164,7 @@ for (const mode of ['fast', 'frame', 'full']) {
     const qr = output.detections.find((code) => code.symbology === 'qr_code');
     assert.equal(Buffer.from(qr.content.raw, 'base64').toString('utf8'), EXPECTED.qr_code);
     assert.deepEqual(qr.payload, { kind: 'url', url: EXPECTED.qr_code });
-    assert.equal(output.versions.scanner, '0.14.1');
+    assert.equal(output.versions.scanner, '0.14.2');
     assert.equal(output.trace.engine_panics, 0);
     assert.deepEqual(Object.keys(output).sort(), Object.keys(read(scanModule.codeFiles.samples)).sort());
     const declared = read(scanModule.codeFiles.interface).map((field) => field.name).sort();
@@ -190,5 +194,5 @@ test('Make an API call reaches the same service under the connection', async () 
   });
   assert.equal(answer.output.statusCode, 200);
   assert.equal(answer.output.body.status, 'ok');
-  assert.equal(answer.output.body.engine, '0.14.1');
+  assert.equal(answer.output.body.engine, '0.14.2');
 });

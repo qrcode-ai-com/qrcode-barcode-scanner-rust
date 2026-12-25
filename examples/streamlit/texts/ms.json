@@ -1,0 +1,187 @@
+{
+  "tab_title": "Imbas kod QR dan kod bar daripada gambar",
+  "menu": "Bahasa",
+  "title": "Imbas kod QR dan kod bar",
+  "intro": "Imbas kod QR atau kod bar daripada gambar, termasuk beberapa kod sekali gus. Halaman ini ialah demo Python bagi pengimbas sumber terbuka. {pick}",
+  "pick": "Pilih gambar dan lihat kandungannya.",
+  "pick_or_upload": "Pilih gambar dan lihat kandungannya, atau muat naik imej anda sendiri.",
+  "samples": {
+    "parcel": {
+      "label": "Bungkusan",
+      "alt": "Bungkusan warna firus dilihat dari atas di atas meja papan yang sama warna: label putihnya membawa kod QR ungu tua pada latar ungu muda dan kod bar yang lebar. Di sekelilingnya ada rambutan merah, manggis ungu gelap, sebiji sudah dibuka, dan daun pisang dengan titisan air.",
+      "holds": "Label sebuah bungkusan rambutan dan manggis. Kod QR membuka laman QR Code AI, kod bar pula mengandungi nombor stok."
+    },
+    "concert": {
+      "label": "Konsert",
+      "alt": "Poster konsert berbingkai di dinding hijau jed, diterangi lampu: bulan jingga keemasan di antara bunga raya, pakis dan daun lebar bergaya batik, nama Ondaluna dan kod QR besar untuk tiket. Di sebelah kanan, kaki lima yang basah selepas hujan dengan pasu paku-pakis, meja marmar kecil dan lampu mentol.",
+      "holds": "Poster konsert di kaki lima rumah kedai lama. Kod QR di sebelah tulisan “Tiket di sini” membuka laman QR Code AI."
+    },
+    "drink": {
+      "label": "Minuman",
+      "alt": "Tin minuman sejuk berlatar merah karang, di antara belahan oren merah dan ais. Pada labelnya, seekor rubah yang ketawa memeluk separuh oren di sebelah kod bar.",
+      "holds": "Setin soda oren merah. Kod bar EAN-13 padanya mempunyai tiga belas digit, seperti pada semua barang di kedai."
+    },
+    "cafe": {
+      "label": "Kafe",
+      "alt": "Kad meja hijau pudina dengan kod QR besar dan gelap di atas meja marmar bulat, di sebelah segelas teh tarik berbuih, roti bakar dengan kaya dan mentega, serta telur separuh masak dalam mangkuk kaca. Pada kad itu tertulis “Selamat pagi, teh tarik siap!” dan “Imbas menu”.",
+      "holds": "Kad di atas meja kedai kopi dengan tulisan “Imbas menu”. Kod QR padanya membuka laman QR Code AI."
+    },
+    "boarding": {
+      "label": "Pesawat",
+      "alt": "Pas masuk pesawat Demo Air berwarna putih dan jingga, dari SUN ke SEA, dengan kod Aztec pada keratan kuningnya. Pas itu terletak di atas sampul pasport merah berlatar biru kobalt, di sebelah cermin mata hitam berbingkai ambar dan selendang biru muda.",
+      "holds": "Pas masuk pesawat bagi syarikat penerbangan yang tidak wujud. Kod Aztec mengandungi nombor penerbangan dan tempat duduk."
+    },
+    "skincare": {
+      "label": "Krim",
+      "alt": "Kotak kosmetik tinggi berwarna merah jambu pucat dengan bunga peoni guntingan kertas dan kod Data Matrix gelap berbentuk segi empat sama, di atas permukaan merah jambu berkilat, di sebelah tiub merah jambu, balang krim yang terbuka dan bunga peoni yang mekar.",
+      "holds": "Kotak krim peoni. Kod kecil berbentuk segi empat sama itu mengandungi nombor produk dan nombor kelompok."
+    },
+    "museum": {
+      "label": "Muzium",
+      "alt": "Papan tanda putih bertulis “Room 4” pada dinding galeri berwarna biru firus, dengan kod QR biru yang berbucu bulat dan logo QR Code AI di tengahnya, di sebelah arca berlingkar berwarna karang, kuning dan biru.",
+      "holds": "Papan tanda Bilik 4 pada dinding muzium. Kod QR dengan logo di tengahnya membuka pengimbas kod bar."
+    },
+    "market": {
+      "label": "Pasar",
+      "alt": "Kain pasar merah jambu terang dilihat dari atas dengan limau nipis, pisang emas, daun ketumbar, serai, cili padi, manggis dan bawang merah di sekeliling lima kod: kod bar pada label limau, kod QR pada tanda “Hari ini sambal”, Data Matrix pada kad biru untuk serai, kod bar kedua dan kod Aztec pada resit RM32.",
+      "holds": "Lima kod dalam satu gambar: label harga, tanda kecil, kad kotak dan resit."
+    },
+    "coffee-without-code": {
+      "label": "Tiada kod",
+      "alt": "Kopi susu dan croissant di atas meja kafe yang disinari matahari, tanpa sebarang kod dalam gambar.",
+      "holds": "Secawan kopi, croissant dan tiada apa-apa untuk diimbas. Pengimbas menjawab bahawa tiada kod ditemui."
+    }
+  },
+  "upload": "Muat naik imej",
+  "upload_label": "Imej PNG, JPEG, WebP atau GIF",
+  "upload_browse": "Pilih fail",
+  "upload_limit": "Maksimum {megabytes}\u00a0MB",
+  "upload_refused": "Fail ini tidak diterima. Pilih imej PNG, JPEG, WebP atau GIF sehingga {megabytes}\u00a0MB.",
+  "upload_wait": "Pilih imej untuk diimbas.",
+  "reading": "Membaca kod…",
+  "sample_name": "“{label}”",
+  "found": {
+    "other": "{count} kod ditemui dalam {name}."
+  },
+  "nothing": "Tiada kod QR atau kod bar ditemui dalam gambar ini.",
+  "nothing_help": "Anda nampak kod dalam gambar? [Soalan lazim](questions) menerangkan sebab kod tidak dapat dibaca dan cara mengambil semula gambar.",
+  "cut": "Had masa menghentikan imbasan, jadi mungkin ada kod yang tertinggal. Naikkan had itu dalam “{options}”.",
+  "error_no_image": "Fail ini bukan imej yang boleh dibaca oleh pengimbas. Pilih fail PNG, JPEG, WebP atau GIF.",
+  "error_dimensions": "Imej ini terlalu besar. Aplikasi membaca sehingga {side} piksel pada setiap sisi dan {megapixels}\u00a0juta piksel secara keseluruhan.",
+  "error_other": "Imej ini tidak dapat dibaca.",
+  "marked_alt": "Imej yang dimuat naik, dengan setiap kod ditanda dan dinomborkan",
+  "marked_caption": "Setiap kod ditanda di tempat kod itu ditemui.",
+  "no_preview": "Imej ini tiada pratonton di sini, tetapi laporan di bawah lengkap.",
+  "formats": {
+    "qr_code": "Kod QR",
+    "micro_qr_code": "Micro QR",
+    "rectangular_micro_qr_code": "rMQR",
+    "ean13": "EAN-13",
+    "ean8": "EAN-8",
+    "codabar": "Codabar"
+  },
+  "kinds": {
+    "url": "Alamat web",
+    "wifi": "Rangkaian Wi-Fi",
+    "gs1": "Data GS1",
+    "gs1_digital_link": "GS1 Digital Link",
+    "email": "E-mel",
+    "sms": "SMS",
+    "tel": "Nombor telefon",
+    "geo": "Lokasi",
+    "me_card": "Kenalan",
+    "v_card": "Kenalan",
+    "v_event": "Acara kalendar",
+    "crypto": "Alamat pembayaran",
+    "text": "Teks"
+  },
+  "fields": {
+    "ssid": "Rangkaian",
+    "password": "Kata laluan",
+    "security": "Keselamatan",
+    "01": "Nombor produk (GTIN)",
+    "10": "Kelompok",
+    "11": "Tarikh pengeluaran",
+    "15": "Baik sebelum",
+    "17": "Tarikh luput",
+    "21": "Nombor siri"
+  },
+  "field": "{name}: {value}",
+  "column_format": "Format",
+  "column_text": "Teks",
+  "tab_code": "Kod Python",
+  "tab_report": "Laporan penuh (JSON)",
+  "tab_options": "Pilihan imbasan",
+  "code_intro": "Imbasan yang sama dalam program anda sendiri, selepas `pip install qrcode-barcode-scanner`:",
+  "report_wait": "Laporan muncul di sini selepas imbasan.",
+  "report_download": "Muat turun laporan (JSON)",
+  "profile": "Mod imbasan",
+  "profiles": {
+    "fast": {
+      "label": "Pantas (fast)",
+      "help": "Untuk imej yang dimuat naik, dengan markah kualiti yang diringkaskan."
+    },
+    "frame": {
+      "label": "Paling pantas (frame)",
+      "help": "Untuk imej kamera, tanpa markah kualiti."
+    },
+    "full": {
+      "label": "Teliti (full)",
+      "help": "Carian paling teliti dengan markah kualiti penuh."
+    }
+  },
+  "budget": "Had masa dalam milisaat",
+  "budget_help": "Dengan 0, imbasan berjalan sehingga selesai.",
+  "samples_only": "Halaman ini hanya mengimbas gambarnya sendiri. Untuk imej anda, buka [pengimbas kod QR dalam talian](https://qrcode-ai.com/ms-MY/pengimbas-kod-qr) atau [pengimbas kod bar dalam talian](https://qrcode-ai.com/ms-MY/pengimbas-kod-bar), atau [jalankan aplikasi ini pada komputer anda](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/streamlit#run-it-on-your-machine) (dalam bahasa Inggeris).",
+  "note": "[QR Code & Barcode Scanner](repository) {version} berjalan pada komputer yang menyediakan halaman ini. Imej dibaca dalam memori dan aplikasi ini tidak menyimpan apa-apa. Di Streamlit Community Cloud, komputer itu ialah pelayan Streamlit di Amerika Syarikat, dan Streamlit merekodkan statistik penggunaan halaman.",
+  "banner_alt": "Satu enjin yang ditulis dalam Rust membaca kod QR pada poster konsert, kod bar EAN-13 pada tin minuman dan kod Aztec pada pas masuk pesawat, untuk Rust, Node.js, pelayar, Python, Go, PHP dan baris perintah",
+  "links_title": "Imbas dengan kamera, atau buat kod untuk dicuba",
+  "links_camera": "Untuk mengimbas dengan kamera, buka [pengimbas kod QR](https://qrcode-ai.com/ms-MY/pengimbas-kod-qr) atau [pengimbas kod bar](https://qrcode-ai.com/ms-MY/pengimbas-kod-bar) dalam pelayar. Pada telefon, gunakan [aplikasi mengimbas kod QR](https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/app) atau [aplikasi mengimbas kod bar](https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/app).",
+  "links_make": "Untuk mencuba dengan teks yang anda tahu, [buat kod QR](https://qrcode-ai.com/ms-MY/qr-code-generator) untuk pautan, Wi-Fi atau kenalan, atau gunakan [penjana kod bar](https://qrcode-ai.com/ms-MY/penjana-kod-bar) untuk EAN-13 atau Code 128. Kemudian bandingkan dengan teks yang dibaca di sini.",
+  "links_more": "Untuk menambahkan imbasan pada laman web atau program anda, ikuti [panduan pengimbas kod QR](https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations) dan [panduan pengimbas kod bar](https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations). Pengimbas dan alat ini dibuat oleh [QR Code AI](https://qrcode-ai.com/ms-MY).",
+  "ask_title": "Tanya AI",
+  "ask_note": "ChatGPT, Claude, Grok dan Perplexity dibuka dengan soalan tentang aplikasi ini. Untuk Gemini, Copilot, DeepSeek, Meta AI dan Qwen, tampalkan teks di bawah. Anda mungkin perlu log masuk. Bandingkan jawapannya dengan dokumentasi.",
+  "ask_open": "Salin soalan sebagai teks biasa",
+  "prompt": "Bagaimanakah saya menjalankan aplikasi Streamlit ini pada komputer saya dan mengubahnya untuk imej saya sendiri? Ini tentang demo Python bagi QR Code & Barcode Scanner, pengimbas sumber terbuka daripada QR Code AI. Konteks yang diberikan (sahkan dengan sumbernya): aplikasi ini membaca semua kod QR dan kod bar dalam satu imej, memaparkan setiap kod di sebelah imej, membingkainya di tempat yang diukur oleh enjin, dan memaparkan laporan penuh. Imej dibaca dalam memori pada pelayan aplikasi, yang tidak menyimpan apa-apa. Baca dahulu halaman awam di bawah dan petik halaman itu; jika sesuatu halaman tidak tersedia atau sesuatu fakta tidak dapat disemak, nyatakan. Berikan contoh paling pendek yang berfungsi dan output yang sepatutnya saya lihat, kemudian had dan lesennya. Jangan reka perintah pemasangan, hasil ukuran atau perbandingan. Jawab dalam bahasa Melayu. Sumber awam: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ms.md https://qrcode-ai.com/ms-MY/pengimbas-kod-qr https://qrcode-ai.com/ms-MY/pengimbas-kod-bar",
+  "steps_title": "Cara ia berfungsi",
+  "steps": [
+    {
+      "title": "Pasang pakej",
+      "text": "`pip install qrcode-barcode-scanner` menambahkan enjin pada program Python anda."
+    },
+    {
+      "title": "Berikan imej",
+      "text": "Berikan fail kepada `scan()`, atau imej kamera kepada `scan_frame()`."
+    },
+    {
+      "title": "Baca laporannya",
+      "text": "Bagi setiap kod: format, teks tepat dan kedudukannya dalam imej."
+    }
+  ],
+  "steps_text": "Aplikasi memberikan imej kepada enjin, yang berjalan pada pelayan dalam proses Python aplikasi, kemudian melukis tanda berdasarkan laporan.",
+  "returns_title": "Apa yang anda terima",
+  "returns_text": "Satu laporan bagi keseluruhan gambar. Bagi setiap kod, laporan itu memberikan format, teks tepat dan tempat kod itu diukur oleh enjin.",
+  "formats_title": "Kod QR dan kod bar yang boleh dibaca",
+  "families": {
+    "qr": {
+      "label": "Kod QR",
+      "text": "Kod QR, Micro QR, Micro QR segi empat tepat (rMQR)"
+    },
+    "matrix": {
+      "label": "Kod 2D lain",
+      "text": "Data Matrix, Aztec, PDF417, MaxiCode"
+    },
+    "retail": {
+      "label": "Runcit",
+      "text": "EAN-13, EAN-8, UPC-A, UPC-E"
+    },
+    "linear": {
+      "label": "Kod bar lain",
+      "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
+    }
+  },
+  "formats_text": "Kod dalam format berlainan pada satu imej masuk ke dalam satu laporan. [Senarai format yang disokong](supported) menyatakan had yang diketahui.",
+  "runtimes_title": "Pengimbas yang sama dalam bahasa pengaturcaraan anda",
+  "runtimes_text": "Pakej untuk Rust, Node.js, pelayar dan Python mengandungi enjin. Pakej untuk Go dan PHP tidak mempunyai penyahkod: kedua-duanya memulakan `qrscan` dan memberikan laporannya kepada anda. Semua cara pemasangan ada pada [halaman pengimbas dalam bahasa Melayu](repository).",
+  "thousands": ","
+}

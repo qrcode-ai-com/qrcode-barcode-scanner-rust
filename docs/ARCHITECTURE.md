@@ -38,8 +38,10 @@ published (`qrcode-ai-scanner-node`, `qrcode-ai-scanner-wasm`,
    flagged, never partial. No RNG anywhere (rxing's PDF417 decoder breaks
    its ties in randomized order: the one dependency exception).
 3. **Sync by design**: async belongs to the bindings.
-4. **Engine-isolated**: third-party decoder panics are caught at the engine
-   boundary (`catch_unwind`), counted in the trace, never propagated.
+4. **Engine-isolated**: third-party decoder panics are caught around each
+   reader (`catch_unwind`), counted in the trace, never propagated; the other
+   readers keep what they read. A build whose panics abort, WebAssembly
+   among them, ends there instead.
 5. **Raw bytes are the truth**: for the QR family `DecodedContent.raw`
    carries the original payload bytes (designators excluded, never an
    engine's text); other symbologies carry their decoding engine's reading
@@ -73,7 +75,8 @@ published (`qrcode-ai-scanner-node`, `qrcode-ai-scanner-wasm`,
 ```
 ImageInput (Encoded | Rgba8 | Luma8)
   → normalize        validate Limits · BT.601 luma · keep RGB planes lazily
-  → ladder           deterministic stage sequence · budget + cancel between attempts
+  → ladder           deterministic stage sequence · budget + cancel between attempts, and
+                     between regions of one (the budget past 16,777,216 pixels read)
        S1 pyramid    ≤512px downscale attempt first (cheapest, often best)
        S2 direct     full-resolution luma
        S3 enhance    otsu · invert · contrast stretch · R/G/B channels
@@ -86,6 +89,9 @@ ImageInput (Encoded | Rgba8 | Luma8)
                      RS (Forney 1965) with confidence-marked erasures —
                      e + 2t ≤ d − p, twice the budget where the art lives,
                      two parity codewords left unspent per erased block
+       small copy    ≤224px, QR family alone, last, where the walk found no
+                     matrix code: 262,144 pixels at most, whatever the
+                     deadline (spec/07 property 9)
                      per attempt: rqrr, then rxing (no node of one value
                      read; its passes that read no QR-family symbol left
                      out where the image is one value outside the QR codes

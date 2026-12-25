@@ -1,0 +1,457 @@
+{
+  "language": {
+    "tag": "zh-TW",
+    "folder": "zh-tw",
+    "name": "繁體中文",
+    "site": "zh-TW",
+    "og": "zh_TW",
+    "label": "語言",
+    "more": "其他語言"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/zh-TW",
+    "qr_scanner": "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8",
+    "bc_scanner": "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8",
+    "qr_app": "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app",
+    "bc_app": "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app",
+    "qr_create": "https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8",
+    "bc_create": "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8",
+    "qr_guides": "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations",
+    "bc_guides": "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations"
+  },
+  "meta": {
+    "title": "圖片 QR Code 掃描，也能讀取條碼 | QR Code AI",
+    "description": "在瀏覽器中直接掃描照片或螢幕截圖裡的 QR Code 和條碼。免費的開放原始碼示範，圖片不會離開您的裝置。",
+    "share": "在瀏覽器中直接掃描照片或螢幕截圖裡的 QR Code 和條碼。免費、開放原始碼，不必上傳圖片。",
+    "image": "掃描後的頁面：包裹標籤上的 QR Code 和條碼都已框出，每個碼各有一張卡片顯示文字",
+    "app": "開放原始碼示範，可在瀏覽器中讀取圖片裡所有的 QR Code 和條碼。圖片會留在裝置上。",
+    "features": [
+      "從圖片掃描 QR Code",
+      "從圖片掃描條碼",
+      "一次讀取圖片中的多個碼",
+      "在瀏覽器中執行，不必上傳圖片"
+    ]
+  },
+  "header": {
+    "by": "由 QR Code AI 提供",
+    "button": "選單",
+    "label": "掃描器頁面",
+    "menu": [
+      "[QR Code 掃描](qr_scanner)",
+      "[條碼掃描器](bc_scanner)",
+      "[整合](qr_guides)",
+      "[套件](#packages)",
+      "[原始碼](repository)"
+    ]
+  },
+  "intro": {
+    "title": "圖片 QR Code 掃描",
+    "text": "開放原始碼示範，在瀏覽器中就能完成 QR Code 掃描和條碼掃描。圖片會留在您的裝置上。"
+  },
+  "scanner": {
+    "label": "掃描器",
+    "empty": "將圖片拖曳至此",
+    "drop": "放開即可掃描",
+    "choose": "選擇圖片",
+    "paste": "貼上",
+    "hint": "支援 PNG、JPEG、WebP 和 GIF。您也可以將圖片拖曳到頁面任何位置。",
+    "gallery": "可以試試的照片",
+    "result": "結果",
+    "search": "模式",
+    "frame": "極速",
+    "fast": "快速",
+    "full": "精細",
+    "report": "完整報告（JSON）",
+    "reportLabel": "完整報告",
+    "compare": "用這張圖片比較三種模式",
+    "compareHint": "展開這個部分時，圖片會掃描三次。",
+    "codes": "讀取到的碼",
+    "time": "時間"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "包裹",
+      "name": "包裹照片",
+      "alt": "從上方俯視綠色桌面上的灰綠色包裹：白色標籤上有深綠色 QR Code 和一條長長的條碼。周圍擺著橘色甜柿、一顆切開的柿子、一罐附小木杓的茶葉，還有一枝轉紅的葉子。",
+      "about": "一箱甜柿與紅茶的包裹標籤。QR Code 會開啟 QR Code AI 網站，條碼內含庫存編號。"
+    },
+    "concert": {
+      "label": "演唱會",
+      "name": "演唱會海報照片",
+      "alt": "紫色牆上一幅裱框的音樂會海報，小燈從上方照亮：粉橘色的月亮與山丘間蜿蜒的霓虹光帶、Ondaluna 的名字，以及購票用的大型 QR Code。右邊是雨後的巷子，有瓦片屋頂、圓燈、腳踏車、小木桌和粉紅色繡球花。",
+      "about": "老巷裡的演唱會海報。「掃碼購票」旁的 QR Code 會開啟 QR Code AI 網站。"
+    },
+    "drink": {
+      "label": "飲料",
+      "name": "飲料罐照片",
+      "alt": "一罐冰涼的飲料放在珊瑚紅的檯面上，四周是切開的血橙和冰塊。標籤上有一隻笑著的狐狸抱著半顆血橙，旁邊是條碼。",
+      "about": "一罐血橙汽水。條碼是 EAN-13，共有十三位數字，和店裡的商品一樣。"
+    },
+    "cafe": {
+      "label": "咖啡館",
+      "name": "咖啡館照片",
+      "alt": "淺色木桌上立著一張黃色桌牌，上面有深色的大型 QR Code；旁邊是裝著淡金色茶湯的玻璃壺、白色茶杯和紅豆餡芝麻餅。桌牌上寫著「喝杯茶，慢慢來。」和「掃描看菜單」。",
+      "about": "茶館桌上的桌牌寫著「掃描看菜單」。它的 QR Code 會開啟 QR Code AI 網站。"
+    },
+    "boarding": {
+      "label": "航班",
+      "name": "登機證照片",
+      "alt": "Demo Air 從 SUN 飛往 SEA 的白橘色登機證，黃色票根上有 Aztec 碼。登機證放在鈷藍色檯面的紅色護照套上，旁邊有琥珀色鏡片的太陽眼鏡和天藍色圍巾。",
+      "about": "一張虛構航空公司的登機證。Aztec 碼內含航班編號和座位。"
+    },
+    "skincare": {
+      "label": "乳霜",
+      "name": "乳霜照片",
+      "alt": "淡粉紅色的長型保養品紙盒，上面有剪紙牡丹和深色的方形 Data Matrix 碼，放在光亮的粉紅色檯面上，旁邊有粉紅色軟管、打開的乳霜罐和盛開的牡丹。",
+      "about": "牡丹乳霜的包裝盒。這個小小的方形碼內含產品編號和批號。"
+    },
+    "museum": {
+      "label": "美術館",
+      "name": "美術館照片",
+      "alt": "藍綠色展廳牆上的白色牌子寫著「Room 4」，上面有造型圓潤的藍色 QR Code，中央是 QR Code AI 標誌，旁邊是由珊瑚色、黃色和藍色圓環組成的雕塑。",
+      "about": "美術館牆上的第 4 展間牌子。中央有標誌的 QR Code 會開啟條碼掃描器。"
+    },
+    "market": {
+      "label": "市集",
+      "name": "市集照片",
+      "alt": "從上方俯視鋪著鮮黃色布的市場攤位，橘子、大白菜、薑、青蔥、蒜頭、紅辣椒和香菇之間有五種條碼：橘子標籤上的條碼、「今天吃白菜滷」牌子上的 QR Code、綠色青蔥卡片上的 Data Matrix，以及 320 元收據上的另一條條碼和 Aztec 碼。",
+      "about": "一張照片裡有五個碼：價格貼紙、牌子、貨箱卡片和收據。"
+    },
+    "coffee": {
+      "label": "沒有碼",
+      "name": "咖啡照片",
+      "alt": "陽光灑落的咖啡館桌上有拿鐵和可頌，照片裡沒有任何碼。",
+      "about": "一杯咖啡、一個可頌，沒有可以讀取的內容。掃描器會回答找不到任何碼。"
+    }
+  },
+  "samples": {
+    "title": "範例照片裡有什麼",
+    "text": "按一下照片，就會在頁面上方掃描。每張照片旁都列出掃描器讀到的完整文字。"
+  },
+  "how": {
+    "title": "如何掃描圖片中的 QR Code",
+    "giveTitle": "提供圖片",
+    "give": "選擇照片或螢幕截圖，用 Ctrl+V 貼上，或拖曳到頁面任何位置。",
+    "seeTitle": "查看找到的碼",
+    "see": "每個 QR Code 和條碼都會在圖片上框出，並有一張卡片顯示格式和完整文字。",
+    "useTitle": "使用文字",
+    "use": "複製文字，或開啟網址。前往之前，卡片會先告訴您網站名稱，而且不會自動開啟任何內容。"
+  },
+  "families": {
+    "title": "可讀取的 QR Code 和條碼",
+    "qr": {
+      "name": "QR",
+      "formats": "QR Code、Micro QR、矩形 Micro QR（rMQR）",
+      "alt": "包裹標籤上的 QR Code"
+    },
+    "matrix": {
+      "name": "矩陣式與堆疊式",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "乳霜盒上的 Data Matrix"
+    },
+    "retail": {
+      "name": "零售",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "飲料罐上的條碼"
+    },
+    "other": {
+      "name": "其他條碼",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "包裹標籤上的條碼"
+    },
+    "text": "同一張圖片中不同格式的碼會一起列在同一份報告裡。[支援格式清單](supported)說明每種格式的已知限制。"
+  },
+  "privacy": {
+    "title": "圖片只留在您的裝置上",
+    "uploadTitle": "不必上傳",
+    "upload": "瀏覽器會隨頁面下載掃描器，也就是一個 WebAssembly 模組，並在您的裝置上讀取圖片。",
+    "trackerTitle": "不需帳號，沒有追蹤",
+    "tracker": "您不必註冊。這個頁面不使用分析工具，也不會載入其他網站的指令碼或字型。",
+    "openTitle": "不會自動開啟",
+    "open": "碼中的所有內容都以文字顯示。頁面不會替您開啟、預覽或查詢任何網址。"
+  },
+  "add": {
+    "title": "將掃描器加入您的網頁",
+    "text": "這個頁面在 worker 中執行 npm 套件 [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm)。安裝套件後，只要四行程式碼就能讀取檔案。",
+    "guides": "[QR Code 掃描器整合](qr_guides)和[條碼掃描器整合](bc_guides)介紹可以在哪些地方使用。[瀏覽器教學](tutorial)（英文）帶您一步一步做出掃描頁面，[這個頁面的原始碼](page_source)（英文）則是可以直接複製的小型 Vite 專案。",
+    "fold": "顯示程式碼",
+    "terminal": "終端機",
+    "logs": "使用包裹照片時，主控台會顯示："
+  },
+  "packages": {
+    "title": "同一個掃描器，多種程式語言",
+    "fold": "顯示套件",
+    "node": "npm 上的 [`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node)（英文）",
+    "python": "PyPI 上的 [`qrcode-barcode-scanner`](pypi)（英文）",
+    "rust": "crates.io 上的 [`qrcode-barcode-scanner`](crates)（英文）",
+    "go": "[`qrcode-barcode-scanner-go`](go)（英文），透過已安裝的 qrscan 指令執行",
+    "php": "[`qrcode-barcode-scanner-php`](php)（英文），透過已安裝的 qrscan 指令執行",
+    "commandTitle": "命令列",
+    "command": "[`qrscan`](command_line)，支援 macOS、Linux 和 Windows"
+  },
+  "more": {
+    "title": "用相機掃描，或製作測試用的碼",
+    "cards": [
+      {
+        "title": "用相機掃描",
+        "rows": [
+          "[線上 QR Code 掃描](qr_scanner)",
+          "[線上條碼掃描](bc_scanner)",
+          "[QR Code 掃描 App](qr_app)",
+          "[條碼掃描 App](bc_app)"
+        ]
+      },
+      {
+        "title": "製作碼",
+        "rows": [
+          "[QR Code 產生器](qr_create)：連結、Wi-Fi 或聯絡人",
+          "[條碼產生器](bc_create)：EAN、UPC 和 Code 128"
+        ]
+      },
+      {
+        "title": "進一步了解",
+        "rows": [
+          "[整合 QR Code 掃描器](qr_guides)",
+          "[整合條碼掃描器](bc_guides)",
+          "[QR Code AI](home) 首頁與所有工具"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "常見問題",
+    "list": [
+      {
+        "question": "我的圖片會上傳嗎？",
+        "answer": "不會。掃描器是在這個頁面中執行的 WebAssembly 模組，瀏覽器會在自己的記憶體中讀取圖片。頁面不會送出任何與圖片或其中的碼有關的資料。"
+      },
+      {
+        "question": "可以掃描螢幕截圖或照片裡的 QR Code 嗎？",
+        "answer": "可以。選擇檔案、用 Ctrl+V 貼上，或拖曳到頁面上。支援 32 MiB 以內的 PNG、JPEG、WebP 和 GIF 圖片，手機儲存時方向不正的照片也沒問題。"
+      },
+      {
+        "question": "一張圖片可以讀取多個碼嗎？",
+        "answer": "可以。不同格式的 QR Code 和條碼會一次讀取，每個碼都有自己的卡片，並標示在圖片上的位置。"
+      },
+      {
+        "question": "找不到任何碼時該怎麼辦？",
+        "answer": "請使用搜尋最仔細的精細模式。接著試試更清晰或更近的照片，並保留[碼四周的空白邊界](guide)。"
+      },
+      {
+        "question": "開啟掃描到的連結安全嗎？",
+        "answer": "頁面會顯示完整網址，並指出要前往的網站。只有在您按下開啟時，連結才會開啟。頁面不會檢查網址背後的內容，所以請先看清楚網址。"
+      },
+      {
+        "question": "可以在商業產品中使用這個掃描器嗎？",
+        "answer": "可以。掃描器是開放原始碼軟體。這個頁面上的 npm 套件採用 MIT 和 Apache-2.0 授權，只要保留授權聲明，兩者都允許商業使用。"
+      }
+    ]
+  },
+  "ask": {
+    "fold": "詢問 AI，並查看執行中的版本",
+    "title": "詢問 AI",
+    "text": "ChatGPT、Claude、Grok 和 Perplexity 開啟時會帶入與這個頁面有關的問題。使用 Gemini、Copilot、DeepSeek、Meta AI 和 Qwen 時，請貼上下方文字。可能需要登入。請對照文件確認回答。",
+    "copy": "以純文字複製問題",
+    "select": "選取並複製全部文字，再貼到您的 AI 助理。",
+    "prompt": "我要如何把這個在瀏覽器中執行的 QR Code 與條碼掃描器加入自己的網頁？這是關於 QR Code & Barcode Scanner 的示範頁面，它是由 QR Code AI 發布的開放原始碼軟體。已提供的背景資訊（請對照來源確認）：頁面會在瀏覽器中掃描圖片裡的 QR Code 或條碼。圖片由 WebAssembly 模組在裝置上解碼，絕不上傳。解碼出的連結以文字顯示，不會自動開啟。請先閱讀下方的公開頁面並註明出處；如果有頁面無法開啟，或有事實無法查證，請直接說明。請給我最短的可執行範例和我應該看到的輸出，接著說明限制和授權。請勿捏造安裝指令、測試數據或比較。請用繁體中文回答。公開來源："
+  },
+  "runs": {
+    "title": "執行中的版本",
+    "name": "npm 套件",
+    "version": "套件版本",
+    "module": "WASM SHA-256",
+    "engine": "引擎版本",
+    "waiting": "尚未載入",
+    "text": "名稱、版本和 SHA-256 來自已安裝的套件。引擎版本來自在這個頁面中執行的模組。"
+  },
+  "footer": {
+    "license": "掃描器的引擎是 npm 套件 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`，採用 MIT 和 Apache-2.0 授權。這個頁面附有英文版的 [MIT 授權條款](license_mit)、[Apache 授權條款 2.0](license_apache) 和 [GS1 聲明](license_notice)。",
+    "makers": "QR Code & Barcode Scanner 是開放原始碼軟體，由 SuperNovae Studio 的 Thibaut Mélen 和 Nicolas Cella 為 [QR Code AI](home) 製作。",
+    "marks": "程式語言和產品名稱屬於各自的擁有者，並不代表他們為這個頁面背書。",
+    "languages": "其他語言版本"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR Code",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": "、",
+    "ms": "{value}\u00a0毫秒",
+    "seconds": "{value}\u00a0秒",
+    "loading": "正在載入掃描器…",
+    "waiting": "接下來：{name}。",
+    "ready": "可以開始掃描",
+    "readyHint": "按一下照片，或選擇自己的圖片。",
+    "scanning": "掃描中…",
+    "searching": {
+      "frame": "極速模式，{name}。",
+      "fast": "快速模式，{name}。",
+      "full": "精細模式，{name}。"
+    },
+    "searches": {
+      "frame": "最輕量的搜尋，專為相機畫面設計。",
+      "fast": "比極速模式找得更仔細，並為第一個碼評分。",
+      "full": "搜尋最仔細，並為第一個碼評分。"
+    },
+    "found": {
+      "other": "找到 {count} 個碼"
+    },
+    "none": "找不到任何碼",
+    "unlisted": "沒有可列出的碼",
+    "where": "{name}，{time}。",
+    "whereSized": "{name}，{width} × {height} 像素，{time}。",
+    "stopped": "{name}。掃描在完成前停止，圖片中可能還有碼。",
+    "maybeMore": "圖片中可能還有其他碼。",
+    "next": {
+      "title": "接下來可以這樣做",
+      "frame": "極速模式不會嘗試所有方法。",
+      "fast": "快速模式不會嘗試所有方法。",
+      "thorough": "使用精細模式",
+      "closer": "請靠近一點，從正面拍攝並避免反光，碼的四周要保留空白邊界。",
+      "another": "選擇其他圖片",
+      "guide": "請閱讀指南中的「",
+      "guideName": "掃不出來？先檢查四件事",
+      "guideEnd": "」。",
+      "sample": "看看含有兩個碼的照片掃描後的結果。",
+      "scan": "掃描{name}"
+    },
+    "kinds": {
+      "url": "網址",
+      "wifi": "Wi-Fi 網路",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "內部使用編號",
+      "product": "產品編號",
+      "gs1": "GS1 資料",
+      "contact": "聯絡人",
+      "event": "行事曆活動",
+      "email": "電子郵件",
+      "sms": "簡訊",
+      "tel": "電話號碼",
+      "geo": "位置",
+      "payment": "收款地址",
+      "text": "文字",
+      "none": "沒有文字"
+    },
+    "fields": {
+      "network": "網路",
+      "password": "密碼",
+      "security": "安全性",
+      "hidden": "隱藏的網路",
+      "yes": "是",
+      "gtin": "GTIN",
+      "check": "檢查",
+      "name": "名稱",
+      "phone": "電話",
+      "email": "電子郵件",
+      "address": "地址",
+      "to": "收件人",
+      "subject": "主旨",
+      "message": "訊息",
+      "number": "號碼",
+      "latitude": "緯度",
+      "longitude": "經度",
+      "scheme": "類型",
+      "amount": "金額"
+    },
+    "elements": {
+      "10": "批號",
+      "11": "製造日期（年月日）",
+      "15": "最佳使用期限（年月日）",
+      "17": "有效期限（年月日）",
+      "21": "序號"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "這個編號只在單一地區內不重複。",
+      "company": "這個編號只在單一公司內不重複。"
+    },
+    "places": {
+      "other": "出現在圖片中的 {count} 個位置。"
+    },
+    "noText": "這個碼不含文字。",
+    "line": "圖片上的線是掃描器讀過條碼的位置。",
+    "dots": "圖片上的點是掃描器測量到的點。無法確認這個碼的邊緣。",
+    "tag": "碼 {code}：前往卡片",
+    "open": "開啟 {host}",
+    "newTab": "（新分頁）",
+    "quality": "掃描品質 {value}／100，{grade}",
+    "grades": {
+      "excellent": "極佳",
+      "good": "良好",
+      "acceptable": "尚可",
+      "fair": "普通",
+      "poor": "不佳"
+    },
+    "copy": "複製",
+    "copyAll": "全部複製",
+    "copied": "已複製",
+    "notCopied": "未複製",
+    "copyRefused": "瀏覽器不允許複製。文字已選取，請用鍵盤複製。",
+    "copies": {
+      "text": "文字",
+      "code": "碼 {number} 的文字",
+      "network": "網路名稱",
+      "password": "密碼",
+      "install": "安裝指令",
+      "snippet": "範例程式碼"
+    },
+    "saidCopied": {
+      "text": "已複製文字。",
+      "code": "已複製碼 {number} 的文字。",
+      "network": "已複製網路名稱。",
+      "password": "已複製密碼。",
+      "install": "已複製安裝指令。",
+      "snippet": "已複製範例程式碼。"
+    },
+    "chosenAlt": "您選擇的圖片：{name}",
+    "pasted": "貼上的圖片",
+    "clipboardEmpty": "剪貼簿中沒有圖片。請先複製圖片，再貼到這裡。",
+    "clipboardRefused": "瀏覽器不允許存取剪貼簿。請按 Ctrl+V，Mac 請按 ⌘V。",
+    "tooLarge": "這張圖片太大",
+    "tooLargeHint": "{name} 超過 32 MiB。請選擇較小的圖片。",
+    "fileUnread": "無法讀取檔案",
+    "fileUnreadHint": "無法讀取 {name}。請重新選擇檔案。",
+    "pictureUnread": "照片未載入",
+    "pictureUnreadHint": "未進行掃描，因為{cause}。請重新載入頁面再試一次，或選擇自己的圖片。",
+    "causes": {
+      "unreachable": "無法連上照片的網址",
+      "status": "伺服器回應 HTTP {status}",
+      "type": "伺服器沒有傳送照片",
+      "changed": "伺服器傳送了其他檔案"
+    },
+    "notLoaded": "掃描器未載入",
+    "notLoadedHint": "未進行掃描。請重新載入頁面再試一次。",
+    "noWorker": "掃描器的 worker 沒有啟動。",
+    "refused": "無法掃描這個檔案",
+    "refusals": {
+      "QRS-001": "{name} 不是掃描器可以讀取的圖片。請選擇 PNG、JPEG、WebP 或 GIF 檔案。（{code}）",
+      "QRS-002": "{name} 的寬度或高度超過掃描器的上限。請選擇較小的圖片。（{code}）",
+      "QRS-003": "{name} 的像素數超過掃描器的上限。請選擇較小的圖片。（{code}）"
+    },
+    "refusedOther": "無法處理 {name}：{message}（{code}）",
+    "fault": "掃描器已停止",
+    "faultHint": "掃描 {name} 時，掃描器停止了。再次掃描前請重新載入頁面。（{message}）",
+    "comparing": "正在用每種模式掃描：{name}…",
+    "compareNone": "無",
+    "compared": "讀取到的碼，以及每次掃描在這部裝置上花費的時間：{name}。",
+    "compareStopped": "比較已停止：{message}"
+  }
+}

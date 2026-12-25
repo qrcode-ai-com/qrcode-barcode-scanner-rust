@@ -1,0 +1,169 @@
+<h1>Инсталиране на баркод четец и QR четец</h1>
+<p class="lead">Този баркод четец с отворен код разчита и QR кодове. Инсталира се с една команда и е
+безплатен. Изберете реда за вашия компютър, език за програмиране или програма. Модулът за четене е един и същ
+навсякъде, а изображенията остават на компютъра ви, освен ако не е посочено друго. Имате само един код и не
+искате да инсталирате нищо? Отворете
+<a href="https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80">онлайн
+баркод четеца</a> или
+<a href="https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80">онлайн QR
+четеца</a>.</p>
+
+<h2 id="command-line">Команден ред за macOS, Linux и Windows</h2>
+<p>Тези пакети инсталират командата <code>qrscan</code>. Тя прочита изображение и извежда отчет в JSON с
+формата и текста на всеки код. Страниците от връзките са на английски.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew за macOS и Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop за Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey за Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix и NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, от AUR</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Пакет за Debian и Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, от COPR</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, за всеки по-нов Linux</a>Направете файла изпълним с <code>chmod +x</code> и го стартирайте</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux за Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, от изходния код</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, като модул WebAssembly</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Пакетите и контролните суми за всяка система са на
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">страницата с
+издания</a> (на английски).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (на
+английски) показва коя версия предлагат в момента няколко от горните хранилища. Две ръководства на български
+обясняват опциите:
+<a href="https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/cli">четене на
+QR кодове от командния ред</a> и
+<a href="https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/cli">четене
+на баркодове от командния ред</a>.</p>
+
+<h3 id="first-scan">Проверете инсталацията с една снимка</h3>
+<p>Снимката, която ще изтеглите, показва пратка с два кода на етикета. Краят на командата, с <code>jq</code>,
+оставя само формата и текста на всеки код.</p>
+<pre tabindex="0" aria-label="Командите, които прочитат снимката на пратката, и резултатът от тях"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Снимката, която изтегля първата команда.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Контейнерни образи</h2>
+<p>Образът изпълнява <code>qrscan</code> на Linux AMD64 и ARM64 без друга инсталация. Един и същ образ е на
+три адреса, затова изберете регистъра, който сървърите ви вече използват. Страниците са на английски.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>За да приемате изображения по HTTP, използвайте
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP
+образа</a> (страница на английски).
+<a href="https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/docker">Ръководството
+за Docker на български</a> показва как да свържете папка и как да прочетете отчета.</p>
+
+<h2 id="libraries">Библиотеки за вашата програма</h2>
+<p>Всяка библиотека съдържа модула за четене или го извиква на същата машина, затова приложението ви чете
+изображения без сървър. Страниците на пакетите са на английски.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript в браузъра</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, от JSR</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift за iOS и macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin за Android, от JitPack</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# и .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Пакетите за Go и PHP извикват командата <code>qrscan</code>, затова първо инсталирайте нея. Уеб страница
+може да зареди пакета за браузър от
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+или <a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>
+без компилиране (на английски).</p>
+
+<h2 id="agents">Агенти с изкуствен интелект</h2>
+<p>Със сървър MCP или умение (skill) AI асистентът чете кодовете в изображения, които са на компютъра ви.
+Страниците от връзките са на английски.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP сървър</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Умение за всички програмиращи агенти</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Умение, от Tessl</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Разширение за Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Приложения, редактори и автоматизация</h2>
+<p>Тези версии се инсталират от магазина на съответната програма. <a href="/bg/#integrations">Началната
+страница</a> описва всяка от тях и показва кои още са на проверка.</p>
+<ul>
+<li>Браузър:
+<a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">разширение за
+Firefox</a> (страницата в магазина е на английски)</li>
+<li>Сайт: <a href="https://bg.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">разширение за
+WordPress</a> (описание на английски) и
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">модул за Joomla</a></li>
+<li>Редактор или тетрадка, на английски:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> и
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Автоматизация, на английски:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>Изображения от изкуствен интелект, на английски:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">възли за
+ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Опитайте, преди да инсталирате</h2>
+<ul>
+<li>В браузъра: <a {{demo}}>демото на модула</a>{{demo.note}} и кодът му, отворен в
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+(на английски)</li>
+<li>В тетрадка:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> или
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(на английски)</li>
+<li>На готова страница:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (на английски)
+или <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=bg" hreflang="bg">Streamlit</a></li>
+</ul>
+<p>Трябва ви код за проба?
+<a href="https://qrcode-ai.com/bg-BG/%D1%81%D1%8A%D0%B7%D0%B4%D0%B0%D0%B9%D1%82%D0%B5-qr-%D0%BA%D0%BE%D0%B4">Направете
+QR код</a> или
+<a href="https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80">направете
+баркод</a>, запазете въведения текст и го сравнете с резултата. За вече отпечатан код има безплатни приложения
+за iPhone и Android:
+<a href="https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app">за QR
+кодове</a> и
+<a href="https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app">за
+баркодове</a>. Други ръководства показват четеца във вашите програми,
+<a href="https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations">с
+QR кодове</a> и
+<a href="https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations">с
+баркодове</a>.</p>
+
+<h2 id="problems">Ако инсталирането не успее</h2>
+<ul>
+<li><strong>Командата не е намерена:</strong> отворете нов терминал, за да се зареди отново PATH.</li>
+<li><strong>macOS блокира изтегления архив:</strong> сравнете неговия <span class="whole">SHA-256</span> със
+стойността на страницата с издания и после изпълнете в папката <code>xattr -d com.apple.quarantine
+qrscan</code>. С Homebrew това не е нужно.</li>
+<li><strong>Termux не намира пакета:</strong> първо изпълнете <code>pkg install tur-repo</code>.</li>
+<li><strong>Go или PHP не намира <code>qrscan</code>:</strong> инсталирайте един от
+<a href="#command-line">пакетите за команден ред</a>.</li>
+<li><strong>Не е намерен код:</strong> пробвайте снимката на пратката по-горе и после прочетете
+<a href="/bg/skanirane-na-qr-kod-ot-snimka/#scan-tips">съветите за сканиране</a>.</li>
+</ul>
+<p>За всичко останало <a href="/bg/skanirane-na-qr-kod-ot-snimka/#issues">задайте въпрос или съобщете за
+проблем</a>.</p>

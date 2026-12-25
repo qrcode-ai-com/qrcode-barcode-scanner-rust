@@ -6,8 +6,8 @@ import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const SERVICE_VERSION = "0.1.8";
-export const ENGINE_VERSION = "0.14.1";
+export const SERVICE_VERSION = "0.1.9";
+export const ENGINE_VERSION = "0.14.2";
 export const REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust";
 export const ENGINE_SOURCE = `${REPOSITORY}/tree/v${ENGINE_VERSION}`;
 export const PROFILES = Object.freeze(["fast", "frame", "full"]);

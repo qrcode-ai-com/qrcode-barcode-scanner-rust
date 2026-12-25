@@ -1,7 +1,7 @@
 name: AppImage
 
 # The AppImage recipe of distribution/appimage/, built and judged on each change. The build wraps
-# the public 0.14.1 CLI archive: nothing is compiled from this repository's Rust source. The file
+# the public 0.14.2 CLI archive: nothing is compiled from this repository's Rust source. The file
 # is then inspected, run as a user who just downloaded it, and judged with the destination
 # acceptance contract on this runner and on five clean hosts without network, Alpine and Debian
 # among them. The result is a workflow artifact. Nothing is attached to a release and nothing is
@@ -35,8 +35,8 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.1
-  VERSION: 0.14.1
+  RELEASE: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2
+  VERSION: 0.14.2
   APPIMAGETOOL: https://github.com/AppImage/appimagetool/releases/download/1.9.1
   RUNTIME: https://github.com/AppImage/type2-runtime/releases/download/20251108
 
@@ -125,6 +125,16 @@ jobs:
           "$tool" convert distribution/appimage/qrcode-barcode-scanner.appdata.xml "$RUNNER_TEMP/appdata.yaml"
           test -s "$RUNNER_TEMP/appdata.yaml"
           cat "$RUNNER_TEMP/appdata.yaml"
+          # A converter drops the description of a language that has fewer than three paragraphs.
+          python3 - "$RUNNER_TEMP/appdata.yaml" distribution/appimage/qrcode-barcode-scanner.appdata.xml <<'PY'
+          import re, sys
+          converted, source = (open(path, encoding="utf-8").read() for path in sys.argv[1:])
+          start = converted.index("Description:")
+          kept = set(re.findall(r"\n  ([A-Za-z-]+): ", converted[start:converted.index("\nCategories:", start)]))
+          wanted = {"C", *re.findall(r'<name xml:lang="([^"]+)">', source)}
+          print(len(kept), "languages")
+          sys.exit(f"dropped: {sorted(wanted - kept)}" if wanted - kept else 0)
+          PY
       - name: Inspect what the file holds
         run: |
           set -euo pipefail

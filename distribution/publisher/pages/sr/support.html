@@ -1,0 +1,124 @@
+<h1>Skeniranje QR koda sa slike: pomoć</h1>
+<p class="lead">Skeniranje QR koda sa slike uspeva kada je kod oštar, ceo i ima praznu ivicu oko sebe. Ovde
+ćete naći šta da radite kada se kod ne pročita ili se pojavi poruka, kao i gde da <a href="#issues">postavite
+pitanje</a>.</p>
+
+<h2 id="image-files">Formati i veličine slika</h2>
+<p>Čitač prihvata fajlove PNG, JPEG, WebP i GIF. Svaka alatka ima svoja ograničenja:</p>
+<ul>
+<li><strong>Ekstenzija za pregledač:</strong> 32 MB po slici.</li>
+<li><strong>Adobe Express:</strong> 32 MB po fajlu, 10.000 piksela po širini i visini i ukupno 64
+megapiksela.</li>
+<li><strong>Photoshop:</strong> 32 MiB po fajlu. Iznad 16.777.216 piksela dodatak čita umanjen prikaz
+dokumenta ili izbora.</li>
+<li><strong>Canva:</strong> aplikacija čita originalni fajl, pre isecanja i filtera.</li>
+</ul>
+<p>Ako je fajl prevelik, izvezite etikete jednu po jednu.</p>
+
+<h2 id="several-codes">Više kodova na jednoj slici</h2>
+<p>Čitač prikazuje sve pronađene kodove, svaki sa formatom i tekstom. Ne morate ništa da podešavate.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Ekstenzija za pregledač je na fotografiji pijačnog stola pročitala pet kodova: QR kod,
+<span class="whole">EAN-13</span>, Data Matrix, Code 128 i kod Aztec.</p>
+</figcaption>
+</figure>
+<p>Zanima vas samo jedan kod? Isecite sliku pre skeniranja. U Photoshopu je dovoljan izbor.</p>
+
+<h2 id="scan-tips">Nije pronađen nijedan kod</h2>
+<ol>
+<li><strong>Koristite oštriju sliku.</strong> Premali, mutan ili jako kompresovan kod gubi detalje. Originalni
+fajl je bolji od snimka ekrana.</li>
+<li><strong>Ostavite ivicu.</strong> Oko koda treba da ostane svetla prazna traka, bez teksta i okvira.</li>
+<li><strong>Izaberite najtemeljniji režim:</strong> „Temeljan“ u ekstenziji, <strong lang="en">Full</strong> u
+panelima za Canvu, Adobe Express i Photoshop. „Brz“ (<strong lang="en">Fast</strong>) odgovara oštrim slikama,
+a „Najbrži“ (<strong lang="en">Frame</strong>) velikim i dobro vidljivim kodovima.</li>
+<li><strong>Isprobajte izvezeni fajl.</strong> Zbog odsjaja, senke ili elementa preko koda on može da postane
+nečitljiv.</li>
+<li><strong>Uporedite sa primerom koji radi:</strong> na
+<a href="/sr/instalacija-bar-kod-citaca/#first-scan">fotografiji paketa</a> su dva poznata koda.</li>
+</ol>
+<p>Osam uzroka sa fotografijama: <a href="/sr/qr-kod-ne-radi/">zašto QR kod ne radi</a>.</p>
+
+<h2 id="text">Tekst nije onaj koji ste očekivali</h2>
+<p>Poređenje razlikuje velika i mala slova, razmake i nevidljive znakove: <code>STOCK-4827</code> nije isto
+što i <code>stock-4827</code>. Veb-adresa se prikazuje kao tekst, pa je pročitajte pre nego što je otvorite.
+Nijedan panel ne otvara link sam.</p>
+
+<h2 id="errors">Poruke o greškama</h2>
+<dl>
+<dt>„Nije pronađen nijedan kod.“</dt>
+<dd>Slika je otvorena, ali na njoj nije prepoznat nijedan kod. Pogledajte <a href="#scan-tips">savete
+iznad</a>.</dd>
+<dt>„Skeniranje nije završeno. Probajte temeljno skeniranje.“</dt>
+<dd>Isteklo je vreme za taj režim. Izaberite „Temeljan“ ili isecite sliku oko koda.</dd>
+<dt>„Slika je veća od 32 MB.“</dt>
+<dd>Izvezite manju sliku ili samo deo sa kodom.</dd>
+<dt>„Dozvolite pristup slikama na ovom sajtu ili sačuvajte sliku i prevucite je ovde.“</dt>
+<dd>Sajt ne dozvoljava ekstenziji da preuzme sliku. Sačuvajte je i prevucite u prozor ekstenzije.</dd>
+<dt><code>qrscan</code> se završava kodom 1 ili 2</dt>
+<dd>0: pronađen je bar jedan kod. 1: na slici nema koda. 2: fajl ne postoji, oštećen je ili nije podržana
+slika. Razlog objašnjava poruka na engleskom u terminalu.</dd>
+</dl>
+
+<h2 id="canva">U Canvi</h2>
+<p>Ne vidite dugme za skeniranje? Izaberite samo jednu sliku PNG ili JPEG. Aplikacija je još na proveri u
+Canvi i njena dugmad su za sada na engleskom. <a href="/sr/skeniranje-qr-koda-canva/">Vodič za Canvu</a>
+prikazuje svaki korak.</p>
+
+<h2 id="adobe-express">U programu Adobe Express</h2>
+<p>Dodatak je još na proveri u kompaniji Adobe. Ako već imate pristup, otvorite dizajn, idite na dodatke i
+izaberite <strong lang="en">QR Code Barcode Scanner</strong>. Panel prati jezik programa Adobe Express kada je
+taj jezik dostupan, a srpski prikazuje ćirilicom.</p>
+<ol>
+<li>Da biste proverili etiketu ili link, u polje „Očekivani tekst“ upišite tačnu vrednost.</li>
+<li>Izaberite „Skeniraj ovu stranicu“ ili „Skeniraj prvih 20 stranica“. Od 21. stranice otvarajte i skenirajte
+stranice jednu po jednu.</li>
+<li>Pročitajte format i tekst ispod svake stranice. Ako posle skeniranja više stranica neki kod nedostaje,
+otvorite tu stranicu i skenirajte je posebno: za stranicu koju još niste otvorili Adobe Express ponekad daje
+manje oštru sliku.</li>
+</ol>
+<p>Čitač čita ono što se vidi na ekranu. Za veoma mali ili delimično zaklonjen kod koristite „Izaberi sliku“
+sa originalnim fajlom.</p>
+
+<h2 id="photoshop">U Photoshopu</h2>
+<p>Dodatak je u razvoju i zahteva Photoshop 25.0 ili noviji. Njegov panel je za sada na engleskom.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> (skeniraj dokument) čita sve vidljive slojeve zajedno i ne
+menja dokument.</li>
+<li><strong lang="en">Scan the selection</strong> (skeniraj izbor) čita samo ono što ste izabrali. Kod izbora
+slobodnog oblika čita pravougaonik oko njega.</li>
+<li>Uporedite rezultate sa tekstom u polju <strong lang="en">Expected text</strong> (očekivani tekst). Za
+koricu knjige upišite ISBN bez crtica: bar-kod sadrži samo 13 cifara.</li>
+</ol>
+
+<h2 id="online">Pročitajte ili napravite kod onlajn</h2>
+<p>Ove strane sajta QR Code AI su na srpskom i ne morate ništa da instalirate.</p>
+<ul>
+<li>Čitanje kamerom ili sa slike: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda">čitač QR koda</a> i
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener">barkod skener</a></li>
+<li>Čitanje telefonom: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/app">aplikacija QR skener</a> i
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener/app">aplikacija barkod skener</a></li>
+<li>Kod za probu: <a href="https://qrcode-ai.com/sr-RS/napravite-qr-kod">generator QR kodova</a> i
+<a href="https://qrcode-ai.com/sr-RS/generator-barkodova">generator bar-kodova</a></li>
+<li>Vodiči sa slikama: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations">integracije za QR
+kodove</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/integrations">integracije za
+bar-kodove</a></li>
+</ul>
+
+<h2 id="issues">Postavite pitanje ili prijavite problem</h2>
+<p>Proverite da li je tema već otvorena, pa otvorite novu na
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">listi problema</a>
+na GitHubu (na engleskom). Navedite alatku ili paket, verziju i svoj sistem, šta ste očekivali i šta se
+dogodilo.</p>
+<p>Prijave su javne. Priložite probnu sliku sa izmišljenim podacima i uklonite lične podatke sa snimaka
+ekrana, iz naziva fajlova i izveštaja.</p>
+
+<h2 id="security">Prijavite bezbednosni problem</h2>
+<p>Ne otvarajte javnu prijavu o tome. Pratite
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">bezbednosna
+pravila</a> (na engleskom), koja objašnjavaju kako da prijavu pošaljete privatno.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

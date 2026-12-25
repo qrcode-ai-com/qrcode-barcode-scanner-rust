@@ -5,11 +5,11 @@ description: "Read the QR codes and barcodes of image files with qrscan, in a te
 ---
 
 <Note>
-[`qrcode-barcode-scanner-cli` 0.14.1](https://crates.io/crates/qrcode-barcode-scanner-cli/0.14.1)
+[`qrcode-barcode-scanner-cli` 0.14.2](https://crates.io/crates/qrcode-barcode-scanner-cli/0.14.2)
 is public and installs `qrscan`. The old `qrcode-ai-scanner-cli` crate installs
 the same command: uninstall that old crate first if it is installed. Prebuilt
 CLI archives and `SHA256SUMS` are also available in the
-[public v0.14.1 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1).
+[public v0.14.2 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2).
 See the [migration guide](/guides/migrate-to-qrcode-barcode-scanner).
 </Note>
 
@@ -22,7 +22,7 @@ language bindings retain their own platform lists.
 </Note>
 
 ```bash
-cargo install qrcode-barcode-scanner-cli --version 0.14.1 --locked
+cargo install qrcode-barcode-scanner-cli --version 0.14.2 --locked
 ```
 
 ## Usage
@@ -108,32 +108,31 @@ asks for wider ones. [Code 39](https://qrcode-ai.com/en-US/barcode-generator/cod
 same text, so print it large, or use a [Data Matrix code](https://qrcode-ai.com/en-US/barcode-generator/data-matrix) when the
 label is small.
 
-Real output for a clean QR —
-`qrscan fixtures/clean/OK_68ms_100_4e875a2c.png --pretty --budget-ms 0`:
+Real output for a QR code, the [Wi-Fi card](/concepts/gallery) of the gallery, with
+`qrscan docs/assets/readme/objects/wifi-card.jpg --pretty --budget-ms 0`:
 
 ```text
-content   https://qrc-ai.com/76xMa
+content   WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
 symbology QrCode
-payload   Url { url: "https://qrc-ai.com/76xMa" }
-symbol    v2 · 25x25 modules
+payload   Wifi { ssid: "Cafe Guest", security: "WPA", password: Some("flat-white-26"), hidden: false }
+symbol    v3 · 29x29 modules
 engines   rxing+rqrr
-score     100/100 (Excellent)
-  resolution   5/5
-  blur         5/5
+score     77/100 (Good)
+  resolution   3/5 · dies at 128px
+  blur         3/5 · dies at blur 2.0
   contrast     5/5
-  perspective  5/5
+  perspective  4/5 · dies at 42°
   rotation     5/5
-  lighting     5/5
-  uec margin 1.00 (grade A · worst block 0/16 ec)
-iso15415  overall A (informed, not certified)
-  contrast 1.00/A · modulation 1.00/A · axial 0.001/A · fixed-pattern 1.00/A
-took      10ms
+  lighting     4/5 · failed glare
+  uec margin 1.00 (grade A · worst block 0/26 ec)
+iso15415  overall B (informed, not certified)
+  contrast 0.83/A · modulation 0.79/A · axial 0.006/A · fixed-pattern 0.92/B
+took      198ms
 ```
 
-A pristine render survives every stress cell, keeps its whole
-error-correction budget (`uec margin 1.00`) and grades A. On a styled or
-damaged code the weak axes show up line by line, each one the actionable
-truth a plain "decoded" never gives you. A symbol that declares more than
+The print keeps its whole error-correction budget (`uec margin 1.00`). The weak axes
+show up line by line, each one the actionable truth a plain "decoded" never gives you: this code is
+lost when the copy is 128 pixels wide, so it needs a closer phone or a larger print. A symbol that declares more than
 plain text adds a `charset` line (`charset   eci · ECI 4@0`, or `unknown ·
 no verified text (raw: in the JSON report, run without --pretty)`) and, for
 GS1 or AIM data, an `fnc1` line;
@@ -203,3 +202,8 @@ is serde-escaped by construction.
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **Command line guide** | [QR code scanner for the command line](https://qrcode-ai.com/en-US/qr-code-scanner/cli) | [Barcode scanner for the command line](https://qrcode-ai.com/en-US/barcode-scanner/cli) |
 | **Create a code** | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
+
+When the code is printed and there is no file to give to the command, use a phone: the [QR code
+scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) work offline and need no account. They
+come from [QR Code AI](https://qrcode-ai.com/en-US), which publishes this command.

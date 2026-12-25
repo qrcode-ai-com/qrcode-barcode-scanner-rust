@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/qrcode-barcode-scanner",
-  "version": "0.14.1",
+  "version": "0.14.2",
   "description": "QR code reader and barcode scanner for Node.js: read QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more from an image. Native, async, offline, with TypeScript types.",
   "main": "index.js",
   "types": "index.d.ts",

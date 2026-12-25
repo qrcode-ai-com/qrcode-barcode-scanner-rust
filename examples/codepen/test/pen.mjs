@@ -36,10 +36,10 @@ const { chromium } = createRequire(join(process.cwd(), 'package.json'))('playwri
 const SITE_PICTURES = resolve(dirname(fileURLToPath(import.meta.url)), '../../web-vite/public/scenes');
 const scenes = local ?? resolve(dirname(fileURLToPath(import.meta.url)), '../../../docs/assets/scenes');
 
-const PACKAGE = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/';
+const PACKAGE = 'https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2/';
 const PICTURE = /^https:\/\/qrcode-ai-com\.github\.io\/qrcode-barcode-scanner-rust\/scenes\/\d{4}-\d{2}-\d{2}\/[a-z]+(-thumb\.webp|\.jpg)$/;
 const WASM = `${PACKAGE}qrcode-barcode-scanner_bg.wasm`;
-const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+const WASM_SHA256 = 'a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a';
 const failures = [];
 const check = (ok, what) => {
   console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}`);
@@ -82,7 +82,7 @@ try {
       const others = outside.filter((address) => !address.startsWith(PACKAGE) && !PICTURE.test(address));
       check(others.length === 0 && outside.includes(WASM) && outside.includes(`${PACKAGE}auto.js`), `requests outside the page: ${outside.length}, all of them pinned (${others.join(' ') || 'no other'})`);
       const facts = await Promise.all(['package-name', 'package-version', 'wasm-sha256', 'engine-version', 'runtime'].map((id) => text(page, id)));
-      check(JSON.stringify(facts) === JSON.stringify(['@qrcode-ai-com/qrcode-barcode-scanner-wasm', '0.14.1', WASM_SHA256, '0.14.1', 'a module worker']), `what runs here: ${facts.join(' ')}`);
+      check(JSON.stringify(facts) === JSON.stringify(['@qrcode-ai-com/qrcode-barcode-scanner-wasm', '0.14.2', WASM_SHA256, '0.14.2', 'a module worker']), `what runs here: ${facts.join(' ')}`);
     }
     check(read.state === 'result', `the ${colorScheme} picture of the README: ${read.summary}`);
     await page.waitForFunction(() => [...document.images].every((image) => image.complete));

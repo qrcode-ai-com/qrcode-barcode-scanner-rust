@@ -11,13 +11,13 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 ## Submit it
 
 1. Sign in to the [Creator portal](https://creators.n8n.io/login).
-2. Submit `packed-order-check.json`. It is the one thing the portal requires: n8n says that the portal [writes the title and the description itself](https://docs.n8n.io/contribute/create-templates), from the workflow and its notes.
-3. If the portal shows a title and a description to edit, paste the two below. Keep the links: they belong here and are not on the canvas. If it shows a field for the reviewer, paste the note. If it takes a picture, add the one above, [packed-order-check.png](../../../../docs/assets/n8n/packed-order-check.png).
-4. Wait for the email. A new creator can have [one template in review at a time](https://docs.n8n.io/contribute/create-templates).
+2. Choose **Create new template** and upload `packed-order-check.json`. An update of an earlier entry keeps the title of that entry, so a different workflow needs a new one.
+3. The portal [writes the title and the description itself](https://docs.n8n.io/contribute/create-templates), in fields for the overview, how it works, the setup, the requirements, the changes to make and further information. Read them against the texts below, and correct them. The links of **Read more** go in the last field: they are not on the canvas. There is no field for a picture or for the reviewer.
+4. Submit, then wait for the email. A new creator can have [one template in review at a time](https://docs.n8n.io/contribute/create-templates).
 
 ## Title
 
-Check packed orders from photos of QR codes and barcodes
+Check packed orders from QR and barcodes with a self-hosted scanner and email
 
 ## Description
 

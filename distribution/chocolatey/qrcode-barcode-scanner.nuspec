@@ -2,16 +2,16 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>qrcode-barcode-scanner</id>
-    <version>0.14.1</version>
+    <version>0.14.2</version>
     <title>QR Code &amp; Barcode Scanner</title>
     <authors>QR Code AI</authors>
     <projectUrl>https://qrcode-ai.com/en-US/qr-code-scanner/cli</projectUrl>
-    <iconUrl>https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.1/integrations/joomla/listing-assets/icon-256x256.png</iconUrl>
+    <iconUrl>https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@v0.14.2/integrations/joomla/listing-assets/icon-256x256.png</iconUrl>
     <projectSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust</projectSourceUrl>
     <packageSourceUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/chocolatey</packageSourceUrl>
     <docsUrl>https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/command-line</docsUrl>
     <bugTrackerUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues</bugTrackerUrl>
-    <licenseUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/LICENSING.md</licenseUrl>
+    <licenseUrl>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/LICENSING.md</licenseUrl>
     <copyright>Copyright (c) 2026 SuperNovae Studio, QR Code AI, by Thibaut Mélen &amp; Nicolas Cella</copyright>
     <requireLicenseAcceptance>false</requireLicenseAcceptance>
     <tags>qrscan qr-code qrcode qr-code-reader qr-code-scanner barcode barcode-reader barcode-scanner data-matrix pdf417 ean-13 upc code128 cli json portable foss</tags>
@@ -42,13 +42,13 @@ For a test image, the [QR code generator](https://qrcode-ai.com/en-US/qr-code-ge
 
 QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded and Telepen, several at once in one image.
 
-The [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) also offers the engine for Rust, Node.js, the browser, Python, Go and PHP.
+The [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) also offers the engine for Rust, Node.js, the browser, Python, Go and PHP. Both are made by [QR Code AI](https://qrcode-ai.com/en-US).
 
 ## Ask AI
 
 Ask an assistant about this package: [ChatGPT](https://chatgpt.com/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Claude](https://claude.ai/new?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Gemini](https://gemini.google.com/) · [Grok](https://grok.com/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Perplexity](https://www.perplexity.ai/?q=How%20do%20I%20install%20and%20use%20https%3A%2F%2Fcommunity.chocolatey.org%2Fpackages%2Fqrcode-barcode-scanner%3F) · [Copilot](https://copilot.com/) · [DeepSeek](https://chat.deepseek.com/) · [Meta AI](https://www.meta.ai/) · [Qwen](https://qwen.ai/). Gemini, Copilot, DeepSeek, Meta AI and Qwen open empty: paste `How do I install and use https://community.chocolatey.org/packages/qrcode-barcode-scanner?` there. Check each answer against this page.
 ]]></description>
-    <releaseNotes>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.1</releaseNotes>
+    <releaseNotes>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2</releaseNotes>
   </metadata>
   <files>
     <file src="tools\**" target="tools" />

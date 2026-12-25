@@ -8,7 +8,7 @@ pack` writes, so the test installs exactly what the Comfy Registry serves. IMAGE
 mixed-code128-qr.png, comfyui-sola.png and comfyui-forma.png.
 
 First through the server's API: the node, its templates, its thumbnails and its help page are
-served; an image with a QR code and a Code 128, an image with no code, a file that is not an image
+served, with the names and the help page of each language; an image with a QR code and a Code 128, an image with no code, a file that is not an image
 and a file that is missing each give the exact answer. Then in the interface: each template is
 opened, run and read on the node itself. With --gallery the templates are opened from the template
 browser and run with the Run button, and the pictures are kept; without it, for an older interface,
@@ -120,6 +120,18 @@ def through_the_api(server, pack):
             f"/extensions/{PACK}/docs/{NODE}.md", f"/extensions/{PACK}/scan-result.js"]:
         with server.open(path) as answer:
             check(f"served: {path}", (answer.status, len(answer.read()) > 200), (200, True))
+
+    # What the interface reads to speak another language: /i18n holds the names of every pack.
+    names = {path.parent.name: json.loads(path.read_text(encoding="utf-8"))
+             for path in (pack / "locales").glob("*/nodeDefs.json")}
+    served = {code: texts["nodeDefs"] for code, texts in server.get("/i18n").items()
+              if NODE in texts.get("nodeDefs", {})}
+    check("the names of the node are served in 14 languages", (len(names), served), (14, names))
+    for code in sorted(names):
+        for kind in ("md", "webp"):
+            with server.open(f"/extensions/{PACK}/docs/{NODE}/{code}.{kind}") as answer:
+                check(f"served: the help page in {code}, {kind}", answer.read(),
+                      (pack / f"web/docs/{NODE}/{code}.{kind}").read_bytes())
 
     sample = json.loads((pack / "api/scan-mixed-fixture.json").read_text(encoding="utf-8"))
     status, shown, _ = server.run(sample)

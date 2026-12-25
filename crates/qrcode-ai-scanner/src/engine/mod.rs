@@ -17,6 +17,8 @@ pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
 pub(crate) mod occurrence;
+#[cfg(feature = "engine-rqrr")]
+mod qr_grids;
 pub(crate) mod reconcile;
 #[cfg(feature = "engine-rqrr")]
 mod rqrr_engine;
@@ -262,6 +264,38 @@ pub(crate) struct EngineOutcome {
     /// (suppress via `std::panic::set_hook` in the application if needed;
     /// a library must not touch the global hook).
     pub panics: u8,
+    /// The scan ended before the pass did ([`Ends`]): what it did not read
+    /// is unknown, not absent.
+    pub cut: bool,
+}
+
+/// What ends the walks of an rxing pass between two of their reads
+/// (`multi_reader`, change 8): the scan's own cancellation and deadline, or
+/// a count of pixels.
+#[derive(Clone, Copy)]
+#[cfg_attr(
+    not(feature = "engine-rxing"),
+    allow(dead_code, reason = "only rxing's walks ask them")
+)]
+pub(crate) struct Ends<'a> {
+    /// Whether the scan was cancelled.
+    pub cancelled: &'a dyn Fn() -> bool,
+    /// Whether its deadline has passed.
+    pub late: &'a dyn Fn() -> bool,
+    /// The pixels that several passes may read between them, whatever the
+    /// time: each takes its own off, and reads its whole image at least.
+    /// `late` is then not asked.
+    pub shared: Option<&'a std::cell::Cell<u64>>,
+}
+
+#[cfg(test)]
+impl Ends<'static> {
+    /// A pass nothing ends early.
+    pub(crate) const NEVER: Self = Self {
+        cancelled: &|| false,
+        late: &|| false,
+        shared: None,
+    };
 }
 
 #[cfg(test)]
@@ -297,20 +331,21 @@ impl RawDetection {
 }
 
 /// Run a closure with a panic boundary. `None` = the closure panicked.
-fn run_isolated<T>(f: impl FnOnce() -> T) -> Option<T> {
+pub(crate) fn run_isolated<T>(f: impl FnOnce() -> T) -> Option<T> {
     catch_unwind(AssertUnwindSafe(f)).ok()
 }
 
-/// Run one engine pass under the panic boundary, tallying an isolated panic
-/// into `panics`. `None` = the engine panicked (already counted). This is the
-/// single place `EngineOutcome::panics` is incremented, so the two engine call
-/// sites cannot drift on how — or whether — a caught panic is recorded.
+/// Run one engine pass, or one reader of rxing's (`multi_reader`, change 9),
+/// under the panic boundary, tallying an isolated panic into `panics`.
+/// `None` = it panicked (already counted). This is the single place a caught
+/// panic is counted, so its call sites cannot drift on how — or whether — it
+/// is recorded.
 fn run_engine<T>(panics: &mut u8, engine: impl FnOnce() -> T) -> Option<T> {
     let outcome = run_isolated(engine);
     if outcome.is_none() {
         // a caught panic is isolated but counted — the ladder surfaces the
         // running tally as `PipelineTrace::engine_panics`.
-        *panics += 1;
+        *panics = panics.saturating_add(1);
     }
     outcome
 }
@@ -417,16 +452,60 @@ pub(crate) fn decode_all(luma: &LumaImage) -> EngineOutcome {
     decode_filtered(luma, FormatFilter::All)
 }
 
-/// Decode under a format filter.
+/// A white page of `side` × `side` small QR Codes, each with its own text.
+#[cfg(all(test, feature = "engine-rxing"))]
+#[expect(clippy::unwrap_used, reason = "a drawing of the tests")]
+pub(crate) fn sheet_of_qr_codes(side: usize) -> LumaImage {
+    const MODULE: usize = 3;
+    const CELL: usize = (21 + 8) * MODULE;
+    let width = side * CELL;
+    let mut page = vec![255; width * width];
+    for cell in 0..side * side {
+        let code = qrcode::QrCode::new(format!("CODE {cell}")).unwrap();
+        assert_eq!(code.width(), 21);
+        let (left, top) = ((cell % side) * CELL, (cell / side) * CELL);
+        for (at, color) in code.to_colors().into_iter().enumerate() {
+            let (x, y) = (left + (at % 21 + 4) * MODULE, top + (at / 21 + 4) * MODULE);
+            for row in y..y + MODULE {
+                page[row * width + x..][..MODULE].fill(color.select(0, 255));
+            }
+        }
+    }
+    let width = u32::try_from(width).unwrap();
+    LumaImage::new(page, width, width)
+}
+
+/// What `run` gives while a late pass of this thread reads four times `page`
+/// and no more (`multi_reader`, change 8).
+#[cfg(all(test, feature = "engine-rxing"))]
+pub(crate) fn reading_little<T>(page: &LumaImage, run: impl FnOnce() -> T) -> T {
+    let pixels = 4 * u64::from(page.width()) * u64::from(page.height());
+    let before = multi_reader::READ_IN_A_TEST.replace(pixels);
+    let made = run();
+    multi_reader::READ_IN_A_TEST.set(before);
+    made
+}
+
+/// Decode under a format filter, the pass read to its end.
+#[cfg(test)]
 pub(crate) fn decode_filtered(luma: &LumaImage, filter: FormatFilter) -> EngineOutcome {
-    decode_narrowed(luma, filter, |_| Some(RxingPass::Whole(filter)))
+    decode_within(luma, filter, Ends::NEVER)
+}
+
+/// Decode under a format filter, until `ends` ends the pass.
+pub(crate) fn decode_within(
+    luma: &LumaImage,
+    filter: FormatFilter,
+    ends: Ends<'_>,
+) -> EngineOutcome {
+    decode_narrowed(luma, filter, ends, |_| Some(RxingPass::Whole(filter)))
 }
 
 /// What the rxing pass of [`decode_narrowed`] reads (07-pipeline
 /// property 8).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum RxingPass {
-    /// Every reader of the filter: [`decode_filtered`]'s pass.
+    /// Every reader of the filter: [`decode_within`]'s pass.
     Whole(FormatFilter),
     /// The filter's readers but the `DataBar` Expanded reader's own pass
     /// over the image, which reads that symbology alone.
@@ -437,16 +516,17 @@ pub(crate) enum RxingPass {
     WithoutExpanded(FormatFilter),
 }
 
-/// [`decode_filtered`] whose rxing pass is the one `rxing` answers once it
+/// [`decode_within`] whose rxing pass is the one `rxing` answers once it
 /// has seen the rqrr pass over the same image, or none (`None`). rqrr runs
-/// first and as [`decode_filtered`] runs it; rxing's reads still come first
+/// first and as [`decode_within`] runs it; rxing's reads still come first
 /// in the outcome, so the pass answered `Some(RxingPass::Whole(filter))` is
-/// the pass of [`decode_filtered`]. Neither engine reads what the other one
+/// the pass of [`decode_within`]. Neither engine reads what the other one
 /// found, so the order they run in changes none of their reads (rxing's
 /// PDF417 tie-break, spec/04 § Determinism, varies in either order).
 pub(crate) fn decode_narrowed(
     luma: &LumaImage,
     filter: FormatFilter,
+    ends: Ends<'_>,
     rxing: impl FnOnce(&EngineOutcome) -> Option<RxingPass>,
 ) -> EngineOutcome {
     let mut outcome = EngineOutcome::default();
@@ -470,8 +550,11 @@ pub(crate) fn decode_narrowed(
     let _ = filter;
 
     #[cfg(feature = "engine-rxing")]
-    if let Some(pass) = rxing(&outcome)
-        && let Some((found, panics)) = run_engine(&mut outcome.panics, || {
+    if let Some(pass) = rxing(&outcome) {
+        // a reader that panics is caught inside the pass (`multi_reader`,
+        // change 9); what the pass itself does around them, here
+        let reach = multi_reader::Reach::new(ends);
+        let found = run_engine(&mut outcome.panics, || {
             #[cfg(test)]
             RXING_PASSES.with(|passes| {
                 if let Some(passes) = passes.borrow_mut().as_mut() {
@@ -482,17 +565,19 @@ pub(crate) fn decode_narrowed(
                 RxingPass::Whole(filter) => {
                     #[cfg(test)]
                     inject_probe_panic(filter);
-                    rxing_engine::decode(luma, filter, true)
+                    rxing_engine::decode(luma, filter, true, &reach)
                 }
-                RxingPass::WithoutExpanded(filter) => rxing_engine::decode(luma, filter, false),
+                RxingPass::WithoutExpanded(filter) => {
+                    rxing_engine::decode(luma, filter, false, &reach)
+                }
             }
-        })
-    {
-        outcome.panics = outcome.panics.saturating_add(panics);
-        outcome.detections.splice(0..0, found);
+        });
+        outcome.panics = outcome.panics.saturating_add(reach.panics());
+        outcome.cut = reach.cut();
+        outcome.detections.splice(0..0, found.unwrap_or_default());
     }
     #[cfg(not(feature = "engine-rxing"))]
-    let _ = rxing;
+    let _ = (rxing, ends);
 
     outcome
 }
@@ -504,6 +589,9 @@ pub(crate) struct Probe {
     pub(crate) accepted: bool,
     /// Decoder panics caught in the pass.
     pub(crate) panics: u8,
+    /// `ends` ended the pass before it made such a read: whether it makes
+    /// one is unknown.
+    pub(crate) cut: bool,
 }
 
 /// The readers of a pass restricted to `symbology` — those of
@@ -524,34 +612,45 @@ pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
 /// `decode_filtered(luma, FormatFilter::Only(symbology))`: a read one of
 /// them makes is accepted or none is. Only the work differs: the caller
 /// picks the order and stops at the first accepted read, and rxing's pass
-/// ends at that read. A reader the build lacks, or one that does not read
-/// `symbology`, accepts nothing; a decoder panic is caught, counted, and a
-/// read not made.
+/// ends at that read, or where `ends` ends it. A reader the build lacks, or
+/// one that does not read `symbology`, accepts nothing; a decoder panic is
+/// caught, counted, and a read not made.
 pub(crate) fn probe(
     luma: &LumaImage,
     symbology: Symbology,
     reader: EngineKind,
     admits: &dyn Fn(&RawDetection) -> bool,
+    ends: Ends<'_>,
 ) -> Probe {
     let mut panics = 0u8;
-    let accepted = match reader {
+    let answer = match reader {
         #[cfg(feature = "engine-rxing")]
-        EngineKind::Rxing => run_engine(&mut panics, || {
-            #[cfg(test)]
-            inject_probe_panic(FormatFilter::Only(symbology));
-            rxing_engine::probe(luma, symbology, admits)
-        }),
+        EngineKind::Rxing => {
+            let reach = multi_reader::Reach::new(ends);
+            let accepted = run_engine(&mut panics, || {
+                #[cfg(test)]
+                inject_probe_panic(FormatFilter::Only(symbology));
+                rxing_engine::probe(luma, symbology, admits, &reach)
+            });
+            panics = panics.saturating_add(reach.panics());
+            accepted.map(|accepted| (accepted, reach.cut()))
+        }
         // rqrr reads QR Code alone; a probe keeps no rescue candidate, so
         // none is oriented (`rqrr_engine::decode`)
         #[cfg(feature = "engine-rqrr")]
         EngineKind::Rqrr if symbology == Symbology::QrCode => run_engine(&mut panics, || {
-            rqrr_engine::decode(luma, false).found.iter().any(admits)
+            let read = rqrr_engine::decode(luma, false).found.iter().any(admits);
+            (read, false)
         }),
         _ => None,
     };
+    #[cfg(not(feature = "engine-rxing"))]
+    let _ = ends;
+    let (accepted, cut) = answer.unwrap_or_default();
     Probe {
-        accepted: accepted == Some(true),
+        accepted,
         panics,
+        cut: cut && !accepted,
     }
 }
 
@@ -622,6 +721,56 @@ mod tests {
         (LumaImage::new(data, side, side), version)
     }
 
+    /// The texts rxing read on a page of codes side by side under `ends`,
+    /// and whether the pass was cut.
+    #[cfg(feature = "engine-rxing")]
+    fn read_on_a_sheet(ends: Ends<'_>) -> (std::collections::BTreeSet<Vec<u8>>, bool) {
+        let page = sheet_of_qr_codes(6);
+        let pass = |_: &EngineOutcome| Some(RxingPass::Whole(FormatFilter::All));
+        let outcome = reading_little(&page, || {
+            decode_narrowed(&page, FormatFilter::All, ends, pass)
+        });
+        let rxing = |d: &RawDetection| d.engine == EngineKind::Rxing;
+        let reads = outcome.detections.into_iter().filter(rxing);
+        (reads.map(|d| d.raw).collect(), outcome.cut)
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_pass_past_the_deadline_leaves_the_rest_of_a_page_of_codes() {
+        let (whole, cut) = read_on_a_sheet(Ends::NEVER);
+        assert!(!cut);
+        let (late, cut) = read_on_a_sheet(Ends {
+            cancelled: &|| false,
+            late: &|| true,
+            shared: None,
+        });
+        assert!(cut, "the pass went on past the deadline");
+        assert!(!late.is_empty(), "what was read until then is kept");
+        assert!(late.is_subset(&whole) && late.len() < whole.len());
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_cancelled_pass_ends_at_its_next_region() {
+        // cancelled while the image is read for the first time, then before
+        for (from, reads) in [(2, 1), (1, 0)] {
+            let asked = std::cell::Cell::new(0);
+            let (read, cut) = read_on_a_sheet(Ends {
+                cancelled: &|| {
+                    asked.set(asked.get() + 1);
+                    asked.get() >= from
+                },
+                late: &|| false,
+                shared: None,
+            });
+            assert!(cut);
+            assert_eq!(read.len(), reads, "cancelled at question {from}");
+            // once a walk past that: the readers of a pass are three walks
+            assert!(asked.get() <= from + 2, "asked {} times", asked.get());
+        }
+    }
+
     #[cfg(feature = "engine-rxing")]
     #[test]
     fn rxing_decodes_utf8_qr_with_text_and_ec() {
@@ -654,7 +803,7 @@ mod tests {
         RXING_PASSES.with(|passes| passes.replace(Some(Vec::new())));
         let mut seen = None;
         let without = RxingPass::WithoutExpanded(FormatFilter::All);
-        let narrowed = decode_narrowed(&luma, FormatFilter::All, |rqrr| {
+        let narrowed = decode_narrowed(&luma, FormatFilter::All, Ends::NEVER, |rqrr| {
             seen = Some((engines(rqrr), rqrr.rescue.len(), rqrr.panics));
             Some(without)
         });
@@ -670,7 +819,7 @@ mod tests {
         assert_eq!(modules, Some(17 + 4 * u16::from(version)));
         // answered with the filter itself, it is decode_filtered's pass
         let all = RxingPass::Whole(FormatFilter::All);
-        let whole = decode_narrowed(&luma, FormatFilter::All, |_| Some(all));
+        let whole = decode_narrowed(&luma, FormatFilter::All, Ends::NEVER, |_| Some(all));
         assert_eq!(passes(), Some(vec![all]));
         assert_eq!(
             format!("{:?}", whole.detections),
@@ -683,12 +832,12 @@ mod tests {
             format!("{:?}", whole.detections)
         );
         // answered nothing, rxing does not run
-        let alone = decode_narrowed(&luma, FormatFilter::All, |_| None);
+        let alone = decode_narrowed(&luma, FormatFilter::All, Ends::NEVER, |_| None);
         assert_eq!(passes(), Some(Vec::new()));
         assert_eq!(engines(&alone), [EngineKind::Rqrr]);
         // a filter rqrr does not read asks with nothing seen
         let mut seen = None;
-        let other = decode_narrowed(&luma, FormatFilter::NonQr, |rqrr| {
+        let other = decode_narrowed(&luma, FormatFilter::NonQr, Ends::NEVER, |rqrr| {
             seen = Some(rqrr.detections.len());
             None
         });
@@ -705,7 +854,14 @@ mod tests {
         let (luma, _) = qr_luma(b"read by rqrr", qrcode::EcLevel::M, 6);
         let any = |_: &RawDetection| true;
         assert!(
-            probe(&luma, Symbology::QrCode, EngineKind::Rqrr, &any).accepted,
+            probe(
+                &luma,
+                Symbology::QrCode,
+                EngineKind::Rqrr,
+                &any,
+                Ends::NEVER
+            )
+            .accepted,
             "precondition: rqrr reads the symbol"
         );
         for symbology in [
@@ -713,7 +869,7 @@ mod tests {
             Symbology::DataMatrix,
             Symbology::Code128,
         ] {
-            let made = probe(&luma, symbology, EngineKind::Rqrr, &any);
+            let made = probe(&luma, symbology, EngineKind::Rqrr, &any, Ends::NEVER);
             assert!(!made.accepted, "{symbology:?}");
             assert_eq!(made.panics, 0, "{symbology:?}");
         }
@@ -874,6 +1030,50 @@ mod tests {
         let unmarked = decode_filtered(&symbol(false), FormatFilter::Only(Symbology::QrCode));
         assert!(!unmarked.detections.is_empty());
         assert!(unmarked.detections.iter().all(|d| !key.admits(d)));
+    }
+
+    /// The synthetic symbols `drawn`, each at its place, on a white page.
+    #[cfg(feature = "engine-rxing")]
+    fn page_of(drawn: &[(&str, usize, usize)], width: usize, height: usize) -> Vec<u8> {
+        let mut page = vec![255_u8; width * height];
+        for &(name, left, top) in drawn {
+            let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/symbology");
+            let symbol = image::open(format!("{folder}/{name}")).unwrap().to_luma8();
+            let side = usize::try_from(symbol.width()).unwrap();
+            for (y, row) in symbol.as_raw().chunks_exact(side).enumerate() {
+                page[(top + y) * width + left..][..side].copy_from_slice(row);
+            }
+        }
+        page
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn a_symbol_whose_reader_panics_hides_no_other_symbol() {
+        // the Telepen reader fails on every read: the EAN-13 above and the
+        // Data Matrix below, which the same pass reads, stay read
+        let (width, height) = (900, 700);
+        let page = page_of(
+            &[
+                ("ean13.png", 290, 20),
+                ("telepen.png", 60, 260),
+                ("datamatrix.png", 350, 450),
+            ],
+            width,
+            height,
+        );
+        let page = LumaImage::new(page, 900, 700);
+        let read = |outcome: &EngineOutcome| {
+            [Symbology::Ean13, Symbology::Telepen, Symbology::DataMatrix]
+                .map(|symbology| outcome.detections.iter().any(|d| d.symbology == symbology))
+        };
+        let whole = decode_filtered(&page, FormatFilter::All);
+        assert_eq!((read(&whole), whole.panics), ([true; 3], 0));
+        let broken = multi_reader::while_broken(rxing::BarcodeFormat::TELEPEN, || {
+            decode_filtered(&page, FormatFilter::All)
+        });
+        assert!(broken.panics > 0, "the reader failed");
+        assert_eq!(read(&broken), [true, false, true]);
     }
 
     #[test]

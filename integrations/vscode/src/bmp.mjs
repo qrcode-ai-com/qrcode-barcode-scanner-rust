@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// The published 0.14.1 WASM module reads PNG, JPEG, WebP and GIF, not BMP. This reader turns an
+// The published 0.14.2 WASM module reads PNG, JPEG, WebP and GIF, not BMP. This reader turns an
 // uncompressed BMP into RGBA pixels for the module's scan_frame. Every offset comes from the
 // file, so every read is checked against its length before it happens.
 
@@ -82,7 +82,7 @@ export function decodeBmp(bytes) {
   }
 
   if (COMPRESSION_NAMES[compression]) {
-    throw new BmpError(`compressed BMP (${COMPRESSION_NAMES[compression]}) is not supported; save it as an uncompressed BMP or a PNG`);
+    throw new BmpError(`compressed BMP (${COMPRESSION_NAMES[compression]}) is not supported`);
   }
   if (![BI_RGB, BI_BITFIELDS, BI_ALPHABITFIELDS].includes(compression)) {
     throw new BmpError(`BMP compression ${compression} is not supported`);

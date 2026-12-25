@@ -7,30 +7,36 @@
       {
         "stage": "pyramid",
         "transforms_tried": 1,
-        "ms": 37.21525,
+        "ms": 41.073286,
         "detections_found": 0
       },
       {
         "stage": "direct",
         "transforms_tried": 1,
-        "ms": 113.508083,
+        "ms": 88.819247,
         "detections_found": 0
       },
       {
         "stage": "enhance",
         "transforms_tried": 6,
-        "ms": 1767.931583,
+        "ms": 499.00991799999997,
         "detections_found": 0
       },
       {
         "stage": "deep",
         "transforms_tried": 25,
-        "ms": 614.56225,
+        "ms": 284.229226,
+        "detections_found": 0
+      },
+      {
+        "stage": "small",
+        "transforms_tried": 1,
+        "ms": 2.047273,
         "detections_found": 0
       }
     ],
     "engine_panics": 0,
-    "total_ms": 2533.3057500000004,
+    "total_ms": 915.940192,
     "budget_exhausted": false,
     "saturation": {
       "reads": false,
@@ -39,7 +45,7 @@
     }
   },
   "versions": {
-    "scanner": "0.14.1",
+    "scanner": "0.14.2",
     "pipeline": 5,
     "score_contract": 6
   }

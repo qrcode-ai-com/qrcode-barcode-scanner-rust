@@ -1,4 +1,4 @@
-# Store listings · QR Code & Barcode Scanner 0.1.8
+# Store listings · QR Code & Barcode Scanner 0.1.10
 
 The English texts every store shows. This file is the one copy of them: the build writes
 `build/amo-metadata.json` for Firefox Add-ons from it, `npm run store-forms` writes the folder to
@@ -31,40 +31,50 @@ QR code and barcode reader for images, screenshots and files. See the decoded te
 ### Long description
 
 Plain text, for the Chrome Web Store and Edge, which show the addresses as written and keep the line
-breaks: the titles in capitals and the short lines are what a visitor skims. It links only
-what concerns this extension: the same scanner online, and its two guides. The Chrome Web Store
+breaks: the titles in capitals and the short lines are what a visitor skims. Each of the nine addresses
+answers a question a user of the extension asks: scan with a camera or a phone, make a code to try it on,
+follow a guide, see who publishes it. The Chrome Web Store
 [refuses](https://developer.chrome.com/docs/webstore/program-policies/spam-faq) what "is not directly
-relevant to the extension", so the generators are not named here.
+relevant to the extension", so no address stands alone in a list. The two guides exist in English only: the
+other languages give the pages of their own guides.
 
 ```text
-Check what a QR code says before you open it, or copy a barcode number without typing it again. QR Code & Barcode Scanner is a QR code reader and a barcode reader for the images you see in your browser.
+Scan a QR code straight from your screen, without a phone. QR Code & Barcode Scanner is a QR code reader and a barcode reader for the images, screenshots and files you open in your browser. You read the link or the number before you touch it.
 
-HOW TO SCAN
+HOW TO SCAN A QR CODE ON YOUR COMPUTER
 1. On a web page, right-click the image and choose "Scan this image".
 2. For a screenshot or a file, open the extension from the toolbar, then paste, drop or choose the image.
 3. Read the format and the exact text of each code. Copy it, or open the link.
 
+AN EXAMPLE
+The first picture on this page shows a parcel label with a QR code and a Code 128 barcode. The extension gives two results: the address https://qrcode-ai.com/en-US and the number STOCK-4827.
+
+WHAT IT IS FOR
+- See where the QR code of an e-mail, a poster or a website leads before you open it.
+- Copy the EAN of a product, a stock number or a tracking number from a photo.
+- Read every code on a sheet of labels at once.
+
 WHAT YOU GET
-- Every code in the image. A parcel label with a QR code and a Code 128 barcode gives two results, each outlined on the picture.
+- Every code in the image, each outlined on the picture and listed with its format.
 - The site of a link in bold, before you open it. A link is never opened for you.
 - A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
+- 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
 - PNG, JPEG, WebP and GIF images, up to 32 MB.
-- The language of your browser, among 55.
-- No account, no ads and no scan history.
-
-FORMATS
-It reads 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
+- The language of your browser, among 55. No account, no ads and no scan history.
 
 YOUR IMAGES STAY IN THE BROWSER
 The scanner is part of the extension, so no image and no result is uploaded. For an image on a page, the extension fetches it again from its own site. If that site refuses, you can allow that one site, or save the image and drop it in.
 
 QUESTIONS
-Can it use my camera? No, it reads images. To use a camera, open the same scanner online, https://qrcode-ai.com/en-US/qr-code-scanner or https://qrcode-ai.com/en-US/barcode-scanner.
-Can it read a code in a PDF or a video? Take a screenshot, then paste it in the popup.
+Can it use my camera? It reads images. To use a camera, open the same scanner online: https://qrcode-ai.com/en-US/qr-code-scanner for a QR code, https://qrcode-ai.com/en-US/barcode-scanner for a barcode.
+And on a phone? The scanner app reads printed codes: https://qrcode-ai.com/en-US/qr-code-scanner/app for QR codes, https://qrcode-ai.com/en-US/barcode-scanner/app for barcodes.
+Can it read a code in a PDF or a video? Take a screenshot, then paste it in the extension.
 It says "No code found." What can I do? Choose the "Thorough" mode, or a larger picture that shows the whole code with the light margin around it.
+The site refuses to give the image? Allow that one site, or save the image and drop it in the extension.
+How do I make a test code? Create a QR code at https://qrcode-ai.com/en-US/qr-code-generator or a barcode at https://qrcode-ai.com/en-US/barcode-generator, scan it, then compare the result with what you typed.
 Is there a guide with pictures? Yes, one for each kind of code: https://qrcode-ai.com/en-US/qr-code-scanner/integrations/browser-extension and https://qrcode-ai.com/en-US/barcode-scanner/integrations/browser-extension.
 
-Free and open source, by QR Code AI, a SuperNovae Studio product. Source code: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/browser-extension
+Free and open source, published by QR Code AI, a SuperNovae Studio product: https://qrcode-ai.com/en-US. Source code: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/browser-extension
 ```
 
 ### Single purpose
@@ -112,7 +122,7 @@ Permissions: contextMenus for the menu item; activeTab to fetch the clicked imag
 
 Languages: the menu item, the page and the listing follow the browser's language. The links to the publisher's online tools appear only when a page exists in that language. The choice is made inside the browser. A link opens only on a click and carries no scanned value.
 
-Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.14.1, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
+Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.2: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.14.2, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
 ```
 
 ## Firefox Add-ons texts
@@ -142,17 +152,27 @@ link to its own home page, in every field that accepts Markdown (seen on the pub
 in its own field.
 
 ```text
-Check a QR code or a product barcode before you open a link or use a stock number. This add-on is a QR code reader and a barcode reader for the images you see in Firefox.
+Scan a QR code straight from your screen, without a phone. This add-on is a QR code reader and a barcode reader for the images, screenshots and files you open in Firefox. You read the link or the number before you touch it.
 
-**How to scan**
+**How to scan a QR code on your computer**
 
 1. Right-click an image on a web page and choose “Scan this image”.
 2. For a screenshot or a file, open the toolbar popup, then drop, paste or choose the image.
 3. Read the format and the exact text of each code. Copy it, or open the link.
 
+**An example**
+
+The first picture on this page shows a parcel label with a QR code and a Code 128 barcode. The add-on gives two results: the address https://qrcode-ai.com/en-US and the number STOCK-4827.
+
+**What it is for**
+
+- See where the QR code of an e-mail, a poster or a website leads before you open it.
+- Copy the EAN of a product, a stock number or a tracking number from a photo.
+- Read every code on a sheet of labels at once.
+
 **What you get**
 
-- Every code in the image. A parcel label with a QR code and a Code 128 barcode gives two results, each outlined on the picture.
+- Every code in the image, each outlined on the picture and listed with its format.
 - The site of a link in bold, before you open it. A link is never opened for you.
 - A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
 - 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
@@ -173,7 +193,7 @@ Make a sample with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-g
 
 If a code is not found, choose the “Thorough” mode, or a larger picture that shows the whole code with the light margin around it. For a code in a PDF or a video, take a screenshot and paste it in the popup.
 
-Free and open source. Published by QR Code AI, a SuperNovae Studio product.
+Free and open source. Published by [QR Code AI](https://qrcode-ai.com/en-US), a SuperNovae Studio product.
 ```
 
 ### Developer comments
@@ -189,7 +209,7 @@ QR Code & Barcode Scanner decodes files inside Firefox. The extension has no use
 
 Images you choose, paste or drop are read in memory and discarded when you close the scanner. When you select “Scan this image” on a web page, the extension requests that image from its original host. It requests without cookies first. If the origin refuses, it can retry with that origin’s cookies. If that also fails, the extension can ask you for access to that specific site. You can revoke this in the browser settings. No images or results are sent to QR Code AI.
 
-Decoded text is copied only when you choose Copy text. Links are never opened automatically. The extension remembers your last scanner profile (fast, frame or full) in local storage. Removing the extension removes this preference. All code, including the scanner engine, ships with the extension.
+Decoded text is copied only when you choose Copy text. Links are never opened automatically. The extension remembers your last scan mode (fast, frame or full) in local storage. Removing the extension removes this preference. All code, including the scanner engine, ships with the extension.
 
 Firefox’s language chooses the texts and the links to the online tools, inside the browser. Such a link opens only when you click it and carries no scanned value.
 
@@ -199,11 +219,9 @@ Contact and support: https://qrcode-ai-com.github.io/support/
 ### Release notes
 
 ```text
-The scanner shows the picture it read, with each code outlined on it, and the site of a link in bold before you open it.
+The scanner engine is now 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory. The codes it reads in ordinary pictures are the same.
 
-It speaks the language of Firefox, in 59 languages. Links to the online tools appear whenever a page exists in your language: Latin American Spanish and Australian English now have theirs.
-
-Engine 0.14.1 also reads GS1 DataBar Limited. The toolbar shows the QR Code AI palm.
+The help link opens the page of your language.
 ```
 
 ## Addresses

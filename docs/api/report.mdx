@@ -58,7 +58,7 @@ Machine-readable mirrors — load these directly in tools and agents:
 </ResponseField>
 
 <ResponseField name="trace" type="PipelineTrace" required>
-  Per-stage execution trace (`pyramid`·`direct`·`enhance`·`deep`·`rescue`)
+  Per-stage execution trace (`pyramid`·`direct`·`enhance`·`deep`·`rescue`·`small`)
   — why the scan succeeded or came back empty. `detections_found` counts
   the reads the engines delivered, before reconciliation; it includes hits
   the scanner later refuses or holds for confirmation, but not a decode an
@@ -70,7 +70,7 @@ Machine-readable mirrors — load these directly in tools and agents:
   final: `false` = every planned unit ran, the report is the unbounded
   one (wall clock aside); `true` = the wall-clock budget cut planned work
   (a stage or attempt, a rescue candidate, a score cell, a knee
-  bisection, an envelope probe) — partial. Absent on older reports:
+  bisection, an envelope probe, a region of the image an attempt reads) — partial. Absent on older reports:
   unknown, never final.
   `saturation` (pipeline ≥ 5) says which capacities the scan reached,
   whatever the budget: `reads` (distinct reads past a walk's 64, or refusal
@@ -231,7 +231,7 @@ such a link: there is no `menu` or `pdf` kind.
     { "stage": "rescue", "transforms_tried": 1, "ms": 0.1, "detections_found": 1 }
   ], "engine_panics": 0, "total_ms": 153.8, "budget_exhausted": false,
      "saturation": { "reads": false, "detections": false, "occurrences": false } },
-  "versions": { "scanner": "0.14.1", "pipeline": 5, "score_contract": 6 }
+  "versions": { "scanner": "0.14.2", "pipeline": 5, "score_contract": 6 }
 }
 ```
 
@@ -250,3 +250,19 @@ its `low_correction_margin` hint repeats
 
 The full field-by-field normative reference is
 [`spec/01-report.md`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md).
+
+## QR Code AI
+
+To see a result without running the engine, drop a picture on the online [QR code
+scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner). The SDK guides show how to read these
+fields in your language, [for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and
+[for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk).
+
+For a report whose content you can predict, make the image with the [QR code
+generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator) and compare `content.text` with what
+you typed. On a phone, the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) show the text and the format of a code,
+not this JSON. All of them are made by [QR Code AI](https://qrcode-ai.com/en-US).

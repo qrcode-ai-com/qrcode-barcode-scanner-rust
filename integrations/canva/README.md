@@ -19,6 +19,8 @@ The same engine runs on the web as the [QR code scanner](https://qrcode-ai.com/e
 
 To make a test image with a known value, use the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Place it in a design, keep the text you encoded, then type it in Expected text: each code shows Matches or Differs, character for character, leading zeroes included.
 
+A code that reads on screen can still fail on paper, where size, ink and light change. Scan the first print with the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) before you order the rest.
+
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/canva/media/panel-results.png" alt="The app's panel beside a packing label with a Code 128 barcode and a QR code: the panel found two codes, STOCK-4827 marked Matches and https://qrc-ai.com/76xMa marked Differs from the expected text" width="100%">
 </p>
@@ -41,6 +43,8 @@ On a blank page, the panel shows the Studio Dispatch packing label. Click **Scan
 The app reads the original file of the image you placed, at full size. Cropping, filters and anything layered over the image on the page are not applied, so a code hidden by a crop is still read, and a code drawn over the image is not.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -206,7 +210,7 @@ Canva's packages are pinned to exact versions. When one changes, rebuild, run bo
 
 The app's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The built `dist/app.js` also holds engine 0.14.1, licensed `MIT AND Apache-2.0`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, and Canva's packages under Canva's license, which allows their use on the Canva Platform only. Versions 0.1.2 and 0.1.3 used the MIT engine 0.12.3 and version 0.1.1 the MIT engine 0.12.0; version 0.1.0 used engine 0.11.0 under AGPL-3.0-or-later. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
 <!-- qrscan-source-license:v1 -->
 

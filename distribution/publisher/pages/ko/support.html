@@ -1,0 +1,111 @@
+<h1>이미지 속 QR코드 스캔 도움말</h1>
+<p class="lead">이미지 속 QR코드 스캔이 잘 되려면 코드가 선명하고, 잘린 곳이 없고, 둘레에 여백이 있어야 합니다. 이 페이지에서는 코드가 읽히지 않거나 메시지가 나타날 때 할 일과
+<a href="#issues">문의하는 곳</a>을 안내합니다.</p>
+
+<h2 id="image-files">이미지 형식과 크기</h2>
+<p>스캐너는 PNG, JPEG, WebP, GIF 파일을 읽습니다. 도구마다 한도가 다릅니다.</p>
+<ul>
+<li><strong>브라우저 확장 프로그램:</strong> 이미지당 32MB.</li>
+<li><strong>Adobe Express:</strong> 파일당 32MB, 한 변 10,000픽셀, 전체 64메가픽셀.</li>
+<li><strong>Photoshop:</strong> 파일당 32MiB. 16,777,216픽셀을 넘으면 문서나 선택 영역을 줄인 미리보기를 읽습니다.</li>
+<li><strong>Canva:</strong> 자르기와 필터를 적용하기 전의 원본 파일을 읽습니다.</li>
+</ul>
+<p>파일이 너무 크면 라벨을 하나씩 내보내세요.</p>
+
+<h2 id="several-codes">이미지 하나에 코드가 여러 개일 때</h2>
+<p>찾은 코드를 모두 형식, 텍스트와 함께 표시합니다. 따로 설정할 것은 없습니다.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>브라우저 확장 프로그램이 시장 좌판 사진에서 읽은 코드 다섯 개: QR코드, <span class="whole">EAN-13</span>, Data Matrix, Code 128,
+Aztec.</p>
+</figcaption>
+</figure>
+<p>코드 하나만 필요하면 스캔하기 전에 그 코드 주위만 남기고 이미지를 자르세요. Photoshop에서는 영역을 선택하기만 하면 됩니다.</p>
+
+<h2 id="scan-tips">코드를 찾지 못할 때</h2>
+<ol>
+<li><strong>더 선명한 이미지를 쓰세요.</strong> 너무 작거나 흐리거나 많이 압축된 코드는 세부가 사라집니다. 스크린샷 대신 원본 파일을 사용하세요.</li>
+<li><strong>여백을 남기세요.</strong> 코드 둘레에 글자나 테두리가 없는 밝은 공간을 두세요.</li>
+<li><strong>가장 꼼꼼한 모드를 고르세요.</strong> 확장 프로그램에서는 “정밀”, Canva, Adobe Express, Photoshop 패널에서는
+<strong lang="en">Full</strong>입니다. “고속”(<strong lang="en">Fast</strong>)은 선명한 이미지에,
+“최고속”(<strong lang="en">Frame</strong>)은 크고 잘 보이는 코드에 알맞습니다.</li>
+<li><strong>내보낸 파일로 시험해 보세요.</strong> 반사광이나 그림자, 코드 위에 겹친 요소 때문에 읽히지 않을 수 있습니다.</li>
+<li><strong>확실히 읽히는 예제와 비교하세요.</strong> <a href="/ko/install-qr-code-scanner/#first-scan">택배 상자 사진</a>에는 내용이
+알려진 코드가 두 개 있습니다.</li>
+</ol>
+<p>사진으로 보는 여덟 가지 원인: <a href="/ko/qr-code-not-scanning/">QR코드 인식이 안 되는 이유</a>.</p>
+
+<h2 id="text">읽은 텍스트가 예상과 다를 때</h2>
+<p>비교할 때는 대소문자, 공백, 보이지 않는 문자까지 따집니다. <code>STOCK-4827</code>과 <code>stock-4827</code>은 다릅니다. 웹 주소는 텍스트로 표시되니
+열기 전에 읽어 보세요. 어떤 패널도 링크를 스스로 열지 않습니다.</p>
+
+<h2 id="errors">오류 메시지</h2>
+<dl>
+<dt>“코드를 찾지 못했습니다.”</dt>
+<dd>이미지는 읽었지만 코드를 찾지 못했습니다. <a href="#scan-tips">위의 요령</a>을 따라 해 보세요.</dd>
+<dt>“스캔이 완료되지 않았습니다. 정밀 모드로 시도하세요.”</dt>
+<dd>이 모드에 주어진 시간이 끝났습니다. “정밀”을 선택하거나 코드가 있는 부분만 남기고 이미지를 자르세요.</dd>
+<dt>“이미지가 32MB를 초과합니다.”</dt>
+<dd>용량이 더 작은 이미지로 내보내거나 코드가 있는 부분만 내보내세요.</dd>
+<dt>“이 사이트의 이미지에 대한 액세스를 허용하거나 이미지를 저장한 다음 여기에 끌어다 놓으세요.”</dt>
+<dd>사이트가 확장 프로그램의 이미지 접근을 막고 있습니다. 이미지를 저장한 다음 확장 프로그램 창에 끌어다 놓으세요.</dd>
+<dt><code>qrscan</code>이 종료 코드 1 또는 2로 끝날 때</dt>
+<dd>0: 코드를 하나 이상 찾았습니다. 1: 이미지에 코드가 없습니다. 2: 파일이 없거나, 손상되었거나, 지원하지 않는 이미지입니다. 터미널의 영어 메시지에 이유가 나옵니다.</dd>
+</dl>
+
+<h2 id="canva">Canva에서</h2>
+<p>스캔 버튼이 보이지 않으면 PNG나 JPEG 이미지를 하나만 선택하세요. 이 앱은 Canva의 심사를 받고 있으며, 버튼은 아직 영어입니다.
+<a href="/ko/canva-qr-code-scanner/">Canva 안내</a>에서 모든 단계를 볼 수 있습니다.</p>
+
+<h2 id="adobe-express">Adobe Express에서</h2>
+<p>이 애드온은 Adobe의 심사를 받고 있습니다. 이미 사용할 수 있다면 디자인을 열고 애드온에서 <strong lang="en">QR Code Barcode Scanner</strong>를
+선택하세요. 지원하는 언어라면 패널이 Adobe Express의 언어로 표시됩니다.</p>
+<ol>
+<li>라벨이나 링크를 확인하려면 정확한 값을 “비교할 텍스트”에 입력하세요.</li>
+<li>“이 페이지 스캔” 또는 “처음 20페이지 스캔”을 선택하세요. 21페이지부터는 페이지를 하나씩 열어 스캔하세요.</li>
+<li>페이지마다 아래에 표시된 형식과 텍스트를 확인하세요. 여러 페이지를 스캔한 뒤 빠진 코드가 있으면 그 페이지를 열어 따로 스캔하세요. 아직 열지 않은 페이지는 Adobe Express가 덜
+선명한 이미지를 줄 수 있습니다.</li>
+</ol>
+<p>스캐너는 화면에 보이는 그대로 디자인을 읽습니다. 아주 작거나 가려진 코드는 원본 파일을 “이미지 파일 스캔”으로 읽으세요.</p>
+
+<h2 id="photoshop">Photoshop에서</h2>
+<p>이 플러그인은 개발 중이며 Photoshop 25.0 이상이 필요합니다.</p>
+<ol>
+<li>“문서 스캔”은 문서를 바꾸지 않고, 보이는 레이어를 합쳐서 읽습니다.</li>
+<li>“선택 영역 스캔”은 선택한 부분만 읽습니다. 자유로운 모양으로 선택하면 그 모양을 둘러싼 사각형을 읽습니다.</li>
+<li>결과를 “비교할 텍스트”와 비교하세요. 책 표지라면 ISBN을 하이픈 없이 입력하세요. 바코드에는 숫자 13자리만 들어 있습니다.</li>
+</ol>
+
+<h2 id="online">온라인에서 코드 읽기와 만들기</h2>
+<p>QR Code AI 사이트의 아래 페이지는 한국어이며 설치가 필요 없습니다.</p>
+<ul>
+<li>카메라나 이미지로 읽기: <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">QR코드
+스캐너</a>와 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">바코드
+스캐너</a></li>
+<li>휴대폰으로 읽기: <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">QR코드
+앱</a>과 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">바코드
+앱</a></li>
+<li>시험용 코드 만들기: <a href="https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0">QR코드
+생성기</a>와 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0">바코드
+생성기</a></li>
+<li>그림으로 보는 안내:
+<a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">QR코드
+연동</a>과
+<a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">바코드
+연동</a></li>
+</ul>
+
+<h2 id="issues">질문하기와 문제 신고</h2>
+<p>같은 주제가 이미 있는지 찾아본 다음, GitHub의
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">스캐너 문의
+페이지</a>(영어)에 글을 남겨 주세요. 사용한 도구나 패키지와 버전, 운영체제, 예상한 결과와 실제로 일어난 일을 적어 주세요.</p>
+<p>올린 글은 누구나 볼 수 있습니다. 지어낸 데이터로 만든 시험 이미지를 첨부하고, 스크린샷, 파일 이름, 스캔 보고서에서 개인정보를 지워 주세요.</p>
+
+<h2 id="security">보안 취약점 신고</h2>
+<p>공개된 글에 쓰지 마세요. 비공개로 보내는 방법은
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">보안
+정책</a>(영어)에 나와 있습니다.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

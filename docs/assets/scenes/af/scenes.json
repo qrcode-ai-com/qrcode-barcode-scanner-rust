@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "’n Boks nartjies gereed om te versend",
+      "alt": "Donkerblou pakkie van bo gesien op ’n tafel van dieselfde kleur: op die wit etiket is ’n donkerrooi QR-kode op ’n ligte perskekleurige agtergrond en ’n breë strepieskode. Rondom lê nartjies met hul blare, amandels in en uit die dop en ’n olyftak.",
+      "dominant_color": "#164553",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295336,
+        "sha256": "76f0c1b5a7b186dccba43a5c1d8559dca11a76c74e4dc662cb7cbc7fdc7acd4e"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24388,
+        "sha256": "1c50ac3400942892a5a6ca098ff8774ac9cc71f56a62e11a0ab2d9ba44fd103b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/af-ZA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 736.6561,
+                "y": 251.30048
+              },
+              {
+                "x": 1045.0726,
+                "y": 232.93889
+              },
+              {
+                "x": 1063.1768,
+                "y": 541.90027
+              },
+              {
+                "x": 754.4832,
+                "y": 559.65295
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 368.0,
+                "y": 702.5
+              },
+              {
+                "x": 897.0,
+                "y": 702.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Konsertplakkaat op die stoep van ’n plaashuis",
+      "alt": "Geraamde konsertplakkaat teen ’n gebrande oranje muur, verlig deur ’n lamp: ’n maan van geklopte koper bo gekleurde koppies tussen aalwynblare, die naam Ondaluna en ’n groot QR-kode vir kaartjies. Links ’n lang stoep met ’n string gloeilampe, houtbanke en ’n aalwyn in ’n kleipot voor ’n pers en oranje lug.",
+      "dominant_color": "#ae3e0a",
+      "score": 83,
+      "grade": "excellent",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 239967,
+        "sha256": "3e44173310663c464e2b43b121ed6757d487aeb37d998f1462f500a1b412c964"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23400,
+        "sha256": "bbb1445c10fd1db967932f04a4b647361f94183713b163abb6ddf8d79c9787f7"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/af-ZA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 983.703,
+                "y": 568.6217
+              },
+              {
+                "x": 1342.8276,
+                "y": 567.0905
+              },
+              {
+                "x": 1344.9885,
+                "y": 936.35443
+              },
+              {
+                "x": 983.552,
+                "y": 934.24786
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Spyskaart op die stoep van ’n plaaskafee",
+      "alt": "Ligblou tafelkaart met ’n groot donker QR-kode op ’n rooi houttafel, langs ’n emaljebeker rooibostee, ’n bord beskuit, ’n bakkie heuning en twee nartjies. Daar staan “Goeiemôre, die tee is reg!” en “Skandeer die spyskaart”.",
+      "dominant_color": "#bd4e3d",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294416,
+        "sha256": "8bb89c13d5d64fa6d204c76439633034929638f926ece4e9bba3136f1e3735cd"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24178,
+        "sha256": "1e746e2f9b06141fbafa11766d6da080d4d688b4fff8b7a78534fc0e0da9cc10"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/af-ZA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 165.00117,
+                "y": 330.86343
+              },
+              {
+                "x": 548.22974,
+                "y": 325.91272
+              },
+              {
+                "x": 564.69806,
+                "y": 702.7382
+              },
+              {
+                "x": 179.8032,
+                "y": 719.02313
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Vyf kodes op ’n denimblou marktafel",
+      "alt": "Denimblou marktafel van bo gesien: botterskorsie, nartjies, avokado’s, grenadellas, beet, patats en tiemie rondom vyf kodes. ’n Strepieskode op die etiket vir nartjies, ’n QR-kode op die bordjie “Vandag groentesop”, ’n Data Matrix op die oranje kaart vir tiemie, ’n tweede strepieskode en ’n Aztec-kode op die strokie van R160.",
+      "dominant_color": "#455d7e",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 294135,
+        "sha256": "2192cda83e4aeb39e0a1218a0380d95e3bdf9e169bd84f19af38ac13a684448b"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24236,
+        "sha256": "79ad9b2a3ef59a4c3e31b4c9eeae0c5f03c5cb29dd9ded20a59c6bf7c45047ed"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/af-ZA",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 205.97366,
+                "y": 179.97083
+              },
+              {
+                "x": 452.48007,
+                "y": 179.3334
+              },
+              {
+                "x": 454.3101,
+                "y": 427.36047
+              },
+              {
+                "x": 205.36934,
+                "y": 429.24365
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 596.5,
+                "y": 254.5
+              },
+              {
+                "x": 1086.0,
+                "y": 254.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "KRAT-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 309.69443,
+                "y": 578.0571
+              },
+              {
+                "x": 515.29877,
+                "y": 577.18524
+              },
+              {
+                "x": 515.06635,
+                "y": 785.4015
+              },
+              {
+                "x": 308.53052,
+                "y": 786.4477
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1217.5,
+                "y": 626.5
+              },
+              {
+                "x": 1432.0,
+                "y": 626.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "ZAR 160",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1226.0854,
+                "y": 697.4379
+              },
+              {
+                "x": 1428.5874,
+                "y": 698.4077
+              },
+              {
+                "x": 1428.5874,
+                "y": 900.15045
+              },
+              {
+                "x": 1226.0854,
+                "y": 900.2014
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

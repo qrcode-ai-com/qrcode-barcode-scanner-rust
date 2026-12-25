@@ -9,18 +9,20 @@
 //   pkg_qrcodebarcodescanner-<version>.zip   the package to install and to attach to the listing
 //   mod_qrcodebarcodescanner/                 the module as Joomla installs it, for reading
 //   build-receipt.json                        the package's size and SHA-256, and the engine
-// and writes updates.xml in this folder, the update server file the manifest names, with the
-// package's SHA-256. --check writes nothing in this folder and fails when updates.xml is not the
-// file this build gives. The same inputs give the same bytes: entries are sorted, every date is
+// and writes the update file of this version in this folder, with the package's SHA-256: updates.xml,
+// the update server file the manifest names, or updates-next.xml while updates.xml still names an
+// earlier version, the published one. --check writes nothing in this folder and fails when that file
+// is not the one this build gives. The same inputs give the same bytes: entries are sorted, every date is
 // 1980-01-01 and the compression level is fixed (the bytes also depend on the zlib of Node.js).
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import {
   existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync,
 } from 'node:fs';
-import { dirname, join, relative, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeZip } from './bytes.mjs';
+import { LANGUAGES } from './languages.mjs';
 
 export const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const MODULE = 'mod_qrcodebarcodescanner';
@@ -164,8 +166,9 @@ media/mod_qrcodebarcodescanner/vendor/qrcode-barcode-scanner-wasm/:
 They are licensed MIT AND Apache-2.0: MIT for the engine's project-authored source
 (vendor/qrcode-barcode-scanner-wasm/LICENSE), Apache-2.0 (LICENSE-APACHE-2.0 beside it) for the
 GS1 Barcode Syntax Dictionary the engine holds, the tables and checks generated or rewritten
-from it, and the parts of its reader derived from rxing. Their notices are NOTICE and
-THIRD-PARTY.md, beside them. Both licences are compatible with version 3 of the GNU GPL.
+from it, and the parts of its reader derived from rxing. Its search for QR Code
+grids derives from rqrr and quirc, under the MIT and ISC licences. The notices are NOTICE and
+THIRD-PARTY.md, beside them. These licences are compatible with version 3 of the GNU GPL.
 
 The compiled engine is not encoded or obfuscated. Its source is the public
 repository ${REPOSITORY}
@@ -192,7 +195,7 @@ export function moduleFiles(scanner, version, root = HERE) {
   return files;
 }
 
-/** The package's files: its manifest, the license texts and the module zip. */
+/** The package's files: its manifest, the license texts, the module zip and its description in each language. */
 export function packageFiles(scanner, version, root = HERE) {
   const module = writeZip(moduleFiles(scanner, version, root));
   const files = new Map();
@@ -201,11 +204,26 @@ export function packageFiles(scanner, version, root = HERE) {
   files.set('LICENSE-MIT.txt', readFileSync(join(root, 'LICENSE')));
   files.set('LICENSE-ENGINE.txt', Buffer.from(engineLicense(scanner, version)));
   files.set(`packages/${MODULE}.zip`, module);
+  for (const language of LANGUAGES) {
+    const name = `language/${language}/${PACKAGE_ELEMENT}.sys.ini`;
+    files.set(name, readFileSync(join(root, 'extension', name)));
+  }
   return { files, module };
 }
 
 export function packageName(version) {
   return `${PACKAGE_ELEMENT}-${version}.zip`;
+}
+
+/**
+ * Where the update file of VERSION is kept. Every Joomla site reads updates.xml, so it names the
+ * published version until the download of the next one exists: until then, the file of the next
+ * version is updates-next.xml. LISTING.md gives the step that renames it.
+ */
+export function updatesPath(version, root = HERE) {
+  const path = join(root, 'updates.xml');
+  const published = existsSync(path) ? tag(readFileSync(path, 'utf8'), 'version') : version;
+  return published === version ? path : join(root, 'updates-next.xml');
 }
 
 /** The update server file: one <update> for this version, with the package's SHA-256. */
@@ -228,7 +246,7 @@ export function updatesXml(version, packageSha256) {
 		</downloads>
 		<sha256>${packageSha256}</sha256>
 		<maintainer>QR Code AI</maintainer>
-		<maintainerurl>https://qrcode-ai.com/</maintainerurl>
+		<maintainerurl>https://qrcode-ai.com/en-US</maintainerurl>
 		<targetplatform name="joomla" version="${TARGET_PLATFORM}" />
 		<php_minimum>${PHP_MINIMUM}</php_minimum>
 	</update>
@@ -265,13 +283,12 @@ export function build(out, { check = false } = {}) {
   const name = packageName(version);
   writeFileSync(join(out, name), zip);
   const updates = updatesXml(version, sha256(zip));
-  const updatesPath = join(HERE, 'updates.xml');
-  let current = null;
-  try { current = readFileSync(updatesPath, 'utf8'); } catch { current = null; }
+  const path = updatesPath(version);
+  const current = existsSync(path) ? readFileSync(path, 'utf8') : null;
   if (check && current !== updates) {
-    fail('updates.xml is not the file this build gives: run node scripts/build.mjs and commit it');
+    fail(`${basename(path)} is not the file this build gives: run node scripts/build.mjs and commit it`);
   }
-  if (!check) writeFileSync(updatesPath, updates);
+  if (!check) writeFileSync(path, updates);
   writeFileSync(join(out, 'updates.xml'), updates);
   const receipt = {
     schema: 'qrscan-joomla-package-build/1',

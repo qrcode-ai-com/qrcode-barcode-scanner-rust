@@ -13,9 +13,11 @@ Install Node.js 22.6 or later and `qrscan` 0.13.0 on the server. With Rust insta
 3. Set `CANVA_CLIENT_ID` and `CANVA_CLIENT_SECRET` from the developer portal in your server environment through your secret manager. Set `PUBLIC_ORIGIN=http://127.0.0.1:3000`.
 4. From this directory run `node server.mjs`, then open `http://127.0.0.1:3000/`. Select **Connect to Canva**, review the two permissions, and select any design you own that supports PNG export. **More designs** loads the next 25 entries. **First designs** returns to the most recently modified entries.
 
-For a reproducible check, place the [two-code fixture](../../fixtures/symbology/mixed-code128-qr.png) on the first page of a design. The results should include the Code 128 value `STOCK-4827` and the QR value `https://qrc-ai.com/76xMa`. Canva Docs and other formats that cannot be exported to PNG show an export error. The [export formats table](https://www.canva.dev/docs/apps/rest-apis/reference/exports/) lists the formats Canva supports for each design type.
+For a reproducible check, place the [photo of a parcel](../../docs/assets/scenes/parcel.jpg) on the first page of a design. The results should include the Code 128 value `STOCK-4827` and the QR value `https://qrc-ai.com/76xMa`. Canva Docs and other formats that cannot be exported to PNG show an export error. The [export formats table](https://www.canva.dev/docs/apps/rest-apis/reference/exports/) lists the formats Canva supports for each design type.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -60,7 +62,9 @@ Canva's editor uninstall webhook concerns the editor app's user/team identity. T
 
 ## Make and verify test artwork
 
-Create a code for a URL with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or encode a product identifier with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). To check the artwork before placing it on the Canva page, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) and compare the decoded text with your original.
+Create a code for a URL with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or encode a product identifier with the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), both by [QR Code AI](https://qrcode-ai.com/en-US). To check the artwork before placing it on the Canva page, open the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) and compare the decoded text with your original.
+
+After printing, repeat the check on paper with the free [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
 
 To embed the same scanning capabilities in another product, see the [QR code scanner SDK guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcode scanner SDK guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk).
 

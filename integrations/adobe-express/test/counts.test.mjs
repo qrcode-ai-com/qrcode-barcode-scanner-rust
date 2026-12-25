@@ -85,7 +85,7 @@ test('nothing in the panel scrolls but its page', () => {
   assert.doesNotMatch(read('index.html'), /style=|<textarea|<iframe/);
 });
 
-test('every reader gets six pages: of the region, else of the language, else in English', () => {
+test('every reader gets nine pages: of the region, else of the language, else in English', () => {
   for (const [input, expected] of [['fr-FR', 'fr-FR'], ['fr_CA', 'fr-CA'], ['fr-CH', 'fr-FR'], ['fr', 'fr-FR'],
     ['es-ES', 'es-ES'], ['es', 'es-ES'], ['es-AR', 'es-MX'], ['es-419', 'es-MX'], ['es-CL', 'es-MX'],
     ['en-US', 'en-US'], ['en-CA', 'en-US'], ['en-AU', 'en-GB'], ['en-AE', 'en-US'], ['de-AT', 'de-DE'], ['ar-EG', 'ar-AE'],
@@ -98,7 +98,8 @@ test('every reader gets six pages: of the region, else of the language, else in 
   const spoken = (tag) => tag.split('-')[0].replace(/^n[bn]$/, 'no');
   assert.deepEqual([...choices, ...languages].filter((tag) => spoken(pagesRegion(tag)) !== spoken(tag)), ['bn-IN', 'cy-GB', 'fil-PH', 'bn', 'cy', 'fil']);
   for (const [region, links] of Object.entries(regionalTools)) {
-    assert.equal(links.length, 6, region);
-    for (const [label, url] of links) assert.ok(label.trim() && url.startsWith(`https://qrcode-ai.com/${region}/`), url);
+    assert.equal(links.length, 9, region);
+    assert.equal(new Set(links.map(([, url]) => url)).size, 9, region);
+    for (const [label, url] of links) assert.ok(label.trim() && `${url}/`.startsWith(`https://qrcode-ai.com/${region}/`), url);
   }
 });

@@ -1,0 +1,67 @@
+{
+ "scanner": "qrscan 0.14.1",
+ "program": "19d0e0ad82a311e936d47861428ac38a649d29e1a1b349a86c95e1fd3bd05446",
+ "pictures": {
+  "moved": {
+   "photograph": "concert.jpg",
+   "photograph_sha256": "f1850d0a754e6650e1863ad6a87b213b81967a2bb29cb7e197c7a384b286d2f9",
+   "sha256": "1cdf8cb83b9791df3872261fc56db2f6fccdee5672dd0ca8a261a344f13bded6",
+   "strength": 2.4,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/pt-BR/leitor-qr-code"
+    ]
+   ]
+  },
+  "far": {
+   "photograph": "museum.jpg",
+   "photograph_sha256": "899747c43d7a8908a40e10a6cad07df6d9517264cfc3f7264f0f4bfa1e5aa2ae",
+   "sha256": "de4f8550fb6436bb9fa6b42f3e6af05b65247e9c4320527fb242947134622c4c",
+   "strength": 1.0,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras"
+    ]
+   ]
+  },
+  "reflection": {
+   "photograph": "cafe.jpg",
+   "photograph_sha256": "0125c91b9bc087ad53ec4aff5daabc43caf2cbb344afd3686ea26f63e8fec275",
+   "sha256": "04b34ed6740e061845ce503c306e20abb77abbcf3d57d253be22b0edef000347",
+   "strength": 0.2,
+   "before": [],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/pt-BR"
+    ]
+   ]
+  },
+  "covered": {
+   "photograph": "parcel.jpg",
+   "photograph_sha256": "c51178bcdd2661976870f43d5ddd303459e2e1e8e459f5155d18623320eda05a",
+   "sha256": "b6bbdfb67d05025f439f9aca0b08ef9cd45ea93cb676b536f7c2e34fc2b04d8e",
+   "strength": 0.12,
+   "before": [
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ],
+   "after": [
+    [
+     "qr_code",
+     "https://qrcode-ai.com/pt-BR"
+    ],
+    [
+     "code128",
+     "STOCK-4827"
+    ]
+   ]
+  }
+ }
+}

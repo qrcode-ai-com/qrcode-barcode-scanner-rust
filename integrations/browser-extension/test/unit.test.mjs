@@ -15,12 +15,12 @@ import {
 } from '../scripts/build.mjs';
 import { expectedFiles, inspectStore } from '../scripts/inspect.mjs';
 import {
-  LIMITS, OWN_LINKS, TEN_LINKS, amoMetadata, chromiumListings, firefoxListings,
+  LIMITS, amoMetadata, chromiumListings, firefoxListings, firefoxPages, ninePages,
   firefoxReviewerNotes, listingTexts,
 } from '../scripts/listing.mjs';
 import {
   CSP, GECKO_ID, ICON_SIZES, NAME, OPTIONAL_HOST_PERMISSIONS, PERMISSIONS, TARGETS, localesFor,
-  manifestFor,
+  manifestFor, storeLanguages,
 } from '../scripts/manifest.mjs';
 import { kindLabel } from '../src/i18n.js';
 import { asShown, jpegOrientation, outline, shapes } from '../src/picture.js';
@@ -210,7 +210,7 @@ test('every format the engine reads has its name, in the page and in the store t
   const { symbologies } = engine.capabilities();
   assert.equal(symbologies.length, 20);
   const { long } = listingTexts();
-  assert.match(long, new RegExp(`It reads ${symbologies.length} formats: `));
+  assert.match(long, new RegExp(`^- ${symbologies.length} formats: `, 'm'));
   const listed = /formats: (.*)\.$/m.exec(long)[1].split(/, | and /);
   assert.deepEqual(listed.sort(), symbologies.map(symbologyName).sort());
 });
@@ -382,11 +382,13 @@ test('every manifest asks for its short list of permissions and no site at insta
   assert.equal(CSP, "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'");
 });
 
-test('Chrome and Edge leave out the languages they refuse; Firefox and Safari take all', () => {
-  assert.equal(localesFor('chrome', CODES).length, 55);
+test('Chrome and Edge leave out the languages they never open; Firefox and Safari take all', () => {
+  assert.equal(localesFor('chrome', CODES).length, 57);
   assert.deepEqual(localesFor('edge', CODES), localesFor('chrome', CODES));
   assert.deepEqual(CODES.filter((code) => !localesFor('chrome', CODES).includes(code)),
-    ['af', 'is', 'nb', 'zh_HK']);
+    ['is', 'zh_HK']);
+  // Chrome 149 in Norwegian reads _locales/nb and shows English without it.
+  assert.ok(['nb', 'no'].every((code) => localesFor('chrome', CODES).includes(code)));
   assert.deepEqual(localesFor('firefox', CODES), CODES);
   assert.deepEqual(localesFor('safari', CODES), CODES);
 });
@@ -471,12 +473,32 @@ test('the committed store images have the sizes the stores take', repositoryOnly
     'screenshot-4-report-1280x800.png': [1280, 800],
   };
   const folder = join(HERE, 'listing', 'images');
-  assert.deepEqual(readdirSync(folder).sort(), Object.keys(sizes));
-  for (const [name, [width, height]] of Object.entries(sizes)) {
-    const png = readFileSync(join(folder, name));
-    assert.deepEqual([...png.subarray(0, 8)], [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A],
-      name);
-    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [width, height], name);
+  const entries = readdirSync(folder).sort();
+  assert.deepEqual(entries.filter((name) => name.includes('.')), Object.keys(sizes));
+  const size = (path, name) => {
+    const bytes = readFileSync(path);
+    if (name.endsWith('.png')) {
+      assert.deepEqual([...bytes.subarray(0, 8)],
+        [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A], name);
+      return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+    }
+    assert.equal(bytes.toString('latin1', 0, 4) + bytes.toString('latin1', 8, 12), 'RIFFWEBP', name);
+    const kind = bytes.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1];
+    assert.equal(kind, 'VP8 ', name);
+    return [bytes.readUInt16LE(26) & 0x3FFF, bytes.readUInt16LE(28) & 0x3FFF];
+  };
+  for (const [name, expected] of Object.entries(sizes)) {
+    assert.deepEqual(size(join(folder, name), name), expected, name);
+  }
+  // The popup and the report of each other language, shown by the translated pages.
+  for (const language of entries.filter((name) => !name.includes('.'))) {
+    const pictures = readdirSync(join(folder, language)).sort();
+    assert.deepEqual(pictures.map((name) => name.replace(/\.(png|webp)$/, '')),
+      ['screenshot-2-popup-1280x800', 'screenshot-4-report-1280x800'], language);
+    for (const name of pictures) {
+      assert.deepEqual(size(join(folder, language, name), name), [1280, 800], `${language}/${name}`);
+    }
   }
 });
 
@@ -687,8 +709,9 @@ test('the English texts fit their fields and carry their pages in sentences', ()
   assert.equal(texts.name, NAME);
   assert.equal(texts.short, catalogs.en.extensionDescription.message);
   assert.ok(texts.long.length >= LIMITS.longMin && texts.long.length <= LIMITS.longMax);
-  for (const [text, pages] of [[texts.long, OWN_LINKS], [texts.firefoxDescription, TEN_LINKS]]) {
-    assert.deepEqual(siteLinks(text).sort(), [...pages].sort());
+  for (const [text, pages] of [[texts.long, ninePages('en-US')],
+    [texts.firefoxDescription, firefoxPages('en-US')]]) {
+    assert.deepEqual(siteLinks(text), readable(pages));
     for (const link of pages) {
       const sentence = text.split('\n').find((line) => new RegExp(`${link}(?=[),. ]|$)`).test(line));
       assert.ok(sentence && sentence.split(' ').length > 12, `${link} is in a sentence`);
@@ -703,15 +726,18 @@ test('the English texts fit their fields and carry their pages in sentences', ()
     own.dependencies['@qrcode-ai-com/qrcode-barcode-scanner-wasm']}: `));
 });
 
-const siteLinks = (text) => [...text.matchAll(/https:\/\/qrcode-ai\.com\/[^\s)]+/g)]
-  .map(([link]) => link.replace(/[.,]$/, ''));
+// The pages of qrcode-ai.com a text gives, once each. The texts of Chrome and Edge show the addresses
+// as written, so theirs are readable (créer-qr-code), and those of Firefox are encoded links.
+const readable = (links) => [...new Set(links.map((link) => decodeURI(link)))].sort();
+const siteLinks = (text) => readable([...text.matchAll(/https:\/\/qrcode-ai\.com\/[^\s)、。，]+/g)]
+  .map(([link]) => link.replace(/[.,;:]$/, '')));
 
 test('each Chrome and Edge text names its own browser and links pages in its own language',
   repositoryOnly, () => {
   const texts = listingTexts();
   for (const target of ['chrome', 'edge']) {
     const listings = chromiumListings(texts, target);
-    assert.deepEqual(Object.keys(listings).sort(), localesFor(target, CODES));
+    assert.deepEqual(Object.keys(listings).sort(), storeLanguages(CODES));
     for (const [code, entry] of Object.entries(listings)) {
       const label = `${target} ${code}`;
       assert.ok(entry.description.length >= LIMITS.longMin
@@ -720,17 +746,27 @@ test('each Chrome and Edge text names its own browser and links pages in its own
       assert.doesNotMatch(entry.description,
         target === 'edge' ? /chrome|firefox|safari/i : /\bedge\b|firefox|safari/i, label);
       const links = siteLinks(entry.description);
-      if (code === 'en' || code === 'en_US') continue;
       if (!entry.region) {
         // No page in this language: the English one, in a sentence that says it is in English.
         assert.deepEqual(links, [routes['en-US'].QR_SCAN], label);
         continue;
       }
-      // The same scanner online. The store refuses what does not concern the extension.
-      assert.deepEqual(links, [routes[entry.region].QR_SCAN, routes[entry.region].BAR_SCAN], label);
+      assert.deepEqual(links, readable(ninePages(entry.region)), label);
     }
   }
   assert.throws(() => chromiumListings(texts, 'firefox'), /no Chromium store/);
+});
+
+test('the search terms of Edge fit its form and add words the name lacks', repositoryOnly, () => {
+  const terms = JSON.parse(readFileSync(join(HERE, 'listing', 'edge-search-terms.json'), 'utf8'));
+  for (const [code, list] of Object.entries(terms)) {
+    assert.ok(Object.hasOwn(catalogs, code), code);
+    assert.ok(list.length <= 7 && new Set(list).size === list.length, code);
+    assert.ok(list.every((term) => term.length <= 30), code);
+    assert.ok(list.join(' ').split(' ').length <= 21, code);
+    const name = catalogs[code].extensionName.message.toLowerCase();
+    for (const term of list) assert.ok(!name.includes(term.toLowerCase()), `${code}: ${term}`);
+  }
 });
 
 test('each Firefox language has a caption for each screenshot', repositoryOnly, () => {
@@ -743,6 +779,12 @@ test('each Firefox language has a caption for each screenshot', repositoryOnly, 
     assert.deepEqual(quoted(lines[2]), [catalogs[catalogOf(language)].scanMenu.message], language);
   }
 });
+
+// The region of the site for a language of Firefox Add-ons that has pages there.
+const regionOf = (language) => ({ 'en-US': 'en-US', 'en-CA': 'en-GB', 'es-AR': 'es-MX', 'es-CL': 'es-MX',
+  'nb-NO': 'no-NO', 'nn-NO': 'no-NO' })[language]
+  ?? Object.keys(routes).find((region) => region === language)
+  ?? Object.keys(routes).find((region) => region.split('-')[0] === language);
 
 test('the Firefox metadata holds every language and both licenses', () => {
   const texts = listingTexts();
@@ -765,7 +807,6 @@ test('the Firefox metadata holds every language and both licenses', () => {
     }
     assert.equal(metadata.version.release_notes[language], entry.release_notes);
     const links = siteLinks(entry.description);
-    if (language === 'en-US') continue;
     if (['dsb', 'hsb', 'kab'].includes(language)) {
       assert.deepEqual(links, [], language);
       continue;
@@ -775,22 +816,15 @@ test('the Firefox metadata holds every language and both licenses', () => {
       assert.deepEqual(links, [routes['en-US'].QR_SCAN], language);
       continue;
     }
-    // The others have eight links, each in the text's language: the two scanners, their phone
-    // apps, the two generators and the two codes of the first picture. The two guides exist in
-    // English only, so only the English texts add them.
-    const english = language.startsWith('en-');
-    assert.equal(new Set(links).size, english ? 10 : 8, language);
-    assert.equal(links.length, english ? 10 : 8, language);
-    for (const link of links) {
-      if (english && OWN_LINKS.includes(link)) continue;
-      const region = link.split('/')[3];
-      // The site publishes Norwegian as no-NO, in Bokmål; the Nynorsk text says so.
-      assert.equal(region.split('-')[0], language.split('-')[0].replace(/^n[bn]$/, 'no'), link);
-      assert.ok(Object.values(routes[region]).includes(link.replace(/\/app$/, '')), link);
-    }
-    // Every text says how to scan in three steps and what the reader gets in six points.
+    // The others give the nine pages in their own language, and how to make the two codes of the
+    // first picture. The site publishes Norwegian in Bokmål; the Nynorsk text says so. It has one
+    // region for the Spanish of Latin America, and the British pages serve the other English ones.
+    const region = regionOf(language);
+    assert.deepEqual(links, readable(firefoxPages(region)), language);
+    // Every text says how to scan in three steps, what for in three points and what the reader gets
+    // in six.
     assert.equal(entry.description.match(/^\d\. /gm)?.length, 3, language);
-    assert.equal(entry.description.match(/^- /gm)?.length, 6, language);
+    assert.equal(entry.description.match(/^- /gm)?.length, 9, language);
   }
   // The public listing holds a homepage and a support page for each language: they stay.
   assert.equal(metadata.homepage, undefined);

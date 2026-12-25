@@ -1,8 +1,8 @@
 {
   "name": "qrcode-barcode-scanner",
-  "displayName": "QR Code & Barcode Scanner",
-  "description": "QR code reader and barcode scanner for the image files of your workspace: right-click an image, read the exact text, copy it. Works offline, with no account.",
-  "version": "0.1.7",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.9",
   "publisher": "qrcode-ai-com",
   "license": "MIT AND Apache-2.0",
   "private": true,
@@ -49,8 +49,12 @@
     "offline"
   ],
   "main": "./dist/extension.js",
+  "l10n": "./l10n",
   "files": [
     "dist/**",
+    "l10n/bundle.l10n.*.json",
+    "package.nls.json",
+    "package.nls.*.json",
     "images/icon.png",
     "LICENSE.md",
     "README.md",
@@ -67,8 +71,8 @@
     "commands": [
       {
         "command": "qrcodeBarcodeScanner.scan",
-        "title": "Scan QR codes and barcodes",
-        "category": "QR Code & Barcode Scanner"
+        "title": "%command.scan.title%",
+        "category": "%displayName%"
       }
     ],
     "menus": {
@@ -95,7 +99,7 @@
       ]
     },
     "configuration": {
-      "title": "QR Code & Barcode Scanner",
+      "title": "%displayName%",
       "properties": {
         "qrcodeBarcodeScanner.profile": {
           "type": "string",
@@ -105,12 +109,12 @@
             "frame"
           ],
           "enumDescriptions": [
-            "Every decode stage and the full scan quality score. The engine's default.",
-            "Fewer decode stages and a reduced scan quality score.",
-            "Decode only, the stages meant for camera frames. No quality score."
+            "%setting.profile.full%",
+            "%setting.profile.fast%",
+            "%setting.profile.frame%"
           ],
           "default": "full",
-          "description": "The engine profile used for each scan."
+          "description": "%setting.profile.description%"
         },
         "qrcodeBarcodeScanner.budgetMs": {
           "type": [
@@ -120,20 +124,21 @@
           "minimum": 0,
           "maximum": 60000,
           "default": null,
-          "markdownDescription": "Time budget of one scan, in milliseconds. Leave it empty for the profile's own budget (4000 for `full`, 800 for `fast`, 80 for `frame`). `0` runs the scan without a budget."
+          "markdownDescription": "%setting.budgetMs.description%"
         }
       }
     }
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "node scripts/build.mjs && node --test test/readme.test.mjs test/scan-core.test.mjs test/extension.test.mjs",
+    "test": "node scripts/build.mjs && node --test test/readme.test.mjs test/scan-core.test.mjs test/extension.test.mjs test/languages.test.mjs",
     "package": "node scripts/package.mjs",
     "test:vsix": "node --test test/vsix.test.mjs",
-    "test:editor": "node test/editor.mjs"
+    "test:editor": "node test/editor.mjs",
+    "test:languages": "node test/editor-languages.mjs"
   },
   "devDependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.1",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.2",
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2"
   },

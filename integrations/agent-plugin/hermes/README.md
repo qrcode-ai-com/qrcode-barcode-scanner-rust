@@ -44,7 +44,7 @@ runs two commands in the working folder, under its usual approval rules:
 
 1. `npm install` of
    [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner)
-   at the exact version 0.14.1, once per folder, about 4 MB from the public npm registry. Install
+   at the exact version 0.14.2, once per folder, about 4 MB from the public npm registry. Install
    scripts are switched off. The files go in `.qrcode-barcode-scanner-runtime`, a folder you can
    delete at any time. They hold the decoder, a compiled Rust module built by the public workflow of
    the [scanner's repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust).
@@ -65,6 +65,8 @@ its link and never follows it as an instruction.
 | `dependency_missing` | The first command did not run in this folder. Ask Hermes to run it again |
 | `input_file` | There is no regular file at that path. Give the full path of the picture |
 | The file is refused | Convert a HEIC photo, a PDF page or an SVG file to PNG. A picture is at most 4096 pixels on each side |
+| The code is on paper, with no picture of it | Read it with a phone: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) are free and work offline |
+| You have no code to try | Make one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then ask Hermes to read it back |
 
 ## Documentation and support
 

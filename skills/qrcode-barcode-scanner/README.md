@@ -77,7 +77,7 @@ one small Node.js program. You can run that program without an agent. In your
 project, with the folder where the skill was installed:
 
 ```sh
-npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.1
+npm install --prefix .qrcode-barcode-scanner-runtime --ignore-scripts --no-audit --no-fund --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.14.2
 curl -fsSLO --no-clobber https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 node .agents/skills/qrcode-barcode-scanner/scripts/scan.mjs --engine-root .qrcode-barcode-scanner-runtime --profile full --budget-ms 10000 -- market.jpg
 ```
@@ -99,7 +99,7 @@ SHA-256 of the same file on npm. A project that arrives with another
 takes less time, and `--profile frame` is for camera frames and gives no score. When
 `trace.budget_exhausted` is `true`, the 10 seconds of `--budget-ms 10000` ran out and a
 code may be missing: `0` removes the limit. The
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md)
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md)
 describes every field.
 
 <!-- qrcode-ai-readme-actions:v2 -->
@@ -201,9 +201,9 @@ private ways to write to us.
 
 ## License and maintainers
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of
-**SuperNovae Studio**. The skill 0.2.9 is under the [MIT License](LICENSE); ClawHub
-shows `MIT-0` in the header of its listings. The engine 0.14.1, installed
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
+**SuperNovae Studio**. The skill 0.2.10 is under the [MIT License](LICENSE); ClawHub
+shows `MIT-0` in the header of its listings. The engine 0.14.2, installed
 separately, is `MIT AND Apache-2.0` and ships its own license files and the GS1
 `NOTICE`. Older versions keep the license they were published with.
 

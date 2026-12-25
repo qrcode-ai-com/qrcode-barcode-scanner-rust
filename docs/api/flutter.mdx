@@ -29,13 +29,14 @@ In an existing Flutter project:
 flutter pub add qr_barcode_scanner
 ```
 
-<Frame caption="A real capture of the package's example app, taken on an Android emulator in November 2026">
-  <img className="block dark:hidden" src="/images/flutter-light.webp" width="1280" height="720" alt="The example app on an Android emulator beside the command that installs the package. Its scan found a QR code that scores 100 of 100 and the Code 128 STOCK-4827" loading="lazy" />
-  <img className="hidden dark:block" src="/images/flutter-dark.webp" width="1280" height="720" alt="The example app on an Android emulator beside the command that installs the package. Its scan found a QR code that scores 100 of 100 and the Code 128 STOCK-4827" loading="lazy" />
+<Frame caption="The photo that opens the example app, and the five codes the scanner finds in it">
+  <img className="block dark:hidden" src="/images/five-codes-light.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" loading="lazy" />
+  <img className="hidden dark:block" src="/images/five-codes-dark.webp" width="1280" height="660" alt="One picture of a market table and the five codes the scanner read in it: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode, each outlined where it was measured" loading="lazy" />
 </Frame>
 
-The example shows what your app receives: one entry for each code, the score of the first one, and whether the
-scan finished in its time.
+The [example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example)
+shows what your app receives: one entry for each code, the score of the first one, and whether the scan finished in
+its time.
 
 It needs Dart 3.9.2 or later and Flutter 3.35.3 or later, and it runs on Android
 and iOS. To build a source checkout instead, follow the
@@ -212,7 +213,7 @@ core there, it uses the package's dev profile, which the package optimizes
 (opt-level 3, no debug assertions, no LTO); up to 0.11.0 that profile is not
 optimized. A signed precompiled library is built with the release profile and
 serves debug builds too. The
-[README of 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/bindings/flutter/README.md#debug-builds-and-scan-time)
+[README of 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/bindings/flutter/README.md#debug-builds-and-scan-time)
 gives the dated CI timings of the mixed QR/Code 128 fixture with the dev
 profile. They are CI observations of source builds, not device performance.
 
@@ -227,3 +228,19 @@ The published package is `MIT AND Apache-2.0`: its `LICENSE` holds the [MIT Lice
 The 0.12 archives include the MIT License.
 Published `qr_barcode_scanner` 0.11.0 retains the license included in its archive; changing this source does not replace that release.
 Read the [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) for third-party notices and the source/archive distinction.
+
+## QR Code AI
+
+The guides show a scan in an app step by step, [for QR codes in
+Flutter](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter) and [for barcodes in
+Flutter](https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter). For the finished camera
+screen of a published app, look at the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) of [QR Code
+AI](https://qrcode-ai.com/en-US).
+
+Before you suspect your code, open the same picture in the online [QR code
+scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode
+scanner](https://qrcode-ai.com/en-US/barcode-scanner). A sample from the [QR code
+generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator) gives you a value you already know.

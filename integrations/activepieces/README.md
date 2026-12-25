@@ -70,7 +70,7 @@ The photo shows a market table with a QR code, a Data Matrix, an Aztec code, an 
   "count": 5,
   "complete": true,
   "profile": "fast",
-  "engine": "0.14.0",
+  "engine": "0.14.2",
   "file": { "name": "market.jpg", "extension": "jpg" }
 }
 ```
@@ -80,6 +80,8 @@ In a later step, `texts` is the list of values, for example for **Loop on Items*
 To test with your own value, make a [QR code from a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128) and compare the text the action returns with the text you typed. The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes Wi-Fi and contact codes, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes retail labels such as EAN-13.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -122,6 +124,10 @@ How do I read the QR codes and barcodes of an uploaded image in an Activepieces 
 - An image that holds the scanner more than 10 seconds past its budget fails the step with `[QRSCAN_TIMEOUT]`, and the next image is read as usual.
 - A broken file fails the step with a code such as `[QRS-001]`. Turn on **Continue on Failure** to let the flow go on.
 - The action never opens a decoded link. Check a value before a later step acts on it.
+
+## Languages
+
+The action and its settings follow the language of Activepieces: Arabic, Chinese (Simplified and Traditional), Dutch, French, German, Japanese, Portuguese and Spanish, besides English. Activepieces does not translate the name of a piece, the names of its output fields or its errors, so these stay in English. The output is the same in every language: `profile` is always `fast`, `frame` or `full`.
 
 ## Guides, and scanning without Activepieces
 
@@ -167,6 +173,8 @@ Delete the flows that use the piece first. On a plan that manages pieces, the **
 
 ## What changed
 
+- **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+- **0.1.6**: the action and its settings are in the languages of Activepieces. The values, the output and the engine 0.14.0 do not change.
 - **0.1.5**: engine 0.14.0. A scan has up to one minute by default instead of 0.8 seconds, so the first scan after a start also reads its barcode. The new `complete` output says whether the scan had the time to finish. The piece names its real lowest release, Activepieces 0.82.0.
 - **0.1.4**: engine 0.13.0. The report names the ISO/IEC 15424 identifier of each symbol and checks GS1 data against the GS1 Barcode Syntax Dictionary.
 - **0.1.3**: engine 0.12.3, faster on styled QR codes.
@@ -194,7 +202,7 @@ The scan code in `src/lib/scan-core.ts` is generated from `integrations/automati
 
 ## Licensing
 
-The piece's own source is under the MIT License. Its bundle holds the Activepieces framework, zod, nanoid and ipaddr.js (MIT) and deepmerge-ts (BSD-3-Clause), with their notices in `THIRD-PARTY-NOTICES.txt`. It installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.0 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. Read them before you distribute an Activepieces installation that includes it.
+The piece's own source is under the MIT License. Its bundle holds the Activepieces framework, zod, nanoid and ipaddr.js (MIT) and deepmerge-ts (BSD-3-Clause), with their notices in `THIRD-PARTY-NOTICES.txt`. It installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.2 as a separate package under `MIT AND Apache-2.0`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. Read them before you distribute an Activepieces installation that includes it.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

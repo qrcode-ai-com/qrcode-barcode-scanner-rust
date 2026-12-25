@@ -1,0 +1,157 @@
+<h1>Bar kod čitač i QR skener: instalacija</h1>
+<p class="lead">Ovaj bar kod čitač sa otvorenim kodom je i QR skener. Instalira se jednom komandom i besplatan
+je. Izaberite red za svoj računar, programski jezik ili alatku. Modul je svuda isti, a slike ostaju na vašem
+računaru, osim ako nije drugačije navedeno. Imate samo jedan kod i ne želite ništa da instalirate? Otvorite
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener">onlajn barkod skener</a> ili
+<a href="https://qrcode-ai.com/sr-RS/skener-qr-koda">onlajn QR skener</a>.</p>
+
+<h2 id="command-line">Komandna linija za macOS, Linux i Windows</h2>
+<p>Ovi paketi instaliraju komandu <code>qrscan</code>. Ona čita sliku i ispisuje izveštaj u JSON formatu sa
+formatom i tekstom svakog koda. Povezane strane su na engleskom.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew za macOS i Linux</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop za Windows</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey za Windows</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix i NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, iz AUR-a</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Paket za Debian i Ubuntu</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, iz COPR-a</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, za svaki noviji Linux</a>Učinite fajl izvršnim komandom <code>chmod +x</code>, pa ga pokrenite</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux za Android</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, iz izvornog koda</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, kao WebAssembly modul</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Paketi i kontrolni zbirovi za svaki sistem su na
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">strani sa
+izdanjima</a> (na engleskom).
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (na
+engleskom) prikazuje koju verziju trenutno nudi nekoliko navedenih repozitorijuma. Dva vodiča na srpskom
+objašnjavaju opcije: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/cli">čitanje QR kodova iz komandne
+linije</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/cli">čitanje bar-kodova iz komandne
+linije</a>.</p>
+
+<h3 id="first-scan">Isprobajte instalaciju na jednoj fotografiji</h3>
+<p>Fotografija koju preuzimate prikazuje paket sa dva koda na nalepnici. Kraj komande, sa alatkom
+<code>jq</code>, ostavlja samo format i tekst svakog koda.</p>
+<pre tabindex="0" aria-label="Komande koje čitaju fotografiju paketa i njihov rezultat"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>Fotografija koju preuzima prva komanda.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Slike kontejnera</h2>
+<p>Slika kontejnera pokreće <code>qrscan</code> na Linuxu AMD64 i ARM64 bez druge instalacije. Na sve tri
+adrese je ista slika, pa izaberite registar koji vaši serveri već koriste. Strane su na engleskom.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>Za prijem slika preko HTTP-a koristite
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">sliku
+sa HTTP servisom</a> (strana je na engleskom).
+<a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/docker">Vodič za Docker na srpskom</a> pokazuje kako da
+povežete folder i pročitate izveštaj.</p>
+
+<h2 id="libraries">Biblioteke za vaš program</h2>
+<p>Svaka biblioteka sadrži modul ili ga poziva na istom računaru, pa vaša aplikacija čita slike bez servera.
+Strane paketa su na engleskom.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript u pregledaču</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, sa JSR-a</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift za iOS i macOS</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin za Android, sa JitPacka</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# i .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Paketi za Go i PHP pozivaju komandu <code>qrscan</code>, zato prvo instalirajte nju. Veb-stranica može da
+učita paket za pregledač sa
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr-a</a>
+ili
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG-a</a>
+bez kompajliranja (na engleskom).</p>
+
+<h2 id="agents">AI agenti</h2>
+<p>Uz MCP server ili veštinu (skill) AI asistent čita kodove sa slika koje su na vašem računaru. Povezane
+strane su na engleskom.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP server</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Veština za sve programerske agente</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Veština, sa Tessla</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Ekstenzija za Gemini CLI</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Aplikacije, uređivači i automatizacija</h2>
+<p>Ove verzije se instaliraju iz prodavnice odgovarajuće alatke. <a href="/sr/#integrations">Početna
+strana</a> opisuje svaku od njih i pokazuje koje su još na proveri.</p>
+<ul>
+<li>Pregledač: <a href="https://addons.mozilla.org/sr/firefox/addon/qr-code-barcode-scanner/">ekstenzija za
+Firefox</a></li>
+<li>Sajt: <a href="https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">dodatak za WordPress</a>
+(opis na engleskom) i <a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">modul za
+Joomlu</a></li>
+<li>Uređivač ili sveska, na engleskom:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> i
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Automatizacija, na engleskom:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>AI slike, na engleskom:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">čvorovi za
+ComfyUI</a></li>
+</ul>
+
+<h2 id="try">Isprobajte pre instalacije</h2>
+<ul>
+<li>U pregledaču: <a {{demo}}>demo modula za čitanje</a>{{demo.note}} i njegov kod otvoren na
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitzu</a>
+(na engleskom)</li>
+<li>U svesci:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> ili
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(na engleskom)</li>
+<li>Na gotovoj strani:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (na engleskom)
+ili <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=sr" hreflang="sr">Streamlit</a></li>
+</ul>
+<p>Treba vam kod za probu? <a href="https://qrcode-ai.com/sr-RS/napravite-qr-kod">Napravite QR kod</a> ili
+<a href="https://qrcode-ai.com/sr-RS/generator-barkodova">napravite bar-kod</a>, sačuvajte uneti tekst i
+uporedite ga sa rezultatom. Za već odštampan kod postoje besplatne aplikacije za iPhone i Android:
+<a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/app">za QR kodove</a> i
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener/app">za bar-kodove</a>. Drugi vodiči prikazuju čitač u
+vašim alatkama, <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations">sa QR kodovima</a> i
+<a href="https://qrcode-ai.com/sr-RS/barkod-skener/integrations">sa bar-kodovima</a>.</p>
+
+<h2 id="problems">Ako instalacija ne uspe</h2>
+<ul>
+<li><strong>Komanda nije pronađena:</strong> otvorite novi terminal da bi se PATH ponovo učitao.</li>
+<li><strong>macOS blokira preuzetu arhivu:</strong> uporedite njen <span class="whole">SHA-256</span> sa
+vrednošću na strani sa izdanjima, pa u folderu pokrenite <code>xattr -d com.apple.quarantine qrscan</code>. Uz
+Homebrew to nije potrebno.</li>
+<li><strong>Termux ne nalazi paket:</strong> prvo pokrenite <code>pkg install tur-repo</code>.</li>
+<li><strong>Go ili PHP ne nalazi <code>qrscan</code>:</strong> instalirajte jedan od
+<a href="#command-line">paketa za komandnu liniju</a>.</li>
+<li><strong>Nije pronađen nijedan kod:</strong> isprobajte gornju fotografiju paketa, pa pročitajte
+<a href="/sr/skeniranje-qr-koda-sa-slike/#scan-tips">savete za skeniranje</a>.</li>
+</ul>
+<p>Za sve ostalo <a href="/sr/skeniranje-qr-koda-sa-slike/#issues">postavite pitanje ili prijavite
+problem</a>.</p>

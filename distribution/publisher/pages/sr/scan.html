@@ -1,0 +1,66 @@
+<h1>QR kod ne radi: uzroci i rešenja</h1>
+<p class="lead">Kada QR kod ne radi, uzrok je često jednostavan: mutna fotografija, odsjaj, zaklonjen ugao ili previše bleda štampa. Četiri probe pokazuju gde je problem, a uz svaki od osam uzroka piše šta treba promeniti.</p>
+
+<h2 id="tests">Četiri probe koje otkrivaju uzrok</h2>
+<ol>
+<li><strong>Skenirajte drugi kod istim telefonom.</strong> Ni on ne radi? Problem je u telefonu: obrišite objektiv i u podešavanjima dozvolite pristup kameri.</li>
+<li><strong>Skenirajte isti kod drugim telefonom.</strong> Radi? Kod je ispravan, proverite prvi telefon.</li>
+<li><strong>Rukom napravite senku na kodu.</strong> Sada se skenira? Smetao je odsjaj.</li>
+<li><strong>Pročitajte prikazani tekst, slovo po slovo.</strong> Vidite tekst, ali se stranica ne otvara? Kod je ispravan, ali link ne radi.</li>
+</ol>
+<p>Nemate drugi telefon pri ruci? Slikajte kod, pa <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda">skenirajte QR kod sa slike</a> ili <a href="https://qrcode-ai.com/sr-RS/barkod-skener">pročitajte bar-kod onlajn</a>, u svom pregledaču.</p>
+
+<h2 id="now">Pet uzroka koje možete odmah da otklonite</h2>
+<p>Svaka slika dva puta prikazuje istu fotografiju. Tamo gde je krstić, naš čitač ne nalazi QR kod. Tamo gde je kvačica, prikazuje njegov tekst.</p>
+<h3>Pomerila vam se ruka</h3>
+<figure class="sample">
+<img {{scan_moved}}>
+<figcaption><p>Držite telefon obema rukama i sačekajte sekundu da se slika izoštri. Ako je mračno, upalite svetlo.</p></figcaption>
+</figure>
+<h3>Telefon je predaleko</h3>
+<figure class="sample">
+<img {{scan_far}} loading="lazy">
+<figcaption><p>Priđite bliže dok kod ne zauzme otprilike pola ekrana. Ako ljudi moraju da se saginju da bi ga skenirali, kod je premali za to mesto.</p></figcaption>
+</figure>
+<h3>Odsjaj skriva deo koda</h3>
+<figure class="sample">
+<img {{scan_reflection}} loading="lazy">
+<figcaption><p>Pomerite se korak u stranu ili nagnite karticu. Za sledeću štampu izaberite mat papir.</p></figcaption>
+</figure>
+<h3>Preko koda je traka, prst ili prljavština</h3>
+<figure class="sample">
+<img {{scan_covered}} loading="lazy">
+<figcaption><p>Prvo oslobodite tri velika kvadrata u uglovima: po njima čitač prepoznaje QR kod. Bar-kod na ovoj nalepnici pročitan je na obe fotografije, jer se svaki kod čita zasebno.</p></figcaption>
+</figure>
+<h3>Površina je zakrivljena</h3>
+<p>Okrećite predmet dok ne vidite ceo kod ili poravnajte nalepnicu. Na limenci ili tubi štampajte bar-kod po dužini, a ne ukrug.</p>
+
+<h2 id="print">Tri uzroka koja treba otkloniti pre štampe</h2>
+<ul>
+<li><strong>Nema prazne ivice.</strong> Ostavite prazan prostor svuda oko koda. Okvir, tekst ili slika koji ga dodiruju mogu biti dovoljni da se kod ne skenira.</li>
+<li><strong>Previše bleda štampa.</strong> Koristite veoma tamnu boju na veoma svetloj pozadini.</li>
+<li><strong>Obrnute boje.</strong> Svetao kod na tamnoj pozadini neki uređaji čitaju, a neki ne. Držite se tamnih crta na svetloj pozadini, naročito na proizvodu.</li>
+</ul>
+<p>Odštampajte jedan primerak u konačnoj veličini i skenirajte ga sa dva telefona, na mestu gde će ga ljudi koristiti.</p>
+
+<h2 id="barcode">Bar-kod se ne skenira</h2>
+<p>Držite telefon tačno ispred njega, tako da se vide sve crte i malo beline sa obe strane. Ako je bar-kod odsečen na ivici ili mu neka crta nedostaje celom visinom, izgubio je deo svojih cifara.</p>
+<p>Ako i dalje ne radi, ukucajte cifre odštampane ispod njega. Kamera telefona često čita samo QR kodove: za proizvod koristite <a href="https://qrcode-ai.com/sr-RS/barkod-skener/app">aplikaciju koja čita bar-kodove</a>.</p>
+
+<h2 id="phone">Telefon neće da skenira QR kod</h2>
+<ul>
+<li><strong>Na iPhone-u.</strong> Otvorite aplikaciju Camera, ostanite u režimu Photo i dodirnite link na dnu ekrana. U panelu Control Center postoji i „Scan Code“, sa baterijskom lampom.</li>
+<li><strong>Na Androidu.</strong> Kamera se razlikuje od marke do marke. Ako ništa ne prikaže, probajte <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/app">aplikaciju koja čita QR kodove</a>.</li>
+<li><strong>Kod je na slici koju ste dobili.</strong> Otvorite sliku u <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda">onlajn čitaču QR kodova</a>. Ne morate da je štampate.</li>
+</ul>
+
+<h2 id="link">Kod se skenira, ali se stranica ne otvara</h2>
+<p>Kod je ispravan. Pogledajte adresu: greška u kucanju, obrisana stranica ili istekao link ne vide se na papiru. Ako je adresa vaša, popravite stranicu ili ponovo napravite kod. Ako ne poznajete sajt, ne otvarajte link.</p>
+
+<h2 id="again">Ponovo napravite kod i proverite ga</h2>
+<ul>
+<li>Počnite od čistog fajla: <a href="https://qrcode-ai.com/sr-RS/napravite-qr-kod">generator QR kodova</a> ili <a href="https://qrcode-ai.com/sr-RS/generator-barkodova">generator bar-kodova</a></li>
+<li>Pročitajte kod pre nego što ga odštampate: <a {{demo}}>demo našeg čitača</a> otvara vašu sliku u pregledaču i prikazuje svaki pronađeni tekst</li>
+<li>Čitajte kodove u svojim alatkama: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations">vodiči za QR kodove</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/integrations">vodiči za bar-kodove</a></li>
+</ul>
+<p>Ove strane su deo sajta <a href="https://qrcode-ai.com/sr-RS">QR Code AI</a>. <a href="/sr/skeniranje-qr-koda-sa-slike/">Strana za pomoć</a> objašnjava formate i poruke o greškama. <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/sr">Vodič sa slikama</a> pokazuje kako da pročitate kod sa fotografije.</p>

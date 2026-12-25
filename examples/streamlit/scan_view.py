@@ -1,21 +1,19 @@
 """What the Streamlit app shows for one image: the engine's report, each code in words, the marked image.
 
-Kept apart from the page so it can be read and tested without Streamlit.
+Kept apart from the page so it can be read and tested without Streamlit. The words come from the
+file of the page's language in texts/; the names below are the ones those files must hold.
 """
 import io
 import math
 import pathlib
+import re
 import urllib.request
 from typing import NamedTuple
 
 import qrcode_barcode_scanner as scanner
 from PIL import Image, ImageDraw, ImageFont, ImageOps, ImageStat
 
-PROFILES = {
-    "fast": "Fast: made for uploads, with a reduced quality score",
-    "frame": "Frame: made for camera frames, with no quality score",
-    "full": "Full: the deepest search and the full quality score",
-}
+PROFILES = ("fast", "frame", "full")
 MAX_BYTES = 8 * 1024 * 1024
 MAX_DIMENSION = 4096
 MAX_PIXELS = 16_000_000
@@ -25,14 +23,24 @@ MAX_BUDGET_MS = 60_000
 UPLOAD_BUDGET_MS = 10_000
 ASSETS = pathlib.Path(__file__).resolve().parents[2] / "docs" / "assets"
 ASSETS_URL = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/"
+# The languages whose words are on photos of their own, each in its folder of docs/assets/scenes: a
+# parcel, a concert poster, a menu card and a market table, and a museum panel for the first six. What a
+# language has no photo of, it shows in English, described in its language.
+MUSEUMS = frozenset({"de", "es", "fr", "it", "ja", "pt-br"})
+PHOTOS = MUSEUMS | {
+    "af", "ar", "bg", "ca", "cs", "da", "el", "fi", "he", "hi", "hu", "id", "is", "ko", "lt", "ms", "nb", "nl",
+    "pl", "ro", "ru", "sk", "sl", "sr", "sv", "ta", "th", "tr", "uk", "vi", "zh-cn", "zh-tw"}
 
 
 class Sample(NamedTuple):
     """One of the repository's pictures: NAME.jpg to scan, NAME-thumb.webp to choose it."""
     name: str
-    alt: str
-    holds: str
     folder: str = "scenes"
+    translated: frozenset[str] = frozenset()  # the languages that have it in their own folder
+
+    def place(self, language: str) -> str:
+        """The folder that holds the picture for a page in LANGUAGE."""
+        return f"{self.folder}/{language}" if language in self.translated else self.folder
 
     @property
     def file(self) -> str:
@@ -43,46 +51,21 @@ class Sample(NamedTuple):
         return f"{self.name}-thumb.webp"
 
 
-# label: the scene. Together they show five formats: QR Code, Code 128, EAN-13, Aztec, Data Matrix.
-# The last one holds no code, so a visitor also sees that answer.
-SAMPLES = {
-    "Parcel": Sample("parcel", "A yellow parcel of lemons with a QR code and a Code 128 barcode on its label",
-                     "A shipping label with two codes: a QR code and a Code 128 barcode."),
-    "Concert": Sample("concert", "A concert poster at night with a QR code for the tickets",
-                      "A poster with a dotted QR code, photographed at night."),
-    "Drink can": Sample("drink", "A can of blood orange soda with an EAN-13 barcode, among ice and fruit",
-                        "An EAN-13, the barcode on a retail product, on a curved can."),
-    "Café menu": Sample("cafe", "An orange menu card with a QR code on a café table, beside a cup of coffee",
-                        "A menu card with a QR code that holds a link."),
-    "Boarding": Sample("boarding", "A boarding pass with an Aztec code on a red passport cover",
-                       "An Aztec code, the format that many boarding passes carry."),
-    "Skincare": Sample("skincare", "A pink skincare box with a small GS1 Data Matrix, beside a tube and a jar",
-                       "A GS1 Data Matrix with a product number and a batch."),
-    "Museum": Sample("museum", "A museum wall label with a QR code that carries a logo in its centre",
-                     "A QR code with a logo over its centre. Error correction gives the covered part back."),
-    "Market": Sample("market", "A market table with five codes on tags, a price label and a receipt",
-                     "Five codes in five formats, read in one scan."),
-    "No code": Sample("coffee-without-code",
-                      "A flat white and a croissant on a sunny café table, with no code in the picture",
-                      "No code in this one: the scan ends and finds nothing.", "readme/objects"),
-}
+# Together they show five formats: QR Code, Code 128, EAN-13, Aztec, Data Matrix. The last one holds no
+# code, so a visitor also sees that answer.
+SAMPLES = {item.name: item for item in (
+    Sample("parcel", translated=PHOTOS), Sample("concert", translated=PHOTOS), Sample("drink"),
+    Sample("cafe", translated=PHOTOS), Sample("boarding"), Sample("skincare"), Sample("museum", translated=MUSEUMS),
+    Sample("market", translated=PHOTOS), Sample("coffee-without-code", "readme/objects"))}
 
+# The names that every language writes the same way. The file of a language names the others.
 FORMATS = {
-    "qr_code": "QR Code", "micro_qr_code": "Micro QR", "rectangular_micro_qr_code": "rMQR",
     "data_matrix": "Data Matrix", "aztec": "Aztec", "pdf417": "PDF417", "maxi_code": "MaxiCode",
-    "ean13": "EAN-13", "ean8": "EAN-8", "upc_a": "UPC-A", "upc_e": "UPC-E",
-    "code128": "Code 128", "code39": "Code 39", "code93": "Code 93", "codabar": "Codabar", "itf": "ITF",
-    "data_bar": "GS1 DataBar", "data_bar_limited": "GS1 DataBar Limited",
+    "upc_a": "UPC-A", "upc_e": "UPC-E", "code128": "Code 128", "code39": "Code 39", "code93": "Code 93",
+    "itf": "ITF", "data_bar": "GS1 DataBar", "data_bar_limited": "GS1 DataBar Limited",
     "data_bar_expanded": "GS1 DataBar Expanded", "telepen": "Telepen",
 }
-KINDS = {
-    "url": "Link", "wifi": "Wi-Fi network", "gs1": "Product data", "gs1_digital_link": "GS1 Digital Link",
-    "email": "Email", "sms": "Text message", "tel": "Phone number", "geo": "Place", "me_card": "Contact",
-    "v_card": "Contact", "v_event": "Event", "crypto": "Payment address", "text": "Text",
-}
-# The GS1 application identifiers a product label carries most often.
-GS1_NAMES = {"01": "Product number (GTIN)", "10": "Batch", "11": "Production date", "15": "Best before",
-             "17": "Expiry date", "21": "Serial number"}
+WIFI_FIELDS = ("ssid", "password", "security")
 
 
 def sample(file: str, folder: str = "scenes") -> bytes:
@@ -108,26 +91,35 @@ def scan(data: bytes, profile: str = "fast", budget_ms: int | None = None) -> di
 
 
 def rows(report: dict) -> list[dict]:
-    """One table row per code: its format, its text and its payload kind."""
-    return [{"Format": row["symbology"], "Text": row["content"]["text"],
-             "Kind": (row.get("payload") or {}).get("kind", "text")} for row in report["detections"]]
+    """One row per code: its format, its text and its payload kind, under the engine's names."""
+    return [{"format": row["symbology"], "text": row["content"]["text"],
+             "kind": (row.get("payload") or {}).get("kind", "text")} for row in report["detections"]]
 
 
-def title(row: dict) -> str:
-    """The format and the kind of content of one table row, in words: `QR Code · Link`."""
-    return f"{FORMATS.get(row['Format'], row['Format'])} · {KINDS.get(row['Kind'], 'Text')}"
+def names(row: dict, words: dict) -> tuple[str, str]:
+    """The format and the kind of content of one row, in WORDS, the texts of a language."""
+    return (words["formats"].get(row["format"]) or FORMATS.get(row["format"], row["format"]),
+            words["kinds"].get(row["kind"], words["kinds"]["text"]))
 
 
-def fields(detection: dict) -> list[tuple[str, str]]:
+def fields(detection: dict, words: dict) -> list[tuple[str, str]]:
     """The fields the engine decoded from a Wi-Fi or a GS1 payload; [] for the others."""
     payload = detection.get("payload") or {}
     if payload.get("kind") == "wifi":
-        named = (("Network", "ssid"), ("Password", "password"), ("Security", "security"))
-        return [(label, str(payload[key])) for label, key in named if payload.get(key)]
+        return [(words["fields"][key], str(payload[key])) for key in WIFI_FIELDS if payload.get(key)]
     if payload.get("kind") == "gs1":
-        return [(GS1_NAMES.get(element["ai"], f"GS1 ({element['ai']})"), element["value"])
+        # The texts name the application identifiers a product label carries most often.
+        return [(words["fields"].get(element["ai"], f"GS1 ({element['ai']})"), element["value"])
                 for element in payload.get("elements") or []]
     return []
+
+
+def refusal(error: ValueError) -> tuple[str, str]:
+    """Why an image was refused, as the key of its text, and the engine's code, such as QRS-001."""
+    found = re.search(r"QRS-\d{3}", str(error))
+    code = found[0] if found else ""
+    return {"QRS-001": "error_no_image", "QRS-002": "error_dimensions", "QRS-003": "error_dimensions"}.get(
+        code, "error_other"), code
 
 
 # --- the marks -----------------------------------------------------------------------------------
@@ -155,15 +147,22 @@ def _stroke(draw: ImageDraw.ImageDraw, points: list, width: float) -> None:
             draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=colour(x))
 
 
-def _tag_places(points: list, edge: float, size: tuple[int, int]) -> list[tuple[float, float]]:
-    """Where the number of a mark may go: outside a corner of an outline, or at an end of a line."""
+def _tag_places(points: list, edge: float, size: tuple[int, int], away: float) -> list[tuple[float, float]]:
+    """Where the number of a mark may go: outside a corner of an outline, or AWAY from an end of a line."""
     if len(points) == 5:
         cx, cy = sum(x for x, _ in points[:4]) / 4, sum(y for _, y in points[:4]) / 4
         places = [(x + math.copysign(edge * 0.9, x - cx), y + math.copysign(edge * 0.9, y - cy)) for x, y in points[:4]]
     else:
         (ax, ay), (bx, by) = sorted(points)[0], sorted(points)[-1]
-        places = [(ax - edge * 0.9, ay), (bx + edge * 0.9, by)]
+        places = [(ax - edge * away, ay), (bx + edge * away, by)]
     return [(min(max(x, edge), size[0] - edge), min(max(y, edge), size[1] - edge)) for x, y in places]
+
+
+def _covers(place: tuple[float, float], edge: float, boxes: list) -> bool:
+    """Whether a number placed there would lie on one of the boxes, each (left, top, right, bottom)."""
+    x, y = place
+    return any(x - edge < right and x + edge > left and y - edge < bottom and y + edge > top
+               for left, top, right, bottom in boxes)
 
 
 def _detail(image: Image.Image, place: tuple[float, float], edge: float) -> float:
@@ -185,8 +184,8 @@ def marked(data: bytes, report: dict) -> bytes:
     if scale < 1:
         image = image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
     unit = max(2.0, min(image.size) / 140)
-    # The numbers sit outside the codes: a small image gets a white border to hold them.
-    border = round(unit * 9) if min(image.size) < 700 else 0
+    # The numbers sit outside the codes: a small image that has one gets a white border to hold them.
+    border = round(unit * 9) if report["detections"] and min(image.size) < 700 else 0
     if border:
         image = ImageOps.expand(image, border, "white")
     zoom = 2  # drawn at twice the size, then reduced: smooth edges
@@ -195,23 +194,35 @@ def marked(data: bytes, report: dict) -> bytes:
     font = ImageFont.load_default(size=unit * 5 * zoom)
     half = unit * 4 * zoom
     edge = half * 1.2  # half the side of a number with its white casing
-    tags = []
+    found = []
     for number, row in enumerate(report["detections"], 1):
         for occurrence in row.get("occurrences") or []:
             points = [((point["x"] * scale + border) * zoom, (point["y"] * scale + border) * zoom)
                       for point in occurrence["geometry"].get("points") or []]
-            if len(points) < 2:
-                continue
-            if occurrence["geometry"]["kind"] == "quad" and len(points) == 4:
-                cx, cy = sum(x for x, _ in points) / 4, sum(y for _, y in points) / 4
-                points = [(x + math.copysign(unit * 1.6 * zoom, x - cx), y + math.copysign(unit * 1.6 * zoom, y - cy))
-                          for x, y in points]
-                points.append(points[0])
-            _stroke(draw, points, unit * zoom)
-            places = _tag_places(points, edge, canvas.size)
-            free = [(x, y) for x, y in places
-                    if all(max(abs(x - other_x), abs(y - other_y)) > 2 * edge for _, other_x, other_y in tags)]
-            tags.append((number, *min(free or places, key=lambda place: _detail(canvas, place, edge))))
+            if len(points) >= 2:
+                found.append((number, occurrence["geometry"]["kind"], points))
+    room = unit * 2.6 * zoom  # what an outline and its casing take around a code
+    boxes = [(min(x for x, _ in points) - room, min(y for _, y in points) - room,
+              max(x for x, _ in points) + room, max(y for _, y in points) + room) for _, _, points in found]
+    tags = []
+    for at, (number, kind, points) in enumerate(found):
+        line = kind != "quad" or len(points) != 4
+        if not line:
+            cx, cy = sum(x for x, _ in points) / 4, sum(y for _, y in points) / 4
+            points = [(x + math.copysign(unit * 1.6 * zoom, x - cx), y + math.copysign(unit * 1.6 * zoom, y - cy))
+                      for x, y in points]
+            points.append(points[0])
+        _stroke(draw, points, unit * zoom)
+        taken = [(x - edge, y - edge, x + edge, y + edge) for _, x, y in tags]
+        taken += [box for other, box in enumerate(boxes) if other != at or line]
+        # A barcode is read with the empty margin beside its last bar: its number leaves that margin free,
+        # or comes closer when another code stands there.
+        for away in (2.7, 1.6):
+            places = _tag_places(points, edge, canvas.size, away)
+            free = [place for place in places if not _covers(place, edge, taken)]
+            if free:
+                break
+        tags.append((number, *min(free or places, key=lambda place: _detail(canvas, place, edge))))
     for number, x, y in tags:
         draw.rounded_rectangle((x - edge, y - edge, x + edge, y + edge), half * 0.6, "white")
         draw.rounded_rectangle((x - half, y - half, x + half, y + half), half * 0.45, (91, 43, 255))

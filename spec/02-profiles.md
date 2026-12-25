@@ -11,14 +11,17 @@
 | S3 enhance (otsu·invert·stretch·RGB) | ✓ | ✓ | — |
 | S4 deep (15 rungs + grid) | ✓ | — | — |
 | S5 rescue (errors-and-erasures) | ✓ | ✓¹ | ✓¹ |
+| Small copy (≤224px, QR family, last: 07-pipeline.md property 9) | ✓ | ✓ | ✓ |
 | Scoring depth | Full (5 cells/axis) | Reduced (2 cells/axis) | Off (`score: null`) |
 | Alpha placement envelope (01-report § Alpha) | ✓ | — | — |
 
 Format coverage per stage: S1-S3 decode ALL symbologies; S4 (the
 QR-calibrated deep rungs) and S5 restrict to the QR family — paying the
 1D/PDF417/DataMatrix detectors on 17 recovery rungs would starve the
-budget for nothing. The `formats` option narrows every stage to the
-symbologies a host names (§ Formats).
+budget for nothing. The small copy is read for the QR family alone too: a
+linear number that only so small a copy gives is too often wrong. The
+`formats` option narrows every stage to the symbologies a host names
+(§ Formats).
 
 ¹ S5 runs on EVERY profile whenever a rescue candidate was collected, the
 ladder came up empty and budget remains — `fast` collects candidates from
@@ -39,8 +42,14 @@ reading "NO" on valid product output is the documented trap.
   scoring and the envelope share that deadline. Decoding and normalizing
   the image are bounded by the input limits (§ Anti-DoS limits), not by
   the budget.
-- Granularity is the ATTEMPT/CELL: an in-flight engine call is not
-  interruptible (which is why engine inputs are size-capped — see Limits).
+- Granularity is the ATTEMPT/CELL, and inside one the REGION. The general
+  engine reads an attempt's image, then the regions beside each code it
+  found, and is asked before each: it stops once the scan is cancelled
+  and, past the deadline, once it has read 16,777,216 pixels, four
+  pictures of 2,048 by 2,048. The attempt keeps the codes read until then.
+  One reading of a region is not interruptible (which is why engine inputs
+  are size-capped — see Limits), nor is the search for QR Code grids
+  (bounded, below).
 - Override per call: Rust `ScanProfile::Custom(config)` ·
   CLI `--budget-ms` · Node `budgetMs` ·
   WASM `budget_ms` (positional arg #5 of `scan_image`, #5 of `scan_frame`) ·
@@ -59,7 +68,8 @@ reading "NO" on valid product output is the documented trap.
   stage (including a stage the walk continues to because every QR Code
   read so far only signals an ECI it could not locate — 07-pipeline.md
   property 2), the opposite-background walk, a rescue candidate, a score
-  calibration step or stress cell, a knee bisection, an envelope probe.
+  calibration step or stress cell, a knee bisection, an envelope probe, a
+  region of an attempt's image past what is read whatever the time (above).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
   - `false` = **FINAL**: the report equals the unbounded report for the
@@ -78,17 +88,33 @@ reading "NO" on valid product output is the documented trap.
   partial (they never set `trace.budget_exhausted`): re-deriving the grids
   `rqrr` decoded (at most 2 orientations each) or detected without
   decoding (at most 4 per attempt, and once more at the end of the walk),
-  the re-read (at most 16 per scan, the margin re-read among them: versions
-  1 and 2 only, at most 12 format probes) — 07-pipeline.md property 6 —
-  the confirmation decode of a read the acceptance holds for
-  confirmation (at most one per content and four per walk, 07-pipeline.md
-  § Acceptance), and the second lines of a linear read (at most six
+  the re-read (at most 16 per scan, those of a small copy's reads apart, the
+  margin re-read among them: versions 1 and 2 only, at most 12 format
+  probes) — 07-pipeline.md property 6 —
+  the search of an attempt's image for QR Code grids (at most 256 pixels
+  looked at for each pixel of the image while three finder patterns are
+  tried together, counted and not timed, so the same image gives the same
+  grids on every machine; past it the grids found so far are kept and the
+  other engine reads the same image: a sheet of 361 codes takes 174, a page
+  covered with patterns that belong to no code reaches it; beside one
+  pattern the 65,536 most even pairs of others are kept and tried, where a
+  sheet of 361 codes has 11,254 at most, which bounds the memory of the
+  search as well), the confirmation
+  decode of a read the acceptance holds for
+  confirmation (at most one per content and four per walk, which read
+  167,772,160 pixels between them, each its whole image at least, counted
+  and not timed, 07-pipeline.md § Acceptance: the count ends the case that
+  nothing else would end and is no promise of time), and the second lines
+  of a linear read (at most six
   decodes of its symbology alone per read, each over a strip of at most 32
   rows of the attempt's image and ended at its first matching read; in one
   pass over an image, of at most eight refused contents of a symbology,
   a short one up to three times), and the rows read past a refused linear
   read (the 32nd one of a pass over an image ends them, 07-pipeline.md
-  § Acceptance rule 3). The end-of-walk pass may run after the deadline (at most
+  § Acceptance rule 3), and the small copy that a walk
+  without a matrix code reads last (at most 262,144 pixels, the regions
+  beside a code included, counted and not timed, 07-pipeline.md property 9).
+  The end-of-walk pass may run after the deadline (at most
   4 error corrections, no sampling) so that a refusal stays a refusal;
   cancellation is checked before it, before every confirmation decode and
   before every second line.
@@ -110,8 +136,8 @@ A scan looks for every symbology its build reads (01-report.md
 reader of another symbology runs in any stage, and a stage that exists for
 the others is not planned (07-pipeline.md property 2): the
 native-resolution completion for non-QR symbologies when every listed one
-is in the QR family, S4 when none is. Every profile takes the option, and
-its default is no restriction.
+is in the QR family, S4 and the small copy when none is. Every profile
+takes the option, and its default is no restriction.
 
 - **Values**: the wire names of `Symbology`, the ones a report uses —
   `qr_code` · `micro_qr_code` · `rectangular_micro_qr_code` ·
@@ -234,7 +260,7 @@ for every surface (`RetailMode::from_name`).
 | `max_dimension` (px per side) | 10 000 | Rust `Limits` · Node `maxDimension` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_dimension` |
 | `max_pixels` (total) | 64 000 000 | Rust `Limits` · Node `maxPixels` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_pixels` |
 | `max_engine_side` (internal) | 2 048 | Rust `ScanConfig` only — engines NEVER see larger |
-| decoder allocation cap | `max_pixels × 8` bytes | automatic (decompression-bomb guard) |
+| decoder allocation cap | 8 bytes × the pixels the file states, + 3 × the file + 1 MiB | automatic (decompression-bomb guard) |
 | detections per report | 16 | fixed |
 | rescue candidates per scan | 4 | fixed |
 
@@ -247,6 +273,21 @@ Server guidance: lower `maxDimension`/`maxPixels` for untrusted uploads
 its default: `max_dimension: 0` and `max_pixels: 0` are refused with
 `QRS-006` before the input is read (§ Option domains). Leave a cap unset to
 keep its default.
+
+A file is opened in two readings. The first asks its size, and its decoder
+may hold three times the file and 1 MiB: a small file cannot unfold past
+that before the limits are asked. A PNG colour profile that would is passed
+over, and the picture opens without it. The second reads the pixels under
+the cap above: a GIF frame that takes more, larger than its page, is
+refused (`QRS-001`). So is a WebP whose picture says another size than the
+page or the frame that holds it, or comes after 1,024 other chunks, before
+the picture is read, and a PNG whose palette ends inside a colour. A
+decoder that panics refuses its picture the same way, and the panic does not
+reach the caller; a build whose panics abort, WebAssembly among them, stops
+there, for a decoder as for an engine (07-pipeline.md property 4). In all,
+the copies the scanner makes included, an opening holds up to 12 bytes a
+pixel, for four channels of 16 bits (10 for four channels of 8 bits), and up
+to 16 MiB more for a WebP: 768 MB at the default limits, 192 MB at 16M.
 
 ## Option domains (validated BEFORE the input)
 
@@ -305,7 +346,8 @@ with a code: the core parses them for every surface (`QRS-006`, § Formats,
 
 ## Cancellation
 
-- Rust: `scan_cancellable(&CancelToken)` — checked between attempts/cells.
+- Rust: `scan_cancellable(&CancelToken)` — checked between attempts/cells,
+  and between the regions one of them reads (§ Budget semantics).
 - Node: `AbortSignal` rejects QUEUED tasks only; a RUNNING scan is not
   interrupted (in-flight cancel is NOT wired — by design at ≤4 s budgets):
   once its image is decoded, the budget stops its planned work at attempt

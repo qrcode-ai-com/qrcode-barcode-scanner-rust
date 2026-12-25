@@ -10,12 +10,12 @@
   },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node --test piece.test.mjs",
-    "test:built": "node --test piece.test.mjs"
+    "test": "node build.mjs && node --test piece.test.mjs languages.test.mjs",
+    "test:built": "node --test piece.test.mjs languages.test.mjs"
   },
   "devDependencies": {
     "@activepieces/pieces-framework": "0.32.0",
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.2",
     "@types/node": "22.19.1",
     "deepmerge-ts": "8.0.2",
     "esbuild": "0.28.1",

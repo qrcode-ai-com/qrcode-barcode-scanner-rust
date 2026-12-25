@@ -8,3 +8,13 @@ body:not([data-theme="dark"]) .only-dark-scan { display: none; }
   body[data-theme="auto"] .only-light-scan { display: none; }
   body[data-theme="auto"] .only-dark-scan { display: inline; }
 }
+
+/* The seven languages of the page, above its title. */
+.languages ul { display: flex; flex-wrap: wrap; gap: .1rem .9rem; margin: .5rem 0 1rem; padding: 0; list-style: none; font-size: .875rem; }
+.languages li { margin: 0; }
+.languages a { display: inline-block; padding: .2rem 0; text-decoration: none; }
+.languages a:hover { text-decoration: underline; }
+.languages b { display: inline-block; padding: .2rem 0; color: var(--color-foreground-primary); }
+
+/* A Japanese title breaks between words, in the browsers that find them. */
+:is(h1, h2, h3):lang(ja) { word-break: auto-phrase; }

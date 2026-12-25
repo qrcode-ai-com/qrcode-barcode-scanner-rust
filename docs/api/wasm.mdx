@@ -5,7 +5,7 @@ description: "Read QR codes and barcodes in a web page with WebAssembly, from an
 ---
 
 <Note>
-[`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.1](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.1)
+[`@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.2](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.14.2)
 is public on npm. It ships one portable WASM module plus the included camera,
 overlay and optional destination modules. The old `@supernovae-st` 0.10.1
 package remains historical and does not provide those new entries. See the
@@ -24,7 +24,7 @@ compare it with the other browser libraries.
 </Frame>
 
 ```bash
-npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1
+npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2
 ```
 
 `wasm-pack` web target: the `.wasm` resolves via `import.meta.url`.
@@ -82,7 +82,7 @@ floors need their own acceptance evidence.
 ```html
 <script type="module">
   import { loadScanner }
-    from "https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1/auto.js";
+    from "https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2/auto.js";
 
   const scanner = await loadScanner();
   const image = await fetch("label.png");
@@ -1297,3 +1297,11 @@ Failures throw `JsError` with `[QRS-xxx]`-tagged messages
 | **Try the scanner live** | [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) | [Barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) |
 | **JavaScript guide** | [QR code scanner for JavaScript](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/javascript) | [Barcode scanner for JavaScript](https://qrcode-ai.com/en-US/barcode-scanner/sdk/javascript) |
 | **Create a code** | [QR code generator for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) | [EAN-13 barcode generator](https://qrcode-ai.com/en-US/barcode-generator/ean-13) |
+
+The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for
+Wi-Fi, contacts and files, and the [barcode
+generator](https://qrcode-ai.com/en-US/barcode-generator) covers the other retail and industrial
+formats. When visitors only need to scan with a phone, send them to the [QR code scanner
+app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner
+app](https://qrcode-ai.com/en-US/barcode-scanner/app) of [QR Code
+AI](https://qrcode-ai.com/en-US): there is nothing to build.

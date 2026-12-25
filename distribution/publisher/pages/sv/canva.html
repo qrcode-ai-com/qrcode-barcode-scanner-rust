@@ -1,0 +1,75 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">Så skannar du en QR-kod i Canva</h1>
+<p class="lead">För att skanna en QR-kod i Canva markerar du bilden i din design. Appen läser också etikettens
+streckkod och jämför den med ditt artikelnummer.</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">Se videon på 24 sekunder
+(på engelska)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide-sv.jpg" width="1200" height="675" alt="Ett violett paket sett uppifrån, bland plommon och honung. På etiketten finns en mörkt vinröd QR-kod och streckkoden STOCK-4827.">
+<figcaption>Paketet i exemplet.</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">Skanna exempelbilden</h2>
+<p>Appen <strong lang="en">QR Barcode Scanner</strong> granskas av Canva. Tills den är offentlig behöver du
+tillgång till förhandsversionen för att följa stegen i redigeraren. Knapparna är tills vidare på engelska.</p>
+<ol class="guide-steps">
+<li><strong>Lägg in bilden.</strong> Hämta <a href="{{parcel.original}}">fotot av paketet</a>, lägg till det i
+en Canva-design och klicka på det på sidan.</li>
+<li><strong>Skriv den förväntade texten.</strong> Öppna <strong lang="en">QR Barcode Scanner</strong>, välj
+profilen <strong lang="en">Full</strong> och skriv <code>STOCK-4827</code> i <strong lang="en">Expected
+text</strong> (förväntad text).</li>
+<li><strong>Läs båda koderna.</strong> Klicka på <strong lang="en">Scan selected image</strong> (skanna den
+markerade bilden). Panelen visar varje kods format och text och jämför den tecken för tecken med det du
+skrev.</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">Resultatet</h2>
+<p>Förväntad text: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">Stämmer
+(<span lang="en">Matches</span>)</span></dd>
+<dt>QR-kod</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">Skiljer sig
+(<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>Streckkoden stämmer med artikelnumret. QR-koden innehåller en länk, så det är normalt att den skiljer sig.
+Panelen visar adressen men öppnar den inte.</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">Vilken bild är det som läses?</h2>
+<p>Appen läser originalfilen i full upplösning. En kod som du har beskurit bort kan därför ändå dyka upp i
+resultatet. Filter och element som ligger ovanpå bilden räknas inte med.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">Kontrollera designen före tryck</h2>
+<p>Vill du kontrollera QR-koden i stället för artikelnumret klistrar du in rätt adress i
+<strong lang="en">Expected text</strong> och skannar igen. En enda avvikande bokstav räcker för att resultatet
+ska bli <strong lang="en">Differs</strong>.</p>
+<p>Hur beskärning, skuggor eller element ovanpå koden påverkar ser du på den färdiga sidan: exportera den och
+skanna filen. Skriv till sist ut ett prov i verklig storlek och läs det med mobilen.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">Skapa koder och läs dem igen</h2>
+<ul>
+<li>Till din design: <a href="https://qrcode-ai.com/sv-SE/skapa-qr-kod">skapa en QR-kod</a> eller
+<a href="https://qrcode-ai.com/sv-SE/skapa-streckkod">skapa en streckkod</a></li>
+<li>I webbläsaren: <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare">skanna en QR-kod</a> eller
+<a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare">skanna en streckkod</a></li>
+<li>Med mobilen, på den tryckta etiketten: <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/app">appen
+för QR-koder</a> och <a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/app">appen för
+streckkoder</a></li>
+<li>Guider för andra verktyg:
+<a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations">QR-koder</a> och
+<a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/integrations">streckkoder</a></li>
+</ul>
+<p>Har du frågor? <a href="/sv/hjalp-skanna-qr-kod/">Hjälpsidan</a> tar också upp Adobe Express och Photoshop.
+Använder du inte Canva kan du <a href="/sv/installera-qr-kod-lasare/">installera läsaren</a> i webbläsaren
+eller i din egen app.</p>
+</section>

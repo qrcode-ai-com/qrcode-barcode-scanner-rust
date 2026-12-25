@@ -5,7 +5,7 @@ name: integration-joomla
 # installed from the zip on a new site of the official Joomla Docker image (Joomla 6.2 on PHP 8.4,
 # and Joomla 5.4 on PHP 8.3), published as a site module and used there in Playwright's Chromium as
 # a visitor, uninstalled, and judged by the repository's page and acceptance judges; then rebuilt
-# to the committed updates.xml on Linux and macOS with Node.js 22 and 24. It uses the published
+# to the committed update file on Linux and macOS with Node.js 22 and 24. It uses the published
 # WASM package: nothing is built from this repository's Rust source, and nothing is uploaded to
 # the Joomla Extensions Directory or to a release.
 on:
@@ -17,6 +17,7 @@ on:
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
+      - scripts/site-pages.json
   push:
     branches: [main]
     paths:
@@ -25,6 +26,7 @@ on:
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
+      - scripts/site-pages.json
 
 permissions:
   contents: read
@@ -79,7 +81,7 @@ jobs:
         run: |
           docker pull --quiet "$JOOMLA_IMAGE"
           docker pull --quiet "$DB_IMAGE"
-      - name: Build the package and check updates.xml
+      - name: Build the package and check its update file
         run: node scripts/build.mjs --check
       - name: Inspect the package
         run: npm run inspect
@@ -114,7 +116,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15, windows-2025]
+        os: [ubuntu-24.04, macos-26, windows-2025]
         node: ["22", "24"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -137,11 +139,15 @@ jobs:
           node -p 'process.platform + "-" + process.arch + " zlib " + process.versions.zlib'
       - name: Install the build's one dependency from the lockfile
         run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
-      - name: Build in UTC, then in UTC+14, each to the committed updates.xml
+      - name: Build in UTC, then in UTC+14, each to the committed update file
         run: |
           set -euo pipefail
           TZ=UTC node scripts/build.mjs --out "$RUNNER_TEMP/utc" --check
           TZ=Pacific/Kiritimati node scripts/build.mjs --out "$RUNNER_TEMP/kiritimati" --check
-          cmp "$RUNNER_TEMP/utc/updates.xml" updates.xml
-          cmp "$RUNNER_TEMP/kiritimati/updates.xml" updates.xml
-          grep '<sha256>' updates.xml
+          # updates.xml names the published version; the file of the next one is updates-next.xml.
+          version=$(node -p 'require("./package.json").version')
+          committed=updates.xml
+          grep -q "<version>$version</version>" updates.xml || committed=updates-next.xml
+          cmp "$RUNNER_TEMP/utc/updates.xml" "$committed"
+          cmp "$RUNNER_TEMP/kiritimati/updates.xml" "$committed"
+          grep '<sha256>' "$committed"

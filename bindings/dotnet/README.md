@@ -10,10 +10,10 @@ dotnet add package QRCodeAI.QRCodeBarcodeScanner
 
 ## Scan an image
 
-Download a test label that holds a QR code and a Code 128 barcode:
+Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 ```
 
 Put this in `Program.cs`:
@@ -22,7 +22,7 @@ Put this in `Program.cs`:
 using System.Text.Json;
 using QRCodeAI.QRCodeBarcodeScanner;
 
-var report = Scanner.Scan(File.ReadAllBytes("label.png"));
+var report = Scanner.Scan(File.ReadAllBytes("label.jpg"));
 
 foreach (var detection in report.Detections)
 {
@@ -41,6 +41,8 @@ code128 "STOCK-4827"
 An image without a code is not an error: `report.Found` is `false` and nothing is thrown.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -74,7 +76,7 @@ One call reads every code of a picture, whatever their formats. Download the pho
 run it again:
 
 ```sh
-curl -fsSL -o label.png https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 dotnet run
 ```
 
@@ -85,8 +87,6 @@ aztec "PAID 14.50"
 ean13 "2400612002405"
 code128 "48120612"
 ```
-
-The file is a JPEG saved as `label.png`: the scanner looks at the bytes, not at the extension.
 
 ## When the photo holds no code
 
@@ -141,7 +141,7 @@ var report = Scanner.Scan(image, new ScanOptions
 | `ScoreSkipAxes`, `ScoreSkipChecks`, `ScorePreset` | Which QR quality tests are left out. A preset and skipped axes cannot be given together. |
 | `AlphaBackground`, `AlphaPalette` | What a transparent image is laid over, and the backgrounds a transparent code must scan over. |
 
-The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/02-profiles.md) gives the values each one takes.
+The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/02-profiles.md) gives the values each one takes.
 
 ## Read the report
 
@@ -159,7 +159,7 @@ format and the place where the engine measured it.
 | `Json` | The whole report as the engine wrote it, with positions, quality hints and the trace. |
 | `EngineVersion` | The engine that wrote the report. |
 
-The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/spec/01-report.md) describes every field of `Json`. The score is
+The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field of `Json`. The score is
 a software measurement for QR codes; it does not replace a hardware barcode verifier. A code can hold
 any text, so check a link before your application follows it.
 
@@ -173,14 +173,14 @@ Every refusal is a `ScanException`, whose message says what is wrong.
 | `UnknownAlphaBackground`, `UnknownPaletteColor`, `UnknownScorePreset`, `UnknownStressAxis`, `UnknownScoreCheck`, `PaletteTooLarge`, `ScorePresetConflict` | An option holds a value the engine does not know, or two options that cannot go together. | `null` |
 | `EngineFault` | A fault inside the engine itself, not a refusal of your input. | `null` |
 
-The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/docs/api/errors.mdx) explains each code.
+The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx) explains each code.
 
 ## Questions
 
 **How do I scan a bitmap from SkiaSharp in C#?** Copy it to RGBA and pass its pixels, without saving a file:
 
 ```csharp
-using var photo = SKBitmap.Decode("label.png");
+using var photo = SKBitmap.Decode("label.jpg");
 using var pixels = photo.Copy(SKColorType.Rgba8888);
 var report = Scanner.ScanFrame(pixels.Bytes, (uint)pixels.Width, (uint)pixels.Height,
     new ScanOptions { Profile = ScanProfile.Full });
@@ -254,7 +254,7 @@ and imply no endorsement.
 
 ## Documentation and license
 
-[Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) · [Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.1/SECURITY.md) ·
+[Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) · [Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 The package is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);
@@ -262,7 +262,7 @@ the reader code derived from rxing and the GS1 Barcode Syntax Dictionary are und
 package carries both texts, the GS1 `NOTICE` and `THIRD-PARTY.md` at its root, and the
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

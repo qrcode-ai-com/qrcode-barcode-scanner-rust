@@ -1,0 +1,76 @@
+<section class="guide-hero" aria-labelledby="guide-title">
+<div>
+<h1 id="guide-title">QR-kód beolvasása a Canvában</h1>
+<p class="lead">QR-kód beolvasásához a Canvában jelölje ki a képet a tervében. Az alkalmazás a címke
+vonalkódját is kiolvassa, és összeveti az Ön cikkszámával.</p>
+<a class="guide-action" href="https://canva.link/hrpkf9vctfhyusk" hreflang="en">Nézze meg a 24 másodperces
+videót (angolul)</a>
+</div>
+<figure class="guide-poster">
+<img src="/assets/canva-guide-hu.jpg" width="1200" height="675" alt="Levendulakék csomag felülnézetből, sárgabarackok és levendula között. A címkéjén sötétbarna QR-kód és a STOCK-4827 vonalkód látható.">
+<figcaption>A példában szereplő csomag.</figcaption>
+</figure>
+</section>
+<div class="guide-content">
+<section aria-labelledby="steps">
+<h2 id="steps">Olvassa be a mintaképet</h2>
+<p>A <strong lang="en">QR Barcode Scanner</strong> alkalmazást a Canva még ellenőrzi. Amíg nem nyilvános, a
+szerkesztőben végzett lépésekhez az előzetes változathoz kell hozzáférés. A gombok egyelőre angol
+nyelvűek.</p>
+<ol class="guide-steps">
+<li><strong>Illessze be a képet.</strong> Töltse le a <a href="{{parcel.original}}">csomag fotóját</a>, adja
+hozzá egy Canva-tervhez, és kattintson rá az oldalon.</li>
+<li><strong>Írja be a várt szöveget.</strong> Nyissa meg a <strong lang="en">QR Barcode Scanner</strong>
+alkalmazást, válassza a <strong lang="en">Full</strong> profilt, és írja be a <code>STOCK-4827</code> értéket
+az <strong lang="en">Expected text</strong> (várt szöveg) mezőbe.</li>
+<li><strong>Olvassa ki mindkét kódot.</strong> Kattintson a <strong lang="en">Scan selected image</strong> (a
+kijelölt kép beolvasása) gombra. A panel kiírja a kódok formátumát és szövegét, és karakterről karakterre
+összeveti azzal, amit beírt.</li>
+</ol>
+</section>
+<section class="guide-results" aria-labelledby="results">
+<h2 id="results">Az eredmény</h2>
+<p>Várt szöveg: <code>STOCK-4827</code></p>
+<dl>
+<dt>{{parcel.code128.format}}</dt>
+<dd><code>{{parcel.code128}}</code><span class="guide-match">Egyezik
+(<span lang="en">Matches</span>)</span></dd>
+<dt>QR-kód</dt>
+<dd><code>{{parcel.qr_code}}</code><span class="guide-differs">Eltér
+(<span lang="en">Differs</span>)</span></dd>
+</dl>
+<p>A vonalkód megegyezik a cikkszámmal. A QR-kódban egy hivatkozás van, ezért természetes, hogy eltér. A panel
+megmutatja a címet, de nem nyitja meg.</p>
+</section>
+</div>
+<section class="guide-note" aria-labelledby="original">
+<h2 id="original">Melyik képet olvassa az alkalmazás?</h2>
+<p>Az eredeti fájlt, teljes felbontásban. Ezért az a kód is megjelenhet az eredmények között, amelyet a
+tervben már levágott. A szűrőket és a képre helyezett elemeket nem veszi figyelembe.</p>
+</section>
+<section class="guide-note" aria-labelledby="print">
+<h2 id="print">Ellenőrizze a tervet nyomtatás előtt</h2>
+<p>Ha a cikkszám helyett a QR-kódot ellenőrizné, illessze be a helyes címet az <strong lang="en">Expected
+text</strong> mezőbe, és indítsa el újra a beolvasást. Egyetlen eltérő betű is elég, hogy az eredmény
+<strong lang="en">Differs</strong> legyen.</p>
+<p>A vágás, az árnyékok és a kódra kerülő elemek hatása a kész oldalon látszik: exportálja, és olvassa be a
+fájlt. Végül nyomtasson egy próbát valódi méretben, és olvassa be a telefonjával.</p>
+</section>
+<section class="guide-note" aria-labelledby="tools">
+<h2 id="tools">Kódok készítése és visszaolvasása</h2>
+<ul>
+<li>A tervéhez: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor">QR-kód készítése</a> vagy
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor">vonalkód készítése</a></li>
+<li>A böngészőben: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3">QR-kód beolvasása</a> vagy
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3">vonalkód beolvasása</a></li>
+<li>Telefonnal, a kinyomtatott címkén: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app">app
+QR-kódokhoz</a> és <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app">app
+vonalkódokhoz</a></li>
+<li>Útmutatók más eszközökhöz:
+<a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations">QR-kódok</a> és
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations">vonalkódok</a></li>
+</ul>
+<p>Kérdése van? A <a href="/hu/qr-kod-beolvasas-segitseg/">segítségoldal</a> az Adobe Expressről és a
+Photoshopról is szól. Ha nem használja a Canvát, <a href="/hu/qr-kod-olvaso-telepitese/">telepítse az
+olvasót</a> a böngészőjébe vagy a saját alkalmazásába.</p>
+</section>

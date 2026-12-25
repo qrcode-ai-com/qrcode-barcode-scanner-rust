@@ -56,8 +56,8 @@ The second one must print `["qr_code","https://qrc-ai.com/76xMa"]` and `["code12
 
    ```sh
    snapcraft login
-   snapcraft upload --release=stable qrscan-snap/qrscan-snap-amd64/qrcode-barcode-scanner_0.14.1_amd64.snap
-   snapcraft upload --release=stable qrscan-snap/qrscan-snap-arm64/qrcode-barcode-scanner_0.14.1_arm64.snap
+   snapcraft upload --release=stable qrscan-snap/qrscan-snap-amd64/qrcode-barcode-scanner_0.14.2_amd64.snap
+   snapcraft upload --release=stable qrscan-snap/qrscan-snap-arm64/qrcode-barcode-scanner_0.14.2_arm64.snap
    snapcraft logout
    ```
 

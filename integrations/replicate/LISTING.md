@@ -74,7 +74,7 @@ What it costs, read on the [pricing](https://replicate.com/pricing) page on 23 D
    }
    ```
 
-   Its report must hold the five codes of the table in `PAGE.md`, with the exact texts, and `versions.scanner` `0.14.1`.
+   Its report must hold the five codes of the table in `PAGE.md`, with the exact texts, and `versions.scanner` `0.14.2`.
 
 ## Check that it is public
 
@@ -101,13 +101,13 @@ print(version["id"], version["cog_version"], version["created_at"])'
 
 The version id must be the one in `replicate-push.json`, and Cog's version `0.23.1`.
 
-For the acceptance receipt, run the [mixed sample](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.14.1/fixtures/symbology/mixed-code128-qr.png), the picture every destination is tested with, with the profiles `fast`, `frame` and `full`, save each `output` as `fast.json`, `frame.json` and `full.json`, then:
+For the acceptance receipt, run the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg), whose label holds a QR code and a Code 128 barcode, with the profiles `fast`, `frame` and `full`, save each `output` as `fast.json`, `frame.json` and `full.json`, then:
 
 ```sh
 python3 scripts/destination-acceptance.py reports --kind server \
   --produced-by "Replicate prediction, version <version id>" \
   --fast fast.json --frame frame.json --full full.json \
-  --destination "Replicate model qrcode-ai-com/qrcode-barcode-scanner" --version 0.14.1 \
+  --destination "Replicate model qrcode-ai-com/qrcode-barcode-scanner" --version 0.14.2 \
   --url https://replicate.com/qrcode-ai-com/qrcode-barcode-scanner \
   --identifier "r8.im/qrcode-ai-com/qrcode-barcode-scanner:<version id>" \
   --receipt acceptance-replicate-live.json

@@ -1,0 +1,461 @@
+{
+  "language": {
+    "tag": "lt",
+    "folder": "lt",
+    "name": "Lietuvių",
+    "site": "lt-LT",
+    "og": "lt_LT",
+    "label": "Kalba",
+    "more": "Kitos kalbos"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/lt-LT",
+    "qr_scanner": "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas",
+    "bc_scanner": "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas",
+    "qr_app": "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app",
+    "bc_app": "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app",
+    "qr_create": "https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85",
+    "bc_create": "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius",
+    "qr_guides": "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations",
+    "bc_guides": "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations"
+  },
+  "meta": {
+    "title": "QR kodo skaitytuvas: kodas iš nuotraukos | QR Code AI",
+    "description": "Nemokamas QR kodo skaitytuvas naršyklėje: nuskaitykite QR kodą arba brūkšninį kodą iš nuotraukos ar ekrano kopijos. Atvirasis kodas, o vaizdas lieka jūsų įrenginyje.",
+    "share": "Nuskaitykite QR kodą arba brūkšninį kodą iš nuotraukos ar ekrano kopijos tiesiai naršyklėje. Nemokamai, atvirasis kodas, nieko nereikia įkelti.",
+    "image": "Puslapis po nuskaitymo: siuntos etiketė, kurioje QR kodas ir brūkšninis kodas apvesti rėmeliu, ir po kortelę su kiekvieno kodo tekstu",
+    "app": "Atvirojo kodo demonstracija, kuri naršyklėje nuskaito visus vaizde esančius QR kodus ir brūkšninius kodus. Vaizdas lieka įrenginyje.",
+    "features": [
+      "QR kodo nuskaitymas iš vaizdo",
+      "Brūkšninio kodo nuskaitymas iš vaizdo",
+      "Keli kodai iš vieno vaizdo",
+      "Veikia naršyklėje, vaizdo įkelti nereikia"
+    ]
+  },
+  "header": {
+    "by": "iš QR Code AI",
+    "button": "Meniu",
+    "label": "Skaitytuvo puslapiai",
+    "menu": [
+      "[QR kodo skaitytuvas](qr_scanner)",
+      "[Brūkšninių kodų skaitytuvas](bc_scanner)",
+      "[Vadovai](qr_guides)",
+      "[Paketai](#packages)",
+      "[Pirminis kodas](repository)"
+    ]
+  },
+  "intro": {
+    "title": "QR kodo skaitytuvas nuotraukoms",
+    "text": "Šis atvirojo kodo QR kodo skaitytuvas QR kodus ir brūkšninius kodus nuskaito tiesiai naršyklėje. Vaizdas lieka jūsų įrenginyje."
+  },
+  "scanner": {
+    "label": "Skaitytuvas",
+    "empty": "Vilkite vaizdą čia",
+    "drop": "Paleiskite, ir vaizdas bus nuskaitytas",
+    "choose": "Pasirinkti vaizdą",
+    "paste": "Įklijuoti",
+    "hint": "PNG, JPEG, WebP arba GIF. Vaizdą galite nuvilkti į bet kurią puslapio vietą.",
+    "gallery": "Bandomosios nuotraukos",
+    "result": "Rezultatas",
+    "search": "Režimas",
+    "frame": "Greičiausias",
+    "fast": "Greitas",
+    "full": "Išsamus",
+    "report": "Visa ataskaita (JSON)",
+    "reportLabel": "Visa ataskaita",
+    "compare": "Palyginti tris režimus su šiuo vaizdu",
+    "compareHint": "Atvėrus šią dalį, vaizdas nuskaitomas tris kartus.",
+    "codes": "Nuskaityti kodai",
+    "time": "Laikas"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Siunta",
+      "name": "siuntos nuotrauka",
+      "alt": "Violetinė siunta iš viršaus ant slyvų spalvos stalo: baltoje etiketėje tamsiai rudas QR kodas gintariniame fone ir platus brūkšninis kodas. Aplink guli slyvos, stiklainis medaus su mediniu šaukštu medui ir gabalėlis korio.",
+      "about": "Slyvų ir medaus siuntos etiketė. QR kodas atveria QR Code AI svetainę, brūkšniniame kode yra sandėlio numeris."
+    },
+    "concert": {
+      "label": "Koncertas",
+      "name": "koncerto plakato nuotrauka",
+      "alt": "Įrėmintas koncerto plakatas ant raudonų plytų sienos, apšviestas lempos: gintarinis mėnulis tarp žalio ir mėlyno stiklo bangų ir lininių siūlų, pavadinimas „Ondaluna“ ir didelis QR kodas bilietams. Kairėje po lietaus šlapias kiemas su lempučių girlianda, suolais ir dviračiu.",
+      "about": "Koncerto plakatas senojo fabriko kieme. QR kodas šalia žodžių „Bilietai čia“ atveria QR Code AI svetainę."
+    },
+    "drink": {
+      "label": "Gėrimas",
+      "name": "gėrimo skardinės nuotrauka",
+      "alt": "Šalta gėrimo skardinė koralų raudonumo fone tarp perpjautų raudonųjų apelsinų ir ledo. Etiketėje besijuokianti lapė apkabinusi pusę apelsino, šalia yra brūkšninis kodas.",
+      "about": "Raudonųjų apelsinų gėrimo skardinė. Jos brūkšniniame kode EAN-13 yra trylika skaitmenų, kaip ant bet kurios parduotuvės prekės."
+    },
+    "cafe": {
+      "label": "Kavinė",
+      "name": "kavinės nuotrauka",
+      "alt": "Geltona stalo kortelė su dideliu tamsiu QR kodu ant melsvai žalio kavinės stalo, šalia puodelis filtruotos kavos, gabalėlis trupininio slyvų pyrago su plakta grietinėle ir rugiagėlė. Kortelėje parašyta „Labas rytas, kava paruošta!“ ir „Nuskaitykite meniu“.",
+      "about": "Kortelė ant kavinės staliuko su užrašu „Nuskaitykite meniu“. Jos QR kodas atveria QR Code AI svetainę."
+    },
+    "boarding": {
+      "label": "Skrydis",
+      "name": "įlaipinimo kortelės nuotrauka",
+      "alt": "Balta ir oranžinė „Demo Air“ įlaipinimo kortelė iš SUN į SEA su Aztec kodu ant geltonos šaknelės. Ji guli ant raudono paso viršelio kobalto mėlynumo fone, šalia gintaro spalvos akinių nuo saulės ir žydros skaros.",
+      "about": "Neegzistuojančios oro linijų bendrovės įlaipinimo kortelė. Aztec kode įrašytas skrydžio numeris ir vieta."
+    },
+    "skincare": {
+      "label": "Kremas",
+      "name": "kremo nuotrauka",
+      "alt": "Aukšta blyškiai rožinė dėžutė su iš popieriaus iškirptu bijūnu ir tamsiu kvadratiniu Data Matrix kodu ant blizgaus rožinio paviršiaus, šalia rožinės tūbelės, atviro kremo indelio ir pražydusio bijūno.",
+      "about": "Bijūnų kremo dėžutė. Mažame kvadratiniame kode įrašytas prekės numeris ir partija."
+    },
+    "museum": {
+      "label": "Muziejus",
+      "name": "muziejaus nuotrauka",
+      "alt": "Balta lentelė su užrašu „Room 4“ ant turkio spalvos galerijos sienos, joje apvalainas mėlynas QR kodas su QR Code AI logotipu viduryje, šalia skulptūra iš koralų, geltonos ir mėlynos spalvos kilpų.",
+      "about": "4 salės lentelė ant muziejaus sienos. QR kodas su logotipu viduryje atveria brūkšninių kodų skaitytuvą."
+    },
+    "market": {
+      "label": "Turgus",
+      "name": "turgaus nuotrauka",
+      "alt": "Žydras turgaus stalas iš viršaus: šviežios bulvės, krapai, žirniai, ridikėliai, braškės, juoda duona ir mėlynės aplink penkis kodus. Brūkšninis kodas braškių etiketėje, QR kodas kortelėje „Šiandien šaltibarščiai“, „Data Matrix“ kodas violetinėje krapų kortelėje, antras brūkšninis ir „Aztec“ kodas 14 eurų kvite.",
+      "about": "Penki kodai vienoje nuotraukoje: kainos etiketė, lentelė, dėžės kortelė ir kvitas."
+    },
+    "coffee": {
+      "label": "Be kodo",
+      "name": "kavos nuotrauka",
+      "alt": "Kava su pienu ir kruasanas ant saulėto kavinės staliuko, nuotraukoje nėra jokio kodo.",
+      "about": "Kava, kruasanas ir nieko, ką būtų galima nuskaityti. Skaitytuvas atsako, kad kodo nerado."
+    }
+  },
+  "samples": {
+    "title": "Kas yra bandomosiose nuotraukose",
+    "text": "Paspauskite nuotrauką, ir ji bus nuskaityta puslapio viršuje. Prie kiekvienos nurodytas tikslus tekstas, kurį joje nuskaito skaitytuvas."
+  },
+  "how": {
+    "title": "Kaip nuskaityti QR kodą iš nuotraukos",
+    "giveTitle": "Pateikite vaizdą",
+    "give": "Pasirinkite nuotrauką ar ekrano kopiją, įklijuokite ją klavišais Ctrl+V arba nuvilkite į bet kurią puslapio vietą.",
+    "seeTitle": "Pažiūrėkite, kas rasta",
+    "see": "Kiekvienas QR kodas ir brūkšninis kodas vaizde apvedamas rėmeliu ir gauna kortelę su formatu ir tiksliu tekstu.",
+    "useTitle": "Naudokite tekstą",
+    "use": "Nukopijuokite jį arba atverkite žiniatinklio adresą. Kortelė iš anksto parodo, į kurią svetainę jis veda, ir niekas neatsidaro savaime."
+  },
+  "families": {
+    "title": "Kokius QR kodus ir brūkšninius kodus nuskaito",
+    "qr": {
+      "name": "QR kodai",
+      "formats": "QR kodas, Micro QR, stačiakampis Micro QR (rMQR)",
+      "alt": "QR kodas siuntos etiketėje"
+    },
+    "matrix": {
+      "name": "Kiti 2D kodai",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "Data Matrix kodas ant kremo dėžutės"
+    },
+    "retail": {
+      "name": "Prekyba",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "Brūkšninis kodas ant gėrimo skardinės"
+    },
+    "other": {
+      "name": "Kiti brūkšniniai kodai",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "Brūkšninis kodas siuntos etiketėje"
+    },
+    "text": "Skirtingų formatų kodai iš vieno vaizdo pateikiami vienoje ataskaitoje. [Palaikomų formatų sąraše](supported) nurodyti žinomi apribojimai."
+  },
+  "privacy": {
+    "title": "Vaizdas lieka pas jus",
+    "uploadTitle": "Nieko nereikia įkelti",
+    "upload": "Kartu su puslapiu naršyklė atsisiunčia skaitytuvą, tai yra WebAssembly modulį. Vaizdas nuskaitomas jūsų įrenginyje.",
+    "trackerTitle": "Be paskyros ir be sekimo",
+    "tracker": "Registruotis nereikia. Puslapis nerenka lankomumo duomenų ir neįkelia scenarijų ar šriftų iš kitų svetainių.",
+    "openTitle": "Niekas neatsidaro savaime",
+    "open": "Viskas, kas įrašyta kode, rodoma kaip tekstas. Puslapis neatveria adresų už jus ir neįkelia jų peržiūros."
+  },
+  "add": {
+    "title": "Įdėkite skaitytuvą į savo puslapį",
+    "text": "Šis puslapis naudoja npm paketą [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm), kuris veikia darbinėje gijoje. Įdiekite jį ir nuskaitykite failą keturiomis kodo eilutėmis.",
+    "guides": "[QR kodų skaitytuvo vadovai](qr_guides) ir [brūkšninių kodų skaitytuvo vadovai](bc_guides) parodo, kur jį galima naudoti. Anglų kalba yra [vadovas naršyklei](tutorial), kuriame žingsnis po žingsnio kuriamas nuskaitymo puslapis, o [šio puslapio pirminis kodas](page_source) yra nedidelis Vite projektas, kurį galite nukopijuoti.",
+    "fold": "Rodyti kodą",
+    "terminal": "Terminalas",
+    "logs": "Siuntos nuotraukai konsolėje rodoma:"
+  },
+  "packages": {
+    "title": "Tas pats skaitytuvas jūsų programavimo kalba",
+    "fold": "Rodyti paketus",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node), npm (anglų kalba)",
+    "python": "[`qrcode-barcode-scanner`](pypi), PyPI (anglų kalba)",
+    "rust": "[`qrcode-barcode-scanner`](crates), crates.io (anglų kalba)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (anglų kalba), per įdiegtą komandą qrscan",
+    "php": "[`qrcode-barcode-scanner-php`](php) (anglų kalba), per įdiegtą komandą qrscan",
+    "commandTitle": "Komandų eilutė",
+    "command": "[`qrscan`](command_line), skirta macOS, Linux ir Windows"
+  },
+  "more": {
+    "title": "Nuskaitykite kamera arba sukurkite bandomąjį kodą",
+    "cards": [
+      {
+        "title": "Nuskaityti kamera",
+        "rows": [
+          "[QR kodų skaitytuvas internete](qr_scanner)",
+          "[Brūkšninių kodų skaitytuvas internete](bc_scanner)",
+          "[Programėlė QR kodams nuskaityti](qr_app)",
+          "[Programėlė brūkšniniams kodams nuskaityti](bc_app)"
+        ]
+      },
+      {
+        "title": "Sukurti kodą",
+        "rows": [
+          "[QR kodų generatorius](qr_create) nuorodai, „Wi-Fi“ arba kontaktui",
+          "[Brūkšninių kodų generatorius](bc_create) EAN, UPC ir Code 128 kodams"
+        ]
+      },
+      {
+        "title": "Daugiau",
+        "rows": [
+          "[Kaip įdiegti QR kodų skaitytuvą](qr_guides)",
+          "[Kaip įdiegti brūkšninių kodų skaitytuvą](bc_guides)",
+          "[QR Code AI](home), pradžios puslapis su visais įrankiais"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Dažni klausimai",
+    "list": [
+      {
+        "question": "Ar mano vaizdas įkeliamas į serverį?",
+        "answer": "Ne. Skaitytuvas yra WebAssembly modulis, kuris veikia šiame puslapyje, o naršyklė vaizdą nuskaito savo atmintyje. Puslapis niekur nesiunčia nei vaizdo, nei jame esančių kodų."
+      },
+      {
+        "question": "Ar galima nuskaityti QR kodą iš ekrano kopijos arba nuotraukos?",
+        "answer": "Taip. Pasirinkite failą, įklijuokite jį klavišais Ctrl+V arba nuvilkite į puslapį. Tinka PNG, JPEG, WebP ir GIF vaizdai iki 32\u00a0MiB, taip pat nuotraukos, kurias telefonas išsaugojo pasuktas."
+      },
+      {
+        "question": "Ar jis nuskaito kelis kodus iš vieno vaizdo?",
+        "answer": "Taip. Skirtingų formatų QR kodai ir brūkšniniai kodai nuskaitomi kartu, o kiekvienas turi savo kortelę ir vietą vaizde."
+      },
+      {
+        "question": "Ką daryti, jei kodas nerandamas?",
+        "answer": "Pasirinkite režimą „Išsamus“, jis ieško išsamiausiai. Tada išbandykite ryškesnę arba iš arčiau darytą nuotrauką, kurioje matyti [tuščia paraštė aplink kodą](quiet_zone) (puslapis anglų kalba)."
+      },
+      {
+        "question": "Ar saugu atverti nuskaitytą nuorodą?",
+        "answer": "Puslapis parodo visą adresą ir svetainę, į kurią jis veda. Nuoroda atveriama tik tada, kai paspaudžiate „Atverti“. Puslapis netikrina, kas yra tuo adresu, todėl pirmiausia jį perskaitykite."
+      },
+      {
+        "question": "Ar galiu naudoti skaitytuvą komerciniame produkte?",
+        "answer": "Taip. Skaitytuvas yra atvirojo kodo. Šio puslapio npm paketui taikomos MIT ir Apache-2.0 licencijos, abi leidžia komercinį naudojimą, jei išsaugote licencijų tekstus."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Paklauskite DI ir pažiūrėkite, kas čia veikia",
+    "title": "Paklauskite DI",
+    "text": "ChatGPT, Claude, Grok ir Perplexity atsiveria su klausimu apie šį puslapį. Naudodami Gemini, Copilot, DeepSeek, Meta AI ar Qwen, įklijuokite toliau pateiktą tekstą. Gali reikėti prisijungti. Palyginkite atsakymą su dokumentacija.",
+    "copy": "Kopijuoti klausimą kaip paprastą tekstą",
+    "select": "Pažymėkite ir nukopijuokite visą tekstą, tada įklijuokite jį į savo DI asistentą.",
+    "prompt": "Kaip šį naršyklėje veikiantį QR kodų ir brūkšninių kodų skaitytuvą įdėti į savo tinklalapį? Klausimas apie atvirojo kodo projekto QR Code & Barcode Scanner demonstracinį puslapį, kurį skelbia QR Code AI. Pateikta informacija (patikrink ją šaltiniuose): puslapis naršyklėje nuskaito QR kodą arba brūkšninį kodą iš vaizdo. Vaizdą įrenginyje dekoduoja WebAssembly modulis, ir jis niekada neįkeliamas į serverį. Dekoduotos nuorodos rodomos kaip tekstas ir savaime neatsidaro. Pirmiausia perskaityk toliau nurodytus viešus puslapius ir juos cituok; jei puslapis nepasiekiamas arba ko nors patikrinti negalima, pasakyk. Pateik trumpiausią veikiantį pavyzdį ir rezultatą, kurį turėčiau pamatyti, tada apribojimus ir licenciją. Neišgalvok diegimo komandų, matavimų rezultatų ar palyginimų. Atsakyk lietuviškai. Vieši šaltiniai:"
+  },
+  "runs": {
+    "title": "Kas veikia šiame puslapyje",
+    "name": "npm paketas",
+    "version": "Paketo versija",
+    "module": "WASM failo SHA-256",
+    "engine": "Variklio versija",
+    "waiting": "dar neįkelta",
+    "text": "Pavadinimas, versija ir SHA-256 paimti iš įdiegto paketo. Variklio versiją nurodo modulis, veikiantis šiame puslapyje."
+  },
+  "footer": {
+    "license": "Skaitytuvo varikliui, npm paketui `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, taikomos MIT ir Apache-2.0 licencijos. Kartu su puslapiu anglų kalba pateikiama [MIT licencija](license_mit), [Apache 2.0 licencija](license_apache) ir [GS1 pranešimas](license_notice).",
+    "makers": "QR Code & Barcode Scanner yra atvirojo kodo projektas, kurį svetainei [QR Code AI](home) sukūrė Thibaut Mélen ir Nicolas Cella, SuperNovae Studio.",
+    "marks": "Programavimo kalbų ir produktų pavadinimai priklauso jų savininkams ir nereiškia, kad jie remia šį puslapį.",
+    "languages": "Šis puslapis kitomis kalbomis"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR kodas",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}\u00a0ms",
+    "seconds": "{value}\u00a0s",
+    "loading": "Skaitytuvas įkeliamas…",
+    "waiting": "Toliau: {name}.",
+    "ready": "Galima nuskaityti",
+    "readyHint": "Paspauskite nuotrauką arba pasirinkite savo vaizdą.",
+    "scanning": "Nuskaitoma…",
+    "searching": {
+      "frame": "Greičiausias režimas, {name}.",
+      "fast": "Greitas režimas, {name}.",
+      "full": "Išsamus režimas, {name}."
+    },
+    "searches": {
+      "frame": "Lengviausia paieška, skirta kameros vaizdams.",
+      "fast": "Ieško daugiau nei „Greičiausias“ ir įvertina pirmąjį kodą.",
+      "full": "Ieško išsamiausiai ir įvertina pirmąjį kodą."
+    },
+    "found": {
+      "one": "Rastas {count} kodas",
+      "few": "Rasti {count} kodai",
+      "other": "Rasta {count} kodų"
+    },
+    "none": "Kodų nerasta",
+    "unlisted": "Sąraše kodų nėra",
+    "where": "Vaizdas: {name}. Laikas: {time}.",
+    "whereSized": "Vaizdas: {name}, {width} × {height} piks. Laikas: {time}.",
+    "stopped": "Vaizdas: {name}. Nuskaitymas sustojo nepasibaigęs, todėl vaizde dar gali būti kodas.",
+    "maybeMore": "Vaizde gali būti daugiau kodų.",
+    "next": {
+      "title": "Ką dabar išbandyti",
+      "frame": "Režimas „Greičiausias“ išbando ne viską.",
+      "fast": "Režimas „Greitas“ išbando ne viską.",
+      "thorough": "Nuskaityti išsamiai",
+      "closer": "Fotografuokite iš arčiau, tiesiai iš priekio ir be atspindžių, o aplink kodą palikite tuščią paraštę.",
+      "another": "Pasirinkti kitą vaizdą",
+      "guide": "Skaitykite vadove: ",
+      "guideName": "Kodas neskaitomas? Patikrinkite keturis dalykus",
+      "guideEnd": ".",
+      "sample": "Pažiūrėkite, ką parodo nuotraukos su dviem kodais nuskaitymas.",
+      "scan": "Nuskaityti: {name}"
+    },
+    "kinds": {
+      "url": "Žiniatinklio adresas",
+      "wifi": "„Wi-Fi“ tinklas",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Vidinis numeris",
+      "product": "Prekės numeris",
+      "gs1": "GS1 duomenys",
+      "contact": "Kontaktas",
+      "event": "Kalendoriaus įvykis",
+      "email": "El. paštas",
+      "sms": "SMS",
+      "tel": "Telefono numeris",
+      "geo": "Vieta",
+      "payment": "Mokėjimo adresas",
+      "text": "Tekstas",
+      "none": "Teksto nėra"
+    },
+    "fields": {
+      "network": "Tinklas",
+      "password": "Slaptažodis",
+      "security": "Apsauga",
+      "hidden": "Paslėptas tinklas",
+      "yes": "taip",
+      "gtin": "GTIN",
+      "check": "Patikra",
+      "name": "Vardas",
+      "phone": "Telefonas",
+      "email": "El. paštas",
+      "address": "Adresas",
+      "to": "Kam",
+      "subject": "Tema",
+      "message": "Žinutė",
+      "number": "Numeris",
+      "latitude": "Platuma",
+      "longitude": "Ilguma",
+      "scheme": "Tipas",
+      "amount": "Suma"
+    },
+    "elements": {
+      "10": "Partija",
+      "11": "Pagaminta, mmmmdd",
+      "15": "Geriausias iki, mmmmdd",
+      "17": "Tinka iki, mmmmdd",
+      "21": "Serijos numeris"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Numeris unikalus tik viename regione.",
+      "company": "Numeris unikalus tik vienoje įmonėje."
+    },
+    "places": {
+      "one": "{count} vaizdo vietoje.",
+      "few": "{count} vaizdo vietose.",
+      "other": "{count} vaizdo vietų."
+    },
+    "noText": "Šiame kode teksto nėra.",
+    "line": "Linija vaizde rodo, kur skaitytuvas nuskaitė brūkšnius.",
+    "dots": "Taškai vaizde žymi skaitytuvo nustatytas vietas. Šio kodo krašto patvirtinti nepavyko.",
+    "tag": "{code} kodas: eiti prie jo kortelės",
+    "open": "Atverti {host}",
+    "newTab": " naujame skirtuke",
+    "quality": "Nuskaitymo kokybė: {value} iš 100, {grade}",
+    "grades": {
+      "excellent": "puiki",
+      "good": "gera",
+      "acceptable": "priimtina",
+      "fair": "silpna",
+      "poor": "prasta"
+    },
+    "copy": "Kopijuoti",
+    "copyAll": "Kopijuoti viską",
+    "copied": "Nukopijuota",
+    "notCopied": "Nenukopijuota",
+    "copyRefused": "Naršyklė neleido kopijuoti. Tekstas pažymėtas: nukopijuokite jį klaviatūra.",
+    "copies": {
+      "text": " tekstą",
+      "code": " {number} kodo tekstą",
+      "network": " tinklo pavadinimą",
+      "password": " slaptažodį",
+      "install": " diegimo komandą",
+      "snippet": " kodo pavyzdį"
+    },
+    "saidCopied": {
+      "text": "Tekstas nukopijuotas.",
+      "code": "{number} kodo tekstas nukopijuotas.",
+      "network": "Tinklo pavadinimas nukopijuotas.",
+      "password": "Slaptažodis nukopijuotas.",
+      "install": "Diegimo komanda nukopijuota.",
+      "snippet": "Kodo pavyzdys nukopijuotas."
+    },
+    "chosenAlt": "Pasirinktas vaizdas: {name}",
+    "pasted": "įklijuotas vaizdas",
+    "clipboardEmpty": "Iškarpinėje nėra vaizdo. Nukopijuokite vaizdą ir įklijuokite jį čia.",
+    "clipboardRefused": "Naršyklė neleido pasiekti iškarpinės. Paspauskite Ctrl+V, o „Mac“ kompiuteryje ⌘V.",
+    "tooLarge": "Vaizdas per didelis",
+    "tooLargeHint": "{name} yra didesnis nei 32\u00a0MiB. Pasirinkite mažesnį vaizdą.",
+    "fileUnread": "Nepavyko perskaityti failo",
+    "fileUnreadHint": "{name}: nepavyko perskaityti failo. Pasirinkite jį dar kartą.",
+    "pictureUnread": "Nuotrauka neįkelta",
+    "pictureUnreadHint": "Nieko nenuskaityta, nes {cause}. Įkelkite puslapį iš naujo arba pasirinkite savo vaizdą.",
+    "causes": {
+      "unreachable": "nuotraukos adresas neatsako",
+      "status": "serveris grąžino HTTP būseną {status}",
+      "type": "serveris nuotraukos neatsiuntė",
+      "changed": "serveris atsiuntė kitą failą"
+    },
+    "notLoaded": "Skaitytuvas neįkeltas",
+    "notLoadedHint": "Nieko nenuskaityta. Įkelkite puslapį iš naujo.",
+    "noWorker": "Skaitytuvo darbinė gija nepasileido.",
+    "refused": "Šio failo nuskaityti negalima",
+    "refusals": {
+      "QRS-001": "{name} nėra vaizdas, kurį skaitytuvas gali nuskaityti. Pasirinkite PNG, JPEG, WebP arba GIF failą. ({code})",
+      "QRS-002": "{name}: vaizdas skaitytuvui per platus arba per aukštas. Pasirinkite mažesnį. ({code})",
+      "QRS-003": "{name}: vaizde skaitytuvui per daug pikselių. Pasirinkite mažesnį. ({code})"
+    },
+    "refusedOther": "{name}: failas nepriimtas. {message} ({code})",
+    "fault": "Skaitytuvas sustojo",
+    "faultHint": "Skaitytuvas sustojo nuskaitymo metu. Vaizdas: {name}. Prieš kitą nuskaitymą įkelkite puslapį iš naujo. ({message})",
+    "comparing": "Nuskaitoma kiekvienu režimu: {name}…",
+    "compareNone": "nėra",
+    "compared": "Nuskaityti kodai ir kiekvieno nuskaitymo laikas šiame įrenginyje. Vaizdas: {name}.",
+    "compareStopped": "Palyginimas sustojo: {message}"
+  }
+}

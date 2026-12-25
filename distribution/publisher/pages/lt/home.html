@@ -1,0 +1,340 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">QR kodo skaitytuvas ir barkodų skaitytuvas, nemokamas ir atvirojo kodo</h1>
+<p class="lead">Šis QR kodo skaitytuvas nuskaito ir brūkšninius kodus iš nuotraukos, ekrano kopijos ar
+etiketės ir parodo kiekvieno kodo formatą bei tikslų tekstą. Jis nemokamas ir veikia tiek naršyklėje, tiek
+jūsų programėlėje.</p>
+<p class="actions"><a class="action" href="/lt/qr-kodo-skaitytuvo-diegimas/">Įdiegti skaitytuvą</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">Paskyros nereikia. Skaitymo variklis veikia be interneto, o demonstracijoje atidarytas vaizdas
+lieka jūsų įrenginyje.</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>0.14.2 versija šioje nuotraukoje nuskaito penkis kodus:</p>
+<dl>
+<dt>QR kodas</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">Kokius QR kodus ir brūkšninius kodus jis nuskaito?</h2>
+<p>Vienas nuskaitymas gali grąžinti kelis skirtingų formatų kodus. Kaip gerai nuskaitomas pažeistas ar
+pakreiptas kodas, priklauso nuo jo formato.</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR kodai</h3>
+<p>QR Code, Micro QR Code, rMQR Code</p>
+<p class="read">Šioje nuotraukoje: QR kodas, <code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>Matriciniai ir daugiaeiliai kodai</h3>
+<p>Data Matrix, Aztec, PDF417, MaxiCode</p>
+<p class="read">Šioje nuotraukoje: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>Prekių brūkšniniai kodai</h3>
+<p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
+<p class="read">Šioje nuotraukoje: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>Kiti brūkšniniai kodai</h3>
+<p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
+<p class="read">Šioje nuotraukoje: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">Skaitytuvas jūsų jau naudojamose programose</h2>
+<p>Visos toliau išvardytos versijos naudoja tą patį skaitymo variklį.
+<a href="/privacy/" hreflang="en">Privatumo puslapyje</a> (anglų kalba) paaiškinta, ką kiekviena jų skaito,
+saugo ir siunčia.</p>
+
+<h3 id="browser">Naršyklėje ir jūsų svetainėje</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>Naršyklės plėtinys</h4>
+<p>Spustelėkite vaizdą dešiniuoju pelės mygtuku ir pasirinkite „Nuskaityti šį vaizdą“. Kiekvieno kodo tekstą
+pamatysite prieš atidarydami nuorodą. Plėtinys skirtas „Firefox“. „Chrome“ ir „Edge“ versijų jų parduotuvėse
+dar nėra.</p>
+<p class="links"><a href="https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/" hreflang="en">Pridėti
+prie „Firefox“</a> <span>parduotuvės puslapis anglų kalba</span></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>„WordPress“ papildinys</h4>
+<p>Įdėkite skaitytuvą į puslapį bloku arba trumpuoju kodu. Lankytojas pasirenka vaizdą arba
+nufotografuoja.</p>
+<p class="links"><a href="https://lt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a>
+<span>aprašymas anglų kalba</span></p>
+</li>
+<li>
+<h4>„Joomla“ modulis</h4>
+<p>Tas pats skaitytuvas bet kurioje jūsų „Joomla“ šablono modulių vietoje.</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">Dizaino programoje, prieš spausdinant</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>QR Barcode Scanner programai „Canva“</h4>
+<p>Savo dizaine pasirinkite etiketės vaizdą ir palyginkite jo kodus su teisinga reikšme.</p>
+<p class="links"><span class="soon">Tikrina „Canva“</span> <a href="/lt/nuskaityti-qr-koda-canva/">Nuoseklus
+vadovas</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>„Adobe Express“ priedas</h4>
+<p>Nuskaito vieno dizaino puslapio arba pirmų 20 puslapių kodus.</p>
+<p class="links"><span class="soon">Tikrina „Adobe“</span>
+<a href="/lt/nuskaityti-qr-koda-is-nuotraukos/#adobe-express">Kaip naudoti</a></p>
+</li>
+<li>
+<h4>„Photoshop“ papildinys</h4>
+<p>Patikrina visus dokumento kodus arba tik pasirinktos srities kodus.</p>
+<p class="links"><span class="soon">Kuriama</span>
+<a href="/lt/nuskaityti-qr-koda-is-nuotraukos/#photoshop">Kaip naudoti</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">Kodo redaktoriuje arba užrašinėje</h3>
+<ul class="rows">
+<li>
+<h4>„VS Code“ plėtinys</h4>
+<p>Spustelėkite projekto vaizdą dešiniuoju mygtuku, nuskaitykite kodus ir nukopijuokite tekstą.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual
+Studio Marketplace</a>
+<a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>„Obsidian“ papildinys</h4>
+<p>Nuskaito saugyklos vaizdo kodus ir įrašo tekstą į užrašą.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian
+Community</a></p>
+</li>
+<li>
+<h4>„JupyterLab“ plėtinys</h4>
+<p>Failų naršyklėje spustelėkite vaizdą dešiniuoju mygtuku. Viskas vyksta naršyklės skirtuke.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>„napari“ papildinys</h4>
+<p>Įrėmina vaizdo sluoksnio kodus ir parodo jų tekstą.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>„ComfyUI“ mazgai</h4>
+<p>Patikrina, ar sugeneruotame vaizde tebėra teisinga nuoroda arba numeris.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">Su DI agentu</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP serveris</h4>
+<p>Jūsų DI asistentas nuskaito kodus vaizduose, kurie yra jūsų kompiuteryje.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a>
+<a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a>
+<a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Įgūdis (skill) programavimo agentams</h4>
+<p>Išmoko agentą pirmiau nuskaityti vaizdą ir tik tada naudoti kodą.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Papildinys, skirtas
+„Claude Code“ ir „Codex“</a></p>
+</li>
+<li>
+<h4>„OpenClaw“ papildinys</h4>
+<p>Nuskaito pokalbyje atsiųstos nuotraukos, ekrano kopijos ar kvito kodus.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">„OpenClaw“ svetainėje
+„ClawHub“</a></p>
+</li>
+<li>
+<h4>„Dify“ papildinys</h4>
+<p>Įrankis „Dify“ darbo eigoms ir agentams: pateikiate vaizdą, gaunate kodų tekstą.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify
+Marketplace</a></p>
+</li>
+<li>
+<h4>„Pi“ paketas</h4>
+<p>Nuskaito vaizdo kodus tiesiai iš programavimo agento „Pi“.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">„Pi“ svetainėje
+„npm“</a> <a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">„Pi“
+galerija</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">Automatizuojant darbus</h3>
+<ul class="rows">
+<li>
+<h4>HTTP paslauga jūsų serveryje</h4>
+<p>Mažas serveris: nusiunčiate jam vaizdą ir gaunate JSON ataskaitą.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">Konteinerio
+atvaizdas</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>Nuskaito saugyklos vaizdus ir praneša apie klaidą, jei trūksta laukiamo teksto.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub
+Marketplace</a></p>
+</li>
+<li>
+<h4>„n8n“ mazgas</h4>
+<p>Nuskaito jūsų darbo eigos vaizdų kodus jūsų pačių „n8n“ serveryje.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">„n8n“
+svetainėje „npm“</a></p>
+</li>
+<li>
+<h4>„Node-RED“ mazgas</h4>
+<p>Nuskaito vaizdo failą arba jo baitus kompiuteryje, kuriame veikia „Node-RED“.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED
+Library</a></p>
+</li>
+<li>
+<h4>„Activepieces“ komponentas</h4>
+<p>Į jūsų eigas prideda žingsnį, kuris nuskaito vaizdo kodus.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">„Activepieces“
+svetainėje „npm“</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>Apdoroja vaizdų adresų arba failų sąrašą ir kiekvienam vaizdui pateikia rezultatą.</p>
+<p class="links"><span>Anglų kalba:</span>
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">„Raycast“, „Zapier“, „Make“ ir „Replicate“ versijų jų kataloguose dar nėra. Jų
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">pirminis
+kodas</a> viešas, aprašymas anglų kalba.</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">Barkodų skaitytuvas jūsų programėlėje</h2>
+<div class="code">
+<div>
+<p>Paketuose yra pats skaitymo variklis, todėl jūsų programėlė vaizdus nuskaito be serverio.</p>
+<p>Pavyzdys parašytas „Python“ kalba. Įrašykite <a href="{{parcel.original}}">šią siuntos nuotrauką</a> šalia
+scenarijaus. Ant etiketės yra QR kodas ir „Code 128“ brūkšninis kodas, o pavyzdys kiekvienam išveda po vieną
+eilutę.</p>
+<p>„Python“ dokumentacija yra svetainėje <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Dar
+du puslapiai anglų kalba:
+<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">„Rust“ paketas
+svetainėje docs.rs</a> ir
+<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">pirmoji programa kiekviena
+kalba</a>.</p>
+<p>Yra ir trumpas vadovas lietuvių kalba: <a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/lt" hreflang="lt">kaip nuskaityti QR ar brūkšninį kodą iš nuotraukos</a>.</p>
+</div>
+<pre tabindex="0" aria-label="„Python“ pavyzdys"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript naršyklėje</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Komandų eilutė sistemose „macOS“ ir „Linux“</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Komandų eilutė sistemoje „Windows“</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>„Flutter“, „Swift“, „Kotlin“, .NET, „Go“, PHP, „Docker“ ir „Linux“ paketus rasite
+<a href="/lt/qr-kodo-skaitytuvo-diegimas/">diegimo puslapyje</a>.</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">Dažni klausimai</h2>
+<dl class="questions">
+<div><dt>Kaip nuskaityti QR kodą iš vaizdo?</dt>
+<dd>Naršyklėje „Firefox“ spustelėkite vaizdą dešiniuoju pelės mygtuku ir pasirinkite „Nuskaityti šį vaizdą“.
+Terminale įveskite <code>qrscan photo.jpg</code>.</dd></div>
+<div><dt>Ar mano vaizdas kur nors siunčiamas?</dt>
+<dd>Skaitymo variklis nieko nesiunčia. Kai kurios versijos veikia jūsų pasirinktame serveryje, pavyzdžiui,
+„Apify“ arba jūsų HTTP paslaugoje. Jos išvardytos <a href="/privacy/#integrations" hreflang="en">privatumo
+aprašyme</a> (anglų kalba).</dd></div>
+<div><dt>Ar skaitytuvas atidaro QR kodo nuorodą?</dt>
+<dd>Ne. Adresą matote kaip tekstą, ir jis atidaromas tik tada, kai tai padarote patys.</dd></div>
+<div><dt>Kokius vaizdus galima nuskaityti?</dt>
+<dd>PNG, JPEG, WebP ir GIF. Jei kodo nerandama, pasinaudokite
+<a href="/lt/nuskaityti-qr-koda-is-nuotraukos/#scan-tips">nuskaitymo patarimais</a>.</dd></div>
+<div><dt>Ar reikia interneto?</dt>
+<dd>Kodui nuskaityti nereikia. Variklis yra jūsų įdiegtame pakete ir veikia neprisijungus.</dd></div>
+<div><dt>Ar galima naudoti komerciniame produkte?</dt>
+<dd>Taip, jei išsaugosite licencijų tekstus. Kodui taikoma MIT licencija, kai kurioms dalims „Apache-2.0“.
+Išsamiau skaitykite <a href="/terms/" hreflang="en">licencijų puslapyje</a> (anglų kalba).</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">Turite tik vieną vaizdą? Nuskaitykite internetu</h2>
+<p>QR Code AI nuskaito kodą kamera arba iš vaizdo, nieko nediegiant. Ten pat galite sukurti kodų bandymui.</p>
+<ul>
+<li>Nuskaitykite kodą: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas">QR kodo skaitytuvas
+internetu</a> arba <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas">barkodų
+skaitytuvas internetu</a></li>
+<li>Telefone: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app">programėlė QR kodams</a> ir
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app">programėlė brūkšniniams
+kodams</a></li>
+<li>Susikurkite savo: <a href="https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85">sukurti QR kodą</a> arba
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius">sukurti brūkšninį
+kodą</a></li>
+<li>Vadovai su paveikslėliais: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations">QR kodai
+jūsų programose</a> ir
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations">brūkšniniai kodai
+jūsų programose</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

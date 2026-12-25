@@ -23,20 +23,21 @@ plugin.
 | Files in the plugin | What they are | Version | License |
 | --- | --- | --- | --- |
 | `manifest.json`, `index.html`, `styles.css`, `icons/` | the plugin's panel, copied from `src/`, and its icons: the QR Code AI palm of `media/icons/`, tinted for each theme by `scripts/icons.mjs` | 0.1.6 | MIT, in `LICENSE-MIT.txt` |
-| `index.js` | the plugin's code from `src/`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.6, engine 0.14.1 | MIT for the plugin's code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
-| `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.14.1 | |
+| `index.js` | the plugin's code from `src/`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.6, engine 0.14.2 | MIT for the plugin's code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
+| `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.14.2 | |
 | `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the plugin's code, and the list of parts with the engine's source revision | 0.1.6 | |
 
 The plugin as a whole is distributed under `MIT AND Apache-2.0`: the plugin's code and the engine's
 project-authored source are MIT, and Apache-2.0 covers the GS1 Barcode Syntax Dictionary the engine
-0.14.1 holds, the tables and checks generated or rewritten from it, and its reader parts derived
-from rxing. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1,
+0.14.2 holds, the tables and checks generated or rewritten from it, and its reader parts derived
+from rxing. Its search for the grids of QR codes derives from
+rqrr and quirc, whose MIT and ISC notices are in `THIRD-PARTY.md`. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1,
 prepared with the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under
 AGPL-3.0-or-later, were never submitted.
 
 The engine module inside `index.js` is the one of the published npm package, byte for byte:
-SHA-256 `b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3`, built from revision
-`9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a` (tag `v0.14.1`) of this repository. Only its loader changes, so that it
+SHA-256 `a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a`, built from revision
+`d835ee1999b4aa9395fb40041c5c0133eb40403d` (tag `v0.14.2`) of this repository. Only its loader changes, so that it
 takes the module from the file instead of fetching it. The engine's source is that
 revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>, named in `NOTICE.md`.
 

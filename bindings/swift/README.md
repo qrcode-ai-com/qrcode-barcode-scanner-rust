@@ -16,7 +16,7 @@ This folder holds the source of the Swift binding: it reads QR codes and barcode
 Add the published package by its repository URL, in Xcode or in a `Package.swift`:
 
 ```swift
-.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1")
+.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")
 ```
 
 Link its library to your target with
@@ -36,7 +36,7 @@ import QRCodeBarcodeScanner  // the local source package: import QrcodeAiScanner
 let json = try scan(image: imageData, profile: "full")
 ```
 
-For the [test label](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/fixtures/symbology/mixed-code128-qr.png), the report lists a
+For the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg), the report lists a
 `qr_code` with the text `https://qrc-ai.com/76xMa` and a `code128` with `STOCK-4827`. An image without
 a code gives an empty `detections` array, not an error.
 
@@ -54,6 +54,8 @@ rules for your `Codable` types:
 adds a `retail` key that groups GS1 codes by product number, the way a checkout scanner sends them.
 
 <!-- qrcode-ai-readme-actions:v2 -->
+
+**The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
 
@@ -161,16 +163,16 @@ installed `qrscan` command and hand you its report.
 The package SwiftPM reads lives in its own repository,
 [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
 with `Package.swift` at its root, the library product and module `QRCodeBarcodeScanner`, and
-the engine compiled for iOS devices, the iOS simulator and macOS. Version 0.14.1 is its tag
-`0.14.1`, whose `Package.swift` pins `QrcodeAiScannerFFI.xcframework.zip` of this repository's
-release [`swift-v0.14.1`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.1)
+the engine compiled for iOS devices, the iOS simulator and macOS. Version 0.14.2 is its tag
+`0.14.2`, whose `Package.swift` pins `QrcodeAiScannerFFI.xcframework.zip` of this repository's
+release [`swift-v0.14.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.2)
 by its sha256. Nothing in it is edited by hand:
 [`scripts/stage-swift-package.py`](../../scripts/stage-swift-package.py) writes it from
 [`package/`](package/) and the engine tag `package/satellite.json` pins, and the workflow
 [Swift package](../../.github/workflows/swift-package.yml) builds it, compares that repository
 with its stage and installs it in a clean Swift package on macOS, where it reads both codes of
-the mixed fixture in the fast, full and frame profiles. On 22 December 2026 a clean SwiftPM
-consumer on macOS resolved the tag `0.14.1` by its URL, built it and read both codes of that
+the mixed fixture in the fast, full and frame profiles. On 25 December 2026 a clean SwiftPM
+consumer on macOS resolved the tag `0.14.2` by its URL, built it and read both codes of that
 fixture in the three profiles, with no time budget; a scan on an iOS simulator or device is not yet qualified. The package is listed on the
 [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). The release steps and the index submission are the
 owner's, in [LISTING.md](LISTING.md).
@@ -235,7 +237,7 @@ impossible: **Guard A** rejects a tag whose `Package.swift` is still in dev
 checksum ≠ the pin. So a tagged release either resolves cleanly for consumers or
 never ships.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 ## License
 
@@ -244,7 +246,7 @@ derived from rxing and the GS1 Barcode Syntax Dictionary, both under Apache-2.0,
 `MIT AND Apache-2.0`; it carries `LICENSE` and `LICENSING.md` inside its bundle. The
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
-Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
+Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->
 

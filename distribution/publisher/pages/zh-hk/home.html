@@ -1,0 +1,270 @@
+<section class="hero leaf" aria-labelledby="title">
+<div>
+<h1 id="title">免費二維碼及<span class="whole">條碼掃描器</span>，開放原始碼</h1>
+<p class="lead">掃描相片、螢幕截圖或標籤上的二維碼（QR Code）和條碼，即時看到每個碼的格式和完整文字。免費使用，在瀏覽器或您自己的應用程式內都可以運行。</p>
+<p class="actions"><a class="action" href="/zh-hk/install-qr-code-scanner/">安裝掃描器</a>
+<a class="action second" {{demo}}>{{demo.button}}</a></p>
+<p class="note">毋須註冊帳戶。辨識引擎可離線運作，您在試用頁開啟的圖片只會留在您的裝置上。</p>
+</div>
+<figure class="sample">
+<img {{market}} fetchpriority="high">
+<figcaption>
+<p>0.14.2 版從這張相片讀到五個碼：</p>
+<dl>
+<dt>QR Code</dt><dd><code>{{market.qr_code}}</code></dd>
+<dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
+<dt>{{market.data_matrix.format}}</dt><dd><code>{{market.data_matrix}}</code></dd>
+<dt>{{market.code128.format}}</dt><dd><code>{{market.code128}}</code></dd>
+<dt>{{market.aztec.format}}</dt><dd><code>{{market.aztec}}</code></dd>
+</dl>
+</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="formats">
+<h2 id="formats">可以讀取哪些二維碼和條碼？</h2>
+<p>掃描一次就可以讀到多個不同格式的碼。破損或歪斜的碼是否容易讀取，會因格式而異。</p>
+<ul class="formats">
+<li>
+<img {{qr}} loading="lazy">
+<h3>QR Code</h3>
+<p>QR Code、Micro QR Code、rMQR Code</p>
+<p class="read">這張相片中：QR Code、<code>{{qr.qr_code}}</code></p>
+</li>
+<li>
+<img {{matrix}} loading="lazy">
+<h3>矩陣式與堆疊式條碼</h3>
+<p>Data Matrix、Aztec、PDF417、MaxiCode</p>
+<p class="read">這張相片中：{{matrix.data_matrix.format}}、<code>{{matrix.data_matrix}}</code></p>
+</li>
+<li>
+<img {{product}} loading="lazy">
+<h3>產品條碼</h3>
+<p><span class="whole">EAN-13</span>、<span class="whole">EAN-8</span>、<span class="whole">UPC-A</span>、<span class="whole">UPC-E</span></p>
+<p class="read">這張相片中：<span class="whole">{{product.ean13.format}}</span>、<code>{{product.ean13}}</code></p>
+</li>
+<li>
+<img {{label}} loading="lazy">
+<h3>其他條碼</h3>
+<p>Code 128、Code 39、Code 93、Codabar、ITF、Telepen、GS1 DataBar、DataBar Limited、DataBar Expanded</p>
+<p class="read">這張相片中：{{label.code128.format}}、<code>{{label.code128}}</code></p>
+</li>
+</ul>
+</section>
+
+<section class="tint" aria-labelledby="integrations">
+<h2 id="integrations">在您常用的工具加入掃描器</h2>
+<p>這些工具都使用同一個辨識引擎。<a href="/privacy/" hreflang="en">私隱</a>頁面（英文）說明每項工具會讀取、儲存和傳送哪些資料。</p>
+
+<h3 id="browser">在瀏覽器和您的網站上</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{extension}} loading="lazy">
+<h4>瀏覽器擴充功能</h4>
+<p>在圖片上按滑鼠右鍵，選擇「掃描這張圖片」。開啟連結之前，您就能先看到每個碼的文字。擴充功能已在 Firefox 上架，Chrome 和 Edge 版本尚未在商店上架。</p>
+<p class="links"><a href="https://addons.mozilla.org/zh-TW/firefox/addon/qr-code-barcode-scanner/">安裝到 Firefox</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>WordPress 外掛</h4>
+<p>用區塊或短代碼把掃描器放進頁面，訪客可以選擇圖片或直接拍照。</p>
+<p class="links"><a href="https://zh-hk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress.org</a> <span>說明為英文</span></p>
+</li>
+<li>
+<h4>Joomla 模組</h4>
+<p>同一個掃描器，可放在 Joomla 佈景主題的模組位置。</p>
+<p class="links"><a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla Extensions Directory</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="design">在設計工具中，付印之前</h3>
+<div class="split pair">
+<ul class="cards">
+<li class="card">
+<img {{parcel}} loading="lazy">
+<h4>Canva 專用 QR Barcode Scanner</h4>
+<p>在設計中選取標籤圖片，比對碼的內容與正確的值。</p>
+<p class="links"><span class="soon">Canva 審查中</span> <a href="/zh-hk/canva-qr-code-scanner/">逐步教學</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>Adobe Express 附加元件</h4>
+<p>讀取設計中單一頁面或前 20 頁的碼。</p>
+<p class="links"><span class="soon">Adobe 審查中</span> <a href="/zh-hk/scan-qr-code-help/#adobe-express">使用方式</a></p>
+</li>
+<li>
+<h4>Photoshop 外掛程式</h4>
+<p>檢查整份文件內的碼，或只檢查您選取範圍內的碼。</p>
+<p class="links"><span class="soon">開發中</span> <a href="/zh-hk/scan-qr-code-help/#photoshop">使用方式</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="editors">在程式碼編輯器或筆記本中</h3>
+<ul class="rows">
+<li>
+<h4>VS Code 擴充功能</h4>
+<p>在項目中的圖片上按滑鼠右鍵，即可讀取碼並複製文字。</p>
+<p class="links"><span>英文：</span> <a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">Visual Studio Marketplace</a> <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open VSX</a></p>
+</li>
+<li>
+<h4>Obsidian 外掛</h4>
+<p>讀取儲存庫內圖片上的碼，並把文字插入筆記。</p>
+<p class="links"><span>英文：</span> <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian Community</a></p>
+</li>
+<li>
+<h4>JupyterLab 擴充功能</h4>
+<p>在檔案清單的圖片上按滑鼠右鍵。所有處理都在分頁內完成。</p>
+<p class="links"><span>英文：</span> <a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">PyPI</a></p>
+</li>
+<li>
+<h4>napari 外掛</h4>
+<p>在圖像圖層上框出每個碼，並顯示其文字。</p>
+<p class="links"><span>英文：</span> <a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari hub</a></p>
+</li>
+<li>
+<h4>ComfyUI 節點</h4>
+<p>檢查生成的圖片是否仍含有正確的連結或號碼。</p>
+<p class="links"><span>英文：</span> <a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">Comfy Registry</a></p>
+</li>
+</ul>
+
+<h3 id="agents">配合 AI 代理</h3>
+<div class="split">
+<ul class="cards">
+<li class="card">
+<img {{agents}} loading="lazy">
+<h4>MCP 伺服器</h4>
+<p>讓您的 AI 助理讀取電腦內圖片上的碼。</p>
+<p class="links"><span>英文：</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2" hreflang="en">npm</a> <a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner" hreflang="en">MCP Registry</a> <a href="https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp" hreflang="en">Glama</a></p>
+</li>
+</ul>
+<ul class="rows">
+<li>
+<h4>程式開發代理的技能</h4>
+<p>教代理先掃描圖片，再使用碼的內容。</p>
+<p class="links"><span>英文：</span> <a href="https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner" hreflang="en">ClawHub</a> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin" hreflang="en">Claude Code 與 Codex 外掛</a></p>
+</li>
+<li>
+<h4>OpenClaw 外掛</h4>
+<p>讀取對話中收到的相片、螢幕截圖或收據內的碼。</p>
+<p class="links"><span>英文：</span> <a href="https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner" hreflang="en">ClawHub 上的 OpenClaw</a></p>
+</li>
+<li>
+<h4>Dify 外掛</h4>
+<p>供 Dify 工作流程和代理使用的工具：輸入圖片，輸出碼的文字。</p>
+<p class="links"><span>英文：</span> <a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify Marketplace</a></p>
+</li>
+<li>
+<h4>Pi 套件</h4>
+<p>在程式開發代理 Pi 內讀取圖片上的碼。</p>
+<p class="links"><span>英文：</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">npm 上的 Pi</a> <a href="https://pi.dev/packages/@qrcode-ai-com/pi-qrcode-barcode-scanner" hreflang="en">Pi 展示頁</a></p>
+</li>
+</ul>
+</div>
+
+<h3 id="automation">在自動化流程中</h3>
+<ul class="rows">
+<li>
+<h4>自行架設的 HTTP 服務</h4>
+<p>小型伺服器：送出圖片，就會收到 JSON 報告。</p>
+<p class="links"><span>英文：</span> <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">容器映像檔</a></p>
+</li>
+<li>
+<h4>GitHub Action</h4>
+<p>讀取儲存庫中的圖片，缺少應有的文字時就回報失敗。</p>
+<p class="links"><span>英文：</span> <a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Marketplace</a></p>
+</li>
+<li>
+<h4>n8n 節點</h4>
+<p>在您自行架設的 n8n 伺服器上，讀取工作流程圖片上的碼。</p>
+<p class="links"><span>英文：</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">npm 上的 n8n</a></p>
+</li>
+<li>
+<h4>Node-RED 節點</h4>
+<p>在執行 Node-RED 的電腦上，讀取圖片檔或圖片的位元組資料。</p>
+<p class="links"><span>英文：</span> <a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED Library</a></p>
+</li>
+<li>
+<h4>Activepieces 元件</h4>
+<p>在流程中加入讀取圖片的步驟。</p>
+<p class="links"><span>英文：</span> <a href="https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner" hreflang="en">npm 上的 Activepieces</a></p>
+</li>
+<li>
+<h4>Apify Actor</h4>
+<p>批量掃描圖片網址或檔案，每張圖片各有一筆結果。</p>
+<p class="links"><span>英文：</span> <a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify Store</a></p>
+</li>
+</ul>
+
+<p class="note">Raycast、Zapier、Make 和 Replicate 的整合尚未在各自的商店上架。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations" hreflang="en">原始碼</a>已公開，說明為英文。</p>
+<p class="note" lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>
+</section>
+
+<section class="brand-ground" aria-labelledby="packages">
+<h2 id="packages">在您的程式中加入條碼掃描器</h2>
+<div class="code">
+<div>
+<p>套件本身就包含辨識引擎，您的應用程式毋須呼叫伺服器就能讀取圖片。</p>
+<p>範例以 Python 撰寫。請把<a href="{{parcel.original}}">這張包裹相片</a>存到程式檔旁邊。標籤上有一個二維碼和一個 Code 128 條碼，範例會為每個碼輸出一行。</p>
+<p>Python 文件在 <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}。另外兩個頁面也是英文：<a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">docs.rs 上的 Rust 文件</a>和<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner" hreflang="en">各種語言的首個程式</a>。</p>
+<p>另有繁體中文簡短指南：<a href="https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/zh-tw" hreflang="zh-TW">從相片讀取 QR Code 或條碼</a>。</p>
+</div>
+<pre tabindex="0" aria-label="Python 範例"><code>import qrcode_barcode_scanner as qr
+
+with open("parcel.jpg", "rb") as image:
+    report = qr.scan(image.read())
+
+for code in report["detections"]:
+    print(code["symbology"], code["content"]["text"])
+
+<span class="output"># qr_code {{parcel.qr_code}}
+# code128 {{parcel.code128}}</span></code></pre>
+</div>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">瀏覽器中的 JavaScript</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">macOS 和 Linux 命令列</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Windows 命令列</a><code>choco install qrcode-barcode-scanner</code></li>
+</ul>
+<p>Flutter、Swift、Kotlin、.NET、Go、PHP、Docker 和 Linux 套件請見<a href="/zh-hk/install-qr-code-scanner/">安裝頁面</a>。</p>
+</section>
+
+<section aria-labelledby="questions">
+<h2 id="questions">常見問題</h2>
+<dl class="questions">
+<div><dt>如何掃描圖片中的二維碼？</dt>
+<dd>在 Firefox 中，於圖片上按滑鼠右鍵，選擇「掃描這張圖片」。在終端機中，請輸入 <code>qrscan photo.jpg</code>。</dd></div>
+<div><dt>我的圖片會傳送到其他地方嗎？</dt>
+<dd>辨識引擎不會傳送任何資料。有些整合會在您選擇的伺服器上執行，例如 Apify 或您自己的 HTTP 服務。<a href="/privacy/#integrations" hreflang="en">私隱說明</a>（英文）列出了是哪些整合。</dd></div>
+<div><dt>掃描器會自動開啟二維碼內的連結嗎？</dt>
+<dd>不會。網址會以文字顯示，只有您自己開啟時，連結才會打開。</dd></div>
+<div><dt>可以讀取哪些圖片？</dt>
+<dd>PNG、JPEG、WebP 和 GIF。如果找不到碼，請參考<a href="/zh-hk/scan-qr-code-help/#scan-tips">掃描貼士</a>。</dd></div>
+<div><dt>需要連接網絡嗎？</dt>
+<dd>讀取碼時毋須上網。引擎已包含在安裝的套件內，可離線運作。</dd></div>
+<div><dt>可以用在商業產品嗎？</dt>
+<dd>可以，只要保留授權聲明即可。原始碼採用 MIT 授權，部分內容採用 Apache-2.0。詳情請見英文的<a href="/terms/" hreflang="en">授權頁面</a>。</dd></div>
+</dl>
+</section>
+
+<section class="online turquoise" aria-labelledby="online">
+<div>
+<h2 id="online">只有一張圖片？直接在網上掃描</h2>
+<p>QR Code AI 網站可以用相機或從圖片讀取，毋須安裝。您也可以在那裏製作測試用的碼。</p>
+<ul>
+<li>讀取：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">網上掃描二維碼</a>或<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">網上條碼掃描</a></li>
+<li>用手機：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">二維碼掃描器 App</a> 和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">條碼掃描器 App</a></li>
+<li>製作：<a href="https://qrcode-ai.com/zh-HK/qr-code-generator">製作二維碼</a>或<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8">製作條碼</a></li>
+<li>圖解教學：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">在您的工具中讀取二維碼</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">在您的工具中讀取條碼</a></li>
+</ul>
+</div>
+<img {{online}} loading="lazy">
+</section>

@@ -11,6 +11,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { LANGUAGES, languageFiles } from '../scripts/languages.mjs';
 import { zipEntries, zipRead } from '../scripts/zip.mjs';
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -47,9 +48,12 @@ test('the VSIX holds exactly the extension files, and stays small', () => {
     'extension/dist/qrcode-barcode-scanner_bg.wasm',
     'extension/dist/worker.js',
     'extension/images/icon.png',
+    ...LANGUAGES.map((code) => `extension/l10n/bundle.l10n.${code}.json`),
     'extension/package.json',
+    'extension/package.nls.json',
+    ...LANGUAGES.map((code) => `extension/package.nls.${code}.json`),
     'extension/readme.md',
-  ]);
+  ].sort());
   // About 1 MB today; node_modules, sources or source maps would push it well past this bound.
   assert.ok(vsix.length < 1_500_000, `${vsix.length} bytes`);
   for (const entry of entries) assert.ok(entry.size < 3_000_000, `${entry.name}: ${entry.size} bytes`);
@@ -88,17 +92,24 @@ test('the manifest names one universal extension of the proposed publisher', () 
   assert.match(xml, /<Icon>extension\/images\/icon\.png<\/Icon>/);
   assert.match(xml, /<Categories>Other,Testing<\/Categories>/);
   assert.deepEqual(JSON.parse(text('extension/package.json')), manifest, 'the packaged manifest is the source manifest');
+  // The listings show the English texts, not their keys.
+  const nls = JSON.parse(text('extension/package.nls.json'));
+  const decoded = xml.replace(/&amp;/g, '&');
+  assert.ok(decoded.includes(`<DisplayName>${nls.displayName}</DisplayName>`), 'the name in English');
+  assert.ok(decoded.includes(nls.description.slice(0, 60)), 'the description in English');
+  assert.ok(!/%[\w.]+%/.test(xml), 'no key is shown');
+  for (const name of languageFiles(here)) assert.deepEqual(JSON.parse(text(`extension/${name}`)), JSON.parse(readFileSync(join(here, name), 'utf8')), name);
   assert.deepEqual([...read('extension/images/icon.png').subarray(0, 8)], [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 });
 
-test('the bundled engine is the published 0.14.1 module, byte for byte', () => {
+test('the bundled engine is the published 0.14.2 module, byte for byte', () => {
   const info = JSON.parse(text('extension/dist/engine/build-info.json'));
   assert.deepEqual(info, engineInfo);
   const wasm = read('extension/dist/qrcode-barcode-scanner_bg.wasm');
   assert.equal(sha256(wasm), info.wasm.sha256);
-  // The SHA-256 that distribution/releases/v0.14.1.json records, built at the v0.14.1 tag commit.
-  assert.equal(info.wasm.sha256, 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3');
-  assert.equal(info.source_revision, '9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a');
+  // The SHA-256 that distribution/releases/v0.14.2.json records, built at the v0.14.2 tag commit.
+  assert.equal(info.wasm.sha256, 'a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a');
+  assert.equal(info.source_revision, 'd835ee1999b4aa9395fb40041c5c0133eb40403d');
   for (const file of ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md']) {
     assert.ok(read(`extension/dist/engine/${file}`).equals(readFileSync(join(engineRoot, file))), file);
   }
@@ -125,7 +136,7 @@ test('the README holds no SVG image, only absolute links, and the ten QR Code AI
     'qr-code-generator', 'barcode-generator', 'qr-code-generator/link', 'barcode-generator/code-128', 'qr-code-scanner/app', 'barcode-scanner/app'];
   const prose = readme.split('\n\n').filter((paragraph) => /^[A-Z]/.test(paragraph) && paragraph.split(/\s+/).length >= 8);
   for (const path of pages) assert.ok(prose.some((paragraph) => paragraph.includes(`](${root}${path})`)), path);
-  assert.match(readme, /Maintained by \*\*Thibaut Mélen & Nicolas Cella\*\* for \*\*QR Code AI\*\*, a product of \*\*SuperNovae Studio\*\*\./);
+  assert.match(readme, /Maintained by \*\*Thibaut Mélen & Nicolas Cella\*\* for \[QR Code AI\]\(https:\/\/qrcode-ai\.com\/en-US\), a product of \*\*SuperNovae Studio\*\*\./);
   assert.ok(readme.includes('[Ask ChatGPT](https://chatgpt.com/?q='), 'the Ask AI badges become text links');
   assert.ok(readme.includes('<!-- qrcode-ai-readme-actions:v2 -->'));
   const ask = [...readme.matchAll(/\[Ask ([^\]]+)\]\(https:\/\/[^)\s]+\)/g)].map((match) => match[1]);
@@ -141,20 +152,20 @@ test('the README holds no SVG image, only absolute links, and the ten QR Code AI
   }
 });
 
-test('LICENSE.md states the licenses: MIT extension code, MIT AND Apache-2.0 engine 0.14.1 with its notices', () => {
+test('LICENSE.md states the licenses: MIT extension code, MIT AND Apache-2.0 engine 0.14.2 with its notices', () => {
   const license = text('extension/LICENSE.md');
   assert.match(license, /## The extension's own code: MIT\n/);
   assert.match(license, /## The bundled scanner engine: MIT AND Apache-2\.0\n/);
   assert.equal(license.match(/MIT License\n\nCopyright \(c\) \d{4}/g).length, 2, 'the MIT text of the extension and of the engine package');
-  assert.ok(license.includes('`@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.1`'));
-  assert.ok(license.includes('9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a'));
+  assert.ok(license.includes('`@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2`'));
+  assert.ok(license.includes('d835ee1999b4aa9395fb40041c5c0133eb40403d'));
   assert.ok(license.includes('`dist/engine/LICENSE-APACHE-2.0`'));
   assert.ok(license.includes('`dist/engine/NOTICE`'));
   assert.ok(!/AGPL|AFFERO/i.test(license), 'no AGPL text or name');
   assert.equal(manifest.license, 'MIT AND Apache-2.0');
 });
 
-test('the unpacked VSIX passes the extension tests', () => {
+test('the unpacked VSIX passes the extension tests, in English and in the other languages', () => {
   for (const entry of entries.filter((candidate) => candidate.name.startsWith('extension/'))) {
     const target = join(unpacked, ...entry.name.slice('extension/'.length).split('/'));
     mkdirSync(dirname(target), { recursive: true });
@@ -162,13 +173,13 @@ test('the unpacked VSIX passes the extension tests', () => {
   }
   // A nested runner that inherits NODE_TEST_CONTEXT reports to its parent instead of printing TAP.
   const { NODE_TEST_CONTEXT: _parent, ...env } = process.env;
-  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', join(here, 'test', 'extension.test.mjs')], {
+  const result = spawnSync(process.execPath, ['--test', '--test-reporter=tap', join(here, 'test', 'extension.test.mjs'), join(here, 'test', 'languages.test.mjs')], {
     env: { ...env, QRSCAN_VSCODE_EXTENSION_DIR: unpacked },
     encoding: 'utf8',
     timeout: 300_000,
   });
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const passed = Number(/^# pass (\d+)$/m.exec(result.stdout)?.[1]);
-  assert.ok(passed >= 19, `${passed} extension tests passed on the unpacked VSIX`);
+  assert.ok(passed >= 25, `${passed} extension tests passed on the unpacked VSIX`);
   assert.match(result.stdout, /^# fail 0$/m);
 });

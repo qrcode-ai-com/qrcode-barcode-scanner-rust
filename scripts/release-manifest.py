@@ -74,7 +74,9 @@ HOSTS = ("github.com", "static.crates.io", "index.crates.io", "registry.npmjs.or
 HOST_SUFFIX = ".githubusercontent.com"
 NPM_REGISTRY = "https://registry.npmjs.org/"
 PYPI_FILES = "https://files.pythonhosted.org/"
-LIMIT = 256 * 1024 * 1024  # one public file, or one member of an archive
+LIMIT = 256 * 1024 * 1024  # one member of an archive
+# One public file. With the photographs of its pages, a source archive has weighed 323 MB.
+FILE_LIMIT = 512 * 1024 * 1024
 HEX40 = re.compile(r"[0-9a-f]{40}")
 HEX64 = re.compile(r"[0-9a-f]{64}")
 TAG = re.compile(r"v(\d+\.\d+\.\d+)")
@@ -127,7 +129,7 @@ class Anonymous(urllib.request.BaseHandler):
     http_request = https_request = check
 
 
-def read_capped(stream, url, limit=LIMIT):
+def read_capped(stream, url, limit=FILE_LIMIT):
     data = stream.read(limit + 1)
     require(len(data) <= limit, f"{url} is larger than {limit} bytes")
     return data

@@ -196,7 +196,7 @@ jobs:
           echo "ZIG_GLOBAL_CACHE_DIR=$RUNNER_TEMP/zig-global-cache" >> "$GITHUB_ENV"
       - name: cargo-zigbuild 0.23.4
         if: runner.os == 'Linux'
-        uses: taiki-e/install-action@062d82859d20a0f57c83c675991076a8024f2d02 # v2.91.1
+        uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
           tool: cargo-zigbuild@0.23.4
       - name: Build the library at the floor of its target
@@ -309,7 +309,7 @@ jobs:
           - { platform: x86_64-linux-gnu, runner: ubuntu-24.04, ruby: "4.0" }
           - { platform: aarch64-linux-gnu, runner: ubuntu-24.04-arm, ruby: "3.3" }
           - { platform: x86_64-darwin, runner: macos-15-intel, ruby: "3.3" }
-          - { platform: arm64-darwin, runner: macos-15, ruby: "3.3" }
+          - { platform: arm64-darwin, runner: macos-26, ruby: "3.3" }
           - { platform: x64-mingw-ucrt, runner: windows-2025, ruby: "3.3" }
     env:
       PLATFORM: ${{ matrix.platform }}

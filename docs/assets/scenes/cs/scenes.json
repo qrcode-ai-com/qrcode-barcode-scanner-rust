@@ -1,0 +1,320 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Krabice meruněk připravená k odeslání",
+      "alt": "Levandulově modrý balík na stole stejné barvy při pohledu shora: na bílém štítku je tmavě fialový QR kód na světle fialovém podkladu a široký čárový kód. Kolem leží červenolící meruňky, svazek levandule převázaný provázkem a sklenice meruňkové marmelády se lžičkou.",
+      "dominant_color": "#969dd0",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295800,
+        "sha256": "a235fb500e430aef87a70b59fea73ef350f8ed6d66c6005c59bdf22677492d40"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24402,
+        "sha256": "a9b24f08aecf567a58da55db2df2e9a911bffefce178ecf3a30fb437a223510b"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/cs-CZ",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 654.762,
+                "y": 267.66013
+              },
+              {
+                "x": 941.04767,
+                "y": 251.08023
+              },
+              {
+                "x": 961.5801,
+                "y": 536.03143
+              },
+              {
+                "x": 674.4913,
+                "y": 553.8464
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 317.5,
+                "y": 685.5
+              },
+              {
+                "x": 809.5,
+                "y": 685.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Plakát letního večera na dvoře s pavlačemi",
+      "alt": "Zarámovaný koncertní plakát na tmavě zelené zdi, osvětlený lampou: jantarový skleněný měsíc mezi vlnami barevného skla, jméno Ondaluna a velký QR kód na vstupenky. Vlevo večerní dvůr s pavlačí, muškáty, řetězem žárovek a kulatými stolky.",
+      "dominant_color": "#1f3115",
+      "score": 79,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 256636,
+        "sha256": "00217d13a6590f30a4e02846bcdbb7c09c9ccc03bdea3d4326c4da1941ee64dc"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23002,
+        "sha256": "891031a05f3bd509d6e8f2e6e10719dc937216b5971e5e82836507d3730a32e4"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/cs-CZ",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1011.9422,
+                "y": 561.2556
+              },
+              {
+                "x": 1381.9269,
+                "y": 557.8085
+              },
+              {
+                "x": 1379.1763,
+                "y": 929.3711
+              },
+              {
+                "x": 1011.6229,
+                "y": 929.1707
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Kartička s menu na stole staré kavárny",
+      "alt": "Mátově zelená kartička s velkým tmavým QR kódem na stole z červeného mramoru, vedle káva s mléčnou pěnou a sklenice vody na tácku, dva plátky makového závinu a miska švestek. Na kartičce stojí „Dobré ráno, káva už voní.“ a „Naskenujte si menu“.",
+      "dominant_color": "#562121",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 276694,
+        "sha256": "a2159fc13a4398f5cf80bc991f08787473972c8035f7c6ea0654388549bb6672"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24376,
+        "sha256": "08dd08ea46d4f8c58af2e6d1901033c918e48b5a267087bbdc06dad559e086a4"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/cs-CZ",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 227.73218,
+                "y": 334.2876
+              },
+              {
+                "x": 582.4361,
+                "y": 330.33545
+              },
+              {
+                "x": 592.18555,
+                "y": 675.61774
+              },
+              {
+                "x": 235.54807,
+                "y": 694.06824
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Pět kódů na korálovém ubrusu z trhu",
+      "alt": "Korálový ubrus na trhu při pohledu shora: červené a žluté papriky, švestky, česnek, kukuřice, makovice a lišky kolem pěti kódů. Čárový kód na štítku švestek, QR kód na cedulce „Dnes lečo“, Data Matrix na modré kartičce s mákem, druhý čárový kód a kód Aztec na účtence za 360 Kč.",
+      "dominant_color": "#ef8c83",
+      "score": 76,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292025,
+        "sha256": "15f0d52a4b984ceddf585bac7920bddc8596a76b94a6629d4ec8bb1882520ace"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24482,
+        "sha256": "606c42ad7045a75689ca98eff4517f6f816786b8d6d3243e1533d4f3bbc98f91"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/cs-CZ",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 721.136,
+                "y": 334.59195
+              },
+              {
+                "x": 1046.5787,
+                "y": 335.2695
+              },
+              {
+                "x": 1046.7804,
+                "y": 662.4335
+              },
+              {
+                "x": 721.1086,
+                "y": 660.0692
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 141.5,
+                "y": 280.5
+              },
+              {
+                "x": 556.0,
+                "y": 280.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "BEDNA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 402.74405,
+                "y": 554.13574
+              },
+              {
+                "x": 595.9705,
+                "y": 552.80115
+              },
+              {
+                "x": 596.73834,
+                "y": 746.82513
+              },
+              {
+                "x": 403.08823,
+                "y": 748.33765
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1193.0,
+                "y": 618.5
+              },
+              {
+                "x": 1424.0,
+                "y": 618.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "CZK 360",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1203.0122,
+                "y": 694.3913
+              },
+              {
+                "x": 1421.2386,
+                "y": 695.9185
+              },
+              {
+                "x": 1420.0344,
+                "y": 914.5081
+              },
+              {
+                "x": 1201.2218,
+                "y": 913.1147
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

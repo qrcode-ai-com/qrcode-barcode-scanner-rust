@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-wordpress",
-  "version": "0.1.4",
+  "version": "0.1.7",
   "private": true,
   "description": "WordPress plugin that reads QR codes and barcodes in the visitor's browser with the published WASM",
   "type": "module",
@@ -15,13 +15,14 @@
     "node": "^22.22.2 || ^24.15.0"
   },
   "config": {
-    "wasmSha256": "f8c856d828549baf05350bd4d78df53213d4495f5b149424af76b271c72642eb"
+    "wasmSha256": "a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
     "inspect": "node scripts/inspect.mjs build",
-    "test": "node --test test/unit.test.mjs test/component.test.mjs",
+    "test": "node --test test/unit.test.mjs test/component.test.mjs test/languages.test.mjs",
     "test:playground": "node test/playground.mjs",
+    "test:wordpress": "node test/wordpress.mjs",
     "test:reproduce": "node test/reproduce.mjs",
     "artwork": "node scripts/artwork.mjs",
     "assets": "node scripts/directory-assets.mjs",
@@ -29,7 +30,7 @@
     "test:directory": "node test/directory.mjs"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.0"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.2"
   },
   "devDependencies": {
     "@wordpress/scripts": "37.2.0",

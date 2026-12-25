@@ -1,0 +1,125 @@
+<h1>Hulp bij QR-code scannen vanaf een afbeelding</h1>
+<p class="lead">QR-code scannen vanaf een afbeelding lukt als de code scherp en volledig is en er een lege
+rand omheen zit. Hier lees je wat je doet als een code niet wordt gelezen of als er een melding verschijnt, en
+waar je <a href="#issues">een vraag stelt</a>.</p>
+
+<h2 id="image-files">Formaten en grootte van afbeeldingen</h2>
+<p>De scanner leest PNG-, JPEG-, WebP- en GIF-bestanden. Elk programma heeft een eigen limiet:</p>
+<ul>
+<li><strong>Browserextensie:</strong> 32 MB per afbeelding.</li>
+<li><strong>Adobe Express:</strong> 32 MB per bestand, 10.000 pixels per zijde en 64 megapixels.</li>
+<li><strong>Photoshop:</strong> 32 MiB per bestand. Boven 16.777.216 pixels leest de plug-in een verkleind
+voorbeeld van het document of de selectie.</li>
+<li><strong>Canva:</strong> de app leest het originele bestand, van vóór het bijsnijden en de filters.</li>
+</ul>
+<p>Is een bestand te groot, exporteer dan één etiket tegelijk.</p>
+
+<h2 id="several-codes">Meerdere codes in één afbeelding</h2>
+<p>De scanner toont alle codes die hij vindt, elk met formaat en tekst. Je hoeft niets in te stellen.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>De browserextensie heeft vijf codes gelezen op de foto van de markttafel: een QR-code, een
+<span class="whole">EAN-13</span>, een Data Matrix, een Code 128 en een Aztec-code.</p>
+</figcaption>
+</figure>
+<p>Heb je maar één code nodig, snijd de afbeelding dan vóór het scannen rond die code bij. In Photoshop is een
+selectie genoeg.</p>
+
+<h2 id="scan-tips">Geen code gevonden</h2>
+<ol>
+<li><strong>Gebruik een scherpere afbeelding.</strong> Een code die te klein, onscherp of sterk gecomprimeerd
+is, verliest details. Neem het originele bestand in plaats van een schermafbeelding.</li>
+<li><strong>Laat een rand vrij.</strong> Zorg voor een lichte, lege ruimte rond de code, zonder tekst of
+kader.</li>
+<li><strong>Kies de grondigste stand:</strong> ‘Grondig’ in de extensie, <strong lang="en">Full</strong> in de
+panelen van Canva, Adobe Express en Photoshop. ‘Snel’ (<strong lang="en">Fast</strong>) past bij scherpe
+afbeeldingen, ‘Snelst’ (<strong lang="en">Frame</strong>) bij grote, goed zichtbare codes.</li>
+<li><strong>Test het geëxporteerde bestand.</strong> Een reflectie, een schaduw of een element over de code
+kan hem onleesbaar maken.</li>
+<li><strong>Vergelijk met een voorbeeld dat zeker werkt:</strong> op de
+<a href="/nl/qr-code-scanner-installeren/#first-scan">foto van het pakket</a> staan twee bekende codes.</li>
+</ol>
+<p>Acht oorzaken met foto’s: <a href="/nl/qr-code-werkt-niet/">waarom een QR-code niet werkt</a>.</p>
+
+<h2 id="text">De gelezen tekst is anders dan verwacht</h2>
+<p>De vergelijking let op hoofdletters, spaties en onzichtbare tekens: <code>STOCK-4827</code> is iets anders
+dan <code>stock-4827</code>. Een webadres verschijnt als tekst, dus lees het voordat je het opent. Geen enkel
+paneel opent zelf een link.</p>
+
+<h2 id="errors">Foutmeldingen</h2>
+<dl>
+<dt>‘Geen code gevonden.’</dt>
+<dd>De afbeelding is gelezen, maar er staat geen herkenbare code in. Volg de <a href="#scan-tips">tips
+hierboven</a>.</dd>
+<dt>‘Scan onvolledig. Probeer de grondige modus.’</dt>
+<dd>De tijd voor deze stand is om. Kies ‘Grondig’ of snijd de afbeelding bij tot het deel met de code.</dd>
+<dt>‘De afbeelding is groter dan 32 MB.’</dt>
+<dd>Exporteer een lichtere afbeelding, of alleen het deel met de code.</dd>
+<dt>‘Sta toegang tot afbeeldingen op deze site toe of sla de afbeelding op en sleep deze hierheen.’</dt>
+<dd>De site laat de extensie de afbeelding niet ophalen. Sla de afbeelding op en sleep die naar het venster
+van de extensie.</dd>
+<dt><code>qrscan</code> stopt met afsluitcode 1 of 2</dt>
+<dd>0: er is minstens één code gevonden. 1: er staat geen code in de afbeelding. 2: het bestand ontbreekt, is
+beschadigd of is geen ondersteunde afbeelding. De Engelse melding in de terminal noemt de reden.</dd>
+</dl>
+
+<h2 id="canva">In Canva</h2>
+<p>Zie je de scanknop niet, selecteer dan één PNG- of JPEG-afbeelding. Canva beoordeelt de app nog en de
+knoppen zijn voorlopig in het Engels. De <a href="/nl/qr-code-scannen-canva/">handleiding voor Canva</a> laat
+elke stap zien.</p>
+
+<h2 id="adobe-express">In Adobe Express</h2>
+<p>Adobe beoordeelt de add-on nog. Heb je al toegang, open dan een ontwerp, ga naar de add-ons en kies
+<strong lang="en">QR Code Barcode Scanner</strong>. Het paneel volgt de taal van Adobe Express als die
+beschikbaar is.</p>
+<ol>
+<li>Wil je een etiket of een link controleren, typ dan de exacte waarde bij ‘Verwachte tekst’.</li>
+<li>Kies ‘Deze pagina scannen’ of ‘Eerste 20 pagina’s scannen’. Vanaf pagina 21 open en scan je de pagina’s
+een voor een.</li>
+<li>Lees het formaat en de tekst onder elke pagina. Ontbreekt er een code nadat je meerdere pagina’s hebt
+gescand, open dan die ene pagina en scan opnieuw: Adobe Express geeft soms een minder scherpe afbeelding van
+een pagina die nog niet open is geweest.</li>
+</ol>
+<p>De scanner ziet je ontwerp zoals het op het scherm staat. Gebruik voor een heel kleine of bedekte code
+‘Afbeelding scannen’ met het originele bestand.</p>
+
+<h2 id="photoshop">In Photoshop</h2>
+<p>De plug-in is in ontwikkeling en heeft Photoshop 25.0 of nieuwer nodig.</p>
+<ol>
+<li>‘Document scannen’ leest de zichtbare lagen samen en verandert niets aan het document.</li>
+<li>‘Selectie scannen’ leest alleen het gekozen gebied. Bij een vrije vorm leest de plug-in de rechthoek
+eromheen.</li>
+<li>Vergelijk elk resultaat met ‘Verwachte tekst’. Typ voor een boekomslag het ISBN zonder streepjes: de
+barcode bevat alleen de 13 cijfers.</li>
+</ol>
+
+<h2 id="online">Een code online lezen of maken</h2>
+<p>Deze pagina’s van QR Code AI zijn in het Nederlands en je hoeft niets te installeren.</p>
+<ul>
+<li>Lezen met je camera of vanaf een afbeelding: <a href="https://qrcode-ai.com/nl-NL/qr-code-scanner">QR-code
+scannen</a> en <a href="https://qrcode-ai.com/nl-NL/barcode-scanner">barcode scannen</a></li>
+<li>Lezen met je telefoon: <a href="https://qrcode-ai.com/nl-NL/qr-code-scanner/app">app voor QR-codes</a> en
+<a href="https://qrcode-ai.com/nl-NL/barcode-scanner/app">app voor barcodes</a></li>
+<li>Een testcode maken: <a href="https://qrcode-ai.com/nl-NL/qr-code-maken">QR-code-generator</a> en
+<a href="https://qrcode-ai.com/nl-NL/barcodegenerator">barcodegenerator</a></li>
+<li>Handleidingen met beeld: <a href="https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations">koppelingen
+voor QR-codes</a> en <a href="https://qrcode-ai.com/nl-NL/barcode-scanner/integrations">koppelingen voor
+barcodes</a></li>
+</ul>
+
+<h2 id="issues">Stel een vraag of meld een probleem</h2>
+<p>Kijk eerst of je onderwerp er al staat en open dan een melding op de
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">vragenpagina van
+de scanner</a> op GitHub (Engels). Noem het programma of pakket met de versie, je systeem, wat je verwacht en
+wat er gebeurde.</p>
+<p>Meldingen zijn openbaar. Voeg een testafbeelding met verzonnen gegevens toe en haal privégegevens uit
+schermafbeeldingen, bestandsnamen en scanrapporten.</p>
+
+<h2 id="security">Meld een beveiligingslek</h2>
+<p>Beschrijf het niet in een openbare melding. Volg het
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">beveiligingsbeleid</a>
+(Engels), waarin staat hoe je het vertrouwelijk doorgeeft.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

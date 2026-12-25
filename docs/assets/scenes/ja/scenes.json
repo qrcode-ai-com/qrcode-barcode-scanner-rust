@@ -1,0 +1,371 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "発送を待つ、柚子と煎茶の荷物",
+      "alt": "藍色の布の上に置いたクラフト紙色の箱を真上から見た写真。白いラベルには、淡い黄色の地に紺色のQRコードと、幅の広いバーコードがある。まわりには黄色い柚子、煎茶の入った茶筒、木の茶さじ、素焼きの急須。",
+      "dominant_color": "#163568",
+      "score": 81,
+      "grade": "excellent",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 291895,
+        "sha256": "3242c907b47e3c9eb2248841a9aaa83250ba9fda97e2f8f65bbb8870b8a9728a"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24132,
+        "sha256": "dcffe953971e4df35e16a845dd29add15c72e64379b626e11b74a3e21d2f7d44"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 773.61346,
+                "y": 201.95596
+              },
+              {
+                "x": 1086.7504,
+                "y": 191.15672
+              },
+              {
+                "x": 1097.22,
+                "y": 502.0716
+              },
+              {
+                "x": 782.9463,
+                "y": 512.81366
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 393.0,
+                "y": 662.5
+              },
+              {
+                "x": 925.5,
+                "y": 662.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "雨あがりの通路に貼られたライブのポスター",
+      "alt": "緑のタイルの壁に掛かった黒い枠のライブポスター。緑の波の上に真珠色の大きな満月、Ondalunaの名前、チケット用の大きなQRコード。左には丸い灯りの並ぶ細い通路があり、自転車、もみじの鉢植え、ビニール傘が見える。",
+      "dominant_color": "#3d6432",
+      "score": 75,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289474,
+        "sha256": "a93dc8d95d37d7b1242efdf3b3af4a277a276de2db3c4fe53d91fbc96eddaca3"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24222,
+        "sha256": "8b2630d2149823db359342bf3f3348b39b79e3e813e298a883aeba2840105248"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 960.27686,
+                "y": 588.1828
+              },
+              {
+                "x": 1275.874,
+                "y": 588.10254
+              },
+              {
+                "x": 1276.7012,
+                "y": 903.7965
+              },
+              {
+                "x": 959.5762,
+                "y": 903.3982
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "喫茶店のカウンターに置かれたメニュースタンド",
+      "alt": "木のカウンターに立つ黄色いメニュースタンド。大きなQRコードがあり、「朝の一杯を、ごゆっくり。」「メニューはこちら」と書かれている。隣には陶器のドリッパーで淹れたコーヒー、マグカップ、皿にのったカステラ2切れ。",
+      "dominant_color": "#edb462",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 244527,
+        "sha256": "2bb10e2220b4d72ef2ed54d418d8e54cba201c584f49c6bf05b9911fd9c7edf0"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23496,
+        "sha256": "f82db29e14ce526d04d05c61364713e71df667075711363292236780cf735aae"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 813.1728,
+                "y": 326.93512
+              },
+              {
+                "x": 1209.0983,
+                "y": 330.4834
+              },
+              {
+                "x": 1187.7294,
+                "y": 740.70197
+              },
+              {
+                "x": 787.6761,
+                "y": 713.429
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "museum",
+      "title": "ターコイズ色の展示室の案内板",
+      "alt": "ターコイズ色の展示室の壁にある、第4展示室の白い案内板。中央にQR Code AIのロゴが入った、丸みのある青いQRコードが大きく載っている。隣には珊瑚色、黄色、青の輪が続く彫刻。",
+      "dominant_color": "#11c5c1",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289837,
+        "sha256": "4fc357f0aac4612e7b106a0ab7270a35f6635def66511576773e013f012db644"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 22666,
+        "sha256": "47905db6ab66a17b78f8c98e23eac68fffc10ee7594044b30c4e96386ab62f40"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 764.2455,
+                "y": 269.45575
+              },
+              {
+                "x": 1204.4849,
+                "y": 269.43564
+              },
+              {
+                "x": 1204.8014,
+                "y": 710.3593
+              },
+              {
+                "x": 764.30743,
+                "y": 710.06445
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "紫の布に並ぶ、朝市の5つのコード",
+      "alt": "紫の布を敷いた朝市の台を真上から見た写真。なす、大葉、みょうが、大根、枝豆、新しょうがのあいだに5つのコードが並ぶ。なすの値札のバーコード、「今夜は天ぷら」の札のQRコード、赤紫色の大葉の札のData Matrix、合計1,930円の領収書のバーコードとAztecコード。",
+      "dominant_color": "#45153e",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 292096,
+        "sha256": "a46a31e2b8b1aac6f010bbe566110dfef1078ab6af5e554e86a9c1d3a1a4f277"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24128,
+        "sha256": "babd9ae4a301940b7aa43e81d74504b0f861046c574923bc0cf931a69716c257"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/ja-JP",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 444.55548,
+                "y": 370.07516
+              },
+              {
+                "x": 769.7081,
+                "y": 369.6438
+              },
+              {
+                "x": 768.56555,
+                "y": 695.5211
+              },
+              {
+                "x": 444.41656,
+                "y": 694.33527
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 940.5,
+                "y": 320.5
+              },
+              {
+                "x": 1327.5,
+                "y": 320.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "HAKO-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1144.8535,
+                "y": 595.87537
+              },
+              {
+                "x": 1326.3477,
+                "y": 595.7108
+              },
+              {
+                "x": 1327.4126,
+                "y": 782.4759
+              },
+              {
+                "x": 1144.855,
+                "y": 781.04
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 59.5,
+                "y": 565.5
+              },
+              {
+                "x": 267.0,
+                "y": 565.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "JPY 1930",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 264.90027,
+                "y": 746.84143
+              },
+              {
+                "x": 264.7867,
+                "y": 944.77966
+              },
+              {
+                "x": 67.36339,
+                "y": 944.74695
+              },
+              {
+                "x": 67.3577,
+                "y": 747.46936
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

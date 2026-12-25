@@ -1,23 +1,33 @@
 // The screenshots of the plugin's directory page, taken on the small sites of three invented brands.
 //
-//   node scripts/screenshots.mjs [--zip build/qr-code-ai-qr-barcode-scanner-0.1.4.zip]
-//       [--scenes ../../docs/assets/scenes] [--out build/screenshots] [--wp latest] [--php 8.3]
-//       [--only desktop|editor|phone] [--port 9410]
+//   node scripts/screenshots.mjs [--locale en_US] [--scenes ../../docs/assets/scenes]
+//       [--zip build/qr-code-ai-qr-barcode-scanner-0.1.7.zip] [--out build/screenshots/LOCALE]
+//       [--wp latest] [--php 8.3] [--only desktop|editor|phone] [--port 9410] [--site URL]
 //
-// Run `npm run build` first. The script starts WordPress Playground, installs the plugin zip, and
-// builds each site as its owner would: a title, a theme that WordPress brings with colours of its
-// own, a picture in the media library and one page with the scanner block. Then it takes, under OUT:
+// Run `npm run build` first. The script starts WordPress Playground in the language of LOCALE,
+// installs the plugin zip, and builds each site as its owner would: a title, a theme that WordPress
+// brings with colours of its own, a picture in the media library and one page with the scanner
+// block. Then it takes, under OUT:
 //   screenshot-1.png  2048 x 1280  a citrus shop: the page after a visitor chose a parcel's label
-//   screenshot-2.png  2048 x 1440  an airline: its page in the editor, with the block's settings
+//   screenshot-2.png  2048 x 1440  an airline, or a concert in the other languages: its page in the
+//                                  editor, with the block's settings
 //   screenshot-3.png  780 x 1600   a cafe: the code of its menu card, read on a phone
-// Everything on them is WordPress and the plugin. The codes read are held to scenes.json. The
-// buttons of the scanner take the colours each site gives to its own buttons.
-// `npm run assets -- --screenshots OUT` checks the pictures and copies them to directory-assets/.
+// Everything on them is WordPress and the plugin. The codes read are held to the scenes.json of the
+// scenes. The buttons of the scanner take the colours each site gives to its own buttons.
+//
+// sites.json holds the words and the colours of the sites in each language, and the end of the file
+// names that the directory shows to its readers (screenshot-1-fr.png). --scenes takes a folder of
+// photographs whose labels are in that language, with their scenes.json.
+// --site takes the pictures on a WordPress that already runs, in that language and with the plugin, as
+// `node test/wordpress.mjs --keep` leaves one. It is faster than Playground, for many languages.
+// `npm run assets -- --screenshots build/screenshots/en_US` checks the English pictures and copies
+// them to directory-assets/.
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCLI } from '@wp-playground/cli';
 import { chromium } from 'playwright';
+import { languageOf, readLanguage } from './languages.mjs';
 
 const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const ROOT = resolve(HERE, '..', '..');
@@ -29,48 +39,25 @@ const option = (name, fallback) => {
 };
 const zip = resolve(option('--zip', join(HERE, 'build', `${SLUG}-${version}.zip`)));
 const scenes = resolve(option('--scenes', join(ROOT, 'docs', 'assets', 'scenes')));
-const out = resolve(option('--out', join(HERE, 'build', 'screenshots')));
+const locale = option('--locale', 'en_US');
+const out = resolve(option('--out', join(HERE, 'build', 'screenshots', locale)));
 const only = option('--only', '');
 const port = Number(option('--port', '9410'));
 
-// The sites: the scene of each, its colours by the slugs of the theme's palette, its buttons (their
-// background and their text) and its words.
-const SITES = [{
-  scene: 'parcel',
-  shot: 'desktop',
-  title: 'Agrumo',
-  tagline: 'Citrus from our orchard',
-  page: 'Check a parcel',
-  colours: { base: '#ffd21a', contrast: '#0a1a5c', 'accent-1': '#ffffff', 'accent-2': '#ffe680',
-    'accent-3': '#0b2fd6', 'accent-4': '#0a1a5c', 'accent-5': '#ffffff' },
-  button: ['accent-3', 'accent-1'],
-  heading: 'Check your parcel',
-  lead: 'Choose a photo of the label. This page reads its codes for you.',
-  hint: 'The QR code opens the page of your order. The barcode is our stock number.',
-}, {
-  scene: 'boarding',
-  shot: 'editor',
-  title: 'Demo Air',
-  tagline: 'From Sun to Sea',
-  page: 'Check in',
-  colours: { base: '#1238d6', contrast: '#ffffff', 'accent-1': '#ff7a33', 'accent-2': '#ffd27a',
-    'accent-3': '#ff7a33', 'accent-4': '#0b1d6b', 'accent-5': '#ffffff' },
-  button: ['accent-1', 'accent-4'],
-  heading: 'Is your pass ready?',
-  lead: 'Choose a photo of your boarding pass and see what its code says.',
-  hint: 'The code holds your flight and your seat. Nothing leaves your phone.',
-}, {
-  scene: 'cafe',
-  shot: 'phone',
-  title: 'The corner cafe',
-  tagline: 'Good coffee, good mornings',
-  page: 'Menu',
-  colours: { base: '#ffc56e', contrast: '#3a1708', 'accent-1': '#fff8ee', 'accent-2': '#ffdca6',
-    'accent-3': '#b23c0c', 'accent-4': '#3a1708', 'accent-5': '#fff8ee' },
-  button: ['accent-3', 'accent-1'],
-  heading: 'See our menu',
-  lead: 'Take a photo of the card on your table.',
-}];
+// The look of a site in sites.json, by the slugs of the theme's palette: its page and its text, its
+// buttons with their label, and the ink of the text on the white card of the scanner.
+const paletteOf = ({ page, text, button, label, ink }) => ({ base: page, contrast: text,
+  'accent-1': label, 'accent-2': page, 'accent-3': button, 'accent-4': ink, 'accent-5': '#ffffff' });
+const BUTTON = ['accent-3', 'accent-1'];
+const words = JSON.parse(readFileSync(join(HERE, 'scripts', 'sites.json'), 'utf8'))[locale];
+if (!words) throw new Error(`scripts/sites.json has no ${locale}`);
+const SITES = ['desktop', 'editor', 'phone'].map((shot) => ({ shot, ...words[shot],
+  colours: paletteOf(words[shot].look), button: BUTTON }));
+// The setting the editor shows last, in the words of the plugin.
+const language = languageOf(locale);
+const CREDIT = 'Show a credit line';
+const creditLabel = language ? readLanguage(language).texts[CREDIT] : CREDIT;
+const fileOf = (number) => `screenshot-${number}${words.suffix && `-${words.suffix}`}.png`;
 const THEME = 'twentytwentyfive';
 const { scenes: known } = JSON.parse(readFileSync(join(scenes, 'scenes.json'), 'utf8'));
 for (const own of SITES) {
@@ -81,8 +68,12 @@ for (const own of SITES) {
   own.expected = scene.codes.map(({ symbology, text }) => [symbology, text]).sort();
 }
 
-const heading = (own, size) => `<!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"${size}","fontWeight":"800","letterSpacing":"-0.035em","lineHeight":"1"}}} -->
-<h1 class="wp-block-heading" style="font-size:${size};font-weight:800;letter-spacing:-0.035em;line-height:1">${own.heading}</h1>
+// The letters of these languages are set without tightening, and with more air between the lines, most
+// of all for the signs over and under the letters of Thai, Hindi and Tamil.
+const [tracking, leading] = /^(th|hi|ta)/.test(locale) ? ['0', '1.35']
+  : /^(ja|ko|zh|ar|he)/.test(locale) ? ['0', '1.2'] : ['-0.035em', locale === 'vi' ? '1.15' : '1'];
+const heading = (own, size) => `<!-- wp:heading {"level":1,"style":{"typography":{"fontSize":"${size}","fontWeight":"800","letterSpacing":"${tracking}","lineHeight":"${leading}"}}} -->
+<h1 class="wp-block-heading" style="font-size:${size};font-weight:800;letter-spacing:${tracking};line-height:${leading}">${own.heading}</h1>
 <!-- /wp:heading -->
 <!-- wp:paragraph -->
 <p>${own.lead}</p>
@@ -108,14 +99,17 @@ ${scanner}` : `<!-- wp:group {"align":"wide","style":{"spacing":{"padding":{"bot
 <!-- /wp:columns --></div>
 <!-- /wp:group -->`);
 
-const site = await runCLI({ command: 'server', php: option('--php', '8.3'),
+const running = option('--site', '');
+const site = running ? { serverUrl: running } : await runCLI({ command: 'server', php: option('--php', '8.3'),
   wp: option('--wp', 'latest'), port, quiet: true, workers: 1,
+  // Playground downloads the language pack itself: the site stays offline.
+  ...(locale === 'en_US' ? {} : { blueprint: { steps: [{ step: 'setSiteLanguage', language: locale }] } }),
   'define-bool': { WP_HTTP_BLOCK_EXTERNAL: true } });
 const base = String(site.serverUrl).replace(/\/$/, '');
 const browser = await chromium.launch({ channel: 'chromium',
   args: ['--disable-features=PaintHolding'] });
 const newContext = async (options) => {
-  const context = await browser.newContext({ locale: 'en-US', ...options });
+  const context = await browser.newContext({ locale: locale.split('_').slice(0, 2).join('-'), ...options });
   context.setDefaultTimeout(180000);
   return context;
 };
@@ -149,6 +143,14 @@ async function shoot(page, name) {
 
 try {
   const context = await newContext(EDITOR);
+  // The theme keeps the system font when its own comes late, and the editor asks for it anew: the
+  // files of the fonts are kept, and answer at once the second time.
+  const fonts = new Map();
+  await context.route('**/*.woff2', async (route) => {
+    const url = route.request().url();
+    if (!fonts.has(url)) fonts.set(url, await (await route.fetch()).body());
+    await route.fulfill({ contentType: 'font/woff2', body: fonts.get(url) });
+  });
   let page = await context.newPage();
   const open = async (path) => {
     await page.close();
@@ -159,17 +161,22 @@ try {
 
   // The plugin, installed from its zip.
   await page.goto(`${base}/wp-login.php`);
-  await page.locator('#user_login').fill('admin');
-  await page.locator('#user_pass').fill('password');
+  // WordPress moves the cursor to the first field a moment later, and would take a typed password there.
+  await page.evaluate(() => {
+    document.querySelector('#user_login').value = 'admin';
+    document.querySelector('#user_pass').value = 'password';
+  });
   await page.locator('#wp-submit').click();
   // The dashboard is enough once it is there: its news boxes can wait on a site without network.
   await page.locator('#wpadminbar').waitFor({ state: 'attached' });
-  await open('/wp-admin/plugin-install.php?tab=upload');
-  await page.locator('#pluginzip').setInputFiles(zip);
-  await page.locator('#install-plugin-submit').click();
-  const activate = page.locator('a[href*="action=activate"]').first();
-  const link = new URL(await activate.getAttribute('href'), page.url());
-  await open(link.href.slice(base.length));
+  if (!running) {
+    await open('/wp-admin/plugin-install.php?tab=upload');
+    await page.locator('#pluginzip').setInputFiles(zip);
+    await page.locator('#install-plugin-submit').click();
+    const activate = page.locator('a[href*="action=activate"]').first();
+    const link = new URL(await activate.getAttribute('href'), page.url());
+    await open(link.href.slice(base.length));
+  }
 
   await open('/wp-admin/themes.php');
   const theme = page.locator(`a[href*="action=activate"][href*="stylesheet=${THEME}"]`).first();
@@ -208,6 +215,9 @@ try {
       .then(({ id, link: address }) => ({ id, address })), { title: own.page, body: content(own, made) });
 
     if (own.shot === 'editor') {
+      // The public page brings the fonts of the theme first.
+      await open(new URL(post.address).href.slice(base.length));
+      await page.evaluate(() => Promise.all([...document.fonts].map((font) => font.load())));
       await open(`/wp-admin/post.php?post=${post.id}&action=edit`);
       await page.waitForFunction(() => window.wp?.data?.select('core/block-editor')?.getBlockCount() > 0);
       await page.evaluate(() => {
@@ -219,7 +229,7 @@ try {
         wp.data.dispatch('core/block-editor').selectBlock(clientId);
         wp.data.dispatch('core/edit-post')?.openGeneralSidebar?.('edit-post/block');
       });
-      await page.getByText('Show a credit line').first().waitFor();
+      await page.getByText(creditLabel).first().waitFor();
       await page.waitForTimeout(3000);
       await page.evaluate(() => {
         const [clientId] = wp.data.select('core/block-editor')
@@ -233,9 +243,25 @@ try {
       await canvas.locator('.wp-block-navigation').getByText(own.page).first().waitFor();
       await canvas.locator('.components-spinner').first().waitFor({ state: 'detached' });
       await canvas.locator('.qrbs[data-qrbs-colours]').waitFor();
+      const themed = await canvas.locator('body').evaluate((body) => {
+        const width = (family) => {
+          const word = body.appendChild(document.createElement('span'));
+          word.style.cssText = `position:absolute;font:40px ${family}`;
+          word.textContent = 'Ondaluna';
+          const { offsetWidth } = word;
+          word.remove();
+          return offsetWidth;
+        };
+        return width(`${getComputedStyle(body).fontFamily.split(',')[0]}, monospace`) !== width('monospace');
+      });
+      if (!themed) throw new Error('the editor shows the system font, not the one of the theme');
+      // The canvas of the editor does not say its language, and the Chinese and Japanese letters are drawn
+      // with the font of the machine. The picture has the letters of the language.
+      const speaks = await page.evaluate(() => document.documentElement.lang);
+      await canvas.locator('html').evaluate((html, lang) => { html.lang = lang; }, speaks);
       await canvas.locator('body').evaluate(() => window.scrollTo(0, 0));
       await page.waitForTimeout(1500);
-      await shoot(page, 'screenshot-2.png');
+      await shoot(page, fileOf(2));
       continue;
     }
     // A visitor, without a session.
@@ -246,7 +272,7 @@ try {
     await visit.evaluate(() => document.fonts.ready);
     await visit.goto(post.address);
     await read(visit, own);
-    await shoot(visit, own.shot === 'phone' ? 'screenshot-3.png' : 'screenshot-1.png');
+    await shoot(visit, own.shot === 'phone' ? fileOf(3) : fileOf(1));
     await visitor.close();
   }
   await context.close();

@@ -1,4 +1,4 @@
-# Microsoft Edge Add-ons · QR Code & Barcode Scanner 0.1.8
+# Microsoft Edge Add-ons · QR Code & Barcode Scanner 0.1.10
 
 How to put this version on Microsoft Edge Add-ons. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the publish button are the publisher's.
@@ -7,11 +7,11 @@ store: the account, its agreement, the upload and the publish button are the pub
 
 | What | Value |
 |---|---|
-| File | `build/qrcode-barcode-scanner-edge-0.1.8.zip` |
-| SHA-256 | `5e70052b057b3ac3953aa2463be5426b03d2f6629ed36ef689fb3fb0b209f6f2` |
+| File | `build/qrcode-barcode-scanner-edge-0.1.10.zip` |
+| SHA-256 | `2b807796d7385f45920b02cc4f19da1700dac0e93f2c97ecbc5fb773a9191ea9` |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, and `node test/chromium.mjs --package` on that zip, in Playwright's Chromium and with `--channel msedge` in Microsoft Edge |
-| Manifest | Manifest V3, version 0.1.8, 55 languages, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
+| Manifest | Manifest V3, version 0.1.10, 57 language catalogs, permissions `contextMenus` and `activeTab`, optional host permissions `https://*/*` and `http://*/*`; no `update_url`, and no catalog names a browser (`npm run inspect` checks both) |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If the hash differs, do not
 upload: rebuild from a clean checkout of `main`. Upload the Edge zip here, not the Chrome one.
@@ -35,8 +35,12 @@ and [chromium-translations.json](chromium-translations.json).
 - **Description length.** 250 to 10,000 characters; `npm test` checks each one, and that none
   names another browser.
 - **Pictures.** Logo 300 × 300; tiles 440 × 280 and 1400 × 560; at most six screenshots, at
-  1280 × 800 or 640 × 480. The screenshots show a neutral window, no browser's frame.
-- **Search terms.** At most seven, each of 30 characters or fewer, 21 words in all.
+  1280 × 800 or 640 × 480. The screenshots show a neutral window, no browser's frame. A language
+  that has pages on qrcode-ai.com has its own set, with the extension, the labels, the prices and
+  the dates in that language, on photographs of the country; the others take the English set.
+- **Search terms.** At most seven, each of 30 characters or fewer, 21 words in all. A language has
+  its own in [edge-search-terms.json](edge-search-terms.json), written from what people there
+  search; one that is not in that file takes the English ones.
 - **Privacy.** The answers are those of the Chrome Web Store's privacy tab. They must agree with
   the privacy page, which says the same.
 - **A higher version for each upload.** An update of a draft or of a public extension needs a

@@ -1,0 +1,161 @@
+<h1>Vonalkódolvasó és <span class="whole">QR-kód-olvasó</span> telepítése</h1>
+<p class="lead">Ez a nyílt forráskódú vonalkódolvasó a QR-kódokat is olvassa. Egyetlen paranccsal telepíthető,
+és ingyenes. Válassza ki a számítógépéhez, a programnyelvéhez vagy az eszközéhez tartozó sort. A motor
+mindenhol ugyanaz, a képek pedig a számítógépén maradnak, hacsak a leírás mást nem mond. Ha csak egyetlen
+kódja van, és nem szeretne telepíteni semmit, nyissa meg az
+<a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3">online QR-kód-olvasót</a> vagy az
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3">online vonalkódolvasót</a>.</p>
+
+<h2 id="command-line">Parancssor: macOS, Linux és Windows</h2>
+<p>Ezek a csomagok a <code>qrscan</code> parancsot telepítik. A parancs beolvas egy képet, és JSON-jelentést
+ír ki minden kód formátumával és szövegével. A hivatkozott oldalak angol nyelvűek.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/homebrew-tap">Homebrew macOS-re és Linuxra</a><code>brew install qrcode-ai-com/tap/qrscan</code></li>
+<li><a href="https://github.com/qrcode-ai-com/scoop-bucket">Scoop Windowsra</a><code>scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket</code><br><code>scoop install qrcode-ai/qrcode-barcode-scanner</code></li>
+<li><a href="https://community.chocolatey.org/packages/qrcode-barcode-scanner">Chocolatey Windowsra</a><code>choco install qrcode-barcode-scanner</code></li>
+<li><a href="https://github.com/qrcode-ai-com/nix-packages">Nix és NixOS</a><code>nix profile install github:qrcode-ai-com/nix-packages</code></li>
+<li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux, az AUR-ból</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Debian- és Ubuntu-csomag</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
+<li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora, a COPR-ból</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage, minden újabb Linuxra</a>Tegye futtathatóvá a fájlt a <code>chmod +x</code> paranccsal, majd indítsa el</li>
+<li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Termux Androidra</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo, forráskódból</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
+<li><a href="https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner">Wasmer, WebAssembly-modulként</a><code>wasmer run qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>Az egyes rendszerek csomagjai és ellenőrző összegei a
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">kiadások
+oldalán</a> találhatók (angolul). A
+<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (angolul)
+megmutatja, melyik verzió van most néhány fenti tárolóban. Két magyar nyelvű útmutató magyarázza el a
+kapcsolókat: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/cli">QR-kódok olvasása
+parancssorból</a> és <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/cli">vonalkódok olvasása
+parancssorból</a>.</p>
+
+<h3 id="first-scan">Próbálja ki a telepítést egy fotón</h3>
+<p>A letöltött fotó egy csomagot ábrázol, két kóddal a címkéjén. A parancs vége a <code>jq</code> segítségével
+csak a kódok formátumát és szövegét tartja meg.</p>
+<pre tabindex="0" aria-label="A csomag fotóját beolvasó parancsok és az eredményük"><code>curl -fLO {{parcel.original}}
+qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+
+<span class="output">["qr_code","{{parcel.qr_code}}"]
+["code128","{{parcel.code128}}"]</span></code></pre>
+<figure class="sample">
+<img {{parcel}} loading="lazy">
+<figcaption>
+<p>A fotó, amelyet az első parancs letölt.</p>
+</figcaption>
+</figure>
+
+<h2 id="containers">Konténerképek</h2>
+<p>A konténerkép további telepítés nélkül futtatja a <code>qrscan</code> parancsot Linux AMD64 és ARM64
+rendszeren. Mindhárom tárhelyen ugyanaz a konténerkép van, ezért válassza azt, amelyet a szerverei már
+használnak. Az oldalak angol nyelvűek.</p>
+<ul class="packages">
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+</ul>
+<p>Ha HTTP-n keresztül fogadna képeket, használja a
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP-konténerképet</a>
+(az oldal angol nyelvű). A <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/docker">magyar nyelvű
+Docker-útmutató</a> bemutatja, hogyan csatolhat fel egy mappát, és hogyan olvashatja a jelentést.</p>
+
+<h2 id="libraries">Könyvtárak a programjához</h2>
+<p>Mindegyik könyvtár tartalmazza a motort, vagy ugyanazon a gépen hívja meg, így az alkalmazása szerver
+nélkül olvassa a képeket. A csomagok oldalai angol nyelvűek.</p>
+<ul class="packages">
+<li><a href="https://pypi.org/project/qrcode-barcode-scanner/">Python</a><code>pip install qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner">Node.js</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm">JavaScript a böngészőben</a><code>npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm</code></li>
+<li><a href="https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner">Deno, a JSR-ből</a><code>deno add jsr:@qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
+<li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
+<li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift iOS-re és macOS-re</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin Androidra, a JitPackből</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C# és .NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
+<li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
+<li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
+</ul>
+<p>A Go- és a PHP-csomag a <code>qrscan</code> parancsot hívja meg, ezért azt telepítse először. Egy weboldal
+külön build nélkül is betöltheti a böngészős csomagot a
+<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>
+vagy az
+<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2" hreflang="en">UNPKG</a>
+szolgáltatásból (angolul).</p>
+
+<h2 id="agents">AI-ügynökök</h2>
+<p>MCP-szerverrel vagy képességgel (skill) az AI-asszisztens kiolvashatja a számítógépén lévő képek kódjait. A
+hivatkozott oldalak angol nyelvűek.</p>
+<ul class="packages">
+<li><a href="https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner">MCP-szerver</a><code>npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin">Képesség minden kódoló ügynökhöz</a><code>npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner</code></li>
+<li><a href="https://tessl.io/registry/qrcode-ai-com/qrcode-barcode-scanner">Képesség, a Tesslből</a><code>tessl install qrcode-ai-com/qrcode-barcode-scanner</code></li>
+<li><a href="https://geminicli.com/extensions/?name=qrcode-ai-comqrcode-barcode-scanner-plugin">Bővítmény a Gemini CLI-hez</a><code>gemini extensions install https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin</code></li>
+</ul>
+
+<h2 id="tools">Alkalmazások, szerkesztők és automatizálás</h2>
+<p>Ezeket a változatokat az adott eszköz saját áruházából telepítheti. A
+<a href="/hu/#integrations">kezdőlap</a> mindegyiket bemutatja, és jelzi, melyik vár még ellenőrzésre.</p>
+<ul>
+<li>Böngésző:
+<a href="https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/">Firefox-bővítmény</a></li>
+<li>Webhely: <a href="https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/">WordPress-bővítmény</a>
+(angol leírással) és
+<a href="https://extensions.joomla.org/extension/qr-code-barcode-scanner/">Joomla-modul</a></li>
+<li>Szerkesztő vagy notebook, angolul:
+<a href="https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner" hreflang="en">VS
+Code</a>, <a href="https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Open
+VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" hreflang="en">Obsidian</a>,
+<a href="https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/" hreflang="en">JupyterLab</a> és
+<a href="https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html" hreflang="en">napari</a></li>
+<li>Automatizálás, angolul:
+<a href="https://github.com/marketplace/actions/qr-code-barcode-scanner" hreflang="en">GitHub Action</a>,
+<a href="https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner" hreflang="en">n8n</a>,
+<a href="https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner" hreflang="en">Node-RED</a>,
+<a href="https://apify.com/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Apify</a>,
+<a href="https://marketplace.dify.ai/plugin/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Dify</a></li>
+<li>AI-képek, angolul:
+<a href="https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes" hreflang="en">ComfyUI-csomópontok</a></li>
+</ul>
+
+<h2 id="try">Próbálja ki telepítés előtt</h2>
+<ul>
+<li>A böngészőben: <a {{demo}}>az olvasómotor demója</a>{{demo.note}}, a forráskódja pedig megnyitva a
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitzen</a>
+(angolul)</li>
+<li>Notebookban:
+<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
+Colab</a>,
+<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> vagy
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+(angolul)</li>
+<li>Kész oldalon:
+<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (angolul)
+vagy <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=hu" hreflang="hu">Streamlit</a></li>
+</ul>
+<p>Ha kell egy kód a próbához, <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor">készítsen
+QR-kódot</a> vagy <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor">készítsen vonalkódot</a>,
+jegyezze fel a beírt szöveget, és hasonlítsa össze az eredménnyel. Már kinyomtatott kódhoz van ingyenes
+alkalmazás iPhone-ra és Androidra:
+<a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app">QR-kódokhoz</a> és
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app">vonalkódokhoz</a>. További útmutatók
+mutatják be az olvasót a megszokott eszközeiben,
+<a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations">QR-kódokkal</a> és
+<a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations">vonalkódokkal</a>.</p>
+
+<h2 id="problems">Ha a telepítés nem sikerül</h2>
+<ul>
+<li><strong>A rendszer nem találja a parancsot:</strong> nyisson új terminált, hogy a PATH újra
+betöltődjön.</li>
+<li><strong>A macOS letiltja a letöltött archívumot:</strong> vesse össze az
+<span class="whole">SHA-256</span> értékét a kiadások oldalán lévővel, majd futtassa a mappában az <code>xattr
+-d com.apple.quarantine qrscan</code> parancsot. Homebrew esetén erre nincs szükség.</li>
+<li><strong>A Termux nem találja a csomagot:</strong> először futtassa a <code>pkg install tur-repo</code>
+parancsot.</li>
+<li><strong>A Go vagy a PHP nem találja a <code>qrscan</code> parancsot:</strong> telepítse valamelyik
+<a href="#command-line">parancssori csomagot</a>.</li>
+<li><strong>Nem talál kódot:</strong> próbálja ki a csomag fenti fotóját, majd olvassa el a
+<a href="/hu/qr-kod-beolvasas-segitseg/#scan-tips">beolvasási tippeket</a>.</li>
+</ul>
+<p>Minden más esetben <a href="/hu/qr-kod-beolvasas-segitseg/#issues">tegyen fel kérdést vagy jelentsen
+hibát</a>.</p>

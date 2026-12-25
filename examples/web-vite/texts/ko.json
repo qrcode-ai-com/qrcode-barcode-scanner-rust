@@ -1,0 +1,457 @@
+{
+  "language": {
+    "tag": "ko",
+    "folder": "ko",
+    "name": "한국어",
+    "site": "ko-KR",
+    "og": "ko_KR",
+    "label": "언어",
+    "more": "다른 언어"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/ko-KR",
+    "qr_scanner": "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88",
+    "bc_scanner": "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88",
+    "qr_app": "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app",
+    "bc_app": "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app",
+    "qr_create": "https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0",
+    "bc_create": "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0",
+    "qr_guides": "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations",
+    "bc_guides": "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations"
+  },
+  "meta": {
+    "title": "이미지 속 QR코드 스캔과 바코드 인식 | QR Code AI",
+    "description": "사진이나 스크린샷 속 QR코드와 바코드를 브라우저에서 바로 스캔하세요. 무료 오픈소스 데모이며, 이미지는 기기 밖으로 나가지 않습니다.",
+    "share": "사진이나 스크린샷 속 QR코드와 바코드를 브라우저에서 바로 스캔하세요. 무료 오픈소스이고, 이미지를 업로드하지 않습니다.",
+    "image": "스캔을 마친 페이지: QR코드와 바코드에 테두리가 표시된 택배 라벨, 그리고 코드마다 텍스트를 보여 주는 카드",
+    "app": "이미지 속 QR코드와 바코드를 브라우저에서 모두 읽는 오픈소스 데모입니다. 이미지는 기기에 남습니다.",
+    "features": [
+      "이미지 속 QR코드 스캔",
+      "이미지 속 바코드 스캔",
+      "한 이미지에서 여러 코드 읽기",
+      "브라우저에서 실행, 이미지 업로드 없음"
+    ]
+  },
+  "header": {
+    "by": "QR Code AI 제공",
+    "button": "메뉴",
+    "label": "스캐너 페이지",
+    "menu": [
+      "[QR코드 스캐너](qr_scanner)",
+      "[바코드 스캐너](bc_scanner)",
+      "[연동 가이드](qr_guides)",
+      "[패키지](#packages)",
+      "[소스 코드](repository)"
+    ]
+  },
+  "intro": {
+    "title": "이미지 속 QR코드 스캔하기",
+    "text": "브라우저에서 QR코드 스캔과 바코드 인식을 해 볼 수 있는 오픈소스 데모입니다. 이미지는 기기에 그대로 남습니다."
+  },
+  "scanner": {
+    "label": "스캐너",
+    "empty": "이미지를 여기에 끌어다 놓으세요",
+    "drop": "놓으면 스캔합니다",
+    "choose": "이미지 선택",
+    "paste": "붙여넣기",
+    "hint": "PNG, JPEG, WebP, GIF 형식입니다. 페이지 아무 곳에나 이미지를 끌어다 놓아도 됩니다.",
+    "gallery": "스캔해 볼 사진",
+    "result": "결과",
+    "search": "모드",
+    "frame": "최고속",
+    "fast": "고속",
+    "full": "정밀",
+    "report": "전체 보고서(JSON)",
+    "reportLabel": "전체 보고서",
+    "compare": "이 이미지로 세 가지 모드 비교하기",
+    "compareHint": "이 항목을 열면 이미지를 세 번 스캔합니다.",
+    "codes": "읽은 코드",
+    "time": "시간"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "택배",
+      "name": "택배 사진",
+      "alt": "초록색 테이블 위에 놓인 연둣빛 택배 상자를 위에서 내려다본 모습. 흰 라벨에 짙은 갈색 QR코드와 긴 바코드가 있고, 주위에 주황색 단감과 반으로 자른 단감, 작은 나무 스쿱이 담긴 잎차 통, 단풍 든 가지가 놓여 있다.",
+      "about": "단감과 홍차 택배의 라벨입니다. QR코드를 스캔하면 QR Code AI 사이트가 열리고, 바코드에는 재고 번호가 들어 있습니다."
+    },
+    "concert": {
+      "label": "공연",
+      "name": "공연 포스터 사진",
+      "alt": "작은 조명이 비추는 보라색 벽에 걸린 공연 포스터 액자. 손으로 찢은 한지로 만든 초록 산과 노란 달, Ondaluna라는 이름, 예매용 큰 QR코드가 있다. 오른쪽은 비 갠 골목으로, 기와지붕과 둥근 등, 자전거, 작은 나무 탁자, 분홍 수국이 보인다.",
+      "about": "골목에 걸린 공연 포스터입니다. ‘티켓 예매’ 옆의 QR코드를 스캔하면 QR Code AI 사이트가 열립니다."
+    },
+    "drink": {
+      "label": "음료",
+      "name": "음료 캔 사진",
+      "alt": "산호색 바닥 위, 자른 블러드 오렌지와 얼음 사이에 놓인 차가운 음료 캔. 라벨에는 웃는 여우가 바코드 옆에서 오렌지 반쪽을 안고 있습니다.",
+      "about": "블러드 오렌지 탄산음료 캔입니다. EAN-13 바코드에는 매장 상품처럼 숫자 13자리가 들어 있습니다."
+    },
+    "cafe": {
+      "label": "카페",
+      "name": "카페 사진",
+      "alt": "밝은 나무 테이블 위에 세워진 분홍색 카드에 짙은 색의 큰 QR코드가 있다. 옆에는 연한 차가 담긴 유리 찻주전자와 흰 찻잔, 팥소가 든 참깨 과자가 놓여 있다. 카드에는 ‘차 한 잔의 여유’와 ‘QR로 메뉴 보기’라고 적혀 있다.",
+      "about": "찻집 테이블에 놓인 카드에 ‘QR로 메뉴 보기’라고 적혀 있습니다. QR코드를 스캔하면 QR Code AI 사이트가 열립니다."
+    },
+    "boarding": {
+      "label": "항공편",
+      "name": "탑승권 사진",
+      "alt": "SUN에서 SEA로 가는 Demo Air의 흰색과 주황색 탑승권. 노란 부분에 Aztec 코드가 있습니다. 코발트블루 바닥 위 빨간 여권 케이스에 놓여 있고, 호박색 선글라스와 하늘색 스카프가 함께 있습니다.",
+      "about": "실제로는 없는 항공사의 탑승권입니다. Aztec 코드에는 항공편과 좌석 번호가 들어 있습니다."
+    },
+    "skincare": {
+      "label": "크림",
+      "name": "크림 사진",
+      "alt": "종이를 오려 만든 모란꽃과 짙은 정사각형 Data Matrix 코드가 있는 연분홍색 긴 화장품 상자. 반짝이는 분홍색 바닥 위에 분홍색 튜브, 뚜껑을 연 크림 통, 활짝 핀 모란꽃이 함께 있습니다.",
+      "about": "모란 크림 상자입니다. 작은 정사각형 코드에는 상품 번호와 제조 번호가 들어 있습니다."
+    },
+    "museum": {
+      "label": "미술관",
+      "name": "미술관 사진",
+      "alt": "청록색 전시실 벽에 걸린 “Room 4”라고 적힌 흰 안내판. 모서리가 둥근 파란 QR코드 가운데에 QR Code AI 로고가 있고, 옆에는 산호색, 노란색, 파란색 고리 모양 조각이 있습니다.",
+      "about": "미술관 벽에 걸린 4번 전시실 안내판입니다. 가운데에 로고가 있는 QR코드를 스캔하면 바코드 스캐너 페이지가 열립니다."
+    },
+    "market": {
+      "label": "시장",
+      "name": "시장 사진",
+      "alt": "노란 천을 깐 시장 좌판을 위에서 내려다본 모습. 감귤, 배추, 생강, 쪽파, 마늘, 홍고추, 표고버섯 사이에 다섯 가지 코드가 있다. 감귤 라벨의 바코드, ‘오늘은 겉절이’ 팻말의 QR코드, 빨간 쪽파 카드의 Data Matrix, 22,500원 영수증의 바코드와 Aztec 코드.",
+      "about": "사진 한 장에 코드가 다섯 개 있습니다. 가격 스티커, 팻말, 상자 카드, 영수증에 있습니다."
+    },
+    "coffee": {
+      "label": "코드 없음",
+      "name": "커피 사진",
+      "alt": "햇살이 드는 카페 테이블 위의 라테와 크루아상. 사진에 코드가 없습니다.",
+      "about": "커피 한 잔과 크루아상뿐이고 읽을 코드는 없습니다. 스캐너는 코드를 찾지 못했다고 답합니다."
+    }
+  },
+  "samples": {
+    "title": "예시 사진에 담긴 내용",
+    "text": "사진을 누르면 페이지 위쪽에서 스캔합니다. 사진 옆에는 스캐너가 읽은 텍스트가 그대로 적혀 있습니다."
+  },
+  "how": {
+    "title": "이미지 속 QR코드를 스캔하는 방법",
+    "giveTitle": "이미지 넣기",
+    "give": "사진이나 스크린샷을 선택하거나, Ctrl+V로 붙여넣거나, 페이지 아무 곳에나 끌어다 놓으세요.",
+    "seeTitle": "찾은 코드 보기",
+    "see": "QR코드와 바코드마다 이미지 위에 테두리가 표시되고, 카드에 형식과 텍스트가 그대로 나옵니다.",
+    "useTitle": "텍스트 사용하기",
+    "use": "텍스트를 복사하거나 웹 주소를 여세요. 이동하기 전에 카드에 사이트 이름이 표시되며, 저절로 열리는 것은 없습니다."
+  },
+  "families": {
+    "title": "읽을 수 있는 QR코드와 바코드",
+    "qr": {
+      "name": "QR",
+      "formats": "QR코드, Micro QR, 직사각형 Micro QR(rMQR)",
+      "alt": "택배 라벨의 QR코드"
+    },
+    "matrix": {
+      "name": "매트릭스 및 다단식",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "크림 상자의 Data Matrix"
+    },
+    "retail": {
+      "name": "소매",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "음료 캔의 바코드"
+    },
+    "other": {
+      "name": "기타 바코드",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "택배 라벨의 바코드"
+    },
+    "text": "한 이미지에 있는 여러 형식의 코드는 보고서 하나에 함께 담깁니다. [지원 형식 목록](supported)에서 형식마다 알려진 한계를 확인할 수 있습니다."
+  },
+  "privacy": {
+    "title": "이미지는 기기에만 남습니다",
+    "uploadTitle": "업로드 없음",
+    "upload": "브라우저가 WebAssembly 모듈인 스캐너를 페이지와 함께 내려받아 기기에서 이미지를 읽습니다.",
+    "trackerTitle": "계정도 추적기도 없음",
+    "tracker": "가입할 필요가 없습니다. 이 페이지는 분석 도구를 쓰지 않으며, 다른 사이트의 스크립트나 글꼴도 불러오지 않습니다.",
+    "openTitle": "저절로 열리지 않음",
+    "open": "코드에 담긴 내용은 모두 텍스트로 표시됩니다. 웹 주소를 대신 열거나 미리 보거나 조회하지 않습니다."
+  },
+  "add": {
+    "title": "내 페이지에 스캐너 추가하기",
+    "text": "이 페이지는 npm 패키지 [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm)을 worker에서 실행합니다. 패키지를 설치한 다음, 코드 네 줄로 파일을 읽어 보세요.",
+    "guides": "[QR코드 스캐너 연동](qr_guides)과 [바코드 스캐너 연동](bc_guides)에서 스캐너를 어디에 쓸 수 있는지 확인하세요. 영어 자료로는 스캔 페이지를 단계별로 만드는 [브라우저 튜토리얼](tutorial)과, 복사해서 쓸 수 있는 작은 Vite 프로젝트인 [이 페이지의 소스 코드](page_source)가 있습니다.",
+    "fold": "코드 보기",
+    "terminal": "터미널",
+    "logs": "택배 사진을 읽으면 콘솔에 다음과 같이 나옵니다."
+  },
+  "packages": {
+    "title": "내 프로그래밍 언어로 쓰는 같은 스캐너",
+    "fold": "패키지 보기",
+    "node": "npm의 [`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node)(영어)",
+    "python": "PyPI의 [`qrcode-barcode-scanner`](pypi)(영어)",
+    "rust": "crates.io의 [`qrcode-barcode-scanner`](crates)(영어)",
+    "go": "[`qrcode-barcode-scanner-go`](go)(영어), 설치된 qrscan 명령을 사용합니다",
+    "php": "[`qrcode-barcode-scanner-php`](php)(영어), 설치된 qrscan 명령을 사용합니다",
+    "commandTitle": "명령줄",
+    "command": "macOS, Linux, Windows용 [`qrscan`](command_line)"
+  },
+  "more": {
+    "title": "카메라로 스캔하거나 시험용 코드 만들기",
+    "cards": [
+      {
+        "title": "카메라로 스캔",
+        "rows": [
+          "[온라인 QR코드 스캔](qr_scanner)",
+          "[온라인 바코드 스캔](bc_scanner)",
+          "[QR코드 스캐너 앱](qr_app)",
+          "[바코드 스캐너 앱](bc_app)"
+        ]
+      },
+      {
+        "title": "코드 만들기",
+        "rows": [
+          "링크, Wi-Fi, 연락처용 [QR코드 생성기](qr_create)",
+          "EAN, UPC, Code 128용 [바코드 생성기](bc_create)"
+        ]
+      },
+      {
+        "title": "더 알아보기",
+        "rows": [
+          "[QR코드 스캐너 연동하기](qr_guides)",
+          "[바코드 스캐너 연동하기](bc_guides)",
+          "[QR Code AI](home) 홈페이지와 모든 도구"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "자주 묻는 질문",
+    "list": [
+      {
+        "question": "이미지가 업로드되나요?",
+        "answer": "아니요. 스캐너는 이 페이지 안에서 실행되는 WebAssembly 모듈이고, 브라우저가 자체 메모리에서 이미지를 읽습니다. 페이지는 이미지나 그 안의 코드에 관한 정보를 어디에도 보내지 않습니다."
+      },
+      {
+        "question": "스크린샷이나 사진 속 QR코드도 스캔할 수 있나요?",
+        "answer": "네. 파일을 선택하거나 Ctrl+V로 붙여넣거나 페이지에 끌어다 놓으세요. 32 MiB 이하의 PNG, JPEG, WebP, GIF 이미지를 쓸 수 있고, 휴대폰이 옆으로 눕혀 저장한 사진도 됩니다."
+      },
+      {
+        "question": "한 이미지에서 여러 코드를 읽을 수 있나요?",
+        "answer": "네. 형식이 다른 QR코드와 바코드를 한 번에 읽고, 코드마다 카드와 이미지 속 위치를 보여 줍니다."
+      },
+      {
+        "question": "코드를 찾지 못하면 어떻게 하나요?",
+        "answer": "가장 꼼꼼히 찾는 정밀 모드를 사용하세요. 그래도 안 되면 더 선명하거나 더 가까이에서 찍은 사진으로 다시 해 보세요. [코드 둘레의 여백](guide)이 보여야 합니다."
+      },
+      {
+        "question": "스캔한 링크를 열어도 안전한가요?",
+        "answer": "이 페이지는 주소 전체와 이동할 사이트 이름을 보여 줍니다. 링크는 직접 열기를 눌러야만 열립니다. 주소 너머에 무엇이 있는지는 검사하지 않으므로 먼저 주소를 확인하세요."
+      },
+      {
+        "question": "상업용 제품에 스캐너를 써도 되나요?",
+        "answer": "네. 스캐너는 오픈소스입니다. 이 페이지의 npm 패키지는 MIT 및 Apache-2.0 라이선스이며, 라이선스 고지를 유지하면 둘 다 상업적 이용을 허용합니다."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "AI에게 묻기, 실행 중인 버전 보기",
+    "title": "AI에게 묻기",
+    "text": "ChatGPT, Claude, Grok, Perplexity는 이 페이지에 관한 질문이 입력된 상태로 열립니다. Gemini, Copilot, DeepSeek, Meta AI, Qwen에는 아래 텍스트를 붙여넣으세요. 로그인이 필요할 수 있습니다. 답변은 문서와 대조해 확인하세요.",
+    "copy": "질문을 일반 텍스트로 복사하기",
+    "select": "텍스트를 모두 선택해 복사한 다음 사용하는 AI에 붙여넣으세요.",
+    "prompt": "브라우저에서 실행되는 이 QR코드 및 바코드 스캐너를 내 웹페이지에 추가하려면 어떻게 해야 하나요? QR Code AI가 공개한 오픈소스 QR Code & Barcode Scanner의 데모 페이지에 관한 질문입니다. 제공된 맥락(출처로 확인하세요): 이 페이지는 이미지 속 QR코드나 바코드를 브라우저에서 스캔합니다. 이미지는 기기에서 WebAssembly 모듈이 해독하며 업로드되지 않습니다. 해독한 링크는 텍스트로 표시되고 저절로 열리지 않습니다. 먼저 아래 공개 페이지를 읽고 출처로 인용하세요. 열 수 없는 페이지나 확인할 수 없는 사실이 있으면 그렇다고 말하세요. 작동하는 가장 짧은 예제와 내가 보게 될 출력을 알려 주고, 이어서 한계와 라이선스를 설명하세요. 설치 명령, 측정 결과, 비교를 지어내지 마세요. 한국어로 답하세요. 공개 출처:"
+  },
+  "runs": {
+    "title": "지금 실행 중인 버전",
+    "name": "npm 패키지",
+    "version": "패키지 버전",
+    "module": "WASM SHA-256",
+    "engine": "엔진 버전",
+    "waiting": "아직 불러오지 않음",
+    "text": "이름, 버전, SHA-256은 설치된 패키지에서 가져옵니다. 엔진 버전은 이 페이지에서 실행 중인 모듈에서 가져옵니다."
+  },
+  "footer": {
+    "license": "스캐너 엔진인 npm 패키지 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`은 MIT 및 Apache-2.0 라이선스입니다. [MIT 라이선스](license_mit), [Apache 라이선스 2.0](license_apache), [GS1 고지](license_notice)를 이 페이지와 함께 영어로 제공합니다.",
+    "makers": "QR Code & Barcode Scanner는 오픈소스이며, SuperNovae Studio의 Thibaut Mélen과 Nicolas Cella가 [QR Code AI](home)를 위해 만들었습니다.",
+    "marks": "프로그래밍 언어와 제품 이름은 각 소유자의 것이며, 소유자가 이 페이지를 보증한다는 뜻이 아닙니다.",
+    "languages": "다른 언어로 보기"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR코드",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value}ms",
+    "seconds": "{value}초",
+    "loading": "스캐너를 불러오는 중…",
+    "waiting": "다음: {name}",
+    "ready": "스캔할 준비가 되었습니다",
+    "readyHint": "사진을 누르거나 내 이미지를 선택하세요.",
+    "scanning": "스캔 중…",
+    "searching": {
+      "frame": "최고속 모드, {name}",
+      "fast": "고속 모드, {name}",
+      "full": "정밀 모드, {name}"
+    },
+    "searches": {
+      "frame": "카메라 화면에 맞춘 가장 가벼운 탐색입니다.",
+      "fast": "최고속 모드보다 더 살피고 첫 번째 코드에 점수를 매깁니다.",
+      "full": "가장 꼼꼼히 찾고 첫 번째 코드에 점수를 매깁니다."
+    },
+    "found": {
+      "other": "코드 {count}개를 찾았습니다"
+    },
+    "none": "코드를 찾지 못했습니다",
+    "unlisted": "표시할 코드가 없습니다",
+    "where": "{name}, {time}",
+    "whereSized": "{name}, {width} × {height}픽셀, {time}",
+    "stopped": "{name}. 스캔이 끝나기 전에 멈춰서 이미지에 코드가 남아 있을 수 있습니다.",
+    "maybeMore": "이미지에 다른 코드가 더 있을 수 있습니다.",
+    "next": {
+      "title": "이렇게 해 보세요",
+      "frame": "최고속 모드는 모든 방법을 시도하지 않습니다.",
+      "fast": "고속 모드는 모든 방법을 시도하지 않습니다.",
+      "thorough": "정밀 모드 사용",
+      "closer": "빛이 반사되지 않게 정면에서 더 가까이 찍고, 코드 둘레의 여백이 보이게 하세요.",
+      "another": "다른 이미지 선택",
+      "guide": "가이드에서 ‘",
+      "guideName": "코드가 안 읽히나요? 네 가지를 확인하세요",
+      "guideEnd": "’ 부분을 읽어 보세요.",
+      "sample": "코드가 두 개 있는 사진으로 스캔 결과를 확인해 보세요.",
+      "scan": "{name} 스캔"
+    },
+    "kinds": {
+      "url": "웹 주소",
+      "wifi": "Wi-Fi 네트워크",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "내부용 번호",
+      "product": "상품 번호",
+      "gs1": "GS1 데이터",
+      "contact": "연락처",
+      "event": "캘린더 일정",
+      "email": "이메일",
+      "sms": "SMS",
+      "tel": "전화번호",
+      "geo": "위치",
+      "payment": "결제 주소",
+      "text": "텍스트",
+      "none": "텍스트 없음"
+    },
+    "fields": {
+      "network": "네트워크",
+      "password": "비밀번호",
+      "security": "보안",
+      "hidden": "숨겨진 네트워크",
+      "yes": "예",
+      "gtin": "GTIN",
+      "check": "검사",
+      "name": "이름",
+      "phone": "전화",
+      "email": "이메일",
+      "address": "주소",
+      "to": "받는 사람",
+      "subject": "제목",
+      "message": "메시지",
+      "number": "번호",
+      "latitude": "위도",
+      "longitude": "경도",
+      "scheme": "유형",
+      "amount": "금액"
+    },
+    "elements": {
+      "10": "제조 번호(로트)",
+      "11": "제조일(연월일)",
+      "15": "품질 유지 기한(연월일)",
+      "17": "사용 기한(연월일)",
+      "21": "일련번호"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "이 번호는 한 지역 안에서만 고유합니다.",
+      "company": "이 번호는 한 회사 안에서만 고유합니다."
+    },
+    "places": {
+      "other": "이미지에서 {count}곳에 있습니다."
+    },
+    "noText": "이 코드에는 텍스트가 없습니다.",
+    "line": "이미지의 선은 스캐너가 막대를 가로질러 읽은 위치입니다.",
+    "dots": "이미지의 점은 스캐너가 측정한 지점입니다. 이 코드의 가장자리는 확인하지 못했습니다.",
+    "tag": "코드 {code}: 카드로 이동",
+    "open": "{host} 열기",
+    "newTab": "(새 탭)",
+    "quality": "스캔 품질 100점 중 {value}점, {grade}",
+    "grades": {
+      "excellent": "매우 좋음",
+      "good": "좋음",
+      "acceptable": "양호",
+      "fair": "보통",
+      "poor": "낮음"
+    },
+    "copy": "복사",
+    "copyAll": "모두 복사",
+    "copied": "복사됨",
+    "notCopied": "복사하지 못함",
+    "copyRefused": "브라우저가 복사를 허용하지 않았습니다. 텍스트가 선택되어 있으니 키보드로 복사하세요.",
+    "copies": {
+      "text": ": 텍스트",
+      "code": ": 코드 {number}의 텍스트",
+      "network": ": 네트워크 이름",
+      "password": ": 비밀번호",
+      "install": ": 설치 명령",
+      "snippet": ": 예제 코드"
+    },
+    "saidCopied": {
+      "text": "텍스트를 복사했습니다.",
+      "code": "코드 {number}의 텍스트를 복사했습니다.",
+      "network": "네트워크 이름을 복사했습니다.",
+      "password": "비밀번호를 복사했습니다.",
+      "install": "설치 명령을 복사했습니다.",
+      "snippet": "예제 코드를 복사했습니다."
+    },
+    "chosenAlt": "선택한 이미지: {name}",
+    "pasted": "붙여넣은 이미지",
+    "clipboardEmpty": "클립보드에 이미지가 없습니다. 이미지를 복사한 다음 여기에 붙여넣으세요.",
+    "clipboardRefused": "브라우저가 클립보드 접근을 허용하지 않았습니다. Ctrl+V를 누르세요. Mac에서는 ⌘V입니다.",
+    "tooLarge": "이미지가 너무 큽니다",
+    "tooLargeHint": "{name}: 32 MiB를 넘습니다. 더 작은 이미지를 선택하세요.",
+    "fileUnread": "파일을 읽지 못했습니다",
+    "fileUnreadHint": "{name}: 읽지 못했습니다. 파일을 다시 선택하세요.",
+    "pictureUnread": "사진을 불러오지 못했습니다",
+    "pictureUnreadHint": "{cause} 스캔하지 못했습니다. 페이지를 새로 고쳐 다시 해 보거나 내 이미지를 선택하세요.",
+    "causes": {
+      "unreachable": "사진 주소에 연결할 수 없어",
+      "status": "서버가 HTTP {status} 응답을 보내",
+      "type": "서버가 이미지를 보내지 않아",
+      "changed": "서버가 다른 파일을 보내"
+    },
+    "notLoaded": "스캐너를 불러오지 못했습니다",
+    "notLoadedHint": "스캔하지 못했습니다. 페이지를 새로 고쳐 다시 해 보세요.",
+    "noWorker": "스캐너의 worker가 시작되지 않았습니다.",
+    "refused": "이 파일은 스캔할 수 없습니다",
+    "refusals": {
+      "QRS-001": "{name}: 스캐너가 읽을 수 있는 이미지가 아닙니다. PNG, JPEG, WebP, GIF 파일을 선택하세요. ({code})",
+      "QRS-002": "{name}: 이미지의 너비나 높이가 스캐너의 한도를 넘습니다. 더 작은 이미지를 선택하세요. ({code})",
+      "QRS-003": "{name}: 픽셀 수가 스캐너의 한도를 넘습니다. 더 작은 이미지를 선택하세요. ({code})"
+    },
+    "refusedOther": "{name}: 처리할 수 없습니다. {message} ({code})",
+    "fault": "스캐너가 멈췄습니다",
+    "faultHint": "{name}: 스캔하는 중에 스캐너가 멈췄습니다. 다시 스캔하기 전에 페이지를 새로 고치세요. ({message})",
+    "comparing": "모드별로 스캔하는 중: {name}…",
+    "compareNone": "없음",
+    "compared": "{name}에서 읽은 코드와 이 기기에서 스캔마다 걸린 시간입니다.",
+    "compareStopped": "비교가 멈췄습니다. {message}"
+  }
+}

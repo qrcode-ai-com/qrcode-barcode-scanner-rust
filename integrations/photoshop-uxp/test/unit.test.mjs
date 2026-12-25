@@ -29,7 +29,7 @@ import { describeDetections, finalState, symbologyName } from '../src/results.js
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+const WASM_SHA256 = 'a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a';
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const contents = (report) => report.detections.map((row) => [row.symbology, row.content.text]).sort();
 const fixturePath = execFileSync('python3', [join(ROOT, 'scripts/destination-acceptance.py'), 'stage',
@@ -283,7 +283,7 @@ test('the zip holds dist/ at its root with the same bytes each time', async () =
   assert.match(notice, /distributed under MIT AND Apache-2\.0/);
   assert.match(notice, /GS1 Barcode Syntax Dictionary/);
   assert.doesNotMatch(notice, /AGPL/);
-  assert.match(notice, /9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a/);
+  assert.match(notice, /d835ee1999b4aa9395fb40041c5c0133eb40403d/);
   assert.match(entries.get('LICENSE').toString('utf8'), /^MIT License\n/);
   assert.match(entries.get('LICENSE-APACHE-2.0').toString('utf8'), /Apache License/);
   assert.equal(entries.get('NOTICE').toString('utf8'), readFileSync(join(HERE, 'node_modules', ...'@qrcode-ai-com/qrcode-barcode-scanner-wasm'.split('/'), 'NOTICE'), 'utf8'));
@@ -335,7 +335,7 @@ test('the engine starts and reads the fixture in a context shaped like UXP', asy
   vm.runInContext(code.toString('utf8'), context, { filename: 'engine-entry.js' });
   const engine = context.engine;
   const started = engine.startEngine();
-  assert.equal(started.version, '0.14.1');
+  assert.equal(started.version, '0.14.2');
   assert.equal(started.engine.wasm_sha256, WASM_SHA256);
   assert.deepEqual([...started.polyfills], ['TextDecoder', 'TextEncoder', 'performance']);
   const image = decodePng(fixture);
@@ -466,22 +466,31 @@ test('the QR Code AI links are in the region of the reader, else in the language
   assert.equal(webTools('nb', 'en_US').region, 'no-NO');
   for (const locale of Object.keys(locales)) {
     const { region, links } = webTools(locale, 'xx');
-    assert.equal(links.length, 6, locale);
+    assert.equal(links.length, 9, locale);
     for (const [label, url] of links) {
-      assert.ok(label.trim() && url.startsWith(`https://qrcode-ai.com/${region}/`), url);
+      assert.ok(label.trim() && `${url}/`.startsWith(`https://qrcode-ai.com/${region}/`), url);
       assert.equal(new URL(url).href, url);
       assert.equal(new URL(url).search, '');
     }
   }
 });
 
-test('the store texts match the panel titles and carry the same six pages of their region', () => {
+test('the store texts match the panel titles and carry the QR Code AI pages of their region', () => {
   const listings = JSON.parse(readFileSync(join(HERE, 'listings.json'), 'utf8'));
   assert.equal(listings.length, 20);
   for (const { code, region, title, subtitle, description } of listings) {
     assert.equal(title, locales[code].title);
     assert.ok(title.length <= 45 && subtitle.length <= 30 && description.length <= 5000, code);
-    assert.deepEqual(description.match(/https:\/\/[^\s]+/g), webTools(code, region).links.map(([, url]) => url), code);
+    const links = webTools(code, region).links.map(([, url]) => url);
+    // The Photoshop guides exist in English only: the other languages open their list of guides.
+    const guide = code === 'en' ? 'integrations/photoshop' : 'integrations';
+    const written = description.match(/https:\/\/[^\s]+/g);
+    // The nine pages of the panel, with the guide for Photoshop itself in English, and two generators more.
+    const pages = links.map((url) => url.replace(/integrations$/, guide));
+    assert.deepEqual(pages.filter((url) => !written.includes(url)), [], code);
+    assert.equal(written.length, 11, code);
+    assert.ok(written.every((url) => pages.includes(url) || url.startsWith(`${links[4]}/`) || url.startsWith(`${links[5]}/`)), code);
+    assert.equal(written.at(-1), `https://qrcode-ai.com/${region}`, 'the home page comes last');
     assert.doesNotMatch(description, /canva|figma/i, code);
   }
 });

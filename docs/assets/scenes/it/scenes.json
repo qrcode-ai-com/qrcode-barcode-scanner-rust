@@ -1,0 +1,371 @@
+{
+  "scanner": "qrscan 0.14.1",
+  "scenes": [
+    {
+      "name": "parcel",
+      "title": "Un pacco di bergamotti e olive pronto a partire",
+      "alt": "Una scatola di cartone vista dall’alto su un piano color terracotta: l’etichetta bianca porta un QR code marrone scuro su fondo verde chiaro e un codice a barre largo. Intorno ci sono bergamotti, un rametto d’ulivo, una ciotola di olive scure e della pasta corta che esce da un cartoccio azzurro.",
+      "dominant_color": "#d3723f",
+      "score": 73,
+      "grade": "good",
+      "image": {
+        "file": "parcel.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 289420,
+        "sha256": "e653fdfb5e867bd32c0ec57b889339cfd956d5bfbdea95bbb653007efa19fa0e"
+      },
+      "thumbnail": {
+        "file": "parcel-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24438,
+        "sha256": "39b5a603878082d2766ca21b69b12eeb3223a7139f03e04bde9dd6fbd3650df5"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 681.8653,
+                "y": 234.3561
+              },
+              {
+                "x": 965.69446,
+                "y": 219.18266
+              },
+              {
+                "x": 978.4955,
+                "y": 502.87543
+              },
+              {
+                "x": 696.03925,
+                "y": 517.3922
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "STOCK-4827",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 341.0,
+                "y": 648.5
+              },
+              {
+                "x": 826.0,
+                "y": 648.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "concert",
+      "title": "Il manifesto di una sera nel cortile",
+      "alt": "Un manifesto di concerto con cornice di ferro su un muro ocra scrostato: una grande luna dorata sopra onde arancioni con un nastro blu, il nome Ondaluna e un QR code grande per i biglietti. A destra, un arco di pietra si apre su un cortile con un limone in vaso e sedie di legno.",
+      "dominant_color": "#c47b2f",
+      "score": 71,
+      "grade": "good",
+      "image": {
+        "file": "concert.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 288308,
+        "sha256": "a775ea5ec6141d0d78137758154dcdb96617a641d1ce01d74135cf15cc51982e"
+      },
+      "thumbnail": {
+        "file": "concert-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23916,
+        "sha256": "cec436573432aee0973c76dcad5dbcda7c545815fe66d78e582eaaf6cdd81ee9"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 302.14545,
+                "y": 595.85205
+              },
+              {
+                "x": 611.2466,
+                "y": 594.6741
+              },
+              {
+                "x": 613.5673,
+                "y": 906.2622
+              },
+              {
+                "x": 301.5395,
+                "y": 904.4203
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "cafe",
+      "title": "Il cartoncino da tavolo di un bar",
+      "alt": "Un cartoncino rosa con un QR code grande su un tavolino di marmo rosa, accanto a un espresso, un bicchiere d’acqua e un cornetto alla marmellata; si legge «Buon caffè, buongiorno.» e «Scopri il menù».",
+      "dominant_color": "#e29b89",
+      "score": 80,
+      "grade": "excellent",
+      "image": {
+        "file": "cafe.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 265401,
+        "sha256": "223f00533cab21d91deb848b648b000b386363a017a7aa8cfeefa340e6bdff35"
+      },
+      "thumbnail": {
+        "file": "cafe-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23506,
+        "sha256": "9ddb85e0900affd64f05d71e9c796685252b9e8e5cf74669e28cd25c9d3881fe"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT/crea-qr-code",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 179.03343,
+                "y": 319.6194
+              },
+              {
+                "x": 597.0546,
+                "y": 313.87866
+              },
+              {
+                "x": 610.715,
+                "y": 720.66547
+              },
+              {
+                "x": 197.51117,
+                "y": 743.97406
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "museum",
+      "title": "Un pannello in una galleria turchese",
+      "alt": "Un pannello bianco della sala 4 sulla parete turchese di una galleria, con un grande QR code blu dalle forme arrotondate e il logo di QR Code AI al centro, accanto a una scultura ad anelli color corallo, giallo e blu.",
+      "dominant_color": "#12c5c1",
+      "score": 77,
+      "grade": "good",
+      "image": {
+        "file": "museum.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 285238,
+        "sha256": "449242a7e45d711eabbc0faef0ccf09c6fc6930e5e7993655f2fac8cdb011a00"
+      },
+      "thumbnail": {
+        "file": "museum-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 23476,
+        "sha256": "b4c2807a4e05a36a5e5a5bd373e39a56635ecc40c4120a3da688ae978c279a8e"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT/lettore-codice-barre",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 760.5772,
+                "y": 265.48135
+              },
+              {
+                "x": 1208.3643,
+                "y": 266.54477
+              },
+              {
+                "x": 1205.9294,
+                "y": 711.7469
+              },
+              {
+                "x": 761.0499,
+                "y": 713.8786
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    },
+    {
+      "name": "market",
+      "title": "Cinque codici su un banco del mercato azzurro",
+      "alt": "Un banco del mercato di legno azzurro visto dall’alto, con pomodorini, zucchine con il fiore, basilico, cipollotti e un pezzo di pecorino intorno a cinque codici: un codice a barre su un’etichetta di pomodorini, un QR code su un’etichetta «Fiori ripieni», un Data Matrix su un cartellino rosso del basilico, un secondo codice a barre e un codice Aztec su uno scontrino da 14,50 €.",
+      "dominant_color": "#376b91",
+      "score": 72,
+      "grade": "good",
+      "image": {
+        "file": "market.jpg",
+        "width": 1500,
+        "height": 1000,
+        "bytes": 295349,
+        "sha256": "1af4cf4450d8eb6eb747d01c4797a2d02a80292d611c27daa53d9a1f5d66cc24"
+      },
+      "thumbnail": {
+        "file": "market-thumb.webp",
+        "width": 480,
+        "height": 320,
+        "bytes": 24156,
+        "sha256": "bdf9921bf9aa4ed373337fd1e82f12f270124d9518235e1aef31462e87f6d3f3"
+      },
+      "codes": [
+        {
+          "format": "QR Code",
+          "symbology": "qr_code",
+          "text": "https://qrcode-ai.com/it-IT",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 716.51654,
+                "y": 602.79926
+              },
+              {
+                "x": 1006.0782,
+                "y": 603.01953
+              },
+              {
+                "x": 1005.64886,
+                "y": 891.43744
+              },
+              {
+                "x": 716.2098,
+                "y": 892.92975
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "EAN-13",
+          "symbology": "ean13",
+          "text": "2400612002405",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 129.0,
+                "y": 424.5
+              },
+              {
+                "x": 574.0,
+                "y": 424.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Data Matrix",
+          "symbology": "data_matrix",
+          "text": "CASSETTA-07",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 364.08813,
+                "y": 586.46875
+              },
+              {
+                "x": 580.64545,
+                "y": 585.47284
+              },
+              {
+                "x": 579.3494,
+                "y": 801.992
+              },
+              {
+                "x": 362.10855,
+                "y": 803.45966
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Code 128",
+          "symbology": "code128",
+          "text": "48120612",
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 1180.0,
+                "y": 618.5
+              },
+              {
+                "x": 1417.0,
+                "y": 618.5
+              }
+            ],
+            "reader": "rxing"
+          }
+        },
+        {
+          "format": "Aztec",
+          "symbology": "aztec",
+          "text": "PAGATO 14,50",
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1190.1248,
+                "y": 696.2919
+              },
+              {
+                "x": 1415.1256,
+                "y": 696.9693
+              },
+              {
+                "x": 1415.1256,
+                "y": 923.4171
+              },
+              {
+                "x": 1190.1248,
+                "y": 921.9539
+              }
+            ],
+            "reader": "rxing"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,10 @@ import { createVscode, loadExtension } from './vscode-mock.mjs';
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const repository = resolve(here, '..', '..');
 const extensionDir = resolve(process.env.QRSCAN_VSCODE_EXTENSION_DIR ?? join(here, 'out', 'stage'));
-const manifest = JSON.parse(readFileSync(join(extensionDir, 'package.json'), 'utf8'));
+// As the editor reads it in English: package.nls.json gives each %key% its text.
+const nls = JSON.parse(readFileSync(join(extensionDir, 'package.nls.json'), 'utf8'));
+const manifest = JSON.parse(readFileSync(join(extensionDir, 'package.json'), 'utf8'), (_key, value) => (
+  typeof value === 'string' ? value.replace(/^%([\w.]+)%$/, (_, key) => nls[key]) : value));
 const COMMAND = 'qrcodeBarcodeScanner.scan';
 const EXTENSIONS = ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'];
 
@@ -27,6 +30,7 @@ writeFileSync(join(workspace, 'white.png'), whitePng(repository));
 writeFileSync(join(workspace, 'broken.png'), 'not an image at all');
 writeFileSync(join(workspace, 'notes.txt'), 'text');
 writeFileSync(join(workspace, 'empty.gif'), '');
+cpSync(join(repository, 'docs', 'assets', 'scenes', 'parcel.jpg'), join(workspace, 'parcel.jpg'));
 
 const { vscode, state } = createVscode({ workspaceRoot: workspace });
 const extension = loadExtension(join(extensionDir, 'dist', 'extension.js'), vscode);
@@ -106,7 +110,7 @@ for (const profile of ['fast', 'frame', 'full']) {
     const lines = channel().lines.filter((line) => line !== '');
     assert.equal(lines.length, 5, lines.join('\n'));
     assert.equal(lines[0], '2 codes found in mixed.png');
-    assert.equal(lines.at(-1), `  Profile ${profile} · budget none · scanner 0.14.1`);
+    assert.equal(lines.at(-1), `  Profile ${profile} · budget none · scanner 0.14.2`);
     assert.ok(lines.some((line) => /^ {2}\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)));
     assert.ok(lines.some((line) => /^ {2}\d\. Code 128: STOCK-4827$/.test(line)));
     assert.equal(lines.includes('  Scan quality score: not measured by the frame profile.'), profile === 'frame');
@@ -122,6 +126,16 @@ for (const profile of ['fast', 'frame', 'full']) {
     assert.deepEqual(state.messages, [{ level: 'info', text: 'Copied the Code 128 text.', items: [] }]);
   });
 }
+
+test('the README prints the real result of the photo that it asks the reader to scan', async () => {
+  const readme = readFileSync(join(here, 'README.md'), 'utf8').replace(/\r\n/g, '\n');
+  const printed = /shows:\n\n```text\n(\d+ codes? found in [\s\S]+?)\n```/.exec(readme)[1];
+  assert.match(readme, /^1\. Save \[this photo of a parcel\]\(https:\/\/\S+\/main\/docs\/assets\/scenes\/parcel\.jpg\)/m);
+  state.config = { 'qrcodeBarcodeScanner.budgetMs': 0 };
+  await run(file('parcel.jpg'));
+  const lines = channel().lines.filter((line) => line !== '').join('\n').replace('budget none', 'budget profile default');
+  assert.equal(lines, printed);
+});
 
 test('the copied text is the exact decoded text, and the report copies as JSON', async () => {
   state.choose = (items) => items.find((item) => item.description === 'QR Code');
@@ -191,7 +205,7 @@ test('an image without a code says so, and opens no quick pick', async () => {
   assert.deepEqual(outcome.results[0].result.report.detections, []);
   assert.deepEqual(state.messages, [{ level: 'info', text: 'No QR code or barcode found in white.png (profile full).', items: ['Copy the engine report as JSON'] }]);
   assert.deepEqual(channel().lines.filter((line) => line !== ''),
-    ['No QR code or barcode found in white.png', '  Profile full · budget profile default · scanner 0.14.1']);
+    ['No QR code or barcode found in white.png', '  Profile full · budget profile default · scanner 0.14.2']);
   assert.deepEqual(state.picks, []);
   assert.equal(state.clipboard, null, 'nothing is copied unless it is asked');
 });

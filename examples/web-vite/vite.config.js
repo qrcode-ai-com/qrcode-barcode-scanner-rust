@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { defineConfig } from 'vite';
+import { languagePages } from './pages.js';
 
 const PACKAGE = '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
 
@@ -36,7 +37,7 @@ function packageLicenses() {
 }
 
 export default defineConfig({
-  plugins: [packageLicenses()],
+  plugins: [languagePages(), packageLicenses()],
   // The scanner package finds its .wasm file next to its own modules, through import.meta.url.
   // A copy pre-bundled by the dev server would not be next to that file, so leave it as it is.
   optimizeDeps: {

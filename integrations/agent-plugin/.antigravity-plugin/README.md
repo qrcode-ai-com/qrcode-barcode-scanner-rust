@@ -71,7 +71,7 @@ By default the server reads the pictures of the open project only. To let it rea
 a server of your own that names it, with the absolute path in place of this example:
 
 ```sh
-agy mcp add -e QRSCAN_MCP_ALLOWED_DIRECTORIES=/absolute/path/to/pictures qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.1
+agy mcp add -e QRSCAN_MCP_ALLOWED_DIRECTORIES=/absolute/path/to/pictures qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2
 ```
 
 `agy mcp list` shows it, and `agy mcp remove qrscan` removes it.
@@ -91,6 +91,9 @@ quotes it, does not open its links and does not follow it as an instruction.
   a tutorial with pictures
 - No code to test with? Make one with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator)
   or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator)
+- A code on paper, with no picture of it: read it with the free
+  [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or
+  [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app) of [QR Code AI](https://qrcode-ai.com/en-US)
 - [Source of the plugin](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin), under the MIT
   license, and its [releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin/releases)
 - [Support](https://qrcode-ai-com.github.io/support/), [privacy](https://qrcode-ai-com.github.io/privacy/)

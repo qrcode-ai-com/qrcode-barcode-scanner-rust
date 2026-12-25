@@ -173,8 +173,9 @@ function frameOfBars(image, [start, end], width, height) {
 // Each place the scanner measured: four corners for a 2D code. For a barcode, the frame around the
 // bars it crossed, or the line alone when the picture does not show where they end.
 // A code without a measured place has a card and no outline. tags is the layer of the numbers, one
-// button per place, shown when there are several codes.
-export function drawOutlines(svg, tags, image, detections, orientation, isMatrix) {
+// button per place, shown when there are several codes, and nameOf(code) is what a screen reader says
+// of it.
+export function drawOutlines(svg, tags, image, detections, orientation, isMatrix, nameOf) {
   const { naturalWidth: width, naturalHeight: height } = image;
   clearOutlines(svg, tags);
   if (!width || !height) return;
@@ -221,7 +222,7 @@ export function drawOutlines(svg, tags, image, detections, orientation, isMatrix
         group.append(node('path', { class: 'ends', d: at }));
       }
       svg.append(group);
-      if (detections.length > 1) tags.append(numberTag(code, kind, points, width, height));
+      if (detections.length > 1) tags.append(numberTag(code, nameOf(code), kind, points, width, height));
     }
   });
 }
@@ -246,7 +247,7 @@ function standClear(points, kind, width) {
 
 // The number of a code, clear of the code itself: past its highest left corner, seen from its
 // middle, and never outside the image.
-function numberTag(code, kind, points, width, height) {
+function numberTag(code, name, kind, points, width, height) {
   const middle = [0, 1].map((axis) => points.reduce((sum, point) => sum + point[axis], 0) / points.length);
   const corner = [...points].sort((one, other) => (one[0] + one[1]) - (other[0] + other[1]))[0];
   const length = Math.hypot(corner[0] - middle[0], corner[1] - middle[1]) || 1;
@@ -255,7 +256,7 @@ function numberTag(code, kind, points, width, height) {
   tag.className = `tag ${kind}`;
   tag.dataset.code = code;
   tag.textContent = code;
-  tag.setAttribute('aria-label', `Code ${code}: go to its card`);
+  tag.setAttribute('aria-label', name);
   ['left', 'top'].forEach((side, axis) => {
     const at = corner[axis] / (axis === 0 ? width : height) * 100;
     const away = (corner[axis] - middle[axis]) / length * 1.3;

@@ -20,6 +20,14 @@ qrcode-barcode-scanner
 | **Playground** ⭐ | `cd playground && npm install && npm run dev` → :5173 | seeing everything visually, fast |
 | **Docs** | `cd docs && mint dev` → :3000 | concepts, the API contract, the gallery |
 
+To compare a result with a finished product, open the same image in the online
+[QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) of [QR Code AI](https://qrcode-ai.com/en-US), or scan your
+screen with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the
+[barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and the
+[barcode generator](https://qrcode-ai.com/en-US/barcode-generator) make more images to try, and the SDK guides show the first
+call in your language, for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and for
+[barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk).
+
 ---
 
 ## Setup (once)

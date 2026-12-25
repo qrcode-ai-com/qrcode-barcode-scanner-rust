@@ -13,7 +13,7 @@ QR/barcode modes and SEO pages do not authorize
 separate scanner engines, product extractions or alias/wrapper packages.
 
 The source repository is `qrcode-ai-com/qrcode-barcode-scanner-rust`. Its repository
-identity, history and tags are retained from its previous names. The 0.14.1
+identity, history and tags are retained from its previous names. The 0.14.2
 release is public: `qrcode-barcode-scanner` and `qrcode-barcode-scanner-cli`
 on crates.io (`qrscan` remains the command), `@qrcode-ai-com/qrcode-barcode-scanner`
 with six automatic native platform dependencies and
@@ -51,9 +51,9 @@ added the JitPack version 0.14.0 to a clean Android project and scanned in a deb
 and an R8-minified build, on an Android 14 emulator with 4 KB pages and an Android
 15 emulator with 16 KB pages. Physical devices are not qualified, and Maven
 Central does not serve the library. The Swift
-package `QRCodeBarcodeScanner` 0.14.1 is public: SwiftPM adds
+package `QRCodeBarcodeScanner` 0.14.2 is public: SwiftPM adds
 `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git` by URL, and its
-tag `0.14.1` pins the xcframework of the release `swift-v0.14.1` by its checksum
+tag `0.14.2` pins the xcframework of the release `swift-v0.14.2` by its checksum
 ([bindings/swift/LISTING.md](bindings/swift/LISTING.md)). A macOS SwiftPM consumer
 of that tag scanned a QR code; iOS simulator or device scans are not qualified. It is
 listed on the Swift Package Index (https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). JSR, agent adapters
@@ -101,15 +101,15 @@ transport the caller supplies.
 
 | Path | Artifact | Registry |
 |---|---|---|
-| `crates/qrcode-ai-scanner` | `qrcode-barcode-scanner`, the core library, 0.14.1 published | crates.io |
+| `crates/qrcode-ai-scanner` | `qrcode-barcode-scanner`, the core library, 0.14.2 published | crates.io |
 | `crates/qrcode-ai-gs1` | `qrcode-ai-gs1`, the GS1 layer the core depends on (element strings, Digital Link, offline), usable alone; its first crates.io upload comes with the next engine release, by the owner | crates.io |
-| `crates/qrcode-ai-scanner-cli` | `qrcode-barcode-scanner-cli`, the `qrscan` binary, 0.14.1 published | crates.io |
-| `crates/qrcode-ai-scanner-node` | `@qrcode-ai-com/qrcode-barcode-scanner` (napi) and six automatic platform dependencies, 0.14.1 published | npm |
-| `crates/qrcode-ai-scanner-wasm` | `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, 0.14.1 published | npm |
-| `crates/qrcode-ai-scanner-py` | `qrcode-barcode-scanner` (PyO3, workspace-excluded), 0.14.1 published | PyPI |
+| `crates/qrcode-ai-scanner-cli` | `qrcode-barcode-scanner-cli`, the `qrscan` binary, 0.14.2 published | crates.io |
+| `crates/qrcode-ai-scanner-node` | `@qrcode-ai-com/qrcode-barcode-scanner` (napi) and six automatic platform dependencies, 0.14.2 published | npm |
+| `crates/qrcode-ai-scanner-wasm` | `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, 0.14.2 published | npm |
+| `crates/qrcode-ai-scanner-py` | `qrcode-barcode-scanner` (PyO3, workspace-excluded), 0.14.2 published | PyPI |
 | `bindings/flutter` | `qr_barcode_scanner`, Flutter plugin (FRB + cargokit), public with signed precompiled libraries; scans qualified on an Android emulator and an iOS simulator, not on devices | pub.dev |
 | `bindings/kotlin` | `com.github.qrcode-ai-com:qrcode-barcode-scanner`, the Android AAR, built from the release tag; scans qualified on Android 14 and 15 emulators, not on devices | JitPack |
-| `bindings/swift` | `QRCodeBarcodeScanner` 0.14.1 published from `qrcode-ai-com/qrcode-barcode-scanner-swift`, staged from `bindings/swift/package`, its xcframework on the release `swift-v0.14.1`; the local source package `QrcodeAiScanner` stays for development | SwiftPM by repository URL; listed on the Swift Package Index |
+| `bindings/swift` | `QRCodeBarcodeScanner` 0.14.2 published from `qrcode-ai-com/qrcode-barcode-scanner-swift`, staged from `bindings/swift/package`, its xcframework on the release `swift-v0.14.2`; the local source package `QrcodeAiScanner` stays for development | SwiftPM by repository URL; listed on the Swift Package Index |
 
 **Downstream, this crate is "the judge"**: the generator's e2e floors,
 the qrt templates layer and the 306-template factory all score through

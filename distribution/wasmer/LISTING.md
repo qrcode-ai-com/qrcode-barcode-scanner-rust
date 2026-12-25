@@ -1,6 +1,6 @@
 # Wasmer registry page
 
-The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Version 0.14.1 is public since 22 December 2026, 16:47 UTC. Signed out, `wasmer run` downloads it and reads the sample.
+The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Version 0.14.1 is public since 22 December 2026, 16:47 UTC. Version 0.14.2 is the one to publish next.
 
 No workflow publishes, and this repository stores no Wasmer token. The package comes from a workflow run that built and tested it.
 
@@ -11,13 +11,13 @@ All of them come from `wasmer.toml`, so there is nothing to type:
 | Field | Value |
 |---|---|
 | Package | `qrcode-ai-com/qrcode-barcode-scanner` |
-| Version | `0.14.1` |
+| Version | `0.14.2` |
 | Description | `Read QR codes and barcodes in images from the command line. Open source, runs on your computer, prints a JSON report.` |
 | License | `MIT AND Apache-2.0`, file `LICENSE`; the other texts and notices are in `notices/` |
 | Readme | [PAGE.md](PAGE.md), packed as `README.md` |
 | Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/cli` |
 | Repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust` |
-| Module | `qrscan.wasm`, built from tag v0.14.1, commit `9c880467ba37e8e412cfe37b1b14d7f9f5bf4d6a` |
+| Module | `qrscan.wasm`, built from tag v0.14.2, commit `d835ee1999b4aa9395fb40041c5c0133eb40403d` |
 | Command | `qrscan`, also the entrypoint |
 
 Do not shorten the licence to `MIT`: the engine holds Apache-2.0 parts.
@@ -75,19 +75,19 @@ curl -s https://registry.wasmer.io/graphql -H 'content-type: application/json' \
   -d '{"query":"{getPackage(name:\"qrcode-ai-com/qrcode-barcode-scanner\"){name lastVersion{version license}}}"}'
 ```
 
-It must name version `0.14.1`. Then run it from the registry with a new Wasmer home, as a visitor would:
+It must name version `0.14.2`. Then run it from the registry with a new Wasmer home, as a visitor would:
 
 ```sh
 export WASMER_DIR="$(mktemp -d)"
-wasmer run --volume "$PWD/fixtures/symbology:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.1 -- /data/mixed-code128-qr.png
+wasmer run --volume "$PWD/fixtures/symbology:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/mixed-code128-qr.png
 ```
 
 The report must hold `https://qrc-ai.com/76xMa` and `STOCK-4827`. For the full test set:
 
 ```sh
-QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.14.1 \
+QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.14.2 \
   python3 distribution/wasmer/consume.py --qrscan "$PWD/distribution/wasmer/qrscan-in-wasmer.sh" \
-  --version 0.14.1 --receipt /tmp/wasmer-registry-truth.json
+  --version 0.14.2 --receipt /tmp/wasmer-registry-truth.json
 ```
 
 On `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`, read the version, the licence, the command, the two photos and every link of the page. Then put the new version in the registry commands of this folder's README, of the root README and of `distribution/README.md`.

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Prepares the Launchpad source upload of qrscan 0.14.1 for one Ubuntu series, on an Ubuntu host
+# Prepares the Launchpad source upload of qrscan 0.14.2 for one Ubuntu series, on an Ubuntu host
 # with network access, cargo and devscripts. It downloads the release source archive, checks its
 # SHA-256, vendors the crates of its Cargo.lock into the orig-vendor component, writes the
 # changelog entry of the series and builds an unsigned source package. Nothing is uploaded and
@@ -23,11 +23,11 @@ esac
 }
 
 here=$(cd "$(dirname "$0")" && pwd)
-version=0.14.1
+version=0.14.2
 revision="1~ppa1~ubuntu$release.1"
 archive="qrcode-barcode-scanner-cli-$version-source"
 url="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$version/$archive.tar.gz"
-sha256=6b8feb4d2aacd83c74b1a42c4eeaecd8f17128ed0a109045a59585b06ad4138c
+sha256=227f4abb9c04fea533b69c60fdb57af50a0ca9aaee928a3956b2c0a8958e70bb
 
 mkdir -p "$out"
 cd "$out"
@@ -45,7 +45,7 @@ mv "$archive" "qrcode-barcode-scanner-$version"
 cd "qrcode-barcode-scanner-$version"
 # The crates of the tagged Cargo.lock, unchanged; the build runs with --frozen --offline.
 cargo vendor --locked --versioned-dirs vendor >/dev/null
-tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@1797918573 \
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime=@1798134344 \
   -cJf "../qrcode-barcode-scanner_$version.orig-vendor.tar.xz" vendor
 cp -R "$here/debian" debian
 if [ "$series" != noble ]; then

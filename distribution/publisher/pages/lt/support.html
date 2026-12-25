@@ -1,0 +1,129 @@
+<h1>Kaip nuskaityti QR kodą iš nuotraukos: pagalba</h1>
+<p class="lead">Nuskaityti QR kodą iš nuotraukos pavyksta, kai kodas ryškus, matomas visas ir aplink jį yra tuščias
+kraštas. Čia rasite, ką daryti, kai kodas neįskaitomas arba pasirodo pranešimas, ir kur
+<a href="#issues">užduoti klausimą</a>.</p>
+
+<h2 id="image-files">Vaizdų formatai ir dydžiai</h2>
+<p>Skaitytuvas priima PNG, JPEG, WebP ir GIF failus. Kiekviena programa turi savo ribas:</p>
+<ul>
+<li><strong>Naršyklės plėtinys:</strong> 32 MB vienam vaizdui.</li>
+<li><strong>„Adobe Express“:</strong> 32 MB vienam failui, 10 000 taškų į plotį ir į aukštį, iš viso 64
+megapikseliai.</li>
+<li><strong>„Photoshop“:</strong> 32 MiB vienam failui. Kai taškų daugiau nei 16 777 216, papildinys skaito
+sumažintą dokumento arba pažymėtos srities peržiūrą.</li>
+<li><strong>„Canva“:</strong> programėlė skaito pradinį failą, dar neapkarpytą ir be filtrų.</li>
+</ul>
+<p>Jei failas per didelis, eksportuokite etiketes po vieną.</p>
+
+<h2 id="several-codes">Keli kodai viename vaizde</h2>
+<p>Skaitytuvas parodo visus rastus kodus, kiekvieną su formatu ir tekstu. Nieko nustatyti nereikia.</p>
+<figure class="sample">
+<img {{report}} loading="lazy">
+<figcaption>
+<p>Naršyklės plėtinys turgaus stalo nuotraukoje nuskaitė penkis kodus: QR kodą,
+<span class="whole">EAN-13</span>, Data Matrix, Code 128 ir Aztec kodą.</p>
+</figcaption>
+</figure>
+<p>Rūpi tik vienas kodas? Prieš nuskaitydami apkarpykite vaizdą. Programoje „Photoshop“ pakanka pasirinkti
+sritį.</p>
+
+<h2 id="scan-tips">Kodų nerasta</h2>
+<ol>
+<li><strong>Naudokite ryškesnį vaizdą.</strong> Per mažas, neryškus arba stipriai suglaudintas kodas praranda
+detales. Pradinis failas geresnis už ekrano kopiją.</li>
+<li><strong>Palikite kraštą.</strong> Aplink kodą turi likti šviesi tuščia juosta be teksto ir rėmelio.</li>
+<li><strong>Rinkitės išsamiausią režimą:</strong> „Išsamus“ plėtinyje, <strong lang="en">Full</strong>
+programų „Canva“, „Adobe Express“ ir „Photoshop“ skydeliuose. „Greitas“ (<strong lang="en">Fast</strong>)
+tinka ryškiems vaizdams, „Greičiausias“ (<strong lang="en">Frame</strong>) dideliems ir gerai matomiems
+kodams.</li>
+<li><strong>Išbandykite eksportuotą failą.</strong> Dėl atspindžio, šešėlio ar ant kodo uždėto elemento jo
+gali nepavykti nuskaityti.</li>
+<li><strong>Palyginkite su veikiančiu pavyzdžiu:</strong>
+<a href="/lt/qr-kodo-skaitytuvo-diegimas/#first-scan">siuntos nuotraukoje</a> yra du žinomi kodai.</li>
+</ol>
+<p>Aštuonios priežastys su nuotraukomis: <a href="/lt/qr-kodas-neveikia/">kodėl QR kodas neveikia</a>.</p>
+
+<h2 id="text">Tekstas ne toks, kokio tikėjotės</h2>
+<p>Lyginant skiriamos didžiosios ir mažosios raidės, tarpai ir nematomi ženklai: <code>STOCK-4827</code> nėra
+tas pats kas <code>stock-4827</code>. Žiniatinklio adresas rodomas kaip tekstas, todėl perskaitykite jį prieš
+atidarydami. Nė vienas skydelis nuorodos pats neatidaro.</p>
+
+<h2 id="errors">Klaidų pranešimai</h2>
+<dl>
+<dt>„Kodų nerasta.“</dt>
+<dd>Vaizdas atidarytas, bet jame neatpažintas joks kodas. Pasinaudokite <a href="#scan-tips">patarimais
+aukščiau</a>.</dd>
+<dt>„Nuskaitymas nebaigtas. Išbandykite išsamų režimą.“</dt>
+<dd>Baigėsi šiam režimui skirtas laikas. Pasirinkite „Išsamus“ arba apkarpykite vaizdą aplink kodą.</dd>
+<dt>„Vaizdas didesnis nei 32 MB.“</dt>
+<dd>Eksportuokite mažesnį vaizdą arba tik dalį su kodu.</dd>
+<dt>„Leiskite pasiekti šios svetainės vaizdus arba įrašykite vaizdą ir vilkite jį čia.“</dt>
+<dd>Svetainė neleidžia plėtiniui paimti vaizdo. Įrašykite jį ir nuvilkite į plėtinio langą.</dd>
+<dt><code>qrscan</code> baigia darbą kodu 1 arba 2</dt>
+<dd>0: rastas bent vienas kodas. 1: vaizde kodo nėra. 2: failo nėra, jis sugadintas arba tai nepalaikomas
+vaizdas. Priežastį paaiškina pranešimas anglų kalba terminale.</dd>
+</dl>
+
+<h2 id="canva">Programoje „Canva“</h2>
+<p>Nematote nuskaitymo mygtuko? Pasirinkite tik vieną PNG arba JPEG vaizdą. Programėlę dar tikrina „Canva“,
+jos mygtukai kol kas anglų kalba. <a href="/lt/nuskaityti-qr-koda-canva/">„Canva“ vadovas</a> parodo kiekvieną
+žingsnį.</p>
+
+<h2 id="adobe-express">Programoje „Adobe Express“</h2>
+<p>Priedą dar tikrina „Adobe“. Jei prieigą jau turite, atidarykite dizainą, eikite prie priedų ir pasirinkite
+<strong lang="en">QR Code Barcode Scanner</strong>. Skydelis rodomas „Adobe Express“ kalba, jei ta kalba palaikoma.</p>
+<ol>
+<li>Norėdami patikrinti etiketę ar nuorodą, į lauką „Laukiamas tekstas“ įrašykite tikslią reikšmę.</li>
+<li>Pasirinkite „Nuskaityti šį puslapį“ arba „Nuskaityti pirmus 20 puslapių“. Nuo 21 puslapio atidarykite ir
+nuskaitykite puslapius po vieną.</li>
+<li>Perskaitykite formatą ir tekstą po kiekvienu puslapiu. Jei nuskaičius kelis puslapius trūksta kodo,
+atidarykite tą puslapį ir nuskaitykite atskirai: dar neatidaryto puslapio vaizdą „Adobe Express“ kartais
+pateikia ne tokį ryškų.</li>
+</ol>
+<p>Skaitytuvas skaito tai, kas matyti ekrane. Jei kodas labai mažas arba iš dalies uždengtas, naudokite
+„Pasirinkti vaizdą“ ir pateikite pradinį failą.</p>
+
+<h2 id="photoshop">Programoje „Photoshop“</h2>
+<p>Papildinys dar kuriamas, jam reikia „Photoshop“ 25.0 arba naujesnės versijos. Jo skydelis kol kas anglų
+kalba.</p>
+<ol>
+<li><strong lang="en">Scan the document</strong> (nuskaityti dokumentą) kartu nuskaito visus matomus
+sluoksnius ir dokumento nekeičia.</li>
+<li><strong lang="en">Scan the selection</strong> (nuskaityti pažymėtą sritį) nuskaito tik tai, ką pažymėjote. Jei pažymėta sritis laisvos formos, nuskaitomas jį gaubiantis stačiakampis.</li>
+<li>Rezultatus palyginkite su lauko <strong lang="en">Expected text</strong> (laukiamas tekstas) tekstu.
+Knygos viršelio ISBN įrašykite be brūkšnelių: brūkšniniame kode yra tik 13 skaitmenų.</li>
+</ol>
+
+<h2 id="online">Nuskaitykite arba sukurkite kodą internetu</h2>
+<p>Šie QR Code AI puslapiai yra lietuvių kalba, diegti nieko nereikia.</p>
+<ul>
+<li>Nuskaitykite kamera arba iš vaizdo: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas">QR kodo
+skaitytuvas</a> ir <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas">barkodų
+skaitytuvas</a></li>
+<li>Nuskaitykite telefonu: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app">QR kodų skaitytuvo
+programėlė</a> ir <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app">barkodų
+skaitytuvo programėlė</a></li>
+<li>Kodas bandymui: <a href="https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85">QR kodų generatorius</a> ir
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius">brūkšninių kodų
+generatorius</a></li>
+<li>Vadovai su paveikslėliais: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations">QR kodų
+integracijos</a> ir
+<a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations">brūkšninių kodų
+integracijos</a></li>
+</ul>
+
+<h2 id="issues">Užduokite klausimą arba praneškite apie problemą</h2>
+<p>Pažiūrėkite, ar tokios temos dar nėra, tada sukurkite naują
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues" hreflang="en">problemų
+sąraše</a> svetainėje „GitHub“ (anglų kalba). Nurodykite programą arba paketą, versiją ir savo sistemą, ko
+tikėjotės ir kas įvyko.</p>
+<p>Pranešimai yra vieši. Pridėkite bandomąjį vaizdą su išgalvotais duomenimis ir pašalinkite asmens duomenis
+iš ekrano kopijų, failų pavadinimų ir ataskaitų.</p>
+
+<h2 id="security">Praneškite apie saugumo problemą</h2>
+<p>Viešo pranešimo apie ją nekurkite. Laikykitės
+<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/policy" hreflang="en">saugumo
+taisyklių</a> (anglų kalba), kuriose paaiškinta, kaip pranešti privačiai.</p>
+
+<p lang="en">Adobe, Adobe Express and Photoshop are either registered trademarks or trademarks of Adobe
+in the United States and/or other countries.</p>

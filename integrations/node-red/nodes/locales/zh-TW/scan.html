@@ -1,0 +1,38 @@
+<!-- SPDX-License-Identifier: MIT -->
+<script type="text/html" data-help-name="qrcode-barcode-scanner">
+  <p>使用 QR Code &amp; Barcode Scanner 引擎，在本機讀取圖片中的 QR Code 和條碼。</p>
+
+  <h3>輸入</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">buffer | 字串</span></dt>
+    <dd>編碼後的圖片位元組（PNG、JPEG、WebP 或 GIF），或圖片檔案的路徑。相對路徑從 Node-RED 的工作目錄開始。最大 8 MiB，每邊不超過 4096 像素。</dd>
+    <dt class="optional">profile <span class="property-type">字串</span></dt>
+    <dd>覆寫已選的設定檔：<code>fast</code>、<code>frame</code> 或 <code>full</code>。</dd>
+    <dt class="optional">budgetMs <span class="property-type">數值</span></dt>
+    <dd>處理此圖片允許的時間，範圍為 0 到 60000 毫秒，預設為 60000。0 表示不限時，請僅用於可信任的圖片。</dd>
+  </dl>
+
+  <h3>輸出</h3>
+  <dl class="message-properties">
+    <dt>payload <span class="property-type">物件</span></dt>
+    <dd>掃描器的完整報告，內容不變：偵測結果、評分、提示、追蹤資訊和版本。</dd>
+    <dt>texts <span class="property-type">陣列</span></dt>
+    <dd>讀取到的文字，每個碼一筆，依報告中的順序排列。沒有碼的圖片會得到空陣列。</dd>
+    <dt>codes <span class="property-type">陣列</span></dt>
+    <dd>每個碼一個物件：<code>symbology</code>、<code>text</code>、以 base64 表示確切位元組的 <code>raw</code>、<code>charset</code>，以及解析後的 <code>payload</code>。</dd>
+    <dt class="optional">scanWarning <span class="property-type">字串</span></dt>
+    <dd>僅在掃描因時限提前結束時才有：可能漏掉了某個碼。請掃描較小的圖片，或給掃描更多時間。此時節點狀態為黃色。</dd>
+  </dl>
+
+  <h3>詳細</h3>
+  <p>引擎在工作執行緒中執行，因此耗時的掃描不會阻塞其他流程。讀取到的內容是不可信任的資料：節點絕不會開啟讀取到的連結。圖片損毀、檔案不存在或輸入超出限制時會產生錯誤，由 Catch 節點接收，並帶有 <code>QRS-001</code> 或 <code>QRSCAN_INPUT_LIMIT</code> 之類的代碼。如果圖片佔用掃描器超過時限 10 秒以上，掃描會以 <code>QRSCAN_TIMEOUT</code> 停止，下一張圖片照常讀取。</p>
+  <p>預設的 <code>fast</code> 設定檔會讀取並給出簡化的 QR 評分。<code>frame</code> 設定檔只讀取不評分，<code>payload.score</code> 為 null。若要衡量 QR Code 是否容易掃描，請使用 <code>full</code>。在 0.1.2 版之前儲存的節點會保留其流程中指定的設定檔。</p>
+
+  <h3>參考</h3>
+  <ul>
+    <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/node-red#readme">README 和範例流程（英文）</a></li>
+    <li><a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">QR Code 掃描器指南</a></li>
+    <li><a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">條碼掃描器指南</a></li>
+  </ul>
+  <p>若要用已知的值測試流程，請用 <a href="https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8">QR Code 產生器</a>或<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8">條碼產生器</a>製作一張圖片。如果節點找不到碼，請在線上 <a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8">QR Code 掃描器</a>或<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">條碼掃描器</a>中開啟同一張圖片，或用 <a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app">QR Code 掃描器應用程式</a>或<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">條碼掃描器應用程式</a>讀取印刷品。此節點和這些工具由 <a href="https://qrcode-ai.com/zh-TW">QR Code AI</a> 製作。</p>
+</script>

@@ -24,6 +24,10 @@ on:
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
       - docs/assets/readme/objects/coffee-without-code*
+      - docs/assets/readme/heroes/scanner-hero-*-light.webp
+      # Each language of the demos links the headings of its own front page.
+      - README.md
+      - docs/readme/**
       - tests/wasm-browser/package.json
       - tests/wasm-browser/package-lock.json
 
@@ -45,7 +49,7 @@ jobs:
       - name: Run the example with the verified release CLI
         run: |
           set -euo pipefail
-          version=0.14.1
+          version=0.14.2
           archive="qrcode-barcode-scanner-cli-$version-x86_64-unknown-linux-gnu.tar.gz"
           manifest="distribution/releases/v$version.json"
           sha=$(jq -er --arg file "$archive" '.release.assets[$file].sha256' "$manifest")
@@ -59,7 +63,7 @@ jobs:
   web-vite:
     name: Browser example · Vite
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -72,10 +76,9 @@ jobs:
         run: |
           python3 scripts/destination-acceptance.py --self-test
           python3 scripts/check-demo-page.py --self-test
-      # A hosted editor imports the example's folder alone, so the sample lives in it as a copy.
-      - name: The example's sample and badges are the checked files
+      # A hosted editor imports the example's folder alone, so the badges live in it as copies.
+      - name: The example's badges are the checked files
         run: |
-          cmp fixtures/symbology/mixed-code128-qr.png examples/web-vite/public/samples/mixed-code128-qr.png
           for badge in examples/web-vite/public/actions/*.svg; do
             cmp "docs/assets/actions/$(basename "$badge")" "$badge"
           done
@@ -119,7 +122,7 @@ jobs:
             --frame "$RUNNER_TEMP/reports/frame.json" \
             --full "$RUNNER_TEMP/reports/full.json" \
             --destination "examples/web-vite, built and served on the runner" \
-            --identifier "@qrcode-ai-com/qrcode-barcode-scanner-wasm" --version 0.14.1 \
+            --identifier "@qrcode-ai-com/qrcode-barcode-scanner-wasm" --version 0.14.2 \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/examples/web-vite" \
             --install "npm ci" \
             --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
@@ -131,6 +134,27 @@ jobs:
           (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/page.mjs" \
             http://localhost:4173/ "$image" "$GITHUB_WORKSPACE/examples/web-vite/vite.config.js" \
             "$RUNNER_TEMP/reports" --channel chrome)
+          # Then the page in each of its languages: every one scans, says it in its own words, and
+          # names the others.
+          (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/languages.mjs" \
+            http://localhost:4173/ "$RUNNER_TEMP/reports" --channel chrome)
+          python3 scripts/check-demo-page.py --languages "$RUNNER_TEMP/reports/languages.json" --example examples/web-vite
+      # A host that serves the page from a folder it does not name, as a hosted Space does, gets the
+      # same pages with relative addresses.
+      - name: The pages work from any folder
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/site"
+          (cd examples/web-vite && npm run build -- --base ./ --outDir "$site/any/folder" --emptyOutDir)
+          python3 -m http.server 4174 --bind 127.0.0.1 --directory "$site" >"$RUNNER_TEMP/folder.log" 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --silent --fail --output /dev/null http://127.0.0.1:4174/any/folder/; then break; fi
+            if [ "$attempt" = 60 ]; then cat "$RUNNER_TEMP/folder.log"; exit 1; fi
+            sleep 0.5
+          done
+          (cd tests/wasm-browser && node "$GITHUB_WORKSPACE/examples/web-vite/test/languages.mjs" \
+            http://127.0.0.1:4174/any/folder/ "$RUNNER_TEMP/reports/folder" --channel chrome)
+          python3 scripts/check-demo-page.py --languages "$RUNNER_TEMP/reports/folder/languages.json" --example examples/web-vite
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -180,6 +204,18 @@ jobs:
           "$RUNNER_TEMP/session/bin/jupyter-execute" scan-images.ipynb --output executed.ipynb
           python "$GITHUB_WORKSPACE/scripts/check-demo-notebook.py" executed executed.ipynb \
             --saved "$GITHUB_WORKSPACE/examples/notebooks/scan-images.ipynb"
+      # The notebook of each language holds the same code on the photographs of that language.
+      - name: Run the notebook of each language and compare it with what it stores
+        run: |
+          python examples/notebooks/languages.py --check
+          mkdir "$RUNNER_TEMP/languages"
+          cd "$RUNNER_TEMP/languages"
+          for notebook in "$GITHUB_WORKSPACE"/examples/notebooks/scan-images.*.ipynb; do
+            name=$(basename "$notebook" .ipynb)
+            cp "$notebook" .
+            "$RUNNER_TEMP/session/bin/jupyter-execute" "$name.ipynb" --output "$name.executed.ipynb"
+            python "$GITHUB_WORKSPACE/scripts/check-demo-notebook.py" executed "$name.executed.ipynb" --saved "$notebook"
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -212,7 +248,7 @@ jobs:
           mkdir -p kaggle-run
           python scripts/python-host-consumer.py run \
             --destination "Kaggle notebook examples/kaggle, run on the runner (not on Kaggle)" \
-            --identifier qrcode-barcode-scanner --version 0.14.1 \
+            --identifier qrcode-barcode-scanner --version 0.14.2 \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/examples/kaggle" \
             --install "nbclient==0.11.0 ipykernel==7.4.0" \
             --scan "{python} examples/kaggle/tools/run_notebook.py examples/kaggle/qrcode-barcode-scanner-demo.ipynb {out} --image {image} --executed $GITHUB_WORKSPACE/kaggle-run/executed.ipynb" \

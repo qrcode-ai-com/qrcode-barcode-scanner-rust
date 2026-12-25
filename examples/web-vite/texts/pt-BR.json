@@ -1,0 +1,459 @@
+{
+  "language": {
+    "tag": "pt-BR",
+    "folder": "pt-br",
+    "name": "Português (Brasil)",
+    "site": "pt-BR",
+    "og": "pt_BR",
+    "label": "Idioma",
+    "more": "Mais idiomas"
+  },
+  "links": {
+    "home": "https://qrcode-ai.com/pt-BR",
+    "qr_scanner": "https://qrcode-ai.com/pt-BR/leitor-qr-code",
+    "bc_scanner": "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras",
+    "qr_app": "https://qrcode-ai.com/pt-BR/leitor-qr-code/app",
+    "bc_app": "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/app",
+    "qr_create": "https://qrcode-ai.com/pt-BR/gerador-qr-code",
+    "bc_create": "https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras",
+    "qr_guides": "https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations",
+    "bc_guides": "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations"
+  },
+  "meta": {
+    "title": "Ler QR Code de uma imagem: demo open source | QR Code AI",
+    "description": "Demo de código aberto para ler QR Code ou código de barras de uma foto ou captura de tela, direto no navegador. A imagem não sai do seu aparelho.",
+    "share": "Leia QR Code e código de barras de uma foto ou captura de tela, direto no navegador. Demo grátis e de código aberto, sem enviar a imagem.",
+    "image": "A página depois de uma leitura: a etiqueta de uma encomenda com o QR Code e o código de barras contornados, e um cartão com o conteúdo de cada um",
+    "app": "Demo de código aberto que lê todos os QR Codes e códigos de barras de uma imagem, no navegador. A imagem fica no aparelho.",
+    "features": [
+      "Ler QR Code de uma imagem",
+      "Ler código de barras de uma imagem",
+      "Ler vários códigos na mesma imagem",
+      "Funciona no navegador, sem enviar a imagem"
+    ]
+  },
+  "header": {
+    "by": "da QR Code AI",
+    "button": "Menu",
+    "label": "Páginas do leitor",
+    "menu": [
+      "[Leitor de QR Code](qr_scanner)",
+      "[Leitor de código de barras](bc_scanner)",
+      "[Integrações](qr_guides)",
+      "[Pacotes](#packages)",
+      "[Código](repository)"
+    ]
+  },
+  "intro": {
+    "title": "Ler QR Code de uma imagem",
+    "text": "Uma demo de código aberto para ler QR Code e código de barras no navegador. A imagem não sai do seu aparelho."
+  },
+  "scanner": {
+    "label": "Leitor",
+    "empty": "Solte uma imagem aqui",
+    "drop": "Solte para ler",
+    "choose": "Escolher imagem",
+    "paste": "Colar",
+    "hint": "PNG, JPEG, WebP ou GIF. Você também pode soltar a imagem na página.",
+    "gallery": "Fotos para testar",
+    "result": "Resultado",
+    "search": "Modo",
+    "frame": "Expresso",
+    "fast": "Rápido",
+    "full": "Completo",
+    "report": "Relatório completo (JSON)",
+    "reportLabel": "Relatório completo",
+    "compare": "Comparar os três modos nesta foto",
+    "compareHint": "Ao abrir esta parte, a foto é lida três vezes.",
+    "codes": "Códigos lidos",
+    "time": "Duração"
+  },
+  "pictures": {
+    "parcel": {
+      "label": "Encomenda",
+      "name": "foto da encomenda",
+      "alt": "Uma caixa cor-de-rosa vista de cima sobre uma mesa cor-de-rosa: a etiqueta branca traz um QR Code roxo-escuro sobre fundo rosa-claro e um código de barras largo. Em volta há goiabas cortadas, cajus, grãos de café, um ramo de cafeeiro e uma folha de bananeira.",
+      "about": "A etiqueta de uma encomenda de café, caju e goiaba. O QR Code abre o site da QR Code AI, e o código de barras traz a referência de estoque."
+    },
+    "concert": {
+      "label": "Show",
+      "name": "foto do cartaz",
+      "alt": "Um cartaz de show com moldura de madeira clara numa parede turquesa: uma lua amarela atrás de grandes folhas verdes e uma flor vermelha, o nome Ondaluna e um QR Code grande para os ingressos. À esquerda, folhas molhadas de costela-de-adão e palmeira e uma helicônia vermelha.",
+      "about": "Um cartaz de show na rua. Ao lado de “Ingressos aqui”, um QR Code grande abre o leitor de QR Code."
+    },
+    "drink": {
+      "label": "Lata",
+      "name": "foto da lata",
+      "alt": "Uma lata gelada sobre um fundo vermelho-coral, entre laranjas sanguíneas cortadas e gelo. No rótulo, uma raposa sorridente abraça meia laranja ao lado de um código de barras.",
+      "about": "Uma lata de refrigerante de laranja sanguínea. O código de barras EAN-13 tem treze dígitos, como nos produtos do supermercado."
+    },
+    "cafe": {
+      "label": "Café",
+      "name": "foto do café",
+      "alt": "Um display de mesa verde com um QR Code grande sobre uma mesa de madeira verde, ao lado de um café preto, de um coador de pano com bule esmaltado e de uma cesta de pães de queijo; nele se lê “Bom café, bom dia.” e “Escaneie o cardápio”.",
+      "about": "Um display de mesa que diz “Escaneie o cardápio”. O QR Code abre o site da QR Code AI."
+    },
+    "boarding": {
+      "label": "Embarque",
+      "name": "foto do cartão de embarque",
+      "alt": "Um cartão de embarque branco e laranja da Demo Air, de SUN para SEA, com um código Aztec no canhoto amarelo. Ele está sobre uma capa de passaporte vermelha em um fundo azul-cobalto, com óculos de sol cor de âmbar e um lenço azul-claro.",
+      "about": "O cartão de embarque de uma companhia aérea fictícia. O código Aztec contém o voo e o assento."
+    },
+    "skincare": {
+      "label": "Creme",
+      "name": "foto do creme",
+      "alt": "Uma caixa alta de cosmético, rosa-claro, com uma peônia de papel recortado e um código quadrado Data Matrix escuro, em uma superfície rosa brilhante, ao lado de um tubo rosa, um pote de creme aberto e uma peônia.",
+      "about": "A caixa de um creme de peônia. O pequeno código quadrado contém um número de produto e um lote."
+    },
+    "museum": {
+      "label": "Museu",
+      "name": "foto do museu",
+      "alt": "Uma placa branca da sala 4 na parede turquesa de uma galeria, com um grande QR Code azul de formas arredondadas e o logo da QR Code AI no centro, ao lado de uma escultura em laços coral, amarelos e azuis.",
+      "about": "Uma placa na parede de um museu, para a sala 4. O QR Code tem um logo no centro e abre o leitor de código de barras."
+    },
+    "market": {
+      "label": "Feira",
+      "name": "foto da feira",
+      "alt": "Uma mesa de feira com toalha amarela vista de cima, com mamão, maracujá, manga, quiabo, couve e coentro em volta de cinco códigos: um código de barras numa etiqueta de maracujá, um QR Code numa etiqueta “Suco do dia”, um Data Matrix num cartão roxo de couve, um segundo código de barras e um código Aztec num recibo de R$ 43,50.",
+      "about": "Cinco códigos em uma só foto: um adesivo de preço, uma etiqueta, o cartão de um caixote e um recibo."
+    },
+    "coffee": {
+      "label": "Sem código",
+      "name": "foto do café da manhã",
+      "alt": "Um café com leite e um croissant na mesa ensolarada de um café, sem nenhum código na foto.",
+      "about": "Um café, um croissant e nada para ler. O leitor responde que não encontrou nenhum código."
+    }
+  },
+  "samples": {
+    "title": "O que há em cada foto",
+    "text": "Clique em uma foto para fazer a leitura no alto da página. Ao lado dela está o texto exato que o leitor encontra."
+  },
+  "how": {
+    "title": "Como ler QR Code de uma imagem",
+    "giveTitle": "Escolha a imagem",
+    "give": "Selecione uma foto ou captura de tela, cole com Ctrl+V ou solte em qualquer lugar da página.",
+    "seeTitle": "Veja o que foi encontrado",
+    "see": "Cada QR Code e cada código de barras aparece contornado na imagem. Um cartão mostra o formato e o texto exato.",
+    "useTitle": "Use o texto",
+    "use": "Copie ou abra o endereço web. O cartão mostra antes o nome do site, e nada abre sozinho."
+  },
+  "families": {
+    "title": "QR Codes e códigos de barras reconhecidos",
+    "qr": {
+      "name": "QR",
+      "formats": "QR Code, Micro QR, Micro QR retangular (rMQR)",
+      "alt": "O QR Code da etiqueta da encomenda"
+    },
+    "matrix": {
+      "name": "Matriciais e empilhados",
+      "formats": "Data Matrix, Aztec, PDF417, MaxiCode",
+      "alt": "O Data Matrix da caixa de creme"
+    },
+    "retail": {
+      "name": "Varejo",
+      "formats": "EAN-13, EAN-8, UPC-A, UPC-E",
+      "alt": "O código de barras da lata"
+    },
+    "other": {
+      "name": "Outros códigos de barras",
+      "formats": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen",
+      "alt": "O código de barras da etiqueta da encomenda"
+    },
+    "text": "Códigos de formatos diferentes na mesma imagem voltam em um só relatório. A [lista de formatos aceitos](supported) informa os limites conhecidos de cada um."
+  },
+  "privacy": {
+    "title": "Sua imagem continua privada",
+    "uploadTitle": "Nada é enviado",
+    "upload": "O navegador baixa o leitor, um módulo WebAssembly, junto com a página. A leitura da imagem acontece no seu aparelho.",
+    "trackerTitle": "Sem cadastro, sem rastreamento",
+    "tracker": "Você não precisa criar conta, e a página não carrega ferramentas de análise, scripts nem fontes de outros sites.",
+    "openTitle": "Nada abre sozinho",
+    "open": "Tudo o que um código contém aparece como texto. A página nunca abre, pré-visualiza nem consulta um endereço por você."
+  },
+  "add": {
+    "title": "Coloque o leitor na sua página",
+    "text": "Esta página usa o pacote npm [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](npm_wasm) em um worker. Instale o pacote e leia um arquivo em quatro linhas.",
+    "guides": "As [integrações do leitor de QR Code](qr_guides) e as [integrações do leitor de código de barras](bc_guides) mostram onde usar o leitor. Em inglês, o [tutorial para o navegador](tutorial) monta uma página de leitura passo a passo, e o [código-fonte desta página](page_source) é um pequeno projeto Vite para copiar.",
+    "fold": "Ver o código",
+    "terminal": "Terminal",
+    "logs": "Com a foto da encomenda, o console mostra:"
+  },
+  "packages": {
+    "title": "O mesmo leitor na sua linguagem",
+    "fold": "Ver os pacotes",
+    "node": "[`@qrcode-ai-com/qrcode-barcode-scanner`](npm_node) no npm (em inglês)",
+    "python": "[`qrcode-barcode-scanner`](pypi) no PyPI (em inglês)",
+    "rust": "[`qrcode-barcode-scanner`](crates) no crates.io (em inglês)",
+    "go": "[`qrcode-barcode-scanner-go`](go) (em inglês), com o comando qrscan instalado",
+    "php": "[`qrcode-barcode-scanner-php`](php) (em inglês), com o comando qrscan instalado",
+    "commandTitle": "Linha de comando",
+    "command": "[`qrscan`](command_line) para macOS, Linux e Windows"
+  },
+  "more": {
+    "title": "Leia com a câmera ou crie um código para testar",
+    "cards": [
+      {
+        "title": "Ler com a câmera",
+        "rows": [
+          "[Leitor de QR Code online](qr_scanner)",
+          "[Leitor de código de barras online](bc_scanner)",
+          "[App leitor de QR Code](qr_app)",
+          "[App leitor de código de barras](bc_app)"
+        ]
+      },
+      {
+        "title": "Criar um código",
+        "rows": [
+          "[Gerador de QR Code](qr_create) para links, Wi-Fi e contatos",
+          "[Gerador de código de barras](bc_create) para EAN, UPC e Code 128"
+        ]
+      },
+      {
+        "title": "Ir além",
+        "rows": [
+          "[Integrar um leitor de QR Code](qr_guides)",
+          "[Integrar um leitor de código de barras](bc_guides)",
+          "[QR Code AI](home), a página inicial com todas as ferramentas"
+        ]
+      }
+    ]
+  },
+  "questions": {
+    "title": "Perguntas frequentes",
+    "list": [
+      {
+        "question": "Minha imagem é enviada para algum lugar?",
+        "answer": "Não. O leitor é um módulo WebAssembly que roda nesta página, e o navegador lê a imagem na própria memória. A página não envia a imagem nem o conteúdo dos códigos."
+      },
+      {
+        "question": "Dá para ler QR Code de uma captura de tela ou de uma foto?",
+        "answer": "Sim. Escolha o arquivo, cole com Ctrl+V ou solte na página. Valem imagens PNG, JPEG, WebP e GIF de até 32 MiB, e também uma foto que o celular salvou de lado."
+      },
+      {
+        "question": "Ele lê vários códigos na mesma imagem?",
+        "answer": "Sim. QR Codes e códigos de barras de formatos diferentes voltam juntos, cada um com seu cartão e seu lugar na imagem."
+      },
+      {
+        "question": "O que fazer quando nenhum código é encontrado?",
+        "answer": "Use o modo completo, o que mais procura. Depois, tente uma foto mais nítida ou mais próxima, que mostre a [margem vazia ao redor do código](guide)."
+      },
+      {
+        "question": "É seguro abrir o link de um código?",
+        "answer": "A página mostra o endereço completo e o nome do site, e só abre quando você clica em Abrir. Ela não verifica o que há do outro lado: leia o endereço antes."
+      },
+      {
+        "question": "Posso usar o leitor em um produto comercial?",
+        "answer": "Sim. O leitor é de código aberto. O pacote npm desta página tem as licenças MIT e Apache-2.0, e as duas permitem uso comercial desde que você mantenha os avisos."
+      }
+    ]
+  },
+  "ask": {
+    "fold": "Perguntar a uma IA, e o que roda aqui",
+    "title": "Perguntar a uma IA",
+    "text": "ChatGPT, Claude, Grok e Perplexity abrem com uma pergunta sobre esta página. No Gemini, Copilot, DeepSeek, Meta AI e Qwen, cole o texto abaixo. Pode ser preciso fazer login. Confira a resposta na documentação.",
+    "copy": "Copiar a pergunta como texto",
+    "select": "Selecione e copie todo o texto e cole no seu assistente.",
+    "prompt": "Como coloco na minha página web este leitor de QR Code e código de barras que funciona no navegador? Trata-se da página de demonstração do QR Code & Barcode Scanner, de código aberto e publicado pela QR Code AI. Contexto (confira nas fontes): a página lê QR Codes e códigos de barras de uma imagem, no navegador. Um módulo WebAssembly lê a imagem no aparelho e ela nunca é enviada. Os links lidos aparecem como texto e nunca abrem sozinhos. Leia primeiro as páginas públicas abaixo e cite-as; se uma página não estiver disponível ou um fato não puder ser verificado, diga isso. Mostre o menor exemplo que funcione e o resultado, depois os limites e a licença. Não invente comandos de instalação, medições nem comparações. Responda em português do Brasil. Fontes públicas:"
+  },
+  "runs": {
+    "title": "O que roda aqui",
+    "name": "Pacote npm",
+    "version": "Versão do pacote",
+    "module": "SHA-256 do WASM",
+    "engine": "Versão do motor",
+    "waiting": "ainda não carregado",
+    "text": "O nome, a versão e o SHA-256 vêm do pacote instalado. A versão do motor é informada pelo módulo que roda nesta página."
+  },
+  "footer": {
+    "license": "O motor do leitor, o pacote npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, tem as licenças MIT e Apache-2.0. A [licença MIT](license_mit), a [licença Apache 2.0](license_apache) e o [aviso GS1](license_notice) acompanham esta página, em inglês.",
+    "makers": "O QR Code & Barcode Scanner é de código aberto, criado para a [QR Code AI](home) por Thibaut Mélen e Nicolas Cella, SuperNovae Studio.",
+    "marks": "Os nomes de linguagens e produtos pertencem aos seus donos e não indicam apoio deles.",
+    "languages": "Esta página em outros idiomas"
+  },
+  "script": {
+    "formats": {
+      "qr_code": "QR Code",
+      "micro_qr_code": "Micro QR",
+      "rectangular_micro_qr_code": "rMQR",
+      "data_matrix": "Data Matrix",
+      "aztec": "Aztec",
+      "pdf417": "PDF417",
+      "maxi_code": "MaxiCode",
+      "ean13": "EAN-13",
+      "ean8": "EAN-8",
+      "upc_a": "UPC-A",
+      "upc_e": "UPC-E",
+      "code128": "Code 128",
+      "code39": "Code 39",
+      "code93": "Code 93",
+      "codabar": "Codabar",
+      "itf": "ITF",
+      "telepen": "Telepen",
+      "data_bar": "GS1 DataBar",
+      "data_bar_limited": "GS1 DataBar Limited",
+      "data_bar_expanded": "GS1 DataBar Expanded"
+    },
+    "comma": ", ",
+    "ms": "{value} ms",
+    "seconds": "{value} s",
+    "loading": "Carregando o leitor…",
+    "waiting": "A seguir: {name}.",
+    "ready": "Pronto para ler",
+    "readyHint": "Toque em uma foto ou escolha uma imagem sua.",
+    "scanning": "Lendo…",
+    "searching": {
+      "frame": "Modo expresso, {name}.",
+      "fast": "Modo rápido, {name}.",
+      "full": "Modo completo, {name}."
+    },
+    "searches": {
+      "frame": "A busca mais leve, feita para imagens de câmera.",
+      "fast": "Procura mais que o modo expresso e dá nota ao primeiro código.",
+      "full": "É o que mais procura, e dá nota ao primeiro código."
+    },
+    "found": {
+      "one": "{count} código encontrado",
+      "other": "{count} códigos encontrados"
+    },
+    "none": "Nenhum código encontrado",
+    "unlisted": "Nenhum código listado",
+    "where": "Imagem: {name}, em {time}.",
+    "whereSized": "Imagem: {name}, {width} × {height} pixels, em {time}.",
+    "stopped": "Imagem: {name}. A leitura parou antes do fim, e a imagem ainda pode conter um código.",
+    "maybeMore": "A imagem pode conter outros.",
+    "next": {
+      "title": "O que fazer agora",
+      "frame": "O modo expresso não tenta tudo.",
+      "fast": "O modo rápido não tenta tudo.",
+      "thorough": "Usar o modo completo",
+      "closer": "Fotografe o código mais de perto e de frente, sem reflexo e com a margem vazia ao redor dele.",
+      "another": "Escolher outra imagem",
+      "guide": "Leia no guia: ",
+      "guideName": "O código não é lido? Confira quatro pontos",
+      "guideEnd": ".",
+      "sample": "Veja o resultado de uma foto que contém dois códigos.",
+      "scan": "Ler a {name}"
+    },
+    "kinds": {
+      "url": "Endereço web",
+      "wifi": "Rede Wi-Fi",
+      "digitalLink": "GS1 Digital Link",
+      "internal": "Número de uso interno",
+      "product": "Número de produto",
+      "gs1": "Dados GS1",
+      "contact": "Contato",
+      "event": "Evento da agenda",
+      "email": "E-mail",
+      "sms": "SMS",
+      "tel": "Telefone",
+      "geo": "Localização",
+      "payment": "Endereço de pagamento",
+      "text": "Texto",
+      "none": "Sem texto"
+    },
+    "fields": {
+      "network": "Rede",
+      "password": "Senha",
+      "security": "Segurança",
+      "hidden": "Rede oculta",
+      "yes": "sim",
+      "gtin": "GTIN",
+      "check": "Verificação",
+      "name": "Nome",
+      "phone": "Telefone",
+      "email": "E-mail",
+      "address": "Endereço",
+      "to": "Para",
+      "subject": "Assunto",
+      "message": "Mensagem",
+      "number": "Número",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "scheme": "Tipo",
+      "amount": "Valor"
+    },
+    "elements": {
+      "10": "Lote",
+      "11": "Fabricado em, aammdd",
+      "15": "Consumir de preferência antes de, aammdd",
+      "17": "Vence em, aammdd",
+      "21": "Número de série"
+    },
+    "element": "GS1 ({ai})",
+    "unique": {
+      "region": "Ele só é único dentro de uma região.",
+      "company": "Ele só é único dentro de uma empresa."
+    },
+    "places": {
+      "one": "Em {count} lugar da imagem.",
+      "other": "Em {count} lugares da imagem."
+    },
+    "noText": "Este código não contém texto.",
+    "line": "A linha na foto mostra onde o leitor leu as barras.",
+    "dots": "Os pontos na foto são os que o leitor mediu. Ele não conseguiu confirmar a borda deste código.",
+    "tag": "Código {code}: ir para o cartão",
+    "open": "Abrir {host}",
+    "newTab": " em uma nova guia",
+    "quality": "Qualidade da leitura: {value} de 100, {grade}",
+    "grades": {
+      "excellent": "excelente",
+      "good": "boa",
+      "acceptable": "aceitável",
+      "fair": "regular",
+      "poor": "ruim"
+    },
+    "copy": "Copiar",
+    "copyAll": "Copiar tudo",
+    "copied": "Copiado",
+    "notCopied": "Não copiado",
+    "copyRefused": "O navegador não permitiu a cópia. O texto está selecionado: copie com o teclado.",
+    "copies": {
+      "text": ": texto",
+      "code": ": texto do código {number}",
+      "network": ": rede",
+      "password": ": senha",
+      "install": ": comando de instalação",
+      "snippet": ": exemplo"
+    },
+    "saidCopied": {
+      "text": "Texto copiado.",
+      "code": "Texto do código {number} copiado.",
+      "network": "Rede copiada.",
+      "password": "Senha copiada.",
+      "install": "Comando de instalação copiado.",
+      "snippet": "Exemplo copiado."
+    },
+    "chosenAlt": "A imagem escolhida, {name}",
+    "pasted": "imagem colada",
+    "clipboardEmpty": "Não há imagem na área de transferência. Copie uma e cole aqui.",
+    "clipboardRefused": "O navegador não liberou o acesso à área de transferência. Pressione Ctrl+V, ou ⌘V no Mac.",
+    "tooLarge": "Esta imagem é grande demais",
+    "tooLargeHint": "{name} passa de 32 MiB. Escolha uma imagem menor.",
+    "fileUnread": "Não foi possível ler o arquivo",
+    "fileUnreadHint": "Não deu para ler {name}. Escolha o arquivo de novo.",
+    "pictureUnread": "A foto não carregou",
+    "pictureUnreadHint": "Nada foi lido, porque {cause}. Recarregue a página para tentar de novo ou escolha uma imagem sua.",
+    "causes": {
+      "unreachable": "não foi possível acessar o endereço da foto",
+      "status": "o servidor respondeu HTTP {status}",
+      "type": "o servidor não enviou a foto",
+      "changed": "o servidor enviou outro arquivo no lugar"
+    },
+    "notLoaded": "O leitor não carregou",
+    "notLoadedHint": "Nada foi lido. Recarregue a página para tentar de novo.",
+    "noWorker": "O worker do leitor não iniciou.",
+    "refused": "Não é possível ler este arquivo",
+    "refusals": {
+      "QRS-001": "{name} não é uma imagem que o leitor reconheça. Escolha um arquivo PNG, JPEG, WebP ou GIF. ({code})",
+      "QRS-002": "{name} tem largura ou altura acima do limite do leitor. Escolha uma imagem menor. ({code})",
+      "QRS-003": "{name} tem mais pixels que o limite do leitor. Escolha uma imagem menor. ({code})"
+    },
+    "refusedOther": "Arquivo recusado, {name}: {message} ({code})",
+    "fault": "O leitor parou",
+    "faultHint": "Imagem: {name}. A leitura foi interrompida. Recarregue a página antes de tentar de novo. ({message})",
+    "comparing": "Lendo em cada modo: {name}…",
+    "compareNone": "nenhum",
+    "compared": "Códigos lidos e tempo de cada leitura neste aparelho. Imagem: {name}.",
+    "compareStopped": "A comparação parou: {message}"
+  }
+}

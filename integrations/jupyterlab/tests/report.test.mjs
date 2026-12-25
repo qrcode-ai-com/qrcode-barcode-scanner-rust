@@ -1,4 +1,4 @@
-// The panel's report logic, on reports of the published engine itself: the 0.14.1 WebAssembly
+// The panel's report logic, on reports of the published engine itself: the 0.14.2 WebAssembly
 // module the extension bundles scans the repository's mixed fixture under Node, with each profile,
 // and src/report.ts must turn each report into the exact rows and sentence the panel shows.
 import assert from 'node:assert/strict';
@@ -19,7 +19,7 @@ const engine = await import(join(engineDir, 'qrcode-barcode-scanner.js'));
 const buildInfo = JSON.parse(readFileSync(join(engineDir, 'build-info.json'), 'utf8'));
 const wasm = readFileSync(join(engineDir, 'qrcode-barcode-scanner_bg.wasm'));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
-assert.equal(sha256(wasm), 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3');
+assert.equal(sha256(wasm), 'a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a');
 assert.equal(buildInfo.wasm.sha256, sha256(wasm));
 engine.initSync({ module: wasm });
 
@@ -35,7 +35,7 @@ const pairs = (rows) => rows.map(({ symbology, text }) => ({ symbology, text }))
 for (const profile of ['fast', 'frame', 'full']) {
   test(`the ${profile} profile: both codes, a complete scan, the panel's sentence and score`, () => {
     const report = engine.scan_image(fixture, profile, undefined, undefined, 0);
-    assert.equal(engine.version(), '0.14.1');
+    assert.equal(engine.version(), '0.14.2');
     assert.equal(isComplete(report), true);
     const view = summarize(report, 'mixed-code128-qr.png', profile);
     assert.equal(view.state, 'result');

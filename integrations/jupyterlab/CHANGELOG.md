@@ -3,6 +3,10 @@
 What each version of the JupyterLab extension `jupyterlab-qrcode-barcode-scanner` changed. The dates
 are those of the releases on PyPI; the newest entry carries the date it was prepared.
 
+## 0.1.6 (24 December 2026)
+
+- Bundles the scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+
 ## 0.1.5 (23 December 2026)
 
 - In Jupyter Notebook 7 the panel opens over the file list. Before, the menu entry opened nothing.

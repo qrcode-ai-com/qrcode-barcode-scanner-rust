@@ -4,6 +4,134 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Added
+
+- **A small copy of the picture is read for QR codes.** A scan that has found
+  no QR code or other matrix code ends with one more look, at a copy of 224
+  pixels a side at most. That small, the texture drawn over an artistic code
+  is gone and the code stays. The `frame` profile, which looks at a picture
+  at two sizes only, now reads 157 of 172 artistic pictures, against 44, and
+  323 of 380 simulated photographs, against 306. The `full` profile already
+  read most of them: 171, against 168, and 370, against 369. Of 487 real
+  photographs that hold a code, `frame` reads 398, against 393, and `full`
+  431, against 428.
+  - A picture whose QR code was read keeps its report, its score and its
+    time. Of the pictures measured without a budget, 2,744 in `frame` and
+    2,115 in `full`, none lost a code and none gained a wrong one.
+  - The others cost about 2 ms more, 11 at most in that measure. A count of
+    pixels bounds the look and the budget does not: a scan whose time has
+    run out still takes it.
+  - Barcodes are not looked for in the copy: a number that only so small a
+    copy gives is too often wrong. A QR code beside a barcode can now be
+    added to it, and is then the first detection.
+  - `trace.stages` names the look `small`. It follows the `pyramid` option,
+    and does not run when `formats` lists no QR code (spec/07 property 9).
+
+### Changed
+
+- **A scan ends closer to its time.** The time budget and the cancellation
+  are now looked at inside a reading of the picture, and no longer only
+  between two. What was read until then is kept, and
+  `trace.budget_exhausted` says that the scan was cut (spec/02 § Budget
+  semantics). What it costs: a scan bounded to 80 ms, the `frame` profile,
+  may lose a code it took longer than that to read; and on a page of many
+  codes, a scan whose time runs out gives fewer of them than before, how
+  many depending on the speed of the machine. On pages of 2,048 pixels a
+  side, in a scan late from its start: 13 of the 16 codes given before, on a
+  sheet of 361 QR Codes; 6 of the 16, on a sheet of 36 EAN-13. A scan
+  without a budget gives what it gave.
+- **A linear code is published once a second line of its bars agrees with
+  it.** The rule held UPC-E, EAN-8, EAN-13 and UPC-A; it now holds ITF,
+  Codabar, Code 128 and Telepen too, and a Code 39 of up to four characters or
+  a Code 93 of one. Digits read out of the grain of an empty page, a part of a
+  turned ITF and characters no bar draws are no longer given as a code. A read
+  the rule refuses no longer ends the scan of its image either: the scanner
+  goes on to the next rows, so a false read does not hide the code another row
+  reads (spec/07 § Acceptance, rule 3).
+- **An EAN-13, a UPC-A, an EAN-8 or a UPC-E that the light of its own row
+  contradicts is refused.** Bars printed or photographed a little wide make a
+  1 read as a 7 and a 2 as an 8, and two or three such changes can leave the
+  check digit right: every row then says the same wrong product number. The
+  scanner compares the light of each module with the number read, and refuses
+  the number when another one explains it clearly better.
+- **What it costs: some codes read before are no longer read.** An ITF, a
+  Codabar, a Code 128 or a Telepen whose bars are five modules tall or less
+  has no second line, and is not given. On 8,000 drawn pages that hold 11,930
+  codes, 72 of the 8,134 codes read before are no longer read (0.9 %), 50 of
+  them under two and a half pixels a module, and ITF first; 221 others are
+  newly read, and codes nobody drew go from 142 to 8. On 3,000 drawn pages
+  without a code they go from 74 to 0. On 598 photographs of products, one
+  EAN-8 read before is no longer read, and four EAN-13 are newly read.
+
+### Fixed
+
+- **A reader that fails no longer hides the codes of the others.** When the
+  reader of one symbology fails on a picture, what the other readers found
+  there is kept. The failure is counted in `trace.engine_panics`, as before.
+- **The bars of a GS1 DataBar are no longer read as a UPC-E or an EAN-8.**
+  They can give eight digits with a right check digit, on every row and at
+  every size: the number of another product. The light of the row says that
+  no such symbol is there, and the read is refused (spec/07 § Acceptance,
+  rule 3). An EAN-13 that the picture cuts just past its middle guard is no
+  longer read as the UPC-E of another product either.
+
+## 0.14.2 — 2026-12-24
+
+### Changed
+
+- **Every package page scans a photograph** (23 December 2026). The page of each
+  package on crates.io, npm, PyPI, NuGet, pub.dev, Packagist, pkg.go.dev, JitPack,
+  RubyGems, JSR, Wasmer and the Swift Package Index scans one of two pictures of
+  `docs/assets/scenes/`: a parcel, whose label holds a QR code and the barcode
+  `STOCK-4827`, or a market table with five codes. The black test code they
+  linked before stays in `fixtures/`, for the tests alone.
+- **Each page leads to the tool a reader needs next**: the online QR code and
+  barcode scanners, the generators, the phone apps, the guides for that package and
+  the home page of QR Code AI. A check compares every address with the pages the
+  site has, and refuses a link to another language than the one of the text.
+- **The crate documentation runs.** The front page of docs.rs and each function of
+  `options` hold an example that the tests compile and run.
+- **The guides, the gallery and the tutorial show everyday objects**: a faded
+  poster, a carton, a gift card, a badge, a sticker, a logo too large for its code.
+  Each picture stands beside the report the scanner returns for it.
+- **The front page of the repository reads in 39 languages.** Each has photographs of
+  its own country, with its products, its prices and its words, and leads to the pages
+  of QR Code AI in that language. Every package page names the other languages.
+- **The two online demos speak the same 39 languages**: the page that scans in the
+  browser and the Streamlit app, from right to left in Arabic and in Hebrew.
+- **The WordPress plugin speaks 38 languages** from its version 0.1.6, on the page and in
+  the editor. Its banners and its screenshots follow 42 languages and regions.
+- **The pages of earlier versions change too.** They load their pictures from `main`,
+  where every one of those names now holds a photograph.
+- **The Flutter example opens on the market photo** and lists its five codes on one
+  card, with the outline of each code drawn on the picture.
+
+### Fixed
+
+- **A page full of QR finder patterns no longer holds a scan.** The search for the
+  grids of QR codes had no bound of its own, so a small picture drawn for it could
+  keep a scan busy for a minute and more, whatever its budget, and take gigabytes
+  of memory. The search now ends after a number of looks that the size of the image
+  sets, the same on every machine, keeps the grids it has found, and holds its
+  memory. See [GHSA-rg3w-85hq-vm23](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories/GHSA-rg3w-85hq-vm23).
+- **A small file no longer unfolds into a large amount of memory before its size is
+  known.** A PNG whose colour profile unfolds opens without the profile, and a WebP
+  whose picture is not the size of its page is refused before the picture is read
+  (`QRS-001`). What a decoder may hold now follows from the file and from the pixels
+  it states, whatever the limits of the caller.
+- **A damaged picture no longer stops the caller.** A PNG whose palette ends inside a
+  colour, and an animated WebP whose picture is not the size of its frame, made their
+  decoder panic: a Node.js process ended inside its own `try`. Both are refused with
+  `QRS-001`, and any other panic of a picture decoder now gives the same answer, except
+  in a build whose panics abort, WebAssembly among them. For this entry and the one
+  above, see [GHSA-p2mx-g8r3-f2x6](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories/GHSA-p2mx-g8r3-f2x6).
+- **Opening a picture holds up to 12 bytes a pixel, where it held up to 18.** The
+  decoded picture is let go before the planes the readers use are made.
+
+The reports and the scores of ordinary pictures are those of 0.14.1.
+
 ## 0.14.1 — 2026-12-22
 
 ### Changed

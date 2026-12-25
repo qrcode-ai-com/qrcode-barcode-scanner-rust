@@ -1,0 +1,10 @@
+{
+  "displayName": "二维码和条形码扫描器",
+  "description": "读取工作区图片中的二维码和条形码：右键单击图片，即可查看并复制准确的文本。可离线使用，无需账户。",
+  "command.scan.title": "扫描二维码和条形码",
+  "setting.profile.description": "每次扫描使用的引擎配置。",
+  "setting.profile.full": "执行所有解码步骤，并给出完整的扫描质量评分。这是引擎的默认值。",
+  "setting.profile.fast": "减少解码步骤，并给出简化的扫描质量评分。",
+  "setting.profile.frame": "仅解码，使用针对相机画面的步骤。不评估质量。",
+  "setting.budgetMs.description": "单次扫描的时间限制（毫秒）。留空则使用配置自身的限制（`full` 为 4000，`fast` 为 800，`frame` 为 80）。设为 `0` 时，扫描不受时间限制。"
+}

@@ -40,9 +40,9 @@ To test the model with a value you know, make a [QR code for a link](https://qrc
 
 ## Source and licence
 
-The model runs QR Code & Barcode Scanner 0.14.1, open source from [QR Code AI](https://qrcode-ai.com/en-US):
+The model runs QR Code & Barcode Scanner 0.14.2, open source from [QR Code AI](https://qrcode-ai.com/en-US):
 
-- [the scanner engine, version 0.14.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.1), also on [PyPI](https://pypi.org/project/qrcode-barcode-scanner/0.14.1/);
+- [the scanner engine, version 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.2), also on [PyPI](https://pypi.org/project/qrcode-barcode-scanner/0.14.2/);
 - [this version of the model](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/<commit>/integrations/replicate).
 
 The model's own source is MIT. The engine package inside it is `MIT AND Apache-2.0`; the [licence notes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/replicate/LICENSE-NOTES.md) name each part. Questions and bugs: [GitHub issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).

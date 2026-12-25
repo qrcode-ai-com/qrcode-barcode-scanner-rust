@@ -142,7 +142,8 @@ MIT AND Apache-2.0.
   (\`vendor/qrcode-barcode-scanner-wasm/LICENSE\` for MIT, \`LICENSE-APACHE-2.0\` for
   Apache-2.0). Apache-2.0 covers the GS1 Barcode Syntax Dictionary the engine holds, the tables
   and checks generated or rewritten from it, and the parts of its reader derived from rxing, a
-  Rust port of ZXing; their notices are \`NOTICE\` and \`THIRD-PARTY.md\`.
+  Rust port of ZXing. Its search for QR Code grids derives from rqrr and quirc, under the MIT
+  and ISC licenses. The notices are \`NOTICE\` and \`THIRD-PARTY.md\`.
 - The engine source is the public repository
   https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at revision
   ${scanner.source_revision} (tag v${scanner.version}); \`build-info.json\` records how the
