@@ -2,7 +2,7 @@
 
 `https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner` serves a copy of the image of GHCR. Its two tabs are [ABOUT.md](ABOUT.md) and [USAGE.md](USAGE.md).
 
-Read signed out on 22 December 2026: one tag, `0.13.0`, with the digest GHCR has for it. Both pages here name 0.14.1, so copy the image before the text.
+Read signed out on 25 December 2026: the tags `0.14.2`, `0.14.1` and `0.13.0`, each with the digest GHCR has for it. Copy the image of a new version before the text that names it.
 
 ## Fields
 

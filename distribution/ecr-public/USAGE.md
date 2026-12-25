@@ -6,10 +6,10 @@ Use Linux containers on AMD64 or ARM64. Keep the same Bash or Zsh session open t
 
 ## 1. Choose the image
 
-Use the published 0.14.1 release for this walkthrough. Docker selects the image for your Linux architecture.
+Use the published 0.14.2 release for this walkthrough. Docker selects the image for your Linux architecture.
 
 ```sh
-image=public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.1
+image=public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2
 ```
 
 Pull it once and check the CLI version. For repeatable builds, keep the digest printed by Docker with your test results.
@@ -19,9 +19,9 @@ docker pull "$image"
 docker run --rm --network none "$image" --version
 ```
 
-The version should read `qrscan 0.14.1`. To repeat the exact release in CI, set `image` to the following multi-architecture reference before pulling it. Both architectures use this same reference.
+The version should read `qrscan 0.14.2`. To repeat the exact release in CI, set `image` to the following multi-architecture reference before pulling it. Both architectures use this same reference.
 
-`public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner@sha256:a16119a7bbe956c4259a34dbe11ef37f39081db69d855b90a6bdfbf50588baa3`
+`public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner@sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682`
 
 Run `docker run --rm --network none "$image" --help` to see available options.
 
@@ -144,4 +144,4 @@ The guides for [QR codes in Docker](https://qrcode-ai.com/en-US/qr-code-scanner/
 - **Missing code.** Check the symbol’s clear margin and inspect `trace.budget_exhausted`. Repeat with a sharp export before changing the design.
 - **Unexpected results.** Include the image digest, architecture and a non-sensitive sample when [reporting an issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
-Use the [qrscan command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/cli.mdx) to compare scan profiles. Check the [Docker 0.14.1 build recipe](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker/v0.14.1) for image contents and licenses.
+Use the [qrscan command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/cli.mdx) to compare scan profiles. Check the [Docker 0.14.2 build recipe](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker/v0.14.2) for image contents and licenses.
