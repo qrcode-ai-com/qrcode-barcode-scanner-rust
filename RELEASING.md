@@ -844,9 +844,11 @@ performs them):
 6. pub.dev, only if the Flutter package ships in the release, under the name
    `qr_barcode_scanner`. Its first upload is a user's, made only from the
    `flutter-stage` artifact of an owner-authorized `flutter.yml` run on the
-   tag whose `test`, `build-android` and `build-ios` jobs passed,
-   re-inspected first with `scripts/package-inspect.py flutter --package-root …
-   --strict --release-set`. The package then moves to the verified publisher
+   tag whose `test`, `build-android`, `swift-package` and `build-ios` jobs
+   passed, with the Swift package of that run added to it (§ Flutter package,
+   The Swift package for iOS) and re-inspected first with
+   `scripts/package-inspect.py flutter --package-root … --strict --release-set
+   --swift-package`. The package then moves to the verified publisher
    `qrcode-ai.com`; that transfer cannot be undone. The publish job is ready
    for its trusted publisher: its Flutter and Dart SDKs are exact versions,
    its `flutter pub get` enforces the tracked pubspec.lock, and
@@ -1149,7 +1151,8 @@ core-only change must update that manifest. A staged `.pubignore` preserves the
 core's Cargo provenance file in pub's published file set.
 
 CI creates one staged archive, then uses it outside the checkout for the host
-checks, Android/iOS example builds and the guarded publishing job. Host contract
+checks, the Swift package, the Android and iOS builds and the guarded publishing
+job. Host contract
 tests receive the candidate's canonical JSON goldens outside the package, at
 their expected `../../spec/examples` path; no adjacent Rust checkout is copied.
 Without these fixtures, seven golden tests skip rather than qualify the contract.
@@ -1162,6 +1165,62 @@ Portable source inspection alone does not establish pub.dev readiness: the
 real validator and native consumer builds must also pass, and the first upload
 and trusted-publisher setup are the operator steps above
 (§ First publication of a new name).
+
+### The Swift package for iOS
+
+Since 3.44, Flutter takes an iOS plugin through Swift Package Manager when the
+plugin has a `Package.swift`. Swift Package Manager cannot run cargokit, so the
+published package carries the library already built: `ios/qr_barcode_scanner`
+holds a `Package.swift` and `qrcode_ai_scanner.xcframework`, one dynamic library
+for devices and one for simulators. An app that uses CocoaPods still takes the
+podspec and cargokit.
+
+`scripts/flutter-swift-package.py` writes that folder, and `flutter.yml` runs it
+on the tag:
+
+1. `swift-package` builds the xcframework from the staged candidate, keeps it as
+   the artifact `flutter-swift-package`, and gives its SHA-256 as a job output.
+2. `build-ios` adds it to the candidate and builds two apps: a new one through
+   Swift Package Manager, with no Rust tool in reach, and the example with Swift
+   Package Manager off, through the pod.
+3. `publish`, once `pub` is approved, adds the same file to the same candidate
+   and inspects the result with `--swift-package`.
+
+Both jobs compare the file with that output, never with a digest from the
+artifact, which would change with it.
+
+The order of a release does not change, and the owner has nothing more to sign.
+The library travels inside the pub.dev archive, so there is no address and no
+checksum to write in `Package.swift` before the tag. The checksum that protects
+an app is the one pub.dev publishes for the archive, which the app's
+`pubspec.lock` records. The precompiled binaries below stay necessary before the
+approval of `pub`: Android and CocoaPods download them.
+
+The library and the sources of one archive are always the same version: the
+program writes the package's crate hash in the `Info.plist` of the library when
+it builds it, and `add` and the inspection refuse any other. They also refuse a
+missing or unknown file, other architectures or another minimum iOS version than
+the podspec's, a library that needs one iOS does not have, and one that calls an
+Apple required reason API its privacy manifest does not declare.
+
+The repository and the staged archive hold no `ios/qr_barcode_scanner`: they have
+no built library, and Flutter must then take the pod. The program's self-test
+keeps that folder out of the repository. To make by hand what `publish` uploads,
+on a Mac, from the staged package above:
+
+```bash
+python3 scripts/flutter-swift-package.py build --toolchain 1.99.1 \
+  --package /tmp/scanner-flutter-validation/bindings/flutter --archive /tmp/flutter-swift-package.tar.gz
+python3 scripts/flutter-swift-package.py add \
+  --package /tmp/scanner-flutter-validation/bindings/flutter --archive /tmp/flutter-swift-package.tar.gz
+python3 scripts/flutter-swift-package.py consume \
+  --package /tmp/scanner-flutter-validation/bindings/flutter --app /tmp/flutter-swift-consumer
+```
+
+The last command does what a developer does: a new app, the package, a release
+build for a phone. It fails if Flutter names the package among the plugins
+without Swift Package Manager, or if the app does not hold the package's
+library.
 
 ## Flutter precompiled binaries — signed on the owner's machine
 
@@ -1199,7 +1258,9 @@ For each release whose Flutter package ships, before the pub.dev upload
 (owner step 6):
 
 3. The tag's `Flutter precompiled binaries` run builds the seven targets (four
-   Android, three iOS) unsigned. Its collect job uploads
+   Android, three iOS) unsigned, and gives the SHA-256 of each as a job
+   output. Its collect job compares the binaries it downloads with those
+   outputs, prints the seven digests, and uploads
    `flutter-precompiled-unsigned`: the staged archive, its receipt, and the
    binaries with their manifest.
 4. Run `python3 scripts/flutter-precompiled.py publish --run <run id> --dry-run`,

@@ -133,8 +133,9 @@ String answer(ScanReport report) {
 | iOS | iOS 13 | Devices, Apple silicon simulators, Intel simulators |
 | Flutter | 3.35.3, with Dart 3.9.2 | |
 
-**You do not need Rust.** On a machine without rustup, the build downloads the native library of the
-exact package version from its
+**You do not need Rust.** On iOS with Swift Package Manager, the library is in the package, already
+built. For Android, and for iOS with CocoaPods, a machine without rustup downloads the native library
+of the exact package version from its
 [GitHub release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) and checks its signature before using it. If rustup is installed, the
 build compiles the library from source. To use the signed library there too, add this
 `cargokit_options.yaml` next to your app's `pubspec.yaml`:
@@ -293,9 +294,10 @@ decoder on both systems, works on images your app already holds, and adds a qual
 **How do I scan a picture from the gallery?** Take the bytes from your image picker and pass them to `scan`. With
 [`image_picker`](https://pub.dev/packages/image_picker), that is `QrcodeAiScanner.scan(await file.readAsBytes())`.
 
-**Does it work with Swift Package Manager?** Not yet: on iOS the plugin is a CocoaPods pod. Keep
-[CocoaPods](https://guides.cocoapods.org/using/getting-started.html) installed on the Mac that builds, and `flutter build` runs it for this
-plugin. Recent Flutter versions print a line that names the plugin for that reason. The app builds and scans.
+**Does it work with Swift Package Manager?** Yes, and you have nothing to set. Flutter 3.44 and later take the plugin as a Swift
+package: it needs no CocoaPods, and Flutter no longer names it among the plugins that do not support Swift Package Manager. With an
+older Flutter, or in an app that turned Swift Package Manager off, it is a [CocoaPods](https://guides.cocoapods.org/using/getting-started.html)
+pod, as before. Version 0.14.2 and earlier are pods only.
 
 **Does it run on the web or on desktop?** This package covers Android and iOS. For a web page, use the
 [browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm).

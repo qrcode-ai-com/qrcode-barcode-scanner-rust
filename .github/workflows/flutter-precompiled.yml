@@ -9,9 +9,13 @@ name: Flutter precompiled binaries
 #   e2e      a pull request or a claude/precompiled-* push: a throwaway key,
 #            a local server and consumer builds with rustup and cargo out of
 #            reach prove that cargokit downloads, verifies and links the
-#            binary, and that it refuses a tampered one
+#            binary, and that it refuses a tampered one. On iOS that build
+#            goes through CocoaPods; a second app then takes the package
+#            through Swift Package Manager, as Flutter 3.44 and later do
 #   release  a v* tag: the seven release targets, built unsigned from the
-#            staged package into one artifact, flutter-precompiled-unsigned
+#            staged package
+#   collect  one artifact of those seven, flutter-precompiled-unsigned, whose
+#            bytes are the ones each build job hashed
 #   verify   a dispatch on the tag, after the owner publishes: every published
 #            binary verifies, and consumer builds without rustup use them
 #
@@ -32,6 +36,7 @@ on:
       - "bindings/flutter/rust/**"
       - "scripts/flutter-precompiled-build.dart"
       - "scripts/flutter-precompiled.py"
+      - "scripts/flutter-swift-package.py"
       - "scripts/stage-flutter-package.py"
       - ".github/workflows/flutter-precompiled.yml"
   workflow_dispatch:
@@ -57,8 +62,10 @@ jobs:
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
-      - name: Self-test the signing tool
-        run: python3 scripts/flutter-precompiled.py --self-test
+      - name: Self-test the signing tool and the Swift package tool
+        run: |
+          python3 scripts/flutter-precompiled.py --self-test
+          python3 scripts/flutter-swift-package.py --self-test
       - name: Stage the portable Flutter package
         run: |
           mkdir flutter-artifact
@@ -167,6 +174,14 @@ jobs:
           pkg=/tmp/flutter-validation/bindings/flutter
           python3 scripts/flutter-precompiled.py sign --dir "$RUNNER_TEMP/binaries" \
             --key-file "$RUNNER_TEMP/throwaway.key" --config "$pkg/rust/cargokit.yaml" --manifest-dir "$pkg/rust"
+      # Before the next step hides rustup. The package itself gains it only after that step: without
+      # ios/qr_barcode_scanner, Flutter builds the example's pod.
+      - name: Build the Swift package from the same staged package
+        if: matrix.platform == 'ios'
+        run: |
+          rustup target add --toolchain "$RUST_TOOLCHAIN" aarch64-apple-ios-sim x86_64-apple-ios
+          python3 scripts/flutter-swift-package.py build --package /tmp/flutter-validation/bindings/flutter \
+            --toolchain "$RUST_TOOLCHAIN" --archive "$RUNNER_TEMP/flutter-swift-package.tar.gz"
       - name: Consumer builds with rustup and cargo out of reach
         run: |
           set -euo pipefail
@@ -224,6 +239,13 @@ jobs:
             find build/ios -name libqrcode_ai_scanner.a -type f | grep .
             test -d build/ios/iphoneos/Runner.app
           fi
+      - name: A new app takes the package through Swift Package Manager
+        if: matrix.platform == 'ios'
+        run: |
+          python3 scripts/flutter-swift-package.py add --package /tmp/flutter-validation/bindings/flutter \
+            --archive "$RUNNER_TEMP/flutter-swift-package.tar.gz"
+          python3 scripts/flutter-swift-package.py consume --package /tmp/flutter-validation/bindings/flutter \
+            --app "$RUNNER_TEMP/swift-consumer"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
@@ -232,6 +254,7 @@ jobs:
             ${{ runner.temp }}/http.log
             ${{ runner.temp }}/tampered.log
             ${{ runner.temp }}/restored.log
+            ${{ runner.temp }}/swift-consumer/swift-package-build.log
           if-no-files-found: warn
           retention-days: 14
 
@@ -240,6 +263,15 @@ jobs:
     needs: stage
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && needs.stage.outputs.config == 'true'
     timeout-minutes: 90
+    # One output for each target: the last job of a matrix overwrites one they share.
+    outputs:
+      armv7-linux-androideabi: ${{ steps.digests.outputs.armv7-linux-androideabi }}
+      aarch64-linux-android: ${{ steps.digests.outputs.aarch64-linux-android }}
+      i686-linux-android: ${{ steps.digests.outputs.i686-linux-android }}
+      x86_64-linux-android: ${{ steps.digests.outputs.x86_64-linux-android }}
+      aarch64-apple-ios: ${{ steps.digests.outputs.aarch64-apple-ios }}
+      aarch64-apple-ios-sim: ${{ steps.digests.outputs.aarch64-apple-ios-sim }}
+      x86_64-apple-ios: ${{ steps.digests.outputs.x86_64-apple-ios }}
     strategy:
       fail-fast: false
       matrix:
@@ -301,6 +333,9 @@ jobs:
             scripts/flutter-precompiled-build.dart "${args[@]}"
           test "$(python3 scripts/flutter-precompiled.py hash --manifest-dir "$pkg/rust")" = \
             "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["crate_hash"])' "$RUNNER_TEMP/binaries/manifest.json")"
+      - name: The digest of each binary, for collect
+        id: digests
+        run: python3 scripts/flutter-precompiled.py digests --dir "$RUNNER_TEMP/binaries" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flutter-precompiled-${{ matrix.platform }}
@@ -329,14 +364,16 @@ jobs:
         with:
           name: flutter-precompiled-ios
           path: built/ios
-      - name: One unsigned set for the owner to sign
+      - name: Verify and extract the staged archive
         run: |
           (cd unsigned && shasum -a 256 -c flutter-stage.sha256)
-          python3 scripts/flutter-precompiled.py merge --out unsigned/binaries built/android built/ios
           python3 scripts/stage-flutter-package.py --extract unsigned/flutter-stage.tar.gz --output "$RUNNER_TEMP/package"
-          test "$(python3 scripts/flutter-precompiled.py hash --manifest-dir "$RUNNER_TEMP/package/rust")" = \
-            "$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["crate_hash"])' unsigned/binaries/manifest.json)"
-          cat unsigned/binaries/manifest.json
+      # The digests come from the jobs that built the binaries, never from the artifacts. The upload is the
+      # next step, so nothing touches the bytes once they are compared.
+      - name: One unsigned set for the owner to sign
+        env:
+          BINARIES_SHA256: ${{ toJSON(needs.release.outputs) }}
+        run: python3 scripts/flutter-precompiled.py merge --out unsigned/binaries --manifest-dir "$RUNNER_TEMP/package/rust" --sha256 "$BINARIES_SHA256" built/android built/ios
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flutter-precompiled-unsigned

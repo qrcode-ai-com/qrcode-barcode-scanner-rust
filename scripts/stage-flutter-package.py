@@ -57,6 +57,8 @@ MAX_SCREENSHOT_DESCRIPTION = 160
 MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024
 SCREENSHOT_SIGNATURES = {".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",),
                          ".gif": (b"GIF87a", b"GIF89a"), ".webp": (b"RIFF",)}
+# The native folders of the Flutter plugin templates, one a platform.
+PLATFORM_FOLDERS = ("android", "darwin", "ios", "linux", "macos", "web", "windows")
 # pub.dev learns a package's licenses from one file: pana, its analyzer, reads the root file named
 # exactly LICENSE, finds each license text in it, and finds none when more than half of its tokens,
 # or 50 in a row, belong to no license. The package is MIT AND Apache-2.0 AND ISC, so its LICENSE is
@@ -311,6 +313,28 @@ def screenshot_problems(pubspec, files):
     return problems
 
 
+def pubspec_platforms(text):
+    """The platforms the pubspec's `flutter: plugin: platforms:` block declares, in order."""
+    found = re.search(r"(?m)^flutter:\n(?:[ #].*\n|\n)*?  plugin:\n    platforms:\n((?: {6}.*(?:\n|\Z)|\n)*)", text)
+    return re.findall(r"(?m)^ {6}([a-z]+):", found.group(1)) if found else []
+
+
+def template_problems(pubspec, files):
+    """What `flutter create --template=plugin_ffi` left in FILES that no declared platform uses: a
+    native folder of another platform, the shared C folder src/, or the sample function sum()."""
+    declared = pubspec_platforms(pubspec)
+    folders = {name.split("/")[0] for name in files if "/" in name}
+    problems = [f"{folder}/: the pubspec declares no {folder} platform"
+                for folder in PLATFORM_FOLDERS if folder in folders and folder not in declared]
+    if "src" in folders:
+        problems.append("src/: the C sources of the template; the native code is rust/")
+    problems += [f"{platform}: declared, without a {platform}/ folder" for platform in declared
+                 if platform not in folders]
+    problems += [f"{name}: the sample function of the template" for name, data in sorted(files.items())
+                 if name.endswith((".c", ".cc", ".cpp", ".h", ".m", ".mm", ".swift")) and b"sum_long_running" in data]
+    return problems
+
+
 def normalized_dependencies(tables, workspace):
     result = {}
     for kind in DEPENDENCY_KINDS:
@@ -496,6 +520,8 @@ def bundle(core_archive, snapshot, revision, gs1_archive=None):
             "pubspec/core version mismatch")
     problems = screenshot_problems(files["pubspec.yaml"].decode(), files)
     require(not problems, "pubspec screenshots: " + "; ".join(problems))
+    problems = template_problems(files["pubspec.yaml"].decode(), files)
+    require(not problems, "template leftovers: " + "; ".join(problems))
     dependency = binding["dependencies"]["scanner-core"]
     require(dependency.get("package") == "qrcode-barcode-scanner"
             and dependency.get("path") == "../../../crates/qrcode-ai-scanner", "unexpected scanner-core dependency")
@@ -660,6 +686,34 @@ def self_test():
                              ["pubspec.fetch('version')"])
             self.assertEqual(re.findall(r"(?m)^pubspec\s*=\s*(.*?)\s*$", podspec),
                              ["YAML.safe_load(File.read(File.expand_path('../pubspec.yaml', __dir__)))"])
+
+        def test_candidate_holds_no_template_leftover(self):
+            root = ROOT / BINDING
+            names = subprocess.check_output(["git", "ls-files", "-z", "."], cwd=root, text=True).split("\0")
+            files = {name: (root / name).read_bytes() for name in names if name and (root / name).is_file()}
+            self.assertEqual(pubspec_platforms((root / "pubspec.yaml").read_text()), ["android", "ios"])
+            self.assertEqual(template_problems((root / "pubspec.yaml").read_text(), files), [])
+
+        def test_template_leftovers_are_refused(self):
+            pubspec = "version: 0.9.0\nflutter:\n  plugin:\n    platforms:\n      ios:\n        ffiPlugin: true\n"
+            clean = {"pubspec.yaml": b"", "ios/plugin.podspec": b"", "rust/src/lib.rs": b"", "lib/a.dart": b"",
+                     "example/macos/Runner.swift": b"", "cargokit/cmake/cargokit.cmake": b""}
+            self.assertEqual(template_problems(pubspec, clean), [])
+            self.assertEqual(template_problems("version: 0.9.0\n", {"README.md": b""}), [])
+            for needle, text, name, data in (
+                    ("macos/: the pubspec declares no macos", pubspec, "macos/plugin.podspec", b""),
+                    ("linux/: the pubspec declares no linux", pubspec, "linux/CMakeLists.txt", b""),
+                    ("windows/: the pubspec declares no windows", pubspec, "windows/.gitignore", b""),
+                    ("src/: ", pubspec, "src/CMakeLists.txt", b""),
+                    ("ios/Classes/plugin.c: the sample function", pubspec, "ios/Classes/plugin.c",
+                     b"int sum_long_running(int a, int b) { return a + b; }\n"),
+                    ("android: declared", pubspec + "      android:\n        ffiPlugin: true\n", "README.md", b"")):
+                with self.subTest(needle=needle):
+                    problems = template_problems(text, clean | {name: data})
+                    self.assertEqual(len(problems), 1, problems)
+                    self.assertIn(needle, problems[0])
+            with self.assertRaisesRegex(ValueError, "template leftovers: .*windows/"):
+                bundle(self.pack(), self.snapshot | {f"{BINDING}/windows/CMakeLists.txt": b"x\n"}, self.revision)
 
         def test_candidate_screenshots_follow_pub_rules(self):
             root = ROOT / BINDING

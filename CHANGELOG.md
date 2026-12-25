@@ -325,6 +325,14 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **`qrscan --help` ends with a first scan that works in an empty folder**: the
   command that downloads a photo, the one that reads it, and its five lines.
 
+- **The Flutter package works with Swift Package Manager on iOS.** Flutter 3.44 and
+  later take it as a Swift package that holds the library already built: the Mac that
+  builds needs neither CocoaPods nor Rust for it, and Flutter no longer names it among
+  the plugins that do not support Swift Package Manager. An app has nothing to change.
+  With an earlier Flutter, or with Swift Package Manager turned off, it is a CocoaPods
+  pod as before, and the minimum stays Flutter 3.35.3. The download from pub.dev grows
+  from 2.6 MB to about 8 MB.
+
 ### Changed
 
 - **`versions.pipeline` is 6: this version does not read as the one before.** The
@@ -507,6 +515,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   and `conformant` is `false`. The values, `element_string` and `canonical`,
   the address to print, do not change, and a retail mode sends the item as
   before (see below).
+- **The Flutter package leaves out what no app uses.** The package on pub.dev carried
+  the macOS, Linux and Windows build files of Flutter's plugin template, and two
+  sample C functions that every iOS build compiled. A check keeps them out.
 
 ## 0.14.2 — 2026-12-24
 
