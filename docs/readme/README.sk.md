@@ -24,7 +24,7 @@ Táto čítačka čiarových kódov a QR kódov má otvorený zdrojový kód a b
 
 [![Verzia](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Verzia&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licencia MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licencia)](../../LICENSING.md)
 
-[Rýchly štart](#rýchly-štart) · [Príklady](#príklady-na-fotkách) · [Inštalácia](#inštalácia) · [Kamera](#skenovanie-kamerou) · [Formáty](#podporované-formáty) · [Chyby](#časté-chyby) · [Otázky](#časté-otázky)
+[Rýchly štart](#rýchly-štart) · [Príklady](#príklady-na-obrázkoch) · [Inštalácia](#inštalácia) · [Kamera](#skenovanie-kamerou) · [Formáty](#podporované-formáty) · [Chyby](#časté-chyby) · [Otázky](#časté-otázky)
 
 ## Na čo sa hodí
 
@@ -40,7 +40,7 @@ Táto čítačka čiarových kódov a QR kódov má otvorený zdrojový kód a b
   <a href="../assets/scenes/sk/parcel.jpg"><img src="../assets/scenes/sk/parcel.jpg" alt="Levanduľovomodrý balík medzi marhuľami a levanduľou. Na štítku je tmavozelený QR kód na svetlozelenom podklade a pod ním dlhý čiarový kód" width="100%"></a>
 </p>
 
-Na štítku tohto balíka s marhuľami je jeden QR kód a jeden čiarový kód. Nainštalujte `qrscan` cez Homebrew v systéme macOS alebo Linux ([Windows a ďalšie systémy](#príkazový-riadok)) a potom prečítajte fotku:
+Na štítku tohto balíka s marhuľami je jeden QR kód a jeden čiarový kód. Nainštalujte `qrscan` cez Homebrew v systéme macOS alebo Linux ([Windows a ďalšie systémy](#príkazový-riadok)) a potom prečítajte obrázok:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ Jedno skenovanie vráti oba kódy: odkaz z QR kódu a kód tovaru z čiarového 
 ["code128","STOCK-4827"]
 ```
 
-[`jq`](https://jqlang.org) tu zo správy vyberá dve polia. Bez neho vypíše `qrscan parcel.jpg` celú správu vo formáte JSON aj s polohou každého kódu na fotke a `qrscan parcel.jpg --pretty` ukáže prehľadné zhrnutie.
+[`jq`](https://jqlang.org) tu zo správy vyberá dve polia. Bez neho vypíše `qrscan parcel.jpg` celú správu vo formáte JSON aj s polohou každého kódu na obrázku a `qrscan parcel.jpg --pretty` ukáže prehľadné zhrnutie.
 
 Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sk/) číta vaše obrázky priamo v prehliadači tým istým jadrom.
 
-## Príklady na fotkách
+## Príklady na obrázkoch
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode
   </tr>
 </table>
 
-Chcete si fotku z trhu prečítať sami? Zrušte časový limit voľbou `--budget-ms 0`:
+Chcete si obrázok z trhu prečítať sami? Zrušte časový limit voľbou `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sk/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Osem [skúšobných fotiek](../assets/scenes/README.md) a presný text každého kódu nájdete v repozitári (po anglicky).
+Osem [ukážkových obrázkov](../assets/scenes/README.md) a presný text každého kódu nájdete v repozitári (po anglicky).
 
 ## Inštalácia
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Takto prečítate fotku balíka v Node.js:
+Takto prečítate obrázok balíka v Node.js:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ Kód Aztec mimo stredu snímky, prípadne veľmi naklonený Aztec alebo PDF417, 
 
 ## Časté otázky
 
-**Kód vidím, prečo ho čítačka nenájde?**<br>Väčšinou je príliš malý, rozmazaný, orezaný alebo vytlačený bez bieleho okraja. Odfoťte ho znova zblízka a priamo spredu a skúste to s `--budget-ms 0`. Osem príčin na fotkách: [prečo QR kód nefunguje](https://qrcode-ai-com.github.io/sk/qr-kod-nefunguje/).
+**Kód vidím, prečo ho čítačka nenájde?**<br>Väčšinou je príliš malý, rozmazaný, orezaný alebo vytlačený bez bieleho okraja. Odfoťte ho znova zblízka a priamo spredu a skúste to s `--budget-ms 0`. Osem príčin na obrázkoch: [prečo QR kód nefunguje](https://qrcode-ai-com.github.io/sk/qr-kod-nefunguje/).
 
 **Prečíta viac kódov z jednej fotky?**<br>Áno. Jedno skenovanie hľadá všetky formáty a vráti každý kód s jeho polohou. Ak čakáte iba niektoré formáty, vymenujte ich: `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Máte kód, ktorý sa nedá prečítať? Založte [hlásenie](https://github.com
 
 Zdrojový kód projektu má [licenciu MIT](../../LICENSE), balíčky, ktoré obsahujú jadro, majú `MIT AND Apache-2.0`. Môžete ich používať, upravovať aj šíriť ďalej, a to aj v platenom produkte, ak zachováte texty licencií. [Sprievodca licenciami](../../LICENSING.md) (po anglicky) preberá každý balíček.
 
-<sub>Názvy a logá jazykov a nástrojov patria ich vlastníkom. Tu iba označujú daný nástroj a neznamenajú partnerstvo. Značky, podujatie a ceny na fotkách sú vymyslené.</sub>
+<sub>Názvy a logá jazykov a nástrojov patria ich vlastníkom. Tu iba označujú daný nástroj a neznamenajú partnerstvo. Značky, podujatie a ceny na obrázkoch sú vymyslené.</sub>

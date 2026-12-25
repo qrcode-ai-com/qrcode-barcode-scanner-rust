@@ -24,7 +24,7 @@ Un lettore QR code open source da installare sul tuo computer o da inserire nel 
 
 [![Versione](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=versione&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licenza MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=licenza)](../../LICENSING.md)
 
-[Per iniziare](#per-iniziare) · [Esempi con foto](#esempi-con-foto) · [Installazione](#installazione) · [Fotocamera](#leggere-un-codice-con-la-fotocamera) · [Formati](#formati-riconosciuti) · [Errori](#errori-comuni) · [Domande](#domande-frequenti)
+[Per iniziare](#per-iniziare) · [Esempi con immagini](#esempi-con-immagini) · [Installazione](#installazione) · [Fotocamera](#leggere-un-codice-con-la-fotocamera) · [Formati](#formati-riconosciuti) · [Errori](#errori-comuni) · [Domande](#domande-frequenti)
 
 ## A che cosa serve
 
@@ -40,7 +40,7 @@ Un lettore QR code open source da installare sul tuo computer o da inserire nel 
   <a href="../assets/scenes/it/parcel.jpg"><img src="../assets/scenes/it/parcel.jpg" alt="Un pacco di cartone tra bergamotti, olive e pasta corta. Sull’etichetta ci sono un QR code marrone scuro su fondo verde chiaro e, sotto, un lungo codice a barre" width="100%"></a>
 </p>
 
-Sull’etichetta di questo pacco di bergamotti e olive ci sono un QR code e un codice a barre. Installa `qrscan` con Homebrew, su macOS o Linux ([Windows e altri sistemi](#riga-di-comando)), poi leggi la foto:
+Sull’etichetta di questo pacco di bergamotti e olive ci sono un QR code e un codice a barre. Installa `qrscan` con Homebrew, su macOS o Linux ([Windows e altri sistemi](#riga-di-comando)), poi leggi l’immagine:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ Una sola lettura dà entrambi i codici, il link del QR code e la sigla del codic
 ["code128","STOCK-4827"]
 ```
 
-Qui [`jq`](https://jqlang.org) sceglie due campi del rapporto. Senza `jq`, `qrscan parcel.jpg` scrive tutto il rapporto in JSON, con la posizione di ogni codice nella foto, e `qrscan parcel.jpg --pretty` ne mostra un riassunto leggibile.
+Qui [`jq`](https://jqlang.org) sceglie due campi del rapporto. Senza `jq`, `qrscan parcel.jpg` scrive tutto il rapporto in JSON, con la posizione di ogni codice nell’immagine, e `qrscan parcel.jpg --pretty` ne mostra un riassunto leggibile.
 
 Per provare senza installare nulla, questa [pagina dimostrativa](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/it/) legge le tue immagini nel browser, con lo stesso motore.
 
-## Esempi con foto
+## Esempi con immagini
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Per provare senza installare nulla, questa [pagina dimostrativa](https://qrcode-
   </tr>
 </table>
 
-Per leggere tu stesso la foto del mercato, togli il limite di tempo con `--budget-ms 0`:
+Per leggere tu stesso l’immagine del mercato, togli il limite di tempo con `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/it/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Le otto [foto di prova](../assets/scenes/README.md) e il testo esatto dei loro codici sono nel repository (in inglese).
+Le otto [immagini di esempio](../assets/scenes/README.md) e il testo esatto dei loro codici sono nel repository (in inglese).
 
 ## Installazione
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Con Node.js, leggi la foto del pacco:
+Con Node.js, leggi l’immagine del pacco:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ Un codice Aztec lontano dal centro dell’immagine, oppure un Aztec o un PDF417 
 
 ## Domande frequenti
 
-**Perché non trova nessun codice, se io ne vedo uno?**<br>Quasi sempre è troppo piccolo, sfocato, tagliato o stampato senza il margine bianco. Rifai la foto più da vicino e di fronte, poi riprova con `--budget-ms 0`. Otto cause con foto: [perché un QR code non funziona](https://qrcode-ai-com.github.io/it/qr-code-non-funziona/).
+**Perché non trova nessun codice, se io ne vedo uno?**<br>Quasi sempre è troppo piccolo, sfocato, tagliato o stampato senza il margine bianco. Rifai la foto più da vicino e di fronte, poi riprova con `--budget-ms 0`. Otto cause con immagini: [perché un QR code non funziona](https://qrcode-ai-com.github.io/it/qr-code-non-funziona/).
 
 **Può leggere più codici in una sola foto?**<br>Sì. Una lettura cerca tutti i formati e restituisce ogni codice con la sua posizione. Se ti servono solo alcuni formati, indicali: `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Un codice non si lascia leggere? Apri una [segnalazione](https://github.com/qrco
 
 Il codice del progetto è sotto [licenza MIT](../../LICENSE), i pacchetti che contengono il motore sotto `MIT AND Apache-2.0`. Puoi usarlo, modificarlo e ridistribuirlo, anche in un prodotto a pagamento, conservando i testi di licenza. La [guida alle licenze](../../LICENSING.md) (in inglese) descrive ogni pacchetto.
 
-<sub>I nomi e i loghi dei linguaggi e degli strumenti appartengono ai rispettivi proprietari. Indicano uno strumento, non una collaborazione. I marchi, il concerto e i prezzi nelle foto sono inventati.</sub>
+<sub>I nomi e i loghi dei linguaggi e degli strumenti appartengono ai rispettivi proprietari. Indicano uno strumento, non una collaborazione. I marchi, il concerto e i prezzi nelle immagini sono inventati.</sub>

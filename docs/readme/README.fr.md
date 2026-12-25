@@ -24,7 +24,7 @@ Un scanner QR code open source, à installer sur votre ordinateur ou à intégre
 
 [![Version](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=version&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licence MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=licence%20du%20code)](../../LICENSING.md)
 
-[Démarrage rapide](#démarrage-rapide) · [Exemples en photo](#exemples-en-photo) · [Installation](#installation) · [Caméra](#lire-un-code-avec-la-caméra) · [Formats](#formats-reconnus) · [Erreurs](#erreurs-courantes) · [Questions](#questions-fréquentes)
+[Démarrage rapide](#démarrage-rapide) · [Exemples en images](#exemples-en-images) · [Installation](#installation) · [Caméra](#lire-un-code-avec-la-caméra) · [Formats](#formats-reconnus) · [Erreurs](#erreurs-courantes) · [Questions](#questions-fréquentes)
 
 ## À quoi ça sert
 
@@ -40,7 +40,7 @@ Un scanner QR code open source, à installer sur votre ordinateur ou à intégre
   <a href="../assets/scenes/fr/parcel.jpg"><img src="../assets/scenes/fr/parcel.jpg" alt="Un colis vert vu de dessus, entouré de poires et de noix. Son étiquette porte un QR code vert foncé sur fond vert clair et, dessous, un long code-barres" width="100%"></a>
 </p>
 
-Sur l’étiquette de ce colis de poires et de noix, il y a un QR code et un code-barres. Installez `qrscan` avec Homebrew, sur macOS ou Linux ([Windows et autres systèmes](#ligne-de-commande)), puis lisez la photo :
+Sur l’étiquette de ce colis de poires et de noix, il y a un QR code et un code-barres. Installez `qrscan` avec Homebrew, sur macOS ou Linux ([Windows et autres systèmes](#ligne-de-commande)), puis lisez l’image :
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ Une seule lecture donne les deux codes, le lien du QR code et la référence du 
 ["code128","STOCK-4827"]
 ```
 
-[`jq`](https://jqlang.org) choisit ici deux champs du rapport. Sans lui, `qrscan parcel.jpg` écrit tout le rapport en JSON, avec la position de chaque code dans la photo, et `qrscan parcel.jpg --pretty` en donne un résumé à lire.
+[`jq`](https://jqlang.org) choisit ici deux champs du rapport. Sans lui, `qrscan parcel.jpg` écrit tout le rapport en JSON, avec la position de chaque code dans l’image, et `qrscan parcel.jpg --pretty` en donne un résumé à lire.
 
 Rien à installer pour essayer : cette [page de démonstration](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fr/) lit vos images dans le navigateur, avec le même moteur.
 
-## Exemples en photo
+## Exemples en images
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Rien à installer pour essayer : cette [page de démonstration](https://qrcode-
   </tr>
 </table>
 
-Pour lire vous-même la photo du marché, retirez la limite de temps avec `--budget-ms 0` :
+Pour lire vous-même l’image du marché, retirez la limite de temps avec `--budget-ms 0` :
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Les huit [photos d’essai](../assets/scenes/README.md) et le texte exact de leurs codes sont dans le dépôt (en anglais).
+Les huit [images d’exemple](../assets/scenes/README.md) et le texte exact de leurs codes sont dans le dépôt (en anglais).
 
 ## Installation
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Avec Node.js, lisez la photo du colis :
+Avec Node.js, lisez l’image du colis :
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ Un code Aztec décentré, ou un Aztec ou un PDF417 très incliné, peut échappe
 
 ## Questions fréquentes
 
-**Pourquoi aucun code n’est trouvé alors que j’en vois un ?**<br>Le plus souvent, il est trop petit, flou, coupé ou imprimé sans sa marge blanche. Reprenez la photo de plus près, bien en face, puis relancez avec `--budget-ms 0`. Huit causes et leurs solutions, photos à l’appui : [pourquoi un QR code ne fonctionne pas](https://qrcode-ai-com.github.io/fr/qr-code-ne-fonctionne-pas/).
+**Pourquoi aucun code n’est trouvé alors que j’en vois un ?**<br>Le plus souvent, il est trop petit, flou, coupé ou imprimé sans sa marge blanche. Reprenez la photo de plus près, bien en face, puis relancez avec `--budget-ms 0`. Huit causes et leurs solutions, images à l’appui : [pourquoi un QR code ne fonctionne pas](https://qrcode-ai-com.github.io/fr/qr-code-ne-fonctionne-pas/).
 
 **Peut-on lire plusieurs codes sur une seule photo ?**<br>Oui. Une lecture cherche tous les formats et renvoie chaque code avec sa position. Si vous n’attendez que certains formats, nommez-les : `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Un code qui résiste ? Ouvrez un [ticket](https://github.com/qrcode-ai-com/qrco
 
 Le code du projet est sous [licence MIT](../../LICENSE), et les paquets qui contiennent le moteur sous `MIT AND Apache-2.0`. Vous pouvez l’utiliser, le modifier et le redistribuer, y compris dans un produit payant, en gardant les textes de licence. Le [guide des licences](../../LICENSING.md) (en anglais) détaille chaque paquet.
 
-<sub>Les noms et les logos des langages et des outils appartiennent à leurs propriétaires. Ils désignent un outil et n’indiquent aucun partenariat. Les marques, l’événement et les prix visibles sur les photos sont inventés.</sub>
+<sub>Les noms et les logos des langages et des outils appartiennent à leurs propriétaires. Ils désignent un outil et n’indiquent aucun partenariat. Les marques, l’événement et les prix visibles sur les images sont inventés.</sub>

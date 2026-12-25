@@ -26,7 +26,7 @@
 
 [![版本](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%E7%89%88%E6%9C%AC&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT 许可证](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%E8%AE%B8%E5%8F%AF%E8%AF%81)](../../LICENSING.md)
 
-[快速开始](#快速开始) · [照片示例](#照片示例) · [安装](#安装) · [摄像头](#用摄像头扫码) · [支持格式](#支持的格式) · [错误](#常见错误) · [问答](#常见问题)
+[快速开始](#快速开始) · [图片示例](#图片示例) · [安装](#安装) · [摄像头](#用摄像头扫码) · [支持格式](#支持的格式) · [错误](#常见错误) · [问答](#常见问题)
 
 ## 能用来做什么
 
@@ -42,7 +42,7 @@
   <a href="../assets/scenes/zh-cn/parcel.jpg"><img src="../assets/scenes/zh-cn/parcel.jpg" alt="甜柿和红茶之间的灰绿色包裹，标签的浅粉色底上印着深红色二维码，下面是一条长长的条形码" width="100%"></a>
 </p>
 
-这箱甜柿和红茶的标签上有一个二维码和一个条形码。在 macOS 或 Linux 上用 Homebrew 安装 `qrscan`（[Windows 和其他系统](#命令行)），然后读取这张照片：
+这箱甜柿和红茶的标签上有一个二维码和一个条形码。在 macOS 或 Linux 上用 Homebrew 安装 `qrscan`（[Windows 和其他系统](#命令行)），然后读取这张图片：
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -58,11 +58,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-这里用 [`jq`](https://jqlang.org) 从报告中挑出两个字段。不用 `jq` 时，`qrscan parcel.jpg` 会以 JSON 输出完整报告，包括每个码在照片中的位置；`qrscan parcel.jpg --pretty` 则显示便于阅读的摘要。
+这里用 [`jq`](https://jqlang.org) 从报告中挑出两个字段。不用 `jq` 时，`qrscan parcel.jpg` 会以 JSON 输出完整报告，包括每个码在图片中的位置；`qrscan parcel.jpg --pretty` 则显示便于阅读的摘要。
 
 想先试试，不想安装？这个[演示页面](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-cn/)用同一个引擎，直接在浏览器里识别你的图片。
 
-## 照片示例
+## 图片示例
 
 <table>
   <tr>
@@ -90,14 +90,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
   </tr>
 </table>
 
-想自己读取集市的照片，请用 `--budget-ms 0` 取消时间限制：
+想自己读取集市的图片，请用 `--budget-ms 0` 取消时间限制：
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-cn/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-八张[测试照片](../assets/scenes/README.md)和每个码的准确内容都在仓库里（英文）。
+八张[示例图片](../assets/scenes/README.md)和每个码的准确内容都在仓库里（英文）。
 
 ## 安装
 
@@ -126,7 +126,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-用 Node.js 读取包裹的照片：
+用 Node.js 读取包裹的图片：
 
 ```js
 // scan.mjs
@@ -290,7 +290,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 | 零售 | EAN-13、EAN-8、UPC-A、UPC-E |
 | 其他条形码 | Code 128、Code 39、Code 93、Codabar、ITF、GS1 DataBar、GS1 DataBar Limited、GS1 DataBar Expanded、Telepen |
 
-不在图片中央的 Aztec 码，或者倾斜得很厉害的 Aztec 和 PDF417，可能会漏读。不确定手上的码叫什么？指南里有[每种格式印在实物上的照片](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats)（英文）。
+不在图片中央的 Aztec 码，或者倾斜得很厉害的 Aztec 和 PDF417，可能会漏读。不确定手上的码叫什么？指南里有[每种格式印在实物上的图片](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats)（英文）。
 
 ## 常见错误
 
@@ -332,6 +332,6 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 项目源代码采用 [MIT 许可证](../../LICENSE)，包含引擎的软件包采用 `MIT AND Apache-2.0`。只要保留许可证文本，你就可以使用、修改和再分发，付费产品也包括在内。[许可证指南](../../LICENSING.md)（英文）逐一说明每个软件包。
 
-<sub>各语言和工具的名称及标志归其所有者所有，在此仅用于指明相应的工具，不代表合作关系。照片中的品牌、活动和价格均为虚构。</sub>
+<sub>各语言和工具的名称及标志归其所有者所有，在此仅用于指明相应的工具，不代表合作关系。图片中的品牌、活动和价格均为虚构。</sub>
 
 </div>

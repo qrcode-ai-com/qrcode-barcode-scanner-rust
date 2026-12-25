@@ -24,7 +24,7 @@
 
 [![Útgáfa](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%C3%9Atg%C3%A1fa&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-leyfi](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Leyfi)](../../LICENSING.md)
 
-[Fyrstu skrefin](#fyrstu-skrefin) · [Dæmi](#dæmi-á-ljósmyndum) · [Uppsetning](#uppsetning) · [Myndavél](#að-skanna-með-myndavél) · [Snið](#studd-snið) · [Villur](#algengar-villur) · [Spurningar](#algengar-spurningar)
+[Fyrstu skrefin](#fyrstu-skrefin) · [Dæmi](#dæmi-á-myndum) · [Uppsetning](#uppsetning) · [Myndavél](#að-skanna-með-myndavél) · [Snið](#studd-snið) · [Villur](#algengar-villur) · [Spurningar](#algengar-spurningar)
 
 ## Til hvers er hann
 
@@ -60,7 +60,7 @@ Hér velur [`jq`](https://jqlang.org) tvo reiti úr skýrslunni. Án þess skrif
 
 Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/is/) les myndirnar þínar beint í vafranum með sömu vél.
 
-## Dæmi á ljósmyndum
+## Dæmi á myndum
 
 <table>
   <tr>

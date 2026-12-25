@@ -24,7 +24,7 @@ Denne strekkodeleseren har åpen kildekode, leser også QR-koder og kjører på 
 
 [![Versjon](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versjon&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-lisens](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisens)](../../LICENSING.md)
 
-[Kom i gang](#kom-i-gang) · [Eksempler](#eksempler-på-foto) · [Installasjon](#installasjon) · [Kamera](#skanning-med-kamera) · [Formater](#formater-som-støttes) · [Feil](#vanlige-feil) · [Spørsmål](#vanlige-spørsmål)
+[Kom i gang](#kom-i-gang) · [Eksempler](#eksempler-på-bilder) · [Installasjon](#installasjon) · [Kamera](#skanning-med-kamera) · [Formater](#formater-som-støttes) · [Feil](#vanlige-feil) · [Spørsmål](#vanlige-spørsmål)
 
 ## Dette kan du bruke den til
 
@@ -40,7 +40,7 @@ Denne strekkodeleseren har åpen kildekode, leser også QR-koder og kjører på 
   <a href="../assets/scenes/nb/parcel.jpg"><img src="../assets/scenes/nb/parcel.jpg" alt="En mosegrønn pakke mellom blåbær og tyttebær. På etiketten er det en mørkeblå QR-kode på lyseblå bakgrunn og en lang strekkode under" width="100%"></a>
 </p>
 
-Etiketten på denne pakken med bær har én QR-kode og én strekkode. Installer `qrscan` med Homebrew på macOS eller Linux ([Windows og andre systemer](#kommandolinjen)), og les så fotoet:
+Etiketten på denne pakken med bær har én QR-kode og én strekkode. Installer `qrscan` med Homebrew på macOS eller Linux ([Windows og andre systemer](#kommandolinjen)), og les så bildet:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-Her henter [`jq`](https://jqlang.org) to felter ut av rapporten. Uten den skriver `qrscan parcel.jpg` hele rapporten som JSON, med plasseringen til hver kode i fotoet, og `qrscan parcel.jpg --pretty` viser et lettlest sammendrag.
+Her henter [`jq`](https://jqlang.org) to felter ut av rapporten. Uten den skriver `qrscan parcel.jpg` hele rapporten som JSON, med plasseringen til hver kode i bildet, og `qrscan parcel.jpg --pretty` viser et lettlest sammendrag.
 
 Vil du prøve uten å installere noe? Denne [demosiden](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nb/) leser bildene dine rett i nettleseren med den samme motoren.
 
-## Eksempler på foto
+## Eksempler på bilder
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Vil du prøve uten å installere noe? Denne [demosiden](https://qrcode-ai-com.gi
   </tr>
 </table>
 
-Vil du lese markedsfotoet selv, fjerner du tidsgrensen med `--budget-ms 0`:
+Vil du lese markedsbildet selv, fjerner du tidsgrensen med `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/nb/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-De åtte [testfotoene](../assets/scenes/README.md) og den nøyaktige teksten i hver kode ligger i kodelageret (på engelsk).
+De åtte [eksempelbildene](../assets/scenes/README.md) og den nøyaktige teksten i hver kode ligger i kodelageret (på engelsk).
 
 ## Installasjon
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Slik leser du fotoet av pakken med Node.js:
+Slik leser du bildet av pakken med Node.js:
 
 ```js
 // scan.mjs
@@ -330,4 +330,4 @@ Har du en kode som ikke lar seg lese? Opprett en [sak](https://github.com/qrcode
 
 Koden i prosjektet har [MIT-lisens](../../LICENSE), og pakkene som inneholder motoren, har `MIT AND Apache-2.0`. Du kan bruke, endre og dele dem, også i et betalt produkt, så lenge du tar vare på lisenstekstene. [Lisensveiledningen](../../LICENSING.md) (på engelsk) går gjennom hver pakke.
 
-<sub>Navnene og logoene til språk og verktøy tilhører eierne sine. Her viser de bare hvilket verktøy det gjelder, og de betyr ikke at det finnes et partnerskap. Merkene, arrangementet og prisene i fotoene er oppdiktet.</sub>
+<sub>Navnene og logoene til språk og verktøy tilhører eierne sine. Her viser de bare hvilket verktøy det gjelder, og de betyr ikke at det finnes et partnerskap. Merkene, arrangementet og prisene i bildene er oppdiktet.</sub>

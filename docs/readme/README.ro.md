@@ -24,7 +24,7 @@ Acest cititor cu sursă deschisă scanează coduri QR și coduri de bare, pe cal
 
 [![Versiune](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versiune&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licență MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licen%C8%9B%C4%83)](../../LICENSING.md)
 
-[Start rapid](#start-rapid) · [Exemple](#exemple-din-fotografii) · [Instalare](#instalare) · [Cameră](#scanare-cu-camera) · [Formate](#formate-acceptate) · [Erori](#erori-frecvente) · [Întrebări](#întrebări-frecvente)
+[Start rapid](#start-rapid) · [Exemple](#exemple-din-imagini) · [Instalare](#instalare) · [Cameră](#scanare-cu-camera) · [Formate](#formate-acceptate) · [Erori](#erori-frecvente) · [Întrebări](#întrebări-frecvente)
 
 ## La ce te ajută
 
@@ -40,7 +40,7 @@ Acest cititor cu sursă deschisă scanează coduri QR și coduri de bare, pe cal
   <a href="../assets/scenes/ro/parcel.jpg"><img src="../assets/scenes/ro/parcel.jpg" alt="Un colet galben printre nuci și miere. Pe etichetă se află un cod QR vișiniu pe fond roz și, dedesubt, un cod de bare lung" width="100%"></a>
 </p>
 
-Pe eticheta acestui colet cu miere și nuci se află un cod QR și un cod de bare. Instalează `qrscan` cu Homebrew pe macOS sau Linux ([Windows și alte sisteme](#linia-de-comandă)), apoi citește fotografia:
+Pe eticheta acestui colet cu miere și nuci se află un cod QR și un cod de bare. Instalează `qrscan` cu Homebrew pe macOS sau Linux ([Windows și alte sisteme](#linia-de-comandă)), apoi citește imaginea:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ O singură scanare îți dă ambele coduri: linkul din codul QR și codul artico
 ["code128","STOCK-4827"]
 ```
 
-Aici, [`jq`](https://jqlang.org) alege două câmpuri din raport. Fără el, `qrscan parcel.jpg` scrie tot raportul în format JSON, cu poziția fiecărui cod în fotografie, iar `qrscan parcel.jpg --pretty` afișează un rezumat ușor de citit.
+Aici, [`jq`](https://jqlang.org) alege două câmpuri din raport. Fără el, `qrscan parcel.jpg` scrie tot raportul în format JSON, cu poziția fiecărui cod în imagine, iar `qrscan parcel.jpg --pretty` afișează un rezumat ușor de citit.
 
 Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ro/) îți citește imaginile direct în browser, cu același motor.
 
-## Exemple din fotografii
+## Exemple din imagini
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](
   </tr>
 </table>
 
-Ca să citești și tu fotografia din piață, elimină limita de timp cu `--budget-ms 0`:
+Ca să citești și tu imaginea din piață, elimină limita de timp cu `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ro/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Cele opt [fotografii de test](../assets/scenes/README.md) și textul exact al fiecărui cod se află în depozitul de cod (în engleză).
+Cele opt [imagini de exemplu](../assets/scenes/README.md) și textul exact al fiecărui cod se află în depozitul de cod (în engleză).
 
 ## Instalare
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Așa citești fotografia coletului cu Node.js:
+Așa citești imaginea coletului cu Node.js:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ Un cod Aztec care nu se află în centrul imaginii, precum și un Aztec sau un P
 
 ## Întrebări frecvente
 
-**Văd codul, de ce nu este găsit?**<br>De cele mai multe ori codul este prea mic, neclar, tăiat sau tipărit fără margine albă. Fă din nou fotografia, mai de aproape și drept din față, apoi încearcă cu `--budget-ms 0`. Opt cauze cu poze: [de ce nu funcționează un cod QR](https://qrcode-ai-com.github.io/ro/codul-qr-nu-functioneaza/).
+**Văd codul, de ce nu este găsit?**<br>De cele mai multe ori codul este prea mic, neclar, tăiat sau tipărit fără margine albă. Fă din nou fotografia, mai de aproape și drept din față, apoi încearcă cu `--budget-ms 0`. Opt cauze cu imagini: [de ce nu funcționează un cod QR](https://qrcode-ai-com.github.io/ro/codul-qr-nu-functioneaza/).
 
 **Poate citi mai multe coduri dintr-o singură fotografie?**<br>Da. O scanare caută toate formatele și întoarce fiecare cod cu poziția lui. Dacă aștepți doar anumite formate, numește-le: `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Ai un cod care nu se citește? Deschide un [tichet](https://github.com/qrcode-ai
 
 Codul proiectului este sub [licența MIT](../../LICENSE), iar pachetele care conțin motorul sub `MIT AND Apache-2.0`. Le poți folosi, modifica și distribui, inclusiv în produse cu plată, cât timp păstrezi textele licențelor. [Ghidul licențelor](../../LICENSING.md) (în engleză) prezintă fiecare pachet.
 
-<sub>Numele și logourile limbajelor și ale instrumentelor aparțin proprietarilor lor. Ele indică doar instrumentul și nu înseamnă un parteneriat. Mărcile, evenimentul și prețurile din fotografii sunt inventate.</sub>
+<sub>Numele și logourile limbajelor și ale instrumentelor aparțin proprietarilor lor. Ele indică doar instrumentul și nu înseamnă un parteneriat. Mărcile, evenimentul și prețurile din imagini sunt inventate.</sub>

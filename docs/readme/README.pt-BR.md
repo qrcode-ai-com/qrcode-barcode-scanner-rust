@@ -24,7 +24,7 @@ Um leitor de QR Code de código aberto para instalar no seu computador ou coloca
 
 [![Versão](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=vers%C3%A3o&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Licença MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=licen%C3%A7a)](../../LICENSING.md)
 
-[Início rápido](#início-rápido) · [Exemplos com fotos](#exemplos-com-fotos) · [Instalação](#instalação) · [Câmera](#ler-um-código-com-a-câmera) · [Formatos](#formatos-lidos) · [Erros](#erros-comuns) · [Perguntas](#perguntas-frequentes)
+[Início rápido](#início-rápido) · [Exemplos com imagens](#exemplos-com-imagens) · [Instalação](#instalação) · [Câmera](#ler-um-código-com-a-câmera) · [Formatos](#formatos-lidos) · [Erros](#erros-comuns) · [Perguntas](#perguntas-frequentes)
 
 ## Para que serve
 
@@ -41,7 +41,7 @@ Um leitor de QR Code de código aberto para instalar no seu computador ou coloca
   <a href="../assets/scenes/pt-br/parcel.jpg"><img src="../assets/scenes/pt-br/parcel.jpg" alt="Uma caixa cor-de-rosa entre goiabas, cajus e grãos de café. A etiqueta tem um QR Code roxo-escuro sobre fundo rosa-claro e, embaixo, um código de barras comprido" width="100%"></a>
 </p>
 
-A etiqueta desta caixa de café, caju e goiaba tem um QR Code e um código de barras. Instale o `qrscan` com o Homebrew, no macOS ou no Linux ([Windows e outros sistemas](#linha-de-comando)), e leia a foto:
+A etiqueta desta caixa de café, caju e goiaba tem um QR Code e um código de barras. Instale o `qrscan` com o Homebrew, no macOS ou no Linux ([Windows e outros sistemas](#linha-de-comando)), e leia a imagem:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -57,11 +57,11 @@ Uma única leitura dá os dois códigos, o link do QR Code e a referência do c�
 ["code128","STOCK-4827"]
 ```
 
-Aqui, o [`jq`](https://jqlang.org) escolhe dois campos do relatório. Sem ele, `qrscan parcel.jpg` escreve o relatório completo em JSON, com a posição de cada código na foto, e `qrscan parcel.jpg --pretty` mostra um resumo fácil de ler.
+Aqui, o [`jq`](https://jqlang.org) escolhe dois campos do relatório. Sem ele, `qrscan parcel.jpg` escreve o relatório completo em JSON, com a posição de cada código na imagem, e `qrscan parcel.jpg --pretty` mostra um resumo fácil de ler.
 
 Para testar sem instalar nada, esta [página de demonstração](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pt-br/) lê as suas imagens no navegador, com o mesmo motor.
 
-## Exemplos com fotos
+## Exemplos com imagens
 
 <table>
   <tr>
@@ -89,14 +89,14 @@ Para testar sem instalar nada, esta [página de demonstração](https://qrcode-a
   </tr>
 </table>
 
-Para ler a foto da feira no seu computador, tire o limite de tempo com `--budget-ms 0`:
+Para ler a imagem da feira no seu computador, tire o limite de tempo com `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/pt-br/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-As oito [fotos de teste](../assets/scenes/README.md) e o texto exato dos códigos estão no repositório (em inglês).
+As oito [imagens de exemplo](../assets/scenes/README.md) e o texto exato dos códigos estão no repositório (em inglês).
 
 ## Instalação
 
@@ -125,7 +125,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Com Node.js, leia a foto da caixa:
+Com Node.js, leia a imagem da caixa:
 
 ```js
 // scan.mjs
@@ -303,7 +303,7 @@ Um código Aztec fora do centro da imagem, ou um Aztec ou PDF417 muito inclinado
 
 ## Perguntas frequentes
 
-**Por que nenhum código é encontrado, se eu vejo um?**<br>Quase sempre ele está pequeno demais, desfocado, cortado ou impresso sem a margem branca. Tire a foto de novo, mais de perto e de frente, e rode outra vez com `--budget-ms 0`. Oito causas com fotos: [por que o celular não lê um QR Code](https://qrcode-ai-com.github.io/pt-br/celular-nao-le-qr-code/).
+**Por que nenhum código é encontrado, se eu vejo um?**<br>Quase sempre ele está pequeno demais, desfocado, cortado ou impresso sem a margem branca. Tire a foto de novo, mais de perto e de frente, e rode outra vez com `--budget-ms 0`. Oito causas com imagens: [por que o celular não lê um QR Code](https://qrcode-ai-com.github.io/pt-br/celular-nao-le-qr-code/).
 
 **Dá para ler vários códigos em uma foto só?**<br>Dá. Uma leitura procura todos os formatos e devolve cada código com a posição. Se você espera só alguns formatos, diga quais: `--formats ean13,code128`.
 
@@ -331,4 +331,4 @@ Um código não quer ser lido? Abra uma [issue](https://github.com/qrcode-ai-com
 
 O código do projeto está sob a [licença MIT](../../LICENSE), e os pacotes que trazem o motor, sob `MIT AND Apache-2.0`. Você pode usar, modificar e redistribuir, até em um produto pago, desde que mantenha os textos de licença. O [guia de licenças](../../LICENSING.md) (em inglês) explica cada pacote.
 
-<sub>Os nomes e logos das linguagens e das ferramentas pertencem aos seus donos. Eles indicam uma ferramenta, não uma parceria. As marcas, o show e os preços das fotos são inventados.</sub>
+<sub>Os nomes e logos das linguagens e das ferramentas pertencem aos seus donos. Eles indicam uma ferramenta, não uma parceria. As marcas, o show e os preços das imagens são inventados.</sub>

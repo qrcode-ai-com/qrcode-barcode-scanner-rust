@@ -40,7 +40,7 @@
   <a href="../assets/scenes/hi/parcel.jpg"><img src="../assets/scenes/hi/parcel.jpg" alt="चाय और मसालों के बीच रखा गुलाबी पार्सल। लेबल पर हल्की बैंगनी पृष्ठभूमि पर गहरे बैंगनी रंग का QR कोड है और उसके नीचे एक लंबा बारकोड" width="100%"></a>
 </p>
 
-चाय और मसालों वाले इस पार्सल के लेबल पर एक QR कोड और एक बारकोड है। macOS या Linux पर Homebrew से `qrscan` इंस्टॉल कीजिए ([Windows और दूसरे सिस्टम](#कमांड-लाइन)), फिर फ़ोटो पढ़िए:
+चाय और मसालों वाले इस पार्सल के लेबल पर एक QR कोड और एक बारकोड है। macOS या Linux पर Homebrew से `qrscan` इंस्टॉल कीजिए ([Windows और दूसरे सिस्टम](#कमांड-लाइन)), फिर तस्वीर पढ़िए:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,7 +56,7 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-यहाँ [`jq`](https://jqlang.org) रिपोर्ट से दो फ़ील्ड चुनता है। इसके बिना `qrscan parcel.jpg` पूरी रिपोर्ट JSON में लिखता है, जिसमें फ़ोटो में हर कोड की जगह भी होती है, और `qrscan parcel.jpg --pretty` आसानी से पढ़ा जाने वाला सारांश दिखाता है।
+यहाँ [`jq`](https://jqlang.org) रिपोर्ट से दो फ़ील्ड चुनता है। इसके बिना `qrscan parcel.jpg` पूरी रिपोर्ट JSON में लिखता है, जिसमें तस्वीर में हर कोड की जगह भी होती है, और `qrscan parcel.jpg --pretty` आसानी से पढ़ा जाने वाला सारांश दिखाता है।
 
 बिना कुछ इंस्टॉल किए आज़माना चाहते हैं? यह [डेमो पेज](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hi/) आपकी तस्वीरें ब्राउज़र में ही इसी इंजन से पढ़ता है।
 
@@ -88,14 +88,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
   </tr>
 </table>
 
-बाज़ार वाली फ़ोटो खुद पढ़ने के लिए `--budget-ms 0` से समय की सीमा हटा दीजिए:
+बाज़ार वाली तस्वीर खुद पढ़ने के लिए `--budget-ms 0` से समय की सीमा हटा दीजिए:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/hi/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-आठों [टेस्ट फ़ोटो](../assets/scenes/README.md) और हर कोड का सही टेक्स्ट रिपॉज़िटरी में हैं (अंग्रेज़ी में)।
+आठों [नमूना तस्वीरें](../assets/scenes/README.md) और हर कोड का सही टेक्स्ट रिपॉज़िटरी में हैं (अंग्रेज़ी में)।
 
 ## इंस्टॉल करना
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Node.js में पार्सल की फ़ोटो ऐसे पढ़िए:
+Node.js में पार्सल की तस्वीर ऐसे पढ़िए:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 ## अक्सर पूछे जाने वाले सवाल
 
-**मुझे कोड दिख रहा है, स्कैनर को क्यों नहीं मिलता?**<br>अक्सर कोड बहुत छोटा, धुंधला, कटा हुआ या बिना सफ़ेद किनारे के छपा होता है। पास से और बिल्कुल सामने से दोबारा फ़ोटो लीजिए, फिर `--budget-ms 0` के साथ आज़माइए। फ़ोटो के साथ आठ वजहें: [क्यूआर कोड स्कैन क्यों नहीं होता](https://qrcode-ai-com.github.io/hi/qr-code-not-scanning/)।
+**मुझे कोड दिख रहा है, स्कैनर को क्यों नहीं मिलता?**<br>अक्सर कोड बहुत छोटा, धुंधला, कटा हुआ या बिना सफ़ेद किनारे के छपा होता है। पास से और बिल्कुल सामने से दोबारा फ़ोटो लीजिए, फिर `--budget-ms 0` के साथ आज़माइए। तस्वीरों के साथ आठ वजहें: [क्यूआर कोड स्कैन क्यों नहीं होता](https://qrcode-ai-com.github.io/hi/qr-code-not-scanning/)।
 
 **क्या एक फ़ोटो से कई कोड पढ़े जा सकते हैं?**<br>हाँ। एक स्कैन सभी फ़ॉर्मैट खोजता है और हर कोड उसकी जगह के साथ देता है। अगर आपको कुछ ही फ़ॉर्मैट चाहिए, तो उनके नाम दीजिए: `--formats ean13,code128`।
 

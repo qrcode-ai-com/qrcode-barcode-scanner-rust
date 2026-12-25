@@ -24,7 +24,7 @@
 
 [![버전](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%EB%B2%84%EC%A0%84&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT 라이선스](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4)](../../LICENSING.md)
 
-[빠른 시작](#빠른-시작) · [사진 예시](#사진으로-보는-예시) · [설치](#설치) · [카메라](#카메라로-스캔하기) · [지원 형식](#지원하는-형식) · [오류](#자주-나오는-오류) · [질문](#자주-묻는-질문)
+[빠른 시작](#빠른-시작) · [이미지 예시](#이미지로-보는-예시) · [설치](#설치) · [카메라](#카메라로-스캔하기) · [지원 형식](#지원하는-형식) · [오류](#자주-나오는-오류) · [질문](#자주-묻는-질문)
 
 ## 이런 일에 씁니다
 
@@ -40,7 +40,7 @@
   <a href="../assets/scenes/ko/parcel.jpg"><img src="../assets/scenes/ko/parcel.jpg" alt="단감과 홍차 잎 사이에 놓인 연둣빛 택배 상자. 라벨에는 연한 살구색 바탕의 짙은 갈색 QR코드가 있고 그 아래에 긴 바코드가 있습니다" width="100%"></a>
 </p>
 
-이 단감과 홍차 상자의 라벨에는 QR코드와 바코드가 하나씩 있습니다. macOS나 Linux에서 Homebrew로 `qrscan`을 설치하고([Windows와 다른 시스템](#명령줄)) 사진을 읽어 보세요.
+이 단감과 홍차 상자의 라벨에는 QR코드와 바코드가 하나씩 있습니다. macOS나 Linux에서 Homebrew로 `qrscan`을 설치하고([Windows와 다른 시스템](#명령줄)) 이미지를 읽어 보세요.
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ["code128","STOCK-4827"]
 ```
 
-여기서는 [`jq`](https://jqlang.org)로 결과에서 두 항목만 골랐습니다. `jq` 없이 `qrscan parcel.jpg`만 실행하면 사진 속 각 코드의 위치까지 담긴 전체 결과가 JSON으로 나옵니다. `qrscan parcel.jpg --pretty`는 읽기 쉬운 요약을 보여 줍니다.
+여기서는 [`jq`](https://jqlang.org)로 결과에서 두 항목만 골랐습니다. `jq` 없이 `qrscan parcel.jpg`만 실행하면 이미지 속 각 코드의 위치까지 담긴 전체 결과가 JSON으로 나옵니다. `qrscan parcel.jpg --pretty`는 읽기 쉬운 요약을 보여 줍니다.
 
 설치하지 않고 먼저 써 보고 싶다면 [데모 페이지](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ko/)를 열어 보세요. 같은 엔진이 브라우저 안에서 이미지를 읽습니다.
 
-## 사진으로 보는 예시
+## 이미지로 보는 예시
 
 <table>
   <tr>
@@ -83,19 +83,19 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
     </td>
     <td width="50%" valign="top">
       <a href="../assets/readme/objects/coffee-without-code.jpg"><img src="../assets/readme/objects/coffee-without-code.jpg" alt="햇살이 드는 카페 탁자 위의 커피 한 잔과 크루아상. 코드는 어디에도 없습니다" width="100%"></a>
-      <p><b>코드가 없는 사진</b><br>커피와 크루아상뿐이라 읽을 것이 없습니다. <code>detections</code> 목록은 비어 있고 <code>qrscan</code>은 종료 코드 <code>1</code>로 끝납니다. 고장이 아니라 “코드 없음”이라는 답입니다.</p>
+      <p><b>코드가 없는 이미지</b><br>커피와 크루아상뿐이라 읽을 것이 없습니다. <code>detections</code> 목록은 비어 있고 <code>qrscan</code>은 종료 코드 <code>1</code>로 끝납니다. 고장이 아니라 “코드 없음”이라는 답입니다.</p>
     </td>
   </tr>
 </table>
 
-시장 사진을 직접 읽어 보려면 `--budget-ms 0`으로 시간 제한을 푸세요.
+시장 이미지를 직접 읽어 보려면 `--budget-ms 0`으로 시간 제한을 푸세요.
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ko/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-[시험용 사진](../assets/scenes/README.md) 여덟 장과 각 코드의 정확한 내용은 저장소에 있습니다(영어).
+[예시 이미지](../assets/scenes/README.md) 여덟 장과 각 코드의 정확한 내용은 저장소에 있습니다(영어).
 
 ## 설치
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Node.js로 택배 사진을 읽습니다.
+Node.js로 택배 이미지를 읽습니다.
 
 ```js
 // scan.mjs
@@ -288,7 +288,7 @@ ISO 15415를 참고한 측정이며 인증을 대신하지는 않습니다. [점
 | 소매용 | EAN-13, EAN-8, UPC-A, UPC-E |
 | 그 밖의 바코드 | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-이미지 가운데에 있지 않은 Aztec 코드나 많이 기울어진 Aztec, PDF417 코드는 놓칠 수 있습니다. 코드의 이름을 모르겠다면 안내서에서 [실제 물건에 인쇄된 형식별 사진](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats)(영어)을 보세요.
+이미지 가운데에 있지 않은 Aztec 코드나 많이 기울어진 Aztec, PDF417 코드는 놓칠 수 있습니다. 코드의 이름을 모르겠다면 안내서에서 [실제 물건에 인쇄된 형식별 이미지](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/formats)(영어)를 보세요.
 
 ## 자주 나오는 오류
 
@@ -302,7 +302,7 @@ ISO 15415를 참고한 측정이며 인증을 대신하지는 않습니다. [점
 
 ## 자주 묻는 질문
 
-**눈에는 코드가 보이는데 왜 찾지 못하나요?**<br>코드가 너무 작거나 흐릿하거나 잘렸거나, 둘레에 흰 여백 없이 인쇄된 경우가 많습니다. 더 가까이에서 정면으로 다시 찍고 `--budget-ms 0`을 붙여 실행해 보세요. 사진으로 보는 여덟 가지 원인: [QR코드 인식이 안 되는 이유](https://qrcode-ai-com.github.io/ko/qr-code-not-scanning/).
+**눈에는 코드가 보이는데 왜 찾지 못하나요?**<br>코드가 너무 작거나 흐릿하거나 잘렸거나, 둘레에 흰 여백 없이 인쇄된 경우가 많습니다. 더 가까이에서 정면으로 다시 찍고 `--budget-ms 0`을 붙여 실행해 보세요. 이미지로 보는 여덟 가지 원인: [QR코드 인식이 안 되는 이유](https://qrcode-ai-com.github.io/ko/qr-code-not-scanning/).
 
 **사진 한 장에서 코드를 여러 개 읽을 수 있나요?**<br>네. 한 번 스캔할 때 모든 형식을 찾고, 코드마다 위치를 함께 알려 줍니다. 필요한 형식만 찾으려면 이름을 적으세요. `--formats ean13,code128`
 
@@ -330,4 +330,4 @@ ISO 15415를 참고한 측정이며 인증을 대신하지는 않습니다. [점
 
 프로젝트의 소스 코드는 [MIT 라이선스](../../LICENSE)를 따르고, 엔진이 들어 있는 패키지는 `MIT AND Apache-2.0`을 따릅니다. 라이선스 문서를 함께 두면 유료 제품을 포함해 어디서든 쓰고, 고치고, 다시 배포할 수 있습니다. 패키지별 내용은 [라이선스 안내](../../LICENSING.md)(영어)에 있습니다.
 
-<sub>언어와 도구의 이름 및 로고는 각 소유자의 것입니다. 해당 도구를 가리키기 위해서만 썼으며 제휴 관계를 뜻하지 않습니다. 사진 속 브랜드, 행사, 가격은 모두 가상입니다.</sub>
+<sub>언어와 도구의 이름 및 로고는 각 소유자의 것입니다. 해당 도구를 가리키기 위해서만 썼으며 제휴 관계를 뜻하지 않습니다. 이미지 속 브랜드, 행사, 가격은 모두 가상입니다.</sub>

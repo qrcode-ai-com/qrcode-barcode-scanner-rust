@@ -24,7 +24,7 @@ Een QR-code scannen of een barcode scannen kan met deze opensourcescanner op je 
 
 [![Versie](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versie&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-licentie](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licentie)](../../LICENSING.md)
 
-[Snel beginnen](#snel-beginnen) · [Voorbeelden](#voorbeelden-met-fotos) · [Installeren](#installeren) · [Camera](#scannen-met-de-camera) · [Codetypes](#welke-codes-hij-leest) · [Fouten](#veelvoorkomende-fouten) · [Vragen](#veelgestelde-vragen)
+[Snel beginnen](#snel-beginnen) · [Voorbeelden](#voorbeelden-met-afbeeldingen) · [Installeren](#installeren) · [Camera](#scannen-met-de-camera) · [Codetypes](#welke-codes-hij-leest) · [Fouten](#veelvoorkomende-fouten) · [Vragen](#veelgestelde-vragen)
 
 ## Waar je hem voor gebruikt
 
@@ -40,7 +40,7 @@ Een QR-code scannen of een barcode scannen kan met deze opensourcescanner op je 
   <a href="../assets/scenes/nl/parcel.jpg"><img src="../assets/scenes/nl/parcel.jpg" alt="Een paars pakket tussen pruimen en honing. Op het etiket staat een donkerblauwe QR-code op een lichtoranje vlak, met daaronder een lange barcode" width="100%"></a>
 </p>
 
-Op het etiket van dit pakket pruimen en honing staan één QR-code en één barcode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en andere systemen](#opdrachtregel)) en lees de foto:
+Op het etiket van dit pakket pruimen en honing staan één QR-code en één barcode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en andere systemen](#opdrachtregel)) en lees de afbeelding:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ Eén scan geeft beide codes: de link uit de QR-code en de artikelcode uit de bar
 ["code128","STOCK-4827"]
 ```
 
-Hier kiest [`jq`](https://jqlang.org) twee velden uit het rapport. Zonder `jq` schrijft `qrscan parcel.jpg` het hele rapport als JSON, met de plek van elke code in de foto. Met `qrscan parcel.jpg --pretty` krijg je een overzicht dat prettig leest.
+Hier kiest [`jq`](https://jqlang.org) twee velden uit het rapport. Zonder `jq` schrijft `qrscan parcel.jpg` het hele rapport als JSON, met de plek van elke code in de afbeelding. Met `qrscan parcel.jpg --pretty` krijg je een overzicht dat prettig leest.
 
 Liever eerst proberen zonder iets te installeren? Deze [demopagina](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nl/) leest je afbeeldingen in de browser, met dezelfde engine.
 
-## Voorbeelden met foto’s
+## Voorbeelden met afbeeldingen
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Liever eerst proberen zonder iets te installeren? Deze [demopagina](https://qrco
   </tr>
 </table>
 
-Wil je de foto van de markt zelf lezen, haal dan de tijdslimiet weg met `--budget-ms 0`:
+Wil je de afbeelding van de markt zelf lezen, haal dan de tijdslimiet weg met `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/nl/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-De acht [testfoto’s](../assets/scenes/README.md) en de exacte tekst van elke code staan in de repository (in het Engels).
+De acht [voorbeeldafbeeldingen](../assets/scenes/README.md) en de exacte tekst van elke code staan in de repository (in het Engels).
 
 ## Installeren
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Zo lees je de foto van het pakket met Node.js:
+Zo lees je de afbeelding van het pakket met Node.js:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ Een Aztec-code die niet in het midden van de afbeelding staat, of een Aztec-code
 
 ## Veelgestelde vragen
 
-**Ik zie de code, waarom vindt de scanner hem niet?**<br>Meestal is de code te klein, onscherp, afgesneden of zonder witte rand gedrukt. Maak de foto opnieuw, dichterbij en recht van voren, en probeer het nog eens met `--budget-ms 0`. Acht oorzaken met foto’s: [waarom een QR-code niet werkt](https://qrcode-ai-com.github.io/nl/qr-code-werkt-niet/).
+**Ik zie de code, waarom vindt de scanner hem niet?**<br>Meestal is de code te klein, onscherp, afgesneden of zonder witte rand gedrukt. Maak de foto opnieuw, dichterbij en recht van voren, en probeer het nog eens met `--budget-ms 0`. Acht oorzaken met afbeeldingen: [waarom een QR-code niet werkt](https://qrcode-ai-com.github.io/nl/qr-code-werkt-niet/).
 
 **Kan hij meerdere codes uit één foto lezen?**<br>Ja. Eén scan zoekt naar alle types en geeft elke code met zijn plek. Verwacht je alleen bepaalde types, noem ze dan: `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Wil een code maar niet scannen? Open een [issue](https://github.com/qrcode-ai-co
 
 De broncode van het project valt onder de [MIT-licentie](../../LICENSE), de pakketten met de engine onder `MIT AND Apache-2.0`. Je mag ze gebruiken, aanpassen en verder verspreiden, ook in betaalde producten, zolang je de licentieteksten bewaart. De [uitleg over de licenties](../../LICENSING.md) (in het Engels) behandelt elk pakket.
 
-<sub>De namen en logo’s van talen en tools zijn van hun eigenaren. Ze staan hier alleen om de tool aan te duiden en betekenen geen samenwerking. De merken, het evenement en de prijzen op de foto’s zijn verzonnen.</sub>
+<sub>De namen en logo’s van talen en tools zijn van hun eigenaren. Ze staan hier alleen om de tool aan te duiden en betekenen geen samenwerking. De merken, het evenement en de prijzen op de afbeeldingen zijn verzonnen.</sub>

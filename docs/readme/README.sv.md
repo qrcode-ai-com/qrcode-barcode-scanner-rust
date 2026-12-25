@@ -24,7 +24,7 @@ Skanna QR-kod och streckkod på din egen dator eller i ditt eget program med den
 
 [![Version](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Version&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-licens](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licens)](../../LICENSING.md)
 
-[Kom igång snabbt](#kom-igång-snabbt) · [Exempel](#exempel-på-foton) · [Installation](#installation) · [Kamera](#skanna-med-kameran) · [Format](#format-som-stöds) · [Fel](#vanliga-fel) · [Frågor](#vanliga-frågor)
+[Kom igång snabbt](#kom-igång-snabbt) · [Exempel](#exempel-på-bilder) · [Installation](#installation) · [Kamera](#skanna-med-kameran) · [Format](#format-som-stöds) · [Fel](#vanliga-fel) · [Frågor](#vanliga-frågor)
 
 ## Det här kan du använda den till
 
@@ -40,7 +40,7 @@ Skanna QR-kod och streckkod på din egen dator eller i ditt eget program med den
   <a href="../assets/scenes/sv/parcel.jpg"><img src="../assets/scenes/sv/parcel.jpg" alt="Ett violett paket bland plommon och honung. På etiketten sitter en mörkt vinröd QR-kod på rosa botten och under den en lång streckkod" width="100%"></a>
 </p>
 
-Etiketten på det här paketet med plommon och honung har en QR-kod och en streckkod. Installera `qrscan` med Homebrew på macOS eller Linux ([Windows och andra system](#kommandoraden)) och läs sedan fotot:
+Etiketten på det här paketet med plommon och honung har en QR-kod och en streckkod. Installera `qrscan` med Homebrew på macOS eller Linux ([Windows och andra system](#kommandoraden)) och läs sedan bilden:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ En enda skanning ger båda koderna: länken i QR-koden och artikelkoden i streck
 ["code128","STOCK-4827"]
 ```
 
-Här plockar [`jq`](https://jqlang.org) ut två fält ur rapporten. Utan `jq` skriver `qrscan parcel.jpg` hela rapporten som JSON, med läget för varje kod i fotot. Med `qrscan parcel.jpg --pretty` får du en sammanfattning som är lätt att läsa.
+Här plockar [`jq`](https://jqlang.org) ut två fält ur rapporten. Utan `jq` skriver `qrscan parcel.jpg` hela rapporten som JSON, med läget för varje kod i bilden. Med `qrscan parcel.jpg --pretty` får du en sammanfattning som är lätt att läsa.
 
 Vill du prova utan att installera något? Den här [demosidan](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sv/) läser dina bilder i webbläsaren med samma motor.
 
-## Exempel på foton
+## Exempel på bilder
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Vill du prova utan att installera något? Den här [demosidan](https://qrcode-ai
   </tr>
 </table>
 
-Vill du läsa fotot från marknaden själv tar du bort tidsgränsen med `--budget-ms 0`:
+Vill du läsa bilden från marknaden själv tar du bort tidsgränsen med `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sv/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-De åtta [testfotona](../assets/scenes/README.md) och den exakta texten i varje kod finns i kodförrådet (på engelska).
+De åtta [exempelbilderna](../assets/scenes/README.md) och den exakta texten i varje kod finns i kodförrådet (på engelska).
 
 ## Installation
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Så läser du fotot av paketet med Node.js:
+Så läser du bilden av paketet med Node.js:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ En Aztec-kod som inte ligger mitt i bilden, eller en Aztec-kod eller PDF417 som 
 
 ## Vanliga frågor
 
-**Jag ser ju koden, varför hittas den inte?**<br>Oftast är koden för liten, suddig, beskuren eller tryckt utan vit marginal. Ta om fotot närmare och rakt framifrån, och prova igen med `--budget-ms 0`. Åtta orsaker med foton: [därför går det inte att skanna en QR-kod](https://qrcode-ai-com.github.io/sv/kan-inte-skanna-qr-kod/).
+**Jag ser ju koden, varför hittas den inte?**<br>Oftast är koden för liten, suddig, beskuren eller tryckt utan vit marginal. Ta om fotot närmare och rakt framifrån, och prova igen med `--budget-ms 0`. Åtta orsaker med bilder: [därför går det inte att skanna en QR-kod](https://qrcode-ai-com.github.io/sv/kan-inte-skanna-qr-kod/).
 
 **Kan den läsa flera koder i ett och samma foto?**<br>Ja. En skanning letar efter alla format och ger varje kod med dess läge. Väntar du dig bara vissa format anger du deras namn: `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Har du en kod som inte går att läsa? Öppna ett [ärende](https://github.com/q
 
 Projektets källkod har [MIT-licens](../../LICENSE), och paketen som innehåller motorn har `MIT AND Apache-2.0`. Du får använda, ändra och sprida dem vidare, även i produkter som kostar pengar, så länge licenstexterna följer med. [Licensguiden](../../LICENSING.md) (på engelska) går igenom varje paket.
 
-<sub>Namn och logotyper för språk och verktyg tillhör sina ägare. De används bara för att peka ut verktyget och betyder inte att det finns något samarbete. Varumärken, evenemang och priser på fotona är påhittade.</sub>
+<sub>Namn och logotyper för språk och verktyg tillhör sina ägare. De används bara för att peka ut verktyget och betyder inte att det finns något samarbete. Varumärken, evenemang och priser på bilderna är påhittade.</sub>

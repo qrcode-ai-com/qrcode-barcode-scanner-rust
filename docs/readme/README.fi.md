@@ -24,7 +24,7 @@ Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimi
 
 [![Versio](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versio&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-lisenssi](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisenssi)](../../LICENSING.md)
 
-[Pika-aloitus](#pika-aloitus) · [Esimerkkejä](#esimerkkejä-valokuvista) · [Asennus](#asennus) · [Kamera](#lukeminen-kameralla) · [Muodot](#tuetut-muodot) · [Virheet](#tavallisia-virheitä) · [Kysymyksiä](#usein-kysyttyä)
+[Pika-aloitus](#pika-aloitus) · [Esimerkkejä](#esimerkkejä-kuvista) · [Asennus](#asennus) · [Kamera](#lukeminen-kameralla) · [Muodot](#tuetut-muodot) · [Virheet](#tavallisia-virheitä) · [Kysymyksiä](#usein-kysyttyä)
 
 ## Mihin siitä on apua
 
@@ -60,7 +60,7 @@ Tässä [`jq`](https://jqlang.org) poimii raportista kaksi kenttää. Ilman sit�
 
 Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fi/) lukee kuvasi suoraan selaimessa samalla moottorilla.
 
-## Esimerkkejä valokuvista
+## Esimerkkejä kuvista
 
 <table>
   <tr>

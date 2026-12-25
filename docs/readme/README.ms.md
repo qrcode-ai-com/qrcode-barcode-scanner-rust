@@ -302,7 +302,7 @@ Kod Aztec yang tersasar dari tengah gambar, atau kod Aztec atau PDF417 yang terl
 
 ## Soalan lazim
 
-**Saya nampak kod itu, mengapa pengimbas tidak menemuinya?**<br>Biasanya kod itu terlalu kecil, kabur, terpotong atau dicetak tanpa jidar putih. Ambil semula gambar dengan lebih dekat dan tepat dari hadapan, kemudian cuba dengan `--budget-ms 0`. Lapan punca dengan foto: [mengapa kod QR tidak boleh diimbas](https://qrcode-ai-com.github.io/ms/kod-qr-tidak-boleh-diimbas/).
+**Saya nampak kod itu, mengapa pengimbas tidak menemuinya?**<br>Biasanya kod itu terlalu kecil, kabur, terpotong atau dicetak tanpa jidar putih. Ambil semula gambar dengan lebih dekat dan tepat dari hadapan, kemudian cuba dengan `--budget-ms 0`. Lapan punca dengan gambar: [mengapa kod QR tidak boleh diimbas](https://qrcode-ai-com.github.io/ms/kod-qr-tidak-boleh-diimbas/).
 
 **Bolehkah ia membaca beberapa kod dalam satu gambar?**<br>Boleh. Satu imbasan mencari semua format dan memulangkan setiap kod bersama kedudukannya. Jika anda hanya menjangkakan format tertentu, namakannya: `--formats ean13,code128`.
 

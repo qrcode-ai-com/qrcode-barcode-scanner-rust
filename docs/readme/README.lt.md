@@ -24,7 +24,7 @@
 
 [![Versija](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versija&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT licencija](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licencija)](../../LICENSING.md)
 
-[Greita pradžia](#greita-pradžia) · [Pavyzdžiai](#pavyzdžiai-su-nuotraukomis) · [Diegimas](#diegimas) · [Kamera](#nuskaitymas-kamera) · [Formatai](#palaikomi-formatai) · [Klaidos](#dažnos-klaidos) · [Klausimai](#dažni-klausimai)
+[Greita pradžia](#greita-pradžia) · [Pavyzdžiai](#pavyzdžiai-su-vaizdais) · [Diegimas](#diegimas) · [Kamera](#nuskaitymas-kamera) · [Formatai](#palaikomi-formatai) · [Klaidos](#dažnos-klaidos) · [Klausimai](#dažni-klausimai)
 
 ## Kam jis praverčia
 
@@ -40,7 +40,7 @@
   <a href="../assets/scenes/lt/parcel.jpg"><img src="../assets/scenes/lt/parcel.jpg" alt="Violetinė siunta tarp slyvų ir medaus. Etiketėje yra tamsiai rudas QR kodas gintariniame fone, o po juo ilgas brūkšninis kodas" width="100%"></a>
 </p>
 
-Šios slyvų ir medaus siuntos etiketėje yra vienas QR kodas ir vienas brūkšninis kodas. macOS arba Linux sistemoje įdiekite `qrscan` naudodami Homebrew ([Windows ir kitos sistemos](#komandų-eilutė)), tada nuskaitykite nuotrauką:
+Šios slyvų ir medaus siuntos etiketėje yra vienas QR kodas ir vienas brūkšninis kodas. macOS arba Linux sistemoje įdiekite `qrscan` naudodami Homebrew ([Windows ir kitos sistemos](#komandų-eilutė)), tada nuskaitykite vaizdą:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ Vienas nuskaitymas grąžina abu kodus: QR kodo nuorodą ir brūkšninio kodo pr
 ["code128","STOCK-4827"]
 ```
 
-Čia [`jq`](https://jqlang.org) iš ataskaitos išrenka du laukus. Be jo `qrscan parcel.jpg` išveda visą ataskaitą JSON formatu su kiekvieno kodo vieta nuotraukoje, o `qrscan parcel.jpg --pretty` parodo lengvai skaitomą santrauką.
+Čia [`jq`](https://jqlang.org) iš ataskaitos išrenka du laukus. Be jo `qrscan parcel.jpg` išveda visą ataskaitą JSON formatu su kiekvieno kodo vieta vaizde, o `qrscan parcel.jpg --pretty` parodo lengvai skaitomą santrauką.
 
 Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/lt/) nuskaito jūsų vaizdus tiesiai naršyklėje tuo pačiu varikliu.
 
-## Pavyzdžiai su nuotraukomis
+## Pavyzdžiai su vaizdais
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcod
   </tr>
 </table>
 
-Kad patys nuskaitytumėte turgaus nuotrauką, panaikinkite laiko ribą su `--budget-ms 0`:
+Kad patys nuskaitytumėte turgaus vaizdą, panaikinkite laiko ribą su `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/lt/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Aštuonios [bandomosios nuotraukos](../assets/scenes/README.md) ir tikslus kiekvieno kodo tekstas yra saugykloje (anglų kalba).
+Aštuoni [pavyzdiniai vaizdai](../assets/scenes/README.md) ir tikslus kiekvieno kodo tekstas yra saugykloje (anglų kalba).
 
 ## Diegimas
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Taip siuntos nuotrauka nuskaitoma su Node.js:
+Taip siuntos vaizdas nuskaitomas su Node.js:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ Aztec kodas ne vaizdo centre arba labai pakrypęs Aztec ar PDF417 kodas kartais 
 
 ## Dažni klausimai
 
-**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Aštuonios priežastys su nuotraukomis: [kodėl QR kodas neveikia](https://qrcode-ai-com.github.io/lt/qr-kodas-neveikia/).
+**Aš kodą matau, kodėl skaitytuvas jo neranda?**<br>Dažniausiai kodas per mažas, neryškus, nukirptas arba išspausdintas be baltos paraštės. Fotografuokite dar kartą iš arčiau ir tiesiai iš priekio, tada išbandykite `--budget-ms 0`. Aštuonios priežastys su vaizdais: [kodėl QR kodas neveikia](https://qrcode-ai-com.github.io/lt/qr-kodas-neveikia/).
 
 **Ar galima iš vienos nuotraukos nuskaityti kelis kodus?**<br>Taip. Vienas nuskaitymas ieško visų formatų ir grąžina kiekvieną kodą su jo vieta. Jei tikitės tik tam tikrų formatų, nurodykite juos: `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Turite kodą, kurio nepavyksta nuskaityti? Sukurkite [pranešimą apie problemą
 
 Projekto kodui taikoma [MIT licencija](../../LICENSE), o paketams, kuriuose yra variklis, `MIT AND Apache-2.0`. Galite juos naudoti, keisti ir platinti, taip pat ir mokamame produkte, jei išsaugote licencijų tekstus. [Licencijų vadove](../../LICENSING.md) (anglų kalba) aptartas kiekvienas paketas.
 
-<sub>Kalbų ir įrankių pavadinimai bei logotipai priklauso jų savininkams. Čia jie tik nurodo įrankį ir nereiškia partnerystės. Nuotraukose matomi prekių ženklai, renginys ir kainos yra išgalvoti.</sub>
+<sub>Kalbų ir įrankių pavadinimai bei logotipai priklauso jų savininkams. Čia jie tik nurodo įrankį ir nereiškia partnerystės. Vaizduose matomi prekių ženklai, renginys ir kainos yra išgalvoti.</sub>

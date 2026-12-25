@@ -24,7 +24,7 @@ Bu, bilgisayarınıza kurabileceğiniz veya kendi programınıza ekleyebileceği
 
 [![Sürüm](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=S%C3%BCr%C3%BCm&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT lisansı](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lisans)](../../LICENSING.md)
 
-[Hızlı başlangıç](#hızlı-başlangıç) · [Örnekler](#fotoğraflarla-örnekler) · [Kurulum](#kurulum) · [Kamera](#kamerayla-okuma) · [Biçimler](#okunan-biçimler) · [Hatalar](#sık-karşılaşılan-hatalar) · [Sorular](#sık-sorulan-sorular)
+[Hızlı başlangıç](#hızlı-başlangıç) · [Örnekler](#görsellerle-örnekler) · [Kurulum](#kurulum) · [Kamera](#kamerayla-okuma) · [Biçimler](#okunan-biçimler) · [Hatalar](#sık-karşılaşılan-hatalar) · [Sorular](#sık-sorulan-sorular)
 
 ## Ne işe yarar
 
@@ -40,7 +40,7 @@ Bu, bilgisayarınıza kurabileceğiniz veya kendi programınıza ekleyebileceği
   <a href="../assets/scenes/tr/parcel.jpg"><img src="../assets/scenes/tr/parcel.jpg" alt="Mandalinalar ve bademler arasında turuncu bir koli. Etiketinde açık mavi zemin üzerine lacivert bir QR kod, altında da uzun bir barkod var" width="100%"></a>
 </p>
 
-Bu mandalina ve badem kolisinin etiketinde bir QR kod ve bir barkod var. macOS veya Linux’ta `qrscan` komutunu Homebrew ile kurun ([Windows ve diğer sistemler](#komut-satırı)), sonra fotoğrafı okutun:
+Bu mandalina ve badem kolisinin etiketinde bir QR kod ve bir barkod var. macOS veya Linux’ta `qrscan` komutunu Homebrew ile kurun ([Windows ve diğer sistemler](#komut-satırı)), sonra görseli okutun:
 
 ```sh
 brew install qrcode-ai-com/tap/qrscan jq
@@ -56,11 +56,11 @@ Tek okumada iki kod da gelir: QR koddaki bağlantı ve barkoddaki ürün kodu.
 ["code128","STOCK-4827"]
 ```
 
-Burada [`jq`](https://jqlang.org) rapordan iki alan seçiyor. `jq` olmadan `qrscan parcel.jpg`, her kodun fotoğraftaki konumunu da içeren raporun tamamını JSON olarak yazar. `qrscan parcel.jpg --pretty` ise kolay okunan bir özet gösterir.
+Burada [`jq`](https://jqlang.org) rapordan iki alan seçiyor. `jq` olmadan `qrscan parcel.jpg`, her kodun görseldeki konumunu da içeren raporun tamamını JSON olarak yazar. `qrscan parcel.jpg --pretty` ise kolay okunan bir özet gösterir.
 
 Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/tr/) görsellerinizi aynı motorla tarayıcınızda okur.
 
-## Fotoğraflarla örnekler
+## Görsellerle örnekler
 
 <table>
   <tr>
@@ -88,14 +88,14 @@ Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-
   </tr>
 </table>
 
-Pazar fotoğrafını kendiniz okutmak için süre sınırını `--budget-ms 0` ile kaldırın:
+Pazar görselini kendiniz okutmak için süre sınırını `--budget-ms 0` ile kaldırın:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/tr/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-Sekiz [deneme fotoğrafı](../assets/scenes/README.md) ve kodlarının tam metinleri depoda duruyor (İngilizce).
+Sekiz [örnek görsel](../assets/scenes/README.md) ve kodlarının tam metinleri depoda duruyor (İngilizce).
 
 ## Kurulum
 
@@ -124,7 +124,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner
 npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
-Koli fotoğrafını Node.js ile okuyun:
+Koli görselini Node.js ile okuyun:
 
 ```js
 // scan.mjs
@@ -302,7 +302,7 @@ Görselin ortasında olmayan bir Aztec kodu ya da çok eğik duran bir Aztec vey
 
 ## Sık sorulan sorular
 
-**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Fotoğraflarla sekiz neden: [telefon karekodu neden okumaz](https://qrcode-ai-com.github.io/tr/telefon-karekod-okumuyor/).
+**Kodu görüyorum ama neden bulunamıyor?**<br>Çoğu zaman kod çok küçük, bulanık, kesik ya da beyaz kenar boşluğu olmadan basılmıştır. Fotoğrafı daha yakından ve tam karşıdan yeniden çekin, sonra `--budget-ms 0` ile tekrar deneyin. Görsellerle sekiz neden: [telefon karekodu neden okumaz](https://qrcode-ai-com.github.io/tr/telefon-karekod-okumuyor/).
 
 **Tek fotoğraftan birden çok kod okunabilir mi?**<br>Evet. Tek okumada bütün biçimler aranır ve her kod konumuyla birlikte verilir. Yalnızca belirli biçimleri bekliyorsanız adlarını yazın: `--formats ean13,code128`.
 
@@ -330,4 +330,4 @@ Okunmayan bir kod mu var? Fotoğrafı ve kullandığınız sürümü ekleyerek b
 
 Projenin kaynak kodu [MIT lisansı](../../LICENSE) ile, motoru içeren paketler `MIT AND Apache-2.0` ile sunulur. Lisans metinlerini koruduğunuz sürece ücretli ürünler dâhil her yerde kullanabilir, değiştirebilir ve yeniden dağıtabilirsiniz. [Lisans kılavuzu](../../LICENSING.md) (İngilizce) her paketi ayrı ayrı açıklar.
 
-<sub>Dillerin ve araçların adları ile logoları sahiplerine aittir. Yalnızca ilgili aracı belirtir, bir ortaklık anlamına gelmez. Fotoğraflardaki markalar, etkinlik ve fiyatlar uydurmadır.</sub>
+<sub>Dillerin ve araçların adları ile logoları sahiplerine aittir. Yalnızca ilgili aracı belirtir, bir ortaklık anlamına gelmez. Görsellerdeki markalar, etkinlik ve fiyatlar uydurmadır.</sub>
