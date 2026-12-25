@@ -39,8 +39,53 @@ to a finding is a new image. See [Scan again later](#scan-again-later).
 
 ## Run the public image
 
-The image is not published yet. The newest one that is public, with its digest and the command that
-runs it, is in the [0.14.1 recipe](../v0.14.1/README.md#run-the-public-image).
+The [GHCR image 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+supports Linux AMD64 and ARM64, under `MIT AND Apache-2.0`. The digest below
+names the verified multi-platform index. The first command downloads a
+photograph of a market table with five codes on it.
+
+```sh
+curl -fsSL -o market.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682
+docker pull "$image"
+docker run --rm --network none --read-only --cap-drop ALL \
+  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/market.jpg |
+  jq -r '.detections[] | "\(.symbology) \(.content.text)"'
+```
+
+```text
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
+```
+
+The command prints a JSON report that lists every code it found; `jq`, on your
+machine, picks two fields of each. The option `--pretty` prints a summary of
+each code instead. Folders, exit codes, your own Dockerfile and the common
+errors are in the [Docker page](../README.md).
+
+The index names the AMD64 manifest `sha256:6dffd5410b7a3b95be101e6591aea2bbe39ef9941a290e5252c315530f36ebfd`
+and the ARM64 manifest `sha256:b22b88a6e88fa0711dc0ea52bbf41520a795116d46225380285192792cbec595`.
+The [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51699491047) pushed `0.14.2-amd64`, `0.14.2-arm64` and then
+the index `0.14.2`, so the newest package version is the version tag.
+[Anonymous public pulls](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51700052216) and exact scans passed on both
+native architectures. The earlier images and their tags stay published; see the
+[0.14.1 recipe](../v0.14.1/README.md#run-the-public-image).
+
+### Read a file of the image
+
+Without a shell, create a container that never starts and copy the file out
+of it. This reads the source notice, which names the base and where the
+sources of its packages are:
+
+```sh
+container=$(docker create "$image")
+docker cp "$container":/usr/share/doc/qrscan/SOURCE.md .
+docker rm "$container"
+```
 
 ### Read a file of the image
 
@@ -143,8 +188,8 @@ puts the receipt in the export.
 image. The weekly `deep-checks` workflow runs `scan.py --published` from this
 folder: the same pinned scanner, with the database of that day, reads both
 platforms of the published image from the registry by that digest. A finding
-makes the run fail and its receipt lists it. Until this image is published, that job
-scans the published 0.14.1 image through the
+makes the run fail and its receipt lists it. Until 25 December 2026 that job
+scanned the published 0.14.1 image through the
 [0.14.1 recipe](../v0.14.1/README.md#scan-again-later).
 
 ## Release boundary

@@ -180,7 +180,7 @@ La [imatge pública](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rus
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.1 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
 ```
 
 ### Aplicacions mòbils i altres llenguatges
