@@ -255,8 +255,8 @@ enum Pass {
     },
 }
 
-/// The attempt image binarized as rxing binarizes it — computed at most
-/// once, and only when a pass needs it.
+/// The attempt image binarized as rxing binarizes it: computed once at the
+/// most, and only when a pass needs it.
 pub(crate) struct Binarized<'a> {
     img: &'a LumaImage,
     #[cfg(feature = "engine-rxing")]

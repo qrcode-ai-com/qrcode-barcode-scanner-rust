@@ -189,7 +189,9 @@ impl Edges {
     fn between(&self, from: At, to: At, mut each: impl FnMut(At, At)) -> u64 {
         let (left, top) = (self.left as f64, self.top as f64);
         let rows = (from.1 - top).max(0.0) as usize
-            ..((to.1 - top).max(0.0) as usize + 1).min(self.rows.len() - 1);
+            ..((to.1 - top).max(0.0) as usize)
+                .saturating_add(1)
+                .min(self.rows.len() - 1);
         let first = (2.0 * (from.0 - left)).clamp(0.0, f64::from(u16::MAX)) as u16;
         let last = (2.0 * (to.0 - left)).clamp(0.0, f64::from(u16::MAX)) as u16;
         let mut looked = 0;
@@ -319,7 +321,10 @@ fn pulled(edges: &Edges, mut module: Module, work: &mut Work<'_>) -> Option<Modu
 #[cfg(test)]
 thread_local! {
     /// Test-only: the grids followed on this thread.
-    static FOLLOWED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    pub(super) static FOLLOWED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    /// Test-only: the finder patterns whose timing patterns were looked for
+    /// on this thread.
+    pub(super) static LED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 /// Every module of a grid, each at its own place in the image.
@@ -555,6 +560,8 @@ pub(super) fn led(
     others: &[Point],
     work: &mut Work<'_>,
 ) -> Option<Led> {
+    #[cfg(test)]
+    LED.set(LED.get() + 1);
     let mut part = Part::around(image, corners, STRIP, work)?;
     (0..4).find_map(|turn| {
         let mut corners = *corners;
@@ -1045,11 +1052,31 @@ mod tests {
             let walks = FOLLOWED.get();
             assert_eq!(pass.detections.len(), 1, "case {at}");
             assert_eq!(pass.detections[0].raw, code.text, "case {at}");
-            let ours = pass.detections[0].engine == EngineKind::Rqrr;
+            let ours = pass.detections[0].engine == EngineKind::QrGrid;
             assert_eq!(walks, usize::from(ours), "case {at}");
             by_rxing += usize::from(!ours);
         }
         assert_eq!((by_rxing, cases.len()), (3, 28));
+    }
+
+    /// A box that goes far out of the image holds the edges of all of it,
+    /// however far.
+    #[test]
+    fn a_box_far_out_of_the_image_holds_its_edges() {
+        let black: Vec<bool> = (0..64)
+            .map(|at| (2..6).contains(&(at % 8)) && (2..6).contains(&(at / 8)))
+            .collect();
+        let edges = super::Edges::of(Bitmap::new(8, &black), (0, 0), (8, 8), 1).unwrap();
+        let held = |to: f64| {
+            let mut places = Vec::new();
+            let looked = edges.between((-to, -to), (to, to), |at, _| places.push(at));
+            (looked, places)
+        };
+        let all = held(8.0);
+        assert_eq!(all.1.len(), 16);
+        for far in [1e6, 1e19, 1e300, f64::INFINITY] {
+            assert_eq!(held(far), all, "{far}");
+        }
     }
 
     /// But a bent code is followed when what rxing read of it spends the
@@ -1080,7 +1107,7 @@ mod tests {
                 (other.engine, other.margin),
                 (EngineKind::Rxing, Margin::Known(-1))
             );
-            assert_eq!(ours.engine, EngineKind::Rqrr);
+            assert_eq!(ours.engine, EngineKind::QrGrid);
             assert!(ours.margin.within_reserve());
             assert_eq!((&other.raw, &ours.raw), (&code.text, &code.text));
             // so the scan publishes it, with what both readers read

@@ -1641,6 +1641,7 @@ mod tests {
         charge, find, is_within, reading, settling, steps_inside,
     };
     use crate::engine::qr_modules::Modules;
+    use crate::engine::qr_surface::{FOLLOWED, LED};
     use crate::engine::reconcile::MAX_DETECTIONS;
     use crate::engine::{Ends, qr_grid_engine, qr_record};
     use crate::rescue::test_symbols;
@@ -1654,6 +1655,10 @@ mod tests {
         /// The state of its grain (xorshift): the same page every time.
         grain: u64,
     }
+
+    /// The random pages of a run ([`random_page`]).
+    const RANDOM_PAGES: u64 = 400;
+    const FIRST_RANDOM_PAGE: u64 = 1;
 
     /// A corner of a drawing, in pixels.
     type At = (f64, f64);
@@ -2650,6 +2655,155 @@ mod tests {
             .collect();
         texts.sort();
         texts
+    }
+
+    /// Three squares of seven modules, each of its own size, turn and bend,
+    /// anywhere on the page.
+    fn three_squares(page: &mut Page) -> [[At; 4]; 3] {
+        let sides = (page.width as f64, page.height as f64);
+        let largest = (sides.0.min(sides.1) / 3.0).min(60.0);
+        std::array::from_fn(|_| {
+            let side = page.between(7.0, largest);
+            let center = (page.between(0.0, sides.0), page.between(0.0, sides.1));
+            let inside = |at: f64, length: f64| at.clamp(0.7 * side, length - 0.7 * side);
+            let center = (inside(center.0, sides.0), inside(center.1, sides.1));
+            let (turn, bend) = (page.between(0.0, 360.0), page.between(0.0, 0.15));
+            square(page, center, side, turn, bend)
+        })
+    }
+
+    /// A page nobody drew a whole code on, of one of four kinds in turn:
+    /// noise, one pixel in two to one in forty; stripes one to seven pixels
+    /// wide, at several slopes; three finder patterns anywhere, with a broken
+    /// timing pattern from the first to each of the others; and the patterns
+    /// of a code at their places on a square bent far, with noise for its
+    /// modules and its timing patterns broken here and there.
+    fn random_page(seed: u64) -> Page {
+        let sides = (40 + seed * 37 % 300, 40 + seed * 53 % 260);
+        let mut page = Page::new(sides.0 as usize, sides.1 as usize, seed);
+        match seed % 4 {
+            0 => page.noise([2, 3, 5, 10, 40][seed as usize / 4 % 5]),
+            1 => {
+                let (wide, slope) = (1 + page.next() % 7, page.next() % 4);
+                for (at, black) in page.black.iter_mut().enumerate() {
+                    let (x, y) = (at as u64 % sides.0, at as u64 / sides.0);
+                    *black = ((x * slope + y * (3 - slope)) / wide).is_multiple_of(2);
+                }
+                if page.next().is_multiple_of(2) {
+                    page.noise(200);
+                }
+            }
+            2 => {
+                let squares = three_squares(&mut page);
+                for other in [1, 2] {
+                    // along the row or the column between the two patterns
+                    let [_, from, below, _] = squares[0];
+                    let [to, _, _, under] = squares[other];
+                    let (cells, broken) = (2 + page.next() % 40, page.next());
+                    page.paint([from, to, under, below], |u, v| {
+                        let cell = (u * cells as f64) as u64;
+                        v > 0.8 && cell.is_multiple_of(2) != (broken >> cell).is_multiple_of(4)
+                    });
+                }
+                for corners in squares {
+                    // seven modules of the nine a drawn pattern takes
+                    let middle = |on: fn(At) -> f64| corners.map(on).into_iter().sum::<f64>() / 4.0;
+                    let (x, y) = (middle(|at| at.0), middle(|at| at.1));
+                    let out = |at: At| (x + (at.0 - x) * 9.0 / 7.0, y + (at.1 - y) * 9.0 / 7.0);
+                    page.finder(corners.map(out));
+                }
+            }
+            _ => {
+                let size = 17 + 4 * (1 + page.next() as usize % 8);
+                let cells: Vec<bool> = (0..size * size)
+                    .map(|at| {
+                        let (x, y) = (at % size, at / size);
+                        let grain = page.next();
+                        let near = |at: usize| at.min(size - 1 - at);
+                        if near(x) < 8 && near(y) < 8 && (x < 8 || y < 8) {
+                            let ring = |at: usize| near(at).abs_diff(3);
+                            let from = ring(x).max(ring(y));
+                            from < 2 || from == 3
+                        } else if x == 6 || y == 6 {
+                            (x + y).is_multiple_of(2) != grain.is_multiple_of(6)
+                        } else {
+                            grain.is_multiple_of(2)
+                        }
+                    })
+                    .collect();
+                let across = size as f64 * page.between(1.5, 7.0);
+                let (turn, bend) = (page.between(0.0, 360.0), page.between(0.0, 0.3));
+                let center = (page.width as f64 / 2.0, page.height as f64 / 2.0);
+                let corners = square(&mut page, center, across, turn, bend);
+                page.paint(corners, |u, v| {
+                    let (x, y) = ((u * size as f64) as usize, (v * size as f64) as usize);
+                    cells[y.min(size - 1) * size + x.min(size - 1)]
+                });
+            }
+        }
+        page
+    }
+
+    /// Three finder patterns said to be on a page, whatever it holds there.
+    fn said_patterns(page: &mut Page) -> Vec<Stone> {
+        let squares = three_squares(page);
+        let patterns = squares.iter().filter_map(|corners| {
+            let corners = corners.map(|(x, y)| Point {
+                x: x.clamp(0.0, page.width as f64 - 1.0) as i32,
+                y: y.clamp(0.0, page.height as f64 - 1.0) as i32,
+            });
+            let place = super::Perspective::onto(&corners, 7.0)?;
+            Some(Stone {
+                corners,
+                center: place.map(3.5, 3.5)?,
+                place,
+            })
+        });
+        patterns.collect()
+    }
+
+    /// Both looks for bent codes go over any page to their end: the walks of
+    /// the grids that do not read, and the timing patterns of the finder
+    /// patterns no grid took. First as a reader goes over the page, then each
+    /// look by itself on patterns said to be there, for sizes that are not
+    /// theirs, so that noise and stripes are walked too. These tests are built
+    /// with overflow checks. Nothing is read of a page without a code.
+    #[test]
+    fn random_pages_go_through_both_looks() {
+        let mut reached = [[0; 4]; 4];
+        for seed in FIRST_RANDOM_PAGE..FIRST_RANDOM_PAGE + RANDOM_PAGES {
+            let mut page = random_page(seed);
+            let count = &mut reached[seed as usize % 4];
+            let mut counted = |at: usize| {
+                count[at] += FOLLOWED.replace(0);
+                count[at + 1] += LED.replace(0);
+            };
+            FOLLOWED.set(0);
+            LED.set(0);
+            let pass = qr_grid_engine::read(Bitmap::new(page.width, &page.black));
+            assert!(pass.found.is_empty(), "page {seed}");
+            counted(0);
+            let said = said_patterns(&mut page);
+            let mut left = left_of(&page);
+            left.stones.extend(&said);
+            left.led(|_| false);
+            if let [one, two, three] = said[..] {
+                let size = [21, 25, 57, 177][seed as usize / 4 % 4];
+                let _ = left_of(&page).followed(&[one, two, three], size);
+            }
+            counted(2);
+        }
+        // as a reader goes, then by themselves: walks and timing patterns
+        let least = [
+            [0, 0, 100, 300],
+            [0, 0, 100, 300],
+            [0, 70, 100, 300],
+            [10, 20, 100, 300],
+        ];
+        for (kind, (reached, least)) in reached.iter().zip(&least).enumerate() {
+            let enough = reached.iter().zip(least).all(|(got, least)| got >= least);
+            assert!(enough, "kind {kind}: {reached:?}");
+        }
     }
 
     /// Codes turned and bent as a photograph holds them, none to three on a
