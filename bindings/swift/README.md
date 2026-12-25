@@ -36,7 +36,7 @@ import QRCodeBarcodeScanner  // the local source package: import QrcodeAiScanner
 let json = try scan(image: imageData, profile: "full")
 ```
 
-For the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg), the report lists a
+For the [sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg), the report lists a
 `qr_code` with the text `https://qrc-ai.com/76xMa` and a `code128` with `STOCK-4827`. An image without
 a code gives an empty `detections` array, not an error.
 

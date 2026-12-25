@@ -18,7 +18,7 @@ topics:
 # scan; scripts/stage-flutter-package.py checks each entry against pub.dev's
 # screenshot rules.
 screenshots:
-  - description: The example app on an Android emulator after scanning the photo of a market table, with each of its five codes outlined and listed with its format and text.
+  - description: The example app on an Android emulator after scanning the sample picture of a market table, its five codes outlined and listed with their format and text.
     path: doc/screenshots/example-android.png
 
 # flutter_rust_bridge 2.13.0 requires Dart 3.9.2, first bundled with

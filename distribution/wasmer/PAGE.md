@@ -4,7 +4,7 @@ Read every QR code and barcode in an image with one command, on any computer tha
 
 ![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
 
-Download this photo and read it:
+Download this picture and read it:
 
 ```sh
 curl --fail --location --output market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
@@ -45,7 +45,7 @@ The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-sca
 
 ![A cup of coffee and a croissant on a table, with no code in the picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg)
 
-For this photo the report has an empty `detections` list, `--pretty` says `no QR code found`, and the command exits with 1. A script can rely on the exit code:
+For this picture the report has an empty `detections` list, `--pretty` says `no QR code found`, and the command exits with 1. A script can rely on the exit code:
 
 | Exit code | Meaning |
 |---|---|

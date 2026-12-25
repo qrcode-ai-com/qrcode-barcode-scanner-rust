@@ -34,7 +34,7 @@ curl -fsSL -o label.jpg \
 qrscan label.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 ```
 
-The photo shows a parcel. Its label holds a QR code and a Code 128 barcode, and both come out:
+The picture shows a parcel. Its label holds a QR code and a Code 128 barcode, and both come out:
 
 ```text
 ["qr_code","https://qrc-ai.com/76xMa"]
@@ -87,13 +87,13 @@ How do I read every QR code and barcode in a folder of images from the command l
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Read five codes in one photo
+## Read five codes in one picture
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
@@ -113,13 +113,13 @@ qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.
 
 The five formats need no option: one scan looks for all of them.
 
-## When the photo holds no code
+## When the picture holds no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This photo has nothing to read. `qrscan` still prints a report, with an empty list, and exits with `1`:
+This picture has nothing to read. `qrscan` still prints a report, with an empty list, and exits with `1`:
 
 ```sh
 curl -fsSL -o coffee.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg

@@ -19,7 +19,7 @@ flutter pub add qr_barcode_scanner
 
 ## Scan an image
 
-Save the [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
+Save the [sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg),
 whose label holds a QR code and a Code 128 barcode, as `assets/label.jpg`, and list it under
 `flutter: assets:` in your `pubspec.yaml`. Then:
 
@@ -84,20 +84,20 @@ How do I scan QR codes and barcodes from an image in a Flutter app, and what mus
 
 <!-- /qrcode-ai-readme-actions:v2 -->
 
-## Read five codes in one photo
+## Read five codes in one picture
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 
 One call reads every code of a picture, whatever their formats. The
 [example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example) opens on this
-[market photo](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) and outlines each code:
+[market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) and outlines each code:
 
 | `symbology` | `content.text` |
 |---|---|
@@ -107,13 +107,13 @@ One call reads every code of a picture, whatever their formats. The
 | `ean13` | `2400612002405` |
 | `code128` | `48120612` |
 
-## When the photo holds no code
+## When the picture holds no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This photo has nothing to read. `scan` throws nothing: the list is empty, and `trace` says whether the search was finished.
+This picture has nothing to read. `scan` throws nothing: the list is empty, and `trace` says whether the search was finished.
 
 ```dart
 String answer(ScanReport report) {

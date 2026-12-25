@@ -68,7 +68,7 @@ func ExampleReport_Found() {
 	default:
 		fmt.Println("the time limit stopped the search: scan again with qrscan.Unbounded")
 	}
-	// Prints, for a photo of a cup of coffee:
+	// Prints, for a picture of a cup of coffee:
 	// no code in this image
 }
 

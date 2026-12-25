@@ -4,7 +4,7 @@ Read QR codes and barcodes from an image in JavaScript or TypeScript. One scan r
 
 ![Five printed codes on a green market table: a barcode on a price card, a QR code on a pesto tag, a Data Matrix on a basil card, then a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
 
-One scan of this photo returns its five codes:
+One scan of this picture returns its five codes:
 
 | Code | Text |
 |---|---|
@@ -24,7 +24,7 @@ It writes the name in `deno.json`, and the script below imports it by that name.
 
 ## Scan an image with Deno
 
-Download this photo of a parcel, whose label holds a QR code and a Code 128 barcode:
+Download this sample picture of a parcel, whose label holds a QR code and a Code 128 barcode:
 
 ```sh
 curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg

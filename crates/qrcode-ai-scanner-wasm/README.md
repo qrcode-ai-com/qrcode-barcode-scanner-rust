@@ -32,7 +32,7 @@ document.querySelector('input[type=file]').addEventListener('change', async ({ t
 });
 ```
 
-Choose [this photo of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), and the
+Choose [this sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg), and the
 console shows five codes in five formats, from one scan:
 
 ```text
@@ -47,7 +47,7 @@ code128 48120612
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
@@ -124,13 +124,13 @@ the full version in the address: without it, a CDN can answer with the script of
 the `.wasm` file of another, which may not load together. Keep `type="module"` too: the package
 holds ES modules only, so a classic `<script src="…">` tag stops with a syntax error.
 
-## When the photo holds no code
+## When the picture holds no code
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This photo has nothing to read. `scan` throws no error: `detections` is empty, and `isFinal` says
+This picture has nothing to read. `scan` throws no error: `detections` is empty, and `isFinal` says
 whether the search was finished.
 
 ```js
@@ -286,7 +286,7 @@ worker's messages, a strict Content Security Policy and server rendering. There 
 
 ## What it returns
 
-One entry of `detections`, from the market photo and shortened:
+One entry of `detections`, from the market picture and shortened:
 
 ```json
 {
