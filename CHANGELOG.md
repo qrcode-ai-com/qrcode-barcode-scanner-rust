@@ -49,7 +49,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   turned ITF and characters no bar draws are no longer given as a code. A read
   the rule refuses no longer ends the scan of its image either: the scanner
   goes on to the next rows, so a false read does not hide the code another row
-  reads (spec/07 § Acceptance, rule 3).
+  reads (spec/07 § Acceptance, rule 3). Light bars on a dark ground are held
+  to lines of light bars, whatever else the picture shows.
 - **An EAN-13, a UPC-A, an EAN-8 or a UPC-E that the light of its own row
   contradicts is refused.** Bars printed or photographed a little wide make a
   1 read as a 7 and a 2 as an 8, and two or three such changes can leave the
@@ -59,11 +60,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **What it costs: some codes read before are no longer read.** An ITF, a
   Codabar, a Code 128 or a Telepen whose bars are five modules tall or less
   has no second line, and is not given. On 8,000 drawn pages that hold 11,930
-  codes, 72 of the 8,135 codes read before are no longer read (0.9 %), 50 of
-  them under two and a half pixels a module, and ITF first; 220 others are
+  codes, 66 of the 8,135 codes read before are no longer read (0.8 %), 45 of
+  them under two and a half pixels a module, and ITF first; 226 others are
   newly read, and codes nobody drew go from 142 to 8. On 3,000 drawn pages
-  without a code they go from 74 to 0. On 598 photographs of products, one
-  EAN-8 read before is no longer read, and four EAN-13 are newly read.
+  without a code they go from 74 to 0. On 4,000 pages of light bars on a dark
+  ground, the `fast` profile loses 43 of 3,862 codes (1.1 %) and newly reads
+  164, and codes nobody drew go from 88 to 4. On 598 photographs of products,
+  no code that is there is lost, and four EAN-13 are newly read.
 
 ### Fixed
 

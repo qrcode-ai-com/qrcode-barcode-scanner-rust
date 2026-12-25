@@ -470,13 +470,19 @@ impl<'i> Judge<'i> {
 
     /// The lines refused that read the content of `hit` along the bars `line`
     /// crosses, the first one first: how many modules each lies from it, and
-    /// whether its second lines were looked for.
+    /// whether its second lines were looked for. One of the other view of the
+    /// image nearer than a second line lies is not one of them: it was asked
+    /// on that view, and says nothing of this one.
     fn refused_along(&self, hit: &RawDetection, line: &ScanLine) -> Vec<(f32, bool)> {
         self.asked
             .borrow()
             .iter()
             .filter(|asked| !asked.kept() && asked.of_the_content_of(hit))
             .filter(|asked| asked.line.crosses_the_bars_of(line))
+            .filter(|asked| {
+                asked.line.inverted == line.inverted
+                    || asked.line.modules_to(line) >= SECOND_LINE_NEAR
+            })
             .map(|asked| (asked.line.modules_to(line), asked.looked))
             .collect()
     }
@@ -524,14 +530,15 @@ fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
     })
 }
 
-/// What the second lines of `hit` read, in its symbology alone and the way
-/// it was read; asked in their order, until one reads its bytes. The bars of
-/// a linear symbol are many modules tall, so every line across them reads
-/// the same digits; digits read out of the modules of a matrix symbol hold
-/// on one line, or on two that cross the same modules. When none reads
-/// anything and the bars are small ([`SMALL_MODULE`]), the mean of each
-/// band's rows is asked, which shows what noise and the grid of the pixels
-/// hide on every one of them ([`ScanLine::mean_beside`]).
+/// What the second lines of `hit` read, in its symbology alone and the way it
+/// was read, light bars on a dark ground as light bars; asked in their order,
+/// until one reads its bytes. The bars of a linear symbol are many modules
+/// tall, so every line across them reads the same digits; digits read out of
+/// the modules of a matrix symbol hold on one line, or on two that cross the
+/// same modules. When none reads anything and the bars are small
+/// ([`SMALL_MODULE`]), the mean of each band's rows is asked, which shows
+/// what noise and the grid of the pixels hide on every one of them
+/// ([`ScanLine::mean_beside`]).
 ///
 /// The scan line is the read's first two points: those of a five-digit
 /// add-on, when rxing reads one after the symbol, follow them on the same
@@ -550,8 +557,10 @@ pub(crate) fn ask_the_second_lines(
     let Some(line) = ScanLine::of(hit) else {
         return SecondLines::Nothing;
     };
-    let mut ask =
-        |rows: &LumaImage| super::rows_read(rows, hit.symbology, line.backward, &hit.raw, panics);
+    let mut ask = |rows: &LumaImage| {
+        let (backward, inverted) = (line.backward, line.inverted);
+        super::rows_read(rows, hit.symbology, backward, inverted, &hit.raw, panics)
+    };
     let mut said = SecondLines::Nothing;
     for second in second_lines(line, img) {
         if cancelled() {
@@ -610,6 +619,9 @@ pub(crate) struct ScanLine {
     /// The first point of the read lies after the second along the line: a
     /// symbol upside down, read from the other end of the row.
     backward: bool,
+    /// The line read light bars on a dark ground, on the inverted view of the
+    /// image ([`RawDetection::inverted`]).
+    inverted: bool,
 }
 
 impl ScanLine {
@@ -624,7 +636,11 @@ impl ScanLine {
         let [a, b, ..] = points else {
             return None;
         };
-        Self::through(*a, *b, bars(hit.symbology, &hit.raw)?)
+        let line = Self::through(*a, *b, bars(hit.symbology, &hit.raw)?)?;
+        Some(Self {
+            inverted: hit.inverted,
+            ..line
+        })
     }
 
     /// Modules of this read from this line to `other`, across them.
@@ -647,7 +663,7 @@ impl ScanLine {
     /// The line through `a` and `b`, the points of a read of a symbol with
     /// these `bars`, when it is a row or a column of the image: rxing's
     /// linear readers read the rows of an image and of its quarter turn, and
-    /// nothing else.
+    /// nothing else. Dark bars on a light ground.
     pub(crate) fn through(a: Point, b: Point, bars: Bars) -> Option<Self> {
         if ![a.x, a.y, b.x, b.y].iter().all(|v| v.is_finite()) {
             return None;
@@ -670,6 +686,7 @@ impl ScanLine {
             module: ((last - first) / bars.span).max(1.0),
             reach: bars.reach,
             backward: if row { a.x > b.x } else { a.y > b.y },
+            inverted: false,
         })
     }
 

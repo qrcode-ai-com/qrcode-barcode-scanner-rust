@@ -96,6 +96,10 @@ impl MatrixRegion {
 
 /// What an engine actually measured — no stubs, `None` means "not provided".
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "independent facts of one read, each asked for on its own"
+)]
 pub(crate) struct RawDetection {
     /// Symbology the engine read this as.
     pub symbology: Symbology,
@@ -152,6 +156,9 @@ pub(crate) struct RawDetection {
     /// holds it to a second line (`scan_line`). The footprint of these two
     /// says nothing of it (spec/01 § occurrences). `None` elsewhere.
     pub line: Option<[Point; 2]>,
+    /// Read on the inverted view of the attempt's image: light bars on a dark
+    /// ground. Its second lines are read on that view too (`scan_line`).
+    pub inverted: bool,
     /// What the pass that made the read was told by its second lines
     /// (`scan_line::Judge`); `None` when nothing asked them.
     pub second_lines: Option<SecondLines>,
@@ -320,6 +327,7 @@ impl RawDetection {
             matrix_region: None,
             footprint: occurrence::Footprint::unavailable(),
             line: None,
+            inverted: false,
             second_lines: None,
             locate: None,
             needs_confirmation: false,
@@ -656,13 +664,15 @@ pub(crate) fn probe(
 
 /// What the rows of `band` read as symbols of `symbology`, a linear one,
 /// beside a read that carries `raw`: from their end toward their start when
-/// `backward`. A decoder panic is caught and added to `panics`, and the band
-/// reads nothing; so does every band in a build without rxing, whose linear
-/// readers are the scanner's only ones.
+/// `backward`, as light bars on a dark ground when `inverted`. A decoder
+/// panic is caught and added to `panics`, and the band reads nothing; so does
+/// every band in a build without rxing, whose linear readers are the
+/// scanner's only ones.
 pub(crate) fn rows_read(
     band: &LumaImage,
     symbology: Symbology,
     backward: bool,
+    inverted: bool,
     raw: &[u8],
     panics: &mut u8,
 ) -> SecondLines {
@@ -672,14 +682,14 @@ pub(crate) fn rows_read(
         let read = run_engine(&mut caught, || {
             #[cfg(test)]
             inject_probe_panic(FormatFilter::Only(symbology));
-            rxing_engine::rows_read(band, symbology, backward, raw)
+            rxing_engine::rows_read(band, symbology, backward, inverted, raw)
         });
         *panics = panics.saturating_add(caught);
         read.unwrap_or(SecondLines::Nothing)
     }
     #[cfg(not(feature = "engine-rxing"))]
     {
-        let _ = (band, symbology, backward, raw, panics);
+        let _ = (band, symbology, backward, inverted, raw, panics);
         SecondLines::Nothing
     }
 }

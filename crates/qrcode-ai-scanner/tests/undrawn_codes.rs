@@ -101,6 +101,14 @@ impl Page {
         self
     }
 
+    /// The same page of light bars on a dark ground.
+    fn inverted(mut self) -> Self {
+        for light in &mut self.light {
+            *light = 255.0 - *light;
+        }
+        self
+    }
+
     /// What the full profile publishes of it, with no wall clock.
     fn read(&self) -> Vec<(Symbology, String)> {
         #[expect(
@@ -354,6 +362,15 @@ fn a_number_the_rows_light_contradicts_gives_way_to_the_one_printed() {
     assert_eq!(page.read(), []);
     // nor an EAN-8 made of its digits
     assert_eq!(small_ean13("012493827164", 2.0, 1.0, 0.2, 1).read(), []);
+}
+
+#[test]
+fn a_wrong_number_of_light_bars_is_not_published() {
+    // the pages of the test above that no row reads right, light on dark
+    for (number, grown) in [("405234567928", 0.15), ("012493827164", 0.2)] {
+        let page = small_ean13(number, 2.0, 1.0, grown, 1).inverted();
+        assert_eq!(page.read(), [], "{number}");
+    }
 }
 
 /// The left part of an EAN-13 in a picture that ends past its middle guard,

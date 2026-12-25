@@ -64,7 +64,8 @@
 //! 10. **A linear read the caller refuses gives way to the next row.** The
 //!     rows of the linear readers are the scanner's own loop
 //!     (`linear_rows`), which goes on past a read the caller's `keep` does
-//!     not keep and measures where a Codabar and a Telepen lie.
+//!     not keep and measures where a Codabar and a Telepen lie. `keep` is
+//!     told of a read made on the inverted image, as the caller is.
 
 /*
  * Copyright 2009 ZXing authors
@@ -299,6 +300,8 @@ pub(super) struct FormatReader<'k> {
     refusals: Cell<usize>,
     /// Where the node being read starts in the image.
     offset: (u32, u32),
+    /// The image being read is the inverted one (`AlsoInverted`).
+    inverted: bool,
     passed_over: Vec<BarcodeFormat>,
     /// How far its pass may go: asked again before each linear format read
     /// alone (change 9). None is refused when there is none.
@@ -374,6 +377,7 @@ impl<'k> FormatReader<'k> {
             keep,
             refusals: Cell::new(linear_rows::MOST_REFUSED),
             offset: (0, 0),
+            inverted: false,
             passed_over: Vec::new(),
             reach: None,
             panics: 0,
@@ -419,8 +423,12 @@ impl<'k> FormatReader<'k> {
         };
         let (width, height) = (image.get_width(), image.get_height());
         let (keep, offset, reach) = (self.keep, self.offset, self.reach);
+        let inverted = self.inverted;
         let keep = |result: &RXingResult| {
-            let (result, _) = normalized(result.clone(), width, height);
+            let (mut result, _) = normalized(result.clone(), width, height);
+            if inverted {
+                result.putMetadata(MetaKey::IS_INVERTED, MetaValue::IsInverted(true));
+            }
             keep(&translated(result, offset.0, offset.1))
         };
         let refusals = &self.refusals;
@@ -552,7 +560,9 @@ impl Reader for FormatReader<'_> {
         if matches!(hints.AlsoInverted, Some(true)) {
             // restored afterwards: the caller's bitmap is unchanged
             image.invert();
+            self.inverted = true;
             let inverted = self.decode_formats(image, hints);
+            self.inverted = false;
             image.invert();
             if let Ok(mut result) = inverted {
                 result.putMetadata(MetaKey::IS_INVERTED, MetaValue::IsInverted(true));

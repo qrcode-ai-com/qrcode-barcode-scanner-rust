@@ -247,7 +247,9 @@ fn without(hints: &DecodeHints, hidden: &[BarcodeFormat]) -> Option<DecodeHints>
 /// past the row's first pixel, and one more (`telepen_reader.rs`). A Codabar
 /// ends after the bars and spaces of its characters; a Telepen, whose
 /// readers forgive a speck, after sixteen modules a character, a module being
-/// a tenth of the ten narrow elements it starts with.
+/// a tenth of the ten narrow elements it starts with. The Telepen reader
+/// takes a start character of either colour: light bars on a dark ground are
+/// read on the image as it is, and nothing is counted before the first run.
 fn measured(result: RXingResult, row: &BitArray) -> RXingResult {
     let format = *result.getBarcodeFormat();
     if !matches!(format, F::CODABAR | F::TELEPEN) {
@@ -267,7 +269,7 @@ fn measured(result: RXingResult, row: &BitArray) -> RXingResult {
             let runs = 8 * (result.getText().chars().count() + 2) - 1;
             (start, after_runs(row, start, runs)?)
         } else {
-            let start = (row.getNextUnset(1) + counted).checked_sub(1)?;
+            let start = row.getNextUnset(1) + counted.saturating_sub(1);
             let narrow = after_runs(row, start, 10)? - start;
             let end = start + narrow * 16 * result.getRawBytes().len() / 10;
             (start, end.min(row.get_size()))
@@ -285,16 +287,15 @@ fn measured(result: RXingResult, row: &BitArray) -> RXingResult {
 }
 
 /// Where the `runs` runs of one colour that follow `from`, the first pixel
-/// of a dark one, end in `row`; `None` when it does not hold them.
+/// of one, end in `row`; `None` when it does not hold them.
 fn after_runs(row: &BitArray, from: usize, runs: usize) -> Option<usize> {
     let size = row.get_size();
-    let dark = |at: usize| at < size && row.get(at);
-    if !dark(from) || from > 0 && dark(from - 1) {
+    if from >= size || from > 0 && row.get(from - 1) == row.get(from) {
         return None;
     }
-    (0..runs).try_fold(from, |at, run| {
+    (0..runs).try_fold(from, |at, _| {
         (at < size).then(|| {
-            if run % 2 == 0 {
+            if row.get(at) {
                 row.getNextUnset(at)
             } else {
                 row.getNextSet(at)
@@ -395,36 +396,76 @@ mod tests {
         assert_eq!((read.getText(), left.get()), ("01234565", 1));
     }
 
-    #[test]
-    fn a_codabar_says_where_its_bars_start_and_end() {
-        // `A12B` between 20 light pixels, narrow elements 2 px, wide ones 4
-        let characters = ["1011001001", "101011001", "101001011", "1001001011"];
-        let row = characters.join("0");
-        let width = row.len() * 2 + 40;
-        let data = (0..20usize)
-            .flat_map(|_| {
-                let row = row.as_bytes();
-                (0..width).map(move |x| {
-                    let module = x.checked_sub(20).map(|inside| inside / 2);
-                    let bar = module.and_then(|i| row.get(i)) == Some(&b'1');
-                    if bar { 0u8 } else { 255 }
-                })
+    /// A symbol of `modules`, `module` px each, between 20 px of ground,
+    /// 20 rows tall: dark bars on a light ground, or the opposite.
+    fn symbol(
+        modules: &str,
+        module: usize,
+        light_bars: bool,
+    ) -> BinaryBitmap<HybridBinarizer<Luma8LuminanceSource>> {
+        let width = modules.len() * module + 40;
+        let data = (0..20 * width)
+            .map(|at| {
+                let inside = (at % width).checked_sub(20).map(|x| x / module);
+                let bar = inside.and_then(|i| modules.as_bytes().get(i)) == Some(&b'1');
+                if bar == light_bars { 255u8 } else { 0 }
             })
             .collect();
         let side = u32::try_from(width).expect("few pixels");
         let source = Luma8LuminanceSource::new(data, side, 20).expect("an image");
-        let mut image = BinaryBitmap::new(HybridBinarizer::new(source));
+        BinaryBitmap::new(HybridBinarizer::new(source))
+    }
+
+    /// What `image` reads as a symbol of `format`, and where its two points
+    /// lie along the row.
+    fn along<B: Binarizer>(
+        image: &mut BinaryBitmap<B>,
+        format: BarcodeFormat,
+    ) -> (String, Vec<f32>) {
         let hints = DecodeHints {
             TryHarder: Some(true),
-            PossibleFormats: Some([F::CODABAR].into_iter().collect()),
+            PossibleFormats: Some([format].into_iter().collect()),
             ..DecodeHints::default()
         };
         let left = Cell::new(MOST_REFUSED);
-        let result = read(&mut image, &hints, &|_| Word::Kept, &left).expect("a Codabar");
-        assert_eq!(result.getText(), "12");
-        let along: Vec<f32> = result.getPoints().iter().map(|p| p.x).collect();
-        #[expect(clippy::cast_precision_loss, reason = "a short row")]
-        let end = (width - 20) as f32;
-        assert_eq!(along, [20.0, end]);
+        let result = read(image, &hints, &|_| Word::Kept, &left).expect("a symbol");
+        let along = result.getPoints().iter().map(|p| p.x).collect();
+        (result.getText().to_owned(), along)
+    }
+
+    #[test]
+    fn a_codabar_says_where_its_bars_start_and_end() {
+        // `A12B`, narrow elements 2 px, wide ones 4: 41 modules
+        let row = ["1011001001", "101011001", "101001011", "1001001011"].join("0");
+        assert_eq!(row.len(), 41);
+        assert_eq!(
+            along(&mut symbol(&row, 2, false), F::CODABAR),
+            ("12".to_owned(), vec![20.0, 102.0])
+        );
+        let mut inverted = symbol(&row, 2, true);
+        inverted.invert();
+        assert_eq!(
+            along(&mut inverted, F::CODABAR),
+            ("12".to_owned(), vec![20.0, 102.0])
+        );
+    }
+
+    #[test]
+    fn a_telepen_says_where_its_bars_start_and_end_whichever_colour_they_are() {
+        // `TELEPEN-4827`, 3 px a module: 15 characters of 16 modules, the
+        // light one that ends the last included
+        let row = concat!(
+            "101010101011100011101011100010101011100011101010111010101110",
+            "101010111000111010101110111010111000101110001110101010001010",
+            "001110001010001000101110111010100010001011101000101000101110",
+            "001000100010101010100010001011100010100010001110001010101010",
+        );
+        let whole = ("TELEPEN-4827".to_owned(), vec![20.0, 740.0]);
+        assert_eq!(along(&mut symbol(row, 3, false), F::TELEPEN), whole);
+        // light bars: read on the image as it is, and on its inverted view
+        assert_eq!(along(&mut symbol(row, 3, true), F::TELEPEN), whole);
+        let mut inverted = symbol(row, 3, true);
+        inverted.invert();
+        assert_eq!(along(&mut inverted, F::TELEPEN), whole);
     }
 }

@@ -475,7 +475,10 @@ protects reads it agrees with and keeps re-derivation running.
    and not published. The scanner decodes the
    read's symbology alone on up to four second lines, in this order, each
    pass ended at the first read of the same bytes, and stops at the first
-   line that gives one:
+   line that gives one. The lines of a read made on the inverted view of
+   the image (light bars on a dark ground) are photometrically inverted and
+   decoded; one that does not give the same bytes so is decoded once more
+   on the view that made the read:
    - the two bands beside the row, one on each side: along it, from
      fourteen modules (twenty-four for a symbol of any length) before the
      first point to as many past the
@@ -613,13 +616,16 @@ protects reads it agrees with and keeps re-derivation running.
    used to choose a value, but the count of refused reads: 8,000 pages that
    hold 11,930 codes, and 3,000 that hold none. Against a build without
    these additions, codes nobody drew went from 142 to 8 on the first and
-   from 74 to 0 on the second, and codes read from 8,135 to 8,283: 220
-   newly read and 72 (0.9 %) no longer read. The loss is of small bars,
-   10.6 % of the codes read at 1.25 px per module, 2.0 % at 1.5 and 1.75,
-   1.0 % at 2 and 2.25, 0.4 % from 2.5 up, and of ITF first: 2.8 % of them,
-   1.0 % of the Code 128, 0.9 % of the Codabar, 0.8 % of the EAN-8, 0.7 %
-   of the Code 39, EAN-13 and UPC-A, 0.4 % of the UPC-E, 0.3 % of the Code
-   93. The light beside the row cannot give the ITF back: a part of one,
+   from 74 to 0 on the second, and codes read from 8,135 to 8,295: 226
+   newly read and 66 (0.8 %) no longer read. The loss is of small bars,
+   9.6 % of the codes read at 1.25 px per module, 1.6 % at 1.5 and 1.75,
+   1.0 % at 2 and 2.25, 0.4 % from 2.5 up, and of ITF first: 2.6 % of them,
+   0.8 % of the Code 128 and of the EAN-8, 0.7 % of the Codabar and of the
+   Code 39, 0.6 % of the EAN-13 and UPC-A, 0.4 % of the UPC-E, 0.1 % of the
+   Code 93. On 4,000 of these pages photometrically inverted, 5,930 codes,
+   the `frame` profile went from 2,908 codes read to 3,108, 19 no longer
+   read, and `fast` from 3,862 to 3,983, 43 no longer read; codes nobody
+   drew went from 51 to 3 and from 88 to 4. The light beside the row cannot give the ITF back: a part of one,
    cut where the row leaves its bars, lies beside its row as a whole one
    does, and the reader checks no digit that would tell them apart.
    Score cells and envelope probes (property 7) ask whether a published

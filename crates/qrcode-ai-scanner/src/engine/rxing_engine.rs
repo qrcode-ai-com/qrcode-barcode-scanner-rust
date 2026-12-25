@@ -220,8 +220,41 @@ const ROWS_OF_A_BAND: usize = 32;
 /// symbols of `symbology`, from their end toward their start when `backward`,
 /// asked until one reads `raw`. The rows are read as the walk's linear pass
 /// reads them, under the same hints, and nothing else of the pass runs.
+///
+/// `inverted`: a read of the inverted view asked, light bars on a dark
+/// ground. That view gives its rows out of the image's black matrix, which
+/// tells small bars apart less well than the row of pixels a dark bar is read
+/// on: a light band is asked as a dark one is first, on its pixels turned to
+/// their opposite, then on the view that made the read.
 pub(super) fn rows_read(
     band: &LumaImage,
+    symbology: Symbology,
+    backward: bool,
+    inverted: bool,
+    raw: &[u8],
+) -> SecondLines {
+    let rows = |mut image| rows_say(&mut image, symbology, backward, raw);
+    if !inverted {
+        return bitmap(band).map_or(SecondLines::Nothing, rows);
+    }
+    let light = crate::transform::invert(band);
+    let said = bitmap(&light).map_or(SecondLines::Nothing, rows);
+    if said == SecondLines::Same {
+        return said;
+    }
+    let view = bitmap(band).map(|mut image| {
+        image.invert();
+        image
+    });
+    match view.map_or(SecondLines::Nothing, rows) {
+        SecondLines::Nothing => said,
+        again => again,
+    }
+}
+
+/// What the rows [`rows_read`] asks of one view of a band, `image`, read.
+fn rows_say<B: rxing::Binarizer>(
+    image: &mut rxing::BinaryBitmap<B>,
     symbology: Symbology,
     backward: bool,
     raw: &[u8],
@@ -234,9 +267,6 @@ pub(super) fn rows_read(
         ..Default::default()
     };
     let mut said = SecondLines::Nothing;
-    let Ok(image) = bitmap(band) else {
-        return said;
-    };
     let mut reader = rxing::oned::MultiFormatOneDReader::new(&hints);
     let height = image.get_height();
     let asked = height.min(ROWS_OF_A_BAND);
@@ -501,6 +531,14 @@ fn port_modifier(symbology: Symbology, modifier: Option<u8>) -> (EciEvidence, Fn
     (eci, fnc1, identifier)
 }
 
+/// Whether the reader read `result` on the inverted view of the image.
+fn inverted(result: &rxing::RXingResult) -> bool {
+    matches!(
+        result.getRXingResultMetadata().get(&MetaKey::IS_INVERTED),
+        Some(MetaValue::IsInverted(true))
+    )
+}
+
 /// Map one rxing result to an observation. `None`: a format we refuse to
 /// publish, or a QR-family result whose original bytes cannot be
 /// established — never published with a stand-in.
@@ -533,6 +571,7 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         matrix_region: None,
         footprint: Footprint::unavailable(),
         line: None,
+        inverted: inverted(result),
         second_lines: None,
         locate: None,
         needs_confirmation: false,
@@ -1406,14 +1445,10 @@ fn locate_hint(
     if detection.symbology != Symbology::QrCode || result.getPoints().len() != 4 {
         return None;
     }
-    let inverted = matches!(
-        result.getRXingResultMetadata().get(&MetaKey::IS_INVERTED),
-        Some(MetaValue::IsInverted(true))
-    );
     let hint = LocateHint {
         points: detection.location?,
         frame: Frame::OuterCorners,
-        inverted,
+        inverted: inverted(result),
         ec: detection.ec?,
         versions: 1..=40,
         modifier: Some(modifier),
