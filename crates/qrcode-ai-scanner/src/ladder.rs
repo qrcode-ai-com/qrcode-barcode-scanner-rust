@@ -5386,13 +5386,15 @@ mod second_line {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
     use super::*;
+    #[cfg(feature = "engine-rxing")]
     use crate::engine::scan_line::{
-        EAN8, EAN13, SECOND_LINE_TURN, ScanLine, SecondLines, UPCE, ask_the_second_lines, bars,
-        needs_second_line,
+        EAN8, EAN13, SECOND_LINE_TURN, SecondLines, ask_the_second_lines, bars, needs_second_line,
     };
+    use crate::engine::scan_line::{ScanLine, UPCE};
     use pretty_assertions::assert_eq;
 
     /// Whether one of the second lines of `hit` reads its bytes again.
+    #[cfg(feature = "engine-rxing")]
     fn reads_on_a_second_line(
         img: &LumaImage,
         hit: &RawDetection,
