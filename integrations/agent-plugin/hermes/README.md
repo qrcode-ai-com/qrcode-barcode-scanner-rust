@@ -18,8 +18,8 @@ You need Node.js 22 or later with npm, on macOS, Linux or Windows x64.
 
 ## Three things to ask
 
-1. **Read every code of a photo.** "Read every code in market.jpg. Give the format and the exact
-   text of each one." The photo above holds five values:
+1. **Read every code of a picture.** "Read every code in market.jpg. Give the format and the exact
+   text of each one." The picture above holds five values:
 
    | Format | Exact text |
    | --- | --- |

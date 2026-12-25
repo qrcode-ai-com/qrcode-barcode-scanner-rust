@@ -111,7 +111,7 @@ How do I give my coding agent this QR code and barcode scanner, and which folder
 
 ## Three things to ask
 
-**Read every code of a photo.** Save
+**Read every code of a picture.** Save
 [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg)
 in your project and ask:
 
@@ -612,7 +612,7 @@ describes the file in [MCP servers in skills](https://ampcode.com/docs/customize
 
 #### Try it on a label
 
-Save the photo above, [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg),
+Save the picture above, [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg),
 in the open project and ask:
 
 > Read every code in parcel.jpg with the profiles fast, frame and full.

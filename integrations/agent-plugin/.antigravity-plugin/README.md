@@ -20,7 +20,7 @@ Nothing to configure and no key to paste. The first start downloads the scanner 
 
 ## Three things to ask
 
-**Read every code of a photo.** Save
+**Read every code of a picture.** Save
 [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg),
 the picture above, in your project and ask:
 

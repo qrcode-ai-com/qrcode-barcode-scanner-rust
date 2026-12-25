@@ -9,8 +9,8 @@ needs no account and no API key.
 
 ## Three things to ask
 
-1. **Read every code of a photo.** "Read every code in market.jpg. Give the format
-   and the exact text of each one." For the photo above, Claude answers with five
+1. **Read every code of a picture.** "Read every code in market.jpg. Give the format
+   and the exact text of each one." For the picture above, Claude answers with five
    values:
 
    | Format | Exact text |
