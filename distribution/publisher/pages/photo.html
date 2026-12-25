@@ -1,0 +1,65 @@
+<h1>How to scan a QR code from a photo or screenshot</h1>
+<p class="lead">The QR code is on your own phone screen, so you cannot point the camera at it. You do not need a second phone. A scanner can read the picture itself: a photo, a screenshot or an image that someone sent you.</p>
+
+<h2 id="steps">Read the picture in three steps</h2>
+<ol>
+<li><strong>Keep the whole code.</strong> Save the photo, or take a screenshot that shows all four sides of the code. There is no need to zoom in or to crop.</li>
+<li><strong>Open the picture in a scanner.</strong> Choose it in the <a href="https://qrcode-ai.com/en-US/qr-code-scanner">online QR code scanner</a>, on a phone or on a computer. Your browser reads the picture and does not upload it.</li>
+<li><strong>Read the address, then decide.</strong> The scanner shows what the code holds. You choose whether to open it.</li>
+</ol>
+<p>Do people often send you codes? <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app">An app for iPhone and Android</a> reads the pictures saved on your phone, without a connection.</p>
+
+<h2 id="phone">With a tool you already have</h2>
+<h3>On an iPhone</h3>
+<p>Open the picture in Photos, then touch and hold the code. A menu offers to open the link or to join the Wi-Fi network. If no menu appears, use the scanner above.</p>
+<h3>On Android</h3>
+<p>Some phones have Circle to Search. Show the code on the screen, hold the Home button or the bar at the bottom, then circle the code with your finger. It also works in an email, a PDF or a video. Android explains <a href="https://www.android.com/intl/en_uk/articles/how-do-you-scan-qr-codes-on-android/">how to turn on Circle to Search</a>.</p>
+<h3>On a computer</h3>
+<p>Copy the picture or the screenshot, open <a {{demo}}>the demo of our scanner</a> and paste it with Ctrl+V, or Command+V on a Mac. On Windows 11, the Snipping Tool also <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">finds a QR code in a screenshot</a>.</p>
+
+<h2 id="whole">A small code is fine, a cut code is not</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>The same poster, twice. In the close view, one side of the code is missing and our scanner finds nothing. In the whole photo the code is small, and our scanner reads it.</p></figcaption>
+</figure>
+<p>We took 16 photos of QR codes, changed one thing at a time and scanned them again. This is how many our scanner still reads:</p>
+<ul>
+<li><strong>Photo reduced until the code is 50 pixels wide:</strong> 15 of 16</li>
+<li><strong>Photo cropped to the edges of the code:</strong> 16 of 16</li>
+<li><strong>One tenth of the code missing on one side:</strong> 0 of 16</li>
+<li><strong>Photo upside down:</strong> 16 of 16</li>
+<li><strong>Photo 800 pixels wide, saved in low quality:</strong> 16 of 16</li>
+</ul>
+<p>So a tight crop gains nothing, and it can cost you the code. If a side is missing, ask for the whole picture. These results come from version 0.14.2 of our scanner with no time limit: the tool on your phone can give others. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">photos and their results</a> are public.</p>
+
+<h2 id="several">Several codes in one picture</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Our scanner reads five codes in this photo: a QR code, two barcodes, a Data Matrix and an Aztec code.</p></figcaption>
+</figure>
+<p>A parcel, a receipt or a shelf label often holds a QR code and a barcode. The scanner lists each code with its exact text. For the number of a product, <a href="https://qrcode-ai.com/en-US/barcode-scanner">scan the barcode online</a> or use <a href="https://qrcode-ai.com/en-US/barcode-scanner/app">the app that reads barcodes</a>.</p>
+
+<h2 id="address">Check the address before you open it</h2>
+<p>Look for the name of the site, between <code>https://</code> and the next slash. In <code>https://qrcode-ai.com/qr-code-scanner</code>, the site is <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>You do not know the site.</strong> Do not open the link, above all if a stranger sent you the picture.</li>
+<li><strong>The address is very short.</strong> It often leads to another site. Ask the sender which one.</li>
+<li><strong>The code is for a Wi-Fi network.</strong> It holds the name and the password as plain text. Share that picture only with your guests.</li>
+</ul>
+
+<h2 id="nothing">The scanner finds no code</h2>
+<ul>
+<li><strong>A side or a corner is missing.</strong> Take the screenshot again, with the whole code on the screen.</li>
+<li><strong>The picture is blurred.</strong> Ask for the original photo, or take a sharper one.</li>
+<li><strong>Something covers the code.</strong> A button, a sticker or a finger on one of the three large squares is enough. Take the picture without it.</li>
+</ul>
+<p>Still nothing? See <a href="/qr-code-not-scanning/">eight causes and what to change</a>, with photos.</p>
+
+<h2 id="tools">Make a code, or read them in your own tools</h2>
+<ul>
+<li>Make a code that opens your page: <a href="https://qrcode-ai.com/en-US/qr-code-generator">QR code generator</a></li>
+<li>Make one for a product or a shelf: <a href="https://qrcode-ai.com/en-US/barcode-generator">barcode generator</a></li>
+<li>Read codes in the tools you use: <a href="https://qrcode-ai.com/en-US/qr-code-scanner/integrations">QR code guides</a> and <a href="https://qrcode-ai.com/en-US/barcode-scanner/integrations">barcode guides</a></li>
+<li>Read image files from a script: <a href="/install/">install the scanner</a></li>
+</ul>
+<p>These pages belong to <a href="https://qrcode-ai.com/en-US">QR Code AI</a>. The <a href="/support/">help page</a> lists the image formats and explains the error messages.</p>

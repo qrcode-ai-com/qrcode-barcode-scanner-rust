@@ -56,6 +56,14 @@
         "scan_covered": {
           "src": "/assets/covered.webp",
           "alt": "A parcel label shown twice: tape covers a corner of the QR code, then the corner is free and the code is outlined."
+        },
+        "photo_cut": {
+          "src": "/assets/cut.webp",
+          "alt": "A concert poster shown twice: close up with one side of the QR code cut off, then the whole poster with the small code outlined."
+        },
+        "photo_several": {
+          "src": "/assets/market.webp",
+          "alt": "A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt."
         }
       }
     },
@@ -5087,6 +5095,14 @@
       "description": "QR code not scanning, or phone reading nothing? Four tests find the cause, then eight fixes with photos show you what to change. For barcodes too."
     },
     {
+      "source": "pages/photo.html",
+      "path": "scan-qr-code-from-photo/index.html",
+      "url": "/scan-qr-code-from-photo/",
+      "group": "photo",
+      "title": "Scan a QR code from a photo or screenshot",
+      "description": "Scan a QR code from a photo, a screenshot or your own phone screen, on iPhone, Android or a computer. See what our test of 16 photos says about cropping."
+    },
+    {
       "source": "pages/fr/support.html",
       "path": "fr/aide-lire-qr-code/index.html",
       "url": "/fr/aide-lire-qr-code/",
@@ -5899,6 +5915,52 @@
       "description": "See what the QR Code AI scanner reads, stores and sends in each integration: browser extension, Canva, Adobe Express, Photoshop, VS Code and more."
     }
   ],
+  "not_translated": {
+    "photo": [
+      "af",
+      "id",
+      "ms",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "es",
+      "es-MX",
+      "fr",
+      "fr-CA",
+      "is",
+      "it",
+      "lt",
+      "hu",
+      "nl",
+      "nb",
+      "pl",
+      "pt-BR",
+      "pt-PT",
+      "ro",
+      "sk",
+      "sl",
+      "sr",
+      "fi",
+      "sv",
+      "vi",
+      "tr",
+      "el",
+      "bg",
+      "ru",
+      "uk",
+      "he",
+      "ar",
+      "hi",
+      "ta",
+      "th",
+      "ko",
+      "ja",
+      "zh-CN",
+      "zh-TW",
+      "zh-HK"
+    ]
+  },
   "not_found": {
     "source": "pages/404.html",
     "path": "404.html",
@@ -8608,6 +8670,9 @@
     "assets/covered.webp": {
       "from": "docs/assets/scan-problems/en/covered.webp"
     },
+    "assets/cut.webp": {
+      "from": "docs/assets/scan-from-photo/en/cut.webp"
+    },
     "assets/af/moved.webp": {
       "from": "docs/assets/scan-problems/af/moved.webp"
     },
@@ -9159,6 +9224,8 @@
     "https://canva.link/hrpkf9vctfhyusk": "English film, 24 seconds, opened without an account on 23 December 2026",
     "https://canva.link/51wfy182aocbd8v": "French film, 24 seconds, opened without an account on 23 December 2026",
     "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg": "The photo of a parcel to scan, read on 23 December 2026: a QR code and a Code 128 barcode",
+    "https://www.android.com/intl/en_uk/articles/how-do-you-scan-qr-codes-on-android/": "Android's page on Circle to Search, read on 25 December 2026: the steps for a QR code on the screen, and how to turn it on",
+    "https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool": "Microsoft's page on the Snipping Tool, read on 25 December 2026: it finds a QR code in a screenshot and gives its link",
     "https://qrcode-ai.com/en-US/qr-code-scanner": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/en-US/barcode-scanner": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/en-US/qr-code-generator": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
