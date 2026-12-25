@@ -325,8 +325,11 @@ fn decode_all(
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     hints.TryHarder = hints.TryHarder.or(Some(true));
     let mut image = bitmap(luma)?;
-    let mut reader = super::multi_reader::FormatReader::default();
-    super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop, reach)
+    let mut reader = super::multi_reader::FormatReader::within(reach);
+    let reads =
+        super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop, reach);
+    reach.count(reader.panics());
+    reads
 }
 
 fn decode_expanded(

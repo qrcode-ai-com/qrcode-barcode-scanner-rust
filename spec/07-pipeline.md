@@ -91,8 +91,15 @@ Normative properties:
    one past its deadline no other once the attempt has read a fixed number of
    pixels (02-profiles.md § Budget semantics) — one reading is not
    interruptible; inputs are size-capped instead.
-4. **Engines are panic-isolated** — a third-party decoder panic increments
-   `trace.engine_panics` and the ladder continues.
+4. **Engines are panic-isolated, and each reader inside one** — a panic of
+   a third-party decoder increments `trace.engine_panics` and loses what
+   that reader was reading in that image, or that region of it: the other
+   readers still run, their reads stand and the ladder continues. The
+   linear readers share their rows, so where one of them panics the image is
+   read again one linear format at a time, each asked of the budget and of
+   the cancellation first, and each panic met there counts. All of it needs
+   panics that unwind: in a build whose panics abort, WebAssembly among
+   them, a reader that panics ends the scan, and none of this applies.
 5. **Photometric polarity travels with geometry** — a grid decoded on an
    INVERTED attempt is sampled/scored in that polarity and reports
    `meta.inverted: true`.
@@ -298,12 +305,8 @@ Normative properties:
    passes.
 8. **What reads no QR-family symbol is left out where nothing else can be
    read.** Two rules, both exact for the QR family: every QR-family read the
-   whole pass makes, the attempt makes too, and no other, but in one case
-   that only gains reads. The general pass and the DataBar Expanded reader's
-   own pass run under one panic guard, so where that reader panics on an
-   attempt the whole pass discards every `rxing` read of it, QR-family reads
-   included; with its pass left out, those reads stand. No set showed such
-   a panic.
+   whole pass makes, the attempt makes too, and no other. A reader left out
+   takes its panics with it and no read (property 4).
    - *A node of one value is not read.* The recursion of the `rxing` pass
      (the root image, and each crop a read opens around it) reads nothing
      and opens nothing at a node whose pixels all have one value. Each crop
@@ -359,10 +362,7 @@ Normative properties:
    left-out part would have made are not counted in
    `trace.stages[].detections_found`, nor its panics in
    `trace.engine_panics`, nor its reads towards `trace.saturation.reads`,
-   and `trace.stages[].ms` and `trace.total_ms` are shorter. Where the
-   DataBar Expanded reader would have panicked, the `rxing` reads its panic
-   discarded stand: a detection's `engines` can list `rxing`, and a grid
-   `rqrr` only located or refused there can be read in that attempt. Under
+   and `trace.stages[].ms` and `trace.total_ms` are shorter. Under
    a time budget the time saved can let later attempts and stages run, so
    `trace.stages`, `trace.stages[].transforms_tried`,
    `trace.budget_exhausted` and the detections can differ, as with any

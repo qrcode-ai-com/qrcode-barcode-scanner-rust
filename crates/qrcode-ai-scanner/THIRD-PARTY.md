@@ -40,7 +40,7 @@ remove the acceptance guards merely to improve recall.
 
 `src/engine/multi_reader.rs` derives from `src/multi/generic_multiple_barcode_reader.rs`
 and `src/multi_use_multi_format_reader.rs`. It keeps the upstream recursion
-around each symbol found, with five local modifications documented at the top
+around each symbol found, with nine local modifications documented at the top
 of the file:
 
 1. one fixed reader dispatch order, so a restricted pass reads, and crops,
@@ -53,7 +53,12 @@ of the file:
    a symbol from another crop's rows;
 5. duplicates decided by kind of symbol and by pixels, not by point count:
    two equal linear reads are one only when the image proves them the same
-   physical symbol, so equal printed copies are no longer collapsed.
+   physical symbol, so equal printed copies are no longer collapsed;
+6. the walk can end at the first read its caller accepts;
+7. a region whose pixels all have one value is not read;
+8. the scan can end the walk between two regions: once it is cancelled, or
+   past its deadline once a fixed number of pixels is read;
+9. a reader that panics loses its own read, and no other one's.
 
 Remove this local copy when an upstream release preserves equal linear copies
 and stable reads through the scanner's adapter and its occurrence tests.

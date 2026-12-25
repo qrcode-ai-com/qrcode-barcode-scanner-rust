@@ -38,8 +38,10 @@ published (`qrcode-ai-scanner-node`, `qrcode-ai-scanner-wasm`,
    flagged, never partial. No RNG anywhere (rxing's PDF417 decoder breaks
    its ties in randomized order: the one dependency exception).
 3. **Sync by design**: async belongs to the bindings.
-4. **Engine-isolated**: third-party decoder panics are caught at the engine
-   boundary (`catch_unwind`), counted in the trace, never propagated.
+4. **Engine-isolated**: third-party decoder panics are caught around each
+   reader (`catch_unwind`), counted in the trace, never propagated; the other
+   readers keep what they read. A build whose panics abort, WebAssembly
+   among them, ends there instead.
 5. **Raw bytes are the truth**: for the QR family `DecodedContent.raw`
    carries the original payload bytes (designators excluded, never an
    engine's text); other symbologies carry their decoding engine's reading

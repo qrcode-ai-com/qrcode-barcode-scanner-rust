@@ -59,9 +59,7 @@ grids `rqrr` just measured, each grown by one of its modules) has one value,
 the passes that read no QR code are skipped: the completion for the other
 symbologies after a pyramid read, and the DataBar Expanded reader's own
 pass. The pass that reads the QR codes always runs every reader, so every QR
-code is read as it would be without the skip, and where the skipped DataBar
-Expanded pass would have failed and discarded the reads of that attempt,
-they are now kept. A symbol of another family drawn inside a QR code, or
+code is read as it would be without the skip. A symbol of another family drawn inside a QR code, or
 less than one module from its edge, can be missed when only a skipped pass
 would have read it.
 

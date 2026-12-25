@@ -20,6 +20,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   sheet of 361 QR Codes; 6 of the 16, on a sheet of 36 EAN-13. A scan
   without a budget gives what it gave.
 
+### Fixed
+
+- **A reader that fails no longer hides the codes of the others.** When the
+  reader of one symbology fails on a picture, what the other readers found
+  there is kept. The failure is counted in `trace.engine_panics`, as before.
+
 ## 0.14.2 — 2026-12-24
 
 ### Changed
