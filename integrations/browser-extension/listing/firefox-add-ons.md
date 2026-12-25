@@ -1,8 +1,8 @@
 # Firefox Add-ons · QR Code & Barcode Scanner 0.1.10
 
 How to update the public add-on,
-<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 24 December 2026 it shows
-version 0.1.9 in 44 languages; version 0.1.10 brings the scanner engine 0.14.2. No workflow in this
+<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 25 December 2026 it shows
+version 0.1.10, on the scanner engine 0.14.2, in 44 languages. No workflow in this
 repository uploads to Firefox Add-ons: the account, the API key, the upload and the submission are
 the publisher's.
 

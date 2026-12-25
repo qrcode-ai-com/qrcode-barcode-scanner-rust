@@ -11,16 +11,16 @@ to create: both open the notebook from a tag of this repository.
 2. Cut the tag on that commit at once: until it exists, the buttons open nothing. Only the owner creates a `demos-v*` tag.
 
    ```sh
-   git fetch origin && git tag -a demos-v0.14.2 origin/main -m 'Colourful examples on engine 0.14.2'
-   git push origin demos-v0.14.2
+   git fetch origin && git tag -a demos-v0.14.2-r2 origin/main -m 'Examples on engine 0.14.2, with a light Binder session'
+   git push origin demos-v0.14.2-r2
    ```
 
 3. Open both addresses once, before a visitor does.
 
 | Host | Address |
 | --- | --- |
-| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2/examples/notebooks/scan-images.ipynb` |
-| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
+| Google Colab | `https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2-r2/examples/notebooks/scan-images.ipynb` |
+| Binder | `https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb` |
 
 ## Rebuild the notebook of each language
 
@@ -53,7 +53,7 @@ name of a `manylinux` wheel.
 ## Check that Binder is public
 
 ```sh
-curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2'
+curl -s -o /dev/null -w '%{http_code}\n' 'https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2'
 ```
 
 `200` means that the launch page opens. Then open the address in a private window, wait for
@@ -67,17 +67,21 @@ other people included: https://github.com/jupyterhub/mybinder.org-deploy/issues/
 behind it worked: `https://2i2c.mybinder.org/v2/gh/...`, with the same path, answered `200`. If the
 public address answers `403` again, do not record this destination as verified until it opens.
 
+## What a Binder session holds
+
+`binder/.dockerignore` leaves everything out of the session but the requirements, the notebooks and the
+license: 6 MB. The notebooks fetch their pictures from this repository's address, and the package comes
+from PyPI. Without that file Binder copies the whole repository and its history to its builder. That was
+more than 1 GB on 25 December 2026, and the build of `demos-v0.14.2` ended there on every host, with no
+message but `failed`. `scripts/check-demo-notebook.py context` refuses a session of more than 20 MB.
+
 ## How long a Binder launch takes
 
-Measured on 21 December 2026 on the host `2i2c.mybinder.org`, from the click to a running server:
+Measured on 25 December 2026 on `mybinder.org`, from the click to a running server:
 
 | Launch | Time |
 | --- | --- |
-| A tag this host built before, machine without its image | 55 seconds |
-| The same tag again on the same machine | 12 seconds |
-| A commit this host never built | 108 seconds |
+| A commit no host had built | 78 seconds, of which 49 for the build |
+| The same commit, on another host | 35 seconds |
 
-The last one spends 22 seconds on the clone of this repository, which holds about 300 MB of history,
-and 45 seconds on storing the image layer that carries the clone. The Python environment and the
-package came from the cache of the host. A small repository that holds only the examples would
-avoid most of those 67 seconds.
+A session on the second one ran the notebook from top to bottom: each cell gave what the notebook stores.

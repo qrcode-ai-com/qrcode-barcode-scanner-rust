@@ -136,7 +136,7 @@ supports:
 | MCP stdio adapter | [`@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2) | `npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2` |
 | Portable skill | [`qrcode-barcode-scanner@0.2.10`](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | `clawhub install qrcode-barcode-scanner --version 0.2.10` |
 | OpenClaw plugin bundle | [`@qrcode-ai-com/qrcode-barcode-scanner@0.2.10`](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.10` |
-| Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.1`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
+| Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.2`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
 MCP adapter 0.4.2 passed fresh public npm installations on **Linux x64 with
 Node.js 22 and 24** in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703349970) on 25 December 2026,
@@ -171,11 +171,11 @@ its exact adapter dependency (MCP 0.4.0) through explicit setup. The adapter, sk
 bundle are versioned separately from the engine; adapter patch releases need
 not change the other integration versions.
 
-The [Official MCP Registry lists adapter 0.4.1](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
+The [Official MCP Registry lists adapter 0.4.2](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
 under `io.github.qrcode-ai-com/qrcode-barcode-scanner`, as its latest version. Its entry points to the
-npm package at 0.4.1. Its separate publication completed in
-[run 51273827498](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51273827498) on 23 December 2026, and on that day its exact-version and
-latest records both named npm 0.4.1 over stdio and matched the `server.json` of `agents-v0.4.1`. Each additional client or catalogue has its own acceptance checks.
+npm package at 0.4.2. Its separate publication completed in
+[run 51795904177](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51795904177) on 25 December 2026, and on that day its exact-version and
+latest records both named npm 0.4.2 over stdio and matched the `server.json` of `agents-v0.4.2`. Each additional client or catalogue has its own acceptance checks.
 
 <details>
 <summary><strong>Earlier versions and the checks each one passed</strong></summary>
@@ -255,6 +255,7 @@ bundle 0.2.1 installs MCP 0.3.2 and bundle 0.2.0 installs MCP 0.2.0.
 
 **Official MCP Registry.**
 
+The entry for 0.4.1 was published in [run 51273827498](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51273827498) on 23 December 2026.
 The entry for 0.3.7 was published in
 [run 48722715838](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48722715838) on 11 December 2026, and on that day its exact-version and
 latest records both named npm 0.3.7 over stdio and matched the `server.json` of `agents-v0.3.7`. The

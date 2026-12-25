@@ -20,7 +20,7 @@ For a handful of labels in front of you, a phone is enough: the free [QR code sc
 ## Status
 
 [Run QR Code & Barcode Scanner on Apify](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner).
-Build 0.1.3, public since 23 December 2026, runs engine 0.14.1. Build 0.1.2, on engine 0.14.0,
+Build 0.1.4, public since 25 December 2026, runs engine 0.14.2. Build 0.1.2, on engine 0.14.0,
 was tested on 21 December 2026: Fast, Frame and Full each returned three rows and five codes on Apify. The Orbit URL and its private upload each returned a QR link and
 a Code 128 value. The Miro URL returned the mobile app link. See [STORE.md](STORE.md)
 for examples and [LISTING.md](LISTING.md) for the release checklist.

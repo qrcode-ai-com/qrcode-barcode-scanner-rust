@@ -18,14 +18,14 @@ code128 STOCK-4827
 
 The next cells draw a line around five codes of one picture, scan your own image, and show what a picture without a code gives.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2/examples/notebooks/scan-images.ipynb) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2-r2/examples/notebooks/scan-images.ipynb) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb)
 
 - **[Google Colab](https://colab.research.google.com/)** shows the notebook to everyone and runs it for a signed-in Google account: choose **Runtime › Run all**. Colab warns that Google did not write the notebook. It installs the package, downloads the sample and scans it, and reads no Drive file.
 - **[Binder](https://mybinder.org/)** runs it without an account, on a free public service. The first launch prepares the session and can take a few minutes. A session ends after about ten minutes without activity.
 
 The notebook also speaks six other languages, each with photographs of its own. On Google Colab: [Français](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.fr.ipynb) · [Deutsch](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.de.ipynb) · [Español](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.es.ipynb) · [Português (Brasil)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.pt-BR.ipynb) · [Italiano](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.it.ipynb) · [日本語](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb).
 
-The buttons open the fixed tag `demos-v0.14.2`, whose notebook installs 0.14.2.
+The buttons open the fixed tag `demos-v0.14.2-r2`, whose notebook installs 0.14.2.
 
 The images are read on the machine that runs the notebook: Google's or Binder's when you use a button, yours when you run it at home. The notebook stores the results of one run, so you can read them before you run anything.
 

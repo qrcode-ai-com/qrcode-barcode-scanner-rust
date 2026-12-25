@@ -46,6 +46,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   picture with transparency use BT.601 weights, an opaque picture file uses BT.709
   weights, so the report of pixels you decoded yourself can differ from the report
   of the file. The specification named BT.601 for both. No code changed.
+- **The notebook opens on Binder again.** Binder copied the whole repository to its
+  builder, more than 1 GB, and gave up without a message. A session now holds the
+  notebooks alone, 6 MB, and is ready in 35 to 78 seconds. The links open the tag
+  `demos-v0.14.2-r2`, and a check keeps the session small.
 - **The notebooks try a download again.** A sample picture that a busy server
   refuses is asked a second and a third time, in the eight notebooks.
 - **The first commands of each page work in an empty folder.** The pages of Rust,
