@@ -20,22 +20,22 @@
 <h2 id="whole">碼細一點沒問題，缺了一邊就不行</h2>
 <figure class="sample">
 <img {{photo_cut}} loading="lazy">
-<figcaption><p>同一張海報，放了兩次。近鏡的一張，碼缺了一邊，我們的掃描器甚麼都找不到。整張海報的相片中，碼雖然細小，掃描器仍然讀得到。</p></figcaption>
+<figcaption><p>同一張海報，放了兩次。近鏡的一張，碼缺了一邊，我們的掃描器甚麼都找不到。整張海報的圖片中，碼雖然細小，掃描器仍然讀得到。</p></figcaption>
 </figure>
-<p>我們選了 16 張二維碼相片，每次只改一個地方，再重新掃描。以下是掃描器仍然讀得到的數目：</p>
+<p>我們選了自己的 16 張二維碼示例圖片，每次只改一個地方，再重新掃描。以下是掃描器仍然讀得到的數目：</p>
 <ul>
-<li><strong>把相片縮小，直至碼只有 50 像素闊：</strong>16 張中有 15 張</li>
+<li><strong>把圖片縮小，直至碼只有 50 像素闊：</strong>16 張中有 15 張</li>
 <li><strong>貼着碼的邊緣裁剪：</strong>16 張中有 16 張</li>
 <li><strong>碼的其中一邊缺了十分之一：</strong>16 張中有 0 張</li>
-<li><strong>相片上下倒轉：</strong>16 張中有 16 張</li>
-<li><strong>相片 800 像素闊，以低質素儲存：</strong>16 張中有 16 張</li>
+<li><strong>圖片上下倒轉：</strong>16 張中有 16 張</li>
+<li><strong>圖片 800 像素闊，以低質素儲存：</strong>16 張中有 16 張</li>
 </ul>
-<p>所以，貼着碼的邊緣裁剪並沒有好處，反而可能令碼讀取不到。如果缺了一邊，請對方傳來整張圖片。以上結果來自我們的掃描器 0.14.2 版，沒有時間限制；您手機的功能可能有不同結果。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">相片和測試結果</a>（英文）全部公開。</p>
+<p>所以，貼着碼的邊緣裁剪並沒有好處，反而可能令碼讀取不到。如果缺了一邊，請對方傳來整張圖片。以上結果來自我們的掃描器 0.14.2 版，沒有時間限制；您手機的功能可能有不同結果。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">圖片和測試結果</a>（英文）全部公開。</p>
 
 <h2 id="several">一張圖片有多個碼</h2>
 <figure class="sample">
 <img {{photo_several}} loading="lazy">
-<figcaption><p>我們的掃描器在這張相片中讀到五個碼：一個二維碼、兩個條碼、一個 Data Matrix 和一個 Aztec 碼。</p></figcaption>
+<figcaption><p>我們的掃描器在這張圖片中讀到五個碼：一個二維碼、兩個條碼、一個 Data Matrix 和一個 Aztec 碼。</p></figcaption>
 </figure>
 <p>包裹、收據或貨架標籤上，有時同時有二維碼和條碼。掃描器會逐一列出每個碼，並顯示準確的文字。如果要找產品編號，可以<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">在網上掃描條碼</a>，或者用<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">可以讀取條碼的 App</a>。</p>
 
@@ -53,7 +53,7 @@
 <li><strong>圖片模糊。</strong>請對方傳來原本的相片，或者重新拍一張清晰的。</li>
 <li><strong>有東西遮住了碼。</strong>三個大方格之中，只要有一個被按鈕、貼紙或手指遮住，就可能讀取不到。移開遮住碼的東西，再拍一次。</li>
 </ul>
-<p>仍然不行？請看<a href="/zh-hk/qr-code-not-scanning/">八個原因和解決方法</a>，附有相片。</p>
+<p>仍然不行？請看<a href="/zh-hk/qr-code-not-scanning/">八個原因和解決方法</a>，附有圖片。</p>
 
 <h2 id="tools">製作二維碼，或在您的工具中讀碼</h2>
 <ul>

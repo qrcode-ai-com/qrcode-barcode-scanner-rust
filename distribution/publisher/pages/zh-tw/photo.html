@@ -20,22 +20,22 @@
 <h2 id="whole">碼小沒關係，少一邊就不行</h2>
 <figure class="sample">
 <img {{photo_cut}} loading="lazy">
-<figcaption><p>同一張海報，放了兩次。近拍的那張，碼少了一邊，我們的掃描器什麼都找不到。整張海報入鏡的那張，碼雖然小，掃描器還是讀得到。</p></figcaption>
+<figcaption><p>同一張海報，放了兩次。近看的那張，碼少了一邊，我們的掃描器什麼都找不到。看得到整張海報的那張，碼雖然小，掃描器還是讀得到。</p></figcaption>
 </figure>
-<p>我們拿 16 張 QR Code 照片，每次只改一個地方，再重新掃描。下面是掃描器還讀得到的張數：</p>
+<p>我們拿自己的 16 張 QR Code 範例圖片，每次只改一個地方，再重新掃描。下面是掃描器還讀得到的張數：</p>
 <ul>
-<li><strong>把照片縮小，直到碼只有 50 像素寬：</strong>16 張讀到 15 張</li>
+<li><strong>把圖片縮小，直到碼只有 50 像素寬：</strong>16 張讀到 15 張</li>
 <li><strong>貼著碼的邊緣裁切：</strong>16 張讀到 16 張</li>
 <li><strong>碼的一邊少了十分之一：</strong>16 張讀到 0 張</li>
-<li><strong>照片上下顛倒：</strong>16 張讀到 16 張</li>
-<li><strong>照片 800 像素寬，用低畫質儲存：</strong>16 張讀到 16 張</li>
+<li><strong>圖片上下顛倒：</strong>16 張讀到 16 張</li>
+<li><strong>圖片 800 像素寬，用低畫質儲存：</strong>16 張讀到 16 張</li>
 </ul>
-<p>所以，貼著碼的邊緣裁切沒有好處，還可能讓碼讀不出來。如果少了一邊，請對方傳整張圖片給您。這些結果來自我們的掃描器 0.14.2 版，沒有時間限制；您手機內建的功能，結果可能不一樣。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">照片和測試結果</a>（英文）都是公開的。</p>
+<p>所以，貼著碼的邊緣裁切沒有好處，還可能讓碼讀不出來。如果少了一邊，請對方傳整張圖片給您。這些結果來自我們的掃描器 0.14.2 版，沒有時間限制；您手機內建的功能，結果可能不一樣。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">圖片和測試結果</a>（英文）都是公開的。</p>
 
 <h2 id="several">一張圖片裡有好幾個碼</h2>
 <figure class="sample">
 <img {{photo_several}} loading="lazy">
-<figcaption><p>我們的掃描器在這張照片裡讀到五個碼：一個 QR Code、兩個條碼、一個 Data Matrix 和一個 Aztec 碼。</p></figcaption>
+<figcaption><p>我們的掃描器在這張圖片裡讀到五個碼：一個 QR Code、兩個條碼、一個 Data Matrix 和一個 Aztec 碼。</p></figcaption>
 </figure>
 <p>電子發票證明聯上就同時有條碼和兩個 QR Code，包裹和貨架標籤也可能兩種都有。掃描器會把每個碼一一列出，並附上正確的文字。想查商品編號，可以<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">線上掃描條碼</a>，或是用<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">能讀條碼的 App</a>。</p>
 
@@ -53,7 +53,7 @@
 <li><strong>圖片模糊。</strong>請對方傳原始照片，或是重新拍一張清楚的。</li>
 <li><strong>有東西遮住了碼。</strong>三個大方塊裡，只要有一個被按鈕、貼紙或手指遮住，就可能讀不到。把遮住的東西移開，再拍一次。</li>
 </ul>
-<p>還是不行？請看<a href="/zh-tw/qr-code-not-scanning/">八個原因與解決方法</a>，都附上照片。</p>
+<p>還是不行？請看<a href="/zh-tw/qr-code-not-scanning/">八個原因與解決方法</a>，都附上圖片。</p>
 
 <h2 id="tools">製作 QR Code，或在自己的工具裡讀碼</h2>
 <ul>

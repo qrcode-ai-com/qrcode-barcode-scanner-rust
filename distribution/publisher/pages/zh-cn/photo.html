@@ -20,22 +20,22 @@
 <h2 id="whole">码小没关系，缺一边就不行</h2>
 <figure class="sample">
 <img {{photo_cut}} loading="lazy">
-<figcaption><p>同一张海报，放了两次。近拍的那张，码缺了一边，我们的扫描器什么也找不到。完整的那张，码虽然小，扫描器却能读出来。</p></figcaption>
+<figcaption><p>同一张海报，放了两次。近看的那张，码缺了一边，我们的扫描器什么也找不到。完整的那张，码虽然小，扫描器却能读出来。</p></figcaption>
 </figure>
-<p>我们拿 16 张二维码照片，每次只改一个地方，再重新扫描。下面是扫描器仍然能读出的张数：</p>
+<p>我们拿自己的 16 张二维码示例图片，每次只改一个地方，再重新扫描。下面是扫描器仍然能读出的张数：</p>
 <ul>
-<li><strong>把照片缩小，直到码只有 50 像素宽：</strong>16 张中读出 15 张</li>
+<li><strong>把图片缩小，直到码只有 50 像素宽：</strong>16 张中读出 15 张</li>
 <li><strong>紧贴着码的边缘裁剪：</strong>16 张中读出 16 张</li>
 <li><strong>码的一边缺了十分之一：</strong>16 张中读出 0 张</li>
-<li><strong>照片上下颠倒：</strong>16 张中读出 16 张</li>
-<li><strong>照片宽 800 像素，用低画质保存：</strong>16 张中读出 16 张</li>
+<li><strong>图片上下颠倒：</strong>16 张中读出 16 张</li>
+<li><strong>图片宽 800 像素，用低画质保存：</strong>16 张中读出 16 张</li>
 </ul>
-<p>所以，紧贴着码裁剪没有任何好处，反而可能让码读不出来。如果缺了一边，请对方发完整的图片。这些结果来自我们的扫描器 0.14.2 版，不限识别时间；手机自带的功能，结果可能不同。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">照片和测试结果</a>（英文）都是公开的。</p>
+<p>所以，紧贴着码裁剪没有任何好处，反而可能让码读不出来。如果缺了一边，请对方发完整的图片。这些结果来自我们的扫描器 0.14.2 版，不限识别时间；手机自带的功能，结果可能不同。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">图片和测试结果</a>（英文）都是公开的。</p>
 
 <h2 id="several">一张图片里有好几个码</h2>
 <figure class="sample">
 <img {{photo_several}} loading="lazy">
-<figcaption><p>我们的扫描器从这张照片中读出五个码：一个二维码、两个条形码、一个 Data Matrix 和一个 Aztec 码。</p></figcaption>
+<figcaption><p>我们的扫描器从这张图片中读出五个码：一个二维码、两个条形码、一个 Data Matrix 和一个 Aztec 码。</p></figcaption>
 </figure>
 <p>包裹、小票或货架标签上，有时既有二维码，又有条形码。扫描器会把找到的码逐个列出来，并附上准确的文本。要查商品编号，可以<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi">在线扫描条形码</a>，或者用<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app">能识别条形码的应用</a>。</p>
 
@@ -53,7 +53,7 @@
 <li><strong>图片模糊。</strong>向对方要原图，或者重新拍一张清晰的。</li>
 <li><strong>有东西挡住了码。</strong>三个大方块里，只要有一个被按钮、贴纸或手指挡住，就可能读不出来。把遮挡的东西移开，再截一次或拍一次。</li>
 </ul>
-<p>还是不行？看看<a href="/zh-cn/qr-code-not-scanning/">八个原因和解决方法</a>，都配有照片。</p>
+<p>还是不行？看看<a href="/zh-cn/qr-code-not-scanning/">八个原因和解决方法</a>，都配有图片。</p>
 
 <h2 id="tools">制作二维码，或者在自己的工具里读码</h2>
 <ul>

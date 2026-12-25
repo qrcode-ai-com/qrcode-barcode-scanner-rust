@@ -20,22 +20,22 @@
 <h2 id="whole">Mały kod wystarczy, ucięty już nie</h2>
 <figure class="sample">
 <img {{photo_cut}} loading="lazy">
-<figcaption><p>Ten sam plakat, dwa razy. Na zbliżeniu brakuje jednego boku kodu i nasz skaner nic nie znajduje. Na całym zdjęciu kod jest mały, a nasz skaner go odczytuje.</p></figcaption>
+<figcaption><p>Ten sam plakat, dwa razy. Na zbliżeniu brakuje jednego boku kodu i nasz skaner nic nie znajduje. Na całym obrazie kod jest mały, a nasz skaner go odczytuje.</p></figcaption>
 </figure>
-<p>Wzięliśmy 16 zdjęć kodów QR, za każdym razem zmienialiśmy jedną rzecz i skanowaliśmy je ponownie. Tyle z nich nasz skaner nadal odczytuje:</p>
+<p>Wzięliśmy 16 naszych przykładowych obrazów z kodami QR, za każdym razem zmienialiśmy jedną rzecz i skanowaliśmy je ponownie. Tyle z nich nasz skaner nadal odczytuje:</p>
 <ul>
-<li><strong>Zdjęcie zmniejszone tak, że kod ma 50 pikseli szerokości:</strong> 15 z 16</li>
-<li><strong>Zdjęcie przycięte równo z krawędziami kodu:</strong> 16 z 16</li>
+<li><strong>Obraz zmniejszony tak, że kod ma 50 pikseli szerokości:</strong> 15 z 16</li>
+<li><strong>Obraz przycięty równo z krawędziami kodu:</strong> 16 z 16</li>
 <li><strong>Kod bez jednej dziesiątej z jednego boku:</strong> 0 z 16</li>
-<li><strong>Zdjęcie do góry nogami:</strong> 16 z 16</li>
-<li><strong>Zdjęcie o szerokości 800 pikseli, zapisane w niskiej jakości:</strong> 16 z 16</li>
+<li><strong>Obraz do góry nogami:</strong> 16 z 16</li>
+<li><strong>Obraz o szerokości 800 pikseli, zapisany w niskiej jakości:</strong> 16 z 16</li>
 </ul>
-<p>Przycięcie tuż przy kodzie nic więc nie daje, a możesz przez nie stracić kod. Jeśli brakuje boku, poproś o cały obraz. To wyniki naszego skanera w wersji 0.14.2, bez limitu czasu: narzędzie w Twoim telefonie może dać inne. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Zdjęcia i ich wyniki</a> są dostępne dla każdego (po angielsku).</p>
+<p>Przycięcie tuż przy kodzie nic więc nie daje, a możesz przez nie stracić kod. Jeśli brakuje boku, poproś o cały obraz. To wyniki naszego skanera w wersji 0.14.2, bez limitu czasu: narzędzie w Twoim telefonie może dać inne. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Obrazy i ich wyniki</a> są dostępne dla każdego (po angielsku).</p>
 
 <h2 id="several">Kilka kodów na jednym obrazie</h2>
 <figure class="sample">
 <img {{photo_several}} loading="lazy">
-<figcaption><p>Nasz skaner odczytuje z tego zdjęcia pięć kodów: kod QR, dwa kody kreskowe, Data Matrix i kod Aztec.</p></figcaption>
+<figcaption><p>Nasz skaner odczytuje z tego obrazu pięć kodów: kod QR, dwa kody kreskowe, Data Matrix i kod Aztec.</p></figcaption>
 </figure>
 <p>Na paczce, paragonie albo etykiecie na półce mogą być i kod QR, i kod kreskowy. Skaner wypisuje każdy kod z jego dokładnym tekstem. Potrzebujesz numeru produktu? <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych">Zeskanuj kod kreskowy online</a> albo użyj <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app">aplikacji, która czyta kody kreskowe</a>.</p>
 
@@ -53,7 +53,7 @@
 <li><strong>Obraz jest rozmazany.</strong> Poproś o oryginalne zdjęcie albo zrób ostrzejsze.</li>
 <li><strong>Coś zasłania kod.</strong> Skaner nie odczyta kodu, gdy przycisk, naklejka albo palec zasłania jeden z trzech dużych kwadratów. Zrób obraz jeszcze raz, już bez tego.</li>
 </ul>
-<p>Dalej nic? Zobacz <a href="/pl/kod-qr-nie-dziala/">osiem przyczyn i co zmienić</a>, ze zdjęciami.</p>
+<p>Dalej nic? Zobacz <a href="/pl/kod-qr-nie-dziala/">osiem przyczyn i co zmienić</a>, z obrazami.</p>
 
 <h2 id="tools">Zrób kod albo odczytuj kody we własnych narzędziach</h2>
 <ul>

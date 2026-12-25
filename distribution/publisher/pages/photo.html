@@ -20,22 +20,22 @@
 <h2 id="whole">A small code is fine, a cut code is not</h2>
 <figure class="sample">
 <img {{photo_cut}} loading="lazy">
-<figcaption><p>The same poster, twice. In the close view, one side of the code is missing and our scanner finds nothing. In the whole photo the code is small, and our scanner reads it.</p></figcaption>
+<figcaption><p>The same poster, twice. In the close view, one side of the code is missing and our scanner finds nothing. In the whole picture the code is small, and our scanner reads it.</p></figcaption>
 </figure>
-<p>We used 16 photos of QR codes, changed one thing at a time and scanned them again. This is how many our scanner still reads:</p>
+<p>We used 16 of our sample pictures with QR codes, changed one thing at a time and scanned them again. This is how many our scanner still reads:</p>
 <ul>
-<li><strong>Photo reduced until the code is 50 pixels wide:</strong> 15 of 16</li>
-<li><strong>Photo cropped to the edges of the code:</strong> 16 of 16</li>
+<li><strong>Picture reduced until the code is 50 pixels wide:</strong> 15 of 16</li>
+<li><strong>Picture cropped to the edges of the code:</strong> 16 of 16</li>
 <li><strong>One tenth of the code missing on one side:</strong> 0 of 16</li>
-<li><strong>Photo upside down:</strong> 16 of 16</li>
-<li><strong>Photo 800 pixels wide, saved in low quality:</strong> 16 of 16</li>
+<li><strong>Picture upside down:</strong> 16 of 16</li>
+<li><strong>Picture 800 pixels wide, saved in low quality:</strong> 16 of 16</li>
 </ul>
-<p>So a tight crop gains nothing, and it can cost you the code. If a side is missing, ask for the whole picture. These results come from version 0.14.2 of our scanner with no time limit: the tool on your phone can give others. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">photos and their results</a> are public.</p>
+<p>So a tight crop gains nothing, and it can cost you the code. If a side is missing, ask for the whole picture. These results come from version 0.14.2 of our scanner with no time limit: the tool on your phone can give others. The <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">pictures and their results</a> are public.</p>
 
 <h2 id="several">Several codes in one picture</h2>
 <figure class="sample">
 <img {{photo_several}} loading="lazy">
-<figcaption><p>Our scanner reads five codes in this photo: a QR code, two barcodes, a Data Matrix and an Aztec code.</p></figcaption>
+<figcaption><p>Our scanner reads five codes in this picture: a QR code, two barcodes, a Data Matrix and an Aztec code.</p></figcaption>
 </figure>
 <p>A parcel, a receipt or a shelf label can hold both a QR code and a barcode. The scanner lists each code with its exact text. For the number of a product, <a href="https://qrcode-ai.com/en-US/barcode-scanner">scan the barcode online</a> or use <a href="https://qrcode-ai.com/en-US/barcode-scanner/app">the app that reads barcodes</a>.</p>
 
@@ -53,7 +53,7 @@
 <li><strong>The picture is blurred.</strong> Ask for the original photo, or take a sharper one.</li>
 <li><strong>Something covers the code.</strong> The scanner fails as soon as a button, a sticker or a finger covers one of the three large squares. Take the picture without it.</li>
 </ul>
-<p>Still nothing? See <a href="/qr-code-not-scanning/">eight causes and what to change</a>, with photos.</p>
+<p>Still nothing? See <a href="/qr-code-not-scanning/">eight causes and what to change</a>, with pictures.</p>
 
 <h2 id="tools">Make a code, or read them in your own tools</h2>
 <ul>

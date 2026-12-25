@@ -561,7 +561,7 @@
         },
         "photo_cut": {
           "src": "/assets/cs/cut.webp",
-          "alt": "Stejný plakát na koncert dvakrát: záběr zblízka, kde má QR kód uříznutou jednu stranu, a celý plakát s orámovaným malým kódem."
+          "alt": "Stejný plakát na koncert dvakrát: obrázek zblízka, kde má QR kód uříznutou jednu stranu, a celý plakát s orámovaným malým kódem."
         },
         "photo_several": {
           "src": "/assets/cs/market.webp",
@@ -2061,7 +2061,7 @@
         },
         "photo_cut": {
           "src": "/assets/sk/cut.webp",
-          "alt": "Ten istý plagát na koncert dvakrát: záber zblízka, na ktorom má QR kód odrezanú jednu stranu, a celý plagát s orámovaným malým kódom."
+          "alt": "Ten istý plagát na koncert dvakrát: obrázok zblízka, na ktorom má QR kód odrezanú jednu stranu, a celý plagát s orámovaným malým kódom."
         },
         "photo_several": {
           "src": "/assets/sk/market.webp",
@@ -2161,7 +2161,7 @@
         },
         "photo_cut": {
           "src": "/assets/sl/cut.webp",
-          "alt": "Isti koncertni plakat dvakrat: posnetek od blizu, na katerem je ena stranica QR kode odrezana, in cel plakat z okvirjem okoli majhne kode."
+          "alt": "Isti koncertni plakat dvakrat: slika od blizu, na kateri je ena stranica QR kode odrezana, in cel plakat z okvirjem okoli majhne kode."
         },
         "photo_several": {
           "src": "/assets/sl/market.webp",
@@ -2261,7 +2261,7 @@
         },
         "photo_cut": {
           "src": "/assets/sr/cut.webp",
-          "alt": "Isti plakat za koncert dva puta: snimak izbliza na kome je jedna strana QR koda odsečena, pa ceo plakat sa uokvirenim malim kodom."
+          "alt": "Isti plakat za koncert dva puta: slika izbliza na kojoj je jedna strana QR koda odsečena, pa ceo plakat sa uokvirenim malim kodom."
         },
         "photo_several": {
           "src": "/assets/sr/market.webp",
@@ -2562,7 +2562,7 @@
         },
         "photo_cut": {
           "src": "/assets/vi/cut.webp",
-          "alt": "Một tấm áp phích hòa nhạc xuất hiện hai lần: chụp gần thì một cạnh của mã QR bị cắt mất, chụp cả tấm thì mã nhỏ và được đóng khung."
+          "alt": "Một tấm áp phích hòa nhạc xuất hiện hai lần: nhìn gần thì một cạnh của mã QR bị cắt mất, nhìn cả tấm thì mã nhỏ và được đóng khung."
         },
         "photo_several": {
           "src": "/assets/vi/market.webp",
@@ -2762,7 +2762,7 @@
         },
         "photo_cut": {
           "src": "/assets/el/cut.webp",
-          "alt": "Η ίδια αφίσα συναυλίας δύο φορές: κοντινή λήψη όπου η μία πλευρά του QR code είναι κομμένη και ολόκληρη η αφίσα με πλαίσιο γύρω από τον μικρό κωδικό."
+          "alt": "Η ίδια αφίσα συναυλίας δύο φορές: κοντινή εικόνα όπου η μία πλευρά του QR code είναι κομμένη και ολόκληρη η αφίσα με πλαίσιο γύρω από τον μικρό κωδικό."
         },
         "photo_several": {
           "src": "/assets/el/market.webp",
@@ -2863,7 +2863,7 @@
         },
         "photo_cut": {
           "src": "/assets/bg/cut.webp",
-          "alt": "Един и същ концертен плакат два пъти: близък кадър, в който едната страна на QR кода е отрязана, и целият плакат с рамка около малкия код."
+          "alt": "Един и същ концертен плакат два пъти: изображение отблизо, на което едната страна на QR кода е отрязана, и целият плакат с рамка около малкия код."
         },
         "photo_several": {
           "src": "/assets/bg/market.webp",
@@ -3165,7 +3165,7 @@
         },
         "photo_cut": {
           "src": "/assets/he/cut.webp",
-          "alt": "כרזה של הופעה מוצגת פעמיים: צילום מקרוב שבו צד אחד של קוד ה-QR חתוך, ואחריו הכרזה כולה עם מסגרת סביב הקוד הקטן."
+          "alt": "כרזה של הופעה מוצגת פעמיים: תמונה מקרוב שבה צד אחד של קוד ה-QR חתוך, ואחריו הכרזה כולה עם מסגרת סביב הקוד הקטן."
         },
         "photo_several": {
           "src": "/assets/he/market.webp",
@@ -3266,7 +3266,7 @@
         },
         "photo_cut": {
           "src": "/assets/ar/cut.webp",
-          "alt": "ملصق حفلة موسيقية يظهر مرتين: لقطة قريبة قُصّ فيها أحد جوانب رمز QR، ثم الملصق كاملًا وحول الرمز الصغير إطار."
+          "alt": "ملصق حفلة موسيقية يظهر مرتين: صورة قريبة قُصّ فيها أحد جوانب رمز QR، ثم الملصق كاملًا وحول الرمز الصغير إطار."
         },
         "photo_several": {
           "src": "/assets/ar/market.webp",
@@ -3568,7 +3568,7 @@
         },
         "photo_cut": {
           "src": "/assets/th/cut.webp",
-          "alt": "โปสเตอร์คอนเสิร์ตใบเดียวกันสองครั้ง รูปแรกถ่ายใกล้จนคิวอาร์โค้ดขาดไปด้านหนึ่ง อีกรูปเห็นโปสเตอร์ทั้งใบและมีกรอบล้อมโค้ดเล็ก ๆ ไว้"
+          "alt": "โปสเตอร์คอนเสิร์ตใบเดียวกันสองครั้ง รูปแรกเป็นภาพระยะใกล้ คิวอาร์โค้ดขาดไปด้านหนึ่ง อีกรูปเห็นโปสเตอร์ทั้งใบและมีกรอบล้อมโค้ดเล็ก ๆ ไว้"
         },
         "photo_several": {
           "src": "/assets/th/market.webp",
@@ -3669,7 +3669,7 @@
         },
         "photo_cut": {
           "src": "/assets/ko/cut.webp",
-          "alt": "같은 콘서트 포스터가 두 번 나온다. 하나는 가까이서 찍어 QR코드의 한쪽이 잘렸고, 다른 하나는 포스터 전체가 보이며 작은 코드에 테두리가 표시되어 있다."
+          "alt": "같은 콘서트 포스터가 두 번 나온다. 하나는 가까이서 본 모습으로 QR코드의 한쪽이 잘렸고, 다른 하나는 포스터 전체가 보이며 작은 코드에 테두리가 표시되어 있다."
         },
         "photo_several": {
           "src": "/assets/ko/market.webp",
@@ -3728,7 +3728,7 @@
         },
         "photo_cut": {
           "src": "/assets/ja/cut.webp",
-          "alt": "同じコンサートのポスターを2枚並べた画像。1枚は近くから写したもので、QRコードの一辺が切れている。もう1枚はポスター全体で、小さなコードが枠で囲まれている。"
+          "alt": "同じコンサートのポスターを2枚並べた画像。1枚は近くから見たもので、QRコードの一辺が切れている。もう1枚はポスター全体で、小さなコードが枠で囲まれている。"
         },
         "photo_several": {
           "src": "/assets/ja/market.webp",
@@ -3829,7 +3829,7 @@
         },
         "photo_cut": {
           "src": "/assets/zh-cn/cut.webp",
-          "alt": "同一张演唱会海报出现两次：近拍的一张，二维码被裁掉了一边；另一张是完整的海报，小小的二维码用方框标出。"
+          "alt": "同一张演唱会海报出现两次：近看的一张，二维码被裁掉了一边；另一张是完整的海报，小小的二维码用方框标出。"
         },
         "photo_several": {
           "src": "/assets/zh-cn/market.webp",
@@ -3930,7 +3930,7 @@
         },
         "photo_cut": {
           "src": "/assets/zh-tw/cut.webp",
-          "alt": "同一張演唱會海報出現兩次：近拍的那張，QR Code 被裁掉一邊；另一張是整張海報，小小的 QR Code 用方框標示。"
+          "alt": "同一張演唱會海報出現兩次：近看的那張，QR Code 被裁掉一邊；另一張是整張海報，小小的 QR Code 用方框標示。"
         },
         "photo_several": {
           "src": "/assets/zh-tw/market.webp",
@@ -5436,7 +5436,7 @@
       "url": "/scan-qr-code-from-photo/",
       "group": "photo",
       "title": "Scan a QR code from a photo or screenshot",
-      "description": "Scan a QR code from a photo, a screenshot or your own phone screen, on iPhone, Android or a computer. See what our test of 16 photos says about cropping."
+      "description": "Scan a QR code from a photo, a screenshot or your own phone screen, on iPhone, Android or a computer. We tested cropping on 16 of our sample pictures."
     },
     {
       "source": "pages/fr/support.html",
@@ -5464,7 +5464,7 @@
       "group": "photo",
       "lang": "fr",
       "title": "Scanner un QR code depuis une photo : 3 étapes",
-      "description": "Scanner un QR code depuis une photo, une capture d’écran ou l’écran de son propre téléphone, sur iPhone, Android ou ordinateur. Avec nos essais sur 16 photos."
+      "description": "Scanner un QR code depuis une photo, une capture d’écran ou l’écran de son téléphone, sur iPhone, Android ou ordinateur. Avec un essai sur 16 images d’exemple."
     },
     {
       "source": "pages/de/support.html",
@@ -5492,7 +5492,7 @@
       "group": "photo",
       "lang": "de",
       "title": "QR-Code aus Foto oder Screenshot scannen",
-      "description": "QR-Code aus Foto, Screenshot oder vom eigenen Handy scannen: so geht es auf iPhone, Android und am Computer. Mit den Ergebnissen aus unserem Test mit 16 Fotos."
+      "description": "QR-Code aus Foto, Screenshot oder vom eigenen Handy scannen: so geht es auf iPhone, Android und am Computer. Mit unserem Test an 16 Beispielbildern."
     },
     {
       "source": "pages/es/support.html",
@@ -5520,7 +5520,7 @@
       "group": "photo",
       "lang": "es",
       "title": "Cómo leer un código QR de una foto o captura",
-      "description": "Cómo leer un código QR de una foto, una captura o la pantalla de tu propio móvil, en iPhone, Android u ordenador. Y lo que dice nuestra prueba con 16 fotos."
+      "description": "Cómo leer un código QR de una foto, una captura o la pantalla de tu propio móvil, en iPhone, Android u ordenador. Con nuestra prueba en 16 imágenes de ejemplo."
     },
     {
       "source": "pages/pt-br/support.html",
@@ -5548,7 +5548,7 @@
       "group": "photo",
       "lang": "pt-BR",
       "title": "Como ler QR Code de uma foto no próprio celular",
-      "description": "Como ler QR Code no próprio celular: por imagem, foto ou print, no iPhone, no Android ou no computador. Veja o que o nosso teste com 16 fotos mostrou."
+      "description": "Como ler QR Code no próprio celular: por imagem, foto ou print, no iPhone, no Android ou no computador. Veja o resultado do teste com 16 imagens de exemplo."
     },
     {
       "source": "pages/it/support.html",
@@ -5576,7 +5576,7 @@
       "group": "photo",
       "lang": "it",
       "title": "Leggere un QR code da una foto o uno screenshot",
-      "description": "Leggere un QR code da una foto, da uno screenshot o dallo schermo del proprio telefono, su iPhone, Android o computer. Con i risultati delle prove su 16 foto."
+      "description": "Leggere un QR code da una foto, da uno screenshot o dallo schermo del proprio telefono, su iPhone, Android o computer. Con prove su 16 immagini di esempio."
     },
     {
       "source": "pages/ja/support.html",
@@ -5604,7 +5604,7 @@
       "group": "photo",
       "lang": "ja",
       "title": "QRコードを画像から読み取る方法｜スクショも可",
-      "description": "QRコードを画像から読み取る方法です。写真やスクショ、自分のスマホ画面のコードを、iPhone、Android、パソコンで読み取れます。写真16枚で試した結果も載せています。"
+      "description": "QRコードを画像から読み取る方法です。写真やスクショ、自分のスマホ画面のコードを、iPhone、Android、パソコンで読み取れます。サンプル画像16枚の結果も載せています。"
     },
     {
       "source": "pages/id/support.html",
@@ -5632,7 +5632,7 @@
       "group": "photo",
       "lang": "id",
       "title": "Cara scan barcode di HP sendiri dari foto",
-      "description": "Cara scan barcode atau QR code di HP sendiri, dari galeri, foto, atau tangkapan layar, di iPhone, Android, dan komputer. Lihat hasil uji kami pada 16 foto."
+      "description": "Cara scan barcode atau QR code di HP sendiri, dari galeri, foto, atau tangkapan layar, di iPhone, Android, dan komputer. Dengan hasil uji pada 16 gambar contoh."
     },
     {
       "source": "pages/tr/support.html",
@@ -5660,7 +5660,7 @@
       "group": "photo",
       "lang": "tr",
       "title": "Galeriden veya fotoğraftan QR kod okutma",
-      "description": "Galeriden QR kod okutma: karekodu fotoğraftan ya da ekran görüntüsünden okuyun. iPhone, Android, bilgisayar. 16 fotoğrafla denedik: kırpmak gerekir mi?"
+      "description": "Galeriden QR kod okutma: karekodu fotoğraftan ya da ekran görüntüsünden okuyun. iPhone, Android, bilgisayar. 16 örnek görselle denedik: kırpmak gerekir mi?"
     },
     {
       "source": "pages/vi/support.html",
@@ -5688,7 +5688,7 @@
       "group": "photo",
       "lang": "vi",
       "title": "Quét mã QR từ ảnh có sẵn hoặc từ màn hình",
-      "description": "Quét mã QR từ ảnh, ảnh chụp màn hình hay ngay trên màn hình điện thoại của bạn, bằng iPhone, Android hoặc máy tính. Kèm kết quả thử trên 16 ảnh."
+      "description": "Quét mã QR từ ảnh, ảnh chụp màn hình hay ngay trên màn hình điện thoại của bạn, bằng iPhone, Android hoặc máy tính. Kèm kết quả thử trên 16 ảnh mẫu."
     },
     {
       "source": "pages/th/support.html",
@@ -5716,7 +5716,7 @@
       "group": "photo",
       "lang": "th",
       "title": "สแกน QR Code จากรูปในเครื่อง หรือภาพหน้าจอ",
-      "description": "สแกน QR Code จากรูปในเครื่อง ภาพหน้าจอ หรือหน้าจอโทรศัพท์ตัวเอง ทำได้ทั้งบน iPhone, Android และคอมพิวเตอร์ พร้อมผลทดสอบจากรูป 16 รูป ว่าตัดหรือย่อรูปแล้วยังอ่านโค้ดได้หรือไม่"
+      "description": "สแกน QR Code จากรูปในเครื่อง ภาพหน้าจอ หรือหน้าจอโทรศัพท์ตัวเอง ทำได้ทั้งบน iPhone, Android และคอมพิวเตอร์ พร้อมผลทดสอบจากรูปตัวอย่าง 16 รูป ว่าตัดหรือย่อรูปแล้วยังอ่านโค้ดได้หรือไม่"
     },
     {
       "source": "pages/ko/support.html",
@@ -5744,7 +5744,7 @@
       "group": "photo",
       "lang": "ko",
       "title": "QR코드 사진 인식: 캡처 화면도 스캔하는 방법",
-      "description": "QR코드 사진 인식 방법을 알려 드립니다. 사진, 캡처 이미지, 내 휴대폰 화면 속 QR코드를 iPhone, Android, 컴퓨터에서 스캔하세요. 사진 16장 시험 결과도 있습니다."
+      "description": "QR코드 사진 인식 방법을 알려 드립니다. 사진, 캡처 이미지, 내 휴대폰 화면 속 QR코드를 iPhone, Android, 컴퓨터에서 스캔하세요. 예시 이미지 16장 결과도 있습니다."
     },
     {
       "source": "pages/pl/support.html",
@@ -5772,7 +5772,7 @@
       "group": "photo",
       "lang": "pl",
       "title": "Jak zeskanować kod QR ze zdjęcia w telefonie",
-      "description": "Jak zeskanować kod QR ze zdjęcia, zrzutu ekranu albo z ekranu własnego telefonu: iPhone, Android, komputer. Test na 16 zdjęciach pokazuje, czy je przycinać."
+      "description": "Jak zeskanować kod QR ze zdjęcia, zrzutu ekranu albo z ekranu własnego telefonu: iPhone, Android, komputer. Z testem przycinania na 16 przykładowych obrazach."
     },
     {
       "source": "pages/nl/support.html",
@@ -5800,7 +5800,7 @@
       "group": "photo",
       "lang": "nl",
       "title": "QR-code scannen vanaf een foto of screenshot",
-      "description": "QR-code scannen vanaf een foto, een screenshot of het scherm van je eigen telefoon: op iPhone, Android en computer. Met de uitkomst van onze test met 16 foto’s."
+      "description": "QR-code scannen vanaf een foto, een screenshot of het scherm van je eigen telefoon: op iPhone, Android en computer. Met een test op 16 voorbeeldafbeeldingen."
     },
     {
       "source": "pages/ar/support.html",
@@ -5828,7 +5828,7 @@
       "group": "photo",
       "lang": "ar",
       "title": "كيفية مسح رمز QR من صورة على الهاتف نفسه",
-      "description": "امسح رمز QR أو الباركود من صورة أو لقطة شاشة أو من شاشة هاتفك نفسه، على iPhone أو Android أو الكمبيوتر. اختبرنا 16 صورة لنعرف هل يفيد قصّ الصورة."
+      "description": "امسح رمز QR أو الباركود من صورة أو لقطة شاشة أو من شاشة هاتفك نفسه، على iPhone أو Android أو الكمبيوتر. اختبرنا 16 صورة نموذجية لنعرف هل يفيد قصّ الصورة."
     },
     {
       "source": "pages/zh-tw/support.html",
@@ -5856,7 +5856,7 @@
       "group": "photo",
       "lang": "zh-TW",
       "title": "QR Code 圖片怎麼掃：照片、截圖用同一支手機就行",
-      "description": "QR Code 圖片怎麼掃？手機裡的照片、截圖，或是自己螢幕上的 QR Code，用 iPhone、Android 或電腦都能直接讀取。我們還拿 16 張照片做了測試，看看裁切有什麼影響。"
+      "description": "QR Code 圖片怎麼掃？手機裡的照片、截圖，或是自己螢幕上的 QR Code，用 iPhone、Android 或電腦都能直接讀取。我們還拿 16 張範例圖片做了測試，看看裁切有什麼影響。"
     },
     {
       "source": "pages/zh-hk/support.html",
@@ -5884,7 +5884,7 @@
       "group": "photo",
       "lang": "zh-HK",
       "title": "掃描相片中的 QR Code：圖片和手機截圖都可以",
-      "description": "掃描相片中的 QR Code（二維碼）：相片、螢幕截圖，或自己手機螢幕上的碼，用 iPhone、Android 或電腦都做得到。另附 16 張相片的測試結果，看看裁剪有甚麼影響。"
+      "description": "掃描相片中的 QR Code（二維碼）：相片、螢幕截圖，或自己手機螢幕上的碼，用 iPhone、Android 或電腦都做得到。另附 16 張示例圖片的測試結果，看看裁剪有甚麼影響。"
     },
     {
       "source": "pages/sv/support.html",
@@ -5912,7 +5912,7 @@
       "group": "photo",
       "lang": "sv",
       "title": "Skanna QR-kod från bild i din egen mobil",
-      "description": "Skanna QR-kod från bild, skärmbild eller skärmen på din egen mobil: iPhone, Android och dator. Vi testade 16 foton för att se om det hjälper att beskära."
+      "description": "Skanna QR-kod från bild, skärmbild eller skärmen på din egen mobil: iPhone, Android och dator. Vi testade på 16 exempelbilder om det hjälper att beskära."
     },
     {
       "source": "pages/ru/support.html",
@@ -5940,7 +5940,7 @@
       "group": "photo",
       "lang": "ru",
       "title": "Как отсканировать QR-код с фото на телефоне",
-      "description": "Как отсканировать QR-код с фото, со скриншота или с экрана своего телефона: iPhone, Android, компьютер. Проверили на 16 фото, нужно ли обрезать снимок."
+      "description": "Как отсканировать QR-код с фото, со скриншота или с экрана своего телефона: iPhone, Android, компьютер. Обрезку проверили на 16 примерах изображений."
     },
     {
       "source": "pages/zh-cn/support.html",
@@ -5968,7 +5968,7 @@
       "group": "photo",
       "lang": "zh-CN",
       "title": "图片二维码怎么扫：截图和手机相册里的码都能识别",
-      "description": "图片二维码怎么扫？照片、截图、手机相册里的二维码，用 iPhone、Android 手机或电脑都能直接识别，不用再找一部手机。我们还用 16 张照片做了测试，看看裁剪有什么影响。"
+      "description": "图片二维码怎么扫？照片、截图、手机相册里的二维码，用 iPhone、Android 手机或电脑都能直接识别，不用再找一部手机。我们还用 16 张示例图片测试了裁剪的影响。"
     },
     {
       "source": "pages/hu/support.html",
@@ -5996,7 +5996,7 @@
       "group": "photo",
       "lang": "hu",
       "title": "QR-kód beolvasása képről vagy képernyőről",
-      "description": "QR-kód beolvasása képről, képernyőképről vagy a saját telefonja képernyőjéről: iPhone, Android, számítógép. 16 fotón néztük meg, érdemes-e körbevágni."
+      "description": "QR-kód beolvasása képről, képernyőképről vagy a saját telefonja képernyőjéről: iPhone, Android, számítógép. 16 mintaképen néztük meg, érdemes-e körbevágni."
     },
     {
       "source": "pages/uk/support.html",
@@ -6024,7 +6024,7 @@
       "group": "photo",
       "lang": "uk",
       "title": "Як відсканувати QR-код із фото на телефоні",
-      "description": "Як відсканувати QR-код із фото, знімка екрана чи з екрана свого телефона: iPhone, Android, комп’ютер. Перевірили на 16 фото, чи треба обрізати знімок."
+      "description": "Як відсканувати QR-код із фото, знімка екрана чи з екрана свого телефона: iPhone, Android, комп’ютер. Обрізання перевірили на 16 прикладах зображень."
     },
     {
       "source": "pages/he/support.html",
@@ -6052,7 +6052,7 @@
       "group": "photo",
       "lang": "he",
       "title": "איך סורקים ברקוד או קוד QR מתמונה בטלפון",
-      "description": "איך סורקים ברקוד או קוד QR מתמונה, מצילום מסך או מהמסך של הטלפון שלכם, ב-iPhone, ב-Android ובמחשב. בדקנו 16 תמונות כדי לראות אם כדאי לחתוך אותן."
+      "description": "איך סורקים ברקוד או קוד QR מתמונה, מצילום מסך או מהמסך של הטלפון שלכם, ב-iPhone, ב-Android ובמחשב. בדקנו 16 תמונות לדוגמה כדי לראות אם כדאי לחתוך אותן."
     },
     {
       "source": "pages/ro/support.html",
@@ -6080,7 +6080,7 @@
       "group": "photo",
       "lang": "ro",
       "title": "Scanare cod QR din poză sau captură de ecran",
-      "description": "Scanare cod QR din poză, din captură de ecran sau de pe ecranul propriului telefon, pe iPhone, Android sau calculator. Vezi ce arată testul nostru cu 16 poze."
+      "description": "Scanare cod QR din poză, din captură de ecran sau de pe ecranul propriului telefon, pe iPhone, Android sau calculator. Cu un test pe 16 imagini de exemplu."
     },
     {
       "source": "pages/el/support.html",
@@ -6108,7 +6108,7 @@
       "group": "photo",
       "lang": "el",
       "title": "Σάρωση QR code από φωτογραφία στο κινητό",
-      "description": "Σάρωση QR code από φωτογραφία, στιγμιότυπο ή την οθόνη του δικού σας κινητού: iPhone, Android, υπολογιστής. Δοκιμή σε 16 φωτογραφίες: βοηθά η περικοπή;"
+      "description": "Σάρωση QR code από φωτογραφία, στιγμιότυπο ή την οθόνη του κινητού σας: iPhone, Android, υπολογιστής. Δοκιμή σε 16 εικόνες παραδείγματος: βοηθά η περικοπή;"
     },
     {
       "source": "pages/cs/support.html",
@@ -6136,7 +6136,7 @@
       "group": "photo",
       "lang": "cs",
       "title": "Jak naskenovat QR kód z vlastního mobilu",
-      "description": "Jak naskenovat QR kód z vlastního mobilu, z fotky, galerie nebo snímku obrazovky: iPhone, Android, počítač. Na 16 fotkách jsme ověřili, jestli pomůže ořez."
+      "description": "Jak naskenovat QR kód z vlastního mobilu, z fotky, galerie nebo snímku obrazovky: iPhone, Android, počítač. Ořez jsme vyzkoušeli na 16 ukázkových obrázcích."
     },
     {
       "source": "pages/hi/support.html",
@@ -6164,7 +6164,7 @@
       "group": "photo",
       "lang": "hi",
       "title": "फ़ोटो से क्यूआर कोड स्कैन करें: गैलरी या स्क्रीनशॉट",
-      "description": "फ़ोटो से क्यूआर कोड स्कैन करें: गैलरी की तस्वीर, स्क्रीनशॉट या अपने ही फ़ोन की स्क्रीन पर दिख रहा कोड, iPhone, Android या कंप्यूटर पर। साथ में देखें कि 16 फ़ोटो के हमारे टेस्ट में क्या निकला।"
+      "description": "फ़ोटो से क्यूआर कोड स्कैन करें: गैलरी की तस्वीर, स्क्रीनशॉट या अपने ही फ़ोन की स्क्रीन पर दिख रहा कोड, iPhone, Android या कंप्यूटर पर। साथ में 16 नमूना तस्वीरों पर हमारा टेस्ट।"
     },
     {
       "source": "pages/da/support.html",
@@ -6192,7 +6192,7 @@
       "group": "photo",
       "lang": "da",
       "title": "Scan QR-kode fra billede på din egen telefon",
-      "description": "Scan QR-kode fra billede, skærmbillede eller skærmen på din egen telefon: iPhone, Android og computer. Vi testede 16 fotos for at se, om beskæring hjælper."
+      "description": "Scan QR-kode fra billede, skærmbillede eller skærmen på din egen telefon: iPhone, Android og computer. Vi testede beskæring på 16 eksempelbilleder."
     },
     {
       "source": "pages/fi/support.html",
@@ -6220,7 +6220,7 @@
       "group": "photo",
       "lang": "fi",
       "title": "Lue QR-koodi kuvasta tai omalta näytöltä",
-      "description": "Lue QR-koodi kuvasta, kuvakaappauksesta tai oman puhelimen näytöltä: iPhone, Android ja tietokone. Kokeilimme 16 kuvalla, auttaako kuvan rajaaminen."
+      "description": "Lue QR-koodi kuvasta, kuvakaappauksesta tai oman puhelimen näytöltä: iPhone, Android ja tietokone. Kokeilimme 16 esimerkkikuvalla, auttaako kuvan rajaaminen."
     },
     {
       "source": "pages/nb/support.html",
@@ -6248,7 +6248,7 @@
       "group": "photo",
       "lang": "nb",
       "title": "Skanne QR-kode fra bilde på egen telefon",
-      "description": "Skanne QR-kode fra bilde, skjermbilde eller skjermen på din egen telefon: iPhone, Android og datamaskin. Vi testet 16 bilder for å se om beskjæring hjelper."
+      "description": "Skanne QR-kode fra bilde, skjermbilde eller skjermen på din egen telefon: iPhone, Android og datamaskin. Vi testet beskjæring på 16 eksempelbilder."
     },
     {
       "source": "pages/bg/support.html",
@@ -6276,7 +6276,7 @@
       "group": "photo",
       "lang": "bg",
       "title": "Как да сканирам QR код от снимка в телефона",
-      "description": "Как да сканирате QR код от снимка, екранна снимка или от екрана на телефона си: iPhone, Android, компютър. Проверихме с 16 снимки дали изрязването помага."
+      "description": "Как да сканирате QR код от снимка, екранна снимка или от екрана на телефона си: iPhone, Android, компютър. Проверихме изрязването с 16 примерни изображения."
     },
     {
       "source": "pages/ms/support.html",
@@ -6304,7 +6304,7 @@
       "group": "photo",
       "lang": "ms",
       "title": "Cara scan QR code dari gambar atau galeri",
-      "description": "Cara scan QR code dari gambar, galeri, tangkapan skrin atau skrin telefon anda sendiri, pada iPhone, Android dan komputer. Lihat hasil ujian kami pada 16 foto."
+      "description": "Cara scan QR code dari gambar, galeri, tangkapan skrin atau skrin telefon anda sendiri, pada iPhone, Android dan komputer. Dengan ujian pada 16 gambar contoh."
     },
     {
       "source": "pages/lt/support.html",
@@ -6332,7 +6332,7 @@
       "group": "photo",
       "lang": "lt",
       "title": "QR kodo nuskaitymas iš nuotraukos telefone",
-      "description": "QR kodo nuskaitymas iš nuotraukos, ekrano kopijos ar savo telefono ekrano: „iPhone“, „Android“, kompiuteris. Su 16 nuotraukų patikrinome, ar verta apkirpti."
+      "description": "QR kodo nuskaitymas iš nuotraukos, ekrano kopijos ar savo telefono ekrano: „iPhone“, „Android“, kompiuteris. Apkirpimą išbandėme su 16 pavyzdinių vaizdų."
     },
     {
       "source": "pages/sk/support.html",
@@ -6360,7 +6360,7 @@
       "group": "photo",
       "lang": "sk",
       "title": "Ako skenovať QR kód z fotky alebo obrazovky",
-      "description": "Ako skenovať QR kód z fotky, z galérie alebo z obrazovky vlastného mobilu: iPhone, Android, počítač. Na 16 fotkách sme overili, či pomôže orezanie."
+      "description": "Ako skenovať QR kód z fotky, z galérie alebo z obrazovky vlastného mobilu: iPhone, Android, počítač. Na 16 ukážkových obrázkoch sme overili, či pomôže orezanie."
     },
     {
       "source": "pages/sl/support.html",
@@ -6388,7 +6388,7 @@
       "group": "photo",
       "lang": "sl",
       "title": "Kako skenirati QR kodo s slike na telefonu",
-      "description": "Kako skenirati QR kodo s slike, posnetka zaslona ali z zaslona svojega telefona: iPhone, Android in računalnik. Na 16 fotografijah smo preverili obrezovanje."
+      "description": "Kako skenirati QR kodo s slike, posnetka zaslona ali z zaslona svojega telefona: iPhone, Android in računalnik. Na 16 vzorčnih slikah smo preverili obrezovanje."
     },
     {
       "source": "pages/sr/support.html",
@@ -6416,7 +6416,7 @@
       "group": "photo",
       "lang": "sr",
       "title": "Kako skenirati QR kod sa slike ili telefona",
-      "description": "Kako skenirati QR kod sa slike, snimka ekrana ili sa svog telefona: iPhone, Android i računar. Na 16 fotografija smo proverili da li isecanje pomaže."
+      "description": "Kako skenirati QR kod sa slike, snimka ekrana ili sa svog telefona: iPhone, Android i računar. Na 16 oglednih slika smo proverili da li isecanje pomaže."
     },
     {
       "source": "pages/ca/support.html",
@@ -6444,7 +6444,7 @@
       "group": "photo",
       "lang": "ca",
       "title": "Escanejar un codi QR d’una foto o una captura",
-      "description": "Escanejar un codi QR d’una foto, d’una captura o de la pantalla del teu telèfon, amb iPhone, Android o ordinador. I què diu la nostra prova amb 16 fotos."
+      "description": "Escanejar un codi QR d’una foto, d’una captura o de la pantalla del teu telèfon, amb iPhone, Android o ordinador. Amb una prova feta amb 16 imatges d’exemple."
     },
     {
       "source": "pages/is/support.html",
@@ -6472,7 +6472,7 @@
       "group": "photo",
       "lang": "is",
       "title": "Skannaðu QR-kóða af mynd í eigin síma",
-      "description": "Svona skannar þú QR-kóða af mynd, skjámynd eða skjánum á þínum eigin síma: iPhone, Android og tölva. Við prófuðum á 16 myndum hvort það hjálpar að skera þær."
+      "description": "Svona skannar þú QR-kóða af mynd, skjámynd eða skjánum á þínum eigin síma: iPhone, Android og tölva. Við prófuðum að skera 16 myndir úr sýnidæmum okkar."
     },
     {
       "source": "pages/af/support.html",
@@ -6500,7 +6500,7 @@
       "group": "photo",
       "lang": "af",
       "title": "Skandeer ’n QR-kode van ’n foto op jou foon",
-      "description": "Skandeer ’n QR-kode van ’n foto, ’n skermskoot of jou eie foon se skerm: iPhone, Android en rekenaar. Ons het met 16 foto’s getoets of dit help om te sny."
+      "description": "Skandeer ’n QR-kode van ’n foto, ’n skermskoot of jou eie foon se skerm: iPhone, Android en rekenaar. Ons het met 16 voorbeeldprente getoets of sny help."
     },
     {
       "source": "pages/ta/support.html",
@@ -6528,7 +6528,7 @@
       "group": "photo",
       "lang": "ta",
       "title": "கேலரி படத்தில் உள்ள QR குறியீட்டை ஸ்கேன் செய்வது எப்படி",
-      "description": "கேலரி படம், ஸ்கிரீன்ஷாட் அல்லது உங்கள் தொலைபேசித் திரையில் உள்ள QR குறியீட்டை ஸ்கேன் செய்வது எப்படி: iPhone, Android, கணினி. 16 படங்களை வெட்டிச் சோதித்த முடிவுகளும் உண்டு."
+      "description": "கேலரி படம், ஸ்கிரீன்ஷாட் அல்லது உங்கள் தொலைபேசித் திரையில் உள்ள QR குறியீட்டை ஸ்கேன் செய்வது எப்படி: iPhone, Android, கணினி. 16 மாதிரிப் படங்களை வெட்டிச் சோதித்த முடிவுகளும் உண்டு."
     },
     {
       "source": "pages/es-mx/support.html",
@@ -6556,7 +6556,7 @@
       "group": "photo",
       "lang": "es-MX",
       "title": "Cómo escanear un código QR de una foto o imagen",
-      "description": "Cómo escanear un código QR de una foto, una captura o la pantalla de tu propio celular, en iPhone, Android o computadora. Con los resultados de 16 fotos."
+      "description": "Cómo escanear un código QR de una foto, una captura o la pantalla de tu propio celular, en iPhone, Android o computadora. Con pruebas en 16 imágenes de ejemplo."
     },
     {
       "source": "pages/pt-pt/support.html",
@@ -6584,7 +6584,7 @@
       "group": "photo",
       "lang": "pt-PT",
       "title": "Ler QR code de uma foto no próprio telemóvel",
-      "description": "Ler QR code de uma foto, de uma captura de ecrã ou do ecrã do próprio telemóvel, no iPhone, em Android ou no computador. Com o teste que fizemos a 16 fotos."
+      "description": "Ler QR code de uma foto, de uma captura de ecrã ou do ecrã do próprio telemóvel, no iPhone, em Android ou no computador. Com um teste a 16 imagens de exemplo."
     },
     {
       "source": "pages/fr-ca/support.html",
@@ -6612,7 +6612,7 @@
       "group": "photo",
       "lang": "fr-CA",
       "title": "Comment scanner un code QR sur une photo",
-      "description": "Scanner un code QR sur une photo, une capture d’écran ou l’écran de votre propre cellulaire : iPhone, Android et ordinateur, avec nos tests sur 16 photos."
+      "description": "Scanner un code QR sur une photo, une capture d’écran ou l’écran de votre cellulaire : iPhone, Android et ordinateur, avec nos tests sur 16 images d’exemple."
     },
     {
       "source": "pages/terms.html",

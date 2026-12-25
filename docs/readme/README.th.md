@@ -231,7 +231,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner) และ [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) สำหรับโปรแกรมแบบเดียวกัน | คลิกขวาที่ภาพในโปรเจกต์ แล้วข้อความของทุกโค้ดจะแสดงขึ้นมา<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/th/firefox/addon/qr-code-barcode-scanner/) (ภาษาอังกฤษ) | อ่านคิวอาร์โค้ดหรือบาร์โค้ดจากหน้าเว็บ ภาพหน้าจอ หรือไฟล์ |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | แทรกข้อความจากโค้ดในภาพที่อยู่ใน vault ลงในโน้ต |
-| [WordPress](https://th.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | เพิ่มเครื่องสแกนในหน้าเว็บไซต์ด้วยบล็อกหรือชอร์ตโค้ด |
+| [WordPress](https://th.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | เพิ่มตัวสแกนในหน้าเว็บไซต์ด้วยบล็อกหรือชอร์ตโค้ด |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | เพิ่มโมดูลสแกนในหน้าต่าง ๆ ของเว็บไซต์ |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | หยุดการปล่อยเวอร์ชันใหม่ เมื่อภาพในรีโพซิทอรีขาดโค้ดที่ควรมี |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | อ่านภาพในเวิร์กโฟลว์บนเซิร์ฟเวอร์ของคุณเอง ติดตั้งจากเมนู community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
@@ -308,7 +308,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 **คิวอาร์โค้ดที่ชำรุดหรือมีโลโก้ทับอ่านได้ไหม**<br>ส่วนใหญ่ได้ เพราะระบบแก้ข้อผิดพลาดช่วยเติมส่วนที่หายไป แต่ถ้าถูกบังมากเกินไป เครื่องอ่านใดก็กู้ข้อความกลับมาไม่ได้
 
-**ภาพของฉันถูกส่งขึ้นอินเทอร์เน็ตหรือไม่**<br>ไม่ เครื่องสแกนทำงานอยู่ในโปรแกรมของคุณ ไม่เปิดการเชื่อมต่อ และไม่ส่งภาพใดออกไป ใช้เครือข่ายเฉพาะตอนติดตั้งเท่านั้น
+**ภาพของฉันถูกส่งขึ้นอินเทอร์เน็ตหรือไม่**<br>ไม่ ตัวสแกนทำงานอยู่ในโปรแกรมของคุณ ไม่เปิดการเชื่อมต่อ และไม่ส่งภาพใดออกไป ใช้เครือข่ายเฉพาะตอนติดตั้งเท่านั้น
 
 **จะอ่านคิวอาร์โค้ดในไฟล์ PDF ได้อย่างไร**<br>แปลงแต่ละหน้าเป็นภาพก่อน เช่น `pdftoppm -r 200 -png file.pdf page` แล้วจึงอ่านภาพเหล่านั้น
 

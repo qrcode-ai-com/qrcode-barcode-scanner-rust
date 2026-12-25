@@ -20,22 +20,22 @@
 <h2 id="whole">Un petit code se lit, un code coupé ne se lit pas</h2>
 <figure class="sample">
 <img {{photo_cut}} loading="lazy">
-<figcaption><p>La même affiche, deux fois. De près, il manque un côté du code et notre scanner ne trouve rien. Sur la photo entière, le code est petit et notre scanner le lit.</p></figcaption>
+<figcaption><p>La même affiche, deux fois. De près, il manque un côté du code et notre scanner ne trouve rien. Sur l’image entière, le code est petit et notre scanner le lit.</p></figcaption>
 </figure>
-<p>Nous avons utilisé 16 photos de QR codes, changé une seule chose à la fois, puis nous les avons scannées de nouveau. Voici combien notre scanner en lit encore :</p>
+<p>Nous avons utilisé 16 de nos images d’exemple avec des QR codes, changé une seule chose à la fois, puis nous les avons scannées de nouveau. Voici combien notre scanner en lit encore :</p>
 <ul>
-<li><strong>Photo réduite jusqu’à un code de 50 pixels de large :</strong> 15 sur 16</li>
-<li><strong>Photo recadrée au ras du code :</strong> 16 sur 16</li>
+<li><strong>Image réduite jusqu’à un code de 50 pixels de large :</strong> 15 sur 16</li>
+<li><strong>Image recadrée au ras du code :</strong> 16 sur 16</li>
 <li><strong>Un dixième du code manque sur un côté :</strong> 0 sur 16</li>
-<li><strong>Photo à l’envers :</strong> 16 sur 16</li>
-<li><strong>Photo de 800 pixels de large, enregistrée en basse qualité :</strong> 16 sur 16</li>
+<li><strong>Image à l’envers :</strong> 16 sur 16</li>
+<li><strong>Image de 800 pixels de large, enregistrée en basse qualité :</strong> 16 sur 16</li>
 </ul>
-<p>Recadrer au plus près n’apporte donc rien, et peut vous faire perdre le code. S’il manque un côté, demandez l’image entière. Ces résultats viennent de la version 0.14.2 de notre scanner, sans limite de temps : l’outil de votre téléphone peut en donner d’autres. Les <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">photos et leurs résultats</a> (en anglais) sont publics.</p>
+<p>Recadrer au plus près n’apporte donc rien, et peut vous faire perdre le code. S’il manque un côté, demandez l’image entière. Ces résultats viennent de la version 0.14.2 de notre scanner, sans limite de temps : l’outil de votre téléphone peut en donner d’autres. Les <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">images et leurs résultats</a> (en anglais) sont publics.</p>
 
 <h2 id="several">Plusieurs codes sur une même image</h2>
 <figure class="sample">
 <img {{photo_several}} loading="lazy">
-<figcaption><p>Sur cette photo, notre scanner lit cinq codes : un QR code, deux codes-barres, un Data Matrix et un code Aztec.</p></figcaption>
+<figcaption><p>Sur cette image, notre scanner lit cinq codes : un QR code, deux codes-barres, un Data Matrix et un code Aztec.</p></figcaption>
 </figure>
 <p>Un colis, un ticket de caisse ou une étiquette de rayon peut porter un QR code et un code-barres. Le scanner affiche chaque code avec son texte exact. Pour le numéro d’un produit, <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres">scannez le code-barres en ligne</a> ou utilisez <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/app">l’application qui lit les codes-barres</a>.</p>
 
@@ -53,7 +53,7 @@
 <li><strong>L’image est floue.</strong> Demandez la photo d’origine, ou prenez-en une plus nette.</li>
 <li><strong>Quelque chose recouvre le code.</strong> Le scanner ne lit plus le code dès qu’un bouton, un autocollant ou un doigt recouvre l’un des trois grands carrés. Refaites l’image sans rien devant.</li>
 </ul>
-<p>Toujours rien ? Voyez <a href="/fr/qr-code-ne-fonctionne-pas/">les huit causes et ce qu’il faut changer</a>, avec des photos.</p>
+<p>Toujours rien ? Voyez <a href="/fr/qr-code-ne-fonctionne-pas/">les huit causes et ce qu’il faut changer</a>, avec des images.</p>
 
 <h2 id="tools">Créer un code, ou en lire dans vos outils</h2>
 <ul>
