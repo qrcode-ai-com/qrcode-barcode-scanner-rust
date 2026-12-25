@@ -547,7 +547,7 @@ match = '\bqrcode 0\.14\.1 supplies'
 
 [[line]]
 keep = "What a version brought or ended."
-match = '[Ff]rom 0\.11\.0|0\.11\.0 onward|0\.11\.0 and later|retired at 0\.11\.0|left at 0\.11\.0|[Uu]p to 0\.11\.0|not part of the published 0\.11\.0 release|[Ff]rom 0\.12\.1|[Bb]efore 0\.12\.1|[Uu]p to 0\.12\.0 every rejection|argument \(0\.12\.1\): a 0\.12\.0'
+match = '[Ff]rom 0\.11\.0|0\.11\.0 onward|0\.11\.0 and later|retired at 0\.11\.0|left at 0\.11\.0|[Uu]p to 0\.11\.0|not part of the published 0\.11\.0 release|[Ff]rom 0\.12\.1|[Bb]efore 0\.12\.1|[Uu]p to 0\.12\.0 every rejection|argument \(0\.12\.1\): a 0\.12\.0|[Ff]rom (version )?0\.15\.0|[Bb]efore version 0\.15\.0|joined them in 0\.15\.0'
 
 [[line]]
 keep = "The licence that published archives retain."

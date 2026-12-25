@@ -285,8 +285,8 @@ Exit 2 covers:
 - an image file that cannot be read, such as a missing file or a directory;
 - a scan error, whose message ends with its code in brackets, for example
   `[QRS-001]` when the bytes are not a decodable image;
-- an answer that cannot be written, for example on a full disk, from version
-  0.15.0;
+- from version 0.15.0, an answer that cannot be written, for example on a full
+  disk;
 - with `--score-only`, a configuration that computes no score
   (`--profile frame`, or every stress axis skipped), or a contained internal
   fault that left the score absent.
