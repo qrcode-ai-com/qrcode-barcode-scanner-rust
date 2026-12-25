@@ -223,6 +223,8 @@ async function scan(source) {
     setState('error', () => errorText(error?.kind ? error : { kind: 'scan', detail: String(error?.message ?? error) }));
   } finally {
     setBusy(false);
+    // The button was off during the scan and lost the focus: the keyboard goes on from it.
+    if ([null, undefined, document.body].includes(document.activeElement)) $(`#scan-${source}`).focus?.();
   }
 }
 

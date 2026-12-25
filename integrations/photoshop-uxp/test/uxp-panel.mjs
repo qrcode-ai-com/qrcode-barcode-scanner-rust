@@ -322,6 +322,7 @@ check('document: each scan asked for the whole composite as 8-bit sRGB, alpha ma
     colorProfile: 'sRGB IEC61966-2.1', componentSize: 8, applyAlpha: true }))
   && seen.modal.every((options) => options.commandName === 'Scan the document'), JSON.stringify(seen.getPixels[0]));
 check('document: every image data is disposed', seen.disposed === 3, String(seen.disposed));
+check('document: after a scan the focus is back on its button', await page.evaluate(() => document.activeElement.id) === 'scan-document');
 check('document: the decoded link is text, not a link', (await state()).links === 0);
 await page.click('#toggle-report');
 check('document: the full report opens', await page.isVisible('#report-json'));
