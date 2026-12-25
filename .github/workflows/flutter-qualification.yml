@@ -39,6 +39,10 @@ jobs:
   stage:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # The archive's digest leaves this job as an output, not beside the archive in
+    # the artifact, where whoever changed one could change both.
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -47,6 +51,7 @@ jobs:
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
       - name: Stage the portable Flutter package
+        id: pack
         run: |
           mkdir flutter-artifact
           python3 scripts/stage-flutter-package.py --self-test
@@ -55,6 +60,7 @@ jobs:
             --archive flutter-artifact/flutter-stage.tar.gz \
             --receipt flutter-artifact/flutter-stage.json
           (cd flutter-artifact && shasum -a 256 flutter-stage.tar.gz > flutter-stage.sha256)
+          echo "sha256=$(shasum -a 256 flutter-artifact/flutter-stage.tar.gz | cut -c 1-64)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flutter-stage
@@ -123,10 +129,11 @@ jobs:
           name: flutter-stage
           path: flutter-artifact
       - name: Verify and extract the staged archive
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
         run: |
-          (cd flutter-artifact && shasum -a 256 -c flutter-stage.sha256)
           python3 scripts/stage-flutter-package.py \
-            --extract flutter-artifact/flutter-stage.tar.gz \
+            --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" \
             --output /tmp/flutter-validation/bindings/flutter
           flutter --version
       - name: Verify the portable library and pub.dev file set
@@ -399,10 +406,11 @@ jobs:
           name: flutter-stage
           path: flutter-artifact
       - name: Build the Swift package and add it to the staged package
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
         run: |
           package=/tmp/flutter-validation/bindings/flutter
-          (cd flutter-artifact && shasum -a 256 -c flutter-stage.sha256)
-          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --output "$package"
+          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output "$package"
           python3 scripts/flutter-swift-package.py --self-test
           python3 scripts/flutter-swift-package.py build --package "$package" --toolchain "$RUST_TOOLCHAIN" \
             --archive "$RUNNER_TEMP/flutter-swift-package.tar.gz"

@@ -76,6 +76,12 @@ mint registry tokens). Every privileged job must:
                it gave as an output, never with one read from the artifact;
                it then inspects that package with --swift-package, before
                its first publishing step
+  flutter-stage
+               a job of any workflow that takes the staged Flutter package
+               unpacks it once, compared with the digest the job that packed it
+               gave as an output, never with the one beside it in the artifact;
+               flutter.yml › swift-package and publish, and
+               flutter-precompiled.yml › release and collect, must do so
   flutter-precompiled
                flutter-precompiled.yml › collect is not privileged, and is
                judged all the same: the owner signs what it uploads. It
@@ -674,6 +680,21 @@ FLUTTER_SWIFT_HASH_RUN = f'echo "sha256=$(shasum -a 256 {FLUTTER_SWIFT_ARCHIVE} 
 FLUTTER_SWIFT_ADD_RUN = re.compile(r"python3 scripts/flutter-swift-package\.py add --package \S+ --archive "
                                    + re.escape(FLUTTER_SWIFT_ARCHIVE) + r' --sha256 "\$SWIFT_PACKAGE_SHA256"')
 FLUTTER_SWIFT_DIGEST = f"${{{{ needs.{FLUTTER_SWIFT_BUILD_JOB}.outputs.sha256 }}}}"
+
+# The staged package every Flutter job starts from. The jobs named here publish it, build a published file from
+# it or hand it to the owner to sign; every other job that takes it is held to the same line. The program
+# refuses another archive before it writes anything, so a job that ignored the refusal has no package.
+FLUTTER_STAGE_JOB = "stage"
+FLUTTER_STAGE = "flutter-stage"
+FLUTTER_STAGE_ARCHIVE = f"flutter-artifact/{FLUTTER_STAGE}.tar.gz"
+FLUTTER_STAGE_USERS = {"flutter.yml": ("swift-package", "publish"), "flutter-precompiled.yml": ("release", "collect")}
+FLUTTER_STAGE_EXTRACT_RUN = re.compile(
+    r'python3 scripts/stage-flutter-package\.py --extract \S+/flutter-stage\.tar\.gz --sha256 "\$STAGE_SHA256" '
+    r'--output (?:/[\w./-]+|"\$[\w./-]+")')
+FLUTTER_STAGE_DIGEST = f"${{{{ needs.{FLUTTER_STAGE_JOB}.outputs.sha256 }}}}"
+FLUTTER_STAGE_HASH_RUN = f'echo "sha256=$(shasum -a 256 {FLUTTER_STAGE_ARCHIVE} | cut -c 1-64)" >> "$GITHUB_OUTPUT"'
+# The owner's program reads this file (flutter-precompiled.py publish); no job compares anything with it.
+FLUTTER_STAGE_BESIDE_RUN = f"(cd flutter-artifact && shasum -a 256 {FLUTTER_STAGE}.tar.gz > {FLUTTER_STAGE}.sha256)"
 
 # The binaries cargokit downloads: no job here signs or publishes them, and the owner signs what `collect`
 # uploads under this name. Compiled too, so the jobs that build them hand over one digest for each target.
@@ -1548,6 +1569,45 @@ def _flutter_swift_problems(wf: dict, publisher: dict, steps: list) -> list:
     if builder.get("outputs") != {"sha256": "${{ steps.build.outputs.sha256 }}"} or len(hashes) != 1:
         out.append(f"{FLUTTER_SWIFT_BUILD_JOB} must give as its output sha256 what its step `build` ends with: "
                    f"`{FLUTTER_SWIFT_HASH_RUN}`")
+    return out
+
+
+def _flutter_stage_problems(name: str, wf: dict) -> list:
+    """(job, message) for each job of the workflow NAME that takes the staged Flutter package without comparing
+    it with the digest of the job that packed it, and for that job when it does not give one."""
+    def lines(step) -> list:
+        return [" ".join(line.split()) for line in _code_lines(step.get("run"))]
+
+    def takes(step) -> bool:
+        given = step.get("with") if isinstance(step.get("with"), dict) else {}
+        return _uses(step)[0] == "actions/download-artifact" and given.get("name") == FLUTTER_STAGE \
+            or any(FLUTTER_STAGE in line for line in lines(step))
+
+    jobs, out = {job_id: job for job_id, job in wf["jobs"].items() if isinstance(job, dict)}, []
+    users = [job_id for job_id, job in jobs.items() if job_id != FLUTTER_STAGE_JOB and any(map(takes, _steps(job)))]
+    for job_id in dict.fromkeys([*FLUTTER_STAGE_USERS.get(name, ()), *users]):
+        steps = _steps(jobs.get(job_id) or {})
+        named = [(step, line) for step in steps for line in lines(step) if FLUTTER_STAGE in line]
+        env = named[0][0].get("env") if named else None
+        if [bool(FLUTTER_STAGE_EXTRACT_RUN.fullmatch(line)) for _, line in named] != [True] \
+                or not isinstance(env, dict) or env.get("STAGE_SHA256") != FLUTTER_STAGE_DIGEST \
+                or sum("STAGE_SHA256" in line for line in lines(named[0][0])) != 1:
+            out.append((job_id, f"must unpack {FLUTTER_STAGE}.tar.gz once, with `stage-flutter-package.py --extract … "
+                                f"--sha256 \"$STAGE_SHA256\" --output …`, that variable set only in the step's env, to "
+                                f"{FLUTTER_STAGE_DIGEST}: a digest read from the artifact changes with the archive"))
+        if FLUTTER_STAGE_JOB not in _needs(jobs.get(job_id)):
+            out.append((job_id, f"must need {FLUTTER_STAGE_JOB}, whose output is the staged package's digest"))
+    if users or name in FLUTTER_STAGE_USERS:
+        packer = jobs.get(FLUTTER_STAGE_JOB) or {}
+        packs = [lines(step) for step in _steps(packer) if step.get("id") == "pack"]
+        outputs = packer.get("outputs") if isinstance(packer.get("outputs"), dict) else {}
+        if outputs.get("sha256") != "${{ steps.pack.outputs.sha256 }}" or len(packs) != 1 \
+                or packs[0][-2:] != [FLUTTER_STAGE_BESIDE_RUN, FLUTTER_STAGE_HASH_RUN] \
+                or not any(re.search(r"stage-flutter-package\.py .*--archive " + re.escape(FLUTTER_STAGE_ARCHIVE), line)
+                           for line in packs[0]):
+            out.append((FLUTTER_STAGE_JOB, f"must pack {FLUTTER_STAGE_ARCHIVE} in its step `pack` and give as its output "
+                                           f"sha256 what that step ends with: `{FLUTTER_STAGE_BESIDE_RUN}`, for the "
+                                           f"owner's program, then `{FLUTTER_STAGE_HASH_RUN}`"))
     return out
 
 
@@ -2870,6 +2930,8 @@ def check(workflows: pathlib.Path) -> tuple:
             findings += _mcp_registry_contract_problems(wf)
         if name == PAGES_WORKFLOW:
             findings += _pages_contract_problems(wf)
+        findings += [Finding(name, job_id, "flutter-stage", message, -1)
+                     for job_id, message in _flutter_stage_problems(name, wf)]
         if name == PRECOMPILED_JOB[0]:
             findings += [Finding(*PRECOMPILED_JOB, "flutter-precompiled", message, -1)
                          for message in _flutter_precompiled_problems(wf)]
@@ -3190,6 +3252,21 @@ PRECOMPILED_OUTPUT = "      aarch64-apple-ios: ${{ steps.digests.outputs.aarch64
 PRECOMPILED_DIGESTS = ('        run: python3 scripts/flutter-precompiled.py digests --dir "$RUNNER_TEMP/binaries" '
                        '>> "$GITHUB_OUTPUT"\n')
 PRECOMPILED_WHERE = "flutter-precompiled.yml › collect [flutter-precompiled]"
+# How a job that publishes, builds or hands over something to sign takes the staged Flutter package. The step's
+# name makes each anchor unique: five jobs of flutter.yml extract the same archive.
+STAGE_ENV = "          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}\n"
+STAGE_RUN = ('python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz '
+             '--sha256 "$STAGE_SHA256" --output /tmp/flutter-validation/bindings/flutter\n')
+STAGE_PUBLISH = ("      - name: unpack the same portable candidate the builds consumed\n        working-directory: .\n"
+                 "        env:\n" + STAGE_ENV + "        run: " + STAGE_RUN)
+STAGE_SWIFT = ("      - name: build the Swift package from the portable candidate\n        id: build\n"
+               "        working-directory: .\n        env:\n" + STAGE_ENV + "        run: |\n          " + STAGE_RUN)
+STAGE_COLLECT = ("        env:\n" + STAGE_ENV + "        run: python3 scripts/stage-flutter-package.py --extract "
+                 'unsigned/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output "$RUNNER_TEMP/package"\n')
+STAGE_HASH = ('          echo "sha256=$(shasum -a 256 flutter-artifact/flutter-stage.tar.gz | cut -c 1-64)" '
+              '>> "$GITHUB_OUTPUT"\n')
+STAGE_OUTPUT = "      sha256: ${{ steps.pack.outputs.sha256 }}\n"
+STAGE_BESIDE = "          (cd flutter-artifact && shasum -a 256 flutter-stage.tar.gz > flutter-stage.sha256)\n"
 # Only the publish job follows its Flutter SDK step with the locked resolution.
 FLUTTER_LOCKED_GET = ("          flutter-version: 3.47.9\n          channel: stable\n"
                       "      - run: flutter pub get --enforce-lockfile\n")
@@ -4226,6 +4303,66 @@ MUTATIONS = (
         ("flutter.yml", FLUTTER_SWIFT_ADD, "        run: true\n"),
         ("flutter.yml", FLUTTER_PUBLISH, "      - working-directory: .\n" + FLUTTER_SWIFT_ADD
          + FLUTTER_PUBLISH)], {}, 1, "flutter.yml › publish [flutter-swift]"),
+    # -- the staged Flutter package: every job compares it with the digest of the job that packed it
+    ("flutter publish compares the staged package with the digest beside it", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace("        env:\n" + STAGE_ENV, "").replace(
+            "        run: ", "        run: |\n          (cd flutter-artifact && sha256sum -c flutter-stage.sha256)\n"
+            "          ").replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1, "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish extracts the staged package without a digest", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish takes the digest beside the staged package as the expected one", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(
+            '"$STAGE_SHA256"', '"$(cut -c 1-64 flutter-artifact/flutter-stage.sha256)"'))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish sets the staged package's digest again in the script", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(
+            "        run: ", "        run: |\n          STAGE_SHA256=$(cut -c 1-64 flutter-artifact/*.sha256)\n          "))],
+     {}, 1, "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish takes another job's digest for the staged package", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace("needs.stage.", "needs.swift-package."))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish unpacks the staged package with tar", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(
+            STAGE_RUN, "tar -xzf flutter-artifact/*.tar.gz -C /tmp/flutter-validation/bindings/flutter\n"))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish unpacks the staged package a second time, unchecked", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH + "      - working-directory: .\n        run: tar -xzf "
+         "flutter-artifact/flutter-stage.tar.gz -C /tmp/flutter-validation/bindings/flutter\n")], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish does not need the job that packed the staged package", P, [
+        ("flutter.yml", "needs: [stage, test, build-android, swift-package, build-ios]",
+         "needs: [test, build-android, swift-package, build-ios]")], {}, 1, "flutter.yml › publish [flutter-stage]"),
+    ("the Swift package is built from a staged package without a digest", P, [
+        ("flutter.yml", STAGE_SWIFT, STAGE_SWIFT.replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1,
+     "flutter.yml › swift-package [flutter-stage]"),
+    ("a job that publishes nothing extracts the staged package without a digest", P, [
+        ("flutter-qualification.yml", ' --sha256 "$STAGE_SHA256" --output "$package"\n', ' --output "$package"\n')], {}, 1,
+     "flutter-qualification.yml › swift-package [flutter-stage]"),
+    ("the binaries to sign are built from a staged package without a digest", P, [
+        ("flutter-precompiled.yml", ' --sha256 "$STAGE_SHA256" \\\n            --output /tmp/flutter-validation/bindings/'
+         "flutter\n          python3 scripts/flutter-precompiled.py check-config",
+         " \\\n            --output /tmp/flutter-validation/bindings/flutter\n"
+         "          python3 scripts/flutter-precompiled.py check-config")], {}, 1,
+     "flutter-precompiled.yml › release [flutter-stage]"),
+    ("the staged package beside the set to sign has no digest", P, [
+        ("flutter-precompiled.yml", STAGE_COLLECT, STAGE_COLLECT.replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1,
+     "flutter-precompiled.yml › collect [flutter-stage]"),
+    ("the staged package's digest is not the one of the packed archive", P, [
+        ("flutter.yml", STAGE_HASH, '          echo "sha256=$(cat flutter-artifact/flutter-stage.sha256)" >> "$GITHUB_OUTPUT"\n')],
+     {}, 1, "flutter.yml › stage [flutter-stage]"),
+    ("the staged package's digest is written before the archive is packed", P, [
+        ("flutter.yml", STAGE_HASH, ""), ("flutter.yml", "          mkdir flutter-artifact\n",
+                                          STAGE_HASH + "          mkdir flutter-artifact\n")], {}, 1,
+     "flutter.yml › stage [flutter-stage]"),
+    ("the staged package's digest comes from another step", P, [
+        ("flutter-precompiled.yml", STAGE_OUTPUT, "      sha256: ${{ steps.config.outputs.sha256 }}\n")], {}, 1,
+     "flutter-precompiled.yml › stage [flutter-stage]"),
+    ("the job that packs the staged package gives no digest", P, [
+        ("flutter-qualification.yml", "    outputs:\n" + STAGE_OUTPUT, "")], {}, 1,
+     "flutter-qualification.yml › stage [flutter-stage]"),
+    ("the staged package goes to the owner without the digest his program reads", P, [
+        ("flutter-precompiled.yml", STAGE_BESIDE, "")], {}, 1, "flutter-precompiled.yml › stage [flutter-stage]"),
     # -- the Flutter binaries the owner signs
     ("the set to sign is merged without the digests of its build jobs", P, [
         ("flutter-precompiled.yml", PRECOMPILED_MERGE, PRECOMPILED_MERGE.replace(' --sha256 "$BINARIES_SHA256"', ""))],

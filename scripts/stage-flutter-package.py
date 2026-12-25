@@ -3,7 +3,9 @@
 
 Python >= 3.11, stdlib only. Packing uses cargo package --locked --no-verify;
 it does not compile. --core-archive and --gs1-archive accept already packed
-candidates. --extract safely unpacks the immutable stage in downstream CI jobs.
+candidates. --extract safely unpacks the immutable stage in downstream CI jobs;
+--sha256 is the digest the job that packed it gave as an output, and another
+archive is refused before anything is written.
 
 The core is vendored under rust/vendor/ and the binding's scanner-core path
 points there. When the candidate has the GS1 crate, the core's packed manifest
@@ -184,6 +186,15 @@ def read_tree(root):
         else:
             require(path.is_dir(), f"non-regular staged file: {path}")
     return files
+
+
+def extract(archive, sha256, output):
+    """Unpack ARCHIVE into OUTPUT, when it is the one whose digest the job that packed it gave."""
+    require(re.fullmatch(r"[0-9a-f]{64}", sha256), f"--sha256 is not 64 hexadecimal characters: {sha256!r}")
+    data = archive.read_bytes()
+    found = hashlib.sha256(data).hexdigest()
+    require(found == sha256, f"{archive} is not the archive the stage job packed: sha256 {found}, not {sha256}")
+    write_tree(output, read_archive(data))
 
 
 def subfiles(files, prefix):
@@ -858,6 +869,20 @@ def self_test():
             with self.assertRaises(ValueError):
                 read_archive(gzip.decompress(self.pack()) + b"hidden")
 
+        def test_extracts_the_archive_its_packing_job_hashed(self):
+            with tempfile.TemporaryDirectory() as temp:
+                archive, output = pathlib.Path(temp) / "stage.tar.gz", pathlib.Path(temp) / "package"
+                archive.write_bytes(archive_bytes({"rust/src/lib.rs": b"pub fn scan() {}\n"}))
+                packed = hashlib.sha256(archive.read_bytes()).hexdigest()
+                for digest in ("", "0" * 63, packed.upper(), packed + "\n", f"{packed}  stage.tar.gz"):
+                    with self.subTest(digest=digest), self.assertRaisesRegex(ValueError, "64 hexadecimal"):
+                        extract(archive, digest, output)
+                with self.assertRaisesRegex(ValueError, f"not the archive the stage job packed: sha256 {packed}"):
+                    extract(archive, "0" * 64, output)
+                self.assertFalse(output.exists())
+                extract(archive, packed, output)
+                self.assertEqual(read_tree(output), {"rust/src/lib.rs": b"pub fn scan() {}\n"})
+
         def test_normalized_dependencies(self):
             self.snapshot["Cargo.toml"] += b'\n[workspace.dependencies]\nserde = "1"\n'
             original = self.snapshot[f"{CORE}/Cargo.toml"] + b'\n[dependencies]\nserde.workspace = true\n'
@@ -1093,14 +1118,17 @@ def main():
     parser.add_argument("--gs1-archive", type=pathlib.Path, help="the packed GS1 crate, with --core-archive")
     parser.add_argument("--cargo-wrapper", help="invoke Cargo as WRAPPER cargo ...")
     parser.add_argument("--extract", type=pathlib.Path, help="safely extract a previously staged archive; no Cargo")
+    parser.add_argument("--sha256", help="with --extract: the archive's expected SHA-256, 64 lowercase characters")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         return self_test()
     if not args.output:
         parser.error("--output is required")
+    if (args.extract is None) != (args.sha256 is None):
+        parser.error("--extract and --sha256 go together")
     if args.extract:
-        write_tree(args.output, read_archive(args.extract.read_bytes()))
+        extract(args.extract, args.sha256, args.output)
         return 0
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", CORE, GS1, BINDING, "Cargo.toml", "Cargo.lock",

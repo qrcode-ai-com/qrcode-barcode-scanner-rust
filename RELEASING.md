@@ -1187,7 +1187,12 @@ on the tag:
    and inspects the result with `--swift-package`.
 
 Both jobs compare the file with that output, never with a digest from the
-artifact, which would change with it.
+artifact, which would change with it. The staged candidate travels the same way
+in `flutter.yml`, `flutter-precompiled.yml` and `flutter-qualification.yml`: the
+job `stage` gives its SHA-256 as an output, and every job that unpacks it passes
+that output to `scripts/stage-flutter-package.py`, which refuses another archive
+before it writes a file. `flutter-stage.sha256` stays in the artifact for the
+owner's `publish` below.
 
 The order of a release does not change, and the owner has nothing more to sign.
 The library travels inside the pub.dev archive, so there is no address and no

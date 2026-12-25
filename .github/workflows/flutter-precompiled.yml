@@ -53,7 +53,10 @@ jobs:
   stage:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    # The archive's digest leaves this job as an output, not beside the archive in
+    # the artifact, where whoever changed one could change both.
     outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
       config: ${{ steps.config.outputs.shipped }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -67,6 +70,7 @@ jobs:
           python3 scripts/flutter-precompiled.py --self-test
           python3 scripts/flutter-swift-package.py --self-test
       - name: Stage the portable Flutter package
+        id: pack
         run: |
           mkdir flutter-artifact
           python3 scripts/stage-flutter-package.py \
@@ -74,6 +78,7 @@ jobs:
             --archive flutter-artifact/flutter-stage.tar.gz \
             --receipt flutter-artifact/flutter-stage.json
           (cd flutter-artifact && shasum -a 256 flutter-stage.tar.gz > flutter-stage.sha256)
+          echo "sha256=$(shasum -a 256 flutter-artifact/flutter-stage.tar.gz | cut -c 1-64)" >> "$GITHUB_OUTPUT"
       - name: Whether the staged package ships rust/cargokit.yaml
         id: config
         run: |
@@ -135,10 +140,11 @@ jobs:
           name: flutter-stage
           path: flutter-artifact
       - name: Verify and extract the staged archive
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
         run: |
-          (cd flutter-artifact && shasum -a 256 -c flutter-stage.sha256)
           python3 scripts/stage-flutter-package.py \
-            --extract flutter-artifact/flutter-stage.tar.gz \
+            --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" \
             --output /tmp/flutter-validation/bindings/flutter
       - name: Install the NDK
         if: matrix.platform == 'android'
@@ -308,10 +314,11 @@ jobs:
           name: flutter-stage
           path: flutter-artifact
       - name: Verify and extract the staged archive
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
         run: |
-          (cd flutter-artifact && shasum -a 256 -c flutter-stage.sha256)
           python3 scripts/stage-flutter-package.py \
-            --extract flutter-artifact/flutter-stage.tar.gz \
+            --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" \
             --output /tmp/flutter-validation/bindings/flutter
           python3 scripts/flutter-precompiled.py check-config --config /tmp/flutter-validation/bindings/flutter/rust/cargokit.yaml
       - name: Install the NDK
@@ -365,9 +372,9 @@ jobs:
           name: flutter-precompiled-ios
           path: built/ios
       - name: Verify and extract the staged archive
-        run: |
-          (cd unsigned && shasum -a 256 -c flutter-stage.sha256)
-          python3 scripts/stage-flutter-package.py --extract unsigned/flutter-stage.tar.gz --output "$RUNNER_TEMP/package"
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
+        run: python3 scripts/stage-flutter-package.py --extract unsigned/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output "$RUNNER_TEMP/package"
       # The digests come from the jobs that built the binaries, never from the artifacts. The upload is the
       # next step, so nothing touches the bytes once they are compared.
       - name: One unsigned set for the owner to sign
@@ -418,10 +425,11 @@ jobs:
           name: flutter-stage
           path: flutter-artifact
       - name: Verify and extract the staged archive
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
         run: |
-          (cd flutter-artifact && shasum -a 256 -c flutter-stage.sha256)
           python3 scripts/stage-flutter-package.py \
-            --extract flutter-artifact/flutter-stage.tar.gz \
+            --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" \
             --output /tmp/flutter-validation/bindings/flutter
       - name: Every published binary verifies
         run: |
