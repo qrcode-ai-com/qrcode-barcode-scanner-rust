@@ -255,6 +255,13 @@ export interface OccurrenceGeometry {
 /** One physical copy of a detection's content. */
 export interface Occurrence {
   geometry: OccurrenceGeometry;
+  /**
+   * The red light its dark part sends back over the red light its light part does: 0 for black on white, near 1 when
+   * the two hold the same red, over 1 when the dark part holds more. An estimate from the red channel of this picture,
+   * in linear light and to a thousandth, not a measure of ink. Absent when the picture has no colour or a transparent
+   * background, when kind is neither quad nor segment, and when the pixels cannot be parted or hold no red to compare.
+   */
+  red_ratio?: number;
 }
 
 /** How far one stress axis goes before the code stops reading. */

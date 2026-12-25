@@ -72,6 +72,22 @@ mod decimal {
         ser.serialize_f64(of(*value))
     }
 
+    /// An optional `f32` field.
+    #[allow(
+        clippy::ref_option,
+        clippy::trivially_copy_pass_by_ref,
+        reason = "serde's serialize_with passes the field by reference"
+    )]
+    pub(super) fn serialize_option<S: Serializer>(
+        value: &Option<f32>,
+        ser: S,
+    ) -> Result<S::Ok, S::Error> {
+        match value {
+            Some(value) => ser.serialize_some(&of(*value)),
+            None => ser.serialize_none(),
+        }
+    }
+
     /// An array of `f32` fields, element by element, in serde's own array
     /// shape (a tuple).
     pub(super) fn serialize_array<S: Serializer, const N: usize>(
@@ -487,6 +503,24 @@ pub struct Detection {
 pub struct Occurrence {
     /// What a reader measured of it, as measured.
     pub geometry: OccurrenceGeometry,
+    /// The red light its dark part sends back over the red light its light
+    /// part does (spec/01 § Occurrences): 0 for black on white, near 1 when
+    /// the two hold the same red, over 1 when the dark part holds more. An
+    /// estimate from the red channel of this picture, in linear light and to
+    /// a thousandth, not a measure of ink: a deep red ink can look dark on a
+    /// screen and reflect most of a red light. `None` (key absent): the
+    /// picture has no colour or was read over a background the scanner chose,
+    /// the geometry is neither a quad nor a segment, or its pixels cannot be
+    /// parted or hold no red to compare.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "decimal::serialize_option"
+        )
+    )]
+    pub red_ratio: Option<f32>,
 }
 
 /// What a reader measured of one symbol, in stored-pixel image
@@ -1542,6 +1576,7 @@ mod tests {
                         ],
                         reader: Some(EngineKind::Rqrr),
                     },
+                    red_ratio: Some(0.631),
                 }],
             }],
             score: Some(full_score()),

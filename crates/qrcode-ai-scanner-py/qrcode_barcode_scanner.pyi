@@ -33,8 +33,11 @@ class ScanReport(TypedDict):
     each physical copy of that content was measured, earliest first, as
     ``{"geometry": {"kind", "points", "reader"}}``: ``kind`` is ``"quad"``,
     ``"segment"``, ``"partial"`` or ``"unavailable"`` (no point, ``reader``
-    ``None``). Never read a segment as the symbol's extent or height
-    (spec/01 § Occurrences)."""
+    ``None``). Never read a segment as the symbol's extent or height. The
+    optional ``red_ratio`` key of an occurrence is the red light its dark
+    part sends back over the red light its light part does (``0.0`` for
+    black on white), estimated from the picture and not a measure of ink;
+    absent when it was not measured (spec/01 § Occurrences)."""
     score: dict[str, Any] | None
     """The judgment of ``detections[0]``. ``None`` when no judgment was
     published: no detection · a configuration that computes no score

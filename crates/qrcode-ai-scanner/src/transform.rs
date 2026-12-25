@@ -43,6 +43,12 @@ impl SourcePlanes {
         self.rgb.is_some()
     }
 
+    /// The interleaved RGB (w*h*3) the source carried. `None` for grayscale
+    /// sources.
+    pub(crate) fn rgb(&self) -> Option<&[u8]> {
+        self.rgb.as_deref()
+    }
+
     /// Materialize one color channel as a luma plane. `None` for grayscale sources.
     pub(crate) fn channel(&self, channel: Channel) -> Option<LumaImage> {
         let rgb = self.rgb.as_ref()?;
@@ -252,6 +258,21 @@ fn flatten(
 }
 
 /// Otsu binarization: maximize between-class variance, map `luma > t → 255`.
+pub(crate) fn otsu_threshold(img: &LumaImage) -> LumaImage {
+    // four counters per value: on a single one, a run of equal pixels (most
+    // of a clean or a binarized image) makes each increment wait for the
+    // write of the one before it
+    let threshold = otsu_level(&histogram(img.data()));
+    let data = img
+        .data()
+        .iter()
+        .map(|&px| if px > threshold { 255 } else { 0 })
+        .collect();
+    LumaImage::new(data, img.width(), img.height())
+}
+
+/// The value Otsu's method cuts a histogram at: the first one that parts its
+/// counts, up to it and past it, with the largest between-class variance.
 #[expect(
     clippy::cast_precision_loss,
     reason = "counts/sums are bounded by Limits::max_pixels (64MP·255 < 2^52) — exact in f64"
@@ -260,12 +281,8 @@ fn flatten(
     clippy::needless_range_loop,
     reason = "t is simultaneously the histogram index AND the candidate threshold value"
 )]
-pub(crate) fn otsu_threshold(img: &LumaImage) -> LumaImage {
-    // four counters per value: on a single one, a run of equal pixels (most
-    // of a clean or a binarized image) makes each increment wait for the
-    // write of the one before it
-    let histogram = histogram(img.data());
-    let total: u64 = img.data().len() as u64;
+pub(crate) fn otsu_level(histogram: &[u64; 256]) -> u8 {
+    let total: u64 = histogram.iter().sum();
     let weighted_sum: u64 = histogram
         .iter()
         .enumerate()
@@ -296,13 +313,7 @@ pub(crate) fn otsu_threshold(img: &LumaImage) -> LumaImage {
         }
     }
 
-    let threshold = u8::try_from(best_threshold).unwrap_or(u8::MAX);
-    let data = img
-        .data()
-        .iter()
-        .map(|&px| if px > threshold { 255 } else { 0 })
-        .collect();
-    LumaImage::new(data, img.width(), img.height())
+    u8::try_from(best_threshold).unwrap_or(u8::MAX)
 }
 
 /// Exact photometric inversion.

@@ -67,7 +67,8 @@ expression: full_report()
               }
             ],
             "reader": "rqrr"
-          }
+          },
+          "red_ratio": 0.631
         }
       ]
     }

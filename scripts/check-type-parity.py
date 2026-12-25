@@ -98,6 +98,7 @@ OPTIONAL_FIELDS: dict[str, set[str]] = {
     "AxisScore": {"refined_failed_at"},
     "DecodedContent": {"eci", "fnc1", "symbology_identifier"},
     "Detection": {"occurrences"},
+    "Occurrence": {"red_ratio"},
     "PipelineTrace": {"budget_exhausted", "saturation", "formats"},
     "RetailPack": {"gtin_native", "label", "transmissions", "conflicts"},
     "RetailRestricted": {"label"},
