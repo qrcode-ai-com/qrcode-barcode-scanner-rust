@@ -69,7 +69,7 @@ La stessa chiamata legge tutti i codici di una foto: qui, cinque formati su un b
 
 Per provare senza installare niente, apri il [notebook in italiano su Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.it.ipynb): legge queste foto e poi la tua.
 
-Un’immagine senza codici non è un errore: `report["detections"]` è una lista vuota. Se invece nell’immagine vedi un codice, leggi [perché un QR code o un codice a barre non si legge](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning) (in inglese).
+Un’immagine senza codici non è un errore: `report["detections"]` è una lista vuota. Se invece nell’immagine vedi un codice, leggi [perché un QR code o un codice a barre non si legge](https://qrcode-ai-com.github.io/it/qr-code-non-funziona/).
 
 ## Che cosa leggere dopo
 

@@ -58,7 +58,7 @@ link its `QRCodeBarcodeScanner` library:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.1"),
+    .package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -68,10 +68,10 @@ targets: [
 ```
 
 <Note>
-Version 0.14.1 is the tag `0.14.1` of
+Version 0.14.2 is the tag `0.14.2` of
 [`qrcode-ai-com/qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift).
 Its `Package.swift` pins the prebuilt xcframework of the release
-[`swift-v0.14.1`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.1)
+[`swift-v0.14.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.2)
 by its checksum, so no Rust toolchain is needed. On 22 December 2026 a clean
 SwiftPM consumer on macOS resolved that tag, built it and read a QR code and a
 Code 128 in the three profiles, with no time budget; a scan on an iOS simulator or device is not yet

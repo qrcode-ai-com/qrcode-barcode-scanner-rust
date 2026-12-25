@@ -9115,11 +9115,11 @@
   },
   "skill": {
     "name": "qrcode-barcode-scanner",
-    "version": "0.2.9",
-    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.1",
-    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.1/qrcode-barcode-scanner-skill-0.2.9.tar.gz",
-    "sha256": "21be6cb5932c318a4a6382c4a0d548abfa6f88aea5eaa8bb3684a52795af4bd7",
-    "revision": "512f6bd27aadf30a32eea1ec3e1f4d78ac7cc717",
+    "version": "0.2.10",
+    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.2",
+    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.2/qrcode-barcode-scanner-skill-0.2.10.tar.gz",
+    "sha256": "397aba0a881cba6dd7dbd0ed5409dab1b493b0183644efa8bf3ac4ae78a1e627",
+    "revision": "f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7",
     "path": "skills/qrcode-barcode-scanner"
   },
   "integrations": {

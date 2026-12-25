@@ -1,5 +1,9 @@
 # What changed
 
+## 0.1.2
+
+- The MCP server 0.4.2 and the skill 0.2.10 come with the package, on scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+
 ## 0.1.1
 
 - The page opens on a photo with five codes and the answer the agent gives, and shows a picture without a code.

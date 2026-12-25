@@ -518,7 +518,7 @@ match = '0\.11\.0'
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
 paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx", "docs/readme/*.md"]
-match = '`QRCodeBarcodeScanner` 0\.14\.1|swift-v0\.14\.1|qrcode-barcode-scanner-swift\.git", from: "0\.14\.1"|tag `0\.14\.1`|Swift package 0\.14\.1|SwiftPM, 0\.14\.1'
+match = '`QRCodeBarcodeScanner` 0\.14\.2|swift-v0\.14\.2|qrcode-barcode-scanner-swift\.git", from: "0\.14\.2"|tag `0\.14\.2`|Swift package 0\.14\.2|SwiftPM, 0\.14\.2'
 
 # ------------------------------------------------------------------ lines that follow another source than their file
 
@@ -561,6 +561,11 @@ match = 'release-0\.11\.0\.json|preserves the immutable v0\.11\.0'
 keep = "The runbook names 0.11.0 where it records what was done for that release."
 paths = ["RELEASING.md"]
 match = '0\.11\.0|Engine source remains'
+
+[[line]]
+keep = "The dated record of a published skill, container image or service image: it names the engine or the tag of its own day, whatever the current version."
+paths = ["RELEASING.md"]
+match = '^skill 0\.2\.7, released alone, uses the published scanner|`\) under the tag `0\.1[2-9]\.\d+`\.$|^engine 0\.1[2-9]\.\d+\. A signed-out read of `'
 
 [[line]]
 keep = "The runbook records which Artifact Hub tag was still missing on the day an image was published."
