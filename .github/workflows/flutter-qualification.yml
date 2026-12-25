@@ -77,7 +77,7 @@ jobs:
             timeout: 75
           - check: Unsigned iOS build and simulator tests
             platform: ios
-            runner: macos-15
+            runner: macos-latest
             targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
             timeout: 75
     runs-on: ${{ matrix.runner }}
