@@ -74,12 +74,12 @@ The [OpenClaw guide for QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/in
 and the [OpenClaw guide for barcodes](https://qrcode-ai.com/en-US/barcode-scanner/integrations/openclaw)
 show each step.
 
-## Five codes in one photo
+## Five codes in one picture
 
 Send [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg)
 and ask:
 
-> Read every code in this photo with the full profile. Give the format and the
+> Read every code in this picture with the full profile. Give the format and the
 > exact text of each one.
 
 ![A market table seen from above: five codes on four printed labels among limes, basil, asparagus and radishes](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
