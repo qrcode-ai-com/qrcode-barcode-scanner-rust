@@ -2,7 +2,7 @@
 
 在 Dify 工作流或智能体中识别图片里的二维码和条形码。插件只有一个工具：把用户上传的图片交给它，下一步就能得到每个码的文本。扫描在你的 Dify 插件运行环境中完成，不需要模型，不需要 API 密钥，也不会把图片上传到其他服务。
 
-![从上方拍摄的市场货摊，以及扫描器在照片中识别出的五个码：香蒜酱标签上的二维码、罗勒卡片上的 Data Matrix、收据上的 Aztec 码和 Code 128，以及青柠贴纸上的 EAN-13](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)
+![从上方看到的市场货摊，以及扫描器在图片中识别出的五个码：香蒜酱标签上的二维码、罗勒卡片上的 Data Matrix、收据上的 Aztec 码和 Code 128，以及青柠贴纸上的 EAN-13](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)
 
 ## 安装
 
@@ -40,7 +40,7 @@ Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAI
 
 ![阳光下咖啡馆桌上的一杯咖啡和一个可颂，图中没有码](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293)
 
-这张照片里没有码，所以工具返回 `No QR code or barcode found.`，`count` 为 0。
+这张图片里没有码，所以工具返回 `No QR code or barcode found.`，`count` 为 0。
 
 ## 没有结果，或者工具报错
 

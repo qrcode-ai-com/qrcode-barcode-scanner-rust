@@ -2,7 +2,7 @@
 
 Leia os QR Codes e códigos de barras de uma imagem em um workflow ou agente do Dify. O plugin tem uma só ferramenta: entregue a ela a imagem que o usuário enviou e a próxima etapa recebe o texto de cada código. A leitura acontece no ambiente de plugins do seu Dify, sem modelo, sem chave de API e sem enviar a imagem para outro serviço.
 
-![Uma mesa de feira vista de cima e os cinco códigos que o leitor encontrou na foto: um QR Code na etiqueta do pesto, um Data Matrix no cartão do manjericão, um código Aztec e um Code 128 no recibo e um EAN-13 no adesivo do limão](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)
+![Uma mesa de feira vista de cima e os cinco códigos que o leitor encontrou na imagem: um QR Code na etiqueta do pesto, um Data Matrix no cartão do manjericão, um código Aztec e um Code 128 no recibo e um EAN-13 no adesivo do limão](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)
 
 ## Instalação
 
@@ -11,7 +11,7 @@ No Dify, abra **Plugins › Marketplace**, procure **QR Code & Barcode Scanner**
 ## Teste com um resultado conhecido
 
 1. Crie um workflow com uma entrada de imagem e adicione a ferramenta **Ler QR Codes e códigos de barras**.
-2. Passe o arquivo em **Imagem** e execute o workflow com [a foto acima sem as legendas](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg).
+2. Passe o arquivo em **Imagem** e execute o workflow com [a imagem acima sem as legendas](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg).
 
 A ferramenta responde:
 
@@ -40,7 +40,7 @@ Para testar com o seu próprio conteúdo, crie um código com o [gerador de QR C
 
 ![Um café e um croissant em uma mesa ensolarada, sem nenhum código na imagem](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293)
 
-Esta foto não tem nenhum código: a ferramenta responde `No QR code or barcode found.` e `count` é 0.
+Esta imagem não tem nenhum código: a ferramenta responde `No QR code or barcode found.` e `count` é 0.
 
 ## Nada encontrado ou erro
 

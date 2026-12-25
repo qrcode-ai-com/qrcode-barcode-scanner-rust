@@ -14,7 +14,7 @@ Read the QR codes and barcodes in an image from a Dify workflow or agent. The pl
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
   </picture>
 </p>
 
@@ -27,7 +27,7 @@ Dify then installs the plugin's two dependencies from PyPI: dify_plugin 0.11.1 a
 ## Try it with a known result
 
 1. Create a workflow with an image file input, then add **Tools › QR Code & Barcode Scanner › Scan QR codes and barcodes**.
-2. Pass the file as **Image** and run the workflow with [the photo above without its labels](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128.
+2. Pass the file as **Image** and run the workflow with [the picture above without its labels](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg). It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128.
 
 The tool answers:
 
@@ -87,7 +87,7 @@ The [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-r
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="100%">
 </p>
 
-This photo holds no code. The tool answers `No QR code or barcode found.`, `count` is 0, `complete` is true and the workflow goes on. Test `count` in an If/Else node to choose the next step.
+This picture holds no code. The tool answers `No QR code or barcode found.`, `count` is 0, `complete` is true and the workflow goes on. Test `count` in an If/Else node to choose the next step.
 
 | What you see | What to do |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 Dify のワークフローやエージェントで、画像の中の QR コードとバーコードを読み取ります。ツールは 1 つだけです。ユーザーがアップロードした画像を渡すと、次のステップで各コードのテキストを使えます。読み取りは Dify のプラグイン実行環境の中で行われ、モデルも API キーも不要で、画像を他のサービスに送りません。
 
-![上から撮影した市場のテーブルと、スキャナーが写真から読み取った 5 つのコード：ペーストのタグの QR コード、バジルのカードの Data Matrix、レシートの Aztec コードと Code 128、ライムのシールの EAN-13](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)
+![上から見た市場のテーブルと、スキャナーが画像から読み取った 5 つのコード：ペーストのタグの QR コード、バジルのカードの Data Matrix、レシートの Aztec コードと Code 128、ライムのシールの EAN-13](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)
 
 ## インストール
 
@@ -11,7 +11,7 @@ Dify で**プラグイン › Marketplace** を開き、**QR Code & Barcode Scan
 ## 結果のわかっている画像で試す
 
 1. 画像ファイルの入力があるワークフローを作り、ツール**QRコードとバーコードを読み取る**を追加します。
-2. ファイルを**画像**に渡し、[上の写真のラベルなし版](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)で実行します。
+2. ファイルを**画像**に渡し、[上の画像のラベルなし版](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)で実行します。
 
 ツールの答え：
 
@@ -40,7 +40,7 @@ Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAI
 
 ![日の当たるカフェのテーブルに置かれたコーヒーとクロワッサン。コードは写っていません](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293)
 
-この写真にはコードがないため、ツールは `No QR code or barcode found.` と答え、`count` は 0 になります。
+この画像にはコードがないため、ツールは `No QR code or barcode found.` と答え、`count` は 0 になります。
 
 ## 見つからないとき、エラーになるとき
 
