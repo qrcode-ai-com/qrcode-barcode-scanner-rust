@@ -118,25 +118,36 @@ settle a stage, stop S5 or be published:
   read the scanner decodes that symbology once on the plane at three
   quarters of its size. The pinned decoder (`qrcode-ai-rxing` 0.10.1, like
   rxing 0.9.4) enables this for small DataBar images too. A read still waiting when the walk ends is refused.
-- **A second scan line.** A UPC-E, EAN-8, EAN-13 or UPC-A read is kept
-  only when its digits read again on a second line: beside the line they
-  were read on, between three and eight modules away on either side, or on
+- **A second scan line.** A UPC-E, EAN-8, EAN-13, UPC-A, ITF, Codabar,
+  Code 128 or Telepen read, or that of a short Code 39 or Code 93, is kept
+  only when its content reads again on a second line: beside the line it
+  was read on, between three and eight modules away on either side, or on
   that line turned six degrees either way about its middle, for bars too
-  short or too turned to hold a parallel line. The bars of a real symbol
+  short or too turned to hold a parallel line. Light bars on a dark ground
+  are held to it as dark ones are. Bars under three pixels a
+  module can also be kept by the light of the rows beside, when it is that
+  of the row that read. The scanner then goes on to the next rows, so a
+  read it refuses does not hide the symbol beside it. The bars of a real symbol
   are many modules tall, so lines across them read; the digits a reader
   finds along one line of a QR code drawn with heart-shaped or round
   modules read on that line, or on the other side of the same modules, at
   every scale. The three modules are a measured choice: they refuse every
-  such read on 1,400 synthetic heart-module QR codes, and nothing proves
-  they refuse all of them. Refused, such a read does not end the walk,
-  which goes on to the QR code. An upright symbol of these four with very
-  short bars, read on one line only, is no longer read. Measured on clean
+  such EAN and UPC read on 1,400 synthetic heart-module QR codes, and
+  nothing proves they refuse all of them. Refused, such a read does not end the walk,
+  which goes on to the QR code. An upright symbol with very
+  short bars, read on one line only, is no longer read, whichever of these
+  symbologies it is. Measured, for the EAN and UPC ones, on clean
   renders from 1.5 to 12 px per module: read at mid-height, bars five
   modules tall or less are refused and six or more are read (six are
   refused too at 1.5 px per module); read at the edge of the bars, three
   modules or less are refused and four or more are read. Every other
   render, bars of 6 to 12, 20, 40 and 69 modules turned up to 25 degrees,
   reads as before; blurred or noisy captures were not measured.
+- **The light of the row.** An EAN-13, UPC-A, EAN-8 or UPC-E can be read
+  wrong on every one of its rows, with a right check digit. Such a read is
+  refused when the light of the row says another number much better, and an
+  EAN-8 or a UPC-E when its modules explain too little of it. The other
+  number is not published.
 - **Read checks.** A DataBar or DataBar Limited text is its GTIN-14
   (fourteen digits; the decoder takes the linkage flag of a symbol linked
   to a composite component off its value); a plain port read whose bytes
@@ -198,7 +209,7 @@ makes the *cut point* machine-dependent, and the report says when it cut:
 a planned stage, attempt or rescue candidate the deadline prevents sets
 `trace.budget_exhausted: true` (partial); `false` is the unbounded report.
 The grid re-derivations, the re-read, the end-of-walk pass, the
-confirmation decodes, the second lines of a UPC/EAN read and the measurement
+confirmation decodes, the second lines of a linear read and the measurement
 of the primary QR Code's correction margin in the image have no budget and
 never set it. Cross-platform, libm transcendentals may differ in
 the last ulp; rxing's PDF417 decoder breaks ties in randomized order (the

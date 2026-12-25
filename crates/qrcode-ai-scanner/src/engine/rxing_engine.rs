@@ -38,9 +38,11 @@ use rxing::RXingResultMetadataValue as MetaValue;
 use super::RawDetection;
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::identifier::{self as symbology_identifier, Stated};
+use super::linear_rows::Word;
 use super::locate::{Frame, LocateHint};
 use super::multi_reader::Reach;
 use super::occurrence::{Footprint, Kind};
+use super::scan_line::SecondLines;
 use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::{Margin, bitstream};
@@ -146,58 +148,163 @@ fn formats_for(only: Symbology) -> std::collections::HashSet<rxing::BarcodeForma
     std::collections::HashSet::from([format])
 }
 
-/// The reads of a whole pass under `filter`, ended as `reach` says.
+/// One rxing pass under `filter`, ended as `reach` says. The decoder panics
+/// caught on the second lines of its linear reads are counted there. The rows
+/// of a linear reader go on past a read the walk will not collect
+/// (`scan_line::Judge`): it gives way to a better one of another row. The
+/// reads carry what was answered of them.
+///
+/// `expanded_pass`: with the `DataBar` Expanded reader's own pass over the
+/// image, or without it (07-pipeline property 8): the readers of the
+/// filter's general pass, rMQR's where the filter reads it alone, and
+/// nothing else. That pass reads `DataBar` Expanded alone, so what this
+/// leaves out is never a QR-family read.
 pub(super) fn decode(
     luma: &LumaImage,
     filter: super::FormatFilter,
+    expanded_pass: bool,
     reach: &Reach<'_>,
 ) -> Vec<RawDetection> {
-    decode_until(luma, filter, true, &|_| false, reach)
-}
-
-/// [`decode`] without the `DataBar` Expanded reader's own pass over the
-/// image (07-pipeline property 8): the readers of the filter's general pass,
-/// rMQR's where the filter reads it alone, and nothing else. That pass reads
-/// `DataBar` Expanded alone, so what this leaves out is never a QR-family
-/// read.
-pub(super) fn decode_without_expanded(
-    luma: &LumaImage,
-    filter: super::FormatFilter,
-    reach: &Reach<'_>,
-) -> Vec<RawDetection> {
-    decode_until(luma, filter, false, &|_| false, reach)
+    let judge = super::scan_line::Judge::of(luma);
+    let reads = decode_until(
+        luma,
+        filter,
+        expanded_pass,
+        &|_| false,
+        &|read| match judge.says(read) {
+            SecondLines::Same => Word::Kept,
+            SecondLines::Alike => Word::Held,
+            SecondLines::Another | SecondLines::Nothing => Word::Refused,
+        },
+        reach,
+    );
+    let reads = reads.into_iter().map(|read| judge.sealed(read)).collect();
+    reach.count(judge.panics());
+    reads
 }
 
 /// Whether a pass restricted to `symbology` makes a read `admits` accepts.
 /// The pass ends at the first such read ([`decode_until`]): the regions
 /// around it are not searched, and the answer is the one the whole pass
 /// would give (a read it filters out as a duplicate carries the content of
-/// the read that replaces it).
+/// the read that replaces it). A linear reader goes on past a row that reads
+/// something else, as the walk's goes on past a read it refuses.
 pub(super) fn probe(
     luma: &LumaImage,
     symbology: Symbology,
     admits: &dyn Fn(&RawDetection) -> bool,
     reach: &Reach<'_>,
 ) -> bool {
-    let only = super::FormatFilter::Only(symbology);
-    decode_until(luma, only, true, admits, reach)
-        .iter()
-        .any(admits)
+    decode_until(
+        luma,
+        super::FormatFilter::Only(symbology),
+        true,
+        admits,
+        &|read| {
+            if admits(read) {
+                Word::Kept
+            } else {
+                Word::Refused
+            }
+        },
+        reach,
+    )
+    .iter()
+    .any(admits)
+}
+
+/// Rows of a band [`rows_read`] asks.
+const ROWS_OF_A_BAND: usize = 32;
+
+/// What at most [`ROWS_OF_A_BAND`] rows of `band`, spread over it, read as
+/// symbols of `symbology`, from their end toward their start when `backward`,
+/// asked until one reads `raw`. The rows are read as the walk's linear pass
+/// reads them, under the same hints, and nothing else of the pass runs.
+///
+/// `inverted`: a read of the inverted view asked, light bars on a dark
+/// ground. That view gives its rows out of the image's black matrix, which
+/// tells small bars apart less well than the row of pixels a dark bar is read
+/// on: a light band is asked as a dark one is first, on its pixels turned to
+/// their opposite, then on the view that made the read.
+pub(super) fn rows_read(
+    band: &LumaImage,
+    symbology: Symbology,
+    backward: bool,
+    inverted: bool,
+    raw: &[u8],
+) -> SecondLines {
+    let rows = |mut image| rows_say(&mut image, symbology, backward, raw);
+    if !inverted {
+        return bitmap(band).map_or(SecondLines::Nothing, rows);
+    }
+    let light = crate::transform::invert(band);
+    let said = bitmap(&light).map_or(SecondLines::Nothing, rows);
+    if said == SecondLines::Same {
+        return said;
+    }
+    let view = bitmap(band).map(|mut image| {
+        image.invert();
+        image
+    });
+    match view.map_or(SecondLines::Nothing, rows) {
+        SecondLines::Nothing => said,
+        again => again,
+    }
+}
+
+/// What the rows [`rows_read`] asks of one view of a band, `image`, read.
+fn rows_say<B: rxing::Binarizer>(
+    image: &mut rxing::BinaryBitmap<B>,
+    symbology: Symbology,
+    backward: bool,
+    raw: &[u8],
+) -> SecondLines {
+    use rxing::oned::OneDReader as _;
+    let hints = rxing::DecodeHints {
+        AssumeGs1: Some(true),
+        TryHarder: Some(true),
+        PossibleFormats: Some(formats_for(symbology)),
+        ..Default::default()
+    };
+    let mut said = SecondLines::Nothing;
+    let mut reader = rxing::oned::MultiFormatOneDReader::new(&hints);
+    let height = image.get_height();
+    let asked = height.min(ROWS_OF_A_BAND);
+    for i in 0..asked {
+        let number = (2 * i + 1) * height / (2 * asked);
+        let Ok(mut row) = image.get_black_row(number) else {
+            continue;
+        };
+        if backward {
+            row.to_mut().reverse();
+        }
+        let number = u32::try_from(number).unwrap_or(u32::MAX);
+        let read = reader.decode_row(number, &row, &hints);
+        match read.ok().and_then(|result| observe(&result)) {
+            Some(read) if read.raw == raw => return SecondLines::Same,
+            Some(_) => said = SecondLines::Another,
+            None => {}
+        }
+    }
+    said
 }
 
 /// One rxing pass under `filter`, ended at the first read whose observation
 /// `stop` accepts: that read is then the only one returned. `expanded_pass`:
 /// the `DataBar` Expanded reader's own pass runs where the filter reads that
-/// symbology ([`decode_without_expanded`]).
+/// symbology ([`decode`]). A linear reader goes on past a row whose read
+/// `keep` does not keep (`linear_rows`).
 fn decode_until(
     luma: &LumaImage,
     filter: super::FormatFilter,
     expanded_pass: bool,
     stop: &dyn Fn(&RawDetection) -> bool,
+    keep: &dyn Fn(&RawDetection) -> Word,
     reach: &Reach<'_>,
 ) -> Vec<RawDetection> {
     use rxing::BarcodeFormat as F;
     let stop = |result: &rxing::RXingResult| observe(result).is_some_and(|read| stop(&read));
+    let keep = |result: &rxing::RXingResult| observe(result).map_or(Word::Kept, |read| keep(&read));
     let possible = match filter {
         super::FormatFilter::All => None,
         super::FormatFilter::NonQr => Some(std::collections::HashSet::from([
@@ -271,7 +378,7 @@ fn decode_until(
     };
 
     let mut results = if general {
-        decode_all(luma, &mut hints, &stop, reach).unwrap_or_default()
+        decode_all(luma, &mut hints, &stop, &keep, reach).unwrap_or_default()
     } else {
         Vec::new()
     };
@@ -321,11 +428,12 @@ fn decode_all(
     luma: &LumaImage,
     hints: &mut rxing::DecodeHints,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
+    keep: &dyn Fn(&rxing::RXingResult) -> Word,
     reach: &Reach<'_>,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     hints.TryHarder = hints.TryHarder.or(Some(true));
     let mut image = bitmap(luma)?;
-    let mut reader = super::multi_reader::FormatReader::within(reach);
+    let mut reader = super::multi_reader::FormatReader::keeping(keep).within(reach);
     let reads =
         super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop, reach);
     reach.count(reader.panics());
@@ -423,6 +531,14 @@ fn port_modifier(symbology: Symbology, modifier: Option<u8>) -> (EciEvidence, Fn
     (eci, fnc1, identifier)
 }
 
+/// Whether the reader read `result` on the inverted view of the image.
+fn inverted(result: &rxing::RXingResult) -> bool {
+    matches!(
+        result.getRXingResultMetadata().get(&MetaKey::IS_INVERTED),
+        Some(MetaValue::IsInverted(true))
+    )
+}
+
 /// Map one rxing result to an observation. `None`: a format we refuse to
 /// publish, or a QR-family result whose original bytes cannot be
 /// established — never published with a stand-in.
@@ -454,6 +570,9 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         location: None,
         matrix_region: None,
         footprint: Footprint::unavailable(),
+        line: None,
+        inverted: inverted(result),
+        second_lines: None,
         locate: None,
         needs_confirmation: false,
         linked_composite: false,
@@ -574,6 +693,12 @@ fn non_qr(
         }
     };
     detection.footprint = footprint(symbology, None, result.getPoints());
+    detection.line = match (symbology, result.getPoints()) {
+        (Symbology::Codabar | Symbology::Telepen, [a, b]) => {
+            Some([a, b].map(|p| Point { x: p.x, y: p.y }))
+        }
+        _ => None,
+    };
     detection.raw = non_qr_raw(&text);
     detection.identifier = Stated::of(symbology_identifier::of_read(
         symbology,
@@ -1180,6 +1305,9 @@ fn footprint(symbology: Symbology, reader: Option<Reader>, points: &[rxing::Poin
     let quad = |order: [usize; 4]| order.map(|i| measured[i]).to_vec();
     let (kind, published) = match symbology {
         _ if measured.is_empty() => return Footprint::unavailable(),
+        // measured by the scanner's own row loop, for its acceptance alone:
+        // the report states no place for these two (spec/01 § occurrences)
+        Symbology::Codabar | Symbology::Telepen => return Footprint::unavailable(),
         Symbology::QrCode | Symbology::MicroQrCode | Symbology::RectangularMicroQrCode => {
             match reader {
                 Some(Reader::Port)
@@ -1317,14 +1445,10 @@ fn locate_hint(
     if detection.symbology != Symbology::QrCode || result.getPoints().len() != 4 {
         return None;
     }
-    let inverted = matches!(
-        result.getRXingResultMetadata().get(&MetaKey::IS_INVERTED),
-        Some(MetaValue::IsInverted(true))
-    );
     let hint = LocateHint {
         points: detection.location?,
         frame: Frame::OuterCorners,
-        inverted,
+        inverted: inverted(result),
         ec: detection.ec?,
         versions: 1..=40,
         modifier: Some(modifier),
@@ -1367,7 +1491,7 @@ mod tests {
 
     /// The reads of a whole pass.
     fn decode(luma: &LumaImage, filter: FormatFilter) -> Vec<crate::engine::RawDetection> {
-        super::decode(luma, filter, &whole())
+        super::decode(luma, filter, true, &whole())
     }
 
     /// The reads of a pass without the `DataBar` Expanded reader's own.
@@ -1375,7 +1499,7 @@ mod tests {
         luma: &LumaImage,
         filter: FormatFilter,
     ) -> Vec<crate::engine::RawDetection> {
-        super::decode_without_expanded(luma, filter, &whole())
+        super::decode(luma, filter, false, &whole())
     }
 
     /// Render an FNC1-in-first-position (GS1) symbol from an explicit bitstream.
@@ -3052,6 +3176,7 @@ mod tests {
                 &luma,
                 &mut rxing::DecodeHints::default(),
                 &|_| false,
+                &|_| super::Word::Kept,
                 &whole(),
             )
             .unwrap_or_default();
@@ -3430,7 +3555,76 @@ mod tests {
             PossibleFormats: only.map(|format| std::collections::HashSet::from([format])),
             ..Default::default()
         };
-        super::decode_all(luma, &mut hints, &|_| false, &whole()).unwrap_or_default()
+        super::decode_all(
+            luma,
+            &mut hints,
+            &|_| false,
+            &|_| super::Word::Kept,
+            &whole(),
+        )
+        .unwrap_or_default()
+    }
+
+    /// The modules of the EAN-8 of seven digits, `1` a bar.
+    fn ean8(number: u32) -> String {
+        const LEFT: [u8; 10] = [
+            0b000_1101, 0b001_1001, 0b001_0011, 0b011_1101, 0b010_0011, 0b011_0001, 0b010_1111,
+            0b011_1011, 0b011_0111, 0b000_1011,
+        ];
+        let mut digits: Vec<u32> = (0..7).rev().map(|i| number / 10u32.pow(i) % 10).collect();
+        let sum: u32 = digits
+            .iter()
+            .zip([3, 1].into_iter().cycle())
+            .map(|(d, w)| d * w)
+            .sum();
+        digits.push((10 - sum % 10) % 10);
+        let drawn = |digits: &[u32], flip: u8| -> String {
+            let one = |digit: &u32| format!("{:07b}", LEFT[*digit as usize] ^ flip);
+            digits.iter().map(one).collect()
+        };
+        let (left, right) = (drawn(&digits[..4], 0), drawn(&digits[4..], 0b111_1111));
+        format!("101{left}01010{right}101")
+    }
+
+    #[test]
+    fn a_pass_goes_on_past_a_bounded_number_of_refused_reads() {
+        // every row of the page says another number
+        let (width, height) = (67 * 3 + 80usize, 600u32);
+        let page = (0..height)
+            .flat_map(|row| {
+                let bars = ean8(1_234_567 + row * 7_919);
+                (0..width).map(move |x| {
+                    let module = x.checked_sub(40).map(|inside| inside / 3);
+                    let bar = module.and_then(|i| bars.as_bytes().get(i)) == Some(&b'1');
+                    if bar { 0u8 } else { 255 }
+                })
+            })
+            .collect();
+        let page = LumaImage::new(page, u32::try_from(width).expect("few pixels"), height);
+        // what a pass that says `word` of each read is asked, and gives
+        let pass = |word: super::Word| {
+            let asked = std::cell::Cell::new(0usize);
+            let keep = |_: &rxing::RXingResult| {
+                asked.set(asked.get() + 1);
+                word
+            };
+            let mut hints = rxing::DecodeHints {
+                AlsoInverted: Some(true),
+                PossibleFormats: Some(super::formats_for(Symbology::Ean8)),
+                ..Default::default()
+            };
+            let read = super::decode_all(&page, &mut hints, &|_| false, &keep, &whole());
+            let read = read.unwrap_or_default();
+            let read = reads(&read).into_iter().map(|(_, text)| text.to_owned());
+            (read.collect::<Vec<_>>(), asked.get())
+        };
+        // upstream's pass: one read a region
+        let (kept, regions) = pass(super::Word::Kept);
+        let (refused, asked) = pass(super::Word::Refused);
+        assert_eq!(refused, kept, "the first read of each region comes back");
+        let most = crate::engine::linear_rows::MOST_REFUSED;
+        assert!(asked > most, "{asked} asked of {most}");
+        assert!(asked < most + regions, "{asked} asked, {regions} regions");
     }
 
     /// `left` and `right` side by side on a white plane, top-aligned.

@@ -42,6 +42,31 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   side, in a scan late from its start: 13 of the 16 codes given before, on a
   sheet of 361 QR Codes; 6 of the 16, on a sheet of 36 EAN-13. A scan
   without a budget gives what it gave.
+- **A linear code is published once a second line of its bars agrees with
+  it.** The rule held UPC-E, EAN-8, EAN-13 and UPC-A; it now holds ITF,
+  Codabar, Code 128 and Telepen too, and a Code 39 of up to four characters or
+  a Code 93 of one. Digits read out of the grain of an empty page, a part of a
+  turned ITF and characters no bar draws are no longer given as a code. A read
+  the rule refuses no longer ends the scan of its image either: the scanner
+  goes on to the next rows, so a false read does not hide the code another row
+  reads (spec/07 § Acceptance, rule 3). Light bars on a dark ground are held
+  to lines of light bars, whatever else the picture shows.
+- **An EAN-13, a UPC-A, an EAN-8 or a UPC-E that the light of its own row
+  contradicts is refused.** Bars printed or photographed a little wide make a
+  1 read as a 7 and a 2 as an 8, and two or three such changes can leave the
+  check digit right: every row then says the same wrong product number. The
+  scanner compares the light of each module with the number read, and refuses
+  the number when another one explains it clearly better.
+- **What it costs: some codes read before are no longer read.** An ITF, a
+  Codabar, a Code 128 or a Telepen whose bars are five modules tall or less
+  has no second line, and is not given. On 8,000 drawn pages that hold 11,930
+  codes, 66 of the 8,135 codes read before are no longer read (0.8 %), 45 of
+  them under two and a half pixels a module, and ITF first; 226 others are
+  newly read, and codes nobody drew go from 142 to 8. On 3,000 drawn pages
+  without a code they go from 74 to 0. On 4,000 pages of light bars on a dark
+  ground, the `fast` profile loses 43 of 3,862 codes (1.1 %) and newly reads
+  164, and codes nobody drew go from 88 to 4. On 598 photographs of products,
+  no code that is there is lost, and four EAN-13 are newly read.
 - **The documentation says how a picture becomes gray.** Raw RGBA pixels and a
   picture with transparency use BT.601 weights, an opaque picture file uses BT.709
   weights, so the report of pixels you decoded yourself can differ from the report
@@ -84,6 +109,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **A reader that fails no longer hides the codes of the others.** When the
   reader of one symbology fails on a picture, what the other readers found
   there is kept. The failure is counted in `trace.engine_panics`, as before.
+- **The bars of a GS1 DataBar are no longer read as a UPC-E or an EAN-8.**
+  They can give eight digits with a right check digit, on every row and at
+  every size: the number of another product. The light of the row says that
+  no such symbol is there, and the read is refused (spec/07 § Acceptance,
+  rule 3). An EAN-13 that the picture cuts just past its middle guard is no
+  longer read as the UPC-E of another product either.
 
 ## 0.14.2 — 2026-12-24
 

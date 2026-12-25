@@ -27,7 +27,7 @@
 # ordered ECI declarations (including starts/duplicates and None versus []),
 # FNC1 and text. text_sha256/text_len separately identify its UTF-8 text.
 floor	uncapped	640
-floor	capped	644
+floor	capped	646
 floor	dual	351
 engine_panics	uncapped	0
 engine_panics	capped	0

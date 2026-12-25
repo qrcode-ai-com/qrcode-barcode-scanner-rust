@@ -100,7 +100,7 @@ ImageInput (Encoded | Rgba8 | Luma8)
                      refusals → the read set → confirmation decodes for
                      held reads
   → acceptance       correction margins, independent confirmations and the
-                     second scan line of a UPC/EAN read, weighed over the
+                     second scan line of a linear read, weighed over the
                      whole walk (spec/07 § Acceptance)
   → reconcile        the walk's read set → the distinct contents the scanner
                      can tell apart; each content read once → engines consensus

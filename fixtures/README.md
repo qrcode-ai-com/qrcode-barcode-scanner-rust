@@ -30,8 +30,11 @@ Golden sources are not corpus entries: `clean/gs1-fnc1.png`, `eci/` (ECI
 and Hanzi symbols) and `payloads/` (one symbol per payload kind) are
 written by `gen-fixtures` from explicit segment streams, and
 [`../spec/README.md`](../spec/README.md) § Examples names the golden each
-one produces. The exact-content and occurrence inputs under `symbology/` are
-listed in [`symbology/CONTENT-FIXTURES.md`](symbology/CONTENT-FIXTURES.md).
+one produces. The pictures under `undrawn/` are generated scenes of invented shops, with
+codes that lead to qrcode-ai.com or to no one: each made an earlier build
+read a linear code nobody drew beside the ones that are there, and
+`crates/qrcode-ai-scanner/tests/undrawn_codes.rs` says which. The
+exact-content and occurrence inputs under `symbology/` are listed in [`symbology/CONTENT-FIXTURES.md`](symbology/CONTENT-FIXTURES.md).
 [`gs1/lint-vectors.tsv`](gs1/lint-vectors.tsv) holds the reference unit-test
 vectors of the GS1 Barcode Syntax Tests, extracted by
 `scripts/extract-gs1-lint-vectors.py` from the GS1 Barcode Syntax Dictionary

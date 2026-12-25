@@ -10,6 +10,9 @@ pub(crate) mod content;
 #[cfg(feature = "engine-rxing")]
 mod databar_expanded;
 pub(crate) mod identifier;
+pub(crate) mod light;
+#[cfg(feature = "engine-rxing")]
+mod linear_rows;
 pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
@@ -21,6 +24,7 @@ pub(crate) mod reconcile;
 mod rqrr_engine;
 #[cfg(feature = "engine-rxing")]
 mod rxing_engine;
+pub(crate) mod scan_line;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 
@@ -29,6 +33,7 @@ use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::bitstream::PortRead;
 use content::{ContentKey, EciEvidence, EngineReading, Fnc1, Segments};
 use locate::{LocateHint, Located};
+use scan_line::SecondLines;
 
 /// Still-masked codeword bitstream as the engine sampled it (rqrr only) —
 /// feeds the synthetic UEC.
@@ -91,6 +96,10 @@ impl MatrixRegion {
 
 /// What an engine actually measured — no stubs, `None` means "not provided".
 #[derive(Debug, Clone)]
+#[expect(
+    clippy::struct_excessive_bools,
+    reason = "independent facts of one read, each asked for on its own"
+)]
 pub(crate) struct RawDetection {
     /// Symbology the engine read this as.
     pub symbology: Symbology,
@@ -143,6 +152,16 @@ pub(crate) struct RawDetection {
     /// space, before validation (`occurrence` module doc) — the published
     /// occurrence geometry, independent of `corners` and `location`.
     pub footprint: occurrence::Footprint,
+    /// The scan line of a Codabar or a Telepen read, in attempt space: what
+    /// holds it to a second line (`scan_line`). The footprint of these two
+    /// says nothing of it (spec/01 § occurrences). `None` elsewhere.
+    pub line: Option<[Point; 2]>,
+    /// Read on the inverted view of the attempt's image: light bars on a dark
+    /// ground. Its second lines are read on that view too (`scan_line`).
+    pub inverted: bool,
+    /// What the pass that made the read was told by its second lines
+    /// (`scan_line::Judge`); `None` when nothing asked them.
+    pub second_lines: Option<SecondLines>,
     /// What the re-read needs, when it may run for this read: a port read
     /// whose modifier leaves its declarations unverified, an rqrr read whose
     /// grid decided nothing. Attempt space.
@@ -307,6 +326,9 @@ impl RawDetection {
             location: None,
             matrix_region: None,
             footprint: occurrence::Footprint::unavailable(),
+            line: None,
+            inverted: false,
+            second_lines: None,
             locate: None,
             needs_confirmation: false,
             linked_composite: false,
@@ -551,10 +573,10 @@ pub(crate) fn decode_narrowed(
                 RxingPass::Whole(filter) => {
                     #[cfg(test)]
                     inject_probe_panic(filter);
-                    rxing_engine::decode(luma, filter, &reach)
+                    rxing_engine::decode(luma, filter, true, &reach)
                 }
                 RxingPass::WithoutExpanded(filter) => {
-                    rxing_engine::decode_without_expanded(luma, filter, &reach)
+                    rxing_engine::decode(luma, filter, false, &reach)
                 }
             }
         });
@@ -637,6 +659,38 @@ pub(crate) fn probe(
         accepted,
         panics,
         cut: cut && !accepted,
+    }
+}
+
+/// What the rows of `band` read as symbols of `symbology`, a linear one,
+/// beside a read that carries `raw`: from their end toward their start when
+/// `backward`, as light bars on a dark ground when `inverted`. A decoder
+/// panic is caught and added to `panics`, and the band reads nothing; so does
+/// every band in a build without rxing, whose linear readers are the
+/// scanner's only ones.
+pub(crate) fn rows_read(
+    band: &LumaImage,
+    symbology: Symbology,
+    backward: bool,
+    inverted: bool,
+    raw: &[u8],
+    panics: &mut u8,
+) -> SecondLines {
+    #[cfg(feature = "engine-rxing")]
+    {
+        let mut caught = 0u8;
+        let read = run_engine(&mut caught, || {
+            #[cfg(test)]
+            inject_probe_panic(FormatFilter::Only(symbology));
+            rxing_engine::rows_read(band, symbology, backward, inverted, raw)
+        });
+        *panics = panics.saturating_add(caught);
+        read.unwrap_or(SecondLines::Nothing)
+    }
+    #[cfg(not(feature = "engine-rxing"))]
+    {
+        let _ = (band, symbology, backward, inverted, raw, panics);
+        SecondLines::Nothing
     }
 }
 

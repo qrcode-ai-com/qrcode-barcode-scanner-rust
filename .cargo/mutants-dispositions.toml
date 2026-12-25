@@ -375,6 +375,16 @@
 # columns they name are unchanged. The new code is without an entry: the next
 # deep-checks run is its measure.
 
+# Re-anchored (2026-12-24) on the tree of the commit that carries this
+# paragraph. The merge of main and of this branch moved 14 entries:
+# multi_reader.rs 508 -> 566, 564 -> 626, 644 -> 708, 670 -> 734;
+# rxing_engine.rs 708 -> 794, 709 -> 795, 722 -> 808, 730 -> 816, 1182 ->
+# 1268, 1294 -> 1383; ladder.rs 1656 -> 1657, 2280 -> 1999. The exclusions of
+# .cargo/mutants.toml and the anchors of the self-test of
+# scripts/check-mutants-outcome.py moved with their entries. The lines and the
+# columns they name are unchanged. The new code is without an entry: the next
+# deep-checks run is its measure.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -503,7 +513,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 508
+line = 576
 column = 9
 mutation = "replace <impl Reader for FormatReader<'_>>::reset with ()"
 category = "equivalent"
@@ -514,7 +524,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 564
+line = 636
 column = 66
 mutation = "replace > with >= in decode_multiple"
 category = "equivalent"
@@ -524,7 +534,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 644
+line = 718
 column = 16
 mutation = "replace > with >= in inside"
 category = "equivalent"
@@ -583,7 +593,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 708
+line = 833
 column = 67
 mutation = "replace / with % in code128_fnc1"
 category = "equivalent"
@@ -598,7 +608,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 709
+line = 834
 column = 67
 mutation = "replace % with / in code128_fnc1"
 category = "equivalent"
@@ -610,7 +620,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 722
+line = 847
 column = 26
 mutation = "replace - with + in code128_fnc1"
 category = "equivalent"
@@ -623,7 +633,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 722
+line = 847
 column = 26
 mutation = "replace - with / in code128_fnc1"
 category = "equivalent"
@@ -635,7 +645,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 730
+line = 855
 column = 40
 mutation = "replace | with & in code128_fnc1"
 category = "equivalent"
@@ -647,7 +657,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 730
+line = 855
 column = 40
 mutation = "replace | with ^ in code128_fnc1"
 category = "equivalent"
@@ -657,7 +667,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1182
+line = 1307
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
 category = "equivalent"
@@ -668,7 +678,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1294
+line = 1422
 column = 14
 mutation = "replace match guard n >= 4 with true in location"
 category = "equivalent"
@@ -795,7 +805,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1656
+line = 1657
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -807,7 +817,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2280
+line = 1999
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1229,7 +1239,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 670
+line = 744
 column = 28
 mutation = "replace + with * in scan_line"
 category = "debt"
