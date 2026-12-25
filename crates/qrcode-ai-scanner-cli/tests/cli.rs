@@ -698,6 +698,30 @@ fn pretty_escapes_what_the_data_encodes() {
     assert_line(&lines, "content   \\u{202e}abc");
 }
 
+/// The report on a terminal obeys nothing the code holds, and a program that
+/// reads it finds the exact text.
+#[test]
+fn json_escapes_what_would_command_a_terminal() {
+    let text = "a\u{1b}[2J\u{7f}\u{9b}2J\u{202e}b\u{feff}\u{e0041}é\u{1f98b}";
+    let png = symbol_png("json-hostile", |b| {
+        b.push_eci_designator(26)?;
+        b.push_byte_data(text.as_bytes())
+    });
+    let out = qrscan()
+        .args(["--budget-ms", "0"])
+        .arg(png)
+        .output()
+        .unwrap();
+    assert_eq!(out.status.code(), Some(0));
+    let json = String::from_utf8(out.stdout).unwrap();
+    assert!(
+        json.contains(r#""text": "a\u001b[2J\u007f\u009b2J\u202eb\ufeff\udb40\udc41é🦋""#),
+        "{json}"
+    );
+    let report: serde_json::Value = serde_json::from_str(&json).unwrap();
+    assert_eq!(report["detections"][0]["content"]["text"], text);
+}
+
 /// --score-skip-axes threads to the engine (axes absent from the wire) and a
 /// typo'd axis is a loud exit-2, never a silent six-axis score.
 #[test]

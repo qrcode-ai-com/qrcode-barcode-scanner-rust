@@ -73,7 +73,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   cannot end its line or act on the terminal: a line break, a tab, a terminal
   sequence and the characters that hide or turn a text are shown escaped
   (spec/03 § CLI `--plain` lines). Nothing is scored, so the whole time budget
-  goes to the codes. The JSON report stays the default and does not change.
+  goes to the codes. The JSON report stays the default.
 - **`qrscan --help` ends with a first scan that works in an empty folder**: the
   command that downloads a photo, the one that reads it, and its five lines.
 
@@ -86,6 +86,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `QRS-001` in the library, so Node.js, Python, the browser and the mobile
   bindings show it too. The code, its place and the exit code do not change.
   `qrscan` also says so for a folder, a web address and a missing file.
+- **The JSON of `qrscan` writes as `\u` escapes the characters that act on a
+  terminal or on the reader's eye**: U+007F to U+009F, the line separators, the
+  marks that turn a text and the characters that show nothing. A program that
+  reads the JSON gets the same text as before. The other packages return a
+  report and print nothing: they do not change.
 - **`qrscan --pretty` uses the words of the report.** A format is `qr_code`,
   the name `--formats` takes, and no longer `QrCode`. The fields of a Wi-Fi
   code, a contact or a GS1 code have a line each. A picture without a code is

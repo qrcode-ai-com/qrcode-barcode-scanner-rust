@@ -334,6 +334,24 @@ fn sanitize_terminal(text: &str, charset: Charset) -> String {
     })
 }
 
+/// `json` with each character past ASCII that [`is_hostile`] written `\u009b`:
+/// a program reads the same text, and a terminal that shows the report obeys
+/// nothing in it. Outside its strings a JSON document is ASCII, and `serde_json`
+/// has escaped the ASCII controls but one, DEL.
+fn shown_json(json: &str) -> String {
+    let mut shown = String::with_capacity(json.len());
+    for c in json.chars() {
+        if c > '~' && is_hostile(c) {
+            for unit in c.encode_utf16(&mut [0; 2]) {
+                shown.extend(format!("\\u{unit:04x}").chars());
+            }
+        } else {
+            shown.push(c);
+        }
+    }
+    shown
+}
+
 /// A line for the person, on stderr. One nobody reads changes nothing.
 fn say(line: &str) {
     let _ = writeln!(std::io::stderr(), "{line}");
@@ -951,7 +969,7 @@ fn run() -> ExitCode {
         answer(&pretty_lines(&report, &config).join("\n"));
     } else {
         match serde_json::to_string_pretty(&report) {
-            Ok(json) => answer(&json),
+            Ok(json) => answer(&shown_json(&json)),
             Err(error) => return refuse(&format!("serialization failed: {error}")),
         }
     }
