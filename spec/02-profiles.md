@@ -8,6 +8,7 @@
 | Budget (default) | 4000 ms | 800 ms | 80 ms |
 | S1 pyramid (≤512px) | ✓ | ✓ | ✓ |
 | S2 direct (full res) | ✓ | ✓ | ✓ |
+| S2, once more around the QR Codes already read (07-pipeline.md property 2) | ✓ | ✓ | — |
 | S3 enhance (otsu·invert·stretch·RGB) | ✓ | ✓ | — |
 | S4 deep (15 rungs + grid) | ✓ | — | — |
 | S5 rescue (errors-and-erasures) | ✓ | ✓¹ | ✓¹ |
@@ -18,8 +19,10 @@
 Format coverage per stage: S1-S3 decode ALL symbologies; S4 (the
 QR-calibrated deep rungs) and S5 restrict to the QR family — paying the
 1D/PDF417/DataMatrix detectors on 17 recovery rungs would starve the
-budget for nothing. The small copy is read for the QR family alone too: a
-linear number that only so small a copy gives is too often wrong. The
+budget for nothing. The look around the QR Codes already read is for the QR
+family alone: the pass before it has read the other symbologies there. The
+small copy is read for the QR family alone too: a linear number that only so
+small a copy gives is too often wrong. The
 `formats` option narrows every stage to the symbologies a host names
 (§ Formats).
 
@@ -32,7 +35,9 @@ says so, `trace.budget_exhausted: true`).
 **Profile choice rule of thumb:** the blob/dot pixel template class (a
 qrcode-ai.com generator OUTPUT) only decodes in S4 — a verify flow for
 generator output must use `full` (bound it with `budget_ms`, below). `fast`
-reading "NO" on valid product output is the documented trap.
+reading "NO" on valid product output is the documented trap. `frame` answers
+with the codes it sees first: a picture that may hold a small QR Code beside
+a large one needs `fast` or `full`.
 
 ## Budget semantics
 
@@ -136,7 +141,8 @@ A scan looks for every symbology its build reads (01-report.md
 reader of another symbology runs in any stage, and a stage that exists for
 the others is not planned (07-pipeline.md property 2): the
 native-resolution completion for non-QR symbologies when every listed one
-is in the QR family, S4 and the small copy when none is. Every profile
+is in the QR family; the look around the QR Codes already read, S4 and the
+small copy when none is. Every profile
 takes the option, and its default is no restriction.
 
 - **Values**: the wire names of `Symbology`, the ones a report uses —

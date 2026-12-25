@@ -270,7 +270,10 @@ fn a_small_data_matrix_survives_beside_a_pyramid_qr_in_every_profile() {
                 .iter()
                 .map(|stage| (stage.stage.as_str(), stage.transforms_tried))
                 .collect();
-            assert_eq!(stages, [("pyramid", 1), ("direct", 1)]);
+            // the other families, then, past the camera's profile, the QR
+            // Codes the page may hold beside the one read
+            let around = if profile == ScanProfile::Frame { 1 } else { 2 };
+            assert_eq!(stages, [("pyramid", 1), ("direct", around)]);
             assert_eq!(report.trace.budget_exhausted, Some(false));
             assert_eq!(report.trace.engine_panics, 0);
             let matrix = report

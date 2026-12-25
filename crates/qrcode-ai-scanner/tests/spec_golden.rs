@@ -261,6 +261,8 @@ golden_scans! {
     no_detection: "no-detection.json" from "fixtures/degraded/FAIL_1491ms_0_584c998c.png";
     rescued_occluded: "rescued-occluded.json"
         from "fixtures/degraded/logo-occluded-rescue.png";
+    small_beside_large: "small-beside-large.json"
+        from "fixtures/symbology/qr-small-beside-large.png";
     sms: "sms.json" from "fixtures/payloads/sms.png";
     transparent_envelope: "transparent-envelope.json"
         from "playground/public/samples/transparent.png";

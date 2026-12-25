@@ -18,7 +18,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
     placement; opaque inputs untouched, bit for bit)
   → BT.601 luma · cap to max_engine_side (2048)
   S1 pyramid    ≤512px downscale — cheapest, often best on artistic
-  S2 direct     full-resolution luma
+  S2 direct     full-resolution luma, and once more around the QR codes
+                already read (full and fast)
   S3 enhance    otsu · invert · contrast stretch · R/G/B channels
   S4 deep       15 rungs: 12 contrast boosts + 3 morphological closes,
                 then a size × stretch × binarization grid
@@ -48,6 +49,14 @@ documented failure class:
 | S5 rescue | **logo-occluded symbols** past the engines' RS error wall |
 | Small copy | artistic codes whose texture hides them at full size, in the `frame` profile above all, which has no S3 or S4 |
 | alpha flatten + retry | **transparent exports** — the class where the verdict used to depend on which tool wrote the PNG (canvas stores black under the alpha, editors often white); the flatten pins it, the opposite-background retry kills the false "no detection", and `report.alpha.envelope` answers *over which backgrounds the design keeps decoding* with tested probes |
+
+A picture can hold several QR codes, and a small one beside a large one is
+lost to the downscale that reads the large one. The `full` and `fast` profiles
+therefore read the full size once more around the QR codes they have, each
+painted over, when the downscale read one, or when the full size read two or
+more. A code alone on a plain background pays nothing for it, and no code read
+before is lost by it. The `frame` profile, made for the pictures of a camera,
+answers with the codes it sees first.
 
 The small copy is read last, and only by a scan that found no QR code or
 other matrix code. A picture that a stage reads keeps its report, its score

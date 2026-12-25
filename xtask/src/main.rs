@@ -452,6 +452,24 @@ fn gen_occurrence_fixtures(root: &Path) {
         &mixed,
         &root.join("fixtures/symbology/qr-small-datamatrix.png"),
     );
+    // A 20-px-module QR and, below it to the right, one of 3 px per module:
+    // the copy of 512 pixels reads the first alone.
+    let mut sizes = white(1_600, 1_000);
+    for (text, module, left, top) in [
+        ("https://qrcode-ai.com/large", 20, 40, 40),
+        ("https://qrcode-ai.com/small", 3, 1_200, 700),
+    ] {
+        let qr = QrCode::with_error_correction_level(text, EcLevel::M)
+            .unwrap()
+            .render::<image::Luma<u8>>()
+            .module_dimensions(module, module)
+            .build();
+        paste(&mut sizes, &qr, left, top);
+    }
+    save_luma(
+        &sizes,
+        &root.join("fixtures/symbology/qr-small-beside-large.png"),
+    );
 }
 
 /// The golden sources of the content contract (spec/README § Examples):
