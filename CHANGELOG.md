@@ -42,6 +42,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   side, in a scan late from its start: 13 of the 16 codes given before, on a
   sheet of 361 QR Codes; 6 of the 16, on a sheet of 36 EAN-13. A scan
   without a budget gives what it gave.
+- **The documentation says how a picture becomes gray.** Raw RGBA pixels and a
+  picture with transparency use BT.601 weights, an opaque picture file uses BT.709
+  weights, so the report of pixels you decoded yourself can differ from the report
+  of the file. The specification named BT.601 for both. No code changed.
+- **The notebooks try a download again.** A sample picture that a busy server
+  refuses is asked a second and a third time, in the eight notebooks.
 
 ### Fixed
 

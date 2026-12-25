@@ -1,4 +1,4 @@
-//! Image input layer — borrowed inputs, anti-DoS limits, BT.601 luma.
+//! Image input layer — borrowed inputs, anti-DoS limits, luma of raw pixels.
 //!
 //! Every scan starts here: an [`ImageInput`] is validated against [`Limits`]
 //! and normalized into the internal owned luma buffer the engines consume.
@@ -14,6 +14,11 @@ pub enum ImageInput<'a> {
     /// Encoded image bytes — PNG, JPEG, WebP or GIF.
     Encoded(&'a [u8]),
     /// Raw 8-bit RGBA pixels, row-major (browser `ImageData.data` shape).
+    ///
+    /// Their gray is made with BT.601 weights, the gray of an opaque picture file with BT.709
+    /// weights: the report of pixels you decoded yourself can differ from the report of the file.
+    /// Give the file as [`ImageInput::Encoded`] when you have it. The scanner then also checks its
+    /// size and its declared dimensions before it decodes it.
     Rgba8 {
         /// Pixel bytes, `width * height * 4` long.
         data: &'a [u8],
@@ -175,6 +180,10 @@ pub(crate) fn validate_buffer(got: usize, expected: u64) -> Result<usize> {
 }
 
 /// BT.601 integer luma: `y = (299r + 587g + 114b + 500) / 1000`.
+///
+/// It serves [`ImageInput::Rgba8`] and a picture with transparency. An opaque picture file keeps the
+/// BT.709 weights of the `image` crate (`transform::normalize`), so its luma can differ from the one
+/// of the same pixels given as RGBA.
 pub(crate) fn bt601(r: u8, g: u8, b: u8) -> u8 {
     let y = (299 * u32::from(r) + 587 * u32::from(g) + 114 * u32::from(b) + 500) / 1000;
     // 0..=255 by construction: max = (299+587+114)*255/1000 = 255

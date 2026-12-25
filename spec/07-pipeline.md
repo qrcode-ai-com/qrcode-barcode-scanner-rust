@@ -6,7 +6,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
   → alpha flatten (pipeline v2 — 01-report § Alpha): transparent pixels
     composite over the declared background BEFORE luma/RGB extraction;
     opaque inputs take the historical path bit for bit
-  → BT.601 luma (+ lazy RGB planes)
+  → luma (+ lazy RGB planes): BT.601 weights for Rgba8 pixels and for a
+    picture with transparency, BT.709 weights for an opaque picture file
   → cap to max_engine_side (engines never see larger; corners rescale back)
   → S1 pyramid   ≤512px downscale (cheapest, often best on artistic)
   → S2 direct    full-resolution luma

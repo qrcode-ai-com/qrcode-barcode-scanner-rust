@@ -56,6 +56,9 @@ def fetch(url, *, payload=None, limit=1024 * 1024, allow_missing=False):
         response = build_opener(RegistryRedirect()).open(request, timeout=25)
     except HTTPError as error:
         if not allow_missing or error.code != 404:
+            # Hosted machines share their addresses, and GitHub counts anonymous reads by address.
+            require(error.headers.get("x-ratelimit-remaining") != "0",
+                    "the anonymous GitHub quota of this machine is spent: rerun the failed jobs to get another machine")
             error.close()
             raise
         response = error
