@@ -28,13 +28,13 @@ make a code for your assistant to read, use the
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/mcp/images/inspector-dark.png?v=afcc4ea0833f">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/mcp/images/inspector-light.png?v=720a2d94d62e" alt="QR code and barcode MCP server in the MCP Inspector: the scan_file tool reads boarding-pass.jpg, the photo shown above the window, and its result gives the Aztec code text DEMO AIR QA042 SEAT 12A" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/mcp/images/inspector-light.png?v=720a2d94d62e" alt="QR code and barcode MCP server in the MCP Inspector: the scan_file tool reads boarding-pass.jpg, the picture shown above the window, and its result gives the Aztec code text DEMO AIR QA042 SEAT 12A" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
 The [MCP Inspector](https://github.com/modelcontextprotocol/inspector) shows text
-only: the photo above its window is the file that the tool reads.
+only: the picture above its window is the file that the tool reads.
 
 ## Install
 
@@ -57,7 +57,7 @@ Then open the folder that holds your pictures and ask:
 > Read all the codes in market.jpg.
 
 The assistant calls `scan_file` and gets the values first. This is the answer
-for the photo below, with the `full` profile:
+for the picture below, with the `full` profile:
 
 ```json
 {
@@ -76,12 +76,12 @@ for the photo below, with the `full` profile:
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-dark.jpg?v=c7f0a8f02ed0">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table photographed from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f" alt="A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker" width="100%">
     </picture>
   </a>
 </p>
 
-One photo, five codes of five formats, one scan. The full report follows the
+One picture, five codes of five formats, one scan. The full report follows the
 `codes` list, with the place of each code, its exact bytes and the quality score
 of the QR code. To try it, save
 [market.jpg](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
@@ -437,7 +437,7 @@ node scan.mjs market.jpg
 ```
 
 It prints the whole report, and its `codes` hold the five values of the market
-photo shown above. These fields tell which engine answered; the `frame` profile
+picture shown above. These fields tell which engine answered; the `frame` profile
 gives no score:
 
 ```json
