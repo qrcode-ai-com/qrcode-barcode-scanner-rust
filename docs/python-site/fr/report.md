@@ -1,5 +1,5 @@
 ---
-english: fbbf69c1a94a
+english: 36c5ba4613b9
 myst:
   html_meta:
     description: Tous les champs du rapport de scan en Python. Codes trouvés, texte exact et octets, sens du texte, position, note, conseils, étapes et versions, avec de vraies valeurs.
@@ -82,7 +82,7 @@ code128
 | `content.text` | le texte du code |
 | `content.raw` | les octets derrière le texte, en base64. Utilisez-les quand `charset` vaut `unknown` |
 | `payload` | le sens du texte : son type, `kind`, et des champs comme `url`, `ssid` ou `gtin` |
-| `occurrences` | la place de chaque exemplaire imprimé, en pixels de l’image d’origine |
+| `occurrences` | la place de chaque exemplaire imprimé, en pixels de l’image d’origine, et dans une image en couleur son `red_ratio` : la lumière rouge de sa partie sombre rapportée à celle de sa partie claire, `0.0` pour du noir sur blanc |
 | `meta` | pour un QR code, sa version, son niveau de correction d’erreurs et son masque |
 
 Pour retrouver les octets d’origine, décodez `raw` :
