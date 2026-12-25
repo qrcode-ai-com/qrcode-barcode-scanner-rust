@@ -13,7 +13,7 @@ the node. The rules are n8n's
 
 | File | What it is | sha256 |
 |---|---|---|
-| [qr-barcode-label-check.json](qr-barcode-label-check.json) | The workflow to submit, exactly as committed | `aa7d6a75134838dfbc83e796cefc075b5171c0e4db290ea13eda42e14e2e9723` |
+| [qr-barcode-label-check.json](qr-barcode-label-check.json) | The workflow to submit, exactly as committed | `bbdb03440865748431f08bf0363bdedecc01f0099ef3d982d5e4f4fd331c7ad7` |
 | `n8n-canvas.png` in the CI artifact | The image of the workflow, from the n8n 2.48.7 editor | in the `SHA256SUMS` file of the artifact |
 
 The workflow's name is `Check QR codes and barcodes in label images against an expected value`.

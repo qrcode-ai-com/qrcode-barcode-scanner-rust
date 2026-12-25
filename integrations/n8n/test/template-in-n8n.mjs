@@ -26,6 +26,7 @@ import { chmodSync, copyFileSync, mkdirSync, readFileSync, readdirSync, writeFil
 import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
+import { covered } from './canvas-room.mjs';
 
 const { values: args } = parseArgs({
 	options: {
@@ -280,7 +281,7 @@ try {
 		const { chromium } = require('playwright');
 		const browser = await chromium.launch();
 		try {
-			const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, colorScheme: 'light' });
+			const page = await browser.newPage({ viewport: { width: 3200, height: 1400 }, deviceScaleFactor: 1, colorScheme: 'light' });
 			await page.goto(base + '/signin');
 			await page.evaluate((id) => localStorage.setItem('n8n-browserId', id), browserId);
 			await page.context().addCookies([{ name: 'n8n-auth', value: cookie.slice('n8n-auth='.length), url: base }]);
@@ -296,6 +297,10 @@ try {
 			const nodes = await page.locator('[data-test-id="canvas-node"]').count();
 			assert.ok(nodes >= template.nodes.length - 4, `the canvas shows the nodes (${nodes})`);
 			assert.equal(await page.getByText('Install this node to use it').count(), 0, 'the community node is installed');
+			// Every note, node and name has its own room, as this n8n draws them.
+			const crowded = await covered(page);
+			console.log(`canvas: ${crowded.length ? crowded.join('; ') : 'nothing covers anything else'}`);
+			assert.deepEqual(crowded, []);
 		} finally {
 			await browser.close();
 		}
