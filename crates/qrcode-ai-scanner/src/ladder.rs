@@ -846,10 +846,11 @@ struct Kept {
 }
 
 impl Kept {
-    /// The one of a walk that is kept has the most patterns, then the most
-    /// pixels, then comes first.
+    /// The one of a walk that is kept has the most pixels, then the most
+    /// patterns, then comes first. The smaller copy of an image often shows
+    /// more patterns, of codes too small in it to read.
     fn rank(&self) -> (usize, usize) {
-        (self.unread.patterns(), self.image.data().len())
+        (self.image.data().len(), self.unread.patterns())
     }
 }
 
@@ -7080,16 +7081,15 @@ mod second_look {
         assert!(stages(&report).iter().map(|(name, _)| name).eq(names));
         assert_eq!(done, order(&report, ["look", "judge"]));
 
-        // the image of the first stage is looked at after the second one, whose
-        // two transforms are the pass for the other families and the look
-        // around the code read
+        // the two transforms of the second stage are the pass for the other
+        // families and the look around the code read: its image is the larger
         let (report, done) = scanned(input(&a_pair()), unbounded());
         assert_eq!(texts(&report), ["in the shade", "beside a lamp"]);
         let walk = [("pyramid".to_owned(), 1), ("direct".to_owned(), 2)];
         assert_eq!(stages(&report), walk);
         assert_eq!(done, order(&report, ["judge", "look"]));
         let found = report.trace.stages.iter().map(|one| one.detections_found);
-        assert!(found.eq([2, 0]), "its read counts where its image is");
+        assert!(found.eq([1, 1]), "its read counts where its image is");
     }
 
     /// A walk that ends with the direct stage, as that of the camera profile
@@ -7257,19 +7257,20 @@ mod second_look {
         assert!(!first.fold_fallback(walked(&white)), "nothing read there");
         assert_eq!(first.kept.as_ref().unwrap().stage, stage);
         let (mut first, pair) = (walked(&dusk), a_pair());
-        let stages = first.trace.stages.len();
+        let second = first.trace.stages.len() + 1;
         assert!(first.fold_fallback(walked(&pair)));
-        assert_eq!(first.kept.as_ref().unwrap().stage, stages);
+        assert_eq!(first.kept.as_ref().unwrap().stage, second);
         // what it reads joins what was read over that background
         let is_new = first.look_again(&pair, &CancelToken::new(), None);
         assert!(!is_new.unwrap());
         let read: Vec<_> = first.merged.iter().map(|one| &one.text[..]).collect();
         assert_eq!(read, ["in the shade", "beside a lamp"]);
-        assert_eq!(first.trace.stages[stages].detections_found, 2, "one each");
+        let found = [second - 1, second].map(|at| first.trace.stages[at].detections_found);
+        assert_eq!(found, [1, 1], "one each");
     }
 
-    /// The image kept has the most patterns that no code read holds, then the
-    /// most pixels, then comes first.
+    /// The image kept has the most pixels, then the most patterns that no code
+    /// read holds, then comes first.
     #[test]
     fn one_image_of_a_walk_is_kept() {
         let cancel = CancelToken::new();
@@ -7277,11 +7278,11 @@ mod second_look {
         for (stage, (patterns, side, is_kept)) in [
             (1, 40, true),
             (1, 40, false),
-            (1, 30, false),
+            (9, 30, false),
+            (2, 40, true),
             (1, 50, true),
-            (2, 20, true),
-            (1, 90, false),
-            (2, 20, false),
+            (1, 50, false),
+            (9, 40, false),
         ]
         .into_iter()
         .enumerate()
