@@ -570,8 +570,8 @@ PyPI releases of the napari plugin and the JupyterLab extension: adding
 `napari-v*` and `jupyterlab-v*` is an owner step of
 [Python plugin packages](#python-plugin-packages). The ruleset also covers
 `automation-v*`, the tag that publishes the n8n, Node-RED and Activepieces
-packages ([Automation packages on npm](#automation-packages-on-npm)). Adding `jsr-v*`, the tag that
-publishes [the JSR package](#the-jsr-package), is an owner step of that section.
+packages ([Automation packages on npm](#automation-packages-on-npm)), and `jsr-v*`, the tag that
+publishes [the JSR package](#the-jsr-package).
 
 **What npm reads as the operand.** npm reads a relative path with one slash
 (`npm-wasm/<file>.tgz`) as the GitHub repository of that name, not as a
@@ -1228,8 +1228,8 @@ protected environment (the owner's decision 1 of 11 November 2026), can
 therefore run the same `publish` with no code change. No such lane exists
 yet.
 
-No tag ruleset covers the tags `precompiled_*`: both rulesets cover only `v*`
-and the distribution tags. Adding one is the owner's call.
+The ruleset `distribution-tags-maintainer-only` covers the tags
+`precompiled_*`: only the owner creates, moves or deletes one.
 
 ## Release manifest — every public hash in one file
 
@@ -1376,9 +1376,10 @@ its own. A dispatch in its default `inspect` mode runs `stage` alone. On the tag
 the publication again.
 
 **Owner steps, once.** The environment `jsr` allows the tag pattern `jsr-v*` only, with `ThibautMelen` as
-its sole required reviewer, no administrator bypass and no secret, and the tag ruleset of distribution
-tags gets `jsr-v*`. [`distribution/jsr/LISTING.md`](distribution/jsr/LISTING.md#settings-once) names each
-page and the settings of the scope on jsr.io.
+its sole required reviewer, no administrator bypass and no secret, and `jsr-v*` is in the ruleset
+`distribution-tags-maintainer-only`. Both are in place since 25 December 2026. One setting is left, on
+jsr.io: [`distribution/jsr/LISTING.md`](distribution/jsr/LISTING.md#settings-once) names the page and
+the choice.
 
 ## Independent MCP npm releases
 

@@ -26,10 +26,13 @@ A published version cannot be replaced: a fix is a new version. JSR lets an admi
 
 ### Settings, once
 
-The owner makes them:
+The two settings on GitHub are in place since 25 December 2026:
 
-1. **The environment.** In the repository, open **Settings**, **Environments**, **New environment**, and name it `jsr`. Under **Deployment protection rules**, tick **Required reviewers**, add `ThibautMelen` alone, and leave **Allow administrators to bypass** unticked. Under **Deployment branches and tags**, choose **Selected branches and tags**, then **Add deployment branch or tag rule**, ref type **Tag**, pattern `jsr-v*`. Add no secret and no variable. Press **Save protection rules**.
-2. **The tag rule.** Open **Settings**, **Rules**, **Rulesets**, then the ruleset of distribution tags. Under **Target tags**, **Add target**, **Include by pattern**, enter `jsr-v*` and save.
+1. **The environment.** `jsr` has `ThibautMelen` as its only required reviewer, no bypass for administrators, the tag pattern `jsr-v*` alone, no secret and no variable.
+2. **The tag rule.** The ruleset `distribution-tags-maintainer-only` covers `jsr-v*`: only the owner creates, moves or deletes such a tag.
+
+The owner makes the last one, on jsr.io:
+
 3. **The scope.** On `https://jsr.io/@qrcode-ai-com/~/settings`, under **GitHub Actions security**, choose **Restrict publishing to members**: whoever pushes the tag must then be a member of the scope. **Require Publishing from CI** closes the way by hand below. Turn it on after the first signed version, if you want it.
 
 JSR checks the repository and, with setting 3, the person. It does not check the branch, the workflow or the environment. Settings 1 and 2 hold our own workflow to a reviewed tag, and `scripts/check-publish-guards.py` refuses `deno publish` and `jsr publish` in any other job.
