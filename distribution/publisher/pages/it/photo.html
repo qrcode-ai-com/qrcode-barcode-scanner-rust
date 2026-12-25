@@ -1,0 +1,65 @@
+<h1>Come leggere un QR code sul proprio telefono, da foto o screenshot</h1>
+<p class="lead">Il QR code è sullo schermo del tuo stesso telefono, quindi non puoi inquadrarlo con la fotocamera. Non ti serve un secondo telefono. Un lettore può leggere il QR code da una foto, da uno screenshot o da un’immagine che ti hanno mandato.</p>
+
+<h2 id="steps">Leggere l’immagine in tre passaggi</h2>
+<ol>
+<li><strong>Il codice deve vedersi tutto.</strong> Salva la foto oppure fai uno screenshot in cui si vedano tutti e quattro i lati del codice. Non serve ingrandire né ritagliare.</li>
+<li><strong>Apri l’immagine in un lettore.</strong> Selezionala nello <a href="https://qrcode-ai.com/it-IT/lettore-qr-code">scanner di QR code online</a>, dal telefono o dal computer. La legge il tuo browser e non viene caricata da nessuna parte.</li>
+<li><strong>Leggi l’indirizzo web, poi decidi.</strong> Il lettore mostra che cosa contiene il codice. Sei tu a scegliere se aprirlo.</li>
+</ol>
+<p>Ti mandano spesso dei codici? <a href="https://qrcode-ai.com/it-IT/lettore-qr-code/app">Un’app per iPhone e Android</a> legge le immagini salvate sul telefono, senza connessione.</p>
+
+<h2 id="phone">Con quello che hai già</h2>
+<h3>Su iPhone</h3>
+<p>Apri l’immagine in Foto e tieni premuto il codice. Compare un menu per aprire il link o collegarti alla rete Wi-Fi. Se non compare niente, usa lo scanner qui sopra.</p>
+<h3>Su Android</h3>
+<p>Alcuni telefoni hanno Cerchia e Cerca. Mostra il codice sullo schermo, tieni premuto il tasto Home o la barra in basso, poi cerchia il codice con il dito. Funziona anche in un’email, in un PDF o in un video. Android spiega <a href="https://www.android.com/intl/it_it/articles/how-to-use-circle-to-search/">come usare e attivare Cerchia e Cerca</a>.</p>
+<h3>Sul computer</h3>
+<p>Copia l’immagine o lo screenshot, apri <a {{demo}}>la demo del nostro lettore</a> e incollalo con Ctrl+V, oppure Comando+V su Mac. In Windows 11 anche lo Strumento di cattura <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">trova un QR code in uno screenshot</a> (in inglese).</p>
+
+<h2 id="whole">Un codice piccolo si legge, uno tagliato no</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>La stessa locandina, due volte. Da vicino manca un lato del codice e il nostro lettore non trova niente. Nell’immagine intera il codice è piccolo, e il nostro lettore lo legge.</p></figcaption>
+</figure>
+<p>Abbiamo usato 16 delle nostre immagini di esempio con QR code, cambiato una cosa alla volta e riprovato a leggerle. Ecco quante ne legge ancora il nostro lettore:</p>
+<ul>
+<li><strong>Immagine rimpicciolita finché il codice è largo 50 pixel:</strong> 15 su 16</li>
+<li><strong>Immagine ritagliata a filo del codice:</strong> 16 su 16</li>
+<li><strong>Un decimo del codice mancante da un lato:</strong> 0 su 16</li>
+<li><strong>Immagine capovolta:</strong> 16 su 16</li>
+<li><strong>Immagine larga 800 pixel, salvata in bassa qualità:</strong> 16 su 16</li>
+</ul>
+<p>Quindi ritagliare a filo non serve a niente e può farti perdere il codice. Se manca un lato, chiedi l’immagine intera. Questi risultati sono della versione 0.14.2 del nostro lettore, senza limiti di tempo: lo strumento del tuo telefono può darne altri. Le <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">immagini e i risultati</a> (in inglese) sono pubblici.</p>
+
+<h2 id="several">Più codici nella stessa immagine</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>In questa immagine il nostro lettore legge cinque codici: un QR code, due codici a barre, un Data Matrix e un codice Aztec.</p></figcaption>
+</figure>
+<p>Un pacco, uno scontrino o l’etichetta di uno scaffale possono avere un QR code e un codice a barre. Il lettore elenca ogni codice con il suo testo esatto. Per il numero di un prodotto, <a href="https://qrcode-ai.com/it-IT/lettore-codice-barre">leggi il codice a barre online</a> o usa <a href="https://qrcode-ai.com/it-IT/lettore-codice-barre/app">l’app che legge i codici a barre</a>.</p>
+
+<h2 id="address">Controlla l’indirizzo prima di aprirlo</h2>
+<p>Cerca il nome del sito, tra <code>https://</code> e la barra successiva. In <code>https://qrcode-ai.com/qr-code-scanner</code> il sito è <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Non conosci il sito.</strong> Non aprire il link, soprattutto se l’immagine arriva da uno sconosciuto.</li>
+<li><strong>L’indirizzo è molto corto.</strong> Spesso porta a un altro sito. Chiedi quale a chi te l’ha mandato.</li>
+<li><strong>Il codice è di una rete Wi-Fi.</strong> Contiene il nome e la password in chiaro. Dai quell’immagine solo ai tuoi ospiti.</li>
+</ul>
+
+<h2 id="nothing">Il lettore non trova nessun codice</h2>
+<ul>
+<li><strong>Manca un lato o un angolo.</strong> Rifai lo screenshot, con tutto il codice sullo schermo.</li>
+<li><strong>L’immagine è sfocata.</strong> Chiedi la foto originale o scattane una più nitida.</li>
+<li><strong>Qualcosa copre il codice.</strong> Il lettore non legge più il codice appena un pulsante, un adesivo o un dito copre uno dei tre quadrati grandi. Rifai l’immagine senza niente davanti.</li>
+</ul>
+<p>Ancora niente? Guarda <a href="/it/qr-code-non-funziona/">le otto cause e che cosa cambiare</a>, con le immagini.</p>
+
+<h2 id="tools">Creare un codice, o leggerli nei tuoi strumenti</h2>
+<ul>
+<li>Creare un codice che apre la tua pagina: <a href="https://qrcode-ai.com/it-IT/crea-qr-code">generatore di QR code</a></li>
+<li>Crearne uno per un prodotto o uno scaffale: <a href="https://qrcode-ai.com/it-IT/generatore-barcode">generatore di codici a barre</a></li>
+<li>Leggere codici negli strumenti che usi: <a href="https://qrcode-ai.com/it-IT/lettore-qr-code/integrations">guide per i QR code</a> e <a href="https://qrcode-ai.com/it-IT/lettore-codice-barre/integrations">guide per i codici a barre</a></li>
+<li>Leggere file immagine da uno script: <a href="/it/installare-lettore-codici-a-barre/">installare il lettore</a></li>
+</ul>
+<p>Queste pagine sono di <a href="https://qrcode-ai.com/it-IT">QR Code AI</a>. La <a href="/it/aiuto-qr-code-scanner/">pagina di aiuto</a> elenca i formati delle immagini e spiega i messaggi di errore.</p>

@@ -43,7 +43,7 @@
 ฉลากของกล่องเงาะและมังคุดนี้มีคิวอาร์โค้ดหนึ่งตัวและบาร์โค้ดหนึ่งตัว ติดตั้ง `qrscan` ด้วย Homebrew บน macOS หรือ Linux ([Windows และระบบอื่น](#บรรทัดคำสั่ง)) แล้วอ่านรูปนี้:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/th/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -117,13 +117,17 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 มีแพ็กเกจหนึ่ง [สำหรับ Node.js](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner) และอีกแพ็กเกจ [สำหรับเบราว์เซอร์](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm) ซึ่งทำงานด้วย WebAssembly:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # เบราว์เซอร์
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 อ่านรูปพัสดุด้วย Node.js:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 ในหน้าเว็บ `file` คือไฟล์ที่ผู้เข้าชมเลือก ไฟล์นี้จะไม่ออกจากเบราว์เซอร์ของเขา:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 ตัวเอนจินเองเป็น [ไลบรารีบน crates.io](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### คอนเทนเนอร์ Docker
@@ -205,7 +231,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner) และ [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) สำหรับโปรแกรมแบบเดียวกัน | คลิกขวาที่ภาพในโปรเจกต์ แล้วข้อความของทุกโค้ดจะแสดงขึ้นมา<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
 | [Firefox](https://addons.mozilla.org/th/firefox/addon/qr-code-barcode-scanner/) (ภาษาอังกฤษ) | อ่านคิวอาร์โค้ดหรือบาร์โค้ดจากหน้าเว็บ ภาพหน้าจอ หรือไฟล์ |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | แทรกข้อความจากโค้ดในภาพที่อยู่ใน vault ลงในโน้ต |
-| [WordPress](https://th.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | เพิ่มเครื่องสแกนในหน้าเว็บไซต์ด้วยบล็อกหรือชอร์ตโค้ด |
+| [WordPress](https://th.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | เพิ่มตัวสแกนในหน้าเว็บไซต์ด้วยบล็อกหรือชอร์ตโค้ด |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | เพิ่มโมดูลสแกนในหน้าต่าง ๆ ของเว็บไซต์ |
 | [GitHub Actions](https://github.com/marketplace/actions/qr-code-barcode-scanner) | หยุดการปล่อยเวอร์ชันใหม่ เมื่อภาพในรีโพซิทอรีขาดโค้ดที่ควรมี |
 | [n8n](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) | อ่านภาพในเวิร์กโฟลว์บนเซิร์ฟเวอร์ของคุณเอง ติดตั้งจากเมนู community nodes:<br>`@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` |
@@ -282,7 +308,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 **คิวอาร์โค้ดที่ชำรุดหรือมีโลโก้ทับอ่านได้ไหม**<br>ส่วนใหญ่ได้ เพราะระบบแก้ข้อผิดพลาดช่วยเติมส่วนที่หายไป แต่ถ้าถูกบังมากเกินไป เครื่องอ่านใดก็กู้ข้อความกลับมาไม่ได้
 
-**ภาพของฉันถูกส่งขึ้นอินเทอร์เน็ตหรือไม่**<br>ไม่ เครื่องสแกนทำงานอยู่ในโปรแกรมของคุณ ไม่เปิดการเชื่อมต่อ และไม่ส่งภาพใดออกไป ใช้เครือข่ายเฉพาะตอนติดตั้งเท่านั้น
+**ภาพของฉันถูกส่งขึ้นอินเทอร์เน็ตหรือไม่**<br>ไม่ ตัวสแกนทำงานอยู่ในโปรแกรมของคุณ ไม่เปิดการเชื่อมต่อ และไม่ส่งภาพใดออกไป ใช้เครือข่ายเฉพาะตอนติดตั้งเท่านั้น
 
 **จะอ่านคิวอาร์โค้ดในไฟล์ PDF ได้อย่างไร**<br>แปลงแต่ละหน้าเป็นภาพก่อน เช่น `pdftoppm -r 200 -png file.pdf page` แล้วจึงอ่านภาพเหล่านั้น
 

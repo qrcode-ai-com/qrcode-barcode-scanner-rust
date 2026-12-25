@@ -136,7 +136,7 @@ supports:
 | MCP stdio adapter | [`@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2) | `npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2` |
 | Portable skill | [`qrcode-barcode-scanner@0.2.10`](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | `clawhub install qrcode-barcode-scanner --version 0.2.10` |
 | OpenClaw plugin bundle | [`@qrcode-ai-com/qrcode-barcode-scanner@0.2.10`](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.10` |
-| Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.1`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
+| Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.2`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
 MCP adapter 0.4.2 passed fresh public npm installations on **Linux x64 with
 Node.js 22 and 24** in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703349970) on 25 December 2026,
@@ -171,11 +171,11 @@ its exact adapter dependency (MCP 0.4.0) through explicit setup. The adapter, sk
 bundle are versioned separately from the engine; adapter patch releases need
 not change the other integration versions.
 
-The [Official MCP Registry lists adapter 0.4.1](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
+The [Official MCP Registry lists adapter 0.4.2](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
 under `io.github.qrcode-ai-com/qrcode-barcode-scanner`, as its latest version. Its entry points to the
-npm package at 0.4.1. Its separate publication completed in
-[run 51273827498](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51273827498) on 23 December 2026, and on that day its exact-version and
-latest records both named npm 0.4.1 over stdio and matched the `server.json` of `agents-v0.4.1`. Each additional client or catalogue has its own acceptance checks.
+npm package at 0.4.2. Its separate publication completed in
+[run 51795904177](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51795904177) on 25 December 2026, and on that day its exact-version and
+latest records both named npm 0.4.2 over stdio and matched the `server.json` of `agents-v0.4.2`. Each additional client or catalogue has its own acceptance checks.
 
 <details>
 <summary><strong>Earlier versions and the checks each one passed</strong></summary>
@@ -255,6 +255,7 @@ bundle 0.2.1 installs MCP 0.3.2 and bundle 0.2.0 installs MCP 0.2.0.
 
 **Official MCP Registry.**
 
+The entry for 0.4.1 was published in [run 51273827498](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51273827498) on 23 December 2026.
 The entry for 0.3.7 was published in
 [run 48722715838](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/48722715838) on 11 December 2026, and on that day its exact-version and
 latest records both named npm 0.3.7 over stdio and matched the `server.json` of `agents-v0.3.7`. The
@@ -456,7 +457,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.14.2 | Windows x64 |
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2) | 0.14.2-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.2-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
-| [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.14.2-2 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
+| [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.14.2-1 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2) | 0.14.2-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.2) | 0.14.2 | Linux x86_64 and aarch64, with any C library or none |
 | [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.14.2 | Any machine that runs Wasmer, as a WebAssembly module |
@@ -591,10 +592,10 @@ Tell us in an [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-ru
 public: we answer packaging questions there, and we link your package from this page.
 
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
-WASI (`wasm32-wasip1`) from the source of tag v0.14.1, twice to the same module, and runs it under
-Wasmer on the shared truth set beside the native 0.14.1 command: the same exit code and detections
+WASI (`wasm32-wasip1`) from the source of tag v0.14.2, twice to the same module, and runs it under
+Wasmer on the shared truth set beside the native 0.14.2 command: the same exit code and detections
 on every image. Like that source, it is licensed `MIT AND Apache-2.0`. Version 0.14.2 is on the
-[Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) since 22 December 2026
+[Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) since 25 December 2026
 ([LISTING.md](wasmer/LISTING.md)).
 
 <details>

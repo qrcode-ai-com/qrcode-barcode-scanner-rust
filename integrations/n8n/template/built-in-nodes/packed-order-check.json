@@ -3,22 +3,22 @@
   "nodes": [
     {
       "parameters": {
-        "content": "## Check packed orders from photos of QR codes and barcodes\n\n### How it works\nFor warehouses, shops and print teams that pack by hand. The packer types an order number and photographs the labels. A scanner you host reads every QR code and barcode, and the workflow compares them with the order: missing, wrong number, wrong code, or right. The packer sees what to do. The team gets the photos and the exact difference by email, and a summary each day. A code that is correct but unknown is taught once.\n\n### Setup\n1. **Scanner.** Start it on the Docker network of your n8n:\n`docker run -d --restart unless-stopped --name label-scanner --network YOUR_N8N_NETWORK ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.8`\n2. **Tables.** Execute **Run this once**. It adds the example order 1042.\n3. **Settings.** Enter your two email addresses. Connect an SMTP credential to both **Send** nodes.\n4. **Publish.** Open the production URL of **Packer sends photos** on the phone, sign in to n8n and allow access.\n5. **Try it.** Send order 1042 with this [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg). The barcode is right and the web address is a wrong code. Follow the link in the email, choose **Ignore**, and send the photo again: the order is right.\n\n### Customization\nFill `label_check_orders` from your shop or ERP. For phones without an n8n account, change the form to Basic Auth. Swap email for Slack or Teams.\n\n### Limits\nNeeds a self-hosted n8n. JPEG, PNG, WebP or GIF, up to 16 different codes in a photo. A label nobody photographs is reported as missing. Tested on n8n 3.6.8 and 2.50.18.",
-        "height": 672,
-        "width": 656
+        "content": "## Check packed orders from photos of QR codes and barcodes\n\n### How it works\n\n1. A packer opens a form on a phone, types the order number and photographs the labels in the parcel.\n2. A scanner that you host reads every QR code and barcode in the photos.\n3. The workflow compares the codes with the order: right, missing, wrong number or wrong code.\n4. The packer sees what to do next. When something is wrong, the team gets one email with the photos and the difference.\n5. At 17:00 the team gets a summary of the day.\n\n### Setup\n\n- [ ] Start the scanner on the Docker network of your self-hosted n8n: `docker run -d --restart unless-stopped --name label-scanner --network YOUR_N8N_NETWORK ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.9`\n- [ ] Execute **Run this once**. It creates three data tables and the example order 1042.\n- [ ] Enter your two email addresses in **Settings**.\n- [ ] Connect an SMTP credential to both **Send** nodes.\n- [ ] Publish. Open the production URL of **Packer sends photos** on the phone, sign in to n8n and allow access.\n- [ ] Test order 1042 with this [photo of a parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg). Its web address is reported as a wrong code. Follow the link in the email, choose **Ignore**, and send the photo again: the order is right.\n\n### Customization\n\nFill `label_check_orders` from your shop or ERP. Use Basic Auth on the form for phones without an n8n account. Send to Slack or Teams in place of email. It reads JPEG, PNG, WebP and GIF, up to 16 different codes in a photo.",
+        "height": 1040,
+        "width": 512
       },
       "id": "3710842f-ce72-4f5e-a3e6-cce444ec1005",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -1152,
+        -1008,
         -112
       ]
     },
     {
       "parameters": {
-        "content": "## 1. Set up once\nRun this row one time. It creates three data tables and an example order. Then add your orders: one row per code, with the number of labels to pack.",
+        "content": "## Create the tables\n\nRun this row one time. It creates the tables and an example order. Then add your own orders, one row per code.",
         "height": 336,
         "width": 1136,
         "color": 7
@@ -34,7 +34,7 @@
     },
     {
       "parameters": {
-        "content": "## 2. Receive the photos\nThe packer types the order number and takes the photos. Only people signed in to this n8n can open the form. **Settings** holds every value to change.",
+        "content": "## Receive the photos\n\nStarts when a packer sends the form, or at 17:00 for the summary. **Settings** holds every value to change.",
         "height": 608,
         "width": 1360,
         "color": 7
@@ -50,7 +50,7 @@
     },
     {
       "parameters": {
-        "content": "## 3. Read every photo\nLarge photos are made smaller, then your scanner reads them one by one. A blurred photo, a wrong file or a stopped scanner never counts as a passed check.",
+        "content": "## Read every photo\n\nMakes large photos smaller and scans them one by one. A blurred photo or a stopped scanner never counts as a passed check.",
         "height": 608,
         "width": 1360,
         "color": 7
@@ -66,7 +66,7 @@
     },
     {
       "parameters": {
-        "content": "## 4. Compare with the order\nTaught codes are applied first. Then the labels meet the order: missing, right, wrong number, or a code that belongs elsewhere.",
+        "content": "## Compare with the order\n\nMatches each code with the lines of the order, then sorts what is right, missing, wrong or in the wrong number.",
         "height": 1104,
         "width": 1440,
         "color": 7
@@ -82,7 +82,7 @@
     },
     {
       "parameters": {
-        "content": "## 5. Tell the packer and the team\nThe packer reads what to do next. The team gets one message with the photos and the exact difference. Decoded web addresses are shown as text, never opened.",
+        "content": "## Tell the packer and the team\n\nShows the packer the next step, saves the check, and emails the team only when a parcel is not right.",
         "height": 608,
         "width": 912,
         "color": 7
@@ -98,7 +98,7 @@
     },
     {
       "parameters": {
-        "content": "## 6. Daily summary\nOrders checked, orders still open and what went wrong, in the time zone of this n8n. It is also sent when nothing was checked.",
+        "content": "## Send the daily summary\n\nCounts the orders checked, the orders still open and what went wrong today.",
         "height": 432,
         "width": 672,
         "color": 7
@@ -114,7 +114,7 @@
     },
     {
       "parameters": {
-        "content": "## 7. Teach a code\nA web address printed on every box is not a mistake. Say ignore it, or count it as an item, and the next check knows.",
+        "content": "## Teach a code\n\nThe link in the email opens this form. A person says to ignore an unknown code, or to count it as an item.",
         "height": 432,
         "width": 1136,
         "color": 7
@@ -130,7 +130,7 @@
     },
     {
       "parameters": {
-        "content": "**Keep the scanner private.** It has no password, so publish no port. n8n reaches it by its name.",
+        "content": "**Keep the scanner private.** It has no password: publish no port.",
         "height": 288,
         "width": 224,
         "color": 3

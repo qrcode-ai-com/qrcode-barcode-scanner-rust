@@ -64,18 +64,29 @@ imports), not run.
 ## Download and verify
 
 Choose a version and name it in your scripts: no asset name is free of a
-version (see [Updates](#updates)). On Linux or macOS:
+version (see [Updates](#updates)). On Linux or macOS, write the version to install and your
+target, from the table above, in the first two lines:
 
 ```sh
-V=X.Y.Z                       # the version to install
-T=x86_64-unknown-linux-gnu    # your target, from the table above
+V=0.14.2
+T=x86_64-unknown-linux-gnu
 A="qrcode-barcode-scanner-cli-$V-$T.tar.gz"
 S="qrcode-barcode-scanner-cli-$V-SHA256SUMS"
 U="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V"
 curl -fLO "$U/$A"
 curl -fLO "$U/$S"
-grep -F "  $A" "$S" | sha256sum -c -        # Linux
-grep -F "  $A" "$S" | shasum -a 256 -c -    # macOS
+```
+
+Then check it, on Linux:
+
+```sh
+grep -F "  $A" "$S" | sha256sum -c -
+```
+
+On macOS:
+
+```sh
+grep -F "  $A" "$S" | shasum -a 256 -c -
 ```
 
 Continue only when the check prints
@@ -86,7 +97,7 @@ receives no line, for example after a mistyped target.
 On Windows, in PowerShell:
 
 ```powershell
-$V = 'X.Y.Z'
+$V = '0.14.2'
 $A = "qrcode-barcode-scanner-cli-$V-x86_64-pc-windows-msvc.zip"
 $S = "qrcode-barcode-scanner-cli-$V-SHA256SUMS"
 $U = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V"
@@ -177,14 +188,14 @@ Set-Location "qrcode-barcode-scanner-cli-$V-x86_64-pc-windows-msvc"
 Use `qrscan` to inspect a QR design from [QR Code AI](https://qrcode-ai.com/en-US/qr-code-scanner/cli) before printing or to read a
 barcode label from a saved photo.
 
-```sh
-./qrscan --version                # qrscan X.Y.Z
-./qrscan image.png                # the JSON scan report on stdout
-./qrscan image.png --pretty       # every code, in a terminal summary
-./qrscan image.png --score-only   # only the score, from 0 to 100
-./qrscan --capabilities           # the readers compiled into this program, as JSON
-./qrscan --help                   # every option and its default
-```
+| Command | What it prints |
+|---|---|
+| `./qrscan --version` | `qrscan` and its version |
+| `./qrscan image.png` | the JSON scan report on stdout |
+| `./qrscan image.png --pretty` | every code, in a terminal summary |
+| `./qrscan image.png --score-only` | only the score, from 0 to 100 |
+| `./qrscan --capabilities` | the readers compiled into this program, as JSON |
+| `./qrscan --help` | every option and its default |
 
 On Windows, run `.\qrscan.exe` the same way. To run it by name, copy `qrscan`
 or `qrscan.exe` into a directory on your `PATH`, such as `/usr/local/bin` or

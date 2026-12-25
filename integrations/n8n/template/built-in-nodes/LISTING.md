@@ -4,7 +4,7 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 
 | File | sha256 |
 |---|---|
-| [packed-order-check.json](packed-order-check.json) | `bfa868f18a2072d9078cd2870573c75bc38f4e87d50611ad0cd41eacf4c90916` |
+| [packed-order-check.json](packed-order-check.json) | `f93ff2541a9aa48eb88f24cd69eebb581ac2683cd7e8a7116ab0548e656cf4da` |
 
 ![The canvas of the workflow in n8n](../../../../docs/assets/n8n/packed-order-check.png)
 
@@ -47,10 +47,10 @@ You need a self-hosted n8n and a mailbox that n8n can send from.
 ```sh
 docker run -d --restart unless-stopped --name label-scanner --network YOUR_N8N_NETWORK \
   --read-only --cap-drop ALL --security-opt no-new-privileges \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:b80f08d016109bb1e975034e85c441824d342752eface6d2f1e9d0f3c0764228
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http@sha256:43138f35672c016399a22dcdba1b6ce80a9a7019984658bcf1810b29c3dbbff1
 ```
 
-   This image is version 0.1.8. `docker network ls` shows the name of your network. With Docker Compose, add the image as a service named `label-scanner` in the file that runs n8n. A scan has 4 seconds. If the page says that a scan took too long, your machine is slow: add `-e QRSCAN_HTTP_BUDGET_SCALE=4` to give it 16.
+   This image is version 0.1.9. `docker network ls` shows the name of your network. With Docker Compose, add the image as a service named `label-scanner` in the file that runs n8n. A scan has 4 seconds. If the page says that a scan took too long, your machine is slow: add `-e QRSCAN_HTTP_BUDGET_SCALE=4` to give it 16.
 2. **Create the tables.** Execute **Run this once**. It creates three data tables and the example order 1042.
 3. **Fill in Settings** with the address of your team and the sender. Connect an SMTP credential to **Send the difference to the team** and **Send the daily summary**.
 4. **Publish**, open the production URL of **Packer sends photos** on the phone, sign in to n8n and allow access.
@@ -86,7 +86,7 @@ The scanner is [open source](https://github.com/qrcode-ai-com/qrcode-barcode-sca
 
 ## Note for the reviewer
 
-This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The fifth setup step tries a wrong code, the correction and a right order with one public test image. Tested on n8n 3.6.8 and 2.50.18.
+This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The last setup step tries a wrong code, the correction and a right order with one public test image. Tested on n8n 3.6.8 and 2.50.18.
 
 ## How it was checked
 

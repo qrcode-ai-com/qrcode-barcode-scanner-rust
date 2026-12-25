@@ -35,10 +35,10 @@ scanner</a>.</p>
 <a href="https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/cli">ανάγνωση barcode
 από τη γραμμή εντολών</a>.</p>
 
-<h3 id="first-scan">Δοκιμάστε την εγκατάσταση με μία φωτογραφία</h3>
-<p>Η φωτογραφία που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Το τέλος της εντολής, με το
-<code>jq</code>, κρατά μόνο τη μορφή και το κείμενο κάθε κωδικού.</p>
-<pre tabindex="0" aria-label="Οι εντολές που διαβάζουν τη φωτογραφία του δέματος και το αποτέλεσμά τους"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">Δοκιμάστε την εγκατάσταση με μία εικόνα παραδείγματος</h3>
+<p>Η εικόνα που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Το τέλος της εντολής, με το
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, κρατά μόνο τη μορφή και το κείμενο κάθε κωδικού.</p>
+<pre tabindex="0" aria-label="Οι εντολές που διαβάζουν την εικόνα του δέματος και το αποτέλεσμά τους"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -46,7 +46,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Η φωτογραφία που κατεβάζει η πρώτη εντολή.</p>
+<p>Η εικόνα που κατεβάζει η πρώτη εντολή.</p>
 </figcaption>
 </figure>
 
@@ -125,13 +125,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Δοκιμάστε πριν από την εγκατάσταση</h2>
 <ul>
 <li>Στον browser: <a {{demo}}>το demo της μηχανής</a>{{demo.note}} και ο κώδικάς του ανοιχτός στο
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (στα αγγλικά)</li>
 <li>Σε σημειωματάριο:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> ή
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (στα αγγλικά)</li>
 <li>Σε έτοιμη σελίδα:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (στα αγγλικά) ή
@@ -160,7 +160,7 @@ barcode</a>.</p>
 <li><strong>Το Termux δεν βρίσκει το πακέτο:</strong> εκτελέστε πρώτα <code>pkg install tur-repo</code>.</li>
 <li><strong>Η Go ή η PHP δεν βρίσκει το <code>qrscan</code>:</strong> εγκαταστήστε ένα από τα
 <a href="#command-line">πακέτα γραμμής εντολών</a>.</li>
-<li><strong>Δεν βρέθηκε κωδικός:</strong> δοκιμάστε τη φωτογραφία του δέματος πιο πάνω και μετά διαβάστε τις
+<li><strong>Δεν βρέθηκε κωδικός:</strong> δοκιμάστε την εικόνα του δέματος πιο πάνω και μετά διαβάστε τις
 <a href="/el/skanarisma-qr-code-apo-eikona/#scan-tips">συμβουλές σάρωσης</a>.</li>
 </ul>
 <p>Για οτιδήποτε άλλο, <a href="/el/skanarisma-qr-code-apo-eikona/#issues">κάντε μια ερώτηση ή αναφέρετε ένα

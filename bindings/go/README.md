@@ -13,6 +13,8 @@ Read QR codes and barcodes from an image file in Go. One call returns the text a
 
 ## Install
 
+In your module, or in a new one made with `go mod init first-scan`:
+
 ```sh
 go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest
 ```
@@ -22,7 +24,7 @@ import qrscan "github.com/qrcode-ai-com/qrcode-barcode-scanner-go"
 ```
 
 The package works with `qrscan` 0.13.0 and every later 0.x release: a newer engine needs no newer
-package. The first version is 0.11.0.
+package.
 
 ## What you need
 
@@ -39,7 +41,20 @@ brew install qrcode-ai-com/tap/qrscan
 cargo install qrcode-barcode-scanner-cli --locked
 ```
 
-Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your-system).
+On a Linux server without Homebrew or Rust, take the program from the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases).
+For an ARM64 server, write `aarch64` in place of `x86_64`:
+
+```sh
+V=0.14.2
+T=x86_64-unknown-linux-gnu
+curl -fsSL "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V/qrcode-barcode-scanner-cli-$V-$T.tar.gz" | tar -xz
+sudo install "qrcode-barcode-scanner-cli-$V-$T/qrscan" /usr/local/bin/
+```
+
+The [archive guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/cli/README.md#download-and-verify) checks its SHA-256 first.
+
+Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your-system). `qrscan --version` shows that
+the command is ready.
 
 ## Scan an image
 
@@ -84,8 +99,8 @@ qr_code "https://qrc-ai.com/76xMa"
 code128 "STOCK-4827"
 ```
 
-An image without a code is not an error: `report.Found()` is `false` and `err` is `nil`. Keep the text
-as a string: a product number can start with a zero.
+An image without a code is not an error: `report.Found()` is `false`, `err` is `nil`, and this program
+prints nothing. Keep the text as a string: a product number can start with a zero.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -205,7 +220,7 @@ the most used parts:
 | `Detections` | One entry per distinct content: `Symbology`, `Text` and `Raw`, the exact bytes. |
 | `Score` | The scannability judgment, or `nil`. |
 | `Complete` | `false` when the time budget cut the scan. |
-| `EngineVersion` | The engine that wrote the report, such as `0.11.0`. |
+| `EngineVersion` | The version of `qrscan` that wrote the report. |
 
 Two things are easy to get wrong:
 

@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/sk/concert.jpg",
+ "photograph_sha256": "4c3ba740d8cffff4f1f80423167aed3e17c1c92dd1a4cdc52d3a98c13d41bde5",
+ "sha256": "524b74ec477a1afe527c3f2def45de0ed5a05acaebdff0b7688c388d002990e1",
+ "missing": 0.12,
+ "pixels": 177,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/sk-SK"
+  ]
+ ]
+}

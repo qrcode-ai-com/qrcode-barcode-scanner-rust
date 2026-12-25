@@ -26,11 +26,11 @@ di ogni codice. Le pagine collegate sono in inglese.</p>
 repository. Due guide in italiano spiegano le opzioni: <a href="https://qrcode-ai.com/it-IT/lettore-qr-code/cli">QR code dalla riga di comando</a> e
 <a href="https://qrcode-ai.com/it-IT/lettore-codice-barre/cli">codici a barre dalla riga di comando</a>.</p>
 
-<h3 id="first-scan">Prova l’installazione con una foto</h3>
-<p>La foto da scaricare mostra un pacco con due codici sull’etichetta.
-La fine del comando usa <code>jq</code> per tenere
+<h3 id="first-scan">Prova l’installazione con un’immagine di esempio</h3>
+<p>L’immagine da scaricare mostra un pacco con due codici sull’etichetta.
+La fine del comando usa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> per tenere
 solo il formato e il testo di ognuno.</p>
-<pre tabindex="0" aria-label="Comandi che scansionano la foto del pacco e il loro risultato"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/it/parcel.jpg
+<pre tabindex="0" aria-label="Comandi che scansionano l’immagine del pacco e il loro risultato"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/it/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","https://qrcode-ai.com/it-IT"]
@@ -38,7 +38,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img src="/assets/it/parcel.webp" width="960" height="640" loading="lazy" alt="Un pacco di cartone visto dall’alto su un piano color terracotta; l’etichetta in italiano ha un QR code marrone scuro su fondo verde chiaro e un largo codice a barre, tra bergamotti, un rametto d’ulivo, olive e pasta corta.">
 <figcaption>
-<p>La foto scaricata dal primo comando.</p>
+<p>L’immagine scaricata dal primo comando.</p>
 </figcaption>
 </figure>
 
@@ -102,10 +102,10 @@ inglese.</p>
 <h2 id="try">Provalo prima di installarlo</h2>
 <ul>
 <li>Nel tuo browser: la <a {{demo}}>demo del lettore</a> e il suo codice aperto in
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a> (in inglese)</li>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a> (in inglese)</li>
 <li>In un notebook: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.it.ipynb" hreflang="it">Google Colab</a> oppure, in inglese,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> e
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
 <li>Su una pagina ospitata: <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (in inglese) o
 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=it" hreflang="it">Streamlit</a></li>
 </ul>
@@ -123,7 +123,7 @@ con i <a href="https://qrcode-ai.com/it-IT/lettore-qr-code/integrations">QR code
 <li><strong>Termux non trova il pacchetto:</strong> esegui prima <code>pkg install tur-repo</code>.</li>
 <li><strong>Go o PHP non trova <code>qrscan</code>:</strong> installa uno dei
 <a href="#command-line">pacchetti per la riga di comando</a>.</li>
-<li><strong>Nessun codice trovato:</strong> prova con la foto del pacco, poi leggi i
+<li><strong>Nessun codice trovato:</strong> prova con l’immagine del pacco, poi leggi i
 <a href="/it/aiuto-qr-code-scanner/#scan-tips">consigli per la lettura</a>.</li>
 </ul>
 <p>Per tutto il resto, <a href="/it/aiuto-qr-code-scanner/#issues">fai una domanda o segnala il problema</a>.</p>

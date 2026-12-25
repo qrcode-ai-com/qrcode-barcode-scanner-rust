@@ -33,7 +33,7 @@ Read every code of a photo on the command line, with Homebrew on macOS or Linux
 ([Windows, Debian, Arch, Fedora and others](#command-line)):
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -O \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -63,14 +63,14 @@ The photo shows a market table with five codes in five formats. `qrscan` writes 
 
 In a program, install the package of your language:
 
-```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # browser
-pip install qrcode-barcode-scanner                       # Python
-cargo add qrcode-barcode-scanner                         # Rust
-dotnet add package QRCodeAI.QRCodeBarcodeScanner         # .NET
-flutter pub add qr_barcode_scanner                       # Flutter
-```
+| Language | Install |
+|---|---|
+| Node.js | `npm install @qrcode-ai-com/qrcode-barcode-scanner` |
+| Browser | `npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm` |
+| Python | `pip install qrcode-barcode-scanner` |
+| Rust | `cargo add qrcode-barcode-scanner` |
+| .NET | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
+| Flutter | `flutter pub add qr_barcode_scanner` |
 
 [Examples in each language](#get-started) · [Try it in your browser](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) · [Camera scanning](#camera-scanning) · [Supported formats](#supported-formats) · [Common errors](#common-errors) · [Questions](#questions) · [Compare scanners](docs/comparison.mdx) · [Guide and tutorials](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner)
 
@@ -120,9 +120,9 @@ Try it online, with nothing to install:
 - **In your browser.** The [Vite example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/web-vite) scans on your device with the WebAssembly package 0.14.2. Open it on [GitHub Pages](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) or in a [Hugging Face Space](https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner). The [Pen](https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69) does the same in three files, with no build step.
 - **In Python.** The [notebook](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/examples/notebooks) installs the package 0.14.2 from PyPI and scans in a Jupyter session, on Binder or on Google Colab. The [Streamlit app](https://qrcode-barcode-scanner.streamlit.app) shows the same package on nine sample pictures.
 
-To put a scanner in your own page, start from the [browser image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/crates/qrcode-ai-scanner-wasm/examples/README.md#scan-an-image-headlesshtml). These buttons open a fixed tag, `demos-v0.14.2`, whose examples install 0.14.2:
+To put a scanner in your own page, start from the [browser image example](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/crates/qrcode-ai-scanner-wasm/examples/README.md#scan-an-image-headlesshtml). These buttons open a fixed tag, `demos-v0.14.2-r2`, whose examples install 0.14.2:
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2/examples/notebooks/scan-images.ipynb)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner) [![Launch on Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/demos-v0.14.2-r2/examples/notebooks/scan-images.ipynb)
 
 ### QR codes and barcodes on everyday objects
 
@@ -290,7 +290,7 @@ state of each package and recipe.
 
 ### Rust
 
-The engine is a Rust crate. Add it to your project and scan an image in process:
+The engine is a Rust crate. Add it to your project, or make a new one with `cargo init`, and scan an image in process:
 
 <p align="center">
   <a href="https://crates.io/crates/qrcode-barcode-scanner">
@@ -302,21 +302,30 @@ The engine is a Rust crate. Add it to your project and scan an image in process:
 </p>
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner@=0.14.2
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("market.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
 
-for detection in &report.detections {
-    println!("{:?}: {}", detection.symbology, detection.content.text);
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
 }
 ```
 
-Use encoded images or raw `ImageInput::rgba8(&frame, width, height)`.
+```sh
+cargo run --release
+```
+
+The program reads the photo of the [quick start](#quick-start). Use encoded images or raw `ImageInput::rgba8(&frame, width, height)`.
 An empty `detections` list is a valid scan result. [Rust API](https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/)
 
 ### Command line
@@ -411,6 +420,7 @@ npm install @qrcode-ai-com/qrcode-barcode-scanner@0.14.2
 ```
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -418,6 +428,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 The package selects its native addon from six platform packages. Keep optional
@@ -461,12 +475,17 @@ python -m pip install qrcode-barcode-scanner==0.14.2
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
 report = qr.scan(Path("parcel.jpg").read_bytes(), "fast")
 for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
+```
+
+```sh
+python scan.py
 ```
 
 [Python documentation](https://qrcode-barcode-scanner.readthedocs.io/)
@@ -616,7 +635,7 @@ Every language uses the same error codes, in the message or beside it.
 
 | What you see | Why | What to do |
 |---|---|---|
-| `unsupported or corrupt image` · `QRS-001` | The file is a PDF, a HEIC photo, or a web page saved as `.png`. The scanner opens PNG, JPEG, WebP and GIF | Convert the file, or decode it yourself and pass its RGBA pixels |
+| `unsupported or corrupt image` · `QRS-001` | The file is a PDF, a HEIC photo, or a web page saved as `.png`. The scanner opens PNG, JPEG, WebP and GIF | Convert the file, or decode it yourself and pass its RGBA pixels. A Mac converts a HEIC photo with `sips -s format jpeg photo.heic --out photo.jpg` |
 | `exceeds limit` · `QRS-002` or `QRS-003` | The image is larger than 10,000 pixels a side or 64 million pixels in all | Make it smaller, or raise the limits for files you trust |
 | `buffer length … does not match expected …` · `QRS-004` | A camera frame in RGB or BGR, or with padding at the end of each row | Send exactly `width * height * 4` bytes, in RGBA order |
 | ``unknown symbology `qrcode` `` · `QRS-006` | The format names are the ones a report uses | Write `qr_code`. The message lists every name |
@@ -684,19 +703,19 @@ cargo build --release --locked -p qrcode-barcode-scanner-cli
 <details>
 <summary><strong>Containers, MCP, skills and other bindings</strong></summary>
 
-The following agent integrations are published: the MCP server 0.4.2, the ClawHub skill 0.2.10 and the OpenClaw bundle 0.2.10, all on the scanner engine **0.14.2**. The Pi package 0.1.1 installs the server 0.4.1 and the skill 0.2.9, on the engine 0.14.1. The engine is `MIT AND Apache-2.0`.
+The following agent integrations are published: the MCP server 0.4.2, the ClawHub skill 0.2.10 and the OpenClaw bundle 0.2.10, all on the scanner engine **0.14.2**. The Pi package 0.1.2 installs the same server and skill. The engine is `MIT AND Apache-2.0`.
 
 | Integration | Published version | Install or configure |
 | --- | --- | --- |
 | [MCP stdio adapter](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2) | 0.4.2 | [npm installation and client configuration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/mcp) |
 | [ClawHub skill](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | 0.2.10 | `clawhub install qrcode-barcode-scanner --version 0.2.10` |
 | [OpenClaw plugin bundle](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | 0.2.10 | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.10` |
-| [Pi package](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | 0.1.1 | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
+| [Pi package](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | 0.1.2 | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
 - The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner) points clients to the same npm package.
 - The MCP server 0.4.2 has signed npm provenance and passed fresh installs on Linux x64 with Node 22 and 24 in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703349970). Its `scan_file` reads the project open in the client without a setting, and each answer says when codes may be missing.
 - The [0.4.2 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.2) carries the server and the skill 0.2.10 as files with their checksums.
-- The [MCP Bundle 0.4.1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.1) holds the server and its engine as one `.mcpb` file for Claude on macOS and Windows.
+- The [MCP Bundle 0.4.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.2) holds the server and its engine as one `.mcpb` file for Claude on macOS and Windows.
 - The [agent plugin](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) starts the server with the skill in Claude Code, Codex, Cursor and the other coding agents its README lists.
 - The [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/README.md) gives the install commands, the tested clients and the earlier versions.
 - The [public GHCR image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) ships `qrscan` 0.14.2, under `MIT AND Apache-2.0`, for Linux AMD64 and ARM64, on a base with no shell and no known vulnerability on the day it was built. Pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2` and follow the [offline container example](distribution/docker/v0.14.2/README.md#run-the-public-image). Anonymous pulls and exact scan checks passed on [both native architectures](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51036877633). The 0.14.0 image stays available, and the 0.13.0 image with an older C library; the 0.12.3, 0.12.2, 0.12.1 and 0.12.0 images stay available under the MIT License, and the 0.11.0 image under the AGPL.

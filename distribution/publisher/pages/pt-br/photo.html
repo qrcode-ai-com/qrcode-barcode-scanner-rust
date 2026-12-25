@@ -1,0 +1,65 @@
+<h1>Como ler QR Code no próprio celular, por foto, print ou imagem</h1>
+<p class="lead">O QR Code está na tela do seu próprio celular, então não dá para apontar a câmera para ele. Você não precisa de outro aparelho. Um leitor consegue ler o QR Code pela imagem: uma foto, um print da tela ou uma imagem que alguém mandou.</p>
+
+<h2 id="steps">Leia a imagem em três passos</h2>
+<ol>
+<li><strong>Não corte o código.</strong> Salve a foto ou tire um print que mostre os quatro lados do código. Não precisa dar zoom nem cortar.</li>
+<li><strong>Abra a imagem em um leitor.</strong> Escolha a imagem no <a href="https://qrcode-ai.com/pt-BR/leitor-qr-code">leitor de QR Code online</a>, no celular ou no computador. Quem lê é o seu navegador, e a imagem não é enviada para lugar nenhum.</li>
+<li><strong>Leia o endereço web e só então decida.</strong> O leitor mostra o que o código contém. Você escolhe se quer abrir. Para um código Pix, use o app do seu banco.</li>
+</ol>
+<p>Vivem mandando códigos para você? <a href="https://qrcode-ai.com/pt-BR/leitor-qr-code/app">Um app para iPhone e Android</a> lê as imagens salvas no celular, sem internet.</p>
+
+<h2 id="phone">Com um recurso que você já tem</h2>
+<h3>No iPhone</h3>
+<p>Abra a imagem no app Fotos, toque no código e segure. Aparece um menu para abrir o link ou entrar na rede Wi-Fi. Se o menu não aparecer, use o leitor acima.</p>
+<h3>No Android</h3>
+<p>Alguns celulares têm o Circule para Pesquisar. Deixe o código na tela, segure o botão Início ou a barra na parte de baixo e circule o código com o dedo. Também funciona em um e-mail, um PDF ou um vídeo. O Android explica <a href="https://www.android.com/intl/pt_br/articles/how-to-use-circle-to-search/">como usar e ativar o Circule para Pesquisar</a>.</p>
+<h3>No computador</h3>
+<p>Copie a imagem ou o print, abra <a {{demo}}>a demo do nosso leitor</a> e cole com Ctrl+V, ou Command+V no Mac. No Windows 11, a Ferramenta de Captura também <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">encontra um QR Code em uma captura de tela</a> (em inglês).</p>
+
+<h2 id="whole">Código pequeno dá para ler, código cortado não</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>O mesmo cartaz, duas vezes. De perto, falta um lado do código e o nosso leitor não encontra nada. Na imagem inteira o código fica pequeno, e o nosso leitor consegue ler.</p></figcaption>
+</figure>
+<p>Pegamos 16 das nossas imagens de exemplo com QR Code, mudamos uma coisa de cada vez e escaneamos de novo. Veja quantas o nosso leitor ainda lê:</p>
+<ul>
+<li><strong>Imagem reduzida até o código ficar com 50 pixels de largura:</strong> 15 de 16</li>
+<li><strong>Imagem cortada rente às bordas do código:</strong> 16 de 16</li>
+<li><strong>Um décimo do código faltando em um dos lados:</strong> 0 de 16</li>
+<li><strong>Imagem de cabeça para baixo:</strong> 16 de 16</li>
+<li><strong>Imagem com 800 pixels de largura, salva em baixa qualidade:</strong> 16 de 16</li>
+</ul>
+<p>Ou seja, cortar rente ao código não ajuda em nada e pode fazer você perder o código. Se faltar um lado, peça a imagem inteira. Esses resultados são da versão 0.14.2 do nosso leitor, sem limite de tempo: o recurso do seu celular pode dar outros. As <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">imagens e os resultados</a> (em inglês) são públicos.</p>
+
+<h2 id="several">Vários códigos na mesma imagem</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>O nosso leitor encontra cinco códigos nesta imagem: um QR Code, dois códigos de barras, um Data Matrix e um código Aztec.</p></figcaption>
+</figure>
+<p>Um pacote, um boleto ou uma etiqueta de prateleira podem trazer um QR Code e um código de barras. O leitor lista cada código com o texto exato. Para o número de um produto, <a href="https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras">leia o código de barras online</a> ou use <a href="https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/app">o app que lê código de barras</a>.</p>
+
+<h2 id="address">Confira o endereço antes de abrir</h2>
+<p>Procure o nome do site, entre <code>https://</code> e a próxima barra. Em <code>https://qrcode-ai.com/qr-code-scanner</code>, o site é <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Você não conhece o site.</strong> Não abra o link, ainda mais se foi um desconhecido que mandou a imagem.</li>
+<li><strong>O endereço é muito curto.</strong> Muitas vezes ele leva a outro site. Pergunte a quem mandou qual é.</li>
+<li><strong>O código é de uma rede Wi-Fi.</strong> Ele guarda o nome e a senha em texto comum, que qualquer um lê. Só compartilhe essa imagem com as suas visitas.</li>
+</ul>
+
+<h2 id="nothing">O leitor não encontra nenhum código</h2>
+<ul>
+<li><strong>Falta um lado ou um canto.</strong> Tire o print de novo, com o código inteiro na tela.</li>
+<li><strong>A imagem está borrada.</strong> Peça a foto original ou tire uma mais nítida.</li>
+<li><strong>Alguma coisa cobre o código.</strong> O leitor não lê mais o código quando um botão, uma figurinha ou um dedo cobre um dos três quadrados grandes. Refaça a imagem sem nada na frente.</li>
+</ul>
+<p>Ainda não leu? Veja <a href="/pt-br/celular-nao-le-qr-code/">as oito causas e o que mudar</a>, com imagens.</p>
+
+<h2 id="tools">Crie um código ou leia códigos nas suas ferramentas</h2>
+<ul>
+<li>Crie um código que abre a sua página: <a href="https://qrcode-ai.com/pt-BR/gerador-qr-code">gerador de QR Code</a></li>
+<li>Crie um para um produto ou uma prateleira: <a href="https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras">gerador de código de barras</a></li>
+<li>Leia códigos nas ferramentas que você usa: <a href="https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations">guias para QR Code</a> e <a href="https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations">guias para código de barras</a></li>
+<li>Leia arquivos de imagem com um script: <a href="/pt-br/instalar-leitor-codigo-barras/">instale o leitor</a></li>
+</ul>
+<p>Estas páginas são da <a href="https://qrcode-ai.com/pt-BR">QR Code AI</a>. A <a href="/pt-br/ajuda-ler-qr-code/">ajuda</a> lista os formatos de imagem e explica as mensagens de erro.</p>

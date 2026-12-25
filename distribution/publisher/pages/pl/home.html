@@ -11,7 +11,7 @@ aplikacji.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>Wersja 0.14.2 odczytuje z tego zdjęcia pięć kodów:</p>
+<p>Wersja 0.14.2 odczytuje z tego obrazu pięć kodów:</p>
 <dl>
 <dt>Kod QR</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@ odczytać, zależy też od jego formatu.</p>
 <img {{qr}} loading="lazy">
 <h3>Kody QR</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">Na tym zdjęciu: Kod QR, <code>{{qr.qr_code}}</code></p>
+<p class="read">Na tym obrazie: Kod QR, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Kody matrycowe i piętrowe</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">Na tym zdjęciu: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">Na tym obrazie: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Kody kreskowe produktów</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">Na tym zdjęciu: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">Na tym obrazie: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Inne kody kreskowe</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">Na tym zdjęciu: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">Na tym obrazie: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -257,7 +257,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Pakiety zawierają sam silnik, więc Twoja aplikacja odczytuje obrazy bez łączenia się z siecią.</p>
-<p>Przykład jest w Pythonie. Zapisz obok skryptu to <a href="{{parcel.original}}">zdjęcie paczki</a>. Na
+<p>Przykład jest w Pythonie. Zapisz obok skryptu ten <a href="{{parcel.original}}">obraz paczki</a>. Na
 etykiecie jest kod QR i kod kreskowy Code 128, a przykład wypisuje po jednym wierszu dla każdego z nich.</p>
 <p>Dokumentacja dla Pythona jest w serwisie <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}.
 Dwie kolejne strony też są po angielsku:

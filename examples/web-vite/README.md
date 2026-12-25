@@ -15,7 +15,7 @@ A small web page that reads every QR code and barcode in an image, in the browse
 
 To see the code and the page side by side:
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner)
+[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/fork/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite?file=src/main.js&view=preview&title=QR%20code%20and%20barcode%20scanner)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="preview-dark.png">

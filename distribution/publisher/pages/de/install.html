@@ -27,11 +27,11 @@ Paketquellen gerade anbieten, zeigt <a href="https://repology.org/project/qrcode
 Anleitungen erklären die Optionen: <a href="https://qrcode-ai.com/de-DE/qr-code-scanner/cli">QR-Codes auf der Kommandozeile</a> und
 <a href="https://qrcode-ai.com/de-DE/barcode-scanner/cli">Barcodes auf der Kommandozeile</a>.</p>
 
-<h3 id="first-scan">Mit einem Foto testen</h3>
-<p>Das Foto zum Herunterladen zeigt ein Paket mit zwei Codes auf dem Etikett.
+<h3 id="first-scan">Mit einem Beispielbild testen</h3>
+<p>Das Bild zum Herunterladen zeigt ein Paket mit zwei Codes auf dem Etikett.
 Der letzte Teil des Befehls behält
-mit <code>jq</code> nur das Format und den Text.</p>
-<pre tabindex="0" aria-label="Befehle, die das Foto des Pakets scannen, und ihr Ergebnis"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/de/parcel.jpg
+mit <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> nur das Format und den Text.</p>
+<pre tabindex="0" aria-label="Befehle, die das Bild des Pakets scannen, und ihr Ergebnis"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/de/parcel.jpg
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","https://qrcode-ai.com/de-DE"]
@@ -39,7 +39,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img src="/assets/de/parcel.webp" width="960" height="640" loading="lazy" alt="Ein violettes Paket von oben auf einem pflaumenfarbenen Tisch; das deutsche Etikett trägt einen dunkelvioletten QR-Code auf honiggelbem Grund und einen breiten Barcode, ringsum liegen Zwetschgen, ein Glas Honig und eine Honigwabe.">
 <figcaption>
-<p>Das Foto, das der erste Befehl herunterlädt.</p>
+<p>Das Bild, das der erste Befehl herunterlädt.</p>
 </figcaption>
 </figure>
 
@@ -103,10 +103,10 @@ sind auf Englisch.</p>
 <h2 id="try">Vor der Installation ausprobieren</h2>
 <ul>
 <li>Im Browser: die <a {{demo}}>Demo des Scanners</a> und ihr Code in
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a> (auf Englisch)</li>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a> (auf Englisch)</li>
 <li>Im Notebook: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.de.ipynb" hreflang="de">Google Colab</a> oder auf Englisch
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> und
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
 <li>Auf einer gehosteten Seite: <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (auf Englisch) oder
 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=de" hreflang="de">Streamlit</a></li>
 </ul>
@@ -124,7 +124,7 @@ in seinem Ordner <code>xattr -d com.apple.quarantine qrscan</code> aus. Mit Home
 <li><strong>Termux findet das Paket nicht:</strong> Führe zuerst <code>pkg install tur-repo</code> aus.</li>
 <li><strong>Go oder PHP findet <code>qrscan</code> nicht:</strong> Installiere eines der
 <a href="#command-line">Pakete für die Kommandozeile</a>.</li>
-<li><strong>Kein Code gefunden:</strong> Probiere das Foto des Pakets aus und lies dann die
+<li><strong>Kein Code gefunden:</strong> Probiere das Bild des Pakets aus und lies dann die
 <a href="/de/hilfe-qr-code-lesen/#scan-tips">Tipps zum Scannen</a>.</li>
 </ul>
 <p>Bei allem anderen: <a href="/de/hilfe-qr-code-lesen/#issues">Stelle eine Frage oder melde das Problem</a>.</p>

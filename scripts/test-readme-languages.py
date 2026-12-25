@@ -13,6 +13,8 @@ What fails:
              qrcode-ai-com.github.io, the Python documentation, the notebook
   commands   code that neither README.md nor the README of a package shows. A page may read the photographs of
              its language, docs/assets/scenes/CODE/, and then shows the texts their scenes.json states
+  comments   a command with a # comment after it, on these pages or on a package page of QUICK_STARTS. The shell of
+             a Mac gives the comment to the command: npm, pip and cargo then refuse "#", and V=1.2.3 stays empty
   version    a version README.md does not name, or a page scripts/release-fanout.py would leave behind
   links      a relative link, an anchor or a picture that does not exist, or a picture with an old ?v=
   english    a sentence left in English
@@ -60,6 +62,9 @@ PACKAGE_READMES = ('crates/*/README.md', 'bindings/**/README.md', 'integrations/
                    'distribution/**/README.md')
 
 FENCE = re.compile(r'^```(\w*)\n(.*?)\n```$', re.M | re.S)
+COMMENTED = re.compile(r'^\s*[^\s#].*\s#(?:\s|$)')
+# The pages whose first commands a reader copies as they are.
+QUICK_STARTS = ('crates/', 'bindings/dotnet/', 'bindings/flutter/', 'bindings/go/', 'bindings/php/', 'distribution/cli/')
 INLINE = re.compile(r'(?<!`)(``?)(?!`)(.+?)(?<!`)\1(?!`)|<code>(.*?)</code>')
 MARKDOWN_LINK = re.compile(r'\]\(([^)\s]+)\)')
 ATTRIBUTE = re.compile(r'\b(?:href|src|srcset)="([^"]+)"')
@@ -220,6 +225,11 @@ def check_commands(code, text, texts):
     return problems
 
 
+def check_comments(text):
+    return [f'a comment follows this command: {line.strip()!r}' for language, block in FENCE.findall(text)
+            if language in ('sh', 'bash') for line in block.splitlines() if COMMENTED.search(line)]
+
+
 def check_version(path, text, texts, rules):
     problems = [f'version {version} is not in README.md' for version in sorted(set(VERSION.findall(text)))
                 if version not in VERSION.findall(texts['README.md'])]
@@ -314,7 +324,7 @@ def problems(texts, only=None):
         if text is None:
             found.append(f'{path}: does not exist')
             continue
-        told = check_languages(code, text)
+        told = check_languages(code, text) + check_comments(text)
         if site:
             told += check_site(site, text, texts) + check_commands(code, text, texts) + check_links(path, text, texts)
             told += check_own(code, text)
@@ -322,6 +332,9 @@ def problems(texts, only=None):
             told += check_direction(code, text) if code in RIGHT_TO_LEFT else []
             told += check_block(f'lang="{code}"', text) if code.startswith('zh') else []
         found += [f'{path}: {problem}' for problem in told]
+    if only is None:
+        found += [f'{path}: {problem}' for path, text in texts.items() if path.startswith(QUICK_STARTS)
+                  for problem in check_comments(text)]
     return found
 
 
@@ -359,6 +372,10 @@ def self_test():
          'is the page of another language: https://qrcode-barcode-scanner.readthedocs.io/it/latest/ exists'),
         ('the English notebook', french, 'scan-images.fr.ipynb', 'scan-images.ipynb', 'is the page of another language'),
         ('a command of its own', french, quick, 'qrscan --all parcel.jpg | jq', 'no README shows this code'),
+        ('a comment after a command', french, 'pip install qrcode-barcode-scanner\n',
+         'pip install qrcode-barcode-scanner  # Python\n', 'a comment follows this command'),
+        ('a comment on a package page', 'bindings/go/README.md', '\nV=', '\nV=1.2.3 # the newest\nV=',
+         'bindings/go/README.md: a comment follows this command'),
         ('a command in a sentence', italian, '`qrscan parcel.jpg --pretty`', '`qrscan parcel.jpg --nice`',
          'no README shows `qrscan parcel.jpg --nice`'),
         ('another version', italian, re.search(r'è la (\d+\.\d+\.\d+)', good.get(italian, 'è la 0.0.0'))[0], 'è la 0.0.9',

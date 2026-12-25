@@ -1,0 +1,65 @@
+<h1>Ako skenovať QR kód z fotky, z galérie alebo z obrazovky vlastného mobilu</h1>
+<p class="lead">QR kód máte na obrazovke vlastného mobilu, takže naň kameru nenamierite. Druhý telefón však nepotrebujete. Čítačka vie skenovať QR kód priamo z obrázka: z fotky, zo snímky obrazovky alebo z obrázka, ktorý vám niekto poslal.</p>
+
+<h2 id="steps">Prečítajte kód z obrázka v troch krokoch</h2>
+<ol>
+<li><strong>Nechajte kód celý.</strong> Uložte si fotku alebo urobte snímku obrazovky, na ktorej vidno všetky štyri strany kódu. Nemusíte nič približovať ani orezávať.</li>
+<li><strong>Otvorte obrázok v čítačke.</strong> Vyberte ho v <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov">online čítačke QR kódov</a>, na mobile alebo na počítači. Obrázok číta váš prehliadač a nikam ho neposiela.</li>
+<li><strong>Prečítajte si webovú adresu, potom sa rozhodnite.</strong> Čítačka ukáže, čo je v kóde. Či to otvoríte, je na vás.</li>
+</ol>
+<p>Posielajú vám často kódy? <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/app">Aplikácia pre iPhone a Android</a> číta obrázky uložené v telefóne aj bez pripojenia na internet.</p>
+
+<h2 id="phone">S tým, čo už máte poruke</h2>
+<h3>Na iPhone</h3>
+<p>Otvorte obrázok v aplikácii Fotky a podržte prst na kóde. Zobrazí sa ponuka, v ktorej otvoríte odkaz alebo sa pripojíte k sieti Wi-Fi. Ak sa ponuka nezobrazí, použite čítačku z druhého kroku.</p>
+<h3>Na Androide</h3>
+<p>Niektoré telefóny majú funkciu Hľadanie krúžkovaním (Circle to Search). Zobrazte kód na obrazovke, podržte tlačidlo plochy alebo pásik dole a potom kód prstom zakrúžkujte. Funguje to aj v e-maile, v PDF a vo videu. Google v pomocníkovi vysvetľuje, <a href="https://support.google.com/websearch/answer/14508957?hl=sk">ako používať hľadanie krúžkovaním</a> a čo skontrolovať, keď nefunguje.</p>
+<h3>Na počítači</h3>
+<p>Skopírujte obrázok alebo snímku obrazovky, otvorte <a {{demo}}>demo našej čítačky</a> a vložte ho klávesmi Ctrl+V, na Macu Command+V. Vo Windowse 11 <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">nájde QR kód na snímke obrazovky</a> aj Nástroj na vystrihovanie (po anglicky).</p>
+
+<h2 id="whole">Malý kód neprekáža, odrezaný áno</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Ten istý plagát, dvakrát. Na obrázku zblízka chýba jedna strana kódu a naša čítačka nenájde nič. Na celom obrázku je kód malý a naša čítačka ho prečíta.</p></figcaption>
+</figure>
+<p>Vzali sme 16 našich ukážkových obrázkov s QR kódmi, zakaždým sme zmenili jednu vec a naskenovali sme ich znova. Toľko z nich naša čítačka stále prečíta:</p>
+<ul>
+<li><strong>Obrázok zmenšený tak, že je kód široký 50 pixelov:</strong> 15 zo 16</li>
+<li><strong>Obrázok orezaný presne podľa okrajov kódu:</strong> 16 zo 16</li>
+<li><strong>Kód, ktorému na jednej strane chýba desatina:</strong> 0 zo 16</li>
+<li><strong>Obrázok hore nohami:</strong> 16 zo 16</li>
+<li><strong>Obrázok široký 800 pixelov, uložený v nízkej kvalite:</strong> 16 zo 16</li>
+</ul>
+<p>Tesné orezanie teda nič neprinesie a môžete preň o kód prísť. Ak jedna strana chýba, vypýtajte si celý obrázok. Výsledky platia pre verziu 0.14.2 našej čítačky bez časového limitu: nástroj vo vašom telefóne môže dopadnúť inak. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Obrázky a ich výsledky</a> sú verejné (po anglicky).</p>
+
+<h2 id="several">Viac kódov na jednom obrázku</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Naša čítačka prečíta na tomto obrázku päť kódov: QR kód, dva čiarové kódy, Data Matrix a kód Aztec.</p></figcaption>
+</figure>
+<p>Na balíku, bločku alebo cenovke v regáli môže byť QR kód aj čiarový kód. Čítačka vypíše každý kód s jeho presným textom. Potrebujete číslo výrobku? <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov">Naskenujte čiarový kód online</a> alebo použite <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/app">aplikáciu, ktorá číta čiarové kódy</a>.</p>
+
+<h2 id="address">Skôr než adresu otvoríte, skontrolujte ju</h2>
+<p>Nájdite názov webu: stojí medzi <code>https://</code> a ďalšou lomkou. V adrese <code>https://qrcode-ai.com/qr-code-scanner</code> je to <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Web nepoznáte.</strong> Odkaz neotvárajte, najmä ak vám obrázok poslal niekto cudzí.</li>
+<li><strong>Adresa je veľmi krátka.</strong> Často vedie na iný web. Opýtajte sa odosielateľa, na ktorý.</li>
+<li><strong>Kód patrí k sieti Wi-Fi.</strong> Obsahuje názov siete aj heslo ako obyčajný text. Taký obrázok posielajte iba svojim hosťom.</li>
+</ul>
+
+<h2 id="nothing">Čítačka nenájde žiadny kód</h2>
+<ul>
+<li><strong>Chýba strana alebo roh.</strong> Urobte snímku obrazovky znova, s celým kódom na obrazovke.</li>
+<li><strong>Obrázok je rozmazaný.</strong> Vypýtajte si pôvodnú fotku alebo odfoťte ostrejšiu.</li>
+<li><strong>Niečo kód zakrýva.</strong> Čítačka kód neprečíta, keď tlačidlo, nálepka alebo prst zakrýva jeden z troch veľkých štvorcov. Urobte snímku bez nich.</li>
+</ul>
+<p>Stále nič? Pozrite si <a href="/sk/qr-kod-nefunguje/">osem príčin a čo zmeniť</a>, s obrázkami.</p>
+
+<h2 id="tools">Vytvorte kód alebo čítajte kódy vo svojich nástrojoch</h2>
+<ul>
+<li>Vytvorte kód, ktorý otvorí vašu stránku: <a href="https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d">generátor QR kódov</a></li>
+<li>Vytvorte kód na výrobok alebo do regála: <a href="https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov">generátor čiarových kódov</a></li>
+<li>Čítajte kódy v nástrojoch, ktoré používate: <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations">návody pre QR kódy</a> a <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/integrations">návody pre čiarové kódy</a></li>
+<li>Čítajte súbory s obrázkami zo skriptu: <a href="/sk/instalacia-citacky-ciarovych-kodov/">nainštalujte čítačku</a></li>
+</ul>
+<p>Tieto stránky sú súčasťou <a href="https://qrcode-ai.com/sk-SK">QR Code AI</a>. <a href="/sk/nacitanie-qr-kodu-z-obrazka/">Pomoc</a> uvádza formáty obrázkov a vysvetľuje chybové hlásenia.</p>

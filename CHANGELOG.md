@@ -67,6 +67,29 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   ground, the `fast` profile loses 43 of 3,862 codes (1.1 %) and newly reads
   164, and codes nobody drew go from 88 to 4. On 598 photographs of products,
   no code that is there is lost, and four EAN-13 are newly read.
+- **The documentation says how a picture becomes gray.** Raw RGBA pixels and a
+  picture with transparency use BT.601 weights, an opaque picture file uses BT.709
+  weights, so the report of pixels you decoded yourself can differ from the report
+  of the file. The specification named BT.601 for both. No code changed.
+- **The notebook opens on Binder again.** Binder copied the whole repository to its
+  builder, more than 1 GB, and gave up without a message. A session now holds the
+  notebooks alone, 6 MB, and is ready in 35 to 78 seconds. The links open the tag
+  `demos-v0.14.2-r2`, and a check keeps the session small.
+- **The notebooks try a download again.** A sample picture that a busy server
+  refuses is asked a second and a third time, in the eight notebooks.
+- **The first commands of each page work in an empty folder.** The pages of Rust,
+  .NET, Go, PHP, Flutter and Python name the project or the virtual environment to
+  make first, the packages an example needs and the file a program goes in. Go and
+  PHP show how a Linux server takes `qrscan` from the release. No command carries a
+  comment any more: the shell of a Mac handed it to `npm`, `pip` or `cargo`, which
+  refused it. A check keeps it so.
+- **The browser examples answer when no code is read.** They wait for the module if a
+  visitor chooses a picture first, and show the message of a file the scanner refuses.
+- **The Deno example runs on the day of a release.** Deno waits 24 hours before it takes
+  a new version, and the example named that version: it now uses the one that
+  `deno add` picked.
+- **The pages say how to read a photo of an iPhone.** Node.js, Python and the command
+  line each name the tool that turns a HEIC file into one the scanner opens.
 
 ### Fixed
 

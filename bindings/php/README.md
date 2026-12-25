@@ -18,7 +18,7 @@ composer require qrcode-ai-com/qrcode-barcode-scanner
 ```
 
 The package works with `qrscan` 0.13.0 and every later 0.x release: a newer engine needs no newer
-package. The first version is 0.11.0.
+package.
 
 ## What you need
 
@@ -36,7 +36,20 @@ brew install qrcode-ai-com/tap/qrscan
 cargo install qrcode-barcode-scanner-cli --locked
 ```
 
-Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your-system).
+On a Linux server without Homebrew or Rust, take the program from the [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases).
+For an ARM64 server, write `aarch64` in place of `x86_64`:
+
+```sh
+V=0.14.2
+T=x86_64-unknown-linux-gnu
+curl -fsSL "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V/qrcode-barcode-scanner-cli-$V-$T.tar.gz" | tar -xz
+sudo install "qrcode-barcode-scanner-cli-$V-$T/qrscan" /usr/local/bin/
+```
+
+The [archive guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/cli/README.md#download-and-verify) checks its SHA-256 first.
+
+Windows, Debian, Arch, Fedora and containers are [below](#install-qrscan-on-your-system). `qrscan --version` shows that
+the command is ready.
 
 ## Scan an image
 
@@ -73,10 +86,11 @@ qr_code "https://qrc-ai.com/76xMa"
 code128 "STOCK-4827"
 ```
 
-In a web page, print the text with `htmlspecialchars()` instead, for the same reason.
+`json_encode` writes accents as escapes such as `\u00e9`; `$code['content']['text']` holds the text as it is. In a web
+page, print it with `htmlspecialchars()` instead, for the same reason.
 
-An image without a code is not an error: `$report->found()` is `false` and nothing is thrown. Keep the
-text as a string: a product number can start with a zero.
+An image without a code is not an error: `$report->found()` is `false`, nothing is thrown, and this
+script prints nothing. Keep the text as a string: a product number can start with a zero.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 

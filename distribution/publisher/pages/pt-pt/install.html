@@ -30,10 +30,10 @@ opções: <a href="https://qrcode-ai.com/pt-PT/leitor-qr-code/cli">ler QR codes 
 <a href="https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/cli">ler códigos de barras na linha de
 comandos</a>.</p>
 
-<h3 id="first-scan">Teste a instalação com uma fotografia</h3>
-<p>A fotografia que vai transferir mostra uma encomenda com dois códigos na etiqueta. O fim do comando, com
-<code>jq</code>, deixa apenas o formato e o texto de cada código.</p>
-<pre tabindex="0" aria-label="Os comandos que leem a fotografia da encomenda e o respetivo resultado"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">Teste a instalação com uma imagem de exemplo</h3>
+<p>A imagem que vai transferir mostra uma encomenda com dois códigos na etiqueta. O fim do comando, com
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, deixa apenas o formato e o texto de cada código.</p>
+<pre tabindex="0" aria-label="Os comandos que leem a imagem da encomenda e o respetivo resultado"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -41,7 +41,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>A fotografia transferida pelo primeiro comando.</p>
+<p>A imagem transferida pelo primeiro comando.</p>
 </figcaption>
 </figure>
 
@@ -121,11 +121,11 @@ ComfyUI</a></li>
 <h2 id="try">Experimente antes de instalar</h2>
 <ul>
 <li>No navegador: a <a {{demo}}>demo do motor de leitura</a>{{demo.note}} e o respetivo código aberto no
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (em inglês)</li>
 <li>Num bloco de notas: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.pt-BR.ipynb" hreflang="pt-BR">Google Colab</a> ou, em inglês,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> e
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
 <li>Numa página já pronta:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (em inglês) ou
 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=pt-br" hreflang="pt-BR">Streamlit</a></li>
@@ -149,7 +149,7 @@ o Homebrew não é preciso.</li>
 <li><strong>O Termux não encontra o pacote:</strong> execute primeiro <code>pkg install tur-repo</code>.</li>
 <li><strong>O Go ou o PHP não encontra o <code>qrscan</code>:</strong> instale um dos
 <a href="#command-line">pacotes para a linha de comandos</a>.</li>
-<li><strong>Não é encontrado nenhum código:</strong> experimente a fotografia da encomenda acima e leia depois
+<li><strong>Não é encontrado nenhum código:</strong> experimente a imagem da encomenda acima e leia depois
 os <a href="/pt-pt/ler-qr-code-de-uma-imagem/#scan-tips">conselhos de leitura</a>.</li>
 </ul>
 <p>Para tudo o resto, <a href="/pt-pt/ler-qr-code-de-uma-imagem/#issues">faça uma pergunta ou comunique um

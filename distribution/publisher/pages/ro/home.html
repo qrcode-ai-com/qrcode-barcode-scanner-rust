@@ -11,7 +11,7 @@ deschizi în demo rămâne pe dispozitivul tău.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>Versiunea 0.14.2 citește cinci coduri în această poză:</p>
+<p>Versiunea 0.14.2 citește cinci coduri în această imagine:</p>
 <dl>
 <dt>Cod QR</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@ deteriorat sau înclinat depinde de formatul lui.</p>
 <img {{qr}} loading="lazy">
 <h3>Coduri QR</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">În această poză: Cod QR, <code>{{qr.qr_code}}</code></p>
+<p class="read">În această imagine: Cod QR, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Coduri matriciale și stivuite</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">În această poză: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">În această imagine: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Coduri de bare pentru produse</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">În această poză: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">În această imagine: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Alte coduri de bare</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">În această poză: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">În această imagine: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -256,7 +256,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Pachetele conțin chiar motorul de citire, așa că aplicația ta citește imagini fără server.</p>
-<p>Exemplul este în Python. Salvează <a href="{{parcel.original}}">această poză cu un colet</a> lângă script.
+<p>Exemplul este în Python. Salvează <a href="{{parcel.original}}">această imagine cu un colet</a> lângă script.
 Pe etichetă sunt un cod QR și un cod de bare Code 128, iar exemplul afișează câte un rând pentru fiecare.</p>
 <p>Documentația Python se află pe <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Încă două
 pagini în engleză:

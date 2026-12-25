@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/ru/concert.jpg",
+ "photograph_sha256": "389cf917d1c784a3b0060be71eb9baaacd39cc75e5af686fd5b232e9353df809",
+ "sha256": "bfbb8532e14aea6e0257d3b201936b5985a4d4e5bc2e5c918ff4d600c6739a6d",
+ "missing": 0.12,
+ "pixels": 152,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/ru-RU"
+  ]
+ ]
+}

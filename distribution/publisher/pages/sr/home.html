@@ -11,7 +11,7 @@ na vašem uređaju.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>Verzija 0.14.2 na ovoj fotografiji čita pet kodova:</p>
+<p>Verzija 0.14.2 na ovoj slici čita pet kodova:</p>
 <dl>
 <dt>QR kod</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@ nagnut kod, zavisi od formata.</p>
 <img {{qr}} loading="lazy">
 <h3>QR kodovi</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">Na ovoj fotografiji: QR kod, <code>{{qr.qr_code}}</code></p>
+<p class="read">Na ovoj slici: QR kod, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Matrični i složeni kodovi</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">Na ovoj fotografiji: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">Na ovoj slici: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Bar-kodovi na proizvodima</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">Na ovoj fotografiji: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">Na ovoj slici: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Ostali bar-kodovi</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">Na ovoj fotografiji: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">Na ovoj slici: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -257,7 +257,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Paketi sadrže sam modul za čitanje, pa vaša aplikacija čita slike bez servera.</p>
-<p>Primer je u Pythonu. Sačuvajte <a href="{{parcel.original}}">ovu fotografiju paketa</a> pored skripte. Na
+<p>Primer je u Pythonu. Sačuvajte <a href="{{parcel.original}}">ovu sliku paketa</a> pored skripte. Na
 nalepnici su QR kod i bar-kod Code 128, a primer za svaki ispisuje po jedan red.</p>
 <p>Dokumentacija za Python je na sajtu <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Još
 dve strane na engleskom:

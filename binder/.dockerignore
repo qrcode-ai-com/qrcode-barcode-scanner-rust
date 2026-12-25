@@ -1,0 +1,8 @@
+# What Binder leaves out of a session. The notebooks fetch their pictures from their tag and the
+# package comes from PyPI, so a session needs these folders only. Without this file Binder sends
+# the whole repository and its history to its builder, more than 1 GB, and gives up.
+*
+!binder
+!examples/notebooks
+!LICENSE*
+!README.md

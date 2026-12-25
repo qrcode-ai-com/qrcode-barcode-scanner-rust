@@ -4,6 +4,8 @@
 
 Read QR codes and barcodes from an image in C#. Give the scanner the bytes of a file and get the text and the format of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is a native library inside the package. It runs in your process, with no command to install and no network call.
 
+Add it to your project. For a new one, run `dotnet new console` in an empty folder first:
+
 ```sh
 dotnet add package QRCodeAI.QRCodeBarcodeScanner
 ```
@@ -38,7 +40,8 @@ qr_code "https://qrc-ai.com/76xMa"
 code128 "STOCK-4827"
 ```
 
-An image without a code is not an error: `report.Found` is `false` and nothing is thrown.
+An image without a code is not an error: `report.Found` is `false`, nothing is thrown, and this program prints nothing.
+`JsonSerializer` writes accents as escapes such as `\u00e9`; `detection.Text` holds the text as it is.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -177,9 +180,13 @@ The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/bl
 
 ## Questions
 
-**How do I scan a bitmap from SkiaSharp in C#?** Copy it to RGBA and pass its pixels, without saving a file:
+**How do I scan a bitmap from SkiaSharp in C#?** After `dotnet add package SkiaSharp`, copy it to RGBA and pass its pixels, without saving a file. On Linux, add
+`SkiaSharp.NativeAssets.Linux.NoDependencies` too:
 
 ```csharp
+using QRCodeAI.QRCodeBarcodeScanner;
+using SkiaSharp;
+
 using var photo = SKBitmap.Decode("label.jpg");
 using var pixels = photo.Copy(SKColorType.Rgba8888);
 var report = Scanner.ScanFrame(pixels.Bytes, (uint)pixels.Width, (uint)pixels.Height,

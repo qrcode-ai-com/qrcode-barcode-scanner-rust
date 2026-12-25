@@ -35,6 +35,26 @@ def zipped(files):
 
 
 class ReleaseBoundary(unittest.TestCase):
+    def test_spent_anonymous_quota_says_to_rerun(self):
+        """The three programs that read GitHub without a token, beside mcp-release.py and its own test."""
+        class Refusing:
+            def __init__(self, remaining):
+                self.remaining = remaining
+
+            def open(self, *_, **__):
+                raise urllib.error.HTTPError("https://api.github.com/x", 403, "refused",
+                                             {"x-ratelimit-remaining": self.remaining}, io.BytesIO())
+
+        for name, filename in (("dotnet_release", "dotnet-release.py"), ("ruby_gem", "ruby-gem.py"),
+                               ("mcp_registry_publish", "mcp-registry-publish.py")):
+            program = load(name, filename)
+            opener = "urllib.request.build_opener" if hasattr(program, "urllib") else f"{name}.build_opener"
+            with self.subTest(program=filename):
+                with patch(opener, lambda *_: Refusing("0")), self.assertRaisesRegex(Exception, "rerun the failed jobs"):
+                    program.fetch("https://api.github.com/x")
+                with patch(opener, lambda *_: Refusing("12")), self.assertRaises(urllib.error.HTTPError):
+                    program.fetch("https://api.github.com/x")
+
     def setUp(self):
         self.context = {"GITHUB_REPOSITORY": release.REPOSITORY, "GITHUB_REPOSITORY_ID": release.REPOSITORY_ID,
                         "GITHUB_REF": "refs/tags/v" + release.version(), "GITHUB_EVENT_NAME": "push"}

@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/th/concert.jpg",
+ "photograph_sha256": "743aeb5dcef650258a1093fb70584084b7bfb4fcb91108bbe4379a5d1e1ae27a",
+ "sha256": "a2ada6344d14b79a9b871dce8687e38d710111afd2efb2da869144380d7b42d8",
+ "missing": 0.12,
+ "pixels": 151,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/th-TH"
+  ]
+ ]
+}

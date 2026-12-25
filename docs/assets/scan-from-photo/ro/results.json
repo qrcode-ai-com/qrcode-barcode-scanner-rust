@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/ro/concert.jpg",
+ "photograph_sha256": "5aace356f4563f62f29a33a300857c5ff23bf7f5eb4bc226bdbbcaaaba0e6908",
+ "sha256": "96898e7a333ac949284099d5996412637b07dbb53223e8a28284e3200aa929a0",
+ "missing": 0.12,
+ "pixels": 178,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/ro-RO"
+  ]
+ ]
+}

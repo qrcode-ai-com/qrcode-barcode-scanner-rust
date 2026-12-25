@@ -33,10 +33,10 @@
 <a href="https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/cli">कमांड
 लाइन से बारकोड पढ़ना</a>।</p>
 
-<h3 id="first-scan">एक फ़ोटो पर इंस्टॉलेशन जाँचें</h3>
-<p>डाउनलोड होने वाली फ़ोटो में एक पार्सल है, जिसके लेबल पर दो कोड हैं। कमांड के आखिर में <code>jq</code>
+<h3 id="first-scan">एक नमूना तस्वीर पर इंस्टॉलेशन जाँचें</h3>
+<p>डाउनलोड होने वाली तस्वीर में एक पार्सल है, जिसके लेबल पर दो कोड हैं। कमांड के आखिर में <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 सिर्फ़ हर कोड का प्रकार और टेक्स्ट रखता है।</p>
-<pre tabindex="0" aria-label="पार्सल की फ़ोटो पढ़ने वाली कमांड और उनका नतीजा"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="पार्सल की तस्वीर पढ़ने वाली कमांड और उनका नतीजा"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -44,7 +44,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>वह फ़ोटो, जिसे पहली कमांड डाउनलोड करती है।</p>
+<p>वह तस्वीर, जिसे पहली कमांड डाउनलोड करती है।</p>
 </figcaption>
 </figure>
 
@@ -123,13 +123,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">इंस्टॉल करने से पहले आज़माएँ</h2>
 <ul>
 <li>ब्राउज़र में: <a {{demo}}>इंजन का डेमो</a>{{demo.note}} और
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 पर खुला हुआ उसका कोड (अंग्रेज़ी में)</li>
 <li>नोटबुक में:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> या
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (अंग्रेज़ी में)</li>
 <li>तैयार पेज पर:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (अंग्रेज़ी में) या
@@ -158,7 +158,7 @@ Homebrew में इसकी ज़रूरत नहीं पड़ती�
 <li><strong>Termux को पैकेज नहीं मिलता:</strong> पहले <code>pkg install tur-repo</code> चलाएँ।</li>
 <li><strong>Go या PHP को <code>qrscan</code> नहीं मिलता:</strong> <a href="#command-line">कमांड लाइन वाला कोई
 पैकेज</a> इंस्टॉल करें।</li>
-<li><strong>कोई कोड नहीं मिला:</strong> ऊपर दी गई पार्सल की फ़ोटो आज़माएँ, फिर
+<li><strong>कोई कोड नहीं मिला:</strong> ऊपर दी गई पार्सल की तस्वीर आज़माएँ, फिर
 <a href="/hi/scan-qr-code-help/#scan-tips">स्कैन करने के सुझाव</a> पढ़ें।</li>
 </ul>
 <p>और कोई बात हो, तो <a href="/hi/scan-qr-code-help/#issues">सवाल पूछें या समस्या बताएँ</a>।</p>

@@ -12,7 +12,7 @@ es queda al teu dispositiu.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>La versió 0.14.2 llegeix cinc codis en aquesta foto:</p>
+<p>La versió 0.14.2 llegeix cinc codis en aquesta imatge:</p>
 <dl>
 <dt>Codi QR</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -33,25 +33,25 @@ bé depèn del format.</p>
 <img {{qr}} loading="lazy">
 <h3>Codis QR</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">En aquesta foto: Codi QR, <code>{{qr.qr_code}}</code></p>
+<p class="read">En aquesta imatge: Codi QR, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Codis matricials i apilats</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">En aquesta foto: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">En aquesta imatge: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Codis de barres de productes</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">En aquesta foto: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">En aquesta imatge: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Altres codis de barres</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">En aquesta foto: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">En aquesta imatge: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -259,7 +259,7 @@ in the United States and/or other countries.</p>
 <div>
 <p>Els paquets contenen el motor de lectura mateix, així que la teva aplicació llegeix imatges sense
 servidor.</p>
-<p>L’exemple és en Python. Desa <a href="{{parcel.original}}">aquesta foto d’un paquet</a> al costat del teu
+<p>L’exemple és en Python. Desa <a href="{{parcel.original}}">aquesta imatge d’un paquet</a> al costat del teu
 script. A l’etiqueta hi ha un codi QR i un codi de barres Code 128, i l’exemple escriu una línia per a
 cadascun.</p>
 <p>La documentació de Python és a <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Dues

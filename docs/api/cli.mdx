@@ -171,21 +171,31 @@ symbology exits exactly like a QR code.
 
 ## Recipes
 
+[`jq`](https://jqlang.org/download/) is a separate program that picks fields of the report.
+
+A CI quality gate fails the build under a score of 70. It has no time limit, so it never depends on how loaded the
+runner is, and never exits with `3`:
+
 ```bash
-# CI quality gate: fail the build under score 70 — unbounded, so the gate
-# never depends on how loaded the runner is (and never exits 3)
 score=$(qrscan render.png -s --budget-ms 0) && [ "$score" -ge 70 ] || exit 1
+```
 
-# extract just the decoded text
+The decoded text alone, of any format, then of a QR code only, when no other reader runs:
+
+```bash
 qrscan in.png | jq -r '.detections[0].content.text'
-
-# only QR codes: no other reader runs
 qrscan in.png --formats qr_code | jq -r '.detections[0].content.text'
+```
 
-# is it retail-ready GS1?
+Whether a GS1 Digital Link is ready for retail:
+
+```bash
 qrscan in.png | jq '.detections[0].payload | select(.kind=="gs1_digital_link") | .conformant'
+```
 
-# which ladder stage decoded? (recall debugging)
+Which stage of the search decoded a hard picture:
+
+```bash
 qrscan hard.png | jq '.trace.stages[] | select(.detections_found>0).stage'
 ```
 

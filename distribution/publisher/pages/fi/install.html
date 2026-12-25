@@ -31,8 +31,8 @@ opasta selittää valitsimet: <a href="https://qrcode-ai.com/fi-FI/qr-koodinluki
 komentoriviltä</a> ja <a href="https://qrcode-ai.com/fi-FI/viivakoodinlukija/cli">viivakoodien lukeminen
 komentoriviltä</a>.</p>
 
-<h3 id="first-scan">Testaa asennus yhdellä kuvalla</h3>
-<p>Lataamassasi kuvassa on paketti, jonka etiketissä on kaksi koodia. Komennon loppuosa <code>jq</code> jättää
+<h3 id="first-scan">Testaa asennus yhdellä esimerkkikuvalla</h3>
+<p>Lataamassasi kuvassa on paketti, jonka etiketissä on kaksi koodia. Komennon loppuosa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> jättää
 jäljelle vain kunkin koodin muodon ja tekstin.</p>
 <pre tabindex="0" aria-label="Komennot, jotka lukevat kuvan paketista, ja niiden tulos"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -122,13 +122,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Kokeile ennen asennusta</h2>
 <ul>
 <li>Selaimessa: <a {{demo}}>lukumoottorin demo</a>{{demo.note}} ja sen koodi avattuna
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitzissä</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitzissä</a>
 (englanniksi)</li>
 <li>Muistikirjassa:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> tai
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (englanniksi)</li>
 <li>Valmiilla sivulla:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (englanniksi)

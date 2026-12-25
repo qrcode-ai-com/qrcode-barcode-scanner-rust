@@ -31,10 +31,10 @@ mostra quina versió ofereixen ara alguns d’aquests repositoris. Dues guies en
 <a href="https://qrcode-ai.com/ca-ES/lector-codis-barres/cli">llegir codis de barres des de la línia
 d’ordres</a>.</p>
 
-<h3 id="first-scan">Prova la instal·lació amb una foto</h3>
-<p>La foto que baixes mostra un paquet amb dos codis a l’etiqueta. El final de l’ordre, amb <code>jq</code>,
+<h3 id="first-scan">Prova la instal·lació amb una imatge d’exemple</h3>
+<p>La imatge que baixes mostra un paquet amb dos codis a l’etiqueta. El final de l’ordre, amb <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 només deixa el format i el text de cada codi.</p>
-<pre tabindex="0" aria-label="Les ordres que llegeixen la foto del paquet i el resultat que donen"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Les ordres que llegeixen la imatge del paquet i el resultat que donen"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -42,7 +42,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>La foto que baixa la primera ordre.</p>
+<p>La imatge que baixa la primera ordre.</p>
 </figcaption>
 </figure>
 
@@ -122,13 +122,13 @@ ComfyUI</a></li>
 <h2 id="try">Prova’l abans d’instal·lar-lo</h2>
 <ul>
 <li>Al navegador: la <a {{demo}}>demo del motor de lectura</a>{{demo.note}} i el seu codi obert a
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (en anglès)</li>
 <li>En un quadern:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> o
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (en anglès)</li>
 <li>En una pàgina ja feta:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (en anglès) o
@@ -152,7 +152,7 @@ carpeta. Amb Homebrew no cal.</li>
 <li><strong>Termux no troba el paquet:</strong> executa primer <code>pkg install tur-repo</code>.</li>
 <li><strong>Go o PHP no troben <code>qrscan</code>:</strong> instal·la un dels <a href="#command-line">paquets
 per a la línia d’ordres</a>.</li>
-<li><strong>No es troba cap codi:</strong> prova la foto del paquet de més amunt i llegeix els
+<li><strong>No es troba cap codi:</strong> prova la imatge del paquet de més amunt i llegeix els
 <a href="/ca/escanejar-codi-qr-imatge/#scan-tips">consells per escanejar</a>.</li>
 </ul>
 <p>Per a qualsevol altra cosa, <a href="/ca/escanejar-codi-qr-imatge/#issues">fes una pregunta o informa d’un

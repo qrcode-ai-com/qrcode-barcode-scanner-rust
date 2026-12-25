@@ -11,7 +11,7 @@
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>वर्शन 0.14.2 इस फ़ोटो में पाँच कोड पढ़ता है:</p>
+<p>वर्शन 0.14.2 इस तस्वीर में पाँच कोड पढ़ता है:</p>
 <dl>
 <dt>क्यूआर कोड</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@
 <img {{qr}} loading="lazy">
 <h3>क्यूआर कोड</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">इस फ़ोटो में: क्यूआर कोड, <code>{{qr.qr_code}}</code></p>
+<p class="read">इस तस्वीर में: क्यूआर कोड, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>मैट्रिक्स और स्टैक्ड कोड</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">इस फ़ोटो में: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">इस तस्वीर में: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>सामान के बारकोड</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">इस फ़ोटो में: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">इस तस्वीर में: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>दूसरे बारकोड</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">इस फ़ोटो में: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">इस तस्वीर में: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -255,7 +255,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>पैकेज में कोड पढ़ने वाला पूरा इंजन शामिल है, इसलिए आपका ऐप बिना सर्वर के तस्वीरें पढ़ता है।</p>
-<p>यह उदाहरण Python में है। <a href="{{parcel.original}}">पार्सल की यह फ़ोटो</a> अपनी स्क्रिप्ट के साथ उसी
+<p>यह उदाहरण Python में है। <a href="{{parcel.original}}">पार्सल की यह तस्वीर</a> अपनी स्क्रिप्ट के साथ उसी
 फ़ोल्डर में सेव करें। लेबल पर एक क्यूआर कोड और एक Code 128 बारकोड है, और उदाहरण हर कोड के लिए एक लाइन दिखाता
 है।</p>
 <p>Python की जानकारी <a {{python_docs}}>{{python_docs.name}}</a> पर है{{python_docs.note}}। दो और पेज

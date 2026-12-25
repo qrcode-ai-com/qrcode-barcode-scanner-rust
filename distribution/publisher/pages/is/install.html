@@ -30,8 +30,8 @@ valkostina: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/cli">le
 skipanalínunni</a> og <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/cli">lesa strikamerki í
 skipanalínunni</a>.</p>
 
-<h3 id="first-scan">Prófaðu uppsetninguna á einni mynd</h3>
-<p>Myndin sem þú sækir sýnir pakka með tveimur kóðum á miðanum. Endirinn á skipuninni, með <code>jq</code>,
+<h3 id="first-scan">Prófaðu uppsetninguna á einni mynd úr sýnidæmum okkar</h3>
+<p>Myndin sem þú sækir sýnir pakka með tveimur kóðum á miðanum. Endirinn á skipuninni, með <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 heldur aðeins eftir sniði og texta hvers kóða.</p>
 <pre tabindex="0" aria-label="Skipanirnar sem lesa myndina af pakkanum og útkoman úr þeim"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -121,13 +121,13 @@ ComfyUI</a></li>
 <h2 id="try">Prófaðu áður en þú setur upp</h2>
 <ul>
 <li>Í vafranum: <a {{demo}}>prufuútgáfa lestrarvélarinnar</a>{{demo.note}} og kóðinn hennar opinn á
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (á ensku)</li>
 <li>Í vinnubók:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> eða
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (á ensku)</li>
 <li>Á tilbúinni síðu:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (á ensku)

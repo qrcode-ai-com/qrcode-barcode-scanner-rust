@@ -1,0 +1,65 @@
+<h1>如何用自己的手機<span class="whole">掃描相片中的</span> QR Code</h1>
+<p class="lead">QR Code 就在您自己手機的螢幕上，鏡頭對不到它。毋須借另一部手機：掃描器可以直接掃描相片中的 QR Code，螢幕截圖和別人傳來的圖片也一樣。</p>
+
+<h2 id="steps">三個步驟讀取圖片</h2>
+<ol>
+<li><strong>保留整個碼。</strong>儲存相片，或者擷取螢幕畫面，要看到碼的四條邊。毋須放大，也毋須裁剪。</li>
+<li><strong>用掃描器開啟圖片。</strong>在手機或電腦開啟<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">網上二維碼掃描器</a>，再選取圖片。圖片只會在您的瀏覽器內讀取，不會上載。</li>
+<li><strong>先看網址，再作決定。</strong>掃描器會顯示碼的內容，是否開啟由您決定。如果是「轉數快」收款碼，請改用銀行的 App，部分 App 可以從相簿選取圖片。</li>
+</ol>
+<p>經常收到別人傳來的碼？<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">iPhone 和 Android 的 App</a> 可以讀取手機內的圖片，毋須上網。</p>
+
+<h2 id="phone">用裝置本身已有的功能</h2>
+<h3>使用 iPhone</h3>
+<p>在「相片」中開啟圖片，然後按住二維碼。畫面會出現選單，可以開啟連結或加入 Wi-Fi 網絡。如果沒有選單，請用上面的掃描器。</p>
+<h3>使用 Android 手機</h3>
+<p>部分手機有「畫圈搜尋」，Samsung 稱為「一圈即搜」。在螢幕上顯示二維碼，按住主畫面按鈕或底部的橫條，再用手指圈着二維碼。電郵、PDF 或影片中的碼也可以這樣讀取。Google 說明了<a href="https://support.google.com/android/answer/14508957?hl=zh-HK">如何使用「畫圈搜尋」</a>。</p>
+<h3>使用電腦</h3>
+<p>複製圖片或螢幕截圖，開啟<a {{demo}}>掃描器試用頁</a>，然後按 Ctrl+V 貼上；Mac 請按 Command+V。在 Windows 11，「剪取工具」也可以<a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">找出螢幕截圖中的二維碼</a>（英文）。</p>
+
+<h2 id="whole">碼細一點沒問題，缺了一邊就不行</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>同一張海報，放了兩次。近鏡的一張，碼缺了一邊，我們的掃描器甚麼都找不到。整張海報的圖片中，碼雖然細小，掃描器仍然讀得到。</p></figcaption>
+</figure>
+<p>我們選了自己的 16 張二維碼示例圖片，每次只改一個地方，再重新掃描。以下是掃描器仍然讀得到的數目：</p>
+<ul>
+<li><strong>把圖片縮小，直至碼只有 50 像素闊：</strong>16 張中有 15 張</li>
+<li><strong>貼着碼的邊緣裁剪：</strong>16 張中有 16 張</li>
+<li><strong>碼的其中一邊缺了十分之一：</strong>16 張中有 0 張</li>
+<li><strong>圖片上下倒轉：</strong>16 張中有 16 張</li>
+<li><strong>圖片 800 像素闊，以低質素儲存：</strong>16 張中有 16 張</li>
+</ul>
+<p>所以，貼着碼的邊緣裁剪並沒有好處，反而可能令碼讀取不到。如果缺了一邊，請對方傳來整張圖片。以上結果來自我們的掃描器 0.14.2 版，沒有時間限制；您手機的功能可能有不同結果。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">圖片和測試結果</a>（英文）全部公開。</p>
+
+<h2 id="several">一張圖片有多個碼</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>我們的掃描器在這張圖片中讀到五個碼：一個二維碼、兩個條碼、一個 Data Matrix 和一個 Aztec 碼。</p></figcaption>
+</figure>
+<p>包裹、收據或貨架標籤上，有時同時有二維碼和條碼。掃描器會逐一列出每個碼，並顯示準確的文字。如果要找產品編號，可以<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8">在網上掃描條碼</a>，或者用<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">可以讀取條碼的 App</a>。</p>
+
+<h2 id="address">開啟前先看清楚網址</h2>
+<p>網站名稱就在 <code>https://</code> 和下一個斜線之間。在 <code>https://qrcode-ai.com/qr-code-scanner</code> 中，網站是 <code>qrcode-ai.com</code>。</p>
+<ul>
+<li><strong>您不認識這個網站。</strong>不要開啟連結。如果圖片是陌生人傳來的，更加要小心。</li>
+<li><strong>網址非常短。</strong>短網址很多時會轉到另一個網站。請問清楚對方是哪個網站。</li>
+<li><strong>這是 Wi-Fi 網絡的碼。</strong>碼內有網絡名稱和密碼，而且沒有加密，任何人都讀得到。這張圖片只應傳給您的客人。</li>
+</ul>
+
+<h2 id="nothing">掃描器找不到碼</h2>
+<ul>
+<li><strong>缺了一邊或一角。</strong>再擷取一次螢幕畫面，讓整個碼都在螢幕上。</li>
+<li><strong>圖片模糊。</strong>請對方傳來原本的相片，或者重新拍一張清晰的。</li>
+<li><strong>有東西遮住了碼。</strong>三個大方格之中，只要有一個被按鈕、貼紙或手指遮住，就可能讀取不到。移開遮住碼的東西，再拍一次。</li>
+</ul>
+<p>仍然不行？請看<a href="/zh-hk/qr-code-not-scanning/">八個原因和解決方法</a>，附有圖片。</p>
+
+<h2 id="tools">製作二維碼，或在您的工具中讀碼</h2>
+<ul>
+<li>製作一個開啟您網頁的碼：<a href="https://qrcode-ai.com/zh-HK/qr-code-generator">二維碼產生器</a></li>
+<li>為產品或貨架製作一個碼：<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8">條碼產生器</a></li>
+<li>在您常用的工具中讀碼：<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">二維碼教學</a>和<a href="https://qrcode-ai.com/zh-HK/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">條碼教學</a></li>
+<li>用指令碼讀取圖片檔案：<a href="/zh-hk/install-qr-code-scanner/">安裝掃描器</a></li>
+</ul>
+<p>這些頁面屬於 <a href="https://qrcode-ai.com/zh-HK">QR Code AI</a>。<a href="/zh-hk/scan-qr-code-help/">使用說明</a>列出支援的圖片格式，並解釋各種錯誤訊息。</p>

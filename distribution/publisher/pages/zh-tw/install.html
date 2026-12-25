@@ -18,9 +18,9 @@
 </ul>
 <p>各系統的壓縮檔和檢查碼都在<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">版本發布頁面</a>（英文）。<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英文）會顯示上述部分套件庫目前提供的版本。兩篇繁體中文教學說明各項參數：<a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取 QR Code</a> 和<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/cli">用命令列讀取條碼</a>。</p>
 
-<h3 id="first-scan">用一張照片測試安裝結果</h3>
-<p>下載的照片是一個包裹，標籤上有兩個碼。指令最後用 <code>jq</code> 只留下每個碼的格式和文字。</p>
-<pre tabindex="0" aria-label="掃描包裹照片的指令與結果"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">用一張範例圖片測試安裝結果</h3>
+<p>下載的圖片是一個包裹，標籤上有兩個碼。指令最後用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只留下每個碼的格式和文字。</p>
+<pre tabindex="0" aria-label="掃描包裹圖片的指令與結果"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -28,7 +28,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>第一行指令下載的照片。</p>
+<p>第一行指令下載的圖片。</p>
 </figcaption>
 </figure>
 
@@ -79,8 +79,8 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 
 <h2 id="try">先試用再安裝</h2>
 <ul>
-<li>在瀏覽器中：<a {{demo}}>辨識引擎試用頁</a>{{demo.note}}，以及在 <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a> 開啟的試用頁原始碼（英文）</li>
-<li>在筆記本中：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> 或 <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英文）</li>
+<li>在瀏覽器中：<a {{demo}}>辨識引擎試用頁</a>{{demo.note}}，以及在 <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a> 開啟的試用頁原始碼（英文）</li>
+<li>在筆記本中：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> 或 <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英文）</li>
 <li>在現成的頁面上：<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>（英文）或 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=zh-tw" hreflang="zh-Hant">Streamlit</a></li>
 </ul>
 <p>需要測試用的碼時，請<a href="https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8">產生 QR Code</a> 或<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8">產生條碼</a>，保留您輸入的文字，再與掃描結果比對。如果是已印好的碼，可以使用 iPhone 和 Android 的免費 App：<a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app">QR Code App</a> 和<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app">條碼 App</a>。其他教學示範如何在您的工具中使用掃描器，分為 <a href="https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">QR Code</a> 和<a href="https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations">條碼</a>兩類。</p>
@@ -91,6 +91,6 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <li><strong>macOS 封鎖下載的壓縮檔：</strong>先與版本發布頁面比對 <span class="whole">SHA-256</span>，再到檔案所在的資料夾執行 <code>xattr -d com.apple.quarantine qrscan</code>。使用 Homebrew 則不需要這個步驟。</li>
 <li><strong>Termux 找不到套件：</strong>請先執行 <code>pkg install tur-repo</code>。</li>
 <li><strong>Go 或 PHP 找不到 <code>qrscan</code>：</strong>請安裝任一個<a href="#command-line">命令列套件</a>。</li>
-<li><strong>完全找不到碼：</strong>先試試上方的包裹照片，再閱讀<a href="/zh-tw/scan-qr-code-help/#scan-tips">掃描訣竅</a>。</li>
+<li><strong>完全找不到碼：</strong>先試試上方的包裹圖片，再閱讀<a href="/zh-tw/scan-qr-code-help/#scan-tips">掃描訣竅</a>。</li>
 </ul>
 <p>其他狀況，歡迎<a href="/zh-tw/scan-qr-code-help/#issues">提問或回報問題</a>。</p>

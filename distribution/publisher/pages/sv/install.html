@@ -30,10 +30,10 @@ alternativen: <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/cli">läsa 
 och <a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/cli">läsa streckkoder från
 kommandoraden</a>.</p>
 
-<h3 id="first-scan">Testa installationen med ett foto</h3>
-<p>Fotot som hämtas visar ett paket med två koder på etiketten. Slutet av kommandot använder <code>jq</code>
+<h3 id="first-scan">Testa installationen med en exempelbild</h3>
+<p>Bilden som hämtas visar ett paket med två koder på etiketten. Slutet av kommandot använder <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 för att bara behålla varje kods format och text.</p>
-<pre tabindex="0" aria-label="Kommandona som skannar fotot av paketet, och resultatet"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Kommandona som skannar bilden av paketet, och resultatet"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -41,7 +41,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Fotot som det första kommandot hämtar.</p>
+<p>Bilden som det första kommandot hämtar.</p>
 </figcaption>
 </figure>
 
@@ -120,13 +120,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Prova innan du installerar</h2>
 <ul>
 <li>I webbläsaren: <a {{demo}}>demoversionen av läsmotorn</a>{{demo.note}} och dess källkod öppen i
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (på engelska)</li>
 <li>I en notebook:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> eller
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (på engelska)</li>
 <li>På en färdig sida:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (på engelska)
@@ -149,7 +149,7 @@ Homebrew behövs inte det här steget.</li>
 <li><strong>Termux hittar inte paketet:</strong> kör först <code>pkg install tur-repo</code>.</li>
 <li><strong>Go eller PHP hittar inte <code>qrscan</code>:</strong> installera ett av
 <a href="#command-line">paketen för kommandoraden</a>.</li>
-<li><strong>Ingen kod hittas:</strong> prova fotot av paketet ovan och läs sedan
+<li><strong>Ingen kod hittas:</strong> prova bilden av paketet ovan och läs sedan
 <a href="/sv/hjalp-skanna-qr-kod/#scan-tips">skanningstipsen</a>.</li>
 </ul>
 <p>För allt annat kan du <a href="/sv/hjalp-skanna-qr-kod/#issues">ställa en fråga eller rapportera ett

@@ -217,7 +217,7 @@
       "ask": "How do I use these sample images to check a QR code and a barcode in a Canva design?"
     },
     "docs/assets/scenes/README.md": {
-      "ask": "Which of these sample photographs should I scan first, and what text should each code give?"
+      "ask": "Which of these sample pictures should I scan first, and what text should each code give?"
     },
     "examples/README.md": {
       "ask": "Which of these examples fits my project, and how do I run it?"

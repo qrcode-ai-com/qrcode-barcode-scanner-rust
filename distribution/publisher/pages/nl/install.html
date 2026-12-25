@@ -29,10 +29,10 @@ leggen de opties uit: <a href="https://qrcode-ai.com/nl-NL/qr-code-scanner/cli">
 opdrachtregel</a> en <a href="https://qrcode-ai.com/nl-NL/barcode-scanner/cli">barcodes lezen op de
 opdrachtregel</a>.</p>
 
-<h3 id="first-scan">Test de installatie met een foto</h3>
-<p>Op de foto die je downloadt, staat een pakket met twee codes op het etiket. Het laatste deel van de
-opdracht gebruikt <code>jq</code> om alleen het formaat en de tekst van elke code over te houden.</p>
-<pre tabindex="0" aria-label="De opdrachten die de foto van het pakket scannen, met het resultaat"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">Test de installatie met een voorbeeldafbeelding</h3>
+<p>Op de afbeelding die je downloadt, staat een pakket met twee codes op het etiket. Het laatste deel van de
+opdracht gebruikt <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> om alleen het formaat en de tekst van elke code over te houden.</p>
+<pre tabindex="0" aria-label="De opdrachten die de afbeelding van het pakket scannen, met het resultaat"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -40,7 +40,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>De foto die de eerste opdracht downloadt.</p>
+<p>De afbeelding die de eerste opdracht downloadt.</p>
 </figcaption>
 </figure>
 
@@ -118,13 +118,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Probeer het eerst</h2>
 <ul>
 <li>In je browser: de <a {{demo}}>demo van de leesmotor</a>{{demo.note}} en de broncode ervan, geopend in
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (Engels)</li>
 <li>In een notebook:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> of
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (Engels)</li>
 <li>Op een kant-en-klare pagina:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (Engels) of
@@ -148,7 +148,7 @@ qrscan</code> uit. Met Homebrew is deze stap niet nodig.</li>
 <li><strong>Termux vindt het pakket niet:</strong> voer eerst <code>pkg install tur-repo</code> uit.</li>
 <li><strong>Go of PHP vindt <code>qrscan</code> niet:</strong> installeer een van de
 <a href="#command-line">pakketten voor de opdrachtregel</a>.</li>
-<li><strong>Er wordt geen code gevonden:</strong> probeer de foto van het pakket hierboven en lees daarna de
+<li><strong>Er wordt geen code gevonden:</strong> probeer de afbeelding van het pakket hierboven en lees daarna de
 <a href="/nl/hulp-bij-qr-code-scannen/#scan-tips">scantips</a>.</li>
 </ul>
 <p>Voor al het andere kun je <a href="/nl/hulp-bij-qr-code-scannen/#issues">een vraag stellen of een probleem

@@ -29,10 +29,10 @@ Inggris) menunjukkan versi yang saat ini tersedia di sebagian repositori itu. Du
 menjelaskan opsinya: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/cli">baca QR code dari terminal</a> dan
 <a href="https://qrcode-ai.com/id-ID/scan-barcode/cli">baca barcode dari terminal</a>.</p>
 
-<h3 id="first-scan">Uji hasil instalasi dengan sebuah foto</h3>
-<p>Foto yang diunduh memperlihatkan paket dengan dua kode di labelnya. Bagian akhir perintah memakai
-<code>jq</code> untuk mengambil format dan teks masing-masing saja.</p>
-<pre tabindex="0" aria-label="Perintah untuk scan foto paket, dan hasilnya"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">Uji hasil instalasi dengan sebuah gambar contoh</h3>
+<p>Gambar yang diunduh memperlihatkan paket dengan dua kode di labelnya. Bagian akhir perintah memakai
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> untuk mengambil format dan teks masing-masing saja.</p>
+<pre tabindex="0" aria-label="Perintah untuk scan gambar paket, dan hasilnya"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -40,7 +40,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Foto yang diunduh oleh perintah pertama.</p>
+<p>Gambar yang diunduh oleh perintah pertama.</p>
 </figcaption>
 </figure>
 
@@ -118,13 +118,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Coba dulu sebelum memasang</h2>
 <ul>
 <li>Di browser: <a {{demo}}>demo mesin pemindai</a>{{demo.note}} dan kode sumbernya yang terbuka di
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (bahasa Inggris)</li>
 <li>Di notebook:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a>, atau
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (bahasa Inggris)</li>
 <li>Di halaman yang sudah di-hosting:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (bahasa Inggris)
@@ -148,7 +148,7 @@ Dengan Homebrew, langkah ini tidak perlu.</li>
 <li><strong>Termux tidak menemukan paketnya:</strong> jalankan dulu <code>pkg install tur-repo</code>.</li>
 <li><strong>Go atau PHP tidak menemukan <code>qrscan</code>:</strong> pasang salah satu
 <a href="#command-line">paket baris perintah</a>.</li>
-<li><strong>Tidak ada kode yang ditemukan:</strong> coba foto paket di atas, lalu baca
+<li><strong>Tidak ada kode yang ditemukan:</strong> coba gambar paket di atas, lalu baca
 <a href="/id/cara-scan-qr-code/#scan-tips">tips scan</a>.</li>
 </ul>
 <p>Untuk hal lain, <a href="/id/cara-scan-qr-code/#issues">ajukan pertanyaan atau laporkan masalahnya</a>.</p>

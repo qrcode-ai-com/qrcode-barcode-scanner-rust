@@ -30,10 +30,10 @@ that some of these repositories hold today. The
 <a href="https://qrcode-ai.com/en-US/barcode-scanner/cli">barcode scanner command line guide</a> go
 through the options.</p>
 
-<h3 id="first-scan">Check the installation with one photo</h3>
-<p>This photo of a market table holds five codes. The last part of the command uses
-<code>jq</code> to keep the format and the text of each one.</p>
-<pre tabindex="0" aria-label="Commands that scan the sample photo, and their result"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+<h3 id="first-scan">Check the installation with one sample picture</h3>
+<p>This sample picture of a market table holds five codes. The last part of the command uses
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> to keep the format and the text of each one.</p>
+<pre tabindex="0" aria-label="Commands that scan the sample picture, and their result"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 qrscan --budget-ms 0 market.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","https://qrcode-ai.com"]
@@ -119,10 +119,10 @@ says which stores are still reviewing theirs.</p>
 <h2 id="try">Try it before you install</h2>
 <ul>
 <li>In your browser: the <a {{demo}}>demo of the engine</a>,
-or its code open in <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite">StackBlitz</a></li>
+or its code open in <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite">StackBlitz</a></li>
 <li>In a notebook: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb">Google Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo">Kaggle</a> or
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb">Binder</a></li>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb">Binder</a></li>
 <li>On a hosted page: the <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner">Hugging Face demo</a>,
 from the <a href="https://huggingface.co/qrcode-ai-com">QR Code AI page there</a>, or
 <a href="https://qrcode-barcode-scanner.streamlit.app">the Streamlit app</a></li>
@@ -143,7 +143,7 @@ a computer: the <a href="https://qrcode-ai.com/en-US/qr-code-scanner/app">QR cod
 <li><strong>Termux does not find the package:</strong> run <code>pkg install tur-repo</code> first.</li>
 <li><strong>Go or PHP says that <code>qrscan</code> is missing:</strong> install one of the
 <a href="#command-line">command line packages</a>.</li>
-<li><strong>No code is found:</strong> try the sample photo above, then read the
+<li><strong>No code is found:</strong> try the sample picture above, then read the
 <a href="/support/#scan-tips">scan tips</a>.</li>
 </ul>
 <p>For anything else, <a href="/support/#issues">ask a question or report the problem</a>. The source

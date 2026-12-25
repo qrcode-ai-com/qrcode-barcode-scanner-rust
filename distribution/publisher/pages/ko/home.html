@@ -10,7 +10,7 @@
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>버전 0.14.2이 이 사진에서 읽은 코드 다섯 개:</p>
+<p>버전 0.14.2이 이 이미지에서 읽은 코드 다섯 개:</p>
 <dl>
 <dt>QR코드</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -30,25 +30,25 @@
 <img {{qr}} loading="lazy">
 <h3>QR코드</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">이 사진의 코드: QR코드, <code>{{qr.qr_code}}</code></p>
+<p class="read">이 이미지의 코드: QR코드, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>매트릭스형·적층형 코드</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">이 사진의 코드: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">이 이미지의 코드: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>상품 바코드</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">이 사진의 코드: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">이 이미지의 코드: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>그 밖의 바코드</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">이 사진의 코드: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">이 이미지의 코드: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -250,7 +250,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>패키지에 판독 엔진이 들어 있어, 앱이 서버를 호출하지 않고 이미지를 읽습니다.</p>
-<p>예제는 Python으로 작성했습니다. <a href="{{parcel.original}}">이 택배 상자 사진</a>을 스크립트 옆에 저장하세요. 라벨에 QR코드와 Code 128 바코드가
+<p>예제는 Python으로 작성했습니다. <a href="{{parcel.original}}">이 택배 상자 이미지</a>를 스크립트 옆에 저장하세요. 라벨에 QR코드와 Code 128 바코드가
 하나씩 있고, 예제는 코드마다 한 줄을 출력합니다.</p>
 <p>Python 문서는 <a {{python_docs}}>{{python_docs.name}}</a>에 있습니다{{python_docs.note}}. 영어로 된 페이지가 두 개 더 있습니다:
 <a href="https://docs.rs/qrcode-barcode-scanner/latest/qrcode_barcode_scanner/" hreflang="en">docs.rs의 Rust

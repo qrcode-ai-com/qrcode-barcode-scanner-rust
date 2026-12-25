@@ -31,10 +31,10 @@ kalba) rodo, kokią versiją dabar siūlo kelios iš šių saugyklų. Du vadovai
 <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/cli">brūkšninių kodų skaitymas
 komandų eilutėje</a>.</p>
 
-<h3 id="first-scan">Išbandykite įdiegtą programą su viena nuotrauka</h3>
-<p>Atsisiunčiamoje nuotraukoje matyti siunta su dviem kodais ant etiketės. Komandos pabaiga su <code>jq</code>
+<h3 id="first-scan">Išbandykite įdiegtą programą su vienu pavyzdiniu vaizdu</h3>
+<p>Atsisiunčiamame vaizde matyti siunta su dviem kodais ant etiketės. Komandos pabaiga su <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 palieka tik kiekvieno kodo formatą ir tekstą.</p>
-<pre tabindex="0" aria-label="Komandos, nuskaitančios siuntos nuotrauką, ir jų rezultatas"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Komandos, nuskaitančios siuntos vaizdą, ir jų rezultatas"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -42,7 +42,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Nuotrauka, kurią atsisiunčia pirmoji komanda.</p>
+<p>Vaizdas, kurį atsisiunčia pirmoji komanda.</p>
 </figcaption>
 </figure>
 
@@ -123,13 +123,13 @@ mazgai</a></li>
 <ul>
 <li>Naršyklėje: <a {{demo}}>skaitymo variklio demonstracija</a>{{demo.note}} ir jos kodas, atidarytas
 svetainėje
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (anglų kalba)</li>
 <li>Užrašinėje:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> arba
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (anglų kalba)</li>
 <li>Paruoštame puslapyje:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (anglų kalba)
@@ -154,7 +154,7 @@ reikšme leidimų puslapyje, tada aplanke paleiskite <code>xattr -d com.apple.qu
 <li><strong>„Termux“ neranda paketo:</strong> pirmiausia paleiskite <code>pkg install tur-repo</code>.</li>
 <li><strong>„Go“ arba PHP neranda <code>qrscan</code>:</strong> įdiekite vieną iš
 <a href="#command-line">komandų eilutės paketų</a>.</li>
-<li><strong>Kodų nerasta:</strong> išbandykite aukščiau pateiktą siuntos nuotrauką, tada perskaitykite
+<li><strong>Kodų nerasta:</strong> išbandykite aukščiau pateiktą siuntos vaizdą, tada perskaitykite
 <a href="/lt/nuskaityti-qr-koda-is-nuotraukos/#scan-tips">nuskaitymo patarimus</a>.</li>
 </ul>
 <p>Kitais atvejais <a href="/lt/nuskaityti-qr-koda-is-nuotraukos/#issues">užduokite klausimą arba praneškite

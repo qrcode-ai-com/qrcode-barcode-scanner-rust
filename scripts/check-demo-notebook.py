@@ -4,6 +4,7 @@
   check-demo-notebook.py source NOTEBOOK --requirements FILE --page-key KEY
   check-demo-notebook.py executed NOTEBOOK [--saved COMMITTED]
   check-demo-notebook.py save NOTEBOOK COMMITTED
+  check-demo-notebook.py context IGNORE [--limit MEGABYTES]
   check-demo-notebook.py --self-test
 
 `source` judges the notebook as committed:
@@ -27,12 +28,19 @@ pip prints in the install cell, which depends on the host.
 
 `save` copies the outputs of such a run into the committed notebook, once both hold the same code.
 
+`context` judges what Binder copies into a session. IGNORE (binder/.dockerignore) must leave
+everything out, then name what a session needs, each a tracked file or folder, the folder of IGNORE
+and examples/notebooks among them. What git tracks there may weigh MEGABYTES at most. Without this,
+Binder sends its builder the whole repository and its history, more than 1 GB, and gives up.
+
 Stdlib only. Exit 0 when the notebook passes, 1 when it does not, 2 for usage or a missing input.
 """
 import argparse
+import fnmatch
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 PACKAGE = "qrcode-barcode-scanner"
@@ -179,6 +187,34 @@ def judge_executed(notebook):
     return problems
 
 
+def judge_context(ignore, tracked, folder, limit):
+    """IGNORE is the text of the file, TRACKED the size of each tracked file, FOLDER where IGNORE is."""
+    lines = [line.strip() for line in ignore.splitlines() if line.strip() and not line.strip().startswith("#")]
+    if lines[:1] != ["*"]:
+        return ["context: the first rule must be *, which leaves everything out"]
+    problems = [f"context: {line} leaves out more after the first rule" for line in lines[1:] if not line.startswith("!")]
+    kept = [line[1:].strip("/") for line in lines[1:] if line.startswith("!")]
+    held = {}
+    for rule in kept:
+        found = {path: size for path, size in tracked.items()
+                 if path.startswith(rule + "/") or fnmatch.fnmatchcase(path, rule)}
+        if not found:
+            problems.append(f"context: {rule} names nothing that git tracks")
+        held.update(found)
+    for needed in (folder, "examples/notebooks"):
+        if needed not in kept:
+            problems.append(f"context: the session does not hold {needed}")
+    weight = sum(held.values()) / 1e6
+    if weight > limit:
+        problems.append(f"context: {weight:.1f} MB, more than {limit:g}")
+    return problems
+
+
+def tracked_files():
+    names = subprocess.run(["git", "ls-files", "-z"], check=True, capture_output=True).stdout.decode().split("\0")
+    return {name: pathlib.Path(name).lstat().st_size for name in names if name and pathlib.Path(name).exists()}
+
+
 def self_test():
     requirements = f"# pinned\n{PACKAGE}==9.9.9 \\\n    --hash=sha256:{'ab' * 32} \\\n    --hash=sha256:{'cd' * 32}\n"
     links = links_of("sdk/test")
@@ -277,9 +313,21 @@ def self_test():
     if judge_same(good, stored) or stored["cells"][3]["outputs"][1:] != [
             {**shown[1], "text": ["Python 3.12.1 on Linux x86_64\n", "qr_code 1\n"]}]:
         failures.append("save: the notebook does not store the outputs of the run, each stream whole")
+    files = {"binder/requirements.txt": 1000, "examples/notebooks/a.ipynb": 2000000, "LICENSE": 1000, "site/a.jpg": 90000000}
+    rules = "# note\n*\n!binder\n!examples/notebooks\n!LICENSE*\n"
+    for name, ignore, needle in (
+            ("good", rules, None),
+            ("everything", "", "the first rule must be *"),
+            ("exclusions-only", "site\n", "the first rule must be *"),
+            ("too-heavy", rules + "!site\n", "MB, more than 20"),
+            ("unknown", rules + "!sites\n", "sites names nothing"),
+            ("no-notebook", rules.replace("!examples/notebooks\n", ""), "does not hold examples/notebooks"),
+            ("no-requirements", rules.replace("!binder\n", ""), "does not hold binder"),
+            ("out-again", rules + "binder\n", "binder leaves out more")):
+        expect(f"context/{name}", judge_context(ignore, files, "binder", 20), needle)
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
-    print(f"self-test: {'FAILED' if failures else 'ok'} (17 committed notebooks, 5 executed notebooks, 11 comparisons, 1 save)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (17 committed notebooks, 5 executed notebooks, 11 comparisons, 1 save, 8 contexts)")
     return 1 if failures else 0
 
 
@@ -297,12 +345,26 @@ def main(argv=None):
     three = commands.add_parser("save", help="store the outputs of a run in the committed notebook")
     three.add_argument("notebook", help="the notebook a host ran")
     three.add_argument("committed", help="the committed notebook, rewritten in place")
+    four = commands.add_parser("context", help="judge what Binder copies into a session, from the repository's root")
+    four.add_argument("ignore", help="the .dockerignore beside the requirements")
+    four.add_argument("--limit", type=float, default=20, help="the most megabytes a session may take")
     args = parser.parse_args(argv)
     if args.self_test:
         return self_test()
     if not args.command:
         parser.print_usage(sys.stderr)
         return 2
+    if args.command == "context":
+        path = pathlib.Path(args.ignore)
+        try:
+            problems = judge_context(path.read_text(encoding="utf-8"), tracked_files(), path.parent.as_posix(), args.limit)
+        except (OSError, subprocess.CalledProcessError) as error:
+            print(f"check-demo-notebook: {error}", file=sys.stderr)
+            return 2
+        for problem in problems:
+            print(f"FAILED · {problem}", file=sys.stderr)
+        print(f"{'FAILED' if problems else 'ok'}    {args.ignore} · context")
+        return 1 if problems else 0
     try:
         notebook = json.loads(pathlib.Path(args.notebook).read_text(encoding="utf-8"))
         requirements = pathlib.Path(args.requirements).read_text(encoding="utf-8") if args.command == "source" else ""

@@ -33,8 +33,8 @@
 و<a href="https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/cli">قراءة
 الباركود من سطر الأوامر</a>.</p>
 
-<h3 id="first-scan">اختبر التثبيت بصورة</h3>
-<p>تُظهر الصورة التي تنزّلها طردًا على ملصقه رمزان. يستخدم آخر الأمر الأداة <code>jq</code> ليُبقي على نوع كل
+<h3 id="first-scan">اختبر التثبيت بصورة نموذجية</h3>
+<p>تُظهر الصورة التي تنزّلها طردًا على ملصقه رمزان. يستخدم آخر الأمر الأداة <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> ليُبقي على نوع كل
 رمز ونصه فقط.</p>
 <pre tabindex="0" aria-label="أوامر مسح صورة الطرد ونتيجتها"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -122,13 +122,13 @@ VSX</a>، <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner"
 <h2 id="try">جرّبه قبل التثبيت</h2>
 <ul>
 <li>في متصفحك: <a {{demo}}>النسخة التجريبية من المحرك</a>{{demo.note}} وشيفرتها المفتوحة في
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (بالإنجليزية)</li>
 <li>في دفتر ملاحظات برمجي:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a> أو
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> أو
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (بالإنجليزية)</li>
 <li>على صفحة جاهزة:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (بالإنجليزية) أو

@@ -33,9 +33,9 @@ QR குறியீடு ஸ்கேனர்</a> அல்லது
 <a href="https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/cli">கட்டளை
 வரியில் பார்கோடுகளைப் படித்தல்</a>.</p>
 
-<h3 id="first-scan">ஒரு படத்தில் நிறுவலைச் சோதியுங்கள்</h3>
+<h3 id="first-scan">ஒரு மாதிரிப் படத்தில் நிறுவலைச் சோதியுங்கள்</h3>
 <p>நீங்கள் பதிவிறக்கும் படத்தில், லேபிளில் இரண்டு குறியீடுகள் உள்ள ஒரு பார்சல் இருக்கும். கட்டளையின் இறுதியில்
-உள்ள <code>jq</code> பகுதி ஒவ்வொரு குறியீட்டின் வகையையும் உரையையும் மட்டும் வைத்துக்கொள்ளும்.</p>
+உள்ள <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> பகுதி ஒவ்வொரு குறியீட்டின் வகையையும் உரையையும் மட்டும் வைத்துக்கொள்ளும்.</p>
 <pre tabindex="0" aria-label="பார்சல் படத்தைப் படிக்கும் கட்டளைகளும் அவற்றின் முடிவும்"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
@@ -125,13 +125,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">நிறுவும் முன் முயன்று பாருங்கள்</h2>
 <ul>
 <li>உலாவியில்: <a {{demo}}>படிக்கும் இயந்திரத்தின் டெமோ</a>{{demo.note}}, அதன் நிரல்
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 தளத்தில் (ஆங்கிலத்தில்)</li>
 <li>நோட்புக்கில்:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> அல்லது
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (ஆங்கிலத்தில்)</li>
 <li>தயாராக உள்ள பக்கத்தில்:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (ஆங்கிலத்தில்)

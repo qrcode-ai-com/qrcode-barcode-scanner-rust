@@ -1,0 +1,65 @@
+<h1>画像やスクショ、スマホ画面のQRコードを読み取る方法</h1>
+<p class="lead">自分のスマホの画面に出ているQRコードには、カメラを向けられません。でも、2台目のスマホは不要です。スキャナーなら、写真、スクショ、送られてきた画像など、QRコードを画像から直接読み取れます。</p>
+
+<h2 id="steps">画像から読み取る3つの手順</h2>
+<ol>
+<li><strong>コード全体が写るようにする。</strong>写真を保存するか、コードの四辺がすべて入るようにスクショを撮ります。拡大も切り抜きも必要ありません。</li>
+<li><strong>画像をスキャナーで開く。</strong>スマホでもパソコンでも、<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">オンラインのQRコード読み取りページ</a>でその画像を選びます。画像はブラウザーの中で読み取られ、アップロードされません。</li>
+<li><strong>URLを見てから決める。</strong>スキャナーはコードの中身を表示するだけです。開くかどうかは自分で選べます。</li>
+</ol>
+<p>コードを送ってもらうことが多いなら、<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">iPhoneとAndroid用のアプリ</a>が便利です。スマホに保存した画像を、通信なしで読み取ります。</p>
+
+<h2 id="phone">手元の機能だけで読み取る</h2>
+<h3>iPhoneの場合</h3>
+<p>「写真」アプリで画像を開き、コードを長押しします。リンクを開く、Wi-Fiに接続するといったメニューが出ます。メニューが出ないときは、上のスキャナーを使ってください。</p>
+<h3>Androidの場合</h3>
+<p>「かこって検索」が使える機種があります。コードを画面に出し、ホームボタンか画面下のバーを長押ししてから、コードを指で囲みます。メール、PDF、動画の中のコードにも使えます。オンにする方法は、Androidの<a href="https://www.android.com/intl/ja_jp/articles/how-to-use-circle-to-search/">「かこって検索」の使い方</a>で説明されています。</p>
+<h3>パソコンの場合</h3>
+<p>画像かスクリーンショットをコピーし、<a {{demo}}>スキャナーのデモ</a>を開いて、Ctrl+V（Macではcommand+V）で貼り付けます。Windows 11なら、Snipping Toolでも<a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">スクリーンショットの中のQRコードを見つけられます</a>（英語）。</p>
+
+<h2 id="whole">コードは小さくてもよいが、欠けると読めない</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>同じポスターが2枚あります。近くから見たほうはコードの一辺が切れていて、当サイトのスキャナーは何も見つけられません。全体が見えるほうは、コードが小さくても読み取れます。</p></figcaption>
+</figure>
+<p>QRコード入りのサンプル画像16枚を使い、条件を1つずつ変えて読み取り直しました。当サイトのスキャナーが読み取れた枚数は次のとおりです。</p>
+<ul>
+<li><strong>コードの幅が50ピクセルになるまで縮小：</strong>16枚中15枚</li>
+<li><strong>コードの端ぎりぎりで切り抜き：</strong>16枚中16枚</li>
+<li><strong>コードの片側が10分の1欠けている：</strong>16枚中0枚</li>
+<li><strong>上下逆さま：</strong>16枚中16枚</li>
+<li><strong>幅800ピクセル、低画質で保存：</strong>16枚中16枚</li>
+</ul>
+<p>つまり、ぎりぎりまで切り抜いても得はなく、コードが欠けて読めなくなるおそれがあります。一辺が欠けているときは、元の画像を送ってもらいましょう。これは当サイトのスキャナー（バージョン0.14.2、時間制限なし）の結果です。スマホの機能では結果が違うことがあります。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">画像と結果</a>（英語）は公開しています。</p>
+
+<h2 id="several">1枚の画像にコードがいくつもあるとき</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>この画像から、当サイトのスキャナーは5つのコードを読み取ります。QRコードが1つ、バーコードが2つ、Data Matrixが1つ、Aztecコードが1つです。</p></figcaption>
+</figure>
+<p>荷物、レシート、棚札には、QRコードとバーコードの両方が付いていることがあります。スキャナーは、見つけたコードとその文字を1つずつ表示します。商品の番号を知りたいときは、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A">バーコードをオンラインで読み取る</a>か、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">バーコードを読み取れるアプリ</a>を使ってください。</p>
+
+<h2 id="address">開く前にURLを確かめる</h2>
+<p>サイトの名前は、<code>https://</code>と次のスラッシュの間にあります。<code>https://qrcode-ai.com/qr-code-scanner</code>なら、サイトは<code>qrcode-ai.com</code>です。</p>
+<ul>
+<li><strong>知らないサイトのとき。</strong>リンクを開かないでください。知らない人から届いた画像なら、なおさらです。</li>
+<li><strong>URLがとても短いとき。</strong>別のサイトに移ることがよくあります。どのサイトなのか、送ってくれた人に聞きましょう。</li>
+<li><strong>Wi-Fi用のコードのとき。</strong>ネットワーク名とパスワードが、そのまま読める文字で入っています。画像を渡すのは、Wi-Fiを使ってもらう相手だけにしてください。</li>
+</ul>
+
+<h2 id="nothing">コードが見つからないとき</h2>
+<ul>
+<li><strong>一辺や角が欠けている。</strong>コード全体を画面に出して、スクショを撮り直します。</li>
+<li><strong>画像がぼやけている。</strong>元の写真を送ってもらうか、もっとはっきり撮り直します。</li>
+<li><strong>何かがコードに重なっている。</strong>3つの大きな四角のどれかにボタン、シール、指が1つ重なるだけで読めなくなります。重ならないように撮り直してください。</li>
+</ul>
+<p>それでも読み取れないときは、画像つきの<a href="/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/">8つの原因と対処法</a>を見てください。</p>
+
+<h2 id="tools">コードを作る、いつものツールで読み取る</h2>
+<ul>
+<li>自分のページを開くコードを作る：<a href="https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">QRコード作成</a></li>
+<li>商品や棚に付けるコードを作る：<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">バーコード作成</a></li>
+<li>いつものツールで読み取る：<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">QRコードの連携ガイド</a>、<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">バーコードの連携ガイド</a></li>
+<li>画像ファイルをスクリプトで読み取る：<a href="/ja/%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB/">スキャナーのインストール</a></li>
+</ul>
+<p>これらは<a href="https://qrcode-ai.com/ja-JP">QR Code AI</a>のページです。対応する画像の形式とエラーメッセージの意味は、<a href="/ja/%E4%BD%BF%E3%81%84%E6%96%B9/">ヘルプ</a>にまとめています。</p>

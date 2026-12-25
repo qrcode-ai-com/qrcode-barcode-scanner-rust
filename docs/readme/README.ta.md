@@ -43,7 +43,7 @@
 தேயிலை உள்ள இந்தப் பார்சலின் லேபிளில் ஒரு QR குறியீடும் ஒரு பார்கோடும் உள்ளன. macOS அல்லது Linux கணினியில் Homebrew மூலம் `qrscan` கட்டளையை நிறுவுங்கள் ([Windows மற்றும் பிற கணினிகள்](#கட்டளை-வரி)), பிறகு புகைப்படத்தைப் படியுங்கள்:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan
+brew install qrcode-ai-com/tap/qrscan jq
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ta/parcel.jpg
 qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
@@ -117,13 +117,17 @@ Debian, Ubuntu, Fedora, Arch Linux, Nix, Termux ஆகியவற்றுக�
 ஒரு தொகுப்பு [Node.js க்கானது](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner), மற்றொன்று [உலாவிக்கானது](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm), அது WebAssembly அடிப்படையிலானது:
 
 ```sh
-npm install @qrcode-ai-com/qrcode-barcode-scanner        # Node.js
-npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm   # உலாவி
+npm install @qrcode-ai-com/qrcode-barcode-scanner
+```
+
+```sh
+npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 Node.js மூலம் பார்சல் புகைப்படத்தை இப்படிப் படிக்கலாம்:
 
 ```js
+// scan.mjs
 import { readFile } from "node:fs/promises";
 import { scan } from "@qrcode-ai-com/qrcode-barcode-scanner";
 
@@ -131,6 +135,10 @@ const report = await scan(await readFile("parcel.jpg"), { profile: "fast" });
 for (const detection of report.detections) {
   console.log(detection.symbology, detection.content.text);
 }
+```
+
+```sh
+node scan.mjs
 ```
 
 இணையப் பக்கத்தில் `file` என்பது பார்வையாளர் தேர்ந்தெடுக்கும் கோப்பு. அந்தக் கோப்பு அவரது உலாவியை விட்டு வெளியேறாது:
@@ -151,6 +159,7 @@ pip install qrcode-barcode-scanner
 ```
 
 ```python
+# scan.py
 from pathlib import Path
 import qrcode_barcode_scanner as qr
 
@@ -159,19 +168,36 @@ for detection in report["detections"]:
     print(detection["symbology"], detection["content"]["text"])
 ```
 
+```sh
+python scan.py
+```
+
 ### Rust
 
 இயந்திரமே [crates.io தளத்தில் உள்ள ஒரு நூலகம்](https://crates.io/crates/qrcode-barcode-scanner):
 
 ```sh
+cargo init --name first-scan
 cargo add qrcode-barcode-scanner
 ```
 
 ```rust
-use qrcode_barcode_scanner::{ImageInput, ScanProfile, Scanner};
+// src/main.rs
+use qrcode_barcode_scanner::{ImageInput, Scanner};
 
-let scanner = Scanner::builder().profile(ScanProfile::Full).build();
-let report = scanner.scan(ImageInput::encoded(&image_bytes))?;
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let image = std::fs::read("parcel.jpg")?;
+    let report = Scanner::default().scan(ImageInput::encoded(&image))?;
+
+    for code in &report.detections {
+        println!("{} {}", code.symbology.name(), code.content.text.escape_debug());
+    }
+    Ok(())
+}
+```
+
+```sh
+cargo run --release
 ```
 
 ### Docker கொள்கலன்

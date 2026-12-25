@@ -209,11 +209,14 @@ user a badge that tells the truth about the margin.
 
 ## Reproduce any of these
 
+From a copy of the [repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), these commands read the five
+codes, the QR code with a logo, the clean poster and the rescued one:
+
 ```bash
-qrscan docs/assets/scenes/market.jpg --pretty --budget-ms 0          # the five codes
-qrscan docs/assets/scenes/museum.jpg --pretty --budget-ms 0          # the QR code with a logo
-qrscan docs/assets/samples/poster-clear.jpg --pretty --budget-ms 0   # the clean poster
-qrscan docs/assets/samples/logo-too-large.jpg --pretty --budget-ms 0 # the rescue one
+qrscan docs/assets/scenes/market.jpg --pretty --budget-ms 0
+qrscan docs/assets/scenes/museum.jpg --pretty --budget-ms 0
+qrscan docs/assets/samples/poster-clear.jpg --pretty --budget-ms 0
+qrscan docs/assets/samples/logo-too-large.jpg --pretty --budget-ms 0
 ```
 
 Same input, configuration and scanner build on the same platform → same

@@ -18,9 +18,9 @@
 </ul>
 <p>各系统的压缩包和校验和都在<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">版本发布页面</a>（英文）。<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英文）显示上述部分软件源目前提供的版本。两篇中文教程介绍各项参数：<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/cli">用命令行读取二维码</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/cli">用命令行读取条形码</a>。</p>
 
-<h3 id="first-scan">用一张照片测试安装结果</h3>
-<p>下载的照片是一个包裹，标签上有两个码。命令末尾用 <code>jq</code> 只保留每个码的格式和文本。</p>
-<pre tabindex="0" aria-label="扫描包裹照片的命令和结果"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">用一张示例图片测试安装结果</h3>
+<p>下载的图片是一个包裹，标签上有两个码。命令末尾用 <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> 只保留每个码的格式和文本。</p>
+<pre tabindex="0" aria-label="扫描包裹图片的命令和结果"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -28,7 +28,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>第一条命令下载的照片。</p>
+<p>第一条命令下载的图片。</p>
 </figcaption>
 </figure>
 
@@ -79,8 +79,8 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 
 <h2 id="try">先试用，再安装</h2>
 <ul>
-<li>在浏览器中：<a {{demo}}>识别引擎试用页</a>{{demo.note}}，以及在 <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a> 中打开的试用页源代码（英文）</li>
-<li>在笔记本中：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> 或 <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英文）</li>
+<li>在浏览器中：<a {{demo}}>识别引擎试用页</a>{{demo.note}}，以及在 <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a> 中打开的试用页源代码（英文）</li>
+<li>在笔记本中：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> 或 <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英文）</li>
 <li>在现成的页面上：<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>（英文）或 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=zh-cn" hreflang="zh-Hans">Streamlit</a></li>
 </ul>
 <p>需要测试用的码时，可以<a href="https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8">制作二维码</a>或<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi">制作条形码</a>，保留你输入的文本，再与扫描结果比较。如果码已经印好，可以使用 iPhone 和 Android 上的免费应用：<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app">二维码应用</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app">条形码应用</a>。其他教程介绍如何在你的工具中使用扫描器，分为<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations">二维码</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations">条形码</a>两类。</p>
@@ -91,6 +91,6 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <li><strong>macOS 阻止下载的压缩包：</strong>先与版本发布页面核对 <span class="whole">SHA-256</span>，再在压缩包所在的文件夹中运行 <code>xattr -d com.apple.quarantine qrscan</code>。使用 Homebrew 时不需要这一步。</li>
 <li><strong>Termux 找不到软件包：</strong>请先运行 <code>pkg install tur-repo</code>。</li>
 <li><strong>Go 或 PHP 找不到 <code>qrscan</code>：</strong>请安装任意一个<a href="#command-line">命令行软件包</a>。</li>
-<li><strong>找不到任何码：</strong>先试试上面的包裹照片，再阅读<a href="/zh-cn/scan-qr-code-help/#scan-tips">扫描技巧</a>。</li>
+<li><strong>找不到任何码：</strong>先试试上面的包裹图片，再阅读<a href="/zh-cn/scan-qr-code-help/#scan-tips">扫描技巧</a>。</li>
 </ul>
 <p>其他情况，欢迎<a href="/zh-cn/scan-qr-code-help/#issues">提问或报告问题</a>。</p>

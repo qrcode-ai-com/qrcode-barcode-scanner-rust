@@ -1,0 +1,65 @@
+<h1>Com escanejar un codi QR d’una foto amb el mateix telèfon</h1>
+<p class="lead">Tens el codi QR a la pantalla del teu propi telèfon, i per això no el pots enfocar amb la càmera. No et cal un segon telèfon. Un lector pot escanejar un codi QR d’una foto, d’una captura de pantalla o d’una imatge que t’han enviat.</p>
+
+<h2 id="steps">Llegeix la imatge en tres passos</h2>
+<ol>
+<li><strong>Que es vegi tot el codi.</strong> Desa la foto o fes una captura on surtin els quatre costats del codi. No cal ampliar ni retallar res.</li>
+<li><strong>Obre la imatge en un lector.</strong> Tria-la al <a href="https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr">lector de codis QR en línia</a>, des del telèfon o l’ordinador. La llegeix el teu navegador i no es puja enlloc.</li>
+<li><strong>Mira l’adreça web i després decideix.</strong> El lector ensenya què hi ha dins del codi. Obrir-ho o no és cosa teva.</li>
+</ol>
+<p>T’envien codis sovint? <a href="https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/app">Una app per a iPhone i Android</a> llegeix les imatges desades al telèfon, sense connexió.</p>
+
+<h2 id="phone">Amb una eina que ja tens</h2>
+<h3>En un iPhone</h3>
+<p>Obre la imatge a Fotos i mantén el dit sobre el codi. Surt un menú per obrir l’enllaç o connectar-te a la xarxa wifi. Si no surt cap menú, fes servir el lector de més amunt.</p>
+<h3>En un Android</h3>
+<p>Alguns telèfons tenen la funció Encercla per cercar. Posa el codi a la pantalla, mantén premut el botó d’inici o la barra de baix i encercla el codi amb el dit. També funciona en un correu, un PDF o un vídeo. Google explica <a href="https://support.google.com/android/answer/14508957?hl=ca">com fer servir Encercla per cercar</a>.</p>
+<h3>En un ordinador</h3>
+<p>Copia la imatge o la captura, obre <a {{demo}}>la demo del nostre lector</a> i enganxa-la amb Ctrl+V, o amb Cmd+V en un Mac. Al Windows 11, la Snipping Tool («Recortes» en castellà) també <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">troba un codi QR en una captura</a> (en anglès).</p>
+
+<h2 id="whole">Un codi petit es llegeix, un codi tallat no</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>El mateix cartell, dues vegades. De prop, hi falta un costat del codi i el nostre lector no troba res. A la imatge sencera el codi és petit, i el nostre lector el llegeix.</p></figcaption>
+</figure>
+<p>Vam agafar 16 de les nostres imatges d’exemple amb codis QR, vam canviar una sola cosa cada vegada i les vam tornar a escanejar. Aquestes són les que el nostre lector encara llegeix:</p>
+<ul>
+<li><strong>Imatge reduïda fins que el codi fa 50 píxels d’ample:</strong> 15 de 16</li>
+<li><strong>Imatge retallada arran del codi:</strong> 16 de 16</li>
+<li><strong>Hi falta una desena part del codi en un costat:</strong> 0 de 16</li>
+<li><strong>Imatge cap per avall:</strong> 16 de 16</li>
+<li><strong>Imatge de 800 píxels d’ample, desada amb poca qualitat:</strong> 16 de 16</li>
+</ul>
+<p>Per tant, retallar arran del codi no aporta res i te’l pot fer perdre. Si hi falta un costat, demana la imatge sencera. Són resultats de la versió 0.14.2 del nostre lector, sense límit de temps: l’eina del teu telèfon en pot donar d’altres. Les <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">imatges i els resultats</a> (en anglès) són públics.</p>
+
+<h2 id="several">Diversos codis en una sola imatge</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>El nostre lector troba cinc codis en aquesta imatge: un codi QR, dos codis de barres, un Data Matrix i un codi Aztec.</p></figcaption>
+</figure>
+<p>Un paquet, un tiquet o l’etiqueta d’un prestatge poden portar un codi QR i un codi de barres. El lector mostra cada codi amb el text exacte. Si busques el número d’un producte, <a href="https://qrcode-ai.com/ca-ES/lector-codis-barres">escaneja el codi de barres en línia</a> o fes servir <a href="https://qrcode-ai.com/ca-ES/lector-codis-barres/app">l’app que llegeix codis de barres</a>.</p>
+
+<h2 id="address">Comprova l’adreça abans d’obrir-la</h2>
+<p>Busca el nom del lloc web, entre <code>https://</code> i la barra següent. A <code>https://qrcode-ai.com/qr-code-scanner</code>, el lloc web és <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>No coneixes el lloc web.</strong> No obris l’enllaç, sobretot si la imatge te l’ha enviada un desconegut.</li>
+<li><strong>L’adreça és molt curta.</strong> Sovint porta a un altre lloc web. Pregunta a qui te l’ha enviada quin és.</li>
+<li><strong>El codi és d’una xarxa wifi.</strong> Conté el nom i la contrasenya en text normal, que tothom pot llegir. Comparteix aquesta imatge només amb els teus convidats.</li>
+</ul>
+
+<h2 id="nothing">El lector no troba cap codi</h2>
+<ul>
+<li><strong>Hi falta un costat o una cantonada.</strong> Torna a fer la captura, amb tot el codi a la pantalla.</li>
+<li><strong>La imatge és borrosa.</strong> Demana la foto original o fes-ne una de més nítida.</li>
+<li><strong>Hi ha alguna cosa que tapa el codi.</strong> El lector ja no llegeix el codi quan un botó, un adhesiu o un dit tapa un dels tres quadrats grans. Torna a fer la imatge sense res al damunt.</li>
+</ul>
+<p>Encara res? Mira <a href="/ca/codi-qr-no-funciona/">les vuit causes i què has de canviar</a>, amb imatges.</p>
+
+<h2 id="tools">Fes un codi, o llegeix-ne amb les teves eines</h2>
+<ul>
+<li>Fes un codi que obri la teva pàgina: <a href="https://qrcode-ai.com/ca-ES/crear-codi-qr">generador de codis QR</a></li>
+<li>Fes-ne un per a un producte o un prestatge: <a href="https://qrcode-ai.com/ca-ES/generador-codis-barres">generador de codis de barres</a></li>
+<li>Llegeix codis a les eines que fas servir: <a href="https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations">guies per a codis QR</a> i <a href="https://qrcode-ai.com/ca-ES/lector-codis-barres/integrations">guies per a codis de barres</a></li>
+<li>Llegeix fitxers d’imatge des d’un script: <a href="/ca/installar-lector-codis-de-barres/">instal·la el lector</a></li>
+</ul>
+<p>Aquestes pàgines són de <a href="https://qrcode-ai.com/ca-ES">QR Code AI</a>. L’<a href="/ca/escanejar-codi-qr-imatge/">ajuda</a> dona la llista de formats d’imatge i explica els missatges d’error.</p>

@@ -1,0 +1,65 @@
+<h1>Como ler um QR code de uma foto ou de uma captura de ecrã</h1>
+<p class="lead">O QR code está no ecrã do seu próprio telemóvel, por isso não lhe pode apontar a câmara. Não precisa de um segundo telemóvel. Um leitor consegue ler o QR code de uma foto, de uma captura de ecrã ou de uma imagem que lhe enviaram.</p>
+
+<h2 id="steps">Ler a imagem em três passos</h2>
+<ol>
+<li><strong>Mantenha o código inteiro.</strong> Guarde a fotografia, ou faça uma captura de ecrã em que se vejam os quatro lados do código. Não é preciso ampliar nem recortar.</li>
+<li><strong>Abra a imagem num leitor.</strong> Escolha-a no <a href="https://qrcode-ai.com/pt-PT/leitor-qr-code">leitor de QR codes online</a>, no telemóvel ou no computador. A imagem é lida no seu navegador e não é enviada para lado nenhum.</li>
+<li><strong>Leia o endereço Web e depois decida.</strong> O leitor mostra o que está no código. Abrir ou não fica ao seu critério.</li>
+</ol>
+<p>Enviam-lhe códigos com frequência? <a href="https://qrcode-ai.com/pt-PT/leitor-qr-code/app">Uma aplicação para iPhone e Android</a> lê as imagens guardadas no telemóvel, sem ligação à Internet.</p>
+
+<h2 id="phone">Com uma ferramenta que já tem</h2>
+<h3>No iPhone</h3>
+<p>Abra a imagem na aplicação Fotografias e mantenha o dedo sobre o código. Surge um menu para abrir a ligação ou para se ligar à rede Wi-Fi. Se não surgir nenhum menu, utilize o leitor acima.</p>
+<h3>No Android</h3>
+<p>Alguns telemóveis têm a funcionalidade Circundar para Pesquisar. Com o código no ecrã, mantenha premido o botão do ecrã principal ou a barra em baixo e desenhe um círculo à volta do código com o dedo. Também resulta num e-mail, num PDF ou num vídeo. O Android explica <a href="https://www.android.com/intl/pt_pt/articles/how-to-use-circle-to-search/">como usar e ativar o Circundar para Pesquisar</a>.</p>
+<h3>No computador</h3>
+<p>Copie a imagem ou a captura de ecrã, abra <a {{demo}}>a demo do nosso leitor</a> e cole-a com Ctrl+V, ou Comando+V num Mac. No Windows 11, a Ferramenta de Recorte também <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">encontra um QR code numa captura de ecrã</a> (em inglês).</p>
+
+<h2 id="whole">Um código pequeno lê-se, um código cortado não</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>O mesmo cartaz, duas vezes. Ao perto, falta um lado do código e o nosso leitor não encontra nada. Na imagem inteira o código é pequeno, e o nosso leitor lê-o.</p></figcaption>
+</figure>
+<p>Pegámos em 16 das nossas imagens de exemplo com QR codes, mudámos uma coisa de cada vez e voltámos a lê-las. Eis quantas o nosso leitor ainda consegue ler:</p>
+<ul>
+<li><strong>Imagem reduzida até o código ter 50 píxeis de largura:</strong> 15 em 16</li>
+<li><strong>Imagem recortada rente às margens do código:</strong> 16 em 16</li>
+<li><strong>Falta um décimo do código num dos lados:</strong> 0 em 16</li>
+<li><strong>Imagem de pernas para o ar:</strong> 16 em 16</li>
+<li><strong>Imagem com 800 píxeis de largura, guardada com baixa qualidade:</strong> 16 em 16</li>
+</ul>
+<p>Portanto, recortar rente ao código não traz nenhuma vantagem e pode custar-lhe o código. Se faltar um lado, peça a imagem completa. Estes resultados são da versão 0.14.2 do nosso leitor, sem limite de tempo: a ferramenta do seu telemóvel pode dar outros. As <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">imagens e os resultados</a> (em inglês) são públicos.</p>
+
+<h2 id="several">Vários códigos na mesma imagem</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>O nosso leitor lê cinco códigos nesta imagem: um QR code, dois códigos de barras, um Data Matrix e um código Aztec.</p></figcaption>
+</figure>
+<p>Uma encomenda, uma fatura ou uma etiqueta de prateleira podem ter um QR code e um código de barras. O leitor apresenta cada código com o texto exato. Para o número de um produto, <a href="https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras">leia o código de barras online</a> ou utilize <a href="https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/app">a aplicação que lê códigos de barras</a>.</p>
+
+<h2 id="address">Verifique o endereço antes de o abrir</h2>
+<p>Procure o nome do site, entre <code>https://</code> e a barra seguinte. Em <code>https://qrcode-ai.com/qr-code-scanner</code>, o site é <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Não conhece o site.</strong> Não abra a ligação, sobretudo se a imagem lhe foi enviada por um desconhecido.</li>
+<li><strong>O endereço é muito curto.</strong> Muitas vezes leva a outro site. Pergunte a quem lho enviou qual é.</li>
+<li><strong>O código é de uma rede Wi-Fi.</strong> Contém o nome e a palavra-passe em texto simples, que qualquer pessoa pode ler. Partilhe essa imagem apenas com os seus convidados.</li>
+</ul>
+
+<h2 id="nothing">O leitor não encontra nenhum código</h2>
+<ul>
+<li><strong>Falta um lado ou um canto.</strong> Volte a fazer a captura de ecrã, com o código inteiro à vista.</li>
+<li><strong>A imagem está desfocada.</strong> Peça a fotografia original ou tire uma mais nítida.</li>
+<li><strong>Há alguma coisa a tapar o código.</strong> O leitor deixa de ler o código assim que um botão, um autocolante ou um dedo tapa um dos três quadrados grandes. Repita a imagem sem nada à frente.</li>
+</ul>
+<p>Continua sem ler? Veja <a href="/pt-pt/telemovel-nao-le-qr-code/">oito causas e o que mudar</a>, com imagens.</p>
+
+<h2 id="tools">Criar um código ou ler códigos nas suas ferramentas</h2>
+<ul>
+<li>Crie um código que abra a sua página: <a href="https://qrcode-ai.com/pt-PT/criar-qr-code">gerador de QR codes</a></li>
+<li>Crie um para um produto ou uma prateleira: <a href="https://qrcode-ai.com/pt-PT/gerador-c%C3%B3digo-barras">gerador de códigos de barras</a></li>
+<li>Leia códigos nas ferramentas que já usa: <a href="https://qrcode-ai.com/pt-PT/leitor-qr-code/integrations">guias para QR codes</a> e <a href="https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/integrations">guias para códigos de barras</a></li>
+<li>Leia ficheiros de imagem a partir de um script: <a href="/pt-pt/instalar-leitor-qr-code/">instale o leitor</a></li>
+</ul>
+<p>Estas páginas são do <a href="https://qrcode-ai.com/pt-PT">QR Code AI</a>. A <a href="/pt-pt/ler-qr-code-de-uma-imagem/">página de ajuda</a> indica os formatos de imagem e explica as mensagens de erro.</p>

@@ -1,0 +1,65 @@
+<h1><span class="whole">QR-code</span> scannen op je eigen telefoon, vanaf een foto of screenshot</h1>
+<p class="lead">De QR-code staat op het scherm van je eigen telefoon, dus je kunt de camera er niet op richten. Een tweede telefoon is niet nodig. Je kunt een QR-code ook scannen vanaf een foto, een screenshot of een afbeelding die iemand je stuurt.</p>
+
+<h2 id="steps">De afbeelding lezen in drie stappen</h2>
+<ol>
+<li><strong>Zorg dat de hele code erop staat.</strong> Bewaar de foto of maak een screenshot waarop je alle vier de kanten van de code ziet. Inzoomen of bijsnijden hoeft niet.</li>
+<li><strong>Open de afbeelding in een scanner.</strong> Kies hem in de <a href="https://qrcode-ai.com/nl-NL/qr-code-scanner">online QR-code scanner</a>, op je telefoon of computer. Je browser leest de afbeelding zelf en uploadt hem niet.</li>
+<li><strong>Lees het webadres en beslis dan pas.</strong> De scanner laat zien wat er in de code staat. Jij kiest of je het opent.</li>
+</ol>
+<p>Krijg je vaak codes toegestuurd? <a href="https://qrcode-ai.com/nl-NL/qr-code-scanner/app">Een app voor iPhone en Android</a> leest de afbeeldingen die op je telefoon staan, ook zonder internet.</p>
+
+<h2 id="phone">Met wat er al op je toestel zit</h2>
+<h3>Op een iPhone</h3>
+<p>Open de afbeelding in Foto’s en houd je vinger op de code. Er verschijnt een menu om de link te openen of verbinding te maken met het wifinetwerk. Zie je geen menu, gebruik dan de scanner hierboven.</p>
+<h3>Op Android</h3>
+<p>Sommige telefoons hebben Circle to Search. Zet de code op je scherm, houd je vinger op de startknop of op de balk onderaan en omcirkel de code. Het werkt ook in een e-mail, een pdf of een video. Android legt uit <a href="https://www.android.com/intl/nl_nl/articles/how-to-use-circle-to-search/">hoe je Circle to Search gebruikt en aanzet</a>.</p>
+<h3>Op een computer</h3>
+<p>Kopieer de afbeelding of de screenshot, open <a {{demo}}>de demo van onze scanner</a> en plak hem met Ctrl+V, of met Command+V op een Mac. In Windows 11 vindt ook het Knipprogramma <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">een QR-code in een screenshot</a> (in het Engels).</p>
+
+<h2 id="whole">Een kleine code lukt wel, een afgesneden code niet</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Twee keer dezelfde poster. Van dichtbij mist de code één kant en vindt onze scanner niets. Op de hele afbeelding is de code klein, en onze scanner leest hem.</p></figcaption>
+</figure>
+<p>We gebruikten 16 van onze voorbeeldafbeeldingen met QR-codes, veranderden steeds één ding en scanden ze opnieuw. Zoveel leest onze scanner er dan nog:</p>
+<ul>
+<li><strong>Afbeelding verkleind tot de code 50 pixels breed is:</strong> 15 van de 16</li>
+<li><strong>Afbeelding precies langs de rand van de code bijgesneden:</strong> 16 van de 16</li>
+<li><strong>Een tiende van de code weg aan één kant:</strong> 0 van de 16</li>
+<li><strong>Afbeelding ondersteboven:</strong> 16 van de 16</li>
+<li><strong>Afbeelding van 800 pixels breed, in lage kwaliteit bewaard:</strong> 16 van de 16</li>
+</ul>
+<p>Strak bijsnijden levert dus niets op en kan je de code kosten. Mist er een kant, vraag dan om de hele afbeelding. Deze uitkomsten komen van versie 0.14.2 van onze scanner, zonder tijdslimiet: de functie op je telefoon kan iets anders geven. De <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">afbeeldingen en de uitkomsten</a> (in het Engels) zijn openbaar.</p>
+
+<h2 id="several">Meerdere codes in één afbeelding</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Onze scanner leest vijf codes op deze afbeelding: een QR-code, twee barcodes, een Data Matrix en een Aztec-code.</p></figcaption>
+</figure>
+<p>Op een pakket, een kassabon of een schapetiket kunnen een QR-code en een barcode staan. De scanner toont elke code met de precieze tekst. Zoek je het nummer van een product, <a href="https://qrcode-ai.com/nl-NL/barcode-scanner">scan dan de barcode online</a> of gebruik <a href="https://qrcode-ai.com/nl-NL/barcode-scanner/app">de app die barcodes leest</a>.</p>
+
+<h2 id="address">Bekijk het adres voordat je het opent</h2>
+<p>Zoek de naam van de site, tussen <code>https://</code> en de volgende schuine streep. In <code>https://qrcode-ai.com/qr-code-scanner</code> is de site <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Je kent de site niet.</strong> Open de link niet, zeker niet als een onbekende je de afbeelding stuurde.</li>
+<li><strong>Het adres is heel kort.</strong> Vaak kom je dan op een andere site uit. Vraag de afzender welke dat is.</li>
+<li><strong>De code is voor een wifinetwerk.</strong> De naam en het wachtwoord staan er gewoon leesbaar in. Deel die afbeelding alleen met je gasten.</li>
+</ul>
+
+<h2 id="nothing">De scanner vindt geen code</h2>
+<ul>
+<li><strong>Er mist een kant of een hoek.</strong> Maak de screenshot opnieuw, met de hele code in beeld.</li>
+<li><strong>De afbeelding is onscherp.</strong> Vraag om de originele foto of maak een scherpere.</li>
+<li><strong>Er zit iets voor de code.</strong> De scanner leest de code niet meer zodra een knop, een sticker of een vinger één van de drie grote vierkanten bedekt. Maak de afbeelding opnieuw zonder iets ervoor.</li>
+</ul>
+<p>Nog steeds niets? Bekijk <a href="/nl/qr-code-werkt-niet/">acht oorzaken en wat je eraan doet</a>, met afbeeldingen.</p>
+
+<h2 id="tools">Een code maken, of codes lezen in je eigen programma’s</h2>
+<ul>
+<li>Maak een code die je pagina opent: <a href="https://qrcode-ai.com/nl-NL/qr-code-maken">QR-code-generator</a></li>
+<li>Maak er een voor een product of een schap: <a href="https://qrcode-ai.com/nl-NL/barcodegenerator">barcodegenerator</a></li>
+<li>Lees codes in de programma’s die je gebruikt: <a href="https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations">handleidingen voor QR-codes</a> en <a href="https://qrcode-ai.com/nl-NL/barcode-scanner/integrations">handleidingen voor barcodes</a></li>
+<li>Lees afbeeldingen vanuit een script: <a href="/nl/qr-code-scanner-installeren/">installeer de scanner</a></li>
+</ul>
+<p>Deze pagina’s zijn van <a href="https://qrcode-ai.com/nl-NL">QR Code AI</a>. De <a href="/nl/hulp-bij-qr-code-scannen/">hulppagina</a> noemt de bestandsformaten en legt de foutmeldingen uit.</p>

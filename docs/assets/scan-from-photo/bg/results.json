@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/bg/concert.jpg",
+ "photograph_sha256": "8130cc3de5dc8389fe3ca22fab2d6216917e148be4ac486ff5da8a7e0c04ea28",
+ "sha256": "424abaa1edefcdedc363cd595cbd5a5fdfc666d38133f636788abb63f3d79fcc",
+ "missing": 0.12,
+ "pixels": 178,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/bg-BG"
+  ]
+ ]
+}

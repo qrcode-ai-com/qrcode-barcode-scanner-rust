@@ -1,0 +1,65 @@
+<h1><span class="whole">QR-kód</span> beolvasása képről, képernyőképről vagy a saját telefon képernyőjéről</h1>
+<p class="lead">A QR-kód a saját telefonja képernyőjén van, ezért a kamerát nem tudja ráirányítani. Nem kell hozzá másik telefon. A QR-kód beolvasása képről is megy: az olvasó magát a képet olvassa, akár fotó, akár képernyőkép, akár valakitől kapott kép.</p>
+
+<h2 id="steps">Olvassa be a kódot a képről három lépésben</h2>
+<ol>
+<li><strong>Maradjon egészben a kód.</strong> Mentse el a fotót, vagy készítsen képernyőképet úgy, hogy a kód mind a négy oldala látsszon. Nem kell nagyítani vagy körbevágni.</li>
+<li><strong>Nyissa meg a képet az olvasóban.</strong> Válassza ki az <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3">online QR-kód-olvasóban</a>, telefonon vagy számítógépen. A képet a böngészője olvassa be, és nem tölti fel sehová.</li>
+<li><strong>Olvassa el a webcímet, aztán döntsön.</strong> Az olvasó megmutatja, mi van a kódban. Ön dönti el, hogy megnyitja-e.</li>
+</ol>
+<p>Gyakran küldenek Önnek kódokat? <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app">Egy iPhone-ra és Androidra készült alkalmazás</a> internetkapcsolat nélkül is beolvassa a telefonon tárolt képeket.</p>
+
+<h2 id="phone">Azzal, ami már megvan Önnek</h2>
+<h3>iPhone-on</h3>
+<p>Nyissa meg a képet a Fotók alkalmazásban, majd tartsa az ujját a kódon. Megjelenik egy menü, ahol megnyithatja a hivatkozást, vagy csatlakozhat a Wi-Fi-hálózathoz. Ha nem jelenik meg menü, használja a második lépésben említett olvasót.</p>
+<h3>Androidon</h3>
+<p>Néhány telefonon van Bekarikázással keresés funkció. Jelenítse meg a kódot a képernyőn, tartsa lenyomva a Kezdőképernyő gombot vagy az alsó sávot, majd karikázza be a kódot az ujjával. E-mailben, PDF-ben és videóban is működik. A Google súgója leírja, <a href="https://support.google.com/websearch/answer/14508957?hl=hu">hogyan kell használni a Bekarikázással keresést</a>, és mit érdemes ellenőrizni, ha nem működik.</p>
+<h3>Számítógépen</h3>
+<p>Másolja ki a képet vagy a képernyőképet, nyissa meg <a {{demo}}>az olvasónk demóját</a>, és illessze be a Ctrl+V, Macen a Command+V billentyűkkel. Windows 11 rendszeren a Képmetsző is <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">megtalálja a QR-kódot egy képernyőképen</a> (angolul).</p>
+
+<h2 id="whole">A kicsi kód nem baj, a levágott igen</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Ugyanaz a plakát, kétszer. A közeli képen hiányzik a kód egyik oldala, és az olvasónk nem talál semmit. A teljes képen kicsi a kód, és az olvasónk beolvassa.</p></figcaption>
+</figure>
+<p>Fogtunk 16 QR-kódos mintaképet a sajátjaink közül, mindig egyetlen dolgot változtattunk rajtuk, és újra beolvastuk őket. Ennyit olvas be belőlük továbbra is az olvasónk:</p>
+<ul>
+<li><strong>Lekicsinyített kép, amelyen a kód 50 képpont széles:</strong> 16-ból 15</li>
+<li><strong>Pontosan a kód szélénél körbevágott kép:</strong> 16-ból 16</li>
+<li><strong>A kód egytizede hiányzik az egyik oldalon:</strong> 16-ból 0</li>
+<li><strong>Fejjel lefelé fordított kép:</strong> 16-ból 16</li>
+<li><strong>800 képpont széles, gyenge minőségben mentett kép:</strong> 16-ból 16</li>
+</ul>
+<p>A szoros körbevágással tehát semmit sem nyer, a kódot viszont elveszítheti. Ha hiányzik az egyik oldal, kérje el a teljes képet. Az eredmények az olvasónk 0.14.2-es verziójával, időkorlát nélkül születtek: a telefonján lévő eszköz más eredményt is adhat. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">A képek és az eredményeik</a> nyilvánosak (angolul).</p>
+
+<h2 id="several">Több kód egy képen</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Az olvasónk öt kódot olvas ki ebből a képből: egy QR-kódot, két vonalkódot, egy Data Matrix és egy Aztec-kódot.</p></figcaption>
+</figure>
+<p>Csomagon, nyugtán vagy polccímkén QR-kód és vonalkód is lehet. Az olvasó minden kódot felsorol a pontos szövegével. Ha egy termék száma kell, <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3">olvassa be a vonalkódot online</a>, vagy használja <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app">a vonalkódolvasó alkalmazást</a>.</p>
+
+<h2 id="address">Nézze meg a címet, mielőtt megnyitja</h2>
+<p>Keresse meg a webhely nevét: a <code>https://</code> és a következő perjel között áll. A <code>https://qrcode-ai.com/qr-code-scanner</code> címben a webhely a <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Nem ismeri a webhelyet.</strong> Ne nyissa meg a hivatkozást, főleg ha a képet egy ismeretlen küldte.</li>
+<li><strong>Nagyon rövid a cím.</strong> Az ilyen cím gyakran egy másik webhelyre visz. Kérdezze meg a feladót, hogy melyikre.</li>
+<li><strong>A kód egy Wi-Fi-hálózaté.</strong> A hálózat neve és jelszava sima szövegként van benne. Ezt a képet csak a vendégeinek küldje el.</li>
+</ul>
+
+<h2 id="nothing">Az olvasó nem talál kódot</h2>
+<ul>
+<li><strong>Hiányzik egy oldal vagy egy sarok.</strong> Készítse el újra a képernyőképet úgy, hogy a teljes kód látsszon.</li>
+<li><strong>Elmosódott a kép.</strong> Kérje el az eredeti fotót, vagy készítsen élesebbet.</li>
+<li><strong>Valami eltakarja a kódot.</strong> Az olvasó nem tudja beolvasni a kódot, ha egy gomb, egy matrica vagy egy ujj eltakarja a három nagy négyzet egyikét. Készítsen képet nélküle.</li>
+</ul>
+<p>Még mindig semmi? Nézze meg a <a href="/hu/nem-olvassa-be-a-qr-kodot/">nyolc okot, és hogy min változtasson</a>, képekkel.</p>
+
+<h2 id="tools">Készítsen kódot, vagy olvasson kódokat a saját eszközeivel</h2>
+<ul>
+<li>Készítsen kódot, amely az oldalát nyitja meg: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor">QR-kód-készítő</a></li>
+<li>Készítsen kódot termékre vagy polcra: <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor">vonalkódkészítő</a></li>
+<li>Olvasson kódokat a megszokott eszközeivel: <a href="https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations">útmutatók QR-kódokhoz</a> és <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations">útmutatók vonalkódokhoz</a></li>
+<li>Olvasson be képfájlokat szkriptből: <a href="/hu/qr-kod-olvaso-telepitese/">telepítse az olvasót</a></li>
+</ul>
+<p>Ezek az oldalak a <a href="https://qrcode-ai.com/hu-HU">QR Code AI</a> részei. A <a href="/hu/qr-kod-beolvasas-segitseg/">súgó</a> felsorolja a képformátumokat, és elmagyarázza a hibaüzeneteket.</p>

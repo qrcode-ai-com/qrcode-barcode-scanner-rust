@@ -31,10 +31,10 @@ bahasa Melayu menerangkan pilihannya: <a href="https://qrcode-ai.com/ms-MY/pengi
 QR daripada baris arahan</a> dan <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/cli">membaca kod bar
 daripada baris arahan</a>.</p>
 
-<h3 id="first-scan">Uji pemasangan pada satu foto</h3>
-<p>Foto yang anda muat turun menunjukkan bungkusan dengan dua kod pada labelnya. Hujung arahan itu, dengan
-<code>jq</code>, hanya menyimpan format dan teks setiap kod.</p>
-<pre tabindex="0" aria-label="Arahan yang membaca foto bungkusan dan hasilnya"><code>curl -fLO {{parcel.original}}
+<h3 id="first-scan">Uji pemasangan pada satu gambar contoh</h3>
+<p>Gambar yang anda muat turun menunjukkan bungkusan dengan dua kod pada labelnya. Hujung arahan itu, dengan
+<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, hanya menyimpan format dan teks setiap kod.</p>
+<pre tabindex="0" aria-label="Arahan yang membaca gambar bungkusan dan hasilnya"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -42,7 +42,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Foto yang dimuat turun oleh arahan pertama.</p>
+<p>Gambar yang dimuat turun oleh arahan pertama.</p>
 </figcaption>
 </figure>
 
@@ -122,13 +122,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Cuba sebelum memasang</h2>
 <ul>
 <li>Dalam pelayar: <a {{demo}}>demo enjin pembaca</a>{{demo.note}} dan kodnya yang dibuka di
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
 (dalam bahasa Inggeris)</li>
 <li>Dalam buku nota:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> atau
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (dalam bahasa Inggeris)</li>
 <li>Pada halaman siap guna:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (dalam bahasa
@@ -152,7 +152,7 @@ QR</a> dan <a href="https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations">
 <li><strong>Termux tidak menjumpai pakej:</strong> jalankan <code>pkg install tur-repo</code> dahulu.</li>
 <li><strong>Go atau PHP tidak menjumpai <code>qrscan</code>:</strong> pasang salah satu
 <a href="#command-line">pakej baris arahan</a>.</li>
-<li><strong>Tiada kod ditemukan:</strong> cuba foto bungkusan di atas, kemudian baca
+<li><strong>Tiada kod ditemukan:</strong> cuba gambar bungkusan di atas, kemudian baca
 <a href="/ms/imbas-kod-qr-daripada-gambar/#scan-tips">petua mengimbas</a>.</li>
 </ul>
 <p>Untuk perkara lain, <a href="/ms/imbas-kod-qr-daripada-gambar/#issues">tanya soalan atau laporkan
