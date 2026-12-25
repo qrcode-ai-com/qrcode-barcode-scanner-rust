@@ -26,6 +26,9 @@ on:
       - crates/qrcode-ai-scanner/**
       - crates/qrcode-ai-scanner-cli/**
       - distribution/cli/**
+      # The archives copy this guide as it is, and ci.yml checks its words. Every
+      # push to main still builds and inspects them with it.
+      - "!distribution/cli/README.md"
       - scripts/cli-release.py
       - scripts/packed-cli-consumer.py
       - scripts/consumer_truth.py
