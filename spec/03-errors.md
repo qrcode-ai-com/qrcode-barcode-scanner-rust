@@ -76,6 +76,10 @@ zero-width or tag character, and U+FFFD when the data encodes it, all as
 `unknown`) is a bare U+FFFD. The mode computes no score and never prints a
 colour. Without a detection stdout is empty, and stderr says so.
 
+The JSON of `qrscan` escapes the same control, separator, bidi, zero-width and
+tag characters, in JSON's own way (`\u009b`): a JSON reader gives the exact text
+back.
+
 ## Consumer guidance
 
 Browser initialization happens before a scan and has a separate additive JS
