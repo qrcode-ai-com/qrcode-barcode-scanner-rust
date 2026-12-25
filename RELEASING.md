@@ -2614,9 +2614,13 @@ Chainguard's public image carries no Node.js version tag, only `latest` and
 `latest-dev`, so the base is pinned as a digest of `latest`: a new base is a
 new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `BASE` in `scripts/stage-http-satellite.py` and `NODE_IMAGE` in
-`scripts/http-service-release.py` together. Services 0.1.9 and 0.1.8 are built on the index
+`scripts/http-service-release.py` together. The recipe names the index
+`sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52`,
+`latest` on 25 December 2026, with Node.js 26.15.1 and npm 12.2.3-r6, which repairs
+CVE-2026-144684: the next service carries it. Services 0.1.9 and 0.1.8 are built on
 `sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe`,
-`latest` on 23 December 2026, with Node.js 26.15.1; the image 0.1.7 was built on
+`latest` on 23 December 2026, with Node.js 26.15.1 and the npm before that repair, which
+the running service never starts; the image 0.1.7 was built on
 `sha256:cea8f53ea13b69521f845cf988e06b21c7b29ec7873e4d130706b6541c18b094`,
 `latest` on 21 December 2026, with Node.js 26.15.1; the image 0.1.6 was built on
 `sha256:f8c19753a1819a5bc20ba1a41ae7ff16f32b9f0a4ece8cce1f14529a4b20a100`,

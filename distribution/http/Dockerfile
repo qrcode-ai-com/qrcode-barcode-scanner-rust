@@ -5,7 +5,7 @@
 # Node.js 26, npm and a busybox shell, and no package manager. Its multi-platform index is pinned by
 # digest. npm reaches the registry while the image is built; the running service needs no network
 # and writes no file.
-FROM cgr.dev/chainguard/node:latest@sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe
+FROM cgr.dev/chainguard/node:latest@sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52
 
 ARG SOURCE_REVISION=""
 LABEL org.opencontainers.image.title="QR Code & Barcode Scanner HTTP service" \

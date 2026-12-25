@@ -38,7 +38,7 @@ FIXTURE = "fixtures/symbology/mixed-code128-qr.png"
 ENGINE = "0.14.2"
 ENGINE_PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner"
 NATIVES = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "linux-x64-musl", "win32-x64-msvc")
-BASE = "cgr.dev/chainguard/node:latest@sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe"
+BASE = "cgr.dev/chainguard/node:latest@sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52"
 # THIRD-PARTY.md and LICENSE-APACHE-2.0 are crates/qrcode-ai-scanner/<name>, and NOTICE is the GS1
 # notice crates/qrcode-ai-gs1/NOTICE, at tag v0.14.2 (commit d835ee1), the engine the image runs.
 # The three files are byte-equal to their copies at tag v0.14.0.
