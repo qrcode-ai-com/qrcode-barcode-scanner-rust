@@ -24,7 +24,7 @@ Imbas kod QR dan kod bar pada komputer anda sendiri atau di dalam program anda, 
 
 [![Versi](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Versi&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Lesen MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Lesen)](../../LICENSING.md)
 
-[Mula pantas](#mula-pantas) · [Contoh](#contoh-pada-gambar-sebenar) · [Pemasangan](#pemasangan) · [Kamera](#imbas-dengan-kamera) · [Format](#format-yang-disokong) · [Ralat](#ralat-biasa) · [Soalan](#soalan-lazim)
+[Mula pantas](#mula-pantas) · [Contoh](#contoh-pada-gambar) · [Pemasangan](#pemasangan) · [Kamera](#imbas-dengan-kamera) · [Format](#format-yang-disokong) · [Ralat](#ralat-biasa) · [Soalan](#soalan-lazim)
 
 ## Kegunaannya
 
@@ -60,7 +60,7 @@ Di sini [`jq`](https://jqlang.org) memilih dua medan daripada laporan. Tanpanya,
 
 Mahu mencuba tanpa memasang apa-apa? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ms/) ini membaca imej anda terus dalam pelayar dengan enjin yang sama.
 
-## Contoh pada gambar sebenar
+## Contoh pada gambar
 
 <table>
   <tr>

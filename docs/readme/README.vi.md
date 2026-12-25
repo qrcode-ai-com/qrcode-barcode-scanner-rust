@@ -24,7 +24,7 @@ Quét mã QR và mã vạch ngay trên máy tính hoặc trong chương trình c
 
 [![Phiên bản](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Phi%C3%AAn%20b%E1%BA%A3n&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![Giấy phép MIT](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Gi%E1%BA%A5y%20ph%C3%A9p)](../../LICENSING.md)
 
-[Bắt đầu nhanh](#bắt-đầu-nhanh) · [Ví dụ](#ví-dụ-qua-ảnh-chụp) · [Cài đặt](#cài-đặt) · [Camera](#quét-mã-bằng-camera) · [Định dạng](#các-định-dạng-đọc-được) · [Lỗi](#lỗi-thường-gặp) · [Câu hỏi](#câu-hỏi-thường-gặp)
+[Bắt đầu nhanh](#bắt-đầu-nhanh) · [Ví dụ](#ví-dụ-qua-hình-ảnh) · [Cài đặt](#cài-đặt) · [Camera](#quét-mã-bằng-camera) · [Định dạng](#các-định-dạng-đọc-được) · [Lỗi](#lỗi-thường-gặp) · [Câu hỏi](#câu-hỏi-thường-gặp)
 
 ## Dùng để làm gì
 
@@ -60,7 +60,7 @@ Chỉ một lần quét đã cho cả hai mã, gồm liên kết trong mã QR v�
 
 Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/vi/) này đọc ảnh của bạn ngay trong trình duyệt, với cùng bộ giải mã đó.
 
-## Ví dụ qua ảnh chụp
+## Ví dụ qua hình ảnh
 
 <table>
   <tr>
