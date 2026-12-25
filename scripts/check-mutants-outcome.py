@@ -849,12 +849,12 @@ def self_test() -> int:
             core = "crates/qrcode-ai-scanner/src"
             black = "Binarized<'a>::black"
             excluded = [
-                f"{core}/lib.rs:70:9: replace fuzzing::classify_text with ()",
+                f"{core}/lib.rs:71:9: replace fuzzing::classify_text with ()",
                 f"{core}/rescue/mod.rs:474:9: replace fuzz_api::parse_bitstream with ()",
                 f"{core}/rescue/mod.rs:489:32: replace + with * in fuzz_api::parse_bitstream",
                 f"{core}/rescue/mod.rs:494:38: replace == with != in fuzz_api::parse_bitstream",
                 f"{core}/rescue/mod.rs:499:45: replace % with / in fuzz_api::parse_bitstream",
-                f"{core}/lib.rs:86:17: delete ! in fuzzing::correct_block",
+                f"{core}/lib.rs:87:17: delete ! in fuzzing::correct_block",
                 f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with Some(true)",
                 f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with Some(false)",
