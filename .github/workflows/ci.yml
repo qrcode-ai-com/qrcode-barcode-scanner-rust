@@ -37,11 +37,14 @@ jobs:
   # their own workflows. Such a pull request skips test, msrv, wasm-shape, the
   # Node and WASM smokes with their consumers and browser legs, corpus and
   # deny; lint (publish guards, fmt, clippy) and packaging (README, licence,
-  # recipe and pin checks) always run. Every push to main runs everything.
+  # recipe and pin checks) always run. A pull request that changes no Rust
+  # source, fixture or specification also leaves out the macOS row of test (the
+  # second answer, `macos`). Every push to main runs everything.
   scope:
     runs-on: ubuntu-24.04
     outputs:
       engine: ${{ steps.decide.outputs.engine }}
+      macos: ${{ steps.decide.outputs.macos }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,7 +59,7 @@ jobs:
             # is the base branch, so this diff is exactly the change.
             python3 scripts/ci-scope.py --git HEAD^1 HEAD
           else
-            echo engine=true | tee -a "$GITHUB_OUTPUT"
+            printf '%s\n' engine=true macos=true | tee -a "$GITHUB_OUTPUT"
           fi
 
   lint:
@@ -112,6 +115,9 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-24.04, macos-latest, windows-latest]
+        # Only the answer `false` leaves macOS out: no answer runs it.
+        exclude:
+          - os: ${{ needs.scope.outputs.macos == 'false' && 'macos-latest' || 'none' }}
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

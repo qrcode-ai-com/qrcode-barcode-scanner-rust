@@ -286,8 +286,8 @@ gh workflow run crates-publish.yml --ref "$(git branch --show-current)"
 gh workflow run npm-publish.yml --ref "$(git branch --show-current)"
 ```
 
-`cli-archives.yml` (§ CLI archives) runs on pull requests that touch its
-inputs and on every push to main, never on a push to a release branch. On the
+`cli-archives.yml` (§ CLI archives) runs on pull requests and on pushes to
+main that touch its inputs, never on a push to a release branch. On the
 tag it attaches only what a run of that tag built and qualified, and a tag
 never moves: a defect of the tagged commit that first shows on the tag keeps
 the CLI archives off this version (§ 6). So, for the CLI, the owner's step

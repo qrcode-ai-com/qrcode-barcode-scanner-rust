@@ -60,10 +60,13 @@ on:
       - scripts/ios-simulator-drive.py
       - scripts/pubdev-resolution.py
       - distribution/acceptance/**
+      # No job reads these two guides.
+      - "!distribution/acceptance/README.md"
       - scripts/packed-cli-consumer.py
       - fixtures/consumer-truth.json
       - fixtures/symbology/mixed-code128-qr.png
       - tests/consumers/jitpack-android/**
+      - "!tests/consumers/jitpack-android/README.md"
 
 permissions:
   contents: read

@@ -55,51 +55,118 @@ jobs:
           test -f test/fixtures/mixed-code128-qr.png
           npm test
 
+  # One job per runner, the three profiles one after the other: a job per profile asked for six
+  # macOS machines, for scans of a few seconds.
   scan:
-    name: Scan · ${{ matrix.runner }} · ${{ matrix.profile }}
+    name: Scan · ${{ matrix.runner }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
         runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-latest, macos-15-intel, windows-2025]
-        profile: [fast, frame, full]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Scan the mixed fixture
-        id: mixed
+      - name: Scan the mixed fixture · fast
+        id: mixed-fast
         uses: ./integrations/github-action
         with:
           files: fixtures/symbology/mixed-code128-qr.png
           expected: |
             https://qrc-ai.com/76xMa
             STOCK-4827
-          profile: ${{ matrix.profile }}
-      - name: A payload that is not in the image
-        id: mismatch
+          profile: fast
+      - name: A payload that is not in the image · fast
+        id: mismatch-fast
         continue-on-error: true
         uses: ./integrations/github-action
         with:
           files: fixtures/symbology/mixed-code128-qr.png
           expected: STOCK-0000
-          profile: ${{ matrix.profile }}
-      - name: A file that is not an image
-        id: unreadable
+          profile: fast
+      - name: A file that is not an image · fast
+        id: unreadable-fast
         continue-on-error: true
         uses: ./integrations/github-action
         with:
           files: integrations/github-action/README.md
-          profile: ${{ matrix.profile }}
-      - name: Judge the three results
+          profile: fast
+      - name: Judge the three results · fast
         env:
-          MIXED_RESULT: ${{ steps.mixed.outputs.result }}
-          MIXED_REPORT: ${{ steps.mixed.outputs.report }}
-          MISMATCH_OUTCOME: ${{ steps.mismatch.outcome }}
-          MISMATCH_RESULT: ${{ steps.mismatch.outputs.result }}
-          UNREADABLE_OUTCOME: ${{ steps.unreadable.outcome }}
-          UNREADABLE_RESULT: ${{ steps.unreadable.outputs.result }}
+          MIXED_RESULT: ${{ steps.mixed-fast.outputs.result }}
+          MIXED_REPORT: ${{ steps.mixed-fast.outputs.report }}
+          MISMATCH_OUTCOME: ${{ steps.mismatch-fast.outcome }}
+          MISMATCH_RESULT: ${{ steps.mismatch-fast.outputs.result }}
+          UNREADABLE_OUTCOME: ${{ steps.unreadable-fast.outcome }}
+          UNREADABLE_RESULT: ${{ steps.unreadable-fast.outputs.result }}
+        run: node integrations/github-action/test/judge-ci.mjs
+      - name: Scan the mixed fixture · frame
+        id: mixed-frame
+        uses: ./integrations/github-action
+        with:
+          files: fixtures/symbology/mixed-code128-qr.png
+          expected: |
+            https://qrc-ai.com/76xMa
+            STOCK-4827
+          profile: frame
+      - name: A payload that is not in the image · frame
+        id: mismatch-frame
+        continue-on-error: true
+        uses: ./integrations/github-action
+        with:
+          files: fixtures/symbology/mixed-code128-qr.png
+          expected: STOCK-0000
+          profile: frame
+      - name: A file that is not an image · frame
+        id: unreadable-frame
+        continue-on-error: true
+        uses: ./integrations/github-action
+        with:
+          files: integrations/github-action/README.md
+          profile: frame
+      - name: Judge the three results · frame
+        env:
+          MIXED_RESULT: ${{ steps.mixed-frame.outputs.result }}
+          MIXED_REPORT: ${{ steps.mixed-frame.outputs.report }}
+          MISMATCH_OUTCOME: ${{ steps.mismatch-frame.outcome }}
+          MISMATCH_RESULT: ${{ steps.mismatch-frame.outputs.result }}
+          UNREADABLE_OUTCOME: ${{ steps.unreadable-frame.outcome }}
+          UNREADABLE_RESULT: ${{ steps.unreadable-frame.outputs.result }}
+        run: node integrations/github-action/test/judge-ci.mjs
+      - name: Scan the mixed fixture · full
+        id: mixed-full
+        uses: ./integrations/github-action
+        with:
+          files: fixtures/symbology/mixed-code128-qr.png
+          expected: |
+            https://qrc-ai.com/76xMa
+            STOCK-4827
+          profile: full
+      - name: A payload that is not in the image · full
+        id: mismatch-full
+        continue-on-error: true
+        uses: ./integrations/github-action
+        with:
+          files: fixtures/symbology/mixed-code128-qr.png
+          expected: STOCK-0000
+          profile: full
+      - name: A file that is not an image · full
+        id: unreadable-full
+        continue-on-error: true
+        uses: ./integrations/github-action
+        with:
+          files: integrations/github-action/README.md
+          profile: full
+      - name: Judge the three results · full
+        env:
+          MIXED_RESULT: ${{ steps.mixed-full.outputs.result }}
+          MIXED_REPORT: ${{ steps.mixed-full.outputs.report }}
+          MISMATCH_OUTCOME: ${{ steps.mismatch-full.outcome }}
+          MISMATCH_RESULT: ${{ steps.mismatch-full.outputs.result }}
+          UNREADABLE_OUTCOME: ${{ steps.unreadable-full.outcome }}
+          UNREADABLE_RESULT: ${{ steps.unreadable-full.outputs.result }}
         run: node integrations/github-action/test/judge-ci.mjs
       # The action writes only under RUNNER_TEMP: the checkout is left as it was.
       - name: Nothing was written into the checkout

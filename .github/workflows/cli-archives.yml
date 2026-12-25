@@ -36,8 +36,31 @@ on:
       - LICENSE
       - LICENSING.md
       - deny.toml
+      - .gitattributes
+  # On main, the same paths: a push that changes none of them would build the archives the run
+  # before it judged, on four macOS machines. GitHub applies no path filter to a tag, so a v* tag
+  # always runs, whatever it changes.
   push:
     branches: [main]
+    paths:
+      - .github/workflows/cli-archives.yml
+      - Cargo.toml
+      - Cargo.lock
+      - crates/qrcode-ai-gs1/**
+      - crates/qrcode-ai-scanner/**
+      - crates/qrcode-ai-scanner-cli/**
+      - distribution/cli/**
+      - scripts/cli-release.py
+      - scripts/packed-cli-consumer.py
+      - scripts/consumer_truth.py
+      - scripts/native-floor.py
+      - scripts/package-inspect.py
+      - fixtures/**
+      - spec/scan-report.schema.json
+      - LICENSE
+      - LICENSING.md
+      - deny.toml
+      - .gitattributes
     tags: ["v*"]
   workflow_dispatch:
     inputs:

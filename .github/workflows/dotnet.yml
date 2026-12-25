@@ -28,8 +28,6 @@ on:
       - crates/qrcode-ai-scanner/THIRD-PARTY.md
       - crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE
       - scripts/dotnet-release.py
-      - scripts/test-dotnet-release.py
-      - scripts/check-publish-guards.py
       - scripts/native-floor.py
       - crates/qrcode-ai-scanner-uniffi/**
       - scripts/destination-acceptance.py

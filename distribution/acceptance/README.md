@@ -506,8 +506,9 @@ checks its SHA-256, `assert_mixed(report, profile)` fails on any departure from 
 codes, an uncut scan, no panic, the engine version and a score in every profile but `frame`, and
 `write_acceptance_reports(scan)` writes the three reports when `QRSCAN_ACCEPTANCE_DIR` is set.
 
-The workflow [`integration-python-hosts.yml`](../../.github/workflows/integration-python-hosts.yml)
-runs the harness's self-test and the harness itself on the public wheel, on Linux and macOS.
+The workflow [`integration-python-kit.yml`](../../.github/workflows/integration-python-kit.yml)
+runs the harness's self-test and the harness itself on the public wheel, on Linux and macOS, when a
+file they read changes.
 
 ## What is covered today
 
