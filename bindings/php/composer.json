@@ -15,7 +15,9 @@
         "code128",
         "ean13",
         "pdf417",
-        "data matrix"
+        "data matrix",
+        "gs1",
+        "gs1 digital link"
     ],
     "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/php",
     "authors": [

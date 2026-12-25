@@ -22,7 +22,8 @@ license = "MIT AND Apache-2.0"
 license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE", "THIRD-PARTY.md"]
 keywords = [
   "qrcode", "qr code", "barcode", "scanner", "reader", "decoder",
-  "data matrix", "pdf417", "aztec", "ean", "upc", "code128", "gs1", "opencv", "pillow",
+  "data matrix", "pdf417", "aztec", "ean", "upc", "code128", "gs1", "gs1 digital link",
+  "opencv", "pillow",
 ]
 classifiers = [
   "Intended Audience :: Developers",
