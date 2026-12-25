@@ -179,7 +179,7 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   `true` exactly when the deadline prevented a planned unit (spec/02 §
   Budget semantics); a judgment it interrupts is `score: null`. Bounded
   checks with no budget (grid re-derivations, the re-read, the end-of-walk
-  pass, the confirmation decodes, the second lines of a UPC/EAN read) never
+  pass, the confirmation decodes, the second lines of a linear read) never
   set it. A test that asserts a score
   runs unbounded, or asserts "absent with the flag set, or the unbounded
   value".
@@ -193,9 +193,10 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   whichever decoder reads it; a QR Code content whose every measured
   correction margin is negative (past the Annex B reserve, or an rqrr
   decode of a grid the scanner cannot error-correct, at any version), an
-  invention-prone read no independent read confirmed, and a UPC/EAN read
-  whose digits read on no second scan line, are not published
-  (07-pipeline § Acceptance). The margin rule covers measured
+  invention-prone read no independent read confirmed, and a linear read
+  that needs a second scan line and whose content reads on none, are not
+  published (07-pipeline § Acceptance, whose rule 3 names the symbologies:
+  a longer Code 39 or Code 93 needs none). The margin rule covers measured
   reads only: Micro QR, rMQR and other QR Code reads no parse measured are
   published as read, and a correction inside the reserve can still be
   wrong — never
