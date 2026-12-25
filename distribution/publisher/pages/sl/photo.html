@@ -3,9 +3,9 @@
 
 <h2 id="steps">Preberite kodo s slike v treh korakih</h2>
 <ol>
-<li><strong>Ohranite celo kodo.</strong> Shranite fotografijo ali naredite posnetek zaslona, na katerem so vidne vse štiri stranice kode. Povečevanje in obrezovanje nista potrebna.</li>
+<li><strong>Vidna mora biti cela koda.</strong> Shranite fotografijo ali naredite posnetek zaslona, na katerem so vidne vse štiri stranice kode. Povečevanje in obrezovanje nista potrebna.</li>
 <li><strong>Odprite sliko v bralniku.</strong> Izberite jo v <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod">spletnem bralniku QR kode</a>, na telefonu ali računalniku. Sliko prebere vaš brskalnik in je nikamor ne pošlje.</li>
-<li><strong>Preberite naslov, nato se odločite.</strong> Bralnik pokaže, kaj je v kodi. Sami izberete, ali boste to odprli.</li>
+<li><strong>Preberite spletni naslov, nato se odločite.</strong> Bralnik pokaže, kaj je v kodi. Sami izberete, ali boste to odprli.</li>
 </ol>
 <p>Vam pogosto pošiljajo kode? <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app">Aplikacija za iPhone in Android</a> bere slike, shranjene v telefonu, tudi brez internetne povezave.</p>
 
@@ -30,7 +30,7 @@
 <li><strong>Fotografija, obrnjena na glavo:</strong> 16 od 16</li>
 <li><strong>Fotografija, široka 800 slikovnih pik in shranjena v slabi kakovosti:</strong> 16 od 16</li>
 </ul>
-<p>Tesno obrezovanje torej ne prinese ničesar, lahko pa vas stane kode. Če ena stranica manjka, prosite za celo sliko. To so rezultati različice 0.14.2 našega bralnika brez časovne omejitve: orodje v vašem telefonu lahko da drugačne. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Fotografije in rezultati</a> so na voljo vsem (v angleščini).</p>
+<p>Tesno obrezovanje torej ne prinese ničesar, zaradi njega pa koda morda ne bo več berljiva. Če ena stranica manjka, prosite za celo sliko. To so rezultati različice 0.14.2 našega bralnika brez časovne omejitve: orodje v vašem telefonu lahko da drugačne. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Fotografije in rezultati</a> so na voljo vsem (v angleščini).</p>
 
 <h2 id="several">Več kod na eni sliki</h2>
 <figure class="sample">
@@ -39,11 +39,11 @@
 </figure>
 <p>Na paketu, računu ali etiketi na polici sta lahko QR koda in črtna koda. Bralnik izpiše vsako kodo z njenim natančnim besedilom. Če potrebujete številko izdelka, <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod">skenirajte črtno kodo na spletu</a> ali uporabite <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app">aplikacijo, ki bere črtne kode</a>.</p>
 
-<h2 id="address">Preverite naslov, preden ga odprete</h2>
+<h2 id="address">Preverite spletni naslov, preden ga odprete</h2>
 <p>Poiščite ime spletnega mesta: stoji med <code>https://</code> in naslednjo poševnico. V naslovu <code>https://qrcode-ai.com/qr-code-scanner</code> je to <code>qrcode-ai.com</code>.</p>
 <ul>
 <li><strong>Spletnega mesta ne poznate.</strong> Povezave ne odpirajte, še posebej če vam je sliko poslal neznanec.</li>
-<li><strong>Naslov je zelo kratek.</strong> Tak naslov pogosto vodi na drugo spletno mesto. Vprašajte pošiljatelja, na katero.</li>
+<li><strong>Spletni naslov je zelo kratek.</strong> Tak naslov pogosto vodi na drugo spletno mesto. Vprašajte pošiljatelja, na katero.</li>
 <li><strong>Koda je za omrežje Wi-Fi.</strong> V njej sta ime omrežja in geslo zapisana kot navadno besedilo. To sliko delite samo s svojimi gosti.</li>
 </ul>
 
@@ -51,7 +51,7 @@
 <ul>
 <li><strong>Manjka stranica ali vogal.</strong> Znova naredite posnetek zaslona, s celo kodo na zaslonu.</li>
 <li><strong>Slika je nejasna.</strong> Prosite za izvirno fotografijo ali posnemite ostrejšo.</li>
-<li><strong>Nekaj zakriva kodo.</strong> Dovolj je gumb, nalepka ali prst na enem od treh velikih kvadratov. Naredite sliko brez tega.</li>
+<li><strong>Nekaj zakriva kodo.</strong> Že gumb, nalepka ali prst na enem od treh velikih kvadratov prepreči branje. Naredite sliko brez tega.</li>
 </ul>
 <p>Še vedno nič? Oglejte si <a href="/sl/qr-koda-ne-deluje/">osem vzrokov in kaj spremeniti</a>, s fotografijami.</p>
 
@@ -60,6 +60,6 @@
 <li>Ustvarite kodo, ki odpre vašo stran: <a href="https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo">generator QR kod</a></li>
 <li>Ustvarite kodo za izdelek ali polico: <a href="https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod">generator črtnih kod</a></li>
 <li>Berite kode v orodjih, ki jih uporabljate: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations">vodniki za QR kode</a> in <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations">vodniki za črtne kode</a></li>
-<li>Berite slikovne datoteke iz skripta: <a href="/sl/namestitev-citalca-crtnih-kod/">namestite bralnik</a></li>
+<li>Berite slikovne datoteke s skripto: <a href="/sl/namestitev-citalca-crtnih-kod/">namestite bralnik</a></li>
 </ul>
-<p>Te strani so del spletnega mesta <a href="https://qrcode-ai.com/sl-SI">QR Code AI</a>. <a href="/sl/skeniranje-qr-kode-s-slike/">Stran s pomočjo</a> navaja oblike slik in pojasnjuje sporočila o napakah.</p>
+<p>Te strani so del spletnega mesta <a href="https://qrcode-ai.com/sl-SI">QR Code AI</a>. <a href="/sl/skeniranje-qr-kode-s-slike/">Stran s pomočjo</a> navaja oblike zapisa slik in pojasnjuje sporočila o napakah.</p>
