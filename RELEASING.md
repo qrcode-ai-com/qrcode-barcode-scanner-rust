@@ -1042,7 +1042,8 @@ dispatches and the tag) judges the set from its bytes before any upload:
   read-only root and every capability dropped. SHA256SUMS is checked by two
   hash implementations, the OS tool extracts, every case runs in a scrubbed
   environment, every report of the shared truth set must carry
-  `trace.engine_panics` 0, and a panic must unwind (exit 101, never an abort);
+  `trace.engine_panics` 0, and a panic must unwind (an answer that cannot be
+  written unwinds to exit 2, never an abort);
 - qualified (`cli-release.py qualify`): the thirteen receipts agree on one set and
   one identities digest, and the job exports the SHA256SUMS sha256 every
   consumer judged.

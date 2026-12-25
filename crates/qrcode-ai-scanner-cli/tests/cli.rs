@@ -1,5 +1,5 @@
 //! Exit-code contract tests — the CLI's headline promise (header of main.rs):
-//! 0 = QR found · 1 = no QR found · 2 = invalid input/usage error ·
+//! 0 = code found · 1 = no code found · 2 = invalid input/usage error ·
 //! 3 = --score-only: decoded, not judged within the budget.
 //! Zero-dep harness: cargo exposes the built binary via `CARGO_BIN_EXE`_*.
 
@@ -134,7 +134,7 @@ fn score_only_without_a_detection_is_exit_1_and_says_so() {
     assert_eq!(out.stdout.len(), 0);
     assert_eq!(
         String::from_utf8(out.stderr).unwrap(),
-        "no QR code found — no score\n"
+        "no code found — no score\n"
     );
 }
 
@@ -212,7 +212,7 @@ fn score_only_under_a_cut_budget_prints_the_whole_value_or_nothing() {
             assert!(stdout.is_empty(), "{stdout}");
             assert_eq!(
                 stderr,
-                "no QR code found within the 1 ms budget — no score (the search was cut: \
+                "no code found within the 1 ms budget — no score (the search was cut: \
                  raise --budget-ms, 0 = unbounded)\n"
             );
         }
@@ -375,7 +375,7 @@ fn help_names_the_not_judged_exit() {
         .collect::<Vec<_>>()
         .join(" ");
     assert!(
-        help.contains("3 = a decoded QR the budget left unjudged"),
+        help.contains("3 = a decoded code the budget left unjudged"),
         "{help}"
     );
     assert!(help.contains("exits 3"), "{help}");
@@ -618,8 +618,8 @@ fn pretty_prints_every_code_of_a_mixed_image() {
     let lines = pretty_lines(&fixture("symbology/mixed-code128-qr.png"));
     let first = [
         "content   https://qrc-ai.com/76xMa",
-        "symbology QrCode",
-        r#"payload   Url { url: "https://qrc-ai.com/76xMa" }"#,
+        "symbology qr_code",
+        "payload   url",
         "symbol    v2 · 25x25 modules",
     ];
     assert_eq!(lines[..first.len()], first, "{lines:#?}");
@@ -630,8 +630,8 @@ fn pretty_prints_every_code_of_a_mixed_image() {
     );
     let second = [
         "content   STOCK-4827",
-        "symbology Code128",
-        "payload   Text",
+        "symbology code128",
+        "payload   text",
         "engines   rxing",
         "",
     ];
@@ -970,4 +970,453 @@ fn retail_flag_adds_the_transmission_and_rejects_typos() {
             && stderr.contains("[QRS-006]"),
         "{stderr}"
     );
+}
+
+// ---- --plain: one line per code, for a terminal, grep, cut and a loop --------
+
+/// What `qrscan` prints on stdout and stderr, and its exit code.
+fn told(command: &mut Command) -> (Option<i32>, String, String) {
+    let out = command.output().unwrap();
+    (
+        out.status.code(),
+        String::from_utf8(out.stdout).unwrap(),
+        String::from_utf8(out.stderr).unwrap(),
+    )
+}
+
+/// `--plain`, unbounded, with colour asked for: a line carries none.
+fn plain(path: &PathBuf) -> (Option<i32>, String, String) {
+    told(
+        qrscan()
+            .args(["--plain", "--budget-ms", "0"])
+            .arg(path)
+            .env("CLICOLOR_FORCE", "1"),
+    )
+}
+
+#[test]
+fn plain_prints_the_format_and_the_text_of_each_code() {
+    assert_eq!(
+        plain(&fixture("symbology/mixed-code128-qr.png")),
+        (
+            Some(0),
+            "qr_code\thttps://qrc-ai.com/76xMa\ncode128\tSTOCK-4827\n".to_owned(),
+            String::new()
+        )
+    );
+}
+
+/// The formats and the texts are those of the JSON report, whatever the
+/// profile: `--plain` leaves the score out, never a code.
+#[test]
+fn plain_reads_the_codes_of_the_json_report() {
+    for (rel, profile) in [
+        ("symbology/mixed-code128-qr.png", "full"),
+        ("symbology/mixed-code128-qr.png", "fast"),
+        ("symbology/mixed-code128-qr.png", "frame"),
+        ("symbology/databar-gtin.png", "fast"),
+        ("clean/gen_v5_q.png", "full"),
+        ("degraded/logo-occluded-rescue.png", "full"),
+    ] {
+        let args = ["--budget-ms", "0", "--profile", profile];
+        let (_, json, _) = told(qrscan().args(args).arg(fixture(rel)));
+        let report: serde_json::Value = serde_json::from_str(&json).unwrap();
+        let codes: Vec<String> = report["detections"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|code| {
+                let (format, text) = (&code["symbology"], &code["content"]["text"]);
+                format!("{}\t{}", format.as_str().unwrap(), text.as_str().unwrap())
+            })
+            .collect();
+        assert!(!codes.is_empty(), "{rel}");
+        let (code, lines, notice) = told(qrscan().args(args).arg("--plain").arg(fixture(rel)));
+        assert_eq!((code, notice), (Some(0), String::new()), "{rel} {profile}");
+        assert_eq!(lines.lines().collect::<Vec<_>>(), codes, "{rel} {profile}");
+    }
+}
+
+/// A stranger wrote the text of a code. It stays on its line, in its field,
+/// and reaches a terminal as characters, never as a command.
+#[test]
+fn plain_keeps_a_hostile_text_on_its_line() {
+    let hostile = symbol_png("plain-hostile", |b| {
+        b.push_byte_data("a\tb\nc\r\u{1b}]0;x\u{7}\\\u{85}\u{2028}\u{202e}\u{e0041}".as_bytes())
+    });
+    assert_eq!(
+        plain(&hostile),
+        (
+            Some(0),
+            "qr_code\ta\\tb\\nc\\r\\u{1b}]0;x\\u{7}\\\\\\u{85}\\u{2028}\\u{202e}\\u{e0041}\n"
+                .to_owned(),
+            String::new()
+        )
+    );
+    // bytes no reading is known for: the mark of the scanner, as elsewhere
+    let unread = symbol_png("plain-unread", |b| {
+        b.push_eci_designator(999)?;
+        b.push_byte_data(&[0x41, 0xA1])
+    });
+    assert_eq!(plain(&unread).1, "qr_code\t\u{FFFD}\u{FFFD}\n");
+}
+
+/// No code: nothing for the next program, a notice for the reader, exit 1.
+#[test]
+fn plain_without_a_code_is_exit_1_and_an_empty_stdout() {
+    assert_eq!(
+        plain(&white_png()),
+        (Some(1), String::new(), "no code found\n".to_owned())
+    );
+}
+
+#[test]
+fn plain_is_one_of_the_output_modes() {
+    for other in ["--pretty", "--score-only"] {
+        let (code, stdout, stderr) = told(
+            qrscan()
+                .args(["--plain", other])
+                .arg(fixture("clean/gen_v2_l.png")),
+        );
+        assert_eq!((code, stdout), (Some(2), String::new()), "{other}");
+        assert!(stderr.contains("cannot be used with"), "{other}: {stderr}");
+    }
+}
+
+// ---- an answer nobody can take -------------------------------------------------
+
+/// Every way to ask for an answer, and the exit code of the scan.
+fn every_answer() -> Vec<(Vec<&'static str>, Option<PathBuf>, i32)> {
+    let code = || Some(fixture("clean/gen_v2_l.png"));
+    let mut asked = vec![(vec!["--capabilities"], None, 0)];
+    for mode in ["--budget-ms=0", "--pretty", "--plain", "--score-only"] {
+        asked.push((vec!["--budget-ms=0", mode], code(), 0));
+        asked.push((vec!["--budget-ms=0", mode], Some(white_png()), 1));
+    }
+    for (args, _, _) in &mut asked {
+        args.dedup();
+    }
+    asked
+}
+
+/// The program that reads the answer may stop before it: `qrscan … | head -1`.
+/// That is no fault: no panic, no message, the exit code of the scan.
+#[test]
+fn a_reader_that_stops_leaves_the_exit_code_of_the_scan() {
+    for (args, image, expected) in every_answer() {
+        let (reader, writer) = std::io::pipe().unwrap();
+        drop(reader);
+        let out = qrscan()
+            .args(&args)
+            .args(&image)
+            .stdout(writer)
+            .output()
+            .unwrap();
+        let stderr = String::from_utf8(out.stderr).unwrap();
+        assert!(!stderr.contains("panicked"), "{args:?} {image:?}: {stderr}");
+        assert_eq!(out.status.code(), Some(expected), "{args:?} {image:?}");
+        if expected == 0 {
+            assert_eq!(stderr, "", "{args:?} {image:?}");
+        }
+    }
+}
+
+/// An error keeps its exit code when nobody reads the message either.
+#[test]
+fn an_error_nobody_reads_keeps_its_exit_code() {
+    for args in [
+        vec!["absent.png"],
+        vec!["--score-preset", "nope", "absent.png"],
+    ] {
+        let (reader, writer) = std::io::pipe().unwrap();
+        drop(reader);
+        let status = qrscan().args(&args).stderr(writer).status().unwrap();
+        assert_eq!(status.code(), Some(2), "{args:?}");
+    }
+}
+
+/// Any other failure to write is said, and is exit 2: a script that saved
+/// half a report on a full disk must not read a success.
+#[cfg(target_os = "linux")]
+#[test]
+fn an_answer_that_cannot_be_written_is_exit_2() {
+    for (args, image, scan) in every_answer() {
+        let full = std::fs::File::options()
+            .write(true)
+            .open("/dev/full")
+            .unwrap();
+        let out = qrscan()
+            .args(&args)
+            .args(&image)
+            .stdout(full)
+            .output()
+            .unwrap();
+        let stderr = String::from_utf8(out.stderr).unwrap();
+        // nothing found and nothing for stdout: nothing failed
+        if scan == 1 && args.iter().any(|a| ["--plain", "--score-only"].contains(a)) {
+            assert_eq!(out.status.code(), Some(1), "{args:?}: {stderr}");
+            continue;
+        }
+        assert_eq!(out.status.code(), Some(2), "{args:?} {image:?}: {stderr}");
+        assert_eq!(
+            stderr, "✖ cannot write the answer: No space left on device (os error 28)\n",
+            "{args:?} {image:?}"
+        );
+    }
+}
+
+// ---- a file that holds no picture ------------------------------------------------
+
+/// `bytes` in a file of their own, and what `qrscan` says of it.
+fn said_of(name: &str, bytes: &[u8]) -> String {
+    let path = std::env::temp_dir().join(format!("qrscan-cli-refused-{name}"));
+    std::fs::write(&path, bytes).unwrap();
+    let (code, stdout, stderr) = told(qrscan().arg(&path));
+    assert_eq!((code, stdout), (Some(2), String::new()), "{name}");
+    stderr
+}
+
+/// One sentence says what the file is and what to do with it, and ends with
+/// the code scripts match.
+#[test]
+fn a_file_that_is_no_picture_is_named() {
+    for (name, bytes, what) in [
+        (
+            "empty.png",
+            &b""[..],
+            "the file is empty. Copy it or download it again",
+        ),
+        (
+            "label.pdf",
+            b"%PDF-1.7\n%\xE2\xE3\xCF\xD3\n1 0 obj\n",
+            "the file is a PDF document. Save its page as PNG or JPEG and scan that picture",
+        ),
+        (
+            "photo.heic",
+            b"\0\0\0\x24ftypheic\0\0\0\0mif1MiHEmiafheic",
+            "the file is in the HEIC format, which the scanner does not read. Save it as PNG or \
+             JPEG first",
+        ),
+        (
+            "logo.svg",
+            b"<?xml version=\"1.0\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\"/>",
+            "the file is in the SVG format, which the scanner does not read. Save it as PNG or \
+             JPEG first",
+        ),
+        (
+            "page.tiff",
+            b"II*\0\x08\0\0\0",
+            "the file is in the TIFF format, which the scanner does not read. Save it as PNG or \
+             JPEG first",
+        ),
+        (
+            "photo.jpg",
+            b"<!DOCTYPE html><html><body>Not found</body></html>",
+            "the file is a web page, not a picture. Download the picture itself",
+        ),
+        // unknown bytes: the sentence other surfaces know
+        (
+            "notes.png",
+            b"not an image",
+            "The image format could not be determined",
+        ),
+    ] {
+        assert_eq!(
+            said_of(name, bytes),
+            format!("✖ unsupported or corrupt image: {what} [QRS-001]\n")
+        );
+    }
+}
+
+/// A path that opens no file says what it is and what to do.
+#[test]
+fn a_path_that_opens_no_file_is_named() {
+    for (path, why) in [
+        (
+            "https://example.com/label.png",
+            "qrscan reads files, not addresses. Download the picture first",
+        ),
+        ("src", "it is a folder. Name one picture in it"),
+        (
+            "absent.png",
+            "No such file or directory. Check the name and the folder",
+        ),
+    ] {
+        let (code, stdout, stderr) = told(qrscan().arg(path));
+        assert_eq!((code, stdout), (Some(2), String::new()), "{path}");
+        assert_eq!(stderr, format!("✖ cannot read {path}: {why}\n"));
+    }
+}
+
+/// A file name is a stranger's text too: it stays on the line of the error
+/// and gives the terminal no command.
+#[cfg(unix)]
+#[test]
+fn a_file_name_never_commands_the_terminal() {
+    assert_eq!(
+        told(qrscan().arg("a\u{1b}[2Jb\nc\\d.png")),
+        (
+            Some(2),
+            String::new(),
+            "✖ cannot read a\\u{1b}[2Jb\\nc\\d.png: No such file or directory. Check the name \
+             and the folder\n"
+                .to_owned()
+        )
+    );
+}
+
+// ---- --pretty speaks to a person ---------------------------------------------------
+
+#[test]
+fn pretty_says_no_code_when_there_is_none() {
+    let (code, stdout, _) = told(
+        qrscan()
+            .args(["--pretty", "--budget-ms", "0"])
+            .arg(white_png()),
+    );
+    assert_eq!(code, Some(1));
+    assert_eq!(stdout.lines().next(), Some("no code found"));
+}
+
+/// The block of the first code of a symbol whose text is `text`.
+fn pretty_block(name: &str, text: &str) -> Vec<String> {
+    let path = symbol_png(name, |b| b.push_byte_data(text.as_bytes()));
+    let mut lines = pretty_lines(&path);
+    lines.truncate(lines.iter().position(|l| l.starts_with("symbol ")).unwrap());
+    lines
+}
+
+/// The meaning of a text is a word and its fields, one per line, in the
+/// words of the JSON report, never in those of the source code.
+#[test]
+fn pretty_gives_each_field_of_a_payload_its_line() {
+    assert_eq!(
+        pretty_block("pretty-wifi", "WIFI:T:WPA;S:Caf\u{1b};P:flat-26;;"),
+        [
+            "content   WIFI:T:WPA;S:Caf\\u{1b};P:flat-26;;",
+            "symbology qr_code",
+            "payload   wifi",
+            "  hidden       false",
+            "  password     flat-26",
+            "  security     WPA",
+            "  ssid         Caf\\u{1b}",
+        ]
+    );
+    // a field that repeats the content is not printed twice, nor one the
+    // code does not hold
+    assert_eq!(
+        pretty_block("pretty-url", "https://qrcode-ai.com"),
+        [
+            "content   https://qrcode-ai.com",
+            "symbology qr_code",
+            "payload   url"
+        ]
+    );
+    assert_eq!(
+        pretty_block("pretty-sms", "sms:+15550100"),
+        [
+            "content   sms:+15550100",
+            "symbology qr_code",
+            "payload   sms",
+            "  number       +15550100"
+        ]
+    );
+    let gs1 = pretty_lines(&symbol_png("pretty-gs1", |b| {
+        b.push_fnc1_first_position()?;
+        b.push_byte_data(b"010950600013435210LOT1")
+    }));
+    assert_line(&gs1, "payload   gs1");
+    assert_line(&gs1, "  elements     (01)09506000134352 · (10)LOT1");
+    assert_line(&gs1, "  gtin         09506000134352");
+    // a field the scan left empty has nothing to say
+    assert!(!gs1.iter().any(|l| l.starts_with("  issues")), "{gs1:#?}");
+}
+
+/// No line of a summary holds a value as the source code writes it.
+#[test]
+fn pretty_holds_no_word_of_the_source_code() {
+    // a design whose paper is transparent: its report holds the alpha block
+    let transparent = std::env::temp_dir().join("qrscan-cli-transparent.png");
+    let mut design = image::open(fixture("clean/gen_v2_l.png"))
+        .unwrap()
+        .to_rgba8();
+    for pixel in design.pixels_mut() {
+        pixel.0[3] = 255 - pixel.0[0];
+    }
+    design.save(&transparent).unwrap();
+    for path in [
+        fixture("symbology/mixed-code128-qr.png"),
+        fixture("degraded/logo-occluded-rescue.png"),
+        transparent,
+    ] {
+        let (_, stdout, _) = told(qrscan().args(["--pretty", "--budget-ms", "0"]).arg(&path));
+        for mark in [
+            " { ",
+            "Some(",
+            "\"",
+            "QrCode",
+            "LowCorrection",
+            "Dependent",
+            "LightOnly",
+        ] {
+            assert!(!stdout.contains(mark), "{path:?}: {mark:?} in\n{stdout}");
+        }
+    }
+}
+
+// ---- --help starts a person off ------------------------------------------------------
+
+/// The example of `--help` works in an empty folder: it downloads a picture
+/// this repository holds, scans it, and the lines it shows are those the
+/// program prints.
+#[test]
+fn help_shows_an_example_that_works_in_an_empty_folder() {
+    let (code, help, _) = told(qrscan().arg("--help"));
+    assert_eq!(code, Some(0));
+    let example: Vec<&str> = help
+        .lines()
+        .skip_while(|line| !line.starts_with("Example"))
+        .map(str::trim)
+        .collect();
+    let address = example
+        .iter()
+        .find_map(|line| line.strip_prefix("curl -fsSLO "))
+        .unwrap_or_else(|| panic!("no download in\n{help}"));
+    let repository = concat!(
+        "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v",
+        env!("CARGO_PKG_VERSION"),
+        "/"
+    );
+    let picture = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+        .join("../..")
+        .join(address.strip_prefix(repository).unwrap());
+    let (at, scan) = example
+        .iter()
+        .enumerate()
+        .find_map(|(at, line)| Some((at, line.strip_prefix("qrscan ")?)))
+        .unwrap();
+    let shown: Vec<&str> = example[at + 1..]
+        .iter()
+        .copied()
+        .filter(|line| !line.is_empty())
+        .collect();
+    // The source archive of a release leaves the pictures of the pages out
+    // (SOURCE_PATHS in scripts/cli-release.py): this folder then holds none. A
+    // tree that holds the others and lacks this one still fails.
+    let folder = picture.parent().unwrap();
+    let pictures = std::fs::read_dir(folder)
+        .unwrap()
+        .filter(|entry| entry.as_ref().unwrap().path().extension() == picture.extension())
+        .count();
+    if pictures == 0 {
+        return;
+    }
+    let (code, stdout, _) = told(
+        qrscan()
+            .args(scan.split_whitespace())
+            .args(["--budget-ms", "0"])
+            .current_dir(folder),
+    );
+    assert_eq!(code, Some(0));
+    assert_eq!(stdout.lines().collect::<Vec<_>>(), shown);
 }

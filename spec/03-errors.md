@@ -54,13 +54,27 @@ bindings expose no cancellation.
 | Exit | Meaning |
 |---|---|
 | `0` | At least one symbol decoded, of any symbology. With `--score-only`, its score value is on stdout; a printed value is a complete judgment and does not depend on the budget. With `--capabilities` (no image, no other option), the build's capabilities JSON is on stdout (01-report.md § Capabilities). |
-| `1` | No symbol decoded, in ALL output modes including `--score-only`. Final only when the scan was not cut: `trace.budget_exhausted` is `false` in the JSON report. `--score-only` and `--pretty` say when the budget ran out first. |
-| `2` | Invalid input, usage or fault: a QRS error · an unreadable file · `--score-only` with a configuration that computes no score (the `frame` profile, or every stress axis skipped) · `--score-only` when a contained internal fault left the score absent. |
+| `1` | No symbol decoded, in ALL output modes including `--score-only`. Final only when the scan was not cut: `trace.budget_exhausted` is `false` in the JSON report. `--score-only`, `--plain` and `--pretty` say when the budget ran out first. |
+| `2` | Invalid input, usage or fault: a QRS error · an unreadable file · an answer that could not be written, such as on a full disk · `--score-only` with a configuration that computes no score (the `frame` profile, or every stress axis skipped) · `--score-only` when a contained internal fault left the score absent. |
 | `3` | `--score-only` only: a symbol was decoded, but the wall-clock budget ran out before its score was judged (`score: null`, `trace.budget_exhausted: true`). Nothing is printed on stdout. Retry with a larger `--budget-ms`; `0` (unbounded) never yields 3. |
 
-In JSON and `--pretty` modes, a completed scan exits 0 or 1; a missing
-score is read from the report. Branch on the CODE, never on the message
+In JSON, `--plain` and `--pretty` modes, a completed scan exits 0 or 1; a
+missing score is read from the report. A reader of stdout that stops before
+the end (`qrscan … | head -1`) is not a failure: the exit code stays the one
+of the scan, and stderr is silent. Branch on the CODE, never on the message
 text.
+
+## CLI `--plain` lines
+
+One line per detection, in the order of the report:
+`<symbology><TAB><text><LF>`. The symbology is its wire name and the text is
+`content.text`, with these characters escaped so that a line holds exactly
+two fields and no command for a terminal: a control character (`\n`, `\r`,
+`\t`, any other as `\u{1b}`), a line or paragraph separator, a bidi,
+zero-width or tag character, and U+FFFD when the data encodes it, all as
+`\u{…}`; a backslash as `\\`. A byte without a verified reading (charset
+`unknown`) is a bare U+FFFD. The mode computes no score and never prints a
+colour. Without a detection stdout is empty, and stderr says so.
 
 ## Consumer guidance
 

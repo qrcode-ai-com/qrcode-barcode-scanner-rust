@@ -34,7 +34,7 @@ qrscan <image> [--profile full|fast|frame] [--budget-ms <ms>]
                [--alpha-background auto|white|black|none|"#rrggbb"]
                [--alpha-palette <color,...>]
                [--formats <symbology,...>]
-               [--pretty|-p] [--score-only|-s]
+               [--plain | --pretty|-p | --score-only|-s]
 qrscan --capabilities
 ```
 
@@ -63,7 +63,7 @@ their hints stay silent, while the value does not move.
 `--alpha-background` picks the background flattened under transparent
 pixels (`auto` default — opaque images are untouched); `--pretty` then
 renders the flatten verdict plus the placement-envelope strip
-(`placement LightOnly · safe luma 32-255 · probes ✕0 ✓32 ✓64 …`).
+(`placement light_only · safe luma 32-255 · probes ✕0 ✓32 ✓64 …`).
 `--alpha-palette` probes your own colors in the same scan (comma-separated
 `white`, `black` or `#rrggbb`, at most 32): per-color verdicts land in
 `alpha.envelope.palette`.
@@ -82,6 +82,7 @@ the EAN-13 it also is (`spec/02-profiles.md` § Formats).
 | Mode | Output |
 |---|---|
 | default | the full `ScanReport` JSON, pretty-printed, on stdout |
+| `--plain` (from 0.15.0) | one line per code: its format, a tab and its text; nothing is scored |
 | `--pretty` | terminal summary: the first code with its content, payload, symbol, score and diagnostics when available, then each other code in a block of its own |
 | `--score-only` | the bare composite value (`87`) — for shell gates; a complete judgment, never a deflated one |
 
@@ -89,12 +90,32 @@ The score judges the first code. An image that holds several codes adds one bloc
 
 ```text
 content   STOCK-4827
-symbology Code128
-payload   Text
+symbology code128
+payload   text
 engines   rxing
 ```
 
 Use the default JSON output in a program.
+
+## One line per code (`--plain`)
+
+`qrscan docs/assets/scenes/market.jpg --plain` prints what a person or a short script needs, without `jq`:
+
+```text
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
+```
+
+The formats are the names `--formats` takes. A tab separates the two fields and is never inside one: `cut -f 2` gives
+the texts, and `while IFS=$'\t' read -r format text` gives both to a loop. Characters that could end the line or act on
+a terminal are escaped as in a source file (`\n`, `\t`, `\u{1b}`), and a backslash is doubled. Read `content.text` and
+`content.raw` in the JSON report when you need the exact text or its bytes.
+
+Without a code, stdout is empty, `no code found` goes to stderr and the exit code is `1`. When the time ran out first,
+stderr says that codes may be missing.
 
 ## Example (`--pretty`)
 
@@ -113,8 +134,12 @@ Real output for a QR code, the [Wi-Fi card](/concepts/gallery) of the gallery, w
 
 ```text
 content   WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;
-symbology QrCode
-payload   Wifi { ssid: "Cafe Guest", security: "WPA", password: Some("flat-white-26"), hidden: false }
+symbology qr_code
+payload   wifi
+  hidden       false
+  password     flat-white-26
+  security     WPA
+  ssid         Cafe Guest
 symbol    v3 · 29x29 modules
 engines   rxing+rqrr
 score     77/100 (Good)
@@ -136,7 +161,7 @@ lost when the copy is 128 pixels wide, so it needs a closer phone or a larger pr
 plain text adds a `charset` line (`charset   eci · ECI 4@0`, or `unknown ·
 no verified text (raw: in the JSON report, run without --pretty)`) and, for
 GS1 or AIM data, an `fnc1` line;
-controls and spoofing characters print as `\u{…}`. See
+controls and spoofing characters print escaped (`\n`, `\u{1b}`). See
 [How it works](/tutorial) for the field-by-field walkthrough and
 [Scoring](/concepts/scoring) for what each axis means.
 
@@ -146,8 +171,11 @@ controls and spoofing characters print as `\u{…}`. See
 |---|---|
 | `0` | ≥1 symbol decoded, of any symbology (with `--score-only`: its complete score on stdout) · `--capabilities`: the build's capabilities JSON on stdout |
 | `1` | no symbol found (all modes) — final only when the scan was not cut (`trace.budget_exhausted: false`) |
-| `2` | invalid input/usage — message on stderr with `[QRS-xxx]` · `--score-only` with a configuration that computes no score (`frame`, every axis skipped) or after a contained fault |
+| `2` | invalid input/usage — message on stderr with `[QRS-xxx]` · an answer that could not be written, such as on a full disk · `--score-only` with a configuration that computes no score (`frame`, every axis skipped) or after a contained fault |
 | `3` | `--score-only` only: a symbol decoded, but the budget ran out before its score was judged — nothing on stdout; retry with a larger `--budget-ms` (`0` never yields 3) |
+
+A program that stops reading early, as in `qrscan label.jpg | head -1`, is no error: the exit code is the one of the
+scan.
 
 A script that misses a code usually meets exit 1. Scan again without a time limit before you trust it, and
 print what the scanner saw:
@@ -200,9 +228,10 @@ qrscan hard.png | jq '.trace.stages[] | select(.detections_found>0).stage'
 ```
 
 <Note>
-`--pretty` sanitizes decoded content against terminal-escape and Unicode
-bidi/zero-width injection — QR text is attacker-controlled. The JSON mode
-is serde-escaped by construction.
+`--plain` and `--pretty` escape what a decoded text could use against a
+terminal or its reader: control sequences, and Unicode bidi or zero-width
+characters. A stranger wrote that text. The JSON mode keeps the exact text
+under the escaping of JSON itself: it is for programs.
 </Note>
 
 ## QR Code AI

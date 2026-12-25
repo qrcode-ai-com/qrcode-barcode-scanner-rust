@@ -74,7 +74,8 @@ cancelled scan is `QRS-005`, never an absent judgment.
 
 `0` = ≥1 symbol decoded, of any symbology · `1` = nothing found (all output modes; final only
 when the scan was not cut) · `2` = invalid input/usage (QRS fault,
-unreadable file, `--score-only` with a configuration that computes no score
+unreadable file, an answer that could not be written, `--score-only` with a
+configuration that computes no score
 — the `frame` profile or every axis skipped — or after a contained fault) ·
 `3` = `--score-only` only: decoded, but the budget ran out before the score
 was judged (nothing on stdout; `--budget-ms 0` never yields 3).

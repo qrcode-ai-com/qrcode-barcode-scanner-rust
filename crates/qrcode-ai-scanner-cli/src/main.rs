@@ -1,16 +1,18 @@
 //! `qrscan` — scan and validate QR codes from the command line.
 //!
-//! JSON (the `ScanReport` contract) by default; `--pretty` for humans.
+//! JSON (the `ScanReport` contract) by default; `--plain` for a line per code, `--pretty`
+//! for a summary.
 //! Exit codes: 0 = symbol found (or `--capabilities` printed) · 1 = no symbol found ·
 //! 2 = invalid input/usage/error · 3 = --score-only: decoded, not judged within the budget.
 
-use std::path::PathBuf;
+use std::io::Write as _;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
 
 use clap::{Parser, ValueEnum};
 use qrcode_barcode_scanner::{
     AlphaBackground, Capabilities, Charset, DecodedContent, Detection, ImageInput, RetailMode,
-    RetailReport, ScanConfig, ScanProfile, ScanReport, Scanner, ScoreCheck, ScoreDepth,
+    RetailReport, ScanConfig, ScanError, ScanProfile, ScanReport, Scanner, ScoreCheck, ScoreDepth,
     ScorePreset, StressAxis,
 };
 
@@ -36,9 +38,25 @@ impl From<ProfileArg> for ScanProfile {
     }
 }
 
-/// Scan a QR code image: decode + scannability score + hints.
+/// The end of `--help`: a first scan that needs no file of the reader. The
+/// address names this version, whose picture never changes.
+const EXAMPLE: &str = concat!(
+    "Example:
+  curl -fsSLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v",
+    env!("CARGO_PKG_VERSION"),
+    "/docs/assets/scenes/market.jpg
+  qrscan market.jpg --plain
+
+  qr_code\thttps://qrcode-ai.com
+  data_matrix\tCRATE-07
+  aztec\tPAID 14.50
+  ean13\t2400612002405
+  code128\t48120612"
+);
+
+/// Read every QR code and barcode in an image, and score how well a QR code scans.
 #[derive(Parser, Debug)]
-#[command(name = "qrscan", version, about, styles = term::clap_styles())]
+#[command(name = "qrscan", version, about, after_help = EXAMPLE, styles = term::clap_styles())]
 #[expect(
     clippy::struct_excessive_bools,
     reason = "each switch is an independent command-line flag"
@@ -63,7 +81,7 @@ struct Cli {
     /// the profile's 4000 · 800 · 80 ms). Unbounded is the strictly
     /// reproducible mode: with a budget, WHERE the scan cuts is
     /// machine-dependent and a cut report says so (`trace.budget_exhausted:
-    /// true`). With --score-only, a decoded QR the budget left unjudged exits
+    /// true`). With --score-only, a decoded code the budget left unjudged exits
     /// 3 (spec/02, spec/03).
     #[arg(long)]
     budget_ms: Option<u32>,
@@ -125,13 +143,19 @@ struct Cli {
     #[arg(long, value_name = "MODE")]
     retail: Option<String>,
 
+    /// One line per code, instead of JSON: its format, a tab and its text.
+    /// Whatever could end the line or command the terminal is escaped (`\n`,
+    /// `\t`, `\u{1b}`) and a backslash is doubled. Nothing is scored.
+    #[arg(long, conflicts_with_all = ["pretty", "score_only"])]
+    plain: bool,
+
     /// Human-readable summary of every code found, instead of JSON.
     #[arg(long, short = 'p')]
     pretty: bool,
 
     /// Print only the composite score value (scripts). Exit codes: 0 = the
-    /// value on stdout · 1 = no QR found · 2 = no score in this configuration,
-    /// or an internal fault · 3 = a decoded QR the budget left unjudged
+    /// value on stdout · 1 = no code found · 2 = no score in this configuration,
+    /// or an internal fault · 3 = a decoded code the budget left unjudged
     /// (nothing on stdout; retry with a larger --budget-ms, 0 = unbounded).
     #[arg(long, short = 's')]
     score_only: bool,
@@ -173,12 +197,12 @@ fn score_only(report: &ScanReport, config: &ScanConfig) -> ScoreOnly {
     if report.detections.is_empty() {
         return ScoreOnly::NotFound(if cut(report) {
             format!(
-                "no QR code found within {} — no score (the search was cut: raise \
+                "no code found within {} — no score (the search was cut: raise \
                  --budget-ms, 0 = unbounded)",
                 budget_phrase(config)
             )
         } else {
-            "no QR code found — no score".to_owned()
+            "no code found — no score".to_owned()
         });
     }
     if !config.computes_score() {
@@ -233,15 +257,15 @@ fn missing_score_line(report: &ScanReport, config: &ScanConfig) -> Option<String
     })
 }
 
-/// The `--pretty` line of a scan that found nothing: final, or cut.
+/// The line of a scan that found nothing: final, or cut.
 fn not_found_line(report: &ScanReport, config: &ScanConfig) -> String {
     if cut(report) {
         format!(
-            "no QR code found within {} — not final (--budget-ms 0 = unbounded)",
+            "no code found within {} — not final (--budget-ms 0 = unbounded)",
             budget_phrase(config)
         )
     } else {
-        "no QR code found".to_owned()
+        "no code found".to_owned()
     }
 }
 
@@ -265,43 +289,87 @@ fn budget_line(report: &ScanReport, config: &ScanConfig) -> Option<String> {
             .budget_ms
             .map_or_else(|| "the budget".to_owned(), |ms| format!("{ms} ms"));
         format!(
-            "budget    {budget} exhausted — the score is complete; knee refinements or \
-             envelope probes were cut"
+            "budget    {budget} exhausted — the score is complete, some of its details may be \
+             missing (--budget-ms 0 = unbounded)"
         )
     })
 }
 
-/// Decoded text is ATTACKER-CONTROLLED — never echo terminal controls
-/// (ANSI/OSC escape injection) or spoofing format characters, and never
-/// let a character pass for another: each is shown escaped as `\u{…}`, a
-/// backslash as `\\`, and a U+FFFD the data encodes as `\u{fffd}` — only
-/// under `unknown` is a U+FFFD the scanner's mark for an unread byte, shown
-/// as the glyph. JSON output is safe (serde escapes); only this human path
-/// needs it.
-fn sanitize_terminal(text: &str, charset: Charset) -> String {
-    // Cc/C1 controls + the format (Cf) spoofers: bidi overrides flip the
-    // visual order of the displayed URL, zero-widths hide segments.
-    fn is_spoofing_format(c: char) -> bool {
-        matches!(c,
-            '\u{200B}'..='\u{200F}' // zero-widths + LRM/RLM
-            | '\u{202A}'..='\u{202E}' // bidi embedding/override
+/// Whether `c` commands a terminal, ends a line or spoofs what is read:
+/// controls (ANSI/OSC escapes, the tab that separates two fields), line
+/// separators, bidi marks that flip the visual order of an address, and
+/// characters that show nothing.
+fn is_hostile(c: char) -> bool {
+    c.is_control()
+        || matches!(c,
+            '\u{061C}' // the Arabic letter mark, a bidi mark
+            | '\u{200B}'..='\u{200F}' // zero-widths + LRM/RLM
+            | '\u{2028}'..='\u{202E}' // line separators + bidi embedding/override
             | '\u{2060}'..='\u{2069}' // word-joiner + invisibles + bidi isolates
-            | '\u{FEFF}')
-    }
+            | '\u{FEFF}'
+            | '\u{E0000}'..='\u{E007F}') // tags, a text nobody sees
+}
+
+/// `text` with each character `escape` picks as `\n`, `\t` or `\u{…}`.
+fn escaped(text: &str, escape: impl Fn(char) -> bool) -> String {
     let mut shown = String::with_capacity(text.len());
     for c in text.chars() {
-        if c == '\\' {
-            shown.push_str("\\\\");
-        } else if (c.is_control() && c != '\t')
-            || is_spoofing_format(c)
-            || (c == char::REPLACEMENT_CHARACTER && !charset.is_lossy())
-        {
-            shown.extend(c.escape_unicode());
+        if escape(c) {
+            shown.extend(c.escape_default());
         } else {
             shown.push(c);
         }
     }
     shown
+}
+
+/// Decoded text is ATTACKER-CONTROLLED — never echo what [`is_hostile`], and
+/// never let a character pass for another: a backslash is doubled, and a
+/// U+FFFD the data encodes is `\u{fffd}` — only under `unknown` is a U+FFFD
+/// the scanner's mark for an unread byte, shown as the glyph. The JSON keeps
+/// the exact text, for programs.
+fn sanitize_terminal(text: &str, charset: Charset) -> String {
+    escaped(text, |c| {
+        is_hostile(c) || c == '\\' || (c == char::REPLACEMENT_CHARACTER && !charset.is_lossy())
+    })
+}
+
+/// A line for the person, on stderr. One nobody reads changes nothing.
+fn say(line: &str) {
+    let _ = writeln!(std::io::stderr(), "{line}");
+}
+
+/// Leave with `code` and `message` on stderr after the error mark, on one
+/// line whatever it quotes: a file name is a stranger's text too.
+fn refuse_with(code: u8, message: &str) -> ExitCode {
+    let mark = term::Theme::auto_stderr().err_strong("✖");
+    say(&format!("{mark} {}", escaped(message, is_hostile)));
+    ExitCode::from(code)
+}
+
+/// [`refuse_with`] exit 2: invalid input, usage or a fault.
+fn refuse(message: &str) -> ExitCode {
+    refuse_with(2, message)
+}
+
+/// [`refuse`] with an error of the engine, its code at the end.
+fn refuse_scan(error: &ScanError) -> ExitCode {
+    refuse(&format!("{error} [{}]", error.code()))
+}
+
+/// Write the whole answer on stdout: the one place that does. A program that
+/// stopped reading it (`qrscan … | head -1`) has what it wants, and is no
+/// fault. Any other failure is said, and unwinds to [`main`] with its exit
+/// code: the release check of each archive reads there that a panic of this
+/// build unwinds, on which the readers count (`scripts/packed-cli-consumer.py`).
+fn answer(text: &str) {
+    let mut out = std::io::stdout().lock();
+    if let Err(error) = writeln!(out, "{text}").and_then(|()| out.flush())
+        && error.kind() != std::io::ErrorKind::BrokenPipe
+    {
+        let code = refuse(&format!("cannot write the answer: {error}"));
+        std::panic::resume_unwind(Box::new(code));
+    }
 }
 
 /// A wire name of the report (`charset`, `fnc1`), as JSON spells it.
@@ -310,6 +378,36 @@ fn wire_name(value: serde_json::Result<serde_json::Value>) -> String {
         .ok()
         .and_then(|value| value.as_str().map(str::to_owned))
         .unwrap_or_else(|| "unrecognized".to_owned())
+}
+
+/// A value of the report that holds its kind (`payload`, a hint) as the words
+/// JSON has for it: the kind, then the name and the value of each field the
+/// scan filled.
+fn kind_and_fields(
+    value: serde_json::Result<serde_json::Value>,
+    tag: &str,
+) -> (String, Vec<(String, String)>) {
+    fn shown(value: serde_json::Value) -> String {
+        match value {
+            serde_json::Value::String(text) => text,
+            serde_json::Value::Array(items) => {
+                items.into_iter().map(shown).collect::<Vec<_>>().join(" · ")
+            }
+            // a GS1 element, as it is printed under a barcode
+            serde_json::Value::Object(mut element) if element.contains_key("ai") => {
+                let mut part = |name| element.remove(name).map(shown).unwrap_or_default();
+                format!("({}){}", part("ai"), part("value"))
+            }
+            other => other.to_string(),
+        }
+    }
+    let Ok(serde_json::Value::Object(mut fields)) = value else {
+        return ("unrecognized".to_owned(), Vec::new());
+    };
+    let kind = fields.remove(tag).map(shown).unwrap_or_default();
+    let filled = fields.into_iter().filter(|(_, value)| !value.is_null());
+    let fields = filled.map(|(name, value)| (name, shown(value)));
+    (kind, fields.filter(|(_, text)| !text.is_empty()).collect())
 }
 
 /// The pretty view's account of a content: a `charset` line when the
@@ -352,11 +450,11 @@ fn content_lines(content: &DecodedContent) -> Vec<String> {
 
 /// The alpha block of the pretty view: the flatten verdict line + the
 /// placement-envelope strip (every probe a tested background).
-fn render_alpha(alpha: &qrcode_barcode_scanner::AlphaReport) {
-    println!(
-        "alpha     over {} · {:?} · coverage {:.0}% · content luma {}{}",
+fn alpha_lines(alpha: &qrcode_barcode_scanner::AlphaReport) -> Vec<String> {
+    let mut lines = vec![format!(
+        "alpha     over {} · {} · coverage {:.0}% · content luma {}{}",
         alpha.background,
-        alpha.mode,
+        wire_name(serde_json::to_value(alpha.mode)),
         alpha.coverage * 100.0,
         alpha.content_luma,
         if alpha.fallback_used {
@@ -364,7 +462,7 @@ fn render_alpha(alpha: &qrcode_barcode_scanner::AlphaReport) {
         } else {
             ""
         }
-    );
+    )];
     if let Some(envelope) = &alpha.envelope {
         let strip = envelope
             .probes
@@ -381,15 +479,15 @@ fn render_alpha(alpha: &qrcode_barcode_scanner::AlphaReport) {
             .map(|b| format!("{}-{}", b[0], b[1]))
             .collect::<Vec<_>>()
             .join(", ");
-        println!(
-            "  placement {:?} · safe luma {} · probes {strip}",
-            envelope.placement,
+        lines.push(format!(
+            "  placement {} · safe luma {} · probes {strip}",
+            wire_name(serde_json::to_value(envelope.placement)),
             if bands.is_empty() {
                 "none".to_owned()
             } else {
                 bands
             },
-        );
+        ));
         if !envelope.palette.is_empty() {
             let verdicts = envelope
                 .palette
@@ -400,9 +498,10 @@ fn render_alpha(alpha: &qrcode_barcode_scanner::AlphaReport) {
                 })
                 .collect::<Vec<_>>()
                 .join(" ");
-            println!("  palette   {verdicts}");
+            lines.push(format!("  palette   {verdicts}"));
         }
     }
+    lines
 }
 
 /// The retail block of the pretty view (`--retail`): one line per item of
@@ -410,13 +509,13 @@ fn render_alpha(alpha: &qrcode_barcode_scanner::AlphaReport) {
 /// `\u{1d}`) and the detections it comes from, in mode 3 its label and each
 /// symbol sent, then the attributes its symbols disagree on; then one line
 /// per Restricted Circulation Number set aside.
-fn render_retail(retail: Option<&RetailReport>) {
-    let Some(retail) = retail else {
-        return;
-    };
+fn retail_lines(retail: &RetailReport) -> Vec<String> {
+    let mut lines = Vec::new();
     let mode = retail.mode.name();
     if retail.packs.is_empty() && retail.restricted_circulation.is_empty() {
-        println!("retail    {mode} · nothing to transmit: no GS1 symbol with a GTIN");
+        lines.push(format!(
+            "retail    {mode} · nothing to transmit: no GS1 symbol with a GTIN"
+        ));
     }
     let labelled = |label: Option<&String>| match label {
         Some(label) => format!("label {label} · "),
@@ -424,7 +523,7 @@ fn render_retail(retail: Option<&RetailReport>) {
     };
     for pack in &retail.packs {
         let members: Vec<String> = pack.members.iter().map(u32::to_string).collect();
-        println!(
+        lines.push(format!(
             "retail    {mode} · {}{} {} · gtin {} · source {} · members {}",
             labelled(pack.label.as_ref()),
             wire_name(serde_json::to_value(pack.syntax)),
@@ -432,33 +531,37 @@ fn render_retail(retail: Option<&RetailReport>) {
             pack.gtin,
             pack.source,
             members.join("+")
-        );
+        ));
         for sent in &pack.transmissions {
-            println!(
+            lines.push(format!(
                 "  sent     {}{} {} · source {}",
                 labelled(pack.label.as_ref()),
                 wire_name(serde_json::to_value(sent.syntax)),
                 sanitize_terminal(&sent.data, Charset::Utf8),
                 sent.source
-            );
+            ));
         }
         for conflict in &pack.conflicts {
             let shown = sanitize_terminal(conflict, Charset::Utf8);
-            println!("  conflict {shown}");
+            lines.push(format!("  conflict {shown}"));
         }
     }
     for rcn in &retail.restricted_circulation {
-        println!(
+        lines.push(format!(
             "retail    {mode} · {}restricted circulation {} ({}) · source {}",
             labelled(rcn.label.as_ref()),
             rcn.data,
             wire_name(serde_json::to_value(rcn.scope)),
             rcn.source
-        );
+        ));
     }
     if retail.gtin_conflict {
-        println!("  gtin conflict: {} GTINs in one image", retail.packs.len());
+        lines.push(format!(
+            "  gtin conflict: {} GTINs in one image",
+            retail.packs.len()
+        ));
     }
+    lines
 }
 
 /// The pretty view's block of one detected code.
@@ -469,8 +572,16 @@ fn detection_lines(detection: &Detection) -> Vec<String> {
         sanitize_terminal(&content.text, content.charset)
     )];
     lines.extend(content_lines(content));
-    lines.push(format!("symbology {:?}", detection.symbology));
-    lines.push(format!("payload   {:?}", detection.payload));
+    lines.push(format!("symbology {}", detection.symbology.name()));
+    let (kind, fields) = kind_and_fields(serde_json::to_value(&detection.payload), "kind");
+    lines.push(format!("payload   {kind}"));
+    for (name, value) in fields {
+        // the first line of the block already holds the whole text
+        if value != content.text {
+            let value = sanitize_terminal(&value, content.charset);
+            lines.push(format!("  {name:12} {value}"));
+        }
+    }
     if let (Some(v), Some(m)) = (detection.meta.version, detection.meta.modules) {
         lines.push(format!("symbol    v{v} · {m}x{m} modules"));
     }
@@ -500,21 +611,16 @@ fn other_code_lines(report: &ScanReport) -> Vec<String> {
     lines
 }
 
-fn render_pretty(report: &ScanReport, config: &ScanConfig) {
+/// The whole pretty view.
+fn pretty_lines(report: &ScanReport, config: &ScanConfig) -> Vec<String> {
     let th = term::Theme::auto();
-    match report.detections.first() {
-        Some(d) => {
-            for line in detection_lines(d) {
-                println!("{line}");
-            }
-        }
-        None => println!("{}", th.warn(&not_found_line(report, config))),
-    }
-    if let Some(line) = missing_score_line(report, config) {
-        println!("{line}");
-    }
+    let mut lines = match report.detections.first() {
+        Some(d) => detection_lines(d),
+        None => vec![th.warn(&not_found_line(report, config))],
+    };
+    lines.extend(missing_score_line(report, config));
     if let Some(line) = cut_line(report, config) {
-        println!("{}", th.warn(&line));
+        lines.push(th.warn(&line));
     }
     if let Some(score) = &report.score {
         let grade = format!("{:?}", score.grade);
@@ -523,41 +629,41 @@ fn render_pretty(report: &ScanReport, config: &ScanConfig) {
         } else {
             String::new()
         };
-        println!(
+        lines.push(format!(
             "score     {} ({}{})",
             th.grade_text(&grade, &format!("{}/100", score.value)),
             grade,
             coverage
-        );
+        ));
         for axis in &score.axes {
             let knee = match (&axis.refined_failed_at, &axis.failed_at) {
                 (Some(refined), _) => format!(" \u{b7} dies at {refined}"),
                 (None, Some(failed)) => format!(" \u{b7} failed {failed}"),
                 _ => String::new(),
             };
-            println!(
+            lines.push(format!(
                 "  {:12} {}/{}{}",
                 format!("{:?}", axis.axis).to_lowercase(),
                 axis.passed,
                 axis.total,
                 knee
-            );
+            ));
         }
         if let Some(uec) = score.uec {
-            println!(
+            lines.push(format!(
                 "  uec margin {:.2} (grade {:?} · worst block {}/{} ec)",
                 uec.margin, uec.grade, uec.worst_block_errors, uec.worst_block_capacity
-            );
+            ));
         }
         if let Some(line) = budget_line(report, config) {
-            println!("{}", th.dim(&line));
+            lines.push(th.dim(&line));
         }
         if let Some(iso) = score.iso15415 {
-            println!(
+            lines.push(format!(
                 "iso15415  overall {:?} (informed, not certified)",
                 iso.overall
-            );
-            println!(
+            ));
+            lines.push(format!(
                 "  contrast {:.2}/{:?} · modulation {:.2}/{:?} · axial {:.3}/{:?} · fixed-pattern {:.2}/{:?}",
                 iso.symbol_contrast.value,
                 iso.symbol_contrast.grade,
@@ -566,24 +672,45 @@ fn render_pretty(report: &ScanReport, config: &ScanConfig) {
                 iso.axial_nonuniformity.value,
                 iso.axial_nonuniformity.grade,
                 iso.fixed_pattern_damage.value,
-                iso.fixed_pattern_damage.grade,
-            );
+                iso.fixed_pattern_damage.grade
+            ));
         }
     }
-    if let Some(alpha) = &report.alpha {
-        render_alpha(alpha);
-    }
-    render_retail(report.retail.as_ref());
+    lines.extend(report.alpha.iter().flat_map(alpha_lines));
+    lines.extend(report.retail.iter().flat_map(retail_lines));
     for hint in &report.hints {
-        println!("hint      {hint:?}");
+        let (kind, fields) = kind_and_fields(serde_json::to_value(hint), "hint");
+        let fields: Vec<String> = fields
+            .iter()
+            .map(|(name, value)| format!(" · {name} {value}"))
+            .collect();
+        lines.push(format!("hint      {kind}{}", fields.concat()));
     }
-    for line in other_code_lines(report) {
-        println!("{line}");
+    lines.extend(other_code_lines(report));
+    lines.push(th.dim(&format!("took      {:.0}ms", report.trace.total_ms)));
+    lines
+}
+
+/// `--plain`: the format and the text of each code, a tab between the two,
+/// which is in neither.
+fn plain_lines(report: &ScanReport) -> Vec<String> {
+    let line = |code: &Detection| {
+        let text = sanitize_terminal(&code.content.text, code.content.charset);
+        format!("{}\t{text}", code.symbology.name())
+    };
+    report.detections.iter().map(line).collect()
+}
+
+/// What `--plain` has to say beside its lines, for the person and not for the
+/// next program: no code, or codes the budget may have left out.
+fn plain_notice(report: &ScanReport, config: &ScanConfig) -> Option<String> {
+    if report.detections.is_empty() {
+        return Some(not_found_line(report, config));
     }
-    println!(
-        "{}",
-        th.dim(&format!("took      {:.0}ms", report.trace.total_ms))
-    );
+    cut(report).then(|| {
+        let budget = budget_phrase(config);
+        format!("{budget} ran out, some codes may be missing (--budget-ms 0 = unbounded)")
+    })
 }
 
 /// Resolve `--score-preset` OR `--score-skip-axes` into the skip list
@@ -591,12 +718,9 @@ fn render_pretty(report: &ScanReport, config: &ScanConfig) {
 fn parse_axis_posture(axes: &[String], preset: Option<&str>) -> Result<Vec<StressAxis>, ExitCode> {
     if let Some(name) = preset {
         let Some(preset) = ScorePreset::from_name(name) else {
-            let th = term::Theme::auto_stderr();
-            eprintln!(
-                "{} unknown score preset `{name}` — expected design | capture",
-                th.err_strong("✖")
-            );
-            return Err(ExitCode::from(2));
+            return Err(refuse(&format!(
+                "unknown score preset `{name}` — expected design | capture"
+            )));
         };
         return Ok(preset.skips());
     }
@@ -608,13 +732,10 @@ fn parse_skip_axes(args: &[String]) -> Result<Vec<StressAxis>, ExitCode> {
     let mut skip = Vec::with_capacity(args.len());
     for name in args {
         let Some(axis) = StressAxis::from_name(name) else {
-            let th = term::Theme::auto_stderr();
-            eprintln!(
-                "{} unknown stress axis `{name}` — expected resolution | blur | \
-                 contrast | perspective | rotation | lighting",
-                th.err_strong("✖")
-            );
-            return Err(ExitCode::from(2));
+            return Err(refuse(&format!(
+                "unknown stress axis `{name}` — expected resolution | blur | \
+                 contrast | perspective | rotation | lighting"
+            )));
         };
         skip.push(axis);
     }
@@ -626,12 +747,9 @@ fn parse_skip_checks(args: &[String]) -> Result<Vec<ScoreCheck>, ExitCode> {
     let mut checks = Vec::with_capacity(args.len());
     for name in args {
         let Some(check) = ScoreCheck::from_name(name) else {
-            let th = term::Theme::auto_stderr();
-            eprintln!(
-                "{} unknown score check `{name}` — expected uec | iso15415 | alpha_envelope",
-                th.err_strong("✖")
-            );
-            return Err(ExitCode::from(2));
+            return Err(refuse(&format!(
+                "unknown score check `{name}` — expected uec | iso15415 | alpha_envelope"
+            )));
         };
         checks.push(check);
     }
@@ -641,24 +759,18 @@ fn parse_skip_checks(args: &[String]) -> Result<Vec<ScoreCheck>, ExitCode> {
 /// Parse `--alpha-palette` colors with the CLI's loud-typo posture.
 fn parse_palette_args(args: &[String]) -> Result<Vec<[u8; 3]>, ExitCode> {
     if args.len() > qrcode_barcode_scanner::ScanConfig::MAX_ALPHA_PALETTE {
-        let th = term::Theme::auto_stderr();
-        eprintln!(
-            "{} alpha palette too large: {} colors (max {})",
-            th.err_strong("✖"),
+        return Err(refuse(&format!(
+            "alpha palette too large: {} colors (max {})",
             args.len(),
             qrcode_barcode_scanner::ScanConfig::MAX_ALPHA_PALETTE
-        );
-        return Err(ExitCode::from(2));
+        )));
     }
     let mut palette = Vec::with_capacity(args.len());
     for name in args {
         let Some(color) = AlphaBackground::palette_color(name) else {
-            let th = term::Theme::auto_stderr();
-            eprintln!(
-                "{} unknown palette color `{name}` — expected white | black | #rrggbb",
-                th.err_strong("✖")
-            );
-            return Err(ExitCode::from(2));
+            return Err(refuse(&format!(
+                "unknown palette color `{name}` — expected white | black | #rrggbb"
+            )));
         };
         palette.push(color);
     }
@@ -673,12 +785,9 @@ fn parse_alpha_arg(arg: Option<&str>) -> Result<Option<AlphaBackground>, ExitCod
     if let Some(mode) = AlphaBackground::from_name(name) {
         return Ok(Some(mode));
     }
-    let th = term::Theme::auto_stderr();
-    eprintln!(
-        "{} unknown alpha background `{name}` — expected auto | white | black | none | #rrggbb",
-        th.err_strong("✖")
-    );
-    Err(ExitCode::from(2))
+    Err(refuse(&format!(
+        "unknown alpha background `{name}` — expected auto | white | black | none | #rrggbb"
+    )))
 }
 
 /// Parse `--retail` through the core's one parser, so a typo is the same
@@ -687,27 +796,7 @@ fn parse_retail_arg(arg: Option<&str>) -> Result<RetailMode, ExitCode> {
     let Some(name) = arg else {
         return Ok(RetailMode::Off);
     };
-    RetailMode::from_name(name).map_err(|error| {
-        let th = term::Theme::auto_stderr();
-        eprintln!("{} {} [{}]", th.err_strong("✖"), error, error.code());
-        ExitCode::from(2)
-    })
-}
-
-/// `--capabilities`: this binary's readers as JSON on stdout (spec/01
-/// § Capabilities), exit 0.
-fn print_capabilities() -> ExitCode {
-    match serde_json::to_string_pretty(&Capabilities::current()) {
-        Ok(json) => {
-            println!("{json}");
-            ExitCode::SUCCESS
-        }
-        Err(error) => {
-            let th = term::Theme::auto_stderr();
-            eprintln!("{} serialization failed: {error}", th.err_strong("✖"));
-            ExitCode::from(2)
-        }
-    }
+    RetailMode::from_name(name).map_err(|error| refuse_scan(&error))
 }
 
 /// The profile the options ask for: the named one as it is, or its
@@ -730,11 +819,7 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
     // the scan back to every symbology).
     let formats = match ScanConfig::formats_from_names(&cli.formats) {
         Ok(formats) => formats,
-        Err(error) => {
-            let th = term::Theme::auto_stderr();
-            eprintln!("{} {} [{}]", th.err_strong("✖"), error, error.code());
-            return Err(ExitCode::from(2));
-        }
+        Err(error) => return Err(refuse_scan(&error)),
     };
     // --retail: a mode name, loud on a typo (an ignored name would turn the
     // retail block off in silence).
@@ -751,11 +836,13 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
             && formats.is_empty()
             && !cli.gs1_digital_link_legacy
             && retail == RetailMode::Off
+            && !cli.plain
         {
             cli.profile.into()
         } else {
             // The core crate's `spec_golden` test mirrors this branch in its
-            // `cli_profile` to rescan the goldens: change both together.
+            // `cli_profile` to rescan the goldens: change both together
+            // (`--plain` aside, which prints no report).
             let mut config = ScanProfile::from(cli.profile).config();
             if let Some(ms) = cli.budget_ms {
                 config.budget_ms = (ms > 0).then_some(u64::from(ms));
@@ -769,16 +856,51 @@ fn scan_profile(cli: &Cli) -> Result<ScanProfile, ExitCode> {
             config.formats = formats;
             config.gs1_digital_link_legacy = cli.gs1_digital_link_legacy;
             config.retail = retail;
+            // no line of --plain says a score: the whole budget is for the
+            // codes, and a cut then means that codes may be missing
+            if cli.plain {
+                config.score_depth = ScoreDepth::Off;
+            }
             ScanProfile::Custom(config)
         },
     )
 }
 
+/// Why `image` could not be read, and what to do about it.
+fn unread(image: &Path, error: &std::io::Error) -> String {
+    let name = image.display();
+    if name.to_string().contains("://") {
+        format!("cannot read {name}: qrscan reads files, not addresses. Download the picture first")
+    } else if image.is_dir() {
+        format!("cannot read {name}: it is a folder. Name one picture in it")
+    } else if error.kind() == std::io::ErrorKind::NotFound {
+        // the words every system has for it, whatever the language of this one
+        format!("cannot read {name}: No such file or directory. Check the name and the folder")
+    } else {
+        format!("cannot read {name}: {error}")
+    }
+}
+
 fn main() -> ExitCode {
+    std::panic::catch_unwind(run).unwrap_or_else(|cause| match cause.downcast::<ExitCode>() {
+        // an answer that could not be written, already said
+        Ok(code) => *code,
+        // a fault of the program, already said by its panic: exit 101
+        Err(cause) => std::panic::resume_unwind(cause),
+    })
+}
+
+fn run() -> ExitCode {
     let cli = Cli::parse();
 
     if cli.capabilities {
-        return print_capabilities();
+        return match serde_json::to_string_pretty(&Capabilities::current()) {
+            Ok(json) => {
+                answer(&json);
+                ExitCode::SUCCESS
+            }
+            Err(error) => refuse(&format!("serialization failed: {error}")),
+        };
     }
     // clap requires the image whenever --capabilities is absent
     let Some(image) = cli.image.as_deref() else {
@@ -786,15 +908,7 @@ fn main() -> ExitCode {
     };
     let bytes = match std::fs::read(image) {
         Ok(bytes) => bytes,
-        Err(error) => {
-            let th = term::Theme::auto_stderr();
-            eprintln!(
-                "{} cannot read {}: {error}",
-                th.err_strong("✖"),
-                image.display()
-            );
-            return ExitCode::from(2);
-        }
+        Err(error) => return refuse(&unread(image, &error)),
     };
 
     let profile = match scan_profile(&cli) {
@@ -807,43 +921,38 @@ fn main() -> ExitCode {
     let scanner = Scanner::builder().profile(profile).build();
     let report = match scanner.scan(ImageInput::encoded(&bytes)) {
         Ok(report) => report,
-        Err(error) => {
-            let th = term::Theme::auto_stderr();
-            eprintln!("{} {} [{}]", th.err_strong("✖"), error, error.code());
-            return ExitCode::from(2);
-        }
+        Err(error) => return refuse_scan(&error),
     };
 
     if cli.score_only {
-        // No QR found is exit 1 (the header contract), even score-only; a
+        // No code found is exit 1 (the header contract), even score-only; a
         // missing score is never printed as a value — 0 would read as a
         // true zero score
         return match score_only(&report, &config) {
             ScoreOnly::Value(value) => {
-                println!("{value}");
+                answer(&value.to_string());
                 ExitCode::SUCCESS
             }
             ScoreOnly::NotFound(notice) => {
-                eprintln!("{notice}");
+                say(&notice);
                 ExitCode::from(1)
             }
-            ScoreOnly::Refused(code, reason) => {
-                let th = term::Theme::auto_stderr();
-                eprintln!("{} {reason}", th.err_strong("✖"));
-                ExitCode::from(code)
-            }
+            ScoreOnly::Refused(code, reason) => refuse_with(code, &reason),
         };
     }
-    if cli.pretty {
-        render_pretty(&report, &config);
+    if cli.plain {
+        if let Some(notice) = plain_notice(&report, &config) {
+            say(&notice);
+        }
+        if !report.detections.is_empty() {
+            answer(&plain_lines(&report).join("\n"));
+        }
+    } else if cli.pretty {
+        answer(&pretty_lines(&report, &config).join("\n"));
     } else {
         match serde_json::to_string_pretty(&report) {
-            Ok(json) => println!("{json}"),
-            Err(error) => {
-                let th = term::Theme::auto_stderr();
-                eprintln!("{} serialization failed: {error}", th.err_strong("✖"));
-                return ExitCode::from(2);
-            }
+            Ok(json) => answer(&json),
+            Err(error) => return refuse(&format!("serialization failed: {error}")),
         }
     }
 
@@ -908,12 +1017,12 @@ mod tests {
         // no detection: the 0.9 notice, or the cut search
         assert_eq!(
             score_only(&report(false, false, false), &full),
-            ScoreOnly::NotFound("no QR code found — no score".to_owned())
+            ScoreOnly::NotFound("no code found — no score".to_owned())
         );
         assert_eq!(
             score_only(&report(false, false, true), &full),
             ScoreOnly::NotFound(
-                "no QR code found within the 4000 ms budget — no score (the search was cut: \
+                "no code found within the 4000 ms budget — no score (the search was cut: \
                  raise --budget-ms, 0 = unbounded)"
                     .to_owned()
             )
@@ -980,17 +1089,17 @@ mod tests {
         assert_eq!(missing_score_line(&report(false, false, true), &full), None);
         assert_eq!(
             not_found_line(&report(false, false, false), &full),
-            "no QR code found"
+            "no code found"
         );
         assert_eq!(
             not_found_line(&report(false, false, true), &full),
-            "no QR code found within the 4000 ms budget — not final (--budget-ms 0 = unbounded)"
+            "no code found within the 4000 ms budget — not final (--budget-ms 0 = unbounded)"
         );
         assert_eq!(
             budget_line(&report(true, true, true), &full).as_deref(),
             Some(
-                "budget    4000 ms exhausted — the score is complete; knee refinements or \
-                 envelope probes were cut"
+                "budget    4000 ms exhausted — the score is complete, some of its details may \
+                 be missing (--budget-ms 0 = unbounded)"
             )
         );
         assert_eq!(budget_line(&report(true, true, false), &full), None);
@@ -1022,6 +1131,24 @@ mod tests {
         assert_eq!(
             cut_line(&report(true, false, false), &ScanConfig::frame()),
             None
+        );
+    }
+
+    #[test]
+    fn plain_says_when_codes_are_missing_and_nothing_else() {
+        let full = ScanConfig::full();
+        let notice = |detected, cut| plain_notice(&report(detected, false, cut), &full);
+        assert_eq!(notice(true, false), None);
+        assert_eq!(notice(false, false).as_deref(), Some("no code found"));
+        assert_eq!(
+            notice(false, true).as_deref(),
+            Some("no code found within the 4000 ms budget — not final (--budget-ms 0 = unbounded)")
+        );
+        assert_eq!(
+            notice(true, true).as_deref(),
+            Some(
+                "the 4000 ms budget ran out, some codes may be missing (--budget-ms 0 = unbounded)"
+            )
         );
     }
 }

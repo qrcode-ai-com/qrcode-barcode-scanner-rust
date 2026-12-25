@@ -214,12 +214,17 @@ configuration, cache or state.
   reader of another one. The names are those a report uses, listed by
   `qrscan --capabilities`, and the report repeats them in `trace.formats`.
   Without the option every symbology is read.
+- `--plain`, from version 0.15.0, prints one line for each code: its format, a
+  tab and its text. A tab, a line break or a terminal sequence inside a text is
+  escaped, so a line always holds one code.
 - Decoded text is data from the image: `qrscan` never opens or follows it. The
   JSON report carries it as a JSON string, with control characters escaped;
-  `--pretty` also escapes invisible and direction-changing characters.
+  `--plain` and `--pretty` also escape invisible and direction-changing
+  characters.
 - `--pretty` and error messages are coloured on a terminal. `NO_COLOR` turns
   colour off, `CLICOLOR_FORCE` turns it on elsewhere, and `NO_COLOR` wins. The
-  JSON report and the `--score-only` value never contain colour codes.
+  JSON report, the lines of `--plain` and the `--score-only` value never contain
+  colour codes.
 - Windows PowerShell 5.1 re-encodes a program's output when `>` redirects it,
   which can alter non-ASCII text. To save a report unchanged, redirect through
   cmd.exe: `cmd /c ".\qrscan.exe image.png > report.json"`.
@@ -260,10 +265,13 @@ Which prebuilt qrscan file fits my system, and how do I verify it before I run i
 | Code | Meaning |
 |---|---|
 | `0` | At least one symbol was decoded. With `--score-only`, its score is the only output. `--capabilities`, `--version` and `--help` also exit 0. |
-| `1` | No symbol was decoded, in every output mode. In JSON and `--pretty` modes the report is still printed and is a valid result; it is final only when `trace.budget_exhausted` is `false`. With `--score-only`, stdout is empty and a notice goes to stderr. |
+| `1` | No symbol was decoded, in every output mode. In JSON and `--pretty` modes the report is still printed and is a valid result; it is final only when `trace.budget_exhausted` is `false`. With `--plain` and `--score-only`, stdout is empty and a notice goes to stderr. |
 | `2` | Invalid usage, unreadable input or a fault, listed below. Stdout is empty and the reason is on stderr. |
 | `3` | Only with `--score-only`: a symbol was decoded, but the budget ran out before its score was complete. Stdout is empty. Retry with a larger `--budget-ms`; with `--budget-ms 0` this code never occurs. |
-| `101` | `qrscan` panicked, for example because its output could not be written. The panic message is on stderr. |
+| `101` | `qrscan` panicked: a fault of the program. The panic message is on stderr. Before version 0.15.0, also when its output could not be written. |
+
+A program that stops reading early, as in `qrscan image.png | head -1`, changes nothing from version 0.15.0: the exit
+code is the one of the scan.
 
 Exit 2 covers:
 
@@ -277,6 +285,8 @@ Exit 2 covers:
 - an image file that cannot be read, such as a missing file or a directory;
 - a scan error, whose message ends with its code in brackets, for example
   `[QRS-001]` when the bytes are not a decodable image;
+- an answer that cannot be written, for example on a full disk, from version
+  0.15.0;
 - with `--score-only`, a configuration that computes no score
   (`--profile frame`, or every stress axis skipped), or a contained internal
   fault that left the score absent.

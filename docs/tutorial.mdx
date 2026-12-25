@@ -79,8 +79,12 @@ This is the actual `qrscan --pretty --budget-ms 0` output for the
 
 ```text
 content   WIFI:T:WPA;S:Cafe Guest;P:flat-white-26;;   ← decoded text (raw: in the JSON report, run without --pretty)
-symbology QrCode                             ← physical code type
-payload   Wifi { ssid: "Cafe Guest", security: "WPA", password: Some("flat-white-26"), hidden: false }   ← classified meaning
+symbology qr_code                            ← physical code type
+payload   wifi                               ← classified meaning, then its fields
+  hidden       false
+  password     flat-white-26
+  security     WPA
+  ssid         Cafe Guest
 symbol    v3 · 29x29 modules                 ← QR version 3, 29×29 grid
 engines   rxing+rqrr                         ← both engines read it: one content
 score     77/100 (Good)                      ← the margin, not "it decoded"
