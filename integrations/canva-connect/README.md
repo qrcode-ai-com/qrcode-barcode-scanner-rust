@@ -6,7 +6,7 @@ This is an opt-in **Outside Canva** integration for operators who host their own
 
 ## Run locally
 
-Install Node.js 22.6 or later and `qrscan` 0.13.0 on the server. With Rust installed, run `cargo install --locked qrcode-barcode-scanner-cli --version 0.13.0`. Verify with `qrscan --version`. The connector uses the Node standard library and requires no npm installation.
+Install Node.js 22.6 or later and the newest `qrscan` on the server. With Rust installed, run `cargo install --locked qrcode-barcode-scanner-cli`. Verify with `qrscan --version`: it must say 0.14.2 or newer, because a crafted picture can block or end an [earlier version](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories). The connector uses the Node standard library and requires no npm installation.
 
 1. In the Canva Developer Portal, enable **Outside Canva → Canva REST APIs** for your public or private app that acts on behalf of a user. Enable **design metadata read** (`design:meta:read`) and **design content read** (`design:content:read`).
 2. Register the exact redirect URI `http://127.0.0.1:3000/oauth/callback` for local development. Use the same hostname when opening the service.

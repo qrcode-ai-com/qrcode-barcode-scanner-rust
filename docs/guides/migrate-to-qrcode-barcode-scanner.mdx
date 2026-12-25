@@ -3,9 +3,16 @@ title: "Migrate to qrcode-barcode-scanner"
 description: "From 0.11.0 the scanner's packages carry new names. What changed, what did not, and how to move each runtime."
 ---
 
+<Warning>
+**Install 0.14.2 or newer.** Every version before it, under the new names and the former ones, holds
+[two security defects](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories):
+one crafted picture can keep a scan busy, fill the memory or end the process. The former names get no
+fix.
+</Warning>
+
 <Note>
-This page records the rename of **5 November 2026**, so its commands name 0.11.0,
-the first version under the new names. For a new install, use the commands of
+This page records the rename of **5 November 2026**: 0.11.0 was the first version
+under the new names. Its commands install the newest one. For a new install, see
 [choosing a surface](/guides/choosing-a-surface). The Flutter, Android and Swift
 packages, the MCP server, the agent skill and the container image followed under
 the new names after that day; the
@@ -55,7 +62,7 @@ not repeated here.
 
 Releases up to 0.10.x stay installable under their previous names and are not
 modified. Nothing from 0.11.0 on is published under a previous name, and there
-are no alias or wrapper packages: moving to 0.11.0 means changing the package
+are no alias or wrapper packages: moving on means changing the package
 name.
 
 ## Per runtime
@@ -79,10 +86,11 @@ name.
 For each runtime you use:
 
 1. Remove the previous package.
-2. Add the published 0.11.0 package for that runtime using the pinned command below.
+2. Add the package under its new name, with the command below.
 3. Change the imports.
 4. Rebuild your lockfiles, and clear CI caches that hold the previous package.
-5. Run one scan and check that the report's `versions.scanner` is `"0.11.0"`.
+5. Run one scan and check that the report's `versions.scanner` is the version you installed,
+   0.14.2 or newer.
 
 The commands that remove the previous packages: the Rust library of your project, the installed `qrscan` 0.10.x, then
 the npm and Python packages.
@@ -101,7 +109,7 @@ changes no type, function or feature name: only the crate name and its import
 path change.
 
 ```bash
-cargo add qrcode-barcode-scanner@=0.11.0
+cargo add qrcode-barcode-scanner
 ```
 
 ```rust
@@ -120,14 +128,14 @@ and the exit codes are unchanged, so scripts that call `qrscan` need no edit.
 Install the published crate:
 
 ```bash
-cargo install qrcode-barcode-scanner-cli --version 0.11.0 --locked
+cargo install qrcode-barcode-scanner-cli --locked
 qrscan --version
 ```
 
-The [public 0.11.0 GitHub release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner/releases/tag/v0.11.0)
-also carries prebuilt `qrcode-barcode-scanner-cli-0.11.0-<target>` archives and
-`qrcode-barcode-scanner-cli-0.11.0-SHA256SUMS`. Use the matching native archive
-and verify its checksum before running it.
+The [newest GitHub release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/latest)
+also carries prebuilt `qrcode-barcode-scanner-cli-<version>-<target>` archives
+and `qrcode-barcode-scanner-cli-<version>-SHA256SUMS`. Use the matching native
+archive and verify its checksum before running it.
 
 ### Node
 
@@ -137,7 +145,7 @@ addon file inside each is now `qrcode-barcode-scanner.<suffix>.node`. Install
 the parent; its optional dependencies select the host's addon automatically:
 
 ```bash
-npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner@0.11.0
+npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner
 ```
 
 ```js
@@ -164,7 +172,7 @@ loader option `variant: 'compatible'` still selects the same module. There is
 one physical portable WASM module, without SIMD, not two runtime variants.
 
 ```bash
-npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm@0.11.0
+npm install --save-exact @qrcode-ai-com/qrcode-barcode-scanner-wasm
 ```
 
 ```js
@@ -177,7 +185,7 @@ Change `import qrcode_ai_scanner` to `import qrcode_barcode_scanner`; the
 functions and the report they return are the same. Install the public package:
 
 ```bash
-python -m pip install qrcode-barcode-scanner==0.11.0
+python -m pip install qrcode-barcode-scanner
 ```
 
 ```python
@@ -226,7 +234,7 @@ and digests.
   names and two engines: uninstall the previous one.
 - **Python requirements on `qrcode-ai-scanner` 0.10 or later.** They never
   resolved: PyPI has no 0.10.x under that name. Point them at
-  `qrcode-barcode-scanner==0.11.0`.
+  `qrcode-barcode-scanner>=0.14.2`.
 
 ## Retained spellings in 0.11
 
