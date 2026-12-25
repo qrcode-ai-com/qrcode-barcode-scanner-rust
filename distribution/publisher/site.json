@@ -156,6 +156,14 @@
         "scan_covered": {
           "src": "/assets/af/covered.webp",
           "alt": "’n Pakkie se etiket wat twee keer gewys word: eers bedek kleeflint ’n hoek van die QR-kode, dan is die hoek oop en die kode omlyn."
+        },
+        "photo_cut": {
+          "src": "/assets/af/cut.webp",
+          "alt": "Dieselfde konsertplakkaat twee keer: van naby, met een kant van die QR-kode afgesny, en dan die hele plakkaat met ’n raam om die klein kode."
+        },
+        "photo_several": {
+          "src": "/assets/af/market.webp",
+          "alt": "’n Denimblou marktafel van bo af. Tussen nartjies, botterskorsie, avokado’s, beet en patats is daar vyf kodes: ’n strepieskode op die etiket vir nartjies, ’n QR-kode op die bordjie “Vandag groentesop”, ’n Data Matrix op die oranje tiemiekaartjie, en op die strokie nog ’n strepieskode en ’n Aztec-kode."
         }
       }
     },
@@ -249,6 +257,14 @@
         "scan_covered": {
           "src": "/assets/id/covered.webp",
           "alt": "Label paket yang ditampilkan dua kali: selotip menutupi satu sudut QR code, lalu sudutnya terbuka dan kodenya diberi bingkai."
+        },
+        "photo_cut": {
+          "src": "/assets/id/cut.webp",
+          "alt": "Poster konser yang sama ditampilkan dua kali: dari dekat dengan satu sisi QR code terpotong, lalu poster utuh dengan kode kecil yang diberi bingkai."
+        },
+        "photo_several": {
+          "src": "/assets/id/market.webp",
+          "alt": "Meja pasar bertaplak merah muda cerah dilihat dari atas, dengan jeruk nipis, pisang kecil, ketumbar, serai, cabai rawit, manggis, dan bawang merah di sekitar lima kode: barcode pada label jeruk nipis, QR code pada papan “Sambal hari ini”, Data Matrix pada kartu serai hijau, serta satu barcode lagi dan kode Aztec pada struk."
         }
       }
     },
@@ -342,6 +358,14 @@
         "scan_covered": {
           "src": "/assets/ms/covered.webp",
           "alt": "Label bungkusan ditunjukkan dua kali: pita pelekat menutup satu bucu kod QR, kemudian bucu itu terdedah dan kod ditandai dengan bingkai."
+        },
+        "photo_cut": {
+          "src": "/assets/ms/cut.webp",
+          "alt": "Poster konsert yang sama ditunjukkan dua kali: dari dekat dengan satu sisi kod QR terpotong, kemudian poster penuh dengan kod kecil yang dibingkaikan."
+        },
+        "photo_several": {
+          "src": "/assets/ms/market.webp",
+          "alt": "Kain pasar merah jambu dilihat dari atas. Antara limau nipis, pisang emas, daun ketumbar, serai, cili padi dan bawang merah ada lima kod: kod bar pada label limau nipis, kod QR pada tanda “Hari ini sambal”, Data Matrix pada kad biru untuk serai, serta satu lagi kod bar dan kod Aztec pada resit."
         }
       }
     },
@@ -434,6 +458,14 @@
         "scan_covered": {
           "src": "/assets/ca/covered.webp",
           "alt": "L’etiqueta d’un paquet, dues vegades: primer una cinta adhesiva tapa una cantonada del codi QR; després, la cantonada és lliure i el codi té un marc al voltant."
+        },
+        "photo_cut": {
+          "src": "/assets/ca/cut.webp",
+          "alt": "El mateix cartell de concert dues vegades: de prop, amb un costat del codi QR tallat, i sencer, amb el codi petit dins d’un requadre."
+        },
+        "photo_several": {
+          "src": "/assets/ca/market.webp",
+          "alt": "Una taula de mercat vermella vista des de dalt. Entre tomàquets, pebrots verds, olives, cogombres, romaní i un formatge fresc hi ha cinc codis: un codi de barres a l’etiqueta dels tomàquets, un codi QR al rètol «Avui amanida», un Data Matrix a la targeta blava del romaní i, al tiquet, un altre codi de barres i un codi Aztec."
         }
       }
     },
@@ -526,6 +558,14 @@
         "scan_covered": {
           "src": "/assets/cs/covered.webp",
           "alt": "Štítek na balíku, ukázaný dvakrát: lepicí páska zakrývá roh QR kódu, potom je roh volný a kód orámovaný."
+        },
+        "photo_cut": {
+          "src": "/assets/cs/cut.webp",
+          "alt": "Stejný plakát na koncert dvakrát: záběr zblízka, kde má QR kód uříznutou jednu stranu, a celý plakát s orámovaným malým kódem."
+        },
+        "photo_several": {
+          "src": "/assets/cs/market.webp",
+          "alt": "Korálový ubrus na tržišti při pohledu shora. Mezi paprikami, švestkami, česnekem, kukuřicí, makovicemi a liškami je pět kódů: čárový kód na štítku švestek, QR kód na cedulce „Dnes lečo“, Data Matrix na modré kartičce máku a na účtence další čárový kód a kód Aztec."
         }
       }
     },
@@ -619,6 +659,14 @@
         "scan_covered": {
           "src": "/assets/da/covered.webp",
           "alt": "En pakkeetiket vist to gange: Først dækker et stykke tape et hjørne af QR-koden, derefter er hjørnet frit, og koden er indrammet."
+        },
+        "photo_cut": {
+          "src": "/assets/da/cut.webp",
+          "alt": "Den samme koncertplakat to gange: et nærbillede, hvor den ene side af QR-koden er skåret af, og hele plakaten med ramme om den lille kode."
+        },
+        "photo_several": {
+          "src": "/assets/da/market.webp",
+          "alt": "Et himmelblåt torvebord set oppefra. Mellem nye kartofler, dild, ærter, radiser, jordbær og rugbrød er der fem koder: en stregkode på jordbærrenes etiket, en QR-kode på skiltet »I dag koldskål«, en Data Matrix på et rødt kort med dild og endnu en stregkode og en Aztec-kode på en bon."
         }
       }
     },
@@ -670,6 +718,14 @@
         "scan_covered": {
           "src": "/assets/de/covered.webp",
           "alt": "Ein Paketetikett, zweimal gezeigt: Erst verdeckt Klebeband eine Ecke des QR-Codes, dann ist die Ecke frei und der Code umrandet."
+        },
+        "photo_cut": {
+          "src": "/assets/de/cut.webp",
+          "alt": "Dasselbe Konzertplakat zweimal: einmal aus der Nähe, eine Seite des QR-Codes ist abgeschnitten, einmal ganz, der kleine Code ist umrahmt."
+        },
+        "photo_several": {
+          "src": "/assets/de/market.webp",
+          "alt": "Ein mintgrüner Markttisch von oben mit weißem Spargel, Kirschen, Kohlrabi, Dill, Radieschen und Roggenbrot rund um fünf Codes: ein Barcode auf dem Kirschenschild, ein QR-Code auf dem Schild „Heute Spargel“, ein Data Matrix auf der roten Dillkarte, ein zweiter Barcode und ein Aztec-Code auf dem Kassenbon."
         }
       }
     },
@@ -721,6 +777,14 @@
         "scan_covered": {
           "src": "/assets/es/covered.webp",
           "alt": "La etiqueta de un paquete, dos veces: una cinta adhesiva tapa una esquina del código QR; después, la esquina queda libre y el código, con un marco."
+        },
+        "photo_cut": {
+          "src": "/assets/es/cut.webp",
+          "alt": "Un cartel de concierto repetido: primero de cerca, con un lado del código QR cortado, y después entero, con el código pequeño recuadrado."
+        },
+        "photo_several": {
+          "src": "/assets/es/market.webp",
+          "alt": "Una mesa de mercado roja vista desde arriba, con tomates, pimientos verdes, aceitunas, pepinos, romero y un queso fresco alrededor de cinco códigos: un código de barras en la etiqueta de los tomates, un código QR en la etiqueta «Hoy gazpacho», un Data Matrix en la tarjeta verde del romero, y otro código de barras y un código Aztec en el recibo."
         }
       }
     },
@@ -813,6 +877,14 @@
         "scan_covered": {
           "src": "/assets/es-mx/covered.webp",
           "alt": "La etiqueta de un paquete, dos veces: primero una cinta adhesiva tapa una esquina del código QR; luego la esquina queda libre y el código tiene un marco."
+        },
+        "photo_cut": {
+          "src": "/assets/es-mx/cut.webp",
+          "alt": "El mismo cartel de concierto dos veces: de cerca, con un lado del código QR cortado, y completo, con el código chico dentro de un recuadro."
+        },
+        "photo_several": {
+          "src": "/assets/es-mx/market.webp",
+          "alt": "Un puesto de tianguis con mantel amarillo visto desde arriba. Entre papaya, mangos, maracuyá y cilantro hay cinco códigos: un código de barras en la etiqueta de los mangos, un código QR en el letrero “Hoy aguachile”, un Data Matrix en la tarjeta azul del cilantro y, en el ticket, otro código de barras y un código Aztec."
         }
       }
     },
@@ -863,6 +935,14 @@
         "scan_covered": {
           "src": "/assets/fr/covered.webp",
           "alt": "Une étiquette de colis vue deux fois : du ruban adhésif couvre un coin du QR code, puis le coin est libre et le code encadré."
+        },
+        "photo_cut": {
+          "src": "/assets/fr/cut.webp",
+          "alt": "La même affiche de concert deux fois : de près, avec un côté du QR code coupé, puis en entier, avec le petit code encadré."
+        },
+        "photo_several": {
+          "src": "/assets/fr/market.webp",
+          "alt": "Une nappe de lin abricot vue de dessus, avec des abricots, des courgettes, du thym, des fromages de chèvre et de l’ail nouveau autour de cinq codes : un code-barres sur une étiquette d’abricots, un QR code sur une étiquette « Tarte ce soir », un Data Matrix sur une carte verte de thym, un second code-barres et un code Aztec sur un ticket."
         }
       }
     },
@@ -956,6 +1036,14 @@
         "scan_covered": {
           "src": "/assets/fr-ca/covered.webp",
           "alt": "Une étiquette de colis montrée deux fois : du ruban adhésif couvre d’abord un coin du code QR, puis le coin est dégagé et le code est encadré."
+        },
+        "photo_cut": {
+          "src": "/assets/fr-ca/cut.webp",
+          "alt": "Une affiche de concert montrée deux fois : en gros plan, avec un côté du code QR coupé, puis au complet, avec le petit code encadré."
+        },
+        "photo_several": {
+          "src": "/assets/fr-ca/market.webp",
+          "alt": "Une table de marché bleu ciel vue d’en haut. Parmi les patates nouvelles, les petits pois, les radis, les fraises, les bleuets et le pain de seigle, il y a cinq codes : un code-barres sur l’étiquette des fraises, un code QR sur l’écriteau « Aujourd’hui tarte aux bleuets », un Data Matrix sur la carte violette de l’aneth et, sur le reçu, un autre code-barres et un code Aztec."
         }
       }
     },
@@ -1048,6 +1136,14 @@
         "scan_covered": {
           "src": "/assets/is/covered.webp",
           "alt": "Merkimiði á pakka sýndur tvisvar: fyrst hylur límband eitt horn QR-kóðans, svo sést hornið og kominn er rammi utan um kóðann."
+        },
+        "photo_cut": {
+          "src": "/assets/is/cut.webp",
+          "alt": "Sama tónleikaplakatið tvisvar: nærmynd þar sem ein hlið QR-kóðans er skorin af og svo allt plakatið með ramma utan um litla kóðann."
+        },
+        "photo_several": {
+          "src": "/assets/is/market.webp",
+          "alt": "Himinblátt markaðsborð séð ofan frá. Innan um nýjar kartöflur, baunir, radísur, jarðarber, bláber og rúgbrauð eru fimm kóðar: strikamerki á miða jarðarberjanna, QR-kóði á skiltinu „Í dag plokkfiskur“, Data Matrix á brúna dillspjaldinu og á kvittuninni annað strikamerki og Aztec-kóði."
         }
       }
     },
@@ -1098,6 +1194,14 @@
         "scan_covered": {
           "src": "/assets/it/covered.webp",
           "alt": "L’etichetta di un pacco mostrata due volte: del nastro adesivo copre un angolo del QR code, poi l’angolo è libero e il codice è incorniciato."
+        },
+        "photo_cut": {
+          "src": "/assets/it/cut.webp",
+          "alt": "La locandina di un concerto mostrata due volte: da vicino, con un lato del QR code tagliato, e per intero, con il piccolo codice incorniciato."
+        },
+        "photo_several": {
+          "src": "/assets/it/market.webp",
+          "alt": "Un banco del mercato di legno azzurro visto dall’alto, con pomodorini, zucchine con il fiore, basilico, cipollotti e un pezzo di pecorino attorno a cinque codici: un codice a barre sull’etichetta dei pomodorini, un QR code sull’etichetta «Fiori ripieni», un Data Matrix sul cartellino rosso del basilico, un altro codice a barre e un codice Aztec sullo scontrino."
         }
       }
     },
@@ -1191,6 +1295,14 @@
         "scan_covered": {
           "src": "/assets/lt/covered.webp",
           "alt": "Siuntos etiketė, rodoma du kartus: lipni juosta dengia QR kodo kampą, paskui kampas atidengtas, o kodas apvestas rėmeliu."
+        },
+        "photo_cut": {
+          "src": "/assets/lt/cut.webp",
+          "alt": "Tas pats koncerto plakatas du kartus: vaizdas iš arti, kuriame nukirpta viena QR kodo kraštinė, ir visas plakatas su įrėmintu mažu kodu."
+        },
+        "photo_several": {
+          "src": "/assets/lt/market.webp",
+          "alt": "Žydras turgaus stalas iš viršaus. Tarp šviežių bulvių, krapų, žirnių, ridikėlių, braškių ir juodos duonos matyti penki kodai: brūkšninis kodas ant braškių etiketės, QR kodas ant kortelės „Šiandien šaltibarščiai“, „Data Matrix“ ant violetinės krapų kortelės, dar vienas brūkšninis kodas ir „Aztec“ kodas ant kvito."
         }
       }
     },
@@ -1283,6 +1395,14 @@
         "scan_covered": {
           "src": "/assets/hu/covered.webp",
           "alt": "Csomagcímke kétszer: ragasztószalag takarja a QR-kód egyik sarkát, aztán a sarok szabad, és keret veszi körül a kódot."
+        },
+        "photo_cut": {
+          "src": "/assets/hu/cut.webp",
+          "alt": "Ugyanaz a koncertplakát kétszer: közelről, ahol a QR-kód egyik oldala le van vágva, majd az egész plakát, a kis kód körül kerettel."
+        },
+        "photo_several": {
+          "src": "/assets/hu/market.webp",
+          "alt": "Korallszínű piaci terítő felülnézetből. A paprika, a szilva, a fokhagyma, a kukorica, a mákgubók és a rókagomba között öt kód van: vonalkód a szilva címkéjén, QR-kód a „Ma lecsó” táblán, Data Matrix a mák zöld kártyáján, valamint még egy vonalkód és egy Aztec-kód egy nyugtán."
         }
       }
     },
@@ -1376,6 +1496,14 @@
         "scan_covered": {
           "src": "/assets/nl/covered.webp",
           "alt": "Het etiket van een pakket, twee keer te zien: eerst zit er plakband over een hoek van de QR-code, daarna is de hoek vrij en de code omlijnd."
+        },
+        "photo_cut": {
+          "src": "/assets/nl/cut.webp",
+          "alt": "Een concertposter die twee keer te zien is: van dichtbij, met één kant van de QR-code eraf, en in zijn geheel, met een kader om de kleine code."
+        },
+        "photo_several": {
+          "src": "/assets/nl/market.webp",
+          "alt": "Een mintgroene markttafel van bovenaf gezien. Tussen witte asperges, kersen, koolrabi, dille, radijsjes en roggebrood staan vijf codes: een barcode op het kersenetiket, een QR-code op het bordje ‘Vandaag asperges’, een Data Matrix op een blauwe dillekaart, en een tweede barcode en een Aztec-code op een kassabon."
         }
       }
     },
@@ -1469,6 +1597,14 @@
         "scan_covered": {
           "src": "/assets/nb/covered.webp",
           "alt": "En pakkeetikett vist to ganger: Først dekker en teipbit et hjørne av QR-koden, deretter er hjørnet fritt og koden innrammet."
+        },
+        "photo_cut": {
+          "src": "/assets/nb/cut.webp",
+          "alt": "Samme konsertplakat to ganger: et nærbilde der den ene siden av QR-koden er kuttet av, og hele plakaten med ramme rundt den lille koden."
+        },
+        "photo_several": {
+          "src": "/assets/nb/market.webp",
+          "alt": "Et himmelblått torgbord sett ovenfra. Mellom nypoteter, dill, erter, reddiker, jordbær og rugbrød er det fem koder: en strekkode på etiketten til jordbærene, en QR-kode på skiltet «I dag fiskesuppe», en Data Matrix på et grønt kort for dill, og enda en strekkode og en Aztec-kode på en kvittering."
         }
       }
     },
@@ -1562,6 +1698,14 @@
         "scan_covered": {
           "src": "/assets/pl/covered.webp",
           "alt": "Etykieta na paczce pokazana dwa razy: taśma zakrywa róg kodu QR, potem róg jest odsłonięty, a kod obwiedziony ramką."
+        },
+        "photo_cut": {
+          "src": "/assets/pl/cut.webp",
+          "alt": "Ten sam plakat koncertu dwa razy: zbliżenie z uciętym bokiem kodu QR, a potem cały plakat z zaznaczonym małym kodem."
+        },
+        "photo_several": {
+          "src": "/assets/pl/market.webp",
+          "alt": "Miętowy stół na targu widziany z góry. Wśród białych szparagów, czereśni, kalarabki, koperku, rzodkiewek i chleba żytniego jest pięć kodów: kod kreskowy na etykiecie czereśni, kod QR na karteczce „Dziś szparagi”, Data Matrix na zielonej karcie koperku oraz drugi kod kreskowy i kod Aztec na paragonie."
         }
       }
     },
@@ -1613,6 +1757,14 @@
         "scan_covered": {
           "src": "/assets/pt-br/covered.webp",
           "alt": "A etiqueta de uma encomenda mostrada duas vezes: uma fita adesiva cobre um canto do QR Code; depois, o canto fica livre e o código, com contorno."
+        },
+        "photo_cut": {
+          "src": "/assets/pt-br/cut.webp",
+          "alt": "O mesmo cartaz de show duas vezes: de perto, com um lado do QR Code cortado, e inteiro, com o código pequeno destacado por uma moldura."
+        },
+        "photo_several": {
+          "src": "/assets/pt-br/market.webp",
+          "alt": "Uma mesa de feira com toalha amarela vista de cima, com mamão, maracujá, manga, quiabo, couve e coentro em volta de cinco códigos: um código de barras na etiqueta do maracujá, um QR Code na etiqueta “Suco do dia”, um Data Matrix no cartão roxo da couve e, no recibo, outro código de barras e um código Aztec."
         }
       }
     },
@@ -1706,6 +1858,14 @@
         "scan_covered": {
           "src": "/assets/pt-pt/covered.webp",
           "alt": "A etiqueta de uma encomenda mostrada duas vezes: primeiro, um pedaço de fita-cola tapa um canto do QR code; depois, o canto fica livre e o código tem um contorno."
+        },
+        "photo_cut": {
+          "src": "/assets/pt-pt/cut.webp",
+          "alt": "O mesmo cartaz de concerto duas vezes: ao perto, com um lado do QR code cortado, e depois inteiro, com o código pequeno assinalado por uma moldura."
+        },
+        "photo_several": {
+          "src": "/assets/pt-pt/market.webp",
+          "alt": "Uma banca de mercado vermelha vista de cima. Entre tomates, pimentos verdes, azeitonas, pepinos, alecrim e um queijo fresco, há cinco códigos: um código de barras na etiqueta dos tomates, um código QR no letreiro «Hoje sopa de tomate», um Data Matrix no cartão verde-azulado do alecrim e, no talão, outro código de barras e um código Aztec."
         }
       }
     },
@@ -1798,6 +1958,14 @@
         "scan_covered": {
           "src": "/assets/ro/covered.webp",
           "alt": "Eticheta unui colet arătată de două ori: o bandă adezivă acoperă un colț al codului QR, apoi colțul este liber și codul este încadrat."
+        },
+        "photo_cut": {
+          "src": "/assets/ro/cut.webp",
+          "alt": "Același afiș de concert de două ori: de aproape, cu o latură a codului QR tăiată, apoi întreg, cu codul mic încadrat de un chenar."
+        },
+        "photo_several": {
+          "src": "/assets/ro/market.webp",
+          "alt": "Pânză verde-smarald la piață, văzută de sus. Printre ardei, roșii, telemea, struguri, nuci și ceapă roșie sunt cinci coduri: un cod de bare pe eticheta strugurilor, un cod QR pe cartonașul „Azi zacuscă”, un Data Matrix pe cartonașul arămiu al nucilor, încă un cod de bare și un cod Aztec pe un bon."
         }
       }
     },
@@ -1890,6 +2058,14 @@
         "scan_covered": {
           "src": "/assets/sk/covered.webp",
           "alt": "Štítok na balíku, ukázaný dvakrát: lepiaca páska zakrýva roh QR kódu, potom je roh voľný a kód orámovaný."
+        },
+        "photo_cut": {
+          "src": "/assets/sk/cut.webp",
+          "alt": "Ten istý plagát na koncert dvakrát: záber zblízka, na ktorom má QR kód odrezanú jednu stranu, a celý plagát s orámovaným malým kódom."
+        },
+        "photo_several": {
+          "src": "/assets/sk/market.webp",
+          "alt": "Koralový obrus na trhovisku pri pohľade zhora. Medzi paprikami, slivkami, cesnakom, kukuricou, makovicami a kuriatkami je päť kódov: čiarový kód na štítku sliviek, QR kód na tabuľke „Dnes lečo“, Data Matrix na fialovej kartičke maku a na bločku ďalší čiarový kód a kód Aztec."
         }
       }
     },
@@ -1982,6 +2158,14 @@
         "scan_covered": {
           "src": "/assets/sl/covered.webp",
           "alt": "Nalepka na paketu, prikazana dvakrat: lepilni trak prekriva vogal QR kode, nato je vogal prost, koda pa uokvirjena."
+        },
+        "photo_cut": {
+          "src": "/assets/sl/cut.webp",
+          "alt": "Isti koncertni plakat dvakrat: posnetek od blizu, na katerem je ena stranica QR kode odrezana, in cel plakat z okvirjem okoli majhne kode."
+        },
+        "photo_several": {
+          "src": "/assets/sl/market.webp",
+          "alt": "Koralni prt na tržnici, posnet od zgoraj. Med papriko, slivami, česnom, koruzo, makovimi glavicami in lisičkami je pet kod: črtna koda na nalepki za slive, QR koda na listku »Danes gobova juha«, Data Matrix na modrozeleni kartici za mak, na računu pa še ena črtna koda in koda Aztec."
         }
       }
     },
@@ -2074,6 +2258,14 @@
         "scan_covered": {
           "src": "/assets/sr/covered.webp",
           "alt": "Nalepnica na paketu, prikazana dva puta: lepljiva traka prekriva ugao QR koda, a zatim je ugao slobodan i kod uokviren."
+        },
+        "photo_cut": {
+          "src": "/assets/sr/cut.webp",
+          "alt": "Isti plakat za koncert dva puta: snimak izbliza na kome je jedna strana QR koda odsečena, pa ceo plakat sa uokvirenim malim kodom."
+        },
+        "photo_several": {
+          "src": "/assets/sr/market.webp",
+          "alt": "Smaragdni stolnjak na pijaci snimljen odozgo. Između paprika, paradajza, belog sira, grožđa, oraha i crvenog luka ima pet kodova: bar-kod na nalepnici za grožđe, QR kod na tablici „Danas ajvar“, Data Matrix na narandžastoj kartici za semenke, a na računu još jedan bar-kod i kod Aztec."
         }
       }
     },
@@ -2166,6 +2358,14 @@
         "scan_covered": {
           "src": "/assets/fi/covered.webp",
           "alt": "Paketin etiketti kahteen kertaan: ensin teippi peittää QR-koodin kulman, sitten kulma on vapaa ja koodi kehystetty."
+        },
+        "photo_cut": {
+          "src": "/assets/fi/cut.webp",
+          "alt": "Sama konserttijuliste kahdesti: lähikuva, jossa QR-koodin yksi reuna on leikkautunut pois, ja koko juliste, jossa pieni koodi on kehystetty."
+        },
+        "photo_several": {
+          "src": "/assets/fi/market.webp",
+          "alt": "Taivaansininen toripöytä ylhäältä kuvattuna. Uusien perunoiden, tillin, herneiden, retiisien, mansikoiden ja ruisleivän joukossa on viisi koodia: viivakoodi mansikoiden lapussa, QR-koodi kyltissä ”Tänään lohikeitto”, Data Matrix vadelmanpunaisessa tillikortissa sekä toinen viivakoodi ja Aztec-koodi kuitissa."
         }
       }
     },
@@ -2259,6 +2459,14 @@
         "scan_covered": {
           "src": "/assets/sv/covered.webp",
           "alt": "En paketetikett som visas två gånger: först täcker en tejpbit ett hörn av QR-koden, sedan är hörnet fritt och koden inramad."
+        },
+        "photo_cut": {
+          "src": "/assets/sv/cut.webp",
+          "alt": "Samma konsertaffisch två gånger: en närbild där ena sidan av QR-koden är avskuren och hela affischen med en ram runt den lilla koden."
+        },
+        "photo_several": {
+          "src": "/assets/sv/market.webp",
+          "alt": "Ett mintgrönt marknadsbord sett uppifrån. Bland vit sparris, körsbär, kålrabbi, dill, rädisor och rågbröd finns fem koder: en streckkod på körsbärsetiketten, en QR-kod på skylten ”I dag sparris”, en Data Matrix på ett rosa dillkort samt en andra streckkod och en Aztec-kod på ett kvitto."
         }
       }
     },
@@ -2351,6 +2559,14 @@
         "scan_covered": {
           "src": "/assets/vi/covered.webp",
           "alt": "Nhãn gói hàng trong hai ảnh: một ảnh có băng dính che góc mã QR, một ảnh góc đó đã lộ ra và mã có khung bao quanh."
+        },
+        "photo_cut": {
+          "src": "/assets/vi/cut.webp",
+          "alt": "Một tấm áp phích hòa nhạc xuất hiện hai lần: chụp gần thì một cạnh của mã QR bị cắt mất, chụp cả tấm thì mã nhỏ và được đóng khung."
+        },
+        "photo_several": {
+          "src": "/assets/vi/market.webp",
+          "alt": "Tấm khăn chợ màu hồng tươi nhìn từ trên xuống, có chanh, chuối cau, ngò rí, sả, ớt hiểm, măng cụt và hành tím quanh năm mã: một mã vạch trên nhãn chanh, một mã QR trên bảng “Bún bò hôm nay”, một mã Data Matrix trên thẻ sả màu xanh dương, thêm một mã vạch và một mã Aztec trên hóa đơn."
         }
       }
     },
@@ -2443,6 +2659,14 @@
         "scan_covered": {
           "src": "/assets/tr/covered.webp",
           "alt": "İki kez gösterilen koli etiketi: önce bir bant QR kodun bir köşesini örtüyor, sonra köşe açık ve kod çerçeve içinde."
+        },
+        "photo_cut": {
+          "src": "/assets/tr/cut.webp",
+          "alt": "Aynı konser afişi iki kez: önce QR kodun bir kenarı kesik yakın çekim, sonra küçük kodu çerçeveyle gösterilen afişin tamamı."
+        },
+        "photo_several": {
+          "src": "/assets/tr/market.webp",
+          "alt": "Yukarıdan görülen kırmızı bir pazar tezgâhı. Domates, yeşil biber, zeytin, salatalık, biberiye ve taze peynirin arasında beş kod var: domates etiketinde bir barkod, “Bugün çoban salata” yazan etikette bir QR kod, turkuaz biberiye kartında bir Data Matrix, fişte ikinci bir barkod ve bir Aztec kodu."
         }
       }
     },
@@ -2535,6 +2759,14 @@
         "scan_covered": {
           "src": "/assets/el/covered.webp",
           "alt": "Ετικέτα δέματος, δύο φορές: κολλητική ταινία καλύπτει μια γωνία του QR code, μετά η γωνία είναι ελεύθερη και ο κωδικός έχει πλαίσιο γύρω του."
+        },
+        "photo_cut": {
+          "src": "/assets/el/cut.webp",
+          "alt": "Η ίδια αφίσα συναυλίας δύο φορές: κοντινή λήψη όπου η μία πλευρά του QR code είναι κομμένη και ολόκληρη η αφίσα με πλαίσιο γύρω από τον μικρό κωδικό."
+        },
+        "photo_several": {
+          "src": "/assets/el/market.webp",
+          "alt": "Λαδί ύφασμα της λαϊκής από ψηλά. Ανάμεσα σε ντομάτες, φέτα, λεμόνια, ελιές, ρίγανη και αγγουράκια υπάρχουν πέντε κωδικοί: ένα barcode στην ετικέτα για τα λεμόνια, ένα QR code στο ταμπελάκι «Σήμερα χωριάτικη», ένα Data Matrix στην μπλε κάρτα της ρίγανης, ένα δεύτερο barcode και ένας κωδικός Aztec σε απόδειξη."
         }
       }
     },
@@ -2628,6 +2860,14 @@
         "scan_covered": {
           "src": "/assets/bg/covered.webp",
           "alt": "Етикет на пратка, показан два пъти: тиксо закрива ъгъл на QR кода, после ъгълът е свободен, а кодът е ограден с рамка."
+        },
+        "photo_cut": {
+          "src": "/assets/bg/cut.webp",
+          "alt": "Един и същ концертен плакат два пъти: близък кадър, в който едната страна на QR кода е отрязана, и целият плакат с рамка около малкия код."
+        },
+        "photo_several": {
+          "src": "/assets/bg/market.webp",
+          "alt": "Смарагдова покривка на пазара, гледана отгоре. Сред чушки, домати, сирене, грозде, орехи и червен лук има пет кода: баркод на етикета за грозде, QR код на табелката „Днес шопска“, Data Matrix на синята картичка за семки, още един баркод и код Aztec на касова бележка."
         }
       }
     },
@@ -2720,6 +2960,14 @@
         "scan_covered": {
           "src": "/assets/ru/covered.webp",
           "alt": "Этикетка посылки, показанная дважды: скотч закрывает угол QR-кода, потом угол открыт и код обведён рамкой."
+        },
+        "photo_cut": {
+          "src": "/assets/ru/cut.webp",
+          "alt": "Одна и та же афиша концерта дважды: крупный план, где у QR-кода срезана одна сторона, и вся афиша, где маленький код обведён рамкой."
+        },
+        "photo_several": {
+          "src": "/assets/ru/market.webp",
+          "alt": "Мятный рыночный прилавок, вид сверху. Среди белой спаржи, черешни, кольраби, укропа, редиса и ржаного хлеба видны пять кодов: штрихкод на этикетке черешни, QR-код на табличке «Сегодня спаржа», Data Matrix на оранжевой карточке укропа, а также второй штрихкод и код Aztec на чеке."
         }
       }
     },
@@ -2813,6 +3061,14 @@
         "scan_covered": {
           "src": "/assets/uk/covered.webp",
           "alt": "Етикетка посилки, показана двічі: скотч закриває кут QR-коду, потім кут вільний, а код обведений рамкою."
+        },
+        "photo_cut": {
+          "src": "/assets/uk/cut.webp",
+          "alt": "Та сама афіша концерту двічі: великий план, де у QR-коду зрізано один бік, і вся афіша, де маленький код обведено рамкою."
+        },
+        "photo_several": {
+          "src": "/assets/uk/market.webp",
+          "alt": "Смарагдова скатертина на ринку, вигляд згори. Серед перцю, помідорів, бринзи, винограду, горіхів і фіолетової цибулі видно п’ять кодів: штрихкод на етикетці винограду, QR-код на табличці «Сьогодні рагу», Data Matrix на малиновій картці горіхів, ще один штрихкод і код Aztec на чеку."
         }
       }
     },
@@ -2906,6 +3162,14 @@
         "scan_covered": {
           "src": "/assets/he/covered.webp",
           "alt": "תווית של חבילה בשני צילומים: באחד נייר דבק מכסה פינה של קוד ה-QR, ובשני הפינה גלויה והקוד מוקף במסגרת."
+        },
+        "photo_cut": {
+          "src": "/assets/he/cut.webp",
+          "alt": "כרזה של הופעה מוצגת פעמיים: צילום מקרוב שבו צד אחד של קוד ה-QR חתוך, ואחריו הכרזה כולה עם מסגרת סביב הקוד הקטן."
+        },
+        "photo_several": {
+          "src": "/assets/he/market.webp",
+          "alt": "מפה סגולה בהירה בשוק, מבט מלמעלה. בין תפוזים, נענע, פטרוזיליה, אבוקדו, עגבניות שרי ומלפפונים יש חמישה קודים: ברקוד על תווית התפוזים, קוד QR על שלט ״היום סלט קצוץ״, Data Matrix על כרטיס נענע ירוק, ועוד ברקוד וקוד Aztec על קבלה."
         }
       }
     },
@@ -2999,6 +3263,14 @@
         "scan_covered": {
           "src": "/assets/ar/covered.webp",
           "alt": "ملصق طرد معروض مرتين: شريط لاصق يغطي زاوية من رمز QR، ثم الزاوية مكشوفة وحول الرمز إطار."
+        },
+        "photo_cut": {
+          "src": "/assets/ar/cut.webp",
+          "alt": "ملصق حفلة موسيقية يظهر مرتين: لقطة قريبة قُصّ فيها أحد جوانب رمز QR، ثم الملصق كاملًا وحول الرمز الصغير إطار."
+        },
+        "photo_several": {
+          "src": "/assets/ar/market.webp",
+          "alt": "طاولة سوق عليها قماش فيروزي، من الأعلى. بين الرمان والنعناع والتمر الأصفر والخيار والليمون والتين توجد خمسة رموز: باركود على ملصق الرمان، ورمز QR على لافتة «اليوم فتّوش»، ورمز Data Matrix على بطاقة نعناع حمراء داكنة، وباركود ثانٍ مع رمز Aztec على إيصال."
         }
       }
     },
@@ -3091,6 +3363,14 @@
         "scan_covered": {
           "src": "/assets/hi/covered.webp",
           "alt": "पार्सल के लेबल की दो फ़ोटो: एक में क्यूआर कोड का कोना टेप से ढका है, दूसरी में कोना खुला है और कोड के चारों ओर घेरा बना है।"
+        },
+        "photo_cut": {
+          "src": "/assets/hi/cut.webp",
+          "alt": "कॉन्सर्ट का एक ही पोस्टर दो बार: पहले पास से, जिसमें क्यूआर कोड का एक किनारा कटा है, फिर पूरा पोस्टर, जिसमें छोटे कोड के चारों ओर घेरा बना है।"
+        },
+        "photo_several": {
+          "src": "/assets/hi/market.webp",
+          "alt": "ऊपर से दिखता बाज़ार का बैंगनी-नीला कपड़ा। आम, भिंडी, धनिया, बैंगन, टमाटर और करी पत्तों के बीच पाँच कोड हैं: आम के लेबल पर बारकोड, “आज भिंडी मसाला” वाली पर्ची पर क्यूआर कोड, धनिये के गुलाबी कार्ड पर Data Matrix, और रसीद पर एक और बारकोड व एक Aztec कोड।"
         }
       }
     },
@@ -3184,6 +3464,14 @@
         "scan_covered": {
           "src": "/assets/ta/covered.webp",
           "alt": "பார்சல் லேபிளின் இரண்டு படங்கள்: ஒன்றில் டேப் QR குறியீட்டின் மூலையை மூடியுள்ளது, மற்றொன்றில் அந்த மூலை தெரிகிறது, குறியீடு சட்டமிட்டு உள்ளது."
+        },
+        "photo_cut": {
+          "src": "/assets/ta/cut.webp",
+          "alt": "ஒரே இசை நிகழ்ச்சிச் சுவரொட்டி இரண்டு முறை: QR குறியீட்டின் ஒரு பக்கம் வெட்டுப்பட்ட நெருக்கமான படம், பிறகு சிறிய குறியீட்டைச் சுற்றிச் சட்டமிட்ட முழுச் சுவரொட்டி."
+        },
+        "photo_several": {
+          "src": "/assets/ta/market.webp",
+          "alt": "மேலிருந்து எடுத்த, ஊதா-நீலத் துணி விரித்த சந்தை மேசை. மாம்பழம், வெண்டைக்காய், கொத்தமல்லி, கத்திரிக்காய், தக்காளி நடுவே ஐந்து குறியீடுகள்: மாம்பழ லேபிளில் பார்கோடு, “இன்று சாம்பார்” அட்டையில் QR குறியீடு, செங்கல் நிறக் கொத்தமல்லி அட்டையில் Data Matrix, ரசீதில் இன்னொரு பார்கோடும் Aztec குறியீடும்."
         }
       }
     },
@@ -3277,6 +3565,14 @@
         "scan_covered": {
           "src": "/assets/th/covered.webp",
           "alt": "ฉลากพัสดุสองรูป รูปหนึ่งมีเทปปิดมุมคิวอาร์โค้ด อีกรูปไม่มีอะไรปิดมุมนั้นและมีกรอบล้อมโค้ด"
+        },
+        "photo_cut": {
+          "src": "/assets/th/cut.webp",
+          "alt": "โปสเตอร์คอนเสิร์ตใบเดียวกันสองครั้ง รูปแรกถ่ายใกล้จนคิวอาร์โค้ดขาดไปด้านหนึ่ง อีกรูปเห็นโปสเตอร์ทั้งใบและมีกรอบล้อมโค้ดเล็ก ๆ ไว้"
+        },
+        "photo_several": {
+          "src": "/assets/th/market.webp",
+          "alt": "ผ้าปูแผงตลาดสีชมพูสดมองจากด้านบน มีมะนาว กล้วยไข่ ผักชี ตะไคร้ พริกขี้หนู มังคุด และหอมแดง ล้อมรอบโค้ดห้าโค้ด ได้แก่ บาร์โค้ดบนป้ายมะนาว คิวอาร์โค้ดบนป้าย “วันนี้ ต้มยำ” Data Matrix บนการ์ดตะไคร้สีเขียว และบาร์โค้ดอีกหนึ่งโค้ดกับโค้ด Aztec บนใบเสร็จ"
         }
       }
     },
@@ -3370,6 +3666,14 @@
         "scan_covered": {
           "src": "/assets/ko/covered.webp",
           "alt": "택배 라벨 사진 두 장. 하나는 테이프가 QR코드 모서리를 덮고, 하나는 모서리가 드러난 코드가 테두리로 표시되어 있다."
+        },
+        "photo_cut": {
+          "src": "/assets/ko/cut.webp",
+          "alt": "같은 콘서트 포스터가 두 번 나온다. 하나는 가까이서 찍어 QR코드의 한쪽이 잘렸고, 다른 하나는 포스터 전체가 보이며 작은 코드에 테두리가 표시되어 있다."
+        },
+        "photo_several": {
+          "src": "/assets/ko/market.webp",
+          "alt": "위에서 내려다본 노란 천의 시장 좌판. 감귤, 배추, 생강, 쪽파, 마늘, 홍고추, 표고버섯 사이에 코드 다섯 개가 있다. 감귤 라벨의 바코드, ‘오늘은 겉절이’ 팻말의 QR코드, 빨간 쪽파 카드의 Data Matrix, 영수증의 두 번째 바코드와 Aztec 코드."
         }
       }
     },
@@ -3421,6 +3725,14 @@
         "scan_covered": {
           "src": "/assets/ja/covered.webp",
           "alt": "荷物のラベルを2枚並べた画像。1枚目はテープがQRコードの角を隠し、2枚目は角が見えていてコードが枠に囲まれている。"
+        },
+        "photo_cut": {
+          "src": "/assets/ja/cut.webp",
+          "alt": "同じコンサートのポスターを2枚並べた画像。1枚は近くから写したもので、QRコードの一辺が切れている。もう1枚はポスター全体で、小さなコードが枠で囲まれている。"
+        },
+        "photo_several": {
+          "src": "/assets/ja/market.webp",
+          "alt": "紫の布を敷いた朝市の台を真上から見た写真。なす、大葉、みょうが、大根、枝豆、新しょうがの間に5つのコード。なすの値札のバーコード、「今夜は天ぷら」の札のQRコード、赤紫色の大葉の札のData Matrix、レシートのバーコードとAztecコード。"
         }
       }
     },
@@ -3514,6 +3826,14 @@
         "scan_covered": {
           "src": "/assets/zh-cn/covered.webp",
           "alt": "快递标签的两张照片：一张的胶带盖住了二维码的一角；另一张的角露了出来，二维码用线框标出。"
+        },
+        "photo_cut": {
+          "src": "/assets/zh-cn/cut.webp",
+          "alt": "同一张演唱会海报出现两次：近拍的一张，二维码被裁掉了一边；另一张是完整的海报，小小的二维码用方框标出。"
+        },
+        "photo_several": {
+          "src": "/assets/zh-cn/market.webp",
+          "alt": "俯拍的铺着鲜黄色布的集市摊位。橘子、大白菜、生姜、小葱、大蒜、红辣椒和香菇之间有五个码：橘子标签上的条形码、“今天吃醋溜白菜”牌子上的二维码、红色小葱卡片上的 Data Matrix，以及小票上的另一个条形码和 Aztec 码。"
         }
       }
     },
@@ -3607,6 +3927,14 @@
         "scan_covered": {
           "src": "/assets/zh-tw/covered.webp",
           "alt": "包裹標籤的兩張照片：一張有膠帶蓋住 QR Code 的一角；另一張的角落露了出來，QR Code 以線框標出。"
+        },
+        "photo_cut": {
+          "src": "/assets/zh-tw/cut.webp",
+          "alt": "同一張演唱會海報出現兩次：近拍的那張，QR Code 被裁掉一邊；另一張是整張海報，小小的 QR Code 用方框標示。"
+        },
+        "photo_several": {
+          "src": "/assets/zh-tw/market.webp",
+          "alt": "從上方俯視鋪著鮮黃色布的市集攤位。橘子、大白菜、薑、青蔥、蒜頭、紅辣椒和香菇之間有五個碼：橘子標籤上的條碼、「今天吃白菜滷」牌子上的 QR Code、綠色青蔥卡片上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。"
         }
       }
     },
@@ -3699,6 +4027,14 @@
         "scan_covered": {
           "src": "/assets/zh-hk/covered.webp",
           "alt": "包裹標籤的兩張相片：一張有膠紙蓋住二維碼的一角；另一張的角位沒有遮擋，二維碼以線框標示。"
+        },
+        "photo_cut": {
+          "src": "/assets/zh-hk/cut.webp",
+          "alt": "同一張演唱會海報出現兩次：近鏡的一張，二維碼有一邊被裁去；另一張是整張海報，細小的二維碼用方框標示。"
+        },
+        "photo_several": {
+          "src": "/assets/zh-hk/market.webp",
+          "alt": "從上方俯瞰鋪上鮮黃色布的街市檔口。柑、紹菜、薑、蔥、蒜頭、辣椒和冬菇之間有五個碼：柑標籤上的條碼、「今日紹菜煲」牌子上的二維碼、紅色蔥牌上的 Data Matrix，以及收據上的另一個條碼和 Aztec 碼。"
         }
       }
     }
@@ -5122,6 +5458,15 @@
       "description": "Votre QR code ne fonctionne pas ou le téléphone ne le scanne pas ? Quatre essais pour trouver la cause et huit solutions avec photos. Codes-barres compris."
     },
     {
+      "source": "pages/fr/photo.html",
+      "path": "fr/scanner-qr-code-depuis-une-photo/index.html",
+      "url": "/fr/scanner-qr-code-depuis-une-photo/",
+      "group": "photo",
+      "lang": "fr",
+      "title": "Scanner un QR code depuis une photo : 3 étapes",
+      "description": "Scanner un QR code depuis une photo, une capture d’écran ou l’écran de son propre téléphone, sur iPhone, Android ou ordinateur. Avec nos essais sur 16 photos."
+    },
+    {
       "source": "pages/de/support.html",
       "path": "de/hilfe-qr-code-lesen/index.html",
       "url": "/de/hilfe-qr-code-lesen/",
@@ -5139,6 +5484,15 @@
       "lang": "de",
       "title": "QR-Code funktioniert nicht? 8 Ursachen",
       "description": "Dein QR-Code funktioniert nicht oder dein Handy scannt ihn nicht? Vier Tests zeigen, woran es liegt, acht Lösungen mit Bildern helfen. Auch für Barcodes."
+    },
+    {
+      "source": "pages/de/photo.html",
+      "path": "de/qr-code-aus-foto-scannen/index.html",
+      "url": "/de/qr-code-aus-foto-scannen/",
+      "group": "photo",
+      "lang": "de",
+      "title": "QR-Code aus Foto oder Screenshot scannen",
+      "description": "QR-Code aus Foto, Screenshot oder vom eigenen Handy scannen: so geht es auf iPhone, Android und am Computer. Mit den Ergebnissen aus unserem Test mit 16 Fotos."
     },
     {
       "source": "pages/es/support.html",
@@ -5160,6 +5514,15 @@
       "description": "¿El código QR no funciona o tu móvil no lo lee? Cuatro pruebas para encontrar la causa y ocho soluciones con fotos. También para códigos de barras."
     },
     {
+      "source": "pages/es/photo.html",
+      "path": "es/leer-codigo-qr-de-una-foto/index.html",
+      "url": "/es/leer-codigo-qr-de-una-foto/",
+      "group": "photo",
+      "lang": "es",
+      "title": "Cómo leer un código QR de una foto o captura",
+      "description": "Cómo leer un código QR de una foto, una captura o la pantalla de tu propio móvil, en iPhone, Android u ordenador. Y lo que dice nuestra prueba con 16 fotos."
+    },
+    {
       "source": "pages/pt-br/support.html",
       "path": "pt-br/ajuda-ler-qr-code/index.html",
       "url": "/pt-br/ajuda-ler-qr-code/",
@@ -5177,6 +5540,15 @@
       "lang": "pt-BR",
       "title": "Celular não lê QR Code? 8 causas e soluções",
       "description": "O celular não lê o QR Code ou o QR Code não funciona? Quatro testes para achar a causa e oito soluções com fotos. Vale também para código de barras."
+    },
+    {
+      "source": "pages/pt-br/photo.html",
+      "path": "pt-br/como-ler-qr-code-no-proprio-celular/index.html",
+      "url": "/pt-br/como-ler-qr-code-no-proprio-celular/",
+      "group": "photo",
+      "lang": "pt-BR",
+      "title": "Como ler QR Code de uma foto no próprio celular",
+      "description": "Como ler QR Code no próprio celular: por imagem, foto ou print, no iPhone, no Android ou no computador. Veja o que o nosso teste com 16 fotos mostrou."
     },
     {
       "source": "pages/it/support.html",
@@ -5198,6 +5570,15 @@
       "description": "Il QR code non funziona o il telefono non lo legge? Quattro prove per trovare la causa e otto soluzioni con foto. Valgono anche per i codici a barre."
     },
     {
+      "source": "pages/it/photo.html",
+      "path": "it/leggere-qr-code-da-foto/index.html",
+      "url": "/it/leggere-qr-code-da-foto/",
+      "group": "photo",
+      "lang": "it",
+      "title": "Leggere un QR code da una foto o uno screenshot",
+      "description": "Leggere un QR code da una foto, da uno screenshot o dallo schermo del proprio telefono, su iPhone, Android o computer. Con i risultati delle prove su 16 foto."
+    },
+    {
       "source": "pages/ja/support.html",
       "path": "ja/使い方/index.html",
       "url": "/ja/%E4%BD%BF%E3%81%84%E6%96%B9/",
@@ -5215,6 +5596,15 @@
       "lang": "ja",
       "title": "QRコードが読み取れない原因と対処法8つ",
       "description": "QRコードが読み取れないときは、4つのテストで原因を確かめましょう。8つの対処法を写真で説明します。iPhone、Android、バーコードの場合もわかります。"
+    },
+    {
+      "source": "pages/ja/photo.html",
+      "path": "ja/qr-画像-読み取り/index.html",
+      "url": "/ja/qr-%E7%94%BB%E5%83%8F-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/",
+      "group": "photo",
+      "lang": "ja",
+      "title": "QRコードを画像から読み取る方法｜スクショも可",
+      "description": "QRコードを画像から読み取る方法です。写真やスクショ、自分のスマホ画面のコードを、iPhone、Android、パソコンで読み取れます。写真16枚で試した結果も載せています。"
     },
     {
       "source": "pages/id/support.html",
@@ -5236,6 +5626,15 @@
       "description": "Kenapa barcode tidak bisa di-scan? Empat tes menemukan penyebabnya, lalu delapan solusi dengan foto membantu saat QR code atau barcode tidak terbaca."
     },
     {
+      "source": "pages/id/photo.html",
+      "path": "id/cara-scan-barcode-di-hp-sendiri/index.html",
+      "url": "/id/cara-scan-barcode-di-hp-sendiri/",
+      "group": "photo",
+      "lang": "id",
+      "title": "Cara scan barcode di HP sendiri dari foto",
+      "description": "Cara scan barcode atau QR code di HP sendiri, dari galeri, foto, atau tangkapan layar, di iPhone, Android, dan komputer. Lihat hasil uji kami pada 16 foto."
+    },
+    {
       "source": "pages/tr/support.html",
       "path": "tr/qr-kod-okutma-yardim/index.html",
       "url": "/tr/qr-kod-okutma-yardim/",
@@ -5253,6 +5652,15 @@
       "lang": "tr",
       "title": "Telefon karekod okumuyor mu? 8 neden ve çözüm",
       "description": "Telefon karekod okumuyor mu? Dört deneme nedeni bulur, fotoğraflı sekiz çözüm neyi değiştireceğinizi gösterir. Okunmayan barkodlar için de geçerli."
+    },
+    {
+      "source": "pages/tr/photo.html",
+      "path": "tr/galeriden-qr-kod-okutma/index.html",
+      "url": "/tr/galeriden-qr-kod-okutma/",
+      "group": "photo",
+      "lang": "tr",
+      "title": "Galeriden veya fotoğraftan QR kod okutma",
+      "description": "Galeriden QR kod okutma: karekodu fotoğraftan ya da ekran görüntüsünden okuyun. iPhone, Android, bilgisayar. 16 fotoğrafla denedik: kırpmak gerekir mi?"
     },
     {
       "source": "pages/vi/support.html",
@@ -5274,6 +5682,15 @@
       "description": "Điện thoại không quét được mã QR? Bốn phép thử giúp bạn tìm ra nguyên nhân, rồi tám cách sửa có ảnh minh họa, cho iPhone, Android và cả mã vạch."
     },
     {
+      "source": "pages/vi/photo.html",
+      "path": "vi/quet-ma-qr-tu-anh/index.html",
+      "url": "/vi/quet-ma-qr-tu-anh/",
+      "group": "photo",
+      "lang": "vi",
+      "title": "Quét mã QR từ ảnh có sẵn hoặc từ màn hình",
+      "description": "Quét mã QR từ ảnh, ảnh chụp màn hình hay ngay trên màn hình điện thoại của bạn, bằng iPhone, Android hoặc máy tính. Kèm kết quả thử trên 16 ảnh."
+    },
+    {
       "source": "pages/th/support.html",
       "path": "th/scan-qr-code-help/index.html",
       "url": "/th/scan-qr-code-help/",
@@ -5291,6 +5708,15 @@
       "lang": "th",
       "title": "สแกนคิวอาร์โค้ดไม่ได้ 8 สาเหตุพร้อมวิธีแก้ด้วยตัวเอง",
       "description": "สแกนคิวอาร์โค้ดไม่ได้ หรือกล้องไม่ขึ้นอะไรเลย ลองทดสอบ 4 ข้อเพื่อหาสาเหตุ แล้วดูวิธีแก้ 8 แบบพร้อมรูปถ่ายให้เทียบ ใช้ได้ทั้ง iPhone และ Android รวมถึงตอนที่สแกนบาร์โค้ดไม่ได้ด้วย"
+    },
+    {
+      "source": "pages/th/photo.html",
+      "path": "th/scan-qr-code-from-photo/index.html",
+      "url": "/th/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "th",
+      "title": "สแกน QR Code จากรูปในเครื่อง หรือภาพหน้าจอ",
+      "description": "สแกน QR Code จากรูปในเครื่อง ภาพหน้าจอ หรือหน้าจอโทรศัพท์ตัวเอง ทำได้ทั้งบน iPhone, Android และคอมพิวเตอร์ พร้อมผลทดสอบจากรูป 16 รูป ว่าตัดหรือย่อรูปแล้วยังอ่านโค้ดได้หรือไม่"
     },
     {
       "source": "pages/ko/support.html",
@@ -5312,6 +5738,15 @@
       "description": "QR코드 인식이 안 되나요? 네 가지 테스트로 원인을 찾고, 여덟 가지 해결 방법을 사진으로 확인하세요. iPhone과 Android는 물론 바코드 스캔이 안 될 때도 다룹니다."
     },
     {
+      "source": "pages/ko/photo.html",
+      "path": "ko/scan-qr-code-from-photo/index.html",
+      "url": "/ko/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "ko",
+      "title": "QR코드 사진 인식: 캡처 화면도 스캔하는 방법",
+      "description": "QR코드 사진 인식 방법을 알려 드립니다. 사진, 캡처 이미지, 내 휴대폰 화면 속 QR코드를 iPhone, Android, 컴퓨터에서 스캔하세요. 사진 16장 시험 결과도 있습니다."
+    },
+    {
       "source": "pages/pl/support.html",
       "path": "pl/jak-zeskanowac-kod-qr/index.html",
       "url": "/pl/jak-zeskanowac-kod-qr/",
@@ -5329,6 +5764,15 @@
       "lang": "pl",
       "title": "Kod QR nie działa? 8 przyczyn i rozwiązań",
       "description": "Kod QR nie działa albo telefon go nie skanuje? Cztery próby wskażą przyczynę, a osiem porad ze zdjęciami pomoże ją usunąć. Także dla kodów kreskowych."
+    },
+    {
+      "source": "pages/pl/photo.html",
+      "path": "pl/skanowanie-kodu-qr-ze-zdjecia/index.html",
+      "url": "/pl/skanowanie-kodu-qr-ze-zdjecia/",
+      "group": "photo",
+      "lang": "pl",
+      "title": "Jak zeskanować kod QR ze zdjęcia w telefonie",
+      "description": "Jak zeskanować kod QR ze zdjęcia, zrzutu ekranu albo z ekranu własnego telefonu: iPhone, Android, komputer. Test na 16 zdjęciach pokazuje, czy je przycinać."
     },
     {
       "source": "pages/nl/support.html",
@@ -5350,6 +5794,15 @@
       "description": "Je QR-code werkt niet of je telefoon leest niets? Met vier tests vind je de oorzaak, en acht oplossingen met foto’s tonen wat je kunt doen. Ook voor barcodes."
     },
     {
+      "source": "pages/nl/photo.html",
+      "path": "nl/qr-code-scannen-vanaf-foto/index.html",
+      "url": "/nl/qr-code-scannen-vanaf-foto/",
+      "group": "photo",
+      "lang": "nl",
+      "title": "QR-code scannen vanaf een foto of screenshot",
+      "description": "QR-code scannen vanaf een foto, een screenshot of het scherm van je eigen telefoon: op iPhone, Android en computer. Met de uitkomst van onze test met 16 foto’s."
+    },
+    {
       "source": "pages/ar/support.html",
       "path": "ar/scan-barcode-help/index.html",
       "url": "/ar/scan-barcode-help/",
@@ -5367,6 +5820,15 @@
       "lang": "ar",
       "title": "الهاتف لا يقرأ رمز QR أو الباركود؟ 8 حلول",
       "description": "الهاتف لا يقرأ رمز QR أو الباركود، أو لا يظهر أي شيء عند المسح؟ أربعة اختبارات سريعة تكشف لك السبب، ثم ثمانية حلول بالصور توضح ما يجب تغييره."
+    },
+    {
+      "source": "pages/ar/photo.html",
+      "path": "ar/scan-qr-code-from-photo/index.html",
+      "url": "/ar/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "ar",
+      "title": "كيفية مسح رمز QR من صورة على الهاتف نفسه",
+      "description": "امسح رمز QR أو الباركود من صورة أو لقطة شاشة أو من شاشة هاتفك نفسه، على iPhone أو Android أو الكمبيوتر. اختبرنا 16 صورة لنعرف هل يفيد قصّ الصورة."
     },
     {
       "source": "pages/zh-tw/support.html",
@@ -5388,6 +5850,15 @@
       "description": "手機掃不到 QR Code，或是對準了卻沒有反應？先用四個小測試找出原因，再對照照片看八種解決方法。iPhone、Android 手機和條碼掃不到的情況，這裡都有說明。"
     },
     {
+      "source": "pages/zh-tw/photo.html",
+      "path": "zh-tw/scan-qr-code-from-photo/index.html",
+      "url": "/zh-tw/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "zh-TW",
+      "title": "QR Code 圖片怎麼掃：照片、截圖用同一支手機就行",
+      "description": "QR Code 圖片怎麼掃？手機裡的照片、截圖，或是自己螢幕上的 QR Code，用 iPhone、Android 或電腦都能直接讀取。我們還拿 16 張照片做了測試，看看裁切有什麼影響。"
+    },
+    {
       "source": "pages/zh-hk/support.html",
       "path": "zh-hk/scan-qr-code-help/index.html",
       "url": "/zh-hk/scan-qr-code-help/",
@@ -5405,6 +5876,15 @@
       "lang": "zh-HK",
       "title": "掃描不到 QR Code 二維碼？8 個原因及解決方法",
       "description": "掃描不到 QR Code 二維碼，或手機對準了也沒有反應？先用四個小測試找出原因，再對照相片看八個解決方法。iPhone、Android 手機及條碼掃描不到的情況，亦有說明。"
+    },
+    {
+      "source": "pages/zh-hk/photo.html",
+      "path": "zh-hk/scan-qr-code-from-photo/index.html",
+      "url": "/zh-hk/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "zh-HK",
+      "title": "掃描相片中的 QR Code：圖片和手機截圖都可以",
+      "description": "掃描相片中的 QR Code（二維碼）：相片、螢幕截圖，或自己手機螢幕上的碼，用 iPhone、Android 或電腦都做得到。另附 16 張相片的測試結果，看看裁剪有甚麼影響。"
     },
     {
       "source": "pages/sv/support.html",
@@ -5426,6 +5906,15 @@
       "description": "Kan du inte skanna en QR-kod, eller läser mobilen ingenting? Fyra tester hittar orsaken, sedan hjälper åtta lösningar med foton. Även för streckkoder."
     },
     {
+      "source": "pages/sv/photo.html",
+      "path": "sv/skanna-qr-kod-fran-bild/index.html",
+      "url": "/sv/skanna-qr-kod-fran-bild/",
+      "group": "photo",
+      "lang": "sv",
+      "title": "Skanna QR-kod från bild i din egen mobil",
+      "description": "Skanna QR-kod från bild, skärmbild eller skärmen på din egen mobil: iPhone, Android och dator. Vi testade 16 foton för att se om det hjälper att beskära."
+    },
+    {
       "source": "pages/ru/support.html",
       "path": "ru/kak-skanirovat-qr-kod/index.html",
       "url": "/ru/kak-skanirovat-qr-kod/",
@@ -5443,6 +5932,15 @@
       "lang": "ru",
       "title": "Не сканируется QR-код? 8 причин и что делать",
       "description": "Не сканируется QR-код или телефон его не видит? Четыре проверки покажут причину, а восемь решений с фотографиями подскажут, что делать. И для штрихкодов."
+    },
+    {
+      "source": "pages/ru/photo.html",
+      "path": "ru/otskanirovat-qr-kod-s-foto/index.html",
+      "url": "/ru/otskanirovat-qr-kod-s-foto/",
+      "group": "photo",
+      "lang": "ru",
+      "title": "Как отсканировать QR-код с фото на телефоне",
+      "description": "Как отсканировать QR-код с фото, со скриншота или с экрана своего телефона: iPhone, Android, компьютер. Проверили на 16 фото, нужно ли обрезать снимок."
     },
     {
       "source": "pages/zh-cn/support.html",
@@ -5464,6 +5962,15 @@
       "description": "二维码扫不出来，或者手机对着它毫无反应？先用四个小测试找出原因，再对照照片查看八种解决方法。iPhone、Android 手机和条形码扫不出来的情况，这里都有说明。"
     },
     {
+      "source": "pages/zh-cn/photo.html",
+      "path": "zh-cn/scan-qr-code-from-photo/index.html",
+      "url": "/zh-cn/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "zh-CN",
+      "title": "图片二维码怎么扫：截图和手机相册里的码都能识别",
+      "description": "图片二维码怎么扫？照片、截图、手机相册里的二维码，用 iPhone、Android 手机或电脑都能直接识别，不用再找一部手机。我们还用 16 张照片做了测试，看看裁剪有什么影响。"
+    },
+    {
       "source": "pages/hu/support.html",
       "path": "hu/qr-kod-beolvasas-segitseg/index.html",
       "url": "/hu/qr-kod-beolvasas-segitseg/",
@@ -5481,6 +5988,15 @@
       "lang": "hu",
       "title": "Nem olvassa be a QR-kódot? 8 ok és megoldás",
       "description": "A telefon nem olvassa be a QR-kódot? Négy próbából kiderül, mi az oka, nyolc tanács pedig fotókkal segít megoldani a gondot. Vonalkódokhoz is hasznos."
+    },
+    {
+      "source": "pages/hu/photo.html",
+      "path": "hu/qr-kod-beolvasasa-kepernyorol/index.html",
+      "url": "/hu/qr-kod-beolvasasa-kepernyorol/",
+      "group": "photo",
+      "lang": "hu",
+      "title": "QR-kód beolvasása képről vagy képernyőről",
+      "description": "QR-kód beolvasása képről, képernyőképről vagy a saját telefonja képernyőjéről: iPhone, Android, számítógép. 16 fotón néztük meg, érdemes-e körbevágni."
     },
     {
       "source": "pages/uk/support.html",
@@ -5502,6 +6018,15 @@
       "description": "Чому не сканується QR-код? Чотири перевірки покажуть, де проблема, а вісім порад із фотографіями підкажуть, що змінити. Стане в пригоді й для штрихкодів."
     },
     {
+      "source": "pages/uk/photo.html",
+      "path": "uk/vidskanuvaty-qr-kod-z-foto/index.html",
+      "url": "/uk/vidskanuvaty-qr-kod-z-foto/",
+      "group": "photo",
+      "lang": "uk",
+      "title": "Як відсканувати QR-код із фото на телефоні",
+      "description": "Як відсканувати QR-код із фото, знімка екрана чи з екрана свого телефона: iPhone, Android, комп’ютер. Перевірили на 16 фото, чи треба обрізати знімок."
+    },
+    {
       "source": "pages/he/support.html",
       "path": "he/scan-barcode-help/index.html",
       "url": "/he/scan-barcode-help/",
@@ -5519,6 +6044,15 @@
       "lang": "he",
       "title": "הטלפון לא סורק קוד QR? 8 סיבות ופתרונות",
       "description": "הטלפון לא סורק קוד QR, או שלא קורה כלום כשמכוונים אליו את המצלמה? ארבע בדיקות קצרות מגלות את הסיבה, ושמונה פתרונות עם תמונות מראים מה לשנות."
+    },
+    {
+      "source": "pages/he/photo.html",
+      "path": "he/scan-qr-code-from-photo/index.html",
+      "url": "/he/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "he",
+      "title": "איך סורקים ברקוד או קוד QR מתמונה בטלפון",
+      "description": "איך סורקים ברקוד או קוד QR מתמונה, מצילום מסך או מהמסך של הטלפון שלכם, ב-iPhone, ב-Android ובמחשב. בדקנו 16 תמונות כדי לראות אם כדאי לחתוך אותן."
     },
     {
       "source": "pages/ro/support.html",
@@ -5540,6 +6074,15 @@
       "description": "Codul QR nu funcționează sau telefonul nu îl scanează? Patru teste îți arată cauza, iar opt soluții cu poze te ajută să o rezolvi. Și pentru coduri de bare."
     },
     {
+      "source": "pages/ro/photo.html",
+      "path": "ro/scanare-cod-qr-din-poza/index.html",
+      "url": "/ro/scanare-cod-qr-din-poza/",
+      "group": "photo",
+      "lang": "ro",
+      "title": "Scanare cod QR din poză sau captură de ecran",
+      "description": "Scanare cod QR din poză, din captură de ecran sau de pe ecranul propriului telefon, pe iPhone, Android sau calculator. Vezi ce arată testul nostru cu 16 poze."
+    },
+    {
       "source": "pages/el/support.html",
       "path": "el/skanarisma-qr-code-apo-eikona/index.html",
       "url": "/el/skanarisma-qr-code-apo-eikona/",
@@ -5557,6 +6100,15 @@
       "lang": "el",
       "title": "Το QR code δεν λειτουργεί; 8 αιτίες και λύσεις",
       "description": "Το QR code δεν λειτουργεί ή το κινητό δεν το σκανάρει; Τέσσερις δοκιμές δείχνουν την αιτία και οκτώ λύσεις με φωτογραφίες τη διορθώνουν. Και για barcode."
+    },
+    {
+      "source": "pages/el/photo.html",
+      "path": "el/sarosi-qr-code-apo-fotografia/index.html",
+      "url": "/el/sarosi-qr-code-apo-fotografia/",
+      "group": "photo",
+      "lang": "el",
+      "title": "Σάρωση QR code από φωτογραφία στο κινητό",
+      "description": "Σάρωση QR code από φωτογραφία, στιγμιότυπο ή την οθόνη του δικού σας κινητού: iPhone, Android, υπολογιστής. Δοκιμή σε 16 φωτογραφίες: βοηθά η περικοπή;"
     },
     {
       "source": "pages/cs/support.html",
@@ -5578,6 +6130,15 @@
       "description": "QR kód nefunguje nebo ho telefon nenaskenuje? Čtyři zkoušky ukážou, v čem je problém, a osm rad s fotkami ho pomůže vyřešit. Platí i pro čárové kódy."
     },
     {
+      "source": "pages/cs/photo.html",
+      "path": "cs/jak-naskenovat-qr-kod-z-mobilu/index.html",
+      "url": "/cs/jak-naskenovat-qr-kod-z-mobilu/",
+      "group": "photo",
+      "lang": "cs",
+      "title": "Jak naskenovat QR kód z vlastního mobilu",
+      "description": "Jak naskenovat QR kód z vlastního mobilu, z fotky, galerie nebo snímku obrazovky: iPhone, Android, počítač. Na 16 fotkách jsme ověřili, jestli pomůže ořez."
+    },
+    {
       "source": "pages/hi/support.html",
       "path": "hi/scan-qr-code-help/index.html",
       "url": "/hi/scan-qr-code-help/",
@@ -5595,6 +6156,15 @@
       "lang": "hi",
       "title": "क्यूआर कोड (QR Code) स्कैन नहीं हो रहा? 8 वजहें और हल",
       "description": "क्यूआर कोड (QR Code) स्कैन नहीं हो रहा, या फ़ोन कुछ पढ़ता ही नहीं? चार आसान टेस्ट से वजह जानें, फिर फ़ोटो के साथ आठ उपाय देखें। iPhone और Android के लिए, और बारकोड स्कैन न हो तब भी।"
+    },
+    {
+      "source": "pages/hi/photo.html",
+      "path": "hi/scan-qr-code-from-photo/index.html",
+      "url": "/hi/scan-qr-code-from-photo/",
+      "group": "photo",
+      "lang": "hi",
+      "title": "फ़ोटो से क्यूआर कोड स्कैन करें: गैलरी या स्क्रीनशॉट",
+      "description": "फ़ोटो से क्यूआर कोड स्कैन करें: गैलरी की तस्वीर, स्क्रीनशॉट या अपने ही फ़ोन की स्क्रीन पर दिख रहा कोड, iPhone, Android या कंप्यूटर पर। साथ में देखें कि 16 फ़ोटो के हमारे टेस्ट में क्या निकला।"
     },
     {
       "source": "pages/da/support.html",
@@ -5616,6 +6186,15 @@
       "description": "Virker din QR-kode ikke, eller læser telefonen ingenting? Fire test finder årsagen, og otte løsninger med fotos hjælper dig videre. Også til stregkoder."
     },
     {
+      "source": "pages/da/photo.html",
+      "path": "da/scan-qr-kode-pa-egen-telefon/index.html",
+      "url": "/da/scan-qr-kode-pa-egen-telefon/",
+      "group": "photo",
+      "lang": "da",
+      "title": "Scan QR-kode fra billede på din egen telefon",
+      "description": "Scan QR-kode fra billede, skærmbillede eller skærmen på din egen telefon: iPhone, Android og computer. Vi testede 16 fotos for at se, om beskæring hjælper."
+    },
+    {
       "source": "pages/fi/support.html",
       "path": "fi/skannaa-qr-koodi-kuvasta/index.html",
       "url": "/fi/skannaa-qr-koodi-kuvasta/",
@@ -5633,6 +6212,15 @@
       "lang": "fi",
       "title": "QR-koodi ei toimi? 8 syytä ja ratkaisua",
       "description": "QR-koodi ei toimi tai puhelin ei lue sitä? Neljä testiä paljastaa syyn, ja kahdeksan kuvallista ohjetta auttaa korjaamaan sen. Myös viivakoodeille."
+    },
+    {
+      "source": "pages/fi/photo.html",
+      "path": "fi/lue-qr-koodi-omalta-naytolta/index.html",
+      "url": "/fi/lue-qr-koodi-omalta-naytolta/",
+      "group": "photo",
+      "lang": "fi",
+      "title": "Lue QR-koodi kuvasta tai omalta näytöltä",
+      "description": "Lue QR-koodi kuvasta, kuvakaappauksesta tai oman puhelimen näytöltä: iPhone, Android ja tietokone. Kokeilimme 16 kuvalla, auttaako kuvan rajaaminen."
     },
     {
       "source": "pages/nb/support.html",
@@ -5654,6 +6242,15 @@
       "description": "Får du ikke skannet en QR-kode, eller leser telefonen ingenting? Fire tester finner årsaken, og åtte løsninger med bilder hjelper deg. Også for strekkoder."
     },
     {
+      "source": "pages/nb/photo.html",
+      "path": "nb/skanne-qr-kode-pa-egen-telefon/index.html",
+      "url": "/nb/skanne-qr-kode-pa-egen-telefon/",
+      "group": "photo",
+      "lang": "nb",
+      "title": "Skanne QR-kode fra bilde på egen telefon",
+      "description": "Skanne QR-kode fra bilde, skjermbilde eller skjermen på din egen telefon: iPhone, Android og datamaskin. Vi testet 16 bilder for å se om beskjæring hjelper."
+    },
+    {
       "source": "pages/bg/support.html",
       "path": "bg/skanirane-na-qr-kod-ot-snimka/index.html",
       "url": "/bg/skanirane-na-qr-kod-ot-snimka/",
@@ -5671,6 +6268,15 @@
       "lang": "bg",
       "title": "QR кодът не работи? 8 причини и решения",
       "description": "QR кодът не работи или телефонът не го сканира? Четири проби показват къде е проблемът, а осем съвета със снимки помагат да го решите. И за баркодове."
+    },
+    {
+      "source": "pages/bg/photo.html",
+      "path": "bg/kak-da-skaniram-qr-kod-ot-snimka/index.html",
+      "url": "/bg/kak-da-skaniram-qr-kod-ot-snimka/",
+      "group": "photo",
+      "lang": "bg",
+      "title": "Как да сканирам QR код от снимка в телефона",
+      "description": "Как да сканирате QR код от снимка, екранна снимка или от екрана на телефона си: iPhone, Android, компютър. Проверихме с 16 снимки дали изрязването помага."
     },
     {
       "source": "pages/ms/support.html",
@@ -5692,6 +6298,15 @@
       "description": "Kod QR tidak boleh diimbas, atau telefon tidak membaca apa-apa? Empat ujian mencari puncanya, kemudian lapan cara membaikinya, lengkap dengan foto."
     },
     {
+      "source": "pages/ms/photo.html",
+      "path": "ms/cara-scan-qr-code-dari-gambar/index.html",
+      "url": "/ms/cara-scan-qr-code-dari-gambar/",
+      "group": "photo",
+      "lang": "ms",
+      "title": "Cara scan QR code dari gambar atau galeri",
+      "description": "Cara scan QR code dari gambar, galeri, tangkapan skrin atau skrin telefon anda sendiri, pada iPhone, Android dan komputer. Lihat hasil ujian kami pada 16 foto."
+    },
+    {
       "source": "pages/lt/support.html",
       "path": "lt/nuskaityti-qr-koda-is-nuotraukos/index.html",
       "url": "/lt/nuskaityti-qr-koda-is-nuotraukos/",
@@ -5709,6 +6324,15 @@
       "lang": "lt",
       "title": "QR kodas neveikia? 8 priežastys ir sprendimai",
       "description": "QR kodas neveikia arba telefonas jo nenuskaito? Keturi bandymai parodys priežastį, o aštuoni patarimai su nuotraukomis padės. Tinka ir brūkšniniams kodams."
+    },
+    {
+      "source": "pages/lt/photo.html",
+      "path": "lt/nuskaityti-qr-koda-savo-telefone/index.html",
+      "url": "/lt/nuskaityti-qr-koda-savo-telefone/",
+      "group": "photo",
+      "lang": "lt",
+      "title": "QR kodo nuskaitymas iš nuotraukos telefone",
+      "description": "QR kodo nuskaitymas iš nuotraukos, ekrano kopijos ar savo telefono ekrano: „iPhone“, „Android“, kompiuteris. Su 16 nuotraukų patikrinome, ar verta apkirpti."
     },
     {
       "source": "pages/sk/support.html",
@@ -5730,6 +6354,15 @@
       "description": "QR kód nefunguje alebo ho telefón nenaskenuje? Štyri skúšky ukážu, kde je problém, a osem rád s fotkami ho pomôže vyriešiť. Platí to aj pre čiarové kódy."
     },
     {
+      "source": "pages/sk/photo.html",
+      "path": "sk/ako-skenovat-qr-kod-z-fotky/index.html",
+      "url": "/sk/ako-skenovat-qr-kod-z-fotky/",
+      "group": "photo",
+      "lang": "sk",
+      "title": "Ako skenovať QR kód z fotky alebo obrazovky",
+      "description": "Ako skenovať QR kód z fotky, z galérie alebo z obrazovky vlastného mobilu: iPhone, Android, počítač. Na 16 fotkách sme overili, či pomôže orezanie."
+    },
+    {
       "source": "pages/sl/support.html",
       "path": "sl/skeniranje-qr-kode-s-slike/index.html",
       "url": "/sl/skeniranje-qr-kode-s-slike/",
@@ -5747,6 +6380,15 @@
       "lang": "sl",
       "title": "QR koda ne deluje? 8 vzrokov in rešitev",
       "description": "QR koda ne deluje ali je telefon ne skenira? Štirje preizkusi pokažejo, kje je težava, osem nasvetov s fotografijami pa jo pomaga odpraviti. Tudi za črtne kode."
+    },
+    {
+      "source": "pages/sl/photo.html",
+      "path": "sl/kako-skenirati-qr-kodo-na-svojem-telefonu/index.html",
+      "url": "/sl/kako-skenirati-qr-kodo-na-svojem-telefonu/",
+      "group": "photo",
+      "lang": "sl",
+      "title": "Kako skenirati QR kodo s slike na telefonu",
+      "description": "Kako skenirati QR kodo s slike, posnetka zaslona ali z zaslona svojega telefona: iPhone, Android in računalnik. Na 16 fotografijah smo preverili obrezovanje."
     },
     {
       "source": "pages/sr/support.html",
@@ -5768,6 +6410,15 @@
       "description": "QR kod ne radi ili telefon neće da ga skenira? Četiri probe pokazuju u čemu je problem, a osam saveta sa fotografijama pomaže da ga rešite. I za bar-kodove."
     },
     {
+      "source": "pages/sr/photo.html",
+      "path": "sr/kako-skenirati-qr-kod-sa-svog-telefona/index.html",
+      "url": "/sr/kako-skenirati-qr-kod-sa-svog-telefona/",
+      "group": "photo",
+      "lang": "sr",
+      "title": "Kako skenirati QR kod sa slike ili telefona",
+      "description": "Kako skenirati QR kod sa slike, snimka ekrana ili sa svog telefona: iPhone, Android i računar. Na 16 fotografija smo proverili da li isecanje pomaže."
+    },
+    {
       "source": "pages/ca/support.html",
       "path": "ca/escanejar-codi-qr-imatge/index.html",
       "url": "/ca/escanejar-codi-qr-imatge/",
@@ -5785,6 +6436,15 @@
       "lang": "ca",
       "title": "El codi QR no funciona? 8 causes i solucions",
       "description": "El codi QR no funciona o el telèfon no el llegeix? Quatre proves en troben la causa i vuit solucions amb fotos diuen què canviar. També per a codis de barres."
+    },
+    {
+      "source": "pages/ca/photo.html",
+      "path": "ca/escanejar-codi-qr-d-una-foto/index.html",
+      "url": "/ca/escanejar-codi-qr-d-una-foto/",
+      "group": "photo",
+      "lang": "ca",
+      "title": "Escanejar un codi QR d’una foto o una captura",
+      "description": "Escanejar un codi QR d’una foto, d’una captura o de la pantalla del teu telèfon, amb iPhone, Android o ordinador. I què diu la nostra prova amb 16 fotos."
     },
     {
       "source": "pages/is/support.html",
@@ -5806,6 +6466,15 @@
       "description": "QR-kóði virkar ekki eða síminn les ekkert? Fjórar prófanir sýna ástæðuna og átta lausnir með myndum hjálpa þér að laga vandann. Líka fyrir strikamerki."
     },
     {
+      "source": "pages/is/photo.html",
+      "path": "is/skanna-qr-koda-i-eigin-sima/index.html",
+      "url": "/is/skanna-qr-koda-i-eigin-sima/",
+      "group": "photo",
+      "lang": "is",
+      "title": "Skannaðu QR-kóða af mynd í eigin síma",
+      "description": "Svona skannar þú QR-kóða af mynd, skjámynd eða skjánum á þínum eigin síma: iPhone, Android og tölva. Við prófuðum á 16 myndum hvort það hjálpar að skera þær."
+    },
+    {
       "source": "pages/af/support.html",
       "path": "af/skandeer-qr-kode-van-foto/index.html",
       "url": "/af/skandeer-qr-kode-van-foto/",
@@ -5823,6 +6492,15 @@
       "lang": "af",
       "title": "QR-kode werk nie? 8 oorsake en oplossings",
       "description": "Jou QR-kode werk nie of jou foon lees niks nie? Vier toetse wys die oorsaak, en agt oplossings met foto’s help jou om dit reg te maak. Ook vir strepieskodes."
+    },
+    {
+      "source": "pages/af/photo.html",
+      "path": "af/skandeer-qr-kode-op-jou-eie-foon/index.html",
+      "url": "/af/skandeer-qr-kode-op-jou-eie-foon/",
+      "group": "photo",
+      "lang": "af",
+      "title": "Skandeer ’n QR-kode van ’n foto op jou foon",
+      "description": "Skandeer ’n QR-kode van ’n foto, ’n skermskoot of jou eie foon se skerm: iPhone, Android en rekenaar. Ons het met 16 foto’s getoets of dit help om te sny."
     },
     {
       "source": "pages/ta/support.html",
@@ -5844,6 +6522,15 @@
       "description": "QR குறியீடு ஸ்கேன் ஆகவில்லையா, தொலைபேசி எதையும் படிக்கவில்லையா? நான்கு சோதனைகளில் காரணத்தைக் கண்டுபிடித்து, படங்களுடன் எட்டுத் தீர்வுகளைப் பாருங்கள். பார்கோடுகளுக்கும் உதவும்."
     },
     {
+      "source": "pages/ta/photo.html",
+      "path": "ta/gallery-qr-code-scan/index.html",
+      "url": "/ta/gallery-qr-code-scan/",
+      "group": "photo",
+      "lang": "ta",
+      "title": "கேலரி படத்தில் உள்ள QR குறியீட்டை ஸ்கேன் செய்வது எப்படி",
+      "description": "கேலரி படம், ஸ்கிரீன்ஷாட் அல்லது உங்கள் தொலைபேசித் திரையில் உள்ள QR குறியீட்டை ஸ்கேன் செய்வது எப்படி: iPhone, Android, கணினி. 16 படங்களில் வெட்டிச் சோதித்த முடிவுகளும் உண்டு."
+    },
+    {
       "source": "pages/es-mx/support.html",
       "path": "es-mx/escanear-codigo-qr-de-una-imagen/index.html",
       "url": "/es-mx/escanear-codigo-qr-de-una-imagen/",
@@ -5861,6 +6548,15 @@
       "lang": "es-MX",
       "title": "No puedo escanear un código QR: 8 causas",
       "description": "¿No puedes escanear un código QR con tu celular? Cuatro pruebas dan con la causa y ocho soluciones con fotos dicen qué cambiar. También para códigos de barras."
+    },
+    {
+      "source": "pages/es-mx/photo.html",
+      "path": "es-mx/como-escanear-un-codigo-qr-de-una-foto/index.html",
+      "url": "/es-mx/como-escanear-un-codigo-qr-de-una-foto/",
+      "group": "photo",
+      "lang": "es-MX",
+      "title": "Cómo escanear un código QR de una foto o imagen",
+      "description": "Cómo escanear un código QR de una foto, una captura o la pantalla de tu propio celular, en iPhone, Android o computadora. Con los resultados de 16 fotos."
     },
     {
       "source": "pages/pt-pt/support.html",
@@ -5882,6 +6578,15 @@
       "description": "O telemóvel não lê o QR code? Quatro testes mostram a causa e oito soluções com fotografias ajudam a resolver o problema. Também para códigos de barras."
     },
     {
+      "source": "pages/pt-pt/photo.html",
+      "path": "pt-pt/ler-qr-code-no-proprio-telemovel/index.html",
+      "url": "/pt-pt/ler-qr-code-no-proprio-telemovel/",
+      "group": "photo",
+      "lang": "pt-PT",
+      "title": "Ler QR code de uma foto no próprio telemóvel",
+      "description": "Ler QR code de uma foto, de uma captura de ecrã ou do ecrã do próprio telemóvel, no iPhone, em Android ou no computador. Com o teste que fizemos a 16 fotos."
+    },
+    {
       "source": "pages/fr-ca/support.html",
       "path": "fr-ca/scanner-code-qr-image/index.html",
       "url": "/fr-ca/scanner-code-qr-image/",
@@ -5901,6 +6606,15 @@
       "description": "Votre code QR ne fonctionne pas ou votre cellulaire ne le lit pas? Quatre tests trouvent la cause, puis huit solutions en photos. Codes-barres aussi."
     },
     {
+      "source": "pages/fr-ca/photo.html",
+      "path": "fr-ca/scanner-code-qr-sur-une-photo/index.html",
+      "url": "/fr-ca/scanner-code-qr-sur-une-photo/",
+      "group": "photo",
+      "lang": "fr-CA",
+      "title": "Comment scanner un code QR sur une photo",
+      "description": "Scanner un code QR sur une photo, une capture d’écran ou l’écran de votre propre cellulaire : iPhone, Android et ordinateur, avec nos tests sur 16 photos."
+    },
+    {
       "source": "pages/terms.html",
       "path": "terms/index.html",
       "url": "/terms/",
@@ -5915,52 +6629,6 @@
       "description": "See what the QR Code AI scanner reads, stores and sends in each integration: browser extension, Canva, Adobe Express, Photoshop, VS Code and more."
     }
   ],
-  "not_translated": {
-    "photo": [
-      "af",
-      "id",
-      "ms",
-      "ca",
-      "cs",
-      "da",
-      "de",
-      "es",
-      "es-MX",
-      "fr",
-      "fr-CA",
-      "is",
-      "it",
-      "lt",
-      "hu",
-      "nl",
-      "nb",
-      "pl",
-      "pt-BR",
-      "pt-PT",
-      "ro",
-      "sk",
-      "sl",
-      "sr",
-      "fi",
-      "sv",
-      "vi",
-      "tr",
-      "el",
-      "bg",
-      "ru",
-      "uk",
-      "he",
-      "ar",
-      "hi",
-      "ta",
-      "th",
-      "ko",
-      "ja",
-      "zh-CN",
-      "zh-TW",
-      "zh-HK"
-    ]
-  },
   "not_found": {
     "source": "pages/404.html",
     "path": "404.html",
@@ -9176,6 +9844,132 @@
     },
     "assets/zh-hk/covered.webp": {
       "from": "docs/assets/scan-problems/zh-hk/covered.webp"
+    },
+    "assets/af/cut.webp": {
+      "from": "docs/assets/scan-from-photo/af/cut.webp"
+    },
+    "assets/ar/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ar/cut.webp"
+    },
+    "assets/bg/cut.webp": {
+      "from": "docs/assets/scan-from-photo/bg/cut.webp"
+    },
+    "assets/ca/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ca/cut.webp"
+    },
+    "assets/cs/cut.webp": {
+      "from": "docs/assets/scan-from-photo/cs/cut.webp"
+    },
+    "assets/da/cut.webp": {
+      "from": "docs/assets/scan-from-photo/da/cut.webp"
+    },
+    "assets/de/cut.webp": {
+      "from": "docs/assets/scan-from-photo/de/cut.webp"
+    },
+    "assets/el/cut.webp": {
+      "from": "docs/assets/scan-from-photo/el/cut.webp"
+    },
+    "assets/es-mx/cut.webp": {
+      "from": "docs/assets/scan-from-photo/es-mx/cut.webp"
+    },
+    "assets/es/cut.webp": {
+      "from": "docs/assets/scan-from-photo/es/cut.webp"
+    },
+    "assets/fi/cut.webp": {
+      "from": "docs/assets/scan-from-photo/fi/cut.webp"
+    },
+    "assets/fr-ca/cut.webp": {
+      "from": "docs/assets/scan-from-photo/fr-ca/cut.webp"
+    },
+    "assets/fr/cut.webp": {
+      "from": "docs/assets/scan-from-photo/fr/cut.webp"
+    },
+    "assets/he/cut.webp": {
+      "from": "docs/assets/scan-from-photo/he/cut.webp"
+    },
+    "assets/hi/cut.webp": {
+      "from": "docs/assets/scan-from-photo/hi/cut.webp"
+    },
+    "assets/hu/cut.webp": {
+      "from": "docs/assets/scan-from-photo/hu/cut.webp"
+    },
+    "assets/id/cut.webp": {
+      "from": "docs/assets/scan-from-photo/id/cut.webp"
+    },
+    "assets/is/cut.webp": {
+      "from": "docs/assets/scan-from-photo/is/cut.webp"
+    },
+    "assets/it/cut.webp": {
+      "from": "docs/assets/scan-from-photo/it/cut.webp"
+    },
+    "assets/ja/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ja/cut.webp"
+    },
+    "assets/ko/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ko/cut.webp"
+    },
+    "assets/lt/cut.webp": {
+      "from": "docs/assets/scan-from-photo/lt/cut.webp"
+    },
+    "assets/ms/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ms/cut.webp"
+    },
+    "assets/nb/cut.webp": {
+      "from": "docs/assets/scan-from-photo/nb/cut.webp"
+    },
+    "assets/nl/cut.webp": {
+      "from": "docs/assets/scan-from-photo/nl/cut.webp"
+    },
+    "assets/pl/cut.webp": {
+      "from": "docs/assets/scan-from-photo/pl/cut.webp"
+    },
+    "assets/pt-br/cut.webp": {
+      "from": "docs/assets/scan-from-photo/pt-br/cut.webp"
+    },
+    "assets/pt-pt/cut.webp": {
+      "from": "docs/assets/scan-from-photo/pt-pt/cut.webp"
+    },
+    "assets/ro/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ro/cut.webp"
+    },
+    "assets/ru/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ru/cut.webp"
+    },
+    "assets/sk/cut.webp": {
+      "from": "docs/assets/scan-from-photo/sk/cut.webp"
+    },
+    "assets/sl/cut.webp": {
+      "from": "docs/assets/scan-from-photo/sl/cut.webp"
+    },
+    "assets/sr/cut.webp": {
+      "from": "docs/assets/scan-from-photo/sr/cut.webp"
+    },
+    "assets/sv/cut.webp": {
+      "from": "docs/assets/scan-from-photo/sv/cut.webp"
+    },
+    "assets/ta/cut.webp": {
+      "from": "docs/assets/scan-from-photo/ta/cut.webp"
+    },
+    "assets/th/cut.webp": {
+      "from": "docs/assets/scan-from-photo/th/cut.webp"
+    },
+    "assets/tr/cut.webp": {
+      "from": "docs/assets/scan-from-photo/tr/cut.webp"
+    },
+    "assets/uk/cut.webp": {
+      "from": "docs/assets/scan-from-photo/uk/cut.webp"
+    },
+    "assets/vi/cut.webp": {
+      "from": "docs/assets/scan-from-photo/vi/cut.webp"
+    },
+    "assets/zh-cn/cut.webp": {
+      "from": "docs/assets/scan-from-photo/zh-cn/cut.webp"
+    },
+    "assets/zh-hk/cut.webp": {
+      "from": "docs/assets/scan-from-photo/zh-hk/cut.webp"
+    },
+    "assets/zh-tw/cut.webp": {
+      "from": "docs/assets/scan-from-photo/zh-tw/cut.webp"
     }
   },
   "skill": {
@@ -9225,6 +10019,46 @@
     "https://canva.link/51wfy182aocbd8v": "French film, 24 seconds, opened without an account on 23 December 2026",
     "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg": "The photo of a parcel to scan, read on 23 December 2026: a QR code and a Code 128 barcode",
     "https://www.android.com/intl/en_uk/articles/how-do-you-scan-qr-codes-on-android/": "Android's page on Circle to Search, read on 25 December 2026: the steps for a QR code on the screen, and how to turn it on",
+    "https://support.google.com/websearch/answer/14508957?hl=ar": "Google's help page on Circle to Search in Arabic, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=bg": "Google's help page on Circle to Search in Bulgarian, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/android/answer/14508957?hl=ca": "Google's help page on Circle to Search in Catalan, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=cs": "Google's help page on Circle to Search in Czech, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/da_dk/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Danish, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/de_de/articles/how-do-you-scan-qr-codes-on-android/": "Android's page on Circle to Search in German, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=el": "Google's help page on Circle to Search in Greek, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/es-419_mx/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Mexican Spanish, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/es_es/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Spanish, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=fi": "Google's help page on Circle to Search in Finnish, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/fr_ca/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Canadian French, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/fr_fr/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in French, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=iw": "Google's help page on Circle to Search in Hebrew, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/android/answer/14508957?hl=hi": "Google's help page on Circle to Search in Hindi, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=hu": "Google's help page on Circle to Search in Hungarian, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/id_id/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Indonesian, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/it_it/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Italian, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/ja_jp/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Japanese, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/ko_kr/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Korean, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=lt": "Google's help page on Circle to Search in Lithuanian, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/android/answer/14508957?hl=ms": "Google's help page on Circle to Search in Malay, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/no_no/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Norwegian, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/nl_nl/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Dutch, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/pl_pl/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Polish, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/pt_br/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Brazilian Portuguese, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/pt_pt/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in European Portuguese, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/android/answer/14508957?hl=ro": "Google's help page on Circle to Search in Romanian, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=ru": "Google's help page on Circle to Search in Russian, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=sk": "Google's help page on Circle to Search in Slovak, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=sl": "Google's help page on Circle to Search in Slovenian, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=sr": "Google's help page on Circle to Search in Serbian, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/sv_se/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Swedish, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=ta": "Google's help page on Circle to Search in Tamil, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/th_th/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Thai, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/tr_tr/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Turkish, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/websearch/answer/14508957?hl=uk": "Google's help page on Circle to Search in Ukrainian, read on 25 December 2026: how to turn it on or start it",
+    "https://www.android.com/intl/vi_vn/articles/how-to-use-circle-to-search/": "Android's page on Circle to Search in Vietnamese, read on 25 December 2026: how to turn it on or start it",
+    "https://www.honor.com/cn/support/content/zh-cn15818009/": "Honor's help page in Simplified Chinese, read on 25 December 2026: how its phones read a code with the camera or in a saved picture",
+    "https://support.google.com/android/answer/14508957?hl=zh-HK": "Google's help page on Circle to Search in Chinese for Hong Kong, read on 25 December 2026: how to turn it on or start it",
+    "https://support.google.com/android/answer/14508957?hl=zh-TW": "Google's help page on Circle to Search in Traditional Chinese, read on 25 December 2026: how to turn it on or start it",
     "https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool": "Microsoft's page on the Snipping Tool, read on 25 December 2026: it finds a QR code in a screenshot and gives its link",
     "https://qrcode-ai.com/en-US/qr-code-scanner": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",
     "https://qrcode-ai.com/en-US/barcode-scanner": "QR Code AI tool. HTTP 200, canonical URL and en-US alternate checked on 8 December 2026.",

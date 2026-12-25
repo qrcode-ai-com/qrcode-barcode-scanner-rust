@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/he/concert.jpg",
+ "photograph_sha256": "9262c4ed951b757a2530da7d1bc0907467a4cabc073789f8d305b7c443f85db1",
+ "sha256": "1775aeac362fd560994019d85e61a23e4af1a8d11b2b5633bed5aa6ab89a2f81",
+ "missing": 0.12,
+ "pixels": 171,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/he-IL"
+  ]
+ ]
+}

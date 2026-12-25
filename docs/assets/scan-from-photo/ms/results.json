@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/ms/concert.jpg",
+ "photograph_sha256": "8527d09e380a0ecaf024dbc8220a2110457a56f06ccc392ed2130b3fb2e50e1c",
+ "sha256": "986f52890d27335141b84e0cc3c21b3e96a0ee8d90f879886123711541048c7c",
+ "missing": 0.12,
+ "pixels": 174,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/ms-MY"
+  ]
+ ]
+}

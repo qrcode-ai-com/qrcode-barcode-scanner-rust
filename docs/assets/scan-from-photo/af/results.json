@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/af/concert.jpg",
+ "photograph_sha256": "3e44173310663c464e2b43b121ed6757d487aeb37d998f1462f500a1b412c964",
+ "sha256": "8aee2eaf37871b784a2e3d74051dbbe95f2c44bbfd47acc6a6492f2a545af59d",
+ "missing": 0.12,
+ "pixels": 175,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/af-ZA"
+  ]
+ ]
+}

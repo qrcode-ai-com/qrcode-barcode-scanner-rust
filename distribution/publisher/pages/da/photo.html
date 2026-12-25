@@ -1,0 +1,65 @@
+<h1>Sådan scanner du en <span class="whole">QR-kode</span> fra et billede eller screenshot på din egen telefon</h1>
+<p class="lead">QR-koden er på din egen telefon, så du kan ikke pege kameraet på den. Du behøver ikke en telefon mere for at scanne en QR-kode fra et billede. En scanner kan læse selve billedet: et foto, et skærmbillede eller noget, du har fået tilsendt.</p>
+
+<h2 id="steps">Læs koden på billedet i tre trin</h2>
+<ol>
+<li><strong>Få hele koden med.</strong> Gem billedet, eller tag et skærmbillede, hvor alle fire sider af koden kan ses. Du behøver hverken at zoome ind eller beskære.</li>
+<li><strong>Åbn billedet i en scanner.</strong> Vælg det i <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner">QR-kodescanneren online</a>, på telefonen eller computeren. Det er din browser, der læser billedet, og det bliver ikke uploadet.</li>
+<li><strong>Læs adressen, og beslut dig så.</strong> Scanneren viser, hvad koden indeholder. Du vælger selv, om du vil åbne det.</li>
+</ol>
+<p>Får du tit koder tilsendt? <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/app">En app til iPhone og Android</a> læser de billeder, der er gemt på telefonen, også uden internet.</p>
+
+<h2 id="phone">Med det, du allerede har</h2>
+<h3>På en iPhone</h3>
+<p>Åbn billedet i Fotos, og hold en finger på koden. Så kommer der en menu, hvor du kan åbne linket eller oprette forbindelse til Wi-Fi-netværket. Kommer der ingen menu, så brug scanneren i trin to.</p>
+<h3>På Android</h3>
+<p>Nogle telefoner har Circle to Search. Vis koden på skærmen, hold knappen Hjem eller bjælken nederst nede, og tegn så en cirkel om koden med fingeren. Det virker også i en mail, en PDF eller en video. Android forklarer, <a href="https://www.android.com/intl/da_dk/articles/how-to-use-circle-to-search/">hvordan du slår Circle to Search til og bruger det</a>.</p>
+<h3>På en computer</h3>
+<p>Kopiér billedet eller skærmbilledet, åbn <a {{demo}}>demoen af vores scanner</a>, og sæt det ind med Ctrl+V, eller Kommando+V på en Mac. I Windows 11 kan Klippeværktøj også <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">finde en QR-kode i et skærmbillede</a> (på engelsk).</p>
+
+<h2 id="whole">En lille kode er fin nok, en afskåret kode går ikke</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Den samme plakat, to gange. På nærbilledet mangler den ene side af koden, og vores scanner finder ingenting. På hele billedet er koden lille, og vores scanner læser den.</p></figcaption>
+</figure>
+<p>Vi brugte 16 fotos af QR-koder, ændrede én ting ad gangen og scannede dem igen. Så mange læser vores scanner stadig:</p>
+<ul>
+<li><strong>Billedet formindsket, til koden er 50 pixels bred:</strong> 15 ud af 16</li>
+<li><strong>Billedet beskåret helt ind til kodens kanter:</strong> 16 ud af 16</li>
+<li><strong>En tiendedel af koden mangler i den ene side:</strong> 0 ud af 16</li>
+<li><strong>Billedet på hovedet:</strong> 16 ud af 16</li>
+<li><strong>Billedet 800 pixels bredt og gemt i lav kvalitet:</strong> 16 ud af 16</li>
+</ul>
+<p>Du får altså intet ud af at beskære tæt, og du kan miste koden. Mangler der en side, så bed om hele billedet. Resultaterne gælder version 0.14.2 af vores scanner uden tidsgrænse, og værktøjet på din telefon kan give andre. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Billederne og resultaterne</a> er åbne for alle (på engelsk).</p>
+
+<h2 id="several">Flere koder i samme billede</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Vores scanner læser fem koder på dette foto: en QR-kode, to stregkoder, en Data Matrix og en Aztec-kode.</p></figcaption>
+</figure>
+<p>En pakke, en kvittering eller en hyldeetiket kan have både en QR-kode og en stregkode. Scanneren viser hver kode med dens nøjagtige tekst. Har du brug for nummeret på en vare, så <a href="https://qrcode-ai.com/da-DK/stregkodescanner">scan stregkoden online</a>, eller brug <a href="https://qrcode-ai.com/da-DK/stregkodescanner/app">appen, der læser stregkoder</a>.</p>
+
+<h2 id="address">Tjek adressen, før du åbner den</h2>
+<p>Find navnet på webstedet mellem <code>https://</code> og den næste skråstreg. I <code>https://qrcode-ai.com/qr-code-scanner</code> er webstedet <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Du kender ikke webstedet.</strong> Lad være med at åbne linket, især hvis det er en fremmed, der har sendt billedet.</li>
+<li><strong>Adressen er meget kort.</strong> Den fører ofte videre til et andet websted. Spørg afsenderen hvilket.</li>
+<li><strong>Koden er til et Wi-Fi-netværk.</strong> Den indeholder navnet og adgangskoden som almindelig tekst. Del kun det billede med dine gæster.</li>
+</ul>
+
+<h2 id="nothing">Scanneren finder ingen kode</h2>
+<ul>
+<li><strong>En side eller et hjørne mangler.</strong> Tag skærmbilledet igen med hele koden på skærmen.</li>
+<li><strong>Billedet er uskarpt.</strong> Bed om det originale foto, eller tag et skarpere.</li>
+<li><strong>Noget dækker koden.</strong> En knap, et klistermærke eller en finger på en af de tre store firkanter er nok. Tag billedet uden.</li>
+</ul>
+<p>Stadig ingenting? Se <a href="/da/qr-kode-virker-ikke/">otte årsager, og hvad du kan ændre</a>, med billeder.</p>
+
+<h2 id="tools">Lav en kode, eller læs koder i dine egne værktøjer</h2>
+<ul>
+<li>Lav en kode, der åbner din side: <a href="https://qrcode-ai.com/da-DK/lav-qr-kode">QR-kodegenerator</a></li>
+<li>Lav en kode til en vare eller en hylde: <a href="https://qrcode-ai.com/da-DK/stregkodegenerator">stregkodegenerator</a></li>
+<li>Læs koder i de værktøjer, du bruger: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations">guider til QR-koder</a> og <a href="https://qrcode-ai.com/da-DK/stregkodescanner/integrations">guider til stregkoder</a></li>
+<li>Læs billedfiler fra et script: <a href="/da/installer-qr-kode-scanner/">installér scanneren</a></li>
+</ul>
+<p>Disse sider kommer fra <a href="https://qrcode-ai.com/da-DK">QR Code AI</a>. <a href="/da/scan-qr-kode-fra-billede/">Hjælpesiden</a> viser billedformaterne og forklarer fejlmeddelelserne.</p>

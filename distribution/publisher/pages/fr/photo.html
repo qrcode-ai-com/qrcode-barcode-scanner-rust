@@ -1,0 +1,65 @@
+<h1>Comment scanner un QR code sur son propre téléphone, depuis une photo</h1>
+<p class="lead">Le QR code est sur l’écran de votre propre téléphone : impossible de le viser avec l’appareil photo. Pas besoin d’un deuxième téléphone. On peut scanner un QR code depuis une photo, une capture d’écran ou une image reçue, car le scanner lit directement l’image.</p>
+
+<h2 id="steps">Lire l’image en trois étapes</h2>
+<ol>
+<li><strong>Gardez le code entier.</strong> Enregistrez la photo, ou faites une capture d’écran où l’on voit les quatre côtés du code. Inutile de zoomer ou de recadrer.</li>
+<li><strong>Ouvrez l’image dans un scanner.</strong> Choisissez-la dans le <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code">scanner de QR codes en ligne</a>, sur téléphone ou sur ordinateur. C’est votre navigateur qui lit l’image, elle n’est envoyée nulle part.</li>
+<li><strong>Lisez l’adresse, puis décidez.</strong> Le scanner affiche ce que contient le code. C’est vous qui choisissez de l’ouvrir ou non.</li>
+</ol>
+<p>On vous envoie souvent des codes ? <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/app">Une application pour iPhone et Android</a> lit les images enregistrées dans votre téléphone, sans connexion.</p>
+
+<h2 id="phone">Avec un outil que vous avez déjà</h2>
+<h3>Sur iPhone</h3>
+<p>Ouvrez l’image dans Photos, puis laissez le doigt appuyé sur le code. Un menu propose d’ouvrir le lien ou de rejoindre le réseau Wi-Fi. Si rien ne s’affiche, utilisez le scanner ci-dessus.</p>
+<h3>Sur Android</h3>
+<p>Certains téléphones ont la fonction Entourer pour chercher. Affichez le code à l’écran, appuyez longuement sur le bouton Accueil ou sur la barre du bas, puis entourez le code avec le doigt. Cela marche aussi dans un e-mail, un PDF ou une vidéo. Android explique <a href="https://www.android.com/intl/fr_fr/articles/how-to-use-circle-to-search/">comment utiliser et activer Entourer pour chercher</a>.</p>
+<h3>Sur ordinateur</h3>
+<p>Copiez l’image ou la capture, ouvrez <a {{demo}}>la démo de notre scanner</a> et collez avec Ctrl+V, ou Cmd+V sur Mac. Sous Windows 11, l’Outil Capture d’écran sait aussi <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">repérer un QR code dans une capture</a> (en anglais).</p>
+
+<h2 id="whole">Un petit code se lit, un code coupé ne se lit pas</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>La même affiche, deux fois. De près, il manque un côté du code et notre scanner ne trouve rien. Sur la photo entière, le code est petit et notre scanner le lit.</p></figcaption>
+</figure>
+<p>Nous avons utilisé 16 photos de QR codes, changé une seule chose à la fois, puis nous les avons scannées de nouveau. Voici combien notre scanner en lit encore :</p>
+<ul>
+<li><strong>Photo réduite jusqu’à un code de 50 pixels de large :</strong> 15 sur 16</li>
+<li><strong>Photo recadrée au ras du code :</strong> 16 sur 16</li>
+<li><strong>Un dixième du code manque sur un côté :</strong> 0 sur 16</li>
+<li><strong>Photo à l’envers :</strong> 16 sur 16</li>
+<li><strong>Photo de 800 pixels de large, enregistrée en basse qualité :</strong> 16 sur 16</li>
+</ul>
+<p>Recadrer au plus près n’apporte donc rien, et peut vous faire perdre le code. S’il manque un côté, demandez l’image entière. Ces résultats viennent de la version 0.14.2 de notre scanner, sans limite de temps : l’outil de votre téléphone peut en donner d’autres. Les <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">photos et leurs résultats</a> (en anglais) sont publics.</p>
+
+<h2 id="several">Plusieurs codes sur une même image</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Sur cette photo, notre scanner lit cinq codes : un QR code, deux codes-barres, un Data Matrix et un code Aztec.</p></figcaption>
+</figure>
+<p>Un colis, un ticket de caisse ou une étiquette de rayon peut porter un QR code et un code-barres. Le scanner affiche chaque code avec son texte exact. Pour le numéro d’un produit, <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres">scannez le code-barres en ligne</a> ou utilisez <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/app">l’application qui lit les codes-barres</a>.</p>
+
+<h2 id="address">Vérifier l’adresse avant de l’ouvrir</h2>
+<p>Cherchez le nom du site, entre <code>https://</code> et la barre oblique suivante. Dans <code>https://qrcode-ai.com/qr-code-scanner</code>, le site est <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Vous ne connaissez pas le site.</strong> N’ouvrez pas le lien, surtout si l’image vient d’un inconnu.</li>
+<li><strong>L’adresse est très courte.</strong> Elle mène souvent à un autre site. Demandez lequel à la personne qui vous l’a envoyée.</li>
+<li><strong>Le code est celui d’un réseau Wi-Fi.</strong> Il contient le nom et le mot de passe en clair. Ne partagez cette image qu’avec vos invités.</li>
+</ul>
+
+<h2 id="nothing">Le scanner ne trouve aucun code</h2>
+<ul>
+<li><strong>Il manque un côté ou un coin.</strong> Refaites la capture, avec le code entier à l’écran.</li>
+<li><strong>L’image est floue.</strong> Demandez la photo d’origine, ou prenez-en une plus nette.</li>
+<li><strong>Quelque chose recouvre le code.</strong> Un bouton, un autocollant ou un doigt sur l’un des trois grands carrés suffit. Refaites l’image sans rien devant.</li>
+</ul>
+<p>Toujours rien ? Voyez <a href="/fr/qr-code-ne-fonctionne-pas/">les huit causes et ce qu’il faut changer</a>, avec des photos.</p>
+
+<h2 id="tools">Créer un code, ou en lire dans vos outils</h2>
+<ul>
+<li>Créer un code qui ouvre votre page : <a href="https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code">générateur de QR code</a></li>
+<li>En créer un pour un produit ou un rayon : <a href="https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres">générateur de code-barres</a></li>
+<li>Lire des codes dans les outils que vous utilisez : <a href="https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations">guides pour les QR codes</a> et <a href="https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations">guides pour les codes-barres</a></li>
+<li>Lire des fichiers image depuis un script : <a href="/fr/installer-lecteur-qr-code/">installer le scanner</a></li>
+</ul>
+<p>Ces pages viennent de <a href="https://qrcode-ai.com/fr-FR">QR Code AI</a>. L’<a href="/fr/aide-lire-qr-code/">aide</a> donne les formats d’image et explique les messages d’erreur.</p>

@@ -1,0 +1,65 @@
+<h1>Kako skenirati QR kodo s slike ali posnetka zaslona na svojem telefonu</h1>
+<p class="lead">QR koda je na zaslonu vašega telefona, zato kamere ne morete usmeriti vanjo. Drugega telefona ne potrebujete. Bralnik zna skenirati QR kodo kar s slike: s fotografije, s posnetka zaslona ali s slike, ki vam jo je nekdo poslal.</p>
+
+<h2 id="steps">Preberite kodo s slike v treh korakih</h2>
+<ol>
+<li><strong>Ohranite celo kodo.</strong> Shranite fotografijo ali naredite posnetek zaslona, na katerem so vidne vse štiri stranice kode. Povečevanje in obrezovanje nista potrebna.</li>
+<li><strong>Odprite sliko v bralniku.</strong> Izberite jo v <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod">spletnem bralniku QR kode</a>, na telefonu ali računalniku. Sliko prebere vaš brskalnik in je nikamor ne pošlje.</li>
+<li><strong>Preberite naslov, nato se odločite.</strong> Bralnik pokaže, kaj je v kodi. Sami izberete, ali boste to odprli.</li>
+</ol>
+<p>Vam pogosto pošiljajo kode? <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app">Aplikacija za iPhone in Android</a> bere slike, shranjene v telefonu, tudi brez internetne povezave.</p>
+
+<h2 id="phone">Z orodjem, ki ga že imate</h2>
+<h3>Na iPhonu</h3>
+<p>Odprite sliko v aplikaciji Fotografije, nato se dotaknite kode in pridržite. Prikaže se meni, v katerem lahko odprete povezavo ali se povežete v omrežje Wi-Fi. Če se meni ne prikaže, uporabite bralnik iz drugega koraka.</p>
+<h3>Na Androidu</h3>
+<p>Nekateri telefoni imajo iskanje z obkroževanjem (Circle to Search). Prikažite kodo na zaslonu, pridržite gumb za začetni zaslon ali vrstico na dnu, nato kodo obkrožite s prstom. Deluje tudi v e-pošti, v dokumentu PDF in v videoposnetku. Google pojasnjuje, <a href="https://support.google.com/websearch/answer/14508957?hl=sl">kako uporabljati iskanje z obkroževanjem</a> in kaj preveriti, če ne deluje.</p>
+<h3>Na računalniku</h3>
+<p>Kopirajte sliko ali posnetek zaslona, odprite <a {{demo}}>demo našega bralnika</a> in jo prilepite s Ctrl+V, na Macu s Command+V. V sistemu Windows 11 tudi orodje za izrezovanje (Snipping Tool) <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">najde QR kodo na posnetku zaslona</a> (v angleščini).</p>
+
+<h2 id="whole">Majhna koda ne moti, odrezana pa</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Isti plakat, dvakrat. Na posnetku od blizu manjka ena stranica kode in naš bralnik ne najde ničesar. Na celi fotografiji je koda majhna in naš bralnik jo prebere.</p></figcaption>
+</figure>
+<p>Vzeli smo 16 fotografij QR kod, vsakič spremenili samo eno stvar in jih znova skenirali. Toliko jih naš bralnik še vedno prebere:</p>
+<ul>
+<li><strong>Fotografija, pomanjšana tako, da je koda široka 50 slikovnih pik:</strong> 15 od 16</li>
+<li><strong>Fotografija, obrezana točno ob robovih kode:</strong> 16 od 16</li>
+<li><strong>Na eni strani manjka desetina kode:</strong> 0 od 16</li>
+<li><strong>Fotografija, obrnjena na glavo:</strong> 16 od 16</li>
+<li><strong>Fotografija, široka 800 slikovnih pik in shranjena v slabi kakovosti:</strong> 16 od 16</li>
+</ul>
+<p>Tesno obrezovanje torej ne prinese ničesar, lahko pa vas stane kode. Če ena stranica manjka, prosite za celo sliko. To so rezultati različice 0.14.2 našega bralnika brez časovne omejitve: orodje v vašem telefonu lahko da drugačne. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Fotografije in rezultati</a> so na voljo vsem (v angleščini).</p>
+
+<h2 id="several">Več kod na eni sliki</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Naš bralnik na tej fotografiji prebere pet kod: QR kodo, dve črtni kodi, Data Matrix in kodo Aztec.</p></figcaption>
+</figure>
+<p>Na paketu, računu ali etiketi na polici sta lahko QR koda in črtna koda. Bralnik izpiše vsako kodo z njenim natančnim besedilom. Če potrebujete številko izdelka, <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod">skenirajte črtno kodo na spletu</a> ali uporabite <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app">aplikacijo, ki bere črtne kode</a>.</p>
+
+<h2 id="address">Preverite naslov, preden ga odprete</h2>
+<p>Poiščite ime spletnega mesta: stoji med <code>https://</code> in naslednjo poševnico. V naslovu <code>https://qrcode-ai.com/qr-code-scanner</code> je to <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Spletnega mesta ne poznate.</strong> Povezave ne odpirajte, še posebej če vam je sliko poslal neznanec.</li>
+<li><strong>Naslov je zelo kratek.</strong> Tak naslov pogosto vodi na drugo spletno mesto. Vprašajte pošiljatelja, na katero.</li>
+<li><strong>Koda je za omrežje Wi-Fi.</strong> V njej sta ime omrežja in geslo zapisana kot navadno besedilo. To sliko delite samo s svojimi gosti.</li>
+</ul>
+
+<h2 id="nothing">Bralnik ne najde nobene kode</h2>
+<ul>
+<li><strong>Manjka stranica ali vogal.</strong> Znova naredite posnetek zaslona, s celo kodo na zaslonu.</li>
+<li><strong>Slika je nejasna.</strong> Prosite za izvirno fotografijo ali posnemite ostrejšo.</li>
+<li><strong>Nekaj zakriva kodo.</strong> Dovolj je gumb, nalepka ali prst na enem od treh velikih kvadratov. Naredite sliko brez tega.</li>
+</ul>
+<p>Še vedno nič? Oglejte si <a href="/sl/qr-koda-ne-deluje/">osem vzrokov in kaj spremeniti</a>, s fotografijami.</p>
+
+<h2 id="tools">Ustvarite kodo ali berite kode v svojih orodjih</h2>
+<ul>
+<li>Ustvarite kodo, ki odpre vašo stran: <a href="https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo">generator QR kod</a></li>
+<li>Ustvarite kodo za izdelek ali polico: <a href="https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod">generator črtnih kod</a></li>
+<li>Berite kode v orodjih, ki jih uporabljate: <a href="https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations">vodniki za QR kode</a> in <a href="https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations">vodniki za črtne kode</a></li>
+<li>Berite slikovne datoteke iz skripta: <a href="/sl/namestitev-citalca-crtnih-kod/">namestite bralnik</a></li>
+</ul>
+<p>Te strani so del spletnega mesta <a href="https://qrcode-ai.com/sl-SI">QR Code AI</a>. <a href="/sl/skeniranje-qr-kode-s-slike/">Stran s pomočjo</a> navaja oblike slik in pojasnjuje sporočila o napakah.</p>

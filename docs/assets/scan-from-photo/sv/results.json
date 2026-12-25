@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/sv/concert.jpg",
+ "photograph_sha256": "467e2a93bf1baaf4ff0ead61629ec6146668f37e07400b5ed97869888ef80ef1",
+ "sha256": "84e83d67b8fb165210a9e9bab3d132e778857e14fe929da374e4a260b719537e",
+ "missing": 0.12,
+ "pixels": 152,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/sv-SE"
+  ]
+ ]
+}

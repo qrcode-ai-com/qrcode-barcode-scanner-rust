@@ -1,0 +1,65 @@
+<h1>Kako skenirati QR kod sa slike, iz galerije ili sa ekrana svog telefona</h1>
+<p class="lead">QR kod je na ekranu vašeg telefona, pa kameru ne možete da usmerite ka njemu. Drugi telefon vam nije potreban. Čitač ume da skenira QR kod sa slike: sa fotografije, sa snimka ekrana ili sa slike koju vam je neko poslao.</p>
+
+<h2 id="steps">Pročitajte kod sa slike u tri koraka</h2>
+<ol>
+<li><strong>Sačuvajte ceo kod.</strong> Sačuvajte fotografiju ili napravite snimak ekrana na kome se vide sve četiri strane koda. Ne morate da uveličavate ni da isecate.</li>
+<li><strong>Otvorite sliku u čitaču.</strong> Izaberite je u <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda">onlajn čitaču QR kodova</a>, na telefonu ili na računaru. Sliku čita vaš pregledač i nigde je ne šalje.</li>
+<li><strong>Pročitajte adresu, pa odlučite.</strong> Čitač pokazuje šta piše u kodu. Vi birate da li ćete to otvoriti.</li>
+</ol>
+<p>Često vam šalju kodove? <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/app">Aplikacija za iPhone i Android</a> čita slike sačuvane na telefonu i bez internet veze.</p>
+
+<h2 id="phone">Onim što već imate</h2>
+<h3>Na iPhone-u</h3>
+<p>Otvorite sliku u aplikaciji Photos, pa dodirnite kod i držite prst na njemu. Pojaviće se meni u kome možete da otvorite link ili da se povežete na Wi-Fi mrežu. Ako se meni ne pojavi, upotrebite čitač iz drugog koraka.</p>
+<h3>Na Androidu</h3>
+<p>Neki telefoni imaju funkciju Pretraga zaokruživanjem (Circle to Search). Prikažite kod na ekranu, držite dugme Početak ili traku pri dnu, pa prstom zaokružite kod. Radi i u mejlu, u PDF-u i u video snimku. Google objašnjava <a href="https://support.google.com/websearch/answer/14508957?hl=sr">kako se koristi Pretraga zaokruživanjem</a> (ćirilicom) i šta da proverite ako ne radi.</p>
+<h3>Na računaru</h3>
+<p>Kopirajte sliku ili snimak ekrana, otvorite <a {{demo}}>demo našeg čitača</a> i nalepite je pomoću Ctrl+V, a na Mac računaru pomoću Command+V. U Windowsu 11 i alatka za isecanje (Snipping Tool) <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">pronalazi QR kod na snimku ekrana</a> (na engleskom).</p>
+
+<h2 id="whole">Mali kod se čita, odsečen ne</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Isti plakat, dva puta. Na snimku izbliza nedostaje jedna strana koda i naš čitač ne nalazi ništa. Na celoj fotografiji kod je mali, a naš čitač ga pročita.</p></figcaption>
+</figure>
+<p>Uzeli smo 16 fotografija QR kodova, svaki put promenili samo jednu stvar i ponovo ih skenirali. Evo koliko njih naš čitač i dalje pročita:</p>
+<ul>
+<li><strong>Fotografija smanjena tako da je kod širok 50 piksela:</strong> 15 od 16</li>
+<li><strong>Fotografija isečena tačno po ivicama koda:</strong> 16 od 16</li>
+<li><strong>Sa jedne strane nedostaje desetina koda:</strong> 0 od 16</li>
+<li><strong>Fotografija okrenuta naopačke:</strong> 16 od 16</li>
+<li><strong>Fotografija široka 800 piksela, sačuvana u slabom kvalitetu:</strong> 16 od 16</li>
+</ul>
+<p>Dakle, isecanjem tik uz kod ništa ne dobijate, a možete da izgubite kod. Ako jedna strana nedostaje, zatražite celu sliku. Ovo su rezultati verzije 0.14.2 našeg čitača bez vremenskog ograničenja: alatka na vašem telefonu može dati drugačije. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Fotografije i rezultati</a> su dostupni svima (na engleskom).</p>
+
+<h2 id="several">Više kodova na jednoj slici</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Naš čitač na ovoj fotografiji pročita pet kodova: QR kod, dva bar-koda, Data Matrix i Aztec kod.</p></figcaption>
+</figure>
+<p>Na paketu, računu ili etiketi na polici mogu biti i QR kod i bar-kod. Čitač ispisuje svaki kod sa njegovim tačnim tekstom. Ako vam treba broj proizvoda, <a href="https://qrcode-ai.com/sr-RS/barkod-skener">skenirajte bar-kod onlajn</a> ili upotrebite <a href="https://qrcode-ai.com/sr-RS/barkod-skener/app">aplikaciju koja čita bar-kodove</a>.</p>
+
+<h2 id="address">Proverite adresu pre nego što je otvorite</h2>
+<p>Potražite ime sajta: ono stoji između <code>https://</code> i sledeće kose crte. U adresi <code>https://qrcode-ai.com/qr-code-scanner</code> sajt je <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Ne poznajete sajt.</strong> Nemojte otvarati link, naročito ako vam je sliku poslao neko nepoznat.</li>
+<li><strong>Adresa je veoma kratka.</strong> Takva adresa često vodi na drugi sajt. Pitajte pošiljaoca na koji.</li>
+<li><strong>Kod je za Wi-Fi mrežu.</strong> U njemu su ime mreže i lozinka zapisani kao običan tekst. Tu sliku delite samo sa svojim gostima.</li>
+</ul>
+
+<h2 id="nothing">Čitač ne nalazi nijedan kod</h2>
+<ul>
+<li><strong>Nedostaje strana ili ugao.</strong> Ponovo napravite snimak ekrana, sa celim kodom na ekranu.</li>
+<li><strong>Slika je mutna.</strong> Zatražite originalnu fotografiju ili napravite oštriju.</li>
+<li><strong>Nešto zaklanja kod.</strong> Dovoljno je dugme, nalepnica ili prst preko jednog od tri velika kvadrata. Napravite sliku bez toga.</li>
+</ul>
+<p>I dalje ništa? Pogledajte <a href="/sr/qr-kod-ne-radi/">osam uzroka i šta da promenite</a>, sa fotografijama.</p>
+
+<h2 id="tools">Napravite kod ili čitajte kodove u svojim alatima</h2>
+<ul>
+<li>Napravite kod koji otvara vašu stranicu: <a href="https://qrcode-ai.com/sr-RS/napravite-qr-kod">generator QR kodova</a></li>
+<li>Napravite kod za proizvod ili policu: <a href="https://qrcode-ai.com/sr-RS/generator-barkodova">generator bar-kodova</a></li>
+<li>Čitajte kodove u alatima koje koristite: <a href="https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations">vodiči za QR kodove</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/integrations">vodiči za bar-kodove</a></li>
+<li>Čitajte fajlove sa slikama iz skripte: <a href="/sr/instalacija-bar-kod-citaca/">instalirajte čitač</a></li>
+</ul>
+<p>Ove strane su deo sajta <a href="https://qrcode-ai.com/sr-RS">QR Code AI</a>. <a href="/sr/skeniranje-qr-koda-sa-slike/">Strana za pomoć</a> navodi formate slika i objašnjava poruke o greškama.</p>

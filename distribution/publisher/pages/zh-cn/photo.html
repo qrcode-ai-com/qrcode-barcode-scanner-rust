@@ -1,0 +1,65 @@
+<h1>图片二维码<span class="whole">怎么扫？</span><span class="whole">一部手机就够了</span></h1>
+<p class="lead">二维码就在自己手机的屏幕上，镜头对不着它。不用再找一部手机：扫描器可以直接识别图片里的二维码，照片、截图、别人发来的图片都行。</p>
+
+<h2 id="steps">三步识别图片里的二维码</h2>
+<ol>
+<li><strong>让整个码都露出来。</strong>保存图片，或者截一张图，要看得到码的四条边。不用放大，也不用裁剪。</li>
+<li><strong>用扫描器打开图片。</strong>在手机或电脑上打开<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi">在线二维码扫描器</a>，选中这张图片。识别在你的浏览器里完成，图片不会上传。</li>
+<li><strong>先看网址，再做决定。</strong>扫描器会显示码里的内容，打不打开由你决定。收款码、加好友的码，请用对应的应用打开。</li>
+</ol>
+<p>经常收到别人发来的码？<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app">iPhone 和 Android 应用</a>可以识别手机里保存的图片，不用联网。</p>
+
+<h2 id="phone">用手机和电脑自带的功能</h2>
+<h3>在 iPhone 上</h3>
+<p>在“照片”中打开图片，按住二维码不放，会弹出菜单，可以打开链接或加入 Wi-Fi 网络。如果没有弹出菜单，请用上面的扫描器。</p>
+<h3>在 Android 手机上</h3>
+<p>打开相机的扫码功能，或者聊天应用里的“扫一扫”，找到相册或图库的入口，再选中那张图片。入口的位置和名称因手机而异，例如荣耀就介绍了<a href="https://www.honor.com/cn/support/content/zh-cn15818009/">怎样识别图库里的二维码图片</a>。国外常见的“圈定即搜”，在中国大陆销售的手机上一般用不了。</p>
+<h3>在电脑上</h3>
+<p>复制图片或截图，打开<a {{demo}}>扫描器试用页</a>，按 Ctrl+V 粘贴；Mac 上按 Command+V。在 Windows 11 上，截图工具也能<a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">识别截图里的二维码</a>（英文）。</p>
+
+<h2 id="whole">码小没关系，缺一边就不行</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>同一张海报，放了两次。近拍的那张，码缺了一边，我们的扫描器什么也找不到。完整的那张，码虽然小，扫描器却能读出来。</p></figcaption>
+</figure>
+<p>我们拿 16 张二维码照片，每次只改一个地方，再重新扫描。下面是扫描器仍然能读出的张数：</p>
+<ul>
+<li><strong>把照片缩小，直到码只有 50 像素宽：</strong>16 张中读出 15 张</li>
+<li><strong>紧贴着码的边缘裁剪：</strong>16 张中读出 16 张</li>
+<li><strong>码的一边缺了十分之一：</strong>16 张中读出 0 张</li>
+<li><strong>照片上下颠倒：</strong>16 张中读出 16 张</li>
+<li><strong>照片宽 800 像素，用低画质保存：</strong>16 张中读出 16 张</li>
+</ul>
+<p>所以，紧贴着码裁剪没有任何好处，反而可能让码读不出来。如果缺了一边，请对方发完整的图片。这些结果来自我们的扫描器 0.14.2 版，不限识别时间；手机自带的功能，结果可能不同。<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">照片和测试结果</a>（英文）都是公开的。</p>
+
+<h2 id="several">一张图片里有好几个码</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>我们的扫描器从这张照片中读出五个码：一个二维码、两个条形码、一个 Data Matrix 和一个 Aztec 码。</p></figcaption>
+</figure>
+<p>包裹、小票或货架标签上，有时既有二维码，又有条形码。扫描器会把找到的码逐个列出来，并附上准确的文本。要查商品编号，可以<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi">在线扫描条形码</a>，或者用<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app">能识别条形码的应用</a>。</p>
+
+<h2 id="address">打开之前，先看清网址</h2>
+<p>网站名称在 <code>https://</code> 和下一个斜杠之间。例如 <code>https://qrcode-ai.com/qr-code-scanner</code>，网站就是 <code>qrcode-ai.com</code>。</p>
+<ul>
+<li><strong>你不认识这个网站。</strong>不要打开链接。如果图片是陌生人发来的，更要小心。</li>
+<li><strong>网址特别短。</strong>短网址往往会跳转到别的网站。问问发图的人，到底是哪个网站。</li>
+<li><strong>这是连接 Wi-Fi 的码。</strong>里面有网络名称和密码，而且是明文，谁都能读出来。这张图片只发给你的客人。</li>
+</ul>
+
+<h2 id="nothing">扫描器找不到码</h2>
+<ul>
+<li><strong>缺了一边或一角。</strong>重新截图，让整个码都显示在屏幕上。</li>
+<li><strong>图片模糊。</strong>向对方要原图，或者重新拍一张清晰的。</li>
+<li><strong>有东西挡住了码。</strong>三个大方块里，只要有一个被按钮、贴纸或手指挡住，就可能读不出来。把遮挡的东西移开，再截一次或拍一次。</li>
+</ul>
+<p>还是不行？看看<a href="/zh-cn/qr-code-not-scanning/">八个原因和解决方法</a>，都配有照片。</p>
+
+<h2 id="tools">制作二维码，或者在自己的工具里读码</h2>
+<ul>
+<li>制作一个能打开你网页的码：<a href="https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8">二维码生成器</a></li>
+<li>给商品或货架制作一个码：<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi">条形码生成器</a></li>
+<li>在你常用的工具里读码：<a href="https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations">二维码教程</a>和<a href="https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations">条形码教程</a></li>
+<li>用脚本读取图片文件：<a href="/zh-cn/install-qr-code-scanner/">安装扫描器</a></li>
+</ul>
+<p>这些页面属于 <a href="https://qrcode-ai.com/zh-CN">QR Code AI</a>。<a href="/zh-cn/scan-qr-code-help/">使用帮助</a>列出了支持的图片格式，并解释各种错误提示。</p>

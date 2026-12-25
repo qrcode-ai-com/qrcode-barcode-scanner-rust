@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/vi/concert.jpg",
+ "photograph_sha256": "a84f67c83f6f2819f26fcdc770a765c2fe39b7e6296580e7a2d68432053dc6e2",
+ "sha256": "6e7559299564a8c0fb46bbce2c1982afc46b1dbb51aeb1bef295fbbb28f89387",
+ "missing": 0.12,
+ "pixels": 151,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/vi-VN"
+  ]
+ ]
+}

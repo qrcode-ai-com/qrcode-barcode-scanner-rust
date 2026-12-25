@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/fi/concert.jpg",
+ "photograph_sha256": "11a12770dd6c1c5562e20b740fb9943dd2ec984380b314af90f36a6a9333f5e1",
+ "sha256": "60c4e0b6e679a9323b9ef8204c2050333d5de36e39a32f8f8e4e31763083a9fc",
+ "missing": 0.12,
+ "pixels": 168,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/fi-FI"
+  ]
+ ]
+}

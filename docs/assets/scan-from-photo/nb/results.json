@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/nb/concert.jpg",
+ "photograph_sha256": "2f04cc3e680eea10b9f70cce75bd4f7055ed608f97fab393e9e91482316a782c",
+ "sha256": "2de4caa4e939f7e5fb9ec30a925231d298b706685f0336cfa70f8ca175b1115c",
+ "missing": 0.12,
+ "pixels": 168,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/no-NO"
+  ]
+ ]
+}

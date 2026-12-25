@@ -1,0 +1,65 @@
+<h1>Cum scanezi un cod QR dintr-o poză, chiar pe telefonul tău</h1>
+<p class="lead">Codul QR este pe ecranul propriului telefon, așa că nu poți îndrepta camera spre el. Nu ai nevoie de al doilea telefon. Un cititor poate scana codul QR din poză, dintr-o captură de ecran sau dintr-o imagine primită de la cineva.</p>
+
+<h2 id="steps">Citește imaginea în trei pași</h2>
+<ol>
+<li><strong>Păstrează codul întreg.</strong> Salvează poza sau fă o captură de ecran în care se văd toate cele patru laturi ale codului. Nu trebuie să mărești și nici să decupezi.</li>
+<li><strong>Deschide imaginea într-un cititor.</strong> Alege-o în <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr">cititorul online de coduri QR</a>, pe telefon sau pe calculator. Imaginea este citită în browserul tău și nu se încarcă nicăieri.</li>
+<li><strong>Citește adresa, apoi hotărăște.</strong> Cititorul arată ce conține codul. Tu alegi dacă îl deschizi.</li>
+</ol>
+<p>Primești des coduri? <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/app">O aplicație pentru iPhone și Android</a> citește pozele salvate în telefon, fără conexiune la internet.</p>
+
+<h2 id="phone">Cu o funcție pe care o ai deja</h2>
+<h3>Pe iPhone</h3>
+<p>Deschide imaginea în aplicația Poze și ține degetul apăsat pe cod. Apare un meniu din care deschizi linkul sau te conectezi la rețeaua Wi-Fi. Dacă nu apare niciun meniu, folosește cititorul de mai sus.</p>
+<h3>Pe Android</h3>
+<p>Unele telefoane au funcția Încercuiește și caută. Afișează codul pe ecran, ține apăsat butonul Ecran de pornire sau bara de jos, apoi încercuiește codul cu degetul. Merge și într-un e-mail, într-un PDF sau într-un videoclip. Google explică <a href="https://support.google.com/android/answer/14508957?hl=ro">cum folosești Încercuiește și caută</a>.</p>
+<h3>Pe calculator</h3>
+<p>Copiază imaginea sau captura, deschide <a {{demo}}>demoul cititorului nostru</a> și lipește-o cu Ctrl+V, sau cu Cmd+V pe Mac. În Windows 11, și Instrumentul de decupare <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">găsește un cod QR într-o captură de ecran</a> (în engleză).</p>
+
+<h2 id="whole">Un cod mic se citește, un cod tăiat nu</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Același afiș, de două ori. De aproape, codului îi lipsește o latură și cititorul nostru nu găsește nimic. În poza întreagă codul este mic, iar cititorul nostru îl citește.</p></figcaption>
+</figure>
+<p>Am luat 16 poze cu coduri QR, am schimbat câte un singur lucru și le-am scanat din nou. Iată câte mai citește cititorul nostru:</p>
+<ul>
+<li><strong>Poză micșorată până când codul are o lățime de 50 de pixeli:</strong> 15 din 16</li>
+<li><strong>Poză decupată fix pe marginea codului:</strong> 16 din 16</li>
+<li><strong>Lipsește o zecime din cod, pe o latură:</strong> 0 din 16</li>
+<li><strong>Poză întoarsă cu susul în jos:</strong> 16 din 16</li>
+<li><strong>Poză lată de 800 de pixeli, salvată la calitate slabă:</strong> 16 din 16</li>
+</ul>
+<p>Așadar, dacă decupezi fix pe marginea codului, nu câștigi nimic și poți pierde codul. Dacă lipsește o latură, cere imaginea întreagă. Rezultatele sunt de la versiunea 0.14.2 a cititorului nostru, fără limită de timp: funcția din telefonul tău poate da altele. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Pozele și rezultatele lor</a> (în engleză) sunt publice.</p>
+
+<h2 id="several">Mai multe coduri într-o singură imagine</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Cititorul nostru găsește cinci coduri în această poză: un cod QR, două coduri de bare, un Data Matrix și un cod Aztec.</p></figcaption>
+</figure>
+<p>Un colet, un bon sau o etichetă de raft poate avea și cod QR, și cod de bare. Cititorul afișează fiecare cod cu textul lui exact. Pentru numărul unui produs, <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare">scanează codul de bare online</a> sau folosește <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app">aplicația care citește coduri de bare</a>.</p>
+
+<h2 id="address">Verifică adresa înainte să o deschizi</h2>
+<p>Caută numele site-ului, între <code>https://</code> și următoarea bară oblică. În <code>https://qrcode-ai.com/qr-code-scanner</code>, site-ul este <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Nu cunoști site-ul.</strong> Nu deschide linkul, mai ales dacă imaginea vine de la un necunoscut.</li>
+<li><strong>Adresa este foarte scurtă.</strong> De multe ori duce la alt site. Întreabă-l pe cel care ți-a trimis-o despre ce site este vorba.</li>
+<li><strong>Codul este pentru o rețea Wi-Fi.</strong> Conține numele și parola ca text obișnuit, pe care îl poate citi oricine. Trimite imaginea doar musafirilor tăi.</li>
+</ul>
+
+<h2 id="nothing">Cititorul nu găsește niciun cod</h2>
+<ul>
+<li><strong>Lipsește o latură sau un colț.</strong> Fă din nou captura, cu tot codul pe ecran.</li>
+<li><strong>Imaginea este neclară.</strong> Cere poza originală sau fă una mai clară.</li>
+<li><strong>Ceva acoperă codul.</strong> Ajunge un buton, un autocolant sau un deget pe unul dintre cele trei pătrate mari. Refă imaginea fără nimic deasupra.</li>
+</ul>
+<p>Tot nimic? Vezi <a href="/ro/codul-qr-nu-functioneaza/">opt cauze și ce ai de schimbat</a>, cu poze.</p>
+
+<h2 id="tools">Creează un cod sau citește coduri în programele tale</h2>
+<ul>
+<li>Creează un cod care îți deschide pagina: <a href="https://qrcode-ai.com/ro-RO/creare-cod-qr">generator de coduri QR</a></li>
+<li>Creează unul pentru un produs sau un raft: <a href="https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare">generator de coduri de bare</a></li>
+<li>Citește coduri în programele pe care le folosești: <a href="https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations">ghiduri pentru coduri QR</a> și <a href="https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations">ghiduri pentru coduri de bare</a></li>
+<li>Citește fișiere de imagine dintr-un script: <a href="/ro/instalare-cititor-coduri-de-bare/">instalează cititorul</a></li>
+</ul>
+<p>Aceste pagini fac parte din <a href="https://qrcode-ai.com/ro-RO">QR Code AI</a>. <a href="/ro/scanare-cod-qr-din-imagine/">Pagina de ajutor</a> enumeră formatele de imagine și explică mesajele de eroare.</p>

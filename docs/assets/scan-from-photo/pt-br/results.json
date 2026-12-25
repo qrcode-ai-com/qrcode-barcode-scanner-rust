@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/pt-br/concert.jpg",
+ "photograph_sha256": "f1850d0a754e6650e1863ad6a87b213b81967a2bb29cb7e197c7a384b286d2f9",
+ "sha256": "e4e274abd8d36f4b3b2a9bc35794f9bfcc41e012b457f33e45f2eb3e4d37eb88",
+ "missing": 0.12,
+ "pixels": 155,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/pt-BR/leitor-qr-code"
+  ]
+ ]
+}

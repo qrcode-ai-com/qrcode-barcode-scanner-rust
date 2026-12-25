@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/ta/concert.jpg",
+ "photograph_sha256": "21ce6aad562194cc9242d4b8b7b3defd3155c280261b87e1967c61d7699b6ada",
+ "sha256": "014f50bbb0afc01dc7a24d96f0e6315466b6d6d65cd68778d05d5538a230b491",
+ "missing": 0.12,
+ "pixels": 185,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/ta-IN"
+  ]
+ ]
+}

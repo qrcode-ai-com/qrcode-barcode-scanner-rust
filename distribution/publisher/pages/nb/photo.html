@@ -1,0 +1,65 @@
+<h1>Slik skanner du en <span class="whole">QR-kode</span> fra et bilde eller skjermbilde på egen telefon</h1>
+<p class="lead">QR-koden vises på din egen telefon, så du kan ikke rette kameraet mot den. Du trenger ingen ekstra telefon for å skanne en QR-kode fra et bilde. En leser kan lese selve bildet: et foto, et skjermbilde eller noe du har fått tilsendt.</p>
+
+<h2 id="steps">Les koden fra bildet i tre trinn</h2>
+<ol>
+<li><strong>Ta med hele koden.</strong> Lagre bildet, eller ta et skjermbilde der alle de fire sidene av koden er med. Du trenger verken å zoome inn eller beskjære.</li>
+<li><strong>Åpne bildet i en leser.</strong> Velg det i <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner">QR-kodeleseren på nett</a>, på telefonen eller datamaskinen. Det er nettleseren din som leser bildet, og det blir ikke lastet opp.</li>
+<li><strong>Les adressen, og bestem deg etterpå.</strong> Leseren viser hva koden inneholder. Du velger selv om du vil åpne det.</li>
+</ol>
+<p>Får du ofte tilsendt koder? <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner/app">En app for iPhone og Android</a> leser bildene som er lagret på telefonen, også uten nett.</p>
+
+<h2 id="phone">Med det du allerede har</h2>
+<h3>På en iPhone</h3>
+<p>Åpne bildet i Bilder, og hold fingeren på koden. Da vises en meny der du kan åpne lenken eller koble til Wi-Fi-nettverket. Kommer det ingen meny, bruker du leseren i trinn to.</p>
+<h3>På Android</h3>
+<p>Noen telefoner har Circle to Search. Vis koden på skjermen, hold inne hjemknappen eller linjen nederst, og tegn så en ring rundt koden med fingeren. Det virker også i en e-post, en PDF eller en video. Android forklarer <a href="https://www.android.com/intl/no_no/articles/how-to-use-circle-to-search/">hvordan du slår på og bruker Circle to Search</a>.</p>
+<h3>På en datamaskin</h3>
+<p>Kopier bildet eller skjermbildet, åpne <a {{demo}}>demoen av leseren vår</a> og lim inn med Ctrl+V, eller Kommando+V på en Mac. I Windows 11 kan også Utklippsverktøy <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">finne en QR-kode i et skjermbilde</a> (på engelsk).</p>
+
+<h2 id="whole">En liten kode går fint, en avkuttet kode gjør ikke det</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Samme plakat, to ganger. På nærbildet mangler den ene siden av koden, og leseren vår finner ingenting. På hele bildet er koden liten, og leseren vår leser den.</p></figcaption>
+</figure>
+<p>Vi brukte 16 bilder av QR-koder, endret én ting om gangen og skannet dem på nytt. Så mange leser leseren vår fortsatt:</p>
+<ul>
+<li><strong>Bildet forminsket til koden er 50 piksler bred:</strong> 15 av 16</li>
+<li><strong>Bildet beskåret helt inntil kantene av koden:</strong> 16 av 16</li>
+<li><strong>En tidel av koden mangler på den ene siden:</strong> 0 av 16</li>
+<li><strong>Bildet opp ned:</strong> 16 av 16</li>
+<li><strong>Bildet 800 piksler bredt og lagret i lav kvalitet:</strong> 16 av 16</li>
+</ul>
+<p>Du vinner altså ingenting på å beskjære tett, og du kan miste koden. Mangler en side, ber du om hele bildet. Resultatene gjelder versjon 0.14.2 av leseren vår uten tidsgrense, og verktøyet på telefonen din kan gi andre. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Bildene og resultatene</a> er åpne for alle (på engelsk).</p>
+
+<h2 id="several">Flere koder i samme bilde</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Leseren vår leser fem koder i dette bildet: en QR-kode, to strekkoder, en Data Matrix og en Aztec-kode.</p></figcaption>
+</figure>
+<p>En pakke, en kvittering eller en hylleetikett kan ha både en QR-kode og en strekkode. Leseren viser hver kode med den nøyaktige teksten. Trenger du nummeret på en vare, kan du <a href="https://qrcode-ai.com/no-NO/strekkodeleser">skanne strekkoden på nett</a> eller bruke <a href="https://qrcode-ai.com/no-NO/strekkodeleser/app">appen som leser strekkoder</a>.</p>
+
+<h2 id="address">Sjekk adressen før du åpner den</h2>
+<p>Se etter navnet på nettstedet, mellom <code>https://</code> og neste skråstrek. I <code>https://qrcode-ai.com/qr-code-scanner</code> er nettstedet <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Du kjenner ikke nettstedet.</strong> Ikke åpne lenken, særlig ikke hvis det var en fremmed som sendte bildet.</li>
+<li><strong>Adressen er veldig kort.</strong> Den fører ofte videre til et annet nettsted. Spør avsenderen hvilket.</li>
+<li><strong>Koden gjelder et Wi-Fi-nettverk.</strong> Den inneholder navnet og passordet som vanlig tekst. Del det bildet bare med gjestene dine.</li>
+</ul>
+
+<h2 id="nothing">Leseren finner ingen kode</h2>
+<ul>
+<li><strong>En side eller et hjørne mangler.</strong> Ta skjermbildet på nytt med hele koden på skjermen.</li>
+<li><strong>Bildet er uskarpt.</strong> Be om originalbildet, eller ta et skarpere.</li>
+<li><strong>Noe dekker koden.</strong> Det holder med en knapp, et klistremerke eller en finger på en av de tre store firkantene. Ta bildet uten.</li>
+</ul>
+<p>Fortsatt ingenting? Se <a href="/nb/far-ikke-skannet-qr-kode/">åtte årsaker og hva du kan endre</a>, med bilder.</p>
+
+<h2 id="tools">Lag en kode, eller les koder i dine egne verktøy</h2>
+<ul>
+<li>Lag en kode som åpner siden din: <a href="https://qrcode-ai.com/no-NO/lag-qr-kode">QR-kodegenerator</a></li>
+<li>Lag en kode til et produkt eller en hylle: <a href="https://qrcode-ai.com/no-NO/strekkodegenerator">strekkodegenerator</a></li>
+<li>Les koder i verktøyene du bruker: <a href="https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations">veiledninger for QR-koder</a> og <a href="https://qrcode-ai.com/no-NO/strekkodeleser/integrations">veiledninger for strekkoder</a></li>
+<li>Les bildefiler fra et skript: <a href="/nb/installer-strekkodeleser/">installer leseren</a></li>
+</ul>
+<p>Disse sidene kommer fra <a href="https://qrcode-ai.com/no-NO">QR Code AI</a>. <a href="/nb/skanne-qr-kode-fra-bilde/">Hjelpesiden</a> viser hvilke bildeformater som virker, og forklarer feilmeldingene.</p>

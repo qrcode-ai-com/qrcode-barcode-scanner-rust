@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/hu/concert.jpg",
+ "photograph_sha256": "dfe09bcef00f926e37653a5c085f82eb9a319fe13b0a8add52cf0d138426f6b5",
+ "sha256": "c11f6f3e2a0c1263a6c7874305e7fd24718316404341097166a0d6da7f92aa62",
+ "missing": 0.12,
+ "pixels": 177,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/hu-HU"
+  ]
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/el/concert.jpg",
+ "photograph_sha256": "4c4e356474e5f53c5013e67ac34026126c7d8b66691998bac74786c54266b69c",
+ "sha256": "dc1ec3e68b9e72749564a2238b3c95a3d31b903c45c68848dd4b48aa50e2d241",
+ "missing": 0.12,
+ "pixels": 177,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/el-GR"
+  ]
+ ]
+}

@@ -1,0 +1,65 @@
+<h1>Cara scan barcode atau QR code di HP sendiri, dari foto atau galeri</h1>
+<p class="lead">Kodenya ada di layar HP Anda sendiri, jadi kamera tidak bisa diarahkan ke sana. Anda tidak perlu ponsel kedua. Untuk scan barcode atau QR code, pemindai bisa membaca gambarnya langsung: foto dari galeri, tangkapan layar, atau gambar kiriman orang lain.</p>
+
+<h2 id="steps">Baca kode dari gambar dalam tiga langkah</h2>
+<ol>
+<li><strong>Pastikan kodenya utuh.</strong> Simpan fotonya, atau ambil tangkapan layar yang memperlihatkan keempat sisi kode. Tidak perlu diperbesar atau dipotong.</li>
+<li><strong>Buka gambarnya di pemindai.</strong> Pilih gambar itu di <a href="https://qrcode-ai.com/id-ID/scan-qr-code">pemindai QR code online</a>, dari ponsel atau komputer. Gambar dibaca di browser Anda dan tidak diunggah.</li>
+<li><strong>Baca alamatnya, baru putuskan.</strong> Pemindai menampilkan isi kode, dan Anda yang memilih mau membukanya atau tidak. Untuk kode pembayaran QRIS, pakai aplikasi bank atau dompet digital Anda.</li>
+</ol>
+<p>Sering dikirimi kode? <a href="https://qrcode-ai.com/id-ID/scan-qr-code/app">Aplikasi untuk iPhone dan Android</a> membaca gambar yang tersimpan di ponsel Anda, tanpa koneksi internet.</p>
+
+<h2 id="phone">Dengan fitur yang sudah ada di perangkat Anda</h2>
+<h3>Di iPhone</h3>
+<p>Buka gambarnya di aplikasi Foto, lalu sentuh dan tahan kodenya. Akan muncul menu untuk membuka tautan atau bergabung ke jaringan Wi-Fi. Kalau menunya tidak muncul, pakai pemindai di atas.</p>
+<h3>Di Android</h3>
+<p>Sebagian ponsel punya fitur Lingkari untuk Menelusuri. Tampilkan kodenya di layar, sentuh lama tombol Layar utama atau garis di bagian bawah, lalu lingkari kodenya dengan jari. Cara ini juga bisa dipakai di email, PDF, atau video. Android menjelaskan <a href="https://www.android.com/intl/id_id/articles/how-to-use-circle-to-search/">cara memakai dan mengaktifkan Lingkari untuk Menelusuri</a>.</p>
+<h3>Di komputer atau laptop</h3>
+<p>Salin gambar atau tangkapan layarnya, buka <a {{demo}}>demo pemindai kami</a>, lalu tempel dengan Ctrl+V, atau Command+V di Mac. Di Windows 11, Alat Pemotong (Snipping Tool) juga bisa <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">menemukan QR code di tangkapan layar</a> (bahasa Inggris).</p>
+
+<h2 id="whole">Kode kecil tidak masalah, kode terpotong tidak terbaca</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Poster yang sama, dua kali. Pada foto dari dekat, satu sisi kode hilang dan pemindai kami tidak menemukan apa-apa. Pada foto utuh, kodenya kecil dan pemindai kami bisa membacanya.</p></figcaption>
+</figure>
+<p>Kami memakai 16 foto QR code, mengubah satu hal setiap kali, lalu memindainya lagi. Inilah jumlah foto yang masih terbaca oleh pemindai kami:</p>
+<ul>
+<li><strong>Foto diperkecil sampai lebar kode 50 piksel:</strong> 15 dari 16</li>
+<li><strong>Foto dipotong pas di tepi kode:</strong> 16 dari 16</li>
+<li><strong>Sepersepuluh kode hilang di satu sisi:</strong> 0 dari 16</li>
+<li><strong>Foto terbalik, atas jadi bawah:</strong> 16 dari 16</li>
+<li><strong>Foto selebar 800 piksel, disimpan dengan kualitas rendah:</strong> 16 dari 16</li>
+</ul>
+<p>Jadi, memotong foto pas di tepi kode tidak ada gunanya, malah bisa membuat kodenya tidak terbaca. Kalau ada sisi yang hilang, minta gambar utuhnya. Hasil ini berasal dari pemindai kami versi 0.14.2 tanpa batas waktu: fitur di ponsel Anda bisa memberi hasil lain. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Foto dan hasilnya</a> (bahasa Inggris) bisa dilihat siapa saja.</p>
+
+<h2 id="several">Beberapa kode dalam satu gambar</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Pemindai kami membaca lima kode di foto ini: satu QR code, dua barcode, satu Data Matrix, dan satu kode Aztec.</p></figcaption>
+</figure>
+<p>Pada paket, struk, atau label rak bisa ada QR code dan barcode sekaligus. Pemindai menampilkan setiap kode dengan teks persisnya. Untuk nomor produk, <a href="https://qrcode-ai.com/id-ID/scan-barcode">scan barcode online</a> atau pakai <a href="https://qrcode-ai.com/id-ID/scan-barcode/app">aplikasi yang bisa membaca barcode</a>.</p>
+
+<h2 id="address">Periksa alamatnya sebelum dibuka</h2>
+<p>Cari nama situsnya, di antara <code>https://</code> dan garis miring berikutnya. Pada <code>https://qrcode-ai.com/qr-code-scanner</code>, situsnya adalah <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Anda tidak mengenal situsnya.</strong> Jangan buka tautannya, apalagi kalau gambarnya dikirim orang yang tidak Anda kenal.</li>
+<li><strong>Alamatnya sangat pendek.</strong> Alamat seperti itu sering mengarah ke situs lain. Tanyakan ke pengirimnya, situs yang mana.</li>
+<li><strong>Kodenya untuk jaringan Wi-Fi.</strong> Isinya nama dan kata sandi jaringan dalam teks biasa. Bagikan gambarnya hanya kepada tamu Anda.</li>
+</ul>
+
+<h2 id="nothing">Pemindai tidak menemukan kode</h2>
+<ul>
+<li><strong>Ada sisi atau sudut yang hilang.</strong> Ambil lagi tangkapan layarnya, dengan seluruh kode terlihat di layar.</li>
+<li><strong>Gambarnya buram.</strong> Minta foto aslinya, atau ambil foto yang lebih tajam.</li>
+<li><strong>Ada yang menutupi kode.</strong> Satu tombol, stiker, atau jari di salah satu dari tiga kotak besar sudah cukup membuatnya gagal. Ambil gambarnya tanpa penghalang itu.</li>
+</ul>
+<p>Masih belum terbaca? Lihat <a href="/id/barcode-tidak-bisa-di-scan/">delapan penyebab dan apa yang perlu diubah</a>, lengkap dengan foto.</p>
+
+<h2 id="tools">Buat kode, atau baca kode di alat kerja Anda</h2>
+<ul>
+<li>Buat kode yang membuka halaman Anda: <a href="https://qrcode-ai.com/id-ID/buat-qr-code">pembuat QR code</a></li>
+<li>Buat kode untuk produk atau rak: <a href="https://qrcode-ai.com/id-ID/generator-barcode-batang">generator barcode</a></li>
+<li>Baca kode di alat yang Anda pakai: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/integrations">panduan QR code</a> dan <a href="https://qrcode-ai.com/id-ID/scan-barcode/integrations">panduan barcode</a></li>
+<li>Baca file gambar dari skrip: <a href="/id/instal-scan-barcode-qr/">instal pemindainya</a></li>
+</ul>
+<p>Halaman-halaman ini milik <a href="https://qrcode-ai.com/id-ID">QR Code AI</a>. <a href="/id/cara-scan-qr-code/">Halaman bantuan</a> mencantumkan format gambar dan menjelaskan pesan error.</p>

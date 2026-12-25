@@ -1,0 +1,65 @@
+<h1>QR코드 사진 인식, 휴대폰 한 대로 하는 방법</h1>
+<p class="lead">QR코드가 내 휴대폰 화면에 떠 있으면 카메라로 비출 수 없습니다. 그래도 휴대폰이 한 대 더 필요하지는 않습니다. 스캐너가 QR코드 사진을 바로 인식합니다. 직접 찍은 사진, 화면 캡처, 받은 이미지 모두 됩니다.</p>
+
+<h2 id="steps">세 단계로 이미지 속 코드 읽기</h2>
+<ol>
+<li><strong>코드가 다 보이게 하세요.</strong> 사진을 저장하거나, 코드의 네 변이 모두 보이게 화면을 캡처하세요. 확대하거나 자를 필요는 없습니다.</li>
+<li><strong>스캐너에서 이미지를 여세요.</strong> 휴대폰이나 컴퓨터에서 <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">온라인 QR코드 스캐너</a>를 열고 이미지를 고르세요. 이미지는 브라우저 안에서 읽히고 업로드되지 않습니다.</li>
+<li><strong>주소를 보고 나서 결정하세요.</strong> 스캐너는 코드에 담긴 내용을 보여 줍니다. 열지 말지는 직접 고르면 됩니다.</li>
+</ol>
+<p>코드를 자주 받으시나요? <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">iPhone과 Android용 앱</a>은 휴대폰에 저장된 이미지를 인터넷 연결 없이 읽습니다.</p>
+
+<h2 id="phone">이미 있는 기능으로 읽기</h2>
+<h3>iPhone에서</h3>
+<p>사진 앱에서 이미지를 열고 코드를 길게 누르세요. 링크를 열거나 Wi-Fi에 연결하는 메뉴가 나타납니다. 메뉴가 나타나지 않으면 위의 스캐너를 쓰세요.</p>
+<h3>Android에서</h3>
+<p>서클 투 서치가 있는 휴대폰도 있습니다. 코드를 화면에 띄우고 홈 버튼이나 화면 맨 아래 막대를 길게 누른 다음, 손가락으로 코드에 동그라미를 그리세요. 이메일, PDF, 동영상에 나온 코드에도 됩니다. Android 사이트에서 <a href="https://www.android.com/intl/ko_kr/articles/how-to-use-circle-to-search/">서클 투 서치를 사용하고 켜는 방법</a>을 볼 수 있습니다.</p>
+<h3>컴퓨터에서</h3>
+<p>이미지나 캡처한 화면을 복사하고 <a {{demo}}>스캐너 데모</a>를 연 다음 Ctrl+V로 붙여 넣으세요. Mac에서는 command+V입니다. Windows 11에서는 캡처 도구도 <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">캡처한 화면에서 QR코드를 찾아 줍니다</a>(영어).</p>
+
+<h2 id="whole">코드가 작은 건 괜찮지만, 잘리면 읽지 못합니다</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>같은 포스터를 두 번 보여 드립니다. 가까이서 찍은 쪽은 코드 한쪽이 잘려서 저희 스캐너가 아무것도 찾지 못합니다. 전체가 나온 사진에서는 코드가 작아도 읽어 냅니다.</p></figcaption>
+</figure>
+<p>QR코드 사진 16장을 준비해 한 번에 한 가지만 바꾸고 다시 스캔했습니다. 저희 스캐너가 그래도 읽어 낸 사진 수입니다.</p>
+<ul>
+<li><strong>코드 폭이 50픽셀이 될 때까지 줄인 사진:</strong> 16장 중 15장</li>
+<li><strong>코드 가장자리에 딱 맞게 자른 사진:</strong> 16장 중 16장</li>
+<li><strong>코드 한쪽이 10분의 1만큼 잘린 사진:</strong> 16장 중 0장</li>
+<li><strong>위아래가 뒤집힌 사진:</strong> 16장 중 16장</li>
+<li><strong>폭 800픽셀, 저화질로 저장한 사진:</strong> 16장 중 16장</li>
+</ul>
+<p>그러니 코드에 딱 맞게 잘라 봐야 얻는 것은 없고, 오히려 코드를 못 읽게 될 수 있습니다. 한쪽이 잘렸다면 원본 이미지를 달라고 하세요. 이 결과는 저희 스캐너 0.14.2 버전을 시간 제한 없이 돌린 것이며, 휴대폰 기능에서는 다르게 나올 수 있습니다. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">사진과 결과</a>(영어)는 공개되어 있습니다.</p>
+
+<h2 id="several">이미지 한 장에 코드가 여러 개일 때</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>저희 스캐너는 이 사진에서 코드 다섯 개를 읽습니다. QR코드 하나, 바코드 두 개, Data Matrix 하나, Aztec 코드 하나입니다.</p></figcaption>
+</figure>
+<p>택배, 영수증, 진열대 라벨에는 QR코드와 바코드가 함께 있기도 합니다. 스캐너는 찾은 코드를 정확한 텍스트와 함께 하나씩 보여 줍니다. 상품 번호가 필요하면 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88">온라인으로 바코드를 스캔</a>하거나 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app">바코드를 읽는 앱</a>을 쓰세요.</p>
+
+<h2 id="address">열기 전에 주소 확인하기</h2>
+<p>사이트 이름은 <code>https://</code>와 다음 빗금(/) 사이에 있습니다. <code>https://qrcode-ai.com/qr-code-scanner</code>에서는 <code>qrcode-ai.com</code>이 사이트 이름입니다.</p>
+<ul>
+<li><strong>모르는 사이트입니다.</strong> 링크를 열지 마세요. 모르는 사람이 보낸 이미지라면 더욱 조심하세요.</li>
+<li><strong>주소가 아주 짧습니다.</strong> 다른 사이트로 넘어가는 경우가 많습니다. 보낸 사람에게 어느 사이트인지 물어보세요.</li>
+<li><strong>Wi-Fi용 코드입니다.</strong> 네트워크 이름과 비밀번호가 누구나 읽을 수 있는 글자로 들어 있습니다. 그 이미지는 손님에게만 보내세요.</li>
+</ul>
+
+<h2 id="nothing">스캐너가 코드를 찾지 못할 때</h2>
+<ul>
+<li><strong>한쪽이나 모서리가 잘렸습니다.</strong> 코드 전체가 화면에 보이게 해서 다시 캡처하세요.</li>
+<li><strong>이미지가 흐립니다.</strong> 원본 사진을 달라고 하거나 더 선명하게 다시 찍으세요.</li>
+<li><strong>무언가가 코드를 가립니다.</strong> 큰 사각형 세 개 가운데 하나에 버튼, 스티커, 손가락이 걸치기만 해도 읽지 못합니다. 가리는 것 없이 다시 찍으세요.</li>
+</ul>
+<p>그래도 안 되나요? <a href="/ko/qr-code-not-scanning/">여덟 가지 원인과 해결 방법</a>을 사진과 함께 확인하세요.</p>
+
+<h2 id="tools">코드 만들기, 쓰는 도구에서 읽기</h2>
+<ul>
+<li>내 페이지를 여는 코드 만들기: <a href="https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0">QR코드 생성기</a></li>
+<li>상품이나 진열대에 붙일 코드 만들기: <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0">바코드 생성기</a></li>
+<li>쓰고 있는 도구에서 코드 읽기: <a href="https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">QR코드 연동 안내</a>와 <a href="https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations">바코드 연동 안내</a></li>
+<li>스크립트로 이미지 파일 읽기: <a href="/ko/install-qr-code-scanner/">스캐너 설치</a></li>
+</ul>
+<p>이 페이지는 <a href="https://qrcode-ai.com/ko-KR">QR Code AI</a>에서 운영합니다. 지원하는 이미지 형식과 오류 메시지의 뜻은 <a href="/ko/scan-qr-code-help/">도움말</a>에 있습니다.</p>

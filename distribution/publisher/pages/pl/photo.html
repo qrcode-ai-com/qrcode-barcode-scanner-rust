@@ -1,0 +1,65 @@
+<h1>Jak zeskanować kod QR ze zdjęcia lub zrzutu ekranu na tym samym telefonie</h1>
+<p class="lead">Masz kod QR na ekranie własnego telefonu, więc nie skierujesz na niego aparatu. Żeby zeskanować kod QR ze zdjęcia, nie potrzebujesz drugiego telefonu. Skaner odczyta sam obraz: zdjęcie, zrzut ekranu albo obrazek, który ktoś Ci przysłał.</p>
+
+<h2 id="steps">Odczytaj kod z obrazu w trzech krokach</h2>
+<ol>
+<li><strong>Zachowaj cały kod.</strong> Zapisz zdjęcie albo zrób zrzut ekranu, na którym widać wszystkie cztery boki kodu. Nie musisz niczego powiększać ani przycinać.</li>
+<li><strong>Otwórz obraz w skanerze.</strong> Wybierz go w <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr">skanerze kodów QR online</a>, na telefonie albo na komputerze. Obraz odczytuje Twoja przeglądarka i nigdzie go nie wysyła.</li>
+<li><strong>Przeczytaj adres, potem zdecyduj.</strong> Skaner pokazuje, co jest w kodzie. Od Ciebie zależy, czy to otworzysz.</li>
+</ol>
+<p>Często dostajesz kody od innych? <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/app">Aplikacja na iPhone’a i Androida</a> odczytuje obrazy zapisane w telefonie, bez połączenia z internetem.</p>
+
+<h2 id="phone">Narzędziem, które już masz</h2>
+<h3>Na iPhonie</h3>
+<p>Otwórz obraz w aplikacji Zdjęcia, a potem dotknij kodu i przytrzymaj go. Pojawi się menu, w którym otworzysz link albo dołączysz do sieci Wi-Fi. Jeśli menu się nie pojawia, użyj skanera z kroku drugiego.</p>
+<h3>Na Androidzie</h3>
+<p>Niektóre telefony mają funkcję „Zaznacz, aby wyszukać”. Wyświetl kod na ekranie, przytrzymaj przycisk ekranu głównego albo pasek na dole, a potem zakreśl kod palcem. Działa to też w e-mailu, w pliku PDF i w filmie. Na stronie Androida przeczytasz, <a href="https://www.android.com/intl/pl_pl/articles/how-to-use-circle-to-search/">jak włączyć funkcję „Zaznacz, aby wyszukać”</a>.</p>
+<h3>Na komputerze</h3>
+<p>Skopiuj obraz albo zrzut ekranu, otwórz <a {{demo}}>demo naszego skanera</a> i wklej go skrótem Ctrl+V, a na Macu Command+V. W systemie Windows 11 także narzędzie Wycinanie <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">znajduje kod QR na zrzucie ekranu</a> (po angielsku).</p>
+
+<h2 id="whole">Mały kod wystarczy, ucięty już nie</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Ten sam plakat, dwa razy. Na zbliżeniu brakuje jednego boku kodu i nasz skaner nic nie znajduje. Na całym zdjęciu kod jest mały, a nasz skaner go odczytuje.</p></figcaption>
+</figure>
+<p>Wzięliśmy 16 zdjęć kodów QR, za każdym razem zmienialiśmy jedną rzecz i skanowaliśmy je ponownie. Tyle z nich nasz skaner nadal odczytuje:</p>
+<ul>
+<li><strong>Zdjęcie zmniejszone tak, że kod ma 50 pikseli szerokości:</strong> 15 z 16</li>
+<li><strong>Zdjęcie przycięte równo z krawędziami kodu:</strong> 16 z 16</li>
+<li><strong>Kod bez jednej dziesiątej z jednego boku:</strong> 0 z 16</li>
+<li><strong>Zdjęcie do góry nogami:</strong> 16 z 16</li>
+<li><strong>Zdjęcie o szerokości 800 pikseli, zapisane w niskiej jakości:</strong> 16 z 16</li>
+</ul>
+<p>Przycięcie tuż przy kodzie nic więc nie daje, a możesz przez nie stracić kod. Jeśli brakuje boku, poproś o cały obraz. To wyniki naszego skanera w wersji 0.14.2, bez limitu czasu: narzędzie w Twoim telefonie może dać inne. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Zdjęcia i ich wyniki</a> są dostępne dla każdego (po angielsku).</p>
+
+<h2 id="several">Kilka kodów na jednym obrazie</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Nasz skaner odczytuje z tego zdjęcia pięć kodów: kod QR, dwa kody kreskowe, Data Matrix i kod Aztec.</p></figcaption>
+</figure>
+<p>Na paczce, paragonie albo etykiecie na półce mogą być i kod QR, i kod kreskowy. Skaner wypisuje każdy kod z jego dokładnym tekstem. Potrzebujesz numeru produktu? <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych">Zeskanuj kod kreskowy online</a> albo użyj <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app">aplikacji, która czyta kody kreskowe</a>.</p>
+
+<h2 id="address">Sprawdź adres, zanim go otworzysz</h2>
+<p>Znajdź nazwę strony: stoi między <code>https://</code> a następnym ukośnikiem. W adresie <code>https://qrcode-ai.com/qr-code-scanner</code> strona to <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Nie znasz tej strony.</strong> Nie otwieraj linku, zwłaszcza jeśli obraz przysłał ktoś nieznajomy.</li>
+<li><strong>Adres jest bardzo krótki.</strong> Taki adres często prowadzi na inną stronę. Zapytaj nadawcę, na jaką.</li>
+<li><strong>To kod do sieci Wi-Fi.</strong> Zawiera nazwę sieci i hasło zapisane zwykłym tekstem. Pokazuj ten obraz tylko swoim gościom.</li>
+</ul>
+
+<h2 id="nothing">Skaner nie znajduje kodu</h2>
+<ul>
+<li><strong>Brakuje boku albo rogu.</strong> Zrób zrzut jeszcze raz, z całym kodem na ekranie.</li>
+<li><strong>Obraz jest rozmazany.</strong> Poproś o oryginalne zdjęcie albo zrób ostrzejsze.</li>
+<li><strong>Coś zasłania kod.</strong> Wystarczy przycisk, naklejka albo palec na jednym z trzech dużych kwadratów. Zrób obraz jeszcze raz, już bez tego.</li>
+</ul>
+<p>Dalej nic? Zobacz <a href="/pl/kod-qr-nie-dziala/">osiem przyczyn i co zmienić</a>, ze zdjęciami.</p>
+
+<h2 id="tools">Zrób kod albo odczytuj kody we własnych narzędziach</h2>
+<ul>
+<li>Zrób kod, który otwiera Twoją stronę: <a href="https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr">generator kodów QR</a></li>
+<li>Zrób kod na produkt albo na półkę: <a href="https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych">generator kodów kreskowych</a></li>
+<li>Odczytuj kody w narzędziach, których używasz: <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations">przewodniki po kodach QR</a> i <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/integrations">przewodniki po kodach kreskowych</a></li>
+<li>Odczytuj pliki graficzne ze skryptu: <a href="/pl/instalacja-skanera-qr/">zainstaluj skaner</a></li>
+</ul>
+<p>Te strony należą do <a href="https://qrcode-ai.com/pl-PL">QR Code AI</a>. <a href="/pl/jak-zeskanowac-kod-qr/">Strona pomocy</a> wymienia formaty obrazów i wyjaśnia komunikaty o błędach.</p>

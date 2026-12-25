@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/zh-cn/concert.jpg",
+ "photograph_sha256": "e7cb6a5cf4e4e1953cb89a40f4ff8abf0d2412a5e31a32a90108de9c045fa740",
+ "sha256": "09dcc57dbc20a26ad0bd2d03ca060abdbd2d7ab5792f8520272785e380fb63c5",
+ "missing": 0.12,
+ "pixels": 159,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/zh-CN"
+  ]
+ ]
+}

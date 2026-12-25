@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/da/concert.jpg",
+ "photograph_sha256": "3df240f778ba66944027b6d22ba763513fd7f71c28a5454f869f34ce02223f2b",
+ "sha256": "3995cd2efdfb0816215571b98f99f0d7178425ea02fefa71ff02f08886a16427",
+ "missing": 0.12,
+ "pixels": 168,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/da-DK"
+  ]
+ ]
+}

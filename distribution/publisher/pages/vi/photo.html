@@ -1,0 +1,65 @@
+<h1>Cách quét mã QR từ ảnh trên chính điện thoại của bạn</h1>
+<p class="lead">Mã QR nằm ngay trên màn hình điện thoại của bạn nên không thể đưa camera vào quét. Bạn không cần điện thoại thứ hai. Trình quét có thể quét mã QR từ ảnh: ảnh có sẵn trong máy, ảnh chụp màn hình hoặc ảnh người khác gửi.</p>
+
+<h2 id="steps">Đọc mã trong ảnh qua ba bước</h2>
+<ol>
+<li><strong>Giữ trọn mã.</strong> Lưu ảnh lại, hoặc chụp màn hình sao cho thấy đủ bốn cạnh của mã. Không cần phóng to hay cắt ảnh.</li>
+<li><strong>Mở ảnh bằng trình quét.</strong> Chọn ảnh trong <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr">trình quét mã QR online</a>, trên điện thoại hoặc máy tính. Ảnh được đọc ngay trong trình duyệt và không bị tải lên mạng.</li>
+<li><strong>Xem địa chỉ rồi mới quyết định.</strong> Trình quét cho thấy nội dung của mã, còn mở hay không là do bạn. Với mã chuyển khoản, hãy dùng ứng dụng ngân hàng hoặc ví điện tử của bạn.</li>
+</ol>
+<p>Bạn hay được gửi mã? <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/app">Ứng dụng cho iPhone và Android</a> đọc được ảnh lưu trong điện thoại, không cần mạng.</p>
+
+<h2 id="phone">Dùng tính năng có sẵn trên máy</h2>
+<h3>Trên iPhone</h3>
+<p>Mở ảnh trong ứng dụng Ảnh rồi chạm và giữ vào mã. Một menu hiện ra để mở liên kết hoặc vào mạng Wi-Fi. Nếu không thấy menu, hãy dùng trình quét ở trên.</p>
+<h3>Trên Android</h3>
+<p>Một số điện thoại có tính năng Khoanh tròn để tìm kiếm. Mở mã lên màn hình, chạm và giữ nút Màn hình chính hoặc thanh ở cuối màn hình, rồi dùng ngón tay khoanh tròn mã. Cách này cũng dùng được với mã trong email, tệp PDF hay video. Trang của Android chỉ <a href="https://www.android.com/intl/vi_vn/articles/how-to-use-circle-to-search/">cách dùng và cách bật Khoanh tròn để tìm kiếm</a>.</p>
+<h3>Trên máy tính</h3>
+<p>Sao chép ảnh hoặc ảnh chụp màn hình, mở <a {{demo}}>bản thử của trình quét</a> rồi dán bằng Ctrl+V, hoặc Command+V trên máy Mac. Trên Windows 11, Công cụ Cắt (Snipping Tool) cũng <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">tìm được mã QR trong ảnh chụp màn hình</a> (trang tiếng Anh).</p>
+
+<h2 id="whole">Mã nhỏ vẫn đọc được, mã bị cắt thì không</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Cùng một tấm áp phích, hai lần. Trong ảnh chụp gần, mã bị mất một cạnh và trình quét của chúng tôi không tìm thấy gì. Trong ảnh chụp cả tấm, mã tuy nhỏ nhưng trình quét vẫn đọc được.</p></figcaption>
+</figure>
+<p>Chúng tôi lấy 16 ảnh có mã QR, mỗi lần chỉ thay đổi một điều rồi quét lại. Đây là số ảnh mà trình quét của chúng tôi vẫn đọc được:</p>
+<ul>
+<li><strong>Thu nhỏ ảnh đến khi mã chỉ còn rộng 50 pixel:</strong> 15 trên 16 ảnh</li>
+<li><strong>Cắt ảnh sát mép mã:</strong> 16 trên 16 ảnh</li>
+<li><strong>Mã bị mất một phần mười ở một bên:</strong> 0 trên 16 ảnh</li>
+<li><strong>Ảnh lộn ngược:</strong> 16 trên 16 ảnh</li>
+<li><strong>Ảnh rộng 800 pixel, lưu với chất lượng thấp:</strong> 16 trên 16 ảnh</li>
+</ul>
+<p>Vậy nên cắt ảnh sát mép mã chẳng được lợi gì, mà còn có thể làm hỏng mã. Nếu thiếu một cạnh, hãy xin lại ảnh đầy đủ. Đây là kết quả của trình quét của chúng tôi, phiên bản 0.14.2, không giới hạn thời gian: tính năng trên điện thoại của bạn có thể cho kết quả khác. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Các ảnh và kết quả</a> (trang tiếng Anh) đều được công khai.</p>
+
+<h2 id="several">Nhiều mã trong cùng một ảnh</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Trình quét của chúng tôi đọc được năm mã trong ảnh này: một mã QR, hai mã vạch, một mã Data Matrix và một mã Aztec.</p></figcaption>
+</figure>
+<p>Trên kiện hàng, hóa đơn hay nhãn kệ hàng có thể có cả mã QR lẫn mã vạch. Trình quét liệt kê từng mã kèm đúng nội dung của nó. Nếu cần mã số của sản phẩm, hãy <a href="https://qrcode-ai.com/vi-VN/quet-ma-vach">quét mã vạch online</a> hoặc dùng <a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/app">ứng dụng đọc được mã vạch</a>.</p>
+
+<h2 id="address">Xem kỹ địa chỉ trước khi mở</h2>
+<p>Hãy tìm tên trang web, nằm giữa <code>https://</code> và dấu gạch chéo tiếp theo. Trong <code>https://qrcode-ai.com/qr-code-scanner</code>, tên trang web là <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Bạn không biết trang web đó.</strong> Đừng mở liên kết, nhất là khi người lạ gửi ảnh cho bạn.</li>
+<li><strong>Địa chỉ rất ngắn.</strong> Địa chỉ kiểu này thường dẫn sang trang web khác. Hãy hỏi người gửi xem đó là trang nào.</li>
+<li><strong>Mã dùng cho mạng Wi-Fi.</strong> Mã chứa tên mạng và mật khẩu ở dạng chữ đọc được ngay. Chỉ gửi ảnh đó cho khách của bạn.</li>
+</ul>
+
+<h2 id="nothing">Trình quét không tìm thấy mã</h2>
+<ul>
+<li><strong>Thiếu một cạnh hoặc một góc.</strong> Chụp lại màn hình, sao cho thấy trọn mã.</li>
+<li><strong>Ảnh bị mờ.</strong> Xin lại ảnh gốc, hoặc chụp ảnh khác nét hơn.</li>
+<li><strong>Có thứ gì đó che mã.</strong> Chỉ cần một nút bấm, một nhãn dán hay một ngón tay đè lên một trong ba ô vuông lớn là không đọc được. Hãy chụp lại khi không còn gì che.</li>
+</ul>
+<p>Vẫn không được? Hãy xem <a href="/vi/dien-thoai-khong-quet-duoc-ma-qr/">tám nguyên nhân và cách sửa</a>, có ảnh minh họa.</p>
+
+<h2 id="tools">Tạo mã, hoặc đọc mã trong công cụ của bạn</h2>
+<ul>
+<li>Tạo mã để mở trang của bạn: <a href="https://qrcode-ai.com/vi-VN/tao-ma-qr">công cụ tạo mã QR</a></li>
+<li>Tạo mã cho sản phẩm hoặc kệ hàng: <a href="https://qrcode-ai.com/vi-VN/tao-ma-vach">công cụ tạo mã vạch</a></li>
+<li>Đọc mã trong công cụ bạn đang dùng: <a href="https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations">hướng dẫn cho mã QR</a> và <a href="https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations">hướng dẫn cho mã vạch</a></li>
+<li>Đọc tệp ảnh từ một tập lệnh: <a href="/vi/cai-dat-quet-ma-qr/">cài trình quét</a></li>
+</ul>
+<p>Các trang này là của <a href="https://qrcode-ai.com/vi-VN">QR Code AI</a>. <a href="/vi/tro-giup-quet-ma-qr/">Trang trợ giúp</a> liệt kê các định dạng ảnh và giải thích các thông báo lỗi.</p>

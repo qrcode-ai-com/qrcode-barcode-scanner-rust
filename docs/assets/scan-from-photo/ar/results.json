@@ -1,0 +1,15 @@
+{
+ "scanner": "qrscan 0.14.2",
+ "photograph": "scenes/ar/concert.jpg",
+ "photograph_sha256": "4d641904372b0e84b927c3b2d50a39015b9755ce15e998a7d243483225280b24",
+ "sha256": "9e70d88cde511191b1f5db657cd3d8200c875c04b54c4bc5eb70095c5d182c22",
+ "missing": 0.12,
+ "pixels": 150,
+ "before": [],
+ "after": [
+  [
+   "qr_code",
+   "https://qrcode-ai.com/ar-AE"
+  ]
+ ]
+}

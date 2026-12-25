@@ -1,0 +1,65 @@
+<h1>Galeriden, fotoğraftan ya da ekran görüntüsünden QR kod nasıl okutulur?</h1>
+<p class="lead">Karekod kendi telefonunuzun ekranında, yani kamerayı ona tutamazsınız. Galeriden QR kod okutmak için ikinci bir telefona gerek yok. Okuyucu görselin kendisini okur: çektiğiniz fotoğrafı, ekran görüntüsünü ya da size gönderilen resmi.</p>
+
+<h2 id="steps">Üç adımda görseldeki kodu okuyun</h2>
+<ol>
+<li><strong>Kodun tamamı görünsün.</strong> Fotoğrafı kaydedin ya da kodun dört kenarı da görünecek şekilde ekran görüntüsü alın. Yakınlaştırmanız veya kırpmanız gerekmez.</li>
+<li><strong>Görseli okuyucuda açın.</strong> Telefonda ya da bilgisayarda, <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu">çevrimiçi QR kod okuyucuda</a> görseli seçin. Görseli tarayıcınız okur, hiçbir yere yüklemez.</li>
+<li><strong>Önce adresi okuyun, sonra karar verin.</strong> Okuyucu kodun içinde ne olduğunu gösterir. Açıp açmamak size kalır.</li>
+</ol>
+<p>Size sık sık kod mu gönderiliyor? <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app">iPhone ve Android uygulaması</a>, telefonunuzdaki görselleri internet bağlantısı olmadan okur.</p>
+
+<h2 id="phone">Elinizdeki araçlarla</h2>
+<h3>iPhone’da</h3>
+<p>Görseli Fotoğraflar uygulamasında açın, sonra koda dokunup basılı tutun. Açılan menüden bağlantıyı açabilir ya da Wi-Fi ağına katılabilirsiniz. Menü çıkmazsa yukarıdaki okuyucuyu kullanın.</p>
+<h3>Android’de</h3>
+<p>Bazı telefonlarda Seçerek Arat özelliği vardır. Kodu ekranda açın, ana ekran düğmesini ya da alttaki çubuğu basılı tutun, sonra kodu parmağınızla daire içine alın. E-postada, PDF’te ve videoda da çalışır. Android, <a href="https://www.android.com/intl/tr_tr/articles/how-to-use-circle-to-search/">Seçerek Arat’ın nasıl açılıp kullanıldığını</a> anlatıyor.</p>
+<h3>Bilgisayarda</h3>
+<p>Görseli ya da ekran görüntüsünü kopyalayın, <a {{demo}}>okuyucumuzun demosunu</a> açın ve Ctrl+V ile, Mac’te Komut+V ile yapıştırın. Windows 11’de Ekran Alıntısı Aracı da <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">ekran görüntüsündeki QR kodu bulur</a> (İngilizce).</p>
+
+<h2 id="whole">Kodun küçük olması sorun değil, kesik olması sorun</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Aynı afiş, iki kez. Yakın çekimde kodun bir kenarı eksik ve okuyucumuz hiçbir şey bulamıyor. Afişin tamamında kod küçük, ama okuyucumuz onu okuyor.</p></figcaption>
+</figure>
+<p>16 QR kod fotoğrafı kullandık, her seferinde tek bir şeyi değiştirip yeniden okuttuk. Okuyucumuzun hâlâ okuduğu fotoğraf sayısı:</p>
+<ul>
+<li><strong>Kodun genişliği 50 piksele inene kadar küçültülen fotoğraf:</strong> 16’da 15</li>
+<li><strong>Tam kodun kenarlarından kırpılan fotoğraf:</strong> 16’da 16</li>
+<li><strong>Bir kenarından onda biri eksik kod:</strong> 16’da 0</li>
+<li><strong>Baş aşağı çevrilen fotoğraf:</strong> 16’da 16</li>
+<li><strong>800 piksel genişliğinde, düşük kaliteyle kaydedilen fotoğraf:</strong> 16’da 16</li>
+</ul>
+<p>Yani fotoğrafı tam kodun kenarından kırpmak bir şey kazandırmaz, üstelik kodu okunmaz hâle getirebilir. Bir kenar eksikse görselin tamamını isteyin. Bu sonuçlar okuyucumuzun 0.14.2 sürümüyle, süre sınırı olmadan alındı: telefonunuzdaki araç başka sonuç verebilir. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Fotoğraflar ve sonuçları</a> herkese açık (İngilizce).</p>
+
+<h2 id="several">Aynı görselde birden çok kod</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Okuyucumuz bu fotoğrafta beş kod okuyor: bir QR kod, iki barkod, bir Data Matrix ve bir Aztec kodu.</p></figcaption>
+</figure>
+<p>Kolide, fişte ya da raf etiketinde hem QR kod hem barkod bulunabilir. Okuyucu her kodu tam metniyle listeler. Bir ürünün numarası için <a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu">barkodu çevrimiçi okutun</a> ya da <a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/app">barkod okuyan uygulamayı</a> kullanın.</p>
+
+<h2 id="address">Açmadan önce adresi kontrol edin</h2>
+<p>Sitenin adına bakın: <code>https://</code> ile ondan sonraki eğik çizginin arasında yazar. <code>https://qrcode-ai.com/qr-code-scanner</code> adresinde site <code>qrcode-ai.com</code> olur.</p>
+<ul>
+<li><strong>Siteyi tanımıyorsunuz.</strong> Bağlantıyı açmayın, hele görseli tanımadığınız biri gönderdiyse.</li>
+<li><strong>Adres çok kısa.</strong> Böyle adresler çoğu zaman başka bir siteye götürür. Hangi site olduğunu gönderene sorun.</li>
+<li><strong>Kod bir Wi-Fi ağına ait.</strong> Ağın adı ve şifresi kodun içinde açık metin olarak durur. Bu görseli yalnızca misafirlerinizle paylaşın.</li>
+</ul>
+
+<h2 id="nothing">Okuyucu kod bulamıyor</h2>
+<ul>
+<li><strong>Bir kenar ya da köşe eksik.</strong> Kodun tamamı ekrandayken yeniden ekran görüntüsü alın.</li>
+<li><strong>Görsel bulanık.</strong> Fotoğrafın aslını isteyin ya da daha net bir fotoğraf çekin.</li>
+<li><strong>Kodun üstünde bir şey var.</strong> Üç büyük kareden birinin üstünde bir düğme, çıkartma ya da parmak olması yeter. Görseli onsuz yeniden alın.</li>
+</ul>
+<p>Hâlâ okunmuyor mu? Fotoğraflarla <a href="/tr/telefon-karekod-okumuyor/">sekiz neden ve çözümü</a> burada.</p>
+
+<h2 id="tools">Kod oluşturun ya da kodları kendi araçlarınızda okuyun</h2>
+<ul>
+<li>Sayfanızı açan bir kod hazırlayın: <a href="https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma">QR kod oluşturma</a></li>
+<li>Ürün ya da raf için kod hazırlayın: <a href="https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma">barkod oluşturma</a></li>
+<li>Kodları kullandığınız araçlarda okuyun: <a href="https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations">QR kod kılavuzları</a> ve <a href="https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations">barkod kılavuzları</a></li>
+<li>Görsel dosyalarını bir betikle okuyun: <a href="/tr/barkod-okuyucu-kurulumu/">okuyucuyu kurun</a></li>
+</ul>
+<p>Bu sayfalar <a href="https://qrcode-ai.com/tr-TR">QR Code AI</a> sitesine aittir. <a href="/tr/qr-kod-okutma-yardim/">Yardım sayfası</a> görsel biçimlerini sıralar ve hata mesajlarını açıklar.</p>

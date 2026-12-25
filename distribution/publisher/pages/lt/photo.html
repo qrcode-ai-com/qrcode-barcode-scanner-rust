@@ -1,0 +1,65 @@
+<h1>Kaip nuskaityti QR kodą iš nuotraukos ar ekrano kopijos savo telefone</h1>
+<p class="lead">QR kodas yra jūsų pačių telefono ekrane, todėl kameros į jį nenukreipsite. Antro telefono nereikia. Skaitytuvas moka nuskaityti QR kodą iš nuotraukos: jis skaito patį vaizdą, ar tai būtų jūsų nuotrauka, ar ekrano kopija, ar kieno nors atsiųstas paveikslėlis.</p>
+
+<h2 id="steps">Nuskaitykite kodą iš vaizdo trimis žingsniais</h2>
+<ol>
+<li><strong>Palikite visą kodą.</strong> Išsaugokite nuotrauką arba padarykite ekrano kopiją, kurioje matyti visos keturios kodo kraštinės. Didinti ar apkirpti nereikia.</li>
+<li><strong>Atverkite vaizdą skaitytuve.</strong> Pasirinkite jį <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas">QR kodų skaitytuve internete</a>, telefone arba kompiuteryje. Vaizdą skaito jūsų naršyklė ir niekur jo nesiunčia.</li>
+<li><strong>Perskaitykite adresą, tada spręskite.</strong> Skaitytuvas parodo, kas yra kode. Ar tai atidaryti, renkatės jūs.</li>
+</ol>
+<p>Jums dažnai siunčia kodus? <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app">„iPhone“ ir „Android“ programėlė</a> nuskaito telefone išsaugotus vaizdus ir be interneto ryšio.</p>
+
+<h2 id="phone">Tuo, ką jau turite</h2>
+<h3>„iPhone“ telefone</h3>
+<p>Atverkite vaizdą programoje „Nuotraukos“, tada palieskite kodą ir laikykite. Atsiras meniu, kuriame galėsite atidaryti nuorodą arba prisijungti prie „Wi-Fi“ tinklo. Jei meniu neatsiranda, naudokite skaitytuvą iš antro žingsnio.</p>
+<h3>„Android“ telefone</h3>
+<p>Kai kurie telefonai turi funkciją „Paieška apibrėžiant“. Atverkite kodą ekrane, palaikykite nuspaudę pagrindinio ekrano mygtuką arba juostą apačioje, tada apibrėžkite kodą pirštu. Tai veikia ir el. laiške, ir PDF faile, ir vaizdo įraše. „Google“ paaiškina, <a href="https://support.google.com/websearch/answer/14508957?hl=lt">kaip naudoti „Paiešką apibrėžiant“</a> ir ką patikrinti, jei ji neveikia.</p>
+<h3>Kompiuteryje</h3>
+<p>Nukopijuokite vaizdą arba ekrano kopiją, atverkite <a {{demo}}>mūsų skaitytuvo demonstraciją</a> ir įklijuokite klavišais Ctrl+V, o „Mac“ kompiuteryje Command+V. Sistemoje „Windows 11“ iškarpų įrankis (Snipping Tool) taip pat <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">randa QR kodą ekrano kopijoje</a> (anglų kalba).</p>
+
+<h2 id="whole">Mažas kodas tinka, nukirptas ne</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Tas pats plakatas, du kartus. Vaizde iš arti trūksta vienos kodo kraštinės ir mūsų skaitytuvas nieko neranda. Visoje nuotraukoje kodas mažas, o mūsų skaitytuvas jį nuskaito.</p></figcaption>
+</figure>
+<p>Paėmėme 16 QR kodų nuotraukų, kaskart pakeitėme po vieną dalyką ir nuskaitėme jas iš naujo. Štai kiek jų mūsų skaitytuvas vis dar nuskaito:</p>
+<ul>
+<li><strong>Nuotrauka sumažinta tiek, kad kodo plotis 50 pikselių:</strong> 15 iš 16</li>
+<li><strong>Nuotrauka apkirpta tiksliai pagal kodo kraštus:</strong> 16 iš 16</li>
+<li><strong>Vienoje pusėje trūksta dešimtadalio kodo:</strong> 0 iš 16</li>
+<li><strong>Nuotrauka apversta aukštyn kojomis:</strong> 16 iš 16</li>
+<li><strong>Nuotrauka 800 pikselių pločio, išsaugota prasta kokybe:</strong> 16 iš 16</li>
+</ul>
+<p>Taigi apkirpę prie pat kodo nieko nelaimite, o kodą galite prarasti. Jei trūksta kraštinės, paprašykite viso vaizdo. Tai mūsų skaitytuvo 0.14.2 versijos rezultatai be laiko ribos: jūsų telefono įrankis gali parodyti kitokius. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Nuotraukos ir jų rezultatai</a> prieinami visiems (anglų kalba).</p>
+
+<h2 id="several">Keli kodai viename vaizde</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Mūsų skaitytuvas šioje nuotraukoje nuskaito penkis kodus: QR kodą, du brūkšninius kodus, „Data Matrix“ ir „Aztec“ kodą.</p></figcaption>
+</figure>
+<p>Ant siuntos, kvito ar lentynos etiketės gali būti ir QR kodas, ir brūkšninis kodas. Skaitytuvas parodo kiekvieną kodą su tiksliu jo tekstu. Jei reikia prekės numerio, <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas">nuskaitykite brūkšninį kodą internete</a> arba naudokite <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app">programėlę, kuri skaito brūkšninius kodus</a>.</p>
+
+<h2 id="address">Patikrinkite adresą prieš jį atidarydami</h2>
+<p>Suraskite svetainės pavadinimą: jis yra tarp <code>https://</code> ir kito pasvirojo brūkšnio. Adrese <code>https://qrcode-ai.com/qr-code-scanner</code> svetainė yra <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Nepažįstate svetainės.</strong> Neatidarykite nuorodos, ypač jei vaizdą atsiuntė nepažįstamas žmogus.</li>
+<li><strong>Adresas labai trumpas.</strong> Toks adresas dažnai veda į kitą svetainę. Paklauskite siuntėjo, į kurią.</li>
+<li><strong>Kodas skirtas „Wi-Fi“ tinklui.</strong> Jame tinklo pavadinimas ir slaptažodis įrašyti paprastu tekstu. Tokį vaizdą siųskite tik savo svečiams.</li>
+</ul>
+
+<h2 id="nothing">Skaitytuvas neranda kodo</h2>
+<ul>
+<li><strong>Trūksta kraštinės arba kampo.</strong> Dar kartą padarykite ekrano kopiją, kad ekrane būtų visas kodas.</li>
+<li><strong>Vaizdas neryškus.</strong> Paprašykite originalios nuotraukos arba padarykite ryškesnę.</li>
+<li><strong>Kažkas dengia kodą.</strong> Užtenka mygtuko, lipduko ar piršto ant vieno iš trijų didelių kvadratų. Padarykite vaizdą be jų.</li>
+</ul>
+<p>Vis dar nieko? Peržiūrėkite <a href="/lt/qr-kodas-neveikia/">aštuonias priežastis ir ką pakeisti</a>, su nuotraukomis.</p>
+
+<h2 id="tools">Sukurkite kodą arba skaitykite kodus savo įrankiuose</h2>
+<ul>
+<li>Sukurkite kodą, kuris atidaro jūsų puslapį: <a href="https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85">QR kodų generatorius</a></li>
+<li>Sukurkite kodą prekei ar lentynai: <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius">brūkšninių kodų generatorius</a></li>
+<li>Skaitykite kodus įrankiuose, kuriuos naudojate: <a href="https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations">QR kodų vadovai</a> ir <a href="https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations">brūkšninių kodų vadovai</a></li>
+<li>Skaitykite vaizdų failus iš scenarijaus: <a href="/lt/qr-kodo-skaitytuvo-diegimas/">įdiekite skaitytuvą</a></li>
+</ul>
+<p>Šie puslapiai yra <a href="https://qrcode-ai.com/lt-LT">QR Code AI</a> dalis. <a href="/lt/nuskaityti-qr-koda-is-nuotraukos/">Pagalbos puslapis</a> išvardija vaizdų formatus ir paaiškina klaidų pranešimus.</p>

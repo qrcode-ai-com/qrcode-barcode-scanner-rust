@@ -1,0 +1,65 @@
+<h1>Hvernig á að skanna <span class="whole">QR-kóða</span> af mynd eða skjámynd í eigin síma</h1>
+<p class="lead">QR-kóðinn er á skjánum á þínum eigin síma og þá er ekki hægt að beina myndavélinni að honum. Þú þarft ekki annan síma til að skanna QR-kóða af mynd. Lesari getur lesið myndina sjálfa: ljósmynd, skjámynd eða mynd sem einhver sendi þér.</p>
+
+<h2 id="steps">Lestu kóðann af myndinni í þremur skrefum</h2>
+<ol>
+<li><strong>Hafðu allan kóðann með.</strong> Vistaðu myndina eða taktu skjámynd þar sem allar fjórar hliðar kóðans sjást. Þú þarft hvorki að stækka né skera myndina.</li>
+<li><strong>Opnaðu myndina í lesara.</strong> Veldu hana í <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni">QR-kóðalesaranum á netinu</a>, í síma eða tölvu. Vafrinn þinn les myndina og sendir hana ekki neitt.</li>
+<li><strong>Lestu vefslóðina og ákveddu svo.</strong> Lesarinn sýnir hvað er í kóðanum. Þú ræður hvort þú opnar það.</li>
+</ol>
+<p>Færðu oft senda kóða? <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app">Forrit fyrir iPhone og Android</a> les myndir sem eru vistaðar í símanum, líka án nettengingar.</p>
+
+<h2 id="phone">Með því sem þú átt nú þegar</h2>
+<h3>Í iPhone</h3>
+<p>Opnaðu myndina í Photos og haltu fingrinum á kóðanum. Þá birtist valmynd þar sem þú getur opnað tengilinn eða tengst Wi-Fi-netinu. Ef engin valmynd birtist skaltu nota lesarann í skrefi tvö.</p>
+<h3>Í Android</h3>
+<p>Í sumum símum er Circle to Search. Hafðu kóðann á skjánum, haltu inni heimahnappinum eða stikunni neðst og dragðu svo hring um kóðann með fingrinum. Þetta virkar líka í tölvupósti, PDF-skjali og myndbandi. Android útskýrir <a href="https://www.android.com/intl/en_uk/articles/how-do-you-scan-qr-codes-on-android/">hvernig kveikt er á Circle to Search</a> (á ensku).</p>
+<h3>Í tölvu</h3>
+<p>Afritaðu myndina eða skjámyndina, opnaðu <a {{demo}}>prufuútgáfu lesarans okkar</a> og límdu hana inn með Ctrl+V, eða Command+V á Mac. Í Windows 11 getur Snipping Tool líka <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">fundið QR-kóða á skjámynd</a> (á ensku).</p>
+
+<h2 id="whole">Lítill kóði er í lagi en ekki afskorinn</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Sama plakatið, tvisvar. Á nærmyndinni vantar eina hlið á kóðann og lesarinn okkar finnur ekkert. Á heildarmyndinni er kóðinn lítill og lesarinn okkar les hann.</p></figcaption>
+</figure>
+<p>Við notuðum 16 myndir af QR-kóðum, breyttum einu atriði í einu og skönnuðum þær aftur. Svona margar les lesarinn okkar enn:</p>
+<ul>
+<li><strong>Mynd minnkuð þar til kóðinn er 50 pixla breiður:</strong> 15 af 16</li>
+<li><strong>Mynd skorin alveg að brúnum kóðans:</strong> 16 af 16</li>
+<li><strong>Einn tíunda af kóðanum vantar á einni hlið:</strong> 0 af 16</li>
+<li><strong>Mynd á hvolfi:</strong> 16 af 16</li>
+<li><strong>Mynd 800 pixla breið og vistuð í litlum gæðum:</strong> 16 af 16</li>
+</ul>
+<p>Það er því enginn ávinningur af því að skera þétt að kóðanum og þú gætir misst hann. Ef eina hlið vantar skaltu biðja um alla myndina. Niðurstöðurnar eru úr útgáfu 0.14.2 af lesaranum okkar án tímamarka og tólið í símanum þínum getur skilað öðrum. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Myndirnar og niðurstöðurnar</a> eru öllum opnar (á ensku).</p>
+
+<h2 id="several">Nokkrir kóðar á sömu mynd</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Lesarinn okkar les fimm kóða á þessari mynd: QR-kóða, tvö strikamerki, Data Matrix og Aztec-kóða.</p></figcaption>
+</figure>
+<p>Á pakka, kvittun eða hillumiða getur verið bæði QR-kóði og strikamerki. Lesarinn sýnir hvern kóða með nákvæmum texta hans. Ef þú þarft númer vöru skaltu <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni">skanna strikamerkið á netinu</a> eða nota <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/app">forritið sem les strikamerki</a>.</p>
+
+<h2 id="address">Skoðaðu vefslóðina áður en þú opnar hana</h2>
+<p>Finndu nafn vefsins á milli <code>https://</code> og næsta skástriks. Í <code>https://qrcode-ai.com/qr-code-scanner</code> er vefurinn <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Þú þekkir ekki vefinn.</strong> Ekki opna tengilinn, allra síst ef ókunnugur sendi þér myndina.</li>
+<li><strong>Vefslóðin er mjög stutt.</strong> Hún vísar oft á annan vef. Spurðu sendandann hvaða vef.</li>
+<li><strong>Kóðinn er fyrir Wi-Fi-net.</strong> Í honum eru nafn netsins og lykilorðið sem venjulegur texti. Deildu þeirri mynd aðeins með gestunum þínum.</li>
+</ul>
+
+<h2 id="nothing">Lesarinn finnur engan kóða</h2>
+<ul>
+<li><strong>Hlið eða horn vantar.</strong> Taktu skjámyndina aftur með allan kóðann á skjánum.</li>
+<li><strong>Myndin er óskýr.</strong> Biddu um upprunalegu myndina eða taktu skarpari mynd.</li>
+<li><strong>Eitthvað hylur kóðann.</strong> Hnappur, límmiði eða fingur yfir einum af stóru ferningunum þremur er nóg. Taktu myndina án þess.</li>
+</ul>
+<p>Gengur þetta ekki enn? Skoðaðu <a href="/is/qr-kodi-virkar-ekki/">átta ástæður og hverju á að breyta</a>, með myndum.</p>
+
+<h2 id="tools">Búðu til kóða eða lestu kóða í eigin tólum</h2>
+<ul>
+<li>Búðu til kóða sem opnar síðuna þína: <a href="https://qrcode-ai.com/is-IS/qr-code-generator">QR-kóðagerð</a></li>
+<li>Búðu til kóða fyrir vöru eða hillu: <a href="https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki">strikamerkjagerð</a></li>
+<li>Lestu kóða í tólunum sem þú notar: <a href="https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations">leiðbeiningar fyrir QR-kóða</a> og <a href="https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations">leiðbeiningar fyrir strikamerki</a></li>
+<li>Lestu myndaskrár úr skriftu: <a href="/is/setja-upp-strikamerkjalesara/">settu lesarann upp</a></li>
+</ul>
+<p>Þessar síður eru frá <a href="https://qrcode-ai.com/is-IS">QR Code AI</a>. <a href="/is/skanna-qr-koda-af-mynd/">Hjálparsíðan</a> telur upp myndasniðin og útskýrir villuboðin.</p>

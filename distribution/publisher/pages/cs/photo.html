@@ -1,0 +1,65 @@
+<h1>Jak naskenovat QR kód z fotky, z galerie nebo z obrazovky vlastního mobilu</h1>
+<p class="lead">QR kód máte na displeji vlastního mobilu, takže na něj fotoaparát nenamíříte. Druhý telefon ale nepotřebujete. Čtečka umí naskenovat QR kód přímo z obrázku: z fotky, ze snímku obrazovky nebo z obrázku, který vám někdo poslal.</p>
+
+<h2 id="steps">Přečtěte kód z obrázku ve třech krocích</h2>
+<ol>
+<li><strong>Nechte kód celý.</strong> Uložte si fotku nebo udělejte snímek obrazovky, na kterém jsou vidět všechny čtyři strany kódu. Nemusíte nic přibližovat ani ořezávat.</li>
+<li><strong>Otevřete obrázek ve čtečce.</strong> Vyberte ho v <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF">online čtečce QR kódů</a>, na mobilu nebo na počítači. Obrázek čte váš prohlížeč a nikam ho neodesílá.</li>
+<li><strong>Přečtěte si adresu, pak se rozhodněte.</strong> Čtečka ukáže, co v kódu je. Jestli to otevřete, je na vás.</li>
+</ol>
+<p>Posílají vám často kódy? <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/app">Aplikace pro iPhone a Android</a> čte obrázky uložené v telefonu i bez připojení k internetu.</p>
+
+<h2 id="phone">S tím, co už máte po ruce</h2>
+<h3>Na iPhonu</h3>
+<p>Otevřete obrázek v aplikaci Fotky a podržte na kódu prst. Objeví se nabídka, ve které otevřete odkaz nebo se připojíte k síti Wi-Fi. Pokud se nabídka neobjeví, použijte čtečku z druhého kroku.</p>
+<h3>Na Androidu</h3>
+<p>Některé telefony mají funkci Zakroužkuj a hledej. Zobrazte kód na displeji, podržte tlačítko plochy nebo proužek dole a pak kód prstem zakroužkujte. Funguje to i v e-mailu, v PDF a ve videu. Google v nápovědě vysvětluje, <a href="https://support.google.com/websearch/answer/14508957?hl=cs">jak funkci Zakroužkuj a hledej používat</a> a co zkontrolovat, když nefunguje.</p>
+<h3>Na počítači</h3>
+<p>Zkopírujte obrázek nebo snímek obrazovky, otevřete <a {{demo}}>demo naší čtečky</a> a vložte ho klávesami Ctrl+V, na Macu Command+V. Ve Windows 11 <a href="https://www.microsoft.com/en-us/windows/learning-center/your-guide-snipping-tool">najde QR kód na snímku obrazovky</a> i nástroj Výstřižky (anglicky).</p>
+
+<h2 id="whole">Malý kód nevadí, uříznutý ano</h2>
+<figure class="sample">
+<img {{photo_cut}} loading="lazy">
+<figcaption><p>Stejný plakát, dvakrát. Na záběru zblízka chybí jedna strana kódu a naše čtečka nenajde nic. Na celé fotce je kód malý a naše čtečka ho přečte.</p></figcaption>
+</figure>
+<p>Vzali jsme 16 fotek QR kódů, pokaždé jsme změnili jednu věc a naskenovali je znovu. Tolik jich naše čtečka pořád přečte:</p>
+<ul>
+<li><strong>Fotka zmenšená tak, že je kód široký 50 pixelů:</strong> 15 z 16</li>
+<li><strong>Fotka oříznutá přesně podle okrajů kódu:</strong> 16 z 16</li>
+<li><strong>Kód, kterému na jedné straně chybí desetina:</strong> 0 z 16</li>
+<li><strong>Fotka vzhůru nohama:</strong> 16 z 16</li>
+<li><strong>Fotka široká 800 pixelů, uložená v nízké kvalitě:</strong> 16 z 16</li>
+</ul>
+<p>Těsný ořez tedy nic nepřinese a můžete kvůli němu o kód přijít. Když jedna strana chybí, řekněte si o celý obrázek. Výsledky platí pro verzi 0.14.2 naší čtečky bez časového limitu: nástroj ve vašem telefonu může dopadnout jinak. <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scan-from-photo/trials.json">Fotky a jejich výsledky</a> jsou veřejné (anglicky).</p>
+
+<h2 id="several">Více kódů na jednom obrázku</h2>
+<figure class="sample">
+<img {{photo_several}} loading="lazy">
+<figcaption><p>Naše čtečka přečte na této fotce pět kódů: QR kód, dva čárové kódy, Data Matrix a kód Aztec.</p></figcaption>
+</figure>
+<p>Na balíku, účtence nebo cenovce v regálu může být QR kód i čárový kód. Čtečka vypíše každý kód s jeho přesným textem. Potřebujete číslo výrobku? <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF">Naskenujte čárový kód online</a> nebo použijte <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/app">aplikaci, která čte čárové kódy</a>.</p>
+
+<h2 id="address">Než adresu otevřete, zkontrolujte ji</h2>
+<p>Najděte název webu: stojí mezi <code>https://</code> a dalším lomítkem. V adrese <code>https://qrcode-ai.com/qr-code-scanner</code> je to <code>qrcode-ai.com</code>.</p>
+<ul>
+<li><strong>Web neznáte.</strong> Odkaz neotevírejte, hlavně když vám obrázek poslal někdo cizí.</li>
+<li><strong>Adresa je velmi krátká.</strong> Často vede na jiný web. Zeptejte se odesílatele, na který.</li>
+<li><strong>Kód patří k síti Wi-Fi.</strong> Obsahuje název sítě i heslo jako obyčejný text. Takový obrázek posílejte jen svým hostům.</li>
+</ul>
+
+<h2 id="nothing">Čtečka žádný kód nenajde</h2>
+<ul>
+<li><strong>Chybí strana nebo roh.</strong> Udělejte snímek obrazovky znovu, s celým kódem na displeji.</li>
+<li><strong>Obrázek je rozmazaný.</strong> Řekněte si o původní fotku nebo vyfoťte ostřejší.</li>
+<li><strong>Něco kód zakrývá.</strong> Stačí tlačítko, nálepka nebo prst na jednom ze tří velkých čtverců. Udělejte snímek bez nich.</li>
+</ul>
+<p>Pořád nic? Podívejte se na <a href="/cs/qr-kod-nefunguje/">osm příčin a co změnit</a>, s fotkami.</p>
+
+<h2 id="tools">Vytvořte kód nebo čtěte kódy ve svých nástrojích</h2>
+<ul>
+<li>Vytvořte kód, který otevře vaši stránku: <a href="https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF">generátor QR kódů</a></li>
+<li>Vytvořte kód na výrobek nebo do regálu: <a href="https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF">generátor čárových kódů</a></li>
+<li>Čtěte kódy v nástrojích, které používáte: <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations">návody pro QR kódy</a> a <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/integrations">návody pro čárové kódy</a></li>
+<li>Čtěte soubory s obrázky ze skriptu: <a href="/cs/instalace-ctecky-qr-kodu/">nainstalujte čtečku</a></li>
+</ul>
+<p>Tyto stránky jsou součástí <a href="https://qrcode-ai.com/cs-CZ">QR Code AI</a>. <a href="/cs/nacteni-qr-kodu-z-obrazku/">Nápověda</a> uvádí formáty obrázků a vysvětluje chybová hlášení.</p>
