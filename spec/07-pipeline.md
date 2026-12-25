@@ -158,7 +158,7 @@ Normative properties:
      read and no refusal: it is an input of S5, as sampled, when its format
      information decodes there.
 
-     Outside score cells and probes, and once both engines have read the
+     Outside S4, score cells and probes, and once both engines have read the
      image, a grid that gave no read with a correction margin of zero or
      more (§ Acceptance) and no refusal is sampled once more, as a surface
      that is not flat bends it, unless one of its finder patterns lies in

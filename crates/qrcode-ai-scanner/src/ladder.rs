@@ -908,6 +908,8 @@ struct Run<'a> {
     panics: u8,
     /// The deadline prevented a planned unit of the walk.
     cut: bool,
+    /// The walk is in its deep stage ([`Run::decode`]).
+    deep: bool,
     /// The walk's working plane, once [`run_seeded`] built it: the image
     /// several attempts hand the engines unchanged ([`Run::engine_pass`]).
     plane: Option<&'a LumaImage>,
@@ -997,6 +999,7 @@ impl<'a> Run<'a> {
             confirming: std::cell::Cell::new(CONFIRMING_PIXELS),
             panics: 0,
             cut: false,
+            deep: false,
             plane: None,
             plane_passes: Vec::new(),
         }
@@ -1430,8 +1433,14 @@ impl Run<'_> {
     /// no QR-family symbol left out where nothing but QR-family symbols can
     /// be read ([`Run::nothing_but_qr_codes`], 07-pipeline property 8), as
     /// `narrowed` answers. `qr_grid`'s pass over `img` is part of that question,
-    /// so it runs first ([`engine::decode_narrowed`]).
+    /// so it runs first ([`engine::decode_narrowed`]). The attempts of the
+    /// deep stage look for flat codes alone: they undo what a drawing or a
+    /// light does to the modules of a code, and one that bends has been
+    /// looked for in the attempts before them.
     fn decode(&self, img: &LumaImage, filter: engine::FormatFilter) -> engine::EngineOutcome {
+        if self.deep {
+            return self.within(|ends| engine::decode_flat(img, filter, ends));
+        }
         #[cfg(feature = "engine-rxing")]
         if let Some(narrowed) = narrowed(filter) {
             return self.within(|ends| {
@@ -2223,7 +2232,9 @@ pub(crate) fn run_seeded(
             && run.admit()
         {
             // deep is QR-calibrated recovery: the multi-format detectors on
-            // 17 rungs would starve the budget for nothing
+            // 17 rungs would starve the budget for nothing. The last stage to
+            // decode: a flat pass kept for the plane serves no other
+            run.deep = true;
             let _ = run.stage("deep", deep_attempts(luma, longest), qr_family, &mut stages)?;
         }
 

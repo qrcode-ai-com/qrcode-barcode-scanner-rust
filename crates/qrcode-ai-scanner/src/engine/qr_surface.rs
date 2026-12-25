@@ -741,6 +741,15 @@ mod tests {
         black: Vec<bool>,
     }
 
+    impl Page {
+        /// Its pixels as bytes of light, and its two sides.
+        fn light(&self) -> (Vec<u8>, u32, u32) {
+            let light = self.black.iter().map(|&black| if black { 0 } else { 255 });
+            let height = self.black.len() / self.width;
+            (light.collect(), self.width as u32, height as u32)
+        }
+    }
+
     /// The modules of a code, a side of them, and its text.
     struct Code {
         size: usize,
@@ -1022,9 +1031,8 @@ mod tests {
         for (at, (version, bend)) in cases.iter().enumerate() {
             let code = code_of(*version, qrcode::EcLevel::L);
             let page = bend.page(&code, 6.0);
-            let light = page.black.iter().map(|&black| if black { 0 } else { 255 });
-            let (width, height) = (page.width as u32, (page.black.len() / page.width) as u32);
-            let luma = crate::input::LumaImage::new(light.collect(), width, height);
+            let (light, width, height) = page.light();
+            let luma = crate::input::LumaImage::new(light, width, height);
             FOLLOWED.set(0);
             let pass = decode_filtered(&luma, FormatFilter::Only(Symbology::QrCode));
             let walks = FOLLOWED.get();
@@ -1050,6 +1058,36 @@ mod tests {
             dark: colors.iter().map(|&at| at == qrcode::Color::Dark).collect(),
             text: b"bent".to_vec(),
         }
+    }
+
+    /// The deep stage of a scan follows no code: the attempts before it have.
+    /// Counted, not timed, on a bent code too damaged for any of them.
+    #[test]
+    fn the_deep_stage_follows_no_code() {
+        let bend = Bend::Bottle {
+            arc: 1.5,
+            fall: 0.4,
+        };
+        let (light, width, height) = bend.page(&damaged(12), 6.0).light();
+        let walks = |deep| {
+            let mut config = crate::ScanConfig::full();
+            (config.budget_ms, config.deep) = (None, deep);
+            let scanner = crate::Scanner::builder().profile(crate::ScanProfile::Custom(config));
+            FOLLOWED.set(0);
+            let input = crate::ImageInput::luma8(&light, width, height);
+            let report = scanner.build().scan(input).unwrap();
+            assert_eq!(report.detections.len(), 0);
+            let tried = |name: &str| {
+                let stage = report.trace.stages.iter().find(|stage| stage.stage == name);
+                stage.map_or(0, |stage| stage.transforms_tried)
+            };
+            (FOLLOWED.get(), tried("enhance"), tried("deep"))
+        };
+        let (shallow, enhanced, none) = walks(false);
+        assert!(shallow > 0 && enhanced > 0 && none == 0, "{shallow} walks");
+        let (whole, _, deep) = walks(true);
+        assert!(deep > 0);
+        assert_eq!(whole, shallow);
     }
 
     /// A walk that leaves as many wrong codewords as the correction has room

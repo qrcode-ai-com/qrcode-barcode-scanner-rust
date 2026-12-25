@@ -550,6 +550,13 @@ pub(crate) fn decode_within(
     decode_narrowed(luma, filter, ends, |_| Some(RxingPass::Whole(filter)))
 }
 
+/// [`decode_within`] that leaves aside the codes on surfaces that are not
+/// flat: the pass of an attempt that is not made for them.
+pub(crate) fn decode_flat(luma: &LumaImage, filter: FormatFilter, ends: Ends<'_>) -> EngineOutcome {
+    let whole = |_: &EngineOutcome| Some(RxingPass::Whole(filter));
+    decode_lying(luma, filter, false, ends, whole)
+}
+
 /// What the rxing pass of [`decode_narrowed`] reads (07-pipeline
 /// property 8).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -580,12 +587,24 @@ pub(crate) fn decode_narrowed(
     ends: Ends<'_>,
     rxing: impl FnOnce(&EngineOutcome) -> Option<RxingPass>,
 ) -> EngineOutcome {
+    decode_lying(luma, filter, true, ends, rxing)
+}
+
+/// [`decode_narrowed`], or with `bent` false the same without the look for
+/// the codes on surfaces that are not flat.
+fn decode_lying(
+    luma: &LumaImage,
+    filter: FormatFilter,
+    bent: bool,
+    ends: Ends<'_>,
+    rxing: impl FnOnce(&EngineOutcome) -> Option<RxingPass>,
+) -> EngineOutcome {
     let mut outcome = EngineOutcome::default();
 
     #[cfg(feature = "engine-qr-grid")]
     let black = std::cell::OnceCell::new();
     #[cfg(feature = "engine-qr-grid")]
-    let mut bent = None;
+    let mut left_over = None;
     #[cfg(feature = "engine-qr-grid")]
     if (matches!(
         filter,
@@ -597,14 +616,14 @@ pub(crate) fn decode_narrowed(
             qr_grid_engine::read_flat(image, ends)
         })
     {
-        bent = Some(left);
+        left_over = bent.then_some(left);
         outcome.detections.extend(pass.found);
         outcome.rescue.extend(pass.rescue);
         outcome.refused.extend(pass.refused);
         outcome.cut = pass.cut;
     }
     #[cfg(not(feature = "engine-qr-grid"))]
-    let _ = filter;
+    let _ = (filter, bent);
 
     #[cfg(feature = "engine-rxing")]
     if let Some(pass) = rxing(&outcome) {
@@ -640,7 +659,7 @@ pub(crate) fn decode_narrowed(
     // the last thing looked for, and the first that a scan short of time
     // goes without
     #[cfg(feature = "engine-qr-grid")]
-    if let Some(left) = bent.filter(|_| !outcome.cut) {
+    if let Some(left) = left_over.filter(|_| !outcome.cut) {
         let others = outcome
             .detections
             .iter()

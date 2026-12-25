@@ -343,19 +343,12 @@ fn rescue_corners_stay_in_input_space_on_non_square_canvases() {
     let (raw, reference_corners) = reference();
     let symbol = nearest(&rescue_fixture(), 1800, 1800);
     let tolerance = half_module(5.0);
-    // Without S4: one of its rungs reads both canvases, and nothing is left
-    // to rescue.
-    let shallow = |cap: u32| {
-        let mut config = capped_config(cap, ScoreDepth::Off);
-        config.deep = false;
-        scanner_for(config)
-    };
 
     // Landscape, cap 576 on the 2880 px side: exactly ×1/5. S1 also runs on
     // a 512 px view of that plane (576 > pyramid side), so candidate geometry
     // may cross three spaces (pyramid view → input → capped plane).
     let landscape = on_white_canvas(2880, 1800, &symbol, 540, 0);
-    let report = scan(&shallow(576), &landscape);
+    let report = scan(&capped_scanner(576, ScoreDepth::Off), &landscape);
     let corners = assert_rescued(&report, &raw, "landscape 2880x1800");
     assert_corners_near(
         "landscape 2880x1800",
@@ -369,7 +362,7 @@ fn rescue_corners_stay_in_input_space_on_non_square_canvases() {
     // Portrait, cap 360 on the 2880 px side (×1/8). The offset now sits on y,
     // so swapped axes would move the symbol by 540 px.
     let portrait = on_white_canvas(1800, 2880, &symbol, 0, 540);
-    let report = scan(&shallow(360), &portrait);
+    let report = scan(&capped_scanner(360, ScoreDepth::Off), &portrait);
     let corners = assert_rescued(&report, &raw, "portrait 1800x2880");
     assert_corners_near(
         "portrait 1800x2880",
