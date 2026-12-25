@@ -34,10 +34,10 @@ riadka</a> a
 <a href="https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/cli">čítanie
 čiarových kódov z príkazového riadka</a>.</p>
 
-<h3 id="first-scan">Vyskúšajte inštaláciu na jednej fotke</h3>
-<p>Fotka, ktorú stiahnete, ukazuje balík s dvoma kódmi na štítku. Koniec príkazu s nástrojom <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
+<h3 id="first-scan">Vyskúšajte inštaláciu na jednom ukážkovom obrázku</h3>
+<p>Obrázok, ktorý stiahnete, ukazuje balík s dvoma kódmi na štítku. Koniec príkazu s nástrojom <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 nechá iba formát a text každého kódu.</p>
-<pre tabindex="0" aria-label="Príkazy, ktoré prečítajú fotku balíka, a ich výsledok"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Príkazy, ktoré prečítajú obrázok balíka, a ich výsledok"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -45,7 +45,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Fotka, ktorú stiahne prvý príkaz.</p>
+<p>Obrázok, ktorý stiahne prvý príkaz.</p>
 </figcaption>
 </figure>
 
@@ -156,7 +156,7 @@ Homebrew to nie je potrebné.</li>
 <li><strong>Termux nenájde balík:</strong> najprv spustite <code>pkg install tur-repo</code>.</li>
 <li><strong>Go alebo PHP nenájde <code>qrscan</code>:</strong> nainštalujte jeden z
 <a href="#command-line">balíkov pre príkazový riadok</a>.</li>
-<li><strong>Nenašiel sa žiadny kód:</strong> vyskúšajte fotku balíka uvedenú vyššie a potom si prečítajte
+<li><strong>Nenašiel sa žiadny kód:</strong> vyskúšajte obrázok balíka uvedený vyššie a potom si prečítajte
 <a href="/sk/nacitanie-qr-kodu-z-obrazka/#scan-tips">rady na skenovanie</a>.</li>
 </ul>
 <p>V ostatných prípadoch <a href="/sk/nacitanie-qr-kodu-z-obrazka/#issues">položte otázku alebo nahláste

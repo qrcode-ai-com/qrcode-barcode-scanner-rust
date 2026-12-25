@@ -32,10 +32,10 @@ příkazového řádku</a> a
 <a href="https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/cli">čtení
 čárových kódů z příkazového řádku</a>.</p>
 
-<h3 id="first-scan">Vyzkoušejte instalaci na jedné fotce</h3>
-<p>Fotka, kterou stáhnete, ukazuje balík se dvěma kódy na štítku. Konec příkazu s nástrojem <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
+<h3 id="first-scan">Vyzkoušejte instalaci na jednom ukázkovém obrázku</h3>
+<p>Obrázek, který stáhnete, ukazuje balík se dvěma kódy na štítku. Konec příkazu s nástrojem <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 nechá jen formát a text každého kódu.</p>
-<pre tabindex="0" aria-label="Příkazy, které přečtou fotku balíku, a jejich výsledek"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Příkazy, které přečtou obrázek balíku, a jejich výsledek"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -43,7 +43,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Fotka, kterou stáhne první příkaz.</p>
+<p>Obrázek, který stáhne první příkaz.</p>
 </figcaption>
 </figure>
 
@@ -155,7 +155,7 @@ Homebrew to není potřeba.</li>
 <li><strong>Termux nenajde balíček:</strong> nejdřív spusťte <code>pkg install tur-repo</code>.</li>
 <li><strong>Go nebo PHP nenajde <code>qrscan</code>:</strong> nainstalujte jeden z
 <a href="#command-line">balíčků pro příkazový řádek</a>.</li>
-<li><strong>Žádný kód se nenašel:</strong> zkuste fotku balíku uvedenou výše a potom si přečtěte
+<li><strong>Žádný kód se nenašel:</strong> zkuste obrázek balíku uvedený výše a potom si přečtěte
 <a href="/cs/nacteni-qr-kodu-z-obrazku/#scan-tips">rady ke skenování</a>.</li>
 </ul>
 <p>V ostatních případech <a href="/cs/nacteni-qr-kodu-z-obrazku/#issues">položte otázku nebo nahlaste

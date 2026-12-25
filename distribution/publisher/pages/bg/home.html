@@ -11,7 +11,7 @@
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>Версия 0.14.2 прочита пет кода на тази снимка:</p>
+<p>Версия 0.14.2 прочита пет кода на това изображение:</p>
 <dl>
 <dt>QR код</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@
 <img {{qr}} loading="lazy">
 <h3>QR кодове</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">На тази снимка: QR код, <code>{{qr.qr_code}}</code></p>
+<p class="read">На това изображение: QR код, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Матрични и многоредови кодове</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">На тази снимка: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">На това изображение: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Баркодове на стоки</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">На тази снимка: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">На това изображение: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Други баркодове</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">На тази снимка: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">На това изображение: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -256,7 +256,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Пакетите съдържат самия модул за четене, затова приложението ви чете изображения без сървър.</p>
-<p>Примерът е на Python. Запазете <a href="{{parcel.original}}">тази снимка на пратка</a> до скрипта. На
+<p>Примерът е на Python. Запазете <a href="{{parcel.original}}">това изображение на пратка</a> до скрипта. На
 етикета има QR код и баркод Code 128, а примерът извежда по един ред за всеки.</p>
 <p>Документацията за Python е в <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Още две
 страници на английски:

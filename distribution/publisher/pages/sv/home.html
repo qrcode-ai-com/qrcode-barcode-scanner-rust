@@ -11,7 +11,7 @@ enhet.</p>
 <figure class="sample">
 <img {{market}} fetchpriority="high">
 <figcaption>
-<p>Version 0.14.2 läser fem koder på det här fotot:</p>
+<p>Version 0.14.2 läser fem koder på den här bilden:</p>
 <dl>
 <dt>QR-kod</dt><dd><code>{{market.qr_code}}</code></dd>
 <dt><span class="whole">{{market.ean13.format}}</span></dt><dd><code>{{market.ean13}}</code></dd>
@@ -32,25 +32,25 @@ formatet.</p>
 <img {{qr}} loading="lazy">
 <h3>QR-koder</h3>
 <p>QR Code, Micro QR Code, rMQR Code</p>
-<p class="read">På det här fotot: QR-kod, <code>{{qr.qr_code}}</code></p>
+<p class="read">På den här bilden: QR-kod, <code>{{qr.qr_code}}</code></p>
 </li>
 <li>
 <img {{matrix}} loading="lazy">
 <h3>Matriskoder och staplade koder</h3>
 <p>Data Matrix, Aztec, PDF417, MaxiCode</p>
-<p class="read">På det här fotot: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
+<p class="read">På den här bilden: {{matrix.data_matrix.format}}, <code>{{matrix.data_matrix}}</code></p>
 </li>
 <li>
 <img {{product}} loading="lazy">
 <h3>Streckkoder på varor</h3>
 <p><span class="whole">EAN-13</span>, <span class="whole">EAN-8</span>, <span class="whole">UPC-A</span>, <span class="whole">UPC-E</span></p>
-<p class="read">På det här fotot: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
+<p class="read">På den här bilden: <span class="whole">{{product.ean13.format}}</span>, <code>{{product.ean13}}</code></p>
 </li>
 <li>
 <img {{label}} loading="lazy">
 <h3>Andra streckkoder</h3>
 <p>Code 128, Code 39, Code 93, Codabar, ITF, Telepen, GS1 DataBar, DataBar Limited, DataBar Expanded</p>
-<p class="read">På det här fotot: {{label.code128.format}}, <code>{{label.code128}}</code></p>
+<p class="read">På den här bilden: {{label.code128.format}}, <code>{{label.code128}}</code></p>
 </li>
 </ul>
 </section>
@@ -253,7 +253,7 @@ in the United States and/or other countries.</p>
 <div class="code">
 <div>
 <p>Paketen innehåller själva läsmotorn, så din app läser bilder utan att anropa någon server.</p>
-<p>Exemplet är skrivet i Python. Spara <a href="{{parcel.original}}">det här fotot av ett paket</a> bredvid
+<p>Exemplet är skrivet i Python. Spara <a href="{{parcel.original}}">den här bilden av ett paket</a> bredvid
 skriptet. På etiketten finns en QR-kod och en Code 128-streckkod, och exemplet skriver ut en rad för var och
 en.</p>
 <p>Dokumentationen för Python finns på <a {{python_docs}}>{{python_docs.name}}</a>{{python_docs.note}}. Två

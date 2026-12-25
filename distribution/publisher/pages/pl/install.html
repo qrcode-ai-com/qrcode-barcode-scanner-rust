@@ -30,10 +30,10 @@ polsku: <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/cli">kody QR w
 <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/cli">kody kreskowe w wierszu
 poleceń</a>.</p>
 
-<h3 id="first-scan">Sprawdź instalację na zdjęciu</h3>
-<p>Pobierane zdjęcie przedstawia paczkę z dwoma kodami na etykiecie. Końcówka polecenia używa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
+<h3 id="first-scan">Sprawdź instalację na przykładowym obrazie</h3>
+<p>Pobierany obraz przedstawia paczkę z dwoma kodami na etykiecie. Końcówka polecenia używa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 żeby zostawić tylko format i tekst każdego z nich.</p>
-<pre tabindex="0" aria-label="Polecenia skanujące zdjęcie paczki i ich wynik"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Polecenia skanujące obraz paczki i ich wynik"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -41,7 +41,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Zdjęcie, które pobiera pierwsze polecenie.</p>
+<p>Obraz, który pobiera pierwsze polecenie.</p>
 </figcaption>
 </figure>
 
@@ -149,7 +149,7 @@ Homebrew ten krok jest zbędny.</li>
 <li><strong>Termux nie znajduje pakietu:</strong> najpierw uruchom <code>pkg install tur-repo</code>.</li>
 <li><strong>Go lub PHP nie znajduje <code>qrscan</code>:</strong> zainstaluj jeden z
 <a href="#command-line">pakietów wiersza poleceń</a>.</li>
-<li><strong>Nie znaleziono żadnego kodu:</strong> wypróbuj zdjęcie paczki powyżej, a potem przeczytaj
+<li><strong>Nie znaleziono żadnego kodu:</strong> wypróbuj obraz paczki powyżej, a potem przeczytaj
 <a href="/pl/jak-zeskanowac-kod-qr/#scan-tips">wskazówki</a>.</li>
 </ul>
 <p>W innych sprawach <a href="/pl/jak-zeskanowac-kod-qr/#issues">zadaj pytanie lub zgłoś problem</a>.</p>

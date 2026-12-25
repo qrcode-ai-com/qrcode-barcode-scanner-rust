@@ -35,10 +35,10 @@ QR кодове от командния ред</a> и
 <a href="https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/cli">четене
 на баркодове от командния ред</a>.</p>
 
-<h3 id="first-scan">Проверете инсталацията с една снимка</h3>
-<p>Снимката, която ще изтеглите, показва пратка с два кода на етикета. Краят на командата, с <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
+<h3 id="first-scan">Проверете инсталацията с едно примерно изображение</h3>
+<p>Изображението, което ще изтеглите, показва пратка с два кода на етикета. Краят на командата, с <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
 оставя само формата и текста на всеки код.</p>
-<pre tabindex="0" aria-label="Командите, които прочитат снимката на пратката, и резултатът от тях"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Командите, които прочитат изображението на пратката, и резултатът от тях"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -46,7 +46,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Снимката, която изтегля първата команда.</p>
+<p>Изображението, което изтегля първата команда.</p>
 </figcaption>
 </figure>
 
@@ -162,7 +162,7 @@ qrscan</code>. С Homebrew това не е нужно.</li>
 <li><strong>Termux не намира пакета:</strong> първо изпълнете <code>pkg install tur-repo</code>.</li>
 <li><strong>Go или PHP не намира <code>qrscan</code>:</strong> инсталирайте един от
 <a href="#command-line">пакетите за команден ред</a>.</li>
-<li><strong>Не е намерен код:</strong> пробвайте снимката на пратката по-горе и после прочетете
+<li><strong>Не е намерен код:</strong> пробвайте изображението на пратката по-горе и после прочетете
 <a href="/bg/skanirane-na-qr-kod-ot-snimka/#scan-tips">съветите за сканиране</a>.</li>
 </ul>
 <p>За всичко останало <a href="/bg/skanirane-na-qr-kod-ot-snimka/#issues">задайте въпрос или съобщете за

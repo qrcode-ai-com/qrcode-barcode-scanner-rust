@@ -30,10 +30,10 @@ alternativen: <a href="https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/cli">läsa 
 och <a href="https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/cli">läsa streckkoder från
 kommandoraden</a>.</p>
 
-<h3 id="first-scan">Testa installationen med ett foto</h3>
-<p>Fotot som hämtas visar ett paket med två koder på etiketten. Slutet av kommandot använder <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
+<h3 id="first-scan">Testa installationen med en exempelbild</h3>
+<p>Bilden som hämtas visar ett paket med två koder på etiketten. Slutet av kommandot använder <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
 för att bara behålla varje kods format och text.</p>
-<pre tabindex="0" aria-label="Kommandona som skannar fotot av paketet, och resultatet"><code>curl -fLO {{parcel.original}}
+<pre tabindex="0" aria-label="Kommandona som skannar bilden av paketet, och resultatet"><code>curl -fLO {{parcel.original}}
 qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 <span class="output">["qr_code","{{parcel.qr_code}}"]
@@ -41,7 +41,7 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
-<p>Fotot som det första kommandot hämtar.</p>
+<p>Bilden som det första kommandot hämtar.</p>
 </figcaption>
 </figure>
 
@@ -149,7 +149,7 @@ Homebrew behövs inte det här steget.</li>
 <li><strong>Termux hittar inte paketet:</strong> kör först <code>pkg install tur-repo</code>.</li>
 <li><strong>Go eller PHP hittar inte <code>qrscan</code>:</strong> installera ett av
 <a href="#command-line">paketen för kommandoraden</a>.</li>
-<li><strong>Ingen kod hittas:</strong> prova fotot av paketet ovan och läs sedan
+<li><strong>Ingen kod hittas:</strong> prova bilden av paketet ovan och läs sedan
 <a href="/sv/hjalp-skanna-qr-kod/#scan-tips">skanningstipsen</a>.</li>
 </ul>
 <p>För allt annat kan du <a href="/sv/hjalp-skanna-qr-kod/#issues">ställa en fråga eller rapportera ett

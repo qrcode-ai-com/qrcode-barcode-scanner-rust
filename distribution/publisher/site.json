@@ -541,7 +541,7 @@
         },
         "report": {
           "src": "/assets/cs/report.webp",
-          "alt": "Rozšíření ukazuje vlevo fotku stolu na tržišti a vpravo pět nalezených kódů, každý s formátem a textem."
+          "alt": "Rozšíření ukazuje vlevo obrázek stolu na tržišti a vpravo pět nalezených kódů, každý s formátem a textem."
         },
         "scan_moved": {
           "src": "/assets/cs/moved.webp",
@@ -1278,7 +1278,7 @@
         },
         "report": {
           "src": "/assets/lt/report.webp",
-          "alt": "Plėtinys kairėje rodo turgaus stalo nuotrauką, o dešinėje penkis rastus kodus su kiekvieno formatu ir tekstu."
+          "alt": "Plėtinys kairėje rodo turgaus stalo vaizdą, o dešinėje penkis rastus kodus su kiekvieno formatu ir tekstu."
         },
         "scan_moved": {
           "src": "/assets/lt/moved.webp",
@@ -1479,7 +1479,7 @@
         },
         "report": {
           "src": "/assets/nl/report.webp",
-          "alt": "De extensie toont links een foto van een markttafel en rechts de vijf gevonden codes, elk met formaat en tekst."
+          "alt": "De extensie toont links een afbeelding van een markttafel en rechts de vijf gevonden codes, elk met formaat en tekst."
         },
         "scan_moved": {
           "src": "/assets/nl/moved.webp",
@@ -1681,7 +1681,7 @@
         },
         "report": {
           "src": "/assets/pl/report.webp",
-          "alt": "Rozszerzenie pokazuje po lewej zdjęcie stołu na targu, a po prawej pięć znalezionych kodów, każdy z formatem i tekstem."
+          "alt": "Rozszerzenie pokazuje po lewej obraz stołu na targu, a po prawej pięć znalezionych kodów, każdy z formatem i tekstem."
         },
         "scan_moved": {
           "src": "/assets/pl/moved.webp",
@@ -2041,7 +2041,7 @@
         },
         "report": {
           "src": "/assets/sk/report.webp",
-          "alt": "Rozšírenie ukazuje vľavo fotku stola na trhovisku a vpravo päť nájdených kódov, každý s formátom a textom."
+          "alt": "Rozšírenie ukazuje vľavo obrázok stola na trhovisku a vpravo päť nájdených kódov, každý s formátom a textom."
         },
         "scan_moved": {
           "src": "/assets/sk/moved.webp",
@@ -2442,7 +2442,7 @@
         },
         "report": {
           "src": "/assets/sv/report.webp",
-          "alt": "Tillägget visar ett foto av ett marknadsbord till vänster och de fem hittade koderna till höger, var och en med format och text."
+          "alt": "Tillägget visar en bild av ett marknadsbord till vänster och de fem hittade koderna till höger, var och en med format och text."
         },
         "scan_moved": {
           "src": "/assets/sv/moved.webp",
@@ -2843,7 +2843,7 @@
         },
         "report": {
           "src": "/assets/bg/report.webp",
-          "alt": "Разширението показва вляво снимка на пазарна маса, а вдясно петте намерени кода, всеки с формата и текста си."
+          "alt": "Разширението показва вляво изображение на пазарна маса, а вдясно петте намерени кода, всеки с формата и текста си."
         },
         "scan_moved": {
           "src": "/assets/bg/moved.webp",
@@ -2943,7 +2943,7 @@
         },
         "report": {
           "src": "/assets/ru/report.webp",
-          "alt": "Расширение показывает слева фото рыночного прилавка, а справа пять найденных кодов, каждый с форматом и текстом."
+          "alt": "Расширение показывает слева изображение рыночного прилавка, а справа пять найденных кодов, каждый с форматом и текстом."
         },
         "scan_moved": {
           "src": "/assets/ru/moved.webp",
@@ -4596,7 +4596,7 @@
       "lang": "pl",
       "nav": "Instalacja",
       "title": "Instalacja skanera QR i kodów kreskowych",
-      "description": "Zainstaluj skaner QR i kodów kreskowych jednym poleceniem: Homebrew, Scoop, Docker, pip, npm lub Cargo. Potem sprawdź go od razu na zdjęciu paczki."
+      "description": "Zainstaluj skaner QR i kodów kreskowych jednym poleceniem: Homebrew, Scoop, Docker, pip, npm lub Cargo. Potem sprawdź go od razu na obrazie paczki."
     },
     {
       "source": "pages/nl/install.html",
@@ -4606,7 +4606,7 @@
       "lang": "nl",
       "nav": "Installeren",
       "title": "QR-code scanner en barcode scanner installeren",
-      "description": "Installeer de open source QR-code scanner en barcode scanner met één opdracht: Homebrew, Scoop, Docker, pip, npm of Cargo. Test hem daarna op een foto."
+      "description": "Installeer de open source QR-code scanner en barcode scanner met één opdracht: Homebrew, Scoop, Docker, pip, npm of Cargo. Test hem daarna op een afbeelding."
     },
     {
       "source": "pages/ar/install.html",
@@ -4646,7 +4646,7 @@
       "lang": "sv",
       "nav": "Installera",
       "title": "Installera QR-kodsläsare och streckkodsläsare",
-      "description": "Installera en QR-kodsläsare och streckkodsläsare med öppen källkod med ett enda kommando: Homebrew, Scoop, Docker, pip, npm eller Cargo. Testa på ett foto."
+      "description": "Installera en QR-kodsläsare och streckkodsläsare med öppen källkod med ett enda kommando: Homebrew, Scoop, Docker, pip, npm eller Cargo. Testa på en bild."
     },
     {
       "source": "pages/ru/install.html",
@@ -4656,7 +4656,7 @@
       "lang": "ru",
       "nav": "Установка",
       "title": "Установить сканер QR-кода и штрихкода",
-      "description": "Установите сканер QR-кода и штрихкода одной командой: Homebrew, Scoop, Docker, pip, npm или Cargo. Потом сразу проверьте его на фотографии посылки."
+      "description": "Установите сканер QR-кода и штрихкода одной командой: Homebrew, Scoop, Docker, pip, npm или Cargo. Потом сразу проверьте его на изображении посылки."
     },
     {
       "source": "pages/zh-cn/install.html",
@@ -4726,7 +4726,7 @@
       "lang": "cs",
       "nav": "Instalace",
       "title": "Instalace čtečky QR kódů a čárových kódů",
-      "description": "Nainstalujte čtečku QR kódů a čárových kódů jedním příkazem: Homebrew, Scoop, Docker, pip, npm nebo Cargo. Potom ji hned vyzkoušejte na fotce balíku."
+      "description": "Nainstalujte čtečku QR kódů a čárových kódů jedním příkazem: Homebrew, Scoop, Docker, pip, npm nebo Cargo. Potom ji hned vyzkoušejte na obrázku balíku."
     },
     {
       "source": "pages/hi/install.html",
@@ -4776,7 +4776,7 @@
       "lang": "bg",
       "nav": "Инсталиране",
       "title": "Инсталиране на баркод четец и QR четец",
-      "description": "Инсталирайте баркод четец и QR четец с една команда: Homebrew, Scoop, Docker, pip, npm или Cargo. После го пробвайте със снимка на пратка с два кода."
+      "description": "Инсталирайте баркод четец и QR четец с една команда: Homebrew, Scoop, Docker, pip, npm или Cargo. После го пробвайте с изображение на пратка с два кода."
     },
     {
       "source": "pages/ms/install.html",
@@ -4796,7 +4796,7 @@
       "lang": "lt",
       "nav": "Diegimas",
       "title": "Įdiekite QR kodo ir barkodų skaitytuvą",
-      "description": "Įdiekite QR kodo ir barkodų skaitytuvą viena komanda: Homebrew, Scoop, Docker, pip, npm arba Cargo. Tada išbandykite su siuntos nuotrauka, kurioje du kodai."
+      "description": "Įdiekite QR kodo ir barkodų skaitytuvą viena komanda: Homebrew, Scoop, Docker, pip, npm arba Cargo. Tada išbandykite su siuntos vaizdu, kuriame du kodai."
     },
     {
       "source": "pages/sk/install.html",
@@ -4806,7 +4806,7 @@
       "lang": "sk",
       "nav": "Inštalácia",
       "title": "Inštalácia čítačky čiarových kódov a QR kódov",
-      "description": "Nainštalujte si čítačku čiarových kódov a QR kódov jedným príkazom: Homebrew, Scoop, Docker, pip, npm alebo Cargo. Potom ju vyskúšajte na fotke balíka."
+      "description": "Nainštalujte si čítačku čiarových kódov a QR kódov jedným príkazom: Homebrew, Scoop, Docker, pip, npm alebo Cargo. Potom ju vyskúšajte na obrázku balíka."
     },
     {
       "source": "pages/sl/install.html",
@@ -5049,7 +5049,7 @@
       "lang": "pl",
       "nav": "Poradnik Canva",
       "title": "Jak zeskanować kod QR i kreskowy w Canvie",
-      "description": "Jak zeskanować kod QR i kod kreskowy z obrazu w projekcie Canvy, a potem porównać odczytany tekst z właściwym numerem produktu. Ze zdjęciem do ćwiczenia.",
+      "description": "Jak zeskanować kod QR i kod kreskowy z obrazu w projekcie Canvy, a potem porównać odczytany tekst z właściwym numerem produktu. Z obrazem do ćwiczenia.",
       "poster": "/assets/canva-guide-pl.jpg",
       "poster_alt": "Fioletowa paczka widziana z góry, wśród śliwek i miodu. Na etykiecie jest ciemnozielony kod QR i kod kreskowy STOCK-4827."
     },
@@ -5061,7 +5061,7 @@
       "lang": "nl",
       "nav": "Canva-handleiding",
       "title": "Een QR-code en barcode scannen in Canva",
-      "description": "Zo kun je een QR-code en een barcode scannen in een afbeelding van je Canva-ontwerp en de tekst vergelijken met het juiste artikelnummer. Met voorbeeldfoto.",
+      "description": "Zo kun je een QR-code en een barcode scannen in een afbeelding van je Canva-ontwerp en de tekst vergelijken met het juiste artikelnummer. Met voorbeeld.",
       "poster": "/assets/canva-guide-nl.jpg",
       "poster_alt": "Een paars pakket van bovenaf gezien, tussen pruimen en honing. Op het etiket staan een donkerblauwe QR-code en de barcode STOCK-4827."
     },
@@ -5109,7 +5109,7 @@
       "lang": "sv",
       "nav": "Canva-guide",
       "title": "Så skannar du QR-kod och streckkod i Canva",
-      "description": "Så skannar du QR-kod och streckkod från en bild i din Canva-design och jämför texten med rätt artikelnummer. Med ett foto av ett paket att öva på själv.",
+      "description": "Så skannar du QR-kod och streckkod från en bild i din Canva-design och jämför texten med rätt artikelnummer. Med en bild av ett paket att öva på själv.",
       "poster": "/assets/canva-guide-sv.jpg",
       "poster_alt": "Ett violett paket sett uppifrån, bland plommon och honung. På etiketten finns en mörkt vinröd QR-kod och streckkoden STOCK-4827."
     },
@@ -5121,7 +5121,7 @@
       "lang": "ru",
       "nav": "Гид по Canva",
       "title": "Как сканировать QR-код и штрихкод в Canva",
-      "description": "Как сканировать QR-код и штрихкод с изображения в макете Canva и сравнить прочитанный текст с нужным артикулом. Есть фотография посылки для тренировки.",
+      "description": "Как сканировать QR-код и штрихкод с изображения в макете Canva и сравнить прочитанный текст с нужным артикулом. Есть изображение посылки для тренировки.",
       "poster": "/assets/canva-guide-ru.jpg",
       "poster_alt": "Фиолетовая посылка, вид сверху, среди слив и мёда. На этикетке тёмный QR-код на голубом фоне и штрихкод STOCK-4827."
     },
@@ -5205,7 +5205,7 @@
       "lang": "cs",
       "nav": "Návod pro Canvu",
       "title": "Jak načíst QR kód a čárový kód v Canvě",
-      "description": "Jak načíst QR kód a čárový kód z obrázku ve vašem návrhu v Canvě a porovnat text se správným číslem položky. S fotkou balíku, na které si to vyzkoušíte.",
+      "description": "Jak načíst QR kód a čárový kód z obrázku ve vašem návrhu v Canvě a porovnat text se správným číslem položky. S obrázkem balíku, na kterém si to vyzkoušíte.",
       "poster": "/assets/canva-guide-cs.jpg",
       "poster_alt": "Levandulově modrý balík při pohledu shora, mezi meruňkami a levandulí. Na štítku je tmavě fialový QR kód a čárový kód STOCK-4827."
     },
@@ -5265,7 +5265,7 @@
       "lang": "bg",
       "nav": "За Canva",
       "title": "Сканиране на QR код и баркод в дизайн на Canva",
-      "description": "Сканиране на QR код и баркод от изображение във вашия дизайн в Canva и сравняване на текста с правилния артикулен номер. Със снимка на пратка за упражнение.",
+      "description": "Сканиране на QR код и баркод от изображение във вашия дизайн в Canva и сравняване на текста с правилния артикулен номер. С изображение на пратка за упражнение.",
       "poster": "/assets/canva-guide-bg.jpg",
       "poster_alt": "Жълта пратка, гледана отгоре, сред орехи, мед и слънчогледови семки. На етикета има тъмнолилав QR код и баркод STOCK-4827."
     },
@@ -5289,7 +5289,7 @@
       "lang": "lt",
       "nav": "„Canva“ vadovas",
       "title": "Kaip nuskaityti QR kodą programoje Canva",
-      "description": "Kaip nuskaityti QR kodą ir brūkšninį kodą iš vaizdo jūsų „Canva“ dizaine ir palyginti tekstą su teisingu prekės numeriu. Su siuntos nuotrauka pasipraktikuoti.",
+      "description": "Kaip nuskaityti QR kodą ir brūkšninį kodą iš vaizdo jūsų „Canva“ dizaine ir palyginti tekstą su teisingu prekės numeriu. Su siuntos vaizdu pasipraktikuoti.",
       "poster": "/assets/canva-guide-lt.jpg",
       "poster_alt": "Violetinė siunta iš viršaus tarp slyvų ir medaus. Ant etiketės yra tamsiai rudas QR kodas ir brūkšninis kodas STOCK-4827."
     },
@@ -5301,7 +5301,7 @@
       "lang": "sk",
       "nav": "Návod pre Canvu",
       "title": "Ako načítať QR kód a čiarový kód v Canve",
-      "description": "Ako načítať QR kód a čiarový kód z obrázka vo vašom návrhu v Canve a porovnať text so správnym číslom položky. S fotkou balíka, na ktorej si to vyskúšate.",
+      "description": "Ako načítať QR kód a čiarový kód z obrázka vo vašom návrhu v Canve a porovnať text so správnym číslom položky. S obrázkom balíka, na ktorom si to vyskúšate.",
       "poster": "/assets/canva-guide-sk.jpg",
       "poster_alt": "Levanduľovomodrý balík pri pohľade zhora, medzi marhuľami a levanduľou. Na štítku je tmavozelený QR kód a čiarový kód STOCK-4827."
     },
@@ -5763,7 +5763,7 @@
       "group": "scan",
       "lang": "pl",
       "title": "Kod QR nie działa? 8 przyczyn i rozwiązań",
-      "description": "Kod QR nie działa albo telefon go nie skanuje? Cztery próby wskażą przyczynę, a osiem porad ze zdjęciami pomoże ją usunąć. Także dla kodów kreskowych."
+      "description": "Kod QR nie działa albo telefon go nie skanuje? Cztery próby wskażą przyczynę, a osiem porad z obrazami pomoże ją usunąć. Także dla kodów kreskowych."
     },
     {
       "source": "pages/pl/photo.html",
@@ -5791,7 +5791,7 @@
       "group": "scan",
       "lang": "nl",
       "title": "QR-code werkt niet? 8 oorzaken en oplossingen",
-      "description": "Je QR-code werkt niet of je telefoon leest niets? Met vier tests vind je de oorzaak, en acht oplossingen met foto’s tonen wat je kunt doen. Ook voor barcodes."
+      "description": "Je QR-code werkt niet of je telefoon leest niets? Met vier tests vind je de oorzaak, en acht oplossingen in beeld tonen wat je kunt doen. Ook voor barcodes."
     },
     {
       "source": "pages/nl/photo.html",
@@ -5903,7 +5903,7 @@
       "group": "scan",
       "lang": "sv",
       "title": "Kan inte skanna QR-kod? 8 orsaker och lösningar",
-      "description": "Kan du inte skanna en QR-kod, eller läser mobilen ingenting? Fyra tester hittar orsaken, sedan hjälper åtta lösningar med foton. Även för streckkoder."
+      "description": "Kan du inte skanna en QR-kod, eller läser mobilen ingenting? Fyra tester hittar orsaken, sedan hjälper åtta lösningar med bilder. Även för streckkoder."
     },
     {
       "source": "pages/sv/photo.html",
@@ -5931,7 +5931,7 @@
       "group": "scan",
       "lang": "ru",
       "title": "Не сканируется QR-код? 8 причин и что делать",
-      "description": "Не сканируется QR-код или телефон его не видит? Четыре проверки покажут причину, а восемь решений с фотографиями подскажут, что делать. И для штрихкодов."
+      "description": "Не сканируется QR-код или телефон его не видит? Четыре проверки покажут причину, а восемь решений с изображениями подскажут, что делать. И для штрихкодов."
     },
     {
       "source": "pages/ru/photo.html",
@@ -6127,7 +6127,7 @@
       "group": "scan",
       "lang": "cs",
       "title": "QR kód nefunguje? 8 příčin a jak je odstranit",
-      "description": "QR kód nefunguje nebo ho telefon nenaskenuje? Čtyři zkoušky ukážou, v čem je problém, a osm rad s fotkami ho pomůže vyřešit. Platí i pro čárové kódy."
+      "description": "QR kód nefunguje nebo ho telefon nenaskenuje? Čtyři zkoušky ukážou, v čem je problém, a osm rad s obrázky ho pomůže vyřešit. Platí i pro čárové kódy."
     },
     {
       "source": "pages/cs/photo.html",
@@ -6267,7 +6267,7 @@
       "group": "scan",
       "lang": "bg",
       "title": "QR кодът не работи? 8 причини и решения",
-      "description": "QR кодът не работи или телефонът не го сканира? Четири проби показват къде е проблемът, а осем съвета със снимки помагат да го решите. И за баркодове."
+      "description": "QR кодът не работи или телефонът не го сканира? Четири проби показват къде е проблемът, а осем съвета с изображения помагат да го решите. И за баркодове."
     },
     {
       "source": "pages/bg/photo.html",
@@ -6323,7 +6323,7 @@
       "group": "scan",
       "lang": "lt",
       "title": "QR kodas neveikia? 8 priežastys ir sprendimai",
-      "description": "QR kodas neveikia arba telefonas jo nenuskaito? Keturi bandymai parodys priežastį, o aštuoni patarimai su nuotraukomis padės. Tinka ir brūkšniniams kodams."
+      "description": "QR kodas neveikia arba telefonas jo nenuskaito? Keturi bandymai parodys priežastį, o aštuoni patarimai su vaizdais padės. Tinka ir brūkšniniams kodams."
     },
     {
       "source": "pages/lt/photo.html",
@@ -6351,7 +6351,7 @@
       "group": "scan",
       "lang": "sk",
       "title": "QR kód nefunguje? 8 príčin a ako ich odstrániť",
-      "description": "QR kód nefunguje alebo ho telefón nenaskenuje? Štyri skúšky ukážu, kde je problém, a osem rád s fotkami ho pomôže vyriešiť. Platí to aj pre čiarové kódy."
+      "description": "QR kód nefunguje alebo ho telefón nenaskenuje? Štyri skúšky ukážu, kde je problém, a osem rád s obrázkami ho pomôže vyriešiť. Platí to aj pre čiarové kódy."
     },
     {
       "source": "pages/sk/photo.html",
