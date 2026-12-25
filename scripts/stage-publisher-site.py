@@ -22,7 +22,8 @@ at REV, read from git and never from the working tree:
     does the address of the original ({{market.original}}). Another photograph is another entry there;
   - the page GitHub Pages shows for an unknown address (404.html, not indexed), the icons,
     robots.txt, and sitemap.xml with the site's pages, their translations and the demo,
-    and the pages of site.json's `beside`, which other repositories serve under this origin;
+    and the pages of site.json's `beside`, which other repositories serve under this origin.
+    sitemap.txt holds the same addresses alone;
   - the file that proves the site to Google Search Console, named by `search_console` in site.json,
     with the one line Google asks for. It is not a page: no page rule reads it, and the sitemap
     leaves it out;
@@ -603,6 +604,12 @@ def sitemap(config):
     return "\n".join(lines)
 
 
+def addresses(listed):
+    """The addresses of the sitemap LISTED, one on each line: the plain form of the same list, which a
+    search engine reads without its translations. The pages name those themselves."""
+    return "".join(f"{html.unescape(url)}\n" for url in re.findall(r"<loc>([^<]+)</loc>", listed))
+
+
 class Page(html.parser.HTMLParser):
     """The tags, ids, links and stylesheets of one page, and what breaks the site's rules."""
 
@@ -1007,8 +1014,11 @@ def staged(revision, archive, root=ROOT):
     missing = config["not_found"]
     files["404.html"] = layout(config, missing, source[missing["source"]].decode()).encode()
     files["favicon.ico"] = source["assets/favicon.ico"]
-    files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n".encode()
-    files["sitemap.xml"] = sitemap(config).encode()
+    files["robots.txt"] = ("User-agent: *\nAllow: /\n\n"
+                           f"Sitemap: {ORIGIN}/sitemap.xml\nSitemap: {ORIGIN}/sitemap.txt\n").encode()
+    listed = sitemap(config)
+    files["sitemap.xml"] = listed.encode()
+    files["sitemap.txt"] = addresses(listed).encode()
     proof, line = search_console(config)
     files[proof] = line
     key_file, key = index_now(config)
@@ -1178,8 +1188,11 @@ def self_test(archive):
             listed = re.findall(r"<loc>([^<]+)</loc>", (good / "sitemap.xml").read_text())
             if listed != [ORIGIN + page["url"] for page in config["pages"]] + demos(config) + config.get("beside", []):
                 failures.append("the sitemap does not list the site's pages, the demo and the pages beside it")
-            if f"Sitemap: {ORIGIN}/sitemap.xml" not in (good / "robots.txt").read_text():
-                failures.append("robots.txt does not name the sitemap")
+            if (good / "sitemap.txt").read_text().splitlines() != listed:
+                failures.append("the plain sitemap does not hold the addresses of the other one")
+            robots = (good / "robots.txt").read_text().splitlines()
+            if not {f"Sitemap: {ORIGIN}/sitemap.{form}" for form in ("xml", "txt")} <= set(robots):
+                failures.append("robots.txt does not name both sitemaps")
             refused("a second stage into the same directory", lambda: stage("HEAD", archive, good), "is not empty")
 
             def copy(name):
