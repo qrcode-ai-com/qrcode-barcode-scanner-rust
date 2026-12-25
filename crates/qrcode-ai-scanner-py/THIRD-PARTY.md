@@ -1,8 +1,9 @@
 # Third-party source notices
 
-First-party scanner source is licensed under MIT. Two isolated parts of its rxing
-adapter derive from rxing 0.9.3 (`rxing-core/rxing`), a Rust port of ZXing, and
-retain their original Apache-2.0 copyright and license notices. The Apache
+First-party scanner source is licensed under MIT. Three isolated parts of its rxing
+adapter derive from rxing (`rxing-core/rxing`), a Rust port of ZXing, two of
+them from version 0.9.3 and the third from its fork at 0.10.1, and retain
+their original Apache-2.0 copyright and license notices. The Apache
 license is included as `LICENSE-APACHE-2.0`. The search for QR Code grids
 derives from rqrr, a Rust port of quirc, and retains their MIT and ISC notices
 ([QR Code grid search](#qr-code-grid-search)). The GS1 validator uses Apache-2.0
@@ -124,6 +125,23 @@ PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
+
+## Linear row loop
+
+`src/engine/linear_rows.rs` derives from the row loop of
+`src/oned/one_d_reader.rs` and from the quarter turn that rxing's derive
+macro adds to it (`rxing-one-d-proc-derive`), as published in
+`qrcode-ai-rxing` 0.10.1. The readers of each row stay the dependency's.
+Two local modifications are documented at the top of the file:
+
+1. a read the caller refuses does not end the loop, up to a count of them:
+   the same row is read again without that format, then the next rows are,
+   so a false read does not hide the symbol another row reads;
+2. a Codabar or a Telepen read says where its bars start and end on the row,
+   which upstream counts from the row's first light pixel.
+
+Remove this local copy when an upstream release takes the caller's word on
+each row's read and measures those two symbologies.
 
 ## GS1 Barcode Syntax Dictionary
 
