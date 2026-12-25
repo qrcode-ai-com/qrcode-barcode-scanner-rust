@@ -104,7 +104,9 @@ a large one needs `fast` or `full`.
   pixels
   looked at for each pixel of the image while three finder patterns are
   tried together, where each grid they give also counts for its settling
-  and its reading, both ways round; counted and not timed, so the same
+  and its reading, both ways round, and up to 72 of what is left of them
+  for following the modules of the grids that do not read, 07-pipeline.md
+  property 6; counted and not timed, so the same
   image gives an unbounded scan the same grids on every machine; past it the
   grids found so
   far are kept and the other engine reads the same image: a sheet of 361

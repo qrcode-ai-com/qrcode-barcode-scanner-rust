@@ -1,0 +1,836 @@
+//! Where the modules of a QR Code lie on a surface that is not flat: a
+//! bottle, a bag, a shirt.
+//!
+//! One perspective puts every module of a flat code at its place, and those
+//! of a bent one on their neighbors. Here a module is put beside the ones
+//! already placed, from the three finder patterns outward, then pulled to
+//! where the edges around it lie on the lines between modules: the module
+//! whose edges agree best goes first, so that a stain or a logo is walked
+//! around and not through. Nothing is assumed of the shape of the surface
+//! but that it is smooth over a few modules.
+//!
+//! Only edges are looked at, never what the modules say: the walk ends on
+//! one grid, right or wrong, and does not choose among many the one that
+//! reads.
+//!
+//! What it looks at is counted with the rest of the search
+//! ([`Work`]) and ends with it. Additions, products, divisions and square
+//! roots alone: the same image gives the same places on every machine.
+
+use std::collections::BinaryHeap;
+
+use super::qr_grids::{Bitmap, Point, WORK_A_POINT, Work};
+
+/// How far around the middle of a module its edges are looked at, in
+/// modules: the lines of the module itself and those of the next ones.
+const REACH: f64 = 2.3;
+
+/// How many places along the side of a module its edges are looked at, at
+/// the least: the sides of a large module are lines of many pixels, and say
+/// no more than a few of them do.
+const A_SIDE: f64 = 4.0;
+
+/// How many times a module is pulled to its edges.
+const PULLS: usize = 2;
+
+/// What keeps a module where its neighbors put it, in edges: for its place,
+/// and for the way to the next modules, which few edges say little about.
+const STAY: [f64; 3] = [0.3, 6.0, 6.0];
+
+/// A place in the image, in pixels, or the way from one to another.
+type At = (f64, f64);
+
+/// The middle of a module, and the way to the next one along a row of
+/// modules and down a column.
+#[derive(Debug, Clone, Copy, Default)]
+struct Module {
+    middle: At,
+    along: At,
+    down: At,
+    /// How well the edges around it lie on its lines, from 0 to 1.
+    sure: f64,
+}
+
+impl Module {
+    /// The place `u` modules along and `v` modules down from its middle.
+    fn at(&self, u: f64, v: f64) -> At {
+        let on = |middle, along, down| middle + along * u + down * v;
+        (
+            on(self.middle.0, self.along.0, self.down.0),
+            on(self.middle.1, self.along.1, self.down.1),
+        )
+    }
+
+    /// The module seen from other ways: `of` says where its next module along
+    /// and its next one down are, in the present ways.
+    fn seen(&self, middle: At, of: [[f64; 2]; 2]) -> Self {
+        let way = |u: f64, v: f64| {
+            (
+                self.along.0 * u + self.down.0 * v,
+                self.along.1 * u + self.down.1 * v,
+            )
+        };
+        Self {
+            middle,
+            along: way(of[0][0], of[1][0]),
+            down: way(of[0][1], of[1][1]),
+            sure: self.sure,
+        }
+    }
+}
+
+/// The inverse of a two by two table, `None` when it folds the plane.
+fn inverse([[a, b], [c, d]]: [[f64; 2]; 2], least: f64) -> Option<[[f64; 2]; 2]> {
+    let det = a * d - b * c;
+    (det.abs() > least).then(|| [[d / det, -b / det], [-c / det, a / det]])
+}
+
+/// Where a dark and a light pixel touch, and the way from the light side to
+/// the dark one.
+#[derive(Clone, Copy)]
+struct Edge {
+    /// Twice its place along the row: odd on the left side of a pixel, even
+    /// on its upper side.
+    twice: u16,
+    toward: (i8, i8),
+}
+
+/// The edges of a part of an image, row after row.
+struct Edges {
+    left: usize,
+    top: usize,
+    /// Where the edges of each row start, and where the last ones end.
+    rows: Vec<u32>,
+    list: Vec<Edge>,
+}
+
+impl Edges {
+    /// The edges between `from` and `to`, along one row and one column of
+    /// pixels in `every`. `None` when their places do not fit the numbers
+    /// they are kept in.
+    #[expect(
+        clippy::cast_possible_truncation,
+        reason = "the size of the part is checked first, and a slope is 8 at most"
+    )]
+    fn of(
+        image: Bitmap<'_>,
+        from: (usize, usize),
+        to: (usize, usize),
+        every: usize,
+    ) -> Option<Self> {
+        let (width, height) = (to.0.checked_sub(from.0)?, to.1.checked_sub(from.1)?);
+        u16::try_from(width.checked_mul(2)?).ok()?;
+        u32::try_from(width.checked_mul(height)?.checked_mul(2)?).ok()?;
+        let dark = |x: usize, y: usize| i8::from(image.dark(x, y));
+        // how the light changes around a pixel, by Sobel's weights
+        let slope = |x: usize, y: usize| {
+            let (left, up) = (x.saturating_sub(1), y.saturating_sub(1));
+            let corners = [
+                dark(left, up),
+                dark(x + 1, up),
+                dark(left, y + 1),
+                dark(x + 1, y + 1),
+            ];
+            (
+                corners[1] + corners[3] - corners[0] - corners[2]
+                    + 2 * (dark(x + 1, y) - dark(left, y)),
+                corners[2] + corners[3] - corners[0] - corners[1]
+                    + 2 * (dark(x, y + 1) - dark(x, up)),
+            )
+        };
+        let both = |one: (i8, i8), other: (i8, i8)| (one.0 + other.0, one.1 + other.1);
+        let mut edges = Self {
+            left: from.0,
+            top: from.1,
+            rows: Vec::with_capacity(height + 1),
+            list: Vec::new(),
+        };
+        for y in from.1..to.1 {
+            edges.rows.push(edges.list.len() as u32);
+            let along = (y - from.1).is_multiple_of(every);
+            for x in (from.0..to.0).step_by(if along { 1 } else { every }) {
+                let here = image.dark(x, y);
+                let twice = 2 * (x - from.0) as u16;
+                if along && x > from.0 && image.dark(x - 1, y) != here {
+                    let toward = both(slope(x, y), slope(x - 1, y));
+                    edges.list.push(Edge {
+                        twice: twice - 1,
+                        toward,
+                    });
+                }
+                let down = (x - from.0).is_multiple_of(every);
+                if down && y > from.1 && image.dark(x, y - 1) != here {
+                    let toward = both(slope(x, y), slope(x, y - 1));
+                    edges.list.push(Edge { twice, toward });
+                }
+            }
+        }
+        edges.rows.push(edges.list.len() as u32);
+        Some(edges)
+    }
+
+    /// Shows `each` the edges from one corner of a box to the other, with the
+    /// way they face, and gives how many were looked at.
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        clippy::cast_precision_loss,
+        reason = "the box is cut to the part of the image the edges are of"
+    )]
+    fn between(&self, from: At, to: At, mut each: impl FnMut(At, At)) -> u64 {
+        let (left, top) = (self.left as f64, self.top as f64);
+        let rows = (from.1 - top).max(0.0) as usize
+            ..((to.1 - top).max(0.0) as usize + 1).min(self.rows.len() - 1);
+        let first = (2.0 * (from.0 - left)).clamp(0.0, f64::from(u16::MAX)) as u16;
+        let last = (2.0 * (to.0 - left)).clamp(0.0, f64::from(u16::MAX)) as u16;
+        let mut looked = 0;
+        for row in rows {
+            let of_row = &self.list[self.rows[row] as usize..self.rows[row + 1] as usize];
+            let start = of_row.partition_point(|edge| edge.twice < first);
+            let within = of_row[start..].iter().take_while(|edge| edge.twice <= last);
+            looked += 1;
+            for edge in within {
+                looked += 1;
+                let up = if edge.twice % 2 == 0 { 0.5 } else { 0.0 };
+                each(
+                    (left + f64::from(edge.twice) / 2.0, top + row as f64 - up),
+                    (f64::from(edge.toward.0), f64::from(edge.toward.1)),
+                );
+            }
+        }
+        looked
+    }
+}
+
+/// What the edges on the lines of one way say of a module: the plane that
+/// lies best on how far each is from its line, by least squares.
+#[derive(Default)]
+struct Plane {
+    /// The products of (1, u, v) with itself, above the diagonal, and with
+    /// the distances.
+    products: [f64; 6],
+    off: [f64; 3],
+}
+
+impl Plane {
+    fn add(&mut self, weight: f64, (u, v): At, off: f64) {
+        let terms = [1.0, u, v, u * u, u * v, v * v];
+        for (sum, term) in self.products.iter_mut().zip(terms) {
+            *sum += weight * term;
+        }
+        for (sum, term) in self.off.iter_mut().zip([1.0, u, v]) {
+            *sum += weight * term * off;
+        }
+    }
+
+    /// The plane at (0, 0), and its slope along `u` and `v`.
+    #[expect(clippy::many_single_char_names, reason = "the names of a table")]
+    fn solved(&self) -> [f64; 3] {
+        let [a, b, c, d, e, f] = self.products;
+        let (a, d, f) = (a + STAY[0], d + STAY[1], f + STAY[2]);
+        // a symmetric table, inverted by its minors: what is added to its
+        // diagonal keeps its determinant above zero
+        let minors = [
+            [d * f - e * e, c * e - b * f, b * e - c * d],
+            [c * e - b * f, a * f - c * c, b * c - a * e],
+            [b * e - c * d, b * c - a * e, a * d - b * b],
+        ];
+        let det = a * minors[0][0] + b * minors[0][1] + c * minors[0][2];
+        minors.map(|[p, q, r]| (p * self.off[0] + q * self.off[1] + r * self.off[2]) / det)
+    }
+}
+
+/// `module` pulled to where the edges around it lie on the lines between
+/// modules. `None` where its ways fold on each other.
+fn pulled(edges: &Edges, mut module: Module, work: &mut Work<'_>) -> Option<Module> {
+    for _ in 0..PULLS {
+        let Module {
+            middle,
+            along,
+            down,
+            ..
+        } = module;
+        let back = inverse([[along.0, down.0], [along.1, down.1]], 0.3)?;
+        let wide = REACH * (along.0.abs() + down.0.abs());
+        let high = REACH * (along.1.abs() + down.1.abs());
+        let mut planes = [Plane::default(), Plane::default()];
+        let (mut agree, mut all) = (0.0, 0.0);
+        let looked = edges.between(
+            (middle.0 - wide, middle.1 - high),
+            (middle.0 + wide, middle.1 + high),
+            |at, toward| {
+                let (x, y) = (at.0 - middle.0, at.1 - middle.1);
+                let (u, v) = (
+                    back[0][0] * x + back[0][1] * y,
+                    back[1][0] * x + back[1][1] * y,
+                );
+                let near = |way: f64| 1.0 - (way / REACH) * (way / REACH);
+                let near = near(u).max(0.0) * near(v).max(0.0);
+                if near <= 0.0 {
+                    return;
+                }
+                // an edge lies on a line of the way it faces
+                let faces = |way: At| (toward.0 * way.0 + toward.1 * way.1).abs();
+                let (plane, on) = if faces(along) > faces(down) {
+                    (0, u)
+                } else {
+                    (1, v)
+                };
+                let off = on - 0.5 - (on - 0.5).round();
+                let like = 1.0 - 4.0 * off * off;
+                let weight = near * like * like;
+                planes[plane].add(weight, (u, v), off);
+                agree += weight;
+                all += near;
+            },
+        );
+        work.add(WORK_A_POINT * looked);
+        let [u, v] = planes.map(|plane| plane.solved());
+        // what the lines say of a place: (u, v) less how far off it is
+        let ways = inverse([[1.0 - u[1], -u[2]], [-v[1], 1.0 - v[2]]], 0.2)?;
+        let middle = module.at(
+            ways[0][0] * u[0] + ways[0][1] * v[0],
+            ways[1][0] * u[0] + ways[1][1] * v[0],
+        );
+        module = module.seen(middle, ways);
+        module.sure = agree / (all + 2.0);
+    }
+    Some(module)
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Test-only: the grids followed on this thread.
+    static FOLLOWED: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// Every module of a grid, each at its own place in the image.
+pub(super) struct Surface {
+    size: usize,
+    modules: Vec<Module>,
+}
+
+impl Surface {
+    /// The grid of `size` modules a side whose finder patterns have their
+    /// `corners` there, clockwise from the grid's first one, and the patterns
+    /// from the first beside it to the one below. `None` when a module has no
+    /// place, or when the search has no work left.
+    pub(super) fn followed(
+        image: Bitmap<'_>,
+        corners: [[Point; 4]; 3],
+        size: usize,
+        work: &mut Work<'_>,
+    ) -> Option<Self> {
+        #[cfg(test)]
+        FOLLOWED.set(FOLLOWED.get() + 1);
+        let edges = around(image, &corners, work)?;
+        let mut walk = Walk {
+            size,
+            placed: vec![None; size * size],
+            next: BinaryHeap::new(),
+        };
+        let far = size - 4;
+        for (pattern, at) in corners.iter().zip([(3, 3), (far, 3), (3, far)]) {
+            walk.place(&edges, at, middle_of(pattern), work);
+        }
+        while let Some((_, at)) = walk.next.pop() {
+            if walk.placed[at].is_some() {
+                continue;
+            }
+            if work.is_past() {
+                return None;
+            }
+            let at = (at % size, at / size);
+            if let Some(module) = walk.beside(at) {
+                walk.place(&edges, at, module, work);
+            }
+        }
+        let modules = walk.placed.into_iter().collect::<Option<_>>()?;
+        Some(Self { size, modules })
+    }
+
+    /// The pixel in the middle of a module.
+    pub(super) fn middle(&self, row: usize, column: usize) -> Option<Point> {
+        pixel(self.modules.get(row * self.size + column)?.middle)
+    }
+
+    /// The corners of the grid as `Grid::bounds` has them.
+    pub(super) fn bounds(&self) -> Option<[Point; 4]> {
+        let last = self.size - 1;
+        let corner = |column: usize, row: usize, u: f64, v: f64| {
+            pixel(self.modules.get(row * self.size + column)?.at(u, v))
+        };
+        Some([
+            corner(0, 0, -0.5, -0.5)?,
+            corner(last, 0, 1.5, -0.5)?,
+            corner(last, last, 1.5, 1.5)?,
+            corner(0, last, -0.5, 1.5)?,
+        ])
+    }
+}
+
+/// The modules placed so far, and those beside them.
+struct Walk {
+    size: usize,
+    placed: Vec<Option<Module>>,
+    /// The next modules to place, by how sure the one that leads to each is.
+    next: BinaryHeap<(u32, usize)>,
+}
+
+impl Walk {
+    /// Puts the module at column and row `at` where its edges pull it.
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "how sure a module is goes from 0 to 1"
+    )]
+    fn place(&mut self, edges: &Edges, at: (usize, usize), module: Module, work: &mut Work<'_>) {
+        let Some(module) = pulled(edges, module, work) else {
+            return;
+        };
+        let size = self.size;
+        self.placed[at.1 * size + at.0] = Some(module);
+        let sure = (module.sure * 1024.0) as u32;
+        let beside = [
+            (at.0 > 0).then(|| (at.0 - 1, at.1)),
+            (at.0 + 1 < size).then(|| (at.0 + 1, at.1)),
+            (at.1 > 0).then(|| (at.0, at.1 - 1)),
+            (at.1 + 1 < size).then(|| (at.0, at.1 + 1)),
+        ];
+        for (column, row) in beside.into_iter().flatten() {
+            let at = row * size + column;
+            if self.placed[at].is_none() {
+                self.next.push((sure, at));
+            }
+        }
+    }
+
+    /// The module at column and row `at` where those placed around it lead,
+    /// the nearest and the surest ones most.
+    #[expect(clippy::cast_precision_loss, reason = "a grid of 177 modules at most")]
+    fn beside(&self, at: (usize, usize)) -> Option<Module> {
+        let mut sum = Module::default();
+        let mut weights = 0.0;
+        let within = |at: usize| at.saturating_sub(1)..(at + 2).min(self.size);
+        for row in within(at.1) {
+            for column in within(at.0) {
+                let Some(module) = &self.placed[row * self.size + column] else {
+                    continue;
+                };
+                let (u, v) = (at.0 as f64 - column as f64, at.1 as f64 - row as f64);
+                let weight = (module.sure + 0.02) / (u * u + v * v);
+                let add = |sum: &mut At, way: At| {
+                    sum.0 += weight * way.0;
+                    sum.1 += weight * way.1;
+                };
+                add(&mut sum.middle, module.at(u, v));
+                add(&mut sum.along, module.along);
+                add(&mut sum.down, module.down);
+                weights += weight;
+            }
+        }
+        let mean = |sum: At| (sum.0 / weights, sum.1 / weights);
+        (weights > 0.0).then(|| Module {
+            middle: mean(sum.middle),
+            along: mean(sum.along),
+            down: mean(sum.down),
+            sure: 0.0,
+        })
+    }
+}
+
+/// The middle module of a finder pattern, by its four corners.
+fn middle_of(corners: &[Point; 4]) -> Module {
+    let of = |weights: [f64; 4], over: f64| {
+        let sum = |part: fn(&Point) -> i32| {
+            let parts = corners.iter().zip(weights);
+            parts
+                .map(|(at, weight)| f64::from(part(at)) * weight)
+                .sum::<f64>()
+                / over
+        };
+        (sum(|at| at.x), sum(|at| at.y))
+    };
+    Module {
+        middle: of([1.0; 4], 4.0),
+        along: of([-1.0, 1.0, 1.0, -1.0], 14.0),
+        down: of([-1.0, -1.0, 1.0, 1.0], 14.0),
+        sure: 0.0,
+    }
+}
+
+/// The edges of the part of `image` where the grid of three finder patterns
+/// may lie: the box of their corners and of the fourth, a quarter wider.
+fn around(image: Bitmap<'_>, corners: &[[Point; 4]; 3], work: &mut Work<'_>) -> Option<Edges> {
+    let [first, beside, below] = corners;
+    let fourth = Point {
+        x: beside[2]
+            .x
+            .checked_add(below[2].x)?
+            .checked_sub(first[2].x)?,
+        y: beside[2]
+            .y
+            .checked_add(below[2].y)?
+            .checked_sub(first[2].y)?,
+    };
+    let all = || corners.iter().flatten().chain([&fourth]);
+    let side = |of: fn(&Point) -> i32, length: usize| {
+        let (least, most) = (all().map(of).min()?, all().map(of).max()?);
+        let more = (most - least) / 4;
+        let held = |at: i32| usize::try_from(at.max(0)).ok().map(|at| at.min(length));
+        Some((held(least - more)?, held(most.checked_add(more)?)?))
+    };
+    let (left, right) = side(|at| at.x, image.width())?;
+    let (top, bottom) = side(|at| at.y, image.height())?;
+    // one row in `every` whole, and of the others one pixel in `every`
+    let every = apart(corners);
+    let area = right.checked_sub(left)? * bottom.checked_sub(top)?;
+    work.add((area / every * (2 * every - 1) / every) as u64);
+    if work.is_past() {
+        return None;
+    }
+    let edges = Edges::of(image, (left, top), (right, bottom), every)?;
+    work.add(WORK_A_POINT * edges.list.len() as u64);
+    Some(edges)
+}
+
+/// How far apart the rows and columns of pixels are that hold [`A_SIDE`]
+/// edges along each side of the smallest module of three finder patterns.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "a module is smaller than the image"
+)]
+fn apart(corners: &[[Point; 4]; 3]) -> usize {
+    let sides = corners.iter().map(middle_of).flat_map(|module| {
+        let length = |way: At| way.0.abs().max(way.1.abs());
+        [length(module.along), length(module.down)]
+    });
+    ((sides.fold(f64::MAX, f64::min) / A_SIDE) as usize).max(1)
+}
+
+/// The pixel at a place, `None` far out of any image.
+#[expect(clippy::cast_possible_truncation, reason = "checked to fit")]
+fn pixel(at: At) -> Option<Point> {
+    let fits = |v: f64| (-1e6..=1e6).contains(&v);
+    (fits(at.0) && fits(at.1)).then(|| Point {
+        x: at.0.round() as i32,
+        y: at.1.round() as i32,
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    #![allow(
+        clippy::unwrap_used,
+        clippy::cast_precision_loss,
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss
+    )]
+
+    use super::{At, Bitmap, FOLLOWED};
+    use crate::engine::qr_grid_engine::{self, Decision, decide};
+    use crate::engine::{Ends, qr_grids};
+    use crate::rescue::test_symbols;
+
+    /// A page seen as black and white pixels.
+    struct Page {
+        width: usize,
+        black: Vec<bool>,
+    }
+
+    /// The modules of a code, a side of them, and its text.
+    struct Code {
+        size: usize,
+        dark: Vec<bool>,
+        text: Vec<u8>,
+    }
+
+    fn code_of(version: i16, level: qrcode::EcLevel) -> Code {
+        let text = format!("bent, version {version}").into_bytes();
+        let version = qrcode::Version::Normal(version);
+        let code = qrcode::QrCode::with_version(&text, version, level).unwrap();
+        let dark = |&color: &qrcode::Color| color == qrcode::Color::Dark;
+        Code {
+            size: code.width(),
+            dark: code.to_colors().iter().map(dark).collect(),
+            text,
+        }
+    }
+
+    /// The code on a page of `width` pixels a side: `at` says which place of
+    /// it, in modules, a pixel shows, from the middle of both.
+    fn page_of(code: &Code, width: usize, at: impl Fn(f64, f64) -> Option<At>) -> Page {
+        let half = (code.size as f64 / 2.0, width as f64 / 2.0);
+        let dark = |x: usize, y: usize| {
+            let (u, v) = at(x as f64 + 0.5 - half.1, y as f64 + 0.5 - half.1)?;
+            let held = |at: f64| {
+                let at = (at + half.0).floor();
+                (0.0..code.size as f64).contains(&at).then_some(at as usize)
+            };
+            code.dark.get(held(v)? * code.size + held(u)?).copied()
+        };
+        let black = (0..width * width)
+            .map(|pixel| dark(pixel % width, pixel / width).unwrap_or(false))
+            .collect();
+        Page { width, black }
+    }
+
+    /// A code around a bottle, `module` pixels a module where it faces the
+    /// eye. It covers `arc` radians of the bottle, and its rows go down on
+    /// both sides by `fall` of how far the surface goes away.
+    fn around_a_bottle(code: &Code, module: f64, arc: f64, fall: f64) -> Page {
+        let radius = code.size as f64 * module / arc;
+        let width = (code.size as f64 * module * 1.3) as usize;
+        page_of(code, width, |x, y| {
+            let away = 1.0 - (x / radius) * (x / radius);
+            (away > 0.0).then(|| {
+                let away = radius * (1.0 - away.sqrt());
+                (
+                    radius * (x / radius).asin() / module,
+                    (y - fall * away) / module,
+                )
+            })
+        })
+    }
+
+    /// A code on a cloth with waves of `high` modules, `waves` of them along
+    /// each side.
+    fn on_a_wave(code: &Code, module: f64, high: f64, waves: f64) -> Page {
+        let side = code.size as f64 * module;
+        page_of(code, (side * 1.3) as usize, |x, y| {
+            let wave = |at: f64| high * (at / side * waves * std::f64::consts::TAU).sin();
+            Some((x / module + wave(y), y / module + wave(x)))
+        })
+    }
+
+    /// The pictures of a code the tests below hold the reader to: how much of
+    /// the bottle it covers, how far its rows fall, or the waves it is on.
+    enum Bend {
+        Bottle { arc: f64, fall: f64 },
+        Wave { high: f64, waves: f64 },
+    }
+
+    impl Bend {
+        fn page(&self, code: &Code, module: f64) -> Page {
+            match *self {
+                Self::Bottle { arc, fall } => around_a_bottle(code, module, arc, fall),
+                Self::Wave { high, waves } => on_a_wave(code, module, high, waves),
+            }
+        }
+    }
+
+    /// Codes of versions 2, 5 and 10 around a bottle, seen from the front and
+    /// from above, and on a wave. No perspective lies on any of them.
+    fn bent() -> Vec<(i16, Bend)> {
+        let bottle = |arc, fall| Bend::Bottle { arc, fall };
+        let wave = |high, waves| Bend::Wave { high, waves };
+        vec![
+            (2, bottle(1.8, 0.0)),
+            (2, bottle(0.9, 0.4)),
+            (2, bottle(1.5, 0.4)),
+            (2, wave(0.9, 1.0)),
+            (2, wave(1.2, 1.0)),
+            (5, bottle(1.2, 0.0)),
+            (5, bottle(1.8, 0.0)),
+            (5, bottle(1.2, 0.4)),
+            (5, wave(0.6, 1.0)),
+            (5, wave(1.2, 1.0)),
+            (10, bottle(1.2, 0.0)),
+            (10, bottle(1.5, 0.0)),
+            (10, bottle(1.2, 0.4)),
+            (10, wave(0.6, 1.0)),
+        ]
+    }
+
+    /// Codes that lie flat, or as flat as one perspective allows.
+    fn flat() -> Vec<(i16, Bend)> {
+        let flat = || Bend::Wave {
+            high: 0.0,
+            waves: 1.0,
+        };
+        vec![(1, flat()), (2, flat()), (5, flat()), (10, flat())]
+    }
+
+    fn texts(page: &Page) -> Vec<Vec<u8>> {
+        let found = qr_grid_engine::read(Bitmap::new(page.width, &page.black)).found;
+        found.into_iter().map(|read| read.raw).collect()
+    }
+
+    /// The grid of the one code of a page as one perspective puts it, and the
+    /// same with its modules followed one by one.
+    fn grids(page: &Page) -> (qr_grids::Grid, Option<qr_grids::Grid>) {
+        let mut grids = Vec::new();
+        let image = Bitmap::new(page.width, &page.black);
+        qr_grids::find(image, Ends::NEVER, true, |grid| {
+            grids.push(grid.clone());
+            !grid.flat
+        });
+        let mut grids = grids.into_iter();
+        let (plain, followed) = (grids.next().unwrap(), grids.next());
+        assert!(plain.flat && grids.next().is_none());
+        (plain, followed)
+    }
+
+    fn reads(grid: &qr_grids::Grid) -> bool {
+        matches!(decide(&grid.modules), Decision::Read { .. })
+    }
+
+    /// The walk alone reads these: the grid of one perspective does not.
+    #[test]
+    fn a_bent_code_reads() {
+        for (at, (version, bend)) in bent().into_iter().enumerate() {
+            let code = code_of(version, qrcode::EcLevel::L);
+            let page = bend.page(&code, 6.0);
+            let (plain, _) = grids(&page);
+            assert!(!reads(&plain), "case {at}: one perspective reads it");
+            assert_eq!(texts(&page), [code.text], "case {at}, version {version}");
+        }
+    }
+
+    /// Its read says where the code is, and gives the score no corners to
+    /// measure the patterns of a flat code from. A score cell does not ask
+    /// for it at all.
+    #[test]
+    fn a_bent_read_frames_no_flat_grid() {
+        let code = code_of(5, qrcode::EcLevel::L);
+        let page = around_a_bottle(&code, 6.0, 1.2, 0.4);
+        let image = Bitmap::new(page.width, &page.black);
+        let found = qr_grid_engine::read(image).found;
+        assert_eq!(found.len(), 1);
+        assert_eq!(found[0].corners, None);
+        assert!(found[0].location.is_some() && found[0].matrix_region.is_some());
+        let flat = qr_grid_engine::read_within(image, Ends::NEVER, false);
+        assert!(flat.found.is_empty());
+    }
+
+    /// And not by the error correction: every module it follows is the one
+    /// drawn there, and the corners it gives are those of the code.
+    #[test]
+    fn every_module_of_a_bent_code_is_found_at_its_place() {
+        for (at, (version, bend)) in bent().into_iter().enumerate() {
+            let code = code_of(version, qrcode::EcLevel::L);
+            let (_, followed) = grids(&bend.page(&code, 6.0));
+            let modules = followed.unwrap().modules;
+            let wrong = (0..code.size * code.size)
+                .filter(|&at| modules.dark(at / code.size, at % code.size) != code.dark[at])
+                .count();
+            assert_eq!(wrong, 0, "case {at}, version {version}");
+        }
+    }
+
+    /// The corners of a code around a bottle, one module past its last ones
+    /// as [`Grid::bounds`] has them, where the bottle puts them.
+    ///
+    /// [`Grid::bounds`]: qr_grids::Grid
+    #[test]
+    fn the_corners_of_a_bent_code_are_its_own() {
+        let (module, arc, fall) = (6.0, 1.2, 0.4);
+        let code = code_of(5, qrcode::EcLevel::L);
+        let page = around_a_bottle(&code, module, arc, fall);
+        let (_, followed) = grids(&page);
+        let half = code.size as f64 / 2.0;
+        let radius = code.size as f64 * module / arc;
+        let place = |u: f64, v: f64| {
+            let turn = u * module / radius;
+            let away = radius * (1.0 - turn.cos());
+            let middle = page.width as f64 / 2.0;
+            (
+                middle + radius * turn.sin(),
+                middle + v * module + fall * away,
+            )
+        };
+        let far = half + 1.0;
+        let corners = [(-half, -half), (far, -half), (far, far), (-half, far)];
+        for (at, (u, v)) in followed.unwrap().bounds.into_iter().zip(corners) {
+            let (x, y) = place(u, v);
+            let off = (f64::from(at.x) - x).abs().max((f64::from(at.y) - y).abs());
+            assert!(off < 0.7 * module, "{off} pixels");
+        }
+    }
+
+    /// A code that reads where one perspective puts it costs no walk at all;
+    /// a bent one costs one. Counted, not timed.
+    #[test]
+    fn a_flat_code_is_not_followed() {
+        for (cases, walks) in [(flat(), 0), (bent(), 1)] {
+            for (version, bend) in cases {
+                let code = code_of(version, qrcode::EcLevel::L);
+                let page = bend.page(&code, 6.0);
+                FOLLOWED.set(0);
+                assert_eq!(texts(&page), [code.text], "version {version}");
+                assert_eq!(FOLLOWED.get(), walks, "version {version}");
+            }
+        }
+    }
+
+    /// The modules of a version 1 at level L with `wrong` wrong codewords:
+    /// it has room for three, one of them held back to tell a wrong read.
+    fn damaged(wrong: usize) -> Code {
+        let (version, level) = (qrcode::Version::Normal(1), qrcode::EcLevel::L);
+        let wrong: Vec<usize> = (3..3 + wrong).collect();
+        // byte mode, four bytes, then "bent" and the end of the stream
+        let stream = [0x40, 0x46, 0x26, 0x56, 0xE7, 0x40];
+        let (colors, _) = test_symbols::codeword_colors(version, level, &stream, &wrong);
+        Code {
+            size: 21,
+            dark: colors.iter().map(|&at| at == qrcode::Color::Dark).collect(),
+            text: b"bent".to_vec(),
+        }
+    }
+
+    /// A walk that leaves as many wrong codewords as the correction has room
+    /// for gives no read, and no candidate for another one: what the margin
+    /// of a small code protects from is not waited for here.
+    #[test]
+    fn a_bent_code_that_spends_its_correction_is_not_read() {
+        let bend = Bend::Bottle {
+            arc: 1.5,
+            fall: 0.4,
+        };
+        for (wrong, margin) in [(0, 2), (2, 0), (3, -1)] {
+            let code = damaged(wrong);
+            let page = bend.page(&code, 6.0);
+            let (plain, followed) = grids(&page);
+            assert!(!reads(&plain), "{wrong} wrong: one perspective reads it");
+            match decide(&followed.unwrap().modules) {
+                Decision::Read { margin: known, .. } => assert_eq!(known, margin),
+                other => panic!("{wrong} wrong: {other:?}"),
+            }
+            let read: Vec<Vec<u8>> = (margin >= 0).then_some(code.text).into_iter().collect();
+            assert_eq!(texts(&page), read, "{wrong} wrong");
+        }
+    }
+
+    /// Three finder patterns and their timing patterns with nothing but noise
+    /// between them, on a flat page and on a bent one: a grid is laid and
+    /// followed on nearly all, and none reads.
+    #[test]
+    fn noise_between_three_patterns_does_not_read() {
+        let mut grain = 0x9E37_79B9_7F4A_7C15_u64;
+        let mut walks = 0;
+        for round in 0..400 {
+            let mut code = code_of([1, 1, 2, 3][round % 4], qrcode::EcLevel::L);
+            let size = code.size;
+            for at in 0..size * size {
+                let (x, y) = (at % size, at / size);
+                let held = (x < 8 || x >= size - 8) && y < 8 || x < 8 && y >= size - 8;
+                if held || x == 6 || y == 6 {
+                    continue;
+                }
+                grain ^= grain << 13;
+                grain ^= grain >> 7;
+                grain ^= grain << 17;
+                code.dark[at] = grain >> 40 & 1 == 1;
+            }
+            let bend = Bend::Bottle {
+                arc: [0.01, 1.2][round / 4 % 2],
+                fall: 0.4,
+            };
+            FOLLOWED.set(0);
+            assert_eq!(texts(&bend.page(&code, 5.0)), Vec::<Vec<u8>>::new());
+            walks += FOLLOWED.get();
+        }
+        assert!(walks > 300, "{walks} walks");
+    }
+}

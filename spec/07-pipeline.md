@@ -154,9 +154,15 @@ Normative properties:
      parses malformed, the grid is refused (below). When the sampled grid
      parses malformed, the transposed grid is checked too: if it
      error-corrects to another result, nothing is decided. A grid where
-     nothing is decided, or that neither orientation error-corrects, is no
-     read and no refusal: it is an input of S5, as sampled, when its format
-     information decodes there;
+     nothing is decided, or that neither orientation error-corrects, is
+     sampled once more as a surface that is not flat bends it: from the
+     three finder patterns outward, each module is put beside the ones
+     already placed and moved to where the edges around it lie on the lines
+     between modules, whatever the modules say. That second grid is a read
+     when it parses with a correction margin of zero or more (§ Acceptance),
+     and nothing otherwise, neither a refusal nor an input of S5. Without it
+     the first grid is no read and no refusal: it is an input of S5, as
+     sampled, when its format information decodes there;
    - the codewords of `rxing`'s ZXing-lineage reader, which runs only when
      its zxing-cpp-port reader finds nothing, accepted only when the
      byte-mode segments equal the reader's own;

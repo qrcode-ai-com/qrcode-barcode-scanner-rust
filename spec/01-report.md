@@ -107,7 +107,10 @@ Semantics that bite:
   mirrors).
 - `corners`/`meta.version`/`ec_level`/`mask` come from `qr_grid`, the
   scanner's reader of QR Code grids (07-pipeline.md § Engine roles), or
-  from the S5 rescue candidate.
+  from the S5 rescue candidate. A symbol that only read on a curved surface
+  (07-pipeline.md property 6) carries `null` corners and `inverted`: no flat
+  grid fits it, its place is in `occurrences`, and its score holds no
+  structural or ISO section.
   `rxing` measures no geometry: a symbol only `rxing` read carries `null`
   corners, version and mask, and the EC level its decoder states —
   `ec_level` is the one `meta` field such a read fills. (Micro QR/rMQR

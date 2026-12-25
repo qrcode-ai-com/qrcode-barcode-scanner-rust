@@ -52,6 +52,7 @@ use std::collections::HashMap;
 
 use super::Ends;
 use super::qr_modules::Modules;
+use super::qr_surface::Surface;
 use crate::matrix::version_db::alignment_centers;
 
 /// Pixels the search may look at for each pixel of the image while it tries
@@ -78,11 +79,16 @@ const WORK_A_QUESTION: u64 = 1 << 20;
 const WORK_A_PAIR: u64 = 16;
 const WORK_A_TRY: u64 = 128;
 
+/// Pixels that following the modules of the grids that do not read may look at
+/// for each pixel of the image, of those that finding and reading the others
+/// leave ([`Surface`]). One code that fills its image takes a few.
+const WORK_A_BENT_PIXEL: u64 = 72;
+
 /// What one of the points a grid is settled by counts for ([`settling`]). The
 /// perspective says first which pixel it is, by two divisions and two
 /// roundings: more than a pixel, a pair or a three above takes for each it
 /// counts.
-const WORK_A_POINT: u64 = 2;
+pub(super) const WORK_A_POINT: u64 = 2;
 
 /// What reading a grid counts for beside settling it, in as many points: so
 /// many for each of its modules, and for each row of the image. Measured with
@@ -158,6 +164,21 @@ impl<'b> Bitmap<'b> {
         self.black.get(at).copied().unwrap_or(false)
     }
 
+    pub(super) fn width(&self) -> usize {
+        self.width
+    }
+
+    pub(super) fn height(&self) -> usize {
+        self.height
+    }
+
+    /// Whether pixel (`x`, `y`) is black, or past the last one of its row or
+    /// its column that one.
+    pub(super) fn dark(&self, x: usize, y: usize) -> bool {
+        let at = y.min(self.height.saturating_sub(1)) * self.width + x.min(self.width - 1);
+        self.black.get(at).copied().unwrap_or(false)
+    }
+
     /// Whether `point` lies in the image.
     fn holds(&self, point: Point) -> bool {
         let within = |v: i32, length: usize| usize::try_from(v).is_ok_and(|v| v < length);
@@ -172,14 +193,24 @@ pub(super) struct Grid {
     pub(super) bounds: [Point; 4],
     /// Its modules, each the pixel nearest to its middle.
     pub(super) modules: Modules,
+    /// Whether one perspective puts them all at their places. If not, each
+    /// was followed on the surface it lies on ([`Surface`]).
+    pub(super) flat: bool,
 }
 
 /// Shows `each` the grids `image` holds, with their corners in it, until
-/// `ends` ends the search: `true` when it did, and grids may be missing. None
-/// in an image whose positions do not fit the 32 bits they are kept in, or
-/// with a side longer than [`FAR`]: the products of three positions would not
-/// fit 64.
-pub(super) fn find(image: Bitmap<'_>, ends: Ends<'_>, mut each: impl FnMut(&Grid)) -> bool {
+/// `ends` ends the search: `true` when it did, and grids may be missing. With
+/// `bent`, a grid that `each` says does not read is shown again, its modules
+/// followed one by one ([`Surface`]), after all the others and with the work
+/// they leave. None in an image whose positions do not fit the 32 bits they
+/// are kept in, or with a side longer than [`FAR`]: the products of three
+/// positions would not fit 64.
+pub(super) fn find(
+    image: Bitmap<'_>,
+    ends: Ends<'_>,
+    bent: bool,
+    mut each: impl FnMut(&Grid) -> bool,
+) -> bool {
     if u32::try_from(image.black.len()).is_err() || image.width.max(image.height) > LONGEST {
         return false;
     }
@@ -189,6 +220,7 @@ pub(super) fn find(image: Bitmap<'_>, ends: Ends<'_>, mut each: impl FnMut(&Grid
     let cut = search.work.cut;
     // what was found is read, for as long again
     search.work = Work::of(image.black.len(), ends);
+    let mut unread = Vec::new();
     for group in groups {
         if search.work.is_cut() {
             return true;
@@ -196,10 +228,22 @@ pub(super) fn find(image: Bitmap<'_>, ends: Ends<'_>, mut each: impl FnMut(&Grid
         if let Some(grid) = search.grid(&group) {
             let size = grid.modules.size();
             search.work.add(charge(size, image.height));
-            each(&grid);
+            if !each(&grid) {
+                unread.push((group, size));
+            }
         }
     }
-    cut
+    if bent {
+        search
+            .work
+            .leave(WORK_A_BENT_PIXEL.saturating_mul(image.black.len() as u64));
+        for (group, size) in unread {
+            if let Some(grid) = search.followed(&group, size) {
+                each(&grid);
+            }
+        }
+    }
+    cut || search.work.cut
 }
 
 /// One of the three corner patterns of a grid, as far as its shape says.
@@ -255,7 +299,7 @@ struct Run {
 /// Pixels looked at, and how many may be. Counted in 64 bits on every
 /// machine, and never past what they hold: where a `usize` has 32, the pairs
 /// of one page alone wrap it back under its bound.
-struct Work<'e> {
+pub(super) struct Work<'e> {
     done: u64,
     most: u64,
     /// What ends the scan, the work after which it is asked next, and
@@ -277,7 +321,7 @@ impl<'e> Work<'e> {
         }
     }
 
-    fn add(&mut self, pixels: u64) {
+    pub(super) fn add(&mut self, pixels: u64) {
         self.done = self.done.saturating_add(pixels);
     }
 
@@ -290,7 +334,12 @@ impl<'e> Work<'e> {
         );
     }
 
-    fn is_past(&mut self) -> bool {
+    /// Leaves no more than so many pixels to look at.
+    fn leave(&mut self, pixels: u64) {
+        self.most = self.most.min(self.done.saturating_add(pixels));
+    }
+
+    pub(super) fn is_past(&mut self) -> bool {
         self.done > self.most || self.is_cut()
     }
 
@@ -642,35 +691,42 @@ impl<'b> Search<'b> {
                 .map(column as f64 + 0.5, row as f64 + 0.5)
                 .is_some_and(|point| self.image.nearest(point))
         });
-        Some(Grid { bounds, modules })
+        Some(Grid {
+            bounds,
+            modules,
+            flat: true,
+        })
+    }
+
+    /// The grid of `group`, of `size` modules, each module where the surface
+    /// it is printed on puts it.
+    fn followed(&mut self, group: &[Stone; 3], size: usize) -> Option<Grid> {
+        let Three {
+            below,
+            first,
+            beside,
+        } = Three::of(group)?;
+        let corners = [first, beside, below].map(|stone| stone.corners);
+        let surface = Surface::followed(self.image, corners, size, &mut self.work)?;
+        let points = reading(size, self.image.height);
+        self.work.add(WORK_A_POINT.saturating_mul(points));
+        let modules = Modules::sampled(size, |row, column| {
+            surface
+                .middle(row, column)
+                .is_some_and(|point| self.image.nearest(point))
+        });
+        Some(Grid {
+            bounds: surface.bounds()?,
+            modules,
+            flat: false,
+        })
     }
 
     /// Where the grid of three finder patterns lies, the second of them at
     /// its corner: its size from the timing patterns, its fourth corner from
     /// the alignment pattern or, in a version 1, from the sides.
     fn fit(&mut self, group: &[Stone; 3]) -> Option<Fit> {
-        let [mut below, mut first, mut beside] = *group;
-        let from = below.center;
-        let mut line = Point {
-            x: beside.center.x - from.x,
-            y: beside.center.y - from.y,
-        };
-        // the three go clockwise
-        if across(line, from, first.center) > 0 {
-            std::mem::swap(&mut below, &mut beside);
-            line = Point {
-                x: -line.x,
-                y: -line.y,
-            };
-        }
-        for stone in [&mut below, &mut first, &mut beside] {
-            stone.turn(from, line)?;
-        }
-        let three = Three {
-            below,
-            first,
-            beside,
-        };
+        let three = Three::of(group)?;
         let (mut sizes, mut best) = (self.sizes_between(&three), None);
         sizes.dedup();
         for size in sizes {
@@ -1018,6 +1074,32 @@ fn module_between(at: Point, below: &Stone, beside: &Stone) -> Option<u64> {
 }
 
 impl Three {
+    /// Three patterns, the second of them at the corner of their grid.
+    fn of(group: &[Stone; 3]) -> Option<Self> {
+        let [mut below, mut first, mut beside] = *group;
+        let from = below.center;
+        let mut line = Point {
+            x: beside.center.x - from.x,
+            y: beside.center.y - from.y,
+        };
+        // the three go clockwise
+        if across(line, from, first.center) > 0 {
+            std::mem::swap(&mut below, &mut beside);
+            line = Point {
+                x: -line.x,
+                y: -line.y,
+            };
+        }
+        for stone in [&mut below, &mut first, &mut beside] {
+            stone.turn(from, line)?;
+        }
+        Some(Self {
+            below,
+            first,
+            beside,
+        })
+    }
+
     /// The perspective of a grid of `size` modules on the three patterns,
     /// with the corner of the module where a fourth would start at `corner`.
     #[expect(clippy::cast_precision_loss, reason = "a grid of 177 modules at most")]
@@ -1609,9 +1691,10 @@ mod tests {
     /// The grids found until `ends` ends the search, and whether it did.
     fn ours_until(page: &Page, ends: Ends<'_>) -> (Vec<Held>, bool) {
         let mut held = Vec::new();
-        let cut = find(Bitmap::new(page.width, &page.black), ends, |grid| {
+        let cut = find(Bitmap::new(page.width, &page.black), ends, false, |grid| {
             let bounds = grid.bounds.map(|at| (at.x, at.y));
             held.push((grid.modules.size(), bounds, grid.modules.clone()));
+            true
         });
         (held, cut)
     }
@@ -2122,7 +2205,12 @@ mod tests {
             long[y * (LONGEST + 1)..][..50].copy_from_slice(row);
         }
         let none = |_: &Grid| panic!("a grid in an image that is not searched");
-        assert!(!find(Bitmap::new(LONGEST + 1, &long), Ends::NEVER, none));
+        assert!(!find(
+            Bitmap::new(LONGEST + 1, &long),
+            Ends::NEVER,
+            true,
+            none
+        ));
     }
 
     /// A sheet of codes, as a page of labels is: far from the bound. Each
@@ -2396,6 +2484,44 @@ mod tests {
             }
         }
         assert_eq!(lost, [(24, 0.0)]);
+    }
+
+    /// Following the modules of a grid spends what the search has left and no
+    /// more: wherever that ends, the walk ends there, with no grid. Counted
+    /// in pixels looked at: the same on every machine.
+    #[test]
+    fn a_grid_is_followed_within_the_work_left() {
+        let mut page = Page::new(190, 190, 1);
+        page.modules((11, 11), 8, &refused());
+        let mut search = Search::of(Bitmap::new(page.width, &page.black), Ends::NEVER);
+        let stones = search.finder_patterns();
+        let groups = search.groups(&stones);
+        assert_eq!(groups.len(), 1);
+        let before = search.work.done;
+        assert!(search.followed(&groups[0], 21).is_some());
+        let whole = search.work.done - before;
+        let pixels = 190 * 190;
+        assert!((pixels..12 * pixels).contains(&whole), "{whole}");
+        // the last thing counted may pass the bound: the edges of the part
+        // looked at, or those of one module
+        for left in [
+            0,
+            1,
+            pixels / 2,
+            pixels,
+            2 * pixels,
+            whole / 2,
+            whole / 10 * 9,
+        ] {
+            search.work = Work::of(0, Ends::NEVER);
+            search.work.most = left;
+            assert!(search.followed(&groups[0], 21).is_none(), "{left} left");
+            let done = search.work.done;
+            assert!(done <= left + pixels, "{done} with {left} left");
+        }
+        search.work = Work::of(0, Ends::NEVER);
+        search.work.most = whole;
+        assert!(search.followed(&groups[0], 21).is_some());
     }
 
     /// Whatever a grid holds and whichever way round it reads, a pass looks

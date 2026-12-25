@@ -26,6 +26,8 @@ mod qr_grids;
 mod qr_modules;
 #[cfg(all(test, feature = "engine-qr-grid"))]
 mod qr_record;
+#[cfg(feature = "engine-qr-grid")]
+mod qr_surface;
 pub(crate) mod reconcile;
 #[cfg(feature = "engine-rxing")]
 mod rxing_engine;
@@ -584,7 +586,7 @@ pub(crate) fn decode_narrowed(
         FormatFilter::All | FormatFilter::QrFamily | FormatFilter::Only(Symbology::QrCode)
     ) || matches!(filter, FormatFilter::Set(set) if set.contains(Symbology::QrCode)))
         && let Some(pass) = run_engine(&mut outcome.panics, || {
-            qr_grid_engine::decode_within(luma, ends)
+            qr_grid_engine::decode_within(luma, ends, true)
         })
     {
         outcome.detections.extend(pass.found);
@@ -655,8 +657,11 @@ pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
 /// accepts — one reader's share of the question a score cell or an envelope
 /// probe asks, which keeps nothing else of the pass. Over
 /// [`probe_readers`] the answer is that of
-/// `decode_filtered(luma, FormatFilter::Only(symbology))`: a read one of
-/// them makes is accepted or none is. Only the work differs: the caller
+/// `decode_filtered(luma, FormatFilter::Only(symbology))` for a code that
+/// lies flat: a read one of them makes is accepted or none is. The grid
+/// reader follows no curved surface here: a cell asks how far a code is from
+/// being lost to a reader of flat grids, and what is recovered past that
+/// point is no margin of the code. Only the work differs: the caller
 /// picks the order and stops at the first accepted read, rxing's pass ends
 /// at that read, and either where `ends` ends it. A reader the build lacks, or
 /// one that does not read `symbology`, accepts nothing; a decoder panic is
@@ -684,7 +689,7 @@ pub(crate) fn probe(
         // grids are those of QR Codes alone
         #[cfg(feature = "engine-qr-grid")]
         EngineKind::QrGrid if symbology == Symbology::QrCode => run_engine(&mut panics, || {
-            let pass = qr_grid_engine::decode_within(luma, ends);
+            let pass = qr_grid_engine::decode_within(luma, ends, false);
             (pass.found.iter().any(admits), pass.cut)
         }),
         _ => None,

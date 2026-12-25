@@ -126,32 +126,39 @@ fn binarize_with(luma: &LumaImage, span: u64, decay: impl Fn(u64) -> u64) -> Vec
 }
 
 /// One pass over an image: every grid it holds, read, until `ends` ends it.
-pub(super) fn decode_within(luma: &LumaImage, ends: Ends<'_>) -> Pass {
+/// With `bent`, the modules of a grid that does not read are followed one by
+/// one, for a code on a surface that is not flat ([`super::qr_surface`]).
+pub(super) fn decode_within(luma: &LumaImage, ends: Ends<'_>, bent: bool) -> Pass {
     let black = binarize(luma);
-    read_within(Bitmap::new(luma.width() as usize, &black), ends)
+    read_within(Bitmap::new(luma.width() as usize, &black), ends, bent)
 }
 
 /// [`decode_within`], to its end.
 #[cfg(test)]
 pub(super) fn decode(luma: &LumaImage) -> Pass {
-    decode_within(luma, Ends::NEVER)
+    decode_within(luma, Ends::NEVER, true)
 }
 
 /// The grids of a black and white image, each read to its end.
 #[cfg(any(test, fuzzing))]
 pub(super) fn read(image: Bitmap<'_>) -> Pass {
-    read_within(image, Ends::NEVER)
+    read_within(image, Ends::NEVER, true)
 }
 
 /// The grids of a black and white image, each read ([`decode_within`]).
-fn read_within(image: Bitmap<'_>, ends: Ends<'_>) -> Pass {
+pub(super) fn read_within(image: Bitmap<'_>, ends: Ends<'_>, bent: bool) -> Pass {
     let mut pass = Pass {
         found: Vec::new(),
         rescue: Vec::new(),
         refused: Vec::new(),
         cut: false,
     };
-    pass.cut = qr_grids::find(image, ends, |grid| {
+    pass.cut = qr_grids::find(image, ends, bent, |grid| {
+        if !grid.flat {
+            let read = bent_read(grid);
+            pass.found.extend(read.clone());
+            return read.is_some();
+        }
         match decide(&grid.modules) {
             Decision::Read {
                 way,
@@ -166,16 +173,43 @@ fn read_within(image: Bitmap<'_>, ends: Ends<'_>) -> Pass {
                 }
                 pass.found
                     .push(detection(grid, way.reading, parsed, margin));
+                margin >= 0
             }
-            Decision::Malformed(port) => pass.refused.push(Refusal {
-                port: port.map(super::port_key),
-                place: Some(corners(grid)),
-                grid: measured(grid),
-            }),
-            Decision::Nothing(way) => pass.rescue.extend(way.map(|way| candidate(grid, way))),
+            Decision::Malformed(port) => {
+                pass.refused.push(Refusal {
+                    port: port.map(super::port_key),
+                    place: Some(corners(grid)),
+                    grid: measured(grid),
+                });
+                true
+            }
+            Decision::Nothing(way) => {
+                pass.rescue.extend(way.map(|way| candidate(grid, way)));
+                false
+            }
         }
     });
     pass
+}
+
+/// What the modules followed one by one of a code whose grid does not read
+/// give ([`super::qr_surface`]): a read inside the Annex B reserve, or
+/// nothing. One that spends the reserve is not kept for another read to
+/// confirm, and a malformed stream refuses nothing. Its corners say where
+/// the code is and frame no flat grid, so the read publishes none: the score
+/// would measure the patterns of a bent code where a flat one has them.
+fn bent_read(grid: &qr_grids::Grid) -> Option<RawDetection> {
+    match decide(&grid.modules) {
+        Decision::Read {
+            way,
+            parsed,
+            margin,
+        } if margin >= 0 => Some(RawDetection {
+            corners: None,
+            ..detection(grid, way.reading, parsed, margin)
+        }),
+        _ => None,
+    }
 }
 
 /// A grid read one way round.
@@ -515,7 +549,10 @@ pub(super) mod tests {
     pub(in crate::engine) fn grids_in(luma: &LumaImage) -> Vec<qr_grids::Grid> {
         let (black, mut grids) = (binarize(luma), Vec::new());
         let image = Bitmap::new(luma.width() as usize, &black);
-        let cut = qr_grids::find(image, Ends::NEVER, |grid| grids.push(grid.clone()));
+        let cut = qr_grids::find(image, Ends::NEVER, false, |grid| {
+            grids.push(grid.clone());
+            true
+        });
         assert!(!cut);
         grids
     }
@@ -1061,6 +1098,7 @@ pub(super) mod tests {
             modules: Modules::sampled(25, |row, column| {
                 colors[row * 25 + column] == qrcode::Color::Dark
             }),
+            flat: true,
         }
     }
 

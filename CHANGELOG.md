@@ -97,6 +97,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
   the bundle and shows the skill. The plugin has its own version and its own
   repository.
+- **A QR Code printed on a bottle, a bag or a shirt reads.** One perspective
+  puts the modules of a flat code at their places, and those of a bent one
+  beside them. Where the grid of a code does not read, the scanner now
+  follows its modules one by one from the three corner patterns, by the edges
+  around each. A read found so must keep a part of the error correction
+  unspent, like any read that stands alone. A code that reads flat is not
+  followed. It is published without `corners`, which frame a flat grid:
+  `occurrences` says where it is. The stress tests of a score follow no
+  surface, so a score keeps its meaning.
 
 ### Fixed
 

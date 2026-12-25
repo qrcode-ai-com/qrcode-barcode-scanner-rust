@@ -489,7 +489,8 @@ pub struct Detection {
     pub payload: Payload,
     /// Symbol corners in image coordinates, clockwise from top-left: from
     /// the reader of QR grids ([`EngineKind::QrGrid`]) or the S5 rescue
-    /// candidate.
+    /// candidate. `None` when the code only read on a curved surface: no flat
+    /// grid fits it, and `occurrences` says where it is.
     pub corners: Option<[Point; 4]>,
     /// Symbol metadata, from the same source as `corners`; a symbol only
     /// rxing read carries the EC level its decoder states and nothing else
