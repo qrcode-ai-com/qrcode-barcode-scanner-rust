@@ -11,7 +11,8 @@
 // that is not an image, a missing label, a wrong number of labels, an order nobody knows, a photo
 // larger than the scanner accepts, a scan that takes too long, a stopped scanner and a stopped mail server. Codes
 // are taught through the link of the message, unsafe lessons are refused, and the daily summary is
-// read before the first check and after the last one. --screenshot saves the canvas.
+// read before the first check and after the last one. The canvas is measured first: no note, node or name covers
+// another one. --screenshot saves it.
 // Needs Docker, port 5678 and the playwright package in the current folder. It removes its containers
 // and its network, and leaves its files in DIR.
 import assert from 'node:assert/strict';
@@ -22,6 +23,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { covered } from './canvas-room.mjs';
 
 const { values: args } = parseArgs({ options: { image: { type: 'string' }, work: { type: 'string' }, screenshot: { type: 'string' } } });
 for (const name of ['image', 'work']) if (!args[name]) throw new Error(`--${name} is required`);
@@ -99,7 +101,7 @@ try {
 
 	// 1. A throwaway owner, signed in in the browser that does everything below.
 	browser = await chromium.launch();
-	const context = await browser.newContext({ viewport: { width: 4400, height: 1500 }, colorScheme: 'light' });
+	const context = await browser.newContext({ viewport: { width: 5200, height: 1700 }, colorScheme: 'light' });
 	const page = await context.newPage();
 	page.setDefaultTimeout(60000);
 	await page.goto(`${base}/setup`);
@@ -173,11 +175,14 @@ try {
 		{ order_number: '1045', item: 'Blue mug, second box', code: 'STOCK-4827', quantity: 1 },
 	] });
 
+	// The canvas as this n8n draws it: every note, node and name has its own room.
+	await page.goto(`${base}/workflow/${flow.id}`);
+	await drawn.waitFor();
+	await page.locator('[data-test-id="zoom-to-fit"]').click();
+	await wait(1500);
+	const crowded = await covered(page);
+	console.log(`canvas: ${crowded.length ? crowded.join('; ') : 'nothing covers anything else'}`);
 	if (args.screenshot) {
-		await page.goto(`${base}/workflow/${flow.id}`);
-		await drawn.waitFor();
-		await page.locator('[data-test-id="zoom-to-fit"]').click();
-		await wait(1500);
 		// The part of the canvas that holds the workflow, without the buttons of the editor.
 		const boxes = await page.locator('.vue-flow__node').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON()));
 		const [left, top] = [Math.min(...boxes.map((box) => box.left)) - 24, Math.min(...boxes.map((box) => box.top)) - 24];
@@ -185,6 +190,7 @@ try {
 			width: Math.max(...boxes.map((box) => box.right)) + 24 - left, height: Math.max(...boxes.map((box) => box.bottom)) + 24 - top } });
 		console.log(`canvas ${args.screenshot} sha256 ${createHash('sha256').update(readFileSync(args.screenshot)).digest('hex')}`);
 	}
+	assert.deepEqual(crowded, []);
 
 	// 4. The mailbox: every message as it was sent.
 	let read = 0;
@@ -339,7 +345,7 @@ try {
 	const ran = await check('a photo of 24 megapixels', '1042', ['large'], { ...right('1042'), page: ([title, line]) =>
 		title === 'Order 1042 is right. Close the parcel.' ? line === undefined
 			: title === 'The codes of order 1042 are right. Count the labels by hand.' && line === 'In photo 1 (large.jpg), the scanner read every code, but is not sure how many labels carry it.' });
-	assert.equal(ran['Read the QR codes and barcodes'].length, 1);
+	assert.equal(ran['Read the codes'].length, 1);
 
 	// 8. A scan cut by its time budget, then the scanner stopped, then the mail server. None may pass
 	// for a good parcel. The scan of this photo takes about 0.4 s of processor time and its budget is

@@ -68,8 +68,6 @@ TESTS = {"fixtures", "test", "tests", "testdata", "test_images", "check", "consu
          "fuzz", "android-test", "androidtest"}
 TEMPLATE = "integrations/n8n/template/built-in-nodes/"
 ALLOWED = {
-    TEMPLATE + "packed-order-check.json": "the exact file given to the n8n library: its words change with its next version",
-    TEMPLATE + "LISTING.md": "it quotes that file and names its SHA-256, so the two change together",
 }
 
 
