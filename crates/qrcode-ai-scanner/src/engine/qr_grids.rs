@@ -48,11 +48,11 @@
 //! between two are counted and how a grid is settled. The tests hold the
 //! codes read against those its own grids read, kept as text (`qr_record`).
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use super::Ends;
 use super::qr_modules::Modules;
-use super::qr_surface::Surface;
+use super::qr_surface::{Led, Surface, led};
 use crate::matrix::version_db::alignment_centers;
 
 /// Pixels the search may look at for each pixel of the image while it tries
@@ -123,7 +123,7 @@ const ALIGNED: i32 = 112;
 const REGIONS_SHOWN: usize = 8;
 
 /// The modules a side of the largest QR Code, a version 40.
-const LARGEST: usize = 177;
+pub(super) const LARGEST: usize = 177;
 /// How far from the first pixel a perspective may send a point, in pixels:
 /// past it, the point is none.
 const FAR: f64 = 1_048_576.0;
@@ -156,7 +156,7 @@ impl<'b> Bitmap<'b> {
     }
 
     /// Whether the pixel nearest to `point` in the image is black.
-    fn nearest(&self, point: Point) -> bool {
+    pub(super) fn nearest(&self, point: Point) -> bool {
         let held = |v: i32, length: usize| {
             usize::try_from(v).map_or(0, |v| v.min(length.saturating_sub(1)))
         };
@@ -180,7 +180,7 @@ impl<'b> Bitmap<'b> {
     }
 
     /// Whether `point` lies in the image.
-    fn holds(&self, point: Point) -> bool {
+    pub(super) fn holds(&self, point: Point) -> bool {
         let within = |v: i32, length: usize| usize::try_from(v).is_ok_and(|v| v < length);
         within(point.x, self.width) && within(point.y, self.height)
     }
@@ -198,52 +198,180 @@ pub(super) struct Grid {
     pub(super) flat: bool,
 }
 
-/// Shows `each` the grids `image` holds, with their corners in it, until
-/// `ends` ends the search: `true` when it did, and grids may be missing. With
-/// `bent`, a grid that `each` says does not read is shown again, its modules
-/// followed one by one ([`Surface`]), after all the others and with the work
-/// they leave. None in an image whose positions do not fit the 32 bits they
-/// are kept in, or with a side longer than [`FAR`]: the products of three
-/// positions would not fit 64.
-pub(super) fn find(
-    image: Bitmap<'_>,
-    ends: Ends<'_>,
-    bent: bool,
+/// Shows `each` the flat grids `image` holds, with their corners in it, until
+/// `ends` ends the search. It says whether a grid reads, and what does not is
+/// left to be looked for as a bent code ([`Left::bent`]). None in an image
+/// whose positions do not fit the 32 bits they are kept in, or with a side
+/// longer than [`FAR`]: the products of three positions would not fit 64.
+pub(super) fn find<'b>(
+    image: Bitmap<'b>,
+    ends: Ends<'b>,
     mut each: impl FnMut(&Grid) -> bool,
-) -> bool {
+) -> Left<'b> {
+    let mut left = Left {
+        image,
+        work: Work::of(image.black.len(), ends),
+        unread: Vec::new(),
+        stones: Vec::new(),
+    };
     if u32::try_from(image.black.len()).is_err() || image.width.max(image.height) > LONGEST {
-        return false;
+        return left;
     }
     let mut search = Search::of(image, ends);
-    let stones = search.finder_patterns();
+    let mut stones = search.finder_patterns();
     let groups = search.groups(&stones);
     let cut = search.work.cut;
     // what was found is read, for as long again
     search.work = Work::of(image.black.len(), ends);
-    let mut unread = Vec::new();
+    let place = |stone: &Stone| (stone.center.x, stone.center.y);
+    let taken: HashSet<_> = groups.iter().flatten().map(place).collect();
+    stones.retain(|stone| !taken.contains(&place(stone)));
+    left.stones = stones;
     for group in groups {
         if search.work.is_cut() {
-            return true;
+            break;
         }
         if let Some(grid) = search.grid(&group) {
             let size = grid.modules.size();
             search.work.add(charge(size, image.height));
             if !each(&grid) {
-                unread.push((group, size));
+                left.unread.push((group, size));
             }
         }
     }
-    if bent {
-        search
-            .work
-            .leave(WORK_A_BENT_PIXEL.saturating_mul(image.black.len() as u64));
-        for (group, size) in unread {
-            if let Some(grid) = search.followed(&group, size) {
+    left.work = search.work;
+    left.work.cut |= cut;
+    left
+}
+
+/// What the flat grids of an image leave: the codes that lie on a surface
+/// which is not flat, if any, and the work not done yet.
+pub(super) struct Left<'b> {
+    image: Bitmap<'b>,
+    work: Work<'b>,
+    /// The patterns of each grid that does not read, and its size.
+    unread: Vec<([Stone; 3], usize)>,
+    /// The patterns that no grid took.
+    stones: Vec<Stone>,
+}
+
+impl Left<'_> {
+    /// Whether the scan ended the search: grids may be missing.
+    pub(super) fn is_cut(&self) -> bool {
+        self.work.cut
+    }
+
+    /// Shows `each` the codes that are not flat: the grids that did not read,
+    /// their modules followed one by one ([`Surface`]), then those that the
+    /// timing patterns of the patterns no grid took lead to ([`led`]). They
+    /// take what work is left, up to their share. A pattern inside a code of
+    /// `read`, the corners of those read otherwise, has nothing left to say.
+    /// `true` when the scan ended before that. Nothing is shown of a search
+    /// that was cut: its patterns are not those no grid takes.
+    pub(super) fn bent(
+        mut self,
+        read: &[[super::Point; 4]],
+        mut each: impl FnMut(&Grid) -> bool,
+    ) -> bool {
+        if self.is_cut() {
+            return true;
+        }
+        let known = |stone: &Stone| read.iter().any(|code| is_within(code, stone.center));
+        self.unread.retain(|(group, _)| !group.iter().any(known));
+        self.stones.retain(|stone| !known(stone));
+        let pixels = self.image.black.len() as u64;
+        self.work.leave(WORK_A_BENT_PIXEL.saturating_mul(pixels));
+        for (group, size) in std::mem::take(&mut self.unread) {
+            if let Some(grid) = self.followed(&group, size) {
                 each(&grid);
             }
         }
+        self.led(&mut each);
+        self.work.cut
     }
-    cut || search.work.cut
+
+    /// The grid of `group`, of `size` modules, each module where the surface
+    /// it is printed on puts it.
+    fn followed(&mut self, group: &[Stone; 3], size: usize) -> Option<Grid> {
+        let Three {
+            below,
+            first,
+            beside,
+        } = Three::of(group)?;
+        let corners = [first, beside, below].map(|stone| stone.corners);
+        let surface = Surface::followed(self.image, corners, size, &mut self.work)?;
+        let points = reading(size, self.image.height);
+        self.work.add(WORK_A_POINT.saturating_mul(points));
+        let modules = Modules::sampled(size, |row, column| {
+            surface
+                .middle(row, column)
+                .is_some_and(|point| self.image.nearest(point))
+        });
+        Some(Grid {
+            bounds: surface.bounds()?,
+            modules,
+            flat: false,
+        })
+    }
+
+    /// Shows `each` the grids whose patterns do not stand as those of a flat
+    /// code do, until it says that one reads: each pattern no grid took is
+    /// tried as the first of a grid, whose others its timing patterns lead to.
+    fn led(&mut self, mut each: impl FnMut(&Grid) -> bool) {
+        let stones = std::mem::take(&mut self.stones);
+        if stones.len() < 3 {
+            return;
+        }
+        let middles: Vec<Point> = stones.iter().map(|stone| stone.center).collect();
+        let mut used = vec![false; stones.len()];
+        for first in 0..stones.len() {
+            if self.work.is_past() {
+                return;
+            }
+            if used[first] {
+                continue;
+            }
+            let corners = &stones[first].corners;
+            let Some(Led {
+                size,
+                beside,
+                below,
+            }) = led(self.image, corners, &middles, &mut self.work)
+            else {
+                continue;
+            };
+            let group = [below, first, beside];
+            if group.iter().any(|&stone| used[stone]) {
+                continue;
+            }
+            if let Some(grid) = self.followed(&group.map(|stone| stones[stone]), size)
+                && each(&grid)
+            {
+                for stone in group {
+                    used[stone] = true;
+                }
+            }
+        }
+    }
+}
+
+/// Whether a point lies inside a code with these corners in order, or past
+/// its sides by a sixteenth of what they are from its middle: some readers
+/// give the middles of the finder patterns for the corners.
+fn is_within(code: &[super::Point; 4], at: Point) -> bool {
+    let mean = |on: fn(&super::Point) -> f32| code.iter().map(|p| f64::from(on(p)) / 4.0).sum();
+    let (x, y): (f64, f64) = (mean(|p| p.x), mean(|p| p.y));
+    // from the middle, as far as the code is grown
+    let (u, v) = (
+        (f64::from(at.x) - x) / 1.0625,
+        (f64::from(at.y) - y) / 1.0625,
+    );
+    let sides = [0, 1, 2, 3].map(|side| {
+        let (from, to) = (code[side], code[(side + 1) % 4]);
+        let (ex, ey) = (f64::from(to.x - from.x), f64::from(to.y - from.y));
+        ex * (v - (f64::from(from.y) - y)) - ey * (u - (f64::from(from.x) - x))
+    });
+    sides.iter().all(|&side| side > 0.0) || sides.iter().all(|&side| side < 0.0)
 }
 
 /// One of the three corner patterns of a grid, as far as its shape says.
@@ -695,30 +823,6 @@ impl<'b> Search<'b> {
             bounds,
             modules,
             flat: true,
-        })
-    }
-
-    /// The grid of `group`, of `size` modules, each module where the surface
-    /// it is printed on puts it.
-    fn followed(&mut self, group: &[Stone; 3], size: usize) -> Option<Grid> {
-        let Three {
-            below,
-            first,
-            beside,
-        } = Three::of(group)?;
-        let corners = [first, beside, below].map(|stone| stone.corners);
-        let surface = Surface::followed(self.image, corners, size, &mut self.work)?;
-        let points = reading(size, self.image.height);
-        self.work.add(WORK_A_POINT.saturating_mul(points));
-        let modules = Modules::sampled(size, |row, column| {
-            surface
-                .middle(row, column)
-                .is_some_and(|point| self.image.nearest(point))
-        });
-        Some(Grid {
-            bounds: surface.bounds()?,
-            modules,
-            flat: false,
         })
     }
 
@@ -1520,11 +1624,12 @@ mod tests {
     )]
 
     use std::cell::Cell;
+    use std::collections::BTreeSet;
 
     use super::{
-        Bitmap, Grid, LARGEST, LONGEST, Look, MAPPED, PAIRS_KEPT, Pairs, Point, Search, Stone,
-        WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION, WORK_ANYWAY, Work, charge, find, reading,
-        settling, steps_inside,
+        Bitmap, Grid, LARGEST, LONGEST, Left, Look, MAPPED, PAIRS_KEPT, Pairs, Point, Search,
+        Stone, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION, WORK_ANYWAY, Work,
+        charge, find, is_within, reading, settling, steps_inside,
     };
     use crate::engine::qr_modules::Modules;
     use crate::engine::reconcile::MAX_DETECTIONS;
@@ -1691,11 +1796,12 @@ mod tests {
     /// The grids found until `ends` ends the search, and whether it did.
     fn ours_until(page: &Page, ends: Ends<'_>) -> (Vec<Held>, bool) {
         let mut held = Vec::new();
-        let cut = find(Bitmap::new(page.width, &page.black), ends, false, |grid| {
+        let left = find(Bitmap::new(page.width, &page.black), ends, |grid| {
             let bounds = grid.bounds.map(|at| (at.x, at.y));
             held.push((grid.modules.size(), bounds, grid.modules.clone()));
             true
         });
+        let cut = left.is_cut();
         (held, cut)
     }
 
@@ -1946,8 +2052,12 @@ mod tests {
             ..Ends::NEVER
         };
         let image = Bitmap::new(page.width, &page.black);
-        let cut = find(image, cancelled, |_| shown.set(shown.get() + 1));
-        assert!(cut && (1..361).contains(&shown.get()), "{}", shown.get());
+        let left = find(image, cancelled, |_| {
+            shown.set(shown.get() + 1);
+            true
+        });
+        let shown = shown.get();
+        assert!(left.is_cut() && (1..361).contains(&shown), "{shown}");
     }
 
     /// A search whose every pattern is in a grid has nothing left to do: a
@@ -1985,6 +2095,57 @@ mod tests {
             let (held, cut) = until(question);
             assert_eq!(held < all, cut, "{held} grids, cut at question {question}");
         }
+    }
+
+    /// The bent codes are looked for last, so a scan that ends drops them
+    /// first: what it shows is the beginning of what it shows with no end,
+    /// all the flat grids before the first bent one.
+    #[test]
+    fn a_scan_that_ends_drops_the_bent_codes_first() {
+        let page = waved(&sheet_of_361_codes(), 12.0);
+        let asked = Cell::new(0_u64);
+        // late from its `question`th question on
+        let shown = |question: u64| {
+            asked.set(0);
+            let late = || {
+                asked.set(asked.get() + 1);
+                asked.get() >= question
+            };
+            let ends = Ends {
+                late: &late,
+                ..Ends::NEVER
+            };
+            let mut grids = Vec::new();
+            let mut each = |grid: &Grid| {
+                grids.push(grid.clone());
+                let read = qr_grid_engine::decide(&grid.modules);
+                matches!(read, qr_grid_engine::Decision::Read { .. })
+            };
+            let left = find(Bitmap::new(page.width, &page.black), ends, &mut each);
+            let cut = left.bent(&[], each);
+            (grids, cut)
+        };
+        let (all, cut) = shown(u64::MAX);
+        assert!(!cut);
+        let last = asked.get();
+        let flat = all.iter().take_while(|grid| grid.flat).count();
+        assert!(all[flat..].iter().all(|grid| !grid.flat));
+        assert!((300..all.len()).contains(&flat), "{flat}");
+        // among the flat grids, among the bent ones, after the last of them
+        for (question, shows) in [
+            (last - 100, 1..flat),
+            (last - 40, flat + 1..all.len()),
+            (last, all.len()..all.len() + 1),
+        ] {
+            let (some, cut) = shown(question);
+            assert!(cut, "question {question}");
+            assert!(shows.contains(&some.len()), "{} of {shows:?}", some.len());
+            assert!(some[..] == all[..some.len()], "question {question}");
+        }
+        // one that ends in the search itself looks for none
+        let (some, cut) = shown(1);
+        assert!(cut && !some.is_empty());
+        assert!(some.iter().all(|grid| grid.flat));
     }
 
     /// A region that is refused, flooded or not while it was looked at, is
@@ -2205,12 +2366,8 @@ mod tests {
             long[y * (LONGEST + 1)..][..50].copy_from_slice(row);
         }
         let none = |_: &Grid| panic!("a grid in an image that is not searched");
-        assert!(!find(
-            Bitmap::new(LONGEST + 1, &long),
-            Ends::NEVER,
-            true,
-            none
-        ));
+        let left = find(Bitmap::new(LONGEST + 1, &long), Ends::NEVER, none);
+        assert!(!left.bent(&[], none));
     }
 
     /// A sheet of codes, as a page of labels is: far from the bound. Each
@@ -2341,6 +2498,113 @@ mod tests {
             assert_eq!(search.groups(&stones).len(), patterns / 3);
             let sizes: Vec<usize> = ours(page).into_iter().map(|held| held.0).collect();
             assert_eq!(sizes, [25], "{patterns} patterns");
+        }
+    }
+
+    /// The page as a cloth with waves `high` pixels high shows it.
+    fn waved(page: &Page, high: f64) -> Page {
+        let mut bent = Page::new(page.width, page.height, 1);
+        let wave = |at: usize| high * (at as f64 / 500.0 * std::f64::consts::TAU).sin();
+        for (at, black) in bent.black.iter_mut().enumerate() {
+            let (x, y) = (at % page.width, at / page.width);
+            let from = (x as f64 + wave(y), y as f64 + wave(x));
+            let within = |at: f64, length: usize| (0.0..length as f64).contains(&at);
+            *black = within(from.0, page.width)
+                && within(from.1, page.height)
+                && page.black[from.1 as usize * page.width + from.0 as usize];
+        }
+        bent
+    }
+
+    /// All the patterns of a page as if no flat grid had taken one, with the
+    /// work an image leaves at the most.
+    fn left_of(page: &Page) -> Left<'_> {
+        let image = Bitmap::new(page.width, &page.black);
+        Left {
+            image,
+            work: Work::of(page.black.len(), Ends::NEVER),
+            unread: Vec::new(),
+            stones: Search::of(image, Ends::NEVER).finder_patterns(),
+        }
+    }
+
+    /// The grids of these patterns: where the timing patterns of each lead.
+    fn ours_led(page: &Page) -> Vec<Held> {
+        let mut left = left_of(page);
+        let mut held = Vec::new();
+        left.led(|grid| {
+            let bounds = grid.bounds.map(|at| (at.x, at.y));
+            held.push((grid.modules.size(), bounds, grid.modules.clone()));
+            matches!(
+                qr_grid_engine::decide(&grid.modules),
+                qr_grid_engine::Decision::Read { .. }
+            )
+        });
+        assert!(!left.work.is_past(), "{} looked at", left.work.done);
+        held
+    }
+
+    /// The timing patterns of a code end with it, so the patterns of a sheet
+    /// of labels lead to those of their own code and never to the next one's:
+    /// with no flat grid to take any of them, every label gives one grid,
+    /// which reads, and none lies across two. The same on a sheet that bends.
+    #[test]
+    fn the_patterns_of_a_sheet_lead_to_those_of_their_own_code() {
+        let sheet = sheet_of_361_codes();
+        for (name, page) in [("flat", waved(&sheet, 0.0)), ("bent", waved(&sheet, 12.0))] {
+            let held = ours_led(&page);
+            assert_eq!(held.len(), 361, "{name}");
+            let mut labels = texts(&held);
+            labels.dedup();
+            assert_eq!(labels.len(), 361, "{name}");
+        }
+    }
+
+    /// Nor does the look for bent codes cost a sheet one of its labels: all
+    /// that read without it read with it, and no read is of two labels. Some
+    /// labels of a bent sheet stay unread: a flat grid lies across two of
+    /// them, and what it took is not looked at again.
+    #[test]
+    fn a_sheet_loses_no_code_to_a_bent_one() {
+        let sheet = sheet_of_361_codes();
+        for (high, flat_ones, all_of_them) in [(0.0, 361, 361), (6.0, 135, 317), (12.0, 60, 275)] {
+            let page = waved(&sheet, high);
+            let image = Bitmap::new(page.width, &page.black);
+            let texts = |pass: qr_grid_engine::Pass| -> BTreeSet<Vec<u8>> {
+                pass.found.into_iter().map(|read| read.raw).collect()
+            };
+            let flat = texts(qr_grid_engine::read_flat(image, Ends::NEVER).0);
+            let all = texts(qr_grid_engine::read(image));
+            assert!(flat.is_subset(&all), "{high} pixels high");
+            assert!(all.iter().all(|text| text.starts_with(b"label ")));
+            assert_eq!((flat.len(), all.len()), (flat_ones, all_of_them), "{high}");
+        }
+    }
+
+    /// What a page takes with its bent codes looked for, and its image's
+    /// pixels.
+    fn bent_work(page: &Page) -> (u64, u64) {
+        let mut left = left_of(page);
+        left.work.leave(WORK_A_BENT_PIXEL * page.black.len() as u64);
+        left.led(|_| false);
+        (left.work.done, page.black.len() as u64)
+    }
+
+    /// Pages where every pattern leads to others, or to none after a long
+    /// way: their share of the work ends the look. Counted, not timed.
+    #[test]
+    fn the_look_for_bent_codes_ends_at_its_share() {
+        let sheet = |high| waved(&sheet_of_361_codes(), high);
+        for (name, page) in [
+            ("patterns", page_of_patterns()),
+            ("codes that do not read", refused_codes(720).0),
+            ("a sheet", sheet(0.0)),
+            ("a bent sheet", sheet(12.0)),
+        ] {
+            let (done, pixels) = bent_work(&page);
+            let most = WORK_A_BENT_PIXEL * pixels;
+            // the last part looked at may pass it
+            assert!(done < most + 2 * pixels, "{name}: {done} of {most}");
         }
     }
 
@@ -2497,14 +2761,14 @@ mod tests {
         let stones = search.finder_patterns();
         let groups = search.groups(&stones);
         assert_eq!(groups.len(), 1);
-        let before = search.work.done;
-        assert!(search.followed(&groups[0], 21).is_some());
-        let whole = search.work.done - before;
+        let mut left = left_of(&page);
+        assert!(left.followed(&groups[0], 21).is_some());
+        let whole = left.work.done;
         let pixels = 190 * 190;
         assert!((pixels..12 * pixels).contains(&whole), "{whole}");
         // the last thing counted may pass the bound: the edges of the part
         // looked at, or those of one module
-        for left in [
+        for most in [
             0,
             1,
             pixels / 2,
@@ -2513,15 +2777,110 @@ mod tests {
             whole / 2,
             whole / 10 * 9,
         ] {
-            search.work = Work::of(0, Ends::NEVER);
-            search.work.most = left;
-            assert!(search.followed(&groups[0], 21).is_none(), "{left} left");
-            let done = search.work.done;
-            assert!(done <= left + pixels, "{done} with {left} left");
+            left.work = Work::of(0, Ends::NEVER);
+            left.work.most = most;
+            assert!(left.followed(&groups[0], 21).is_none(), "{most} left");
+            let done = left.work.done;
+            assert!(done <= most + pixels, "{done} with {most} left");
         }
-        search.work = Work::of(0, Ends::NEVER);
-        search.work.most = whole;
-        assert!(search.followed(&groups[0], 21).is_some());
+        left.work = Work::of(0, Ends::NEVER);
+        left.work.most = whole;
+        assert!(left.followed(&groups[0], 21).is_some());
+    }
+
+    /// A code that another reader read is not looked for again, whether a
+    /// flat grid took its patterns or none did: not a pixel is looked at, and
+    /// a bent code beside it is still found.
+    #[test]
+    fn a_code_read_otherwise_is_not_looked_for_again() {
+        let corner = |x: f32, y: f32| crate::report::Point { x, y };
+        let around = |x: f32, y: f32, side: f32| {
+            let (right, below) = (x + side, y + side);
+            [
+                corner(x, y),
+                corner(right, y),
+                corner(right, below),
+                corner(x, below),
+            ]
+        };
+        // one whose grid does not read, and its patterns
+        let mut page = Page::new(420, 210, 1);
+        page.modules((21, 21), 8, &refused());
+        page.modules((221, 21), 8, &refused());
+        let image = Bitmap::new(page.width, &page.black);
+        let looked = |read: &[[super::super::Point; 4]], flat: bool| {
+            let mut left = if flat {
+                find(image, Ends::NEVER, |_| false)
+            } else {
+                left_of(&page)
+            };
+            assert_eq!(
+                (left.unread.len(), left.stones.len()),
+                if flat { (2, 0) } else { (0, 6) }
+            );
+            // what is looked at is counted from here
+            left.work = Work::of(image.black.len(), Ends::NEVER);
+            let (mut shown, asked) = (Vec::new(), Cell::new(0_u32));
+            let cancelled = || {
+                asked.set(asked.get() + 1);
+                false
+            };
+            left.work.ends = Ends {
+                cancelled: &cancelled,
+                ..Ends::NEVER
+            };
+            assert!(!left.bent(read, |grid| {
+                shown.push(grid.bounds[0].x / 210);
+                false
+            }));
+            shown.dedup();
+            (shown, asked.get())
+        };
+        let (one, other) = (around(21.0, 21.0, 168.0), around(221.0, 21.0, 168.0));
+        for flat in [true, false] {
+            assert_eq!(looked(&[], flat).0, [0, 1], "flat: {flat}");
+            assert_eq!(looked(&[one], flat).0, [1], "flat: {flat}");
+            assert_eq!(looked(&[other], flat).0, [0], "flat: {flat}");
+            assert_eq!(looked(&[one, other], flat), (vec![], 0), "flat: {flat}");
+        }
+    }
+
+    /// Whichever way round a reader gives the corners, and where it gives the
+    /// middles of the finder patterns: a code beside this one is another.
+    #[test]
+    fn a_pattern_of_a_code_read_is_within_its_corners() {
+        // a version 1 of ten pixels a module, its pattern three and a half in
+        let quad = |from: f32, to: f32| {
+            [(from, from), (to, from), (to, to), (from, to)]
+                .map(|(x, y)| crate::report::Point { x, y })
+        };
+        let patterns = [(35, 35), (175, 35), (35, 175)].map(|(x, y)| Point { x, y });
+        let (outline, middles) = (quad(0.0, 210.0), quad(35.0, 175.0));
+        for code in [outline, middles] {
+            let mirrored = [code[0], code[3], code[2], code[1]];
+            for code in [code, mirrored] {
+                assert!(patterns.iter().all(|&at| is_within(&code, at)));
+                // past the four light modules that end each of the two codes
+                assert!(!is_within(&code, Point { x: 285, y: 35 }));
+                assert!(!is_within(&code, Point { x: 35, y: -75 }));
+            }
+        }
+        // corners that hold nothing, or cross, hold no pattern
+        assert!(!is_within(&quad(35.0, 35.0), patterns[0]));
+        let [a, b, c, d] = outline;
+        assert!(!is_within(&[a, c, b, d], Point { x: 105, y: 35 }));
+        assert!(!is_within(
+            &[
+                a,
+                b,
+                c,
+                crate::report::Point {
+                    x: f32::NAN,
+                    y: 0.0
+                }
+            ],
+            patterns[0]
+        ));
     }
 
     /// Whatever a grid holds and whichever way round it reads, a pass looks

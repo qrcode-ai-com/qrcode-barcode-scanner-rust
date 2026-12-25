@@ -571,7 +571,9 @@ pub(crate) enum RxingPass {
 /// in the outcome, so the pass answered `Some(RxingPass::Whole(filter))` is
 /// the pass of [`decode_within`]. Neither engine reads what the other one
 /// found, so the order they run in changes none of their reads (rxing's
-/// PDF417 tie-break, spec/04 § Determinism, varies in either order).
+/// PDF417 tie-break, spec/04 § Determinism, varies in either order). The
+/// codes on surfaces that are not flat come after both, where neither read
+/// one ([`qr_grid_engine::read_bent`]): `rxing` does not see them.
 pub(crate) fn decode_narrowed(
     luma: &LumaImage,
     filter: FormatFilter,
@@ -581,14 +583,21 @@ pub(crate) fn decode_narrowed(
     let mut outcome = EngineOutcome::default();
 
     #[cfg(feature = "engine-qr-grid")]
+    let black = std::cell::OnceCell::new();
+    #[cfg(feature = "engine-qr-grid")]
+    let mut bent = None;
+    #[cfg(feature = "engine-qr-grid")]
     if (matches!(
         filter,
         FormatFilter::All | FormatFilter::QrFamily | FormatFilter::Only(Symbology::QrCode)
     ) || matches!(filter, FormatFilter::Set(set) if set.contains(Symbology::QrCode)))
-        && let Some(pass) = run_engine(&mut outcome.panics, || {
-            qr_grid_engine::decode_within(luma, ends, true)
+        && let Some((pass, left)) = run_engine(&mut outcome.panics, || {
+            let black = black.get_or_init(|| qr_grid_engine::binarize(luma));
+            let image = qr_grids::Bitmap::new(luma.width() as usize, black);
+            qr_grid_engine::read_flat(image, ends)
         })
     {
+        bent = Some(left);
         outcome.detections.extend(pass.found);
         outcome.rescue.extend(pass.rescue);
         outcome.refused.extend(pass.refused);
@@ -626,6 +635,25 @@ pub(crate) fn decode_narrowed(
     }
     #[cfg(not(feature = "engine-rxing"))]
     let _ = rxing;
+
+    // the codes that no reader read may lie on a surface that is not flat:
+    // the last thing looked for, and the first that a scan short of time
+    // goes without
+    #[cfg(feature = "engine-qr-grid")]
+    if let Some(left) = bent.filter(|_| !outcome.cut) {
+        let others = outcome
+            .detections
+            .iter()
+            .filter(|read| read.engine == EngineKind::Rxing && read.symbology == Symbology::QrCode);
+        let read: Vec<[Point; 4]> = others.filter_map(|read| read.location).collect();
+        let found = run_engine(&mut outcome.panics, || {
+            qr_grid_engine::read_bent(left, &read)
+        });
+        if let Some((found, cut)) = found {
+            outcome.detections.extend(found);
+            outcome.cut |= cut;
+        }
+    }
 
     outcome
 }
@@ -689,7 +717,7 @@ pub(crate) fn probe(
         // grids are those of QR Codes alone
         #[cfg(feature = "engine-qr-grid")]
         EngineKind::QrGrid if symbology == Symbology::QrCode => run_engine(&mut panics, || {
-            let pass = qr_grid_engine::decode_within(luma, ends, false);
+            let pass = qr_grid_engine::decode_within(luma, ends);
             (pass.found.iter().any(admits), pass.cut)
         }),
         _ => None,

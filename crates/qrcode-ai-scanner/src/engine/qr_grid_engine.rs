@@ -20,7 +20,7 @@
 
 use super::content::{EciEvidence, EngineReading, Segments};
 use super::occurrence::{UNIT_PIXEL, grid_footprint};
-use super::qr_grids::{self, Bitmap};
+use super::qr_grids::{self, Bitmap, Left};
 use super::qr_modules::{Modules, Orientation, Reading};
 use super::{Ends, Grid, MatrixRegion, RawDetection, Refusal};
 use crate::input::LumaImage;
@@ -125,40 +125,38 @@ fn binarize_with(luma: &LumaImage, span: u64, decay: impl Fn(u64) -> u64) -> Vec
     black
 }
 
-/// One pass over an image: every grid it holds, read, until `ends` ends it.
-/// With `bent`, the modules of a grid that does not read are followed one by
-/// one, for a code on a surface that is not flat ([`super::qr_surface`]).
-pub(super) fn decode_within(luma: &LumaImage, ends: Ends<'_>, bent: bool) -> Pass {
+/// One pass over an image: every flat grid it holds, read, until `ends` ends
+/// it. The codes on surfaces that are not flat are left aside.
+pub(super) fn decode_within(luma: &LumaImage, ends: Ends<'_>) -> Pass {
     let black = binarize(luma);
-    read_within(Bitmap::new(luma.width() as usize, &black), ends, bent)
+    read_flat(Bitmap::new(luma.width() as usize, &black), ends).0
 }
 
-/// [`decode_within`], to its end.
+/// Every grid of an image, flat or not, to its end.
 #[cfg(test)]
 pub(super) fn decode(luma: &LumaImage) -> Pass {
-    decode_within(luma, Ends::NEVER, true)
+    let black = binarize(luma);
+    read(Bitmap::new(luma.width() as usize, &black))
 }
 
-/// The grids of a black and white image, each read to its end.
+/// The grids of a black and white image, flat or not, each read to its end.
 #[cfg(any(test, fuzzing))]
 pub(super) fn read(image: Bitmap<'_>) -> Pass {
-    read_within(image, Ends::NEVER, true)
+    let (mut pass, left) = read_flat(image, Ends::NEVER);
+    pass.found.extend(read_bent(left, &[]).0);
+    pass
 }
 
-/// The grids of a black and white image, each read ([`decode_within`]).
-pub(super) fn read_within(image: Bitmap<'_>, ends: Ends<'_>, bent: bool) -> Pass {
+/// The flat grids of a black and white image, each read ([`decode_within`]),
+/// and what is left of it to look for bent codes in ([`read_bent`]).
+pub(super) fn read_flat<'b>(image: Bitmap<'b>, ends: Ends<'b>) -> (Pass, Left<'b>) {
     let mut pass = Pass {
         found: Vec::new(),
         rescue: Vec::new(),
         refused: Vec::new(),
         cut: false,
     };
-    pass.cut = qr_grids::find(image, ends, bent, |grid| {
-        if !grid.flat {
-            let read = bent_read(grid);
-            pass.found.extend(read.clone());
-            return read.is_some();
-        }
+    let left = qr_grids::find(image, ends, |grid| {
         match decide(&grid.modules) {
             Decision::Read {
                 way,
@@ -189,7 +187,21 @@ pub(super) fn read_within(image: Bitmap<'_>, ends: Ends<'_>, bent: bool) -> Pass
             }
         }
     });
-    pass
+    pass.cut = left.is_cut();
+    (pass, left)
+}
+
+/// The codes on surfaces that are not flat ([`super::qr_surface`]), looked
+/// for in what [`read_flat`] left and outside the codes that another reader
+/// read, whose corners `read` holds. `true` when the scan ended first.
+pub(super) fn read_bent(left: Left<'_>, read: &[[Point; 4]]) -> (Vec<RawDetection>, bool) {
+    let mut found = Vec::new();
+    let cut = left.bent(read, |grid| {
+        let read = bent_read(grid);
+        found.extend(read.clone());
+        read.is_some()
+    });
+    (found, cut)
 }
 
 /// What the modules followed one by one of a code whose grid does not read
@@ -549,11 +561,11 @@ pub(super) mod tests {
     pub(in crate::engine) fn grids_in(luma: &LumaImage) -> Vec<qr_grids::Grid> {
         let (black, mut grids) = (binarize(luma), Vec::new());
         let image = Bitmap::new(luma.width() as usize, &black);
-        let cut = qr_grids::find(image, Ends::NEVER, false, |grid| {
+        let left = qr_grids::find(image, Ends::NEVER, |grid| {
             grids.push(grid.clone());
             true
         });
-        assert!(!cut);
+        assert!(!left.is_cut());
         grids
     }
 

@@ -13,13 +13,17 @@
 //! one grid, right or wrong, and does not choose among many the one that
 //! reads.
 //!
+//! The same way, the two timing patterns of a finder pattern lead to the two
+//! others of its code where a bent one puts them ([`led`]). They end with the
+//! code, so they lead to no pattern of the next one.
+//!
 //! What it looks at is counted with the rest of the search
 //! ([`Work`]) and ends with it. Additions, products, divisions and square
 //! roots alone: the same image gives the same places on every machine.
 
 use std::collections::BinaryHeap;
 
-use super::qr_grids::{Bitmap, Point, WORK_A_POINT, Work};
+use super::qr_grids::{Bitmap, LARGEST, Point, WORK_A_POINT, Work};
 
 /// How far around the middle of a module its edges are looked at, in
 /// modules: the lines of the module itself and those of the next ones.
@@ -32,6 +36,11 @@ const A_SIDE: f64 = 4.0;
 
 /// How many times a module is pulled to its edges.
 const PULLS: usize = 2;
+
+/// How far from a finder pattern its timing patterns are followed at first,
+/// in modules, and how much farther each time they go on.
+const STRIP: f64 = 20.0;
+const FARTHER: f64 = 2.5;
 
 /// What keeps a module where its neighbors put it, in edges: for its place,
 /// and for the way to the next modules, which few edges say little about.
@@ -242,7 +251,15 @@ impl Plane {
 
 /// `module` pulled to where the edges around it lie on the lines between
 /// modules. `None` where its ways fold on each other.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "an edge within reach is less than BEFORE modules away"
+)]
 fn pulled(edges: &Edges, mut module: Module, work: &mut Work<'_>) -> Option<Module> {
+    const NEAR: f64 = 1.0 / (REACH * REACH);
+    /// Whole modules, more than an edge within reach is before the middle.
+    const BEFORE: f64 = 3.0;
     for _ in 0..PULLS {
         let Module {
             middle,
@@ -264,11 +281,11 @@ fn pulled(edges: &Edges, mut module: Module, work: &mut Work<'_>) -> Option<Modu
                     back[0][0] * x + back[0][1] * y,
                     back[1][0] * x + back[1][1] * y,
                 );
-                let near = |way: f64| 1.0 - (way / REACH) * (way / REACH);
-                let near = near(u).max(0.0) * near(v).max(0.0);
-                if near <= 0.0 {
+                if u.abs() >= REACH || v.abs() >= REACH {
                     return;
                 }
+                let near = |way: f64| 1.0 - way * way * NEAR;
+                let near = near(u) * near(v);
                 // an edge lies on a line of the way it faces
                 let faces = |way: At| (toward.0 * way.0 + toward.1 * way.1).abs();
                 let (plane, on) = if faces(along) > faces(down) {
@@ -276,7 +293,8 @@ fn pulled(edges: &Edges, mut module: Module, work: &mut Work<'_>) -> Option<Modu
                 } else {
                     (1, v)
                 };
-                let off = on - 0.5 - (on - 0.5).round();
+                // from the middle of a module, whose lines are half of one away
+                let off = on + BEFORE - f64::from((on + BEFORE) as u8) - 0.5;
                 let like = 1.0 - 4.0 * off * off;
                 let weight = near * like * like;
                 planes[plane].add(weight, (u, v), off);
@@ -405,38 +423,42 @@ impl Walk {
         }
     }
 
-    /// The module at column and row `at` where those placed around it lead,
-    /// the nearest and the surest ones most.
+    /// The module at column and row `at` where those placed around it lead.
     #[expect(clippy::cast_precision_loss, reason = "a grid of 177 modules at most")]
     fn beside(&self, at: (usize, usize)) -> Option<Module> {
-        let mut sum = Module::default();
-        let mut weights = 0.0;
         let within = |at: usize| at.saturating_sub(1)..(at + 2).min(self.size);
-        for row in within(at.1) {
-            for column in within(at.0) {
-                let Some(module) = &self.placed[row * self.size + column] else {
-                    continue;
-                };
-                let (u, v) = (at.0 as f64 - column as f64, at.1 as f64 - row as f64);
-                let weight = (module.sure + 0.02) / (u * u + v * v);
-                let add = |sum: &mut At, way: At| {
-                    sum.0 += weight * way.0;
-                    sum.1 += weight * way.1;
-                };
-                add(&mut sum.middle, module.at(u, v));
-                add(&mut sum.along, module.along);
-                add(&mut sum.down, module.down);
-                weights += weight;
-            }
-        }
-        let mean = |sum: At| (sum.0 / weights, sum.1 / weights);
-        (weights > 0.0).then(|| Module {
-            middle: mean(sum.middle),
-            along: mean(sum.along),
-            down: mean(sum.down),
-            sure: 0.0,
-        })
+        let around = within(at.1).flat_map(|row| within(at.0).map(move |column| (column, row)));
+        mean(around.filter_map(|(column, row)| {
+            let module = self.placed[row * self.size + column].as_ref()?;
+            let way = (at.0 as f64 - column as f64, at.1 as f64 - row as f64);
+            Some((module, way))
+        }))
     }
+}
+
+/// The module where others lead, each with how many modules along and down
+/// from it: the nearest and the surest ones most.
+fn mean<'m>(others: impl Iterator<Item = (&'m Module, At)>) -> Option<Module> {
+    let mut sum = Module::default();
+    let mut weights = 0.0;
+    for (module, (u, v)) in others {
+        let weight = (module.sure + 0.02) / (u * u + v * v);
+        let add = |sum: &mut At, way: At| {
+            sum.0 += weight * way.0;
+            sum.1 += weight * way.1;
+        };
+        add(&mut sum.middle, module.at(u, v));
+        add(&mut sum.along, module.along);
+        add(&mut sum.down, module.down);
+        weights += weight;
+    }
+    let of = |sum: At| (sum.0 / weights, sum.1 / weights);
+    (weights > 0.0).then(|| Module {
+        middle: of(sum.middle),
+        along: of(sum.along),
+        down: of(sum.down),
+        sure: 0.0,
+    })
 }
 
 /// The middle module of a finder pattern, by its four corners.
@@ -482,29 +504,209 @@ fn around(image: Bitmap<'_>, corners: &[[Point; 4]; 3], work: &mut Work<'_>) -> 
     };
     let (left, right) = side(|at| at.x, image.width())?;
     let (top, bottom) = side(|at| at.y, image.height())?;
+    edges_in(image, (left, top), (right, bottom), apart(corners), work)
+}
+
+/// The edges between `from` and `to` ([`Edges::of`]), counted. `None` when the
+/// search has no work left for them.
+fn edges_in(
+    image: Bitmap<'_>,
+    from: (usize, usize),
+    to: (usize, usize),
+    every: usize,
+    work: &mut Work<'_>,
+) -> Option<Edges> {
     // one row in `every` whole, and of the others one pixel in `every`
-    let every = apart(corners);
-    let area = right.checked_sub(left)? * bottom.checked_sub(top)?;
+    let area = to.0.checked_sub(from.0)? * to.1.checked_sub(from.1)?;
     work.add((area / every * (2 * every - 1) / every) as u64);
     if work.is_past() {
         return None;
     }
-    let edges = Edges::of(image, (left, top), (right, bottom), every)?;
+    let edges = Edges::of(image, from, to, every)?;
     work.add(WORK_A_POINT * edges.list.len() as u64);
     Some(edges)
 }
 
+/// The grid of a finder pattern, by the two others its timing patterns lead to.
+pub(super) struct Led {
+    /// The modules along a side of it.
+    pub(super) size: usize,
+    /// Which of the others is beside the first, and which below.
+    pub(super) beside: usize,
+    pub(super) below: usize,
+}
+
+/// What a timing pattern leads to.
+enum End {
+    /// One of the other finder patterns, and the modules along a side of the
+    /// grid they share.
+    At(usize, usize),
+    Nowhere,
+    /// Out of the part of the image whose edges are known.
+    Out,
+}
+
+/// The grid the finder pattern with these `corners` is the first of, by where
+/// its timing patterns end: both at one of the patterns whose middles are
+/// `others`, as many modules away. `None` when it is the first of none.
+pub(super) fn led(
+    image: Bitmap<'_>,
+    corners: &[Point; 4],
+    others: &[Point],
+    work: &mut Work<'_>,
+) -> Option<Led> {
+    let mut part = Part::around(image, corners, STRIP, work)?;
+    (0..4).find_map(|turn| {
+        let mut corners = *corners;
+        corners.rotate_left(turn);
+        let [first, second, third, fourth] = corners;
+        let (beside, size) = part.end(image, &corners, others, work)?;
+        // the other way round, what is below is beside
+        let turned = [first, fourth, third, second];
+        let (below, same) = part.end(image, &turned, others, work)?;
+        (size == same && beside != below).then_some(Led {
+            size,
+            beside,
+            below,
+        })
+    })
+}
+
+/// The part of an image around a finder pattern, as far as it was looked at.
+struct Part {
+    edges: Edges,
+    middle: At,
+    /// How far from the middle it goes, in modules and in pixels.
+    modules: f64,
+    pixels: f64,
+}
+
+impl Part {
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        clippy::cast_precision_loss,
+        reason = "cut to the image, whose sides are exact"
+    )]
+    fn around(
+        image: Bitmap<'_>,
+        corners: &[Point; 4],
+        modules: f64,
+        work: &mut Work<'_>,
+    ) -> Option<Self> {
+        let module = middle_of(corners);
+        let ways = [module.along, module.down];
+        let side = ways.map(|way| way.0.abs().max(way.1.abs()));
+        let pixels = modules * f64::max(side[0], side[1]);
+        let part = |at: f64, length: usize| {
+            let held = |at: f64| at.clamp(0.0, length as f64) as usize;
+            (held(at - pixels), held(at + pixels))
+        };
+        let (left, right) = part(module.middle.0, image.width());
+        let (top, bottom) = part(module.middle.1, image.height());
+        let every = apart(std::slice::from_ref(corners));
+        Some(Self {
+            edges: edges_in(image, (left, top), (right, bottom), every, work)?,
+            middle: module.middle,
+            modules,
+            pixels,
+        })
+    }
+
+    /// Where the timing pattern ends that starts at the third corner of a
+    /// finder pattern and goes the way of its first side ([`End::At`]).
+    fn end(
+        &mut self,
+        image: Bitmap<'_>,
+        corners: &[Point; 4],
+        others: &[Point],
+        work: &mut Work<'_>,
+    ) -> Option<(usize, usize)> {
+        loop {
+            match self.follow(image, corners, others, work) {
+                End::At(other, size) => return Some((other, size)),
+                End::Nowhere => return None,
+                End::Out => *self = Self::around(image, corners, FARTHER * self.modules, work)?,
+            }
+        }
+    }
+
+    /// Follows the timing pattern of [`Part::end`] with the two rows of
+    /// modules on each side of it, one column after the other.
+    fn follow(
+        &self,
+        image: Bitmap<'_>,
+        corners: &[Point; 4],
+        others: &[Point],
+        work: &mut Work<'_>,
+    ) -> End {
+        let Some(start) = pulled(&self.edges, middle_of(corners), work) else {
+            return End::Nowhere;
+        };
+        let (mut last, mut wrong) = ([None; 5], 0);
+        for column in 4..=LARGEST - 7 {
+            let mut here: [Option<Module>; 5] = [None; 5];
+            for row in 0..5_u8 {
+                let before = (0..5_u8).zip(&last).filter_map(|(other, module)| {
+                    let module = module.as_ref().filter(|_| other.abs_diff(row) < 2)?;
+                    Some((module, (1.0, f64::from(row) - f64::from(other))))
+                });
+                let above = here[..usize::from(row)].last().and_then(Option::as_ref);
+                let first = (column == 4 && row == 0).then_some((&start, (1.0, 1.0)));
+                let leads = before.chain(above.map(|module| (module, (0.0, 1.0))));
+                let module = mean(leads.chain(first));
+                here[usize::from(row)] =
+                    module.and_then(|module| pulled(&self.edges, module, work));
+            }
+            let Some(on) = here[2] else {
+                return End::Nowhere;
+            };
+            let Some(at) = pixel(on.middle).filter(|&at| image.holds(at)) else {
+                return End::Nowhere;
+            };
+            // the next column looks this much farther at the most
+            let next = |along: f64, down: f64| 4.0 * (along.abs() + down.abs());
+            if (on.middle.0 - self.middle.0).abs() + next(on.along.0, on.down.0) > self.pixels
+                || (on.middle.1 - self.middle.1).abs() + next(on.along.1, on.down.1) > self.pixels
+            {
+                return End::Out;
+            }
+            if column >= 7 {
+                wrong += usize::from(image.nearest(at) != (column % 2 == 0));
+                if wrong > 1 + (column - 7) / 8 {
+                    return End::Nowhere;
+                }
+            }
+            // where the first column of another finder pattern may be
+            if column >= 14 && column % 4 == 2 {
+                work.add(others.len() as u64);
+                let (x, y) = on.at(3.0, -3.0);
+                let near = 2.25 * (on.along.0 * on.along.0 + on.along.1 * on.along.1);
+                let there = others.iter().position(|other| {
+                    let (x, y) = (f64::from(other.x) - x, f64::from(other.y) - y);
+                    x * x + y * y < near
+                });
+                if let Some(other) = there {
+                    return End::At(other, column + 7);
+                }
+            }
+            last = here;
+        }
+        End::Nowhere
+    }
+}
+
 /// How far apart the rows and columns of pixels are that hold [`A_SIDE`]
-/// edges along each side of the smallest module of three finder patterns.
+/// edges along each side of the smallest module of some finder patterns.
 #[expect(
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     reason = "a module is smaller than the image"
 )]
-fn apart(corners: &[[Point; 4]; 3]) -> usize {
+fn apart(corners: &[[Point; 4]]) -> usize {
     let sides = corners.iter().map(middle_of).flat_map(|module| {
         let length = |way: At| way.0.abs().max(way.1.abs());
-        [length(module.along), length(module.down)]
+        [module.along, module.down].map(length)
     });
     ((sides.fold(f64::MAX, f64::min) / A_SIDE) as usize).max(1)
 }
@@ -662,10 +864,11 @@ mod tests {
     fn grids(page: &Page) -> (qr_grids::Grid, Option<qr_grids::Grid>) {
         let mut grids = Vec::new();
         let image = Bitmap::new(page.width, &page.black);
-        qr_grids::find(image, Ends::NEVER, true, |grid| {
+        let mut each = |grid: &qr_grids::Grid| {
             grids.push(grid.clone());
             !grid.flat
-        });
+        };
+        qr_grids::find(image, Ends::NEVER, &mut each).bent(&[], each);
         let mut grids = grids.into_iter();
         let (plain, followed) = (grids.next().unwrap(), grids.next());
         assert!(plain.flat && grids.next().is_none());
@@ -688,6 +891,48 @@ mod tests {
         }
     }
 
+    /// Codes bent so far that their three patterns do not stand as those of a
+    /// flat one do: the look for flat codes gives no grid at all.
+    fn far_bent() -> Vec<(i16, Bend)> {
+        let bottle = |arc, fall| Bend::Bottle { arc, fall };
+        let wave = |high, waves| Bend::Wave { high, waves };
+        vec![
+            (1, bottle(1.2, 0.8)),
+            (2, bottle(0.6, 1.2)),
+            (2, bottle(1.2, 1.2)),
+            (2, bottle(1.8, 0.8)),
+            (2, wave(0.6, 1.0)),
+            (5, bottle(1.2, 1.2)),
+            (5, bottle(2.1, 0.8)),
+            (5, wave(2.4, 1.0)),
+            (10, bottle(1.2, 0.8)),
+            (10, bottle(2.1, 0.8)),
+            (10, wave(3.0, 1.0)),
+            (10, wave(3.0, 1.5)),
+            (20, bottle(1.5, 0.8)),
+            (20, wave(4.0, 1.5)),
+        ]
+    }
+
+    /// The timing patterns lead from one pattern to the two others, and the
+    /// walk reads what lies between: one grid, laid once.
+    #[test]
+    fn a_code_bent_far_is_found_by_its_timing_patterns() {
+        for (at, (version, bend)) in far_bent().into_iter().enumerate() {
+            let code = code_of(version, qrcode::EcLevel::L);
+            let page = bend.page(&code, 6.0);
+            let mut grids = Vec::new();
+            let mut each = |grid: &qr_grids::Grid| {
+                grids.push(grid.flat);
+                reads(grid)
+            };
+            let image = Bitmap::new(page.width, &page.black);
+            qr_grids::find(image, Ends::NEVER, &mut each).bent(&[], each);
+            assert_eq!(grids, [false], "case {at}, version {version}");
+            assert_eq!(texts(&page), [code.text], "case {at}, version {version}");
+        }
+    }
+
     /// Its read says where the code is, and gives the score no corners to
     /// measure the patterns of a flat code from. A score cell does not ask
     /// for it at all.
@@ -700,7 +945,7 @@ mod tests {
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].corners, None);
         assert!(found[0].location.is_some() && found[0].matrix_region.is_some());
-        let flat = qr_grid_engine::read_within(image, Ends::NEVER, false);
+        let (flat, _) = qr_grid_engine::read_flat(image, Ends::NEVER);
         assert!(flat.found.is_empty());
     }
 
@@ -764,6 +1009,34 @@ mod tests {
         }
     }
 
+    /// Nor does a pass of both engines follow a bent code that the other one
+    /// read: each code is read once, and the walks are for those that rxing
+    /// does not read. Counted, not timed.
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_bent_code_that_rxing_reads_is_not_followed() {
+        use crate::engine::{FormatFilter, decode_filtered};
+        use crate::report::{EngineKind, Symbology};
+        let mut by_rxing = 0;
+        let cases: Vec<_> = bent().into_iter().chain(far_bent()).collect();
+        for (at, (version, bend)) in cases.iter().enumerate() {
+            let code = code_of(*version, qrcode::EcLevel::L);
+            let page = bend.page(&code, 6.0);
+            let light = page.black.iter().map(|&black| if black { 0 } else { 255 });
+            let (width, height) = (page.width as u32, (page.black.len() / page.width) as u32);
+            let luma = crate::input::LumaImage::new(light.collect(), width, height);
+            FOLLOWED.set(0);
+            let pass = decode_filtered(&luma, FormatFilter::Only(Symbology::QrCode));
+            let walks = FOLLOWED.get();
+            assert_eq!(pass.detections.len(), 1, "case {at}");
+            assert_eq!(pass.detections[0].raw, code.text, "case {at}");
+            let ours = pass.detections[0].engine == EngineKind::Rqrr;
+            assert_eq!(walks, usize::from(ours), "case {at}");
+            by_rxing += usize::from(!ours);
+        }
+        assert_eq!((by_rxing, cases.len()), (3, 28));
+    }
+
     /// The modules of a version 1 at level L with `wrong` wrong codewords:
     /// it has room for three, one of them held back to tell a wrong read.
     fn damaged(wrong: usize) -> Code {
@@ -803,13 +1076,13 @@ mod tests {
     }
 
     /// Three finder patterns and their timing patterns with nothing but noise
-    /// between them, on a flat page and on a bent one: a grid is laid and
+    /// between them, on a flat page and on two bent ones: a grid is laid and
     /// followed on nearly all, and none reads.
     #[test]
     fn noise_between_three_patterns_does_not_read() {
         let mut grain = 0x9E37_79B9_7F4A_7C15_u64;
-        let mut walks = 0;
-        for round in 0..400 {
+        let mut walks = [0; 3];
+        for round in 0..600 {
             let mut code = code_of([1, 1, 2, 3][round % 4], qrcode::EcLevel::L);
             let size = code.size;
             for at in 0..size * size {
@@ -823,14 +1096,14 @@ mod tests {
                 grain ^= grain << 17;
                 code.dark[at] = grain >> 40 & 1 == 1;
             }
-            let bend = Bend::Bottle {
-                arc: [0.01, 1.2][round / 4 % 2],
-                fall: 0.4,
-            };
+            // the last one so far that no flat grid is laid
+            let kind = round / 4 % 3;
+            let (arc, fall) = [(0.01, 0.4), (1.2, 0.4), (0.9, 1.2)][kind];
+            let page = Bend::Bottle { arc, fall }.page(&code, 5.0);
             FOLLOWED.set(0);
-            assert_eq!(texts(&bend.page(&code, 5.0)), Vec::<Vec<u8>>::new());
-            walks += FOLLOWED.get();
+            assert_eq!(texts(&page), Vec::<Vec<u8>>::new());
+            walks[kind] += FOLLOWED.get();
         }
-        assert!(walks > 300, "{walks} walks");
+        assert!(walks.iter().all(|&walks| walks > 150), "{walks:?} walks");
     }
 }
