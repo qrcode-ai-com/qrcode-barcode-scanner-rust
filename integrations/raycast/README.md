@@ -176,7 +176,7 @@ QRSCAN="$(command -v qrscan)" npm test
 
 ## Licensing
 
-The extension is MIT, in [LICENSE](LICENSE). It carries no engine code: it runs the `qrscan` you install as a separate program. `qrscan` 0.14.1, the version Homebrew installs, is licensed `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds and for its parts derived from rxing. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part. The icon is the QR Code AI logo.
+The extension is MIT, in [LICENSE](LICENSE). It carries no engine code: it runs the `qrscan` you install as a separate program. `qrscan` 0.14.2, the version Homebrew installs, is licensed `MIT AND Apache-2.0`: MIT for the project's own source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing. Its search for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in the engine's [THIRD-PARTY.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/crates/qrcode-ai-scanner/THIRD-PARTY.md). The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) explains each part. The icon is the QR Code AI logo.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 
