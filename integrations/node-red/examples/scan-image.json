@@ -2,8 +2,8 @@
   {
     "id": "f0c1a7e2b3d40001",
     "type": "comment",
-    "name": "Read the five codes of a photo",
-    "info": "Deploy, then press the button of \"get the photo\". The debug sidebar shows\n[\"https://qrcode-ai.com\", \"CRATE-07\", \"PAID 14.50\", \"2400612002405\", \"48120612\"].\n\nTo read your own image, put its path in \"use a file\", or wire any node that puts image bytes in\nmsg.payload (file in, http request, MQTT). Decoded links are never opened.",
+    "name": "Read the five codes of a picture",
+    "info": "Deploy, then press the button of \"get the picture\". The debug sidebar shows\n[\"https://qrcode-ai.com\", \"CRATE-07\", \"PAID 14.50\", \"2400612002405\", \"48120612\"].\n\nTo read your own image, put its path in \"use a file\", or wire any node that puts image bytes in\nmsg.payload (file in, http request, MQTT). Decoded links are never opened.",
     "x": 250,
     "y": 60,
     "wires": []
@@ -11,7 +11,7 @@
   {
     "id": "f0c1a7e2b3d40009",
     "type": "inject",
-    "name": "get the photo",
+    "name": "get the picture",
     "props": [],
     "repeat": "",
     "once": false,

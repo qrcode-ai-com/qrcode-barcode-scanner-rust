@@ -15,7 +15,7 @@ Read the QR codes and barcodes in an image from a Node-RED flow. The node takes 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-dark.png?v=4b265aca059e">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-light.png?v=2a9e1b17128b" alt="Barcode scanner node in the Node-RED editor: a flow downloads the photo of a red drink can, the qr &amp; barcode scan node reports 1 code, and the debug sidebar shows the EAN-13 barcode text 2400482700159 and its GTIN" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-light.png?v=2a9e1b17128b" alt="Barcode scanner node in the Node-RED editor: a flow downloads the sample picture of a red drink can, the qr &amp; barcode scan node reports 1 code, and the debug sidebar shows the EAN-13 barcode text 2400482700159 and its GTIN" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -32,13 +32,13 @@ The node appears in the **parser** group of the palette as **qr & barcode scan**
 
 ## Try it with a known result
 
-This photo of a market table holds five codes: a QR code, two barcodes, a Data Matrix and an Aztec code.
+This sample picture of a market table holds five codes: a QR code, two barcodes, a Data Matrix and an Aztec code.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt" width="640">
 </p>
 
-Open the menu, choose **Import › Examples**, and select **scan-image** under this package. Deploy, then press the button of **get the photo**. The flow downloads the photo, reads it, and shows the text of each code in the debug sidebar:
+Open the menu, choose **Import › Examples**, and select **scan-image** under this package. Deploy, then press the button of **get the picture**. The flow downloads the picture, reads it, and shows the text of each code in the debug sidebar:
 
 ```json
 ["https://qrcode-ai.com", "CRATE-07", "PAID 14.50", "2400612002405", "48120612"]

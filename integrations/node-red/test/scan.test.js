@@ -171,7 +171,7 @@ test('the packaged example flow loads and routes each result', TIMEOUT, async (c
     arrived = resolve;
     helper.getNode(scanId).receive({ payload });
   });
-  const button = example.find((node) => node.name === 'get the photo');
+  const button = example.find((node) => node.name === 'get the picture');
   const downloaded = await new Promise((resolve) => {
     arrived = resolve;
     helper.getNode(button.id).receive({});
