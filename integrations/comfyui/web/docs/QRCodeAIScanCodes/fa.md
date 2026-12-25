@@ -8,7 +8,7 @@
 
 ![یک بستهٔ زرد با نوارچسب آبی روی میز زرد، از بالا: روی برچسب آن یک کد QR آبی و یک بارکد پهن دیده می‌شود](QRCodeAIScanCodes/fa.webp)
 
-1\. [عکس بسته](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg) را در GitHub باز کنید، با **Download raw file** ذخیره کنید و در **بارگذاری تصویر** انتخاب کنید.
+1\. [تصویر نمونهٔ بسته](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg) را در GitHub باز کنید، با **Download raw file** ذخیره کنید و در **بارگذاری تصویر** انتخاب کنید.
 
 2\. **بارگذاری تصویر** را به این node وصل کنید. **حالت اسکن** را روی `fast` بگذارید و در **متن مورد انتظار** (`expected_text`) بنویسید `STOCK-4827`.
 

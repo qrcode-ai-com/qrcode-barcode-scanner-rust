@@ -6,7 +6,7 @@
 
 ![从上方俯视绿色桌面上的灰绿色包裹：白色标签上有深红色二维码和一条长长的条形码](QRCodeAIScanCodes/zh.webp)
 
-1. 在 GitHub 上打开[包裹照片](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/zh-cn/parcel.jpg)，用 **Download raw file** 保存，然后在**加载图像**节点中选择它。
+1. 在 GitHub 上打开[包裹示例图片](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/zh-cn/parcel.jpg)，用 **Download raw file** 保存，然后在**加载图像**节点中选择它。
 2. 把**加载图像**连接到这个节点。**扫描配置**保持 `fast`，在**预期文本**（`expected_text`）中填写 `STOCK-4827`。
 3. 点击**运行**。节点会显示下面两行：
 

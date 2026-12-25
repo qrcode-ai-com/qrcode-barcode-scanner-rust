@@ -6,7 +6,7 @@
 
 ## افحص ملصق طرد
 
-![صندوق وردي مصوَّر من الأعلى على سطح وردي: على ملصقه الأبيض رمز QR أخضر داكن وباركود عريض](QRCodeAIScanCodes/ar.webp)
+![صندوق وردي من الأعلى على سطح وردي: على ملصقه الأبيض رمز QR أخضر داكن وباركود عريض](QRCodeAIScanCodes/ar.webp)
 
 1\. افتح [صورة الطرد](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/ar/parcel.jpg) على GitHub، واحفظها بالزر **Download raw file**، ثم اخترها في عقدة **تحميل صورة**.
 

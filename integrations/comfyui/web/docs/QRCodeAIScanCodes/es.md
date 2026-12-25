@@ -6,7 +6,7 @@ Este nodo lee todos los códigos QR y códigos de barras de una imagen, y dice s
 
 ![Un paquete naranja visto desde arriba a pleno sol: su etiqueta blanca lleva un código QR marrón y un código de barras ancho](QRCodeAIScanCodes/es.webp)
 
-1. Abre la [foto del paquete](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/es/parcel.jpg) en GitHub, guárdala con **Download raw file** y elígela en **Cargar imagen**.
+1. Abre la [imagen de ejemplo del paquete](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/es/parcel.jpg) en GitHub, guárdala con **Download raw file** y elígela en **Cargar imagen**.
 2. Conecta **Cargar imagen** a este nodo. Deja **perfil** en `fast` y escribe `STOCK-4827` en **texto esperado** (`expected_text`).
 3. Haz clic en **Ejecutar**. El nodo muestra estas dos líneas:
 

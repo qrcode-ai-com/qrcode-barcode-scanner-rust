@@ -6,7 +6,7 @@
 
 ![초록색 테이블 위에 놓인 연둣빛 택배 상자를 위에서 내려다본 모습. 흰 라벨에 짙은 갈색 QR코드와 긴 바코드가 있다](QRCodeAIScanCodes/ko.webp)
 
-1. GitHub에서 [택배 상자 사진](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/ko/parcel.jpg)을 열고 **Download raw file**로 저장한 다음 **이미지 로드**에서 선택하세요.
+1. GitHub에서 [택배 상자 예시 이미지](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/ko/parcel.jpg)를 열고 **Download raw file**로 저장한 다음 **이미지 로드**에서 선택하세요.
 2. **이미지 로드**를 이 노드에 연결하세요. **프로필**은 `fast` 그대로 두고 **예상 텍스트**(`expected_text`)에 `STOCK-4827`을 입력하세요.
 3. **실행**을 클릭하세요. 노드에 다음 두 줄이 표시됩니다.
 

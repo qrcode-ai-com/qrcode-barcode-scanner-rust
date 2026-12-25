@@ -6,7 +6,7 @@
 
 ![Фиолетовая посылка на сливовом столе, вид сверху: на белой этикетке тёмный QR-код и широкий штрихкод](QRCodeAIScanCodes/ru.webp)
 
-1. Откройте [фотографию посылки](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/ru/parcel.jpg) на GitHub, сохраните её кнопкой **Download raw file** и выберите в узле **Загрузить изображение**.
+1. Откройте [картинку с посылкой](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/ru/parcel.jpg) на GitHub, сохраните её кнопкой **Download raw file** и выберите в узле **Загрузить изображение**.
 2. Соедините **Загрузить изображение** с этим узлом. В поле **профиль** оставьте `fast`, а в поле **ожидаемый текст** (`expected_text`) впишите `STOCK-4827`.
 3. Нажмите **Запустить**. Узел покажет две строки:
 

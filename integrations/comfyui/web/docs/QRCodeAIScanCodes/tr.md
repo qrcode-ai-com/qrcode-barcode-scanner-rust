@@ -6,7 +6,7 @@ Bu düğüm bir görüntüdeki bütün QR kodlarını ve barkodları okur, gör�
 
 ![Güneş altında yukarıdan görünen turuncu bir koli: beyaz etiketinde lacivert bir QR kod ve geniş bir barkod var](QRCodeAIScanCodes/tr.webp)
 
-1. [Kolinin fotoğrafını](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/tr/parcel.jpg) GitHub’da açın, **Download raw file** ile kaydedin ve **Görüntü Yükle** düğümünde seçin.
+1. [Kolinin örnek görselini](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/tr/parcel.jpg) GitHub’da açın, **Download raw file** ile kaydedin ve **Görüntü Yükle** düğümünde seçin.
 2. **Görüntü Yükle** düğümünü bu düğüme bağlayın. **profil** ayarını `fast` olarak bırakın ve **beklenen metin** (`expected_text`) alanına `STOCK-4827` yazın.
 3. **Çalıştır** düğmesine tıklayın. Düğüm şu iki satırı gösterir:
 

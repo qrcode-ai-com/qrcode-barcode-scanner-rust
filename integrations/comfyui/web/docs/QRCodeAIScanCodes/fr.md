@@ -6,7 +6,7 @@ Ce nœud lit tous les QR codes et tous les codes-barres d’une image, et dit si
 
 ![Un colis vert poire vu de dessus sur une table verte : son étiquette blanche porte un QR code vert foncé et un large code-barres](QRCodeAIScanCodes/fr.webp)
 
-1. Ouvrez la [photo du colis](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/fr/parcel.jpg) sur GitHub, enregistrez-la avec **Download raw file**, puis choisissez-la dans **Charger Image**.
+1. Ouvrez l’[image d’exemple du colis](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/fr/parcel.jpg) sur GitHub, enregistrez-la avec **Download raw file**, puis choisissez-la dans **Charger Image**.
 2. Reliez **Charger Image** à ce nœud. Laissez **profil** sur `fast` et écrivez `STOCK-4827` dans **texte attendu** (`expected_text`).
 3. Cliquez sur **Exécuter**. Le nœud affiche ces deux lignes :
 

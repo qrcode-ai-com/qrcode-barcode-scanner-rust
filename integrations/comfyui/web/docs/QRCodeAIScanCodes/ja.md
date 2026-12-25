@@ -4,9 +4,9 @@
 
 ## 荷物のラベルを確認する
 
-![藍色の布の上に置いたクラフト紙色の箱を真上から見た写真。白いラベルに紺色のQRコードと幅の広いバーコードがある](QRCodeAIScanCodes/ja.webp)
+![藍色の布の上に置いたクラフト紙色の箱を真上から見た画像。白いラベルに紺色のQRコードと幅の広いバーコードがある](QRCodeAIScanCodes/ja.webp)
 
-1. GitHubで[荷物の写真](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/ja/parcel.jpg)を開き、**Download raw file**で保存して、**画像を読み込む**ノードで選択します。
+1. GitHubで[荷物のサンプル画像](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/ja/parcel.jpg)を開き、**Download raw file**で保存して、**画像を読み込む**ノードで選択します。
 2. **画像を読み込む**をこのノードにつなぎます。**プロファイル**は`fast`のまま、**期待するテキスト**（`expected_text`）に`STOCK-4827`と入力します。
 3. **実行する**をクリックします。ノードに次の2行が表示されます。
 

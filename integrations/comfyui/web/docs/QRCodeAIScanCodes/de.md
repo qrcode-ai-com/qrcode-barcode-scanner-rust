@@ -6,7 +6,7 @@ Dieser Node liest jeden QR-Code und jeden Barcode in einem Bild und zeigt, ob da
 
 ![Ein violettes Paket von oben auf einem pflaumenfarbenen Tisch: Das weiße Etikett trägt einen dunkelvioletten QR-Code und einen breiten Barcode](QRCodeAIScanCodes/de.webp)
 
-1. Öffnen Sie das [Foto des Pakets](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/de/parcel.jpg) auf GitHub, speichern Sie es mit **Download raw file** und wählen Sie es in **Bild laden** aus.
+1. Öffnen Sie das [Beispielbild des Pakets](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/de/parcel.jpg) auf GitHub, speichern Sie es mit **Download raw file** und wählen Sie es in **Bild laden** aus.
 2. Verbinden Sie **Bild laden** mit diesem Node. Lassen Sie **Profil** auf `fast` und tragen Sie bei **erwarteter Text** (`expected_text`) `STOCK-4827` ein.
 3. Klicken Sie auf **Ausführen**. Der Node zeigt diese zwei Zeilen:
 

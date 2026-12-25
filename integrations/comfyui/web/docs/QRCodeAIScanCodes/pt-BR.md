@@ -6,7 +6,7 @@ Este nó lê todos os QR Codes e códigos de barras de uma imagem e diz se ela c
 
 ![Uma caixa cor-de-rosa vista de cima sobre uma mesa da mesma cor: a etiqueta branca traz um QR Code roxo-escuro e um código de barras largo](QRCodeAIScanCodes/pt-BR.webp)
 
-1. Abra a [foto do pacote](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/pt-br/parcel.jpg) no GitHub, salve com **Download raw file** e escolha a foto em **Carregar Imagem**.
+1. Abra a [imagem de exemplo do pacote](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/pt-br/parcel.jpg) no GitHub, salve com **Download raw file** e escolha a imagem em **Carregar Imagem**.
 2. Conecte **Carregar Imagem** a este nó. Deixe **perfil** em `fast` e escreva `STOCK-4827` em **texto esperado** (`expected_text`).
 3. Clique em **Executar**. O nó mostra estas duas linhas:
 
