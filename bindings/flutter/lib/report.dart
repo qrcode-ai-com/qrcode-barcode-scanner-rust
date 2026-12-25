@@ -216,6 +216,9 @@ List<String> _strList(Object? v) =>
     v is List ? v.map((e) => '$e').toList() : const [];
 int? _int(Object? v) => v is num ? v.toInt() : null;
 double _double(Object? v) => v is num ? v.toDouble() : 0;
+
+/// A number that may be absent.
+double? _doubleOrNull(Object? v) => v is num ? v.toDouble() : null;
 String _str(Object? v) => v is String ? v : '';
 
 // ─────────────────────────── leaf types ───────────────────────────
@@ -682,9 +685,20 @@ class OccurrenceGeometry {
 /// One physical copy of a detection's content.
 class Occurrence {
   final OccurrenceGeometry geometry;
-  const Occurrence(this.geometry);
-  factory Occurrence.fromJson(Map<String, dynamic> j) =>
-      Occurrence(OccurrenceGeometry.fromJson(_obj(j['geometry'])));
+
+  /// The red light its dark part sends back over the red light its light part
+  /// does: 0 for black on white, near 1 when the two hold the same red, over 1
+  /// when the dark part holds more. An estimate from the red channel of this
+  /// picture, in linear light, not a measure of ink. Null when it was not
+  /// measured: a picture without colour or with a transparent background, a
+  /// [GeometryKind] that is neither quad nor segment, pixels that cannot be
+  /// parted, or an older report.
+  final double? redRatio;
+  const Occurrence(this.geometry, {this.redRatio});
+  factory Occurrence.fromJson(Map<String, dynamic> j) => Occurrence(
+    OccurrenceGeometry.fromJson(_obj(j['geometry'])),
+    redRatio: _doubleOrNull(j['red_ratio']),
+  );
 }
 
 // ─────────────────────────── Score ───────────────────────────

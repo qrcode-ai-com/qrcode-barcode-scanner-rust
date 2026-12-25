@@ -54,6 +54,19 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - For a code read only at a small size, the report can now give its outline
     and its version. `trace.stages` counts the look as a transform of `direct`
     (spec/07 property 2).
+- **Each copy of a code in a colour picture has its `red_ratio`.** The new
+  optional field of `occurrences[]` is the red light the dark part of the copy
+  sends back over the red light its light part does, estimated from the red
+  channel of the picture in linear light: `0` for black on white, `0.631` for
+  `#d00000` on white, over `1` when the dark part holds more red. The score
+  and its contrast are measured in grey, where a red code looks dark, and
+  nothing in the report said so. It is a number alone: the scanner states no
+  limit, and no detection, score, grade or hint reads it. It is an estimate
+  from a picture and not a measure of ink: a deep red ink can look dark on a
+  screen. The key is absent for a grey picture, a transparent one, a copy
+  whose geometry is neither a `quad` nor a `segment`, and pixels too few or
+  too even to compare (spec/01 § Occurrences). The TypeScript, Python and
+  Flutter types follow (`Occurrence.redRatio` in Dart).
 
 ### Changed
 

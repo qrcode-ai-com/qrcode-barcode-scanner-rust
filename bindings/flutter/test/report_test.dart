@@ -326,6 +326,18 @@ void main() {
       expect([s.reads, s.detections, s.occurrences], [false, false, true]);
     });
 
+    test('the red of a copy is a number, or null where it was not measured', () {
+      final r = report(
+        ',"occurrences":['
+        '{"geometry":{"kind":"segment","points":[{"x":64.5,"y":60.5},{"x":427.5,"y":60.5}],"reader":"rxing"},"red_ratio":0.631},'
+        '{"geometry":{"kind":"segment","points":[{"x":64.5,"y":240.5},{"x":427.5,"y":240.5}],"reader":"rxing"},"red_ratio":0},'
+        '{"geometry":{"kind":"unavailable","points":[],"reader":null}}]',
+        bare,
+      );
+      final occurrences = r.detections.single.occurrences!;
+      expect(occurrences.map((o) => o.redRatio).toList(), [0.631, 0.0, null]);
+    });
+
     test('unavailable has no reader; a newer kind reads as unknown', () {
       final r = report(
         ',"occurrences":['
