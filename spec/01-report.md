@@ -616,7 +616,7 @@ reconciled once has one primary score whatever its number of copies.
 ```jsonc
 {
   "stages": [{
-    "stage":            "pyramid"|"direct"|"enhance"|"deep"|"rescue",
+    "stage":            "pyramid"|"direct"|"enhance"|"deep"|"rescue"|"small",
     "transforms_tried": number,  // attempts executed in this stage
     "ms":               number,  // wall-clock (NOT deterministic)
     "detections_found": number   // RAW engine hits, PRE-merge (rxing+rqrr on one symbol = 2),
@@ -657,7 +657,9 @@ A flag is the OR over both walks when the opposite-background walk ran
 report with `saturation.detections` may miss contents, one with
 `saturation.occurrences` may miss copies or keep two together.
 
-Stage names are stable identifiers. A stage that found something still
+Stage names are stable identifiers, and new ones can appear: `small` (the
+small copy a walk without a matrix code reads last, 07-pipeline.md property
+9) joined them in 0.15.0. A stage that found something still
 completes (consensus within the stage is preserved); the ladder stops at
 stage boundaries, except while every QR Code read so far only signals an
 ECI it could not locate (07-pipeline.md property 2). `detections_found`

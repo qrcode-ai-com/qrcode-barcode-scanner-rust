@@ -1015,7 +1015,7 @@ pub enum PlateColor {
 #[non_exhaustive]
 pub struct StageTrace {
     /// Stage name (stable identifiers: `pyramid` · `direct` · `enhance` ·
-    /// `deep` · `rescue`).
+    /// `deep` · `rescue` · `small`).
     pub stage: String,
     /// Number of transform attempts executed in this stage.
     pub transforms_tried: u32,

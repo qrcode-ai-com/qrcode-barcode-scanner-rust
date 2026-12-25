@@ -33,6 +33,11 @@
 //! attempt — clean RS, no sampling, past the deadline too (a refusal stays a
 //! refusal; cancellation is checked before it) — and the reconciliation of
 //! the whole read set.
+//!
+//! A walk that ends without a matrix code reads a small copy of the picture
+//! last, for the QR family alone ([`SMALL_SIDE`], the `small` stage): a count
+//! of pixels bounds it and the deadline does not, so it takes no time from a
+//! stage, and a picture that a stage reads never pays for it.
 
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -105,7 +110,9 @@ pub struct ScanConfig {
     /// (`Some(0)` cuts immediately; bindings exposing a numeric budget map `0` →
     /// unbounded — see each binding's docs.)
     pub budget_ms: Option<u64>,
-    /// S1 — decode a ≤`pyramid_side` downscale first (cheapest win).
+    /// S1 — decode a ≤`pyramid_side` downscale first (cheapest win), and,
+    /// where the walk ends without a matrix code, a smaller copy for the QR
+    /// family alone (the `small` stage, spec/07 property 9).
     pub pyramid: bool,
     /// S2 — decode the full-resolution luma.
     pub direct: bool,
@@ -167,9 +174,9 @@ pub struct ScanConfig {
     /// them names those: no reader of another symbology runs in any stage,
     /// and the stages that exist for the others are not planned — the
     /// native-resolution completion after a QR pyramid read when no listed
-    /// symbology is outside the QR family, the deep stage when none is
-    /// inside it. A listed symbology is read by the same readers, judged
-    /// and reported as in an unrestricted scan, with the one difference
+    /// symbology is outside the QR family, the deep stage and the small copy
+    /// when none is inside it. A listed symbology is read by the same readers,
+    /// judged and reported as in an unrestricted scan, with the one difference
     /// that fewer readers imply: an unrestricted scan sets each symbol it
     /// reads aside and reads again around it, so a symbol that shares its
     /// rows with one of an unlisted symbology (two linear codes side by
@@ -537,7 +544,8 @@ const MAX_RESCUE_CANDIDATES: usize = crate::rescue::MAX_CANDIDATES;
 
 /// Re-reads per scan (both walks of an alpha fallback together): each
 /// spends at most `engine::locate::MAX_PROBES` format probes and as many
-/// error-correction attempts.
+/// error-correction attempts. The reads of a walk's small copy have what the
+/// walk left of them, and take none from the next walk.
 const MAX_REREADS: usize = 16;
 
 /// Confirmation decodes per walk: at most one per (symbology, bytes).
@@ -550,6 +558,17 @@ const MAX_CONFIRMATIONS: usize = 4;
 /// one step above the smallest count that lost no code of the 100 pages it was
 /// measured on, 128 × 2²⁰.
 const CONFIRMING_PIXELS: u64 = 40 * 2_048 * 2_048;
+
+/// The longest side of the small copy ([`Run::small_copy`]), in pixels. A
+/// measured choice, and not a sharp one: of the pictures the `frame` profile
+/// does not read, every side from 160 to 300 reads about as many, and this
+/// one read the most of those the `full` profile does not read either.
+const SMALL_SIDE: u32 = 224;
+
+/// The pixels the pass over the small copy reads, the regions beside its
+/// reads included, whatever the time: as many as a square copy of the
+/// default `pyramid_side` holds.
+const SMALL_PIXELS: u64 = 512 * 512;
 
 /// One S4 deep-recovery transform recipe. The SAME enumeration drives the
 /// ladder and the score probe ([`crate::score`]'s `CellProbe`) — a symbol
@@ -769,9 +788,29 @@ pub(crate) struct LadderOutcome {
     pub contents: Vec<(ContentKey, Reading)>,
     /// The walk's reads and refusals.
     store: ReadStore,
+    /// What the walk publishes with the reads of its small copy, when they
+    /// add a QR-family symbol to a walk that read no matrix code
+    /// ([`LadderOutcome::adopt_small_copy`]).
+    with_small_copy: Option<Published>,
     /// Re-reads the scan spent.
     rereads: usize,
     pub trace: PipelineTrace,
+}
+
+/// The reads of a walk as its report publishes them.
+#[derive(Debug)]
+struct Published {
+    merged: Vec<MergedDetection>,
+    /// Aligned with `merged` ([`LadderOutcome::contents`]).
+    contents: Vec<(ContentKey, Reading)>,
+    saturation: Saturation,
+}
+
+impl Published {
+    /// Whether one of the detections `family` names is published.
+    fn reads(&self, family: impl Fn(Symbology) -> bool) -> bool {
+        self.merged.iter().any(|d| family(d.symbology))
+    }
 }
 
 impl LadderOutcome {
@@ -782,14 +821,32 @@ impl LadderOutcome {
         self.store.seed(self.rereads)
     }
 
+    /// Publish what the walk's small copy adds to its reads, if anything.
+    /// The scan asks once no other walk can answer. Returns whether it added
+    /// something.
+    pub(crate) fn adopt_small_copy(&mut self) -> bool {
+        let Some(published) = self.with_small_copy.take() else {
+            return false;
+        };
+        self.merged = published.merged;
+        self.contents = published.contents;
+        self.trace.saturation = Some(published.saturation);
+        true
+    }
+
     /// Fold a second walk (the alpha fallback) in: both walks stay in the
     /// trace — their stages, panics and time, and the cut of either (the
     /// report is partial when the deadline prevented a planned unit of one
     /// of them) — and its detections replace these only when it found some.
     /// It started from this walk's refusals and protection ([`run_seeded`])
     /// and applied them place by place, so whatever it publishes already
-    /// stands against them. Returns whether the fallback found a detection.
-    pub(crate) fn fold_fallback(&mut self, fallback: LadderOutcome) -> bool {
+    /// stands against them. The small copies come after both: this walk's
+    /// where the fallback read nothing, else the fallback's. Returns whether
+    /// the fallback found a detection.
+    pub(crate) fn fold_fallback(&mut self, mut fallback: LadderOutcome) -> bool {
+        if !fallback.merged.is_empty() || !self.adopt_small_copy() {
+            fallback.adopt_small_copy();
+        }
         self.trace.stages.extend(fallback.trace.stages);
         self.trace.engine_panics = self
             .trace
@@ -1601,6 +1658,58 @@ impl Run<'_> {
         });
         Ok(stop)
     }
+
+    /// Read the small copy of `work`, [`SMALL_SIDE`] pixels at most, for the
+    /// QR family (`qr_family`) and nothing else: averaged down that far, the
+    /// texture drawn into the modules of an artistic code is gone and the
+    /// modules stay. No linear reader sees it: a number that only the smaller
+    /// size gives is too often wrong.
+    ///
+    /// The last read of a walk that published no matrix code
+    /// ([`Run::finish`]). Its reads are taken in like those of any attempt
+    /// (refused, re-read and reconciled the same way), with their margins
+    /// measured on the copy whatever a stage measured of the same content: a
+    /// stage that read it past the reserve does not decide for the copy. What
+    /// the walk would publish with them comes back, `None` where they add no
+    /// QR-family symbol, and the walk's own reads and re-reads stay as they
+    /// were for a walk over the opposite background.
+    ///
+    /// It reads [`SMALL_PIXELS`] at most, whatever the deadline: counted and
+    /// not timed, it is no planned unit the deadline could cut.
+    fn small_copy(
+        &mut self,
+        work: &LumaImage,
+        qr_family: engine::FormatFilter,
+        luma: &LumaImage,
+        stages: &mut Vec<StageTrace>,
+    ) -> Result<Option<Published>> {
+        self.check_cancel()?;
+        let started = Instant::now();
+        let img = transform::downscale_to(work, SMALL_SIDE);
+        let pixels = std::cell::Cell::new(SMALL_PIXELS);
+        let ends = engine::Ends {
+            cancelled: &|| self.cancel.is_cancelled(),
+            late: &|| self.out_of_budget(),
+            shared: Some(&pixels),
+        };
+        let mut outcome = engine::decode_within(&img, qr_family, ends);
+        self.check_cancel()?;
+        // the count ended the pass, not the deadline: `trace.budget_exhausted`
+        // says nothing of it
+        outcome.cut = false;
+        let (store, rereads) = (self.store.clone(), self.rereads);
+        let measured = std::mem::take(&mut self.margin_rereads);
+        let found = self.collect_attempt(&img, outcome, false);
+        let all = (found > 0).then(|| self.published(luma));
+        (self.store, self.rereads, self.margin_rereads) = (store, rereads, measured);
+        stages.push(StageTrace {
+            stage: "small".to_owned(),
+            transforms_tried: 1,
+            ms: started.elapsed().as_secs_f64() * 1_000.0,
+            detections_found: found,
+        });
+        Ok(all.filter(|all| all.reads(Symbology::is_qr_family)))
+    }
 }
 
 /// One lazily-built decode attempt: the transform closure plus whether its
@@ -2253,6 +2362,15 @@ impl StageFormats {
         }
     }
 
+    /// What the small copy ([`Run::small_copy`]) is read for, on a working
+    /// plane whose longest side is `longest`. It belongs to the pyramid: one
+    /// switch for both, and none where the pyramid's own copy, or the plane,
+    /// is as small.
+    fn small_copy(&self, config: &ScanConfig, longest: u32) -> Option<engine::FormatFilter> {
+        self.qr_family
+            .filter(|_| config.pyramid && config.pyramid_side.min(longest) > SMALL_SIDE)
+    }
+
     /// What the scan looked for, as the trace states it: each listed
     /// symbology once, in declaration order (an unrestricted scan says
     /// nothing).
@@ -2398,7 +2516,8 @@ pub(crate) fn run_seeded(
         // ladder published nothing — a decoded symbol never needs rescuing.
         run.rescue_stage(luma, &mut stages)?;
     }
-    let mut outcome = run.finish(stages, started, &planes.luma)?;
+    let small = reads.small_copy(config, longest).map(|qr| (luma, qr));
+    let mut outcome = run.finish(stages, started, &planes.luma, small)?;
     outcome.trace.formats = reads.listed();
     Ok(outcome)
 }
@@ -2411,11 +2530,19 @@ impl Run<'_> {
     /// reconciliation of the whole read set, each content interpreted
     /// ONCE and its observations grouped into occurrences over the original
     /// `luma` (whatever the deadline: bounded comparisons).
+    ///
+    /// Without a matrix code in it, the walk reads the small copy of its
+    /// working plane (`small`, with the QR-family filter; `None` where the
+    /// walk plans none) and keeps what it adds beside its own reads: the scan
+    /// decides ([`LadderOutcome::adopt_small_copy`]). A walk that never
+    /// started reads nothing here either, and one that its first stage ended
+    /// (a barcode, read at once) stays that short.
     fn finish(
         mut self,
-        stages: Vec<StageTrace>,
+        mut stages: Vec<StageTrace>,
         started: Instant,
         luma: &LumaImage,
+        small: Option<(&LumaImage, engine::FormatFilter)>,
     ) -> Result<LadderOutcome> {
         self.check_cancel()?;
         let attempt = self.next_attempt();
@@ -2426,6 +2553,38 @@ impl Run<'_> {
         for read in parses {
             self.store.collect(read);
         }
+        let own = self.published(luma);
+        let ended = match stages.len() {
+            0 => true,
+            1 => !own.merged.is_empty(),
+            _ => own.reads(|symbology| !symbology.is_linear()),
+        };
+        let with_small_copy = match small {
+            Some((work, qr_family)) if !ended => {
+                self.small_copy(work, qr_family, luma, &mut stages)?
+            }
+            _ => None,
+        };
+        Ok(LadderOutcome {
+            merged: own.merged,
+            contents: own.contents,
+            with_small_copy,
+            rereads: self.rereads,
+            trace: PipelineTrace {
+                stages,
+                engine_panics: self.panics,
+                total_ms: started.elapsed().as_secs_f64() * 1_000.0,
+                budget_exhausted: Some(self.cut),
+                saturation: Some(own.saturation),
+                formats: None,
+            },
+            store: self.store,
+        })
+    }
+
+    /// The reads collected so far, reconciled, each content interpreted
+    /// ONCE and its observations grouped into occurrences over `luma`.
+    fn published(&self, luma: &LumaImage) -> Published {
         // PRIMARY-detection contract: QR family first, then by earliest
         // read — on a flyer carrying a QR + a retail barcode, the scored
         // "primary" (detections[0]) never depends on detector order
@@ -2458,24 +2617,15 @@ impl Run<'_> {
                 )
             })
             .collect();
-        Ok(LadderOutcome {
+        Published {
             merged,
             contents,
-            rereads: self.rereads,
-            trace: PipelineTrace {
-                stages,
-                engine_panics: self.panics,
-                total_ms: started.elapsed().as_secs_f64() * 1_000.0,
-                budget_exhausted: Some(self.cut),
-                saturation: Some(Saturation {
-                    reads: self.store.dropped > 0 || self.store.failed_closed(),
-                    detections: detections_saturated,
-                    occurrences: occurrences_saturated,
-                }),
-                formats: None,
+            saturation: Saturation {
+                reads: self.store.dropped > 0 || self.store.failed_closed(),
+                detections: detections_saturated,
+                occurrences: occurrences_saturated,
             },
-            store: self.store,
-        })
+        }
     }
 }
 
@@ -2487,7 +2637,7 @@ impl Run<'_> {
     fn finish_blank(self, stages: Vec<StageTrace>, started: Instant) -> Result<LadderOutcome> {
         let (width, height) = self.orig;
         let blank = LumaImage::new(vec![255; width as usize * height as usize], width, height);
-        self.finish(stages, started, &blank)
+        self.finish(stages, started, &blank, None)
     }
 }
 
@@ -3975,6 +4125,7 @@ mod ladder_mutant_kills {
             merged: Vec::new(),
             contents: Vec::new(),
             store: ReadStore::default(),
+            with_small_copy: None,
             rereads: 0,
             trace: PipelineTrace {
                 stages: Vec::new(),
@@ -4550,6 +4701,82 @@ mod ladder_mutant_kills {
         config.budget_ms = None;
         let outcome = run(&planes, &config, &CancelToken::new(), None).unwrap();
         assert_eq!(stage_names(&outcome).first().copied(), Some("pyramid"));
+    }
+
+    #[test]
+    fn a_small_copy_follows_the_cancellation_and_not_the_deadline() {
+        let png = qr_png("late", 20);
+        let page = normalize(&ImageInput::encoded(&png), &Limits::default())
+            .unwrap()
+            .luma;
+        let cancel = CancelToken::new();
+        let family = engine::FormatFilter::QrFamily;
+        // late, it reads its count of pixels all the same, and nothing says
+        // that the deadline cut the walk
+        let mut late = fresh_run(&cancel, (page.width(), page.height()));
+        late.deadline = Some(Instant::now());
+        let mut stages = Vec::new();
+        let added = late.small_copy(&page, family, &page, &mut stages).unwrap();
+        let added = added.expect("the code");
+        assert_eq!(added.merged.len(), 1);
+        assert_eq!(added.contents[0].0.raw, b"late");
+        assert!(!late.cut);
+        assert_eq!(stages.len(), 1);
+        assert_eq!(
+            (stages[0].stage.as_str(), stages[0].transforms_tried),
+            ("small", 1)
+        );
+        // what it read is not the walk's
+        assert!(!late.store.found());
+        assert_eq!(late.rereads, 0);
+        // cancelled, it reads nothing
+        cancel.cancel();
+        let end = late.small_copy(&page, family, &page, &mut stages);
+        assert!(matches!(end, Err(ScanError::Cancelled)));
+        assert_eq!(stages.len(), 1, "no other pass ran");
+    }
+
+    #[test]
+    fn a_small_copy_measures_the_margins_of_its_own_reads() {
+        // v2-L, light on dark, which the port alone reads. The walk has read
+        // the same content past the reserve and has spent its margin re-read
+        // of it: it is refused, and a read of unknown margin would be too
+        let text = b"https://qrc-ai.com/v2l";
+        let code = crate::rescue::test_symbols::from_segments(
+            qrcode::Version::Normal(2),
+            qrcode::EcLevel::L,
+            |b| b.push_byte_data(text),
+        );
+        let (width, height) = (code.width(), code.height());
+        let light = code.data().iter().map(|v| 255 - v).collect();
+        let page = LumaImage::new(light, width, height);
+        let key = ContentKey {
+            raw: text.to_vec(),
+            eci: EciEvidence::NoEci,
+            fnc1: Fnc1::None,
+        };
+        let cancel = CancelToken::new();
+        let mut run = fresh_run(&cancel, (width, height));
+        let rank = Rank {
+            attempt: run.next_attempt(),
+            ..Rank::default()
+        };
+        let engine = Some(EngineKind::Rxing);
+        let mut past = Read::new(Symbology::QrCode, key.clone(), engine, rank);
+        past.margin = Margin::Known(-1);
+        run.store.collect(past);
+        run.rereads = 1;
+        run.margin_rereads.push((Symbology::QrCode, key));
+        assert!(run.published(&page).merged.is_empty(), "refused");
+        let family = engine::FormatFilter::QrFamily;
+        let added = run.small_copy(&page, family, &page, &mut Vec::new());
+        let added = added.unwrap().expect("its own margin keeps the content");
+        assert_eq!(added.merged.len(), 1);
+        assert_eq!(added.merged[0].engines, [EngineKind::Rxing]);
+        assert_eq!(added.contents[0].0.raw, text);
+        // and the walk is as it was
+        assert_eq!((run.rereads, run.margin_rereads.len()), (1, 1));
+        assert!(run.published(&page).merged.is_empty());
     }
 
     #[test]
@@ -6397,6 +6624,40 @@ mod qr_codes_alone {
         assert_eq!(passes, [Whole(F::Set(both))]);
         assert_eq!(listed, published);
         assert_eq!(stages, ["pyramid", "direct"]);
+    }
+
+    /// A white picture ruled with black lines, one row in four: nothing to
+    /// read, and no part of one value.
+    fn ruled_page(side: u32) -> LumaImage {
+        let data = (0..side)
+            .flat_map(|y| vec![if y % 4 == 0 { 0u8 } else { 255 }; side as usize])
+            .collect();
+        LumaImage::new(data, side, side)
+    }
+
+    #[test]
+    fn the_small_copy_is_read_for_the_qr_family_alone() {
+        let page = ruled_page(600);
+        let input = ImageInput::luma8(page.data(), 600, 600);
+        let planes = normalize(&input, &Limits::default()).unwrap();
+        let mut config = ScanConfig::frame();
+        config.budget_ms = None;
+        let walk = |config: &ScanConfig| {
+            let (passes, outcome) =
+                rxing_passes(|| run(&planes, config, &CancelToken::new(), None).unwrap());
+            let stages = outcome.trace.stages.iter().map(|s| s.stage.as_str());
+            assert_eq!(stages.collect::<Vec<_>>(), ["pyramid", "direct", "small"]);
+            passes
+        };
+        assert_eq!(
+            walk(&config),
+            [Whole(F::All), Whole(F::All), Whole(F::QrFamily)]
+        );
+        // under a list, the listed symbologies of that family alone
+        config.formats = vec![Symbology::Ean13, Symbology::QrCode];
+        let both = F::Set(engine::Formats::of(&config.formats));
+        let qr = F::Set(engine::Formats::of(&[Symbology::QrCode]));
+        assert_eq!(walk(&config), [Whole(both), Whole(both), Whole(qr)]);
     }
 
     #[test]

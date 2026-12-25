@@ -11,14 +11,17 @@
 | S3 enhance (otsu·invert·stretch·RGB) | ✓ | ✓ | — |
 | S4 deep (15 rungs + grid) | ✓ | — | — |
 | S5 rescue (errors-and-erasures) | ✓ | ✓¹ | ✓¹ |
+| Small copy (≤224px, QR family, last: 07-pipeline.md property 9) | ✓ | ✓ | ✓ |
 | Scoring depth | Full (5 cells/axis) | Reduced (2 cells/axis) | Off (`score: null`) |
 | Alpha placement envelope (01-report § Alpha) | ✓ | — | — |
 
 Format coverage per stage: S1-S3 decode ALL symbologies; S4 (the
 QR-calibrated deep rungs) and S5 restrict to the QR family — paying the
 1D/PDF417/DataMatrix detectors on 17 recovery rungs would starve the
-budget for nothing. The `formats` option narrows every stage to the
-symbologies a host names (§ Formats).
+budget for nothing. The small copy is read for the QR family alone too: a
+linear number that only so small a copy gives is too often wrong. The
+`formats` option narrows every stage to the symbologies a host names
+(§ Formats).
 
 ¹ S5 runs on EVERY profile whenever a rescue candidate was collected, the
 ladder came up empty and budget remains — `fast` collects candidates from
@@ -85,8 +88,9 @@ reading "NO" on valid product output is the documented trap.
   partial (they never set `trace.budget_exhausted`): re-deriving the grids
   `rqrr` decoded (at most 2 orientations each) or detected without
   decoding (at most 4 per attempt, and once more at the end of the walk),
-  the re-read (at most 16 per scan, the margin re-read among them: versions
-  1 and 2 only, at most 12 format probes) — 07-pipeline.md property 6 —
+  the re-read (at most 16 per scan, those of a small copy's reads apart, the
+  margin re-read among them: versions 1 and 2 only, at most 12 format
+  probes) — 07-pipeline.md property 6 —
   the search of an attempt's image for QR Code grids (at most 256 pixels
   looked at for each pixel of the image while three finder patterns are
   tried together, counted and not timed, so the same image gives the same
@@ -104,7 +108,10 @@ reading "NO" on valid product output is the documented trap.
   of a UPC-E, EAN-8, EAN-13 or UPC-A
   read (at most four decodes of its symbology alone per read, each over a
   strip of the attempt's image and ended at its first matching read,
-  07-pipeline.md § Acceptance rule 3). The end-of-walk pass may run after the deadline (at most
+  07-pipeline.md § Acceptance rule 3), and the small copy that a walk
+  without a matrix code reads last (at most 262,144 pixels, the regions
+  beside a code included, counted and not timed, 07-pipeline.md property 9).
+  The end-of-walk pass may run after the deadline (at most
   4 error corrections, no sampling) so that a refusal stays a refusal;
   cancellation is checked before it, before every confirmation decode and
   before every second line.
@@ -126,8 +133,8 @@ A scan looks for every symbology its build reads (01-report.md
 reader of another symbology runs in any stage, and a stage that exists for
 the others is not planned (07-pipeline.md property 2): the
 native-resolution completion for non-QR symbologies when every listed one
-is in the QR family, S4 when none is. Every profile takes the option, and
-its default is no restriction.
+is in the QR family, S4 and the small copy when none is. Every profile
+takes the option, and its default is no restriction.
 
 - **Values**: the wire names of `Symbology`, the ones a report uses —
   `qr_code` · `micro_qr_code` · `rectangular_micro_qr_code` ·

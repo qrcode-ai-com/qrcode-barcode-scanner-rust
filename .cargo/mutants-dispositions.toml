@@ -367,6 +367,14 @@
 # columns they name are unchanged. The new code is without an entry: the next
 # deep-checks run is its measure.
 
+# Re-anchored (2026-12-25) on the tree of the commit that carries this
+# paragraph. The small copy moved 5 entries of ladder.rs: 1261 -> 1318, 1340
+# -> 1397, 1599 -> 1656, 2171 -> 2280, 1109 -> 1166. The exclusions of
+# .cargo/mutants.toml and the anchors of the self-test of
+# scripts/check-mutants-outcome.py moved with their entries. The lines and the
+# columns they name are unchanged. The new code is without an entry: the next
+# deep-checks run is its measure.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -760,7 +768,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1261
+line = 1318
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -772,7 +780,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1340
+line = 1397
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -787,7 +795,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1599
+line = 1656
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -799,7 +807,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2171
+line = 2280
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1178,7 +1186,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1109
+line = 1166
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"

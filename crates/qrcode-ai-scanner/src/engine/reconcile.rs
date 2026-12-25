@@ -505,7 +505,7 @@ pub(crate) struct Seed {
 }
 
 /// The reads of one walk.
-#[derive(Debug, Default)]
+#[derive(Debug, Clone, Default)]
 pub(crate) struct ReadStore {
     reads: Vec<Read>,
     /// Distinct reads past [`MAX_DISTINCT_READS`]: counted, not reconciled.

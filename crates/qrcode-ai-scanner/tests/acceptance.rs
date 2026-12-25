@@ -881,9 +881,12 @@ fn an_ean_or_upca_six_modules_tall_is_published_and_five_are_not() {
     // Acceptance, rule 3): the bands start three modules from the row that
     // read the bars, for every symbology, so bars six modules tall hold one
     // and bars five do not. Refused, the read settles nothing and the walk
-    // runs to its end. From 12 px per module the image is wide enough for
-    // the pyramid: bars six modules tall drawn that large hold no band at
-    // the pyramid's scale, and the full-resolution decode reads them
+    // runs to its end, the small copy included, but for an EAN-8 at 2 px per
+    // module: 198 px wide, it is smaller than that copy. From 12 px per
+    // module the image is wide enough for the pyramid: bars six modules tall
+    // drawn that large hold no band at the pyramid's scale, and the
+    // full-resolution decode reads them, then the small copy looks for a QR
+    // Code beside them
     let none = Vec::<(Symbology, String)>::new();
     for (symbology, text, modules) in held_symbols() {
         for (module, read_at, walk) in [
@@ -891,11 +894,15 @@ fn an_ean_or_upca_six_modules_tall_is_published_and_five_are_not() {
             (4.0, &["direct"][..], &["direct", "enhance", "deep"][..]),
             (
                 12.0,
-                &["pyramid", "direct"][..],
+                &["pyramid", "direct", "small"][..],
                 &["pyramid", "direct", "enhance", "deep"][..],
             ),
         ] {
             let at = format!("{symbology:?} at {module} px per module");
+            let mut walk = owned(walk);
+            if symbology != Symbology::Ean8 || module > 2.0 {
+                walk.push("small".to_owned());
+            }
             assert_eq!(
                 scanned_turned(&modules, module, 6.0, 0.0, false),
                 (vec![(symbology, text.clone())], owned(read_at)),
@@ -903,7 +910,7 @@ fn an_ean_or_upca_six_modules_tall_is_published_and_five_are_not() {
             );
             assert_eq!(
                 scanned_turned(&modules, module, 5.0, 0.0, false),
-                (none.clone(), owned(walk)),
+                (none.clone(), walk),
                 "{at}, five modules"
             );
         }

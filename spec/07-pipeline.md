@@ -14,6 +14,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
   → S4 deep      15 rungs (12 contrast boosts + 3 morphological closes)
                  + size × stretch × {otsu, invert} grid
   → S5 rescue    errors-and-erasures RS over undecoded grids (below)
+  → small copy   ≤224px downscale, QR family alone, where the walk found no
+                 matrix code (property 9)
   → (alpha auto only, zero detections) re-flatten over the OPPOSITE
     background → one more ladder walk within the same budget — both
     walks stay in the trace; `alpha.fallback_used` marks a rescue
@@ -81,11 +83,11 @@ Normative properties:
    **Under a `formats` restriction** (02-profiles.md § Formats) every stage
    reads the listed symbologies only, and a stage that exists for the
    others is not planned: the complementary non-QR pass above runs only
-   when a listed symbology is outside the QR family, and S4 only when one
-   is inside it. The stages keep their order and their attempts, and the
-   exit rule above reads what the listed readers found: a restricted walk
-   can go further than an unrestricted one that stopped on a symbology the
-   restriction leaves out.
+   when a listed symbology is outside the QR family, and S4 and the small
+   copy (property 9) only when one is inside it. The stages keep their order
+   and their attempts, and the exit rule above reads what the listed readers
+   found: a restricted walk can go further than an unrestricted one that
+   stopped on a symbology the restriction leaves out.
 3. **Budget + cancel checked between attempts**, and between the regions
    the general engine reads inside one: a cancelled scan reads no other, and
    one past its deadline no other once the attempt has read a fixed number of
@@ -181,13 +183,15 @@ Normative properties:
    grid it re-derived, in the same attempt carries the same content (same
    bytes, a matching account) where the read lies (the read lies inside
    it), or a recorded refusal withholds the read (below). At most 16
-   re-reads per scan.
+   re-reads per scan, those of a small copy's reads (property 9) apart: they
+   have what their walk left of the 16 and take nothing from the next walk.
 
    It also runs, for its correction margin only, for a QR Code port read
    at EC level L or M that no other read of its content measured with a
    margin of zero or more (§ Acceptance): candidates are versions 1 and 2
    only (at most 12 format probes and 12 error-correction attempts), once
-   per content in a walk, within the 16 re-reads per scan. Such a re-read
+   per content in a walk and once more in its small copy (property 9),
+   within the 16 re-reads per scan. Such a re-read
    changes nothing else of the read; a re-read that locates a read records
    the margin of the word it read.
    - The scanner samples the attempt image at the four outer symbol
@@ -370,6 +374,40 @@ Normative properties:
    the pass made over it, and with it the answer that pass had. Score
    cells, envelope probes and confirmation decodes read one symbology and
    leave nothing out.
+
+9. **A walk that finds no matrix code reads a small copy last.** After the
+   last stage that ran, S5 included, a walk with no matrix code to publish
+   reads a copy of the image of 224 pixels a side at most, for the QR-family
+   symbologies the scan looks for and for no other. Averaged down that far,
+   the texture drawn into the modules of an artistic code is gone and the
+   modules stay. It is the `small` stage of the trace, one transform. Its
+   reads join the walk's (property 6, with the same refusals and the same
+   acceptance): a QR-family symbol then comes before the linear ones, as
+   always. Their correction margins are measured on the copy: a content that
+   a stage read past the reserve, and that the walk therefore refuses, is
+   published when the copy reads it within. No linear reader sees the copy: a
+   number that only so small a copy gives is too often wrong.
+
+   It is not planned when the image is no larger than 224 pixels, when
+   `pyramid` is off, when `pyramid_side` is 224 or less, or under a `formats`
+   list without a QR-family symbology. Nor is it read by a walk that never
+   started, or by one its first stage ended (it read a barcode at once).
+
+   A transparent input's walk over the opposite background comes before what
+   the first walk's small copy read, and publishes instead of it when it finds
+   anything.
+
+   A walk whose stages read a matrix code has no `small` stage: what it
+   publishes, the score of it and its time are what they are without one. For
+   the others the pass is one more, over at most 262,144 pixels, counted and
+   not timed: it takes no time from a stage before it, runs in a scan whose
+   deadline has passed (02-profiles.md § Budget semantics) and stops when the
+   scan is cancelled.
+
+   The copy is often readable long before S3 or S4 reads the same code, and
+   is still read last: the geometry, and with it the correction margin and
+   the score, would come from the copy instead (measured: another score for
+   14 of 126 such pictures, another margin for 30).
 
 ## Acceptance
 

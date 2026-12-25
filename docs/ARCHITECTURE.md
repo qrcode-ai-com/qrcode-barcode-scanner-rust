@@ -89,6 +89,9 @@ ImageInput (Encoded | Rgba8 | Luma8)
                      RS (Forney 1965) with confidence-marked erasures —
                      e + 2t ≤ d − p, twice the budget where the art lives,
                      two parity codewords left unspent per erased block
+       small copy    ≤224px, QR family alone, last, where the walk found no
+                     matrix code: 262,144 pixels at most, whatever the
+                     deadline (spec/07 property 9)
                      per attempt: rqrr, then rxing (no node of one value
                      read; its passes that read no QR-family symbol left
                      out where the image is one value outside the QR codes

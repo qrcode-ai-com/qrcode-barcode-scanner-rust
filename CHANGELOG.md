@@ -6,6 +6,29 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ## Unreleased
 
+### Added
+
+- **A small copy of the picture is read for QR codes.** A scan that has found
+  no QR code or other matrix code ends with one more look, at a copy of 224
+  pixels a side at most. That small, the texture drawn over an artistic code
+  is gone and the code stays. The `frame` profile, which looks at a picture
+  at two sizes only, now reads 157 of 172 artistic pictures, against 44, and
+  323 of 380 simulated photographs, against 306. The `full` profile already
+  read most of them: 171, against 168, and 370, against 369. Of 487 real
+  photographs that hold a code, `frame` reads 398, against 393, and `full`
+  431, against 428.
+  - A picture whose QR code was read keeps its report, its score and its
+    time. Of the pictures measured without a budget, 2,744 in `frame` and
+    2,115 in `full`, none lost a code and none gained a wrong one.
+  - The others cost about 2 ms more, 11 at most in that measure. A count of
+    pixels bounds the look and the budget does not: a scan whose time has
+    run out still takes it.
+  - Barcodes are not looked for in the copy: a number that only so small a
+    copy gives is too often wrong. A QR code beside a barcode can now be
+    added to it, and is then the first detection.
+  - `trace.stages` names the look `small`. It follows the `pyramid` option,
+    and does not run when `formats` lists no QR code (spec/07 property 9).
+
 ### Changed
 
 - **A scan ends closer to its time.** The time budget and the cancellation

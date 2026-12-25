@@ -258,6 +258,8 @@ impl Scanner {
                 context.adopt_background(alt_background);
                 fallback_used = true;
             }
+        } else {
+            outcome.adopt_small_copy();
         }
         // Score the primary (first) detection when the profile asks for it;
         // its stress cells and envelope probes match its content (aligned

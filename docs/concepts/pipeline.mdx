@@ -24,6 +24,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
                 then a size × stretch × binarization grid
   S5 rescue     errors-and-erasures RS over grids the engines read
                 but could not decode
+  small copy    ≤224px downscale — QR codes only, where no stage found a
+                matrix code
   → (alpha auto, zero detections) retry over the OPPOSITE background
   → reconcile reads by content identity → score → alpha placement
     envelope → ScanReport
@@ -44,7 +46,15 @@ documented failure class:
 | S4 boosts | low-contrast art texture (multiplicative contrast crush) |
 | S4 morphological closes | **blob/dot pixel styles** — gaps between sub-module blobs read as noise until closed |
 | S5 rescue | **logo-occluded symbols** past the engines' RS error wall |
+| Small copy | artistic codes whose texture hides them at full size, in the `frame` profile above all, which has no S3 or S4 |
 | alpha flatten + retry | **transparent exports** — the class where the verdict used to depend on which tool wrote the PNG (canvas stores black under the alpha, editors often white); the flatten pins it, the opposite-background retry kills the false "no detection", and `report.alpha.envelope` answers *over which backgrounds the design keeps decoding* with tested probes |
+
+The small copy is read last, and only by a scan that found no QR code or
+other matrix code. A picture that a stage reads keeps its report, its score
+and its time. The others cost about two milliseconds more: the copy is so
+small that a count of pixels bounds it, and a scan whose budget has run out
+still reads it. Barcodes are never looked for in it, because a number that
+only so small a copy gives is too often wrong.
 
 A host that handles only some symbologies names them with the `formats`
 option: every stage then reads those alone, a stage that exists for the
