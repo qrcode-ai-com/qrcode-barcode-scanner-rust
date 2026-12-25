@@ -3,8 +3,9 @@
 //!
 //! Replaces the v0.2 RNG brute force: the attempt sequence is a fixed,
 //! declared order, so the same input under the same config always walks the
-//! same path. Budget (wall clock, attempt-granular — an engine call is not
-//! interruptible) and cooperative cancellation are checked between attempts.
+//! same path. Budget (wall clock) and cooperative cancellation are checked
+//! between attempts, and between the regions an rxing pass reads
+//! ([`engine::Ends`]): one reading is not interruptible.
 //! Early exit happens at stage boundaries: a stage that finds something
 //! still completes, so consensus data within that stage is preserved — and
 //! a stage that found only QR Code reads whose ECI declarations are
@@ -60,7 +61,8 @@ impl CancelToken {
         Self::default()
     }
 
-    /// Request cancellation — honoured at the next attempt boundary.
+    /// Request cancellation — honoured at the next attempt boundary, or at
+    /// the next region the attempt reads.
     pub fn cancel(&self) {
         self.0.store(true, Ordering::Relaxed);
     }
@@ -114,9 +116,9 @@ pub struct ScanConfig {
     /// Longest side of the S1 pyramid attempt.
     pub pyramid_side: u32,
     /// Hard cap on the longest side of ANY image handed to the engines —
-    /// the wall-clock of one engine call is otherwise unbounded (a single
-    /// rxing `TryHarder` pass on 64MP runs for minutes and is not
-    /// interruptible). Detections are rescaled to original coordinates.
+    /// the wall-clock of one reading is otherwise unbounded (a single rxing
+    /// `TryHarder` reading of 64MP is not interruptible). Detections are
+    /// rescaled to original coordinates.
     pub max_engine_side: u32,
     /// Stress-scoring depth applied after a successful decode.
     pub score_depth: ScoreDepth,
@@ -541,6 +543,14 @@ const MAX_REREADS: usize = 16;
 /// Confirmation decodes per walk: at most one per (symbology, bytes).
 const MAX_CONFIRMATIONS: usize = 4;
 
+/// The pixels the confirmation decodes of a walk read between them, each its
+/// whole image at least: their one bound, since they do not follow the clock
+/// ([`Run::confirm`]). It ends the case nothing else would end, and is no
+/// promise of time. A code lost is not told and a late answer is, so it stands
+/// one step above the smallest count that lost no code of the 100 pages it was
+/// measured on, 128 × 2²⁰.
+const CONFIRMING_PIXELS: u64 = 40 * 2_048 * 2_048;
+
 /// One S4 deep-recovery transform recipe. The SAME enumeration drives the
 /// ladder and the score probe ([`crate::score`]'s `CellProbe`) — a symbol
 /// that only decodes via rung N must measure its stress margin in that
@@ -826,6 +836,8 @@ struct Run<'a> {
     margin_rereads: Vec<(Symbology, ContentKey)>,
     /// The contents a confirmation decode ran for, in walk order.
     confirmations: Vec<(Symbology, Vec<u8>)>,
+    /// What is left of [`CONFIRMING_PIXELS`].
+    confirming: std::cell::Cell<u64>,
     panics: u8,
     /// The deadline prevented a planned unit of the walk.
     cut: bool,
@@ -920,6 +932,7 @@ impl<'a> Run<'a> {
             rereads,
             margin_rereads: Vec::new(),
             confirmations: Vec::new(),
+            confirming: std::cell::Cell::new(CONFIRMING_PIXELS),
             panics: 0,
             cut: false,
             plane: None,
@@ -1298,6 +1311,7 @@ impl Run<'_> {
         inverts: bool,
     ) -> u32 {
         self.panics = self.panics.saturating_add(outcome.panics);
+        self.cut |= outcome.cut;
         let delivered = u32::try_from(outcome.detections.len()).unwrap_or(u32::MAX);
         let dims = (img.width(), img.height());
         let index = self.next_attempt();
@@ -1370,9 +1384,14 @@ impl Run<'_> {
     /// `plane` at three quarters of its size, collected as an attempt of its
     /// own (its reads in no stage count). At most one per content and
     /// [`MAX_CONFIRMATIONS`] per walk, whatever the budget left, never after
-    /// cancellation. The pinned rxing includes the RSS-14 padding underflow
-    /// fix, so small `DataBar` images receive this independent read too.
+    /// cancellation. The contents of one symbology in `pending` share theirs:
+    /// each would be the same decode of the same plane. Together they read
+    /// [`CONFIRMING_PIXELS`] and no more, whatever the clock says: the same
+    /// regions on every machine, so the report stays final. The pinned rxing
+    /// includes the RSS-14 padding underflow fix, so small `DataBar` images
+    /// receive this independent read too.
     fn confirm(&mut self, plane: &LumaImage, pending: Vec<(Symbology, Vec<u8>)>, inverts: bool) {
+        let mut decoded = Vec::new();
         for (symbology, raw) in pending {
             if self.cancel.is_cancelled() || self.confirmations.len() >= MAX_CONFIRMATIONS {
                 return;
@@ -1386,10 +1405,23 @@ impl Run<'_> {
                 continue;
             }
             self.confirmations.push((symbology, raw));
+            if decoded.contains(&symbology) {
+                continue;
+            }
+            decoded.push(symbology);
             let longest = plane.width().max(plane.height());
             let small = transform::downscale_to(plane, longest * 3 / 4);
-            let mut outcome =
-                engine::decode_filtered(&small, engine::FormatFilter::Only(symbology));
+            let only = engine::FormatFilter::Only(symbology);
+            // no clock (spec/02 § Budget semantics): `CONFIRMING_PIXELS`
+            // bounds what the confirmations of a walk read
+            let ends = engine::Ends {
+                cancelled: &|| self.cancel.is_cancelled(),
+                late: &|| true,
+                shared: Some(&self.confirming),
+            };
+            let mut outcome = engine::decode_within(&small, only, ends);
+            // not the deadline's doing: `trace.budget_exhausted` stays
+            outcome.cut = false;
             let _ = self.hold_to_second_line(&small, &mut outcome);
             let _ = self.collect_attempt(&small, outcome, inverts);
         }
@@ -1423,17 +1455,26 @@ impl Run<'_> {
     fn decode(&self, img: &LumaImage, filter: engine::FormatFilter) -> engine::EngineOutcome {
         #[cfg(feature = "engine-rxing")]
         if let Some(narrowed) = narrowed(filter) {
-            return engine::decode_narrowed(img, filter, |rqrr| {
-                if self.nothing_but_qr_codes(img, rqrr) {
-                    narrowed
-                } else {
-                    Some(engine::RxingPass::Whole(filter))
-                }
+            return self.within(|ends| {
+                engine::decode_narrowed(img, filter, ends, |rqrr| {
+                    if self.nothing_but_qr_codes(img, rqrr) {
+                        narrowed
+                    } else {
+                        Some(engine::RxingPass::Whole(filter))
+                    }
+                })
             });
         }
-        #[cfg(not(feature = "engine-rxing"))]
-        let _ = self;
-        engine::decode_filtered(img, filter)
+        self.within(|ends| engine::decode_within(img, filter, ends))
+    }
+
+    /// `pass` under the walk's own ends: its cancellation, its deadline.
+    fn within<T>(&self, pass: impl FnOnce(engine::Ends<'_>) -> T) -> T {
+        pass(engine::Ends {
+            cancelled: &|| self.cancel.is_cancelled(),
+            late: &|| self.out_of_budget(),
+            shared: None,
+        })
     }
 
     /// Whether every pixel of `img` outside the QR-family symbols known in
@@ -1761,6 +1802,13 @@ fn reads_on_a_second_line(
     cancelled: &dyn Fn() -> bool,
     panics: &mut u8,
 ) -> bool {
+    // a line is read to its end whatever the scan's time (spec/02 § Budget
+    // semantics); only a cancellation ends it
+    let ends = engine::Ends {
+        cancelled,
+        late: &|| false,
+        shared: None,
+    };
     let ([a, b, ..], Some(bars)) = (hit.footprint.points.as_slice(), bars(hit.symbology)) else {
         return false;
     };
@@ -1772,9 +1820,8 @@ fn reads_on_a_second_line(
             return false;
         }
         second(&line, img).is_some_and(|band| {
-            let probe = engine::probe(&band, hit.symbology, EngineKind::Rxing, &|read| {
-                read.raw == hit.raw
-            });
+            let same = |read: &RawDetection| read.raw == hit.raw;
+            let probe = engine::probe(&band, hit.symbology, EngineKind::Rxing, &same, ends);
             *panics = panics.saturating_add(probe.panics);
             probe.accepted
         })
@@ -2230,8 +2277,8 @@ pub(crate) fn run_seeded(
     seed: Seed,
 ) -> Result<LadderOutcome> {
     let started = Instant::now();
-    // Engines never see anything bigger than max_engine_side: one rxing
-    // TryHarder pass on a huge image is an unbounded, uninterruptible burn.
+    // Engines never see anything bigger than max_engine_side: one reading of
+    // a huge image is an unbounded, uninterruptible burn.
     let work = transform::downscale_to(&planes.luma, config.max_engine_side);
     let mut run = Run::new(
         cancel,
@@ -4685,6 +4732,32 @@ mod ladder_mutant_kills {
     }
 
     #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn the_scan_ends_a_pass_over_a_page_of_codes() {
+        // an attempt in flight ends with the scan: past the deadline what it
+        // read stays and the report is partial; cancelled, no report is made
+        let page = engine::sheet_of_qr_codes(6);
+        let dims = (page.width(), page.height());
+        let cancel = CancelToken::new();
+        let mut run = late_run(&cancel, dims);
+        let outcome =
+            engine::reading_little(&page, || run.decode(&page, engine::FormatFilter::All));
+        assert!(outcome.cut, "the pass went on past the deadline");
+        assert!(run.collect_attempt(&page, outcome, false) > 0);
+        let walked = run.finish_blank(Vec::new(), Instant::now()).unwrap();
+        assert!(!walked.merged.is_empty(), "what was read stays");
+        assert_eq!(walked.trace.budget_exhausted, Some(true));
+
+        cancel.cancel();
+        let mut run = fresh_run(&cancel, dims);
+        let outcome = run.decode(&page, engine::FormatFilter::All);
+        assert!(outcome.cut, "the pass went on once cancelled");
+        run.collect_attempt(&page, outcome, false);
+        let walked = run.finish_blank(Vec::new(), Instant::now());
+        assert!(matches!(walked, Err(ScanError::Cancelled)), "{walked:?}");
+    }
+
+    #[test]
     fn the_end_of_walk_pass_runs_past_the_deadline_unflagged() {
         // rqrr's grid from one attempt, rxing's read from another: the pass
         // that brings them together has no budget and cuts nothing
@@ -4759,8 +4832,9 @@ mod ladder_mutant_kills {
 
     #[test]
     fn confirmation_decodes_are_bounded_clock_free_and_cancellable() {
-        // At most one per content and four per walk, including DataBar;
-        // past the deadline too, never after cancellation.
+        // At most one per content and four per walk, including DataBar, those
+        // of one symbology sharing theirs; past the deadline too, never after
+        // cancellation.
         let plane = LumaImage::new(vec![255; 64 * 64], 64, 64);
         let upce = |raw: &[u8]| (Symbology::UpcE, raw.to_vec());
         let cancel = CancelToken::new();
@@ -4786,11 +4860,54 @@ mod ladder_mutant_kills {
                 upce(b"4")
             ]
         );
-        assert_eq!(run.attempts, attempts + 4, "one rank per decode");
+        assert_eq!(run.attempts, attempts + 2, "one rank per decode");
         cancel.cancel();
         let mut run = fresh_run(&cancel, (64, 64));
         run.confirm(&plane, vec![upce(b"7")], false);
         assert_eq!(run.confirmations.len(), 0);
+    }
+
+    #[test]
+    #[cfg(feature = "engine-rxing")]
+    fn the_confirmations_of_a_walk_read_a_count_of_pixels_and_ask_no_clock() {
+        // a page of codes side by side, each of them asked again at three
+        // quarters of the size: past the deadline as before it, the decode
+        // reads the same regions, and the report it gives is final
+        let page = engine::sheet_of_qr_codes(6);
+        let dims = (page.width(), page.height());
+        let cancel = CancelToken::new();
+        let confirmed = |mut run: Run<'_>, pixels: u64| {
+            run.confirming.set(pixels);
+            let mut left = Vec::new();
+            for raw in [&b"CODE 35"[..], b"none of them"] {
+                run.confirm(&page, vec![(Symbology::QrCode, raw.to_vec())], false);
+                left.push(run.confirming.get());
+            }
+            let walked = run.finish_blank(Vec::new(), Instant::now()).unwrap();
+            assert_eq!(walked.trace.budget_exhausted, Some(false));
+            (walked.merged.len(), left)
+        };
+        let whole = confirmed(fresh_run(&cancel, dims), u64::MAX);
+        let read: Vec<u64> = whole.1.iter().map(|left| u64::MAX - left).collect();
+        assert_eq!(read[1], 2 * read[0], "each takes what it read off");
+        // two contents one attempt read share one decode
+        let mut run = fresh_run(&cancel, dims);
+        run.confirming.set(u64::MAX);
+        let pending = [&b"CODE 35"[..], b"none of them"];
+        let pending = pending
+            .map(|raw| (Symbology::QrCode, raw.to_vec()))
+            .to_vec();
+        run.confirm(&page, pending, false);
+        assert_eq!(run.confirmations.len(), 2, "each counts");
+        assert_eq!(u64::MAX - run.confirming.get(), read[0]);
+        // the page takes more than the bound given here: the first decode
+        // spends all of it but a remainder no region fits in
+        let little = read[0] / 2;
+        let in_time = confirmed(fresh_run(&cancel, dims), little);
+        assert!(in_time.0 > 1, "{in_time:?}: the page is read");
+        assert!(in_time.1[0] < read[0] / 8, "{in_time:?} of {little}");
+        assert_eq!(in_time.1[1], 0, "the second reads its image alone");
+        assert_eq!(confirmed(late_run(&cancel, dims), little), in_time);
     }
 
     #[test]
@@ -5880,8 +5997,10 @@ mod second_line {
     #[test]
     #[cfg(feature = "engine-rxing")]
     fn the_first_line_that_reads_ends_the_search_and_a_cancelled_walk_looks_for_none() {
-        // the question is asked before each line: once when the first band
-        // reads, four times when no line does
+        // the question is asked before each line, and again by the pass that
+        // reads one: twice when the first band reads. When no line does, it
+        // is asked before all four, and by the passes over the two that are
+        // turned: the bands beside a row alone are blank, and none reads them
         let asked = std::cell::Cell::new(0u32);
         let ask = || {
             asked.set(asked.get() + 1);
@@ -5890,11 +6009,11 @@ mod second_line {
         let tall = upce(140, 20..120);
         let reads = upce_reads(&tall);
         assert!(reads_on_a_second_line(&tall, &reads[0], &ask, &mut 0));
-        assert_eq!(asked.replace(0), 1);
+        assert_eq!(asked.replace(0), 2);
         let flat = upce(140, 70..71);
         let single = upce_reads(&flat);
         assert!(!reads_on_a_second_line(&flat, &single[0], &ask, &mut 0));
-        assert_eq!(asked.replace(0), 4);
+        assert_eq!(asked.replace(0), 4 + 2);
         // cancelled: no line is looked for, and the read is not kept
         assert!(!reads_on_a_second_line(&tall, &reads[0], &|| true, &mut 0));
         let cancel = CancelToken::new();

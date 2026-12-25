@@ -73,7 +73,8 @@ published (`qrcode-ai-scanner-node`, `qrcode-ai-scanner-wasm`,
 ```
 ImageInput (Encoded | Rgba8 | Luma8)
   → normalize        validate Limits · BT.601 luma · keep RGB planes lazily
-  → ladder           deterministic stage sequence · budget + cancel between attempts
+  → ladder           deterministic stage sequence · budget + cancel between attempts, and
+                     between regions of one (the budget past 16,777,216 pixels read)
        S1 pyramid    ≤512px downscale attempt first (cheapest, often best)
        S2 direct     full-resolution luma
        S3 enhance    otsu · invert · contrast stretch · R/G/B channels

@@ -53,7 +53,7 @@ let scanner = Scanner::builder()
 // the standard call — "no QR" is Ok(empty), never Err
 let report = scanner.scan(ImageInput::encoded(&bytes))?;
 
-// cooperative cancellation (checked between attempts/cells)
+// cooperative cancellation (checked between attempts/cells, and between the regions one reads)
 let cancel = CancelToken::new();
 let handle = cancel.clone();           // fire from another thread
 let report = scanner.scan_cancellable(ImageInput::encoded(&bytes), &cancel)?;

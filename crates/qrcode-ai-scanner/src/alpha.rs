@@ -271,12 +271,7 @@ impl AlphaContext {
             if !bound.admit()? {
                 return Ok(None);
             }
-            Ok(Some(crate::score::cell_passes(
-                &over(bg),
-                expected,
-                cell,
-                bound,
-            )))
+            crate::score::cell_passes(&over(bg), expected, cell, bound)
         };
 
         let mut probes: Vec<(u8, bool)> = Vec::with_capacity(ENVELOPE_RUNGS.len() + 4);

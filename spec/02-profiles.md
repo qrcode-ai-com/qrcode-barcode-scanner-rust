@@ -39,9 +39,14 @@ reading "NO" on valid product output is the documented trap.
   scoring and the envelope share that deadline. Decoding and normalizing
   the image are bounded by the input limits (§ Anti-DoS limits), not by
   the budget.
-- Granularity is the ATTEMPT/CELL: an in-flight engine call is not
-  interruptible (which is why engine inputs are size-capped — see Limits —
-  and why the search for QR Code grids is bounded, below).
+- Granularity is the ATTEMPT/CELL, and inside one the REGION. The general
+  engine reads an attempt's image, then the regions beside each code it
+  found, and is asked before each: it stops once the scan is cancelled
+  and, past the deadline, once it has read 16,777,216 pixels, four
+  pictures of 2,048 by 2,048. The attempt keeps the codes read until then.
+  One reading of a region is not interruptible (which is why engine inputs
+  are size-capped — see Limits), nor is the search for QR Code grids
+  (bounded, below).
 - Override per call: Rust `ScanProfile::Custom(config)` ·
   CLI `--budget-ms` · Node `budgetMs` ·
   WASM `budget_ms` (positional arg #5 of `scan_image`, #5 of `scan_frame`) ·
@@ -60,7 +65,8 @@ reading "NO" on valid product output is the documented trap.
   stage (including a stage the walk continues to because every QR Code
   read so far only signals an ECI it could not locate — 07-pipeline.md
   property 2), the opposite-background walk, a rescue candidate, a score
-  calibration step or stress cell, a knee bisection, an envelope probe.
+  calibration step or stress cell, a knee bisection, an envelope probe, a
+  region of an attempt's image past what is read whatever the time (above).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
   - `false` = **FINAL**: the report equals the unbounded report for the
@@ -91,8 +97,11 @@ reading "NO" on valid product output is the documented trap.
   sheet of 361 codes has 11,254 at most, which bounds the memory of the
   search as well), the confirmation
   decode of a read the acceptance holds for
-  confirmation (at most one per content and four per walk, 07-pipeline.md
-  § Acceptance), and the second lines of a UPC-E, EAN-8, EAN-13 or UPC-A
+  confirmation (at most one per content and four per walk, which read
+  167,772,160 pixels between them, each its whole image at least, counted
+  and not timed, 07-pipeline.md § Acceptance: the count ends the case that
+  nothing else would end and is no promise of time), and the second lines
+  of a UPC-E, EAN-8, EAN-13 or UPC-A
   read (at most four decodes of its symbology alone per read, each over a
   strip of the attempt's image and ended at its first matching read,
   07-pipeline.md § Acceptance rule 3). The end-of-walk pass may run after the deadline (at most
@@ -327,7 +336,8 @@ with a code: the core parses them for every surface (`QRS-006`, § Formats,
 
 ## Cancellation
 
-- Rust: `scan_cancellable(&CancelToken)` — checked between attempts/cells.
+- Rust: `scan_cancellable(&CancelToken)` — checked between attempts/cells,
+  and between the regions one of them reads (§ Budget semantics).
 - Node: `AbortSignal` rejects QUEUED tasks only; a RUNNING scan is not
   interrupted (in-flight cancel is NOT wired — by design at ≤4 s budgets):
   once its image is decoded, the budget stops its planned work at attempt

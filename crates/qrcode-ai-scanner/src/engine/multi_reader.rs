@@ -47,6 +47,13 @@
 //!    reads or panics there — pinned for each reader the dispatch can reach,
 //!    black and white, from one pixel to a pyramid's side
 //!    (`*_reads_nothing_of_one_value`). Upstream read it and found nothing.
+//! 8. **The scan can end the walk.** Each read is asked of the pass's
+//!    [`Reach`] first. Once the scan is cancelled nothing more is read. Past
+//!    its deadline the walk goes on until the pass has read [`READ_ANYWAY`]
+//!    pixels, its image first, and then stops. A pass can be given a count
+//!    of pixels instead, which it shares with others and which holds whatever
+//!    the time ([`Ends::shared`]). What was read until then is kept. Upstream
+//!    asks nothing of the scan.
 
 /*
  * Copyright 2009 ZXing authors
@@ -64,6 +71,9 @@
  * limitations under the License.
  */
 
+use std::cell::Cell;
+use std::ops::ControlFlow;
+
 use rxing::BarcodeFormat as F;
 use rxing::RXingResultMetadataType as MetaKey;
 use rxing::RXingResultMetadataValue as MetaValue;
@@ -80,13 +90,94 @@ use rxing::{
     Reader, point,
 };
 
-use super::occurrence;
+use super::{Ends, occurrence};
 use crate::input::LumaImage;
 use crate::report::Point;
 
 /// The recursion's limits, upstream's.
 const MIN_DIMENSION_TO_RECUR: f32 = 100.0;
 const MAX_DEPTH: u32 = 4;
+
+/// The pixels a pass may read whatever the clock says (change 8), its image
+/// first: four times the largest image the default `max_engine_side` lets in.
+/// The regions overlap, so a code found late in the walk is read even when
+/// the scan's time ends meanwhile. It is a count of pixels, and not of times
+/// the image. One photograph of 598 decides the figure: its code needs between
+/// 13 and 14 million.
+const READ_ANYWAY: u64 = 4 * 2_048 * 2_048;
+
+#[cfg(test)]
+thread_local! {
+    /// Test-only: what this thread's passes read in place of
+    /// [`READ_ANYWAY`], so that a small page shows what a large one does.
+    pub(super) static READ_IN_A_TEST: Cell<u64> = const { Cell::new(READ_ANYWAY) };
+}
+
+/// How far the walks of one rxing pass over one image may go (change 8).
+pub(super) struct Reach<'a> {
+    /// The scan's own ends: a cancelled one reads nothing more, a late one
+    /// nothing more once `left` is spent.
+    ends: Ends<'a>,
+    /// The pixels still read however late it is, or whatever the time where
+    /// the pass shares them ([`Ends::shared`]); `None` before the first read,
+    /// which sets it.
+    left: Cell<Option<u64>>,
+    /// A region was left unread.
+    cut: Cell<bool>,
+}
+
+impl<'a> Reach<'a> {
+    pub(super) fn new(ends: Ends<'a>) -> Self {
+        Self {
+            ends,
+            left: Cell::new(None),
+            cut: Cell::new(false),
+        }
+    }
+
+    /// Whether a region of `width` × `height` pixels may be read. The first
+    /// one asked is the whole image: the pass was admitted, so it is read
+    /// however late it is, unless the scan was cancelled since.
+    fn admits(&self, width: usize, height: usize) -> bool {
+        if self.cut.get() || (self.ends.cancelled)() {
+            self.cut.set(true);
+            return false;
+        }
+        let pixels = u64::try_from(width.saturating_mul(height)).unwrap_or(u64::MAX);
+        let left = self.left.get().unwrap_or_else(|| {
+            let anyway = READ_ANYWAY;
+            #[cfg(test)]
+            let anyway = READ_IN_A_TEST.get().min(anyway);
+            self.ends.shared.map_or(anyway, Cell::get).max(pixels)
+        });
+        let ended = || self.ends.shared.is_some() || (self.ends.late)();
+        if pixels > left && ended() {
+            self.cut.set(true);
+            return false;
+        }
+        let left = left.saturating_sub(pixels);
+        self.left.set(Some(left));
+        if let Some(shared) = self.ends.shared {
+            shared.set(left);
+        }
+        true
+    }
+
+    /// Whether a region was left unread: what the pass did not read is
+    /// unknown, not absent.
+    pub(super) fn cut(&self) -> bool {
+        self.cut.get()
+    }
+}
+
+/// Why a walk ended before its last region.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum End {
+    /// `stop` accepted the last read made (change 6).
+    Accepted,
+    /// The pass's [`Reach`] ended (change 8).
+    Cut,
+}
 
 /// Formats one node may pass over (change 3): more than a reader has.
 const MAX_PASSED: usize = 8;
@@ -290,16 +381,18 @@ impl NodeReader for FormatReader {
 /// `luma`): the read, then the regions left of, above, right of and below
 /// it, recursively; duplicates filtered (module doc). The walk ends at the
 /// first read `stop` accepts, which is then the only one returned (module
-/// doc, change 6).
+/// doc, change 6), or where `reach` ends (change 8).
 pub(super) fn decode_multiple<R: NodeReader, B: Binarizer>(
     reader: &mut R,
     image: &mut BinaryBitmap<B>,
     hints: &DecodeHints,
     luma: &LumaImage,
     stop: &dyn Fn(&RXingResult) -> bool,
+    reach: &Reach<'_>,
 ) -> Result<Vec<RXingResult>> {
     let mut results = Vec::new();
-    if recurse(reader, image, hints, &mut results, (0, 0), 0, stop) {
+    let ended = recurse(reader, image, hints, &mut results, (0, 0), 0, stop, reach);
+    if ended == ControlFlow::Break(End::Accepted) {
         // the accepted read is the last one made
         return Ok(results.pop().into_iter().collect());
     }
@@ -427,14 +520,17 @@ fn scan_line(points: &[rxing::Point]) -> Option<[Point; 2]> {
 }
 
 /// Upstream's recursion (`GenericMultipleBarcodeReader::doDecodeMultiple`),
-/// with changes 2 to 4, 6 and 7 of the module doc. Returns whether `stop`
-/// accepted a read: the walk is over, and that read is the last of
-/// `results`.
+/// with changes 2 to 4 and 6 to 8 of the module doc. A break ends the whole
+/// walk: [`End::Accepted`] when `stop` accepted the last of `results`.
 #[expect(
     clippy::cast_possible_truncation,
     clippy::cast_sign_loss,
     clippy::cast_precision_loss,
     reason = "upstream's crop arithmetic on finite in-image point coordinates"
+)]
+#[expect(
+    clippy::too_many_arguments,
+    reason = "upstream's recursion, with what ends it"
 )]
 fn recurse<R: NodeReader, B: Binarizer>(
     reader: &mut R,
@@ -444,17 +540,21 @@ fn recurse<R: NodeReader, B: Binarizer>(
     (x_offset, y_offset): (u32, u32),
     depth: u32,
     stop: &dyn Fn(&RXingResult) -> bool,
-) -> bool {
+    reach: &Reach<'_>,
+) -> ControlFlow<End> {
     if depth > MAX_DEPTH || reader.blind_to_one_value() && one_value(image.get_source()) {
-        return false;
+        return ControlFlow::Continue(());
     }
     let width = image.get_width();
     let height = image.get_height();
     let mut passed = Vec::new();
     let extent = loop {
+        if !reach.admits(width, height) {
+            break Err(End::Cut);
+        }
         reader.reset();
         let Ok(result) = reader.decode_with_hints(image, hints) else {
-            break None;
+            break Ok(None);
         };
         let format = *result.getBarcodeFormat();
         let (result, extent) = normalized(result, width, height);
@@ -462,25 +562,24 @@ fn recurse<R: NodeReader, B: Binarizer>(
         let accepted = stop(&result);
         results.push(result);
         if accepted {
-            for format in passed {
-                reader.readmit(format);
-            }
-            return true;
+            break Err(End::Accepted);
         }
         if !extent.is_empty() {
-            break Some(extent);
+            break Ok(Some(extent));
         }
         // nothing to crop around: the node again, past this format
         if passed.len() >= MAX_PASSED || !reader.pass_over(format) {
-            break None;
+            break Ok(None);
         }
         passed.push(format);
     };
     for format in passed {
         reader.readmit(format);
     }
-    let Some(extent) = extent else {
-        return false;
+    let extent = match extent {
+        Ok(Some(extent)) => extent,
+        Ok(None) => return ControlFlow::Continue(()),
+        Err(end) => return ControlFlow::Break(end),
     };
     let (mut min_x, mut min_y) = (width as f32, height as f32);
     let (mut max_x, mut max_y) = (0.0_f32, 0.0_f32);
@@ -492,55 +591,42 @@ fn recurse<R: NodeReader, B: Binarizer>(
     }
     // the normalized points can lie on the image's far edges
     let (max_x, max_y) = (max_x.min(width as f32), max_y.min(height as f32));
-    if min_x > MIN_DIMENSION_TO_RECUR
-        && recurse(
-            reader,
-            &mut image.crop(0, 0, min_x as usize, height),
-            hints,
-            results,
-            (x_offset, y_offset),
-            depth + 1,
-            stop,
-        )
-    {
-        return true;
+    let (right, below) = (max_x as usize, max_y as usize);
+    // the regions left of, above, right of and below the read: whether each
+    // is wide or tall enough, its crop (left, top, width, height)
+    let regions = [
+        (
+            min_x > MIN_DIMENSION_TO_RECUR,
+            (0, 0, min_x as usize, height),
+        ),
+        (
+            min_y > MIN_DIMENSION_TO_RECUR,
+            (0, 0, width, min_y as usize),
+        ),
+        (
+            max_x < (width as f32) - MIN_DIMENSION_TO_RECUR,
+            (right, 0, width - right, height),
+        ),
+        (
+            max_y < (height as f32) - MIN_DIMENSION_TO_RECUR,
+            (0, below, width, height - below),
+        ),
+    ];
+    for (open, (left, top, width, height)) in regions {
+        if open {
+            recurse(
+                reader,
+                &mut image.crop(left, top, width, height),
+                hints,
+                results,
+                (x_offset + left as u32, y_offset + top as u32),
+                depth + 1,
+                stop,
+                reach,
+            )?;
+        }
     }
-    if min_y > MIN_DIMENSION_TO_RECUR
-        && recurse(
-            reader,
-            &mut image.crop(0, 0, width, min_y as usize),
-            hints,
-            results,
-            (x_offset, y_offset),
-            depth + 1,
-            stop,
-        )
-    {
-        return true;
-    }
-    if max_x < (width as f32) - MIN_DIMENSION_TO_RECUR
-        && recurse(
-            reader,
-            &mut image.crop(max_x as usize, 0, width - max_x as usize, height),
-            hints,
-            results,
-            (x_offset + max_x as u32, y_offset),
-            depth + 1,
-            stop,
-        )
-    {
-        return true;
-    }
-    max_y < (height as f32) - MIN_DIMENSION_TO_RECUR
-        && recurse(
-            reader,
-            &mut image.crop(0, max_y as usize, width, height - max_y as usize),
-            hints,
-            results,
-            (x_offset, y_offset + max_y as u32),
-            depth + 1,
-            stop,
-        )
+    ControlFlow::Continue(())
 }
 
 /// Whether every pixel of `source` has one value; `false` when a row of it
@@ -876,11 +962,173 @@ mod tests {
     fn walk_over<R: NodeReader>(reader: &mut R, mut image: Plane) -> Vec<RXingResult> {
         let mut results = Vec::new();
         let hints = DecodeHints::default();
-        let stopped = recurse(reader, &mut image, &hints, &mut results, (0, 0), 0, &|_| {
-            false
-        });
-        assert!(!stopped, "a stop that accepts nothing never ends the walk");
+        let ended = recurse(
+            reader,
+            &mut image,
+            &hints,
+            &mut results,
+            (0, 0),
+            0,
+            &|_| false,
+            &Reach::new(Ends::NEVER),
+        );
+        assert_eq!(
+            ended,
+            ControlFlow::Continue(()),
+            "a stop that accepts nothing never ends the walk"
+        );
         results
+    }
+
+    /// A walk under `ends` over a white 2,048 × 2,048 plane whose every region
+    /// holds one small symbol in its middle, as a page of codes side by side
+    /// does: how it ended, its reads, the pixels it read, and whether its
+    /// reach was cut.
+    fn walk_a_page(ends: Ends<'_>) -> (ControlFlow<End>, usize, u64, bool) {
+        let mut reader = scripted(|n, width, height| {
+            let (w, h) = (width as f32, height as f32);
+            let symbol = corners(w * 0.45, h * 0.45, w * 0.55, h * 0.55);
+            Some(read(F::QR_CODE, &format!("code {n}"), &symbol))
+        });
+        let mut results = Vec::new();
+        let hints = DecodeHints::default();
+        let reach = Reach::new(ends);
+        let ended = recurse(
+            &mut reader,
+            &mut blank(2_048, 2_048),
+            &hints,
+            &mut results,
+            (0, 0),
+            0,
+            &|_| false,
+            &reach,
+        );
+        assert_eq!(results.len(), reader.reads, "every read made is kept");
+        (ended, reader.reads, pixels(&reader.calls), reach.cut())
+    }
+
+    /// The pixels of the crops read.
+    fn pixels(calls: &[Call]) -> u64 {
+        let read = calls.iter().map(|call| match call {
+            Call::Read(width, height) => width * height,
+            _ => 0,
+        });
+        read.sum::<usize>() as u64
+    }
+
+    #[test]
+    fn a_walk_past_the_deadline_reads_a_fixed_number_of_pixels() {
+        let (ended, _, whole, cut) = walk_a_page(Ends::NEVER);
+        assert_eq!((ended, cut), (ControlFlow::Continue(()), false));
+        assert!(whole > 2 * READ_ANYWAY, "{whole}: the page is long");
+        let (ended, reads, late, cut) = walk_a_page(Ends {
+            cancelled: &|| false,
+            late: &|| true,
+            shared: None,
+        });
+        assert_eq!((ended, cut), (ControlFlow::Break(End::Cut), true));
+        assert!(reads > 1 && late <= READ_ANYWAY, "{reads}, {late}");
+    }
+
+    #[test]
+    fn the_clock_is_asked_only_past_the_fixed_part() {
+        // the deadline passes at the fourth question: three regions past the
+        // fixed part are read, and the fourth is not
+        let asked = Cell::new(0);
+        let (ended, reads, late, cut) = walk_a_page(Ends {
+            cancelled: &|| false,
+            late: &|| {
+                asked.set(asked.get() + 1);
+                asked.get() == 4
+            },
+            shared: None,
+        });
+        assert_eq!((ended, cut), (ControlFlow::Break(End::Cut), true));
+        assert_eq!(asked.get(), 4, "a walk that ended asks nothing more");
+        let (_, fixed, ..) = walk_a_page(Ends {
+            cancelled: &|| false,
+            late: &|| true,
+            shared: None,
+        });
+        assert_eq!(reads, fixed + 3);
+        assert!(late > READ_ANYWAY, "{late}");
+    }
+
+    #[test]
+    fn a_cancelled_walk_reads_no_other_region() {
+        // cancelled while the second region is read, the image's own first
+        let asked = Cell::new(0);
+        let (ended, reads, _, cut) = walk_a_page(Ends {
+            cancelled: &|| {
+                asked.set(asked.get() + 1);
+                asked.get() == 3
+            },
+            late: &|| false,
+            shared: None,
+        });
+        assert_eq!((ended, cut), (ControlFlow::Break(End::Cut), true));
+        assert_eq!((reads, asked.get()), (2, 3));
+        // and none at all once it is cancelled before the image is read
+        let (ended, reads, _, cut) = walk_a_page(Ends {
+            cancelled: &|| true,
+            late: &|| false,
+            shared: None,
+        });
+        assert_eq!((ended, reads, cut), (ControlFlow::Break(End::Cut), 0, true));
+    }
+
+    #[test]
+    fn a_walk_that_begins_once_the_pass_was_cut_reads_nothing() {
+        // the walks of one pass share its reach
+        let reach = Reach::new(Ends {
+            cancelled: &|| false,
+            late: &|| true,
+            shared: None,
+        });
+        let admitted = (0..100).filter(|_| reach.admits(800, 800)).count();
+        assert!(
+            (1..100).contains(&admitted),
+            "{admitted} reads of the image"
+        );
+        let mut reader = scripted(|_, _, _| Some(read(F::QR_CODE, "late", &[])));
+        let luma = LumaImage::new(vec![255; 100 * 100], 100, 100);
+        let found = decode_multiple(
+            &mut reader,
+            &mut blank(100, 100),
+            &DecodeHints::default(),
+            &luma,
+            &|_| false,
+            &reach,
+        );
+        assert!(found.is_err(), "nothing was read: {found:?}");
+        assert_eq!(reader.calls, []);
+    }
+
+    #[test]
+    fn a_region_read_again_for_another_format_counts_again() {
+        // a read without points passes its format over and reads the same
+        // node again (change 3): each time is a read of its pixels
+        let mut reader = Passing(scripted(|_, _, _| Some(read(F::MAXICODE, "maxi", &[]))));
+        let reach = Reach::new(Ends {
+            cancelled: &|| false,
+            late: &|| true,
+            shared: None,
+        });
+        let ended = recurse(
+            &mut reader,
+            &mut blank(2_048, 1_024),
+            &DecodeHints::default(),
+            &mut Vec::new(),
+            (0, 0),
+            0,
+            &|_| false,
+            &reach,
+        );
+        assert_eq!(ended, ControlFlow::Break(End::Cut));
+        let reads = u64::try_from(reader.0.reads).unwrap();
+        assert_eq!(reads, 8, "the node, as many times as the pixels allow");
+        let readmitted = reader.0.calls.last();
+        assert_eq!(readmitted, Some(&Call::Readmit(F::MAXICODE)));
     }
 
     #[test]
@@ -1068,9 +1316,9 @@ mod tests {
     ) -> Result<Vec<RXingResult>> {
         let luma = LumaImage::new(vec![255; (width * height) as usize], width, height);
         let mut image = blank(width as usize, height as usize);
-        decode_multiple(reader, &mut image, &DecodeHints::default(), &luma, &|_| {
-            false
-        })
+        let reach = Reach::new(Ends::NEVER);
+        let hints = DecodeHints::default();
+        decode_multiple(reader, &mut image, &hints, &luma, &|_| false, &reach)
     }
 
     #[test]
@@ -1834,7 +2082,14 @@ mod tests {
         hints: &DecodeHints,
     ) -> Result<RXingResult> {
         let luma = LumaImage::new(vec![255; 200 * 100], 200, 100);
-        let found = decode_multiple(reader, image, hints, &luma, &|_| false)?;
+        let found = decode_multiple(
+            reader,
+            image,
+            hints,
+            &luma,
+            &|_| false,
+            &Reach::new(Ends::NEVER),
+        )?;
         found.into_iter().next().ok_or(Exceptions::NOT_FOUND)
     }
 

@@ -6,7 +6,9 @@ description: "The five stages of the scanner, always in the same order: from a q
 
 The ladder replaces brute-force retry loops with a **fixed, declared
 attempt order** — no RNG anywhere. Budget and cancellation are honored
-between attempts; engines are panic-isolated.
+between attempts. Inside one, a cancelled scan reads no other region of the
+image, and one past its budget no other once the attempt has read 16,777,216
+pixels; engines are panic-isolated.
 
 ```text
 ImageInput (Encoded | Rgba8 | Luma8)

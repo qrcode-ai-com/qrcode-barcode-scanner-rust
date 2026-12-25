@@ -202,7 +202,8 @@ impl Scanner {
     }
 
     /// Scan with a cooperative cancellation token (checked between decode
-    /// attempts — a running engine call is not interruptible).
+    /// attempts, and between the regions of the image one attempt reads: one
+    /// reading is not interruptible).
     ///
     /// # Errors
     /// Same contract as [`Scanner::scan`], plus `QRS-005` once `cancel` fires.
@@ -232,8 +233,9 @@ impl Scanner {
         let mut planes = normalized.planes;
         let mut alpha_context = normalized.alpha;
         // ONE wall-clock budget for the whole scan — decode ladder AND
-        // scoring share it (attempt/cell-granular: an in-flight engine call
-        // is not interruptible, which is why engine inputs are size-capped).
+        // scoring share it (attempt/cell-granular, and region-granular in an
+        // rxing pass: one reading is not interruptible, which is why engine
+        // inputs are size-capped).
         let deadline = deadline_after(self.config.budget_ms)?;
         let mut outcome = ladder::run(&planes, &self.config, cancel, deadline)?;
         // Alpha `auto` retry: a zero-detection scan re-flattens over the
@@ -414,7 +416,7 @@ impl Default for Scanner {
 /// ```
 /// use qrcode_barcode_scanner::{ScanProfile, ScannerBuilder};
 ///
-/// // for the frames of a camera: 80 ms at most, and no score
+/// // for the frames of a camera: a budget of 80 ms, and no score
 /// let scanner = ScannerBuilder::default().profile(ScanProfile::Frame).build();
 /// # let _ = scanner;
 /// ```

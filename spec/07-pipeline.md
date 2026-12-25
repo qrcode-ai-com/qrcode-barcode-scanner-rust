@@ -86,7 +86,10 @@ Normative properties:
    exit rule above reads what the listed readers found: a restricted walk
    can go further than an unrestricted one that stopped on a symbology the
    restriction leaves out.
-3. **Budget + cancel checked between attempts** — an engine call is not
+3. **Budget + cancel checked between attempts**, and between the regions
+   the general engine reads inside one: a cancelled scan reads no other, and
+   one past its deadline no other once the attempt has read a fixed number of
+   pixels (02-profiles.md § Budget semantics) — one reading is not
    interruptible; inputs are size-capped instead.
 4. **Engines are panic-isolated** — a third-party decoder panic increments
    `trace.engine_panics` and the ladder continues.
@@ -408,7 +411,8 @@ protects reads it agrees with and keeps re-derivation running.
    longest side), once per content and at most four times per walk,
    whatever the budget left and never after cancellation; the decode is an
    attempt of its own, its time counted in the stage, its reads in no
-   `detections_found`.
+   `detections_found`. The contents of one symbology that one attempt reads
+   share their decode, and each counts as one of the four.
    The pinned decoder (`qrcode-ai-rxing` 0.10.1, like rxing 0.9.4 before
    it) permits this bounded confirmation for DataBar (RSS-14), including
    images below 640 px that the old pipeline could not confirm. A read still waiting when the walk ends is refused.
