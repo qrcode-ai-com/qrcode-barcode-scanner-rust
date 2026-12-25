@@ -31,7 +31,7 @@ pkg.repository = {
 pkg.keywords = [
   "qrcode", "qr-code", "barcode", "qr-scanner", "qrcode-scanner", "qr-code-scanner", "barcode-scanner", "qrcode-reader",
   "qr-code-reader", "barcode-reader", "scanner", "decoder", "camera", "webcam", "browser", "javascript", "wasm",
-  "webassembly", "datamatrix", "aztec", "pdf417", "ean", "upc", "code128", "gs1",
+  "webassembly", "datamatrix", "data-matrix", "aztec", "pdf417", "ean", "upc", "code128", "gs1", "gs1-digital-link",
 ];
 // wasm-pack regenerates package.json each build — re-add the shared types
 // file to the publish allowlist or the tarball ships broken TS types

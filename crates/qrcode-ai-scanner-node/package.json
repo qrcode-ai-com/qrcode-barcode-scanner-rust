@@ -16,6 +16,7 @@
     "barcode",
     "qr-scanner",
     "qrcode-scanner",
+    "qr-code-scanner",
     "barcode-scanner",
     "qrcode-reader",
     "qr-code-reader",
@@ -23,12 +24,14 @@
     "scanner",
     "decoder",
     "datamatrix",
+    "data-matrix",
     "aztec",
     "pdf417",
     "ean",
     "upc",
     "code128",
     "gs1",
+    "gs1-digital-link",
     "nodejs"
   ],
   "files": [
