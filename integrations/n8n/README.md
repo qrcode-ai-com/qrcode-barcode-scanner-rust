@@ -15,7 +15,7 @@ Read the QR codes and barcodes in the images of an n8n workflow. The node takes 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/n8n/workflow-dark.png?v=a896b7af7073">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/n8n/workflow-light.png?v=4b1299df074f" alt="QR code scanner node in an n8n workflow: the community node reads the photo of an orange menu card, its output panel shows the QR code text https://qrcode-ai.com/qr-code-generator, and the If node sends the card to print" width="100%">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/n8n/workflow-light.png?v=4b1299df074f" alt="QR code scanner node in an n8n workflow: the community node reads the sample picture of an orange menu card, its output panel shows the QR code text https://qrcode-ai.com/qr-code-generator, and the If node sends the card to print" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -42,13 +42,13 @@ npm install @qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner
 
 ## Try it with a known result
 
-This photo of a market table holds five codes: a QR code, two barcodes, a Data Matrix and an Aztec code.
+This sample picture of a market table holds five codes: a QR code, two barcodes, a Data Matrix and an Aztec code.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg" alt="A leaf green market table seen from above with limes, basil, asparagus, a lettuce and a radish around five codes: a barcode on a lime sticker, a QR code on a pesto tag, a Data Matrix on a red basil card, and a second barcode and an Aztec code on a receipt" width="640">
 </p>
 
-Copy this workflow, paste it on an empty n8n canvas and select **Execute workflow**. It downloads the photo and reads the five codes.
+Copy this workflow, paste it on an empty n8n canvas and select **Execute workflow**. It downloads the picture and reads the five codes.
 
 ```json
 {
@@ -63,7 +63,7 @@ Copy this workflow, paste it on an empty n8n canvas and select **Execute workflo
     },
     {
       "id": "8f1c5f0e-1a55-4b6b-9d37-0f6f3f0a1c02",
-      "name": "Get the photo",
+      "name": "Get the picture",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [220, 0],
@@ -82,8 +82,8 @@ Copy this workflow, paste it on an empty n8n canvas and select **Execute workflo
     }
   ],
   "connections": {
-    "Start": { "main": [[{ "node": "Get the photo", "type": "main", "index": 0 }]] },
-    "Get the photo": { "main": [[{ "node": "Read the codes", "type": "main", "index": 0 }]] }
+    "Start": { "main": [[{ "node": "Get the picture", "type": "main", "index": 0 }]] },
+    "Get the picture": { "main": [[{ "node": "Read the codes", "type": "main", "index": 0 }]] }
   }
 }
 ```
