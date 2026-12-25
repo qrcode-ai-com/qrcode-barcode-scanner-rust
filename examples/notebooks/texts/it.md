@@ -4,13 +4,13 @@ payload = contenuto
 place = posizione
 score = Voto del primo QR code:
 or = oppure
-size = Ogni foto di prova è larga 1500 pixel e alta 1000.
+size = Ogni immagine di esempio è larga 1500 pixel e alta 1000.
 example = per esempio
 no code = Nessun codice trovato.
 set image = Scrivi il nome di un’immagine in MY_IMAGE ed esegui di nuovo questa cella.
 finished = Nessun codice trovato, e la lettura è arrivata alla fine.
 not an image = Non è un’immagine:
-coffee = Un cappuccino e un cornetto su un tavolino al sole, senza nessun codice nella foto
+coffee = Un cappuccino e un cornetto su un tavolino al sole, senza nessun codice nell’immagine
 -->
 <!-- cell: intro -->
 {banner}
@@ -41,8 +41,8 @@ volta: vai al passo 2.
 <!-- cell: sample-title -->
 ## 2. Leggere un QR code e un codice a barre
 
-La cella scarica la foto di un pacco, controlla che sia il file giusto, la mostra e scrive quello che il
-lettore trova sull’etichetta.
+La cella scarica l’immagine di un pacco, controlla che sia il file giusto, la mostra e scrive quello che
+il lettore trova sull’etichetta.
 <!-- cell: report-title -->
 ## 3. Capire il rapporto
 
@@ -50,10 +50,10 @@ Un rapporto è un `dict`. Per ogni codice trovi il formato, il testo esatto, il 
 posizione nell’immagine, in pixel: quattro angoli per un QR code, due estremi per un Code 128. Il voto
 dice se il QR code si leggerà bene una volta stampato.
 <!-- cell: pick-title -->
-## 4. Scegliere un’altra foto e vedere ogni codice
+## 4. Scegliere un’altra immagine e vedere ogni codice
 
-Cinque foto di prova contengono codici veri. La cella contorna ogni codice letto, a partire dai punti
-del rapporto. Scrivi un altro nome in `PICTURE` ed eseguila di nuovo. Sul banco del mercato ci sono
+Cinque immagini di esempio contengono codici veri. La cella contorna ogni codice letto, a partire dai
+punti del rapporto. Scrivi un altro nome in `PICTURE` ed eseguila di nuovo. Sul banco del mercato ci sono
 cinque codici di cinque formati.
 
 {pictures}

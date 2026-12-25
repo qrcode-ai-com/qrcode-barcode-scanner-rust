@@ -4,13 +4,13 @@ payload = contenido
 place = posición
 score = Nota del primer código QR:
 or = o
-size = Cada foto de prueba mide 1500 píxeles de ancho y 1000 de alto.
+size = Cada imagen de ejemplo mide 1500 píxeles de ancho y 1000 de alto.
 example = por ejemplo
 no code = No se ha encontrado ningún código.
 set image = Escribe el nombre de una imagen en MY_IMAGE y vuelve a ejecutar esta celda.
 finished = No se ha encontrado ningún código, y la lectura ha llegado hasta el final.
 not an image = No es una imagen:
-coffee = Un café con leche y un cruasán en una mesa al sol, sin ningún código en la foto
+coffee = Un café con leche y un cruasán en una mesa al sol, sin ningún código en la imagen
 -->
 <!-- cell: intro -->
 {banner}
@@ -41,7 +41,7 @@ primera vez: sigue con el paso 2.
 <!-- cell: sample-title -->
 ## 2. Leer un código QR y un código de barras
 
-La celda descarga la foto de un paquete, comprueba que es el archivo correcto, la muestra y escribe lo
+La celda descarga la imagen de un paquete, comprueba que es el archivo correcto, la muestra y escribe lo
 que el lector encuentra en la etiqueta.
 <!-- cell: report-title -->
 ## 3. Entender el informe
@@ -50,9 +50,9 @@ Un informe es un `dict`. Cada detección indica el formato, el texto exacto, el 
 posición del código en la imagen, en píxeles: cuatro esquinas para un código QR, dos extremos para un
 Code 128. La nota dice si el código QR se leerá bien una vez impreso.
 <!-- cell: pick-title -->
-## 4. Elegir otra foto y ver cada código
+## 4. Elegir otra imagen y ver cada código
 
-Cinco fotos de prueba llevan códigos reales. La celda rodea cada código leído con los puntos del
+Cinco imágenes de ejemplo llevan códigos reales. La celda rodea cada código leído con los puntos del
 informe. Escribe otro nombre en `PICTURE` y vuelve a ejecutarla. La mesa del mercado reúne cinco códigos
 de cinco formatos.
 

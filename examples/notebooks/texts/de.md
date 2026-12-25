@@ -4,7 +4,7 @@ payload = Inhalt
 place = Position
 score = Note des ersten QR-Codes:
 or = oder
-size = Jedes Testfoto ist 1500 Pixel breit und 1000 Pixel hoch.
+size = Jedes Beispielbild ist 1500 Pixel breit und 1000 Pixel hoch.
 example = zum Beispiel
 no code = Kein Code gefunden.
 set image = Trage den Namen eines Bildes in MY_IMAGE ein und führe diese Zelle noch einmal aus.
@@ -40,7 +40,7 @@ ersten Mal normal: Mach mit Schritt 2 weiter.
 <!-- cell: sample-title -->
 ## 2. QR-Code und Barcode scannen
 
-Die Zelle lädt das Foto eines Pakets herunter, prüft, ob es die richtige Datei ist, zeigt es an und
+Die Zelle lädt das Bild eines Pakets herunter, prüft, ob es die richtige Datei ist, zeigt es an und
 schreibt, was der Scanner auf dem Etikett liest.
 <!-- cell: report-title -->
 ## 3. Den Bericht lesen
@@ -49,9 +49,9 @@ Ein Bericht ist ein `dict`. Jeder Fund nennt das Format, den genauen Text, die A
 Position im Bild, in Pixeln: vier Ecken bei einem QR-Code, zwei Endpunkte bei einem Code 128. Die Note
 sagt, wie gut sich der QR-Code nach dem Druck scannen lässt.
 <!-- cell: pick-title -->
-## 4. Ein anderes Foto wählen und jeden Code sehen
+## 4. Ein anderes Bild wählen und jeden Code sehen
 
-Fünf Testfotos zeigen echte Codes. Die Zelle umrandet jeden gelesenen Code anhand der Punkte aus dem
+Fünf Beispielbilder zeigen echte Codes. Die Zelle umrandet jeden gelesenen Code anhand der Punkte aus dem
 Bericht. Trage in `PICTURE` einen anderen Namen ein und führe sie noch einmal aus. Auf dem Markttisch
 liegen fünf Codes in fünf Formaten.
 

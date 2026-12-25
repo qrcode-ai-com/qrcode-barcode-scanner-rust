@@ -7,7 +7,7 @@
   python3 examples/notebooks/languages.py --check            compare, and judge what is stored
 
 A language's notebook holds the code cells of scan-images.ipynb, so a change of the English code
-reaches every language. Only what a reader sees differs: the sample photographs of that language
+reaches every language. Only what a reader sees differs: the sample pictures of that language
 (docs/assets/scenes/<language>), the words the cells print, and the text cells. texts/<language>.md
 holds them: a `words` block, then one part for each text cell, named by the cell's id. A name in
 braces is an address or a part this script writes; the nine QR Code AI addresses come from
@@ -38,7 +38,7 @@ RAW = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-ru
 COLAB = "https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/"
 GUIDE = "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/"
 DOCS = "https://qrcode-barcode-scanner.readthedocs.io/"
-# The commit whose photographs the cells download. Each cell checks the bytes it gets.
+# The commit whose pictures the cells download. Each cell checks the bytes it gets.
 SCENES_COMMIT = "f3a0f07d936e5b5b209255aa8fed4b1e7d95dc5f"
 LANGUAGES = {"fr": "Français", "de": "Deutsch", "es": "Español", "pt-BR": "Português (Brasil)",
              "it": "Italiano", "ja": "日本語"}

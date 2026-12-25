@@ -4,13 +4,13 @@ payload = contenu
 place = position
 score = Note du premier QR code :
 or = ou
-size = Chaque photo d’essai fait 1500 pixels de large et 1000 de haut.
+size = Chaque image d’exemple fait 1500 pixels de large et 1000 de haut.
 example = par exemple
 no code = Aucun code trouvé.
 set image = Écrivez le nom d’une image dans MY_IMAGE, puis relancez cette cellule.
 finished = Aucun code trouvé, et le scan est allé au bout.
 not an image = Pas une image :
-coffee = Un café crème et un croissant sur une table en terrasse, au soleil, sans aucun code dans la photo
+coffee = Un café crème et un croissant sur une table en terrasse, au soleil, sans aucun code sur l’image
 -->
 <!-- cell: intro -->
 {banner}
@@ -40,7 +40,7 @@ après une première installation : passez à l’étape 2.
 <!-- cell: sample-title -->
 ## 2. Scanner un QR code et un code-barres
 
-La cellule télécharge la photo d’un colis, vérifie que c’est le bon fichier, l’affiche, puis écrit ce
+La cellule télécharge l’image d’un colis, vérifie que c’est le bon fichier, l’affiche, puis écrit ce
 que le scanner lit sur l’étiquette.
 <!-- cell: report-title -->
 ## 3. Lire le rapport
@@ -49,9 +49,9 @@ Un rapport est un `dict`. Chaque détection donne le format, le texte exact, le 
 position du code dans l’image, en pixels : quatre coins pour un QR code, deux extrémités pour un
 Code 128. La note dit si le QR code se scannera bien une fois imprimé.
 <!-- cell: pick-title -->
-## 4. Choisir une autre photo et voir chaque code
+## 4. Choisir une autre image et voir chaque code
 
-Cinq photos d’essai portent de vrais codes. La cellule entoure chaque code lu, à partir des points du
+Cinq images d’exemple portent de vrais codes. La cellule entoure chaque code lu, à partir des points du
 rapport. Écrivez un autre nom dans `PICTURE` et relancez-la. La table de marché réunit cinq codes de
 cinq formats.
 
