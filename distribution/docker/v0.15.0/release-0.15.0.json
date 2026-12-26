@@ -1,0 +1,684 @@
+{
+  "schema": 1,
+  "version": "0.15.0",
+  "tag": "oci-v0.15.0",
+  "repository": "qrcode-ai-com/qrcode-barcode-scanner-rust",
+  "image": "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner",
+  "engine_source": "a807a04f8dd7b46db7147f2306fa51e2ee81ce3a",
+  "producer_source": "a46764701ee57aaa84fe147110fbfc46df9bde08",
+  "producer_run": 51966611463,
+  "producer_workflow": "distribution-checks.yml",
+  "image_packaging_revision": "a46764701ee57aaa84fe147110fbfc46df9bde08",
+  "annotations": {
+    "org.opencontainers.image.description": "Read QR codes and barcodes in image files with Docker. Offline, JSON output, for Linux AMD64 and ARM64.",
+    "org.opencontainers.image.documentation": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker/v0.15.0",
+    "org.opencontainers.image.licenses": "MIT AND Apache-2.0 AND ISC",
+    "org.opencontainers.image.revision": "a807a04f8dd7b46db7147f2306fa51e2ee81ce3a",
+    "org.opencontainers.image.source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+    "org.opencontainers.image.title": "QR Code & Barcode Scanner",
+    "org.opencontainers.image.url": "https://qrcode-ai.com/en-US/qr-code-scanner/docker",
+    "org.opencontainers.image.version": "0.15.0"
+  },
+  "index_annotations": {
+    "io.artifacthub.package.keywords": "qr-code,barcode,qr-code-reader,barcode-reader,qr-code-scanner,barcode-scanner,data-matrix,pdf417,aztec,ean-13,code-128,gs1,offline,cli,json",
+    "io.artifacthub.package.license": "MIT AND Apache-2.0",
+    "io.artifacthub.package.logo-url": "https://avatars.githubusercontent.com/u/349890106?v=4",
+    "io.artifacthub.package.maintainers": "[{\"name\":\"QR Code AI\",\"email\":\"contact@qrcode-ai.com\"}]",
+    "io.artifacthub.package.readme-url": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/a46764701ee57aaa84fe147110fbfc46df9bde08/distribution/artifacthub/LISTING.md",
+    "org.opencontainers.image.created": "2026-12-26T15:15:17.911377191Z",
+    "org.opencontainers.image.description": "Read QR codes and barcodes in image files with Docker. Offline, JSON output, for Linux AMD64 and ARM64.",
+    "org.opencontainers.image.documentation": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker/v0.15.0",
+    "org.opencontainers.image.licenses": "MIT AND Apache-2.0 AND ISC",
+    "org.opencontainers.image.revision": "a807a04f8dd7b46db7147f2306fa51e2ee81ce3a",
+    "org.opencontainers.image.source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+    "org.opencontainers.image.title": "QR Code & Barcode Scanner",
+    "org.opencontainers.image.url": "https://qrcode-ai.com/en-US/qr-code-scanner/docker",
+    "org.opencontainers.image.vendor": "QR Code AI",
+    "org.opencontainers.image.version": "0.15.0",
+    "io.artifacthub.package.category": "data-processing"
+  },
+  "artifacts": {
+    "amd64": {
+      "id": 17919051817,
+      "name": "qrscan-oci0150-amd64",
+      "official_zip_digest": "sha256:d4abd0075f794f7915e81c10ef3d4df868519929f229e650aa96489c4bf5f935",
+      "files": {
+        "candidate-bom.json": "6f7854c4b3528363e8ce47de890652bbd087185754a35b4c33b4e0d0bdf7a96f",
+        "consumer.json": "ccc0bfe4e55c6904f17521540f3c7e7b2c1005b291919a4615eed687c77a531c",
+        "image-inspect.json": "ed8ce5f4d6b119cc74f6559d258e9959796643993c19edd058c8d6a664468fcf",
+        "image.tar.gz": "b0b24e66a424f272056471b39f9596bfd2af9f4b20b5f498474cd5e2fa4ccf47",
+        "preparation.json": "7d2da969aca67d238e02eddef66fdf06622e9a242ee49cf5c2116201c16cace4",
+        "scan.json": "cb001b663706d6d2e7b23c26ca714b5a813545fa6f0a174c05c421c36202c40b"
+      },
+      "archive_sha256": "b0b24e66a424f272056471b39f9596bfd2af9f4b20b5f498474cd5e2fa4ccf47",
+      "image_id": "sha256:a6e1f740bfd8aa8d1805bdd06ef5b45aa95dbbc6f95063a549198f12a32b6d68",
+      "config_size": 5533,
+      "raw_layers": [
+        {
+          "digest": "sha256:8bb975df5b5ae91a460507f0b2a4037784d9db773ae2d43b3ada395feb4a426f",
+          "size": 7244800
+        },
+        {
+          "digest": "sha256:dc2768deac151fcf530c4178068b3131008f5b99833ae2e3fbc94e08579e2148",
+          "size": 3771904
+        },
+        {
+          "digest": "sha256:807d63ccc741d9da0cef87e1e94286aaf6b38c604dc59114e4c26321035f05e4",
+          "size": 186368
+        },
+        {
+          "digest": "sha256:d1a7ebc69995d280d0fe7ce110a1c212c1bfdacf115ed9a5d4e16aafbd792aec",
+          "size": 61440
+        },
+        {
+          "digest": "sha256:1f6726e69f5a556303be7196fe8432f2e199dd43e6c6fa69a48a21ff4678df09",
+          "size": 55296
+        },
+        {
+          "digest": "sha256:f055275bb3458ad6f513b8397bf08600a25b43f5d689fbb7c3b4223aa72494df",
+          "size": 1536
+        },
+        {
+          "digest": "sha256:c0be4548b69f93ce31e517e00b8ca86264bf6d08c0994fd7ffd2b0074186e540",
+          "size": 4804608
+        },
+        {
+          "digest": "sha256:a2f6558e198a8f4863087beda4c7a560f2b42885fe1e1a9316296bf033fbf938",
+          "size": 1852416
+        },
+        {
+          "digest": "sha256:bda90586f2a44672c1fd9315041a60aa27256e95d8215ed8e6973983f8aaa53f",
+          "size": 944640
+        },
+        {
+          "digest": "sha256:9d251fe8709263fefbcd52e1d813cd4df37546bb4af5a7feacafea84f6bff94b",
+          "size": 6656
+        }
+      ],
+      "binary_sha256": "efab1d597e55c2eda3c3250d48751ab22df3b55c8178d9f75f960af0b0953f73",
+      "consumer_case_exits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      "truth_profiles": [
+        {
+          "id": "qr-v5q-control",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "micro-qr",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-matrix",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "aztec",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "pdf417",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "ean13",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "ean8",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "upc-a",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code39",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "itf",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "rmqr",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "upc-e",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code93",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "codabar",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-bar",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-bar-expanded",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-bar-limited",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "telepen",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "maxicode-over-code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-code128",
+          "profile": "fast",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-code128",
+          "profile": "frame",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-small-data-matrix",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-twins-and-code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-twins-and-code128",
+          "profile": "fast",
+          "exit": 0
+        },
+        {
+          "id": "qr-twins-and-code128",
+          "profile": "frame",
+          "exit": 0
+        },
+        {
+          "id": "eci4-eci26-equal-text",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "eci899-binary",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "hanzi-gb18030",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-gs1-fnc1",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-matrix-gs1-fnc1",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "jpeg-exif-qr",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "jpeg-exif-ean13",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "webp-artistic",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "rescue-occluded",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code93-without-checks",
+          "profile": "full",
+          "exit": 1
+        },
+        {
+          "id": "data-bar-expanded-illegal-finders",
+          "profile": "full",
+          "exit": 1
+        },
+        {
+          "id": "valid-empty",
+          "profile": "full",
+          "exit": 1
+        },
+        {
+          "id": "malformed",
+          "profile": "full",
+          "exit": 2
+        }
+      ]
+    },
+    "arm64": {
+      "id": 17919580358,
+      "name": "qrscan-oci0150-arm64",
+      "official_zip_digest": "sha256:043eae026a91c974d8f7d15fc66738e10731d5fbdf1c469a19120edf29d4d152",
+      "files": {
+        "candidate-bom.json": "4b328e64016e33ab3f9764e0c00d5a59b26154eee740a8fece6e5d6f9b948249",
+        "consumer.json": "d953a9c8654931488fbab13177edb7e1844e8781c27add384bb1d3118736c59b",
+        "image-inspect.json": "313f038f578f50727adb11e2736fe8627bd3069d7d75d734af41b731b1fb9f50",
+        "image.tar.gz": "5876dd363c4559188cc854be35887ffe9a87b53702069138b9cebdaf11e2f44e",
+        "preparation.json": "7d2da969aca67d238e02eddef66fdf06622e9a242ee49cf5c2116201c16cace4",
+        "scan.json": "5ac6296b3ab2174af7306278be61d0585a5d557c5b24e44df1f104e7bd798b61"
+      },
+      "archive_sha256": "5876dd363c4559188cc854be35887ffe9a87b53702069138b9cebdaf11e2f44e",
+      "image_id": "sha256:930b9e07d1120618bf1625eb7bc7be0619162241bf5b88b2910e5031a7d034fd",
+      "config_size": 5533,
+      "raw_layers": [
+        {
+          "digest": "sha256:595c297ef7aff788456bde5f0de301f32b69812405688ad06fda84c17d6a3195",
+          "size": 6313472
+        },
+        {
+          "digest": "sha256:032ac353eb159510b33ce43a24970fdca4850d91bfe3cf17686866824d4ee509",
+          "size": 3799040
+        },
+        {
+          "digest": "sha256:ec2efea98d8b13a02341a3763de098a1dc99c6aa16d8b64caf2b732f2d2f3d1c",
+          "size": 186368
+        },
+        {
+          "digest": "sha256:65da905d2a3b062369653ac7e16894e480fcc2fd021c677a8955c260bd6dd50a",
+          "size": 61440
+        },
+        {
+          "digest": "sha256:9e9080c54956e7c44669776e6937fa60334450bef756fa7cc53d18f1daa90d77",
+          "size": 55296
+        },
+        {
+          "digest": "sha256:edf7e2467596a8b976c4556ca5f19d245800488cf870bf5b49ab62d8c7f748ae",
+          "size": 1536
+        },
+        {
+          "digest": "sha256:116616ecb0286df32377269f28d8bca40cae5eae5d44e0f8eb46f8089b80263f",
+          "size": 4186624
+        },
+        {
+          "digest": "sha256:8caafb384a95e551c89cc31b4e3097e6473e2dc65c5412271fe638fdcb9f94ed",
+          "size": 1850368
+        },
+        {
+          "digest": "sha256:a3def50ceb39d96bebfde723fdc7e5fb2b94799fb8ee4023e9578e104626edc6",
+          "size": 944640
+        },
+        {
+          "digest": "sha256:6cead0b07a0fdfdb2fee276890101d4345b40daa03359210b4f5eb10fa7970f4",
+          "size": 6656
+        }
+      ],
+      "binary_sha256": "d1f9ce3e520b9776f2845d4989f4f1c8bfb63f2520b6395ad7338531a75eca80",
+      "consumer_case_exits": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2
+      ],
+      "truth_profiles": [
+        {
+          "id": "qr-v5q-control",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "micro-qr",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-matrix",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "aztec",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "pdf417",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "ean13",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "ean8",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "upc-a",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code39",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "itf",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "rmqr",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "upc-e",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code93",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "codabar",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-bar",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-bar-expanded",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-bar-limited",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "telepen",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "maxicode-over-code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-code128",
+          "profile": "fast",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-code128",
+          "profile": "frame",
+          "exit": 0
+        },
+        {
+          "id": "qr-and-small-data-matrix",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-twins-and-code128",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-twins-and-code128",
+          "profile": "fast",
+          "exit": 0
+        },
+        {
+          "id": "qr-twins-and-code128",
+          "profile": "frame",
+          "exit": 0
+        },
+        {
+          "id": "eci4-eci26-equal-text",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "eci899-binary",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "hanzi-gb18030",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "qr-gs1-fnc1",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "data-matrix-gs1-fnc1",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "jpeg-exif-qr",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "jpeg-exif-ean13",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "webp-artistic",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "rescue-occluded",
+          "profile": "full",
+          "exit": 0
+        },
+        {
+          "id": "code93-without-checks",
+          "profile": "full",
+          "exit": 1
+        },
+        {
+          "id": "data-bar-expanded-illegal-finders",
+          "profile": "full",
+          "exit": 1
+        },
+        {
+          "id": "valid-empty",
+          "profile": "full",
+          "exit": 1
+        },
+        {
+          "id": "malformed",
+          "profile": "full",
+          "exit": 2
+        }
+      ]
+    }
+  },
+  "source_file_sha256": {
+    "distribution/docker/v0.15.0/Dockerfile": "e7006489c9dcf203ca512a1d131b56e9993890bf8f36840b9d2c3eeff9f511c6",
+    "distribution/docker/v0.15.0/SOURCE.md": "0c3fb1225a205a0a3bfe9d84637965d48b1c84aa1434489a2ed990d235ed1236",
+    "distribution/docker/v0.15.0/inputs.json": "3f68be997fa20aad12829dd782a1c1683465f6ce039ea3ad53a24ebe67d4de0b",
+    "distribution/docker/v0.15.0/prepare.py": "06a90ab2f55863c74079b21073142f6ea33dd2f41a50f3ef4dd4ca3b86a51a84",
+    "distribution/docker/v0.15.0/record.py": "0e89a3ec51ade94b44dd78aa6b9f22ee735661002d2f08c276c2d875b233397b",
+    "distribution/docker/v0.15.0/scan.py": "e4734157031eae9905d4a84dd9c9acfc0b7b3d857fe0b3c4b12a99bb72a6b210",
+    "distribution/docker/v0.15.0/verify.py": "6cca7eb7c8f9586c35e39b0a2f4a48a6610161ba06404fc13632e7bd9728aaae",
+    ".github/workflows/distribution-checks.yml": "ffd136cef348ffad2f8861b79ba64dc5d9daec1c0ef12bf6f3c9f9414f54ccc2",
+    "scripts/consumer_truth.py": "f2be25889bb3cb12d9c2f4243ed43758659563929be7ab41e3bc0c165456e8a6",
+    "fixtures/consumer-truth.json": "4ee6a23f0e88d75736ea06993124c8eefd4afaf19666cd70b000673ed4f96c49"
+  }
+}
