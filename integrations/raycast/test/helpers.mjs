@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-// Bundles the extension source against the stand-in `@raycast/api`, and finds the qrscan the
+// Bundles the extension source against the stand-ins of `@raycast/api` and `@raycast/utils`, and finds the qrscan the
 // live tests run.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdtempSync, writeFileSync } from 'node:fs';
@@ -64,7 +64,7 @@ export function qrscanVersion(path) {
   return version;
 }
 
-/** One source file of the extension, bundled with React and the stand-in `@raycast/api`. */
+/** One source file of the extension, bundled with React and the stand-ins of Raycast's packages. */
 export async function bundleSource(entry) {
   const result = await build({
     entryPoints: [join(HERE, entry)],
@@ -74,11 +74,12 @@ export async function bundleSource(entry) {
     target: 'node22',
     jsx: 'automatic',
     write: false,
-    // The stand-in stays outside the bundle, so the test and the extension share its host state.
+    // The stand-ins stay outside the bundle, so the test and the extension share their state.
     plugins: [{
       name: 'raycast-mock',
       setup(context) {
         context.onResolve({ filter: /^@raycast\/api$/ }, () => ({ path: pathToFileURL(join(HERE, 'test/raycast-mock.mjs')).href, external: true }));
+        context.onResolve({ filter: /^@raycast\/utils$/ }, () => ({ path: pathToFileURL(join(HERE, 'test/utils-mock.mjs')).href, external: true }));
       },
     }],
     logLevel: 'silent',

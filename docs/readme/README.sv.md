@@ -206,7 +206,7 @@ Den [publika avbildningen](https://github.com/qrcode-ai-com/qrcode-barcode-scann
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
 ```
 
 ### Mobilappar och andra språk
@@ -215,10 +215,11 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, med Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS och macOS, med Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
+| iOS och macOS, med Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
 | C# och .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 Paketen för Go och PHP kör kommandot `qrscan`, så installera det först. För Android lägger du till förrådet `https://jitpack.io` i Gradle. Vilka system paketen för Flutter, Android och iOS har testats på står i [guiden för val av paket](../guides/choosing-a-surface.mdx) (på engelska).
 

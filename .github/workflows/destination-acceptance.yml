@@ -409,11 +409,11 @@ jobs:
       TARGET: ${{ matrix.target }}
       # The published module and the exact version a user gets.
       MODULE: github.com/qrcode-ai-com/qrcode-barcode-scanner-go
-      MODULE_VERSION: v0.14.2
+      MODULE_VERSION: v0.15.0
       # An engine release that version accepts, whose public CLI the consumer starts, and the
       # sha256 of its checksum list. It moves with MODULE_VERSION, after the mirror's own tag.
-      MODULE_ENGINE_TAG: v0.14.2
-      MODULE_ENGINE_SUMS: ca865ef1d709a0c3c92fb7de5fcfa7d143ca84a1854fe7884b7202ce0029ef92
+      MODULE_ENGINE_TAG: v0.15.0
+      MODULE_ENGINE_SUMS: f0f2286d23986ddd063c5a684de52596ff11327d119afc306a45b6adef9d250d
       # Only through the public proxy, checked by the public checksum database, with the Go of
       # the host and no C code.
       GOPROXY: https://proxy.golang.org
@@ -514,11 +514,11 @@ jobs:
             platform: linux/arm64
             machine: arm64
     env:
-      # The verified multi-platform index of distribution/docker/v0.14.2/README.md.
-      QRSCAN_IMAGE: ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682
+      # The verified multi-platform index of distribution/docker/v0.15.0/README.md.
+      QRSCAN_IMAGE: ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:96c00eb8fa9b5f36741eee3870be6297183867af056d995db42738f802dfc45c
       # The engine inside that image, which its reports name: it moves with the image's own tag,
       # not with the engine release above.
-      IMAGE_ENGINE: 0.14.2
+      IMAGE_ENGINE: 0.15.0
       MACHINE: ${{ matrix.machine }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -1223,7 +1223,7 @@ jobs:
       TARGET: x86_64-unknown-linux-gnu
       PACKAGE: qrcode-ai-com/qrcode-barcode-scanner
       # The package's own version: it moves with the mirror's tag, not with the engine release.
-      PACKAGIST_VERSION: 0.14.2
+      PACKAGIST_VERSION: 0.15.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

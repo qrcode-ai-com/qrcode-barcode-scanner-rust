@@ -2,7 +2,7 @@
 
 One public project serves both: `https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner` for the source and `registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner` for the image. The canonical source stays on GitHub.
 
-Read signed out on 22 December 2026 (UTC 21 December): the group and the project are public, with every tag of GitHub. The registry is on and holds no image. CI/CD is off.
+Read signed out on 26 December 2026: the group and the project are public, with every tag of GitHub, and the registry serves the image. CI/CD is off.
 
 ## Fields
 
@@ -10,8 +10,9 @@ Read signed out on 22 December 2026 (UTC 21 December): the group and the project
 |---|---|
 | Group | `qrcode-ai-com`, named `QR Code AI`, public |
 | Project | `qrcode-barcode-scanner`, named `QR Code and Barcode Scanner`, public |
-| Description | `Read QR codes and barcodes from images and camera frames on your own machine: one Rust engine for the command line, Rust, Node.js, browsers and Python. Mirror of the [GitHub repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and releases live. Made by [QR Code AI](https://qrcode-ai.com/en-US): scan in the browser with the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or on a phone with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). Make a test image with the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), and follow the command step by step for [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/cli) or [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/cli).` |
-| Topics | `barcode`, `qr-code`, `rust`, `barcode-scanner`, `qr-code-scanner` |
+| Group description | `QR code and barcode tools by [QR Code AI](https://qrcode-ai.com/en-US). Online: [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner), [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). The source of the scanner is developed on [GitHub](https://github.com/qrcode-ai-com) and mirrored here.` |
+| Project description | `Reads the QR codes and barcodes in a picture or a camera frame, on your own machine: one Rust engine for the command line, Rust, Python, Node.js and browsers, 20 formats. Without installing anything: the [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and the [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner). On a phone: the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) and the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app). To make a code to test with: the [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator). Guides for developers: [QR codes](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and [barcodes](https://qrcode-ai.com/en-US/barcode-scanner/sdk). Made by [QR Code AI](https://qrcode-ai.com/en-US). [See the command in a short film](https://www.youtube.com/watch?v=xjEwnzV0dQE). Mirror of the [GitHub repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and releases live.` |
+| Topics | `barcode`, `qr-code`, `rust`, `barcode-scanner`, `qr-code-scanner`, `cli`, `data-matrix`, `python`, `webassembly` |
 | Issues, merge requests | off, in **Settings › General › Visibility, project features, permissions** |
 | Container registry | on, **Everyone with access** |
 
@@ -61,4 +62,4 @@ python3 scripts/mirror-release.py image --to registry.gitlab.com/qrcode-ai-com/q
 python3 scripts/mirror-release.py repository --to https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner.git --check
 ```
 
-The first prints `sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1dd682`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.
+The first prints `sha256:96c00eb8fa9b5f36741eee3870be6297183867af056d995db42738f802dfc45c`. Then run the scan of [PAGE.md](PAGE.md): it must read both values.

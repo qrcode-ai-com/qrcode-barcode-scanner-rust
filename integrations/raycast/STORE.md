@@ -1,6 +1,6 @@
 # QR Code & Barcode Scanner
 
-Read every QR code and barcode in an image on your Mac, then copy each decoded text or the full scan report. Select the image in Finder, or copy the image file, and run **Scan Image for Codes**.
+Scan the QR codes and barcodes in an image on your Mac, then copy each decoded text or the full scan report. Select the image in Finder, or copy the image file, and run **Scan Image for Codes**.
 
 The extension runs `qrscan`, the command line of the open-source [QR Code & Barcode Scanner](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) engine. The scan happens on your Mac: the image is sent nowhere, and the extension makes no network request.
 
@@ -33,7 +33,7 @@ Decoded text comes from an image anyone can make. The extension only shows, copi
 
 - **Scan Profile**: Full, the default, searches longest, reads the most damaged codes and gives the full score. Fast stops sooner and gives a reduced score. Frame decodes only and gives no score.
 - **Time Limit**: Profile Default stops the scan at the profile's own limit, 4 seconds for Full, 0.8 for Fast and 0.08 for Frame. No Limit lets the scan run to its end, which a large or damaged image may need. When a scan runs out of time, the list says so, because a code may then be missing.
-- **qrscan Path**: the full path of `qrscan`, when it is not in one of the usual places.
+- **qrscan Path**: the `qrscan` program, chosen in a file dialog, when it is not in one of the usual places.
 
 ## Formats
 

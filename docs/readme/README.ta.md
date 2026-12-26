@@ -206,7 +206,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
 ```
 
 ### மொபைல் செயலிகளும் பிற மொழிகளும்
@@ -215,10 +215,11 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
 | Android, Kotlin மொழியில்<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
-| iOS, macOS, Swift மொழியில்<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
+| iOS, macOS, Swift மொழியில்<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
 | C#, .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 Go, PHP தொகுப்புகள் `qrscan` கட்டளையை இயக்குகின்றன, எனவே முதலில் அதை நிறுவுங்கள். Android திட்டத்துக்கு Gradle இல் `https://jitpack.io` களஞ்சியத்தைச் சேருங்கள். Flutter, Android, iOS தொகுப்புகள் எந்தக் கணினிகளில் சோதிக்கப்பட்டன என்பது [தொகுப்பைத் தேர்ந்தெடுக்கும் வழிகாட்டியில்](../guides/choosing-a-surface.mdx) உள்ளது (ஆங்கிலத்தில்).
 

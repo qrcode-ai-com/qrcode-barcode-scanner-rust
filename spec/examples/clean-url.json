@@ -65,7 +65,30 @@
             ],
             "reader": "rxing"
           },
-          "red_ratio": 0.0
+          "red_ratio": 0.0,
+          "surface": {
+            "light_on_dark": false,
+            "dark_reflectance": 0.0,
+            "light_reflectance": 1.0,
+            "quiet_zone": [
+              {
+                "clear": 1.9,
+                "seen": 1.9
+              },
+              {
+                "clear": 2.2,
+                "seen": 2.2
+              },
+              {
+                "clear": 2.2,
+                "seen": 2.2
+              },
+              {
+                "clear": 1.9,
+                "seen": 1.9
+              }
+            ]
+          }
         }
       ]
     }

@@ -104,7 +104,7 @@ An image with no code gives **No QR code or barcode found**. A file that is not 
 
 - **Scan Profile**: Full, the default, searches longest and reads the most damaged codes. Fast stops sooner. Frame only decodes and gives no score.
 - **Time Limit**: each profile has its own limit, 4 seconds for Full, 0.8 for Fast and 0.08 for Frame. When a scan runs out of time, the list says so, because the result is then not final. **No Limit** lets every scan run to its end.
-- **qrscan Path**: the full path of `qrscan`, when it is not in one of the usual places.
+- **qrscan Path**: the `qrscan` program, chosen in a file dialog, when it is not in one of the usual places.
 
 ## What it reads
 
@@ -164,13 +164,14 @@ In this folder:
 
 ```sh
 npm ci
-npm run typecheck
+npx ray build --environment dist --output dist
+npx tsc --noEmit
 npx eslint src
 npx prettier --check src package.json
 QRSCAN="$(command -v qrscan)" npm test
 ```
 
-`npm test` runs the command against a stand-in for the Raycast API. It checks how the extension finds `qrscan`, every way a scan can end, and the list shown for each. With `QRSCAN` set, it also scans the test image in the three profiles, an image with no code and a broken file, and the report must name the version that `qrscan --version` prints.
+`ray build` also writes the types of the preferences, which `tsc` reads. `npm test` runs the command against stand-ins for Raycast's two packages. It checks how the extension finds `qrscan`, every way a scan can end, and the list shown for each. With `QRSCAN` set, it also scans the test image in the three profiles, an image with no code and a broken file, and the report must name the version that `qrscan --version` prints.
 
 [STORE.md](STORE.md) is the page the Raycast Store will show, and [LISTING.md](LISTING.md) holds the listing and the steps of its submission.
 

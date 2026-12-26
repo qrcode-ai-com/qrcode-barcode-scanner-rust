@@ -3,6 +3,26 @@
 The gem has its own release tag, `gem-vX.Y.Z`. Each step below that signs in, accepts terms,
 configures trust or approves a deployment is the owner's; no workflow performs it.
 
+## The published version
+
+[Version 0.15.0](https://rubygems.org/gems/qrcode-barcode-scanner/versions) is on rubygems.org since 26 December 2026, 18:20 UTC. The five
+gems come from the tag `gem-v0.15.0`, commit `c2f0ef58f93b139e189907853386e6924a0f8494`, and
+[run 51986738959](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51986738959).
+
+| Platform | sha256 of the gem |
+| --- | --- |
+| `x86_64-linux-gnu` | `6efbb035e151d90aa69117b63d8f40305c78647f35373e24602d181710477b50` |
+| `aarch64-linux-gnu` | `a8468dabae4c98910cf5bd11f414050e464c7956570de95ed005e347399e0b31` |
+| `x86_64-darwin` | `cf19761e04121364c2a54ca3b4599d28296780a415491e58038103846e70aa53` |
+| `arm64-darwin` | `a343f5f68c44f5b04d2d9d869c0593d101af138983aa848f24a40acda3c27849` |
+| `x64-mingw-ucrt` | `ecb8bbb56fb25103b2f2179b042b9f2db66e831f93ee759cec246f3ac9d65889` |
+
+The same day, `gem install qrcode-barcode-scanner` fetched it from rubygems.org in three new
+containers: Ruby 3.3.14 and 4.0.10 on Linux ARM64, Ruby 3.4.13 on Linux x64. Each read the two
+codes of a parcel picture and the five codes of a market picture, then removed the gem. On macOS
+and Windows, the run above installed the gem files before the push; nobody has installed them from
+rubygems.org there yet.
+
 ## What a release pushes
 
 One version of the gem `qrcode-barcode-scanner`, as five platform gems built by
@@ -95,12 +115,13 @@ hold. A gem it already holds must be the very same file; another file under the 
 stops the job. A push that stopped after some platforms can therefore be run again and pushes
 only the rest. A version is never replaced, and none is yanked by automation.
 
-## After the first push
+## After each push
 
 On a clean Ruby 3.3 or later of each of the five systems, `gem install qrcode-barcode-scanner`
 must fetch that system's gem and `ruby bindings/ruby/acceptance/scan.rb IMAGE OUT` must read both
-codes of `fixtures/symbology/mixed-code128-qr.png` in the three profiles. Record the published
-version and the five sha256 in [the distribution table](../../distribution/README.md).
+codes of `fixtures/symbology/mixed-code128-qr.png` in the three profiles. Record the version, the
+five sha256 and what was installed in the section above, and the version in
+[the distribution table](../../distribution/README.md).
 
 Sources: [trusted publishing](https://guides.rubygems.org/trusted-publishing/),
 [MFA](https://guides.rubygems.org/setting-up-multifactor-authentication),

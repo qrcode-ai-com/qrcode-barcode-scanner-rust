@@ -1394,7 +1394,8 @@ adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
 adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
 skill 0.2.7, released alone, uses the published scanner `0.14.1`;
 adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`;
-adapter 0.4.2 and skill 0.2.10 use the published scanner `0.14.2`. There is no
+adapter 0.4.2 and skill 0.2.10 use the published scanner `0.14.2`;
+adapter 0.4.3 and skill 0.2.11 use the published scanner `0.15.0`. There is no
 skill 0.2.8: Tessl holds that number for a package with the text of 0.2.7.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
 engine of the skill in this source: the skill can move alone, as
@@ -1697,15 +1698,15 @@ adapter and the skill back to one engine.
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.4.2 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.4.3 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.4.2` (commit `f6750d52`), whose commit and
+`server.json` from `agents-v0.4.3` (commit `e355a548`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. Run 51795904177 listed 0.4.2 on 25 December 2026 as the
-latest version. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
+workflow for review. Run 51992812165 listed 0.4.3 on 26 December 2026 as the
+latest version. Run 51795904177 listed 0.4.2 on 25 December 2026. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
 attempt: the first met GitHub's anonymous quota. Run 50963785305 listed 0.4.0 on
 22 December 2026 and run 48722715838 listed 0.3.7 on 11 December 2026. The Registry keeps them, and 0.3.1 to 0.3.6, as published
 beside it.
@@ -2243,7 +2244,26 @@ Linux CLI archives of an engine release without recompilation, under its own
    `image-advisories` job and `destination-acceptance.yml` at the new image, and add the
    tag to the repository in the Artifact Hub control panel.
 
-### OCI 0.14.2 — the current image
+### OCI 0.15.0 — the current image
+
+The [0.15.0 recipe](distribution/docker/v0.15.0/README.md) repackages the public
+`v0.15.0` Linux CLI archives, `MIT AND Apache-2.0 AND ISC`, on the base index of 21 December 2026.
+It is made as the image before it is, with the three published crates as its source. The build on
+`main` at `a4676470` found no known vulnerability: run `51966611463`, AMD64 artifact
+`17919051817`, ARM64 artifact `17919580358`. The
+[record](distribution/docker/v0.15.0/release-0.15.0.json) names them.
+
+The tag `oci-v0.15.0` stopped before it pushed anything: its publisher did not know the third
+license of the image. Published on 26 December 2026 from the second tag: the `oci-v0.15.0-r2`
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51975921990)
+pushed index `sha256:96c00eb8fa9b5f36741eee3870be6297183867af056d995db42738f802dfc45c`
+(AMD64 manifest `sha256:90637bf834769460e907d6803da5b28755595c70d2d17aa85b087a83251ce3cb`, ARM64 manifest
+`sha256:98468b6fc459f48f408c6d91947af583fc989bd976a08aa7508a74cda6893b5b`) under the tag `0.15.0`.
+The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51976160835) passed on both
+native architectures. `published.json` records the index, and the weekly `image-advisories` job
+scans this image through this recipe folder.
+
+### OCI 0.14.2 — the previous image, retained
 
 The [0.14.2 recipe](distribution/docker/v0.14.2/README.md) repackages the public
 `v0.14.2` Linux CLI archives, `MIT AND Apache-2.0`, on the base index of 21 December 2026.
@@ -2259,8 +2279,7 @@ pushed index `sha256:aac3caf56e3e174a996b8a767da654f662a60af95b23d624427a25832d1
 (AMD64 manifest `sha256:6dffd5410b7a3b95be101e6591aea2bbe39ef9941a290e5252c315530f36ebfd`, ARM64 manifest
 `sha256:b22b88a6e88fa0711dc0ea52bbf41520a795116d46225380285192792cbec595`) under the tag `0.14.2`.
 The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51700052216) passed on both
-native architectures. `published.json` records the index, and the weekly `image-advisories` job
-scans this image through this recipe folder.
+native architectures.
 
 ### OCI 0.14.1 — the previous MIT AND Apache-2.0 image, retained
 

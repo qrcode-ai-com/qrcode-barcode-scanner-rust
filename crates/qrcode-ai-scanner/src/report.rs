@@ -521,6 +521,66 @@ pub struct Occurrence {
         )
     )]
     pub red_ratio: Option<f32>,
+    /// What the pixels of the picture say of this copy of a QR Code: its
+    /// polarity, its two tones and its quiet zone (spec/01 § Occurrences).
+    /// `None` (key absent): another symbology, a geometry that is no quad, a
+    /// picture read over a background the scanner chose, an outline on which
+    /// the function patterns of the symbol are not found, or an older report.
+    #[cfg_attr(
+        feature = "serde",
+        serde(default, skip_serializing_if = "Option::is_none")
+    )]
+    pub surface: Option<OccurrenceSurface>,
+}
+
+/// What the picture shows of one copy of a QR Code: a description, with no
+/// grade and no limit. Nothing in the scanner reads it.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[non_exhaustive]
+pub struct OccurrenceSurface {
+    /// The modules ISO/IEC 18004 draws dark are the lighter ones here: the
+    /// symbol is light on a dark ground.
+    pub light_on_dark: bool,
+    /// The median reflectance of the darker of its two tones, 0 to 1: the
+    /// linear light of the picture's grey (sRGB, IEC 61966-2-1), to a
+    /// thousandth. What the picture holds, not what a verifier measures of a
+    /// print.
+    #[cfg_attr(feature = "serde", serde(serialize_with = "decimal::serialize"))]
+    pub dark_reflectance: f32,
+    /// The median reflectance of the lighter of its two tones, the same way.
+    #[cfg_attr(feature = "serde", serde(serialize_with = "decimal::serialize"))]
+    pub light_reflectance: f32,
+    /// The space beside each side of the symbol, to four modules: side `i`
+    /// runs from `geometry.points[i]` to the next point, so the first is the
+    /// top of an upright symbol and the others follow clockwise. The corners
+    /// between two sides are not read.
+    pub quiet_zone: [QuietSide; 4],
+}
+
+/// The space beside one side of a QR Code, in modules of the symbol.
+#[derive(Debug, Clone, Copy, PartialEq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[non_exhaustive]
+pub struct QuietSide {
+    /// How far out the space keeps the tone of the symbol's ground, 0 to 4.
+    /// Equal to `seen` when nothing else stands there: up to the edge of the
+    /// picture, or to four modules. `None` when what stands there has neither
+    /// of the symbol's two tones: a pale print or a shadow, which a picture
+    /// does not tell apart.
+    #[cfg_attr(
+        feature = "serde",
+        serde(
+            default,
+            skip_serializing_if = "Option::is_none",
+            serialize_with = "decimal::serialize_option"
+        )
+    )]
+    pub clear: Option<f32>,
+    /// How far out the space lies in the picture, 0 to 4. Under 4, the picture
+    /// ends before the quiet zone does, and what stands further is unknown.
+    #[cfg_attr(feature = "serde", serde(serialize_with = "decimal::serialize"))]
+    pub seen: f32,
 }
 
 /// What a reader measured of one symbol, in stored-pixel image
@@ -1541,6 +1601,32 @@ mod tests {
         }
     }
 
+    fn full_surface() -> OccurrenceSurface {
+        OccurrenceSurface {
+            light_on_dark: false,
+            dark_reflectance: 0.012,
+            light_reflectance: 0.956,
+            quiet_zone: [
+                QuietSide {
+                    clear: Some(4.0),
+                    seen: 4.0,
+                },
+                QuietSide {
+                    clear: Some(1.5),
+                    seen: 4.0,
+                },
+                QuietSide {
+                    clear: Some(2.3),
+                    seen: 2.3,
+                },
+                QuietSide {
+                    clear: None,
+                    seen: 4.0,
+                },
+            ],
+        }
+    }
+
     fn full_report() -> ScanReport {
         ScanReport {
             detections: vec![Detection {
@@ -1580,6 +1666,7 @@ mod tests {
                         reader: Some(EngineKind::Rqrr),
                     },
                     red_ratio: Some(0.631),
+                    surface: Some(full_surface()),
                 }],
             }],
             score: Some(full_score()),

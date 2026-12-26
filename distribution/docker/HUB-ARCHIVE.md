@@ -3,7 +3,7 @@
 **This repository is an archive.** It keeps the 0.10.0 image and receives no new version. The current image is on GitHub Container Registry, for Linux AMD64 and ARM64:
 
 ```sh
-docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2
+docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0
 ```
 
 Its [package page](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) lists newer versions. There is no `latest` tag there either, so name the version you want.
@@ -19,18 +19,17 @@ curl -fsSL -o market.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/market.jpg \
-  | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/market.jpg --plain
 ```
 
-It prints the five codes of the picture:
+It prints one line for each of the five codes, its format and its text:
 
 ```text
-qr_code https://qrcode-ai.com
-data_matrix CRATE-07
-aztec PAID 14.50
-ean13 2400612002405
-code128 48120612
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
 ![A market table seen from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
@@ -66,7 +65,7 @@ ChatGPT, Claude, Grok and Perplexity open with a question about this page. For G
 Use the code block's copy control, or select its complete text, then paste it into your assistant.
 
 ```text
-How do I scan an image with the current container and keep the file on my machine? This is about the archived Docker image of QR Code & Barcode Scanner, open source and published by QR Code AI. Provided README context (verify against the sources): Docker Hub keeps the 0.10.0 image as an archive. The current image is ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://hub.docker.com/r/thibautmelen/qrcode-ai-scanner https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker https://qrcode-ai.com/en-US/qr-code-scanner/docker https://qrcode-ai.com/en-US/barcode-scanner/docker
+How do I scan an image with the current container and keep the file on my machine? This is about the archived Docker image of QR Code & Barcode Scanner, open source and published by QR Code AI. Provided README context (verify against the sources): Docker Hub keeps the 0.10.0 image as an archive. The current image is ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://hub.docker.com/r/thibautmelen/qrcode-ai-scanner https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/docker https://qrcode-ai.com/en-US/qr-code-scanner/docker https://qrcode-ai.com/en-US/barcode-scanner/docker
 ```
 
 <!-- /qrcode-ai-readme-actions:v2 -->

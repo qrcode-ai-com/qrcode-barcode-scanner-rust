@@ -149,7 +149,7 @@ test('the image comes from Finder first, then from the clipboard', async () => {
   assert.deepEqual(await q.pickImage({ finder: notFrontmost, clipboard: clipboard({ text: 'x', file: '/d/report.pdf' }) }),
     { kind: 'none', reason: 'report.pdf is not a PNG, JPEG, WebP or GIF image.' });
   assert.deepEqual(await q.pickImage({ finder: finder([]), clipboard: async () => { throw new Error('denied'); } }),
-    { kind: 'none', reason: 'Select an image in Finder, or copy an image file, then run the command again.' });
+    { kind: 'none', reason: 'Select an image in Finder, or copy an image file, then scan again.' });
 });
 
 const live = liveQrscan();

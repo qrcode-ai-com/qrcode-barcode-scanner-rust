@@ -273,7 +273,7 @@ cargo run --release
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
 ```
 
 </div>
@@ -284,10 +284,11 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | <span dir="ltr">`flutter pub add qr_barcode_scanner`</span> |
 | אנדרואיד, בשפת Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")`</span> |
-| מערכות iOS ו־macOS, בשפת Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")`</span> |
+| מערכות iOS ו־macOS, בשפת Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")`</span> |
 | <span dir="ltr">C#</span> ו־<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`composer require qrcode-ai-com/qrcode-barcode-scanner`</span> |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | <span dir="ltr">`gem install qrcode-barcode-scanner`</span> |
 
 החבילות ל־Go ול־PHP מפעילות את הפקודה <span dir="ltr">`qrscan`</span>, ולכן התקינו אותה קודם. באנדרואיד הוסיפו ל־Gradle את המאגר <span dir="ltr">`https://jitpack.io`</span>. באילו מערכות נבדקו החבילות ל־Flutter, לאנדרואיד ול־iOS? הפירוט נמצא [במדריך לבחירת חבילה](../guides/choosing-a-surface.mdx) (באנגלית).
 

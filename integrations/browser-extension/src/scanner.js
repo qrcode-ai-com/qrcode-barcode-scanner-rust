@@ -232,7 +232,8 @@ function renderDetections(report) {
     if (row.occurrences > 1) meta.append(` \u00B7 \u00D7 ${row.occurrences}`);
 
     // Decoded text is shown as text only: textContent, never markup.
-    const text = document.createElement('output');
+    // The list is the live region: an <output> here would be read out a second time.
+    const text = document.createElement('p');
     text.className = 'text';
     text.dir = row.url ? 'ltr' : 'auto';
     if (row.site) {

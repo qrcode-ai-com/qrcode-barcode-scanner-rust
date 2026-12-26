@@ -267,6 +267,10 @@ paths = [
 ]
 
 [[file]]
+held = "the published gem, under its own tag gem-v: its page names what rubygems.org serves"
+paths = ["bindings/ruby/LISTING.md"]
+
+[[file]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
 paths = [
   "distribution/digitalocean/**",
@@ -533,7 +537,7 @@ match = '0\.11\.0'
 [[line]]
 held = "the Swift package, under its own tag swift-v: its satellite.json pins the engine tag it is built from"
 paths = ["README.md", "AGENTS.md", "SOURCE-AND-EXTRACTION.md", "docs/introduction.mdx", "docs/quickstart.mdx", "docs/api/mobile.mdx", "docs/guides/choosing-a-surface.mdx", "docs/readme/*.md"]
-match = '`QRCodeBarcodeScanner` 0\.14\.2|swift-v0\.14\.2|qrcode-barcode-scanner-swift\.git", from: "0\.14\.2"|tag `0\.14\.2`|Swift package 0\.14\.2|SwiftPM, 0\.14\.2'
+match = '`QRCodeBarcodeScanner` 0\.15\.0|swift-v0\.15\.0|qrcode-barcode-scanner-swift\.git", from: "0\.15\.0"|tag `0\.15\.0`|Swift package 0\.15\.0|SwiftPM, 0\.15\.0'
 
 # ------------------------------------------------------------------ lines that follow another source than their file
 

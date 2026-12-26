@@ -1,6 +1,6 @@
 # Wasmer registry page
 
-The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Version 0.14.2 is public since 25 December 2026, 02:53 UTC: run from the registry with a new Wasmer home, it read the five codes of the market picture.
+The fields, the artifact and the steps for `https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner`. Version 0.15.0 is public since 26 December 2026, 19:22 UTC: run from the registry with a new Wasmer home, it read the five codes of the market picture.
 
 No workflow publishes, and this repository stores no Wasmer token. The package comes from a workflow run that built and tested it.
 

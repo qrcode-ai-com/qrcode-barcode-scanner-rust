@@ -8,6 +8,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Added
 
+- **Each copy of a QR code says what the picture shows there.** The new
+  optional field `occurrences[].surface` holds three things that the report
+  left out. `light_on_dark` says the polarity of every copy it describes, also
+  when the engine that read the symbol does not (`meta.inverted` is then
+  `null`). `dark_reflectance` and `light_reflectance` are the linear light of
+  its two tones, from 0 to 1. `quiet_zone` reads the space beside each of the
+  four sides to four modules: `clear` is how far out it keeps the tone of the
+  ground, and `seen` how far out it lies in the picture, so a picture cut at
+  the edge of the code no longer looks like a picture with a light margin. A
+  place is dark or light by the tones that the code has beside it, so light
+  that falls unevenly makes no mark, and `clear` is absent where a shadow may
+  be what darkens the space.
+  They are numbers without a grade, and no detection, score, grade or hint
+  reads them. The key is absent for the other symbologies, a geometry that is
+  not a `quad`, a transparent picture, and an outline on which the finders and
+  the timing lines of the symbol are not found (spec/01 § Occurrences). The
+  TypeScript, Python and Flutter types follow (`Occurrence.surface`).
 - **The Ruby gem has its own release tag.** `gem-vX.Y.Z` publishes the gem of a
   released engine to rubygems.org, on a commit whose engine sources are the ones
   of the tag `vX.Y.Z`. Its page gives `gem install qrcode-barcode-scanner`, and
@@ -15,6 +32,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
+  two pixels a module too.** The ring was read half a pixel off, which is half
+  a module at one pixel a module: its inner row took a part of its light from
+  the symbol itself. A code with four light modules around it could answer
+  `false`, and one with a single light module on a dark ground `true`. From
+  two pixels a module on, the ring stays where it was.
 - **Long GS1 element strings and Digital Link URIs are read in time proportional to
   their length**, and so are the Digital Link URIs that `digital_link_of` writes. The
   elements, the issues, their order and the URIs are those of 0.15.0.

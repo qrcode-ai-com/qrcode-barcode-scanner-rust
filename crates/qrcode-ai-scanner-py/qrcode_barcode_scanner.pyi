@@ -37,7 +37,12 @@ class ScanReport(TypedDict):
     optional ``red_ratio`` key of an occurrence is the red light its dark
     part sends back over the red light its light part does (``0.0`` for
     black on white), estimated from the picture and not a measure of ink;
-    absent when it was not measured (spec/01 § Occurrences)."""
+    absent when it was not measured. A ``"quad"`` of a QR Code can also have
+    a ``surface``, what the picture shows there: ``{"light_on_dark": bool,
+    "dark_reflectance": float, "light_reflectance": float, "quiet_zone":
+    [{"clear", "seen"}] * 4}``, the last in modules, side by side from the
+    top of an upright symbol, without ``"clear"`` where a pale print or a
+    shadow stands (spec/01 § Occurrences)."""
     score: dict[str, Any] | None
     """The judgment of ``detections[0]``. ``None`` when no judgment was
     published: no detection · a configuration that computes no score

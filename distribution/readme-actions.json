@@ -153,7 +153,7 @@
       "ask": "How is the qrscan command packaged for conda-forge, and how do I build the recipe?"
     },
     "distribution/debian/README.md": {
-      "ask": "How do I build and install the qrscan package on Debian or Ubuntu?"
+      "ask": "How do I install the qrscan command on Debian or Ubuntu and scan an image?"
     },
     "distribution/docker/README.md": {
       "ask": "How do I scan an image with the qrscan container and keep the file on my machine?"
@@ -197,10 +197,10 @@
       ]
     },
     "distribution/obs/README.md": {
-      "ask": "How do I build the qrscan package on the openSUSE Build Service and test it?"
+      "ask": "How do I install the qrscan command on openSUSE Tumbleweed and scan an image?"
     },
     "distribution/ppa/README.md": {
-      "ask": "How do I build the qrscan source package for an Ubuntu PPA and test it?"
+      "ask": "How do I install the qrscan command on Ubuntu and scan an image?"
     },
     "distribution/publisher/REPOSITORY.md": {
       "ask": "What does this publisher site hold, and where is the source of the scanner?"
@@ -209,7 +209,7 @@
       "ask": "How do I check that a file I downloaded belongs to a release of this scanner?"
     },
     "distribution/rpm/README.md": {
-      "ask": "How do I build and install the qrscan package on Fedora?"
+      "ask": "How do I install the qrscan command on Fedora and scan an image?"
     },
     "distribution/snap/README.md": {
       "ask": "How does the qrscan snap read my images, and how do I test it?"

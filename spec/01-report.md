@@ -523,7 +523,14 @@ where each physical copy of that content was measured: at least one, at most
     "reader": "rxing" | "rqrr" | null  // the reader that measured the points;
                                   // null exactly when "unavailable"
   },
-  "red_ratio": number             // optional: "The red of a copy", below
+  "red_ratio": number,            // optional: "The red of a copy", below
+  "surface": {                    // optional: "The surface of a copy", below
+    "light_on_dark":     boolean,
+    "dark_reflectance":  number,  // 0 to 1
+    "light_reflectance": number,  // 0 to 1
+    "quiet_zone": [{ "clear": number, "seen": number }]  // 4 sides, in modules, 0 to 4;
+                                  // "clear" optional: "Shadows", below
+  }
 }
 ```
 
@@ -651,6 +658,51 @@ of a code printed light on dark.
   5.12.5.11.1: the reflectance of at least one bar is at most half the
   highest reflectance), keeping in mind that a verifier measures the print
   with its own light.
+
+**The surface of a copy.** `surface` is what the pixels of the picture say of
+one copy of a QR Code, read inside its `quad` and around it. It describes and
+never grades: the scanner states no limit for any of its numbers, and no
+detection, score, grade or hint reads them.
+
+- *How.* The three finders and the two timing lines are drawn the same in
+  every QR Code, so their modules say which tone is the dark one and which the
+  light one. At least 85 % of them must read as ISO/IEC 18004 draws them, in
+  one polarity, or nothing is said: the outline, or the version, is then not
+  the symbol's. When no engine measured the version, the one whose function
+  patterns fit the picture best is used, and is not published.
+- `light_on_dark`: the modules drawn dark are the lighter ones in this
+  picture. It is said of every copy with a surface, also when the engine that
+  read the symbol does not say it (`meta.inverted` is then `null`).
+- `dark_reflectance`, `light_reflectance`: the median of the darker tone and of
+  the lighter one, as the linear light of the picture's grey (BT.601 grey, sRGB
+  curve of IEC 61966-2-1), to a thousandth. Black on white is `0` and `1`, a
+  `#d8d8d8` on white `0.687` and `1`. They are what the picture holds, after
+  its lamp, its camera or its drawing tool, and not what a verifier measures of
+  a print.
+- `quiet_zone`: the space beside each side of the symbol, to the four modules
+  of its quiet zone. Side `i` runs from `geometry.points[i]` to the next point:
+  the first is the top of an upright symbol, and the others follow clockwise.
+  `seen` is how far out the space lies in the picture, to a tenth of a module.
+  `clear` is how far out it keeps the tone of the symbol's ground: up to the
+  first mark, in halves of a module, or all of `seen` when there is none. A
+  mark covers a whole module of the side, and has gone three quarters of the
+  way from the ground's tone to the other one, by the two tones the symbol has
+  beside that place. A thinner line, a mark in a corner between two sides, and
+  one that touches the symbol where its own outer modules have that tone may be
+  missed; at one or two pixels a module, one that touches the symbol may be
+  told a module out. What lies outside the picture is not clear: it was not seen.
+- *Shadows.* What darkens little by little on the way out is light that falls,
+  and no mark. What darkens at once, past about halfway between the two tones,
+  and does not go three quarters of the way, may be a shadow or a pale print, and
+  the picture does not tell one from the other: `clear` is then absent, unless
+  a mark stands in the same space, and it is then the distance of that mark. A
+  shadow that takes more than three quarters of the light at once is a mark
+  like ink.
+- *Absent*, never a default, for another symbology, a geometry that is not a
+  `quad`, a picture that is transparent in part (its background is the
+  scanner's choice, § Alpha), two tones less than 16 grey levels apart, an
+  outline on which the function patterns are not found, and in the reports of
+  versions before this field.
 
 ## PipelineTrace
 

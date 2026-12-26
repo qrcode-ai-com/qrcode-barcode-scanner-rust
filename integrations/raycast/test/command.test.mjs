@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { before, beforeEach, describe, test } from 'node:test';
 import { blankImage, bundleSource, CODE128, HERE, liveQrscan, mixedFixture, named, QR } from './helpers.mjs';
 import { host } from './raycast-mock.mjs';
+import { hook } from './utils-mock.mjs';
 
 let command;
 before(async () => {
@@ -17,7 +18,8 @@ beforeEach(() => host.reset());
 
 const result = (codes, extra = {}) => ({ file: '/d/mixed.png', codes, budgetExhausted: false, profile: 'full', engine: '1.2.3', score: null, report: { detections: [] }, ...extra });
 const code = (text, symbology = 'qr_code', label = 'QR Code', complete = true) => ({ symbology, label, text, complete });
-const view = (state) => command.ScanView({ state });
+const retry = () => {};
+const view = (state) => command.ScanView({ state, onRetry: retry });
 
 test('the manifest is a Raycast extension under MIT with one view command', () => {
   const manifest = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
@@ -25,12 +27,12 @@ test('the manifest is a Raycast extension under MIT with one view command', () =
   assert.equal(manifest.title, 'QR Code & Barcode Scanner');
   assert.deepEqual(manifest.platforms, ['macOS']);
   assert.deepEqual(manifest.commands.map((entry) => [entry.name, entry.mode]), [['scan-image', 'view']]);
-  assert.deepEqual(manifest.preferences.map((entry) => [entry.name, entry.type, entry.required]), [['qrscanPath', 'textfield', false], ['profile', 'dropdown', false], ['timeLimit', 'dropdown', false]]);
+  assert.deepEqual(manifest.preferences.map((entry) => [entry.name, entry.type, entry.required]), [['qrscanPath', 'file', false], ['profile', 'dropdown', false], ['timeLimit', 'dropdown', false]]);
   assert.deepEqual(manifest.preferences[1].data.map((entry) => entry.value), ['full', 'fast', 'frame']);
   assert.equal(manifest.preferences[1].default, 'full');
   assert.deepEqual(manifest.preferences[2].data.map((entry) => entry.value), ['profile', 'none']);
   assert.equal(manifest.preferences[2].default, 'profile');
-  assert.deepEqual(Object.keys(manifest.dependencies), ['@raycast/api'], 'the extension carries no engine package');
+  assert.deepEqual(Object.keys(manifest.dependencies), ['@raycast/api', '@raycast/utils'], 'the extension carries no engine package');
 });
 
 test('two codes become two items, each copied or pasted as its exact text', () => {
@@ -95,8 +97,7 @@ test('no code, a cut scan, a missing qrscan and a bad file each say what happene
   // Full is the default and the longest profile: its advice is the time limit, and the preferences are one action away.
   const cutFull = named(view({ kind: 'result', name: 'blank.png', result: result([], { budgetExhausted: true }) }), 'List.EmptyView')[0].props;
   assert.equal(cutFull.description, 'The scan ran out of time, so a code may be missing. Set Time Limit to No Limit in the preferences to search longer.');
-  assert.deepEqual(named(cutFull.actions, 'Action').map((action) => action.props.title), ['Open Extension Preferences']);
-  assert.equal(empty.actions, undefined);
+  assert.deepEqual(named(cutFull.actions, 'Action').map((action) => action.props.title), ['Open Extension Preferences', 'Scan Again']);
 
   const missing = view({ kind: 'missing', looked: ['/opt/homebrew/bin/qrscan'] });
   const missingView = named(missing, 'List.EmptyView')[0].props;
@@ -111,11 +112,37 @@ test('no code, a cut scan, a missing qrscan and a bad file each say what happene
   assert.equal(view({ kind: 'loading' }).props.isLoading, true);
 });
 
+test('each screen without codes can scan again, and a failure leads to the preferences', () => {
+  const titles = (state) => named(named(view(state), 'List.EmptyView')[0].props.actions, 'Action').map((action) => [action.props.title, action.props.onAction === retry]);
+  const again = ['Scan Again', true];
+  const preferences = ['Open Extension Preferences', false];
+  assert.deepEqual(titles({ kind: 'none', reason: 'Select an image.' }), [again]);
+  assert.deepEqual(titles({ kind: 'missing', looked: ['/opt/homebrew/bin/qrscan'] }), [preferences, again]);
+  assert.deepEqual(titles({ kind: 'unreadable', name: 'x.png', message: 'corrupt' }), [again, preferences]);
+  assert.deepEqual(titles({ kind: 'failed', message: 'crash' }), [again, preferences]);
+  assert.deepEqual(titles({ kind: 'result', name: 'blank.png', result: result([]) }), [preferences, again]);
+});
+
+test('the command shows what the scan answered, hides it while another runs, and scans again on request', () => {
+  const none = { kind: 'none', reason: 'Select an image.' };
+  const shown = (answer) => {
+    hook.answer = { ...answer, revalidate: retry };
+    const { props } = command.default();
+    assert.equal(hook.load, command.loadScan);
+    assert.equal(props.onRetry, retry);
+    return props.state;
+  };
+  assert.deepEqual(shown({ isLoading: true }), { kind: 'loading' });
+  assert.deepEqual(shown({ isLoading: false, data: none }), none);
+  assert.deepEqual(shown({ isLoading: true, data: none }), { kind: 'loading' });
+  assert.deepEqual(shown({ isLoading: false, error: new Error('crash') }), { kind: 'failed', message: 'crash' });
+});
+
 test('without an image, the command asks for one and runs nothing', async () => {
   host.finder = new Error('Finder is not the frontmost application');
   host.clipboard = { text: 'hello' };
   host.preferences = { qrscanPath: '/nowhere/qrscan' };
-  assert.deepEqual(await command.loadScan(), { kind: 'none', reason: 'Select an image in Finder, or copy an image file, then run the command again.' });
+  assert.deepEqual(await command.loadScan(), { kind: 'none', reason: 'Select an image in Finder, or copy an image file, then scan again.' });
 });
 
 test('a qrscan path that does not exist gives the install view', async () => {

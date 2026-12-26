@@ -303,7 +303,7 @@ export async function pickImage(sources: ImageSources): Promise<Picked> {
   }
   if (fromClipboard)
     return { kind: "none", reason: `${basename(fromClipboard)} is not a PNG, JPEG, WebP or GIF image.` };
-  return { kind: "none", reason: "Select an image in Finder, or copy an image file, then run the command again." };
+  return { kind: "none", reason: "Select an image in Finder, or copy an image file, then scan again." };
 }
 
 /** The decoded texts, one per line, for the "Copy All" action. */

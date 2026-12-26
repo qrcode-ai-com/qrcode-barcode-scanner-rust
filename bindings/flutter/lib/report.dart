@@ -682,6 +682,55 @@ class OccurrenceGeometry {
       );
 }
 
+/// The space beside one side of a QR Code, in modules of the symbol, 0 to 4.
+class QuietSide {
+  /// How far out it keeps the tone of the symbol's ground: equal to [seen]
+  /// when nothing else stands there. Null when what stands there has neither
+  /// of the symbol's two tones: a pale print or a shadow, not told apart.
+  final double? clear;
+
+  /// How far out it lies in the picture. Under 4, the picture ends before the
+  /// quiet zone does, and what stands further is unknown.
+  final double seen;
+  const QuietSide(this.clear, this.seen);
+  factory QuietSide.fromJson(Map<String, dynamic> j) => QuietSide(
+    j['clear'] == null ? null : _double(j['clear']),
+    _double(j['seen']),
+  );
+}
+
+/// What the picture shows of one copy of a QR Code: a description, with no
+/// grade and no limit.
+class OccurrenceSurface {
+  /// The symbol is light on a dark ground.
+  final bool lightOnDark;
+
+  /// The median reflectance of the darker of its two tones, 0 to 1: the linear
+  /// light of the picture's grey, not what a verifier measures of a print.
+  final double darkReflectance;
+
+  /// The median reflectance of the lighter of its two tones, the same way.
+  final double lightReflectance;
+
+  /// The space beside each of its four sides: side i runs from the point i of
+  /// the geometry to the next one, so the first is the top of an upright symbol
+  /// and the others follow clockwise.
+  final List<QuietSide> quietZone;
+  const OccurrenceSurface(
+    this.lightOnDark,
+    this.darkReflectance,
+    this.lightReflectance,
+    this.quietZone,
+  );
+  factory OccurrenceSurface.fromJson(Map<String, dynamic> j) =>
+      OccurrenceSurface(
+        j['light_on_dark'] == true,
+        _double(j['dark_reflectance']),
+        _double(j['light_reflectance']),
+        _objList(j['quiet_zone']).map(QuietSide.fromJson).toList(),
+      );
+}
+
 /// One physical copy of a detection's content.
 class Occurrence {
   final OccurrenceGeometry geometry;
@@ -694,10 +743,19 @@ class Occurrence {
   /// [GeometryKind] that is neither quad nor segment, pixels that cannot be
   /// parted, or an older report.
   final double? redRatio;
-  const Occurrence(this.geometry, {this.redRatio});
+
+  /// What the pixels of the picture say of this copy of a QR Code. Null for
+  /// another symbology, a geometry that is no quad, a transparent picture, an
+  /// outline on which the symbol's function patterns are not found, and an
+  /// older report.
+  final OccurrenceSurface? surface;
+  const Occurrence(this.geometry, {this.redRatio, this.surface});
   factory Occurrence.fromJson(Map<String, dynamic> j) => Occurrence(
     OccurrenceGeometry.fromJson(_obj(j['geometry'])),
     redRatio: _doubleOrNull(j['red_ratio']),
+    surface: j['surface'] == null
+        ? null
+        : OccurrenceSurface.fromJson(_obj(j['surface'])),
   );
 }
 
