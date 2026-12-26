@@ -20,11 +20,12 @@ Gem::Specification.new do |spec|
   spec.version = QrcodeBarcodeScanner::VERSION
   spec.platform = Gem::Platform.new(platform)
   spec.authors = ['QR Code AI']
-  spec.summary = 'Read QR codes and barcodes from an image in Ruby, in process.'
-  spec.description = 'QR Code & Barcode Scanner for Ruby reads QR Code, Micro QR, Data Matrix, Aztec, ' \
-                     'PDF417, Code 128, EAN, UPC and more from an image, in process, with the open-source ' \
-                     "engine's native library inside the gem. No command to install, no network call, " \
-                     'and the JSON report is returned unchanged.'
+  spec.summary = 'Read QR codes and barcodes from an image in Ruby and Rails, offline.'
+  spec.description = 'A QR code reader and barcode reader for photos, screenshots and uploads. Give it the ' \
+                     'bytes of a PNG, JPEG, WebP or GIF file and get the text, the format and the position ' \
+                     'of each code: QR Code, Micro QR, Data Matrix, Aztec, PDF417, EAN-13, UPC-A, Code 128 ' \
+                     'and more. The decoder is a native library inside the gem: nothing else to install, ' \
+                     'no account and no network call.'
   # MIT AND Apache-2.0 AND ISC: the native library holds the MIT engine, its Apache-2.0 parts and its
   # ISC part, all at once (LICENSE-NOTES.md). RubyGems takes one SPDX identifier per entry, not an
   # expression.

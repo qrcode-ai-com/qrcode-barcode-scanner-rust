@@ -4,6 +4,15 @@ All notable changes to this workspace. Every surface versions together — the R
 crate + CLI, the npm node + wasm packages, the Python wheel, and the
 Kotlin/Android · Swift/iOS · Flutter bindings.
 
+## Unreleased
+
+### Added
+
+- **The Ruby gem has its own release tag.** `gem-vX.Y.Z` publishes the gem of a
+  released engine to rubygems.org, on a commit whose engine sources are the ones
+  of the tag `vX.Y.Z`. Its page gives `gem install qrcode-barcode-scanner`, and
+  the first push names the account that owns the gem, as rubygems.org asks.
+
 ## 0.15.0 — 2026-12-26
 
 ### Added

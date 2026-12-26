@@ -1,19 +1,18 @@
 # Publishing the Ruby gem on rubygems.org
 
-`qrcode-barcode-scanner` is not published yet. Five inspected platform gems and an implemented
-publisher are preparation, not a rubygems.org release. Each step below that signs in, accepts
-terms, configures trust or approves a deployment is the owner's; no workflow performs it.
+The gem has its own release tag, `gem-vX.Y.Z`. Each step below that signs in, accepts terms,
+configures trust or approves a deployment is the owner's; no workflow performs it.
 
 ## What a release pushes
 
 One version of the gem `qrcode-barcode-scanner`, as five platform gems built by
-`.github/workflows/ruby.yml` from the engine tag's commit. The gem's version is the engine's.
+`.github/workflows/ruby.yml` from the commit of the gem's tag. The gem's version is the engine's.
 
 | Field | Value |
 | --- | --- |
-| Gem name | `qrcode-barcode-scanner` (free on rubygems.org on 23 December 2026) |
+| Gem name | `qrcode-barcode-scanner` |
 | Platforms | `x86_64-linux-gnu`, `aarch64-linux-gnu`, `x86_64-darwin`, `arm64-darwin`, `x64-mingw-ucrt` |
-| Summary | Read QR codes and barcodes from an image in Ruby, in process. |
+| Summary | Read QR codes and barcodes from an image in Ruby and Rails, offline. |
 | Authors | QR Code AI |
 | Licenses | MIT, Apache-2.0 and ISC, all at once (`LICENSE-NOTES.md` says why; the gem ships the three texts, `NOTICE` and `THIRD-PARTY.md`) |
 | Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/sdk` |
@@ -58,25 +57,35 @@ receipts (`acceptance-ruby-gem-<platform>-ruby<line>.json`) and the `facts-*.jso
    Click **Create Pending trusted publisher**. The repository name is the current one: the old
    name `qrcode-barcode-scanner` only redirects, and GitHub signs its tokens with the new one.
    After the first push the pending publisher becomes the gem's trusted publisher and the owner
-   becomes the gem's owner.
+   becomes the gem's owner. A pending publisher lasts about 12 hours: create it just before the
+   approval. Its page shows the number of the account that will own the gem; the first push must
+   name it, so `owner` in `ruby.yml` holds it (`259873`, public in
+   [the account's profile](https://rubygems.org/api/v1/profiles/qrcode-ai-com.json)).
 3. In the engine repository on GitHub, **Settings → Environments → New environment**, name it
    **`rubygems`**. Under **Required reviewers** add `ThibautMelen` alone. Under **Deployment
    branches and tags** choose **Selected branches and tags** and add one rule: type **Tag**,
-   pattern **`v*`**. Add no branch rule and no secret or variable.
+   pattern **`gem-v*`**. Add no branch rule and no secret or variable.
 
-The job `preflight` reads that environment (one reviewer, `ThibautMelen`; one tag rule, `v*`)
+The job `preflight` reads that environment (one reviewer, `ThibautMelen`; one tag rule, `gem-v*`)
 and the canonical repository name and immutable ID **before** the publishing job can be
-scheduled. Nothing creates it. Before the first publication, a tag without the environment builds
-and checks the gems, publishes none and stays green. A different environment fails the run, and so
-does a missing one once rubygems.org serves the gem.
+scheduled. Nothing creates it: a missing or different environment fails the run of a `gem-v` tag.
 
 ## The tag and the owner's approval
 
-The gem follows the engine's own release train: the publishing job runs on the engine tag
-`vX.Y.Z` whose version is the workspace's, after the same binding tests, five native floors,
-gem inspection and six clean-Ruby consumers pass on that tag. Open the run, choose **Review
-deployments**, select **rubygems**, then **Approve and deploy**. This click is the owner's.
-A manual run, a branch or another tag family only inspects.
+The engine tag `vX.Y.Z` builds and checks the gems and publishes none. Once that version is
+released, put the tag `gem-vX.Y.Z` on a commit of `main` whose workspace still has that version:
+
+```sh
+git tag -a gem-vX.Y.Z <commit> -m 'Ruby gem X.Y.Z'
+git push origin gem-vX.Y.Z
+```
+
+The run compares `crates`, `Cargo.toml` and `Cargo.lock` with the tag `vX.Y.Z` and stops when one
+differs, so the gem holds the released engine; the page and the fields of the gem may be newer.
+The publishing job waits for the binding tests, the five native floors, the gem inspection and the
+six clean-Ruby consumers. Open the run, choose **Review deployments**, select **rubygems**, then
+**Approve and deploy**. This click is the owner's. A manual run, a branch or another tag family
+only inspects.
 
 Before the token is requested, and again just before the push, the job checks the receipt's
 digest, each gem file by file, the five native libraries against their floors, the tag, the
@@ -90,9 +99,8 @@ only the rest. A version is never replaced, and none is yanked by automation.
 
 On a clean Ruby 3.3 or later of each of the five systems, `gem install qrcode-barcode-scanner`
 must fetch that system's gem and `ruby bindings/ruby/acceptance/scan.rb IMAGE OUT` must read both
-codes of `fixtures/symbology/mixed-code128-qr.png` in the three profiles. Then replace the
-"Not published yet" note of the README with the install command, in the same change that records
-the published version.
+codes of `fixtures/symbology/mixed-code128-qr.png` in the three profiles. Record the published
+version and the five sha256 in [the distribution table](../../distribution/README.md).
 
 Sources: [trusted publishing](https://guides.rubygems.org/trusted-publishing/),
 [MFA](https://guides.rubygems.org/setting-up-multifactor-authentication),

@@ -7,7 +7,7 @@
   ruby-gem.py inspect FEED --natives DIR --version X.Y.Z --commit SHA --out RECEIPT
   ruby-gem.py match FEED --version X.Y.Z
   ruby-gem.py candidate --folder DIR --natives DIR --receipt-sha256 HEX [--require-absent --pending FILE]
-  ruby-gem.py preflight
+  ruby-gem.py preflight | gate
   ruby-gem.py --self-test
 
 The gem `qrcode-barcode-scanner` carries the engine's UniFFI library, one platform gem per system:
@@ -37,12 +37,15 @@ each platform of MATCHES would install: its own gem for each of the five, and no
 Linux or the old MSVCRT Windows Ruby.
 
 `candidate` re-inspects a downloaded folder against the receipt whose sha256 the pack job
-exported. With --require-absent, on the engine tag only, it also checks the canonical repository
+exported. With --require-absent, on the gem's tag only, it also checks the canonical repository
 and the protected `rubygems` environment, then writes to FILE the gems rubygems.org does not hold
 yet. A gem it already holds must be the same file: a version is never replaced.
 
-`preflight` answers whether this run may schedule the publishing job: an engine tag push of the
-canonical repository whose version is the workspace's, with the protected environment in place.
+`preflight` answers whether this run may schedule the publishing job: a push, in the canonical
+repository, of the tag gem-vX.Y.Z whose version is the workspace's, with the protected environment
+in place and with the engine's sources (ENGINE) equal to those of the release tag vX.Y.Z. An engine
+tag vX.Y.Z builds and checks the gems and publishes none. `gate` asks the same again in the
+publishing job, and refuses any other run.
 
 The gem's metadata is YAML: it is read with the host's own RubyGems (`ruby` on PATH). Nothing is
 installed or published by this program. Exit 0 when the step passes, 1 when it is refused, 2 for
@@ -74,6 +77,8 @@ GENERATED = "qrcode_ai_scanner_uniffi.rb"
 REPOSITORY = "qrcode-ai-com/qrcode-barcode-scanner-rust"
 REPOSITORY_ID = "1126991539"
 ENVIRONMENT = "rubygems"
+# What the native library is compiled from. The gem's own files may change after the release.
+ENGINE = ("crates", "Cargo.toml", "Cargo.lock")
 OWNER = ("ThibautMelen", 20891897)
 SCHEMA = "qrscan-ruby-gems/1"
 LIMIT = 64 * 1024 * 1024
@@ -401,27 +406,36 @@ def environment(get=fetch):
     require(reviewer.get("type") == "User" and reviewer.get("reviewer", {}).get("id") == OWNER[1] and
             reviewer["reviewer"].get("login") == OWNER[0], f"{ENVIRONMENT} reviewer must be {OWNER[0]}")
     require(policies.get("total_count") == 1 and
-            [(row.get("name"), row.get("type")) for row in policies.get("branch_policies", [])] == [("v*", "tag")],
-            f"{ENVIRONMENT} must allow v* tags only")
+            [(row.get("name"), row.get("type")) for row in policies.get("branch_policies", [])] == [("gem-v*", "tag")],
+            f"{ENVIRONMENT} must allow gem-v* tags only")
     return True
 
 
-def preflight(context, get=fetch, root=ROOT):
+def released_engine(version, root=ROOT, run=subprocess.run):
+    """Refuse a commit whose engine is not the one of the release tag v<version>."""
+    tag = f"refs/tags/v{version}"
+    done = run(["git", "fetch", "--quiet", "--depth=1", f"https://github.com/{REPOSITORY}", f"+{tag}:{tag}"],
+               cwd=root, capture_output=True, text=True, timeout=120)
+    require(done.returncode == 0, f"the release tag v{version} cannot be read: {done.stderr.strip()}")
+    done = run(["git", "diff", "--name-only", tag, "HEAD", "--", *ENGINE],
+               cwd=root, capture_output=True, text=True, timeout=60)
+    require(done.returncode == 0, f"the engine cannot be compared with v{version}: {done.stderr.strip()}")
+    changed = done.stdout.split()
+    require(not changed, f"the engine differs from v{version}: {', '.join(changed[:5])}")
+
+
+def preflight(context, get=fetch, root=ROOT, run=subprocess.run):
     ref = context.get("GITHUB_REF", "")
     if not ref.startswith("refs/tags/"):
         return False
     identity(context)
-    require(ref == "refs/tags/v" + workspace_version(root), "tag differs from the workspace version")
-    if context.get("GITHUB_EVENT_NAME") != "push":
+    version = workspace_version(root)
+    require(ref in (f"refs/tags/v{version}", f"refs/tags/gem-v{version}"), "tag differs from the workspace version")
+    if context.get("GITHUB_EVENT_NAME") != "push" or not ref.startswith("refs/tags/gem-v"):
         return False
-    if environment(get):
-        return True
-    # The owner creates the environment for the first publication. Until then an engine tag builds
-    # and checks the gems, and publishes none: that is the expected state, not a failure.
-    require(answered(f"https://rubygems.org/api/v1/versions/{GEM}.json", get) is None,
-            f"the environment {ENVIRONMENT} is missing, and rubygems.org already serves {GEM}")
-    print(f"::notice::{GEM} is not published yet: no environment {ENVIRONMENT}, so this tag checks the gems and pushes none")
-    return False
+    require(environment(get), f"the environment {ENVIRONMENT} is missing")
+    released_engine(version, root, run)
+    return True
 
 
 def pending(report, get=fetch):
@@ -590,40 +604,50 @@ def self_test():
     refused("a Ruby given no gem is refused",
             lambda: match("feed", "1.2.3", rubygems(lambda p: None if "darwin" in p else MATCHES[p])), "no gem")
 
-    context = {"GITHUB_REF": "refs/tags/v" + workspace_version(), "GITHUB_EVENT_NAME": "push",
+    context = {"GITHUB_REF": "refs/tags/gem-v" + workspace_version(), "GITHUB_EVENT_NAME": "push",
                "GITHUB_REPOSITORY": REPOSITORY, "GITHUB_REPOSITORY_ID": REPOSITORY_ID}
     protected = {"name": ENVIRONMENT, "deployment_branch_policy": {"protected_branches": False,
                                                                   "custom_branch_policies": True},
                  "protection_rules": [{"type": "required_reviewers", "reviewers": [
                      {"type": "User", "reviewer": {"login": OWNER[0], "id": OWNER[1]}}]}]}
-    tags = {"total_count": 1, "branch_policies": [{"name": "v*", "type": "tag"}]}
+    tags = {"total_count": 1, "branch_policies": [{"name": "gem-v*", "type": "tag"}]}
+
+    def git(changed="", fetched=0):
+        """git, with the release tag (FETCHED 0) and the engine files that differ from it."""
+        def answer(command, **_):
+            wanted = f"refs/tags/v{workspace_version()}"
+            assert any(wanted in part for part in command), command
+            return subprocess.CompletedProcess(command, fetched if "fetch" in command else 0,
+                                               changed if "diff" in command else "", "no such tag" if fetched else "")
+        return answer
 
     def answers(env, policies):
         return lambda url: json.dumps(policies if url.endswith("policies") else env).encode()
 
     check("a branch run never publishes", preflight({"GITHUB_REF": "refs/heads/main"}) is False)
-    check("a tag push with the environment may publish", preflight(context, answers(protected, tags)) is True)
+    check("a push of the gem's tag with the environment may publish",
+          preflight(context, answers(protected, tags), run=git()) is True)
+    check("an engine tag builds and checks, and never publishes",
+          preflight(dict(context, GITHUB_REF="refs/tags/v" + workspace_version()), answers(protected, tags)) is False)
+    refused("an engine changed since the release is refused",
+            lambda: preflight(context, answers(protected, tags), run=git("crates/qrcode-ai-scanner/src/lib.rs\n")),
+            "the engine differs from v")
+    refused("a version without its release tag is refused",
+            lambda: preflight(context, answers(protected, tags), run=git(fetched=128)), "cannot be read")
     check("a manual run on a tag does not publish",
           preflight(dict(context, GITHUB_EVENT_NAME="workflow_dispatch"), answers(protected, tags)) is False)
     refused("a fork is refused", lambda: preflight(dict(context, GITHUB_REPOSITORY="someone/fork")), "canonical")
-    refused("another tag is refused", lambda: preflight(dict(context, GITHUB_REF="refs/tags/v0.0.1")),
-            "workspace version")
+    for name in ("v0.0.1", "gem-v0.0.1"):
+        refused(f"the tag {name} is refused", lambda: preflight(dict(context, GITHUB_REF=f"refs/tags/{name}")),
+                "workspace version")
 
-    def absent(name):
-        """GitHub without the environment, and rubygems.org with or without the gem NAME."""
-        def answer(url):
-            if "rubygems.org" in url and name:
-                return json.dumps([{"number": "1.2.2", "platform": "arm64-darwin", "sha": "x"}]).encode()
-            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
-        return answer
+    def absent(url):
+        raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
 
     def unavailable(url):
         raise urllib.error.HTTPError(url, 503, "Unavailable", {}, None)
 
-    check("before the first publication, a tag without the environment inspects only",
-          preflight(context, absent(None)) is False)
-    refused("once the gem is published, a missing environment is refused",
-            lambda: preflight(context, absent(GEM)), "environment rubygems is missing")
+    refused("a missing environment is refused", lambda: preflight(context, absent), "environment rubygems is missing")
     try:
         check("GitHub without an answer is never a missing environment", preflight(context, unavailable) is None)
     except urllib.error.HTTPError as error:
@@ -631,7 +655,9 @@ def self_test():
     refused("a missing reviewer is refused",
             lambda: preflight(context, answers(dict(protected, protection_rules=[]), tags)), "review")
     refused("a branch policy is refused", lambda: preflight(context, answers(
-        protected, {"total_count": 1, "branch_policies": [{"name": "main", "type": "branch"}]})), "v* tags")
+        protected, {"total_count": 1, "branch_policies": [{"name": "main", "type": "branch"}]})), "gem-v* tags")
+    refused("the engine's tag policy is refused", lambda: preflight(context, answers(
+        protected, {"total_count": 1, "branch_policies": [{"name": "v*", "type": "tag"}]})), "gem-v* tags")
     built = {"version": "1.2.3", "gems": [{"file": gem_name("1.2.3", t), "platform": PLATFORMS[t], "sha256": t[:3] * 3}
                                          for t in PLATFORMS]}
 
@@ -660,7 +686,7 @@ def self_test():
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("command", nargs="?",
-                        choices=["native", "stage", "build", "inspect", "match", "candidate", "preflight"])
+                        choices=["native", "stage", "build", "inspect", "match", "candidate", "preflight", "gate"])
     parser.add_argument("path", nargs="?", type=pathlib.Path)
     parser.add_argument("--target", choices=sorted(PLATFORMS))
     parser.add_argument("--library", type=pathlib.Path)
@@ -705,9 +731,9 @@ def main(argv=None):
             report = candidate(args.folder, args.natives, args.receipt_sha256)
             if args.require_absent:
                 identity(os.environ)
-                require(os.environ.get("GITHUB_REF") == "refs/tags/v" + report["version"], "not the engine tag")
-                require(os.environ.get("GITHUB_EVENT_NAME") == "push", "not an engine tag push")
-                environment()
+                require(os.environ.get("GITHUB_REF") == "refs/tags/gem-v" + report["version"], "not the gem's tag")
+                require(os.environ.get("GITHUB_EVENT_NAME") == "push", "not a tag push")
+                require(environment(), f"the environment {ENVIRONMENT} is missing")
                 require(args.pending is not None, "--require-absent writes the gems to push with --pending FILE")
                 left = pending(report)
                 args.pending.write_text("".join(name + "\n" for name in left), encoding="utf-8")
@@ -719,6 +745,9 @@ def main(argv=None):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
                 output.write(f"publish_allowed={str(allowed).lower()}\n")
             print(json.dumps({"publish_allowed": allowed}))
+        elif args.command == "gate":
+            require(preflight(os.environ), "only a push of the gem's tag publishes")
+            print(f"gate: {os.environ['GITHUB_REF']} publishes the engine {workspace_version()}")
         else:
             parser.print_usage(sys.stderr)
             return 2

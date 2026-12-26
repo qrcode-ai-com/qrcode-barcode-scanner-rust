@@ -120,14 +120,14 @@ mint registry tokens). Every privileged job must:
                tag deployment rule), contents read/actions read/packages write,
                the exact OCI tag/BOM gate and in-job frozen artifact reinspection.
                No old registry job gains this permission or tag exception.
-  Ruby         ruby.yml > publish pushes the five inspected platform gems on a v*
-               tag, in the protected environment rubygems, with exactly contents
+  Ruby         ruby.yml > publish pushes the five inspected platform gems on a
+               gem-v* tag, in the protected environment rubygems, with exactly contents
                read and id-token write. It needs preflight, binding, natives,
                pack and consumer, binds only pack's receipt digest, runs the
                gate, RUBY_CANDIDATE (which lists the gems rubygems.org lacks and
                refuses one it holds with other bytes) before one pinned
                rubygems/configure-rubygems-credentials step taking only
-               trusted-publisher, then RUBY_PUSH. Its steps use only checkout,
+               trusted-publisher and the owner's account, then RUBY_PUSH. Its steps use only checkout,
                download-artifact and that action, with no `if:` and no step env.
                No other job inherits this exception.
   MCP          npm-mcp-publish.yml > publish uses agents-v* tags, npm-agents,
@@ -353,14 +353,16 @@ DOTNET_PUSH = "\n".join((
 # The Ruby gem: its trusted-publisher token is minted by one reviewed action, and only the
 # inspected platform gems rubygems.org does not hold yet are pushed (ruby-gem.py candidate).
 RUBY_JOB = ("ruby.yml", "publish")
+RUBY_GUARD = "startsWith(github.ref, 'refs/tags/gem-v')"
+RUBY_GATE_RUN = "python3 scripts/ruby-gem.py gate"
 RUBY_CANDIDATE = ('python3 scripts/ruby-gem.py candidate --folder "$PWD/ruby-gems" --natives "$PWD/ruby-natives" '
                   '--receipt-sha256 "$RECEIPT_SHA256" --require-absent --pending "$RUNNER_TEMP/ruby-pending.txt"')
 RUBY_PUSH = "\n".join((
     RUBY_CANDIDATE,
     'while read -r file; do gem push "$PWD/ruby-gems/feed/$file" --host https://rubygems.org; done < "$RUNNER_TEMP/ruby-pending.txt"',
 ))
-RUBY_CREDENTIALS = {"uses": "rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a",
-                    "with": {"trusted-publisher": "true"}}
+RUBY_CREDENTIALS = {"uses": "rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f",
+                    "with": {"trusted-publisher": "true", "owner": "259873"}}
 MCP_JOB = ("npm-mcp-publish.yml", "publish")
 MCP_GUARD = "startsWith(github.ref, 'refs/tags/agents-v')"
 MCP_GATE_RUN = 'python3 scripts/mcp-release.py gate --ref "$GITHUB_REF" --environment npm-agents'
@@ -2034,7 +2036,7 @@ def _ruby_contract_problems(wf, publisher, first_publish):
     if credentials != [RUBY_CREDENTIALS]:
         fail("use only the reviewed RubyGems trusted-publisher action, with no stored token or role")
     runs = [_block(step.get("run")) for step in steps if "run" in step]
-    if runs != [GATE_RUN, RUBY_CANDIDATE, RUBY_PUSH]:
+    if runs != [RUBY_GATE_RUN, RUBY_CANDIDATE, RUBY_PUSH]:
         fail("publisher may run only the version gate, candidate reinspection and the exact gem pushes")
     for i, step in enumerate(steps):
         action = _uses(step)[0]
@@ -2535,7 +2537,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
     http = (workflow, job_id) == HTTP_JOB
     swift = (workflow, job_id) == SWIFT_JOB
     jsr = (workflow, job_id) == JSR_JOB
-    guard = (JSR_GUARD if jsr else MCP_REGISTRY_GUARD if mcp_registry else PAGES_GUARD if pages else adapter["guard"] if adapter
+    guard = (JSR_GUARD if jsr else RUBY_GUARD if ruby else MCP_REGISTRY_GUARD if mcp_registry else PAGES_GUARD if pages else adapter["guard"] if adapter
              else OCI_GUARD if oci else MCPB_GUARD if mcpb else HTTP_GUARD if http
              else pypi_plugin(plugin)["guard"] if plugin else SWIFT_GUARD if swift else GUARD)
     condition_check = _conjunct(job.get("if"), {guard})
@@ -2668,7 +2670,7 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
             flag("floating-rust", f"{level} env RUST_TOOLCHAIN {value!r} is not an exact x.y.z")
     checkout = next((i for i, step in enumerate(steps) if _uses(step)[0] == "actions/checkout"), None)
     gate = steps[checkout + 1] if checkout is not None and checkout + 1 < len(steps) else {}
-    required_gate = (JSR_GATE_RUN if jsr else MCP_REGISTRY_PUBLISH_RUN if mcp_registry else adapter["gate"] if adapter
+    required_gate = (JSR_GATE_RUN if jsr else RUBY_GATE_RUN if ruby else MCP_REGISTRY_PUBLISH_RUN if mcp_registry else adapter["gate"] if adapter
                      else OCI_GATE_RUN if oci else MCPB_GATE_RUN if mcpb else HTTP_GATE_RUN if http
                      else plugin["gate"] if plugin else SWIFT_GATE_RUN if swift else GATE_RUN)
     # The Pages deployment checks nothing out and runs no script: its contract holds its one step.
@@ -4337,6 +4339,10 @@ MUTATIONS += (
 RUBY_PUSH_STEP = ("      - name: Push exactly the inspected gems that rubygems.org does not hold\n        run: |\n"
                   + "".join(f"          {line}\n" for line in RUBY_PUSH.split("\n")))
 MUTATIONS += (
+    ("Ruby uses an engine tag", P, [("ruby.yml", RUBY_GUARD, GUARD)], {}, 1, "ruby.yml › publish [guard]"),
+    ("Ruby gate omitted", P, [("ruby.yml", "      - run: " + RUBY_GATE_RUN + "\n", "")], {}, 2, "ruby.yml › publish [gate]"),
+    ("Ruby names another owner", P, [("ruby.yml", '          owner: "259873"', '          owner: "1"')], {}, 1,
+     "ruby.yml › publish [ruby-contract]"),
     ("Ruby uses another environment", P, [("ruby.yml", "    environment: rubygems", "    environment: npm")], {}, 1,
      "ruby.yml › publish [environment]"),
     ("Ruby ignores canonical repository", P, [("ruby.yml", " && github.repository == 'qrcode-ai-com/qrcode-barcode-scanner-rust'", "")],

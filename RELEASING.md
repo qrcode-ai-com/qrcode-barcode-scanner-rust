@@ -570,8 +570,9 @@ PyPI releases of the napari plugin and the JupyterLab extension: adding
 `napari-v*` and `jupyterlab-v*` is an owner step of
 [Python plugin packages](#python-plugin-packages). The ruleset also covers
 `automation-v*`, the tag that publishes the n8n, Node-RED and Activepieces
-packages ([Automation packages on npm](#automation-packages-on-npm)), and `jsr-v*`, the tag that
-publishes [the JSR package](#the-jsr-package).
+packages ([Automation packages on npm](#automation-packages-on-npm)), `jsr-v*`, the tag that
+publishes [the JSR package](#the-jsr-package), and `gem-v*`, the tag that publishes
+[the Ruby gem](#ruby--rubygems).
 
 **What npm reads as the operand.** npm reads a relative path with one slash
 (`npm-wasm/<file>.tgz`) as the GitHub repository of that name, not as a
@@ -3217,21 +3218,21 @@ environment approval, tag or publication is performed by a branch rehearsal.
 
 ## Ruby / RubyGems
 
-The gem `qrcode-barcode-scanner` remains unpublished. Its build and its engine-tag publisher live
-in `.github/workflows/ruby.yml`: the Ruby that the UniFFI crate's own `uniffi-bindgen` generates
+The gem `qrcode-barcode-scanner` is published from its own tag, `gem-vX.Y.Z`, on a commit of `main`
+whose engine is the one of the tag `vX.Y.Z`. Its build and its publisher live in
+`.github/workflows/ruby.yml`: the Ruby that the UniFFI crate's own `uniffi-bindgen` generates
 from the Linux host's library, the tests of `bindings/ruby` on Ruby 3.3, the five native floors of
 the .NET package (`scripts/dotnet-package.py`, the same five libraries), one platform gem per
 system built twice to the same bytes and inspected file by file (`scripts/ruby-gem.py`), RubyGems
 asked which gem each platform gets (none for musl), then six clean Rubies (five systems on 3.3,
-Linux x64 on 4.0) that install their gem from the file, scan and uninstall it. Branch and manual
-runs inspect only.
+Linux x64 on 4.0) that install their gem from the file, scan and uninstall it. Branch, manual and
+engine-tag runs inspect only.
 
-Tags require the existing protected `rubygems` environment (reviewer `ThibautMelen`, tags `v*`)
-and the owner's pending trusted publisher on rubygems.org for `ruby.yml` and that environment.
-Until the owner creates that environment, a tag checks the gems, skips the publishing job and stays
-green.
-The job checks the receipt, gems, natives, tag and environment before the token is requested and
-again before the push, and pushes only the gems rubygems.org does not hold; a gem it holds must
+The gem's tag requires the existing protected `rubygems` environment (reviewer `ThibautMelen`, tags
+`gem-v*`) and the trusted publisher on rubygems.org for `ruby.yml` and that environment. The first
+push also names the account that owns the gem, by its public number.
+The job checks the engine, the receipt, gems, natives, tag and environment before the token is
+requested and again before the push, and pushes only the gems rubygems.org does not hold; a gem it holds must
 be the same file. See [the account setup and the listing fields](bindings/ruby/LISTING.md). No
 account, trusted publisher, environment, tag or publication is created by a branch rehearsal.
 

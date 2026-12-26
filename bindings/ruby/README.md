@@ -11,9 +11,11 @@
 
 Read QR codes and barcodes from an image in Ruby or Rails. Give the scanner the bytes of a file and get the text and the format of each code: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128 and more. The decoder is a native library inside the gem. It runs in your process, and no image leaves your server.
 
-> The gem `qrcode-barcode-scanner` is not on rubygems.org yet, so `gem install` finds nothing today.
-> You can [build it from this repository](#build-the-gem), or use the
-> [`qrscan` command](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) from Ruby until then.
+```sh
+gem install qrcode-barcode-scanner
+```
+
+In a Rails application, or any project with a `Gemfile`, run `bundle add qrcode-barcode-scanner`.
 
 ## Read five codes in one picture
 
