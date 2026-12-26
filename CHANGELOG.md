@@ -166,7 +166,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   the reader code derived from rxing, rqrr and quirc. The command-line crate, the
   Node.js packages and the Python wheel gain the file that the other packages
   already ship, and the package inspections refuse an archive without it.
-- **The source archive is fifteen times lighter**: 22 MB instead of 322 MB. It leaves out
+- **The source archive is fifteen times lighter**: 21 MB instead of 322 MB. It leaves out
   the photographs of the package pages, which nothing in the program or its tests reads.
   Nix, conda, Termux, FreeBSD, MSYS2 and the Fedora build download that archive.
 - **Every type of the JavaScript packages says what it holds**: its unit or range,
@@ -190,9 +190,22 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   parts of the QR code search derived from quirc. The Flutter `LICENSE` gains the
   ISC text, and the Ruby gems list the three identifiers. The crate `qrcode-ai-gs1`,
   which holds none of the reader code, stays `MIT AND Apache-2.0`.
+- **The decoder is `qrcode-ai-rxing` 0.10.2.** It compares each finder
+  pattern of a QR code with the ones near it and no longer with all of them.
+  The reports are the same: 7,815 were compared.
 
 ### Fixed
 
+- **A Telepen code beside other bars is read.** With other bars on its left,
+  on the same rows, its reader stopped, whatever the code held: 0.14.2 lost
+  the Telepen and, with it, the other barcodes and the Data Matrix codes of
+  the picture. In WebAssembly, where a reader that stops ends the scan
+  (spec/07 property 4), the call ended with an error. The mistake was in the
+  decoder.
+- **A Data Matrix or MaxiCode that makes no sense no longer stops its reader.**
+  Codewords that no symbol holds, or a ring too small to be a MaxiCode, count
+  as no code, and the scan goes on. In WebAssembly the call ended with an
+  error. These mistakes were in the decoder too.
 - **`qrscan` no longer panics when its output is closed or full.**
   `qrscan photo.jpg | head -1` ended with a Rust panic and exit code 101. It is
   now silent, and the exit code is the one of the scan. An answer that cannot

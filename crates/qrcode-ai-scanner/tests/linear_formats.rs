@@ -48,6 +48,41 @@ fn bwipp_code93_preserves_exact_content() {
     );
 }
 
+/// Other bars on the left of a Telepen, on the same rows: its reader took the
+/// place of the last bar for a length and stopped on it, whatever the symbol.
+/// The code was then lost, and where a panic aborts, WebAssembly among them,
+/// the scan ended with an error.
+#[test]
+fn a_telepen_right_of_other_bars_is_read() {
+    let code = image::load_from_memory(include_bytes!("../../../fixtures/symbology/telepen.png"))
+        .unwrap()
+        .into_luma8();
+    let mut page =
+        image::GrayImage::from_pixel(300 + code.width(), code.height(), image::Luma([255]));
+    image::imageops::replace(&mut page, &code, 300, 0);
+    for x in (20..60).chain(90..96).chain(120..180) {
+        for y in 0..page.height() {
+            page.put_pixel(x, y, image::Luma([0]));
+        }
+    }
+    for profile in [ScanProfile::Fast, ScanProfile::Frame, ScanProfile::Full] {
+        let mut config = profile.clone().config();
+        config.budget_ms = None;
+        let report = Scanner::builder()
+            .profile(ScanProfile::Custom(config))
+            .build()
+            .scan(ImageInput::luma8(&page, page.width(), page.height()))
+            .unwrap();
+        let found: Vec<_> = report
+            .detections
+            .iter()
+            .map(|d| (d.symbology, d.content.text.as_str()))
+            .collect();
+        assert_eq!(found, [(Symbology::Telepen, "TELEPEN-4827")], "{profile:?}");
+        assert_eq!(report.trace.engine_panics, 0, "{profile:?}");
+    }
+}
+
 #[test]
 fn code93_without_required_check_characters_is_refused() {
     let mut config = ScanProfile::Full.config();

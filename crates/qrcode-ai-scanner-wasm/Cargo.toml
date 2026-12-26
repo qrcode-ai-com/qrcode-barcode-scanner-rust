@@ -29,7 +29,7 @@ serde.workspace = true
 # result timestamps read the JavaScript clock through js-sys (`wasm_support`),
 # std::time::SystemTime being unavailable there. chrono is not in this graph.
 [target.'cfg(target_arch = "wasm32")'.dependencies]
-rxing = { package = "qrcode-ai-rxing", version = "=0.10.1", default-features = false, features = [
+rxing = { package = "qrcode-ai-rxing", version = "=0.10.2", default-features = false, features = [
   "decoders",
   "multi_barcode_readers",
   "full_barcode_format_support",
