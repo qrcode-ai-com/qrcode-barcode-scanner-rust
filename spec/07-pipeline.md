@@ -10,7 +10,8 @@ ImageInput (Encoded | Opened | Rgba8 | Luma8)
     picture with transparency, BT.709 weights for an opaque picture file
   → cap to max_engine_side (engines never see larger; corners rescale back)
   → S1 pyramid   ≤512px downscale (cheapest, often best on artistic)
-  → S2 direct    full-resolution luma, and once more around the QR Codes
+  → S2 direct    full-resolution luma; where S1 read codes, only what may
+                 stand beside them, and once more around the QR Codes
                  already read (`full` and `fast`, property 2)
   → S3 enhance   otsu · invert · contrast stretch · R/G/B channel planes
   → S4 deep      15 rungs (12 contrast boosts + 3 morphological closes)
@@ -45,19 +46,40 @@ Normative properties:
    barcode bars and small matrix modules lost during downscaling must not be
    suppressed by that QR success. This pass excludes all three QR formats and
    does not rerun `qr_grid`; it covers the retained linear and other matrix families.
-   A pyramid that reads only other symbologies gets no such pass, unless
-   the retail option is on (02-profiles.md § Retail transmit mode) and one
-   of its reads is a GS1 2D symbol: a Data Matrix whose payload is `gs1` or
-   `gs1_digital_link` (05-payloads.md; a GS1 QR Code already has the pass)
-   gets it too, since a host that asks for an item's pack pays for its
-   completeness. Otherwise a narrow symbol the downscale erased beside them
-   stays unreported. This is a known loss (measured: a Code 128 beside a
-   MaxiCode, a PDF417 or an EAN-13 in images over 1100 px wide), kept
-   because the pass roughly multiplied by eight the time of a 1280×720
-   frame holding a single EAN-13; under the retail option an image whose
-   pyramid reads a GS1 Data Matrix pays that time. A pyramid that reads
-   only linear symbols keeps the loss under the option too: an EAN-13 read
-   alone still leaves a DataBar beside it unreported.
+   A pyramid that reads only other symbologies gets it unasked in one case:
+   the retail option is on (02-profiles.md § Retail transmit mode) and one of
+   its reads is a GS1 2D symbol, a Data Matrix whose payload is `gs1` or
+   `gs1_digital_link` (05-payloads.md; a GS1 QR Code already has the pass),
+   since a host that asks for an item's pack pays for its completeness. The
+   pass roughly multiplied by eight the time of a 1280×720 frame holding a
+   single EAN-13. Everywhere else the walk first asks the question below.
+
+   **What stands beside a code that is not a QR Code.** After a pyramid that
+   read codes and no QR-family symbol among them, a walk that goes on past the
+   direct stage (`enhance` or `deep` on: `full` and `fast`) looks at the
+   working plane, and reads nothing yet. It looks at one row in five for two
+   finder patterns of one QR Code, and at one row and one column in eight for
+   the bars of a linear symbol: many changes of light along a line, found
+   again at the same places on the lines that follow. What lies in the outline
+   of a matrix code it has read does not count, nor do the bars of a linear
+   one, followed line by line from where they were read, nor modules and bars
+   wide enough for the pyramid's copy to show them. Where it sees finder
+   patterns it reads the plane once for the QR family, where it sees bars once
+   for the other symbologies, and where it sees both once for all of them: a
+   `direct` stage like any other, within the budget and the cancellation.
+   Where it sees neither, the walk ends on the pyramid's reads: a barcode
+   alone does not pay for the pass, unless something else on the plane is
+   drawn like fine bars (the binding of a notebook). Past the deadline the
+   question is not asked, and the walk is not marked as cut for it. Like the
+   look around below, the pass only adds. The report of a scan that made it is
+   in the example `small-beside-barcode.json`.
+
+   Some neighbors stay unreported, a known loss: a small matrix code that is
+   not a QR Code (Data Matrix, Aztec, PDF417); a linear symbol under about 40
+   pixels high, or one whose bars the copy shows but did not read; any linear
+   symbol beside a read whose place no reader measured; and all of them in
+   `frame`, which ends on the pyramid's reads: the next picture of a camera is
+   its second look, and a person waits for each one.
 
    **The look around the codes already read.** The downscale loses a small
    QR Code beside a large one the same way. A walk that goes on past the

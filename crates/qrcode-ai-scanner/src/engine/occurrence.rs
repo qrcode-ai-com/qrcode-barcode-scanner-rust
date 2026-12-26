@@ -201,7 +201,7 @@ impl Footprint {
     }
 
     /// The two points farthest apart: a linear footprint's scan axis.
-    fn axis(&self) -> Option<[Point; 2]> {
+    pub(crate) fn axis(&self) -> Option<[Point; 2]> {
         let mut best: Option<([Point; 2], f64)> = None;
         for (i, a) in self.points.iter().enumerate() {
             for b in &self.points[i + 1..] {

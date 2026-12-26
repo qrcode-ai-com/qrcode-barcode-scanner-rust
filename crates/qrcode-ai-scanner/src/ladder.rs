@@ -108,8 +108,9 @@ pub struct ScanConfig {
     /// where the walk ends without a matrix code, a smaller copy for the QR
     /// family alone (the `small` stage, spec/07 property 9).
     pub pyramid: bool,
-    /// S2 — decode the full-resolution luma; then, in a walk that goes on
-    /// past this stage (`enhance` or `deep`), once more around the QR Codes
+    /// S2 — decode the full-resolution luma, or, where the pyramid read
+    /// codes, what may stand beside them; then, in a walk that goes on past
+    /// this stage (`enhance` or `deep`), once more around the QR Codes
     /// already read, for a small one beside a large one (spec/07 property 2).
     pub direct: bool,
     /// S3 — enhance set: otsu · invert · contrast · R/G/B channels. A scan
@@ -1846,6 +1847,69 @@ impl Run<'_> {
         Ok(())
     }
 
+    /// Read the working plane at its size after a pyramid that read codes and
+    /// no QR Code among them, where the plane shows, beside them, the finder
+    /// patterns of a QR Code or the bars of a linear one, too fine for the
+    /// copy that read the others ([`crate::beside`]). It is read for what was
+    /// seen alone; a page that shows neither ends on the copy, as it did.
+    ///
+    /// Like the look around the QR Codes ([`Run::look_around`]) it adds codes
+    /// and takes none away, and what the rescue reads stays the walk's own.
+    #[cfg(feature = "engine-rxing")]
+    fn read_beside(
+        &mut self,
+        luma: &LumaImage,
+        reads: &StageFormats,
+        config: &ScanConfig,
+        stages: &mut Vec<StageTrace>,
+    ) -> Result<()> {
+        // the question takes a while of its own: none is asked past the deadline
+        if !StageFormats::looks_again(config)
+            || self.store.reads_a_qr_code()
+            || self.out_of_budget()
+        {
+            return Ok(());
+        }
+        let (mut places, every) = self.store.places();
+        let size = (luma.width(), luma.height());
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "dimensions bounded by Limits::max_dimension — exact in f32"
+        )]
+        let (across, down, copies) = (
+            size.0 as f32 / self.orig.0 as f32,
+            size.1 as f32 / self.orig.1 as f32,
+            size.0.max(size.1) as f32 / config.pyramid_side as f32,
+        );
+        for point in places.iter_mut().flatten() {
+            point.x *= across;
+            point.y *= down;
+        }
+        let qr = reads
+            .qr_family
+            .filter(|_| crate::beside::shows_a_qr_code(luma, &places, copies));
+        // the bars of a code read at a place no reader measured would be
+        // taken for another's; a retail mode may have had them read already
+        let bars = every && stages.iter().all(|stage| stage.stage != "direct");
+        let linear = reads
+            .non_qr
+            .filter(|_| bars && crate::beside::shows_bars(luma, &places, copies));
+        let formats = match (qr, linear) {
+            (Some(_), Some(_)) => reads.every,
+            (Some(one), None) | (None, Some(one)) => one,
+            (None, None) => return Ok(()),
+        };
+        let before = self.store.clone();
+        let candidates = self.rescue_candidates.len();
+        let full = vec![Attempt::plain(|| luma.clone())];
+        self.stage("direct", full, formats, stages)?;
+        self.rescue_candidates.truncate(candidates);
+        if !self.store.publishes_all_of(&before) {
+            self.store = before;
+        }
+        Ok(())
+    }
+
     /// Read the small copy of `work`, [`SMALL_SIDE`] pixels at most, for the
     /// QR family (`qr_family`) and nothing else: averaged down that far, the
     /// texture drawn into the modules of an artistic code is gone and the
@@ -2265,13 +2329,19 @@ impl StageFormats {
         }
     }
 
+    /// Whether a walk looks for more codes near those it has read: around the
+    /// QR Codes ([`Run::look_around`]) and beside the others
+    /// (`Run::read_beside`). It belongs to the direct stage of a walk that
+    /// goes on past it. A camera's walk (`frame`) ends there: its next
+    /// picture is the second look, and a person waits for each one.
+    fn looks_again(config: &ScanConfig) -> bool {
+        config.direct && (config.enhance || config.deep)
+    }
+
     /// What the look around the codes already read ([`Run::look_around`]) is
-    /// read for. It belongs to the direct stage of a walk that goes on past
-    /// it. A camera's walk (`frame`) ends there: its next picture is the
-    /// second look, and a person waits for each one.
+    /// read for.
     fn look_around(&self, config: &ScanConfig) -> Option<engine::FormatFilter> {
-        self.qr_family
-            .filter(|_| config.direct && (config.enhance || config.deep))
+        self.qr_family.filter(|_| Self::looks_again(config))
     }
 
     /// Whether the walk keeps an image for the second look of the scan
@@ -2350,8 +2420,8 @@ pub(crate) fn run_seeded(
                 // direct stage for non-QR families before accepting the exit.
                 // This remains a planned, budgeted attempt, with ordinary
                 // cancellation and trace accounting. A thumbnail that read
-                // only other symbologies ends the walk (07-pipeline property 2,
-                // the known loss) unless a retail mode asks for its GS1 2D read.
+                // only other symbologies gets it where a retail mode asks for
+                // its GS1 2D read (07-pipeline property 2).
                 #[cfg(feature = "engine-rxing")]
                 if let Some(non_qr) = reads.non_qr
                     && !stop
@@ -2374,6 +2444,11 @@ pub(crate) fn run_seeded(
                 // same way
                 if !stop {
                     run.look_around(luma, reads.look_around(config), 1, &mut stages)?;
+                }
+                // and any fine code beside one that is not a QR Code
+                #[cfg(feature = "engine-rxing")]
+                if !stop {
+                    run.read_beside(luma, &reads, config, &mut stages)?;
                 }
                 break 'ladder;
             }
@@ -4725,6 +4800,117 @@ mod ladder_mutant_kills {
         cancel.cancel();
         let ended = fresh_run(&cancel, dims).look_around(&code, family, 0, &mut Vec::new());
         assert!(matches!(ended, Err(ScanError::Cancelled)), "{ended:?}");
+    }
+
+    /// A Code 128 of 8 px a module, as a walk over its small copy reads it,
+    /// and a QR Code of 3 px a module below it: the page and the QR Code's
+    /// text.
+    #[cfg(feature = "engine-rxing")]
+    fn small_code_under_a_barcode() -> (LumaImage, &'static str) {
+        let url = "https://qrcode-ai.com/under";
+        let bars =
+            image::load_from_memory(include_bytes!("../../../fixtures/symbology/code128.png"))
+                .unwrap()
+                .to_luma8();
+        let (width, height) = (bars.width() * 4, bars.height() * 4);
+        let bars =
+            image::imageops::resize(&bars, width, height, image::imageops::FilterType::Nearest);
+        let code = qrcode::QrCode::new(url)
+            .unwrap()
+            .render::<image::Luma<u8>>()
+            .module_dimensions(3, 3)
+            .build();
+        let mut page = image::GrayImage::from_pixel(width, height + 200, image::Luma([255]));
+        image::imageops::replace(&mut page, &bars, 0, 0);
+        image::imageops::replace(&mut page, &code, 60, i64::from(height) + 20);
+        (LumaImage::new(page.into_raw(), width, height + 200), url)
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn what_stands_beside_a_barcode_is_read_within_the_deadline_and_the_cancellation() {
+        let (page, url) = small_code_under_a_barcode();
+        let config = ScanConfig::fast();
+        let reads = StageFormats::of(&config);
+        let dims = (page.width(), page.height());
+        let cancel = CancelToken::new();
+        // a run whose pyramid has read the barcode, then given `deadline`
+        let read_before = |late: bool| {
+            let mut run = fresh_run(&cancel, dims);
+            let mut stages = Vec::new();
+            let side = config.pyramid_side;
+            let copy = vec![Attempt::plain(|| transform::downscale_to(&page, side))];
+            run.stage("pyramid", copy, reads.every, &mut stages)
+                .unwrap();
+            assert!(run.store.settled() && !run.store.reads_a_qr_code());
+            if late {
+                run.deadline = Some(Instant::now());
+            }
+            (run, stages)
+        };
+        let texts = |run: &Run<'_>| -> Vec<String> {
+            let merged = run.published(&page).merged;
+            merged.into_iter().map(|d| d.text).collect()
+        };
+        // in time, the finder patterns are seen and the QR family alone read
+        let (mut run, mut stages) = read_before(false);
+        run.read_beside(&page, &reads, &config, &mut stages)
+            .unwrap();
+        assert_eq!(stages.len(), 2, "{stages:?}");
+        assert_eq!(
+            (stages[1].stage.as_str(), stages[1].transforms_tried),
+            ("direct", 1)
+        );
+        let found = texts(&run);
+        assert!(found.len() == 2 && found.iter().any(|text| text == url));
+        assert!(!run.cut && run.rescue_candidates.is_empty());
+        // past the deadline nothing is asked, and nothing planned is cut
+        let (mut run, mut stages) = read_before(true);
+        run.read_beside(&page, &reads, &config, &mut stages)
+            .unwrap();
+        assert_eq!((stages.len(), texts(&run).len(), run.cut), (1, 1, false));
+        // a walk without a direct stage has none here either, nor has the
+        // walk of a camera, whose next picture is its second look
+        let mut without = config.clone();
+        without.direct = false;
+        for config in [without, ScanConfig::frame()] {
+            let (mut run, mut stages) = read_before(false);
+            run.read_beside(&page, &reads, &config, &mut stages)
+                .unwrap();
+            assert_eq!(stages.len(), 1);
+        }
+        // and once cancelled, the walk ends there
+        let (mut run, mut stages) = read_before(false);
+        cancel.cancel();
+        let ended = run.read_beside(&page, &reads, &config, &mut stages);
+        assert!(matches!(ended, Err(ScanError::Cancelled)), "{ended:?}");
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn what_stands_beside_a_barcode_is_read_for_the_listed_symbologies_alone() {
+        let (page, url) = small_code_under_a_barcode();
+        let planes = SourcePlanes::luma_only(page);
+        let names = |formats: Vec<Symbology>| -> (Vec<Symbology>, Vec<String>) {
+            let mut config = ScanConfig::fast();
+            config.budget_ms = None;
+            config.formats = formats;
+            let outcome = run(&planes, &config, &CancelToken::new(), None).unwrap();
+            (
+                outcome.merged.iter().map(|d| d.symbology).collect(),
+                stage_names(&outcome)
+                    .into_iter()
+                    .map(str::to_owned)
+                    .collect(),
+            )
+        };
+        let (both, code, qr) = (Vec::new(), Symbology::Code128, Symbology::QrCode);
+        let (found, stages) = names(both);
+        assert_eq!(found.len(), 2, "{url}: {found:?}");
+        assert_eq!(stages[..2], ["pyramid", "direct"]);
+        assert_eq!(names(vec![code, qr]).0.len(), 2);
+        // nobody asked for the QR Code: its finder patterns are not looked for
+        assert_eq!(names(vec![code]), (vec![code], vec!["pyramid".to_owned()]));
     }
 
     #[test]

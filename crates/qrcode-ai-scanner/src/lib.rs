@@ -58,6 +58,8 @@ compile_error!(
 );
 
 mod alpha;
+#[cfg(feature = "engine-rxing")]
+mod beside;
 mod capabilities;
 mod encoded;
 mod engine;

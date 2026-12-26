@@ -651,6 +651,33 @@ impl ReadStore {
         regions
     }
 
+    /// The points measured of each read that stands and that the acceptance
+    /// admits, in original image space (the outline of a matrix code, the
+    /// line a linear one was read along), and whether every read has some.
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn places(&self) -> (Vec<Vec<Point>>, bool) {
+        let mut places: Vec<Vec<Point>> = Vec::new();
+        let mut every = true;
+        for read in self.accepted() {
+            let linear = read.symbology.is_linear();
+            let before = places.len();
+            places.extend(read.observations.iter().filter_map(|own| {
+                if linear {
+                    own.footprint.axis().map(|axis| axis.to_vec())
+                } else {
+                    (own.footprint.points.len() > 2).then(|| own.footprint.points.clone())
+                }
+            }));
+            places.extend(
+                read.matrix_regions
+                    .iter()
+                    .map(|region| region.corners.to_vec()),
+            );
+            every &= places.len() > before;
+        }
+        (places, every)
+    }
+
     /// Whether a read of the QR family stands that the acceptance admits.
     pub(crate) fn reads_a_qr_code(&self) -> bool {
         self.accepted()

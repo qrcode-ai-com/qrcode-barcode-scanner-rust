@@ -42,9 +42,10 @@ enum Beside {
     Nothing,
     /// [`DARK`], read with them.
     Read,
-    /// [`DARK`], which no profile reads: the scan ends on the light bars, read
-    /// in a reduced image where its own are too small.
-    PassedOver,
+    /// [`DARK`], read with them but in the `frame` profile: a camera's scan
+    /// ends on the light bars, read in a reduced image where its own are too
+    /// small.
+    NotInFrame,
 }
 
 /// One symbol of each symbology a second line is asked of.
@@ -69,7 +70,7 @@ const PAGES: [(Cut, Beside); 9] = [
     ),
     (
         cut!("code128", Code128, "QRCAI-0042", 3.0, 40.0, 4.0),
-        Beside::PassedOver,
+        Beside::NotInFrame,
     ),
     (
         cut!("telepen", Telepen, "TELEPEN-4827", 2.0, 40.0, 0.0),
@@ -198,7 +199,7 @@ impl Page {
     }
 }
 
-/// Every page of [`PAGES`] gives in `profile` what is drawn on it, and
+/// Every page of [`PAGES`] gives in `profile` what its [`Beside`] says, and
 /// nothing else.
 fn light_bars_are_read(profile: &ScanProfile) {
     let says = |cut: &Cut| (cut.symbology, cut.text.to_owned());
@@ -209,8 +210,9 @@ fn light_bars_are_read(profile: &ScanProfile) {
     let drawn: Vec<_> = PAGES
         .iter()
         .map(|(cut, beside)| match beside {
-            Beside::Read => vec![says(cut), says(&DARK)],
-            Beside::Nothing | Beside::PassedOver => vec![says(cut)],
+            Beside::NotInFrame if *profile == ScanProfile::Frame => vec![says(cut)],
+            Beside::Read | Beside::NotInFrame => vec![says(cut), says(&DARK)],
+            Beside::Nothing => vec![says(cut)],
         })
         .collect();
     assert_eq!(read, drawn);

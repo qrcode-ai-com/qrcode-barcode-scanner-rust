@@ -892,10 +892,11 @@ fn a_databar_and_an_ean13_on_one_row_are_each_measured_on_their_own_bars() {
 
 #[test]
 fn an_ean13_read_on_the_pyramid_leaves_the_databar_beside_it_unreported() {
-    // the known loss of spec/07 property 2, kept visible: the pyramid reads
-    // the EAN-13 alone, which ends the walk, and the DataBar its downscale
-    // erased gets no input-resolution pass, in every profile. Lifting this
-    // loss must change the spec and this pin together.
+    // a known loss of spec/07 property 2, kept visible: the pyramid reads
+    // the EAN-13 alone, and the bars of the DataBar are as wide as its own,
+    // so the copy shows them and nothing finer stands beside the code read.
+    // The walk ends there, in every profile. Lifting this loss must change
+    // the spec and this pin together.
     let databar = fixture(include_bytes!(
         "../../../fixtures/symbology/databar-gtin.png"
     ));

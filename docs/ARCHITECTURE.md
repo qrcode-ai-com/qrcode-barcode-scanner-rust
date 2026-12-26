@@ -77,7 +77,9 @@ ImageInput (Encoded | Opened | Rgba8 | Luma8)
                      between regions of one (the budget past 16,777,216 pixels read,
                      or one second later)
        S1 pyramid    ≤512px downscale attempt first (cheapest, often best)
-       S2 direct     full-resolution luma; then once more around the QR codes
+       S2 direct     full-resolution luma, or, where S1 read codes, what
+                     may stand beside them (for a barcode, asked first by
+                     src/beside.rs); then once more around the QR codes
                      already read, painted over, for a small one beside a
                      large one (full and fast; spec/07 property 2)
        S3 enhance    otsu · invert · contrast stretch · R/G/B channels

@@ -186,6 +186,21 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   fetched or compiled again. The error is the one thrown before, and the
   reports and the time of the other scans do not change. Every entry of the
   npm package has it: `/auto`, `/node`, `/scan` and the root.
+- **A small code beside a large barcode is read, and no longer left out.** A
+  scan looks first at a reduced copy of the picture. When that copy gave a
+  barcode, a Data Matrix or another code that is not a QR Code, the scan
+  stopped there, and a small QR Code or a narrow barcode beside it, too fine
+  for the copy, went unreported. The scan now looks at the full picture
+  first, without reading it: when it sees the corner patterns of a QR Code
+  or the bars of a barcode beside the codes it has, it reads the full
+  picture for them, in the `fast` and `full` profiles, within the time
+  limit. `frame` does not change: a camera has its next picture for a second
+  look. A picture that holds one code stops as early as before, unless
+  something else in it looks like fine bars: the crimped end of a tube, the
+  binding of a notebook. The trace shows a `direct` stage after `pyramid`
+  when the full picture was read. Some neighbors are still left out: a small
+  Data Matrix, Aztec or PDF417, and a barcode under about 40 pixels high
+  (spec/07, property 2).
 
 ## 0.15.0 — 2026-12-26
 

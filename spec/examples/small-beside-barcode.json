@@ -1,0 +1,254 @@
+{
+  "detections": [
+    {
+      "symbology": "qr_code",
+      "content": {
+        "text": "https://qrcode-ai.com",
+        "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29t",
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
+      },
+      "payload": {
+        "kind": "url",
+        "url": "https://qrcode-ai.com"
+      },
+      "corners": [
+        {
+          "x": 1328.0,
+          "y": 520.0
+        },
+        {
+          "x": 1406.0,
+          "y": 520.0
+        },
+        {
+          "x": 1406.0,
+          "y": 598.0
+        },
+        {
+          "x": 1328.0,
+          "y": 598.0
+        }
+      ],
+      "meta": {
+        "version": 2,
+        "ec_level": "m",
+        "mask": 5,
+        "modules": 25,
+        "inverted": false
+      },
+      "engines": [
+        "rxing",
+        "qr_grid"
+      ],
+      "occurrences": [
+        {
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 1328.0,
+                "y": 520.0
+              },
+              {
+                "x": 1403.0,
+                "y": 520.0
+              },
+              {
+                "x": 1403.0,
+                "y": 595.0
+              },
+              {
+                "x": 1328.0,
+                "y": 595.0
+              }
+            ],
+            "reader": "rxing"
+          },
+          "red_ratio": 0.07
+        }
+      ]
+    },
+    {
+      "symbology": "ean13",
+      "content": {
+        "text": "2001234567893",
+        "raw": "MjAwMTIzNDU2Nzg5Mw==",
+        "charset": "utf8",
+        "symbology_identifier": "]E0"
+      },
+      "payload": {
+        "kind": "gs1",
+        "elements": [
+          {
+            "ai": "01",
+            "value": "02001234567893"
+          }
+        ],
+        "gtin": "02001234567893",
+        "restricted_circulation": "region",
+        "conformant": true,
+        "issues": []
+      },
+      "corners": null,
+      "meta": {
+        "version": null,
+        "ec_level": null,
+        "mask": null,
+        "modules": null,
+        "inverted": null
+      },
+      "engines": [
+        "rxing"
+      ],
+      "occurrences": [
+        {
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 125.0,
+                "y": 676.5625
+              },
+              {
+                "x": 1045.3125,
+                "y": 676.5625
+              }
+            ],
+            "reader": "rxing"
+          },
+          "red_ratio": 0.018
+        }
+      ]
+    }
+  ],
+  "score": {
+    "value": 0,
+    "weights_run": 100,
+    "grade": "poor",
+    "axes": [
+      {
+        "axis": "resolution",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "358px",
+        "refined_failed_at": "435px"
+      },
+      {
+        "axis": "blur",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "blur 0.5",
+        "refined_failed_at": "blur 0.25"
+      },
+      {
+        "axis": "contrast",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "contrast 70%",
+        "refined_failed_at": "contrast 85%"
+      },
+      {
+        "axis": "perspective",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "10°",
+        "refined_failed_at": "5°"
+      },
+      {
+        "axis": "rotation",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "10°",
+        "refined_failed_at": "5°"
+      },
+      {
+        "axis": "lighting",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "soft shadow"
+      }
+    ],
+    "structural": {
+      "finder_integrity": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quiet_zone_ok": true
+    },
+    "uec": {
+      "margin": 1.0,
+      "grade": "a",
+      "worst_block_errors": 0,
+      "worst_block_capacity": 16
+    },
+    "iso15415": {
+      "symbol_contrast": {
+        "value": 0.8156863,
+        "grade": "a"
+      },
+      "modulation": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "axial_nonuniformity": {
+        "value": 0.0,
+        "grade": "a"
+      },
+      "fixed_pattern_damage": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "unused_error_correction": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "overall": "a"
+    }
+  },
+  "hints": [
+    {
+      "hint": "increase_contrast"
+    },
+    {
+      "hint": "enlarge_modules"
+    },
+    {
+      "hint": "reduce_art_texture"
+    },
+    {
+      "hint": "raise_error_correction",
+      "current": "m"
+    }
+  ],
+  "trace": {
+    "stages": [
+      {
+        "stage": "pyramid",
+        "transforms_tried": 1,
+        "ms": 38.718,
+        "detections_found": 1
+      },
+      {
+        "stage": "direct",
+        "transforms_tried": 1,
+        "ms": 23.5275,
+        "detections_found": 2
+      }
+    ],
+    "engine_panics": 0,
+    "total_ms": 63.775125,
+    "budget_exhausted": false,
+    "saturation": {
+      "reads": false,
+      "detections": false,
+      "occurrences": false
+    }
+  },
+  "versions": {
+    "scanner": "0.15.0",
+    "pipeline": 7,
+    "score_contract": 6
+  }
+}
