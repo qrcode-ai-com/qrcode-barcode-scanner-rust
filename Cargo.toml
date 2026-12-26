@@ -16,7 +16,7 @@ exclude = [
 ]
 
 [workspace.package]
-version = "0.14.2"
+version = "0.15.0"
 edition = "2024"
 rust-version = "1.95"
 # The engine holds Apache-2.0 and ISC material beside its MIT source: under Apache-2.0,

@@ -154,12 +154,12 @@
       {
         "stage": "direct",
         "transforms_tried": 1,
-        "ms": 4.627285,
+        "ms": 2.958466,
         "detections_found": 1
       }
     ],
     "engine_panics": 0,
-    "total_ms": 4.644209,
+    "total_ms": 2.9858160000000002,
     "budget_exhausted": false,
     "saturation": {
       "reads": false,
@@ -168,8 +168,8 @@
     }
   },
   "versions": {
-    "scanner": "0.14.2",
-    "pipeline": 5,
+    "scanner": "0.15.0",
+    "pipeline": 6,
     "score_contract": 6
   }
 }

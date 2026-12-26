@@ -144,7 +144,7 @@ var report = Scanner.Scan(image, new ScanOptions
 | `ScoreSkipAxes`, `ScoreSkipChecks`, `ScorePreset` | Which QR quality tests are left out. A preset and skipped axes cannot be given together. |
 | `AlphaBackground`, `AlphaPalette` | What a transparent image is laid over, and the backgrounds a transparent code must scan over. |
 
-The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/02-profiles.md) gives the values each one takes.
+The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/spec/02-profiles.md) gives the values each one takes.
 
 ## Read the report
 
@@ -162,7 +162,7 @@ format and the place where the engine measured it.
 | `Json` | The whole report as the engine wrote it, with positions, quality hints and the trace. |
 | `EngineVersion` | The engine that wrote the report. |
 
-The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field of `Json`. The score is
+The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/spec/01-report.md) describes every field of `Json`. The score is
 a software measurement for QR codes; it does not replace a hardware barcode verifier. A code can hold
 any text, so check a link before your application follows it.
 
@@ -176,7 +176,7 @@ Every refusal is a `ScanException`, whose message says what is wrong.
 | `UnknownAlphaBackground`, `UnknownPaletteColor`, `UnknownScorePreset`, `UnknownStressAxis`, `UnknownScoreCheck`, `PaletteTooLarge`, `ScorePresetConflict` | An option holds a value the engine does not know, or two options that cannot go together. | `null` |
 | `EngineFault` | A fault inside the engine itself, not a refusal of your input. | `null` |
 
-The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx) explains each code.
+The [error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/errors.mdx) explains each code.
 
 ## Questions
 
@@ -261,7 +261,7 @@ and imply no endorsement.
 
 ## Documentation and license
 
-[Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) · [Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/SECURITY.md) ·
+[Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) · [Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 The package is `MIT AND Apache-2.0 AND ISC`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE);

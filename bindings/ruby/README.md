@@ -87,7 +87,7 @@ report = QrcodeBarcodeScanner.scan(image, profile: :fast, formats: %i[qr_code ea
 | `score_skip_axes:`, `score_skip_checks:`, `score_preset:` | Which QR quality tests are left out. A preset and skipped axes cannot be given together. |
 | `alpha_background:`, `alpha_palette:` | What a transparent image is laid over, and the backgrounds a transparent code must scan over. |
 
-The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/02-profiles.md) gives the values each one takes.
+The [option reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/spec/02-profiles.md) gives the values each one takes.
 
 <!-- qrcode-ai-readme-actions:v2 -->
 
@@ -136,7 +136,7 @@ format and the place where the engine measured it.
 | `json`, `to_h` | The whole report, as the text the engine wrote and as a Hash with string keys. |
 | `engine_version` | The engine that wrote the report. |
 
-The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field. A code can hold any
+The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/spec/01-report.md) describes every field. A code can hold any
 text, so check a link before your application follows it.
 
 ## When something fails
@@ -159,7 +159,7 @@ end
 
 A profile that is not one of the three raises `ArgumentError`, and an image that is not a String
 raises `TypeError`, before the engine is called. The
-[error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/errors.mdx) explains each code.
+[error list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/errors.mdx) explains each code.
 
 ## What it reads
 
