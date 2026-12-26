@@ -1,6 +1,6 @@
 # Snap Store listing
 
-The values, the pictures and the steps for `https://snapcraft.io/qrcode-barcode-scanner`. Not published: on 22 December 2026 the store did not know this name. The [snap page](README.md) tells how to build it until then.
+The values, the pictures and the steps for `https://snapcraft.io/qrcode-barcode-scanner`. Public since 26 December 2026, for amd64 and arm64, on `latest/stable`. The [snap page](README.md) gives the commands.
 
 ## Fields
 
@@ -68,4 +68,8 @@ For the next version, repeat steps 4 and 5.
 
 ## Check that it is public
 
-On Ubuntu, `sudo snap install qrcode-barcode-scanner` and the scan of the [snap page](README.md) must read both values. Then give that command as the first way to install in that page and in the table of [distribution/README.md](../README.md).
+```sh
+gh workflow run integration-snap.yml --ref main -f store=true
+```
+
+It installs the snap of the store on amd64 and arm64, reads the label in the three profiles, runs the first scan of the [snap page](README.md) and removes it. It asks for the version that [snapcraft.yaml](snapcraft.yaml) names. [The run of 26 December 2026](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/52008170753) passed on both.

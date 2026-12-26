@@ -365,6 +365,16 @@ sudo add-apt-repository ppa:qrcode-ai-com/qrcode-barcode-scanner
 sudo apt install qrcode-barcode-scanner
 ```
 
+On any Linux system with snapd, install it from the [Snap Store](https://snapcraft.io/qrcode-barcode-scanner):
+
+```sh
+sudo snap install qrcode-barcode-scanner
+sudo snap alias qrcode-barcode-scanner.qrscan qrscan
+```
+
+The second command gives the program its short name. The [snap guide](distribution/snap/README.md) shows a first
+scan and says which folders the snap can read.
+
 For Debian 12, or without adding an archive, download the [Debian package 0.15.0-1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.15.0)
 for amd64 or arm64. Check its SHA-256 and install the local file with
 `sudo apt install ./qrcode-barcode-scanner_0.15.0-1_amd64.deb` (use the arm64

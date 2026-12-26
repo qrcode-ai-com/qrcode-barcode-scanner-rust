@@ -461,6 +461,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.15.0-1 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
 | [openSUSE Build Service](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0-1.1 | openSUSE Tumbleweed, x86_64 |
 | [Ubuntu PPA](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) | 0.15.0-1~ppa1 | Ubuntu 24.04 and 26.04, amd64 and arm64 |
+| [Snap Store](https://snapcraft.io/qrcode-barcode-scanner) | `latest/stable` | Ubuntu and any Linux system with snapd, amd64 and arm64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.15.0) | 0.15.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.15.0) | 0.15.0 | Linux x86_64 and aarch64, with any C library or none |
 | [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0 | Any machine that runs Wasmer, as a WebAssembly module |
@@ -577,7 +578,7 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 
 | Destination | Recipe | State | Checked here |
 | --- | --- | --- | --- |
-| Snap Store | [snap](snap/README.md) | prepared | packed, installed and judged on amd64 and arm64 |
+| Snap Store | [snap](snap/README.md) | [public for amd64 and arm64](https://snapcraft.io/qrcode-barcode-scanner) | [packed, installed and judged](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-snap.yml) on amd64 and arm64, then installed from the store |
 | Artifact Hub | [artifacthub](artifacthub/README.md) | prepared | index composed against the pinned GHCR digests |
 | JSR | [jsr](jsr/README.md) | [public](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner) | [staged](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/jsr-publish.yml), dry-run and scanned with Deno |
 | Glama | [glama](glama/README.md) | [listed](https://glama.ai/mcp/servers/qrcode-ai-com/qrcode-barcode-scanner-mcp) | MCP container built and judged offline on amd64 and arm64 |
