@@ -49,6 +49,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **Long GS1 element strings and Digital Link URIs are read in time proportional to
   their length**, and so are the Digital Link URIs that `digital_link_of` writes. The
   elements, the issues, their order and the URIs are those of 0.15.0.
+- **A scan that stops no longer wears out the browser module.** When a reader
+  fails inside the WebAssembly module, the call throws, most often
+  `RuntimeError: unreachable`. What it had taken stayed taken, and with time
+  the module read nothing more until the page was loaded again. The next call
+  now runs on a fresh instance of the module that is already compiled. The
+  caller keeps the same `scanner` and the same functions, and nothing is
+  fetched or compiled again. The error is the one thrown before, and the
+  reports and the time of the other scans do not change. Every entry of the
+  npm package has it: `/auto`, `/node`, `/scan` and the root.
 
 ## 0.15.0 — 2026-12-26
 

@@ -44,7 +44,7 @@ checks real WASM features in the calling realm before compiling the scanner,
 then fetches the package's one module. Imports are safe during SSR;
 initialization still belongs to client/worker execution. Concurrent calls
 share one promise, and a loaded scanner is kept: later calls return the same
-instance and request nothing. There is no blind retry or automatic reload.
+scanner and request nothing. There is no blind retry or automatic reload.
 
 From 0.12.1 what a failed attempt leaves behind depends on its cause, which
 `error.retryable` states. `loader_import_failed`, `asset_network_failed`,
@@ -283,6 +283,24 @@ report the budget cut says so (`trace.budget_exhausted === true`): a
 `null` score beside a detection then means "not judged" — never read it
 as 0.
 </Warning>
+
+## When a scan stops
+
+A reader that fails inside the module ends the whole call: WebAssembly has no
+way to carry on after it (`spec/07-pipeline.md` property 4). The call throws
+the browser's own error, most often `RuntimeError: unreachable`, without a
+`[QRS-xxx]` code and without a report.
+
+From 0.15.0 the next call runs on a fresh instance of the module that is
+already compiled. Keep the `scanner`, or the functions you imported: they work
+as before, nothing is fetched or compiled again, and the page needs no reload.
+Up to 0.14.2 each stopped call left its memory taken, until the module read
+nothing more.
+
+The same image will stop again: say so, and go on with the next one. A scan
+that ends, or that refuses its input with a `[QRS-xxx]` code, keeps its
+instance. On the main thread of a Chrome older than 115 the fresh instance is
+ready a moment after the error, and a call made before that runs on the old one.
 
 ## Camera capture and visual selection
 

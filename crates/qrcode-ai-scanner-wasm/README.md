@@ -359,6 +359,7 @@ choice.
 | `TypeError: … unknown option "budget_ms" (did you mean budgetMs?)` | An option is misspelled | Use the names of the [options table](#scan-options) |
 | ``unknown symbology `qrcode` … [QRS-006]`` | `formats` takes the names a report uses | Write `qr_code`. The message lists every name |
 | `image … exceeds limit … [QRS-002]` | A side is longer than 10,000 pixels | Make the image smaller, or raise `maxDimension` |
+| `RuntimeError: unreachable` during a scan | A reader failed on this image, and WebAssembly ends the call there | Go on with the next image and the same `scanner`: it starts afresh, without a reload |
 | `ScannerInitError`, code `binary_invalid`, on the development server of Vite 7 or older | Vite moved the script away from its `.wasm` file and answers an HTML page in its place | Add the package to [`optimizeDeps.exclude`](#keep-the-page-responsive) |
 | `LinkError` after an import from a CDN | The address has no version, so two releases were mixed | Write `@0.15.0` in the address |
 | The camera does not open on a phone | The page is on `http://` with an IP address | Serve it on HTTPS: browsers give the camera to HTTPS and `localhost` only |
