@@ -344,9 +344,10 @@ The engine and this package are written in the
 [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md). `SOURCE.json` names the commit that each version is built from.
 
 The package is distributed under the license of the engine version it is built from. Since engine
-0.13.0 that is `MIT AND Apache-2.0`: `LICENSE` holds the MIT License, `LICENSE-APACHE-2.0` the
-Apache License 2.0 of the GS1 Barcode Syntax Dictionary and the rxing-derived reader the engine
-holds, and `NOTICE` the GS1 notice. [LICENSE-NOTES.md](LICENSE-NOTES.md) says which part of the
+0.15.0 that is `MIT AND Apache-2.0 AND ISC`: `LICENSE` holds the MIT License, `LICENSE-APACHE-2.0`
+the Apache License 2.0 of the GS1 Barcode Syntax Dictionary and the rxing-derived reader the engine
+holds, `THIRD-PARTY.md` the ISC text of the code that comes from quirc, and `NOTICE` the GS1
+notice. [LICENSE-NOTES.md](LICENSE-NOTES.md) says which part of the
 package each license covers.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
