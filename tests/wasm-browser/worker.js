@@ -1,6 +1,8 @@
 // First import: it wraps WebAssembly before the scanner modules below are evaluated.
 import { wasmLog } from './wasm-count.js';
 import { createScannerLoader, scannerCapabilities } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm/auto';
+import { initSync } from '@qrcode-ai-com/qrcode-barcode-scanner-wasm';
+import { startAgainWitness } from './cut-call.js';
 let load;
 // Resource timing of the .wasm fetches this worker made (the loader fetches in the worker).
 const wasmResources = () => performance.getEntriesByType('resource')
@@ -14,6 +16,12 @@ self.onmessage = async ({ data }) => {
     load ??= createScannerLoader({ variant: data.variant ?? 'auto', wasmUrl: data.wasmUrl });
     const scanner = await load();
     phase = 'scan';
+    // Before any other call: the witness starts from the module as it was loaded.
+    if (data.type === 'start_again') {
+      const result = await startAgainWitness({ scanner, instance: () => initSync(), bytes: data.bytes, cuts: data.cuts });
+      self.postMessage({ id: data.id, ok: true, result });
+      return;
+    }
     const loaded = { variant: scanner.variant, version: scanner.version(), capabilities: scannerCapabilities(),
       instantiations: wasmLog().instantiations };
     if (data.type === 'stats') {

@@ -1905,6 +1905,35 @@ const cameraPathsWitness = async (browser, name, site, failing) => {
     await context.close();
   }
 };
+// A trap in the middle of a scan ends that call alone (scripts/wasm-start-again.mjs): the next ones
+// run on a fresh instance of the module that is already compiled. The page's main thread and a
+// worker each run it in a page of their own, whose one WASM request is the only one. The witness
+// checks the module after every cut. A thousand took 157 s in Firefox, on both threads together.
+const CUTS = 200;
+const startAgain = async (browser, runtime) => {
+  const options = { bytes: fixtures[0].bytes, cuts: CUTS };
+  const contents = fixtures[0].expected.map(content => content.text);
+  const results = {};
+  for (const [place, run] of [['page', given => window.harness.startAgain(given)],
+    ['worker', given => window.harness.startWorker().request({ type: 'start_again', ...given })]]) {
+    const { context, page, seen } = await openCameraPage(browser);
+    try {
+      const reply = await page.evaluate(run, options);
+      assert.equal(reply.ok, true, `${runtime.name}, ${place}: ${JSON.stringify(reply)}`);
+      const { given, refused, later, fresh, ...rest } = results[place] = reply.result;
+      assert.deepEqual(rest, { cuts: CUTS, names: ['RuntimeError'], native: true, before: contents, after: fresh, contents,
+        compiled: 0 }, `${runtime.name}, ${place}: every cut call throws the runtime's error, and the next ones start afresh`);
+      // The pinned SIMD-disabled Chromium is older than 115: it gives its main thread no instance of
+      // this size at once, and the page then waits a turn between two cuts.
+      const atOnce = !(runtime.disabled && place === 'page');
+      assert.deepEqual({ given, refused, later }, atOnce ? { given: CUTS, refused: 0, later: 0 }
+        : { given: 0, refused: CUTS, later: CUTS }, `${runtime.name}, ${place}: one instance for each cut call`);
+      assert.deepEqual({ requests: seen.requests.length, errors: seen.errors }, { requests: 1, errors: [] },
+        `${runtime.name}, ${place}: the module is requested once`);
+    } finally { await context.close(); }
+  }
+  return results;
+};
 // The policies examples/README.md shows in its Content Security Policy section: first the one
 // each runtime's search must find, then the starting policy of that search.
 const cspBlocks = readmeBlocks('Content Security Policy', 'text').map(block => block.trim());
@@ -2001,6 +2030,9 @@ try {
         reports: reports.map((report,index) => ({ fixture: fixtures[index].name, normalizedSha256: sha(JSON.stringify(normalize(report))) })), requests, servedSha256, errors };
       runs.push(run);
       passed.push(`${runtime.name}: one portable module served and loaded (${disabled ? 'SIMD disabled in the real runtime' : 'SIMD available but unused'}), exact seven-fixture decoding, one initial asset, concurrent init and distinct failures`);
+      phase(`${runtime.name}: calls that are cut`);
+      run.startAgain = await startAgain(browser, runtime);
+      passed.push(`${runtime.name}: on the page's main thread and in a worker, after ${CUTS} scans cut in the middle by a trap, their errors kept, the same scanner reads the image, with the memory and the stack of a module that has just started, no second WASM request and no second compilation (instances given at once: ${run.startAgain.page.given} on the page, ${run.startAgain.worker.given} in the worker)`);
       phase(`${runtime.name}: camera lifecycle`);
       run.camera = { lifecycle: await lifecycleWitness(browser, runtime.name) };
       phase(`${runtime.name}: camera RGBA`);
