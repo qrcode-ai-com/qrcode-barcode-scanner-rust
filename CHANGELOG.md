@@ -138,12 +138,16 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - it falls by up to 10 points when one or two of the perspective tests are
     lost. This was seen on 5 of the 87 pictures of one scene, a poster whose
     code has round modules. Far more reports pass more of these tests than
-    before: 119, against 9 that pass fewer;
-  - it can fall further on a code drawn with dots, in the `full` profile.
-    The stress tests start from the first treatment of the picture that reads
-    the code. This reader reads such a code after an earlier treatment, and
-    the tests then start from a picture that bears less. The code itself
-    still reads. This was seen on 2 of 959 pictures: 76 to 26, and 64 to 57.
+    before: 119, against 9 that pass fewer.
+- **The score of a code drawn with dots starts from a sturdier picture.** When
+  a code only reads after a treatment of the picture, the stress tests of the
+  score go through the first treatment that reads it. The strongest contrast
+  came before the treatments that fill the gaps between dots, and few tests
+  pass after it: a code could score 31 that now scores 83. That contrast is now
+  tried last. The codes read are the same. Of 3,564 pictures, this change
+  alone raises four scores in the `full` profile and lowers none. Of 1,080
+  plain codes drawn with dots of many sizes, it raises 143 and lowers 13, by
+  23 points at most.
 - **A scan that stops no longer wears out the browser module.** When a reader
   fails inside the WebAssembly module, the call throws, most often
   `RuntimeError: unreachable`. What it had taken stayed taken, and with time

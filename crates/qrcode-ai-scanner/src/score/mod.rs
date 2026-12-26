@@ -593,10 +593,10 @@ pub(crate) struct CellProbe {
 }
 
 impl CellProbe {
-    /// Calibrate on the unstressed base: direct → otsu → first decoding
-    /// deep rung that reads `expected`, the primary's content. `None` = the
-    /// base does not decode at stress scale at all (score legitimately reads
-    /// zero margin).
+    /// Calibrate on the unstressed base: direct → otsu → first deep rung, in
+    /// the order of [`crate::ladder::calibration_rungs`], that reads
+    /// `expected`, the primary's content. `None` = the base does not decode at
+    /// stress scale at all (score legitimately reads zero margin).
     #[cfg(test)]
     pub(crate) fn calibrate(
         base: &LumaImage,
@@ -646,7 +646,7 @@ impl CellProbe {
             Some(false) => {}
             None => return Ok(Calibrated::Interrupted),
         }
-        for rung in crate::ladder::DEEP_RUNGS {
+        for rung in crate::ladder::calibration_rungs() {
             if !bound.admit()? {
                 return Ok(Calibrated::Interrupted);
             }
@@ -2888,6 +2888,85 @@ mod tests {
             assert!(!passes.is_empty(), "{variant:?}: the base was tried");
             assert!(!passes.contains(&true), "{variant:?}: the base reads");
         }
+    }
+
+    /// A code drawn with dots: 5 px a module, each dark module a disc as wide as
+    /// 0.68 of it, grey 100 on 215.
+    fn code_in_dots(text: &str) -> crate::transform::SourcePlanes {
+        let code = qrcode::QrCode::with_error_correction_level(text, qrcode::EcLevel::H).unwrap();
+        let (colors, width) = (code.to_colors(), code.width());
+        // four samples a side in a pixel, twenty in a module, four modules of margin
+        let inside = |x: usize, y: usize| {
+            let module = |at: usize| (at / 20).checked_sub(4).filter(|at| *at < width);
+            let (Some(column), Some(row)) = (module(x), module(y)) else {
+                return false;
+            };
+            let from_middle = |at: usize| (2 * (at % 20)).abs_diff(19);
+            colors[row * width + column] == qrcode::Color::Dark
+                && from_middle(x).pow(2) + from_middle(y).pow(2) <= 184
+        };
+        let side = (width + 8) * 5;
+        let mut data = Vec::with_capacity(side * side);
+        for pixel in 0..side * side {
+            let (x, y) = (pixel % side * 4, pixel / side * 4);
+            let covered = (0..16)
+                .filter(|sample| inside(x + sample % 4, y + sample / 4))
+                .count();
+            data.push(u8::try_from(215 - (115 * covered + 7) / 16).unwrap());
+        }
+        let side = u32::try_from(side).unwrap();
+        let img = image::GrayImage::from_raw(side, side, data).unwrap();
+        let mut png = Vec::new();
+        image::DynamicImage::ImageLuma8(img)
+            .write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)
+            .unwrap();
+        normalize(&ImageInput::encoded(&png), &Limits::default()).unwrap()
+    }
+
+    /// Both the strongest contrast and a close read this code, and nothing
+    /// before them. The calibration takes the close: most stress cells read
+    /// through it, and few through the contrast.
+    #[test]
+    fn a_code_in_dots_is_judged_through_a_close_not_the_strongest_contrast() {
+        let planes = code_in_dots("https://qrcode-ai.com/dots");
+        let (detection, key) = primary_of(&planes);
+        let base = transform::downscale_to(&planes.luma, STRESS_BASE_SIDE);
+        let through = |rung: Option<crate::ladder::Rung>| CellProbe {
+            rung,
+            symbology: detection.symbology,
+        };
+        let cancel = CancelToken::new();
+        let reads = |probe: CellProbe| {
+            cell_passes(&base, &key, probe, &mut Bound::new(&cancel, None)).unwrap()
+        };
+        let [earlier @ .., strongest, _, _, _] = crate::ladder::DEEP_RUNGS;
+        assert_eq!(reads(through(None)), Some(false), "precondition: the base");
+        for rung in earlier {
+            assert_eq!(
+                reads(through(Some(rung))),
+                Some(false),
+                "precondition: {rung:?}"
+            );
+        }
+        assert_eq!(
+            reads(through(Some(strongest))),
+            Some(true),
+            "precondition: the strongest contrast reads"
+        );
+        let probe = CellProbe::calibrate(&base, &key, detection.symbology).unwrap();
+        assert!(
+            matches!(probe.rung, Some(crate::ladder::Rung::MorphCloseDark { .. })),
+            "{:?}",
+            probe.rung
+        );
+        let passed = |probe: CellProbe| -> u32 {
+            let mut bound = Bound::new(&cancel, None);
+            let axes = run_axes(&base, &key, ScoreDepth::Full, &[], &mut bound, probe);
+            let axes = axes.unwrap().unwrap();
+            axes.iter().map(|axis| u32::from(axis.passed)).sum()
+        };
+        let (close, contrast) = (passed(probe), passed(through(Some(strongest))));
+        assert!(close >= contrast + 8, "{close} cells, {contrast} cells");
     }
 
     /// The probe steps a complete judgment needs, derived independently of

@@ -735,6 +735,20 @@ pub(crate) const DEEP_RUNGS: [Rung; 15] = [
     },
 ];
 
+/// The deep rungs in the order the score's calibration tries them: the last
+/// boost, the strongest contrast, comes after the closes.
+///
+/// The calibration keeps the first rung that reads, and every stress cell then
+/// reads through it. A code drawn with dots that no other boost reads can read
+/// after the last one, and few cells do. After a close, which fills the gaps
+/// between the dots, most of them do.
+pub(crate) fn calibration_rungs() -> impl Iterator<Item = Rung> {
+    let [boosts @ .., last_boost, dark, wider_dark, light] = DEEP_RUNGS;
+    boosts
+        .into_iter()
+        .chain([dark, wider_dark, light, last_boost])
+}
+
 /// One published content: the reconciled reads and the scanner's one
 /// reading of them (its field set is what the score evaluates).
 #[derive(Debug, Clone)]
@@ -2596,6 +2610,22 @@ mod tests {
             out.data().iter().all(|&p| p == 0),
             "close must merge the dot grid into solid dark"
         );
+    }
+
+    /// The calibration of the score leaves no deep rung out and moves one: the
+    /// strongest contrast, to the end.
+    #[test]
+    fn the_calibration_tries_every_deep_rung_and_the_strongest_contrast_last() {
+        let order: Vec<Rung> = calibration_rungs().collect();
+        let (last, before) = order.split_last().unwrap();
+        let others: Vec<Rung> = DEEP_RUNGS.into_iter().filter(|rung| rung != last).collect();
+        assert_eq!(before, others);
+        assert_eq!(order.len(), DEEP_RUNGS.len());
+        let contrast = |rung: &Rung| match rung {
+            Rung::Boost { contrast, .. } => *contrast,
+            Rung::MorphCloseDark { .. } | Rung::MorphCloseLight { .. } => 0.0,
+        };
+        assert!(others.iter().all(|rung| contrast(rung) < contrast(last)));
     }
 }
 

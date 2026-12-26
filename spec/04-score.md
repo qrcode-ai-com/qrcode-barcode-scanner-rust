@@ -53,6 +53,11 @@ cell read, and the judgment asked for contrast.
 Survival is measured **relative to the symbol's own decode class**
 (`CellProbe`): an artistic symbol that only decodes through a deep rung is
 probed with that rung — "fragile" is never conflated with "undecodable".
+The rung is the first that reads the unstressed base, in the order of the
+ladder but for one: the last boost, the strongest contrast, is tried after
+the three morphological closes. A code drawn with dots that no other boost
+reads can read after both, and far more of its cells read after a close,
+which fills the gaps between the dots.
 A cell passes when any image of its class reads under any reader of the
 symbology, and the first read ends it. The passes are tried cheapest
 expected first, from the wall time of the judgment's earlier passes: that
