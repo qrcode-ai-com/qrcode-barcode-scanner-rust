@@ -206,7 +206,7 @@ L’[immagine pubblica](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
 ```
 
 ### App mobili e altri linguaggi

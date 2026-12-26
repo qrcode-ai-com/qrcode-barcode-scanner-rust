@@ -36,8 +36,39 @@ to a finding is a new image. See [Scan again later](#scan-again-later).
 
 ## Run the public image
 
-The image is not published yet. The newest one that is public, with its digest and the command that
-runs it, is in the [0.14.2 recipe](../v0.14.2/README.md#run-the-public-image).
+The [GHCR image 0.15.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+supports Linux AMD64 and ARM64, under `MIT AND Apache-2.0 AND ISC`. The digest below
+names the verified multi-platform index. The first command downloads a
+sample picture of a market table with five codes on it.
+
+```sh
+curl -fsSL -o market.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:96c00eb8fa9b5f36741eee3870be6297183867af056d995db42738f802dfc45c
+docker pull "$image"
+docker run --rm --network none --read-only --cap-drop ALL \
+  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/market.jpg --plain
+```
+
+```text
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
+```
+
+`--plain` prints one line for each code. Without it, the command prints the full
+JSON report, with the place of each code in the picture. Folders, exit codes, your
+own Dockerfile and the common errors are in the [Docker page](../README.md).
+
+The index names the AMD64 manifest `sha256:90637bf834769460e907d6803da5b28755595c70d2d17aa85b087a83251ce3cb`
+and the ARM64 manifest `sha256:98468b6fc459f48f408c6d91947af583fc989bd976a08aa7508a74cda6893b5b`.
+The [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51975921990) pushed `0.15.0-amd64`, `0.15.0-arm64` and then
+the index `0.15.0`, so the newest package version is the version tag.
+[Anonymous public pulls](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51976160835) and exact scans passed on both
+native architectures. The earlier images and their tags stay published; see the
+[0.14.2 recipe](../v0.14.2/README.md#run-the-public-image).
 
 ### Read a file of the image
 
@@ -140,9 +171,7 @@ puts the receipt in the export.
 image. The weekly `deep-checks` workflow runs `scan.py --published` from this
 folder: the same pinned scanner, with the database of that day, reads both
 platforms of the published image from the registry by that digest. A finding
-makes the run fail and its receipt lists it. Until this image is published, that job
-scans the published 0.14.2 image through the
-[0.14.2 recipe](../v0.14.2/README.md#scan-again-later).
+makes the run fail and its receipt lists it.
 
 ## Release boundary
 

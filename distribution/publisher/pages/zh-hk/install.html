@@ -11,6 +11,7 @@
 <li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux（AUR）</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
 <li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2">Debian 和 Ubuntu 套件</a><code>sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb</code></li>
 <li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora（COPR）</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
+<li><a href="https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner">openSUSE Tumbleweed</a><code>sudo zypper addrepo https://download.opensuse.org/repositories/home:/qrcode-ai-com/openSUSE_Tumbleweed/home:qrcode-ai-com.repo</code><br><code>sudo zypper install qrcode-barcode-scanner</code></li>
 <li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage，適用於較新的 Linux</a>用 <code>chmod +x</code> 賦予執行權限，再啟動檔案</li>
 <li><a href="https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner">Android 的 Termux</a><code>pkg install tur-repo</code><br><code>pkg install qrcode-barcode-scanner</code></li>
 <li><a href="https://crates.io/crates/qrcode-barcode-scanner-cli">Cargo（從原始碼編譯）</a><code>cargo install qrcode-barcode-scanner-cli --locked</code></li>
@@ -35,9 +36,9 @@ code128	{{parcel.code128}}</span></code></pre>
 <h2 id="containers">容器映像檔</h2>
 <p>這個映像檔可在 Linux AMD64 和 ARM64 上執行 <code>qrscan</code>，毋須再安裝其他東西。三個登錄庫提供的映像檔都相同，請選擇您的伺服器已在使用的那一個。各頁面為英文。</p>
 <ul class="packages">
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
-<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.14.2</code></li>
-<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.15.0</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.15.0</code></li>
 </ul>
 <p>如果您需要透過 HTTP 接收圖片的服務，請使用 <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTP 映像檔</a>（英文頁面）。<a href="https://qrcode-ai.com/zh-HK/%E4%BA%8C%E7%B6%AD%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/docker">中文 Docker 教學</a>示範如何掛載資料夾並查看報告。</p>
 

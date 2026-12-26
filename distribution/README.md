@@ -458,6 +458,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2) | 0.14.2-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.14.2-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
 | [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.15.0-1 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
+| [openSUSE Build Service](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0-1.1 | openSUSE Tumbleweed, x86_64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2) | 0.14.2-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.2) | 0.14.2 | Linux x86_64 and aarch64, with any C library or none |
 | [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.14.2 | Any machine that runs Wasmer, as a WebAssembly module |
@@ -503,6 +504,15 @@ The [Fedora page](rpm/README.md) also gives the RPM files of the
 [release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2)
 and says how to rebuild them.
 
+On openSUSE Tumbleweed, install it from its [Build Service project](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner):
+
+```sh
+sudo zypper addrepo https://download.opensuse.org/repositories/home:/qrcode-ai-com/openSUSE_Tumbleweed/home:qrcode-ai-com.repo
+sudo zypper install qrcode-barcode-scanner
+```
+
+The [openSUSE page](obs/README.md) shows a first scan and says what to use on Leap and on ARM.
+
 On any other Linux system, the
 [AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.2)
 is one file that runs `qrscan` with nothing to install. The [AppImage page](appimage/README.md)
@@ -516,11 +526,12 @@ the folder you map. The [Wasmer page](wasmer/README.md) gives its limits.
 wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/image.png
 ```
 
-For containers, use the [public GHCR image 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
-on Linux AMD64 or ARM64, under `MIT AND Apache-2.0`. The [container guide](docker/v0.14.2/README.md#run-the-public-image)
+For containers, use the [public GHCR image 0.15.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+on Linux AMD64 or ARM64, under `MIT AND Apache-2.0 AND ISC`. The [container guide](docker/v0.15.0/README.md#run-the-public-image)
 shows how to scan an image locally using the verified index digest. Both
-[native public consumers](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51700052216)
+[native public consumers](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51976160835)
 pulled anonymously and ran the exact-content regression checks. The earlier images
+[0.14.2](docker/v0.14.2/README.md#run-the-public-image),
 [0.14.1](docker/v0.14.1/README.md#run-the-public-image),
 [0.14.0](docker/v0.14.0/README.md#run-the-public-image) and
 [0.13.0](docker/v0.13.0/README.md#run-the-public-image) stay available, the last with an
@@ -564,7 +575,7 @@ since 20 November 2026, and each version of the MCP Bundle is one file on its ow
 | MCP Bundle for Claude for macOS and Windows | [mcpb](mcpb/README.md) | [released](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases?q=mcpb-v) | `mcpb.yml` builds the MCP Bundle twice to the same bytes, runs `mcpb validate` and drives its server over MCP stdio on Linux, macOS and Windows runners and offline in glibc and musl containers |
 | conda-forge | [conda-forge](conda-forge/README.md) | under review: [CLI](https://github.com/conda-forge/staged-recipes/pull/35745), [Python](https://github.com/conda-forge/staged-recipes/pull/35746) | both recipes built and tested with `rattler-build` on Linux |
 | Nix | [nix](nix/README.md) | a flake of this repository | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Linux, x86_64 and aarch64 |
-| openSUSE | [obs](obs/README.md) | prepared | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Tumbleweed, `rpmlint` |
+| openSUSE | [obs](obs/README.md) | [public: 0.15.0 for Tumbleweed](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner) | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Tumbleweed, `rpmlint` |
 | Ubuntu PPA | [ppa](ppa/README.md) | prepared | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on Ubuntu 24.04 without network, `lintian` |
 | Alpine Linux | [alpine](alpine/README.md) | under review: [merge request](https://gitlab.alpinelinux.org/alpine/aports/-/merge_requests/114396) | [built](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml), tested, installed and scanned on edge, x86_64 and aarch64 |
 | Termux User Repository | [termux](termux/README.md) | [merged: 0.14.2 in TUR](https://github.com/termux-user-repository/tur/pull/3378) | the termux-packages linter |

@@ -1,6 +1,6 @@
 # openSUSE Build Service project
 
-The values and the steps for a home project that serves `qrscan` to openSUSE Tumbleweed. Not published: on 22 December 2026 the project `home:qrcode-ai-com` did not exist. The [package page](README.md) tells how to build it until then.
+The values and the steps for a home project that serves `qrscan` to openSUSE Tumbleweed. Public since 26 December 2026: [`qrcode-barcode-scanner` 0.15.0](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner), built from the five files of [run 51971280165](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51971280165). Installed from its repository in a new Tumbleweed container the same day, it read both values of the package page, and its removal left no file.
 
 ## Fields
 

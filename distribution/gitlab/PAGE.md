@@ -13,7 +13,7 @@ Read every QR code and barcode in an image, on your own machine: one open-source
 curl --fail --location --output label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly \
-  registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/label.jpg
+  registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/label.jpg
 ```
 
 The picture shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
@@ -31,10 +31,10 @@ The program ends with 0 when it read a code, 1 when the image holds none and 2 w
 check-label:
   image: alpine:3.22
   variables:
-    ARCHIVE: qrcode-barcode-scanner-cli-0.14.2-x86_64-unknown-linux-musl
+    ARCHIVE: qrcode-barcode-scanner-cli-0.15.0-x86_64-unknown-linux-musl
   before_script:
-    - wget -q "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/$ARCHIVE.tar.gz"
-    - echo "80bdc8f0c713c3f77ab3516289cd4a06d5563cef2a72f0855cae8e95e627a686  $ARCHIVE.tar.gz" | sha256sum -c
+    - wget -q "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/$ARCHIVE.tar.gz"
+    - echo "aac91985bc4824ceaf617647601f95e313f01aad5d36fe34c87794df65a932d4  $ARCHIVE.tar.gz" | sha256sum -c
     - tar -xzf "$ARCHIVE.tar.gz"
   script:
     - '"$ARCHIVE/qrscan" label.jpg'
