@@ -200,7 +200,7 @@
       "ask": "How do I install the qrscan command on openSUSE Tumbleweed and scan an image?"
     },
     "distribution/ppa/README.md": {
-      "ask": "How do I build the qrscan source package for an Ubuntu PPA and test it?"
+      "ask": "How do I install the qrscan command on Ubuntu and scan an image?"
     },
     "distribution/publisher/REPOSITORY.md": {
       "ask": "What does this publisher site hold, and where is the source of the scanner?"

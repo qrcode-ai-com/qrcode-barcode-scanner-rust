@@ -358,7 +358,14 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-For Debian 12 or Ubuntu 24.04, download the [Debian package 0.14.2-1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2)
+On Ubuntu 24.04 or 26.04, install it from its [archive on Launchpad](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner):
+
+```sh
+sudo add-apt-repository ppa:qrcode-ai-com/qrcode-barcode-scanner
+sudo apt install qrcode-barcode-scanner
+```
+
+For Debian 12, or without adding an archive, download the [Debian package 0.14.2-1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2)
 for amd64 or arm64. Check its SHA-256 and install the local file with
 `sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb` (use the arm64
 file on ARM64).
