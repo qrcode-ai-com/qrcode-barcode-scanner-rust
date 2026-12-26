@@ -36,6 +36,14 @@ code128	STOCK-4827
 
 Each line holds the format of a code, a tab and its text. Without `--plain`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
 
+This film shows the same steps in 32 seconds:
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=xjEwnzV0dQE">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/snap-store/film.jpg" alt="Film: qrscan reads the QR code, the barcodes, the Data Matrix and the Aztec code of a market table with one command" width="100%">
+  </a>
+</p>
+
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
     <picture>

@@ -7,56 +7,88 @@ title: QR Code & Barcode Scanner
 version: '0.15.0'
 summary: Offline QR code and barcode scanner for the command line
 description: |
-  qrscan reads every QR code and barcode in an image file and prints a JSON report. It works
-  offline: no account, no upload and no network access.
+  **Read the QR codes and barcodes of an image file from your terminal.** One command, 20 formats, one line of text or a full JSON report. It works offline: no account, no upload, and the snap asks for no network permission.
 
-  Scan an image in your home folder:
+  **1. Install it and give it a short name**
 
-      qrcode-barcode-scanner.qrscan label.png
-
-  Print only the text of each code, with `jq`:
-
-      qrcode-barcode-scanner.qrscan label.png | jq -r '.detections[].content.text'
-
-  To type `qrscan` instead, run this once:
-
+      sudo snap install qrcode-barcode-scanner
       sudo snap alias qrcode-barcode-scanner.qrscan qrscan
 
-  It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the
-  image. It reads PNG, JPEG, WebP and GIF files.
+  **2. Try it on a sample picture**
 
-  Formats: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A,
-  UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family. The report
-  keeps the exact bytes and the position of each code, and scores how well a QR code scans.
+      cd ~
+      curl -fsSLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.15.0/docs/assets/scenes/market.jpg
+      qrscan market.jpg --plain
 
-  The snap reads your home folder, except hidden files and folders. It has its own /tmp: copy an
-  image from there into your home folder first. For /media and /mnt, run
-  `sudo snap connect qrcode-barcode-scanner:removable-media`.
+  The picture holds five codes, and each one gets its own line, the format first and then the text:
 
-  The 0.15.0 program is licensed MIT AND Apache-2.0 AND ISC. Its license texts, NOTICE, third-party
-  notices and source reference are in $SNAP/usr/share/doc/qrcode-barcode-scanner.
+      qr_code      https://qrcode-ai.com
+      data_matrix  CRATE-07
+      aztec        PAID 14.50
+      ean13        2400612002405
+      code128      48120612
 
-  The command, step by step:
+  **3. Use it in your scripts**
 
-  * QR codes: https://qrcode-ai.com/en-US/qr-code-scanner/cli
-  * Barcodes: https://qrcode-ai.com/en-US/barcode-scanner/cli
+  Keep only the text, with `jq`:
 
-  Read a picture in the browser, with nothing to install:
+      qrscan label.png | jq -r '.detections[].content.text'
 
-  * QR code scanner: https://qrcode-ai.com/en-US/qr-code-scanner
-  * Barcode scanner: https://qrcode-ai.com/en-US/barcode-scanner
+  Read a whole folder into one table:
 
-  Read a printed label with a phone, offline:
+      for f in *.jpg; do qrscan "$f" --plain | awk -v f="$f" '{print f "\t" $0}'; done > codes.tsv
+
+  Look for the formats you expect, and nothing else:
+
+      qrscan shelf.jpg --formats ean13,upc_a
+
+  Check a QR code design before you print it, with a score out of 100:
+
+      qrscan -s menu.png
+
+  The exit code is 0 when a code was found, 1 when there was none and 2 when the image could not be read.
+
+  **What it reads**
+
+  * QR codes: QR Code, Micro QR, rMQR
+  * 2D codes: Data Matrix, Aztec, PDF417, MaxiCode
+  * Shop barcodes: EAN-13, EAN-8, UPC-A, UPC-E, GS1 DataBar
+  * Shipping and stock barcodes: Code 128, Code 39, Code 93, Codabar, ITF, Telepen
+  * Image files: PNG, JPEG, WebP, GIF
+
+  The JSON report gives the text, the exact bytes and the position of each code. GS1 labels are split into their parts, such as the GTIN and the batch number.
+
+  **Files it can open**
+
+  The snap reads your home folder, except hidden files and folders. For a USB drive or an SD card, run this once:
+
+      sudo snap connect qrcode-barcode-scanner:removable-media
+
+  It has its own /tmp, so copy a picture from there into your home folder first.
+
+  **Nothing to install**
+
+  * QR code scanner in the browser: https://qrcode-ai.com/en-US/qr-code-scanner
+  * Barcode scanner in the browser: https://qrcode-ai.com/en-US/barcode-scanner
+
+  **On a phone**
 
   * QR code scanner app: https://qrcode-ai.com/en-US/qr-code-scanner/app
   * Barcode scanner app: https://qrcode-ai.com/en-US/barcode-scanner/app
 
-  Make a code to test with:
+  **Make your own codes**
 
   * QR code generator: https://qrcode-ai.com/en-US/qr-code-generator
   * Barcode generator: https://qrcode-ai.com/en-US/barcode-generator
 
+  **Guides for the command line**
+
+  * QR codes, step by step: https://qrcode-ai.com/en-US/qr-code-scanner/cli
+  * Barcodes, step by step: https://qrcode-ai.com/en-US/barcode-scanner/cli
+
   Made by QR Code AI: https://qrcode-ai.com/en-US
+
+  Free and open source (MIT, Apache-2.0 and ISC). The license texts are in $SNAP/usr/share/doc/qrcode-barcode-scanner.
 icon: icon.png
 license: MIT AND Apache-2.0 AND ISC
 website: https://qrcode-ai.com/en-US/qr-code-scanner/cli

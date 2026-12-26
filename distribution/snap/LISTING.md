@@ -4,15 +4,15 @@ The values, the pictures and the steps for `https://snapcraft.io/qrcode-barcode-
 
 ## Fields
 
-The title, summary, description, icon, license and links come from [snapcraft.yaml](snapcraft.yaml) with the first upload. These are set in the browser:
+The title, summary, icon, license and links come from [snapcraft.yaml](snapcraft.yaml) with the first upload. The description of the page is the one of that file too: change it there first, then paste it in the browser. These are set in the browser:
 
 | Field | Value |
 |---|---|
 | Publisher | the Ubuntu One account `qrcode-ai-com`, the same as Launchpad. The name shows under the title and can never change |
-| Category, secondary category | `Utilities`, `Development` |
+| Category, secondary category | `Development`, `Utilities` |
 | Images | the pictures below, five at most |
-| Featured banner | none yet: 1920 by 640, PNG or JPEG, 2 MB at most. Only a snap with a banner can be featured |
-| Video | none |
+| Featured banner | `docs/assets/snap-store/banner.jpg`, 2160 by 720. Only a snap with a banner can be featured |
+| Video | [the film of 32 seconds](https://www.youtube.com/watch?v=xjEwnzV0dQE) on the channel `@qrcodeai` |
 | Contacts | `contact@qrcode-ai.com`, from the snap |
 | License | `MIT AND Apache-2.0 AND ISC`, under **Custom SPDX expression** |
 | Metrics | leave the three boxes clear |
@@ -21,23 +21,18 @@ The title, summary, description, icon, license and links come from [snapcraft.ya
 
 ## Pictures
 
-| Picture | File | State |
-|---|---|---|
-| Icon | [icon.png](icon.png), 512 by 512 | ready, sent with the snap |
-| 1. A parcel with a QR code and a barcode | `docs/assets/scenes/parcel.jpg`, 1500 by 1000 | ready |
-| 2. A market table with five codes | `docs/assets/scenes/market.jpg`, 1500 by 1000 | ready |
-| 3. A boarding pass with an Aztec code | `docs/assets/scenes/boarding.jpg`, 1500 by 1000 | ready |
-| 4. A skincare box with a Data Matrix | `docs/assets/scenes/skincare.jpg`, 1500 by 1000 | ready |
-| 5. The command in a terminal | none | to capture on Ubuntu, with the snap installed from the store |
+The five pictures are 2560 by 1440 and in this order. Each code in them is one that the scanner reads, and each command prints what the picture shows.
 
-For picture 5, copy `parcel.jpg` to the home folder and run these two commands in a window of at least 1200 by 750 pixels:
-
-```sh
-qrcode-barcode-scanner.qrscan --pretty parcel.jpg
-qrcode-barcode-scanner.qrscan parcel.jpg | jq -c '.detections[] | [.symbology, .content.text]'
-```
-
-The second one must print `["qr_code","https://qrc-ai.com/76xMa"]` and `["code128","STOCK-4827"]`. Show no user name and no computer name in the prompt. Pictures 1 to 4 are sample images that the scanner reads, not screens of the program: put picture 5 first once it exists.
+| Picture | File |
+|---|---|
+| Icon, 512 by 512 | [icon.png](icon.png), sent with the snap |
+| 1. Five codes, one command | `docs/assets/snap-store/1-five-codes-one-command.jpg` |
+| 2. Install in three lines | `docs/assets/snap-store/2-install-in-three-lines.jpg` |
+| 3. The twenty formats | `docs/assets/snap-store/3-twenty-formats.jpg` |
+| 4. Made for scripts | `docs/assets/snap-store/4-made-for-scripts.jpg` |
+| 5. It works offline | `docs/assets/snap-store/5-works-offline.jpg` |
+| Banner | `docs/assets/snap-store/banner.jpg` |
+| Cover of the film | `docs/assets/snap-store/film.jpg` |
 
 ## Steps
 
@@ -61,7 +56,7 @@ The second one must print `["qr_code","https://qrc-ai.com/76xMa"]` and `["code12
    snapcraft logout
    ```
 
-6. Open `https://snapcraft.io/qrcode-barcode-scanner/listing` and set the categories and the pictures.
+6. Open `https://snapcraft.io/qrcode-barcode-scanner/listing` and set the description, the categories, the pictures, the banner and the video.
 7. When the approval mail comes, open `https://snapcraft.io/qrcode-barcode-scanner/settings`, set the visibility to **Public** and save.
 
 For the next version, repeat steps 4 and 5.
