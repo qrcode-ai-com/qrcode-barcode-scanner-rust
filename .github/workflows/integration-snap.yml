@@ -3,9 +3,15 @@ name: integration-snap
 # Packs the Snap Store recipe (distribution/snap) on each architecture and judges the installed
 # snap. The recipe repacks the published v0.15.0 Linux release archives after checking their
 # SHA-256; nothing is compiled. Nothing is uploaded and no secret is read: the owner uploads the
-# tested .snap from the artifact (distribution/snap/README.md).
+# tested .snap from the artifact (distribution/snap/README.md). Started by hand once the store
+# serves the version, `store` installs that public snap and judges it the same way.
 on:
   workflow_dispatch:
+    inputs:
+      store:
+        description: Install the public snap from the Snap Store and judge it, instead of packing one
+        type: boolean
+        default: false
   pull_request:
     paths:
       - "distribution/snap/**"
@@ -20,6 +26,7 @@ concurrency:
 
 jobs:
   snap:
+    if: ${{ !inputs.store }}
     strategy:
       fail-fast: false
       matrix:
@@ -81,6 +88,56 @@ jobs:
         if: always()
         with:
           name: qrscan-snap-${{ matrix.architecture }}
+          path: receipts/
+          if-no-files-found: error
+          retention-days: 14
+
+  store:
+    if: ${{ inputs.store }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            architecture: amd64
+          - runner: ubuntu-24.04-arm
+            architecture: arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: install the public snap and judge it
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          version=$(python3 -c "import re; print(re.search(r\"^version: '([0-9.]+)'$\", open('distribution/snap/snapcraft.yaml').read(), re.M)[1])")
+          test -n "$version"
+          sudo snap install qrcode-barcode-scanner
+          snap list qrcode-barcode-scanner
+          sudo snap alias qrcode-barcode-scanner.qrscan qrscan
+          mkdir -p "$HOME/qrscan-acceptance" receipts
+          TMPDIR="$HOME/qrscan-acceptance" python3 scripts/destination-acceptance.py cli \
+            --qrscan qrscan --destination "Snap Store" --version "$version" \
+            --url https://snapcraft.io/qrcode-barcode-scanner --identifier qrcode-barcode-scanner \
+            --install "sudo snap install qrcode-barcode-scanner" \
+            --run-url "$RUN_URL" --receipt "receipts/acceptance-snap-store-$ARCHITECTURE.json"
+          # The first scan of distribution/snap/README.md, as a person types it.
+          cp docs/assets/scenes/parcel.jpg "$HOME/label.jpg"
+          (cd "$HOME" && qrscan label.jpg --plain) | tee plain.txt
+          printf 'qr_code\thttps://qrc-ai.com/76xMa\ncode128\tSTOCK-4827\n' | diff - plain.txt
+          sudo snap remove --purge qrcode-barcode-scanner
+          python3 scripts/destination-acceptance.py removed --qrscan qrscan \
+            --uninstall "sudo snap remove --purge qrcode-barcode-scanner" \
+            --receipt "receipts/acceptance-snap-store-$ARCHITECTURE.json"
+          python3 scripts/destination-acceptance.py check "receipts/acceptance-snap-store-$ARCHITECTURE.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: qrscan-snap-store-${{ matrix.architecture }}
           path: receipts/
           if-no-files-found: error
           retention-days: 14
