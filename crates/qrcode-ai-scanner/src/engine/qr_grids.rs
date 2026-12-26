@@ -1673,22 +1673,17 @@ impl Perspective {
     /// The pixel a point of the square falls on; `None` when that is none,
     /// or farther than [`FAR`].
     #[expect(
-        clippy::cast_possible_truncation,
         clippy::many_single_char_names,
-        reason = "a whole number, checked to fit; the names of Heckbert's formula"
+        reason = "the names of Heckbert's formula"
     )]
     fn map(&self, u: f64, v: f64) -> Option<Point> {
         #[cfg(test)]
         MAPPED.set(MAPPED.get() + 1);
         let Self(c) = self;
         let over = c[6] * u + c[7] * v + 1.0;
-        let x = ((c[0] * u + c[1] * v + c[2]) / over).round();
-        let y = ((c[3] * u + c[4] * v + c[5]) / over).round();
-        let fits = |v: f64| (-FAR..=FAR).contains(&v);
-        (fits(x) && fits(y)).then_some(Point {
-            x: x as i32,
-            y: y as i32,
-        })
+        let x = whole((c[0] * u + c[1] * v + c[2]) / over);
+        let y = whole((c[3] * u + c[4] * v + c[5]) / over);
+        x.zip(y).map(|(x, y)| Point { x, y })
     }
 
     /// The point of the square that falls on a pixel.
@@ -1734,6 +1729,25 @@ pub(super) mod fuzz_api {
     }
 }
 
+/// The whole number nearest to `v`, a half going away from zero as with
+/// `f64::round`; `None` when `v` is none, or its nearest is past [`FAR`].
+///
+/// `Perspective::map` asks for two of them for every module it looks at.
+/// `f64::round` is a call into a library on x86-64 and in WebAssembly, while a
+/// cast there and back is a few instructions everywhere.
+#[expect(
+    clippy::cast_possible_truncation,
+    reason = "checked to fit, and the rest is what is wanted"
+)]
+fn whole(v: f64) -> Option<i32> {
+    let fits = -FAR - 0.5 < v && v < FAR + 0.5;
+    fits.then(|| {
+        let cut = v as i32;
+        let rest = v - f64::from(cut);
+        cut + i32::from(rest >= 0.5) - i32::from(rest <= -0.5)
+    })
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(
@@ -1750,15 +1764,49 @@ mod tests {
     use std::collections::BTreeSet;
 
     use super::{
-        Bitmap, FOLLOWED_SMALL, Grid, LARGEST, LONGEST, Left, Look, MAPPED, PAIRS_KEPT, Pairs,
+        Bitmap, FAR, FOLLOWED_SMALL, Grid, LARGEST, LONGEST, Left, Look, MAPPED, PAIRS_KEPT, Pairs,
         Point, Search, Stone, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION,
         WORK_ANYWAY, Work, charge, find, find_again, is_within, reading, settling, steps_inside,
+        whole,
     };
     use crate::engine::qr_modules::Modules;
     use crate::engine::qr_surface::{FOLLOWED, LED, Surface};
     use crate::engine::reconcile::MAX_DETECTIONS;
     use crate::engine::{Ends, qr_grid_engine, qr_record};
     use crate::rescue::test_symbols;
+
+    /// What `map` did before: the library's rounding, then the look at how far.
+    fn rounded(v: f64) -> Option<i32> {
+        let v = v.round();
+        (-FAR..=FAR).contains(&v).then_some(v as i32)
+    }
+
+    #[test]
+    fn a_place_goes_to_the_nearest_whole_number() {
+        assert_eq!(whole(2.5), Some(3));
+        assert_eq!(whole(-2.5), Some(-3));
+        assert_eq!(whole(0.499_999_999_999_999_94), Some(0));
+        assert_eq!(whole(FAR + 0.25), Some(1_048_576));
+        assert_eq!(whole(FAR + 0.5), None);
+        assert_eq!(whole(-FAR - 0.5), None);
+        for none in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY, 1e300] {
+            assert_eq!(whole(none), None);
+        }
+        // Every half a scan can meet with its two neighbours, and places
+        // between them, from a fixed seed.
+        let mut seed = 0x2026_1226_u64;
+        for step in 0..=1_048_577_u32 {
+            let half = f64::from(step) - 0.5;
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let between = f64::from(step) + (seed >> 11) as f64 / (1_u64 << 53) as f64;
+            for v in [half.next_down(), half, half.next_up(), between] {
+                assert_eq!(whole(v), rounded(v), "{v:e}");
+                assert_eq!(whole(-v), rounded(-v), "-{v:e}");
+            }
+        }
+    }
 
     /// A page of black and white pixels, white at first.
     #[derive(Clone)]
