@@ -291,10 +291,10 @@ way to carry on after it (`spec/07-pipeline.md` property 4). The call throws
 the browser's own error, most often `RuntimeError: unreachable`, without a
 `[QRS-xxx]` code and without a report.
 
-From 0.15.0 the next call runs on a fresh instance of the module that is
+From 0.16.0 the next call runs on a fresh instance of the module that is
 already compiled. Keep the `scanner`, or the functions you imported: they work
 as before, nothing is fetched or compiled again, and the page needs no reload.
-Up to 0.14.2 each stopped call left its memory taken, until the module read
+Up to 0.15.0 each stopped call left its memory taken, until the module read
 nothing more.
 
 The same image will stop again: say so, and go on with the next one. A scan
