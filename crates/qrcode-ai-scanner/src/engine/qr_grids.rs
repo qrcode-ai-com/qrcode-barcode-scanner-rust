@@ -84,6 +84,13 @@ const WORK_A_TRY: u64 = 128;
 /// leave ([`Surface`]). One code that fills its image takes a few.
 const WORK_A_BENT_PIXEL: u64 = 72;
 
+/// The most modules along the side of a code that is followed however small
+/// they are, and the pixels one has to take in a larger code. Following takes
+/// a step for each module, so many of them that small are left to a larger
+/// picture: a photo shows larger the code that its small copy shows so.
+const FOLLOWED_SMALL: usize = 57;
+const PIXELS_A_MODULE: u64 = 3;
+
 /// What one of the points a grid is settled by counts for ([`settling`]). The
 /// perspective says first which pixel it is, by two divisions and two
 /// roundings: more than a pixel, a pair or a three above takes for each it
@@ -307,6 +314,18 @@ impl Left<'_> {
             first,
             beside,
         } = Three::of(group)?;
+        let least = PIXELS_A_MODULE * (size as u64).saturating_sub(7);
+        let near = |other: &Stone| {
+            let [x, y] = [
+                other.center.x.abs_diff(first.center.x),
+                other.center.y.abs_diff(first.center.y),
+            ]
+            .map(u64::from);
+            x * x + y * y < least * least
+        };
+        if size > FOLLOWED_SMALL && near(&beside) && near(&below) {
+            return None;
+        }
         let corners = [first, beside, below].map(|stone| stone.corners);
         let surface = Surface::followed(self.image, corners, size, &mut self.work)?;
         let points = reading(size, self.image.height);
@@ -1636,12 +1655,12 @@ mod tests {
     use std::collections::BTreeSet;
 
     use super::{
-        Bitmap, Grid, LARGEST, LONGEST, Left, Look, MAPPED, PAIRS_KEPT, Pairs, Point, Search,
-        Stone, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION, WORK_ANYWAY, Work,
-        charge, find, is_within, reading, settling, steps_inside,
+        Bitmap, FOLLOWED_SMALL, Grid, LARGEST, LONGEST, Left, Look, MAPPED, PAIRS_KEPT, Pairs,
+        Point, Search, Stone, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION,
+        WORK_ANYWAY, Work, charge, find, is_within, reading, settling, steps_inside,
     };
     use crate::engine::qr_modules::Modules;
-    use crate::engine::qr_surface::{FOLLOWED, LED};
+    use crate::engine::qr_surface::{FOLLOWED, LED, Surface};
     use crate::engine::reconcile::MAX_DETECTIONS;
     use crate::engine::{Ends, qr_grid_engine, qr_record};
     use crate::rescue::test_symbols;
@@ -2789,7 +2808,15 @@ mod tests {
             left.led(|_| false);
             if let [one, two, three] = said[..] {
                 let size = [21, 25, 57, 177][seed as usize / 4 % 4];
-                let _ = left_of(&page).followed(&[one, two, three], size);
+                let mut left = left_of(&page);
+                // the largest codes never stand far enough apart on a page
+                // this small: they are walked all the same
+                if size > FOLLOWED_SMALL {
+                    let corners = [two, three, one].map(|stone| stone.corners);
+                    let _ = Surface::followed(left.image, corners, size, &mut left.work);
+                } else {
+                    let _ = left.followed(&[one, two, three], size);
+                }
             }
             counted(2);
         }
@@ -2803,6 +2830,39 @@ mod tests {
         for (kind, (reached, least)) in reached.iter().zip(&least).enumerate() {
             let enough = reached.iter().zip(least).all(|(got, least)| got >= least);
             assert!(enough, "kind {kind}: {reached:?}");
+        }
+    }
+
+    /// A large grid whose modules take less than three pixels both ways is not
+    /// walked: it costs a step a module. A small one is, and so is a large one
+    /// seen from the side. Counted, not timed.
+    #[test]
+    fn a_large_grid_of_tiny_modules_is_not_walked() {
+        let page = Page::new(600, 600, 1);
+        for (size, along, down, walks) in [
+            (57, 1.5, 1.5, 1),
+            (61, 2.9, 2.9, 0),
+            (61, 3.0, 3.0, 1),
+            (177, 2.9, 2.9, 0),
+            (177, 1.5, 3.1, 1),
+            (177, 3.1, 1.5, 1),
+        ] {
+            let stone = |column: usize, row: usize| {
+                let corners = [(0, 0), (7, 0), (7, 7), (0, 7)].map(|(x, y)| Point {
+                    x: (10.0 + (column + x) as f64 * along) as i32,
+                    y: (10.0 + (row + y) as f64 * down) as i32,
+                });
+                let place = super::Perspective::onto(&corners, 7.0).unwrap();
+                Stone {
+                    corners,
+                    center: place.map(3.5, 3.5).unwrap(),
+                    place,
+                }
+            };
+            let group = [stone(0, size - 7), stone(0, 0), stone(size - 7, 0)];
+            FOLLOWED.set(0);
+            let _ = left_of(&page).followed(&group, size);
+            assert_eq!(FOLLOWED.get(), walks, "{size} modules, {along} by {down}");
         }
     }
 

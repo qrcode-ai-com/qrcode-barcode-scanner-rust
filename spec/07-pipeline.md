@@ -172,9 +172,12 @@ Normative properties:
      took, outside those codes too, are tried as the first of a code:
      the timing patterns beside it and below it are followed the same
      way, and when each ends at another of these patterns, as many
-     modules away, the grid of the three is sampled so. A grid sampled
-     so is a read when it parses with a correction margin of zero or
-     more, and nothing otherwise, neither a refusal nor an input of S5;
+     modules away, the grid of the three is sampled so. A grid of more
+     than 57 modules a side is not sampled so when its finder patterns
+     stand less than three pixels a module apart, along the row and down
+     the column alike. A grid sampled so is a read when it parses with a
+     correction margin of zero or more, and nothing otherwise, neither a
+     refusal nor an input of S5;
    - the codewords of `rxing`'s ZXing-lineage reader, which runs only when
      its zxing-cpp-port reader finds nothing, accepted only when the
      byte-mode segments equal the reader's own;
