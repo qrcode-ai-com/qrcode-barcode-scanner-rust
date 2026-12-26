@@ -64,22 +64,26 @@ Normative properties:
    of a matrix code it has read does not count, nor do the bars of a linear
    one, followed line by line from where they were read, nor modules and bars
    wide enough for the pyramid's copy to show them. Where it sees finder
-   patterns it reads the plane once for the QR family, where it sees bars once
-   for the other symbologies, and where it sees both once for all of them: a
-   `direct` stage like any other, within the budget and the cancellation.
-   Where it sees neither, the walk ends on the pyramid's reads: a barcode
-   alone does not pay for the pass, unless something else on the plane is
-   drawn like fine bars (the binding of a notebook). Past the deadline the
-   question is not asked, and the walk is not marked as cut for it. Like the
-   look around below, the pass only adds. The report of a scan that made it is
-   in the example `small-beside-barcode.json`.
+   patterns or bars, it reads the plane once, for every symbology the scan
+   looks for: a `direct` stage like any other, within the budget and the
+   cancellation. One drawing is enough for all of them, because a page that
+   shows one can hold another these lines miss: a QR Code whose modules are
+   under two pixels wide, beside the bars of a small label. Where it sees
+   neither, the walk ends on the pyramid's reads: a barcode alone does not pay
+   for the pass, unless something else on the plane is drawn like fine bars
+   (the binding of a notebook). Past the deadline the question is not asked,
+   and the walk is not marked as cut for it. Like the look around below, the
+   pass only adds. The report of a scan that made it is in the example
+   `small-beside-barcode.json`.
 
-   Some neighbors stay unreported, a known loss: a small matrix code that is
-   not a QR Code (Data Matrix, Aztec, PDF417); a linear symbol under about 40
+   Some neighbors stay unreported where nothing else shows, a known loss: a
+   small matrix code that is not a QR Code (Data Matrix, Aztec, PDF417); a QR
+   Code whose modules are under two pixels wide, where the rows looked at pass
+   beside the middle of its finder patterns; a linear symbol under about 40
    pixels high, or one whose bars the copy shows but did not read; any linear
-   symbol beside a read whose place no reader measured; and all of them in
-   `frame`, which ends on the pyramid's reads: the next picture of a camera is
-   its second look, and a person waits for each one.
+   symbol beside a read whose place no reader measured. `frame` ends on the
+   pyramid's reads and leaves every neighbor out: the next picture of a camera
+   is its second look, and a person waits for each one.
 
    **The look around the codes already read.** The downscale loses a small
    QR Code beside a large one the same way. A walk that goes on past the

@@ -1850,8 +1850,9 @@ impl Run<'_> {
     /// Read the working plane at its size after a pyramid that read codes and
     /// no QR Code among them, where the plane shows, beside them, the finder
     /// patterns of a QR Code or the bars of a linear one, too fine for the
-    /// copy that read the others ([`crate::beside`]). It is read for what was
-    /// seen alone; a page that shows neither ends on the copy, as it did.
+    /// copy that read the others ([`crate::beside`]). One of them is enough to
+    /// read the plane for everything: what shows does not tell what else
+    /// stands there. A page that shows neither ends on the copy, as it did.
     ///
     /// Like the look around the QR Codes ([`Run::look_around`]) it adds codes
     /// and takes none away, and what the rescue reads stays the walk's own.
@@ -1885,24 +1886,19 @@ impl Run<'_> {
             point.x *= across;
             point.y *= down;
         }
-        let qr = reads
-            .qr_family
-            .filter(|_| crate::beside::shows_a_qr_code(luma, &places, copies));
         // the bars of a code read at a place no reader measured would be
         // taken for another's; a retail mode may have had them read already
         let bars = every && stages.iter().all(|stage| stage.stage != "direct");
-        let linear = reads
-            .non_qr
-            .filter(|_| bars && crate::beside::shows_bars(luma, &places, copies));
-        let formats = match (qr, linear) {
-            (Some(_), Some(_)) => reads.every,
-            (Some(one), None) | (None, Some(one)) => one,
-            (None, None) => return Ok(()),
-        };
+        let shows = reads.qr_family.is_some()
+            && crate::beside::shows_a_qr_code(luma, &places, copies)
+            || bars && reads.non_qr.is_some() && crate::beside::shows_bars(luma, &places, copies);
+        if !shows {
+            return Ok(());
+        }
         let before = self.store.clone();
         let candidates = self.rescue_candidates.len();
         let full = vec![Attempt::plain(|| luma.clone())];
-        self.stage("direct", full, formats, stages)?;
+        self.stage("direct", full, reads.every, stages)?;
         self.rescue_candidates.truncate(candidates);
         if !self.store.publishes_all_of(&before) {
             self.store = before;
@@ -4852,7 +4848,7 @@ mod ladder_mutant_kills {
             let merged = run.published(&page).merged;
             merged.into_iter().map(|d| d.text).collect()
         };
-        // in time, the finder patterns are seen and the QR family alone read
+        // in time, the finder patterns are seen and the plane read
         let (mut run, mut stages) = read_before(false);
         run.read_beside(&page, &reads, &config, &mut stages)
             .unwrap();

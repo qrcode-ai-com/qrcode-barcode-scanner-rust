@@ -22,12 +22,11 @@ QR-calibrated deep rungs) and S5 restrict to the QR family — paying the
 1D/PDF417/DataMatrix detectors on 17 recovery rungs would starve the
 budget for nothing. After an S1 that read codes and no QR Code among them, S2
 runs in `full` and `fast` where the working plane shows something finer beside
-them, and reads only the families it shows (07-pipeline.md property 2). The look around the
-QR Codes already read is for the QR family alone: the pass before it has read
-the other symbologies there. The small copy is read for the QR family alone
-too: a linear number that only so small a copy gives is too often wrong. The
-`formats` option narrows every stage to the symbologies a host names
-(§ Formats).
+them (07-pipeline.md property 2). The look around the QR Codes already read is
+for the QR family alone: the pass before it has read the other symbologies
+there. The small copy is read for the QR family alone too: a linear number
+that only so small a copy gives is too often wrong. The `formats` option
+narrows every stage to the symbologies a host names (§ Formats).
 
 ¹ S5 runs on EVERY profile whenever a rescue candidate was collected, the
 ladder came up empty and budget remains — `fast` collects candidates from

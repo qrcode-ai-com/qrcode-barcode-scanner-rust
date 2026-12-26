@@ -108,11 +108,11 @@
             "points": [
               {
                 "x": 125.0,
-                "y": 676.5625
+                "y": 700.5
               },
               {
-                "x": 1045.3125,
-                "y": 676.5625
+                "x": 1045.0,
+                "y": 700.5
               }
             ],
             "reader": "rxing"
@@ -234,7 +234,7 @@
         "stage": "direct",
         "transforms_tried": 1,
         "ms": 23.5275,
-        "detections_found": 2
+        "detections_found": 3
       }
     ],
     "engine_panics": 0,

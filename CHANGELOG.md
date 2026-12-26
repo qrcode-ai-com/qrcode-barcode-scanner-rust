@@ -193,14 +193,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   for the copy, went unreported. The scan now looks at the full picture
   first, without reading it: when it sees the corner patterns of a QR Code
   or the bars of a barcode beside the codes it has, it reads the full
-  picture for them, in the `fast` and `full` profiles, within the time
-  limit. `frame` does not change: a camera has its next picture for a second
-  look. A picture that holds one code stops as early as before, unless
-  something else in it looks like fine bars: the crimped end of a tube, the
-  binding of a notebook. The trace shows a `direct` stage after `pyramid`
-  when the full picture was read. Some neighbors are still left out: a small
-  Data Matrix, Aztec or PDF417, and a barcode under about 40 pixels high
-  (spec/07, property 2).
+  picture once, for every kind of code, in the `fast` and `full` profiles,
+  within the time limit. `frame` does not change: a camera has its next
+  picture for a second look. A picture that holds one code stops as early as
+  before, unless something else in it looks like fine bars: the crimped end of
+  a tube, the binding of a notebook. The trace shows a `direct` stage after
+  `pyramid` when the full picture was read. Some neighbors are still left out
+  when nothing else shows beside the codes read: a small Data Matrix, Aztec or
+  PDF417, some QR Codes of modules under two pixels wide, and a barcode under
+  about 40 pixels high (spec/07, property 2).
 
 ## 0.15.0 — 2026-12-26
 

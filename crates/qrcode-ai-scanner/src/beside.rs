@@ -13,7 +13,9 @@
 //!   to the next.
 //!
 //! One row in five and one line in eight are looked at, so the question
-//! costs a small part of the read it can save.
+//! costs a small part of the read it can save. Either drawing has the plane
+//! read for every symbology: a neighbor these lines miss, a QR Code of
+//! modules under two pixels among them, can stand beside one they meet.
 
 use crate::input::LumaImage;
 use crate::report::Point;

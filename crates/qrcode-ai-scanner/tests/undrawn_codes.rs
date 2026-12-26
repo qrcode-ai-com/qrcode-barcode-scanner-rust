@@ -67,6 +67,26 @@ impl Page {
         self
     }
 
+    /// The QR Code of `text`, `module` pixels a module, its corner at `left`
+    /// and `top`: each row of its modules drawn as bars are.
+    fn draw_qr(self, text: &str, module: f64, (left, top): (f64, f64)) -> Self {
+        let code = qrcode::QrCode::new(text).unwrap();
+        let side = code.width();
+        let rows = code.to_colors();
+        rows.chunks(side).enumerate().fold(self, |page, (y, row)| {
+            let modules: String = row.iter().map(|module| module.select('1', '0')).collect();
+            let middle = (count(side) / 2.0, count(y) + 0.5);
+            let drawn = Drawn {
+                module,
+                tall: module,
+                degrees: 0.0,
+                at: (left + middle.0 * module, top + middle.1 * module),
+                grown: 0.0,
+            };
+            page.draw(&modules, drawn)
+        })
+    }
+
     /// A three-tap blur, `times` over, along and across.
     fn blurred(mut self, times: u32) -> Self {
         let (w, h) = (self.width as usize, self.height as usize);
@@ -329,6 +349,45 @@ fn a_part_of_a_turned_itf_is_not_published_beside_the_whole_or_alone() {
     ] {
         assert_eq!(turned_itf(digits, module, tall, degrees), []);
     }
+}
+
+#[test]
+fn what_stands_beside_a_barcode_is_read_together() {
+    // the EAN-13 is read on the small copy. At full size the bars of the ITF
+    // show, and the QR Code does not: its modules are under two pixels wide.
+    // Read without it, the page gave `00635660` too, the first digits of the
+    // ITF, and no QR Code
+    let (number, modules) = ean13("590123412345");
+    let (digits, url) = ("0063566041", "https://qrcode-ai.com/en-US/label/0004915");
+    let large = Drawn {
+        module: 2.25,
+        tall: 60.0,
+        degrees: 0.0,
+        at: (440.0, 290.0),
+        grown: 0.0,
+    };
+    let small = Drawn {
+        module: 2.0,
+        tall: 50.0,
+        degrees: 94.0,
+        at: (640.0, 200.0),
+        grown: 0.0,
+    };
+    let mut read = Page::blank(720, 400)
+        .draw(&modules, large)
+        .draw(&itf(digits), small)
+        .draw_qr(url, 1.8, (114.0, 201.0))
+        .blurred(1)
+        .read();
+    read.sort_by(|a, b| a.1.cmp(&b.1));
+    assert_eq!(
+        read,
+        [
+            (Symbology::Itf, digits.to_owned()),
+            (Symbology::Ean13, number),
+            (Symbology::QrCode, url.to_owned()),
+        ]
+    );
 }
 
 /// An EAN-13 of 50 pixels, its bars `grown`.
