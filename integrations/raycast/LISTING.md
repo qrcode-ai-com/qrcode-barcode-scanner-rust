@@ -10,8 +10,8 @@ owner's steps. Nothing here is submitted.
 
 `scripts/stage-store.py` writes it from a commit of this repository. It takes the files
 the Store ships (`package.json`, `package-lock.json`, `tsconfig.json`, `eslint.config.js`,
-`.prettierrc`, `.gitignore`, `CHANGELOG.md`, `LICENSE`, `src/`, `assets/`, and `metadata/` once
-the screenshots exist), puts [STORE.md](STORE.md) in place of the README, sets the author and
+`.prettierrc`, `.gitignore`, `CHANGELOG.md`, `LICENSE`, `src/`, `assets/` and the three pictures
+of `metadata/`), puts [STORE.md](STORE.md) in place of the README, sets the author and
 drops the `test` script, which needs files that stay here. It refuses any file it does not
 classify, and it checks the result against the Store rules it can check offline.
 
@@ -136,6 +136,11 @@ written, the Description is the place.
 
    Window Capture writes 2000 × 1250 PNG files into `integrations/raycast/metadata/`. Commit them
    there in a pull request of this repository, whose CI runs Raycast's own checker on them.
+
+   Pictures 1 to 3 were taken on 26 December 2026 in Raycast 2.18.1, with the scanner 0.15.0. They
+   were taken with the screen capture of macOS on a plain gradient, at the size Window Capture
+   writes: Window Capture asks for the right to record the screen, which was not given. Take them
+   again when the window changes.
 4. **Distribution build.** Run `npm run build` in `integrations/raycast` and open the extension
    in Raycast once more, as the checklist asks.
 5. **Fork and branch.** Fork raycast/extensions on GitHub and clone the fork. Then, from this
