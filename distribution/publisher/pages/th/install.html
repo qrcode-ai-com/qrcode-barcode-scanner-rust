@@ -19,12 +19,12 @@
 <p>ไฟล์บีบอัดของแต่ละระบบพร้อมค่าตรวจสอบอยู่ใน<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">หน้ารุ่นที่เผยแพร่</a> (ภาษาอังกฤษ) ส่วน <a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a> (ภาษาอังกฤษ) แสดงเวอร์ชันที่มีอยู่ตอนนี้ในคลังแพ็กเกจบางแห่งข้างต้น คู่มือภาษาไทยสองฉบับอธิบายตัวเลือกต่าง ๆ ได้แก่ <a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/cli">อ่านคิวอาร์โค้ดจากบรรทัดคำสั่ง</a> และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/cli">อ่านบาร์โค้ดจากบรรทัดคำสั่ง</a></p>
 
 <h3 id="first-scan">ทดสอบการติดตั้งด้วยรูปตัวอย่าง</h3>
-<p>รูปที่ดาวน์โหลดเป็นกล่องพัสดุที่มีโค้ดสองโค้ดบนฉลาก ส่วนท้ายของคำสั่งใช้ <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> เพื่อแสดงเฉพาะชนิดและข้อความของแต่ละโค้ด</p>
+<p>รูปที่ดาวน์โหลดเป็นกล่องพัสดุที่มีโค้ดสองโค้ดบนฉลาก เมื่อใช้ <code>--plain</code> คำสั่งจะแสดงหนึ่งบรรทัดต่อหนึ่งโค้ด โดยมีชนิดและข้อความของโค้ดนั้น <code>qrscan</code> รุ่นเก่าไม่รู้จัก <code>--plain</code> ถ้าไม่ใส่ตัวเลือกนี้ คำสั่งจะแสดงรายงาน JSON</p>
 <pre tabindex="0" aria-label="คำสั่งที่สแกนรูปกล่องพัสดุ และผลลัพธ์"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -79,8 +79,8 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 
 <h2 id="try">ลองก่อนติดตั้ง</h2>
 <ul>
-<li>ในเบราว์เซอร์: <a {{demo}}>เดโมของตัวอ่านโค้ด</a>{{demo.note}} และซอร์สโค้ดของเดโมที่เปิดดูได้ใน <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a> (ภาษาอังกฤษ)</li>
-<li>ในโน้ตบุ๊ก: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>, <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> หรือ <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a> (ภาษาอังกฤษ)</li>
+<li>ในเบราว์เซอร์: <a {{demo}}>เดโมของตัวอ่านโค้ด</a>{{demo.note}} และซอร์สโค้ดของเดโมที่เปิดดูได้ใน <a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a> (ภาษาอังกฤษ)</li>
+<li>ในโน้ตบุ๊ก: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google Colab</a>, <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> หรือ <a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a> (ภาษาอังกฤษ)</li>
 <li>บนหน้าเว็บที่พร้อมใช้: <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (ภาษาอังกฤษ) หรือ <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=th" hreflang="th">Streamlit</a></li>
 </ul>
 <p>หากต้องการโค้ดสำหรับทดสอบ ให้<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-QR-Code">สร้าง QR Code</a> หรือ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94">สร้างบาร์โค้ด</a> เก็บข้อความที่พิมพ์ไว้ แล้วเทียบกับผลการสแกน สำหรับโค้ดที่พิมพ์แล้ว มีแอปฟรี<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app">สำหรับคิวอาร์โค้ด</a>และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app">สำหรับบาร์โค้ด</a>ทั้งบน iPhone และ Android คู่มืออื่น ๆ แสดงวิธีใช้ตัวสแกนในเครื่องมือของคุณ ทั้งสำหรับ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations">คิวอาร์โค้ด</a>และ<a href="https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations">บาร์โค้ด</a></p>

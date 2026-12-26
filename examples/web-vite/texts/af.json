@@ -243,7 +243,7 @@
       },
       {
         "question": "Mag ek die skandeerder in 'n kommersiële produk gebruik?",
-        "answer": "Ja. Die skandeerder is oopbron. Die npm-pakket op hierdie bladsy het die MIT- en Apache-2.0-lisensies, en albei laat kommersiële gebruik toe as jy die lisensietekste behou."
+        "answer": "Ja. Die skandeerder is oopbron. Die npm-pakket op hierdie bladsy het die MIT-, Apache-2.0- en ISC-lisensies, en al drie laat kommersiële gebruik toe as jy die lisensietekste behou."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Die naam, die weergawe en die SHA-256 kom uit die geïnstalleerde pakket. Die weergawe van die enjin word gegee deur die module wat op hierdie bladsy loop."
   },
   "footer": {
-    "license": "Die enjin van die skandeerder, die npm-pakket `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, het die MIT- en Apache-2.0-lisensies. Die [MIT-lisensie](license_mit), die [Apache 2.0-lisensie](license_apache) en die [GS1-kennisgewing](license_notice) staan in Engels by die bladsy.",
+    "license": "Die enjin van die skandeerder, die npm-pakket `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, het die MIT-, Apache-2.0- en ISC-lisensies. Die [MIT-lisensie](license_mit), die [Apache 2.0-lisensie](license_apache) en die [GS1-kennisgewing](license_notice) staan in Engels by die bladsy.",
     "makers": "QR Code & Barcode Scanner is 'n oopbronprojek wat Thibaut Mélen en Nicolas Cella van SuperNovae Studio vir [QR Code AI](home) gebou het.",
     "marks": "Die name van programmeertale en produkte behoort aan hul eienaars en beteken nie dat hulle hierdie bladsy ondersteun nie.",
     "languages": "Hierdie bladsy in ander tale"

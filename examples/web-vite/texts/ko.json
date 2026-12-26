@@ -243,7 +243,7 @@
       },
       {
         "question": "상업용 제품에 스캐너를 써도 되나요?",
-        "answer": "네. 스캐너는 오픈소스입니다. 이 페이지의 npm 패키지는 MIT 및 Apache-2.0 라이선스이며, 라이선스 고지를 유지하면 둘 다 상업적 이용을 허용합니다."
+        "answer": "네. 스캐너는 오픈소스입니다. 이 페이지의 npm 패키지는 MIT, Apache-2.0 및 ISC 라이선스이며, 라이선스 고지를 유지하면 셋 다 상업적 이용을 허용합니다."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "이름, 버전, SHA-256은 설치된 패키지에서 가져옵니다. 엔진 버전은 이 페이지에서 실행 중인 모듈에서 가져옵니다."
   },
   "footer": {
-    "license": "스캐너 엔진인 npm 패키지 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`은 MIT 및 Apache-2.0 라이선스입니다. [MIT 라이선스](license_mit), [Apache 라이선스 2.0](license_apache), [GS1 고지](license_notice)를 이 페이지와 함께 영어로 제공합니다.",
+    "license": "스캐너 엔진인 npm 패키지 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`은 MIT, Apache-2.0 및 ISC 라이선스입니다. [MIT 라이선스](license_mit), [Apache 라이선스 2.0](license_apache), [GS1 고지](license_notice)를 이 페이지와 함께 영어로 제공합니다.",
     "makers": "QR Code & Barcode Scanner는 오픈소스이며, SuperNovae Studio의 Thibaut Mélen과 Nicolas Cella가 [QR Code AI](home)를 위해 만들었습니다.",
     "marks": "프로그래밍 언어와 제품 이름은 각 소유자의 것이며, 소유자가 이 페이지를 보증한다는 뜻이 아닙니다.",
     "languages": "다른 언어로 보기"

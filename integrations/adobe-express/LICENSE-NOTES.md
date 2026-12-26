@@ -1,7 +1,7 @@
 # License notes for the add-on for Adobe Express
 
 The source in this folder is under the MIT License. The package built from it also holds the
-scanner engine, under `MIT AND Apache-2.0`. This note lists each part.
+scanner engine, under `MIT AND Apache-2.0 AND ISC`. This note lists each part.
 
 ## The source in this folder
 
@@ -20,21 +20,21 @@ from these parts. Its `NOTICE.md` lists them again inside the package.
 | Files in the package | What they are | Version | License |
 | --- | --- | --- | --- |
 | `manifest.json`, `index.html`, `index.js`, `clipboard.js`, `dom.js`, `i18n.js`, `image.js`, `messages.js`, `regions.js`, `regions-data.js`, `results.js`, `scanner.js`, `panel-palm.png`, `styles.css` | the add-on's panel, copied from `src/` | 0.1.11 | MIT, in `LICENSE-MIT.txt` |
-| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.11, engine 0.14.2 | MIT for the worker code; `MIT AND Apache-2.0` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
-| `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.14.2 | |
+| `scanner-worker.js` | the add-on's worker code, from `src/worker.js`, with the scanner engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` inlined by [integrations/wasm-inline](../wasm-inline/) | 0.1.11, engine 0.15.0 | MIT for the worker code; `MIT AND Apache-2.0 AND ISC` for the engine, Apache-2.0 covering its GS1 Barcode Syntax Dictionary material and the code derived from rxing |
+| `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE`, `THIRD-PARTY.md` | the engine package's own license and notice files, copied byte for byte | 0.15.0 | |
 | `LICENSE-MIT.txt`, `NOTICE.md` | the MIT License of the add-on's code, and the list of parts with the engine's source revision | 0.1.11 | |
 
-The package as a whole is distributed under `MIT AND Apache-2.0`: the add-on's code and the
+The package as a whole is distributed under `MIT AND Apache-2.0 AND ISC`: the add-on's code and the
 engine's project-authored source are MIT, and Apache-2.0 covers the GS1 Barcode Syntax Dictionary
-the engine 0.14.2 holds, the tables and checks generated or rewritten from it, and its reader parts
+the engine 0.15.0 holds, the tables and checks generated or rewritten from it, and its reader parts
 derived from rxing. Its search for the grids of QR codes derives from
 rqrr and quirc, whose MIT and ISC notices are in `THIRD-PARTY.md`. Version 0.1.2, prepared with the MIT engine 0.12.3, version 0.1.1, prepared with
 the MIT engine 0.12.0, and version 0.1.0, prepared with the engine 0.11.0 under
 AGPL-3.0-or-later, were never submitted.
 
 The engine module inside `scanner-worker.js` is the one of the published npm package, byte for byte:
-SHA-256 `a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a`, built from revision
-`d835ee1999b4aa9395fb40041c5c0133eb40403d` (tag `v0.14.2`) of this repository. Only its loader changes, so that it
+SHA-256 `6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d`, built from revision
+`a807a04f8dd7b46db7147f2306fa51e2ee81ce3a` (tag `v0.15.0`) of this repository. Only its loader changes, so that it
 takes the module from the file instead of fetching it. The engine's source is that
 revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>, named in `NOTICE.md`.
 
@@ -44,13 +44,13 @@ The panel imports the Adobe Express add-on SDK from `https://express.adobe.com/s
 when it runs, as Adobe's documentation shows. The SDK is Adobe's, served by Adobe, and no copy of
 it is in this folder or in the package. The panel only imports code from this SDK and its own files. Links open on request.
 
-So the package combines no code under another vendor's license, and `MIT AND Apache-2.0` applies
+So the package combines no code under another vendor's license, and `MIT AND Apache-2.0 AND ISC` applies
 to it as it is. Adobe's developer terms, which the owner accepts in the Adobe Express distribution flow,
 govern the listing and the use of the SDK; they are not a license of the package.
 
 ## If the engine's license changes
 
-`scripts/build.mjs` refuses an engine that is not `MIT AND Apache-2.0` or does not ship its MIT text, its Apache-2.0 text and its NOTICE, so a future
+`scripts/build.mjs` refuses an engine that is not `MIT AND Apache-2.0 AND ISC` or does not ship its MIT text, its Apache-2.0 text and its NOTICE, so a future
 engine under other terms needs `notice()`, the footer of `src/index.html` and this file reviewed
 before it can be built.
 

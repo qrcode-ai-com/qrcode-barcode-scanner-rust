@@ -243,7 +243,7 @@
       },
       {
         "question": "هل يمكنني استخدام الماسح في منتج تجاري؟",
-        "answer": "نعم. الماسح مفتوح المصدر. حزمة npm في هذه الصفحة مرخّصة برخصتَي MIT وApache-2.0، وكلتاهما تسمح بالاستخدام التجاري ما دمت تحتفظ بإشعارات الترخيص."
+        "answer": "نعم. الماسح مفتوح المصدر. حزمة npm في هذه الصفحة مرخّصة بالرخص MIT وApache-2.0 وISC، وكلها تسمح بالاستخدام التجاري ما دمت تحتفظ بإشعارات الترخيص."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "الاسم والإصدار وقيمة SHA-256 من الحزمة المثبّتة. أما إصدار المحرك فمن الوحدة التي تعمل في هذه الصفحة."
   },
   "footer": {
-    "license": "محرك الماسح هو حزمة npm \u200f`@qrcode-ai-com/qrcode-barcode-scanner-wasm`، وهي مرخّصة برخصتَي MIT وApache-2.0. ترافق هذه الصفحةَ [رخصة MIT](license_mit) و[رخصة Apache 2.0](license_apache) و[إشعار GS1](license_notice) بالإنجليزية.",
+    "license": "محرك الماسح هو حزمة npm \u200f`@qrcode-ai-com/qrcode-barcode-scanner-wasm`، وهي مرخّصة بالرخص MIT وApache-2.0 وISC. ترافق هذه الصفحةَ [رخصة MIT](license_mit) و[رخصة Apache 2.0](license_apache) و[إشعار GS1](license_notice) بالإنجليزية.",
     "makers": "\u200fQR Code & Barcode Scanner مفتوح المصدر، وقد أنشأه Thibaut Mélen وNicolas Cella من SuperNovae Studio لأجل [QR Code AI](home).",
     "marks": "أسماء لغات البرمجة والمنتجات ملك لأصحابها، ولا تعني أنهم يدعمون هذه الصفحة.",
     "languages": "هذه الصفحة بلغات أخرى"

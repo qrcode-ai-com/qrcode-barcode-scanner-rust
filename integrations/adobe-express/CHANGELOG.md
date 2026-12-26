@@ -19,7 +19,7 @@ Prepared while Adobe reviews 0.1.10, not submitted.
   generators, the two lists of guides and the home page: nine pages for each of the 48 regions.
 - The words of the panel were read again in its 42 translations: one word for the scanner in each
   language, and the last line says in every language that no scan history is kept.
-- Bundles the scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+- Bundles the scanner engine 0.15.0. A picture or a page with several QR codes gives more of them, and fewer barcodes that are not there are listed. A crafted picture can no longer hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 
 ## 0.1.10
 

@@ -243,7 +243,7 @@
       },
       {
         "question": "Ali lahko bralnik uporabim v komercialnem izdelku?",
-        "answer": "Da. Bralnik je odprtokoden. Paket npm na tej strani ima licenci MIT in Apache-2.0, obe pa dovoljujeta komercialno uporabo, če ohranite besedili licenc."
+        "answer": "Da. Bralnik je odprtokoden. Paket npm na tej strani ima licence MIT, Apache-2.0 in ISC, vse tri pa dovoljujejo komercialno uporabo, če ohranite besedila licenc."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Ime, različica in SHA-256 so iz nameščenega paketa. Različico pogona sporoči modul, ki deluje na tej strani."
   },
   "footer": {
-    "license": "Pogon bralnika, paket npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ima licenci MIT in Apache-2.0. [Licenca MIT](license_mit), [licenca Apache 2.0](license_apache) in [obvestilo GS1](license_notice) so strani priloženi v angleščini.",
+    "license": "Pogon bralnika, paket npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ima licence MIT, Apache-2.0 in ISC. [Licenca MIT](license_mit), [licenca Apache 2.0](license_apache) in [obvestilo GS1](license_notice) so strani priloženi v angleščini.",
     "makers": "QR Code & Barcode Scanner je odprtokoden projekt, ki sta ga za [QR Code AI](home) ustvarila Thibaut Mélen in Nicolas Cella, SuperNovae Studio.",
     "marks": "Imena programskih jezikov in izdelkov pripadajo njihovim lastnikom in ne pomenijo, da podpirajo to stran.",
     "languages": "Ta stran v drugih jezikih"

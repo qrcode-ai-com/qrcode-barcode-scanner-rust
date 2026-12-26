@@ -32,13 +32,14 @@ parancssorból</a> és <a href="https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%
 parancssorból</a>.</p>
 
 <h3 id="first-scan">Próbálja ki a telepítést egy mintaképen</h3>
-<p>A letöltött kép egy csomagot ábrázol, két kóddal a címkéjén. A parancs vége a <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> segítségével
-csak a kódok formátumát és szövegét tartja meg.</p>
+<p>A letöltött kép egy csomagot ábrázol, két kóddal a címkéjén. A <code>--plain</code> kapcsolóval a parancs
+kódonként egy sort ír ki, a kód formátumával és szövegével. A <code>qrscan</code> régebbi verziója nem ismeri a
+<code>--plain</code> kapcsolót: nélküle a parancs a JSON-jelentést írja ki.</p>
 <pre tabindex="0" aria-label="A csomag képét beolvasó parancsok és az eredményük"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -121,13 +122,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Próbálja ki telepítés előtt</h2>
 <ul>
 <li>A böngészőben: <a {{demo}}>az olvasómotor demója</a>{{demo.note}}, a forráskódja pedig megnyitva a
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitzen</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitzen</a>
 (angolul)</li>
 <li>Notebookban:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> vagy
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (angolul)</li>
 <li>Kész oldalon:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (angolul)

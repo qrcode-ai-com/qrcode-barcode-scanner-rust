@@ -43,20 +43,20 @@
 தேயிலை உள்ள இந்தப் பார்சலின் லேபிளில் ஒரு QR குறியீடும் ஒரு பார்கோடும் உள்ளன. macOS அல்லது Linux கணினியில் Homebrew மூலம் `qrscan` கட்டளையை நிறுவுங்கள் ([Windows மற்றும் பிற கணினிகள்](#கட்டளை-வரி)), பிறகு படத்தைப் படியுங்கள்:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ta/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 ஒரே ஸ்கேனில் இரண்டு குறியீடுகளும் கிடைக்கும்: QR குறியீட்டின் இணைப்பும் பார்கோடின் பொருள் குறியீடும்.
 
 ```text
-["qr_code","https://qrcode-ai.com/ta-IN"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/ta-IN
+code128	STOCK-4827
 ```
 
-இங்கே [`jq`](https://jqlang.org) அறிக்கையிலிருந்து இரண்டு புலங்களைத் தேர்ந்தெடுக்கிறது. அது இல்லாமல் `qrscan parcel.jpg` முழு அறிக்கையையும் JSON வடிவில் எழுதும், படத்தில் ஒவ்வொரு குறியீடும் எங்கே உள்ளது என்பதும் அதில் இருக்கும். `qrscan parcel.jpg --pretty` எளிதில் படிக்கக்கூடிய சுருக்கத்தைக் காட்டும்.
+இங்கே `--plain` ஒவ்வொரு குறியீட்டுக்கும் ஒரு வரியை எழுதும், அதன் வடிவமும் உரையும் அதில் இருக்கும். `--plain` இல்லாமல் `qrscan parcel.jpg` முழு அறிக்கையையும் JSON வடிவில் எழுதும், படத்தில் ஒவ்வொரு குறியீடும் எங்கே உள்ளது என்பதும் அதில் இருக்கும். `qrscan parcel.jpg --pretty` எளிதில் படிக்கக்கூடிய சுருக்கத்தைக் காட்டும்.
 
 எதையும் நிறுவாமல் முயன்று பார்க்க வேண்டுமா? இந்த [செயல்விளக்கப் பக்கம்](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ta/) அதே இயந்திரத்தைக் கொண்டு உங்கள் படங்களை உலாவியிலேயே படிக்கும்.
 
@@ -92,14 +92,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ta/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 எட்டு [மாதிரிப் படங்களும்](../assets/scenes/README.md) ஒவ்வொரு குறியீட்டின் சரியான உரையும் களஞ்சியத்தில் உள்ளன (ஆங்கிலத்தில்).
 
 ## நிறுவுதல்
 
-எல்லாத் தொகுப்புகளும் ஒரே இயந்திரத்தைப் பயன்படுத்துகின்றன, அறிக்கையின் அமைப்பும் எங்கும் ஒன்றே. வெளியிடப்பட்ட பதிப்பு 0.14.2. தொகுப்புப் பக்கங்களும் நீட்டிப்புக் கடைகளும் பெரும்பாலும் ஆங்கிலத்தில் உள்ளன.
+எல்லாத் தொகுப்புகளும் ஒரே இயந்திரத்தைப் பயன்படுத்துகின்றன, அறிக்கையின் அமைப்பும் எங்கும் ஒன்றே. வெளியிடப்பட்ட பதிப்பு 0.15.0. தொகுப்புப் பக்கங்களும் நீட்டிப்புக் கடைகளும் பெரும்பாலும் ஆங்கிலத்தில் உள்ளன.
 
 ### கட்டளை வரி
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | தளம் | நிறுவுதல் |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin மொழியில்<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, Kotlin மொழியில்<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS, macOS, Swift மொழியில்<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C#, .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

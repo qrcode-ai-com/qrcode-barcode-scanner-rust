@@ -15,7 +15,7 @@ schema = "qrscan-release-pins/1"
 
 # The public engine release that the engine mentions and the pinned values follow.
 [engine]
-manifest = "v0.14.2.json"
+manifest = "v0.15.0.json"
 
 # ------------------------------------------------------------------ whole files that never move
 
@@ -428,6 +428,16 @@ paths = [".github/workflows/destination-acceptance.yml"]
 match = 'IMAGE_ENGINE: '
 
 [[line]]
+held = "the Wasmer package, published by the owner after the release: moved once its registry serves it"
+paths = ["README.md", "distribution/README.md", "docs/guides/choosing-a-surface.mdx"]
+match = '^\| \[Wasmer registry\]|wasmer run --volume .* qrcode-ai-com/qrcode-barcode-scanner@'
+
+[[line]]
+held = "the Termux User Repository, whose maintainers merge each version"
+paths = ["distribution/README.md"]
+match = '\[merged: \S+ in TUR\]'
+
+[[line]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
 paths = ["distribution/README.md"]
 match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
@@ -435,7 +445,7 @@ match = 'the \[HTTP service\]\(http/README\.md\) runs the engine'
 [[line]]
 held = "the Wasmer package, built from the source of tag v0.14.2 and published by the owner: moved when a later source is packaged"
 paths = ["distribution/README.md"]
-match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native'
+match = '^WASI \(`wasm32-wasip1`\) from the source of tag|^Wasmer on the shared truth set beside the native|^on every image\. Like that source, it is licensed .* Version \S+ is on the$'
 
 [[line]]
 held = "the PHP package on Packagist, with its own versions"

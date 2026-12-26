@@ -21,9 +21,9 @@ from one commit of this repository (scripts/satellite_stage.py says how), with:
 
 The image of .github/workflows/http-service.yml is built from this staged tree, so the image that
 CI judges and the one a host builds come from the same files. Before writing, the stage checks the
-service: one version in package.json, server.mjs and the Dockerfile label; the engine 0.14.2 pinned
+service: one version in package.json, server.mjs and the Dockerfile label; the engine 0.15.0 pinned
 with its six native packages and their sha512 in package-lock.json; a base image pinned by digest;
-the engine's notices byte-equal to tag v0.14.2; the MIT LICENSE equal to this repository's. Exit 0
+the engine's notices byte-equal to tag v0.15.0; the MIT LICENSE equal to this repository's. Exit 0
 when the step passes, 1 when it fails, 2 for usage. Stdlib only.
 """
 import hashlib
@@ -35,17 +35,17 @@ from satellite_stage import ROOT, Refused, Satellite
 
 PACKAGE = "distribution/http"
 FIXTURE = "fixtures/symbology/mixed-code128-qr.png"
-ENGINE = "0.14.2"
+ENGINE = "0.15.0"
 ENGINE_PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner"
 NATIVES = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "linux-x64-musl", "win32-x64-msvc")
 BASE = "cgr.dev/chainguard/node:latest@sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52"
 # THIRD-PARTY.md and LICENSE-APACHE-2.0 are crates/qrcode-ai-scanner/<name>, and NOTICE is the GS1
-# notice crates/qrcode-ai-gs1/NOTICE, at tag v0.14.2 (commit d835ee1), the engine the image runs.
+# notice crates/qrcode-ai-gs1/NOTICE, at tag v0.15.0 (commit a807a04), the engine the image runs.
 # The three files are byte-equal to their copies at tag v0.14.0.
 NOTICES = {
-    "licenses/engine-0.14.2/THIRD-PARTY.md": "3dd42116f8a5a1e746195620a217227bca541cd14037a4d2e1a0f1f74aba925c",
-    "licenses/engine-0.14.2/LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
-    "licenses/engine-0.14.2/NOTICE": "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222",
+    "licenses/engine-0.15.0/THIRD-PARTY.md": "800a43d7ad5ee1dda60375078c719198069477e4f276b4b389f3418d614b4050",
+    "licenses/engine-0.15.0/LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
+    "licenses/engine-0.15.0/NOTICE": "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222",
 }
 
 

@@ -38,7 +38,7 @@ To make a code whose text you know, open https://qrcode-ai.com/en-US/qr-code-gen
 
 The guides show the command step by step: https://qrcode-ai.com/en-US/qr-code-scanner/cli and https://qrcode-ai.com/en-US/barcode-scanner/cli
 
-Open source from QR Code AI, licensed MIT AND Apache-2.0: https://qrcode-ai.com/en-US
+Open source from QR Code AI, licensed MIT AND Apache-2.0 AND ISC: https://qrcode-ai.com/en-US
 ```
 
 ### Features

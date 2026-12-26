@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the MCP Bundle (.mcpb) of the published MCP server 0.4.2, the same bytes on every host.
+"""Build the MCP Bundle (.mcpb) of the published MCP server 0.4.3, the same bytes on every host.
 
   build-mcpb-bundle.py build --out DIR [--revision REV] [--cache DIR]
   build-mcpb-bundle.py verify FILE [--revision REV] [--cache DIR]
@@ -8,8 +8,8 @@
 
 An MCP Bundle is a ZIP archive with a manifest.json at its root, which MCPB hosts such as Claude
 Desktop install in one step (https://github.com/modelcontextprotocol/mcpb). This one runs the
-published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.4.2 with its dependencies, the
-scanner engine 0.14.2 and its six native platform packages included: it installs nothing and
+published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.4.3 with its dependencies, the
+scanner engine 0.15.0 and its six native platform packages included: it installs nothing and
 needs no network. Nothing is compiled.
 
 `build` reads distribution/mcpb at REV (HEAD by default) from git, never from the working tree:
@@ -17,7 +17,7 @@ manifest.json, package.json, package-lock.json and server/launch.mjs. Every npm 
 lock is downloaded from its `resolved` address and must match its `integrity` (SHA-512): npm ci
 would install only the host's native package, the bundle carries all six. Each archive is
 extracted unchanged under node_modules/; a link, a device or a path leaving the package is
-refused. Two notice files of the engine's rxing-derived source come from tag v0.14.2, pinned by
+refused. Two notice files of the engine's rxing-derived source come from tag v0.15.0, pinned by
 SHA-256. The bundle adds icon.png (the QR Code AI logo of the VS Code extension), LICENSE.md,
 SOURCE.md and licenses/LICENSE-MIT (this repository's license at REV, for the bundle's own files).
 
@@ -57,22 +57,22 @@ PACKAGE = "distribution/mcpb"
 SCHEMA = "qrscan-mcpb-build/1"
 NAME = "qrcode-barcode-scanner"
 DISPLAY_NAME = "QR Code & Barcode Scanner"
-VERSION = "0.4.2"
+VERSION = "0.4.3"
 TAG_PREFIX = "refs/tags/mcpb-v"
 BUNDLE = f"{NAME}-{VERSION}.mcpb"
 SUMS = f"{NAME}-mcpb-{VERSION}-SHA256SUMS"
 REGISTRY = "https://registry.npmjs.org/"
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-ADAPTER_INTEGRITY = "sha512-I12BnxjU1lhfBsq0pHnXUXFgffb24ABPySvG77DKv0/t56UriWTTub1ocLqme4dwGH4vzytKC8NRLmhPBftgpA=="
-ADAPTER_COMMIT = "f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7"  # tag agents-v0.4.2
+ADAPTER_INTEGRITY = "sha512-EkQ/6/zOYz74xUSmHV9X/xIEoDEKhEgKGpqd9RhXuNkg046tadPktkF7B3moJ46Z7jmtUXLYMwf91zaDG02v6g=="
+ADAPTER_COMMIT = "e355a548c3c69d17f31fe8c0b27b6a8fa84c6d39"  # tag agents-v0.4.3
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.14.2"
-ENGINE_COMMIT = "d835ee1999b4aa9395fb40041c5c0133eb40403d"  # tag v0.14.2
+ENGINE_VERSION = "0.15.0"
+ENGINE_COMMIT = "a807a04f8dd7b46db7147f2306fa51e2ee81ce3a"  # tag v0.15.0
 NATIVES = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "linux-x64-musl", "win32-x64-msvc")
-APACHE, MIT = "Apache-2.0", "MIT"
+APACHE, MIT, ISC = "Apache-2.0", "MIT", "ISC"
 # The engine from 0.13.0 holds the GS1 Barcode Syntax Dictionary (Apache-2.0): each of its packages carries
 # the MIT LICENSE, LICENSE-APACHE-2.0 and the GS1 NOTICE.
-ENGINE_LICENSE = f"{MIT} AND {APACHE}"
+ENGINE_LICENSE = f"{MIT} AND {APACHE} AND {ISC}"
 # Every package the bundle holds: (version, license). The lock may hold no other.
 LOCKED = {
     ADAPTER: (VERSION, MIT),
@@ -92,11 +92,11 @@ SERVER_CONFIG = {
 }
 TOOLS = ("scan_image", "scan_file")
 PLATFORMS = ["darwin", "win32", "linux"]
-# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.14.2.
+# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.15.0.
 RAW = f"https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/{ENGINE_COMMIT}/"
 NOTICES = (
     (f"licenses/engine-{ENGINE_VERSION}/THIRD-PARTY.md", RAW + "crates/qrcode-ai-scanner/THIRD-PARTY.md",
-     "sha256-3dd42116f8a5a1e746195620a217227bca541cd14037a4d2e1a0f1f74aba925c"),
+     "sha256-800a43d7ad5ee1dda60375078c719198069477e4f276b4b389f3418d614b4050"),
     (f"licenses/engine-{ENGINE_VERSION}/LICENSE-APACHE-2.0", RAW + "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
      "sha256-865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087"),
 )
@@ -362,13 +362,13 @@ The bundle's own files, `manifest.json`, `package.json`, `package-lock.json`, `s
 logo; no license of this bundle grants a trademark right.
 
 The MCP server {VERSION} is licensed MIT. The scanner engine {ENGINE_VERSION} is licensed
-`{ENGINE_LICENSE}`: it holds the GS1 Barcode Syntax Dictionary, licensed Apache-2.0, and each of its
-packages carries its MIT `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`, listed above. `SOURCE.md`
+`{ENGINE_LICENSE}`: it holds the GS1 Barcode Syntax Dictionary, licensed Apache-2.0, and a QR code
+search derived from quirc, licensed ISC. Each of its packages carries its MIT `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE`, listed above. `SOURCE.md`
 names their source. Earlier archives keep the license they were published with: the engine 0.12
 releases are MIT; the MCP server 0.3.1 and earlier, and the engine 0.11.0 and earlier, remain
 AGPL-3.0-or-later, as does the MCP Bundle 0.3.1 that carried them.
 
-The native scanner builds hold two reader parts derived from rxing 0.9.3, a Rust port of ZXing,
+The native scanner builds hold three reader parts derived from rxing, a Rust port of ZXing,
 which keep their Apache-2.0 notices: `licenses/engine-{ENGINE_VERSION}/THIRD-PARTY.md` describes them
 and `licenses/engine-{ENGINE_VERSION}/LICENSE-APACHE-2.0` is their license. Both files come from tag
 v{ENGINE_VERSION} of the scanner repository. The native builds also link Rust crates under their own licenses;
@@ -525,7 +525,7 @@ def self_test():
     real = inputs_at("HEAD")
     try:
         real_packages = check_lock(real.files, ADAPTER_INTEGRITY)
-        if license_expression(real_packages) != "Apache-2.0 AND MIT":
+        if license_expression(real_packages) != "Apache-2.0 AND ISC AND MIT":
             failures.append(f"the committed lock gives the license {license_expression(real_packages)}")
     except Refused as error:
         failures.append(f"the committed package.json and lock were refused: {error}")

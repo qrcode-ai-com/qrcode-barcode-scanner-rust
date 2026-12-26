@@ -15,7 +15,7 @@
   "hide": "إخفاء التقرير الكامل",
   "tools": "يفتح qrcode-ai.com في المتصفح.",
   "about": "يعالج QR Code AI الصور محليًا داخل هذه اللوحة.",
-  "source": "مفتوح المصدر · MIT AND Apache-2.0",
+  "source": "مفتوح المصدر · MIT AND Apache-2.0 AND ISC",
   "noDocument": "افتح مستندًا أولًا.",
   "noSelection": "أنشئ تحديدًا أو امسح المستند بالكامل.",
   "unsupported": "التنسيق غير مدعوم ({detail}). اختر PNG أو JPEG أو WebP أو GIF.",

@@ -36,13 +36,14 @@ scanner</a>.</p>
 από τη γραμμή εντολών</a>.</p>
 
 <h3 id="first-scan">Δοκιμάστε την εγκατάσταση με μία εικόνα παραδείγματος</h3>
-<p>Η εικόνα που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Το τέλος της εντολής, με το
-<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, κρατά μόνο τη μορφή και το κείμενο κάθε κωδικού.</p>
+<p>Η εικόνα που θα κατεβάσετε δείχνει ένα δέμα με δύο κωδικούς στην ετικέτα. Με το <code>--plain</code> η εντολή τυπώνει
+μία γραμμή για κάθε κωδικό, με τη μορφή και το κείμενό του. Μια παλαιότερη έκδοση του <code>qrscan</code>
+δεν γνωρίζει το <code>--plain</code>: χωρίς αυτό, η εντολή τυπώνει την αναφορά JSON.</p>
 <pre tabindex="0" aria-label="Οι εντολές που διαβάζουν την εικόνα του δέματος και το αποτέλεσμά τους"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -125,13 +126,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Δοκιμάστε πριν από την εγκατάσταση</h2>
 <ul>
 <li>Στον browser: <a {{demo}}>το demo της μηχανής</a>{{demo.note}} και ο κώδικάς του ανοιχτός στο
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (στα αγγλικά)</li>
 <li>Σε σημειωματάριο:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> ή
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (στα αγγλικά)</li>
 <li>Σε έτοιμη σελίδα:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (στα αγγλικά) ή

@@ -72,7 +72,7 @@ jobs:
               python -m pip install -r integrations/comfyui/requirements.txt &&
               python -m pip install -r integrations/comfyui/tests/requirements.txt
               --extra-index-url https://download.pytorch.org/whl/cpu
-            identifier: qrcode-barcode-scanner-nodes@0.1.8
+            identifier: qrcode-barcode-scanner-nodes@0.1.9
             uninstall: python -m pip uninstall -y qrcode-barcode-scanner
             gone: python -c "import qrcode_barcode_scanner"
           # The Dify plugin runtime is Python 3.12.
@@ -203,7 +203,7 @@ jobs:
           mkdir -p receipt
           python scripts/python-host-consumer.py run \
             --destination "napari plugin from this checkout (not published)" \
-            --identifier napari-qrcode-barcode-scanner@0.1.8 --version "$ENGINE_VERSION" \
+            --identifier napari-qrcode-barcode-scanner@0.1.9 --version "$ENGINE_VERSION" \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/integrations/napari" \
             --install "$(ls dist/napari_qrcode_barcode_scanner-*-py3-none-any.whl)" \
             --install "-r integrations/napari/tests/requirements.txt" \
@@ -298,7 +298,7 @@ jobs:
           mkdir -p receipt
           python scripts/python-host-consumer.py run \
             --destination "Streamlit app started as Community Cloud starts it (not deployed)" \
-            --identifier examples/streamlit/streamlit_app.py --version 0.14.2 \
+            --identifier examples/streamlit/streamlit_app.py --version 0.15.0 \
             --url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/tree/$GITHUB_SHA/examples/streamlit" \
             --install "-r examples/streamlit/requirements.txt" \
             --install "-r examples/streamlit/tests/requirements.txt" \

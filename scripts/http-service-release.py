@@ -14,7 +14,7 @@ The image of distribution/http is built by .github/workflows/http-service.yml fr
 scripts/stage-http-satellite.py writes, once per architecture, and saved as a tar archive:
 
   gate      REF is refs/tags/http-vX.Y.Z, X.Y.Z is the version of distribution/http/package.json
-            and of server.mjs, and the service pins the engine 0.14.2.
+            and of server.mjs, and the service pins the engine 0.15.0.
   save      `docker save` of TAG into DIR/qrscan-http-ARCH.tar, with DIR/ARCH.json: the tar's
             sha256, the image config digest read from the tar, the architecture and the commit.
   consume   loads the tar after checking its sha256, checks the image (non-root, labels,
@@ -65,7 +65,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SERVICE = ROOT / "distribution/http"
 IMAGE = "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http"
-ENGINE = "0.14.2"
+ENGINE = "0.15.0"
 ARCHITECTURES = ("amd64", "arm64")
 TAG = re.compile(r"refs/tags/http-v(\d+\.\d+\.\d+)")
 HEX = re.compile(r"[0-9a-f]{64}")
@@ -89,7 +89,7 @@ BUDGET_SCALE = "QRSCAN_HTTP_BUDGET_SCALE"
 CONSUMER_BUDGET_SCALE = "4"
 LABELS = {
     "org.opencontainers.image.title": "QR Code & Barcode Scanner HTTP service",
-    "org.opencontainers.image.licenses": "MIT AND Apache-2.0",
+    "org.opencontainers.image.licenses": "MIT AND Apache-2.0 AND ISC",
     "org.opencontainers.image.source": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
 }
 
@@ -584,7 +584,7 @@ def self_test():
             failures.append("the tag of this version did not gate to it")
     except Refused as error:
         failures.append(f"the tag of this version was refused: {error}")
-    refused("an engine tag", lambda: gate("refs/tags/v0.14.2"), "is not a refs/tags/http-vX.Y.Z tag")
+    refused("an engine tag", lambda: gate("refs/tags/v0.15.0"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("a branch", lambda: gate("refs/heads/main"), "is not a refs/tags/http-vX.Y.Z tag")
     refused("another version", lambda: gate("refs/tags/http-v9.9.9"), "must be one version")
     with tempfile.TemporaryDirectory() as temporary:

@@ -43,20 +43,20 @@ Bu, bilgisayarınıza kurabileceğiniz veya kendi programınıza ekleyebileceği
 Bu mandalina ve badem kolisinin etiketinde bir QR kod ve bir barkod var. macOS veya Linux’ta `qrscan` komutunu Homebrew ile kurun ([Windows ve diğer sistemler](#komut-satırı)), sonra görseli okutun:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/tr/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Tek okumada iki kod da gelir: QR koddaki bağlantı ve barkoddaki ürün kodu.
 
 ```text
-["qr_code","https://qrcode-ai.com/tr-TR"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/tr-TR
+code128	STOCK-4827
 ```
 
-Burada [`jq`](https://jqlang.org) rapordan iki alan seçiyor. `jq` olmadan `qrscan parcel.jpg`, her kodun görseldeki konumunu da içeren raporun tamamını JSON olarak yazar. `qrscan parcel.jpg --pretty` ise kolay okunan bir özet gösterir.
+Burada `--plain` her kod için bir satır yazıyor: kodun biçimi ve metni. `--plain` olmadan `qrscan parcel.jpg`, her kodun görseldeki konumunu da içeren raporun tamamını JSON olarak yazar. `qrscan parcel.jpg --pretty` ise kolay okunan bir özet gösterir.
 
 Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/tr/) görsellerinizi aynı motorla tarayıcınızda okur.
 
@@ -92,14 +92,14 @@ Pazar görselini kendiniz okutmak için süre sınırını `--budget-ms 0` ile k
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/tr/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Sekiz [örnek görsel](../assets/scenes/README.md) ve kodlarının tam metinleri depoda duruyor (İngilizce).
 
 ## Kurulum
 
-Her pakette aynı motor vardır ve rapor her yerde aynı yapıdadır. Yayındaki sürüm 0.14.2’dir. Paket dizinlerindeki ve mağazalardaki sayfaların çoğu İngilizcedir.
+Her pakette aynı motor vardır ve rapor her yerde aynı yapıdadır. Yayındaki sürüm 0.15.0’dir. Paket dizinlerindeki ve mağazalardaki sayfaların çoğu İngilizcedir.
 
 ### Komut satırı
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Ne için | Kurulum |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin ile<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, Kotlin ile<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS ve macOS, Swift ile<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# ve .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

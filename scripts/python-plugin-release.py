@@ -40,11 +40,11 @@ classifier, and whose listing has the SHA-256 the build job recorded. A swapped 
 A labextension wheel must also hold, under share/jupyter/labextensions/<package>, its package.json
 at this version, the install.json that names the project, one WebAssembly module and the
 licenses/ENGINE.json record of it: the engine package and version package.json pins, and that
-module's file and SHA-256, and the engine's license, `MIT AND Apache-2.0`. Beside the record, the
+module's file and SHA-256, and the engine's license, `MIT AND Apache-2.0 AND ISC`. Beside the record, the
 engine's LICENSE, LICENSE-APACHE-2.0 and GS1 NOTICE, as `ENGINE-<version>-<file>`. The wheel's
 license files carry the same record and the same three files, byte for byte, its metadata names no
-engine wheel, and its License-Expression holds MIT and Apache-2.0, the engine's licenses, with no
-OR between them.
+engine wheel, and its License-Expression holds MIT, Apache-2.0 and ISC, the engine's licenses, with
+no OR between them.
 
 `pypi-live` reads PyPI's public JSON for the project at this version, with no credential. A 404
 means nothing is live. Otherwise every file PyPI serves there must be in DIR with the same SHA-256,
@@ -80,8 +80,8 @@ WASM_ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
 # record naming another license, such as the AGPL-3.0-or-later of an earlier engine release or the
 # MIT of engines 0.12.x, is a different engine. The wheel's License-Expression must hold each of
 # ENGINE_LICENSES, and the wheel each of ENGINE_NOTICES, copied from the engine package.
-ENGINE_LICENSE = "MIT AND Apache-2.0"
-ENGINE_LICENSES = ("MIT", "Apache-2.0")
+ENGINE_LICENSE = "MIT AND Apache-2.0 AND ISC"
+ENGINE_LICENSES = ("MIT", "Apache-2.0", "ISC")
 ENGINE_NOTICES = ("LICENSE", "LICENSE-APACHE-2.0", "NOTICE")
 LABEXTENSIONS = "share/jupyter/labextensions"
 
@@ -204,7 +204,7 @@ def metadata_problems(fields, name, version, engine, row, where):
                        f"{' and '.join(lacking)}, of the engine it bundles ({ENGINE_LICENSE})")
         if "OR" in tokens:
             out.append(f"{where}: License-Expression {fields.get('License-Expression')!r} offers a choice; "
-                       f"the bundled engine is {ENGINE_LICENSE}, both at once")
+                       f"the bundled engine is {ENGINE_LICENSE}, all at once")
     elif f"{ENGINE}=={engine}" not in requires:
         out.append(f"{where}: no Requires-Dist {ENGINE}=={engine}")
     if row["classifier"] not in (fields.get_all("Classifier") or []):

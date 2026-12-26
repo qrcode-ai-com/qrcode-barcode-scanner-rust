@@ -362,6 +362,11 @@ code {
   overflow-wrap: anywhere;
 }
 
+/* An option named over the first scan is never cut after its dashes. */
+#first-scan + p > code {
+  white-space: nowrap;
+}
+
 dt {
   margin-top: 1.25rem;
   font-weight: 650;

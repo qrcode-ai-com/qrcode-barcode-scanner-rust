@@ -243,7 +243,7 @@
       },
       {
         "question": "Pot folosi scanerul într-un produs comercial?",
-        "answer": "Da. Scanerul este un proiect cu sursă deschisă. Pachetul npm din această pagină are licențele MIT și Apache-2.0, iar ambele permit folosirea comercială dacă păstrezi textele licențelor."
+        "answer": "Da. Scanerul este un proiect cu sursă deschisă. Pachetul npm din această pagină are licențele MIT, Apache-2.0 și ISC, iar toate trei permit folosirea comercială dacă păstrezi textele licențelor."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Numele, versiunea și SHA-256 vin din pachetul instalat. Versiunea motorului este dată de modulul care rulează în această pagină."
   },
   "footer": {
-    "license": "Motorul scanerului, pachetul npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, are licențele MIT și Apache-2.0. [Licența MIT](license_mit), [Licența Apache 2.0](license_apache) și [nota GS1](license_notice) însoțesc pagina, în engleză.",
+    "license": "Motorul scanerului, pachetul npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, are licențele MIT, Apache-2.0 și ISC. [Licența MIT](license_mit), [Licența Apache 2.0](license_apache) și [nota GS1](license_notice) însoțesc pagina, în engleză.",
     "makers": "QR Code & Barcode Scanner este un proiect cu sursă deschisă, creat pentru [QR Code AI](home) de Thibaut Mélen și Nicolas Cella, SuperNovae Studio.",
     "marks": "Numele limbajelor și ale produselor aparțin proprietarilor lor și nu înseamnă că aceștia susțin pagina.",
     "languages": "Această pagină în alte limbi"

@@ -205,7 +205,8 @@ def check_commands(code, text, texts):
 
     def as_english(lines, name):
         for symbology, one in own[name].items():
-            lines = [line.replace(json.dumps(one, ensure_ascii=False), json.dumps(english[name][symbology])) for line in lines]
+            lines = [f'{symbology} {plain(english[name][symbology])}' if line == f'{symbology} {plain(one)}' else line
+                     for line in lines]
         return lines
 
     blocks, shown = published(tuple(body for path, body in texts.items()
@@ -344,7 +345,7 @@ def self_test():
     failures = [f'before any defect: {problem}' for problem in problems(good)]
     french, italian, polish, arabic, hebrew = map(path_of, ('fr', 'it', 'pl', 'ar', 'he'))
     sites = json.loads(good[SITE_PAGES])['languages']
-    quick = 'qrscan parcel.jpg | jq'
+    quick = 'qrscan parcel.jpg --plain'
     cases = (
         ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.pl.md">Polski</a>', 'Polski',
          'README.md: the folded list lacks <a href="docs/readme/README.pl.md">'),
@@ -371,7 +372,7 @@ def self_test():
         ('the English Python documentation', italian, 'readthedocs.io/it/', 'readthedocs.io/en/',
          'is the page of another language: https://qrcode-barcode-scanner.readthedocs.io/it/latest/ exists'),
         ('the English notebook', french, 'scan-images.fr.ipynb', 'scan-images.ipynb', 'is the page of another language'),
-        ('a command of its own', french, quick, 'qrscan --all parcel.jpg | jq', 'no README shows this code'),
+        ('a command of its own', french, quick, 'qrscan --all parcel.jpg --plain', 'no README shows this code'),
         ('a comment after a command', french, 'pip install qrcode-barcode-scanner\n',
          'pip install qrcode-barcode-scanner  # Python\n', 'a comment follows this command'),
         ('a comment on a package page', 'bindings/go/README.md', '\nV=', '\nV=1.2.3 # the newest\nV=',
@@ -390,7 +391,7 @@ def self_test():
         ('a sentence in English', italian, '\n## Installazione\n',
          '\nInstall one package and read every code in the image.\n\n## Installazione\n', 'still English'),
         ('the text of another photograph', french, '<code>CAGETTE-07</code>', '<code>KISTE-07</code>', 'no README shows `KISTE-07`'),
-        ('the output of another photograph', french, '"https://qrcode-ai.com/fr-FR"]', '"https://qrcode-ai.com/de-DE"]',
+        ('the output of another photograph', french, 'qr_code\thttps://qrcode-ai.com/fr-FR', 'qr_code\thttps://qrcode-ai.com/de-DE',
          'no README shows this code'),
         ('a picture described in English', french, 'alt="Un colis vert', 'alt="A yellow parcel with a label. Un colis',
          'still English'),

@@ -15,7 +15,7 @@
 
 ```sh
 sudo dnf copr enable thibautmelen/qrcode-barcode-scanner
-sudo dnf install qrcode-barcode-scanner jq
+sudo dnf install qrcode-barcode-scanner
 qrscan --version
 ```
 
@@ -33,7 +33,7 @@ sudo dnf copr remove thibautmelen/qrcode-barcode-scanner
 On Fedora 44, without adding a repository:
 
 ```sh
-sudo dnf install jq \
+sudo dnf install \
   "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/rpm-packages-v0.14.2/qrcode-barcode-scanner-0.14.2-1.fc44.$(uname -m).rpm"
 ```
 
@@ -43,17 +43,17 @@ The SHA-256 of each file is on the [package release](https://github.com/qrcode-a
 
 ```sh
 curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
-qrscan label.jpg | jq -c '.detections[] | [.symbology, .content.text]'
+qrscan label.jpg --plain
 ```
 
 The picture shows a parcel. Its label holds a QR code and a Code 128 barcode, and one scan returns both:
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
-["code128","STOCK-4827"]
+qr_code	https://qrc-ai.com/76xMa
+code128	STOCK-4827
 ```
 
-Without `jq`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
+Without `--plain`, the command prints the full JSON report. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The image stays on your computer.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#examples">
@@ -94,7 +94,7 @@ How do I build and install the qrscan package on Fedora? This is about QR Code &
 
 ## Build the package
 
-The spec wraps the 0.14.2 Linux archives and keeps the program as published. On Fedora 44 with `rpm-build`, put both GNU/Linux archives and the source archive of the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.14.2) in `rpm-build/SOURCES`, then run:
+The spec wraps the 0.15.0 Linux archives and keeps the program as published. On Fedora 44 with `rpm-build`, put both GNU/Linux archives and the source archive of the [engine release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.15.0) in `rpm-build/SOURCES`, then run:
 
 ```sh
 rpmbuild -ba --define "_topdir $PWD/rpm-build" distribution/rpm/qrcode-barcode-scanner.spec
@@ -156,7 +156,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.15.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

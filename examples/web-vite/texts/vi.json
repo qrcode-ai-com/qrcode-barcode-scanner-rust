@@ -243,7 +243,7 @@
       },
       {
         "question": "Tôi có thể dùng trình quét trong sản phẩm thương mại không?",
-        "answer": "Có. Trình quét là phần mềm mã nguồn mở. Gói npm trên trang này theo giấy phép MIT và Apache-2.0, cả hai đều cho phép dùng thương mại nếu bạn giữ lại thông báo giấy phép."
+        "answer": "Có. Trình quét là phần mềm mã nguồn mở. Gói npm trên trang này theo giấy phép MIT, Apache-2.0 và ISC, cả ba đều cho phép dùng thương mại nếu bạn giữ lại thông báo giấy phép."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Tên, phiên bản và SHA-256 lấy từ gói đã cài đặt. Phiên bản bộ máy quét lấy từ mô-đun đang chạy trong trang này."
   },
   "footer": {
-    "license": "Bộ máy quét, tức gói npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, theo giấy phép MIT và Apache-2.0. [Giấy phép MIT](license_mit), [Giấy phép Apache 2.0](license_apache) và [thông báo GS1](license_notice) được đăng kèm trang này, bằng tiếng Anh.",
+    "license": "Bộ máy quét, tức gói npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, theo giấy phép MIT, Apache-2.0 và ISC. [Giấy phép MIT](license_mit), [Giấy phép Apache 2.0](license_apache) và [thông báo GS1](license_notice) được đăng kèm trang này, bằng tiếng Anh.",
     "makers": "QR Code & Barcode Scanner là phần mềm mã nguồn mở, do Thibaut Mélen và Nicolas Cella, SuperNovae Studio, xây dựng cho [QR Code AI](home).",
     "marks": "Tên ngôn ngữ lập trình và tên sản phẩm thuộc về chủ sở hữu tương ứng và không hàm ý họ bảo trợ trang này.",
     "languages": "Trang này bằng các ngôn ngữ khác"

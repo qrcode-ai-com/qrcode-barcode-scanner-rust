@@ -9974,11 +9974,11 @@
   },
   "skill": {
     "name": "qrcode-barcode-scanner",
-    "version": "0.2.10",
-    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.2",
-    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.2/qrcode-barcode-scanner-skill-0.2.10.tar.gz",
-    "sha256": "397aba0a881cba6dd7dbd0ed5409dab1b493b0183644efa8bf3ac4ae78a1e627",
-    "revision": "f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7",
+    "version": "0.2.11",
+    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.3",
+    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.3/qrcode-barcode-scanner-skill-0.2.11.tar.gz",
+    "sha256": "a7883c5c3b6ce132d9afd3abda0ef11d7147ffcc43e67efd2852e3f22b27f1cd",
+    "revision": "e355a548c3c69d17f31fe8c0b27b6a8fa84c6d39",
     "path": "skills/qrcode-barcode-scanner"
   },
   "integrations": {
@@ -10128,7 +10128,7 @@
     "https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm": "The browser package 0.14.2 on jsDelivr. HTTP 200, read on 24 December 2026",
     "https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.14.2": "The browser package 0.14.2 on UNPKG. HTTP 200, read on 24 December 2026",
     "https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html": "The page of the napari plugin. HTTP 200, read on 23 December 2026",
-    "https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite": "The web demo of the tag demos-v0.14.2-r2, opened without signing in on 23 December 2026",
+    "https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite": "The web demo of the tag demos-v0.15.0",
     "https://dev.to/qrcode-ai-com/how-to-test-a-qr-code-and-a-code-128-barcode-in-one-image-with-python-4pgn": "The Python guide of QR Code AI on DEV. HTTP 200, read on 23 December 2026",
     "https://devhunt.org/tool/qr-code-barcode-scanner": "The page of the scanner on DevHunt. HTTP 200, read on 23 December 2026",
     "https://qrcode-ai.com/fr-FR/scanner-code-barres/cli": "QR Code AI guide in French. HTTP 200 without a redirect, read on 23 December 2026",

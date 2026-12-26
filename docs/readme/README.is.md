@@ -43,20 +43,20 @@
 Á merkimiðanum á þessum bláberjapakka eru einn QR-kóði og eitt strikamerki. Settu upp `qrscan` með Homebrew á macOS eða Linux ([Windows og önnur kerfi](#skipanalína)) og lestu svo myndina:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/is/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Ein skönnun skilar báðum kóðunum: tenglinum úr QR-kóðanum og vörunúmerinu úr strikamerkinu.
 
 ```text
-["qr_code","https://qrcode-ai.com/is-IS"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/is-IS
+code128	STOCK-4827
 ```
 
-Hér velur [`jq`](https://jqlang.org) tvo reiti úr skýrslunni. Án þess skrifar `qrscan parcel.jpg` alla skýrsluna sem JSON, með staðsetningu hvers kóða á myndinni, og `qrscan parcel.jpg --pretty` sýnir samantekt sem er auðvelt að lesa.
+Hér skrifar `--plain` eina línu fyrir hvern kóða, með sniði hans og texta. Án `--plain` skrifar `qrscan parcel.jpg` alla skýrsluna sem JSON, með staðsetningu hvers kóða á myndinni, og `qrscan parcel.jpg --pretty` sýnir samantekt sem er auðvelt að lesa.
 
 Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/is/) les myndirnar þínar beint í vafranum með sömu vél.
 
@@ -92,14 +92,14 @@ Til að lesa myndina af markaðsborðinu á eigin spýtur skaltu fjarlægja tím
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/is/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 [Prófunarmyndirnar](../assets/scenes/README.md) átta og nákvæmur texti hvers kóða eru í kóðasafninu (á ensku).
 
 ## Uppsetning
 
-Allir pakkarnir nota sömu vélina og skýrslan er alls staðar eins byggð upp. Útgefna útgáfan er 0.14.2. Síður pakkanna og viðbótaverslanirnar eru að mestu á ensku.
+Allir pakkarnir nota sömu vélina og skýrslan er alls staðar eins byggð upp. Útgefna útgáfan er 0.15.0. Síður pakkanna og viðbótaverslanirnar eru að mestu á ensku.
 
 ### Skipanalína
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Kerfi | Uppsetning |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, í Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, í Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS og macOS, í Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

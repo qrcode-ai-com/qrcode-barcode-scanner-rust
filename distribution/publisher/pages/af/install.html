@@ -30,13 +30,14 @@ vanaf die opdragreël</a> en <a href="https://qrcode-ai.com/af-ZA/strepieskode-s
 strepieskodes vanaf die opdragreël</a>.</p>
 
 <h3 id="first-scan">Toets die installasie op een voorbeeldprent</h3>
-<p>Die prent wat jy aflaai, wys ’n pakkie met twee kodes op die etiket. Die einde van die opdrag, met
-<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, hou net elke kode se formaat en teks.</p>
+<p>Die prent wat jy aflaai, wys ’n pakkie met twee kodes op die etiket. Met <code>--plain</code> skryf die opdrag
+een reël vir elke kode, met die formaat en teks. ’n Ouer weergawe van <code>qrscan</code> ken nie
+<code>--plain</code> nie: daarsonder skryf die opdrag die JSON-verslag.</p>
 <pre tabindex="0" aria-label="Die opdragte wat die prent van die pakkie lees, en die resultaat daarvan"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -120,13 +121,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Probeer voordat jy installeer</h2>
 <ul>
 <li>In jou blaaier: die <a {{demo}}>demo van die leesenjin</a>{{demo.note}} en die kode daarvan, oop op
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (in Engels)</li>
 <li>In ’n notaboek:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> of
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (in Engels)</li>
 <li>Op ’n klaargemaakte bladsy:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (in Engels) of

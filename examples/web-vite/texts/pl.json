@@ -243,7 +243,7 @@
       },
       {
         "question": "Czy mogę użyć skanera w\u00a0produkcie komercyjnym?",
-        "answer": "Tak. Skaner jest open source. Pakiet npm z tej strony ma licencje MIT i Apache-2.0, a obie pozwalają na użycie komercyjne, jeśli zachowasz informacje o licencji."
+        "answer": "Tak. Skaner jest open source. Pakiet npm z tej strony ma licencje MIT, Apache-2.0 i ISC, a wszystkie trzy pozwalają na użycie komercyjne, jeśli zachowasz informacje o licencji."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Nazwa, wersja i SHA-256 pochodzą z zainstalowanego pakietu. Wersja silnika pochodzi z modułu działającego na tej stronie."
   },
   "footer": {
-    "license": "Silnik skanera, czyli pakiet npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ma licencje MIT i Apache-2.0. [Licencja MIT](license_mit), [licencja Apache 2.0](license_apache) i [informacja GS1](license_notice) są dołączone do tej strony po angielsku.",
+    "license": "Silnik skanera, czyli pakiet npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ma licencje MIT, Apache-2.0 i ISC. [Licencja MIT](license_mit), [licencja Apache 2.0](license_apache) i [informacja GS1](license_notice) są dołączone do tej strony po angielsku.",
     "makers": "QR Code & Barcode Scanner jest open source. Dla [QR Code AI](home) tworzą go Thibaut Mélen i Nicolas Cella z SuperNovae Studio.",
     "marks": "Nazwy języków programowania i produktów należą do ich właścicieli i nie oznaczają, że popierają oni tę stronę.",
     "languages": "Ta strona w innych językach"

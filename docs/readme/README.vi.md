@@ -43,20 +43,20 @@ Quét mã QR và mã vạch ngay trên máy tính hoặc trong chương trình c
 Nhãn của kiện chôm chôm và măng cụt này có một mã QR và một mã vạch. Cài `qrscan` bằng Homebrew trên macOS hoặc Linux ([Windows và hệ thống khác](#dòng-lệnh)), rồi đọc ảnh:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/vi/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Chỉ một lần quét đã cho cả hai mã, gồm liên kết trong mã QR và mã hàng trong mã vạch:
 
 ```text
-["qr_code","https://qrcode-ai.com/vi-VN"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/vi-VN
+code128	STOCK-4827
 ```
 
-Ở đây, [`jq`](https://jqlang.org) chọn ra hai trường của báo cáo. Nếu không dùng `jq`, `qrscan parcel.jpg` ghi toàn bộ báo cáo dạng JSON, kèm vị trí của từng mã trong ảnh, còn `qrscan parcel.jpg --pretty` cho bản tóm tắt dễ đọc.
+Ở đây, `--plain` ghi mỗi mã trên một dòng, gồm định dạng và nội dung của mã. Nếu không dùng `--plain`, `qrscan parcel.jpg` ghi toàn bộ báo cáo dạng JSON, kèm vị trí của từng mã trong ảnh, còn `qrscan parcel.jpg --pretty` cho bản tóm tắt dễ đọc.
 
 Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/vi/) này đọc ảnh của bạn ngay trong trình duyệt, với cùng bộ giải mã đó.
 
@@ -92,14 +92,14 @@ Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.githu
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/vi/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Tám [ảnh thử nghiệm](../assets/scenes/README.md) cùng nội dung chính xác của từng mã đều có trong kho mã nguồn (bằng tiếng Anh).
 
 ## Cài đặt
 
-Gói nào cũng dùng chung một bộ giải mã, và báo cáo ở đâu cũng có cùng cấu trúc. Phiên bản hiện tại là 0.14.2. Trang giới thiệu các gói và tiện ích phần lớn bằng tiếng Anh.
+Gói nào cũng dùng chung một bộ giải mã, và báo cáo ở đâu cũng có cùng cấu trúc. Phiên bản hiện tại là 0.15.0. Trang giới thiệu các gói và tiện ích phần lớn bằng tiếng Anh.
 
 ### Dòng lệnh
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Dành cho | Cài đặt |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, với Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, với Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS và macOS, với Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# và .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.10 (26 December 2026)
+
+- Bundles the scanner engine 0.15.0. An image with several QR codes gives more of them, and fewer
+  barcodes that are not there are listed.
+- A PDF, a HEIC photo or a web page saved as `.png` is named in the message, with what to do about it.
+
 ## 0.1.9 (24 December 2026)
 
 - Bundles the scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).

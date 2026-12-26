@@ -30,13 +30,14 @@ indstillingerne: <a href="https://qrcode-ai.com/da-DK/qr-kode-scanner/cli">læs 
 og <a href="https://qrcode-ai.com/da-DK/stregkodescanner/cli">læs stregkoder fra kommandolinjen</a>.</p>
 
 <h3 id="first-scan">Test installationen på ét eksempelbillede</h3>
-<p>Det billede, du henter, viser en pakke med to koder på etiketten. Slutningen af kommandoen med <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
-beholder kun formatet og teksten i hver kode.</p>
+<p>Det billede, du henter, viser en pakke med to koder på etiketten. Med <code>--plain</code> udskriver kommandoen
+én linje for hver kode med format og tekst. En ældre version af <code>qrscan</code> kender ikke
+<code>--plain</code>: uden den indstilling udskriver kommandoen JSON-rapporten.</p>
 <pre tabindex="0" aria-label="Kommandoerne, der læser billedet af pakken, og deres resultat"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -119,13 +120,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Prøv, før du installerer</h2>
 <ul>
 <li>I browseren: <a {{demo}}>demoen af læsemotoren</a>{{demo.note}} og dens kode åben på
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (på engelsk)</li>
 <li>I en notebook:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> eller
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (på engelsk)</li>
 <li>På en færdig side:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (på engelsk)

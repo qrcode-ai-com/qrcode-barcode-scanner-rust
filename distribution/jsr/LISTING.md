@@ -12,7 +12,7 @@ They are in the **Settings** of the package:
 | Runtime compatibility | Deno and browsers. The other runtimes are not tested from JSR |
 | Readme source | **Readme**, not **JSDoc** |
 | Linked GitHub repository | `qrcode-ai-com/qrcode-barcode-scanner-rust`; the person who links it must be an administrator of the repository |
-| License | taken from `jsr.json`. JSR knows single identifiers only and refuses `MIT AND Apache-2.0` ([issue 1563](https://github.com/jsr-io/jsr/issues/1563)), so the recipe names `Apache-2.0`, the stricter of the two, and the page states both |
+| License | taken from `jsr.json`. JSR knows single identifiers only and refuses `MIT AND Apache-2.0 AND ISC` ([issue 1563](https://github.com/jsr-io/jsr/issues/1563)), so the recipe names `Apache-2.0`, the stricter of the two, and the page states both |
 
 In the settings of the scope `@qrcode-ai-com`, the description is `QR Code AI: open-source tools that read QR codes and barcodes on your own machine.`
 

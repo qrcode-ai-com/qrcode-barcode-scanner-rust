@@ -260,7 +260,7 @@ To rehearse the setup with a package that npm does not have yet, add
 ## License
 
 The plugin, its skill and the MCP server are under the MIT License. The engine is
-`MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is under
+`MIT AND Apache-2.0 AND ISC`: it holds the GS1 Barcode Syntax Dictionary, which is under
 Apache-2.0, and ships that license and the GS1 `NOTICE`. The setup compares the
 license files of the installed engine with `ENGINE-LICENSE` and stops when they
 differ. Earlier versions keep the license they were published with.

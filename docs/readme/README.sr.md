@@ -43,20 +43,20 @@ Ovaj bar kod čitač i QR skener otvorenog koda radi na vašem računaru ili u v
 Na nalepnici ovog paketa sa medom i orasima nalaze se jedan QR kod i jedan bar-kod. Instalirajte `qrscan` pomoću alata Homebrew na sistemu macOS ili Linux ([Windows i drugi sistemi](#komandna-linija)), pa pročitajte sliku:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sr/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Jedno skeniranje daje oba koda: vezu iz QR koda i šifru artikla iz bar-koda.
 
 ```text
-["qr_code","https://qrcode-ai.com/sr-RS"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/sr-RS
+code128	STOCK-4827
 ```
 
-Ovde [`jq`](https://jqlang.org) bira dva polja iz izveštaja. Bez njega `qrscan parcel.jpg` ispisuje ceo izveštaj u formatu JSON, sa položajem svakog koda na slici, a `qrscan parcel.jpg --pretty` prikazuje pregledan sažetak.
+Ovde `--plain` za svaki kod ispisuje po jedan red, sa njegovim formatom i tekstom. Bez `--plain` komanda `qrscan parcel.jpg` ispisuje ceo izveštaj u formatu JSON, sa položajem svakog koda na slici, a `qrscan parcel.jpg --pretty` prikazuje pregledan sažetak.
 
 Želite da probate bez instalacije? Ova [demo stranica](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sr/) čita vaše slike direktno u pregledaču, istim mehanizmom.
 
@@ -92,14 +92,14 @@ Da biste sami pročitali sliku sa pijace, uklonite vremensko ograničenje pomoć
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sr/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Osam [oglednih slika](../assets/scenes/README.md) i tačan tekst svakog koda nalaze se u repozitorijumu (na engleskom).
 
 ## Instalacija
 
-Svi paketi koriste isti mehanizam, a izveštaj svuda izgleda isto. Objavljena verzija je 0.14.2. Stranice paketa i prodavnice dodataka uglavnom su na engleskom.
+Svi paketi koriste isti mehanizam, a izveštaj svuda izgleda isto. Objavljena verzija je 0.15.0. Stranice paketa i prodavnice dodataka uglavnom su na engleskom.
 
 ### Komandna linija
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Instalacija |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, jezik Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, jezik Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS i macOS, jezik Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# i .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

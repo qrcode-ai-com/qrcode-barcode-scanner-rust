@@ -3,7 +3,7 @@
 The public Pen is <https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69>. It is on the Free plan, which allows public Pens. Under CodePen's
 [licensing page](https://blog.codepen.io/documentation/licensing/) the code of a public Pen is
 MIT, which matches this folder's license. The engine is not in the Pen: it is loaded from jsDelivr
-and keeps its own license, `MIT AND Apache-2.0`, which the page and the description state.
+and keeps its own license, `MIT AND Apache-2.0 AND ISC`, which the page and the description state.
 
 ## Update the Pen
 
@@ -58,9 +58,9 @@ paid plan would let a file named `screenshot.png` at the root replace it.
 - **Copy** puts the text on the clipboard and reads **Copied**. **Open** opens a new tab.
 - **Compare the three searches** fills three rows. For the parcel, each one reads
   `QR Code, Code 128` with its time.
-- Under **What runs here**, **Package version** and **Engine version** read `0.14.2`, and
+- Under **What runs here**, **Package version** and **Engine version** read `0.15.0`, and
   **WASM SHA-256** reads
-  `a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a`.
+  `6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d`.
 - A photo of a QR code dropped on the page shows its text in a card, with the code outlined.
 - The description shows its links, and no broken picture.
 - The same is true in a private window, signed out.
@@ -77,8 +77,8 @@ node ../../distribution/acceptance/drivers/web-page.mjs \
   "https://codepen.io/editor/QR-CODE-AI/pen/01a2554d-d926-758a-bc4e-0a376ed5cd69" \
   "$image" /tmp/codepen-reports --wait 300 --channel chrome
 cd ../..
-python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.14.2 \
-  --wasm-sha256 a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a \
+python3 scripts/check-demo-page.py /tmp/codepen-reports/page.json --version 0.15.0 \
+  --wasm-sha256 6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d \
   --page-key sdk/javascript --in-frame --ten-links
 ```
 

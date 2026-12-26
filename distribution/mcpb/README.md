@@ -21,7 +21,7 @@ To scan one code without installing anything, open the online
 ## Install it
 
 1. Download
-   [`qrcode-barcode-scanner-0.4.2.mcpb`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/mcpb-v0.4.2/qrcode-barcode-scanner-0.4.2.mcpb).
+   [`qrcode-barcode-scanner-0.4.3.mcpb`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/mcpb-v0.4.3/qrcode-barcode-scanner-0.4.3.mcpb).
 2. Open the file. Claude for macOS and Windows shows what it contains: choose
    Install. If it does not open, drag the file onto the Extensions page of
    Claude's settings.
@@ -66,12 +66,12 @@ and a stock number with the
 ### Check the file before you open it
 
 Download the `SHA256SUMS` file of the
-[same release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.2)
+[same release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.3)
 into the same folder, then run there:
 
 ```sh
-shasum -a 256 -c qrcode-barcode-scanner-mcpb-0.4.2-SHA256SUMS
-gh attestation verify qrcode-barcode-scanner-0.4.2.mcpb --repo qrcode-ai-com/qrcode-barcode-scanner-rust
+shasum -a 256 -c qrcode-barcode-scanner-mcpb-0.4.3-SHA256SUMS
+gh attestation verify qrcode-barcode-scanner-0.4.3.mcpb --repo qrcode-ai-com/qrcode-barcode-scanner-rust
 ```
 
 The second command needs the [GitHub CLI](https://cli.github.com/). It proves
@@ -195,9 +195,9 @@ From a checkout of the scanner's repository, with Python 3 and Node.js 22 or 24:
 
 ```sh
 python3 scripts/build-mcpb-bundle.py build --out /tmp/qrscan-mcpb
-python3 scripts/build-mcpb-bundle.py verify /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.2.mcpb
+python3 scripts/build-mcpb-bundle.py verify /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.3.mcpb
 (cd distribution/mcpb/check && npm ci --ignore-scripts)
-node distribution/mcpb/check/consumer.mjs /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.2.mcpb \
+node distribution/mcpb/check/consumer.mjs /tmp/qrscan-mcpb/qrcode-barcode-scanner-0.4.3.mcpb \
   fixtures/symbology/mixed-code128-qr.png
 ```
 
@@ -212,9 +212,10 @@ refused. [RELEASING.md](../../RELEASING.md#mcp-bundle) has the release steps.
 ## License
 
 The MCP server and the files of this folder are under the MIT License. The engine
-is `MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is
-under Apache-2.0. The MCP SDK is under Apache-2.0 and zod under MIT, so the
-manifest declares `Apache-2.0 AND MIT`. Earlier bundles keep the license they
+is `MIT AND Apache-2.0 AND ISC`: it holds the GS1 Barcode Syntax Dictionary, which is
+under Apache-2.0, and a QR code search derived from quirc, under ISC. The MCP SDK
+is under Apache-2.0 and zod under MIT, so the
+manifest declares `Apache-2.0 AND ISC AND MIT`. Earlier bundles keep the license they
 were published with; bundle 0.3.1 is under AGPL-3.0-or-later.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of

@@ -137,19 +137,19 @@ const byLanguage = (listings, key) => Object.fromEntries(Object.entries(listings
 /**
  * The add-on body of the Firefox Add-ons API v5, without the upload, as `web-ext sign
  * --amo-metadata` takes it. The license is custom: the add-on is MIT and its engine MIT AND
- * Apache-2.0, which no single preset states. The homepage and the support page are left out: the
+ * Apache-2.0 AND ISC, which no single preset states. The homepage and the support page are left out: the
  * public listing already holds them for each language, and a field left out keeps its value.
  */
 export function amoMetadata(texts, listings, { license, scanner }) {
   const text = `This add-on is under the MIT License below, and the scanner engine it bundles under MIT AND \
-Apache-2.0.
+Apache-2.0 AND ISC.
 
 The extension's own files (manifest.json, the scripts, the style sheet and the page beside it, and \
 the message catalogs of _locales/) are project-authored source. The palm logo in icons/ identifies \
 QR Code AI and remains the publisher's brand asset.
 
 The files in vendor/qrcode-barcode-scanner-wasm/ are copied unchanged from the npm package \
-${scanner.name} ${scanner.version}, published under MIT AND Apache-2.0: MIT for its \
+${scanner.name} ${scanner.version}, published under MIT AND Apache-2.0 AND ISC: MIT for its \
 project-authored source (vendor/qrcode-barcode-scanner-wasm/LICENSE in the add-on), Apache-2.0 for \
 the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, \
 and the parts of its reader derived from rxing, a Rust port of ZXing \
@@ -176,7 +176,7 @@ ${license.trimEnd()}
       release_notes: byLanguage(listings, 'release_notes'),
       approval_notes: firefoxReviewerNotes(texts),
       custom_license: {
-        name: { 'en-US': 'MIT, with the scanner engine under MIT AND Apache-2.0' },
+        name: { 'en-US': 'MIT, with the scanner engine under MIT AND Apache-2.0 AND ISC' },
         text: { 'en-US': text },
       },
     },

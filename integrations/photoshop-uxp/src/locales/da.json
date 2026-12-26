@@ -15,7 +15,7 @@
   "hide": "Skjul hele rapporten",
   "tools": "Åbner qrcode-ai.com i browseren.",
   "about": "QR Code AI behandler billeder lokalt i dette panel.",
-  "source": "Åben kildekode · MIT AND Apache-2.0",
+  "source": "Åben kildekode · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Åbn først et dokument.",
   "noSelection": "Markér et område, eller scan hele dokumentet.",
   "unsupported": "Formatet understøttes ikke ({detail}). Vælg PNG, JPEG, WebP eller GIF.",

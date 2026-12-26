@@ -43,20 +43,20 @@ Acest cititor cu sursă deschisă scanează coduri QR și coduri de bare, pe cal
 Pe eticheta acestui colet cu miere și nuci se află un cod QR și un cod de bare. Instalează `qrscan` cu Homebrew pe macOS sau Linux ([Windows și alte sisteme](#linia-de-comandă)), apoi citește imaginea:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ro/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 O singură scanare îți dă ambele coduri: linkul din codul QR și codul articolului din codul de bare.
 
 ```text
-["qr_code","https://qrcode-ai.com/ro-RO"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/ro-RO
+code128	STOCK-4827
 ```
 
-Aici, [`jq`](https://jqlang.org) alege două câmpuri din raport. Fără el, `qrscan parcel.jpg` scrie tot raportul în format JSON, cu poziția fiecărui cod în imagine, iar `qrscan parcel.jpg --pretty` afișează un rezumat ușor de citit.
+Aici, `--plain` scrie câte un rând pentru fiecare cod, cu formatul și textul lui. Fără `--plain`, `qrscan parcel.jpg` scrie tot raportul în format JSON, cu poziția fiecărui cod în imagine, iar `qrscan parcel.jpg --pretty` afișează un rezumat ușor de citit.
 
 Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ro/) îți citește imaginile direct în browser, cu același motor.
 
@@ -92,14 +92,14 @@ Ca să citești și tu imaginea din piață, elimină limita de timp cu `--budge
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ro/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Cele opt [imagini de exemplu](../assets/scenes/README.md) și textul exact al fiecărui cod se află în depozitul de cod (în engleză).
 
 ## Instalare
 
-Toate pachetele folosesc același motor, iar raportul arată la fel peste tot. Versiunea publicată este 0.14.2. Paginile pachetelor și magazinele de extensii sunt în mare parte în engleză.
+Toate pachetele folosesc același motor, iar raportul arată la fel peste tot. Versiunea publicată este 0.15.0. Paginile pachetelor și magazinele de extensii sunt în mare parte în engleză.
 
 ### Linia de comandă
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platformă | Instalare |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, în Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, în Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS și macOS, în Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# și .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

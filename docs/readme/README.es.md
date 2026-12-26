@@ -43,20 +43,20 @@ Un lector QR de código abierto para escanear códigos QR y códigos de barras d
 La etiqueta de este paquete de mandarinas y almendras lleva un código QR y un código de barras. Instala `qrscan` con Homebrew, en macOS o Linux ([Windows y otros sistemas](#línea-de-comandos)), y lee la imagen:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/es/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Una sola lectura da los dos códigos, el enlace del código QR y la referencia del código de barras:
 
 ```text
-["qr_code","https://qrcode-ai.com/es-ES"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/es-ES
+code128	STOCK-4827
 ```
 
-[`jq`](https://jqlang.org) elige aquí dos campos del informe. Sin él, `qrscan parcel.jpg` escribe el informe completo en JSON, con la posición de cada código en la imagen, y `qrscan parcel.jpg --pretty` muestra un resumen fácil de leer.
+`--plain` escribe aquí una línea por código, con su formato y su texto. Sin `--plain`, `qrscan parcel.jpg` escribe el informe completo en JSON, con la posición de cada código en la imagen, y `qrscan parcel.jpg --pretty` muestra un resumen fácil de leer.
 
 Para probarlo sin instalar nada, esta [página de demostración](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/es/) lee tus imágenes en el navegador, con el mismo motor.
 
@@ -92,14 +92,14 @@ Para leer tú mismo la imagen del mercado, quita el límite de tiempo con `--bud
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/es/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Las ocho [imágenes de ejemplo](../assets/scenes/README.md) y el texto exacto de sus códigos están en el repositorio (en inglés).
 
 ## Instalación
 
-Todos los paquetes llevan el mismo motor y devuelven un informe con la misma forma. La versión publicada es la 0.14.2.
+Todos los paquetes llevan el mismo motor y devuelven un informe con la misma forma. La versión publicada es la 0.15.0.
 
 ### Línea de comandos
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Para | Instalación |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, con Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, con Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS y macOS, con Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# y .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

@@ -15,7 +15,7 @@
   "hide": "Tam raporu gizle",
   "tools": "qrcode-ai.com sitesini web tarayıcısında açar.",
   "about": "QR Code AI, görüntüleri bu panelde yerel olarak işler.",
-  "source": "Açık kaynak · MIT AND Apache-2.0",
+  "source": "Açık kaynak · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Önce bir belge açın.",
   "noSelection": "Bir seçim yapın veya belgenin tamamını tarayın.",
   "unsupported": "Desteklenmeyen biçim ({detail}). PNG, JPEG, WebP veya GIF seçin.",

@@ -28,7 +28,7 @@ One scan of this picture returns `https://qrc-ai.com/76xMa` and `STOCK-4827`.
 
 **Files**: PNG, JPEG, WebP and GIF.
 
-**Package**: the program of the GitHub release for x86_64 and aarch64, checked by SHA-256 before it is packed. License: MIT AND Apache-2.0, with the notices of the libraries it links.
+**Package**: the program of the GitHub release for x86_64 and aarch64, checked by SHA-256 before it is packed. License: MIT AND Apache-2.0 AND ISC, with the notices of the libraries it links.
 
 - [QR code scanner on the command line](https://qrcode-ai.com/en-US/qr-code-scanner/cli) and [barcode scanner on the command line](https://qrcode-ai.com/en-US/barcode-scanner/cli)
 - [Source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md)
@@ -48,21 +48,21 @@ Open an assistant with a question about this package. Check the answer against t
 
 ```bash
 sudo dnf copr enable thibautmelen/qrcode-barcode-scanner
-sudo dnf install qrcode-barcode-scanner jq
+sudo dnf install qrcode-barcode-scanner
 ```
 
 ## Scan a first picture
 
 ```bash
 curl -fL -o parcel.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
-qrscan parcel.jpg | jq -r '.detections[].content.text'
+qrscan parcel.jpg --plain
 ```
 
-The parcel carries a QR code and a Code 128 barcode, and the command prints both texts:
+The parcel carries a QR code and a Code 128 barcode, and the command prints the format and the text of both:
 
 ```text
-https://qrc-ai.com/76xMa
-STOCK-4827
+qr_code	https://qrc-ai.com/76xMa
+code128	STOCK-4827
 ```
 
 ## Read five codes in one picture
@@ -71,15 +71,15 @@ STOCK-4827
 
 ```bash
 curl -fL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-qrscan --budget-ms 0 market.jpg | jq -r '.detections[] | "\(.symbology) \(.content.text)"'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 ```text
-qr_code https://qrcode-ai.com
-data_matrix CRATE-07
-aztec PAID 14.50
-ean13 2400612002405
-code128 48120612
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
 `--budget-ms 0` removes the time limit: use it when every code of the picture matters.

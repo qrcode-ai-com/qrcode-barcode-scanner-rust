@@ -243,7 +243,7 @@
       },
       {
         "question": "可以在商业产品中使用这个扫描器吗？",
-        "answer": "可以。扫描器是开源软件。这个页面上的 npm 包采用 MIT 和 Apache-2.0 许可证，只要保留许可声明，两者都允许商业使用。"
+        "answer": "可以。扫描器是开源软件。这个页面上的 npm 包采用 MIT、Apache-2.0 和 ISC 许可证，只要保留许可声明，三者都允许商业使用。"
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "名称、版本和 SHA-256 来自已安装的包。引擎版本来自在这个页面中运行的模块。"
   },
   "footer": {
-    "license": "扫描器的引擎是 npm 包 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`，采用 MIT 和 Apache-2.0 许可证。这个页面附有英文版的 [MIT 许可证](license_mit)、[Apache 许可证 2.0](license_apache) 和 [GS1 声明](license_notice)。",
+    "license": "扫描器的引擎是 npm 包 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`，采用 MIT、Apache-2.0 和 ISC 许可证。这个页面附有英文版的 [MIT 许可证](license_mit)、[Apache 许可证 2.0](license_apache) 和 [GS1 声明](license_notice)。",
     "makers": "QR Code & Barcode Scanner 是开源软件，由 SuperNovae Studio 的 Thibaut Mélen 和 Nicolas Cella 为 [QR Code AI](home) 制作。",
     "marks": "编程语言和产品名称属于各自的所有者，并不表示他们为这个页面背书。",
     "languages": "其他语言版本"

@@ -36,7 +36,7 @@ export class BuildError extends Error {}
 export function banner(version) {
   return `/*! QR Code Barcode Scanner for Photoshop ${version}, by QR Code AI: the panel script.
  * It holds this plugin's own code, under the MIT License, and the scanner engine
- * ${own().dependencies[PACKAGE]}, under MIT AND Apache-2.0. NOTICE.md beside this file lists each part
+ * ${own().dependencies[PACKAGE]}, under MIT AND Apache-2.0 AND ISC. NOTICE.md beside this file lists each part
  * and its source.
  */`;
 }
@@ -69,7 +69,7 @@ export async function bundle(entry = join(HERE, 'src', 'index.js')) {
 export function notice(version, inline) {
   return `# QR Code Barcode Scanner for Photoshop ${version}
 
-This plugin, by QR Code AI, is distributed under MIT AND Apache-2.0: the plugin's code and the
+This plugin, by QR Code AI, is distributed under MIT AND Apache-2.0 AND ISC: the plugin's code and the
 engine's project-authored source under the MIT License, in LICENSE-MIT.txt and LICENSE, and the
 engine's GS1 Barcode Syntax Dictionary material and its parts derived from rxing under Apache-2.0,
 in LICENSE-APACHE-2.0, with the notices in NOTICE and THIRD-PARTY.md. The engine's search for
@@ -80,7 +80,7 @@ QR Code grids derives from rqrr and quirc: THIRD-PARTY.md holds their MIT and IS
 | Files | What they are | License |
 | --- | --- | --- |
 | manifest.json, index.html, styles.css, icons/ | the plugin's panel | MIT, in LICENSE-MIT.txt |
-| index.js | the plugin's code (MIT) with the scanner engine inlined | MIT AND Apache-2.0 for the engine: MIT in LICENSE, Apache-2.0 in LICENSE-APACHE-2.0, with the GS1 NOTICE and THIRD-PARTY.md |
+| index.js | the plugin's code (MIT) with the scanner engine inlined | MIT AND Apache-2.0 AND ISC for the engine: MIT in LICENSE, Apache-2.0 in LICENSE-APACHE-2.0, with the GS1 NOTICE and THIRD-PARTY.md |
 
 The engine is the published npm package ${inline.package} ${inline.version}. Its WebAssembly
 module is inlined in index.js as base64, byte for byte: ${inline.wasm_bytes} bytes, SHA-256
@@ -106,7 +106,7 @@ export async function pluginFiles() {
   const files = new Map([['manifest.json', Buffer.from(manifestText)]]);
   for (const name of COPIED) files.set(name, readFileSync(join(HERE, 'src', name)));
   const { code, inline } = await bundle();
-  if (inline.license !== 'MIT AND Apache-2.0') {
+  if (inline.license !== 'MIT AND Apache-2.0 AND ISC') {
     throw new BuildError(`the engine ${inline.version} is licensed ${inline.license}: review NOTICE.md and LICENSE-NOTES.md`);
   }
   if (!/^MIT License\n/.test(readFileSync(enginePath('LICENSE'), 'utf8'))) {

@@ -19,8 +19,8 @@ On 25 December the Store's search still did not return it: search is a separate 
   the input-to-output workflow. Both test pictures use the same pinned asset revision.
   The README links to eleven QR Code AI pages, the scanner repository and the online demo.
 - [LICENSE-NOTES.md](LICENSE-NOTES.md): the Actor's files are MIT, and the image runs the engine
-  0.14.2, published under `MIT AND Apache-2.0`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
-  `THIRD-PARTY.md` it carries. The `Dockerfile` labels the image `MIT AND Apache-2.0`.
+  0.15.0, published under `MIT AND Apache-2.0 AND ISC`, whose `LICENSE-APACHE-2.0`, GS1 `NOTICE` and
+  `THIRD-PARTY.md` it carries. The `Dockerfile` labels the image `MIT AND Apache-2.0 AND ISC`.
 
 The workflow `integration-apify.yml` proves it on every pull request that touches the Actor:
 

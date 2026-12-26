@@ -15,7 +15,7 @@
     "node": "^22.22.2 || ^24.15.0"
   },
   "config": {
-    "wasmSha256": "a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a"
+    "wasmSha256": "6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -30,7 +30,7 @@
     "test:directory": "node test/directory.mjs"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.2"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.15.0"
   },
   "devDependencies": {
     "@wordpress/scripts": "37.2.0",

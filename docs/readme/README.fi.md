@@ -43,20 +43,20 @@ Tämä viivakoodinlukija on avointa lähdekoodia, lukee myös QR-koodit ja toimi
 Tämän marjapaketin osoitelapussa on yksi QR-koodi ja yksi viivakoodi. Asenna `qrscan` Homebrew'lla macOS- tai Linux-koneelle ([Windows ja muut järjestelmät](#komentorivi)) ja lue sitten kuva:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fi/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Yksi lukukerta antaa molemmat koodit: QR-koodin linkin ja viivakoodin tuotekoodin.
 
 ```text
-["qr_code","https://qrcode-ai.com/fi-FI"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/fi-FI
+code128	STOCK-4827
 ```
 
-Tässä [`jq`](https://jqlang.org) poimii raportista kaksi kenttää. Ilman sitä `qrscan parcel.jpg` tulostaa koko raportin JSON-muodossa ja kertoo, missä kohdassa kuvaa kukin koodi on, ja `qrscan parcel.jpg --pretty` näyttää helppolukuisen yhteenvedon.
+Tässä `--plain` tulostaa kustakin koodista yhden rivin, jolla on koodin muoto ja teksti. Ilman sitä `qrscan parcel.jpg` tulostaa koko raportin JSON-muodossa ja kertoo, missä kohdassa kuvaa kukin koodi on, ja `qrscan parcel.jpg --pretty` näyttää helppolukuisen yhteenvedon.
 
 Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fi/) lukee kuvasi suoraan selaimessa samalla moottorilla.
 
@@ -92,14 +92,14 @@ Jos haluat lukea torikuvan itse, poista aikaraja valinnalla `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/fi/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Kaikki kahdeksan [testikuvaa](../assets/scenes/README.md) ja jokaisen koodin tarkka teksti ovat koodivarastossa (englanniksi).
 
 ## Asennus
 
-Kaikissa paketeissa on sama moottori, ja raportti on kaikkialla samanlainen. Julkaistu versio on 0.14.2. Pakettien sivut ja laajennuskaupat ovat enimmäkseen englanniksi.
+Kaikissa paketeissa on sama moottori, ja raportti on kaikkialla samanlainen. Julkaistu versio on 0.15.0. Pakettien sivut ja laajennuskaupat ovat enimmäkseen englanniksi.
 
 ### Komentorivi
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Alusta | Asennus |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS ja macOS, Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# ja .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

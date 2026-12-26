@@ -32,13 +32,14 @@ arată ce versiune oferă acum câteva dintre depozitele de mai sus. Două ghidu
 comandă</a>.</p>
 
 <h3 id="first-scan">Verifică instalarea pe o imagine de exemplu</h3>
-<p>Imaginea pe care o descarci arată un colet cu două coduri pe etichetă. Sfârșitul comenzii, cu <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
-păstrează doar formatul și textul fiecărui cod.</p>
+<p>Imaginea pe care o descarci arată un colet cu două coduri pe etichetă. Cu <code>--plain</code>, comanda afișează
+câte un rând pentru fiecare cod, cu formatul și textul lui. O versiune mai veche de <code>qrscan</code> nu cunoaște
+<code>--plain</code>: fără această opțiune, comanda afișează raportul JSON.</p>
 <pre tabindex="0" aria-label="Comenzile care citesc imaginea coletului și rezultatul lor"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -121,13 +122,13 @@ ComfyUI</a></li>
 <h2 id="try">Încearcă înainte să instalezi</h2>
 <ul>
 <li>În browser: <a {{demo}}>demoul motorului</a>{{demo.note}} și codul lui deschis pe
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (în engleză)</li>
 <li>Într-un notebook:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> sau
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (în engleză)</li>
 <li>Pe o pagină gata făcută:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (în engleză)

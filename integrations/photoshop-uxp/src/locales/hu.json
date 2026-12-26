@@ -15,7 +15,7 @@
   "hide": "Teljes jelentés elrejtése",
   "tools": "Megnyitja a qrcode-ai.com webhelyet a böngészőben.",
   "about": "A QR Code AI helyben, ezen a panelen dolgozza fel a képeket.",
-  "source": "Nyílt forráskód · MIT AND Apache-2.0",
+  "source": "Nyílt forráskód · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Először nyisson meg egy dokumentumot.",
   "noSelection": "Jelöljön ki egy területet, vagy olvassa be a teljes dokumentumot.",
   "unsupported": "Nem támogatott formátum ({detail}). Válasszon PNG, JPEG, WebP vagy GIF fájlt.",

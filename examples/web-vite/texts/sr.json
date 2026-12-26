@@ -243,7 +243,7 @@
       },
       {
         "question": "Mogu li da koristim skener u komercijalnom proizvodu?",
-        "answer": "Da. Skener je otvorenog koda. Npm paket na ovoj stranici ima licence MIT i Apache-2.0, a obe dozvoljavaju komercijalnu upotrebu ako sačuvate tekstove licenci."
+        "answer": "Da. Skener je otvorenog koda. Npm paket na ovoj stranici ima licence MIT, Apache-2.0 i ISC, a sve tri dozvoljavaju komercijalnu upotrebu ako sačuvate tekstove licenci."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Ime, verzija i SHA-256 potiču iz instaliranog paketa. Verziju mehanizma javlja modul koji radi na ovoj stranici."
   },
   "footer": {
-    "license": "Mehanizam skenera, npm paket `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ima licence MIT i Apache-2.0. [Licenca MIT](license_mit), [licenca Apache 2.0](license_apache) i [obaveštenje GS1](license_notice) stoje uz stranicu na engleskom.",
+    "license": "Mehanizam skenera, npm paket `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, ima licence MIT, Apache-2.0 i ISC. [Licenca MIT](license_mit), [licenca Apache 2.0](license_apache) i [obaveštenje GS1](license_notice) stoje uz stranicu na engleskom.",
     "makers": "QR Code & Barcode Scanner je projekat otvorenog koda koji su za [QR Code AI](home) napravili Thibaut Mélen i Nicolas Cella, SuperNovae Studio.",
     "marks": "Imena programskih jezika i proizvoda pripadaju njihovim vlasnicima i ne znače da oni podržavaju ovu stranicu.",
     "languages": "Ova stranica na drugim jezicima"

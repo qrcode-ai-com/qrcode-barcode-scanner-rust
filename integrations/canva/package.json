@@ -18,7 +18,7 @@
     "node": "^22.19.0 || >=24.0.0"
   },
   "config": {
-    "wasmSha256": "b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3"
+    "wasmSha256": "6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -33,7 +33,7 @@
     "@canva/design": "3.0.0",
     "@canva/error": "2.2.2",
     "@canva/intents": "2.9.0",
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.14.1",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.15.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-intl": "7.1.14"

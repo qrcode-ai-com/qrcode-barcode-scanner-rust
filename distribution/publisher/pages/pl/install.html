@@ -31,13 +31,14 @@ polsku: <a href="https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/cli">kody QR w
 poleceń</a>.</p>
 
 <h3 id="first-scan">Sprawdź instalację na przykładowym obrazie</h3>
-<p>Pobierany obraz przedstawia paczkę z dwoma kodami na etykiecie. Końcówka polecenia używa <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
-żeby zostawić tylko format i tekst każdego z nich.</p>
+<p>Pobierany obraz przedstawia paczkę z dwoma kodami na etykiecie. Z opcją <code>--plain</code> polecenie wyświetla
+po jednym wierszu dla każdego kodu, z jego formatem i tekstem. Starsza wersja <code>qrscan</code> nie zna opcji
+<code>--plain</code>: bez niej polecenie wyświetla raport JSON.</p>
 <pre tabindex="0" aria-label="Polecenia skanujące obraz paczki i ich wynik"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -119,13 +120,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Wypróbuj przed instalacją</h2>
 <ul>
 <li>W przeglądarce: <a {{demo}}>demo silnika</a>{{demo.note}} i jego kod otwarty w
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (po angielsku)</li>
 <li>W notatniku:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> lub
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (po angielsku)</li>
 <li>Na gotowej stronie:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (po angielsku)

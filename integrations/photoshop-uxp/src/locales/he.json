@@ -15,7 +15,7 @@
   "hide": "הסתרת הדוח המלא",
   "tools": "פותח את qrcode-ai.com בדפדפן.",
   "about": "QR Code AI מעבד את התמונות באופן מקומי בחלונית הזו.",
-  "source": "קוד פתוח · MIT AND Apache-2.0",
+  "source": "קוד פתוח · MIT AND Apache-2.0 AND ISC",
   "noDocument": "פתחו קודם מסמך.",
   "noSelection": "בחרו אזור או סרקו את כל המסמך.",
   "unsupported": "הפורמט אינו נתמך ({detail}). בחרו קובץ PNG, JPEG, WebP או GIF.",

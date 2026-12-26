@@ -15,7 +15,7 @@
   "hide": "전체 보고서 숨기기",
   "tools": "브라우저에서 qrcode-ai.com을 엽니다.",
   "about": "QR Code AI는 이 패널에서 이미지를 로컬로 처리합니다.",
-  "source": "오픈 소스 · MIT AND Apache-2.0",
+  "source": "오픈 소스 · MIT AND Apache-2.0 AND ISC",
   "noDocument": "먼저 문서를 여세요.",
   "noSelection": "영역을 선택하거나 전체 문서를 스캔하세요.",
   "unsupported": "지원하지 않는 형식입니다({detail}). PNG, JPEG, WebP 또는 GIF를 선택하세요.",

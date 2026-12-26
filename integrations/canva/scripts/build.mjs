@@ -37,7 +37,7 @@ export function banner(version) {
  * This file combines parts under different licenses; LICENSE-NOTES in
  * https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/canva
  * lists each part: the app's own code (MIT), the scanner engine ${own().dependencies[PACKAGE]} (MIT AND
- * Apache-2.0, with its GS1 NOTICE), Canva's SDK and App UI Kit components (Canva's licence), React
+ * Apache-2.0 AND ISC, with its GS1 NOTICE), Canva's SDK and App UI Kit components (Canva's licence), React
  * and the other npm packages (their licenses, kept below).
  */`;
 }
@@ -143,8 +143,8 @@ export async function bundle({ minify = true } = {}) {
   for (const warning of result.warnings) console.warn(`build: warning: ${warning.text}`);
   if (result.outputFiles.length !== 1) fail(`${result.outputFiles.length} output files, not one`);
   if (!inline) fail('the engine was not inlined');
-  // The banner, the publisher notices and LICENSE-NOTES.md state an engine under MIT AND Apache-2.0.
-  if (inline.license !== 'MIT AND Apache-2.0') {
+  // The banner, the publisher notices and LICENSE-NOTES.md state an engine under MIT AND Apache-2.0 AND ISC.
+  if (inline.license !== 'MIT AND Apache-2.0 AND ISC') {
     fail(`the engine ${inline.version} is licensed ${inline.license}: review the banner, the publisher notices and LICENSE-NOTES.md`);
   }
   if (!/^MIT License\n/.test(readFileSync(join(HERE, 'node_modules', ...PACKAGE.split('/'), 'LICENSE'), 'utf8'))) {

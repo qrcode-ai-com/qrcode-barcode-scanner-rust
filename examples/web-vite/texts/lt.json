@@ -243,7 +243,7 @@
       },
       {
         "question": "Ar galiu naudoti skaitytuvą komerciniame produkte?",
-        "answer": "Taip. Skaitytuvas yra atvirojo kodo. Šio puslapio npm paketui taikomos MIT ir Apache-2.0 licencijos, abi leidžia komercinį naudojimą, jei išsaugote licencijų tekstus."
+        "answer": "Taip. Skaitytuvas yra atvirojo kodo. Šio puslapio npm paketui taikomos MIT, Apache-2.0 ir ISC licencijos, visos trys leidžia komercinį naudojimą, jei išsaugote licencijų tekstus."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Pavadinimas, versija ir SHA-256 paimti iš įdiegto paketo. Variklio versiją nurodo modulis, veikiantis šiame puslapyje."
   },
   "footer": {
-    "license": "Skaitytuvo varikliui, npm paketui `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, taikomos MIT ir Apache-2.0 licencijos. Kartu su puslapiu anglų kalba pateikiama [MIT licencija](license_mit), [Apache 2.0 licencija](license_apache) ir [GS1 pranešimas](license_notice).",
+    "license": "Skaitytuvo varikliui, npm paketui `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, taikomos MIT, Apache-2.0 ir ISC licencijos. Kartu su puslapiu anglų kalba pateikiama [MIT licencija](license_mit), [Apache 2.0 licencija](license_apache) ir [GS1 pranešimas](license_notice).",
     "makers": "QR Code & Barcode Scanner yra atvirojo kodo projektas, kurį svetainei [QR Code AI](home) sukūrė Thibaut Mélen ir Nicolas Cella, SuperNovae Studio.",
     "marks": "Programavimo kalbų ir produktų pavadinimai priklauso jų savininkams ir nereiškia, kad jie remia šį puslapį.",
     "languages": "Šis puslapis kitomis kalbomis"

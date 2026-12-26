@@ -11,7 +11,7 @@ names. This check reads them as text and refuses:
   - another version, or a release URL that is not an asset of that tag of
     qrcode-ai-com/qrcode-barcode-scanner-rust;
   - a SHA-256 that the manifest of the release does not hold for that file;
-  - a license field other than the channel's spelling of MIT AND Apache-2.0, any license field
+  - a license field other than the channel's spelling of MIT AND Apache-2.0 AND ISC, any license field
     that names the AGPL, and a source build that leaves the GS1 NOTICE out;
   - panic=abort, a source build of more than the qrscan crate, or a source build that does not
     read the mixed fixture's QR code and Code 128 in the fast, frame and full profiles;
@@ -47,7 +47,7 @@ PINS = "distribution/releases/pins.toml"
 VERSION = tomllib.loads((ROOT / PINS).read_text(encoding="utf-8"))["engine"]["manifest"][1:-len(".json")]
 MANIFEST = f"distribution/releases/v{VERSION}.json"
 DOWNLOADS = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/"
-LICENSE = "MIT AND Apache-2.0"
+LICENSE = "MIT AND Apache-2.0 AND ISC"
 FIXTURE = "fixtures/symbology/mixed-code128-qr.png"
 FIXTURE_SHA256 = "c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8"
 PAYLOADS = ("https://qrc-ai.com/76xMa", "STOCK-4827")
@@ -74,43 +74,43 @@ NOTICE = "crates/qrcode-ai-gs1/NOTICE"
 # installed by the file itself unless `notice` names another one.
 RECIPES = {
     "snap": {"file": "distribution/snap/snapcraft.yaml", "version": r"^version: '{v}'$",
-             "license": r"^license: MIT AND Apache-2\.0$", "source_build": False, "notice": None},
+             "license": r"^license: MIT AND Apache-2\.0 AND ISC$", "source_build": False, "notice": None},
     "alpine": {"file": "distribution/alpine/APKBUILD", "version": r"^pkgver={v}$",
                "license": r'^license="MIT AND Apache-2\.0"$', "source_build": True},
     "msys2": {"file": "distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD",
-              "version": r"^pkgver={v}$", "license": r"^license=\('spdx:MIT AND Apache-2\.0'\)$",
+              "version": r"^pkgver={v}$", "license": r"^license=\('spdx:MIT AND Apache-2\.0 AND ISC'\)$",
               "source_build": True},
     "termux": {"file": "distribution/termux/qrcode-barcode-scanner/build.sh", "version": None,
                "license": None, "source_build": True, "smoke": None, "notice": None},
     "macports": {"file": "distribution/macports/graphics/qrcode-barcode-scanner/Portfile",
-                 "version": r"^version\s+{v}$", "license": r"^license\s+MIT Apache-2$",
+                 "version": r"^version\s+{v}$", "license": r"^license\s+MIT Apache-2 ISC$",
                  "source_build": True},
     "freebsd": {"file": "distribution/freebsd/graphics/qrcode-barcode-scanner/Makefile",
-                "version": r"^DISTVERSION=\t{v}$", "license": r"^LICENSE=\tAPACHE20 MIT\nLICENSE_COMB=\tmulti$",
+                "version": r"^DISTVERSION=\t{v}$", "license": r"^LICENSE=\tAPACHE20 ISCL MIT\nLICENSE_COMB=\tmulti$",
                 "source_build": True},
     "nix": {"file": "distribution/nix/package.nix", "version": r'^  version = "{v}";$',
-            "license": r"^    license = \[\n      lib\.licenses\.mit\n      lib\.licenses\.asl20\n    \];$",
+            "license": r"^    license = \[\n      lib\.licenses\.mit\n      lib\.licenses\.asl20\n      lib\.licenses\.isc\n    \];$",
             "source_build": True},
     "obs": {"file": "distribution/obs/qrcode-barcode-scanner.spec", "version": r"^Version:\s+{v}$",
-            "license": r"^License:\s+MIT AND Apache-2\.0( AND [A-Za-z0-9.-]+)*$", "source_build": True},
+            "license": r"^License:\s+MIT AND Apache-2\.0 AND ISC( AND [A-Za-z0-9.-]+)*$", "source_build": True},
     "ppa": {"file": "distribution/ppa/debian/rules", "version": None, "license": None,
             "source_build": True, "notice": "distribution/ppa/debian/docs"},
     "conda-cli": {"file": "distribution/conda-forge/recipes/qrcode-barcode-scanner-cli/recipe.yaml",
-                  "version": r'^  version: "{v}"$', "license": r"^  license: MIT AND Apache-2\.0$",
+                  "version": r'^  version: "{v}"$', "license": r"^  license: MIT AND Apache-2\.0 AND ISC$",
                   "source_build": True,
                   "smoke": "distribution/conda-forge/recipes/qrcode-barcode-scanner-cli/test-scan.sh"},
     "conda-python": {"file": "distribution/conda-forge/recipes/qrcode-barcode-scanner/recipe.yaml",
-                     "version": r'^  version: "{v}"$', "license": r"^  license: MIT AND Apache-2\.0$",
+                     "version": r'^  version: "{v}"$', "license": r"^  license: MIT AND Apache-2\.0 AND ISC$",
                      "source_build": False, "notice": None},
 }
 # The folders of the recipes that rebuild or repack the release, and the listings beside them.
 RELEASE_CHANNELS = {"snap", "alpine", "msys2", "macports", "freebsd", "nix", "obs", "ppa", "conda-forge", "jsr"}
 OTHER_CHANNELS = {"termux", "artifacthub", "glama"}
 EXTRA_LICENSE_LINES = {
-    "distribution/ppa/debian/copyright": r"^Files: \*\nCopyright: .+\nLicense: MIT and Apache-2\.0$",
+    "distribution/ppa/debian/copyright": r"^Files: \*\nCopyright: .+\nLicense: MIT and Apache-2\.0 and ISC$",
     "distribution/ppa/debian/changelog": r"^qrcode-barcode-scanner \({v}-1~ppa1~ubuntu24\.04\.1\) noble;",
     "distribution/artifacthub/compose-index.py": r'"io\.artifacthub\.package\.license": "AGPL-3\.0-or-later"',
-    "distribution/jsr/stage-jsr-package.py": r'^LICENSE = "MIT AND Apache-2\.0"$',
+    "distribution/jsr/stage-jsr-package.py": r'^LICENSE = "MIT AND Apache-2\.0 AND ISC"$',
 }
 # The releases up to 0.12 were under the AGPL. No recipe of a later release may say so.
 AGPL_FIELD = re.compile(r"""(?im)^\s*(?:license|licenses?)\s*[=:(]?\s*['"(]*\s*(?:spdx:)?AGPL"""
@@ -299,8 +299,8 @@ def check_hosts(root, report):
                  "glama: glama.json has only $schema and distinct maintainers",
                  "glama: glama.json holds a key Glama's schema does not define, or no maintainer")
     package = json.loads(read(root, "distribution/glama/package.json"))
-    report.check(package.get("dependencies") == {"@qrcode-ai-com/qrcode-barcode-scanner-mcp": "0.4.2"},
-                 "glama: the container installs MCP 0.4.2 exactly", "glama: package.json does not pin MCP 0.4.2")
+    report.check(package.get("dependencies") == {"@qrcode-ai-com/qrcode-barcode-scanner-mcp": "0.4.3"},
+                 "glama: the container installs MCP 0.4.3 exactly", "glama: package.json does not pin MCP 0.4.3")
     repo = read(root, "distribution/artifacthub/artifacthub-repo.yml")
     keys = set(re.findall(r"^([A-Za-z]+):", repo, re.M))
     report.check(keys <= {"repositoryID", "owners", "ignore"} and "repositoryID" in keys,
@@ -425,9 +425,9 @@ def self_test():
     altered = digest[:-1] + ("0" if digest[-1] != "0" else "1")
     cases = [
         ("an AGPL license field", "distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD",
-         "license=('spdx:MIT AND Apache-2.0')", "license=('spdx:AGPL-3.0-or-later')", "names the AGPL in a license field"),
-        ("half of the license", "distribution/snap/snapcraft.yaml", "license: MIT AND Apache-2.0", "license: MIT",
-         "does not state MIT AND Apache-2.0"),
+         "license=('spdx:MIT AND Apache-2.0 AND ISC')", "license=('spdx:AGPL-3.0-or-later')", "names the AGPL in a license field"),
+        ("half of the license", "distribution/snap/snapcraft.yaml", "license: MIT AND Apache-2.0 AND ISC", "license: MIT",
+         "does not state MIT AND Apache-2.0 AND ISC"),
         ("a build without the NOTICE", "distribution/obs/qrcode-barcode-scanner.spec",
          " crates/qrcode-ai-gs1/NOTICE", "", "leaves crates/qrcode-ai-gs1/NOTICE out"),
         ("another archive digest", "distribution/msys2/mingw-w64-qrcode-barcode-scanner/PKGBUILD",
