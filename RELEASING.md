@@ -2234,6 +2234,8 @@ Linux CLI archives of an engine release without recompilation, under its own
    the publisher compares the workspace version and ten pinned files with the record. The
    tag run waits for the `container` environment, then pushes `X.Y.Z-amd64`,
    `X.Y.Z-arm64` and the index `X.Y.Z` last.
+   When a tag run stops before it pushes anything, the tag stays where it is: repair the
+   record, freeze it with `--attempt 2`, and tag that merge commit `oci-vX.Y.Z-r2`.
 5. Dispatch **public-pull** on the tag. The image is public once both anonymous
    consumers pass.
 6. Write the digest of the index in `published.json`, point the weekly
