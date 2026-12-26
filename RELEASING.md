@@ -2247,7 +2247,7 @@ Linux CLI archives of an engine release without recompilation, under its own
 
 The [0.15.0 recipe](distribution/docker/v0.15.0/README.md) repackages the public
 `v0.15.0` Linux CLI archives, `MIT AND Apache-2.0 AND ISC`, on the base index of 21 December 2026.
-It is made as the 0.14.2 image is, with the three published crates as its source. The build on
+It is made as the image before it is, with the three published crates as its source. The build on
 `main` at `a4676470` found no known vulnerability: run `51966611463`, AMD64 artifact
 `17919051817`, ARM64 artifact `17919580358`. The
 [record](distribution/docker/v0.15.0/release-0.15.0.json) names them.
