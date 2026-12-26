@@ -1,0 +1,68 @@
+{
+  "schema": "qrscan-oci-inputs/2",
+  "version": "0.15.0",
+  "engineSource": "a807a04f8dd7b46db7147f2306fa51e2ee81ce3a",
+  "repository": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+  "license": "MIT AND Apache-2.0 AND ISC",
+  "rustc": "1.99.1",
+  "baseImage": "cgr.dev/chainguard/glibc-dynamic@sha256:8d154854285799e1f29d173513103a977f92d5445dd67477cda6d81c63f6042d",
+  "base": {
+    "os": "wolfi",
+    "packages": [
+      "ca-certificates-bundle 20261118-r0",
+      "glibc-2.44 2.44-r39",
+      "glibc-2.44-locale-posix 2.44-r39",
+      "ld-linux-2.44 2.44-r39",
+      "libgcc 16.2.0-r5",
+      "libstdc++ 16.2.0-r5",
+      "wolfi-baselayout 20230201-r31"
+    ],
+    "programs": [
+      "etc/apk/commit_hooks.d/ldconfig-commit.sh",
+      "usr/bin/ld.so",
+      "usr/bin/ldconfig"
+    ],
+    "writable": [
+      "home/nonroot",
+      "tmp",
+      "var/tmp"
+    ]
+  },
+  "scanner": {
+    "image": "ghcr.io/aquasecurity/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+    "version": "0.76.2",
+    "maxDatabaseAgeHours": 72
+  },
+  "releaseManifest": {
+    "name": "qrcode-barcode-scanner-cli-0.15.0-SHA256SUMS",
+    "sha256": "f0f2286d23986ddd063c5a684de52596ff11327d119afc306a45b6adef9d250d"
+  },
+  "platforms": {
+    "amd64": {
+      "target": "x86_64-unknown-linux-gnu",
+      "archive": "qrcode-barcode-scanner-cli-0.15.0-x86_64-unknown-linux-gnu.tar.gz",
+      "sha256": "f9d4b6c0bdf707cf36b7949f1c410238a5fdf03ba9be90752a130a0bee1dc692",
+      "binarySha256": "efab1d597e55c2eda3c3250d48751ab22df3b55c8178d9f75f960af0b0953f73"
+    },
+    "arm64": {
+      "target": "aarch64-unknown-linux-gnu",
+      "archive": "qrcode-barcode-scanner-cli-0.15.0-aarch64-unknown-linux-gnu.tar.gz",
+      "sha256": "eb2b2fb096125c97ac1aca24c8bd7321d458388e121c6d8d23171ab2014be968",
+      "binarySha256": "d1f9ce3e520b9776f2845d4989f4f1c8bfb63f2520b6395ad7338531a75eca80"
+    }
+  },
+  "sources": {
+    "qrcode-barcode-scanner-0.15.0.crate": {
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner/qrcode-barcode-scanner-0.15.0.crate",
+      "sha256": "163e6aa5ce6fa12990da6cc46f10fd20245070dc3faa4508bbbc94208b21123a"
+    },
+    "qrcode-barcode-scanner-cli-0.15.0.crate": {
+      "url": "https://static.crates.io/crates/qrcode-barcode-scanner-cli/qrcode-barcode-scanner-cli-0.15.0.crate",
+      "sha256": "64c756a417d25fa481b0f56beb222e3a8fee686e9d83ae12458f99e0fce22192"
+    },
+    "qrcode-ai-gs1-0.15.0.crate": {
+      "url": "https://static.crates.io/crates/qrcode-ai-gs1/qrcode-ai-gs1-0.15.0.crate",
+      "sha256": "515af89f2afe3549486c14ccde2f01056b4df03759deae879dbe2464625b513e"
+    }
+  }
+}

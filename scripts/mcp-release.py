@@ -27,12 +27,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.14.2"
+ENGINE_VERSION = "0.15.0"
 MCP_NAME = "io.github.qrcode-ai-com/qrcode-barcode-scanner"
 REPOSITORY = "qrcode-ai-com/qrcode-barcode-scanner-rust"
 REPOSITORY_ID = "1126991539"
 ENVIRONMENT = "npm-agents"
-SCHEMA_SHA256 = "ccc8dd3a37bf2f811876d6a580d121f4243a72aaab9376a1727d5c7281d30f6e"
+SCHEMA_SHA256 = "55587115866b79418684a289afbe259eaff2217a514583acd2d216761c00b38b"
 FILES = ("LICENSE", "README.md", "package.json", "scan-report.schema.json", "server.json", "src/cli.mjs", "src/file-access.mjs", "src/server.mjs")
 # The settings a client that installs from the MCP Registry offers its user. VS Code asks for each one
 # declared, so the size limits stay in --help and the README.

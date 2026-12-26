@@ -5,19 +5,19 @@ import { createRequire } from "node:module";
 import { isAbsolute, join, relative, resolve } from "node:path";
 
 const ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner";
-const VERSION = "0.14.2";
+const VERSION = "0.15.0";
 const MAX_BYTES = 10 * 1024 * 1024;
 // SHA-256 of each file of that engine that runs, as npm serves it. The runtime folder is inside
 // the project, and a project can arrive with that folder already filled.
 const SHA256 = {
   "index.js": "b1bb15f2b724d4291e44ce7a0ec590246bf52522cde437a47c176ff5e4ebda07",
   "native.js": "efb0a90f24f3de1a185778fc282262d82667b8d240e2bc89c20f077ee0382d7b",
-  "qrcode-barcode-scanner.darwin-arm64.node": "55f2fb053da7e8d0a90c90da15cdacdf3ae9681535960116f050288b63922d9a",
-  "qrcode-barcode-scanner.darwin-x64.node": "20421b371173ae887cc7eee03ce7fbe6f7d907607428d38119e04684ef7d78e4",
-  "qrcode-barcode-scanner.linux-arm64-gnu.node": "e9b374f08a3ba9b3c89df078cd964eaab418f4a4432fede07d5f5e4db9249847",
-  "qrcode-barcode-scanner.linux-x64-gnu.node": "26b8bc1d37103419e4fe0a257ecb27a46cfc0ee1349f4cc6b45fb48b9cd482c4",
-  "qrcode-barcode-scanner.linux-x64-musl.node": "382f569b65f5736a0a9a9e9200e37be3a7cd339f20d5b61d5dc26fb248009cab",
-  "qrcode-barcode-scanner.win32-x64-msvc.node": "ee1d2e2773f1d54a4be265abf44206a0c444312286808093a8ee69e7bb32a03e",
+  "qrcode-barcode-scanner.darwin-arm64.node": "8d7c3d6df2187f527e041a17e0bdfe19c4a98bb19c74df0c8015d4eb9fd314bd",
+  "qrcode-barcode-scanner.darwin-x64.node": "b159d518d403128cf753545045481810b562fdb44e2d26a651c9a43d0dc4fbb5",
+  "qrcode-barcode-scanner.linux-arm64-gnu.node": "0f9dc062af852f21fd342e2aac2e49e34214f92be22ea147813fd453a2c6f962",
+  "qrcode-barcode-scanner.linux-x64-gnu.node": "0103fa7f55b091b0d06ad6e6d082886f7d5aad14b8adf99cf39ed516780d8388",
+  "qrcode-barcode-scanner.linux-x64-musl.node": "c3d96e8ed0334fc41ae2d182a5165e2809915ce1c34a35d7abab47bdac89f0ff",
+  "qrcode-barcode-scanner.win32-x64-msvc.node": "027719899d66825e9ec9d5d0861ca341e9e12a019dfbc453c29a22c7f7fc2d83",
 };
 
 class InputError extends Error {
@@ -61,10 +61,10 @@ function nativeTarget() {
   if (process.platform === "linux" && ["arm64", "x64"].includes(process.arch)) {
     if (process.report) process.report.excludeNetwork = true;
     const libc = process.report?.getReport()?.header?.glibcVersionRuntime ? "gnu" : "musl";
-    if (process.arch === "arm64" && libc === "musl") throw new InputError("dependency_platform", "Linux ARM64 musl is not a published engine 0.14.2 target");
+    if (process.arch === "arm64" && libc === "musl") throw new InputError("dependency_platform", "Linux ARM64 musl is not a published engine 0.15.0 target");
     return `linux-${process.arch}-${libc}`;
   }
-  throw new InputError("dependency_platform", "This Node runtime is not one of the six published engine 0.14.2 native targets");
+  throw new InputError("dependency_platform", "This Node runtime is not one of the six published engine 0.15.0 native targets");
 }
 
 function manifest(path, name) {
@@ -162,7 +162,7 @@ try {
   const report = await engine.scan(readImage(args.image), {
     profile: args.profile, budgetMs: args.budgetMs, maxDimension: 4096, maxPixels: 16_000_000,
   });
-  if (report.versions?.scanner !== VERSION || report.versions.pipeline !== 5 || report.versions.score_contract !== 6) {
+  if (report.versions?.scanner !== VERSION || report.versions.pipeline !== 6 || report.versions.score_contract !== 6) {
     throw new InputError("report_version", "Unexpected scanner report contract; no result emitted");
   }
   process.stdout.write(`${JSON.stringify(report)}\n`);
