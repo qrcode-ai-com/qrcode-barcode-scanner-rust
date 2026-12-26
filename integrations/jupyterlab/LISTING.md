@@ -9,6 +9,7 @@ the owner's steps to publish it. PyPI has served version 0.1.0 (MIT engine 0.12.
 same day from the tag `jupyterlab-v0.1.4`. Version 0.1.5, on the same engine, is
 there since 23 December 2026, from the tag `jupyterlab-v0.1.5`. Version 0.1.6, bundling the engine
 0.14.2, is there since 25 December 2026, from the tag `jupyterlab-v0.1.6`.
+Version 0.1.7, bundling the engine 0.15.0, is there since 26 December 2026, from the tag `jupyterlab-v0.1.7`.
 [CHANGELOG.md](CHANGELOG.md) says what each version changed.
 
 Since JupyterLab 4, the Extension Manager installs with pip from PyPI; the `install.json` of the
@@ -115,6 +116,13 @@ For 0.1.6, on the engine 0.14.2:
 ```text
 c8a4b93e009abdd1448d13bc84ca6dd6e6b061eb7bcdaabd2e160e647fe6a007  jupyterlab_qrcode_barcode_scanner-0.1.6-py3-none-any.whl
 eee25fa7a12a51d9db4ea41337b3130048412c6a54c286a52c6d1216337b25c3  jupyterlab_qrcode_barcode_scanner-0.1.6.tar.gz
+```
+
+For 0.1.7, on the engine 0.15.0:
+
+```text
+c55ea3d2326bc37b64f853cb7ca13b836eaeea3861114134f3cd312bea75dab9  jupyterlab_qrcode_barcode_scanner-0.1.7-py3-none-any.whl
+1ab1be6b2828bb5ae418b4afb69e430a35494b8a5cd94efe8da38105ea95030c  jupyterlab_qrcode_barcode_scanner-0.1.7.tar.gz
 ```
 
 ## What the listing reads

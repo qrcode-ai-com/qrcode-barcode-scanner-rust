@@ -1394,7 +1394,8 @@ adapter 0.3.7 and skill 0.2.5 use the published scanner `0.13.0`;
 adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
 skill 0.2.7, released alone, uses the published scanner `0.14.1`;
 adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`;
-adapter 0.4.2 and skill 0.2.10 use the published scanner `0.14.2`. There is no
+adapter 0.4.2 and skill 0.2.10 use the published scanner `0.14.2`;
+adapter 0.4.3 and skill 0.2.11 use the published scanner `0.15.0`. There is no
 skill 0.2.8: Tessl holds that number for a package with the text of 0.2.7.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
 engine of the skill in this source: the skill can move alone, as
@@ -1697,15 +1698,15 @@ adapter and the skill back to one engine.
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.4.2 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.4.3 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.4.2` (commit `f6750d52`), whose commit and
+`server.json` from `agents-v0.4.3` (commit `e355a548`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. Run 51795904177 listed 0.4.2 on 25 December 2026 as the
-latest version. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
+workflow for review. Run 51992812165 listed 0.4.3 on 26 December 2026 as the
+latest version. Run 51795904177 listed 0.4.2 on 25 December 2026. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
 attempt: the first met GitHub's anonymous quota. Run 50963785305 listed 0.4.0 on
 22 December 2026 and run 48722715838 listed 0.3.7 on 11 December 2026. The Registry keeps them, and 0.3.1 to 0.3.6, as published
 beside it.

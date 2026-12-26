@@ -127,34 +127,34 @@ published to npm or crates.io.
 ## Published agent integrations
 
 These independently versioned integrations reuse a published native engine:
-the MCP adapter 0.4.2 runs `@qrcode-ai-com/qrcode-barcode-scanner@0.14.2`, licensed
-`MIT AND Apache-2.0`. ClawHub serves the skill 0.2.10 and the bundle 0.2.10,
-which sets up MCP 0.4.2, both on engine 0.14.2. Choose the interface your application or agent already
+the MCP adapter 0.4.3 runs `@qrcode-ai-com/qrcode-barcode-scanner@0.15.0`, licensed
+`MIT AND Apache-2.0 AND ISC`. ClawHub serves the skill 0.2.11 and the bundle 0.2.11,
+which sets up MCP 0.4.3, both on engine 0.15.0. Choose the interface your application or agent already
 supports:
 
 | Integration | Public package | Install |
 | --- | --- | --- |
-| MCP stdio adapter | [`@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2) | `npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2` |
-| Portable skill | [`qrcode-barcode-scanner@0.2.10`](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | `clawhub install qrcode-barcode-scanner --version 0.2.10` |
-| OpenClaw plugin bundle | [`@qrcode-ai-com/qrcode-barcode-scanner@0.2.10`](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.10` |
-| Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.2`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
+| MCP stdio adapter | [`@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.3) | `npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3` |
+| Portable skill | [`qrcode-barcode-scanner@0.2.11`](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | `clawhub install qrcode-barcode-scanner --version 0.2.11` |
+| OpenClaw plugin bundle | [`@qrcode-ai-com/qrcode-barcode-scanner@0.2.11`](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.11` |
+| Pi package, with the MCP adapter and the skill | [`@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.3`](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
-MCP adapter 0.4.2 passed fresh public npm installations on **Linux x64 with
-Node.js 22 and 24** in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703349970) on 25 December 2026,
-published through GitHub Trusted Publishing from its tag `agents-v0.4.2` with npm
+MCP adapter 0.4.3 passed fresh public npm installations on **Linux x64 with
+Node.js 22 and 24** in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51966208032) on 26 December 2026,
+published through GitHub Trusted Publishing from its tag `agents-v0.4.3` with npm
 provenance. On the same day the public archive, installed in an empty folder on macOS ARM64,
 read the five codes of [`market.jpg`](../docs/assets/scenes/README.md) with `scan_file` and the profile `full`.
 Its `scan_file` reads the project open in the client without a setting, and each answer
 lists the codes first and says when codes may be missing.
 
-The adapters 0.3.2 to 0.4.2, the skills 0.2.1 to 0.2.10 and engines 0.12.0 to 0.12.3 are MIT; adapter 0.3.1 with engine 0.11.0
+The adapters 0.3.2 to 0.4.3, the skills 0.2.1 to 0.2.11 and engines 0.12.0 to 0.12.3 are MIT; adapter 0.3.1 with engine 0.11.0
 keeps AGPL-3.0-or-later, and skill and bundle 0.2.0 keep MIT-0. Engine 0.15.0 is
 `MIT AND Apache-2.0 AND ISC`. ClawHub labels every skill
-MIT-0, so its page shows skills 0.2.1 to 0.2.10 as MIT-0; their files carry the MIT License.
+MIT-0, so its page shows skills 0.2.1 to 0.2.11 as MIT-0; their files carry the MIT License.
 The npx acceptance workflow also checks Linux and macOS from an empty home.
 
-Bundle 0.2.10 and skill 0.2.10 were published on ClawHub on 25 December 2026, from the commit of
-`agents-v0.4.2`. ClawHub gives the SHA-256 of the archive built from that commit for the
+Bundle 0.2.11 and skill 0.2.11 were published on ClawHub on 26 December 2026, from the commit of
+`agents-v0.4.3`. ClawHub gives the SHA-256 of the archive built from that commit for the
 bundle, and an install of the skill in an empty folder gave its five files byte for byte. The bundle has not been run in OpenClaw here yet.
 
 Bundle 0.2.8, published on ClawHub on 22 December 2026, holds the skill 0.2.6 and
@@ -172,11 +172,11 @@ its exact adapter dependency (MCP 0.4.0) through explicit setup. The adapter, sk
 bundle are versioned separately from the engine; adapter patch releases need
 not change the other integration versions.
 
-The [Official MCP Registry lists adapter 0.4.2](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
+The [Official MCP Registry lists adapter 0.4.3](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner)
 under `io.github.qrcode-ai-com/qrcode-barcode-scanner`, as its latest version. Its entry points to the
-npm package at 0.4.2. Its separate publication completed in
-[run 51795904177](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51795904177) on 25 December 2026, and on that day its exact-version and
-latest records both named npm 0.4.2 over stdio and matched the `server.json` of `agents-v0.4.2`. Each additional client or catalogue has its own acceptance checks.
+npm package at 0.4.3. Its separate publication completed in
+[run 51992812165](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51992812165) on 26 December 2026, and on that day its exact-version and
+latest records both named npm 0.4.3 over stdio and matched the `server.json` of `agents-v0.4.3`. Each additional client or catalogue has its own acceptance checks.
 
 <details>
 <summary><strong>Earlier versions and the checks each one passed</strong></summary>
@@ -302,7 +302,7 @@ the install directory in place because OpenCode stores its absolute path.
 
 ```sh
 npm install --prefix ./.qrscan-mcp --save-exact --ignore-scripts \
-  @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2
+  @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3
 opencode mcp add qrscan -- "$(command -v node)" \
   "$PWD/.qrscan-mcp/node_modules/@qrcode-ai-com/qrcode-barcode-scanner-mcp/src/cli.mjs"
 opencode mcp list
@@ -316,14 +316,14 @@ the connection, delete `qrscan` from your OpenCode configuration.
 
 ### Install the portable skill from Git in a Codex project
 
-From the project directory, install skill 0.2.10 from the commit tagged
-`agents-v0.4.2`. The [skill README at that commit](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7/skills/qrcode-barcode-scanner/README.md)
-shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanner@0.14.2`,
+From the project directory, install skill 0.2.11 from the commit tagged
+`agents-v0.4.3`. The [skill README at that commit](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/e355a548c3c69d17f31fe8c0b27b6a8fa84c6d39/skills/qrcode-barcode-scanner/README.md)
+shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanner@0.15.0`,
 and run the helper.
 
 ```sh
 DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 add \
-  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/f6750d522215f7bbf7edd9cc2cea2da7bc3f14e7/skills/qrcode-barcode-scanner \
+  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/e355a548c3c69d17f31fe8c0b27b6a8fa84c6d39/skills/qrcode-barcode-scanner \
   --skill qrcode-barcode-scanner --agent codex --copy --yes
 ```
 
@@ -333,8 +333,8 @@ To remove the skill from the project, run:
 DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 remove qrcode-barcode-scanner --agent codex --yes
 ```
 
-On 25 December 2026, Skills CLI 1.10.1 installed skill 0.2.10 in an empty project on macOS ARM64
-with Node.js 22.22.2. The CLI cloned the pinned tree from GitHub over HTTPS at the release commit.
+On 26 December 2026, Skills CLI 1.10.1 installed skill 0.2.11 in an empty project on macOS ARM64
+with Node.js 24.19.0. The CLI cloned the pinned tree from GitHub over HTTPS at the release commit.
 All five files in `.agents/skills/qrcode-barcode-scanner` matched the tag byte for byte, and
 `skills-lock.json` recorded that commit. Skill 0.2.9 installed the same way on 23 December 2026: its
 helper read the QR payload and Code 128 `STOCK-4827` of one picture together in `fast`, `frame` and
@@ -402,15 +402,15 @@ ClawHub listing of the same skill.
 
 ### Install the adapter or the skill from the release files
 
-The [agents-v0.4.2 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.2)
-carries the MCP adapter 0.4.2 archive and the skill 0.2.10, both MIT, on engine
-0.14.2 (`MIT AND Apache-2.0`). These files are copies for installation from a release page instead of a registry:
+The [agents-v0.4.3 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.3)
+carries the MCP adapter 0.4.3 archive and the skill 0.2.11, both MIT, on engine
+0.15.0 (`MIT AND Apache-2.0 AND ISC`). These files are copies for installation from a release page instead of a registry:
 
 | File | What it is | SHA-256 |
 | --- | --- | --- |
-| [`qrcode-barcode-scanner-mcp-0.4.2.tgz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.2/qrcode-barcode-scanner-mcp-0.4.2.tgz) | The npm archive of adapter 0.4.2, byte for byte | `8f6a6ec8abdbdf34a95618d638b1bf9fa1bdf9fad3a93f8a31f9baf0514d2455` |
-| [`qrcode-barcode-scanner-skill-0.2.10.zip`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.2/qrcode-barcode-scanner-skill-0.2.10.zip) | The files of the skill at `f6750d52`, the commit of the tag, in one folder | `3d69be0367727c96e8231be085f62cad089241511a0c92dfc4ef1bfa054100f9` |
-| [`qrcode-barcode-scanner-skill-0.2.10.tar.gz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.2/qrcode-barcode-scanner-skill-0.2.10.tar.gz) | The same files, without a folder | `397aba0a881cba6dd7dbd0ed5409dab1b493b0183644efa8bf3ac4ae78a1e627` |
+| [`qrcode-barcode-scanner-mcp-0.4.3.tgz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.3/qrcode-barcode-scanner-mcp-0.4.3.tgz) | The npm archive of adapter 0.4.3, byte for byte | `1dbd2aa0fd8f37b1cfe9308630fc33c4d00771e392c3708b73171d862081435c` |
+| [`qrcode-barcode-scanner-skill-0.2.11.zip`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.3/qrcode-barcode-scanner-skill-0.2.11.zip) | The files of the skill at `e355a548`, the commit of the tag, in one folder | `610d918c46f733137bffd066d7a3af06612cae6ff04c5a99bc7182c7b1ce5128` |
+| [`qrcode-barcode-scanner-skill-0.2.11.tar.gz`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.3/qrcode-barcode-scanner-skill-0.2.11.tar.gz) | The same files, without a folder | `a7883c5c3b6ce132d9afd3abda0ef11d7147ffcc43e67efd2852e3f22b27f1cd` |
 
 Each release lists its own checksums, one file per family. They share that
 release's trust and detect damaged downloads; they do not independently
@@ -420,24 +420,24 @@ Install the adapter from its file:
 
 ```sh
 npm install --prefix ./.qrscan-mcp --save-exact --ignore-scripts \
-  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.2/qrcode-barcode-scanner-mcp-0.4.2.tgz
+  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.3/qrcode-barcode-scanner-mcp-0.4.3.tgz
 ```
 
 The file holds the adapter only. npm still fetches its dependencies from the
-npm registry, among them engine 0.14.2. The integrity npm writes in your lock
-file is the one the registry publishes for 0.4.2.
+npm registry, among them engine 0.15.0. The integrity npm writes in your lock
+file is the one the registry publishes for 0.4.3.
 
 The tarball has no top-level folder. Extract it into a folder named
 `qrcode-barcode-scanner` inside the skill directory of your host:
 
 ```sh
-curl -fsSLO https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.2/qrcode-barcode-scanner-skill-0.2.10.tar.gz
+curl -fsSLO https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.3/qrcode-barcode-scanner-skill-0.2.11.tar.gz
 mkdir -p skills/qrcode-barcode-scanner
-tar -xzf qrcode-barcode-scanner-skill-0.2.10.tar.gz -C skills/qrcode-barcode-scanner
+tar -xzf qrcode-barcode-scanner-skill-0.2.11.tar.gz -C skills/qrcode-barcode-scanner
 ```
 
 The skill does not install the engine: follow its `SKILL.md`, which pins
-engine 0.14.2. To remove either install, delete its folder: `./.qrscan-mcp`
+engine 0.15.0. To remove either install, delete its folder: `./.qrscan-mcp`
 for the adapter, `skills/qrcode-barcode-scanner` for the skill.
 
 On 22 December 2026, on macOS ARM64, the five files of `agents-v0.4.0` were fetched signed out
