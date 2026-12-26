@@ -131,18 +131,24 @@ written, the Description is the place.
    |---|---|---|
    | 1. Five codes at once | `market.jpg` | `https://qrcode-ai.com`, QR Code, with the tag **Score 72 · good**, then `CRATE-07`, Data Matrix, `PAID 14.50`, Aztec, `2400612002405`, EAN-13, and `48120612`, Code 128 |
    | 2. The actions | `parcel.jpg`, then ⌘K on the first code | **Copy Text**, **Paste Text**, **Copy All Texts**, **Copy Scan Report**, over `https://qrc-ai.com/76xMa` and `STOCK-4827` |
-   | 3. A code in a picture | `museum.jpg` | `https://qrcode-ai.com/barcode-scanner`, QR Code, with the tag **Score 80 · excellent** |
-   | 4. First use | any image, with **qrscan Path** set to `/nowhere/qrscan` in the preferences | **qrscan is not installed** and the install command. Clear both preferences afterwards |
+   | 3. A Wi-Fi poster | a picture of a guest Wi-Fi poster | `WIFI:T:WPA;S:Palm House;P:sunny-side-up;;`, QR Code, with the tag **Score 88 · excellent** |
+   | 4. A sheet of shelf labels | a picture of it | `https://qrcode-ai.com`, QR Code, with the tag **Score 60 · acceptable**, then the Data Matrix and the six barcodes of the sheet |
+   | 5. A flyer before printing | a proof of the flyer | `https://qrc-ai.com/JnlKm`, QR Code, with the tag **Score 65 · acceptable** |
 
    Window Capture writes 2000 × 1250 PNG files into `integrations/raycast/metadata/`. Commit them
    there in a pull request of this repository, whose CI runs Raycast's own checker on them.
 
-   Pictures 1 to 3 were taken on 26 December 2026 in Raycast 2.18.1, with the scanner 0.15.0. They
+   The five pictures were taken on 26 December 2026 in Raycast, with the scanner 0.15.0. They
    were taken with the screen capture of macOS on a plain gradient, at the size Window Capture
    writes: Window Capture asks for the right to record the screen, which was not given. Take them
    again when the window changes.
 4. **Distribution build.** Run `npm run build` in `integrations/raycast` and open the extension
    in Raycast once more, as the checklist asks.
+
+   Done on 26 December 2026, 18:44 UTC, by an agent on the owner's Mac: the built extension read
+   the eight codes of the shelf labels and the five of the market picture, and **Copy Text** put
+   the text on the clipboard. A picture copied alone, **Paste Text** and the message without
+   `qrscan` were not tried on the screen; the tests of the command cover them.
 5. **Fork and branch.** Fork raycast/extensions on GitHub and clone the fork. Then, from this
    repository:
 
