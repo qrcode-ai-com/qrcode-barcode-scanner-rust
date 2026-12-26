@@ -155,7 +155,9 @@ def archive_bytes(files):
             member.mode = 0o755 if name.endswith(".sh") else 0o644
             archive.addfile(member, io.BytesIO(data))
     compressed = io.BytesIO()
-    with gzip.GzipFile(fileobj=compressed, mode="wb", filename="", mtime=0) as zipped:
+    with gzip.GzipFile(
+        fileobj=compressed, mode="wb", compresslevel=9, filename="", mtime=0
+    ) as zipped:
         zipped.write(stream.getvalue())
     return compressed.getvalue()
 
