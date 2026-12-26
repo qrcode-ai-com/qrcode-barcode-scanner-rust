@@ -328,6 +328,6 @@ De uitgebreide documentatie is in het Engels: de [handleiding met oefeningen](ht
 
 Wil een code maar niet scannen? Open een [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) met de foto en de versie die je gebruikt. Een beveiligingslek meld je volgens het [beveiligingsbeleid](../../SECURITY.md) (in het Engels).
 
-De broncode van het project valt onder de [MIT-licentie](../../LICENSE), de pakketten met de engine onder `MIT AND Apache-2.0`. Je mag ze gebruiken, aanpassen en verder verspreiden, ook in betaalde producten, zolang je de licentieteksten bewaart. De [uitleg over de licenties](../../LICENSING.md) (in het Engels) behandelt elk pakket.
+De broncode van het project valt onder de [MIT-licentie](../../LICENSE), de pakketten met de engine onder `MIT AND Apache-2.0 AND ISC`. Je mag ze gebruiken, aanpassen en verder verspreiden, ook in betaalde producten, zolang je de licentieteksten bewaart. De [uitleg over de licenties](../../LICENSING.md) (in het Engels) behandelt elk pakket.
 
 <sub>De namen en logo’s van talen en tools zijn van hun eigenaren. Ze staan hier alleen om de tool aan te duiden en betekenen geen samenwerking. De merken, het evenement en de prijzen op de afbeeldingen zijn verzonnen.</sub>

@@ -328,6 +328,6 @@ La documentació detallada és en anglès: la [guia amb exercicis](https://qrcod
 
 Tens un codi que no es llegeix? Obre una [incidència](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) amb la foto i la versió que fas servir. Les vulnerabilitats es comuniquen segons la [política de seguretat](../../SECURITY.md) (en anglès).
 
-El codi del projecte té [llicència MIT](../../LICENSE), i els paquets que contenen el motor, `MIT AND Apache-2.0`. Els pots fer servir, modificar i distribuir, també en un producte de pagament, sempre que conservis els textos de les llicències. La [guia de llicències](../../LICENSING.md) (en anglès) repassa cada paquet.
+El codi del projecte té [llicència MIT](../../LICENSE), i els paquets que contenen el motor, `MIT AND Apache-2.0 AND ISC`. Els pots fer servir, modificar i distribuir, també en un producte de pagament, sempre que conservis els textos de les llicències. La [guia de llicències](../../LICENSING.md) (en anglès) repassa cada paquet.
 
 <sub>Els noms i els logotips dels llenguatges i de les eines pertanyen als seus propietaris. Aquí només indiquen l'eina i no signifiquen cap col·laboració. Les marques, l'esdeveniment i els preus de les imatges són inventats.</sub>

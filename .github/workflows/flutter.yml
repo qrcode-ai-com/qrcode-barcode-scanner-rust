@@ -148,9 +148,9 @@ jobs:
       # detects in the root file named LICENSE. Run pana's own detection on
       # the staged root the inspection above dry-runs, with the Dart this job
       # already installed and the pana that scripts/pana-license-check pins
-      # in its lockfile: the step fails unless pana records exactly MIT and
-      # Apache-2.0. The order of the two texts is the stager's check.
-      - name: pana records MIT and Apache-2.0 for the staged package
+      # in its lockfile: the step fails unless pana records exactly MIT,
+      # Apache-2.0 and ISC. The order of the three texts is the stager's check.
+      - name: pana records MIT, Apache-2.0 and ISC for the staged package
         working-directory: scripts/pana-license-check
         run: |
           dart pub get --enforce-lockfile

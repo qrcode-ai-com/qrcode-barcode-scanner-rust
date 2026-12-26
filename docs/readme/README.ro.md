@@ -328,6 +328,6 @@ Documentația detaliată este în engleză: [ghidul cu exerciții](https://qrcod
 
 Ai un cod care nu se citește? Deschide un [tichet](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) cu fotografia și versiunea pe care o folosești. O vulnerabilitate se raportează conform [politicii de securitate](../../SECURITY.md) (în engleză).
 
-Codul proiectului este sub [licența MIT](../../LICENSE), iar pachetele care conțin motorul sub `MIT AND Apache-2.0`. Le poți folosi, modifica și distribui, inclusiv în produse cu plată, cât timp păstrezi textele licențelor. [Ghidul licențelor](../../LICENSING.md) (în engleză) prezintă fiecare pachet.
+Codul proiectului este sub [licența MIT](../../LICENSE), iar pachetele care conțin motorul sub `MIT AND Apache-2.0 AND ISC`. Le poți folosi, modifica și distribui, inclusiv în produse cu plată, cât timp păstrezi textele licențelor. [Ghidul licențelor](../../LICENSING.md) (în engleză) prezintă fiecare pachet.
 
 <sub>Numele și logourile limbajelor și ale instrumentelor aparțin proprietarilor lor. Ele indică doar instrumentul și nu înseamnă un parteneriat. Mărcile, evenimentul și prețurile din imagini sunt inventate.</sub>

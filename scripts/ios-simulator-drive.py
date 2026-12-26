@@ -1,13 +1,20 @@
 #!/usr/bin/env python3
-"""Run a `flutter drive` command on an iOS simulator, with a limit and one second try.
+"""Start a built app on an iOS simulator and run a `flutter drive` command on it, with a limit.
 
-  ios-simulator-drive.py run --udid UDID --app NAME --reports DIR --logs DIR [--limit SECONDS] -- COMMAND...
+  ios-simulator-drive.py run --udid UDID --runner APP --reports DIR --logs DIR [--limit SECONDS] -- COMMAND...
   ios-simulator-drive.py --self-test
 
-`flutter drive` sometimes prints "Xcode build done." and then nothing more, on a hosted macOS
-runner: the app never answers the driver. A try that reaches --limit is stopped with every process
-it started. The log of the simulator is kept, its last lines about the app are printed, the
-simulator is shut down and booted, and the command runs a second time from empty --reports.
+APP is the Runner.app that `flutter build ios --simulator --debug --target FILE` made. The program
+installs it, starts it paused with its Dart VM service on a free port of this machine, waits until
+that port answers, and runs COMMAND with `--use-existing-app` and that address.
+
+Left alone, `flutter drive` starts the app itself and learns the address from the simulator's log,
+and nowhere else. On a hosted macOS runner that log is sometimes silent: the app runs, and the
+command waits for good after "Xcode build done.".
+
+A try whose app never answers, or that reaches --limit, is stopped with every process it started.
+The log of the simulator is kept, its last lines about the app are printed, the simulator is shut
+down and booted, and a second try starts from empty --reports.
 
 Only silence gets a second try. A command that ends with an error has given its answer: a wrong
 reading or a crash fails at once, so that a second try never turns it green.
@@ -18,8 +25,10 @@ none did, 2 for usage. Stdlib only.
 import argparse
 import os
 import pathlib
+import plistlib
 import shutil
 import signal
+import socket
 import subprocess
 import sys
 import tempfile
@@ -28,8 +37,12 @@ import time
 
 NAME = "ios-simulator-drive"
 TRIES = 2
-LIMIT = 480
+LIMIT = 300
+ANSWER = 120
 SHOWN = 60
+# What `flutter drive` gives a debug app on a simulator, and an address without a secret part.
+FLAGS = ("--enable-dart-profiling", "--start-paused", "--enable-checked-mode", "--verify-entry-points",
+         "--disable-service-auth-codes")
 
 
 def say(text):
@@ -103,6 +116,30 @@ def evidence(udid, app, logs, number, seconds):
         say(f"no picture of the screen: {text.strip()[-200:]}")
 
 
+def start(udid, runner, bundle, limit):
+    """Start the app on a free port. The address its Dart VM service answers at, or None."""
+    with socket.socket() as free:
+        free.bind(("127.0.0.1", 0))
+        port = free.getsockname()[1]
+    for words in (("install", udid, str(runner)),
+                  ("launch", "--terminate-running-process", udid, bundle, *FLAGS, f"--vm-service-port={port}")):
+        code, text = simctl(*words, limit=limit)
+        if code:
+            say(f"simctl {words[0]} ended with {code}: {text.strip()[-300:]}")
+            return None
+    started = time.monotonic()
+    while time.monotonic() - started < limit:
+        try:
+            socket.create_connection(("127.0.0.1", port), timeout=2).close()
+        except OSError:
+            time.sleep(0.5)
+            continue
+        say(f"the app answers on port {port}, {time.monotonic() - started:.0f} s after its start")
+        return f"http://127.0.0.1:{port}/"
+    say(f"the app did not answer on port {port} in {limit} s")
+    return None
+
+
 def reboot(udid):
     """Shut the simulator down and wait until it has booted again."""
     simctl("shutdown", udid)
@@ -114,20 +151,24 @@ def reboot(udid):
     return code == 0
 
 
-def run(udid, app, reports, logs, limit, command):
+def run(udid, runner, reports, logs, limit, answer, command):
     logs.mkdir(parents=True, exist_ok=True)
+    bundle = plistlib.loads((runner / "Info.plist").read_bytes())["CFBundleIdentifier"]
+    app = bundle.rsplit(".", 1)[-1]
     for number in range(1, TRIES + 1):
         # A report of the try before must never be judged as a report of this one.
         shutil.rmtree(reports, ignore_errors=True)
         reports.mkdir(parents=True)
         say(f"try {number} of {TRIES}, limit {limit} s")
         started = time.monotonic()
-        code = attempt(command, logs / f"drive-try-{number}.log", limit)
+        address = start(udid, runner, bundle, answer)
+        code = address and attempt([*command, "--use-existing-app", address], logs / f"drive-try-{number}.log", limit)
         seconds = time.monotonic() - started
         if code == 0:
             say(f"passed on try {number} of {TRIES}, after {seconds:.0f} s")
             return 0
-        say(f"try {number} {'reached its limit' if code is None else f'ended with exit code {code}'} after {seconds:.0f} s")
+        ending = "had no answer from the app" if address is None else "reached its limit" if code is None else f"ended with exit code {code}"
+        say(f"try {number} {ending} after {seconds:.0f} s")
         evidence(udid, app, logs, number, seconds)
         if code is not None:
             say("FAILED: the command gave its answer, so it is not run again")
@@ -148,14 +189,25 @@ def self_test():
         calls = root / "calls"
         fake = root / "bin/xcrun"
         fake.write_text(f"""#!{sys.executable}
-import os, sys
+import os, pathlib, subprocess, sys
 open({str(calls)!r}, "a").write(" ".join(sys.argv[2:4]) + "\\n")
 if sys.argv[2] == "boot" and os.environ.get("NO_BOOT"):
     print("Unable to boot device"); sys.exit(1)
 if sys.argv[2] == "spawn":
     print("SpringBoard: com.example.pubdevConsumer was asked to open")
+if sys.argv[2] == "launch":
+    launches = pathlib.Path({str(root)!r}, "launches")
+    launches.write_text(launches.read_text() + "x")
+    port = [word for word in sys.argv if word.startswith("--vm-service-port=")][0].partition("=")[2]
+    if str(len(launches.read_text())) not in os.environ.get("SILENT", ""):
+        subprocess.Popen([sys.executable, "-c", "import socket, sys, time\\n"
+            "s = socket.create_server(('127.0.0.1', int(sys.argv[1])))\\ntime.sleep(15)", port],
+            stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 """)
         fake.chmod(0o755)
+        runner = root / "Runner.app"
+        runner.mkdir()
+        (runner / "Info.plist").write_bytes(plistlib.dumps({"CFBundleIdentifier": "com.example.pubdevConsumer"}))
         # Each stand-in counts its tries in a file; `hang` starts a child that keeps the output open.
         drive = root / "drive.py"
         drive.write_text("""
@@ -163,7 +215,7 @@ import os, pathlib, subprocess, sys, time
 plan, count, reports = sys.argv[1].split(","), pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
 number = int(count.read_text()) if count.exists() else 0
 count.write_text(str(number + 1))
-print("Xcode build done.", flush=True)
+print("drives " + " ".join(sys.argv[4:]), flush=True)
 if list(reports.iterdir()): print("STALE REPORT", flush=True)
 (reports / "fast.json").write_text(str(number + 1))
 if plan[number] == "hang":
@@ -184,21 +236,22 @@ sys.exit(int(plan[number]))
             nonlocal failures
             work = pathlib.Path(tempfile.mkdtemp(dir=root))
             calls.write_text("")
+            (root / "launches").write_text("")
             done = subprocess.run(
-                [sys.executable, __file__, "run", "--udid", "U", "--app", "pubdevConsumer", "--reports", str(work / "reports"),
-                 "--logs", str(work / "logs"), "--limit", "3", "--", sys.executable, str(drive), plan, str(work / "count"), str(work / "reports")],
+                [sys.executable, __file__, "run", "--udid", "U", "--runner", str(runner), "--reports", str(work / "reports"),
+                 "--logs", str(work / "logs"), "--limit", "3", "--answer", "3", "--", sys.executable, str(drive), plan, str(work / "count"), str(work / "reports")],
                 env={**os.environ, **setting, "PATH": f"{root / 'bin'}{os.pathsep}{os.environ['PATH']}"},
                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=120)
             asked = calls.read_text().split("\n")
             found = {
                 "exit code": done.returncode == code,
-                "tries": (work / "count").read_text() == str(tries),
+                "tries": ((work / "count").read_text() if (work / "count").exists() else "0") == str(tries),
                 "last line": says in done.stdout.strip().splitlines()[-1],
                 "reboot": ("shutdown U" in asked and "boot U" in asked) == rebooted,
                 "no stale report": "STALE REPORT" not in done.stdout,
-                "simulator's log shown": ("SpringBoard: com.example.pubdevConsumer" in done.stdout) == (plan != "0"),
-                "output shown and kept": done.stdout.count("Xcode build done.") == tries
-                    and all("Xcode build done." in (work / f"logs/drive-try-{n}.log").read_text() for n in range(1, tries + 1)),
+                "simulator's log shown": ("SpringBoard: com.example.pubdevConsumer" in done.stdout) == (plan != "0" or "SILENT" in setting),
+                "output shown and kept": done.stdout.count("drives --use-existing-app http://127.0.0.1:") == tries
+                    and sum("drives --use-existing-app" in log.read_text() for log in (work / "logs").glob("drive-try-*.log")) == tries,
             }
             child = work / "count.child"
             if child.exists():
@@ -213,8 +266,10 @@ sys.exit(int(plan[number]))
         case("two hangs stay red", "hang,hang", 1, 2, "none of the 2 tries ended in time", True)
         case("a wrong reading is not run again", "1,0", 1, 1, "gave its answer", False)
         case("a hang and then a wrong reading stay red", "hang,1", 1, 2, "gave its answer", True)
+        case("an app that never answers gets a second try", "0", 0, 1, "passed on try 2 of 2", True, SILENT="1")
+        case("two apps that never answer stay red", "0", 1, 0, "none of the 2 tries ended in time", True, SILENT="1,2")
         case("a simulator that does not boot again stays red", "hang,0", 1, 1, "no simulator for a second try", True, NO_BOOT="1")
-    print(f"self-test: {'FAILED' if failures else 'ok'} (6 cases)")
+    print(f"self-test: {'FAILED' if failures else 'ok'} (8 cases)")
     return 1 if failures else 0
 
 
@@ -224,19 +279,20 @@ def main():
     commands = parser.add_subparsers(dest="step")
     one = commands.add_parser("run")
     one.add_argument("--udid", required=True)
-    one.add_argument("--app", required=True, help="a word of the app's bundle identifier")
+    one.add_argument("--runner", required=True, type=pathlib.Path, help="the built Runner.app")
     one.add_argument("--reports", required=True, type=pathlib.Path)
     one.add_argument("--logs", required=True, type=pathlib.Path)
-    one.add_argument("--limit", type=int, default=LIMIT)
+    one.add_argument("--limit", type=int, default=LIMIT, help="seconds for the command")
+    one.add_argument("--answer", type=int, default=ANSWER, help="seconds for the app to answer")
     one.add_argument("command", nargs="+")
     args = parser.parse_args()
     if args.self_test:
         return self_test()
     if args.step != "run":
         parser.error("choose run or --self-test")
-    if not args.app.isalnum():
-        parser.error("--app is one word of letters and digits")
-    return run(args.udid, args.app, args.reports, args.logs, args.limit, args.command)
+    if not (args.runner / "Info.plist").is_file():
+        parser.error(f"{args.runner} holds no Info.plist: build the app first")
+    return run(args.udid, args.runner, args.reports, args.logs, args.limit, args.answer, args.command)
 
 
 if __name__ == "__main__":

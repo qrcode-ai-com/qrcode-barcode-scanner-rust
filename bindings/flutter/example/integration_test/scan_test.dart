@@ -86,7 +86,7 @@ void main() {
         final bytes = await asset('parcel.jpg');
         final report = await timedScan('mixed-default', bytes, profile: profile);
         expect(report.trace.enginePanics, 0);
-        expect(report.versions.pipeline, 5);
+        expect(report.versions.pipeline, 6);
         expect(report.versions.scoreContract, 6);
         // A cut report is partial: it may miss a code or leave the score
         // unjudged. So the budget is checked before the reads, and its

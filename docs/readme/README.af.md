@@ -328,6 +328,6 @@ Die uitvoerige dokumentasie is in Engels: die [gids met oefeninge](https://qrcod
 
 Het jy 'n kode wat nie gelees kan word nie? Maak 'n [kwessie](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) oop met die foto en die weergawe wat jy gebruik. 'n Sekuriteitsgaping rapporteer jy volgens die [sekuriteitsbeleid](../../SECURITY.md) (in Engels).
 
-Die projek se kode val onder die [MIT-lisensie](../../LICENSE), en die pakkette wat die enjin bevat onder `MIT AND Apache-2.0`. Jy mag hulle gebruik, verander en versprei, ook in 'n produk waarvoor mense betaal, solank jy die lisensietekste behou. Die [lisensiegids](../../LICENSING.md) (in Engels) behandel elke pakket.
+Die projek se kode val onder die [MIT-lisensie](../../LICENSE), en die pakkette wat die enjin bevat onder `MIT AND Apache-2.0 AND ISC`. Jy mag hulle gebruik, verander en versprei, ook in 'n produk waarvoor mense betaal, solank jy die lisensietekste behou. Die [lisensiegids](../../LICENSING.md) (in Engels) behandel elke pakket.
 
 <sub>Die name en logo's van tale en gereedskap behoort aan hul eienaars. Hier dui hulle net aan watter gereedskap bedoel word en beteken nie dat daar 'n vennootskap is nie. Die handelsmerke, die geleentheid en die pryse op die prente is versin.</sub>

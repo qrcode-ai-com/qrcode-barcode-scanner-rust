@@ -328,6 +328,6 @@ Detaljna dokumentacija je na engleskom: [vodič sa vežbama](https://qrcode-ai-c
 
 Imate kod koji ne može da se pročita? Otvorite [prijavu](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) sa fotografijom i verzijom koju koristite. Bezbednosni propust prijavite prema [bezbednosnim pravilima](../../SECURITY.md) (na engleskom).
 
-Kod projekta je pod [licencom MIT](../../LICENSE), a paketi koji sadrže mehanizam pod `MIT AND Apache-2.0`. Možete da ih koristite, menjate i delite, i u proizvodu koji se plaća, ako sačuvate tekstove licenci. [Vodič kroz licence](../../LICENSING.md) (na engleskom) obrađuje svaki paket.
+Kod projekta je pod [licencom MIT](../../LICENSE), a paketi koji sadrže mehanizam pod `MIT AND Apache-2.0 AND ISC`. Možete da ih koristite, menjate i delite, i u proizvodu koji se plaća, ako sačuvate tekstove licenci. [Vodič kroz licence](../../LICENSING.md) (na engleskom) obrađuje svaki paket.
 
 <sub>Nazivi i logotipi jezika i alata pripadaju njihovim vlasnicima. Ovde samo označavaju alat i ne znače partnerstvo. Brendovi, događaj i cene na slikama su izmišljeni.</sub>

@@ -1,5 +1,5 @@
 ---
-english: ad83eff94128
+english: c3ce3e78b747
 myst:
   html_meta:
     description: QR-Code- und Barcode-Scanner für Python von PyPI installieren. Fertige Wheels für Linux, macOS und Windows, ab CPython 3.9 und ohne Systembibliothek.
@@ -93,6 +93,6 @@ Alle diese Werkzeuge kommen von [QR Code AI](https://qrcode-ai.com/de-DE), genau
 
 ## Lizenz
 
-Das Paket ist kostenlos, auch für kommerzielle Zwecke, unter `MIT AND Apache-2.0`. Der Code des Projekts steht unter der MIT-Lizenz. Das GS1 Barcode Syntax Dictionary und der Lesecode, der aus rxing stammt, behalten ihre Apache-2.0-Lizenz. Ihre Hinweise liegen im Wheel.
+Das Paket ist kostenlos, auch für kommerzielle Zwecke, unter `MIT AND Apache-2.0 AND ISC`. Der Code des Projekts steht unter der MIT-Lizenz. Das GS1 Barcode Syntax Dictionary und der Lesecode, der aus rxing stammt, behalten ihre Apache-2.0-Lizenz, die QR-Code-Suche, die aus quirc stammt, ihre ISC-Lizenz. Ihre Hinweise liegen im Wheel.
 
 Weiter geht es mit [QR-Code scannen](read-qr-codes.md) oder [Barcode scannen](read-barcodes.md).

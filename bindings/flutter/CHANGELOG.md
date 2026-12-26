@@ -1,3 +1,19 @@
+## 0.15.0
+
+* The bundled engine is 0.15.0; the
+  [engine changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/CHANGELOG.md)
+  lists its changes. `scanFrame` reads many more artistic QR codes, and `scan`
+  finds more of the codes in a picture that holds several.
+* `Occurrence.redRatio` says how a code looks under a red lamp, the light of
+  many barcode readers: 0 for black on white, near 1 when the dark part almost
+  disappears. It is null where it was not measured.
+* A file that is no picture has its own message: an empty file, a PDF, a HEIC
+  photo. The error code stays `QRS-001`.
+* `versions.pipeline` is 6: code that compares it with 5 has to accept 6.
+* The package is `MIT AND Apache-2.0 AND ISC`: `LICENSE` adds the ISC text of
+  quirc, from which parts of the QR code search derive, so pub.dev names the
+  three licenses.
+
 ## 0.14.2
 
 * The example app opens on the photo of a parcel, whose label holds a QR code

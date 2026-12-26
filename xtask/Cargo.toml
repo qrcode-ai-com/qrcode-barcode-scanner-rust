@@ -10,7 +10,7 @@ authors.workspace = true
 publish = false
 
 [dependencies]
-rxing = { package = "qrcode-ai-rxing", version = "=0.10.1", default-features = false, features = [
+rxing = { package = "qrcode-ai-rxing", version = "=0.10.2", default-features = false, features = [
   "decoders",
   "encoders",
   "multi_barcode_readers",

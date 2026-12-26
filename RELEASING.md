@@ -678,7 +678,7 @@ a sound one (accepted residuals, below).
 The iOS xcframework zip carries the root `LICENSE` and `LICENSING.md`, and the
 engine's `LICENSE-APACHE-2.0`, `THIRD-PARTY.md` and GS1 `NOTICE`, inside
 `QrcodeAiScannerFFI.xcframework/`, preserving the single binary artifact at
-the archive root (the engine is `MIT AND Apache-2.0`). Inspect these files in the
+the archive root (the engine is `MIT AND Apache-2.0 AND ISC`). Inspect these files in the
 actual archive before distribution; this packaging step does not establish
 remote SwiftPM consumer readiness.
 

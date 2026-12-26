@@ -16,14 +16,16 @@ exclude = [
 ]
 
 [workspace.package]
-version = "0.14.2"
+version = "0.15.0"
 edition = "2024"
 rust-version = "1.95"
-# The engine holds Apache-2.0 material beside its MIT source: the vendored GS1
-# Barcode Syntax Dictionary with what is generated from it (crates/qrcode-ai-gs1),
-# and two reader parts derived from rxing (crates/qrcode-ai-scanner/THIRD-PARTY.md).
-# Every package that ships the engine declares both (LICENSING.md).
-license = "MIT AND Apache-2.0"
+# The engine holds Apache-2.0 and ISC material beside its MIT source: under Apache-2.0,
+# the vendored GS1 Barcode Syntax Dictionary with what is generated from it
+# (crates/qrcode-ai-gs1) and two reader parts derived from rxing; under ISC, the parts of
+# its QR code search derived from quirc, through rqrr (MIT). The notices are in
+# crates/qrcode-ai-scanner/THIRD-PARTY.md. Every package that ships the engine declares
+# the three (LICENSING.md).
+license = "MIT AND Apache-2.0 AND ISC"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/sdk"
 authors = [
@@ -45,7 +47,7 @@ authors = [
 # add `wasm_support` (the result timestamps read the JavaScript clock there).
 # Exact pin: the adapter and the copied readers follow this version's
 # sources. Consumers do not inherit our lock.
-rxing = { package = "qrcode-ai-rxing", version = "=0.10.1", default-features = false, features = [
+rxing = { package = "qrcode-ai-rxing", version = "=0.10.2", default-features = false, features = [
   "decoders",
   "multi_barcode_readers",
   "full_barcode_format_support",

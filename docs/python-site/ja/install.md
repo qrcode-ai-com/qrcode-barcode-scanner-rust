@@ -1,5 +1,5 @@
 ---
-english: ad83eff94128
+english: c3ce3e78b747
 myst:
   html_meta:
     description: Python用のQRコード・バーコードリーダーをPyPIからインストールする方法。Linux、macOS、Windows用のビルド済みwheelがあり、CPython 3.9以降で動きます。システムライブラリは不要です。
@@ -93,6 +93,6 @@ Pythonのない人には、オンラインの[QRコード読み取り](https://q
 
 ## ライセンス
 
-パッケージは`MIT AND Apache-2.0`で、商用でも無料で使えます。プロジェクト自身のコードはMITです。GS1 Barcode Syntax Dictionaryと、rxingをもとにした読み取りのコードはApache-2.0のままで、その表示はwheelに入っています。
+パッケージは`MIT AND Apache-2.0 AND ISC`で、商用でも無料で使えます。プロジェクト自身のコードはMITです。GS1 Barcode Syntax Dictionaryと、rxingをもとにした読み取りのコードはApache-2.0、quircをもとにしたQRコードの検出のコードはISCのままで、それぞれの表示はwheelに入っています。
 
 次は、[QRコードを読み取る](read-qr-codes.md)か[バーコードを読み取る](read-barcodes.md)へ進んでください。

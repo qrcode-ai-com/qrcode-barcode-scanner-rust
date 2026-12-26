@@ -179,7 +179,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 | `--retail mode1` | Groups GS1 codes by product number, the way a checkout scanner sends them. |
 | `--capabilities` | Lists the formats and readers built into this copy of `qrscan`. |
 
-The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/docs/api/cli.mdx) covers every option, transparent images
+The [command reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/cli.mdx) covers every option, transparent images
 and GS1 modes included.
 
 ## Exit codes
@@ -250,7 +250,7 @@ network request.
 This is a recorded scan of a parcel that holds the same two codes. `detections` holds one entry for
 each distinct content. Two printed copies of the same code are one entry with two `occurrences`,
 each with its measured position. A linear barcode can have two end points instead of four corners. The
-[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/spec/01-report.md) describes every field.
+[report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/spec/01-report.md) describes every field.
 
 The quality score is a software measurement of a QR code. It does not replace a hardware verifier.
 `qrscan` never opens a link that it decodes.
@@ -329,9 +329,9 @@ The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP p
 
 Releases up to 0.10.1 were published as `qrcode-ai-scanner-cli`; both install `qrscan`.
 
-`qrscan` is `MIT AND Apache-2.0`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE); the
-reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the
-crate carries both texts. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
+`qrscan` is `MIT AND Apache-2.0 AND ISC`. Our source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE); the
+reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the QR
+code search derived from quirc is under ISC. The crate carries the three texts. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

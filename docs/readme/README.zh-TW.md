@@ -330,7 +330,7 @@ score=$(qrscan poster.png --score-only --budget-ms 0) && [ "$score" -ge 70 ]
 
 有掃不出來的碼嗎？請開一個 [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)，附上照片與您使用的版本。安全性漏洞請依照[安全性政策](../../SECURITY.md)（英文）回報。
 
-專案的原始碼採用 [MIT 授權](../../LICENSE)，內含引擎的套件採用 `MIT AND Apache-2.0`。只要保留授權條款，您就可以使用、修改與再散佈，付費產品也包括在內。[授權指南](../../LICENSING.md)（英文）逐一說明每個套件。
+專案的原始碼採用 [MIT 授權](../../LICENSE)，內含引擎的套件採用 `MIT AND Apache-2.0 AND ISC`。只要保留授權條款，您就可以使用、修改與再散佈，付費產品也包括在內。[授權指南](../../LICENSING.md)（英文）逐一說明每個套件。
 
 <sub>各語言與工具的名稱及標誌屬於其擁有者，在此僅用來指明該工具，不代表合作關係。圖片中的品牌、活動與價格皆為虛構。</sub>
 

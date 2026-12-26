@@ -242,8 +242,9 @@ Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode
 ## License
 
 The source is under the [MIT License](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSE). The xcframework also holds the reader code
-derived from rxing and the GS1 Barcode Syntax Dictionary, both under Apache-2.0, so it is
-`MIT AND Apache-2.0`; it carries `LICENSE` and `LICENSING.md` inside its bundle. The
+derived from rxing and the GS1 Barcode Syntax Dictionary, both under Apache-2.0, and the QR code
+search derived from quirc, under ISC, so it is
+`MIT AND Apache-2.0 AND ISC`; it carries `LICENSE`, `LICENSING.md` and the notices inside its bundle. The
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.

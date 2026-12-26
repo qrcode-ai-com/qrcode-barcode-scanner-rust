@@ -59,9 +59,10 @@ SCREENSHOT_SIGNATURES = {".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xf
                          ".gif": (b"GIF87a", b"GIF89a"), ".webp": (b"RIFF",)}
 # pub.dev learns a package's licenses from one file: pana, its analyzer, reads the root file named
 # exactly LICENSE, finds each license text in it, and finds none when more than half of its tokens,
-# or 50 in a row, belong to no license. The package is MIT AND Apache-2.0, so its LICENSE is the
-# root MIT text, one blank line, then the Apache-2.0 text of the core (the bytes the package also
-# carries as LICENSE-APACHE-2.0). The separator holds no word, so pana counts no token in it.
+# or 50 in a row, belong to no license. The package is MIT AND Apache-2.0 AND ISC, so its LICENSE is
+# the root MIT text, the Apache-2.0 text of the core (the bytes the package also carries as
+# LICENSE-APACHE-2.0) and the ISC text of quirc, as the core's THIRD-PARTY.md quotes it, with one
+# blank line between two texts. The separator holds no word, so pana counts no token in it.
 # Every other package keeps the MIT text alone.
 FLUTTER_LICENSE_SEPARATOR = b"\n"
 
@@ -71,23 +72,33 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def flutter_license(mit, apache):
-    """The Flutter package's LICENSE: the MIT text, FLUTTER_LICENSE_SEPARATOR, the Apache-2.0 text."""
-    return mit + FLUTTER_LICENSE_SEPARATOR + apache
+def isc_text(notices):
+    """quirc's license, its name and copyright first, from the one block of THIRD-PARTY.md that quotes it."""
+    quoted = [block for block in re.findall(rb"^```text\n(.*?)^```$", notices, re.M | re.S)
+              if block.startswith(b"quirc -- ")]
+    require(len(quoted) == 1, f"{CORE}/THIRD-PARTY.md quotes quirc's license {len(quoted)} times, not once")
+    return quoted[0]
+
+
+def flutter_license(*texts):
+    """The Flutter package's LICENSE: the MIT text, the Apache-2.0 text and the ISC text, with
+    FLUTTER_LICENSE_SEPARATOR between two."""
+    return FLUTTER_LICENSE_SEPARATOR.join(texts)
 
 
 def binding_license(snapshot):
-    """The LICENSE the candidate's binding must hold: flutter_license of the root LICENSE and the
-    core's LICENSE-APACHE-2.0."""
-    apache = snapshot.get(f"{CORE}/LICENSE-APACHE-2.0")
-    require(apache is not None, f"the candidate has no {CORE}/LICENSE-APACHE-2.0")
-    return flutter_license(snapshot["LICENSE"], apache)
+    """The LICENSE the candidate's binding must hold: flutter_license of the root LICENSE, the core's
+    LICENSE-APACHE-2.0 and the ISC text of the core's THIRD-PARTY.md."""
+    sources = {name: snapshot.get(f"{CORE}/{name}") for name in ("LICENSE-APACHE-2.0", "THIRD-PARTY.md")}
+    for name, data in sources.items():
+        require(data is not None, f"the candidate has no {CORE}/{name}")
+    return flutter_license(snapshot["LICENSE"], sources["LICENSE-APACHE-2.0"], isc_text(sources["THIRD-PARTY.md"]))
 
 
 def validate_binding_license(data, snapshot):
     require(data == binding_license(snapshot),
-            f"binding LICENSE mismatch: not the root LICENSE, {FLUTTER_LICENSE_SEPARATOR!r}, then "
-            f"{CORE}/LICENSE-APACHE-2.0")
+            f"binding LICENSE mismatch: not the root LICENSE, {CORE}/LICENSE-APACHE-2.0, then the ISC text of "
+            f"{CORE}/THIRD-PARTY.md, with {FLUTTER_LICENSE_SEPARATOR!r} between two")
 
 
 def safe_name(name):
@@ -566,15 +577,16 @@ def fixture(version="0.9.0"):
     original = b'[package]\nname = "qrcode-barcode-scanner"\nversion.workspace = true\nlicense.workspace = true\n'
     workspace = b'[workspace.package]\nversion = "0.9.0"\nlicense = "MIT"\n'
     manifest = b'[package]\nname = "qrcode-barcode-scanner"\nversion = "0.9.0"\nlicense = "MIT"\n'
+    notices = b"# Notices\n\n```text\nrqrr\n```\n\n```text\nquirc -- isc\n```\n\nThe rest.\n"
     core = {"Cargo.toml": manifest, "Cargo.toml.orig": original, "LICENSE": b"license\n",
-            "LICENSE-APACHE-2.0": b"apache\n",
+            "LICENSE-APACHE-2.0": b"apache\n", "THIRD-PARTY.md": notices,
             "src/lib.rs": b"pub fn value() -> u32 { 1 }\n", "Cargo.lock": b"version = 4\n",
             ".cargo_vcs_info.json": json.dumps({"git": {"sha1": revision}, "path_in_vcs": CORE}).encode()}
     binding = b'[package]\nname = "qrcode_ai_scanner"\nversion = "0.9.0"\n[dependencies]\nscanner-core = { package = "qrcode-barcode-scanner", path = "../../../crates/qrcode-ai-scanner", features = ["serde"] }\n'
     snapshot = {"Cargo.toml": workspace, "LICENSE": b"license\n", f"{CORE}/Cargo.toml": original,
                 f"{CORE}/LICENSE": b"license\n", f"{CORE}/LICENSE-APACHE-2.0": b"apache\n",
-                f"{CORE}/src/lib.rs": core["src/lib.rs"],
-                f"{BINDING}/LICENSE": flutter_license(b"license\n", b"apache\n"),
+                f"{CORE}/THIRD-PARTY.md": notices, f"{CORE}/src/lib.rs": core["src/lib.rs"],
+                f"{BINDING}/LICENSE": flutter_license(b"license\n", b"apache\n", b"quirc -- isc\n"),
                 f"{BINDING}/pubspec.yaml": b"version: 0.9.0\n",
                 f"{BINDING}/rust/Cargo.toml": binding, f"{BINDING}/rust/Cargo.lock": b"version = 4\n"}
     core = {name: data.replace(b"0.9.0", version.encode()) for name, data in core.items()}
@@ -714,16 +726,20 @@ def self_test():
                 with self.subTest(name=name), self.assertRaises(ValueError):
                     bundle(self.pack(), self.snapshot | {name: value}, self.revision)
 
-        def test_binding_license_is_the_mit_text_then_the_apache_text(self):
-            # pana reads one LICENSE: the binding's holds both texts, in this order, byte for byte.
+        def test_binding_license_is_the_mit_text_then_the_apache_text_then_the_isc_text(self):
+            # pana reads one LICENSE: the binding's holds the three texts, in this order, byte for byte.
             mit, apache = self.snapshot["LICENSE"], self.snapshot[f"{CORE}/LICENSE-APACHE-2.0"]
+            isc = isc_text(self.snapshot[f"{CORE}/THIRD-PARTY.md"])
             staged, _ = bundle(self.pack(), self.snapshot, self.revision)
-            self.assertEqual(staged["LICENSE"], b"license\n\napache\n")
+            self.assertEqual(staged["LICENSE"], b"license\n\napache\n\nquirc -- isc\n")
             verify_staged(staged, self.snapshot, self.revision)
             for label, wrong in (("the MIT text alone", mit), ("the Apache-2.0 text alone", apache),
-                                 ("the two texts swapped", flutter_license(apache, mit)),
-                                 ("no separator", mit + apache), ("another separator", mit + b"\n---\n" + apache),
-                                 ("a line between them", mit + b"\nApache-2.0:\n" + apache)):
+                                 ("no ISC text", flutter_license(mit, apache)),
+                                 ("no Apache-2.0 text", flutter_license(mit, isc)),
+                                 ("two texts swapped", flutter_license(apache, mit, isc)),
+                                 ("no separator", mit + apache + isc),
+                                 ("another separator", b"\n---\n".join((mit, apache, isc))),
+                                 ("a line between them", mit + b"\nApache-2.0:\n" + apache + b"\n" + isc)):
                 self.assertNotEqual(wrong, staged["LICENSE"], label)
                 candidate = self.snapshot | {f"{BINDING}/LICENSE": wrong}
                 with self.subTest(label=label, entrypoint="bundle"), \
@@ -740,10 +756,18 @@ def self_test():
             candidate = self.snapshot | {f"{CORE}/LICENSE-APACHE-2.0": changed}
             with self.assertRaisesRegex(ValueError, "binding LICENSE mismatch"):
                 bundle(self.pack(core), candidate, self.revision)
-            bundle(self.pack(core), candidate | {f"{BINDING}/LICENSE": flutter_license(mit, changed)}, self.revision)
-            without = {name: data for name, data in self.snapshot.items() if name != f"{CORE}/LICENSE-APACHE-2.0"}
-            with self.assertRaisesRegex(ValueError, "no crates/qrcode-ai-scanner/LICENSE-APACHE-2.0"):
-                validate_binding_license(staged["LICENSE"], without)
+            bundle(self.pack(core), candidate | {f"{BINDING}/LICENSE": flutter_license(mit, changed, isc)},
+                   self.revision)
+            for source in ("LICENSE-APACHE-2.0", "THIRD-PARTY.md"):
+                without = {name: data for name, data in self.snapshot.items() if name != f"{CORE}/{source}"}
+                with self.subTest(without=source), \
+                        self.assertRaisesRegex(ValueError, f"no crates/qrcode-ai-scanner/{source}"):
+                    validate_binding_license(staged["LICENSE"], without)
+            # The ISC text is the one block that opens with quirc's name.
+            notices = self.snapshot[f"{CORE}/THIRD-PARTY.md"]
+            for label, wrong in (("no block", notices.replace(b"quirc -- ", b"another ")), ("two blocks", notices * 2)):
+                with self.subTest(label=label), self.assertRaisesRegex(ValueError, "not once"):
+                    isc_text(wrong)
 
         def test_refuses_previous_core_name(self):
             previous = archive_bytes({f"qrcode-ai-scanner-0.9.0/{name}": data for name, data in self.core.items()})

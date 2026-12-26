@@ -1,5 +1,5 @@
 name: pana_license_check
-description: Fails unless pana, pub.dev's analyzer, detects both licenses of a package.
+description: Fails unless pana, pub.dev's analyzer, detects every license of a package.
 publish_to: none
 
 environment:

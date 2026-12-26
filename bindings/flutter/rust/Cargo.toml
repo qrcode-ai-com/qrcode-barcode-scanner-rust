@@ -13,11 +13,12 @@
 # the edition-2024 core regardless (editions are per-crate).
 [package]
 name = "qrcode_ai_scanner"
-version = "0.14.2"
+version = "0.15.0"
 edition = "2021"
 rust-version = "1.95"
-# The library it builds holds the engine: MIT AND Apache-2.0, as the workspace (LICENSING.md).
-license = "MIT AND Apache-2.0"
+# The library it builds holds the engine: MIT AND Apache-2.0 AND ISC, as the workspace
+# (LICENSING.md).
+license = "MIT AND Apache-2.0 AND ISC"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 description = "Flutter and Dart bindings for qrcode-barcode-scanner: read QR codes and barcodes from images and camera frames."
 publish = false
@@ -57,7 +58,7 @@ overflow-checks = true
 # simulator a scan of the mixed QR/Code 128 fixture of published 0.11.0 took
 # 7336 ms in `fast` (budget 800 ms) and 6438 ms in `full` (budget 4000 ms),
 # both cut by their budgets (public-package run 44900149034, 21 November
-# 2026). bindings/flutter/README.md at v0.14.2 gives the timings with this table.
+# 2026). bindings/flutter/README.md at v0.15.0 gives the timings with this table.
 #
 # opt-level 3 is the release profile's optimization, and debug-assertions off
 # drops the standard library's and the dependencies' debug checks from the

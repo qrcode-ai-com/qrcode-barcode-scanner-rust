@@ -665,7 +665,7 @@ then scan the images.
 or the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator), then scan the picture to check it.
 
 **Is it free for a commercial product?** Yes. The source is under the MIT License and the packages that hold the engine
-under `MIT AND Apache-2.0`. Keep the license texts that come with the package.
+under `MIT AND Apache-2.0 AND ISC`. Keep the license texts that come with the package.
 
 ## Compare scanner options
 
@@ -743,7 +743,7 @@ each language in turn.
 
 Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of [SuperNovae Studio](https://github.com/supernovae-st).
 
-MIT for project-authored source, `MIT AND Apache-2.0` for the packages built from it that hold the engine; published archives retain their packaged license. [Licensing](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
+MIT for project-authored source, `MIT AND Apache-2.0 AND ISC` for the packages built from it that hold the engine; published archives retain their packaged license. [Licensing](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md)
 · [Code of Conduct](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CODE_OF_CONDUCT.md) · [Security policy](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/SECURITY.md)
 · Commercial enquiries: `studio.supernovae@gmail.com`.
 

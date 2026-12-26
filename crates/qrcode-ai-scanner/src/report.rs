@@ -1150,12 +1150,15 @@ impl Versions {
     pub fn current() -> Self {
         Self {
             scanner: env!("CARGO_PKG_VERSION").to_owned(),
-            // pipeline 5: every physical copy of a content measured as an
+            // pipeline 6: more linear symbologies held for a second agreeing
+            // line, the light of a retail number's own row checked, a second
+            // look around the QR Codes already read, a small copy read last.
+            // Pipeline 5: every physical copy of a content measured as an
             // occurrence (equal linear copies no longer collapse in the
             // multiple reader) and the capacities a scan reached published.
             // Pipeline 4: native-resolution linear completion after a QR
             // pyramid read, plus independently confirmed DataBar reads.
-            pipeline: 5,
+            pipeline: 6,
             // score contract 6: the correction margin measured in the image
             // (the widest verified sampling of the symbol, whatever read
             // it), so one design keeps one margin at every export size;
@@ -1740,9 +1743,9 @@ mod tests {
         let v = Versions::current();
         assert_eq!(v.scanner, env!("CARGO_PKG_VERSION"));
         assert_eq!(
-            v.pipeline, 5,
-            "pipeline v5 = occurrences of every physical copy and the capacities \
-             reached; a bump must be deliberate"
+            v.pipeline, 6,
+            "pipeline v6 = more linear reads held for a second line, a second \
+             look around the QR Codes read, a small copy; a bump must be deliberate"
         );
         assert_eq!(
             v.score_contract, 6,

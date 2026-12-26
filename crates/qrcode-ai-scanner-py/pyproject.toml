@@ -10,10 +10,11 @@ name = "qrcode-barcode-scanner"
 description = "QR code scanner and barcode reader for Python: decodes QR Code, Data Matrix, PDF417, EAN, UPC, Code 128 and more from images, offline, with no system library to install."
 requires-python = ">=3.9"
 readme = "README.md"
-# The extension module holds the engine: its MIT source and its Apache-2.0
-# parts, the vendored GS1 Barcode Syntax Dictionary and the reader code derived
-# from rxing (LICENSING.md).
-license = "MIT AND Apache-2.0"
+# The extension module holds the engine: its MIT source, its Apache-2.0 and ISC
+# parts. Under Apache-2.0, the vendored GS1 Barcode Syntax Dictionary and the
+# reader code derived from rxing; under ISC, the QR code search derived from
+# quirc (LICENSING.md).
+license = "MIT AND Apache-2.0 AND ISC"
 # PEP 639: the license texts ship in the wheel (.dist-info/licenses/) and the
 # sdist: this directory's copies of the root LICENSE, of the Apache-2.0 text, of
 # the GS1 notice and of the notices of the reader code derived from rxing, rqrr

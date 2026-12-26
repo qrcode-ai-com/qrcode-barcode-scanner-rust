@@ -221,7 +221,7 @@ expression: full_report()
   },
   "versions": {
     "scanner": "[crate-version]",
-    "pipeline": 5,
+    "pipeline": 6,
     "score_contract": 6
   }
 }

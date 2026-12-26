@@ -207,18 +207,18 @@
       {
         "stage": "pyramid",
         "transforms_tried": 1,
-        "ms": 8.870234,
+        "ms": 7.35497,
         "detections_found": 2
       },
       {
         "stage": "direct",
         "transforms_tried": 1,
-        "ms": 1.247794,
+        "ms": 1.0834009999999998,
         "detections_found": 0
       }
     ],
     "engine_panics": 0,
-    "total_ms": 10.490189,
+    "total_ms": 9.125316,
     "budget_exhausted": false,
     "saturation": {
       "reads": false,
@@ -227,8 +227,8 @@
     }
   },
   "versions": {
-    "scanner": "0.14.2",
-    "pipeline": 5,
+    "scanner": "0.15.0",
+    "pipeline": 6,
     "score_contract": 6
   }
 }

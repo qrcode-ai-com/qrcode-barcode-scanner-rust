@@ -6619,7 +6619,7 @@
       "path": "terms/index.html",
       "url": "/terms/",
       "title": "Licences of the QR code and barcode scanner",
-      "description": "The licences of the QR Code AI scanner: MIT source code, Apache-2.0 parts, the notices of its Adobe panels, and the terms each earlier release keeps."
+      "description": "The licences of the QR Code AI scanner: MIT source code, Apache-2.0 and ISC parts, the notices of its Adobe panels, and the terms each earlier release keeps."
     },
     {
       "source": "pages/privacy.html",

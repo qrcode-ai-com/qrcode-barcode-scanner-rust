@@ -139,8 +139,9 @@ To compare with another reader, open the file in the online [QR code scanner](ht
 
 ## License
 
-The addon is `MIT AND Apache-2.0`: our source is under the MIT License, and the reader code derived
-from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0. The
+The addon is `MIT AND Apache-2.0 AND ISC`: our source is under the MIT License, the reader code
+derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the QR code search
+derived from quirc is under ISC. The
 [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part, and the
 [source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) is public.
 

@@ -25,9 +25,10 @@
     <Description>QR code reader and barcode scanner library for C# and .NET, on Windows, Linux and macOS. Reads QR Code, Data Matrix, Aztec, PDF417, Code 128, EAN, UPC and more from an image, offline, and explains GS1 codes and GS1 Digital Links. The engine is inside the package: no native library to install, no key and no network call.</Description>
     <PackageTags>qr-code;qrcode;barcode;scanner;reader;decoder;csharp;dotnet;qr-code-reader;barcode-reader;barcode-scanner;data-matrix;datamatrix;pdf417;aztec;code128;ean;upc;gs1;gs1-digital-link</PackageTags>
     <PackageReleaseNotes>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md</PackageReleaseNotes>
-    <!-- The native libraries hold the MIT engine and its Apache-2.0 parts: the GS1 Barcode Syntax
-         Dictionary and the reader code derived from rxing. -->
-    <PackageLicenseExpression>MIT AND Apache-2.0</PackageLicenseExpression>
+    <!-- The native libraries hold the MIT engine, its Apache-2.0 parts (the GS1 Barcode Syntax
+         Dictionary and the reader code derived from rxing) and its ISC part, the QR code search
+         derived from quirc. -->
+    <PackageLicenseExpression>MIT AND Apache-2.0 AND ISC</PackageLicenseExpression>
     <PackageProjectUrl>https://qrcode-ai.com/en-US/qr-code-scanner/sdk/dotnet</PackageProjectUrl>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageIcon>icon.png</PackageIcon>
@@ -53,7 +54,8 @@
     <None Include="../../README.md" Pack="true" PackagePath="/" Visible="false" />
     <None Include="../../icon.png" Pack="true" PackagePath="/" Visible="false" />
     <!-- The license texts of what the package holds, at its root: the MIT LICENSE, the Apache-2.0
-         text, the GS1 notice and the rxing notices. scripts/dotnet-package.py inspect requires them. -->
+         text, the GS1 notice, and THIRD-PARTY.md with the rxing notices and the ISC text.
+         scripts/dotnet-package.py inspect requires them. -->
     <None Include="../../../../LICENSE" Pack="true" PackagePath="/" Visible="false" />
     <None Include="../../../../crates/qrcode-ai-scanner/LICENSE-APACHE-2.0" Pack="true" PackagePath="/" Visible="false" />
     <None Include="../../../../crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE" Pack="true" PackagePath="/" Visible="false" />

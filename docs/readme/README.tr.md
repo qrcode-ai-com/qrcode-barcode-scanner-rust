@@ -328,6 +328,6 @@ Ayrıntılı belgeler İngilizcedir: [kılavuz ve uygulamalı dersler](https://q
 
 Okunmayan bir kod mu var? Fotoğrafı ve kullandığınız sürümü ekleyerek bir [issue](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) açın. Güvenlik açıklarını [güvenlik politikasına](../../SECURITY.md) (İngilizce) göre bildirin.
 
-Projenin kaynak kodu [MIT lisansı](../../LICENSE) ile, motoru içeren paketler `MIT AND Apache-2.0` ile sunulur. Lisans metinlerini koruduğunuz sürece ücretli ürünler dâhil her yerde kullanabilir, değiştirebilir ve yeniden dağıtabilirsiniz. [Lisans kılavuzu](../../LICENSING.md) (İngilizce) her paketi ayrı ayrı açıklar.
+Projenin kaynak kodu [MIT lisansı](../../LICENSE) ile, motoru içeren paketler `MIT AND Apache-2.0 AND ISC` ile sunulur. Lisans metinlerini koruduğunuz sürece ücretli ürünler dâhil her yerde kullanabilir, değiştirebilir ve yeniden dağıtabilirsiniz. [Lisans kılavuzu](../../LICENSING.md) (İngilizce) her paketi ayrı ayrı açıklar.
 
 <sub>Dillerin ve araçların adları ile logoları sahiplerine aittir. Yalnızca ilgili aracı belirtir, bir ortaklık anlamına gelmez. Görsellerdeki markalar, etkinlik ve fiyatlar uydurmadır.</sub>

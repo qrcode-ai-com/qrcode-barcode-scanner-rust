@@ -3,11 +3,12 @@
 # Versions are spelled out because excluded crates cannot inherit `workspace = true`.
 [package]
 name = "qrcode-ai-scanner-uniffi"
-version = "0.14.2"
+version = "0.15.0"
 edition = "2024"
 rust-version = "1.95"
-# The library it builds holds the engine: MIT AND Apache-2.0, as the workspace (LICENSING.md).
-license = "MIT AND Apache-2.0"
+# The library it builds holds the engine: MIT AND Apache-2.0 AND ISC, as the workspace
+# (LICENSING.md).
+license = "MIT AND Apache-2.0 AND ISC"
 repository = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 description = "Kotlin/Android + Swift/iOS bindings for qrcode-barcode-scanner via UniFFI."
 publish = false

@@ -96,9 +96,10 @@ NOTICES = {"LICENSE-APACHE-2.0": "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
 FIELDS = {
     "name": GEM,
     "authors": ["QR Code AI"],
-    # The native library holds the MIT engine and its Apache-2.0 parts, both at once. RubyGems
-    # accepts one SPDX identifier per entry, not an expression: LICENSE-NOTES.md says both apply.
-    "licenses": ["MIT", "Apache-2.0"],
+    # The native library holds the MIT engine, its Apache-2.0 parts and its ISC part, all at once.
+    # RubyGems accepts one SPDX identifier per entry, not an expression: LICENSE-NOTES.md says the
+    # three apply.
+    "licenses": ["MIT", "Apache-2.0", "ISC"],
     "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk",
     "metadata": {"bug_tracker_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues",
                  "changelog_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md",

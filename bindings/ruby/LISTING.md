@@ -15,7 +15,7 @@ One version of the gem `qrcode-barcode-scanner`, as five platform gems built by
 | Platforms | `x86_64-linux-gnu`, `aarch64-linux-gnu`, `x86_64-darwin`, `arm64-darwin`, `x64-mingw-ucrt` |
 | Summary | Read QR codes and barcodes from an image in Ruby, in process. |
 | Authors | QR Code AI |
-| Licenses | MIT and Apache-2.0, both at once (`LICENSE-NOTES.md` says why; the gem ships both texts, `NOTICE` and `THIRD-PARTY.md`) |
+| Licenses | MIT, Apache-2.0 and ISC, all at once (`LICENSE-NOTES.md` says why; the gem ships the three texts, `NOTICE` and `THIRD-PARTY.md`) |
 | Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner/sdk` |
 | Documentation | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/ruby/README.md` |
 | Changelog | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md` |

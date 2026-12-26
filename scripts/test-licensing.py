@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the MIT source grant, the MIT AND Apache-2.0 packages that hold the engine, and that
+"""Check the MIT source grant, the MIT AND Apache-2.0 AND ISC packages that hold the engine, and that
 published or third-party artifacts are not relabelled."""
 import importlib.util
 import json
@@ -24,6 +24,16 @@ def listed_readmes():
     return [line for line in lines if line and not line.startswith('#')]
 
 
+def engine_license(version):
+    """The license the engine release VERSION is published under."""
+    parts = tuple(int(part) for part in version.split('.'))
+    if parts > (0, 14, 2):
+        return 'MIT AND Apache-2.0 AND ISC'
+    if parts >= (0, 13):
+        return 'MIT AND Apache-2.0'
+    return 'MIT' if parts >= (0, 12) else 'AGPL-3.0-or-later'
+
+
 class LicensingTests(unittest.TestCase):
     def test_owned_license_copies_are_standard_mit_with_requested_credits(self):
         license_text = (ROOT / 'LICENSE').read_text()
@@ -40,17 +50,23 @@ class LicensingTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertEqual((ROOT / path / 'LICENSE').read_bytes(), license_text.encode())
 
-    def test_flutter_license_holds_the_mit_text_then_the_apache_text(self):
+    def test_flutter_license_holds_the_mit_text_the_apache_text_and_the_isc_text(self):
         # pana, pub.dev's analyzer, reads only the package's root LICENSE: the Flutter package's holds
-        # the MIT text, then the Apache-2.0 text, so pub.dev finds both. stage-flutter-package.py
-        # defines the form; its separator holds no word, so pana counts no unclaimed token in it.
+        # the MIT text, the Apache-2.0 text, then the ISC text, so pub.dev finds the three.
+        # stage-flutter-package.py defines the form; its separator holds no word, so pana counts no
+        # unclaimed token in it.
         mit = (ROOT / 'LICENSE').read_bytes()
         apache = (ROOT / 'crates/qrcode-ai-scanner/LICENSE-APACHE-2.0').read_bytes()
+        isc = staging.isc_text((ROOT / 'crates/qrcode-ai-scanner/THIRD-PARTY.md').read_bytes())
+        for words in (b'Copyright (C) 2010-2012 Daniel Beer', b'ISC License',
+                      b'Permission to use, copy, modify, and/or distribute this software'):
+            self.assertIn(words, isc)
         flutter = (ROOT / 'bindings/flutter/LICENSE').read_bytes()
-        self.assertEqual(flutter, staging.flutter_license(mit, apache))
-        self.assertTrue(flutter.startswith(mit) and flutter.endswith(apache))
-        # The root text ends its last line, so the separator makes one blank line between the two.
-        self.assertTrue(mit.endswith(b'\n') and not mit.endswith(b'\n\n'))
+        self.assertEqual(flutter, staging.flutter_license(mit, apache, isc))
+        self.assertTrue(flutter.startswith(mit) and flutter.endswith(isc) and apache in flutter)
+        # Each text ends its last line, so the separator makes one blank line between two.
+        for text in (mit, apache, isc):
+            self.assertTrue(text.endswith(b'\n') and not text.endswith(b'\n\n'))
         self.assertRegex(staging.FLUTTER_LICENSE_SEPARATOR, rb'\A\s*\Z')
         self.assertEqual((ROOT / 'bindings/flutter/LICENSE-APACHE-2.0').read_bytes(), apache)
 
@@ -68,33 +84,37 @@ class LicensingTests(unittest.TestCase):
         self.assertIn('The recipe is licensed under [0BSD](LICENSE).',
                       (ROOT / 'distribution/aur/README.md').read_text())
 
-    def test_packages_that_hold_the_engine_declare_mit_and_apache(self):
-        # The engine holds the GS1 Barcode Syntax Dictionary and the rxing-derived reader code,
-        # both Apache-2.0: every package built from this source that holds it declares both.
-        both = 'MIT AND Apache-2.0'
-        self.assertEqual(tomllib.loads((ROOT / 'Cargo.toml').read_text())['workspace']['package']['license'], both)
+    def test_packages_that_hold_the_engine_declare_mit_apache_and_isc(self):
+        # The engine holds the GS1 Barcode Syntax Dictionary and the rxing-derived reader code, both
+        # Apache-2.0, and the QR code search derived from quirc, ISC: every package built from this
+        # source that holds it declares the three.
+        terms = 'MIT AND Apache-2.0 AND ISC'
+        self.assertEqual(tomllib.loads((ROOT / 'Cargo.toml').read_text())['workspace']['package']['license'], terms)
         for path in ('bindings/flutter/rust', 'crates/qrcode-ai-scanner-py', 'crates/qrcode-ai-scanner-uniffi'):
             with self.subTest(path=path):
-                self.assertEqual(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license'], both)
-        for path in ('crates/qrcode-ai-gs1', 'crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli',
+                self.assertEqual(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license'], terms)
+        # The GS1 crate holds the dictionary and none of the reader code: MIT and Apache-2.0 alone.
+        self.assertEqual(tomllib.loads((ROOT / 'crates/qrcode-ai-gs1/Cargo.toml').read_text())['package']['license'],
+                         'MIT AND Apache-2.0')
+        for path in ('crates/qrcode-ai-scanner', 'crates/qrcode-ai-scanner-cli',
                      'crates/qrcode-ai-scanner-node', 'crates/qrcode-ai-scanner-wasm'):
             with self.subTest(path=path):
                 self.assertIs(tomllib.loads((ROOT / path / 'Cargo.toml').read_text())['package']['license']['workspace'],
                               True)
-        self.assertEqual(json.loads((ROOT / 'crates/qrcode-ai-scanner-node/package.json').read_text())['license'], both)
-        self.assertIn(f'pkg.license = "{both}";', (ROOT / 'scripts/patch-wasm-pkg.mjs').read_text())
+        self.assertEqual(json.loads((ROOT / 'crates/qrcode-ai-scanner-node/package.json').read_text())['license'], terms)
+        self.assertIn(f'pkg.license = "{terms}";', (ROOT / 'scripts/patch-wasm-pkg.mjs').read_text())
         python = tomllib.loads((ROOT / 'crates/qrcode-ai-scanner-py/pyproject.toml').read_text())['project']
-        self.assertEqual(python['license'], both)
+        self.assertEqual(python['license'], terms)
         self.assertEqual(python['license-files'], ['LICENSE', 'LICENSE-APACHE-2.0', 'NOTICE', 'THIRD-PARTY.md'])
         project = ET.parse(ROOT / 'bindings/dotnet/src/QRCodeAI.QRCodeBarcodeScanner/QRCodeAI.QRCodeBarcodeScanner.csproj')
-        self.assertEqual(project.find('.//PackageLicenseExpression').text, both)
-        # RubyGems takes one SPDX identifier per entry: both are listed, and both apply.
+        self.assertEqual(project.find('.//PackageLicenseExpression').text, terms)
+        # RubyGems takes one SPDX identifier per entry: the three are listed, and the three apply.
         gemspec = (ROOT / 'bindings/ruby/qrcode-barcode-scanner.gemspec').read_text()
-        self.assertIn('spec.licenses = %w[MIT Apache-2.0]', gemspec)
+        self.assertIn('spec.licenses = %w[MIT Apache-2.0 ISC]', gemspec)
         self.assertNotIn("spec.license = 'MIT'", gemspec)
         # One POM entry holding the expression: several entries would read as a choice.
         gradle = (ROOT / 'bindings/kotlin/qrcodeaiscanner/build.gradle.kts').read_text()
-        self.assertEqual(re.findall(r'name\.set\("([^"]*(?:MIT|Apache|AGPL)[^"]*)"\)', gradle), [both])
+        self.assertEqual(re.findall(r'name\.set\("([^"]*(?:MIT|Apache|AGPL)[^"]*)"\)', gradle), [terms])
 
     def test_wrappers_that_hold_no_engine_declare_mit(self):
         # These run qrscan or install a published engine; that engine keeps its own terms.
@@ -162,7 +182,7 @@ class LicensingTests(unittest.TestCase):
             with self.subTest(name=name):
                 self.assertIn(f'"{name}": "{path}"', stage)
                 self.assertIn(f' {path} ', workflow)
-        self.assertIn(f"For engine {pin['engine']['tag'][1:]} this is `MIT AND Apache-2.0`",
+        self.assertIn(f"For engine {pin['engine']['tag'][1:]} this is `{engine_license(pin['engine']['tag'][1:])}`",
                       ' '.join((ROOT / 'bindings/swift/package/LICENSE-NOTES.md').read_text().split()))
 
     def test_flutter_guide_keeps_the_published_terms(self):
@@ -201,44 +221,45 @@ class LicensingTests(unittest.TestCase):
         # Each Linux recipe wraps published CLI bytes, so it states the license of the release it
         # pins: AGPL-3.0-or-later up to 0.11.x, MIT from 0.12.0 to 0.12.3, MIT AND Apache-2.0 from
         # 0.13.0, whose engine holds the GS1 Barcode Syntax Dictionary (Apache-2.0): from then on the
-        # archive holds the GS1 NOTICE and each recipe carries it. The pin is read from the recipe.
+        # archive holds the GS1 NOTICE and each recipe carries it. Later releases add ISC, for the QR
+        # code search derived from quirc (engine_license). The pin is read from the recipe.
         def pinned(relative, pattern):
             found = re.search(pattern, (ROOT / relative).read_text(), re.M)
             self.assertIsNotNone(found, f'{relative} does not pin a version')
             return found[1]
-
-        def expected(version):
-            parts = tuple(int(part) for part in version.split('.'))
-            if parts >= (0, 13, 0):
-                return 'MIT AND Apache-2.0'
-            return 'MIT' if parts[:2] >= (0, 12) else 'AGPL-3.0-or-later'
 
         def carries_notice(relative, license, times=1):
             # The GS1 NOTICE goes with the Apache-2.0 material, from 0.13.0 on, and only then:
             # an older archive has no such member, and taking it would fail the build.
             found = len(re.findall(r'\bNOTICE\b', (ROOT / relative).read_text()))
             self.assertEqual(found, times if 'Apache-2.0' in license else 0, relative)
-        license = expected(pinned('distribution/aur/PKGBUILD', r'^pkgver=(\S+)$'))
+        license = engine_license(pinned('distribution/aur/PKGBUILD', r'^pkgver=(\S+)$'))
         self.assertIn(f"\nlicense=('{license}')\n", (ROOT / 'distribution/aur/PKGBUILD').read_text())
         carries_notice('distribution/aur/PKGBUILD', license)
-        license = expected(pinned('distribution/aur/.SRCINFO', r'^\tpkgver = (\S+)$'))
+        license = engine_license(pinned('distribution/aur/.SRCINFO', r'^\tpkgver = (\S+)$'))
         self.assertIn(f'\tlicense = {license}\n', (ROOT / 'distribution/aur/.SRCINFO').read_text())
         appdata = ET.parse(ROOT / 'distribution/appimage/qrcode-barcode-scanner.appdata.xml')
-        license = expected(appdata.find('.//releases/release').get('version'))
+        license = engine_license(appdata.find('.//releases/release').get('version'))
         self.assertEqual(appdata.find('.//project_license').text, license)
-        self.assertEqual(expected(pinned('distribution/appimage/build.sh', r'^version=(\S+)$')), license)
+        self.assertEqual(engine_license(pinned('distribution/appimage/build.sh', r'^version=(\S+)$')), license)
         carries_notice('distribution/appimage/build.sh', license)
-        license = expected(pinned('distribution/rpm/qrcode-barcode-scanner.spec', r'^Version:\s+(\S+)$'))
+        license = engine_license(pinned('distribution/rpm/qrcode-barcode-scanner.spec', r'^Version:\s+(\S+)$'))
         terms = pinned('distribution/rpm/qrcode-barcode-scanner.spec', r'^License:\s+(.+)$').split(' AND ')
-        # The payload's third-party terms include MIT at every version; AGPL is only the scanner's.
-        self.assertEqual(terms[:license.count(' AND ') + 1], license.split(' AND '))
+        # The payload's third-party terms include MIT at every version, and ISC, which the list names
+        # once; AGPL is only the scanner's.
+        own = license.split(' AND ')
+        self.assertEqual(terms[:len(own[:2])], own[:2])
+        self.assertLessEqual(set(own), set(terms))
+        self.assertEqual(len(terms), len(set(terms)), 'the spec names a license twice')
         carries_notice('distribution/rpm/qrcode-barcode-scanner.spec', license, times=2)
         self.assertEqual(terms.count('AGPL-3.0-or-later'), int(license == 'AGPL-3.0-or-later'))
-        license = expected(pinned('distribution/debian/build.sh', r'^version=(\S+)$'))
+        license = engine_license(pinned('distribution/debian/build.sh', r'^version=(\S+)$'))
         copyright = re.search(r"^cat >\"\$docdir/copyright\" <<'COPYRIGHT'\n(.*?)^COPYRIGHT$",
                               (ROOT / 'distribution/debian/build.sh').read_text(), re.M | re.S)[1]
         spelled = {'MIT': 'distributed under the MIT License.',
                    'MIT AND Apache-2.0': 'distributed under the MIT License and the Apache License 2.0',
+                   'MIT AND Apache-2.0 AND ISC':
+                       'distributed under the MIT License, the Apache License 2.0 and the ISC License',
                    'AGPL-3.0-or-later': 'distributed under AGPL-3.0-or-later'}
         for terms_of, phrase in spelled.items():
             (self.assertIn if terms_of == license else self.assertNotIn)(phrase, ' '.join(copyright.split()))
@@ -248,7 +269,7 @@ class LicensingTests(unittest.TestCase):
         # The Termux recipe builds the source archive of the release it pins, a git archive of the
         # tagged tree, and installs license files of that tree.
         termux = 'distribution/termux/qrcode-barcode-scanner/build.sh'
-        license = expected(pinned(termux, r'^TERMUX_PKG_VERSION="(\S+)"$'))
+        license = engine_license(pinned(termux, r'^TERMUX_PKG_VERSION="(\S+)"$'))
         # Termux spells a list of licences with commas.
         self.assertIn(f'\nTERMUX_PKG_LICENSE="{license.replace(" AND ", ", ")}"\n', (ROOT / termux).read_text())
         carries_notice(termux, license)

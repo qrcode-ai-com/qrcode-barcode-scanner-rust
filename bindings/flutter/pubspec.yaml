@@ -2,7 +2,7 @@ name: qr_barcode_scanner
 description: >-
   QR code reader and barcode scanner for images and camera frames, offline:
   QR Code, Data Matrix, PDF417, EAN, UPC and Code 128, with typed results.
-version: 0.14.2
+version: 0.15.0
 repository: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 homepage: https://qrcode-ai.com/en-US/qr-code-scanner/sdk/flutter
 documentation: https://qrcode-ai.com/en-US/barcode-scanner/sdk/flutter
@@ -46,8 +46,9 @@ dev_dependencies:
     sdk: flutter
 
 
-# First-party source is MIT. This package holds the engine's Apache-2.0 parts too, so it is
-# MIT AND Apache-2.0: LICENSE holds both texts; see NOTICE and the repo-root LICENSING.md.
+# First-party source is MIT. This package holds the engine's Apache-2.0 and ISC parts too, so it is
+# MIT AND Apache-2.0 AND ISC: LICENSE holds the three texts; see NOTICE and the repo-root
+# LICENSING.md.
 # Published archives retain the license shipped with their version.
 
 flutter:
