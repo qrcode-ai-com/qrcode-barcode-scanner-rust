@@ -54,7 +54,8 @@
         "inverted": false
       },
       "engines": [
-        "rxing"
+        "rxing",
+        "qr_grid"
       ],
       "occurrences": [
         {
@@ -108,7 +109,7 @@
     }
   ],
   "score": {
-    "value": 88,
+    "value": 100,
     "weights_run": 100,
     "grade": "excellent",
     "axes": [
@@ -132,10 +133,9 @@
       },
       {
         "axis": "perspective",
-        "passed": 2,
+        "passed": 5,
         "total": 5,
-        "failed_at": "26°",
-        "refined_failed_at": "26°"
+        "failed_at": null
       },
       {
         "axis": "rotation",
@@ -194,12 +194,12 @@
       {
         "stage": "direct",
         "transforms_tried": 1,
-        "ms": 3.6331160000000002,
-        "detections_found": 1
+        "ms": 3.103564,
+        "detections_found": 2
       }
     ],
     "engine_panics": 0,
-    "total_ms": 3.6719790000000003,
+    "total_ms": 3.1371580000000003,
     "budget_exhausted": false,
     "saturation": {
       "reads": false,
@@ -209,7 +209,7 @@
   },
   "versions": {
     "scanner": "0.15.0",
-    "pipeline": 6,
+    "pipeline": 7,
     "score_contract": 6
   }
 }

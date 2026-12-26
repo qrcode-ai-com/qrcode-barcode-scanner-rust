@@ -69,15 +69,20 @@ and stable reads through the scanner's adapter and its occurrence tests.
 `src/engine/qr_grids.rs` derives from rqrr 0.11.0
 (<https://github.com/WanzenBug/rqrr>, `src/detect.rs`, `src/geometry.rs`,
 `src/prepare.rs` and `src/identify/`), a Rust port of quirc
-(<https://github.com/dlbeer/quirc>). It finds the grids; rqrr, a dependency,
-still decodes them. The local modifications are documented at the top of the
-file: the search for an alignment pattern stays in the image, a region is
-flooded once, the work on one image is bounded, and a perspective that has no
-answer gives no grid. The tests hold its grids to rqrr's own, module for
-module.
+(<https://github.com/dlbeer/quirc>). It finds the grids. The local
+modifications are documented at the top of the file: the search for an
+alignment pattern stays in the image, a region is flooded once, the work on
+one image is bounded, a perspective that has no answer gives no grid, and the
+far side of a large code is followed from one alignment pattern to the next.
+The tests hold that every code rqrr's own grids read is read, from answers
+of rqrr kept as text (`tests/data/qr-grid`).
 
-Remove this local copy when an upstream release bounds that search and passes
-those tests.
+Three parts beside that search follow rqrr too: the threshold it runs on, in
+`src/engine/qr_grid_engine.rs` (`src/prepare.rs`), and, from rqrr 0.10.1, the
+table of versions, `src/matrix/version_db.rs` (`src/version_db.rs`), and the
+order of the modules, `src/matrix/zigzag.rs` (`src/decode.rs`). What corrects
+and parses a grid is the scanner's own. The scanner does not depend on the
+rqrr crate.
 
 rqrr is licensed under (MIT OR Apache-2.0) AND ISC. Its notices:
 

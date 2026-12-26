@@ -94,10 +94,10 @@ jobs:
       # builds it: the clippy above has both engines, so a lint that fires
       # only without one of them reached no check (clippy::vec_init_then_push
       # fired in Capabilities::current() without rxing).
-      - name: clippy · the core with one engine (rqrr only, rxing only)
+      - name: clippy · the core with one engine (qr_grid only, rxing only)
         run: |
           cargo clippy -p qrcode-barcode-scanner --locked --no-default-features \
-            --features engine-rqrr,serde --lib
+            --features engine-qr-grid,serde --lib
           cargo clippy -p qrcode-barcode-scanner --locked --no-default-features \
             --features engine-rxing,serde --lib
       # The pages docs.rs builds for the core and its GS1 crate: each README
@@ -133,17 +133,25 @@ jobs:
       - run: cargo test --doc --workspace --locked
       # The build descriptor (spec/01-report.md § Capabilities) with one engine
       # compiled in, as a dependency without default features gets it: every
-      # step above builds both. With rqrr only, the whole unit-test binary
-      # compiles and its capabilities tests run (other unit tests pin results
-      # of the default build). One row: the lists do not vary by OS.
-      - name: capabilities · the core with one engine (rqrr only, rxing only)
+      # step above builds both. The whole unit-test binary compiles with each,
+      # and its capabilities tests run (other unit tests pin results of the
+      # default build). One row: the lists do not vary by OS.
+      - name: capabilities · the core with one engine (qr_grid only, rxing only)
         if: runner.os == 'Linux'
         run: |
           cargo nextest run -p qrcode-barcode-scanner --locked --no-default-features \
-            --features engine-rqrr,serde --lib --test capabilities \
+            --features engine-qr-grid,serde --lib --test capabilities \
             -E 'binary(capabilities) | test(/^capabilities::/)'
           cargo nextest run -p qrcode-barcode-scanner --locked --no-default-features \
-            --features engine-rxing,serde --test capabilities
+            --features engine-rxing,serde --lib --test capabilities \
+            -E 'binary(capabilities) | test(/^capabilities::/)'
+      # `engine-rqrr` is what `engine-qr-grid` was called up to 0.15: a manifest
+      # that still names it gets the same reader.
+      - name: capabilities · the old feature name builds the reader
+        if: runner.os == 'Linux'
+        run: >
+          cargo nextest run -p qrcode-barcode-scanner --locked --no-default-features
+          --features engine-rqrr,serde --test capabilities
 
   # MSRV floor — every manifest says rust-version 1.95 and jitpack.yml PINS
   # 1.95.0; stable-only CI lets MSRV rot land silently and break JitPack at
@@ -183,12 +191,12 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       # rxing needs its wasm_support feature on wasm targets (its result
       # timestamps read the JavaScript clock there) — the wasm binding crate
-      # (phase C) owns that wiring; the core shape check runs rqrr-only to
+      # (phase C) owns that wiring; the core shape check runs qr_grid-only to
       # pin "core compiles single-thread, no rayon".
       - run: >
           cargo check -p qrcode-barcode-scanner --locked
           --target wasm32-unknown-unknown
-          --no-default-features --features engine-rqrr,serde
+          --no-default-features --features engine-qr-grid,serde
       # The PUBLISHED wasm crate was previously never built on PRs — breakage
       # only surfaced at tag time (npm-publish.yml). Cheap check here.
       - run: >

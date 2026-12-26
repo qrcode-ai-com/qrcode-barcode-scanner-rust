@@ -308,7 +308,7 @@ pub(crate) fn plain(symbology: Symbology, text: &str) -> Seen {
             eci: None,
             fnc1: None,
         }),
-        engines: vec![EngineKind::Rqrr],
+        engines: vec![EngineKind::QrGrid],
     }
 }
 
@@ -2191,7 +2191,7 @@ fn observed_jsonl(rows: &[Judged]) -> Result<String, String> {
 
 // ----------------------------------------------------------------- stdout
 
-/// Wire spelling of a serde enum (`qr_code`, `rqrr`).
+/// Wire spelling of a serde enum (`qr_code`, `qr_grid`).
 pub(crate) fn wire<T: Serialize>(value: &T) -> String {
     if let Ok(serde_json::Value::String(name)) = serde_json::to_value(value) {
         name
@@ -2764,7 +2764,7 @@ mod tests {
                 eci: declared.map(eci),
                 fnc1: None,
             }),
-            engines: vec![EngineKind::Rqrr],
+            engines: vec![EngineKind::QrGrid],
         }
     }
 

@@ -2293,7 +2293,7 @@ COMMIT, OTHER, EPOCH = "0123456789abcdef0123456789abcdef01234567", "f" * 40, 179
 NOTICE = b"<p>Rust standard library notices (fixture)</p>\n"
 MIT = b"MIT License\n\nPermission is hereby granted (fixture).\n"
 APACHE = b"Apache License, Version 2.0 (fixture)\n"
-MIT_CRLF = b"MIT License\r\n\r\nCopyright (c) the rqrr authors (fixture)\r\n"
+MIT_CRLF = b"MIT License\r\n\r\nCopyright (c) the rayon authors (fixture)\r\n"
 RXING_NOTICE = b"rxing NOTICE (fixture)\n"
 UNICODE = b"UNICODE LICENSE V3 (fixture)\n"
 ANES = b"MIT License\n\nCopyright (c) the anes authors (fixture)\n"
@@ -2362,7 +2362,7 @@ FIXTURE_CRATES = (
     ("clap", "4.5.40", "MIT OR Apache-2.0", {"LICENSE-APACHE": APACHE, "LICENSE-MIT": MIT}, None, "all"),
     ("image", "0.25.6", "MIT OR Apache-2.0", {"LICENSE-APACHE": APACHE, "LICENSE-MIT": MIT}, None, "all"),
     ("libc", "0.2.174", "MIT OR Apache-2.0", {"LICENSE-APACHE": APACHE, "LICENSE-MIT": MIT}, None, "unix"),
-    ("rqrr", "0.9.0", "MIT/Apache-2.0", {"LICENSE": MIT_CRLF}, None, "all"),
+    ("rayon", "0.9.0", "MIT/Apache-2.0", {"LICENSE": MIT_CRLF}, None, "all"),
     ("rxing", "0.7.1", "Apache-2.0", {"LICENSE": APACHE, "NOTICE": RXING_NOTICE}, None, "all"),
     ("serde_derive", "1.0.219", "MIT OR Apache-2.0", {"LICENSE-MIT": MIT}, None, "build"),
     ("serde_json", "1.0.140", "MIT OR Apache-2.0", {"LICENSES/MIT.txt": MIT, "README.md": b"# serde_json\n"},
@@ -2375,7 +2375,7 @@ FIXTURE_CRATES = (
 FIXTURE_WORKSPACE = (("qrcode-barcode-scanner", "crates/qrcode-ai-scanner"), (PACKAGE, "crates/qrcode-ai-scanner-cli"))
 # The texts assemble must find for each linked registry crate (CRLF read as LF).
 WANT_TEXTS = {"anes": [ANES], "clap": [APACHE, MIT], "image": [APACHE, MIT], "libc": [APACHE, MIT],
-              "rqrr": [MIT_CRLF.replace(b"\r\n", b"\n")], "rxing": [APACHE, RXING_NOTICE], "serde_json": [MIT],
+              "rayon": [MIT_CRLF.replace(b"\r\n", b"\n")], "rxing": [APACHE, RXING_NOTICE], "serde_json": [MIT],
               "unicode-ident": [APACHE, MIT, UNICODE], "windows-sys": [APACHE, MIT]}
 ACTIONS_ENV = {"GITHUB_ACTIONS": "true", "GITHUB_SERVER_URL": "https://github.com",
                "GITHUB_REPOSITORY": "qrcode-ai-com/qrcode-barcode-scanner", "GITHUB_RUN_ID": "123456",
@@ -2756,7 +2756,7 @@ COPY_MEMBERS = {"LICENSE": "LICENSE", "LICENSE-APACHE-2.0": "crates/qrcode-ai-sc
                 "LICENSING.md": "LICENSING.md",
                 "NOTICE": "crates/qrcode-ai-gs1/third_party/gs1-syntax-dictionary/NOTICE",
                 "README.md": "distribution/cli/README.md", "THIRD-PARTY.md": "crates/qrcode-ai-scanner/THIRD-PARTY.md"}
-UNIX_NAMES = ["anes", "clap", "image", "libc", "qrcode-barcode-scanner", "qrcode-barcode-scanner-cli", "rqrr", "rxing",
+UNIX_NAMES = ["anes", "clap", "image", "libc", "qrcode-barcode-scanner", "qrcode-barcode-scanner-cli", "rayon", "rxing",
               "serde_json", "unicode-ident"]
 
 

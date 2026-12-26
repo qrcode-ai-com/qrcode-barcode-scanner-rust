@@ -176,7 +176,7 @@ impl Pair {
             Variant::Plain => 1,
             Variant::Rung => 2,
         };
-        variant * 2 + usize::from(self.reader == crate::report::EngineKind::Rqrr)
+        variant * 2 + usize::from(self.reader == crate::report::EngineKind::QrGrid)
     }
 }
 
@@ -427,12 +427,12 @@ impl<'a> Bound<'a> {
         }
     }
 
-    /// Start the probes with the reader that read the detection: rqrr when
+    /// Start the probes with the reader that read the detection: `qr_grid` when
     /// it did, rxing otherwise. The order never changes a step's outcome
     /// ([`Schedule`]).
     fn lead_with(&mut self, engines: &[crate::report::EngineKind]) {
-        if engines.contains(&crate::report::EngineKind::Rqrr) {
-            self.schedule.first = crate::report::EngineKind::Rqrr;
+        if engines.contains(&crate::report::EngineKind::QrGrid) {
+            self.schedule.first = crate::report::EngineKind::QrGrid;
         }
     }
 
@@ -521,6 +521,7 @@ impl<'a> Bound<'a> {
             let ends = engine::Ends {
                 cancelled: &|| self.cancel.is_cancelled(),
                 late: &|| self.deadline.is_some_and(|d| Instant::now() >= d),
+                over: &|| engine::overdue(self.deadline),
                 shared: None,
             };
             let admits = |read: &engine::RawDetection| expected.admits(read);
@@ -1347,7 +1348,7 @@ mod tests {
             mask: Some(0),
             fnc1: false,
             photometric_inverted: false,
-            engines: vec![crate::report::EngineKind::Rqrr],
+            engines: vec![crate::report::EngineKind::QrGrid],
             occurrences: vec![crate::engine::occurrence::Footprint::unavailable()],
             linked_composite: false,
             identifier: None,
@@ -2162,9 +2163,10 @@ mod tests {
     }
 
     /// The glare cell ACTS — the anti-no-op / placement / radius guard. A
-    /// symbol parked in the bottom-right quadrant of a 2× canvas puts the
-    /// canvas centre exactly on its top-left finder: the centred blob kills
-    /// it (4/5 + `failed_at` "glare"). Mutants all flip this: a no-op glare
+    /// symbol parked on a 2× canvas with the centre of its top-left finder
+    /// at the canvas centre: the centred blob whitens the finder and kills
+    /// it (4/5 + `failed_at` "glare"). A finder beside the centre is only
+    /// paler, and reads. Mutants all flip this: a no-op glare
     /// reads 5/5; an off-canvas centre (`0.5`→`/0.5`) reads 5/5; a flooding
     /// radius (`/0.18`) takes more cells down (≤3). The pristine-full-frame
     /// sibling pins the other side: centred glare on the DATA region is
@@ -2181,10 +2183,12 @@ mod tests {
             .build();
         let (qw, qh) = (qr.width(), qr.height());
         let (cw, ch) = (qw * 2, qh * 2);
+        // four modules of quiet zone and half a finder, six pixels each
+        let (left, top) = (qw - 45, qh - 45);
         let mut canvas = vec![255u8; (cw * ch) as usize];
         for yy in 0..qh {
             for xx in 0..qw {
-                canvas[((yy + qh) * cw + (xx + qw)) as usize] = qr.get_pixel(xx, yy).0[0];
+                canvas[((yy + top) * cw + (xx + left)) as usize] = qr.get_pixel(xx, yy).0[0];
             }
         }
         let base = LumaImage::new(canvas, cw, ch);
@@ -2279,7 +2283,7 @@ mod tests {
     /// The section-skip seam: `score_skip_checks` nulls exactly the skipped
     /// blocks, silences the UEC-driven hints with them, and leaves the
     /// composite untouched — while the empty default stays byte-identical
-    /// (uec + iso present on a clean rqrr decode).
+    /// (uec + iso present on a clean `qr_grid` decode).
     #[test]
     fn skip_checks_null_their_sections_and_leave_value_alone() {
         use crate::ladder::ScoreCheck;
@@ -2289,7 +2293,7 @@ mod tests {
 
         // Default: every section present on a clean bitstream decode.
         let (full, _) = run(&[]);
-        assert!(full.uec.is_some(), "clean rqrr decode must measure UEC");
+        assert!(full.uec.is_some(), "clean qr_grid decode must measure UEC");
         assert!(full.iso15415.is_some(), "corners + version must yield ISO");
 
         // Both skipped: sections null, hints silent, composite unchanged.
@@ -2372,7 +2376,7 @@ mod tests {
         let (luma, detection, key) = thin_margin_v2q(K);
         assert!(
             detection.masked_stream.is_some(),
-            "precondition: the rqrr stream is present — the margin is measurable"
+            "precondition: the qr_grid stream is present — the margin is measurable"
         );
         // contrast alone: one axis that survives the damage end to end, so
         // the uncapped composite is exactly 100 and every lost point is the cap's
@@ -2589,7 +2593,7 @@ mod tests {
         assert_eq!(refused.hints, Vec::new());
     }
 
-    /// The pristine EC-Q symbol of the section-skip seam — a clean rqrr
+    /// The pristine EC-Q symbol of the section-skip seam — a clean `qr_grid`
     /// decode whose every stress cell survives.
     fn pristine_q_example() -> (LumaImage, MergedDetection, ContentKey) {
         let code =
@@ -3041,30 +3045,12 @@ mod tests {
         }
     }
 
-    /// The grid rqrr detects in `luma`, read as sampled — unmirrored — with
-    /// the format word it decodes that way: the still-masked stream, version,
-    /// EC level and mask.
+    /// The grid of `luma` read as sampled — unmirrored — with the format word
+    /// it holds that way: the still-masked stream, version, EC level and mask.
+    #[cfg(feature = "engine-qr-grid")]
     fn as_sampled(luma: &LumaImage) -> (crate::engine::MaskedStream, u8, EcLevel, u8) {
-        let width = luma.width() as usize;
-        let data = luma.data();
-        let mut prepared =
-            rqrr::PreparedImage::prepare_from_greyscale(width, luma.height() as usize, |x, y| {
-                data[y * width + x]
-            });
-        let grid = prepared.detect_grids().remove(0);
-        let (meta, raw) = grid.get_raw_data().expect("the sampled format decodes");
-        // rqrr's ecc_level is the format word's two-bit field
-        let ec = [EcLevel::M, EcLevel::L, EcLevel::H, EcLevel::Q][usize::from(meta.ecc_level)];
-        let stream = crate::engine::MaskedStream {
-            bits: raw.data[..raw.len.div_ceil(8)].to_vec(),
-            bit_len: raw.len,
-        };
-        (
-            stream,
-            u8::try_from(meta.version.0).unwrap(),
-            ec,
-            u8::try_from(meta.mask).unwrap(),
-        )
+        let read = crate::engine::candidates(luma, false).remove(0);
+        (read.stream, read.version, read.ec, read.mask)
     }
 
     /// A stream that does not error-correct errors-only under the format it
@@ -3074,9 +3060,10 @@ mod tests {
     /// orientation's bits — the zero margin such a stream read once capped a
     /// clean mirrored code at 40. The S5 rescue's stream, which needed
     /// erasures, keeps its margin.
+    #[cfg(feature = "engine-qr-grid")]
     #[test]
     fn a_stream_that_does_not_verify_has_no_uec_and_no_cap() {
-        use crate::rescue::{Acceptance, Rederived, Unverified};
+        use crate::rescue::{Acceptance, Rederived};
         let luma = crate::rescue::test_symbols::from_segments_mirrored(
             qrcode::Version::Normal(3),
             qrcode::EcLevel::M,
@@ -3093,7 +3080,7 @@ mod tests {
         assert!(
             matches!(
                 crate::rescue::rederive(&stream, version, ec, mask, Acceptance::Engine),
-                Rederived::Unverified(Unverified::NothingVerifies)
+                Rederived::Unverified
             ),
             "precondition: the as-sampled stream does not error-correct"
         );
@@ -3457,20 +3444,20 @@ mod tests {
             bound.schedule.order(qr_class(false)),
             vec![
                 pair(Variant::Otsu, Reader::Rxing),
-                pair(Variant::Otsu, Reader::Rqrr),
+                pair(Variant::Otsu, Reader::QrGrid),
                 pair(Variant::Plain, Reader::Rxing),
-                pair(Variant::Plain, Reader::Rqrr),
+                pair(Variant::Plain, Reader::QrGrid),
             ]
         );
-        bound.lead_with(&[Reader::Rxing, Reader::Rqrr]);
+        bound.lead_with(&[Reader::Rxing, Reader::QrGrid]);
         assert_eq!(
             bound.schedule.order(qr_class(true)),
             vec![
-                pair(Variant::Otsu, Reader::Rqrr),
+                pair(Variant::Otsu, Reader::QrGrid),
                 pair(Variant::Otsu, Reader::Rxing),
-                pair(Variant::Plain, Reader::Rqrr),
+                pair(Variant::Plain, Reader::QrGrid),
                 pair(Variant::Plain, Reader::Rxing),
-                pair(Variant::Rung, Reader::Rqrr),
+                pair(Variant::Rung, Reader::QrGrid),
                 pair(Variant::Rung, Reader::Rxing),
             ]
         );
@@ -3493,9 +3480,9 @@ mod tests {
     fn a_schedule_tries_the_cheapest_expected_pair_first() {
         let class = qr_class(false);
         let otsu_x = pair(Variant::Otsu, Reader::Rxing);
-        let otsu_q = pair(Variant::Otsu, Reader::Rqrr);
+        let otsu_q = pair(Variant::Otsu, Reader::QrGrid);
         let plain_x = pair(Variant::Plain, Reader::Rxing);
-        let plain_q = pair(Variant::Plain, Reader::Rqrr);
+        let plain_q = pair(Variant::Plain, Reader::QrGrid);
         let mut schedule = Schedule::new();
         // a read leads; the pairs not yet tried sit one class above the
         // cheapest read, in their first order
@@ -3612,7 +3599,7 @@ mod tests {
             cells.extend([0.3f32, 0.02].map(|gain| transform::contrast_boost(base, gain, 1.0)));
             // one judgment's schedule carried across its cells, under each
             // first reader
-            let mut carried = [Reader::Rxing, Reader::Rqrr].map(|first| {
+            let mut carried = [Reader::Rxing, Reader::QrGrid].map(|first| {
                 let mut bound = Bound::new(&cancel, None);
                 bound.schedule.first = first;
                 bound
@@ -3758,7 +3745,7 @@ mod tests {
         let mut other = key.clone();
         other.raw.push(b'!');
         for (reader, symbology, content) in [
-            (Reader::Rqrr, qr, &key),
+            (Reader::QrGrid, qr, &key),
             (Reader::Rxing, Symbology::MicroQrCode, &key),
             (Reader::Rxing, qr, &other),
         ] {
@@ -3827,10 +3814,10 @@ mod tests {
             elapsed: micros(elapsed),
         });
         let mut bound = Bound::new(&cancel, None);
-        bound.lead_with(&[Reader::Rqrr]);
+        bound.lead_with(&[Reader::QrGrid]);
         let mut reference = bound.schedule;
         for (plane, answer) in planes.iter().zip(answers) {
-            for reader in [Reader::Rxing, Reader::Rqrr] {
+            for reader in [Reader::Rxing, Reader::QrGrid] {
                 bound.replays.keep(
                     bound.replays.find(plane),
                     plane,
@@ -3840,8 +3827,8 @@ mod tests {
         }
         // steps that replay every pass, in an order the answers move
         let passes = [
-            (0, Variant::Otsu, Reader::Rqrr),
-            (1, Variant::Plain, Reader::Rqrr),
+            (0, Variant::Otsu, Reader::QrGrid),
+            (1, Variant::Plain, Reader::QrGrid),
             (0, Variant::Rung, Reader::Rxing),
             (1, Variant::Otsu, Reader::Rxing),
             (0, Variant::Plain, Reader::Rxing),

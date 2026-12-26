@@ -18,18 +18,18 @@
 //! re-read for that margin alone, at EC level L or M and on versions 1 and 2
 //! only ([`MARGIN_VERSIONS`]), and nothing else of it changes.
 //!
-//! Bounded and deterministic: versions 1-40 (an rqrr read: its measured
-//! version; a margin re-read: versions 1 and 2) × {as read, transposed} ×
-//! three sampler passes — at most [`MAX_PROBES`] format probes and as many
-//! error-correction attempts per call (12 for a margin re-read); no clock,
-//! no RNG, no budget. Score cells and probes never run it.
+//! Bounded and deterministic: versions 1-40 (a margin re-read: versions 1
+//! and 2) × {as read, transposed} × three sampler passes — at most
+//! [`MAX_PROBES`] format probes and as many error-correction attempts per
+//! call (12 for a margin re-read); no clock, no RNG, no budget. Score cells
+//! and probes never run it.
 
 use std::ops::RangeInclusive;
 
 use crate::engine::content::{DoubleByteSpan, EciMark, Fnc1};
 use crate::input::LumaImage;
 use crate::matrix::sampler::{Homography, sample_bilinear};
-use crate::matrix::zigzag::zigzag_positions;
+use crate::matrix::zigzag::placement;
 use crate::report::{EcLevel, Point};
 use crate::rescue::bitstream::PortRead;
 use crate::rescue::{Acceptance, Rederived};
@@ -50,46 +50,28 @@ pub(crate) const MAX_PROBES: usize = 240;
 )]
 pub(crate) const MARGIN_VERSIONS: RangeInclusive<u8> = 1..=2;
 
-/// How a read's corner points frame the module grid.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+/// What rxing's port stated about a read the scanner re-reads. A read of the
+/// scanner's own grid reader has none: its declarations, its segments and its
+/// margin come with it.
+#[derive(Debug, Clone, PartialEq)]
 #[cfg_attr(
     not(feature = "engine-rxing"),
-    allow(
-        dead_code,
-        reason = "only rxing's reads frame the grid by its outer corners"
-    )
+    allow(dead_code, reason = "only rxing's port reads are re-read")
 )]
-pub(crate) enum Frame {
-    /// rxing's result points: the symbol's outer corners plus half a pixel,
-    /// clockwise from the top-left finder.
-    OuterCorners,
-    /// rqrr's grid bounds, which span `N + 1` module cells (quirc heritage,
-    /// `matrix::sampler`).
-    #[cfg_attr(
-        not(feature = "engine-rqrr"),
-        allow(dead_code, reason = "only rqrr's reads frame the grid by its bounds")
-    )]
-    GridBounds,
-}
-
-/// What the engine stated about a read the scanner re-reads.
-#[derive(Debug, Clone, PartialEq)]
 pub(crate) struct LocateHint {
-    /// The corner points, in the attempt image's pixels.
+    /// The result points, in the attempt image's pixels: the symbol's outer
+    /// corners plus half a pixel, clockwise from the top-left finder.
     pub(crate) points: [Point; 4],
-    /// How they frame the grid.
-    pub(crate) frame: Frame,
     /// The engine read the symbol photometrically inverted (rxing's
     /// `IS_INVERTED`).
     pub(crate) inverted: bool,
     /// The error-correction level the engine read.
     pub(crate) ec: EcLevel,
-    /// The versions to try: the one rqrr measured, every version for a port
-    /// read's declarations, [`MARGIN_VERSIONS`] for its margin alone.
+    /// The versions to try: every version for the read's declarations,
+    /// [`MARGIN_VERSIONS`] for its margin alone.
     pub(crate) versions: RangeInclusive<u8>,
-    /// The AIM modifier digit (`]Qn`) the engine stated; `None` for rqrr,
-    /// which decodes neither FNC1 mode and states nothing of ECI.
-    pub(crate) modifier: Option<u8>,
+    /// The AIM modifier digit (`]Qn`) the engine stated.
+    pub(crate) modifier: u8,
     /// The re-read locates the read's declarations and segments; otherwise
     /// it measures its word's margin and changes nothing else of the read.
     pub(crate) declarations: bool,
@@ -98,8 +80,7 @@ pub(crate) struct LocateHint {
 impl LocateHint {
     /// The re-read that measures a port read's word margin and nothing
     /// else: at EC level L or M, on [`MARGIN_VERSIONS`]. `None` at Q and H,
-    /// whose reserve errors alone never pass, and for rqrr's reads, which
-    /// carry their own word's margin.
+    /// whose reserve errors alone never pass.
     #[cfg_attr(
         not(feature = "engine-rxing"),
         allow(
@@ -109,7 +90,7 @@ impl LocateHint {
     )]
     pub(crate) fn for_margin(&self) -> Option<Self> {
         let measurable = matches!(self.ec, EcLevel::L | EcLevel::M);
-        (self.frame == Frame::OuterCorners && measurable).then(|| Self {
+        measurable.then(|| Self {
             versions: MARGIN_VERSIONS,
             declarations: false,
             ..self.clone()
@@ -223,11 +204,8 @@ pub(crate) fn locate_spending(
                         };
                         return (located, spent);
                     }
-                    // only a port read is refused: its reader tolerates what
-                    // the parse refuses, rqrr's never reaches a parse
                     Rederived::Malformed { port: Some(port) }
-                        if hint.modifier.is_some()
-                            && port.bytes == payload
+                        if port.bytes == payload
                             && agrees(port.signalled, port.fnc1, hint.modifier) =>
                     {
                         return (Located::Refused { port }, spent);
@@ -242,11 +220,8 @@ pub(crate) fn locate_spending(
 
 /// Whether a parse's ECI presence and FNC1 position are what the engine's
 /// modifier stated (ISO/IEC 18004 Annex F: 2, 4, 6 = ECI; 3, 4 = FNC1 first;
-/// 5, 6 = FNC1 second). Without a modifier (rqrr) only FNC1 none agrees.
-fn agrees(eci: bool, fnc1: Fnc1, modifier: Option<u8>) -> bool {
-    let Some(modifier) = modifier else {
-        return fnc1 == Fnc1::None;
-    };
+/// 5, 6 = FNC1 second).
+fn agrees(eci: bool, fnc1: Fnc1, modifier: u8) -> bool {
     let position = match modifier {
         3 | 4 => Fnc1::First,
         5 | 6 => Fnc1::Second,
@@ -325,7 +300,7 @@ struct Grid<'a> {
     to_image: Homography,
     /// Module count per side.
     size: usize,
-    /// The unit-square denominator: `size` (outer corners) or `size + 1`.
+    /// The same count: the unit square spans the symbol's outer corners.
     cells: f32,
     pass: Pass,
     mirrored: bool,
@@ -349,12 +324,10 @@ impl<'a> Grid<'a> {
         mirrored: bool,
     ) -> Option<Self> {
         let size = usize::from(version) * 4 + 17;
-        let (quad, cells) = match hint.frame {
-            // outer corners + 0.5 px → the module boundary in the sampler's
-            // pixel-centre coordinates (pixel i at i)
-            Frame::OuterCorners => (hint.points.map(|p| (p.x - 1.0, p.y - 1.0)), size as f32),
-            Frame::GridBounds => (hint.points.map(|p| (p.x, p.y)), size as f32 + 1.0),
-        };
+        // outer corners + 0.5 px → the module boundary in the sampler's
+        // pixel-centre coordinates (pixel i at i)
+        let quad = hint.points.map(|p| (p.x - 1.0, p.y - 1.0));
+        let cells = size as f32;
         let span = side_lengths(&quad) / 4.0;
         if span / cells < 1.0 {
             return None;
@@ -520,10 +493,10 @@ pub(crate) fn masked_stream(
     size: usize,
     dark: &dyn Fn(usize, usize) -> bool,
 ) -> crate::engine::MaskedStream {
-    let positions = zigzag_positions((size - 17) / 4);
+    let positions = placement((size - 17) / 4);
     let mut bits = vec![0u8; positions.len().div_ceil(8)];
     for (k, &(row, column)) in positions.iter().enumerate() {
-        if dark(row, column) {
+        if dark(row.into(), column.into()) {
             bits[k / 8] |= 1 << (7 - k % 8);
         }
     }
@@ -701,11 +674,10 @@ mod tests {
     fn hint(points: [Point; 4], ec: EcLevel, modifier: u8) -> LocateHint {
         LocateHint {
             points,
-            frame: Frame::OuterCorners,
             inverted: false,
             ec,
             versions: 1..=40,
-            modifier: Some(modifier),
+            modifier,
             declarations: true,
         }
     }
@@ -879,14 +851,12 @@ mod tests {
         assert_eq!(found, Located::Unverified);
         assert!(spent.format_probes <= MAX_PROBES, "{spent:?}");
         assert!(spent.rs_attempts <= spent.format_probes, "{spent:?}");
-        // an rqrr hint (its measured version) probes that version only
-        let rqrr = LocateHint {
+        // a hint of one version probes that version only
+        let one = LocateHint {
             versions: 3..=3,
-            modifier: None,
-            frame: Frame::GridBounds,
             ..hint(points, EcLevel::M, 2)
         };
-        let (_, spent) = locate_spending(&img, &rqrr, b"abc");
+        let (_, spent) = locate_spending(&img, &one, b"abc");
         assert!(spent.format_probes <= 6, "{spent:?}");
     }
 
@@ -956,12 +926,6 @@ mod tests {
         for ec in [EcLevel::Q, EcLevel::H] {
             assert!(hint(points, ec, 1).for_margin().is_none(), "{ec:?}");
         }
-        // rqrr's reads carry their own word's margin: never re-read for it
-        let rqrr = LocateHint {
-            frame: Frame::GridBounds,
-            ..hint(points, EcLevel::L, 1)
-        };
-        assert!(rqrr.for_margin().is_none());
     }
 
     #[test]
@@ -987,16 +951,10 @@ mod tests {
             (5, false, Fnc1::Second),
             (6, true, Fnc1::Second),
         ] {
-            assert!(agrees(eci, fnc1, Some(modifier)), "]Q{modifier}");
-            assert!(!agrees(!eci, fnc1, Some(modifier)), "]Q{modifier}");
-            assert!(
-                !agrees(eci, Fnc1::Unobserved, Some(modifier)),
-                "]Q{modifier}"
-            );
+            assert!(agrees(eci, fnc1, modifier), "]Q{modifier}");
+            assert!(!agrees(!eci, fnc1, modifier), "]Q{modifier}");
+            assert!(!agrees(eci, Fnc1::Unobserved, modifier), "]Q{modifier}");
         }
-        // rqrr states nothing: only FNC1 none, whatever the declarations
-        assert!(agrees(true, Fnc1::None, None) && agrees(false, Fnc1::None, None));
-        assert!(!agrees(false, Fnc1::First, None));
     }
 
     /// ISO/IEC 18004 Table C.1: the format information as it lies in the
@@ -1410,8 +1368,8 @@ mod tests {
             locate(&img, &hint(points, EcLevel::M, 2), b"abc"),
             Located::Refused { port }
         );
-        // other bytes, a modifier that states no designator, or none at all
-        // (rqrr): nothing is refused, and nothing verifies
+        // other bytes, or a modifier that states no designator: nothing is
+        // refused, and nothing verifies
         assert_eq!(
             locate(&img, &hint(points, EcLevel::M, 2), b"abd"),
             Located::Unverified
@@ -1420,10 +1378,5 @@ mod tests {
             locate(&img, &hint(points, EcLevel::M, 1), b"abc"),
             Located::Unverified
         );
-        let rqrr = LocateHint {
-            modifier: None,
-            ..hint(points, EcLevel::M, 2)
-        };
-        assert_eq!(locate(&img, &rqrr, b"abc"), Located::Unverified);
     }
 }

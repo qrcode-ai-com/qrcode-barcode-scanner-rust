@@ -1,11 +1,11 @@
 //! Synthetic Unused Error Correction — the ISO 15415 robustness margin,
-//! computed from rqrr's own sampled bitstream. No pure-Rust competitor
+//! computed from `qr_grid`'s own sampled bitstream. No pure-Rust competitor
 //! ships this.
 //!
 //! Route (research-locked 2026-06-11, supersedes the design's homography
-//! re-sampling idea — strictly better alignment): rqrr `get_raw_data()`
-//! returns the raw, still-masked bitstream exactly as the engine sampled
-//! the grid. We replay the deterministic zigzag traversal to recover each
+//! re-sampling idea — strictly better alignment): the reader of QR
+//! grids gives the raw, still-masked bitstream exactly as it sampled the
+//! grid. We replay the deterministic zigzag traversal to recover each
 //! bit's module position, unmask, de-interleave into RS blocks, then count
 //! errors per block via syndromes + Berlekamp-Massey DEGREE — no decoding,
 //! no re-encoding, hence zero encoder-segmentation ambiguity.
@@ -42,9 +42,9 @@ use crate::report::{EcLevel, UecGrade, UecReport};
 /// proves.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Stream {
-    /// The stream of the orientation an engine decoded, or of a grid the
-    /// scanner re-derived: measured only when every block error-corrects
-    /// errors-only under the detection's version, EC level and mask.
+    /// The stream of the orientation of a grid that verified: measured only
+    /// when every block error-corrects errors-only under the detection's
+    /// version, EC level and mask.
     Decoded,
     /// The S5 rescue's stream: it needed erasures, so its errors-only count
     /// stands as read — typically margin 0, the distrust signal its hint
@@ -123,7 +123,7 @@ fn corrected_errors(synd: &[u8], len: usize, npar: usize) -> Option<usize> {
 
 /// Compute the synthetic UEC for a decoded symbol.
 ///
-/// Inputs come from the rqrr path: the still-masked stream of the
+/// Inputs come from the `qr_grid` path: the still-masked stream of the
 /// orientation the decode verified + its format metadata. `None` when the
 /// version is out of range, the stream is short, or — for a
 /// [`Stream::Decoded`] stream — a block does not error-correct errors-only
@@ -257,7 +257,7 @@ mod tests {
         let planes = normalize(&ImageInput::encoded(png), &Limits::default()).unwrap();
         let outcome = ladder::run(&planes, &ScanConfig::full(), &CancelToken::new(), None).unwrap();
         let d = &outcome.merged[0];
-        let stream = d.masked_stream.as_ref().expect("rqrr stream captured");
+        let stream = d.masked_stream.as_ref().expect("qr_grid stream captured");
         compute(
             &stream.bits,
             stream.bit_len,
@@ -323,7 +323,7 @@ mod tests {
         }
         let flipped = crate::input::LumaImage::new(data, w, planes.luma.height());
 
-        // re-scan the damaged image through rqrr only
+        // re-scan the damaged image through qr_grid only
         let damaged = crate::engine::decode_all(&flipped);
         let dd = damaged
             .detections
@@ -412,26 +412,19 @@ mod tests {
         }
     }
 
-    /// The grid rqrr detects in `luma`, read as sampled — unmirrored — with
-    /// the format word it decodes that way: the still-masked stream, its bit
-    /// length, the version, EC level and mask.
+    /// The grid of `luma` read as sampled — unmirrored — with the format word
+    /// it holds that way: the still-masked stream, its bit length, the
+    /// version, EC level and mask.
+    #[cfg(feature = "engine-qr-grid")]
     fn as_sampled(luma: &crate::input::LumaImage) -> (Vec<u8>, usize, u8, EcLevel, u8) {
-        let width = luma.width() as usize;
-        let data = luma.data();
-        let mut prepared =
-            rqrr::PreparedImage::prepare_from_greyscale(width, luma.height() as usize, |x, y| {
-                data[y * width + x]
-            });
-        let grid = prepared.detect_grids().remove(0);
-        let (meta, raw) = grid.get_raw_data().expect("the sampled format decodes");
-        // rqrr's ecc_level is the format word's two-bit field
-        let ec = [EcLevel::M, EcLevel::L, EcLevel::H, EcLevel::Q][usize::from(meta.ecc_level)];
+        let read = crate::engine::candidates(luma, false).remove(0);
+        let stream = read.stream;
         (
-            raw.data[..raw.len.div_ceil(8)].to_vec(),
-            raw.len,
-            u8::try_from(meta.version.0).unwrap(),
-            ec,
-            u8::try_from(meta.mask).unwrap(),
+            stream.bits,
+            stream.bit_len,
+            read.version,
+            read.ec,
+            read.mask,
         )
     }
 
@@ -440,6 +433,7 @@ mod tests {
     /// orientation's bits, which do not error-correct. As a decoded stream
     /// it measures nothing, rather than the zero margin its locator noise
     /// reads; as a rescued one it keeps that errors-only count.
+    #[cfg(feature = "engine-qr-grid")]
     #[test]
     fn a_stream_that_does_not_error_correct_measures_no_margin() {
         let luma = crate::rescue::test_symbols::from_segments_mirrored(
@@ -461,7 +455,7 @@ mod tests {
                     mask,
                     crate::rescue::Acceptance::Engine
                 ),
-                crate::rescue::Rederived::Unverified(crate::rescue::Unverified::NothingVerifies)
+                crate::rescue::Rederived::Unverified
             ),
             "precondition: no block of it error-corrects"
         );

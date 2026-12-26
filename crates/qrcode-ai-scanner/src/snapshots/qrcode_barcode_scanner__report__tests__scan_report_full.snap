@@ -42,7 +42,7 @@ expression: full_report()
       },
       "engines": [
         "rxing",
-        "rqrr"
+        "qr_grid"
       ],
       "occurrences": [
         {
@@ -66,7 +66,7 @@ expression: full_report()
                 "y": 85.6
               }
             ],
-            "reader": "rqrr"
+            "reader": "qr_grid"
           },
           "red_ratio": 0.631,
           "surface": {
@@ -243,7 +243,7 @@ expression: full_report()
   },
   "versions": {
     "scanner": "[crate-version]",
-    "pipeline": 6,
+    "pipeline": 7,
     "score_contract": 6
   }
 }

@@ -159,7 +159,7 @@ Deep checks (weekly `deep-checks.yml`): cargo-mutants in 192 shards, judged
 by the `mutants-summary` job — red on a baseline failure or on any missed /
 timed-out mutant absent from `.cargo/mutants-dispositions.toml` (after an
 edit there: `python3 scripts/check-mutants-outcome.py --self-test`) · fuzz
-×4 · rescue-stress (every emitted engine/rescue/extra QR and non-QR output is
+×5 · rescue-stress (every emitted engine/rescue/extra QR and non-QR output is
 judged against the single-symbol truth, exact output dispositions and pinned
 recall/panic floors; rescue-path wrong output is forbidden in both the uncapped
 and capped passes) · advisories. Judge-bump moments add the external
@@ -178,8 +178,8 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
 - **A budget cut is flagged, never partial**: `trace.budget_exhausted` is
   `true` exactly when the deadline prevented a planned unit (spec/02 §
   Budget semantics); a judgment it interrupts is `score: null`. Bounded
-  checks with no budget (grid re-derivations, the re-read, the end-of-walk
-  pass, the confirmation decodes, the second lines of a linear read) never
+  checks with no budget (the correction of the QR grids, the re-read, the
+  confirmation decodes, the second lines of a linear read) never
   set it. A test that asserts a score
   runs unbounded, or asserts "absent with the flag set, or the unbounded
   value".
@@ -191,8 +191,7 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   07-pipeline property 6). `tests/exact_content.rs` pins the rows.
 - **Refuse what the evidence contradicts**: a malformed stream is refused
   whichever decoder reads it; a QR Code content whose every measured
-  correction margin is negative (past the Annex B reserve, or an rqrr
-  decode of a grid the scanner cannot error-correct, at any version), an
+  correction margin is negative (past the Annex B reserve), an
   invention-prone read no independent read confirmed, and a linear read
   that needs a second scan line and whose content reads on none, are not
   published (07-pipeline § Acceptance, whose rule 3 names the symbologies:
@@ -204,9 +203,9 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
   trade-off is named in the CHANGELOG, not hidden.
 - **Leave out only what reads no QR-family symbol** (07-pipeline
   property 8): rxing's recursion reads no node of one value, and an
-  attempt runs rqrr first, then, when its image is one value outside the
+  attempt runs qr_grid first, then, when its image is one value outside the
   QR-family symbols known in it (the walk's admitted regions, this
-  attempt's rqrr grids, each grown by one of its modules: a measured grid
+  attempt's qr_grid grids, each grown by one of its modules: a measured grid
   over its own modules, an outline over 177), leaves out the complementary
   non-QR pass and the DataBar Expanded reader's own pass. The general pass
   always runs whole: restricting it to the QR family was measured equal
@@ -254,18 +253,23 @@ manifest only and reports the gate as NOT VERIFIED, never as a pass.
 - The browser module also links its own `round`
   (`crates/qrcode-ai-scanner-wasm/src/round.rs`): wasm has no instruction
   that rounds half away from zero, so `f64::round` is a library call there,
-  and rqrr's `Perspective::map` makes two per sampled module. The module's
-  version is built from `trunc`, `abs` and `copysign` and gives the same
-  bits for every input; `test.mjs` reads it. The same change is proposed to
-  rqrr (WanzenBug/rqrr#60): drop the file once the pinned rqrr carries it
-  and no other hot `f64::round` remains.
+  and `Perspective::map` (`engine::qr_grids`) makes two per sampled module.
+  The module's version is built from `trunc`, `abs` and `copysign` and gives
+  the same bits for every input; `test.mjs` reads it. Drop the file once no
+  hot `f64::round` remains.
 - `corpus.toml` is TOML: control bytes (e.g. GS 0x1D) must be written
   as `\u001D` escapes, never as literal bytes.
 - The score probes decode ONLY the scored symbology
   (`engine::FormatFilter::Only`) — calling `decode_all` in a stress cell
   reintroduces a ~5× cost regression AND false cross-symbology survivals.
-- rqrr rejects FNC1 symbols (mode 0x5/0x9) — rxing is the GS1 engine; the
-  scanner re-derives the grid rqrr detected to read its declarations.
+- `engine::qr_grid_engine` finds, samples and reads the QR grids itself,
+  `qr_grid` in a report. `EngineKind::Rqrr`, its name up to 0.15, is read
+  from old reports and never written (`no_report_names_rqrr`). The rqrr
+  crate, which read these grids before, is a dependency of nothing, the
+  tests included (`no_lockfile_names_rqrr`): they hold the reader to its
+  answers, kept as text in `tests/data/qr-grid` (`engine::qr_record`). Those
+  files are not written again: written by our reader, they would compare it
+  with itself.
 - The goldens (`spec/examples/`) carry this build's `versions`, and
   `spec_golden` compares each with a fresh scan of its fixture: a behavior
   change regenerates the goldens it moves (`golden_equals_a_fresh_scan::<name>`

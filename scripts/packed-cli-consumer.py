@@ -940,7 +940,9 @@ def load_contract(contract, truth_lib):
         truth = truth_lib.load(contract / TRUTH_FILE)
         defs = json.loads((contract / "spec/scan-report.schema.json").read_text(encoding="utf-8"))["$defs"]
         consts = {key: defs["Versions"]["properties"][key]["const"] for key in ("pipeline", "score_contract")}
-        return truth, consts, (defs["EngineKind"]["enum"], defs["Symbology"]["enum"]), workspace_version(contract)
+        # rqrr is a name old reports hold, and no reader of the build
+        engines = [engine for engine in defs["EngineKind"]["enum"] if engine != "rqrr"]
+        return truth, consts, (engines, defs["Symbology"]["enum"]), workspace_version(contract)
     except (OSError, ValueError, KeyError, TypeError, AssertionError) as error:
         raise Unavailable(f"the contract root {contract}: {type(error).__name__}: {error}") from None
 

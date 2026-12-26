@@ -400,7 +400,7 @@ jobs:
 
   fuzz:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
@@ -412,9 +412,9 @@ jobs:
       # Run every registered target. `fuzz/corpus/` is gitignored (absent on a
       # fresh checkout), so `mkdir -p` each target's primary corpus dir before
       # the run — libfuzzer errors on a missing corpus directory. Image targets
-      # seed read-only from the tracked `fixtures/` tree; the bitstream target
-      # carries its own committed seeds under its corpus dir. 300 s each keeps
-      # the whole matrix inside the 30-min job budget.
+      # seed read-only from the tracked `fixtures/` tree; the bitstream and the
+      # grid targets carry their own committed seeds under their corpus dirs.
+      # 300 s each keeps the whole matrix inside the 40-min job budget.
       #
       # --target is EXPLICIT: taiki-e ships cargo-fuzz as a musl-static
       # binary and cargo-fuzz defaults --target to its OWN build triple, so
@@ -426,7 +426,7 @@ jobs:
       # fuzz/Cargo.lock, which only a manifest edit without a relock moves.
       - name: fuzz targets
         run: |
-          for target in fuzz_scan_encoded fuzz_scan_full fuzz_rescue_bitstream fuzz_classify_text; do
+          for target in fuzz_scan_encoded fuzz_scan_full fuzz_rescue_bitstream fuzz_classify_text fuzz_qr_grid; do
             mkdir -p "fuzz/corpus/$target"
             cargo "+$FUZZ_TOOLCHAIN" fuzz run --target x86_64-unknown-linux-gnu \
               "$target" "fuzz/corpus/$target" fixtures -- -max_total_time=300

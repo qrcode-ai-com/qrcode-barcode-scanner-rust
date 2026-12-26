@@ -1016,10 +1016,12 @@ const exampleWitness = async (browser, name, site, runtimeSupport) => {
   } finally { await context.close(); }
 };
 // A published package is a default build: both engines and every symbology, each list in the
-// order of the schema's EngineKind and Symbology (spec/01-report.md § Capabilities).
+// order of the schema's EngineKind and Symbology (spec/01-report.md § Capabilities). rqrr is a
+// name old reports hold, and no reader of the build.
 const reportSchema = JSON.parse(readFileSync(join(root, 'spec/scan-report.schema.json')));
-const defaultBuild = { versions: { scanner: manifest.version, pipeline: 6, score_contract: 6 },
-  engines: reportSchema.$defs.EngineKind.enum, symbologies: reportSchema.$defs.Symbology.enum };
+const defaultBuild = { versions: { scanner: manifest.version, pipeline: 7, score_contract: 6 },
+  engines: reportSchema.$defs.EngineKind.enum.filter(engine => engine !== 'rqrr'),
+  symbologies: reportSchema.$defs.Symbology.enum };
 // The options the installed scan.js accepts, as its own refusal of an unknown key lists them:
 // the worker's refusal of a misspelled option must list the same ones.
 const { bindScanner: bindInstalledScanner } = await import(pathToFileURL(join(installed, 'scan.js')).href);
@@ -1150,7 +1152,7 @@ const stubContent = (text, charset = 'utf8', raw = Buffer.from(text).toString('b
 // Copy INDEX of a code, on a grid of 60-pixel cells: a QR Code quad, or a linear code's segment.
 const stubCopy = (symbology, index) => {
   const [x, y] = [(index % 6) * 60, Math.floor(index / 6) * 60];
-  return { geometry: symbology === 'qr_code' ? { kind: 'quad', reader: 'rqrr',
+  return { geometry: symbology === 'qr_code' ? { kind: 'quad', reader: 'qr_grid',
     points: [[x, y], [x + 40, y], [x + 40, y + 40], [x, y + 40]].map(([px, py]) => ({ x: px, y: py })) }
     : { kind: 'segment', reader: 'rxing', points: [{ x, y: y + 20 }, { x: x + 40, y: y + 20 }] } };
 };
@@ -1976,7 +1978,7 @@ try {
         assert.equal(response.ok, true, `${fixture.name}: ${JSON.stringify(response)}`);
         assert.deepEqual(response.result.detections.map(d => d.content), fixture.expected, fixture.name);
         assert.equal(response.result.trace.budget_exhausted, false);
-        assert.deepEqual(response.result.versions, { scanner: manifest.version, pipeline: 6, score_contract: 6 });
+        assert.deepEqual(response.result.versions, { scanner: manifest.version, pipeline: 7, score_contract: 6 });
         reports.push(response.result); latency.push({ fixture: fixture.name, wallMs: performance.now() - started });
       }
       // The pre-0.11 'compatible' name loads the same portable module; a SIMD
@@ -2107,7 +2109,7 @@ try {
     try {
       const { record, failures } = await overlayWitnesses({ browser, base, runtime: runtime.name, profiles: runtime.profiles,
         exactProfiles: runtime.exactProfiles ?? runtime.profiles, truth: overlayTruth, judge,
-        versions: { scanner: manifest.version, pipeline: 6, score_contract: 6 }, bytesOf: testCase => [...caseBytes(testCase)],
+        versions: { scanner: manifest.version, pipeline: 7, score_contract: 6 }, bytesOf: testCase => [...caseBytes(testCase)],
         recordsFile: join(root, 'fixtures/symbology/CONTENT-FIXTURES.md'), normalize, phase });
       const { defaultBudget, ...judged } = record;
       receipt.overlay.runtimes[runtime.name] = { browser: browser.version(), ...judged };

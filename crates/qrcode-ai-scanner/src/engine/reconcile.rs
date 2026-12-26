@@ -1,36 +1,32 @@
 //! Collect, then reconcile (07-pipeline property 6 § Reconciliation).
 //!
 //! A walk collects reads: every engine hit of every attempt, upgraded by the
-//! scanner's own parses (the re-read), the candidate parses of grids rqrr
-//! detected but did not decode (no engine), and the S5 rescue. Identical
-//! reads fold into one. Refusals are records of refused streams — one per
-//! stream and names, wherever and however often it was refused; what they
-//! withhold, and what protects a read from them, is evaluated over the
-//! whole walk — so retroactively — whenever the walk asks what stands.
+//! scanner's own parses (the re-read), and the S5 rescue. Identical reads
+//! fold into one. Refusals are records of refused streams — one per stream,
+//! wherever and however often it was refused; what they withhold, and what
+//! protects a read from them, is evaluated over the whole walk — so
+//! retroactively — whenever the walk asks what stands.
 //! [`ReadStore::reconcile`] turns what stands into the distinct contents
 //! the scanner can tell apart — a function of the read set, never of the
 //! order the reads arrived in:
 //!
-//! 1. a candidate parse joins only when it contains an engine read of its
-//!    bytes with an agreeing account;
-//! 2. per (symbology, raw): located and no-ECI reads with an observed FNC1
+//! 1. per (symbology, raw): located and no-ECI reads with an observed FNC1
 //!    position form one detection per (evidence, position); a signalled
 //!    read joins the one located detection of its position that contains
 //!    it, or the group's signalled detection when there is no located one;
 //!    reads with unobserved evidence, then reads with an unobserved
 //!    position, join the one agreeing detection that contains them, else
 //!    form one detection per published identity;
-//! 3. a detection no engine read belongs to is not published; at most
-//!    [`MAX_DETECTIONS`], QR family first, then by earliest read.
+//! 2. at most [`MAX_DETECTIONS`] are published, QR family first, then by
+//!    earliest read.
 //!
 //! What stands is first weighed by the acceptance (07-pipeline
 //! § Acceptance, [`admitted`]): a read of a symbology the readers invent
 //! from noise waits for a read of its bytes on a plane of independent
 //! scale, and a QR content whose every measured correction margin is
 //! negative is refused, its reads of unknown margin with it. A held read
-//! stays in the walk — it protects agreeing reads and keeps re-derivation
-//! running — but it neither settles a stage nor stops S5, and it is never
-//! published.
+//! stays in the walk — it protects agreeing reads — but it neither settles a
+//! stage nor stops S5, and it is never published.
 
 #[cfg(all(test, feature = "engine-rxing"))]
 use super::Grid;
@@ -49,9 +45,7 @@ pub(crate) const MAX_DISTINCT_READS: usize = 64;
 pub(crate) const MAX_DETECTIONS: usize = 16;
 
 /// Refused streams a walk remembers for the whole scan: one record per
-/// stream and pair of names (rqrr's decode names both; the re-read and a
-/// re-derived grid name the port's reading only), wherever and however
-/// often the stream was refused.
+/// stream, wherever and however often it was refused.
 pub(crate) const MAX_REFUSALS: usize = 16;
 
 /// Records past [`MAX_REFUSALS`]: each withholds what was collected up to
@@ -63,7 +57,7 @@ const MAX_OVERFLOW: usize = MAX_REFUSALS;
 /// symbols: a place whose centre lies inside a recorded one is the same
 /// symbol ([`recorded`]). A refusal withholds a read only when every place
 /// it was read at lies inside the refused symbol; a record refused at more
-/// places withholds wherever its names match.
+/// places withholds wherever its name matches.
 const MAX_PLACES: usize = 8;
 
 /// Where a read sits in the walk: its attempt, its source within the
@@ -82,19 +76,17 @@ pub(crate) struct Rank {
 pub(crate) mod source {
     /// rxing's reads.
     pub(crate) const RXING: u8 = 0;
-    /// rqrr's reads.
-    pub(crate) const RQRR: u8 = 1;
-    /// Candidate parses (grids rqrr detected, re-derived by the scanner).
-    pub(crate) const CANDIDATE: u8 = 2;
+    /// `qr_grid`'s reads.
+    pub(crate) const QR_GRID: u8 = 1;
     /// The S5 rescue.
-    pub(crate) const RESCUE: u8 = 3;
+    pub(crate) const RESCUE: u8 = 2;
 }
 
 /// What a read measured of its symbol (original image space).
 #[derive(Debug, Clone, Default)]
 pub(crate) struct Geometry {
-    /// Symbol corners (rqrr, candidates, the rescue) and whether the
-    /// attempt that measured them inverted the symbol photometrically.
+    /// Symbol corners (`qr_grid`, the rescue) and whether the attempt that
+    /// measured them inverted the symbol photometrically.
     pub(crate) corners: Option<([Point; 4], bool)>,
     /// The verified stream with the version, EC level and mask read from
     /// it — the synthetic-UEC input, adopted as a whole.
@@ -118,8 +110,7 @@ pub(crate) struct Read {
     pub(crate) segments: Segments,
     /// The decoding engine's mode-aware reading (rule 1e).
     pub(crate) engine_reading: EngineReading,
-    /// Engines that delivered it, each with its earliest rank; empty: a
-    /// candidate parse.
+    /// Engines that delivered it, each with its earliest rank.
     pub(crate) engines: Vec<(EngineKind, Rank)>,
     /// Its earliest rank.
     pub(crate) rank: Rank,
@@ -175,11 +166,11 @@ struct Sources {
 }
 
 impl Read {
-    /// A read by `engine` (`None`: a candidate parse) at `rank`.
+    /// A read by `engine` at `rank`.
     pub(crate) fn new(
         symbology: Symbology,
         key: ContentKey,
-        engine: Option<EngineKind>,
+        engine: EngineKind,
         rank: Rank,
     ) -> Self {
         Self {
@@ -187,7 +178,7 @@ impl Read {
             key,
             segments: Segments::NotObserved,
             engine_reading: EngineReading::None,
-            engines: engine.map(|engine| (engine, rank)).into_iter().collect(),
+            engines: vec![(engine, rank)],
             rank,
             last_attempt: rank.attempt,
             location: None,
@@ -308,22 +299,6 @@ impl Read {
             (scales, None) | (None, scales) => scales,
         };
     }
-
-    /// An engine delivered it (it is no candidate parse).
-    fn by_engine(&self) -> bool {
-        !self.engines.is_empty()
-    }
-}
-
-/// What a refusal does to one read.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Cover {
-    /// Nothing.
-    Nothing,
-    /// Withholds rqrr's part of it.
-    Rqrr,
-    /// Withholds all of it.
-    Whole,
 }
 
 /// Whether `place` is a recorded symbol: its centre lies inside the box of
@@ -336,7 +311,7 @@ fn recorded(places: &[[Point; 4]], place: [Point; 4]) -> bool {
 /// symbol. The corners first recorded stay, the mask of the non-QR search;
 /// where they have no grid and `region` measured the same symbol (each
 /// centre inside the other's box, sides within a quarter of each other),
-/// its grid joins them: rqrr measures the grid of a symbol rxing read first
+/// its grid joins them: `qr_grid` measures the grid of a symbol rxing read first
 /// (07-pipeline property 8).
 fn record_region(regions: &mut Vec<MatrixRegion>, region: MatrixRegion, cap: usize) {
     let mut corners = regions.iter().map(|own| own.corners);
@@ -371,14 +346,12 @@ fn same_symbol(a: [Point; 4], b: [Point; 4]) -> bool {
         && b_side <= 1.25 * a_side
 }
 
-/// A refused stream as the walk remembers it: its names, the symbols it was
+/// A refused stream as the walk remembers it: its name, the symbols it was
 /// refused at, and the latest attempt that refused it.
 #[derive(Debug, Clone)]
 struct Refused {
     /// What rxing's port reports for the stream.
-    port: Option<ContentKey>,
-    /// The bytes rqrr decoded from it.
-    rqrr: Option<Vec<u8>>,
+    port: ContentKey,
     /// The distinct symbols it was refused at (at most [`MAX_PLACES`]);
     /// `None`: anywhere — refused without a place, or at more symbols.
     places: Option<Vec<[Point; 4]>>,
@@ -387,18 +360,12 @@ struct Refused {
 }
 
 impl Refused {
-    fn new(refusal: Refusal, attempt: u32) -> Self {
+    fn new(port: ContentKey, place: Option<[Point; 4]>, attempt: u32) -> Self {
         Self {
-            port: refusal.port,
-            rqrr: refusal.rqrr,
-            places: refusal.place.map(|place| vec![place]),
+            port,
+            places: place.map(|place| vec![place]),
             attempt,
         }
-    }
-
-    /// The same names: the same refused stream, wherever it was refused.
-    fn names(&self, refusal: &Refusal) -> bool {
-        self.port == refusal.port && self.rqrr == refusal.rqrr
     }
 
     /// The stream refused again, at `place` in `attempt`.
@@ -428,24 +395,11 @@ impl Refused {
             .is_none_or(|places| recorded(places, place))
     }
 
-    /// Whether it refused the read's content: the port's account agrees, or
-    /// rqrr decoded the same bytes.
-    fn names_content(&self, read: &Read) -> bool {
-        self.port
-            .as_ref()
-            .is_some_and(|port| port.agrees(&read.key))
-            || self
-                .rqrr
-                .as_ref()
-                .is_some_and(|bytes| *bytes == read.key.raw)
-    }
-
     /// The refusals that record it again: one per place, or one without a
     /// place when it withholds anywhere.
     fn refusals(&self) -> Vec<Refusal> {
         let refusal = |place| Refusal {
-            port: self.port.clone(),
-            rqrr: self.rqrr.clone(),
+            port: Some(self.port.clone()),
             place,
             grid: None,
         };
@@ -456,34 +410,15 @@ impl Refused {
     }
 }
 
-/// What a refusal record withholds of a read: an unparsed QR Code read
-/// lying inside the refused symbol — every place it was read at inside one
-/// of the record's — whose account the port name matches (all of it), or
-/// of rqrr's bytes (rqrr's part). A read or a record without a place never
-/// fails the place test.
-fn cover(refused: &Refused, read: &Read) -> Cover {
-    if read.symbology != Symbology::QrCode || read.parsed {
-        return Cover::Nothing;
-    }
-    if !read.places.iter().all(|&place| refused.holds(place)) {
-        return Cover::Nothing;
-    }
-    if refused
-        .port
-        .as_ref()
-        .is_some_and(|port| port.agrees(&read.key))
-    {
-        Cover::Whole
-    } else if refused
-        .rqrr
-        .as_ref()
-        .is_some_and(|bytes| *bytes == read.key.raw)
-        && read.engines.iter().any(|(e, _)| *e == EngineKind::Rqrr)
-    {
-        Cover::Rqrr
-    } else {
-        Cover::Nothing
-    }
+/// Whether a refusal record withholds a read: an unparsed QR Code read lying
+/// inside the refused symbol — every place it was read at inside one of the
+/// record's — whose account the record's name matches. A read or a record
+/// without a place never fails the place test.
+fn covers(refused: &Refused, read: &Read) -> bool {
+    read.symbology == Symbology::QrCode
+        && !read.parsed
+        && read.places.iter().all(|&place| refused.holds(place))
+        && refused.port.agrees(&read.key)
 }
 
 /// What a walk hands the opposite-background walk: its refusal records
@@ -550,29 +485,35 @@ impl ReadStore {
         }
     }
 
-    /// Record a refused stream found in `attempt`: the record of its names
-    /// takes the place and the attempt; new names take a record while
+    /// Record a refused stream found in `attempt`: the record of its name
+    /// takes the place and the attempt; a new name takes a record while
     /// capacity lasts; past every record the walk fails closed up to
-    /// `attempt`.
+    /// `attempt`. A stream rxing's port refuses too names no read to
+    /// withhold, and takes no record.
     pub(crate) fn refuse(&mut self, refusal: Refusal, attempt: u32) {
+        let Some(port) = refusal.port else {
+            return;
+        };
         if let Some(own) = self
             .refusals
             .iter_mut()
             .chain(self.overflow.iter_mut())
-            .find(|own| own.names(&refusal))
+            .find(|own| own.port == port)
         {
             own.again(refusal.place, attempt);
         } else if self.refusals.len() < MAX_REFUSALS {
-            self.refusals.push(Refused::new(refusal, attempt));
+            self.refusals
+                .push(Refused::new(port, refusal.place, attempt));
         } else if self.overflow.len() < MAX_OVERFLOW {
-            self.overflow.push(Refused::new(refusal, attempt));
+            self.overflow
+                .push(Refused::new(port, refusal.place, attempt));
         } else {
             self.closed = Some(self.closed.map_or(attempt, |closed| closed.max(attempt)));
         }
     }
 
-    /// Whether a parsed read, a candidate parse or a seeded content of the
-    /// same symbology agrees with the read: then no refusal withholds it.
+    /// Whether a parsed read or a seeded content of the same symbology
+    /// agrees with the read: then no refusal withholds it.
     fn protected(&self, read: &Read) -> bool {
         self.reads
             .iter()
@@ -583,8 +524,7 @@ impl ReadStore {
                 .any(|(symbology, key)| *symbology == read.symbology && key.agrees(&read.key))
     }
 
-    /// The read as it stands: `None` when withheld; rqrr's part removed when
-    /// only that is withheld.
+    /// The read as it stands: `None` when withheld.
     fn standing(&self, read: &Read) -> Option<Read> {
         // a parse of its content protects the read from being withheld, not
         // its refused copies (below)
@@ -605,28 +545,16 @@ impl ReadStore {
                     .filter(|refused| read.last_attempt <= refused.attempt),
             )
         };
-        let mut rqrr_withheld = false;
-        if !protected {
-            for refusal in refusals() {
-                match cover(refusal, read) {
-                    Cover::Whole => return None,
-                    Cover::Rqrr => rqrr_withheld = true,
-                    Cover::Nothing => {}
-                }
-            }
+        if !protected && refusals().any(|refused| covers(refused, read)) {
+            return None;
         }
         let mut read = read.clone();
-        if rqrr_withheld {
-            read.engines
-                .retain(|(engine, _)| *engine != EngineKind::Rqrr);
-            read.rank = read.engines.iter().map(|(_, rank)| *rank).min()?;
-        }
         // an unparsed QR Code read standing by its other places, or on a
         // parse made elsewhere, publishes no copy where a placed refusal of
         // its content holds: that copy's stream was proved malformed
         if read.symbology == Symbology::QrCode && !read.parsed {
             let holding: Vec<&Refused> = refusals()
-                .filter(|refused| refused.places.is_some() && refused.names_content(&read))
+                .filter(|refused| refused.places.is_some() && refused.port.agrees(&read.key))
                 .collect();
             read.observations.retain(|observation| {
                 !observation.footprint.centre().is_some_and(|(x, y)| {
@@ -690,17 +618,17 @@ impl ReadStore {
         !self.reconcile().is_empty()
     }
 
-    /// Measured regions of admitted QR-family engine reads, in original
-    /// image space, with their grids where a reader measured them.
-    /// Candidate-only grids and refused/held reads never mask another
-    /// family's search; duplicate payloads retain distinct places.
+    /// Measured regions of admitted QR-family reads, in original image
+    /// space, with their grids where a reader measured them. Refused and
+    /// held reads never mask another family's search; duplicate payloads
+    /// retain distinct places.
     /// (Whether anything outside the QR Codes is left to read at all,
-    /// 07-pipeline property 8, also counts the grids rqrr measured in the
+    /// 07-pipeline property 8, also counts the grids `qr_grid` measured in the
     /// attempt it asks for.)
     pub(crate) fn qr_regions(&self) -> Vec<MatrixRegion> {
         let mut regions = Vec::new();
         for read in self.accepted() {
-            if !read.by_engine() || !read.symbology.is_qr_family() {
+            if !read.symbology.is_qr_family() {
                 continue;
             }
             for region in read.matrix_regions {
@@ -714,12 +642,11 @@ impl ReadStore {
         regions
     }
 
-    /// Whether an engine read of the QR family stands that the acceptance
-    /// admits.
+    /// Whether a read of the QR family stands that the acceptance admits.
     pub(crate) fn reads_a_qr_code(&self) -> bool {
         self.accepted()
             .iter()
-            .any(|read| read.by_engine() && read.symbology.is_qr_family())
+            .any(|read| read.symbology.is_qr_family())
     }
 
     /// Whether each content `before` publishes is still published: its
@@ -739,33 +666,20 @@ impl ReadStore {
         self.closed.is_some()
     }
 
-    /// Whether a QR Code read the scanner has not parsed stands — what
-    /// re-deriving candidates waits for.
-    pub(crate) fn unparsed_qr(&self) -> bool {
-        self.live()
-            .iter()
-            .any(|read| read.by_engine() && read.symbology == Symbology::QrCode && !read.parsed)
-    }
-
-    /// Whether the walk may stop after a stage (07-pipeline property 2): an
-    /// engine read stands that the acceptance admits, and not every such QR
-    /// Code read only signals an ECI it could not locate. A signalled read
-    /// a candidate parse contains with an agreeing account counts as
-    /// located; other symbologies neither stop nor prolong the walk.
+    /// Whether the walk may stop after a stage (07-pipeline property 2): a
+    /// read stands that the acceptance admits, and not every such QR Code
+    /// read only signals an ECI it could not locate. Other symbologies
+    /// neither stop nor prolong the walk.
     pub(crate) fn settled(&self) -> bool {
-        let live = self.live();
-        let engine_reads: Vec<&Read> = live
-            .iter()
-            .filter(|read| read.by_engine() && admitted(&live, read))
-            .collect();
-        if engine_reads.is_empty() {
-            return false;
-        }
-        let qr: Vec<&&Read> = engine_reads
+        let accepted = self.accepted();
+        let mut qr = accepted
             .iter()
             .filter(|read| read.symbology == Symbology::QrCode)
-            .collect();
-        qr.is_empty() || !qr.iter().all(|read| awaits_location(&live, read))
+            .peekable();
+        if qr.peek().is_none() {
+            return !accepted.is_empty();
+        }
+        qr.any(|read| read.key.eci != EciEvidence::Signalled)
     }
 
     /// What the opposite-background walk starts with.
@@ -852,17 +766,6 @@ fn confirmed(live: &[Read], symbology: Symbology, raw: &[u8]) -> bool {
         }
     }
     span.is_some_and(|(lo, hi)| u64::from(hi) * 4 >= u64::from(lo) * 5)
-}
-
-/// A signalled QR Code read no agreeing candidate parse contains.
-fn awaits_location(live: &[Read], read: &Read) -> bool {
-    read.key.eci == EciEvidence::Signalled
-        && !live.iter().any(|candidate| {
-            !candidate.by_engine()
-                && candidate.symbology == read.symbology
-                && candidate.key.agrees(&read.key)
-                && inside(read.location, candidate.location)
-        })
 }
 
 /// One published content and what its reads measured.
@@ -975,21 +878,8 @@ pub(crate) fn reconcile_counted(mut reads: Vec<Read>) -> (Vec<Reconciled>, bool)
             .cmp(&b.rank)
             .then_with(|| format!("{:?}", a.key).cmp(&format!("{:?}", b.key)))
     });
-    let admitted: Vec<Read> = reads
-        .iter()
-        .filter(|read| {
-            read.by_engine()
-                || reads.iter().any(|engine| {
-                    engine.by_engine()
-                        && engine.symbology == read.symbology
-                        && engine.key.agrees(&read.key)
-                        && inside(engine.location, read.location)
-                })
-        })
-        .cloned()
-        .collect();
     let mut groups: Vec<Vec<Read>> = Vec::new();
-    for read in admitted {
+    for read in reads {
         let group = groups.iter_mut().find(|group| {
             group.first().is_some_and(|first| {
                 first.symbology == read.symbology && first.key.raw == read.key.raw
@@ -1000,18 +890,15 @@ pub(crate) fn reconcile_counted(mut reads: Vec<Read>) -> (Vec<Reconciled>, bool)
             None => groups.push(vec![read]),
         }
     }
-    let mut detections: Vec<Reconciled> = groups
-        .into_iter()
-        .flat_map(reconcile_group)
-        .filter(|detection| !detection.engines.is_empty())
-        .collect();
+    let mut detections: Vec<Reconciled> = groups.into_iter().flat_map(reconcile_group).collect();
     detections.sort_by_key(|detection| (!detection.symbology.is_qr_family(), detection.rank));
     let saturated = detections.len() > MAX_DETECTIONS;
     detections.truncate(MAX_DETECTIONS);
     (detections, saturated)
 }
 
-/// Steps 1-3 within one (symbology, raw) group, its reads in order.
+/// Rule 1 of the module doc, in three steps, within one (symbology, raw)
+/// group, its reads in order.
 fn reconcile_group(reads: Vec<Read>) -> Vec<Reconciled> {
     let observed = |fnc1: Fnc1| fnc1 != Fnc1::Unobserved;
     let mut formed: Vec<Forming> = Vec::new();
@@ -1220,12 +1107,10 @@ mod tests {
 
     use DoubleByteMode::{Hanzi, Kanji};
     use EciEvidence::{NoEci, Signalled, Unobserved};
-    use EngineKind::{Rqrr, Rxing};
+    use EngineKind::{QrGrid, Rxing};
 
-    const X: Option<EngineKind> = Some(Rxing);
-    const Q: Option<EngineKind> = Some(Rqrr);
-    /// A candidate parse: no engine.
-    const C: Option<EngineKind> = None;
+    const X: EngineKind = Rxing;
+    const Q: EngineKind = QrGrid;
     /// Two places side by side, and none.
     const L: Option<f32> = Some(10.0);
     const R: Option<f32> = Some(210.0);
@@ -1274,15 +1159,8 @@ mod tests {
     }
 
     /// The `n`-th read of a set, FNC1 none, made at `at` (a square there);
-    /// rqrr reads and candidate parses measure its corners. A candidate
-    /// parse is a parse.
-    fn read(
-        n: u32,
-        raw: &[u8],
-        eci: EciEvidence,
-        engine: Option<EngineKind>,
-        at: Option<f32>,
-    ) -> Read {
+    /// every reader but rxing measures its corners.
+    fn read(n: u32, raw: &[u8], eci: EciEvidence, engine: EngineKind, at: Option<f32>) -> Read {
         let rank = Rank {
             attempt: n,
             source: 0,
@@ -1293,21 +1171,16 @@ mod tests {
         if engine != X {
             read.geometry.corners = at.map(|x| (square_at(x), false));
         }
-        if engine.is_none() {
-            read.parsed = true;
-            read.segments = Segments::Observed(Vec::new());
-        }
         read
     }
 
     #[test]
     #[cfg(feature = "engine-rxing")]
-    fn qr_exclusion_regions_require_admitted_measured_engine_reads() {
+    fn qr_exclusion_regions_require_admitted_measured_reads() {
         let mut store = ReadStore::default();
         for (n, raw, engine, x) in [
             (0, b"same".as_slice(), X, 10.0),
             (1, b"same".as_slice(), X, 210.0),
-            (2, b"candidate".as_slice(), C, 410.0),
             (3, b"refused".as_slice(), X, 610.0),
         ] {
             let mut hit = read(n, raw, NoEci, engine, Some(x));
@@ -1341,7 +1214,7 @@ mod tests {
     #[test]
     #[cfg(feature = "engine-rxing")]
     fn a_region_without_a_grid_takes_the_grid_of_its_own_symbol_measured_later() {
-        // rxing's outline first, then rqrr's grid of the same symbol a pixel
+        // rxing's outline first, then qr_grid's grid of the same symbol a pixel
         // off: rxing's corners stay, the grid joins them
         let shifted = |x: f32, dx: f32, grow: f32| {
             let [a, b, c, d] = square_at(x);
@@ -1613,7 +1486,7 @@ mod tests {
 
     #[test]
     fn reconcile_is_order_independent() {
-        // rxing and rqrr both located
+        // rxing and qr_grid both located
         let found = every_order(
             &[
                 parsed(read(0, A1, eci4(), X, NOWHERE)),
@@ -1621,7 +1494,7 @@ mod tests {
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing, Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         assert_eq!(reading(&found[0]), ("\u{104}".into(), Charset::Eci));
         // a signalled port read joins the located one
         let found = every_order(
@@ -1631,7 +1504,7 @@ mod tests {
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing, Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         assert_eq!(found[0].key.eci, eci4());
         // twins ECI 26 / ECI 4 over the same bytes; a signalled read without
         // a place joins neither, one at the right joins ECI 4
@@ -1640,8 +1513,8 @@ mod tests {
             parsed(read(1, E_ACUTE, eci4(), Q, R)),
         ];
         for (at, expected) in [
-            (NOWHERE, [vec![Rqrr], vec![Rqrr]]),
-            (R, [vec![Rqrr], vec![Rqrr, Rxing]]),
+            (NOWHERE, [vec![QrGrid], vec![QrGrid]]),
+            (R, [vec![QrGrid], vec![QrGrid, Rxing]]),
         ] {
             let mut reads = twins.to_vec();
             reads.push(read(2, E_ACUTE, Signalled, X, at));
@@ -1665,8 +1538,8 @@ mod tests {
             parsed(read(1, A1, eci4(), Q, R)),
         ];
         for (at, expected) in [
-            (R, [vec![Rqrr], vec![Rqrr, Rxing]]),
-            (NOWHERE, [vec![Rqrr], vec![Rqrr]]),
+            (R, [vec![QrGrid], vec![QrGrid, Rxing]]),
+            (NOWHERE, [vec![QrGrid], vec![QrGrid]]),
         ] {
             let mut reads = pair.to_vec();
             reads.push(read(2, A1, Unobserved, X, at));
@@ -1678,13 +1551,13 @@ mod tests {
         let found = every_order(
             &[
                 fnc1(parsed(read(0, gs1, eci26.clone(), X, L)), Fnc1::First),
-                fnc1(read(1, gs1, eci26, C, L), Fnc1::First),
+                fnc1(parsed(read(1, gs1, eci26, Q, L)), Fnc1::First),
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         assert_eq!(found[0].key.fnc1, Fnc1::First);
-        assert!(found[0].geometry.corners.is_some(), "the candidate's grid");
+        assert!(found[0].geometry.corners.is_some(), "the grid read there");
         // signalled beside no-ECI over the same bytes
         let found = every_order(
             &[
@@ -1704,7 +1577,7 @@ mod tests {
 
     #[test]
     fn double_byte_contents_reconcile_in_every_order() {
-        // Kanji 山田, rxing (its own reading) + rqrr (segments)
+        // Kanji 山田, rxing (its own reading) + qr_grid (segments)
         let found = every_order(
             &[
                 engine_reading(read(0, YAMADA, NoEci, X, NOWHERE), EngineReading::ShiftJis),
@@ -1712,17 +1585,17 @@ mod tests {
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing, Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         assert_eq!(reading(&found[0]), ("山田".into(), Charset::ShiftJis));
-        // Hanzi 中文, rxing + a candidate parse (no engine)
+        // Hanzi 中文, rxing + the grid reader's segments
         let found = every_order(
             &[
                 read(0, CHUWEN, NoEci, X, L),
-                spans(read(1, CHUWEN, NoEci, C, L), &[(Hanzi, 0, 4)]),
+                spans(parsed(read(1, CHUWEN, NoEci, Q, L)), &[(Hanzi, 0, 4)]),
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         assert_eq!(reading(&found[0]), ("中文".into(), Charset::Gb18030));
         // Hanzi twice, one unobserved
         let found = every_order(
@@ -1732,7 +1605,7 @@ mod tests {
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing, Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         assert_eq!(reading(&found[0]), ("中文".into(), Charset::Gb18030));
         // Kanji-mode and byte-mode twins
         let found = every_order(
@@ -1758,17 +1631,17 @@ mod tests {
     }
 
     #[test]
-    fn reads_beside_candidates_and_refusals_reconcile_in_every_order() {
-        // an unobserved read without a place between two candidates
+    fn reads_beside_parses_and_refusals_reconcile_in_every_order() {
+        // an unobserved read without a place between two parses joins none
         let found = every_order(
             &[
                 read(0, A1, Unobserved, X, NOWHERE),
-                read(1, A1, NoEci, C, L),
-                read(2, A1, eci4(), C, R),
+                parsed(read(1, A1, NoEci, Q, L)),
+                parsed(read(2, A1, eci4(), Q, R)),
             ],
             &[],
         );
-        assert!(found.is_empty(), "{:?}", summary(&found));
+        assert_eq!(engines(&found), [vec![QrGrid], vec![QrGrid]]);
         // rxing-only signalled twins are one content
         let found = every_order(
             &[
@@ -1785,7 +1658,6 @@ mod tests {
         // with a refusal (the place rules have their own tests below)
         let refusal = Refusal {
             port: Some(key(b"abc", Signalled, Fnc1::None)),
-            rqrr: None,
             place: None,
             grid: None,
         };
@@ -1797,11 +1669,11 @@ mod tests {
             ],
             &[refusal],
         );
-        assert_eq!(engines(&found), [vec![Rqrr, Rxing]], "protected, joined");
+        assert_eq!(engines(&found), [vec![QrGrid, Rxing]], "protected, joined");
     }
 
     #[test]
-    fn a_read_outside_its_only_candidate_never_lends_geometry() {
+    fn a_read_outside_its_only_anchor_never_lends_geometry() {
         // a located anchor on the left and an unobserved read of another
         // symbol on the right: two contents, each its own geometry
         let found = every_order(
@@ -1826,7 +1698,7 @@ mod tests {
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rqrr]]);
+        assert_eq!(engines(&found), [vec![QrGrid]]);
     }
 
     #[test]
@@ -1849,33 +1721,32 @@ mod tests {
     }
 
     #[test]
-    fn a_candidate_joins_only_where_it_contains_an_engine_read() {
-        // the only matching port read lies elsewhere: the candidate is not
-        // admitted, the port read stands alone without geometry
+    fn a_gs1_content_read_at_two_symbols_is_one_content_with_the_parsed_grid() {
+        // the grid reader's read of one symbol and the port's of another:
+        // the same content, whose geometry is the one a read measured
         let found = every_order(
             &[
-                fnc1(read(0, b"10ABC", NoEci, C, L), Fnc1::First),
+                fnc1(parsed(read(0, b"10ABC", NoEci, Q, L)), Fnc1::First),
                 fnc1(read(1, b"10ABC", NoEci, X, R), Fnc1::First),
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing]]);
-        assert!(found[0].geometry.corners.is_none());
+        assert_eq!(engines(&found), [vec![QrGrid, Rxing]]);
+        let corners = found[0].geometry.corners.map(|(corners, _)| corners[0].x);
+        assert_eq!(corners, L);
     }
 
     #[test]
-    fn a_read_two_candidates_contain_joins_neither() {
-        // both candidates admitted, the read joins neither, neither is
-        // published
+    fn a_read_two_parses_contain_joins_neither() {
         let found = every_order(
             &[
-                read(0, A1, eci4(), C, L),
-                read(1, A1, located(&[(7, 0)]), C, L),
+                parsed(read(0, A1, eci4(), Q, L)),
+                parsed(read(1, A1, located(&[(7, 0)]), Q, L)),
                 read(2, A1, Signalled, X, L),
             ],
             &[],
         );
-        assert!(found.is_empty(), "{:?}", summary(&found));
+        assert_eq!(engines(&found), [vec![QrGrid], vec![QrGrid]]);
     }
 
     #[test]
@@ -1917,7 +1788,7 @@ mod tests {
                 fnc1(read(0, b"37abc", NoEci, Q, NOWHERE), Fnc1::Unobserved),
                 fnc1(read(1, b"37abc", NoEci, X, NOWHERE), Fnc1::First),
                 fnc1(
-                    read(2, b"37abc", NoEci, Some(EngineKind::Rescue), NOWHERE),
+                    read(2, b"37abc", NoEci, EngineKind::Rescue, NOWHERE),
                     Fnc1::Second,
                 ),
                 read(3, b"37abc", NoEci, Q, NOWHERE),
@@ -1937,12 +1808,12 @@ mod tests {
         let base = [
             parsed(read(0, A1, NoEci, Q, L)),
             parsed(read(1, A1, eci4(), Q, R)),
-            read(2, A1, Unobserved, Some(EngineKind::Rescue), Some(212.0)),
+            read(2, A1, Unobserved, EngineKind::Rescue, Some(212.0)),
         ];
         let found = every_order(&base, &[]);
         assert_eq!(
             engines(&found),
-            [vec![Rqrr], vec![Rqrr, EngineKind::Rescue]]
+            [vec![QrGrid], vec![QrGrid, EngineKind::Rescue]]
         );
         // (its FNC1 position unobserved too, so it never folds into the
         // rescue read)
@@ -1950,7 +1821,7 @@ mod tests {
         reads.push(fnc1(read(3, A1, Unobserved, X, NOWHERE), Fnc1::Unobserved));
         assert_eq!(
             engines(&every_order(&reads, &[])),
-            [vec![Rqrr], vec![Rqrr, EngineKind::Rescue]]
+            [vec![QrGrid], vec![QrGrid, EngineKind::Rescue]]
         );
     }
 
@@ -1968,7 +1839,7 @@ mod tests {
             ],
             &[],
         );
-        assert_eq!(engines(&found), [vec![Rxing, Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         assert_eq!(
             found[0]
                 .geometry
@@ -2000,13 +1871,12 @@ mod tests {
         assert_eq!(found[0].key.raw, b"symbol-1");
         // a known content still folds in past the bound
         store.collect(read(70, b"symbol-1", NoEci, Q, NOWHERE));
-        assert_eq!(store.reconcile()[0].engines, [Rxing, Rqrr]);
+        assert_eq!(store.reconcile()[0].engines, [Rxing, QrGrid]);
     }
 
     fn port(raw: &[u8], place: Option<f32>) -> Refusal {
         Refusal {
             port: Some(key(raw, Signalled, Fnc1::None)),
-            rqrr: None,
             place: place.map(square_at),
             grid: None,
         }
@@ -2021,7 +1891,7 @@ mod tests {
     }
 
     #[test]
-    fn a_refusal_withholds_the_reads_its_names_cover_and_nothing_else() {
+    fn a_refusal_withholds_the_reads_its_name_covers_and_nothing_else() {
         // the port key (abc, signalled, none) withholds unparsed QR Code
         // reads (abc, signalled) and (abc, unobserved) — retroactively
         let mut store = store(
@@ -2049,27 +1919,24 @@ mod tests {
             let store = store_with(other.clone(), port(b"abc", None));
             assert_eq!(published(&store).len(), 1, "{other:?}");
         }
-        // rqrr's bytes withhold rqrr's part of an unparsed read only
-        let refusal = Refusal {
+    }
+
+    #[test]
+    fn a_refusal_that_names_nothing_takes_no_record() {
+        // a stream rxing's port refuses too: no read of it to withhold, and
+        // a page of them never closes the walk
+        let nameless = Refusal {
             port: None,
-            rqrr: Some(b"xyz".to_vec()),
-            place: None,
+            place: L.map(square_at),
             grid: None,
         };
-        let store = store_with(read(0, b"xyz", Unobserved, Q, NOWHERE), refusal.clone());
-        assert_eq!(published(&store).len(), 0);
-        let mut both = read(0, b"xyz", Unobserved, Q, NOWHERE);
-        both.engines.push((
-            Rxing,
-            Rank {
-                attempt: 1,
-                ..Rank::default()
-            },
-        ));
-        assert_eq!(
-            published(&store_with(both, refusal)),
-            [(b"xyz".to_vec(), vec![Rxing])]
-        );
+        let mut store = store([read(0, b"abc", Signalled, X, L)], &[]);
+        for attempt in 0..100 {
+            store.refuse(nameless.clone(), attempt);
+        }
+        assert_eq!(store.records(), 0);
+        assert!(!store.failed_closed());
+        assert_eq!(published(&store), [(b"abc".to_vec(), vec![Rxing])]);
     }
 
     fn store_with(read: Read, refusal: Refusal) -> ReadStore {
@@ -2157,7 +2024,7 @@ mod tests {
         assert_eq!(
             published(&store),
             [
-                (b"abc".to_vec(), vec![Rxing, Rqrr]),
+                (b"abc".to_vec(), vec![Rxing, QrGrid]),
                 (b"zzz".to_vec(), vec![Rxing])
             ]
         );
@@ -2293,7 +2160,7 @@ mod tests {
             "{}",
             store.overflow.len()
         );
-        assert_eq!(published_set(&store), [(b"parsed".to_vec(), vec![Rqrr])]);
+        assert_eq!(published_set(&store), [(b"parsed".to_vec(), vec![QrGrid])]);
         store.collect(read(1000, b"later", NoEci, X, NOWHERE));
         assert_eq!(published(&store).len(), 2, "a later read stands");
         // the opposite-background walk starts from a bounded seed and fails
@@ -2343,7 +2210,7 @@ mod tests {
     #[test]
     fn geometry_comes_from_the_detections_earliest_read_that_carries_it() {
         // spec/07: geometry comes from the detection's earliest read that
-        // carries it. An unobserved rqrr read (attempt 0, corners) joins the
+        // carries it. An unobserved qr_grid read (attempt 0, corners) joins the
         // detection a later parsed read forms (attempt 1) in step 3: the
         // corners and their photometry are the earlier read's, in any order
         let mut early = read(0, A1, Unobserved, Q, L);
@@ -2403,26 +2270,19 @@ mod tests {
             ],
             &[port(b"zzz", None)]
         ));
-        // a signalled read a candidate parse contains with an agreeing
-        // account counts as located
+        // a read that located its declarations settles the stage beside a
+        // signalled one
         assert!(settled(
             vec![
                 read(0, b"abc", Signalled, X, L),
-                read(1, b"abc", located(&[(26, 0)]), C, L),
-            ],
-            &[]
-        ));
-        assert!(!settled(
-            vec![
-                read(0, b"abc", Signalled, X, L),
-                read(1, b"abc", located(&[(26, 0)]), C, R),
+                parsed(read(1, b"abc", located(&[(26, 0)]), Q, L)),
             ],
             &[]
         ));
     }
 
     fn arbitrary_read() -> impl Strategy<Value = (u8, u8, u8, u8, u8)> {
-        (0u8..2, 0u8..5, 0u8..3, 0u8..3, 0u8..3)
+        (0u8..2, 0u8..5, 0u8..3, 0u8..2, 0u8..3)
     }
 
     proptest! {
@@ -2449,7 +2309,7 @@ mod tests {
                         3 => eci4(),
                         _ => located(&[(7, 0)]),
                     };
-                    let engine = [X, Q, C][usize::from(engine)];
+                    let engine = [X, Q][usize::from(engine)];
                     let at = [NOWHERE, L, R][usize::from(at)];
                     let position = [Fnc1::None, Fnc1::First, Fnc1::Unobserved][usize::from(fnc1_code)];
                     let mut read = fnc1(read(u32::try_from(n).unwrap(), raw, eci, engine, at), position);
@@ -2475,19 +2335,23 @@ mod tests {
     fn a_content_whose_every_known_margin_is_negative_is_refused() {
         // 07-pipeline § Acceptance: errors alone took every measured word of
         // the content past the Annex B reserve
-        let rqrr = |m| margin(parsed(read(1, b"abc", NoEci, Q, L)), m);
+        let qr_grid = |m| margin(parsed(read(1, b"abc", NoEci, Q, L)), m);
         let rxing = read(0, b"abc", NoEci, X, L);
         // alone: nothing published, nothing settled, S5 not stopped
-        let alone = store([rqrr(-1)], &[]);
+        let alone = store([qr_grid(-1)], &[]);
         assert!(alone.reconcile().is_empty() && !alone.settled() && !alone.found());
         // a read of unknown margin inherits the refusal
-        assert!(store([rqrr(-1), rxing.clone()], &[]).reconcile().is_empty());
+        assert!(
+            store([qr_grid(-1), rxing.clone()], &[])
+                .reconcile()
+                .is_empty()
+        );
         // one read keeping a margin confirms the content: one detection, the
         // refused word's engine among its engines
-        let found = every_order(&[rqrr(-1), margin(rxing.clone(), 0)], &[]);
-        assert_eq!(engines(&found), [vec![Rxing, Rqrr]]);
+        let found = every_order(&[qr_grid(-1), margin(rxing.clone(), 0)], &[]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         // two negative margins never confirm each other
-        assert!(every_order(&[rqrr(-1), margin(rxing.clone(), -2)], &[]).is_empty());
+        assert!(every_order(&[qr_grid(-1), margin(rxing.clone(), -2)], &[]).is_empty());
         // no known margin: published as before
         assert_eq!(
             engines(&store([rxing.clone()], &[]).reconcile()),
@@ -2497,15 +2361,15 @@ mod tests {
         // refused one does not agree with
         let other = read(2, b"xyz", NoEci, X, R);
         let declared = read(3, b"abc", located(&[(26, 0)]), X, R);
-        let found = every_order(&[rqrr(-1), other, declared], &[]);
+        let found = every_order(&[qr_grid(-1), other, declared], &[]);
         assert_eq!(
             found.iter().map(|d| d.key.raw.clone()).collect::<Vec<_>>(),
             [b"xyz".to_vec(), b"abc".to_vec()]
         );
         // folded reads keep their best margin
-        let mut folded = store([rqrr(-1)], &[]);
+        let mut folded = store([qr_grid(-1)], &[]);
         folded.collect(margin(parsed(read(4, b"abc", NoEci, Q, L)), 2));
-        assert_eq!(engines(&folded.reconcile()), [vec![Rqrr]]);
+        assert_eq!(engines(&folded.reconcile()), [vec![QrGrid]]);
     }
 
     /// A UPC-E read of `raw` made on a plane whose longest side is `side`.
@@ -2607,7 +2471,8 @@ mod tests {
 
     #[test]
     fn a_refused_stream_remembers_eight_symbols_then_withholds_anywhere() {
-        let mut refused = Refused::new(port(b"abc", Some(0.0)), 0);
+        let abc = key(b"abc", Signalled, Fnc1::None);
+        let mut refused = Refused::new(abc, Some(square_at(0.0)), 0);
         // a second symbol: both remembered, a read elsewhere is not held
         refused.again(Some(square_at(200.0)), 1);
         assert_eq!(refused.places.as_ref().map(Vec::len), Some(2));
@@ -2622,28 +2487,6 @@ mod tests {
         assert!(refused.places.is_none());
         assert!(refused.holds(square_at(5000.0)));
         assert_eq!(refused.attempt, 8);
-    }
-
-    #[test]
-    fn rqrr_s_part_is_withheld_only_by_rqrr_s_own_bytes() {
-        // a refusal naming another content where an rqrr read lies: no part
-        // of that read is withheld, whichever name the refusal carries
-        for refusal in [
-            port(b"xyz", L),
-            Refusal {
-                port: None,
-                rqrr: Some(b"xyz".to_vec()),
-                place: L.map(square_at),
-                grid: None,
-            },
-        ] {
-            let store = store_with(read(0, A1, Unobserved, Q, L), refusal.clone());
-            assert_eq!(
-                published(&store),
-                [(A1.to_vec(), vec![Rqrr])],
-                "{refusal:?}"
-            );
-        }
     }
 
     #[test]
@@ -2679,34 +2522,17 @@ mod tests {
     }
 
     #[test]
-    fn an_unparsed_qr_read_is_a_standing_qr_code_engine_read_no_parse_read() {
-        let unparsed = |read: Read| store([read], &[]).unparsed_qr();
-        assert!(unparsed(read(0, A1, NoEci, X, L)));
-        assert!(unparsed(read(0, A1, NoEci, Q, L)));
-        assert!(!unparsed(parsed(read(0, A1, NoEci, X, L))), "parsed");
-        let mut bare = read(0, A1, NoEci, C, L);
-        bare.parsed = false;
-        assert!(!unparsed(bare), "no engine");
-        let mut micro = read(0, A1, NoEci, X, L);
-        micro.symbology = Symbology::MicroQrCode;
-        assert!(!unparsed(micro), "another symbology");
-        assert!(!ReadStore::default().unparsed_qr());
-        let withheld = store_with(read(0, A1, Signalled, X, L), port(A1, L));
-        assert!(!withheld.unparsed_qr(), "withheld");
-    }
-
-    #[test]
     fn a_read_of_unknown_evidence_joins_only_a_detection_of_its_fnc1_position() {
-        // a located GS1 detection at L and an rqrr read of its bytes there:
+        // a located GS1 detection at L and a qr_grid read of its bytes there:
         // unobserved evidence agrees, FNC1 none does not — two detections
         let gs1 = fnc1(parsed(read(0, A1, eci4(), X, L)), Fnc1::First);
         let found = every_order(&[gs1.clone(), read(1, A1, Unobserved, Q, L)], &[]);
-        assert_eq!(engines(&found), [vec![Rxing], vec![Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing], vec![QrGrid]]);
         // a position unknown, a located account it does not agree with: the
         // same
         let declared = fnc1(read(1, A1, NoEci, Q, L), Fnc1::Unobserved);
         let found = every_order(&[gs1, declared], &[]);
-        assert_eq!(engines(&found), [vec![Rxing], vec![Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing], vec![QrGrid]]);
     }
 
     #[test]
@@ -2717,19 +2543,19 @@ mod tests {
             read(0, A1, Signalled, X, L),
             read(1, A1, Signalled, Q, L),
         ]);
-        assert_eq!(engines(&found), [vec![Rxing, Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing, QrGrid]]);
         // of two positions: two
         let found = reconcile(vec![
             read(0, A1, Signalled, X, L),
             fnc1(read(1, A1, Signalled, Q, L), Fnc1::First),
         ]);
-        assert_eq!(engines(&found), [vec![Rxing], vec![Rqrr]]);
+        assert_eq!(engines(&found), [vec![Rxing], vec![QrGrid]]);
         // unobserved reads with nothing formed before them: one per identity
         let found = reconcile(vec![
             read(0, A1, Unobserved, Q, L),
             read(1, A1, Unobserved, X, L),
         ]);
-        assert_eq!(engines(&found), [vec![Rqrr, Rxing]]);
+        assert_eq!(engines(&found), [vec![QrGrid, Rxing]]);
     }
 
     #[test]
@@ -2757,38 +2583,21 @@ mod tests {
     }
 
     #[test]
-    fn a_standing_read_publishes_no_copy_where_rqrr_refused_its_bytes() {
-        // rqrr decoded the read's bytes from the stream refused at R: that
-        // copy's stream was proved malformed. An rqrr read made at R and L
-        // stands by L — rqrr's bytes withhold a read only where every copy
-        // of it lies inside the refused symbol — and publishes L alone
+    fn a_refusal_of_other_bytes_holds_no_copy_of_a_read() {
         let at = |n: u32, x: Option<f32>| {
-            let mut hit = read(n, b"abc", NoEci, Q, x);
-            hit.observations.push(seen_at(x.unwrap(), n, Rqrr));
+            let mut hit = read(n, b"abc", Signalled, X, x);
+            hit.observations.push(seen_at(x.unwrap(), n, Rxing));
             hit
-        };
-        let rqrr = |raw: &[u8]| Refusal {
-            port: None,
-            rqrr: Some(raw.to_vec()),
-            place: R.map(square_at),
-            grid: None,
         };
         let mut twice = at(0, R);
         twice.fold(at(1, L));
-        let store = store_with(twice.clone(), rqrr(b"abc"));
-        let [detection] = &store.reconcile()[..] else {
-            panic!("{:?}", store.reconcile());
-        };
-        assert_eq!(detection.engines, [Rqrr]);
-        assert_eq!(detection.observations, [seen_at(L.unwrap(), 1, Rqrr)]);
-        // other bytes refused there hold no copy of it
-        let store = store_with(twice, rqrr(b"xyz"));
+        let store = store_with(twice, port(b"xyz", R));
         let [detection] = &store.reconcile()[..] else {
             panic!("{:?}", store.reconcile());
         };
         assert_eq!(
             detection.observations,
-            [seen_at(R.unwrap(), 0, Rqrr), seen_at(L.unwrap(), 1, Rqrr)]
+            [seen_at(R.unwrap(), 0, Rxing), seen_at(L.unwrap(), 1, Rxing)]
         );
     }
 
@@ -2799,20 +2608,19 @@ mod tests {
         // parse, yet its copy at R is not one of its occurrences
         let refused = Refusal {
             port: Some(key(b"abc", NoEci, Fnc1::None)),
-            rqrr: None,
             place: R.map(square_at),
             grid: None,
         };
         let mut at_r = read(0, b"abc", NoEci, X, R);
         at_r.observations.push(seen_at(R.unwrap(), 0, Rxing));
         let mut at_l = parsed(read(1, b"abc", NoEci, Q, L));
-        at_l.observations.push(seen_at(L.unwrap(), 1, Rqrr));
+        at_l.observations.push(seen_at(L.unwrap(), 1, QrGrid));
         let store = store([at_r.clone(), at_l], std::slice::from_ref(&refused));
         let [detection] = &store.reconcile()[..] else {
             panic!("{:?}", store.reconcile());
         };
-        assert_eq!(detection.engines, [Rxing, Rqrr]);
-        assert_eq!(detection.observations, [seen_at(L.unwrap(), 1, Rqrr)]);
+        assert_eq!(detection.engines, [Rxing, QrGrid]);
+        assert_eq!(detection.observations, [seen_at(L.unwrap(), 1, QrGrid)]);
         // the other walk's parse (the alpha seed) protects it the same way:
         // a read made at R and L stands, without its copy at R
         let mut seeded = ReadStore::seeded(Seed {

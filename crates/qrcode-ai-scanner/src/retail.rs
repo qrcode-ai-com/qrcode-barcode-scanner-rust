@@ -1430,7 +1430,7 @@ mod tests {
             source: 0,
             index: 0,
         };
-        let read = Read::new(symbology, key, Some(EngineKind::Rxing), rank);
+        let read = Read::new(symbology, key, EngineKind::Rxing, rank);
         let mut contents = reconcile(vec![read]);
         assert_eq!(contents.len(), 1, "{symbology:?} {raw}");
         contents.pop().unwrap()

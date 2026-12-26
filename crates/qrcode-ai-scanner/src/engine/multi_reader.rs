@@ -50,10 +50,11 @@
 //! 8. **The scan can end the walk.** Each read is asked of the pass's
 //!    [`Reach`] first. Once the scan is cancelled nothing more is read. Past
 //!    its deadline the walk goes on until the pass has read [`READ_ANYWAY`]
-//!    pixels, its image first, and then stops. A pass can be given a count
-//!    of pixels instead, which it shares with others and which holds whatever
-//!    the time ([`Ends::shared`]). What was read until then is kept. Upstream
-//!    asks nothing of the scan.
+//!    pixels, its image first, and then stops; long past it ([`Ends::over`])
+//!    nothing more is read, by the next reader of a region either. A pass can
+//!    be given a count of pixels instead, which it shares with others and
+//!    which holds whatever the time ([`Ends::shared`]). What was read until
+//!    then is kept. Upstream asks nothing of the scan.
 //! 9. **A reader that panics loses its own read, no other.** Each reader of
 //!    the dispatch, and each read of a region, is caught where it is called
 //!    ([`Reach::caught`]) and counted: the readers after it still run, and
@@ -128,7 +129,8 @@ thread_local! {
 /// How far the walks of one rxing pass over one image may go (change 8).
 pub(super) struct Reach<'a> {
     /// The scan's own ends: a cancelled one reads nothing more, a late one
-    /// nothing more once `left` is spent.
+    /// nothing more once `left` is spent, or once it is long past its
+    /// deadline.
     ends: Ends<'a>,
     /// The pixels still read however late it is, or whatever the time where
     /// the pass shares them ([`Ends::shared`]); `None` before the first read,
@@ -169,11 +171,22 @@ impl<'a> Reach<'a> {
         self.panics.get()
     }
 
+    /// Whether the scan is long past its deadline ([`Ends::over`]): what the
+    /// pass was about to read is then left unread.
+    fn over(&self) -> bool {
+        let over = (self.ends.over)();
+        if over {
+            self.cut.set(true);
+        }
+        over
+    }
+
     /// Whether a region of `width` × `height` pixels may be read. The first
     /// one asked is the whole image: the pass was admitted, so it is read
-    /// however late it is, unless the scan was cancelled since.
+    /// late as well, unless the scan was cancelled since or is long past its
+    /// deadline.
     fn admits(&self, width: usize, height: usize) -> bool {
-        if self.cut.get() || (self.ends.cancelled)() {
+        if self.cut.get() || (self.ends.cancelled)() || self.over() {
             self.cut.set(true);
             return false;
         }
@@ -304,7 +317,8 @@ pub(super) struct FormatReader<'k> {
     inverted: bool,
     passed_over: Vec<BarcodeFormat>,
     /// How far its pass may go: asked again before each linear format read
-    /// alone (change 9). None is refused when there is none.
+    /// alone (change 9), and whether it is long past the scan's time before
+    /// each reader. None is refused when there is none.
     reach: Option<&'k Reach<'k>>,
     /// The panics of its readers, all caught.
     panics: u8,
@@ -494,24 +508,30 @@ impl<'k> FormatReader<'k> {
         );
         let one_d = LINEAR.iter().any(|format| allowed(*format));
         let try_harder = matches!(hints.TryHarder, Some(true));
+        let reach = self.reach;
+        let in_time = || !reach.is_some_and(Reach::over);
         if one_d
             && !try_harder
+            && in_time()
             && let Some(result) = self.read_linear(image, hints)
         {
             return Ok(result);
         }
         let panics = &mut self.panics;
         if (qr || micro)
+            && in_time()
             && let Some(result) = read_by((&mut self.qr_port, F::QR_CODE), panics, image, hints)
         {
             return Ok(result);
         }
         if qr
+            && in_time()
             && let Some(result) = read_by((&mut self.qr_lineage, F::QR_CODE), panics, image, hints)
         {
             return Ok(result);
         }
         if data_matrix
+            && in_time()
             && let Some(result) = read_by(
                 (&mut self.data_matrix, F::DATA_MATRIX),
                 panics,
@@ -521,21 +541,27 @@ impl<'k> FormatReader<'k> {
         {
             return Ok(result);
         }
-        if aztec && let Some(result) = read_by((&mut self.aztec, F::AZTEC), panics, image, hints) {
+        if aztec
+            && in_time()
+            && let Some(result) = read_by((&mut self.aztec, F::AZTEC), panics, image, hints)
+        {
             return Ok(result);
         }
         if pdf417
+            && in_time()
             && let Some(result) = read_by((&mut self.pdf417, F::PDF_417), panics, image, hints)
         {
             return Ok(result);
         }
         if maxicode
+            && in_time()
             && let Some(result) = read_by((&mut self.maxicode, F::MAXICODE), panics, image, hints)
         {
             return Ok(result);
         }
         if one_d
             && try_harder
+            && in_time()
             && let Some(result) = self.read_linear(image, hints)
         {
             return Ok(result);
@@ -1255,9 +1281,8 @@ mod tests {
         assert_eq!((ended, cut), (ControlFlow::Continue(()), false));
         assert!(whole > 2 * READ_ANYWAY, "{whole}: the page is long");
         let (ended, reads, late, cut) = walk_a_page(Ends {
-            cancelled: &|| false,
             late: &|| true,
-            shared: None,
+            ..Ends::NEVER
         });
         assert_eq!((ended, cut), (ControlFlow::Break(End::Cut), true));
         assert!(reads > 1 && late <= READ_ANYWAY, "{reads}, {late}");
@@ -1269,22 +1294,77 @@ mod tests {
         // fixed part are read, and the fourth is not
         let asked = Cell::new(0);
         let (ended, reads, late, cut) = walk_a_page(Ends {
-            cancelled: &|| false,
             late: &|| {
                 asked.set(asked.get() + 1);
                 asked.get() == 4
             },
-            shared: None,
+            ..Ends::NEVER
         });
         assert_eq!((ended, cut), (ControlFlow::Break(End::Cut), true));
         assert_eq!(asked.get(), 4, "a walk that ended asks nothing more");
         let (_, fixed, ..) = walk_a_page(Ends {
-            cancelled: &|| false,
             late: &|| true,
-            shared: None,
+            ..Ends::NEVER
         });
         assert_eq!(reads, fixed + 3);
         assert!(late > READ_ANYWAY, "{late}");
+    }
+
+    #[test]
+    fn a_walk_long_past_the_deadline_reads_no_other_region() {
+        // from the third question on, where the fixed part holds more
+        let asked = Cell::new(0);
+        let over = |from: u32| {
+            asked.set(0);
+            walk_a_page(Ends {
+                late: &|| true,
+                over: &|| {
+                    asked.set(asked.get() + 1);
+                    asked.get() >= from
+                },
+                ..Ends::NEVER
+            })
+        };
+        let (_, fixed, ..) = over(u32::MAX);
+        assert!(fixed > 2, "{fixed} regions in the fixed part");
+        let (ended, reads, _, cut) = over(3);
+        assert_eq!((ended, cut), (ControlFlow::Break(End::Cut), true));
+        assert_eq!((reads, asked.get()), (2, 3));
+        // the image itself is not read either
+        let (ended, reads, _, cut) = over(1);
+        assert_eq!((ended, reads, cut), (ControlFlow::Break(End::Cut), 0, true));
+    }
+
+    #[test]
+    fn a_pass_long_past_the_deadline_ends_between_two_readers() {
+        // a Code 128 is read by the last of the seven readers, each asked
+        // for after the region itself
+        let luma = fixture("code128.png");
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let read = |over_at: u32| {
+            let asked = Cell::new(0);
+            let over = || {
+                asked.set(asked.get() + 1);
+                asked.get() >= over_at
+            };
+            let reach = Reach::new(Ends {
+                over: &over,
+                ..Ends::NEVER
+            });
+            let mut reader = FormatReader::default().within(&reach);
+            let mut image = bitmap(&luma);
+            let found = decode_multiple(&mut reader, &mut image, &hints, &luma, &|_| true, &reach);
+            let formats = found.unwrap_or_default();
+            let formats = formats.iter().map(|read| *read.getBarcodeFormat());
+            (formats.collect::<Vec<_>>(), reach.cut())
+        };
+        assert_eq!(read(9), (vec![F::CODE_128], false));
+        for over_at in 1..=8 {
+            assert_eq!(read(over_at), (vec![], true), "over at question {over_at}");
+        }
     }
 
     #[test]
@@ -1296,16 +1376,14 @@ mod tests {
                 asked.set(asked.get() + 1);
                 asked.get() == 3
             },
-            late: &|| false,
-            shared: None,
+            ..Ends::NEVER
         });
         assert_eq!((ended, cut), (ControlFlow::Break(End::Cut), true));
         assert_eq!((reads, asked.get()), (2, 3));
         // and none at all once it is cancelled before the image is read
         let (ended, reads, _, cut) = walk_a_page(Ends {
             cancelled: &|| true,
-            late: &|| false,
-            shared: None,
+            ..Ends::NEVER
         });
         assert_eq!((ended, reads, cut), (ControlFlow::Break(End::Cut), 0, true));
     }
@@ -1344,9 +1422,8 @@ mod tests {
     fn a_walk_that_begins_once_the_pass_was_cut_reads_nothing() {
         // the walks of one pass share its reach
         let reach = Reach::new(Ends {
-            cancelled: &|| false,
             late: &|| true,
-            shared: None,
+            ..Ends::NEVER
         });
         let admitted = (0..100).filter(|_| reach.admits(800, 800)).count();
         assert!(
@@ -1373,9 +1450,8 @@ mod tests {
         // node again (change 3): each time is a read of its pixels
         let mut reader = Passing(scripted(|_, _, _| Some(read(F::MAXICODE, "maxi", &[]))));
         let reach = Reach::new(Ends {
-            cancelled: &|| false,
             late: &|| true,
-            shared: None,
+            ..Ends::NEVER
         });
         let ended = recurse(
             &mut reader,
@@ -2352,7 +2428,7 @@ mod tests {
             let reach = Reach::new(Ends {
                 cancelled: &cancelled,
                 late: &late,
-                shared: None,
+                ..Ends::NEVER
             });
             let before = READ_IN_A_TEST.replace(4 * pixels);
             let mut reader = FormatReader::default().within(&reach);

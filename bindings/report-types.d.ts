@@ -21,7 +21,8 @@ export type Symbology =
  * but could not decode, recovered by treating low-confidence (logo/texture)
  * codewords as half-price erasures (e + 2t ≤ d − p).
  */
-export type EngineKind = "rxing" | "rqrr" | "rescue";
+/** `"rqrr"` is the name of `"qr_grid"` in reports of 0.15 and older: no newer report holds it. */
+export type EngineKind = "rxing" | "qr_grid" | "rescue" | "rqrr";
 /**
  * Error correction level a QR symbol states, from `l`, which repairs the least damage, through `m`
  * and `q`, to `h`, which repairs the most.
@@ -229,7 +230,7 @@ export interface Detection {
   /**
    * Where each physical copy of this content was measured (spec/01 § Occurrences): 1 to 16, earliest observed
    * first. Two printed copies of one content are ONE detection with two occurrences. Pipeline 5 always writes it;
-   * absent on older reports. Independent of corners (rqrr's grid frame, the score's sampling input).
+   * absent on older reports. Independent of corners (qr_grid's grid frame, the score's sampling input).
    */
   occurrences?: Occurrence[];
 }
@@ -248,7 +249,7 @@ export interface OccurrenceGeometry {
   kind: GeometryKind;
   /** quad 4 · segment 2 · partial 1–8 · unavailable none. */
   points: Point[];
-  /** The decoder that measured the points (never "rescue": a rescued grid is rqrr's). null exactly when unavailable. */
+  /** The decoder that measured the points (never "rescue": a rescued grid is qr_grid's). null exactly when unavailable. */
   reader: EngineKind | null;
 }
 
@@ -667,7 +668,7 @@ export interface Versions {
 export interface Capabilities {
   /** The markers every report of this build carries. */
   versions: Versions;
-  /** Decode engines compiled in, in this order: rxing; rqrr and its rescue stage. */
+  /** Decode engines compiled in, in this order: rxing; qr_grid and its rescue stage. */
   engines: EngineKind[];
   /** Every symbology a compiled reader can return, in Symbology order. */
   symbologies: Symbology[];

@@ -360,14 +360,15 @@ documented consequences:
   symbol's effective module size). Monotone and intended: a QR occupying 20% of a
   poster IS harder to scan from afar.
 - **Quiet-ring phase** — near the resolution knee, the perspective cells
-  (which warp the whole frame) can flip with small quiet-ring changes:
-  on identical styled symbol pixels, perspective reads 5/5 bare vs 2/5
-  with a +4px white ring (the 26° cell · axis weight 20 × 3/5 = 12
-  composite points; the published pair reads 100 vs 88), while pure-black
-  comfortable-margin symbols do not move.
-  Sentinel: `quiet_ring_shifts_perspective_cells_near_the_knee`
-  (`scan_integration.rs`) over the committed
-  `fixtures/degraded/quiet-ring-phase-*.png` pair.
+  (which warp the whole frame) can flip with small quiet-ring changes,
+  while pure-black comfortable-margin symbols do not move. The committed
+  pair `fixtures/degraded/quiet-ring-phase-*.png` measured it on identical
+  styled symbol pixels: perspective read 5/5 bare vs 2/5 with a +4px white
+  ring up to 0.15 (axis weight 20 × 3/5 = 12 composite points, 100 vs
+  88). The scanner's own reader has since read the three cells, and the
+  pair reads 5/5 twice
+  (`a_quiet_ring_moves_no_perspective_cell_of_the_measured_pair`,
+  `scan_integration.rs`). Another symbol near the knee can still move.
 
 Comparing two renders honestly therefore means comparing at equal frame:
 same canvas, same ring. Cross-engine parity batteries that deliver

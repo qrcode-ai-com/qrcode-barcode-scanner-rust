@@ -213,11 +213,13 @@ const optionPaths = mode === "native"
 const optionDomains = { paths: optionPaths.map(({ name: pathName }) => pathName), cases: 0 };
 for (const path of optionPaths) optionDomains.cases += await assertOptionDomains(path);
 assert.equal(qr.version(), expectedVersion);
-assert.deepEqual(full.versions, { scanner: expectedVersion, pipeline: 6, score_contract: 6 });
+assert.deepEqual(full.versions, { scanner: expectedVersion, pipeline: 7, score_contract: 6 });
 // the installed build lists the readers it carries: both engines and every
-// symbology, in the contract's order (a published package is a default build)
+// symbology, in the contract's order (a published package is a default build);
+// rqrr is a name old reports hold, and no reader of the build
 const contract = JSON.parse(readFileSync(new URL("../spec/scan-report.schema.json", import.meta.url), "utf8")).$defs;
-assert.deepEqual(qr.capabilities(), { versions: full.versions, engines: contract.EngineKind.enum,
+assert.deepEqual(qr.capabilities(), { versions: full.versions,
+  engines: contract.EngineKind.enum.filter((engine) => engine !== "rqrr"),
   symbologies: contract.Symbology.enum });
 assert.equal(full.trace.budget_exhausted, false);
 assert.equal(full.detections.length, 1);

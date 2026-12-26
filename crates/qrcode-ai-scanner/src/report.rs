@@ -285,12 +285,22 @@ impl Symbology {
 pub enum EngineKind {
     /// ZXing-family engine (rxing).
     Rxing,
-    /// quirc-family engine (rqrr).
-    Rqrr,
+    /// The scanner's own reader of QR grids (its search derives from the
+    /// quirc family, through the crate rqrr). Reports named it `rqrr` until
+    /// 0.15.
+    QrGrid,
     /// The S5 erasure-rescue stage — errors-and-erasures RS over a grid
     /// the engines detected but could not decode (Forney 1965; the
     /// logo-occlusion recovery path).
     Rescue,
+    /// [`Self::QrGrid`] under its former name, kept so that a report written
+    /// by a version up to 0.15 still reads. No report is written with it: a
+    /// filter on it finds nothing.
+    #[deprecated(
+        since = "0.16.0",
+        note = "reports name this reader `QrGrid`; only a report of 0.15 or older holds `Rqrr`"
+    )]
+    Rqrr,
 }
 
 /// QR error-correction level.
@@ -443,7 +453,7 @@ pub struct DecodedContent {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[non_exhaustive]
 pub struct QrMeta {
-    /// Symbol version, 1-40, when an engine measured it (rqrr path).
+    /// Symbol version, 1-40, when an engine measured it (`qr_grid` path).
     pub version: Option<u8>,
     /// Error-correction level when measured — or, for a symbol only rxing
     /// read, the level its decoder states (the one field such a read fills).
@@ -478,9 +488,8 @@ pub struct Detection {
     /// Typed payload classification of the text.
     pub payload: Payload,
     /// Symbol corners in image coordinates, clockwise from top-left: from
-    /// rqrr (its decode, or a grid it detected that the scanner
-    /// error-corrected itself — `engines` may then list rxing alone) or the
-    /// S5 rescue candidate.
+    /// the reader of QR grids ([`EngineKind::QrGrid`]) or the S5 rescue
+    /// candidate.
     pub corners: Option<[Point; 4]>,
     /// Symbol metadata, from the same source as `corners`; a symbol only
     /// rxing read carries the EC level its decoder states and nothing else
@@ -1116,10 +1125,10 @@ pub struct StageTrace {
     /// Wall-clock milliseconds spent in this stage.
     pub ms: f64,
     /// Reads this stage's engine adapters delivered — raw hits before
-    /// folding, the re-read, vetoes and reconciliation (an rxing + rqrr
-    /// double read counts 2); a decode an adapter refuses (an rqrr grid that
-    /// parses malformed, an rxing read a read check refuses) is not delivered;
-    /// candidate re-derivations, re-reads and confirmation decodes never count.
+    /// folding, the re-read, vetoes and reconciliation (an rxing + `qr_grid`
+    /// double read counts 2); what an adapter refuses (a QR grid that parses
+    /// malformed, an rxing read a read check refuses) is not delivered;
+    /// re-reads and confirmation decodes never count.
     /// It includes hits the scanner later refuses or holds: read `detections`.
     pub detections_found: u32,
 }
@@ -1210,7 +1219,10 @@ impl Versions {
     pub fn current() -> Self {
         Self {
             scanner: env!("CARGO_PKG_VERSION").to_owned(),
-            // pipeline 6: more linear symbologies held for a second agreeing
+            // pipeline 7: every grid of a QR Code read by the scanner itself,
+            // both ways round, in every attempt; a grid it cannot verify is
+            // no read.
+            // Pipeline 6: more linear symbologies held for a second agreeing
             // line, the light of a retail number's own row checked, a second
             // look around the QR Codes already read, a small copy read last.
             // Pipeline 5: every physical copy of a content measured as an
@@ -1218,7 +1230,7 @@ impl Versions {
             // multiple reader) and the capacities a scan reached published.
             // Pipeline 4: native-resolution linear completion after a QR
             // pyramid read, plus independently confirmed DataBar reads.
-            pipeline: 6,
+            pipeline: 7,
             // score contract 6: the correction margin measured in the image
             // (the widest verified sampling of the symbol, whatever read
             // it), so one design keeps one margin at every export size;
@@ -1653,7 +1665,7 @@ mod tests {
                     modules: Some(37),
                     inverted: Some(false),
                 },
-                engines: vec![EngineKind::Rxing, EngineKind::Rqrr],
+                engines: vec![EngineKind::Rxing, EngineKind::QrGrid],
                 occurrences: vec![Occurrence {
                     geometry: OccurrenceGeometry {
                         kind: GeometryKind::Quad,
@@ -1663,7 +1675,7 @@ mod tests {
                             Point { x: 86.9, y: 86.0 },
                             Point { x: 10.0, y: 85.6 },
                         ],
-                        reader: Some(EngineKind::Rqrr),
+                        reader: Some(EngineKind::QrGrid),
                     },
                     red_ratio: Some(0.631),
                     surface: Some(full_surface()),
@@ -1830,9 +1842,9 @@ mod tests {
         let v = Versions::current();
         assert_eq!(v.scanner, env!("CARGO_PKG_VERSION"));
         assert_eq!(
-            v.pipeline, 6,
-            "pipeline v6 = more linear reads held for a second line, a second \
-             look around the QR Codes read, a small copy; a bump must be deliberate"
+            v.pipeline, 7,
+            "pipeline v7 = every grid of a QR Code read by the scanner itself; \
+             a bump must be deliberate"
         );
         assert_eq!(
             v.score_contract, 6,

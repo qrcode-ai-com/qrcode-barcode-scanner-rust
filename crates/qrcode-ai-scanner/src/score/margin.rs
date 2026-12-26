@@ -1414,7 +1414,7 @@ mod tests {
         let measured = measure(&img, corners, PAYLOAD, Stated::default()).unwrap();
         // the engine's stream already reads the symbol as well as the image
         // allows: nothing to adopt
-        let mut read = detection(corners, &[EngineKind::Rqrr]);
+        let mut read = detection(corners, &[EngineKind::QrGrid]);
         read.masked_stream = Some(measured.stream.clone());
         read.version = Some(measured.version);
         read.mask = Some(measured.mask);

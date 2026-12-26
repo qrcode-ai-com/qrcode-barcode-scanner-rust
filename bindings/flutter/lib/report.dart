@@ -70,14 +70,20 @@ enum Symbology {
 
 enum EngineKind {
   rxing,
-  rqrr,
+
+  /// The scanner's own reader of QR grids.
+  qrGrid,
   rescue,
+
+  /// [qrGrid] in a report of 0.15 or older; no newer report holds it.
+  rqrr,
   unknown;
 
   static EngineKind from(Object? v) => switch (v) {
     'rxing' => rxing,
-    'rqrr' => rqrr,
+    'qr_grid' => qrGrid,
     'rescue' => rescue,
+    'rqrr' => rqrr,
     _ => unknown,
   };
 }
@@ -671,7 +677,7 @@ class OccurrenceGeometry {
   final List<Point> points;
 
   /// The decoder that measured the points (never rescue: a rescued grid is
-  /// rqrr's); null exactly when [kind] is unavailable.
+  /// qr_grid's); null exactly when [kind] is unavailable.
   final EngineKind? reader;
   const OccurrenceGeometry(this.kind, this.points, this.reader);
   factory OccurrenceGeometry.fromJson(Map<String, dynamic> j) =>

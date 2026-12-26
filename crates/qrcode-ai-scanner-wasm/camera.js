@@ -164,7 +164,9 @@ function describe(kind, points, scale, symbology) {
 }
 
 const KIND_RANK = { quad: 0, segment: 1, partial: 2 };
-const readerRank = reader => (reader === 'rqrr' ? 1 : reader === 'rxing' ? 2 : 0);
+// rqrr: qr_grid in a report of 0.15 or older.
+const READER_RANK = { qr_grid: 1, rqrr: 1, rxing: 2 };
+const readerRank = reader => (Object.hasOwn(READER_RANK, reader) ? READER_RANK[reader] : 0);
 const compareValues = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 
 /** Canonical order C: exact comparisons; the wire address only orders bit-identical reads. */
@@ -504,7 +506,7 @@ export function createDetectionTracker(options = {}) {
         contest: null });
       keys.present.add(key);
       const occurrences = detection.occurrences;
-      // Pipeline 4 and older: content only. corners is rqrr's grid frame and is never read.
+      // Pipeline 4 and older: content only. corners is the reader's grid frame and is never read.
       if (!Array.isArray(occurrences) || occurrences.length === 0) {
         keys.legacy.add(key);
         all.push(read(null));
@@ -732,7 +734,7 @@ export function createDetectionTracker(options = {}) {
   // A measurement as published geometry; points equal measured on a restart.
   const measurement = (o, frame, observedAt, restart) => ({ kind: o.kind, measured: o.points,
     points: o.points, observedAt,
-    reader: o.reader === 'rxing' || o.reader === 'rqrr' ? o.reader : null,
+    reader: readerRank(o.reader) ? o.reader : null,
     downgrade: o.downgrade, smoothed: false, restart: o.kind === 'partial' ? null : restart,
     width: frame.width, height: frame.height });
 

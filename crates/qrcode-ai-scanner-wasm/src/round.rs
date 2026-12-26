@@ -3,17 +3,17 @@
 //! WebAssembly has no instruction that rounds half away from zero
 //! (`f64.nearest` rounds half to even), so `f64::round` compiles to a call to
 //! the math library's `round` there, and the standard library's version is a
-//! general routine. rqrr calls `f64::round` twice for every module it samples
-//! (`Perspective::map`), on every candidate grid of every pass, which made
-//! that call show up in profiles of a QR Code scan in this module.
+//! general routine. The scanner calls `f64::round` twice for every module it
+//! samples (`Perspective::map` in `engine/qr_grids.rs`, as rqrr did before
+//! it), on every candidate grid of every pass, which made that call show up
+//! in profiles of a QR Code scan in this module.
 //!
 //! This `round` gives the same value for every input with `trunc`, `abs` and
 //! `copysign`, which are each one WebAssembly instruction. Native builds round
 //! with their platform's instruction or library and are not concerned.
 //!
-//! The same change is proposed to rqrr itself (WanzenBug/rqrr#60). Remove
-//! this file once every `f64::round` the module calls in a hot path compiles
-//! to instructions.
+//! Remove this file once every `f64::round` the module calls in a hot path
+//! compiles to instructions.
 
 /// `f64::round`, built from `trunc`, `abs` and `copysign`.
 ///

@@ -66,13 +66,13 @@ codes erode the *grid-estimation* margin first.
 
 Finder integrity = 1:1:3:1:1 pattern match in module space (0.0-1.0 per
 corner, local threshold). Quiet zone = 2-module outer ring ≥80% lighter
-than the symbol interior mean. Both need geometry (rqrr corners); absent
+than the symbol interior mean. Both need geometry (the corners `qr_grid` measured); absent
 geometry ⇒ `structural: null`, no cap.
 
 ## Synthetic UEC (the margin)
 
 The ISO 15415 *Unused Error Correction* computed from a sampled bitstream
-of the symbol (rqrr's own, or the scanner's sampling of the image, below):
+of the symbol (`qr_grid`'s own, or the scanner's sampling of the image, below):
 zigzag replay → unmask → ISO 18004 §8.6 de-interleave →
 per-block RS syndromes → Berlekamp-Massey degree = exact corrected-error
 count `t`. `margin = 1 − 2t/d` (worst block, `d` its parity codewords;

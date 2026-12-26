@@ -1,0 +1,213 @@
+{
+  "detections": [
+    {
+      "symbology": "qr_code",
+      "content": {
+        "text": "https://qrcode-ai.com/rescue-pin",
+        "raw": "aHR0cHM6Ly9xcmNvZGUtYWkuY29tL3Jlc2N1ZS1waW4=",
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
+      },
+      "payload": {
+        "kind": "url",
+        "url": "https://qrcode-ai.com/rescue-pin"
+      },
+      "corners": [
+        {
+          "x": 32.0,
+          "y": 32.0
+        },
+        {
+          "x": 336.0,
+          "y": 32.0
+        },
+        {
+          "x": 336.0,
+          "y": 336.0
+        },
+        {
+          "x": 32.0,
+          "y": 336.0
+        }
+      ],
+      "meta": {
+        "version": 5,
+        "ec_level": "h",
+        "mask": 3,
+        "modules": 37,
+        "inverted": false
+      },
+      "engines": [
+        "rescue"
+      ],
+      "occurrences": [
+        {
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 32.0,
+                "y": 32.0
+              },
+              {
+                "x": 328.0,
+                "y": 32.0
+              },
+              {
+                "x": 328.0,
+                "y": 328.0
+              },
+              {
+                "x": 32.0,
+                "y": 328.0
+              }
+            ],
+            "reader": "rqrr"
+          }
+        }
+      ]
+    }
+  ],
+  "score": {
+    "value": 0,
+    "weights_run": 100,
+    "grade": "poor",
+    "axes": [
+      {
+        "axis": "resolution",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "358px",
+        "refined_failed_at": "435px"
+      },
+      {
+        "axis": "blur",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "blur 0.5",
+        "refined_failed_at": "blur 0.25"
+      },
+      {
+        "axis": "contrast",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "contrast 70%",
+        "refined_failed_at": "contrast 85%"
+      },
+      {
+        "axis": "perspective",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "10°",
+        "refined_failed_at": "5°"
+      },
+      {
+        "axis": "rotation",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "10°",
+        "refined_failed_at": "5°"
+      },
+      {
+        "axis": "lighting",
+        "passed": 0,
+        "total": 5,
+        "failed_at": "soft shadow"
+      }
+    ],
+    "structural": {
+      "finder_integrity": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quiet_zone_ok": true
+    },
+    "uec": {
+      "margin": 0.0,
+      "grade": "f",
+      "worst_block_errors": 11,
+      "worst_block_capacity": 22
+    },
+    "iso15415": {
+      "symbol_contrast": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "modulation": {
+        "value": 0.003921569,
+        "grade": "f"
+      },
+      "axial_nonuniformity": {
+        "value": 0.0,
+        "grade": "a"
+      },
+      "fixed_pattern_damage": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "unused_error_correction": {
+        "value": 0.0,
+        "grade": "f"
+      },
+      "overall": "f"
+    }
+  },
+  "hints": [
+    {
+      "hint": "increase_contrast"
+    },
+    {
+      "hint": "enlarge_modules"
+    },
+    {
+      "hint": "reduce_art_texture"
+    },
+    {
+      "hint": "low_correction_margin",
+      "errors": 11,
+      "capacity": 22
+    }
+  ],
+  "trace": {
+    "stages": [
+      {
+        "stage": "direct",
+        "transforms_tried": 1,
+        "ms": 30.741847,
+        "detections_found": 0
+      },
+      {
+        "stage": "enhance",
+        "transforms_tried": 3,
+        "ms": 69.651591,
+        "detections_found": 0
+      },
+      {
+        "stage": "deep",
+        "transforms_tried": 17,
+        "ms": 88.64551,
+        "detections_found": 0
+      },
+      {
+        "stage": "rescue",
+        "transforms_tried": 1,
+        "ms": 0.12213,
+        "detections_found": 1
+      }
+    ],
+    "engine_panics": 0,
+    "total_ms": 189.1936,
+    "budget_exhausted": false,
+    "saturation": {
+      "reads": false,
+      "detections": false,
+      "occurrences": false
+    }
+  },
+  "versions": {
+    "scanner": "0.15.0",
+    "pipeline": 6,
+    "score_contract": 6
+  }
+}

@@ -1,8 +1,8 @@
-//! Independent rqrr regressions: qrcode 0.14.1 supplies encoding, Reed-Solomon
-//! parity and placement. rqrr is only the decoder under test. Component
-//! success and the scanner's stricter publication contract are separate pins.
+//! Two symbols at the edge of what a grid may hold, through a whole scan:
+//! qrcode 0.14.1 supplies encoding, Reed-Solomon parity and placement, and
+//! the scanner is only the decoder under test.
 
-#![cfg(feature = "engine-rqrr")]
+#![cfg(feature = "engine-qr-grid")]
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
 use qrcode::{Color, EcLevel, Version, bits::Bits, canvas::Canvas};
@@ -22,12 +22,6 @@ impl Symbol {
             colors: canvas.apply_best_mask().into_colors(),
             width: usize::try_from(version.width()).unwrap(),
         }
-    }
-
-    fn grid(&self) -> rqrr::Grid<rqrr::SimpleGrid> {
-        rqrr::Grid::new(rqrr::SimpleGrid::from_func(self.width, |x, y| {
-            self.colors[y * self.width + x] == Color::Dark
-        }))
     }
 
     fn image(&self) -> image::GrayImage {
@@ -86,28 +80,6 @@ fn truncated_count() -> Symbol {
     Symbol::from_codewords(version, EcLevel::M, &data, &parity)
 }
 
-#[test]
-fn rqrr_recovers_a_long_block_at_its_error_correction_limit() {
-    let (symbol, expected) = damaged_mixed_blocks();
-    let mut decoded = Vec::new();
-    let meta = symbol
-        .grid()
-        .decode_to(&mut decoded)
-        .expect("nine errors are correctable");
-    assert_eq!((meta.version.0, meta.ecc_level), (7, 3));
-    assert_eq!(decoded, expected);
-}
-
-#[test]
-fn rqrr_rejects_a_truncated_count_after_valid_segments() {
-    let mut decoded = Vec::new();
-    let result = truncated_count().grid().decode_to(&mut decoded);
-    assert_eq!(result.map(|_| ()), Err(rqrr::DeQRError::DataUnderflow));
-    // decode_to documents partial writes on failure. The caller must heed
-    // the result rather than publishing this legitimate-looking prefix.
-    assert_eq!(decoded, b"AAAAAABBBBBB");
-}
-
 fn scan(symbol: &Symbol) -> qrcode_barcode_scanner::ScanReport {
     let image = symbol.image();
     let mut config = ScanProfile::Frame.config();
@@ -124,7 +96,7 @@ fn scan(symbol: &Symbol) -> qrcode_barcode_scanner::ScanReport {
 }
 
 #[test]
-fn scanner_preserves_exact_content_and_rqrr_consensus_on_the_damaged_symbol() {
+fn a_long_block_at_its_error_correction_limit_is_read_whole() {
     let (symbol, expected) = damaged_mixed_blocks();
     let report = scan(&symbol);
     assert_eq!(report.detections.len(), 1, "{:?}", report.trace);
@@ -134,7 +106,7 @@ fn scanner_preserves_exact_content_and_rqrr_consensus_on_the_damaged_symbol() {
     assert_eq!(detection.content.text.as_bytes(), expected);
     assert_eq!(detection.content.fnc1, None);
     assert_eq!(detection.content.eci, None);
-    assert!(detection.engines.contains(&EngineKind::Rqrr));
+    assert!(detection.engines.contains(&EngineKind::QrGrid));
     assert_eq!(detection.meta.version, Some(7));
     assert_eq!(
         detection.meta.ec_level,
@@ -145,7 +117,7 @@ fn scanner_preserves_exact_content_and_rqrr_consensus_on_the_damaged_symbol() {
 }
 
 #[test]
-fn scanner_does_not_publish_a_prefix_from_a_truncated_count() {
+fn a_truncated_count_after_valid_segments_publishes_no_prefix() {
     let report = scan(&truncated_count());
     assert_eq!(report.detections.len(), 0, "{:?}", report.trace);
     assert_eq!(report.trace.engine_panics, 0);

@@ -59,9 +59,7 @@ published (`qrcode-ai-scanner-node`, `qrcode-ai-scanner-wasm`,
    Text is never an identity.
 7. **Refuse what the evidence contradicts**: a malformed stream is
    refused whichever engine reads it; a QR Code content whose every
-   measured correction margin is negative (past the Annex B reserve, or an
-   `rqrr` decode of a grid the scanner cannot error-correct, at any
-   version) and an invention-prone barcode read no independent read
+   measured correction margin is negative (past the Annex B reserve) and an invention-prone barcode read no independent read
    confirmed are not published (spec/07 § Acceptance). Reads with no
    measured margin — every Micro QR and rMQR read, any other QR Code read
    no parse measured — are published as read, and a correction inside the
@@ -76,7 +74,8 @@ published (`qrcode-ai-scanner-node`, `qrcode-ai-scanner-wasm`,
 ImageInput (Encoded | Opened | Rgba8 | Luma8)
   → normalize        validate Limits · BT.601 luma · keep RGB planes lazily
   → ladder           deterministic stage sequence · budget + cancel between attempts, and
-                     between regions of one (the budget past 16,777,216 pixels read)
+                     between regions of one (the budget past 16,777,216 pixels read,
+                     or one second later)
        S1 pyramid    ≤512px downscale attempt first (cheapest, often best)
        S2 direct     full-resolution luma; then once more around the QR codes
                      already read, painted over, for a small one beside a
@@ -94,11 +93,10 @@ ImageInput (Encoded | Opened | Rgba8 | Luma8)
        small copy    ≤224px, QR family alone, last, where the walk found no
                      matrix code: 262,144 pixels at most, whatever the
                      deadline (spec/07 property 9)
-                     per attempt: rqrr, then rxing (no node of one value
+                     per attempt: qr_grid, then rxing (no node of one value
                      read; its passes that read no QR-family symbol left
                      out where the image is one value outside the QR codes
-                     known in it, spec/07 property 8) → re-derived grids (candidate
-                     parses) → the re-read at rxing's corner points →
+                     known in it, spec/07 property 8) → the re-read at rxing's corner points →
                      refusals → the read set → confirmation decodes for
                      held reads
   → acceptance       correction margins, independent confirmations and the
@@ -114,10 +112,13 @@ ImageInput (Encoded | Opened | Rgba8 | Luma8)
 
 Engines: rxing (ZXing lineage — TryHarder + AlsoInverted, QR-only feature
 build; its result points frame the scanner's re-read, `engine::locate`) and
-rqrr (quirc lineage — geometry: corners, version, EC, mask, and the raw
-sampled bitstream of the orientation that verified, which feeds the
-synthetic UEC). Neither decides text: the scanner error-corrects and
-parses the streams itself (`rescue::bitstream`, the one segment parser).
+the scanner's own reader of QR grids, `qr_grid` in a report (its search
+derives from the `rqrr` crate, quirc lineage — geometry: corners,
+version, EC, mask, and the raw sampled bitstream of the orientation that
+verified, which feeds the synthetic UEC). Neither decides text: the
+scanner error-corrects and parses the streams itself (`rescue::bitstream`,
+the one segment parser). The `rqrr` crate is no dependency any more: the tests
+hold the reader to its answers, kept as text.
 
 ## Error model
 

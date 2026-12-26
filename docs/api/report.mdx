@@ -85,7 +85,9 @@ Machine-readable mirrors — load these directly in tools and agents:
 </ResponseField>
 
 <ResponseField name="versions" type="Versions" required>
-  Contract markers: `scanner` (semver), `pipeline` (6: more linear
+  Contract markers: `scanner` (semver), `pipeline` (7: every grid of a QR Code
+  read by the scanner itself, upright and mirrored, and no read of a grid it
+  cannot verify; 6: more linear
   symbologies held for a second agreeing scan line, and a retail number refused
   when the light of its own row contradicts it; a second look around the QR
   Codes already read, and a small copy read last; 5: every physical copy
@@ -139,9 +141,8 @@ Machine-readable mirrors — load these directly in tools and agents:
 </ResponseField>
 
 <ResponseField name="corners" type="[Point ×4] | null" required>
-  Clockwise from top-left, ORIGINAL-image pixels (sub-pixel). From rqrr —
-  its decode, or a grid it detected that the scanner error-corrected
-  itself (`engines` may then list `rxing` alone) — or the rescue stage.
+  Clockwise from top-left, ORIGINAL-image pixels (sub-pixel). From
+  `qr_grid`, the scanner's reader of QR grids, or the rescue stage.
   `null` when only rxing read the symbol (no geometry measured).
 </ResponseField>
 
@@ -157,7 +158,8 @@ Machine-readable mirrors — load these directly in tools and agents:
 </ResponseField>
 
 <ResponseField name="engines" type="EngineKind[]" required>
-  `rxing` · `rqrr` · `rescue` — who confirmed this payload.
+  `rxing` · `qr_grid` · `rescue` — who confirmed this payload. Reports of
+  0.15 and older say `rqrr` where this one says `qr_grid`.
   `["rescue"]` means both decoders failed and the errors-and-erasures
   stage recovered the stream (syndrome-verified; heed any
   `low_correction_margin` hint).
@@ -173,9 +175,9 @@ Machine-readable mirrors — load these directly in tools and agents:
   `segment` (two points along a linear reader's scan line — neither the
   symbol's extent nor its height) · `partial` (1–8 points forming no
   validated shape, such as finder centres) · `unavailable` (nothing
-  measured; `reader` is `null`). `reader` is `rxing` or `rqrr` — never
-  `rescue`: a rescued grid is rqrr's. Independent of `corners`, which keep
-  rqrr's grid frame.
+  measured; `reader` is `null`). `reader` is `rxing` or `qr_grid` — never
+  `rescue`: a rescued grid is `qr_grid`'s. Independent of `corners`, which keep
+  `qr_grid`'s grid frame.
 
   In a colour picture, a copy measured as a `quad` or a `segment` also has a
   `red_ratio`: the red light its dark part sends back over the red light its
@@ -234,7 +236,7 @@ such a link: there is no `menu` or `pdf` kind.
                  { "x": 336.0, "y": 336.0 }, { "x": 32.0, "y": 336.0 }],
     "meta": { "version": 5, "ec_level": "h", "mask": 3, "modules": 37, "inverted": false },
     "engines": ["rescue"],
-    "occurrences": [{ "geometry": { "kind": "quad", "reader": "rqrr", "points": [
+    "occurrences": [{ "geometry": { "kind": "quad", "reader": "qr_grid", "points": [
       { "x": 32.0, "y": 32.0 }, { "x": 328.0, "y": 32.0 },
       { "x": 328.0, "y": 328.0 }, { "x": 32.0, "y": 328.0 }] } }]
   }],
@@ -252,7 +254,7 @@ such a link: there is no `menu` or `pdf` kind.
     { "stage": "rescue", "transforms_tried": 1, "ms": 0.1, "detections_found": 1 }
   ], "engine_panics": 0, "total_ms": 153.8, "budget_exhausted": false,
      "saturation": { "reads": false, "detections": false, "occurrences": false } },
-  "versions": { "scanner": "0.15.0", "pipeline": 6, "score_contract": 6 }
+  "versions": { "scanner": "0.15.0", "pipeline": 7, "score_contract": 6 }
 }
 ```
 
@@ -260,7 +262,7 @@ Trimmed from the golden
 [`spec/examples/rescued-occluded.json`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/examples/rescued-occluded.json),
 scanned unbounded (`--budget-ms 0`), so the report is final. Its
 occurrence is the symbol's outer box (37 modules × 8 px from 32 px), while
-`corners` keep rqrr's grid frame, one module past the symbol's last row
+`corners` keep `qr_grid`'s grid frame, one module past the symbol's last row
 and column. Its `uec` is
 not a count of corrected errors: with `rescue` among the engines,
 `worst_block_errors: 11` is the errors-only count of the stream the rescue

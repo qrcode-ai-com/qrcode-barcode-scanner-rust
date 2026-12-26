@@ -399,7 +399,8 @@ fn pdf417_verdict_repeatability() {
 /// The correction margin is the symbol's, not the frame's: the same symbol
 /// pixels in a bare 1015 px frame and inside a 4 px white ring read one
 /// margin, a full one, and what the rxing port read alone carries the
-/// format the image states. (Up to score contract 5 the margin was the one
+/// format the image states, as what both readers read does. (Up to score
+/// contract 5 the margin was the one
 /// of the reader's own sampling: 5 and 6 errors of 16 on this pair, no
 /// margin at all on a read by the port alone.)
 #[test]
@@ -420,20 +421,33 @@ fn a_margin_is_the_symbols_whatever_the_frame_or_the_reader() {
             "{rel}"
         );
     }
-    for (rel, version, mask, errors, capacity) in [
-        ("artistic/OK_1069ms_85_8b6a54b3.png", 2u8, 3u8, 0u8, 16u8),
-        ("degraded/gen_v5_q_tiny.png", 5, 7, 3, 18),
-        ("symbology/qr-twins-code128.png", 3, 6, 0, 26),
+    let alone: &[EngineKind] = &[EngineKind::Rxing];
+    let both: &[EngineKind] = &[EngineKind::Rxing, EngineKind::QrGrid];
+    for (rel, engines, version, mask, errors, capacity) in [
+        (
+            "artistic/OK_1069ms_85_8b6a54b3.png",
+            alone,
+            2u8,
+            3u8,
+            0u8,
+            16u8,
+        ),
+        ("degraded/gen_v5_q_tiny.png", alone, 5, 7, 3, 18),
+        ("symbology/qr-twins-code128.png", both, 3, 6, 0, 26),
     ] {
         let report = scan(&fixture(rel), unbudgeted_full());
         let read = &report.detections[0];
-        assert_eq!(read.engines, [EngineKind::Rxing], "{rel}: the port alone");
+        assert_eq!(read.engines, engines, "{rel}: who read it");
         assert_eq!(
             (read.meta.version, read.meta.mask),
             (Some(version), Some(mask)),
             "{rel}"
         );
-        assert!(read.corners.is_none(), "{rel}: no geometry is invented");
+        assert_eq!(
+            read.corners.is_some(),
+            engines == both,
+            "{rel}: no geometry is invented"
+        );
         let uec = report
             .score
             .as_ref()

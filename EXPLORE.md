@@ -48,7 +48,7 @@ content   https://qrc-ai.com/76xMa          ← decoded text
 symbology qr_code                            ← WHAT KIND of code (20 possible)
 payload   url                                ← WHAT IT MEANS, classified (13 kinds)
 symbol    v2 · 25x25 modules                 ← QR geometry
-engines   rxing+rqrr                          ← who decoded (or "rescue")
+engines   rxing+qr_grid                       ← who decoded (or "rescue")
 score     89/100 (Excellent)                 ← the MARGIN, not "did it decode"
   resolution 5/5 · blur 5/5 · contrast 5/5   ← 6 survival axes (the knee per axis)
   perspective 5/5 · rotation 1/5 · lighting 4/5

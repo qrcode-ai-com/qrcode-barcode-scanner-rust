@@ -38,7 +38,8 @@ assert.deepEqual(capabilities(), {
     pipeline: markers.pipeline.const,
     score_contract: markers.score_contract.const,
   },
-  engines: schemaDefs.EngineKind.enum,
+  // rqrr is a name old reports hold, and no reader of this build
+  engines: schemaDefs.EngineKind.enum.filter((engine) => engine !== "rqrr"),
   symbologies: schemaDefs.Symbology.enum,
 });
 

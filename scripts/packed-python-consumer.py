@@ -56,7 +56,7 @@ def probe(args):
     data = Path(args.fixture).read_bytes()
     text = "https://qrcode-ai.com/c/v5q"
     full = qr.scan(data, "full", budget_ms=0)
-    assert full["versions"] == {"scanner": args.version, "pipeline": 6, "score_contract": 6}
+    assert full["versions"] == {"scanner": args.version, "pipeline": 7, "score_contract": 6}
     assert full["trace"]["budget_exhausted"] is False
     assert len(full["detections"]) == 1
     det = full["detections"][0]
@@ -70,10 +70,12 @@ def probe(args):
         "resolution", "blur", "contrast", "perspective", "rotation", "lighting"]
     assert full["score"]["uec"]["grade"] == full["score"]["iso15415"]["overall"] == "a"
     # the installed build lists the readers it carries, in the contract's order
+    # (rqrr is a name old reports hold, and no reader of the build)
     # UTF-8, never the locale's encoding (cp1252 on Windows)
     contract = json.loads((Path(__file__).resolve().parents[1] / "spec/scan-report.schema.json")
                           .read_text(encoding="utf-8"))["$defs"]
-    assert qr.capabilities() == {"versions": full["versions"], "engines": contract["EngineKind"]["enum"],
+    engines = [engine for engine in contract["EngineKind"]["enum"] if engine != "rqrr"]
+    assert qr.capabilities() == {"versions": full["versions"], "engines": engines,
                                  "symbologies": contract["Symbology"]["enum"]}
     frame = qr.scan(data, "frame", budget_ms=0)
     assert frame["score"] is None

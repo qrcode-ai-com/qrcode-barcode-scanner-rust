@@ -87,12 +87,13 @@ def test_module_surface():
 @pytest.mark.skipif(not SCHEMA, reason="no spec/ schema")
 def test_capabilities_list_the_default_build_readers():
     # A published wheel is a default build: both engines and every symbology,
-    # in the contract's order, with the markers its reports carry.
+    # in the contract's order, with the markers its reports carry (rqrr is a
+    # name old reports hold, and no reader of the build).
     defs = SCHEMA["$defs"]
     report = qr.scan(V5Q.read_bytes(), "fast", budget_ms=0)
     assert qr.capabilities() == {
         "versions": report["versions"],
-        "engines": defs["EngineKind"]["enum"],
+        "engines": [e for e in defs["EngineKind"]["enum"] if e != "rqrr"],
         "symbologies": defs["Symbology"]["enum"],
     }
 

@@ -16,7 +16,9 @@
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
-use qrcode_barcode_scanner::{Detection, ImageInput, RetailReport, ScanReport, Scanner, Versions};
+use qrcode_barcode_scanner::{
+    Detection, ImageInput, RetailReport, ScanProfile, ScanReport, Scanner, Versions,
+};
 
 fn spec_path(rel: &str) -> std::path::PathBuf {
     std::path::PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../../spec/{rel}"))
@@ -107,6 +109,92 @@ fn same_content(a: &Detection, b: &Detection) -> bool {
         && a.content.raw == b.content.raw
         && a.content.fnc1 == b.content.fnc1
         && compatible
+}
+
+/// The reader of QR grids is `qr_grid` in every report: `rqrr` was its name up
+/// to 0.15, which a schema and a type still accept and nothing writes.
+#[test]
+#[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
+fn no_report_names_rqrr() {
+    let (old, new) = ("\"rqrr\"", "\"qr_grid\"");
+    let mut named = 0_usize;
+    for name in golden_names() {
+        let raw = std::fs::read_to_string(spec_path(&format!("examples/{name}"))).unwrap();
+        assert!(!raw.contains(old), "{name}");
+        named += usize::from(raw.contains(new));
+    }
+    assert!(named >= 10, "{named} goldens name the reader");
+
+    let scanner = Scanner::builder()
+        .profile(ScanProfile::Frame)
+        .budget_ms(None)
+        .build();
+    let mut folders = vec![repo_path("fixtures")];
+    let (mut reports, mut naming) = (0_usize, 0_usize);
+    while let Some(folder) = folders.pop() {
+        for entry in std::fs::read_dir(&folder).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                folders.push(path);
+                continue;
+            }
+            let bytes = std::fs::read(&path).unwrap();
+            let Ok(report) = scanner.scan(ImageInput::encoded(&bytes)) else {
+                continue;
+            };
+            let wire = serde_json::to_string(&report).unwrap();
+            assert!(!wire.contains(old), "{path:?}");
+            reports += 1;
+            naming += usize::from(wire.contains(new));
+        }
+    }
+    assert!(reports >= 150, "{reports} pictures");
+    assert!(
+        naming >= 25,
+        "{naming} of {reports} reports name the reader"
+    );
+}
+
+/// Two reports that 0.15 wrote, one read by `rqrr` and one measured by it,
+/// read as they were written: the reader keeps the name it has there. The
+/// schema of this version refuses them by the number of their pipeline and by
+/// nothing else: each version has its own (spec/01 § Machine-readable
+/// mirrors).
+#[test]
+#[expect(deprecated, reason = "the name of the reader in old reports")]
+fn an_old_report_still_reads() {
+    use qrcode_barcode_scanner::EngineKind;
+    let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/data/reports");
+    let validator = schema();
+    for (name, reads) in [("0.15-clean-url", true), ("0.15-rescued-occluded", false)] {
+        let raw = std::fs::read_to_string(format!("{folder}/{name}.json")).unwrap();
+        let mut old: serde_json::Value = serde_json::from_str(&raw).unwrap();
+        assert_eq!(old["versions"]["pipeline"], 6, "{name}");
+        let report: ScanReport = serde_json::from_str(&raw).unwrap();
+        let [detection] = &report.detections[..] else {
+            panic!("{name}: one code");
+        };
+        assert_eq!(
+            detection.engines.contains(&EngineKind::Rqrr),
+            reads,
+            "{name}"
+        );
+        assert_eq!(
+            detection.occurrences[0].geometry.reader == Some(EngineKind::Rqrr),
+            !reads,
+            "{name}"
+        );
+        let again = serde_json::to_value(&report).unwrap();
+        assert_eq!(again, old, "{name}: written as it was read");
+
+        let refused: Vec<String> = validator
+            .iter_errors(&old)
+            .map(|error| error.instance_path().to_string())
+            .collect();
+        assert_eq!(refused, ["/versions/pipeline"], "{name}");
+        old["versions"]["pipeline"] = Versions::current().pipeline.into();
+        assert!(validator.is_valid(&old), "{name}");
+    }
 }
 
 #[test]
@@ -234,7 +322,7 @@ macro_rules! golden_scans {
         }),+];
 
         // The goldens come from the CLI, whose build has both engines.
-        #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+        #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
         mod golden_equals_a_fresh_scan {
             $(#[test]
             fn $test() {
@@ -524,19 +612,19 @@ fn content_contract_objects_validate_and_its_negatives_do_not() {
 /// Occurrence test objects (each geometry kind at its point counts, both
 /// readers) and the schema's negatives (spec/01 § Occurrences).
 const OCCURRENCE_OBJECTS: &str = r#"{"valid":[
-{"geometry":{"kind":"quad","points":[{"x":32,"y":32},{"x":328,"y":32},{"x":328,"y":328},{"x":32,"y":328}],"reader":"rqrr"}},
+{"geometry":{"kind":"quad","points":[{"x":32,"y":32},{"x":328,"y":32},{"x":328,"y":328},{"x":32,"y":328}],"reader":"qr_grid"}},
 {"geometry":{"kind":"quad","points":[{"x":0.5,"y":1.5},{"x":90.5,"y":1.5},{"x":90.5,"y":91.5},{"x":0.5,"y":91.5}],"reader":"rxing"}},
 {"geometry":{"kind":"segment","points":[{"x":51,"y":393.5},{"x":293,"y":393.5}],"reader":"rxing"}},
 {"geometry":{"kind":"partial","points":[{"x":57.5,"y":153.5}],"reader":"rxing"}},
 {"geometry":{"kind":"partial","points":[{"x":57.5,"y":153.5},{"x":333.5,"y":153.5},{"x":365,"y":153.5},{"x":500,"y":153.5}],"reader":"rxing"}},
-{"geometry":{"kind":"partial","points":[{"x":1,"y":1},{"x":2,"y":1},{"x":3,"y":1},{"x":4,"y":1},{"x":5,"y":1},{"x":6,"y":1},{"x":7,"y":1},{"x":8,"y":1}],"reader":"rqrr"}},
+{"geometry":{"kind":"partial","points":[{"x":1,"y":1},{"x":2,"y":1},{"x":3,"y":1},{"x":4,"y":1},{"x":5,"y":1},{"x":6,"y":1},{"x":7,"y":1},{"x":8,"y":1}],"reader":"qr_grid"}},
 {"geometry":{"kind":"unavailable","points":[],"reader":null}},
 {"geometry":{"kind":"segment","points":[{"x":51,"y":393.5},{"x":293,"y":393.5}],"reader":"rxing"},"red_ratio":0},
 {"geometry":{"kind":"segment","points":[{"x":51,"y":393.5},{"x":293,"y":393.5}],"reader":"rxing"},"red_ratio":3.358}
 ],"invalid":[
 {"why":"a ratio under zero","value":{"geometry":{"kind":"unavailable","points":[],"reader":null},"red_ratio":-0.1}},
 {"why":"a ratio that is null and not absent","value":{"geometry":{"kind":"unavailable","points":[],"reader":null},"red_ratio":null}},
-{"why":"quad of three points","value":{"geometry":{"kind":"quad","points":[{"x":0,"y":0},{"x":9,"y":0},{"x":9,"y":9}],"reader":"rqrr"}}},
+{"why":"quad of three points","value":{"geometry":{"kind":"quad","points":[{"x":0,"y":0},{"x":9,"y":0},{"x":9,"y":9}],"reader":"qr_grid"}}},
 {"why":"segment of three points","value":{"geometry":{"kind":"segment","points":[{"x":0,"y":0},{"x":5,"y":0},{"x":9,"y":0}],"reader":"rxing"}}},
 {"why":"partial without a point","value":{"geometry":{"kind":"partial","points":[],"reader":"rxing"}}},
 {"why":"partial of nine points","value":{"geometry":{"kind":"partial","points":[{"x":1,"y":1},{"x":2,"y":1},{"x":3,"y":1},{"x":4,"y":1},{"x":5,"y":1},{"x":6,"y":1},{"x":7,"y":1},{"x":8,"y":1},{"x":9,"y":1}],"reader":"rxing"}}},
@@ -795,7 +883,7 @@ fn fresh_scan_validates_against_the_spec_schema() {
 
 /// The scans behind `golden_equals_a_fresh_scan`: each golden's fixture
 /// scanned again exactly as its command line scanned it.
-#[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+#[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
 mod fresh_scan {
     use qrcode_barcode_scanner::{AlphaBackground, ImageInput, ScanConfig, ScanProfile, Scanner};
     use serde_json::Value;

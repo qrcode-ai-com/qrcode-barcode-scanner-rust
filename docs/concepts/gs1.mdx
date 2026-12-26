@@ -288,9 +288,8 @@ rules: [`spec/01-report.md` § Retail](https://github.com/qrcode-ai-com/qrcode-b
 | a requirement another symbol may meet (SSCC on a partner label, a variable measure elsewhere) | either + `conformant: true` + `requisites[]` | "Check the other symbols of the item" — nothing to regenerate |
 
 <Note>
-Engine subtlety the scanner absorbs for you: rqrr cannot decode FNC1
-symbols at all — rxing carries the GS1 path, and the S5 rescue parses
-FNC1 segments itself.
+Two readers read a GS1 QR code: `rxing` and the scanner's own reader of
+QR grids. Both state FNC1, and so does the S5 rescue.
 </Note>
 
 Normative grammar and checks: [`spec/05-payloads.md`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/05-payloads.md).

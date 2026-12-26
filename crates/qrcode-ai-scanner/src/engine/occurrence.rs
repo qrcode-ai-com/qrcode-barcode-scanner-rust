@@ -269,34 +269,37 @@ pub(crate) fn clockwise_quad(points: &[Point]) -> Option<[Point; 4]> {
 
 /// One pixel of the plane a reader measured on, in that plane's space.
 #[cfg_attr(
-    not(feature = "engine-rqrr"),
-    allow(dead_code, reason = "only rqrr's grids are measured on the unit pixel")
+    not(feature = "engine-qr-grid"),
+    allow(
+        dead_code,
+        reason = "only qr_grid's grids are measured on the unit pixel"
+    )
 )]
 pub(crate) const UNIT_PIXEL: Point = Point { x: 1.0, y: 1.0 };
 
-/// The footprint of a grid rqrr detected, from its bounds: the symbol's
-/// outer corners ([`rqrr_outer_corners`]), or the bounds as partial points
-/// when no projective map runs through them, both moved off rqrr's anchor
-/// ([`rqrr_anchor`]). `pixel`: one pixel of the plane rqrr measured on, in
+/// The footprint of a grid `qr_grid` detected, from its bounds: the symbol's
+/// outer corners ([`grid_outer_corners`]), or the bounds as partial points
+/// when no projective map runs through them, both moved off `qr_grid`'s anchor
+/// ([`grid_anchor`]). `pixel`: one pixel of the plane `qr_grid` measured on, in
 /// the bounds' space. Before validation.
-pub(crate) fn rqrr_footprint(bounds: [Point; 4], modules: usize, pixel: Point) -> Footprint {
+pub(crate) fn grid_footprint(bounds: [Point; 4], modules: usize, pixel: Point) -> Footprint {
     let bounds = anchored(bounds, pixel);
-    match rqrr_outer_corners(bounds, modules) {
-        Some(outer) => Footprint::candidate(Kind::Quad, outer.to_vec(), EngineKind::Rqrr),
-        None => Footprint::candidate(Kind::Partial, bounds.to_vec(), EngineKind::Rqrr),
+    match grid_outer_corners(bounds, modules) {
+        Some(outer) => Footprint::candidate(Kind::Quad, outer.to_vec(), EngineKind::QrGrid),
+        None => Footprint::candidate(Kind::Partial, bounds.to_vec(), EngineKind::QrGrid),
     }
 }
 
-/// The outer corners of a grid rqrr detected, as its footprint measures
-/// them ([`rqrr_footprint`]); `None` when no projective map runs through
+/// The outer corners of a grid `qr_grid` detected, as its footprint measures
+/// them ([`grid_footprint`]); `None` when no projective map runs through
 /// its bounds.
-pub(crate) fn rqrr_symbol(bounds: [Point; 4], modules: usize, pixel: Point) -> Option<[Point; 4]> {
-    rqrr_outer_corners(anchored(bounds, pixel), modules)
+pub(crate) fn grid_symbol(bounds: [Point; 4], modules: usize, pixel: Point) -> Option<[Point; 4]> {
+    grid_outer_corners(anchored(bounds, pixel), modules)
 }
 
-/// `bounds` moved off rqrr's anchor ([`rqrr_anchor`]).
+/// `bounds` moved off `qr_grid`'s anchor ([`grid_anchor`]).
 fn anchored(bounds: [Point; 4], pixel: Point) -> [Point; 4] {
-    match rqrr_anchor(bounds, pixel) {
+    match grid_anchor(bounds, pixel) {
         Some((dx, dy)) => bounds.map(|p| Point {
             x: p.x + dx,
             y: p.y + dy,
@@ -305,7 +308,7 @@ fn anchored(bounds: [Point; 4], pixel: Point) -> [Point; 4] {
     }
 }
 
-/// rqrr anchors its grid at the index of the pixel that holds the symbol's
+/// `qr_grid` anchors its grid at the index of the pixel that holds the symbol's
 /// origin corner (module (0,0)) — the corner of that pixel nearest the
 /// image origin. That is the symbol's corner when the symbol extends right
 /// and down from it, and one pixel short along each image axis it extends
@@ -314,10 +317,10 @@ fn anchored(bounds: [Point; 4], pixel: Point) -> [Point; 4] {
 /// rxing measures every orientation exactly. The translation back is
 /// ½((1, 1) − û − v̂) pixels, û and v̂ the unit directions of the symbol's
 /// first row and first column: exact at every quarter turn and continuous
-/// between them (576 renders over 0–360° at 3–8 px modules: rqrr's mean
+/// between them (576 renders over 0–360° at 3–8 px modules: `qr_grid`'s mean
 /// offset from the true corners 0.4–0.64 px corrected, 0.8–0.9 px as
 /// reported; its own fit error remains). `None`: degenerate axes.
-fn rqrr_anchor(bounds: [Point; 4], pixel: Point) -> Option<(f32, f32)> {
+fn grid_anchor(bounds: [Point; 4], pixel: Point) -> Option<(f32, f32)> {
     let unit = |to: Point| {
         let (dx, dy) = (
             f64::from(to.x) - f64::from(bounds[0].x),
@@ -338,12 +341,12 @@ fn rqrr_anchor(bounds: [Point; 4], pixel: Point) -> Option<(f32, f32)> {
     ))
 }
 
-/// rqrr's grid bounds map module coordinates (0,0), (N+1,0), (N+1,N+1) and
+/// `qr_grid`'s grid bounds map module coordinates (0,0), (N+1,0), (N+1,N+1) and
 /// (0,N+1) — one module past the symbol's last column and last row, the
 /// frame the score samples. The symbol's outer corners are (0,0), (N,0), (N,N) and (0,N) of
 /// the same projective map, recovered from the four bounds. `None`: no
 /// proper projective map through them.
-pub(crate) fn rqrr_outer_corners(bounds: [Point; 4], modules: usize) -> Option<[Point; 4]> {
+pub(crate) fn grid_outer_corners(bounds: [Point; 4], modules: usize) -> Option<[Point; 4]> {
     if modules == 0 {
         return None;
     }
@@ -1005,7 +1008,7 @@ mod tests {
     }
 
     #[test]
-    fn rqrr_bounds_shrink_to_the_symbols_outer_corners() {
+    fn qr_grid_bounds_shrink_to_the_symbols_outer_corners() {
         // an axis-aligned grid of 21 modules at 10 px: bounds span 22 modules
         let bounds = [
             p(40.0, 40.0),
@@ -1013,7 +1016,7 @@ mod tests {
             p(260.0, 260.0),
             p(40.0, 260.0),
         ];
-        let outer = rqrr_outer_corners(bounds, 21).unwrap();
+        let outer = grid_outer_corners(bounds, 21).unwrap();
         let expected = [
             p(40.0, 40.0),
             p(250.0, 40.0),
@@ -1029,7 +1032,7 @@ mod tests {
     }
 
     #[test]
-    fn rqrr_correction_follows_the_projective_map() {
+    fn qr_grid_correction_follows_the_projective_map() {
         // H maps (u, v) in [0, 1]² by a known homography; the corrected
         // corners must equal H at N/(N+1)
         let h = |u: f64, v: f64| {
@@ -1041,7 +1044,7 @@ mod tests {
         };
         let bounds = [h(0.0, 0.0), h(1.0, 0.0), h(1.0, 1.0), h(0.0, 1.0)];
         let t = 25.0 / 26.0;
-        let outer = rqrr_outer_corners(bounds, 25).unwrap();
+        let outer = grid_outer_corners(bounds, 25).unwrap();
         for (got, want) in outer
             .iter()
             .zip([h(0.0, 0.0), h(t, 0.0), h(t, t), h(0.0, t)])
@@ -1051,7 +1054,7 @@ mod tests {
                 "{got:?} {want:?}"
             );
         }
-        assert!(rqrr_outer_corners([p(0.0, 0.0); 4], 21).is_none());
+        assert!(grid_outer_corners([p(0.0, 0.0); 4], 21).is_none());
     }
 
     fn rank(attempt: u32, index: u32) -> Rank {
@@ -1336,8 +1339,8 @@ mod tests {
         // the top edge of a clipped symbol, measured on the full plane and
         // on a quarter-size one: a few original pixels apart
         let luma = blank(800, 800);
-        let fine = partial(vec![p(100.0, 100.0), p(300.0, 100.0)], EngineKind::Rqrr);
-        let coarse = partial(vec![p(101.0, 103.0), p(299.0, 103.0)], EngineKind::Rqrr);
+        let fine = partial(vec![p(100.0, 100.0), p(300.0, 100.0)], EngineKind::QrGrid);
+        let coarse = partial(vec![p(101.0, 103.0), p(299.0, 103.0)], EngineKind::QrGrid);
         let observations = vec![
             observed_on(coarse, rank(0, 0), 200),
             observed_on(fine.clone(), rank(1, 0), 800),
@@ -1468,7 +1471,7 @@ mod tests {
         let claimed = Footprint::candidate(
             Kind::Unavailable,
             vec![p(10.0, 10.0), p(20.0, 10.0)],
-            EngineKind::Rqrr,
+            EngineKind::QrGrid,
         );
         assert_eq!(claimed.validated((100, 100)), Footprint::unavailable());
     }
@@ -1502,7 +1505,7 @@ mod tests {
         assert_eq!(axis(vec![p(10.0, 10.0)]), None);
     }
 
-    /// rqrr bounds of a 20-unit grid at (100, 50) whose first row runs
+    /// `qr_grid` bounds of a 20-unit grid at (100, 50) whose first row runs
     /// along `row` and first column along `column`.
     fn grid_bounds(row: (f32, f32), column: (f32, f32)) -> [Point; 4] {
         let at = |u: f32, v: f32| {
@@ -1515,10 +1518,10 @@ mod tests {
     }
 
     #[test]
-    fn rqrr_anchor_moves_one_plane_pixel_along_each_axis_the_symbol_extends_back_along() {
+    fn grid_anchor_moves_one_plane_pixel_along_each_axis_the_symbol_extends_back_along() {
         // a plane pixel of 2 × 3 bounds pixels (a read on a downscaled plane)
         let pixel = p(2.0, 3.0);
-        let anchor = |row, column| rqrr_anchor(grid_bounds(row, column), pixel);
+        let anchor = |row, column| grid_anchor(grid_bounds(row, column), pixel);
         assert_eq!(anchor((1.0, 0.0), (0.0, 1.0)), Some((0.0, 0.0)), "upright");
         assert_eq!(
             anchor((0.0, 1.0), (-1.0, 0.0)),
@@ -1552,17 +1555,17 @@ mod tests {
     }
 
     #[test]
-    fn rqrr_anchor_has_no_direction_along_a_first_row_or_column_of_no_length() {
+    fn grid_anchor_has_no_direction_along_a_first_row_or_column_of_no_length() {
         let pixel = UNIT_PIXEL;
         let mut bounds = grid_bounds((1.0, 0.0), (0.0, 1.0));
         bounds[1] = bounds[0];
-        assert_eq!(rqrr_anchor(bounds, pixel), None, "a row of no length");
+        assert_eq!(grid_anchor(bounds, pixel), None, "a row of no length");
         let mut bounds = grid_bounds((1.0, 0.0), (0.0, 1.0));
         bounds[3] = bounds[0];
-        assert_eq!(rqrr_anchor(bounds, pixel), None, "a column of no length");
+        assert_eq!(grid_anchor(bounds, pixel), None, "a column of no length");
         let mut bounds = grid_bounds((1.0, 0.0), (0.0, 1.0));
         bounds[1].x = f32::INFINITY;
-        assert_eq!(rqrr_anchor(bounds, pixel), None, "a row without an end");
+        assert_eq!(grid_anchor(bounds, pixel), None, "a row without an end");
         // a guard pin, not a spec threshold: a first row whose length rounds
         // to the f64 1e-9 the guard compares with has no direction. No f32
         // corners span exactly that length; these lie about 1.1e-7 ulp below
@@ -1571,11 +1574,11 @@ mod tests {
         let origin = p(0.0, f32::from_bits(0x1e10_6e46));
         let end = p(f32::from_bits(0x3089_705f), f32::from_bits(0x2a85_e325));
         let edge = [origin, end, p(1.0, 1.0), p(0.0, origin.y + 1.0)];
-        assert_eq!(rqrr_anchor(edge, pixel), None, "a row of 1e-9 px");
+        assert_eq!(grid_anchor(edge, pixel), None, "a row of 1e-9 px");
     }
 
     #[test]
-    fn rqrr_footprint_shifts_the_bounds_off_the_anchor_and_shrinks_them_to_the_outer_corners() {
+    fn grid_footprint_shifts_the_bounds_off_the_anchor_and_shrinks_them_to_the_outer_corners() {
         // a half-turned 21-module grid at 10 bounds pixels a module, read on
         // a plane of 2 px: anchored two pixels short along x and y
         let bounds = [
@@ -1584,9 +1587,9 @@ mod tests {
             p(40.0, 40.0),
             p(260.0, 40.0),
         ];
-        let footprint = rqrr_footprint(bounds, 21, p(2.0, 2.0));
+        let footprint = grid_footprint(bounds, 21, p(2.0, 2.0));
         assert_eq!(footprint.kind, Kind::Quad);
-        assert_eq!(footprint.detector, Some(EngineKind::Rqrr));
+        assert_eq!(footprint.detector, Some(EngineKind::QrGrid));
         let want = [
             p(262.0, 262.0),
             p(52.0, 262.0),
@@ -1601,7 +1604,7 @@ mod tests {
             );
         }
         // degenerate bounds keep their points, as partial
-        let flat = rqrr_footprint([p(5.0, 5.0); 4], 21, UNIT_PIXEL);
+        let flat = grid_footprint([p(5.0, 5.0); 4], 21, UNIT_PIXEL);
         assert_eq!(flat.kind, Kind::Partial);
         assert_eq!(flat.points, vec![p(5.0, 5.0); 4]);
     }
@@ -1612,7 +1615,7 @@ mod tests {
         // span 1e-10 square pixels
         let tiny = [p(0.0, 0.0), p(1e-5, 0.0), p(1e-5, 1e-5), p(0.0, 1e-5)];
         assert!(square_to_quad(tiny).is_none());
-        assert_eq!(rqrr_outer_corners(tiny, 21), None);
+        assert_eq!(grid_outer_corners(tiny, 21), None);
         // a guard pin, not a spec threshold: a sliver whose sides meeting at
         // its (1,1) corner span exactly the 1e-9 the guard compares with
         // (exact IEEE arithmetic, no libm call) still maps, corner to corner
@@ -1633,7 +1636,7 @@ mod tests {
 
     #[test]
     fn a_centre_within_the_tolerance_of_a_quads_outline_or_a_boxes_edges_is_inside() {
-        let at = |x: f32, y: f32| partial(vec![p(x, y)], EngineKind::Rqrr);
+        let at = |x: f32, y: f32| partial(vec![p(x, y)], EngineKind::QrGrid);
         let near = [(150.0, 98.5), (201.5, 150.0), (150.0, 201.5), (98.5, 150.0)];
         let beyond = [(150.0, 97.5), (202.5, 150.0), (150.0, 202.5), (97.5, 150.0)];
         // a clockwise 100 px square's outline, and the box of two corners:
@@ -1645,7 +1648,7 @@ mod tests {
             (100.0, 200.0),
         ])
         .validated((400, 400));
-        let corners = partial(vec![p(100.0, 100.0), p(200.0, 200.0)], EngineKind::Rqrr);
+        let corners = partial(vec![p(100.0, 100.0), p(200.0, 200.0)], EngineKind::QrGrid);
         for b in [&square, &corners] {
             for (x, y) in near {
                 assert!(centre_inside(&at(x, y), b, 2.0), "({x}, {y}) {b:?}");
@@ -1689,7 +1692,7 @@ mod tests {
         let luma = blank(800, 800);
         let at = |x: f32, side: u32| {
             observed_on(
-                partial(vec![p(x, 100.0)], EngineKind::Rqrr),
+                partial(vec![p(x, 100.0)], EngineKind::QrGrid),
                 rank(0, 0),
                 side,
             )
@@ -2166,7 +2169,7 @@ mod tests {
         for (u, v) in [(1.0, 0.0), (1.0, 1.0), (0.0, 1.0)] {
             assert_eq!(map(u, v), None, "({u}, {v})");
         }
-        assert_eq!(rqrr_outer_corners(concave, 21), None);
+        assert_eq!(grid_outer_corners(concave, 21), None);
     }
 
     #[test]
@@ -2261,19 +2264,19 @@ mod tests {
         // a point read twice counts once, wherever the repeat falls
         let mut read = vec![points[0], points[1], points[0], points[1]];
         read.extend_from_slice(&points[2..]);
-        let kept = partial(read, EngineKind::Rqrr);
+        let kept = partial(read, EngineKind::QrGrid);
         assert_eq!(
             (kept.kind, kept.detector),
-            (Kind::Partial, Some(EngineKind::Rqrr))
+            (Kind::Partial, Some(EngineKind::QrGrid))
         );
         // the report schema caps a partial footprint at eight points
         assert_eq!(kept.points, points[..8]);
         // points sharing one coordinate are distinct points
         let cross = vec![p(10.0, 5.0), p(10.0, 6.0), p(11.0, 5.0)];
-        assert_eq!(partial(cross.clone(), EngineKind::Rqrr).points, cross);
+        assert_eq!(partial(cross.clone(), EngineKind::QrGrid).points, cross);
         // no point: nothing measured
         assert_eq!(
-            partial(Vec::new(), EngineKind::Rqrr),
+            partial(Vec::new(), EngineKind::QrGrid),
             Footprint::unavailable()
         );
     }

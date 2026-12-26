@@ -1,7 +1,8 @@
 //! The public build descriptor (spec/01-report.md § Capabilities) in the
-//! feature set that compiles this test: the default build, rqrr only or
-//! rxing only. The library's unit tests do not build without rqrr, so the
-//! per-engine lists are judged here, through the public API alone.
+//! feature set that compiles this test: the default build, `qr_grid` only or
+//! rxing only. Most of the library's unit tests pin what the default build
+//! gives, so the per-engine lists are judged here, through the public API
+//! alone.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 
@@ -13,9 +14,9 @@ fn engines_follow_the_compiled_features_in_order() {
     if cfg!(feature = "engine-rxing") {
         expected.push(EngineKind::Rxing);
     }
-    // the rescue stage only reconstructs grids rqrr located
-    if cfg!(feature = "engine-rqrr") {
-        expected.extend([EngineKind::Rqrr, EngineKind::Rescue]);
+    // the rescue stage only reconstructs grids qr_grid located
+    if cfg!(feature = "engine-qr-grid") {
+        expected.extend([EngineKind::QrGrid, EngineKind::Rescue]);
     }
     let capabilities = Capabilities::current();
     assert_eq!(capabilities.engines, expected);
