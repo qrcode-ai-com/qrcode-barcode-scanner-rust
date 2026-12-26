@@ -267,6 +267,10 @@ paths = [
 ]
 
 [[file]]
+held = "the published gem, under its own tag gem-v: its page names what rubygems.org serves"
+paths = ["bindings/ruby/LISTING.md"]
+
+[[file]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"
 paths = [
   "distribution/digitalocean/**",
