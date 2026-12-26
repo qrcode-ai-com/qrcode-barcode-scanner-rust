@@ -4884,6 +4884,59 @@ mod ladder_mutant_kills {
 
     #[cfg(feature = "engine-rxing")]
     #[test]
+    fn bars_beside_a_barcode_are_read_once_and_its_own_are_not() {
+        // bars of 2 px a module, which the copy of a page this wide may not
+        // tell apart: along the rows, then along the columns
+        let bars =
+            image::load_from_memory(include_bytes!("../../../fixtures/symbology/code128.png"))
+                .unwrap()
+                .to_luma8();
+        for upright in [true, false] {
+            let turned = image::imageops::rotate90(&bars);
+            let bars = if upright { &bars } else { &turned };
+            let page = |tops: &[i64]| {
+                let mut page = image::GrayImage::from_pixel(1600, 1600, image::Luma([255]));
+                for &top in tops {
+                    let (x, y) = if upright { (500, top) } else { (top, 500) };
+                    image::imageops::replace(&mut page, bars, x, y);
+                }
+                LumaImage::new(page.into_raw(), 1600, 1600)
+            };
+            let (alone, two) = (page(&[300]), page(&[300, 900]));
+            let config = ScanConfig::fast();
+            let reads = StageFormats::of(&config);
+            let cancel = CancelToken::new();
+            // the stages after a walk that read the first barcode alone, on a
+            // picture `times` as large as the plane, looked at `plane`
+            let stages = |times: u32, first: &str, plane: &LumaImage| {
+                let mut run = fresh_run(&cancel, (1600 * times, 1600 * times));
+                let mut stages = Vec::new();
+                let own = vec![Attempt::plain(|| alone.clone())];
+                run.stage(first, own, reads.every, &mut stages).unwrap();
+                let (places, every) = run.store.places();
+                assert!(every && !places.is_empty(), "{places:?}");
+                run.read_beside(plane, &reads, &config, &mut stages)
+                    .unwrap();
+                stages.into_iter().map(|s| s.stage).collect::<Vec<_>>()
+            };
+            for times in [1, 3] {
+                let context = format!("upright {upright}, {times} times");
+                assert_eq!(stages(times, "pyramid", &alone), ["pyramid"], "{context}");
+                assert_eq!(
+                    stages(times, "pyramid", &two),
+                    ["pyramid", "direct"],
+                    "{context}"
+                );
+                // a walk that has read the plane for them reads it once
+                assert_eq!(stages(times, "direct", &two), ["direct"], "{context}");
+            }
+            // without the place of the first, its own bars would show
+            assert!(crate::beside::shows_bars(&alone, &[], 1600.0 / 512.0));
+        }
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
     fn what_stands_beside_a_barcode_is_read_for_the_listed_symbologies_alone() {
         let (page, url) = small_code_under_a_barcode();
         let planes = SourcePlanes::luma_only(page);
