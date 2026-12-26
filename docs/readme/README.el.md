@@ -219,6 +219,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | C# και .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 Τα πακέτα για Go και PHP καλούν την εντολή `qrscan`, οπότε εγκαταστήστε την πρώτα. Για Android, προσθέστε στο Gradle το αποθετήριο `https://jitpack.io`. Σε ποια συστήματα δοκιμάστηκαν τα πακέτα για Flutter, Android και iOS αναφέρεται στον [οδηγό επιλογής πακέτου](../guides/choosing-a-surface.mdx) (στα αγγλικά).
 

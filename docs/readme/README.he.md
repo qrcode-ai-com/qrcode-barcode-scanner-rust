@@ -288,6 +288,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | <span dir="ltr">C#</span> ו־<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`composer require qrcode-ai-com/qrcode-barcode-scanner`</span> |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | <span dir="ltr">`gem install qrcode-barcode-scanner`</span> |
 
 החבילות ל־Go ול־PHP מפעילות את הפקודה <span dir="ltr">`qrscan`</span>, ולכן התקינו אותה קודם. באנדרואיד הוסיפו ל־Gradle את המאגר <span dir="ltr">`https://jitpack.io`</span>. באילו מערכות נבדקו החבילות ל־Flutter, לאנדרואיד ול־iOS? הפירוט נמצא [במדריך לבחירת חבילה](../guides/choosing-a-surface.mdx) (באנגלית).
 

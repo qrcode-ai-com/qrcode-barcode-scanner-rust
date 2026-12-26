@@ -219,6 +219,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | C# और .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 Go और PHP के पैकेज `qrscan` कमांड चलाते हैं, इसलिए पहले उसे इंस्टॉल कीजिए। Android के लिए Gradle में `https://jitpack.io` रिपॉज़िटरी जोड़िए। Flutter, Android और iOS के पैकेज किन सिस्टम पर आज़माए गए हैं, यह [पैकेज चुनने की गाइड](../guides/choosing-a-surface.mdx) में लिखा है (अंग्रेज़ी में)।
 

@@ -219,6 +219,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | C# és .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 A Go- és a PHP-csomag a `qrscan` parancsot hívja, ezért először azt telepítse. Androidhoz vegye fel a Gradle-be a `https://jitpack.io` tárolót. Azt, hogy a Flutter-, az Android- és az iOS-csomagot mely rendszereken próbáltuk ki, a [csomagválasztási útmutató](../guides/choosing-a-surface.mdx) írja le (angolul).
 

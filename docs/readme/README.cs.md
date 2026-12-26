@@ -219,6 +219,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | C# a .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 Balíčky pro Go a PHP spouštějí příkaz `qrscan`, proto nejdřív nainstalujte ten. Pro Android přidejte do Gradle repozitář `https://jitpack.io`. Na kterých systémech jsme balíčky pro Flutter, Android a iOS vyzkoušeli, popisuje [průvodce výběrem balíčku](../guides/choosing-a-surface.mdx) (anglicky).
 

@@ -219,6 +219,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | C# และ .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 แพ็กเกจ Go และ PHP เรียกใช้คำสั่ง `qrscan` จึงต้องติดตั้งคำสั่งนี้ก่อน สำหรับ Android ให้เพิ่มรีโพซิทอรี `https://jitpack.io` ใน Gradle ส่วน Flutter, Android และ iOS ดูได้จาก [คู่มือเลือกแพ็กเกจ](../guides/choosing-a-surface.mdx) (ภาษาอังกฤษ) ว่าแต่ละตัวทดสอบบนระบบใดแล้วบ้าง
 

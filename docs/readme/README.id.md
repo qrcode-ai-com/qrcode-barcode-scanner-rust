@@ -219,6 +219,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | C# dan .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 Paket Go dan PHP menjalankan perintah `qrscan`, jadi pasang perintah itu lebih dulu. Untuk Android, tambahkan repositori `https://jitpack.io` di Gradle. Untuk Flutter, Android, dan iOS, [panduan memilih paket](../guides/choosing-a-surface.mdx) (dalam bahasa Inggris) menyebutkan di sistem mana setiap paket sudah diuji.
 

@@ -239,11 +239,12 @@ Rust API and package metadata · [docs.rs](https://docs.rs/qrcode-barcode-scanne
 
 </details>
 
-These packages hold the same engine for apps and .NET services:
+These packages hold the same engine for apps and for .NET and Ruby services:
 
 | Runtime | Package | Install |
 |---|---|---|
 | .NET | [`QRCodeAI.QRCodeBarcodeScanner`](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) on NuGet | [C# guide](bindings/dotnet/README.md) |
+| Ruby | [`qrcode-barcode-scanner`](https://rubygems.org/gems/qrcode-barcode-scanner) on RubyGems | [Ruby guide](bindings/ruby/README.md) |
 | Flutter | [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) on pub.dev | [Flutter guide](bindings/flutter/README.md) |
 | iOS and macOS | [`qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift) with SwiftPM | [Swift guide](bindings/swift/package/README.md) |
 | Android | [`qrcode-barcode-scanner`](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) on JitPack | [Kotlin guide](bindings/kotlin/README.md) |

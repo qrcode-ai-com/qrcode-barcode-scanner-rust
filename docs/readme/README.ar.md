@@ -288,6 +288,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | <span dir="ltr">C#</span> و<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`composer require qrcode-ai-com/qrcode-barcode-scanner`</span> |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | <span dir="ltr">`gem install qrcode-barcode-scanner`</span> |
 
 تستدعي حزمتا Go وPHP الأمر <span dir="ltr">`qrscan`</span>، لذلك ثبّته أولًا. في Android أضف المستودع <span dir="ltr">`https://jitpack.io`</span> إلى Gradle. أما حزم Flutter وAndroid وiOS فيبيّن [دليل اختيار الحزمة](../guides/choosing-a-surface.mdx) (بالإنجليزية) الأنظمة التي جُرّبت عليها كل واحدة.
 

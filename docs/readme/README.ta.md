@@ -219,6 +219,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | C#, .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |
 | PHP<br>[Packagist](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner) | `composer require qrcode-ai-com/qrcode-barcode-scanner` |
+| Ruby<br>[RubyGems](https://rubygems.org/gems/qrcode-barcode-scanner) | `gem install qrcode-barcode-scanner` |
 
 Go, PHP தொகுப்புகள் `qrscan` கட்டளையை இயக்குகின்றன, எனவே முதலில் அதை நிறுவுங்கள். Android திட்டத்துக்கு Gradle இல் `https://jitpack.io` களஞ்சியத்தைச் சேருங்கள். Flutter, Android, iOS தொகுப்புகள் எந்தக் கணினிகளில் சோதிக்கப்பட்டன என்பது [தொகுப்பைத் தேர்ந்தெடுக்கும் வழிகாட்டியில்](../guides/choosing-a-surface.mdx) உள்ளது (ஆங்கிலத்தில்).
 

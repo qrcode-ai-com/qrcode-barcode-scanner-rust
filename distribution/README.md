@@ -44,6 +44,7 @@ To try the engine locally in a browser, use the [WASM image example](https://git
 | Node.js | [`@qrcode-ai-com/qrcode-barcode-scanner`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.15.0) | 0.15.0 |
 | Browser WASM | [`@qrcode-ai-com/qrcode-barcode-scanner-wasm`](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm/v/0.15.0) | 0.15.0 |
 | Python | [`qrcode-barcode-scanner`](https://pypi.org/project/qrcode-barcode-scanner/0.15.0/) | 0.15.0 |
+| Ruby | [`qrcode-barcode-scanner`](https://rubygems.org/gems/qrcode-barcode-scanner/versions/0.15.0-x86_64-linux-gnu) | 0.15.0 |
 
 See the [runtime quick starts](../README.md#get-started) for install commands
 and examples. The Node.js package selects the matching native dependency
