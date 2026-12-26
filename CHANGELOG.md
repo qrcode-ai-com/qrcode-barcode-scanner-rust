@@ -100,6 +100,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   more**, whatever is left of the picture. It is asked before each region
   and before each of its readers. What was read until then is kept, and
   `trace.budget_exhausted` says that the scan was cut.
+
 ### Fixed
 
 - **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
