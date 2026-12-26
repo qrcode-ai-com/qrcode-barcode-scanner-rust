@@ -52,7 +52,7 @@ All of them come from `package.json`; the Store reads them from there.
 - Description (149 characters):
 
   ```text
-  Read every QR code and barcode in an image from Finder or the clipboard with qrscan, a free command from Homebrew, then copy the texts or the report.
+  Scan the QR codes and barcodes in an image from Finder or the clipboard with qrscan, a free command from Homebrew, then copy the texts or the report.
   ```
 
 - Categories: `Developer Tools`, `Productivity`
@@ -77,7 +77,7 @@ The body follows its template. Fill in the screencast, and tick each box only af
 ```markdown
 ## Description
 
-QR Code & Barcode Scanner reads every QR code and barcode in an image on the Mac. Select an image in Finder, or copy an image file, and run **Scan Image for Codes**. Each code is one list item with its text and format; the actions copy or paste the text, copy every text of the image, or copy the full JSON scan report (formats, exact bytes, positions and the quality score). With the Full and Fast profiles, the first code carries a score tag that says how well it scans.
+QR Code & Barcode Scanner scans the QR codes and barcodes in an image on the Mac. Select an image in Finder, or copy an image file, and run **Scan Image for Codes**. Each code is one list item with its text and format; the actions copy or paste the text, copy every text of the image, or copy the full JSON scan report (formats, exact bytes, positions and the quality score). With the Full and Fast profiles, the first code carries a score tag that says how well it scans.
 
 It reads 20 formats in one pass, including QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN-13, UPC-A, Code 128 and GS1 DataBar, and several codes of different formats in one image come back together, with the scan report and the score.
 
