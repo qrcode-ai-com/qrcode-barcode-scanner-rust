@@ -63,10 +63,11 @@ PACKAGE = "integrations/raycast"
 SCHEMA_URL = "https://www.raycast.com/schemas/extension.json"
 # Shipped as they are, plus everything under these folders.
 SHIPPED_FILES = ("package.json", "package-lock.json", "tsconfig.json", "eslint.config.js", ".prettierrc",
-                 ".gitignore", "CHANGELOG.md", "LICENSE")
+                 ".gitignore", "CHANGELOG.md")
 SHIPPED_FOLDERS = ("src/", "assets/", "metadata/", "media/")
 # Kept in this repository only.
-ENGINE_ONLY_FILES = ("README.md", "LISTING.md", "STORE.md")
+# raycast/extensions is MIT as a whole and asks for no license file in a folder.
+ENGINE_ONLY_FILES = ("README.md", "LISTING.md", "STORE.md", "LICENSE")
 ENGINE_ONLY_FOLDERS = ("test/", "scripts/")
 CATEGORIES = {"Applications", "Communication", "Data", "Documentation", "Design Tools", "Developer Tools",
               "Finance", "Fun", "Media", "News", "Productivity", "Security", "System", "Web", "Other"}
@@ -134,8 +135,8 @@ def check(files):
     if manifest.get("platforms") != ["macOS"]:
         problems.append("package.json platforms must be [\"macOS\"]: the extension reads the Finder selection")
     dependencies = manifest.get("dependencies", {})
-    if set(dependencies) != {"@raycast/api"}:
-        problems.append(f"dependencies must be @raycast/api alone, not {sorted(dependencies)}")
+    if set(dependencies) != {"@raycast/api", "@raycast/utils"}:
+        problems.append(f"dependencies must be @raycast/api and @raycast/utils alone, not {sorted(dependencies)}")
     for name, version in {**dependencies, **manifest.get("devDependencies", {})}.items():
         if not EXACT_VERSION.match(str(version)):
             problems.append(f"{name} is not pinned to an exact version: {version}")
@@ -399,9 +400,9 @@ def self_test():
 
     refused("an organisation owner", broken(manifest_with(owner="qrcode-ai")), "owner")
     refused("an engine dependency",
-            broken(manifest_with(dependencies={"@raycast/api": "2.13.1", "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.11.0"})),
+            broken(manifest_with(dependencies={"@raycast/api": "2.13.1", "@raycast/utils": "2.3.3", "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.11.0"})),
             "bundles no engine package")
-    refused("a range instead of a pin", broken(manifest_with(dependencies={"@raycast/api": "^2.13.1"})), "exact version")
+    refused("a range instead of a pin", broken(manifest_with(dependencies={"@raycast/api": "^2.13.1", "@raycast/utils": "2.3.3"})), "exact version")
     refused("an e-mail as author", broken(manifest_with(author="someone@example.com")), "not a Raycast username")
     refused("a short description", broken(manifest_with(description="Scan codes.")), "50 to 155")
     refused("another license", broken(manifest_with(license="AGPL-3.0-or-later")), "license must be MIT")

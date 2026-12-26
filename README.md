@@ -239,11 +239,12 @@ Rust API and package metadata · [docs.rs](https://docs.rs/qrcode-barcode-scanne
 
 </details>
 
-These packages hold the same engine for apps and .NET services:
+These packages hold the same engine for apps and for .NET and Ruby services:
 
 | Runtime | Package | Install |
 |---|---|---|
 | .NET | [`QRCodeAI.QRCodeBarcodeScanner`](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) on NuGet | [C# guide](bindings/dotnet/README.md) |
+| Ruby | [`qrcode-barcode-scanner`](https://rubygems.org/gems/qrcode-barcode-scanner) on RubyGems | [Ruby guide](bindings/ruby/README.md) |
 | Flutter | [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) on pub.dev | [Flutter guide](bindings/flutter/README.md) |
 | iOS and macOS | [`qrcode-barcode-scanner-swift`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift) with SwiftPM | [Swift guide](bindings/swift/package/README.md) |
 | Android | [`qrcode-barcode-scanner`](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) on JitPack | [Kotlin guide](bindings/kotlin/README.md) |
@@ -357,13 +358,20 @@ scoop bucket add qrcode-ai https://github.com/qrcode-ai-com/scoop-bucket
 scoop install qrcode-ai/qrcode-barcode-scanner
 ```
 
-For Debian 12 or Ubuntu 24.04, download the [Debian package 0.14.2-1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2)
+On Ubuntu 24.04 or 26.04, install it from its [archive on Launchpad](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner):
+
+```sh
+sudo add-apt-repository ppa:qrcode-ai-com/qrcode-barcode-scanner
+sudo apt install qrcode-barcode-scanner
+```
+
+For Debian 12, or without adding an archive, download the [Debian package 0.15.0-1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.15.0)
 for amd64 or arm64. Check its SHA-256 and install the local file with
-`sudo apt install ./qrcode-barcode-scanner_0.14.2-1_amd64.deb` (use the arm64
+`sudo apt install ./qrcode-barcode-scanner_0.15.0-1_amd64.deb` (use the arm64
 file on ARM64).
 
 On Arch Linux, x86_64 or aarch64, install
-[`qrcode-barcode-scanner-bin` 0.14.2-1 from AUR](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin).
+[`qrcode-barcode-scanner-bin` 0.15.0-1 from AUR](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin).
 The [Arch install guide](distribution/aur/README.md) shows the commands and
 explains the conflict with packages that already provide `qrscan`.
 
@@ -388,11 +396,20 @@ sudo dnf install qrcode-barcode-scanner
 
 The [Fedora guide](distribution/rpm/README.md) shows a first scan and gives the RPM files of the release.
 
+On openSUSE Tumbleweed, install it from its [Build Service project](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner):
+
+```sh
+sudo zypper addrepo https://download.opensuse.org/repositories/home:/qrcode-ai-com/openSUSE_Tumbleweed/home:qrcode-ai-com.repo
+sudo zypper install qrcode-barcode-scanner
+```
+
+The [openSUSE guide](distribution/obs/README.md) shows a first scan and says what to use on Leap and on ARM.
+
 With [Wasmer](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner), run `qrscan` as a WebAssembly module on an
 image of the current folder. The [Wasmer guide](distribution/wasmer/README.md) gives its limits.
 
 ```sh
-wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/image.png
+wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.15.0 -- /data/image.png
 ```
 
 You can also build with Cargo or download a
@@ -517,7 +534,7 @@ gives a first scan with its result, whole folders, exit codes and the common err
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
 ```
 
 <p align="center">
@@ -706,26 +723,26 @@ cargo build --release --locked -p qrcode-barcode-scanner-cli
 <details>
 <summary><strong>Containers, MCP, skills and other bindings</strong></summary>
 
-The following agent integrations are published: the MCP server 0.4.2, the ClawHub skill 0.2.10 and the OpenClaw bundle 0.2.10, all on the scanner engine **0.14.2**. The Pi package 0.1.2 installs the same server and skill. The engine is `MIT AND Apache-2.0`.
+The following agent integrations are published: the MCP server 0.4.3, the ClawHub skill 0.2.11 and the OpenClaw bundle 0.2.11, all on the scanner engine **0.15.0**. The Pi package 0.1.3 installs the same server and skill. The engine is `MIT AND Apache-2.0 AND ISC`.
 
 | Integration | Published version | Install or configure |
 | --- | --- | --- |
-| [MCP stdio adapter](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.2) | 0.4.2 | [npm installation and client configuration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/mcp) |
-| [ClawHub skill](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | 0.2.10 | `clawhub install qrcode-barcode-scanner --version 0.2.10` |
-| [OpenClaw plugin bundle](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | 0.2.10 | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.10` |
-| [Pi package](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | 0.1.2 | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
+| [MCP stdio adapter](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp/v/0.4.3) | 0.4.3 | [npm installation and client configuration](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/mcp) |
+| [ClawHub skill](https://clawhub.ai/qrcode-ai-com/skills/qrcode-barcode-scanner) | 0.2.11 | `clawhub install qrcode-barcode-scanner --version 0.2.11` |
+| [OpenClaw plugin bundle](https://clawhub.ai/qrcode-ai-com/plugins/qrcode-barcode-scanner) | 0.2.11 | `openclaw plugins install clawhub:@qrcode-ai-com/qrcode-barcode-scanner@0.2.11` |
+| [Pi package](https://www.npmjs.com/package/@qrcode-ai-com/pi-qrcode-barcode-scanner) | 0.1.3 | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 
 - The [Official MCP Registry entry](https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner) points clients to the same npm package.
-- The MCP server 0.4.2 has signed npm provenance and passed fresh installs on Linux x64 with Node 22 and 24 in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703349970). Its `scan_file` reads the project open in the client without a setting, and each answer says when codes may be missing.
-- The [0.4.2 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.2) carries the server and the skill 0.2.10 as files with their checksums.
-- The [MCP Bundle 0.4.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.2) holds the server and its engine as one `.mcpb` file for Claude on macOS and Windows.
+- The MCP server 0.4.3 has signed npm provenance and passed fresh installs on Linux x64 with Node 22 and 24 in its [release run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51966208032). Its `scan_file` reads the project open in the client without a setting, and each answer says when codes may be missing.
+- The [0.4.3 release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.3) carries the server and the skill 0.2.11 as files with their checksums.
+- The [MCP Bundle 0.4.3](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/mcpb-v0.4.3) holds the server and its engine as one `.mcpb` file for Claude on macOS and Windows.
 - The [agent plugin](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin) starts the server with the skill in Claude Code, Codex, Cursor and the other coding agents its README lists.
 - The [distribution guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/README.md) gives the install commands, the tested clients and the earlier versions.
-- The [public GHCR image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) ships `qrscan` 0.14.2, under `MIT AND Apache-2.0`, for Linux AMD64 and ARM64, on a base with no shell and no known vulnerability on the day it was built. Pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.14.2` and follow the [offline container example](distribution/docker/v0.14.2/README.md#run-the-public-image). Anonymous pulls and exact scan checks passed on [both native architectures](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51036877633). The 0.14.0 image stays available, and the 0.13.0 image with an older C library; the 0.12.3, 0.12.2, 0.12.1 and 0.12.0 images stay available under the MIT License, and the 0.11.0 image under the AGPL.
-- For a version-pinned install of the portable skill 0.2.10, use the [GitHub route for Codex](distribution/README.md#install-the-portable-skill-from-git-in-a-codex-project). [OpenCode setup](distribution/README.md#connect-the-published-mcp-adapter-to-opencode) uses the published npm adapter 0.4.2.
+- The [public GHCR image](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) ships `qrscan` 0.15.0, under `MIT AND Apache-2.0 AND ISC`, for Linux AMD64 and ARM64, on a base with no shell and no known vulnerability on the day it was built. Pull `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0` and follow the [offline container example](distribution/docker/v0.15.0/README.md#run-the-public-image). Anonymous pulls and exact scan checks passed on [both native architectures](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51976160835). The 0.14 images stay available, and the 0.13.0 image with an older C library; the 0.12.3, 0.12.2, 0.12.1 and 0.12.0 images stay available under the MIT License, and the 0.11.0 image under the AGPL.
+- For a version-pinned install of the portable skill 0.2.11, use the [GitHub route for Codex](distribution/README.md#install-the-portable-skill-from-git-in-a-codex-project). [OpenCode setup](distribution/README.md#connect-the-published-mcp-adapter-to-opencode) uses the published npm adapter 0.4.3.
 - The [Docker Hub image](https://hub.docker.com/r/thibautmelen/qrcode-ai-scanner) is a historical mirror for 0.10.0. Its pinned digest is in the [historical installation guide](distribution/README.md#docker-run-the-local-cli).
 - The Flutter package [`qr_barcode_scanner`](https://pub.dev/packages/qr_barcode_scanner) is on pub.dev, under the verified publisher `qrcode-ai.com`. An app build uses a signed native library, so it needs no Rust. The [Flutter guide](docs/api/flutter.mdx) says which systems were tested.
-- The Swift package `QRCodeBarcodeScanner` 0.14.2 for iOS and macOS installs with SwiftPM from [its repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift): `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")`. Its `Package.swift` pins the prebuilt xcframework of the release [`swift-v0.14.2`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.14.2) by its checksum. A macOS SwiftPM consumer scanned with it; a scan on an iOS simulator or device is not yet qualified. It is listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). See the [Swift guide](docs/api/mobile.mdx).
+- The Swift package `QRCodeBarcodeScanner` 0.15.0 for iOS and macOS installs with SwiftPM from [its repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift): `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")`. Its `Package.swift` pins the prebuilt xcframework of the release [`swift-v0.15.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/swift-v0.15.0) by its checksum. A macOS SwiftPM consumer scanned with it; a scan on an iOS simulator or device is not yet qualified. It is listed on the [Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift). See the [Swift guide](docs/api/mobile.mdx).
 - The [Android package](bindings/kotlin/README.md) installs from JitPack with one Gradle line: `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")`.
 
 </details>

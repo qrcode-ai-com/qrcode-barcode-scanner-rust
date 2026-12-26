@@ -39,7 +39,7 @@ export const Action = Object.assign(component('Action'), {
 
 export const Icon = new Proxy({}, { get: (_, name) => `icon:${String(name)}` });
 export const Color = new Proxy({}, { get: (_, name) => `color:${String(name)}` });
-export const Keyboard = { Shortcut: { Common: { Copy: { modifiers: ['cmd', 'shift'], key: 'c' } } } };
+export const Keyboard = { Shortcut: { Common: { Copy: { modifiers: ['cmd', 'shift'], key: 'c' }, Refresh: { modifiers: ['cmd'], key: 'r' } } } };
 
 export function getPreferenceValues() {
   return { ...host.preferences };

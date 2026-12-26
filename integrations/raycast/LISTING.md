@@ -10,8 +10,8 @@ owner's steps. Nothing here is submitted.
 
 `scripts/stage-store.py` writes it from a commit of this repository. It takes the files
 the Store ships (`package.json`, `package-lock.json`, `tsconfig.json`, `eslint.config.js`,
-`.prettierrc`, `.gitignore`, `CHANGELOG.md`, `LICENSE`, `src/`, `assets/`, and `metadata/` once
-the screenshots exist), puts [STORE.md](STORE.md) in place of the README, sets the author and
+`.prettierrc`, `.gitignore`, `CHANGELOG.md`, `src/`, `assets/` and the pictures of
+`metadata/`; the license is the one of raycast/extensions, MIT), puts [STORE.md](STORE.md) in place of the README, sets the author and
 drops the `test` script, which needs files that stay here. It refuses any file it does not
 classify, and it checks the result against the Store rules it can check offline.
 
@@ -49,16 +49,16 @@ All of them come from `package.json`; the Store reads them from there.
 
 - Name (folder and URL): `qrcode-barcode-scanner`
 - Title: `QR Code & Barcode Scanner`
-- Description (125 characters):
+- Description (149 characters):
 
   ```text
-  Read every QR code and barcode in an image from Finder or the clipboard, then copy each decoded text or the full scan report.
+  Scan the QR codes and barcodes in an image from Finder or the clipboard with qrscan, a free command from Homebrew, then copy the texts or the report.
   ```
 
 - Categories: `Developer Tools`, `Productivity`
 - Keywords: `qr code`, `barcode`, `scanner`, `ean`, `code 128`, `data matrix`
 - Command: **Scan Image for Codes** (`scan-image`, view), no subtitle
-- Preferences: **qrscan Path** (optional text field), **Scan Profile** (Full, Fast, Frame),
+- Preferences: **qrscan Path** (optional file), **Scan Profile** (Full, Fast, Frame),
   **Time Limit** (Profile Default, No Limit)
 - License: `MIT`. Platforms: `macOS`. Icon: `assets/icon.png`, 512 × 512 PNG.
 - Author: the owner's Raycast username. No `owner` field: raycast/extensions refuses
@@ -77,7 +77,7 @@ The body follows its template. Fill in the screencast, and tick each box only af
 ```markdown
 ## Description
 
-QR Code & Barcode Scanner reads every QR code and barcode in an image on the Mac. Select an image in Finder, or copy an image file, and run **Scan Image for Codes**. Each code is one list item with its text and format; the actions copy or paste the text, copy every text of the image, or copy the full JSON scan report (formats, exact bytes, positions and the quality score). With the Full and Fast profiles, the first code carries a score tag that says how well it scans.
+QR Code & Barcode Scanner scans the QR codes and barcodes in an image on the Mac. Select an image in Finder, or copy an image file, and run **Scan Image for Codes**. Each code is one list item with its text and format; the actions copy or paste the text, copy every text of the image, or copy the full JSON scan report (formats, exact bytes, positions and the quality score). With the Full and Fast profiles, the first code carries a score tag that says how well it scans.
 
 It reads 20 formats in one pass, including QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, EAN-13, UPC-A, Code 128 and GS1 DataBar, and several codes of different formats in one image come back together, with the scan report and the score.
 
@@ -131,13 +131,24 @@ written, the Description is the place.
    |---|---|---|
    | 1. Five codes at once | `market.jpg` | `https://qrcode-ai.com`, QR Code, with the tag **Score 72 · good**, then `CRATE-07`, Data Matrix, `PAID 14.50`, Aztec, `2400612002405`, EAN-13, and `48120612`, Code 128 |
    | 2. The actions | `parcel.jpg`, then ⌘K on the first code | **Copy Text**, **Paste Text**, **Copy All Texts**, **Copy Scan Report**, over `https://qrc-ai.com/76xMa` and `STOCK-4827` |
-   | 3. A code in a picture | `museum.jpg` | `https://qrcode-ai.com/barcode-scanner`, QR Code, with the tag **Score 80 · excellent** |
-   | 4. First use | any image, with **qrscan Path** set to `/nowhere/qrscan` in the preferences | **qrscan is not installed** and the install command. Clear both preferences afterwards |
+   | 3. A Wi-Fi poster | a picture of a guest Wi-Fi poster | `WIFI:T:WPA;S:Palm House;P:sunny-side-up;;`, QR Code, with the tag **Score 88 · excellent** |
+   | 4. A sheet of shelf labels | a picture of it | `https://qrcode-ai.com`, QR Code, with the tag **Score 60 · acceptable**, then the Data Matrix and the six barcodes of the sheet |
+   | 5. A flyer before printing | a proof of the flyer | `https://qrc-ai.com/JnlKm`, QR Code, with the tag **Score 65 · acceptable** |
 
    Window Capture writes 2000 × 1250 PNG files into `integrations/raycast/metadata/`. Commit them
    there in a pull request of this repository, whose CI runs Raycast's own checker on them.
+
+   The five pictures were taken on 26 December 2026 in Raycast, with the scanner 0.15.0. They
+   were taken with the screen capture of macOS on a plain gradient, at the size Window Capture
+   writes: Window Capture asks for the right to record the screen, which was not given. Take them
+   again when the window changes.
 4. **Distribution build.** Run `npm run build` in `integrations/raycast` and open the extension
    in Raycast once more, as the checklist asks.
+
+   Done on 26 December 2026, 18:44 UTC, by an agent on the owner's Mac: the built extension read
+   the eight codes of the shelf labels and the five of the market picture, and **Copy Text** put
+   the text on the clipboard. A picture copied alone, **Paste Text** and the message without
+   `qrscan` were not tried on the screen; the tests of the command cover them.
 5. **Fork and branch.** Fork raycast/extensions on GitHub and clone the fork. Then, from this
    repository:
 

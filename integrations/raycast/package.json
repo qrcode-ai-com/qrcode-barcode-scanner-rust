@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "qrcode-barcode-scanner",
   "title": "QR Code & Barcode Scanner",
-  "description": "Read every QR code and barcode in an image from Finder or the clipboard, then copy each decoded text or the full scan report.",
+  "description": "Scan the QR codes and barcodes in an image from Finder or the clipboard with qrscan, a free command from Homebrew, then copy the texts or the report.",
   "icon": "icon.png",
   "author": "qrcode-ai-com",
   "categories": [
@@ -32,11 +32,10 @@
   "preferences": [
     {
       "name": "qrscanPath",
-      "type": "textfield",
+      "type": "file",
       "required": false,
       "title": "qrscan Path",
-      "description": "The full path of the qrscan program. When empty, the extension looks in /opt/homebrew/bin, /usr/local/bin and ~/.cargo/bin.",
-      "placeholder": "/opt/homebrew/bin/qrscan"
+      "description": "The qrscan program. When empty, the extension looks in /opt/homebrew/bin, /usr/local/bin and ~/.cargo/bin."
     },
     {
       "name": "profile",
@@ -84,12 +83,12 @@
     "dev": "ray develop",
     "lint": "ray lint",
     "fix-lint": "ray lint --fix",
-    "typecheck": "tsc --noEmit",
     "test": "node --test --test-concurrency=1 test/*.test.mjs",
     "publish": "npx @raycast/api@latest publish"
   },
   "dependencies": {
-    "@raycast/api": "2.13.1"
+    "@raycast/api": "2.18.1",
+    "@raycast/utils": "2.3.3"
   },
   "devDependencies": {
     "@raycast/eslint-config": "2.2.0",

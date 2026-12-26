@@ -1,5 +1,5 @@
 {
- "scanner": "qrscan 0.14.2",
+ "scanner": "qrscan 0.15.0",
  "photograph": "scenes/zh-hk/concert.jpg",
  "photograph_sha256": "65af0394bdeb039d2d38481a64b73a8dd8264cbd19ce50d759853e973d3c0a4d",
  "sha256": "476d28ac26ba0186f6d06a72e5f46462783f533fa18088a67fd4d34e83fa670b",

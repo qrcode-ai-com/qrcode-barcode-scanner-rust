@@ -93,7 +93,7 @@ for (const profile of ['fast', 'frame', 'full']) {
   ], profile);
   assert.deepEqual([result.profile, result.engine, result.budgetExhausted], [profile, ENGINE, false], profile);
   assert.equal(result.score === null, profile === 'frame', `${profile}: frame alone gives no score`);
-  const items = named(command.ScanView({ state }), 'List.Item');
+  const items = named(command.ScanView({ state, onRetry: () => {} }), 'List.Item');
   assert.deepEqual(items.map((item) => item.props.title), [QR, CODE128], profile);
   const report = named(items[0], 'Action.CopyToClipboard').find((action) => action.props.title === 'Copy Scan Report');
   assert.deepEqual(JSON.parse(report.props.content), result.report, `${profile}: the copied report is qrscan's`);
