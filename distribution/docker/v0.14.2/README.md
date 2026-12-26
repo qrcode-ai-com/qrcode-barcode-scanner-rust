@@ -87,18 +87,6 @@ docker cp "$container":/usr/share/doc/qrscan/SOURCE.md .
 docker rm "$container"
 ```
 
-### Read a file of the image
-
-Without a shell, create a container that never starts and copy the file out
-of it. This reads the source notice, which names the base and where the
-sources of its packages are:
-
-```sh
-container=$(docker create "$image")
-docker cp "$container":/usr/share/doc/qrscan/SOURCE.md .
-docker rm "$container"
-```
-
 ## Build and verify
 
 Run input preparation without a GitHub token. `inputs.json` pins the published
