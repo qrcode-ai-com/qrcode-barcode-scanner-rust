@@ -194,6 +194,7 @@ SHOW_SAMPLES = (
     "distribution/rpm/LISTING.md", "distribution/snap/snapcraft.yaml", "examples/streamlit/LISTING.md",
     "integrations/adobe-express/LISTING.md",
     "integrations/dify/template/LISTING.md",
+    "integrations/joomla/LISTING.md",
     "integrations/node-red/examples/scan-image.json", "integrations/raycast/LISTING.md",
     "integrations/zapier/LISTING.md",
 )

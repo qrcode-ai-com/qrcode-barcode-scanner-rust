@@ -14,40 +14,53 @@ The values and the steps for a PPA that serves `qrscan` to Ubuntu. Public since 
 | Description | the text below; the page shows plain text and turns addresses into links |
 
 ```text
-qrscan reads every QR code and barcode in an image file and prints a JSON report with the text, the format and the position of each code. It works offline: no account, no upload and no network access.
+QR code and barcode reader for the Ubuntu command line. The command, qrscan, reads the QR codes and barcodes in a picture and gives the text, the format and the position of each one. It works offline: no account, no upload and no network access.
 
-Install it on Ubuntu 24.04 or 26.04, amd64 or arm64:
+1. Install it on Ubuntu 24.04 or 26.04, amd64 or arm64
 sudo add-apt-repository ppa:qrcode-ai-com/qrcode-barcode-scanner
 sudo apt install qrcode-barcode-scanner
 
-Try it on a label that holds a QR code and a Code 128 barcode:
+2. Try it on a sample label with a QR code and a Code 128 barcode
 sudo apt install curl
-curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.15.0/docs/assets/scenes/parcel.jpg
 qrscan label.jpg --plain
 
-It prints:
+It prints one line for each code, the format and then the text:
 qr_code	https://qrc-ai.com/76xMa
 code128	STOCK-4827
 
-It ends with 0 when it found a code, 1 when it found none and 2 when it could not read the image. It reads PNG, JPEG, WebP and GIF files.
+3. Read a folder of pictures
+for f in labels/*.jpg; do echo "== $f"; qrscan "$f" --plain; done
 
-Formats: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family.
+4. Keep the text alone, from the JSON report
+sudo apt install jq
+qrscan label.jpg | jq -r '.detections[].content.text'
 
-The command, step by step:
-https://qrcode-ai.com/en-US/qr-code-scanner/cli
-https://qrcode-ai.com/en-US/barcode-scanner/cli
+5. Check a code before you print it
+if qrscan label.jpg --plain | grep -q 'https://qrc-ai.com/76xMa'; then echo "right code"; else echo "wrong code"; fi
 
-Try the same engine in a browser, without a terminal:
+The command ends with 0 when it found a code, 1 when it found none and 2 when it could not read the image. It reads PNG, JPEG, WebP and GIF files. A code that is covered or too blurred is left out, so compare the list with what you expect.
+
+The 20 formats: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and three kinds of GS1 DataBar.
+
+See the command at work, a short film:
+https://www.youtube.com/watch?v=xjEwnzV0dQE
+
+QR code scanner and barcode scanner in the browser, with nothing to install:
 https://qrcode-ai.com/en-US/qr-code-scanner
 https://qrcode-ai.com/en-US/barcode-scanner
 
-Scan a printed label with a phone, offline, with the free app for iPhone and Android:
+QR code scanner app and barcode scanner app for a printed label, on iPhone and Android:
 https://qrcode-ai.com/en-US/qr-code-scanner/app
 https://qrcode-ai.com/en-US/barcode-scanner/app
 
-Make a code to test with:
+QR code generator and barcode generator, to make a code to test with:
 https://qrcode-ai.com/en-US/qr-code-generator
 https://qrcode-ai.com/en-US/barcode-generator
+
+Guides to the command, step by step, for QR codes and for barcodes:
+https://qrcode-ai.com/en-US/qr-code-scanner/cli
+https://qrcode-ai.com/en-US/barcode-scanner/cli
 
 Made by QR Code AI: https://qrcode-ai.com/en-US
 Source and questions: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust

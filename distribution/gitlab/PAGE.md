@@ -2,7 +2,7 @@
 
 ![QR Code & Barcode Scanner on GitLab: the commands that install and run qrscan, beside a yellow parcel whose QR code and Code 128 barcode are read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-gitlab-light.gif)
 
-Read every QR code and barcode in an image, on your own machine: one open-source engine for the command line, Rust, Node.js, browsers and Python.
+Read the QR codes and barcodes of an image, on your own machine: one open-source engine for the command line, Rust, Node.js, browsers and Python.
 
 - [Source code](https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner), a copy of the [GitHub repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), where issues and releases are.
 - [Container image](https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry) for Linux AMD64 and ARM64.
@@ -16,7 +16,7 @@ docker run --rm --network none --read-only --cap-drop ALL \
   registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/label.jpg
 ```
 
-The picture shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
+The sample picture shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints a JSON report, and its `detections` list has both:
 
 | `symbology` | `content.text` |
 |---|---|
