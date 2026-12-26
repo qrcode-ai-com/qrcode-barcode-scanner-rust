@@ -1,5 +1,5 @@
 {
- "scanner": "qrscan 0.14.2",
+ "scanner": "qrscan 0.15.0",
  "photograph": "scenes/sr/concert.jpg",
  "photograph_sha256": "08fdab7d91ab980c54a2d2b49ec83a24df4e58e051a197b6cdabd92f50690f1e",
  "sha256": "9841a8ba2de49f45b79546d0afbd96da68506e78c5c79c8da87d69cc43534559",
