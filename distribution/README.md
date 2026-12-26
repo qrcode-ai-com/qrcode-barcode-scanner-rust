@@ -456,13 +456,13 @@ extracted helper passed its own test on engine 0.14.0.
 | [GitHub Releases](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.15.0) | 0.15.0 | macOS ARM64/x64, GNU/Linux ARM64/x64, [Windows x64](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-x86_64-pc-windows-msvc.zip), and source |
 | [Homebrew tap](https://github.com/qrcode-ai-com/homebrew-tap) | 0.15.0 | macOS and GNU/Linux on ARM64/x64 |
 | [Scoop bucket](https://github.com/qrcode-ai-com/scoop-bucket) | 0.15.0 | Windows x64 |
-| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2) | 0.14.2-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
+| [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.15.0) | 0.15.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.15.0-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
 | [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.15.0-1 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
 | [openSUSE Build Service](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0-1.1 | openSUSE Tumbleweed, x86_64 |
 | [Ubuntu PPA](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) | 0.15.0-1~ppa1 | Ubuntu 24.04 and 26.04, amd64 and arm64 |
-| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2) | 0.14.2-1.fc44 | Fedora 44, x86_64 and aarch64 |
-| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.2) | 0.14.2 | Linux x86_64 and aarch64, with any C library or none |
+| [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.15.0) | 0.15.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
+| [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.15.0) | 0.15.0 | Linux x86_64 and aarch64, with any C library or none |
 | [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0 | Any machine that runs Wasmer, as a WebAssembly module |
 | [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.15.0 | Linux AMD64 and ARM64 |
 
@@ -482,7 +482,7 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 For direct downloads, follow the [CLI archive and checksum guide](cli/README.md#download-and-verify).
 
 On Debian and Ubuntu, download the `.deb` for your architecture from the
-[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.14.2),
+[Linux package release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.15.0),
 check its SHA-256 and install it with `sudo apt install ./FILE.deb`. The
 [Debian and Ubuntu page](debian/README.md) gives the exact commands.
 
@@ -503,7 +503,7 @@ sudo dnf install qrcode-barcode-scanner
 ```
 
 The [Fedora page](rpm/README.md) also gives the RPM files of the
-[release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2)
+[release](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.15.0)
 and says how to rebuild them.
 
 On Ubuntu 24.04 or 26.04, install it from its [archive on Launchpad](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner):
@@ -523,7 +523,7 @@ sudo zypper install qrcode-barcode-scanner
 The [openSUSE page](obs/README.md) shows a first scan and says what to use on Leap and on ARM.
 
 On any other Linux system, the
-[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.2)
+[AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.15.0)
 is one file that runs `qrscan` with nothing to install. The [AppImage page](appimage/README.md)
 gives the commands, for hosts without FUSE too. The
 [AppImage catalogue](https://appimage.github.io/qrcode-barcode-scanner/) lists it.
@@ -549,16 +549,16 @@ images stay available; see the [0.12.3](docker/v0.12.3/README.md#run-the-public-
 image stays available; see the [0.11 container guide](docker/v0.11/README.md#run-the-public-image). The public
 0.10 GHCR and Docker Hub images and 0.1 agent archives remain available below.
 
-To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.14.2 behind
-`POST /scan` and answers with its report, unchanged. Its image 0.1.9 is public on GHCR for Linux
-AMD64 and ARM64, `MIT AND Apache-2.0`:
-`docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.9`, index
-`sha256:43138f35672c016399a22dcdba1b6ce80a9a7019984658bcf1810b29c3dbbff1`; a request that names
+To scan over HTTP, the [HTTP service](http/README.md) runs the engine's npm package 0.15.0 behind
+`POST /scan` and answers with its report, unchanged. Its image 0.1.10 is public on GHCR for Linux
+AMD64 and ARM64, `MIT AND Apache-2.0 AND ISC`:
+`docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.10`, index
+`sha256:d0c5b2e1a72044c256e87a0095b01ce014374217a1571ab78e7184ea2c957220`; a request that names
 no mode scans with `fast`. Its
-[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51703376227)
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51992655139)
 built the image on both architectures, judged each one fresh, read-only and with no route out, on
 the mixed sample in the three profiles and with no mode, scanned both for known vulnerabilities,
-then pushed the judged images. The images 0.1.8, 0.1.7 and 0.1.6 and the MIT images 0.1.5, 0.1.4, 0.1.3, 0.1.2 and
+then pushed the judged images. The images 0.1.9, 0.1.8, 0.1.7 and 0.1.6 and the MIT images 0.1.5, 0.1.4, 0.1.3, 0.1.2 and
 0.1.1 stay published on the engines they were released with; 0.1.1 scans a request that names no
 mode with `frame`. The [Railway template](https://railway.com/deploy/iefzSa) is
 public; the Render Blueprint and the DigitalOcean routes are prepared, not submitted.
