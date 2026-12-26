@@ -120,11 +120,12 @@ fn concatenated<'a>(input: &'a str, start: usize, parsed: &mut Parsed<'a>) {
         ));
         return;
     }
-    let next_separator = |from: usize| {
+    // the first separator from `from` on, before `limit`: `limit` when there is none
+    let separator_before = |limit: usize, from: usize| {
         bytes
-            .get(from..end)
+            .get(from..limit)
             .and_then(|rest| rest.iter().position(|&byte| byte == GS_BYTE))
-            .map_or(end, |offset| from + offset)
+            .map_or(limit, |offset| from + offset)
     };
     let mut pos = start;
     while pos < end {
@@ -138,7 +139,7 @@ fn concatenated<'a>(input: &'a str, start: usize, parsed: &mut Parsed<'a>) {
         }
         let rest = bytes.get(pos..end).unwrap_or_default();
         let Some(recognised) = recognise(rest) else {
-            let stop = next_separator(pos);
+            let stop = separator_before(end, pos);
             let shown: String = input
                 .get(pos..stop)
                 .unwrap_or_default()
@@ -164,8 +165,8 @@ fn concatenated<'a>(input: &'a str, start: usize, parsed: &mut Parsed<'a>) {
                 .filter(|component| component.is_fixed_length())
                 .map(Component::max_length),
         };
-        let sep_at = next_separator(value_start);
-        let mut value_end = fixed.map_or(sep_at, |len| sep_at.min(value_start + len));
+        let limit = fixed.map_or(end, |len| end.min(value_start + len));
+        let mut value_end = separator_before(limit, value_start);
         while value_end < end && !input.is_char_boundary(value_end) {
             value_end += 1;
         }

@@ -13,6 +13,11 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   of the tag `vX.Y.Z`. Its page gives `gem install qrcode-barcode-scanner`, and
   the first push names the account that owns the gem, as rubygems.org asks.
 
+### Fixed
+
+- **Long GS1 element strings are read in time proportional to their length.** The
+  elements, the issues and their order are those of 0.15.0.
+
 ## 0.15.0 — 2026-12-26
 
 ### Added

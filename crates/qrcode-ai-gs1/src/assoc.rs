@@ -32,7 +32,7 @@
 //! beside a GTIN of another indicator digit are wrong within one symbol whatever the item: they
 //! stay issues.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 
 use super::dict::{Requirement, token_matches};
 use super::element::Element;
@@ -68,13 +68,26 @@ const REQUIRES_GTIN: Requirement = Requirement {
 /// Checks the association rules over the elements of one symbol.
 pub(crate) fn check_associations(elements: &[Element<'_>]) -> Vec<Issue> {
     let mut issues = Vec::new();
-    exclusions(elements, &mut issues);
-    requirements(elements, &mut issues);
-    repeats(elements, &mut issues);
+    let firsts = first_of_each_ai(elements);
+    exclusions(&firsts, &mut issues);
+    requirements(&firsts, &mut issues);
+    repeats(elements, &firsts, &mut issues);
     digital_signature(elements, &mut issues);
     variable_measure(elements, &mut issues);
     made_to_order(elements, &mut issues);
     issues
+}
+
+/// The first element of each AI, in their order. The rules that look at the AIs alone read
+/// these: a second element of an AI breaks no rule that the first does not, and there are never
+/// more of them than AIs in the dictionary.
+fn first_of_each_ai<'a>(elements: &[Element<'a>]) -> Vec<Element<'a>> {
+    let mut seen = BTreeSet::new();
+    elements
+        .iter()
+        .filter(|element| seen.insert(element.ai()))
+        .cloned()
+        .collect()
 }
 
 /// First element other than AI `own` that matches `token`.
@@ -88,11 +101,11 @@ fn find_other<'e, 'a>(
         .find(|element| element.ai() != own && token_matches(token, element.ai()))
 }
 
-fn exclusions(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
+fn exclusions(firsts: &[Element<'_>], issues: &mut Vec<Issue>) {
     let mut reported = BTreeSet::new();
-    for element in elements {
+    for element in firsts {
         for token in element.entry().exclusions() {
-            for other in elements
+            for other in firsts
                 .iter()
                 .filter(|other| other.ai() != element.ai() && token_matches(token, other.ai()))
             {
@@ -109,12 +122,8 @@ fn exclusions(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
     }
 }
 
-fn requirements(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
-    let mut checked = BTreeSet::new();
-    for element in elements {
-        if !checked.insert(element.ai()) {
-            continue;
-        }
+fn requirements(firsts: &[Element<'_>], issues: &mut Vec<Issue>) {
+    for element in firsts {
         let unstated = UNSTATED_REQUIREMENTS
             .iter()
             .filter(|(token, _)| token_matches(token, element.ai()))
@@ -123,7 +132,7 @@ fn requirements(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
             let satisfied = requirement.alternatives().iter().any(|group| {
                 group
                     .iter()
-                    .all(|token| find_other(elements, token, element.ai()).is_some())
+                    .all(|token| find_other(firsts, token, element.ai()).is_some())
             });
             if satisfied {
                 continue;
@@ -152,15 +161,18 @@ fn requirements(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
     }
 }
 
-fn repeats(elements: &[Element<'_>], issues: &mut Vec<Issue>) {
-    let mut reported = BTreeSet::new();
-    let mut rest = elements;
-    while let Some((element, later)) = rest.split_first() {
-        rest = later;
-        let conflict = later
-            .iter()
-            .any(|other| other.ai() == element.ai() && other.value() != element.value());
-        if conflict && reported.insert(element.ai()) {
+fn repeats(elements: &[Element<'_>], firsts: &[Element<'_>], issues: &mut Vec<Issue>) {
+    let values: BTreeMap<&str, &str> = firsts
+        .iter()
+        .map(|element| (element.ai(), element.value()))
+        .collect();
+    let conflicting: BTreeSet<&str> = elements
+        .iter()
+        .filter(|element| values.get(element.ai()) != Some(&element.value()))
+        .map(Element::ai)
+        .collect();
+    for element in firsts {
+        if conflicting.contains(element.ai()) {
             issues.push(Issue::new(
                 IssueCode::RepeatedAiDifferentValues,
                 format!(

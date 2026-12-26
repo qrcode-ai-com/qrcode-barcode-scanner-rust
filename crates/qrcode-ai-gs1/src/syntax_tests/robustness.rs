@@ -5,15 +5,25 @@
 //! AI whose AI and value stand together in the input; and whenever the syntax is clean the
 //! elements must survive their own transmitted rendering unchanged.
 
+use std::time::{Duration, Instant};
+
 use proptest::prelude::*;
 
 use super::generate::{Rng, Samples, ai_value, mutate, random_elements, render};
-use super::{pairs, syntax_codes};
+use super::{codes, pairs, syntax_codes};
 use crate::dict::{entries, lookup};
 use crate::element::Parsed;
+use crate::issue::IssueCode;
 use crate::parse::{check_value, parse_element_strings};
 
 const MUTATED_CASES: usize = 20_000;
+
+/// The length of the long texts, in bytes.
+const LONG: usize = 1_000_000;
+
+/// More time than an unoptimised build on a busy machine takes to read [`LONG`] bytes when each
+/// byte and each element costs a bounded number of steps.
+const LONG_READ: Duration = Duration::from_secs(15);
 
 fn owned_pairs(parsed: &Parsed<'_>) -> Vec<(String, String)> {
     pairs(parsed)
@@ -90,6 +100,34 @@ fn mutated_element_strings_never_panic_and_round_trip() {
     // Mutations break most strings but not all (a changed value can still be valid).
     assert!(valid_after > MUTATED_CASES / 50, "{valid_after}");
     assert!(valid_after < MUTATED_CASES / 2, "{valid_after}");
+}
+
+#[test]
+fn a_long_element_string_is_read_in_time_proportional_to_its_length() {
+    // each kind of element, again and again: its text, whether it is an element of the
+    // dictionary, and the codes of the issues of the whole
+    let kinds = [
+        ("0109520123456788", true, vec![]),
+        ("11261226", true, vec![IssueCode::RequiredAiMissing]),
+        ("10A\u{1d}", true, vec![IssueCode::RequiredAiMissing]),
+        ("3180261226", false, vec![IssueCode::UnknownAi; LONG / 10]),
+        ("ZZZ\u{1d}", false, vec![IssueCode::NoAiForPrefix; LONG / 4]),
+    ];
+    let mut late = Vec::new();
+    for (element, known, expected) in kinds {
+        let count = LONG / element.len();
+        let data = element.repeat(count);
+        assert_eq!(data.len(), LONG, "{element:?}");
+        let start = Instant::now();
+        let parsed = parse_element_strings(&data);
+        let taken = start.elapsed();
+        assert_eq!(parsed.elements.len(), if known { count } else { 0 });
+        assert!(codes(&parsed.issues) == expected, "{element:?}");
+        if taken > LONG_READ {
+            late.push((element, taken));
+        }
+    }
+    assert_eq!(late, [], "each within {LONG_READ:?}");
 }
 
 /// Strings biased towards GS1 syntax: digits, separators, AIs that take any CSET 82 text, a
