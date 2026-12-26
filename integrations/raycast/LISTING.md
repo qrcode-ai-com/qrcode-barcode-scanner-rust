@@ -10,8 +10,8 @@ owner's steps. Nothing here is submitted.
 
 `scripts/stage-store.py` writes it from a commit of this repository. It takes the files
 the Store ships (`package.json`, `package-lock.json`, `tsconfig.json`, `eslint.config.js`,
-`.prettierrc`, `.gitignore`, `CHANGELOG.md`, `LICENSE`, `src/`, `assets/` and the three pictures
-of `metadata/`), puts [STORE.md](STORE.md) in place of the README, sets the author and
+`.prettierrc`, `.gitignore`, `CHANGELOG.md`, `src/`, `assets/` and the pictures of
+`metadata/`; the license is the one of raycast/extensions, MIT), puts [STORE.md](STORE.md) in place of the README, sets the author and
 drops the `test` script, which needs files that stay here. It refuses any file it does not
 classify, and it checks the result against the Store rules it can check offline.
 
@@ -49,16 +49,16 @@ All of them come from `package.json`; the Store reads them from there.
 
 - Name (folder and URL): `qrcode-barcode-scanner`
 - Title: `QR Code & Barcode Scanner`
-- Description (125 characters):
+- Description (151 characters):
 
   ```text
-  Read every QR code and barcode in an image from Finder or the clipboard, then copy each decoded text or the full scan report.
+  Read the QR codes and barcodes in an image from Finder or the clipboard, then copy the texts or the scan report. Needs qrscan, installed with Homebrew.
   ```
 
 - Categories: `Developer Tools`, `Productivity`
 - Keywords: `qr code`, `barcode`, `scanner`, `ean`, `code 128`, `data matrix`
 - Command: **Scan Image for Codes** (`scan-image`, view), no subtitle
-- Preferences: **qrscan Path** (optional text field), **Scan Profile** (Full, Fast, Frame),
+- Preferences: **qrscan Path** (optional file), **Scan Profile** (Full, Fast, Frame),
   **Time Limit** (Profile Default, No Limit)
 - License: `MIT`. Platforms: `macOS`. Icon: `assets/icon.png`, 512 × 512 PNG.
 - Author: the owner's Raycast username. No `owner` field: raycast/extensions refuses

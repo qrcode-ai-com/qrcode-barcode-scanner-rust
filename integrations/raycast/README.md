@@ -104,7 +104,7 @@ An image with no code gives **No QR code or barcode found**. A file that is not 
 
 - **Scan Profile**: Full, the default, searches longest and reads the most damaged codes. Fast stops sooner. Frame only decodes and gives no score.
 - **Time Limit**: each profile has its own limit, 4 seconds for Full, 0.8 for Fast and 0.08 for Frame. When a scan runs out of time, the list says so, because the result is then not final. **No Limit** lets every scan run to its end.
-- **qrscan Path**: the full path of `qrscan`, when it is not in one of the usual places.
+- **qrscan Path**: the `qrscan` program, chosen in a file dialog, when it is not in one of the usual places.
 
 ## What it reads
 

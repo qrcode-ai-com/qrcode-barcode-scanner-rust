@@ -53,15 +53,15 @@ jobs:
           node-version: 24
       - run: npm ci
         working-directory: integrations/raycast
+      - name: Build for distribution, which writes the types of the preferences
+        working-directory: integrations/raycast
+        run: npx ray build --non-interactive --environment dist --output "$RUNNER_TEMP/raycast-build"
       - name: Type check, ESLint and Prettier
         working-directory: integrations/raycast
         run: |
           npm run typecheck
           npx eslint src
           npx prettier --check src package.json
-      - name: Build for distribution
-        working-directory: integrations/raycast
-        run: npx ray build --non-interactive --environment dist --output "$RUNNER_TEMP/raycast-build"
       - name: Install the published qrscan as the README says
         id: qrscan
         run: |

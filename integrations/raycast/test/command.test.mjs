@@ -25,7 +25,7 @@ test('the manifest is a Raycast extension under MIT with one view command', () =
   assert.equal(manifest.title, 'QR Code & Barcode Scanner');
   assert.deepEqual(manifest.platforms, ['macOS']);
   assert.deepEqual(manifest.commands.map((entry) => [entry.name, entry.mode]), [['scan-image', 'view']]);
-  assert.deepEqual(manifest.preferences.map((entry) => [entry.name, entry.type, entry.required]), [['qrscanPath', 'textfield', false], ['profile', 'dropdown', false], ['timeLimit', 'dropdown', false]]);
+  assert.deepEqual(manifest.preferences.map((entry) => [entry.name, entry.type, entry.required]), [['qrscanPath', 'file', false], ['profile', 'dropdown', false], ['timeLimit', 'dropdown', false]]);
   assert.deepEqual(manifest.preferences[1].data.map((entry) => entry.value), ['full', 'fast', 'frame']);
   assert.equal(manifest.preferences[1].default, 'full');
   assert.deepEqual(manifest.preferences[2].data.map((entry) => entry.value), ['profile', 'none']);

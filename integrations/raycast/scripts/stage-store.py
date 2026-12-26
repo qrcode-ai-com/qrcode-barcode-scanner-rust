@@ -63,10 +63,11 @@ PACKAGE = "integrations/raycast"
 SCHEMA_URL = "https://www.raycast.com/schemas/extension.json"
 # Shipped as they are, plus everything under these folders.
 SHIPPED_FILES = ("package.json", "package-lock.json", "tsconfig.json", "eslint.config.js", ".prettierrc",
-                 ".gitignore", "CHANGELOG.md", "LICENSE")
+                 ".gitignore", "CHANGELOG.md")
 SHIPPED_FOLDERS = ("src/", "assets/", "metadata/", "media/")
 # Kept in this repository only.
-ENGINE_ONLY_FILES = ("README.md", "LISTING.md", "STORE.md")
+# raycast/extensions is MIT as a whole and asks for no license file in a folder.
+ENGINE_ONLY_FILES = ("README.md", "LISTING.md", "STORE.md", "LICENSE")
 ENGINE_ONLY_FOLDERS = ("test/", "scripts/")
 CATEGORIES = {"Applications", "Communication", "Data", "Documentation", "Design Tools", "Developer Tools",
               "Finance", "Fun", "Media", "News", "Productivity", "Security", "System", "Web", "Other"}
