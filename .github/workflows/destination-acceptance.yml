@@ -1223,7 +1223,7 @@ jobs:
       TARGET: x86_64-unknown-linux-gnu
       PACKAGE: qrcode-ai-com/qrcode-barcode-scanner
       # The package's own version: it moves with the mirror's tag, not with the engine release.
-      PACKAGIST_VERSION: 0.14.2
+      PACKAGIST_VERSION: 0.15.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

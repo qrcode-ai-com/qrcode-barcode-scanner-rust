@@ -63,7 +63,7 @@ one process.
 | Language | Package | Version | Works with |
 | --- | --- | --- | --- |
 | Go | [`github.com/qrcode-ai-com/qrcode-barcode-scanner-go`](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go@v0.15.0) | 0.15.0 | `qrscan` 0.13.0 and every later 0.x release |
-| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.14.2) | 0.14.2 | `qrscan` 0.13.0 and every later 0.x release |
+| PHP | [`qrcode-ai-com/qrcode-barcode-scanner`](https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner#v0.15.0) | 0.15.0 | `qrscan` 0.13.0 and every later 0.x release |
 
 ```sh
 go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest
