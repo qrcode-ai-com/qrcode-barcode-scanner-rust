@@ -18,7 +18,7 @@ cargo install qrcode-barcode-scanner-cli --locked
 Without Rust, use Homebrew on macOS and Linux, or Scoop on Windows:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 ```
 
 ```powershell
@@ -31,21 +31,23 @@ scoop install qrcode-ai/qrcode-barcode-scanner
 ```sh
 curl -fsSL -o label.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
-qrscan label.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan label.jpg --plain
 ```
 
 The picture shows a parcel. Its label holds a QR code and a Code 128 barcode, and both come out:
 
 ```text
-["qr_code","https://qrc-ai.com/76xMa"]
-["code128","STOCK-4827"]
+qr_code	https://qrc-ai.com/76xMa
+code128	STOCK-4827
 ```
 
-[`jq`](https://jqlang.org/download/) is a separate program that picks two fields of the report. Without it, `qrscan --pretty label.jpg`
-prints each code for a person to read, and `qrscan label.jpg` prints the whole report. The image can be a PNG, JPEG, WebP or GIF file.
+Each line holds the format of a code, a tab and its text. `qrscan label.jpg --pretty` prints more about each code for a person
+to read, and `qrscan label.jpg` prints the whole report as JSON. The image can be a PNG, JPEG, WebP or GIF file.
 
-A stranger may have written the text of a code, and it can hold sequences that change your terminal. `jq -a` shows them
-escaped, and accents too, as `\u00e9`. `qrscan --pretty` escapes them and shows accents as they are. Keep `jq -r`, which prints the text as it is, for a file or another program.
+A stranger may have written the text of a code, and it can hold sequences that change your terminal. `--plain`
+and `--pretty` escape them and show accents as they are. [`jq`](https://jqlang.org/download/) is a separate program that reads the JSON
+report: `jq -a` escapes these sequences, and accents too, as `\u00e9`. Keep `jq -r`, which prints the text as it is, for a file or
+another program.
 
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
@@ -89,19 +91,19 @@ How do I read every QR code and barcode in a folder of images from the command l
 
 ## One line for each code
 
-From version 0.15.0, `--plain` prints the format and the text of each code, without another program:
+From version 0.15.0, `--plain` prints the format and the text of each code, without another program. A tab
+separates the two, so `cut` can keep the texts alone:
 
 ```sh
-qrscan label.jpg --plain
+qrscan label.jpg --plain | cut -f 2
 ```
 
 ```text
-qr_code	https://qrc-ai.com/76xMa
-code128	STOCK-4827
+https://qrc-ai.com/76xMa
+STOCK-4827
 ```
 
-A tab separates the two, so `qrscan label.jpg --plain | cut -f 2` gives the texts alone. When there is no code,
-nothing goes to stdout, and `no code found` goes to stderr.
+When there is no code, nothing goes to stdout, and `no code found` goes to stderr.
 
 A code stays on its line whatever its text holds. A line break is shown as `\n`, a tab as `\t`, a terminal sequence as
 `\u{1b}` and a backslash as `\\`. The JSON report holds the exact text and its bytes.
@@ -119,18 +121,19 @@ A code stays on its line whatever its text holds. A line break is shown as `\n`,
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 ```text
-["qr_code","https://qrcode-ai.com"]
-["data_matrix","CRATE-07"]
-["aztec","PAID 14.50"]
-["ean13","2400612002405"]
-["code128","48120612"]
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
-The five formats need no option: one scan looks for all of them.
+The five formats need no option: one scan looks for all of them. `--budget-ms 0` removes the time limit, so a slow
+computer finds all five too.
 
 ## When the picture holds no code
 
@@ -138,7 +141,8 @@ The five formats need no option: one scan looks for all of them.
   <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg?v=3f8d2d4cf293" alt="A flat white and a croissant on a sunny cafe table, with no code in the picture" width="440">
 </p>
 
-This picture has nothing to read. `qrscan` still prints a report, with an empty list, and exits with `1`:
+This picture has nothing to read. `qrscan` still prints a report, with an empty list, and exits with `1`. Here `jq`
+keeps two facts of it:
 
 ```sh
 curl -fsSL -o coffee.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg
