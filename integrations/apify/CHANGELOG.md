@@ -2,6 +2,8 @@
 
 ## 0.1
 
+- Scanner engine 0.15.0. A picture with several QR codes gives more of them, so a row can hold more codes than before, and fewer barcodes that are not there. A PDF, a HEIC photo or a web page behind an image address is named in `error`. `versions.pipeline` in the report is now 6.
+
 - Scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 
 - The engine moves from 0.14.0 to 0.14.1. The readings and the shape of the rows do not change.

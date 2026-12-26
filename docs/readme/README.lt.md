@@ -43,20 +43,20 @@
 Šios slyvų ir medaus siuntos etiketėje yra vienas QR kodas ir vienas brūkšninis kodas. macOS arba Linux sistemoje įdiekite `qrscan` naudodami Homebrew ([Windows ir kitos sistemos](#komandų-eilutė)), tada nuskaitykite vaizdą:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/lt/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Vienas nuskaitymas grąžina abu kodus: QR kodo nuorodą ir brūkšninio kodo prekės kodą.
 
 ```text
-["qr_code","https://qrcode-ai.com/lt-LT"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/lt-LT
+code128	STOCK-4827
 ```
 
-Čia [`jq`](https://jqlang.org) iš ataskaitos išrenka du laukus. Be jo `qrscan parcel.jpg` išveda visą ataskaitą JSON formatu su kiekvieno kodo vieta vaizde, o `qrscan parcel.jpg --pretty` parodo lengvai skaitomą santrauką.
+Čia `--plain` kiekvienam kodui išveda po vieną eilutę su jo formatu ir tekstu. Be `--plain` komanda `qrscan parcel.jpg` išveda visą ataskaitą JSON formatu su kiekvieno kodo vieta vaizde, o `qrscan parcel.jpg --pretty` parodo lengvai skaitomą santrauką.
 
 Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/lt/) nuskaito jūsų vaizdus tiesiai naršyklėje tuo pačiu varikliu.
 
@@ -92,14 +92,14 @@ Kad patys nuskaitytumėte turgaus vaizdą, panaikinkite laiko ribą su `--budget
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/lt/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Aštuoni [pavyzdiniai vaizdai](../assets/scenes/README.md) ir tikslus kiekvieno kodo tekstas yra saugykloje (anglų kalba).
 
 ## Diegimas
 
-Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.14.2. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
+Visi paketai naudoja tą patį variklį, o ataskaita visur sudaryta vienodai. Paskelbta versija yra 0.15.0. Paketų puslapiai ir plėtinių parduotuvės daugiausia yra anglų kalba.
 
 ### Komandų eilutė
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Diegimas |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, Kotlin kalba<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS ir macOS, Swift kalba<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# ir .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

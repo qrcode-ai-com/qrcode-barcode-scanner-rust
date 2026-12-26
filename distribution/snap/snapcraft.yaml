@@ -1,10 +1,10 @@
-# Snap Store recipe for qrscan 0.14.2. It repacks the published Linux release archives of tag
-# v0.14.2 without rebuilding them: each archive and its qrscan executable are checked against the
+# Snap Store recipe for qrscan 0.15.0. It repacks the published Linux release archives of tag
+# v0.15.0 without rebuilding them: each archive and its qrscan executable are checked against the
 # SHA-256 of the release manifest before anything is installed. Build it from this folder with
 # `snapcraft pack` on Ubuntu 24.04, or `snapcraft remote-build`; see README.md.
 name: qrcode-barcode-scanner
 title: QR Code & Barcode Scanner
-version: '0.14.2'
+version: '0.15.0'
 summary: Offline QR code and barcode scanner for the command line
 description: |
   qrscan reads every QR code and barcode in an image file and prints a JSON report. It works
@@ -33,7 +33,7 @@ description: |
   image from there into your home folder first. For /media and /mnt, run
   `sudo snap connect qrcode-barcode-scanner:removable-media`.
 
-  The 0.14.2 program is licensed MIT AND Apache-2.0. Its license texts, NOTICE, third-party
+  The 0.15.0 program is licensed MIT AND Apache-2.0 AND ISC. Its license texts, NOTICE, third-party
   notices and source reference are in $SNAP/usr/share/doc/qrcode-barcode-scanner.
 
   The command, step by step:
@@ -58,7 +58,7 @@ description: |
 
   Made by QR Code AI: https://qrcode-ai.com/en-US
 icon: icon.png
-license: MIT AND Apache-2.0
+license: MIT AND Apache-2.0 AND ISC
 website: https://qrcode-ai.com/en-US/qr-code-scanner/cli
 source-code: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
 issues: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues
@@ -86,24 +86,24 @@ parts:
       - curl
     override-pull: |
       set -eu
-      base=https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2
+      base=https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0
       case "$CRAFT_ARCH_BUILD_FOR" in
         amd64)
           triple=x86_64-unknown-linux-gnu
-          archive_sha256=e05d791f4671bc94793cb7549f4b985d2baede57fd6adcb6e2c6141212de6dc6
-          executable_sha256=3812e0bd9c9cbee17a46464b81b412816895b25d9be215740d5416b865314ef9
+          archive_sha256=f9d4b6c0bdf707cf36b7949f1c410238a5fdf03ba9be90752a130a0bee1dc692
+          executable_sha256=efab1d597e55c2eda3c3250d48751ab22df3b55c8178d9f75f960af0b0953f73
           ;;
         arm64)
           triple=aarch64-unknown-linux-gnu
-          archive_sha256=9a8b93732e1ec3f401e4db0ff61c61b7146e8d80d2c46eeafd524372f7673fd7
-          executable_sha256=d286738b5baf87a0410624966cc93699310801661502d242a0f54f18644858f4
+          archive_sha256=eb2b2fb096125c97ac1aca24c8bd7321d458388e121c6d8d23171ab2014be968
+          executable_sha256=d1f9ce3e520b9776f2845d4989f4f1c8bfb63f2520b6395ad7338531a75eca80
           ;;
         *)
-          echo "qrscan 0.14.2 has no release archive for $CRAFT_ARCH_BUILD_FOR" >&2
+          echo "qrscan 0.15.0 has no release archive for $CRAFT_ARCH_BUILD_FOR" >&2
           exit 1
           ;;
       esac
-      archive="qrcode-barcode-scanner-cli-0.14.2-$triple"
+      archive="qrcode-barcode-scanner-cli-0.15.0-$triple"
       curl --fail --silent --show-error --location --proto '=https' --tlsv1.2 \
         --retry 3 --output "$archive.tar.gz" "$base/$archive.tar.gz"
       echo "$archive_sha256  $archive.tar.gz" | sha256sum --check --strict -

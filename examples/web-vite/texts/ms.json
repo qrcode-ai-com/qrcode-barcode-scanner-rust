@@ -243,7 +243,7 @@
       },
       {
         "question": "Bolehkah saya menggunakan pengimbas dalam produk komersial?",
-        "answer": "Boleh. Pengimbas ini sumber terbuka. Pakej npm pada halaman ini menggunakan lesen MIT dan Apache-2.0, dan kedua-duanya membenarkan penggunaan komersial selagi anda mengekalkan teks lesennya."
+        "answer": "Boleh. Pengimbas ini sumber terbuka. Pakej npm pada halaman ini menggunakan lesen MIT, Apache-2.0 dan ISC, dan ketiga-tiganya membenarkan penggunaan komersial selagi anda mengekalkan teks lesennya."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Nama, versi dan SHA-256 diambil daripada pakej yang dipasang. Versi enjin diberikan oleh modul yang berjalan pada halaman ini."
   },
   "footer": {
-    "license": "Enjin pengimbas, iaitu pakej npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, menggunakan lesen MIT dan Apache-2.0. [Lesen MIT](license_mit), [Lesen Apache 2.0](license_apache) dan [notis GS1](license_notice) disertakan bersama halaman ini dalam bahasa Inggeris.",
+    "license": "Enjin pengimbas, iaitu pakej npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, menggunakan lesen MIT, Apache-2.0 dan ISC. [Lesen MIT](license_mit), [Lesen Apache 2.0](license_apache) dan [notis GS1](license_notice) disertakan bersama halaman ini dalam bahasa Inggeris.",
     "makers": "QR Code & Barcode Scanner ialah projek sumber terbuka yang dibina untuk [QR Code AI](home) oleh Thibaut Mélen dan Nicolas Cella, SuperNovae Studio.",
     "marks": "Nama bahasa pengaturcaraan dan produk ialah milik pemiliknya dan tidak bermaksud mereka menyokong halaman ini.",
     "languages": "Halaman ini dalam bahasa lain"

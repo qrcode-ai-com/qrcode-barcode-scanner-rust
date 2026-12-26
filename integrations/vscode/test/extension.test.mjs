@@ -62,7 +62,7 @@ test('the manifest declares the command, its menus on the six image types and th
   assert.equal(manifest.main, './dist/extension.js');
   assert.equal(manifest.engines.vscode, '^1.74.0');
   assert.deepEqual(manifest.activationEvents, []);
-  assert.equal(manifest.license, 'MIT AND Apache-2.0');
+  assert.equal(manifest.license, 'MIT AND Apache-2.0 AND ISC');
   assert.equal(manifest.icon, 'images/icon.png');
   assert.equal(manifest.browser, undefined, 'no web extension entry until a web host has run it');
   assert.deepEqual(manifest.contributes.commands, [{ command: COMMAND, title: 'Scan QR codes and barcodes', category: 'QR Code & Barcode Scanner' }]);
@@ -110,7 +110,7 @@ for (const profile of ['fast', 'frame', 'full']) {
     const lines = channel().lines.filter((line) => line !== '');
     assert.equal(lines.length, 5, lines.join('\n'));
     assert.equal(lines[0], '2 codes found in mixed.png');
-    assert.equal(lines.at(-1), `  Profile ${profile} · budget none · scanner 0.14.2`);
+    assert.equal(lines.at(-1), `  Profile ${profile} · budget none · scanner 0.15.0`);
     assert.ok(lines.some((line) => /^ {2}\d\. QR Code: https:\/\/qrc-ai\.com\/76xMa$/.test(line)));
     assert.ok(lines.some((line) => /^ {2}\d\. Code 128: STOCK-4827$/.test(line)));
     assert.equal(lines.includes('  Scan quality score: not measured by the frame profile.'), profile === 'frame');
@@ -205,7 +205,7 @@ test('an image without a code says so, and opens no quick pick', async () => {
   assert.deepEqual(outcome.results[0].result.report.detections, []);
   assert.deepEqual(state.messages, [{ level: 'info', text: 'No QR code or barcode found in white.png (profile full).', items: ['Copy the engine report as JSON'] }]);
   assert.deepEqual(channel().lines.filter((line) => line !== ''),
-    ['No QR code or barcode found in white.png', '  Profile full · budget profile default · scanner 0.14.2']);
+    ['No QR code or barcode found in white.png', '  Profile full · budget profile default · scanner 0.15.0']);
   assert.deepEqual(state.picks, []);
   assert.equal(state.clipboard, null, 'nothing is copied unless it is asked');
 });

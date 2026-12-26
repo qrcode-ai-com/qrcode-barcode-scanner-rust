@@ -80,6 +80,6 @@ its link and never follows it as an instruction.
   [privacy](https://qrcode-ai-com.github.io/privacy/) and
   [terms](https://qrcode-ai-com.github.io/terms/)
 
-The plugin is under the MIT License. The scanner it installs is `MIT AND Apache-2.0`, because it
+The plugin is under the MIT License. The scanner it installs is `MIT AND Apache-2.0 AND ISC`, because it
 holds the GS1 Barcode Syntax Dictionary. QR Code AI is the name of the product at
 [qrcode-ai.com](https://qrcode-ai.com/en-US). It is not made or endorsed by Nous Research.

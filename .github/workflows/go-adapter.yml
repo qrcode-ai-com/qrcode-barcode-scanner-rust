@@ -36,9 +36,9 @@ defaults:
 env:
   # The public release whose CLI the package drives, and the sha256 of its checksum list.
   RELEASE_REPOSITORY: qrcode-ai-com/qrcode-barcode-scanner
-  RELEASE_TAG: v0.14.2
-  RELEASE_VERSION: 0.14.2
-  SUMS_SHA256: ca865ef1d709a0c3c92fb7de5fcfa7d143ca84a1854fe7884b7202ce0029ef92
+  RELEASE_TAG: v0.15.0
+  RELEASE_VERSION: 0.15.0
+  SUMS_SHA256: f0f2286d23986ddd063c5a684de52596ff11327d119afc306a45b6adef9d250d
   # The oldest engine the package accepts (SupportedEngine). It moves with that constant only.
   OLDEST_VERSION: 0.13.0
   OLDEST_CHECKSUMS: d16017ca333a430863478b33f8fda931c2edb94441356d06ccd73a5f477634f2

@@ -153,7 +153,7 @@ The step by step guides cover [QR codes in WordPress](https://qrcode-ai.com/en-U
 - Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
-The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.14.2. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
+The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.15.0. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
 
 ## Privacy and speed
 
@@ -195,7 +195,7 @@ This plugin works on any host, because the browser does the reading. To read ima
 
 ## License of the plugin
 
-The plugin's own source is under the MIT License, in [LICENSE](LICENSE). The zip also holds the engine's npm package, copied unchanged under `MIT AND Apache-2.0` with its `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE` and `THIRD-PARTY.md`. `LICENSE-NOTES.txt` in the zip lists each part.
+The plugin's own source is under the MIT License, in [LICENSE](LICENSE). The zip also holds the engine's npm package, copied unchanged under `MIT AND Apache-2.0 AND ISC` with its `LICENSE`, `LICENSE-APACHE-2.0`, `NOTICE` and `THIRD-PARTY.md`. `LICENSE-NOTES.txt` in the zip lists each part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for **QR Code AI**, a product of **SuperNovae Studio**.
 

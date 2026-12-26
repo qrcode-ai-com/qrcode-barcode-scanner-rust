@@ -43,20 +43,20 @@ Scan QR-kode og stregkode på din egen computer eller i dit eget program med den
 Etiketten på denne pakke med bær har én QR-kode og én stregkode. Installer `qrscan` med Homebrew på macOS eller Linux ([Windows og andre systemer](#kommandolinjen)), og læs så billedet:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/da/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Én scanning giver begge koder: linket fra QR-koden og varenummeret fra stregkoden.
 
 ```text
-["qr_code","https://qrcode-ai.com/da-DK"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/da-DK
+code128	STOCK-4827
 ```
 
-Her henter [`jq`](https://jqlang.org) to felter ud af rapporten. Uden den skriver `qrscan parcel.jpg` hele rapporten som JSON med hver kodes placering på billedet, og `qrscan parcel.jpg --pretty` viser et letlæseligt overblik.
+Her skriver `--plain` én linje for hver kode med format og tekst. Uden `--plain` skriver `qrscan parcel.jpg` hele rapporten som JSON med hver kodes placering på billedet, og `qrscan parcel.jpg --pretty` viser et letlæseligt overblik.
 
 Vil du prøve uden at installere noget? Denne [demoside](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/da/) læser dine billeder direkte i browseren med den samme motor.
 
@@ -92,14 +92,14 @@ Vil du selv læse billedet fra markedet, så fjern tidsgrænsen med `--budget-ms
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/da/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 De otte [eksempelbilleder](../assets/scenes/README.md) og den nøjagtige tekst i hver kode ligger i kodearkivet (på engelsk).
 
 ## Installation
 
-Alle pakker bruger den samme motor, og rapporten er bygget ens op overalt. Den udgivne version er 0.14.2. Pakkernes sider og butikkerne med udvidelser er for det meste på engelsk.
+Alle pakker bruger den samme motor, og rapporten er bygget ens op overalt. Den udgivne version er 0.15.0. Pakkernes sider og butikkerne med udvidelser er for det meste på engelsk.
 
 ### Kommandolinjen
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Installation |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android i Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android i Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS og macOS i Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# og .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

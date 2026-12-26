@@ -1,8 +1,9 @@
 # Third-party source notices
 
-First-party scanner source is licensed under MIT. Two isolated parts of its rxing
-adapter derive from rxing 0.9.3 (`rxing-core/rxing`), a Rust port of ZXing, and
-retain their original Apache-2.0 copyright and license notices. The Apache
+First-party scanner source is licensed under MIT. Three isolated parts of its rxing
+adapter derive from rxing (`rxing-core/rxing`), a Rust port of ZXing, two of
+them from version 0.9.3 and the third from its fork at 0.10.1, and retain
+their original Apache-2.0 copyright and license notices. The Apache
 license is included as `LICENSE-APACHE-2.0`. The search for QR Code grids
 derives from rqrr, a Rust port of quirc, and retains their MIT and ISC notices
 ([QR Code grid search](#qr-code-grid-search)). The GS1 validator uses Apache-2.0
@@ -40,7 +41,7 @@ remove the acceptance guards merely to improve recall.
 
 `src/engine/multi_reader.rs` derives from `src/multi/generic_multiple_barcode_reader.rs`
 and `src/multi_use_multi_format_reader.rs`. It keeps the upstream recursion
-around each symbol found, with five local modifications documented at the top
+around each symbol found, with nine local modifications documented at the top
 of the file:
 
 1. one fixed reader dispatch order, so a restricted pass reads, and crops,
@@ -53,7 +54,12 @@ of the file:
    a symbol from another crop's rows;
 5. duplicates decided by kind of symbol and by pixels, not by point count:
    two equal linear reads are one only when the image proves them the same
-   physical symbol, so equal printed copies are no longer collapsed.
+   physical symbol, so equal printed copies are no longer collapsed;
+6. the walk can end at the first read its caller accepts;
+7. a region whose pixels all have one value is not read;
+8. the scan can end the walk between two regions: once it is cancelled, or
+   past its deadline once a fixed number of pixels is read;
+9. a reader that panics loses its own read, and no other one's.
 
 Remove this local copy when an upstream release preserves equal linear copies
 and stable reads through the scanner's adapter and its occurrence tests.
@@ -119,6 +125,23 @@ PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
 TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
 PERFORMANCE OF THIS SOFTWARE.
 ```
+
+## Linear row loop
+
+`src/engine/linear_rows.rs` derives from the row loop of
+`src/oned/one_d_reader.rs` and from the quarter turn that rxing's derive
+macro adds to it (`rxing-one-d-proc-derive`), as published in
+`qrcode-ai-rxing` 0.10.1. The readers of each row stay the dependency's.
+Two local modifications are documented at the top of the file:
+
+1. a read the caller refuses does not end the loop, up to a count of them:
+   the same row is read again without that format, then the next rows are,
+   so a false read does not hide the symbol another row reads;
+2. a Codabar or a Telepen read says where its bars start and end on the row,
+   which upstream counts from the row's first light pixel.
+
+Remove this local copy when an upstream release takes the caller's word on
+each row's read and measures those two symbologies.
 
 ## GS1 Barcode Syntax Dictionary
 

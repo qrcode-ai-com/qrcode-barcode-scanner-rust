@@ -25,7 +25,7 @@ import {
 const HERE = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const ROOT = resolve(HERE, '..', '..');
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const WASM_SHA256 = 'b1cac1d54aaa8073a7cb7e69da4ac041a0bacf6602b7df95d45488451fe046a3';
+const WASM_SHA256 = '6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d';
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const scratch = (name) => mkdtempSync(join(tmpdir(), `qrscan-canva-${name}-`));
@@ -177,7 +177,7 @@ test('the printed report rounds measurements to one decimal and keeps decoded va
     }],
     score: null,
     trace: { stages: [{ stage: 'deep', ms: 620.8000000000001 }], total_ms: 5793.5, budget_exhausted: false },
-    versions: { scanner: '0.14.1', pipeline: 5 },
+    versions: { scanner: '0.15.0', pipeline: 6 },
   };
   assert.deepEqual(JSON.parse(reportText(report)), {
     detections: [{
@@ -187,7 +187,7 @@ test('the printed report rounds measurements to one decimal and keeps decoded va
     }],
     score: null,
     trace: { stages: [{ stage: 'deep', ms: 620.8 }], total_ms: 5793.5, budget_exhausted: false },
-    versions: { scanner: '0.14.1', pipeline: 5 },
+    versions: { scanner: '0.15.0', pipeline: 6 },
   });
   assert.equal(report.trace.stages[0].ms, 620.8000000000001, 'the scan report itself is not changed');
 });
@@ -198,7 +198,7 @@ test('the controller listens to image selections and reads the fixture in fast, 
   assert.deepEqual(host.calls.registered, ['image'], 'one registration, scope image');
   assert.equal(await scanner.loaded, true);
   assert.equal(scanner.getState().phase, 'ready');
-  assert.equal(scanner.getState().engineVersion, '0.14.1');
+  assert.equal(scanner.getState().engineVersion, '0.15.0');
   await scanner.scan('full');
   assert.deepEqual(scanner.getState().error, { kind: 'no-selection' }, 'nothing selected yet');
   host.select(['img-1']);
@@ -447,9 +447,9 @@ test('dist/app.js is one file under 5 MB with the engine inside and nothing load
   assert.ok(code.length <= 5_000_000, `${code.length} bytes`);
   const { version } = JSON.parse(readFileSync(join(HERE, 'package.json'), 'utf8'));
   assert.ok(code.startsWith(`/*! QR Barcode Scanner for Canva ${version}, by QR Code AI.`));
-  assert.match(code, /the scanner engine 0\.14\.1 \(MIT AND\n \* Apache-2\.0, with its GS1 NOTICE\)/, 'the banner names the engine licenses');
-  assert.match(code, /QR Code & Barcode Scanner engine 0\.14\.1/, 'the engine license banner is kept');
-  assert.match(code, /License of this part: MIT AND Apache-2\.0;/, 'the engine banner names its licenses');
+  assert.match(code, /the scanner engine 0\.15\.0 \(MIT AND\n \* Apache-2\.0 AND ISC, with its GS1 NOTICE\)/, 'the banner names the engine licenses');
+  assert.match(code, /QR Code & Barcode Scanner engine 0\.15\.0/, 'the engine license banner is kept');
+  assert.match(code, /License of this part: MIT AND Apache-2\.0 AND ISC;/, 'the engine banner names its licenses');
   // Code built from text, a worker or a module loaded from elsewhere would break under Canva's
   // policy: these strings must not appear in the bundle.
   for (const needle of ['import.meta', '_bg.wasm', 'new Worker', 'importScripts', 'eval(']) {
@@ -479,7 +479,7 @@ test('dist/app.js ends with the license text of every package it holds', () => {
   for (const item of receipt.bundled) {
     assert.ok(footer.includes(`${item.name} ${item.version} (${item.license})`), item.name);
   }
-  assert.ok(footer.includes('==== @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.14.1 (MIT AND Apache-2.0)'), 'the engine is MIT AND Apache-2.0');
+  assert.ok(footer.includes('==== @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.15.0 (MIT AND Apache-2.0 AND ISC)'), 'the engine is MIT AND Apache-2.0 AND ISC');
   assert.ok(footer.includes('GS1 Barcode Syntax Dictionary'), 'the engine NOTICE is kept');
   assert.equal(footer.includes('GNU AFFERO GENERAL PUBLIC LICENSE'), false, 'no AGPL part');
   for (const phrase of ['Copyright (c) 2026 SuperNovae Studio', 'Apache License', 'Canva Pty Ltd',

@@ -43,20 +43,20 @@ Hierdie QR-kode-skandeerder is oopbron, lees ook strepieskodes en werk op jou ei
 Die etiket op hierdie pakkie nartjies het een QR-kode en een strepieskode. Installeer `qrscan` met Homebrew op macOS of Linux ([Windows en ander stelsels](#opdragreël)), en lees dan die prent:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/af/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Een skandering gee albei kodes: die skakel uit die QR-kode en die artikelkode uit die strepieskode.
 
 ```text
-["qr_code","https://qrcode-ai.com/af-ZA"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/af-ZA
+code128	STOCK-4827
 ```
 
-Hier kies [`jq`](https://jqlang.org) twee velde uit die verslag. Daarsonder skryf `qrscan parcel.jpg` die hele verslag as JSON, met die plek van elke kode op die prent, en `qrscan parcel.jpg --pretty` wys 'n opsomming wat maklik lees.
+Hier skryf `--plain` een reël vir elke kode, met die formaat en teks. Daarsonder skryf `qrscan parcel.jpg` die hele verslag as JSON, met die plek van elke kode op die prent, en `qrscan parcel.jpg --pretty` wys 'n opsomming wat maklik lees.
 
 Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/af/) lees jou beelde reg in die blaaier, met dieselfde enjin.
 
@@ -92,14 +92,14 @@ Om die markprent self te lees, verwyder die tydgrens met `--budget-ms 0`:
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/af/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Die agt [voorbeeldprente](../assets/scenes/README.md) en die presiese teks van elke kode is in die bewaarplek (in Engels).
 
 ## Installering
 
-Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.14.2. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
+Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.15.0. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
 
 ### Opdragreël
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Installering |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS en macOS, in Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# en .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

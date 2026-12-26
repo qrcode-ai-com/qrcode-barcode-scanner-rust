@@ -15,7 +15,7 @@
   "hide": "Vollständigen Bericht ausblenden",
   "tools": "Öffnet qrcode-ai.com im Browser.",
   "about": "QR Code AI verarbeitet die Bilder lokal in diesem Bedienfeld.",
-  "source": "Quelloffen · MIT AND Apache-2.0",
+  "source": "Quelloffen · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Öffnen Sie zuerst ein Dokument.",
   "noSelection": "Treffen Sie eine Auswahl oder scannen Sie das gesamte Dokument.",
   "unsupported": "Format nicht unterstützt ({detail}). Wählen Sie PNG, JPEG, WebP oder GIF.",

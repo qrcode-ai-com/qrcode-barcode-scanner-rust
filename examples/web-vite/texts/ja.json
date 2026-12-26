@@ -243,7 +243,7 @@
       },
       {
         "question": "スキャナーを商用製品に使えますか？",
-        "answer": "はい。スキャナーはオープンソースです。このページのnpmパッケージはMITとApache-2.0の両ライセンスで提供され、どちらも表示を残せば商用利用できます。"
+        "answer": "はい。スキャナーはオープンソースです。このページのnpmパッケージはMIT、Apache-2.0、ISCの3つのライセンスで提供され、いずれも表示を残せば商用利用できます。"
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "名前、バージョン、SHA-256はインストールしたパッケージの値です。エンジンのバージョンは、このページで動いているモジュールの値です。"
   },
   "footer": {
-    "license": "スキャナーのエンジンであるnpmパッケージ`@qrcode-ai-com/qrcode-barcode-scanner-wasm`は、MITとApache-2.0の両ライセンスで提供されています。[MITライセンス](license_mit)、[Apacheライセンス2.0](license_apache)、[GS1の告知](license_notice)は、このページと一緒に英語で配布しています。",
+    "license": "スキャナーのエンジンであるnpmパッケージ`@qrcode-ai-com/qrcode-barcode-scanner-wasm`は、MIT、Apache-2.0、ISCの3つのライセンスで提供されています。[MITライセンス](license_mit)、[Apacheライセンス2.0](license_apache)、[GS1の告知](license_notice)は、このページと一緒に英語で配布しています。",
     "makers": "QR Code & Barcode Scannerは、[QR Code AI](home)のためにThibaut MélenとNicolas Cella（SuperNovae Studio）が開発したオープンソースです。",
     "marks": "言語名と製品名は各所有者に帰属し、推奨を意味するものではありません。",
     "languages": "ほかの言語のページ"

@@ -1,1 +1,1 @@
-qrcode-barcode-scanner==0.14.2
+qrcode-barcode-scanner==0.15.0

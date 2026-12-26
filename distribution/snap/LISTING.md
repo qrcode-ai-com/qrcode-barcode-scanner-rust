@@ -14,7 +14,7 @@ The title, summary, description, icon, license and links come from [snapcraft.ya
 | Featured banner | none yet: 1920 by 640, PNG or JPEG, 2 MB at most. Only a snap with a banner can be featured |
 | Video | none |
 | Contacts | `contact@qrcode-ai.com`, from the snap |
-| License | `MIT AND Apache-2.0`, under **Custom SPDX expression** |
+| License | `MIT AND Apache-2.0 AND ISC`, under **Custom SPDX expression** |
 | Metrics | leave the three boxes clear |
 | Visibility | **Public**, once the name is approved |
 | Channel | `latest/stable` |
@@ -56,8 +56,8 @@ The second one must print `["qr_code","https://qrc-ai.com/76xMa"]` and `["code12
 
    ```sh
    snapcraft login
-   snapcraft upload --release=stable qrscan-snap/qrscan-snap-amd64/qrcode-barcode-scanner_0.14.2_amd64.snap
-   snapcraft upload --release=stable qrscan-snap/qrscan-snap-arm64/qrcode-barcode-scanner_0.14.2_arm64.snap
+   snapcraft upload --release=stable qrscan-snap/qrscan-snap-amd64/qrcode-barcode-scanner_0.15.0_amd64.snap
+   snapcraft upload --release=stable qrscan-snap/qrscan-snap-arm64/qrcode-barcode-scanner_0.15.0_arm64.snap
    snapcraft logout
    ```
 

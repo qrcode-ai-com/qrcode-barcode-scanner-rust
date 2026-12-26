@@ -243,7 +243,7 @@
       },
       {
         "question": "Használhatom az olvasót kereskedelmi termékben?",
-        "answer": "Igen. Az olvasó nyílt forráskódú. Az oldalon futó npm-csomagra az MIT- és az Apache-2.0-licenc vonatkozik, és mindkettő engedi a kereskedelmi felhasználást, ha megtartja a licencszövegeket."
+        "answer": "Igen. Az olvasó nyílt forráskódú. Az oldalon futó npm-csomagra az MIT-, az Apache-2.0- és az ISC-licenc vonatkozik, és mindhárom engedi a kereskedelmi felhasználást, ha megtartja a licencszövegeket."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "A név, a verzió és az SHA-256 a telepített csomagból származik. A motor verzióját az oldalon futó modul adja meg."
   },
   "footer": {
-    "license": "Az olvasó motorjára, a `@qrcode-ai-com/qrcode-barcode-scanner-wasm` npm-csomagra az MIT- és az Apache-2.0-licenc vonatkozik. Az [MIT-licenc](license_mit), az [Apache-licenc 2.0](license_apache) és a [GS1-közlemény](license_notice) angol nyelven az oldallal együtt érhető el.",
+    "license": "Az olvasó motorjára, a `@qrcode-ai-com/qrcode-barcode-scanner-wasm` npm-csomagra az MIT-, az Apache-2.0- és az ISC-licenc vonatkozik. Az [MIT-licenc](license_mit), az [Apache-licenc 2.0](license_apache) és a [GS1-közlemény](license_notice) angol nyelven az oldallal együtt érhető el.",
     "makers": "A QR Code & Barcode Scanner nyílt forráskódú, a [QR Code AI](home) számára készítette Thibaut Mélen és Nicolas Cella (SuperNovae Studio).",
     "marks": "A programnyelvek és termékek neve a tulajdonosaiké, és nem jelenti azt, hogy ők támogatják ezt az oldalt.",
     "languages": "Ez az oldal más nyelveken"

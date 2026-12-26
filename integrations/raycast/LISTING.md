@@ -92,7 +92,7 @@ It reads 20 formats in one pass, including QR Code, Micro QR, rMQR, Data Matrix,
 
 - The scan runs `qrscan`, the command line of the open-source QR Code & Barcode Scanner engine (https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), on the Mac. The image is sent nowhere and the extension makes no network request.
 - The user installs `qrscan` once with Homebrew (`brew install qrcode-ai-com/tap/qrscan`, a formula pinned by sha256). The extension does not download or bundle a binary.
-- The extension is MIT; `qrscan` is a separate program under MIT and Apache-2.0.
+- The extension is MIT; `qrscan` is a separate program under MIT, Apache-2.0 and ISC.
 - When `qrscan` is missing, the command says where it looked and offers to copy the install command.
 - A decoded link is shown, copied or pasted, and never opened.
 
@@ -167,5 +167,5 @@ written, the Description is the place.
   camera, and **ScreenOCR** reads text on the screen and finds codes in it.
 - **An extra install.** Raycast prefers extensions that need no separate download. `qrscan` comes
   from a Homebrew formula pinned by sha256, the route Raycast lists as acceptable. If the reviewers
-  refuse it, the engine's npm package for browsers, under the same MIT and Apache-2.0 licenses, can
+  refuse it, the engine's npm package for browsers, under the same MIT, Apache-2.0 and ISC licenses, can
   run inside the extension: that is a change of this extension, to decide before the next round.

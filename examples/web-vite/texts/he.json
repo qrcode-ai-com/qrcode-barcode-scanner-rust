@@ -243,7 +243,7 @@
       },
       {
         "question": "אפשר להשתמש בסורק במוצר מסחרי?",
-        "answer": "כן. הסורק הוא בקוד פתוח. חבילת ה־npm של הדף הזה מופצת ברישיונות MIT ו־Apache-2.0, ושניהם מתירים שימוש מסחרי אם שומרים על נוסחי הרישיון."
+        "answer": "כן. הסורק הוא בקוד פתוח. חבילת ה־npm של הדף הזה מופצת ברישיונות MIT,‏ Apache-2.0 ו־ISC, ושלושתם מתירים שימוש מסחרי אם שומרים על נוסחי הרישיון."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "השם, הגרסה וה־SHA-256 נלקחים מהחבילה המותקנת. את גרסת המנוע מוסר המודול שרץ בדף הזה."
   },
   "footer": {
-    "license": "מנוע הסורק, חבילת ה־npm ‏`@qrcode-ai-com/qrcode-barcode-scanner-wasm`, מופץ ברישיונות MIT ו־Apache-2.0. לדף מצורפים באנגלית [רישיון MIT](license_mit), [רישיון Apache 2.0](license_apache) ו[הודעת GS1](license_notice).",
+    "license": "מנוע הסורק, חבילת ה־npm ‏`@qrcode-ai-com/qrcode-barcode-scanner-wasm`, מופץ ברישיונות MIT,‏ Apache-2.0 ו־ISC. לדף מצורפים באנגלית [רישיון MIT](license_mit), [רישיון Apache 2.0](license_apache) ו[הודעת GS1](license_notice).",
     "makers": "‏QR Code & Barcode Scanner הוא פרויקט בקוד פתוח, שיצרו Thibaut Mélen ו־Nicolas Cella מ־SuperNovae Studio עבור [QR Code AI](home).",
     "marks": "שמות של שפות תכנות ומוצרים שייכים לבעליהם, ואין בהם אישור או תמיכה מצידם.",
     "languages": "הדף הזה בשפות אחרות"

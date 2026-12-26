@@ -19,7 +19,7 @@ that reads `mcpServers`:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.2"],
+      "args": ["-y", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3"],
       "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/Users/me/Pictures/labels" }
     }
   }
@@ -191,8 +191,8 @@ To report a problem,
 ## License
 
 The MCP server is under the MIT License. The scanner engine is
-`MIT AND Apache-2.0`: it holds the GS1 Barcode Syntax Dictionary, which is under
-Apache-2.0. npm installs both with their license files.
+`MIT AND Apache-2.0 AND ISC`: it holds the GS1 Barcode Syntax Dictionary, which is under
+Apache-2.0, and a QR code search derived from quirc, under ISC. npm installs both with their license files.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of
 **SuperNovae Studio**.

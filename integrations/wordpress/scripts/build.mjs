@@ -74,9 +74,9 @@ export function scannerPackage(root = HERE) {
   if (installed.version !== pinned) fail(`${PACKAGE} ${installed.version} installed, ${pinned} pinned`);
   // The header and readme.txt name MIT, the license of the plugin's own code (Plugin Check takes one
   // identifier there and refuses an AND expression); readme.txt and LICENSE-NOTES.txt state the engine's
-  // MIT AND Apache-2.0. A change of the engine's license needs a review of those before a build.
-  if (installed.license !== 'MIT AND Apache-2.0') {
-    fail(`${PACKAGE} ${pinned} is licensed ${installed.license}, not MIT AND Apache-2.0`);
+  // MIT AND Apache-2.0 AND ISC. A change of the engine's license needs a review of those before a build.
+  if (installed.license !== 'MIT AND Apache-2.0 AND ISC') {
+    fail(`${PACKAGE} ${pinned} is licensed ${installed.license}, not MIT AND Apache-2.0 AND ISC`);
   }
   if (!/^MIT License\n/.test(readFileSync(join(directory, 'LICENSE'), 'utf8'))) {
     fail(`${PACKAGE} ${pinned} does not ship the MIT License text`);

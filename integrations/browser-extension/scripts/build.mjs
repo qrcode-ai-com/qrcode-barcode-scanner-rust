@@ -87,10 +87,10 @@ export function scannerPackage(root = HERE) {
   if (installed.version !== pinned) {
     fail(`${PACKAGE} ${installed.version} installed, ${pinned} pinned`);
   }
-  // NOTICE.md, the Firefox license text and the README state an engine under MIT AND Apache-2.0: a
+  // NOTICE.md, the Firefox license text and the README state an engine under MIT AND Apache-2.0 AND ISC: a
   // package published under another license, or without its license and notice texts, needs those
   // reviewed before it is bundled.
-  if (installed.license !== 'MIT AND Apache-2.0') {
+  if (installed.license !== 'MIT AND Apache-2.0 AND ISC') {
     fail(`${PACKAGE} ${pinned} is licensed ${installed.license}: review the notices first`);
   }
   if (!/^MIT License\n/.test(readFileSync(join(directory, 'LICENSE'), 'utf8'))) {
@@ -131,7 +131,7 @@ function notice(scanner, version) {
 QR Code & Barcode Scanner browser extension ${version}.
 
 The extension is available under the MIT License, and the scanner engine it bundles under
-MIT AND Apache-2.0.
+MIT AND Apache-2.0 AND ISC.
 
 - The extension's own files (\`manifest.json\`, the scripts, the style sheet and the page beside
   it, and the message catalogs of \`_locales/\`) are project-authored source under the MIT

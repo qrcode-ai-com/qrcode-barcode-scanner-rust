@@ -38,7 +38,7 @@ export class BuildError extends Error {}
 export function workerBanner(version) {
   return `/*! QR Code & Barcode Scanner for Adobe Express ${version}, by QR Code AI: the scanner worker.
  * It holds this add-on's worker code, under the MIT License, and the scanner engine
- * ${own().dependencies[PACKAGE]}, under MIT AND Apache-2.0. NOTICE.md beside this file lists each part
+ * ${own().dependencies[PACKAGE]}, under MIT AND Apache-2.0 AND ISC. NOTICE.md beside this file lists each part
  * and its source.
  */`;
 }
@@ -69,7 +69,7 @@ export async function bundleWorker() {
 export function notice(version, inline) {
   return `# QR Code & Barcode Scanner for Adobe Express ${version}
 
-This add-on package, by QR Code AI, is distributed under MIT AND Apache-2.0: the add-on's code
+This add-on package, by QR Code AI, is distributed under MIT AND Apache-2.0 AND ISC: the add-on's code
 and the engine's project-authored source under the MIT License, in LICENSE-MIT.txt and LICENSE,
 and the engine's GS1 Barcode Syntax Dictionary material and its parts derived from rxing under
 Apache-2.0, in LICENSE-APACHE-2.0, with the notices in NOTICE and THIRD-PARTY.md. The engine's
@@ -80,7 +80,7 @@ search for QR Code grids derives from rqrr and quirc: THIRD-PARTY.md holds their
 | Files | What they are | License |
 | --- | --- | --- |
 | ${[...PANEL_FILES, 'panel-palm.png', 'manifest.json'].join(', ')} | the add-on's panel | MIT, in LICENSE-MIT.txt |
-| scanner-worker.js | the add-on's worker code (MIT) with the scanner engine inlined | MIT AND Apache-2.0 for the engine: MIT in LICENSE, Apache-2.0 in LICENSE-APACHE-2.0, with the GS1 NOTICE and THIRD-PARTY.md |
+| scanner-worker.js | the add-on's worker code (MIT) with the scanner engine inlined | MIT AND Apache-2.0 AND ISC for the engine: MIT in LICENSE, Apache-2.0 in LICENSE-APACHE-2.0, with the GS1 NOTICE and THIRD-PARTY.md |
 
 The engine is the published npm package ${inline.package} ${inline.version}. Its WebAssembly
 module is inlined in scanner-worker.js as base64, byte for byte: ${inline.wasm_bytes} bytes,
@@ -108,7 +108,7 @@ export async function packageFiles() {
   files.set('panel-palm.png', readFileSync(join(HERE, 'listing', 'icon-144.png')));
   for (const name of PANEL_FILES) files.set(name, readFileSync(join(HERE, 'src', name)));
   const { code, inline } = await bundleWorker();
-  if (inline.license !== 'MIT AND Apache-2.0') {
+  if (inline.license !== 'MIT AND Apache-2.0 AND ISC') {
     throw new BuildError(`the engine ${inline.version} is licensed ${inline.license}: review NOTICE.md and LICENSE-NOTES.md`);
   }
   if (!/^MIT License\n/.test(readFileSync(enginePath('LICENSE'), 'utf8'))) {

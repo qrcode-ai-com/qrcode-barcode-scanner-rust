@@ -18,7 +18,7 @@ from conftest import MODEL_ROOT, kit
 
 PROFILES = ("fast", "frame", "full")
 # The engine wheel requirements.txt pins; every report must name it.
-ENGINE_VERSION = "0.14.2"
+ENGINE_VERSION = "0.15.0"
 
 
 def png(width, height, value=255):
@@ -50,12 +50,12 @@ def test_the_requirements_pin_the_published_engine():
     assert qrcode_barcode_scanner.__version__ == ENGINE_VERSION
 
 
-# The engine notices of tag v0.14.2: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
+# The engine notices of tag v0.15.0: crates/qrcode-ai-scanner/THIRD-PARTY.md and LICENSE-APACHE-2.0,
 # and the GS1 notice crates/qrcode-ai-gs1/NOTICE, which the engine wheel ships as NOTICE.
 ENGINE_NOTICES = {
     "LICENSE-APACHE-2.0": "865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087",
     "NOTICE": "39e8aa37c1e1c88876437d0ac3aeb3e9b8e566f115edb73c344529242a7a6222",
-    "THIRD-PARTY.md": "3dd42116f8a5a1e746195620a217227bca541cd14037a4d2e1a0f1f74aba925c",
+    "THIRD-PARTY.md": "800a43d7ad5ee1dda60375078c719198069477e4f276b4b389f3418d614b4050",
 }
 
 
@@ -72,7 +72,7 @@ def test_the_image_carries_the_engine_notices_of_its_version():
     assert "GS1 Barcode Syntax Dictionary" in (folder / "NOTICE").read_text()
     prose = " ".join(notes.split())
     assert (f"wheel `qrcode-barcode-scanner` {ENGINE_VERSION} from PyPI. That wheel is published under "
-            "**`MIT AND Apache-2.0`**") in prose
+            "**`MIT AND Apache-2.0 AND ISC`**") in prose
     ignored = (MODEL_ROOT / ".dockerignore").read_text().split()
     assert "licenses/" not in ignored and "licenses" not in ignored and "LICENSE-NOTES.md" not in ignored
 

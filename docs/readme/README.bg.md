@@ -43,20 +43,20 @@
 На етикета на тази пратка с мед и орехи има един QR код и един баркод. Инсталирайте `qrscan` с Homebrew на macOS или Linux ([Windows и други системи](#команден-ред)), после прочетете изображението:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/bg/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Едно сканиране връща и двата кода: връзката от QR кода и кода на артикула от баркода.
 
 ```text
-["qr_code","https://qrcode-ai.com/bg-BG"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/bg-BG
+code128	STOCK-4827
 ```
 
-Тук [`jq`](https://jqlang.org) избира две полета от отчета. Без него `qrscan parcel.jpg` извежда целия отчет във формат JSON с мястото на всеки код в изображението, а `qrscan parcel.jpg --pretty` показва обобщение, което се чете лесно.
+Тук `--plain` извежда по един ред за всеки код с неговия формат и текст. Без `--plain` командата `qrscan parcel.jpg` извежда целия отчет във формат JSON с мястото на всеки код в изображението, а `qrscan parcel.jpg --pretty` показва обобщение, което се чете лесно.
 
 Искате ли да опитате без инсталиране? Тази [демонстрационна страница](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/bg/) чете Вашите изображения направо в браузъра със същия двигател.
 
@@ -92,14 +92,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/bg/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Осемте [примерни изображения](../assets/scenes/README.md) и точният текст на всеки код са в хранилището (на английски).
 
 ## Инсталиране
 
-Всички пакети използват един и същ двигател, а отчетът навсякъде има еднакъв вид. Публикуваната версия е 0.14.2. Страниците на пакетите и магазините за разширения са предимно на английски.
+Всички пакети използват един и същ двигател, а отчетът навсякъде има еднакъв вид. Публикуваната версия е 0.15.0. Страниците на пакетите и магазините за разширения са предимно на английски.
 
 ### Команден ред
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Платформа | Инсталиране |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, на Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, на Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS и macOS, на Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# и .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

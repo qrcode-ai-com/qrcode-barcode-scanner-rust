@@ -43,20 +43,20 @@ Táto čítačka čiarových kódov a QR kódov má otvorený zdrojový kód a b
 Na štítku tohto balíka s marhuľami je jeden QR kód a jeden čiarový kód. Nainštalujte `qrscan` cez Homebrew v systéme macOS alebo Linux ([Windows a ďalšie systémy](#príkazový-riadok)) a potom prečítajte obrázok:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sk/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Jedno skenovanie vráti oba kódy: odkaz z QR kódu a kód tovaru z čiarového kódu.
 
 ```text
-["qr_code","https://qrcode-ai.com/sk-SK"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/sk-SK
+code128	STOCK-4827
 ```
 
-[`jq`](https://jqlang.org) tu zo správy vyberá dve polia. Bez neho vypíše `qrscan parcel.jpg` celú správu vo formáte JSON aj s polohou každého kódu na obrázku a `qrscan parcel.jpg --pretty` ukáže prehľadné zhrnutie.
+`--plain` tu pre každý kód vypíše jeden riadok s jeho formátom a textom. Bez `--plain` vypíše `qrscan parcel.jpg` celú správu vo formáte JSON aj s polohou každého kódu na obrázku a `qrscan parcel.jpg --pretty` ukáže prehľadné zhrnutie.
 
 Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sk/) číta vaše obrázky priamo v prehliadači tým istým jadrom.
 
@@ -92,14 +92,14 @@ Chcete si obrázok z trhu prečítať sami? Zrušte časový limit voľbou `--bu
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sk/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Osem [ukážkových obrázkov](../assets/scenes/README.md) a presný text každého kódu nájdete v repozitári (po anglicky).
 
 ## Inštalácia
 
-Všetky balíčky používajú to isté jadro a správa má všade rovnakú podobu. Vydaná verzia je 0.14.2. Stránky balíčkov a obchody s rozšíreniami sú väčšinou v angličtine.
+Všetky balíčky používajú to isté jadro a správa má všade rovnakú podobu. Vydaná verzia je 0.15.0. Stránky balíčkov a obchody s rozšíreniami sú väčšinou v angličtine.
 
 ### Príkazový riadok
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Inštalácia |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, v Kotline<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, v Kotline<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS a macOS, vo Swifte<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# a .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

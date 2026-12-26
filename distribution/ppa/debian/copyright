@@ -1,8 +1,8 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: qrcode-barcode-scanner
 Upstream-Contact: QR Code AI <contact@qrcode-ai.com>
-Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz
-Comment: The program is licensed MIT AND Apache-2.0: MIT for the source written
+Source: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-source.tar.gz
+Comment: The program is licensed MIT AND Apache-2.0 AND ISC: MIT for the source written
  for this project, Apache-2.0 for the GS1 Barcode Syntax Dictionary, the tables
  and checks generated or rewritten from it, and the reader code derived from
  rxing. See LICENSING.md, crates/qrcode-ai-gs1/NOTICE and
@@ -11,7 +11,7 @@ Comment: The program is licensed MIT AND Apache-2.0: MIT for the source written
 
 Files: *
 Copyright: SuperNovae Studio (QR Code AI), Thibaut Mélen and Nicolas Cella
-License: MIT and Apache-2.0
+License: MIT and Apache-2.0 and ISC
 
 Files: distribution/appimage/qrcode-barcode-scanner.appdata.xml
 Copyright: SuperNovae Studio (QR Code AI), Thibaut Mélen and Nicolas Cella
@@ -24,7 +24,7 @@ Copyright: the authors of each vendored crate, as stated in its Cargo.toml
 License: Apache-2.0 and MIT and BSD-3-Clause and ISC and Zlib
 Comment: Each crate keeps the license expression of its Cargo.toml and its own
  license files inside vendor/<crate>. The Fedora package of the same release
- states the combined expression MIT AND Apache-2.0 AND BSD-3-Clause AND ISC AND
+ states the combined expression MIT AND Apache-2.0 AND ISC AND BSD-3-Clause AND
  Zlib.
 
 Files: debian/*

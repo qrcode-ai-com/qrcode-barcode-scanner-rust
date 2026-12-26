@@ -15,7 +15,7 @@
   "hide": "Skrýt úplný přehled",
   "tools": "Otevře qrcode-ai.com v prohlížeči.",
   "about": "QR Code AI zpracovává obrázky přímo v tomto panelu na vašem zařízení.",
-  "source": "Otevřený zdrojový kód · MIT AND Apache-2.0",
+  "source": "Otevřený zdrojový kód · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Nejprve otevřete dokument.",
   "noSelection": "Vyberte oblast nebo naskenujte celý dokument.",
   "unsupported": "Nepodporovaný formát ({detail}). Vyberte PNG, JPEG, WebP nebo GIF.",

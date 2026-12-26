@@ -21,13 +21,13 @@ sudo add-apt-repository ppa:qrcode-ai-com/qrcode-barcode-scanner
 sudo apt install qrcode-barcode-scanner
 
 Try it on a label that holds a QR code and a Code 128 barcode:
-sudo apt install curl jq
+sudo apt install curl
 curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
-qrscan label.jpg | jq -r '.detections[].content.text'
+qrscan label.jpg --plain
 
 It prints:
-https://qrc-ai.com/76xMa
-STOCK-4827
+qr_code	https://qrc-ai.com/76xMa
+code128	STOCK-4827
 
 It ends with 0 when it found a code, 1 when it found none and 2 when it could not read the image. It reads PNG, JPEG, WebP and GIF files.
 
@@ -51,7 +51,7 @@ https://qrcode-ai.com/en-US/barcode-generator
 
 Made by QR Code AI: https://qrcode-ai.com/en-US
 Source and questions: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust
-License: MIT AND Apache-2.0
+License: MIT AND Apache-2.0 AND ISC
 ```
 
 ## Steps

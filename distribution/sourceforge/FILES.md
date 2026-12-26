@@ -18,8 +18,10 @@ These files are copies of the [GitHub release {{version}}](https://github.com/qr
 Unpack the archive, open a terminal in its folder and scan an image:
 
 ```sh
-./qrscan label.png
+./qrscan label.png --plain
 ```
+
+It prints one line for each code: its format, a tab and its text. Without `--plain`, it prints the JSON report.
 
 ## Check your download
 
@@ -34,4 +36,4 @@ Compare the file with its SHA-256 below. `qrcode-barcode-scanner-cli-{{version}}
 - Use the engine in your code: the [QR code scanner SDK guide](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and the [barcode scanner SDK guide](https://qrcode-ai.com/en-US/barcode-scanner/sdk).
 - Make a code to test with: a [QR code for a link](https://qrcode-ai.com/en-US/qr-code-generator/link) or a [Code 128 barcode](https://qrcode-ai.com/en-US/barcode-generator/code-128). The [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) also makes codes for Wi-Fi and contacts, and the [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) makes EAN and UPC.
 
-Open source from [QR Code AI](https://qrcode-ai.com/en-US). Licence: `MIT AND Apache-2.0`. Each archive holds the licence texts and notices.
+Open source from [QR Code AI](https://qrcode-ai.com/en-US). Licence: `MIT AND Apache-2.0 AND ISC`. Each archive holds the licence texts and notices.

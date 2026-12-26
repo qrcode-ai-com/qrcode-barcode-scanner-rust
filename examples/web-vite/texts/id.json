@@ -243,7 +243,7 @@
       },
       {
         "question": "Bolehkah pemindai ini dipakai dalam produk komersial?",
-        "answer": "Boleh. Pemindai ini sumber terbuka. Paket npm di halaman ini berlisensi MIT dan Apache-2.0, dan keduanya mengizinkan penggunaan komersial selama Anda menyertakan pemberitahuan lisensinya."
+        "answer": "Boleh. Pemindai ini sumber terbuka. Paket npm di halaman ini berlisensi MIT, Apache-2.0, dan ISC, dan ketiganya mengizinkan penggunaan komersial selama Anda menyertakan pemberitahuan lisensinya."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Nama, versi, dan SHA-256 berasal dari paket yang terinstal. Versi mesin berasal dari modul yang berjalan di halaman ini."
   },
   "footer": {
-    "license": "Mesin pemindai, yaitu paket npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, berlisensi MIT dan Apache-2.0. [Lisensi MIT](license_mit), [Lisensi Apache 2.0](license_apache), dan [pemberitahuan GS1](license_notice) disertakan bersama halaman ini, dalam bahasa Inggris.",
+    "license": "Mesin pemindai, yaitu paket npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, berlisensi MIT, Apache-2.0, dan ISC. [Lisensi MIT](license_mit), [Lisensi Apache 2.0](license_apache), dan [pemberitahuan GS1](license_notice) disertakan bersama halaman ini, dalam bahasa Inggris.",
     "makers": "QR Code & Barcode Scanner bersifat sumber terbuka, dibuat untuk [QR Code AI](home) oleh Thibaut Mélen dan Nicolas Cella, SuperNovae Studio.",
     "marks": "Nama bahasa pemrograman dan produk adalah milik pemiliknya masing-masing dan tidak berarti dukungan dari mereka.",
     "languages": "Halaman ini dalam bahasa lain"

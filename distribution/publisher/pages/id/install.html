@@ -30,13 +30,14 @@ menjelaskan opsinya: <a href="https://qrcode-ai.com/id-ID/scan-qr-code/cli">baca
 <a href="https://qrcode-ai.com/id-ID/scan-barcode/cli">baca barcode dari terminal</a>.</p>
 
 <h3 id="first-scan">Uji hasil instalasi dengan sebuah gambar contoh</h3>
-<p>Gambar yang diunduh memperlihatkan paket dengan dua kode di labelnya. Bagian akhir perintah memakai
-<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> untuk mengambil format dan teks masing-masing saja.</p>
+<p>Gambar yang diunduh memperlihatkan paket dengan dua kode di labelnya. Dengan <code>--plain</code>, perintah ini
+menampilkan satu baris untuk setiap kode, berisi format dan teksnya. Versi <code>qrscan</code> yang lebih lama
+tidak mengenal <code>--plain</code>: tanpa opsi itu, perintah menampilkan laporan JSON.</p>
 <pre tabindex="0" aria-label="Perintah untuk scan gambar paket, dan hasilnya"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -118,13 +119,13 @@ VSX</a>, <a href="https://community.obsidian.md/plugins/qrcode-barcode-scanner" 
 <h2 id="try">Coba dulu sebelum memasang</h2>
 <ul>
 <li>Di browser: <a {{demo}}>demo mesin pemindai</a>{{demo.note}} dan kode sumbernya yang terbuka di
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (bahasa Inggris)</li>
 <li>Di notebook:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a>, atau
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (bahasa Inggris)</li>
 <li>Di halaman yang sudah di-hosting:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (bahasa Inggris)

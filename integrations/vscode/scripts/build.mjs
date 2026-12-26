@@ -27,7 +27,7 @@ const enginePackage = dirname(require.resolve(`${engineName}/package.json`));
 const engine = JSON.parse(readFileSync(join(enginePackage, 'package.json'), 'utf8'));
 // The pin is exact, and the installed package must be that version under its published license.
 assert.equal(engine.version, manifest.devDependencies[engineName], 'The installed engine is not the pinned version');
-assert.equal(engine.license, 'MIT AND Apache-2.0', 'Engine license changed: review the bundle notices before building');
+assert.equal(engine.license, 'MIT AND Apache-2.0 AND ISC', 'Engine license changed: review the bundle notices before building');
 const buildInfo = JSON.parse(readFileSync(join(enginePackage, 'build-info.json'), 'utf8'));
 const wasm = readFileSync(join(enginePackage, buildInfo.wasm.path));
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
@@ -72,7 +72,7 @@ const mit = text(join(here, 'LICENSE'));
 writeFileSync(join(stage, 'LICENSE.md'), `# Licenses of this extension
 
 This extension holds its own code, under the MIT License, and the scanner engine it bundles, under
-\`MIT AND Apache-2.0\`: MIT for the engine's project-authored source, Apache-2.0 for the GS1 Barcode
+\`MIT AND Apache-2.0 AND ISC\`: MIT for the engine's project-authored source, Apache-2.0 for the GS1 Barcode
 Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and the parts of
 its reader derived from rxing, a Rust port of ZXing. Its search for QR Code grids derives from
 rqrr and quirc, under the MIT and ISC licenses. Those parts keep their original copyright and
@@ -87,10 +87,10 @@ under the MIT License:
 ${mit.trim()}
 \`\`\`
 
-## The bundled scanner engine: MIT AND Apache-2.0
+## The bundled scanner engine: MIT AND Apache-2.0 AND ISC
 
 \`dist/qrcode-barcode-scanner_bg.wasm\` and the JavaScript glue bundled in \`dist/worker.js\` are the
-published npm package \`${engineName}@${engine.version}\`, distributed under \`MIT AND Apache-2.0\`. Its
+published npm package \`${engineName}@${engine.version}\`, distributed under \`MIT AND Apache-2.0 AND ISC\`. Its
 source is revision \`${buildInfo.source_revision}\` of
 https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust (tag \`v${engine.version}\`);
 \`dist/engine/build-info.json\` records how the module was built and its SHA-256. The package's

@@ -243,7 +243,7 @@
       },
       {
         "question": "Puc fer servir l'escàner en un producte comercial?",
-        "answer": "Sí. L'escàner és de codi obert. El paquet npm d'aquesta pàgina té les llicències MIT i Apache-2.0, i totes dues permeten l'ús comercial si conserves els textos de les llicències."
+        "answer": "Sí. L'escàner és de codi obert. El paquet npm d'aquesta pàgina té les llicències MIT, Apache-2.0 i ISC, i totes tres permeten l'ús comercial si conserves els textos de les llicències."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "El nom, la versió i el SHA-256 provenen del paquet instal·lat. La versió del motor la dona el mòdul que s'executa en aquesta pàgina."
   },
   "footer": {
-    "license": "El motor de l'escàner, el paquet npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, té les llicències MIT i Apache-2.0. La [llicència MIT](license_mit), la [llicència Apache 2.0](license_apache) i l'[avís de GS1](license_notice) acompanyen la pàgina en anglès.",
+    "license": "El motor de l'escàner, el paquet npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, té les llicències MIT, Apache-2.0 i ISC. La [llicència MIT](license_mit), la [llicència Apache 2.0](license_apache) i l'[avís de GS1](license_notice) acompanyen la pàgina en anglès.",
     "makers": "QR Code & Barcode Scanner és un projecte de codi obert creat per a [QR Code AI](home) per Thibaut Mélen i Nicolas Cella, de SuperNovae Studio.",
     "marks": "Els noms dels llenguatges de programació i dels productes pertanyen als seus propietaris i no volen dir que donin suport a aquesta pàgina.",
     "languages": "Aquesta pàgina en altres llengües"

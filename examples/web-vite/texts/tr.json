@@ -243,7 +243,7 @@
       },
       {
         "question": "Okuyucuyu ticari bir üründe kullanabilir miyim?",
-        "answer": "Evet. Okuyucu açık kaynaklıdır. Bu sayfadaki npm paketi MIT ve Apache-2.0 lisanslıdır; bildirimlerini koruduğunuz sürece iki lisans da ticari kullanıma izin verir."
+        "answer": "Evet. Okuyucu açık kaynaklıdır. Bu sayfadaki npm paketi MIT, Apache-2.0 ve ISC lisanslıdır; bildirimlerini koruduğunuz sürece üç lisans da ticari kullanıma izin verir."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Ad, sürüm ve SHA-256 değeri kurulu paketten gelir. Motor sürümü, bu sayfada çalışan modülden gelir."
   },
   "footer": {
-    "license": "Okuyucunun motoru olan `@qrcode-ai-com/qrcode-barcode-scanner-wasm` npm paketi, MIT ve Apache-2.0 lisanslıdır. [MIT Lisansı](license_mit), [Apache Lisansı 2.0](license_apache) ve [GS1 bildirimi](license_notice) bu sayfayla birlikte İngilizce olarak sunulur.",
+    "license": "Okuyucunun motoru olan `@qrcode-ai-com/qrcode-barcode-scanner-wasm` npm paketi, MIT, Apache-2.0 ve ISC lisanslıdır. [MIT Lisansı](license_mit), [Apache Lisansı 2.0](license_apache) ve [GS1 bildirimi](license_notice) bu sayfayla birlikte İngilizce olarak sunulur.",
     "makers": "QR Code & Barcode Scanner açık kaynaklıdır; [QR Code AI](home) için Thibaut Mélen ve Nicolas Cella (SuperNovae Studio) tarafından geliştirilmiştir.",
     "marks": "Programlama dili ve ürün adları sahiplerine aittir; bu sayfayı destekledikleri anlamına gelmez.",
     "languages": "Bu sayfanın diğer dilleri"

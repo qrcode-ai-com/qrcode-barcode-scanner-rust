@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Wrap the verified 0.14.2 CLI in a Debian binary package.
+# Wrap the verified 0.15.0 CLI in a Debian binary package.
 set -euo pipefail
 
 if [[ $# -ne 3 ]]; then
@@ -11,11 +11,11 @@ architecture=$1
 case "$architecture" in
   amd64)
     target=x86_64-unknown-linux-gnu
-    binary_sha256=3812e0bd9c9cbee17a46464b81b412816895b25d9be215740d5416b865314ef9
+    binary_sha256=efab1d597e55c2eda3c3250d48751ab22df3b55c8178d9f75f960af0b0953f73
     ;;
   arm64)
     target=aarch64-unknown-linux-gnu
-    binary_sha256=d286738b5baf87a0410624966cc93699310801661502d242a0f54f18644858f4
+    binary_sha256=d1f9ce3e520b9776f2845d4989f4f1c8bfb63f2520b6395ad7338531a75eca80
     ;;
   *)
     echo "Unsupported Debian architecture: $architecture" >&2
@@ -24,11 +24,11 @@ case "$architecture" in
 esac
 
 package=qrcode-barcode-scanner
-version=0.14.2
+version=0.15.0
 archive_stem="$package-cli-$version-$target"
 source_archive="$package-cli-$version-source.tar.gz"
 checksums="$package-cli-$version-SHA256SUMS"
-checksums_sha256=ca865ef1d709a0c3c92fb7de5fcfa7d143ca84a1854fe7884b7202ce0029ef92
+checksums_sha256=f0f2286d23986ddd063c5a684de52596ff11327d119afc306a45b6adef9d250d
 input_dir=$(cd -- "$2" && pwd)
 output_dir=$(cd -- "$3" && pwd)
 filename="${package}_${version}-1_${architecture}.deb"
@@ -56,27 +56,29 @@ for file in COPYRIGHT-rust-std.html LICENSE LICENSE-APACHE-2.0 LICENSING.md NOTI
 done
 
 cat >"$docdir/copyright" <<'COPYRIGHT'
-QR Code & Barcode Scanner is distributed under the MIT License and the
-Apache License 2.0, both at once (MIT AND Apache-2.0): MIT for the
+QR Code & Barcode Scanner is distributed under the MIT License, the
+Apache License 2.0 and the ISC License, all at once
+(MIT AND Apache-2.0 AND ISC): MIT for the
 project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary,
 the tables and checks generated or rewritten from it, and the reader code
-derived from rxing. See LICENSE, LICENSE-APACHE-2.0, NOTICE and LICENSING.md
-in this directory for the license texts, the GS1 notice and the details.
+derived from rxing, ISC for the QR code search derived from quirc. See LICENSE,
+LICENSE-APACHE-2.0, NOTICE, THIRD-PARTY.md and LICENSING.md in this directory for
+the license texts, the GS1 notice and the details.
 
 THIRD-PARTY.md, THIRD-PARTY-LICENSES.txt and COPYRIGHT-rust-std.html
 retain upstream third-party notices and licenses.
 
 Corresponding source for the executable and its build inputs is identified
 in SOURCE.md and build-info.json. The release source archive is available at:
-https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz
+https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-source.tar.gz
 COPYRIGHT
 
 gzip -n -9 >"$docdir/changelog.Debian.gz" <<'CHANGELOG'
-qrcode-barcode-scanner (0.14.2-1) stable; urgency=medium
+qrcode-barcode-scanner (0.15.0-1) stable; urgency=medium
 
-  * Package the official QR Code & Barcode Scanner 0.14.2 Linux CLI.
+  * Package the official QR Code & Barcode Scanner 0.15.0 Linux CLI.
 
- -- QR Code AI <contact@qrcode-ai.com>  Thu, 24 Dec 2026 17:45:44 +0000
+ -- QR Code AI <contact@qrcode-ai.com>  Sat, 26 Dec 2026 02:42:19 +0000
 CHANGELOG
 
 installed_size=$(find "$root/usr" -type f -printf '%s\n' \

@@ -33,9 +33,9 @@ test('the pinned package is checked: version, module SHA-256, lockfile entry', (
   assert.equal(scanner.name, PACKAGE);
   assert.equal(scanner.version, ENGINE);
   assert.equal(scanner.wasm_sha256, WASM_SHA256);
-  assert.equal(scanner.wasm_bytes, 2478132);
-  assert.equal(scanner.license, 'MIT AND Apache-2.0');
-  assert.equal(scanner.source_revision, 'd835ee1999b4aa9395fb40041c5c0133eb40403d');
+  assert.equal(scanner.wasm_bytes, 2558935);
+  assert.equal(scanner.license, 'MIT AND Apache-2.0 AND ISC');
+  assert.equal(scanner.source_revision, 'a807a04f8dd7b46db7147f2306fa51e2ee81ce3a');
   assert.match(scanner.integrity, /^sha512-/);
 });
 
@@ -48,12 +48,12 @@ test('the generated module holds the module bytes and no reference to a file nex
   const decoded = Buffer.from(base64, 'base64');
   assert.equal(sha256(decoded), WASM_SHA256, 'the base64 is the pinned module');
   assert.equal(receipt.base64_bytes, base64.length);
-  assert.equal(receipt.base64_bytes, 3304176, 'about 3.30 MB of base64 for the 2,478,132-byte module');
+  assert.equal(receipt.base64_bytes, 3411916, 'about 3.41 MB of base64 for the 2,558,935-byte module');
   assert.equal(receipt.output_bytes, Buffer.byteLength(code));
   assert.equal(receipt.output_sha256, sha256(Buffer.from(code)));
-  assert.match(code, /^\/\*! QR Code & Barcode Scanner engine 0\.14\.2/, 'the license banner first');
-  assert.match(code, /License of this part: MIT AND Apache-2\.0; Apache-2\.0 covers its GS1 Barcode Syntax Dictionary/);
-  assert.match(code, /revision d835ee1999b4aa9395fb40041c5c0133eb40403d/);
+  assert.match(code, /^\/\*! QR Code & Barcode Scanner engine 0\.15\.0/, 'the license banner first');
+  assert.match(code, /License of this part: MIT AND Apache-2\.0 AND ISC; Apache-2\.0 covers its GS1 Barcode Syntax Dictionary/);
+  assert.match(code, /revision a807a04f8dd7b46db7147f2306fa51e2ee81ce3a/);
 });
 
 test('only the default input line differs from the package glue', () => {
@@ -84,8 +84,8 @@ test('initInline (asynchronous) reads the mixed fixture in fast, frame and full'
   await engine.initInline();
   assert.equal(engine.version(), ENGINE);
   assert.deepEqual(engine.INLINE_MODULE, {
-    package: PACKAGE, version: ENGINE, license: 'MIT AND Apache-2.0', wasm_sha256: WASM_SHA256,
-    wasm_bytes: 2478132, source_revision: 'd835ee1999b4aa9395fb40041c5c0133eb40403d',
+    package: PACKAGE, version: ENGINE, license: 'MIT AND Apache-2.0 AND ISC', wasm_sha256: WASM_SHA256,
+    wasm_bytes: 2558935, source_revision: 'a807a04f8dd7b46db7147f2306fa51e2ee81ce3a',
   });
   for (const profile of PROFILES) {
     const report = engine.scan_image(new Uint8Array(fixture), profile, undefined, undefined, 0);
@@ -153,10 +153,10 @@ test('a package that is not the pinned one is refused', () => {
       /differs from the pin/],
     ['no-hash', (root) => editJson(join(root, 'package.json'), (p) => { delete p.config; }),
       /config\.wasmSha256/],
-    ['range', (root) => editJson(join(root, 'package.json'), (p) => { p.devDependencies[PACKAGE] = '^0.14.2'; }),
+    ['range', (root) => editJson(join(root, 'package.json'), (p) => { p.devDependencies[PACKAGE] = '^0.15.0'; }),
       /one exact version/],
     ['other-version', (root) => editJson(join(root, 'package.json'), (p) => { p.devDependencies[PACKAGE] = '0.10.9'; }),
-      /0\.14\.2 installed, 0\.10\.9 pinned/],
+      /0\.15\.0 installed, 0\.10\.9 pinned/],
     ['lock', (root) => editJson(join(root, 'package-lock.json'), (l) => { delete l.packages[`node_modules/${PACKAGE}`]; }),
       /package-lock\.json does not pin/],
   ];

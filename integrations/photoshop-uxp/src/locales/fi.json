@@ -15,7 +15,7 @@
   "hide": "Piilota koko raportti",
   "tools": "Avaa sivuston qrcode-ai.com selaimessa.",
   "about": "QR Code AI käsittelee kuvat paikallisesti tässä paneelissa.",
-  "source": "Avoin lähdekoodi · MIT AND Apache-2.0",
+  "source": "Avoin lähdekoodi · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Avaa ensin dokumentti.",
   "noSelection": "Valitse alue tai skannaa koko dokumentti.",
   "unsupported": "Muotoa ei tueta ({detail}). Valitse PNG, JPEG, WebP tai GIF.",

@@ -72,9 +72,9 @@ The image is read by code served from your own site and is forgotten when the pa
 
 The plugin and its engine are open source. The [source of the plugin and its build script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress) are public. The editor script in `build/` is compiled from `src/`, which is in the plugin.
 
-The file `qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.14.2](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.14.2) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.2/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
+The file `qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.15.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.15.0) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
 
-The plugin's own code is under the MIT License. The engine is under MIT AND Apache-2.0. `LICENSE-NOTES.txt` lists each part.
+The plugin's own code is under the MIT License. The engine is under MIT AND Apache-2.0 AND ISC. `LICENSE-NOTES.txt` lists each part.
 
 == Installation ==
 
@@ -122,6 +122,7 @@ Nothing. It creates no option, no table and no file.
 
 = 0.1.8 =
 * The keyboard enters the full report in every browser, Safari included, and a screen reader says its title.
+* The scanner engine is now 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are shown.
 
 = 0.1.7 =
 * The scanner engine is now 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory.
@@ -142,6 +143,7 @@ Nothing. It creates no option, no table and no file.
 
 = 0.1.8 =
 The keyboard and screen readers now reach the full report in every browser.
+The scanner engine is now 0.15.0 and finds more of the QR codes in one picture.
 
 = 0.1.7 =
 Security update: a crafted picture could hold a scan or exhaust the memory. The scanner engine is now 0.14.2.

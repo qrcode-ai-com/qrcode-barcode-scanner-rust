@@ -4,11 +4,11 @@ PortSystem          1.0
 PortGroup           cargo 1.0
 
 name                qrcode-barcode-scanner
-version             0.14.2
+version             0.15.0
 revision            0
 categories          graphics
 installs_libs       no
-license             MIT Apache-2
+license             MIT Apache-2 ISC
 maintainers         {qrcode-ai.com:contact @ThibautMelen} \
                     openmaintainer
 
@@ -27,8 +27,8 @@ distname            qrcode-barcode-scanner-cli-${version}-source
 conflicts           qrscan
 
 checksums-append    ${distname}${extract.suffix} \
-                    sha256  227f4abb9c04fea533b69c60fdb57af50a0ca9aaee928a3956b2c0a8958e70bb \
-                    size    322518811
+                    sha256  ce877c009b615fb3c29c62d3e69746af91277f1bfb684edf3ee710b3df3e1655 \
+                    size    23067230
 
 # The archive holds the whole workspace and its Cargo.lock; only the qrscan crate is built.
 # Keep the workspace release profile (overflow checks in the rxing reader) and never set
@@ -240,7 +240,7 @@ cargo.crates \
     proptest                                  1.12.0  b8530004ccb15eae51c7e40009fbe317f341f804db54dc033eec1c50be28cfa0 \
     pxfm                                      0.1.29  e0c5ccf5294c6ccd63a74f1565028353830a9c2f5eb0c682c355c471726a6e3f \
     qrcode                                    0.14.1  d68782463e408eb1e668cf6152704bd856c78c5b6417adaee3203d8f4c1fc9ec \
-    qrcode-ai-rxing                           0.10.1  351b42d14caa6a38b28a787f0ad2b039773c78524ea516b0694119c919256b41 \
+    qrcode-ai-rxing                           0.10.2  207e4e182b54f3544a3cae0df0e4ef211c3833efd08ecbdf4d8c9f28060f43a3 \
     quick-error                                1.2.3  a1d01941d82fa2ab50be1e79e6714289dd7cde78eba4c074bc5a4374f650dfe0 \
     quick-error                                2.0.1  a993555f31e5a609f617c12db6250dedcac1b0a85076912c436e6fc9b2c8e6a3 \
     quote                                     1.0.47  1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001 \

@@ -43,20 +43,20 @@
 ฉลากของกล่องเงาะและมังคุดนี้มีคิวอาร์โค้ดหนึ่งตัวและบาร์โค้ดหนึ่งตัว ติดตั้ง `qrscan` ด้วย Homebrew บน macOS หรือ Linux ([Windows และระบบอื่น](#บรรทัดคำสั่ง)) แล้วอ่านรูปนี้:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/th/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 สแกนครั้งเดียวได้ครบทั้งสองโค้ด คือลิงก์จากคิวอาร์โค้ดและรหัสสินค้าจากบาร์โค้ด:
 
 ```text
-["qr_code","https://qrcode-ai.com/th-TH"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/th-TH
+code128	STOCK-4827
 ```
 
-ในตัวอย่างนี้ [`jq`](https://jqlang.org) เลือกข้อมูลสองส่วนออกมาจากรายงาน ถ้าไม่ใช้ `jq` คำสั่ง `qrscan parcel.jpg` จะเขียนรายงานทั้งหมดเป็น JSON พร้อมตำแหน่งของแต่ละโค้ดในรูป ส่วน `qrscan parcel.jpg --pretty` จะแสดงสรุปที่อ่านง่าย
+ในตัวอย่างนี้ `--plain` เขียนหนึ่งบรรทัดต่อหนึ่งโค้ด โดยมีรูปแบบและข้อความของโค้ดนั้น ถ้าไม่ใช้ `--plain` คำสั่ง `qrscan parcel.jpg` จะเขียนรายงานทั้งหมดเป็น JSON พร้อมตำแหน่งของแต่ละโค้ดในรูป ส่วน `qrscan parcel.jpg --pretty` จะแสดงสรุปที่อ่านง่าย
 
 อยากลองโดยไม่ต้องติดตั้งอะไรเลย [หน้าทดลองใช้](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/th/) อ่านภาพของคุณในเบราว์เซอร์ด้วยเอนจินตัวเดียวกัน
 
@@ -92,14 +92,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/th/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 [ภาพทดสอบ](../assets/scenes/README.md) ทั้งแปดภาพ พร้อมข้อความที่ถูกต้องของทุกโค้ด อยู่ในรีโพซิทอรี (ภาษาอังกฤษ)
 
 ## การติดตั้ง
 
-ทุกแพ็กเกจใช้เอนจินเดียวกัน และรายงานมีโครงสร้างเหมือนกันทุกที่ เวอร์ชันที่ใช้ได้ตอนนี้คือ 0.14.2 หน้าของแพ็กเกจและส่วนขยายบนเว็บที่ให้ดาวน์โหลดส่วนใหญ่เป็นภาษาอังกฤษ
+ทุกแพ็กเกจใช้เอนจินเดียวกัน และรายงานมีโครงสร้างเหมือนกันทุกที่ เวอร์ชันที่ใช้ได้ตอนนี้คือ 0.15.0 หน้าของแพ็กเกจและส่วนขยายบนเว็บที่ให้ดาวน์โหลดส่วนใหญ่เป็นภาษาอังกฤษ
 
 ### บรรทัดคำสั่ง
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | สำหรับ | วิธีติดตั้ง |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android ด้วย Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android ด้วย Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS และ macOS ด้วย Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# และ .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

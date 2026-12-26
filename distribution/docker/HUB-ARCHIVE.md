@@ -86,6 +86,6 @@ thibautmelen/qrcode-ai-scanner@sha256:48b40b5f1abcf6eeb52b93bc0c8b9413babfe24801
 - It holds [two security defects](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories) and gets no fix. Do not give it pictures sent by people you do not know: use the current image.
 - It can miss a barcode that sits beside a QR code. The current image reads both.
 - Its report carries scanner `0.10.0`, pipeline `3` and score contract `5`. The current image writes a newer report, so test your parser before you change the version.
-- It is licensed under **AGPL-3.0-or-later** ([license](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.10.0/LICENSE), [source of 0.10.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.10.0)). The current image is under `MIT AND Apache-2.0`.
+- It is licensed under **AGPL-3.0-or-later** ([license](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.10.0/LICENSE), [source of 0.10.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.10.0)). The current image is under `MIT AND Apache-2.0 AND ISC`.
 
 [Scanner source](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) · [Every way to install it](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/distribution/README.md) · [QR Code AI](https://qrcode-ai.com/en-US)

@@ -148,6 +148,6 @@ The [QR code scanner JavaScript guide](https://qrcode-ai.com/en-US/qr-code-scann
 
 ## License
 
-`MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. JSR can name one license only, so its page shows Apache-2.0. The package holds both license texts, the GS1 `NOTICE` and the third-party notices: keep them with any copy.
+`MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. JSR can name one license only, so its page shows Apache-2.0. The package holds the MIT and Apache-2.0 texts, the GS1 `NOTICE` and the third-party notices with the ISC text: keep them with any copy.
 
 Open source from [QR Code AI](https://qrcode-ai.com/en-US).

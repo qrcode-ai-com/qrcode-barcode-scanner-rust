@@ -45,20 +45,20 @@
 这箱甜柿和红茶的标签上有一个二维码和一个条形码。在 macOS 或 Linux 上用 Homebrew 安装 `qrscan`（[Windows 和其他系统](#命令行)），然后读取这张图片：
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-cn/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 扫描一次，两个码都读到了：二维码里的链接，以及条形码里的物料编码。
 
 ```text
-["qr_code","https://qrcode-ai.com/zh-CN"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/zh-CN
+code128	STOCK-4827
 ```
 
-这里用 [`jq`](https://jqlang.org) 从报告中挑出两个字段。不用 `jq` 时，`qrscan parcel.jpg` 会以 JSON 输出完整报告，包括每个码在图片中的位置；`qrscan parcel.jpg --pretty` 则显示便于阅读的摘要。
+这里用 `--plain` 为每个码输出一行，包含它的格式和内容。不用 `--plain` 时，`qrscan parcel.jpg` 会以 JSON 输出完整报告，包括每个码在图片中的位置；`qrscan parcel.jpg --pretty` 则显示便于阅读的摘要。
 
 想先试试，不想安装？这个[演示页面](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-cn/)用同一个引擎，直接在浏览器里识别你的图片。
 
@@ -94,14 +94,14 @@ qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/zh-cn/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 八张[示例图片](../assets/scenes/README.md)和每个码的准确内容都在仓库里（英文）。
 
 ## 安装
 
-所有软件包都使用同一个引擎，报告的结构也完全一致。目前可以安装的版本是 0.14.2。各软件包和扩展商店的页面大多是英文。
+所有软件包都使用同一个引擎，报告的结构也完全一致。目前可以安装的版本是 0.15.0。各软件包和扩展商店的页面大多是英文。
 
 ### 命令行
 
@@ -216,7 +216,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | 适用于 | 安装方式 |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android（Kotlin）<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS 和 macOS（Swift）<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# 和 .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

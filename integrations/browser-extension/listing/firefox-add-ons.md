@@ -1,4 +1,4 @@
-# Firefox Add-ons · QR Code & Barcode Scanner 0.1.10
+# Firefox Add-ons · QR Code & Barcode Scanner 0.1.11
 
 How to update the public add-on,
 <https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 25 December 2026 it shows
@@ -10,23 +10,23 @@ the publisher's.
 
 | What | Value |
 |---|---|
-| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.10.zip` |
-| SHA-256 | `bbee6ce98d6f0b64b9e3b8bd0c5c185f1e92847c31a8040b5199e822386bad76` |
-| Source package | `build/qrcode-barcode-scanner-source-0.1.10.zip` |
-| SHA-256 | `2a3a9e466adcb1199e60f9f5aa7a3626880070bf7219a75f38fab058689bf9e7` |
+| Add-on | `build/qrcode-barcode-scanner-firefox-0.1.11.zip` |
+| SHA-256 | `b89c0ec97981cb4236491c74f2c5fd3673bc9114ad445a8e6a2b924fa92c5480` |
+| Source package | `build/qrcode-barcode-scanner-source-0.1.11.zip` |
+| SHA-256 | `38a03b9aabfce4c502d391e3fb299785012fd48f9e8d8bd9e682468597d71b57` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
-| Manifest | Manifest V3, version 0.1.10, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
+| Manifest | Manifest V3, version 0.1.11, 59 languages, add-on ID `qrcode-barcode-scanner@qrcode-ai.com`, `strict_min_version` 142.0, `data_collection_permissions` `{"required": ["none"]}`, permission `contextMenus` only, optional host permissions `https://*/*` and `http://*/*` |
 
 Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash differs, do not
 upload: rebuild from a clean checkout of `main`.
 
 The source package holds the texts of the listing, so its hash changes with them.
 
-**What 0.1.10 changes.** The scanner engine is 0.14.2. It is a security update: a crafted picture could
-hold a scan or exhaust the memory. The help link opens the page of your language. The texts of the
-listing are those of 0.1.9.
+**What 0.1.11 changes.** The scanner engine is 0.15.0. A picture with several QR codes gives more of
+them, and fewer barcodes that are not there are shown. A screen reader says the text of each code
+once. The listing says "picture" where it said "photo" for our samples, in 32 captions.
 
 **Minimum version.** Desktop Firefox reads `data_collection_permissions` from 140 and Firefox
 for Android from 142; with 142 the linter reports nothing. The current releases are Firefox 160
@@ -46,7 +46,7 @@ reviewer notes and the texts of the 44 languages:
 ```sh
 node_modules/.bin/web-ext sign --source-dir build/firefox --channel listed \
   --amo-metadata build/amo-metadata.json \
-  --upload-source-code build/qrcode-barcode-scanner-source-0.1.10.zip \
+  --upload-source-code build/qrcode-barcode-scanner-source-0.1.11.zip \
   --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET"
 ```
 
@@ -64,19 +64,19 @@ one field per language, `summary_pt-br` for example, so one save sends the 44 la
 the new version is public: the texts describe it, and the description names the parcel label of the
 first picture.
 
-**License.** The extension's own files are MIT, and the bundled engine 0.14.2 is `MIT AND
-Apache-2.0`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks
+**License.** The extension's own files are MIT, and the bundled engine 0.15.0 is `MIT AND
+Apache-2.0 AND ISC`: Apache-2.0 covers the GS1 Barcode Syntax Dictionary it holds, the tables and checks
 generated or rewritten from it, and its reader parts derived from rxing. Its search for
 QR Code grids derives from rqrr and quirc, under MIT and ISC notices. No preset of the store
-states both, so the license is custom: the MIT text, with a paragraph on the engine and its
-Apache-2.0 parts.
+states the three, so the license is custom: the MIT text, with a paragraph on the engine and its
+Apache-2.0 and ISC parts.
 
 ## Review
 
 Signing "can take up to 24 hours", and a human review can follow "at any time after
 submission". The reviewer reads [SOURCE.md](../SOURCE.md) in the source package: it rebuilds
 every archive with `npm ci --omit=dev --ignore-scripts` and `npm run build-for-amo`, and gives
-the steps to rebuild the WebAssembly module from its Rust source at tag v0.14.2. The repository's
+the steps to rebuild the WebAssembly module from its Rust source at tag v0.15.0. The repository's
 CI runs those steps on every change (job `wasm-rebuild`) and requires the module's pinned
 SHA-256.
 

@@ -3,9 +3,11 @@
 What each version of the JupyterLab extension `jupyterlab-qrcode-barcode-scanner` changed. The dates
 are those of the releases on PyPI; the newest entry carries the date it was prepared.
 
-## 0.1.7 (25 December 2026)
+## 0.1.7 (26 December 2026)
 
 - The keyboard enters the engine's full report in every browser, Safari included, and a screen reader says its name.
+- Bundles the scanner engine 0.15.0. An image with several QR codes gives more of them, and fewer barcodes that are not there are listed.
+- A PDF, a HEIC photo or a web page saved as `.png` is named in the panel, with what to do about it.
 
 ## 0.1.6 (24 December 2026)
 

@@ -19,8 +19,8 @@ The values and the steps for a home project that serves `qrscan` to openSUSE Tum
 ```text
 qrscan reads every QR code and barcode in an image file and prints a JSON report with the text, the format and the position of each code. It works offline: no account, no upload and no network access.
 
-Print the text of each code, one per line:
-qrscan label.jpg | jq -r '.detections[].content.text'
+Print the format and the text of each code, one per line:
+qrscan label.jpg --plain
 
 It ends with 0 when it found a code, 1 when it found none and 2 when it could not read the image. It reads PNG, JPEG, WebP and GIF files.
 
@@ -70,7 +70,7 @@ osc mkpac qrcode-barcode-scanner && cd qrcode-barcode-scanner
 cp "$recipe"/qrcode-barcode-scanner.spec "$recipe"/qrcode-barcode-scanner.changes "$recipe"/_service .
 osc service manualrun
 osc addremove
-osc commit -m "qrscan 0.14.2"
+osc commit -m "qrscan 0.15.0"
 osc results --watch
 ```
 

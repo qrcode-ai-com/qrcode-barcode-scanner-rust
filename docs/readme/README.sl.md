@@ -43,20 +43,20 @@ Ta odprtokodni bralnik je namenjen skeniranju QR kode in črtne kode na vašem r
 Na nalepki tega paketa z marelicami sta ena koda QR in ena črtna koda. Namestite `qrscan` z orodjem Homebrew v sistemu macOS ali Linux ([Windows in drugi sistemi](#ukazna-vrstica)), nato preberite sliko:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sl/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Eno skeniranje vrne obe kodi: povezavo iz kode QR in šifro artikla iz črtne kode.
 
 ```text
-["qr_code","https://qrcode-ai.com/sl-SI"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/sl-SI
+code128	STOCK-4827
 ```
 
-Tu [`jq`](https://jqlang.org) iz poročila izbere dve polji. Brez njega `qrscan parcel.jpg` izpiše celotno poročilo v zapisu JSON s položajem vsake kode na sliki, `qrscan parcel.jpg --pretty` pa pokaže povzetek, ki ga je lahko brati.
+Tu `--plain` za vsako kodo izpiše eno vrstico z njeno obliko zapisa in besedilom. Brez `--plain` ukaz `qrscan parcel.jpg` izpiše celotno poročilo v zapisu JSON s položajem vsake kode na sliki, `qrscan parcel.jpg --pretty` pa pokaže povzetek, ki ga je lahko brati.
 
 Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sl/) bere vaše slike kar v brskalniku z istim pogonom.
 
@@ -92,14 +92,14 @@ Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/sl/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Osem [vzorčnih slik](../assets/scenes/README.md) in natančno besedilo vsake kode je v repozitoriju (v angleščini).
 
 ## Namestitev
 
-Vsi paketi uporabljajo isti pogon in poročilo je povsod enako zgrajeno. Izdana različica je 0.14.2. Strani paketov in trgovine z razširitvami so večinoma v angleščini.
+Vsi paketi uporabljajo isti pogon in poročilo je povsod enako zgrajeno. Izdana različica je 0.15.0. Strani paketov in trgovine z razširitvami so večinoma v angleščini.
 
 ### Ukazna vrstica
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Namestitev |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS in macOS, v Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# in .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

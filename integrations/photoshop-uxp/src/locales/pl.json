@@ -15,7 +15,7 @@
   "hide": "Ukryj pełny raport",
   "tools": "Otwiera qrcode-ai.com w przeglądarce.",
   "about": "QR Code AI przetwarza obrazy lokalnie w tym panelu.",
-  "source": "Otwarty kod źródłowy · MIT AND Apache-2.0",
+  "source": "Otwarty kod źródłowy · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Najpierw otwórz dokument.",
   "noSelection": "Zaznacz obszar lub zeskanuj cały dokument.",
   "unsupported": "Nieobsługiwany format ({detail}). Wybierz PNG, JPEG, WebP lub GIF.",

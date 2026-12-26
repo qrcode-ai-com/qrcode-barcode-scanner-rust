@@ -31,13 +31,14 @@ linije</a> i <a href="https://qrcode-ai.com/sr-RS/barkod-skener/cli">čitanje ba
 linije</a>.</p>
 
 <h3 id="first-scan">Isprobajte instalaciju na jednoj oglednoj slici</h3>
-<p>Slika koju preuzimate prikazuje paket sa dva koda na nalepnici. Kraj komande, sa alatkom
-<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>, ostavlja samo format i tekst svakog koda.</p>
+<p>Slika koju preuzimate prikazuje paket sa dva koda na nalepnici. Sa opcijom <code>--plain</code> komanda ispisuje
+po jedan red za svaki kod, sa njegovim formatom i tekstom. Starija verzija <code>qrscan</code> ne poznaje opciju
+<code>--plain</code>: bez nje komanda ispisuje izveštaj u JSON formatu.</p>
 <pre tabindex="0" aria-label="Komande koje čitaju sliku paketa i njihov rezultat"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -121,13 +122,13 @@ ComfyUI</a></li>
 <h2 id="try">Isprobajte pre instalacije</h2>
 <ul>
 <li>U pregledaču: <a {{demo}}>demo modula za čitanje</a>{{demo.note}} i njegov kod otvoren na
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitzu</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitzu</a>
 (na engleskom)</li>
 <li>U svesci:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> ili
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (na engleskom)</li>
 <li>Na gotovoj strani:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (na engleskom)

@@ -15,7 +15,7 @@
   "hide": "詳細レポートを非表示",
   "tools": "ブラウザーで qrcode-ai.com を開きます。",
   "about": "QR Code AI はこのパネル内で画像をローカル処理します。",
-  "source": "オープンソース · MIT AND Apache-2.0",
+  "source": "オープンソース · MIT AND Apache-2.0 AND ISC",
   "noDocument": "まずドキュメントを開いてください。",
   "noSelection": "範囲を選択するか、ドキュメント全体をスキャンしてください。",
   "unsupported": "この形式（{detail}）には対応していません。PNG、JPEG、WebP、GIF のいずれかを選んでください。",

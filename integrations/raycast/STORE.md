@@ -52,4 +52,4 @@ To check the extension against a text you chose, make an image with the [QR code
 
 ## License
 
-The extension is MIT. It carries no engine code: it runs the `qrscan` you install as a separate program, licensed MIT and Apache-2.0. The source of both is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), maintained for [QR Code AI](https://qrcode-ai.com/en-US).
+The extension is MIT. It carries no engine code: it runs the `qrscan` you install as a separate program, licensed MIT, Apache-2.0 and ISC. The source of both is in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust), maintained for [QR Code AI](https://qrcode-ai.com/en-US).

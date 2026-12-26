@@ -28,13 +28,14 @@ Dois guias em português explicam as opções: <a href="https://qrcode-ai.com/pt
 
 <h3 id="first-scan">Teste a instalação com uma imagem de exemplo</h3>
 <p>A imagem baixada mostra uma caixa com dois códigos na etiqueta.
-O final do comando usa o <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a> para
-deixar só o formato e o texto de cada um.</p>
+Com <code>--plain</code>, o comando mostra
+uma linha para cada código, com o formato e o texto. Uma versão mais antiga do <code>qrscan</code> não conhece
+<code>--plain</code>: sem essa opção, o comando mostra o relatório em JSON.</p>
 <pre tabindex="0" aria-label="Comandos que escaneiam a imagem da caixa, e o resultado"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/pt-br/parcel.jpg
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","https://qrcode-ai.com/pt-BR"]
-["code128","STOCK-4827"]</span></code></pre>
+<span class="output">qr_code	https://qrcode-ai.com/pt-BR
+code128	STOCK-4827</span></code></pre>
 <figure class="sample">
 <img src="/assets/pt-br/parcel.webp" width="960" height="640" loading="lazy" alt="Uma caixa cor-de-rosa vista de cima sobre uma mesa cor-de-rosa; a etiqueta em português tem um QR Code roxo-escuro sobre fundo rosa-claro e um código de barras largo, entre goiabas cortadas, cajus, grãos de café e uma folha de bananeira.">
 <figcaption>
@@ -102,10 +103,10 @@ em inglês.</p>
 <h2 id="try">Teste antes de instalar</h2>
 <ul>
 <li>No seu navegador: a <a {{demo}}>demo do leitor</a> e o código dela aberto no
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a> (em inglês)</li>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a> (em inglês)</li>
 <li>Em um notebook: <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.pt-BR.ipynb" hreflang="pt-BR">Google Colab</a> ou, em inglês,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> e
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a></li>
 <li>Em uma página hospedada: <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (em inglês) ou
 <a href="https://qrcode-barcode-scanner.streamlit.app/?lang=pt-br" hreflang="pt-BR">Streamlit</a></li>
 </ul>

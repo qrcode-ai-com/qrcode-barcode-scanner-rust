@@ -68,18 +68,18 @@ How do I build the qrscan command with Nix and test it? This is about QR Code & 
 
 ```sh
 curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 ```text
-["qr_code","https://qrcode-ai.com"]
-["data_matrix","CRATE-07"]
-["aztec","PAID 14.50"]
-["ean13","2400612002405"]
-["code128","48120612"]
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
-Without `jq`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The picture stays on your computer.
+`--plain` prints one line for each code, and `--budget-ms 0` removes the time limit. Without `--plain`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The picture stays on your computer.
 
 `nix profile upgrade` moves an installed command to the newest release, and `nix profile remove` removes it.
 
@@ -89,14 +89,13 @@ Without `jq`, the command prints the full JSON report, and `qrscan --pretty mark
 |---|---|
 | `experimental Nix feature 'nix-command' is disabled` | Add `experimental-features = nix-command flakes` to `nix.conf`. |
 | A long build at the first run | Nix compiles the program from its source once, then keeps it. |
-| `jq: command not found` | Run it from Nix too: `nix shell nixpkgs#jq`. |
-| `"detections":[]` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
+| `no code found` for a picture that shows a code | Crop closer, use a sharper photo, and read [why a code does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning). |
 
 Report a problem in the [scanner repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues). The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
 
 ## What the flake builds
 
-[package.nix](package.nix) uses the Rust platform of the Nixpkgs revision that [flake.lock](flake.lock) pins. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.14.2/qrcode-barcode-scanner-cli-0.14.2-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. Nix then runs the tests of the crate, and scans an image with a QR code and a Code 128 in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds the flake on Linux for both architectures and scans the same image. The Mac build is not part of that workflow.
+[package.nix](package.nix) uses the Rust platform of the Nixpkgs revision that [flake.lock](flake.lock) pins. It compiles only the `qrcode-barcode-scanner-cli` crate from the [release source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-source.tar.gz), whose SHA-256 it pins, with the exact crates of its `Cargo.lock`. Nix then runs the tests of the crate, and scans an image with a QR code and a Code 128 in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds the flake on Linux for both architectures and scans the same image. The Mac build is not part of that workflow.
 
 ## What it reads
 
@@ -128,7 +127,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.14.2 is licensed `MIT AND Apache-2.0`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the reader code it retains. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.15.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

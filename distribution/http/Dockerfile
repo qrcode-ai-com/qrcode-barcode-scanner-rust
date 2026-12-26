@@ -1,4 +1,4 @@
-# The QR Code & Barcode Scanner HTTP service. It installs the published engine 0.14.2 from npm,
+# The QR Code & Barcode Scanner HTTP service. It installs the published engine 0.15.0 from npm,
 # pinned with its six native packages by package-lock.json, compiles nothing and serves
 # server.mjs as a non-root user. The native engine comes from its linux-x64-gnu or
 # linux-arm64-gnu package, so the base is glibc: Chainguard's Node.js image, built on Wolfi, with
@@ -10,8 +10,8 @@ FROM cgr.dev/chainguard/node:latest@sha256:707831aeb4f176a0acc04436a846375386fed
 ARG SOURCE_REVISION=""
 LABEL org.opencontainers.image.title="QR Code & Barcode Scanner HTTP service" \
       org.opencontainers.image.description="Send an image over HTTP and get back every QR code and barcode it holds, as JSON. Open source and self-hosted: images are scanned in memory and never stored." \
-      org.opencontainers.image.version="0.1.9" \
-      org.opencontainers.image.licenses="MIT AND Apache-2.0" \
+      org.opencontainers.image.version="0.1.10" \
+      org.opencontainers.image.licenses="MIT AND Apache-2.0 AND ISC" \
       org.opencontainers.image.source="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust" \
       org.opencontainers.image.url="https://qrcode-ai.com/en-US/qr-code-scanner" \
       org.opencontainers.image.documentation="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/distribution/http" \
@@ -31,7 +31,7 @@ WORKDIR /opt/qrscan-http
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts \
     && npm cache clean --force \
-    && test "$(node -p 'require("@qrcode-ai-com/qrcode-barcode-scanner/package.json").version')" = 0.14.2
+    && test "$(node -p 'require("@qrcode-ai-com/qrcode-barcode-scanner/package.json").version')" = 0.15.0
 # SOURCE.json names the engine commit this tree was generated from; the service names it as its source.
 COPY server.mjs LICENSE LICENSE-NOTES.md SOURCE.json* ./
 COPY licenses/ ./licenses/

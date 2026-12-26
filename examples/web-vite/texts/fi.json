@@ -243,7 +243,7 @@
       },
       {
         "question": "Voinko käyttää lukijaa kaupallisessa tuotteessa?",
-        "answer": "Kyllä. Lukija on avointa lähdekoodia. Tämän sivun npm-paketilla on MIT- ja Apache-2.0-lisenssit, ja molemmat sallivat kaupallisen käytön, kun säilytät lisenssitekstit."
+        "answer": "Kyllä. Lukija on avointa lähdekoodia. Tämän sivun npm-paketilla on MIT-, Apache-2.0- ja ISC-lisenssit, ja kaikki kolme sallivat kaupallisen käytön, kun säilytät lisenssitekstit."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Nimi, versio ja SHA-256 tulevat asennetusta paketista. Moottorin version kertoo moduuli, joka toimii tällä sivulla."
   },
   "footer": {
-    "license": "Lukijan moottorilla eli npm-paketilla `@qrcode-ai-com/qrcode-barcode-scanner-wasm` on MIT- ja Apache-2.0-lisenssit. [MIT-lisenssi](license_mit), [Apache-lisenssi 2.0](license_apache) ja [GS1-ilmoitus](license_notice) ovat sivun mukana englanniksi.",
+    "license": "Lukijan moottorilla eli npm-paketilla `@qrcode-ai-com/qrcode-barcode-scanner-wasm` on MIT-, Apache-2.0- ja ISC-lisenssit. [MIT-lisenssi](license_mit), [Apache-lisenssi 2.0](license_apache) ja [GS1-ilmoitus](license_notice) ovat sivun mukana englanniksi.",
     "makers": "QR Code & Barcode Scanner on avointa lähdekoodia. Sen tekivät [QR Code AI](home) -palvelua varten Thibaut Mélen ja Nicolas Cella, SuperNovae Studio.",
     "marks": "Ohjelmointikielten ja tuotteiden nimet kuuluvat omistajilleen, eivätkä ne tarkoita, että omistajat tukevat tätä sivua.",
     "languages": "Tämä sivu muilla kielillä"

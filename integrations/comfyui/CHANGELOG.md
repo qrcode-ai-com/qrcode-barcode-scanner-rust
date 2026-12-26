@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.9
+
+- Engine 0.15.0. The `frame` profile now reads 157 of our 172 artistic test pictures, against 44 before. An image with several QR codes gives more of them with `fast` and `full`.
+- Fewer barcodes that are not there are reported. `versions.pipeline` in the report is now 6.
+
 ## 0.1.8
 
 - Engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).

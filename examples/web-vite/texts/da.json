@@ -243,7 +243,7 @@
       },
       {
         "question": "Må jeg bruge scanneren i et kommercielt produkt?",
-        "answer": "Ja. Scanneren er open source. Npm-pakken på denne side har licenserne MIT og Apache-2.0, og begge tillader kommerciel brug, når du beholder licensteksterne."
+        "answer": "Ja. Scanneren er open source. Npm-pakken på denne side har licenserne MIT, Apache-2.0 og ISC, og alle tre tillader kommerciel brug, når du beholder licensteksterne."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Navnet, versionen og SHA-256 kommer fra den installerede pakke. Motorens version kommer fra det modul, der kører på denne side."
   },
   "footer": {
-    "license": "Scannerens motor, npm-pakken `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, har licenserne MIT og Apache-2.0. [MIT-licensen](license_mit), [Apache-licensen 2.0](license_apache) og [GS1-meddelelsen](license_notice) følger med siden på engelsk.",
+    "license": "Scannerens motor, npm-pakken `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, har licenserne MIT, Apache-2.0 og ISC. [MIT-licensen](license_mit), [Apache-licensen 2.0](license_apache) og [GS1-meddelelsen](license_notice) følger med siden på engelsk.",
     "makers": "QR Code & Barcode Scanner er open source og er lavet til [QR Code AI](home) af Thibaut Mélen og Nicolas Cella, SuperNovae Studio.",
     "marks": "Navne på programmeringssprog og produkter tilhører deres ejere og betyder ikke, at de støtter denne side.",
     "languages": "Denne side på andre sprog"

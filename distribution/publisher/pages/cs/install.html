@@ -33,13 +33,14 @@ příkazového řádku</a> a
 čárových kódů z příkazového řádku</a>.</p>
 
 <h3 id="first-scan">Vyzkoušejte instalaci na jednom ukázkovém obrázku</h3>
-<p>Obrázek, který stáhnete, ukazuje balík se dvěma kódy na štítku. Konec příkazu s nástrojem <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>
-nechá jen formát a text každého kódu.</p>
+<p>Obrázek, který stáhnete, ukazuje balík se dvěma kódy na štítku. S volbou <code>--plain</code> příkaz vypíše
+pro každý kód jeden řádek s jeho formátem a textem. Starší verze <code>qrscan</code> volbu
+<code>--plain</code> nezná: bez ní příkaz vypíše zprávu ve formátu JSON.</p>
 <pre tabindex="0" aria-label="Příkazy, které přečtou obrázek balíku, a jejich výsledek"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -122,13 +123,13 @@ ComfyUI</a></li>
 <h2 id="try">Vyzkoušejte před instalací</h2>
 <ul>
 <li>V prohlížeči: <a {{demo}}>demo čtecího jádra</a>{{demo.note}} a jeho kód otevřený na
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (anglicky)</li>
 <li>V notebooku:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> nebo
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (anglicky)</li>
 <li>Na hotové stránce:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (anglicky)

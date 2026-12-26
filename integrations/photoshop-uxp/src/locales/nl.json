@@ -15,7 +15,7 @@
   "hide": "Volledig rapport verbergen",
   "tools": "Opent qrcode-ai.com in de browser.",
   "about": "QR Code AI verwerkt afbeeldingen lokaal in dit deelvenster.",
-  "source": "Open broncode · MIT AND Apache-2.0",
+  "source": "Open broncode · MIT AND Apache-2.0 AND ISC",
   "noDocument": "Open eerst een document.",
   "noSelection": "Maak een selectie of scan het hele document.",
   "unsupported": "Dit formaat wordt niet ondersteund ({detail}). Kies PNG, JPEG, WebP of GIF.",

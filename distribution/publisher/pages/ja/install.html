@@ -19,12 +19,12 @@
 <p>OSごとのアーカイブとチェックサムは<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases" hreflang="en">リリースページ</a>（英語）にあります。各リポジトリが配布中のバージョンの一部は、<a href="https://repology.org/project/qrcode-barcode-scanner/versions" hreflang="en">Repology</a>（英語）で確認できます。オプションの説明は、日本語の<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/cli">QRコード用コマンドラインガイド</a>と<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/cli">バーコード用コマンドラインガイド</a>をご覧ください。</p>
 
 <h3 id="first-scan">サンプル画像1枚で動作を確認する</h3>
-<p>ダウンロードするのは、送り状に2つのコードが付いた荷物の画像です。コマンドの後半では<a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>を使い、形式と文字列だけを取り出しています。</p>
+<p>ダウンロードするのは、送り状に2つのコードが付いた荷物の画像です。<code>--plain</code>を付けると、コードごとに形式と文字列を1行で出力します。古いバージョンの<code>qrscan</code>では<code>--plain</code>を使えません。その場合は付けずに実行すると、JSONで出力します。</p>
 <pre tabindex="0" aria-label="荷物の画像をスキャンするコマンドとその結果"><code>curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/ja/parcel.jpg
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","https://qrcode-ai.com/ja-JP"]
-["code128","STOCK-4827"]</span></code></pre>
+<span class="output">qr_code	https://qrcode-ai.com/ja-JP
+code128	STOCK-4827</span></code></pre>
 <figure class="sample">
 <img src="/assets/ja/parcel.webp" width="960" height="640" loading="lazy" alt="藍色の布の上のクラフト紙色の箱を真上から見た画像。日本語の送り状には淡い黄色の地に紺色のQRコードと横長のバーコード。まわりには柚子、煎茶の入った茶筒、木の茶さじ、急須。">
 <figcaption>
@@ -79,8 +79,8 @@ qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.
 
 <h2 id="try">インストール前に試す</h2>
 <ul>
-<li>ブラウザーで：<a {{demo}}>エンジンのデモ</a>、またはそのコードを<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>で（英語）</li>
-<li>ノートブックで：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb" hreflang="ja">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a>（英語）、<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英語）</li>
+<li>ブラウザーで：<a {{demo}}>エンジンのデモ</a>、またはそのコードを<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>で（英語）</li>
+<li>ノートブックで：<a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb" hreflang="ja">Google Colab</a>、<a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a>（英語）、<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>（英語）</li>
 <li>公開ページで：<a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a>（英語）、<a href="https://qrcode-barcode-scanner.streamlit.app/?lang=ja" hreflang="ja">Streamlit</a></li>
 </ul>
 <p>テスト用のコードは、<a href="https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">QRコード作成</a>や<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90">バーコード作成</a>で用意できます。入力した文字列を控えておき、スキャン結果と比べてください。印刷済みのコードには、iPhoneとAndroidで無料で使える<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">QRコード読み取りアプリ</a>と<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app">バーコード読み取りアプリ</a>があります。ほかのツールでの使い方は、<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">QRコードのガイド一覧</a>と<a href="https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations">バーコードのガイド一覧</a>にまとめています。</p>

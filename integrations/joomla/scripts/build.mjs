@@ -76,8 +76,8 @@ export function scannerPackage(root = HERE) {
   if (installed.version !== pinned) fail(`${ENGINE_PACKAGE} ${installed.version} installed, ${pinned} pinned`);
   // LICENSE-ENGINE.txt and the manifests' <license> tags state the engine's license: a change of it
   // needs a review of those texts before a build.
-  if (installed.license !== 'MIT AND Apache-2.0') {
-    fail(`${ENGINE_PACKAGE} ${pinned} is licensed ${installed.license}, not MIT AND Apache-2.0`);
+  if (installed.license !== 'MIT AND Apache-2.0 AND ISC') {
+    fail(`${ENGINE_PACKAGE} ${pinned} is licensed ${installed.license}, not MIT AND Apache-2.0 AND ISC`);
   }
   if (!/^MIT License\n/.test(readFileSync(join(directory, 'LICENSE'), 'utf8'))) {
     fail(`${ENGINE_PACKAGE} ${pinned} does not ship the MIT License text`);
@@ -163,7 +163,7 @@ media/mod_qrcodebarcodescanner/vendor/qrcode-barcode-scanner-wasm/:
   qrcode-barcode-scanner_bg.wasm       the compiled engine (WebAssembly)
   build-info.json, package.json        how the module was built, and its SHA-256
 
-They are licensed MIT AND Apache-2.0: MIT for the engine's project-authored source
+They are licensed MIT AND Apache-2.0 AND ISC: MIT for the engine's project-authored source
 (vendor/qrcode-barcode-scanner-wasm/LICENSE), Apache-2.0 (LICENSE-APACHE-2.0 beside it) for the
 GS1 Barcode Syntax Dictionary the engine holds, the tables and checks generated or rewritten
 from it, and the parts of its reader derived from rxing. Its search for QR Code

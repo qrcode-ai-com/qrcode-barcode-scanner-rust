@@ -243,7 +243,7 @@
       },
       {
         "question": "¿Puedo usar el lector en un producto comercial?",
-        "answer": "Sí. El lector es de código abierto. El paquete npm de esta página tiene las licencias MIT y Apache-2.0, y ambas permiten el uso comercial si conservas sus avisos."
+        "answer": "Sí. El lector es de código abierto. El paquete npm de esta página tiene las licencias MIT, Apache-2.0 e ISC, y las tres permiten el uso comercial si conservas sus avisos."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "El nombre, la versión y el SHA-256 vienen del paquete instalado. La versión del motor la indica el módulo que se ejecuta en esta página."
   },
   "footer": {
-    "license": "El motor del lector, el paquete npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, tiene las licencias MIT y Apache-2.0. La [licencia MIT](license_mit), la [licencia Apache 2.0](license_apache) y el [aviso GS1](license_notice) acompañan a esta página, en inglés.",
+    "license": "El motor del lector, el paquete npm `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, tiene las licencias MIT, Apache-2.0 e ISC. La [licencia MIT](license_mit), la [licencia Apache 2.0](license_apache) y el [aviso GS1](license_notice) acompañan a esta página, en inglés.",
     "makers": "QR Code & Barcode Scanner es de código abierto, creado para [QR Code AI](home) por Thibaut Mélen y Nicolas Cella, SuperNovae Studio.",
     "marks": "Los nombres de lenguajes y productos pertenecen a sus propietarios y no implican su respaldo.",
     "languages": "Esta página en otros idiomas"

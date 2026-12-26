@@ -36,13 +36,14 @@ QR кодове от командния ред</a> и
 на баркодове от командния ред</a>.</p>
 
 <h3 id="first-scan">Проверете инсталацията с едно примерно изображение</h3>
-<p>Изображението, което ще изтеглите, показва пратка с два кода на етикета. Краят на командата, с <a href="https://jqlang.org/download/" hreflang="en"><code>jq</code></a>,
-оставя само формата и текста на всеки код.</p>
+<p>Изображението, което ще изтеглите, показва пратка с два кода на етикета. С <code>--plain</code> командата извежда
+по един ред за всеки код с неговия формат и текст. По-стара версия на <code>qrscan</code> не познава
+<code>--plain</code>: без него командата извежда отчета в JSON.</p>
 <pre tabindex="0" aria-label="Командите, които прочитат изображението на пратката, и резултатът от тях"><code>curl -fLO {{parcel.original}}
-qrscan --budget-ms 0 parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 
-<span class="output">["qr_code","{{parcel.qr_code}}"]
-["code128","{{parcel.code128}}"]</span></code></pre>
+<span class="output">qr_code	{{parcel.qr_code}}
+code128	{{parcel.code128}}</span></code></pre>
 <figure class="sample">
 <img {{parcel}} loading="lazy">
 <figcaption>
@@ -126,13 +127,13 @@ ComfyUI</a></li>
 <h2 id="try">Опитайте, преди да инсталирате</h2>
 <ul>
 <li>В браузъра: <a {{demo}}>демото на модула</a>{{demo.note}} и кодът му, отворен в
-<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.14.2-r2/examples/web-vite" hreflang="en">StackBlitz</a>
+<a href="https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.15.0/examples/web-vite" hreflang="en">StackBlitz</a>
 (на английски)</li>
 <li>В тетрадка:
 <a href="https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ipynb" hreflang="en">Google
 Colab</a>,
 <a href="https://www.kaggle.com/code/qrcodeai/qr-code-barcode-scanner-demo" hreflang="en">Kaggle</a> или
-<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.14.2-r2?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
+<a href="https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ipynb" hreflang="en">Binder</a>
 (на английски)</li>
 <li>На готова страница:
 <a href="https://huggingface.co/spaces/qrcode-ai-com/qrcode-barcode-scanner" hreflang="en">Hugging Face</a> (на английски)

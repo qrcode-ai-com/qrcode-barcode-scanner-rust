@@ -243,7 +243,7 @@
       },
       {
         "question": "Můžu čtečku použít v komerčním produktu?",
-        "answer": "Ano. Čtečka má otevřený zdrojový kód. Npm balíček na této stránce má licence MIT a Apache-2.0 a obě komerční použití dovolují, pokud zachováte texty licencí."
+        "answer": "Ano. Čtečka má otevřený zdrojový kód. Npm balíček na této stránce má licence MIT, Apache-2.0 a ISC a všechny tři komerční použití dovolují, pokud zachováte texty licencí."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Název, verze a SHA-256 pocházejí z nainstalovaného balíčku. Verzi jádra hlásí modul, který běží na této stránce."
   },
   "footer": {
-    "license": "Jádro čtečky, npm balíček `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, má licence MIT a Apache-2.0. [Licence MIT](license_mit), [licence Apache 2.0](license_apache) a [oznámení GS1](license_notice) jsou u stránky v angličtině.",
+    "license": "Jádro čtečky, npm balíček `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, má licence MIT, Apache-2.0 a ISC. [Licence MIT](license_mit), [licence Apache 2.0](license_apache) a [oznámení GS1](license_notice) jsou u stránky v angličtině.",
     "makers": "QR Code & Barcode Scanner má otevřený zdrojový kód a pro [QR Code AI](home) ho vytvořili Thibaut Mélen a Nicolas Cella, SuperNovae Studio.",
     "marks": "Názvy programovacích jazyků a produktů patří jejich vlastníkům a neznamenají, že tuto stránku podporují.",
     "languages": "Tato stránka v jiných jazycích"

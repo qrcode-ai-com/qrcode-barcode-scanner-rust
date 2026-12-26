@@ -8,23 +8,18 @@ Download this picture and read it:
 
 ```sh
 curl --fail --location --output market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner -- /data/market.jpg --pretty | grep -E '^(content|symbology)'
+wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner -- /data/market.jpg --plain
 ```
 
 ```text
-content   https://qrcode-ai.com
-symbology QrCode
-content   CRATE-07
-symbology DataMatrix
-content   PAID 14.50
-symbology Aztec
-content   2400612002405
-symbology Ean13
-content   48120612
-symbology Code128
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
-Five codes, one command. Without `--pretty` the command prints a JSON report for a script: its `detections` list gives the format, the text, the raw bytes and the position of each code. A QR code also gets a quality score.
+Five codes, one command, and one line for each: its format, a tab and its text. Without `--plain` the command prints a JSON report for a script: its `detections` list gives the format, the text, the raw bytes and the position of each code. A QR code also gets a quality score.
 
 ## Use your own image
 
@@ -34,6 +29,7 @@ Options go after `--`:
 
 | Option | What it does |
 |---|---|
+| `--plain` | prints one line for each code instead of JSON |
 | `--pretty` | prints a summary for people instead of JSON |
 | `--budget-ms 0` | removes the time limit: use it when every code of the image matters |
 | `--profile fast` | a shorter search, for clear photos |
@@ -45,7 +41,7 @@ The [QR code scanner command line guide](https://qrcode-ai.com/en-US/qr-code-sca
 
 ![A cup of coffee and a croissant on a table, with no code in the picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/readme/objects/coffee-without-code.jpg)
 
-For this picture the report has an empty `detections` list, `--pretty` says `no QR code found`, and the command exits with 1. A script can rely on the exit code:
+For this picture the report has an empty `detections` list, `--plain` prints only the notice `no code found`, and the command exits with 1. A script can rely on the exit code:
 
 | Exit code | Meaning |
 |---|---|
@@ -78,4 +74,4 @@ To test with a value you know, make a [QR code for a link](https://qrcode-ai.com
 
 ## Source and licence
 
-Open source from [QR Code AI](https://qrcode-ai.com/en-US): [source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) on GitHub. Licence: `MIT AND Apache-2.0`. The licence texts and notices are in the package, in `/notices`.
+Open source from [QR Code AI](https://qrcode-ai.com/en-US): [source code](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust) and [issues](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues) on GitHub. Licence: `MIT AND Apache-2.0 AND ISC`. The licence texts and notices are in the package, in `/notices`.

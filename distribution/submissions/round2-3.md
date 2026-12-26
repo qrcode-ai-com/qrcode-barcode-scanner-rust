@@ -30,7 +30,7 @@ the marketplace is still at https://cursor.com/marketplace.
 | Display name | QR Code & Barcode Scanner |
 | Repository | https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin |
 | Description | QR code scanner and barcode scanner: read QR, Data Matrix, EAN, UPC, Code 128 and more in images on your computer. Works offline, without an account. |
-| License | MIT for the plugin and its MCP server; the engine is `MIT AND Apache-2.0` |
+| License | MIT for the plugin and its MCP server; the engine is `MIT AND Apache-2.0 AND ISC` |
 | Support | https://qrcode-ai-com.github.io/support/ |
 
 ## What the publisher terms ask of us

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.3 (26 December 2026)
+
+- Runs the published scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer
+  barcodes that are not there are returned.
+- A PDF, a HEIC photo or a web page sent as a picture is named in the error of the step.
+
 ## 0.1.2 (24 December 2026)
 
 - Runs the published scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).

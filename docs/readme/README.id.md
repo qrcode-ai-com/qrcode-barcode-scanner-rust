@@ -43,20 +43,20 @@ Scan barcode dan QR code langsung di komputer atau di dalam program Anda sendiri
 Label pada paket rambutan dan manggis ini memuat satu kode QR dan satu barcode. Pasang `qrscan` dengan Homebrew di macOS atau Linux ([Windows dan sistem lain](#baris-perintah)), lalu baca gambarnya:
 
 ```sh
-brew install qrcode-ai-com/tap/qrscan jq
+brew install qrcode-ai-com/tap/qrscan
 curl -fsSL -o parcel.jpg \
   https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/id/parcel.jpg
-qrscan parcel.jpg | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan parcel.jpg --plain
 ```
 
 Sekali scan, kedua kode langsung terbaca: tautan dari kode QR dan kode barang dari barcode.
 
 ```text
-["qr_code","https://qrcode-ai.com/id-ID"]
-["code128","STOCK-4827"]
+qr_code	https://qrcode-ai.com/id-ID
+code128	STOCK-4827
 ```
 
-Di sini [`jq`](https://jqlang.org) mengambil dua bagian dari laporan. Tanpa `jq`, `qrscan parcel.jpg` menulis seluruh laporan dalam format JSON, lengkap dengan posisi setiap kode di gambar. Untuk ringkasan yang mudah dibaca, pakai `qrscan parcel.jpg --pretty`.
+Di sini `--plain` menulis satu baris untuk setiap kode, berisi format dan teksnya. Tanpa `--plain`, `qrscan parcel.jpg` menulis seluruh laporan dalam format JSON, lengkap dengan posisi setiap kode di gambar. Untuk ringkasan yang mudah dibaca, pakai `qrscan parcel.jpg --pretty`.
 
 Ingin mencoba tanpa memasang apa pun? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/id/) ini membaca gambar Anda di browser dengan mesin yang sama.
 
@@ -92,14 +92,14 @@ Untuk membaca sendiri gambar pasar itu, hapus batas waktu dengan `--budget-ms 0`
 
 ```sh
 curl -fsSL -O https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/id/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 Kedelapan [gambar contoh](../assets/scenes/README.md) dan teks persis dari setiap kodenya tersedia di repositori (dalam bahasa Inggris).
 
 ## Instalasi
 
-Setiap paket memakai mesin yang sama, dan bentuk laporannya sama di mana pun. Versi yang tersedia saat ini adalah 0.14.2. Halaman paket di registri dan toko ekstensi sebagian besar berbahasa Inggris.
+Setiap paket memakai mesin yang sama, dan bentuk laporannya sama di mana pun. Versi yang tersedia saat ini adalah 0.15.0. Halaman paket di registri dan toko ekstensi sebagian besar berbahasa Inggris.
 
 ### Baris perintah
 
@@ -214,7 +214,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Untuk | Instalasi |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.14.2")` |
+| Android dengan Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
 | iOS dan macOS dengan Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.14.2")` |
 | C# dan .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

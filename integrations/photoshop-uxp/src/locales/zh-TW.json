@@ -15,7 +15,7 @@
   "hide": "隱藏完整報告",
   "tools": "在瀏覽器中開啟 qrcode-ai.com。",
   "about": "QR Code AI 會在此面板中於本機處理影像。",
-  "source": "開放原始碼 · MIT AND Apache-2.0",
+  "source": "開放原始碼 · MIT AND Apache-2.0 AND ISC",
   "noDocument": "請先開啟文件。",
   "noSelection": "請選取範圍，或掃描整份文件。",
   "unsupported": "不支援此格式（{detail}）。請選擇 PNG、JPEG、WebP 或 GIF 檔案。",

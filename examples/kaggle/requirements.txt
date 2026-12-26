@@ -1,10 +1,10 @@
 # The published package the notebook of this folder installs, at the version its install cell pins.
 # Each --hash is the SHA-256 of one wheel published on PyPI for that version. Kaggle does not read
 # this file: tools/check_folder.py holds the notebook to it.
-qrcode-barcode-scanner==0.14.2 \
-    --hash=sha256:702b992c3434550822837b6402bb94e18d66b65d54a4cd6df2e4c635d2c219a7 \
-    --hash=sha256:71430c36c7bb2c7862efc45b46358df8dd22e163de14a692a4763d508db17d7d \
-    --hash=sha256:4a8d6ee0b4994331c4d122456a89344be54a4d20233c156f63965910d58f0333 \
-    --hash=sha256:fde08553a4e28dc40099c580a43d7a55b72f7a3d1bd500e19a3ba4dba51be330 \
-    --hash=sha256:c9c25000a6ac4a01bd0b4d7e1c077767f1de07fd36047eaf31d9da875f493387 \
-    --hash=sha256:bca246ad327fbc3bcb474b4a469c3d250688269756c75b2d2ae0ed05b38b4430
+qrcode-barcode-scanner==0.15.0 \
+    --hash=sha256:35cfdad51777ef60c71190b0ff3a42b036568805fd1b8d1fc4b4fdd413fb67cf \
+    --hash=sha256:2e79e25509e41e7c59ae6288d985c17c1b6df524f1ff383ccb118a8f21cd641c \
+    --hash=sha256:c5d59db4e00964244d33ff4345b6195c5680c6074c1c9b9aa2993a87d0a57e13 \
+    --hash=sha256:bbf566b87165e3b5bbca7590dc58c9d6c80ac95013c000d1306a59ce1bbec503 \
+    --hash=sha256:1e88893a2239d9c1e055300b0d2677d130d94189990f2e57539b62a180c59171 \
+    --hash=sha256:6f41bb31321158ae3dc4dc98d715d10335742c7758d89ff47982bd37e740a39b

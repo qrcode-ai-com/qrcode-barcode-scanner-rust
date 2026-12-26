@@ -243,7 +243,7 @@
       },
       {
         "question": "Má ég nota skannann í söluvöru?",
-        "answer": "Já. Skanninn er með opnum kóða. Npm-pakkinn á þessari síðu er með MIT- og Apache-2.0-leyfi og bæði leyfa notkun í atvinnuskyni ef þú heldur leyfistextunum."
+        "answer": "Já. Skanninn er með opnum kóða. Npm-pakkinn á þessari síðu er með MIT-, Apache-2.0- og ISC-leyfi og öll þrjú leyfa notkun í atvinnuskyni ef þú heldur leyfistextunum."
       }
     ]
   },
@@ -265,7 +265,7 @@
     "text": "Nafnið, útgáfan og SHA-256 koma úr uppsetta pakkanum. Útgáfa vélarinnar kemur frá einingunni sem keyrir á þessari síðu."
   },
   "footer": {
-    "license": "Vél skannans, npm-pakkinn `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, er með MIT- og Apache-2.0-leyfi. [MIT-leyfið](license_mit), [Apache 2.0-leyfið](license_apache) og [tilkynning GS1](license_notice) fylgja síðunni á ensku.",
+    "license": "Vél skannans, npm-pakkinn `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, er með MIT-, Apache-2.0- og ISC-leyfi. [MIT-leyfið](license_mit), [Apache 2.0-leyfið](license_apache) og [tilkynning GS1](license_notice) fylgja síðunni á ensku.",
     "makers": "QR Code & Barcode Scanner er verkefni með opnum kóða sem Thibaut Mélen og Nicolas Cella hjá SuperNovae Studio smíðuðu fyrir [QR Code AI](home).",
     "marks": "Heiti forritunarmála og vara tilheyra eigendum þeirra og þýða ekki að þeir styðji þessa síðu.",
     "languages": "Þessi síða á öðrum tungumálum"
