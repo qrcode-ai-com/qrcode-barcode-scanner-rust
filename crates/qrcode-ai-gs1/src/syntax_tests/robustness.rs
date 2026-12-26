@@ -15,6 +15,7 @@ use crate::dict::{entries, lookup};
 use crate::element::Parsed;
 use crate::issue::IssueCode;
 use crate::parse::{check_value, parse_element_strings};
+use crate::{Gs1Element, digital_link_of, parse_digital_link};
 
 const MUTATED_CASES: usize = 20_000;
 
@@ -128,6 +129,59 @@ fn a_long_element_string_is_read_in_time_proportional_to_its_length() {
         }
     }
     assert_eq!(late, [], "each within {LONG_READ:?}");
+}
+
+#[test]
+fn a_long_digital_link_is_read_in_time_proportional_to_its_length() {
+    // each kind of path with each kind of query string, a pair of them again and again: the
+    // pair, and how many AIs it holds
+    let paths = [("", 0), ("/22/2A", 1), ("/21/A1", 1), ("/99/A1", 1)];
+    let queries = [("", 0), ("17=261226&", 1), ("10=A&", 1), ("page=1&", 0)];
+    let mut late = Vec::new();
+    for (path, in_path) in paths {
+        for (query, in_query) in queries {
+            let parts = usize::from(!path.is_empty()) + usize::from(!query.is_empty());
+            let times = |pair: &str| (LONG / parts.max(1)).checked_div(pair.len()).unwrap_or(0);
+            let uri = format!(
+                "https://example.com/01/09520123456788{}?{}",
+                path.repeat(times(path)),
+                query.repeat(times(query))
+            );
+            let start = Instant::now();
+            let link = parse_digital_link(&uri, false).expect("a Digital Link URI");
+            let taken = start.elapsed();
+            assert_eq!(
+                link.elements.len(),
+                1 + in_path * times(path) + in_query * times(query)
+            );
+            assert_eq!(link.ignored.len(), (1 - in_query) * times(query));
+            if taken > LONG_READ {
+                late.push((path, query, taken));
+            }
+        }
+    }
+    assert_eq!(late, [], "each within {LONG_READ:?}");
+}
+
+#[test]
+fn a_long_digital_link_is_written_in_time_proportional_to_its_length() {
+    let attribute = |n: usize| Gs1Element {
+        ai: "91".to_owned(),
+        value: format!("{n:06}"),
+    };
+    let mut once = vec![Gs1Element {
+        ai: "01".to_owned(),
+        value: "09520123456788".to_owned(),
+    }];
+    once.extend((0..LONG / "&91=000000".len()).map(attribute));
+    // every element twice: a repeat is written once
+    let twice = [once.clone(), once.clone()].concat();
+    let start = Instant::now();
+    let uri = digital_link_of(&twice).expect("a primary key and its attributes");
+    let taken = start.elapsed();
+    let link = parse_digital_link(&uri, false).expect("a Digital Link URI");
+    assert!(link.elements == once, "each element once, in its order");
+    assert!(taken <= LONG_READ, "{taken:?}, more than {LONG_READ:?}");
 }
 
 /// Strings biased towards GS1 syntax: digits, separators, AIs that take any CSET 82 text, a

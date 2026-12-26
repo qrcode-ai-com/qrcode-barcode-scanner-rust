@@ -15,8 +15,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
-- **Long GS1 element strings are read in time proportional to their length.** The
-  elements, the issues and their order are those of 0.15.0.
+- **Long GS1 element strings and Digital Link URIs are read in time proportional to
+  their length**, and so are the Digital Link URIs that `digital_link_of` writes. The
+  elements, the issues, their order and the URIs are those of 0.15.0.
 
 ## 0.15.0 — 2026-12-26
 

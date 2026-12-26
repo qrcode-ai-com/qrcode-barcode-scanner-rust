@@ -37,7 +37,7 @@
 //! Nothing here touches the network: a compressed URI (an EPC binary string, `eh` or `ex`)
 //! is decompressed offline when it holds an SGTIN-96, and is a plain URL otherwise.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 use super::dict::{self, AiEntry};
 use super::element::Element;
@@ -906,15 +906,17 @@ fn belongs_in_path(path_ais: &[&str], ai: &str) -> bool {
     let Some(alternatives) = dict::lookup(key).and_then(AiEntry::dl_key) else {
         return false;
     };
-    let required_met = REQUIRED_QUALIFIERS
-        .iter()
-        .filter(|(k, _)| k == key)
-        .all(|(_, required)| *required == ai || qualifiers.contains(required));
-    required_met
-        && !qualifiers.contains(&ai)
-        && alternatives.iter().any(|alternative| {
-            alternative.contains(&ai) && is_ordered_selection(qualifiers, alternative)
-        })
+    let required_met = || {
+        REQUIRED_QUALIFIERS
+            .iter()
+            .filter(|(k, _)| k == key)
+            .all(|(_, required)| *required == ai || qualifiers.contains(required))
+    };
+    // an ordered selection of a sequence is no longer than the sequence
+    alternatives.iter().any(|alternative| {
+        alternative.contains(&ai) && is_ordered_selection(qualifiers, alternative)
+    }) && !qualifiers.contains(&ai)
+        && required_met()
 }
 
 /// The element string of the URI's elements, as a reader transmits it
@@ -967,12 +969,10 @@ fn render(stem: &str, path: &[(&str, &str)], mut query: Vec<(&str, &str)>) -> St
 /// permitted as a data attribute. Repeats of an element are written once.
 pub(crate) fn generate(elements: &[Gs1Element], stem: &str) -> Option<String> {
     let mut unique: Vec<(&'static AiEntry, &str)> = Vec::new();
+    let mut seen = BTreeSet::new();
     for element in elements {
         let entry = dict::lookup(&element.ai)?;
-        if !unique
-            .iter()
-            .any(|(e, v)| e.ai() == entry.ai() && *v == element.value)
-        {
+        if seen.insert((entry.ai(), element.value.as_str())) {
             unique.push((entry, &element.value));
         }
     }
