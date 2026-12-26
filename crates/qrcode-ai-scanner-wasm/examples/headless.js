@@ -295,9 +295,9 @@ function showError(reply, name) {
   }
   // Anything else stopped the scanner in a way neither the image nor the request explains: a
   // WebAssembly trap (RuntimeError), a stack overflow (RangeError, or InternalError in Firefox),
-  // a report the binding could not hand over. The module may be unusable after it.
+  // a report the binding could not hand over. The package runs the next scan on a fresh instance.
   show('error', `Scanner fault (${error.name || 'Error'}): the scanner stopped while scanning ` +
-    `${name}. Reload the page before scanning again. ${message}`, { error: 'fault' });
+    `${name}. Another image can be scanned. ${message}`, { error: 'fault' });
 }
 
 async function scan(file, note) {

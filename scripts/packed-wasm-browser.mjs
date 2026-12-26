@@ -1166,7 +1166,7 @@ const UNKNOWN_BYTES = Buffer.from([0x41, 0x42, 0xff]).toString('base64');
 const shown = 'Characters that do not show (code point at character index): ';
 const UNPROVEN_COUNTS = ' The report does not prove the copy counts complete: each is a lower bound.';
 const fault = (file, name, message) => ({ state: 'error', error: 'fault',
-  summary: `Scanner fault (${name}): the scanner stopped while scanning ${file}. Reload the page before scanning again. ${message}` });
+  summary: `Scanner fault (${name}): the scanner stopped while scanning ${file}. Another image can be scanned. ${message}` });
 const STUB_CASES = [
   ['contents-past-capacity', 'labels.png', stubReport(Array.from({ length: 16 }, (_, index) => stubDetection('qr_code',
     `C${String(index).padStart(2, '0')}`, 1)), { budget_exhausted: false, saturation: { ...UNSATURATED, detections: true } }),

@@ -65,7 +65,7 @@ unknown, never as false). The outcomes it tells apart:
 | Input error | The scanner refused the file: bytes it cannot decode as an image (`QRS-001`), or an image past the default size limits (`QRS-002`, `QRS-003`). |
 | Configuration error | The request is wrong, not the image: a malformed request, an option outside its domain (`QRS-006`) or an unknown profile. |
 | Loading error | The scanner did not load, so nothing was scanned. The loader's error code and HTTP status are shown; **Load the scanner again** retries in a new worker. |
-| Scanner fault | Any other error during a scan, such as a WebAssembly runtime error, a stack overflow or a report the binding could not hand over. Its name and message are shown; reload the page before scanning again. |
+| Scanner fault | Any other error during a scan, such as a WebAssembly runtime error, a stack overflow or a report the binding could not hand over. Its name and message are shown, and another image can be scanned without a reload. |
 
 Changing the profile scans the chosen image again. The controls are labelled and work with the
 keyboard, the result summary is a live region (the list of codes is not announced as a whole),
