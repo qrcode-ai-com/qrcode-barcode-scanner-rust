@@ -110,7 +110,10 @@ Semantics that bite:
   from the S5 rescue candidate. A symbol that only read on a curved surface
   (07-pipeline.md property 6) carries `null` corners and `inverted`: no flat
   grid fits it, its place is in `occurrences`, and its score holds no
-  structural or ISO section.
+  structural or ISO section. It states its version, level and mask. The
+  errors met on that surface are those of following it, not what the design
+  leaves of the correction, so they give no `uec` margin: only a sampling
+  that verifies does (below).
   `rxing` measures no geometry: a symbol only `rxing` read carries `null`
   corners, version and mask, and the EC level its decoder states —
   `ec_level` is the one `meta` field such a read fills. (Micro QR/rMQR

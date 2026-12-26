@@ -89,10 +89,22 @@ pub(crate) struct Geometry {
     /// measured them inverted the symbol photometrically.
     pub(crate) corners: Option<([Point; 4], bool)>,
     /// The verified stream with the version, EC level and mask read from
-    /// it — the synthetic-UEC input, adopted as a whole.
-    pub(crate) stream: Option<(MaskedStream, u8, EcLevel, u8)>,
+    /// it — the synthetic-UEC input, adopted as a whole. No stream where the
+    /// modules were followed one by one: the errors in it are those of the
+    /// walk, and say nothing of the margin the symbol leaves a reader. A read
+    /// with a stream is taken before one without.
+    pub(crate) stream: Option<(Option<MaskedStream>, u8, EcLevel, u8)>,
     /// An EC level stated without a stream (rxing's port).
     pub(crate) ec: Option<EcLevel>,
+}
+
+impl Geometry {
+    /// The place in line of a read's stream, of rank `rank`: the smallest is
+    /// the one kept. `None` for a read that states no format.
+    fn stream_line(&self, rank: Rank) -> Option<(bool, Rank)> {
+        let (stream, ..) = self.stream.as_ref()?;
+        Some((stream.is_none(), rank))
+    }
 }
 
 /// One read of the walk.
@@ -269,12 +281,9 @@ impl Read {
             self.geometry.corners = other.geometry.corners;
             self.sources.corners = theirs.corners;
         }
-        if take(
-            self.geometry.stream.is_some(),
-            own.stream,
-            other.geometry.stream.is_some(),
-            theirs.stream,
-        ) {
+        let line = other.geometry.stream_line(theirs.stream);
+        let own_line = self.geometry.stream_line(own.stream);
+        if line.is_some_and(|line| own_line.is_none_or(|own| line < own)) {
             self.geometry.stream = other.geometry.stream;
             self.sources.stream = theirs.stream;
         }
@@ -1021,7 +1030,7 @@ fn published(forming: Forming) -> Reconciled {
         stream: members
             .iter()
             .filter(|m| m.geometry.stream.is_some())
-            .min_by_key(|m| m.sources.stream)
+            .min_by_key(|m| m.geometry.stream_line(m.sources.stream))
             .and_then(|m| m.geometry.stream.clone()),
         ec: members
             .iter()
@@ -2205,6 +2214,32 @@ mod tests {
             assert_eq!(published(&store).len(), 1, "twin first: {twin_first}");
             assert_eq!(store.reads[0].places.len(), 2, "one place per symbol");
         }
+    }
+
+    #[test]
+    fn a_stream_is_taken_before_a_format_read_without_one() {
+        // the errors of a grid followed module by module are not the code's:
+        // such a read states its format, until one with a stream joins it
+        let stream = MaskedStream {
+            bits: vec![7; 26],
+            bit_len: 208,
+        };
+        let of = |attempt, stream, version| {
+            let mut read = parsed(read(attempt, A1, NoEci, Q, L));
+            read.geometry.stream = Some((stream, version, EcLevel::M, 3));
+            read
+        };
+        let kept = |reads: &[Read]| {
+            let found = every_order(reads, &[]);
+            let (stream, version, ..) = found[0].geometry.stream.clone().unwrap();
+            (stream.is_some(), version)
+        };
+        let followed = |attempt, version| of(attempt, None, version);
+        let sampled = |attempt, version| of(attempt, Some(stream.clone()), version);
+        assert_eq!(kept(&[followed(0, 1), followed(1, 2)]), (false, 1));
+        assert_eq!(kept(&[followed(0, 1), sampled(1, 2)]), (true, 2));
+        assert_eq!(kept(&[sampled(0, 1), followed(1, 2)]), (true, 1));
+        assert_eq!(kept(&[sampled(1, 1), sampled(0, 2)]), (true, 2));
     }
 
     #[test]

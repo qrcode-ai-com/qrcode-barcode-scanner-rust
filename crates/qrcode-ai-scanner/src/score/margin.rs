@@ -625,10 +625,9 @@ pub(crate) fn remeasure(img: &LumaImage, detection: &MergedDetection) -> Option<
         _ => None,
     };
     let stated = Stated {
-        // a version and a mask are stated together with a stream
-        version: detection.masked_stream.as_ref().and(detection.version),
+        version: detection.version,
         ec: detection.ec,
-        mask: detection.masked_stream.as_ref().and(detection.mask),
+        mask: detection.mask,
     };
     measure(img, corners, &detection.raw, stated)
         .filter(|measured| held.is_none_or(|margin| measured.margin > margin))

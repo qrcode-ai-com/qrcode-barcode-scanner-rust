@@ -209,7 +209,9 @@ pub(super) fn read_bent(left: Left<'_>, read: &[[Point; 4]]) -> (Vec<RawDetectio
 /// nothing. One that spends the reserve is not kept for another read to
 /// confirm, and a malformed stream refuses nothing. Its corners say where
 /// the code is and frame no flat grid, so the read publishes none: the score
-/// would measure the patterns of a bent code where a flat one has them.
+/// would measure the patterns of a bent code where a flat one has them. Nor
+/// its stream: the score would take what the walk misread for what the code
+/// leaves of its correction, on a code that other reads find whole.
 fn bent_read(grid: &qr_grids::Grid) -> Option<RawDetection> {
     match decide(&grid.modules) {
         Decision::Read {
@@ -218,6 +220,7 @@ fn bent_read(grid: &qr_grids::Grid) -> Option<RawDetection> {
             margin,
         } if margin >= 0 => Some(RawDetection {
             corners: None,
+            masked_stream: None,
             ..detection(grid, way.reading, parsed, margin)
         }),
         _ => None,

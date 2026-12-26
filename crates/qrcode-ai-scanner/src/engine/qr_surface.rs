@@ -956,9 +956,9 @@ mod tests {
         }
     }
 
-    /// Its read says where the code is, and gives the score no corners to
-    /// measure the patterns of a flat code from. A score cell does not ask
-    /// for it at all.
+    /// Its read says where the code is and what it is, and gives the score no
+    /// corners to measure the patterns of a flat code from, nor the errors of
+    /// its walk for those of the code. A score cell does not ask for it at all.
     #[test]
     fn a_bent_read_frames_no_flat_grid() {
         let code = code_of(5, qrcode::EcLevel::L);
@@ -967,6 +967,11 @@ mod tests {
         let found = qr_grid_engine::read(image).found;
         assert_eq!(found.len(), 1);
         assert_eq!(found[0].corners, None);
+        assert!(found[0].masked_stream.is_none() && found[0].mask.is_some());
+        assert_eq!(
+            (found[0].version, found[0].ec),
+            (Some(5), Some(crate::report::EcLevel::L))
+        );
         assert!(found[0].location.is_some() && found[0].matrix_region.is_some());
         let (flat, _) = qr_grid_engine::read_flat(image, Ends::NEVER);
         assert!(flat.found.is_empty());

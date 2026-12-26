@@ -935,7 +935,7 @@ fn candidate_geometry(candidate: &RescueCandidate) -> Geometry {
     Geometry {
         corners: Some((candidate.corners, candidate.inverted)),
         stream: Some((
-            candidate.stream.clone(),
+            Some(candidate.stream.clone()),
             candidate.version,
             candidate.ec,
             candidate.mask,
@@ -1049,10 +1049,8 @@ impl Run<'_> {
         inverts: bool,
     ) -> (Read, Option<LocateHint>) {
         let place = |corners: [Point; 4]| rescaled(corners, dims, self.orig);
-        let stream = match (hit.masked_stream, hit.version, hit.ec, hit.mask) {
-            (Some(stream), Some(version), Some(ec), Some(mask)) => {
-                Some((stream, version, ec, mask))
-            }
+        let stream = match (hit.version, hit.ec, hit.mask) {
+            (Some(version), Some(ec), Some(mask)) => Some((hit.masked_stream, version, ec, mask)),
             _ => None,
         };
         let geometry = Geometry {
@@ -2366,7 +2364,7 @@ pub(crate) fn merged_detection(
 ) -> MergedDetection {
     let (masked_stream, version, ec, mask) = match &detection.geometry.stream {
         Some((stream, version, ec, mask)) => {
-            (Some(stream.clone()), Some(*version), Some(*ec), Some(*mask))
+            (stream.clone(), Some(*version), Some(*ec), Some(*mask))
         }
         None => (None, None, detection.geometry.ec, None),
     };

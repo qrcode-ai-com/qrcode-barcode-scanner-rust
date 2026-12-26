@@ -234,8 +234,10 @@ An engine's stream is one sampling of the symbol, taken in the attempt
 image that read it: a downscale, a binarization, that reader's grid. Its
 error count mixes the modules the design damages with the ones that
 sampling misread, and it moves with the attempt; the rxing port supplies
-no stream at all. So, from contract v6, the scanner also samples the symbol
-itself, where it lies in the image it was given.
+no stream at all, and a grid whose modules were followed on a surface that
+is not flat (07-pipeline.md property 6) none that counts here: its errors
+are those of the walk. So, from contract v6, the scanner also samples the
+symbol itself, where it lies in the image it was given.
 
 **When.** Once per scan that computes a score (not the `frame` profile,
 not with every stress axis skipped), for the primary detection, when it is
