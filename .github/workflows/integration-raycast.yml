@@ -59,7 +59,7 @@ jobs:
       - name: Type check, ESLint and Prettier
         working-directory: integrations/raycast
         run: |
-          npm run typecheck
+          npx tsc --noEmit
           npx eslint src
           npx prettier --check src package.json
       - name: Install the published qrscan as the README says

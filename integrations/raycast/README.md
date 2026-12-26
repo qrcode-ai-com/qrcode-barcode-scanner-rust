@@ -164,13 +164,14 @@ In this folder:
 
 ```sh
 npm ci
-npm run typecheck
+npx ray build --environment dist --output dist
+npx tsc --noEmit
 npx eslint src
 npx prettier --check src package.json
 QRSCAN="$(command -v qrscan)" npm test
 ```
 
-`npm test` runs the command against a stand-in for the Raycast API. It checks how the extension finds `qrscan`, every way a scan can end, and the list shown for each. With `QRSCAN` set, it also scans the test image in the three profiles, an image with no code and a broken file, and the report must name the version that `qrscan --version` prints.
+`ray build` also writes the types of the preferences, which `tsc` reads. `npm test` runs the command against stand-ins for Raycast's two packages. It checks how the extension finds `qrscan`, every way a scan can end, and the list shown for each. With `QRSCAN` set, it also scans the test image in the three profiles, an image with no code and a broken file, and the report must name the version that `qrscan --version` prints.
 
 [STORE.md](STORE.md) is the page the Raycast Store will show, and [LISTING.md](LISTING.md) holds the listing and the steps of its submission.
 

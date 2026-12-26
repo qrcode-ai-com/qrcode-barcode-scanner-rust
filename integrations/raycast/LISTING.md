@@ -49,10 +49,10 @@ All of them come from `package.json`; the Store reads them from there.
 
 - Name (folder and URL): `qrcode-barcode-scanner`
 - Title: `QR Code & Barcode Scanner`
-- Description (151 characters):
+- Description (149 characters):
 
   ```text
-  Read the QR codes and barcodes in an image from Finder or the clipboard, then copy the texts or the scan report. Needs qrscan, installed with Homebrew.
+  Read every QR code and barcode in an image from Finder or the clipboard with qrscan, a free command from Homebrew, then copy the texts or the report.
   ```
 
 - Categories: `Developer Tools`, `Productivity`
