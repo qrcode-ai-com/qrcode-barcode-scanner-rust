@@ -58,6 +58,13 @@ more. A code alone on a plain background pays nothing for it, and no code read
 before is lost by it. The `frame` profile, made for the pictures of a camera,
 answers with the codes it sees first.
 
+A small code beside a large barcode is lost the same way. When the downscale
+read codes and none of them is a QR code, the `full` and `fast` profiles look
+at the full size for the corner patterns of a QR code or the bars of a
+barcode beside them. Where one of these shows, the full size is read once, for
+every kind of code. Where none does, the scan ends there, and a barcode alone
+does not pay for that read.
+
 The small copy is read last, and only by a scan that found no QR code or
 other matrix code. A picture that a stage reads keeps its report, its score
 and its time. The others cost about two milliseconds more: the copy is so
