@@ -25,12 +25,12 @@ test_tool = "nextest"
 # 38105646991.
 #
 # Same class: the `#[cfg(not(feature = "engine-rxing"))]` stub of
-# `Binarized::black` (engine/locate.rs 288-292, body `None`) is compiled
+# `Binarized::black` (engine/locate.rs 297-301, body `None`) is compiled
 # only without engine-rxing — a qr_grid-only build — so this all-features run
 # never compiles it and every mutant of it is a structural MISSED. Its
 # pattern covers the stub's lines: its three function-value mutants (`with
-# None`, `with Some(true)`, `with Some(false)`) sit at its body's 290:9,
-# while the compiled engine-rxing `Binarized::black` just above (269-286)
+# None`, `with Some(true)`, `with Some(false)`) sit at its body's 299:9,
+# while the compiled engine-rxing `Binarized::black` just above (278-295)
 # shares its name and stays generated. Line drift stays safe: the stub's
 # mutants resurface as MISSED in the weekly report and get re-anchored.
 #
@@ -81,11 +81,11 @@ test_tool = "nextest"
 #   Both replace `* 1_000.0` with `/ 1_000.0` in a stage-scope seconds→ms
 #   conversion (`started.elapsed().as_secs_f64() * 1_000.0`). They shrink the
 #   reported `ms` by 1e6 to a smaller-but-still-positive value.
-#   1246:49  Run::rescue_stage `ms`  ·  1567:49  Run::stage `ms`
+#   1261:49  Run::rescue_stage `ms`  ·  1588:49  Run::stage `ms`
 #   The three KILLABLE siblings are caught (ladder_mutant_kills): the `+ 1000`
 #   inflations blow past the `stage.ms <= total_ms` sub-interval invariant
-#   (1567 `+`, and the rescue unit's `rescue.ms < 100`), and the TOTAL-scope
-#   `/ 1000` (2267:59, in Run::finish) drops total below a real stage's ms.
+#   (1588 `+`, and the rescue unit's `rescue.ms < 100`), and the TOTAL-scope
+#   `/ 1000` (2290:59, in Run::finish) drops total below a real stage's ms.
 #   A STAGE-scope `/` has no machine-independent distinguisher: `ms` is a
 #   documented wall-clock field, explicitly excluded from the determinism
 #   contract (lib.rs §Deterministic + the determinism tests skip it), and
@@ -132,7 +132,7 @@ test_tool = "nextest"
 exclude_re = [
     "replace (fuzzing|fuzz_api)::",
     " in (fuzzing|fuzz_api)::",
-    "locate\\.rs:(28[89]|29[0-2]):\\d+: .*Binarized<'a>::black",
+    "locate\\.rs:(29[7-9]|30[01]):\\d+: .*Binarized<'a>::black",
     "transform\\.rs:393:87: replace \\+ with \\* in downscale_to",
     "transform\\.rs:396:96: replace \\+ with \\* in downscale_to",
     "transform\\.rs:505:45: replace - with . in windowed_extremum_strided",
@@ -146,8 +146,8 @@ exclude_re = [
     "zigzag\\.rs:66:23: replace % with \\+ in mask_bit",
     "zigzag\\.rs:67:37: replace % with \\+ in mask_bit",
     "lib\\.rs:184:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
-    "ladder\\.rs:1260:49: replace \\* with / in Run",
-    "ladder\\.rs:1581:49: replace \\* with / in Run",
+    "ladder\\.rs:1261:49: replace \\* with / in Run",
+    "ladder\\.rs:1588:49: replace \\* with / in Run",
     "bitstream\\.rs:341:42: replace \\| with \\^ in double_byte",
     "bitstream\\.rs:64:30: replace \\| with \\^ in Bits",
     "uec\\.rs:78:30: replace \\+ with \\* in berlekamp_massey",
