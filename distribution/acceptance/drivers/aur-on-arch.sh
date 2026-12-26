@@ -16,7 +16,7 @@ set -eu
 out=$1
 run_url=${2:-}
 package=qrcode-barcode-scanner-bin
-version=0.14.2
+version=0.15.0
 engine=/engine
 home=/home/builder
 
