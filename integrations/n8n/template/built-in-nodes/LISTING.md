@@ -4,7 +4,7 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 
 | File | sha256 |
 |---|---|
-| [packed-order-check.json](packed-order-check.json) | `445c5a7fa479c0265892da2326d714a10e69d23d1171a65480d9a462c558d927` |
+| [packed-order-check.json](packed-order-check.json) | `aaed7a485d6e0320ef7cef718826221264098c0863231d6199d84eff16e6bd73` |
 
 ![The canvas of the workflow in n8n](../../../../docs/assets/n8n/packed-order-check.png)
 

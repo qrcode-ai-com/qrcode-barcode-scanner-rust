@@ -4,7 +4,7 @@
     {
       "parameters": {
         "content": "## Check packed orders from photos of QR codes and barcodes\n\nFor teams that pack by hand: photograph the labels in a parcel, and see what is missing or wrong before it leaves.\n\n### How it works\n\n1. **Receive:** the packer sends the order number and the photos from a phone.\n2. **Read:** a scanner that you host reads every QR code and barcode.\n3. **Compare:** the codes are matched with the lines of the order.\n4. **Tell:** the packer sees what to do next. The team gets an email when something is wrong, and a summary at 17:00.\n\n### Setup\n\n- [ ] Start the scanner next to your self-hosted n8n: `docker run -d --restart unless-stopped --name label-scanner --network YOUR_N8N_NETWORK ghcr.io/qrcode-ai-com/qrcode-barcode-scanner-http:0.1.9`\n- [ ] Execute **Run this once** to create the tables and the example order 1042\n- [ ] Enter your two email addresses in **Settings**\n- [ ] Connect an SMTP credential to both **Send** nodes\n- [ ] Publish, open the form of **Packer sends photos** on a phone and sign in to n8n\n- [ ] Send order 1042 with this [sample parcel](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg): one code is reported as wrong. Choose **Ignore** in the email and send it again\n\n### Customization\n\n- **Orders:** fill `label_check_orders` from your shop or ERP\n- **Messages:** use Slack or Teams in place of email\n- **Photos:** JPEG, PNG, WebP or GIF, up to 16 different codes in each",
-        "height": 704,
+        "height": 608,
         "width": 800
       },
       "id": "3710842f-ce72-4f5e-a3e6-cce444ec1005",
