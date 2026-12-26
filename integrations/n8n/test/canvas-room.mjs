@@ -42,11 +42,13 @@ export const covered = (view) => view.evaluate(() => {
 		});
 	});
 	const found = new Set();
+	// A warning stands in a section, around the node it speaks of, away from the text of the section.
+	const warns = (small, large) => holds(large.box, small.box) && !large.text.some((line) => meets(line, small.box)) && nodes.filter((node) => meets(small.box, node.box)).length === 1;
 	// A version of n8n that names its parts otherwise must not pass for a tidy canvas.
 	if (!notes.length || !nodes.length || !edges.length || [...notes, ...nodes].some((part) => !part.text.length)) found.add('a note, a node, a name or a line was not found: the canvas is not measured');
 	notes.forEach((note, index) => {
 		if (!note.text.every((line) => holds(note.box, line))) found.add(`${note.name} does not show all its text`);
-		for (const other of notes.slice(index + 1)) if (meets(note.box, other.box)) found.add(`${note.name} covers ${other.name}`);
+		for (const other of notes.slice(index + 1)) if (meets(note.box, other.box) && !warns(note, other) && !warns(other, note)) found.add(`${note.name} covers ${other.name}`);
 		for (const line of note.text) {
 			for (const node of nodes) if ([node.box, ...node.text].some((part) => meets(line, part))) found.add(`${node.name} covers the text of ${note.name}`);
 			if (edges.some((edge) => edge.some((point) => meets(line, point, 0)))) found.add(`a line crosses the text of ${note.name}`);

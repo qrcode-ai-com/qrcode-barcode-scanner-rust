@@ -56,6 +56,8 @@ test('the notes follow the guidelines of the template library', () => {
 	assert.ok(part('How it works').every((line, index) => line.startsWith(`${index + 1}. `)), 'numbered stages');
 	assert.ok(part('Setup').every((line) => line.startsWith('- [ ] ')), 'one box to tick for each setup step');
 	assert.equal(part('Setup').length, 6);
+	assert.ok(part('Customization').every((line) => line.startsWith('- ')), 'one line for each change');
+	assert.ok(main[0].parameters.width >= main[0].parameters.height, 'the library refuses a yellow note that is long and narrow');
 	for (const [, name] of content.slice(content.indexOf('### Setup')).matchAll(/\*\*([A-Z][\w ]+)\*\*/g)) {
 		if (!['Send', 'Ignore'].includes(name)) assert.ok(node(name), `the setup names a node: ${name}`);
 	}
@@ -63,13 +65,22 @@ test('the notes follow the guidelines of the template library', () => {
 	const sections = notes.filter(({ parameters }) => parameters.color === 7);
 	assert.equal(sections.length, 7);
 	for (const { parameters } of sections) {
-		// A short heading that starts with a verb, then one or two short lines.
-		assert.match(parameters.content, /^## [A-Z][a-z]+ [^\n]{3,28}\n\n[^\n]+$/);
-		assert.ok(words(parameters.content) <= 32, parameters.content);
+		// A short heading, then one or two short lines.
+		assert.match(parameters.content, /^## (?:\d\. )?[A-Z][^\n]{3,40}\n\n[^\n]+$/);
+		assert.ok(words(parameters.content) <= 24, parameters.content);
 	}
-	// No note covers another one: n8n returns a template whose notes overlap.
+	// The packer's way through the canvas is one row, numbered from left to right.
+	const row = sections.filter(({ parameters }) => /^## \d/.test(parameters.content)).sort((a, b) => a.position[0] - b.position[0]);
+	assert.deepEqual(row.map(({ parameters }) => parameters.content.slice(3, 5)), ['1.', '2.', '3.', '4.']);
+	assert.equal(new Set(row.map(({ position }) => position[1])).size, 1, 'the four steps start at the same height');
+	// No note covers another one: n8n returns a template whose notes overlap. The red note alone stands in a
+	// section, around the one node it warns about.
 	const frame = ({ position: [x, y], parameters: { width, height } }) => [x, y, x + width, y + height];
-	notes.forEach((note, index) => notes.slice(index + 1).forEach((other) => {
+	const red = notes.filter(({ parameters }) => parameters.color === 3);
+	assert.equal(red.length, 1, 'one warning');
+	assert.equal(main.length + sections.length + red.length, notes.length, 'yellow, white and one red: no other colour');
+	const large = notes.filter((note) => note !== red[0]);
+	large.forEach((note, index) => large.slice(index + 1).forEach((other) => {
 		const [a, b] = [frame(note), frame(other)];
 		assert.ok(a[2] <= b[0] || b[2] <= a[0] || a[3] <= b[1] || b[3] <= a[1], `${note.name} covers ${other.name}`);
 	}));
@@ -80,6 +91,10 @@ test('the notes follow the guidelines of the template library', () => {
 		return x - 48 >= left && y - 96 >= top && x + 96 + 48 <= right && y + 96 + 64 <= bottom;
 	};
 	for (const step of steps) assert.equal(sections.filter((section) => inside(step, section)).length, 1, `${step.name} is in one section`);
+	const [left, top, right, bottom] = frame(red[0]);
+	const warned = steps.filter(({ position: [x, y] }) => x < right && x + 96 > left && y < bottom && y + 96 > top);
+	assert.deepEqual(warned.map(({ name }) => name), ['Read the codes'], 'the red note is around the node that calls the scanner');
+	assert.ok(sections.some((section) => { const box = frame(section); return box[0] <= left && box[1] + 96 <= top && box[2] >= right && box[3] >= bottom; }), 'the red note stands in one section, under its text');
 	for (const [index, step] of steps.entries()) for (const other of steps.slice(index + 1)) {
 		assert.ok(Math.abs(step.position[0] - other.position[0]) >= 96 || Math.abs(step.position[1] - other.position[1]) >= 96, `${step.name} covers ${other.name}`);
 	}

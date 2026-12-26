@@ -4,7 +4,7 @@ What to submit to the [n8n template library](https://n8n.io/workflows/). The wor
 
 | File | sha256 |
 |---|---|
-| [packed-order-check.json](packed-order-check.json) | `431f2f2d9fe059b2b0f023c70d3601fba3c4e0ced9e9b882b998fa6cf61b269a` |
+| [packed-order-check.json](packed-order-check.json) | `445c5a7fa479c0265892da2326d714a10e69d23d1171a65480d9a462c558d927` |
 
 ![The canvas of the workflow in n8n](../../../../docs/assets/n8n/packed-order-check.png)
 
@@ -86,14 +86,14 @@ The scanner is [open source](https://github.com/qrcode-ai-com/qrcode-barcode-sca
 
 ## Note for the reviewer
 
-This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The last setup step tries a wrong code, the correction and a right order with one public test image. Tested on n8n 3.7.6 and 2.50.20: no note, node or name covers another one.
+This replaces two earlier submissions: one used a community node, and one was too basic. It uses only built-in nodes and one credential, SMTP. It needs one resource outside n8n, a scanner in a public Docker image, and the first setup step is the command that starts it. The three data tables and an example order are created by the first row of the canvas. The last setup step tries a wrong code, the correction and a right order with one public test image. The canvas has one yellow note, seven white sections and one red warning around the node it concerns. The four steps of a check are numbered from left to right. Tested on n8n 3.7.6 and 2.50.20: no note, node, name or line covers a text.
 
 ## How it was checked
 
 The [n8n template job](../../../../.github/workflows/integration-n8n-template.yml) follows the setup above in n8n 3.7.6 and 2.50.20 with the scanner image named above, in a browser the size of a phone. It compares the page, the email, the log and the branches of each check with exact values: a wrong code, the label of another order, two codes in one photo, a blank image, a file that is not an image, a missing label, a wrong number of labels, an unknown order, a 24 megapixel photo, a scan that takes too long, a stopped scanner and a stopped mail server. It teaches two codes, tries three lessons that must be refused, and reads the daily summary with and without checks. The node's test suite runs the workflow's own code on real reports and on hostile text.
 
-It also measures the canvas as each version draws it: no note, node, name or line covers a text. The workflow was not tried with a physical phone, with n8n Cloud, or with Slack, Microsoft Teams or Telegram in place of email.
+It also measures the canvas as each version draws it: no note, node, name or line covers a text, and only the red warning stands inside another note. The workflow was not tried with a physical phone, with n8n Cloud, or with Slack, Microsoft Teams or Telegram in place of email.
 
 ## What n8n asks for
 
-The workflow follows n8n's pages on [submissions](https://docs.n8n.io/contribute/create-templates/submission-guidelines), [sticky notes](https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines) and [ideas](https://docs.n8n.io/contribute/create-templates/workflow-template-ideas), read on 22 December 2026.
+The workflow follows n8n's pages on [submissions](https://docs.n8n.io/contribute/create-templates/submission-guidelines), [sticky notes](https://docs.n8n.io/contribute/create-templates/sticky-note-guidelines) and [ideas](https://docs.n8n.io/contribute/create-templates/workflow-template-ideas), read on 22 December 2026, and the video that its reviewers send, [Visual guidelines](https://www.youtube.com/watch?v=RScKsGfrhs4), watched on 26 December 2026: a wide yellow note with numbered steps and boxes to tick, white sections with a title and one or two sentences, a red note only for a real risk, and little text.
