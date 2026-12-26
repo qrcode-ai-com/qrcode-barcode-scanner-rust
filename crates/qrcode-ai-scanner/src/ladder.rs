@@ -4937,6 +4937,40 @@ mod ladder_mutant_kills {
 
     #[cfg(feature = "engine-rxing")]
     #[test]
+    fn finder_patterns_the_copy_tells_apart_are_left_to_it() {
+        let bars =
+            image::load_from_memory(include_bytes!("../../../fixtures/symbology/code128.png"))
+                .unwrap()
+                .to_luma8();
+        let config = ScanConfig::fast();
+        let reads = StageFormats::of(&config);
+        let cancel = CancelToken::new();
+        // a plane twice the side of the copy: modules of 6 pixels at most
+        for (module, read) in [(4, true), (8, false)] {
+            let mut page = image::GrayImage::from_pixel(1024, 1024, image::Luma([255]));
+            image::imageops::replace(&mut page, &bars, 300, 100);
+            for left in [200, 600] {
+                let own = image::GrayImage::from_fn(7 * module, 7 * module, |x, y| {
+                    let far = (x / module).abs_diff(3).max((y / module).abs_diff(3));
+                    image::Luma([if far == 2 { 255 } else { 0 }])
+                });
+                image::imageops::replace(&mut page, &own, left, 700);
+            }
+            let page = LumaImage::new(page.into_raw(), 1024, 1024);
+            let mut run = fresh_run(&cancel, (1024, 1024));
+            let mut stages = Vec::new();
+            let own = vec![Attempt::plain(|| page.clone())];
+            run.stage("pyramid", own, reads.every, &mut stages).unwrap();
+            assert!(run.store.places().1 && !run.store.places().0.is_empty());
+            run.read_beside(&page, &reads, &config, &mut stages)
+                .unwrap();
+            let read_again = stages.iter().any(|stage| stage.stage == "direct");
+            assert_eq!((stages.len() == 2, read_again), (read, read), "{module}");
+        }
+    }
+
+    #[cfg(feature = "engine-rxing")]
+    #[test]
     fn what_stands_beside_a_barcode_is_read_for_the_listed_symbologies_alone() {
         let (page, url) = small_code_under_a_barcode();
         let planes = SourcePlanes::luma_only(page);

@@ -829,4 +829,448 @@ mod tests {
         let turns: Vec<usize> = line.turns().collect();
         assert_eq!(turns, [0, 3, 63, 66, 100, 101, 127, 129, 149]);
     }
+
+    /// Whether the pixel (`x`, `y`) is dark in a finder pattern of `wide` by
+    /// `high` pixels a module, its corner at (`left`, `top`).
+    fn finder(left: u32, top: u32, (wide, high): (u32, u32)) -> impl Fn(u32, u32) -> bool {
+        move |x, y| {
+            let (Some(x), Some(y)) = (x.checked_sub(left), y.checked_sub(top)) else {
+                return false;
+            };
+            let far = (x / wide).abs_diff(3).max((y / high).abs_diff(3));
+            far < 2 || far == 3
+        }
+    }
+
+    /// Whether the pixel `x` of a line is dark: runs of `runs` pixels from
+    /// `left` on, dark and light in turn.
+    fn runs(left: u32, runs: [u32; 5]) -> impl Fn(u32) -> bool {
+        move |x| {
+            let mut from = left;
+            runs.iter().enumerate().any(|(i, run)| {
+                let own = (from..from + run).contains(&x);
+                from += run;
+                own && i % 2 == 0
+            })
+        }
+    }
+
+    /// Lines of `length` pixels, dark where `drawn` says so of (pixel, line).
+    fn lines(length: usize, count: usize, drawn: impl Fn(isize, usize) -> bool) -> Lines {
+        let dark = (0..count)
+            .map(|k| {
+                let mut words = vec![0u64; length.div_ceil(WORD)];
+                for x in (0..length).filter(|&x| drawn(x.cast_signed(), k)) {
+                    words[x / WORD] |= 1 << (x % WORD);
+                }
+                words
+            })
+            .collect();
+        Lines {
+            dark,
+            length,
+            columns: false,
+        }
+    }
+
+    /// Bars that repeat nowhere: runs of `most` pixels at most.
+    fn uneven(seed: u64, most: usize) -> Vec<bool> {
+        let (mut state, mut pixels) = (seed, Vec::new());
+        while pixels.len() < 1024 {
+            state = state
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1);
+            let dark = pixels.last().is_none_or(|&last: &bool| !last);
+            pixels.extend(std::iter::repeat_n(dark, 1 + (state >> 33) as usize % most));
+        }
+        pixels
+    }
+
+    #[test]
+    fn a_finder_pattern_is_placed_at_its_center() {
+        let plane = page(finder(200, 100, (4, 4)));
+        let found = |plane: &LumaImage, from, module| {
+            Finder::at(plane, from, 137, module).map(|own| (own.x, own.y, own.module))
+        };
+        // from any pixel of its middle, 12 pixels a side
+        for (from, center) in [
+            ((213, 113), (213.0, 113.0, 4.0)),
+            ((208, 108), (213.0, 113.0, 4.0)),
+            ((219, 108), (214.0, 113.0, 4.0)),
+            ((208, 119), (213.0, 114.0, 4.0)),
+        ] {
+            assert_eq!(found(&plane, from, 4.0), Some(center), "{from:?}");
+        }
+        // of modules of one pixel, and a half higher than wide, but not twice
+        let small = page(finder(200, 100, (1, 1)));
+        assert_eq!(found(&small, (203, 103), 1.0), Some((203.0, 103.0, 1.0)));
+        let high = page(finder(200, 100, (4, 6)));
+        assert_eq!(found(&high, (213, 120), 4.0), Some((213.0, 120.0, 4.0)));
+        let twice = page(finder(200, 100, (4, 8)));
+        assert_eq!(found(&twice, (213, 127), 4.0), None);
+        // each diagonal crosses it, and the rows on either side of its center
+        let own = finder(200, 100, (4, 4));
+        for blot in [
+            (200..204, 100..104),
+            (222..228, 100..105),
+            (200..204, 112..113),
+            (200..204, 114..115),
+        ] {
+            let spoiled = page(|x, y| own(x, y) && !(blot.0.contains(&x) && blot.1.contains(&y)));
+            assert_eq!(found(&spoiled, (213, 113), 4.0), None, "{blot:?}");
+        }
+    }
+
+    #[test]
+    fn two_finder_patterns_go_together_by_their_size_and_their_distance() {
+        let of = |x: f32, module: f32| Finder { x, y: 0.0, module };
+        for (distance, module, together) in [
+            (30.0, 4.0, false),
+            (39.0, 4.0, false),
+            (41.0, 4.0, true),
+            (900.0, 4.0, true),
+            (1001.0, 4.0, false),
+            (100.0, 6.0, true),
+            (100.0, 6.5, false),
+        ] {
+            let (own, other) = (of(0.0, 4.0), of(distance, module));
+            assert_eq!(own.goes_with(other), together, "{distance} {module}");
+            assert_eq!(other.goes_with(own), together, "{distance} {module}");
+        }
+    }
+
+    #[test]
+    fn a_line_crosses_a_finder_pattern_along_its_own_step() {
+        let one = |own: &dyn Fn(u32) -> bool| (page(|x, y| y == 300 && own(x)), 300usize);
+        // a single row, then a single column
+        let own = runs(100, [4, 4, 12, 4, 4]);
+        let (row, y) = one(&own);
+        assert_eq!(across(&row, (108, y), (1, 0), 137, 4.0), Some((5, 4.0)));
+        assert_eq!(across(&row, (108, y), (0, 1), 137, 4.0), None);
+        let column = page(|x, y| x == 300 && own(y));
+        assert_eq!(across(&column, (y, 108), (0, 1), 137, 4.0), Some((5, 4.0)));
+        assert_eq!(across(&column, (y, 108), (1, 0), 137, 4.0), None);
+        // a pixel of the level itself is light
+        assert_eq!(across(&row, (108, y), (1, 0), 235, 4.0), Some((5, 4.0)));
+        // up to the edge of the plane, where the next row begins
+        let edge = runs(SIDE - 28, [4, 4, 12, 4, 4]);
+        let next = page(|x, y| y == 300 && edge(x) || y == 301 && x < 8);
+        let from = (SIDE as usize - 20, 300);
+        assert_eq!(across(&next, from, (1, 0), 137, 4.0), Some((5, 4.0)));
+        // the middle, from its edge: six modules and two pixels, no more
+        let wide = runs(100, [9, 9, 27, 9, 9]);
+        let (row, y) = one(&wide);
+        assert_eq!(across(&row, (118, y), (1, 0), 137, 4.0), Some((13, 9.0)));
+        assert_eq!(across(&row, (118, y), (1, 0), 137, 3.9), None);
+    }
+
+    #[test]
+    fn a_finder_pattern_of_one_pixel_a_module_shows_on_one_row_looked_at() {
+        // of the five rows from one looked at to the next, the third
+        let two = page(|x, y| finder(100, 200, (1, 1))(x, y) || finder(140, 200, (1, 1))(x, y));
+        assert!(shows_a_qr_code(&two, &[], 2.0));
+        let lower = page(|x, y| finder(100, 202, (1, 1))(x, y) || finder(140, 202, (1, 1))(x, y));
+        assert!(!shows_a_qr_code(&lower, &[], 2.0));
+    }
+
+    #[test]
+    fn a_turned_finder_pattern_shows_wherever_the_rows_fall() {
+        // modules of two pixels: a row may cross the middle near its corner
+        // alone, on one pixel
+        for angle in [24.0f32, 27.0, 33.0, 57.0, 63.0, 66.0] {
+            let (sin, cos) = angle.to_radians().sin_cos();
+            for y in 200..205 {
+                let turned = |x: u32, row: u32, center: u32| {
+                    let (dx, dy) = (x as f32 - center as f32, row as f32 - y as f32);
+                    let (u, v) = (dx * cos + dy * sin, dy * cos - dx * sin);
+                    let far = u.abs().max(v.abs()) / 2.0;
+                    far < 1.5 || (2.5..3.5).contains(&far)
+                };
+                let two = page(|x, row| turned(x, row, 100) || turned(x, row, 160));
+                assert!(shows_a_qr_code(&two, &[], 2.0), "{angle} degrees, row {y}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_rows_that_cross_one_finder_pattern_count_it_once() {
+        // three patterns of no common size, which 67 rows cross, then two
+        // that go together
+        let (one, two, three) = (
+            finder(0, 0, (56, 56)),
+            finder(400, 0, (33, 33)),
+            finder(400, 240, (21, 21)),
+        );
+        let small = |x, y| finder(20, 500, (4, 4))(x, y) || finder(120, 500, (4, 4))(x, y);
+        let plane = page(|x, y| one(x, y) || two(x, y) || three(x, y) || small(x, y));
+        assert!(shows_a_qr_code(&plane, &[], 20.0));
+        let alone = page(|x, y| one(x, y) || two(x, y) || three(x, y));
+        assert!(!shows_a_qr_code(&alone, &[], 20.0));
+    }
+
+    #[test]
+    fn the_box_of_an_outline_has_a_tenth_of_ground() {
+        let area = Area::of(&[at(100.0, 200.0), at(300.0, 200.0), at(300.0, 240.0)]).unwrap();
+        assert_eq!((area.low, area.high), (at(80.0, 196.0), at(320.0, 244.0)));
+        assert!(area.holds(80.0, 244.0) && area.holds(200.0, 220.0));
+        assert!(!area.holds(79.0, 220.0) && !area.holds(200.0, 245.0));
+        assert!(Area::of(&[at(100.0, 200.0), at(300.0, 200.0)]).is_none());
+    }
+
+    #[test]
+    fn a_pixel_is_dark_under_the_middle_grey_of_its_block_and_the_two_beside_it() {
+        let mut pixels = vec![139u8; 160];
+        for (x, p) in [
+            (0, 100),
+            (40, 100),
+            (41, 120),
+            (42, 119),
+            (70, 140),
+            (71, 119),
+        ] {
+            pixels[x] = p;
+        }
+        let mut line = Line::default();
+        line.take(&pixels);
+        // 39 apart in the first block and the second: no contrast
+        assert_eq!(line.levels, [0, 120, 120, 0, 0]);
+        assert_eq!(line.dark, [1 << 40 | 1 << 42, 1 << 7, 0]);
+        assert_eq!(line.length, 160);
+    }
+
+    #[test]
+    fn one_row_and_one_column_in_eight_are_looked_at_from_the_fifth_on() {
+        let dark = |lines: &Lines| -> Vec<usize> {
+            (0..lines.dark.len())
+                .filter(|&k| lines.dark[k].iter().any(|&word| word != 0))
+                .collect()
+        };
+        let own = |x: u32, y: u32| y == 12 && x.is_multiple_of(2);
+        assert_eq!(dark(&Lines::rows(&page(own))), [1]);
+        assert_eq!(dark(&Lines::columns(&page(|x, y| own(y, x)))), [1]);
+        let narrow = LumaImage::new(vec![0; 120], 12, 10);
+        assert_eq!(Lines::columns(&narrow).dark, [[0]]);
+        assert_eq!(Lines::rows(&narrow).dark, [[0]]);
+    }
+
+    #[test]
+    fn bars_the_copy_tells_apart_are_left_to_it() {
+        // eight changes a word are too fine for a copy half the size, and
+        // for one a quarter of it six are
+        let bars = |wide: u32| page(move |x, _| (x / wide).is_multiple_of(2));
+        for (wide, copies, shown) in [(8, 2.0, true), (11, 2.0, false), (11, 4.0, true)] {
+            assert_eq!(
+                shows_bars(&bars(wide), &[], copies),
+                shown,
+                "{wide} {copies}"
+            );
+        }
+    }
+
+    #[test]
+    fn four_lines_of_the_same_bars_show_them() {
+        let shows = |drawn: &dyn Fn(usize, usize) -> bool| {
+            lines(256, 4, |x, k| drawn(x as usize, k)).show_bars(16)
+        };
+        // 25 changes in the first word, that of its first pixel with them
+        let first = |x: usize, _| x < 24 && x.is_multiple_of(2) || (24..74).contains(&x);
+        assert!(shows(&first));
+        assert!(!shows(&|x, k| x > 0 && first(x, k)));
+        // 16 changes in each of two words, as few as a word may have
+        let two = |x: usize, _: usize| x < 128 && x % 64 < 32 && x % 4 < 2;
+        assert!(shows(&two) && !shows(&|x, k| x < 64 && two(x, k)));
+        // a fifth of the pixels may differ from one line to the next
+        let bars = uneven(7, 5);
+        for (pixels, same) in [(25, true), (26, false)] {
+            let drawn = |x: usize, k: usize| {
+                x < 128 && bars[x] != (k % 2 == 1 && x % 4 == 1 && x / 4 < pixels)
+            };
+            let own = lines(256, 2, |x, k| drawn(x as usize, k));
+            assert_eq!(
+                nearest(&own.dark[0][..2], &own.dark[1], 0, 3),
+                (pixels as u32, 0)
+            );
+            assert_eq!(shows(&drawn), same, "{pixels}");
+        }
+    }
+
+    #[test]
+    fn the_words_of_a_line_answer_as_its_pixels() {
+        let (own, other) = (uneven(3, 6), uneven(4, 6));
+        let words = |pixels: &[bool]| lines(300, 1, |x, _| pixels[x as usize]).dark.remove(0);
+        let (line, next) = (words(&own), words(&other));
+        let dark = |pixels: &[bool], x: isize| (0..300).contains(&x) && pixels[x as usize];
+        for from in [-70isize, -64, -3, 0, 5, 63, 64, 130, 250, 299, 320] {
+            for x in 0..64 {
+                let bit = window(&line, from) >> x & 1 == 1;
+                assert_eq!(bit, dark(&own, from + x), "{from} {x}");
+            }
+            let part = cut(&line, from, 3);
+            let differ = |shift: isize| -> u32 {
+                (0..192)
+                    .map(|x| u32::from(dark(&own, from + x) != dark(&other, from + shift + x)))
+                    .sum()
+            };
+            let least = (-5..=5).map(differ).min().unwrap();
+            let (found, shift) = nearest(&part, &next, from, 5);
+            assert_eq!((found, differ(shift)), (least, least), "{from}");
+            for to in [from - 1, from, from + 1, from + 63, from + 64, from + 200] {
+                let mut lit = lines(300, 2, |x, _| own[x as usize]);
+                lit.lighten(1, from, to);
+                let left = lines(300, 2, |x, k| {
+                    own[x as usize] && (k == 0 || !(from..=to).contains(&x))
+                });
+                assert_eq!(lit.dark, left.dark, "{from} to {to}");
+            }
+        }
+    }
+
+    /// What is left of `count` lines of `length` pixels once the code read
+    /// between the points `a` and `b` is taken away.
+    fn left(
+        length: usize,
+        count: usize,
+        drawn: impl Fn(isize, usize) -> bool,
+        (a, b): ((f32, f32), (f32, f32)),
+    ) -> Vec<Vec<u64>> {
+        let mut own = lines(length, count, drawn);
+        own.erase(&[at(a.0, a.1), at(b.0, b.1)]);
+        own.dark
+    }
+
+    #[test]
+    fn a_code_is_taken_away_with_a_little_ground_on_either_side() {
+        let bars = uneven(5, 6);
+        let drawn = |x: isize, _: usize| bars[x as usize];
+        // 200 pixels long: 10 of ground
+        let without = |from: isize, to: isize| {
+            lines(400, 9, |x, k| drawn(x, k) && !(from..=to).contains(&x)).dark
+        };
+        for (a, b) in [
+            ((100.0, 36.0), (300.0, 36.0)),
+            ((300.0, 38.0), (100.0, 34.0)),
+        ] {
+            assert_eq!(left(400, 9, drawn, (a, b)), without(90, 310), "{a:?}");
+        }
+        // short: 8 pixels at least, even where it leans by as much as it is
+        // long; and no further than the line goes
+        for (a, b) in [
+            ((200.0, 36.0), (260.0, 36.0)),
+            ((200.0, 6.0), (260.0, 66.0)),
+        ] {
+            assert_eq!(left(400, 9, drawn, (a, b)), without(192, 268), "{a:?}");
+        }
+        let last = left(400, 9, drawn, ((190.0, 36.0), (390.0, 36.0)));
+        assert_eq!(last, without(180, 399));
+        // one pixel of it on the plane, none, and a line across the lines
+        let all = lines(400, 9, drawn).dark;
+        assert_eq!(
+            left(400, 9, drawn, ((-30.0, 36.0), (-8.0, 36.0))),
+            without(0, 0)
+        );
+        assert_eq!(left(400, 9, drawn, ((-30.0, 36.0), (-9.0, 36.0))), all);
+        assert_eq!(left(400, 9, drawn, ((100.0, 0.0), (200.0, 150.0))), all);
+    }
+
+    #[test]
+    fn an_outline_takes_away_the_lines_it_covers() {
+        let drawn = |x: isize, _: usize| x % 5 < 3;
+        // rows 12 to 24 with its ground: lines 1 and 2, on rows 12 and 20
+        let outline = [at(100.0, 13.0), at(200.0, 13.0), at(200.0, 23.0)];
+        let mut own = lines(400, 9, drawn);
+        own.erase(&outline);
+        let without = lines(400, 9, |x, k| {
+            drawn(x, k) && !((1..=2).contains(&k) && (90..=210).contains(&x))
+        });
+        assert_eq!(own.dark, without.dark);
+    }
+
+    #[test]
+    fn a_code_read_along_its_edge_is_taken_away_whole() {
+        let bars = uneven(5, 6);
+        let place = ((100.0, 36.0), (300.0, 36.0));
+        // of the lines 3 to 5, the one of most changes stands for the code:
+        // not the darkest one, and the one below with the others
+        for (first, dark) in [(5, false), (4, true), (4, false)] {
+            let drawn =
+                |x: isize, k: usize| k >= first && bars[x as usize] || dark && k < first && x < 350;
+            let without = lines(400, 9, |x, k| {
+                drawn(x, k) && !(k >= first && (90..=310).contains(&x))
+            });
+            assert_eq!(left(400, 9, drawn, place), without.dark, "{first} {dark}");
+        }
+        // a line that begins dark changes there, one that ends dark does not
+        let begins = |x: isize| (x - 90) % 16 < 8;
+        let ends = |x: isize| (x - 90) % 64 >= 40 && (x - 90) % 8 >= 4;
+        let drawn = |x: isize, k: usize| {
+            (90..346).contains(&x) && (k == 3 && begins(x) || k == 4 && ends(x))
+        };
+        let without = lines(400, 9, |x, k| {
+            drawn(x, k) && !(k == 3 && (90..=310).contains(&x))
+        });
+        assert_eq!(left(400, 9, drawn, place), without.dark);
+    }
+
+    #[test]
+    fn a_code_is_followed_where_it_leans_and_past_a_glare() {
+        let bars = uneven(5, 6);
+        let own = |x: isize| x >= 0 && bars[x as usize];
+        let place = ((200.0, 36.0), (400.0, 36.0));
+        // two pixels a line to the right, below as above: of the lines 3 to
+        // 5, the last shows the most changes there
+        let leaning = |x: isize, k: usize| own(x - 2 * k.cast_signed());
+        let without = lines(600, 9, |x, k| {
+            let from = 190 + 2 * k.cast_signed() - 10;
+            leaning(x, k) && !(from..=from + 220).contains(&x)
+        });
+        assert_eq!(left(600, 9, leaning, place), without.dark);
+        // a line under a glare, then the bars 7 pixels further; two, and 11
+        for (hidden, shift) in [(1usize, 7isize), (2, 11)] {
+            let past = |k: usize| k > 4 + hidden;
+            let glare = |x: isize, k: usize| {
+                !(5..=4 + hidden).contains(&k) && own(if past(k) { x - shift } else { x })
+            };
+            let without = lines(600, 9, |x, k| {
+                let from = if past(k) { 190 + shift } else { 190 };
+                glare(x, k) && !(from..=from + 220).contains(&x)
+            });
+            assert_eq!(left(600, 9, glare, place), without.dark, "{hidden}");
+        }
+        // three lines hide it no more: what goes on is another code
+        let three = |x: isize, k: usize| !(5..=7).contains(&k) && own(x);
+        let without = lines(600, 12, |x, k| {
+            three(x, k) && !(k < 5 && (190..=410).contains(&x))
+        });
+        assert_eq!(left(600, 12, three, place), without.dark);
+    }
+
+    #[test]
+    fn two_sevenths_of_the_pixels_may_differ_from_one_line_to_the_next() {
+        // 448 pixels compared, seven words, then 129: three words, then the
+        // last 128 of the line: two words
+        for (from, length, pixels) in [(50.0, 406.0, 128), (100.0, 112.0, 54), (580.0, 140.0, 36)] {
+            let (a, b) = ((from, 36.0), (from + length, 36.0));
+            let ground = f32::max(length * 0.05, 8.0);
+            let first = (from - ground) as isize;
+            let last = ((from + length + ground) as isize).min(699);
+            let wide = uneven(9, 40);
+            for (more, same) in [(0, true), (1, false)] {
+                // the lines under those it was read on differ by so many pixels
+                let drawn = |x: isize, k: usize| {
+                    let far = x - first;
+                    wide[x as usize]
+                        != (k > 5 && far >= 0 && far % 2 == 1 && far / 2 < pixels + more)
+                };
+                let all = lines(700, 7, drawn);
+                let words = ((last - first + 1) as usize).div_ceil(WORD);
+                let own = cut(&all.dark[5], first, words);
+                let differ = nearest(&own, &all.dark[6], first, 4);
+                assert_eq!(differ, ((pixels + more) as u32, 0));
+                let without = lines(700, 7, |x, k| {
+                    drawn(x, k) && !((k <= 5 || same) && (first..=last).contains(&x))
+                });
+                assert_eq!(left(700, 7, drawn, (a, b)), without.dark, "{pixels} {more}");
+            }
+        }
+    }
 }
