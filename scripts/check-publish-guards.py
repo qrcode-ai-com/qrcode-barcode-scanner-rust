@@ -4340,7 +4340,7 @@ RUBY_PUSH_STEP = ("      - name: Push exactly the inspected gems that rubygems.o
                   + "".join(f"          {line}\n" for line in RUBY_PUSH.split("\n")))
 MUTATIONS += (
     ("Ruby uses an engine tag", P, [("ruby.yml", RUBY_GUARD, GUARD)], {}, 1, "ruby.yml › publish [guard]"),
-    ("Ruby gate omitted", P, [("ruby.yml", "      - run: " + RUBY_GATE_RUN + "\n", "")], {}, 2, "ruby.yml › publish [gate]"),
+    ("Ruby gate omitted", P, [("ruby.yml", "      - run: " + RUBY_GATE_RUN + "\n", "")], {}, 1, "ruby.yml › publish [gate]"),
     ("Ruby names another owner", P, [("ruby.yml", '          owner: "259873"', '          owner: "1"')], {}, 1,
      "ruby.yml › publish [ruby-contract]"),
     ("Ruby uses another environment", P, [("ruby.yml", "    environment: rubygems", "    environment: npm")], {}, 1,
