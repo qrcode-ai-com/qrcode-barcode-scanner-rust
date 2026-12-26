@@ -8,6 +8,9 @@ It uploads nothing: the `oci-vX.Y.Z` tag and its environment do (RELEASING.md).
 
     python3 scripts/freeze-oci-release.py --version X.Y.Z --previous A.B.C --run RUN
     python3 scripts/freeze-oci-release.py --version A.B.C --run RUN --compare
+
+A tag never moves. When the run of a tag stops before it uploads anything, repair the record on
+`main` and freeze it with `--attempt 2`: its tag is `oci-vX.Y.Z-r2`, and the image keeps its version.
 """
 
 import argparse
@@ -120,7 +123,11 @@ def read_artifact(run_id, name, architecture, commit, version):
     return record, candidate, image["Created"], image["Config"]["Labels"]
 
 
-def build_record(version, run_id, template, listing_values):
+def tag_name(version, attempt=1):
+    return f"oci-v{version}" + (f"-r{attempt}" if attempt > 1 else "")
+
+
+def build_record(version, run_id, template, listing_values, tag):
     commit = qualified_run(run_id)["head_sha"]
     name = "qrscan-oci" + version.replace(".", "")
     read = {a: read_artifact(run_id, name, a, commit, version) for a in ARCHITECTURES}
@@ -142,6 +149,7 @@ def build_record(version, run_id, template, listing_values):
         "org.opencontainers.image.version": version,
     }
     listing = template["index_annotations"] | listing_values | annotations | {
+        "io.artifacthub.package.license": annotations["org.opencontainers.image.licenses"],
         "io.artifacthub.package.readme-url":
             f"https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{LISTING}",
         # The index is never dated before one of its members.
@@ -150,7 +158,7 @@ def build_record(version, run_id, template, listing_values):
     return {
         "schema": 1,
         "version": version,
-        "tag": "oci-v" + version,
+        "tag": tag,
         "repository": REPOSITORY,
         "image": IMAGE,
         "engine_source": engine,
@@ -180,6 +188,8 @@ def replaced(text, pairs, where):
 def publisher(text, record, digest, template, previous_digest):
     """The previous publisher, on this record. Its refusal cases move with the versions."""
     version, previous = record["version"], template["version"]
+    quoted = '"{}"'.format
+    text = text.replace(template["tag"] + '"', tag_name(previous) + '"')
     # The refusal cases name the version before and the next patch: moved first, through marks.
     before = re.search(r'"refs/tags/oci-v(\d+\.\d+\.\d+)",\n\s+"refs/tags/oci-v'
                        + re.escape(next_patch(previous)), text)
@@ -194,6 +204,11 @@ def publisher(text, record, digest, template, previous_digest):
          (str(template["producer_run"]), str(record["producer_run"]))],
         "the previous publisher",
     )
+    text = replaced(text, [(tag_name(version) + '"', record["tag"] + '"')], "the previous publisher")
+    # The publisher names the license it accepts, on the image and on the listing.
+    licenses = "org.opencontainers.image.licenses"
+    text = replaced(text, [(quoted(template["annotations"][licenses]),
+                            quoted(record["annotations"][licenses]))], "the previous publisher")
     # The publisher accepts the listing keys it names, and no other.
     keywords = '    "io.artifacthub.package.keywords",\n'
     added = sorted(set(record["index_annotations"]) - set(template["index_annotations"]))
@@ -219,6 +234,8 @@ def main():
     parser.add_argument("--version", required=True)
     parser.add_argument("--previous", help="the last frozen version, whose publisher is copied")
     parser.add_argument("--run", required=True, type=int, help="the distribution-checks run")
+    parser.add_argument("--attempt", type=int, default=1,
+                        help="2 or more when an earlier tag of this version uploaded nothing")
     parser.add_argument("--compare", action="store_true",
                         help="rebuild a frozen record and compare it, writing nothing")
     options = parser.parse_args()
@@ -228,7 +245,9 @@ def main():
     source = folder(base) / f"release-{base}.json"
     template = json.loads(source.read_text())
     record = build_record(options.version, options.run, template,
-                          {} if options.compare else LISTING_VALUES)
+                          {} if options.compare else LISTING_VALUES,
+                          template["tag"] if options.compare
+                          else tag_name(options.version, options.attempt))
     if options.compare:
         require(record == template, "the rebuilt record differs from the frozen one")
         print(f"{source.relative_to(ROOT)} is what run {options.run} gives")
@@ -242,6 +261,8 @@ def main():
     (target / "publish.py").chmod((folder(base) / "publish.py").stat().st_mode & 0o777)
     for path in (PUBLISH_WORKFLOW, GUARD):
         retarget(path, record, template)
+    # The publisher reads its own record here, not for the first time in the run of the tag.
+    subprocess.run([sys.executable, target / "publish.py", "self-test"], check=True)
     print(f"froze {options.version} from run {options.run} at {record['producer_source'][:12]}")
     for architecture in ARCHITECTURES:
         artifact = record["artifacts"][architecture]

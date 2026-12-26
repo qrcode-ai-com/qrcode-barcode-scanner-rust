@@ -39,7 +39,7 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[3]
 BOM_PATH = Path(__file__).with_name("release-0.15.0.json")
-BOM_SHA256 = "8e3aa667f4b93ca4471a0709de84a9e54e01c3dc588740a30cdc9944d3e06629"
+BOM_SHA256 = "9b4f2f7024021660aa556c8b191cf50c09b7eeaaf270c56447bf141275cb82d7"
 OCI_INDEX = "application/vnd.oci.image.index.v1+json"
 OCI_MANIFEST = "application/vnd.oci.image.manifest.v1+json"
 DOCKER_MANIFEST = "application/vnd.docker.distribution.manifest.v2+json"
@@ -84,7 +84,7 @@ def load_bom(path=BOM_PATH, pinned=True):
     require(
         bom["schema"] == 1 and bom["version"] == "0.15.0", "unsupported OCI release"
     )
-    require(bom["tag"] == "oci-v0.15.0", "OCI tag mismatch")
+    require(bom["tag"] == "oci-v0.15.0-r2", "OCI tag mismatch")
     require(
         bom["engine_source"] == ENGINE_SOURCE,
         "engine source mismatch",
@@ -112,7 +112,7 @@ def load_bom(path=BOM_PATH, pinned=True):
         "image packaging revision mismatch",
     )
     require(
-        bom["annotations"]["org.opencontainers.image.licenses"] == "MIT AND Apache-2.0"
+        bom["annotations"]["org.opencontainers.image.licenses"] == "MIT AND Apache-2.0 AND ISC"
         and bom["annotations"]["org.opencontainers.image.version"] == bom["version"]
         and bom["annotations"]["org.opencontainers.image.revision"] == ENGINE_SOURCE,
         "image license/version/revision annotation mismatch",
@@ -126,7 +126,7 @@ def load_bom(path=BOM_PATH, pinned=True):
     require(
         README_URL.fullmatch(listing["io.artifacthub.package.readme-url"])
         and CREATED.fullmatch(listing["org.opencontainers.image.created"])
-        and listing["io.artifacthub.package.license"] == "MIT AND Apache-2.0",
+        and listing["io.artifacthub.package.license"] == "MIT AND Apache-2.0 AND ISC",
         "listing page, creation time or license mismatch",
     )
     source_files = (
@@ -812,7 +812,7 @@ def self_test():
     with tempfile.TemporaryDirectory(prefix="qrscan-oci-policy-") as directory:
         root = Path(directory)
         (root / "Cargo.toml").write_text('[workspace.package]\nversion = "0.15.0"\n')
-        gate("refs/tags/oci-v0.15.0", bom, root)
+        gate("refs/tags/oci-v0.15.0-r2", bom, root)
         scenarios += 1
         for bad in (
             "refs/heads/main",
@@ -829,7 +829,7 @@ def self_test():
                 raise ValueError("bad OCI ref accepted: " + bad)
         (root / "Cargo.toml").write_text('[workspace.package]\nversion = "0.15.1"\n')
         try:
-            gate("refs/tags/oci-v0.15.0", bom, root)
+            gate("refs/tags/oci-v0.15.0-r2", bom, root)
         except ValueError:
             scenarios += 1
         else:
@@ -1177,7 +1177,7 @@ def self_test():
                         "loaded_identity": lambda *unused: None,
                     },
                 ),
-                mock.patch.dict(os.environ, {"GITHUB_REF": "refs/tags/oci-v0.15.0"}),
+                mock.patch.dict(os.environ, {"GITHUB_REF": "refs/tags/oci-v0.15.0-r2"}),
                 contextlib.redirect_stdout(io.StringIO()),
             ):
                 try:

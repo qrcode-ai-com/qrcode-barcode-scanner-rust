@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "version": "0.15.0",
-  "tag": "oci-v0.15.0",
+  "tag": "oci-v0.15.0-r2",
   "repository": "qrcode-ai-com/qrcode-barcode-scanner-rust",
   "image": "ghcr.io/qrcode-ai-com/qrcode-barcode-scanner",
   "engine_source": "a807a04f8dd7b46db7147f2306fa51e2ee81ce3a",
@@ -21,7 +21,7 @@
   },
   "index_annotations": {
     "io.artifacthub.package.keywords": "qr-code,barcode,qr-code-reader,barcode-reader,qr-code-scanner,barcode-scanner,data-matrix,pdf417,aztec,ean-13,code-128,gs1,offline,cli,json",
-    "io.artifacthub.package.license": "MIT AND Apache-2.0",
+    "io.artifacthub.package.license": "MIT AND Apache-2.0 AND ISC",
     "io.artifacthub.package.logo-url": "https://avatars.githubusercontent.com/u/349890106?v=4",
     "io.artifacthub.package.maintainers": "[{\"name\":\"QR Code AI\",\"email\":\"contact@qrcode-ai.com\"}]",
     "io.artifacthub.package.readme-url": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/a46764701ee57aaa84fe147110fbfc46df9bde08/distribution/artifacthub/LISTING.md",
