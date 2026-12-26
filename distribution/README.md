@@ -463,7 +463,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [Ubuntu PPA](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) | 0.15.0-1~ppa1 | Ubuntu 24.04 and 26.04, amd64 and arm64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.14.2) | 0.14.2-1.fc44 | Fedora 44, x86_64 and aarch64 |
 | [GitHub AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.14.2) | 0.14.2 | Linux x86_64 and aarch64, with any C library or none |
-| [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.14.2 | Any machine that runs Wasmer, as a WebAssembly module |
+| [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0 | Any machine that runs Wasmer, as a WebAssembly module |
 | [GitHub Container Registry](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner) | 0.15.0 | Linux AMD64 and ARM64 |
 
 Install `qrscan` through Homebrew.
@@ -532,7 +532,7 @@ With Wasmer, run `qrscan` from the registry on an image of the current folder. T
 the folder you map. The [Wasmer page](wasmer/README.md) gives its limits.
 
 ```sh
-wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/image.png
+wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.15.0 -- /data/image.png
 ```
 
 For containers, use the [public GHCR image 0.15.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
@@ -614,8 +614,8 @@ public: we answer packaging questions there, and we link your package from this 
 The [Wasmer package](wasmer/README.md) is compiled here too: `wasmer.yml` builds qrscan for
 WASI (`wasm32-wasip1`) from the source of tag v0.15.0, twice to the same module, and runs it under
 Wasmer on the shared truth set beside the native 0.15.0 command: the same exit code and detections
-on every image. Like that source, it is licensed `MIT AND Apache-2.0 AND ISC`. Version 0.14.2 is on the
-[Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) since 25 December 2026
+on every image. Like that source, it is licensed `MIT AND Apache-2.0 AND ISC`. Version 0.15.0 is on the
+[Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner) since 26 December 2026
 ([LISTING.md](wasmer/LISTING.md)).
 
 <details>

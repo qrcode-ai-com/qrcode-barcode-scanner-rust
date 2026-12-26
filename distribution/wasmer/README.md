@@ -14,7 +14,7 @@ Read every QR code and barcode in an image with Wasmer. This folder builds the W
 The package is public in the [Wasmer registry](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner). From the root of a checkout of this repository, run it on the [sample picture of a market table](../../docs/assets/scenes/market.jpg):
 
 ```sh
-wasmer run --volume "$PWD/docs/assets/scenes:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/market.jpg
+wasmer run --volume "$PWD/docs/assets/scenes:/data" qrcode-ai-com/qrcode-barcode-scanner@0.15.0 -- /data/market.jpg
 ```
 
 Wasmer downloads the package the first time.
@@ -49,7 +49,7 @@ The module sees only the folders you map. `--volume HOST:GUEST` maps a folder of
 `qrscan-in-wasmer.sh` maps the folder of the image for you:
 
 ```sh
-QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.14.2 \
+QRSCAN_WASMER_ONLINE=1 QRSCAN_WASMER_PACKAGE=qrcode-ai-com/qrcode-barcode-scanner@0.15.0 \
   distribution/wasmer/qrscan-in-wasmer.sh docs/assets/scenes/parcel.jpg --profile full
 ```
 

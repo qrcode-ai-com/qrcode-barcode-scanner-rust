@@ -409,7 +409,7 @@ With [Wasmer](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner), run `qrsc
 image of the current folder. The [Wasmer guide](distribution/wasmer/README.md) gives its limits.
 
 ```sh
-wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.14.2 -- /data/image.png
+wasmer run --volume "$PWD:/data" qrcode-ai-com/qrcode-barcode-scanner@0.15.0 -- /data/image.png
 ```
 
 You can also build with Cargo or download a
