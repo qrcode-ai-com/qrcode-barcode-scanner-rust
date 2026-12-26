@@ -142,7 +142,7 @@ test('without an image, the command asks for one and runs nothing', async () => 
   host.finder = new Error('Finder is not the frontmost application');
   host.clipboard = { text: 'hello' };
   host.preferences = { qrscanPath: '/nowhere/qrscan' };
-  assert.deepEqual(await command.loadScan(), { kind: 'none', reason: 'Select an image in Finder, or copy an image file, then run the command again.' });
+  assert.deepEqual(await command.loadScan(), { kind: 'none', reason: 'Select an image in Finder, or copy an image file, then scan again.' });
 });
 
 test('a qrscan path that does not exist gives the install view', async () => {
