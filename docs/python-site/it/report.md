@@ -1,5 +1,5 @@
 ---
-english: a5e71feece3d
+english: b8adb3601eca
 myst:
   html_meta:
     description: Tutti i campi del rapporto di lettura in Python. Codici trovati, testo esatto e byte, significato, posizione, voto, consigli, passaggi e versioni, con valori reali.

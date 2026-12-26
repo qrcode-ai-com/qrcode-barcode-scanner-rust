@@ -1,5 +1,5 @@
 ---
-english: a5e71feece3d
+english: b8adb3601eca
 myst:
   html_meta:
     description: Pythonの読み取りレポートの全項目。見つかったコード、正確な文字列とバイト列、文字列の意味、位置、点数、改善のヒント、処理の記録、バージョンを、実際の値で説明します。

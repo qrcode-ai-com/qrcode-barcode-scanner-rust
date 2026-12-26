@@ -1,5 +1,5 @@
 ---
-english: a5e71feece3d
+english: b8adb3601eca
 myst:
   html_meta:
     description: Alle Felder des Scan-Berichts in Python. Gefundene Codes, genauer Text und Bytes, Bedeutung, Position, Note, Hinweise, Ablauf und Versionen, mit echten Werten.

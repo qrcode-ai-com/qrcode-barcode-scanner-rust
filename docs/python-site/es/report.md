@@ -1,5 +1,5 @@
 ---
-english: a5e71feece3d
+english: b8adb3601eca
 myst:
   html_meta:
     description: Todos los campos del informe de lectura en Python. Códigos encontrados, texto exacto y bytes, significado, posición, nota, consejos, pasos y versiones, con valores reales.
