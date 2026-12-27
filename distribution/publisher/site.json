@@ -4511,7 +4511,7 @@
         "nb": "no"
       },
       "links": {
-        "npm install @qrcode-ai-com/qrcode-barcode-scanner": {
+        "@qrcode-ai-com/qrcode-barcode-scanner": {
           "url": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner",
           "lang": "en"
         }
