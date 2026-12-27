@@ -73,6 +73,15 @@ code128	STOCK-4827
 
 هل تريد التجربة من غير تثبيت أي شيء؟ [صفحة التجربة](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ar/) هذه تقرأ صورك داخل المتصفح بالمحرّك نفسه.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ar/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="شاهد القارئ أثناء العمل" width="640"></a>
+</p>
+
+**[شاهد القارئ أثناء العمل](https://qrcode-ai-com.github.io/ar/videos/rust-read-qr-codes-barcodes-image/)**<br>
+يدخل هذا الفيديو ببطء إلى قلب عملية مسح واحدة: المربعات والزوايا والحروف، وما يحدث حين يسقط عصير الكرز على الرمز. مع ترجمة عربية.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## أمثلة من الصور
 
 <table>

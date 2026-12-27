@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Norite išbandyti nieko nediegdami? Šis [demonstracinis puslapis](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/lt/) nuskaito jūsų vaizdus tiesiai naršyklėje tuo pačiu varikliu.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/lt/vaizdo-irasai/rust-qr-bruksniniai-kodai-is-nuotraukos/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Pažiūrėkite, kaip veikia skaitytuvas" width="640"></a>
+</p>
+
+**[Pažiūrėkite, kaip veikia skaitytuvas](https://qrcode-ai-com.github.io/lt/vaizdo-irasai/rust-qr-bruksniniai-kodai-is-nuotraukos/)**<br>
+Šis vaizdo įrašas lėtai įeina į vieną nuskaitymą: kvadratėliai, kampai, raidės ir kas nutinka, kai ant kodo užlaša vyšnių sulčių. Su subtitrais.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Pavyzdžiai su vaizdais
 
 <table>

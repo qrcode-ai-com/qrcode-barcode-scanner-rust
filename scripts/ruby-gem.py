@@ -105,11 +105,11 @@ FIELDS = {
     # RubyGems accepts one SPDX identifier per entry, not an expression: LICENSE-NOTES.md says the
     # three apply.
     "licenses": ["MIT", "Apache-2.0", "ISC"],
-    "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk",
+    "homepage": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby",
     "metadata": {"bug_tracker_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues",
                  "changelog_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md",
                  "documentation_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/ruby/README.md",
-                 "homepage_uri": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk",
+                 "homepage_uri": "https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby",
                  "rubygems_mfa_required": "true",
                  "source_code_uri": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
                  "wiki_uri": "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner"},

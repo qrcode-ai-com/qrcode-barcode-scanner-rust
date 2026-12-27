@@ -60,6 +60,15 @@ Tu `--plain` za vsako kodo izpiše eno vrstico z njeno obliko zapisa in besedilo
 
 Bi radi poskusili brez nameščanja? Ta [predstavitvena stran](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sl/) bere vaše slike kar v brskalniku z istim pogonom.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/sl/videoposnetki/rust-branje-qr-kod-crtnih-kod-slika/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Oglejte si bralnik pri delu" width="640"></a>
+</p>
+
+**[Oglejte si bralnik pri delu](https://qrcode-ai-com.github.io/sl/videoposnetki/rust-branje-qr-kod-crtnih-kod-slika/)**<br>
+Ta video gre počasi v notranjost enega skeniranja: kvadratki, vogali, črke in kaj se zgodi, ko na kodo kapne češnjev sok. S podnapisi.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Primeri na slikah
 
 <table>

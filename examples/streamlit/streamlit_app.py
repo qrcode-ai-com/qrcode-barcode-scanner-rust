@@ -36,7 +36,9 @@ def number(value: int) -> str:
     return f"{value:,}".replace(",", say("thousands"))
 
 
-st.set_page_config(page_title=say("tab_title"), page_icon="🔎", layout="wide")
+# Beside this file, wherever the app starts: a path that Streamlit cannot read would leave the tab without a picture.
+ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media", "icon.png")
+st.set_page_config(page_title=say("tab_title"), page_icon=ICON, layout="wide")
 UPLOAD = "upload"
 SAMPLE_ONLY = os.environ.get("QRSCAN_SAMPLE_ONLY") == "1"
 MEGABYTES = scan_view.MAX_BYTES // (1024 * 1024)

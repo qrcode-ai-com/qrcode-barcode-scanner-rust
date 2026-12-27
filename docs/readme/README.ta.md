@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 எதையும் நிறுவாமல் முயன்று பார்க்க வேண்டுமா? இந்த [செயல்விளக்கப் பக்கம்](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ta/) அதே இயந்திரத்தைக் கொண்டு உங்கள் படங்களை உலாவியிலேயே படிக்கும்.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ta/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="ஸ்கேனர் வேலை செய்வதைப் பாருங்கள்" width="640"></a>
+</p>
+
+**[ஸ்கேனர் வேலை செய்வதைப் பாருங்கள்](https://qrcode-ai-com.github.io/ta/videos/rust-read-qr-codes-barcodes-image/)**<br>
+வீடியோ ஒரு ஸ்கேனுக்குள் மெதுவாகச் செல்கிறது: சதுரங்கள், மூலைகள், எழுத்துகள், கோடு மீது செர்ரி சாறு விழுந்தால் என்ன ஆகும். தமிழ் வசனங்களுடன்.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## படங்களில் எடுத்துக்காட்டுகள்
 
 <table>

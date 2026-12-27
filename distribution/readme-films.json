@@ -7,14 +7,16 @@
       "distribution/nix/README.md",
       "distribution/docker/README.md",
       "distribution/artifacthub/LISTING.md",
-      "integrations/apify/README.md"
+      "integrations/apify/README.md",
+      "distribution/wasmer/PAGE.md"
     ],
     "sentence": "This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds",
     "sentences": {
       "distribution/nix/README.md": "This film shows the same command on Linux, installed with Snap instead of Nix, reading a photo with five codes. It lasts 32 seconds",
       "distribution/docker/README.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
       "distribution/artifacthub/LISTING.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
-      "integrations/apify/README.md": "The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds"
+      "integrations/apify/README.md": "The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds",
+      "distribution/wasmer/PAGE.md": "This film shows the same command on Linux, installed with Snap instead of Wasmer, reading a sample picture with five codes. It lasts 32 seconds"
     },
     "poster": "Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command"
   },
@@ -73,18 +75,26 @@
       "integrations/mcp/README.md",
       "distribution/glama/README.md",
       "integrations/openclaw/README.md",
-      "integrations/pi/README.md"
+      "integrations/pi/README.md",
+      "skills/qrcode-barcode-scanner/SKILL.md"
     ],
     "sentence": "In this film an AI agent renames six photos by their barcode, checks a poster before it is printed and counts the stock of a shelf, in 36 seconds",
+    "sentences": {
+      "skills/qrcode-barcode-scanner/SKILL.md": "This film of 36 seconds shows the user an agent that renames six pictures by their barcode, checks a poster before printing and counts the stock of a shelf"
+    },
     "poster": "Film: a blue parcel with a barcode on its label, and the words Your agent can read this"
   },
   "web": {
     "film": "https://www.youtube.com/watch?v=pNo1yQArn6o",
     "pages": [
       "crates/qrcode-ai-scanner-wasm/README.md",
-      "examples/web-vite/README.md"
+      "examples/web-vite/README.md",
+      "distribution/jsr/PAGE.md"
     ],
     "sentence": "In this film the camera of a web page reads the QR codes of plants, the price of a tea, a pass and a small part, in 36 seconds",
+    "sentences": {
+      "distribution/jsr/PAGE.md": "This film runs the same engine in a web page: its camera reads the QR codes of plants, the price of a tea, a pass and a small part, in 36 seconds"
+    },
     "poster": "Film: the orange eye of an owl, a camera view on the QR code of a plant label, and the words Your web page can see"
   },
   "python": {
@@ -139,7 +149,51 @@
       "crates/qrcode-ai-scanner/README.md"
     ],
     "sentence": "This film reads four codes on a market table with a few lines of Rust, then goes slowly inside one scan, down to six bytes lost under cherry juice and found again, in 37 seconds",
-    "poster": "Film: cherry juice splashes on a QR code made of coloured blocks, beside the words Scan codes in Rust"
+    "poster": "Film: cherry juice splashes on a QR code made of coloured blocks, beside the words Scan codes in Rust",
+    "front_page": {
+      "poster": "front-page.jpg",
+      "sentences": {
+        "en": "This film goes inside one scan, slowly: the squares, the corners, the letters, and what happens when cherry juice falls on the code.",
+        "fr": "Ce film entre dans un scan, au ralenti : les carrés, les coins, les lettres, et ce qui se passe quand du jus de cerise tombe sur le code.",
+        "de": "Dieser Film geht langsam in einen einzigen Scan hinein: die Quadrate, die Ecken, die Buchstaben und was passiert, wenn Kirschsaft auf den Code tropft.",
+        "es": "Este video entra despacio en un solo escaneo: los cuadrados, las esquinas, las letras y qué pasa cuando cae jugo de cereza sobre el código.",
+        "pt-BR": "Este vídeo entra devagar em uma única leitura: os quadradinhos, os cantos, as letras e o que acontece quando cai suco de cereja no código.",
+        "it": "Questo video entra lentamente in una sola scansione: i quadratini, gli angoli, le lettere e cosa succede quando il succo di ciliegia cade sul codice.",
+        "id": "Video ini masuk pelan-pelan ke dalam satu pemindaian: kotak, sudut, huruf, dan apa yang terjadi saat jus ceri menetes ke kodenya.",
+        "ja": "この動画では、1回のスキャンの中をゆっくり見ていきます。四角、角の目印、文字、そしてコードにさくらんぼの果汁が落ちたとき何が起こるか。",
+        "ko": "이 영상은 한 번의 스캔 속으로 천천히 들어갑니다. 네모 칸, 모서리, 글자, 그리고 코드에 체리즙이 떨어지면 어떤 일이 생기는지 보여 줍니다.",
+        "zh-CN": "本视频慢慢走进一次扫描的内部：方块、角、字母，以及樱桃汁滴到码上时会发生什么。",
+        "ru": "Ролик медленно входит внутрь одного сканирования: квадратики, углы, буквы и то, что бывает, когда на код капает вишнёвый сок.",
+        "ar": "يدخل هذا الفيديو ببطء إلى قلب عملية مسح واحدة: المربعات والزوايا والحروف، وما يحدث حين يسقط عصير الكرز على الرمز.",
+        "af": "Hierdie film gaan stadig binne-in een skandering in: die blokkies, die hoeke, die letters, en wat gebeur wanneer kersiesap op die kode val.",
+        "ms": "Video ini masuk perlahan-lahan ke dalam satu imbasan: petak, penjuru, huruf, dan apa yang berlaku apabila jus ceri menitis pada kod.",
+        "ca": "Aquest vídeo entra a poc a poc dins d’un escaneig: els quadrats, les cantonades, les lletres i què passa quan cau suc de cirera sobre el codi.",
+        "cs": "Tohle video jde pomalu dovnitř jednoho skenu: čtverečky, rohy, písmena a co se stane, když na kód kápne třešňová šťáva.",
+        "da": "Filmen går langsomt ind i én scanning: firkanterne, hjørnerne, bogstaverne, og hvad der sker, når der drypper kirsebærsaft på koden.",
+        "is": "Myndbandið fer hægt inn í eina skönnun: ferningarnir, hornin, stafirnir og hvað gerist þegar kirsuberjasafi lekur á kóðann.",
+        "lt": "Šis vaizdo įrašas lėtai įeina į vieną nuskaitymą: kvadratėliai, kampai, raidės ir kas nutinka, kai ant kodo užlaša vyšnių sulčių.",
+        "hu": "Ez a videó lassan bemegy egyetlen beolvasás belsejébe: a négyzetek, a sarkok, a betűk, és hogy mi történik, amikor cseresznyelé csöppen a kódra.",
+        "nl": "Deze film gaat langzaam één scan binnen: de vierkantjes, de hoeken, de letters, en wat er gebeurt als er kersensap op de code valt.",
+        "nb": "Filmen går sakte inn i én skanning: rutene, hjørnene, bokstavene og hva som skjer når det drypper kirsebærsaft på koden.",
+        "pl": "Ten film powoli wchodzi do środka jednego skanu: kwadraciki, rogi, litery i to, co się dzieje, gdy na kod kapnie sok z wiśni.",
+        "ro": "Acest videoclip intră încet într-o singură scanare: pătratele, colțurile, literele și ce se întâmplă când pe cod cade suc de cireșe.",
+        "sk": "Toto video ide pomaly dovnútra jedného skenu: štvorčeky, rohy, písmená a čo sa stane, keď na kód kvapne čerešňová šťava.",
+        "sl": "Ta video gre počasi v notranjost enega skeniranja: kvadratki, vogali, črke in kaj se zgodi, ko na kodo kapne češnjev sok.",
+        "sr": "Ovaj video polako ulazi u jedno skeniranje: kvadratići, uglovi, slova i šta se desi kada na kod kapne sok od višnje.",
+        "fi": "Tämä video menee hitaasti yhden skannauksen sisään: ruudut, kulmat, kirjaimet ja se, mitä tapahtuu, kun koodin päälle tippuu kirsikkamehua.",
+        "sv": "Filmen går långsamt in i en enda skanning: rutorna, hörnen, bokstäverna och vad som händer när det droppar körsbärssaft på koden.",
+        "vi": "Video này đi chậm rãi vào bên trong một lần quét: các ô vuông, các góc, các chữ cái, và chuyện gì xảy ra khi nước anh đào rơi lên mã.",
+        "tr": "Bu video tek bir taramanın içine yavaşça girer: kareler, köşeler, harfler ve kodun üstüne vişne suyu damlayınca olanlar.",
+        "el": "Η ταινία μπαίνει αργά μέσα σε μία σάρωση: τα τετραγωνάκια, οι γωνίες, τα γράμματα και τι γίνεται όταν στάζει χυμός κεράσι στον κωδικό.",
+        "bg": "Филмът влиза бавно в едно сканиране: квадратчетата, ъглите, буквите и какво става, когато върху кода капне сок от череши.",
+        "uk": "Відео повільно заходить усередину одного сканування: квадратики, кути, літери й те, що буває, коли на код капає вишневий сік.",
+        "he": "הסרטון נכנס לאט לתוך סריקה אחת: הריבועים, הפינות, האותיות, ומה קורה כשמיץ דובדבנים נופל על הקוד.",
+        "hi": "यह वीडियो एक स्कैन के भीतर धीरे-धीरे जाता है: चौकोर, कोने, अक्षर, और कोड पर चेरी का रस गिरने पर क्या होता है।",
+        "ta": "வீடியோ ஒரு ஸ்கேனுக்குள் மெதுவாகச் செல்கிறது: சதுரங்கள், மூலைகள், எழுத்துகள், கோடு மீது செர்ரி சாறு விழுந்தால் என்ன ஆகும்.",
+        "th": "วิดีโอนี้ค่อย ๆ เข้าไปดูข้างในการสแกนหนึ่งครั้ง ทั้งช่องสี่เหลี่ยม มุม ตัวอักษร และสิ่งที่เกิดขึ้นเมื่อน้ำเชอร์รีหยดลงบนโค้ด",
+        "zh-TW": "這支影片慢慢走進一次掃描的內部：方塊、角、字母，以及櫻桃汁滴到碼上時會發生什麼事。"
+      }
+    }
   },
   "dotnet": {
     "film": "https://www.youtube.com/watch?v=lNQG8PjaLhM",

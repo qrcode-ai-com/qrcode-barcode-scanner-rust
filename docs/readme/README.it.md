@@ -60,6 +60,15 @@ Qui `--plain` scrive una riga per ogni codice, con il formato e il testo. Senza 
 
 Per provare senza installare nulla, questa [pagina dimostrativa](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/it/) legge le tue immagini nel browser, con lo stesso motore.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/it/video/rust-leggere-qr-code-codici-a-barre/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Guarda lo scanner al lavoro" width="640"></a>
+</p>
+
+**[Guarda lo scanner al lavoro](https://qrcode-ai-com.github.io/it/video/rust-leggere-qr-code-codici-a-barre/)**<br>
+Questo video entra lentamente in una sola scansione: i quadratini, gli angoli, le lettere e cosa succede quando il succo di ciliegia cade sul codice. Con sottotitoli.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Esempi con immagini
 
 <table>

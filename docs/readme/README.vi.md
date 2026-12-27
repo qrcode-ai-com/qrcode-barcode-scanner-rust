@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Muốn thử mà không cần cài gì? [Trang demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/vi/) này đọc ảnh của bạn ngay trong trình duyệt, với cùng bộ giải mã đó.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/vi/video/rust-doc-ma-qr-ma-vach-tu-anh/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Xem công cụ quét hoạt động" width="640"></a>
+</p>
+
+**[Xem công cụ quét hoạt động](https://qrcode-ai-com.github.io/vi/video/rust-doc-ma-qr-ma-vach-tu-anh/)**<br>
+Video này đi chậm rãi vào bên trong một lần quét: các ô vuông, các góc, các chữ cái, và chuyện gì xảy ra khi nước anh đào rơi lên mã. Có phụ đề tiếng Việt.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Ví dụ qua hình ảnh
 
 <table>

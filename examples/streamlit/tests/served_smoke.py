@@ -11,8 +11,9 @@ Run it from the root of the repository with the interpreter of the environment t
   3. waits until `/_stcore/health` answers `ok`, then fetches `/` and checks that it is the
      Streamlit page, with the app's own static bundle;
   4. visits the page once for each language of texts/, over the connection a browser opens: the
-     title in the language, the exact codes of the first picture, and the nine pages of QR Code AI
-     in that language. A last visit names no language and says that its browser speaks one;
+     title in the language, our icon in the browser tab, the exact codes of the first picture, and
+     the nine pages of QR Code AI in that language. A last visit names no language and says that
+     its browser speaks one;
   5. runs the app's tests with Streamlit's test runner. With QRSCAN_ACCEPTANCE_IMAGE and
      QRSCAN_ACCEPTANCE_DIR set (scripts/python-host-consumer.py sets both), the acceptance test
      uploads the fixture through the app's own file input in the fast, frame and full profiles
@@ -40,6 +41,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 ENTRYPOINT = "examples/streamlit/streamlit_app.py"
 TESTS = "examples/streamlit/tests"
 TEXTS = ROOT / "examples/streamlit/texts"
+ICON = ROOT / "examples/streamlit/media/icon.png"
 # The country of a language, when it does not have the same two letters.
 COUNTRY = {"af": "ZA", "ar": "AE", "ca": "ES", "cs": "CZ", "da": "DK", "el": "GR", "en": "US", "he": "IL", "hi": "IN",
            "ja": "JP", "ko": "KR", "ms": "MY", "nb": "NO", "sl": "SI", "sr": "RS", "sv": "SE", "ta": "IN", "uk": "UA",
@@ -93,6 +95,15 @@ def check_page(base):
     return len(page)
 
 
+def check_icon(port, icon):
+    """Streamlit passes on a path that it cannot read, and the tab then has no picture: read what it serves."""
+    if not icon.startswith("/media/"):
+        raise Failed(f"the browser tab shows {icon!r}, not our icon")
+    with urllib.request.urlopen(f"http://127.0.0.1:{port}{icon}", timeout=5) as response:  # noqa: S310 - a local http address
+        if response.read() != ICON.read_bytes():
+            raise Failed(f"the browser tab shows another picture than {ICON.name}: {icon}")
+
+
 def visit(port, query="", locale="", wait=120.0):
     """(browser tab, title, texts with links, codes) of the page, as the server sends them to a browser."""
     from streamlit.proto.BackMsg_pb2 import BackMsg
@@ -116,6 +127,7 @@ def visit(port, query="", locale="", wait=120.0):
                 return tab, title, texts, codes
             if kind == "page_config_changed":
                 tab = message.page_config_changed.title or tab
+                check_icon(port, message.page_config_changed.favicon)
             if kind != "delta" or message.delta.WhichOneof("type") != "new_element":
                 continue
             element = message.delta.new_element

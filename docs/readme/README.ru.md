@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Хотите попробовать без установки? Эта [демостраница](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ru/) распознаёт ваши изображения прямо в браузере тем же движком.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ru/video/rust-chtenie-qr-kodov-shtrikhkodov-foto/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Посмотрите, как работает сканер" width="640"></a>
+</p>
+
+**[Посмотрите, как работает сканер](https://qrcode-ai-com.github.io/ru/video/rust-chtenie-qr-kodov-shtrikhkodov-foto/)**<br>
+Ролик медленно входит внутрь одного сканирования: квадратики, углы, буквы и то, что бывает, когда на код капает вишнёвый сок. С субтитрами.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Примеры на изображениях
 
 <table>

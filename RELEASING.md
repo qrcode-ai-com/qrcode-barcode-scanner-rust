@@ -2337,7 +2337,9 @@ Linux CLI archives of an engine release without recompilation, under its own
    It writes the record (`release-X.Y.Z.json`), its publisher, and points
    `oci-publish.yml` and its guard at them. With `--compare` it rebuilds an existing
    record from its run and must find the same file. The texts come from the labels of the
-   built images; the Artifact Hub category and keywords are `LISTING_VALUES` in the script.
+   built images; the Artifact Hub category and keywords are `LISTING_VALUES` in the script,
+   which also names the two mirrors of the image. Add `--security` when the version repairs a
+   vulnerability: Artifact Hub then marks it as a security update.
 4. Merge that record, then tag the merge commit `oci-vX.Y.Z` before the next version bump:
    the publisher compares the workspace version and ten pinned files with the record. The
    tag run waits for the `container` environment, then pushes `X.Y.Z-amd64`,

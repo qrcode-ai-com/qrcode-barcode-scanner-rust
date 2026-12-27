@@ -11,6 +11,8 @@ What fails:
              the SDK page of each scanner), or with any other page of the site
   own pages  a link to an English page of this project that also exists in the language: the pages of
              qrcode-ai-com.github.io, the Python documentation, the notebook
+  film       a page, or README.md, without the poster of its film after its first example, with a poster that
+             opens anything but the page of that film in its language, or with a link to a film in another one
   commands   code that neither README.md nor the README of a package shows. A page may read the photographs of
              its language, docs/assets/scenes/CODE/, and then shows the texts their scenes.json states
   comments   a command with a # comment after it, on these pages or on a package page of QUICK_STARTS. The shell of
@@ -36,6 +38,7 @@ import sys
 import unicodedata
 from urllib.parse import unquote
 
+import readme_films
 from readme_languages import LANGUAGES, LINE
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -184,6 +187,23 @@ def check_own(code, text):
     return problems
 
 
+@functools.lru_cache
+def film_pages(code):
+    """The page of each film of the publisher site in the language CODE, or in English while it waits for it."""
+    return {name: readme_films.film_page(name, code) for name in json.loads((ROOT / 'distribution/publisher/site.json').read_text())['films']}
+
+
+def check_film(code, text):
+    own = film_pages(code)
+    wanted = own[readme_films.front_film()[0]]
+    posters = [match[1] for match in re.finditer(r'<a href="([^"]+)"><img src="[^"]*/docs/assets/films/[^"]+"', FENCE.sub('', text))]
+    problems = [] if posters else ['no poster leads to its film: run scripts/build-readme-actions.py']
+    problems += [f'the poster opens {page}, not {wanted}' for page in posters if page != wanted]
+    problems += ['the film stands before the first example'] if posters and text.index(posters[0]) < text.index('```') else []
+    others = {page for other, _, _ in LANGUAGES for page in film_pages(other).values()} - set(own.values())
+    return problems + [f'{address} is a film in another language' for address in addresses(text) if address in others]
+
+
 def published(sources):
     """The code blocks of the English READMEs, and their whole text, both as plain code."""
     return ([code_lines(block) for body in sources for _, block in FENCE.findall(body)],
@@ -325,7 +345,7 @@ def problems(texts, only=None):
         if text is None:
             found.append(f'{path}: does not exist')
             continue
-        told = check_languages(code, text) + check_comments(text)
+        told = check_languages(code, text) + check_comments(text) + check_film(code, text)
         if site:
             told += check_site(site, text, texts) + check_commands(code, text, texts) + check_links(path, text, texts)
             told += check_own(code, text)
@@ -346,6 +366,7 @@ def self_test():
     french, italian, polish, arabic, hebrew = map(path_of, ('fr', 'it', 'pl', 'ar', 'he'))
     sites = json.loads(good[SITE_PAGES])['languages']
     quick = 'qrscan parcel.jpg --plain'
+    films = {code: readme_films.film_page(readme_films.front_film()[0], code) for code, _, _ in LANGUAGES}
     cases = (
         ('README.md forgets a language', 'README.md', '<a href="docs/readme/README.pl.md">Polski</a>', 'Polski',
          'README.md: the folded list lacks <a href="docs/readme/README.pl.md">'),
@@ -372,6 +393,14 @@ def self_test():
         ('the English Python documentation', italian, 'readthedocs.io/it/', 'readthedocs.io/en/',
          'is the page of another language: https://qrcode-barcode-scanner.readthedocs.io/it/latest/ exists'),
         ('the English notebook', french, 'scan-images.fr.ipynb', 'scan-images.ipynb', 'is the page of another language'),
+        ('README.md without its film', 'README.md', '/docs/assets/films/front-page.jpg', '/docs/assets/front-page.jpg',
+         'README.md: no poster leads to its film'),
+        ('README.md with a French film', 'README.md', f'({films["en"]})', f'({films["fr"]})', 'is a film in another language'),
+        ('a poster that opens the English film', polish, f'<a href="{films["pl"]}">', f'<a href="{films["en"]}">',
+         f'the poster opens {films["en"]}, not {films["pl"]}'),
+        ('a poster that opens YouTube', arabic, f'<a href="{films["ar"]}">', '<a href="https://www.youtube.com/watch?v=QmjS2ZhX_DE">',
+         'the poster opens https://www.youtube.com/'),
+        ('the link of a German film', french, f'({films["fr"]})', f'({films["de"]})', 'is a film in another language'),
         ('a command of its own', french, quick, 'qrscan --all parcel.jpg --plain', 'no README shows this code'),
         ('a comment after a command', french, 'pip install qrcode-barcode-scanner\n',
          'pip install qrcode-barcode-scanner  # Python\n', 'a comment follows this command'),

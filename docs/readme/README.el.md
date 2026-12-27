@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Θέλετε να δοκιμάσετε χωρίς εγκατάσταση; Αυτή η [σελίδα επίδειξης](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/el/) διαβάζει τις εικόνες σας μέσα στο πρόγραμμα περιήγησης, με την ίδια μηχανή.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/el/vinteo/rust-anagnosi-qr-code-barcode-eikona/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Δείτε πώς λειτουργεί ο σαρωτής" width="640"></a>
+</p>
+
+**[Δείτε πώς λειτουργεί ο σαρωτής](https://qrcode-ai-com.github.io/el/vinteo/rust-anagnosi-qr-code-barcode-eikona/)**<br>
+Η ταινία μπαίνει αργά μέσα σε μία σάρωση: τα τετραγωνάκια, οι γωνίες, τα γράμματα και τι γίνεται όταν στάζει χυμός κεράσι στον κωδικό. Με υπότιτλους.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Παραδείγματα σε εικόνες
 
 <table>

@@ -60,6 +60,15 @@ Aici, `--plain` scrie câte un rând pentru fiecare cod, cu formatul și textul 
 
 Vrei să încerci fără să instalezi nimic? Această [pagină demonstrativă](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ro/) îți citește imaginile direct în browser, cu același motor.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ro/videoclipuri/rust-coduri-qr-coduri-de-bare-imagine/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Vezi scanerul la lucru" width="640"></a>
+</p>
+
+**[Vezi scanerul la lucru](https://qrcode-ai-com.github.io/ro/videoclipuri/rust-coduri-qr-coduri-de-bare-imagine/)**<br>
+Acest videoclip intră încet într-o singură scanare: pătratele, colțurile, literele și ce se întâmplă când pe cod cade suc de cireșe. Cu subtitrare.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Exemple din imagini
 
 <table>

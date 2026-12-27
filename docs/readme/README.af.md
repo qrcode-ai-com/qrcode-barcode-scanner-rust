@@ -60,6 +60,15 @@ Hier skryf `--plain` een reël vir elke kode, met die formaat en teks. Daarsonde
 
 Wil jy dit probeer sonder om iets te installeer? Hierdie [demobladsy](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/af/) lees jou beelde reg in die blaaier, met dieselfde enjin.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/af/videos/rust-lees-qr-kodes-strepieskodes/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Kyk hoe die skandeerder werk" width="640"></a>
+</p>
+
+**[Kyk hoe die skandeerder werk](https://qrcode-ai-com.github.io/af/videos/rust-lees-qr-kodes-strepieskodes/)**<br>
+Hierdie film gaan stadig binne-in een skandering in: die blokkies, die hoeke, die letters, en wat gebeur wanneer kersiesap op die kode val. Met onderskrifte.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Voorbeelde op prente
 
 <table>

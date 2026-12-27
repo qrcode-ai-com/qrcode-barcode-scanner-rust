@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Chcete to skúsiť bez inštalácie? Táto [ukážková stránka](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sk/) číta vaše obrázky priamo v prehliadači tým istým jadrom.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/sk/videa/rust-qr-kody-ciarove-kody-z-obrazka/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Pozrite si, ako čítačka funguje" width="640"></a>
+</p>
+
+**[Pozrite si, ako čítačka funguje](https://qrcode-ai-com.github.io/sk/videa/rust-qr-kody-ciarove-kody-z-obrazka/)**<br>
+Toto video ide pomaly dovnútra jedného skenu: štvorčeky, rohy, písmená a čo sa stane, keď na kód kvapne čerešňová šťava. S titulkami.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Príklady na obrázkoch
 
 <table>

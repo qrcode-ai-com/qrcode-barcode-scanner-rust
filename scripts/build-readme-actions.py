@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
-from readme_films import film_of
+from readme_films import film_of, front_pages, with_film, with_front_film
 from readme_languages import language_line
 from readme_prose import canonical_links
 from readme_actions import (DEFAULT_ASK, PROVIDERS, action_block, badge_svg, brand_logo, file_access, insert_actions,
@@ -42,6 +42,9 @@ LISTINGS = ('distribution/artifacthub/LISTING.md',)
 # The page JSR shows is distribution/jsr/PAGE.md, staged as README.md. JSR keeps the folded prompt and
 # drops <picture>, so its pictures and its badges are Markdown images.
 FOLDED_LISTINGS = ('distribution/jsr/PAGE.md',)
+# The page of the Wasmer registry and the skill, whose SKILL.md is its page on ClawHub, have no assistants: they
+# get their film alone, and hold no comment.
+PLAIN_PAGES = ('distribution/wasmer/PAGE.md', 'skills/qrcode-barcode-scanner/SKILL.md')
 # READMEs a reviewed directory shows as the text of a listing. Anthropic's directory allows no
 # advertising in a plugin and holds a README whose pictures are HTML; Antigravity's marketplace
 # shows its README before an install, beside its own buttons. These pages get no badges, no
@@ -121,9 +124,10 @@ def launches():
 
 def outputs():
     launch = launches()
-    result = {}
+    front = front_pages()
+    result = {path: with_front_film((ROOT / path).read_text(), code) for path, code in front.items()}
     for path in maintained_readmes():
-        text = (ROOT / path).read_text()
+        text = result.get(path) or (ROOT / path).read_text()
         config = launch.get(path)
         block = action_block(prompt_of(path, text), mcp_links(config) if config else (),
                              file_access(config['args'][2].rsplit('@', 1)[1]) if config else '', markdown_only=path in MARKDOWN_ONLY | TEXT_LINKS,
@@ -139,6 +143,8 @@ def outputs():
         text = (ROOT / path).read_text()
         result[path] = insert_actions(text, action_block(prompt_of(path, text), languages=languages_of(path),
                                                          film=film_of(path)))
+    for path in PLAIN_PAGES:
+        result[path] = with_film((ROOT / path).read_text(), path)
     for path in NOTEBOOKS:
         notebook = json.loads((ROOT / path).read_text())
         first = notebook['cells'][0]

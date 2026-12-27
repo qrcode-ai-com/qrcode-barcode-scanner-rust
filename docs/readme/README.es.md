@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Para probarlo sin instalar nada, esta [página de demostración](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/es/) lee tus imágenes en el navegador, con el mismo motor.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/es/videos/rust-leer-codigos-qr-y-de-barras-imagen/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Mira cómo funciona el lector" width="640"></a>
+</p>
+
+**[Mira cómo funciona el lector](https://qrcode-ai-com.github.io/es/videos/rust-leer-codigos-qr-y-de-barras-imagen/)**<br>
+Este video entra despacio en un solo escaneo: los cuadrados, las esquinas, las letras y qué pasa cuando cae jugo de cereza sobre el código. Con subtítulos.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Ejemplos con imágenes
 
 <table>

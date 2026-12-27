@@ -14,13 +14,13 @@ Read the QR codes and barcodes in the images of a repository, on every push. Nam
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-dark.png?v=6910ba784f99">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-light.png?v=192cf999da34" alt="Job summary of the QR code and barcode scanner GitHub Action, under the four pictures it checked: a table gives each file, its format and its decoded text, from the QR code https://qrc-ai.com/76xMa to the Aztec code DEMO AIR QA042 SEAT 12A, and the four expected texts are found" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-dark.png?v=2acaa93c3126">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/github-action/job-summary-light.png?v=9726915931f5" alt="Job summary of the QR code and barcode scanner GitHub Action, under the four pictures it checked: a table gives each file, its format and its decoded text, from the QR code https://qrc-ai.com/76xMa to the Aztec code DEMO AIR QA042 SEAT 12A, and the four expected texts are found" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The action writes this summary on the page of each run. The pictures above it are the files it checked; GitHub shows the text only.
+The action writes this summary on the page of each run, with the version of `qrscan` that read the files. The pictures above it are the files it checked; GitHub shows the text only.
 
 ## Use
 

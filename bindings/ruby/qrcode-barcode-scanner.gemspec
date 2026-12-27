@@ -30,9 +30,9 @@ Gem::Specification.new do |spec|
   # ISC part, all at once (LICENSE-NOTES.md). RubyGems takes one SPDX identifier per entry, not an
   # expression.
   spec.licenses = %w[MIT Apache-2.0 ISC]
-  spec.homepage = 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk'
+  spec.homepage = 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby'
   spec.metadata = {
-    'homepage_uri' => 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk',
+    'homepage_uri' => 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk/ruby',
     'documentation_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/ruby/README.md',
     'changelog_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md',
     'wiki_uri' => 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner',

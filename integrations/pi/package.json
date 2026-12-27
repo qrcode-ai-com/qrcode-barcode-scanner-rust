@@ -47,7 +47,8 @@
     "skills": [
       "./skills"
     ],
-    "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png"
+    "image": "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/examples-mixed-dark.png",
+    "video": "https://github.com/qrcode-ai-com/.github/raw/refs/heads/main/profile/assets/film-agents.mp4"
   },
   "publishConfig": {
     "access": "public"

@@ -82,6 +82,15 @@ In a program, install the package of your language:
 · [Changelog](CHANGELOG.md)
 · [Install the agent skill and scan a sample label](skills/qrcode-barcode-scanner/README.md#install).
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Watch the scanner at work" width="640"></a>
+</p>
+
+**[Watch the scanner at work](https://qrcode-ai-com.github.io/videos/rust-read-qr-codes-barcodes-image/)**<br>
+This film goes inside one scan, slowly: the squares, the corners, the letters, and what happens when cherry juice falls on the code. With subtitles.<!-- /qrcode-ai-readme-film:v1 -->
+
 <!-- qrcode-ai-readme-actions:v2 -->
 
 ### Ask AI

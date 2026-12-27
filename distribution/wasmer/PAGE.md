@@ -21,6 +21,10 @@ code128	48120612
 
 Five codes, one command, and one line for each: its format, a tab and its text. Without `--plain` the command prints a JSON report for a script: its `detections` list gives the format, the text, the raw bytes and the position of each code. A QR code also gets a quality score.
 
+This film shows the same command on Linux, installed with Snap instead of Wasmer, reading a sample picture with five codes. It lasts 32 seconds: [watch it on YouTube](https://www.youtube.com/watch?v=xjEwnzV0dQE), with captions in 40 languages.
+
+[![Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/qrscan.jpg?v=e34ad55f0ae9)](https://www.youtube.com/watch?v=xjEwnzV0dQE)
+
 ## Use your own image
 
 The module sees only the folder you map. `--volume "$PWD:/data"` maps the current folder to `/data`, so `photo.jpg` in this folder is `/data/photo.jpg` for the scanner. It reads PNG, JPEG, WebP and GIF files.

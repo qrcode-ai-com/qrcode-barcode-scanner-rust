@@ -60,6 +60,15 @@ Tässä `--plain` tulostaa kustakin koodista yhden rivin, jolla on koodin muoto 
 
 Haluatko kokeilla asentamatta mitään? Tämä [esittelysivu](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/fi/) lukee kuvasi suoraan selaimessa samalla moottorilla.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/fi/videot/rust-lue-qr-koodit-viivakoodit-kuvasta/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Katso, miten lukija toimii" width="640"></a>
+</p>
+
+**[Katso, miten lukija toimii](https://qrcode-ai-com.github.io/fi/videot/rust-lue-qr-koodit-viivakoodit-kuvasta/)**<br>
+Tämä video menee hitaasti yhden skannauksen sisään: ruudut, kulmat, kirjaimet ja se, mitä tapahtuu, kun koodin päälle tippuu kirsikkamehua. Tekstitys suomeksi.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Esimerkkejä kuvista
 
 <table>

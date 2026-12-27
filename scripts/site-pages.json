@@ -594,7 +594,8 @@
    "integrations/raycast",
    "integrations/wordpress",
    "integrations/zapier",
-   "integrations/zed"
+   "integrations/zed",
+   "sdk/ruby"
   ]
  },
  "english_pages_in_every_language": [

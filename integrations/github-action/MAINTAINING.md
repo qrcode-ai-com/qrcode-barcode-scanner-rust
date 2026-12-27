@@ -20,7 +20,8 @@ The README shows the job summary that the published action writes for four pictu
 
 1. Clone `qrcode-ai-com/qrcode-barcode-scanner-action` at its latest tag, and put the pictures in an empty folder as `packaging/parcel.jpg`, `packaging/skincare.jpg`, `print/boarding-pass.jpg` and `print/concert.jpg`.
 2. Run `node src/index.mjs` on Linux x64 with `GITHUB_WORKSPACE`, `RUNNER_TEMP`, `GITHUB_OUTPUT` and `GITHUB_STEP_SUMMARY` set, the two folders in `INPUT_FILES`, the texts to find in `INPUT_EXPECTED`, `INPUT_PROFILE=full` and `INPUT_BUDGET-MS=0`.
-3. Turn the summary into HTML with [GitHub's Markdown API](https://docs.github.com/en/rest/markdown/markdown), and show it with the `github-markdown-css` package under the four pictures, in a page 1240 pixels wide at twice the resolution, once light and once dark.
+3. Take the version of `qrscan` out of the summary: a picture stays on the page of the marketplace long after a release, and a number in it is soon an old one.
+4. Turn the summary into HTML with [GitHub's Markdown API](https://docs.github.com/en/rest/markdown/markdown), and show it with the `github-markdown-css` package under the four pictures, in a page 1240 pixels wide at twice the resolution, once light and once dark.
 
 The two pictures are in `docs/assets/github-action`, outside this folder, because every file of this folder goes into the action's own repository.
 

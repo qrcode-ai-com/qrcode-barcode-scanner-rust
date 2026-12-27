@@ -60,6 +60,15 @@ Hér skrifar `--plain` eina línu fyrir hvern kóða, með sniði hans og texta.
 
 Viltu prófa án þess að setja neitt upp? Þessi [sýnisíða](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/is/) les myndirnar þínar beint í vafranum með sömu vél.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/is/myndbond/rust-lesa-qr-koda-strikamerki-mynd/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Sjáðu skannann að störfum" width="640"></a>
+</p>
+
+**[Sjáðu skannann að störfum](https://qrcode-ai-com.github.io/is/myndbond/rust-lesa-qr-koda-strikamerki-mynd/)**<br>
+Myndbandið fer hægt inn í eina skönnun: ferningarnir, hornin, stafirnir og hvað gerist þegar kirsuberjasafi lekur á kóðann. Með íslenskum texta.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Dæmi á myndum
 
 <table>
