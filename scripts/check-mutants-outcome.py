@@ -840,10 +840,11 @@ def self_test() -> int:
 
         # The versioned policy drops code this all-features run never
         # compiles — both shapes of the cfg(fuzzing) bridge (a function
-        # replaced, an operator inside one) and the qr_grid-only stub of
-        # Binarized::black — and the stage-scope wall-clock shrinks, and
-        # nothing beside them: not the compiled Binarized::black, not the
-        # killable `+` twins, not the total-scope conversion.
+        # replaced, an operator inside one), the qr_grid-only stub of
+        # Binarized::black and the rxing-only ones of the looks — and the
+        # stage-scope wall-clock shrinks, and nothing beside them: not the
+        # compiled Binarized::black nor the compiled looks, not the killable
+        # `+` twins, not the total-scope conversion.
         if POLICY.is_file():
             versioned = load_exclusions(POLICY)
             core = "crates/qrcode-ai-scanner/src"
@@ -858,6 +859,8 @@ def self_test() -> int:
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(true)",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(false)",
+                f"{core}/ladder.rs:1841:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
+                f"{core}/ladder.rs:1847:9: replace Run<'_>::look -> Result<u32> with Ok(1)",
                 f"{core}/ladder.rs:1489:49: replace * with / in Run<'_>::rescue_stage",
                 f"{core}/ladder.rs:1901:49: replace * with / in Run<'_>::stage",
             ]
@@ -867,6 +870,7 @@ def self_test() -> int:
                 f"{core}/payload.rs:40:5: replace classify -> Payload with Default::default()",
                 f"{core}/engine/locate.rs:279:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:294:24: replace < with <= in {black}",
+                f"{core}/ladder.rs:1827:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
                 f"{core}/ladder.rs:1489:49: replace * with + in Run<'_>::rescue_stage",
                 f"{core}/ladder.rs:1901:49: replace * with + in Run<'_>::stage",
                 f"{core}/ladder.rs:2717:59: replace * with / in Run<'_>::finish",

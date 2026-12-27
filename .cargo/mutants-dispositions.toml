@@ -402,6 +402,15 @@
 # ladder.rs and in ReadStore::places are caught. Now 71 equivalent · 18
 # timeout-structural · 2 debt.
 
+# Extended (2026-12-27) on the tree of the commit that carries this paragraph.
+# The look for small and blurred codes moved the anchors of ladder.rs and
+# lib.rs (an earlier commit gives them), and brought engine/qr_blurred.rs: its
+# 675 mutants were judged by its own unit tests, in a crate that held the file
+# alone. They kill all but one hang, entered below. The mutants of the lines
+# changed in ladder.rs, lib.rs, engine/mod.rs, qr_grid_engine.rs, qr_grids.rs
+# and qr_grids/hidden.rs are caught. Now 71 equivalent · 19
+# timeout-structural · 2 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -1353,6 +1362,16 @@ reason = """\
   `i *= 1` keeps the index on a read the re-read skips (no hint, no re-read left, withheld, or \
   nothing left to learn), so the loop visits it forever — the first such read hangs the walk \
   (TIMEOUT in run 38105646991)"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/qr_blurred.rs"
+line = 131
+column = 41
+mutation = "replace >= with < in look"
+category = "timeout-structural"
+reason = """\
+  an image too small for a code goes in instead of out, and half of it is too small again, down \
+  to none at all and for ever: `an_image_without_a_code_gives_nothing` hangs"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/matrix/zigzag.rs"

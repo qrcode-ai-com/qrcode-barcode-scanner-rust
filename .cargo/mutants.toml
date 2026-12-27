@@ -34,6 +34,11 @@ test_tool = "nextest"
 # shares its name and stays generated. Line drift stays safe: the stub's
 # mutants resurface as MISSED in the weekly report and get re-anchored.
 #
+# Same class again: the `#[cfg(not(feature = "engine-qr-grid"))]` stubs of
+# `Run::look_closer` and `Run::look` (ladder.rs 1841 and 1847), compiled only
+# without the scanner's own reader. The looks themselves, just above, share
+# their names and stay generated.
+#
 # Below the bridge class: the PROVEN-EQUIVALENT mutants — the 14 of the
 # 2026-07-05 full-file proof runs (argued in commit 63d5895) and the ones
 # argued with their own entries below; re-derive before touching. Anchored
@@ -81,11 +86,11 @@ test_tool = "nextest"
 #   Both replace `* 1_000.0` with `/ 1_000.0` in a stage-scope seconds→ms
 #   conversion (`started.elapsed().as_secs_f64() * 1_000.0`). They shrink the
 #   reported `ms` by 1e6 to a smaller-but-still-positive value.
-#   1453:49  Run::rescue_stage `ms`  ·  1843:49  Run::stage `ms`
+#   1489:49  Run::rescue_stage `ms`  ·  1901:49  Run::stage `ms`
 #   The three KILLABLE siblings are caught (ladder_mutant_kills): the `+ 1000`
 #   inflations blow past the `stage.ms <= total_ms` sub-interval invariant
-#   (1843 `+`, and the rescue unit's `rescue.ms < 100`), and the TOTAL-scope
-#   `/ 1000` (2644:59, in Run::finish) drops total below a real stage's ms.
+#   (1901 `+`, and the rescue unit's `rescue.ms < 100`), and the TOTAL-scope
+#   `/ 1000` (2717:59, in Run::finish) drops total below a real stage's ms.
 #   A STAGE-scope `/` has no machine-independent distinguisher: `ms` is a
 #   documented wall-clock field, explicitly excluded from the determinism
 #   contract (lib.rs §Deterministic + the determinism tests skip it), and
@@ -133,6 +138,7 @@ exclude_re = [
     "replace (fuzzing|fuzz_api)::",
     " in (fuzzing|fuzz_api)::",
     "locate\\.rs:(29[7-9]|30[01]):\\d+: .*Binarized<'a>::black",
+    "ladder\\.rs:184[17]:9: replace Run<'_>::look",
     "transform\\.rs:393:87: replace \\+ with \\* in downscale_to",
     "transform\\.rs:396:96: replace \\+ with \\* in downscale_to",
     "transform\\.rs:505:45: replace - with . in windowed_extremum_strided",

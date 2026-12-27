@@ -165,15 +165,6 @@ impl<'b> Bitmap<'b> {
         }
     }
 
-    /// The image drawn in black on white.
-    #[cfg(fuzzing)]
-    pub(super) fn drawn(&self) -> crate::input::LumaImage {
-        let light = |&black: &bool| if black { 0 } else { 255 };
-        let light = self.black[..self.width * self.height].iter().map(light);
-        let side = |v: usize| u32::try_from(v).unwrap_or(0);
-        crate::input::LumaImage::new(light.collect(), side(self.width), side(self.height))
-    }
-
     /// Whether the pixel nearest to `point` in the image is black.
     pub(super) fn nearest(&self, point: Point) -> bool {
         let held = |v: i32, length: usize| {
@@ -1776,6 +1767,14 @@ pub(super) mod fuzz_api {
         if let Some((_, before)) = charges.split_last() {
             assert!(before.iter().sum::<u64>() <= search.work.most);
         }
+    }
+
+    /// The image drawn in black on white.
+    pub(in crate::engine) fn drawn(image: Bitmap<'_>) -> crate::input::LumaImage {
+        let light = |&black: &bool| if black { 0 } else { 255 };
+        let light = image.black[..image.width * image.height].iter().map(light);
+        let side = |v: usize| u32::try_from(v).unwrap_or(0);
+        crate::input::LumaImage::new(light.collect(), side(image.width), side(image.height))
     }
 }
 

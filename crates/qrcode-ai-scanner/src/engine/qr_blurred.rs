@@ -28,7 +28,7 @@
 //! whatever it shows.
 
 use std::borrow::Cow;
-use std::ops::RangeInclusive;
+use std::ops::{Range, RangeInclusive};
 
 use super::Ends;
 use super::qr_grids::{LARGEST, solved};
@@ -81,10 +81,10 @@ const BEATS: f64 = 0.6;
 /// code under 0.4 nearly always.
 const FOLLOWS: f64 = 0.5;
 
-/// The modules around one that the weights reach on each side, and how many
-/// weights that makes, with the one that is for no light at all.
-const REACH: usize = 2;
-const ACROSS: usize = 2 * REACH + 1;
+/// The modules across that the weights reach, so many of them on each side of
+/// one, and how many weights that makes, with the one that is for no light.
+const ACROSS: usize = 5;
+const REACH: usize = ACROSS / 2;
 const WEIGHTS: usize = ACROSS * ACROSS + 1;
 
 /// What holds the weights together where the modules known say little: so much
@@ -109,6 +109,11 @@ fn less(one: At, other: At) -> At {
 
 fn length(way: At) -> f64 {
     (way.0 * way.0 + way.1 * way.1).sqrt()
+}
+
+/// Whether two modules may be those of one code ([`UNLIKE`]).
+fn is_like(one: f64, other: f64) -> bool {
+    one.max(other) < UNLIKE * one.min(other)
 }
 
 /// Shows `each` the modules of the small and blurred codes of an image, and
@@ -183,7 +188,13 @@ struct Mark {
 
 impl Mark {
     fn is_like(&self, other: &Self) -> bool {
-        self.module.max(other.module) < UNLIKE * self.module.min(other.module)
+        is_like(self.module, other.module)
+    }
+
+    /// Whether a place lies in the pattern: within two modules of its middle.
+    fn holds(&self, at: At) -> bool {
+        let way = less(self.middle, at);
+        way.0.abs().max(way.1.abs()) < 2.0 * self.module
     }
 }
 
@@ -291,18 +302,14 @@ impl<'l> Plane<'l> {
                 let row = y as f64;
                 // a pattern is met by several rows, but by one or two when it
                 // is turned by half a quarter: the first one tells
-                if marks.iter().rev().any(|mark| {
-                    let way = less(mark.middle, (x, row));
-                    way.0.abs().max(way.1.abs()) < 2.0 * mark.module
-                }) {
+                if marks.iter().rev().any(|mark| mark.holds((x, row))) {
                     continue;
                 }
-                let far = (7.0 * along) as usize + 2;
-                let top = y.saturating_sub(far);
-                let rows = top..(y + far + 1).min(self.height);
+                let rows = self.rows(y, along);
+                let top = rows.start as f64;
                 column.clear();
                 column.extend(rows.map(|y| self.at((x, y as f64)).round() as u8));
-                let here = row - top as f64;
+                let here = row - top;
                 let mut down = None;
                 runs(&column, |ends| {
                     if ends[2] <= here && here <= ends[3] {
@@ -313,11 +320,10 @@ impl<'l> Plane<'l> {
                     continue;
                 };
                 let mark = Mark {
-                    middle: (x, top as f64 + middle),
+                    middle: (x, top + middle),
                     module: f64::midpoint(along, down),
                 };
-                let is_even = along.max(down) < UNLIKE * along.min(down);
-                if is_even && self.is_ringed(&mark) {
+                if is_like(along, down) && self.is_ringed(&mark) {
                     marks.push(mark);
                     if marks.len() == MARKS {
                         return Some(marks);
@@ -326,6 +332,18 @@ impl<'l> Plane<'l> {
             }
         }
         Some(marks)
+    }
+
+    /// The rows on which to read the column through a pattern met at the row
+    /// `y`, with modules of `along` pixels: a pattern's length on both sides.
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a module of 4 pixels at most"
+    )]
+    fn rows(&self, y: usize, along: f64) -> Range<usize> {
+        let far = (7.0 * along) as usize + 2;
+        y.saturating_sub(far)..(y + far + 1).min(self.height)
     }
 
     /// Whether the light line around the middle of a finder pattern is lighter
@@ -343,10 +361,9 @@ impl<'l> Plane<'l> {
             (0.0, -1.0),
             (HALF, -HALF),
         ];
-        let (x, y) = mark.middle;
         let around = |far: f64| {
             let far = far * mark.module;
-            WAYS.map(|(along, down)| self.at((x + far * along, y + far * down)))
+            WAYS.map(|(along, down)| self.at(less(mark.middle, (far * along, far * down))))
         };
         let dark = around(1.0).into_iter().fold(0.0, f64::max);
         // in the middle of that line, along the sides of the pattern: a larger
@@ -356,20 +373,10 @@ impl<'l> Plane<'l> {
     }
 
     /// The codes that three of the `marks` may be the corners of, each of the
-    /// size whose timing patterns stand best, the best first. A blur widens the
-    /// patterns by a tenth or so, and they say a size too small for it: that
-    /// one is looked at, and the two after it.
-    #[expect(
-        clippy::cast_possible_truncation,
-        clippy::cast_sign_loss,
-        reason = "a size of 18 to 190 modules"
-    )]
+    /// size whose timing patterns stand best, the best first.
     fn guesses(&self, marks: &[Mark]) -> Vec<Guess> {
         let guess = |three: Three| {
-            let version = ((three.size - 17.0) / 4.0).max(1.0) as usize;
-            let sizes = (version..version + 3).map(|version| 17 + 4 * version);
-            let sizes = sizes.filter(|&size| size <= LARGEST);
-            let guesses = sizes.filter_map(|size| {
+            let guesses = sizes(three.size).filter_map(|size| {
                 let laid = Laid::on(corners(three.marks, size), size)?;
                 Some(Guess {
                     marks: three.marks,
@@ -436,14 +443,15 @@ impl<'l> Plane<'l> {
         if !last.is_empty() {
             let halves = 2.0 * size as f64;
             let (mut there, mut most) = (laid, f64::MIN);
-            for at in 0..(2 * WITHIN + 1) * (2 * WITHIN + 1) {
-                let along = f64::from(at % (2 * WITHIN + 1) - WITHIN) / halves;
-                let down = f64::from(at / (2 * WITHIN + 1) - WITHIN) / halves;
-                let way = (
-                    along * row.0 + down * column.0,
-                    along * row.1 + down * column.1,
-                );
-                self.lay(&mut there, &mut most, laid.moved(2, way, size), &last);
+            for down in -WITHIN..=WITHIN {
+                for along in -WITHIN..=WITHIN {
+                    let (along, down) = (f64::from(along) / halves, f64::from(down) / halves);
+                    let way = (
+                        along * row.0 + down * column.0,
+                        along * row.1 + down * column.1,
+                    );
+                    self.lay(&mut there, &mut most, laid.moved(2, way, size), &last);
+                }
             }
             let mut lies = self.lies(&laid.place, known);
             self.lay(&mut laid, &mut lies, Some(there), known);
@@ -601,6 +609,20 @@ fn threes(marks: &[Mark]) -> Vec<Three> {
     threes
 }
 
+/// The sizes of a code whose finder patterns say `by_them`. A blur widens the
+/// patterns by a tenth or so, and they say a size too small for it: that one is
+/// looked at, and the two after it.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "a size of 18 to 190 modules"
+)]
+fn sizes(by_them: f64) -> impl Iterator<Item = usize> {
+    let version = ((by_them - 17.0) / 4.0).max(1.0) as usize;
+    let sizes = (version..version + 3).map(|version| 17 + 4 * version);
+    sizes.filter(|&size| size <= LARGEST)
+}
+
 /// The corners of a code of `size` modules a side by the middles of its finder
 /// patterns, as if seen from right above.
 #[expect(clippy::cast_precision_loss, reason = "a grid of 177 modules at most")]
@@ -700,10 +722,9 @@ impl Known {
     }
 
     /// Whether it lies in the alignment pattern nearest to the corner that no
-    /// finder pattern holds.
+    /// finder pattern holds: nothing else is known there.
     fn is_last(&self, size: usize) -> bool {
-        let those = size.saturating_sub(9)..size - 4;
-        size > 21 && those.contains(&self.row) && those.contains(&self.column)
+        self.row.min(self.column) >= size - 9
     }
 }
 
@@ -714,10 +735,9 @@ fn known(size: usize) -> Vec<Known> {
     let centers = alignment_centers((size - 17) / 4);
     let near = |module: usize| centers.iter().position(|it| it.abs_diff(module) <= 2);
     let color = |row: usize, column: usize| {
-        let (up, left) = (row < size / 2, column < size / 2);
         // as in the first finder pattern
         let (down, across) = (row.min(size - 1 - row), column.min(size - 1 - column));
-        if down < 8 && across < 8 && (up || left) {
+        if down < 8 && across < 8 && (row == down || column == across) {
             return Some(!matches!(down.abs_diff(3).max(across.abs_diff(3)), 2 | 4));
         }
         if row == 6 || column == 6 {
@@ -739,6 +759,22 @@ fn known(size: usize) -> Vec<Known> {
         .collect()
 }
 
+/// Every module of a grid, with its color there, or its own when it is `known`.
+fn all(modules: &Modules, known: &[Known]) -> Vec<Known> {
+    let size = modules.size();
+    let mut all: Vec<Known> = (0..size * size)
+        .map(|at| Known {
+            row: at / size,
+            column: at % size,
+            dark: modules.dark(at / size, at % size),
+        })
+        .collect();
+    for it in known {
+        all[it.row * size + it.column] = *it;
+    }
+    all
+}
+
 /// The light of the modules of a grid, and of [`REACH`] more around it, about
 /// their mean and in units of what they vary by.
 struct Lights {
@@ -749,7 +785,7 @@ struct Lights {
 impl Lights {
     #[expect(clippy::cast_precision_loss, reason = "a grid of 181 modules at most")]
     fn of(plane: &Plane<'_>, grid: &Perspective, size: usize) -> Self {
-        let across = size + 2 * REACH;
+        let across = size + ACROSS - 1;
         let on = |module: usize| module as f64 + 0.5 - REACH as f64;
         let mut light: Vec<f64> = (0..across * across)
             .map(|at| plane.at(grid.at((on(at % across), on(at / across)))))
@@ -769,7 +805,7 @@ impl Lights {
     /// The light of a module and of those around it, row after row, and one for
     /// what is the same everywhere.
     fn around(&self, row: usize, column: usize) -> [f64; WEIGHTS] {
-        let across = self.size + 2 * REACH;
+        let across = self.size + ACROSS - 1;
         let mut around = [1.0; WEIGHTS];
         for (at, light) in around.as_chunks_mut::<ACROSS>().0.iter_mut().enumerate() {
             light.copy_from_slice(&self.light[(row + at) * across + column..][..ACROSS]);
@@ -781,7 +817,7 @@ impl Lights {
     /// to 1 (the correlation of the two).
     #[expect(clippy::cast_precision_loss, reason = "a grid of 177 modules at most")]
     fn follows(&self, known: &[Known]) -> f64 {
-        let across = self.size + 2 * REACH;
+        let across = self.size + ACROSS - 1;
         let pairs = known.iter().map(|it| {
             let light = self.light[(it.row + REACH) * across + it.column + REACH];
             (light, if it.dark { -1.0 } else { 1.0 })
@@ -789,11 +825,10 @@ impl Lights {
         let count = known.len() as f64;
         let mean = |of: &dyn Fn((f64, f64)) -> f64| pairs.clone().map(of).sum::<f64>() / count;
         let (light, color) = (mean(&|it| it.0), mean(&|it| it.1));
-        let both = mean(&|it| it.0 * it.1) - light * color;
-        let (lights, colors) = (
-            mean(&|it| it.0 * it.0) - light * light,
-            mean(&|it| it.1 * it.1) - color * color,
-        );
+        let both = mean(&|it| it.1 * it.0) - light * color;
+        let lights = mean(&|it| it.0 * it.0) - light * light;
+        // the square of a color is 1
+        let colors = 1.0 - color * color;
         both / (lights * colors).sqrt().max(f64::EPSILON)
     }
 
@@ -807,18 +842,8 @@ impl Lights {
         if each(&modules) {
             return true;
         }
-        let size = self.size;
-        let mut all: Vec<Known> = (0..size * size)
-            .map(|at| Known {
-                row: at / size,
-                column: at % size,
-                dark: modules.dark(at / size, at % size),
-            })
-            .collect();
-        for it in known {
-            all[it.row * size + it.column] = *it;
-        }
-        self.colored(&all).is_some_and(|modules| each(&modules))
+        self.colored(&all(&modules, known))
+            .is_some_and(|modules| each(&modules))
     }
 
     /// The modules, each dark where its light and the light around it come
@@ -870,6 +895,7 @@ mod tests {
 
     use std::cell::Cell;
 
+    use super::super::occurrence::{UNIT_PIXEL, grid_symbol};
     use super::super::qr_grid_engine::{Decision, decide, read_blurred};
     use super::super::{FormatFilter, decode_filtered};
     use super::*;
@@ -976,9 +1002,14 @@ mod tests {
         /// four light modules around it.
         fn flat(&self, module: f64, blur: f64) -> LumaImage {
             let side = ((self.size + 8) as f64 * module).ceil() as usize;
+            self.seen(self.corners(module), (side, side), blur)
+        }
+
+        /// Where its corners are then.
+        fn corners(&self, module: f64) -> [At; 4] {
             let (near, far) = (4.0 * module, (self.size + 4) as f64 * module);
             let corners = [(near, near), (far, near), (far, far), (near, far)];
-            self.seen(corners.map(|(x, y)| (x - 0.5, y - 0.5)), (side, side), blur)
+            corners.map(|(x, y)| (x - 0.5, y - 0.5))
         }
     }
 
@@ -1143,6 +1174,45 @@ mod tests {
         assert_eq!(texts(&luma), [b""; 0]);
     }
 
+    /// An image as large as `rows`, from their light.
+    fn plane<const WIDE: usize>(rows: &[[u8; WIDE]]) -> Plane<'static> {
+        Plane {
+            width: WIDE,
+            height: rows.len(),
+            light: Cow::Owned(rows.concat()),
+        }
+    }
+
+    #[test]
+    fn a_smaller_copy_has_the_mean_of_each_four_pixels() {
+        let copy = plane(&[
+            [10, 20, 30, 41, 9],
+            [11, 22, 30, 41, 9],
+            [0, 0, 255, 255, 9],
+            [1, 1, 255, 255, 9],
+            [9, 9, 9, 9, 9],
+        ])
+        .halved();
+        assert_eq!((copy.width, copy.height), (2, 2));
+        assert_eq!(copy.light[..], [16, 36, 1, 255]);
+    }
+
+    #[test]
+    fn the_light_is_told_between_pixels_and_never_past_the_last_ones() {
+        let plane = plane(&[[0, 100, 200], [40, 140, 240]]);
+        for (at, light) in [
+            ((0.5, 0.0), 50.0),
+            ((1.0, 0.5), 120.0),
+            ((1.25, 0.25), 135.0),
+            ((2.0, 1.0), 240.0),
+            ((-3.0, -3.0), 0.0),
+            ((9.0, -9.0), 200.0),
+            ((9.0, 9.0), 240.0),
+        ] {
+            assert_eq!(plane.at(at), light, "{at:?}");
+        }
+    }
+
     // ---- finder patterns ----
 
     #[test]
@@ -1152,6 +1222,9 @@ mod tests {
         assert_eq!(halfway(&[0, 40, 200], 0, 2), 1.375);
         // the last time that it passes there
         assert_eq!(halfway(&[200, 90, 110, 0], 0, 3), 2.0 + 10.0 / 110.0);
+        assert_eq!(halfway(&[200, 100, 100, 0], 0, 3), 1.0);
+        assert_eq!(halfway(&[0, 100, 100, 200], 0, 3), 1.0);
+        assert_eq!(halfway(&[7, 3, 7], 0, 2), 2.0);
         assert_eq!(halfway(&[7, 7], 0, 0), 0.0);
 
         let told = |line: &[u8]| {
@@ -1208,6 +1281,13 @@ mod tests {
             "even bars"
         );
         assert!(pattern(ends([4.0, 2.0, 6.0, 1.0, 1.0])).is_none());
+        // a run right as far from its length as it may not be
+        let (module, long) = (0.828_125, 1.573_437_5);
+        assert_eq!(long - module, OFF * module);
+        for (long, is_one) in [(1.573, true), (long, false)] {
+            let ends = [0.0, long, 2.2, 4.2, 5.0, 7.0 * module];
+            assert_eq!(pattern(ends).is_some(), is_one, "{long}");
+        }
         // the pixels of a module
         for (module, is_one) in [(0.7, false), (0.9, true), (2.9, true), (4.1, false)] {
             let runs = [1.0, 1.0, 3.0, 1.0, 1.0].map(|run| run * module);
@@ -1229,6 +1309,55 @@ mod tests {
                 assert!((0.95..1.2).contains(&wide), "{wide} at {module}");
             }
         }
+    }
+
+    #[test]
+    fn a_pattern_holds_what_is_within_two_modules_of_its_middle() {
+        let mark = mark(10.0, 10.0, 3.0);
+        assert!(mark.holds((15.9, 4.1)) && mark.holds((4.1, 15.9)));
+        assert!(!mark.holds((16.0, 10.0)) && !mark.holds((10.0, 4.0)));
+    }
+
+    #[test]
+    fn a_column_is_read_as_far_on_both_sides() {
+        let plane = plane(&[[0_u8; 2]; 100]);
+        for (y, along, rows) in [
+            (50, 2.0, 34..67),
+            (50, 3.9, 21..80),
+            (3, 2.0, 0..20),
+            (95, 2.0, 79..100),
+        ] {
+            assert_eq!(plane.rows(y, along), rows);
+        }
+    }
+
+    /// The light around a pattern may be hidden in one way of eight.
+    #[test]
+    fn a_pattern_has_light_all_around() {
+        let mark = mark(10.0, 10.0, 2.0);
+        // its middle, and the light around it but `hidden` that way
+        let is_ringed = |hidden: &[usize]| {
+            let mut rows = [[200_u8; 21]; 21];
+            for row in &mut rows[8..13] {
+                row[8..13].fill(30);
+            }
+            for &way in hidden {
+                let (down, along) = (way as f64 * std::f64::consts::FRAC_PI_4).sin_cos();
+                let (x, y) = ((10.0 + 4.0 * along) as usize, (10.0 + 4.0 * down) as usize);
+                for row in &mut rows[y..y + 2] {
+                    row[x..x + 2].fill(30);
+                }
+            }
+            plane(&rows).is_ringed(&mark)
+        };
+        assert!(is_ringed(&[]));
+        for one in 0..8 {
+            assert!(is_ringed(&[one]), "{one}");
+            for other in 0..one {
+                assert!(!is_ringed(&[one, other]), "{one} and {other}");
+            }
+        }
+        assert!(!plane(&[[90; 21]; 21]).is_ringed(&mark), "an even light");
     }
 
     /// What has the runs of a finder pattern along a row, or along a row and a
@@ -1306,6 +1435,41 @@ mod tests {
         assert_eq!([10.0, 14.0, 170.0, 184.0].map(apart), [0, 1, 1, 0]);
     }
 
+    /// How many threes `marks` make: a pattern, the one beside it and the one
+    /// below it, of these modules.
+    fn made(beside: At, below: At, modules: [f64; 3]) -> usize {
+        let middles = [(0.0, 0.0), beside, below];
+        let marks = middles.iter().zip(modules);
+        let marks: Vec<Mark> = marks.map(|(at, module)| mark(at.0, at.1, module)).collect();
+        threes(&marks).len()
+    }
+
+    #[test]
+    fn three_patterns_too_close_are_no_code() {
+        // on a diagonal, where a module looks a third larger than it is
+        let close = 8.5 * 5.0 * std::f64::consts::FRAC_1_SQRT_2;
+        assert_eq!(made((close, close), (-close, close), [5.0; 3]), 0);
+        // nine modules away
+        assert_eq!(made((27.0, 36.0), (-36.0, 27.0), [5.0; 3]), 1);
+    }
+
+    #[test]
+    fn each_pattern_of_a_code_is_like_the_two_others() {
+        assert!(is_like(1.4, 1.0) && is_like(1.0, 1.4));
+        assert!(!is_like(UNLIKE, 1.0));
+        let of = |modules| made((72.0, 0.0), (0.0, 72.0), modules);
+        assert_eq!(of([2.5, 2.0, 2.5]), 1);
+        for unlike in [[2.0, 3.0, 2.5], [2.0, 2.5, 3.0], [2.5, 2.0, 3.0]] {
+            assert_eq!(of(unlike), 0, "{unlike:?}");
+        }
+    }
+
+    #[test]
+    fn a_third_pattern_may_be_askew_by_so_much() {
+        let of = |x: f64| made((36.0, 0.0), (x, 36.0), [2.0; 3]);
+        assert_eq!([0.0, ASKEW * 36.0, 14.5].map(of), [1, 1, 0]);
+    }
+
     /// The most even threes are kept, [`THREES`] at most.
     #[test]
     fn a_wall_of_patterns_gives_so_many_threes() {
@@ -1342,6 +1506,44 @@ mod tests {
             let (finder, timing) = (3 * 8 * 8, 2 * (size - 16));
             assert_eq!(known.len(), finder + timing + aligned, "version {version}");
         }
+    }
+
+    /// The alignment pattern nearest to the last corner is all that is known
+    /// around it.
+    #[test]
+    fn the_last_pattern_known_is_near_the_last_corner() {
+        for (size, many) in [(21, 0), (25, 25), (45, 25), (177, 25)] {
+            let last: Vec<Known> = known(size)
+                .into_iter()
+                .filter(|it| it.is_last(size))
+                .collect();
+            assert_eq!(last.len(), many);
+            let pattern = size - 9..size - 4;
+            assert!(
+                last.iter()
+                    .all(|it| pattern.contains(&it.row) && pattern.contains(&it.column))
+            );
+        }
+    }
+
+    #[test]
+    fn the_size_that_the_patterns_say_is_tried_and_the_two_after_it() {
+        let tried = |by_them: f64| sizes(by_them).collect::<Vec<_>>();
+        assert_eq!(tried(18.0), [21, 25, 29]);
+        assert_eq!(tried(24.9), [21, 25, 29]);
+        assert_eq!(tried(25.0), [25, 29, 33]);
+        assert_eq!(tried(174.0), [173, 177]);
+        assert_eq!(tried(189.9), [0; 0]);
+    }
+
+    #[test]
+    fn timing_patterns_stand_all_or_not_at_all() {
+        let page = Page::code(4);
+        let place = Perspective::onto(&page.corners(3.0), page.size).unwrap();
+        let luma = page.flat(3.0, 0.3);
+        assert_eq!(Plane::of(&luma).beats(&place, page.size), 1.0);
+        let even = plane(&[[90; 128]; 128]);
+        assert_eq!(even.beats(&place, page.size), 0.0);
     }
 
     /// A blur widens the patterns, and a row that goes through one along its
@@ -1391,10 +1593,108 @@ mod tests {
         assert!(away > 2.0, "{away}");
     }
 
+    /// The corner that no finder pattern holds is found three modules away from
+    /// where they put it, on any side, and those they hold half a module away.
+    #[test]
+    fn a_grid_settles_from_as_far_as_it_is_looked_for() {
+        let page = Page::code(4);
+        let (row, column) = ((2.9, 0.7), (-0.5, 2.8));
+        let on = |along: f64, down: f64| {
+            (
+                32.0 + along * row.0 + down * column.0,
+                12.0 + along * row.1 + down * column.1,
+            )
+        };
+        let far = page.size as f64;
+        let known = known(page.size);
+        for (along, down) in [(3.3, 3.3), (3.3, -3.3), (-3.3, 3.3), (-3.3, -3.3)] {
+            let corners = [
+                on(0.0, 0.0),
+                on(far, 0.0),
+                on(far + along, far + down),
+                on(0.0, far),
+            ];
+            let luma = page.seen(corners, (150, 150), 0.8);
+            let off_by = [
+                on(0.4, -0.3),
+                on(far - 0.3, 0.4),
+                on(far, far),
+                on(0.3, far + 0.4),
+            ];
+            let guess = Guess {
+                marks: [(0.0, 0.0); 3],
+                size: page.size,
+                laid: Laid::on(off_by, page.size).unwrap(),
+                beats: 1.0,
+            };
+            let settled = Plane::of(&luma).settled(&guess, &known);
+            for (at, corner) in [(0.0, 0.0), (far, 0.0), (far, far), (0.0, far)]
+                .into_iter()
+                .zip(corners)
+            {
+                let away = off(settled.at(at), corner);
+                assert!(away < 0.5, "{away} pixels at {at:?}, {along}, {down}");
+            }
+        }
+    }
+
+    /// Nor does a grid move where the light says nothing.
+    #[test]
+    fn a_grid_stays_where_the_light_is_even() {
+        let corners = [(8.0, 8.0), (80.0, 10.0), (85.0, 86.0), (9.0, 82.0)];
+        let guess = Guess {
+            marks: [(0.0, 0.0); 3],
+            size: 25,
+            laid: Laid::on(corners, 25).unwrap(),
+            beats: 1.0,
+        };
+        let settled = plane(&[[90; 94]; 94]).settled(&guess, &known(25));
+        assert_eq!(settled, guess.laid.place);
+    }
+
+    #[test]
+    fn a_grid_lies_on_its_corners() {
+        let corners = [(12.0, 30.0), (74.0, 8.0), (90.0, 67.0), (30.0, 86.0)];
+        let laid = Perspective::onto(&corners, 21).unwrap();
+        for (at, corner) in [(0.0, 0.0), (21.0, 0.0), (21.0, 21.0), (0.0, 21.0)]
+            .into_iter()
+            .zip(corners)
+        {
+            assert!(off(laid.at(at), corner) < 1e-9, "{:?}", laid.at(at));
+        }
+    }
+
     #[test]
     fn corners_in_a_line_hold_no_grid() {
         let line = [(0.0, 0.0), (10.0, 10.0), (20.0, 20.0), (5.0, 5.0)];
         assert_eq!(Perspective::onto(&line, 21), None);
+        // the least that the two sides of the last corner may span
+        let thin = |wide: f64| [(9.0, 9.0), (wide, 0.0), (0.0, 0.0), (0.0, 1.0)];
+        assert!(Perspective::onto(&thin(f64::EPSILON), 21).is_some());
+        assert!(Perspective::onto(&thin(f64::EPSILON / 2.0), 21).is_none());
+    }
+
+    /// The report takes the corners of a grid from its bounds, as it does with
+    /// those of the other grids.
+    #[test]
+    fn the_bounds_of_a_grid_give_its_corners_back() {
+        let upright = [(12.0, 30.0), (74.0, 20.0), (90.0, 67.0), (30.0, 86.0)];
+        for turned in 0..4 {
+            let mut corners = upright;
+            corners.rotate_left(turned);
+            let mirrored = [0, 3, 2, 1].map(|at| corners[at]);
+            for corners in [corners, mirrored] {
+                let laid = Perspective::onto(&corners, 25).unwrap();
+                for pixel in [1.0, 4.0] {
+                    let symbol = grid_symbol(laid.bounds(25, pixel), 25, UNIT_PIXEL).unwrap();
+                    for (at, corner) in symbol.iter().zip(corners) {
+                        let at = (f64::from(at.x), f64::from(at.y));
+                        let want = ((corner.0 + 0.5) * pixel, (corner.1 + 0.5) * pixel);
+                        assert!(off(at, want) < 1e-3, "{at:?} for {want:?}");
+                    }
+                }
+            }
+        }
     }
 
     // ---- the light ----
@@ -1472,6 +1772,94 @@ mod tests {
         assert!((follows(&|color| -3.0 * color(0, 0) + 7.0) + 1.0).abs() < 1e-9);
         assert!(follows(&|color| color(0, 0) + color(0, 1)) < 0.9);
         assert_eq!(follows(&|_| 1.0), 0.0, "an even light says nothing");
+    }
+
+    /// About its mean, and as varied as any other: a faint code shows the light
+    /// of a clear one.
+    #[test]
+    fn the_light_is_told_in_units_of_what_it_varies_by() {
+        let page = Page::code(4);
+        let place = Perspective::onto(&page.corners(3.0), page.size).unwrap();
+        let luma = page.flat(3.0, 0.3);
+        let faint = luma.data().iter().map(|&light| 100 + light / 5).collect();
+        let faint = LumaImage::new(faint, luma.width(), luma.height());
+        let [one, other] = [&luma, &faint].map(|luma| {
+            let lights = Lights::of(&Plane::of(luma), &place, page.size);
+            let mean = |of: &dyn Fn(f64) -> f64| {
+                lights.light.iter().map(|&light| of(light)).sum::<f64>() / lights.light.len() as f64
+            };
+            assert!(mean(&|light| light).abs() < 1e-9);
+            assert!((mean(&|light| light * light) - 1.0).abs() < 1e-9);
+            lights.light
+        });
+        let off = one
+            .iter()
+            .zip(&other)
+            .map(|(one, other)| (one - other).abs());
+        assert!(off.fold(0.0, f64::max) < 0.05);
+    }
+
+    /// Two modules far from each other, a light one and a dark one, and no
+    /// light but theirs.
+    fn two_modules() -> ([Known; 2], Lights) {
+        let size = 21;
+        let known = [(3, 4, false), (15, 12, true)];
+        let known = known.map(|(row, column, dark)| Known { row, column, dark });
+        let across = size + 2 * REACH;
+        let mut light = vec![0.0; across * across];
+        for it in &known {
+            let at = (it.row + REACH) * across + it.column + REACH;
+            light[at] = if it.dark { -1.0 } else { 1.0 };
+        }
+        (known, Lights { size, light })
+    }
+
+    #[test]
+    fn the_weights_are_held_as_much_by_few_modules_as_by_many() {
+        let (known, lights) = two_modules();
+        let middle = ACROSS * REACH + REACH;
+        for many in [1, 50] {
+            let weights = lights.weights(&known.repeat(many)).unwrap();
+            for (at, weight) in weights.into_iter().enumerate() {
+                let want = if at == middle {
+                    1.0 / (1.0 + HELD)
+                } else {
+                    0.0
+                };
+                assert!((weight - want).abs() < 1e-12, "{weight} at {at}");
+            }
+        }
+        // where all is dark, the weight for no light says so by itself
+        let dark = Lights {
+            light: vec![0.0; lights.light.len()],
+            ..lights
+        };
+        let weights = dark.weights(&known[1..].repeat(4)).unwrap();
+        assert_eq!(weights[..WEIGHTS - 1], [0.0; WEIGHTS - 1]);
+        assert_eq!(weights[WEIGHTS - 1], -1.0);
+    }
+
+    #[test]
+    fn a_module_is_light_where_its_light_says_nothing() {
+        let (known, lights) = two_modules();
+        let modules = lights.colored(&known).unwrap();
+        let dark = (0..21 * 21).filter(|at| modules.dark(at / 21, at % 21));
+        assert_eq!(dark.collect::<Vec<_>>(), [15 * 21 + 12]);
+    }
+
+    #[test]
+    fn a_module_known_keeps_its_color() {
+        let modules = Modules::sampled(21, |row, _| row < 9);
+        let known = [(3, 4, false), (15, 12, true)];
+        let known = known.map(|(row, column, dark)| Known { row, column, dark });
+        let all = all(&modules, &known);
+        assert_eq!(all.len(), 21 * 21);
+        for (at, it) in all.iter().enumerate() {
+            let place = (at / 21, at % 21);
+            assert_eq!((it.row, it.column), place);
+            let is_known = matches!(place, (3, 4) | (15, 12));
+            assert_eq!(it.dark, (it.row < 9) ^ is_known, "{it:?}");
+        }
     }
 
     // ---- the bounds ----

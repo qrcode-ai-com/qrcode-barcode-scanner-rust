@@ -75,7 +75,8 @@ pub(crate) mod fuzz_api {
         let image = super::qr_grids::Bitmap::new(width, black);
         super::qr_grids::fuzz_api::count(image);
         super::qr_grid_engine::read_all(image);
-        super::qr_grid_engine::read_blurred(&image.drawn(), super::Ends::NEVER);
+        let drawn = super::qr_grids::fuzz_api::drawn(image);
+        super::qr_grid_engine::read_blurred(&drawn, super::Ends::NEVER);
     }
 
     #[cfg(not(feature = "engine-qr-grid"))]

@@ -10,6 +10,8 @@
     clippy::cast_sign_loss
 )]
 
+use std::time::Instant;
+
 use image::codecs::jpeg::JpegEncoder;
 use image::{Rgb, RgbImage, RgbaImage, imageops};
 use qrcode::{Color, EcLevel, QrCode, Version};
@@ -172,6 +174,20 @@ fn a_small_or_blurred_code_reads_in_the_full_profile() {
         assert_eq!(reads(&report), [(Symbology::QrCode, TEXT)], "{what}");
         assert_eq!(report.detections[0].engines, [EngineKind::QrGrid], "{what}");
     }
+}
+
+/// The look comes after the other stages, and the scan counts its time too.
+#[test]
+fn the_time_of_the_look_is_in_the_trace() {
+    let picture = Label::of(8, EcLevel::H).seen();
+    let started = Instant::now();
+    let report = scan(&picture, ScanProfile::Full);
+    let spent = started.elapsed().as_secs_f64() * 1_000.0;
+    let stages: f64 = report.trace.stages.iter().map(|stage| stage.ms).sum();
+    let total = report.trace.total_ms;
+    assert_eq!(reads(&report), [(Symbology::QrCode, TEXT)]);
+    assert!(stages <= total + 1e-6, "{stages} ms of {total}");
+    assert!(total <= spent, "{total} ms of {spent}");
 }
 
 /// Only the `full` profile looks for them: `fast` and `frame` spend no time on
