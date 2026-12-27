@@ -536,7 +536,7 @@ dsh plugin --profile web add github:qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
 The command needs [pnpm](https://pnpm.io/installation). Without a global `dsh`, write
-`npx @deepseek-ai/dsh` in its place. Then restart `dsh web`, open the project that
+`npx @deepseek-ai/dsh@latest` in its place. Then restart `dsh web`, open the project that
 holds the picture and ask for its codes. Replace `web` with the name of your profile
 when you use another one.
 `dsh plugin --profile web update @qrcode-ai-com/qrcode-barcode-scanner-plugin` brings
