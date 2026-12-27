@@ -32,6 +32,11 @@ Pas de code à écrire ? Ouvrez votre image dans le [scanner QR code en ligne]({
 [lire des QR codes en Python]({qr_python}) ou le guide [lire des codes-barres en Python]({bc_python}).
 Pour fabriquer vos images d’essai, [créez un QR code]({qr_create}) pour un lien, un Wi-Fi ou un
 contact, ou prenez le [générateur de codes-barres]({bc_create}) pour un EAN ou un UPC.
+
+Cette vidéo lit une image en Python, puis tout un dossier dans un notebook : dix images, onze codes, en
+37 secondes. [Voir la vidéo sur YouTube]({film}), avec des sous-titres en français.
+
+{poster}
 <!-- cell: install-title -->
 ## 1. Installer le paquet
 

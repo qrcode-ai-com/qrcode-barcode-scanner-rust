@@ -24,10 +24,11 @@ FILMS = {page: (film['sentence'], film['film'], f'{name}.jpg', film['poster'])
          for name, film in RECORD.items() for page in film['pages']}
 
 
-def film_of(path, poster=True):
+def film_of(path, poster=True, width=None):
     """The paragraphs that lead to the film of the README at PATH, or an empty text.
 
-    Without POSTER, the sentence alone: a play button on a page that drops its link opens nothing."""
+    Without POSTER, the sentence alone: a play button on a page that drops its link opens nothing. WIDTH
+    draws the poster that wide, for a notebook, whose cells are as wide as the window."""
     if path not in FILMS:
         return ''
     sentence, film, name, words = FILMS[path]
@@ -38,5 +39,7 @@ def film_of(path, poster=True):
         return said
     # The mark of the file, so that a page that keeps a copy of a picture fetches a new poster.
     mark = hashlib.sha256((ROOT / POSTERS / name).read_bytes()).hexdigest()[:12]
-    return (f'{said}\n\n'
-            f'[![{words}]({RAW}{POSTERS}{name}?v={mark})]({film})')
+    source = f'{RAW}{POSTERS}{name}?v={mark}'
+    if width:
+        return f'{said}\n\n<a href="{film}"><img src="{source}" width="{width}" alt="{words}"></a>'
+    return f'{said}\n\n[![{words}]({source})]({film})'

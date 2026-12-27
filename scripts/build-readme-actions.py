@@ -54,8 +54,10 @@ LISTING_READMES = ('integrations/agent-plugin/.antigravity-plugin/README.md',
 # writes REPOSITORY.md as the README of qrcode-ai-com/qrcode-ai-com.github.io.
 STAGED_AS_README = ('distribution/publisher/REPOSITORY.md',)
 # Notebooks a host opens as their page (Colab, Binder, Kaggle): the block goes in the first cell,
-# which shows the notebook's title. Their code cells and outputs are never touched.
+# which shows the notebook's title. Their code cells and outputs are never touched. The poster of their
+# film is FILM_WIDTH wide, as in the notebooks of the other languages (examples/notebooks/languages.py).
 NOTEBOOKS = ('examples/notebooks/scan-images.ipynb', 'examples/kaggle/qrcode-barcode-scanner-demo.ipynb')
+FILM_WIDTH = 640
 
 
 # Pages a registry, a store or a marketplace shows on its own, away from the repository and its line of
@@ -141,7 +143,7 @@ def outputs():
         notebook = json.loads((ROOT / path).read_text())
         first = notebook['cells'][0]
         text = ''.join(first['source'])
-        first['source'] = insert_actions(text, action_block(prompt_of(path, text))).splitlines(keepends=True)
+        first['source'] = insert_actions(text, action_block(prompt_of(path, text), film=film_of(path, width=FILM_WIDTH))).splitlines(keepends=True)
         result[path] = json.dumps(notebook, indent=1, ensure_ascii=False) + '\n'
     brand_root = ROOT / 'docs/assets/actions/brands'
     marks = {row['id']: row for row in json.loads((brand_root / 'provenance.json').read_text())['icons']}

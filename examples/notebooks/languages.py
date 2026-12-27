@@ -11,7 +11,9 @@ reaches every language. Only what a reader sees differs: the sample pictures of 
 (docs/assets/scenes/<language>), the words the cells print, and the text cells. texts/<language>.md
 holds them: a `words` block, then one part for each text cell, named by the cell's id. A name in
 braces is an address or a part this script writes; the nine QR Code AI addresses come from
-examples/web-vite/texts/<language>.json, so each page leads to the site in its own language.
+examples/web-vite/texts/<language>.json, so each page leads to the site in its own language. {film} is
+the film of the English notebook (distribution/readme-films.json) and {poster} its picture, with the
+words of the publisher site for it (distribution/publisher/films).
 
 JUPYTER_EXECUTE is the `jupyter-execute` of an environment with nbclient, ipykernel and the hashed
 requirements of binder/requirements.txt. Stdlib only.
@@ -81,6 +83,15 @@ def picture(path, alt, width=None):
     return f"![{alt}]({source})" if width is None else f'<img src="{source}" width="{width}" alt="{alt}">'
 
 
+def film_of(language):
+    """The address of the film on YouTube and its poster, which leads there. YouTube shows its subtitles."""
+    films = json.loads((ROOT / "distribution/readme-films.json").read_text(encoding="utf-8"))
+    name = next(name for name, film in films.items() if "examples/notebooks/scan-images.ipynb" in film["pages"])
+    shown = json.loads((ROOT / f"distribution/publisher/films/{name}.json").read_text(encoding="utf-8"))[language]["picture"]
+    address = films[name]["film"]
+    return address, f'<a href="{address}">{picture(f"docs/assets/films/{name}.jpg", shown, 640)}</a>'
+
+
 def scenes_of(language):
     folder = f"docs/assets/scenes/{language.lower()}"
     rows = json.loads((ROOT / folder / "scenes.json").read_text(encoding="utf-8"))["scenes"]
@@ -97,12 +108,13 @@ def parts_of(language, version):
     cells = [picture(f"{folder}/{row['thumbnail']['file']}", row["alt"].replace("|", "&#124;"), 150) for row in shown]
     formats = [", ".join(dict.fromkeys(code["format"] for code in row["codes"])) for row in shown]
     others = {"en": "English", **LANGUAGES}
+    film, poster = film_of(language)
     return {
         **addresses(language), "version": version, "pypi": f"https://pypi.org/project/{demo.PACKAGE}/{version}/",
         "banner": f"[{picture(f'docs/assets/readme/heroes/scanner-hero-{language}-light.webp', hero)}]"
                   f"({REPOSITORY}/blob/main/docs/readme/README.{language}.md)",
         "colab": f"[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)]({COLAB}{file_of(language)})",
-        "languages": language_line(language, others),
+        "languages": language_line(language, others), "film": film, "poster": poster,
         "pictures": "\n".join("| " + " | ".join(row) + " |" for row in (
             [f"`{name}`" for name in PICTURES], ["---"] * len(PICTURES), cells, formats)),
         "formats": "\n".join(

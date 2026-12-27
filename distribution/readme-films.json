@@ -85,7 +85,9 @@
       "integrations/napari/README.md",
       "integrations/jupyterlab/README.md",
       "examples/notebooks/README.md",
-      "examples/streamlit/README.md"
+      "examples/streamlit/README.md",
+      "examples/notebooks/scan-images.ipynb",
+      "examples/kaggle/qrcode-barcode-scanner-demo.ipynb"
     ],
     "sentence": "This film scans one photo in Python, then a folder of ten photos with eleven codes, in a notebook and in 37 seconds",
     "poster": "Film: three lit orange arrows, a concert poster with a QR code, and the words Scan codes in Python"

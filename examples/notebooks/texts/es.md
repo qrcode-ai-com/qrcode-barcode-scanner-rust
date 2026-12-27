@@ -33,6 +33,11 @@ añadas se queda en la máquina de ese servicio mientras dura la sesión.
 [leer códigos de barras con Python]({bc_python}). Para preparar imágenes de prueba,
 [crea un código QR]({qr_create}) con un enlace, una red wifi o un contacto, o usa el
 [generador de códigos de barras]({bc_create}) para un EAN o un UPC.
+
+Este vídeo lee una imagen en Python y después toda una carpeta en un cuaderno: diez imágenes, once códigos, en
+37 segundos. [Ver el vídeo en YouTube]({film}), con subtítulos en español.
+
+{poster}
 <!-- cell: install-title -->
 ## 1. Instalar el paquete
 

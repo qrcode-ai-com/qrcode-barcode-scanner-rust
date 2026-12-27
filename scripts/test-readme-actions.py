@@ -236,13 +236,17 @@ class ReadmeActions(unittest.TestCase):
                 frame = re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', poster, re.S)
                 self.assertEqual([int.from_bytes(side, 'big') for side in frame.groups()], [720, 1280])
                 text = (ROOT / path).read_text()
+                if path in builder.NOTEBOOKS:
+                    text = ''.join(json.loads(text)['cells'][0]['source'])
                 block = text[text.index(START):text.index(END)]
                 self.assertIn(f'{sentence}: [watch it on YouTube]({film}), with captions in 40 languages.', block)
                 if path in builder.TEXT_LINKS:  # its page drops the link around a picture
                     self.assertNotIn(readme_films.POSTERS, block)
                     continue
                 mark = hashlib.sha256(poster).hexdigest()[:12]
-                self.assertIn(f'[![{words}]({readme_films.RAW}{readme_films.POSTERS}{name}?v={mark})]({film})', block)
+                source = f'{readme_films.RAW}{readme_films.POSTERS}{name}?v={mark}'
+                self.assertIn(f'<a href="{film}"><img src="{source}" width="640" alt="{words}"></a>' if path in builder.NOTEBOOKS
+                              else f'[![{words}]({source})]({film})', block)
 
     def test_a_cdn_address_names_an_exact_version(self):
         """A CDN caches each file on its own: an address without a version can mix two releases."""

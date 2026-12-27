@@ -33,6 +33,11 @@ Non vuoi scrivere codice? Apri la tua immagine nel [lettore QR code online]({qr_
 [leggere codici a barre con Python]({bc_python}). Per preparare immagini di prova,
 [crea un QR code]({qr_create}) con un link, una rete Wi-Fi o un contatto, oppure usa il
 [generatore di codici a barre]({bc_create}) per un EAN o un UPC.
+
+Questo video legge un’immagine in Python e poi un’intera cartella in un notebook: dieci immagini, undici codici, in
+37 secondi. [Guardare il video su YouTube]({film}), con sottotitoli in italiano.
+
+{poster}
 <!-- cell: install-title -->
 ## 1. Installare il pacchetto
 
