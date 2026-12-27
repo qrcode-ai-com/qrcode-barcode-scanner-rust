@@ -114,7 +114,8 @@ qrscan fixtures/degraded/FAIL_1491ms_0_584c998c.png --pretty; echo "exit=$?"   #
 ```
 👀 **The rescue:** both standard engines fail; the S5 errors-and-erasures stage
 recovers the exact URL → `engines rescue`, **score `0` (Poor)**, `uec margin 0.00
-grade F`, and 4 hints incl. **`low_correction_margin · capacity 22 · errors 11`**.
+grade F`, and 2 hints: `reduce_art_texture` and **`low_correction_margin · capacity 22 ·
+errors 11`**.
 
 💡 **Honest by construction:** it decodes the undecodable *and* refuses to pretend
 it's healthy — "decodes, but unreliable, regenerate". Decoding and reliability are

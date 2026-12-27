@@ -18,9 +18,9 @@
 //! without the tone of the ink may be a shadow as well as a pale print: the
 //! side then does not say how far it is clear.
 //!
-//! The module states what is there. It holds no grade, and nothing in the
-//! engine reads what it says: detections, score and hints are the same
-//! without it.
+//! The module states what is there and holds no grade: detections and score
+//! are the same without it. The hints read its grid and its quiet zone, to say
+//! what a picture shows and nothing else (`score::shown`).
 
 use crate::engine::occurrence::{Footprint, Kind};
 use crate::input::LumaImage;
@@ -64,6 +64,9 @@ const EDGE_TOLERANCE: f32 = 0.05;
 
 /// The offsets of the lattice half a module is read over, in modules.
 const HALF_LATTICE: [f32; 3] = [-1.0 / 6.0, 0.0, 1.0 / 6.0];
+
+/// Where the central half of a module is read, in modules from its first edge.
+const CENTRAL_HALF: [f32; 3] = [0.25, 0.5, 0.75];
 
 /// The offsets of the lattice a module of `pitch` pixels is read over, in
 /// modules: its central half, or as much of it as keeps the four pixels of a
@@ -113,7 +116,7 @@ const LINEAR: [u16; 256] = [
 
 /// The grid of a QR Code over the outline a reader measured, in module
 /// coordinates: (0, 0) is the outline's first corner, (N, N) the third.
-struct Grid<'a> {
+pub(crate) struct Grid<'a> {
     img: &'a LumaImage,
     to_image: Homography,
     /// Modules per side.
@@ -121,6 +124,26 @@ struct Grid<'a> {
 }
 
 impl Grid<'_> {
+    /// Modules per side.
+    pub(crate) fn size(&self) -> u8 {
+        self.size
+    }
+
+    /// The grey levels between the darkest and the lightest place of the
+    /// central half of a module.
+    pub(crate) fn spread(&self, column: u8, row: u8) -> u8 {
+        let (mut dark, mut light) = (u8::MAX, u8::MIN);
+        for down in CENTRAL_HALF {
+            for across in CENTRAL_HALF {
+                let place = (f32::from(column) + across, f32::from(row) + down);
+                let grey = self.grey(place.0, place.1, &[0.0]);
+                dark = dark.min(grey);
+                light = light.max(grey);
+            }
+        }
+        light.saturating_sub(dark)
+    }
+
     /// Where a point of the grid lies in the picture, in pixel-edge
     /// coordinates; `None` past the horizon of the projection.
     fn place(&self, u: f32, v: f32) -> Option<(f32, f32)> {
@@ -492,14 +515,14 @@ fn reflectance(grey: u8) -> f32 {
     (share * 1000.0).round() / 1000.0
 }
 
-/// What the picture shows of the copy `footprint` of a QR Code of `version`
-/// (looked for when no engine measured it). `None` when the footprint is no
-/// outline, and when the function patterns of the symbol are not found on it.
-pub(crate) fn measure(
-    img: &LumaImage,
+/// The grid of the copy `footprint` of a QR Code of `version` (looked for when
+/// no engine measured it), and what its function patterns say of it. `None`
+/// when the footprint is no outline, and when these patterns are not found.
+fn read_grid<'a>(
+    img: &'a LumaImage,
     footprint: &Footprint,
     version: Option<u8>,
-) -> Option<OccurrenceSurface> {
+) -> Option<(Grid<'a>, Read)> {
     if footprint.kind != Kind::Quad {
         return None;
     }
@@ -519,7 +542,27 @@ pub(crate) fn measure(
     if !(1..=40).contains(&version) {
         return None;
     }
-    let (grid, read) = grid_of(img, to_image, edge, version)?;
+    grid_of(img, to_image, edge, version)
+}
+
+/// The grid alone, for who reads the modules and not their tones.
+pub(crate) fn grid<'a>(
+    img: &'a LumaImage,
+    footprint: &Footprint,
+    version: Option<u8>,
+) -> Option<Grid<'a>> {
+    read_grid(img, footprint, version).map(|(grid, _)| grid)
+}
+
+/// What the picture shows of the copy `footprint` of a QR Code of `version`
+/// (looked for when no engine measured it). `None` when the footprint is no
+/// outline, and when the function patterns of the symbol are not found on it.
+pub(crate) fn measure(
+    img: &LumaImage,
+    footprint: &Footprint,
+    version: Option<u8>,
+) -> Option<OccurrenceSurface> {
+    let (grid, read) = read_grid(img, footprint, version)?;
     let side = |number| quiet_side(&grid, Side(number), read);
     Some(OccurrenceSurface {
         light_on_dark: read.light_on_dark,
@@ -1086,6 +1129,39 @@ mod tests {
             let mixed = LumaImage::new(mixed, image.width(), image.height());
             assert!(told(&mixed).iter().all(|tones| *tones == (255, 200)));
         }
+    }
+
+    /// A mark is seen by the module that holds it, in its central half, and by
+    /// no other.
+    #[test]
+    fn a_module_is_as_spread_as_the_marks_in_its_middle() {
+        let marked = |across: usize, down: usize| {
+            // twenty-one modules of twelve pixels a side
+            let mut data = vec![WHITE; 252 * 252];
+            for y in [down - 1, down] {
+                for x in [across - 1, across] {
+                    data[(2 * 12 + y) * 252 + 5 * 12 + x] = BLACK;
+                }
+            }
+            let img = LumaImage::new(data, 252, 252);
+            let corners = [(0.0, 0.0), (252.0, 0.0), (252.0, 252.0), (0.0, 252.0)];
+            let grid = Grid {
+                img: &img,
+                to_image: Homography::unit_square_to_quad(corners).unwrap(),
+                size: 21,
+            };
+            let every = (0..21).flat_map(|row| (0..21).map(move |column| (column, row)));
+            every
+                .filter(|&(column, row)| grid.spread(column, row) > 0)
+                .map(|(column, row)| (column, row, grid.spread(column, row)))
+                .collect::<Vec<_>>()
+        };
+        for down in [3, 6, 9] {
+            for across in [3, 6, 9] {
+                assert_eq!(marked(across, down), [(5, 2, 255)], "{across} {down}");
+            }
+        }
+        assert_eq!(marked(1, 1), [], "the edge of a module is not its middle");
     }
 
     #[test]

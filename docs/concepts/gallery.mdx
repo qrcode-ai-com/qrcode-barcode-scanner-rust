@@ -52,7 +52,8 @@ four corners (`quad`). These two barcodes come with the two ends of the line tha
 **Read it like this:** the code reads well when it is blurred, turned or badly lit, so the score is
 high. The logo hides a few modules, and correcting them takes three of the thirteen codewords the code
 can repair. The rest is left for a scratch or a stain. When a logo takes too much of that budget, the
-`uec` margin falls and the report adds the hint `raise_error_correction`. Check this field each time you change the
+`uec` margin falls to grade D or F and the report adds two hints: `reduce_art_texture`, for a smaller or lighter logo,
+and `raise_error_correction`, for more repair. Check this field each time you change the
 logo of a [custom QR code](https://qrcode-ai.com/en-US/custom-qr-code).
 
 ## A Wi-Fi card: score 77 / 100
@@ -81,11 +82,12 @@ shows them and asks first. To print such a card for your own guests, use the
 | `payload.kind` | `gs1`, `conformant: true`, `restricted_circulation: "region"` |
 | `score` | **39** (`poor`) |
 | weak axes | `resolution` 0/5 · `rotation` 0/5 · `blur` 2/5 · `perspective` 2/5 |
-| `hints` | `enlarge_modules` |
+| `hints` | none |
 
 **Read it like this:** the number is right, and there is little margin left. In the stress test, the
-copy reduced to 438 pixels and the copy turned by 10 degrees no longer read. Bring the camera closer,
-or print the bars larger.
+copy reduced to 438 pixels and the copy turned by 10 degrees no longer read. No hint comes with it: the
+bars are wide enough and dark enough where they are. The code is only small in the picture, so bring the
+camera closer.
 
 ## A clean poster: score 92 / 100
 
@@ -118,11 +120,11 @@ only 90 pixels wide or a glare covers it. There is nothing to fix. A naive scann
 | `score` | **55** (`fair`) |
 | `uec` | margin **1.00** · grade A |
 | weak axes | `contrast` 0/5 · `resolution` 3/5 · `blur` 3/5 · `perspective` 3/5 · `lighting` 3/5 |
-| `hints` | `increase_contrast` · `raise_error_correction` |
+| `hints` | `increase_contrast` |
 
 **Read it like this:** the text is the same and every module is still right, so the `uec` margin
 stays full. The ink is what is missing: the first step of the contrast test is enough to lose the
-code. A phone reads it today, and may not in a dim corridor. The first hint gives the remedy: print
+code. A phone reads it today, and may not in a dim corridor. The hint gives the remedy: print
 it again with darker ink.
 
 ## A picture inside the code: score 57 / 100
@@ -138,7 +140,7 @@ it again with darker ink.
 | `score` | **57** (`fair`) |
 | `uec` | margin **1.00** · grade A (0 of 26 EC codewords used) |
 | weak axes | `perspective` 0/5 · `resolution` 3/5 · `blur` 3/5 · `rotation` 3/5 |
-| `hints` | `raise_error_correction` |
+| `hints` | none |
 
 **Read it like this:** the picture does not stop the decode, and every dot has the right colour. It
 is the *grid* that gets hard to follow: small dots on a busy picture leave little to line up when
@@ -158,7 +160,7 @@ the phone is not held straight. The axis that fails first, `perspective`, says i
 | `score` | **0** (`poor`) |
 | `engines` | **`rescue`** (rxing and qr_grid both gave up) |
 | `uec` | margin **0.00** · grade F · worst block 11/22: the rescued stream's errors-only count, a distrust marker, not errors corrected |
-| `hints` | `increase_contrast` · `enlarge_modules` · `reduce_art_texture` · `low_correction_margin` |
+| `hints` | `reduce_art_texture` · `low_correction_margin` |
 
 **Read it like this:** the two standard engines fail on the hidden centre. The errors-and-erasures
 **rescue** stage re-decodes the sampled bitstream and recovers the *exact* URL. But the scanner
@@ -178,7 +180,7 @@ not. Both facts are reported.
 | `payload.kind` | `gs1`: AI `01` = GTIN `00012345678905`, `conformant: true` |
 | `score` | **65** (`acceptable`) |
 | weak axes | `resolution` 1/5 · `blur` 2/5 · `rotation` 2/5 |
-| `hints` | `enlarge_modules` |
+| `hints` | none |
 
 **Read it like this:** the *shape* is a 1D barcode (`symbology: upc_a`), but the *meaning* is a
 product number, so the scanner routes it to a `gs1` payload, completes the 12 digits to a GTIN-14, and
@@ -200,7 +202,7 @@ and compare its GTIN.
 | `score` | **72** (`good`) |
 | `uec` | margin **0.69** · grade A (worst block 4/26) |
 | weak axes | `resolution` 2/5 · `blur` 3/5 |
-| `hints` | `enlarge_modules` |
+| `hints` | none |
 
 **Read it like this:** a styled code with a logo, small in a wide picture. The logo costs four codewords
 of the thirteen that can be repaired, and the two weak axes say the same thing: from the other side of

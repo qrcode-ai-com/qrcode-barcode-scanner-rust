@@ -423,17 +423,18 @@ export interface Score {
  */
 export type Hint =
   /**
-   * Make the code again at a higher level than `current`: the score is under 70 before the margin
-   * cap, or the correction margin grades `d` or `f`.
+   * Make the code again at a higher level than `current`: the correction margin grades `d` or `f`,
+   * on squares large enough and tones far enough apart that neither explains it.
    */
   | { hint: "raise_error_correction"; current: EcLevel }
   /**
-   * Darken the modules or lighten the background: the code survives 40 % of the contrast steps or
-   * less.
+   * Darken the modules or lighten the background: fewer than 80 grey levels lie between the two
+   * tones of the code.
    */
   | { hint: "increase_contrast" }
   /**
-   * Render larger, or put less data in the code: it survives 40 % of the resolution steps or less.
+   * Render larger, or put less data in the code: its squares, or its narrowest bars, are under
+   * 2.75 pixels of the picture.
    */
   | { hint: "enlarge_modules" }
   /**
@@ -441,9 +442,15 @@ export type Hint =
    * for the bottom left.
    */
   | { hint: "fix_finder_pattern"; corner: number }
-  /** Leave a clear margin around the symbol: its border of 2 modules is not clean. */
+  /**
+   * Leave a clear margin around the symbol: its border of 2 modules is not clean, and the light of
+   * the picture does not explain it.
+   */
   | { hint: "restore_quiet_zone" }
-  /** Lighten the texture over the data: the code fails at the mildest blur. */
+  /**
+   * Make what covers the code smaller, lighter or simpler, a logo, an image or a pattern: it
+   * leaves a correction margin graded `d` or `f`, or it marks 30 % of the squares or more.
+   */
   | { hint: "reduce_art_texture" }
   /**
    * The published UEC margin is 0: the worst RS block's errors spent all its

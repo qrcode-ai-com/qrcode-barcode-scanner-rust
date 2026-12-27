@@ -840,11 +840,10 @@ fn qr_family_is_always_the_primary_detection() {
 }
 
 #[test]
-fn skip_axes_config_reaches_the_report_and_the_hints() {
+fn skip_axes_config_reaches_the_report() {
     // The builder integration shape: a generated preview scanned with the
     // capture-geometry axes skipped. The report self-describes (four axes,
-    // no perspective/rotation entries) and axis-derived hints from skipped
-    // axes structurally cannot fire.
+    // no perspective/rotation entries).
     use qrcode_barcode_scanner::{ScanConfig, ScanProfile, StressAxis};
     let bytes = fixture("clean/gen_v2_l.png");
     let mut config: ScanConfig = ScanProfile::Full.config();

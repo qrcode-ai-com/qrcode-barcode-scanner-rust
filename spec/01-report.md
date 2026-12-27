@@ -667,7 +667,9 @@ of a code printed light on dark.
 **The surface of a copy.** `surface` is what the pixels of the picture say of
 one copy of a QR Code, read inside its `quad` and around it. It describes and
 never grades: the scanner states no limit for any of its numbers, and no
-detection, score, grade or hint reads them.
+detection, score or grade reads them. One hint does: `restore_quiet_zone` is
+not given when `quiet_zone` is clear for two modules on every side
+(06-hints.md).
 
 - *How.* The three finders and the two timing lines are drawn the same in
   every QR Code, so their modules say which tone is the dark one and which the

@@ -212,9 +212,9 @@ pub struct ScanConfig {
 pub enum ScoreCheck {
     /// Unused-error-correction margin (`score.uec`) — skipping it also
     /// withholds the ISO `unused_error_correction` parameter and silences
-    /// the two hints it drives (the thin-margin priority path of
-    /// `raise_error_correction`, and `low_correction_margin`). The margin is
-    /// still measured: it caps the composite either way.
+    /// the hints it drives (`raise_error_correction`, `low_correction_margin`
+    /// and the margin path of `reduce_art_texture`). The margin is still
+    /// measured: it caps the composite either way.
     Uec,
     /// ISO 15415-informed parameters (`score.iso15415`). Independent of
     /// [`ScoreCheck::Uec`]: skipping UEC alone nulls only the

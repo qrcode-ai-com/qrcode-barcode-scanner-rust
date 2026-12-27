@@ -106,7 +106,7 @@ sampling verifies keeps what its reader measured. Normative text:
 
 The margin caps the value whether or not `uec` is published: skipping the
 `uec` check (`score_skip_checks`) withholds `score.uec`, the ISO
-`unused_error_correction` parameter and the two margin hints, while
+`unused_error_correction` parameter and the hints the margin drives, while
 `value`, `grade` and the ISO `overall` never move.
 
 Known limits (deliberate, documented): the ISO `p` misdecode-protection
@@ -121,17 +121,29 @@ fire (the table is in [`spec/04-score.md`](../spec/04-score.md)
 ## Hints
 
 Machine-actionable, stable order — the generate → scan → act → regenerate
-loop: `fix_finder_pattern{corner}` · `restore_quiet_zone` ·
-`increase_contrast` (contrast survival ≤40%) · `enlarge_modules`
-(resolution survival ≤40%) · `reduce_art_texture` (dies at mildest blur) ·
-`raise_error_correction{current}` (the score before the margin cap &lt;70
-**or** a published UEC grade D/F, when EC < H) ·
-`low_correction_margin{errors,capacity}` (the published UEC margin exactly 0:
-the worst block's errors spent all its parity or, with `rescue` among the
-engines, reached the distrust marker above; never for an
-errors-only decode at the acceptance limit of v1, v2-L or v3-L. Consumers
-should treat the decoded content as unverified). Score hints come only
-with a completed judgment.
+loop. Each names a cause measured on the picture. None is deduced from a stress
+axis: a cell says that a symbol fails, not why.
+
+- `fix_finder_pattern{corner}`: a finder reads broken, on squares large enough
+  to be sampled.
+- `restore_quiet_zone`: the border of 2 modules is not clean, and an uneven
+  light does not explain it.
+- `increase_contrast`: fewer than 80 grey levels lie between the two tones.
+- `enlarge_modules`: the squares, or the narrowest bars, are under 2.75 pixels
+  of the picture.
+- `reduce_art_texture`: what covers the squares leaves a published UEC margin
+  graded D or F, or marks 30 % of them or more: a logo, an image, a texture.
+- `raise_error_correction{current}`: the same thin margin, when EC < H.
+- `low_correction_margin{errors,capacity}`: the published UEC margin is exactly
+  0. The worst block's errors spent all its parity or, with `rescue` among the
+  engines, reached the distrust marker above; never for an errors-only decode
+  at the acceptance limit of v1, v2-L or v3-L. Consumers should treat the
+  decoded content as unverified.
+
+A weak score without a hint means that none of these causes was found, often
+because a small code lies in a large picture. Score hints come only with a
+completed judgment. The rules and their thresholds are in
+[`spec/06-hints.md`](../spec/06-hints.md).
 
 The margin is a distrust signal, not proof of a miscorrection. For zxing
 `qrcode-2/13.png`, two external decoder families confirm "photography";

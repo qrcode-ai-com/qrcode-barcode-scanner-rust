@@ -25,6 +25,7 @@
 
 pub(crate) mod iso15415;
 pub(crate) mod margin;
+pub(crate) mod shown;
 pub(crate) mod structural;
 pub(crate) mod uec;
 pub(crate) mod warp;
@@ -999,12 +1000,23 @@ fn run_axes(
     Ok(Some(axes))
 }
 
+/// What the picture shows of the judged symbol, for the hints alone.
+#[derive(Debug, Clone, Copy, Default)]
+struct Seen {
+    shown: shown::Shown,
+    /// Two modules of ground lie on every side: the structural check, which
+    /// compares the border with the whole symbol, took a shadow for a mark.
+    clear_around: bool,
+}
+
 /// Weighted composite + structural caps + the margin cap + the hint list.
 ///
 /// `uec` is the MEASURED margin: it caps the value whether or not its
 /// section ships, so skipping the check can never move `value`.
-/// `publish_uec` gates only what the wire shows — `score.uec` and the two
-/// hints it drives.
+/// `publish_uec` gates only what the wire shows — `score.uec` and the hints
+/// it drives. `seen` is what the picture shows of the symbol: the hints name
+/// a cause measured there, and no axis drives one — a cell says that a symbol
+/// fails, never why.
 fn compose(
     axes: Vec<AxisScore>,
     structural: Option<crate::report::StructuralReport>,
@@ -1012,6 +1024,7 @@ fn compose(
     publish_uec: bool,
     iso15415: Option<crate::report::Iso15415Report>,
     detection: &MergedDetection,
+    seen: Seen,
 ) -> (Score, Vec<Hint>) {
     // Renormalize over the axes that RAN: with the full six this divides by
     // 100 (Σ contract weights — byte-identical to the fixed divisor it
@@ -1044,21 +1057,21 @@ fn compose(
             && integrity < FINDER_INTEGRITY_FLOOR
         {
             value = value.min(FINDER_DAMAGE_CAP);
-            #[expect(clippy::cast_possible_truncation, reason = "corner in 0..3")]
-            hints.push(Hint::FixFinderPattern {
-                corner: corner as u8,
-            });
+            // a corner of squares too small to be sampled reads broken too
+            if !seen.shown.is_small() {
+                #[expect(clippy::cast_possible_truncation, reason = "corner in 0..3")]
+                hints.push(Hint::FixFinderPattern {
+                    corner: corner as u8,
+                });
+            }
         }
         if !s.quiet_zone_ok {
             value = value.min(QUIET_ZONE_CAP);
-            hints.push(Hint::RestoreQuietZone);
+            if !seen.clear_around {
+                hints.push(Hint::RestoreQuietZone);
+            }
         }
     }
-    // The raise-EC `value < 70` gate reads the composite BEFORE the margin
-    // cap: a cap-driven drop is the margin's own verdict, and margin-driven
-    // hints speak only through the published section (published, the
-    // thin-margin path covers every cap below 70 — such a margin is grade F).
-    let pre_margin_cap = value;
     // A melting RS margin caps the composite on a continuous slope (see the
     // UEC_HEALTHY_MARGIN doc) — the report's `uec` field carries the why.
     if let Some(u) = &uec {
@@ -1066,42 +1079,28 @@ fn compose(
     }
     let uec = uec.filter(|_| publish_uec);
 
-    // ---- axis-derived hints (stable order) ----
-    let fraction = |axis: StressAxis| -> Option<(u8, u8)> {
-        axes.iter()
-            .find(|a| a.axis == axis)
-            .map(|a| (a.passed, a.total))
-    };
-    if let Some((p, t)) = fraction(StressAxis::Contrast)
-        && t > 0
-        && u32::from(p) * 100 / u32::from(t) <= 40
-    {
+    // ---- what the picture shows (stable order) ----
+    if seen.shown.is_pale() {
         hints.push(Hint::IncreaseContrast);
     }
-    if let Some((p, t)) = fraction(StressAxis::Resolution)
-        && t > 0
-        && u32::from(p) * 100 / u32::from(t) <= 40
-    {
+    if seen.shown.is_small() {
         hints.push(Hint::EnlargeModules);
     }
-    if let Some((p, t)) = fraction(StressAxis::Blur)
-        && t > 0
-        && p == 0
-    {
-        // dies at the mildest blur — art texture is eating the margin
+    // The correction is largely spent on a symbol whose squares are large and
+    // whose tones are apart: on what is drawn, or lies, over its squares.
+    let is_covered = seen.shown.is_plain()
+        && uec.is_some_and(|u| {
+            matches!(
+                u.grade,
+                crate::report::UecGrade::D | crate::report::UecGrade::F
+            )
+        });
+    if is_covered || seen.shown.is_textured() {
         hints.push(Hint::ReduceArtTexture);
     }
-    // UEC drives the EC hint with priority: a thin real margin is the
-    // strongest possible "raise EC" signal even when stress survival is OK.
-    let thin_margin = uec.is_some_and(|u| {
-        matches!(
-            u.grade,
-            crate::report::UecGrade::D | crate::report::UecGrade::F
-        )
-    });
     if let Some(current) = detection.ec
         && current < EcLevel::H
-        && (pre_margin_cap < 70 || thin_margin)
+        && is_covered
     {
         hints.push(Hint::RaiseErrorCorrection { current });
     }
@@ -1223,7 +1222,7 @@ pub(crate) fn judge(
     };
     // The UEC replay runs whenever the bitstream exists: its margin caps the
     // composite, and skipping a check never moves a published verdict. A
-    // skipped `uec` withholds only what it shows — `score.uec`, the two hints
+    // skipped `uec` withholds only what it shows — `score.uec`, the hints
     // it drives (compose) and the ISO block's unused_error_correction
     // parameter, whose grade still counts in the ISO `overall` (the minimum
     // over every MEASURED parameter). A skipped ISO block never runs. The
@@ -1268,7 +1267,21 @@ pub(crate) fn judge(
             _ => None,
         }
     };
-    let (score, hints) = compose(axes, structural, uec_report, publish_uec, iso, detection);
+    let seen = Seen {
+        shown: shown::measure(luma, detection),
+        // asked only where the structural check found the border dirty
+        clear_around: structural.as_ref().is_some_and(|s| !s.quiet_zone_ok)
+            && shown::is_clear_around(luma, detection),
+    };
+    let (score, hints) = compose(
+        axes,
+        structural,
+        uec_report,
+        publish_uec,
+        iso,
+        detection,
+        seen,
+    );
     Ok(Judgment::Complete(score, hints))
 }
 
@@ -1363,7 +1376,47 @@ mod tests {
         iso15415: Option<crate::report::Iso15415Report>,
         detection: &MergedDetection,
     ) -> (Score, Vec<Hint>) {
-        compose(axes, structural, uec, true, iso15415, detection)
+        let seen = Seen::default();
+        compose(axes, structural, uec, true, iso15415, detection, seen)
+    }
+
+    /// What the picture shows of a symbol of `unit` pixels a square, with
+    /// `gap` grey levels between its tones and a `textured` share of squares.
+    fn seen(unit: f32, gap: f32, textured: f32) -> Seen {
+        Seen {
+            shown: shown::Shown {
+                unit: Some(unit),
+                gap: Some(gap),
+                textured: Some(textured),
+            },
+            clear_around: false,
+        }
+    }
+
+    /// The hints of a symbol that passes every cell, seen as `seen`.
+    fn hints_of(
+        structural: Option<crate::report::StructuralReport>,
+        margin: Option<f32>,
+        ec: EcLevel,
+        seen: Seen,
+    ) -> Vec<Hint> {
+        let uec = margin.map(|margin| crate::report::UecReport {
+            margin,
+            grade: crate::report::UecGrade::from_margin(margin),
+            worst_block_errors: 9,
+            worst_block_capacity: 11,
+        });
+        let detection = detection_with(Some(ec));
+        compose(
+            axes_with(&[]),
+            structural,
+            uec,
+            true,
+            None,
+            &detection,
+            seen,
+        )
+        .1
     }
 
     fn axes_with(overrides: &[(StressAxis, u8, u8)]) -> Vec<AxisScore> {
@@ -1404,10 +1457,9 @@ mod tests {
         assert_eq!(score.value, 95);
 
         // blur 0/5: (18·0 + 82·100)/100 = 82
-        let (score, hints) =
+        let (score, _) =
             compose_published(axes_with(&[(StressAxis::Blur, 0, 5)]), None, None, None, &d);
         assert_eq!(score.value, 82);
-        assert!(hints.contains(&Hint::ReduceArtTexture), "{hints:?}");
 
         // rotation 2/5: (10·40 + 90·100)/100 = 94
         let (score, _) = compose_published(
@@ -1471,148 +1523,105 @@ mod tests {
         assert!(hints.contains(&Hint::RestoreQuietZone));
     }
 
+    /// No axis drives a hint: a symbol that fails every cell gets none until
+    /// the picture shows why.
     #[test]
-    fn hint_thresholds_fire_exactly_at_the_published_boundaries() {
-        let d = detection_with(Some(EcLevel::H));
-
-        // contrast survival 40% fires, 60% does not
-        let (_, hints) = compose_published(
-            axes_with(&[(StressAxis::Contrast, 2, 5)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert!(hints.contains(&Hint::IncreaseContrast), "{hints:?}");
-        let (_, hints) = compose_published(
-            axes_with(&[(StressAxis::Contrast, 3, 5)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert!(!hints.contains(&Hint::IncreaseContrast), "{hints:?}");
-
-        // resolution likewise → EnlargeModules
-        let (_, hints) = compose_published(
-            axes_with(&[(StressAxis::Resolution, 2, 5)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert!(hints.contains(&Hint::EnlargeModules), "{hints:?}");
-        let (_, hints) = compose_published(
-            axes_with(&[(StressAxis::Resolution, 3, 5)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert!(!hints.contains(&Hint::EnlargeModules), "{hints:?}");
-
-        // blur partial survival (1/5) is NOT the texture hint (only 0/5 is)
-        let (_, hints) =
-            compose_published(axes_with(&[(StressAxis::Blur, 1, 5)]), None, None, None, &d);
-        assert!(!hints.contains(&Hint::ReduceArtTexture), "{hints:?}");
+    fn a_failed_axis_alone_says_no_cause() {
+        let every = WEIGHTS.map(|(axis, _)| (axis, 0, 5));
+        for ec in [EcLevel::L, EcLevel::H] {
+            let d = detection_with(Some(ec));
+            let (score, hints) = compose_published(axes_with(&every), None, None, None, &d);
+            assert_eq!((score.value, hints), (0, Vec::new()), "nothing measured");
+            let plain = seen(12.0, 200.0, 0.0);
+            let (score, hints) = compose(axes_with(&every), None, None, true, None, &d, plain);
+            assert_eq!((score.value, hints), (0, Vec::new()), "nothing wrong shown");
+        }
     }
 
+    /// One cause at a time: small squares hide the tones, close tones hide
+    /// what is drawn over the squares.
     #[test]
-    fn raise_ec_hint_value_and_uec_paths() {
-        use crate::report::{UecGrade, UecReport};
-        let d = detection_with(Some(EcLevel::Q));
-
-        // value 94 (rotation 2/5) + EC<H + healthy margin → no hint
-        let (_, hints) = compose_published(
-            axes_with(&[(StressAxis::Rotation, 2, 5)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert!(
-            !hints
-                .iter()
-                .any(|h| matches!(h, Hint::RaiseErrorCorrection { .. })),
-            "{hints:?}"
-        );
-
-        // value < 70 → fires (blur 0/5 + perspective 0/5: 82-20=62)
-        let (score, hints) = compose_published(
-            axes_with(&[(StressAxis::Blur, 0, 5), (StressAxis::Perspective, 0, 5)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert!(score.value < 70, "{}", score.value);
-        assert!(
-            hints.iter().any(|h| matches!(
-                h,
-                Hint::RaiseErrorCorrection {
-                    current: EcLevel::Q
-                }
-            )),
-            "{hints:?}"
-        );
-
-        // thin UEC margin (grade D) fires even when every axis passes — and
-        // since the margin cap (2026-08-06) the value SAYS the melt too
-        // (0.30/0.5 × 60 + 40 = 76, no longer a flat 100 over a thin budget)
-        let thin = UecReport {
-            margin: 0.30,
-            grade: UecGrade::D,
-            worst_block_errors: 6,
-            worst_block_capacity: 18,
+    fn the_size_comes_before_the_tones_and_the_tones_before_the_drawing() {
+        let of = |unit, gap, textured, margin| {
+            hints_of(None, Some(margin), EcLevel::M, seen(unit, gap, textured))
         };
-        let (score, hints) = compose_published(axes_with(&[]), None, Some(thin), None, &d);
-        assert_eq!(score.value, 76);
-        assert!(
-            hints
-                .iter()
-                .any(|h| matches!(h, Hint::RaiseErrorCorrection { .. })),
-            "{hints:?}"
-        );
-
-        // margin exactly ZERO → miscorrection-risk hint, with the block stats
-        let limit = UecReport {
-            margin: 0.0,
-            grade: UecGrade::F,
-            worst_block_errors: 12,
-            worst_block_capacity: 24,
+        let raise = Hint::RaiseErrorCorrection {
+            current: EcLevel::M,
         };
-        let (_, hints) = compose_published(axes_with(&[]), None, Some(limit), None, &d);
-        assert!(
-            hints.contains(&Hint::LowCorrectionMargin {
-                errors: 12,
-                capacity: 24
-            }),
-            "{hints:?}"
+        assert_eq!(of(2.74, 20.0, 1.0, 0.1), [Hint::EnlargeModules]);
+        assert_eq!(of(2.75, 79.0, 1.0, 0.1), [Hint::IncreaseContrast]);
+        assert_eq!(
+            of(2.75, 80.0, 0.0, 0.1),
+            [Hint::ReduceArtTexture, raise.clone()]
         );
-        // thin-but-nonzero margin does NOT fire the miscorrection hint
-        let (_, hints) = compose_published(axes_with(&[]), None, Some(thin), None, &d);
-        assert!(
-            !hints
-                .iter()
-                .any(|h| matches!(h, Hint::LowCorrectionMargin { .. })),
-            "{hints:?}"
-        );
+        assert_eq!(of(2.75, 80.0, 0.0, 1.0), []);
+    }
 
-        // EC already H → never fires
-        let dh = detection_with(Some(EcLevel::H));
-        let (_, hints) = compose_published(
-            axes_with(&[(StressAxis::Blur, 0, 5)]),
-            None,
-            Some(thin),
-            None,
-            &dh,
+    /// The correction margin blames what covers the squares when it is graded
+    /// `d` or `f`, at every level; a level below `h` can also be raised.
+    #[test]
+    fn a_thin_margin_blames_the_drawing_and_offers_a_level_when_one_is_left() {
+        let of = |margin, ec| hints_of(None, Some(margin), ec, seen(30.0, 180.0, 0.0));
+        for current in [EcLevel::L, EcLevel::M, EcLevel::Q] {
+            assert_eq!(
+                of(0.30, current),
+                [
+                    Hint::ReduceArtTexture,
+                    Hint::RaiseErrorCorrection { current }
+                ]
+            );
+            assert_eq!(of(0.37, current), [], "graded c");
+        }
+        assert_eq!(of(0.30, EcLevel::H), [Hint::ReduceArtTexture]);
+        assert_eq!(of(0.37, EcLevel::H), []);
+        // at zero the content itself is in doubt, whatever is drawn
+        let limit = Hint::LowCorrectionMargin {
+            errors: 9,
+            capacity: 11,
+        };
+        assert_eq!(of(0.0, EcLevel::H), [Hint::ReduceArtTexture, limit.clone()]);
+        let unmeasured = hints_of(None, Some(0.0), EcLevel::L, Seen::default());
+        assert_eq!(unmeasured, [limit], "no size, no tones: no cause");
+    }
+
+    /// The squares that carry a drawing speak with a whole margin too, and do
+    /// not ask for a higher level.
+    #[test]
+    fn the_texture_hint_fires_at_its_share_of_squares() {
+        let of = |share| hints_of(None, Some(1.0), EcLevel::L, seen(30.0, 180.0, share));
+        assert_eq!(of(0.3), [Hint::ReduceArtTexture]);
+        assert_eq!(of(0.29), []);
+    }
+
+    /// The caps stay where the structural check puts them. Their hints speak
+    /// only when the picture does not explain the finding otherwise.
+    #[test]
+    fn a_structural_hint_waits_for_squares_that_can_be_read() {
+        use crate::report::StructuralReport;
+        let d = detection_with(Some(EcLevel::H));
+        let of = |finder: f32, quiet_zone_ok, seen| {
+            let structural = StructuralReport {
+                finder_integrity: [1.0, finder, 1.0],
+                quiet_zone_ok,
+            };
+            let (score, hints) =
+                compose(axes_with(&[]), Some(structural), None, true, None, &d, seen);
+            (score.value, hints)
+        };
+        let corner = Hint::FixFinderPattern { corner: 1 };
+        assert_eq!(
+            of(0.49, true, seen(2.75, 200.0, 0.0)),
+            (40, vec![corner.clone()])
         );
-        assert!(
-            !hints
-                .iter()
-                .any(|h| matches!(h, Hint::RaiseErrorCorrection { .. })),
-            "{hints:?}"
+        assert_eq!(of(0.49, true, Seen::default()), (40, vec![corner]));
+        assert_eq!(
+            of(0.49, true, seen(1.0, 200.0, 0.0)),
+            (40, vec![Hint::EnlargeModules])
         );
+        let mut shaded = seen(8.0, 200.0, 0.0);
+        assert_eq!(of(1.0, false, shaded), (60, vec![Hint::RestoreQuietZone]));
+        shaded.clear_around = true;
+        assert_eq!(of(1.0, false, shaded), (60, vec![]));
     }
 
     /// The occlusion cliff (door-admin probe 2026-08-05): a center logo eats
@@ -1682,9 +1691,9 @@ mod tests {
     }
 
     /// An axis can legitimately carry `total == 0` (`ScoreDepth::Off`, an empty
-    /// ramp). Every `score.total > 0` guard protects a division BY that total,
-    /// so a `>`→`>=` swap divides by zero. Under each mutant the matching
-    /// compose below panics; under the real guard it yields the exact value.
+    /// ramp). The `score.total > 0` guard protects a division BY that total, so
+    /// a `>`→`>=` swap divides by zero. Under the mutant each compose below
+    /// panics; under the real guard it yields the exact value.
     #[test]
     fn zero_total_axes_are_skipped_not_divided() {
         let d = detection_with(Some(EcLevel::H));
@@ -1699,59 +1708,12 @@ mod tests {
         );
         assert_eq!(score.value, 78);
 
-        // contrast-hint guard (:322) — contrast skipped ⇒ (100−15) = 85, no hint
-        let (score, hints) = compose_published(
-            axes_with(&[(StressAxis::Contrast, 0, 0)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert_eq!(score.value, 85);
-        assert!(!hints.contains(&Hint::IncreaseContrast), "{hints:?}");
-
-        // resolution-hint guard (:328) — a 0/0 axis is not "≤40% survival"
-        let (_, hints) = compose_published(
-            axes_with(&[(StressAxis::Resolution, 0, 0)]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert!(!hints.contains(&Hint::EnlargeModules), "{hints:?}");
-
-        // blur-hint guard (:334) — total==0 must NOT read as "dies at the
-        // mildest blur" (that guard is `t > 0`, then `p == 0`)
-        let (score, hints) =
-            compose_published(axes_with(&[(StressAxis::Blur, 0, 0)]), None, None, None, &d);
-        assert_eq!(score.value, 82);
-        assert!(!hints.contains(&Hint::ReduceArtTexture), "{hints:?}");
-    }
-
-    /// `value < 70` (strict) is the raise-EC gate — the companion test pins the
-    /// FIRES side at value 62; this pins the boundary: value EXACTLY 70 with
-    /// EC<H and a healthy margin must NOT fire (:350 `<`→`<=`). Perspective 0/5
-    /// + Rotation 0/5 drop 20+10 weight ⇒ weighted 7000 ⇒ value 70.
-    #[test]
-    fn raise_ec_hint_uses_strict_less_than_at_the_value_boundary() {
-        let d = detection_with(Some(EcLevel::Q));
-        let (score, hints) = compose_published(
-            axes_with(&[
-                (StressAxis::Perspective, 0, 5),
-                (StressAxis::Rotation, 0, 5),
-            ]),
-            None,
-            None,
-            None,
-            &d,
-        );
-        assert_eq!(score.value, 70);
-        assert!(
-            !hints
-                .iter()
-                .any(|h| matches!(h, Hint::RaiseErrorCorrection { .. })),
-            "value==70 is NOT below the strict-< 70 threshold: {hints:?}"
-        );
+        // contrast skipped ⇒ (100−15) = 85, blur skipped ⇒ (100−18) = 82
+        for (axis, value) in [(StressAxis::Contrast, 85), (StressAxis::Blur, 82)] {
+            let (score, hints) =
+                compose_published(axes_with(&[(axis, 0, 0)]), None, None, None, &d);
+            assert_eq!((score.value, hints), (value, Vec::new()), "{axis:?}");
+        }
     }
 
     /// The content of a plain byte-mode symbol of the `qrcode` encoder: its
@@ -2112,8 +2074,7 @@ mod tests {
 
     /// Integration skip: skipped axes never run (their cells are never
     /// built), the report self-describes (axes[] omits them), the composite
-    /// renormalizes over the run weights, and axis-derived hints from
-    /// skipped axes structurally cannot fire. The builder case: a generated
+    /// renormalizes over the run weights. The builder case: a generated
     /// preview has no capture angle — perspective + rotation are noise there.
     #[test]
     fn skipped_axes_never_run_and_the_composite_renormalizes() {
@@ -2366,7 +2327,7 @@ mod tests {
 
     /// Skip invariance on the case the margin-1.0 sibling cannot see: a
     /// thin margin, where the UEC cap is ACTIVE. Skipping the `uec` section
-    /// withholds the why (section + the two hints it drives) — never the
+    /// withholds the why (section + the hints it drives) — never the
     /// verdict: value, grade, `weights_run` and axes are identical.
     #[test]
     fn skipping_uec_never_moves_a_thin_margin_composite() {
@@ -3310,13 +3271,14 @@ mod tests {
     }
 
     /// The margin cap reads the MEASURED margin, published or not: the skip
-    /// seam withholds the section and its two hints — never the cap, so
+    /// seam withholds the section and the hints it drives — never the cap, so
     /// `score_skip_checks` cannot move the value. The published pins
     /// (0.30 → 76 · 0.25 → 70 · 0.0 → 40) hold withheld too.
     #[test]
     fn uec_cap_reads_the_measured_margin_published_or_not() {
         use crate::report::{UecGrade, UecReport};
         let d = detection_with(Some(EcLevel::Q));
+        let plain = seen(30.0, 180.0, 0.0);
         let at = |margin: f32| UecReport {
             margin,
             grade: UecGrade::from_margin(margin),
@@ -3324,9 +3286,24 @@ mod tests {
             worst_block_capacity: 24,
         };
         for margin in [1.0, 0.5, 0.45, 0.37, 0.30, 0.25, 0.2458, 0.10, 0.0] {
-            let (shown, _) = compose(axes_with(&[]), None, Some(at(margin)), true, None, &d);
-            let (withheld, hints) =
-                compose(axes_with(&[]), None, Some(at(margin)), false, None, &d);
+            let (shown, _) = compose(
+                axes_with(&[]),
+                None,
+                Some(at(margin)),
+                true,
+                None,
+                &d,
+                plain,
+            );
+            let (withheld, hints) = compose(
+                axes_with(&[]),
+                None,
+                Some(at(margin)),
+                false,
+                None,
+                &d,
+                plain,
+            );
             assert_eq!(
                 (withheld.value, withheld.grade, withheld.weights_run),
                 (shown.value, shown.grade, shown.weights_run),
@@ -3334,51 +3311,58 @@ mod tests {
             );
             assert_eq!(withheld.value, uec_margin_cap(margin), "margin {margin}");
             assert!(shown.uec.is_some() && withheld.uec.is_none());
-            assert!(
-                !hints.iter().any(|h| matches!(
-                    h,
-                    Hint::RaiseErrorCorrection { .. } | Hint::LowCorrectionMargin { .. }
-                )),
-                "a withheld margin drives no hint (margin {margin}): {hints:?}"
-            );
+            assert_eq!(hints, [], "a withheld margin ({margin}) drives no hint");
         }
         let value = |margin: f32| {
-            compose(axes_with(&[]), None, Some(at(margin)), false, None, &d)
-                .0
-                .value
+            compose(
+                axes_with(&[]),
+                None,
+                Some(at(margin)),
+                false,
+                None,
+                &d,
+                plain,
+            )
+            .0
+            .value
         };
         assert_eq!((value(0.30), value(0.25), value(0.0)), (76, 70, 40));
-        // published at the RS limit, both margin hints speak
-        let (_, hints) = compose(axes_with(&[]), None, Some(at(0.0)), true, None, &d);
-        assert!(
-            hints.contains(&Hint::LowCorrectionMargin {
-                errors: 12,
-                capacity: 24
-            }) && hints.contains(&Hint::RaiseErrorCorrection {
-                current: EcLevel::Q
-            }),
-            "{hints:?}"
+        // published at the RS limit, the three hints of the margin speak
+        let (_, hints) = compose(axes_with(&[]), None, Some(at(0.0)), true, None, &d, plain);
+        assert_eq!(
+            hints,
+            [
+                Hint::ReduceArtTexture,
+                Hint::RaiseErrorCorrection {
+                    current: EcLevel::Q
+                },
+                Hint::LowCorrectionMargin {
+                    errors: 12,
+                    capacity: 24
+                }
+            ]
         );
         // no measurement → no cap, published or not
         for publish in [true, false] {
-            let (score, _) = compose(axes_with(&[]), None, None, publish, None, &d);
+            let (score, _) = compose(axes_with(&[]), None, None, publish, None, &d, plain);
             assert_eq!(score.value, 100);
         }
     }
 
-    /// Band edges of the cap and the raise-EC gate, for EC Q (the hint can
-    /// fire) and EC H (it never can): margin 0.25 caps at exactly 70 (good),
-    /// 0.2458 at 69 (acceptable). The `value < 70` gate reads the composite
-    /// BEFORE the cap — a withheld margin's 69 drives no hint, while the
-    /// published grade (D at 0.25 · F at 0.2458) does.
+    /// Band edges of the cap, for EC Q (a level is left to raise) and EC H
+    /// (none is): margin 0.25 caps at exactly 70 (good), 0.2458 at 69
+    /// (acceptable). The raise-EC hint reads the published grade (D at 0.25 ·
+    /// F at 0.2458) and nothing of the value: a withheld margin's 69 drives no
+    /// hint, and neither does a value the axes sank.
     #[test]
-    fn uec_cap_band_edges_and_the_pre_cap_gate() {
+    fn uec_cap_band_edges_and_the_hint_that_reads_the_grade() {
         use crate::report::{UecGrade, UecReport};
         let raised = |hints: &[Hint]| {
             hints
                 .iter()
                 .any(|h| matches!(h, Hint::RaiseErrorCorrection { .. }))
         };
+        let plain = seen(30.0, 180.0, 0.0);
         let at = |margin: f32| UecReport {
             margin,
             grade: UecGrade::from_margin(margin),
@@ -3393,8 +3377,15 @@ mod tests {
             ] {
                 assert_eq!(at(margin).grade, band);
                 for publish in [true, false] {
-                    let (score, hints) =
-                        compose(axes_with(&[]), None, Some(at(margin)), publish, None, &d);
+                    let (score, hints) = compose(
+                        axes_with(&[]),
+                        None,
+                        Some(at(margin)),
+                        publish,
+                        None,
+                        &d,
+                        plain,
+                    );
                     let case = format!("{ec:?} margin {margin} publish {publish}");
                     assert_eq!((score.value, score.grade), (cap, grade), "{case}");
                     assert_eq!(
@@ -3405,22 +3396,21 @@ mod tests {
                 }
             }
         }
-        // strict on the PRE-cap value: perspective + rotation 0/5 put the
-        // composite at exactly 70 — the withheld 0.2458 margin caps it to 69,
-        // which is no reason to raise EC on its own
         let d = detection_with(Some(EcLevel::Q));
-        let edge = axes_with(&[
-            (StressAxis::Perspective, 0, 5),
-            (StressAxis::Rotation, 0, 5),
-        ]);
-        let (score, hints) = compose(edge, None, Some(at(0.2458)), false, None, &d);
-        assert_eq!(score.value, 69);
-        assert!(!raised(&hints), "{hints:?}");
-        // a pre-cap value below 70 still fires with the margin withheld
         let sunk = axes_with(&[(StressAxis::Blur, 0, 5), (StressAxis::Perspective, 0, 5)]);
-        let (score, hints) = compose(sunk, None, Some(at(0.2458)), false, None, &d);
-        assert_eq!(score.value, 62);
-        assert!(raised(&hints), "{hints:?}");
+        for margin in [0.2458, 1.0] {
+            let publish = margin > 0.5;
+            let (score, hints) = compose(
+                sunk.clone(),
+                None,
+                Some(at(margin)),
+                publish,
+                None,
+                &d,
+                plain,
+            );
+            assert_eq!((score.value, hints), (62, Vec::new()), "margin {margin}");
+        }
     }
 
     /// Dev diagnostic — `cargo nextest run -p qrcode-barcode-scanner --run-ignored

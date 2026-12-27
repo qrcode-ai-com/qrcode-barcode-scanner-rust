@@ -158,14 +158,17 @@ generate(params) → scan(full) →
   │    restore_quiet_zone        → add border margin
   │    increase_contrast         → darken modules / lighten bg
   │    enlarge_modules           → shorter content or bigger render
-  │    reduce_art_texture        → lower texture strength over data
+  │    reduce_art_texture        → smaller logo, lighter image or texture
   │    raise_error_correction    → bump EC level (l→m→q→h)
   │    low_correction_margin     → TREAT AS FAILURE (miscorrection risk)
   └─ primary QR score ≥ threshold & hints ∅ → evaluate the application's quality gate
 ```
 
 The hints were designed to be actionable **without image analysis** — an
-agent can drive generation parameters from the report alone.
+agent can drive generation parameters from the report alone. Each names a cause
+measured on the picture. A low score without a hint means that none was found:
+a small code in a large picture, for example. Scan it cropped before you change
+its design.
 
 ## Example QR quality gates
 

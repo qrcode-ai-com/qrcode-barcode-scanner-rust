@@ -78,10 +78,10 @@ A host may exclude axes from scoring (`ScanConfig.score_skip_axes` · wasm
 `score_skip_axes`, wire names): skipped axes never run — their stress cells
 are never built — and the composite **renormalizes over the weights of the
 axes that ran** (with all six, the divisor is the same 100 as ever). The
-report self-describes: `score.axes` carries only the axes that ran, and
-axis-derived hints from skipped axes structurally cannot fire. Skipping ALL
-axes yields no `score` at all — an axis-less value would be fiction. The
-canonical case: a generated preview has no capture geometry, so builder
+report self-describes: `score.axes` carries only the axes that ran. No hint
+reads an axis (06-hints.md), so skipping some leaves the hints as they are.
+Skipping ALL axes yields no `score` at all — an axis-less value would be
+fiction. The canonical case: a generated preview has no capture geometry, so builder
 integrations skip `perspective` + `rotation`; photo-input surfaces keep the
 full six.
 
@@ -96,10 +96,9 @@ surgery: `score.value`, `score.grade` and the ISO `overall` **never move**.
 - `uec`: the margin is still MEASURED — it caps the value whether or not
   the section is published (§ Caps). Withheld are `score.uec`, the ISO
   `unused_error_correction` parameter (reported `null`, never faked; its
-  grade still counts in the ISO `overall`) and the two margin-driven hints:
-  `low_correction_margin` and the UEC path of `raise_error_correction`.
-  That hint's `value < 70` gate reads the composite BEFORE the margin cap,
-  so a skipped margin never raises it either.
+  grade still counts in the ISO `overall`) and what the margin drives in the
+  hints: `low_correction_margin`, `raise_error_correction` and the margin
+  path of `reduce_art_texture`.
 - `iso15415`: the parameter sweep never runs.
 - `alpha_envelope`: the background sweep never runs and the
   `alpha_background_dependent` hint cannot fire (the flatten itself is
@@ -145,8 +144,8 @@ progress.
 
 | Condition | Cap |
 |---|---|
-| any finder integrity < 0.5 | value ≤ **40** + `fix_finder_pattern` hint |
-| quiet zone violated | value ≤ **60** + `restore_quiet_zone` hint |
+| any finder integrity < 0.5 | value ≤ **40** (hint `fix_finder_pattern`) |
+| quiet zone violated | value ≤ **60** (hint `restore_quiet_zone`) |
 | measured UEC margin `m` < 0.5 | value ≤ **round(40 + 120·m)** — continuous: 0.5 → 100 · 0.25 → 70 · 0.0 → 40 |
 
 The margin cap reads the measured margin (§ Synthetic UEC), published or

@@ -178,12 +178,6 @@
   },
   "hints": [
     {
-      "hint": "increase_contrast"
-    },
-    {
-      "hint": "enlarge_modules"
-    },
-    {
       "hint": "reduce_art_texture"
     },
     {

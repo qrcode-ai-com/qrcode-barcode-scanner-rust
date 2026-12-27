@@ -893,6 +893,42 @@ mod tests {
 
     use super::{ImageInput, Limits, ScanConfig, ScanProfile, Scanner};
 
+    /// A plate the design reads over, the one its content contrasts with when
+    /// both do, and none when neither does.
+    #[test]
+    fn a_plate_is_named_among_the_grounds_that_read() {
+        use super::report::{AlphaEnvelope, AlphaPlacement, AlphaProbe, PlateColor};
+        let (white, black) = (Some(PlateColor::White), Some(PlateColor::Black));
+        for (over_white, over_black, [dark, middle, light]) in [
+            (true, true, [white, black, black]),
+            (true, false, [white, white, white]),
+            (false, true, [black, black, black]),
+            (false, false, [None, None, None]),
+        ] {
+            let probe = |background_luma, decoded| AlphaProbe {
+                background_luma,
+                decoded,
+            };
+            let envelope = AlphaEnvelope {
+                probes: vec![
+                    probe(0, over_black),
+                    probe(128, true),
+                    probe(255, over_white),
+                ],
+                safe_luma: Vec::new(),
+                placement: AlphaPlacement::Mixed,
+                palette: Vec::new(),
+            };
+            for (content_luma, wanted) in [(127, dark), (128, middle), (255, light)] {
+                assert_eq!(
+                    super::plate_color(&envelope, content_luma),
+                    wanted,
+                    "{over_white} {over_black} {content_luma}"
+                );
+            }
+        }
+    }
+
     fn clean_png() -> Vec<u8> {
         std::fs::read(concat!(
             env!("CARGO_MANIFEST_DIR"),

@@ -58,8 +58,8 @@ export interface ScanOptions {
   budgetMs?: number;
   /**
    * Stress axes excluded from scoring, engine-side: their cells never run,
-   * the composite renormalizes, `score.axes` omits them, their hints can't
-   * fire. Generated-preview hosts pass `["perspective", "rotation"]`;
+   * the composite renormalizes, `score.axes` omits them, and no hint
+   * reads them. Generated-preview hosts pass `["perspective", "rotation"]`;
    * photo surfaces omit this. Unknown names reject loudly.
    */
   scoreSkipAxes?: StressAxis[];

@@ -230,21 +230,7 @@
       "overall": "a"
     }
   },
-  "hints": [
-    {
-      "hint": "increase_contrast"
-    },
-    {
-      "hint": "enlarge_modules"
-    },
-    {
-      "hint": "reduce_art_texture"
-    },
-    {
-      "hint": "raise_error_correction",
-      "current": "m"
-    }
-  ],
+  "hints": [],
   "trace": {
     "stages": [
       {

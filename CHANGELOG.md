@@ -20,8 +20,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   place is dark or light by the tones that the code has beside it, so light
   that falls unevenly makes no mark, and `clear` is absent where a shadow may
   be what darkens the space.
-  They are numbers without a grade, and no detection, score, grade or hint
-  reads them. The key is absent for the other symbologies, a geometry that is
+  They are numbers without a grade, and no detection, score or grade reads
+  them. The key is absent for the other symbologies, a geometry that is
   not a `quad`, a transparent picture, and an outline on which the finders and
   the timing lines of the symbol are not found (spec/01 § Occurrences). The
   TypeScript, Python and Flutter types follow (`Occurrence.surface`).
@@ -59,8 +59,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     no text more than before;
   - `engines` names `qr_grid`. The `corners` are those of the whole code, the
     hidden one included, which can lie outside the picture;
-  - its score is low, often 0, and its hints can speak of contrast or size:
-    the stress tests ask what a reader that needs the three squares would read.
+  - its score is low, often 0: the stress tests ask what a reader that needs
+    the three squares would read.
     `fix_finder_pattern` comes when more than half of the modules of a square
     are wrong, which a sticker does not always do.
 - **The Flutter package works with Swift Package Manager on iOS.** Flutter 3.44 and
@@ -199,6 +199,30 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **A hint names what the picture shows, and no longer guesses it from the
+  score.** The hints came from the stress tests, which say that a code fails
+  and not why. A code with large squares in a large page was told to enlarge
+  them, and a code whose logo spends the correction at level H was told
+  nothing. The scanner now measures the squares, the two tones and what is
+  drawn over the code, on the picture as given. Every score, grade and axis
+  stays as it was. For a caller:
+  - `enlarge_modules` comes when a square, or the narrowest bar, is under 2.75
+    pixels of the picture, whatever the score;
+  - `increase_contrast` comes when fewer than 80 grey levels lie between the
+    two tones;
+  - `reduce_art_texture` comes when a logo, an image or a pattern leaves a
+    correction margin graded `d` or `f`, at every level, or when it marks 30 %
+    of the squares or more;
+  - `raise_error_correction` comes with that same margin only, no longer with
+    every score under 70;
+  - `restore_quiet_zone` is not given when the space beside the code is clear
+    and the light uneven, and `fix_finder_pattern` when the squares are too
+    small to be sampled. The score keeps its two caps;
+  - a weak score can come without a hint: none of these causes was found,
+    often because a small code lies in a large picture;
+  - a gate that asks for no hint at all refuses more codes than before: most
+    codes with a large logo now have one. The rules and how the three numbers
+    were chosen are in spec/06.
 - **`add_background_plate` names a colour the design was read over.** It could
   name white for white squares beside a dark drawing.
 - **MCP server: scans sent together wait their turn.** An agent that sent six

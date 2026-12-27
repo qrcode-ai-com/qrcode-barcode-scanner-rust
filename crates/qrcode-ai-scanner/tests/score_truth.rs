@@ -90,12 +90,20 @@ fn assert_honest(score: &Score) {
 /// value.)
 #[test]
 fn skip_checks_never_move_the_verdict() {
-    for (rel, margin, value) in [
-        ("artistic/github-orb-code39-regression.png", 6.0 / 22.0, 73),
+    // the rings of the first one mark four squares in ten, which the picture
+    // shows without the margin; the second one has its logo alone
+    for (rel, margin, value, marked) in [
+        (
+            "artistic/github-orb-code39-regression.png",
+            6.0 / 22.0,
+            73,
+            true,
+        ),
         (
             "artistic/builder-template-hearts-web-1024.png",
             6.0 / 22.0,
             73,
+            false,
         ),
     ] {
         let bytes = fixture(rel);
@@ -120,6 +128,7 @@ fn skip_checks_never_move_the_verdict() {
             score.value, value,
             "{rel}: the measured margin caps the value"
         );
+        assert_eq!(shown.hints, [Hint::ReduceArtTexture], "{rel}");
 
         for checks in [
             vec![ScoreCheck::Uec],
@@ -153,20 +162,13 @@ fn skip_checks_never_move_the_verdict() {
                     "{rel} {checks:?}: a skip never moves the ISO overall"
                 );
             }
-            // each one's axes alone compose ≥ 70, so the raise-EC hint here
-            // is the margin's own — it speaks only through the section
-            let expected: Vec<Hint> = shown
-                .hints
-                .iter()
-                .filter(|h| {
-                    !withheld
-                        || !matches!(
-                            h,
-                            Hint::RaiseErrorCorrection { .. } | Hint::LowCorrectionMargin { .. }
-                        )
-                })
-                .cloned()
-                .collect();
+            // the code is at level H: the margin tells of its drawing alone,
+            // and is silent without the section
+            let expected = if withheld && !marked {
+                vec![]
+            } else {
+                vec![Hint::ReduceArtTexture]
+            };
             assert_eq!(hidden.hints, expected, "{rel} {checks:?}");
         }
     }

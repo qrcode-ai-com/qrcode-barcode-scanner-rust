@@ -1054,7 +1054,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/score/mod.rs"
-line = 179
+line = 180
 column = 47
 mutation = "replace == with != in Pair::slot"
 category = "equivalent"

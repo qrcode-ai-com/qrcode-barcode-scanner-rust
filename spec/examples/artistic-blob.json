@@ -101,14 +101,7 @@
     "uec": null,
     "iso15415": null
   },
-  "hints": [
-    {
-      "hint": "increase_contrast"
-    },
-    {
-      "hint": "enlarge_modules"
-    }
-  ],
+  "hints": [],
   "trace": {
     "stages": [
       {
