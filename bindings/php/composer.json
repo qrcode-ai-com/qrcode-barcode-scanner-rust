@@ -9,6 +9,8 @@
         "scanner",
         "reader",
         "qrcode",
+        "qr-code-scanner",
+        "barcode-scanner",
         "qrcode-reader",
         "barcode-reader",
         "decode",

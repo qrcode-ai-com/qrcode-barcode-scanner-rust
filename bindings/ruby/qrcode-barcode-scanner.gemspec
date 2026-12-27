@@ -35,6 +35,7 @@ Gem::Specification.new do |spec|
     'homepage_uri' => 'https://qrcode-ai.com/en-US/qr-code-scanner/sdk',
     'documentation_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/bindings/ruby/README.md',
     'changelog_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md',
+    'wiki_uri' => 'https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner',
     'source_code_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust',
     'bug_tracker_uri' => 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues',
     'rubygems_mfa_required' => 'true'

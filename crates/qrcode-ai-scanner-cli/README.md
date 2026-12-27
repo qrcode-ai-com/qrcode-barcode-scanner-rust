@@ -347,6 +347,8 @@ Releases up to 0.10.1 were published as `qrcode-ai-scanner-cli`; both install `q
 reader code derived from rxing and the GS1 Barcode Syntax Dictionary are under Apache-2.0, and the QR
 code search derived from quirc is under ISC. The crate carries the three texts. The [licensing guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/LICENSING.md) lists each part.
 
+Questions and bugs go to [GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
+
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
 <!-- qrscan-source-license:v1 -->

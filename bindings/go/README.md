@@ -402,6 +402,13 @@ the license of its own version.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 
+## Links
+
+- [QR code scanner for Go, step by step](https://qrcode-ai.com/en-US/qr-code-scanner/sdk/go)
+- [Barcode scanner for Go, step by step](https://qrcode-ai.com/en-US/barcode-scanner/sdk/go)
+- [Install the qrscan command](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/install)
+- [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
+
 <!-- qrscan-source-license:v1 -->
 
 ## Source license

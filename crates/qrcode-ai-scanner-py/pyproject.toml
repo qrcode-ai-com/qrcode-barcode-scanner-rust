@@ -23,6 +23,7 @@ license = "MIT AND Apache-2.0 AND ISC"
 license-files = ["LICENSE", "LICENSE-APACHE-2.0", "NOTICE", "THIRD-PARTY.md"]
 keywords = [
   "qrcode", "qr code", "barcode", "scanner", "reader", "decoder",
+  "qr code scanner", "barcode scanner", "qr code reader", "barcode reader",
   "data matrix", "pdf417", "aztec", "ean", "upc", "code128", "gs1", "gs1 digital link",
   "opencv", "pillow",
 ]

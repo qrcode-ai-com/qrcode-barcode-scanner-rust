@@ -10,6 +10,7 @@ rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
 homepage = "https://qrcode-ai.com/en-US/qr-code-scanner/cli"
+documentation = "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/tutorials/command-line"
 authors.workspace = true
 
 [[bin]]
