@@ -153,7 +153,7 @@ class ReadmeActions(unittest.TestCase):
         """The first thing under a title is the description, never the Ask AI block, and a package page
         shows its installation and its first example before the block."""
         for path, text in builder.outputs().items():
-            if not path.endswith('.md'):
+            if not path.endswith('.md') or path.startswith('docs/readme/'):  # a translated front page has no such block
                 continue
             with self.subTest(path=path):
                 clean = strip_actions(text)
@@ -251,6 +251,24 @@ class ReadmeActions(unittest.TestCase):
                 source = f'{readme_films.RAW}{readme_films.POSTERS}{name}?v={mark}'
                 self.assertIn(f'<a href="{film}"><img src="{source}" width="640" alt="{words}"></a>' if path in builder.NOTEBOOKS
                               else f'[![{words}]({source})]({film})', block)
+
+    def test_the_front_page_leads_to_one_film_in_each_language(self):
+        """The poster has no words, so that it fits a page in any language, and it is as light as the others. Each
+        front page of builder.outputs() has the film once, and a second build changes nothing."""
+        _, film = readme_films.front_film()
+        front = readme_films.front_pages()
+        self.assertEqual(set(film['front_page']['sentences']), set(front.values()))
+        poster = (ROOT / readme_films.POSTERS / film['front_page']['poster']).read_bytes()
+        self.assertLessEqual(len(poster), 250_000)
+        frame = re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', poster, re.S)
+        self.assertEqual([int.from_bytes(side, 'big') for side in frame.groups()], [720, 1280])
+        self.assertTrue(readme_films.film_page('rust', 'pt-BR').startswith(readme_films.PUBLISHER + 'pt-br/videos/'))
+        self.assertEqual(readme_films.film_page('rust', 'xx'), readme_films.film_page('rust', 'en'), 'English for a language without the film')
+        for path, code in front.items():
+            with self.subTest(path=path):
+                text = (ROOT / path).read_text()
+                self.assertEqual(text.count(readme_films.front_block(code)), 1)
+                self.assertEqual(readme_films.with_front_film(text, code), text)
 
     def test_a_cdn_address_names_an_exact_version(self):
         """A CDN caches each file on its own: an address without a version can mix two releases."""

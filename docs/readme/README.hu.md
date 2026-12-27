@@ -60,6 +60,15 @@ Itt a `--plain` kódonként egy sort ír ki, a kód formátumával és szövegé
 
 Telepítés nélkül is kipróbálhatja: ez a [bemutatóoldal](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hu/) ugyanezzel a motorral, a böngészőben olvassa be a képeit.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/hu/videok/rust-qr-kod-vonalkod-beolvasasa-keprol/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Így működik az olvasó" width="640"></a>
+</p>
+
+**[Így működik az olvasó](https://qrcode-ai-com.github.io/hu/videok/rust-qr-kod-vonalkod-beolvasasa-keprol/)**<br>
+Ez a videó lassan bemegy egyetlen beolvasás belsejébe: a négyzetek, a sarkok, a betűk, és hogy mi történik, amikor cseresznyelé csöppen a kódra. Felirattal.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Példák képeken
 
 <table>

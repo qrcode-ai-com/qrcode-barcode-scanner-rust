@@ -60,6 +60,15 @@ Opcja `--plain` wypisuje tu po jednym wierszu dla każdego kodu, z jego formatem
 
 Chcesz spróbować bez instalowania? [Strona demonstracyjna](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/pl/) odczytuje Twoje obrazy w przeglądarce, tym samym silnikiem.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/pl/filmy/rust-odczyt-kodow-qr-kreskowych-obraz/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Zobacz skaner w działaniu" width="640"></a>
+</p>
+
+**[Zobacz skaner w działaniu](https://qrcode-ai-com.github.io/pl/filmy/rust-odczyt-kodow-qr-kreskowych-obraz/)**<br>
+Ten film powoli wchodzi do środka jednego skanu: kwadraciki, rogi, litery i to, co się dzieje, gdy na kod kapnie sok z wiśni. Z polskimi napisami.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Przykłady na obrazach
 
 <table>

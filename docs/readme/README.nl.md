@@ -60,6 +60,15 @@ Hier schrijft `--plain` één regel per code, met het formaat en de tekst. Zonde
 
 Liever eerst proberen zonder iets te installeren? Deze [demopagina](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/nl/) leest je afbeeldingen in de browser, met dezelfde engine.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/nl/videos/rust-qr-codes-barcodes-uit-afbeelding/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Bekijk de scanner in actie" width="640"></a>
+</p>
+
+**[Bekijk de scanner in actie](https://qrcode-ai-com.github.io/nl/videos/rust-qr-codes-barcodes-uit-afbeelding/)**<br>
+Deze film gaat langzaam één scan binnen: de vierkantjes, de hoeken, de letters, en wat er gebeurt als er kersensap op de code valt. Met ondertiteling.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Voorbeelden met afbeeldingen
 
 <table>

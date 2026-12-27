@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
-from readme_films import film_of
+from readme_films import film_of, front_pages, with_front_film
 from readme_languages import language_line
 from readme_prose import canonical_links
 from readme_actions import (DEFAULT_ASK, PROVIDERS, action_block, badge_svg, brand_logo, file_access, insert_actions,
@@ -121,9 +121,10 @@ def launches():
 
 def outputs():
     launch = launches()
-    result = {}
+    front = front_pages()
+    result = {path: with_front_film((ROOT / path).read_text(), code) for path, code in front.items()}
     for path in maintained_readmes():
-        text = (ROOT / path).read_text()
+        text = result.get(path) or (ROOT / path).read_text()
         config = launch.get(path)
         block = action_block(prompt_of(path, text), mcp_links(config) if config else (),
                              file_access(config['args'][2].rsplit('@', 1)[1]) if config else '', markdown_only=path in MARKDOWN_ONLY | TEXT_LINKS,

@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Ausprobieren geht auch ohne Installation: Diese [Demoseite](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/de/) liest deine Bilder im Browser, mit derselben Engine.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/de/videos/rust-qr-codes-barcodes-aus-bild-lesen/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Der Scanner in Aktion" width="640"></a>
+</p>
+
+**[Der Scanner in Aktion](https://qrcode-ai-com.github.io/de/videos/rust-qr-codes-barcodes-aus-bild-lesen/)**<br>
+Dieser Film geht langsam in einen einzigen Scan hinein: die Quadrate, die Ecken, die Buchstaben und was passiert, wenn Kirschsaft auf den Code tropft. Mit Untertiteln.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Beispiele auf Bildern
 
 <table>

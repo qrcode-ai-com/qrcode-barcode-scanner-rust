@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 설치하지 않고 먼저 써 보고 싶다면 [데모 페이지](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ko/)를 열어 보세요. 같은 엔진이 브라우저 안에서 이미지를 읽습니다.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ko/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="스캐너가 작동하는 모습 보기" width="640"></a>
+</p>
+
+**[스캐너가 작동하는 모습 보기](https://qrcode-ai-com.github.io/ko/videos/rust-read-qr-codes-barcodes-image/)**<br>
+이 영상은 한 번의 스캔 속으로 천천히 들어갑니다. 네모 칸, 모서리, 글자, 그리고 코드에 체리즙이 떨어지면 어떤 일이 생기는지 보여 줍니다. 한국어 자막 제공.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## 이미지로 보는 예시
 
 <table>

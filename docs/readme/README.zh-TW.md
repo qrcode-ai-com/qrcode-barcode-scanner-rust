@@ -62,6 +62,15 @@ code128	STOCK-4827
 
 想先試用、不想安裝？這個[示範頁面](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/zh-tw/)會用同一個引擎，直接在瀏覽器裡讀取您的圖片。
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/zh-tw/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="看掃描器如何運作" width="640"></a>
+</p>
+
+**[看掃描器如何運作](https://qrcode-ai-com.github.io/zh-tw/videos/rust-read-qr-codes-barcodes-image/)**<br>
+這支影片慢慢走進一次掃描的內部：方塊、角、字母，以及櫻桃汁滴到碼上時會發生什麼事。附中文字幕。<!-- /qrcode-ai-readme-film:v1 -->
+
 ## 圖片範例
 
 <table>

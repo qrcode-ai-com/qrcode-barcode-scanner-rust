@@ -60,6 +60,15 @@ Her skriver `--plain` én linje for hver kode med format og tekst. Uden `--plain
 
 Vil du prøve uden at installere noget? Denne [demoside](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/da/) læser dine billeder direkte i browseren med den samme motor.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/da/videoer/rust-laes-qr-koder-stregkoder-billede/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Se scanneren i brug" width="640"></a>
+</p>
+
+**[Se scanneren i brug](https://qrcode-ai-com.github.io/da/videoer/rust-laes-qr-koder-stregkoder-billede/)**<br>
+Filmen går langsomt ind i én scanning: firkanterne, hjørnerne, bogstaverne, og hvad der sker, når der drypper kirsebærsaft på koden. Med undertekster.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Eksempler på billeder
 
 <table>

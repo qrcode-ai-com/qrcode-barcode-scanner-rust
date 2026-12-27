@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 อยากลองโดยไม่ต้องติดตั้งอะไรเลย [หน้าทดลองใช้](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/th/) อ่านภาพของคุณในเบราว์เซอร์ด้วยเอนจินตัวเดียวกัน
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/th/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="ดูตัวสแกนทำงาน" width="640"></a>
+</p>
+
+**[ดูตัวสแกนทำงาน](https://qrcode-ai-com.github.io/th/videos/rust-read-qr-codes-barcodes-image/)**<br>
+วิดีโอนี้ค่อย ๆ เข้าไปดูข้างในการสแกนหนึ่งครั้ง ทั้งช่องสี่เหลี่ยม มุม ตัวอักษร และสิ่งที่เกิดขึ้นเมื่อน้ำเชอร์รีหยดลงบนโค้ด มีคำบรรยายภาษาไทย<!-- /qrcode-ai-readme-film:v1 -->
+
 ## ตัวอย่างจากภาพ
 
 <table>

@@ -60,6 +60,15 @@ Ovde `--plain` za svaki kod ispisuje po jedan red, sa njegovim formatom i teksto
 
 Želite da probate bez instalacije? Ova [demo stranica](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/sr/) čita vaše slike direktno u pregledaču, istim mehanizmom.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/sr/video/rust-citanje-qr-kodova-bar-kodova-slika/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Pogledajte kako skener radi" width="640"></a>
+</p>
+
+**[Pogledajte kako skener radi](https://qrcode-ai-com.github.io/sr/video/rust-citanje-qr-kodova-bar-kodova-slika/)**<br>
+Ovaj video polako ulazi u jedno skeniranje: kvadratići, uglovi, slova i šta se desi kada na kod kapne sok od višnje. Uz srpski titl.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Primeri na slikama
 
 <table>

@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 インストールせずに試すこともできます。この[デモページ](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ja/)では、同じエンジンがブラウザの中で画像を読み取ります。
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ja/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="スキャナーの動きを動画で見る" width="640"></a>
+</p>
+
+**[スキャナーの動きを動画で見る](https://qrcode-ai-com.github.io/ja/videos/rust-read-qr-codes-barcodes-image/)**<br>
+この動画では、1回のスキャンの中をゆっくり見ていきます。四角、角の目印、文字、そしてコードにさくらんぼの果汁が落ちたとき何が起こるか。日本語字幕付き。<!-- /qrcode-ai-readme-film:v1 -->
+
 ## 画像で見る読み取り例
 
 <table>

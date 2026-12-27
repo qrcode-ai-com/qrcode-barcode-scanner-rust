@@ -60,6 +60,15 @@ Di sini `--plain` menulis satu baris bagi setiap kod, dengan format dan teksnya.
 
 Mahu mencuba tanpa memasang apa-apa? [Halaman demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/ms/) ini membaca imej anda terus dalam pelayar dengan enjin yang sama.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/ms/video/rust-baca-kod-qr-kod-bar-imej/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Lihat pengimbas ini berfungsi" width="640"></a>
+</p>
+
+**[Lihat pengimbas ini berfungsi](https://qrcode-ai-com.github.io/ms/video/rust-baca-kod-qr-kod-bar-imej/)**<br>
+Video ini masuk perlahan-lahan ke dalam satu imbasan: petak, penjuru, huruf, dan apa yang berlaku apabila jus ceri menitis pada kod. Dengan sari kata.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Contoh pada gambar
 
 <table>

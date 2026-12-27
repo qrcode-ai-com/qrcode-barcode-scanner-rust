@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 Искате ли да опитате без инсталиране? Тази [демонстрационна страница](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/bg/) чете Вашите изображения направо в браузъра със същия двигател.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/bg/video/rust-chetene-qr-kod-barkod-ot-snimka/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Вижте как работи скенерът" width="640"></a>
+</p>
+
+**[Вижте как работи скенерът](https://qrcode-ai-com.github.io/bg/video/rust-chetene-qr-kod-barkod-ot-snimka/)**<br>
+Филмът влиза бавно в едно сканиране: квадратчетата, ъглите, буквите и какво става, когато върху кода капне сок от череши. Със субтитри.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Примери с изображения
 
 <table>

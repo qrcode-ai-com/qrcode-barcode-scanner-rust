@@ -213,7 +213,9 @@ def add(name, folder):
     write(SITE / f"films/{name}.json", entries)
     (SITE / f"assets/film-{name}.jpg").write_bytes(jpeg(thumbnail.resize((1200, 675), Image.LANCZOS), pictures.HEAVIEST_PICTURE))
     if row:
-        write(READMES, {**read(READMES), name: row})
+        films = read(READMES)
+        front = {key: value for key, value in films.get(name, {}).items() if key == "front_page"}  # not a text of page.json
+        write(READMES, {**films, name: {**row, **front}})
         (POSTERS / f"{name}.jpg").write_bytes(jpeg(poster(thumbnail, play), 250_000))
     for program in ("build-publisher-pictures.py", *(["build-readme-actions.py"] if row else [])):
         subprocess.run([sys.executable, str(ROOT / "scripts" / program)], cwd=ROOT, check=True)

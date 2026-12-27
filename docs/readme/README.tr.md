@@ -60,6 +60,15 @@ Burada `--plain` her kod için bir satır yazıyor: kodun biçimi ve metni. `--p
 
 Denemek için bir şey kurmanız gerekmez: bu [demo sayfası](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/tr/) görsellerinizi aynı motorla tarayıcınızda okur.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/tr/videolar/rust-gorselden-qr-kod-barkod-okuma/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="Tarayıcıyı iş başında görün" width="640"></a>
+</p>
+
+**[Tarayıcıyı iş başında görün](https://qrcode-ai-com.github.io/tr/videolar/rust-gorselden-qr-kod-barkod-okuma/)**<br>
+Bu video tek bir taramanın içine yavaşça girer: kareler, köşeler, harfler ve kodun üstüne vişne suyu damlayınca olanlar. Türkçe altyazılı.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## Görsellerle örnekler
 
 <table>

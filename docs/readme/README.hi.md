@@ -60,6 +60,15 @@ code128	STOCK-4827
 
 बिना कुछ इंस्टॉल किए आज़माना चाहते हैं? यह [डेमो पेज](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/hi/) आपकी तस्वीरें ब्राउज़र में ही इसी इंजन से पढ़ता है।
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/hi/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="स्कैनर को काम करते देखिए" width="640"></a>
+</p>
+
+**[स्कैनर को काम करते देखिए](https://qrcode-ai-com.github.io/hi/videos/rust-read-qr-codes-barcodes-image/)**<br>
+यह वीडियो एक स्कैन के भीतर धीरे-धीरे जाता है: चौकोर, कोने, अक्षर, और कोड पर चेरी का रस गिरने पर क्या होता है। हिंदी सबटाइटल के साथ।<!-- /qrcode-ai-readme-film:v1 -->
+
 ## तस्वीरों पर उदाहरण
 
 <table>

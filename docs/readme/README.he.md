@@ -73,6 +73,15 @@ code128	STOCK-4827
 
 רוצים לנסות בלי להתקין? [דף ההדגמה](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/he/) הזה קורא את התמונות שלכם בתוך הדפדפן, עם אותו מנוע.
 
+<!-- qrcode-ai-readme-film:v1 -->
+
+<p align="center">
+  <a href="https://qrcode-ai-com.github.io/he/videos/rust-read-qr-codes-barcodes-image/"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/front-page.jpg?v=d2d2da5ca305" alt="כך הסורק עובד" width="640"></a>
+</p>
+
+**[כך הסורק עובד](https://qrcode-ai-com.github.io/he/videos/rust-read-qr-codes-barcodes-image/)**<br>
+הסרטון נכנס לאט לתוך סריקה אחת: הריבועים, הפינות, האותיות, ומה קורה כשמיץ דובדבנים נופל על הקוד. עם כתוביות בעברית.<!-- /qrcode-ai-readme-film:v1 -->
+
 ## דוגמאות בתמונות
 
 <table>
