@@ -18,6 +18,7 @@ The values of this page are those of 0.1.10, the published version. The steps na
 
 4. In a pull request, rename `updates-next.xml` to `updates.xml`, over the old one, and put the new version, size and SHA-256 on this page and in the download link of the README. Merge it. From then on, **System › Update › Extensions** offers the new version to every site that runs an older one.
 5. Edit the directory entry with the values below: change both download addresses, the version and the attached file. The listing owner signs in at `https://extensions.joomla.org`, opens the entry and chooses to edit it.
+6. Make the demo page again with the new version: stage the publisher site from the merged commit, as [its page](../../distribution/publisher/REPOSITORY.md#nothing-here-is-edited-by-hand) says, and open a pull request there with the result.
 
 ## The package
 
@@ -48,7 +49,7 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Free Direct Download link | the same address: Joomla's own **Install from Web** screen uses it |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
 | Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
-| Demo link | none |
+| Demo link | `https://qrcode-ai-com.github.io/joomla-demo/` |
 | Developer backlink | One optional link to the developer, off by default, removable in the module settings |
 | Upload | the verified ZIP |
 | Images, 16:7 | the five pictures of [docs/assets/joomla-directory](../../docs/assets/joomla-directory): the first is the banner in the **Logo** field, the others follow in order |

@@ -17,6 +17,8 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | `/` | What the scanner reads, its integrations with their listings and source, and its packages |
 | [`/install/`](https://qrcode-ai-com.github.io/install/) | Every command, image, library and store that installs the scanner, with a photo to check it |
 | [`/canva-qr-barcode-scanner/`](https://qrcode-ai-com.github.io/canva-qr-barcode-scanner/) | English tutorial for scanning two codes from one selected image in Canva |
+| [`/joomla-demo/`](https://qrcode-ai-com.github.io/joomla-demo/) | The Joomla module, to try before you install it. The same page shows the module in each of its other languages, for example [`/joomla-demo/fr-fr/`](https://qrcode-ai-com.github.io/joomla-demo/fr-fr/) |
+| `/media/mod_qrcodebarcodescanner/` | The files of that module, at the addresses where a Joomla site serves them |
 | `/privacy/` | What the scanner and each integration read, store and send |
 | `/terms/` | The licences of the source and of each published release |
 | `/support/` | Where to ask a question or report a problem or a vulnerability |
@@ -31,10 +33,20 @@ Pages at <https://qrcode-ai-com.github.io/>:
 
 The pages run no scripts and have no cookies, no analytics and no external fonts, and the footer of
 each one says so. The pages of a film are the exception: they hold YouTube's player, which runs its own
-scripts, and their footer says that instead. Each page holds one block of structured data, which a
+scripts, and their footer says that instead. The pages of the Joomla module run the module and one small
+script for the button of the sample picture, and their footer says so. Their content security policy
+refuses any other script and any request from the page to another site. It does not reach the module's
+worker, whose code asks for one file: the engine beside it. Each page holds one block of structured data, which a
 browser does not run. The pictures are smaller copies of pictures of the engine repository:
 `distribution/publisher/site.json` names the original of each one, and
 `scripts/build-publisher-pictures.py` makes a copy again when its original changes.
+
+The module on `/joomla-demo/` is the published one. `scripts/joomla_demo.py` reads the package that
+`integrations/joomla/updates.xml` names, checks its SHA-256, and writes the two tags and the block of
+HTML that Joomla writes for the module; the module's own test compares them with the page of a real
+Joomla site. The package stands beside the page, and `verify` makes the pages from it again: a page or
+a file that differs from the package is refused. When a new version of the module is published, the
+commands below make the pages again with it.
 
 A film is one block of `films` in `site.json` (its address on YouTube, its length, the second of each
 line and the words that link to a store) and one file, `films/<name>.json`, with its texts in each
@@ -84,11 +96,12 @@ program checks its SHA-256 and that its files equal the skill's source at the re
 that commit, stages it again and compares: same files, same bytes, nothing else.
 
 To change the site, change `distribution/publisher` in the engine repository and merge it there.
-Then, from an engine checkout at that commit, download the skill archive the folder names and
-stage the tree:
+Then, from an engine checkout at that commit, download the skill archive the folder names and the
+Joomla package, and stage the tree:
 
 ```sh
-python3 scripts/stage-publisher-site.py stage --revision <commit> --archive <skill archive> --out <empty folder>
+python3 scripts/joomla_demo.py download --out module.zip
+python3 scripts/stage-publisher-site.py stage --revision <commit> --archive <skill archive> --module module.zip --out <empty folder>
 python3 scripts/stage-publisher-site.py verify <empty folder>
 ```
 

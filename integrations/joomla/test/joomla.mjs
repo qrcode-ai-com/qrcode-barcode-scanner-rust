@@ -232,6 +232,15 @@ async function threeScans(page, label) {
   return reports;
 }
 
+/** The page a visitor receives holds exactly what scripts/joomla_demo.py writes for the demo page of the publisher site. */
+async function sameAsDemoPage(tag, moduleId) {
+  const demo = JSON.parse(execFileSync('python3', [join(ROOT, 'scripts/joomla_demo.py'), 'markup',
+    '--module', zip, '--language', tag, '--id', String(moduleId)], { encoding: 'utf8' }));
+  const html = await (await fetch(`${base}/`)).text();
+  const times = [...demo.tags, demo.markup.trimEnd()].map((part) => html.split(part).length - 1);
+  check(same(times, [1, 1, 1]), `${tag}: Joomla writes the tags and the block of the demo page`, times);
+}
+
 async function pageFacts(page, opened) {
   return page.evaluate((openedUrl) => {
     const root = document.querySelector('[data-qrbs-root]');
@@ -444,6 +453,7 @@ try {
     && link.rel === 'noopener noreferrer nofollow'), 'visitor: the only link is the decoded one, marked nofollow',
   moduleFacts.links);
   check(await visit.locator('a[href*="qrcode-ai.com"]').count() === 0, 'visitor: no link to QR Code AI on the page');
+  await sameAsDemoPage('en-GB', moduleId);
   check(workers.some((url) => url.includes(`/media/${MODULE}/js/worker.js`)),
     'visitor: the scan runs in the module\'s worker', workers);
   await writeReports(join(out, 'module'), moduleReports, moduleFacts, browser, visit);
@@ -495,6 +505,11 @@ try {
     for (const key of ['LEAD', 'CHOOSE', 'CAMERA', 'JS_IDLE', 'MODE_QUESTION', 'PROFILE_FULL']) {
       check(words.page.includes(text(key)), `${tag}: the page says ${key}`, words.page);
     }
+    // The demo page shows the module with its default settings, so without the credit line.
+    const credit = (value) => sql(`UPDATE ${PREFIX}modules SET params = JSON_SET(params, '$.show_credit', '${value}') WHERE id = ${moduleId}`);
+    credit(0);
+    await sameAsDemoPage(tag, moduleId);
+    credit(1);
     check(same(words.credit, [text('CREDIT_URL')]), `${tag}: the credit line opens the home page of this language`, words.credit);
     check(words.texts.counts[0] === text('JS_COUNT_1').replace('%d', 1) && words.texts.counts[4] === text('JS_COUNT').replace('%d', 5),
       `${tag}: the number of codes is in this language`, words.texts.counts);

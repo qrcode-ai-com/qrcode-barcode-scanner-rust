@@ -2,7 +2,8 @@ name: Publisher site
 
 # The pages and the agent skill index of qrcode-ai-com/qrcode-ai-com.github.io, written from
 # distribution/publisher by scripts/stage-publisher-site.py. This workflow downloads the published
-# skill archive that distribution/publisher/site.json pins, runs the program's self-test, stages
+# skill archive that distribution/publisher/site.json pins and the published Joomla package that
+# integrations/joomla/updates.xml names, runs the program's self-test, stages
 # this commit, verifies the staged tree and uploads it. Nothing is published: the site's
 # repository receives the tree through a reviewed pull request.
 on:
@@ -13,7 +14,9 @@ on:
       - distribution/publisher/**
       - docs/assets/scan-from-photo/**
       - docs/assets/scan-problems/**
+      - integrations/joomla/updates.xml
       - scripts/build-publisher-pictures.py
+      - scripts/joomla_demo.py
       - scripts/stage-publisher-site.py
       - scripts/satellite_stage.py
 
@@ -50,11 +53,16 @@ jobs:
         run: |
           url=$(python3 -c "import json; print(json.load(open('distribution/publisher/site.json'))['skill']['archive'])")
           curl --fail --silent --show-error --location --retry 3 --output "$RUNNER_TEMP/skill.tar.gz" "$url"
+      - name: Download the published Joomla package
+        run: python3 scripts/joomla_demo.py download --out "$RUNNER_TEMP/module.zip"
       - name: Self-test
-        run: python3 scripts/stage-publisher-site.py --self-test --archive "$RUNNER_TEMP/skill.tar.gz"
+        run: >-
+          python3 scripts/stage-publisher-site.py --self-test
+          --archive "$RUNNER_TEMP/skill.tar.gz" --module "$RUNNER_TEMP/module.zip"
       - name: Stage this commit and verify the staged tree
         run: |
-          python3 scripts/stage-publisher-site.py stage --archive "$RUNNER_TEMP/skill.tar.gz" --out "$RUNNER_TEMP/site"
+          python3 scripts/stage-publisher-site.py stage --archive "$RUNNER_TEMP/skill.tar.gz" \
+            --module "$RUNNER_TEMP/module.zip" --out "$RUNNER_TEMP/site"
           python3 scripts/stage-publisher-site.py verify "$RUNNER_TEMP/site"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

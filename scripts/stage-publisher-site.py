@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Stage the publisher site, qrcode-ai-com/qrcode-ai-com.github.io, from one commit of this repository.
 
-  stage-publisher-site.py stage [--revision REV] --archive SKILL.tar.gz --out DIR
+  stage-publisher-site.py stage [--revision REV] --archive SKILL.tar.gz --module PACKAGE.zip --out DIR
   stage-publisher-site.py verify DIR
   stage-publisher-site.py readback DIR ORIGIN [--receipt FILE]
-  stage-publisher-site.py --self-test --archive SKILL.tar.gz
+  stage-publisher-site.py --self-test --archive SKILL.tar.gz --module PACKAGE.zip
 
 The site's repository is never edited by hand: `stage` writes all of it from distribution/publisher
 at REV, read from git and never from the working tree:
@@ -26,6 +26,13 @@ at REV, read from git and never from the working tree:
     writes `<img {{market}}>` and the stage fills its file, its true size and its description. The
     text of a code comes from the scenes.json beside the photograph ({{market.data_matrix}}), and so
     does the address of the original ({{market.original}}). Another photograph is another entry there;
+  - the page where a visitor tries our Joomla module, /joomla-demo/, and the same page with the module
+    in each other language it has. The module on it is the published one: PACKAGE.zip is the file that
+    integrations/joomla/updates.xml names, with its sha256. scripts/joomla_demo.py writes from it the
+    two tags and the block that a Joomla page holds, and the module's own files go to the addresses
+    where Joomla serves them. joomla-demo.js is ours: its button hands the sample picture to the module.
+    The package stands beside the page, so that `verify` can read it. When a new module is published,
+    the same command with the new file makes the pages again;
   - the page GitHub Pages shows for an unknown address (404.html, not indexed), the icons,
     robots.txt, and sitemap.xml with the site's pages, their translations and the demo,
     and the pages of site.json's `beside`, which other repositories serve under this origin.
@@ -40,12 +47,15 @@ at REV, read from git and never from the working tree:
     the archive) and at `.well-known/skills/` (the older index, file by file). The archive is the
     published release file passed with --archive, never rebuilt: its sha256 must be the one
     site.json pins, and its files must equal the skill's source at the release commit;
-  - SOURCE.json: the schema, this repository and REV, the skill archive, and the sha256 of every
-    staged file.
+  - SOURCE.json: the schema, this repository and REV, the skill archive, the Joomla package, and the
+    sha256 of every staged file.
 
 Before writing, the stage checks every page: nothing that runs, no form, remote image or inline
-style, no frame but the one player of a film page, which is the only page whose footer does not
-promise that it runs no scripts, the one stylesheet, the declared guide poster, canonical URL,
+style, no frame but the one player of a film page. The footer of each page promises that it runs no
+scripts, apart from a film page and the pages of the Joomla module, whose footers say what they run. On
+the module's pages the stage takes out, once each, the parts that it wrote itself (the content security
+policy, the tags, the block of the module and the button), and the rest follows the same rules. Then
+come the one stylesheet, the declared guide poster, canonical URL,
 translations, language, viewport and color-scheme declarations, a title of 50 to 60 columns and a description of 140 to
 160, where a Chinese, Japanese or Korean character takes two and a sign above or below a letter
 none, no two alike. In another language than English, no
@@ -61,7 +71,7 @@ distribution/publisher and this program (or in site.json, as the skill's release
 of links read outside this repository).
 The stylesheet loads nothing.
 
-`verify` stages the commit SOURCE.json names again, with the archive of the tree under test, and
+`verify` stages the commit SOURCE.json names again, with the two archives of the tree under test, and
 compares: same files, same bytes, nothing else beside `.git`. `readback` reads each page, the
 stylesheet and the skill files from the published ORIGIN and compares bytes and content types.
 Exit 0 when the step passes, 1 when it fails, 2 for usage. Stdlib only.
@@ -85,6 +95,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import joomla_demo
 from satellite_stage import REPOSITORY, ROOT, Refused, git, tree
 
 NAME = "stage-publisher-site"
@@ -100,6 +111,8 @@ FORBIDDEN_TAGS = {"script", "noscript", "iframe", "frame", "frameset", "object",
                   "style", "base", "template"}
 SERVED_TYPES = {".html": ("text/html",), ".css": ("text/css",), ".json": ("application/json",),
                 ".md": ("text/markdown", "text/plain"), ".mjs": ("text/javascript", "application/javascript"),
+                ".js": ("text/javascript", "application/javascript"), ".wasm": ("application/wasm",),
+                ".zip": ("application/zip", "application/x-zip-compressed"),
                 ".gz": ("application/gzip", "application/x-gzip"), ".jpg": ("image/jpeg",),
                 ".png": ("image/png",), ".webp": ("image/webp",), ".xml": ("application/xml", "text/xml"),
                 ".ico": ("image/vnd.microsoft.icon", "image/x-icon"), ".txt": ("text/plain",)}
@@ -126,6 +139,13 @@ FILM_TEXTS = {"slug", "title", "description", "picture", "heading", "intro", "st
 FILM_ADDRESS = re.compile(r"(.+?)\s*[:：]\s*(https://\S+)")  # a line of a film's text that gives an address
 # The words of a name, of a command or of a line of code, one after the other, without what stands before them.
 LEFT_TO_RIGHT = re.compile(r"[.]?[^\W_][!-~]*(?: [!-~]+)*|[@#$/[<{-][!-~]*[A-Za-z][!-~]*(?: [!-~]+)*", re.ASCII)
+# The pages of the Joomla module. Their policy refuses any other script, and any request from the page to
+# another site. A policy in a page does not reach the worker of the module, which has the one of its own
+# response, and GitHub Pages sends none: that worker asks for the engine beside it and for nothing else.
+MODULE_SCRIPT = "joomla-demo.js"
+MODULE_BUTTON = '<button type="button" class="action" id="scan-sample">Scan this picture</button>'
+MODULE_POLICY = ("default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; "
+                 "img-src 'self' blob:; style-src 'self'; base-uri 'none'; form-action 'none'")
 FILM_CARDS = 3  # the films a page shows beside its own subject; the list of a language shows them all
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ENGLISH = "en"
@@ -182,7 +202,7 @@ def source_of(commit, root):
         raise Refused(f"{SOURCE}/site.json is not a {SOURCE_SCHEMA} record")
     add_films(config, files)
     check_routes(config)
-    named = {"site.json", "site.css", "REPOSITORY.md", "assets/favicon.ico", config["not_found"]["source"]}
+    named = {"site.json", "site.css", "REPOSITORY.md", "assets/favicon.ico", MODULE_SCRIPT, config["not_found"]["source"]}
     named.update([FILM_WORDS] if config.get("films") else [])
     named.update(page["source"] for page in config["pages"])
     named.update(page["poster"][1:] for page in config["pages"] if "poster" in page)
@@ -209,6 +229,85 @@ def source_of(commit, root):
             raise Refused(f"the film {name} has no small picture {thumbnail(name)} in `pictures`")
         config["thumbnails"][thumbnail(name)] = picture_size(thumbnail(name), files[thumbnail(name)[1:]])
     return files, config
+
+
+def module_page(config):
+    """The page of the Joomla module: the one page of site.json with a `module`, its last sentence and its languages."""
+    pages = [page for page in config["pages"] if "module" in page]
+    if len(pages) != 1:
+        raise Refused(f"site.json has {len(pages)} pages for the Joomla module instead of one")
+    return pages[0]
+
+
+def module_release(commit, root):
+    """The version, the address and the sha256 of the Joomla package published at COMMIT."""
+    return joomla_demo.published(committed(commit, joomla_demo.UPDATES, root).decode())
+
+
+def module_file(config, release):
+    """Where the tree holds the package: beside the page of the module, under the name of its release."""
+    return module_page(config)["path"].removesuffix("index.html") + release["url"].rsplit("/", 1)[1]
+
+
+def module_of(config, package, release):
+    """The published module in PACKAGE, once each of its languages has a name in site.json."""
+    module = joomla_demo.Module(package, release)
+    names, own = sorted(module_page(config)["module"]["languages"]), module.distinct_languages()
+    if names != own:
+        raise Refused(f"site.json names the languages {', '.join(names)} of the Joomla module, which has {', '.join(own)}")
+    return module
+
+
+def module_pages(config):
+    """The pages of the module, by its language: the one of site.json in English, and the same page with the
+    module in each other language. Those are not indexed: their readers are the same, only the module changes."""
+    page, pages = module_page(config), {}
+    for tag, name in page["module"]["languages"].items():
+        if tag == joomla_demo.ENGLISH:
+            pages[tag] = dict(page, tag=tag)
+            continue
+        pages[tag] = dict(page, tag=tag, path=page["path"].replace("index.html", f"{tag.lower()}/index.html"),
+                          title=f"{page['title']}, in {name}", description=f"{name}: {page['description']}")
+        del pages[tag]["url"]
+    return pages
+
+
+def pages_of(config):
+    """Every page the stage writes but the one for an unknown address: those of site.json, and the module's."""
+    return [*(page for page in config["pages"] if "module" not in page), *module_pages(config).values()]
+
+
+def module_parts(config, page):
+    """What only a page of the module holds, as the stage writes it. The rest of the page follows the rules of the site."""
+    module = config["joomla"]
+    return {"policy": f'<meta http-equiv="Content-Security-Policy" content="{MODULE_POLICY}">',
+            "tags": "\n".join([*module.tags(), f'<script src="/assets/{MODULE_SCRIPT}" type="module"></script>']),
+            "block": module.markup(page["tag"]).rstrip("\n"), "button": MODULE_BUTTON}
+
+
+def module_marks(config, page, body):
+    """BODY with what it says of the module: its version, its files, its languages, and the module itself."""
+    module, parts, links = config["joomla"], module_parts(config, page), []
+    for tag, other in module_pages(config).items():
+        current = ' aria-current="page"' if tag == page["tag"] else ""
+        links.append(f'<li><a href="/{other["path"].removesuffix("index.html")}" lang="{tag}"{current}>'
+                     f'{html.escape(page["module"]["languages"][tag])}</a></li>')
+    direction = config["languages"].get(page["tag"].split("-")[0], {}).get("dir")
+    for name, value in {"version": module.version, "size": f"{len(module.package) / 1e6:.1f} MB",
+                        "download": html.escape(module.release["url"]), "release": html.escape(module.release["page"]),
+                        "languages": "\n".join(links), "lang": f'lang="{page["tag"]}"' + (f' dir="{direction}"' if direction else ""),
+                        "button": parts["button"], "block": parts["block"]}.items():
+        body = body.replace(f"{{{{module.{name}}}}}", value)
+    return body
+
+
+def ordinary(config, page, text):
+    """TEXT of a page without the parts of the Joomla module, which a page of the module holds once each."""
+    for name, part in module_parts(config, page).items() if "tag" in page else ():
+        if text.count(part) != 1:
+            raise Refused(f"{page['path']} does not hold the {name} of the Joomla module as the stage writes it")
+        text = text.replace(part, "")
+    return text
 
 
 def record_in(files, path):
@@ -795,8 +894,11 @@ def language_pictures(body, language, shown):
 
 
 def promise_of(config, page):
-    """The last sentence of the footer: what this page runs. The player of a film page has its own scripts."""
+    """The last sentence of the footer: what this page runs. A film page has a player, and the pages of the
+    Joomla module have the module: each has its own scripts."""
     lang = language_of(page)
+    if "module" in page:
+        return page["module"]["footer"]
     return config["film_words"][lang]["footer"] if "film" in page else config["languages"][lang]["words"]["promise"]
 
 
@@ -812,6 +914,8 @@ def layout(config, page, body):
         kind = "guide film-page"
     elif page.get("group") == "films":
         kind = "guide films-page"
+    elif "module" in page:
+        kind = "home module-page"
     elif "poster" in page:
         kind = "guide"
     elif "url" not in page:
@@ -829,6 +933,8 @@ def layout(config, page, body):
               "readme": f"{REPOSITORY}/blob/main/docs/readme/README.{FRONT_PAGES.get(lang, lang)}.md",
               "website": f"{PRODUCT_SITE}/{language['regions'][0]}", "promise": html.escape(promise_of(config, page), quote=False)}
     demo = language["demo"]
+    own = module_parts(config, page) if "tag" in page else {}
+    body = module_marks(config, page, body) if own else body
     body = language_pictures(named_links(films_marks(config, lang, body.strip()), language, lang), language, config["shown"])
     direction = f' dir="{language["dir"]}"' if "dir" in language else ""
     if "{{" in body:
@@ -841,12 +947,14 @@ def layout(config, page, body):
         f'<html lang="{lang}"{direction}>',
         "<head>",
         '<meta charset="utf-8">',
+        *([own["policy"]] if own else []),
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
         '<meta name="color-scheme" content="light dark">',
         f"<title>{html.escape(full_title(config, page))}</title>",
         f'<meta name="description" content="{html.escape(page["description"])}">',
         *metadata,
         '<link rel="stylesheet" href="/assets/site.css">',
+        *([own["tags"]] if own else []),
         "</head>",
         f'<body class="{kind}">',
         f'<a class="skip" href="#main">{html.escape(words["skip"])}</a>',
@@ -1224,7 +1332,7 @@ def check_language(page, definition, config):
 
 
 def check_footer(page, definition, config):
-    """The last words of a page say what it runs. Only a film page has a player, which check_pages verifies."""
+    """The last words of a page say what it runs: check_pages verifies the player of a film and the module."""
     if page.prose and page.prose[-1].endswith(" ".join(promise_of(config, definition).split())):
         return []
     return ["the footer does not say truly whether this page runs scripts"]
@@ -1232,9 +1340,9 @@ def check_footer(page, definition, config):
 
 def check_pages(files, config, commit, root):
     """Every rule of the site's pages, over the staged FILES."""
-    pages = {page["path"]: page for page in config["pages"]}
+    pages = {page["path"]: page for page in pages_of(config)}
     pages["404.html"] = config["not_found"]
-    parsed = {path: parse(files[path].decode()) for path in pages}
+    parsed = {path: parse(ordinary(config, page, files[path].decode())) for path, page in pages.items()}
     check_translations(parsed, config)
     external = set()
     for path, page in parsed.items():
@@ -1297,7 +1405,7 @@ def check_pages(files, config, commit, root):
     for url in sorted(set(allowed) - external):
         raise Refused(f"site.json lists {url} as read outside the engine, but no page links it")
     prefix = f"{REPOSITORY}/"
-    unread = external - set(allowed) - {config["skill"]["release"]}
+    unread = external - set(allowed) - {config["skill"]["release"], config["joomla"].release["page"]}
     found = engine_urls(frozenset(unread), commit, root)
     for url in sorted(unread):
         own = re.match(f"(?:{re.escape(prefix)}(?:blob|tree)|{re.escape(RAW)})/main/([^#?]+)$", url)
@@ -1315,13 +1423,14 @@ def check_css(text):
             raise Refused(f"site.css uses {needle}: the stylesheet loads nothing")
 
 
-def staged(revision, archive, root=ROOT):
-    """The whole tree of the publisher site for REVISION and the skill ARCHIVE, as {path: bytes}."""
+def staged(revision, archive, package, root=ROOT):
+    """The whole tree of the publisher site for REVISION, the skill ARCHIVE and the Joomla PACKAGE, as {path: bytes}."""
     commit = commit_of(revision, root)
     source, config = source_of(commit, root)
     skill = config["skill"]
-    files = {}
-    for page in config["pages"]:
+    module = config["joomla"] = module_of(config, package, module_release(commit, root))
+    files = {module_file(config, module.release): package, f"assets/{MODULE_SCRIPT}": source[MODULE_SCRIPT], **module.media()}
+    for page in pages_of(config):
         body = film_page(config, page) if "film" in page else films_page(config, page) if page.get("group") == "films" \
             else source[page["source"]].decode()
         files[page["path"]] = layout(config, page, body).encode()
@@ -1367,16 +1476,17 @@ def staged(revision, archive, root=ROOT):
     check_pages(files, config, commit, root)
     record = {"schema": SCHEMA, "engine": {"repository": REPOSITORY, "revision": commit},
               "skill": {"archive": skill["archive"], "sha256": skill["sha256"], "revision": skill["revision"]},
+              "joomla": {"archive": module.release["url"], "sha256": module.release["sha256"], "version": module.version},
               "files": {path: sha256(data) for path, data in sorted(files.items())}}
     files["SOURCE.json"] = (json.dumps(record, indent=2) + "\n").encode()
     return files
 
 
-def stage(revision, archive, out, root=ROOT):
+def stage(revision, archive, package, out, root=ROOT):
     out = pathlib.Path(out)
     if out.exists() and any(out.iterdir()):
         raise Refused(f"{out} is not empty")
-    files = staged(revision, archive, root)
+    files = staged(revision, archive, package, root)
     for path, data in files.items():
         target = out / path
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -1398,11 +1508,13 @@ def record_of(directory):
 def verify(directory, root=ROOT):
     directory = pathlib.Path(directory)
     revision = record_of(directory)["engine"]["revision"]
-    _, config = source_of(commit_of(revision, root), root)
-    published = directory / ".well-known/agent-skills" / archive_name(config["skill"])
-    if not published.is_file():
-        raise Refused(f"missing {published.relative_to(directory).as_posix()}")
-    expected = staged(revision, published.read_bytes(), root)
+    commit = commit_of(revision, root)
+    _, config = source_of(commit, root)
+    archives = [f".well-known/agent-skills/{archive_name(config['skill'])}", module_file(config, module_release(commit, root))]
+    for path in archives:
+        if not (directory / path).is_file():
+            raise Refused(f"missing {path}")
+    expected = staged(revision, *[(directory / path).read_bytes() for path in archives], root)
     present = {path.relative_to(directory).as_posix(): path for path in directory.rglob("*")
                if path.is_file() and ".git" not in path.relative_to(directory).parts[:1]}
     problems = [f"missing {path}" for path in sorted(set(expected) - set(present))]
@@ -1452,7 +1564,7 @@ def readback(directory, origin, receipt=None, opener=urllib.request.urlopen):
     return len(results)
 
 
-def self_test(archive):
+def self_test(archive, package):
     """Stage HEAD and check it, then refuse each kind of tree and page the site must not hold."""
     failures = []
 
@@ -1468,11 +1580,12 @@ def self_test(archive):
     commit = commit_of("HEAD", ROOT)
     source, config = source_of(commit, ROOT)
     skill = config["skill"]
+    module = config["joomla"] = module_of(config, package, module_release(commit, ROOT))
     with tempfile.TemporaryDirectory() as temporary:
         box = pathlib.Path(temporary)
         revision = None
         try:
-            revision, count = stage("HEAD", archive, box / "good")
+            revision, count = stage("HEAD", archive, package, box / "good")
             if verify(box / "good") != (revision, count):
                 failures.append("a fresh stage does not verify as itself")
         except Refused as error:
@@ -1496,9 +1609,13 @@ def self_test(archive):
             films = [page for page in config["pages"] if "film" in page]
             if (good / "sitemap.xml").read_text().count("<video:video>") != len(films):
                 failures.append("the sitemap does not describe each film once in each language")
-            for page in config["pages"]:
+            for page in pages_of(config):
                 # A command that the reader sends to a service on their own machine is not an address to visit.
-                text = (good / page["path"]).read_text().replace(" http://localhost:", " ")
+                text = ordinary(config, page, (good / page["path"]).read_text()).replace(" http://localhost:", " ")
+                if "url" not in page:
+                    if "<script" in text or '<meta name="robots" content="noindex">' not in text:
+                        failures.append(f"{page['path']} holds a data block or could be indexed")
+                    continue
                 if text.count("<script") != 1 or f'<script type="{DATA}">' not in text or "http://" in text:
                     failures.append(f"{page['path']} holds more than its data block or a plain-http address")
                 data = json.loads(re.search(rf'<script type="{re.escape(DATA)}">(.*?)</script>', text, re.S)[1])
@@ -1515,7 +1632,7 @@ def self_test(archive):
             robots = (good / "robots.txt").read_text().splitlines()
             if not {f"Sitemap: {ORIGIN}/sitemap.{form}" for form in ("xml", "txt")} <= set(robots):
                 failures.append("robots.txt does not name both sitemaps")
-            refused("a second stage into the same directory", lambda: stage("HEAD", archive, good), "is not empty")
+            refused("a second stage into the same directory", lambda: stage("HEAD", archive, package, good), "is not empty")
 
             def copy(name):
                 target = box / name
@@ -1568,6 +1685,37 @@ def self_test(archive):
             except Refused as error:
                 failures.append(f"a repository's own .git directory was counted: {error}")
 
+            # The Joomla module: its package, its files and its pages come from one file and from nothing else.
+            held = module_file(config, module.release)
+            changed = copy("module")
+            (changed / held).write_bytes(package + b"\0")
+            refused("another Joomla package", lambda: verify(changed), "the module is not the published package")
+            (changed / held).unlink()
+            refused("no Joomla package", lambda: verify(changed), f"missing {held}")
+            (changed / held).write_bytes(package)
+            script = next(path for path in module.media() if path.endswith("/view.js"))
+            (changed / script).write_bytes((good / script).read_bytes() + b"\n")
+            refused("a file of the module changed by hand", lambda: verify(changed), f"differs from the stage: {script}")
+
+            def with_layout(before, after):
+                """Read the module once its layout has AFTER in place of BEFORE."""
+                other = joomla_demo.Module(package)
+                layout_of = other.files["tmpl/default.php"].decode()
+                if before not in layout_of:
+                    failures.append(f"the layout of the module lacks the expected {before}")
+                other.files["tmpl/default.php"] = layout_of.replace(before, after, 1).encode()
+                return other.markup
+
+            refused("a layout with another expression", with_layout("$scanner['texts']['idle']", "$scanner['texts']['found']"),
+                    "has an expression that this program does not know")
+            refused("a layout with another statement", with_layout("$id       =", "$app->setHeader('X', '1'); $id       ="),
+                    "has a statement that this program does not know")
+            refused("a layout that writes the request", with_layout("</details>", "<?= $_GET['q'] ?></details>"), "is not one block")
+            unnamed_language = json.loads(source["site.json"])
+            del module_page(unnamed_language)["module"]["languages"]["fr-FR"]
+            refused("a language of the module without a name", lambda: module_of(unnamed_language, package, module.release),
+                    "site.json names the languages")
+
             # Each page rule, on the good tree with one page changed.
             files = {path.relative_to(good).as_posix(): path.read_bytes() for path in good.rglob("*") if path.is_file()}
             index = files["index.html"].decode()
@@ -1604,6 +1752,16 @@ def self_test(archive):
                     failures.append(f"{path} lacks the expected {before}")
                 return lambda: check_pages(dict(files, **{path: changed.replace(before, after).encode()}), config, commit, ROOT)
 
+            for page in (module_pages(config)[tag] for tag in (joomla_demo.ENGLISH, "ar-AA")):
+                path, parts = page["path"], module_parts(config, page)
+                for name, part in parts.items():
+                    refused(f"{path} without the {name} of the module", with_page(path, part, ""), f"does not hold the {name}")
+                    refused(f"{path} with the {name} of the module twice", with_page(path, part, part * 2), f"does not hold the {name}")
+                refused(f"{path} with a script besides the module's", with_page(path, "</main>", '<script src="/x.js"></script></main>'),
+                        "a <script> element")
+                refused(f"{path} that promises no script", with_page(
+                    path, html.escape(promise_of(config, page), quote=False), config["languages"][ENGLISH]["words"]["promise"]), "does not say truly")
+            refused("the module on another page", with_index(index.replace("</main>", f"{module.markup()}</main>")), "a <input> element")
             refused("an indexed page for unknown addresses", with_page("404.html", 'content="noindex"', 'content="index"'),
                     "metadata differs")
             refused("a title that is not the one of site.json", with_page("terms/index.html", "<title>", "<title>x "),
@@ -1906,7 +2064,7 @@ def self_test(archive):
             refused("an archive with a link", lambda: skill_files(linked, dict(skill, sha256=sha256(linked)), ROOT),
                     "a link or a special file")
         refused("a revision that does not exist",
-                lambda: stage("0000000000000000000000000000000000000000", archive, box / "none"), "is not a commit")
+                lambda: stage("0000000000000000000000000000000000000000", archive, package, box / "none"), "is not a commit")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
     print(f"self-test: {'FAILED' if failures else 'ok'} (stage, verification, page and configuration checks, "
@@ -1918,10 +2076,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--archive", help="the published skill archive that site.json pins")
+    parser.add_argument("--module", help=f"the published Joomla package that {joomla_demo.UPDATES} names")
     commands = parser.add_subparsers(dest="command")
     one = commands.add_parser("stage", help="write the site's tree from one commit")
     one.add_argument("--revision", default="HEAD")
     one.add_argument("--archive", dest="stage_archive", required=True)
+    one.add_argument("--module", dest="stage_module", required=True)
     one.add_argument("--out", required=True)
     two = commands.add_parser("verify", help="check that a tree is exactly the stage of the commit it names")
     two.add_argument("directory")
@@ -1932,11 +2092,11 @@ def main():
     args = parser.parse_args()
     try:
         if args.self_test:
-            if not args.archive:
-                parser.error("--self-test needs --archive")
-            return self_test(pathlib.Path(args.archive).read_bytes())
+            if not args.archive or not args.module:
+                parser.error("--self-test needs --archive and --module")
+            return self_test(pathlib.Path(args.archive).read_bytes(), pathlib.Path(args.module).read_bytes())
         if args.command == "stage":
-            revision, count = stage(args.revision, pathlib.Path(args.stage_archive).read_bytes(), args.out)
+            revision, count = stage(args.revision, pathlib.Path(args.stage_archive).read_bytes(), pathlib.Path(args.stage_module).read_bytes(), args.out)
             print(f"staged {count} files from {revision} into {args.out}")
         elif args.command == "verify":
             revision, count = verify(args.directory)

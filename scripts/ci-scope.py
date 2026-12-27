@@ -57,6 +57,7 @@ OUTSIDE_ENGINE = (
     'scripts/add-film.py',
     'scripts/build-readme-actions.py',
     'scripts/build-readme-licensing.py',
+    'scripts/joomla_demo.py',
     'scripts/maintained-readmes.txt',
     'scripts/readme_films.py',
     'scripts/readme_prose.py',

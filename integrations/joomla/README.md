@@ -27,6 +27,8 @@ To update later, open **System › Update › Extensions**. Your module settings
 
 ## Try it with a known result
 
+Before you install it, you can [try the module on its demo page](https://qrcode-ai-com.github.io/joomla-demo/).
+
 Save [this sample picture of a market table](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) on your device, open the page and choose it. It holds five codes: a QR code, a Data Matrix, an Aztec code, an EAN-13 and a Code 128 barcode. The module shows one card for each:
 
 ```text
