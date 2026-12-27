@@ -34,8 +34,10 @@ SKILL = "skills/qrcode-barcode-scanner"
 ENVIRONMENT = "npm-pi"
 TAG = "pi-v"
 HOST = f"{FOLDER}/test/pi-host.mjs"
-# The gallery's picture of the package: a public file of this repository.
+# The gallery's preview of the package: a player whose first picture is a public file of this repository, and the film
+# of the agents, a light copy in the repository of the organization. The gallery plays a file, not a YouTube address.
 PREVIEW = f"https://raw.githubusercontent.com/{npm.REPOSITORY}/main/docs/assets/brand/examples-mixed-dark.png"
+FILM = "https://github.com/qrcode-ai-com/.github/raw/refs/heads/main/profile/assets/film-agents.mp4"
 
 
 def sources(root: Path = ROOT) -> dict:
@@ -52,7 +54,7 @@ def metadata(root: Path = ROOT) -> dict:
     require(package.get("name") == PACKAGE, "wrong package name")
     require(re.fullmatch(npm.SEMVER, version) is not None, "the version must be a release SemVer")
     require("pi-package" in package.get("keywords", []), "Pi's gallery finds a package by its pi-package keyword")
-    require(package.get("pi") == {"extensions": ["./extension.js"], "skills": ["./skills"], "image": PREVIEW}, "Pi must load the extension and the skill, and its gallery show the picture")
+    require(package.get("pi") == {"extensions": ["./extension.js"], "skills": ["./skills"], "image": PREVIEW, "video": FILM}, "Pi must load the extension and the skill, and its gallery show the picture and the film")
     dependencies = package.get("dependencies", {})
     require(set(dependencies) == {SERVER} and re.fullmatch(npm.SEMVER, dependencies[SERVER]) is not None, "the one dependency is the MCP server, pinned to an exact version")
     require("scripts" not in package, "the package runs no script on the machine that installs it")

@@ -82,6 +82,8 @@ class ReleaseBoundaries(unittest.TestCase):
             "release SemVer": lambda package: package.update(version="1.0"),
             "pi-package keyword": lambda package: package.update(keywords=["qr-code"]),
             "load the extension and the skill": lambda package: package.update(pi={"skills": ["./skills"]}),
+            "gallery show the picture and the film": lambda package: package["pi"].pop("video"),
+            "the picture and the film": lambda package: package["pi"].update(video="https://www.youtube.com/watch?v=VS0ejJbG1rA"),
             "pinned to an exact version": lambda package: package["dependencies"].update({release.SERVER: "^" + package["dependencies"][release.SERVER]}),
             "the one dependency": lambda package: package["dependencies"].update({"left-pad": "1.3.0"}),
             "runs no script": lambda package: package.update(scripts={"postinstall": "node other.js"}),
