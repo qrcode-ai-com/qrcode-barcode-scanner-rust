@@ -1,0 +1,1162 @@
+{
+  "en": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "Scan a QR code in an image with Firefox",
+    "description": "Read the QR codes and barcodes inside an image of a web page, without a phone. QR Code & Barcode Scanner is a free add-on for Firefox. With subtitles.",
+    "picture": "A purple concert poster with a QR code, and the menu entry “Scan this image” under the pointer.",
+    "heading": "Scan a QR code or barcode from an image on a web page (Firefox add-on)",
+    "intro": "Read the QR codes and barcodes inside an image of a web page, without a phone. QR Code & Barcode Scanner is a free add-on for Firefox.",
+    "steps": [
+      "Add it to Firefox.",
+      "Right-click an image, then choose “Scan this image”.",
+      "Copy the text of each code, or open its link after you check it."
+    ],
+    "result": "It reads simple codes, codes with your colours and a logo, codes drawn inside a picture, barcodes on products and the Aztec codes of boarding passes. One image can hold several codes.",
+    "privacy": "Images are decoded in your browser and never uploaded. No account. The add-on speaks 44 languages. Free and open source.",
+    "note": "The concert, the café, the tickets and the products in this film are samples made for the demo. This add-on is not affiliated with or endorsed by Mozilla.",
+    "lines": [
+      "You see this square everywhere.",
+      "Read it.",
+      "Right-click an image, then choose “Scan this image”.",
+      "The code becomes text you can copy.",
+      "Barcodes",
+      "Custom codes, with colours and a logo",
+      "Codes drawn inside a picture",
+      "Boarding passes",
+      "Several codes in one image",
+      "Images are decoded in your browser. Nothing is uploaded.",
+      "QR Code & Barcode Scanner. Free add-on for Firefox."
+    ]
+  },
+  "af": {
+    "slug": "qr-kode-in-prent-skandeer-firefox",
+    "title": "Skandeer ’n QR-kode in ’n prent met Firefox",
+    "description": "Lees die QR-kodes en strepieskodes in ’n prent op ’n webblad, sonder jou foon. QR Code & Barcode Scanner is ’n gratis uitbreiding vir Firefox. Met onderskrifte.",
+    "picture": "’n Pers konsertplakkaat met ’n QR-kode, en die kieslysinskrywing “Skandeer hierdie beeld” onder die wyser.",
+    "heading": "Skandeer ’n QR-kode of strepieskode in ’n prent op ’n webblad (Firefox-uitbreiding)",
+    "intro": "Lees die QR-kodes en strepieskodes in ’n prent op ’n webblad, sonder jou foon. QR Code & Barcode Scanner is ’n gratis uitbreiding vir Firefox.",
+    "steps": [
+      "Voeg dit by Firefox.",
+      "Regskliek op ’n prent en kies “Skandeer hierdie beeld”.",
+      "Kopieer die teks van elke kode, of gaan die skakel na en maak dit dan oop."
+    ],
+    "result": "Dit lees gewone kodes, kodes in jou eie kleure en met ’n logo, kodes wat in ’n prent ingeteken is, strepieskodes op produkte en die Aztec-kodes op instapkaarte. Een prent kan verskeie kodes bevat.",
+    "privacy": "Prente word in jou blaaier gelees en word nooit opgelaai nie. Jy het geen rekening nodig nie. Die uitbreiding is in 44 tale beskikbaar. Gratis en oopbron.",
+    "note": "Die konsert, die kafee, die kaartjies en die produkte in hierdie video bestaan nie regtig nie. Hulle is net vir die demo gemaak. Hierdie uitbreiding is nie aan Mozilla verbonde nie en word nie deur Mozilla onderskryf nie.",
+    "lines": [
+      "Jy sien hierdie vierkant oral.",
+      "Lees dit.",
+      "Regskliek op ’n prent en kies “Skandeer hierdie beeld”.",
+      "Die kode word teks wat jy kan kopieer.",
+      "Strepieskodes",
+      "Kodes in jou eie kleure, met ’n logo",
+      "Kodes wat in ’n prent ingeteken is",
+      "Instapkaarte",
+      "Verskeie kodes in een prent",
+      "Prente word in jou blaaier gelees. Niks word opgelaai nie.",
+      "QR Code & Barcode Scanner. Gratis uitbreiding vir Firefox."
+    ]
+  },
+  "id": {
+    "slug": "cara-scan-qr-code-dari-gambar-firefox",
+    "title": "Cara scan QR code dari gambar di Firefox",
+    "description": "Baca kode QR dan barcode di dalam gambar pada halaman web, tanpa HP. QR Code & Barcode Scanner adalah ekstensi gratis untuk Firefox. Tanpa akun. Ada subtitle.",
+    "picture": "Poster konser ungu dengan QR code, dan menu “Pindai gambar ini” di bawah penunjuk.",
+    "heading": "Cara scan QR code dan barcode dari gambar di halaman web (ekstensi Firefox)",
+    "intro": "Baca kode QR dan barcode di dalam gambar pada halaman web, tanpa HP. QR Code & Barcode Scanner adalah ekstensi gratis untuk Firefox.",
+    "steps": [
+      "Tambahkan ke Firefox.",
+      "Klik kanan pada gambar, lalu pilih “Pindai gambar ini”.",
+      "Salin teks tiap kode, atau buka tautannya setelah kamu periksa."
+    ],
+    "result": "Ekstensi ini membaca kode biasa, kode dengan warna dan logo kamu sendiri, kode yang menyatu dengan ilustrasi, barcode di produk, dan kode Aztec di boarding pass. Satu gambar bisa berisi beberapa kode.",
+    "privacy": "Gambar dibaca di browser kamu dan tidak pernah diunggah. Tanpa akun. Ekstensi ini tersedia dalam 44 bahasa. Gratis dan open source.",
+    "note": "Konser, kafe, tiket, dan produk di video ini fiktif, dibuat khusus untuk demo. Ekstensi ini tidak berafiliasi dengan Mozilla dan tidak didukung secara resmi oleh Mozilla.",
+    "lines": [
+      "Kotak ini ada di mana-mana.",
+      "Baca isinya.",
+      "Klik kanan pada gambar, lalu pilih “Pindai gambar ini”.",
+      "Kodenya jadi teks yang bisa kamu salin.",
+      "Barcode",
+      "Kode kustom, dengan warna dan logo",
+      "Kode yang menyatu dengan ilustrasi",
+      "Boarding pass",
+      "Beberapa kode dalam satu gambar",
+      "Gambar dibaca di browser kamu. Tidak ada yang diunggah.",
+      "QR Code & Barcode Scanner. Ekstensi gratis untuk Firefox."
+    ]
+  },
+  "ms": {
+    "slug": "cara-imbas-kod-qr-daripada-gambar-firefox",
+    "title": "Cara imbas kod QR daripada gambar di Firefox",
+    "description": "Baca kod QR dan kod bar dalam gambar di halaman web, tanpa telefon. QR Code & Barcode Scanner ialah sambungan percuma untuk Firefox. Dengan sari kata.",
+    "picture": "Poster konsert ungu dengan kod QR, dan pilihan menu “Imbas imej ini” di bawah penuding.",
+    "heading": "Cara imbas kod QR dan kod bar daripada gambar di halaman web (sambungan Firefox)",
+    "intro": "Baca kod QR dan kod bar dalam gambar di halaman web, tanpa telefon. QR Code & Barcode Scanner ialah sambungan percuma untuk Firefox.",
+    "steps": [
+      "Tambahkan sambungan ini pada Firefox.",
+      "Klik kanan pada gambar, kemudian pilih “Imbas imej ini”.",
+      "Salin teks setiap kod, atau buka pautannya selepas anda menyemaknya."
+    ],
+    "result": "Sambungan ini membaca kod biasa, kod dengan warna dan logo anda sendiri, kod yang dilukis dalam ilustrasi, kod bar pada produk dan kod Aztec pada pas masuk pesawat. Satu gambar boleh mengandungi beberapa kod.",
+    "privacy": "Gambar dibaca dalam pelayar anda dan tidak pernah dimuat naik. Tanpa akaun. Sambungan ini tersedia dalam 44 bahasa. Percuma dan bersumber terbuka.",
+    "note": "Konsert, kafe, tiket dan produk dalam video ini hanya rekaan, dibuat khas untuk demo. Sambungan ini tiada kaitan dengan Mozilla dan tidak disokong secara rasmi oleh Mozilla.",
+    "lines": [
+      "Petak ini ada di mana-mana.",
+      "Baca kodnya.",
+      "Klik kanan pada gambar, kemudian pilih “Imbas imej ini”.",
+      "Kod menjadi teks yang boleh anda salin.",
+      "Kod bar",
+      "Kod dengan warna dan logo sendiri",
+      "Kod yang dilukis dalam ilustrasi",
+      "Pas masuk pesawat",
+      "Beberapa kod dalam satu gambar",
+      "Gambar dibaca dalam pelayar anda. Tiada apa-apa dimuat naik.",
+      "QR Code & Barcode Scanner. Sambungan percuma untuk Firefox."
+    ]
+  },
+  "ca": {
+    "slug": "escanejar-codi-qr-d-una-imatge-firefox",
+    "title": "Escanejar un codi QR d’una imatge amb Firefox",
+    "description": "Llegeix els codis QR i els codis de barres que hi ha en una imatge d’una pàgina web, sense el mòbil. Les imatges no surten del teu ordinador. Amb subtítols.",
+    "picture": "Un cartell de concert de color porpra amb un codi QR i l’opció «Escaneja aquesta imatge» del menú sota el punter.",
+    "heading": "Escanejar un codi QR o de barres en una imatge d’una pàgina web (extensió per a Firefox)",
+    "intro": "Llegeix els codis QR i els codis de barres que hi ha en una imatge d’una pàgina web, sense el mòbil. QR Code & Barcode Scanner és una extensió gratuïta per a Firefox.",
+    "steps": [
+      "Afegeix-la a Firefox.",
+      "Fes clic amb el botó dret en una imatge i tria «Escaneja aquesta imatge».",
+      "Copia el text de cada codi, o obre’n l’enllaç després de comprovar-lo."
+    ],
+    "result": "Llegeix codis senzills, codis amb els teus colors i un logotip, codis integrats en una il·lustració, codis de barres de productes i els codis Aztec de les targetes d’embarcament. Una sola imatge pot contenir més d’un codi.",
+    "privacy": "Les imatges es llegeixen al teu navegador i no es pugen mai a cap servidor. Sense compte. L’extensió està disponible en 44 idiomes. Gratuïta i de codi obert.",
+    "note": "El concert, la cafeteria, les entrades i els productes d’aquest vídeo són exemples inventats per a la demostració. Aquesta extensió no està afiliada a Mozilla ni en té l’aval.",
+    "lines": [
+      "Aquest quadrat és a tot arreu.",
+      "Llegeix-lo.",
+      "Fes clic amb el botó dret en una imatge i tria «Escaneja aquesta imatge».",
+      "El codi es converteix en text que pots copiar.",
+      "Codis de barres",
+      "Codis personalitzats, amb colors i logotip",
+      "Codis integrats en una il·lustració",
+      "Targetes d’embarcament",
+      "Diversos codis en una sola imatge",
+      "Les imatges es llegeixen al teu navegador. No es puja res.",
+      "QR Code & Barcode Scanner. Extensió gratuïta per a Firefox."
+    ]
+  },
+  "cs": {
+    "slug": "jak-nacist-qr-kod-z-obrazku-firefox",
+    "title": "Jak načíst QR kód z obrázku ve Firefoxu",
+    "description": "Přečtěte QR kódy a čárové kódy z obrázku na webové stránce, bez telefonu. QR Code & Barcode Scanner je bezplatné rozšíření pro Firefox. Bez účtu. S titulky.",
+    "picture": "Fialový koncertní plakát s QR kódem a pod ukazatelem položka nabídky „Naskenovat tento obrázek“.",
+    "heading": "Jak načíst QR kód nebo čárový kód z obrázku na webu (rozšíření pro Firefox)",
+    "intro": "Přečtěte QR kódy a čárové kódy z obrázku na webové stránce, bez telefonu. QR Code & Barcode Scanner je bezplatné rozšíření pro Firefox.",
+    "steps": [
+      "Přidejte si ho do Firefoxu.",
+      "Klikněte na obrázek pravým tlačítkem a vyberte „Naskenovat tento obrázek“.",
+      "U každého kódu můžete zkopírovat text, nebo po kontrole otevřít odkaz."
+    ],
+    "result": "Přečte jednoduché kódy, kódy ve vašich barvách a s logem, kódy zakreslené do ilustrace, čárové kódy na výrobcích i kódy Aztec z palubních vstupenek. V jednom obrázku může být i několik kódů.",
+    "privacy": "Obrázky se čtou ve vašem prohlížeči a nikam se nenahrávají. Bez účtu. Rozšíření umí 44 jazyků. Zdarma a s otevřeným zdrojovým kódem.",
+    "note": "Koncert, kavárna, vstupenky i výrobky v tomto videu jsou smyšlené a vznikly jen pro ukázku. Toto rozšíření není spojeno se společností Mozilla a není jí schváleno.",
+    "lines": [
+      "Tento čtverec vidíte všude.",
+      "Přečtěte ho.",
+      "Klikněte na obrázek pravým tlačítkem a vyberte „Naskenovat tento obrázek“.",
+      "Z kódu se stane text, který můžete zkopírovat.",
+      "Čárové kódy",
+      "Kódy ve vlastních barvách a s logem",
+      "Kódy zakreslené do ilustrace",
+      "Palubní vstupenky",
+      "Více kódů v jednom obrázku",
+      "Obrázky se čtou ve vašem prohlížeči. Nic se nenahrává.",
+      "QR Code & Barcode Scanner. Bezplatné rozšíření pro Firefox."
+    ]
+  },
+  "da": {
+    "slug": "scan-qr-kode-fra-billede-firefox",
+    "title": "Scan en QR-kode fra et billede i Firefox",
+    "description": "Læs QR-koder og stregkoder i et billede på en webside, uden telefon. QR Code & Barcode Scanner er en gratis udvidelse til Firefox. Med undertekster.",
+    "picture": "En lilla koncertplakat med en QR-kode og menupunktet »Scan dette billede« under markøren.",
+    "heading": "Scan en QR-kode eller stregkode fra et billede på en webside (Firefox-udvidelse)",
+    "intro": "Læs QR-koder og stregkoder i et billede på en webside, uden telefon. QR Code & Barcode Scanner er en gratis udvidelse til Firefox.",
+    "steps": [
+      "Føj den til Firefox.",
+      "Højreklik på et billede, og vælg ”Scan dette billede”.",
+      "Kopiér teksten fra hver kode, eller åbn linket, når du har tjekket det."
+    ],
+    "result": "Den læser enkle koder, koder i dine egne farver og med logo, koder tegnet ind i et billede, stregkoder på varer og Aztec-koder på boardingkort. Der kan være flere koder i ét billede.",
+    "privacy": "Billederne læses i din browser og uploades aldrig. Ingen konto. Udvidelsen findes på 44 sprog. Gratis og open source.",
+    "note": "Koncerten, caféen, billetterne og produkterne i videoen er opdigtede og kun lavet til demoen. Udvidelsen er ikke tilknyttet Mozilla og er ikke godkendt af Mozilla.",
+    "lines": [
+      "Du ser denne firkant overalt.",
+      "Læs den.",
+      "Højreklik på et billede, og vælg ”Scan dette billede”.",
+      "Koden bliver til tekst, du kan kopiere.",
+      "Stregkoder",
+      "Koder med egne farver og logo",
+      "Koder tegnet ind i et billede",
+      "Boardingkort",
+      "Flere koder i ét billede",
+      "Billederne læses i din browser. Intet uploades.",
+      "QR Code & Barcode Scanner. Gratis udvidelse til Firefox."
+    ]
+  },
+  "de": {
+    "slug": "qr-code-aus-bild-scannen-firefox",
+    "title": "QR-Code aus einem Bild scannen mit Firefox",
+    "description": "Lies QR-Codes und Barcodes in einem Bild auf einer Webseite aus, ganz ohne Handy. QR Code & Barcode Scanner ist eine kostenlose Erweiterung für Firefox.",
+    "picture": "Ein violettes Konzertplakat mit einem QR-Code, unter dem Mauszeiger der Menüeintrag „Dieses Bild scannen“.",
+    "heading": "QR-Code oder Barcode aus einem Bild auf einer Webseite scannen (Firefox-Erweiterung)",
+    "intro": "Lies QR-Codes und Barcodes in einem Bild auf einer Webseite aus, ganz ohne Handy. QR Code & Barcode Scanner ist eine kostenlose Erweiterung für Firefox.",
+    "steps": [
+      "Füge sie zu Firefox hinzu.",
+      "Klicke mit der rechten Maustaste auf ein Bild und wähle „Dieses Bild scannen“.",
+      "Kopiere den Text jedes Codes oder öffne den Link, nachdem du ihn geprüft hast."
+    ],
+    "result": "Sie liest einfache Codes, Codes in deinen Farben und mit Logo, Codes, die in eine Illustration eingearbeitet sind, Barcodes auf Produkten und die Aztec-Codes von Bordkarten. Ein Bild kann mehrere Codes enthalten.",
+    "privacy": "Die Bilder werden in deinem Browser ausgewertet und nie hochgeladen. Kein Konto nötig. Die Erweiterung gibt es in 44 Sprachen. Kostenlos und Open Source.",
+    "note": "Das Konzert, das Café, die Tickets und die Produkte in diesem Video sind erfunden und wurden nur für die Demo gestaltet. Diese Erweiterung steht in keiner Verbindung zu Mozilla und wird nicht von Mozilla unterstützt.",
+    "lines": [
+      "Dieses Quadrat siehst du überall.",
+      "Lies es aus.",
+      "Rechtsklick auf ein Bild, dann „Dieses Bild scannen“ wählen.",
+      "Aus dem Code wird Text, den du kopieren kannst.",
+      "Barcodes",
+      "Eigene Codes, mit Farben und Logo",
+      "Codes in einer Illustration",
+      "Bordkarten",
+      "Mehrere Codes in einem Bild",
+      "Die Bilder bleiben in deinem Browser. Nichts wird hochgeladen.",
+      "QR Code & Barcode Scanner. Kostenlose Erweiterung für Firefox."
+    ]
+  },
+  "es": {
+    "slug": "leer-codigo-qr-de-una-imagen-firefox",
+    "title": "Leer un código QR de una imagen con Firefox",
+    "description": "Lee los códigos QR y los códigos de barras de una imagen en una página web, sin usar el móvil. QR Code & Barcode Scanner es una extensión gratuita para Firefox.",
+    "picture": "Un cartel de concierto morado con un código QR y la opción «Escanear esta imagen» del menú bajo el puntero.",
+    "heading": "Escanear un código QR o de barras desde una imagen de la web (extensión para Firefox)",
+    "intro": "Lee los códigos QR y los códigos de barras de una imagen en una página web, sin usar el móvil. QR Code & Barcode Scanner es una extensión gratuita para Firefox.",
+    "steps": [
+      "Añádela a Firefox.",
+      "Haz clic derecho en una imagen y elige «Escanear esta imagen».",
+      "Copia el texto de cada código o abre el enlace después de comprobarlo."
+    ],
+    "result": "Lee códigos sencillos, códigos con tus colores y un logo, códigos integrados en una ilustración, códigos de barras de productos y los códigos Aztec de las tarjetas de embarque. Una sola imagen puede contener varios códigos.",
+    "privacy": "Las imágenes se leen en tu navegador y nunca se suben a ningún servidor. Sin cuenta. La extensión está disponible en 44 idiomas. Gratis y de código abierto.",
+    "note": "El concierto, la cafetería, las entradas y los productos de este vídeo son ejemplos inventados para la demo. Esta extensión no está afiliada a Mozilla ni cuenta con su respaldo.",
+    "lines": [
+      "Este cuadrado está en todas partes.",
+      "Léelo.",
+      "Haz clic derecho en una imagen y elige «Escanear esta imagen».",
+      "El código se convierte en texto que puedes copiar.",
+      "Códigos de barras",
+      "Códigos personalizados, con colores y logo",
+      "Códigos integrados en una ilustración",
+      "Tarjetas de embarque",
+      "Varios códigos en una sola imagen",
+      "Las imágenes se leen en tu navegador. No se sube nada.",
+      "QR Code & Barcode Scanner. Extensión gratuita para Firefox."
+    ]
+  },
+  "fr": {
+    "slug": "scanner-qr-code-image-firefox",
+    "title": "Scanner un QR code dans une image avec Firefox",
+    "description": "Lisez les QR codes et les codes-barres d’une image sur une page web, sans téléphone. QR Code & Barcode Scanner est une extension gratuite pour Firefox.",
+    "picture": "Une affiche de concert violette avec un QR code et, sous le pointeur, l’entrée de menu « Scanner cette image ».",
+    "heading": "Scanner un QR code ou un code-barres dans une image d’une page web (extension Firefox)",
+    "intro": "Lisez les QR codes et les codes-barres d’une image sur une page web, sans téléphone. QR Code & Barcode Scanner est une extension gratuite pour Firefox.",
+    "steps": [
+      "Ajoutez-la à Firefox.",
+      "Faites un clic droit sur une image, puis choisissez « Scanner cette image ».",
+      "Copiez le texte de chaque code, ou ouvrez son lien après l’avoir vérifié."
+    ],
+    "result": "Elle lit les codes simples, les codes à vos couleurs avec un logo, les codes dessinés dans une illustration, les codes-barres des produits et les codes Aztec des cartes d’embarquement. Une même image peut contenir plusieurs codes.",
+    "privacy": "Les images sont lues dans votre navigateur et ne sont jamais envoyées. Aucun compte. L’extension parle 44 langues. Gratuite et open source.",
+    "note": "Le concert, le café, les billets et les produits de ce film sont des exemples créés pour la démo. Cette extension n’est ni affiliée à Mozilla, ni approuvée par Mozilla.",
+    "lines": [
+      "Ce carré, vous le voyez partout.",
+      "Lisez-le.",
+      "Faites un clic droit sur une image, puis choisissez « Scanner cette image ».",
+      "Le code devient un texte que vous pouvez copier.",
+      "Codes-barres",
+      "Codes personnalisés, avec couleurs et logo",
+      "Codes dessinés dans une illustration",
+      "Cartes d’embarquement",
+      "Plusieurs codes dans une image",
+      "Les images sont lues dans votre navigateur. Rien n’est envoyé.",
+      "QR Code & Barcode Scanner. Extension gratuite pour Firefox."
+    ]
+  },
+  "is": {
+    "slug": "skanna-qr-koda-af-mynd-firefox",
+    "title": "Skanna QR-kóða af mynd á vefsíðu í Firefox",
+    "description": "Lestu QR-kóða og strikamerki af mynd á vefsíðu, án þess að nota símann. QR Code & Barcode Scanner er ókeypis viðbót fyrir Firefox. Með íslenskum texta.",
+    "picture": "Fjólublátt tónleikaplakat með QR-kóða og skipunin „Skanna þessa mynd“ í valmyndinni undir bendlinum.",
+    "heading": "Skanna QR-kóða eða strikamerki af mynd á vefsíðu (Firefox-viðbót)",
+    "intro": "Lestu QR-kóða og strikamerki af mynd á vefsíðu, án þess að nota símann. QR Code & Barcode Scanner er ókeypis viðbót fyrir Firefox.",
+    "steps": [
+      "Bættu henni við Firefox.",
+      "Hægrismelltu á mynd og veldu „Skanna þessa mynd“.",
+      "Afritaðu textann úr hverjum kóða eða opnaðu tengilinn þegar þú hefur athugað hann."
+    ],
+    "result": "Hún les einfalda kóða, kóða í þínum litum og með myndmerki, kóða sem eru teiknaðir inn í mynd, strikamerki á vörum og Aztec-kóða á brottfararspjöldum. Á einni mynd geta verið nokkrir kóðar.",
+    "privacy": "Myndirnar eru lesnar í vafranum þínum og þeim er aldrei hlaðið upp. Engin nýskráning. Viðbótin er til á 44 tungumálum. Ókeypis og opinn hugbúnaður.",
+    "note": "Tónleikarnir, kaffihúsið, miðarnir og vörurnar í myndbandinu eru ekki til í raun, allt var búið til fyrir kynninguna. Viðbótin tengist ekki Mozilla og er ekki samþykkt af Mozilla.",
+    "lines": [
+      "Þú sérð þennan ferning alls staðar.",
+      "Lestu hann.",
+      "Hægrismelltu á mynd og veldu „Skanna þessa mynd“.",
+      "Kóðinn verður að texta sem þú getur afritað.",
+      "Strikamerki",
+      "Kóðar í þínum litum, með myndmerki",
+      "Kóðar teiknaðir inn í mynd",
+      "Brottfararspjöld",
+      "Nokkrir kóðar á einni mynd",
+      "Myndirnar eru lesnar í vafranum þínum. Engu er hlaðið upp.",
+      "QR Code & Barcode Scanner. Ókeypis viðbót fyrir Firefox."
+    ]
+  },
+  "it": {
+    "slug": "leggere-qr-code-da-immagine-firefox",
+    "title": "Leggere un QR code da un’immagine in Firefox",
+    "description": "Leggi i QR code e i codici a barre di un’immagine in una pagina web, senza telefono. QR Code & Barcode Scanner è un’estensione gratuita per Firefox.",
+    "picture": "Un manifesto viola di un concerto con un QR code e, sotto il puntatore, la voce di menu “Scansiona questa immagine”.",
+    "heading": "Scansionare un QR code o un codice a barre da un’immagine web (estensione Firefox)",
+    "intro": "Leggi i QR code e i codici a barre di un’immagine in una pagina web, senza telefono. QR Code & Barcode Scanner è un’estensione gratuita per Firefox.",
+    "steps": [
+      "Aggiungila a Firefox.",
+      "Fai clic con il tasto destro su un’immagine e scegli «Scansiona questa immagine».",
+      "Copia il testo di ogni codice, oppure apri il link dopo averlo controllato."
+    ],
+    "result": "Legge codici semplici, codici con i tuoi colori e un logo, codici inseriti in un’illustrazione, codici a barre dei prodotti e i codici Aztec delle carte d’imbarco. Una sola immagine può contenere più codici.",
+    "privacy": "Le immagini vengono lette nel tuo browser e non vengono mai inviate a un server. Nessun account. L’estensione è disponibile in 44 lingue. Gratuita e open source.",
+    "note": "Il concerto, la caffetteria, i biglietti e i prodotti di questo video sono esempi inventati per la demo. Questa estensione non è affiliata a Mozilla e non è approvata da Mozilla.",
+    "lines": [
+      "Questo quadrato lo vedi ovunque.",
+      "Leggilo.",
+      "Fai clic con il tasto destro su un’immagine e scegli «Scansiona questa immagine».",
+      "Il codice diventa un testo da copiare.",
+      "Codici a barre",
+      "Codici personalizzati, con colori e logo",
+      "Codici inseriti in un’illustrazione",
+      "Carte d’imbarco",
+      "Più codici in una sola immagine",
+      "Le immagini vengono lette nel tuo browser. Nulla viene inviato.",
+      "QR Code & Barcode Scanner. Estensione gratuita per Firefox."
+    ]
+  },
+  "lt": {
+    "slug": "nuskaityti-qr-koda-is-paveikslelio-firefox",
+    "title": "QR kodo nuskaitymas iš paveikslėlio „Firefox“",
+    "description": "Nuskaitykite tinklalapio paveikslėlyje esančius QR ir brūkšninius kodus be telefono. QR Code & Barcode Scanner yra nemokamas plėtinys „Firefox“ naršyklei.",
+    "picture": "Violetinis koncerto plakatas su QR kodu, o po žymekliu – meniu punktas „Nuskaityti šį vaizdą“.",
+    "heading": "Kaip nuskaityti QR ar brūkšninį kodą iš paveikslėlio tinklalapyje („Firefox“ plėtinys)",
+    "intro": "Nuskaitykite tinklalapio paveikslėlyje esančius QR ir brūkšninius kodus be telefono. QR Code & Barcode Scanner yra nemokamas plėtinys „Firefox“ naršyklei.",
+    "steps": [
+      "Pridėkite jį prie „Firefox“.",
+      "Spustelėkite paveikslėlį dešiniuoju pelės mygtuku ir pasirinkite „Nuskaityti šį vaizdą“.",
+      "Nukopijuokite kiekvieno kodo tekstą arba patikrinkite nuorodą ir ją atverkite."
+    ],
+    "result": "Jis nuskaito paprastus kodus, kodus su jūsų spalvomis ir logotipu, į piešinį įkomponuotus kodus, produktų brūkšninius kodus ir „Aztec“ kodus iš įlaipinimo kortelių. Viename paveikslėlyje gali būti keli kodai.",
+    "privacy": "Paveikslėliai nuskaitomi jūsų naršyklėje ir niekada neįkeliami į serverį. Paskyros nereikia. Plėtinys veikia 44 kalbomis. Nemokamas, atvirojo kodo.",
+    "note": "Koncertas, kavinė, bilietai ir produktai šiame vaizdo įraše yra išgalvoti, sukurti tik demonstracijai. Šis plėtinys nėra susijęs su „Mozilla“ ir nėra jos patvirtintas.",
+    "lines": [
+      "Šį kvadratą matote visur.",
+      "Nuskaitykite jį.",
+      "Spustelėkite paveikslėlį dešiniuoju mygtuku ir pasirinkite „Nuskaityti šį vaizdą“.",
+      "Kodas virsta tekstu, kurį galite nukopijuoti.",
+      "Brūkšniniai kodai",
+      "Kodai su jūsų spalvomis ir logotipu",
+      "Į piešinį įkomponuoti kodai",
+      "Įlaipinimo kortelės",
+      "Keli kodai viename paveikslėlyje",
+      "Paveikslėliai nuskaitomi jūsų naršyklėje. Į serverį niekas nesiunčiama.",
+      "QR Code & Barcode Scanner. Nemokamas plėtinys „Firefox“ naršyklei."
+    ]
+  },
+  "hu": {
+    "slug": "qr-kod-beolvasasa-keprol-firefox",
+    "title": "QR-kód beolvasása képről Firefox böngészőben",
+    "description": "Olvassa be egy weboldalon lévő kép QR-kódjait és vonalkódjait, telefon nélkül. A QR Code & Barcode Scanner ingyenes bővítmény a Firefoxhoz. Fiók nélkül.",
+    "picture": "Lila koncertplakát QR-kóddal, a mutató alatt a menü „Kép beolvasása” pontja.",
+    "heading": "QR-kód vagy vonalkód beolvasása egy weboldalon lévő képről (Firefox-bővítmény)",
+    "intro": "Olvassa be egy weboldalon lévő kép QR-kódjait és vonalkódjait, telefon nélkül. A QR Code & Barcode Scanner ingyenes bővítmény a Firefoxhoz.",
+    "steps": [
+      "Adja hozzá a Firefoxhoz.",
+      "Kattintson a jobb gombbal egy képre, majd válassza a „Kép beolvasása” lehetőséget.",
+      "Másolja ki a kód szövegét, vagy ellenőrizze a hivatkozást, és nyissa meg."
+    ],
+    "result": "Beolvassa az egyszerű kódokat, a saját színekkel és logóval készült kódokat, a rajzba illesztett kódokat, a termékek vonalkódjait és a beszállókártyák Aztec-kódjait. Egy képen több kód is lehet.",
+    "privacy": "A beolvasás a böngészőjében történik, a képek soha nem kerülnek fel sehová. Nem kell hozzá fiók. A bővítmény 44 nyelven érhető el. Ingyenes és nyílt forráskódú.",
+    "note": "A videóban látható koncert, kávézó, jegyek és termékek kitaláltak, csak a bemutatóhoz készültek. A bővítmény nem áll kapcsolatban a Mozillával, és a Mozilla nem hagyta jóvá.",
+    "lines": [
+      "Ezt a négyzetet mindenhol látni.",
+      "Olvassa be.",
+      "Kattintson a jobb gombbal egy képre, majd válassza a „Kép beolvasása” lehetőséget.",
+      "A kódból másolható szöveg lesz.",
+      "Vonalkódok",
+      "Egyedi kódok, színekkel és logóval",
+      "Rajzba illesztett kódok",
+      "Beszállókártyák",
+      "Több kód egyetlen képen",
+      "A beolvasás a böngészőjében történik. Semmi sem töltődik fel.",
+      "QR Code & Barcode Scanner. Ingyenes bővítmény a Firefoxhoz."
+    ]
+  },
+  "nl": {
+    "slug": "qr-code-scannen-uit-afbeelding-firefox",
+    "title": "QR-code scannen uit een afbeelding in Firefox",
+    "description": "Lees de QR-codes en barcodes in een afbeelding op een webpagina, zonder telefoon. QR Code & Barcode Scanner is een gratis extensie voor Firefox. Zonder account.",
+    "picture": "Een paarse concertposter met een QR-code, en onder de aanwijzer de menuoptie “Deze afbeelding scannen”.",
+    "heading": "QR-code of barcode scannen uit een afbeelding op een webpagina (Firefox-extensie)",
+    "intro": "Lees de QR-codes en barcodes in een afbeelding op een webpagina, zonder telefoon. QR Code & Barcode Scanner is een gratis extensie voor Firefox.",
+    "steps": [
+      "Voeg de extensie toe aan Firefox.",
+      "Klik met de rechtermuisknop op een afbeelding en kies ‘Deze afbeelding scannen’.",
+      "Kopieer de tekst van elke code, of controleer de link en open die daarna."
+    ],
+    "result": "De extensie leest gewone codes, codes in je eigen kleuren en met een logo, codes die in een illustratie zijn verwerkt, barcodes op producten en de Aztec-codes op instapkaarten. Eén afbeelding kan meerdere codes bevatten.",
+    "privacy": "Afbeeldingen worden in je browser gelezen en nooit geüpload. Geen account. De extensie is er in 44 talen. Gratis en open source.",
+    "note": "Het concert, de koffiebar, de tickets en de producten in deze video zijn verzonnen voor de demo. Deze extensie is niet verbonden aan Mozilla en is niet door Mozilla goedgekeurd.",
+    "lines": [
+      "Dit vierkant zie je overal.",
+      "Lees het uit.",
+      "Klik met rechts op een afbeelding en kies ‘Deze afbeelding scannen’.",
+      "De code wordt tekst die je kunt kopiëren.",
+      "Barcodes",
+      "Codes in je eigen kleuren, met een logo",
+      "Codes verwerkt in een illustratie",
+      "Instapkaarten",
+      "Meerdere codes in één afbeelding",
+      "Afbeeldingen worden in je browser gelezen. Er wordt niets geüpload.",
+      "QR Code & Barcode Scanner. Gratis extensie voor Firefox."
+    ]
+  },
+  "nb": {
+    "slug": "skann-qr-kode-fra-bilde-firefox",
+    "title": "Skann en QR-kode fra et bilde i Firefox",
+    "description": "Les QR-koder og strekkoder i et bilde på en nettside, uten telefon. QR Code & Barcode Scanner er en gratis utvidelse for Firefox. Ingen konto. Med undertekster.",
+    "picture": "En lilla konsertplakat med en QR-kode og menyvalget «Skann dette bildet» under pekeren.",
+    "heading": "Skann en QR-kode eller strekkode fra et bilde på en nettside (Firefox-utvidelse)",
+    "intro": "Les QR-koder og strekkoder i et bilde på en nettside, uten telefon. QR Code & Barcode Scanner er en gratis utvidelse for Firefox.",
+    "steps": [
+      "Legg den til i Firefox.",
+      "Høyreklikk på et bilde, og velg «Skann dette bildet».",
+      "Kopier teksten fra hver kode, eller åpne lenken når du har kontrollert den."
+    ],
+    "result": "Den leser enkle koder, koder i dine egne farger og med logo, koder som er tegnet inn i et bilde, strekkoder på varer og Aztec-koder på boardingkort. Det kan være flere koder i ett bilde.",
+    "privacy": "Bildene leses i nettleseren din og lastes aldri opp. Ingen konto. Utvidelsen finnes på 44 språk. Gratis og med åpen kildekode.",
+    "note": "Konserten, kafeen, billettene og produktene i videoen er oppdiktet og bare laget for demoen. Utvidelsen har ingen tilknytning til Mozilla og er ikke godkjent av Mozilla.",
+    "lines": [
+      "Du ser denne firkanten overalt.",
+      "Les den.",
+      "Høyreklikk på et bilde, og velg «Skann dette bildet».",
+      "Koden blir til tekst du kan kopiere.",
+      "Strekkoder",
+      "Koder med egne farger og logo",
+      "Koder tegnet inn i et bilde",
+      "Boardingkort",
+      "Flere koder i ett bilde",
+      "Bildene leses i nettleseren din. Ingenting lastes opp.",
+      "QR Code & Barcode Scanner. Gratis utvidelse for Firefox."
+    ]
+  },
+  "pl": {
+    "slug": "jak-zeskanowac-kod-qr-z-obrazu-firefox",
+    "title": "Jak zeskanować kod QR z obrazu w Firefoksie",
+    "description": "Odczytaj kody QR i kody kreskowe z obrazu na stronie internetowej, bez telefonu. QR Code & Barcode Scanner to darmowe rozszerzenie do przeglądarki Firefox.",
+    "picture": "Fioletowy plakat koncertu z kodem QR, a pod wskaźnikiem polecenie menu „Zeskanuj ten obraz”.",
+    "heading": "Jak zeskanować kod QR lub kreskowy z obrazu na stronie (rozszerzenie do przeglądarki Firefox)",
+    "intro": "Odczytaj kody QR i kody kreskowe z obrazu na stronie internetowej, bez telefonu. QR Code & Barcode Scanner to darmowe rozszerzenie do przeglądarki Firefox.",
+    "steps": [
+      "Dodaj je do przeglądarki Firefox.",
+      "Kliknij obraz prawym przyciskiem myszy i wybierz „Zeskanuj ten obraz”.",
+      "Skopiuj tekst każdego kodu albo sprawdź link i dopiero wtedy go otwórz."
+    ],
+    "result": "Odczytuje proste kody, kody w Twoich kolorach i z logo, kody wkomponowane w ilustrację, kody kreskowe na produktach oraz kody Aztec z kart pokładowych. Na jednym obrazie może być kilka kodów.",
+    "privacy": "Obrazy są odczytywane w Twojej przeglądarce i nigdzie nie są wysyłane. Bez konta. Rozszerzenie działa w 44 językach. Darmowe i open source.",
+    "note": "Koncert, kawiarnia, bilety i produkty w tym filmie są fikcyjne i powstały na potrzeby demonstracji. To rozszerzenie nie jest powiązane z firmą Mozilla i nie jest przez nią rekomendowane.",
+    "lines": [
+      "Ten kwadrat widzisz wszędzie.",
+      "Odczytaj go.",
+      "Kliknij obraz prawym przyciskiem myszy i wybierz „Zeskanuj ten obraz”.",
+      "Kod zamienia się w tekst, który możesz skopiować.",
+      "Kody kreskowe",
+      "Kody we własnych kolorach i z logo",
+      "Kody wkomponowane w ilustrację",
+      "Karty pokładowe",
+      "Kilka kodów na jednym obrazie",
+      "Obrazy są odczytywane w Twojej przeglądarce. Nic nie jest wysyłane.",
+      "QR Code & Barcode Scanner. Darmowe rozszerzenie do przeglądarki Firefox."
+    ]
+  },
+  "pt-BR": {
+    "slug": "como-ler-qr-code-de-uma-imagem-firefox",
+    "title": "Como ler QR Code de uma imagem no Firefox",
+    "description": "Leia os QR Codes e os códigos de barras de uma imagem em uma página da web, sem usar o celular. As imagens não saem do seu computador. Sem conta. Com legendas.",
+    "picture": "Um cartaz de show roxo com um QR Code e a opção “Escanear esta imagem” do menu sob o ponteiro.",
+    "heading": "Como ler QR Code e código de barras de uma imagem na web (extensão para Firefox)",
+    "intro": "Leia os QR Codes e os códigos de barras de uma imagem em uma página da web, sem usar o celular. O QR Code & Barcode Scanner é uma extensão gratuita para o Firefox.",
+    "steps": [
+      "Adicione a extensão ao Firefox.",
+      "Clique com o botão direito em uma imagem e escolha “Escanear esta imagem”.",
+      "Copie o texto de cada código ou abra o link depois de conferir o endereço."
+    ],
+    "result": "Lê códigos simples, códigos com as suas cores e um logo, códigos integrados a uma ilustração, códigos de barras de produtos e os códigos Aztec dos cartões de embarque. Uma única imagem pode ter vários códigos.",
+    "privacy": "As imagens são lidas no seu navegador e nunca são enviadas. Sem cadastro. A extensão está disponível em 44 idiomas. Gratuita e de código aberto.",
+    "note": "O show, a cafeteria, os ingressos e os produtos deste vídeo são exemplos fictícios, criados para a demonstração. Esta extensão não é afiliada à Mozilla nem endossada por ela.",
+    "lines": [
+      "Você vê este quadrado em todo lugar.",
+      "Leia o código.",
+      "Clique com o botão direito em uma imagem e escolha “Escanear esta imagem”.",
+      "O código vira um texto que você pode copiar.",
+      "Códigos de barras",
+      "Códigos personalizados, com cores e logo",
+      "Códigos integrados a uma ilustração",
+      "Cartões de embarque",
+      "Vários códigos em uma única imagem",
+      "As imagens são lidas no seu navegador. Nada é enviado.",
+      "QR Code & Barcode Scanner. Extensão gratuita para o Firefox."
+    ]
+  },
+  "pt-PT": {
+    "slug": "ler-qr-code-numa-imagem-firefox",
+    "title": "Ler um QR Code numa imagem web com o Firefox",
+    "description": "Leia os QR Codes e os códigos de barras de uma imagem numa página web, sem telemóvel. O QR Code & Barcode Scanner é uma extensão gratuita para o Firefox.",
+    "picture": "Um cartaz de concerto roxo com um QR Code e a opção «Ler esta imagem» do menu sob o ponteiro.",
+    "heading": "Ler um QR Code ou código de barras numa imagem de uma página web (extensão para Firefox)",
+    "intro": "Leia os QR Codes e os códigos de barras de uma imagem numa página web, sem telemóvel. O QR Code & Barcode Scanner é uma extensão gratuita para o Firefox.",
+    "steps": [
+      "Adicione a extensão ao Firefox.",
+      "Clique com o botão direito do rato numa imagem e escolha «Ler esta imagem».",
+      "Copie o texto de cada código ou abra a ligação depois de a verificar."
+    ],
+    "result": "Lê códigos simples, códigos com as suas cores e um logótipo, códigos integrados numa ilustração, códigos de barras de produtos e os códigos Aztec dos cartões de embarque. Uma só imagem pode conter vários códigos.",
+    "privacy": "As imagens são lidas no seu navegador e nunca são enviadas. Sem registo. A extensão está disponível em 44 idiomas. Gratuita e de código aberto.",
+    "note": "O concerto, o café, os bilhetes e os produtos deste vídeo são exemplos fictícios, criados para a demonstração. Esta extensão não está associada à Mozilla nem é aprovada por ela.",
+    "lines": [
+      "Este quadrado está em todo o lado.",
+      "Leia-o.",
+      "Clique com o botão direito do rato numa imagem e escolha «Ler esta imagem».",
+      "O código passa a ser texto que pode copiar.",
+      "Códigos de barras",
+      "Códigos personalizados, com cores e logótipo",
+      "Códigos integrados numa ilustração",
+      "Cartões de embarque",
+      "Vários códigos numa só imagem",
+      "As imagens são lidas no seu navegador. Nada é enviado.",
+      "QR Code & Barcode Scanner. Extensão gratuita para o Firefox."
+    ]
+  },
+  "ro": {
+    "slug": "scanare-cod-qr-dintr-o-imagine-firefox",
+    "title": "Scanare cod QR dintr-o imagine în Firefox",
+    "description": "Citește codurile QR și codurile de bare dintr-o imagine de pe o pagină web, fără telefon. QR Code & Barcode Scanner este o extensie gratuită pentru Firefox.",
+    "picture": "Un afiș de concert mov cu un cod QR și opțiunea „Scanează această imagine” din meniu sub cursor.",
+    "heading": "Scanare cod QR sau cod de bare dintr-o imagine de pe o pagină web (extensie Firefox)",
+    "intro": "Citește codurile QR și codurile de bare dintr-o imagine de pe o pagină web, fără telefon. QR Code & Barcode Scanner este o extensie gratuită pentru Firefox.",
+    "steps": [
+      "Adaug-o în Firefox.",
+      "Dă clic dreapta pe o imagine și alege „Scanează această imagine”.",
+      "Copiază textul fiecărui cod sau deschide linkul după ce îl verifici."
+    ],
+    "result": "Citește coduri simple, coduri în culorile tale și cu un logo, coduri integrate într-o ilustrație, coduri de bare de pe produse și codurile Aztec de pe cărțile de îmbarcare. O singură imagine poate conține mai multe coduri.",
+    "privacy": "Imaginile sunt citite în browserul tău și nu ajung niciodată pe un server. Fără cont. Extensia este disponibilă în 44 de limbi. Gratuită și open source.",
+    "note": "Concertul, cafeneaua, biletele și produsele din acest videoclip sunt exemple fictive, create pentru demonstrație. Extensia nu este afiliată la Mozilla și nu este aprobată de Mozilla.",
+    "lines": [
+      "Vezi acest pătrat peste tot.",
+      "Citește-l.",
+      "Dă clic dreapta pe o imagine și alege „Scanează această imagine”.",
+      "Codul devine text pe care îl poți copia.",
+      "Coduri de bare",
+      "Coduri în culorile tale, cu logo",
+      "Coduri integrate într-o ilustrație",
+      "Cărți de îmbarcare",
+      "Mai multe coduri într-o singură imagine",
+      "Imaginile sunt citite în browserul tău. Nu se încarcă nimic.",
+      "QR Code & Barcode Scanner. Extensie gratuită pentru Firefox."
+    ]
+  },
+  "sk": {
+    "slug": "ako-nacitat-qr-kod-z-obrazka-firefox",
+    "title": "Ako načítať QR kód z obrázka vo Firefoxe",
+    "description": "Prečítajte QR kódy a čiarové kódy z obrázka na webovej stránke, bez telefónu. QR Code & Barcode Scanner je bezplatné rozšírenie pre Firefox. S titulkami.",
+    "picture": "Fialový plagát koncertu s QR kódom a pod ukazovateľom položka ponuky „Naskenovať tento obrázok“.",
+    "heading": "Ako načítať QR kód alebo čiarový kód z obrázka na webe (rozšírenie pre Firefox)",
+    "intro": "Prečítajte QR kódy a čiarové kódy z obrázka na webovej stránke, bez telefónu. QR Code & Barcode Scanner je bezplatné rozšírenie pre Firefox.",
+    "steps": [
+      "Pridajte si ho do Firefoxu.",
+      "Kliknite na obrázok pravým tlačidlom a vyberte „Naskenovať tento obrázok“.",
+      "Pri každom kóde môžete skopírovať text alebo po kontrole otvoriť odkaz."
+    ],
+    "result": "Prečíta jednoduché kódy, kódy vo vašich farbách a s logom, kódy zakreslené do ilustrácie, čiarové kódy na výrobkoch aj kódy Aztec z palubných lístkov. Na jednom obrázku môže byť aj niekoľko kódov.",
+    "privacy": "Obrázky sa čítajú vo vašom prehliadači a nikam sa nenahrávajú. Bez účtu. Rozšírenie ovláda 44 jazykov. Zadarmo a s otvoreným zdrojovým kódom.",
+    "note": "Koncert, kaviareň, vstupenky aj výrobky v tomto videu sú vymyslené a vznikli len na ukážku. Toto rozšírenie nie je spojené so spoločnosťou Mozilla a nie je ňou schválené.",
+    "lines": [
+      "Tento štvorec vidíte všade.",
+      "Prečítajte ho.",
+      "Kliknite na obrázok pravým tlačidlom a vyberte „Naskenovať tento obrázok“.",
+      "Z kódu sa stane text, ktorý môžete skopírovať.",
+      "Čiarové kódy",
+      "Kódy vo vlastných farbách a s logom",
+      "Kódy zakreslené do ilustrácie",
+      "Palubné lístky",
+      "Viac kódov na jednom obrázku",
+      "Obrázky sa čítajú vo vašom prehliadači. Nič sa nenahráva.",
+      "QR Code & Barcode Scanner. Bezplatné rozšírenie pre Firefox."
+    ]
+  },
+  "sl": {
+    "slug": "kako-prebrati-qr-kodo-s-slike-firefox",
+    "title": "Kako prebrati QR kodo s slike v Firefoxu",
+    "description": "Preberite QR kode in črtne kode s slike na spletni strani, brez telefona. QR Code & Barcode Scanner je brezplačna razširitev za Firefox. S podnapisi.",
+    "picture": "Vijoličen koncertni plakat s QR kodo, pod kazalcem pa ukaz »Preglej to sliko« v meniju.",
+    "heading": "Kako prebrati QR kodo ali črtno kodo s slike na spletni strani (razširitev za Firefox)",
+    "intro": "Preberite QR kode in črtne kode s slike na spletni strani, brez telefona. QR Code & Barcode Scanner je brezplačna razširitev za Firefox.",
+    "steps": [
+      "Dodajte jo v Firefox.",
+      "Sliko kliknite z desno tipko miške in izberite »Preglej to sliko«.",
+      "Kopirajte besedilo posamezne kode ali preverite povezavo in jo odprite."
+    ],
+    "result": "Prebere preproste kode, kode v vaših barvah in z logotipom, kode, vrisane v ilustracijo, črtne kode na izdelkih in kode Aztec na letalskih vstopnih kuponih. Na eni sliki je lahko več kod.",
+    "privacy": "Slike se preberejo v vašem brskalniku in se nikoli ne naložijo na splet. Brez računa. Razširitev je na voljo v 44 jezikih. Brezplačna in odprtokodna.",
+    "note": "Koncert, kavarna, vstopnice in izdelki v tem videu so izmišljeni in narejeni samo za predstavitev. Ta razširitev ni povezana z družbo Mozilla in nima njene odobritve.",
+    "lines": [
+      "Ta kvadrat vidite povsod.",
+      "Preberite ga.",
+      "Sliko kliknite z desno tipko miške in izberite »Preglej to sliko«.",
+      "Koda postane besedilo, ki ga lahko kopirate.",
+      "Črtne kode",
+      "Kode v vaših barvah in z logotipom",
+      "Kode, vrisane v ilustracijo",
+      "Letalski vstopni kuponi",
+      "Več kod na eni sliki",
+      "Slike se preberejo v vašem brskalniku. Nič se ne naloži na splet.",
+      "QR Code & Barcode Scanner. Brezplačna razširitev za Firefox."
+    ]
+  },
+  "sr": {
+    "slug": "skeniranje-qr-koda-sa-slike-firefox",
+    "title": "Skeniranje QR koda sa slike u Firefoxu",
+    "description": "Pročitajte QR kodove i bar kodove sa slike na veb stranici, bez telefona. QR Code & Barcode Scanner je besplatan dodatak za Firefox. Bez naloga. Uz srpski titl.",
+    "picture": "Ljubičasti koncertni plakat sa QR kodom, a ispod pokazivača stavka menija „Скенирај ову слику“.",
+    "heading": "Skeniranje QR koda ili bar koda sa slike na veb stranici (dodatak za Firefox)",
+    "intro": "Pročitajte QR kodove i bar kodove sa slike na veb stranici, bez telefona. QR Code & Barcode Scanner je besplatan dodatak za Firefox.",
+    "steps": [
+      "Dodajte ga u Firefox.",
+      "Kliknite desnim tasterom miša na sliku i izaberite „Скенирај ову слику“.",
+      "Kopirajte tekst svakog koda ili otvorite link kada ga proverite."
+    ],
+    "result": "Čita jednostavne kodove, kodove u vašim bojama i sa logotipom, kodove uklopljene u ilustraciju, bar kodove na proizvodima i Aztec kodove na bording kartama. Na jednoj slici može biti više kodova.",
+    "privacy": "Slike se čitaju u vašem pregledaču i nikada se ne šalju na server. Bez naloga. Dodatak je dostupan na 44 jezika. Besplatan je i otvorenog koda.",
+    "note": "Koncert, kafić, ulaznice i proizvodi u ovom videu su izmišljeni primeri, napravljeni za demo. Ovaj dodatak nije povezan sa kompanijom Mozilla, niti ga je ona odobrila.",
+    "lines": [
+      "Ovaj kvadrat viđate svuda.",
+      "Pročitajte ga.",
+      "Kliknite desnim tasterom miša na sliku i izaberite „Скенирај ову слику“.",
+      "Kod postaje tekst koji možete da kopirate.",
+      "Bar kodovi",
+      "Kodovi u vašim bojama i sa logotipom",
+      "Kodovi uklopljeni u ilustraciju",
+      "Bording karte",
+      "Više kodova na jednoj slici",
+      "Slike se čitaju u vašem pregledaču. Ništa se ne šalje.",
+      "QR Code & Barcode Scanner. Besplatan dodatak za Firefox."
+    ]
+  },
+  "fi": {
+    "slug": "lue-qr-koodi-kuvasta-firefox",
+    "title": "Lue QR-koodi verkkosivun kuvasta Firefoxilla",
+    "description": "Lue verkkosivun kuvassa olevat QR-koodit ja viivakoodit ilman puhelinta. QR Code & Barcode Scanner on ilmainen laajennus Firefoxiin. Tekstitys suomeksi.",
+    "picture": "Violetti konserttijuliste, jossa on QR-koodi, ja osoittimen alla valikon komento ”Skannaa tämä kuva”.",
+    "heading": "Lue QR-koodi tai viivakoodi verkkosivun kuvasta (Firefox-laajennus)",
+    "intro": "Lue verkkosivun kuvassa olevat QR-koodit ja viivakoodit ilman puhelinta. QR Code & Barcode Scanner on ilmainen laajennus Firefoxiin.",
+    "steps": [
+      "Lisää se Firefoxiin.",
+      "Napsauta kuvaa hiiren oikealla painikkeella ja valitse ”Skannaa tämä kuva”.",
+      "Kopioi koodin teksti tai avaa linkki, kun olet tarkistanut sen."
+    ],
+    "result": "Se lukee tavallisia koodeja, omilla väreillä ja logolla varustettuja koodeja, kuvitukseen piirrettyjä koodeja, tuotteiden viivakoodeja ja tarkastuskorttien Aztec-koodeja. Yhdessä kuvassa voi olla useita koodeja.",
+    "privacy": "Kuvat luetaan selaimessasi, eikä niitä koskaan lähetetä palvelimelle. Tiliä ei tarvita. Laajennus toimii 44 kielellä. Ilmainen ja avointa lähdekoodia.",
+    "note": "Videon konsertti, kahvila, liput ja tuotteet ovat keksittyjä, ja ne on tehty vain esittelyä varten. Laajennuksella ei ole yhteyttä Mozillaan, eikä Mozilla ole hyväksynyt sitä.",
+    "lines": [
+      "Tämä neliö näkyy kaikkialla.",
+      "Lue se.",
+      "Napsauta kuvaa oikealla painikkeella ja valitse ”Skannaa tämä kuva”.",
+      "Koodi muuttuu tekstiksi, jonka voit kopioida.",
+      "Viivakoodit",
+      "Koodit omilla väreillä ja logolla",
+      "Kuvitukseen piirretyt koodit",
+      "Tarkastuskortit",
+      "Useita koodeja yhdessä kuvassa",
+      "Kuvat luetaan selaimessasi. Mitään ei lähetetä.",
+      "QR Code & Barcode Scanner. Ilmainen laajennus Firefoxiin."
+    ]
+  },
+  "sv": {
+    "slug": "skanna-qr-kod-fran-bild-firefox",
+    "title": "Skanna en QR-kod från en bild i Firefox",
+    "description": "Läs av QR-koder och streckkoder i en bild på en webbsida, utan telefon. QR Code & Barcode Scanner är ett gratis tillägg för Firefox. Med undertexter.",
+    "picture": "En lila konsertaffisch med en QR-kod och menyvalet ”Skanna den här bilden” under pekaren.",
+    "heading": "Skanna en QR-kod eller streckkod från en bild på en webbsida (Firefox-tillägg)",
+    "intro": "Läs av QR-koder och streckkoder i en bild på en webbsida, utan telefon. QR Code & Barcode Scanner är ett gratis tillägg för Firefox.",
+    "steps": [
+      "Lägg till det i Firefox.",
+      "Högerklicka på en bild och välj ”Skanna den här bilden”.",
+      "Kopiera texten från varje kod, eller öppna länken när du har kontrollerat den."
+    ],
+    "result": "Det läser enkla koder, koder i dina egna färger och med logotyp, koder som är inritade i en bild, streckkoder på varor och Aztec-koder på boardingkort. Det kan finnas flera koder i en och samma bild.",
+    "privacy": "Bilderna läses av i din webbläsare och laddas aldrig upp. Inget konto. Tillägget finns på 44 språk. Gratis och med öppen källkod.",
+    "note": "Konserten, kaféet, biljetterna och produkterna i videon är påhittade och finns bara här som exempel. Tillägget har ingen koppling till Mozilla och är inte godkänt av Mozilla.",
+    "lines": [
+      "Du ser den här fyrkanten överallt.",
+      "Läs av den.",
+      "Högerklicka på en bild och välj ”Skanna den här bilden”.",
+      "Koden blir text som du kan kopiera.",
+      "Streckkoder",
+      "Koder med egna färger och logotyp",
+      "Koder inritade i en bild",
+      "Boardingkort",
+      "Flera koder i samma bild",
+      "Bilderna läses av i din webbläsare. Ingenting laddas upp.",
+      "QR Code & Barcode Scanner. Gratis tillägg för Firefox."
+    ]
+  },
+  "vi": {
+    "slug": "cach-quet-ma-qr-tu-anh-firefox",
+    "title": "Cách quét mã QR từ ảnh trên web bằng Firefox",
+    "description": "Đọc mã QR và mã vạch trong ảnh trên trang web mà không cần điện thoại. QR Code & Barcode Scanner là tiện ích miễn phí cho Firefox. Có phụ đề tiếng Việt.",
+    "picture": "Áp phích hòa nhạc màu tím có mã QR, và mục “Quét ảnh này” của trình đơn dưới con trỏ.",
+    "heading": "Cách quét mã QR và mã vạch từ ảnh trên trang web (tiện ích Firefox)",
+    "intro": "Đọc mã QR và mã vạch trong ảnh trên trang web mà không cần điện thoại. QR Code & Barcode Scanner là tiện ích miễn phí cho Firefox.",
+    "steps": [
+      "Thêm tiện ích vào Firefox.",
+      "Nhấp chuột phải vào ảnh rồi chọn “Quét ảnh này”.",
+      "Sao chép nội dung của từng mã, hoặc kiểm tra liên kết rồi mở."
+    ],
+    "result": "Tiện ích đọc được mã đơn giản, mã có màu sắc và logo riêng của bạn, mã vẽ lồng trong tranh minh họa, mã vạch trên sản phẩm và mã Aztec trên thẻ lên máy bay. Một tấm ảnh có thể chứa nhiều mã.",
+    "privacy": "Ảnh được đọc ngay trong trình duyệt của bạn và không bao giờ được tải lên. Không cần tài khoản. Tiện ích hỗ trợ 44 ngôn ngữ. Miễn phí và mã nguồn mở.",
+    "note": "Buổi hòa nhạc, quán cà phê, vé và các sản phẩm trong video là hư cấu, được tạo ra để minh họa. Tiện ích này không liên kết với Mozilla và không được Mozilla chứng thực.",
+    "lines": [
+      "Ô vuông này có ở khắp mọi nơi.",
+      "Hãy đọc mã.",
+      "Nhấp chuột phải vào ảnh rồi chọn “Quét ảnh này”.",
+      "Mã trở thành văn bản mà bạn có thể sao chép.",
+      "Mã vạch",
+      "Mã có màu sắc và logo riêng",
+      "Mã vẽ lồng trong tranh minh họa",
+      "Thẻ lên máy bay",
+      "Nhiều mã trong một tấm ảnh",
+      "Ảnh được đọc ngay trong trình duyệt. Không tải gì lên.",
+      "QR Code & Barcode Scanner. Tiện ích miễn phí cho Firefox."
+    ]
+  },
+  "tr": {
+    "slug": "gorselden-qr-kod-okuma-firefox",
+    "title": "Firefox’ta görselden QR kod (karekod) okuma",
+    "description": "Bir web sayfasındaki görselin QR kodlarını (karekodlarını) ve barkodlarını telefon kullanmadan okuyun. Görseller bilgisayarınızdan çıkmaz. Türkçe altyazılı.",
+    "picture": "Üzerinde QR kod olan mor bir konser afişi ve işaretçinin altında “Bu görseli tara” menü komutu.",
+    "heading": "Web sayfasındaki görselden QR kod (karekod) ve barkod okuma (Firefox eklentisi)",
+    "intro": "Bir web sayfasındaki görselin QR kodlarını (karekodlarını) ve barkodlarını telefon kullanmadan okuyun. QR Code & Barcode Scanner, Firefox için ücretsiz bir eklentidir.",
+    "steps": [
+      "Eklentiyi Firefox’a ekleyin.",
+      "Bir görsele sağ tıklayın ve “Bu görseli tara” komutunu seçin.",
+      "Her kodun metnini kopyalayın veya bağlantıyı kontrol edip açın."
+    ],
+    "result": "Sade kodları, kendi renklerinizi ve logonuzu taşıyan kodları, bir çizimin içine yerleştirilmiş kodları, ürün barkodlarını ve biniş kartlarındaki Aztec kodlarını okur. Tek bir görselde birden fazla kod olabilir.",
+    "privacy": "Görseller tarayıcınızda okunur ve hiçbir yere yüklenmez. Hesap gerekmez. Eklenti 44 dilde kullanılabilir. Ücretsiz ve açık kaynaklı.",
+    "note": "Bu videodaki konser, kafe, biletler ve ürünler gerçek değildir, demo için hazırlanmış örneklerdir. Bu eklentinin Mozilla ile bir bağlantısı yoktur ve eklenti Mozilla’nın onayını taşımaz.",
+    "lines": [
+      "Bu kareyi her yerde görüyorsunuz.",
+      "Okuyun.",
+      "Bir görsele sağ tıklayın ve “Bu görseli tara” komutunu seçin.",
+      "Kod, kopyalayabileceğiniz bir metne dönüşür.",
+      "Barkodlar",
+      "Kendi renkleriniz ve logonuzla kodlar",
+      "Bir çizimin içine yerleştirilmiş kodlar",
+      "Biniş kartları",
+      "Tek görselde birden fazla kod",
+      "Görseller tarayıcınızda okunur. Hiçbir şey yüklenmez.",
+      "QR Code & Barcode Scanner. Firefox için ücretsiz eklenti."
+    ]
+  },
+  "el": {
+    "slug": "sarosi-qr-code-apo-eikona-firefox",
+    "title": "Σκανάρισμα QR code από εικόνα με Firefox",
+    "description": "Διαβάστε τα QR code και τα barcode σε μια εικόνα ιστοσελίδας, χωρίς κινητό. Το QR Code & Barcode Scanner είναι μια δωρεάν επέκταση για τον Firefox.",
+    "picture": "Μια μοβ αφίσα συναυλίας με QR code και η επιλογή «Σάρωση αυτής της εικόνας» του μενού κάτω από τον δείκτη.",
+    "heading": "Σκανάρισμα QR code και barcode από εικόνα σε ιστοσελίδα (επέκταση για Firefox)",
+    "intro": "Διαβάστε τα QR code και τα barcode σε μια εικόνα ιστοσελίδας, χωρίς κινητό. Το QR Code & Barcode Scanner είναι μια δωρεάν επέκταση για τον Firefox.",
+    "steps": [
+      "Προσθέστε την στον Firefox.",
+      "Κάντε δεξί κλικ σε μια εικόνα και επιλέξτε «Σάρωση αυτής της εικόνας».",
+      "Αντιγράψτε το κείμενο κάθε κωδικού ή ανοίξτε τον σύνδεσμο, αφού τον ελέγξετε."
+    ],
+    "result": "Διαβάζει απλούς κωδικούς, κωδικούς με τα χρώματα και το λογότυπό σας, κωδικούς ενσωματωμένους σε ένα σχέδιο, barcode σε προϊόντα και τους κωδικούς Aztec στις κάρτες επιβίβασης. Μια εικόνα μπορεί να έχει περισσότερους από έναν κωδικούς.",
+    "privacy": "Οι εικόνες διαβάζονται στο πρόγραμμα περιήγησής σας και δεν ανεβαίνουν ποτέ σε διακομιστή. Χωρίς λογαριασμό. Η επέκταση διατίθεται σε 44 γλώσσες. Δωρεάν και ανοιχτού κώδικα.",
+    "note": "Η συναυλία, το καφέ, τα εισιτήρια και τα προϊόντα στο βίντεο δεν είναι πραγματικά, φτιάχτηκαν για την επίδειξη. Η επέκταση δεν συνδέεται με τη Mozilla ούτε έχει την έγκρισή της.",
+    "lines": [
+      "Αυτό το τετράγωνο το βλέπετε παντού.",
+      "Διαβάστε το.",
+      "Κάντε δεξί κλικ σε μια εικόνα και επιλέξτε «Σάρωση αυτής της εικόνας».",
+      "Ο κωδικός γίνεται κείμενο που μπορείτε να αντιγράψετε.",
+      "Barcode",
+      "Κωδικοί με δικά σας χρώματα και λογότυπο",
+      "Κωδικοί ενσωματωμένοι σε ένα σχέδιο",
+      "Κάρτες επιβίβασης",
+      "Πολλοί κωδικοί σε μία εικόνα",
+      "Ανάγνωση στο πρόγραμμα περιήγησής σας. Τίποτα δεν ανεβαίνει.",
+      "QR Code & Barcode Scanner. Δωρεάν επέκταση για τον Firefox."
+    ]
+  },
+  "bg": {
+    "slug": "skanirane-na-qr-kod-ot-snimka-firefox",
+    "title": "Сканиране на QR код от снимка с Firefox",
+    "description": "Прочетете QR кодовете и баркодовете в изображение от уеб страница, без телефон. QR Code & Barcode Scanner е безплатно разширение за Firefox. Със субтитри.",
+    "picture": "Лилав концертен плакат с QR код, а под показалеца е командата „Сканиране на това изображение“ от менюто.",
+    "heading": "Сканиране на QR код или баркод от изображение в уеб страница (разширение за Firefox)",
+    "intro": "Прочетете QR кодовете и баркодовете в изображение от уеб страница, без телефон. QR Code & Barcode Scanner е безплатно разширение за Firefox.",
+    "steps": [
+      "Добавете го към Firefox.",
+      "Щракнете с десния бутон върху изображение и изберете „Сканиране на това изображение“.",
+      "Копирайте текста на всеки код или отворете връзката, след като я проверите."
+    ],
+    "result": "Чете обикновени кодове, кодове с Вашите цветове и лого, кодове, вградени в рисунка, баркодове на продукти и кодовете Aztec от бордните карти. В едно изображение може да има няколко кода.",
+    "privacy": "Изображенията се разчитат във Вашия браузър и никога не се качват на сървър. Без регистрация. Разширението е налично на 44 езика. Безплатно и с отворен код.",
+    "note": "Концертът, кафенето, билетите и продуктите във видеото са измислени примери, създадени за демонстрацията. Разширението не е свързано с Mozilla и не е одобрено от Mozilla.",
+    "lines": [
+      "Този квадрат е навсякъде.",
+      "Прочетете го.",
+      "Щракнете с десния бутон върху изображение и изберете „Сканиране на това изображение“.",
+      "Кодът става текст, който можете да копирате.",
+      "Баркодове",
+      "Кодове с Вашите цветове и лого",
+      "Кодове, вградени в рисунка",
+      "Бордни карти",
+      "Няколко кода в едно изображение",
+      "Изображенията се разчитат в браузъра Ви. Нищо не се качва.",
+      "QR Code & Barcode Scanner. Безплатно разширение за Firefox."
+    ]
+  },
+  "ru": {
+    "slug": "skanirovat-qr-kod-s-kartinki-firefox",
+    "title": "Как отсканировать QR-код с картинки в Firefox",
+    "description": "Читайте QR-коды и штрихкоды с картинки на веб-странице, без телефона. Для этого есть бесплатное расширение для Firefox, QR Code & Barcode Scanner. С субтитрами.",
+    "picture": "Фиолетовая афиша концерта с QR-кодом, а под указателем пункт меню «Сканировать это изображение».",
+    "heading": "Как отсканировать QR-код или штрихкод с картинки на сайте (расширение для Firefox)",
+    "intro": "Читайте QR-коды и штрихкоды с картинки на веб-странице, без телефона. Для этого есть бесплатное расширение для Firefox, QR Code & Barcode Scanner.",
+    "steps": [
+      "Добавьте его в Firefox.",
+      "Щёлкните по картинке правой кнопкой мыши и выберите «Сканировать это изображение».",
+      "Скопируйте текст нужного кода или проверьте ссылку и откройте её."
+    ],
+    "result": "Расширение читает простые коды, коды в ваших цветах и с логотипом, коды, вписанные в рисунок, штрихкоды на товарах и коды Aztec с посадочных талонов. На одной картинке может быть несколько кодов.",
+    "privacy": "Картинки читаются в вашем браузере и никуда не отправляются. Аккаунт не нужен. Расширение доступно на 44 языках. Бесплатно, с открытым исходным кодом.",
+    "note": "Концерт, кафе, билеты и товары в этом ролике вымышлены, они созданы для демонстрации. Это расширение не связано с Mozilla и не одобрено ею.",
+    "lines": [
+      "Этот квадрат вы видите повсюду.",
+      "Прочитайте его.",
+      "Щёлкните по картинке правой кнопкой мыши и выберите «Сканировать это изображение».",
+      "Код превращается в текст, который можно скопировать.",
+      "Штрихкоды",
+      "Коды в ваших цветах и с логотипом",
+      "Коды, вписанные в рисунок",
+      "Посадочные талоны",
+      "Несколько кодов на одной картинке",
+      "Картинки читаются в вашем браузере. Ничего не отправляется.",
+      "QR Code & Barcode Scanner. Бесплатное расширение для Firefox."
+    ]
+  },
+  "uk": {
+    "slug": "vidskanuvaty-qr-kod-iz-zobrazhennia-firefox",
+    "title": "Як відсканувати QR-код із зображення у Firefox",
+    "description": "Читайте QR-коди та штрихкоди із зображення на вебсторінці, без телефона. Для цього є безплатне розширення для Firefox, QR Code & Barcode Scanner. Із субтитрами.",
+    "picture": "Фіолетова афіша концерту з QR-кодом, а під вказівником пункт меню «Сканувати це зображення».",
+    "heading": "Як відсканувати QR-код або штрихкод із зображення на сайті (розширення для Firefox)",
+    "intro": "Читайте QR-коди та штрихкоди із зображення на вебсторінці, без телефона. Для цього є безплатне розширення для Firefox, QR Code & Barcode Scanner.",
+    "steps": [
+      "Додайте його до Firefox.",
+      "Клацніть зображення правою кнопкою миші й виберіть «Сканувати це зображення».",
+      "Скопіюйте текст потрібного коду або перевірте посилання й відкрийте його."
+    ],
+    "result": "Розширення читає прості коди, коди у ваших кольорах і з логотипом, коди, вписані в малюнок, штрихкоди на товарах і коди Aztec із посадкових талонів. На одному зображенні може бути кілька кодів.",
+    "privacy": "Зображення читаються у вашому браузері й нікуди не надсилаються. Акаунт не потрібен. Розширення доступне 44 мовами. Безплатно, з відкритим кодом.",
+    "note": "Концерт, кафе, квитки й товари в цьому відео вигадані, їх створено для демонстрації. Це розширення не пов’язане з Mozilla і не схвалене нею.",
+    "lines": [
+      "Цей квадрат ви бачите всюди.",
+      "Прочитайте його.",
+      "Клацніть зображення правою кнопкою миші й виберіть «Сканувати це зображення».",
+      "Код стає текстом, який можна скопіювати.",
+      "Штрихкоди",
+      "Коди у ваших кольорах і з логотипом",
+      "Коди, вписані в малюнок",
+      "Посадкові талони",
+      "Кілька кодів на одному зображенні",
+      "Зображення читаються у вашому браузері. Нічого не надсилається.",
+      "QR Code & Barcode Scanner. Безплатне розширення для Firefox."
+    ]
+  },
+  "he": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "איך לסרוק קוד QR מתוך תמונה בדפדפן Firefox",
+    "description": "קראו קודי QR וברקודים מתוך תמונה בדף אינטרנט, בלי טלפון. הורידו את התוסף החינמי QR Code & Barcode Scanner ל־Firefox. בלי חשבון. התמונות לא יוצאות מהמחשב שלכם.",
+    "picture": "כרזת הופעה סגולה עם קוד QR, ומתחת לסמן הפקודה ״סריקת התמונה הזו״ בתפריט.",
+    "heading": "סריקת קוד QR או ברקוד מתמונה בדף אינטרנט (תוסף ל־Firefox)",
+    "intro": "קראו קודי QR וברקודים מתוך תמונה בדף אינטרנט, בלי טלפון. הורידו את התוסף החינמי QR Code & Barcode Scanner ל־Firefox.",
+    "steps": [
+      "הוסיפו אותו ל־Firefox.",
+      "לחצו לחיצה ימנית על תמונה ובחרו ״סריקת התמונה הזו״.",
+      "העתיקו את הטקסט של כל קוד, או פתחו את הקישור אחרי שבדקתם אותו."
+    ],
+    "result": "התוסף קורא קודים פשוטים, קודים בצבעים שלכם ועם לוגו, קודים שמשולבים באיור, ברקודים של מוצרים וקודי Aztec בכרטיסי עלייה למטוס. בתמונה אחת יכולים להיות כמה קודים.",
+    "privacy": "התמונות נקראות בדפדפן שלכם ואף פעם לא מועלות. בלי חשבון. התוסף זמין ב־44 שפות. חינם ובקוד פתוח.",
+    "note": "ההופעה, בית הקפה, הכרטיסים והמוצרים בסרטון בדויים ונוצרו לצורך ההדגמה. התוסף אינו קשור ל־Mozilla ואינו מאושר על ידה.",
+    "lines": [
+      "את הריבוע הזה רואים בכל מקום.",
+      "קראו אותו.",
+      "לחצו לחיצה ימנית על תמונה ובחרו ״סריקת התמונה הזו״.",
+      "הקוד הופך לטקסט שאפשר להעתיק.",
+      "ברקודים",
+      "קודים מעוצבים, עם צבעים ולוגו",
+      "קודים שמשולבים באיור",
+      "כרטיסי עלייה למטוס",
+      "כמה קודים בתמונה אחת",
+      "התמונות נקראות בדפדפן שלכם. שום דבר לא מועלה.",
+      "תוסף חינמי ל־Firefox: QR Code & Barcode Scanner"
+    ]
+  },
+  "ar": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "كيفية قراءة رمز QR من صورة في متصفح Firefox",
+    "description": "اقرأ رموز QR والباركود الموجودة في صورة على صفحة ويب، من دون هاتف. QR Code & Barcode Scanner إضافة مجانية لمتصفح Firefox. من دون حساب. مع ترجمة عربية.",
+    "picture": "ملصق حفل موسيقي بنفسجي عليه رمز QR، وخيار «مسح هذه الصورة» في القائمة تحت المؤشر.",
+    "heading": "قراءة رمز QR والباركود من صورة في صفحة ويب (إضافة لمتصفح Firefox)",
+    "intro": "اقرأ رموز QR والباركود الموجودة في صورة على صفحة ويب، من دون هاتف. QR Code & Barcode Scanner إضافة مجانية لمتصفح Firefox.",
+    "steps": [
+      "ثبّت الإضافة في Firefox.",
+      "انقر بزر الفأرة الأيمن على صورة، ثم اختر «مسح هذه الصورة».",
+      "انسخ نص كل رمز، أو افتح الرابط بعد التحقق منه."
+    ],
+    "result": "تقرأ الإضافة الرموز البسيطة، والرموز المصمّمة بألوانك وشعارك، والرموز المدمجة في رسم، وباركود المنتجات، ورموز Aztec على بطاقات الصعود إلى الطائرة. وقد تحتوي الصورة الواحدة على عدة رموز.",
+    "privacy": "تُقرأ الصور داخل متصفحك ولا تُرفع أبدًا. لا تحتاج إلى حساب. الإضافة متوفرة بـ 44 لغة. مجانية ومفتوحة المصدر.",
+    "note": "الحفل والمقهى والتذاكر والمنتجات في هذا الفيديو وهمية، أُعدّت لأغراض العرض التوضيحي. هذه الإضافة لا تتبع Mozilla وليست معتمدة منها.",
+    "lines": [
+      "ترى هذا المربع في كل مكان.",
+      "اقرأه.",
+      "انقر بزر الفأرة الأيمن على صورة، ثم اختر «مسح هذه الصورة».",
+      "يتحول الرمز إلى نص يمكنك نسخه.",
+      "الباركود",
+      "رموز مصمّمة بألوان وشعار",
+      "رموز مدمجة في رسم",
+      "بطاقات الصعود إلى الطائرة",
+      "عدة رموز في صورة واحدة",
+      "تُقرأ الصور داخل متصفحك. لا يُرفع أي شيء.",
+      "إضافة مجانية لمتصفح Firefox: QR Code & Barcode Scanner"
+    ]
+  },
+  "hi": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "Firefox में इमेज से क्यूआर कोड (QR Code) कैसे स्कैन करें",
+    "description": "किसी वेब पेज की इमेज में मौजूद QR कोड और बारकोड पढ़िए, फ़ोन के बिना। QR Code & Barcode Scanner, Firefox के लिए एक मुफ़्त एक्सटेंशन है। बिना अकाउंट। इमेज आपके कंप्यूटर से बाहर नहीं जातीं।",
+    "picture": "बैंगनी रंग का कॉन्सर्ट पोस्टर, जिस पर QR कोड है, और पॉइंटर के नीचे मेनू का विकल्प “यह तस्वीर स्कैन करें”।",
+    "heading": "वेब पेज की इमेज से QR कोड और बारकोड कैसे स्कैन करें (Firefox एक्सटेंशन)",
+    "intro": "किसी वेब पेज की इमेज में मौजूद QR कोड और बारकोड पढ़िए, फ़ोन के बिना। QR Code & Barcode Scanner, Firefox के लिए एक मुफ़्त एक्सटेंशन है।",
+    "steps": [
+      "इसे Firefox में जोड़िए।",
+      "किसी इमेज पर राइट-क्लिक कीजिए, फिर “यह तस्वीर स्कैन करें” चुनिए।",
+      "हर कोड का टेक्स्ट कॉपी कीजिए, या लिंक जाँचने के बाद उसे खोलिए।"
+    ],
+    "result": "यह साधारण कोड, आपके रंगों और लोगो वाले कोड, किसी चित्र में बने कोड, प्रोडक्ट के बारकोड और बोर्डिंग पास के Aztec कोड पढ़ता है। एक इमेज में कई कोड हो सकते हैं।",
+    "privacy": "इमेज आपके ब्राउज़र में ही पढ़ी जाती है और कभी अपलोड नहीं होती। अकाउंट की ज़रूरत नहीं। एक्सटेंशन 44 भाषाओं में उपलब्ध है। मुफ़्त और ओपन सोर्स।",
+    "note": "इस वीडियो के कॉन्सर्ट, कैफ़े, टिकट और प्रोडक्ट असली नहीं हैं, ये सिर्फ़ डेमो के लिए बनाए गए हैं। यह एक्सटेंशन न तो Mozilla से जुड़ा है, न ही उसके द्वारा अनुमोदित है।",
+    "lines": [
+      "यह चौकोर निशान हर जगह दिखता है।",
+      "इसे पढ़िए।",
+      "किसी इमेज पर राइट-क्लिक कीजिए, फिर “यह तस्वीर स्कैन करें” चुनिए।",
+      "कोड टेक्स्ट में बदल जाता है, जिसे आप कॉपी कर सकते हैं।",
+      "बारकोड",
+      "अपने रंगों और लोगो वाले कोड",
+      "चित्र में बने कोड",
+      "बोर्डिंग पास",
+      "एक इमेज में कई कोड",
+      "इमेज आपके ब्राउज़र में ही पढ़ी जाती है। कुछ भी अपलोड नहीं होता।",
+      "QR Code & Barcode Scanner। Firefox के लिए मुफ़्त एक्सटेंशन।"
+    ]
+  },
+  "ta": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "Firefox-இல் படத்தில் உள்ள QR கோடு ஸ்கேன் செய்வது எப்படி",
+    "description": "இணையப் பக்கத்தில் உள்ள படத்தின் QR கோடுகளையும் பார்கோடுகளையும் ஃபோன் இல்லாமலே படிக்கலாம். QR Code & Barcode Scanner, Firefox உலாவிக்கான இலவச நீட்டிப்பு. கணக்கு தேவையில்லை.",
+    "picture": "QR கோடு உள்ள ஊதா நிறக் கச்சேரிச் சுவரொட்டி; சுட்டியின் கீழே “இந்தப் படத்தை ஸ்கேன் செய்” என்ற மெனு விருப்பம்.",
+    "heading": "இணையப் பக்கப் படத்தில் உள்ள QR கோடு, பார்கோடு ஸ்கேன் செய்வது எப்படி (Firefox நீட்டிப்பு)",
+    "intro": "இணையப் பக்கத்தில் உள்ள படத்தின் QR கோடுகளையும் பார்கோடுகளையும் ஃபோன் இல்லாமலே படிக்கலாம். QR Code & Barcode Scanner, Firefox உலாவிக்கான இலவச நீட்டிப்பு.",
+    "steps": [
+      "இதை Firefox உலாவியில் சேருங்கள்.",
+      "படத்தின் மீது வலது கிளிக் செய்து “இந்தப் படத்தை ஸ்கேன் செய்” என்பதைத் தேர்ந்தெடுங்கள்.",
+      "ஒவ்வொரு குறியீட்டின் உரையையும் நகலெடுக்கலாம், அல்லது இணைப்பைச் சரிபார்த்த பின் திறக்கலாம்."
+    ],
+    "result": "எளிய குறியீடுகள், உங்கள் நிறங்களும் லோகோவும் கொண்ட குறியீடுகள், ஓவியத்துக்குள் வரையப்பட்ட குறியீடுகள், பொருள்களின் பார்கோடுகள், போர்டிங் பாஸில் உள்ள Aztec குறியீடுகள் ஆகியவற்றைப் படிக்கும். ஒரே படத்தில் பல குறியீடுகள் இருக்கலாம்.",
+    "privacy": "படங்கள் உங்கள் உலாவியிலேயே படிக்கப்படும், ஒருபோதும் பதிவேற்றப்படாது. கணக்கு தேவையில்லை. நீட்டிப்பு 44 மொழிகளில் கிடைக்கிறது. இலவசம், திறந்த மூலம்.",
+    "note": "வீடியோவில் உள்ள இசை நிகழ்ச்சி, கஃபே, டிக்கெட்டுகள், பொருள்கள் ஆகியவை செயல்விளக்கத்துக்கான கற்பனை மாதிரிகள். இந்த நீட்டிப்புக்கு Mozilla நிறுவனத்துடன் தொடர்போ அதன் அங்கீகாரமோ இல்லை.",
+    "lines": [
+      "இந்தச் சதுரத்தை எங்கும் பார்க்கலாம்.",
+      "இதைப் படியுங்கள்.",
+      "படத்தின் மீது வலது கிளிக் செய்து “இந்தப் படத்தை ஸ்கேன் செய்” என்பதைத் தேர்ந்தெடுங்கள்.",
+      "குறியீடு நகலெடுக்கக்கூடிய உரையாக மாறும்.",
+      "பார்கோடுகள்",
+      "உங்கள் நிறங்களும் லோகோவும் கொண்ட குறியீடுகள்",
+      "ஓவியத்துக்குள் வரையப்பட்ட குறியீடுகள்",
+      "போர்டிங் பாஸ்",
+      "ஒரே படத்தில் பல குறியீடுகள்",
+      "படங்கள் உங்கள் உலாவியிலேயே படிக்கப்படும். எதுவும் பதிவேற்றப்படாது.",
+      "QR Code & Barcode Scanner. Firefox உலாவிக்கான இலவச நீட்டிப்பு."
+    ]
+  },
+  "th": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "วิธีสแกน QR Code จากรูปภาพบนเว็บด้วย Firefox",
+    "description": "อ่าน QR Code และบาร์โค้ดในรูปภาพบนหน้าเว็บได้เลย ไม่ต้องใช้โทรศัพท์ ติดตั้ง QR Code & Barcode Scanner ส่วนขยายฟรีสำหรับ Firefox มีคำบรรยายภาษาไทย รูปไม่ออกจากคอมพิวเตอร์ของคุณ",
+    "picture": "โปสเตอร์คอนเสิร์ตสีม่วงที่มี QR Code และเมนู “สแกนภาพนี้” อยู่ใต้ตัวชี้",
+    "heading": "วิธีสแกน QR Code และบาร์โค้ดจากรูปภาพบนหน้าเว็บ (ส่วนขยาย Firefox)",
+    "intro": "อ่าน QR Code และบาร์โค้ดในรูปภาพบนหน้าเว็บได้เลย ไม่ต้องใช้โทรศัพท์ ติดตั้ง QR Code & Barcode Scanner ส่วนขยายฟรีสำหรับ Firefox",
+    "steps": [
+      "เพิ่มส่วนขยายลงใน Firefox",
+      "คลิกขวาที่รูป แล้วเลือก “สแกนภาพนี้”",
+      "คัดลอกข้อความของแต่ละโค้ด หรือตรวจสอบลิงก์ก่อนแล้วค่อยเปิด"
+    ],
+    "result": "อ่านโค้ดแบบธรรมดา โค้ดที่ใส่สีและโลโก้ของคุณเอง โค้ดที่วาดกลมกลืนไปกับภาพ บาร์โค้ดบนสินค้า และโค้ด Aztec บนบัตรขึ้นเครื่องได้ รูปเดียวมีหลายโค้ดก็ได้",
+    "privacy": "รูปถูกอ่านในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลด ไม่ต้องมีบัญชี ส่วนขยายนี้รองรับ 44 ภาษา ใช้ฟรีและเป็นโอเพนซอร์ส",
+    "note": "คอนเสิร์ต คาเฟ่ ตั๋ว และสินค้าในวิดีโอนี้เป็นของสมมติที่ทำขึ้นเพื่อการสาธิต ส่วนขยายนี้ไม่มีความเกี่ยวข้องกับ Mozilla และไม่ได้รับการรับรองจาก Mozilla",
+    "lines": [
+      "สี่เหลี่ยมแบบนี้มีให้เห็นทุกที่",
+      "อ่านได้เลย",
+      "คลิกขวาที่รูป แล้วเลือก “สแกนภาพนี้”",
+      "โค้ดจะกลายเป็นข้อความที่คัดลอกได้",
+      "บาร์โค้ด",
+      "โค้ดที่ใส่สีและโลโก้เอง",
+      "โค้ดที่วาดกลมกลืนไปกับภาพ",
+      "บัตรขึ้นเครื่อง",
+      "หลายโค้ดในรูปเดียว",
+      "รูปถูกอ่านในเบราว์เซอร์ของคุณ ไม่มีการอัปโหลด",
+      "QR Code & Barcode Scanner ส่วนขยายฟรีสำหรับ Firefox"
+    ]
+  },
+  "ko": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "파이어폭스에서 이미지 속 QR코드 스캔하는 방법",
+    "description": "웹페이지 이미지 속 QR코드와 바코드를 휴대폰 없이 읽을 수 있습니다. QR Code & Barcode Scanner는 Firefox용 무료 확장 프로그램입니다. 계정이 필요 없습니다.",
+    "picture": "QR코드가 있는 보라색 콘서트 포스터와 포인터 아래의 메뉴 항목 ‘이 이미지 스캔’.",
+    "heading": "웹페이지 이미지 속 QR코드와 바코드 스캔하는 방법, 파이어폭스(Firefox) 확장 프로그램",
+    "intro": "웹페이지 이미지 속 QR코드와 바코드를 휴대폰 없이 읽을 수 있습니다. QR Code & Barcode Scanner는 Firefox용 무료 확장 프로그램입니다.",
+    "steps": [
+      "Firefox에 추가하세요.",
+      "이미지를 마우스 오른쪽 버튼으로 클릭하고 ‘이 이미지 스캔’을 선택하세요.",
+      "코드마다 텍스트를 복사하거나, 링크 주소를 확인한 다음 여세요."
+    ],
+    "result": "단순한 코드, 원하는 색과 로고를 넣은 코드, 그림 속에 녹아든 코드, 상품 바코드, 탑승권의 Aztec 코드를 읽습니다. 이미지 한 장에 코드가 여러 개 있어도 됩니다.",
+    "privacy": "이미지는 브라우저 안에서 읽고, 업로드하지 않습니다. 계정이 필요 없습니다. 확장 프로그램은 44개 언어를 지원합니다. 무료 오픈소스입니다.",
+    "note": "영상에 나오는 콘서트, 카페, 티켓, 상품은 데모용으로 만든 가상의 것입니다. 이 확장 프로그램은 Mozilla와 제휴 관계가 없으며, Mozilla의 승인이나 보증을 받지 않았습니다.",
+    "lines": [
+      "이 네모, 어디서나 보입니다.",
+      "읽어 보세요.",
+      "이미지를 마우스 오른쪽 버튼으로 클릭하고 ‘이 이미지 스캔’을 선택하세요.",
+      "코드가 복사할 수 있는 텍스트로 바뀝니다.",
+      "바코드",
+      "색과 로고를 넣은 맞춤 코드",
+      "그림 속에 녹아든 코드",
+      "탑승권",
+      "이미지 한 장에 여러 코드",
+      "이미지는 브라우저 안에서 읽고, 업로드하지 않습니다.",
+      "QR Code & Barcode Scanner. Firefox용 무료 확장 프로그램."
+    ]
+  },
+  "ja": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "Firefoxで画像のQRコードを読み取る方法",
+    "description": "Webページの画像に入っているQRコードやバーコードを、スマホを使わずに読み取れます。QR Code & Barcode Scannerは、Firefox用の無料の拡張機能です。登録は不要です。",
+    "picture": "QRコードの入った紫色のコンサートのポスターと、ポインターの下にあるメニュー「この画像をスキャン」。",
+    "heading": "Webページの画像からQRコードやバーコードを読み取る方法（Firefox拡張機能）",
+    "intro": "Webページの画像に入っているQRコードやバーコードを、スマホを使わずに読み取れます。QR Code & Barcode Scannerは、Firefox用の無料の拡張機能です。",
+    "steps": [
+      "Firefoxに追加します。",
+      "画像を右クリックして「この画像をスキャン」を選びます。",
+      "コードごとにテキストをコピーできます。リンクは、アドレスを確認してから開けます。"
+    ],
+    "result": "シンプルなコード、好きな色やロゴを入れたコード、イラストに溶け込んだコード、商品のバーコード、搭乗券のAztecコードを読み取ります。1枚の画像に複数のコードが入っていてもかまいません。",
+    "privacy": "画像はブラウザの中で読み取られ、アップロードされることはありません。アカウントは不要です。44の言語に対応しています。無料のオープンソースです。",
+    "note": "動画に登場するコンサート、カフェ、チケット、商品は、デモ用に作った架空のものです。この拡張機能は、Mozillaとは提携しておらず、承認も受けていません。",
+    "lines": [
+      "この四角、どこでも見かけます。",
+      "読み取ります。",
+      "画像を右クリックして「この画像をスキャン」を選びます。",
+      "コードが、コピーできるテキストになります。",
+      "バーコード",
+      "色やロゴを入れたコード",
+      "イラストに溶け込んだコード",
+      "搭乗券",
+      "1枚の画像に、複数のコード",
+      "ブラウザの中で読み取ります。アップロードはしません。",
+      "QR Code & Barcode Scanner。Firefox用の無料の拡張機能です。"
+    ]
+  },
+  "zh-CN": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "火狐浏览器（Firefox）如何识别图片里的二维码",
+    "description": "不用手机，就能识别网页图片里的二维码和条形码。QR Code & Barcode Scanner 是一款免费的 Firefox 扩展。无需账号。配中文字幕。图片不会离开你的电脑。",
+    "picture": "一张带二维码的紫色音乐会海报，指针下方是菜单项“扫描此图片”。",
+    "heading": "如何识别网页图片中的二维码（QR Code）和条形码（Firefox 火狐浏览器扩展）",
+    "intro": "不用手机，就能识别网页图片里的二维码和条形码。QR Code & Barcode Scanner 是一款免费的 Firefox 扩展。",
+    "steps": [
+      "添加到 Firefox。",
+      "右键点击图片，选择“扫描此图片”。",
+      "复制每个码的文字，或者先核对链接再打开。"
+    ],
+    "result": "它能识别普通的码、带自定义颜色和标志的码、融入插画的码、商品条形码，以及登机牌上的 Aztec 码。一张图片里可以有多个码。",
+    "privacy": "图片在你的浏览器里识别，不会上传。不用注册账号。扩展支持 44 种语言。免费、开源。",
+    "note": "视频中的演唱会、咖啡馆、门票和商品都是为演示虚构的。本扩展与 Mozilla 没有关联，也未获得其认可。",
+    "lines": [
+      "这种方块，到处都能看到。",
+      "识别一下。",
+      "右键点击图片，选择“扫描此图片”。",
+      "码变成了可以复制的文字。",
+      "条形码",
+      "带自定义颜色和标志的码",
+      "融入插画的码",
+      "登机牌",
+      "一张图片，多个码",
+      "图片在你的浏览器里识别，不会上传。",
+      "QR Code & Barcode Scanner，免费的 Firefox 扩展。"
+    ]
+  },
+  "zh-TW": {
+    "slug": "scan-qr-code-from-image-firefox",
+    "title": "如何用 Firefox 掃描網頁圖片中的 QR Code",
+    "description": "不用拿手機，就能讀取網頁圖片裡的 QR Code 和條碼。QR Code & Barcode Scanner 是免費的 Firefox 擴充功能。無須帳號。附中文字幕。圖片不會離開你的電腦。",
+    "picture": "一張有 QR Code 的紫色音樂會海報，指標下方是選單項目「掃描這張圖片」。",
+    "heading": "如何掃描網頁圖片中的 QR Code 與條碼（Firefox 擴充功能）",
+    "intro": "不用拿手機，就能讀取網頁圖片裡的 QR Code 和條碼。QR Code & Barcode Scanner 是免費的 Firefox 擴充功能。",
+    "steps": [
+      "加到 Firefox。",
+      "在圖片上按右鍵，選擇「掃描這張圖片」。",
+      "複製每個碼的文字，或先確認網址再開啟連結。"
+    ],
+    "result": "可以讀取一般的碼、加上自訂顏色和標誌的碼、融入插畫的碼、商品條碼，以及登機證上的 Aztec 碼。一張圖片裡可以有好幾個碼。",
+    "privacy": "圖片在你的瀏覽器裡讀取，不會上傳。不必註冊帳號。擴充功能支援 44 種語言。免費、開放原始碼。",
+    "note": "影片中的演唱會、咖啡廳、門票和商品都是為了示範而虛構的。本擴充功能與 Mozilla 沒有關聯，也未獲得其認可。",
+    "lines": [
+      "這種方塊到處都看得到。",
+      "讀讀看。",
+      "在圖片上按右鍵，選擇「掃描這張圖片」。",
+      "碼變成可以複製的文字。",
+      "條碼",
+      "加上自訂顏色和標誌的碼",
+      "融入插畫的碼",
+      "登機證",
+      "一張圖片，好幾個碼",
+      "圖片在你的瀏覽器裡讀取，不會上傳。",
+      "QR Code & Barcode Scanner，免費的 Firefox 擴充功能。"
+    ]
+  }
+}

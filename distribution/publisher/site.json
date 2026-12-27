@@ -4082,6 +4082,62 @@
       }
     }
   },
+  "films": {
+    "firefox": {
+      "id": "AQG6EoAth6g",
+      "lang": "en",
+      "published": "2026-12-27T00:10:34Z",
+      "seconds": 32,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "Firefox": {
+          "url": "https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/"
+        }
+      },
+      "times": [0, 6, 9, 12, 15, 17, 19, 21, 23, 25, 27],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "vscode": {
+      "id": "4WcCA1qpAgY",
+      "lang": "en",
+      "published": "2026-12-27T00:59:19Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "Marketplace": {
+          "url": "https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner",
+          "lang": "en"
+        },
+        "Open VSX": {
+          "url": "https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner",
+          "lang": "en"
+        }
+      },
+      "times": [0, 6, 9, 11, 13, 15, 19, 21, 23, 25, 27, 29, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    }
+  },
+  "not_translated": {
+    "films": [
+      "es-MX",
+      "fr-CA",
+      "zh-HK"
+    ]
+  },
   "pages": [
     {
       "source": "pages/index.html",
@@ -6699,6 +6755,16 @@
       "from": "docs/assets/scenes/market.jpg",
       "size": [1080, 720],
       "made": "31188904c1eb4bd5466d9896ef95d7c9693d75b7a52623e219a1c6545a257224"
+    },
+    "assets/film-firefox-small.webp": {
+      "from": "distribution/publisher/assets/film-firefox.jpg",
+      "size": [720, 405],
+      "made": "e47a062aedc3151031cc2d72061953fd5211eb08e8676b674942fe262d283d52"
+    },
+    "assets/film-vscode-small.webp": {
+      "from": "distribution/publisher/assets/film-vscode.jpg",
+      "size": [720, 405],
+      "made": "b32d0b0d994eb4843afa67579f56eb8f196a4a02cacf4d37d11034f99d02fb92"
     },
     "assets/museum.webp": {
       "from": "docs/assets/scenes/museum.jpg",

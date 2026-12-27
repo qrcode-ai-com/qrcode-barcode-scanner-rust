@@ -1,0 +1,2285 @@
+{
+  "en": {
+    "list": {
+      "slug": "videos",
+      "title": "QR code and barcode scanner: the videos",
+      "description": "Short videos that show how to read the QR codes and barcodes of an image in the tools you already use, one tool at a time. Free. With subtitles.",
+      "intro": "Short videos that show how to read the QR codes and barcodes of an image in the tools you already use, one tool at a time."
+    },
+    "home": "Watch the scanner at work",
+    "all": "All videos",
+    "others": "More videos",
+    "install": "Install it for free",
+    "steps": "Step by step",
+    "lines": "The video, line by line",
+    "note": "Choose a line to start the video there. It has music and no voice. The same words are on the screen.",
+    "player": "The player is YouTube’s. Your browser connects to YouTube when this page opens. You can also [watch the video on YouTube].",
+    "footer": "The player on this page is YouTube’s, and it runs its own scripts.",
+    "links": {
+      "codes": "Read and make codes",
+      "guides": "Guides",
+      "read": [
+        [
+          "QR code scanner",
+          "https://qrcode-ai.com/en-US/qr-code-scanner"
+        ],
+        [
+          "Barcode scanner",
+          "https://qrcode-ai.com/en-US/barcode-scanner"
+        ],
+        [
+          "QR code scanner app",
+          "https://qrcode-ai.com/en-US/qr-code-scanner/app"
+        ],
+        [
+          "Barcode scanner app",
+          "https://qrcode-ai.com/en-US/barcode-scanner/app"
+        ],
+        [
+          "QR code generator",
+          "https://qrcode-ai.com/en-US/qr-code-generator"
+        ],
+        [
+          "Barcode generator",
+          "https://qrcode-ai.com/en-US/barcode-generator"
+        ]
+      ],
+      "learn": [
+        [
+          "QR code scanner for your site and your tools",
+          "https://qrcode-ai.com/en-US/qr-code-scanner/integrations"
+        ],
+        [
+          "Barcode scanner for your site and your tools",
+          "https://qrcode-ai.com/en-US/barcode-scanner/integrations"
+        ]
+      ]
+    }
+  },
+  "af": {
+    "list": {
+      "slug": "videos",
+      "title": "QR-kode- en strepieskode-skandeerder: video’s",
+      "description": "Kort video’s wat wys hoe om die QR-kodes en strepieskodes in ’n prent te lees in die programme wat jy reeds gebruik. Gratis. Met onderskrifte.",
+      "intro": "Kort video’s wat wys hoe om die QR-kodes en strepieskodes in ’n prent te lees in die programme wat jy reeds gebruik."
+    },
+    "home": "Kyk hoe die skandeerder werk",
+    "all": "Alle video’s",
+    "others": "Nog video’s",
+    "install": "Installeer dit gratis",
+    "steps": "Stap vir stap",
+    "lines": "Die video, reël vir reël",
+    "note": "Kies ’n reël om die video daar te begin. Dit het musiek en geen stem nie. Die woorde op die skerm is in Engels, met onderskrifte in Afrikaans.",
+    "player": "Die speler is YouTube s’n. Jou blaaier koppel aan YouTube sodra hierdie bladsy oopmaak. Jy kan ook [die video op YouTube kyk].",
+    "footer": "Die speler op hierdie bladsy is YouTube s’n en laat sy eie skrips loop.",
+    "links": {
+      "codes": "Lees en skep kodes",
+      "guides": "Gidse",
+      "read": [
+        [
+          "Aanlyn QR-kode-skandeerder",
+          "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder"
+        ],
+        [
+          "Aanlyn strepieskodeleser",
+          "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder"
+        ],
+        [
+          "App wat QR-kodes skandeer",
+          "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/app"
+        ],
+        [
+          "App wat strepieskodes skandeer",
+          "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/app"
+        ],
+        [
+          "Skep ’n QR-kode",
+          "https://qrcode-ai.com/af-ZA/qr-code-generator"
+        ],
+        [
+          "Skep ’n strepieskode",
+          "https://qrcode-ai.com/af-ZA/strepieskodegenerator"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-kode-skandeerder vir jou webwerf en jou programme",
+          "https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/integrations"
+        ],
+        [
+          "Strepieskodeleser vir jou webwerf en jou programme",
+          "https://qrcode-ai.com/af-ZA/strepieskode-skandeerder/integrations"
+        ]
+      ]
+    }
+  },
+  "id": {
+    "list": {
+      "slug": "video",
+      "title": "Video cara scan QR code dan barcode di gambar",
+      "description": "Video singkat yang menunjukkan cara membaca QR code dan barcode di dalam gambar, langsung di aplikasi yang sudah kamu pakai. Gratis. Ada subtitle.",
+      "intro": "Video singkat yang menunjukkan cara membaca QR code dan barcode di dalam gambar, langsung di aplikasi yang sudah kamu pakai."
+    },
+    "home": "Lihat cara kerja scanner",
+    "all": "Semua video",
+    "others": "Video lain",
+    "install": "Pasang gratis",
+    "steps": "Langkah demi langkah",
+    "lines": "Isi video, baris demi baris",
+    "note": "Pilih satu baris untuk memulai video dari sana. Videonya memakai musik, tanpa suara orang. Kata di layar berbahasa Inggris, dengan subtitle bahasa Indonesia.",
+    "player": "Pemutar ini milik YouTube. Browser kamu terhubung ke YouTube saat halaman ini dibuka. Kamu juga bisa [menonton videonya di YouTube].",
+    "footer": "Pemutar di halaman ini milik YouTube dan menjalankan skripnya sendiri.",
+    "links": {
+      "codes": "Baca dan buat kode",
+      "guides": "Panduan",
+      "read": [
+        [
+          "Scan QR online",
+          "https://qrcode-ai.com/id-ID/scan-qr-code"
+        ],
+        [
+          "Scan barcode online",
+          "https://qrcode-ai.com/id-ID/scan-barcode"
+        ],
+        [
+          "Aplikasi scan QR",
+          "https://qrcode-ai.com/id-ID/scan-qr-code/app"
+        ],
+        [
+          "Aplikasi scan barcode",
+          "https://qrcode-ai.com/id-ID/scan-barcode/app"
+        ],
+        [
+          "Generator QR code",
+          "https://qrcode-ai.com/id-ID/buat-qr-code"
+        ],
+        [
+          "Generator barcode",
+          "https://qrcode-ai.com/id-ID/generator-barcode-batang"
+        ]
+      ],
+      "learn": [
+        [
+          "Scanner kode QR untuk situs dan alat kerjamu",
+          "https://qrcode-ai.com/id-ID/scan-qr-code/integrations"
+        ],
+        [
+          "Scanner barcode untuk situs dan alat kerjamu",
+          "https://qrcode-ai.com/id-ID/scan-barcode/integrations"
+        ]
+      ]
+    }
+  },
+  "ms": {
+    "list": {
+      "slug": "video",
+      "title": "Pengimbas kod QR dan kod bar: semua video",
+      "description": "Video pendek yang menunjukkan cara membaca kod QR dan kod bar dalam gambar dengan perisian yang sudah anda gunakan. Percuma. Dengan sari kata.",
+      "intro": "Video pendek yang menunjukkan cara membaca kod QR dan kod bar dalam gambar dengan perisian yang sudah anda gunakan."
+    },
+    "home": "Lihat pengimbas ini berfungsi",
+    "all": "Semua video",
+    "others": "Lagi video",
+    "install": "Pasang percuma",
+    "steps": "Langkah demi langkah",
+    "lines": "Video, baris demi baris",
+    "note": "Pilih satu baris untuk memulakan video di situ. Video ini ada muzik tanpa suara. Perkataan pada skrin dalam bahasa Inggeris, dengan sari kata bahasa Melayu.",
+    "player": "Pemain video ini milik YouTube. Pelayar anda bersambung ke YouTube apabila halaman ini dibuka. Anda juga boleh [menonton video di YouTube].",
+    "footer": "Pemain video di halaman ini milik YouTube dan menjalankan skripnya sendiri.",
+    "links": {
+      "codes": "Baca dan buat kod",
+      "guides": "Panduan",
+      "read": [
+        [
+          "Pengimbas kod QR dalam talian",
+          "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr"
+        ],
+        [
+          "Pengimbas kod bar dalam talian",
+          "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar"
+        ],
+        [
+          "Aplikasi pengimbas kod QR",
+          "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/app"
+        ],
+        [
+          "Aplikasi pengimbas kod bar",
+          "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/app"
+        ],
+        [
+          "Penjana kod QR",
+          "https://qrcode-ai.com/ms-MY/qr-code-generator"
+        ],
+        [
+          "Penjana kod bar",
+          "https://qrcode-ai.com/ms-MY/penjana-kod-bar"
+        ]
+      ],
+      "learn": [
+        [
+          "Pengimbas kod QR untuk laman web dan alatan anda",
+          "https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/integrations"
+        ],
+        [
+          "Pengimbas kod bar untuk laman web dan alatan anda",
+          "https://qrcode-ai.com/ms-MY/pengimbas-kod-bar/integrations"
+        ]
+      ]
+    }
+  },
+  "ca": {
+    "list": {
+      "slug": "videos",
+      "title": "Escàner de codis QR i de barres: els vídeos",
+      "description": "Vídeos curts que mostren com llegir els codis QR i els codis de barres d’una imatge amb les eines que ja fas servir. Cada vídeo mostra una eina. Gratis.",
+      "intro": "Vídeos curts que mostren com llegir els codis QR i els codis de barres d’una imatge amb les eines que ja fas servir. Cada vídeo mostra una eina."
+    },
+    "home": "Mira com funciona l’escàner",
+    "all": "Tots els vídeos",
+    "others": "Més vídeos",
+    "install": "Instal·la-la gratis",
+    "steps": "Pas a pas",
+    "lines": "El vídeo, línia a línia",
+    "note": "Tria una línia perquè el vídeo comenci allà. Hi ha música i cap veu. Les paraules de la pantalla són en anglès, amb subtítols en català.",
+    "player": "El reproductor és de YouTube. El teu navegador es connecta a YouTube quan s’obre aquesta pàgina. També pots [veure el vídeo a YouTube].",
+    "footer": "El reproductor d’aquesta pàgina és de YouTube i executa els seus propis scripts.",
+    "links": {
+      "codes": "Llegir i crear codis",
+      "guides": "Guies",
+      "read": [
+        [
+          "Escàner de codis QR en línia",
+          "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr"
+        ],
+        [
+          "Lector de codis de barres en línia",
+          "https://qrcode-ai.com/ca-ES/lector-codis-barres"
+        ],
+        [
+          "Aplicació per escanejar codis QR",
+          "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/app"
+        ],
+        [
+          "Aplicació per escanejar codis de barres",
+          "https://qrcode-ai.com/ca-ES/lector-codis-barres/app"
+        ],
+        [
+          "Generador de codis QR",
+          "https://qrcode-ai.com/ca-ES/crear-codi-qr"
+        ],
+        [
+          "Generador de codis de barres",
+          "https://qrcode-ai.com/ca-ES/generador-codis-barres"
+        ]
+      ],
+      "learn": [
+        [
+          "Escàner de codis QR per al teu web i les teves eines",
+          "https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/integrations"
+        ],
+        [
+          "Lector de codis de barres per al teu web i les teves eines",
+          "https://qrcode-ai.com/ca-ES/lector-codis-barres/integrations"
+        ]
+      ]
+    }
+  },
+  "cs": {
+    "list": {
+      "slug": "videa",
+      "title": "Čtečka QR kódů a čárových kódů: videa",
+      "description": "Krátká videa ukazují, jak přečíst QR kódy a čárové kódy z obrázku přímo v programech, které už používáte. Každé představí jeden nástroj. Zdarma. S titulky.",
+      "intro": "Krátká videa ukazují, jak přečíst QR kódy a čárové kódy z obrázku přímo v programech, které už používáte. Každé představí jeden nástroj."
+    },
+    "home": "Podívejte se, jak čtečka funguje",
+    "all": "Všechna videa",
+    "others": "Další videa",
+    "install": "Nainstalovat zdarma",
+    "steps": "Krok za krokem",
+    "lines": "Video řádek po řádku",
+    "note": "Vyberte řádek a video začne od něj. Hraje v něm hudba, nikdo nemluví. Slova na obrazovce jsou anglicky, s českými titulky.",
+    "player": "Přehrávač patří službě YouTube. Po otevření této stránky se k ní váš prohlížeč připojí. Můžete se také [podívat na video na YouTube].",
+    "footer": "Přehrávač na této stránce patří službě YouTube a spouští vlastní skripty.",
+    "links": {
+      "codes": "Čtení a tvorba kódů",
+      "guides": "Návody",
+      "read": [
+        [
+          "Čtečka QR kódů online",
+          "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF"
+        ],
+        [
+          "Čtečka čárových kódů online",
+          "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF"
+        ],
+        [
+          "Aplikace na čtení QR kódů",
+          "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/app"
+        ],
+        [
+          "Aplikace na čtení čárových kódů",
+          "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/app"
+        ],
+        [
+          "Generátor QR kódů",
+          "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-qr-k%C3%B3d%C5%AF"
+        ],
+        [
+          "Generátor čárových kódů",
+          "https://qrcode-ai.com/cs-CZ/gener%C3%A1tor-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF"
+        ]
+      ],
+      "learn": [
+        [
+          "Čtečka QR kódů pro váš web a vaše nástroje",
+          "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/integrations"
+        ],
+        [
+          "Čtečka čárových kódů pro váš web a vaše nástroje",
+          "https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-%C4%8D%C3%A1rov%C3%BDch-k%C3%B3d%C5%AF/integrations"
+        ]
+      ]
+    }
+  },
+  "da": {
+    "list": {
+      "slug": "videoer",
+      "title": "QR-kode- og stregkodescanner: videoer",
+      "description": "Korte videoer, der viser, hvordan du læser QR-koder og stregkoder i et billede i de programmer, du allerede bruger. Gratis. Med undertekster.",
+      "intro": "Korte videoer, der viser, hvordan du læser QR-koder og stregkoder i et billede i de programmer, du allerede bruger."
+    },
+    "home": "Se scanneren i brug",
+    "all": "Alle videoer",
+    "others": "Flere videoer",
+    "install": "Installer gratis",
+    "steps": "Trin for trin",
+    "lines": "Videoen linje for linje",
+    "note": "Vælg en linje for at starte videoen dér. Den har musik og ingen tale. Ordene på skærmen er på engelsk med danske undertekster.",
+    "player": "Afspilleren er YouTubes. Din browser opretter forbindelse til YouTube, når denne side åbnes. Du kan også [se videoen på YouTube].",
+    "footer": "Afspilleren på denne side er YouTubes og kører sine egne scripts.",
+    "links": {
+      "codes": "Læs og lav koder",
+      "guides": "Guider",
+      "read": [
+        [
+          "QR-kodescanner online",
+          "https://qrcode-ai.com/da-DK/qr-kode-scanner"
+        ],
+        [
+          "Stregkodescanner online",
+          "https://qrcode-ai.com/da-DK/stregkodescanner"
+        ],
+        [
+          "App til at scanne QR-koder",
+          "https://qrcode-ai.com/da-DK/qr-kode-scanner/app"
+        ],
+        [
+          "App til at scanne stregkoder",
+          "https://qrcode-ai.com/da-DK/stregkodescanner/app"
+        ],
+        [
+          "Lav en QR-kode",
+          "https://qrcode-ai.com/da-DK/lav-qr-kode"
+        ],
+        [
+          "Lav en stregkode",
+          "https://qrcode-ai.com/da-DK/stregkodegenerator"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-kodescanner til dit website og dine værktøjer",
+          "https://qrcode-ai.com/da-DK/qr-kode-scanner/integrations"
+        ],
+        [
+          "Stregkodescanner til dit website og dine værktøjer",
+          "https://qrcode-ai.com/da-DK/stregkodescanner/integrations"
+        ]
+      ]
+    }
+  },
+  "de": {
+    "list": {
+      "slug": "videos",
+      "title": "QR-Code- und Barcode-Scanner: alle Videos",
+      "description": "Kurze Videos zeigen, wie du QR-Codes und Barcodes aus einem Bild ausliest, direkt in den Programmen, die du schon nutzt. Kostenlos. Mit Untertiteln.",
+      "intro": "Kurze Videos zeigen, wie du QR-Codes und Barcodes aus einem Bild ausliest, direkt in den Programmen, die du schon nutzt."
+    },
+    "home": "Der Scanner in Aktion",
+    "all": "Alle Videos",
+    "others": "Weitere Videos",
+    "install": "Kostenlos installieren",
+    "steps": "Schritt für Schritt",
+    "lines": "Das Video Zeile für Zeile",
+    "note": "Wähle eine Zeile, um das Video dort zu starten. Es hat Musik und keine Stimme. Der Text im Bild ist auf Englisch, mit deutschen Untertiteln.",
+    "player": "Der Player stammt von YouTube. Dein Browser verbindet sich mit YouTube, sobald diese Seite aufgeht. Du kannst [das Video auch auf YouTube ansehen].",
+    "footer": "Der Player auf dieser Seite stammt von YouTube und führt eigene Skripte aus.",
+    "links": {
+      "codes": "Codes lesen und erstellen",
+      "guides": "Anleitungen",
+      "read": [
+        [
+          "QR-Code-Scanner online",
+          "https://qrcode-ai.com/de-DE/qr-code-scanner"
+        ],
+        [
+          "Barcode-Scanner online",
+          "https://qrcode-ai.com/de-DE/barcode-scanner"
+        ],
+        [
+          "QR-Code-Scanner-App",
+          "https://qrcode-ai.com/de-DE/qr-code-scanner/app"
+        ],
+        [
+          "Barcode-Scanner-App",
+          "https://qrcode-ai.com/de-DE/barcode-scanner/app"
+        ],
+        [
+          "QR-Code erstellen",
+          "https://qrcode-ai.com/de-DE/qr-code-generator"
+        ],
+        [
+          "Barcode erstellen",
+          "https://qrcode-ai.com/de-DE/barcode-generator"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-Code-Scanner für deine Website und deine Tools",
+          "https://qrcode-ai.com/de-DE/qr-code-scanner/integrations"
+        ],
+        [
+          "Barcode-Scanner für deine Website und deine Tools",
+          "https://qrcode-ai.com/de-DE/barcode-scanner/integrations"
+        ]
+      ]
+    }
+  },
+  "es": {
+    "list": {
+      "slug": "videos",
+      "title": "Lector de códigos QR y de barras: vídeos",
+      "description": "Vídeos cortos que enseñan a leer los códigos QR y los códigos de barras de una imagen con las herramientas que ya usas. Gratis. Con subtítulos.",
+      "intro": "Vídeos cortos que enseñan a leer los códigos QR y los códigos de barras de una imagen con las herramientas que ya usas."
+    },
+    "home": "Mira cómo funciona el lector",
+    "all": "Todos los vídeos",
+    "others": "Más vídeos",
+    "install": "Instalar gratis",
+    "steps": "Paso a paso",
+    "lines": "El vídeo, línea a línea",
+    "note": "Elige una línea para que el vídeo empiece ahí. Tiene música y ninguna voz. Las palabras de la pantalla están en inglés, con subtítulos en español.",
+    "player": "El reproductor es de YouTube. Tu navegador se conecta a YouTube al abrir esta página. También puedes [ver el vídeo en YouTube].",
+    "footer": "El reproductor de esta página es de YouTube y ejecuta sus propios scripts.",
+    "links": {
+      "codes": "Leer y crear códigos",
+      "guides": "Guías",
+      "read": [
+        [
+          "Lector QR online",
+          "https://qrcode-ai.com/es-ES/lector-qr"
+        ],
+        [
+          "Lector de códigos de barras online",
+          "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras"
+        ],
+        [
+          "App para escanear códigos QR",
+          "https://qrcode-ai.com/es-ES/lector-qr/app"
+        ],
+        [
+          "App para escanear códigos de barras",
+          "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/app"
+        ],
+        [
+          "Generador de códigos QR",
+          "https://qrcode-ai.com/es-ES/generador-qr"
+        ],
+        [
+          "Generador de códigos de barras",
+          "https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras"
+        ]
+      ],
+      "learn": [
+        [
+          "Lector QR para tu web y tus herramientas",
+          "https://qrcode-ai.com/es-ES/lector-qr/integrations"
+        ],
+        [
+          "Lector de códigos de barras para tu web y tus herramientas",
+          "https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras/integrations"
+        ]
+      ]
+    }
+  },
+  "fr": {
+    "list": {
+      "slug": "videos",
+      "title": "Scanner QR code et code-barres : les vidéos",
+      "description": "De courtes vidéos montrent comment lire les QR codes et les codes-barres d’une image dans les outils que vous utilisez déjà. Gratuit. Avec sous-titres.",
+      "intro": "De courtes vidéos montrent comment lire les QR codes et les codes-barres d’une image dans les outils que vous utilisez déjà."
+    },
+    "home": "Voir le scanner à l’œuvre",
+    "all": "Toutes les vidéos",
+    "others": "Autres vidéos",
+    "install": "Installer gratuitement",
+    "steps": "Étape par étape",
+    "lines": "La vidéo, ligne par ligne",
+    "note": "Choisissez une ligne pour lancer la vidéo à cet endroit. Elle a une musique et pas de voix. Les mots à l’écran sont en anglais, avec des sous-titres en français.",
+    "player": "Le lecteur est celui de YouTube. Votre navigateur se connecte à YouTube dès l’ouverture de cette page. Vous pouvez aussi [voir la vidéo sur YouTube].",
+    "footer": "Le lecteur de cette page est celui de YouTube, et il exécute ses propres scripts.",
+    "links": {
+      "codes": "Lire et créer des codes",
+      "guides": "Guides",
+      "read": [
+        [
+          "Scanner de QR code en ligne",
+          "https://qrcode-ai.com/fr-FR/scanner-qr-code"
+        ],
+        [
+          "Scanner de code-barres en ligne",
+          "https://qrcode-ai.com/fr-FR/scanner-code-barres"
+        ],
+        [
+          "Application scanner de QR code",
+          "https://qrcode-ai.com/fr-FR/scanner-qr-code/app"
+        ],
+        [
+          "Application scanner de code-barres",
+          "https://qrcode-ai.com/fr-FR/scanner-code-barres/app"
+        ],
+        [
+          "Créer un QR code",
+          "https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code"
+        ],
+        [
+          "Générateur de codes-barres",
+          "https://qrcode-ai.com/fr-FR/g%C3%A9n%C3%A9rateur-codes-barres"
+        ]
+      ],
+      "learn": [
+        [
+          "Le scanner de QR code sur votre site et dans vos outils",
+          "https://qrcode-ai.com/fr-FR/scanner-qr-code/integrations"
+        ],
+        [
+          "Le scanner de code-barres sur votre site et dans vos outils",
+          "https://qrcode-ai.com/fr-FR/scanner-code-barres/integrations"
+        ]
+      ]
+    }
+  },
+  "is": {
+    "list": {
+      "slug": "myndbond",
+      "title": "QR-kóða- og strikamerkjaskanni: myndbönd",
+      "description": "Stutt myndbönd sem sýna hvernig þú lest QR-kóða og strikamerki af mynd í forritunum sem þú notar nú þegar. Hvert myndband sýnir eitt forrit. Ókeypis.",
+      "intro": "Stutt myndbönd sem sýna hvernig þú lest QR-kóða og strikamerki af mynd í forritunum sem þú notar nú þegar. Hvert myndband sýnir eitt forrit."
+    },
+    "home": "Sjáðu skannann að störfum",
+    "all": "Öll myndbönd",
+    "others": "Fleiri myndbönd",
+    "install": "Setja upp ókeypis",
+    "steps": "Skref fyrir skref",
+    "lines": "Myndbandið línu fyrir línu",
+    "note": "Veldu línu til að byrja myndbandið þar. Í því er tónlist en ekkert tal. Orðin á skjánum eru á ensku, með íslenskum texta.",
+    "player": "Spilarinn er frá YouTube. Vafrinn þinn tengist YouTube þegar þessi síða opnast. Þú getur líka [horft á myndbandið á YouTube].",
+    "footer": "Spilarinn á þessari síðu er frá YouTube og keyrir eigin skriftur.",
+    "links": {
+      "codes": "Lesa og búa til kóða",
+      "guides": "Leiðarvísar",
+      "read": [
+        [
+          "QR-kóðaskanni á vefnum",
+          "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni"
+        ],
+        [
+          "Strikamerkjaskanni á vefnum",
+          "https://qrcode-ai.com/is-IS/strikamerkjaskanni"
+        ],
+        [
+          "App sem skannar QR-kóða",
+          "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/app"
+        ],
+        [
+          "App sem skannar strikamerki",
+          "https://qrcode-ai.com/is-IS/strikamerkjaskanni/app"
+        ],
+        [
+          "Búa til QR-kóða",
+          "https://qrcode-ai.com/is-IS/qr-code-generator"
+        ],
+        [
+          "Búa til strikamerki",
+          "https://qrcode-ai.com/is-IS/b%C3%BAa-til-strikamerki"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-kóðaskanni fyrir vefinn þinn og verkfærin þín",
+          "https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/integrations"
+        ],
+        [
+          "Strikamerkjaskanni fyrir vefinn þinn og verkfærin þín",
+          "https://qrcode-ai.com/is-IS/strikamerkjaskanni/integrations"
+        ]
+      ]
+    }
+  },
+  "it": {
+    "list": {
+      "slug": "video",
+      "title": "Lettore QR code e codici a barre: i video",
+      "description": "Brevi video che mostrano come leggere i QR code e i codici a barre di un’immagine con gli strumenti che usi già. Ogni video mostra un solo strumento. Gratis.",
+      "intro": "Brevi video che mostrano come leggere i QR code e i codici a barre di un’immagine con gli strumenti che usi già. Ogni video mostra un solo strumento."
+    },
+    "home": "Guarda lo scanner al lavoro",
+    "all": "Tutti i video",
+    "others": "Altri video",
+    "install": "Installa gratis",
+    "steps": "Passo dopo passo",
+    "lines": "Il video riga per riga",
+    "note": "Scegli una riga per far partire il video da lì. C’è la musica e nessuna voce. Le parole sullo schermo sono in inglese, con sottotitoli in italiano.",
+    "player": "Il lettore video è di YouTube. Il tuo browser si collega a YouTube quando si apre questa pagina. Puoi anche [guardare il video su YouTube].",
+    "footer": "Il lettore video di questa pagina è di YouTube ed esegue i propri script.",
+    "links": {
+      "codes": "Leggere e creare codici",
+      "guides": "Guide",
+      "read": [
+        [
+          "Lettore QR code online",
+          "https://qrcode-ai.com/it-IT/lettore-qr-code"
+        ],
+        [
+          "Lettore di codici a barre online",
+          "https://qrcode-ai.com/it-IT/lettore-codice-barre"
+        ],
+        [
+          "App per scansionare QR code",
+          "https://qrcode-ai.com/it-IT/lettore-qr-code/app"
+        ],
+        [
+          "App per scansionare codici a barre",
+          "https://qrcode-ai.com/it-IT/lettore-codice-barre/app"
+        ],
+        [
+          "Generatore di QR code",
+          "https://qrcode-ai.com/it-IT/crea-qr-code"
+        ],
+        [
+          "Generatore di codici a barre",
+          "https://qrcode-ai.com/it-IT/generatore-barcode"
+        ]
+      ],
+      "learn": [
+        [
+          "Lettore QR code per il tuo sito e i tuoi strumenti",
+          "https://qrcode-ai.com/it-IT/lettore-qr-code/integrations"
+        ],
+        [
+          "Lettore di codici a barre per il tuo sito e i tuoi strumenti",
+          "https://qrcode-ai.com/it-IT/lettore-codice-barre/integrations"
+        ]
+      ]
+    }
+  },
+  "lt": {
+    "list": {
+      "slug": "vaizdo-irasai",
+      "title": "QR ir brūkšninių kodų skaitytuvo vaizdo įrašai",
+      "description": "Trumpi vaizdo įrašai rodo, kaip nuskaityti paveikslėlyje esančius QR ir brūkšninius kodus jau naudojamose programose. Nemokamai. Su subtitrais.",
+      "intro": "Trumpi vaizdo įrašai rodo, kaip nuskaityti paveikslėlyje esančius QR ir brūkšninius kodus jau naudojamose programose."
+    },
+    "home": "Pažiūrėkite, kaip veikia skaitytuvas",
+    "all": "Visi vaizdo įrašai",
+    "others": "Daugiau vaizdo įrašų",
+    "install": "Įdiegti nemokamai",
+    "steps": "Žingsnis po žingsnio",
+    "lines": "Vaizdo įrašas eilutė po eilutės",
+    "note": "Pasirinkite eilutę ir vaizdo įrašas prasidės nuo jos. Jame groja muzika, niekas nekalba. Žodžiai ekrane yra angliški, su lietuviškais subtitrais.",
+    "player": "Grotuvas yra „YouTube“. Atidarius šį puslapį jūsų naršyklė prisijungia prie „YouTube“. Taip pat galite [žiūrėti vaizdo įrašą „YouTube“].",
+    "footer": "Šio puslapio grotuvas yra „YouTube“ ir vykdo savo scenarijus.",
+    "links": {
+      "codes": "Kodų skaitymas ir kūrimas",
+      "guides": "Vadovai",
+      "read": [
+        [
+          "QR kodo skaitytuvas internete",
+          "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas"
+        ],
+        [
+          "Brūkšninių kodų skaitytuvas internete",
+          "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas"
+        ],
+        [
+          "QR kodų skaitytuvo programėlė",
+          "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/app"
+        ],
+        [
+          "Brūkšninių kodų skaitytuvo programėlė",
+          "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/app"
+        ],
+        [
+          "QR kodo kūrimas",
+          "https://qrcode-ai.com/lt-LT/sukurti-qr-kod%C4%85"
+        ],
+        [
+          "Brūkšninio kodo kūrimas",
+          "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1nini%C5%B3-kod%C5%B3-generatorius"
+        ]
+      ],
+      "learn": [
+        [
+          "QR kodų skaitytuvas jūsų svetainei ir įrankiams",
+          "https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/integrations"
+        ],
+        [
+          "Brūkšninių kodų skaitytuvas jūsų svetainei ir įrankiams",
+          "https://qrcode-ai.com/lt-LT/br%C5%ABk%C5%A1ninio-kodo-skaitytuvas/integrations"
+        ]
+      ]
+    }
+  },
+  "hu": {
+    "list": {
+      "slug": "videok",
+      "title": "QR-kód- és vonalkódolvasó: az összes videó",
+      "description": "Rövid videók arról, hogyan olvashatja be egy kép QR-kódjait és vonalkódjait azokban a programokban, amelyeket már használ. Ingyenes. Felirattal.",
+      "intro": "Rövid videók arról, hogyan olvashatja be egy kép QR-kódjait és vonalkódjait azokban a programokban, amelyeket már használ."
+    },
+    "home": "Így működik az olvasó",
+    "all": "Az összes videó",
+    "others": "További videók",
+    "install": "Ingyenes telepítés",
+    "steps": "Lépésről lépésre",
+    "lines": "A videó sorról sorra",
+    "note": "Válasszon egy sort, és a videó onnan indul. Zene szól benne, beszéd nincs. A képernyőn látható szavak angolul vannak, magyar felirattal.",
+    "player": "A lejátszó a YouTube-é. Böngészője az oldal megnyitásakor kapcsolódik a YouTube-hoz. A videót [a YouTube-on is megnézheti].",
+    "footer": "Az oldalon lévő lejátszó a YouTube-é, és saját szkripteket futtat.",
+    "links": {
+      "codes": "Kódok beolvasása és készítése",
+      "guides": "Útmutatók",
+      "read": [
+        [
+          "Online QR-kód-olvasó",
+          "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3"
+        ],
+        [
+          "Online vonalkódolvasó",
+          "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3"
+        ],
+        [
+          "QR-kód-olvasó alkalmazás",
+          "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/app"
+        ],
+        [
+          "Vonalkódolvasó alkalmazás",
+          "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/app"
+        ],
+        [
+          "QR-kód-generátor",
+          "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-gener%C3%A1tor"
+        ],
+        [
+          "Vonalkód-generátor",
+          "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-gener%C3%A1tor"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-kód-olvasó a webhelyéhez és az eszközeihez",
+          "https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations"
+        ],
+        [
+          "Vonalkódolvasó a webhelyéhez és az eszközeihez",
+          "https://qrcode-ai.com/hu-HU/vonalk%C3%B3d-olvas%C3%B3/integrations"
+        ]
+      ]
+    }
+  },
+  "nl": {
+    "list": {
+      "slug": "videos",
+      "title": "QR-code- en barcodescanner: alle video’s",
+      "description": "Korte video’s laten zien hoe je de QR-codes en barcodes in een afbeelding leest in de programma’s die je al gebruikt. Gratis. Met ondertiteling.",
+      "intro": "Korte video’s laten zien hoe je de QR-codes en barcodes in een afbeelding leest in de programma’s die je al gebruikt."
+    },
+    "home": "Bekijk de scanner in actie",
+    "all": "Alle video’s",
+    "others": "Meer video’s",
+    "install": "Gratis installeren",
+    "steps": "Stap voor stap",
+    "lines": "De video, regel voor regel",
+    "note": "Kies een regel om de video daar te starten. Er is muziek en geen stem. De woorden in beeld zijn Engels, met Nederlandse ondertiteling.",
+    "player": "De speler is van YouTube. Je browser maakt verbinding met YouTube zodra deze pagina opent. Je kunt [de video ook op YouTube bekijken].",
+    "footer": "De speler op deze pagina is van YouTube en voert zijn eigen scripts uit.",
+    "links": {
+      "codes": "Codes lezen en maken",
+      "guides": "Handleidingen",
+      "read": [
+        [
+          "QR-codescanner online",
+          "https://qrcode-ai.com/nl-NL/qr-code-scanner"
+        ],
+        [
+          "Barcodescanner online",
+          "https://qrcode-ai.com/nl-NL/barcode-scanner"
+        ],
+        [
+          "App om QR-codes te scannen",
+          "https://qrcode-ai.com/nl-NL/qr-code-scanner/app"
+        ],
+        [
+          "App om barcodes te scannen",
+          "https://qrcode-ai.com/nl-NL/barcode-scanner/app"
+        ],
+        [
+          "QR-code maken",
+          "https://qrcode-ai.com/nl-NL/qr-code-maken"
+        ],
+        [
+          "Barcode maken",
+          "https://qrcode-ai.com/nl-NL/barcodegenerator"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-codescanner voor je website en je tools",
+          "https://qrcode-ai.com/nl-NL/qr-code-scanner/integrations"
+        ],
+        [
+          "Barcodescanner voor je website en je tools",
+          "https://qrcode-ai.com/nl-NL/barcode-scanner/integrations"
+        ]
+      ]
+    }
+  },
+  "nb": {
+    "list": {
+      "slug": "videoer",
+      "title": "QR-kode- og strekkodeskanner: alle videoer",
+      "description": "Korte videoer som viser hvordan du leser QR-koder og strekkoder i et bilde i programmene du allerede bruker. Hver video viser ett program. Gratis.",
+      "intro": "Korte videoer som viser hvordan du leser QR-koder og strekkoder i et bilde i programmene du allerede bruker. Hver video viser ett program."
+    },
+    "home": "Se skanneren i bruk",
+    "all": "Alle videoer",
+    "others": "Flere videoer",
+    "install": "Installer gratis",
+    "steps": "Steg for steg",
+    "lines": "Videoen linje for linje",
+    "note": "Velg en linje for å starte videoen der. Den har musikk og ingen tale. Ordene på skjermen er på engelsk, med norske undertekster.",
+    "player": "Avspilleren er YouTubes. Nettleseren din kobler seg til YouTube når denne siden åpnes. Du kan også [se videoen på YouTube].",
+    "footer": "Avspilleren på denne siden er YouTubes og kjører sine egne skript.",
+    "links": {
+      "codes": "Les og lag koder",
+      "guides": "Veiledninger",
+      "read": [
+        [
+          "QR-kodeskanner på nett",
+          "https://qrcode-ai.com/no-NO/qr-kodeskanner"
+        ],
+        [
+          "Strekkodeleser på nett",
+          "https://qrcode-ai.com/no-NO/strekkodeleser"
+        ],
+        [
+          "App som skanner QR-koder",
+          "https://qrcode-ai.com/no-NO/qr-kodeskanner/app"
+        ],
+        [
+          "App som skanner strekkoder",
+          "https://qrcode-ai.com/no-NO/strekkodeleser/app"
+        ],
+        [
+          "Lag en QR-kode",
+          "https://qrcode-ai.com/no-NO/lag-qr-kode"
+        ],
+        [
+          "Lag en strekkode",
+          "https://qrcode-ai.com/no-NO/strekkodegenerator"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-kodeskanner for nettstedet og verktøyene dine",
+          "https://qrcode-ai.com/no-NO/qr-kodeskanner/integrations"
+        ],
+        [
+          "Strekkodeleser for nettstedet og verktøyene dine",
+          "https://qrcode-ai.com/no-NO/strekkodeleser/integrations"
+        ]
+      ]
+    }
+  },
+  "pl": {
+    "list": {
+      "slug": "filmy",
+      "title": "Skaner kodów QR i kreskowych: wszystkie filmy",
+      "description": "Krótkie filmy pokazują, jak odczytać kody QR i kody kreskowe z obrazu w programach, których już używasz. Każdy film pokazuje jedno narzędzie. Za darmo.",
+      "intro": "Krótkie filmy pokazują, jak odczytać kody QR i kody kreskowe z obrazu w programach, których już używasz. Każdy film pokazuje jedno narzędzie."
+    },
+    "home": "Zobacz skaner w działaniu",
+    "all": "Wszystkie filmy",
+    "others": "Więcej filmów",
+    "install": "Zainstaluj za darmo",
+    "steps": "Krok po kroku",
+    "lines": "Film wiersz po wierszu",
+    "note": "Wybierz wiersz, a film zacznie się od niego. Jest muzyka, nie ma lektora. Słowa na ekranie są po angielsku, z polskimi napisami.",
+    "player": "Odtwarzacz należy do YouTube. Przeglądarka łączy się z YouTube po otwarciu tej strony. Możesz też [obejrzeć film w YouTube].",
+    "footer": "Odtwarzacz na tej stronie należy do YouTube i uruchamia własne skrypty.",
+    "links": {
+      "codes": "Odczytywanie i tworzenie kodów",
+      "guides": "Poradniki",
+      "read": [
+        [
+          "Skaner kodów QR online",
+          "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr"
+        ],
+        [
+          "Skaner kodów kreskowych online",
+          "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych"
+        ],
+        [
+          "Aplikacja do skanowania kodów QR",
+          "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/app"
+        ],
+        [
+          "Aplikacja do skanowania kodów kreskowych",
+          "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/app"
+        ],
+        [
+          "Generator kodów QR",
+          "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr"
+        ],
+        [
+          "Generator kodów kreskowych",
+          "https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych"
+        ]
+      ],
+      "learn": [
+        [
+          "Skaner kodów QR na Twoją stronę i do Twoich narzędzi",
+          "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/integrations"
+        ],
+        [
+          "Skaner kodów kreskowych na Twoją stronę i do Twoich narzędzi",
+          "https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych/integrations"
+        ]
+      ]
+    }
+  },
+  "pt-BR": {
+    "list": {
+      "slug": "videos",
+      "title": "Leitor de QR Code e código de barras: vídeos",
+      "description": "Vídeos curtos que mostram como ler os QR Codes e os códigos de barras de uma imagem nas ferramentas que você já usa. Cada vídeo mostra uma ferramenta. Grátis.",
+      "intro": "Vídeos curtos que mostram como ler os QR Codes e os códigos de barras de uma imagem nas ferramentas que você já usa. Cada vídeo mostra uma ferramenta."
+    },
+    "home": "Veja o leitor em ação",
+    "all": "Todos os vídeos",
+    "others": "Mais vídeos",
+    "install": "Instalar grátis",
+    "steps": "Passo a passo",
+    "lines": "O vídeo, linha por linha",
+    "note": "Escolha uma linha para o vídeo começar ali. Ele tem música e nenhuma voz. As palavras na tela estão em inglês, com legendas em português.",
+    "player": "O player é do YouTube. O seu navegador se conecta ao YouTube quando esta página abre. Você também pode [assistir ao vídeo no YouTube].",
+    "footer": "O player desta página é do YouTube e roda os próprios scripts.",
+    "links": {
+      "codes": "Ler e criar códigos",
+      "guides": "Guias",
+      "read": [
+        [
+          "Leitor de QR Code on-line",
+          "https://qrcode-ai.com/pt-BR/leitor-qr-code"
+        ],
+        [
+          "Leitor de código de barras on-line",
+          "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras"
+        ],
+        [
+          "Aplicativo para ler QR Code",
+          "https://qrcode-ai.com/pt-BR/leitor-qr-code/app"
+        ],
+        [
+          "Aplicativo para ler código de barras",
+          "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/app"
+        ],
+        [
+          "Gerador de QR Code",
+          "https://qrcode-ai.com/pt-BR/gerador-qr-code"
+        ],
+        [
+          "Gerador de código de barras",
+          "https://qrcode-ai.com/pt-BR/gerador-c%C3%B3digo-barras"
+        ]
+      ],
+      "learn": [
+        [
+          "Leitor de QR Code para o seu site e as suas ferramentas",
+          "https://qrcode-ai.com/pt-BR/leitor-qr-code/integrations"
+        ],
+        [
+          "Leitor de código de barras para o seu site e as suas ferramentas",
+          "https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras/integrations"
+        ]
+      ]
+    }
+  },
+  "pt-PT": {
+    "list": {
+      "slug": "videos",
+      "title": "Leitor de QR Code e códigos de barras: vídeos",
+      "description": "Vídeos curtos que mostram como ler os QR Codes e os códigos de barras de uma imagem nas ferramentas que já utiliza. Cada vídeo mostra uma ferramenta. Grátis.",
+      "intro": "Vídeos curtos que mostram como ler os QR Codes e os códigos de barras de uma imagem nas ferramentas que já utiliza. Cada vídeo mostra uma ferramenta."
+    },
+    "home": "Veja o leitor de códigos a funcionar",
+    "all": "Todos os vídeos",
+    "others": "Mais vídeos",
+    "install": "Instalar grátis",
+    "steps": "Passo a passo",
+    "lines": "O vídeo, linha a linha",
+    "note": "Escolha uma linha para o vídeo começar aí. Tem música e nenhuma voz. As palavras no ecrã estão em inglês, com legendas em português.",
+    "player": "O leitor de vídeo é do YouTube. O seu navegador liga-se ao YouTube quando esta página abre. Também pode [ver o vídeo no YouTube].",
+    "footer": "O leitor de vídeo desta página é do YouTube e executa os seus próprios scripts.",
+    "links": {
+      "codes": "Ler e criar códigos",
+      "guides": "Guias",
+      "read": [
+        [
+          "Leitor de QR Code online",
+          "https://qrcode-ai.com/pt-PT/leitor-qr-code"
+        ],
+        [
+          "Leitor de códigos de barras online",
+          "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras"
+        ],
+        [
+          "Aplicação para ler QR Code",
+          "https://qrcode-ai.com/pt-PT/leitor-qr-code/app"
+        ],
+        [
+          "Aplicação para ler códigos de barras",
+          "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/app"
+        ],
+        [
+          "Gerador de QR Code",
+          "https://qrcode-ai.com/pt-PT/criar-qr-code"
+        ],
+        [
+          "Gerador de códigos de barras",
+          "https://qrcode-ai.com/pt-PT/gerador-c%C3%B3digo-barras"
+        ]
+      ],
+      "learn": [
+        [
+          "Leitor de QR Code para o seu site e as suas ferramentas",
+          "https://qrcode-ai.com/pt-PT/leitor-qr-code/integrations"
+        ],
+        [
+          "Leitor de códigos de barras para o seu site e as suas ferramentas",
+          "https://qrcode-ai.com/pt-PT/leitor-c%C3%B3digo-barras/integrations"
+        ]
+      ]
+    }
+  },
+  "ro": {
+    "list": {
+      "slug": "videoclipuri",
+      "title": "Scaner de coduri QR și de bare: videoclipuri",
+      "description": "Videoclipuri scurte care arată cum citești codurile QR și codurile de bare dintr-o imagine în programele pe care le folosești deja. Gratuit. Cu subtitrare.",
+      "intro": "Videoclipuri scurte care arată cum citești codurile QR și codurile de bare dintr-o imagine în programele pe care le folosești deja."
+    },
+    "home": "Vezi scanerul la lucru",
+    "all": "Toate videoclipurile",
+    "others": "Alte videoclipuri",
+    "install": "Instalează gratuit",
+    "steps": "Pas cu pas",
+    "lines": "Videoclipul, rând cu rând",
+    "note": "Alege un rând ca videoclipul să pornească de acolo. Are muzică și nicio voce. Cuvintele de pe ecran sunt în engleză, cu subtitrare în română.",
+    "player": "Playerul aparține YouTube. Browserul tău se conectează la YouTube când se deschide această pagină. Poți și să [vezi videoclipul pe YouTube].",
+    "footer": "Playerul de pe această pagină aparține YouTube și rulează propriile scripturi.",
+    "links": {
+      "codes": "Citește și creează coduri",
+      "guides": "Ghiduri",
+      "read": [
+        [
+          "Scaner online de coduri QR",
+          "https://qrcode-ai.com/ro-RO/scanare-cod-qr"
+        ],
+        [
+          "Cititor online de coduri de bare",
+          "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare"
+        ],
+        [
+          "Aplicație de scanat coduri QR",
+          "https://qrcode-ai.com/ro-RO/scanare-cod-qr/app"
+        ],
+        [
+          "Aplicație de scanat coduri de bare",
+          "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/app"
+        ],
+        [
+          "Generator de coduri QR",
+          "https://qrcode-ai.com/ro-RO/creare-cod-qr"
+        ],
+        [
+          "Generator de coduri de bare",
+          "https://qrcode-ai.com/ro-RO/generator-de-coduri-de-bare"
+        ]
+      ],
+      "learn": [
+        [
+          "Scaner de coduri QR pentru site-ul și instrumentele tale",
+          "https://qrcode-ai.com/ro-RO/scanare-cod-qr/integrations"
+        ],
+        [
+          "Cititor de coduri de bare pentru site-ul și instrumentele tale",
+          "https://qrcode-ai.com/ro-RO/cititor-cod-de-bare/integrations"
+        ]
+      ]
+    }
+  },
+  "sk": {
+    "list": {
+      "slug": "videa",
+      "title": "Čítačka QR kódov a čiarových kódov: videá",
+      "description": "Krátke videá ukazujú, ako prečítať QR kódy a čiarové kódy z obrázka priamo v programoch, ktoré už používate. Každé predstaví jeden nástroj. Zadarmo.",
+      "intro": "Krátke videá ukazujú, ako prečítať QR kódy a čiarové kódy z obrázka priamo v programoch, ktoré už používate. Každé predstaví jeden nástroj."
+    },
+    "home": "Pozrite si, ako čítačka funguje",
+    "all": "Všetky videá",
+    "others": "Ďalšie videá",
+    "install": "Nainštalovať zadarmo",
+    "steps": "Krok za krokom",
+    "lines": "Video riadok po riadku",
+    "note": "Vyberte riadok a video začne od neho. Hrá v ňom hudba, nikto nehovorí. Slová na obrazovke sú po anglicky, so slovenskými titulkami.",
+    "player": "Prehrávač patrí službe YouTube. Po otvorení tejto stránky sa k nej váš prehliadač pripojí. Môžete si tiež [pozrieť video na YouTube].",
+    "footer": "Prehrávač na tejto stránke patrí službe YouTube a spúšťa vlastné skripty.",
+    "links": {
+      "codes": "Čítanie a tvorba kódov",
+      "guides": "Návody",
+      "read": [
+        [
+          "Čítačka QR kódov online",
+          "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov"
+        ],
+        [
+          "Čítačka čiarových kódov online",
+          "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov"
+        ],
+        [
+          "Aplikácia na čítanie QR kódov",
+          "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/app"
+        ],
+        [
+          "Aplikácia na čítanie čiarových kódov",
+          "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/app"
+        ],
+        [
+          "Generátor QR kódov",
+          "https://qrcode-ai.com/sk-SK/vytvorte-qr-k%C3%B3d"
+        ],
+        [
+          "Generátor čiarových kódov",
+          "https://qrcode-ai.com/sk-SK/gener%C3%A1tor-%C4%8Diarov%C3%BDch-k%C3%B3dov"
+        ]
+      ],
+      "learn": [
+        [
+          "Čítačka QR kódov pre váš web a vaše nástroje",
+          "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/integrations"
+        ],
+        [
+          "Čítačka čiarových kódov pre váš web a vaše nástroje",
+          "https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-%C4%8Diarov%C3%BDch-k%C3%B3dov/integrations"
+        ]
+      ]
+    }
+  },
+  "sl": {
+    "list": {
+      "slug": "videoposnetki",
+      "title": "Bralnik QR kod in črtnih kod: videoposnetki",
+      "description": "Kratki videoposnetki kažejo, kako preberete QR kode in črtne kode s slike kar v programih, ki jih že uporabljate. Vsak pokaže eno orodje. Brezplačno.",
+      "intro": "Kratki videoposnetki kažejo, kako preberete QR kode in črtne kode s slike kar v programih, ki jih že uporabljate. Vsak pokaže eno orodje."
+    },
+    "home": "Oglejte si bralnik pri delu",
+    "all": "Vsi videoposnetki",
+    "others": "Več videoposnetkov",
+    "install": "Namestite brezplačno",
+    "steps": "Korak za korakom",
+    "lines": "Videoposnetek vrstico za vrstico",
+    "note": "Izberite vrstico in videoposnetek se začne tam. V njem je glasba, govora ni. Besede na zaslonu so v angleščini, s slovenskimi podnapisi.",
+    "player": "Predvajalnik je YouTubov. Vaš brskalnik se poveže z YouTubom, ko se ta stran odpre. Videoposnetek si lahko [ogledate tudi na YouTubu].",
+    "footer": "Predvajalnik na tej strani je YouTubov in poganja lastne skripte.",
+    "links": {
+      "codes": "Branje in izdelava kod",
+      "guides": "Vodniki",
+      "read": [
+        [
+          "Spletni bralnik QR kod",
+          "https://qrcode-ai.com/sl-SI/bralnik-qr-kod"
+        ],
+        [
+          "Spletni bralnik črtnih kod",
+          "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod"
+        ],
+        [
+          "Aplikacija za branje QR kod",
+          "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/app"
+        ],
+        [
+          "Aplikacija za branje črtnih kod",
+          "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/app"
+        ],
+        [
+          "Generator QR kod",
+          "https://qrcode-ai.com/sl-SI/ustvarite-qr-kodo"
+        ],
+        [
+          "Generator črtnih kod",
+          "https://qrcode-ai.com/sl-SI/generator-%C4%8Drtnih-kod"
+        ]
+      ],
+      "learn": [
+        [
+          "Bralnik QR kod za vašo stran in vaša orodja",
+          "https://qrcode-ai.com/sl-SI/bralnik-qr-kod/integrations"
+        ],
+        [
+          "Bralnik črtnih kod za vašo stran in vaša orodja",
+          "https://qrcode-ai.com/sl-SI/bralnik-%C4%8Drtnih-kod/integrations"
+        ]
+      ]
+    }
+  },
+  "sr": {
+    "list": {
+      "slug": "video",
+      "title": "Skener QR kodova i bar kodova: video snimci",
+      "description": "Kratki video snimci pokazuju kako da pročitate QR kodove i bar kodove sa slike u programima koje već koristite. Svaki prikazuje jedan alat. Besplatno.",
+      "intro": "Kratki video snimci pokazuju kako da pročitate QR kodove i bar kodove sa slike u programima koje već koristite. Svaki prikazuje jedan alat."
+    },
+    "home": "Pogledajte kako skener radi",
+    "all": "Svi video snimci",
+    "others": "Još video snimaka",
+    "install": "Instalirajte besplatno",
+    "steps": "Korak po korak",
+    "lines": "Video red po red",
+    "note": "Izaberite red i video će početi odatle. U njemu ima muzike, ali nema govora. Reči na ekranu su na engleskom, uz srpski titl.",
+    "player": "Plejer pripada YouTube-u. Vaš pregledač se povezuje sa YouTube-om čim se ova stranica otvori. Možete i da [pogledate video na YouTube-u].",
+    "footer": "Plejer na ovoj stranici pripada YouTube-u i pokreće sopstvene skripte.",
+    "links": {
+      "codes": "Čitanje i pravljenje kodova",
+      "guides": "Vodiči",
+      "read": [
+        [
+          "QR skener na internetu",
+          "https://qrcode-ai.com/sr-RS/skener-qr-koda"
+        ],
+        [
+          "Bar kod čitač na internetu",
+          "https://qrcode-ai.com/sr-RS/barkod-skener"
+        ],
+        [
+          "Aplikacija za skeniranje QR koda",
+          "https://qrcode-ai.com/sr-RS/skener-qr-koda/app"
+        ],
+        [
+          "Aplikacija za skeniranje bar koda",
+          "https://qrcode-ai.com/sr-RS/barkod-skener/app"
+        ],
+        [
+          "Generator QR kodova",
+          "https://qrcode-ai.com/sr-RS/napravite-qr-kod"
+        ],
+        [
+          "Generator bar kodova",
+          "https://qrcode-ai.com/sr-RS/generator-barkodova"
+        ]
+      ],
+      "learn": [
+        [
+          "QR skener za vaš sajt i vaše alate",
+          "https://qrcode-ai.com/sr-RS/skener-qr-koda/integrations"
+        ],
+        [
+          "Bar kod čitač za vaš sajt i vaše alate",
+          "https://qrcode-ai.com/sr-RS/barkod-skener/integrations"
+        ]
+      ]
+    }
+  },
+  "fi": {
+    "list": {
+      "slug": "videot",
+      "title": "QR-koodin- ja viivakoodinlukijan videot",
+      "description": "Lyhyet videot näyttävät, miten kuvan QR-koodit ja viivakoodit luetaan niillä ohjelmilla, joita jo käytät. Jokainen video esittelee yhden työkalun. Ilmainen.",
+      "intro": "Lyhyet videot näyttävät, miten kuvan QR-koodit ja viivakoodit luetaan niillä ohjelmilla, joita jo käytät. Jokainen video esittelee yhden työkalun."
+    },
+    "home": "Katso, miten lukija toimii",
+    "all": "Kaikki videot",
+    "others": "Lisää videoita",
+    "install": "Asenna ilmaiseksi",
+    "steps": "Vaihe vaiheelta",
+    "lines": "Video rivi riviltä",
+    "note": "Valitse rivi, niin video alkaa siitä. Videossa on musiikkia mutta ei puhetta. Ruudun sanat ovat englanniksi, ja tekstitys on suomeksi.",
+    "player": "Soitin on YouTuben. Selaimesi ottaa yhteyden YouTubeen, kun tämä sivu avautuu. Voit myös [katsoa videon YouTubessa].",
+    "footer": "Tämän sivun soitin on YouTuben, ja se suorittaa omia skriptejään.",
+    "links": {
+      "codes": "Lue ja luo koodeja",
+      "guides": "Oppaat",
+      "read": [
+        [
+          "QR-koodinlukija verkossa",
+          "https://qrcode-ai.com/fi-FI/qr-koodinlukija"
+        ],
+        [
+          "Viivakoodinlukija verkossa",
+          "https://qrcode-ai.com/fi-FI/viivakoodinlukija"
+        ],
+        [
+          "QR-koodinlukija puhelimeen",
+          "https://qrcode-ai.com/fi-FI/qr-koodinlukija/app"
+        ],
+        [
+          "Viivakoodinlukija puhelimeen",
+          "https://qrcode-ai.com/fi-FI/viivakoodinlukija/app"
+        ],
+        [
+          "Luo QR-koodi",
+          "https://qrcode-ai.com/fi-FI/qr-koodi-generaattori"
+        ],
+        [
+          "Luo viivakoodi",
+          "https://qrcode-ai.com/fi-FI/viivakoodigeneraattori"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-koodinlukija sivustollesi ja työkaluihisi",
+          "https://qrcode-ai.com/fi-FI/qr-koodinlukija/integrations"
+        ],
+        [
+          "Viivakoodinlukija sivustollesi ja työkaluihisi",
+          "https://qrcode-ai.com/fi-FI/viivakoodinlukija/integrations"
+        ]
+      ]
+    }
+  },
+  "sv": {
+    "list": {
+      "slug": "videor",
+      "title": "QR-kodläsare och streckkodsläsare: videor",
+      "description": "Korta videor som visar hur du läser av QR-koder och streckkoder i en bild i de program som du redan använder. Varje video visar ett verktyg. Gratis.",
+      "intro": "Korta videor som visar hur du läser av QR-koder och streckkoder i en bild i de program som du redan använder. Varje video visar ett verktyg."
+    },
+    "home": "Se läsaren i arbete",
+    "all": "Alla videor",
+    "others": "Fler videor",
+    "install": "Installera gratis",
+    "steps": "Steg för steg",
+    "lines": "Videon rad för rad",
+    "note": "Välj en rad för att starta videon där. Den har musik och ingen röst. Orden på skärmen är på engelska, med svenska undertexter.",
+    "player": "Spelaren är YouTubes. Din webbläsare ansluter till YouTube när den här sidan öppnas. Du kan också [se videon på YouTube].",
+    "footer": "Spelaren på den här sidan är YouTubes och kör sina egna skript.",
+    "links": {
+      "codes": "Läs och skapa koder",
+      "guides": "Guider",
+      "read": [
+        [
+          "QR-kodläsare online",
+          "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare"
+        ],
+        [
+          "Streckkodsläsare online",
+          "https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare"
+        ],
+        [
+          "App som skannar QR-koder",
+          "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/app"
+        ],
+        [
+          "App som skannar streckkoder",
+          "https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/app"
+        ],
+        [
+          "Skapa QR-kod",
+          "https://qrcode-ai.com/sv-SE/skapa-qr-kod"
+        ],
+        [
+          "Skapa streckkod",
+          "https://qrcode-ai.com/sv-SE/skapa-streckkod"
+        ]
+      ],
+      "learn": [
+        [
+          "QR-kodläsare för din webbplats och dina verktyg",
+          "https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/integrations"
+        ],
+        [
+          "Streckkodsläsare för din webbplats och dina verktyg",
+          "https://qrcode-ai.com/sv-SE/streckkodsl%C3%A4sare/integrations"
+        ]
+      ]
+    }
+  },
+  "vi": {
+    "list": {
+      "slug": "video",
+      "title": "Video hướng dẫn quét mã QR và mã vạch từ ảnh",
+      "description": "Các video ngắn cho thấy cách đọc mã QR và mã vạch trong ảnh ngay trong những phần mềm bạn đang dùng. Mỗi video giới thiệu một công cụ. Miễn phí.",
+      "intro": "Các video ngắn cho thấy cách đọc mã QR và mã vạch trong ảnh ngay trong những phần mềm bạn đang dùng. Mỗi video giới thiệu một công cụ."
+    },
+    "home": "Xem công cụ quét hoạt động",
+    "all": "Tất cả video",
+    "others": "Video khác",
+    "install": "Cài đặt miễn phí",
+    "steps": "Từng bước một",
+    "lines": "Nội dung video từng dòng",
+    "note": "Chọn một dòng để video bắt đầu từ đó. Video có nhạc, không có lời nói. Chữ trên màn hình là tiếng Anh, kèm phụ đề tiếng Việt.",
+    "player": "Trình phát này là của YouTube. Trình duyệt của bạn kết nối với YouTube ngay khi trang này mở. Bạn cũng có thể [xem video trên YouTube].",
+    "footer": "Trình phát trên trang này là của YouTube và chạy tập lệnh riêng của nó.",
+    "links": {
+      "codes": "Quét và tạo mã",
+      "guides": "Hướng dẫn",
+      "read": [
+        [
+          "Quét mã QR online",
+          "https://qrcode-ai.com/vi-VN/quet-ma-qr"
+        ],
+        [
+          "Quét mã vạch online",
+          "https://qrcode-ai.com/vi-VN/quet-ma-vach"
+        ],
+        [
+          "Ứng dụng quét mã QR",
+          "https://qrcode-ai.com/vi-VN/quet-ma-qr/app"
+        ],
+        [
+          "Ứng dụng quét mã vạch",
+          "https://qrcode-ai.com/vi-VN/quet-ma-vach/app"
+        ],
+        [
+          "Tạo mã QR",
+          "https://qrcode-ai.com/vi-VN/tao-ma-qr"
+        ],
+        [
+          "Tạo mã vạch",
+          "https://qrcode-ai.com/vi-VN/tao-ma-vach"
+        ]
+      ],
+      "learn": [
+        [
+          "Công cụ quét mã QR cho website và phần mềm của bạn",
+          "https://qrcode-ai.com/vi-VN/quet-ma-qr/integrations"
+        ],
+        [
+          "Công cụ quét mã vạch cho website và phần mềm của bạn",
+          "https://qrcode-ai.com/vi-VN/quet-ma-vach/integrations"
+        ]
+      ]
+    }
+  },
+  "tr": {
+    "list": {
+      "slug": "videolar",
+      "title": "QR kod (karekod) ve barkod okuyucu videoları",
+      "description": "Bir görseldeki QR kodların (karekodların) ve barkodların zaten kullandığınız programlarda nasıl okunduğunu gösteren kısa videolar. Ücretsiz. Türkçe altyazılı.",
+      "intro": "Bir görseldeki QR kodların (karekodların) ve barkodların zaten kullandığınız programlarda nasıl okunduğunu gösteren kısa videolar."
+    },
+    "home": "Tarayıcıyı iş başında görün",
+    "all": "Tüm videolar",
+    "others": "Diğer videolar",
+    "install": "Ücretsiz yükleyin",
+    "steps": "Adım adım",
+    "lines": "Satır satır video",
+    "note": "Videoyu oradan başlatmak için bir satır seçin. Müzik var, konuşma yok. Ekrandaki sözcükler İngilizcedir, altyazılar Türkçedir.",
+    "player": "Oynatıcı YouTube’undur. Bu sayfa açılınca tarayıcınız YouTube’a bağlanır. [Videoyu YouTube’da da izleyebilirsiniz].",
+    "footer": "Bu sayfadaki oynatıcı YouTube’undur ve kendi betiklerini çalıştırır.",
+    "links": {
+      "codes": "Kod okuma ve oluşturma",
+      "guides": "Rehberler",
+      "read": [
+        [
+          "Çevrim içi QR kod okuyucu",
+          "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu"
+        ],
+        [
+          "Çevrim içi barkod okuyucu",
+          "https://qrcode-ai.com/tr-TR/barkod-okuyucu"
+        ],
+        [
+          "Karekod okuyucu uygulaması",
+          "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/app"
+        ],
+        [
+          "Barkod okuyucu uygulaması",
+          "https://qrcode-ai.com/tr-TR/barkod-okuyucu/app"
+        ],
+        [
+          "QR kod oluşturucu",
+          "https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma"
+        ],
+        [
+          "Barkod oluşturucu",
+          "https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma"
+        ]
+      ],
+      "learn": [
+        [
+          "Siteniz ve araçlarınız için QR kod okuyucu",
+          "https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/integrations"
+        ],
+        [
+          "Siteniz ve araçlarınız için barkod okuyucu",
+          "https://qrcode-ai.com/tr-TR/barkod-okuyucu/integrations"
+        ]
+      ]
+    }
+  },
+  "el": {
+    "list": {
+      "slug": "vinteo",
+      "title": "Σαρωτής QR code και barcode: τα βίντεο",
+      "description": "Σύντομα βίντεο που δείχνουν πώς διαβάζετε τα QR code και τα barcode μιας εικόνας στα προγράμματα που ήδη χρησιμοποιείτε. Δωρεάν. Με υπότιτλους.",
+      "intro": "Σύντομα βίντεο που δείχνουν πώς διαβάζετε τα QR code και τα barcode μιας εικόνας στα προγράμματα που ήδη χρησιμοποιείτε."
+    },
+    "home": "Δείτε πώς λειτουργεί ο σαρωτής",
+    "all": "Όλα τα βίντεο",
+    "others": "Κι άλλα βίντεο",
+    "install": "Δωρεάν εγκατάσταση",
+    "steps": "Βήμα προς βήμα",
+    "lines": "Το βίντεο γραμμή προς γραμμή",
+    "note": "Επιλέξτε μια γραμμή για να ξεκινήσει το βίντεο από εκεί. Έχει μουσική και καμία φωνή. Οι λέξεις στην οθόνη είναι στα αγγλικά, με ελληνικούς υπότιτλους.",
+    "player": "Το πρόγραμμα αναπαραγωγής είναι του YouTube. Μόλις ανοίξει αυτή η σελίδα, το πρόγραμμα περιήγησής σας συνδέεται με το YouTube. Μπορείτε επίσης να [δείτε το βίντεο στο YouTube].",
+    "footer": "Το πρόγραμμα αναπαραγωγής αυτής της σελίδας είναι του YouTube και εκτελεί δικά του σενάρια.",
+    "links": {
+      "codes": "Ανάγνωση και δημιουργία κωδικών",
+      "guides": "Οδηγοί",
+      "read": [
+        [
+          "Online QR code scanner",
+          "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code"
+        ],
+        [
+          "Online barcode scanner",
+          "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode"
+        ],
+        [
+          "Εφαρμογή για σκανάρισμα QR code",
+          "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/app"
+        ],
+        [
+          "Εφαρμογή για σκανάρισμα barcode",
+          "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/app"
+        ],
+        [
+          "Δημιουργία QR code",
+          "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-qr-code"
+        ],
+        [
+          "Δημιουργία barcode",
+          "https://qrcode-ai.com/el-GR/%CE%B4%CE%B7%CE%BC%CE%B9%CE%BF%CF%85%CF%81%CE%B3%CE%AF%CE%B1-barcode"
+        ]
+      ],
+      "learn": [
+        [
+          "QR code scanner για τον ιστότοπο και τα εργαλεία σας",
+          "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/integrations"
+        ],
+        [
+          "Barcode scanner για τον ιστότοπο και τα εργαλεία σας",
+          "https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-barcode/integrations"
+        ]
+      ]
+    }
+  },
+  "bg": {
+    "list": {
+      "slug": "video",
+      "title": "Скенер за QR код и баркод: всички видеа",
+      "description": "Кратки видеа, които показват как да прочетете QR кодовете и баркодовете в изображение с програмите, които вече използвате. Безплатно. Със субтитри.",
+      "intro": "Кратки видеа, които показват как да прочетете QR кодовете и баркодовете в изображение с програмите, които вече използвате."
+    },
+    "home": "Вижте как работи скенерът",
+    "all": "Всички видеа",
+    "others": "Още видеа",
+    "install": "Инсталиране безплатно",
+    "steps": "Стъпка по стъпка",
+    "lines": "Видеото ред по ред",
+    "note": "Изберете ред, за да започне видеото от него. Има музика, но няма глас. Думите на екрана са на английски, със субтитри на български.",
+    "player": "Плейърът е на YouTube. Браузърът Ви се свързва с YouTube при отварянето на тази страница. Можете и да [гледате видеото в YouTube].",
+    "footer": "Плейърът на тази страница е на YouTube и изпълнява свои скриптове.",
+    "links": {
+      "codes": "Четене и създаване на кодове",
+      "guides": "Ръководства",
+      "read": [
+        [
+          "Онлайн скенер за QR код",
+          "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80"
+        ],
+        [
+          "Онлайн четец на баркод",
+          "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80"
+        ],
+        [
+          "Приложение за сканиране на QR код",
+          "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app"
+        ],
+        [
+          "Приложение за сканиране на баркод",
+          "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/app"
+        ],
+        [
+          "Генератор на QR кодове",
+          "https://qrcode-ai.com/bg-BG/%D1%81%D1%8A%D0%B7%D0%B4%D0%B0%D0%B9%D1%82%D0%B5-qr-%D0%BA%D0%BE%D0%B4"
+        ],
+        [
+          "Генератор на баркодове",
+          "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80"
+        ]
+      ],
+      "learn": [
+        [
+          "Скенер за QR код за Вашия сайт и инструменти",
+          "https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations"
+        ],
+        [
+          "Четец на баркод за Вашия сайт и инструменти",
+          "https://qrcode-ai.com/bg-BG/%D0%B1%D0%B0%D1%80%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/integrations"
+        ]
+      ]
+    }
+  },
+  "ru": {
+    "list": {
+      "slug": "video",
+      "title": "Сканер QR-кодов и штрихкодов: все видео",
+      "description": "Короткие видео показывают, как прочитать QR-коды и штрихкоды на картинке в программах, которыми вы уже пользуетесь. Бесплатно. С субтитрами.",
+      "intro": "Короткие видео показывают, как прочитать QR-коды и штрихкоды на картинке в программах, которыми вы уже пользуетесь."
+    },
+    "home": "Посмотрите, как работает сканер",
+    "all": "Все видео",
+    "others": "Другие видео",
+    "install": "Установить бесплатно",
+    "steps": "Шаг за шагом",
+    "lines": "Видео строка за строкой",
+    "note": "Выберите строку, и видео начнётся с неё. В нём есть музыка, но нет голоса. Слова на экране на английском, субтитры на русском.",
+    "player": "Плеер принадлежит YouTube. Браузер соединяется с YouTube, как только открывается эта страница. Можно также [посмотреть видео на YouTube].",
+    "footer": "Плеер на этой странице принадлежит YouTube и запускает свои скрипты.",
+    "links": {
+      "codes": "Чтение и создание кодов",
+      "guides": "Руководства",
+      "read": [
+        [
+          "Сканер QR-кодов онлайн",
+          "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0"
+        ],
+        [
+          "Сканер штрихкодов онлайн",
+          "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2"
+        ],
+        [
+          "Приложение для сканирования QR-кодов",
+          "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/app"
+        ],
+        [
+          "Приложение для сканирования штрихкодов",
+          "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/app"
+        ],
+        [
+          "Генератор QR-кодов",
+          "https://qrcode-ai.com/ru-RU/%D1%81%D0%BE%D0%B7%D0%B4%D0%B0%D1%82%D1%8C-qr-%D0%BA%D0%BE%D0%B4"
+        ],
+        [
+          "Генератор штрихкодов",
+          "https://qrcode-ai.com/ru-RU/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2"
+        ]
+      ],
+      "learn": [
+        [
+          "Сканер QR-кодов для вашего сайта и ваших программ",
+          "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/integrations"
+        ],
+        [
+          "Сканер штрихкодов для вашего сайта и ваших программ",
+          "https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2/integrations"
+        ]
+      ]
+    }
+  },
+  "uk": {
+    "list": {
+      "slug": "video",
+      "title": "Сканер QR-кодів і штрихкодів: усі відео",
+      "description": "Короткі відео показують, як прочитати QR-коди та штрихкоди на зображенні в програмах, якими ви вже користуєтеся. Кожне показує один інструмент. Безплатно.",
+      "intro": "Короткі відео показують, як прочитати QR-коди та штрихкоди на зображенні в програмах, якими ви вже користуєтеся. Кожне показує один інструмент."
+    },
+    "home": "Подивіться, як працює сканер",
+    "all": "Усі відео",
+    "others": "Інші відео",
+    "install": "Установити безплатно",
+    "steps": "Крок за кроком",
+    "lines": "Відео рядок за рядком",
+    "note": "Виберіть рядок, і відео почнеться з нього. У ньому є музика, але немає голосу. Слова на екрані англійською, субтитри українською.",
+    "player": "Плеєр належить YouTube. Ваш браузер з’єднується з YouTube, щойно відкривається ця сторінка. Також можна [переглянути відео на YouTube].",
+    "footer": "Плеєр на цій сторінці належить YouTube і запускає власні скрипти.",
+    "links": {
+      "codes": "Читання та створення кодів",
+      "guides": "Посібники",
+      "read": [
+        [
+          "QR-сканер онлайн",
+          "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2"
+        ],
+        [
+          "Сканер штрихкодів онлайн",
+          "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2"
+        ],
+        [
+          "Застосунок для сканування QR-кодів",
+          "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/app"
+        ],
+        [
+          "Застосунок для сканування штрихкодів",
+          "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/app"
+        ],
+        [
+          "Генератор QR-кодів",
+          "https://qrcode-ai.com/uk-UA/%D1%81%D1%82%D0%B2%D0%BE%D1%80%D0%B8%D1%82%D0%B8-qr-%D0%BA%D0%BE%D0%B4"
+        ],
+        [
+          "Генератор штрихкодів",
+          "https://qrcode-ai.com/uk-UA/%D0%B3%D0%B5%D0%BD%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2"
+        ]
+      ],
+      "learn": [
+        [
+          "Сканер QR-кодів для вашого сайту та ваших програм",
+          "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations"
+        ],
+        [
+          "Сканер штрихкодів для вашого сайту та ваших програм",
+          "https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-%D1%88%D1%82%D1%80%D0%B8%D1%85%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/integrations"
+        ]
+      ]
+    }
+  },
+  "he": {
+    "list": {
+      "slug": "videos",
+      "title": "סורק ברקוד וקוד QR מתמונה: כל הסרטונים",
+      "description": "סרטונים קצרים שמראים איך לקרוא קודי QR וברקודים מתוך תמונה, בתוך הכלים שאתם כבר עובדים איתם ביום־יום. כל סרטון מציג כלי אחד. בחינם. עם כתוביות בעברית.",
+      "intro": "סרטונים קצרים שמראים איך לקרוא קודי QR וברקודים מתוך תמונה, בתוך הכלים שאתם כבר עובדים איתם ביום־יום. כל סרטון מציג כלי אחד."
+    },
+    "home": "כך הסורק עובד",
+    "all": "כל הסרטונים",
+    "others": "עוד סרטונים",
+    "install": "התקנה בחינם",
+    "steps": "צעד אחר צעד",
+    "lines": "הסרטון, שורה אחר שורה",
+    "note": "בחרו שורה כדי להתחיל את הסרטון ממנה. יש בו מוזיקה ואין קריינות. המילים על המסך באנגלית, עם כתוביות בעברית.",
+    "player": "הנגן שייך ל־YouTube. הדפדפן שלכם מתחבר ל־YouTube כשהדף הזה נפתח. אפשר גם [לצפות בסרטון ב־YouTube].",
+    "footer": "הנגן בדף הזה שייך ל־YouTube ומריץ סקריפטים משלו.",
+    "links": {
+      "codes": "קריאה ויצירה של קודים",
+      "guides": "מדריכים",
+      "read": [
+        [
+          "סורק QR אונליין",
+          "https://qrcode-ai.com/he-IL/sorek-qr-code"
+        ],
+        [
+          "סורק ברקוד אונליין",
+          "https://qrcode-ai.com/he-IL/sorek-barkod"
+        ],
+        [
+          "אפליקציה לסריקת QR",
+          "https://qrcode-ai.com/he-IL/sorek-qr-code/app"
+        ],
+        [
+          "אפליקציה לסריקת ברקוד",
+          "https://qrcode-ai.com/he-IL/sorek-barkod/app"
+        ],
+        [
+          "יצירת קוד QR",
+          "https://qrcode-ai.com/he-IL/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%95%D7%93-qr"
+        ],
+        [
+          "יצירת ברקוד",
+          "https://qrcode-ai.com/he-IL/yetsirat-barkod-lamutsar"
+        ]
+      ],
+      "learn": [
+        [
+          "סורק QR לאתר ולכלים שלכם",
+          "https://qrcode-ai.com/he-IL/sorek-qr-code/integrations"
+        ],
+        [
+          "סורק ברקוד לאתר ולכלים שלכם",
+          "https://qrcode-ai.com/he-IL/sorek-barkod/integrations"
+        ]
+      ]
+    }
+  },
+  "ar": {
+    "list": {
+      "slug": "videos",
+      "title": "فيديوهات قارئ رمز QR والباركود من الصور",
+      "description": "فيديوهات قصيرة توضح كيفية قراءة رموز QR والباركود الموجودة في صورة، من داخل الأدوات التي تستخدمها كل يوم. يعرض كل فيديو أداة واحدة. مجاني. مع ترجمة عربية.",
+      "intro": "فيديوهات قصيرة توضح كيفية قراءة رموز QR والباركود الموجودة في صورة، من داخل الأدوات التي تستخدمها كل يوم. يعرض كل فيديو أداة واحدة."
+    },
+    "home": "شاهد القارئ أثناء العمل",
+    "all": "كل الفيديوهات",
+    "others": "فيديوهات أخرى",
+    "install": "التثبيت مجانًا",
+    "steps": "خطوة بخطوة",
+    "lines": "الفيديو سطرًا بسطر",
+    "note": "اختر سطرًا ليبدأ الفيديو منه. في الفيديو موسيقى من دون صوت متحدث. الكلمات على الشاشة بالإنجليزية، مع ترجمة عربية.",
+    "player": "المشغّل تابع ليوتيوب. يتصل متصفحك بيوتيوب فور فتح هذه الصفحة. ويمكنك أيضًا [مشاهدة الفيديو على يوتيوب].",
+    "footer": "المشغّل في هذه الصفحة تابع ليوتيوب، ويشغّل نصوصه البرمجية الخاصة.",
+    "links": {
+      "codes": "قراءة الرموز وإنشاؤها",
+      "guides": "أدلة الاستخدام",
+      "read": [
+        [
+          "قارئ رمز QR عبر الإنترنت",
+          "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr"
+        ],
+        [
+          "قارئ الباركود عبر الإنترنت",
+          "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF"
+        ],
+        [
+          "تطبيق مسح رمز QR",
+          "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/app"
+        ],
+        [
+          "تطبيق قارئ الباركود",
+          "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/app"
+        ],
+        [
+          "إنشاء رمز QR",
+          "https://qrcode-ai.com/ar-AE/%D8%A7%D9%86%D8%B4%D8%A7%D8%A1-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF"
+        ],
+        [
+          "إنشاء باركود",
+          "https://qrcode-ai.com/ar-AE/%D9%85%D9%88%D9%84%D8%AF-%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF-%D9%84%D9%84%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA"
+        ]
+      ],
+      "learn": [
+        [
+          "قارئ رمز QR لموقعك وأدواتك",
+          "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/integrations"
+        ],
+        [
+          "قارئ الباركود لموقعك وأدواتك",
+          "https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF/integrations"
+        ]
+      ]
+    }
+  },
+  "hi": {
+    "list": {
+      "slug": "videos",
+      "title": "इमेज से क्यूआर कोड और बारकोड स्कैन करने के वीडियो",
+      "description": "छोटे वीडियो दिखाते हैं कि किसी इमेज के QR कोड और बारकोड उन्हीं टूल में कैसे पढ़ें, जिन्हें आप पहले से इस्तेमाल करते हैं। हर वीडियो एक टूल दिखाता है। मुफ़्त। हिंदी सबटाइटल के साथ।",
+      "intro": "छोटे वीडियो दिखाते हैं कि किसी इमेज के QR कोड और बारकोड उन्हीं टूल में कैसे पढ़ें, जिन्हें आप पहले से इस्तेमाल करते हैं। हर वीडियो एक टूल दिखाता है।"
+    },
+    "home": "स्कैनर को काम करते देखिए",
+    "all": "सभी वीडियो",
+    "others": "और वीडियो",
+    "install": "मुफ़्त इंस्टॉल कीजिए",
+    "steps": "एक-एक चरण",
+    "lines": "वीडियो, एक-एक पंक्ति",
+    "note": "किसी पंक्ति को चुनिए, वीडियो वहीं से शुरू होगा। इसमें संगीत है, आवाज़ नहीं। स्क्रीन पर शब्द अंग्रेज़ी में हैं और सबटाइटल हिंदी में।",
+    "player": "यह प्लेयर YouTube का है। यह पेज खुलते ही आपका ब्राउज़र YouTube से जुड़ जाता है। आप [वीडियो YouTube पर भी देख सकते हैं]।",
+    "footer": "इस पेज का प्लेयर YouTube का है और अपनी स्क्रिप्ट चलाता है।",
+    "links": {
+      "codes": "कोड पढ़िए और बनाइए",
+      "guides": "गाइड",
+      "read": [
+        [
+          "ऑनलाइन क्यूआर कोड स्कैनर",
+          "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0"
+        ],
+        [
+          "ऑनलाइन बारकोड स्कैनर",
+          "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0"
+        ],
+        [
+          "क्यूआर कोड स्कैनर ऐप",
+          "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/app"
+        ],
+        [
+          "बारकोड स्कैनर ऐप",
+          "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/app"
+        ],
+        [
+          "क्यूआर कोड जनरेटर",
+          "https://qrcode-ai.com/hi-IN/qr-code-generator"
+        ],
+        [
+          "बारकोड जनरेटर",
+          "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%9C%E0%A4%A8%E0%A4%B0%E0%A5%87%E0%A4%9F%E0%A4%B0"
+        ]
+      ],
+      "learn": [
+        [
+          "आपकी साइट और टूल के लिए क्यूआर कोड स्कैनर",
+          "https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations"
+        ],
+        [
+          "आपकी साइट और टूल के लिए बारकोड स्कैनर",
+          "https://qrcode-ai.com/hi-IN/%E0%A4%AC%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/integrations"
+        ]
+      ]
+    }
+  },
+  "ta": {
+    "list": {
+      "slug": "videos",
+      "title": "QR கோடு, பார்கோடு ஸ்கேனர்: எல்லா வீடியோக்களும்",
+      "description": "ஒரு படத்தில் உள்ள QR கோடுகளையும் பார்கோடுகளையும் நீங்கள் ஏற்கெனவே பயன்படுத்தும் கருவிகளிலேயே படிப்பது எப்படி என்பதைக் குறும் வீடியோக்கள் காட்டுகின்றன. இலவசம். தமிழ் வசனங்களுடன்.",
+      "intro": "ஒரு படத்தில் உள்ள QR கோடுகளையும் பார்கோடுகளையும் நீங்கள் ஏற்கெனவே பயன்படுத்தும் கருவிகளிலேயே படிப்பது எப்படி என்பதைக் குறும் வீடியோக்கள் காட்டுகின்றன."
+    },
+    "home": "ஸ்கேனர் வேலை செய்வதைப் பாருங்கள்",
+    "all": "எல்லா வீடியோக்களும்",
+    "others": "மேலும் வீடியோக்கள்",
+    "install": "இலவசமாக நிறுவுங்கள்",
+    "steps": "படிப்படியாக",
+    "lines": "வீடியோ, வரி வரியாக",
+    "note": "ஒரு வரியைத் தேர்ந்தெடுத்தால் வீடியோ அங்கிருந்து தொடங்கும். இசை உண்டு, குரல் இல்லை. திரையில் உள்ள சொற்கள் ஆங்கிலத்தில் உள்ளன; வசனங்கள் தமிழில் வரும்.",
+    "player": "இது YouTube-இன் பிளேயர். இந்தப் பக்கம் திறந்ததும் உங்கள் உலாவி YouTube உடன் இணைகிறது. [வீடியோவை YouTube-இலும் பார்க்கலாம்].",
+    "footer": "இந்தப் பக்கத்தில் உள்ள பிளேயர் YouTube-இன் பிளேயர்; அது தன் சொந்த ஸ்கிரிப்ட்களை இயக்குகிறது.",
+    "links": {
+      "codes": "குறியீடு படிக்க, உருவாக்க",
+      "guides": "வழிகாட்டிகள்",
+      "read": [
+        [
+          "ஆன்லைன் QR கோடு ஸ்கேனர்",
+          "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D"
+        ],
+        [
+          "ஆன்லைன் பார்கோடு ஸ்கேனர்",
+          "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D"
+        ],
+        [
+          "QR கோடு ஸ்கேனர் செயலி",
+          "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app"
+        ],
+        [
+          "பார்கோடு ஸ்கேனர் செயலி",
+          "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/app"
+        ],
+        [
+          "QR கோடு ஜெனரேட்டர்",
+          "https://qrcode-ai.com/ta-IN/qr-code-generator"
+        ],
+        [
+          "பார்கோடு ஜெனரேட்டர்",
+          "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%9C%E0%AF%86%E0%AE%A9%E0%AE%B0%E0%AF%87%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B0%E0%AF%8D"
+        ]
+      ],
+      "learn": [
+        [
+          "தளத்துக்கும் கருவிகளுக்கும் QR கோடு ஸ்கேனர்",
+          "https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations"
+        ],
+        [
+          "தளத்துக்கும் கருவிகளுக்கும் பார்கோடு ஸ்கேனர்",
+          "https://qrcode-ai.com/ta-IN/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/integrations"
+        ]
+      ]
+    }
+  },
+  "th": {
+    "list": {
+      "slug": "videos",
+      "title": "รวมวิดีโอวิธีสแกน QR Code และบาร์โค้ดจากรูปภาพ",
+      "description": "วิดีโอสั้น ๆ แสดงวิธีอ่าน QR Code และบาร์โค้ดในรูปภาพ ด้วยโปรแกรมที่คุณใช้อยู่แล้ว ดูแยกตามโปรแกรมได้ ทั้งเบราว์เซอร์และโปรแกรมเขียนโค้ด แต่ละวิดีโอแนะนำหนึ่งโปรแกรม ใช้ฟรี มีคำบรรยายภาษาไทย",
+      "intro": "วิดีโอสั้น ๆ แสดงวิธีอ่าน QR Code และบาร์โค้ดในรูปภาพ ด้วยโปรแกรมที่คุณใช้อยู่แล้ว ดูแยกตามโปรแกรมได้ ทั้งเบราว์เซอร์และโปรแกรมเขียนโค้ด แต่ละวิดีโอแนะนำหนึ่งโปรแกรม"
+    },
+    "home": "ดูตัวสแกนทำงาน",
+    "all": "วิดีโอทั้งหมด",
+    "others": "วิดีโออื่น ๆ",
+    "install": "ติดตั้งฟรี",
+    "steps": "ทำทีละขั้นตอน",
+    "lines": "เนื้อหาวิดีโอทีละบรรทัด",
+    "note": "เลือกบรรทัดเพื่อเริ่มวิดีโอจากตรงนั้น วิดีโอมีเพลงแต่ไม่มีเสียงพูด ข้อความบนหน้าจอเป็นภาษาอังกฤษ พร้อมคำบรรยายภาษาไทย",
+    "player": "เครื่องเล่นนี้เป็นของ YouTube เบราว์เซอร์ของคุณจะเชื่อมต่อกับ YouTube ทันทีที่เปิดหน้านี้ คุณ[ดูวิดีโอบน YouTube]ได้เช่นกัน",
+    "footer": "เครื่องเล่นในหน้านี้เป็นของ YouTube และรันสคริปต์ของตัวเอง",
+    "links": {
+      "codes": "สแกนและสร้างโค้ด",
+      "guides": "คู่มือ",
+      "read": [
+        [
+          "สแกน QR Code ออนไลน์",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94"
+        ],
+        [
+          "สแกนบาร์โค้ดออนไลน์",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94"
+        ],
+        [
+          "แอปสแกนคิวอาร์โค้ด",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app"
+        ],
+        [
+          "แอปสแกนบาร์โค้ด",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/app"
+        ],
+        [
+          "สร้าง QR Code",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87-QR-Code"
+        ],
+        [
+          "สร้างบาร์โค้ด",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94"
+        ]
+      ],
+      "learn": [
+        [
+          "ตัวสแกน QR Code สำหรับเว็บไซต์และเครื่องมือของคุณ",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations"
+        ],
+        [
+          "ตัวสแกนบาร์โค้ดสำหรับเว็บไซต์และเครื่องมือของคุณ",
+          "https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%9A%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/integrations"
+        ]
+      ]
+    }
+  },
+  "ko": {
+    "list": {
+      "slug": "videos",
+      "title": "이미지 속 QR코드와 바코드 스캔 동영상 모음",
+      "description": "이미지 속 QR코드와 바코드를 평소 쓰는 도구에서 바로 읽는 방법을 짧은 동영상으로 보여 드립니다. 브라우저와 편집기 등 도구별로 볼 수 있습니다. 무료입니다.",
+      "intro": "이미지 속 QR코드와 바코드를 평소 쓰는 도구에서 바로 읽는 방법을 짧은 동영상으로 보여 드립니다. 브라우저와 편집기 등 도구별로 볼 수 있습니다."
+    },
+    "home": "스캐너가 작동하는 모습 보기",
+    "all": "모든 동영상",
+    "others": "다른 동영상",
+    "install": "무료로 설치",
+    "steps": "단계별 방법",
+    "lines": "동영상 내용 한 줄씩 보기",
+    "note": "줄을 선택하면 동영상이 그 부분부터 시작됩니다. 음악만 나오고 음성은 없습니다. 화면의 글은 영어이며 한국어 자막이 함께 나옵니다.",
+    "player": "플레이어는 YouTube에서 제공합니다. 이 페이지를 열면 브라우저가 YouTube에 연결됩니다. [YouTube에서 동영상 보기]도 가능합니다.",
+    "footer": "이 페이지의 플레이어는 YouTube의 것이며 자체 스크립트를 실행합니다.",
+    "links": {
+      "codes": "코드 읽기와 만들기",
+      "guides": "가이드",
+      "read": [
+        [
+          "온라인 QR코드 스캔",
+          "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88"
+        ],
+        [
+          "온라인 바코드 스캐너",
+          "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88"
+        ],
+        [
+          "QR코드 스캔 앱",
+          "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app"
+        ],
+        [
+          "바코드 스캐너 앱",
+          "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/app"
+        ],
+        [
+          "QR코드 만들기",
+          "https://qrcode-ai.com/ko-KR/QR%EC%BD%94%EB%93%9C-%EB%A7%8C%EB%93%A4%EA%B8%B0"
+        ],
+        [
+          "바코드 만들기",
+          "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%83%9D%EC%84%B1%EA%B8%B0"
+        ]
+      ],
+      "learn": [
+        [
+          "내 사이트와 도구에 넣는 QR코드 스캐너",
+          "https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations"
+        ],
+        [
+          "내 사이트와 도구에 넣는 바코드 스캐너",
+          "https://qrcode-ai.com/ko-KR/%EB%B0%94%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/integrations"
+        ]
+      ]
+    }
+  },
+  "ja": {
+    "list": {
+      "slug": "videos",
+      "title": "QRコードとバーコードを画像から読む動画一覧",
+      "description": "画像に入っているQRコードやバーコードを、いつものツールの中で読み取る方法を短い動画で紹介します。ブラウザやエディターなど、ツールごとに見られます。無料です。",
+      "intro": "画像に入っているQRコードやバーコードを、いつものツールの中で読み取る方法を短い動画で紹介します。ブラウザやエディターなど、ツールごとに見られます。"
+    },
+    "home": "スキャナーの動きを動画で見る",
+    "all": "すべての動画",
+    "others": "ほかの動画",
+    "install": "無料でインストール",
+    "steps": "手順",
+    "lines": "動画の内容を1行ずつ",
+    "note": "行を選ぶと、動画がそこから始まります。音楽だけで、音声の説明はありません。画面の文字は英語で、日本語字幕が付きます。",
+    "player": "プレーヤーはYouTubeのものです。このページを開くと、ブラウザがYouTubeに接続します。[YouTubeで動画を見る]こともできます。",
+    "footer": "このページのプレーヤーはYouTubeのもので、独自のスクリプトを実行します。",
+    "links": {
+      "codes": "コードの読み取りと作成",
+      "guides": "ガイド",
+      "read": [
+        [
+          "QRコード読み取り（オンライン）",
+          "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A"
+        ],
+        [
+          "バーコード読み取り（オンライン）",
+          "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A"
+        ],
+        [
+          "QRコードリーダーのアプリ",
+          "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app"
+        ],
+        [
+          "バーコードリーダーのアプリ",
+          "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/app"
+        ],
+        [
+          "QRコード作成",
+          "https://qrcode-ai.com/ja-JP/QR%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90"
+        ],
+        [
+          "バーコード作成",
+          "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E4%BD%9C%E6%88%90"
+        ]
+      ],
+      "learn": [
+        [
+          "サイトやツールに組み込むQRコード読み取り",
+          "https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations"
+        ],
+        [
+          "サイトやツールに組み込むバーコード読み取り",
+          "https://qrcode-ai.com/ja-JP/%E3%83%90%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/integrations"
+        ]
+      ]
+    }
+  },
+  "zh-CN": {
+    "list": {
+      "slug": "videos",
+      "title": "二维码和条形码扫描器：从图片识别的视频",
+      "description": "这些短视频演示如何在你常用的工具里识别图片中的二维码和条形码，每个视频介绍一种工具，例如浏览器或代码编辑器，几步就能学会，可以直接照着操作。免费。配中文字幕。",
+      "intro": "这些短视频演示如何在你常用的工具里识别图片中的二维码和条形码，每个视频介绍一种工具，例如浏览器或代码编辑器，几步就能学会，可以直接照着操作。"
+    },
+    "home": "看扫描器如何工作",
+    "all": "全部视频",
+    "others": "更多视频",
+    "install": "免费安装",
+    "steps": "操作步骤",
+    "lines": "视频逐行内容",
+    "note": "选择一行，视频就从那里开始。视频有音乐，没有解说。画面文字是英文，配有中文字幕。",
+    "player": "播放器来自 YouTube。打开本页时，你的浏览器会连接 YouTube。你也可以[在 YouTube 上观看视频]。",
+    "footer": "本页的播放器来自 YouTube，会运行它自己的脚本。",
+    "links": {
+      "codes": "扫描和制作二维码、条形码",
+      "guides": "指南",
+      "read": [
+        [
+          "在线二维码扫描",
+          "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi"
+        ],
+        [
+          "在线条形码扫描",
+          "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi"
+        ],
+        [
+          "二维码扫描应用",
+          "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/app"
+        ],
+        [
+          "条形码扫描应用",
+          "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/app"
+        ],
+        [
+          "二维码生成器",
+          "https://qrcode-ai.com/zh-CN/%E4%BA%8C%E7%BB%B4%E7%A0%81%E7%94%9F%E6%88%90%E5%99%A8"
+        ],
+        [
+          "条形码生成器",
+          "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sheng-cheng-qi"
+        ]
+      ],
+      "learn": [
+        [
+          "用于网站和工具的二维码扫描器",
+          "https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/integrations"
+        ],
+        [
+          "用于网站和工具的条形码扫描器",
+          "https://qrcode-ai.com/zh-CN/tiao-xing-ma-sao-miao-qi/integrations"
+        ]
+      ]
+    }
+  },
+  "zh-TW": {
+    "list": {
+      "slug": "videos",
+      "title": "QR Code 與條碼掃描器：從圖片讀取的影片",
+      "description": "這些短片示範如何在你常用的工具裡讀取圖片中的 QR Code 和條碼，每支影片介紹一種工具，例如瀏覽器或程式碼編輯器，幾個步驟就能學會，可以直接照著做。免費。",
+      "intro": "這些短片示範如何在你常用的工具裡讀取圖片中的 QR Code 和條碼，每支影片介紹一種工具，例如瀏覽器或程式碼編輯器，幾個步驟就能學會，可以直接照著做。"
+    },
+    "home": "看掃描器如何運作",
+    "all": "全部影片",
+    "others": "更多影片",
+    "install": "免費安裝",
+    "steps": "操作步驟",
+    "lines": "影片逐行內容",
+    "note": "選擇一行，影片就從那裡開始。影片有音樂，沒有旁白。畫面文字是英文，附中文字幕。",
+    "player": "播放器來自 YouTube。開啟本頁時，你的瀏覽器會連線到 YouTube。你也可以[在 YouTube 上觀看影片]。",
+    "footer": "本頁的播放器來自 YouTube，會執行它自己的指令碼。",
+    "links": {
+      "codes": "掃描與製作 QR Code、條碼",
+      "guides": "指南",
+      "read": [
+        [
+          "線上 QR Code 掃描",
+          "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8"
+        ],
+        [
+          "線上條碼掃描器",
+          "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8"
+        ],
+        [
+          "QR Code 掃描 App",
+          "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/app"
+        ],
+        [
+          "條碼掃描 App",
+          "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/app"
+        ],
+        [
+          "QR Code 產生器",
+          "https://qrcode-ai.com/zh-TW/QR-Code%E7%94%A2%E7%94%9F%E5%99%A8"
+        ],
+        [
+          "條碼產生器",
+          "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E7%94%A2%E7%94%9F%E5%99%A8"
+        ]
+      ],
+      "learn": [
+        [
+          "適用於網站和工具的 QR Code 掃描器",
+          "https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/integrations"
+        ],
+        [
+          "適用於網站和工具的條碼掃描器",
+          "https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8/integrations"
+        ]
+      ]
+    }
+  },
+  "es-MX": {
+    "all": "Todos los videos"
+  }
+}

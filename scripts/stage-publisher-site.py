@@ -11,11 +11,16 @@ at REV, read from git and never from the working tree:
 
   - each page of site.json, its body fragment from pages/ in the one layout below, as
     `<path>/index.html`, with site.css as `assets/site.css` and the pictures of assets/;
+  - the pages of our films, which have no fragment. A film is one block of `films` in site.json and
+    one file, films/<name>.json, with its texts in each language: the stage writes one page for each
+    of those languages, one page that lists the films of a language, and the sections {{films}} and
+    {{films.line}} of the home and install pages. film-words.json holds the sentences they share;
   - the languages of site.json, English first: a page that carries a `group` exists once in each of
     them, names each translation with `hreflang`, English as `x-default`, and every page shows the
-    one menu of languages. `not_translated` lists the languages that still wait for a page of a group,
-    and those pages name only the translations that exist. The home, install and help pages wait for
-    none. The privacy and licences pages have no group: they are in English only;
+    one menu of languages. `not_translated`, in site.json or in the block of a film, lists the languages
+    that still wait for a page of a group, and those pages name only the translations that exist. The
+    home, install and help pages wait for none. The privacy and licences pages have no group: they are
+    in English only;
   - the pictures of a language, where site.json holds them under `languages.<code>.pictures`: a page
     writes `<img {{market}}>` and the stage fills its file, its true size and its description. The
     text of a code comes from the scenes.json beside the photograph ({{market.data_matrix}}), and so
@@ -37,9 +42,10 @@ at REV, read from git and never from the working tree:
   - SOURCE.json: the schema, this repository and REV, the skill archive, and the sha256 of every
     staged file.
 
-Before writing, the stage checks every page: nothing that runs, no frame, form, remote image or
-inline style, the one stylesheet, the declared guide poster, canonical URL, translations, language,
-viewport and color-scheme declarations, a title of 50 to 60 columns and a description of 140 to
+Before writing, the stage checks every page: nothing that runs, no form, remote image or inline
+style, no frame but the one player of a film page, which is the only page whose footer does not
+promise that it runs no scripts, the one stylesheet, the declared guide poster, canonical URL,
+translations, language, viewport and color-scheme declarations, a title of 50 to 60 columns and a description of 140 to
 160, where a Chinese, Japanese or Korean character takes two and a sign above or below a letter
 none, no two alike. In another language than English, no
 sentence is left in English, apart from the short names of buttons marked `lang="en"`, and each link
@@ -110,6 +116,13 @@ NAMED_LINKS = ("demo", "python_docs")
 IN_EVERY_LANGUAGE = ("home", "install", "support")
 GUIDE_POSTER = "/assets/canva-guide.jpg"  # shared; a language with a photograph of its own has canva-guide-<code>.jpg
 MOST_PRODUCT_LINKS = 12
+# A film page shows one player and no other frame. The address is YouTube's privacy-enhanced one:
+# https://support.google.com/youtube/answer/171780
+PLAYER = "https://www.youtube-nocookie.com/embed/"
+FILM_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+FILMS, FILM_WORDS = "films", "film-words.json"  # the texts of each film, and the sentences of all their pages
+FILM_TEXTS = {"slug", "title", "description", "picture", "heading", "intro", "steps", "result", "privacy", "note", "lines"}
+FILM_CARDS = 3  # the films a page shows beside its own subject; the list of a language shows them all
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ENGLISH = "en"
 # Words of English prose that no other language of the site uses. Two of them in one sentence are a
@@ -163,8 +176,10 @@ def source_of(commit, root):
         raise Refused(f"{SOURCE}/site.json is missing or is not JSON at {commit}") from error
     if config.get("schema") != SOURCE_SCHEMA:
         raise Refused(f"{SOURCE}/site.json is not a {SOURCE_SCHEMA} record")
+    add_films(config, files)
     check_routes(config)
     named = {"site.json", "site.css", "REPOSITORY.md", "assets/favicon.ico", config["not_found"]["source"]}
+    named.update([FILM_WORDS] if config.get("films") else [])
     named.update(page["source"] for page in config["pages"])
     named.update(page["poster"][1:] for page in config["pages"] if "poster" in page)
     named.update(path for path, picture in config["pictures"].items() if "size" in picture)
@@ -184,7 +199,63 @@ def source_of(commit, root):
     if not files["assets/favicon.ico"].startswith(b"\0\0\1\0"):
         raise Refused("assets/favicon.ico is not an icon file")
     config["shown"] = pictures_of_languages(config, files, commit, root)
+    config["thumbnails"] = {}
+    for name in config.get("films", {}):
+        if thumbnail(name)[1:] not in config["pictures"]:
+            raise Refused(f"the film {name} has no small picture {thumbnail(name)} in `pictures`")
+        config["thumbnails"][thumbnail(name)] = picture_size(thumbnail(name), files[thumbnail(name)[1:]])
     return files, config
+
+
+def record_in(files, path):
+    try:
+        return json.loads(files[path])
+    except (KeyError, ValueError) as error:
+        raise Refused(f"{SOURCE}/{path} is missing or is not JSON") from error
+
+
+def add_films(config, files):
+    """Add to CONFIG the pages of its films: one for each language of films/<name>.json, and one that
+    lists the films of each language of film-words.json. A language without a text must be waiting."""
+    films = config.get("films", {})
+    if not films:
+        return
+    words = config["film_words"] = record_in(files, FILM_WORDS)
+    waiting = config.setdefault("not_translated", {})
+    listing = [lang for lang, own in words.items() if "list" in own]
+    for lang in set(words) - set(config["languages"]):
+        raise Refused(f"{FILM_WORDS} has words in {lang}, which is no language of the site")
+    pages = []
+    for name, film in films.items():
+        texts = film["texts"] = record_in(files, f"{FILMS}/{name}.json")
+        times, links = film["times"], film["links"]
+        if times != sorted(set(times)) or times[0] < 0 or times[-1] >= film["seconds"]:
+            raise Refused(f"the times of the film {name} do not follow each other inside its {film['seconds']} seconds")
+        for lang, text in texts.items():
+            if lang not in listing:
+                raise Refused(f"the film {name} has a text in {lang}, for which {FILM_WORDS} has no words")
+            if set(text) != FILM_TEXTS:
+                raise Refused(f"the text of the film {name} in {lang} has other parts: {', '.join(sorted(set(text) ^ FILM_TEXTS))}")
+            if len(text["lines"]) != len(times):
+                raise Refused(f"the film {name} has {len(text['lines'])} lines in {lang} for {len(times)} times")
+            for word in links:
+                if word not in text["steps"][0]:
+                    raise Refused(f"the first step of the film {name} in {lang} does not name {word}")
+            path = f"{films_folder(config, lang)}{text['slug']}/index.html"
+            pages.append({"source": f"{FILMS}/{name}.json", "path": path, "url": served(path), "group": f"film-{name}",
+                          "lang": lang, "film": name, "title": text["title"], "description": text["description"],
+                          "poster": f"/assets/film-{name}.jpg", "poster_alt": text["picture"]})
+        waiting[f"film-{name}"] = film.get("not_translated", [])
+    for lang in listing:
+        path = f"{films_folder(config, lang)}index.html"
+        pages.append({"source": FILM_WORDS, "path": path, "url": served(path), "group": "films", "lang": lang,
+                      "title": words[lang]["list"]["title"], "description": words[lang]["list"]["description"]})
+    config["pages"] = [*config["pages"], *pages]
+
+
+def films_folder(config, lang):
+    """The folder of the films in LANG: /videos/ in English, and the word of the language after its code."""
+    return f"{'' if lang == ENGLISH else lang.lower() + '/'}{config['film_words'][lang]['list']['slug']}/"
 
 
 def pictures_of_languages(config, files, commit, root):
@@ -295,7 +366,13 @@ def check_routes(config):
         if lang not in languages:
             raise Refused(f"{url} has an unsupported language {lang}")
         spoken = {lang.lower(), lang.split("-")[0]}  # the guide in es-MX may show the photograph of the one in es
-        if "poster" in page and page["poster"] not in {GUIDE_POSTER, *(GUIDE_POSTER.replace(".jpg", f"-{code}.jpg") for code in spoken)}:
+        if "film" in page:
+            film = config.get("films", {}).get(page["film"])
+            if not film or not FILM_ID.fullmatch(film["id"]) or not 1 <= film["seconds"] <= 7200:
+                raise Refused(f"{url} names a film that site.json does not describe")
+            if page.get("poster") != f"/assets/film-{page['film']}.jpg":
+                raise Refused(f"{url} must use the picture of its own film")
+        elif "poster" in page and page["poster"] not in {GUIDE_POSTER, *(GUIDE_POSTER.replace(".jpg", f"-{code}.jpg") for code in spoken)}:
             raise Refused(f"{url} must use its own local guide poster, or the one that languages share")
         if "group" in page:
             if lang in groups.setdefault(page["group"], {}):
@@ -394,6 +471,139 @@ def columns(text):
                2 if unicodedata.east_asian_width(character) in "WF" else 1 for character in text)
 
 
+def player(config, page, second=None):
+    """The address of the player of a film page: in the language of the page, with its subtitles when
+    the page is not in English. SECOND starts the film there, for the link of a chapter."""
+    film, lang = config["films"][page["film"]], language_of(page)
+    options = {"hl": lang}
+    if lang != ENGLISH:
+        options.update({"cc_lang_pref": film.get("subtitles", {}).get(lang, lang), "cc_load_policy": "1"})
+    if second is not None:
+        options.update({"start": str(second), "autoplay": "1"})
+    return f"{PLAYER}{film['id']}?{urllib.parse.urlencode(options)}"
+
+
+def film_frame(config, page):
+    """The attributes of the one frame of a film page."""
+    return {"class": "player", "name": "film", "src": player(config, page), "title": page["title"], "width": "1280", "height": "720",
+            "allow": "autoplay; encrypted-media; fullscreen; picture-in-picture", "allowfullscreen": "",
+            "referrerpolicy": "strict-origin-when-cross-origin"}
+
+
+def film_links(config, page):
+    """The addresses a film page may link besides those of every page: YouTube, and its chapters."""
+    film = config["films"][page["film"]]
+    return {f"https://www.youtube.com/watch?v={film['id']}"} | {player(config, page, second) for second in range(film["seconds"])}
+
+
+def films_language(config, lang):
+    """The language whose films a page in LANG shows: its own, or the one that a regional one reads."""
+    return lang if "list" in config["film_words"].get(lang, {}) else FRONT_PAGES[lang]
+
+
+def films_words(config, lang):
+    """The sentences around the films in LANG. A regional language changes only some of them."""
+    return dict(config["film_words"][films_language(config, lang)], **config["film_words"].get(lang, {}))
+
+
+def film_address(config, group, lang):
+    return next(page["url"] for page in config["pages"] if page.get("group") == group and language_of(page) == lang)
+
+
+def thumbnail(name):
+    return f"/assets/film-{name}-small.webp"
+
+
+def clock(second):
+    return f"{second // 60}:{second % 60:02}"
+
+
+def film_cards(config, lang, heading, but=None, most=None):
+    """The films of a page in LANG, the last one first: the thumbnail, the length and the title of each."""
+    spoken, cards = films_language(config, lang), []
+    foreign = f' hreflang="{spoken}"' if spoken != lang else ""
+    for name in reversed([name for name, film in config["films"].items() if name != but and spoken in film["texts"]]):
+        film, text = config["films"][name], config["films"][name]["texts"][spoken]
+        width, height = config["thumbnails"][thumbnail(name)]
+        cards.append(f'<li class="card film-card">\n<img src="{thumbnail(name)}" width="{width}" height="{height}" loading="lazy" '
+                     f'alt="{html.escape(text["picture"])}">\n<{heading}><a href="{html.escape(film_address(config, f"film-{name}", spoken))}"{foreign}>'
+                     f'{html.escape(text["title"])}</a></{heading}>\n<p class="film-time">{clock(film["seconds"])}</p>\n</li>')
+    return "\n".join(['<ul class="cards">', *cards[:most], "</ul>"]) if cards else ""
+
+
+def all_films(config, lang, words):
+    """The attributes and the words of the link to the list of films, for a page in LANG."""
+    spoken = films_language(config, lang)
+    return attributes_of({"url": film_address(config, "films", spoken), "lang": spoken}, lang), html.escape(words)
+
+
+def films_marks(config, lang, body):
+    """BODY with {{films}} for the section of the home page that shows the last films, and with
+    {{films.line}} for the line of the install page that leads to all of them."""
+    if "{{films" not in body:
+        return body
+    section = line = ""
+    if config.get("films"):
+        words = films_words(config, lang)
+        address, every = all_films(config, lang, words["all"])
+        section = "\n".join(['<section class="tint" aria-labelledby="films">', f'<h2 id="films">{html.escape(words["home"])}</h2>',
+                             film_cards(config, lang, "h3", most=FILM_CARDS), f'<p class="films-all"><a {address}>{every}</a></p>', "</section>"])
+        address, title = all_films(config, lang, words["list"]["title"])
+        line = f"<p><a {address}>{title}</a></p>"
+    return body.replace("{{films}}", section).replace("{{films.line}}", line)
+
+
+def product_links(config, lang):
+    """The two lists that close a page of films: read and make codes on our site, and its guides."""
+    links = config["film_words"][lang]["links"]
+    lines = ['<div class="film-links">']
+    for heading, group in (("codes", "read"), ("guides", "learn")):
+        lines += [f'<section aria-labelledby="{heading}">', f'<h2 id="{heading}">{html.escape(links[heading])}</h2>', "<ul>",
+                  *[f'<li><a href="{html.escape(url)}">{html.escape(words)}</a></li>' for words, url in links[group]], "</ul>", "</section>"]
+    return "\n".join([*lines, "</div>"])
+
+
+def film_page(config, page):
+    """The body of a film page: the player, the three steps, and the words of the film, each of which
+    starts the player where they are said, with no script."""
+    film, lang = config["films"][page["film"]], language_of(page)
+    text, words = film["texts"][lang], config["film_words"][lang]
+    frame = " ".join(f'{key}="{html.escape(value)}"' if value else key for key, value in film_frame(config, page).items())
+    watch = f'<a href="https://www.youtube.com/watch?v={film["id"]}">\\1</a>'
+    first = html.escape(text["steps"][0], quote=False)
+    for word, entry in film["links"].items():
+        first = first.replace(word, f"<a {attributes_of(dict({'lang': lang}, **entry), lang)}>{word}</a>", 1)
+    store = attributes_of(dict({"lang": lang}, **next(iter(film["links"].values()))), lang)
+    more = film_cards(config, lang, "h3", but=page["film"], most=FILM_CARDS)
+    address, every = all_films(config, lang, words["all"])
+    say = functools.partial(html.escape, quote=False)
+    return "\n".join([
+        f'<h1>{say(text["heading"])}</h1>', f'<p class="lead">{say(text["intro"])}</p>',
+        # The player and the lines share one block, in which the player stays in view: a line that starts it is seen.
+        '<div class="film-stage">', '<div class="film-player">', f"<iframe {frame}></iframe>",
+        f'<p class="film-note">{re.sub(r"\[(.+)\]", watch, say(words["player"]))}</p>', "</div>",
+        '<section class="guide-results" aria-labelledby="lines">', f'<h2 id="lines">{say(words["lines"])}</h2>',
+        f'<p>{say(words["note"])}</p>', '<ol class="film-lines">',
+        *[f'<li><a href="{html.escape(player(config, page, second))}" target="film"><span class="film-time">{clock(second)}</span> '
+          f"<span>{say(line)}</span></a></li>" for second, line in zip(film["times"], text["lines"])],
+        "</ol>", "</section>", "</div>",
+        '<section class="film-steps" aria-labelledby="steps">', f'<h2 id="steps">{say(words["steps"])}</h2>', '<ol class="guide-steps">',
+        f"<li>{first}</li>", *[f"<li>{say(step)}</li>" for step in text["steps"][1:]], "</ol>",
+        f'<div>\n<p>{say(text["result"])}</p>', f'<p>{say(text["privacy"])}</p>',
+        f'<p><a class="guide-action" {store}>{say(words["install"])}</a></p>\n</div>', "</section>",
+        *(['<section class="film-more" aria-labelledby="more">', f'<h2 id="more">{say(words["others"])}</h2>', more,
+           f'<p class="films-all"><a {address}>{every}</a></p>', "</section>"] if more else []),
+        product_links(config, lang), f'<p class="film-note">{say(text["note"])}</p>'])
+
+
+def films_page(config, page):
+    """The body of the page that lists the films of a language."""
+    lang = language_of(page)
+    own = config["film_words"][lang]["list"]
+    return "\n".join([f'<h1>{html.escape(own["title"], quote=False)}</h1>', f'<p class="lead">{html.escape(own["intro"], quote=False)}</p>',
+                      film_cards(config, lang, "h2"), product_links(config, lang)])
+
+
 def page_metadata(config, page):
     """The icons, and for an indexed page its public URL, its translations and its social card."""
     tags = [("link", {"rel": "icon", "href": ICON, "type": "image/png", "sizes": "96x96"}),
@@ -409,7 +619,7 @@ def page_metadata(config, page):
     image = ORIGIN + page.get("poster", language["card"])
     alternative = page.get("poster_alt", language["card_alt"])
     for key, value in {
-        "og:type": "article" if "poster" in page else "website", "og:site_name": config["brand"],
+        "og:type": "video.other" if "film" in page else "article" if "poster" in page else "website", "og:site_name": config["brand"],
         "og:locale": language["locale"], "og:title": page["title"],
         "og:description": page["description"], "og:url": address, "og:image": image,
         "og:image:alt": alternative,
@@ -443,12 +653,26 @@ def structured_data(config, page):
                       "programmingLanguage": "Rust", "license": f"{ORIGIN}/terms/",
                       "image": ORIGIN + config["languages"][language]["card"], "author": {"@id": publisher["@id"]}})
     else:
-        if "poster" in page:
+        if "film" in page:
+            film = config["films"][page["film"]]
+            about["mainEntity"] = {"@id": f"{address}#film"}
+            graph.append({"@type": "VideoObject", "@id": f"{address}#film", "name": page["title"],
+                          "description": page["description"], "thumbnailUrl": [ORIGIN + page["poster"]],
+                          "uploadDate": film["published"], "duration": f"PT{film['seconds']}S",
+                          "embedUrl": PLAYER + film["id"], "inLanguage": film["lang"],
+                          "publisher": {"@id": publisher["@id"]}})
+        elif "poster" in page:
             about.update({"@type": "TechArticle", "headline": page["title"], "image": ORIGIN + page["poster"],
                           "author": {"@id": publisher["@id"]}, "publisher": {"@id": publisher["@id"]}})
+        way = [(product, home), (page["title"], address)]
+        if "film" in page:
+            way.insert(1, (config["film_words"][language]["list"]["title"], ORIGIN + film_address(config, "films", language)))
+        elif page.get("group") == "films":
+            about.update({"@type": "CollectionPage", "mainEntity": {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": place, "url": ORIGIN + film["url"], "name": film["title"]}
+                for place, film in enumerate(reversed([film for film in config["pages"] if "film" in film and language_of(film) == language]), 1)]}})
         graph.append({"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": product, "item": home},
-            {"@type": "ListItem", "position": 2, "name": page["title"], "item": address}]})
+            {"@type": "ListItem", "position": place, "name": name, "item": item} for place, (name, item) in enumerate(way, 1)]})
     text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)
     return text.replace("<", "\\u003c")
 
@@ -520,6 +744,12 @@ def language_pictures(body, language, shown):
     return body
 
 
+def promise_of(config, page):
+    """The last sentence of the footer: what this page runs. The player of a film page has its own scripts."""
+    lang = language_of(page)
+    return config["film_words"][lang]["footer"] if "film" in page else config["languages"][lang]["words"]["promise"]
+
+
 def layout(config, page, body):
     """One page of the site: the shared head, header and footer around the body fragment."""
     def nav(other):
@@ -528,7 +758,11 @@ def layout(config, page, body):
     lang = language_of(page)
     language = config["languages"][lang]
     words = language["words"]
-    if "poster" in page:
+    if "film" in page:
+        kind = "guide film-page"
+    elif page.get("group") == "films":
+        kind = "guide films-page"
+    elif "poster" in page:
         kind = "guide"
     elif "url" not in page:
         kind = "lost"
@@ -543,9 +777,9 @@ def layout(config, page, body):
     places = {"product": html.escape(language["product"]), "brand": html.escape(config["brand"]),
               "repository": REPOSITORY, "folder": f"{REPOSITORY}/tree/main/{SOURCE}", "source": SOURCE,
               "readme": f"{REPOSITORY}/blob/main/docs/readme/README.{FRONT_PAGES.get(lang, lang)}.md",
-              "website": f"{PRODUCT_SITE}/{language['regions'][0]}", "promise": html.escape(words["promise"], quote=False)}
+              "website": f"{PRODUCT_SITE}/{language['regions'][0]}", "promise": html.escape(promise_of(config, page), quote=False)}
     demo = language["demo"]
-    body = language_pictures(named_links(body.strip(), language, lang), language, config["shown"])
+    body = language_pictures(named_links(films_marks(config, lang, body.strip()), language, lang), language, config["shown"])
     direction = f' dir="{language["dir"]}"' if "dir" in language else ""
     if "{{" in body:
         raise Refused(f"{page['source']} holds a name in braces that the stage program does not know")
@@ -593,11 +827,20 @@ def sitemap(config):
     """The indexed pages with their translations, then those that other repositories deploy under this
     origin: the demo, and the pages of `beside`."""
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
-             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+             + (' xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">' if config.get("films") else ">")]
     for page in config["pages"]:
         lines += ["<url>", f"<loc>{html.escape(ORIGIN + page['url'])}</loc>"]
         lines += [f'<xhtml:link rel="alternate" hreflang="{language}" href="{html.escape(ORIGIN + url)}"/>'
                   for language, url in translations(config, page).items()]
+        if "film" in page:
+            film = config["films"][page["film"]]
+            lines += ["<video:video>", f"<video:thumbnail_loc>{ORIGIN}{page['poster']}</video:thumbnail_loc>",
+                      f"<video:title>{html.escape(page['title'])}</video:title>",
+                      f"<video:description>{html.escape(page['description'])}</video:description>",
+                      f"<video:player_loc>{PLAYER}{film['id']}</video:player_loc>",
+                      f"<video:duration>{film['seconds']}</video:duration>",
+                      f"<video:publication_date>{film['published']}</video:publication_date>", "</video:video>"]
         lines.append("</url>")
     for url in [*demos(config), *config.get("beside", [])]:
         if not url.startswith(f"{ORIGIN}/"):
@@ -622,7 +865,7 @@ class Page(html.parser.HTMLParser):
         self.lang = self.dir = self.charset = self.viewport = self.scheme = None
         self.title, self.description, self.in_title, self.stylesheets = "", "", False, []
         self.metadata, self.images, self.data, self.in_data = [], [], [], False
-        self.menu, self.in_menu = [], False
+        self.menu, self.in_menu, self.frames = [], False, []
         # The prose, one text for each block: what is code or marked lang="en" stands apart.
         self.prose, self.block, self.open, self.names, self.name = [], "", [], [], ""
 
@@ -658,10 +901,12 @@ class Page(html.parser.HTMLParser):
         if tag == "script" and attributes == {"type": DATA}:
             self.data.append("")
             self.in_data = True
+        elif tag == "iframe":
+            self.frames.append({name: value or "" for name, value in attrs})  # check_pages compares it
         elif tag in FORBIDDEN_TAGS:
             self.problems.append(f"a <{tag}> element")
         for name, _ in attrs:
-            if name.startswith("on") or name in ("style", "srcset", "formaction", "background") or (name == "src" and tag != "img"):
+            if name.startswith("on") or name in ("style", "srcset", "formaction", "background") or (name == "src" and tag not in ("img", "iframe")):
                 self.problems.append(f"a {name} attribute on <{tag}>")
         if "id" in attributes:
             self.ids.add(attributes["id"])
@@ -728,9 +973,10 @@ class Page(html.parser.HTMLParser):
             self.data[-1] += data
 
 
-@functools.lru_cache(maxsize=512)
+@functools.lru_cache(maxsize=4096)
 def parse(text):
-    """The page in TEXT. The same text gives the same object, which no check changes."""
+    """The page in TEXT. The same text gives the same object, which no check changes. The self-test checks
+    the whole site many times: the cache holds more pages than the site, or each check reads them all again."""
     page = Page()
     page.feed(text)
     page.close()
@@ -817,6 +1063,10 @@ def check_images(page, definition, files):
     if not page.images or page.images[0] != {"src": ICON, "alt": "", "width": "96", "height": "96"}:
         problems.append("the first picture is not the site's icon")
     images, poster = page.images[1:], definition.get("poster")
+    if "film" in definition:  # its poster is in the player: the page shows the thumbnails of other films only
+        poster = None
+        if not {image.get("src") for image in images} <= {f"/{path}" for path in files if re.fullmatch(r"assets/film-[a-z0-9-]+-small[.]webp", path)} - {thumbnail(definition["film"])}:
+            problems.append("a picture besides the player and the thumbnails of other films")
     if poster and len(images) != 1:
         problems.append("a <img> element besides the declared guide poster or a missing guide poster")
     for image in images:
@@ -891,7 +1141,7 @@ def check_translations(parsed, config):
                 raise Refused(f"{path} names {other} as a translation, which does not name it back")
 
 
-@functools.lru_cache(maxsize=1024)
+@functools.lru_cache(maxsize=4096)
 def left_in_english(page, kept=()):
     """The sentences of a parsed page in another language that are still in English, but the KEPT ones."""
     words = ENGLISH_WORDS - SHARED_WITH_ENGLISH.get(page.lang, set())
@@ -924,9 +1174,8 @@ def check_language(page, definition, config):
 
 
 def check_footer(page, definition, config):
-    """The last words of a page, in its own language: that it runs no scripts."""
-    promise = config["languages"][language_of(definition)]["words"]["promise"]
-    if page.prose and page.prose[-1].endswith(" ".join(promise.split())):
+    """The last words of a page say what it runs. Only a film page has a player, which check_pages verifies."""
+    if page.prose and page.prose[-1].endswith(" ".join(promise_of(config, definition).split())):
         return []
     return ["the footer does not say truly whether this page runs scripts"]
 
@@ -948,6 +1197,8 @@ def check_pages(files, config, commit, root):
         if page.data != ([structured_data(config, definition)] if "url" in definition else []):
             problems.append("the structured data differs from site.json")
         problems += check_images(page, definition, files)
+        if page.frames != ([film_frame(config, definition)] if "film" in definition else []):
+            problems.append("an <iframe> element that is not the one player of a film page")
         problems += check_footer(page, definition, config)
         if "url" in definition and columns(page.title) not in TITLE_LENGTH:
             problems.append(f"a title of {columns(page.title)} columns")
@@ -970,6 +1221,7 @@ def check_pages(files, config, commit, root):
             problems.append("no single <main id=\"main\">")
         if page.stylesheets != ["/assets/site.css"]:
             problems.append(f"stylesheets {page.stylesheets} instead of the one /assets/site.css")
+        own_film = film_links(config, definition) if "film" in definition else ()
         for link in page.links:
             address, _, anchor = link.partition("#")
             if link.startswith("#"):
@@ -981,6 +1233,8 @@ def check_pages(files, config, commit, root):
                     problems.append(f"the link {link} names no file of the site")
                 elif anchor and (target not in parsed or anchor not in parsed[target].ids):
                     problems.append(f"the link {link} names no id of {target}")
+            elif link in own_film:
+                continue
             elif link.startswith("https://"):
                 external.add(address if not anchor else link)
             else:
@@ -1018,7 +1272,9 @@ def staged(revision, archive, root=ROOT):
     skill = config["skill"]
     files = {}
     for page in config["pages"]:
-        files[page["path"]] = layout(config, page, source[page["source"]].decode()).encode()
+        body = film_page(config, page) if "film" in page else films_page(config, page) if page.get("group") == "films" \
+            else source[page["source"]].decode()
+        files[page["path"]] = layout(config, page, body).encode()
         if "poster" in page:
             poster = page["poster"][1:]
             files[poster] = source[poster]
@@ -1187,6 +1443,9 @@ def self_test(archive):
                 failures.append("the staged LICENSE is not the engine's")
             if not (good / ".github/workflows/check.yml").is_file() or (good / "mirror").exists():
                 failures.append("the workflow sources were not staged as .github/workflows/")
+            films = [page for page in config["pages"] if "film" in page]
+            if (good / "sitemap.xml").read_text().count("<video:video>") != len(films):
+                failures.append("the sitemap does not describe each film once in each language")
             for page in config["pages"]:
                 text = (good / page["path"]).read_text()
                 if text.count("<script") != 1 or f'<script type="{DATA}">' not in text or "http://" in text:
@@ -1350,16 +1609,65 @@ def self_test(archive):
                     "neither a path of this site nor an https address")
             refused("no color-scheme", with_index(index.replace('<meta name="color-scheme" content="light dark">', "")),
                     "no color-scheme declaration")
+            # The films. Each refusal reads the whole site: the first one in English, one from right to left, the last one.
+            for page in (films[0], next(page for page in films if language_of(page) == "ar"), films[-1]):
+                shown, lang = files[page["path"]].decode(), language_of(page)
+                promise, player_says = config["languages"][lang]["words"]["promise"], config["film_words"][lang]["footer"]
+                frame = re.search(r"<iframe [^>]*></iframe>", shown)[0]
+                for name, wrong in {"a film page without its player": "", "a film page with two players": frame * 2,
+                                    "a player that sets cookies": frame.replace("youtube-nocookie.com", "youtube.com"),
+                                    "the player of another film": frame.replace(config["films"][page["film"]]["id"], "A" * 11),
+                                    "a player that starts by itself": frame.replace("?hl=", "?autoplay=1&amp;hl=")}.items():
+                    refused(f"{name} in {lang}", with_page(page["path"], frame, wrong), "not the one player of a film page")
+                last = config["films"][page["film"]]["times"][-1]
+                refused(f"a line after the end in {lang}", with_page(page["path"], f"start={last}&amp;", "start=99&amp;"),
+                        "appears in no file of this repository")
+                refused(f"a film page in {lang} that promises no script", with_page(page["path"], player_says, promise), "does not say truly")
+                refused(f"a film page in {lang} that says nothing of its player", with_page(page["path"], player_says, "x"), "does not say truly")
+                refused(f"a film page in {lang} with its own thumbnail", with_page(
+                    page["path"], "</main>", f'<img src="{thumbnail(page["film"])}" width="1" height="1" alt="x"></main>'),
+                    "a picture besides the player")
+            for lang, language in config["languages"].items():
+                front, spoken = files[f"{home_of(config, lang)[1:]}index.html"].decode(), films_language(config, lang)
+                foreign = f' hreflang="{spoken}"' if spoken != lang else ""
+                every = film_address(config, "films", spoken)
+                if f'<a href="{html.escape(every)}"{foreign}>' not in front:
+                    failures.append(f"the home page in {lang} does not lead to the films in {spoken}")
+                listed = files[urllib.parse.unquote(every[1:]) + "index.html"].decode()
+                for page in films:
+                    if language_of(page) == spoken and f'<a href="{html.escape(page["url"])}">{html.escape(page["title"])}</a>' not in listed:
+                        failures.append(f"the list of films in {spoken} does not name {page['url']}")
+            film = next(iter(config["films"]))
+            texts = json.loads(source[f"{FILMS}/{film}.json"])
+
+            def with_film(needle, name, block=None, lost=(), **changes):
+                """Refuse the FILM when its texts in French, or its BLOCK of site.json, change like this, or without the LOST languages."""
+                fresh = json.loads(source["site.json"])
+                fresh["films"][film].update(block or {})
+                changed = {lang: dict(text, **(changes if lang == "fr" else {})) for lang, text in texts.items() if lang not in lost}
+                files_of = dict(source, **{f"{FILMS}/{film}.json": json.dumps(changed).encode()})
+                refused(name, lambda: (add_films(fresh, files_of), check_routes(fresh)), needle)
+
+            with_film("lines in fr for", "a film with a line less than its times", lines=texts["fr"]["lines"][:-1])
+            with_film("has other parts: subtitle", "a film with a text nobody shows", subtitle="x")
+            with_film("does not name", "a first step without the name of the store", steps=["x", *texts["fr"]["steps"][1:]])
+            with_film(f"the group film-{film} has no page in fr", "a film that misses a language", lost=("fr",))
+            with_film("do not follow each other", "a line after the end of the film", block={"times": [0, 9999]})
+            with_film("which site.json still waits for", "a language that waits for a film it has", block={"not_translated": [*config["films"][film]["not_translated"], "fr"]})
+            with_film("does not match the output path", "a film with an address in capitals", slug="Film")
+            refused("a player on another page", with_index(index.replace("</main>", f"{frame}</main>")), "not the one player of a film page")
             for page in config["pages"]:
                 lang = language_of(page)
                 if page.get("group") != "support":
                     continue
                 shown, promise = files[page["path"]].decode(), html.escape(config["languages"][lang]["words"]["promise"], quote=False)
-                if check_footer(parse(shown), page, config) or not check_footer(parse(shown.replace(promise, "x")), page, config):
-                    failures.append(f"a footer in {lang} that says nothing: accepted")
+                player_says = config["film_words"].get(lang, {}).get("footer", "x")
+                for name, wrong in {"nothing": shown.replace(promise, "x"), "that it shows a player": shown.replace(promise, player_says)}.items():
+                    if check_footer(parse(shown), page, config) or not check_footer(parse(wrong), page, config):
+                        failures.append(f"a footer in {lang} that says {name}: accepted")
                 broken = dict(config["languages"], **{lang: dict(config["languages"][lang], words=dict(config["languages"][lang]["words"], footer=["x"]))})
                 refused(f"a footer in {lang} without the promise", lambda: check_routes(dict(config, languages=broken)), f"the footer in {lang} does not say")
-            for guide in (page for page in config["pages"] if "poster" in page):
+            for guide in (page for page in config["pages"] if "poster" in page and "film" not in page):
                 path, poster = guide["path"], guide["poster"]
                 document = files[path].decode()
 
