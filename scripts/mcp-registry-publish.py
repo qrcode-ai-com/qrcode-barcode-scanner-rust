@@ -139,9 +139,31 @@ def package_metadata():
         require(len(members) == 1 and members[0].isfile(), "npm archive needs one regular server.json")
         require(bundle.extractfile(members[0]).read() == source, "npm server.json differs from the release source")
     if tuple(map(int, VERSION.split("."))) > NPM_ONLY:
-        manifest = with_bundle(manifest, fetch(BUNDLE_URL, limit=40 * 1024 * 1024)[1], archive)
+        bundle = fetch(BUNDLE_URL, limit=40 * 1024 * 1024)[1]
+        require_our_build(bundle)
+        manifest = with_bundle(manifest, bundle, archive)
         source = json.dumps(manifest, ensure_ascii=False, indent=2).encode() + b"\n"
     return source, manifest
+
+
+def require_our_build(bundle):
+    """Every byte of the bundle comes from mcpb.yml at the tag of this version, by GitHub's signed build provenance."""
+    digest = hashlib.sha256(bundle).hexdigest()
+    answer = json.loads(fetch(f"https://api.github.com/repos/{REPOSITORY}/attestations/sha256:{digest}")[1])
+    signed = [item["bundle"] for item in answer["attestations"] if item.get("bundle")]
+    require(signed, "the MCP Bundle has no build provenance: its mcpb-v tag has not finished")
+    with tempfile.TemporaryDirectory(prefix="qrscan-mcp-provenance-") as temp:
+        directory = Path(temp)
+        (directory / "bundle.mcpb").write_bytes(bundle)
+        (directory / "provenance.jsonl").write_text("".join(json.dumps(item) + "\n" for item in signed))
+        # No token: the proof is public, and this program gives the runner's identity to the registry only.
+        done = subprocess.run(
+            ["gh", "attestation", "verify", "bundle.mcpb", "--bundle", "provenance.jsonl", "--repo", REPOSITORY,
+             "--signer-workflow", f"{REPOSITORY}/.github/workflows/mcpb.yml",
+             "--source-ref", f"refs/tags/mcpb-v{VERSION}", "--deny-self-hosted-runners"],
+            cwd=directory, env={"PATH": os.environ["PATH"], "HOME": temp, "GH_CONFIG_DIR": temp},
+            capture_output=True, text=True, timeout=60)
+    require(done.returncode == 0, f"the build provenance of the MCP Bundle is refused: {done.stderr.strip()[:300]}")
 
 
 def with_bundle(manifest, bundle, npm_archive):
