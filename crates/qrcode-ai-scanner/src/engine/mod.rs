@@ -70,7 +70,7 @@ pub(crate) mod fuzz_api {
     pub(crate) fn read_qr_grids(width: usize, black: &[bool]) {
         let image = super::qr_grids::Bitmap::new(width, black);
         super::qr_grids::fuzz_api::count(image);
-        let _ = super::qr_grid_engine::read(image);
+        super::qr_grid_engine::read_all(image);
     }
 
     #[cfg(not(feature = "engine-qr-grid"))]
@@ -291,26 +291,33 @@ pub(crate) struct EngineOutcome {
     pub unread: Option<Unread>,
 }
 
+/// A finder pattern of an image, as the scanner's own reader finds it.
+#[cfg(feature = "engine-qr-grid")]
+type Pattern = qr_grids::Stone;
+#[cfg(not(feature = "engine-qr-grid"))]
+type Pattern = ();
+
 /// The finder patterns that an image shows and no code read in it holds: they
-/// say that the light may hide a code there ([`look_again`]).
+/// say that the light may hide a code there ([`look_again`]), or something one
+/// of its patterns ([`look_past`]).
 #[derive(Debug, Clone)]
 #[cfg_attr(
     not(feature = "engine-qr-grid"),
     allow(dead_code, reason = "only the scanner's own reader finds them")
 )]
 pub(crate) struct Unread {
-    /// Their middles, never none of them.
-    patterns: Vec<(i32, i32)>,
+    /// Never none of them.
+    patterns: Vec<Pattern>,
     /// The pixels that may still be looked at for them.
     work: u64,
 }
 
 impl Unread {
-    /// These, for a walk's tests.
+    /// These, by their middles, for a walk's tests.
     #[cfg(all(test, feature = "engine-qr-grid", feature = "engine-rxing"))]
     pub(crate) fn at(patterns: &[(i32, i32)], work: u64) -> Self {
         Self {
-            patterns: patterns.to_vec(),
+            patterns: patterns.iter().map(|&at| Pattern::around(at)).collect(),
             work,
         }
     }
@@ -320,11 +327,17 @@ impl Unread {
         self.patterns.len()
     }
 
-    /// Whether one lies outside the codes with the corners `read`.
+    /// Whether `least` of them or more lie outside the codes with the corners
+    /// `read`.
     #[cfg(feature = "engine-qr-grid")]
-    pub(crate) fn is_outside(&self, read: &[[Point; 4]]) -> bool {
-        let mut patterns = self.patterns.iter();
-        patterns.any(|&(x, y)| !qr_grids::is_read(read, qr_grids::Point { x, y }))
+    pub(crate) fn is_outside(&self, read: &[[Point; 4]], least: usize) -> bool {
+        self.outside(read).take(least).count() == least
+    }
+
+    #[cfg(feature = "engine-qr-grid")]
+    fn outside(&self, read: &[[Point; 4]]) -> impl Iterator<Item = &Pattern> {
+        let patterns = self.patterns.iter();
+        patterns.filter(|pattern| !qr_grids::is_read(read, pattern.center))
     }
 }
 
@@ -339,9 +352,30 @@ pub(crate) fn look_again(
     read: &[[Point; 4]],
     ends: Ends<'_>,
 ) -> EngineOutcome {
+    looked(|| qr_grid_engine::read_near(luma, unread.work, read, ends))
+}
+
+/// The look for the codes with a finder pattern out of sight in an image that a
+/// pass left with patterns `unread` ([`qr_grid_engine::read_hidden`]), outside
+/// the codes with the corners `read`, until `ends` ends the scan. Every other
+/// reader needs the three, and comes before it.
+#[cfg(feature = "engine-qr-grid")]
+pub(crate) fn look_past(
+    luma: &LumaImage,
+    unread: &Unread,
+    read: &[[Point; 4]],
+    ends: Ends<'_>,
+) -> EngineOutcome {
+    let patterns = || unread.outside(read).copied().collect();
+    looked(|| qr_grid_engine::read_hidden(luma, patterns(), ends))
+}
+
+/// What one of the looks at the end of a scan gives: its reads, and whether the
+/// scan ended it.
+#[cfg(feature = "engine-qr-grid")]
+fn looked(look: impl FnOnce() -> (Vec<RawDetection>, bool)) -> EngineOutcome {
     let mut outcome = EngineOutcome::default();
-    let near = || qr_grid_engine::read_near(luma, unread.work, read, ends);
-    if let Some((found, cut)) = run_engine(&mut outcome.panics, near) {
+    if let Some((found, cut)) = run_engine(&mut outcome.panics, look) {
         outcome.detections = found;
         outcome.cut = cut;
     }
@@ -729,7 +763,7 @@ fn decode_lying(
             outcome.cut |= rest.cut;
             let unread = Unread {
                 work: rest.work(),
-                patterns: rest.patterns.iter().map(|at| (at.x, at.y)).collect(),
+                patterns: rest.patterns,
             };
             let is_some = !rest.cut && !unread.patterns.is_empty() && unread.work > 0;
             outcome.unread = is_some.then_some(unread);

@@ -2,7 +2,8 @@
 //! way round or the other.
 
 use super::MaskedStream;
-use super::locate::{decode_format, format_words, masked_stream};
+use super::locate::{decode_format, format_words, masked_stream, version_word};
+use super::qr_grids::Hidden;
 use crate::report::EcLevel;
 use crate::rescue::{Acceptance, Rederived, rederive};
 
@@ -60,6 +61,18 @@ impl Modules {
     /// within three wrong bits of a format. The second copy is looked at only
     /// when the first is not.
     pub(super) fn read(&self, orientation: Orientation) -> Option<Reading> {
+        self.read_past(None, orientation)
+    }
+
+    /// The same of a grid with a finder pattern out of sight: by the copy of
+    /// the format information that this pattern leaves whole, and by it alone,
+    /// for a copy half covered is within three bits of a format as often as
+    /// not. From version 7 on, the grid must state its version as well.
+    pub(super) fn read_past(
+        &self,
+        hidden: Option<Hidden>,
+        orientation: Orientation,
+    ) -> Option<Reading> {
         let dark = |row, column| match orientation {
             Orientation::Sampled => self.dark(row, column),
             Orientation::Transposed => self.dark(column, row),
@@ -68,9 +81,16 @@ impl Modules {
         if !(1..=40).contains(&version) || self.size % 4 != 1 {
             return None;
         }
-        let (ec, mask) = format_words(self.size, &dark)
-            .into_iter()
-            .find_map(decode_format)?;
+        let formats = format_words(self.size, &dark);
+        let (ec, mask) = match hidden {
+            None => formats.into_iter().find_map(decode_format)?,
+            Some(hidden) => {
+                if version >= 7 && version_word(self.size, &dark) != Some(version) {
+                    return None;
+                }
+                decode_format(formats[hidden.format_copy()])?
+            }
+        };
         Some(Reading {
             version,
             ec,

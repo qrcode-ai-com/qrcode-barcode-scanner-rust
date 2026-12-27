@@ -20,7 +20,7 @@
 
 use super::content::{EciEvidence, EngineReading, Segments};
 use super::occurrence::{UNIT_PIXEL, grid_footprint};
-use super::qr_grids::{self, Bitmap, Left, Rest};
+use super::qr_grids::{self, Bitmap, Hidden, Left, Rest, Stone};
 use super::qr_modules::{Modules, Orientation, Reading};
 use super::{Ends, Grid, MatrixRegion, RawDetection, Refusal};
 use crate::input::LumaImage;
@@ -198,7 +198,7 @@ pub(super) fn decode(luma: &LumaImage) -> Pass {
 }
 
 /// The grids of a black and white image, flat or not, each read to its end.
-#[cfg(any(test, fuzzing))]
+#[cfg(test)]
 pub(super) fn read(image: Bitmap<'_>) -> Pass {
     let (mut pass, left) = read_flat(image, Ends::NEVER);
     pass.found.extend(read_bent(left, &[]).0);
@@ -254,8 +254,47 @@ pub(super) fn read_flat<'b>(image: Bitmap<'b>, ends: Ends<'b>) -> (Pass, Left<'b
 /// read, whose corners `read` holds, and what is left then ([`read_near`]).
 pub(super) fn read_bent(left: Left<'_>, read: &[[Point; 4]]) -> (Vec<RawDetection>, Rest) {
     let mut found = Vec::new();
-    let rest = left.bent(read, |grid| show(&mut found, late_read(grid)));
+    let rest = left.bent(read, |grid| show(&mut found, late_read(grid, None)));
     (found, rest)
+}
+
+/// The codes of an image with one of their finder patterns out of sight, looked
+/// for among the `patterns` that no code read holds, until `ends` ends the
+/// scan. `true` when it ended first.
+pub(super) fn read_hidden(
+    luma: &LumaImage,
+    patterns: Vec<Stone>,
+    ends: Ends<'_>,
+) -> (Vec<RawDetection>, bool) {
+    let black = binarize(luma);
+    let image = Bitmap::new(luma.width() as usize, &black);
+    read_past(image, patterns, ends)
+}
+
+/// [`read_hidden`] of a black and white image.
+///
+/// Two patterns and a guess lay such a grid, so it is held to the marks that
+/// the third leaves whole ([`Modules::read_past`]), and has to hold something:
+/// a page of zeros between two patterns is a word of the correction too.
+pub(super) fn read_past(
+    image: Bitmap<'_>,
+    patterns: Vec<Stone>,
+    ends: Ends<'_>,
+) -> (Vec<RawDetection>, bool) {
+    let mut found = Vec::new();
+    let cut = qr_grids::look_past(image, patterns, ends, |grid, hidden| {
+        let read = late_read(grid, Some(hidden));
+        show(&mut found, read.filter(|read| !read.raw.is_empty()))
+    });
+    (found, cut)
+}
+
+/// Every look at a black and white image, each to its end.
+#[cfg(fuzzing)]
+pub(super) fn read_all(image: Bitmap<'_>) {
+    let (_, left) = read_flat(image, Ends::NEVER);
+    let (_, rest) = read_bent(left, &[]);
+    read_past(image, rest.patterns, Ends::NEVER);
 }
 
 /// The codes of an image that the light hides from [`binarize`], looked for
@@ -272,7 +311,7 @@ pub(super) fn read_near(
     let black = binarize_near(luma);
     let image = Bitmap::new(luma.width() as usize, &black);
     let rest = qr_grids::find_again(image, ends, most, read, |grid| {
-        show(&mut found, late_read(grid))
+        show(&mut found, late_read(grid, None))
     });
     (found, rest.cut)
 }
@@ -292,9 +331,14 @@ fn show(found: &mut Vec<RawDetection>, read: Option<RawDetection>) -> bool {
 /// the read publishes none: the score would measure the patterns of a bent
 /// code where a flat one has them. Nor its stream: the score would take what
 /// the walk misread for what the code leaves of its correction, on a code
-/// that other reads find whole.
-fn late_read(grid: &qr_grids::Grid) -> Option<RawDetection> {
-    match decide(&grid.modules) {
+/// that other reads find whole. A finder pattern `hidden` is out of sight.
+fn late_read(grid: &qr_grids::Grid, hidden: Option<Hidden>) -> Option<RawDetection> {
+    let modules = &grid.modules;
+    let decision = match hidden {
+        None => decide(modules),
+        Some(_) => decided(|orientation| modules.read_past(hidden, orientation)),
+    };
+    match decision {
         Decision::Read {
             way,
             parsed,
@@ -342,8 +386,13 @@ pub(super) enum Decision {
 /// What the grid of `modules` holds: two readings and two corrections at
 /// most, whatever it holds, and none of them looks at the image.
 pub(super) fn decide(modules: &Modules) -> Decision {
+    decided(|orientation| modules.read(orientation))
+}
+
+/// [`decide`], of what `read` gives each way round.
+fn decided(read: impl Fn(Orientation) -> Option<Reading>) -> Decision {
     settle(|orientation| {
-        modules.read(orientation).map(|reading| {
+        read(orientation).map(|reading| {
             let derived = reading.rederived();
             let way = Way {
                 orientation,

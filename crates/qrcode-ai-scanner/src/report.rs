@@ -1143,8 +1143,8 @@ pub struct PipelineTrace {
     pub stages: Vec<StageTrace>,
     /// Engine panics caught and isolated during this scan.
     pub engine_panics: u8,
-    /// Wall-clock milliseconds of the ladder walk(s) and of the second look at
-    /// an image that a scan may take last.
+    /// Wall-clock milliseconds of the ladder walk(s) and of the looks at
+    /// images that a scan may take last.
     pub total_ms: f64,
     /// `Some(true)`: the wall-clock budget prevented planned work — a
     /// ladder attempt or stage, the opposite-background walk, a rescue

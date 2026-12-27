@@ -117,7 +117,9 @@ pub struct ScanConfig {
     /// that plans this stage or the next one may also take, last of all, a
     /// second look at an image whose light hides a QR Code (spec/07 property 6).
     pub enhance: bool,
-    /// S4 — curated deep grid (size × contrast × binarization).
+    /// S4 — curated deep grid (size × contrast × binarization). A scan that
+    /// plans it also looks, once everything else is done, for a QR Code with a
+    /// corner pattern out of sight (spec/07 property 10).
     pub deep: bool,
     /// Longest side of the S1 pyramid attempt.
     pub pyramid_side: u32,
@@ -811,6 +813,9 @@ pub(crate) struct LadderOutcome {
     attempts: u32,
     /// The image a second look would be at ([`LadderOutcome::look_again`]).
     kept: Option<Kept>,
+    /// The images of the last look, two at most ([`LadderOutcome::look_past`]);
+    /// `None` when the scan plans none.
+    last: Option<Vec<Kept>>,
     pub trace: PipelineTrace,
 }
 
@@ -828,6 +833,16 @@ impl Published {
     fn reads(&self, family: impl Fn(Symbology) -> bool) -> bool {
         self.merged.iter().any(|d| family(d.symbology))
     }
+}
+
+/// What a scan looks for in an image that its walk kept, once every stage is
+/// done.
+#[derive(Debug, Clone, Copy)]
+enum Look {
+    /// What the light hides ([`engine::look_again`]).
+    Again,
+    /// What shows two of its three finder patterns ([`engine::look_past`]).
+    Past,
 }
 
 /// An image of a walk whose pass left finder patterns that no code read in
@@ -887,7 +902,7 @@ impl LadderOutcome {
     /// where the fallback read nothing, else the fallback's. Returns whether
     /// the fallback found a detection. The scan goes on from the reads and
     /// refusals of the walk it publishes, or of the fallback's when it
-    /// publishes nothing, and its second look is at an image over the
+    /// publishes nothing, and its looks after both are at images over the
     /// background that is kept.
     pub(crate) fn fold_fallback(&mut self, mut fallback: LadderOutcome) -> bool {
         let own = fallback.merged.is_empty() && self.adopt_small_copy();
@@ -921,19 +936,23 @@ impl LadderOutcome {
         if found {
             self.merged = fallback.merged;
             self.contents = fallback.contents;
-            self.kept = fallback.kept.map(|kept| Kept {
+            let after = |kept: Kept| Kept {
                 stage: kept.stage + stages,
                 ..kept
-            });
+            };
+            self.kept = fallback.kept.map(after);
+            let last = fallback.last;
+            self.last = last.map(|images| images.into_iter().map(after).collect());
         }
         found
     }
 
     /// The second look of a scan (07-pipeline property 6), at the image that
     /// the walk kept, when a finder pattern of it is still in no code read:
-    /// the last thing a scan does, once everything else it planned is done,
-    /// so that it takes the time that is left and delays nothing. It does not
-    /// start past the deadline and stops there. `luma` is the original image.
+    /// once everything else the scan planned is done but the last look
+    /// ([`LadderOutcome::look_past`]), so that it takes the time that is left
+    /// and delays nothing. It does not start past the deadline and stops
+    /// there. `luma` is the original image.
     /// What it reads is published after what the walk read, each under the
     /// same order of families. Returns whether the first detection is another
     /// one now, or the first there is.
@@ -946,6 +965,42 @@ impl LadderOutcome {
         let Some(kept) = self.kept.take() else {
             return Ok(false);
         };
+        let is_new = self.look(&kept, Look::Again, luma, cancel, deadline)?;
+        if let Some(last) = &mut self.last {
+            last.push(kept);
+        }
+        Ok(is_new)
+    }
+
+    /// The last look of a scan (07-pipeline property 10), for a code that
+    /// shows two of its finder patterns: at the image of the walk that was the
+    /// first to show some in no code read, then at the one of the second look,
+    /// each when two of its patterns are still in none. Nothing comes after
+    /// it. It does not start past the deadline and stops there. Returns what
+    /// [`LadderOutcome::look_again`] does.
+    pub(crate) fn look_past(
+        &mut self,
+        luma: &LumaImage,
+        cancel: &CancelToken,
+        deadline: Option<Instant>,
+    ) -> Result<bool> {
+        let mut is_new = false;
+        for kept in self.last.take().into_iter().flatten() {
+            is_new |= self.look(&kept, Look::Past, luma, cancel, deadline)?;
+        }
+        Ok(is_new)
+    }
+
+    /// One look at `kept`, and what it reads published after what was read
+    /// before. Returns whether the first detection is another one now.
+    fn look(
+        &mut self,
+        kept: &Kept,
+        what: Look,
+        luma: &LumaImage,
+        cancel: &CancelToken,
+        deadline: Option<Instant>,
+    ) -> Result<bool> {
         let started = Instant::now();
         let mut run = Run {
             store: std::mem::take(&mut self.store),
@@ -957,9 +1012,8 @@ impl LadderOutcome {
                 Seed::default(),
             )
         };
-        let found = run.second_look(&kept)?;
-        let stage = kept.stage;
-        drop(kept);
+        let found = run.look(kept, what)?;
+        self.attempts = run.attempts;
         let trace = &mut self.trace;
         trace.engine_panics = trace.engine_panics.saturating_add(run.panics);
         if run.cut {
@@ -967,11 +1021,12 @@ impl LadderOutcome {
         }
         let ms = started.elapsed().as_secs_f64() * 1_000.0;
         trace.total_ms += ms;
-        if let Some(stage) = trace.stages.get_mut(stage) {
+        if let Some(stage) = trace.stages.get_mut(kept.stage) {
             stage.ms += ms;
             stage.detections_found = stage.detections_found.saturating_add(found);
         }
         if found == 0 {
+            self.store = run.store;
             return Ok(false);
         }
         let outcome = run.finish(Vec::new(), started, luma, None)?;
@@ -998,6 +1053,7 @@ impl LadderOutcome {
         };
         self.merged = merged;
         self.contents = outcome.contents;
+        self.store = outcome.store;
         Ok(!same)
     }
 }
@@ -1033,6 +1089,9 @@ struct Run<'a> {
     looks_twice: bool,
     /// The image that a second look would be at, of those met so far.
     kept: Option<Kept>,
+    /// The first one kept before it, if any, in a scan that takes a last look
+    /// ([`StageFormats::looks_past`]).
+    last: Option<Vec<Kept>>,
     /// The walk's working plane, once [`run_seeded`] built it: the image
     /// several attempts hand the engines unchanged ([`Run::engine_pass`]).
     plane: Option<&'a LumaImage>,
@@ -1130,6 +1189,7 @@ impl<'a> Run<'a> {
             deep: false,
             looks_twice: false,
             kept: None,
+            last: None,
             plane: None,
             plane_passes: Vec::new(),
         }
@@ -1684,26 +1744,40 @@ impl Run<'_> {
             .as_ref()
             .is_none_or(|own| kept.rank() > own.rank())
         {
-            self.kept = Some(kept);
+            let before = self.kept.replace(kept);
+            if let Some(last) = self.last.as_mut().filter(|last| last.is_empty()) {
+                last.extend(before);
+            }
         }
     }
 
-    /// The reads of a second look at `kept`, collected as those of an attempt
-    /// past every other: how many. None when each of its patterns lies in a
-    /// code read since, or when the deadline prevents it.
+    /// The reads of a look at `kept`, collected as those of an attempt past
+    /// every other: how many. None when too many of its patterns lie in codes
+    /// read since for the look to find one, or when the deadline prevents it.
     #[cfg(feature = "engine-qr-grid")]
-    fn second_look(&mut self, kept: &Kept) -> Result<u32> {
+    fn look(&mut self, kept: &Kept, what: Look) -> Result<u32> {
         self.check_cancel()?;
         let dims = (kept.image.width(), kept.image.height());
         let places = self.store.qr_places().into_iter();
         let read: Vec<[Point; 4]> = places.map(|at| rescaled(at, self.orig, dims)).collect();
-        if !kept.unread.is_outside(&read) || !self.admit() {
+        let least = match what {
+            Look::Again => 1,
+            Look::Past => 2,
+        };
+        if !kept.unread.is_outside(&read, least) || !self.admit() {
             return Ok(0);
         }
         #[cfg(test)]
-        DONE.with_borrow_mut(|done| done.push("look"));
-        let look =
-            |ends: engine::Ends<'_>| engine::look_again(&kept.image, &kept.unread, &read, ends);
+        DONE.with_borrow_mut(|done| {
+            done.push(match what {
+                Look::Again => "look",
+                Look::Past => "past",
+            });
+        });
+        let look = |ends: engine::Ends<'_>| match what {
+            Look::Again => engine::look_again(&kept.image, &kept.unread, &read, ends),
+            Look::Past => engine::look_past(&kept.image, &kept.unread, &read, ends),
+        };
         let outcome = self.within(look);
         self.check_cancel()?;
         Ok(self.collect_attempt(&kept.image, outcome, kept.inverts))
@@ -1711,7 +1785,7 @@ impl Run<'_> {
 
     /// Without the scanner's own reader no pass leaves a pattern.
     #[cfg(not(feature = "engine-qr-grid"))]
-    fn second_look(&mut self, _: &Kept) -> Result<u32> {
+    fn look(&mut self, _: &Kept, _: Look) -> Result<u32> {
         self.check_cancel().map(|()| 0)
     }
 
@@ -2347,6 +2421,13 @@ impl StageFormats {
         config.enhance || config.deep
     }
 
+    /// Whether the scan takes a last look for the codes with a finder pattern
+    /// out of sight ([`LadderOutcome::look_past`]): the one that goes the
+    /// farthest does.
+    fn looks_past(config: &ScanConfig) -> bool {
+        config.deep
+    }
+
     /// What the small copy ([`Run::small_copy`]) is read for, on a working
     /// plane whose longest side is `longest`. It belongs to the pyramid: one
     /// switch for both, and none where the pyramid's own copy, or the plane,
@@ -2393,6 +2474,7 @@ pub(crate) fn run_seeded(
     let luma = &work;
     run.plane = Some(luma);
     run.looks_twice = StageFormats::looks_twice(config);
+    run.last = StageFormats::looks_past(config).then(Vec::new);
     let longest = luma.width().max(luma.height());
     let reads = StageFormats::of(config);
 
@@ -2567,6 +2649,7 @@ impl Run<'_> {
             store: self.store,
             attempts: self.attempts,
             kept: self.kept,
+            last: self.last,
         })
     }
 
@@ -4057,6 +4140,7 @@ mod ladder_mutant_kills {
             rereads: 0,
             attempts: 0,
             kept: None,
+            last: None,
             trace: PipelineTrace {
                 stages: Vec::new(),
                 engine_panics: 1,
@@ -7250,8 +7334,9 @@ mod qr_codes_alone {
 #[cfg(all(test, feature = "engine-qr-grid", feature = "engine-rxing"))]
 mod second_look {
     //! The second look at an image is the last thing a scan does
-    //! (07-pipeline property 6): what comes before it, which image it is at,
-    //! and what it changes.
+    //! (07-pipeline property 6), but for the look for a code with a pattern
+    //! out of sight (property 10): what comes before each, which images they
+    //! are at, and what they change.
     #![allow(clippy::unwrap_used, clippy::expect_used)]
 
     use super::*;
@@ -7472,7 +7557,11 @@ mod second_look {
     fn a_code_read_since_takes_no_second_look() {
         let cancel = CancelToken::new();
         let past = Some(Instant::now());
-        for (at, is_planned) in [((60, 60), false), ((60, 5), true)] {
+        for (at, look, is_planned) in [
+            ((60, 60), Look::Again, false),
+            ((60, 5), Look::Again, true),
+            ((60, 5), Look::Past, false),
+        ] {
             let mut run = Run::new(&cancel, past, (200, 200), Seed::default());
             let key = ContentKey {
                 raw: b"read".to_vec(),
@@ -7492,8 +7581,8 @@ mod second_look {
                 inverts: false,
                 stage: 0,
             };
-            assert_eq!(run.second_look(&kept).unwrap(), 0);
-            assert_eq!(run.cut, is_planned, "{at:?}");
+            assert_eq!(run.look(&kept, look).unwrap(), 0);
+            assert_eq!(run.cut, is_planned, "{at:?}, {look:?}");
         }
     }
 
@@ -7538,6 +7627,157 @@ mod second_look {
         assert_eq!(found, [1, 1], "one each");
     }
 
+    /// A code of `version` whose corner pattern at the end of its first row is
+    /// painted over.
+    fn covered(version: i16) -> Vec<qrcode::Color> {
+        let mut code = code_of(b"under a sticker", version);
+        let side = code.len().isqrt();
+        for row in code.chunks_mut(side).take(7) {
+            row[side - 7..].fill(qrcode::Color::Light);
+        }
+        code
+    }
+
+    /// What `config` reads of codes side by side, each beside a lamp or not,
+    /// and the looks and judgments after the stages of its walk.
+    fn at_the_end(
+        codes: &[(&[qrcode::Color], bool)],
+        ink: u8,
+        config: ScanConfig,
+    ) -> (Vec<String>, Vec<&'static str>) {
+        let (report, done) = scanned(input(&inked(codes, ink)), config);
+        let end = done.iter().rposition(|&what| what == "attempt").unwrap();
+        let read = texts(&report).into_iter().map(str::to_owned).collect();
+        (read, done[end + 1..].to_vec())
+    }
+
+    /// The look for a code that shows two of its corner patterns comes after
+    /// every stage, every judgment and the second look, in the scan that plans
+    /// the deep stage and in no other.
+    #[test]
+    fn a_code_with_a_pattern_out_of_sight_is_looked_for_last() {
+        let (hidden, plain) = (covered(5), code_of(b"in the shade", 2));
+        let alone = [(&hidden[..], false)];
+        assert_eq!(
+            at_the_end(&alone, 0, unbounded()),
+            (
+                vec!["under a sticker".to_owned()],
+                vec!["look", "past", "judge"]
+            )
+        );
+        for (enhance, deep, last) in [
+            (false, false, &[][..]),
+            (true, false, &["look"]),
+            (false, true, &["look", "past", "judge"]),
+        ] {
+            let config = ScanConfig {
+                enhance,
+                deep,
+                ..unbounded()
+            };
+            let (read, done) = at_the_end(&alone, 0, config);
+            assert_eq!(read.len(), usize::from(deep));
+            assert_eq!(done, last, "enhance {enhance}, deep {deep}");
+        }
+
+        // beside a code that the walk read, which stays the one judged
+        let beside = [(&plain[..], false), (&hidden[..], false)];
+        let (read, done) = at_the_end(&beside, 0, unbounded());
+        assert_eq!(read, ["in the shade", "under a sticker"]);
+        assert_eq!(done, ["judge", "look", "past"]);
+
+        // and beside one that the second look reads
+        let (left, right) = (inked(&[(&covered(8), false)], 0), at_dusk());
+        let (one, other) = (left.width() as usize, right.width() as usize);
+        assert_eq!(left.height(), right.height());
+        let rows = left.data().chunks(one).zip(right.data().chunks(other));
+        let page = rows.flat_map(|(one, other)| [one, other].concat());
+        let page = LumaImage::new(page.collect(), left.width() + right.width(), left.height());
+        let (report, done) = scanned(input(&page), unbounded());
+        assert_eq!(texts(&report), ["beside a lamp", "under a sticker"]);
+        assert!(done.ends_with(&["attempt", "look", "judge", "past"]));
+
+        // two of a code's patterns are asked for: none is left of these
+        let (read, done) = at_the_end(&[(&plain[..], false)], 0, unbounded());
+        assert_eq!(read, ["in the shade"]);
+        assert_eq!(done, ["judge"]);
+    }
+
+    /// Its images are the first that left patterns and the one of the second
+    /// look; it reads in the small one here, and leaves the other alone.
+    #[test]
+    fn the_last_look_is_at_two_images_at_most() {
+        let page = inked(&[(&covered(20), false)], 0);
+        assert!(page.width() > 512);
+        let mut outcome = walked(&page);
+        let widths = |images: &Option<Vec<Kept>>| -> Vec<u32> {
+            let images = images.iter().flatten();
+            images.map(|kept| kept.image.width()).collect()
+        };
+        assert_eq!(widths(&outcome.last), [512]);
+        let cancel = CancelToken::new();
+        assert!(!outcome.look_again(&page, &cancel, None).unwrap());
+        assert_eq!(widths(&outcome.last), [512, page.width()]);
+        DONE.with_borrow_mut(Vec::clear);
+        assert!(outcome.look_past(&page, &cancel, None).unwrap());
+        assert_eq!(DONE.take(), ["past"]);
+        assert_eq!(outcome.trace.stages[0].detections_found, 1);
+        let read = outcome.merged.iter().map(|one| &one.text[..]);
+        assert!(read.eq(["under a sticker"]));
+        assert!(!outcome.look_past(&page, &cancel, None).unwrap());
+        assert!(DONE.take().is_empty(), "one last look");
+    }
+
+    /// Past the deadline it does not start, and the report says that a planned
+    /// part of the scan is missing; a cancelled scan gives no report.
+    #[test]
+    fn no_last_look_starts_past_the_deadline() {
+        let page = inked(&[(&covered(5), false)], 0);
+        let cancel = CancelToken::new();
+        let walked = || {
+            let mut outcome = walked(&page);
+            assert!(!outcome.look_again(&page, &cancel, None).unwrap());
+            outcome
+        };
+        for is_late in [true, false] {
+            let mut outcome = walked();
+            let deadline = is_late.then(Instant::now);
+            let is_new = outcome.look_past(&page, &cancel, deadline).unwrap();
+            assert_eq!(is_new, !is_late);
+            assert_eq!(outcome.merged.len(), usize::from(!is_late));
+            assert_eq!(outcome.trace.budget_exhausted, Some(is_late));
+        }
+        let mut outcome = walked();
+        let stopped = CancelToken::new();
+        stopped.cancel();
+        let stopped = outcome.look_past(&page, &stopped, None);
+        assert_eq!(stopped.unwrap_err().code(), "QRS-005");
+    }
+
+    /// The last look too is over the background that the scan keeps.
+    #[test]
+    fn the_last_look_is_over_the_background_kept() {
+        let codes = [
+            (&code_of(b"in the shade", 2)[..], false),
+            (&covered(20)[..], false),
+        ];
+        let page = inked(&codes, 0);
+        let white = LumaImage::new(vec![255; 200 * 200], 200, 200);
+        let stages = |outcome: &LadderOutcome| -> Vec<usize> {
+            let images = outcome.last.iter().flatten();
+            images.map(|kept| kept.stage).collect()
+        };
+        let mut first = walked(&page);
+        assert_eq!(stages(&first), [0]);
+        assert!(!first.fold_fallback(walked(&white)), "nothing read there");
+        assert_eq!(stages(&first), [0]);
+        let mut first = walked(&white);
+        let walk = first.trace.stages.len();
+        assert!(walk > 0 && stages(&first).is_empty());
+        assert!(first.fold_fallback(walked(&page)));
+        assert_eq!(stages(&first), [walk]);
+    }
+
     /// The image kept has the most pixels, then the most patterns that no code
     /// read holds, then comes first.
     #[test]
@@ -7564,6 +7804,29 @@ mod second_look {
             });
             let kept = run.kept.as_ref().unwrap();
             assert_eq!(kept.stage == stage, is_kept, "{stage}");
+            assert!(run.last.is_none(), "this scan takes no last look");
+        }
+    }
+
+    /// The first image that left patterns is kept beside it, in a walk that
+    /// takes a last look.
+    #[test]
+    fn the_first_image_of_a_walk_is_kept_too() {
+        let cancel = CancelToken::new();
+        let mut run = Run::new(&cancel, None, (100, 100), Seed::default());
+        run.last = Some(Vec::new());
+        for (stage, (side, first)) in [(20, None), (10, None), (30, Some(0)), (40, Some(0))]
+            .into_iter()
+            .enumerate()
+        {
+            run.keep(Kept {
+                image: LumaImage::new(vec![255; (side * side) as usize], side, side),
+                unread: engine::Unread::at(&[(5, 5)], 1),
+                inverts: false,
+                stage,
+            });
+            let last = run.last.iter().flatten().map(|kept| kept.stage);
+            assert!(last.eq(first), "{stage}");
         }
     }
 }

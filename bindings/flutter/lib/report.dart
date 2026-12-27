@@ -1356,8 +1356,8 @@ class PipelineTrace {
   final List<StageTrace> stages;
   final int enginePanics;
 
-  /// Wall-clock milliseconds of the ladder walk(s) and of the second look at
-  /// an image that a scan may take last.
+  /// Wall-clock milliseconds of the ladder walk(s) and of the looks at
+  /// images that a scan may take last.
   final double totalMs;
 
   /// true: partial (the budget cut planned work); false: final; null: a

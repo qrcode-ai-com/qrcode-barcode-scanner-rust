@@ -143,9 +143,9 @@ pub mod fuzzing {
     }
 
     /// Drive the search for QR Code grids over a black and white plane of
-    /// `width` pixels a row, then the reading of each grid it finds, both
-    /// ways round. It must never panic. That the count of the search passes
-    /// its bound by one grid at most is checked on the way.
+    /// `width` pixels a row, those with a finder pattern out of sight
+    /// included, then their reading, both ways round. It must never panic.
+    /// The count of the first search passes its bound by one grid at most.
     pub fn read_qr_grids(width: usize, black: &[bool]) {
         crate::engine::fuzz_api::read_qr_grids(width, black);
     }
@@ -327,6 +327,17 @@ impl Scanner {
         // nothing here, whatever the light hides in the image. Only another
         // primary detection than the one judged asks for a judgment again.
         if outcome.look_again(&planes.luma, cancel, deadline)? {
+            judged = self.judge(
+                &planes.luma,
+                alpha_context.as_ref(),
+                &mut outcome,
+                cancel,
+                deadline,
+            )?;
+        }
+        // And after it, for a code that shows two of its corner patterns: no
+        // reader waits for this look, whatever it takes.
+        if outcome.look_past(&planes.luma, cancel, deadline)? {
             judged = self.judge(
                 &planes.luma,
                 alpha_context.as_ref(),

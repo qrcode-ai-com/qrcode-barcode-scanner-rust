@@ -55,6 +55,9 @@ use super::qr_modules::Modules;
 use super::qr_surface::{Led, Surface, led};
 use crate::matrix::version_db::alignment_centers;
 
+mod hidden;
+pub(super) use hidden::{Hidden, look as look_past};
+
 /// Pixels the search may look at for each pixel of the image while it tries
 /// three finder patterns together, and what the grids found count for
 /// ([`charge`]; module doc). A photograph takes a few, a sheet of 361 codes
@@ -288,7 +291,7 @@ impl Left<'_> {
             for (group, size) in std::mem::take(&mut self.unread) {
                 let read = |grid| each(&grid);
                 if !self.followed(&group, size).is_some_and(read) {
-                    patterns.extend(group.map(|stone| stone.center));
+                    patterns.extend(group);
                 }
             }
             patterns.extend(self.led(&mut each));
@@ -340,13 +343,13 @@ impl Left<'_> {
     /// Shows `each` the grids whose patterns do not stand as those of a flat
     /// code do, until it says that one reads: each pattern no grid took is
     /// tried as the first of a grid, whose others its timing patterns lead to.
-    /// Gives the middles of the patterns that are in none of these.
-    fn led(&mut self, mut each: impl FnMut(&Grid) -> bool) -> Vec<Point> {
-        let stones = std::mem::take(&mut self.stones);
-        let mut middles: Vec<Point> = stones.iter().map(|stone| stone.center).collect();
+    /// Gives the patterns that are in none of these.
+    fn led(&mut self, mut each: impl FnMut(&Grid) -> bool) -> Vec<Stone> {
+        let mut stones = std::mem::take(&mut self.stones);
         if stones.len() < 3 {
-            return middles;
+            return stones;
         }
+        let middles: Vec<Point> = stones.iter().map(|stone| stone.center).collect();
         let mut used = vec![false; stones.len()];
         for first in 0..stones.len() {
             if self.work.is_past() {
@@ -377,8 +380,8 @@ impl Left<'_> {
             }
         }
         let mut used = used.into_iter();
-        middles.retain(|_| used.next() == Some(false));
-        middles
+        stones.retain(|_| used.next() == Some(false));
+        stones
     }
 }
 
@@ -386,8 +389,8 @@ impl Left<'_> {
 pub(super) struct Rest {
     /// Whether the scan ended the search: grids may be missing.
     pub(super) cut: bool,
-    /// The middles of the finder patterns that no code read holds.
-    pub(super) patterns: Vec<Point>,
+    /// The finder patterns that no code read holds.
+    pub(super) patterns: Vec<Stone>,
     /// The pixels looked at, and how many might be.
     done: u64,
     most: u64,
@@ -451,11 +454,24 @@ fn is_within(code: &[super::Point; 4], at: Point) -> bool {
 
 /// One of the three corner patterns of a grid, as far as its shape says.
 #[derive(Debug, Clone, Copy)]
-struct Stone {
+pub(super) struct Stone {
     corners: [Point; 4],
-    center: Point,
+    pub(super) center: Point,
     /// Seven modules a side, from the first corner.
     place: Perspective,
+}
+
+#[cfg(all(test, feature = "engine-rxing"))]
+impl Stone {
+    /// One of no size around `at`, for the tests of what only asks where it is.
+    pub(super) fn around((x, y): (i32, i32)) -> Self {
+        let center = Point { x, y };
+        Self {
+            corners: [center; 4],
+            center,
+            place: Perspective([0.0; 8]),
+        }
+    }
 }
 
 /// Where three finder patterns put a grid.
@@ -922,22 +938,27 @@ impl<'b> Search<'b> {
     }
 
     /// The grid of `group`, whose alignment pattern no later grid takes.
-    #[expect(clippy::cast_precision_loss, reason = "a grid of 177 modules at most")]
     fn grid(&mut self, group: &[Stone; 3]) -> Option<Grid> {
         let fit = self.fit(group)?;
         if let Some(at) = fit.alignment {
             let region = self.region(usize::try_from(at.x).ok()?, usize::try_from(at.y).ok()?)?;
             self.known_mut(region)?.claimed = true;
         }
-        let place = self.settled(fit.place, fit.size);
-        let far = fit.size as f64 + 1.0;
+        let place = self.settled(fit.place, fit.size, None);
+        self.sampled(&place, fit.size)
+    }
+
+    /// The flat grid of `size` modules that lies at `place`.
+    #[expect(clippy::cast_precision_loss, reason = "a grid of 177 modules at most")]
+    fn sampled(&self, place: &Perspective, size: usize) -> Option<Grid> {
+        let far = size as f64 + 1.0;
         let bounds = [
             place.map(0.0, 0.0)?,
             place.map(far, 0.0)?,
             place.map(far, far)?,
             place.map(0.0, far)?,
         ];
-        let modules = Modules::sampled(fit.size, |row, column| {
+        let modules = Modules::sampled(size, |row, column| {
             place
                 .map(column as f64 + 0.5, row as f64 + 0.5)
                 .is_some_and(|point| self.image.nearest(point))
@@ -964,7 +985,8 @@ impl<'b> Search<'b> {
             let fits = [self.fit_by_sides(&three, size), by_patterns.flatten()];
             for fit in fits.into_iter().flatten() {
                 self.work.add(WORK_A_POINT * looking(size));
-                let lies = self.fitness(&fit.place, size, alignment_centers((size - 17) / 4));
+                let centers = alignment_centers((size - 17) / 4);
+                let lies = self.fitness(&fit.place, size, centers, None);
                 if best.as_ref().is_none_or(|&(most, _)| lies > most) {
                     best = Some((lies, fit));
                 }
@@ -1070,7 +1092,7 @@ impl<'b> Search<'b> {
         let mut sizes: Vec<usize> = ends
             .into_iter()
             .filter_map(|to| Some(self.changes(from?, to?)))
-            .map(|changes| (changes + 13).saturating_sub(15) / 4 * 4 + 17)
+            .map(size_of)
             .collect();
         sizes.sort_unstable_by(|one, other| other.cmp(one));
         sizes
@@ -1163,16 +1185,17 @@ impl<'b> Search<'b> {
     /// `place` moved, one coefficient at a time and by smaller and smaller
     /// steps, to where the finder, timing and alignment patterns of a grid
     /// of `size` modules lie best on the image.
-    fn settled(&self, mut place: Perspective, size: usize) -> Perspective {
+    fn settled(&self, mut place: Perspective, size: usize, hidden: Option<Hidden>) -> Perspective {
         let centers = alignment_centers((size - 17) / 4);
-        let mut best = self.fitness(&place, size, centers);
+        let fitness = |place: &Perspective| self.fitness(place, size, centers, hidden);
+        let mut best = fitness(&place);
         let mut steps = place.0.map(|term| term * 0.02);
         for _ in 0..5 {
             for (term, step) in steps.iter().enumerate() {
                 for by in [-step, *step] {
                     let old = place.0[term];
                     place.0[term] = old + by;
-                    let found = self.fitness(&place, size, centers);
+                    let found = fitness(&place);
                     if found > best {
                         best = found;
                     } else {
@@ -1187,13 +1210,20 @@ impl<'b> Search<'b> {
         place
     }
 
-    /// How well the patterns of a grid of `size` modules lie at `place`.
+    /// How well the patterns of a grid of `size` modules lie at `place`, the
+    /// finder pattern that is out of sight left out.
     #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_possible_wrap,
         reason = "a module of 177 at most"
     )]
-    fn fitness(&self, place: &Perspective, size: usize, centers: &[usize]) -> i32 {
+    fn fitness(
+        &self,
+        place: &Perspective,
+        size: usize,
+        centers: &[usize],
+        hidden: Option<Hidden>,
+    ) -> i32 {
         let size = size as i32;
         let cell = |x, y| self.cell(place, x, y);
         let ring = |x, y, radius| self.ring(place, x, y, radius);
@@ -1203,11 +1233,16 @@ impl<'b> Search<'b> {
                 (cell(i + 7, 6) + cell(6, i + 7)) * dark
             })
             .sum();
-        let finder = |x: i32, y: i32| {
+        let finder = |corner: Hidden, x: i32, y: i32| {
+            if hidden == Some(corner) {
+                return 0;
+            }
             let (x, y) = (x + 3, y + 3);
             cell(x, y) + ring(x, y, 1) - ring(x, y, 2) + ring(x, y, 3)
         };
-        let finders = finder(0, 0) + finder(size - 7, 0) + finder(0, size - 7);
+        let finders = finder(Hidden::First, 0, 0)
+            + finder(Hidden::Beside, size - 7, 0)
+            + finder(Hidden::Below, 0, size - 7);
         let alignment = |x: usize, y: usize| self.alignment(place, x as i32, y as i32);
         let Some((first, past)) = centers.split_first() else {
             return timing + finders;
@@ -1259,6 +1294,12 @@ impl<'b> Search<'b> {
         }
         score
     }
+}
+
+/// The modules a side of the grid whose timing pattern changes so often from
+/// one finder pattern to the next: the size nearest to it.
+fn size_of(changes: usize) -> usize {
+    (changes + 13).saturating_sub(15) / 4 * 4 + 17
 }
 
 /// What a grid of `size` modules counts for once its three patterns are
@@ -3312,7 +3353,7 @@ mod tests {
             let groups = search.groups(&stones);
             assert_eq!(groups.len(), 1, "{name}");
             let fit = search.fit(&groups[0]).unwrap();
-            search.settled(fit.place, fit.size);
+            search.settled(fit.place, fit.size, None);
             // and the four corners
             let placed = MAPPED.replace(0) + 4;
             let pass = qr_grid_engine::decode(&page);

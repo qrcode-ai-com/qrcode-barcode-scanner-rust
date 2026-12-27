@@ -858,8 +858,8 @@ def self_test() -> int:
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(true)",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(false)",
-                f"{core}/ladder.rs:1393:49: replace * with / in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:1769:49: replace * with / in Run<'_>::stage",
+                f"{core}/ladder.rs:1453:49: replace * with / in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:1843:49: replace * with / in Run<'_>::stage",
             ]
             outside = [
                 f"{core}/rescue/bitstream.rs:298:32: replace + with * in parse",
@@ -867,9 +867,9 @@ def self_test() -> int:
                 f"{core}/payload.rs:40:5: replace classify -> Payload with Default::default()",
                 f"{core}/engine/locate.rs:279:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:294:24: replace < with <= in {black}",
-                f"{core}/ladder.rs:1393:49: replace * with + in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:1769:49: replace * with + in Run<'_>::stage",
-                f"{core}/ladder.rs:2562:59: replace * with / in Run<'_>::finish",
+                f"{core}/ladder.rs:1453:49: replace * with + in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:1843:49: replace * with + in Run<'_>::stage",
+                f"{core}/ladder.rs:2644:59: replace * with / in Run<'_>::finish",
             ]
             kept = [n for n in excluded if versioned.matching(mutant_key({"name": n})) is None]
             dropped = [n for n in outside if versioned.matching(mutant_key({"name": n})) is not None]
