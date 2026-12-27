@@ -654,6 +654,61 @@ fn a_small_barcode_beside_a_large_one_is_published() {
 }
 
 #[test]
+fn four_small_codes_beside_a_large_data_matrix_are_published() {
+    // the Data Matrix is read first, on the 512 px copy, where the others
+    // have modules of a pixel or less. At full size the finder patterns of
+    // the QR Code and the bars show, and the Aztec Code comes with them
+    let url = "https://qrcode-ai.com/shelf";
+    let (number, bars) = ean13_modules("590123412345");
+    let large = upscaled_fixture("symbology/datamatrix.png", 2);
+    // 6 px a module drawn at 3, and 3 px a module drawn at 2
+    let reduced = |rel: &str, to: u32, from: u32| {
+        let code = upscaled_fixture(rel, 1);
+        let (width, height) = (code.width() * to / from, code.height() * to / from);
+        let nearest = image::imageops::FilterType::Nearest;
+        image::imageops::resize(&code, width, height, nearest)
+    };
+    let small = [
+        small_qr(url, 3),
+        render_1d(&bars, 2, 80),
+        reduced("symbology/aztec.png", 1, 2),
+        reduced("symbology/codabar.png", 2, 3),
+    ];
+    let mut page = image::GrayImage::from_pixel(1536, 480, image::Luma([255]));
+    image::imageops::replace(&mut page, &large, 0, 0);
+    let mut left = large.width() + 40;
+    for code in &small {
+        image::imageops::replace(&mut page, code, i64::from(left), 160);
+        left += code.width() + 40;
+    }
+    assert!(left <= page.width(), "{left}");
+    let page = png(&page);
+    let matrix = (Symbology::DataMatrix, "https://qrcode-ai.com/dm".to_owned());
+    for profile in [ScanProfile::Fast, ScanProfile::Full] {
+        let report = scan(&page, profile.clone().config());
+        let mut found = published(&report);
+        found.sort_by(|a, b| a.1.cmp(&b.1));
+        assert_eq!(
+            found,
+            [
+                (Symbology::Codabar, "40156".to_owned()),
+                (Symbology::Ean13, number.clone()),
+                (Symbology::Aztec, "https://qrcode-ai.com/aztec".to_owned()),
+                matrix.clone(),
+                (Symbology::QrCode, url.to_owned()),
+            ],
+            "{profile:?}: {:?}",
+            stages(&report)
+        );
+        assert_eq!(stages(&report)[..2], ["pyramid", "direct"], "{profile:?}");
+    }
+    // the copy reads the Data Matrix alone, and `frame` ends there
+    let report = scan(&page, ScanProfile::Frame.config());
+    assert_eq!(published(&report), [matrix]);
+    assert_eq!(stages(&report), ["pyramid"]);
+}
+
+#[test]
 fn a_barcode_alone_ends_the_walk_on_the_small_copy() {
     // nothing stands beside it: no second look is paid for
     let (label, ean) = shelf_label("590123412345", 9, None);
