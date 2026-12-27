@@ -38,6 +38,18 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   nothing applies. `ImageInput::opened` scans it, as often as wanted and from
   several threads, with the report of the bytes. A scan of bytes is as before.
 
+### Changed
+
+- **The package pages lead further.** Four short films show the scanner at work on
+  the pages of the command line, Go, PHP, the agents, the Firefox add-on, VS Code
+  and Joomla, with captions in 40 languages. Each package page names the packages
+  for the other languages, and says where to report a problem.
+- **The license lines speak to the reader of a package.** They say what covers the
+  package and what covers the engine in it, without the paths of a checkout.
+- **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
+  the bundle and shows the skill. The plugin has its own version and its own
+  repository.
+
 ### Fixed
 
 - **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
