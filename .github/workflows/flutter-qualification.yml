@@ -14,11 +14,12 @@ name: Flutter candidate qualification
 # collects them. A simulator or an emulator on a shared hosted runner is not
 # a device: these timings are CI observations, not device performance.
 #
-# After the tests, each device job takes a screenshot of the example once it
-# has scanned the market photo with five codes
+# After the tests, each device job takes three screenshots of the example, of
+# a photo with five codes and of one without a code
 # (scripts/flutter-example-screenshot.dart), the source of the pubspec's
 # pub.dev screenshots. A failed capture fails only its own step, never the
-# job, and runs after the tests and their summary.
+# job, and runs after the tests and their summary: read its log, for the job
+# stays green.
 #
 # The staged example takes the package as a CocoaPods pod: a candidate has no
 # built library. The last job builds that library, adds the Swift package the
@@ -256,8 +257,9 @@ jobs:
           # Usage: capture-screenshot.sh DEVICE NAME. Copies the screenshot
           # test and its driver into the staged example, which the pub.dev
           # archive was already made from, analyzes them, and runs them on
-          # DEVICE with flutter drive. The device names the screenshot NAME;
-          # it lands in $RUNNER_TEMP/flutter-screenshot/NAME.png.
+          # DEVICE with flutter drive. The device names the screenshots NAME,
+          # NAME-photo and NAME-no-code; they land in
+          # $RUNNER_TEMP/flutter-screenshot as PNG files.
           set -euo pipefail
           unset CARGO_INCREMENTAL
           out="$RUNNER_TEMP/flutter-screenshot"
@@ -270,18 +272,18 @@ jobs:
           QRSCAN_SCREENSHOT_DIR="$out" flutter drive -d "$1" \
             --driver test_driver/screenshot_driver.dart \
             --target integration_test/screenshot.dart 2>&1 | tee "$out/drive.log"
-          python3 - "$out/$2.png" <<'PY'
+          python3 - "$out/$2.png" "$out/$2-photo.png" "$out/$2-no-code.png" <<'PY'
           import hashlib, os, struct, sys
-          path = sys.argv[1]
-          data = open(path, 'rb').read()
-          if data[:8] != b'\x89PNG\r\n\x1a\n' or data[12:16] != b'IHDR':
-              sys.exit(f'{path} is not a PNG')
-          width, height = struct.unpack('>II', data[16:24])
-          line = (f'Screenshot {os.path.basename(path)}: {width}x{height} px, {len(data)} bytes, '
-                  f'sha256 {hashlib.sha256(data).hexdigest()}')
-          print(line)
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write(f'{line}\n\n')
+          for path in sys.argv[1:]:
+              data = open(path, 'rb').read()
+              if data[:8] != b'\x89PNG\r\n\x1a\n' or data[12:16] != b'IHDR':
+                  sys.exit(f'{path} is not a PNG')
+              width, height = struct.unpack('>II', data[16:24])
+              line = (f'Screenshot {os.path.basename(path)}: {width}x{height} px, {len(data)} bytes, '
+                      f'sha256 {hashlib.sha256(data).hexdigest()}')
+              print(line)
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+                  summary.write(f'{line}\n\n')
           PY
           SH
           chmod +x "$RUNNER_TEMP/flutter-device/run-tests.sh" "$RUNNER_TEMP/flutter-device/capture-screenshot.sh"
