@@ -212,7 +212,7 @@ export interface TrackGeometry {
   readonly age: number;
   /** Largest distance between a published point and its measured vertex, in source px. */
   readonly lag: number;
-  readonly reader: 'rxing' | 'rqrr' | null;
+  readonly reader: 'rxing' | 'qr_grid' | 'rqrr' | null;
   /** Why a reported quad or segment was kept only as partial points. */
   readonly downgrade: GeometryDowngrade | null;
   /** points blend this measurement with the previous estimate. */

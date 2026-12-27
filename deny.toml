@@ -46,7 +46,7 @@ unmaintained = "all"
 
 [bans]
 # Duplicate transitive versions are a warn (a nudge to dedup), not a hard fail —
-# the engine crates (qrcode-ai-rxing/rqrr/image) pull a wide graph we don't
+# the engine crates (qrcode-ai-rxing/image) pull a wide graph we don't
 # fully control.
 multiple-versions = "warn"
 # A wildcard version requirement is a supply-chain hole (any future release is

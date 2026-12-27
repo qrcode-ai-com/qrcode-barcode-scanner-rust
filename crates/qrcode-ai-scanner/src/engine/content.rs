@@ -41,9 +41,9 @@ pub(crate) struct EciMark {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum Fnc1 {
     /// No FNC1 mode indicator — observed: rxing's AIM modifier `]Q0`-`]Q2`,
-    /// a parsed stream, an rqrr decode (rqrr decodes neither FNC1 mode), the
-    /// symbol's own characters (Data Matrix codewords, Code 128 and Aztec
-    /// Code data), or a symbology identifier that states none (`]C0`…).
+    /// a parsed stream, the symbol's own characters (Data Matrix codewords,
+    /// Code 128 and Aztec Code data), or a symbology identifier that states
+    /// none (`]C0`…).
     None,
     /// FNC1 in first position — GS1 data (`]Q3`/`]Q4`, `]d2`/`]d5`, `]C1`,
     /// `]z1`).
@@ -70,8 +70,15 @@ impl Fnc1 {
 /// What one read could see of the ECI declarations of its bytes.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) enum EciEvidence {
-    /// Nothing observable: a symbology outside the QR family, a QR read whose
-    /// identifier does not parse, an rqrr read whose grid decided nothing.
+    /// Nothing observable: a symbology outside the QR family, or a QR read
+    /// whose identifier does not parse.
+    #[cfg_attr(
+        not(feature = "engine-rxing"),
+        allow(
+            dead_code,
+            reason = "the grids the scanner reads itself always state theirs"
+        )
+    )]
     Unobserved,
     /// No designator: stated by the engine (AIM modifier `]Q0`/`]Q1`/
     /// `]Q3`/`]Q5`, Micro QR) or observed in the parsed stream.

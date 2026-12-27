@@ -32,7 +32,9 @@ Each axis is an ordered intensity ramp decoded with a FAST subset relative
 to the symbol's own decode class: direct + otsu, plus the one deep rung the
 unstressed baseline needed, when it needed one (`CellProbe` — "fragile" is
 never conflated with "undecodable"; the score still measures *margin*, not
-the deep ladder's recovery power). Ramps stop at the first failure (the
+the deep ladder's recovery power). That rung is the first that reads the
+baseline; the strongest contrast is tried last, after the morphological
+closes that fill the gaps of a code drawn with dots. Ramps stop at the first failure (the
 knee). Full depth = 5 cells/axis · Fast profile = 2 · Frame = no scoring.
 Within a cell the decode passes are tried cheapest expected first, from the
 time the judgment's earlier passes took: the order changes what a judgment
@@ -66,13 +68,13 @@ codes erode the *grid-estimation* margin first.
 
 Finder integrity = 1:1:3:1:1 pattern match in module space (0.0-1.0 per
 corner, local threshold). Quiet zone = 2-module outer ring ≥80% lighter
-than the symbol interior mean. Both need geometry (rqrr corners); absent
+than the symbol interior mean. Both need geometry (the corners `qr_grid` measured); absent
 geometry ⇒ `structural: null`, no cap.
 
 ## Synthetic UEC (the margin)
 
 The ISO 15415 *Unused Error Correction* computed from a sampled bitstream
-of the symbol (rqrr's own, or the scanner's sampling of the image, below):
+of the symbol (`qr_grid`'s own, or the scanner's sampling of the image, below):
 zigzag replay → unmask → ISO 18004 §8.6 de-interleave →
 per-block RS syndromes → Berlekamp-Massey degree = exact corrected-error
 count `t`. `margin = 1 − 2t/d` (worst block, `d` its parity codewords;

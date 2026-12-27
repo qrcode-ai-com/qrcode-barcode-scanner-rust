@@ -35,7 +35,16 @@ const GF_LOG: [u8; 256] = {
     log
 };
 
+#[cfg(test)]
+thread_local! {
+    /// The multiplications made on this thread: what reading a grid is
+    /// counted in.
+    pub(crate) static MULTIPLICATIONS: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+}
+
 pub(crate) fn gf_mul(a: u8, b: u8) -> u8 {
+    #[cfg(test)]
+    MULTIPLICATIONS.with(|made| made.set(made.get() + 1));
     if a == 0 || b == 0 {
         return 0;
     }

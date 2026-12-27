@@ -37,7 +37,8 @@ from one Rust core: Rust, CLI, Node native, browser WASM and Python.
 ## What makes it different
 
 1. **A deterministic multi-engine decode ladder** — rxing (ZXing lineage)
-   + rqrr (quirc lineage) + curated preprocessing rungs. No RNG in the
+   + the scanner's own reader of QR grids, `qr_grid` in a report
+   (quirc lineage) + curated preprocessing rungs. No RNG in the
    scanner: on a given platform, the same input, configuration and build
    give the same report — unbounded, or whenever the report says the
    budget cut nothing (`trace.budget_exhausted: false`). The one exception
@@ -65,8 +66,7 @@ from one Rust core: Rust, CLI, Node native, browser WASM and Python.
    the only lossy reading. Detections are the distinct contents the scanner
    can tell apart, never keyed on text. A malformed stream is refused, and
    so is a QR Code content whose every measured correction went past the
-   standard's misdecode reserve (an `rqrr` decode of a grid the scanner
-   cannot error-correct counts as one, at any version). Reads the scanner
+   standard's misdecode reserve. Reads the scanner
    cannot measure (Micro QR, rMQR, other QR Code reads no parse measured)
    are published as read, and a correction inside the reserve can still
    be wrong: when the score measures the stream, a block whose errors

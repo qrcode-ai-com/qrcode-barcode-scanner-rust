@@ -40,6 +40,54 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
+- **A report names the scanner's own reader of QR Codes `qr_grid`, no longer
+  `rqrr`. A program that looks for `"rqrr"` in `engines`, or for
+  `EngineKind::Rqrr`, finds nothing any more: it has to look for `"qr_grid"`,
+  or `EngineKind::QrGrid`.** `rqrr` was the name of the library that read
+  these grids before. The same holds for the `reader` of an occurrence and for
+  the list of `capabilities()`. For a caller:
+  - a report written by 0.15 or an older version still says `rqrr`. The types
+    keep that value and still read such a report; no new report is written
+    with it. To check an old report with a schema, take the schema of the
+    version that wrote it, as before: this one asks for `versions.pipeline` 7;
+  - in Rust, `EngineKind::Rqrr` is marked deprecated, so that the compiler
+    names each place to change. The feature `engine-rqrr` is now
+    `engine-qr-grid`; the old name still builds the same reader;
+  - in TypeScript, `EngineKind` gains `"qr_grid"`: a check that every value is
+    handled asks for it. In Flutter, `EngineKind` gains `qrGrid`, and an older
+    package gives `unknown` for it;
+  - the `rqrr` library is no longer among the dependencies of the scanner.
+- **The scanner reads the grid of a QR Code itself, from the pixels to the
+  text.** It read the grid before, but the `rqrr` library decided which
+  grids were codes. For a caller:
+  - a QR Code with an FNC1 mark (GS1), Hanzi characters or a structured
+    append header is now read by both readers, and its `engines` name both.
+    Its score can rise, since the stress tests count what either one reads;
+  - a grid gives a read only when its error correction and its text verify.
+    It is read as it lies, and mirrored only when that way does not verify.
+    A grid whose format information is more than three bits away from any
+    format, or whose words need more corrections than the code allows, gives
+    none. Nor does one that verifies as it lies without a text the standard
+    defines, and holds something else mirrored. The other reader and the
+    rescue still look at it;
+  - a grid that the library corrected further than the code allows held back
+    the same text read by the other reader, until something confirmed it.
+    Such a grid is no longer a read and holds nothing back: that text can now
+    be given. None was met in the 2,605 pictures of the comparison;
+  - a grid whose text is not one the standard defines refuses the same text
+    from the other reader in every pass, no longer in the first ones alone;
+  - `trace` counts change with it, and `versions.pipeline` is 7: a program
+    that compares it with 6 has to accept 7, and
+    `spec/scan-report.schema.json` asks for 7.
+- **The search for the grids of QR Codes ends with the scan.** The time
+  budget and the cancellation are now asked inside that search too, as they
+  are between the regions the other reader looks at. The grids found until
+  then are read, and `trace.budget_exhausted` says that the scan was cut
+  (spec/02 § Budget semantics). A scan without a budget gives what it gave.
+- **One second past the budget of a scan, the general engine reads nothing
+  more**, whatever is left of the picture. It is asked before each region
+  and before each of its readers. What was read until then is kept, and
+  `trace.budget_exhausted` says that the scan was cut.
 - **The package pages lead further.** Twelve short films show the scanner at work
   on the pages of the command line, Go, PHP, Python, napari, JupyterLab, the browser
   package, the agents, GitHub Actions, the Firefox add-on, VS Code, Obsidian, Joomla,
@@ -62,6 +110,43 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **Long GS1 element strings and Digital Link URIs are read in time proportional to
   their length**, and so are the Digital Link URIs that `digital_link_of` writes. The
   elements, the issues, their order and the URIs are those of 0.15.0.
+- **A damaged QR Code of version 21 is corrected as far as its code allows.**
+  The table of versions put the last alignment patterns of that size (101
+  modules a side) two modules off, so the scanner's own reader and its rescue
+  read some codewords beside their place, and spent the correction on them: at
+  level L they read one wrong codeword a block, where the code corrects 14.
+  The other 39 versions are now checked against the same rule.
+- **The scanner's own reader reads large QR Codes and sheets of labels.** From
+  the seven modules of a corner pattern it guessed where the far side of the
+  code was, and missed it when the code was large and its modules small: of
+  the versions 2 to 40, drawn at six pixels a module and seen on the reduced
+  picture a scan looks at first, it lost 18, all from version 16 on. On a
+  sheet of codes it took the corners of different codes together. It now
+  follows the alignment patterns from one to the next, and reads all 39. Of a
+  sheet of 361 drawn labels it reads 361, where it read three. The other reader
+  read most of the large codes already. For a caller, more reports name both
+  readers and give the `corners`, and with them the structure and the ISO/IEC
+  15415 grades of the score. The same code can then have another score:
+  - it rises when the stress tests, which count what either reader reads,
+    are passed more often;
+  - **it falls to 60 when the white margin around the code is missing.** The
+    margin is measured from the corners that this reader gives. A code that
+    only the other reader read had no measured margin, and its score did not
+    know that it was missing. It is now measured, the score is held at 60,
+    and the hint `restore_quiet_zone` says what to do (spec/04);
+  - it falls by up to 10 points when one or two of the perspective tests are
+    lost. This was seen on 5 of the 87 pictures of one scene, a poster whose
+    code has round modules. Far more reports pass more of these tests than
+    before: 119, against 9 that pass fewer.
+- **The score of a code drawn with dots starts from a sturdier picture.** When
+  a code only reads after a treatment of the picture, the stress tests of the
+  score go through the first treatment that reads it. The strongest contrast
+  came before the treatments that fill the gaps between dots, and few tests
+  pass after it: a code could score 31 that now scores 83. That contrast is now
+  tried last. The codes read are the same. Of 3,564 pictures, this change
+  alone raises four scores in the `full` profile and lowers none. Of 1,080
+  plain codes drawn with dots of many sizes, it raises 143 and lowers 13, by
+  23 points at most.
 - **A scan that stops no longer wears out the browser module.** When a reader
   fails inside the WebAssembly module, the call throws, most often
   `RuntimeError: unreachable`. What it had taken stayed taken, and with time

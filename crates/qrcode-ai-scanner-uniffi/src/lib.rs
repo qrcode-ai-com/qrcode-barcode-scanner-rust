@@ -1089,7 +1089,15 @@ mod tests {
         )
         .unwrap();
         let defs = &schema["$defs"];
-        assert_eq!(caps["engines"], defs["EngineKind"]["enum"]);
+        assert_eq!(
+            caps["engines"],
+            serde_json::json!(["rxing", "qr_grid", "rescue"])
+        );
+        assert_eq!(
+            defs["EngineKind"]["enum"],
+            serde_json::json!(["rxing", "qr_grid", "rescue", "rqrr"]),
+            "the last one names qr_grid in older reports: no build lists it"
+        );
         assert_eq!(caps["symbologies"], defs["Symbology"]["enum"]);
         let report = assert_envelope(
             &scan(

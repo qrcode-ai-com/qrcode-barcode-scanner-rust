@@ -196,7 +196,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 | Cargo feature | On by default | What it adds |
 |---|---|---|
 | `engine-rxing` | Yes | The reader of every format of this page |
-| `engine-rqrr` | Yes | A second reader for QR codes, and the recovery of damaged ones |
+| `engine-qr-grid` | Yes | A second reader for QR codes, and the recovery of damaged ones. Its name up to 0.15, `engine-rqrr`, still works |
 | `parallel` | Yes | `Scanner::scan_batch` uses every processor core |
 | `serde` | Yes | `serde_json::to_string(&report)` writes the same JSON as the other packages |
 
@@ -255,7 +255,7 @@ need not copy them: an element string read without FNC1 in first position starts
 with `FNC1_MISSING_HEADER`, which the carrier's criterion follows, and a GS1 DataBar
 whose 2D component was not read is exactly `LINKED_COMPOSITE_NOT_READ`.
 
-The decoder combines two readers, rxing and rqrr. The
+The decoder combines two readers, one derived from rxing and the scanner's own for QR codes. The
 [scoring guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/SCORING.md) explains what each QR quality
 measurement covers and when it is absent.
 
@@ -322,7 +322,7 @@ whole installation: the readers are Rust code, compiled with your program.
 
 **When should I use rxing or rqrr instead?** [`rxing`](https://crates.io/crates/rxing) also writes codes, and
 [`rqrr`](https://crates.io/crates/rqrr) is a small reader for QR codes only: each is a good choice when that is all you need. This
-crate runs a reader derived from rxing together with rqrr, tries again on hard images, and gives one report with positions, parsed
+crate runs a reader derived from rxing together with its own reader of QR codes, tries again on hard images, and gives one report with positions, parsed
 contents such as Wi-Fi or GS1, and a score for QR codes.
 
 **Does it work in WebAssembly?** Yes. For a web page, the

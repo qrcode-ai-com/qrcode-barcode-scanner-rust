@@ -110,6 +110,18 @@ pub(crate) fn zigzag_positions(version: usize) -> Vec<(usize, usize)> {
     positions
 }
 
+/// [`zigzag_positions`], kept once computed: every grid of an image asks for
+/// it, several times each. A row or a column is 176 at most, a byte.
+pub(crate) fn placement(version: usize) -> &'static [(u8, u8)] {
+    static KEPT: [std::sync::OnceLock<Vec<(u8, u8)>>; 41] =
+        [const { std::sync::OnceLock::new() }; 41];
+    KEPT[version].get_or_init(|| {
+        #[expect(clippy::cast_possible_truncation, reason = "module coords ≤ 176")]
+        let bytes = |(y, x): (usize, usize)| (y as u8, x as u8);
+        zigzag_positions(version).into_iter().map(bytes).collect()
+    })
+}
+
 /// Unmask the still-masked stream into interleaved codeword bytes.
 /// Returns `None` when the stream is shorter than the version's capacity.
 pub(crate) fn unmask_to_codewords(
@@ -125,12 +137,11 @@ pub(crate) fn unmask_to_codewords(
     if bit_len < total * 8 || masked.len() < total {
         return None;
     }
-    let positions = zigzag_positions(version);
     let mut codewords = vec![0u8; total];
-    for (k, &(y, x)) in positions.iter().take(total * 8).enumerate() {
+    for (k, &(y, x)) in placement(version).iter().take(total * 8).enumerate() {
         // rqrr RawData packing: MSB-first within each byte
         let mut bit = (masked[k / 8] >> (7 - (k % 8))) & 1;
-        if mask_bit(mask, y, x) {
+        if mask_bit(mask, y.into(), x.into()) {
             bit ^= 1;
         }
         codewords[k / 8] |= bit << (7 - (k % 8));
@@ -141,6 +152,18 @@ pub(crate) fn unmask_to_codewords(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_placement_kept_is_the_one_computed() {
+        for version in 1..=40 {
+            // the first call fills it, the second gives the same one again
+            let kept = placement(version);
+            assert_eq!(kept.as_ptr(), placement(version).as_ptr());
+            let kept: Vec<(usize, usize)> =
+                kept.iter().map(|&(y, x)| (y.into(), x.into())).collect();
+            assert_eq!(kept, zigzag_positions(version), "version {version}");
+        }
+    }
 
     /// The finder/format reservation `if j < 9 && (i < 9 || …)` is STRICT: the
     /// finder + format box spans modules 0..=8, so row/column 9 is the first

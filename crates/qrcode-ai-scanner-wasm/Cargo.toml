@@ -17,7 +17,7 @@ crate-type = ["cdylib", "rlib"]
 # demanded it (the wasm_support wiring landed). scripts/build-wasm.sh builds
 # one portable module from this configuration, with SIMD disabled.
 qrcode-barcode-scanner = { path = "../qrcode-ai-scanner", default-features = false, features = [
-  "engine-rqrr",
+  "engine-qr-grid",
   "engine-rxing",
   "serde",
 ] }

@@ -2,10 +2,12 @@
 //! parameters per EC level.
 //!
 //! Mechanically extracted from rqrr 0.10.1 `version_db.rs` (quirc heritage ·
-//! Apache-2.0/MIT) — NOT hand-typed. Shared by the zigzag walk (function-
-//! pattern map + capacity) and the RS de-interleave (block structure). Pinned
-//! empirically by the clean-matrix test (any row error scrambles the RS
-//! syndromes of that version).
+//! Apache-2.0/MIT) — NOT hand-typed, but for one entry: rqrr puts the last
+//! alignment pattern of a version 21 at module 92, and ISO/IEC 18004 at 94.
+//! Shared by the zigzag walk (function-pattern map + capacity) and the RS
+//! de-interleave (block structure). The tests hold the positions to the rule
+//! they follow, and read a symbol of every version and level whose blocks
+//! hold as many errors as they correct.
 
 use crate::report::EcLevel;
 
@@ -88,7 +90,7 @@ pub(super) static VERSIONS: [VersionDb; 41] = [
     v(901, [6,30,56,82,0,0,0], [(69,43,9),(150,120,5),(42,14,2),(50,22,17)]),
     v(991, [6,30,58,86,0,0,0], [(70,44,3),(141,113,3),(39,13,9),(47,21,17)]),
     v(1085, [6,34,62,90,0,0,0], [(67,41,3),(135,107,3),(43,15,15),(54,24,15)]),
-    v(1156, [6,28,50,72,92,0,0], [(68,42,17),(144,116,4),(46,16,19),(50,22,17)]),
+    v(1156, [6,28,50,72,94,0,0], [(68,42,17),(144,116,4),(46,16,19),(50,22,17)]),
     v(1258, [6,26,50,74,98,0,0], [(74,46,17),(139,111,2),(37,13,34),(54,24,7)]),
     v(1364, [6,30,54,78,102,0,0], [(75,47,4),(151,121,4),(45,15,16),(54,24,11)]),
     v(1474, [6,28,54,80,106,0,0], [(73,45,6),(147,117,6),(46,16,30),(54,24,11)]),
@@ -112,7 +114,7 @@ pub(super) static VERSIONS: [VersionDb; 41] = [
 
 /// The rows, and columns, of the alignment pattern centers of `version`:
 /// none in a version 1, nor for a number that is no version.
-#[cfg(feature = "engine-rqrr")]
+#[cfg(feature = "engine-qr-grid")]
 pub(crate) fn alignment_centers(version: usize) -> &'static [usize] {
     VERSIONS.get(version).map_or(&[], |db| {
         let held = db.apat.iter().take_while(|&&center| center != 0).count();
@@ -135,6 +137,28 @@ mod tests {
     #![allow(clippy::needless_range_loop)]
 
     use super::*;
+
+    #[cfg(feature = "engine-qr-grid")]
+    #[test]
+    fn alignment_centers_follow_the_rule_of_the_standard() {
+        // ISO/IEC 18004 annex E: from module 6 to the seventh from the far
+        // side, one more center every seven versions, one even step between
+        // all but the first two
+        assert_eq!(alignment_centers(1).len(), 0);
+        for version in 2..=40 {
+            let centers = alignment_centers(version);
+            assert_eq!(centers.len(), version / 7 + 2, "version {version}");
+            assert_eq!(centers[0], 6, "version {version}");
+            let far = centers[centers.len() - 1];
+            assert_eq!(far, 4 * version + 10, "version {version}");
+            let step = far - centers[centers.len() - 2];
+            assert_eq!(step % 2, 0, "version {version}");
+            for pair in centers[1..].windows(2) {
+                assert_eq!(pair[1] - pair[0], step, "version {version}");
+            }
+            assert!(centers[1] - 6 <= step + 2, "version {version}");
+        }
+    }
 
     #[test]
     fn version_table_totals_are_consistent() {

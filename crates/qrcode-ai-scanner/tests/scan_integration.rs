@@ -67,7 +67,7 @@ fn generated_url_qr_end_to_end() {
         }
     );
     assert_ne!(d.engines.len(), 0);
-    // rqrr supplies geometry on clean codes — corners + version + modules.
+    // qr_grid supplies geometry on clean codes — corners + version + modules.
     assert!(d.corners.is_some());
     let version = d.meta.version.expect("version measured");
     assert_eq!(d.meta.modules, Some(version * 4 + 17));
@@ -197,7 +197,7 @@ fn clean_qr_scores_high_with_full_breakdown() {
     for axis in &score.axes {
         assert_eq!(axis.total, 5, "Full depth = 5 cells: {axis:?}");
     }
-    let structural = score.structural.expect("geometry came from rqrr");
+    let structural = score.structural.expect("geometry came from qr_grid");
     for integrity in structural.finder_integrity {
         assert!(integrity > 0.85, "intact finders: {structural:?}");
     }
@@ -296,7 +296,7 @@ fn uec_margin_ships_in_the_report() {
         .scan(ImageInput::encoded(&bytes))
         .unwrap();
     let score = report.score.expect("Full profile scores");
-    let uec = score.uec.expect("rqrr stream → synthetic UEC");
+    let uec = score.uec.expect("qr_grid stream → synthetic UEC");
     assert_eq!(uec.margin, 1.0, "pristine generated code: {uec:?}");
     assert_eq!(uec.worst_block_errors, 0);
 }
@@ -327,7 +327,7 @@ fn corners_are_in_original_image_coordinates_even_when_decoded_downscaled() {
 
     let report = Scanner::default().scan(ImageInput::encoded(&png)).unwrap();
     assert_eq!(report.detections.len(), 1, "trace: {:?}", report.trace);
-    let corners = report.detections[0].corners.expect("rqrr corners");
+    let corners = report.detections[0].corners.expect("qr_grid corners");
     let (qr_w, qr_h) = (small.width() as f32, small.height() as f32);
     for p in corners {
         assert!(
@@ -521,7 +521,7 @@ fn iso15415_grade_card_on_a_clean_symbol() {
     let score = report.score.expect("Full profile scores");
     let iso = score
         .iso15415
-        .expect("rqrr geometry present on clean codes");
+        .expect("qr_grid geometry present on clean codes");
 
     // pristine black/white render: contrast + modulation + ANU are A-grade
     assert_eq!(
@@ -582,7 +582,7 @@ fn inverted_symbol_structural_checks_read_true_polarity() {
         .unwrap();
 
     // skip S1/S2 (rxing AlsoInverted would win there with no geometry):
-    // force the S3 path where rqrr decodes on the INVERT attempt and
+    // force the S3 path where qr_grid decodes on the INVERT attempt and
     // becomes the geometry source.
     let mut config = qrcode_barcode_scanner::ScanConfig::full();
     config.budget_ms = None;
@@ -597,7 +597,7 @@ fn inverted_symbol_structural_checks_read_true_polarity() {
     let d = &report.detections[0];
     assert_eq!(d.content.text, "inverted pin");
     assert_eq!(d.meta.inverted, Some(true), "measured polarity");
-    assert!(d.corners.is_some(), "rqrr geometry present");
+    assert!(d.corners.is_some(), "qr_grid geometry present");
 
     let score = report.score.as_ref().expect("Full depth scores");
     let structural = score.structural.expect("geometry → structural checks");
@@ -773,7 +773,7 @@ fn micro_qr_decodes_with_its_own_label() {
     let d = &report.detections[0];
     assert_eq!(d.symbology, qrcode_barcode_scanner::Symbology::MicroQrCode);
     assert_eq!(d.content.text, "HELLO42");
-    // rqrr is QR-model-2-only: micro decodes via rxing, no geometry
+    // qr_grid is QR-model-2-only: micro decodes via rxing, no geometry
     assert_eq!(d.corners, None);
 }
 
@@ -887,7 +887,8 @@ fn skip_axes_config_reaches_the_report_and_the_hints() {
     assert!(report.score.is_none(), "all-skipped scores nothing");
 }
 
-// ---- quiet-ring phase sensitivity (characterized 2026-07-17) ----
+// ---- quiet-ring phase sensitivity (characterized 2026-07-17, closed on its
+// pair 2026-12-25) ----
 
 /// The composite is NOT invariant to the quiet ring around a symbol:
 /// the perspective cells warp the WHOLE frame, so the ring size changes
@@ -895,22 +896,18 @@ fn skip_axes_config_reaches_the_report_and_the_hints() {
 /// symbol living near the resolution knee can flip perspective cells
 /// with a ±4px ring change while decoding identically everywhere.
 ///
-/// The committed pair proves it: identical symbol pixels (35px modules,
+/// The committed pair showed it: identical symbol pixels (35px modules,
 /// dark-gradient ink), bare 1015px frame vs +4px white ring. The bare
-/// frame keeps perspective 5/5, the ringed one 2/5 (knee 26°) — 12
-/// composite points of axis weight (20 × 3/5). The published values read
-/// 85 vs 70 because each frame's RS margin also caps the composite (the two
-/// samplings correct 5 and 6 errors of 16), so the sentinel reads the
-/// perspective axis itself, not the capped composite. Pure-black
-/// 6px/module symbols sit far from the knee and do not move.
+/// frame kept perspective 5/5, the ringed one 2/5 (knee 26°), for 12
+/// composite points of axis weight (20 × 3/5). The scanner's own reader now
+/// reads the cells of the ringed frame that no reader read, and both keep
+/// 5/5.
 ///
-/// This test is the finding's sentinel, not a floor: it asserts the
-/// sensitivity EXISTS (≥ 2 perspective cells, i.e. ≥ 8 composite points of
-/// axis weight) and decode never flips. If a future score-contract change
-/// stabilizes the perspective sampling and this fails, retire it
-/// deliberately and note the band is closed.
+/// The band is closed on this pair, not everywhere: another symbol near the
+/// knee can still move with its frame. The test holds the pair: every
+/// perspective cell reads on both frames, and decode never flips.
 #[test]
-fn quiet_ring_shifts_perspective_cells_near_the_knee() {
+fn a_quiet_ring_moves_no_perspective_cell_of_the_measured_pair() {
     let expected = "https://qrcode-ai.com";
     let mut perspective = Vec::new();
     for name in ["quiet-ring-phase-1015.png", "quiet-ring-phase-1023.png"] {
@@ -926,13 +923,7 @@ fn quiet_ring_shifts_perspective_cells_near_the_knee() {
             .iter()
             .find(|a| a.axis == qrcode_barcode_scanner::StressAxis::Perspective)
             .expect("the perspective axis runs");
-        perspective.push(axis.passed);
+        perspective.push((axis.passed, axis.total));
     }
-    let shift = perspective[0].abs_diff(perspective[1]);
-    assert!(
-        shift >= 2,
-        "the quiet-ring sensitivity is characterized at >= 2 perspective cells \
-         (>= 8 composite points; measured 3 on 2026-07-17); got {perspective:?} \
-         — if a score-contract change closed the band, retire this sentinel deliberately"
-    );
+    assert_eq!(perspective, [(5, 5), (5, 5)]);
 }

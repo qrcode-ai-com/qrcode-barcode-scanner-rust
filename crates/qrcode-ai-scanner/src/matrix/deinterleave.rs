@@ -19,12 +19,11 @@ pub(crate) struct Block {
 /// one codeword per block that still has a `j`-th data codeword (small
 /// blocks exhaust first), then EC rounds cover every block uniformly.
 ///
-/// NOTE — deliberately NOT a mirror of rqrr `codestream_ecc`: for the extra
-/// data round of large blocks quirc/rqrr read `j*bc+i`, which lands past
-/// the data segment (EC bytes) instead of the round-15 positions; RS
-/// correction silently absorbs the slip (t=+1 per large block), which is
-/// invisible to decoding but poisons an error-count margin. Pinned by the
-/// pristine matrix test: mixed-block cells (e.g. v5-Q) read t=0 here.
+/// The last data codeword of a large block stands right after the rounds all
+/// the blocks share. rqrr reads it there since 0.11; the versions before,
+/// like quirc, read an EC byte in its place, which RS correction hid at the
+/// cost of one error a large block. Pinned by the pristine matrix test: the
+/// cells of mixed blocks (e.g. v5-Q) read t=0 here.
 pub(crate) fn deinterleave(codewords: &[u8], version: usize, ec_index: usize) -> Vec<Block> {
     debug_assert!(
         (1..=40).contains(&version),

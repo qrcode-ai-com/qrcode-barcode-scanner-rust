@@ -508,7 +508,7 @@ const SCENE_BUILDERS = {
       ]) });
     }
   },
-  // One QR alternating between an rqrr quad and rxing finder centres (partial).
+  // One QR alternating between a qr_grid quad and rxing finder centres (partial).
   R14(b) {
     const Q = makeCode('qr_code', 'R14-QR');
     let quad = false, left = 0;
@@ -520,7 +520,7 @@ const SCENE_BUILDERS = {
       left--;
       const cx = 400 + (36 * k) / 10;
       b.frame({ at: tick(k), copies: [quad
-        ? { copy: 'Q', code: Q, kind: 'quad', points: square(cx, 360), reader: 'rqrr' }
+        ? { copy: 'Q', code: Q, kind: 'quad', points: square(cx, 360), reader: 'qr_grid' }
         : { copy: 'Q', code: Q, kind: 'partial', points: finderCentres(cx, 360),
           reader: 'rxing' }] });
     }

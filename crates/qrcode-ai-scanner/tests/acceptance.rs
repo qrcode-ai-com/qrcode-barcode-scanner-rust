@@ -706,7 +706,7 @@ fn found(report: &ScanReport) -> Vec<u32> {
 
 #[test]
 fn a_upce_read_on_one_line_of_a_qr_code_is_not_published_beside_it() {
-    // square finders with a grey ring in their centre: rqrr reads the QR
+    // square finders with a grey ring in their centre: qr_grid reads the QR
     // Code at the pyramid and rxing does not, so rxing's pass holds no QR
     // Code to tell it the digits are that symbol's texture. The report used
     // to hold the QR Code and the UPC-E
@@ -1052,7 +1052,7 @@ fn an_ean_read_on_one_line_of_a_qr_code_does_not_hide_it() {
 
 #[test]
 fn an_ean_read_on_one_line_of_a_qr_code_is_not_published_beside_it() {
-    // square finders with a grey centre: rqrr reads the QR Code at the
+    // square finders with a grey centre: qr_grid reads the QR Code at the
     // pyramid and rxing does not, and rxing reads the same digits out of
     // the hearts. The report used to hold both
     for payload in ["https://example.com/165", "https://example.com/355"] {

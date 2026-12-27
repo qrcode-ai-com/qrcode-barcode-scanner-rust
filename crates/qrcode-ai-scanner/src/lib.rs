@@ -52,9 +52,9 @@
 //! - **Engine-isolated**: third-party decoder panics are caught at the engine
 //!   boundary and recorded in the trace; the ladder continues.
 
-#[cfg(not(any(feature = "engine-rxing", feature = "engine-rqrr")))]
+#[cfg(not(any(feature = "engine-rxing", feature = "engine-qr-grid")))]
 compile_error!(
-    "qrcode-barcode-scanner requires at least one engine feature: `engine-rxing` or `engine-rqrr`"
+    "qrcode-barcode-scanner requires at least one engine feature: `engine-rxing` or `engine-qr-grid`"
 );
 
 mod alpha;
@@ -138,6 +138,14 @@ pub mod fuzzing {
     /// parity count, and erasure set — must never panic (`None` on garbage).
     pub fn correct_block(block: &mut [u8], npar: usize, erasures: &[usize]) {
         let _ = crate::rescue::fuzz_api::correct_block(block, npar, erasures);
+    }
+
+    /// Drive the search for QR Code grids over a black and white plane of
+    /// `width` pixels a row, then the reading of each grid it finds, both
+    /// ways round. It must never panic. That the count of the search passes
+    /// its bound by one grid at most is checked on the way.
+    pub fn read_qr_grids(width: usize, black: &[bool]) {
+        crate::engine::fuzz_api::read_qr_grids(width, black);
     }
 }
 
@@ -246,8 +254,9 @@ impl Scanner {
     }
 
     /// Scan with a cooperative cancellation token (checked between decode
-    /// attempts, and between the regions of the image one attempt reads: one
-    /// reading is not interruptible).
+    /// attempts, between the regions of the image one attempt reads, and
+    /// within its search for QR Code grids: one reading is not
+    /// interruptible).
     ///
     /// # Errors
     /// Same contract as [`Scanner::scan`], plus `QRS-005` once `cancel` fires.
@@ -277,9 +286,9 @@ impl Scanner {
         let mut planes = normalized.planes;
         let mut alpha_context = normalized.alpha;
         // ONE wall-clock budget for the whole scan — decode ladder AND
-        // scoring share it (attempt/cell-granular, and region-granular in an
-        // rxing pass: one reading is not interruptible, which is why engine
-        // inputs are size-capped).
+        // scoring share it (attempt/cell-granular, region-granular in an
+        // rxing pass, and asked within the search for grids: one reading is
+        // not interruptible, which is why engine inputs are size-capped).
         let deadline = deadline_after(self.config.budget_ms)?;
         let mut outcome = ladder::run(&planes, &self.config, cancel, deadline)?;
         // Alpha `auto` retry: a zero-detection scan re-flattens over the
@@ -1111,7 +1120,7 @@ mod tests {
         // the walk reads the symbol with no injected fault; the judgment's
         // cells and the envelope's probes decode it alone, and each of their
         // rxing passes panics — caught and tallied at the engine boundary.
-        // The cells are judged as before (rqrr still reads them): only the
+        // The cells are judged as before (qr_grid still reads them): only the
         // count is new
         let (rgba, side) = transparent_symbol();
         let mut config = super::ScanConfig::full();

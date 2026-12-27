@@ -1,4 +1,4 @@
-# 07 · The decode pipeline v6 (normative behavior)
+# 07 · The decode pipeline v7 (normative behavior)
 
 ```
 ImageInput (Encoded | Opened | Rgba8 | Luma8)
@@ -44,7 +44,7 @@ Normative properties:
    resolution, within the ordinary budget and cancellation checks. Narrow
    barcode bars and small matrix modules lost during downscaling must not be
    suppressed by that QR success. This pass excludes all three QR formats and
-   does not rerun rqrr; it covers the retained linear and other matrix families.
+   does not rerun `qr_grid`; it covers the retained linear and other matrix families.
    A pyramid that reads only other symbologies gets no such pass, unless
    the retail option is on (02-profiles.md § Retail transmit mode) and one
    of its reads is a GS1 2D symbol: a Data Matrix whose payload is `gs1` or
@@ -94,9 +94,8 @@ Normative properties:
    among the reads collected so far (refused and withheld reads excluded)
    there is a QR Code read and every QR Code read only signals an ECI it
    could not locate: then the later enabled stages run, within the budget,
-   so that a stage can parse the symbol and locate its declarations. A QR
-   Code read that a grid the scanner re-derived contains, with a matching
-   account, counts as located. Reads of other symbologies (Micro QR, rMQR
+   so that a stage can parse the symbol and locate its declarations. Reads
+   of other symbologies (Micro QR, rMQR
    and retail barcodes included) neither stop nor prolong the walk. A stage
    whose reads the acceptance holds (§ Acceptance) does not end the walk
    either; held reads do not count for S5's trigger. S5 runs only when S1–S4
@@ -116,8 +115,10 @@ Normative properties:
 3. **Budget + cancel checked between attempts**, and between the regions
    the general engine reads inside one: a cancelled scan reads no other, and
    one past its deadline no other once the attempt has read a fixed number of
-   pixels (02-profiles.md § Budget semantics) — one reading is not
-   interruptible; inputs are size-capped instead.
+   pixels, or one second later (02-profiles.md § Budget semantics) — one
+   reading is not interruptible; inputs are size-capped instead. The search
+   for QR Code grids and their reading stop at a cancellation and, past the
+   deadline, at counts of their own.
 4. **Engines are panic-isolated, and each reader inside one** — a panic of
    a third-party decoder increments `trace.engine_panics` and loses what
    that reader was reading in that image, or that region of it: the other
@@ -140,31 +141,22 @@ Normative properties:
    symbol it read (internal).
 
    **Parsing what an engine read.** The scanner error-corrects and parses
-   streams itself, with its own parser (01-report § Content), from five
+   streams itself, with its own parser (01-report § Content), from four
    sources:
-   - the grid `rqrr` decoded, as sampled and, when that does not
-     error-correct, transposed (the orientation `rqrr`'s mirrored retry
-     decodes). A parse whose bytes equal `rqrr`'s — or differ only where
-     `rqrr` writes the Kanji values 5949–5951 as DF FD–DF FF — decides the
-     read's bytes, declarations, FNC1 position and segments, and the
-     published stream and geometry come from that orientation. When the
-     sampled grid parses malformed or with other bytes, the transposed grid
-     is checked too: when exactly one orientation error-corrects, its parse
-     decides (a malformed one refuses the read); when both error-correct to
-     the same result, that result stands; when both error-correct with
-     different results, nothing is decided (the read keeps `rqrr`'s bytes
-     with its declarations unobserved, and is never refused for it); when
-     neither error-corrects, nothing is decided either, and the read counts
-     as a negative correction margin (§ Acceptance);
-   - grids `rqrr` detected but did not decode (FNC1, Hanzi,
-     structured-append and damaged symbols), as sampled or else transposed
-     (a grid that parses malformed one way while the other way
-     error-corrects to another result decides nothing), re-derived in each
-     attempt while a QR Code read the scanner has not parsed is present (at
-     most four per attempt), and once more over all collected grids at the
-     end of the walk. Such a parse contributes declarations, FNC1 position,
-     segments and geometry to the reads of the same bytes it contains, and
-     no engine;
+   - the grids of QR Codes, which the scanner finds, samples and reads
+     itself. This reader is `qr_grid` in a report; up to pipeline 6 it was
+     `rqrr`, the name of the library that read the same grids. Every grid
+     is read in every attempt, in score cells and probes too, as sampled and, when that does
+     not error-correct, transposed (a mirrored symbol). The orientation
+     that error-corrects is the read: its bytes, declarations, FNC1
+     position and segments, FNC1, Hanzi and structured-append symbols
+     included, and the published stream and geometry come from it. When it
+     parses malformed, the grid is refused (below). When the sampled grid
+     parses malformed, the transposed grid is checked too: if it
+     error-corrects to another result, nothing is decided. A grid where
+     nothing is decided, or that neither orientation error-corrects, is no
+     read and no refusal: it is an input of S5, as sampled, when its format
+     information decodes there;
    - the codewords of `rxing`'s ZXing-lineage reader, which runs only when
      its zxing-cpp-port reader finds nothing, accepted only when the
      byte-mode segments equal the reader's own;
@@ -177,8 +169,8 @@ Normative properties:
    `rxing` decodes them); an empty text — `rxing`'s rendering of a segment
    its decoder rejects, such as a Kanji pair 5949–5951 — says nothing of
    the bytes. A `]Q1` read whose bytes mix ASCII with such a pair keeps a
-   partial ASCII text and is refused; `rqrr`'s read still publishes that
-   content. A DataBar (RSS-14) read is its GTIN-14: fourteen ASCII digits,
+   partial ASCII text and is refused; the read of its grid still publishes
+   that content. A DataBar (RSS-14) read is its GTIN-14: fourteen ASCII digits,
    or fifteen whose first is the `1` rxing 0.9.4 wrote for a set linkage
    flag (ISO/IEC 24724), read as the thirteen data digits that follow and
    the GTIN check digit computed from them (rxing's last digit was its
@@ -191,27 +183,25 @@ Normative properties:
    codewords) on every source except S5 rescue, which keeps the Annex B
    reserve (and, in a block it corrects with erasures, two more parity
    codewords — § S5) because no engine decoded that stream. In each
-   attempt: the engines run (`rxing`, then `rqrr`); detected grids are
-   re-derived; the refusals they prove are recorded; the re-read runs for
-   the reads no parse of the attempt carries and no recorded refusal
-   withholds, and records its own refusals; the reads are collected.
+   attempt: the engines run (`qr_grid`, then `rxing`); the refusals of the
+   grids are recorded; the re-read runs for the reads no parse of the
+   attempt carries and no recorded refusal withholds, and records its own
+   refusals; the reads are collected.
 
    **ECI evidence.** *located*: a parse above found the designators.
    *no-ECI*: a parse found no designator; modifier `]Q0`/`]Q1`/`]Q3`/`]Q5`;
    or no ECI mode (Micro QR). *signalled*: `]Q2`/`]Q4`/`]Q6` and no stream
    of the symbol verified (every rMQR read that signals ECI). *unobserved*:
-   non-QR symbologies; a QR read whose identifier does not parse; an `rqrr`
-   read whose grid decided nothing and that the re-read could not verify.
+   non-QR symbologies; a QR read whose identifier does not parse.
 
    **The re-read.** It runs for a QR Code read of `rxing`'s zxing-cpp-port
    reader (Micro QR and rMQR excluded) whose modifier is `]Q2`–`]Q6`, or
-   `]Q0`/`]Q1` with a payload that is not valid UTF-8, and for an `rqrr`
-   read whose grid decided nothing — unless a read the scanner parsed, or a
-   grid it re-derived, in the same attempt carries the same content (same
-   bytes, a matching account) where the read lies (the read lies inside
-   it), or a recorded refusal withholds the read (below). At most 16
-   re-reads per scan, those of a small copy's reads (property 9) apart: they
-   have what their walk left of the 16 and take nothing from the next walk.
+   `]Q0`/`]Q1` with a payload that is not valid UTF-8 — unless a read the
+   scanner parsed in the same attempt carries the same content (same bytes,
+   a matching account) where the read lies (the read lies inside it), or a
+   recorded refusal withholds the read (below). At most 16 re-reads per
+   scan, those of a small copy's reads (property 9) apart: they have what
+   their walk left of the 16 and take nothing from the next walk.
 
    It also runs, for its correction margin only, for a QR Code port read
    at EC level L or M that no other read of its content measured with a
@@ -222,8 +212,8 @@ Normative properties:
    changes nothing else of the read; a re-read that locates a read records
    the margin of the word it read.
    - The scanner samples the attempt image at the four outer symbol
-     corners the engine reports. Candidates are versions 1–40 (`rqrr`: its
-     measured version) in both orientations, through three sampler passes
+     corners the engine reports. Candidates are versions 1–40 in both
+     orientations, through three sampler passes
      (the engine's binarized image in the polarity it read, the other
      polarity, luma with a local threshold); a version whose module pitch
      would be below one pixel is skipped.
@@ -240,27 +230,23 @@ Normative properties:
      run by score cells or probes, and keeps its geometry internal. A
      re-read that cannot verify leaves the engine's evidence.
 
-   **Refusal.** A read whose own grid the scanner error-corrects and parses
-   as malformed is refused (01-report § Refused streams); that refusal is
-   final. The re-read refuses an `rxing` read when its parse is malformed
-   and a parse with that decoder's tolerances (designators up to 2097151,
-   FNC1 in both positions) reproduces the payload exactly. A refusal, and a
-   detected grid whose re-derivation parses malformed, names what a
+   **Refusal.** A grid the scanner error-corrects and parses as malformed is
+   refused (01-report § Refused streams); that refusal is final. The
+   re-read refuses an `rxing` read when its parse is malformed and a parse
+   with that decoder's tolerances (designators up to 2097151, FNC1 in both
+   positions) reproduces the payload exactly. A refusal names what a
    tolerant decoder reports for that stream — payload bytes, whether it
-   signals an ECI, FNC1 position — and, for `rqrr`, the bytes `rqrr`
-   decoded, and where the refused symbol is (its grid's corner points, or
-   the refused read's). Every QR Code read of the scan that the scanner did
+   signals an ECI, FNC1 position — and where the refused symbol is (its
+   grid's corner points, or the refused read's); a stream no tolerant
+   decoder reads has no name, and withholds nothing. Every QR Code read of the scan that the scanner did
    not parse, whose account matches such a name and that lies inside the
    refused symbol — the centre of its corner points inside the box of the
    refused symbol's, wherever the read was made; a read or a refusal
    without corner points never fails this test — is withheld,
    retroactively and for the rest of the scan, unless a read the scanner
-   parsed, or a grid it re-derived, carries a matching account; `rqrr`'s
-   bytes withhold only `rqrr`'s part of a read. A refused stream is one
-   record per pair of names (a stream `rqrr` decoded carries both; the
-   re-read and a re-derived grid name the tolerant reading only), whatever
-   the attempt or place it was refused in: the record keeps the distinct
-   places — a place whose centre lies inside a recorded one is the same
+   parsed carries a matching account. A refused stream is one record per
+   name, whatever the attempt or place it was refused in: the record keeps
+   the distinct places — a place whose centre lies inside a recorded one is the same
    symbol — at most 8; past that it withholds wherever its names match. A
    walk keeps 16 records that withhold for the whole scan, then 16 more
    that each withhold the reads collected up to the latest attempt that
@@ -283,9 +269,8 @@ Normative properties:
    keeps the footprints its reads measured — its 128 earliest distinct
    ones by rank (01-report § Occurrences) — apart from its places.
 
-   After the ladder completes, withheld reads are dropped; a re-derived
-   grid joins as a read only when it contains an engine read of the same
-   bytes with a matching account. Reads are grouped by (symbology, `raw`).
+   After the ladder completes, withheld reads are dropped. Reads are
+   grouped by (symbology, `raw`).
    A read *lies inside* a detection when the centre of its corner points
    lies inside the box of the detection's corner points (those of the
    earliest read that formed it); reads or detections without corners
@@ -305,11 +290,9 @@ Normative properties:
       identity, unless a detection with that identity already exists — then
       they join nothing.
 
-   A detection no engine read belongs to is not published. The result
-   depends on the set of reads, not their order. Geometry comes from the
-   detection's earliest read that carries it; engines are the union of its
-   reads (a re-derived grid adds none, so `rescue` means the S5 stage
-   only); its Kanji/Hanzi segments are the one distinct non-empty
+   The result depends on the set of reads, not their order. Geometry comes
+   from the detection's earliest read that carries it; engines are the
+   union of its reads (`rescue` means the S5 stage only); its Kanji/Hanzi segments are the one distinct non-empty
    observation of its parsed reads (several distinct ones conflict,
    01-report rule 1d; none parsed → not observed). Each detection's content
    is interpreted once: located → `eci` entries; signalled → `eci: []`;
@@ -348,7 +331,7 @@ Normative properties:
      black, grey and white planes and crops from 1×1 to 2048×2048, the
      largest side the engines are given, none reading and none panicking.
    - *A pass that reads no QR-family symbol runs only where something else
-     can be read.* An attempt runs `rqrr` first. When every pixel of the
+     can be read.* An attempt runs `qr_grid` first. When every pixel of the
      attempt image outside the QR-family symbols known in it has one value,
      the attempt leaves out the parts of its `rxing` pass that read no
      QR-family symbology: the whole pass when its stage reads none (the
@@ -364,9 +347,9 @@ Normative properties:
      leave out.
 
    The symbols known are those the walk admitted before the attempt (the
-   regions property 2 masks) and the grids `rqrr` measured in it: decoded,
+   regions property 2 masks) and the grids `qr_grid` measured in it: read,
    refused, or located with format information that reads. Each is grown
-   outward by one of its modules: a grid `rqrr` measured, from its outer
+   outward by one of its modules: a grid `qr_grid` measured, from its outer
    corners by their mean side over its 17 + 4 × version modules; a region
    no reader measured a grid of (`rxing` states no version), from its
    corners by their mean side over 177, the most modules along a side of
@@ -440,31 +423,28 @@ Normative properties:
 
 Every read the walk collects is weighed over the whole walk before it may
 settle a stage, stop S5 or be published. A held read stays in the walk: it
-protects reads it agrees with and keeps re-derivation running.
+protects reads it agrees with.
 
 1. **Correction margin.** A read's margin is that of its own received
-   word, when the scanner error-corrected that word itself (the `rqrr`
+   word, when the scanner error-corrected that word itself (the `qr_grid`
    grid, the re-read, S5): the least, over its blocks, of
    ⌊(npar − p − f)/2⌋ − e, with p from ISO/IEC 18004 Table 9, f erasures
-   and e errors. An `rqrr` read whose grid neither orientation
-   error-corrects has a known margin too, a negative one, at any version
-   and EC level: the scanner's bounded decoder refuses the word `rqrr`
-   took (`rqrr`'s correction has no degree bound). A content — the reads
+   and e errors. A content — the reads
    of its symbology whose accounts agree — is refused when at least one of
    its reads has a known margin and every known margin is negative; its
    reads of unknown margin share the refusal. One read with a margin of
    zero or more admits the content. Only QR Code (Model 2) reads ever have
    a known margin, so this rule never refuses a content without one: every
-   Micro QR, rMQR and non-QR content, and a QR Code content with neither a
-   measured word nor an unverified `rqrr` grid. Errors alone reach a
+   Micro QR, rMQR and non-QR content, and a QR Code content without a
+   measured word. Errors alone reach a
    negative margin only on v1-L (more than 2 errors), v1-M and v2-L (more
    than 4). A margin of zero or more does not prove the correction right:
    a word miscorrected within the reserve is admitted (when the score
    measures that stream, a block whose errors spent all its parity
    codewords raises `low_correction_margin`, 06-hints.md — which on
    version 1, v2-L and v3-L no errors-only correction within the reserve
-   does, 04-score.md § Synthetic UEC). The grid of an `rqrr` read with a
-   negative margin is offered to S5 like an undecoded grid.
+   does, 04-score.md § Synthetic UEC). The grid of a `qr_grid` read with a
+   negative margin is offered to S5 like a grid that was not read.
 2. **Independent confirmation.** A read of UPC-E, DataBar, DataBar
    Limited, DataBar Expanded, or PDF417 at error-correction level 0, 1 or
    none waits until a read of the same symbology and bytes was made on a
@@ -661,8 +641,8 @@ protects reads it agrees with and keeps re-derivation running.
 ## S5 — the erasure rescue (what `engines: ["rescue"]` means)
 
 Trigger: S1–S4 published no detection (refused, withheld and held reads do
-not count), but rqrr READ a grid + its format info on at least one attempt
-(`get_raw_data` ok, `decode_to` err). Up to 4 candidates are kept, in the
+not count), but the scanner found a grid + its format info on at least one attempt
+and read nothing from it. Up to 4 candidates are kept, in the
 order they were found: a candidate with the version, EC level, mask,
 polarity and orientation of a kept one is a duplicate only at the same
 place (the centre of either grid inside the other's box) — an
@@ -704,13 +684,13 @@ that decode normally.
 
 ## Engine roles
 
-| | rxing (zxing-cpp port; ZXing-lineage reader only when the port finds nothing) | rqrr (quirc lineage) | rescue (ours) |
+| | rxing (zxing-cpp port; ZXing-lineage reader only when the port finds nothing) | qr_grid (ours; its search derives from quirc) | rescue (ours) |
 |---|---|---|---|
-| Robustness decode | ✓ (TryHarder + AlsoInverted) | ✓ (retries the mirrored grid) | S5 beyond-t recovery (Hanzi and structured-append streams are not rescued) |
-| Geometry (corners) | — (points used internally) | ✓ (also grids it detected but could not decode, re-derived by the scanner) | from the candidate |
-| version/ec/mask | ec only (version and mask stated by the scanner's sampling of the image when a score is computed — 04-score.md § The correction margin) | ✓ (the orientation that decoded) | ✓ |
+| Robustness decode | ✓ (TryHarder + AlsoInverted) | ✓ (upright and mirrored grids) | S5 beyond-t recovery (Hanzi and structured-append streams are not rescued) |
+| Geometry (corners) | — (points used internally) | ✓ | from the candidate |
+| version/ec/mask | ec only (version and mask stated by the scanner's sampling of the image when a score is computed — 04-score.md § The correction margin) | ✓ (the orientation that verified) | ✓ |
 | Raw bitstream | — (the scanner's own sampling can supply the UEC stream, same section) | ✓ (verified orientation; feeds UEC + rescue) | consumes |
-| Payload bytes (`raw`) | original: port payload · fallback-reader codewords re-parsed | original: the scanner's parse of rqrr's grid; rqrr's bytes only when it decides nothing | original |
-| ECI designators | located by the re-read or a re-derived rqrr grid; fallback reader parsed; else presence only (`]Q2`/`]Q4`/`]Q6`) | parsed from its grid | parsed |
-| Kanji / Hanzi segments | observed by the re-read or fallback reader; else the port's reading may confirm a double-byte reading (rule 1e) | Kanji parsed · Hanzi ✗ (grid re-derived instead) | parsed |
-| FNC1 symbols | ✓ (`]Q3`/`]Q4` first · `]Q5`/`]Q6` second) | ✗ (rejects mode 0x5/0x9; grid re-derived instead) | ✓ |
+| Payload bytes (`raw`) | original: port payload · fallback-reader codewords re-parsed | original | original |
+| ECI designators | located by the re-read; fallback reader parsed; else presence only (`]Q2`/`]Q4`/`]Q6`) | parsed from its grid | parsed |
+| Kanji / Hanzi segments | observed by the re-read or fallback reader; else the port's reading may confirm a double-byte reading (rule 1e) | parsed | parsed |
+| FNC1 symbols | ✓ (`]Q3`/`]Q4` first · `]Q5`/`]Q6` second) | ✓ | ✓ |

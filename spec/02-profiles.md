@@ -51,10 +51,14 @@ a large one needs `fast` or `full`.
   engine reads an attempt's image, then the regions beside each code it
   found, and is asked before each: it stops once the scan is cancelled
   and, past the deadline, once it has read 16,777,216 pixels, four
-  pictures of 2,048 by 2,048. The attempt keeps the codes read until then.
-  One reading of a region is not interruptible (which is why engine inputs
-  are size-capped — see Limits), nor is the search for QR Code grids
-  (bounded, below).
+  pictures of 2,048 by 2,048. One second past the deadline it reads nothing
+  more, whatever it has read, and it is then asked before each of its
+  readers as well. The attempt keeps the codes read until then.
+  What one reader does in a region is not interruptible (which is why engine
+  inputs are size-capped — see Limits). The search for QR Code grids is
+  asked as well: it stops once the scan is cancelled and, past the deadline,
+  once it has looked at 33,554,432 pixels, eight for each of the same
+  picture. The grids found are then read, for as many again.
 - Override per call: Rust `ScanProfile::Custom(config)` ·
   CLI `--budget-ms` · Node `budgetMs` ·
   WASM `budget_ms` (positional arg #5 of `scan_image`, #5 of `scan_frame`) ·
@@ -74,7 +78,8 @@ a large one needs `fast` or `full`.
   read so far only signals an ECI it could not locate — 07-pipeline.md
   property 2), the opposite-background walk, a rescue candidate, a score
   calibration step or stress cell, a knee bisection, an envelope probe, a
-  region of an attempt's image past what is read whatever the time (above).
+  region, a reader or a QR Code grid of an attempt's image past what is read
+  whatever the time (above).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
   - `false` = **FINAL**: the report equals the unbounded report for the
@@ -90,18 +95,21 @@ a large one needs `fast` or `full`.
   (§ Cancellation), never an absent judgment. Every attempt, cell and
   probe checks cancellation before the deadline.
 - The scanner's bounded checks have no budget and never make a report
-  partial (they never set `trace.budget_exhausted`): re-deriving the grids
-  `rqrr` decoded (at most 2 orientations each) or detected without
-  decoding (at most 4 per attempt, and once more at the end of the walk),
-  the re-read (at most 16 per scan, those of a small copy's reads apart, the
+  partial (they never set `trace.budget_exhausted`): the correction of a
+  QR Code grid (at most 2 orientations), the
+  re-read (at most 16 per scan, those of a small copy's reads apart, the
   margin re-read among them: versions 1 and 2 only, at most 12 format
   probes) — 07-pipeline.md property 6 —
-  the search of an attempt's image for QR Code grids (at most 256 pixels
+  the count of the search for QR Code grids (whatever the time, at most 288
+  pixels
   looked at for each pixel of the image while three finder patterns are
-  tried together, counted and not timed, so the same image gives the same
-  grids on every machine; past it the grids found so far are kept and the
-  other engine reads the same image: a sheet of 361 codes takes 174, a page
-  covered with patterns that belong to no code reaches it; beside one
+  tried together, where each grid they give also counts for its settling
+  and its reading, both ways round; counted and not timed, so the same
+  image gives an unbounded scan the same grids on every machine; past it the
+  grids found so
+  far are kept and the other engine reads the same image: a sheet of 361
+  codes with eight modules between them takes 104, a page covered with
+  patterns, of codes or of none, reaches it; beside one
   pattern the 65,536 most even pairs of others are kept and tried, where a
   sheet of 361 codes has 11,254 at most, which bounds the memory of the
   search as well), the confirmation
@@ -119,10 +127,8 @@ a large one needs `fast` or `full`.
   § Acceptance rule 3), and the small copy that a walk
   without a matrix code reads last (at most 262,144 pixels, the regions
   beside a code included, counted and not timed, 07-pipeline.md property 9).
-  The end-of-walk pass may run after the deadline (at most
-  4 error corrections, no sampling) so that a refusal stays a refusal;
-  cancellation is checked before it, before every confirmation decode and
-  before every second line.
+  Cancellation is checked before every confirmation decode and before every
+  second line.
   A judgment whose every planned cell ran also completes its structural,
   UEC and ISO measurements (no decode) without waiting on the deadline.
   The measurement of the primary QR Code's correction margin in the image
@@ -161,7 +167,7 @@ takes the option, and its default is no restriction.
   input is read (§ Option domains): one parser serves them all, and a
   misspelt name never widens the scan back to every symbology. The message
   lists the accepted names; the CLI prints it on stderr and exits 2.
-- **A name the build has no reader for** (`ean13` in an rqrr-only build)
+- **A name the build has no reader for** (`ean13` in a build with `qr_grid` only)
   is accepted and reads nothing: `capabilities().symbologies` says what a
   build reads.
 - **The report says what was looked for**: `trace.formats` lists the
@@ -369,7 +375,8 @@ with a code: the core parses them for every surface (`QRS-006`, § Formats,
 ## Cancellation
 
 - Rust: `scan_cancellable(&CancelToken)` — checked between attempts/cells,
-  and between the regions one of them reads (§ Budget semantics).
+  between the regions one of them reads, and within its search for QR Code
+  grids (§ Budget semantics).
 - Node: `AbortSignal` rejects QUEUED tasks only; a RUNNING scan is not
   interrupted (in-flight cancel is NOT wired — by design at ≤4 s budgets):
   once its image is decoded, the budget stops its planned work at attempt

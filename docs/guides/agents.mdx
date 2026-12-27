@@ -130,8 +130,7 @@ page must do so whenever `complete` is `false`.
 8. `meta`/`corners` are measured or `null` — never fabricated.
 9. Some reads are refused rather than published: a malformed QR stream, a
    QR Code content whose every measured correction went past ISO/IEC
-   18004's misdecode reserve (an `rqrr` decode of a grid the scanner
-   cannot error-correct counts as one, at any version), a UPC-E,
+   18004's misdecode reserve, a UPC-E,
    DataBar, DataBar Limited, DataBar Expanded or low-EC PDF417 read no
    independent read confirmed, a UPC-E, EAN-8, EAN-13, UPC-A, ITF,
    Codabar, Code 128, Telepen, short Code 39 or short Code 93 read whose

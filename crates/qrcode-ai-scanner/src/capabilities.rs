@@ -2,7 +2,7 @@
 //! symbologies their readers return (spec/01-report.md § Capabilities).
 //!
 //! Derived from the compiled features, never from [`Symbology`]: that enum
-//! names all 20 symbologies in every build, an rqrr-only build included.
+//! names all 20 symbologies in every build, a `qr_grid`-only build included.
 
 use crate::report::{EngineKind, Symbology, Versions};
 
@@ -16,11 +16,11 @@ pub struct Capabilities {
     /// The markers every report of this build carries.
     pub versions: Versions,
     /// The decode engines compiled in, in [`EngineKind`] order: `rxing`
-    /// with the `engine-rxing` feature; `rqrr` and the `rescue` stage, which
-    /// only rescues grids rqrr located, with `engine-rqrr`.
+    /// with the `engine-rxing` feature; `qr_grid` and the `rescue` stage, which
+    /// only rescues grids `qr_grid` located, with `engine-qr-grid`.
     pub engines: Vec<EngineKind>,
     /// Every symbology a compiled reader can return, in [`Symbology`]
-    /// order: all of them with rxing, QR Code alone with rqrr only.
+    /// order: all of them with rxing, QR Code alone with `qr_grid` only.
     pub symbologies: Vec<Symbology>,
 }
 
@@ -55,13 +55,13 @@ impl Capabilities {
         let engines = vec![
             #[cfg(feature = "engine-rxing")]
             EngineKind::Rxing,
-            #[cfg(feature = "engine-rqrr")]
-            EngineKind::Rqrr,
-            #[cfg(feature = "engine-rqrr")]
+            #[cfg(feature = "engine-qr-grid")]
+            EngineKind::QrGrid,
+            #[cfg(feature = "engine-qr-grid")]
             EngineKind::Rescue,
         ];
         // rxing's readers cover every symbology (`rxing_engine::map_symbology`);
-        // rqrr and the rescue stage read QR Code only
+        // qr_grid and the rescue stage read QR Code only
         let symbologies = if cfg!(feature = "engine-rxing") {
             ALL_SYMBOLOGIES.to_vec()
         } else {
@@ -76,7 +76,7 @@ impl Capabilities {
 }
 
 // The per-engine lists are judged in tests/capabilities.rs: this crate's
-// unit tests do not build without rqrr.
+// unit tests do not build without qr_grid.
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, clippy::expect_used)]
@@ -114,23 +114,26 @@ mod tests {
         }
     }
 
-    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
     #[test]
     fn the_default_build_lists_both_engines_and_every_symbology() {
         let capabilities = Capabilities::current();
         assert_eq!(
             capabilities.engines,
-            [EngineKind::Rxing, EngineKind::Rqrr, EngineKind::Rescue]
+            [EngineKind::Rxing, EngineKind::QrGrid, EngineKind::Rescue]
         );
         assert_eq!(capabilities.symbologies, ALL_SYMBOLOGIES);
         assert_eq!(capabilities.versions, Versions::current());
     }
 
-    #[cfg(all(feature = "engine-rqrr", not(feature = "engine-rxing")))]
+    #[cfg(all(feature = "engine-qr-grid", not(feature = "engine-rxing")))]
     #[test]
-    fn an_rqrr_only_build_reads_qr_code_only() {
+    fn an_qr_grid_only_build_reads_qr_code_only() {
         let capabilities = Capabilities::current();
-        assert_eq!(capabilities.engines, [EngineKind::Rqrr, EngineKind::Rescue]);
+        assert_eq!(
+            capabilities.engines,
+            [EngineKind::QrGrid, EngineKind::Rescue]
+        );
         assert_eq!(capabilities.symbologies, [Symbology::QrCode]);
     }
 
@@ -155,8 +158,8 @@ mod tests {
         if cfg!(feature = "engine-rxing") {
             engines.push("rxing");
         }
-        if cfg!(feature = "engine-rqrr") {
-            engines.extend(["rqrr", "rescue"]);
+        if cfg!(feature = "engine-qr-grid") {
+            engines.extend(["qr_grid", "rescue"]);
         }
         assert_eq!(value["engines"], serde_json::json!(engines));
     }

@@ -1,4 +1,5 @@
-//! Decode engines — isolated wrappers around third-party decoders.
+//! Decode engines — an isolated wrapper around rxing, and the scanner's own
+//! reader of QR Code grids, `qr_grid` in a report.
 //!
 //! Contract: engines NEVER panic outward (`catch_unwind` boundary), never
 //! decide text (they report payload bytes + what they saw of the ECI
@@ -17,27 +18,39 @@ pub(crate) mod locate;
 #[cfg(feature = "engine-rxing")]
 mod multi_reader;
 pub(crate) mod occurrence;
-#[cfg(feature = "engine-rqrr")]
+#[cfg(feature = "engine-qr-grid")]
+mod qr_grid_engine;
+#[cfg(feature = "engine-qr-grid")]
 mod qr_grids;
+#[cfg(feature = "engine-qr-grid")]
+mod qr_modules;
+#[cfg(all(test, feature = "engine-qr-grid"))]
+mod qr_record;
 pub(crate) mod reconcile;
-#[cfg(feature = "engine-rqrr")]
-mod rqrr_engine;
 #[cfg(feature = "engine-rxing")]
 mod rxing_engine;
 pub(crate) mod scan_line;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
+use std::time::Duration;
+
+use web_time::Instant;
 
 use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::bitstream::PortRead;
 use content::{ContentKey, EciEvidence, EngineReading, Fnc1, Segments};
 use locate::{LocateHint, Located};
+#[cfg(all(test, feature = "engine-qr-grid"))]
+pub(crate) use qr_grid_engine::tests::candidates;
+#[cfg(all(test, feature = "engine-qr-grid"))]
+pub(crate) use qr_record::{hash, rqrr_reads_in};
 use scan_line::SecondLines;
 
-/// Still-masked codeword bitstream as the engine sampled it (rqrr only) —
+/// Still-masked codeword bitstream as the engine sampled it (`qr_grid` only) —
 /// feeds the synthetic UEC.
 #[derive(Debug, Clone)]
+#[cfg_attr(test, derive(PartialEq, Eq))]
 pub(crate) struct MaskedStream {
     /// Packed bits, MSB-first per byte.
     pub bits: Vec<u8>,
@@ -45,19 +58,36 @@ pub(crate) struct MaskedStream {
     pub bit_len: usize,
 }
 
+/// Fuzz-only handle onto the search for QR Code grids and the reading of
+/// what it finds, on a plane that is black and white already: the threshold
+/// of an image would undo most of what a fuzzer changes. Compiled only under
+/// `--cfg fuzzing` (cargo-fuzz builds the graph with it).
+#[cfg(fuzzing)]
+pub(crate) mod fuzz_api {
+    #[cfg(feature = "engine-qr-grid")]
+    pub(crate) fn read_qr_grids(width: usize, black: &[bool]) {
+        let image = super::qr_grids::Bitmap::new(width, black);
+        super::qr_grids::fuzz_api::count(image);
+        let _ = super::qr_grid_engine::read(image);
+    }
+
+    #[cfg(not(feature = "engine-qr-grid"))]
+    pub(crate) fn read_qr_grids(_width: usize, _black: &[bool]) {}
+}
+
 /// The measured corners of a decoded matrix symbol and, where its reader
 /// measured its grid, that grid.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct MatrixRegion {
     /// The corners, in the space of the image they were measured in: the
-    /// mask of the non-QR search. rqrr's frame one module past the
+    /// mask of the non-QR search. `qr_grid`'s frame one module past the
     /// symbol's last row and column, rxing's outline.
     pub corners: [Point; 4],
-    /// The grid rqrr measured; rxing's results state no version: `None`.
+    /// The grid `qr_grid` measured; rxing's results state no version: `None`.
     pub grid: Option<Grid>,
 }
 
-/// A square grid rqrr measured: the symbol's outer corners, in the space of
+/// A square grid `qr_grid` measured: the symbol's outer corners, in the space of
 /// its region, and its modules along a side.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub(crate) struct Grid {
@@ -66,11 +96,11 @@ pub(crate) struct Grid {
 }
 
 impl Grid {
-    /// The grid of `modules` rqrr detected at `bounds`, on a plane whose
-    /// pixel is `pixel` ([`occurrence::rqrr_symbol`]).
-    pub(crate) fn of_rqrr(bounds: [Point; 4], modules: usize, pixel: Point) -> Option<Self> {
+    /// The grid of `modules` `qr_grid` detected at `bounds`, on a plane whose
+    /// pixel is `pixel` ([`occurrence::grid_symbol`]).
+    pub(crate) fn of_bounds(bounds: [Point; 4], modules: usize, pixel: Point) -> Option<Self> {
         Some(Self {
-            outer: occurrence::rqrr_symbol(bounds, modules, pixel)?,
+            outer: occurrence::grid_symbol(bounds, modules, pixel)?,
             modules: u16::try_from(modules).ok()?,
         })
     }
@@ -109,9 +139,9 @@ pub(crate) struct RawDetection {
     /// What the observation saw of the ECI declarations governing `raw`
     /// (QR family; `Unobserved` elsewhere).
     pub eci: EciEvidence,
-    /// Raw sampled bitstream when the engine exposes it (rqrr).
+    /// Raw sampled bitstream when the engine exposes it (`qr_grid`).
     pub masked_stream: Option<MaskedStream>,
-    /// Symbol corners when the engine provides true bounds (rqrr).
+    /// Symbol corners when the engine provides true bounds (`qr_grid`).
     pub corners: Option<[Point; 4]>,
     /// Symbol version 1-40 when measured.
     pub version: Option<u8>,
@@ -121,13 +151,11 @@ pub(crate) struct RawDetection {
     pub mask: Option<u8>,
     /// The FNC1 position the read observed. First = GS1 formatted data (QR
     /// `]Q3`/`]Q4` · `DataMatrix` `]d2` · GS1-128 `]C1`); second = an AIM
-    /// application, never GS1. rqrr cannot decode FNC1 symbols at all (its
-    /// mode dispatch rejects indicators 0x5/0x9); rxing and the rescue
-    /// parser can.
+    /// application, never GS1.
     pub fnc1: Fnc1,
-    /// The scanner's own segment parser read this stream (an rqrr decode's
-    /// re-derivation, rxing's codeword output, the rescue): its ECI and
-    /// FNC1 account is exposed, not stated by an engine. A refusal withholds
+    /// The scanner's own segment parser read this stream (a grid's, rxing's
+    /// codeword output, the rescue): its ECI and FNC1 account is exposed,
+    /// not stated by an engine. A refusal withholds
     /// only reads that are not parsed — equal bytes from a parsed stream
     /// belong to another, well-formed symbol.
     pub parsed: bool,
@@ -141,7 +169,7 @@ pub(crate) struct RawDetection {
     pub engine_reading: EngineReading,
     /// The corner points of the symbol the read came from — never
     /// published, they keep the reads of different symbols apart: rxing's
-    /// QR-family result points, rqrr's grid bounds. Attempt space here.
+    /// QR-family result points, `qr_grid`'s grid bounds. Attempt space here.
     pub location: Option<[Point; 4]>,
     /// Measured outer corners of a decoded matrix symbol, in attempt space,
     /// and its modules where the reader measured them. Internal exclusion
@@ -163,8 +191,8 @@ pub(crate) struct RawDetection {
     /// (`scan_line::Judge`); `None` when nothing asked them.
     pub second_lines: Option<SecondLines>,
     /// What the re-read needs, when it may run for this read: a port read
-    /// whose modifier leaves its declarations unverified, an rqrr read whose
-    /// grid decided nothing. Attempt space.
+    /// whose modifier leaves its declarations unverified, or whose word has
+    /// a margin to measure. Attempt space.
     pub locate: Option<LocateHint>,
     /// The walk publishes this read only once a read at an independent scale
     /// confirms it (07-pipeline § Acceptance): a symbology the readers invent
@@ -181,8 +209,8 @@ pub(crate) struct RawDetection {
     /// `false`.
     pub linked_composite: bool,
     /// The correction margin of the read's own received word, when the
-    /// scanner error-corrected that word itself (the rqrr adapter's
-    /// re-derivation); `Unknown` otherwise — an rxing read gets one only from
+    /// scanner error-corrected that word itself (a grid's); `Unknown`
+    /// otherwise — an rxing read gets one only from
     /// a re-read that locates it.
     pub margin: crate::rescue::Margin,
     /// The ISO/IEC 15424 identifier the read states: outside the QR family,
@@ -206,44 +234,26 @@ pub(crate) fn port_key(read: PortRead) -> ContentKey {
     }
 }
 
-/// One refused QR stream (ISO 18004 defines no symbol for it), the names it
+/// One refused QR stream (ISO 18004 defines no symbol for it), the name it
 /// withholds by and where it was refused (07-pipeline property 6
 /// § Refusal). A refusal is a content, never bytes alone: a well-formed
 /// symbol with equal bytes is another content and keeps its reads; and it
 /// is a place: only reads lying inside the refused symbol are withheld. The
-/// walk keeps one record per stream and names, wherever it is refused
+/// walk keeps one record per name, wherever it is refused
 /// (`reconcile::ReadStore::refuse`) — never compared whole: the place is a
 /// rescaled measurement.
 #[derive(Debug, Clone)]
 pub(crate) struct Refusal {
     /// What rxing's port reports for the stream ([`port_key`]): withholds
-    /// the unparsed QR Code reads whose account matches.
+    /// the unparsed QR Code reads whose account matches. `None`: that reader
+    /// refuses the stream too, and no read is to be withheld.
     pub port: Option<ContentKey>,
-    /// The bytes rqrr decoded from the stream (its own conversion):
-    /// withholds unparsed rqrr reads of them, nothing else.
-    pub rqrr: Option<Vec<u8>>,
     /// Where the refused symbol is: its grid's corners, or the refused
     /// read's points (attempt space until the ladder rescales it).
     pub place: Option<[Point; 4]>,
-    /// The refused grid, where rqrr measured it (`None`: a refused read's
+    /// The refused grid, where `qr_grid` measured it (`None`: a refused read's
     /// points), in the space of `place`.
     pub grid: Option<Grid>,
-}
-
-impl Refusal {
-    /// A refused stream's record; `None` when it names nothing to withhold.
-    pub(crate) fn new(
-        port: Option<PortRead>,
-        rqrr: Option<Vec<u8>>,
-        place: Option<[Point; 4]>,
-    ) -> Option<Self> {
-        (port.is_some() || rqrr.is_some()).then(|| Self {
-            port: port.map(port_key),
-            rqrr,
-            place,
-            grid: None,
-        })
-    }
 }
 
 /// The re-read of one read in its attempt image, under its own panic
@@ -258,12 +268,12 @@ pub(crate) fn reread(img: &LumaImage, hint: &LocateHint, payload: &[u8]) -> Loca
 pub(crate) struct EngineOutcome {
     /// Every detection from every engine (deduplication is the ladder's job).
     pub detections: Vec<RawDetection>,
-    /// Grids detected but NOT decoded (rqrr `get_raw_data` ok, RS failed) —
-    /// the S5 rescue inputs. Corners are in ATTEMPT space here.
+    /// Grids found and NOT read (their format information reads, no way
+    /// round error-corrects), and those read past the Annex B reserve — the
+    /// S5 rescue inputs. Corners are in ATTEMPT space here.
     pub rescue: Vec<crate::rescue::RescueCandidate>,
-    /// QR streams proven malformed in this pass: decodes the rqrr adapter
-    /// refused because their own grid parses malformed. The ladder withholds
-    /// the reads they cover.
+    /// QR streams proven malformed in this pass, one for each grid that
+    /// holds one. The ladder withholds the reads they cover.
     pub refused: Vec<Refusal>,
     /// Engine panics caught and isolated during this pass. NOTE: isolation
     /// stops the unwind, but the process-global panic HOOK still runs first
@@ -276,31 +286,60 @@ pub(crate) struct EngineOutcome {
     pub cut: bool,
 }
 
-/// What ends the walks of an rxing pass between two of their reads
-/// (`multi_reader`, change 8): the scan's own cancellation and deadline, or
-/// a count of pixels.
+/// What ends a pass before its end: the walks of rxing's between two of their
+/// reads (`multi_reader`, change 8), the scanner's own between two looks of
+/// its search and two grids (`qr_grids`, point 9). The scan's own
+/// cancellation and deadline, or a count of pixels.
 #[derive(Clone, Copy)]
-#[cfg_attr(
-    not(feature = "engine-rxing"),
-    allow(dead_code, reason = "only rxing's walks ask them")
-)]
 pub(crate) struct Ends<'a> {
     /// Whether the scan was cancelled.
     pub cancelled: &'a dyn Fn() -> bool,
     /// Whether its deadline has passed.
     pub late: &'a dyn Fn() -> bool,
+    /// Whether it passed so long ago that rxing's pass reads nothing more,
+    /// whatever it still might ([`overdue`]).
+    #[cfg_attr(
+        not(feature = "engine-rxing"),
+        allow(dead_code, reason = "only rxing's walks ask it")
+    )]
+    pub over: &'a dyn Fn() -> bool,
     /// The pixels that several passes may read between them, whatever the
     /// time: each takes its own off, and reads its whole image at least.
     /// `late` is then not asked.
+    #[cfg_attr(
+        not(feature = "engine-rxing"),
+        allow(dead_code, reason = "only rxing's walks share them")
+    )]
     pub shared: Option<&'a std::cell::Cell<u64>>,
 }
 
-#[cfg(test)]
+/// How long past the deadline a pass of rxing's still reads what it may
+/// read whatever the time (`multi_reader`, change 8). A reading under way is
+/// not interrupted.
+const OVERTIME: Duration = Duration::from_secs(1);
+
+/// Whether `deadline` passed more than [`OVERTIME`] ago.
+pub(crate) fn overdue(deadline: Option<Instant>) -> bool {
+    deadline
+        .and_then(|at| at.checked_add(OVERTIME))
+        .is_some_and(|at| Instant::now() >= at)
+}
+
+#[cfg(feature = "engine-qr-grid")]
+impl Ends<'_> {
+    /// Whether the deadline has passed, where the clock has a say.
+    fn past_deadline(&self) -> bool {
+        self.shared.is_none() && (self.late)()
+    }
+}
+
+#[cfg(any(test, fuzzing))]
 impl Ends<'static> {
     /// A pass nothing ends early.
     pub(crate) const NEVER: Self = Self {
         cancelled: &|| false,
         late: &|| false,
+        over: &|| false,
         shared: None,
     };
 }
@@ -392,14 +431,14 @@ fn inject_probe_panic(filter: FormatFilter) {
 /// format family is another detector walking the image.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum FormatFilter {
-    /// Everything rxing supports + rqrr.
+    /// Everything rxing supports + `qr_grid`.
     All,
     /// Every non-QR family: complete their native-resolution read after a
     /// QR succeeds on a downscaled pyramid image. Narrow bars and small
     /// matrix modules can both disappear in that downscale.
     #[cfg(feature = "engine-rxing")]
     NonQr,
-    /// QR · Micro QR · rMQR (+ rqrr) — the artistic-recovery stages are
+    /// QR · Micro QR · rMQR (+ `qr_grid`) — the artistic-recovery stages are
     /// QR-calibrated; paying the 1D/PDF417/DataMatrix detectors on every
     /// deep rung starves the budget for nothing.
     QrFamily,
@@ -461,7 +500,7 @@ pub(crate) fn decode_all(luma: &LumaImage) -> EngineOutcome {
 }
 
 /// A white page of `side` × `side` small QR Codes, each with its own text.
-#[cfg(all(test, feature = "engine-rxing"))]
+#[cfg(test)]
 #[expect(clippy::unwrap_used, reason = "a drawing of the tests")]
 pub(crate) fn sheet_of_qr_codes(side: usize) -> LumaImage {
     const MODULE: usize = 3;
@@ -525,7 +564,7 @@ pub(crate) enum RxingPass {
 }
 
 /// [`decode_within`] whose rxing pass is the one `rxing` answers once it
-/// has seen the rqrr pass over the same image, or none (`None`). rqrr runs
+/// has seen the `qr_grid` pass over the same image, or none (`None`). `qr_grid` runs
 /// first and as [`decode_within`] runs it; rxing's reads still come first
 /// in the outcome, so the pass answered `Some(RxingPass::Whole(filter))` is
 /// the pass of [`decode_within`]. Neither engine reads what the other one
@@ -539,22 +578,21 @@ pub(crate) fn decode_narrowed(
 ) -> EngineOutcome {
     let mut outcome = EngineOutcome::default();
 
-    // a single-symbology pass (score cells, envelope probes) discards the
-    // rescue candidates: their orientation is never worth an RS there
-    #[cfg(feature = "engine-rqrr")]
+    #[cfg(feature = "engine-qr-grid")]
     if (matches!(
         filter,
         FormatFilter::All | FormatFilter::QrFamily | FormatFilter::Only(Symbology::QrCode)
     ) || matches!(filter, FormatFilter::Set(set) if set.contains(Symbology::QrCode)))
         && let Some(pass) = run_engine(&mut outcome.panics, || {
-            rqrr_engine::decode(luma, !matches!(filter, FormatFilter::Only(_)))
+            qr_grid_engine::decode_within(luma, ends)
         })
     {
         outcome.detections.extend(pass.found);
         outcome.rescue.extend(pass.rescue);
         outcome.refused.extend(pass.refused);
+        outcome.cut = pass.cut;
     }
-    #[cfg(not(feature = "engine-rqrr"))]
+    #[cfg(not(feature = "engine-qr-grid"))]
     let _ = filter;
 
     #[cfg(feature = "engine-rxing")]
@@ -581,11 +619,11 @@ pub(crate) fn decode_narrowed(
             }
         });
         outcome.panics = outcome.panics.saturating_add(reach.panics());
-        outcome.cut = reach.cut();
+        outcome.cut |= reach.cut();
         outcome.detections.splice(0..0, found.unwrap_or_default());
     }
     #[cfg(not(feature = "engine-rxing"))]
-    let _ = (rxing, ends);
+    let _ = rxing;
 
     outcome
 }
@@ -604,10 +642,10 @@ pub(crate) struct Probe {
 
 /// The readers of a pass restricted to `symbology` — those of
 /// `decode_filtered(luma, FormatFilter::Only(symbology))`: rxing for every
-/// symbology, rqrr beside it for QR Code.
+/// symbology, `qr_grid` beside it for QR Code.
 pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
     if symbology == Symbology::QrCode {
-        &[EngineKind::Rxing, EngineKind::Rqrr]
+        &[EngineKind::Rxing, EngineKind::QrGrid]
     } else {
         &[EngineKind::Rxing]
     }
@@ -619,8 +657,8 @@ pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
 /// [`probe_readers`] the answer is that of
 /// `decode_filtered(luma, FormatFilter::Only(symbology))`: a read one of
 /// them makes is accepted or none is. Only the work differs: the caller
-/// picks the order and stops at the first accepted read, and rxing's pass
-/// ends at that read, or where `ends` ends it. A reader the build lacks, or
+/// picks the order and stops at the first accepted read, rxing's pass ends
+/// at that read, and either where `ends` ends it. A reader the build lacks, or
 /// one that does not read `symbology`, accepts nothing; a decoder panic is
 /// caught, counted, and a read not made.
 pub(crate) fn probe(
@@ -643,17 +681,14 @@ pub(crate) fn probe(
             panics = panics.saturating_add(reach.panics());
             accepted.map(|accepted| (accepted, reach.cut()))
         }
-        // rqrr reads QR Code alone; a probe keeps no rescue candidate, so
-        // none is oriented (`rqrr_engine::decode`)
-        #[cfg(feature = "engine-rqrr")]
-        EngineKind::Rqrr if symbology == Symbology::QrCode => run_engine(&mut panics, || {
-            let read = rqrr_engine::decode(luma, false).found.iter().any(admits);
-            (read, false)
+        // grids are those of QR Codes alone
+        #[cfg(feature = "engine-qr-grid")]
+        EngineKind::QrGrid if symbology == Symbology::QrCode => run_engine(&mut panics, || {
+            let pass = qr_grid_engine::decode_within(luma, ends);
+            (pass.found.iter().any(admits), pass.cut)
         }),
         _ => None,
     };
-    #[cfg(not(feature = "engine-rxing"))]
-    let _ = ends;
     let (accepted, cut) = answer.unwrap_or_default();
     Probe {
         accepted,
@@ -732,13 +767,14 @@ mod tests {
     }
 
     /// The texts rxing read on a page of codes side by side under `ends`,
-    /// and whether the pass was cut.
+    /// and whether the pass was cut. The scanner's own reader, which asks
+    /// `ends` too, is left out.
     #[cfg(feature = "engine-rxing")]
     fn read_on_a_sheet(ends: Ends<'_>) -> (std::collections::BTreeSet<Vec<u8>>, bool) {
         let page = sheet_of_qr_codes(6);
         let pass = |_: &EngineOutcome| Some(RxingPass::Whole(FormatFilter::All));
         let outcome = reading_little(&page, || {
-            decode_narrowed(&page, FormatFilter::All, ends, pass)
+            decode_narrowed(&page, FormatFilter::NonQr, ends, pass)
         });
         let rxing = |d: &RawDetection| d.engine == EngineKind::Rxing;
         let reads = outcome.detections.into_iter().filter(rxing);
@@ -753,11 +789,46 @@ mod tests {
         let (late, cut) = read_on_a_sheet(Ends {
             cancelled: &|| false,
             late: &|| true,
-            shared: None,
+            ..Ends::NEVER
         });
         assert!(cut, "the pass went on past the deadline");
         assert!(!late.is_empty(), "what was read until then is kept");
         assert!(late.is_subset(&whole) && late.len() < whole.len());
+    }
+
+    /// The scanner's own reader says that it was cut, to a pass and to a
+    /// probe: what it did not read is unknown, not absent.
+    #[cfg(feature = "engine-qr-grid")]
+    #[test]
+    fn a_cancelled_pass_of_the_grid_reader_says_it_was_cut() {
+        let page = sheet_of_qr_codes(6);
+        let cancelled = Ends {
+            cancelled: &|| true,
+            ..Ends::NEVER
+        };
+        let any = |_: &RawDetection| true;
+        for (ends, read) in [(Ends::NEVER, true), (cancelled, false)] {
+            let only = FormatFilter::Only(Symbology::QrCode);
+            let pass = decode_narrowed(&page, only, ends, |ours| {
+                assert_eq!((!ours.detections.is_empty(), ours.cut), (read, !read));
+                None
+            });
+            assert_eq!((!pass.detections.is_empty(), pass.cut), (read, !read));
+            let made = probe(&page, Symbology::QrCode, EngineKind::QrGrid, &any, ends);
+            assert_eq!((made.accepted, made.cut), (read, !read));
+        }
+    }
+
+    #[test]
+    fn a_scan_is_overdue_a_second_past_its_deadline() {
+        let now = Instant::now();
+        let ago = |seconds| now.checked_sub(Duration::from_secs(seconds));
+        assert!(!overdue(None), "a scan without a budget never is");
+        assert!(!overdue(now.checked_add(Duration::from_secs(600))));
+        for deadline in [ago(1), ago(2)] {
+            // `None`: a machine started less than that ago
+            assert!(deadline.is_none() || overdue(deadline));
+        }
     }
 
     #[cfg(feature = "engine-rxing")]
@@ -771,8 +842,7 @@ mod tests {
                     asked.set(asked.get() + 1);
                     asked.get() >= from
                 },
-                late: &|| false,
-                shared: None,
+                ..Ends::NEVER
             });
             assert!(cut);
             assert_eq!(read.len(), reads, "cancelled at question {from}");
@@ -800,31 +870,31 @@ mod tests {
     }
 
     /// The engines of each read of `outcome`, in order.
-    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
     fn engines(outcome: &EngineOutcome) -> Vec<EngineKind> {
         outcome.detections.iter().map(|d| d.engine).collect()
     }
 
-    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
     #[test]
-    fn a_narrowed_pass_runs_rqrr_first_and_keeps_rxings_reads_first() {
+    fn a_narrowed_pass_runs_qr_grid_first_and_keeps_rxings_reads_first() {
         let (luma, version) = qr_luma(b"https://qrcode-ai.com/narrowed", qrcode::EcLevel::M, 4);
         let passes = || RXING_PASSES.with(|passes| passes.borrow_mut().replace(Vec::new()));
         RXING_PASSES.with(|passes| passes.replace(Some(Vec::new())));
         let mut seen = None;
         let without = RxingPass::WithoutExpanded(FormatFilter::All);
-        let narrowed = decode_narrowed(&luma, FormatFilter::All, Ends::NEVER, |rqrr| {
-            seen = Some((engines(rqrr), rqrr.rescue.len(), rqrr.panics));
+        let narrowed = decode_narrowed(&luma, FormatFilter::All, Ends::NEVER, |qr_grid| {
+            seen = Some((engines(qr_grid), qr_grid.rescue.len(), qr_grid.panics));
             Some(without)
         });
-        // the question sees rqrr's pass alone, before rxing runs
-        assert_eq!(seen, Some((vec![EngineKind::Rqrr], 0, 0)));
+        // the question sees qr_grid's pass alone, before rxing runs
+        assert_eq!(seen, Some((vec![EngineKind::QrGrid], 0, 0)));
         assert_eq!(passes(), Some(vec![without]));
-        assert_eq!(engines(&narrowed), [EngineKind::Rxing, EngineKind::Rqrr]);
-        let rqrr = &narrowed.detections[1];
-        assert_eq!(rqrr.version, Some(version));
+        assert_eq!(engines(&narrowed), [EngineKind::Rxing, EngineKind::QrGrid]);
+        let qr_grid = &narrowed.detections[1];
+        assert_eq!(qr_grid.version, Some(version));
         // the grid's modules beside its corners: 17 + 4 × version
-        let modules = rqrr.matrix_region.and_then(|region| region.grid);
+        let modules = qr_grid.matrix_region.and_then(|region| region.grid);
         let modules = modules.map(|grid| grid.modules);
         assert_eq!(modules, Some(17 + 4 * u16::from(version)));
         // answered with the filter itself, it is decode_filtered's pass
@@ -844,11 +914,11 @@ mod tests {
         // answered nothing, rxing does not run
         let alone = decode_narrowed(&luma, FormatFilter::All, Ends::NEVER, |_| None);
         assert_eq!(passes(), Some(Vec::new()));
-        assert_eq!(engines(&alone), [EngineKind::Rqrr]);
-        // a filter rqrr does not read asks with nothing seen
+        assert_eq!(engines(&alone), [EngineKind::QrGrid]);
+        // a filter qr_grid does not read asks with nothing seen
         let mut seen = None;
-        let other = decode_narrowed(&luma, FormatFilter::NonQr, Ends::NEVER, |rqrr| {
-            seen = Some(rqrr.detections.len());
+        let other = decode_narrowed(&luma, FormatFilter::NonQr, Ends::NEVER, |qr_grid| {
+            seen = Some(qr_grid.detections.len());
             None
         });
         assert_eq!(seen, Some(0));
@@ -856,30 +926,30 @@ mod tests {
         RXING_PASSES.with(|passes| passes.replace(None));
     }
 
-    #[cfg(feature = "engine-rqrr")]
+    #[cfg(feature = "engine-qr-grid")]
     #[test]
     fn a_reader_probed_for_a_symbology_it_does_not_read_accepts_nothing() {
-        // rqrr reads QR Code alone: probed for another symbology over a QR
+        // qr_grid reads QR Code alone: probed for another symbology over a QR
         // Code it reads, it makes no pass
-        let (luma, _) = qr_luma(b"read by rqrr", qrcode::EcLevel::M, 6);
+        let (luma, _) = qr_luma(b"read by grid", qrcode::EcLevel::M, 6);
         let any = |_: &RawDetection| true;
         assert!(
             probe(
                 &luma,
                 Symbology::QrCode,
-                EngineKind::Rqrr,
+                EngineKind::QrGrid,
                 &any,
                 Ends::NEVER
             )
             .accepted,
-            "precondition: rqrr reads the symbol"
+            "precondition: qr_grid reads the symbol"
         );
         for symbology in [
             Symbology::MicroQrCode,
             Symbology::DataMatrix,
             Symbology::Code128,
         ] {
-            let made = probe(&luma, symbology, EngineKind::Rqrr, &any, Ends::NEVER);
+            let made = probe(&luma, symbology, EngineKind::QrGrid, &any, Ends::NEVER);
             assert!(!made.accepted, "{symbology:?}");
             assert_eq!(made.panics, 0, "{symbology:?}");
         }
@@ -896,21 +966,21 @@ mod tests {
         assert_eq!(outcome.panics, 0);
     }
 
-    #[cfg(feature = "engine-rqrr")]
+    #[cfg(feature = "engine-qr-grid")]
     #[test]
-    fn rqrr_provides_geometry_version_ec_mask() {
+    fn qr_grid_provides_geometry_version_ec_mask() {
         let (luma, version) = qr_luma(b"https://qrcode-ai.com/scan", qrcode::EcLevel::Q, 4);
         let outcome = decode_all(&luma);
         let d = outcome
             .detections
             .iter()
-            .find(|d| d.engine == EngineKind::Rqrr)
-            .expect("rqrr must decode a clean generated QR");
+            .find(|d| d.engine == EngineKind::QrGrid)
+            .expect("qr_grid must decode a clean generated QR");
         assert_eq!(d.version, Some(version));
-        assert_eq!(d.ec, Some(EcLevel::Q), "rqrr ecc_level 0-3 mapping");
-        let mask = d.mask.expect("rqrr reports the mask");
+        assert_eq!(d.ec, Some(EcLevel::Q), "qr_grid ecc_level 0-3 mapping");
+        let mask = d.mask.expect("qr_grid reports the mask");
         assert!(mask <= 7, "mask {mask}");
-        let corners = d.corners.expect("rqrr reports bounds");
+        let corners = d.corners.expect("qr_grid reports bounds");
         let side = luma.width() as f32;
         for p in corners {
             assert!(
@@ -920,20 +990,20 @@ mod tests {
         }
     }
 
-    #[cfg(feature = "engine-rqrr")]
+    #[cfg(feature = "engine-qr-grid")]
     #[test]
-    fn rqrr_ec_mapping_pinned_on_l_too() {
+    fn qr_grid_ec_mapping_pinned_on_l_too() {
         let (luma, _) = qr_luma(b"ec level L pin", qrcode::EcLevel::L, 4);
         let outcome = decode_all(&luma);
         let d = outcome
             .detections
             .iter()
-            .find(|d| d.engine == EngineKind::Rqrr)
+            .find(|d| d.engine == EngineKind::QrGrid)
             .expect("decode");
         assert_eq!(d.ec, Some(EcLevel::L));
     }
 
-    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
     #[test]
     fn engines_agree_on_raw_payload_bytes() {
         let payload = "parity check 1234";
@@ -945,27 +1015,27 @@ mod tests {
             .find(|d| d.engine == EngineKind::Rxing)
             .map(|d| d.raw.clone())
             .expect("rxing");
-        let rqrr_raw = outcome
+        let qr_grid_raw = outcome
             .detections
             .iter()
-            .find(|d| d.engine == EngineKind::Rqrr)
+            .find(|d| d.engine == EngineKind::QrGrid)
             .map(|d| d.raw.clone())
-            .expect("rqrr");
-        assert_eq!(rxing_raw, rqrr_raw);
+            .expect("qr_grid");
+        assert_eq!(rxing_raw, qr_grid_raw);
         assert_eq!(rxing_raw, payload.as_bytes());
     }
 
-    #[cfg(feature = "engine-rqrr")]
+    #[cfg(feature = "engine-qr-grid")]
     #[test]
     fn latin1_byte_mode_payload_resolves_via_raw_path() {
-        // "Éé" in windows-1252 — invalid UTF-8, the rqrr decode() trap case.
+        // "Éé" in windows-1252 — invalid UTF-8, which a decode to text loses.
         let (luma, _) = qr_luma(&[0xC9, 0xE9], qrcode::EcLevel::M, 4);
         let outcome = decode_all(&luma);
         let d = outcome
             .detections
             .iter()
-            .find(|d| d.engine == EngineKind::Rqrr)
-            .expect("rqrr must decode byte-mode latin1");
+            .find(|d| d.engine == EngineKind::QrGrid)
+            .expect("qr_grid must decode byte-mode latin1");
         assert_eq!(d.raw, vec![0xC9, 0xE9]);
         let (text, cs) = charset::resolve(&d.raw);
         assert_eq!(text, "Éé");
@@ -989,7 +1059,7 @@ mod tests {
         assert_eq!((t.as_str(), c), ("Éé", Charset::Latin1));
     }
 
-    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
     #[test]
     fn stress_cells_match_by_content_key_not_by_text() {
         // A stress cell survives when an engine hit carries the scored
@@ -1118,7 +1188,7 @@ mod tests {
     }
 
     #[test]
-    fn a_refusal_names_the_port_content_and_rqrrs_bytes() {
+    fn a_port_read_names_a_content() {
         // ECI 1000000 + "abc": the port signals a designator
         let signalled = PortRead {
             bytes: b"abc".to_vec(),
@@ -1136,16 +1206,9 @@ mod tests {
         let plain = PortRead {
             signalled: false,
             fnc1: Fnc1::Second,
-            ..signalled.clone()
+            ..signalled
         };
         assert_eq!(port_key(plain).eci, EciEvidence::NoEci);
-        // one record per stream, both names; nothing named, no record
-        let place = Some([Point { x: 0.0, y: 0.0 }; 4]);
-        let refusal = Refusal::new(Some(signalled), Some(b"abc".to_vec()), place)
-            .expect("names to withhold by");
-        assert_eq!(refusal.rqrr.as_deref(), Some(&b"abc"[..]));
-        assert_eq!(refusal.place, place);
-        assert!(Refusal::new(None, None, place).is_none());
     }
 
     // ── footprint coordinates (spec/01 § Occurrences) ───────────────────
@@ -1185,7 +1248,7 @@ mod tests {
     /// `luma` mirrored left to right when `turn` ≥ 4, then turned clockwise
     /// `turn % 4` quarter turns — with the motion of a point (pixel edges
     /// at integers) under the same transformation.
-    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
     fn oriented(luma: &LumaImage, turn: u8) -> (LumaImage, impl Fn((f32, f32)) -> (f32, f32)) {
         let (width, height) = (luma.width(), luma.height());
         let image = image::GrayImage::from_raw(width, height, luma.data().to_vec()).unwrap();
@@ -1214,11 +1277,11 @@ mod tests {
         (LumaImage::new(image.into_raw(), width, height), motion)
     }
 
-    #[cfg(all(feature = "engine-rxing", feature = "engine-rqrr"))]
+    #[cfg(all(feature = "engine-rxing", feature = "engine-qr-grid"))]
     #[test]
     fn qr_quads_are_the_symbols_outer_corners_from_either_engine_in_every_orientation() {
         // the corners clockwise from the symbol's origin (module (0,0)), in
-        // all eight orientations: rqrr's anchor is undone (rqrr_anchor), rxing
+        // all eight orientations: qr_grid's anchor is undone (grid_anchor), rxing
         // needs nothing
         for scale in [3u32, 4, 5, 6, 7, 8, 11] {
             for content in [&b"PROBE"[..], b"https://qrc-ai.com/occurrence-probe-longer"] {
@@ -1251,7 +1314,7 @@ mod tests {
                     }
                     assert!(
                         measured.contains(&EngineKind::Rxing)
-                            && measured.contains(&EngineKind::Rqrr),
+                            && measured.contains(&EngineKind::QrGrid),
                         "scale {scale} turn {turn}: {measured:?}"
                     );
                 }

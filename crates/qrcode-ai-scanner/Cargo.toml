@@ -14,10 +14,13 @@ documentation = "https://docs.rs/qrcode-barcode-scanner"
 authors.workspace = true
 
 [features]
-default = ["engine-rxing", "engine-rqrr", "parallel", "serde"]
+default = ["engine-rxing", "engine-qr-grid", "parallel", "serde"]
 # decode engines — at least one is required (compile_error! otherwise)
 engine-rxing = ["dep:rxing"]
-engine-rqrr = ["dep:rqrr"]
+# the scanner's own reader of QR Code grids, and the rescue of damaged ones
+engine-qr-grid = []
+# its name up to 0.15: the same reader
+engine-rqrr = ["engine-qr-grid"]
 # rayon parallelism — native targets only, keep OFF for wasm
 parallel = ["dep:rayon"]
 # ScanReport (de)serialization — the cross-boundary contract
@@ -28,7 +31,6 @@ serde = ["dep:serde", "dep:base64", "qrcode-ai-gs1/serde"]
 # Link), released in lockstep: exactly this workspace version.
 qrcode-ai-gs1 = { version = "=0.15.0", path = "../qrcode-ai-gs1" }
 rxing = { workspace = true, optional = true }
-rqrr = { workspace = true, optional = true }
 image.workspace = true
 encoding_rs.workspace = true
 serde = { workspace = true, optional = true }

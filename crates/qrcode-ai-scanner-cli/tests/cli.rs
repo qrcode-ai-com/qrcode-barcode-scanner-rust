@@ -445,7 +445,7 @@ fn every_category_report_validates_against_the_wire_schema() {
         );
         assert_eq!(
             report["versions"],
-            serde_json::json!({"scanner": env!("CARGO_PKG_VERSION"), "pipeline": 6, "score_contract": 6}),
+            serde_json::json!({"scanner": env!("CARGO_PKG_VERSION"), "pipeline": 7, "score_contract": 6}),
             "{rel}: versions block is the wire's compatibility anchor"
         );
     }
@@ -860,7 +860,15 @@ fn capabilities_print_the_default_build_readers() {
         .unwrap(),
     )
     .unwrap();
-    assert_eq!(caps["engines"], schema["$defs"]["EngineKind"]["enum"]);
+    assert_eq!(
+        caps["engines"],
+        serde_json::json!(["rxing", "qr_grid", "rescue"])
+    );
+    assert_eq!(
+        schema["$defs"]["EngineKind"]["enum"],
+        serde_json::json!(["rxing", "qr_grid", "rescue", "rqrr"]),
+        "the last one names qr_grid in older reports: no build lists it"
+    );
     assert_eq!(caps["symbologies"], schema["$defs"]["Symbology"]["enum"]);
     let scanned = qrscan()
         .arg(fixture("clean/gen_v2_l.png"))

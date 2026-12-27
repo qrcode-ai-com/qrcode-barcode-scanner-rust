@@ -15,8 +15,9 @@ see the [migration guide](/guides/migrate-to-qrcode-barcode-scanner).
 cargo add qrcode-barcode-scanner@=0.15.0
 ```
 
-Features: `engine-rxing` + `engine-rqrr` (default — at least one
-required) · `parallel` (rayon batching, native only — OFF for wasm) ·
+Features: `engine-rxing` + `engine-qr-grid` (default — at least one
+required; `engine-rqrr`, the name of the second up to 0.15, still selects
+it) · `parallel` (rayon batching, native only — OFF for wasm) ·
 `serde` (the JSON contract).
 
 <Frame caption="The crate reads the QR code and the Code 128 of one parcel in a single scan">
@@ -130,8 +131,8 @@ All public enums/structs are `#[non_exhaustive]` — match with `_` arms.
 
 `Capabilities::current()` describes the build itself, never a report: its
 `versions`, the decode `engines` compiled in (`rxing` with `engine-rxing`;
-`rqrr` and `rescue` with `engine-rqrr`) and the `symbologies` they can
-return — every one with rxing, `QrCode` alone in an rqrr-only build. It says
+`qr_grid` and `rescue` with `engine-qr-grid`) and the `symbologies` they can
+return — every one with rxing, `QrCode` alone in a build with `qr_grid` only. It says
 which readers are included, not that an image will decode (spec/01
 § Capabilities).
 

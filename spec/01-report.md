@@ -58,7 +58,7 @@ keys:
     "modules":  number | null,   // version*4+17, derived
     "inverted": boolean | null   // light-on-dark, measured; null = no geometry
   },
-  "engines": ["rxing"|"rqrr"|"rescue", ...], // consensus surface, ≥1 entry
+  "engines": ["rxing"|"qr_grid"|"rescue", ...], // consensus surface, ≥1 entry
   "occurrences": [Occurrence, ...] // § Occurrences — where each physical copy
                                  // was measured: 1..16, earliest observed first.
                                  // Pipeline ≥ 5; ABSENT on older reports
@@ -100,10 +100,14 @@ Semantics that bite:
   among the engines, `score.uec` and that hint carry the errors-only count
   of the stream, which errors alone need not correct — a distrust marker,
   typically margin 0, not errors corrected (04-score.md § Synthetic UEC).
-- `corners`/`meta.version`/`ec_level`/`mask` come from `rqrr`: from its
-  decode, from a grid it detected but could not decode that the scanner
-  error-corrected itself (FNC1, Hanzi and structured-append symbols;
-  `engines` may then list `rxing` alone), or from the S5 rescue candidate.
+- `qr_grid` was `rqrr` in the reports of 0.15 and older, in `engines` and as
+  the `reader` of an occurrence. The types keep that value, so they still read
+  an old report; no newer report holds it. As ever, the schema to check a
+  report with is the one of the version that wrote it (§ Machine-readable
+  mirrors).
+- `corners`/`meta.version`/`ec_level`/`mask` come from `qr_grid`, the
+  scanner's reader of QR Code grids (07-pipeline.md § Engine roles), or
+  from the S5 rescue candidate.
   `rxing` measures no geometry: a symbol only `rxing` read carries `null`
   corners, version and mask, and the EC level its decoder states —
   `ec_level` is the one `meta` field such a read fills. (Micro QR/rMQR
@@ -118,10 +122,7 @@ Semantics that bite:
   axis skipped) samples nothing: the same symbol keeps `null` there. For a
   symbol decoded mirrored, `ec_level` and `mask` are those of
   the orientation that decoded, and the score measures that orientation
-  (04-score.md § UEC). An `rqrr` decode whose grid the scanner could not
-  verify (07-pipeline.md property 6) carries no stream, version, EC level
-  or mask — and then no structural or ISO section — unless that sampling
-  of the image verifies it and states them. The scanner also
+  (04-score.md § UEC). The scanner also
   samples symbols internally (the re-read, 07-pipeline.md property 6) and
   uses every engine's corner points to keep the reads of different symbols
   apart; it publishes no re-read. What every reader measured of each copy
@@ -163,7 +164,7 @@ optional fields.
 
 For the QR family (`qr_code` · `micro_qr_code` ·
 `rectangular_micro_qr_code`), `raw` is the original payload on every decode
-path (`rxing`, `rqrr`, `rescue`), as ISO/IEC 18004 defines the data:
+path (`rxing`, `qr_grid`, `rescue`), as ISO/IEC 18004 defines the data:
 
 - ECI designators, mode indicators and character counts are excluded;
 - numeric and alphanumeric data appear as ASCII, byte data verbatim;
@@ -520,7 +521,7 @@ where each physical copy of that content was measured: at least one, at most
   "geometry": {
     "kind":   "quad" | "segment" | "partial" | "unavailable",
     "points": [Point],            // quad 4 · segment 2 · partial 1..8 · unavailable 0
-    "reader": "rxing" | "rqrr" | null  // the reader that measured the points;
+    "reader": "rxing" | "qr_grid" | null  // the reader that measured the points;
                                   // null exactly when "unavailable"
   },
   "red_ratio": number,            // optional: "The red of a copy", below
@@ -549,7 +550,7 @@ conventions):
 
 | Symbology · reader | Geometry |
 |---|---|
-| QR Code · `rqrr` | `quad`: the outer corners of the grid it detected or decoded, also for a grid the scanner re-derived and the S5 rescue. Exact (within 0.01 px) at the four quarter turns, mirrored or not; between them a fit: mean offset 0.4–0.64 px from the true corners, worst ≈ 3 px, over 576 renders (0–360°, 3–8 px modules). |
+| QR Code · `qr_grid` | `quad`: the outer corners of the grid it found, for a read and for the S5 rescue. Exact (within 0.01 px) at the four quarter turns, mirrored or not; between them a fit: mean offset 0.4–0.64 px from the true corners, worst ≈ 3 px, over 576 renders (0–360°, 3–8 px modules). |
 | QR Code · `rxing` | `quad` from its sampler's corners, exact (within 0.01 px) at the four quarter turns, mirrored or not. A read of the ZXing-lineage fallback reader (07-pipeline.md § Engine roles): its finder centres as `partial`. |
 | Micro QR, rMQR · `rxing` | `quad` from the same sampler corners, exact upright. |
 | Data Matrix, Aztec · `rxing` | `quad` within one module of the symbol's corners. |
@@ -561,8 +562,7 @@ conventions):
 | MaxiCode · `rxing` | `unavailable`: the pinned decoder (`qrcode-ai-rxing` 0.10.1, as rxing 0.9.3) reports no points. |
 
 `reader` names the decoder that measured the geometry; it is never
-`rescue`. A rescued symbol or a grid the scanner re-derived is measured by
-`rqrr`, whose grid it is. `engines` (the consensus surface) and `reader`
+`rescue`. A rescued symbol is measured by `qr_grid`, whose grid it is. `engines` (the consensus surface) and `reader`
 answer different questions.
 
 **Grouping.** The footprints of every read of a detection, over every
@@ -598,7 +598,7 @@ most specific kind (a `quad` or `segment` before `partial`), then the one
 measured on the finest plane, then the earliest read.
 
 **Order and retention.** Occurrences are ordered by their earliest read
-(attempt order; within an attempt rxing, rqrr, re-derived grids, rescue).
+(attempt order; within an attempt rxing, qr_grid, rescue).
 A read keeps its 128 earliest distinct footprints and a detection groups
 its 256 earliest; it publishes the 16 earliest copies. A detection no
 reader located has exactly one `unavailable` occurrence. Whatever a
@@ -609,13 +609,12 @@ is unknown, not absent.
 refused, withheld or held read (07-pipeline.md property 6, § Acceptance)
 publishes no occurrence, and a footprint whose centre lies inside the place
 of a refused symbol naming that content is dropped even when the read
-stands on a parse made elsewhere: a refused copy is never an occurrence. A
-re-derived grid contributes its footprint only when it joins as a read.
+stands on a parse made elsewhere: a refused copy is never an occurrence.
 
 **Independence.** `corners`, `meta`, the score and `alpha` are unchanged
-by occurrences: `corners` keep rqrr's grid frame exactly as rqrr reported
-it (the score's sampling input), while an occurrence's `quad` carries the
-symbol's outer corners, corrected for rqrr's anchor. The two can differ by
+by occurrences: `corners` keep the frame of the grid as `qr_grid` finds it
+(the score's sampling input), while an occurrence's `quad` carries the
+symbol's outer corners, corrected for the anchor of that frame. The two can differ by
 a module or more; never derive one from the other. A content that is
 reconciled once has one primary score whatever its number of copies.
 
@@ -712,7 +711,7 @@ detection, score, grade or hint reads them.
     "stage":            "pyramid"|"direct"|"enhance"|"deep"|"rescue"|"small",
     "transforms_tried": number,  // attempts executed in this stage
     "ms":               number,  // wall-clock (NOT deterministic)
-    "detections_found": number   // RAW engine hits, PRE-merge (rxing+rqrr on one symbol = 2),
+    "detections_found": number   // RAW engine hits, PRE-merge (rxing+qr_grid on one symbol = 2),
                                  // before the re-read, refusals of other reads and
                                  // reconciliation — it includes hits the scanner later
                                  // refuses or holds for confirmation. Not hits: a decode
@@ -759,8 +758,7 @@ ECI it could not locate (07-pipeline.md property 2). `detections_found`
 includes hits the scanner refuses after collecting them or holds for
 confirmation, so a stage can count hits with no published detection —
 read `detections`, not this counter, to know what was found. It leaves out
-what the decoder step itself refuses: an `rqrr` decode whose grid parses
-malformed, and an `rxing` read a read check refuses (a DataBar or DataBar
+what the decoder step itself refuses: a grid that parses malformed, and an `rxing` read a read check refuses (a DataBar or DataBar
 Limited text that is no GTIN-14, a `]Q1` read whose bytes are not its text —
 07-pipeline.md property 6) or whose original bytes the adapter cannot
 establish; a confirmation decode's reads are counted nowhere
@@ -772,7 +770,7 @@ establish; a confirmation decode's reads are counted nowhere
 // `scanner` is illustrative — it carries whatever workspace release produced
 // the report. `pipeline` and `score_contract` are the normative compatibility
 // anchors (bumped only on breaking / semantic change).
-{ "scanner": "0.15.0", "pipeline": 6, "score_contract": 6 }
+{ "scanner": "0.15.0", "pipeline": 7, "score_contract": 6 }
 ```
 
 ## Capabilities
@@ -786,16 +784,17 @@ Flutter binding does not expose it in 0.12.
 ```jsonc
 {
   "versions":    Versions,      // the markers every report of this build carries
-  "engines":     [EngineKind],  // compiled in, in this order: rxing; rqrr, rescue
+  "engines":     [EngineKind],  // compiled in, in this order: rxing; qr_grid, rescue
   "symbologies": [Symbology]    // every symbology a compiled reader can return
 }
 ```
 
-- `engines` lists `rxing` with the `engine-rxing` feature, then `rqrr`
-  and `rescue` with `engine-rqrr`: the rescue stage only reconstructs grids
-  rqrr located, so it is present exactly when rqrr is.
+- `engines` lists `rxing` with the `engine-rxing` feature, then `qr_grid`
+  and `rescue` with `engine-qr-grid` (`engine-rqrr`, its name up to 0.15, is
+  the same feature): the rescue stage only reconstructs grids `qr_grid`
+  located, so it is present exactly when `qr_grid` is.
 - `symbologies` follows the `Symbology` order of the schema: all of them
-  with rxing, `qr_code` alone in an rqrr-only build. `Symbology` names
+  with rxing, `qr_code` alone in a build with `qr_grid` only. `Symbology` names
   every symbology in every build; this list is what the build can return.
 - A listed symbology says that a reader for it is compiled in. It does not
   say that a given image decodes, which profile reaches it, or how well

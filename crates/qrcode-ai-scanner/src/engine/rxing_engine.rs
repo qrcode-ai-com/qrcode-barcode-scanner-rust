@@ -20,7 +20,7 @@
 //! The decoded text is neither the payload nor the reading: content is
 //! interpreted once, in `engine::content` (a port read's text only says
 //! which complete double-byte decoding the engine chose, rule 1e). Version
-//! and corners are NOT published from the QR paths — rqrr supplies
+//! and corners are NOT published from the QR paths — `qr_grid` supplies
 //! geometry; the result points stay internal (they tell symbols apart and
 //! frame the re-read). Other symbologies carry the ISO/IEC 8859-1 bytes of
 //! the engine's text when it fits, else its UTF-8 (spec/01 § raw), and the
@@ -39,7 +39,7 @@ use super::RawDetection;
 use super::content::{EciEvidence, EngineReading, Fnc1, Segments};
 use super::identifier::{self as symbology_identifier, Stated};
 use super::linear_rows::Word;
-use super::locate::{Frame, LocateHint};
+use super::locate::LocateHint;
 use super::multi_reader::Reach;
 use super::occurrence::{Footprint, Kind};
 use super::scan_line::SecondLines;
@@ -1447,11 +1447,10 @@ fn locate_hint(
     }
     let hint = LocateHint {
         points: detection.location?,
-        frame: Frame::OuterCorners,
         inverted: inverted(result),
         ec: detection.ec?,
         versions: 1..=40,
-        modifier: Some(modifier),
+        modifier,
         declarations: true,
     };
     if unverified {
@@ -1528,7 +1527,7 @@ mod tests {
         assert_eq!(d.raw, b"parity check 1234");
         assert_eq!(d.engine, EngineKind::Rxing);
         assert_eq!(d.ec, Some(EcLevel::Q));
-        // the rxing 0.9.1 QR path supplies no geometry/stream — rqrr owns that
+        // the rxing 0.9.1 QR path supplies no geometry/stream — qr_grid owns that
         assert_eq!(d.version, None);
         assert!(d.corners.is_none() && d.masked_stream.is_none() && d.mask.is_none());
         assert_eq!(
@@ -1626,7 +1625,7 @@ mod tests {
             assert_eq!(read.raw, [0x93, 0xFA, 0x96, 0x7B], "{ec:?}");
             let hint = read.locate.as_ref().expect("a declarations re-read");
             assert!(
-                hint.declarations && hint.versions == (1..=40) && hint.modifier == Some(1),
+                hint.declarations && hint.versions == (1..=40) && hint.modifier == 1,
                 "{ec:?}: {hint:?}"
             );
         }
@@ -2919,7 +2918,7 @@ mod tests {
             .expect("]Q2: declarations to locate");
         assert!(hint.declarations);
         assert_eq!(hint.versions, 1..=40);
-        assert_eq!(hint.modifier, Some(2));
+        assert_eq!(hint.modifier, 2);
         assert_eq!(hint.ec, EcLevel::M);
         assert!(!hint.inverted);
         assert_eq!(Some(hint.points), qr(&found).location);

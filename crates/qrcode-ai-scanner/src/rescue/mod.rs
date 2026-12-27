@@ -1,9 +1,9 @@
 //! S5 rescue — erasure-aware decoding of symbols the engines gave up on.
 //!
 //! The artistic failure mode: a logo / texture zone corrupts more codewords
-//! than plain RS tolerates (`t > ⌊(d−p)/2⌋`), but rqrr still reads the grid
-//! geometry + format info (`get_raw_data` succeeds where `decode_to` dies).
-//! This stage re-decodes that stream itself: per-codeword CONFIDENCE from
+//! than plain RS tolerates (`t > ⌊(d−p)/2⌋`), but the grid's geometry and its
+//! format information still read. This stage decodes that stream once more:
+//! per-codeword CONFIDENCE from
 //! the module luma margins → low-confidence codewords become ERASURES →
 //! errors-and-erasures RS (`e + 2t ≤ d − p`, twice the budget exactly where
 //! the art lives) → bitstream parse. Refusal-biased at every step: a rescue
@@ -15,9 +15,10 @@
 //! Halftone QR, Chu et al. 2013 (10.1145/2508363.2508408).
 //!
 //! The codeword half of this module (unmask → de-interleave → RS → segment
-//! parse) is also the scanner's own view of streams the engines DID decode:
-//! [`rederive`] recovers the ECI structure rqrr discards, and
-//! [`version_of_data`] lets rxing's codeword output be parsed.
+//! parse) is also how the scanner reads a stream outside S5: [`rederive`]
+//! reads every grid of a pass (the grid reader's `decide`) and the grids of
+//! the re-read, and [`version_of_data`] lets rxing's codeword output be
+//! parsed.
 
 pub(crate) mod bitstream;
 mod ee;
@@ -30,16 +31,15 @@ use crate::input::LumaImage;
 use crate::matrix::deinterleave::{Block, deinterleave};
 use crate::matrix::sampler::GridSampler;
 use crate::matrix::version_db::format_bits_index;
-use crate::matrix::zigzag::{unmask_to_codewords, zigzag_positions};
+use crate::matrix::zigzag::{placement, unmask_to_codewords};
 use crate::report::{EcLevel, Point};
 use bitstream::{Parsed, PortRead};
 
-/// Rescue candidates a walk keeps (S5 cost is per candidate), re-derives per
-/// attempt — and the undecodable grids per rqrr pass whose orientation is
-/// decided (two clean RS passes each, inside the engine call).
+/// Rescue candidates a walk keeps: what S5 costs is counted by candidate.
 pub(crate) const MAX_CANDIDATES: usize = 4;
 
-/// A grid the engines detected but could not decode — the rescue input.
+/// A grid found and not read, or read past the Annex B reserve — the rescue
+/// input.
 #[derive(Debug, Clone)]
 pub(crate) struct RescueCandidate {
     pub stream: MaskedStream,
@@ -58,10 +58,6 @@ pub(crate) struct RescueCandidate {
     /// the corners stay the detected grid's, so the rescue samples module
     /// margins transposed too.
     pub transposed: bool,
-    /// The clean re-derivation (plain RS) that chose this orientation, when
-    /// the engine pass decided it — the ladder reuses it instead of running
-    /// the same RS again. `None`: not decided there (the grid as sampled).
-    pub rederived: Option<Rederived>,
 }
 
 /// A successful rescue — feeds the normal merge/report path.
@@ -173,7 +169,7 @@ fn codeword_margins(
     let version = usize::from(candidate.version);
     let modules = u32::from(candidate.version) * 4 + 17;
     let sampler = GridSampler::new(luma, candidate.corners, modules)?;
-    let positions = zigzag_positions(version);
+    let positions = placement(version);
     if positions.len() < total_codewords * 8 {
         return None;
     }
@@ -181,16 +177,11 @@ fn codeword_margins(
     // symbol-local threshold: midpoint of the sampled extremes (percentile
     // trim for photographic noise)
     let mut all = Vec::with_capacity(total_codewords * 8);
-    #[expect(
-        clippy::cast_possible_wrap,
-        clippy::cast_possible_truncation,
-        reason = "module coords ≤ 177"
-    )]
     for &(y, x) in positions.iter().take(total_codewords * 8) {
         // a transposed stream's module (row y, column x) is the detected
         // grid's (row x, column y)
         let (column, row) = if candidate.transposed { (y, x) } else { (x, y) };
-        all.push(sampler.module(column as i32, row as i32)?);
+        all.push(sampler.module(i32::from(column), i32::from(row))?);
     }
     let mut sorted = all.clone();
     sorted.sort_unstable();
@@ -319,16 +310,13 @@ pub(crate) enum Acceptance {
     /// npar` — the guard of [`attempt`].
     Scanner,
     /// Plain RS, `2t ≤ npar` — only `p` is relaxed (v1-L 3, v1-M and v2-L 2,
-    /// v1-Q/H and v3-L 1 codewords) — for every stream an engine read or
-    /// detected: the grid rqrr decoded, a grid it detected but could not
-    /// decode, the re-read at an engine's corner points. A block is within
-    /// `⌊npar/2⌋` of at most one codeword, which rqrr's decoder (Berlekamp-
-    /// Massey, then a syndrome re-check) takes too, so a stream verifying in
-    /// the orientation rqrr decoded reproduces the codewords it accepted.
-    /// Elsewhere a re-derivation only ever adds declarations to, or refuses,
-    /// a read of the very bytes it parses: it never publishes bytes no
-    /// engine read. Which orientation verifies is checked, never assumed
-    /// (the rqrr adapter's `settle`): two different results decide nothing.
+    /// v1-Q/H and v3-L 1 codewords) — for a grid found in the image and for
+    /// the re-read at an engine's corner points. A block is within
+    /// `⌊npar/2⌋` of at most one codeword. A grid's word past the reserve is
+    /// a read with a negative [`Margin`], which waits for another
+    /// (07-pipeline § Acceptance). A re-read only ever adds declarations to,
+    /// or refuses, a read of the very bytes it parses: it never publishes
+    /// bytes no engine read.
     Engine,
 }
 
@@ -362,29 +350,10 @@ pub(crate) enum Rederived {
         /// See [`bitstream::port_read`].
         port: Option<PortRead>,
     },
-    /// No verified codewords, and why.
-    Unverified(Unverified),
-}
-
-/// Why a re-derivation verified no codewords.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub(crate) enum Unverified {
-    /// No orientation error-corrects: a stream shorter than its version, a
-    /// block beyond RS capacity or past the acceptance's budget — e.g. the
-    /// unmirrored read of a symbol the engine decoded mirrored. An engine
-    /// that decoded such a grid took a word the scanner's bounded decoder
-    /// refuses.
-    NothingVerifies,
-    /// Both orientations error-correct, to different results (crafted
-    /// grids): nothing is decided either way.
-    #[cfg_attr(
-        not(feature = "engine-rqrr"),
-        allow(
-            dead_code,
-            reason = "only rqrr's grids are re-derived in both orientations"
-        )
-    )]
-    Ambiguous,
+    /// No verified codewords: a stream shorter than its version, a block
+    /// beyond RS capacity or past the acceptance's budget — e.g. a mirrored
+    /// symbol read as sampled.
+    Unverified,
 }
 
 /// Re-derive the segment structure of a sampled stream — the clean path of
@@ -397,22 +366,21 @@ pub(crate) fn rederive(
     mask: u8,
     acceptance: Acceptance,
 ) -> Rederived {
-    let nothing = Rederived::Unverified(Unverified::NothingVerifies);
     if !(1..=40).contains(&version) {
-        return nothing;
+        return Rederived::Unverified;
     }
     let Some(codewords) =
         unmask_to_codewords(&stream.bits, stream.bit_len, usize::from(version), mask)
     else {
-        return nothing;
+        return Rederived::Unverified;
     };
     let reserved = acceptance.reserve(version, ec);
     let Some((data, counts)) = corrected_data(&codewords, version, ec, reserved, |_| Vec::new())
     else {
-        return nothing;
+        return Rederived::Unverified;
     };
     let Some(margin) = margin(&counts, version, ec) else {
-        return nothing;
+        return Rederived::Unverified;
     };
     match bitstream::parse(&data, version) {
         Some(parsed) => Rederived::Parsed { parsed, margin },
@@ -573,7 +541,7 @@ pub(crate) mod fuzz_api {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "engine-qr-grid"))]
 mod probe {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
@@ -592,36 +560,7 @@ mod probe {
         let bytes = std::fs::read(path).unwrap();
         let planes = normalize(&ImageInput::encoded(&bytes), &Limits::default()).unwrap();
         let luma = &planes.luma;
-        let width = luma.width() as usize;
-        let data = luma.data();
-        let mut prepared =
-            rqrr::PreparedImage::prepare_from_greyscale(width, luma.height() as usize, |x, y| {
-                data[y * width + x]
-            });
-        for grid in prepared.detect_grids() {
-            let (meta, raw_data) = grid.get_raw_data().unwrap();
-            let candidate = RescueCandidate {
-                stream: crate::engine::MaskedStream {
-                    bits: raw_data.data[..raw_data.len.div_ceil(8)].to_vec(),
-                    bit_len: raw_data.len,
-                },
-                corners: grid.bounds.map(|p| Point {
-                    x: p.x as f32,
-                    y: p.y as f32,
-                }),
-                pixel: crate::engine::occurrence::UNIT_PIXEL,
-                version: u8::try_from(meta.version.0).unwrap(),
-                ec: match meta.ecc_level {
-                    0 => EcLevel::M,
-                    1 => EcLevel::L,
-                    2 => EcLevel::H,
-                    _ => EcLevel::Q,
-                },
-                mask: u8::try_from(meta.mask).unwrap(),
-                inverted: false,
-                transposed: false,
-                rederived: None,
-            };
+        for candidate in crate::engine::candidates(luma, false) {
             println!(
                 "candidate: v{} ec={:?} mask={} bit_len={}",
                 candidate.version, candidate.ec, candidate.mask, candidate.stream.bit_len
@@ -664,7 +603,7 @@ mod probe {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "engine-qr-grid"))]
 mod differential {
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
@@ -672,62 +611,32 @@ mod differential {
     use crate::input::{ImageInput, Limits};
     use crate::transform::normalize;
 
-    /// The whole rescue pipeline must agree byte-for-byte with rqrr's own
-    /// decode on every clean corpus fixture — pins unmask + deinterleave +
-    /// E&E (zero-correction path) + the bitstream parser in one sweep.
+    /// The whole rescue pipeline must agree byte-for-byte with what rqrr
+    /// gave on every clean corpus fixture (`qr_record`) — pins unmask +
+    /// deinterleave + E&E (zero-correction path) + the bitstream parser in one
+    /// sweep.
     #[test]
     fn rescue_pipeline_matches_engine_bytes_on_clean_corpus() {
         let dir = format!("{}/../../fixtures/clean", env!("CARGO_MANIFEST_DIR"));
         let mut checked = 0usize;
         for entry in std::fs::read_dir(dir).unwrap() {
             let path = entry.unwrap().path();
-            if path.extension().and_then(|e| e.to_str()) != Some("png") {
+            let name = path.file_name().unwrap().to_str().unwrap();
+            let theirs = crate::engine::rqrr_reads_in(&format!("fixtures/clean/{name}"));
+            if theirs.is_empty() {
                 continue;
             }
             let bytes = std::fs::read(&path).unwrap();
             let planes = normalize(&ImageInput::encoded(&bytes), &Limits::default()).unwrap();
             let luma = &planes.luma;
-            let width = luma.width() as usize;
-            let data = luma.data();
-            let mut prepared = rqrr::PreparedImage::prepare_from_greyscale(
-                width,
-                luma.height() as usize,
-                |x, y| data[y * width + x],
-            );
-            for grid in prepared.detect_grids() {
-                let mut engine_raw = Vec::new();
-                let Ok(meta) = grid.decode_to(&mut engine_raw) else {
-                    continue;
-                };
-                let Ok((_, raw_data)) = grid.get_raw_data() else {
-                    continue;
-                };
-                let candidate = RescueCandidate {
-                    stream: crate::engine::MaskedStream {
-                        bits: raw_data.data[..raw_data.len.div_ceil(8)].to_vec(),
-                        bit_len: raw_data.len,
-                    },
-                    corners: grid.bounds.map(|p| Point {
-                        x: p.x as f32,
-                        y: p.y as f32,
-                    }),
-                    pixel: crate::engine::occurrence::UNIT_PIXEL,
-                    version: u8::try_from(meta.version.0).unwrap(),
-                    ec: match meta.ecc_level {
-                        0 => EcLevel::M,
-                        1 => EcLevel::L,
-                        2 => EcLevel::H,
-                        _ => EcLevel::Q,
-                    },
-                    mask: u8::try_from(meta.mask).unwrap(),
-                    inverted: false,
-                    transposed: false,
-                    rederived: None,
-                };
+            let found = crate::engine::candidates(luma, false);
+            assert!(!found.is_empty(), "no grid in {path:?}");
+            for candidate in found {
+                let engine = |raw: &[u8]| theirs.contains(&(raw.len(), crate::engine::hash(raw)));
                 let rescued = attempt(luma, &candidate)
                     .unwrap_or_else(|| panic!("rescue pipeline failed on clean {path:?}"));
-                assert_eq!(
-                    rescued.raw, engine_raw,
+                assert!(
+                    engine(&rescued.raw),
                     "byte divergence vs engine on {path:?}"
                 );
                 // the clean re-derivation (no erasures) is the same path
@@ -738,10 +647,10 @@ mod differential {
                     candidate.mask,
                     Acceptance::Engine,
                 ) {
-                    Rederived::Parsed { parsed, .. } => assert_eq!(
-                        parsed.bytes, engine_raw,
-                        "re-derivation diverges on {path:?}"
-                    ),
+                    Rederived::Parsed { parsed, .. } => {
+                        let same = engine(&parsed.bytes);
+                        assert!(same, "re-derivation diverges on {path:?}");
+                    }
                     other => panic!("re-derivation failed on clean {path:?}: {other:?}"),
                 }
                 checked += 1;
@@ -834,6 +743,7 @@ pub(crate) mod test_symbols {
     }
 
     /// [`from_codewords`], left-right mirrored.
+    #[cfg(feature = "engine-qr-grid")]
     pub(crate) fn from_codewords_mirrored(
         version: qrcode::Version,
         ec: qrcode::EcLevel,
@@ -1003,6 +913,7 @@ pub(crate) mod test_symbols {
 
     /// Symbols of equal width side by side on one canvas (6 px modules,
     /// 4-module quiet zones around and between them).
+    #[cfg(feature = "engine-qr-grid")]
     pub(crate) fn row(symbols: &[(Vec<qrcode::Color>, usize)]) -> LumaImage {
         const SCALE: usize = 6;
         const QUIET: usize = 4;
@@ -1046,57 +957,20 @@ pub(crate) mod test_symbols {
     }
 }
 
-#[cfg(test)]
+#[cfg(all(test, feature = "engine-qr-grid"))]
 mod codewords {
     //! The shared codeword path on symbols an engine never misreads: the
-    //! clean re-derivation, the rescue's view of FNC1 symbols rqrr refuses,
-    //! and the data-capacity table rxing's general reader needs.
+    //! clean re-derivation, the rescue's view of FNC1 symbols, and the
+    //! data-capacity table rxing's general reader needs.
     #![allow(clippy::unwrap_used, clippy::expect_used, clippy::cast_precision_loss)]
 
     use super::test_symbols::{from_codewords, from_corrupted_codewords, from_segments, stream};
     use super::*;
     use crate::engine::content::EciMark;
 
-    /// Every grid rqrr detects: its own decode result + the rescue input.
-    fn grids(luma: &LumaImage) -> Vec<(Option<Vec<u8>>, RescueCandidate)> {
-        let width = luma.width() as usize;
-        let data = luma.data();
-        let mut prepared =
-            rqrr::PreparedImage::prepare_from_greyscale(width, luma.height() as usize, |x, y| {
-                data[y * width + x]
-            });
-        prepared
-            .detect_grids()
-            .into_iter()
-            .map(|grid| {
-                let mut decoded = Vec::new();
-                let engine = grid.decode_to(&mut decoded).ok().map(|_| decoded);
-                let (meta, raw_data) = grid.get_raw_data().unwrap();
-                let candidate = RescueCandidate {
-                    stream: MaskedStream {
-                        bits: raw_data.data[..raw_data.len.div_ceil(8)].to_vec(),
-                        bit_len: raw_data.len,
-                    },
-                    corners: grid.bounds.map(|p| Point {
-                        x: p.x as f32,
-                        y: p.y as f32,
-                    }),
-                    pixel: crate::engine::occurrence::UNIT_PIXEL,
-                    version: u8::try_from(meta.version.0).unwrap(),
-                    ec: match meta.ecc_level {
-                        0 => EcLevel::M,
-                        1 => EcLevel::L,
-                        2 => EcLevel::H,
-                        _ => EcLevel::Q,
-                    },
-                    mask: u8::try_from(meta.mask).unwrap(),
-                    inverted: false,
-                    transposed: false,
-                    rederived: None,
-                };
-                (engine, candidate)
-            })
-            .collect()
+    /// Every grid of `luma` read as sampled: the rescue input.
+    fn grids(luma: &LumaImage) -> Vec<RescueCandidate> {
+        crate::engine::candidates(luma, false)
     }
 
     fn rederived(candidate: &RescueCandidate, acceptance: Acceptance) -> Rederived {
@@ -1110,19 +984,17 @@ mod codewords {
     }
 
     #[test]
-    fn rederivation_recovers_the_declaration_rqrr_discards() {
+    fn rederivation_recovers_the_declaration_of_a_stream() {
         let luma = from_segments(qrcode::Version::Normal(3), qrcode::EcLevel::M, |b| {
             b.push_eci_designator(4)?;
             b.push_byte_data(&[0xA1])
         });
         let grids = grids(&luma);
         assert_eq!(grids.len(), 1);
-        let (engine, candidate) = &grids[0];
-        assert_eq!(engine.as_deref(), Some(&[0xA1][..]), "rqrr: bytes only");
-        let Rederived::Parsed { parsed, .. } = rederived(candidate, Acceptance::Engine) else {
+        let Rederived::Parsed { parsed, .. } = rederived(&grids[0], Acceptance::Engine) else {
             panic!("a clean stream re-derives");
         };
-        assert_eq!(parsed.bytes, vec![0xA1], "same bytes as rqrr");
+        assert_eq!(parsed.bytes, vec![0xA1]);
         assert_eq!(parsed.eci, vec![EciMark { value: 4, start: 0 }]);
     }
 
@@ -1139,7 +1011,7 @@ mod codewords {
             );
             let found = grids(&luma);
             assert_eq!(found.len(), 1, "{bits}");
-            attempt(&luma, &found[0].1).map(|rescued| rescued.raw)
+            attempt(&luma, &found[0]).map(|rescued| rescued.raw)
         };
         let abc = "0100 00000011 01100001 01100010 01100011";
         assert_eq!(rescued(&format!("{abc} 0000")), Some(b"abc".to_vec()));
@@ -1156,18 +1028,16 @@ mod codewords {
 
     #[test]
     fn a_malformed_designator_is_refused_by_the_rederivation_too() {
-        // ECI with a 111xxxxx first codeword, then byte "abc": rqrr reads
-        // the designator as one byte and decodes "abc"; the shared parser —
+        // ECI with a 111xxxxx first codeword, then byte "abc": rqrr read
+        // the designator as one byte and decoded "abc"; the shared parser —
         // here behind real RS-verified codewords — refuses the stream, and
         // so does rxing's port: no read to veto.
         let data = stream("0111 11100000 0100 00000011 01100001 01100010 01100011 0000");
         let luma = from_codewords(qrcode::Version::Normal(1), qrcode::EcLevel::M, &data);
         let found = grids(&luma);
         assert_eq!(found.len(), 1);
-        let (engine, candidate) = &found[0];
-        assert_eq!(engine.as_deref(), Some(&b"abc"[..]), "rqrr guesses");
         assert_eq!(
-            rederived(candidate, Acceptance::Engine),
+            rederived(&found[0], Acceptance::Engine),
             Rederived::Malformed { port: None }
         );
         // above the register, the port still signals a designator and reads
@@ -1176,7 +1046,7 @@ mod codewords {
             stream("0111 11001111 01000010 01000000 0100 00000011 01100001 01100010 01100011 0000");
         let luma = from_codewords(qrcode::Version::Normal(1), qrcode::EcLevel::M, &data);
         assert_eq!(
-            rederived(&grids(&luma)[0].1, Acceptance::Engine),
+            rederived(&grids(&luma)[0], Acceptance::Engine),
             Rederived::Malformed {
                 port: Some(PortRead {
                     bytes: b"abc".to_vec(),
@@ -1190,7 +1060,7 @@ mod codewords {
         let data = stream("0111 00000100 0100 00000011 01100001 01100010 01100011 0000");
         let luma = from_codewords(qrcode::Version::Normal(1), qrcode::EcLevel::M, &data);
         let found = grids(&luma);
-        let Rederived::Parsed { parsed, .. } = rederived(&found[0].1, Acceptance::Engine) else {
+        let Rederived::Parsed { parsed, .. } = rederived(&found[0], Acceptance::Engine) else {
             panic!("a well-formed designator re-derives");
         };
         assert_eq!(parsed.bytes, b"abc");
@@ -1205,28 +1075,28 @@ mod codewords {
             b.push_eci_designator(4)?;
             b.push_byte_data(&[0xA1])
         });
-        let mut candidate = grids(&luma).remove(0).1;
+        let mut candidate = grids(&luma).remove(0);
         for byte in &mut candidate.stream.bits {
             *byte = !*byte;
         }
         for acceptance in [Acceptance::Scanner, Acceptance::Engine] {
             assert!(matches!(
                 rederived(&candidate, acceptance),
-                Rederived::Unverified(Unverified::NothingVerifies)
+                Rederived::Unverified
             ));
         }
         // and a version outside the table never reaches the parser
         candidate.version = 41;
         assert!(matches!(
             rederived(&candidate, Acceptance::Engine),
-            Rederived::Unverified(Unverified::NothingVerifies)
+            Rederived::Unverified
         ));
     }
 
     #[test]
     fn the_annex_b_reserve_binds_the_scanners_acceptance_not_an_engines() {
         // v1-M (10 parity codewords, p = 2), ECI 4 + byte A1, five codewords
-        // corrupted: plain RS corrects them (rqrr decodes), but 2·5 + 2 > 10
+        // corrupted: plain RS corrects them, but 2·5 + 2 > 10
         let data = stream("0111 00000100 0100 00000001 10100001 0000");
         let corrupt = [6, 8, 10, 12, 14];
         let luma = from_corrupted_codewords(
@@ -1235,17 +1105,16 @@ mod codewords {
             &data,
             &corrupt,
         );
-        let (engine, candidate) = grids(&luma).remove(0);
-        assert_eq!(engine.as_deref(), Some(&[0xA1][..]), "rqrr corrects five");
+        let candidate = grids(&luma).remove(0);
         assert!(
             matches!(
                 rederived(&candidate, Acceptance::Scanner),
-                Rederived::Unverified(Unverified::NothingVerifies)
+                Rederived::Unverified
             ),
             "the scanner's own acceptance keeps the reserve"
         );
         let Rederived::Parsed { parsed, .. } = rederived(&candidate, Acceptance::Engine) else {
-            panic!("rqrr's acceptance: plain RS");
+            panic!("an engine's acceptance: plain RS");
         };
         assert_eq!(parsed.bytes, vec![0xA1]);
         assert_eq!(parsed.eci, vec![EciMark { value: 4, start: 0 }]);
@@ -1256,24 +1125,11 @@ mod codewords {
             &data,
             &corrupt[..4],
         );
-        let (_, candidate) = grids(&luma).remove(0);
+        let candidate = grids(&luma).remove(0);
         assert!(matches!(
             rederived(&candidate, Acceptance::Scanner),
             Rederived::Parsed { .. }
         ));
-    }
-
-    /// A grid with x and y swapped — how a mirrored symbol reads right.
-    struct Transposed<'g, G>(&'g G);
-
-    impl<G: rqrr::BitGrid> rqrr::BitGrid for Transposed<'_, G> {
-        fn size(&self) -> usize {
-            self.0.size()
-        }
-
-        fn bit(&self, y: usize, x: usize) -> bool {
-            self.0.bit(x, y)
-        }
     }
 
     /// A v2-M symbol whose every module has its own luma (dark 10-69,
@@ -1317,43 +1173,16 @@ mod codewords {
         // stream: its S5 margins must be the unmirrored candidate's, value
         // for value — and reading them untransposed measures other modules
         let upright = graded(false);
-        let (_, sampled) = grids(&upright).remove(0);
+        let sampled = grids(&upright).remove(0);
         let codewords = 44; // v2: 44 codewords
         let expected = codeword_margins(&upright, &sampled, codewords).unwrap();
         let mirrored = graded(true);
-        let width = mirrored.width() as usize;
-        let data = mirrored.data();
-        let mut prepared = rqrr::PreparedImage::prepare_from_greyscale(
-            width,
-            mirrored.height() as usize,
-            |x, y| data[y * width + x],
-        );
-        let grid = prepared.detect_grids().remove(0);
-        let (meta, raw_data) = rqrr::Grid::new(Transposed(&grid.grid))
-            .get_raw_data()
-            .unwrap();
-        let mut transposed = RescueCandidate {
-            stream: MaskedStream {
-                bits: raw_data.data[..raw_data.len.div_ceil(8)].to_vec(),
-                bit_len: raw_data.len,
-            },
-            corners: grid.bounds.map(|p| Point {
-                x: p.x as f32,
-                y: p.y as f32,
-            }),
-            pixel: crate::engine::occurrence::UNIT_PIXEL,
-            version: u8::try_from(meta.version.0).unwrap(),
-            ec: sampled.ec,
-            mask: u8::try_from(meta.mask).unwrap(),
-            inverted: false,
-            transposed: true,
-            rederived: None,
-        };
-        // the same symbol read the same way (rqrr's thresholding of graded
-        // modules may flip a bit or two — the margins read the luma itself)
+        let mut transposed = crate::engine::candidates(&mirrored, true).remove(0);
+        // the same symbol read the same way (the threshold may flip a graded
+        // module or two — the margins read the luma itself)
         assert_eq!(
-            (transposed.version, transposed.mask),
-            (sampled.version, sampled.mask)
+            (transposed.version, transposed.ec, transposed.mask),
+            (sampled.version, sampled.ec, sampled.mask)
         );
         let margins = codeword_margins(&mirrored, &transposed, codewords).unwrap();
         assert_eq!(margins, expected);
@@ -1364,14 +1193,13 @@ mod codewords {
 
     #[test]
     fn rescue_reads_fnc1_second_with_its_indicator_and_double_percent_once() {
-        // rqrr refuses both FNC1 modes, so these are rescue inputs; the
-        // rescue publishes what rxing's port and ISO 15424 transmit
+        // the rescue reads both FNC1 modes and publishes what rxing's port and
+        // ISO 15424 transmit
         let luma = from_segments(qrcode::Version::Normal(3), qrcode::EcLevel::M, |b| {
             b.push_fnc1_second_position(37)?;
             b.push_byte_data(b"abc")
         });
-        let (engine, candidate) = grids(&luma).remove(0);
-        assert!(engine.is_none(), "rqrr refuses FNC1 symbols");
+        let candidate = grids(&luma).remove(0);
         let rescued = attempt(&luma, &candidate).expect("a clean stream rescues");
         assert_eq!(rescued.raw, b"37abc");
         assert_eq!(rescued.fnc1, Fnc1::Second, "an AIM application, not GS1");
@@ -1380,7 +1208,7 @@ mod codewords {
             b.push_fnc1_first_position()?;
             b.push_alphanumeric_data(b"10AB%%C")
         });
-        let (_, candidate) = grids(&luma).remove(0);
+        let candidate = grids(&luma).remove(0);
         let rescued = attempt(&luma, &candidate).expect("a clean stream rescues");
         assert_eq!(rescued.raw, b"10AB%C", "%% is one literal %, never two GS");
         assert_eq!(rescued.fnc1, Fnc1::First);
@@ -1418,8 +1246,7 @@ mod codewords {
         let v1 = qrcode::Version::Normal(1);
         for (corrupt, margin) in [(&[0, 2][..], 0), (&[0, 2, 4][..], -1)] {
             let luma = from_corrupted_codewords(v1, qrcode::EcLevel::L, &abc, corrupt);
-            let (engine, candidate) = grids(&luma).remove(0);
-            assert_eq!(engine.as_deref(), Some(&b"abc"[..]), "{corrupt:?}");
+            let candidate = grids(&luma).remove(0);
             let Rederived::Parsed {
                 parsed,
                 margin: got,
@@ -1442,14 +1269,14 @@ mod codewords {
             &abc,
             &block0,
         );
-        let (_, candidate) = grids(&luma).remove(0);
+        let candidate = grids(&luma).remove(0);
         assert!(matches!(
             rederived(&candidate, Acceptance::Engine),
             Rederived::Parsed { margin: 0, .. }
         ));
         // a clean stream keeps its whole budget: v1-L ⌊(7 − 3)/2⌋ = 2
         let luma = from_codewords(v1, qrcode::EcLevel::L, &abc);
-        let (_, candidate) = grids(&luma).remove(0);
+        let candidate = grids(&luma).remove(0);
         assert!(matches!(
             rederived(&candidate, Acceptance::Engine),
             Rederived::Parsed { margin: 2, .. }
@@ -1466,7 +1293,7 @@ mod codewords {
         let gray: Vec<usize> = (28..40).collect();
         for (gray, margin) in [(&gray[..], 2), (&[][..], 8)] {
             let luma = test_symbols::smudged_v2m(&clean, gray);
-            let (_, candidate) = grids(&luma).remove(0);
+            let candidate = grids(&luma).remove(0);
             let rescued = attempt(&luma, &candidate).expect("within the floor");
             assert_eq!(
                 (rescued.raw.as_slice(), rescued.margin),
@@ -1512,6 +1339,8 @@ mod pins {
     )]
 
     use super::*;
+    use crate::engine::locate::{decode_format, format_words, masked_stream};
+    use crate::matrix::zigzag::zigzag_positions;
 
     // ── protection() · ISO/IEC 18004 Annex B misdecode-protection `p` ──
 
@@ -1656,7 +1485,6 @@ mod pins {
             mask: 0,
             inverted: false,
             transposed: false,
-            rederived: None,
         };
         (LumaImage::new(data, DIM, DIM), candidate)
     }
@@ -1677,13 +1505,12 @@ mod pins {
                 errors,
             );
             assert_eq!(width, 21);
-            let grid = rqrr::Grid::new(rqrr::SimpleGrid::from_func(width, |x, y| {
-                colors[y * width + x] == qrcode::Color::Dark
-            }));
-            let (meta, raw) = grid.get_raw_data().expect("the actual masked grid");
-            assert_eq!((meta.version.0, meta.ecc_level, raw.len), (1, 0, 208));
-            let mask = u8::try_from(meta.mask).unwrap();
-            let codewords = unmask_to_codewords(&raw.data, raw.len, 1, mask).unwrap();
+            let dark =
+                |row: usize, column: usize| colors[row * width + column] == qrcode::Color::Dark;
+            let (ec, mask) = decode_format(format_words(width, &dark)[0]).unwrap();
+            let raw = masked_stream(width, &dark);
+            assert_eq!((ec, raw.bit_len), (EcLevel::M, 208));
+            let codewords = unmask_to_codewords(&raw.bits, raw.bit_len, 1, mask).unwrap();
             assert_eq!(codewords.len(), 26);
             words.push(codewords);
             if !errors.is_empty() {
@@ -1717,10 +1544,7 @@ mod pins {
                 .collect();
             let (luma, mut candidate) = v1_luma(&sampled);
             candidate.mask = mask;
-            candidate.stream = MaskedStream {
-                bits: raw.data[..26].to_vec(),
-                bit_len: raw.len,
-            };
+            candidate.stream = raw.clone();
             let margins = codeword_margins(&luma, &candidate, 26).unwrap();
             assert_eq!(margins.len(), 26);
             for (i, measured) in margins.iter().enumerate() {
@@ -1894,6 +1718,6 @@ mod acceptance {
         let clean = published(&drawn_v1l(&b));
         assert_eq!(clean.len(), 1);
         assert_eq!(clean[0].0, b"https://ex.am/p=1");
-        assert_eq!(clean[0].1, [EngineKind::Rxing, EngineKind::Rqrr]);
+        assert_eq!(clean[0].1, [EngineKind::Rxing, EngineKind::QrGrid]);
     }
 }

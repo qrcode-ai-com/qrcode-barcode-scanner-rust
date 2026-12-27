@@ -1,0 +1,183 @@
+{
+  "detections": [
+    {
+      "symbology": "qr_code",
+      "content": {
+        "text": "https://qrc-ai.com/76xMa",
+        "raw": "aHR0cHM6Ly9xcmMtYWkuY29tLzc2eE1h",
+        "charset": "utf8",
+        "symbology_identifier": "]Q1"
+      },
+      "payload": {
+        "kind": "url",
+        "url": "https://qrc-ai.com/76xMa"
+      },
+      "corners": [
+        {
+          "x": 78.0,
+          "y": 70.0
+        },
+        {
+          "x": 982.0,
+          "y": 68.0
+        },
+        {
+          "x": 992.0,
+          "y": 992.0
+        },
+        {
+          "x": 66.0,
+          "y": 974.0
+        }
+      ],
+      "meta": {
+        "version": 2,
+        "ec_level": "m",
+        "mask": 6,
+        "modules": 25,
+        "inverted": false
+      },
+      "engines": [
+        "rxing",
+        "rqrr"
+      ],
+      "occurrences": [
+        {
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 69.7292,
+                "y": 69.72679
+              },
+              {
+                "x": 945.9432,
+                "y": 69.26891
+              },
+              {
+                "x": 944.33417,
+                "y": 944.309
+              },
+              {
+                "x": 69.804924,
+                "y": 945.65155
+              }
+            ],
+            "reader": "rxing"
+          },
+          "red_ratio": 0.0
+        }
+      ]
+    }
+  ],
+  "score": {
+    "value": 100,
+    "weights_run": 100,
+    "grade": "excellent",
+    "axes": [
+      {
+        "axis": "resolution",
+        "passed": 5,
+        "total": 5,
+        "failed_at": null
+      },
+      {
+        "axis": "blur",
+        "passed": 5,
+        "total": 5,
+        "failed_at": null
+      },
+      {
+        "axis": "contrast",
+        "passed": 5,
+        "total": 5,
+        "failed_at": null
+      },
+      {
+        "axis": "perspective",
+        "passed": 5,
+        "total": 5,
+        "failed_at": null
+      },
+      {
+        "axis": "rotation",
+        "passed": 5,
+        "total": 5,
+        "failed_at": null
+      },
+      {
+        "axis": "lighting",
+        "passed": 5,
+        "total": 5,
+        "failed_at": null
+      }
+    ],
+    "structural": {
+      "finder_integrity": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "quiet_zone_ok": true
+    },
+    "uec": {
+      "margin": 1.0,
+      "grade": "a",
+      "worst_block_errors": 0,
+      "worst_block_capacity": 16
+    },
+    "iso15415": {
+      "symbol_contrast": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "modulation": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "axial_nonuniformity": {
+        "value": 0.001117092,
+        "grade": "a"
+      },
+      "fixed_pattern_damage": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "unused_error_correction": {
+        "value": 1.0,
+        "grade": "a"
+      },
+      "overall": "a"
+    }
+  },
+  "hints": [],
+  "trace": {
+    "stages": [
+      {
+        "stage": "pyramid",
+        "transforms_tried": 1,
+        "ms": 10.204841,
+        "detections_found": 2
+      },
+      {
+        "stage": "direct",
+        "transforms_tried": 1,
+        "ms": 1.406862,
+        "detections_found": 0
+      }
+    ],
+    "engine_panics": 0,
+    "total_ms": 12.314759,
+    "budget_exhausted": false,
+    "saturation": {
+      "reads": false,
+      "detections": false,
+      "occurrences": false
+    }
+  },
+  "versions": {
+    "scanner": "0.15.0",
+    "pipeline": 6,
+    "score_contract": 6
+  }
+}

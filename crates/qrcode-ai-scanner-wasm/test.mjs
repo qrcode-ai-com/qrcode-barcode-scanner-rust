@@ -37,7 +37,7 @@ const wasm = initSync({ module: readFileSync(new URL("./pkg/qrcode-barcode-scann
   assert.notEqual(wasm.bcmp(a, b, size), 0);
 }
 
-// The module links its own round (src/round.rs): rqrr rounds twice per sampled
+// The module links its own round (src/round.rs): the QR grids round twice per sampled
 // module with it. Like memcmp, it is an export and not part of the package's
 // API. Half values round away from zero, signed zeros keep their sign, and the
 // largest double below one half stays zero (a floor(x + 0.5) would give 1).
@@ -93,7 +93,8 @@ assert.deepEqual(capabilities(), {
     pipeline: markers.pipeline.const,
     score_contract: markers.score_contract.const,
   },
-  engines: schemaDefs.EngineKind.enum,
+  // rqrr is a name old reports hold, and no reader of this build
+  engines: schemaDefs.EngineKind.enum.filter((engine) => engine !== "rqrr"),
   symbologies: schemaDefs.Symbology.enum,
 });
 

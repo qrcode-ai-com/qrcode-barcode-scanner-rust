@@ -42,3 +42,10 @@ path = "fuzz_targets/fuzz_rescue_bitstream.rs"
 test = false
 doc = false
 bench = false
+
+[[bin]]
+name = "fuzz_qr_grid"
+path = "fuzz_targets/fuzz_qr_grid.rs"
+test = false
+doc = false
+bench = false

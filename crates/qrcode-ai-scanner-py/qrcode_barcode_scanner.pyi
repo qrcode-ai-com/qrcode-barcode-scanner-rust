@@ -82,7 +82,7 @@ class Capabilities(TypedDict):
     """The markers every report of this build carries: ``scanner``,
     ``pipeline`` and ``score_contract``."""
     engines: list[str]
-    """Decode engines compiled in, in this order: ``"rxing"``; ``"rqrr"`` and
+    """Decode engines compiled in, in this order: ``"rxing"``; ``"qr_grid"`` and
     its ``"rescue"`` stage."""
     symbologies: list[str]
     """Every symbology a compiled reader can return, in the schema's

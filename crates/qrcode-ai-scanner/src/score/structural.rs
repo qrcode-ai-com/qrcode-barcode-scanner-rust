@@ -1,7 +1,7 @@
 //! Structural checks — finder-pattern integrity + quiet zone.
 //!
 //! Works in module space via [`GridSampler`] (`crate::matrix::sampler`): the
-//! detection corners define a homography from the unit square onto the rqrr
+//! detection corners define a homography from the unit square onto the `qr_grid`
 //! bounds quad, and every check samples module centers through it. All
 //! thresholds are local and deterministic.
 
@@ -111,11 +111,11 @@ fn quiet_zone_ok(sampler: &GridSampler<'_>, modules: i32) -> bool {
     total > 0 && light * 100 >= total * 80
 }
 
-/// The smallest module, in pixels, whose ring is read where rqrr's bounds put
+/// The smallest module, in pixels, whose ring is read where `qr_grid`'s bounds put
 /// it: half a pixel off, a sample still takes its light from its own module.
 const LEAST_RING_PITCH: f32 = 2.0;
 
-/// The grid bounds the ring is read from. rqrr anchors its grid at the index
+/// The grid bounds the ring is read from. `qr_grid` anchors its grid at the index
 /// of a pixel, and the center of a module lies half a pixel back from there
 /// along the symbol's own first row and first column: ½((1, 1) − û − v̂) pixels
 /// put the anchor on the symbol's corner (`engine::occurrence`), less the half
@@ -170,7 +170,7 @@ pub(super) mod tests_support {
     use crate::ladder::{self, CancelToken, ScanConfig};
     use crate::transform::normalize;
 
-    /// Generate, decode via the ladder (real rqrr corners), return everything.
+    /// Generate, decode via the ladder (real `qr_grid` corners), return everything.
     pub(super) fn decoded_clean_for_probe() -> (LumaImage, [Point; 4], u8) {
         let code =
             qrcode::QrCode::with_error_correction_level(b"structural pin", qrcode::EcLevel::Q)

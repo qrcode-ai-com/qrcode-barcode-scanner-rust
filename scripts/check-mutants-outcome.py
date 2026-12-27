@@ -840,7 +840,7 @@ def self_test() -> int:
 
         # The versioned policy drops code this all-features run never
         # compiles — both shapes of the cfg(fuzzing) bridge (a function
-        # replaced, an operator inside one) and the rqrr-only stub of
+        # replaced, an operator inside one) and the qr_grid-only stub of
         # Binarized::black — and the stage-scope wall-clock shrinks, and
         # nothing beside them: not the compiled Binarized::black, not the
         # killable `+` twins, not the total-scope conversion.
@@ -850,26 +850,26 @@ def self_test() -> int:
             black = "Binarized<'a>::black"
             excluded = [
                 f"{core}/lib.rs:71:9: replace fuzzing::classify_text with ()",
-                f"{core}/rescue/mod.rs:474:9: replace fuzz_api::parse_bitstream with ()",
-                f"{core}/rescue/mod.rs:489:32: replace + with * in fuzz_api::parse_bitstream",
-                f"{core}/rescue/mod.rs:494:38: replace == with != in fuzz_api::parse_bitstream",
-                f"{core}/rescue/mod.rs:499:45: replace % with / in fuzz_api::parse_bitstream",
+                f"{core}/rescue/mod.rs:442:9: replace fuzz_api::parse_bitstream with ()",
+                f"{core}/rescue/mod.rs:457:32: replace + with * in fuzz_api::parse_bitstream",
+                f"{core}/rescue/mod.rs:462:38: replace == with != in fuzz_api::parse_bitstream",
+                f"{core}/rescue/mod.rs:467:45: replace % with / in fuzz_api::parse_bitstream",
                 f"{core}/lib.rs:87:17: delete ! in fuzzing::correct_block",
-                f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with None",
-                f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with Some(true)",
-                f"{core}/engine/locate.rs:315:9: replace {black} -> Option<bool> with Some(false)",
-                f"{core}/ladder.rs:1321:49: replace * with / in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:1659:49: replace * with / in Run<'_>::stage",
+                f"{core}/engine/locate.rs:290:9: replace {black} -> Option<bool> with None",
+                f"{core}/engine/locate.rs:290:9: replace {black} -> Option<bool> with Some(true)",
+                f"{core}/engine/locate.rs:290:9: replace {black} -> Option<bool> with Some(false)",
+                f"{core}/ladder.rs:1260:49: replace * with / in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:1581:49: replace * with / in Run<'_>::stage",
             ]
             outside = [
-                f"{core}/rescue/bitstream.rs:299:32: replace + with * in parse",
-                f"{core}/rescue/mod.rs:120:9: replace == with != in rescue_candidates",
+                f"{core}/rescue/bitstream.rs:298:32: replace + with * in parse",
+                f"{core}/rescue/mod.rs:116:9: replace == with != in rescue_candidates",
                 f"{core}/payload.rs:40:5: replace classify -> Payload with Default::default()",
-                f"{core}/engine/locate.rs:295:9: replace {black} -> Option<bool> with None",
-                f"{core}/engine/locate.rs:310:24: replace < with <= in {black}",
-                f"{core}/ladder.rs:1321:49: replace * with + in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:1659:49: replace * with + in Run<'_>::stage",
-                f"{core}/ladder.rs:2369:59: replace * with / in Run<'_>::finish",
+                f"{core}/engine/locate.rs:270:9: replace {black} -> Option<bool> with None",
+                f"{core}/engine/locate.rs:285:24: replace < with <= in {black}",
+                f"{core}/ladder.rs:1260:49: replace * with + in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:1581:49: replace * with + in Run<'_>::stage",
+                f"{core}/ladder.rs:2281:59: replace * with / in Run<'_>::finish",
             ]
             kept = [n for n in excluded if versioned.matching(mutant_key({"name": n})) is None]
             dropped = [n for n in outside if versioned.matching(mutant_key({"name": n})) is not None]

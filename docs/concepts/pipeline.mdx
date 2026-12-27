@@ -8,7 +8,7 @@ The ladder replaces brute-force retry loops with a **fixed, declared
 attempt order** — no RNG anywhere. Budget and cancellation are honored
 between attempts. Inside one, a cancelled scan reads no other region of the
 image, and one past its budget no other once the attempt has read 16,777,216
-pixels; engines are panic-isolated.
+pixels, or one second later; engines are panic-isolated.
 
 ```text
 ImageInput (Encoded | Rgba8 | Luma8)
@@ -72,9 +72,9 @@ others is not planned, and the report lists the restriction in
 
 Some reading is skipped where it cannot find anything. The `rxing` readers
 never read a part of an image whose pixels all have one value: none of them
-finds a symbol in a plain area. And `rqrr` reads each attempt first; when
+finds a symbol in a plain area. And `qr_grid` reads each attempt first; when
 every pixel outside the QR codes known so far (those the walk read, and the
-grids `rqrr` just measured, each grown by one of its modules) has one value,
+grids `qr_grid` just measured, each grown by one of its modules) has one value,
 the passes that read no QR code are skipped: the completion for the other
 symbologies after a pyramid read, and the DataBar Expanded reader's own
 pass. The pass that reads the QR codes always runs every reader, so every QR
@@ -89,10 +89,9 @@ parses QR streams itself, so a QR-family `content.raw` is the original
 payload and the declarations (ECI, FNC1, Kanji and Hanzi segments) are
 read once (other symbologies carry their decoding engine's reading):
 
-- **Sources.** The grid `rqrr` decoded (in the orientation that
-  error-corrects); grids `rqrr` detected but could not decode — FNC1,
-  Hanzi, structured-append and damaged symbols — re-derived by the
-  scanner; the codewords of `rxing`'s ZXing-lineage reader; S5 rescue
+- **Sources.** The QR grids the scanner finds and reads itself, in the
+  orientation that error-corrects, FNC1, Hanzi and structured-append
+  symbols included; the codewords of `rxing`'s ZXing-lineage reader; S5 rescue
   streams; and the re-read.
 - **The re-read.** When a read's declarations are not observed yet — it
   signals an ECI or FNC1, or its bytes are not UTF-8 — the scanner
@@ -113,11 +112,9 @@ settle a stage, stop S5 or be published:
 
 - **Correction margin.** A QR Code content whose every measured margin is
   negative is refused; one read with a margin of zero or more admits it.
-  A margin is negative in two cases: errors alone corrected the word past
-  the ISO/IEC 18004 Annex B reserve, which only happens on versions 1 and
-  2 at low EC levels, or `rqrr` decoded a grid that neither orientation
-  error-corrects for the scanner — at any version and EC level. A content
-  with no measured margin — every Micro QR and rMQR read, any other QR
+  A margin is negative when errors alone corrected the word past the
+  ISO/IEC 18004 Annex B reserve, which only happens on versions 1 and 2 at
+  low EC levels. A content with no measured margin — every Micro QR and rMQR read, any other QR
   Code read no parse measured — is published as read, and a margin of
   zero or more does not prove the correction right.
 - **Independent confirmation.** UPC-E, DataBar, DataBar Limited, DataBar
@@ -165,7 +162,7 @@ settle a stage, stop S5 or be published:
 | Engine | Reads | Contributes |
 |---|---|---|
 | `rxing` (zxing-cpp port; ZXing-lineage reader only when the port finds nothing) | every symbology, light-on-dark included | the EC level; corner points used internally |
-| `rqrr` (quirc lineage) | QR, mirrored grids retried | geometry, version, mask and the raw stream that feeds UEC and S5 |
+| `qr_grid` (ours; its search derives from quirc; `rqrr` in reports of 0.15 and older) | QR, mirrored grids included | geometry, version, mask and the raw stream that feeds UEC and S5 |
 | `rescue` (ours) | QR grids no engine decoded | the S5 stage only (`engines: ["rescue"]`) |
 
 ## S5 — the erasure rescue
@@ -217,8 +214,8 @@ same attempt sequence, bit for bit on a given platform. A wall-clock budget
 makes the *cut point* machine-dependent, and the report says when it cut:
 a planned stage, attempt or rescue candidate the deadline prevents sets
 `trace.budget_exhausted: true` (partial); `false` is the unbounded report.
-The grid re-derivations, the re-read, the end-of-walk pass, the
-confirmation decodes, the second lines of a linear read and the measurement
+The correction of the QR grids, the re-read, the confirmation decodes, the
+second lines of a linear read and the measurement
 of the primary QR Code's correction margin in the image have no budget and
 never set it. Cross-platform, libm transcendentals may differ in
 the last ulp; rxing's PDF417 decoder breaks ties in randomized order (the

@@ -825,13 +825,13 @@ struct WrongRow {
     decoded: String,
 }
 
-/// Stable label for an engine set (`rxing` · `rqrr` · `rescue`, joined).
+/// Stable label for an engine set (`rxing` · `qr_grid` · `rescue`, joined).
 fn engines_label(engines: &[EngineKind]) -> String {
     let names: Vec<&str> = engines
         .iter()
         .map(|e| match e {
             EngineKind::Rxing => "rxing",
-            EngineKind::Rqrr => "rqrr",
+            EngineKind::QrGrid => "qr_grid",
             EngineKind::Rescue => "rescue",
             _ => "?",
         })
@@ -1020,7 +1020,7 @@ impl OutputKind {
 enum OutputPath {
     /// Its engines include the S5 rescue.
     Rescue,
-    /// rxing and/or rqrr only.
+    /// rxing and/or `qr_grid` only.
     Engine,
 }
 
@@ -1546,9 +1546,9 @@ fn parse_row(fields: &[&str], line: usize) -> Result<Disposition, String> {
     let text_len: usize = len.parse().map_err(|_| "text_len is a byte count")?;
     if engines
         .split('+')
-        .any(|e| !matches!(e, "rxing" | "rqrr" | "rescue"))
+        .any(|e| !matches!(e, "rxing" | "qr_grid" | "rescue"))
     {
-        return Err("engines are rxing, rqrr and rescue, joined by +".to_owned());
+        return Err("engines are rxing, qr_grid and rescue, joined by +".to_owned());
     }
     if reason.trim().is_empty() {
         return Err("a row carries a reason".to_owned());
@@ -2072,7 +2072,7 @@ fn write_decision(out: &mut String, total: Bucket, max_bucket: Bucket) {
         .unwrap();
         writeln!(
             out,
-            "  hint coverage {} — low_correction_margin needs a sampled bitstream (the rqrr path) \
+            "  hint coverage {} — low_correction_margin needs a sampled bitstream (the qr_grid path) \
              AND a worst RS block at margin 0; an rxing-only decode carries NO bitstream ⇒ no UEC \
              ⇒ the hint path never runs (structurally blind, not merely under-triggered). Making it \
              a refusal would not touch this class. Distinct from QD-2; operator's call.",
@@ -2510,7 +2510,7 @@ mod tests {
             blot: None,
             constructed: None,
         };
-        for engine in [EngineKind::Rxing, EngineKind::Rqrr, EngineKind::Rescue] {
+        for engine in [EngineKind::Rxing, EngineKind::QrGrid, EngineKind::Rescue] {
             for mismatch in same_text_mismatches(&truth) {
                 report.detections[0].content = mismatch.clone();
                 report.detections[0].engines = vec![engine];
@@ -2575,7 +2575,7 @@ mod tests {
         // This reader-only sentinel is not lossy, but is not publishable truth.
         report.detections[0].content.charset = Charset::Unrecognized;
         assert!(!is_truth("qr_code", &report.detections[0].content, &truth));
-        for engine in [EngineKind::Rxing, EngineKind::Rqrr, EngineKind::Rescue] {
+        for engine in [EngineKind::Rxing, EngineKind::QrGrid, EngineKind::Rescue] {
             report.detections[0].engines = vec![engine];
             let (verdict, wrong) = classify(&cell, &report);
             assert!(verdict.class == Class::Wrong);
@@ -2586,7 +2586,7 @@ mod tests {
 
     #[test]
     fn exact_content_accepts_non_lossy_charsets_but_only_one_output() {
-        for engine in [EngineKind::Rxing, EngineKind::Rqrr, EngineKind::Rescue] {
+        for engine in [EngineKind::Rxing, EngineKind::QrGrid, EngineKind::Rescue] {
             for charset in [
                 Charset::Utf8,
                 Charset::Latin1,
@@ -2677,10 +2677,10 @@ mod tests {
     /// path, and only the truth-only cells are strictly correct.
     #[test]
     fn wrong_outputs_count_every_path() {
-        use EngineKind::{Rescue, Rqrr, Rxing};
+        use EngineKind::{QrGrid, Rescue, Rxing};
         let truth = "QRCODEAI0123456789abcdefghijklmnopqrstuvwxyz-./:";
         let cells = [
-            vec![qr(truth, &[Rxing, Rqrr])],
+            vec![qr(truth, &[Rxing, QrGrid])],
             vec![qr("abcdefghijklmnopqrstuvwxyzabcdef", &[Rxing])],
             vec![qr(truth, &[Rxing]), qr("abcdef", &[Rxing])],
             vec![qr(
@@ -2746,7 +2746,7 @@ mod tests {
         let mut twice = vec![qr(truth, &[Rxing])];
         twice.push(Published {
             symbology: "micro_qr_code".to_owned(),
-            ..qr(truth, &[Rqrr])
+            ..qr(truth, &[QrGrid])
         });
         let outputs = account(9, "0009_t", truth, &twice);
         assert!(!outputs.strict_correct);
@@ -2926,7 +2926,7 @@ mod tests {
             |k| k.content_sha256 = content_sha256(&content("abd")),
             |k| k.text_sha256 = sha("abd"),
             |k| k.text_len += 1,
-            |k| k.engines = "rxing+rqrr".to_owned(),
+            |k| k.engines = "rxing+qr_grid".to_owned(),
         ];
         for edit in edits {
             let mut near = held.clone();

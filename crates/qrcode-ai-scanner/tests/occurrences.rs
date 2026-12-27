@@ -142,7 +142,10 @@ fn assert_quads(detection: &Detection, want: &[[Point; 4]], tolerance: f32) {
         let geometry = &occurrence.geometry;
         assert_eq!(geometry.kind, GeometryKind::Quad, "{geometry:?}");
         assert!(
-            matches!(geometry.reader, Some(EngineKind::Rxing | EngineKind::Rqrr)),
+            matches!(
+                geometry.reader,
+                Some(EngineKind::Rxing | EngineKind::QrGrid)
+            ),
             "{geometry:?}"
         );
         let at = unmatched

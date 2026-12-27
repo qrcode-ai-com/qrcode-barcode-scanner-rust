@@ -205,11 +205,11 @@ RUSTFLAGS="-D warnings" cargo +1.99.1 clippy --workspace --all-targets --all-fea
 cargo +1.99.1 nextest run --workspace --locked && cargo +1.99.1 test --doc --workspace --locked
 # the core with one engine, as a dependency without default features builds it
 RUSTFLAGS="-D warnings" cargo +1.99.1 clippy -p qrcode-barcode-scanner --locked --no-default-features \
-  --features engine-rqrr,serde --lib
+  --features engine-qr-grid,serde --lib
 RUSTFLAGS="-D warnings" cargo +1.99.1 clippy -p qrcode-barcode-scanner --locked --no-default-features \
   --features engine-rxing,serde --lib
 cargo +1.99.1 nextest run -p qrcode-barcode-scanner --locked --no-default-features \
-  --features engine-rqrr,serde --lib --test capabilities \
+  --features engine-qr-grid,serde --lib --test capabilities \
   -E 'binary(capabilities) | test(/^capabilities::/)'
 cargo +1.99.1 nextest run -p qrcode-barcode-scanner --locked --no-default-features \
   --features engine-rxing,serde --test capabilities

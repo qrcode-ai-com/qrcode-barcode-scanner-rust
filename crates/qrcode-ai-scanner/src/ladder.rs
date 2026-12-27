@@ -4,8 +4,9 @@
 //! Replaces the v0.2 RNG brute force: the attempt sequence is a fixed,
 //! declared order, so the same input under the same config always walks the
 //! same path. Budget (wall clock) and cooperative cancellation are checked
-//! between attempts, and between the regions an rxing pass reads
-//! ([`engine::Ends`]): one reading is not interruptible.
+//! between attempts, between the regions an rxing pass reads and within the
+//! search for QR Code grids ([`engine::Ends`]): one reading is not
+//! interruptible.
 //! Early exit happens at stage boundaries: a stage that finds something
 //! still completes, so consensus data within that stage is preserved — and
 //! a stage that found only QR Code reads whose ECI declarations are
@@ -20,19 +21,12 @@
 //! again in a band beside the row it was read on, in the attempt's image,
 //! or the read is dropped before anything collects or confirms it.
 //!
-//! Every attempt runs the engines, re-derives the grids rqrr detected but
-//! could not decode (at most `MAX_RESCUE_CANDIDATES`, while a QR Code read
-//! the scanner has not parsed is in play — rqrr's adapter already decided
-//! the first four grids' orientation: per grid at most one extra raw read
-//! of its own grid and two plain RS passes, no image sampling), records the
-//! refusals they prove, re-reads the reads no parse of the attempt carries
-//! where they lie and no recorded refusal withholds (`engine::locate`, at
-//! most `MAX_REREADS` per scan) and collects the reads
-//! (`engine::reconcile`). Nothing is decided per attempt: the walk ends
-//! with one more pass over the rescue candidates collected in every
-//! attempt — clean RS, no sampling, past the deadline too (a refusal stays a
-//! refusal; cancellation is checked before it) — and the reconciliation of
-//! the whole read set.
+//! Every attempt runs the engines, records the refusals they prove,
+//! re-reads the reads no parse of the attempt carries where they lie and no
+//! recorded refusal withholds (`engine::locate`, at most `MAX_REREADS` per
+//! scan) and collects the reads (`engine::reconcile`). Nothing is decided
+//! per attempt: the walk ends with the reconciliation of the whole read
+//! set.
 //!
 //! A walk that ends without a matrix code reads a small copy of the picture
 //! last, for the QR family alone ([`SMALL_SIDE`], the `small` stage): a count
@@ -52,7 +46,7 @@ use crate::engine::{self, RawDetection, Refusal};
 use crate::error::{Result, ScanError};
 use crate::input::LumaImage;
 use crate::report::{EngineKind, PipelineTrace, Point, Saturation, StageTrace, Symbology};
-use crate::rescue::{Acceptance, Margin, Rederived, RescueCandidate};
+use crate::rescue::{Margin, RescueCandidate};
 use crate::transform::{self, Channel, SourcePlanes};
 
 /// Cooperative cancellation handle. Cheap to clone; `Send + Sync`.
@@ -541,8 +535,7 @@ impl ScanProfile {
     }
 }
 
-/// Rescue candidates kept per walk (S5 cost is per candidate) and
-/// re-derived per attempt.
+/// Rescue candidates kept per walk (S5 cost is per candidate).
 const MAX_RESCUE_CANDIDATES: usize = crate::rescue::MAX_CANDIDATES;
 
 /// Re-reads per scan (both walks of an alpha fallback together): each
@@ -742,6 +735,20 @@ pub(crate) const DEEP_RUNGS: [Rung; 15] = [
     },
 ];
 
+/// The deep rungs in the order the score's calibration tries them: the last
+/// boost, the strongest contrast, comes after the closes.
+///
+/// The calibration keeps the first rung that reads, and every stress cell then
+/// reads through it. A code drawn with dots that no other boost reads can read
+/// after the last one, and few cells do. After a close, which fills the gaps
+/// between the dots, most of them do.
+pub(crate) fn calibration_rungs() -> impl Iterator<Item = Rung> {
+    let [boosts @ .., last_boost, dark, wider_dark, light] = DEEP_RUNGS;
+    boosts
+        .into_iter()
+        .chain([dark, wider_dark, light, last_boost])
+}
+
 /// One published content: the reconciled reads and the scanner's one
 /// reading of them (its field set is what the score evaluates).
 #[derive(Debug, Clone)]
@@ -884,9 +891,9 @@ struct Run<'a> {
     orig: (u32, u32),
     /// The walk's reads and refusals.
     store: ReadStore,
-    /// Grids detected but not decoded (rqrr stream readable) — S5 inputs
-    /// and the end-of-walk pass's grids. Corners already rescaled to
-    /// original space; capped to bound cost.
+    /// Grids found but not read (their format information reads), and those
+    /// read past the Annex B reserve — the S5 inputs. Corners already
+    /// rescaled to original space; capped to bound cost.
     rescue_candidates: Vec<RescueCandidate>,
     /// Attempts made so far: the next attempt's rank.
     attempts: u32,
@@ -952,8 +959,8 @@ fn observation(
     })
 }
 
-/// The footprint of a candidate's grid (rqrr detected it; original-space
-/// bounds) as the observation of its parse or rescue.
+/// The footprint of a candidate's grid (original-space bounds) as the
+/// observation of its rescue.
 fn candidate_observation(
     candidate: &RescueCandidate,
     rank: Rank,
@@ -962,16 +969,11 @@ fn candidate_observation(
 ) -> Option<Observation> {
     let modules = usize::from(candidate.version) * 4 + 17;
     observation(
-        occurrence::rqrr_footprint(candidate.corners, modules, candidate.pixel),
+        occurrence::grid_footprint(candidate.corners, modules, candidate.pixel),
         rank,
         orig,
         side,
     )
-}
-
-/// An engine read the scanner has not parsed, of a QR Code symbol.
-fn unparsed_qr(read: &Read) -> bool {
-    !read.engines.is_empty() && read.symbology == Symbology::QrCode && !read.parsed
 }
 
 impl<'a> Run<'a> {
@@ -1060,8 +1062,7 @@ impl Run<'_> {
             eci: hit.eci,
             fnc1: hit.fnc1,
         };
-        let mut read =
-            Read::new(hit.symbology, key, Some(hit.engine), rank).at(hit.location.map(place));
+        let mut read = Read::new(hit.symbology, key, hit.engine, rank).at(hit.location.map(place));
         read.segments = hit.segments;
         read.engine_reading = hit.engine_reading;
         read.parsed = hit.parsed;
@@ -1081,67 +1082,6 @@ impl Run<'_> {
             side,
         ));
         (read, hit.locate)
-    }
-
-    /// Re-derive grids rqrr detected but did not decode (plain RS, no luma
-    /// sampling — or the re-derivation the engine pass already chose their
-    /// orientation with): a stream that parses is a candidate parse — its
-    /// declarations, FNC1 position, segments, geometry and the correction
-    /// margin of the word it corrected, no engine; one proven malformed is a
-    /// refusal at the grid's place. At most `MAX_RESCUE_CANDIDATES`, in the
-    /// order given (original-space corners, photometry stamped); a parse
-    /// observes its grid's footprint in the `orig` image, measured on a
-    /// plane whose longest side is `side` (0: not known).
-    fn rederive(
-        candidates: &[RescueCandidate],
-        attempt: u32,
-        orig: (u32, u32),
-        side: u32,
-    ) -> (Vec<Read>, Vec<Refusal>) {
-        let mut reads = Vec::new();
-        let mut refusals = Vec::new();
-        for (index, candidate) in candidates.iter().take(MAX_RESCUE_CANDIDATES).enumerate() {
-            let derived = candidate.rederived.clone().unwrap_or_else(|| {
-                crate::rescue::rederive(
-                    &candidate.stream,
-                    candidate.version,
-                    candidate.ec,
-                    candidate.mask,
-                    Acceptance::Engine,
-                )
-            });
-            match derived {
-                Rederived::Parsed { parsed, margin } => {
-                    let key = ContentKey {
-                        raw: parsed.bytes,
-                        eci: EciEvidence::from_marks(parsed.eci),
-                        fnc1: parsed.fnc1,
-                    };
-                    let rank = Rank {
-                        attempt,
-                        source: source::CANDIDATE,
-                        index: u32::try_from(index).unwrap_or(u32::MAX),
-                    };
-                    let mut read =
-                        Read::new(Symbology::QrCode, key, None, rank).at(Some(candidate.corners));
-                    read.segments = Segments::Observed(parsed.segments);
-                    read.parsed = true;
-                    // the scanner error-corrected this word itself: the
-                    // acceptance weighs its margin like any read's (an
-                    // FNC1 or Hanzi symbol has no other measured word)
-                    read.margin = Margin::Known(margin);
-                    read.geometry = candidate_geometry(candidate);
-                    read.observations
-                        .extend(candidate_observation(candidate, rank, orig, side));
-                    reads.push(read);
-                }
-                Rederived::Malformed { port } => {
-                    refusals.extend(Refusal::new(port, None, Some(candidate.corners)));
-                }
-                Rederived::Unverified(_) => {}
-            }
-        }
-        (reads, refusals)
     }
 
     /// The re-read (07-pipeline property 6): each read with a hint is
@@ -1196,7 +1136,6 @@ impl Run<'_> {
                     let (read, _) = reads.remove(i);
                     refusals.push(Refusal {
                         port: Some(engine::port_key(port)),
-                        rqrr: None,
                         place: read.location,
                         grid: None,
                     });
@@ -1207,13 +1146,13 @@ impl Run<'_> {
     }
 
     /// The re-read a read can still learn from, if any: its declarations
-    /// re-read unless a parsed read or candidate parse of the attempt
-    /// carries the read where it lies; otherwise — or once such a parse
+    /// re-read unless a parsed read of the attempt carries the read where it
+    /// lies; otherwise — or once such a parse
     /// carries it — the margin re-read of a port read at EC level L or M
     /// ([`LocateHint::for_margin`]), once per content, while no read of that
     /// content — the attempt's or the walk's — has a known margin of zero or
     /// more. The parse that carries the declarations may have corrected its
-    /// own word past the Annex B reserve (rqrr's sampling of the grid): the
+    /// own word past the Annex B reserve (its sampling of the grid): the
     /// port read's word, sampled at its own corners, can still keep the
     /// content.
     fn reread_hint(
@@ -1299,7 +1238,7 @@ impl Run<'_> {
                     source: source::RESCUE,
                     index: u32::try_from(index).unwrap_or(u32::MAX),
                 };
-                let mut read = Read::new(Symbology::QrCode, key, Some(EngineKind::Rescue), rank)
+                let mut read = Read::new(Symbology::QrCode, key, EngineKind::Rescue, rank)
                     .at(Some(candidate.corners));
                 read.segments = Segments::Observed(rescued.segments);
                 read.parsed = true;
@@ -1360,9 +1299,8 @@ impl Run<'_> {
         }
     }
 
-    /// One attempt's engine pass, collected: its candidates re-derived while
-    /// an unparsed QR Code read is in play, the refusals they prove
-    /// recorded, the re-reads (which record their own), then the reads.
+    /// One attempt's engine pass, collected: its refusals recorded, the
+    /// re-reads (which record their own), then the reads.
     /// Returns the reads the adapters delivered — what the trace counts.
     fn collect_attempt(
         &mut self,
@@ -1384,7 +1322,8 @@ impl Run<'_> {
                     attempt: index,
                     source: match hit.engine {
                         EngineKind::Rxing => source::RXING,
-                        EngineKind::Rqrr => source::RQRR,
+                        #[expect(deprecated, reason = "one reader, two names")]
+                        EngineKind::QrGrid | EngineKind::Rqrr => source::QR_GRID,
                         EngineKind::Rescue => source::RESCUE,
                     },
                     index: u32::try_from(i).unwrap_or(u32::MAX),
@@ -1392,37 +1331,15 @@ impl Run<'_> {
                 self.read_of(hit, rank, dims, inverts)
             })
             .collect();
-        let mut refusals: Vec<Refusal> = outcome
-            .refused
-            .into_iter()
-            .map(|refusal| Refusal {
+        // recorded before the re-reads: a read they withhold is not re-read
+        for refusal in outcome.refused {
+            let refusal = Refusal {
                 place: refusal.place.map(|place| rescaled(place, dims, self.orig)),
                 grid: refusal
                     .grid
                     .map(|grid| grid.mapped(|outer| rescaled(outer, dims, self.orig))),
                 ..refusal
-            })
-            .collect();
-        // the attempt's grids in original space, photometry stamped,
-        // re-derived while an unparsed QR read is in play
-        if reads.iter().any(|(read, _)| unparsed_qr(read)) || self.store.unparsed_qr() {
-            let candidates: Vec<RescueCandidate> = outcome
-                .rescue
-                .iter()
-                .map(|candidate| RescueCandidate {
-                    corners: rescaled(candidate.corners, dims, self.orig),
-                    pixel: rescaled_pixel(candidate.pixel, dims, self.orig),
-                    inverted: inverts,
-                    ..candidate.clone()
-                })
-                .collect();
-            let (parses, refused) =
-                Self::rederive(&candidates, index, self.orig, dims.0.max(dims.1));
-            reads.extend(parses.into_iter().map(|read| (read, None)));
-            refusals.extend(refused);
-        }
-        // recorded before the re-reads: a read they withhold is not re-read
-        for refusal in refusals {
+            };
             self.store.refuse(refusal, index);
         }
         let mut refusals = Vec::new();
@@ -1477,6 +1394,7 @@ impl Run<'_> {
             let ends = engine::Ends {
                 cancelled: &|| self.cancel.is_cancelled(),
                 late: &|| true,
+                over: &|| false,
                 shared: Some(&self.confirming),
             };
             let mut outcome = engine::decode_within(&small, only, ends);
@@ -1511,14 +1429,14 @@ impl Run<'_> {
     /// The engines' pass over `img` under `filter`, the passes that read
     /// no QR-family symbol left out where nothing but QR-family symbols can
     /// be read ([`Run::nothing_but_qr_codes`], 07-pipeline property 8), as
-    /// `narrowed` answers. rqrr's pass over `img` is part of that question,
+    /// `narrowed` answers. `qr_grid`'s pass over `img` is part of that question,
     /// so it runs first ([`engine::decode_narrowed`]).
     fn decode(&self, img: &LumaImage, filter: engine::FormatFilter) -> engine::EngineOutcome {
         #[cfg(feature = "engine-rxing")]
         if let Some(narrowed) = narrowed(filter) {
             return self.within(|ends| {
-                engine::decode_narrowed(img, filter, ends, |rqrr| {
-                    if self.nothing_but_qr_codes(img, rqrr) {
+                engine::decode_narrowed(img, filter, ends, |qr_grid| {
+                    if self.nothing_but_qr_codes(img, qr_grid) {
                         narrowed
                     } else {
                         Some(engine::RxingPass::Whole(filter))
@@ -1534,33 +1452,37 @@ impl Run<'_> {
         pass(engine::Ends {
             cancelled: &|| self.cancel.is_cancelled(),
             late: &|| self.out_of_budget(),
+            over: &|| engine::overdue(self.deadline),
             shared: None,
         })
     }
 
     /// Whether every pixel of `img` outside the QR-family symbols known in
     /// it has one value. The symbols are those the walk admitted
-    /// ([`ReadStore::qr_regions`]) and the grids rqrr measured in this pass
-    /// (`rqrr`): read, refused, or located with format information that
+    /// ([`ReadStore::qr_regions`]) and the grids measured in this pass
+    /// (`qr_grid`): read, refused, or located with format information that
     /// reads. Each is grown by one of its modules ([`grown`]). Pixels
     /// of one value hold no transition, so no reader reads a symbol out of
     /// them: whatever another family would read in `img` lies over a
     /// QR-family symbol or within one module of its edge.
-    fn nothing_but_qr_codes(&self, img: &LumaImage, rqrr: &engine::EngineOutcome) -> bool {
+    fn nothing_but_qr_codes(&self, img: &LumaImage, qr_grid: &engine::EngineOutcome) -> bool {
         let dims = (img.width(), img.height());
         let admitted = self
             .store
             .qr_regions()
             .into_iter()
             .map(|region| region.mapped(|corners| rescaled(corners, self.orig, dims)));
-        let read = rqrr.detections.iter().filter_map(|hit| hit.matrix_region);
-        let refused = rqrr.refused.iter().filter_map(|refusal| {
+        let read = qr_grid
+            .detections
+            .iter()
+            .filter_map(|hit| hit.matrix_region);
+        let refused = qr_grid.refused.iter().filter_map(|refusal| {
             refusal.place.map(|corners| engine::MatrixRegion {
                 corners,
                 grid: refusal.grid,
             })
         });
-        let located = rqrr.rescue.iter().map(located_region);
+        let located = qr_grid.rescue.iter().map(located_region);
         let regions: Vec<([Point; 4], f32)> = admitted
             .chain(read)
             .chain(refused)
@@ -1709,7 +1631,7 @@ impl Run<'_> {
             qr_family,
             &mut look,
         )?;
-        // what S5 and the end of the walk re-derive stays the walk's own
+        // what S5 reads stays the walk's own
         self.rescue_candidates.truncate(candidates);
         if !self.store.publishes_all_of(&before) {
             self.store = before;
@@ -1760,6 +1682,7 @@ impl Run<'_> {
         let ends = engine::Ends {
             cancelled: &|| self.cancel.is_cancelled(),
             late: &|| self.out_of_budget(),
+            over: &|| false,
             shared: Some(&pixels),
         };
         let mut outcome = engine::decode_within(&img, qr_family, ends);
@@ -1926,13 +1849,13 @@ fn grown(region: engine::MatrixRegion) -> ([Point; 4], f32) {
     (corners, mean_side(corners) / f32::from(modules))
 }
 
-/// The grid rqrr located at `candidate` by format information that reads:
+/// The grid `qr_grid` located at `candidate` by format information that reads:
 /// its corners, and its 17 + 4 × version modules along a side.
 fn located_region(candidate: &crate::rescue::RescueCandidate) -> engine::MatrixRegion {
     let modules = 17 + 4 * usize::from(candidate.version);
     engine::MatrixRegion {
         corners: candidate.corners,
-        grid: engine::Grid::of_rqrr(candidate.corners, modules, candidate.pixel),
+        grid: engine::Grid::of_bounds(candidate.corners, modules, candidate.pixel),
     }
 }
 
@@ -2316,13 +2239,10 @@ pub(crate) fn run_seeded(
 }
 
 impl Run<'_> {
-    /// End of the walk, every early exit included: the candidates collected
-    /// in other attempts than the reads they locate or refuse (at most
-    /// `MAX_RESCUE_CANDIDATES` clean re-derivations, no sampling — past the
-    /// deadline too, after a last cancellation check), then the
-    /// reconciliation of the whole read set, each content interpreted
-    /// ONCE and its observations grouped into occurrences over the original
-    /// `luma` (whatever the deadline: bounded comparisons).
+    /// End of the walk, every early exit included: after a last cancellation
+    /// check, the reconciliation of the whole read set, each content
+    /// interpreted ONCE and its observations grouped into occurrences over
+    /// the original `luma` (whatever the deadline: bounded comparisons).
     ///
     /// Without a matrix code in it, the walk reads the small copy of its
     /// working plane (`small`, with the QR-family filter; `None` where the
@@ -2338,14 +2258,6 @@ impl Run<'_> {
         small: Option<(&LumaImage, engine::FormatFilter)>,
     ) -> Result<LadderOutcome> {
         self.check_cancel()?;
-        let attempt = self.next_attempt();
-        let (parses, refusals) = Self::rederive(&self.rescue_candidates, attempt, self.orig, 0);
-        for refusal in refusals {
-            self.store.refuse(refusal, attempt);
-        }
-        for read in parses {
-            self.store.collect(read);
-        }
         let own = self.published(luma);
         let ended = match stages.len() {
             0 => true,
@@ -2507,9 +2419,9 @@ mod tests {
     /// clean and degraded renders decode at every angle down to 2 px
     /// modules (the real-photo qrcode-5 losses at 15–45° need photo noise
     /// our synthesis cannot reproduce, and a derotate rung was REFUTED as
-    /// untestable). This test freezes that capability against engine bumps:
-    /// if an rqrr/rxing upgrade breaks diagonal detection, this is the
-    /// tripwire — not a corpus re-run six weeks later.
+    /// untestable). This test freezes that capability: if a change to the
+    /// search of grids or an rxing upgrade breaks diagonal detection, this is
+    /// the tripwire — not a corpus re-run six weeks later.
     #[test]
     fn rotated_synthetic_decodes_at_arbitrary_angles() {
         let text = "arbitrary-angle capability pin";
@@ -2699,6 +2611,22 @@ mod tests {
             "close must merge the dot grid into solid dark"
         );
     }
+
+    /// The calibration of the score leaves no deep rung out and moves one: the
+    /// strongest contrast, to the end.
+    #[test]
+    fn the_calibration_tries_every_deep_rung_and_the_strongest_contrast_last() {
+        let order: Vec<Rung> = calibration_rungs().collect();
+        let (last, before) = order.split_last().unwrap();
+        let others: Vec<Rung> = DEEP_RUNGS.into_iter().filter(|rung| rung != last).collect();
+        assert_eq!(before, others);
+        assert_eq!(order.len(), DEEP_RUNGS.len());
+        let contrast = |rung: &Rung| match rung {
+            Rung::Boost { contrast, .. } => *contrast,
+            Rung::MorphCloseDark { .. } | Rung::MorphCloseLight { .. } => 0.0,
+        };
+        assert!(others.iter().all(|rung| contrast(rung) < contrast(last)));
+    }
 }
 
 #[cfg(test)]
@@ -2785,42 +2713,6 @@ mod probe {
 
     #[test]
     #[ignore = "dev diagnostic, not a contract"]
-    fn probe_rescue_viability_occluded_disk() {
-        // does rqrr still hand us grid + raw stream where decode fails?
-        for pct in [20u32, 22, 26, 30] {
-            let path = format!("/tmp/rescue-h-{pct}.png");
-            let Ok(bytes) = std::fs::read(&path) else {
-                continue;
-            };
-            let planes = normalize(&ImageInput::encoded(&bytes), &Limits::default()).unwrap();
-            let luma = &planes.luma;
-            let width = luma.width() as usize;
-            let data = luma.data();
-            let mut prepared = rqrr::PreparedImage::prepare_from_greyscale(
-                width,
-                luma.height() as usize,
-                |x, y| data[y * width + x],
-            );
-            for grid in prepared.detect_grids() {
-                let mut raw = Vec::new();
-                let decode_ok = grid.decode_to(&mut raw).is_ok();
-                let raw_data = grid.get_raw_data();
-                println!(
-                    "disk {pct}%: decode_to={} get_raw_data={} meta={:?}",
-                    decode_ok,
-                    raw_data.is_ok(),
-                    raw_data
-                        .as_ref()
-                        .ok()
-                        .map(|(m, _)| (m.version.0, m.ecc_level, m.mask)),
-                );
-            }
-        }
-        println!("probe done");
-    }
-
-    #[test]
-    #[ignore = "dev diagnostic, not a contract"]
     fn probe_monkey_morph_variants() {
         let path = format!(
             "{}/../../fixtures/artistic/blob-style-monkey-logo.webp",
@@ -2894,7 +2786,7 @@ mod kanji_merge_tests {
         assert_eq!(d.raw, sjis, "raw must be the ORIGINAL bytes");
         assert_eq!(d.text, "こんにちは");
         assert_eq!(d.charset, crate::report::Charset::ShiftJis);
-        assert_eq!(d.engines, vec![EngineKind::Rxing, EngineKind::Rqrr]);
+        assert_eq!(d.engines, vec![EngineKind::Rxing, EngineKind::QrGrid]);
     }
 }
 
@@ -2969,7 +2861,7 @@ mod content_readings {
         assert_eq!(
             key.eci,
             located(&[(4, 0)]),
-            "rqrr's re-derivation located it"
+            "the grid's own parse located it"
         );
         assert_eq!(d.charset, Charset::Eci, "no decoder label reads ISO 8859-2");
     }
@@ -3047,7 +2939,7 @@ mod content_readings {
         assert_eq!(d.text, "5€");
         assert_eq!(key.eci, EciEvidence::NoEci, "both engines observed none");
         assert_eq!(d.charset, Charset::Latin1);
-        assert_eq!(d.engines, vec![EngineKind::Rxing, EngineKind::Rqrr]);
+        assert_eq!(d.engines, vec![EngineKind::Rxing, EngineKind::QrGrid]);
     }
 
     #[test]
@@ -3188,7 +3080,7 @@ mod ladder_mutant_kills {
         // no photometry at all
         let cancel = CancelToken::new();
         let run = fresh_run(&cancel, (100, 100));
-        let mut hit = RawDetection::qr(b"x", EciEvidence::NoEci, Fnc1::None, EngineKind::Rqrr);
+        let mut hit = RawDetection::qr(b"x", EciEvidence::NoEci, Fnc1::None, EngineKind::QrGrid);
         hit.corners = Some([Point { x: 2.0, y: 3.0 }; 4]);
         let rank = Rank::default();
         let (upright, _) = run.read_of(hit.clone(), rank, (100, 100), false);
@@ -3215,9 +3107,9 @@ mod ladder_mutant_kills {
         assert_eq!(read.geometry.ec, Some(EcLevel::Q), "the port's EC level");
     }
 
-    // ---- Run::rederive (candidates) ----
+    // ---- the grid reader's reads in a walk ----
 
-    /// The ECI 26 + FNC1-first GTIN symbol (rqrr's grid is a candidate).
+    /// The ECI 26 + FNC1-first GTIN symbol.
     fn eci26_gs1() -> LumaImage {
         crate::rescue::test_symbols::from_segments(
             qrcode::Version::Normal(3),
@@ -3230,91 +3122,102 @@ mod ladder_mutant_kills {
         )
     }
 
-    #[test]
-    fn a_rederived_candidate_locates_a_signalled_read_and_nothing_else() {
-        // ECI 26 + FNC1 first: rqrr cannot decode FNC1 (its grid is a
-        // candidate), rxing's port signals the ECI
-        let luma = eci26_gs1();
+    /// The reads of `luma` in one attempt of a walk, by the readers `keep`
+    /// admits, as the walk publishes them.
+    fn walked(luma: &LumaImage, keep: impl Fn(EngineKind) -> bool) -> LadderOutcome {
         let dims = (luma.width(), luma.height());
-        let outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
-        assert_eq!(outcome.rescue.len(), 1, "rqrr's grid");
-        let (parses, refusals) = Run::rederive(&outcome.rescue, 0, dims, 0);
-        assert!(refusals.is_empty());
-        let [parse] = &parses[..] else {
-            panic!("one candidate parse: {parses:?}");
-        };
-        assert_eq!(parse.key.eci, eci_mark(26, 0));
-        assert_eq!(parse.key.fnc1, Fnc1::First);
-        assert!(
-            parse.parsed && parse.engines.is_empty(),
-            "a parse, no engine"
-        );
-        // alone it publishes nothing; with the port's read it locates it
+        let mut outcome = engine::decode_filtered(luma, engine::FormatFilter::All);
+        outcome.detections.retain(|hit| keep(hit.engine));
         let cancel = CancelToken::new();
         let mut run = fresh_run(&cancel, dims);
-        run.store.collect(parse.clone());
-        assert!(run.store.reconcile().is_empty());
-        for (read, _) in reads_of(&run, outcome.detections, 0, dims) {
-            run.store.collect(read);
-        }
-        let found = run.store.reconcile();
-        assert_eq!(found.len(), 1);
-        assert_eq!(found[0].key.eci, eci_mark(26, 0), "located over signalled");
-        assert_eq!(found[0].engines, vec![EngineKind::Rxing]);
-        assert!(found[0].geometry.corners.is_some() && found[0].geometry.stream.is_some());
+        run.collect_attempt(luma, outcome, false);
+        run.finish_blank(Vec::new(), Instant::now()).unwrap()
     }
 
     #[test]
-    fn at_most_four_candidates_are_re_derived_per_pass() {
-        // five candidates, only the fifth would parse: nothing is parsed
+    fn a_gs1_symbol_is_read_by_both_readers() {
+        // ECI 26 + FNC1 first: the grid reader parses the stream itself, so
+        // it publishes the content alone, and with the port one detection
+        // carries both readers and the located declaration
         let luma = eci26_gs1();
-        let outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
-        let dud = crate::rescue::RescueCandidate {
-            stream: engine::MaskedStream {
-                bits: Vec::new(),
-                bit_len: 0,
-            },
-            corners: [Point { x: 0.0, y: 0.0 }; 4],
-            pixel: crate::engine::occurrence::UNIT_PIXEL,
-            version: 0,
-            ec: EcLevel::M,
-            mask: 0,
-            inverted: false,
-            transposed: false,
-            rederived: None,
-        };
-        let mut candidates = vec![dud; MAX_RESCUE_CANDIDATES];
-        candidates.push(outcome.rescue[0].clone());
-        let dims = (luma.width(), luma.height());
-        let (parses, refusals) = Run::rederive(&candidates, 0, dims, 0);
-        assert!(parses.is_empty() && refusals.is_empty());
-        // fourth, it does
-        candidates.remove(0);
-        assert_eq!(Run::rederive(&candidates, 0, dims, 0).0.len(), 1);
+        let alone = walked(&luma, |engine| engine == EngineKind::QrGrid);
+        let both = walked(&luma, |_| true);
+        for (outcome, engines) in [
+            (&alone, vec![EngineKind::QrGrid]),
+            (&both, vec![EngineKind::Rxing, EngineKind::QrGrid]),
+        ] {
+            let [detection] = &outcome.merged[..] else {
+                panic!("{:?}", outcome.merged);
+            };
+            assert_eq!(detection.text, "0109506000134352");
+            assert_eq!(detection.engines, engines);
+            assert!(detection.fnc1 && detection.corners.is_some());
+            assert_eq!(outcome.contents[0].0.eci, eci_mark(26, 0));
+            assert_eq!(outcome.contents[0].0.fnc1, Fnc1::First);
+        }
+        assert_eq!(both.rereads, 0, "the parse carries the port's read");
     }
 
     #[test]
-    fn the_end_of_walk_pass_locates_and_refuses_across_attempts() {
-        // rqrr's grid collected in one attempt, rxing's read in another:
-        // only the end-of-walk pass brings them together
-        let cancel = CancelToken::new();
-        let luma = eci26_gs1();
-        let dims = (luma.width(), luma.height());
-        let outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
-        let mut run = fresh_run(&cancel, dims);
-        run.collect_rescue(outcome.rescue, dims, false);
-        for (read, _) in reads_of(&run, outcome.detections, 1, dims) {
-            run.store.collect(read);
+    fn both_readers_give_one_content_for_every_kind_of_stream() {
+        // the bytes the grid reader parses are the bytes rxing's port
+        // reports, whatever the modes: one detection, never two spellings
+        type Push = fn(&mut qrcode::bits::Bits) -> qrcode::types::QrResult<()>;
+        let streams: [(&str, Push); 7] = [
+            ("gs1 alphanumeric, separators", |b| {
+                b.push_fnc1_first_position()?;
+                b.push_alphanumeric_data(b"0109506000134352%10ABC%%5%21X")
+            }),
+            ("fnc1 second, a letter", |b| {
+                b.push_fnc1_second_position(b'a' + 100)?;
+                b.push_byte_data(b"batch 7")
+            }),
+            ("fnc1 second, two digits", |b| {
+                b.push_fnc1_second_position(37)?;
+                b.push_alphanumeric_data(b"AB%C%%D")
+            }),
+            ("kanji and bytes", |b| {
+                b.push_kanji_data(&[0x93, 0xFA, 0x96, 0x7B])?;
+                b.push_byte_data(b"-jp")
+            }),
+            ("eci 20 then bytes", |b| {
+                b.push_eci_designator(20)?;
+                b.push_byte_data(&[0x93, 0xFA])
+            }),
+            ("two declarations", |b| {
+                b.push_byte_data(b"a")?;
+                b.push_eci_designator(26)?;
+                b.push_byte_data("é".as_bytes())?;
+                b.push_eci_designator(4)?;
+                b.push_byte_data(&[0xA1])
+            }),
+            ("bytes under no declaration", |b| {
+                b.push_byte_data(&[0xE9, 0x20, 0xFF])
+            }),
+        ];
+        for (name, push) in streams {
+            let luma = crate::rescue::test_symbols::from_segments(
+                qrcode::Version::Normal(5),
+                qrcode::EcLevel::M,
+                push,
+            );
+            let outcome = walked(&luma, |_| true);
+            let [detection] = &outcome.merged[..] else {
+                panic!("{name}: {:?}", outcome.merged);
+            };
+            assert_eq!(
+                detection.engines,
+                [EngineKind::Rxing, EngineKind::QrGrid],
+                "{name}"
+            );
         }
-        let walked = run.finish_blank(Vec::new(), Instant::now()).unwrap();
-        assert_eq!(walked.merged.len(), 1);
-        let d = &walked.merged[0];
-        assert_eq!(d.text, "0109506000134352");
-        assert_eq!(d.engines, vec![EngineKind::Rxing]);
-        assert!(d.fnc1 && d.corners.is_some());
-        assert_eq!(walked.contents[0].0.eci, eci_mark(26, 0));
-        // FNC1 second then first: the collected grid proves the stream
-        // malformed and withholds the port's GS1 read where the grid is
+    }
+
+    #[test]
+    fn a_malformed_stream_withholds_the_port_s_read_of_it() {
+        // FNC1 second then first: the grid proves the stream malformed and
+        // withholds the port's GS1 read where the grid is, in the attempt
+        // that read both and across attempts
         let data = crate::rescue::test_symbols::stream(
             "1001 00100101 0101 0100 00000011 01100001 01100010 01100011 0000",
         );
@@ -3325,28 +3228,28 @@ mod ladder_mutant_kills {
         );
         let dims = (luma.width(), luma.height());
         let outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
+        assert_eq!(outcome.refused.len(), 1, "{:?}", outcome.refused);
+        let cancel = CancelToken::new();
         let mut run = fresh_run(&cancel, dims);
-        run.collect_rescue(outcome.rescue, dims, false);
-        for (read, _) in reads_of(&run, outcome.detections, 1, dims) {
+        for (read, _) in reads_of(&run, outcome.detections, 0, dims) {
             run.store.collect(read);
         }
         assert_eq!(run.store.reconcile().len(), 1, "the port's GS1 read");
-        let walked = run.finish_blank(Vec::new(), Instant::now()).unwrap();
-        assert!(walked.merged.is_empty(), "{:?}", walked.merged);
-        // and a cancel raised by then is honoured first
-        let cancelled = CancelToken::new();
-        cancelled.cancel();
-        let err = fresh_run(&cancelled, dims)
-            .finish_blank(Vec::new(), Instant::now())
-            .unwrap_err();
-        assert_eq!(err.code(), "QRS-005");
+        let later = engine::EngineOutcome {
+            refused: outcome.refused,
+            ..engine::EngineOutcome::default()
+        };
+        run.collect_attempt(&luma, later, false);
+        let after = run.finish_blank(Vec::new(), Instant::now()).unwrap();
+        assert!(after.merged.is_empty(), "{:?}", after.merged);
+        assert!(walked(&luma, |_| true).merged.is_empty());
     }
 
     #[test]
-    fn a_cancel_is_honoured_before_the_end_of_walk_pass() {
-        // the end-of-walk re-derivation runs after the last attempt's
-        // cancel check: a cancel raised by then is honoured first (every
-        // stage off here, so no attempt checks it at all)
+    fn a_cancel_is_honoured_before_the_end_of_the_walk() {
+        // the walk ends after the last attempt's cancel check: a cancel
+        // raised by then is honoured first (every stage off here, so no
+        // attempt checks it at all)
         let data = vec![255u8; 64 * 64];
         let planes = normalize(&ImageInput::luma8(&data, 64, 64), &Limits::default()).unwrap();
         let mut config = ScanConfig::full();
@@ -3362,7 +3265,7 @@ mod ladder_mutant_kills {
     #[test]
     fn the_re_read_locates_a_port_read_no_parse_of_the_attempt_carries() {
         // ECI 4 [A1]: rxing's port read signals a designator; the re-read at
-        // its corners locates it — unless rqrr's parsed read of the same
+        // its corners locates it — unless qr_grid's parsed read of the same
         // attempt carries the content already
         let luma = crate::rescue::test_symbols::from_segments(
             qrcode::Version::Normal(3),
@@ -3394,7 +3297,7 @@ mod ladder_mutant_kills {
             read.geometry.corners.is_none(),
             "its geometry stays internal"
         );
-        // carried by rqrr's parse of the same attempt: no re-read spent
+        // carried by qr_grid's parse of the same attempt: no re-read spent
         let mut run = fresh_run(&cancel, dims);
         let mut reads = reads_of(&run, outcome.detections, 0, dims);
         run.reread(&luma, &mut reads, &mut refusals);
@@ -3408,9 +3311,9 @@ mod ladder_mutant_kills {
         assert_eq!(run.rereads, MAX_REREADS);
     }
 
-    /// v1-M: ECI 1000000 (above the register) then byte "abc" — rqrr
-    /// decodes "abc", rxing's port signals a designator and reads "abc",
-    /// the scanner's parser refuses the stream.
+    /// v1-M: ECI 1000000 (above the register) then byte "abc" — rxing's
+    /// port signals a designator and reads "abc", the scanner's parser
+    /// refuses the stream.
     fn eci_above_the_register_abc() -> LumaImage {
         let data = crate::rescue::test_symbols::stream(
             "0111 11001111 01000010 01000000 0100 00000011 01100001 01100010 01100011 0000",
@@ -3426,14 +3329,14 @@ mod ladder_mutant_kills {
     fn a_read_a_recorded_refusal_withholds_is_not_re_read() {
         // the port read of a refused symbol is withheld anyway — re-reading
         // it in every attempt would spend the scan's re-reads on one
-        // malformed symbol. rqrr's refused decode is recorded (the port's
-        // reading and rqrr's bytes, at rqrr's bounds); a later attempt's
-        // port read lies inside: no re-read is spent on it
+        // malformed symbol. The grid's refusal is recorded (the port's
+        // reading, at the grid's bounds); a later attempt's port read lies
+        // inside: no re-read is spent on it
         let luma = eci_above_the_register_abc();
         let dims = (luma.width(), luma.height());
         let outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
         let [refusal] = &outcome.refused[..] else {
-            panic!("rqrr's refused decode: {:?}", outcome.refused);
+            panic!("the refused grid: {:?}", outcome.refused);
         };
         let port: Vec<RawDetection> = outcome
             .detections
@@ -3496,7 +3399,7 @@ mod ladder_mutant_kills {
         let mut again = reads_of(&run, port.clone(), 1, dims);
         run.reread(&luma, &mut again, &mut refusals);
         assert_eq!((run.rereads, again[0].0.margin), (1, Margin::Unknown));
-        // rqrr's read of the same attempt measured its own word: none spent
+        // qr_grid's read of the same attempt measured its own word: none spent
         let mut run = fresh_run(&cancel, dims);
         let mut reads = reads_of(&run, outcome.detections, 0, dims);
         run.reread(&luma, &mut reads, &mut refusals);
@@ -3513,7 +3416,7 @@ mod ladder_mutant_kills {
 
     #[test]
     fn a_symbol_refused_in_every_attempt_spends_no_re_read() {
-        // the whole walk over that symbol: rqrr refuses it wherever it
+        // the whole walk over that symbol: qr_grid refuses it wherever it
         // decodes it and the port reads it in every attempt — the refusal is
         // recorded before the attempt's re-reads, so none is spent on it
         let luma = eci_above_the_register_abc();
@@ -3575,11 +3478,10 @@ mod ladder_mutant_kills {
             };
             let rank = Rank {
                 attempt: 0,
-                source: source::RQRR,
+                source: source::QR_GRID,
                 index: 0,
             };
-            let mut parse =
-                Read::new(Symbology::QrCode, key, Some(EngineKind::Rqrr), rank).at(place);
+            let mut parse = Read::new(Symbology::QrCode, key, EngineKind::QrGrid, rank).at(place);
             parse.parsed = true;
             // a parse measures its own word: v3-M, no error, ⌊26/2⌋ = 13
             parse.margin = Margin::Known(13);
@@ -3618,14 +3520,13 @@ mod ladder_mutant_kills {
     }
 
     #[test]
-    fn a_port_read_its_candidate_carries_is_still_re_read_for_its_margin() {
-        // rqrr cannot decode FNC1: its grid is re-derived (a candidate parse)
-        // that carries the port read's declarations and measures its own
-        // word. Five corrected errors at v1-M leave that word one error past
-        // the reserve (⌊(10 − 2)/2⌋ − 5 = −1): no read of the content keeps a
-        // margin of zero or more, so the port read is still re-read at its
-        // corners, for its margin only, once. Four errors leave the candidate
-        // a margin of zero: no re-read is spent.
+    fn a_port_read_a_parse_carries_is_still_re_read_for_its_margin() {
+        // the grid reader's parse carries the port read's declarations and
+        // measures its own word. Five corrected errors at v1-M leave that
+        // word one error past the reserve (⌊(10 − 2)/2⌋ − 5 = −1): no read
+        // of the content keeps a margin of zero or more, so the port read is
+        // still re-read at its corners, for its margin only, once. Four
+        // errors leave the parse a margin of zero: no re-read is spent.
         for (corrupt, margin, rereads) in [
             (&[6, 8, 10, 12, 14][..], -1, 1),
             (&[6, 8, 10, 12][..], 0, 0),
@@ -3633,24 +3534,19 @@ mod ladder_mutant_kills {
             let luma = fnc1_gtin_v1m(corrupt);
             let dims = (luma.width(), luma.height());
             let outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
-            let (parses, refusals) = Run::rederive(&outcome.rescue, 0, dims, 0);
-            assert!(refusals.is_empty(), "{refusals:?}");
-            let [parse] = &parses[..] else {
-                panic!("one candidate parse: {parses:?}");
-            };
-            assert_eq!(parse.margin, Margin::Known(margin), "{corrupt:?}");
             let cancel = CancelToken::new();
             let mut run = fresh_run(&cancel, dims);
             let mut reads = reads_of(&run, outcome.detections, 0, dims);
-            let [(port, Some(hint))] = &reads[..] else {
-                panic!("the port's read alone: {reads:?}");
+            let [(port, Some(hint)), (parse, None)] = &reads[..] else {
+                panic!("the port's read and the grid's: {reads:?}");
             };
+            assert!(parse.parsed);
+            assert_eq!(parse.margin, Margin::Known(margin), "{corrupt:?}");
             assert!(
                 hint.declarations && port.key.fnc1 == Fnc1::First,
                 "{hint:?}"
             );
             let before = port.clone();
-            reads.push((parse.clone(), None));
             let mut refused = Vec::new();
             run.reread(&luma, &mut reads, &mut refused);
             assert!(refused.is_empty(), "{refused:?}");
@@ -3775,9 +3671,9 @@ mod ladder_mutant_kills {
                 eci: eci_mark(3, 0),
                 fnc1: Fnc1::None,
             },
-            Some(EngineKind::Rqrr),
+            EngineKind::QrGrid,
             Rank {
-                source: source::RQRR,
+                source: source::QR_GRID,
                 ..Rank::default()
             },
         )
@@ -3809,25 +3705,24 @@ mod ladder_mutant_kills {
         let port = Read::new(
             Symbology::QrCode,
             key(b"abc", EciEvidence::Signalled),
-            Some(EngineKind::Rxing),
+            EngineKind::Rxing,
             Rank::default(),
         )
         .at(Some(at));
         let declarations = LocateHint {
             points: at,
-            frame: crate::engine::locate::Frame::OuterCorners,
             inverted: false,
             ec: EcLevel::L,
             versions: 1..=40,
-            modifier: Some(2),
+            modifier: 2,
             declarations: true,
         };
         let mut other = Read::new(
             Symbology::QrCode,
             key(b"xyz", eci_mark(4, 0)),
-            Some(EngineKind::Rqrr),
+            EngineKind::QrGrid,
             Rank {
-                source: source::RQRR,
+                source: source::QR_GRID,
                 ..Rank::default()
             },
         )
@@ -3842,14 +3737,14 @@ mod ladder_mutant_kills {
         // a margin re-read: another content's earlier one leaves it to run
         let margin = LocateHint {
             versions: crate::engine::locate::MARGIN_VERSIONS,
-            modifier: Some(1),
+            modifier: 1,
             declarations: false,
             ..declarations
         };
         let plain = Read::new(
             Symbology::QrCode,
             key(b"abc", EciEvidence::NoEci),
-            Some(EngineKind::Rxing),
+            EngineKind::Rxing,
             Rank::default(),
         )
         .at(Some(at));
@@ -3864,49 +3759,6 @@ mod ladder_mutant_kills {
         run.margin_rereads
             .push((Symbology::QrCode, key(b"abc", EciEvidence::NoEci)));
         assert_eq!(run.reread_hint(&plain, &margin, &alone), None);
-    }
-
-    // ---- unparsed_qr ----
-
-    #[test]
-    fn an_unparsed_qr_read_is_an_engine_read_of_a_qr_code_no_parse_read() {
-        // 715: what keeps an attempt's candidates re-derived
-        let read = |symbology, engine, parsed| {
-            let key = ContentKey {
-                raw: b"abc".to_vec(),
-                eci: EciEvidence::NoEci,
-                fnc1: Fnc1::None,
-            };
-            let mut read = Read::new(symbology, key, engine, Rank::default());
-            read.parsed = parsed;
-            read
-        };
-        assert!(unparsed_qr(&read(
-            Symbology::QrCode,
-            Some(EngineKind::Rxing),
-            false
-        )));
-        assert!(unparsed_qr(&read(
-            Symbology::QrCode,
-            Some(EngineKind::Rqrr),
-            false
-        )));
-        assert!(
-            !unparsed_qr(&read(Symbology::QrCode, Some(EngineKind::Rxing), true)),
-            "parsed"
-        );
-        assert!(
-            !unparsed_qr(&read(Symbology::QrCode, None, false)),
-            "no engine"
-        );
-        assert!(
-            !unparsed_qr(&read(
-                Symbology::MicroQrCode,
-                Some(EngineKind::Rxing),
-                false
-            )),
-            "another symbology"
-        );
     }
 
     // ---- LadderOutcome::fold_fallback ----
@@ -3943,21 +3795,20 @@ mod ladder_mutant_kills {
     // ---- Run::collect_attempt ----
 
     #[test]
-    fn an_attempt_s_refusals_and_candidates_are_placed_in_original_space() {
-        // 1099:17 · 1105:60 · 1110:21 · 1111:21: the ECI 26 GS1 symbol seen
-        // by an inverting attempt at half the original size — rxing's port
-        // read is unparsed, rqrr's grid a candidate. The attempt's own
-        // unparsed QR read has the candidate re-derived (no read stands yet):
-        // its parse lies at the grid's corners in original space, stamped
-        // with the attempt's photometry, and lends them to the detection; a
-        // refusal of the attempt is recorded at its place in original space
+    fn an_attempt_s_reads_and_refusals_are_placed_in_original_space() {
+        // the ECI 26 GS1 symbol seen by an inverting attempt at half the
+        // original size: the grid reader's read lies at the grid's corners
+        // in original space, stamped with the attempt's photometry, and
+        // lends them to the detection; a refusal of the attempt is recorded
+        // at its place in original space
         let luma = eci26_gs1();
         let dims = (luma.width(), luma.height());
         let mut outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
-        let [candidate] = &outcome.rescue[..] else {
-            panic!("rqrr's grid: {:?}", outcome.rescue);
-        };
-        let grid = candidate.corners;
+        let grid = outcome
+            .detections
+            .iter()
+            .find_map(|hit| hit.corners)
+            .expect("the grid read");
         let elsewhere = [
             Point { x: 1.0, y: 2.0 },
             Point { x: 3.0, y: 2.0 },
@@ -3971,7 +3822,6 @@ mod ladder_mutant_kills {
         };
         outcome.refused.push(Refusal {
             port: Some(zzz.clone()),
-            rqrr: None,
             place: Some(elsewhere),
             grid: None,
         });
@@ -3997,7 +3847,7 @@ mod ladder_mutant_kills {
         let [detection] = &found[..] else {
             panic!("one detection: {found:?}");
         };
-        assert_eq!(detection.key.eci, eci_mark(26, 0), "the candidate's parse");
+        assert_eq!(detection.key.eci, eci_mark(26, 0), "the grid's parse");
         assert_eq!(detection.geometry.corners, Some((doubled(grid), true)));
     }
 
@@ -4021,7 +3871,6 @@ mod ladder_mutant_kills {
             mask: 2,
             inverted: false,
             transposed: false,
-            rederived: None,
         };
         run.collect_rescue(vec![twin(), twin()], (100, 100), false);
         assert_eq!(run.rescue_candidates.len(), 1, "`!=` keeps the duplicate");
@@ -4050,7 +3899,6 @@ mod ladder_mutant_kills {
             mask: 0,
             inverted: false,
             transposed: false,
-            rederived: None,
         };
         run.collect_rescue(vec![candidate], (50, 50), false);
         assert_eq!(run.rescue_candidates.len(), 1);
@@ -4075,7 +3923,6 @@ mod ladder_mutant_kills {
             mask: 0,
             inverted: false,
             transposed: false,
-            rederived: None,
         };
         run.collect_rescue(vec![candidate], (120, 90), false);
         let corner = run.rescue_candidates[0].corners[0];
@@ -4103,7 +3950,6 @@ mod ladder_mutant_kills {
             mask: 0,
             inverted: false,
             transposed: false,
-            rederived: None,
         };
         let mut run = fresh_run(&cancel, (100, 100));
         run.rescue_candidates = vec![dud(), dud(), dud()];
@@ -4125,12 +3971,8 @@ mod ladder_mutant_kills {
             eci: EciEvidence::NoEci,
             fnc1: Fnc1::None,
         };
-        run.store.collect(Read::new(
-            Symbology::QrCode,
-            key,
-            Some(EngineKind::Rxing),
-            rank,
-        ));
+        run.store
+            .collect(Read::new(Symbology::QrCode, key, EngineKind::Rxing, rank));
         let mut stages = Vec::new();
         run.rescue_stage(&luma, &mut stages).unwrap();
         assert_eq!(stages.len(), 0);
@@ -4264,7 +4106,6 @@ mod ladder_mutant_kills {
                     eci: EciEvidence::Signalled,
                     fnc1: Fnc1::None,
                 }),
-                rqrr: None,
                 place: Some(place),
                 grid: None,
             },
@@ -4292,7 +4133,7 @@ mod ladder_mutant_kills {
             Read::new(
                 Symbology::QrCode,
                 signalled.clone(),
-                Some(EngineKind::Rxing),
+                EngineKind::Rxing,
                 rank(0),
             )
             .at(at),
@@ -4300,7 +4141,7 @@ mod ladder_mutant_kills {
         walk2.store.collect(Read::new(
             Symbology::QrCode,
             plain,
-            Some(EngineKind::Rxing),
+            EngineKind::Rxing,
             rank(1),
         ));
         let second = walk2.finish_blank(Vec::new(), Instant::now()).unwrap();
@@ -4319,7 +4160,6 @@ mod ladder_mutant_kills {
         walk1.store.refuse(
             engine::Refusal {
                 port: Some(signalled.clone()),
-                rqrr: None,
                 place: None,
                 grid: None,
             },
@@ -4330,7 +4170,7 @@ mod ladder_mutant_kills {
         walk2.store.collect(Read::new(
             Symbology::QrCode,
             signalled,
-            Some(EngineKind::Rxing),
+            EngineKind::Rxing,
             rank(0),
         ));
         let mut located = Read::new(
@@ -4340,7 +4180,7 @@ mod ladder_mutant_kills {
                 eci: eci_mark(26, 0),
                 fnc1: Fnc1::None,
             },
-            Some(EngineKind::Rqrr),
+            EngineKind::QrGrid,
             rank(1),
         );
         located.parsed = true;
@@ -4349,7 +4189,7 @@ mod ladder_mutant_kills {
         assert!(first.fold_fallback(second));
         assert_eq!(
             first.merged[0].engines,
-            vec![EngineKind::Rxing, EngineKind::Rqrr]
+            vec![EngineKind::Rxing, EngineKind::QrGrid]
         );
     }
 
@@ -4370,7 +4210,6 @@ mod ladder_mutant_kills {
         walk1.store.refuse(
             engine::Refusal {
                 port: Some(signalled.clone()),
-                rqrr: None,
                 place: Some(square_at(0.0)),
                 grid: None,
             },
@@ -4389,7 +4228,7 @@ mod ladder_mutant_kills {
                 Read::new(
                     Symbology::QrCode,
                     signalled.clone(),
-                    Some(EngineKind::Rxing),
+                    EngineKind::Rxing,
                     rank,
                 )
                 .at(Some(square_at(x))),
@@ -4554,7 +4393,7 @@ mod ladder_mutant_kills {
             attempt: run.next_attempt(),
             ..Rank::default()
         };
-        let engine = Some(EngineKind::Rxing);
+        let engine = EngineKind::Rxing;
         let mut past = Read::new(Symbology::QrCode, key.clone(), engine, rank);
         past.margin = Margin::Known(-1);
         run.store.collect(past);
@@ -4599,7 +4438,7 @@ mod ladder_mutant_kills {
                 eci: EciEvidence::NoEci,
                 fnc1: Fnc1::None,
             };
-            let engine = Some(EngineKind::Rxing);
+            let engine = EngineKind::Rxing;
             run.store
                 .collect(Read::new(Symbology::QrCode, key, engine, rank));
             run
@@ -4777,7 +4616,6 @@ mod ladder_mutant_kills {
             mask: 0,
             inverted: false,
             transposed: false,
-            rederived: None,
         }
     }
 
@@ -4869,6 +4707,16 @@ mod ladder_mutant_kills {
         assert!(!walked.merged.is_empty(), "what was read stays");
         assert_eq!(walked.trace.budget_exhausted, Some(true));
 
+        // long past the deadline, rxing reads nothing more
+        let long_ago = Instant::now().checked_sub(std::time::Duration::from_secs(60));
+        if let Some(deadline) = long_ago {
+            let run = Run::new(&cancel, Some(deadline), dims, Seed::default());
+            let outcome = run.decode(&page, engine::FormatFilter::All);
+            assert!(outcome.cut, "the pass went on long past the deadline");
+            let ours = |hit: &RawDetection| hit.engine == EngineKind::QrGrid;
+            assert!(outcome.detections.iter().all(ours));
+        }
+
         cancel.cancel();
         let mut run = fresh_run(&cancel, dims);
         let outcome = run.decode(&page, engine::FormatFilter::All);
@@ -4876,25 +4724,6 @@ mod ladder_mutant_kills {
         run.collect_attempt(&page, outcome, false);
         let walked = run.finish_blank(Vec::new(), Instant::now());
         assert!(matches!(walked, Err(ScanError::Cancelled)), "{walked:?}");
-    }
-
-    #[test]
-    fn the_end_of_walk_pass_runs_past_the_deadline_unflagged() {
-        // rqrr's grid from one attempt, rxing's read from another: the pass
-        // that brings them together has no budget and cuts nothing
-        let cancel = CancelToken::new();
-        let luma = eci26_gs1();
-        let dims = (luma.width(), luma.height());
-        let outcome = engine::decode_filtered(&luma, engine::FormatFilter::All);
-        let mut run = late_run(&cancel, dims);
-        run.collect_rescue(outcome.rescue, dims, false);
-        for (read, _) in reads_of(&run, outcome.detections, 1, dims) {
-            run.store.collect(read);
-        }
-        let walked = run.finish_blank(Vec::new(), Instant::now()).unwrap();
-        assert_eq!(walked.merged.len(), 1);
-        assert!(walked.merged[0].fnc1 && walked.merged[0].corners.is_some());
-        assert_eq!(walked.trace.budget_exhausted, Some(false));
     }
 
     // ---- acceptance (07-pipeline § Acceptance) ----
@@ -5192,8 +5021,7 @@ mod ladder_mutant_kills {
         ]
     }
 
-    /// A grid of `version` rqrr bounded at `bounds` on its unit pixel, not
-    /// re-derived by the engine pass.
+    /// A grid of `version` bounded at `bounds` on its unit pixel.
     fn grid_candidate(version: u8, bounds: [Point; 4]) -> RescueCandidate {
         RescueCandidate {
             stream: engine::MaskedStream {
@@ -5207,16 +5035,15 @@ mod ladder_mutant_kills {
             mask: 0,
             inverted: false,
             transposed: false,
-            rederived: None,
         }
     }
 
-    /// A quadrilateral footprint rqrr's grid measured.
-    fn rqrr_quad(corners: [Point; 4]) -> Footprint {
+    /// A quadrilateral footprint `qr_grid`'s grid measured.
+    fn grid_quad(corners: [Point; 4]) -> Footprint {
         Footprint {
             kind: Kind::Quad,
             points: corners.to_vec(),
-            detector: Some(EngineKind::Rqrr),
+            detector: Some(EngineKind::QrGrid),
         }
     }
 
@@ -5224,13 +5051,13 @@ mod ladder_mutant_kills {
 
     #[test]
     fn a_candidate_observes_the_outer_corners_of_its_version_s_grid() {
-        // rqrr's bounds frame one module past an N-module symbol, N = 4 ·
+        // qr_grid's bounds frame one module past an N-module symbol, N = 4 ·
         // version + 17; the observation keeps the symbol's own N modules.
         // Upright at four pixels a module from (40, 40), version 1 (21
         // modules, bounds to 128) ends at 124, version 7 (45, to 224) at 220
         let rank = Rank {
             attempt: 3,
-            source: source::CANDIDATE,
+            source: source::RESCUE,
             index: 1,
         };
         for (version, bounds_end, symbol_end) in [(1, 128.0, 124.0), (7, 224.0, 220.0)] {
@@ -5240,7 +5067,7 @@ mod ladder_mutant_kills {
             assert_eq!(
                 observation,
                 Observation {
-                    footprint: rqrr_quad(axis_box(40.0, symbol_end)),
+                    footprint: grid_quad(axis_box(40.0, symbol_end)),
                     rank,
                     side: 300,
                 },
@@ -5252,8 +5079,8 @@ mod ladder_mutant_kills {
     // ---- Run::collect_attempt (candidate geometry) ----
 
     #[test]
-    fn a_re_derived_grid_is_observed_off_rqrr_s_anchor_in_original_pixels() {
-        // rqrr anchors a half-turned grid one pixel of its plane short of
+    fn a_collected_grid_is_observed_off_its_anchor_in_original_pixels() {
+        // a half-turned grid is anchored one pixel of its plane short of
         // the symbol's corner along each axis, and the observation moves the
         // bounds back by that pixel in original space. An attempt at half
         // the original size bounds the grid from (61, 61) back to (17, 17):
@@ -5266,48 +5093,29 @@ mod ladder_mutant_kills {
             Point { x: 17.0, y: 17.0 },
             Point { x: 61.0, y: 17.0 },
         ];
-        let mut candidate = grid_candidate(1, half_turned);
-        candidate.rederived = Some(Rederived::Parsed {
-            parsed: crate::rescue::bitstream::Parsed {
-                bytes: b"abc".to_vec(),
-                eci: Vec::new(),
-                fnc1: Fnc1::None,
-                structured_append: false,
-                segments: Vec::new(),
-                byte_segments: std::iter::once(0..3).collect(),
-            },
-            margin: 13,
-        });
         let outcome = engine::EngineOutcome {
-            detections: vec![RawDetection::qr(
-                b"abc",
-                EciEvidence::NoEci,
-                Fnc1::None,
-                EngineKind::Rxing,
-            )],
-            rescue: vec![candidate],
+            rescue: vec![grid_candidate(1, half_turned)],
             ..engine::EngineOutcome::default()
         };
         let cancel = CancelToken::new();
         let mut run = fresh_run(&cancel, (200, 200));
         let plane = LumaImage::new(vec![255; 100 * 100], 100, 100);
         run.collect_attempt(&plane, outcome, false);
-        let found = run.store.reconcile();
-        let [detection] = &found[..] else {
-            panic!("one detection: {found:?}");
+        let [candidate] = &run.rescue_candidates[..] else {
+            panic!("one candidate: {:?}", run.rescue_candidates);
         };
-        let observed: Vec<(&Footprint, u32)> = detection
-            .observations
-            .iter()
-            .map(|observation| (&observation.footprint, observation.side))
-            .collect();
+        let observed = candidate_observation(candidate, Rank::default(), (200, 200), 100)
+            .expect("a grid inside the image is observed");
         let symbol = [
             Point { x: 124.0, y: 124.0 },
             Point { x: 40.0, y: 124.0 },
             Point { x: 40.0, y: 40.0 },
             Point { x: 124.0, y: 40.0 },
         ];
-        assert_eq!(observed, [(&rqrr_quad(symbol), 100)]);
+        assert_eq!(
+            (observed.footprint, observed.side),
+            (grid_quad(symbol), 100)
+        );
     }
 
     // ---- Run::collect_rescue (one symbol) ----
@@ -6403,7 +6211,7 @@ mod qr_codes_alone {
             point(290.0, 290.0),
             point(0.0, 290.0),
         ];
-        // rqrr's frame, one module of 10 px past the last row and column
+        // qr_grid's frame, one module of 10 px past the last row and column
         let frame = [
             point(0.0, 0.0),
             point(300.0, 0.0),
@@ -6659,7 +6467,7 @@ mod qr_codes_alone {
         let inverted = transform::invert(&luma);
         let cancel = CancelToken::new();
         let mut stages = Vec::new();
-        // the inverted plane alone: rqrr measures no grid there, and rxing
+        // the inverted plane alone: qr_grid measures no grid there, and rxing
         // reads every family
         let mut alone = Run::new(&cancel, None, dims, Seed::default());
         let (passes, stop) = rxing_passes(|| {
@@ -6727,9 +6535,9 @@ mod qr_codes_alone {
 
     #[test]
     fn a_region_the_walk_admitted_is_grown_by_one_module_of_its_own_grid() {
-        // the plane read, then the plane inverted, where rqrr measures no
+        // the plane read, then the plane inverted, where qr_grid measures no
         // grid: only the region the walk admitted out of the first attempt
-        // decides, grown by one module of the 41 rqrr measured — the pixel
+        // decides, grown by one module of the 41 qr_grid measured — the pixel
         // 5.5 px out inside it, 15.5 px out outside
         let url = "https://qrcode-ai.com/one-module";
         for (out, pass) in [(5, WithoutExpanded(F::All)), (15, Whole(F::All))] {
@@ -6764,7 +6572,7 @@ mod qr_codes_alone {
 
     #[test]
     fn a_region_rxing_alone_outlined_is_grown_by_its_side_over_177() {
-        // a Micro QR M3, 15 modules of 6 px from x = 24 to 114: rqrr reads
+        // a Micro QR M3, 15 modules of 6 px from x = 24 to 114: qr_grid reads
         // no Micro QR, so the walk admits rxing's outline of it, with no
         // grid, and grows it by 90 / 177 px. The plane read (nothing known
         // yet: every pass), then the plane inverted: a pixel just past the
@@ -6829,7 +6637,7 @@ mod qr_codes_alone {
     }
 
     /// The one attempt of `luma` under every format: its rxing passes, and
-    /// the modules along a side of each grid rqrr located there, as the
+    /// the modules along a side of each grid `qr_grid` located there, as the
     /// narrowing question measures them.
     fn one_attempt(luma: &LumaImage) -> (Vec<engine::RxingPass>, Vec<Option<u16>>) {
         let cancel = CancelToken::new();
@@ -6857,8 +6665,8 @@ mod qr_codes_alone {
     }
 
     #[test]
-    fn a_grid_rqrr_locates_on_white_is_a_qr_code_known_in_the_attempt() {
-        // a version 2 grid past its error correction: rqrr reads nothing and
+    fn a_grid_qr_grid_locates_on_white_is_a_qr_code_known_in_the_attempt() {
+        // a version 2 grid past its error correction: qr_grid reads nothing and
         // locates the grid by its format information, 25 modules a side
         let (data, corrupt) = unreadable();
         // the premise: clean, the stream reads "abc", and its corrupted
@@ -6927,8 +6735,8 @@ mod qr_codes_alone {
     }
 
     #[test]
-    fn a_grid_rqrr_refuses_on_white_is_a_qr_code_known_in_the_attempt() {
-        // a 111xxxxx designator rqrr decodes and the scanner refuses
+    fn a_grid_qr_grid_refuses_on_white_is_a_qr_code_known_in_the_attempt() {
+        // a 111xxxxx designator: the grid verifies and its stream is refused
         let data = crate::rescue::test_symbols::stream(
             "0111 11100000 0100 00000011 01100001 01100010 01100011 0000",
         );

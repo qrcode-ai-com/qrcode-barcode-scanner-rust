@@ -686,6 +686,41 @@ mod tests {
         }
     }
 
+    /// The outline that the scanner's own reader measures says what the true one
+    /// says: the tones, and each side of a picture that ends at its own distance.
+    #[cfg(feature = "engine-qr-grid")]
+    #[test]
+    fn a_copy_the_own_reader_measured_is_described_as_on_its_true_outline() {
+        for text in TEXTS {
+            for scale in [2, 3, 5, 8] {
+                let drawn = Drawn {
+                    scale,
+                    margin: [1, 2, 3, 4],
+                    ..Drawn::of(text)
+                };
+                let (image, _) = drawn.image();
+                let reads = crate::engine::decode_all(&image).detections;
+                let own: Vec<_> = reads
+                    .into_iter()
+                    .filter(|read| read.engine == EngineKind::QrGrid)
+                    .collect();
+                assert_eq!(own.len(), 1, "{text} at {scale}");
+                let footprint = own[0]
+                    .footprint
+                    .clone()
+                    .validated((image.width(), image.height()));
+                assert_eq!(footprint.detector, Some(EngineKind::QrGrid));
+                let surface = measure(&image, &footprint, own[0].version);
+                assert_eq!(surface, drawn.measured(), "{text} at {scale}");
+                assert_eq!(
+                    surface.expect("a surface").quiet_zone,
+                    sides([2.0, 3.0, 4.0, 1.0], [2.0, 3.0, 4.0, 1.0]),
+                    "{text} at {scale}"
+                );
+            }
+        }
+    }
+
     /// At one pixel a module, what touches the symbol may be told a module out:
     /// it is not told from a module of the symbol that a short outline cuts.
     #[test]

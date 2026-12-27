@@ -82,8 +82,8 @@ fn png_modules(colors: &[qrcode::Color], width: usize, version: Version, stray: 
 
 /// A low-contrast render filling the whole canvas: dark modules at luma
 /// `dark`, everything else — the 4-module quiet zone included — at
-/// `light`, `px` pixels per module (the 120/150 rows: rqrr reads them,
-/// rxing does not; a white surround would defeat rqrr's threshold too).
+/// `light`, `px` pixels per module (the 120/150 rows: `qr_grid` reads them,
+/// rxing does not; a white surround would defeat `qr_grid`'s threshold too).
 fn png_contrast(colors: &[qrcode::Color], width: usize, px: u32, dark: u8, light: u8) -> Vec<u8> {
     let modules = u32::try_from(width).unwrap();
     let side = (modules + 8) * px;
@@ -345,7 +345,7 @@ fn one(report: &ScanReport) -> &Detection {
 #[track_caller]
 fn assert_both_engines(d: &Detection) {
     assert!(
-        d.engines.contains(&EngineKind::Rxing) && d.engines.contains(&EngineKind::Rqrr),
+        d.engines.contains(&EngineKind::Rxing) && d.engines.contains(&EngineKind::QrGrid),
         "both engines read the symbol and reconcile: {:?}",
         d.engines
     );
@@ -662,8 +662,8 @@ fn assert_refused(name: &str, png: &[u8]) {
 const BYTE_ABC: &str = "0100 00000011 01100001 01100010 01100011 0000";
 
 /// ECI 1000000 (the 110xxxxx form, above the register) then byte "abc":
-/// rqrr decodes "abc", rxing's port signals a designator and reads "abc",
-/// the scanner's parser refuses the stream.
+/// rxing's port signals a designator and reads "abc", the scanner's parser
+/// refuses the stream.
 fn eci_above_the_register_abc() -> String {
     format!("0111 11001111 01000010 01000000 {BYTE_ABC}")
 }
@@ -690,7 +690,7 @@ fn a1_eci4_byte_is_one_detection_with_the_declared_text() {
         assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
         assert_eq!(
             d.engines,
-            vec![EngineKind::Rxing, EngineKind::Rqrr],
+            vec![EngineKind::Rxing, EngineKind::QrGrid],
             "stray={stray}"
         );
         assert!(
@@ -705,7 +705,7 @@ fn a1_eci4_byte_is_one_detection_with_the_declared_text() {
 fn a2_eci4_full_profile_scores_with_geometry_sections() {
     // The scored primary must be the reconciled detection that carries
     // geometry and the sampled stream: structural, UEC and ISO sections all
-    // present (they read the rqrr grid, not the stress matcher). Full
+    // present (they read the grid of qr_grid, not the stress matcher). Full
     // profile, unbounded.
     let report = scan_scored(&png(&eci4_a1(), false));
     let d = one(&report);
@@ -787,7 +787,7 @@ fn stress_cells_read_the_content_whatever_decided_its_text() {
             "Hanzi 中文",
             stream_png(Stream::default().hanzi(&ZHONGWEN_GB)),
             r#"{"text":"中文","raw":"1tDOxA==","charset":"gb18030","symbology_identifier":"]Q1"}"#,
-            92,
+            100,
         ),
         (
             "Micro QR 山田",
@@ -975,9 +975,8 @@ fn a10_eci899_binary_keeps_exact_bytes() {
 #[test]
 fn a11_a_111xxxxx_designator_leaves_no_detection() {
     // ECI whose first codeword is 111xxxxx (no ISO 18004 Table 4 form),
-    // then byte "abc". rxing's port and zbar refuse it; rqrr reads it as a
-    // one-byte designator and returns "abc" — a guess the scanner refuses
-    // with them: the verified stream is not one ISO defines.
+    // then byte "abc". rxing's port and zbar refuse it, and so does the
+    // scanner: the verified stream is not one ISO defines.
     assert_refused(
         "111xxxxx",
         &png_from_bit_stream(&format!("0111 11100000 {BYTE_ABC}")),
@@ -993,9 +992,9 @@ fn a11_a_111xxxxx_designator_leaves_no_detection() {
 fn a11b_a_designator_above_999999_vetoes_the_port_read() {
     // The 110xxxxx form above the register: rxing's port maps the number
     // to "unknown" and still reads "abc" (designator signalled, never
-    // exposed); rqrr decodes "abc" and the scanner's parser proves its
-    // stream malformed. That proof refuses the symbol, upright and
-    // mirrored: the port's read of the same content is withheld.
+    // exposed); the scanner's parser proves the stream of its grid
+    // malformed. That proof refuses the symbol, upright and mirrored: the
+    // port's read of the same content is withheld.
     for (name, designator) in [
         ("1000000", "11001111 01000010 01000000"),
         ("0x1FFFFF", "11011111 11111111 11111111"),
@@ -1022,8 +1021,7 @@ fn a11b_a_designator_above_999999_vetoes_the_port_read() {
 
 #[test]
 fn a11c_a_mirrored_111xxxxx_designator_leaves_no_detection() {
-    // rqrr decodes the mirrored symbol through its transposed grid; the
-    // re-derivation reads that same grid and proves it malformed (rxing's
+    // The transposed grid error-corrects and parses as malformed (rxing's
     // port refuses the designator in either orientation).
     assert_refused(
         "mirrored 111xxxxx",
@@ -1041,9 +1039,8 @@ fn a11c_a_mirrored_111xxxxx_designator_leaves_no_detection() {
 #[test]
 fn a11d_a_refusal_spares_a_well_formed_neighbour_with_equal_bytes() {
     // A refusal names the content rxing's port reports for the refused
-    // stream (its bytes, a signalled designator, its FNC1 position) and,
-    // for rqrr's own reads only, the bytes rqrr decoded — never the bytes
-    // alone. A plain "abc" symbol beside a refused one is another content:
+    // stream (its bytes, a signalled designator, its FNC1 position) — never
+    // the bytes alone. A plain "abc" symbol beside a refused one is another content:
     // it keeps both engines, frame and walk alike.
     let plain = bit_stream_colors(BYTE_ABC, &[]);
     for (name, refused) in [
@@ -1067,8 +1064,8 @@ fn a11d_a_refusal_spares_a_well_formed_neighbour_with_equal_bytes() {
 fn a_corrected_stream_above_the_register_is_refused() {
     // v1-L ECI 1000000 + "hello" with three corrupted codewords: plain RS
     // corrects them (the decoders read the symbol) where the Annex B
-    // reserve allows two — rqrr's own grid still proves the stream
-    // malformed, and the port's read of its content is withheld.
+    // reserve allows two — its grid still proves the stream malformed, and
+    // the port's read of its content is withheld.
     let (colors, width) = stream_colors(
         Version::Normal(1),
         EcLevel::L,
@@ -1181,8 +1178,8 @@ fn rows_colors(rows: &[&str]) -> (Vec<qrcode::Color>, usize) {
 
 #[test]
 fn a11g_a_transpose_symmetric_malformed_grid_stays_refused() {
-    // Identical re-derivations in both orientations are not ambiguous —
-    // the malformed stream is refused, never published as rqrr's guess.
+    // The same result in both orientations is not ambiguous: the malformed
+    // stream is refused.
     for (name, rows) in [("v2-L", &SYMMETRIC_V2L[..]), ("v1-L", &SYMMETRIC_V1L[..])] {
         let (colors, width) = rows_colors(rows);
         let version = Version::Normal(i16::try_from((width - 17) / 4).unwrap());
@@ -1237,7 +1234,7 @@ fn a12_faithful_declarations_keep_their_legacy_label() {
 #[test]
 fn a13_a_light_on_dark_declaration_is_located_by_the_re_read() {
     // A light-on-dark symbol under the camera-frame stages: rxing's port
-    // reads it (inverted) and only signals the designator; rqrr reads no
+    // reads it (inverted) and only signals the designator; qr_grid reads no
     // inverted symbol. The re-read samples the grid at rxing's own corner
     // points and locates the declaration: the declared reading, rxing's
     // read alone, no published geometry.
@@ -1274,9 +1271,9 @@ fn a14_same_text_from_different_bytes_stays_two_detections() {
 
 #[test]
 fn a15_mirrored_declarations_are_located_on_the_transposed_grid() {
-    // rqrr decodes a mirrored symbol through its transposed grid; the
-    // re-derivation reads that same grid, so the declaration is located and
-    // the declared reading published — both engines, rqrr geometry.
+    // A mirrored symbol reads on its transposed grid, so the declaration is
+    // located and the declared reading published — both engines, the grid's
+    // geometry.
     let cafe = "https://qrc-ai.com/café";
     let cases: [(&str, QrCode, &str, Option<&str>); 3] = [
         ("ECI 26 URL", eci26_url(), URL_ECI26, Some(URL)),
@@ -1314,9 +1311,8 @@ fn a16_a_symbol_corrected_past_the_annex_b_reserve_publishes_nothing() {
     // the correction spends the misdecode-protection reserve (2·5 + 2 > 10):
     // every read's own word is one error past it (⌊(10 − 2)/2⌋ − 5 = −1) —
     // the re-read of rxing's read samples the same modules — so no read of
-    // the content keeps a margin and nothing is published. (rqrr's
-    // re-derivation still locates the declaration: the rqrr adapter's unit
-    // rows pin it.)
+    // the content keeps a margin and nothing is published. (The grid still
+    // locates the declaration: the adapter's unit rows pin it.)
     let (colors, width) = bit_stream_colors(
         "0111 00000100 0100 00000001 10100001 0000",
         &[6, 8, 10, 12, 14],
@@ -1332,7 +1328,7 @@ fn a17_a18_a20_corrections_past_the_annex_b_reserve_publish_nothing() {
     // v1-L with three corrupted codewords (⌊(7 − 3)/2⌋ − 3 = −1) and v1-M with
     // five (⌊(10 − 2)/2⌋ − 5 = −1): the decoders correct them, but every
     // read's own word is past the misdecode-protection reserve, so nothing
-    // is published — where rqrr alone reads at contrast 120/150 (A17
+    // is published — where qr_grid alone reads at contrast 120/150 (A17
     // mirrored, A20) and where both engines read at full contrast (A18).
     let eci7 =
         "0111 00000111 0100 00000110 10111111 11100000 11011000 11010010 11010101 11100010 0000";
@@ -1355,9 +1351,9 @@ fn a17_a18_a20_corrections_past_the_annex_b_reserve_publish_nothing() {
 }
 
 #[test]
-fn a19_a_mirrored_low_contrast_declaration_rqrr_alone_reads_is_located() {
-    // At contrast 120/150 rxing reads nothing and rqrr alone decodes the
-    // mirrored symbol: its re-derivation locates the declaration.
+fn a19_a_mirrored_low_contrast_declaration_qr_grid_alone_reads_is_located() {
+    // At contrast 120/150 rxing reads nothing and qr_grid alone reads the
+    // mirrored symbol, its declaration located.
     let code = eci4_a1();
     let report = scan_content(&png_contrast(
         &mirror(&code.to_colors(), code.width()),
@@ -1368,7 +1364,7 @@ fn a19_a_mirrored_low_contrast_declaration_rqrr_alone_reads_is_located() {
     ));
     let d = one(&report);
     assert_content(d, A1, "A19");
-    assert_eq!(d.engines, vec![EngineKind::Rqrr], "A19");
+    assert_eq!(d.engines, vec![EngineKind::QrGrid], "A19");
 }
 
 /// [`assert_refused`], and under the fast profile too.
@@ -1390,11 +1386,9 @@ fn fnc1_numeric(digits: &str) -> String {
 }
 
 #[test]
-fn symbols_rqrr_cannot_decode_publish_nothing_past_the_annex_b_reserve() {
-    // FNC1 and Hanzi streams: rqrr detects the grid but cannot decode it, so
-    // rxing's port read is the only engine read, and the scanner's
-    // re-derivation of rqrr's grid measures the word's margin. Five
-    // corrected errors at v1-M (⌊(10 − 2)/2⌋ − 5 = −1) and three at v1-L
+fn fnc1_and_hanzi_symbols_publish_nothing_past_the_annex_b_reserve() {
+    // FNC1 and Hanzi streams, which both engines read: the grid measures the
+    // margin of the word. Five corrected errors at v1-M (⌊(10 − 2)/2⌋ − 5 = −1) and three at v1-L
     // (⌊(7 − 3)/2⌋ − 3 = −1) spend the misdecode-protection reserve: nothing
     // is published, whichever profile reads the symbol. One error fewer
     // keeps a margin of zero, and the content reads.
@@ -1458,7 +1452,7 @@ fn symbols_rqrr_cannot_decode_publish_nothing_past_the_annex_b_reserve() {
             let ctx = format!("{name}, margin 0 ({profile})");
             let d = one(&report);
             assert_content(d, expected, &ctx);
-            assert_eq!(d.engines, vec![EngineKind::Rxing], "{ctx}");
+            assert_both_engines(d);
             if gtin14.is_some() {
                 assert_gs1(d, true, gtin14);
             }
@@ -1513,10 +1507,9 @@ fn a_word_corrected_onto_another_gs1_content_publishes_nothing() {
 #[test]
 fn c3_kanji_9ffd_to_9fff_keep_their_original_bytes() {
     // ISO 18004 §7.4.6 (and rxing's port, and the scanner's parser) map the
-    // 13-bit values 5949-5951 to Shift JIS 9F FD..9F FF; rqrr 0.10.1 writes
-    // DF FD..DF FF. The RS-verified re-derivation of rqrr's own grid is the
-    // truth: one detection with the original bytes, both engines, rqrr
-    // geometry. Unmarked, the Kanji segment is observed and FD..FF is no
+    // 13-bit values 5949-5951 to Shift JIS 9F FD..9F FF; the rqrr crate
+    // wrote DF FD..DF FF. One detection with the original bytes, both
+    // engines, the grid's geometry. Unmarked, the Kanji segment is observed and FD..FF is no
     // Shift_JIS trail: unknown, one U+FFFD for the lead and its non-ASCII
     // trail.
     for (low, raw, j2_text) in [
@@ -1564,7 +1557,7 @@ fn c3_kanji_9ffd_to_9fff_keep_their_original_bytes() {
             let d = one(&report);
             assert_content(d, &expected, &format!("{name} 9F {low:02X}"));
             assert_both_engines(d);
-            assert!(d.corners.is_some(), "{name} 9F {low:02X}: rqrr geometry");
+            assert!(d.corners.is_some(), "{name} 9F {low:02X}: qr_grid geometry");
         }
     }
 }
@@ -1762,8 +1755,8 @@ fn c2_byte_then_kanji_merges_as_shift_jis() {
 
 #[test]
 fn kanji_segments_read_as_shift_jis() {
-    // The Kanji segments the scanner observed in rqrr's verified stream
-    // decide the reading (rule 1b): both engines, rqrr geometry.
+    // The Kanji segments the scanner observed in qr_grid's verified stream
+    // decide the reading (rule 1b): both engines, qr_grid geometry.
     let cases: [(&str, QrCode, &str); 7] = [
         (
             "G1 山田",
@@ -1900,10 +1893,9 @@ fn utf8_bytes_an_encoder_put_in_kanji_mode_stay_utf8() {
 
 #[test]
 fn hanzi_segments_read_as_gb18030() {
-    // rqrr cannot decode Hanzi mode; the grid it detected is re-derived by
-    // the scanner (a candidate parse): its Hanzi segments decide the
-    // reading (rule 1c), rxing's read is the only engine, the candidate's
-    // grid the geometry.
+    // The grid is parsed whatever its mode: its Hanzi segments decide the
+    // reading (rule 1c), both engines read it, and the geometry is the
+    // grid's.
     let cases: [(&str, Stream, &str); 7] = [
         (
             "G10 中文",
@@ -1945,8 +1937,8 @@ fn hanzi_segments_read_as_gb18030() {
         let report = scan_content(&stream_png(stream));
         let d = one(&report);
         assert_content(d, expected, name);
-        assert_eq!(d.engines, vec![EngineKind::Rxing], "{name}");
-        assert!(d.corners.is_some(), "{name}: the candidate's grid");
+        assert_both_engines(d);
+        assert!(d.corners.is_some(), "{name}: the grid's");
     }
     // G13: Kanji and Hanzi segments together — rule 1d reads each pair in
     // its own set and labels the whole unknown
@@ -1959,8 +1951,8 @@ fn hanzi_segments_read_as_gb18030() {
         r#"{"text":"日本中文","raw":"k/qWe9bQzsQ=","charset":"unknown","symbology_identifier":"]Q1"}"#,
         "G13",
     );
-    assert_eq!(d.engines, vec![EngineKind::Rxing], "G13");
-    assert!(d.corners.is_some(), "G13: the candidate's grid");
+    assert_both_engines(d);
+    assert!(d.corners.is_some(), "G13: the grid's");
 }
 
 #[test]
@@ -2032,9 +2024,7 @@ fn assert_gs1(d: &Detection, conformant: bool, gtin: Option<&str>) {
 
 #[test]
 fn d1_fnc1_first_percent_is_the_gs_separator() {
-    // rqrr cannot decode FNC1 symbols: the grid it detected is re-derived
-    // (a candidate parse) — the declaration-free content gets the
-    // candidate's geometry, rxing's read is the only engine.
+    // Both engines read an FNC1 symbol, and the geometry is the grid's.
     let code = v3(|b| {
         b.push_fnc1_first_position()?;
         b.push_alphanumeric_data(b"10ABC%2112")
@@ -2047,8 +2037,8 @@ fn d1_fnc1_first_percent_is_the_gs_separator() {
         "FNC1 first %",
     );
     assert!(matches!(d.payload, Payload::Gs1 { .. }), "{:?}", d.payload);
-    assert_eq!(d.engines, vec![EngineKind::Rxing]);
-    assert!(d.corners.is_some(), "the candidate's grid");
+    assert_both_engines(d);
+    assert!(d.corners.is_some(), "the grid's");
 }
 
 #[test]
@@ -2075,14 +2065,13 @@ fn d2_fnc1_first_double_percent_is_one_literal_percent() {
             r#"{"kind":"gs1","elements":[{"ai":"10","value":"AB%C"}],"gtin":null,"conformant":true,"issues":[],"requisites":["AI (10) requires one of (01), (02), (03), (8006), (8026): none is in this symbol; another symbol on the same item may carry it (GenSpecs 4.13.2, Table 4-5)"]}"#
         )
     );
-    assert_eq!(d.engines, vec![EngineKind::Rxing], "{:?}", report.trace);
+    assert_both_engines(d);
 }
 
 #[test]
 fn d3_fnc1_second_keeps_the_application_indicator_and_is_not_gs1() {
     // ISO 18004 §7.4.8.3: the AIM application indicator is transmitted
-    // first ("37"); FNC1-second data is not a GS1 element string. rqrr's
-    // grid is re-derived: rxing alone, the candidate's corners.
+    // first ("37"); FNC1-second data is not a GS1 element string.
     let code = v3(|b| {
         b.push_fnc1_second_position(37)?;
         b.push_byte_data(b"abc")
@@ -2095,8 +2084,8 @@ fn d3_fnc1_second_keeps_the_application_indicator_and_is_not_gs1() {
         "FNC1 second 37",
     );
     assert_eq!(payload(d), wire(r#"{"kind":"text"}"#));
-    assert_eq!(d.engines, vec![EngineKind::Rxing]);
-    assert!(d.corners.is_some(), "the candidate's grid");
+    assert_both_engines(d);
+    assert!(d.corners.is_some(), "the grid's");
     // a letter indicator: 'A' is encoded as 165 and transmitted as "A"
     let code = v3(|b| {
         b.push_fnc1_second_position(165)?;
@@ -2136,9 +2125,8 @@ fn eci26_gs1() -> QrCode {
 }
 
 /// The located ECI 26 GS1 symbol: the element string, conformant, its
-/// GTIN, the utf8 label (ECI 26 reproduces), rxing's read alone — the
-/// candidate's re-derivation adds the declaration and the grid, not an
-/// engine (`rescue` is the S5 stage) — with the candidate's geometry.
+/// GTIN, the utf8 label (ECI 26 reproduces), both engines, with the
+/// geometry of the grid.
 #[track_caller]
 fn assert_located_gs1(d: &Detection) {
     assert_content(
@@ -2147,15 +2135,14 @@ fn assert_located_gs1(d: &Detection) {
         "ECI 26 GS1",
     );
     assert_gs1(d, true, Some("09506000134352"));
-    assert_eq!(d.engines, vec![EngineKind::Rxing]);
-    assert!(d.corners.is_some(), "the candidate's grid is the symbol");
+    assert_both_engines(d);
+    assert!(d.corners.is_some(), "the grid is the symbol");
 }
 
 #[test]
-fn d4_eci26_gs1_is_located_through_rqrrs_grid() {
-    // rqrr cannot decode FNC1 symbols, so its grid is a candidate, and
-    // rxing's port only signals the ECI. Re-deriving that candidate locates
-    // ECI 26 over the port's bytes; no `rescue` stage.
+fn d4_eci26_gs1_is_located_through_its_grid() {
+    // rxing's port only signals the ECI; the parse of the grid locates ECI
+    // 26 over the same bytes; no `rescue` stage.
     let report = scan_content(&png(&eci26_gs1(), false));
     assert_located_gs1(one(&report));
     assert!(
@@ -2198,9 +2185,8 @@ fn gs1_mode_without_a_reading_is_not_parsed() {
 fn d5_fnc1_second_then_first_vetoes_the_port_read() {
     // FNC1 in second position, then FNC1 in first position: no symbol ISO
     // 18004 defines. rxing's port publishes it as GS1 with the AIM digits
-    // leading the element string — confidently wrong; rqrr cannot decode
-    // FNC1, and the scanner's parser proves its grid malformed. The read of
-    // the same content is withheld: no detection.
+    // leading the element string — confidently wrong; the scanner's parser
+    // proves the grid malformed. The read of the same content is withheld: no detection.
     assert_refused(
         "FNC1 second then first",
         &png_from_bit_stream(&fnc1_second_then_first_abc()),
@@ -2407,11 +2393,9 @@ fn a_gs1_data_matrix_reports_fnc1_first() {
 #[test]
 fn d8_a_refusal_spares_well_formed_fnc1_content_with_equal_bytes() {
     // ECI 1000000 + "abc" (refused) beside FNC1 first + "abc" (well-formed
-    // GS1 data; rqrr cannot decode FNC1, so its grid is a candidate whose
-    // stream parses), with and without a third symbol.
-    // The port reads the GS1 symbol as another content than the refused
-    // one: it is published, read by rxing, with the candidate's corners —
-    // never handed to the rescue stage.
+    // GS1 data), with and without a third symbol. Both engines read the GS1
+    // symbol as another content than the refused one: it is published, with
+    // its grid's corners — never handed to the rescue stage.
     let refused = bit_stream_colors(&eci_above_the_register_abc(), &[]);
     let gs1 = bit_stream_colors(&format!("0101 {BYTE_ABC}"), &[]);
     let hello = bit_stream_colors(BYTE_HELLO, &[]);
@@ -2437,8 +2421,8 @@ fn d8_a_refusal_spares_well_formed_fnc1_content_with_equal_bytes() {
                 &ctx,
             );
             assert!(matches!(abc[0].payload, Payload::Gs1 { .. }), "{ctx}");
-            assert_eq!(abc[0].engines, vec![EngineKind::Rxing], "{ctx}");
-            assert!(abc[0].corners.is_some(), "{ctx}: the candidate's grid");
+            assert_both_engines(abc[0]);
+            assert!(abc[0].corners.is_some(), "{ctx}: the grid's");
             if let Some(hello) = report.detections.iter().find(|d| d.content.raw == b"hello") {
                 assert_content(
                     hello,
@@ -2458,17 +2442,15 @@ fn d8_a_refusal_spares_well_formed_fnc1_content_with_equal_bytes() {
 
 #[test]
 fn d9_a_mirrored_eci26_gs1_is_located_on_the_transposed_grid() {
-    // rqrr reads a mirrored symbol's transpose; its RS accepts the FNC1
-    // symbol there and its parser refuses FNC1. That transposed grid is the
-    // candidate whose stream verifies: it locates ECI 26 over the port's
-    // bytes, exactly as for the unmirrored symbol (d4).
+    // The transposed grid is the one whose stream verifies: it locates ECI
+    // 26, exactly as for the unmirrored symbol (d4).
     let report = scan_content(&png_mirrored(&eci26_gs1()));
     assert_located_gs1(one(&report));
 }
 
 #[test]
 fn d10_a_mirrored_fnc1_second_then_first_is_refused() {
-    // The transposed candidate proves the mirrored stream malformed.
+    // The transposed grid proves the mirrored stream malformed.
     assert_refused(
         "mirrored FNC1 second then first",
         &png_from_bit_stream_mirrored(&fnc1_second_then_first_abc()),
@@ -2486,9 +2468,8 @@ fn d10_a_mirrored_fnc1_second_then_first_is_refused() {
 fn d6_plain_and_fnc1_first_twins_stay_two_detections() {
     // Equal transmitted bytes, but one symbol declares no FNC1 and the
     // other FNC1 in first position: every QR read observes the position, so
-    // they are two contents — one GS1 element string with the candidate's
-    // geometry, one plain (both engines) whose GS1 syntax lacks the mode
-    // header.
+    // they are two contents, both read by both engines — one GS1 element
+    // string, one plain whose GS1 syntax lacks the mode header.
     let plain = v3(|b| b.push_numeric_data(GS1_GTIN.as_bytes()));
     let gs1 = v3(|b| {
         b.push_fnc1_first_position()?;
@@ -2507,8 +2488,8 @@ fn d6_plain_and_fnc1_first_twins_stay_two_detections() {
         "FNC1 twin",
     );
     assert_gs1(first, true, Some("09506000134352"));
-    assert_eq!(first.engines, vec![EngineKind::Rxing]);
-    assert!(first.corners.is_some(), "the candidate's grid");
+    assert_eq!(first.engines, vec![EngineKind::Rxing, EngineKind::QrGrid]);
+    assert!(first.corners.is_some(), "the grid's");
     let plain = report
         .detections
         .iter()
@@ -2526,7 +2507,7 @@ fn d6_plain_and_fnc1_first_twins_stay_two_detections() {
             r#"{"kind":"gs1","elements":[{"ai":"01","value":"09506000134352"}],"gtin":"09506000134352","conformant":false,"issues":["FNC1-in-first-position mode header missing — valid GS1 element syntax in a non-GS1 carrier (ISO 18004 §7.4.9; regenerate with GS1 mode enabled)"]}"#
         )
     );
-    assert_eq!(plain.engines, vec![EngineKind::Rxing, EngineKind::Rqrr]);
+    assert_eq!(plain.engines, vec![EngineKind::Rxing, EngineKind::QrGrid]);
 }
 
 #[test]
@@ -2562,7 +2543,7 @@ fn d7_plain_and_fnc1_second_twins_stay_two_detections() {
 #[test]
 fn d11_a_refused_neighbour_never_hides_a_well_formed_symbol_of_equal_content() {
     // A malformed stream dark-on-light beside a well-formed symbol whose
-    // port read carries the same content, light-on-dark (rqrr detects no
+    // port read carries the same content, light-on-dark (qr_grid detects no
     // inverted grid at the camera-frame stages). The re-read locates the
     // well-formed one at its own corner points — a parsed read no refusal
     // withholds — and refuses the malformed one by its own grid.
@@ -2608,7 +2589,7 @@ fn d11_a_refused_neighbour_never_hides_a_well_formed_symbol_of_equal_content() {
 #[test]
 fn d12_a_parse_of_one_symbol_never_carries_a_twin_of_equal_bytes() {
     // ECI 4 [A1] dark-on-light beside ECI 9 [A1] light-on-dark: at the
-    // direct stage rqrr parses the first (located), rxing's port reads both
+    // direct stage qr_grid parses the first (located), rxing's port reads both
     // and only signals their declarations. The first symbol's parse carries
     // the read where it lies, never the other: that one is re-read at its
     // own corner points and located — two contents, frame and walk alike.
@@ -3389,8 +3370,8 @@ fn v4_a_reversed_datamatrix_reads_its_digital_link() {
 fn v5_a_reversed_qr_code_reads_its_digital_link_with_no_measured_polarity() {
     // the bwip-js QR Code of the same URI, rendered reversed, inverted back
     // in the test: the normal-polarity twin of v6. rxing reads the reversed
-    // symbol on its own and rqrr measures no grid there, so its polarity is
-    // not measured (`null`); the twin, which rqrr measures too, is not
+    // symbol on its own and qr_grid measures no grid there, so its polarity is
+    // not measured (`null`); the twin, which qr_grid measures too, is not
     // inverted
     let reversed = fixture("symbology/qr-digital-link-reversed.png");
     let normal = invert_png(&reversed);
@@ -3435,7 +3416,7 @@ fn v7_a_datamatrix_digital_link_reads_as_the_qr_golden() {
 // ------------------------------------------------------------ R · re-read
 
 /// The rxing-only artistic ECI renders of the re-read rows (R1–R6):
-/// dot-style modules rqrr does not read at the camera-frame stages.
+/// dot-style modules `qr_grid` does not read at the camera-frame stages.
 fn artistic_eci_rows() -> Vec<(&'static str, QrCode, String)> {
     vec![
         (
@@ -3768,7 +3749,7 @@ fn found_per_stage(report: &ScanReport) -> Vec<(&str, u32)> {
 fn f2_detections_found_counts_raw_engine_hits_before_any_veto() {
     // spec/01: `detections_found` is RAW engine hits, pre-merge. rxing's
     // port read of a refused symbol is such a hit — the scanner then
-    // refuses it; rqrr's refused decode never becomes a hit. The frame walk
+    // refuses it; a refused grid never becomes a hit. The frame walk
     // tries the direct attempt only: [["direct", 1, 1]].
     let report = scan_content(&png_from_bit_stream(&eci_above_the_register_abc()));
     assert!(report.detections.is_empty(), "{:?}", summary(&report));
@@ -3836,7 +3817,7 @@ fn f3_a_refusal_survives_the_alpha_fallback_walk() {
 
 #[test]
 fn g1_light_on_dark_malformed_streams_are_refused_by_the_re_read() {
-    // rqrr detects no light-on-dark grid at the pyramid and direct stages;
+    // qr_grid detects no light-on-dark grid at the pyramid and direct stages;
     // the re-read samples rxing's own result points, error-corrects the
     // grid and proves it malformed (and the port's tolerant parse
     // reproduces the payload): the read is refused, frame and walk alike.

@@ -24,6 +24,10 @@ why = "A changelog is history."
 paths = ["CHANGELOG.md", "bindings/flutter/CHANGELOG.md"]
 
 [[frozen]]
+why = "Reports that an older version wrote, which a test reads as they were written."
+paths = ["crates/qrcode-ai-scanner/tests/data/reports/**"]
+
+[[frozen]]
 why = "The record of the 0.11 container image. release-0.11.0.json pins these files by hash."
 paths = ["distribution/docker/v0.11/**"]
 
@@ -155,7 +159,7 @@ paths = [
   "crates/qrcode-ai-scanner-wasm/replay/generate.mjs",
   "crates/*/THIRD-PARTY.md",
   "crates/qrcode-ai-scanner/src/**",
-  "crates/qrcode-ai-scanner/tests/rqrr_upgrade.rs",
+  "crates/qrcode-ai-scanner/tests/qr_grid_limits.rs",
   "spec/01-report.md",
   "xtask/src/**",
   "fixtures/consumer-truth.json",
@@ -560,7 +564,7 @@ match = '(?i)\bzig(-x86_64-linux-|/| )0\.14\.1\b|\bziglang\.org/download/0\.14\.
 
 [[line]]
 keep = "The qrcode crate, which draws the codes of the tests: a version of that crate, not of the engine."
-paths = ["crates/qrcode-ai-scanner/tests/rqrr_upgrade.rs"]
+paths = ["crates/qrcode-ai-scanner/tests/qr_grid_limits.rs"]
 match = '\bqrcode 0\.14\.1 supplies'
 
 [[line]]
@@ -624,12 +628,11 @@ match = 'with 0\.11\.0'
 [[line]]
 keep = "The version of another product."
 paths = [
-  "Cargo.toml",
   "crates/*/THIRD-PARTY.md",
   "crates/qrcode-ai-scanner/src/engine/qr_grids.rs",
-  "crates/qrcode-ai-scanner/src/engine/rqrr_engine.rs",
+  "crates/qrcode-ai-scanner/src/engine/qr_record.rs",
 ]
-match = '^rqrr = |verified on 0\.11\.0|0\.11\.0 still writes|`rqrr` 0\.11\.0 \(|derives from rqrr 0\.11\.0'
+match = '`rqrr` 0\.11\.0 (\(|answers)|derives from rqrr 0\.11\.0'
 
 [[line]]
 keep = "The version that added the entry."

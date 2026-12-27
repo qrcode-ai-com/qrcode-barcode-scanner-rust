@@ -2802,7 +2802,7 @@ BUILD_INFO_KEYS = {  # "" is the top level
 }
 DEPENDENCY_KEYS = frozenset({"name", "version", "source", "checksum", "license"})
 # In every linked inventory: an inventory read wrong cannot pass empty.
-CLI_ANCHORS = ("clap", "image", "rqrr", DECODER, "serde_json")
+CLI_ANCHORS = ("clap", "image", DECODER, "serde_json")
 # build-info names each --remap-path-prefix source by placeholder, never by
 # the build host's path; the row flags follow.
 CLI_PLACEHOLDERS = ("<cargo-home>", "<checkout>", "<target-dir>")
@@ -5377,7 +5377,7 @@ def flutter_self_test():
 # plant changes exactly one thing.
 CLI_FIXTURE_EPOCH = 1793597346
 CLI_FIXTURE_RUN = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner/actions/runs/1234567890"
-CLI_FIXTURE_LICENSES = {"clap": "MIT OR Apache-2.0", "image": "MIT OR Apache-2.0", "rqrr": "MIT OR Apache-2.0",
+CLI_FIXTURE_LICENSES = {"clap": "MIT OR Apache-2.0", "image": "MIT OR Apache-2.0",
                         DECODER: "Apache-2.0", "serde_json": "MIT OR Apache-2.0"}
 _APACHE_TEXT = b"Apache License\nVersion 2.0, January 2004\n"
 _MIT_TEXT = b"MIT License\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\n"

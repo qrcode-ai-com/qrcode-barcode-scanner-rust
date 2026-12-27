@@ -1,11 +1,10 @@
 //! Corrected data codewords → payload bytes + segment structure (ISO/IEC
 //! 18004 §7.4) — the ONE segment parser of the crate. Three observation
-//! paths share it: the S5 rescue (its stream never reaches an engine), the
-//! rqrr re-derivation (rqrr parses ECI designators and throws them away)
-//! and rxing's general reader (whose raw bytes ARE data codewords). The
-//! engines expose payload bytes at best; which ECI governs which bytes and
-//! the FNC1 position only exist here. Differentially pinned against rqrr's
-//! bytes on every clean corpus fixture.
+//! paths share it: the S5 rescue, the grids of QR Codes and rxing's general
+//! reader (whose raw bytes ARE data codewords). rxing exposes payload bytes
+//! at best; which ECI governs which bytes and the FNC1 position only exist
+//! here. Differentially pinned against the bytes the `rqrr` crate gave on
+//! every clean corpus fixture.
 //!
 //! Refusal-biased: a structure ISO/IEC 18004 (with GB/T 18284 for Hanzi)
 //! does not define returns `None` — never a best guess (spec/01 § Refused
@@ -128,7 +127,7 @@ impl Parsed {
 
 /// Parse the data segment stream; `None` on any structure ISO 18004 does
 /// not define (a rescue that corrected to garbage must not surface, and a
-/// re-derivation must not invent a declaration).
+/// verified grid must not invent a declaration).
 pub(crate) fn parse(data: &[u8], version: u8) -> Option<Parsed> {
     parse_with(data, version, Rules::Iso)
 }
@@ -720,8 +719,21 @@ mod tests {
     }
 
     #[test]
+    fn the_longest_list_of_eci_marks_ends_with_the_data() {
+        // a designator takes twelve bits at least: the 2,956 data codewords
+        // of a version 40-L hold 1,970 of them, all at the start of an empty
+        // payload, then a terminator
+        let mut data = stream(&"0111 00000100 ".repeat(1_970));
+        assert_eq!(data.len(), 2_955);
+        data.push(0);
+        let parsed = parse(&data, 40).expect("designators alone parse");
+        assert_eq!(parsed.bytes, b"");
+        assert_eq!(marks(&parsed), vec![(4, 0); 1_970]);
+    }
+
+    #[test]
     fn malformed_eci_designators_refuse() {
-        // 111xxxxx has no Table 4 form — rqrr reads it as one byte, rxing
+        // 111xxxxx has no Table 4 form — rqrr read it as one byte, rxing
         // and zbar reject it; the scanner refuses (never a guessed value)
         let data = stream("0111 11100000 0100 00000001 01000001 0000");
         assert!(parse(&data, 1).is_none());
