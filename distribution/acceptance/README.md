@@ -255,7 +255,7 @@ runs the driver's self-test, then real consumers of the public artifacts:
   `pubdev-package` builds the APK (AGP 9, Gradle 9) and scans on an Android emulator;
   `pubdev-package-ios` builds the app for the iOS simulator and scans on an iPhone simulator. When
   the version carries a Swift package, the job checks that the app embeds its library, with no pod
-  and no Swift Package Manager warning from Flutter. With 0.14.2 and earlier, it checks that each
+  and no Swift Package Manager warning from Flutter. With 0.15.0 and earlier, it checks that each
   architecture the pod linked came from a precompiled simulator library. The package declares
   Android and iOS only, so no desktop host can run it;
 - the Android library from JitPack, in a copy of the app of

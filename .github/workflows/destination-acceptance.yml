@@ -830,7 +830,7 @@ jobs:
   # and either half can be dispatched alone. The template of Flutter 3.50.1 again, the same exact
   # hosted version, and rustup, cargo and rustc out of reach. The version decides how the app takes
   # it. One that carries ios/qr_barcode_scanner, the Swift package: Swift Package Manager embeds the
-  # library built in it, and no pod is installed. One without it (0.14.2 and earlier): the pod
+  # library built in it, and no pod is installed. One without it (0.15.0 and earlier): the pod
   # (ios/qr_barcode_scanner.podspec) runs cargokit in a build phase, which must then link the
   # signed precompiled static libraries of the package's crate hash, or the build fails. The scan
   # runs through the same drivers on an iPhone simulator, and the host judges the three reports.

@@ -297,7 +297,7 @@ decoder on both systems, works on images your app already holds, and adds a qual
 **Does it work with Swift Package Manager?** Yes, and you have nothing to set. Flutter 3.44 and later take the plugin as a Swift
 package: it needs no CocoaPods, and Flutter no longer names it among the plugins that do not support Swift Package Manager. With an
 older Flutter, or in an app that turned Swift Package Manager off, it is a [CocoaPods](https://guides.cocoapods.org/using/getting-started.html)
-pod, as before. Version 0.14.2 and earlier are pods only.
+pod, as before. Version 0.15.0 and earlier are pods only.
 
 **Does it run on the web or on desktop?** This package covers Android and iOS. For a web page, use the
 [browser package](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm).
