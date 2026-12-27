@@ -581,10 +581,10 @@ def said(config, lang, text, linked=()):
         return html.escape(text, quote=False)
     parts, end = [], 0
     for run in LEFT_TO_RIGHT.finditer(text):
-        own, before = run[0], None
-        while own != before:  # what closes the sentence, or a bracket of the sentence, is not of the code
+        own, before = run[0].split('"')[0] if text[:run.start()].endswith('"') else run[0], None  # "see sharp": the quotes are not its own
+        while own != before:  # what closes the sentence, or a bracket or a quote of the sentence, is not of the code
             before, own = own, own.rstrip(" .,:?!")
-            if own.endswith("(") or own.endswith(";") and not re.search(r"[=({]", own) \
+            if own.endswith("(") or own.endswith(";") and not re.search(r"[=({]", own) or own.endswith('"') and own.count('"') % 2 \
                     or any(own.endswith(pair[1]) and own.count(pair[1]) > own.count(pair[0]) for pair in ("()", "[]")):
                 own = own[:-1]
         if re.search("[A-Za-z]", own) and not (own[0].isalnum() and own[-1].isalnum()) or any(word in own != word for word in linked):
@@ -606,8 +606,8 @@ def film_result(config, lang, text):
     YouTube has them, becomes a link with the words of that line."""
     lines = text.split("\n")
     links = [found for line in lines if (found := FILM_ADDRESS.fullmatch(line))]
-    told = "\n".join(line for line in lines if not FILM_ADDRESS.fullmatch(line))
-    return "\n".join([f"<p>{said(config, lang, told)}</p>", *(["<ul>", *[
+    told = [line for line in lines if not FILM_ADDRESS.fullmatch(line)]
+    return "\n".join([*(f"<p>{said(config, lang, line)}</p>" for line in told), *(["<ul>", *[
         f'<li><a {attributes_of({"url": url, "lang": address_language(url, lang)}, lang)}>{said(config, lang, words)}</a></li>'
         for words, url in (found.groups() for found in links)], "</ul>"] if links else [])])
 
@@ -1706,7 +1706,7 @@ def self_test(archive):
                     if f'<li><a href="{html.escape(url)}"' not in shown:
                         failures.append(f"{page['url']} has no link to {url}")
             for sample in ("ثبّت ⟦@a-b/c⟧.", "ثبّتها: npm install @a-b/c (مجانية)", "اقرأ: ⟦let x = scan(photo)?;⟧", "بلغة ⟦C#⟧، (QR)",
-                           "הפעילו ⟦.NET 8⟧.", "ב־Rust 1.95; ב־Node.js", "צפו [ב־YouTube]."):
+                           "הפעילו ⟦.NET 8⟧.", "ב־Rust 1.95; ב־Node.js", "צפו [ב־YouTube].", 'אומרים "see sharp": "לראות חד".'):
                 text, wanted = re.sub("[⟦⟧]", "", sample), sample.replace("⟦", '<bdi dir="ltr">').replace("⟧", "</bdi>")
                 if said(config, "ar", text) != wanted or said(config, "en", text) != text:
                     failures.append(f"another text from right to left: {said(config, 'ar', text)}")
