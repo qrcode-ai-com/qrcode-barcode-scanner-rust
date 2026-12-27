@@ -134,7 +134,7 @@ def outputs():
     for path in LISTINGS:
         text = (ROOT / path).read_text()
         result[path] = insert_actions(text, action_block(prompt_of(path, text), markdown_only=True,
-                                                         languages=languages_of(path)))
+                                                         languages=languages_of(path), film=film_of(path)))
     for path in FOLDED_LISTINGS:
         text = (ROOT / path).read_text()
         result[path] = insert_actions(text, action_block(prompt_of(path, text), languages=languages_of(path),

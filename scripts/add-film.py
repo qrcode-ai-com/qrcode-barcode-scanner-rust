@@ -18,9 +18,9 @@ FOLDER holds the texts that the film has on YouTube, and one file for its pages:
                    `urls` where a language has an address of its own; the first one is the button too;
                    `languages`: for each language the `slug` of its address, the `title` of its page (37 to
                    47 columns, in the words people search) and `picture`, what the thumbnail shows;
-                   `readme`, if a README leads to the film: its `pages`, the `sentence` before the picture
-                   and `poster`, what the picture shows; `play`, the middle of the play button in the
-                   thumbnail, when [640, 360] would hide its words
+                   `readme`, if a README leads to the film: its `pages`, the `sentence` before the picture,
+                   `sentences` for the pages that need their own, and `poster`, what the picture shows;
+                   `play`, the middle of the play button in the thumbnail, when [640, 360] would hide its words
 
 Nothing is written while a text is missing or does not fit: the program names every one of them. The
 description of a page is made of the film's own sentences, from 140 to 160 columns. Where none fits, give a
@@ -51,6 +51,7 @@ CURLY = {"af", "ca", "de", "en", "es", "fr", "is", "it", "nl", "pt-BR", "pt-PT",
 UNSPACED = {"ja", "zh-CN", "zh-TW"}
 FULL_STOP = {"ja": "。", "zh-CN": "。", "zh-TW": "。", "hi": "।", "th": ""}
 PRODUCT = "QR Code & Barcode Scanner"
+ROW = ("pages", "sentence", "sentences", "poster")  # what readme-films.json says of a film, besides its address
 
 
 def columns(text):
@@ -153,7 +154,7 @@ def collected(name, folder, site=SITE, readmes=READMES):
     block = {"id": page["id"], "lang": "en", "published": page["published"], "seconds": page["seconds"],
              "subtitles": {lang: code for lang, code in SUBTITLES.items() if lang in entries}, "links": page["links"],
              "times": times, "not_translated": [lang for lang in config["languages"] if lang not in entries]}
-    row = {"film": f"https://www.youtube.com/watch?v={page['id']}", **{key: page["readme"][key] for key in ("pages", "sentence", "poster")}} \
+    row = {"film": f"https://www.youtube.com/watch?v={page['id']}", **{key: page["readme"][key] for key in ROW if key != "sentences" or key in page["readme"]}} \
         if "readme" in page else None
     held = {path: other for other, film in read(readmes).items() if other != name for path in film["pages"]}
     for path in row["pages"] if row else ():
@@ -244,7 +245,7 @@ def self_test():
                     **{key: text[key] for key in ("steps", "result", "privacy", "note")}, "title": text["heading"], "cues": text["lines"],
                     "intro": re.sub(r"[.。।]$", "", text["intro"]) + colon})
             page = {"id": block["id"], "published": block["published"], "seconds": block["seconds"], "about": "x", "links": block["links"],
-                    "readme": {key: films[name][key] for key in ("pages", "sentence", "poster")},
+                    "readme": {key: films[name][key] for key in ROW if key in films[name]},
                     "languages": {lang: {key: text[key] for key in ("slug", "title", "picture", "description")} for lang, text in pages.items()}}
             change(folder, page)
             write(folder / "page.json", page)

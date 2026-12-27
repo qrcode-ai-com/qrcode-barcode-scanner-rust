@@ -224,6 +224,8 @@ ASSETS = {MEDIA + name for name in ("orbit-labels.jpg", "apify-miro-mobile.jpg",
                                     "apify-qr-barcode-scan.gif", "apify-image-to-dataset.gif")}
 LINKS = WEBSITE_LINKS | ASSETS | {"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
          "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"}
+# Apify puts its player in the place of the address of a YouTube film.
+FILM = "https://www.youtube.com/watch?v=xjEwnzV0dQE"
 
 
 def test_the_store_page_follows_apify_readme_guidance():
@@ -249,7 +251,8 @@ def test_the_store_page_follows_apify_readme_guidance():
     assert len(re.findall(r"[A-Za-z0-9']+", text)) >= 300
     assert set(re.findall(r"\]\((https?://[^)\s]+)\)", text)) == LINKS
     bare = {address for address in re.findall(r"https?://[^\s\"')\]]+", text)}
-    assert bare <= LINKS, bare - LINKS
+    assert bare == LINKS | {FILM}, bare ^ (LINKS | {FILM})
+    assert f"\n\n{FILM}\n\n" in text, "the address of the film stands alone, so that Apify shows its player"
     assert "<picture" not in text and "qrcode-ai-readme-actions" not in text and "\u2014" not in text
     # The input example is a valid input; the output example has the dataset item's keys.
     blocks = re.findall(r"```json\n(.*?)```", text, re.S)

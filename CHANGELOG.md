@@ -101,6 +101,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   package and what covers the engine in it, without the paths of a checkout.
 - **The Python site, the notebooks and the two demos show a film too.** Each one is
   in the language of its page. The two demos load the player after a click only.
+- **The pages of Nix, of the container and of the Apify Actor show a film too.** It shows
+  the `qrscan` command reading five codes in one photo, and each page says how its own
+  install differs from the one in the film.
+- **Commands and code read in their order on the Arabic and Hebrew film pages.** On five
+  of them, `npm install`, `npx -y`, `pip install`, `uses:` or the options of `docker run`
+  stood on the wrong side of the name they come with, and the last signs of a line of Rust
+  stood before it.
 - **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
   the bundle and shows the skill. The plugin has its own version and its own
   repository.

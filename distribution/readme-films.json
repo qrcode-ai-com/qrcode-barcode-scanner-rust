@@ -4,9 +4,19 @@
     "pages": [
       "crates/qrcode-ai-scanner-cli/README.md",
       "bindings/go/README.md",
-      "bindings/php/README.md"
+      "bindings/php/README.md",
+      "distribution/nix/README.md",
+      "distribution/docker/README.md",
+      "distribution/artifacthub/LISTING.md",
+      "integrations/apify/README.md"
     ],
     "sentence": "This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds",
+    "sentences": {
+      "distribution/nix/README.md": "This film shows the same command on Linux, installed with Snap instead of Nix, reading a photo with five codes. It lasts 32 seconds",
+      "distribution/docker/README.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
+      "distribution/artifacthub/LISTING.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
+      "integrations/apify/README.md": "The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds"
+    },
     "poster": "Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command"
   },
   "firefox": {

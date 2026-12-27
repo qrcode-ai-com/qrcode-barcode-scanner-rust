@@ -229,6 +229,10 @@ class ReadmeActions(unittest.TestCase):
         """The poster is a 1280x720 JPEG of at most 250 KB with its present mark, and the page names the film
         in a sentence too, for a registry that drops the link around a picture."""
         self.assertEqual(readme_films.film_of('bindings/python/README.md'), '')
+        for name, film in readme_films.RECORD.items():  # a page that a film does not name would lose its sentence
+            self.assertLessEqual(set(film.get('sentences', {})), set(film['pages']), name)
+        self.assertNotIn('Snap instead', readme_films.film_of('bindings/go/README.md'))
+        self.assertIn('installed with Snap instead of Nix', readme_films.film_of('distribution/nix/README.md'))
         for path, (sentence, film, name, words) in readme_films.FILMS.items():
             with self.subTest(path=path):
                 poster = (ROOT / readme_films.POSTERS / name).read_bytes()
@@ -402,9 +406,11 @@ class ReadmeActions(unittest.TestCase):
         pictures = [url for url in pictures if '/docs/assets/actions/' not in url]
         readme = (ROOT / 'distribution/artifacthub/README.md').read_text()
         self.assertEqual([url.split('/')[-1].split('?')[0] for url in pictures],
-                         ['banner-container-light.gif', 'five-codes-light.jpg', 'journey-containers-light.gif',
+                         ['banner-container-light.gif', 'five-codes-light.jpg', 'qrscan.jpg', 'journey-containers-light.gif',
                           'formats-light.gif', 'runtimes-light.png'])
         for url in pictures:
+            if readme_films.POSTERS in url:  # the folder README leads to no film
+                continue
             # The same address and hash as the light variant of the folder README.
             self.assertTrue(f'<img src="{url}"' in readme, url + ' is not the light picture of the folder README')
         self.assertEqual(set(canonical_links(path)) - prose_links(text), set())

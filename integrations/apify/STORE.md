@@ -19,6 +19,12 @@ Read the URL on an event pass and the stock ID on its parcel in a single picture
 | Orbit pass | QR Code | [Apify QR guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) |
 | Crew kit | Code 128 | `STOCK-4827` |
 
+## See the scanner at work
+
+The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds and has captions in 40 languages.
+
+https://www.youtube.com/watch?v=xjEwnzV0dQE
+
 ## Input
 
 Copy this public example into the JSON editor. It needs no private store access.
