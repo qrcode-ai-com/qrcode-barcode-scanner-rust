@@ -177,8 +177,8 @@ How do I make a GitHub workflow fail when a QR code or a barcode in my images no
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-cli-dark.gif?v=5b861170b5d2">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-cli-light.gif?v=a700b1da82fb" alt="How qrscan works, in three steps: install qrscan, pass an image file, and read the JSON report" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-cli-dark.gif?v=064f73dd0f0f">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-cli-light.gif?v=181cc96224ae" alt="How qrscan works, in three steps: install qrscan, pass an image file, and read the JSON report" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->

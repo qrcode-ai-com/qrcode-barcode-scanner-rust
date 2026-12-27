@@ -139,8 +139,8 @@ fn answer(report: &ScanReport) -> &'static str {
 <p align="center">
   <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#get-started">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-rust-dark.gif?v=afcac48e68c2">
-      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-rust-light.gif?v=c7cca97a1acb" alt="How the Rust crate works, in three steps: add the crate, pass an image or a camera frame to the engine inside your program, and read the report" width="100%">
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-rust-dark.gif?v=fe41a1908e75">
+      <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/how-rust-light.gif?v=ad09b557b214" alt="How the Rust crate works, in three steps: add the crate, pass an image or a camera frame to the engine inside your program, and read the report" width="100%">
     </picture>
   </a>
 </p>
