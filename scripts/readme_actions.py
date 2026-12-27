@@ -126,14 +126,15 @@ def floated_badges(rows):
 
 
 def action_block(prompt, installers=(), access='', markdown_only=False, text_links=False, floated=False, line_breaks=False,
-                 languages=''):
+                 languages='', film=''):
     """The Ask AI block. installers are the install buttons, and access the sentence of file_access
     for the server they install; markdown_only unfolds the prompt (no HTML); text_links writes each assistant
     as a text link instead of a linked badge, for a page that drops the link around an image or
     shows each image as a block of its own; line_breaks keeps those links on one line, for a page
     that shows each line break of a paragraph; floated writes the badges as HTML images that float
     into a row, for a page whose stylesheet makes every image a block; languages is the paragraph that
-    leads to the translated front pages (readme_languages.language_line)."""
+    leads to the translated front pages (readme_languages.language_line); film is the picture that leads to
+    the film of the page (readme_films.film_of)."""
     if floated and (markdown_only or text_links):
         raise ValueError('Floated badges are HTML badges: not for a Markdown-only or text-link page')
     if line_breaks and not text_links:
@@ -149,7 +150,7 @@ def action_block(prompt, installers=(), access='', markdown_only=False, text_lin
         installation = ('\n\n' + (texts(installers) if text_links else badges(installers)) + '\n\n'
                         'Open your editor to review the pinned MCP configuration before adding it. '
                         'Node.js must already be installed. ' + access)
-    return (START + '\n\n' + (languages + '\n\n' if languages else '') + '### Ask AI\n\n' + assistants + '\n\n'
+    return (START + '\n\n' + (film + '\n\n' if film else '') + (languages + '\n\n' if languages else '') + '### Ask AI\n\n' + assistants + '\n\n'
             'ChatGPT, Claude, Grok and Perplexity open with a question about this page. For Gemini, Copilot, '
             'DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer '
             'against the documentation.\n\n'

@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
+from readme_films import film_of
 from readme_languages import language_line
 from readme_prose import canonical_links
 from readme_actions import (DEFAULT_ASK, PROVIDERS, action_block, badge_svg, brand_logo, file_access, insert_actions,
@@ -125,7 +126,7 @@ def outputs():
         block = action_block(prompt_of(path, text), mcp_links(config) if config else (),
                              file_access(config['args'][2].rsplit('@', 1)[1]) if config else '', markdown_only=path in MARKDOWN_ONLY | TEXT_LINKS,
                              text_links=path in TEXT_LINKS | GALLERY_IMAGES, floated=path in BLOCK_IMAGES,
-                             line_breaks=path in GALLERY_IMAGES, languages=languages_of(path))
+                             line_breaks=path in GALLERY_IMAGES, languages=languages_of(path), film=film_of(path))
         result[path] = insert_actions(text, block)
     for path in LISTINGS:
         text = (ROOT / path).read_text()
@@ -133,7 +134,8 @@ def outputs():
                                                          languages=languages_of(path)))
     for path in FOLDED_LISTINGS:
         text = (ROOT / path).read_text()
-        result[path] = insert_actions(text, action_block(prompt_of(path, text), languages=languages_of(path)))
+        result[path] = insert_actions(text, action_block(prompt_of(path, text), languages=languages_of(path),
+                                                         film=film_of(path)))
     for path in NOTEBOOKS:
         notebook = json.loads((ROOT / path).read_text())
         first = notebook['cells'][0]
