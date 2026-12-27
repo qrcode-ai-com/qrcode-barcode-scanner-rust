@@ -37,8 +37,9 @@
         "footer": [
           "{product} is open source. Its source code is in the <a href=\"{repository}\">scanner's repository</a>, and this site is generated from its folder <a href=\"{folder}\">{source}</a>.",
           "<a href=\"/terms/\">Licences</a> · <a href=\"/privacy/\">Privacy</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. This site has no cookies and no analytics, and it runs no scripts."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "This page has no cookies and no analytics, and it runs no scripts."
       },
       "pictures": {
         "scan_moved": {
@@ -97,8 +98,9 @@
         "footer": [
           "{product} is oopbron. Die kode is in die <a href=\"{readme}\">bewaarplek op GitHub</a>, en hierdie webwerf word uit die vouer <a href=\"{folder}\" hreflang=\"en\">{source}</a> gebou.",
           "Die regstekste is net in Engels beskikbaar: <a href=\"/terms/\" hreflang=\"en\">Lisensies</a> · <a href=\"/privacy/\" hreflang=\"en\">Privaatheid</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Hierdie webwerf gebruik geen koekies nie, tel nie besoeke nie en laat geen skrips loop nie."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Hierdie bladsy gebruik geen koekies nie, tel nie besoeke nie en laat geen skrips loop nie."
       },
       "pictures": {
         "market": {
@@ -198,8 +200,9 @@
         "footer": [
           "{product} bersifat open source. Kode sumbernya ada di <a href=\"{readme}\">repositori GitHub</a>, dan situs ini dibuat dari folder <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Dokumen hukum hanya tersedia dalam bahasa Inggris: <a href=\"/terms/\" hreflang=\"en\">Lisensi</a> · <a href=\"/privacy/\" hreflang=\"en\">Privasi</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Situs ini tidak memakai cookie, tidak menghitung pengunjung, dan tidak menjalankan skrip."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Halaman ini tidak memakai cookie, tidak menghitung pengunjung, dan tidak menjalankan skrip."
       },
       "pictures": {
         "market": {
@@ -299,8 +302,9 @@
         "footer": [
           "{product} ialah perisian sumber terbuka. Kodnya ada di <a href=\"{readme}\">repositori GitHub</a>, dan laman ini dibina daripada folder <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Teks undang-undang hanya tersedia dalam bahasa Inggeris: <a href=\"/terms/\" hreflang=\"en\">Lesen</a> · <a href=\"/privacy/\" hreflang=\"en\">Privasi</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Laman ini tidak menggunakan kuki, tidak mengira pelawat dan tidak menjalankan skrip."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Halaman ini tidak menggunakan kuki, tidak mengira pelawat dan tidak menjalankan skrip."
       },
       "pictures": {
         "market": {
@@ -399,8 +403,9 @@
         "footer": [
           "{product} és de codi obert. El codi és al <a href=\"{readme}\">repositori de GitHub</a>, i aquest lloc web es genera a partir de la carpeta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Els textos legals només són en anglès: <a href=\"/terms/\" hreflang=\"en\">Llicències</a> · <a href=\"/privacy/\" hreflang=\"en\">Privadesa</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Aquest lloc web no fa servir galetes, no compta visites i no executa cap script."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Aquesta pàgina no fa servir galetes, no compta visites i no executa cap script."
       },
       "pictures": {
         "market": {
@@ -499,8 +504,9 @@
         "footer": [
           "{product} má otevřený zdrojový kód. Najdete ho v <a href=\"{readme}\">repozitáři na GitHubu</a>, tento web vzniká ze složky <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Právní texty jsou jen v angličtině: <a href=\"/terms/\" hreflang=\"en\">Licence</a> · <a href=\"/privacy/\" hreflang=\"en\">Ochrana soukromí</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Tento web nepoužívá soubory cookie, nepočítá návštěvníky a nespouští skripty."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Tato stránka nepoužívá soubory cookie, nepočítá návštěvníky a nespouští skripty."
       },
       "pictures": {
         "market": {
@@ -600,8 +606,9 @@
         "footer": [
           "{product} er open source. Koden ligger i <a href=\"{readme}\">kodearkivet på GitHub</a>, og dette websted bygges fra mappen <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "De juridiske tekster findes kun på engelsk: <a href=\"/terms/\" hreflang=\"en\">Licenser</a> · <a href=\"/privacy/\" hreflang=\"en\">Privatliv</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Dette websted bruger ingen cookies, tæller ikke besøg og kører ingen scripts."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Denne side bruger ingen cookies, tæller ikke besøg og kører ingen scripts."
       },
       "pictures": {
         "market": {
@@ -699,8 +706,9 @@
         "footer": [
           "{product} ist Open Source. Der Quellcode liegt im <a href=\"{readme}\">GitHub-Repository des Scanners</a>, und diese Website entsteht aus dem Ordner <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Rechtliche Texte, nur auf Englisch: <a href=\"/terms/\" hreflang=\"en\">Lizenzen</a> · <a href=\"/privacy/\" hreflang=\"en\">Datenschutz</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Diese Website kommt ohne Cookies, ohne Besucherstatistik und ohne Skripte aus."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Diese Seite kommt ohne Cookies, ohne Besucherstatistik und ohne Skripte aus."
       },
       "pictures": {
         "scan_moved": {
@@ -758,8 +766,9 @@
         "footer": [
           "{product} es un proyecto de código abierto. Su código está en el <a href=\"{readme}\">repositorio de GitHub del lector</a>, y este sitio se genera a partir de la carpeta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Textos legales, solo en inglés: <a href=\"/terms/\" hreflang=\"en\">Licencias</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidad</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este sitio no usa cookies, no mide las visitas y no ejecuta ningún script."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Esta página no usa cookies, no mide las visitas y no ejecuta ningún script."
       },
       "pictures": {
         "scan_moved": {
@@ -818,8 +827,9 @@
         "footer": [
           "{product} es de código abierto. El código está en el <a href=\"{readme}\">repositorio de GitHub</a> y este sitio se arma a partir de la carpeta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Los textos legales solo están en inglés: <a href=\"/terms/\" hreflang=\"en\">Licencias</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidad</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este sitio no usa cookies, no cuenta visitas y no ejecuta scripts."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Esta página no usa cookies, no cuenta visitas y no ejecuta scripts."
       },
       "pictures": {
         "market": {
@@ -916,8 +926,9 @@
         "footer": [
           "{product} est un projet open source. Son code est dans le <a href=\"{readme}\">dépôt GitHub du scanner</a>, et ce site est généré à partir du dossier <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Textes juridiques, en anglais uniquement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
-          "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’a ni cookies ni mesure d’audience, et il n’exécute aucun script."
-        ]
+          "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Cette page n’a ni cookies ni mesure d’audience, et elle n’exécute aucun script."
       },
       "pictures": {
         "scan_moved": {
@@ -977,8 +988,9 @@
         "footer": [
           "{product} est un logiciel libre. Son code se trouve dans le <a href=\"{readme}\">dépôt GitHub</a>, et ce site est produit à partir du dossier <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Les textes juridiques sont offerts en anglais seulement : <a href=\"/terms/\" hreflang=\"en\">Licences</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidentialité</a>",
-          "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. Ce site n’utilise pas de témoins, ne compte pas les visites et n’exécute aucun script."
-        ]
+          "{brand} : <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Cette page n’utilise pas de témoins, ne compte pas les visites et n’exécute aucun script."
       },
       "pictures": {
         "market": {
@@ -1077,8 +1089,9 @@
         "footer": [
           "{product} er opinn hugbúnaður. Kóðinn er í <a href=\"{readme}\">kóðasafninu á GitHub</a> og þessi vefur er búinn til úr möppunni <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Lagalegir textar eru aðeins til á ensku: <a href=\"/terms/\" hreflang=\"en\">Leyfi</a> · <a href=\"/privacy/\" hreflang=\"en\">Persónuvernd</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Þessi vefur notar engar vafrakökur, telur ekki heimsóknir og keyrir engar skriftur."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Þessi síða notar engar vafrakökur, telur ekki heimsóknir og keyrir engar skriftur."
       },
       "pictures": {
         "market": {
@@ -1175,8 +1188,9 @@
         "footer": [
           "{product} è un progetto open source. Il codice è nel <a href=\"{readme}\">repository del lettore su GitHub</a> e questo sito viene generato dalla cartella <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Testi legali, solo in inglese: <a href=\"/terms/\" hreflang=\"en\">Licenze</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacy</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Questo sito non usa cookie, non misura le visite e non esegue script."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Questa pagina non usa cookie, non misura le visite e non esegue script."
       },
       "pictures": {
         "scan_moved": {
@@ -1236,8 +1250,9 @@
         "footer": [
           "{product} yra atvirojo kodo programa. Kodas laikomas <a href=\"{readme}\">„GitHub“ saugykloje</a>, o ši svetainė kuriama iš aplanko <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Teisiniai tekstai yra tik anglų kalba: <a href=\"/terms/\" hreflang=\"en\">Licencijos</a> · <a href=\"/privacy/\" hreflang=\"en\">Privatumas</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Ši svetainė nenaudoja slapukų, neskaičiuoja lankytojų ir nevykdo scenarijų."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Šis puslapis nenaudoja slapukų, neskaičiuoja lankytojų ir nevykdo scenarijų."
       },
       "pictures": {
         "market": {
@@ -1336,8 +1351,9 @@
         "footer": [
           "A {product} nyílt forráskódú. A forráskód a <a href=\"{readme}\">GitHub-tárolóban</a> található, ez a webhely pedig a <a href=\"{folder}\" hreflang=\"en\">{source}</a> mappából készül.",
           "A jogi szövegek csak angolul érhetők el: <a href=\"/terms/\" hreflang=\"en\">Licencek</a> · <a href=\"/privacy/\" hreflang=\"en\">Adatvédelem</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Ez a webhely nem használ sütiket, nem méri a látogatásokat, és nem futtat szkripteket."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Ez az oldal nem használ sütiket, nem méri a látogatásokat, és nem futtat szkripteket."
       },
       "pictures": {
         "market": {
@@ -1437,8 +1453,9 @@
         "footer": [
           "De {product} is open source. De broncode staat in de <a href=\"{readme}\">repository op GitHub</a> en deze site wordt gemaakt uit de map <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "De juridische teksten zijn er alleen in het Engels: <a href=\"/terms/\" hreflang=\"en\">Licenties</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacy</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Deze site gebruikt geen cookies, meet geen bezoek en voert geen scripts uit."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Deze pagina gebruikt geen cookies, meet geen bezoek en voert geen scripts uit."
       },
       "pictures": {
         "market": {
@@ -1538,8 +1555,9 @@
         "footer": [
           "{product} har åpen kildekode. Koden ligger i <a href=\"{readme}\">kodelageret på GitHub</a>, og dette nettstedet bygges fra mappen <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "De juridiske tekstene finnes bare på engelsk: <a href=\"/terms/\" hreflang=\"en\">Lisenser</a> · <a href=\"/privacy/\" hreflang=\"en\">Personvern</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Dette nettstedet bruker ingen informasjonskapsler, teller ikke besøk og kjører ingen skript."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Denne siden bruker ingen informasjonskapsler, teller ikke besøk og kjører ingen skript."
       },
       "pictures": {
         "market": {
@@ -1639,8 +1657,9 @@
         "footer": [
           "{product} to projekt open source. Kod źródłowy znajdziesz w <a href=\"{readme}\">repozytorium na GitHubie</a>, a ta strona powstaje z folderu <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Teksty prawne są dostępne tylko po angielsku: <a href=\"/terms/\" hreflang=\"en\">Licencje</a> · <a href=\"/privacy/\" hreflang=\"en\">Prywatność</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Ta strona nie używa plików cookie, nie mierzy ruchu i nie uruchamia żadnych skryptów."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Ta strona nie używa plików cookie, nie mierzy ruchu i nie uruchamia żadnych skryptów."
       },
       "pictures": {
         "market": {
@@ -1738,8 +1757,9 @@
         "footer": [
           "{product} é um projeto de código aberto. O código está no <a href=\"{readme}\">repositório do leitor no GitHub</a>, e este site é gerado a partir da pasta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Textos jurídicos, só em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este site não usa cookies, não mede as visitas e não roda nenhum script."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Esta página não usa cookies, não mede as visitas e não roda nenhum script."
       },
       "pictures": {
         "scan_moved": {
@@ -1799,8 +1819,9 @@
         "footer": [
           "{product} é um projeto de código aberto. O código está no <a href=\"{repository}\" hreflang=\"en\">repositório do GitHub</a> (em inglês) e este site é gerado a partir da pasta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Os textos legais só existem em inglês: <a href=\"/terms/\" hreflang=\"en\">Licenças</a> · <a href=\"/privacy/\" hreflang=\"en\">Privacidade</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Este site não utiliza cookies, não conta visitas e não executa scripts."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Esta página não utiliza cookies, não conta visitas e não executa scripts."
       },
       "pictures": {
         "market": {
@@ -1899,8 +1920,9 @@
         "footer": [
           "{product} este un proiect open source. Codul se află în <a href=\"{readme}\">depozitul de pe GitHub</a>, iar acest site este construit din dosarul <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Textele juridice sunt disponibile doar în engleză: <a href=\"/terms/\" hreflang=\"en\">Licențe</a> · <a href=\"/privacy/\" hreflang=\"en\">Confidențialitate</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Acest site nu folosește cookie-uri, nu numără vizitatorii și nu rulează scripturi."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Această pagină nu folosește cookie-uri, nu numără vizitatorii și nu rulează scripturi."
       },
       "pictures": {
         "market": {
@@ -1999,8 +2021,9 @@
         "footer": [
           "{product} má otvorený zdrojový kód. Nájdete ho v <a href=\"{readme}\">repozitári na GitHube</a>, tento web vzniká z priečinka <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Právne texty sú len v angličtine: <a href=\"/terms/\" hreflang=\"en\">Licencie</a> · <a href=\"/privacy/\" hreflang=\"en\">Ochrana súkromia</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Tento web nepoužíva súbory cookie, nepočíta návštevníkov a nespúšťa skripty."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Táto stránka nepoužíva súbory cookie, nepočíta návštevníkov a nespúšťa skripty."
       },
       "pictures": {
         "market": {
@@ -2099,8 +2122,9 @@
         "footer": [
           "{product} ima odprto izvorno kodo. Najdete jo v <a href=\"{readme}\">repozitoriju na GitHubu</a>, to spletišče pa nastaja iz mape <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Pravna besedila so samo v angleščini: <a href=\"/terms/\" hreflang=\"en\">Licence</a> · <a href=\"/privacy/\" hreflang=\"en\">Zasebnost</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. To spletišče ne uporablja piškotkov, ne šteje obiskov in ne poganja skript."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Ta stran ne uporablja piškotkov, ne šteje obiskov in ne poganja skript."
       },
       "pictures": {
         "market": {
@@ -2199,8 +2223,9 @@
         "footer": [
           "{product} ima otvoren kod. Kod je u <a href=\"{readme}\">repozitorijumu na GitHubu</a>, a ovaj sajt nastaje iz foldera <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Pravni tekstovi su samo na engleskom: <a href=\"/terms/\" hreflang=\"en\">Licence</a> · <a href=\"/privacy/\" hreflang=\"en\">Privatnost</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Ovaj sajt ne koristi kolačiće, ne broji posete i ne pokreće skripte."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Ova stranica ne koristi kolačiće, ne broji posete i ne pokreće skripte."
       },
       "pictures": {
         "market": {
@@ -2299,8 +2324,9 @@
         "footer": [
           "{product} on avointa lähdekoodia. Koodi on <a href=\"{readme}\">GitHub-varastossa</a>, ja tämä sivusto rakennetaan kansiosta <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Oikeudelliset tekstit ovat vain englanniksi: <a href=\"/terms/\" hreflang=\"en\">Lisenssit</a> · <a href=\"/privacy/\" hreflang=\"en\">Tietosuoja</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Tämä sivusto ei käytä evästeitä, ei laske kävijöitä eikä suorita skriptejä."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Tämä sivu ei käytä evästeitä, ei laske kävijöitä eikä suorita skriptejä."
       },
       "pictures": {
         "market": {
@@ -2400,8 +2426,9 @@
         "footer": [
           "{product} har öppen källkod. Källkoden finns i <a href=\"{readme}\">arkivet på GitHub</a> och den här webbplatsen byggs från mappen <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "De juridiska texterna finns bara på engelska: <a href=\"/terms/\" hreflang=\"en\">Licenser</a> · <a href=\"/privacy/\" hreflang=\"en\">Integritet</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Den här webbplatsen använder inga kakor, mäter inga besök och kör inga skript."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Den här sidan använder inga kakor, mäter inga besök och kör inga skript."
       },
       "pictures": {
         "market": {
@@ -2500,8 +2527,9 @@
         "footer": [
           "{product} là phần mềm mã nguồn mở. Mã nguồn nằm trong <a href=\"{readme}\">kho GitHub</a>, và trang web này được tạo từ thư mục <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Văn bản pháp lý chỉ có bằng tiếng Anh: <a href=\"/terms/\" hreflang=\"en\">Giấy phép</a> · <a href=\"/privacy/\" hreflang=\"en\">Quyền riêng tư</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Trang web này không dùng cookie, không đo lượt truy cập và không chạy tập lệnh nào."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Trang này không dùng cookie, không đo lượt truy cập và không chạy tập lệnh nào."
       },
       "pictures": {
         "market": {
@@ -2600,8 +2628,9 @@
         "footer": [
           "{product} açık kaynaklıdır. Kaynak kodu <a href=\"{readme}\">GitHub deposunda</a> bulunur; bu site de <a href=\"{folder}\" hreflang=\"en\">{source}</a> klasöründen üretilir.",
           "Yasal metinler yalnızca İngilizcedir: <a href=\"/terms/\" hreflang=\"en\">Lisanslar</a> · <a href=\"/privacy/\" hreflang=\"en\">Gizlilik</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Bu sitede çerez, ziyaretçi ölçümü ve çalışan betik yoktur."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Bu sayfada çerez, ziyaretçi ölçümü ve çalışan betik yoktur."
       },
       "pictures": {
         "market": {
@@ -2700,8 +2729,9 @@
         "footer": [
           "Το λογισμικό {product} είναι ανοιχτού κώδικα. Ο κώδικας βρίσκεται στο <a href=\"{readme}\">αποθετήριο στο GitHub</a> και αυτός ο ιστότοπος φτιάχνεται από τον φάκελο <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Τα νομικά κείμενα υπάρχουν μόνο στα αγγλικά: <a href=\"/terms/\" hreflang=\"en\">Άδειες χρήσης</a> · <a href=\"/privacy/\" hreflang=\"en\">Απόρρητο</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Αυτός ο ιστότοπος δεν χρησιμοποιεί cookies, δεν μετρά επισκέπτες και δεν εκτελεί σενάρια."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Αυτή η σελίδα δεν χρησιμοποιεί cookies, δεν μετρά επισκέπτες και δεν εκτελεί σενάρια."
       },
       "pictures": {
         "market": {
@@ -2801,8 +2831,9 @@
         "footer": [
           "{product} е с отворен код. Кодът е в <a href=\"{readme}\">хранилището в GitHub</a>, а този сайт се създава от папката <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Правните текстове са само на английски: <a href=\"/terms/\" hreflang=\"en\">Лицензи</a> · <a href=\"/privacy/\" hreflang=\"en\">Поверителност</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Този сайт не използва бисквитки, не брои посещенията и не изпълнява скриптове."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Тази страница не използва бисквитки, не брои посещенията и не изпълнява скриптове."
       },
       "pictures": {
         "market": {
@@ -2901,8 +2932,9 @@
         "footer": [
           "{product} распространяется с открытым исходным кодом. Код лежит в <a href=\"{readme}\">репозитории на GitHub</a>, а этот сайт собирается из папки <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Юридические тексты доступны только на английском: <a href=\"/terms/\" hreflang=\"en\">Лицензии</a> · <a href=\"/privacy/\" hreflang=\"en\">Конфиденциальность</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Этот сайт не использует файлы cookie, не считает посетителей и не запускает скрипты."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Эта страница не использует файлы cookie, не считает посетителей и не запускает скрипты."
       },
       "pictures": {
         "market": {
@@ -3002,8 +3034,9 @@
         "footer": [
           "{product} має відкритий код. Він лежить у <a href=\"{readme}\">репозиторії на GitHub</a>, а цей сайт створено з папки <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "Юридичні тексти доступні лише англійською: <a href=\"/terms/\" hreflang=\"en\">Ліцензії</a> · <a href=\"/privacy/\" hreflang=\"en\">Конфіденційність</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. Цей сайт не використовує файлів cookie, не рахує відвідувачів і не запускає скриптів."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "Ця сторінка не використовує файлів cookie, не рахує відвідувачів і не запускає скриптів."
       },
       "pictures": {
         "market": {
@@ -3103,8 +3136,9 @@
         "footer": [
           "{product} הוא פרויקט בקוד פתוח. הקוד נמצא <a href=\"{readme}\">במאגר ב-GitHub</a>, והאתר הזה נבנה מהתיקייה <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "המסמכים המשפטיים זמינים באנגלית בלבד: <a href=\"/terms/\" hreflang=\"en\">רישיונות</a> · <a href=\"/privacy/\" hreflang=\"en\">פרטיות</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. האתר הזה לא משתמש בעוגיות, לא סופר מבקרים ולא מריץ סקריפטים."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "הדף הזה לא משתמש בעוגיות, לא סופר מבקרים ולא מריץ סקריפטים."
       },
       "pictures": {
         "market": {
@@ -3204,8 +3238,9 @@
         "footer": [
           "{product} مشروع مفتوح المصدر. الشيفرة المصدرية متاحة في <a href=\"{readme}\">مستودع GitHub</a>، وهذا الموقع مبني من المجلد <a href=\"{folder}\" hreflang=\"en\">{source}</a>.",
           "النصوص القانونية متاحة بالإنجليزية فقط: <a href=\"/terms/\" hreflang=\"en\">التراخيص</a> · <a href=\"/privacy/\" hreflang=\"en\">الخصوصية</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. لا يستخدم هذا الموقع ملفات تعريف الارتباط، ولا يحصي الزوار، ولا يشغّل أي نص برمجي."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "لا تستخدم هذه الصفحة ملفات تعريف الارتباط، ولا تحصي الزوار، ولا تشغّل أي نص برمجي."
       },
       "pictures": {
         "market": {
@@ -3304,8 +3339,9 @@
         "footer": [
           "{product} ओपन सोर्स है। इसका कोड <a href=\"{readme}\">GitHub रिपॉज़िटरी</a> में है और यह साइट <a href=\"{folder}\" hreflang=\"en\">{source}</a> फ़ोल्डर से बनती है।",
           "कानूनी जानकारी सिर्फ़ अंग्रेज़ी में है: <a href=\"/terms/\" hreflang=\"en\">लाइसेंस</a> · <a href=\"/privacy/\" hreflang=\"en\">निजता</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>। यह साइट न कुकी रखती है, न आने वालों की गिनती करती है और न ही कोई स्क्रिप्ट चलाती है।"
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>। {promise}"
+        ],
+        "promise": "यह पेज न कुकी रखता है, न आने वालों की गिनती करता है और न ही कोई स्क्रिप्ट चलाता है।"
       },
       "pictures": {
         "market": {
@@ -3405,8 +3441,9 @@
         "footer": [
           "{product} ஒரு திறந்த மூல மென்பொருள். அதன் நிரல் <a href=\"{readme}\">GitHub களஞ்சியத்தில்</a> உள்ளது. இந்தத் தளம் <a href=\"{folder}\" hreflang=\"en\">{source}</a> கோப்புறையிலிருந்து உருவாக்கப்படுகிறது.",
           "சட்ட உரைகள் ஆங்கிலத்தில் மட்டுமே உள்ளன: <a href=\"/terms/\" hreflang=\"en\">உரிமங்கள்</a> · <a href=\"/privacy/\" hreflang=\"en\">தனியுரிமை</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. இந்தத் தளம் குக்கீகளைப் பயன்படுத்துவதில்லை, வருகைகளை எண்ணுவதில்லை, ஸ்கிரிப்ட் எதையும் இயக்குவதில்லை."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "இந்தப் பக்கம் குக்கீகளைப் பயன்படுத்துவதில்லை, வருகைகளை எண்ணுவதில்லை, ஸ்கிரிப்ட் எதையும் இயக்குவதில்லை."
       },
       "pictures": {
         "market": {
@@ -3506,8 +3543,9 @@
         "footer": [
           "{product}เป็นซอฟต์แวร์โอเพนซอร์ส ซอร์สโค้ดอยู่ใน<a href=\"{readme}\">คลังโค้ดบน GitHub</a> และเว็บไซต์นี้สร้างจากโฟลเดอร์ <a href=\"{folder}\" hreflang=\"en\">{source}</a>",
           "เอกสารทางกฎหมายมีเฉพาะภาษาอังกฤษ: <a href=\"/terms/\" hreflang=\"en\">สัญญาอนุญาต</a> · <a href=\"/privacy/\" hreflang=\"en\">ความเป็นส่วนตัว</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a> เว็บไซต์นี้ไม่ใช้คุกกี้ ไม่เก็บสถิติผู้เข้าชม และไม่รันสคริปต์ใด ๆ"
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a> {promise}"
+        ],
+        "promise": "หน้านี้ไม่ใช้คุกกี้ ไม่เก็บสถิติผู้เข้าชม และไม่รันสคริปต์ใด ๆ"
       },
       "pictures": {
         "market": {
@@ -3607,8 +3645,9 @@
         "footer": [
           "{product}는 오픈소스입니다. 소스 코드는 <a href=\"{readme}\">GitHub 저장소</a>에 있으며, 이 사이트는 <a href=\"{folder}\" hreflang=\"en\">{source}</a> 폴더에서 만들어집니다.",
           "법률 문서는 영어로만 제공됩니다: <a href=\"/terms/\" hreflang=\"en\">라이선스</a> · <a href=\"/privacy/\" hreflang=\"en\">개인정보 보호</a>",
-          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. 이 사이트는 쿠키와 방문자 통계를 사용하지 않으며, 스크립트도 실행하지 않습니다."
-        ]
+          "{brand}: <a href=\"{website}\">qrcode-ai.com</a>. {promise}"
+        ],
+        "promise": "이 페이지는 쿠키와 방문자 통계를 사용하지 않으며, 스크립트도 실행하지 않습니다."
       },
       "pictures": {
         "market": {
@@ -3706,8 +3745,9 @@
         "footer": [
           "{product}はオープンソースです。ソースコードは<a href=\"{readme}\">GitHubのリポジトリ</a>で公開しています。このサイトは、その中の<a href=\"{folder}\" hreflang=\"en\">{source}</a>から生成しています。",
           "法的な文書は英語のみです：<a href=\"/terms/\" hreflang=\"en\">ライセンス</a> · <a href=\"/privacy/\" hreflang=\"en\">プライバシー</a>",
-          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。このサイトは、Cookieもアクセス解析も使わず、スクリプトも実行しません。"
-        ]
+          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。{promise}"
+        ],
+        "promise": "このページは、Cookieもアクセス解析も使わず、スクリプトも実行しません。"
       },
       "pictures": {
         "scan_moved": {
@@ -3767,8 +3807,9 @@
         "footer": [
           "{product}是开源软件。源代码在 <a href=\"{readme}\">GitHub 仓库</a>，本网站由 <a href=\"{folder}\" hreflang=\"en\">{source}</a> 文件夹生成。",
           "法律文本仅有英文版：<a href=\"/terms/\" hreflang=\"en\">许可证</a> · <a href=\"/privacy/\" hreflang=\"en\">隐私</a>",
-          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。本网站不使用 Cookie，不统计访客，也不运行任何脚本。"
-        ]
+          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。{promise}"
+        ],
+        "promise": "本页不使用 Cookie，不统计访客，也不运行任何脚本。"
       },
       "pictures": {
         "market": {
@@ -3868,8 +3909,9 @@
         "footer": [
           "{product}是開放原始碼軟體。原始碼放在 <a href=\"{readme}\">GitHub 儲存庫</a>，本網站則由 <a href=\"{folder}\" hreflang=\"en\">{source}</a> 資料夾產生。",
           "法律文件僅提供英文版：<a href=\"/terms/\" hreflang=\"en\">授權條款</a> · <a href=\"/privacy/\" hreflang=\"en\">隱私權</a>",
-          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。本網站不使用 Cookie，不統計訪客，也不執行任何指令碼。"
-        ]
+          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。{promise}"
+        ],
+        "promise": "本頁不使用 Cookie，不統計訪客，也不執行任何指令碼。"
       },
       "pictures": {
         "market": {
@@ -3968,8 +4010,9 @@
         "footer": [
           "{product}是開放原始碼軟件。原始碼放在 <a href=\"{readme}\">GitHub 儲存庫</a>，本網站則由 <a href=\"{folder}\" hreflang=\"en\">{source}</a> 資料夾產生。",
           "法律文件只提供英文版：<a href=\"/terms/\" hreflang=\"en\">授權條款</a> · <a href=\"/privacy/\" hreflang=\"en\">私隱</a>",
-          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。本網站不使用 Cookie，不統計訪客，也不執行任何指令碼。"
-        ]
+          "{brand}：<a href=\"{website}\">qrcode-ai.com</a>。{promise}"
+        ],
+        "promise": "本頁不使用 Cookie，不統計訪客，也不執行任何指令碼。"
       },
       "pictures": {
         "market": {

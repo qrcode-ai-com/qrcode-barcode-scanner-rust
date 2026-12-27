@@ -282,6 +282,9 @@ def check_routes(config):
         raise Refused(f"the first language of site.json must be {ENGLISH}, the default one")
     if len({page["url"] for page in config["pages"]}) != len(config["pages"]):
         raise Refused("site.json repeats a page URL")
+    for lang, language in languages.items():
+        if not language["words"].get("promise") or "{promise}" not in language["words"]["footer"][-1]:
+            raise Refused(f"the footer in {lang} does not say what its page runs")
     groups = {}
     for page in config["pages"]:
         url, path, lang = page["url"], page["path"], language_of(page)
@@ -540,7 +543,7 @@ def layout(config, page, body):
     places = {"product": html.escape(language["product"]), "brand": html.escape(config["brand"]),
               "repository": REPOSITORY, "folder": f"{REPOSITORY}/tree/main/{SOURCE}", "source": SOURCE,
               "readme": f"{REPOSITORY}/blob/main/docs/readme/README.{FRONT_PAGES.get(lang, lang)}.md",
-              "website": f"{PRODUCT_SITE}/{language['regions'][0]}"}
+              "website": f"{PRODUCT_SITE}/{language['regions'][0]}", "promise": html.escape(words["promise"], quote=False)}
     demo = language["demo"]
     body = language_pictures(named_links(body.strip(), language, lang), language, config["shown"])
     direction = f' dir="{language["dir"]}"' if "dir" in language else ""
@@ -920,6 +923,14 @@ def check_language(page, definition, config):
     return problems
 
 
+def check_footer(page, definition, config):
+    """The last words of a page, in its own language: that it runs no scripts."""
+    promise = config["languages"][language_of(definition)]["words"]["promise"]
+    if page.prose and page.prose[-1].endswith(" ".join(promise.split())):
+        return []
+    return ["the footer does not say truly whether this page runs scripts"]
+
+
 def check_pages(files, config, commit, root):
     """Every rule of the site's pages, over the staged FILES."""
     pages = {page["path"]: page for page in config["pages"]}
@@ -937,6 +948,7 @@ def check_pages(files, config, commit, root):
         if page.data != ([structured_data(config, definition)] if "url" in definition else []):
             problems.append("the structured data differs from site.json")
         problems += check_images(page, definition, files)
+        problems += check_footer(page, definition, config)
         if "url" in definition and columns(page.title) not in TITLE_LENGTH:
             problems.append(f"a title of {columns(page.title)} columns")
         if "url" in definition and columns(page.description) not in DESCRIPTION_LENGTH:
@@ -1338,6 +1350,15 @@ def self_test(archive):
                     "neither a path of this site nor an https address")
             refused("no color-scheme", with_index(index.replace('<meta name="color-scheme" content="light dark">', "")),
                     "no color-scheme declaration")
+            for page in config["pages"]:
+                lang = language_of(page)
+                if page.get("group") != "support":
+                    continue
+                shown, promise = files[page["path"]].decode(), html.escape(config["languages"][lang]["words"]["promise"], quote=False)
+                if check_footer(parse(shown), page, config) or not check_footer(parse(shown.replace(promise, "x")), page, config):
+                    failures.append(f"a footer in {lang} that says nothing: accepted")
+                broken = dict(config["languages"], **{lang: dict(config["languages"][lang], words=dict(config["languages"][lang]["words"], footer=["x"]))})
+                refused(f"a footer in {lang} without the promise", lambda: check_routes(dict(config, languages=broken)), f"the footer in {lang} does not say")
             for guide in (page for page in config["pages"] if "poster" in page):
                 path, poster = guide["path"], guide["poster"]
                 document = files[path].decode()
