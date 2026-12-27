@@ -467,7 +467,7 @@ fn laid(known: &[(At, At)]) -> Option<Perspective> {
         rows.push([0.0, 0.0, 0.0, u, v, 1.0, -u * y, -v * y, y]);
     }
     let sum = |one: usize, other: usize| rows.iter().map(|row| row[one] * row[other]).sum();
-    let sums = from_fn(|one| from_fn(|other| sum(one, other)));
+    let sums: [[f64; 9]; 8] = from_fn(|one| from_fn(|other| sum(one, other)));
     let [a, b, c, d, e, f, g, h] = solved(sums)?;
     let (x0, y0) = first;
     Some(Perspective([
@@ -482,10 +482,12 @@ fn laid(known: &[(At, At)]) -> Option<Perspective> {
     ]))
 }
 
-/// What solves eight equations, each with its eight terms and their sum
+/// What solves as many equations as each has terms, with their sum after them
 /// (Gauss, no row exchanged: these are sums of squares).
-fn solved(mut rows: [[f64; 9]; 8]) -> Option<[f64; 8]> {
-    for step in 0..8 {
+pub(in crate::engine) fn solved<const TERMS: usize, const ROW: usize>(
+    mut rows: [[f64; ROW]; TERMS],
+) -> Option<[f64; TERMS]> {
+    for step in 0..TERMS {
         let pivot = rows[step];
         if pivot[step].abs() < f64::EPSILON {
             return None;
@@ -502,7 +504,7 @@ fn solved(mut rows: [[f64; 9]; 8]) -> Option<[f64; 8]> {
     let mut on = 0;
     Some(rows.map(|row| {
         on += 1;
-        row[8] / row[on - 1]
+        row[TERMS] / row[on - 1]
     }))
 }
 

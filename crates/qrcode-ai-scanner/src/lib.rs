@@ -324,27 +324,25 @@ impl Scanner {
             deadline,
         )?;
         // Last, in the time that everything above leaves: it is delayed by
-        // nothing here, whatever the light hides in the image. Only another
-        // primary detection than the one judged asks for a judgment again.
-        if outcome.look_again(&planes.luma, cancel, deadline)? {
-            judged = self.judge(
-                &planes.luma,
-                alpha_context.as_ref(),
-                &mut outcome,
-                cancel,
-                deadline,
-            )?;
-        }
-        // And after it, for a code that shows two of its corner patterns: no
-        // reader waits for this look, whatever it takes.
-        if outcome.look_past(&planes.luma, cancel, deadline)? {
-            judged = self.judge(
-                &planes.luma,
-                alpha_context.as_ref(),
-                &mut outcome,
-                cancel,
-                deadline,
-            )?;
+        // nothing here, whatever the light hides in the image. After it, for a
+        // code that shows two of its corner patterns, then, when nothing is
+        // read, for one too small or too blurred: no reader waits for these
+        // looks, whatever they take. Only another primary detection than the
+        // one judged asks for a judgment again.
+        for look in [
+            ladder::LadderOutcome::look_again,
+            ladder::LadderOutcome::look_past,
+            ladder::LadderOutcome::look_closer,
+        ] {
+            if look(&mut outcome, &planes.luma, cancel, deadline)? {
+                judged = self.judge(
+                    &planes.luma,
+                    alpha_context.as_ref(),
+                    &mut outcome,
+                    cancel,
+                    deadline,
+                )?;
+            }
         }
         let alpha_report =
             alpha_context.map(|context| context.into_report(fallback_used, judged.envelope));

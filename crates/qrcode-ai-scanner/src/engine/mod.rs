@@ -21,6 +21,8 @@ pub(crate) mod locate;
 mod multi_reader;
 pub(crate) mod occurrence;
 #[cfg(feature = "engine-qr-grid")]
+mod qr_blurred;
+#[cfg(feature = "engine-qr-grid")]
 mod qr_grid_engine;
 #[cfg(feature = "engine-qr-grid")]
 mod qr_grids;
@@ -73,6 +75,7 @@ pub(crate) mod fuzz_api {
         let image = super::qr_grids::Bitmap::new(width, black);
         super::qr_grids::fuzz_api::count(image);
         super::qr_grid_engine::read_all(image);
+        super::qr_grid_engine::read_blurred(&image.drawn(), super::Ends::NEVER);
     }
 
     #[cfg(not(feature = "engine-qr-grid"))]
@@ -375,6 +378,14 @@ pub(crate) fn look_past(
 ) -> EngineOutcome {
     let patterns = || unread.outside(read).copied().collect();
     looked(|| qr_grid_engine::read_hidden(luma, patterns(), ends))
+}
+
+/// The look for the codes too small or too blurred for a threshold
+/// ([`qr_grid_engine::read_blurred`]), until `ends` ends the scan. It reads the
+/// light of the image itself, whatever a pass left in it.
+#[cfg(feature = "engine-qr-grid")]
+pub(crate) fn look_closer(luma: &LumaImage, ends: Ends<'_>) -> EngineOutcome {
+    looked(|| qr_grid_engine::read_blurred(luma, ends))
 }
 
 /// What one of the looks at the end of a scan gives: its reads, and whether the

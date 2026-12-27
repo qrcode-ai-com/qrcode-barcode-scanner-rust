@@ -1,0 +1,282 @@
+//! A QR Code too small in its picture, or too blurred, to be cut in black and
+//! white (spec/07 property 11): it reads from its light in the `full` profile,
+//! when the scan has read nothing else, and nothing that is no code does.
+
+#![cfg(feature = "engine-qr-grid")]
+#![allow(
+    clippy::unwrap_used,
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::cast_sign_loss
+)]
+
+use image::codecs::jpeg::JpegEncoder;
+use image::{Rgb, RgbImage, RgbaImage, imageops};
+use qrcode::{Color, EcLevel, QrCode, Version};
+use qrcode_barcode_scanner::{
+    EngineKind, ImageInput, ScanConfig, ScanProfile, ScanReport, Scanner, ScoreDepth, Symbology,
+};
+
+const TEXT: &str = "https://qrcode-ai.com/small";
+
+const LABEL: Rgb<u8> = Rgb([252, 211, 92]);
+const INK: Rgb<u8> = Rgb([28, 44, 122]);
+
+/// A code printed on a label, seen from far away or out of focus.
+#[derive(Clone)]
+struct Label {
+    /// Modules a side, and those that are ink.
+    size: usize,
+    ink: Vec<bool>,
+    /// Pixels a module.
+    module: f64,
+    /// How far the light of a point runs, in modules (the standard deviation).
+    blur: f64,
+    /// Degrees it is turned by.
+    turned: f64,
+    /// How much a pixel strays from its light, at most.
+    noise: u64,
+}
+
+impl Label {
+    fn of(version: i16, level: EcLevel) -> Self {
+        Self::holding(TEXT, version, level)
+    }
+
+    fn holding(text: &str, version: i16, level: EcLevel) -> Self {
+        let code = QrCode::with_version(text, Version::Normal(version), level).unwrap();
+        let ink = |color| color == Color::Dark;
+        Self {
+            size: code.width(),
+            ink: code.into_colors().into_iter().map(ink).collect(),
+            module: 1.8,
+            blur: 0.6,
+            turned: 0.0,
+            noise: 0,
+        }
+    }
+
+    /// Turns to the other color the modules that `which` says.
+    fn with_wrong(mut self, mut which: impl FnMut(usize, usize) -> bool) -> Self {
+        for (at, ink) in self.ink.iter_mut().enumerate() {
+            *ink ^= which(at / self.size, at % self.size);
+        }
+        self
+    }
+
+    fn width(&self) -> f64 {
+        ((self.size + 8) as f64 * self.module * 1.42).floor()
+    }
+
+    /// The picture as a camera saves it: drawn four times as large, blurred,
+    /// reduced, with its noise, then compressed.
+    fn seen(&self) -> RgbaImage {
+        const FINE: u32 = 4;
+        let wide = self.width() as u32 * FINE;
+        let module = self.module * f64::from(FINE);
+        let (sin, cos) = self.turned.to_radians().sin_cos();
+        let middle = f64::from(wide) / 2.0;
+        let half = self.size as f64 / 2.0;
+        let sharp = RgbImage::from_fn(wide, wide, |x, y| {
+            let (x, y) = (f64::from(x) + 0.5 - middle, f64::from(y) + 0.5 - middle);
+            let column = (x * cos + y * sin) / module + half;
+            let row = (y * cos - x * sin) / module + half;
+            let inside = |v: f64| (0.0..self.size as f64).contains(&v);
+            let is_ink = inside(row)
+                && inside(column)
+                && self.ink[row as usize * self.size + column as usize];
+            if is_ink { INK } else { LABEL }
+        });
+        let blurred = imageops::blur(&sharp, (self.blur * module) as f32);
+        let side = wide / FINE;
+        let mut picture = imageops::resize(&blurred, side, side, imageops::FilterType::Triangle);
+        let mut random = Random(self.size as u64 + 1);
+        for pixel in picture.pixels_mut() {
+            let stray = random.next(2 * self.noise + 1);
+            let strayed = |v: u8| (u64::from(v) + stray).saturating_sub(self.noise);
+            pixel.0 = pixel.0.map(|v| strayed(v).min(255) as u8);
+        }
+        let mut saved = Vec::new();
+        picture
+            .write_with_encoder(JpegEncoder::new_with_quality(&mut saved, 90))
+            .unwrap();
+        image::load_from_memory(&saved).unwrap().to_rgba8()
+    }
+}
+
+/// Numbers that look drawn at random (xorshift).
+struct Random(u64);
+
+impl Random {
+    /// One under `most`.
+    fn next(&mut self, most: u64) -> u64 {
+        self.0 ^= self.0 << 13;
+        self.0 ^= self.0 >> 7;
+        self.0 ^= self.0 << 17;
+        (self.0 >> 20) % most
+    }
+}
+
+/// `profile` to the end of its walk, for its reads alone.
+fn unbounded(profile: ScanProfile) -> ScanConfig {
+    let mut config = profile.config();
+    config.budget_ms = None;
+    config.score_depth = ScoreDepth::Off;
+    config
+}
+
+fn scan(picture: &RgbaImage, profile: ScanProfile) -> ScanReport {
+    let input = ImageInput::rgba8(picture.as_raw(), picture.width(), picture.height());
+    Scanner::builder()
+        .profile(ScanProfile::Custom(unbounded(profile)))
+        .build()
+        .scan(input)
+        .unwrap()
+}
+
+fn reads(report: &ScanReport) -> Vec<(Symbology, &str)> {
+    let found = report.detections.iter();
+    found
+        .map(|d| (d.symbology, d.content.text.as_str()))
+        .collect()
+}
+
+/// The labels too small or too blurred, and what they are. They are near the
+/// end of what reads: of the same ones at other angles, one in ten does not.
+fn labels() -> Vec<(Label, String)> {
+    let mut labels = Vec::new();
+    for (version, level) in [(3, EcLevel::M), (5, EcLevel::Q), (8, EcLevel::H)] {
+        for (module, blur) in [(1.5, 0.5), (1.8, 0.6), (2.6, 0.65), (6.0, 0.6)] {
+            for turned in [0.0, 17.0, 45.0, 131.0] {
+                let label = Label {
+                    module,
+                    blur,
+                    turned,
+                    noise: 3,
+                    ..Label::of(version, level)
+                };
+                let what = format!(
+                    "version {version}, {module} pixels a module, blur {blur}, turned by {turned}"
+                );
+                labels.push((label, what));
+            }
+        }
+    }
+    labels
+}
+
+#[test]
+fn a_small_or_blurred_code_reads_in_the_full_profile() {
+    for (label, what) in labels() {
+        let report = scan(&label.seen(), ScanProfile::Full);
+        assert_eq!(reads(&report), [(Symbology::QrCode, TEXT)], "{what}");
+        assert_eq!(report.detections[0].engines, [EngineKind::QrGrid], "{what}");
+    }
+}
+
+/// Only the `full` profile looks for them: `fast` and `frame` spend no time on
+/// them, and leave them as they always did.
+#[test]
+fn fast_and_frame_leave_a_small_or_blurred_code() {
+    for (label, what) in labels() {
+        let picture = label.seen();
+        for profile in [ScanProfile::Fast, ScanProfile::Frame] {
+            let report = scan(&picture, profile.clone());
+            assert_eq!(reads(&report), [], "{what}, {profile:?}");
+        }
+    }
+}
+
+/// The corners published are where those of the same code are when it is clear,
+/// at any of the sizes that it is looked for at.
+#[test]
+fn the_corners_of_a_blurred_code_are_those_of_a_clear_one() {
+    for turned in [0.0, 17.0, 131.0] {
+        let corners = |module: f64, blur: f64| {
+            let label = Label {
+                module,
+                blur,
+                turned,
+                ..Label::of(5, EcLevel::Q)
+            };
+            let report = scan(&label.seen(), ScanProfile::Full);
+            let middle = label.width() / 2.0;
+            // in modules, from the middle of the code
+            let place = |at: f32| (f64::from(at) - middle) / module;
+            let corners = report.detections[0].corners.unwrap();
+            corners.map(|at| (place(at.x), place(at.y)))
+        };
+        let clear = corners(8.0, 0.1);
+        for module in [1.8, 8.0] {
+            for (one, other) in corners(module, 0.6).iter().zip(clear) {
+                let off = (one.0 - other.0).hypot(one.1 - other.1);
+                assert!(off < 0.8, "{one:?} for {other:?} at {module}, {turned}");
+            }
+        }
+    }
+}
+
+/// A scan that reads something else has no use for this look, and is as it was
+/// before it.
+#[test]
+fn a_blurred_code_beside_a_clear_one_is_left() {
+    let clear = Label {
+        module: 6.0,
+        blur: 0.1,
+        ..Label::holding("beside", 3, EcLevel::M)
+    };
+    let (clear, blurred) = (clear.seen(), Label::of(3, EcLevel::M).seen());
+    let mut page = RgbaImage::from_pixel(
+        clear.width() + blurred.width(),
+        clear.height(),
+        *clear.get_pixel(0, 0),
+    );
+    imageops::replace(&mut page, &clear, 0, 0);
+    imageops::replace(&mut page, &blurred, i64::from(clear.width()), 0);
+    let report = scan(&page, ScanProfile::Full);
+    assert_eq!(reads(&report), [(Symbology::QrCode, "beside")]);
+}
+
+/// Codes of which too much is wrong for their error correction, and drawings
+/// that have the patterns of a code and hold nothing: none gives a text.
+#[test]
+fn nothing_is_read_that_is_not_there() {
+    let mut random = Random(2_026);
+    for (version, level) in [(1, EcLevel::L), (3, EcLevel::M), (5, EcLevel::Q)] {
+        let label = Label::holding("SMALL", version, level);
+        let size = label.size;
+        // the patterns, the format, and the alignment pattern of 2 to 6
+        let is_data = |row: usize, column: usize| {
+            let (near, far) = (0..9, size - 9..size);
+            let corner = near.contains(&row) && (near.contains(&column) || far.contains(&column))
+                || far.contains(&row) && near.contains(&column);
+            let aligned = far.contains(&row) && far.contains(&column);
+            !(corner || aligned || row == 6 || column == 6)
+        };
+        assert_eq!(scan(&label.seen(), ScanProfile::Full).detections.len(), 1);
+        for _ in 0..12 {
+            let spoiled = label
+                .clone()
+                .with_wrong(|row, column| is_data(row, column) && random.next(3) == 0);
+            let report = scan(&spoiled.seen(), ScanProfile::Full);
+            assert_eq!(reads(&report), [], "version {version}");
+        }
+        for mask in [2, 3, 5] {
+            let drawing = Label {
+                ink: (0..size * size)
+                    .map(|at| {
+                        let (row, column) = (at / size, at % size);
+                        if is_data(row, column) || row > size - 9 && column > size - 9 {
+                            (row + column).is_multiple_of(mask)
+                        } else {
+                            label.ink[at]
+                        }
+                    })
+                    .collect(),
+                ..label.clone()
+            };
+            let report = scan(&drawing.seen(), ScanProfile::Full);
+            assert_eq!(reads(&report), [], "version {version}, one of {mask}");
+        }
+    }
+}

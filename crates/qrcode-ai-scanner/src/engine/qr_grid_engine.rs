@@ -20,6 +20,7 @@
 
 use super::content::{EciEvidence, EngineReading, Segments};
 use super::occurrence::{UNIT_PIXEL, grid_footprint};
+use super::qr_blurred;
 use super::qr_grids::{self, Bitmap, Hidden, Left, Rest, Stone};
 use super::qr_modules::{Modules, Orientation, Reading};
 use super::{Ends, Grid, MatrixRegion, RawDetection, Refusal};
@@ -227,8 +228,13 @@ pub(super) fn read_flat<'b>(image: Bitmap<'b>, ends: Ends<'b>) -> (Pass, Left<'b
                 if margin < 0 {
                     pass.rescue.push(candidate(grid, way.clone()));
                 }
-                pass.found
-                    .push(detection(grid, way.reading, parsed, margin));
+                pass.found.push(detection(
+                    corners(grid),
+                    grid.modules.size(),
+                    way.reading,
+                    parsed,
+                    margin,
+                ));
                 margin >= 0
             }
             Decision::Malformed(port) => {
@@ -289,6 +295,34 @@ pub(super) fn read_past(
     (found, cut)
 }
 
+/// The small and blurred codes of an image, whose modules only their light tells
+/// ([`qr_blurred`]), until `ends` ends the scan. `true` when it ended first.
+///
+/// Such a grid lies where the known modules of a code of its size stand, and
+/// has to hold something as well: a page of zeros is a word of the correction
+/// too.
+pub(super) fn read_blurred(luma: &LumaImage, ends: Ends<'_>) -> (Vec<RawDetection>, bool) {
+    let mut found = Vec::new();
+    let cut = qr_blurred::look(luma, ends, |modules, bounds| {
+        let read = match decide(modules) {
+            Decision::Read {
+                way,
+                parsed,
+                margin,
+            } if margin >= 0 && !parsed.bytes.is_empty() => Some(detection(
+                bounds,
+                modules.size(),
+                way.reading,
+                parsed,
+                margin,
+            )),
+            _ => None,
+        };
+        show(&mut found, read)
+    });
+    (found, cut)
+}
+
 /// Every look at a black and white image, each to its end.
 #[cfg(fuzzing)]
 pub(super) fn read_all(image: Bitmap<'_>) {
@@ -344,7 +378,7 @@ fn late_read(grid: &qr_grids::Grid, hidden: Option<Hidden>) -> Option<RawDetecti
             parsed,
             margin,
         } if margin >= 0 => {
-            let read = detection(grid, way.reading, parsed, margin);
+            let read = detection(corners(grid), modules.size(), way.reading, parsed, margin);
             Some(RawDetection {
                 corners: read.corners.filter(|_| grid.flat),
                 masked_stream: read.masked_stream.filter(|_| grid.flat),
@@ -442,11 +476,16 @@ fn settle(read: impl Fn(Orientation) -> Option<(Way, Rederived)>) -> Decision {
     }
 }
 
-/// The read of a grid, with the stream and the format that verified: the
-/// input of the synthetic UEC error-corrects under the version, the level and
-/// the mask published beside it.
-fn detection(grid: &qr_grids::Grid, reading: Reading, parsed: Parsed, margin: i32) -> RawDetection {
-    let bounds = corners(grid);
+/// The read of a grid of `size` modules at `bounds`, with the stream and the
+/// format that verified: the input of the synthetic UEC error-corrects under
+/// the version, the level and the mask published beside it.
+fn detection(
+    bounds: [Point; 4],
+    size: usize,
+    reading: Reading,
+    parsed: Parsed,
+    margin: i32,
+) -> RawDetection {
     RawDetection {
         symbology: Symbology::QrCode,
         raw: parsed.bytes,
@@ -464,9 +503,9 @@ fn detection(grid: &qr_grids::Grid, reading: Reading, parsed: Parsed, margin: i3
         location: Some(bounds),
         matrix_region: Some(MatrixRegion {
             corners: bounds,
-            grid: measured(grid),
+            grid: Grid::of_bounds(bounds, size, UNIT_PIXEL),
         }),
-        footprint: grid_footprint(bounds, grid.modules.size(), UNIT_PIXEL),
+        footprint: grid_footprint(bounds, size, UNIT_PIXEL),
         line: None,
         inverted: false,
         cropped: false,

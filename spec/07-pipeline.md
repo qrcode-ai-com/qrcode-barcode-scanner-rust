@@ -213,7 +213,7 @@ Normative properties:
      these patterns, then the first. The `frame` profile keeps none: the
      next picture of a camera is its second look. The last thing a scan
      does, after the walks, the score and the envelope and before nothing but
-     the look of property 10, is a second look at
+     the looks of properties 10 and 11, is a second look at
      it, when one of its patterns still lies in no QR-family symbol read. A
      pixel is dark there under 95 % of the mean of the square of 21 pixels a
      side around it, or of the part of that square inside the image, and the
@@ -490,15 +490,15 @@ Normative properties:
    14 of 126 such pictures, another margin for 30).
 
 10. **A QR Code with one of its three finder patterns out of sight is read
-   from the two others, last of all.** A sticker, a torn corner, a reflection
-   or the edge of the picture hides one, and three are what a grid is found
-   by. A scan that plans S4 (`deep` on: the `full` profile) looks for these
-   codes once everything else is done, the second look of property 6 and the
-   score after it among the rest. It looks at two images at most, each of a
-   pass that left finder patterns in no QR Code read (property 6): the first
-   that a second look could have been at, then the one that it is at. In
-   each, it goes on when two of these patterns or more still lie in no
-   QR-family symbol read. `qr_grid` takes them in the bitmap of the first
+   from the two others, after everything else.** A sticker, a torn corner, a
+   reflection or the edge of the picture hides one, and three are what a grid
+   is found by. A scan that plans S4 (`deep` on: the `full` profile) looks for
+   these codes once everything else is done but the look of property 11, the
+   second look of property 6 and the score after it among the rest. It looks
+   at two images at most, each of a pass that left finder patterns in no QR
+   Code read (property 6): the first that a second look could have been at,
+   then the one that it is at. In each, it goes on when two of these patterns
+   or more still lie in no QR-family symbol read. `qr_grid` takes them in the bitmap of the first
    threshold (property 6), the 8 largest at most, and tries them two by two,
    the third one at the corner, beside it or below it.
 
@@ -540,6 +540,54 @@ Normative properties:
    The report is that of any read of `qr_grid`: the four `corners` are those
    of the whole grid, the corner out of sight included, which can lie past
    the edge of the image.
+
+11. **A QR Code too small or too blurred to be cut in black and white is read
+   from its light, when nothing else was.** Every other reader paints an
+   image black and white, then looks for a symbol in it. Where a module takes
+   a pixel or two, or where its light runs into the modules around it, many
+   modules have no pixel of their own color left, and no threshold gives it
+   back. A scan that plans S4 (`deep` on: the `full` profile), that may read
+   QR Codes and that has read nothing at all looks for these codes last, at
+   the working plane, whose light it keeps. A scan with a read pays nothing
+   for it, and leaves such a code beside the one it read.
+
+   This look too takes the time that is left, does not start past the
+   deadline and ends there, or when the scan is cancelled. What it tries is
+   counted, whatever the image shows, in the working plane and in each copy
+   of it half as large as the one before, down to 20 pixels:
+   - *finder patterns*, 64 at most. Along a row, the light turns at distances
+     of about 1:1:3:1:1, and along the column through the middle of these
+     too. Each turn is placed in fractions of a pixel, where the light
+     passes halfway to the next one. A module takes 0.8 to 4 pixels: a code
+     of larger ones is found in a copy. Around the middle the light line is
+     lighter than the middle in seven of eight directions;
+   - *codes*, 64 at most: three patterns alike, two of them as far from the
+     third and at about a right angle. The two timing patterns say which of
+     three sizes the code has. At least 60 % of their modules must stand out
+     from their neighbors the right way;
+   - *places*: the grid is laid where the modules with the same color in every
+     code of that size stand best, the finder, timing and alignment patterns.
+     The light of these modules must follow their color (a correlation of 0.5
+     or more). The look at a copy ends with the eighth grid that does not;
+   - *reads*: these modules say what the blur did to the light, so how to undo
+     it. The weights that give each its color back, from its light and that
+     of the 24 modules around it (least squares), color the others. A grid
+     that does not read is colored once more by the weights that all of its
+     modules give. The look at a copy ends with the fourth grid that reads
+     neither time.
+
+   A grid reads as any other of `qr_grid`: its codewords verify, with a
+   correction margin of zero or more (§ Acceptance, rule 1), and it holds one
+   byte at least. One that fails gives no read, no refusal and nothing to S5.
+   The look ends with the first copy where a grid reads, and reads the other
+   codes of that copy too; a finder pattern is of one code only.
+
+   The scan is scored after this look when it reads, for the first time then.
+   Its time and its reads count with the direct stage of the first walk in
+   `trace.stages[]`, the one that sees the same image. The small copy
+   (property 9), the confirmations and the probes do not look for these
+   codes, so one read this way often scores low. A light code on a dark ground
+   is not looked for, nor is one bent far from a plane.
 
 ## Acceptance
 

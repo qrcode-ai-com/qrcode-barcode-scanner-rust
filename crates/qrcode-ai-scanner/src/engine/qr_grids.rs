@@ -56,7 +56,7 @@ use super::qr_surface::{Led, Surface, led};
 use crate::matrix::version_db::alignment_centers;
 
 mod hidden;
-pub(super) use hidden::{Hidden, look as look_past};
+pub(super) use hidden::{Hidden, look as look_past, solved};
 
 /// Pixels the search may look at for each pixel of the image while it tries
 /// three finder patterns together, and what the grids found count for
@@ -163,6 +163,15 @@ impl<'b> Bitmap<'b> {
             height: black.len().checked_div(width).unwrap_or(0),
             black,
         }
+    }
+
+    /// The image drawn in black on white.
+    #[cfg(fuzzing)]
+    pub(super) fn drawn(&self) -> crate::input::LumaImage {
+        let light = |&black: &bool| if black { 0 } else { 255 };
+        let light = self.black[..self.width * self.height].iter().map(light);
+        let side = |v: usize| u32::try_from(v).unwrap_or(0);
+        crate::input::LumaImage::new(light.collect(), side(self.width), side(self.height))
     }
 
     /// Whether the pixel nearest to `point` in the image is black.

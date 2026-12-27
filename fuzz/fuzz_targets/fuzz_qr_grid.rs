@@ -1,7 +1,8 @@
 //! Any small black and white plane through the search for QR Code grids, those
-//! with a finder pattern out of sight included, and the reading of each grid
-//! found, both ways round: no panic, and the count of the search of three
-//! patterns never passes its bound by more than one grid
+//! with a finder pattern out of sight and those too small for a threshold
+//! included, and the reading of each grid found, both ways round: no panic,
+//! and the count of the search of three patterns never passes its bound by
+//! more than one grid
 //! (`qr_grids::WORK_A_PIXEL`). The first byte gives the width, each bit of
 //! the rest one pixel. Seed corpus: `fuzz/corpus/fuzz_qr_grid/`, plain codes.
 #![no_main]
