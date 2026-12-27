@@ -95,7 +95,7 @@ This picture holds no code. The tool answers `No QR code or barcode found.`, `co
 | `complete` is false | The time limit ended the scan. Raise `budget_ms`, or set it to 0. |
 | `[QRS-001]` | The file is not an image, or it is broken. Send a PNG, JPEG, WebP or GIF file. |
 | `[QRS-002]` | The image has more than 4096 pixels on one side. Make it smaller. |
-| `Request URL is missing an 'http://' or 'https://' protocol` | Your self-hosted Dify gave no address for the picture. Set `FILES_URL`, as the [questions](#questions) below explain. |
+| `Invalid file URL`, then `Request URL is missing an 'http://' or 'https://' protocol` | Your self-hosted Dify gave no address for the picture. Set `INTERNAL_FILES_URL`, as the [questions](#questions) below explain. |
 
 An error stops the tool node, so a workflow can send it to its failure branch.
 
@@ -107,7 +107,7 @@ An error stops the tool node, so a workflow can send it to its failure branch.
 
 **Can it make a QR code?** No, it only reads. Make one with the generators linked above.
 
-**Does it work on a self-hosted Dify?** Yes. Install it from the Marketplace, or [from a package you build](#install-without-the-marketplace). The plugin fetches each picture at the address in [`FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#files_url), which is empty by default: set it to the address of your Dify, with `http://` or `https://`. If the plugin cannot reach that address from inside Docker, also set [`INTERNAL_FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#internal_files_url), for example to `http://api:5001`.
+**Does it work on a self-hosted Dify?** Yes. Install it from the Marketplace, or [from a package you build](#install-without-the-marketplace). The plugin fetches each picture at an address that your Dify gives it. A Dify in Docker gives none until you set one, and the tool stops on `Invalid file URL`. Add the line `INTERNAL_FILES_URL=http://api:5001` to `docker/.env`, then run `docker compose up -d` in that folder: this is tested on Dify 1.21.1. [`INTERNAL_FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#internal_files_url) is the address that Dify's own services use. [`FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#files_url) alone works too, with the address of your Dify, but Dify also uses it for the addresses it gives to your browser.
 
 ## Guides, and scanning without Dify
 

@@ -47,7 +47,7 @@ Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAI
 - コードが写っているのに見つからない：`profile` を `full` にするか、もっと近くで撮った鮮明な写真を使います。
 - `[QRS-001]`：ファイルが画像ではないか、壊れています。
 - `[QRS-002]`：画像の一辺が 4096 ピクセルを超えています。小さくしてください。
-- `Request URL is missing an 'http://' or 'https://' protocol`：セルフホストの Dify に、ファイル用のアドレスが設定されていません。[`FILES_URL`](https://docs.dify.ai/ja/self-host/deploy/configuration/environments#files_url) に Dify のアドレスを `http://` か `https://` から書いてください。プラグインが Docker の中からそのアドレスに接続できないときは、[`INTERNAL_FILES_URL`](https://docs.dify.ai/ja/self-host/deploy/configuration/environments#internal_files_url) も設定します（例：`http://api:5001`）。
+- `Invalid file URL`、続いて `Request URL is missing an 'http://' or 'https://' protocol`：セルフホストの Dify が、画像のアドレスを渡していません。Docker で動かしている Dify では、`docker/.env` に `INTERNAL_FILES_URL=http://api:5001` の 1 行を加え、そのフォルダーで `docker compose up -d` を実行してください（Dify 1.21.1 で確認済み）。[`INTERNAL_FILES_URL`](https://docs.dify.ai/ja/self-host/deploy/configuration/environments#internal_files_url) は、Dify のサービス同士が使うアドレスです。[`FILES_URL`](https://docs.dify.ai/ja/self-host/deploy/configuration/environments#files_url) だけに Dify のアドレスを書いても動きますが、Dify はブラウザーに渡すアドレスにもこれを使います。
 
 ## 制限とプライバシー
 

@@ -47,7 +47,7 @@ Esta imagem não tem nenhum código: a ferramenta responde `No QR code or barcod
 - Há um código na imagem, mas nada foi encontrado: use `profile` em `full` ou envie uma foto mais próxima e nítida.
 - `[QRS-001]`: o arquivo não é uma imagem ou está corrompido.
 - `[QRS-002]`: a imagem tem mais de 4096 pixels em um dos lados. Reduza o tamanho.
-- `Request URL is missing an 'http://' or 'https://' protocol`: o Dify que você hospeda não deu um endereço para a imagem. Defina [`FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#files_url) (em inglês) com o endereço do seu Dify, começando por `http://` ou `https://`. Se o plugin não alcançar esse endereço de dentro do Docker, defina também [`INTERNAL_FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#internal_files_url), por exemplo como `http://api:5001`.
+- `Invalid file URL`, seguido de `Request URL is missing an 'http://' or 'https://' protocol`: o Dify que você hospeda não deu um endereço para a imagem. Em um Dify no Docker, adicione a linha `INTERNAL_FILES_URL=http://api:5001` ao arquivo `docker/.env` e execute `docker compose up -d` nessa pasta (testado no Dify 1.21.1). [`INTERNAL_FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#internal_files_url) (em inglês) é o endereço que os serviços do Dify usam entre si. Só [`FILES_URL`](https://docs.dify.ai/en/self-host/deploy/configuration/environments#files_url), com o endereço do seu Dify, também funciona, mas o Dify a usa ainda nos endereços que dá ao navegador.
 
 ## Limites e privacidade
 

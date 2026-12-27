@@ -271,9 +271,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The pages no longer promise to read every code of a picture.** No reader can
   promise that. The READMEs, the package and store pages and their translations now
   speak of the QR codes and barcodes of a picture. The help of `qrscan` says the same.
-- **The Dify pages say which address a self-hosted Dify needs.** Without `FILES_URL`,
-  the plugin gets a picture without an address and answers `Request URL is missing an
-  'http://' or 'https://' protocol`.
+- **The Dify pages say which address a self-hosted Dify needs.** Without
+  `INTERNAL_FILES_URL` or `FILES_URL`, the plugin gets a picture without an address and
+  answers `Invalid file URL`, then `Request URL is missing an 'http://' or 'https://'
+  protocol`. In Docker, one line in `docker/.env` is enough.
 
 ## 0.15.0 — 2026-12-26
 
