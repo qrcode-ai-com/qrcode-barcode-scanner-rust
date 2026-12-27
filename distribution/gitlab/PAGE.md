@@ -23,6 +23,14 @@ The sample picture shows a parcel whose label holds a QR code and a Code 128 bar
 | `qr_code` | `https://qrc-ai.com/76xMa` |
 | `code128` | `STOCK-4827` |
 
+## See it at work
+
+Two films, 37 and 32 seconds long, with captions in 40 languages: a photo sent to the container, and one command in a terminal.
+
+| [As a container](https://www.youtube.com/watch?v=OU9zu_WBAfg) | [In a terminal](https://www.youtube.com/watch?v=xjEwnzV0dQE) |
+|---|---|
+| [![Film: a photo of a crate of pomegranates goes into a brass slot, the text of its code comes out, and the words Photo in, Text out](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/film-http.webp?v=23ded2c90eda)](https://www.youtube.com/watch?v=OU9zu_WBAfg) | [![Film: a market table with five codes, and the five lines that qrscan prints](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/film-qrscan.webp?v=82cdc3eda33e)](https://www.youtube.com/watch?v=xjEwnzV0dQE) |
+
 ## Check labels in a GitLab pipeline
 
 The program ends with 0 when it read a code, 1 when the image holds none and 2 when it could not read the image, so a job fails by itself when a label does not scan:

@@ -53,6 +53,10 @@ QR Code & Barcode Scanner is an open-source engine that reads QR codes and barco
 template runs it as a small HTTP service in your own Railway project: send an image to `POST /scan`
 and get back a JSON report of every code it holds, with its format and exact text.
 
+This film shows the service at work in 37 seconds, with captions in 40 languages:
+
+[![Film: a photo of a crate of pomegranates goes into a brass slot, the text of its code comes out, and the words Photo in, Text out](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/film-http.webp?v=23ded2c90eda)](https://www.youtube.com/watch?v=OU9zu_WBAfg)
+
 ## About Hosting QR Code & Barcode Scanner
 
 The service is one container built from the Dockerfile of its repository: Node.js 26 and the
@@ -63,7 +67,9 @@ are read in memory and never stored, and the service makes no outbound request.
 The service has no account or key of its own. Anyone who has its address can use it, so keep the
 address private or put your own access control in front of it.
 
-The service is MIT and the engine is MIT AND Apache-2.0 AND ISC. Every answer names the source code it runs.
+This is service 0.1.10 on the engine 0.15.0. The service is MIT and the engine is MIT AND Apache-2.0 AND ISC. Every
+answer names the source code it runs. Ask a question or report a bug on
+[GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 
 ## Common Use Cases
 
@@ -83,7 +89,7 @@ The service is MIT and the engine is MIT AND Apache-2.0 AND ISC. Every answer na
 
 ### Implementation Details
 
-Download a sample picture of a market table with five codes on its labels and send it, with your
+Download a photograph of a market table with five codes on its labels and send it, with your
 service's address in place of example.com:
 
 ```sh
@@ -102,7 +108,7 @@ ean13 2400612002405
 code128 48120612
 ```
 
-![A market table seen from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
+![A market table photographed from above and the five codes the scanner read in it](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg)
 
 `POST /scan` also takes the image as the field `image` of a multipart form. `mode` chooses `fast`
 (the default), `frame` or `full`. Images up to 8 MiB and 16 megapixels are accepted.
