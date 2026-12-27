@@ -212,7 +212,8 @@ Normative properties:
      such image: the one with the most pixels, then the one with the most of
      these patterns, then the first. The `frame` profile keeps none: the
      next picture of a camera is its second look. The last thing a scan
-     does, after the walks, the score and the envelope, is a second look at
+     does, after the walks, the score and the envelope and before nothing but
+     the look of property 10, is a second look at
      it, when one of its patterns still lies in no QR-family symbol read. A
      pixel is dark there under 95 % of the mean of the square of 21 pixels a
      side around it, or of the part of that square inside the image, and the
@@ -487,6 +488,58 @@ Normative properties:
    is still read last: the geometry, and with it the correction margin and
    the score, would come from the copy instead (measured: another score for
    14 of 126 such pictures, another margin for 30).
+
+10. **A QR Code with one of its three finder patterns out of sight is read
+   from the two others, last of all.** A sticker, a torn corner, a reflection
+   or the edge of the picture hides one, and three are what a grid is found
+   by. A scan that plans S4 (`deep` on: the `full` profile) looks for these
+   codes once everything else is done, the second look of property 6 and the
+   score after it among the rest. It looks at two images at most, each of a
+   pass that left finder patterns in no QR Code read (property 6): the first
+   that a second look could have been at, then the one that it is at. In
+   each, it goes on when two of these patterns or more still lie in no
+   QR-family symbol read. `qr_grid` takes them in the bitmap of the first
+   threshold (property 6), the 8 largest at most, and tries them two by two,
+   the third one at the corner, beside it or below it.
+
+   Nothing waits for this look: it takes the time that is left, does not
+   start past the deadline, and ends there. What it looks at is counted as
+   well, 4,194,304 pixels an image at most, so that it ends on a page of
+   patterns whatever the time left. A scan whose codes hold all the patterns
+   but one pays nothing for it. Its reads are published after all the others,
+   the QR family first as ever, and one of a content that the walk withheld
+   (§ Acceptance) in the place of the read withheld: only a scan whose first
+   detection becomes another one is scored then, or again. They and its time
+   count with the stage of the image in `trace.stages[]`.
+
+   The two patterns give the place of the grid. Its size is what their
+   timing pattern counts when they share a side, and otherwise the size
+   whose two timing patterns stand best where it puts them. The alignment
+   patterns met on the way, the nearest first, correct the place. Nothing is
+   asked of the pattern out of sight. The rest is held to more than in a
+   grid that three patterns place:
+   - at most one in seven of the modules of each timing pattern is of the
+     wrong color;
+   - the format information is the copy that lies away from the pattern out
+     of sight, within three wrong bits, and no other;
+   - from version 7 on, the version information reads, and names the size of
+     the grid;
+   - the correction margin of the read (§ Acceptance, rule 1) is zero or
+     more, and the read holds one byte at least: a regular drawing that
+     repeats a mask is a grid of zeros, which verifies and holds nothing.
+
+   A grid that fails gives no read, no refusal and nothing to S5. The two
+   patterns of one that reads are of no other. The quiet zone is not asked
+   for: a printed code that lost a corner has often lost its margin too.
+
+   No attempt of a walk looks for these codes, nor do the small copy
+   (property 9), the confirmations (§ Acceptance, rule 2) and the probes
+   (property 7): a stress test passes when a reader that needs the three
+   patterns passes it, so a code read this way often scores low.
+
+   The report is that of any read of `qr_grid`: the four `corners` are those
+   of the whole grid, the corner out of sight included, which can lie past
+   the edge of the image.
 
 ## Acceptance
 

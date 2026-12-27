@@ -37,6 +37,32 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   pixels in RGBA (`to_rgba8`) and the orientation the file asks for, which
   nothing applies. `ImageInput::opened` scans it, as often as wanted and from
   several threads, with the report of the bytes. A scan of bytes is as before.
+- **The `full` profile reads a QR Code with one of its three corner patterns
+  covered, torn off or outside the picture.** These squares are what a QR Code
+  is found by, and a sticker or a reflection over one of them lost the code.
+  The scanner now works out the place of the third from the two others. There
+  is no option to set. For a caller:
+  - of 40 codes drawn with a sticker over 15 to 100 % of one square, `full`
+    read 9 and now reads 40. On 964 photographs without a time budget, it reads
+    6 codes more;
+  - the scanner looks for these codes last of all, after the second look in
+    uneven light, in the time its budget has left, so nothing else waits for
+    it. A scan whose budget ends before that says so in
+    `trace.budget_exhausted`. A scan that finds no such code gives the
+    detections and the score it gave;
+  - `fast` and `frame` do not look for them, and give the reports they gave. A
+    `ScanProfile::Custom` does when it sets `deep`;
+  - such a code is held to more than the others: to both its timing patterns,
+    to the copy of its format that the hidden square leaves whole, from version
+    7 on to its version information, and to its error correction (spec/07
+    property 10). 100 pictures and 480 drawings without a readable QR Code gave
+    no text more than before;
+  - `engines` names `qr_grid`. The `corners` are those of the whole code, the
+    hidden one included, which can lie outside the picture;
+  - its score is low, often 0, and its hints can speak of contrast or size:
+    the stress tests ask what a reader that needs the three squares would read.
+    `fix_finder_pattern` comes when more than half of the modules of a square
+    are wrong, which a sticker does not always do.
 
 ### Changed
 

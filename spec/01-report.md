@@ -727,7 +727,7 @@ detection, score, grade or hint reads them.
                                  // property 6) and the reads of a confirmation decode
   }],
   "engine_panics":    number,    // third-party decoder panics caught + isolated
-  "total_ms":         number,    // wall clock of the ladder walk(s) and the second look only
+  "total_ms":         number,    // wall clock of the ladder walk(s) and the looks after them only
   "budget_exhausted": boolean,   // score_contract ≥ 5: true = the budget prevented planned work,
                                  // the report is partial; false = final (02-profiles.md § Budget).
                                  // ABSENT on older reports: unknown, never false

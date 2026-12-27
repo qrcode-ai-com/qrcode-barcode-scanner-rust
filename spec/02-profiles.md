@@ -14,6 +14,7 @@
 | S5 rescue (errors-and-erasures) | ✓ | ✓¹ | ✓¹ |
 | Small copy (≤224px, QR family, last: 07-pipeline.md property 9) | ✓ | ✓ | ✓ |
 | Second look at an image, after everything else (07-pipeline.md property 6) | ✓ | ✓ | — |
+| QR Codes with a finder pattern out of sight, after the second look (07-pipeline.md property 10) | ✓ | — | — |
 | Scoring depth | Full (5 cells/axis) | Reduced (2 cells/axis) | Off (`score: null`) |
 | Alpha placement envelope (01-report § Alpha) | ✓ | — | — |
 
@@ -82,7 +83,8 @@ a large one needs `fast` or `full`.
   read so far only signals an ECI it could not locate — 07-pipeline.md
   property 2), the opposite-background walk, a rescue candidate, a score
   calibration step or stress cell, a knee bisection, an envelope probe, the
-  second look at an image, a region, a reader or a QR Code grid of an
+  second look at an image, the look for a QR Code with a finder pattern out
+  of sight, a region, a reader or a QR Code grid of an
   attempt's image past what is read whatever the time (above).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
@@ -119,7 +121,9 @@ a large one needs `fast` or `full`.
   patterns, of codes or of none, reaches it; beside one
   pattern the 65,536 most even pairs of others are kept and tried, where a
   sheet of 361 codes has 11,254 at most, which bounds the memory of the
-  search as well), the confirmation
+  search as well), the count of the look for a QR Code with a finder pattern
+  out of sight (at most 4,194,304 pixels in each of two images, in a scan
+  that plans S4, 07-pipeline.md property 10), the confirmation
   decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, which read
   167,772,160 pixels between them, each its whole image at least, counted
