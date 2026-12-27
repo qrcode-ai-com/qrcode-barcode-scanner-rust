@@ -452,7 +452,7 @@
       "Adja hozzá a projektjéhez: cargo add qrcode-barcode-scanner (Rust 1.95 vagy újabb), majd a main.rs fájlban: use qrcode_barcode_scanner::{ImageInput, Scanner};",
       "Olvasson be egy fotót: let image = std::fs::read(\"photo.jpg\")?;",
       "Szkennelje be: let report = Scanner::default().scan(ImageInput::encoded(&image))?;",
-      "Menjen végig a report.detections elemein: minden kód a szövegével, a formátumával és a helyével érkezik. Futtatás: cargo run --release."
+      "Menjen végig a report.detections elemein: a kódok a szövegükkel, a formátumukkal és a helyükkel érkeznek. Futtatás: cargo run --release."
     ],
     "result": "Olvassa többek között ezeket: QR Code, Data Matrix, PDF417, EAN-13, UPC-A, Code 128. A report.score azt becsli 0 és 100 között, mennyire jól lesz beolvasható egy QR-kód. A nagyon kicsi, nagyon elmosódott vagy rosszul megvilágított kód olvasatlan maradhat.\nRust-útmutató: https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/sdk/rust\nDokumentáció: https://docs.rs/qrcode-barcode-scanner",
     "privacy": "A dekóder Rust-kód az Ön programjában, és nem indít hálózati kérést. Ingyenes és nyílt forráskódú.",

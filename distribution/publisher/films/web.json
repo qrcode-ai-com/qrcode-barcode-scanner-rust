@@ -438,7 +438,7 @@
     "steps": [
       "Telepítse: npm install @qrcode-ai-com/qrcode-barcode-scanner-wasm",
       "Töltse be a beolvasót az oldalába, majd adja meg neki a kamerát vagy egy képet.",
-      "Az oldala megkapja minden kód szövegét, formátumát és helyét a képen."
+      "Az oldala megkapja az egyes kódok szövegét, formátumát és helyét a képen."
     ],
     "result": "20 formátumot olvas be: QR-kódokat a saját színeivel, rajzba illesztett kódokat, EAN-13-at polccímkéken, PDF417-et beszállókártyákon, Data Matrixot kis alkatrészeken.\nÚtmutató lépésről lépésre: https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/sdk/javascript",
     "privacy": "A beolvasás a böngészőben történik: a képek a látogató eszközén maradnak. Nincs telepítendő alkalmazás, nincs fiók. Ingyenes és nyílt forráskódú.",

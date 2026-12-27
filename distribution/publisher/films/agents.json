@@ -405,16 +405,16 @@
   "hu": {
     "slug": "mcp-szerver-qr-kod-vonalkod",
     "title": "MCP-szerver AI-ügynöknek: QR-kód és vonalkód",
-    "description": "A QR Code & Barcode Scanner ingyenes MCP-szerver, amely megadja az ügynökének minden kód pontos szövegét. Nincs fiók, nincs API-kulcs. Felirattal.",
+    "description": "A QR Code & Barcode Scanner ingyenes MCP-szerver, amely megadja az ügynökének az egyes kódok pontos szövegét. Nincs fiók, nincs API-kulcs. Felirattal.",
     "picture": "Zsineggel átkötött kék csomag, és az Oslóba szóló címkéje egy vonalkóddal.",
     "heading": "Vonalkód és QR-kód beolvasása képekről AI-ügynökkel (ingyenes MCP-szerver)",
-    "intro": "Kérdezze meg AI-ügynökét egy fotóról, és beolvassa a rajta lévő vonalkódokat és QR-kódokat. A QR Code & Barcode Scanner ingyenes MCP-szerver, amely megadja az ügynökének minden kód pontos szövegét.",
+    "intro": "Kérdezze meg AI-ügynökét egy fotóról, és beolvassa a rajta lévő vonalkódokat és QR-kódokat. A QR Code & Barcode Scanner ingyenes MCP-szerver, amely megadja az ügynökének az egyes kódok pontos szövegét.",
     "steps": [
       "Adja hozzá a szervert az ügynökéhez: npx -y @qrcode-ai-com/qrcode-barcode-scanner-mcp (Node.js 22.19 vagy újabb a 22-es ágon, illetve 24 vagy újabb).",
       "Nyissa meg a képeit tartalmazó mappát, és kérje a saját szavaival: „Nevezd át ezeket a fotókat a vonalkódjuk szerint.”",
       "Az ügynök meghívja a scan_file eszközt, és dolgozik az eredménnyel: átnevezi a fájlokat, nyomtatás előtt ellenőrzi a hivatkozást, vagy hozzáadja a készletet egy táblázatból."
     ],
-    "result": "20 formátumot olvas be, a QR-kódoktól és a Data Matrixtól a termékek és csomagok vonalkódjaiig, és minden QR-kódot pontoz. A végén látható italcímkét beolvasta, de a pontszáma 0: a logó egy telefonnak túl sokat takar a kódból.\nÚtmutató lépésről lépésre: https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/mcp\nMCP Registry: https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner\nSkill és bővítmény: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
+    "result": "20 formátumot olvas be, a QR-kódoktól és a Data Matrixtól a termékek és csomagok vonalkódjaiig, és pontozza a QR-kódokat. A végén látható italcímkét beolvasta, de a pontszáma 0: a logó egy telefonnak túl sokat takar a kódból.\nÚtmutató lépésről lépésre: https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/mcp\nMCP Registry: https://registry.modelcontextprotocol.io/?q=qrcode-barcode-scanner\nSkill és bővítmény: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin",
     "privacy": "A beolvasó a saját gépén fut, és csak a megnyitott projektet vagy az Ön által megadott mappákat olvassa. Nincs fiók, nincs API-kulcs. Ingyenes és nyílt forráskódú.",
     "note": "A videóban látható csomagok, plakát, polc és ital a bemutatóhoz készült minták. A kérések és a válaszok valódi futtatásokból származnak, sorok kihagyásával rövidítve. A beszélgetés ablakát mi rajzoltuk. Ez a szerver az MCP-t támogató ügynökökkel működik. Egyikükkel sem áll kapcsolatban, és egyikük sem hagyta jóvá.",
     "lines": [

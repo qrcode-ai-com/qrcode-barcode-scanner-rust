@@ -426,7 +426,7 @@
       "Telepítse: pip install qrcode-barcode-scanner (Python 3.9 vagy újabb).",
       "Importálja: import qrcode_barcode_scanner as qr",
       "Olvasson be egy fotót: report = qr.scan(open(\"photo.jpg\", \"rb\").read())",
-      "Nézze meg a report[\"detections\"] értékét: minden kód a szövegével, a formátumával és a helyével érkezik."
+      "Nézze meg a report[\"detections\"] értékét: a kódok a szövegükkel, a formátumukkal és a helyükkel érkeznek."
     ],
     "result": "QR Code, Data Matrix, PDF417, Aztec, Code 128, UPC-A és más kódokat olvas be. Alapértelmezés szerint egy nehéz fotóra legfeljebb 4 másodpercet szán; a profile=\"fast\" előbb leáll, és elvéthet egy sérült kódot. A report[\"score\"] megbecsüli, mennyire jól olvasható be egy QR-kód, 0 és 100 között.\nPython-útmutató: https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/sdk/python\nDokumentáció: https://qrcode-barcode-scanner.readthedocs.io/en/latest/",
     "privacy": "Nincs telepítendő rendszerkönyvtár, és egyetlen kép sem hagyja el a gépét. Ingyenes és nyílt forráskódú.",

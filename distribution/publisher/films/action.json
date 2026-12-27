@@ -425,7 +425,7 @@
     "steps": [
       "Vegyen fel egy workflow-fájlt a .github/workflows mappába ezzel a sorral: uses: qrcode-ai-com/qrcode-barcode-scanner-action@v1",
       "Adja meg a beolvasandó képeket. A fail-on: no-code beállítással a job leáll, ha egy képen nincs kód; az expected beállítással akkor áll le, ha hiányzik egy várt szöveg.",
-      "Indítson egy pusht. A napló és a job összegzése megadja az egyes fájlokat, a formátumot és minden kód pontos szövegét."
+      "Indítson egy pusht. A napló és a job összegzése megadja az egyes fájlokat, a formátumot és a kódok pontos szövegét."
     ],
     "result": "Használja egy étterem étlapjaihoz, egy bolt EAN-13 címkéihez, egy előadás diáihoz, vagy azokhoz az Aztec és PDF417 kódos kártyákhoz, amelyeket egy alkalmazásnak kell beolvasnia. 20 formátumot olvas.\nÚtmutató lépésről lépésre: https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/integrations/github-actions",
     "privacy": "Nincs token, nincs titok, nincs fiók. A képei a runneren maradnak. Ingyenes és nyílt forráskódú.",
