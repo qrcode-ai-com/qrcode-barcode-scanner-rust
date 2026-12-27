@@ -159,6 +159,8 @@ BY_NAME = ("integrations/agent-plugin/kimi/locales/*.json", "examples/web-vite/t
 # A folder where each language has its own folder.
 BY_FOLDER = ("integrations/joomla/extension/**/language/*/*.ini", "integrations/node-red/nodes/locales/*/*.html",
              "docs/python-site/*/*.md")
+# A JSON file where each key is a language: its object holds the links of that language.
+BY_KEY = ("distribution/publisher/film-words.json", "distribution/publisher/films/*.json")
 # Codes that name a language the site has under another code.
 SAME = {"pt-br": "pt-BR", "zh-Hans": "zh-CN", "zh-Hant": "zh-TW", "nb": "no-NO", "nb-NO": "no-NO", "nn-NO": "no-NO"}
 
@@ -332,6 +334,11 @@ def parts(site, path, text, declared):
         if path.endswith("-translations.json"):
             for code, entry in value.items():
                 yield code, site.serve(entry.get("region") or code), INLINE.sub(" ", "\n".join(strings(entry)))
+            return
+        if matches(path, BY_KEY):
+            for code, entry in value.items():
+                languages = {ENGLISH} if code == "en" else site.serve(code)
+                yield code, languages, INLINE.sub(" ", "\n".join(strings(entry)))
             return
         if isinstance(value, dict) and value and all(REGION.fullmatch(key) for key in value):
             for region, entry in value.items():

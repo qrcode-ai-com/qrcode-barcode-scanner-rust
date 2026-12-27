@@ -106,6 +106,15 @@ class Language(unittest.TestCase):
         swapped = problems(path, json.dumps({"fr": entry(FR), "ja": {**entry(JA), "more": FR["home"]}}))
         self.assertEqual(swapped, [f"language [ja]: {FR['home']} is in fr-FR, the text is for ja-JP"])
 
+    def test_the_languages_of_the_film_pages(self):
+        path = "distribution/publisher/film-words.json"
+        words = {code: {"links": {"read": [["x", address] for address in addresses.values()]}}
+                 for code, addresses in {"en": EN, "fr": FR, "ja": JA}.items()}
+        self.assertEqual(problems(path, json.dumps(words)), [])
+        words["ja"]["links"]["learn"] = [["x", FR["home"]]]
+        self.assertEqual(problems(path, json.dumps(words)),
+                         [f"language [ja]: {FR['home']} is in fr-FR, the text is for ja-JP"])
+
     def test_the_regions_of_a_script(self):
         for path in links.BY_REGION:
             good = f'export const routes = {{\n  "fr-FR": {{\n    "A": "{FR["qr_scanner"]}"\n  }}\n}};\n'
