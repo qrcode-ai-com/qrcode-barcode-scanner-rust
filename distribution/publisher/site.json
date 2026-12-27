@@ -4235,6 +4235,72 @@
         "fr-CA",
         "zh-HK"
       ]
+    },
+    "agents": {
+      "id": "VS0ejJbG1rA",
+      "lang": "en",
+      "published": "2026-12-27T03:55:00Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "@qrcode-ai-com/qrcode-barcode-scanner-mcp": {
+          "url": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-mcp",
+          "lang": "en"
+        }
+      },
+      "times": [0, 7, 10, 13, 16, 17, 20, 21, 23, 25, 27, 29, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "web": {
+      "id": "pNo1yQArn6o",
+      "lang": "en",
+      "published": "2026-12-27T04:02:00Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "@qrcode-ai-com/qrcode-barcode-scanner-wasm": {
+          "url": "https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner-wasm",
+          "lang": "en"
+        }
+      },
+      "times": [0, 1, 2, 7, 8, 11, 14, 16, 18, 19, 21, 24, 26, 29, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "python": {
+      "id": "-jW8lIWXmTo",
+      "lang": "en",
+      "published": "2026-12-27T04:15:00Z",
+      "seconds": 37,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "qrcode-barcode-scanner": {
+          "url": "https://pypi.org/project/qrcode-barcode-scanner/",
+          "lang": "en"
+        }
+      },
+      "times": [0, 7, 8, 9, 11, 13, 15, 19, 21, 23, 25, 30, 32],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
     }
   },
   "not_translated": {
@@ -10200,6 +10266,21 @@
       "from": "distribution/publisher/assets/film-n8n.jpg",
       "size": [720, 405],
       "made": "fdd803bcce5609301aaa1ef0939718f31072807b3fad378e87838eb4c52d77bd"
+    },
+    "assets/film-agents-small.webp": {
+      "from": "distribution/publisher/assets/film-agents.jpg",
+      "size": [720, 405],
+      "made": "f9da7d64a5cf35dc0af7366bb53281c5ed470b750ca131c13e22e7303fdad204"
+    },
+    "assets/film-web-small.webp": {
+      "from": "distribution/publisher/assets/film-web.jpg",
+      "size": [720, 405],
+      "made": "537f325aaea0e04cf6877c297c68f635e02f69a641be14aac186a6709e1ea3f4"
+    },
+    "assets/film-python-small.webp": {
+      "from": "distribution/publisher/assets/film-python.jpg",
+      "size": [720, 405],
+      "made": "7bd7855d12d61ab48b0863867db7ce3fa513def2e08d769e1103509e6d4b92c7"
     }
   },
   "skill": {
