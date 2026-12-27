@@ -1,6 +1,6 @@
 # QR-Code scannen und Barcode lesen
 
-Dieser Node liest jeden QR-Code und jeden Barcode in einem Bild und zeigt, ob das Bild den erwarteten Text enthält. Der Scan läuft auf Ihrem eigenen Rechner. Eine gelesene Adresse öffnet der Node nie.
+Dieser Node liest die QR-Codes und Barcodes in einem Bild und zeigt, ob das Bild den erwarteten Text enthält. Der Scan läuft auf Ihrem eigenen Rechner. Eine gelesene Adresse öffnet der Node nie.
 
 ## Ein Paketetikett prüfen
 

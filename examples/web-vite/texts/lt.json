@@ -24,7 +24,7 @@
     "description": "Nemokamas QR kodo skaitytuvas naršyklėje: nuskaitykite QR kodą arba brūkšninį kodą iš nuotraukos ar ekrano kopijos. Atvirasis kodas, o vaizdas lieka jūsų įrenginyje.",
     "share": "Nuskaitykite QR kodą arba brūkšninį kodą iš nuotraukos ar ekrano kopijos tiesiai naršyklėje. Nemokamai, atvirasis kodas, nieko nereikia įkelti.",
     "image": "Puslapis po nuskaitymo: siuntos etiketė, kurioje QR kodas ir brūkšninis kodas apvesti rėmeliu, ir po kortelę su kiekvieno kodo tekstu",
-    "app": "Atvirojo kodo demonstracija, kuri naršyklėje nuskaito visus vaizde esančius QR kodus ir brūkšninius kodus. Vaizdas lieka įrenginyje.",
+    "app": "Atvirojo kodo demonstracija, kuri naršyklėje nuskaito vaizde esančius QR kodus ir brūkšninius kodus. Vaizdas lieka įrenginyje.",
     "features": [
       "QR kodo nuskaitymas iš vaizdo",
       "Brūkšninio kodo nuskaitymas iš vaizdo",

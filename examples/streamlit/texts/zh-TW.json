@@ -2,7 +2,7 @@
   "tab_title": "圖片 QR Code 與條碼掃描",
   "menu": "語言",
   "title": "QR Code 與條碼掃描器",
-  "intro": "掃描圖片裡的每個 QR Code 和條碼。這個頁面是開放原始碼掃描器的 Python 示範。{pick}",
+  "intro": "掃描圖片裡的 QR Code 和條碼。這個頁面是開放原始碼掃描器的 Python 示範。{pick}",
   "pick": "選一張圖片，看看裡面有什麼。",
   "pick_or_upload": "選一張圖片，看看裡面有什麼，或上傳您自己的圖片。",
   "samples": {
@@ -145,7 +145,7 @@
   "ask_title": "詢問 AI",
   "ask_note": "ChatGPT、Claude、Grok 和 Perplexity 開啟時會帶入與這個應用程式有關的問題。使用 Gemini、Copilot、DeepSeek、Meta AI 和 Qwen 時，請貼上下方文字。可能需要登入。請對照文件確認回答。",
   "ask_open": "以純文字複製問題",
-  "prompt": "我要如何在自己的電腦上執行這個 Streamlit 應用程式，並調整成適合我自己的圖片？這是 QR Code & Barcode Scanner 的 Python 示範，也就是 QR Code AI 的開放原始碼掃描器。已提供的背景資訊（請對照來源確認）：應用程式會讀取圖片裡所有的 QR Code 和條碼，在圖片旁列出每個碼，在引擎測得的位置畫出外框，並顯示完整報告。圖片在應用程式伺服器的記憶體中讀取，不會儲存。請先閱讀下方的公開頁面並註明出處；如果有頁面無法開啟，或有事實無法查證，請直接說明。請給我最短的可執行範例和我應該看到的輸出，接著說明限制和授權。請勿捏造安裝指令、測試數據或比較。請用繁體中文回答。公開來源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-TW.md https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8 https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8",
+  "prompt": "我要如何在自己的電腦上執行這個 Streamlit 應用程式，並調整成適合我自己的圖片？這是 QR Code & Barcode Scanner 的 Python 示範，也就是 QR Code AI 的開放原始碼掃描器。已提供的背景資訊（請對照來源確認）：應用程式會讀取圖片裡的 QR Code 和條碼，在圖片旁列出每個碼，在引擎測得的位置畫出外框，並顯示完整報告。圖片在應用程式伺服器的記憶體中讀取，不會儲存。請先閱讀下方的公開頁面並註明出處；如果有頁面無法開啟，或有事實無法查證，請直接說明。請給我最短的可執行範例和我應該看到的輸出，接著說明限制和授權。請勿捏造安裝指令、測試數據或比較。請用繁體中文回答。公開來源： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-TW.md https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8 https://qrcode-ai.com/zh-TW/%E6%A2%9D%E7%A2%BC%E6%8E%83%E6%8F%8F%E5%99%A8",
   "steps_title": "運作方式",
   "steps": [
     {

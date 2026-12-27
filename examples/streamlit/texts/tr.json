@@ -2,7 +2,7 @@
   "tab_title": "Görselden QR kod ve barkod okuma",
   "menu": "Dil",
   "title": "QR kod ve barkod okuyucu",
-  "intro": "Bu QR kod ve barkod okuyucu, bir görseldeki tüm kodları okur. Sayfa, açık kaynaklı okuyucunun Python demosudur. {pick}",
+  "intro": "Bu QR kod ve barkod okuyucu, bir görseldeki kodları okur. Sayfa, açık kaynaklı okuyucunun Python demosudur. {pick}",
   "pick": "Bir görsel seçin ve içinde ne olduğunu görün.",
   "pick_or_upload": "Bir görsel seçip içinde ne olduğunu görün veya kendi görselinizi yükleyin.",
   "samples": {
@@ -146,7 +146,7 @@
   "ask_title": "Yapay zekâya sorun",
   "ask_note": "ChatGPT, Claude, Grok ve Perplexity bu uygulamayla ilgili bir soruyla açılır. Gemini, Copilot, DeepSeek, Meta AI ve Qwen için aşağıdaki metni yapıştırın. Oturum açmanız istenebilir. Yanıtı belgelerle karşılaştırın.",
   "ask_open": "Soruyu düz metin olarak kopyalayın",
-  "prompt": "Bu Streamlit uygulamasını bilgisayarımda nasıl çalıştırır ve kendi görsellerime nasıl uyarlarım? Uygulama, QR Code AI’ın açık kaynaklı okuyucusu QR Code & Barcode Scanner’ın Python demosu. Verilen bağlam (kaynaklardan doğrulayın): Uygulama, bir görseldeki tüm QR kodları ve barkodları okur, her kodu görselin yanında gösterir, motorun ölçtüğü yerde çerçeveler ve tam raporu verir. Görsel, uygulamanın sunucusunda bellekte okunur ve hiçbir şey saklanmaz. Önce aşağıdaki herkese açık sayfaları okuyun ve kaynak gösterin; bir sayfaya ulaşılamıyorsa veya bir bilgi doğrulanamıyorsa bunu söyleyin. Bana çalışan en kısa örneği ve görmem gereken çıktıyı, ardından sınırları ve lisansı verin. Kurulum komutu, ölçüm sonucu veya karşılaştırma uydurmayın. Türkçe yanıtlayın. Herkese açık kaynaklar: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md https://qrcode-ai.com/tr-TR/qr-kod-okuyucu https://qrcode-ai.com/tr-TR/barkod-okuyucu",
+  "prompt": "Bu Streamlit uygulamasını bilgisayarımda nasıl çalıştırır ve kendi görsellerime nasıl uyarlarım? Uygulama, QR Code AI’ın açık kaynaklı okuyucusu QR Code & Barcode Scanner’ın Python demosu. Verilen bağlam (kaynaklardan doğrulayın): Uygulama, bir görseldeki QR kodları ve barkodları okur, her kodu görselin yanında gösterir, motorun ölçtüğü yerde çerçeveler ve tam raporu verir. Görsel, uygulamanın sunucusunda bellekte okunur ve hiçbir şey saklanmaz. Önce aşağıdaki herkese açık sayfaları okuyun ve kaynak gösterin; bir sayfaya ulaşılamıyorsa veya bir bilgi doğrulanamıyorsa bunu söyleyin. Bana çalışan en kısa örneği ve görmem gereken çıktıyı, ardından sınırları ve lisansı verin. Kurulum komutu, ölçüm sonucu veya karşılaştırma uydurmayın. Türkçe yanıtlayın. Herkese açık kaynaklar: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.tr.md https://qrcode-ai.com/tr-TR/qr-kod-okuyucu https://qrcode-ai.com/tr-TR/barkod-okuyucu",
   "steps_title": "Nasıl çalışır?",
   "steps": [
     {

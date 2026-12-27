@@ -24,7 +24,7 @@
     "description": "Démo open source pour scanner un QR code ou un code-barres depuis une photo ou une capture d’écran, dans votre navigateur. L’image reste sur votre appareil.",
     "share": "Scannez un QR code ou un code-barres depuis une photo ou une capture d’écran, dans votre navigateur. Démo gratuite et open source, sans envoi de l’image.",
     "image": "La page après une lecture : l’étiquette d’un colis dont le QR code et le code-barres sont entourés, et pour chacun une fiche avec le texte qu’il contient",
-    "app": "Démo open source qui lit tous les QR codes et codes-barres d’une image, dans le navigateur. L’image reste sur l’appareil.",
+    "app": "Démo open source qui lit les QR codes et codes-barres d’une image, dans le navigateur. L’image reste sur l’appareil.",
     "features": [
       "Scanner un QR code depuis une image",
       "Lire un code-barres depuis une image",

@@ -2,7 +2,7 @@
   "tab_title": "Lector QR y de códigos de barras: demo en Python",
   "menu": "Idioma",
   "title": "Lector QR y de códigos de barras",
-  "intro": "Este lector QR encuentra todos los códigos QR y códigos de barras de una imagen y te da su texto exacto. Es la demo en Python de nuestro escáner de código abierto. {pick}",
+  "intro": "Este lector QR encuentra los códigos QR y códigos de barras de una imagen y te da su texto exacto. Es la demo en Python de nuestro escáner de código abierto. {pick}",
   "pick": "Elige una imagen y mira qué contienen sus códigos.",
   "pick_or_upload": "Elige una imagen y mira qué contienen sus códigos, o sube una tuya.",
   "samples": {
@@ -146,7 +146,7 @@
   "ask_title": "Preguntar a una IA",
   "ask_note": "ChatGPT, Claude, Grok y Perplexity se abren con una pregunta sobre esta aplicación. En Gemini, Copilot, DeepSeek, Meta AI y Qwen, pega la pregunta de abajo. A veces hay que iniciar sesión. Comprueba la respuesta en la documentación.",
   "ask_open": "Copiar la pregunta como texto",
-  "prompt": "¿Cómo ejecuto esta aplicación de Streamlit en mi ordenador y la adapto a mis propias imágenes? Es la demo en Python de QR Code & Barcode Scanner, el escáner de código abierto de QR Code AI. Contexto, que debes comprobar en las fuentes: la aplicación lee todos los códigos QR y códigos de barras de una imagen, muestra cada código junto a la imagen, lo marca donde el motor lo ha medido y enseña el informe completo. La imagen se lee en la memoria del servidor y la aplicación no guarda nada. Lee primero las páginas públicas de abajo y cítalas; si una página no está disponible o un dato no se puede comprobar, dilo. Dame el ejemplo más corto que funcione y el resultado que debo ver, y después los límites y la licencia. No inventes comandos de instalación, mediciones ni comparaciones. Responde en español. Fuentes públicas: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md https://qrcode-ai.com/es-ES/lector-qr https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras",
+  "prompt": "¿Cómo ejecuto esta aplicación de Streamlit en mi ordenador y la adapto a mis propias imágenes? Es la demo en Python de QR Code & Barcode Scanner, el escáner de código abierto de QR Code AI. Contexto, que debes comprobar en las fuentes: la aplicación lee los códigos QR y códigos de barras de una imagen, muestra cada código junto a la imagen, lo marca donde el motor lo ha medido y enseña el informe completo. La imagen se lee en la memoria del servidor y la aplicación no guarda nada. Lee primero las páginas públicas de abajo y cítalas; si una página no está disponible o un dato no se puede comprobar, dilo. Dame el ejemplo más corto que funcione y el resultado que debo ver, y después los límites y la licencia. No inventes comandos de instalación, mediciones ni comparaciones. Responde en español. Fuentes públicas: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md https://qrcode-ai.com/es-ES/lector-qr https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras",
   "steps_title": "Cómo funciona",
   "steps": [
     {
@@ -184,7 +184,7 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Una misma imagen puede mezclar estos formatos: todos sus códigos vuelven en un solo informe. Los límites conocidos están en la sección [formatos compatibles](supported) de la documentación.",
+  "formats_text": "Una misma imagen puede mezclar estos formatos: sus códigos vuelven en un solo informe. Los límites conocidos están en la sección [formatos compatibles](supported) de la documentación.",
   "runtimes_title": "El mismo motor en otros lenguajes",
   "runtimes_text": "Los paquetes de Rust, Node.js, navegador y Python contienen el motor. Los de Go y PHP no tienen decodificador: ejecutan `qrscan` y te devuelven su informe. La [presentación del escáner en español](repository) explica todas las instalaciones.",
   "thousands": ""

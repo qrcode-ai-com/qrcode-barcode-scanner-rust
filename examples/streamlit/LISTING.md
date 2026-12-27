@@ -33,7 +33,7 @@ only; the sync under "Later" brings the nine colourful ones and the languages.
 Title of the app, if a form asks: `QR code and barcode scanner`. Description:
 
 ```text
-Read every QR code and barcode in an image with the open-source QR Code & Barcode Scanner. Pick a picture, such as a parcel, a drink can or a boarding pass: each code is listed with its format and exact text, and marked on the image. Copy the Python code, or download the full JSON report.
+Read the QR codes and barcodes in an image with the open-source QR Code & Barcode Scanner. Pick a picture, such as a parcel, a drink can or a boarding pass: each code is listed with its format and exact text, and marked on the image. Copy the Python code, or download the full JSON report.
 ```
 
 Picture: [`media/app-sample-scan-light.webp`](media/app-sample-scan-light.webp), and the same in dark.

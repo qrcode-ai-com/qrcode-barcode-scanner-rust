@@ -251,6 +251,12 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 - **The PHP README says what a scan started by cron needs**: the full path of `qrscan`,
   and that of `php` in the official Docker image. The `PATH` of cron often leaves
   `/usr/local/bin` out.
+- **The pages no longer promise to read every code of a picture.** No reader can
+  promise that. The READMEs, the package and store pages and their translations now
+  speak of the QR codes and barcodes of a picture. The help of `qrscan` says the same.
+- **The Dify pages say which address a self-hosted Dify needs.** Without `FILES_URL`,
+  the plugin gets a picture without an address and answers `Request URL is missing an
+  'http://' or 'https://' protocol`.
 
 ## 0.15.0 — 2026-12-26
 

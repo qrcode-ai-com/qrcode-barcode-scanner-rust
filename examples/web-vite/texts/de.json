@@ -24,7 +24,7 @@
     "description": "QR-Code scannen, direkt aus einem Foto oder Screenshot: Diese Open-Source-Demo liest auch Barcodes und läuft im Browser. Dein Bild wird nicht hochgeladen.",
     "share": "Scanne QR-Codes und Barcodes aus einem Foto oder Screenshot, direkt im Browser. Kostenlose Open-Source-Demo ohne Upload.",
     "image": "Die Seite nach einem Scan: ein Paketetikett, dessen QR-Code und Barcode umrahmt sind, und für jeden Code eine Karte mit seinem Inhalt",
-    "app": "Open-Source-Demo, die alle QR-Codes und Barcodes in einem Bild liest, direkt im Browser. Das Bild bleibt auf dem Gerät.",
+    "app": "Open-Source-Demo, die QR-Codes und Barcodes in einem Bild liest, direkt im Browser. Das Bild bleibt auf dem Gerät.",
     "features": [
       "QR-Code aus einem Bild scannen",
       "Barcode aus einem Bild lesen",

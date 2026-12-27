@@ -1,6 +1,6 @@
 # Barkod okuyucu ve QR kod okuyucu
 
-Bu düğüm bir görüntüdeki bütün QR kodlarını ve barkodları okur, görüntüde beklediğiniz metnin olup olmadığını söyler. Okuma kendi bilgisayarınızda yapılır. Düğüm, okuduğu bir adresi asla açmaz.
+Bu düğüm bir görüntüdeki QR kodlarını ve barkodları okur, görüntüde beklediğiniz metnin olup olmadığını söyler. Okuma kendi bilgisayarınızda yapılır. Düğüm, okuduğu bir adresi asla açmaz.
 
 ## Bir koli etiketini kontrol edin
 

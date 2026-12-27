@@ -2,7 +2,7 @@
   "tab_title": "Lettore QR code e codici a barre: demo in Python",
   "menu": "Lingua",
   "title": "Lettore QR code e codici a barre",
-  "intro": "Questo lettore QR code trova tutti i QR code e i codici a barre di un’immagine e ti dà il loro testo esatto. È la demo in Python del nostro scanner open source. {pick}",
+  "intro": "Questo lettore QR code trova i QR code e i codici a barre di un’immagine e ti dà il loro testo esatto. È la demo in Python del nostro scanner open source. {pick}",
   "pick": "Scegli un’immagine e guarda che cosa contengono i suoi codici.",
   "pick_or_upload": "Scegli un’immagine e guarda che cosa contengono i suoi codici, oppure caricane una tua.",
   "samples": {
@@ -146,7 +146,7 @@
   "ask_title": "Chiedi a un’IA",
   "ask_note": "ChatGPT, Claude, Grok e Perplexity si aprono con una domanda su questa app. In Gemini, Copilot, DeepSeek, Meta AI e Qwen incolla la domanda qui sotto. A volte serve accedere. Verifica la risposta nella documentazione.",
   "ask_open": "Copia la domanda come testo",
-  "prompt": "Come avvio questa app Streamlit sul mio computer e la adatto alle mie immagini? È la demo in Python di QR Code & Barcode Scanner, lo scanner open source di QR Code AI. Contesto, da verificare nelle fonti: l’app legge tutti i QR code e i codici a barre di un’immagine, mostra ogni codice accanto all’immagine, lo evidenzia nel punto in cui il motore lo ha misurato e presenta il rapporto completo. L’immagine viene letta nella memoria del server e l’app non salva nulla. Leggi prima le pagine pubbliche qui sotto e citale; se una pagina non è disponibile o un fatto non si può verificare, dillo. Dammi l’esempio più breve che funziona e il risultato che devo vedere, poi i limiti e la licenza. Non inventare comandi di installazione, misure o confronti. Rispondi in italiano. Fonti pubbliche: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md https://qrcode-ai.com/it-IT/lettore-qr-code https://qrcode-ai.com/it-IT/lettore-codice-barre",
+  "prompt": "Come avvio questa app Streamlit sul mio computer e la adatto alle mie immagini? È la demo in Python di QR Code & Barcode Scanner, lo scanner open source di QR Code AI. Contesto, da verificare nelle fonti: l’app legge i QR code e i codici a barre di un’immagine, mostra ogni codice accanto all’immagine, lo evidenzia nel punto in cui il motore lo ha misurato e presenta il rapporto completo. L’immagine viene letta nella memoria del server e l’app non salva nulla. Leggi prima le pagine pubbliche qui sotto e citale; se una pagina non è disponibile o un fatto non si può verificare, dillo. Dammi l’esempio più breve che funziona e il risultato che devo vedere, poi i limiti e la licenza. Non inventare comandi di installazione, misure o confronti. Rispondi in italiano. Fonti pubbliche: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md https://qrcode-ai.com/it-IT/lettore-qr-code https://qrcode-ai.com/it-IT/lettore-codice-barre",
   "steps_title": "Come funziona",
   "steps": [
     {
@@ -184,7 +184,7 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Una stessa immagine può mescolare questi formati: tutti i codici tornano in un solo rapporto. I limiti noti sono nella sezione [formati riconosciuti](supported) della documentazione.",
+  "formats_text": "Una stessa immagine può mescolare questi formati: i codici tornano in un solo rapporto. I limiti noti sono nella sezione [formati riconosciuti](supported) della documentazione.",
   "runtimes_title": "Lo stesso motore in altri linguaggi",
   "runtimes_text": "I pacchetti per Rust, Node.js, browser e Python contengono il motore. Quelli per Go e PHP non hanno un decodificatore: avviano `qrscan` e ti restituiscono il suo rapporto. La [presentazione dello scanner in italiano](repository) spiega tutte le installazioni.",
   "thousands": ""

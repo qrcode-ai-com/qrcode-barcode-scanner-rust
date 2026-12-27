@@ -156,7 +156,7 @@ def scan_codes(
                                "tooltip": "Stop after this many milliseconds. 0 means no budget."}] = 0,
     viewer: "napari.viewer.Viewer" = None,  # noqa: F821 - napari passes its viewer, the form hides it
 ) -> None:
-    """Read every QR code and barcode in the image layer and outline them in a "<layer> codes" layer.
+    """Read the QR codes and barcodes in the image layer and outline them in a "<layer> codes" layer.
 
     A new scan replaces the codes layer of the same image. With no code found, it is removed.
     A layer the scanner does not take is a warning in napari, and no layer changes.

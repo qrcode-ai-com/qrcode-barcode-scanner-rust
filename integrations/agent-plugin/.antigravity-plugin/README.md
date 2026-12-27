@@ -1,7 +1,7 @@
 # QR Code & Barcode Scanner
 
 Ask Antigravity what a QR code or a barcode says, and get the exact text instead of a guess. This
-plugin reads every code of a picture in your project: a photo, a screenshot, a label, an invoice or
+plugin reads the codes of a picture in your project: a photo, a screenshot, a label, an invoice or
 a ticket. It is a [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) and a
 [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner) that run on your computer, without an
 account or an API key. No picture is uploaded to us.
@@ -20,7 +20,7 @@ Nothing to configure and no key to paste. The first start downloads the scanner 
 
 ## Three things to ask
 
-**Read every code of a picture.** Save
+**Read the codes of a picture.** Save
 [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg),
 the picture above, in your project and ask:
 

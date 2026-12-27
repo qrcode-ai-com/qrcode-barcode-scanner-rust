@@ -51,7 +51,7 @@ out of the template: a value above the limit stops the service at start.
 
 QR Code & Barcode Scanner is an open-source engine that reads QR codes and barcodes in images. This
 template runs it as a small HTTP service in your own Railway project: send an image to `POST /scan`
-and get back a JSON report of every code it holds, with its format and exact text.
+and get back a JSON report of its codes, each with its format and exact text.
 
 This film shows the service at work in 37 seconds, with captions in 40 languages:
 

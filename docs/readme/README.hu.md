@@ -20,7 +20,7 @@
 
 # QR-kód-olvasó és vonalkódolvasó, nyílt forráskóddal
 
-Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számítógépén vagy a saját programjában fut. Adjon neki egy fényképet, egy képernyőképet vagy egy kameraképet, és megkapja a rajta lévő összes QR-kód és vonalkód szövegét, formátumát és helyét. Használhatja a `qrscan` paranccsal, vagy programkönyvtárként a következőkhöz: JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin és Flutter. A beolvasás a saját eszközén történik, a képeit nem küldi el sehová.
+Ez a nyílt forráskódú QR-kód-olvasó és vonalkódolvasó a saját számítógépén vagy a saját programjában fut. Adjon neki egy fényképet, egy képernyőképet vagy egy kameraképet, és megkapja a rajta lévő QR-kódok és vonalkódok szövegét, formátumát és helyét. Használhatja a `qrscan` paranccsal, vagy programkönyvtárként a következőkhöz: JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin és Flutter. A beolvasás a saját eszközén történik, a képeit nem küldi el sehová.
 
 [![Verzió](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=Verzi%C3%B3&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT-licenc](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=Licenc)](../../LICENSING.md)
 

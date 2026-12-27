@@ -1,4 +1,4 @@
-"""The Replicate model of the QR Code & Barcode Scanner: read every QR code and barcode in an image.
+"""The Replicate model of the QR Code & Barcode Scanner: read the QR codes and barcodes in an image.
 
 Cog builds this folder into a container image (cog.yaml) and serves `Runner.run` as one
 prediction: an image file in, the engine's scan report out, unchanged. The engine is the published
@@ -44,7 +44,7 @@ class Runner(BaseRunner):
     # each keyword must be one literal, a description one string on one line, choices a list.
     def run(
         self,
-        image: Path = Input(description="The image to read: PNG, JPEG, WebP or GIF, at most 8 MiB and 4096 pixels per side. Every QR code and barcode in it is decoded."),
+        image: Path = Input(description="The image to read: PNG, JPEG, WebP or GIF, at most 8 MiB and 4096 pixels per side. The QR codes and barcodes in it are decoded."),
         profile: str = Input(default="fast", choices=["fast", "frame", "full"], description="fast suits uploads and gives a reduced quality score. frame only decodes, as for camera frames, and gives no score. full searches deepest and gives the full score; artistic QR codes from a generator need it."),
         budget_ms: int = Input(default=0, ge=0, le=60000, description="A time limit in milliseconds. 0 sets no limit: the scan runs to its end. When a limit cuts a scan, trace.budget_exhausted is true and the report may miss codes."),
     ) -> dict:

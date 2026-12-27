@@ -147,7 +147,7 @@ browser package uses one portable WASM. See the
   <img className="hidden dark:block" src="/assets/brand/examples-replay-dark.webp" width="1280" height="660" alt="Two pictures in turn, a market table with five codes and a concert poster with one. The scanner outlines each code and lists its format and its text" loading="lazy" />
 </Frame>
 
-One scan returns every code of the picture, whatever its format. `detections[0]` in the examples above is
+One scan returns the codes of the picture, whatever their formats. `detections[0]` in the examples above is
 only the first one: loop over `detections` when a picture can hold several. No picture at hand? Make a
 [Wi-Fi QR code](https://qrcode-ai.com/en-US/qr-code-generator/wifi) for your network: its `payload` holds the name and the
 password as separate fields, which plain text does not show.

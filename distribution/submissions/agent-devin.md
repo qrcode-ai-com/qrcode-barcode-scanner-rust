@@ -52,7 +52,7 @@ Three changes on a branch from `main` of the owner's fork.
    {
      "name": "qrcode-barcode-scanner",
      "displayName": "QR Code & Barcode Scanner",
-     "description": "Read every QR code and barcode in the images of your project and get the exact text of each one, offline and without an account",
+     "description": "Read the QR codes and barcodes in the images of your project and get the exact text of each one, offline and without an account",
      "shortDescription": "Read QR codes and barcodes in images",
      "setup": {
        "notice": "Needs Node.js 22.19 or later on the 22 line, or Node.js 24 or later, where Devin runs. The first scan downloads the scanner from npm; later scans work offline."

@@ -24,7 +24,7 @@
     "description": "Demo open source di un lettore QR code e codici a barre: legge una foto o uno screenshot nel tuo browser. L’immagine resta sul tuo dispositivo.",
     "share": "Leggi QR code e codici a barre da una foto o da uno screenshot, nel tuo browser. Demo gratuita e open source, senza caricare l’immagine online.",
     "image": "La pagina dopo una lettura: l’etichetta di un pacco con il QR code e il codice a barre evidenziati, e per ognuno una scheda con il suo contenuto",
-    "app": "Demo open source che legge tutti i QR code e i codici a barre di un’immagine, nel browser. L’immagine resta sul dispositivo.",
+    "app": "Demo open source che legge i QR code e i codici a barre di un’immagine, nel browser. L’immagine resta sul dispositivo.",
     "features": [
       "Leggere un QR code da un’immagine",
       "Leggere un codice a barre da un’immagine",

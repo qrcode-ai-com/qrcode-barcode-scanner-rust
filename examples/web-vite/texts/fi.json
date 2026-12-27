@@ -24,7 +24,7 @@
     "description": "Ilmainen viivakoodinlukija selaimessa: lue viivakoodi tai QR-koodi valokuvasta tai kuvakaappauksesta. Avointa lähdekoodia, ja kuva pysyy omalla laitteellasi.",
     "share": "Lue viivakoodi tai QR-koodi valokuvasta tai kuvakaappauksesta suoraan selaimessa. Ilmainen, avointa lähdekoodia, eikä kuvaa lähetetä palvelimelle.",
     "image": "Sivu lukemisen jälkeen: paketin osoitelapussa on kehys QR-koodin ja viivakoodin ympärillä, ja kummankin koodin teksti näkyy omalla kortillaan",
-    "app": "Avoimen lähdekoodin demo, joka lukee selaimessa kuvan kaikki viivakoodit ja QR-koodit. Kuva pysyy laitteella.",
+    "app": "Avoimen lähdekoodin demo, joka lukee selaimessa kuvan viivakoodit ja QR-koodit. Kuva pysyy laitteella.",
     "features": [
       "Viivakoodin lukeminen kuvasta",
       "QR-koodin lukeminen kuvasta",

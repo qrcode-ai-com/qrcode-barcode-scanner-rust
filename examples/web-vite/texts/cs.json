@@ -24,7 +24,7 @@
     "description": "Bezplatná čtečka QR kódů v prohlížeči: načtěte QR kód nebo čárový kód z fotky či snímku obrazovky. Zdrojový kód je otevřený a obrázek zůstává na vašem zařízení.",
     "share": "Načtěte QR kód nebo čárový kód z fotky či snímku obrazovky přímo v prohlížeči. Zdarma, s otevřeným kódem a bez nahrávání na server.",
     "image": "Stránka po skenování: štítek balíku, na kterém jsou QR kód a čárový kód v rámečku, a karta s textem každého kódu",
-    "app": "Ukázka s otevřeným kódem, která v prohlížeči přečte všechny QR kódy a čárové kódy na obrázku. Obrázek zůstává na zařízení.",
+    "app": "Ukázka s otevřeným kódem, která v prohlížeči přečte QR kódy a čárové kódy na obrázku. Obrázek zůstává na zařízení.",
     "features": [
       "Čtení QR kódu z obrázku",
       "Čtení čárového kódu z obrázku",

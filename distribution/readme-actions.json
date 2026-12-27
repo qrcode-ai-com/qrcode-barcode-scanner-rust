@@ -85,7 +85,7 @@
       ]
     },
     "crates/qrcode-ai-scanner-cli/README.md": {
-      "ask": "How do I read every QR code and barcode in a folder of images from the command line and get JSON?",
+      "ask": "How do I read the QR codes and barcodes in a folder of images from the command line and get JSON?",
       "pages": [
         "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/cli.mdx",
         "https://crates.io/crates/qrcode-barcode-scanner-cli"

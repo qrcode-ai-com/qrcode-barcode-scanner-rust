@@ -148,8 +148,8 @@ How do I read QR codes and barcodes from a Go program, and why does the package 
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats. Download the picture under the name the program reads, and
-run it again:
+One call reads the QR codes and barcodes of a picture, whatever their formats. Download the picture under the name
+the program reads, and run it again:
 
 ```sh
 curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg

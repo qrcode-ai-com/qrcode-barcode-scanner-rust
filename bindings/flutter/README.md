@@ -95,7 +95,7 @@ How do I scan QR codes and barcodes from an image in a Flutter app, and what mus
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats. The
+One call reads the QR codes and barcodes of a picture, whatever their formats. The
 [example app](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/bindings/flutter/example) opens on this
 [market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) and outlines each code:
 

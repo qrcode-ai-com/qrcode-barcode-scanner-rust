@@ -24,7 +24,7 @@
     "description": "Bezplatná čítačka čiarových kódov v prehliadači: načítajte čiarový kód alebo QR kód z fotky či snímky obrazovky. Zdrojový kód je otvorený a obrázok zostáva vo vašom zariadení.",
     "share": "Načítajte čiarový kód alebo QR kód z fotky či snímky obrazovky priamo v prehliadači. Zadarmo, s otvoreným kódom a bez nahrávania na server.",
     "image": "Stránka po skenovaní: štítok balíka, na ktorom sú QR kód a čiarový kód v rámčeku, a karta s textom každého kódu",
-    "app": "Ukážka s otvoreným kódom, ktorá v prehliadači prečíta všetky čiarové kódy a QR kódy na obrázku. Obrázok zostáva v zariadení.",
+    "app": "Ukážka s otvoreným kódom, ktorá v prehliadači prečíta čiarové kódy a QR kódy na obrázku. Obrázok zostáva v zariadení.",
     "features": [
       "Čítanie čiarového kódu z obrázka",
       "Čítanie QR kódu z obrázka",

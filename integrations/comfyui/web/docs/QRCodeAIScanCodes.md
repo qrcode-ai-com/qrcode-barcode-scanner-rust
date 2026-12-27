@@ -1,6 +1,6 @@
 # Scan QR Codes and Barcodes
 
-Reads every QR code and barcode of an image, and says whether it holds the text you expect. The scan runs on your own machine. The node never opens a decoded address.
+Reads the QR codes and barcodes of an image, and says whether it holds the text you expect. The scan runs on your own machine. The node never opens a decoded address.
 
 ## Check a product label
 

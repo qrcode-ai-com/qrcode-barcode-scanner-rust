@@ -2,7 +2,7 @@
   "tab_title": "QR code and barcode scanner: read an image",
   "menu": "Language",
   "title": "Scan a QR code or barcode",
-  "intro": "Read every QR code and barcode in an image. This page is the Python demo of the open-source scanner. {pick}",
+  "intro": "Read the QR codes and barcodes in an image. This page is the Python demo of the open-source scanner. {pick}",
   "pick": "Pick a picture and see what it holds.",
   "pick_or_upload": "Pick a picture and see what it holds, or upload your own.",
   "samples": {
@@ -146,7 +146,7 @@
   "ask_title": "Ask AI",
   "ask_note": "ChatGPT, Claude, Grok and Perplexity open with a question about this app. For Gemini, Copilot, DeepSeek, Meta AI and Qwen, paste the prompt below. Sign-in may be required. Check the answer against the documentation.",
   "ask_open": "Copy the plain-text prompt",
-  "prompt": "How do I run this Streamlit scanner app on my machine and change it for my own images? This is about Scan images in a Streamlit app, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): A small Streamlit app that reads every QR code and barcode in an image. Take the sample or upload a picture, and the app lists each code beside the image, outlines it where the engine measured it, and shows the full report. The image is read on the server that runs the app, in memory, and the app stores nothing. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python https://qrcode-ai.com/en-US/barcode-scanner/sdk/python https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator",
+  "prompt": "How do I run this Streamlit scanner app on my machine and change it for my own images? This is about Scan images in a Streamlit app, part of the open-source QR Code & Barcode Scanner by QR Code AI. Provided README context (verify against the sources): A small Streamlit app that reads the QR codes and barcodes in an image. Take the sample or upload a picture, and the app lists each code beside the image, outlines it where the engine measured it, and shows the full report. The image is read on the server that runs the app, in memory, and the app stores nothing. Read the public pages below first and cite them; if a page is unavailable or a fact cannot be checked, say so. Give me the shortest example that works and the output I should see, then the limits and the license. Do not invent installation commands, benchmark results or comparisons. Answer in my language. Public sources: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://qrcode-ai.com/en-US/qr-code-scanner https://qrcode-ai.com/en-US/barcode-scanner https://qrcode-ai.com/en-US/qr-code-scanner/sdk/python https://qrcode-ai.com/en-US/barcode-scanner/sdk/python https://qrcode-ai.com/en-US/qr-code-generator https://qrcode-ai.com/en-US/barcode-generator",
   "steps_title": "How it works",
   "steps": [
     {

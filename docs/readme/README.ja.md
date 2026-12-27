@@ -20,7 +20,7 @@
 
 # QRコード読み取り・バーコードリーダー（オープンソース）
 
-QRコード読み取りを、お使いのパソコンや自作のプログラムですぐに使えるようにするオープンソースのソフトウェアです。写真、スクリーンショット、カメラの映像を渡すと、写っているすべてのQRコードとバーコードについて、文字列、種類、位置を返します。`qrscan`コマンドのほか、JavaScript、Python、Rust、.NET、Go、PHP、Swift、Kotlin、Flutter用のライブラリがあります。読み取りはお使いの端末の中で行われ、画像が外部に送信されることはありません。
+QRコード読み取りを、お使いのパソコンや自作のプログラムですぐに使えるようにするオープンソースのソフトウェアです。写真、スクリーンショット、カメラの映像を渡すと、写っているQRコードとバーコードについて、文字列、種類、位置を返します。`qrscan`コマンドのほか、JavaScript、Python、Rust、.NET、Go、PHP、Swift、Kotlin、Flutter用のライブラリがあります。読み取りはお使いの端末の中で行われ、画像が外部に送信されることはありません。
 
 [![バージョン](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MITライセンス](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%E3%83%A9%E3%82%A4%E3%82%BB%E3%83%B3%E3%82%B9)](../../LICENSING.md)
 

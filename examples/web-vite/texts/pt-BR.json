@@ -24,7 +24,7 @@
     "description": "Demo de código aberto para ler QR Code ou código de barras de uma foto ou captura de tela, direto no navegador. A imagem não sai do seu aparelho.",
     "share": "Leia QR Code e código de barras de uma foto ou captura de tela, direto no navegador. Demo grátis e de código aberto, sem enviar a imagem.",
     "image": "A página depois de uma leitura: a etiqueta de uma encomenda com o QR Code e o código de barras contornados, e um cartão com o conteúdo de cada um",
-    "app": "Demo de código aberto que lê todos os QR Codes e códigos de barras de uma imagem, no navegador. A imagem fica no aparelho.",
+    "app": "Demo de código aberto que lê os QR Codes e códigos de barras de uma imagem, no navegador. A imagem fica no aparelho.",
     "features": [
       "Ler QR Code de uma imagem",
       "Ler código de barras de uma imagem",

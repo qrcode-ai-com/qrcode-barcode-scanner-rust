@@ -1,4 +1,4 @@
-//! Read every QR code and barcode of the image files named on the command line.
+//! Read the QR codes and barcodes of the image files named on the command line.
 //!
 //! ```sh
 //! cargo run --release --example read_codes -- docs/assets/scenes/market.jpg

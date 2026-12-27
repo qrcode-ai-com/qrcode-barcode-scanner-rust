@@ -1371,7 +1371,7 @@ def main(args):
 sys.exit(main(sys.argv[1:]))
 '''
 # clap wraps help text anywhere; these lines wrap inside both phrases the help case looks for
-STUB_HELP = ("Read every QR code and barcode in an image, and score how well a QR code scans\n\n"
+STUB_HELP = ("Read the QR codes and barcodes in an image, and score how well a QR code scans\n\n"
              "Usage: qrscan [OPTIONS] [IMAGE]\n\n"
              "Options:\n      --budget-ms <BUDGET_MS>  With --score-only, a decoded code the budget left unjudged exits\n"
              "                               3 (spec/02, spec/03)\n"

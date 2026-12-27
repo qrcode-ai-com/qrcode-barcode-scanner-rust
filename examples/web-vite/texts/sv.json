@@ -24,7 +24,7 @@
     "description": "Skanna en QR-kod eller streckkod från ett foto eller en skärmbild, direkt i webbläsaren. Gratis demo med öppen källkod. Bilden stannar på din enhet.",
     "share": "Skanna en QR-kod eller streckkod från ett foto eller en skärmbild, direkt i webbläsaren. Gratis, öppen källkod och ingen uppladdning.",
     "image": "Sidan efter en skanning: en paketetikett med en ram runt QR-koden och en runt streckkoden, och ett kort med texten i varje kod",
-    "app": "Demo med öppen källkod som läser alla QR-koder och streckkoder i en bild, i webbläsaren. Bilden stannar på enheten.",
+    "app": "Demo med öppen källkod som läser QR-koderna och streckkoderna i en bild, i webbläsaren. Bilden stannar på enheten.",
     "features": [
       "Skanna QR-kod från en bild",
       "Skanna streckkod från en bild",

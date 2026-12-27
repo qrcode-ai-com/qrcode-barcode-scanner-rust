@@ -24,7 +24,7 @@
     "description": "Brezplačno skeniranje QR kode in črtne kode s fotografije ali posnetka zaslona, kar v brskalniku. Odprta koda, slika pa ostane na vaši napravi.",
     "share": "Skeniranje QR kode ali črtne kode s fotografije ali posnetka zaslona, kar v brskalniku. Brezplačno, z odprto kodo in brez nalaganja na strežnik.",
     "image": "Stran po skeniranju: nalepka paketa, na kateri sta koda QR in črtna koda obrobljeni, ter kartica z besedilom vsake kode",
-    "app": "Odprtokodna predstavitev, ki v brskalniku prebere vse kode QR in črtne kode na sliki. Slika ostane na napravi.",
+    "app": "Odprtokodna predstavitev, ki v brskalniku prebere kode QR in črtne kode na sliki. Slika ostane na napravi.",
     "features": [
       "Skeniranje kode QR s slike",
       "Skeniranje črtne kode s slike",

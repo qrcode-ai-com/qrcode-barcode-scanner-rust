@@ -24,7 +24,7 @@
     "description": "Gratis strekkodeleser i nettleseren: skann en strekkode eller QR-kode fra et foto eller et skjermbilde. Åpen kildekode, og bildet blir værende på enheten din.",
     "share": "Skann en strekkode eller QR-kode fra et foto eller skjermbilde, rett i nettleseren. Gratis, med åpen kildekode og uten opplasting.",
     "image": "Siden etter en skanning: en pakkeetikett med ramme rundt QR-koden og strekkoden, og et kort med teksten fra hver kode",
-    "app": "Demo med åpen kildekode som leser alle strekkoder og QR-koder i et bilde i nettleseren. Bildet blir værende på enheten.",
+    "app": "Demo med åpen kildekode som leser strekkodene og QR-kodene i et bilde i nettleseren. Bildet blir værende på enheten.",
     "features": [
       "Skanne strekkode fra et bilde",
       "Skanne QR-kode fra et bilde",

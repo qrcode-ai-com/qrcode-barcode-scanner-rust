@@ -24,7 +24,7 @@
     "description": "Scanare cod QR și cod de bare dintr-o fotografie sau o captură de ecran, gratuit, în browser. Sursă deschisă, iar imaginea rămâne pe dispozitivul tău.",
     "share": "Scanează un cod QR sau un cod de bare dintr-o fotografie ori o captură de ecran, direct în browser. Gratuit, cu sursă deschisă și fără încărcare pe server.",
     "image": "Pagina după o scanare: eticheta unui colet cu codul QR și codul de bare încadrate și câte un card cu textul fiecărui cod",
-    "app": "O demonstrație cu sursă deschisă care citește în browser toate codurile QR și codurile de bare dintr-o imagine. Imaginea rămâne pe dispozitiv.",
+    "app": "O demonstrație cu sursă deschisă care citește în browser codurile QR și codurile de bare dintr-o imagine. Imaginea rămâne pe dispozitiv.",
     "features": [
       "Scanare cod QR dintr-o imagine",
       "Scanare cod de bare dintr-o imagine",

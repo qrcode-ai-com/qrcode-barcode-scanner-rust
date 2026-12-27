@@ -24,7 +24,7 @@
     "description": "Quét mã QR và mã vạch từ ảnh hoặc ảnh chụp màn hình ngay trong trình duyệt. Bản demo miễn phí, mã nguồn mở. Ảnh vẫn nằm trên thiết bị của bạn.",
     "share": "Quét mã QR và mã vạch từ ảnh hoặc ảnh chụp màn hình ngay trong trình duyệt. Miễn phí, mã nguồn mở, không cần tải ảnh lên.",
     "image": "Trang web sau khi quét: nhãn gói hàng có mã QR và mã vạch được khoanh lại, kèm một thẻ cho nội dung của từng mã",
-    "app": "Bản demo mã nguồn mở đọc mọi mã QR và mã vạch trong một ảnh, ngay trong trình duyệt. Ảnh vẫn nằm trên thiết bị.",
+    "app": "Bản demo mã nguồn mở đọc các mã QR và mã vạch trong một ảnh, ngay trong trình duyệt. Ảnh vẫn nằm trên thiết bị.",
     "features": [
       "Quét mã QR từ ảnh",
       "Quét mã vạch từ ảnh",

@@ -52,10 +52,10 @@ The first picture on this page shows a parcel label with a QR code and a Code 12
 WHAT IT IS FOR
 - See where the QR code of an e-mail, a poster or a website leads before you open it.
 - Copy the EAN of a product, a stock number or a tracking number from a photo.
-- Read every code on a sheet of labels at once.
+- Read the codes on a sheet of labels at once.
 
 WHAT YOU GET
-- Every code in the image, each outlined on the picture and listed with its format.
+- The codes in the image, each outlined on the picture and listed with its format.
 - The site of a link in bold, before you open it. A link is never opened for you.
 - A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
 - 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
@@ -170,11 +170,11 @@ The first picture on this page shows a parcel label with a QR code and a Code 12
 
 - See where the QR code of an e-mail, a poster or a website leads before you open it.
 - Copy the EAN of a product, a stock number or a tracking number from a photo.
-- Read every code on a sheet of labels at once.
+- Read the codes on a sheet of labels at once.
 
 **What you get**
 
-- Every code in the image, each outlined on the picture and listed with its format.
+- The codes in the image, each outlined on the picture and listed with its format.
 - The site of a link in bold, before you open it. A link is never opened for you.
 - A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
 - 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
