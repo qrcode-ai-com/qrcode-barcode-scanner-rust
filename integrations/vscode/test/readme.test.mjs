@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { marketplaceReadme } from '../scripts/marketplace-readme.mjs';
+import { FILM_FILE, marketplaceReadme } from '../scripts/marketplace-readme.mjs';
 import { formatName, knownFormats } from '../src/scan-core.mjs';
 
 const here = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -19,7 +19,12 @@ test('the Ask AI badges become one line of text links, and nothing else changes'
   const row = packed.split('\n').find((line) => line.startsWith('[Ask ChatGPT]('));
   assert.equal(row.split(' · ').length, 9);
   assert.deepEqual(row.split(' · ').map((link) => /^\[Ask ([^\]]+)\]/.exec(link)[1]), ['ChatGPT', 'Claude', 'Gemini', 'Grok', 'Perplexity', 'Copilot', 'DeepSeek', 'Meta AI', 'Qwen']);
-  assert.deepEqual(packed.split('\n').filter((line) => line !== row), readme.split('\n').filter((line) => !badges.includes(line)));
+  const film = readme.split('\n').filter((line) => line.startsWith('[![Film: '));
+  assert.equal(film.length, 1);
+  const player = packed.split('\n').findIndex((line) => line.startsWith('  <video '));
+  assert.deepEqual([packed.split('\n')[player - 1], packed.split('\n')[player + 1]], ['<p align="center">', '</p>']);
+  const others = packed.split('\n').filter((line, index) => line !== row && Math.abs(index - player) > 1);
+  assert.deepEqual(others, readme.split('\n').filter((line) => !badges.includes(line) && !film.includes(line)));
   assert.ok(!/\.svg\)/.test(packed));
 });
 
@@ -37,6 +42,19 @@ test('the README names the bundled engine, this version and every format the eng
   const formats = knownFormats().map(formatName);
   for (const name of formats) assert.ok(list.includes(names[name] ?? name), `${name} is listed`);
   assert.ok(readme.includes(`It reads ${formats.length} formats.`), `${formats.length} formats`);
+});
+
+test('the packed README plays the film in the place of its poster, with a link for a page without a player', () => {
+  const packed = marketplaceReadme(readme);
+  const [, words, address] = /^\[!\[(Film: [^\]]+)\]\([^)]+\)\]\(([^)]+)\)$/m.exec(readme);
+  const [, attributes, inside] = /^  <video ([^>]+)>(.+)<\/video>$/m.exec(packed);
+  assert.equal(inside, `<a href="${address}">${words}</a>`);
+  assert.match(attributes, /^controls muted playsinline preload="metadata" width="100%" title="Film: [^"<>]+" poster="https:\/\/[^"]+\.jpg" src="https:\/\/[^"]+\.mp4"$/);
+  assert.ok(attributes.endsWith(`src="${FILM_FILE}"`));
+  const poster = /poster="https:\/\/raw\.githubusercontent\.com\/qrcode-ai-com\/qrcode-barcode-scanner-rust\/main\/([^"]+)"/.exec(attributes)[1];
+  assert.deepEqual([...readFileSync(join(here, '../..', poster)).subarray(0, 3)], [0xff, 0xd8, 0xff], poster);
+  assert.equal(packed.split(`](${address})`).length, 2, 'the sentence keeps its link');
+  assert.ok(!packed.includes('films/vscode.jpg'), 'no poster beside the player');
 });
 
 test('a CRLF checkout packs the same README', () => {
