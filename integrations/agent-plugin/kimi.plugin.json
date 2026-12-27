@@ -8,7 +8,7 @@
   "interface": {
     "displayName": "QR Code & Barcode Scanner",
     "shortDescription": "QR code scanner and barcode scanner for the images on your computer.",
-    "longDescription": "Ask what the codes in a photo, a screenshot, a label or a ticket say. The scanner reads QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more, and gives the exact text of every code. It works offline and without an account: your pictures stay on your computer.",
+    "longDescription": "Ask what the codes in a photo, a screenshot, a label or a ticket say. The scanner reads QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more, and gives the exact text of each code. It works offline and without an account: your pictures stay on your computer.",
     "developerName": "QR Code AI",
     "websiteURL": "https://qrcode-ai.com/en-US/qr-code-scanner/mcp",
     "defaultLocale": "en-US",

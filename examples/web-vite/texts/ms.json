@@ -24,7 +24,7 @@
     "description": "Imbas kod QR atau kod bar (scan QR code dan barcode) daripada gambar atau tangkapan skrin, percuma dan terus dalam pelayar. Sumber terbuka, dan imej kekal pada peranti anda.",
     "share": "Imbas kod QR atau kod bar daripada gambar atau tangkapan skrin, terus dalam pelayar. Percuma, sumber terbuka dan tanpa muat naik.",
     "image": "Halaman selepas imbasan: label bungkusan dengan bingkai pada kod QR dan kod bar, serta satu kad bagi teks setiap kod",
-    "app": "Demo sumber terbuka yang membaca semua kod QR dan kod bar dalam satu imej, terus dalam pelayar. Imej kekal pada peranti.",
+    "app": "Demo sumber terbuka yang membaca kod QR dan kod bar dalam satu imej, terus dalam pelayar. Imej kekal pada peranti.",
     "features": [
       "Imbas kod QR daripada imej",
       "Imbas kod bar daripada imej",

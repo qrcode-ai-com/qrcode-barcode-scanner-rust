@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Scan Image: download the image Zapier hands over (a file from an earlier step arrives as a URL),
-// then read every QR code and barcode in it with the engine, inside this step.
+// then read the QR codes and barcodes in it with the engine, inside this step.
 'use strict';
 const { DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, PROFILES, ScanError, scanImage, summarize } = require('../lib/scan-core');
 
@@ -141,7 +141,7 @@ module.exports = {
   noun: 'Image',
   display: {
     label: 'Scan Image',
-    description: 'Reads every QR code and barcode in an image file and returns the decoded text, inside the Zap step.',
+    description: 'Reads the QR codes and barcodes in an image file and returns the decoded text, inside the Zap step.',
   },
   operation: {
     cleanInputData: false,

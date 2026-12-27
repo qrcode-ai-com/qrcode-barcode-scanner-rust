@@ -123,7 +123,7 @@ WebAssembly.
 | Retail | EAN-13, EAN-8, UPC-A, UPC-E |
 | Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
-All codes of one image come back in one report, each with its text, its format and its position.
+The codes of one image come back in one report, each with its text, its format and its position.
 
 ## Where to go next
 

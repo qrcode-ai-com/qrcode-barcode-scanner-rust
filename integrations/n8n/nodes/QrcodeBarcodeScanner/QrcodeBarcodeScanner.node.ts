@@ -66,17 +66,17 @@ export class QrcodeBarcodeScanner implements INodeType {
 					{
 						name: 'Fast',
 						value: 'fast',
-						description: 'The default. Decode every code and give a reduced QR score.',
+						description: 'The default. Decode the codes and give a reduced QR score.',
 					},
 					{
 						name: 'Frame',
 						value: 'frame',
-						description: 'Decode every code without scoring',
+						description: 'Decode the codes without scoring',
 					},
 					{
 						name: 'Full',
 						value: 'full',
-						description: 'Decode every code and give the full QR score, which takes longer',
+						description: 'Decode the codes and give the full QR score, which takes longer',
 					},
 				],
 			},

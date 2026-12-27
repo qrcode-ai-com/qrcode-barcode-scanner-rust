@@ -2,8 +2,12 @@
 # qr_barcode_scanner — Flutter/iOS plugin podspec.
 # The native code is the Rust crate in ../rust, compiled into a static lib by
 # cargokit's build_pod.sh (the `script_phase` below) and force-loaded into the
-# app. The Classes/ forwarder + ../src C stub only exist to make CocoaPods emit
-# a framework (the FFI plugin shim); the real symbols come from the Rust .a.
+# app. Classes/dummy_file.c is empty: CocoaPods makes a framework only for a pod
+# that has a source file, and the real symbols come from the Rust .a.
+#
+# Flutter 3.44 and later take the package through Swift Package Manager instead
+# (ios/qr_barcode_scanner/, which the release adds: scripts/flutter-swift-package.py).
+# This file serves the apps that build with CocoaPods.
 #
 require 'yaml'
 
@@ -25,11 +29,9 @@ Data Matrix, PDF417, EAN, UPC, Code 128 and more, offline.
                        DESC
   s.homepage         = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'SuperNovae' => 'studio.supernovae@gmail.com' }
+  s.author           = { 'SuperNovae' => 'contact@qrcode-ai.com' }
   s.module_name      = 'qrcode_ai_scanner'
 
-  # Classes/ holds a forwarder C file that relatively imports ../src/* so the C
-  # framework shim is shared across platforms (podspec can't use relative paths).
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'

@@ -21,7 +21,7 @@ coffee = Un café crème et un croissant sur une table en terrasse, au soleil, s
 
 {languages}
 
-Ce notebook lit tous les QR codes et tous les codes-barres d’une image avec le paquet Python
+Ce notebook lit les QR codes et les codes-barres d’une image avec le paquet Python
 [`qrcode-barcode-scanner`]({pypi}) {version}. Les deux premières cellules de code l’installent, puis
 lisent un QR code et un code-barres Code 128 sur l’étiquette d’un colis. Le décodeur, écrit en Rust,
 est dans le paquet, qui n’envoie vos images nulle part. Sur Colab, un fichier que vous ajoutez reste

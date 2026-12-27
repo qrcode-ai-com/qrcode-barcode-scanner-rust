@@ -113,7 +113,7 @@ B6. After acceptance, create a Droplet from the public listing, repeat B4, destr
 **Summary.** A self-hosted HTTP service that reads QR codes and barcodes in images, built on the
 open-source QR Code & Barcode Scanner engine.
 
-**Description.** QR Code & Barcode Scanner reads every QR code and barcode in an image: QR Code,
+**Description.** QR Code & Barcode Scanner reads the QR codes and barcodes in an image: QR Code,
 Micro QR, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128, Code 39 and more. This Droplet runs it as a
 small HTTP service on port 80. Send an image to `POST /scan` and get back a JSON report with each
 code's format, exact text and position. Images are read in memory and never stored, and the

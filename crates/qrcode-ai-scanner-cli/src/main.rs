@@ -54,7 +54,7 @@ const EXAMPLE: &str = concat!(
   code128\t48120612"
 );
 
-/// Read every QR code and barcode in an image, and score how well a QR code scans.
+/// Read the QR codes and barcodes in an image, and score how well a QR code scans.
 #[derive(Parser, Debug)]
 #[command(name = "qrscan", version, about, after_help = EXAMPLE, styles = term::clap_styles())]
 #[expect(

@@ -109,7 +109,7 @@ Wire the node after any node that gives an image: **http request** with a binary
 | Setting | What to choose |
 | --- | --- |
 | **Image** | The message property that holds the image, `msg.payload` by default: a Buffer of PNG, JPEG, WebP or GIF bytes, or a file path. |
-| **Profile** | `fast` by default: every code and a short QR quality score. `full` gives the full score and takes longer. `frame` gives no score. |
+| **Profile** | `fast` by default: the codes and a short QR quality score. `full` gives the full score and takes longer. `frame` gives no score. |
 | **Budget (ms)** | How long one image may take, from 0 to 60000 milliseconds. Empty means 60000, one minute. 0 removes the limit: use it only for images you trust. |
 
 A message can change them for one image with `msg.profile` and `msg.budgetMs`.

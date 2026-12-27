@@ -193,7 +193,7 @@ barcode label from a saved photo.
 | `./qrscan --version` | `qrscan` and its version |
 | `./qrscan image.png` | the JSON scan report on stdout |
 | `./qrscan image.png --plain` | one line for each code: its format, a tab and its text |
-| `./qrscan image.png --pretty` | every code, in a terminal summary |
+| `./qrscan image.png --pretty` | the codes, in a terminal summary |
 | `./qrscan image.png --score-only` | only the score, from 0 to 100 |
 | `./qrscan --capabilities` | the readers compiled into this program, as JSON |
 | `./qrscan --help` | every option and its default |

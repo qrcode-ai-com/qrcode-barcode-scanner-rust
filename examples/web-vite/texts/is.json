@@ -24,7 +24,7 @@
     "description": "Ókeypis QR-kóðaskanni í vafranum: lestu QR-kóða eða strikamerki af ljósmynd eða skjámynd. Opinn kóði, og myndin verður eftir í þínu tæki.",
     "share": "Lestu QR-kóða eða strikamerki af ljósmynd eða skjámynd, beint í vafranum. Ókeypis, með opnum kóða og án þess að senda neitt á netið.",
     "image": "Síðan eftir skönnun: merkimiði á pakka þar sem rammi er utan um QR-kóðann og strikamerkið, og spjald með texta hvers kóða",
-    "app": "Sýnidæmi með opnum kóða sem les alla QR-kóða og öll strikamerki á mynd, beint í vafranum. Myndin verður eftir í tækinu.",
+    "app": "Sýnidæmi með opnum kóða sem les QR-kóða og strikamerki á mynd, beint í vafranum. Myndin verður eftir í tækinu.",
     "features": [
       "Lesa QR-kóða af mynd",
       "Lesa strikamerki af mynd",

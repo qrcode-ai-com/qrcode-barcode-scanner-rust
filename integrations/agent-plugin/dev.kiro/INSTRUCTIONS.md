@@ -1,6 +1,6 @@
 # QR Code & Barcode Scanner
 
-This power reads every QR code and barcode in the images of the project: a photo, a screenshot, a
+This power reads the QR codes and barcodes in the images of the project: a photo, a screenshot, a
 label, an invoice or a ticket. It works offline and without an account.
 
 ## Where to start

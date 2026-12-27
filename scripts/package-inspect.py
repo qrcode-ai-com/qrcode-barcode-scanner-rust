@@ -41,7 +41,9 @@ availability (pending publication, not yet published, coming soon); the
 Flutter README is held to that last rule only with --release-set.
 Directories kept their old names, so no check scans raw bytes for a name.
 The Flutter package publishes each pubspec screenshot as a valid image under
-pub.dev's limits, and no other file under doc/screenshots.
+pub.dev's limits, and no other file under doc/screenshots. Its iOS Swift
+package, when it carries one (--swift-package: it must), holds the library
+built from the package's own Rust sources and nothing else.
 
   package-inspect.py all [--no-build]          every target this host can run
   package-inspect.py crates [--verify]         the .crate of each published crate
@@ -2382,6 +2384,39 @@ def flutter_precompiled():
     return module
 
 
+@functools.cache
+def flutter_swift_package():
+    spec = importlib.util.spec_from_file_location("flutter_swift_package", ROOT / "scripts" / "flutter-swift-package.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def check_flutter_swift_package(art: Artifact, package_root: pathlib.Path, required: bool) -> dict:
+    """The Swift package Flutter takes on iOS (scripts/flutter-swift-package.py). The release adds it to the staged
+    package, so REQUIRED is the publishing job's flag; one that is there must be this package's own. Returns
+    its files by their path in the package."""
+    swift = flutter_swift_package()
+    name = f"{swift.SWIFT_PACKAGE} carries the built Swift package, from this package's own Rust sources"
+    try:
+        files = swift.read_package(package_root)
+        if files is None:
+            if required:
+                art.check(name, False, f"no {swift.SWIFT_PACKAGE}")
+            else:
+                art.notes.append(f"no {swift.SWIFT_PACKAGE}: iOS apps build this package with CocoaPods")
+            return {}
+        identity = swift.Identity(package_root)
+        swift.check_files(files, identity)
+    except (OSError, ValueError, swift.Refused) as error:
+        art.check(name, False, str(error))
+        return {}
+    art.check(name, True)
+    art.notes.append(f"Swift package for iOS: {len(files)} files, {sum(map(len, files.values()))} bytes, "
+                     f"crate hash {identity.crate_hash}")
+    return {f"{swift.SWIFT_PACKAGE}/{path}": data for path, data in files.items()}
+
+
 def check_flutter_precompiled(art: Artifact, package_root: pathlib.Path) -> None:
     """rust/cargokit.yaml, when the package ships one, sends cargokit to GitHub release downloads."""
     config = package_root / "rust" / "cargokit.yaml"
@@ -2412,7 +2447,9 @@ def read_flutter_file(root: pathlib.Path, name: str) -> bytes:
     return path.read_bytes()
 
 
-def check_flutter_sources(art: Artifact, root: pathlib.Path, listing: list, snapshot: dict, revision: str) -> dict:
+def check_flutter_sources(art: Artifact, root: pathlib.Path, listing: list, snapshot: dict, revision: str,
+                          built: dict) -> dict:
+    """Every published file is the candidate's, staging output or one of BUILT, the checked Swift package."""
     staging = flutter_staging()
     binding = staging.subfiles(snapshot, staging.BINDING)
     files = {name: read_flutter_file(root, name) for name in [*binding, ".pubignore"]}
@@ -2425,6 +2462,7 @@ def check_flutter_sources(art: Artifact, root: pathlib.Path, listing: list, snap
                       for name, data in staging.read_tree(root / staging.GS1_VENDOR).items()})
     unpublished_example_lock = "example/pubspec.lock" in binding and "example/pubspec.lock" not in listing
     metadata = staging.verify_staged(files, snapshot, revision, unpublished_example_lock=unpublished_example_lock)
+    files.update(built)
     if unpublished_example_lock:
         art.notes.append("example/pubspec.lock is absent from the pub file tree; runtime app lock not part of published-byte identity")
     published = {name: read_flutter_file(root, name) for name in listing}
@@ -2434,7 +2472,8 @@ def check_flutter_sources(art: Artifact, root: pathlib.Path, listing: list, snap
     if gs1:
         required.add(f"{staging.GS1_VENDOR}/.cargo_vcs_info.json")
     missing, extra = sorted(required - set(published)), sorted(set(published) - set(files))
-    art.check("pub includes the complete bundled core, GS1 crate and binding sources", not missing, ", ".join(missing))
+    art.check("pub includes the complete bundled core, GS1 crate, binding sources and Swift package", not missing,
+              ", ".join(missing))
     art.check("pub includes only candidate files and staging output", not extra, ", ".join(extra))
     art.check("pub does not publish the package's pubspec.lock: it serves the release jobs, a consumer resolves its own",
               "pubspec.lock" not in published)
@@ -2527,13 +2566,15 @@ def cmd_flutter(host: Host) -> None:
         art.check(f"{required} in the package", required in listing)
     check_stray(art, listing)
     check_flutter_precompiled(art, package_root)
+    built = check_flutter_swift_package(art, package_root, host.args.swift_package)
     crate = tomllib.loads((package_root / "rust" / "Cargo.toml").read_text())
     rxing = crate.get("profile", {}).get("release", {}).get("package", {}).get(DECODER, {})
     art.check(f"rust/Cargo.toml keeps {DECODER} overflow-checks (cargokit builds it as its own root)",
               rxing.get("overflow-checks") is True, f"profile.release.package.{DECODER} = {rxing}")
     try:
         revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
-        published = check_flutter_sources(art, package_root, listing, staging.candidate_snapshot(ROOT, revision), revision)
+        published = check_flutter_sources(art, package_root, listing, staging.candidate_snapshot(ROOT, revision), revision,
+                                          built)
         art.check("published sources, bundled core, versions, LICENSE and cargokit cache identity match this candidate", True)
         check_flutter_screenshots(art, published)
         host.recorded.extend((sha256(data), str(package_root / name)) for name, data in sorted(published.items()))
@@ -5221,7 +5262,9 @@ def flutter_self_test():
     snapshot[f"{staging.BINDING}/pubspec.lock"] = b"packages: {}\n"
     snapshot[f"{staging.BINDING}/rust/Cargo.toml"] += f'\n[profile.release.package.{DECODER}]\noverflow-checks = true\n'.encode()
     pubspec = f"{staging.BINDING}/pubspec.yaml"
-    snapshot[pubspec] = f"name: {FLUTTER_NAME}\n".encode() + snapshot[pubspec]
+    snapshot[pubspec] = (f"name: {FLUTTER_NAME}\n".encode() + snapshot[pubspec]
+                         + b"flutter:\n  plugin:\n    platforms:\n      ios:\n        ffiPlugin: true\n")
+    snapshot[f"{staging.BINDING}/ios/{FLUTTER_NAME}.podspec"] = b"  s.platform = :ios, '13.0'\n"
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     core[".cargo_vcs_info.json"] = json.dumps({"git": {"sha1": revision}, "path_in_vcs": staging.CORE}).encode()
     packed = staging.archive_bytes({f"qrcode-barcode-scanner-{version}/{name}": data for name, data in core.items()})
@@ -5285,7 +5328,7 @@ def flutter_self_test():
         ("duplicate tree entry", clean, names, 0, "├── LICENSE (<1 KB)\n", FAIL),
         ("tree traversal", clean, names, 0, "├── ..\n│   └── outside (<1 KB)\n", FAIL),
     ]
-    # (…, the snapshot the candidate was staged from, --release-set, a needle of
+    # (…, the snapshot the candidate was staged from, --release-set ("swift": --swift-package too), a needle of
     # the failing checks, or of the notes of a candidate that passes)
     scenarios = [(*row, snapshot, True, "") for row in scenarios]
     retired, retired_snapshot = variants["retired name"]
@@ -5330,6 +5373,25 @@ def flutter_self_test():
         files, staged_from = variants[key]
         scenarios.append((f"release set with a {key}", files, sorted(names + ["rust/cargokit.yaml"]), 0, "", expected,
                           staged_from, True, needle))
+    # The Swift package the release builds for iOS: its files join the listing pub prints.
+    swift = flutter_swift_package()
+    with tempfile.TemporaryDirectory(prefix="flutter-inspect-selftest-") as temporary:
+        staging.write_tree(pathlib.Path(temporary) / "package", clean)
+        identity = swift.Identity(pathlib.Path(temporary) / "package")
+    built = {f"{swift.SWIFT_PACKAGE}/{name}": data for name, data in swift.fixture(identity).items()}
+    device = f"{swift.SWIFT_PACKAGE}/{swift.XCFRAMEWORK}/{swift.DEVICE}/{swift.FRAMEWORK}"
+    identity.crate_hash = "0" * 32
+    stale = {f"{swift.SWIFT_PACKAGE}/{name}": data for name, data in swift.fixture(identity).items()}
+    for label, extra, listed, required, expected, needle in (
+            ("the built Swift package", built, built, "swift", PASS, "Swift package for iOS: "),
+            ("no Swift package when the release needs it", {}, {}, "swift", FAIL, "carries the built Swift package"),
+            ("no Swift package before the release", {}, {}, True, PASS, "no ios/qr_barcode_scanner"),
+            ("a Swift package built from other sources", stale, stale, True, FAIL, "Package.swift is not the one"),
+            ("a Swift package with a changed library", built | {f"{device}/{swift.LIBRARY}": b"x" * 64}, built, "swift",
+             FAIL, "not a 64-bit Mach-O file"),
+            ("a Swift package file pub leaves out", built, set(built) - {f"{device}/{swift.LIBRARY}"}, "swift", FAIL,
+             f"{device}/{swift.LIBRARY}")):
+        scenarios.append((label, clean | extra, sorted([*names, *listed]), 0, "", expected, snapshot, required, needle))
     current = {"snapshot": snapshot}
     original_snapshot = staging.candidate_snapshot
     staging.candidate_snapshot = lambda root, candidate: current["snapshot"]
@@ -5341,7 +5403,8 @@ def flutter_self_test():
                 root = pathlib.Path(temporary) / str(count)
                 staging.write_tree(root, files)
                 host = Host(build_parser().parse_args(["flutter", "--package-root", str(root), "--flutter", "fake-pub",
-                                                       "--strict", *(["--release-set"] if release_set else [])]))
+                                                       "--strict", *(["--release-set"] if release_set else []),
+                                                       *(["--swift-package"] if release_set == "swift" else [])]))
                 commands = []
 
                 def run(label, command, cwd=ROOT, timeout=0):
@@ -6251,6 +6314,9 @@ def build_parser() -> argparse.ArgumentParser:
                              "complete portable candidate and real pub validator (required in every Flutter inspection), "
                              f"and with --release-set the pubspec name {FLUTTER_NAME} and a README that states no "
                              "availability")
+    parser.add_argument("--swift-package", action="store_true",
+                        help="flutter: the package must carry the Swift package the release builds for iOS "
+                             "(scripts/flutter-swift-package.py); without this flag it may")
     parser.add_argument("--commit", help="archive: the full commit id the CLI release files were built from "
                                          "(required with them)")
     parser.add_argument("--sums-sha256", help="archive: the sha256 the CLI SHA256SUMS file must have")

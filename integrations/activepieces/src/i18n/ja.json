@@ -1,11 +1,11 @@
 {
   "Read QR codes and barcodes in images with the open-source QR Code AI engine, on your own worker.": "QR Code AI のオープンソースエンジンで、画像内のQRコードとバーコードを自分のワーカー上で読み取ります。",
   "Scan Image": "画像をスキャン",
-  "Reads every QR code and barcode in an image file, on the worker, without a network call.": "画像ファイル内のすべてのQRコードとバーコードを、ネットワーク通信なしでワーカー上で読み取ります。",
+  "Reads the QR codes and barcodes in an image file, on the worker, without a network call.": "画像ファイル内のQRコードとバーコードを、ネットワーク通信なしでワーカー上で読み取ります。",
   "Image": "画像",
   "A PNG, JPEG, WebP or GIF file, at most 8 MiB and 4096 pixels per side.": "PNG、JPEG、WebP、GIF ファイル。上限は 8 MiB、各辺 4096 ピクセルです。",
   "Profile": "プロファイル",
-  "Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "どのプロファイルもすべてのコードを読み取ります。既定の「高速」は簡易QR品質スコアも出します。「精密」は完全なQR品質スコアを出し、時間がかかります。「最速」はスコアを出しません。",
+  "Every profile reads the codes. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "どのプロファイルもコードを読み取ります。既定の「高速」は簡易QR品質スコアも出します。「精密」は完全なQR品質スコアを出し、時間がかかります。「最速」はスコアを出しません。",
   "Fast: decode and give a reduced QR score (default)": "高速: 読み取りと簡易QR品質スコア（既定）",
   "Frame: decode without scoring": "最速: 読み取りのみ（スコアなし）",
   "Full: decode and give the full QR score": "精密: 読み取りと完全なQR品質スコア",

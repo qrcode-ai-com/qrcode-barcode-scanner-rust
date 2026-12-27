@@ -27,7 +27,7 @@ spec.loader.exec_module(satellite)
 # The README of the skill is a page for a repository; an agent never reads it.
 KEPT = re.compile(r"LICENSE|assets/logo\.svg|skills/(?!.*README\.md$).+")
 DESCRIPTION = """\
-Give a picture and get the exact text of every QR code and barcode in it: a photo, a screenshot, \
+Give a picture and get the exact text of the QR codes and barcodes in it: a photo, a screenshot, \
 a label, an invoice or a ticket. It reads QR Code, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 \
 and more, names the format of each code, and says how easy a QR code is to scan before you print it.
 

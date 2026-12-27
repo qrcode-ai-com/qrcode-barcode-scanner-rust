@@ -108,7 +108,7 @@ How do I scan QR codes and barcodes from an image in an iOS or macOS app written
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats. The same program prints for this
+One call reads the QR codes and barcodes of a picture, whatever their formats. The same program prints for this
 [market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg):
 
 ```text

@@ -32,7 +32,7 @@ BuildRequires:  rust >= 1.95
 ExclusiveArch:  x86_64 aarch64
 
 %description
-qrscan reads every QR code and barcode in an image file and prints a JSON
+qrscan reads the QR codes and barcodes in an image file and prints a JSON
 report. It works offline: no account, no upload and no network access.
 
 To print the format and the text of each code, one per line:

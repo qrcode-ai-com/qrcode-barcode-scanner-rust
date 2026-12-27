@@ -18,7 +18,7 @@ import (
 	qrscan "github.com/qrcode-ai-com/qrcode-barcode-scanner-go"
 )
 
-// Read every code of one image.
+// Read the codes of one image.
 func Example() {
 	scanner := qrscan.New("") // finds qrscan on PATH
 

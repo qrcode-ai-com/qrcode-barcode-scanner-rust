@@ -2,7 +2,7 @@
   "tab_title": "Skaner kodów QR i kodów kreskowych ze zdjęcia",
   "menu": "Język",
   "title": "Skaner kodów QR i kodów kreskowych",
-  "intro": "Ten skaner QR odczytuje wszystkie kody QR i kody kreskowe na obrazie. Strona to demo w Pythonie, a skaner jest open source. {pick}",
+  "intro": "Ten skaner QR odczytuje kody QR i kody kreskowe na obrazie. Strona to demo w Pythonie, a skaner jest open source. {pick}",
   "pick": "Wybierz obraz i zobacz, co zawiera.",
   "pick_or_upload": "Wybierz obraz i zobacz, co zawiera, albo prześlij własny.",
   "samples": {
@@ -147,7 +147,7 @@
   "ask_title": "Zapytaj AI",
   "ask_note": "ChatGPT, Claude, Grok i Perplexity otwierają się z gotowym pytaniem o tę aplikację. Do Gemini, Copilot, DeepSeek, Meta AI i Qwen wklej tekst poniżej. Może być potrzebne logowanie. Porównaj odpowiedź z dokumentacją.",
   "ask_open": "Skopiuj pytanie jako zwykły tekst",
-  "prompt": "Jak uruchomić tę aplikację Streamlit na moim komputerze i dostosować ją do moich obrazów? To demo w Pythonie projektu QR Code & Barcode Scanner, skanera open source od QR Code AI. Podany kontekst (sprawdź go w źródłach): aplikacja odczytuje wszystkie kody QR i kody kreskowe na obrazie, pokazuje każdy kod obok obrazu, obrysowuje go tam, gdzie zmierzył go silnik, i wyświetla pełny raport. Obraz jest odczytywany w pamięci, na serwerze aplikacji, który niczego nie zapisuje. Najpierw przeczytaj poniższe publiczne strony i podaj je jako źródła; jeśli jakaś strona jest niedostępna albo faktu nie da się sprawdzić, powiedz to. Podaj najkrótszy działający przykład i wynik, który powinienem zobaczyć, a potem ograniczenia i licencję. Nie wymyślaj poleceń instalacji, wyników pomiarów ani porównań. Odpowiedz po polsku. Publiczne źródła: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych",
+  "prompt": "Jak uruchomić tę aplikację Streamlit na moim komputerze i dostosować ją do moich obrazów? To demo w Pythonie projektu QR Code & Barcode Scanner, skanera open source od QR Code AI. Podany kontekst (sprawdź go w źródłach): aplikacja odczytuje kody QR i kody kreskowe na obrazie, pokazuje każdy kod obok obrazu, obrysowuje go tam, gdzie zmierzył go silnik, i wyświetla pełny raport. Obraz jest odczytywany w pamięci, na serwerze aplikacji, który niczego nie zapisuje. Najpierw przeczytaj poniższe publiczne strony i podaj je jako źródła; jeśli jakaś strona jest niedostępna albo faktu nie da się sprawdzić, powiedz to. Podaj najkrótszy działający przykład i wynik, który powinienem zobaczyć, a potem ograniczenia i licencję. Nie wymyślaj poleceń instalacji, wyników pomiarów ani porównań. Odpowiedz po polsku. Publiczne źródła: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pl.md https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych",
   "steps_title": "Jak to działa",
   "steps": [
     {

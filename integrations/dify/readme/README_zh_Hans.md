@@ -47,6 +47,7 @@ Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAI
 - 图中有码但没有识别到：把 `profile` 设为 `full`，或换一张更近、更清晰的照片。
 - `[QRS-001]`：文件不是图片，或者已损坏。
 - `[QRS-002]`：图片有一边超过 4096 像素，请先缩小。
+- `Request URL is missing an 'http://' or 'https://' protocol`：你自托管的 Dify 没有给出图片的地址。请在 [`FILES_URL`](https://docs.dify.ai/zh/self-host/deploy/configuration/environments#files_url) 中填写 Dify 的地址，以 `http://` 或 `https://` 开头。如果插件在 Docker 内部无法访问这个地址，再设置 [`INTERNAL_FILES_URL`](https://docs.dify.ai/zh/self-host/deploy/configuration/environments#internal_files_url)，例如 `http://api:5001`。
 
 ## 限制和隐私
 

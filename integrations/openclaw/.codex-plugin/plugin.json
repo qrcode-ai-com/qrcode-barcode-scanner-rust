@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "QR Code & Barcode Scanner",
     "shortDescription": "QR code scanner and barcode scanner for images on your computer, offline and without an account.",
-    "longDescription": "Send your agent a photo, a screenshot, a label or a ticket. It reads every QR code and barcode in the picture and gives the exact text of each one: QR Code, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more. The scan runs on your computer, without an account or an API key.",
+    "longDescription": "Send your agent a photo, a screenshot, a label or a ticket. It reads the QR codes and barcodes in the picture and gives the exact text of each one: QR Code, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more. The scan runs on your computer, without an account or an API key.",
     "developerName": "QR Code AI",
     "category": "Developer Tools",
     "websiteURL": "https://qrcode-ai.com/en-US",

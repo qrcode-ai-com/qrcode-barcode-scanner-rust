@@ -102,7 +102,7 @@ How do I scan QR codes and barcodes from a Bitmap or a camera frame in an Androi
   </a>
 </p>
 
-One call reads every code of a picture, whatever their formats. The same lines print for this
+One call reads the QR codes and barcodes of a picture, whatever their formats. The same lines print for this
 [market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg):
 
 ```text

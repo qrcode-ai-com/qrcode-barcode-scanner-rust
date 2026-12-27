@@ -115,7 +115,7 @@ How do I read the QR codes and barcodes of an uploaded image in an Activepieces 
 | Setting | What to choose |
 | --- | --- |
 | **Image** | A PNG, JPEG, WebP or GIF file from an earlier step, such as a form upload or an email attachment, or the web address of an image. |
-| **Profile** | `Fast` by default: every code and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
+| **Profile** | `Fast` by default: the codes and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
 | **Budget (ms)** | How long the scan may take, from 0 to 60000 milliseconds. Empty means 60000, one minute. 0 removes the limit: use it only for images you trust. |
 | **Include the full report** | Adds the engine's full report: positions, scores and trace. |
 

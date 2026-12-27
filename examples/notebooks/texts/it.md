@@ -21,7 +21,7 @@ coffee = Un cappuccino e un cornetto su un tavolino al sole, senza nessun codice
 
 {languages}
 
-Questo notebook legge tutti i QR code e tutti i codici a barre di un’immagine con il pacchetto Python
+Questo notebook legge i QR code e i codici a barre di un’immagine con il pacchetto Python
 [`qrcode-barcode-scanner`]({pypi}) {version}. Le prime due celle di codice lo installano e leggono un QR
 code e un codice a barre Code 128 sull’etichetta di un pacco. Il decodificatore, scritto in Rust, è
 dentro il pacchetto Python, che non invia le tue immagini da nessuna parte. Su Colab, un file che

@@ -1,6 +1,6 @@
 # Leitor de QR Code e código de barras
 
-Este nó lê todos os QR Codes e códigos de barras de uma imagem e diz se ela contém o texto que você espera. A leitura acontece no seu próprio computador. O nó nunca abre um endereço lido.
+Este nó lê os QR Codes e códigos de barras de uma imagem e diz se ela contém o texto que você espera. A leitura acontece no seu próprio computador. O nó nunca abre um endereço lido.
 
 ## Conferir a etiqueta de um pacote
 

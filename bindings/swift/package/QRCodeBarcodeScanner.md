@@ -4,8 +4,8 @@ Read QR codes and barcodes from an image or from camera pixels, on iOS and macOS
 
 ## Overview
 
-Pass the bytes of a PNG, JPEG, WebP or GIF file to `scan`, or raw RGBA pixels to `scanFrame`. Both return one JSON report with every
-code of the picture: its format, its text and its position. A picture without a code gives an empty `detections` list, not an error.
+Pass the bytes of a PNG, JPEG, WebP or GIF file to `scan`, or raw RGBA pixels to `scanFrame`. Both return one JSON report on the
+codes of the picture, with the format, the text and the position of each one. A picture without a code gives an empty `detections` list, not an error.
 
 ```swift
 import Foundation

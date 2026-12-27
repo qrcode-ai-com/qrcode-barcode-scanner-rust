@@ -70,6 +70,24 @@ mint registry tokens). Every privileged job must:
                `package-inspect.py archive … --strict` step —
                before their first publishing step, so a swapped artifact
                cannot reach a registry on the versions gate alone
+  flutter-swift
+               flutter.yml › publish adds the built Swift package to the
+               staged candidate, compared with the digest the job that built
+               it gave as an output, never with one read from the artifact;
+               it then inspects that package with --swift-package, before
+               its first publishing step
+  flutter-stage
+               a job of any workflow that takes the staged Flutter package
+               unpacks it once, compared with the digest the job that packed it
+               gave as an output, never with the one beside it in the artifact;
+               flutter.yml › swift-package and publish, and
+               flutter-precompiled.yml › release and collect, must do so
+  flutter-precompiled
+               flutter-precompiled.yml › collect is not privileged, and is
+               judged all the same: the owner signs what it uploads. It
+               compares every binary with the digest the job that built it
+               gave as an output, one for each target, in the step right
+               before that upload
   pypi-live    a job uploading with pypa/gh-action-pypi-publish runs, before
                its first publishing step, exactly
                `python3 scripts/package-inspect.py pypi-live dist/* --strict --quiet`
@@ -649,6 +667,44 @@ REINSPECT_JOBS = {
     ("python.yml", "release"),
     CLI_JOB,
 }
+
+# The Flutter package carries its iOS library already built, in the Swift package a sibling job made
+# from the staged candidate. The publishing job adds it, then inspects the package with the flag that
+# refuses one without it: dropped, iOS apps go back to a CocoaPods build that Flutter announced as an error.
+FLUTTER_JOB = ("flutter.yml", "publish")
+# The library cannot be compared with a source, so the job that built it hands its digest over as a
+# job output: a digest inside the artifact changes with the archive it stands beside.
+FLUTTER_SWIFT_BUILD_JOB = "swift-package"
+FLUTTER_SWIFT_ARCHIVE = "flutter-swift-package/flutter-swift-package.tar.gz"
+FLUTTER_SWIFT_HASH_RUN = f'echo "sha256=$(shasum -a 256 {FLUTTER_SWIFT_ARCHIVE} | cut -c 1-64)" >> "$GITHUB_OUTPUT"'
+FLUTTER_SWIFT_ADD_RUN = re.compile(r"python3 scripts/flutter-swift-package\.py add --package \S+ --archive "
+                                   + re.escape(FLUTTER_SWIFT_ARCHIVE) + r' --sha256 "\$SWIFT_PACKAGE_SHA256"')
+FLUTTER_SWIFT_DIGEST = f"${{{{ needs.{FLUTTER_SWIFT_BUILD_JOB}.outputs.sha256 }}}}"
+
+# The staged package every Flutter job starts from. The jobs named here publish it, build a published file from
+# it or hand it to the owner to sign; every other job that takes it is held to the same line. The program
+# refuses another archive before it writes anything, so a job that ignored the refusal has no package.
+FLUTTER_STAGE_JOB = "stage"
+FLUTTER_STAGE = "flutter-stage"
+FLUTTER_STAGE_ARCHIVE = f"flutter-artifact/{FLUTTER_STAGE}.tar.gz"
+FLUTTER_STAGE_USERS = {"flutter.yml": ("swift-package", "publish"), "flutter-precompiled.yml": ("release", "collect")}
+FLUTTER_STAGE_EXTRACT_RUN = re.compile(
+    r'python3 scripts/stage-flutter-package\.py --extract \S+/flutter-stage\.tar\.gz --sha256 "\$STAGE_SHA256" '
+    r'--output (?:/[\w./-]+|"\$[\w./-]+")')
+FLUTTER_STAGE_DIGEST = f"${{{{ needs.{FLUTTER_STAGE_JOB}.outputs.sha256 }}}}"
+FLUTTER_STAGE_HASH_RUN = f'echo "sha256=$(shasum -a 256 {FLUTTER_STAGE_ARCHIVE} | cut -c 1-64)" >> "$GITHUB_OUTPUT"'
+# The owner's program reads this file (flutter-precompiled.py publish); no job compares anything with it.
+FLUTTER_STAGE_BESIDE_RUN = f"(cd flutter-artifact && shasum -a 256 {FLUTTER_STAGE}.tar.gz > {FLUTTER_STAGE}.sha256)"
+
+# The binaries cargokit downloads: no job here signs or publishes them, and the owner signs what `collect`
+# uploads under this name. Compiled too, so the jobs that build them hand over one digest for each target.
+PRECOMPILED_JOB = ("flutter-precompiled.yml", "collect")
+PRECOMPILED_BUILD_JOB = "release"
+PRECOMPILED_SET = "flutter-precompiled-unsigned"
+PRECOMPILED_HASH_RUN = 'python3 scripts/flutter-precompiled.py digests --dir "$RUNNER_TEMP/binaries" >> "$GITHUB_OUTPUT"'
+PRECOMPILED_MERGE_RUN = ('python3 scripts/flutter-precompiled.py merge --out unsigned/binaries --manifest-dir '
+                         '"$RUNNER_TEMP/package/rust" --sha256 "$BINARIES_SHA256" built/android built/ios')
+PRECOMPILED_DIGESTS_ENV = {"BINARIES_SHA256": f"${{{{ toJSON(needs.{PRECOMPILED_BUILD_JOB}.outputs) }}}}"}
 
 # What a job uploading with pypa/gh-action-pypi-publish runs, verbatim, before
 # its first publishing step: every file PyPI already serves at the version must
@@ -1487,6 +1543,109 @@ def _cache(step) -> str:
 def _needs(job) -> list:
     needs = job.get("needs") if isinstance(job, dict) else None
     return [needs] if isinstance(needs, str) else [str(n) for n in needs or []]
+
+
+def _flutter_swift_problems(wf: dict, publisher: dict, steps: list) -> list:
+    """STEPS, those of PUBLISHER before its first upload, add the Swift package that the job which built it
+    hashed, then inspect the package that carries it."""
+    out = []
+    added = next((i for i, step in enumerate(steps)
+                  if [bool(FLUTTER_SWIFT_ADD_RUN.fullmatch(line)) for line in _code_lines(step.get("run"))] == [True]
+                  and step.get("env") == {"SWIFT_PACKAGE_SHA256": FLUTTER_SWIFT_DIGEST}), None)
+    if added is None:
+        out.append("must add the Swift package in a step that runs only `flutter-swift-package.py add … --archive "
+                   f"{FLUTTER_SWIFT_ARCHIVE} --sha256 \"$SWIFT_PACKAGE_SHA256\"`, with that variable alone in env, set to "
+                   f"{FLUTTER_SWIFT_DIGEST}: a digest read from the artifact changes with the archive")
+    elif not any(re.search(r"package-inspect\.py\s+flutter\b", line) and {"--strict", "--swift-package"} <= set(_words(line))
+                 for step in steps[added + 1:] for line in _code_lines(step.get("run"))):
+        out.append("must run `package-inspect.py flutter … --strict --swift-package` after adding the Swift package and "
+                   "before the first publishing step")
+    builder = wf["jobs"].get(FLUTTER_SWIFT_BUILD_JOB)
+    builder = builder if isinstance(builder, dict) else {}
+    if FLUTTER_SWIFT_BUILD_JOB not in _needs(publisher):
+        out.append(f"must need {FLUTTER_SWIFT_BUILD_JOB}, whose output is the Swift package's digest")
+    hashes = [step for step in builder.get("steps") or [] if isinstance(step, dict) and step.get("id") == "build"
+              and _code_lines(step.get("run"))[-1:] == [FLUTTER_SWIFT_HASH_RUN]]
+    if builder.get("outputs") != {"sha256": "${{ steps.build.outputs.sha256 }}"} or len(hashes) != 1:
+        out.append(f"{FLUTTER_SWIFT_BUILD_JOB} must give as its output sha256 what its step `build` ends with: "
+                   f"`{FLUTTER_SWIFT_HASH_RUN}`")
+    return out
+
+
+def _flutter_stage_problems(name: str, wf: dict) -> list:
+    """(job, message) for each job of the workflow NAME that takes the staged Flutter package without comparing
+    it with the digest of the job that packed it, and for that job when it does not give one."""
+    def lines(step) -> list:
+        return [" ".join(line.split()) for line in _code_lines(step.get("run"))]
+
+    def takes(step) -> bool:
+        given = step.get("with") if isinstance(step.get("with"), dict) else {}
+        return _uses(step)[0] == "actions/download-artifact" and given.get("name") == FLUTTER_STAGE \
+            or any(FLUTTER_STAGE in line for line in lines(step))
+
+    jobs, out = {job_id: job for job_id, job in wf["jobs"].items() if isinstance(job, dict)}, []
+    users = [job_id for job_id, job in jobs.items() if job_id != FLUTTER_STAGE_JOB and any(map(takes, _steps(job)))]
+    for job_id in dict.fromkeys([*FLUTTER_STAGE_USERS.get(name, ()), *users]):
+        steps = _steps(jobs.get(job_id) or {})
+        named = [(step, line) for step in steps for line in lines(step) if FLUTTER_STAGE in line]
+        env = named[0][0].get("env") if named else None
+        if [bool(FLUTTER_STAGE_EXTRACT_RUN.fullmatch(line)) for _, line in named] != [True] \
+                or not isinstance(env, dict) or env.get("STAGE_SHA256") != FLUTTER_STAGE_DIGEST \
+                or sum("STAGE_SHA256" in line for line in lines(named[0][0])) != 1:
+            out.append((job_id, f"must unpack {FLUTTER_STAGE}.tar.gz once, with `stage-flutter-package.py --extract … "
+                                f"--sha256 \"$STAGE_SHA256\" --output …`, that variable set only in the step's env, to "
+                                f"{FLUTTER_STAGE_DIGEST}: a digest read from the artifact changes with the archive"))
+        if FLUTTER_STAGE_JOB not in _needs(jobs.get(job_id)):
+            out.append((job_id, f"must need {FLUTTER_STAGE_JOB}, whose output is the staged package's digest"))
+    if users or name in FLUTTER_STAGE_USERS:
+        packer = jobs.get(FLUTTER_STAGE_JOB) or {}
+        packs = [lines(step) for step in _steps(packer) if step.get("id") == "pack"]
+        outputs = packer.get("outputs") if isinstance(packer.get("outputs"), dict) else {}
+        if outputs.get("sha256") != "${{ steps.pack.outputs.sha256 }}" or len(packs) != 1 \
+                or packs[0][-2:] != [FLUTTER_STAGE_BESIDE_RUN, FLUTTER_STAGE_HASH_RUN] \
+                or not any(re.search(r"stage-flutter-package\.py .*--archive " + re.escape(FLUTTER_STAGE_ARCHIVE), line)
+                           for line in packs[0]):
+            out.append((FLUTTER_STAGE_JOB, f"must pack {FLUTTER_STAGE_ARCHIVE} in its step `pack` and give as its output "
+                                           f"sha256 what that step ends with: `{FLUTTER_STAGE_BESIDE_RUN}`, for the "
+                                           f"owner's program, then `{FLUTTER_STAGE_HASH_RUN}`"))
+    return out
+
+
+def _flutter_precompiled_problems(wf: dict) -> list:
+    """The set the owner signs holds the bytes that the jobs which built them hashed, compared in the step
+    right before its upload."""
+    out = []
+    uploads = [(job_id, i) for job_id, job in wf["jobs"].items() for i, step in enumerate(_steps(job))
+               if _uses(step)[0] == "actions/upload-artifact" and isinstance(step.get("with"), dict)
+               and step["with"].get("name") == PRECOMPILED_SET]
+    job = wf["jobs"].get(PRECOMPILED_JOB[1]) or {}
+    steps = _steps(job)
+    if [job_id for job_id, _ in uploads] != [PRECOMPILED_JOB[1]]:
+        out.append(f"must be the one job that uploads {PRECOMPILED_SET}, once, got {uploads}")
+    else:
+        index = uploads[0][1]
+        merge = steps[index - 1] if index else {}
+        if set(merge) != {"name", "env", "run"} or merge["env"] != PRECOMPILED_DIGESTS_ENV \
+                or str(merge["run"]).strip() != PRECOMPILED_MERGE_RUN:
+            out.append(f"must run exactly `{PRECOMPILED_MERGE_RUN}` (no key but name and env, which is "
+                       f"{PRECOMPILED_DIGESTS_ENV}) in the step right before it uploads {PRECOMPILED_SET}: digests read "
+                       "from the artifacts change with the binaries")
+        if "if" in steps[index]:
+            out.append(f"must upload {PRECOMPILED_SET} without an `if:`, only after the merge accepted it")
+    if PRECOMPILED_BUILD_JOB not in _needs(job):
+        out.append(f"must need {PRECOMPILED_BUILD_JOB}, whose outputs are the digests")
+    builder = wf["jobs"].get(PRECOMPILED_BUILD_JOB)
+    builder = builder if isinstance(builder, dict) else {}
+    legs = ((builder.get("strategy") or {}).get("matrix") or {}).get("include") or []
+    targets = [target for leg in legs for target in str(leg.get("targets", "")).split(",")]
+    hashes = [step for step in _steps(builder) if step.get("id") == "digests" and set(step) <= {"name", "id", "run"}
+              and str(step.get("run", "")).strip() == PRECOMPILED_HASH_RUN]
+    if not targets or len(hashes) != 1 or builder.get("outputs") != {
+            target: f"${{{{ steps.digests.outputs.{target} }}}}" for target in targets}:
+        out.append(f"{PRECOMPILED_BUILD_JOB} must declare one output for each target of its matrix, "
+                   "`<target>: ${{ steps.digests.outputs.<target> }}` (a matrix overwrites one its jobs share), from its "
+                   f"step `digests`, which runs exactly `{PRECOMPILED_HASH_RUN}`")
+    return out
 
 
 def _artifact_lineage(wf: dict, job_id: str) -> list:
@@ -2712,6 +2871,9 @@ def check_job(workflow: str, job_id: str, job: dict, wf: dict) -> list:
             for step in steps[:first_publish] for line in _code_lines(step.get("run"))):
         flag("reinspect", "must run `package-inspect.py archive … --strict` on the downloaded artifact before the "
                           "first publishing step (the versions gate does not prove the bytes a sibling job built)")
+    if (workflow, job_id) == FLUTTER_JOB:
+        for message in _flutter_swift_problems(wf, job, steps[:first_publish]):
+            flag("flutter-swift", message)
     if any(_invokes(line, "npm", NPM_UPLOAD) for step in steps for line in _code_lines(step.get("run"))) and not any(
             _records_operands(line, npm_inspector(adapter)) for step in steps[:first_publish] for line in _code_lines(step.get("run"))):
         flag("npm-operand", f"re-inspect with `package-inspect.py archive … --strict --record \"{NPM_RECORD}\"` "
@@ -2768,6 +2930,11 @@ def check(workflows: pathlib.Path) -> tuple:
             findings += _mcp_registry_contract_problems(wf)
         if name == PAGES_WORKFLOW:
             findings += _pages_contract_problems(wf)
+        findings += [Finding(name, job_id, "flutter-stage", message, -1)
+                     for job_id, message in _flutter_stage_problems(name, wf)]
+        if name == PRECOMPILED_JOB[0]:
+            findings += [Finding(*PRECOMPILED_JOB, "flutter-precompiled", message, -1)
+                         for message in _flutter_precompiled_problems(wf)]
         top = wf.get("permissions")
         if not (isinstance(top, dict) and not _write_permissions(top)) and top != "read-all":
             findings.append(Finding(name, "(workflow)", "permissions",
@@ -3066,6 +3233,40 @@ PYPI_LIVE = ("      - name: compare the files PyPI already serves with the inspe
              f"        run: {PYPI_LIVE_RUN}\n")
 PYPI_END = "          skip-existing: true\n"
 FLUTTER_PUBLISH = "      - name: publish (OIDC)\n"
+FLUTTER_SWIFT_ENV = ("        env:\n"
+                     "          SWIFT_PACKAGE_SHA256: ${{ needs.swift-package.outputs.sha256 }}\n")
+FLUTTER_SWIFT_ADD = (FLUTTER_SWIFT_ENV + "        run: python3 scripts/flutter-swift-package.py add --package "
+                     "/tmp/flutter-validation/bindings/flutter --archive flutter-swift-package/flutter-swift-package.tar.gz "
+                     '--sha256 "$SWIFT_PACKAGE_SHA256"\n')
+FLUTTER_SWIFT_BUNDLED = ("        run: |\n"
+                         "          (cd flutter-swift-package && sha256sum -c flutter-swift-package.sha256)\n"
+                         "          python3 scripts/flutter-swift-package.py add --package /tmp/flutter-validation/bindings/"
+                         "flutter --archive flutter-swift-package/flutter-swift-package.tar.gz\n")
+FLUTTER_SWIFT_HASH = ('          echo "sha256=$(shasum -a 256 flutter-swift-package/flutter-swift-package.tar.gz | cut -c 1-64)" '
+                      '>> "$GITHUB_OUTPUT"\n')
+PRECOMPILED_MERGE = ("        env:\n"
+                     "          BINARIES_SHA256: ${{ toJSON(needs.release.outputs) }}\n"
+                     "        run: python3 scripts/flutter-precompiled.py merge --out unsigned/binaries --manifest-dir "
+                     '"$RUNNER_TEMP/package/rust" --sha256 "$BINARIES_SHA256" built/android built/ios\n')
+PRECOMPILED_OUTPUT = "      aarch64-apple-ios: ${{ steps.digests.outputs.aarch64-apple-ios }}\n"
+PRECOMPILED_DIGESTS = ('        run: python3 scripts/flutter-precompiled.py digests --dir "$RUNNER_TEMP/binaries" '
+                       '>> "$GITHUB_OUTPUT"\n')
+PRECOMPILED_WHERE = "flutter-precompiled.yml › collect [flutter-precompiled]"
+# How a job that publishes, builds or hands over something to sign takes the staged Flutter package. The step's
+# name makes each anchor unique: five jobs of flutter.yml extract the same archive.
+STAGE_ENV = "          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}\n"
+STAGE_RUN = ('python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz '
+             '--sha256 "$STAGE_SHA256" --output /tmp/flutter-validation/bindings/flutter\n')
+STAGE_PUBLISH = ("      - name: unpack the same portable candidate the builds consumed\n        working-directory: .\n"
+                 "        env:\n" + STAGE_ENV + "        run: " + STAGE_RUN)
+STAGE_SWIFT = ("      - name: build the Swift package from the portable candidate\n        id: build\n"
+               "        working-directory: .\n        env:\n" + STAGE_ENV + "        run: |\n          " + STAGE_RUN)
+STAGE_COLLECT = ("        env:\n" + STAGE_ENV + "        run: python3 scripts/stage-flutter-package.py --extract "
+                 'unsigned/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output "$RUNNER_TEMP/package"\n')
+STAGE_HASH = ('          echo "sha256=$(shasum -a 256 flutter-artifact/flutter-stage.tar.gz | cut -c 1-64)" '
+              '>> "$GITHUB_OUTPUT"\n')
+STAGE_OUTPUT = "      sha256: ${{ steps.pack.outputs.sha256 }}\n"
+STAGE_BESIDE = "          (cd flutter-artifact && shasum -a 256 flutter-stage.tar.gz > flutter-stage.sha256)\n"
 # Only the publish job follows its Flutter SDK step with the locked resolution.
 FLUTTER_LOCKED_GET = ("          flutter-version: 3.47.9\n          channel: stable\n"
                       "      - run: flutter pub get --enforce-lockfile\n")
@@ -4071,6 +4272,135 @@ MUTATIONS = (
     ("python release re-inspects only after publishing", P, [
         ("python.yml", PY_REINSPECT, ""), ("python.yml", PYPI_END, PYPI_END + PY_REINSPECT)], {}, 1,
      "python.yml › release [reinspect]"),
+    # -- the iOS library inside the Flutter package
+    ("flutter publish drops the Swift package", P, [("flutter.yml", FLUTTER_SWIFT_ADD, "        run: true\n")], {}, 1,
+     "flutter.yml › publish [flutter-swift]"),
+    ("flutter publish reads the Swift package's digest from the artifact", P, [
+        ("flutter.yml", FLUTTER_SWIFT_ADD, FLUTTER_SWIFT_BUNDLED)], {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("flutter publish takes the digest beside the Swift package as the expected one", P, [
+        ("flutter.yml", FLUTTER_SWIFT_ADD, FLUTTER_SWIFT_ADD.replace(
+            '"$SWIFT_PACKAGE_SHA256"', '"$(cut -c 1-64 flutter-swift-package/flutter-swift-package.sha256)"'))],
+     {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("flutter publish sets the Swift package's digest again in the script", P, [
+        ("flutter.yml", FLUTTER_SWIFT_ADD, FLUTTER_SWIFT_ADD.replace(
+            "        run: ", "        run: |\n          SWIFT_PACKAGE_SHA256=$(cat flutter-swift-package/sha256)\n          "))],
+     {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("flutter publish takes another job's digest for the Swift package", P, [
+        ("flutter.yml", FLUTTER_SWIFT_ADD, FLUTTER_SWIFT_ADD.replace("needs.swift-package.", "needs.stage."))],
+     {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("flutter publish does not need the job that built the Swift package", P, [
+        ("flutter.yml", "needs: [stage, test, build-android, swift-package, build-ios]",
+         "needs: [stage, test, build-android, build-ios]")], {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("the Swift package's digest is not the one of the built archive", P, [
+        ("flutter.yml", FLUTTER_SWIFT_HASH, '          echo "sha256=$(cat flutter-artifact/swift.sha256)" >> "$GITHUB_OUTPUT"\n')],
+     {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("the Swift package's digest comes from another step", P, [
+        ("flutter.yml", "      sha256: ${{ steps.build.outputs.sha256 }}\n", "      sha256: ${{ steps.other.outputs.sha256 }}\n")],
+     {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("flutter publish inspects without --swift-package", P, [("flutter.yml", " --swift-package --record", " --record")],
+     {}, 1, "flutter.yml › publish [flutter-swift]"),
+    ("flutter publish adds the Swift package after the inspection", P, [
+        ("flutter.yml", FLUTTER_SWIFT_ADD, "        run: true\n"),
+        ("flutter.yml", FLUTTER_PUBLISH, "      - working-directory: .\n" + FLUTTER_SWIFT_ADD
+         + FLUTTER_PUBLISH)], {}, 1, "flutter.yml › publish [flutter-swift]"),
+    # -- the staged Flutter package: every job compares it with the digest of the job that packed it
+    ("flutter publish compares the staged package with the digest beside it", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace("        env:\n" + STAGE_ENV, "").replace(
+            "        run: ", "        run: |\n          (cd flutter-artifact && sha256sum -c flutter-stage.sha256)\n"
+            "          ").replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1, "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish extracts the staged package without a digest", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish takes the digest beside the staged package as the expected one", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(
+            '"$STAGE_SHA256"', '"$(cut -c 1-64 flutter-artifact/flutter-stage.sha256)"'))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish sets the staged package's digest again in the script", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(
+            "        run: ", "        run: |\n          STAGE_SHA256=$(cut -c 1-64 flutter-artifact/*.sha256)\n          "))],
+     {}, 1, "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish takes another job's digest for the staged package", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace("needs.stage.", "needs.swift-package."))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish unpacks the staged package with tar", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH.replace(
+            STAGE_RUN, "tar -xzf flutter-artifact/*.tar.gz -C /tmp/flutter-validation/bindings/flutter\n"))], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish unpacks the staged package a second time, unchecked", P, [
+        ("flutter.yml", STAGE_PUBLISH, STAGE_PUBLISH + "      - working-directory: .\n        run: tar -xzf "
+         "flutter-artifact/flutter-stage.tar.gz -C /tmp/flutter-validation/bindings/flutter\n")], {}, 1,
+     "flutter.yml › publish [flutter-stage]"),
+    ("flutter publish does not need the job that packed the staged package", P, [
+        ("flutter.yml", "needs: [stage, test, build-android, swift-package, build-ios]",
+         "needs: [test, build-android, swift-package, build-ios]")], {}, 1, "flutter.yml › publish [flutter-stage]"),
+    ("the Swift package is built from a staged package without a digest", P, [
+        ("flutter.yml", STAGE_SWIFT, STAGE_SWIFT.replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1,
+     "flutter.yml › swift-package [flutter-stage]"),
+    ("a job that publishes nothing extracts the staged package without a digest", P, [
+        ("flutter-qualification.yml", ' --sha256 "$STAGE_SHA256" --output "$package"\n', ' --output "$package"\n')], {}, 1,
+     "flutter-qualification.yml › swift-package [flutter-stage]"),
+    ("the binaries to sign are built from a staged package without a digest", P, [
+        ("flutter-precompiled.yml", ' --sha256 "$STAGE_SHA256" \\\n            --output /tmp/flutter-validation/bindings/'
+         "flutter\n          python3 scripts/flutter-precompiled.py check-config",
+         " \\\n            --output /tmp/flutter-validation/bindings/flutter\n"
+         "          python3 scripts/flutter-precompiled.py check-config")], {}, 1,
+     "flutter-precompiled.yml › release [flutter-stage]"),
+    ("the staged package beside the set to sign has no digest", P, [
+        ("flutter-precompiled.yml", STAGE_COLLECT, STAGE_COLLECT.replace(' --sha256 "$STAGE_SHA256"', ""))], {}, 1,
+     "flutter-precompiled.yml › collect [flutter-stage]"),
+    ("the staged package's digest is not the one of the packed archive", P, [
+        ("flutter.yml", STAGE_HASH, '          echo "sha256=$(cat flutter-artifact/flutter-stage.sha256)" >> "$GITHUB_OUTPUT"\n')],
+     {}, 1, "flutter.yml › stage [flutter-stage]"),
+    ("the staged package's digest is written before the archive is packed", P, [
+        ("flutter.yml", STAGE_HASH, ""), ("flutter.yml", "          mkdir flutter-artifact\n",
+                                          STAGE_HASH + "          mkdir flutter-artifact\n")], {}, 1,
+     "flutter.yml › stage [flutter-stage]"),
+    ("the staged package's digest comes from another step", P, [
+        ("flutter-precompiled.yml", STAGE_OUTPUT, "      sha256: ${{ steps.config.outputs.sha256 }}\n")], {}, 1,
+     "flutter-precompiled.yml › stage [flutter-stage]"),
+    ("the job that packs the staged package gives no digest", P, [
+        ("flutter-qualification.yml", "    outputs:\n" + STAGE_OUTPUT, "")], {}, 1,
+     "flutter-qualification.yml › stage [flutter-stage]"),
+    ("the staged package goes to the owner without the digest his program reads", P, [
+        ("flutter-precompiled.yml", STAGE_BESIDE, "")], {}, 1, "flutter-precompiled.yml › stage [flutter-stage]"),
+    # -- the Flutter binaries the owner signs
+    ("the set to sign is merged without the digests of its build jobs", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_MERGE, PRECOMPILED_MERGE.replace(' --sha256 "$BINARIES_SHA256"', ""))],
+     {}, 1, PRECOMPILED_WHERE),
+    ("the set to sign takes its digests from the artifacts", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_MERGE, PRECOMPILED_MERGE.replace(
+            '"$BINARIES_SHA256"', '"$(cat built/digests.json)"'))], {}, 1, PRECOMPILED_WHERE),
+    ("the set to sign has its digests set again in the script", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_MERGE, PRECOMPILED_MERGE.replace(
+            "        run: ", "        run: |\n          BINARIES_SHA256=$(cat built/digests.json)\n          "))],
+     {}, 1, PRECOMPILED_WHERE),
+    ("the set to sign takes the digests of another job", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_MERGE, PRECOMPILED_MERGE.replace("needs.release.", "needs.stage."))],
+     {}, 1, PRECOMPILED_WHERE),
+    ("the set to sign goes on when the merge refuses it", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_MERGE, "        continue-on-error: true\n" + PRECOMPILED_MERGE)],
+     {}, 1, PRECOMPILED_WHERE),
+    ("the set to sign changes between the comparison and the upload", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_MERGE, PRECOMPILED_MERGE
+         + "      - run: cp built/ios/*.a unsigned/binaries/\n")], {}, 1, PRECOMPILED_WHERE),
+    ("collect does not need the job that built the binaries", P, [
+        ("flutter-precompiled.yml", "needs: [stage, release]", "needs: [stage]")], {}, 1, PRECOMPILED_WHERE),
+    ("one output for every target, which the matrix overwrites", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_OUTPUT, "      sha256: ${{ steps.digests.outputs.sha256 }}\n")],
+     {}, 1, PRECOMPILED_WHERE),
+    ("a target is built and gives no digest", P, [("flutter-precompiled.yml", PRECOMPILED_OUTPUT, "")], {}, 1,
+     PRECOMPILED_WHERE),
+    ("a target gives the digest of another", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_OUTPUT, PRECOMPILED_OUTPUT.replace(
+            "outputs.aarch64-apple-ios ", "outputs.x86_64-apple-ios "))], {}, 1, PRECOMPILED_WHERE),
+    ("the digests are not those of the built binaries", P, [
+        ("flutter-precompiled.yml", PRECOMPILED_DIGESTS, '        run: cat flutter-artifact/digests >> "$GITHUB_OUTPUT"\n')],
+     {}, 1, PRECOMPILED_WHERE),
+    ("the job that uploads the set to sign has another name", P, [
+        ("flutter-precompiled.yml", "  collect:\n", "  gather:\n")], {}, 1, PRECOMPILED_WHERE),
+    ("another job uploads the set to sign", P, [
+        ("flutter-precompiled.yml", "          name: flutter-precompiled-${{ matrix.platform }}\n",
+         "          name: flutter-precompiled-unsigned\n")], {}, 1, PRECOMPILED_WHERE),
     # -- the PyPI comparison: skip-existing skips a live file by name alone
     ("python release drops its PyPI comparison", P, [("python.yml", PYPI_LIVE, "")], {}, 1,
      "python.yml › release [pypi-live]"),
@@ -4188,15 +4518,15 @@ MUTATIONS = (
      "mobile.yml › ios [tag-cache]"),
     # -- no cache at all in a job that publishes
     ("the Dart SDK of the publish job from the cache, by default", P, [("flutter.yml", DART_CACHE_OFF, "")], {}, 1,
-     "flutter.yml › publish [publish-cache] (step 5) dart-lang/setup-dart caches (cache: 'true')"),
+     "flutter.yml › publish [publish-cache] (step 7) dart-lang/setup-dart caches (cache: 'true')"),
     ("the Dart SDK of the publish job from the cache, asked for", P, [
         ("flutter.yml", DART_CACHE_OFF, "          cache: true\n")], {}, 1,
-     "flutter.yml › publish [publish-cache] (step 5)"),
+     "flutter.yml › publish [publish-cache] (step 7)"),
     ("the packages of the Flutter publish job from a cache", P, [
         ("flutter.yml", FLUTTER_LOCKED_GET, FLUTTER_LOCKED_GET.replace("          flutter-version: 3.47.9\n",
                                                                        "          flutter-version: 3.47.9\n"
                                                                        "          pub-cache: true\n"))], {}, 1,
-     "flutter.yml › publish [publish-cache] (step 6) subosito/flutter-action caches"),
+     "flutter.yml › publish [publish-cache] (step 8) subosito/flutter-action caches"),
     ("a cache in a publishing job, kept off every tag", P, [
         ("python.yml", PYPI, "      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0\n"
                              "        if: ${{ !startsWith(github.ref, 'refs/tags/') }}\n        with:\n"

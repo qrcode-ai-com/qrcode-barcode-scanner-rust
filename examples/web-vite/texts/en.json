@@ -23,10 +23,10 @@
   },
   "meta": {
     "title": "Scan a QR code or barcode from an image | QR Code AI",
-    "description": "Read every QR code and barcode in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device. EAN, UPC, Code 128 and more.",
-    "share": "Read every QR code and barcode in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device.",
+    "description": "Read the QR codes and barcodes in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device. EAN, UPC, Code 128 and more.",
+    "share": "Read the QR codes and barcodes in a photo or a screenshot, in your browser. Free, open source, and the image stays on your device.",
     "image": "The page after a scan: a parcel label with its QR code and its Code 128 barcode outlined, and a card for each with the text it holds",
-    "app": "Read every QR code and barcode in an image, in the browser. The image stays on the device.",
+    "app": "Read the QR codes and barcodes in an image, in the browser. The image stays on the device.",
     "features": [
       "Scan a QR code from an image",
       "Scan a barcode from an image",

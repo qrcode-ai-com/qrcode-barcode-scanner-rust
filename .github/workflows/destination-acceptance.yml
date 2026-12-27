@@ -828,7 +828,9 @@ jobs:
   # pubdev-package: its runner, its toolchain, its build checks and its device share no step with
   # the Android ones but the app's creation and the lockfile check (scripts/pubdev-resolution.py),
   # and either half can be dispatched alone. The template of Flutter 3.50.1 again, the same exact
-  # hosted version, and rustup, cargo and rustc out of reach: the pod the package ships
+  # hosted version, and rustup, cargo and rustc out of reach. The version decides how the app takes
+  # it. One that carries ios/qr_barcode_scanner, the Swift package: Swift Package Manager embeds the
+  # library built in it, and no pod is installed. One without it (0.15.0 and earlier): the pod
   # (ios/qr_barcode_scanner.podspec) runs cargokit in a build phase, which must then link the
   # signed precompiled static libraries of the package's crate hash, or the build fails. The scan
   # runs through the same drivers on an iPhone simulator, and the host judges the three reports.
@@ -892,8 +894,8 @@ jobs:
         run: |
           python3 scripts/pubdev-resolution.py --app "$APP" --package "$PACKAGE" --version "$PUBDEV_VERSION" \
             --record receipt/pubdev-resolution.json
-      # flutter build installs the package's pod with CocoaPods, then runs xcodebuild, where the
-      # pod's "Build Rust library" phase runs cargokit before the pod compiles.
+      # Without a Swift package, flutter build installs the package's pod with CocoaPods, then runs
+      # xcodebuild, where the pod's "Build Rust library" phase runs cargokit before the pod compiles.
       - name: Build the new app for the iOS simulator
         run: |
           set -euo pipefail
@@ -901,11 +903,36 @@ jobs:
           cd "$APP"
           flutter build ios --simulator --debug -v > "$RUNNER_TEMP/pubdev/build.log" 2>&1 \
             || { tail -n 200 "$RUNNER_TEMP/pubdev/build.log"; exit 1; }
+          if [ -d "$PACKAGE_ROOT/ios/$PACKAGE" ]; then manager=swift; else manager=cocoapods; fi
+          echo "IOS_MANAGER=$manager" >> "$GITHUB_ENV"
+      # The program refuses Flutter's Swift Package Manager warning, an installed pod and any library
+      # but the package's own, and prints the crate hash and the identity of what the app embeds.
+      - name: The versions it built with, the Swift package and the app
+        if: env.IOS_MANAGER == 'swift'
+        run: |
+          set -euo pipefail
+          flutter_line=$(flutter --version | sed -n '/^Flutter /p')
+          python3 scripts/flutter-swift-package.py judge --package "$PACKAGE_ROOT" --app "$APP" \
+            --log "$RUNNER_TEMP/pubdev/build.log" --simulator > "$RUNNER_TEMP/pubdev/judge.txt"
+          {
+            echo "### pub.dev package $PACKAGE $PUBDEV_VERSION in a new Flutter app, iOS simulator build"
+            echo
+            echo '```'
+            echo "$flutter_line"
+            xcodebuild -version | paste -sd ' ' -
+            cat "$RUNNER_TEMP/pubdev/judge.txt"
+            echo "rustup, cargo and rustc: not reachable during the build"
+            echo "build path: the Swift package's built library"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY" receipt/ios-build.txt
+          case "$flutter_line" in "Flutter $EXPECTED_FLUTTER "*) ;; *) echo "expected Flutter $EXPECTED_FLUTTER"; exit 1 ;; esac
+          echo "BUILD_PATH=the library of the package's Swift package" >> "$GITHUB_ENV"
       # cargokit keeps each file whose signature it verified in precompiled/<crate hash>/ under its
       # target temporary directory, named by Rust target. With no Rust tool reachable, a build that
       # passed linked those files: that is the build path the receipt records. Each architecture
       # of the linked library must have its simulator target among them.
       - name: The versions it built with, the pod, the precompiled libraries and the app
+        if: env.IOS_MANAGER == 'cocoapods'
         run: |
           set -euo pipefail
           # Collect everything first, assert after the summary is written.

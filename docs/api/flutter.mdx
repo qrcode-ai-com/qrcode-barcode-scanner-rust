@@ -57,6 +57,10 @@ With AGP 9, the app keeps `android.newDsl=false` in
 
 ## Precompiled or built native library
 
+On iOS with Swift Package Manager, the package holds the library already built,
+and this section does not apply ([below](#swift-package-manager-and-cocoapods-on-ios)).
+It is about Android, and iOS with CocoaPods.
+
 The package ships `rust/cargokit.yaml`. When your app builds, cargokit, which
 drives the Rust part of the build, first looks for a native library
 precompiled from the exact package sources, in a GitHub release of the engine
@@ -84,21 +88,33 @@ Android, the **NDK (r28+)**, which aligns the native library for 16 KB memory
 pages. A one-time `rustup` install; no Rust knowledge required.
 </Warning>
 
-## CocoaPods on iOS
+## Swift Package Manager and CocoaPods on iOS
 
-On iOS the plugin is a CocoaPods pod: its build phase runs cargokit. Keep
-CocoaPods installed on the Mac that builds, even in an app that uses Swift
-Package Manager for its other plugins; `flutter build` runs both. The plugin does
-not support Swift Package Manager yet, and Flutter 3.50.1 says so when it builds:
+Flutter chooses how your app takes the plugin; you have nothing to set.
+
+- **Swift Package Manager**, the default since Flutter 3.44. The package holds the
+  library already built, for devices and for Apple silicon and Intel simulators,
+  in `ios/qr_barcode_scanner`, and Xcode embeds it in the app. The Mac that builds
+  needs neither CocoaPods nor Rust for this plugin, nothing is downloaded from
+  GitHub, and `cargokit_options.yaml` changes nothing on iOS.
+- **CocoaPods**, with an earlier Flutter, in an app that turned Swift Package
+  Manager off, and in a Flutter module that an existing app takes as a pod. Keep
+  CocoaPods installed on the Mac that builds: the build phase of the pod runs
+  cargokit, as described above.
+
+An app made with an earlier Flutter keeps its `Podfile`, and `flutter build` runs
+CocoaPods as long as that file is there. When no plugin needs a pod any more,
+Flutter says so and gives the steps to remove it.
+
+Version 0.15.0 and earlier are pods only, and Flutter 3.44 and later print this
+line when they build an app with one of them. The app builds and scans; it needs
+CocoaPods:
 
 ```text
 The following plugins do not support Swift Package Manager for ios:
   - qr_barcode_scanner
 This will become an error in a future version of Flutter.
 ```
-
-The app of the evidence below was made with that version of Flutter. It built
-and scanned with that line.
 
 ## Native consumer evidence
 

@@ -24,7 +24,7 @@
     "description": "Demo de código abierto para escanear un código QR o de barras desde una foto o una captura de pantalla, en tu navegador. La imagen no sale de tu dispositivo.",
     "share": "Escanea códigos QR y de barras desde una foto o una captura de pantalla, en tu navegador. Demo gratis y de código abierto, sin subir la imagen.",
     "image": "La página después de escanear: la etiqueta de un paquete con su código QR y su código de barras enmarcados, y una ficha con el contenido de cada uno",
-    "app": "Demo de código abierto que lee todos los códigos QR y de barras de una imagen, en el navegador. La imagen se queda en el dispositivo.",
+    "app": "Demo de código abierto que lee los códigos QR y de barras de una imagen, en el navegador. La imagen se queda en el dispositivo.",
     "features": [
       "Escanear un código QR desde una imagen",
       "Leer un código de barras desde una imagen",

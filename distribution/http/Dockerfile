@@ -9,7 +9,7 @@ FROM cgr.dev/chainguard/node:latest@sha256:707831aeb4f176a0acc04436a846375386fed
 
 ARG SOURCE_REVISION=""
 LABEL org.opencontainers.image.title="QR Code & Barcode Scanner HTTP service" \
-      org.opencontainers.image.description="Send an image over HTTP and get back every QR code and barcode it holds, as JSON. Open source and self-hosted: images are scanned in memory and never stored." \
+      org.opencontainers.image.description="Send an image over HTTP and get back its QR codes and barcodes as JSON. Open source and self-hosted: images are scanned in memory and never stored." \
       org.opencontainers.image.version="0.1.10" \
       org.opencontainers.image.licenses="MIT AND Apache-2.0 AND ISC" \
       org.opencontainers.image.source="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust" \

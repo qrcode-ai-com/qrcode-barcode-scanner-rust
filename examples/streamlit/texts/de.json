@@ -2,7 +2,7 @@
   "tab_title": "QR-Code-Scanner und Barcode-Scanner: Python-Demo",
   "menu": "Sprache",
   "title": "QR-Code-Scanner und Barcode-Scanner",
-  "intro": "Dieser QR-Code-Scanner liest jeden QR-Code und jeden Barcode in einem Bild und zeigt dir den genauen Text. Die Seite ist die Python-Demo unseres Open-Source-Scanners. {pick}",
+  "intro": "Dieser QR-Code-Scanner liest die QR-Codes und Barcodes in einem Bild und zeigt dir ihren genauen Text. Die Seite ist die Python-Demo unseres Open-Source-Scanners. {pick}",
   "pick": "Wähle ein Bild und sieh nach, was in seinen Codes steht.",
   "pick_or_upload": "Wähle ein Bild und sieh nach, was in seinen Codes steht, oder lade ein eigenes hoch.",
   "samples": {
@@ -146,7 +146,7 @@
   "ask_title": "Eine KI fragen",
   "ask_note": "ChatGPT, Claude, Grok und Perplexity öffnen sich mit einer Frage zu dieser App. Bei Gemini, Copilot, DeepSeek, Meta AI und Qwen fügst du die Frage von unten ein. Manchmal ist eine Anmeldung nötig. Prüfe die Antwort in der Dokumentation.",
   "ask_open": "Frage als Text kopieren",
-  "prompt": "Wie starte ich diese Streamlit-App auf meinem Computer und passe sie an meine eigenen Bilder an? Es geht um die Python-Demo von QR Code & Barcode Scanner, dem Open-Source-Scanner von QR Code AI. Kontext, bitte an den Quellen prüfen: Die App liest jeden QR-Code und jeden Barcode in einem Bild, zeigt jeden Code neben dem Bild, markiert ihn dort, wo die Engine ihn gemessen hat, und zeigt den vollständigen Bericht. Das Bild wird im Arbeitsspeicher des Servers gelesen, die App speichert nichts. Lies zuerst die öffentlichen Seiten unten und zitiere sie; wenn eine Seite nicht erreichbar ist oder sich etwas nicht prüfen lässt, sag es. Gib mir das kürzeste Beispiel, das funktioniert, und die Ausgabe, die ich sehen soll, danach die Grenzen und die Lizenz. Erfinde keine Installationsbefehle, Messwerte oder Vergleiche. Antworte auf Deutsch. Öffentliche Quellen: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md https://qrcode-ai.com/de-DE/qr-code-scanner https://qrcode-ai.com/de-DE/barcode-scanner",
+  "prompt": "Wie starte ich diese Streamlit-App auf meinem Computer und passe sie an meine eigenen Bilder an? Es geht um die Python-Demo von QR Code & Barcode Scanner, dem Open-Source-Scanner von QR Code AI. Kontext, bitte an den Quellen prüfen: Die App liest die QR-Codes und Barcodes in einem Bild, zeigt jeden Code neben dem Bild, markiert ihn dort, wo die Engine ihn gemessen hat, und zeigt den vollständigen Bericht. Das Bild wird im Arbeitsspeicher des Servers gelesen, die App speichert nichts. Lies zuerst die öffentlichen Seiten unten und zitiere sie; wenn eine Seite nicht erreichbar ist oder sich etwas nicht prüfen lässt, sag es. Gib mir das kürzeste Beispiel, das funktioniert, und die Ausgabe, die ich sehen soll, danach die Grenzen und die Lizenz. Erfinde keine Installationsbefehle, Messwerte oder Vergleiche. Antworte auf Deutsch. Öffentliche Quellen: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md https://qrcode-ai.com/de-DE/qr-code-scanner https://qrcode-ai.com/de-DE/barcode-scanner",
   "steps_title": "So funktioniert es",
   "steps": [
     {
@@ -184,7 +184,7 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "In einem Bild dürfen verschiedene Formate vorkommen: Alle Codes stehen dann in einem Bericht. Wo die Grenzen liegen, sagt der Abschnitt [Unterstützte Formate](supported) der Dokumentation.",
+  "formats_text": "In einem Bild dürfen verschiedene Formate vorkommen: Die Codes stehen dann in einem Bericht. Wo die Grenzen liegen, sagt der Abschnitt [Unterstützte Formate](supported) der Dokumentation.",
   "runtimes_title": "Dieselbe Engine in anderen Sprachen",
   "runtimes_text": "Die Pakete für Rust, Node.js, den Browser und Python enthalten die Engine. Die Pakete für Go und PHP haben keinen eigenen Decoder: Sie starten `qrscan` und geben dir den Bericht zurück. Alle Installationswege stehen in der [deutschen Beschreibung des Scanners](repository).",
   "thousands": "."

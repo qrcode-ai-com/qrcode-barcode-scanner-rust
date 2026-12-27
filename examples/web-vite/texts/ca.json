@@ -24,7 +24,7 @@
     "description": "Escaneja un codi QR o un codi de barres d'una foto o d'una captura de pantalla, gratis i al navegador. Codi obert, i la imatge es queda al teu dispositiu.",
     "share": "Escaneja un codi QR o un codi de barres d'una foto o d'una captura de pantalla, directament al navegador. Gratuït, de codi obert i sense pujar res.",
     "image": "La pàgina després d'un escaneig: una etiqueta de paquet amb el codi QR i el codi de barres emmarcats i una targeta amb el text de cada codi",
-    "app": "Demostració de codi obert que llegeix al navegador tots els codis QR i codis de barres d'una imatge. La imatge es queda al dispositiu.",
+    "app": "Demostració de codi obert que llegeix al navegador els codis QR i codis de barres d'una imatge. La imatge es queda al dispositiu.",
     "features": [
       "Escanejar un codi QR d'una imatge",
       "Escanejar un codi de barres d'una imatge",
