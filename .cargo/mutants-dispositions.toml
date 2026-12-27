@@ -1073,6 +1073,16 @@ reason = """\
   still map to different slots, and each trial is found where it was stored"""
 
 [[mutant]]
+file = "crates/qrcode-ai-scanner/src/score/shown.rs"
+line = 296
+column = 82
+mutation = "replace <= with > in Line::read"
+category = "equivalent"
+reason = """\
+  it turns every answer of `tone` into its opposite, and the only reader compares two of them for \
+  a change: a sample that is neither dark nor light is None before the comparison, and stays None"""
+
+[[mutant]]
 file = "crates/qrcode-ai-scanner/src/score/structural.rs"
 line = 98
 column = 33

@@ -556,6 +556,54 @@ mod tests {
         }
     }
 
+    /// A line reads its two tones and where they change, whatever strays over
+    /// it, and however short it is.
+    #[test]
+    fn a_line_reads_its_two_tones_and_where_they_change() {
+        let read = |greys: &[u8], from: f32, to: f32| {
+            let width = u32::try_from(greys.len()).unwrap();
+            let img = picture(width, 3, |x, _| greys[x as usize]);
+            Line::read(&img, (from, 1.5), (to, 1.5))
+        };
+        // bars of ten pixels, with three black pixels on the first one and
+        // three white ones on the second: under a twentieth of the line each
+        let mut bars: Vec<u8> = (0..100)
+            .map(|x| if x / 10 % 2 == 0 { 100 } else { 150 })
+            .collect();
+        bars[2..5].fill(0);
+        bars[14..17].fill(255);
+        let line = read(&bars, 0.0, 100.0).unwrap();
+        assert_eq!((line.length, line.gap), (100.0, 50.0));
+        // the greys are whole numbers: a cut is right to a tenth of a pixel
+        let changes = |line: &Line, wanted: &[f32]| {
+            line.cuts.len() == wanted.len()
+                && std::iter::zip(&line.cuts, wanted).all(|(cut, at)| (cut - at).abs() < 0.1)
+        };
+        let ends = [10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0];
+        assert!(changes(&line, &ends), "{line:?}");
+        // too short to leave a sample to noise: its extremes are its tones
+        let two = [100, 100, 100, 100, 200, 200, 200, 200];
+        let line = read(&two, 0.0, 8.0).unwrap();
+        assert!(line.gap == 100.0 && changes(&line, &[4.0]), "{line:?}");
+        // a line of one pixel is read, a shorter one is not
+        assert_eq!(read(&two, 3.0, 4.0).map(|line| line.length), Some(1.0));
+        assert_eq!(read(&two, 3.0, 3.75), None);
+    }
+
+    /// The ends of a line are its first and its last change of tone, each from
+    /// its own side.
+    #[test]
+    fn the_ends_of_a_line_are_counted_from_each_side() {
+        let line = |cuts: &[f32]| Line {
+            length: 30.0,
+            gap: 200.0,
+            cuts: cuts.to_vec(),
+        };
+        let ends = |cuts: &[f32]| line(cuts).ends().collect::<Vec<_>>();
+        assert_eq!(ends(&[4.0, 9.0, 20.0]), [4.0, 10.0]);
+        assert_eq!(ends(&[]), [0.0; 0]);
+    }
+
     /// The narrowest bars of a linear symbol give its size, along the scan
     /// line and the lines beside it, at any angle.
     #[test]
@@ -698,6 +746,27 @@ mod tests {
         );
         let shown = measure(&img, &found(Symbology::QrCode, Some(3), aside));
         assert_eq!(shown.textured, None);
+    }
+
+    /// A square holds two tones when they are more than half of the gap apart:
+    /// half of it is still the noise of one.
+    #[test]
+    fn half_of_the_gap_is_not_a_drawing() {
+        let of = |mark: u8| {
+            let (img, outline) = drawn(3, 12, 48, [0, 200], |column, row, dx, _, tone| {
+                let inside = (12..17).contains(&column) && (12..17).contains(&row);
+                if inside && tone == 0 && dx >= 5 {
+                    mark
+                } else {
+                    tone
+                }
+            });
+            let shown = measure(&img, &found(Symbology::QrCode, Some(3), outline));
+            assert_eq!(shown.gap, Some(200.0), "{shown:?}");
+            shown.textured.unwrap()
+        };
+        assert_eq!(of(100), 0.0);
+        assert!(of(110) > 0.0);
     }
 
     /// Nothing is said of a symbol no reader placed, nor of a flat picture.
