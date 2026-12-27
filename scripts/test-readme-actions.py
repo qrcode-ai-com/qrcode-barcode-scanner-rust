@@ -376,7 +376,7 @@ class ReadmeActions(unittest.TestCase):
         self.assertEqual((text.count('### Ask AI'), text.count('<details>')), (1, 1))
         pictures = [url.split('/')[-1] for url in re.findall(r'!\[[^\]]+\]\((https://[^)\s]+)\)', text)
                     if '/docs/assets/actions/' not in url]
-        self.assertEqual(pictures, ['market.jpg', 'parcel.jpg', 'coffee-without-code.jpg'])
+        self.assertEqual(pictures, ['market.jpg', 'coffee-without-code.jpg'])
         self.assertIn('https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner', re.search(r'```text\n(What|How)(.+)\n```', text)[2])
 
     def test_the_artifact_hub_listing_keeps_its_block_and_pictures_without_html(self):

@@ -627,7 +627,7 @@ this entry in `~/.config/amp/settings.json`, which you can also add by hand:
 }
 ```
 
-![A yellow parcel closed with blue tape: its label holds a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
+![A green market table with vegetables: a QR code on a pesto tag, a Data Matrix on a basil card, a barcode on a price card for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
 
 Step by step:
 [QR codes in Amp](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/amp),
@@ -654,18 +654,21 @@ the folder of the thread, so `scan_file` reads the pictures of that project. A
 server named `qrscan` in your Amp settings takes the place of this one. Amp
 describes the file in [MCP servers in skills](https://ampcode.com/docs/customize/skills).
 
-#### Try it on a label
+#### Try it on a market table
 
-Save the picture above, [parcel.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/parcel.jpg),
+Save the picture above, [market.jpg](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/market.jpg),
 in the open project and ask:
 
-> Read every code in parcel.jpg with the profiles fast, frame and full.
+> Read every code in market.jpg with the profile full.
 > Give the format and the exact text of each code. Do not open the link.
 
-| Format | Text in the three profiles | What to compare |
+| Format | Text | What to compare |
 | --- | --- | --- |
-| QR code | `https://qrc-ai.com/76xMa` | The whole address. With a capital `A` at the end, it is another link. |
-| Code 128 | `STOCK-4827` | The text, hyphen included. |
+| QR code | `https://qrcode-ai.com` | The whole address. |
+| Data Matrix | `CRATE-07` | The text, hyphen included. |
+| Aztec | `PAID 14.50` | The total of the receipt. |
+| EAN-13 | `2400612002405` | The digits under the bars of the limes card. |
+| Code 128 | `48120612` | The digits under the bars of the receipt. |
 
 #### Check a link before you print it
 

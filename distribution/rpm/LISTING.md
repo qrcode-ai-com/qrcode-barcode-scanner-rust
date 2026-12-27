@@ -13,16 +13,16 @@ The values and the steps of the [COPR project](https://copr.fedorainfracloud.org
 | Contact | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
 | Internet access during builds | off |
 | Generate AppStream metadata | off: the package is a command, not a desktop application |
-| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. It shows a picture at its own width, over the right column when it is wider than 690 pixels: the two pictures are the 680-pixel copies, and the commands download the full ones. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
+| Description, Instructions | the two texts below; COPR reads CommonMark and shows no HTML. It shows a picture at its own width, over the right column when it is wider than 690 pixels: the market table is the 680-pixel copy, and the command downloads the full one. At the end of the description, paste the nine assistant links that follow `### Ask AI` in the [package page](README.md), without the folded prompt |
 
 ### Description
 
 ```markdown
 Read every QR code and barcode in an image file, on your own computer. **qrscan** prints a JSON report with the text, the format and the position of each code. No account, no upload, no network.
 
-![A yellow parcel with a label that carries a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel-680.jpg)
+![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market-680.jpg)
 
-One scan of this picture returns `https://qrc-ai.com/76xMa` and `STOCK-4827`.
+One scan of the [full picture](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg) returns its five texts: `https://qrcode-ai.com`, `CRATE-07`, `PAID 14.50`, `2400612002405` and `48120612`.
 
 **Formats**: QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family.
 
@@ -54,25 +54,11 @@ sudo dnf install qrcode-barcode-scanner
 ## Scan a first picture
 
 ```bash
-curl -fL -o parcel.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
-qrscan parcel.jpg --plain
-```
-
-The parcel carries a QR code and a Code 128 barcode, and the command prints the format and the text of both:
-
-```text
-qr_code	https://qrc-ai.com/76xMa
-code128	STOCK-4827
-```
-
-## Read five codes in one picture
-
-![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market-680.jpg)
-
-```bash
 curl -fL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 qrscan market.jpg --plain --budget-ms 0
 ```
+
+It is the market table of this page. The command prints the format and the text of its five codes:
 
 ```text
 qr_code	https://qrcode-ai.com

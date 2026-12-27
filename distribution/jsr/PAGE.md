@@ -24,13 +24,11 @@ It writes the name in `deno.json`, and the script below imports it by that name.
 
 ## Scan an image with Deno
 
-Download this sample picture of a parcel, whose label holds a QR code and a Code 128 barcode:
+Download the picture above:
 
 ```sh
-curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
+curl -fL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 ```
-
-![A yellow parcel whose label carries a QR code and a Code 128 barcode](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg)
 
 Save this as `scan.js`:
 
@@ -46,14 +44,17 @@ for (const code of report.detections) console.log(code.symbology, code.content.t
 Run it:
 
 ```sh
-deno run --allow-read --allow-net=jsr.io scan.js label.jpg
+deno run --allow-read --allow-net=jsr.io scan.js market.jpg
 ```
 
-It prints both codes:
+It prints the five codes:
 
 ```text
-qr_code https://qrc-ai.com/76xMa
-code128 STOCK-4827
+qr_code https://qrcode-ai.com
+data_matrix CRATE-07
+aztec PAID 14.50
+ean13 2400612002405
+code128 48120612
 ```
 
 `--allow-net=jsr.io` lets the package load its own WebAssembly file from JSR. It makes no other request.
