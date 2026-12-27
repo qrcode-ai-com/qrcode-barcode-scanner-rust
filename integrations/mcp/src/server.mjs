@@ -191,7 +191,7 @@ export function createScannerServer(limits = limitsFromEnvironment()) {
   if (fileAccess) {
     server.registerTool("scan_file", {
       title: "Read QR codes and barcodes in an image file",
-      description: `Read every QR code and barcode in a picture on this computer: a photo, screenshot, label, invoice or ticket saved as PNG, JPEG, WebP or GIF. Give the path of ${readableFiles}. The file is only read, and nothing is uploaded. ${results}`,
+      description: `Read the QR codes and barcodes in a picture on this computer: a photo, screenshot, label, invoice or ticket saved as PNG, JPEG, WebP or GIF. Give the path of ${readableFiles}. The file is only read, and nothing is uploaded. ${results}`,
       inputSchema: z.strictObject({
         path: z.string().min(1).max(MAX_PATH).describe(`Path of the image file, ${mode === "operator" ? "absolute" : "absolute or relative to the project folder"}, for example ${mode === "operator" ? "/home/ada/labels/shelf.png" : "photos/shelf.png"}. At most ${limits.inputBytes} bytes.`),
         ...profileFields
@@ -215,7 +215,7 @@ export function createScannerServer(limits = limitsFromEnvironment()) {
 
   server.registerTool("scan_image", {
     title: "Read QR codes and barcodes in image bytes",
-    description: `Read every QR code and barcode in a picture given as base64 bytes, for programs that hold the image in memory. ${fileAccess ? "For a picture saved as a file, use scan_file. " : ""}This tool takes no path and no URL. ${results}`,
+    description: `Read the QR codes and barcodes in a picture given as base64 bytes, for programs that hold the image in memory. ${fileAccess ? "For a picture saved as a file, use scan_file. " : ""}This tool takes no path and no URL. ${results}`,
     inputSchema: z.strictObject({
       imageBase64: z.string().min(1).describe(`The PNG, JPEG, WebP or GIF file as canonical RFC 4648 base64, without a data: prefix; at most ${limits.inputBytes} decoded bytes.`),
       ...profileFields

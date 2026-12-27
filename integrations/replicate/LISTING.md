@@ -12,7 +12,7 @@ The text of the page is [PAGE.md](PAGE.md). The engine repository holds no Repli
 | Name | `qrcode-barcode-scanner` |
 | Visibility | Public |
 | Hardware | CPU (SKU `cpu`) |
-| Description | `Read every QR code and barcode in an image: format, text, raw bytes and position, as JSON. Open source.` |
+| Description | `Read the QR codes and barcodes in an image: format, text, raw bytes and position, as JSON. Open source.` |
 | GitHub URL | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/replicate` |
 | License URL | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/replicate/LICENSE-NOTES.md` |
 | Cover image | `https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg` |
@@ -52,7 +52,7 @@ What it costs, read on the [pricing](https://replicate.com/pricing) page on 23 D
    import json, pathlib, sys
    source = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
    print(json.dumps({
-       "description": "Read every QR code and barcode in an image: format, text, raw bytes and position, as JSON. Open source.",
+       "description": "Read the QR codes and barcodes in an image: format, text, raw bytes and position, as JSON. Open source.",
        "readme": pathlib.Path("PAGE.md").read_text().replace("<commit>", sys.argv[1]),
        "github_url": f"{source}/tree/main/integrations/replicate",
        "license_url": f"{source}/blob/main/integrations/replicate/LICENSE-NOTES.md",

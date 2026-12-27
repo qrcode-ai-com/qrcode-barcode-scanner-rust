@@ -22,8 +22,11 @@ creates the `precompiled_<crate hash>` release.
       a new Ed25519 key: the seed goes into the Keychain (or, for CI's
       throwaway key, to a new 0600 --key-file), the public key into the config
   flutter-precompiled.py check-config [--config PATH] [--url-prefix URL]
-  flutter-precompiled.py merge --out DIR DIR...
-      one unsigned set from the per-platform build outputs
+  flutter-precompiled.py digests --dir DIR
+      one `target=sha256` line for each binary, for the outputs of the job that built them
+  flutter-precompiled.py merge --out DIR --sha256 JSON [--manifest-dir DIR] DIR...
+      one unsigned set from the per-platform build outputs; JSON maps each target to the
+      digest its build job gave, and the bytes written are the ones compared with it
   flutter-precompiled.py sign --dir DIR [--key-file PATH | --key-stdin] [--config PATH] [--manifest-dir DIR]
   flutter-precompiled.py verify --dir DIR [--config PATH]
   flutter-precompiled.py verify-remote --manifest-dir DIR [--targets release|T,T]
@@ -305,10 +308,17 @@ def read_set(directory, signed=False):
     return manifest
 
 
-def merge(out, sources):
+def digests(directory):
+    """(target, sha256) of each binary of DIRECTORY."""
+    manifest = read_set(directory)
+    return [(target, manifest["files"][artifact_name(target)]) for target in manifest["targets"]]
+
+
+def merge(out, sources, built, manifest_dir=None):
+    """One unsigned set from SOURCES. BUILT maps each target to the digest the job that built it gave: a
+    manifest that travels with its binaries can change with them."""
     out = pathlib.Path(out)
-    out.mkdir(parents=True, exist_ok=False)
-    merged = None
+    merged, contents = None, {}
     for source in sources:
         manifest = read_set(source)
         if merged is None:
@@ -318,10 +328,21 @@ def merge(out, sources):
         for target in manifest["targets"]:
             require(target not in merged["targets"], f"{target} built twice")
             merged["targets"].append(target)
-            name = artifact_name(target)
-            shutil.copyfile(pathlib.Path(source) / name, out / name)
-            merged["files"][name] = manifest["files"][name]
+            contents[target] = (pathlib.Path(source) / artifact_name(target)).read_bytes()
     require(merged is not None, "nothing to merge")
+    require(set(built) == set(contents),
+            f"the build jobs gave the digests of {sorted(built)}, the sets hold {sorted(contents)}")
+    for target, content in contents.items():
+        name, digest = artifact_name(target), built[target]
+        require(re.fullmatch(r"[0-9a-f]{64}", str(digest)), f"{target}: the digest is not 64 hexadecimal characters")
+        found = hashlib.sha256(content).hexdigest()
+        require(found == digest, f"{name} is not the binary its build job made: sha256 {found}, not {digest}")
+        merged["files"][name] = digest
+    if manifest_dir:
+        require(crate_hash(manifest_dir) == merged["crate_hash"], "the sets were built from another crate")
+    out.mkdir(parents=True, exist_ok=False)
+    for target, content in contents.items():
+        (out / artifact_name(target)).write_bytes(content)
     merged["targets"].sort(key=RELEASE_TARGETS.index)
     merged["files"] = dict(sorted(merged["files"].items()))
     (out / "manifest.json").write_text(json.dumps(merged, indent=2) + "\n")
@@ -612,13 +633,61 @@ def self_test():
             (android / other).write_bytes(b"\x7fELF")
             (android / "manifest.json").write_text(json.dumps(dict(
                 manifest, targets=["x86_64-linux-android"], files={other: sha256(android / other)})))
-            merged = merge(self.temp / "merged", [binaries, android])
+            built = dict(digests(binaries) + digests(android))
+            self.assertEqual(built, {"aarch64-apple-ios": sha256(binaries / name), "x86_64-linux-android": sha256(android / other)})
+            merged = merge(self.temp / "merged", [binaries, android], built)
             self.assertEqual(merged["targets"], ["x86_64-linux-android", "aarch64-apple-ios"])
+            self.assertEqual(read_set(self.temp / "merged"), merged)
             (android / "manifest.json").write_text(json.dumps(dict(
                 manifest, crate_hash="1" * 32, targets=["x86_64-linux-android"],
                 files={other: sha256(android / other)})))
             with self.assertRaisesRegex(Refused, "crate_hash differs"):
-                merge(self.temp / "merged2", [binaries, android])
+                merge(self.temp / "merged2", [binaries, android], built)
+
+        def test_merge_takes_the_binaries_their_jobs_hashed(self):
+            root = self.crate()
+            sets = []
+            for target in ("aarch64-linux-android", "aarch64-apple-ios"):
+                directory = self.temp / target
+                directory.mkdir()
+                name = artifact_name(target)
+                (directory / name).write_bytes(target.encode())
+                (directory / "manifest.json").write_text(json.dumps({
+                    "crate_hash": crate_hash(root), "package": LIBRARY, "toolchain": "1.99.1", "targets": [target],
+                    "files": {name: sha256(directory / name)}}))
+                sets.append(directory)
+            built = dict(line for directory in sets for line in digests(directory))
+            out = self.temp / "out"
+            android, ios = built
+            for change, message in (
+                    ({android: ""}, "64 hexadecimal"), ({android: built[android].upper()}, "64 hexadecimal"),
+                    ({android: f"{built[android]}\n"}, "64 hexadecimal"), ({android: None}, "64 hexadecimal"),
+                    ({android: built[ios]}, "not the binary its build job made"),
+                    ({"x86_64-apple-ios": "0" * 64}, "the build jobs gave the digests of")):
+                with self.assertRaisesRegex(Refused, message):
+                    merge(out, sets, built | change)
+                self.assertFalse(out.exists())
+            for given in ({}, {ios: built[ios]}):
+                with self.assertRaisesRegex(Refused, "the build jobs gave the digests of"):
+                    merge(out, sets, given)
+            # What the finding was: a binary and the manifest beside it, changed together.
+            manifest = json.loads((sets[1] / "manifest.json").read_text())
+            (sets[1] / artifact_name(ios)).write_bytes(b"another library")
+            manifest["files"] = {artifact_name(ios): sha256(sets[1] / artifact_name(ios))}
+            (sets[1] / "manifest.json").write_text(json.dumps(manifest))
+            read_set(sets[1])
+            with self.assertRaisesRegex(Refused, "not the binary its build job made"):
+                merge(out, sets, built)
+            self.assertFalse(out.exists())
+            (sets[1] / artifact_name(ios)).write_bytes(ios.encode())
+            manifest["files"] = {artifact_name(ios): built[ios]}
+            (sets[1] / "manifest.json").write_text(json.dumps(manifest))
+            (root / "build.rs").write_bytes(b"fn main() {}\n")
+            with self.assertRaisesRegex(Refused, "another crate"):
+                merge(out, sets, built, root)
+            (root / "build.rs").unlink()
+            merged = merge(out, sets, built, root)
+            self.assertEqual(merged["files"], {artifact_name(target): built[target] for target in (ios, android)})
 
         def test_keychain_store_reads_command_on_stdin(self):
             log = self.temp / "security.log"
@@ -688,8 +757,12 @@ def main():
     command = commands.add_parser("check-config")
     command.add_argument("--config", type=pathlib.Path, default=CONFIG)
     command.add_argument("--url-prefix", help="require exactly this prefix (default: a GitHub release prefix)")
+    command = commands.add_parser("digests")
+    command.add_argument("--dir", type=pathlib.Path, required=True)
     command = commands.add_parser("merge")
     command.add_argument("--out", type=pathlib.Path, required=True)
+    command.add_argument("--sha256", metavar="JSON", type=json.loads, required=True)
+    command.add_argument("--manifest-dir", type=pathlib.Path)
     command.add_argument("sources", type=pathlib.Path, nargs="+")
     command = commands.add_parser("sign")
     command.add_argument("--dir", type=pathlib.Path, required=True)
@@ -731,9 +804,13 @@ def main():
         print(f"public key {key}\nseed stored in {where}\nconfig written to {args.config}")
     elif args.command == "check-config":
         print(f"public key {read_config(args.config, args.url_prefix)}")
+    elif args.command == "digests":
+        print("\n".join(f"{target}={digest}" for target, digest in digests(args.dir)))
     elif args.command == "merge":
-        manifest = merge(args.out, args.sources)
-        print(f"merged {', '.join(manifest['targets'])} · crate hash {manifest['crate_hash']}")
+        require(isinstance(args.sha256, dict), "--sha256 is not a JSON object")
+        manifest = merge(args.out, args.sources, args.sha256, args.manifest_dir)
+        print(f"merged {len(manifest['files'])} binaries · crate hash {manifest['crate_hash']}")
+        print("\n".join(f"{digest}  {name}" for name, digest in manifest["files"].items()))
     elif args.command == "sign":
         manifest = sign_set(args.dir, load_seed(args.key_file, args.key_stdin), args.config, args.manifest_dir)
         print(f"signed and verified {len(manifest['files'])} files · crate hash {manifest['crate_hash']}")

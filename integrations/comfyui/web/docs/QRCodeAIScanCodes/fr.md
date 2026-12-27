@@ -1,6 +1,6 @@
 # Scanner QR code et code-barres
 
-Ce nœud lit tous les QR codes et tous les codes-barres d’une image, et dit si elle contient le texte que vous attendez. La lecture se fait sur votre machine. Le nœud n’ouvre jamais une adresse qu’il a lue.
+Ce nœud lit les QR codes et les codes-barres d’une image, et dit si elle contient le texte que vous attendez. La lecture se fait sur votre machine. Le nœud n’ouvre jamais une adresse qu’il a lue.
 
 ## Vérifier l’étiquette d’un colis
 

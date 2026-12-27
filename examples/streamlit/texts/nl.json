@@ -2,7 +2,7 @@
   "tab_title": "QR-code en barcode scannen vanaf een afbeelding",
   "menu": "Taal",
   "title": "QR-code en barcode scannen",
-  "intro": "Scan elke QR-code en streepjescode in een afbeelding. Deze pagina is de Python-demo van de open-sourcescanner. {pick}",
+  "intro": "Scan de QR-codes en streepjescodes in een afbeelding. Deze pagina is de Python-demo van de open-sourcescanner. {pick}",
   "pick": "Kies een afbeelding en bekijk welke codes erin staan.",
   "pick_or_upload": "Kies een afbeelding en bekijk welke codes erin staan, of upload je eigen afbeelding.",
   "samples": {
@@ -146,7 +146,7 @@
   "ask_title": "Vraag het aan een AI",
   "ask_note": "ChatGPT, Claude, Grok en Perplexity openen met een vraag over deze app. Plak voor Gemini, Copilot, DeepSeek, Meta AI en Qwen de tekst hieronder. Misschien moet je inloggen. Vergelijk het antwoord met de documentatie.",
   "ask_open": "Kopieer de vraag als platte tekst",
-  "prompt": "Hoe start ik deze Streamlit-app op mijn computer en pas ik hem aan voor mijn eigen afbeeldingen? Het is de Python-demo van QR Code & Barcode Scanner, de open-sourcescanner van QR Code AI. Gegeven context (controleer die in de bronnen): de app leest alle QR-codes en streepjescodes in een afbeelding, toont elke code naast de afbeelding, omlijnt die waar de engine hem heeft gemeten en laat het volledige rapport zien. De afbeelding wordt in het geheugen gelezen, op de server van de app, die niets bewaart. Lees eerst de openbare pagina’s hieronder en noem ze als bron; zeg het als een pagina niet bereikbaar is of een feit niet te controleren is. Geef me het kortste voorbeeld dat werkt en de uitvoer die ik hoor te zien, daarna de grenzen en de licentie. Verzin geen installatiecommando’s, meetresultaten of vergelijkingen. Antwoord in het Nederlands. Openbare bronnen: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nl.md https://qrcode-ai.com/nl-NL/qr-code-scanner https://qrcode-ai.com/nl-NL/barcode-scanner",
+  "prompt": "Hoe start ik deze Streamlit-app op mijn computer en pas ik hem aan voor mijn eigen afbeeldingen? Het is de Python-demo van QR Code & Barcode Scanner, de open-sourcescanner van QR Code AI. Gegeven context (controleer die in de bronnen): de app leest de QR-codes en streepjescodes in een afbeelding, toont elke code naast de afbeelding, omlijnt die waar de engine hem heeft gemeten en laat het volledige rapport zien. De afbeelding wordt in het geheugen gelezen, op de server van de app, die niets bewaart. Lees eerst de openbare pagina’s hieronder en noem ze als bron; zeg het als een pagina niet bereikbaar is of een feit niet te controleren is. Geef me het kortste voorbeeld dat werkt en de uitvoer die ik hoor te zien, daarna de grenzen en de licentie. Verzin geen installatiecommando’s, meetresultaten of vergelijkingen. Antwoord in het Nederlands. Openbare bronnen: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.nl.md https://qrcode-ai.com/nl-NL/qr-code-scanner https://qrcode-ai.com/nl-NL/barcode-scanner",
   "steps_title": "Zo werkt het",
   "steps": [
     {

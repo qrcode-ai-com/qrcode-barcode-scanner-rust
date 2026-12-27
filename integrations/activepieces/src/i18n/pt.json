@@ -1,11 +1,11 @@
 {
   "Read QR codes and barcodes in images with the open-source QR Code AI engine, on your own worker.": "Leia QR Codes e códigos de barras em imagens com o mecanismo de código aberto da QR Code AI, no seu próprio worker.",
   "Scan Image": "Ler imagem",
-  "Reads every QR code and barcode in an image file, on the worker, without a network call.": "Lê todos os QR Codes e códigos de barras de um arquivo de imagem, no worker, sem chamada de rede.",
+  "Reads the QR codes and barcodes in an image file, on the worker, without a network call.": "Lê os QR Codes e códigos de barras de um arquivo de imagem, no worker, sem chamada de rede.",
   "Image": "Imagem",
   "A PNG, JPEG, WebP or GIF file, at most 8 MiB and 4096 pixels per side.": "Um arquivo PNG, JPEG, WebP ou GIF de no máximo 8 MiB e 4096 pixels por lado.",
   "Profile": "Perfil",
-  "Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "Todos os perfis leem todos os códigos. Rápido, o padrão, também dá uma pontuação QR reduzida. Completo dá a pontuação QR completa e demora mais. Expresso não dá pontuação.",
+  "Every profile reads the codes. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.": "Todos os perfis leem os códigos. Rápido, o padrão, também dá uma pontuação QR reduzida. Completo dá a pontuação QR completa e demora mais. Expresso não dá pontuação.",
   "Fast: decode and give a reduced QR score (default)": "Rápido: leitura e pontuação QR reduzida (padrão)",
   "Frame: decode without scoring": "Expresso: leitura sem pontuação",
   "Full: decode and give the full QR score": "Completo: leitura e pontuação QR completa",

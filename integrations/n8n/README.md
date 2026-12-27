@@ -156,7 +156,7 @@ Put the node after any step that gives an image: a form upload, an email attachm
 | --- | --- |
 | **Operation** | `Scan Image`, the only one. |
 | **Input Binary Field** | The field that holds the image, `data` by default. PNG, JPEG, WebP and GIF are read. |
-| **Profile** | `Fast` by default: every code and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
+| **Profile** | `Fast` by default: the codes and a short QR quality score. `Full` gives the full score and takes longer. `Frame` gives no score. |
 | **Output** | `One Item per Image`, or `One Item per Code` to send each code to the next step on its own. |
 | **Options › Budget (Ms)** | How long one image may take, from 0 to 60000 milliseconds. Without this option it is 60000, one minute. 0 removes the limit: use it only for images you trust. |
 | **Options › Include Report** | Keeps or drops the engine's full report: positions, scores and trace. |

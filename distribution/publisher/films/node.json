@@ -1,0 +1,1202 @@
+{
+  "en": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.js: read QR codes and barcodes in images",
+    "description": "QR Code & Barcode Scanner is a free npm package for Node.js. The scanner runs inside your own program, on Windows, Linux and macOS. With subtitles.",
+    "picture": "A ginger cat lies inside a round sushi belt and holds it with one paw, beside a large QR code and the word Node.js.",
+    "heading": "How to read a QR code or barcode from an image in Node.js (free npm package)",
+    "intro": "Read the QR codes and barcodes in a photo with a few lines of JavaScript: in a script, on a server, in a watched folder or in a test. QR Code & Barcode Scanner is a free npm package for Node.js.",
+    "steps": [
+      "Install the package, for Node.js 18 or later: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Give it the bytes of a photo: const report = await scan(photo);",
+      "Go through report.detections: content.text is the text of a code, symbology is its format.",
+      "No code in the photo? The list is empty, and nothing is thrown."
+    ],
+    "result": "It reads 20 formats, among them QR Code, Data Matrix, PDF417, Aztec, Code 128 and EAN-13. The photo is read in the background: your server goes on answering other visitors.\nNode.js guide: https://qrcode-ai.com/en-US/qr-code-scanner/sdk/nodejs",
+    "privacy": "The scanner runs inside your own program, on Windows, Linux and macOS. No upload, no API key, no account. Free and open source.",
+    "note": "The ticket, the photos and the posters of this film are pictures made for the demo, with codes drawn by us. The programs and what they print are real runs of version 0.15.0 with Node.js 24 on Linux. The music was written for this film with recorded notes of VSCO 2 Community Edition and VCSL (Versilian Studios, CC0), drums by Karoryfer (CC0) and a double bass by D. Smolken. This package is not affiliated with or endorsed by the OpenJS Foundation or npm.",
+    "lines": [
+      "Round the cat, round the clock, round the world: a belt that plays music.",
+      "Each turn, one more pair of mallets joins in.",
+      "Blocked. The cat holds the belt.",
+      "One command installs the package.",
+      "Five lines of JavaScript read a photo.",
+      "The bars of a ticket are played, and the barcode says KEEP GOING.",
+      "Your server keeps serving while it reads a photo: TEDDY-17.",
+      "A watched folder: seven photos, five formats, seven answers.",
+      "A test reads each poster. This one says CLOSED.",
+      "Your photos stay on your machine. Your loop keeps going.",
+      "QR Code & Barcode Scanner for Node.js. Free and open source."
+    ]
+  },
+  "af": {
+    "slug": "nodejs-lees-qr-kodes-strepieskodes-prent",
+    "title": "Node.js: lees QR-kodes en strepieskodes",
+    "description": "QR Code & Barcode Scanner is ’n gratis npm-pakket vir Node.js. Die skandeerder loop binne jou eie program, op Windows, Linux en macOS. Met onderskrifte.",
+    "picture": "’n Gemmerkat lê in ’n ronde soesjiband en hou dit met een poot vas, langs ’n groot QR-kode en die woord Node.js.",
+    "heading": "Lees ’n QR-kode of strepieskode uit ’n prent in Node.js (gratis npm-pakket)",
+    "intro": "Lees die QR-kodes en strepieskodes in ’n foto met ’n paar reëls JavaScript: in ’n skrip, op ’n bediener, in ’n vouer wat dopgehou word of in ’n toets. QR Code & Barcode Scanner is ’n gratis npm-pakket vir Node.js.",
+    "steps": [
+      "Installeer die pakket, vir Node.js 18 of nuwer: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Gee dit die grepe van ’n foto: const report = await scan(photo);",
+      "Gaan deur report.detections: content.text is die teks van ’n kode, symbology is die formaat.",
+      "Geen kode in die foto nie? Dan is die lys leeg, en geen fout word gegooi nie."
+    ],
+    "result": "Dit lees 20 formate, onder meer QR Code, Data Matrix, PDF417, Aztec, Code 128 en EAN-13. Die foto word op die agtergrond gelees: jou bediener hou aan om die ander besoekers te antwoord.\nNode.js-gids: https://qrcode-ai.com/af-ZA/qr-kode-skandeerder/sdk/nodejs",
+    "privacy": "Die skandeerder loop binne jou eie program, op Windows, Linux en macOS. Geen oplaai, geen API-sleutel en geen rekening nie. Gratis en oopbron.",
+    "note": "Die kaartjie, die foto’s en die plakkate in hierdie film is prente wat vir die demonstrasie gemaak is, met kodes wat ons geteken het. Die programme en hul uitvoer kom uit regte lopies van weergawe 0.15.0 met Node.js 24 op Linux. Die musiek is vir hierdie film geskryf, met opgeneemde note van VSCO 2 Community Edition en VCSL (Versilian Studios, CC0), tromme van Karoryfer (CC0) en ’n kontrabas van D. Smolken. Hierdie pakket is nie aan die OpenJS Foundation of npm verbonde nie en word nie deur hulle onderskryf nie.",
+    "lines": [
+      "Om die kat, om die klok, om die wêreld: ’n band wat musiek speel.",
+      "Met elke draai kom daar nog ’n paar hamertjies by.",
+      "Geblokkeer. Die kat hou die band vas.",
+      "Een opdrag installeer die pakket.",
+      "Vyf reëls JavaScript lees ’n foto.",
+      "Die strepe van ’n kaartjie word gespeel, en die strepieskode sê KEEP GOING.",
+      "Jou bediener hou aan bedien terwyl hy ’n foto lees: TEDDY-17.",
+      "’n Vouer wat dopgehou word: sewe foto’s, vyf formate, sewe antwoorde.",
+      "’n Toets lees elke plakkaat. Hierdie een sê CLOSED.",
+      "Jou foto’s bly op jou eie rekenaar. Jou lus hou aan loop.",
+      "QR Code & Barcode Scanner vir Node.js. Gratis en oopbron."
+    ]
+  },
+  "id": {
+    "slug": "nodejs-baca-qr-code-barcode-gambar",
+    "title": "Node.js: baca QR code dan barcode dari foto",
+    "description": "QR Code & Barcode Scanner adalah paket npm gratis untuk Node.js. Pemindai berjalan di dalam programmu sendiri, di Windows, Linux, dan macOS. Ada subtitle.",
+    "picture": "Seekor kucing oranye berbaring di tengah ban berjalan sushi yang bundar dan menahannya dengan satu kaki, di samping QR code besar dan tulisan Node.js.",
+    "heading": "Cara membaca kode QR atau barcode dari gambar di Node.js (paket npm gratis)",
+    "intro": "Baca kode QR dan barcode di dalam foto dengan beberapa baris JavaScript: di skrip, di server, di folder yang dipantau, atau di pengujian. QR Code & Barcode Scanner adalah paket npm gratis untuk Node.js.",
+    "steps": [
+      "Pasang paketnya, untuk Node.js 18 atau lebih baru: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Berikan byte sebuah foto: const report = await scan(photo);",
+      "Telusuri report.detections: content.text adalah teks sebuah kode, symbology adalah formatnya.",
+      "Tidak ada kode di foto? Daftarnya kosong, dan tidak ada error yang muncul."
+    ],
+    "result": "Paket ini membaca 20 format, di antaranya QR Code, Data Matrix, PDF417, Aztec, Code 128, dan EAN-13. Foto dibaca di latar belakang: servermu tetap menjawab pengunjung lain.\nPanduan Node.js: https://qrcode-ai.com/id-ID/scan-qr-code/sdk/nodejs",
+    "privacy": "Pemindai berjalan di dalam programmu sendiri, di Windows, Linux, dan macOS. Tanpa unggahan, tanpa kunci API, tanpa akun. Gratis dan open source.",
+    "note": "Tiket, foto, dan poster di video ini adalah gambar yang dibuat untuk demo, dengan kode yang kami gambar sendiri. Program dan keluarannya berasal dari proses nyata versi 0.15.0 dengan Node.js 24 di Linux. Musiknya ditulis untuk video ini, dengan rekaman nada dari VSCO 2 Community Edition dan VCSL (Versilian Studios, CC0), drum dari Karoryfer (CC0), dan kontrabas dari D. Smolken. Paket ini tidak berafiliasi dengan OpenJS Foundation atau npm dan tidak didukung secara resmi oleh keduanya.",
+    "lines": [
+      "Mengitari kucing, jam, dan dunia: ban berjalan yang memainkan musik.",
+      "Setiap putaran, sepasang mallet lagi ikut bermain.",
+      "Macet. Kucing menahan ban berjalan.",
+      "Satu perintah memasang paketnya.",
+      "Lima baris JavaScript membaca sebuah foto.",
+      "Garis-garis tiket dimainkan, dan barcode berkata KEEP GOING.",
+      "Servermu tetap melayani sambil membaca foto: TEDDY-17.",
+      "Folder yang dipantau: tujuh foto, lima format, tujuh jawaban.",
+      "Sebuah pengujian membaca tiap poster. Yang ini berkata CLOSED.",
+      "Fotomu tetap di komputermu. Loop-mu terus berjalan.",
+      "QR Code & Barcode Scanner untuk Node.js. Gratis dan open source."
+    ]
+  },
+  "ms": {
+    "slug": "nodejs-baca-kod-qr-kod-bar-imej",
+    "title": "Node.js: baca kod QR dan kod bar daripada imej",
+    "description": "QR Code & Barcode Scanner ialah pakej npm percuma untuk Node.js. Pengimbas berjalan di dalam program anda sendiri, pada Windows, Linux dan macOS.",
+    "picture": "Seekor kucing oren berbaring di tengah tali sawat sushi yang bulat dan menahannya dengan sebelah kaki, di sebelah kod QR besar dan perkataan Node.js.",
+    "heading": "Cara membaca kod QR atau kod bar daripada imej dalam Node.js (pakej npm percuma)",
+    "intro": "Baca kod QR dan kod bar dalam foto dengan beberapa baris JavaScript: dalam skrip, pada pelayan, dalam folder yang dipantau atau dalam ujian. QR Code & Barcode Scanner ialah pakej npm percuma untuk Node.js.",
+    "steps": [
+      "Pasang pakej ini, untuk Node.js 18 atau lebih baharu: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Berikan bait sebuah foto: const report = await scan(photo);",
+      "Teliti report.detections: content.text ialah teks sesuatu kod, symbology ialah formatnya.",
+      "Tiada kod dalam foto? Senarainya kosong, dan tiada ralat dilontarkan."
+    ],
+    "result": "Pakej ini membaca 20 format, antaranya QR Code, Data Matrix, PDF417, Aztec, Code 128 dan EAN-13. Foto dibaca di latar belakang: pelayan anda terus menjawab pelawat lain.\nPanduan Node.js: https://qrcode-ai.com/ms-MY/pengimbas-kod-qr/sdk/nodejs",
+    "privacy": "Pengimbas berjalan di dalam program anda sendiri, pada Windows, Linux dan macOS. Tiada muat naik, tiada kunci API, tiada akaun. Percuma dan bersumber terbuka.",
+    "note": "Tiket, foto dan poster dalam video ini ialah gambar yang dibuat untuk demo, dengan kod yang kami lukis sendiri. Program dan outputnya datang daripada larian sebenar versi 0.15.0 dengan Node.js 24 pada Linux. Muziknya digubah untuk video ini, dengan rakaman not daripada VSCO 2 Community Edition dan VCSL (Versilian Studios, CC0), dram daripada Karoryfer (CC0) dan kontrabes daripada D. Smolken. Pakej ini tiada kaitan dengan OpenJS Foundation atau npm dan tidak disokong secara rasmi oleh kedua-duanya.",
+    "lines": [
+      "Mengelilingi kucing, jam dan dunia: tali sawat yang memainkan muzik.",
+      "Setiap pusingan, sepasang lagi pemukul turut serta.",
+      "Tersekat. Kucing menahan tali sawat.",
+      "Satu arahan memasang pakej ini.",
+      "Lima baris JavaScript membaca sebuah foto.",
+      "Jalur pada tiket dimainkan, dan kod bar berkata KEEP GOING.",
+      "Pelayan anda terus melayan sambil membaca foto: TEDDY-17.",
+      "Folder yang dipantau: tujuh foto, lima format, tujuh jawapan.",
+      "Satu ujian membaca setiap poster. Yang ini berkata CLOSED.",
+      "Foto anda kekal pada komputer anda. Gelung anda terus berputar.",
+      "QR Code & Barcode Scanner untuk Node.js. Percuma dan bersumber terbuka."
+    ]
+  },
+  "ca": {
+    "slug": "nodejs-llegir-codis-qr-barres-imatge",
+    "title": "Node.js: llegir codis QR i codis de barres",
+    "description": "QR Code & Barcode Scanner és un paquet npm gratuït per a Node.js. L’escàner funciona dins del teu propi programa, a Windows, Linux i macOS. Amb subtítols.",
+    "picture": "Un gat taronja, ajagut dins d’una cinta rodona de sushi, la reté amb una pota, al costat d’un gran codi QR i de la paraula Node.js.",
+    "heading": "Llegir un codi QR o un codi de barres d’una imatge en Node.js (paquet npm gratuït)",
+    "intro": "Llegeix els codis QR i els codis de barres d’una foto amb unes quantes línies de JavaScript: en un script, en un servidor, en una carpeta vigilada o en una prova. QR Code & Barcode Scanner és un paquet npm gratuït per a Node.js.",
+    "steps": [
+      "Instal·la el paquet, per a Node.js 18 o posterior: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Dona-li els bytes d’una foto: const report = await scan(photo);",
+      "Recorre report.detections: content.text és el text d’un codi i symbology n’és el format.",
+      "No hi ha cap codi a la foto? La llista és buida i no es llança cap error."
+    ],
+    "result": "Llegeix 20 formats, entre els quals QR Code, Data Matrix, PDF417, Aztec, Code 128 i EAN-13. La foto es llegeix en segon pla: el teu servidor continua responent als altres visitants.\nGuia de Node.js: https://qrcode-ai.com/ca-ES/esc%C3%A0ner-codis-qr/sdk/nodejs",
+    "privacy": "L’escàner funciona dins del teu propi programa, a Windows, Linux i macOS. Sense pujar res, sense clau d’API, sense compte. Gratuït i de codi obert.",
+    "note": "El bitllet, les fotos i els cartells d’aquest vídeo són imatges fetes per a la demostració, amb codis dibuixats per nosaltres. Els programes i els seus resultats venen d’execucions reals de la versió 0.15.0 amb Node.js 24 a Linux. La música s’ha escrit per a aquest vídeo, amb notes enregistrades de VSCO 2 Community Edition i VCSL (Versilian Studios, CC0), una bateria de Karoryfer (CC0) i un contrabaix de D. Smolken. Aquest paquet no està afiliat a l’OpenJS Foundation ni a npm, ni en té l’aval.",
+    "lines": [
+      "Al voltant del gat, del rellotge i del món: una cinta que toca música.",
+      "A cada volta s’hi afegeix un altre parell de baquetes.",
+      "Bloquejat. El gat reté la cinta.",
+      "Una sola ordre instal·la el paquet.",
+      "Cinc línies de JavaScript llegeixen una foto.",
+      "Sonen les barres d’un bitllet, i el codi de barres diu KEEP GOING.",
+      "El teu servidor continua servint mentre llegeix una foto: TEDDY-17.",
+      "Una carpeta vigilada: set fotos, cinc formats, set respostes.",
+      "Una prova llegeix cada cartell. Aquest diu CLOSED.",
+      "Les teves fotos es queden al teu ordinador. El teu bucle continua girant.",
+      "QR Code & Barcode Scanner per a Node.js. Gratuït i de codi obert."
+    ]
+  },
+  "cs": {
+    "slug": "nodejs-qr-kody-carove-kody-z-obrazku",
+    "title": "Node.js: čtení QR a čárových kódů z obrázku",
+    "description": "QR Code & Barcode Scanner je balíček npm zdarma pro Node.js. Čtečka běží uvnitř vašeho vlastního programu, v systémech Windows, Linux a macOS. S titulky.",
+    "picture": "Zrzavá kočka leží uvnitř kulatého pásu se suši a drží ho tlapkou, vedle velkého QR kódu a nápisu Node.js.",
+    "heading": "Jak přečíst QR kód nebo čárový kód z obrázku v Node.js (balíček npm zdarma)",
+    "intro": "Přečtěte QR kódy a čárové kódy z fotky pomocí několika řádků JavaScriptu: ve skriptu, na serveru, ve sledované složce nebo v testu. QR Code & Barcode Scanner je balíček npm zdarma pro Node.js.",
+    "steps": [
+      "Nainstalujte balíček, pro Node.js 18 nebo novější: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Předejte mu bajty fotky: const report = await scan(photo);",
+      "Projděte report.detections: content.text je text kódu, symbology je jeho formát.",
+      "Na fotce není žádný kód? Seznam je prázdný a žádná chyba se nevyhodí."
+    ],
+    "result": "Čte 20 formátů, mimo jiné QR Code, Data Matrix, PDF417, Aztec, Code 128 a EAN-13. Fotka se čte na pozadí: váš server dál odpovídá ostatním návštěvníkům.\nPrůvodce pro Node.js: https://qrcode-ai.com/cs-CZ/%C4%8Dte%C4%8Dka-qr-k%C3%B3d%C5%AF/sdk/nodejs",
+    "privacy": "Čtečka běží uvnitř vašeho vlastního programu, v systémech Windows, Linux a macOS. Nic se nenahrává, žádný klíč API, žádný účet. Zdarma a s otevřeným zdrojovým kódem.",
+    "note": "Lístek, fotky a plakáty v tomto videu jsou obrázky vytvořené pro ukázku, s kódy, které jsme nakreslili my. Programy a jejich výstupy pocházejí ze skutečných běhů verze 0.15.0 s Node.js 24 na Linuxu. Hudba byla napsána pro toto video, s nahranými tóny z VSCO 2 Community Edition a VCSL (Versilian Studios, CC0), s bicími od Karoryfer (CC0) a kontrabasem od D. Smolken. Tento balíček není nijak spojen s OpenJS Foundation ani s npm a není jimi schválen.",
+    "lines": [
+      "Kolem kočky, kolem hodin, kolem světa: pás, který hraje hudbu.",
+      "S každým kolem přibude další pár paliček.",
+      "Zablokováno. Kočka drží pás.",
+      "Jeden příkaz nainstaluje balíček.",
+      "Pět řádků JavaScriptu přečte fotku.",
+      "Čárky na lístku hrají a čárový kód říká KEEP GOING.",
+      "Váš server obsluhuje dál, i když čte fotku: TEDDY-17.",
+      "Sledovaná složka: sedm fotek, pět formátů, sedm odpovědí.",
+      "Test přečte každý plakát. Tenhle říká CLOSED.",
+      "Vaše fotky zůstávají na vašem počítači. Vaše smyčka běží dál.",
+      "QR Code & Barcode Scanner pro Node.js. Zdarma a s otevřeným zdrojovým kódem."
+    ]
+  },
+  "da": {
+    "slug": "nodejs-laes-qr-koder-stregkoder-billede",
+    "title": "Node.js: læs QR-koder og stregkoder i billeder",
+    "description": "QR Code & Barcode Scanner er en gratis npm-pakke til Node.js. Scanneren kører inde i dit eget program på Windows, Linux og macOS. Med undertekster.",
+    "picture": "En rød kat ligger inde i et rundt sushibånd og holder det fast med en pote, ved siden af en stor QR-kode og ordet Node.js.",
+    "heading": "Læs en QR-kode eller stregkode fra et billede i Node.js (gratis npm-pakke)",
+    "intro": "Læs QR-koderne og stregkoderne i et foto med nogle få linjer JavaScript: i et script, på en server, i en overvåget mappe eller i en test. QR Code & Barcode Scanner er en gratis npm-pakke til Node.js.",
+    "steps": [
+      "Installer pakken til Node.js 18 eller nyere: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Giv den et fotos bytes: const report = await scan(photo);",
+      "Gå gennem report.detections: content.text er kodens tekst, symbology er dens format.",
+      "Ingen kode på fotoet? Så er listen tom, og der kastes ingen fejl."
+    ],
+    "result": "Den læser 20 formater, blandt andet QR Code, Data Matrix, PDF417, Aztec, Code 128 og EAN-13. Fotoet læses i baggrunden: Din server bliver ved med at svare de andre besøgende.\nNode.js-guide: https://qrcode-ai.com/da-DK/qr-kode-scanner/sdk/nodejs",
+    "privacy": "Scanneren kører inde i dit eget program på Windows, Linux og macOS. Ingen upload, ingen API-nøgle, ingen konto. Gratis og open source.",
+    "note": "Billetten, fotoene og plakaterne i filmen er billeder lavet til demonstrationen, med koder, vi selv har tegnet. Programmerne og det, de skriver ud, kommer fra rigtige kørsler af version 0.15.0 med Node.js 24 på Linux. Musikken er skrevet til denne film med indspillede toner fra VSCO 2 Community Edition og VCSL (Versilian Studios, CC0), trommer fra Karoryfer (CC0) og en kontrabas af D. Smolken. Denne pakke er ikke tilknyttet OpenJS Foundation eller npm og er ikke godkendt af dem.",
+    "lines": [
+      "Rundt om katten, rundt om uret, rundt om jorden: et bånd, der spiller musik.",
+      "For hver omgang kommer der et par køller mere.",
+      "Blokeret. Katten holder båndet fast.",
+      "Én kommando installerer pakken.",
+      "Fem linjer JavaScript læser et foto.",
+      "Stregerne på en billet klinger, og stregkoden siger KEEP GOING.",
+      "Din server bliver ved med at servere, mens den læser et foto: TEDDY-17.",
+      "En overvåget mappe: syv fotos, fem formater, syv svar.",
+      "En test læser hver plakat. Denne siger CLOSED.",
+      "Dine fotos bliver på din egen maskine. Dit loop kører videre.",
+      "QR Code & Barcode Scanner til Node.js. Gratis og open source."
+    ]
+  },
+  "de": {
+    "slug": "nodejs-qr-code-barcode-aus-bild-lesen",
+    "title": "Node.js: QR-Code und Barcode aus Bild lesen",
+    "description": "QR Code & Barcode Scanner ist ein kostenloses npm-Paket für Node.js. Der Scanner läuft in deinem eigenen Programm, unter Windows, Linux und macOS.",
+    "picture": "Eine rötliche Katze liegt in einem runden Sushi-Laufband und hält es mit einer Pfote fest, neben einem großen QR-Code und dem Wort Node.js.",
+    "heading": "QR-Code oder Barcode in Node.js aus einem Bild auslesen (kostenloses npm-Paket)",
+    "intro": "Lies die QR-Codes und Barcodes in einem Foto mit wenigen Zeilen JavaScript: in einem Skript, auf einem Server, in einem überwachten Ordner oder in einem Test. QR Code & Barcode Scanner ist ein kostenloses npm-Paket für Node.js.",
+    "steps": [
+      "Installiere das Paket, für Node.js 18 oder neuer: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Gib ihm die Bytes eines Fotos: const report = await scan(photo);",
+      "Geh report.detections durch: content.text ist der Text eines Codes, symbology ist sein Format.",
+      "Kein Code auf dem Foto? Dann ist die Liste leer, und es wird kein Fehler ausgelöst."
+    ],
+    "result": "Es liest 20 Formate, darunter QR Code, Data Matrix, PDF417, Aztec, Code 128 und EAN-13. Das Foto wird im Hintergrund gelesen: Dein Server antwortet den anderen Besuchern weiter.\nNode.js-Anleitung: https://qrcode-ai.com/de-DE/qr-code-scanner/sdk/nodejs",
+    "privacy": "Der Scanner läuft in deinem eigenen Programm, unter Windows, Linux und macOS. Kein Upload, kein API-Schlüssel, kein Konto. Kostenlos und Open Source.",
+    "note": "Die Fahrkarte, die Fotos und die Plakate in diesem Film sind Bilder, die für die Vorführung gemacht wurden, mit Codes, die wir gezeichnet haben. Die Programme und ihre Ausgaben stammen aus echten Läufen der Version 0.15.0 mit Node.js 24 unter Linux. Die Musik wurde für diesen Film geschrieben, mit aufgenommenen Tönen aus VSCO 2 Community Edition und VCSL (Versilian Studios, CC0), einem Schlagzeug von Karoryfer (CC0) und einem Kontrabass von D. Smolken. Dieses Paket steht in keiner Verbindung zur OpenJS Foundation oder zu npm und wird von ihnen nicht unterstützt.",
+    "lines": [
+      "Um die Katze, rund um die Uhr, um die Welt: ein Band, das Musik spielt.",
+      "In jeder Runde kommt ein Paar Schlägel dazu.",
+      "Blockiert. Die Katze hält das Band fest.",
+      "Ein Befehl installiert das Paket.",
+      "Fünf Zeilen JavaScript lesen ein Foto.",
+      "Die Striche einer Fahrkarte erklingen, und der Barcode sagt KEEP GOING.",
+      "Dein Server antwortet weiter, während er ein Foto liest: TEDDY-17.",
+      "Ein überwachter Ordner: sieben Fotos, fünf Formate, sieben Antworten.",
+      "Ein Test liest jedes Plakat. Auf diesem steht im Code CLOSED.",
+      "Deine Fotos bleiben auf deinem Rechner. Deine Schleife läuft weiter.",
+      "QR Code & Barcode Scanner für Node.js. Kostenlos und Open Source."
+    ]
+  },
+  "es": {
+    "slug": "nodejs-leer-codigos-qr-y-de-barras-imagen",
+    "title": "Node.js: leer códigos QR y códigos de barras",
+    "description": "QR Code & Barcode Scanner es un paquete npm gratis para Node.js. El escáner funciona dentro de tu propio programa, en Windows, Linux y macOS. Con subtítulos.",
+    "picture": "Un gato naranja, tumbado dentro de una cinta redonda de sushi, la sujeta con una pata, junto a un gran código QR y la palabra Node.js.",
+    "heading": "Leer un código QR o un código de barras de una imagen en Node.js (paquete npm gratis)",
+    "intro": "Lee los códigos QR y los códigos de barras de una foto con unas pocas líneas de JavaScript: en un script, en un servidor, en una carpeta vigilada o en una prueba. QR Code & Barcode Scanner es un paquete npm gratis para Node.js.",
+    "steps": [
+      "Instala el paquete, para Node.js 18 o posterior: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Dale los bytes de una foto: const report = await scan(photo);",
+      "Recorre report.detections: content.text es el texto de un código y symbology es su formato.",
+      "¿No hay ningún código en la foto? La lista está vacía y no se lanza ningún error."
+    ],
+    "result": "Lee 20 formatos, entre ellos QR Code, Data Matrix, PDF417, Aztec, Code 128 y EAN-13. La foto se lee en segundo plano: tu servidor sigue respondiendo a los demás visitantes.\nGuía de Node.js: https://qrcode-ai.com/es-ES/lector-qr/sdk/nodejs",
+    "privacy": "El escáner funciona dentro de tu propio programa, en Windows, Linux y macOS. Sin subir nada, sin clave de API, sin cuenta. Gratis y de código abierto.",
+    "note": "El billete, las fotos y los carteles de este video son imágenes hechas para la demostración, con códigos dibujados por nosotros. Los programas y sus resultados vienen de ejecuciones reales de la versión 0.15.0 con Node.js 24 en Linux. La música se escribió para este video, con notas grabadas de VSCO 2 Community Edition y VCSL (Versilian Studios, CC0), una batería de Karoryfer (CC0) y un contrabajo de D. Smolken. Este paquete no está afiliado a la OpenJS Foundation ni a npm, ni cuenta con su respaldo.",
+    "lines": [
+      "Alrededor del gato, del reloj y del mundo: una cinta que toca música.",
+      "En cada vuelta entra una pareja más de baquetas.",
+      "Bloqueado. El gato sujeta la cinta.",
+      "Un solo comando instala el paquete.",
+      "Cinco líneas de JavaScript leen una foto.",
+      "Suenan las barras de un billete, y el código de barras dice KEEP GOING.",
+      "Tu servidor sigue atendiendo mientras lee una foto: TEDDY-17.",
+      "Una carpeta vigilada: siete fotos, cinco formatos, siete respuestas.",
+      "Una prueba lee cada cartel. Este dice CLOSED.",
+      "Tus fotos se quedan en tu equipo. Tu bucle sigue girando.",
+      "QR Code & Barcode Scanner para Node.js. Gratis y de código abierto."
+    ]
+  },
+  "fr": {
+    "slug": "nodejs-lire-qr-code-code-barres-image",
+    "title": "Node.js : lire un QR code ou un code-barres",
+    "description": "QR Code & Barcode Scanner est un paquet npm gratuit pour Node.js. Le scanner tourne dans votre propre programme, sous Windows, Linux et macOS. Avec sous-titres.",
+    "picture": "Un chat roux, couché au milieu d’un tapis rond à sushis, le retient d’une patte, à côté d’un grand QR code et du mot Node.js.",
+    "heading": "Lire un QR code ou un code-barres dans une image en Node.js (paquet npm gratuit)",
+    "intro": "Lisez les QR codes et les codes-barres d’une photo avec quelques lignes de JavaScript : dans un script, sur un serveur, dans un dossier surveillé ou dans un test. QR Code & Barcode Scanner est un paquet npm gratuit pour Node.js.",
+    "steps": [
+      "Installez le paquet, pour Node.js 18 ou plus récent : npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Donnez-lui les octets d’une photo : const report = await scan(photo);",
+      "Parcourez report.detections : content.text est le texte d’un code, symbology est son format.",
+      "Aucun code dans la photo ? La liste est vide, et aucune erreur n’est levée."
+    ],
+    "result": "Il lit 20 formats, dont QR Code, Data Matrix, PDF417, Aztec, Code 128 et EAN-13. La photo est lue en arrière-plan : votre serveur continue de répondre aux autres visiteurs.\nGuide Node.js : https://qrcode-ai.com/fr-FR/scanner-qr-code/sdk/nodejs",
+    "privacy": "Le scanner tourne dans votre propre programme, sous Windows, Linux et macOS. Aucun envoi, aucune clé d’API, aucun compte. Gratuit et open source.",
+    "note": "Le billet, les photos et les affiches de ce film sont des images faites pour la démonstration, avec des codes dessinés par nous. Les programmes et ce qu’ils affichent viennent de vraies exécutions de la version 0.15.0 avec Node.js 24 sous Linux. La musique a été écrite pour ce film, avec des notes enregistrées de VSCO 2 Community Edition et de VCSL (Versilian Studios, CC0), une batterie de Karoryfer (CC0) et une contrebasse de D. Smolken. Ce paquet n’est ni affilié à l’OpenJS Foundation ou à npm, ni approuvé par eux.",
+    "lines": [
+      "Autour du chat, autour de l’horloge, autour du monde : un tapis qui joue de la musique.",
+      "À chaque tour, une paire de mailloches de plus entre en jeu.",
+      "Bloqué. Le chat retient le tapis.",
+      "Une seule commande installe le paquet.",
+      "Cinq lignes de JavaScript lisent une photo.",
+      "On joue les barres d’un billet, et le code-barres dit KEEP GOING.",
+      "Votre serveur continue de servir pendant qu’il lit une photo : TEDDY-17.",
+      "Un dossier surveillé : sept photos, cinq formats, sept réponses.",
+      "Un test lit chaque affiche. Celle-ci dit CLOSED.",
+      "Vos photos restent sur votre machine. Votre boucle continue.",
+      "QR Code & Barcode Scanner pour Node.js. Gratuit et open source."
+    ]
+  },
+  "is": {
+    "slug": "nodejs-lesa-qr-koda-strikamerki-mynd",
+    "title": "Node.js: lesa QR-kóða og strikamerki úr mynd",
+    "description": "QR Code & Barcode Scanner er ókeypis npm-pakki fyrir Node.js. Skanninn keyrir inni í þínu eigin forriti, á Windows, Linux og macOS. Með íslenskum texta.",
+    "picture": "Gulbröndóttur köttur liggur inni í kringlóttu sushi-bandi og heldur því föstu með loppunni, við hliðina á stórum QR-kóða og orðinu Node.js.",
+    "heading": "Lestu QR-kóða eða strikamerki úr mynd í Node.js (ókeypis npm-pakki)",
+    "intro": "Lestu QR-kóða og strikamerki úr ljósmynd með nokkrum línum af JavaScript: í skriftu, á netþjóni, í vaktaðri möppu eða í prófi. QR Code & Barcode Scanner er ókeypis npm-pakki fyrir Node.js.",
+    "steps": [
+      "Settu pakkann upp, fyrir Node.js 18 eða nýrra: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Gefðu honum bæti ljósmyndar: const report = await scan(photo);",
+      "Farðu í gegnum report.detections: content.text er texti kóðans, symbology er snið hans.",
+      "Enginn kóði á myndinni? Þá er listinn tómur og engin villa kemur upp."
+    ],
+    "result": "Hann les 20 snið, meðal annars QR Code, Data Matrix, PDF417, Aztec, Code 128 og EAN-13. Myndin er lesin í bakgrunni: netþjónninn þinn heldur áfram að svara öðrum gestum.\nNode.js-leiðbeiningar: https://qrcode-ai.com/is-IS/qr-k%C3%B3%C3%B0askanni/sdk/nodejs",
+    "privacy": "Skanninn keyrir inni í þínu eigin forriti, á Windows, Linux og macOS. Engu er hlaðið upp og hvorki þarf API-lykil né aðgangsreikning. Ókeypis og opinn hugbúnaður.",
+    "note": "Miðinn, ljósmyndirnar og veggspjöldin í myndbandinu eru myndir sem voru gerðar fyrir sýnikennsluna, með kóðum sem við teiknuðum. Forritin og úttak þeirra koma úr raunverulegum keyrslum á útgáfu 0.15.0 með Node.js 24 á Linux. Tónlistin var samin fyrir þetta myndband, með hljóðrituðum nótum úr VSCO 2 Community Edition og VCSL (Versilian Studios, CC0), trommum frá Karoryfer (CC0) og kontrabassa eftir D. Smolken. Þessi pakki tengist ekki OpenJS Foundation eða npm og er ekki samþykktur af þeim.",
+    "lines": [
+      "Kringum köttinn, klukkuna og heiminn: færiband sem spilar tónlist.",
+      "Með hverjum hring bætist við eitt par af kjuðum.",
+      "Stopp. Kötturinn heldur bandinu föstu.",
+      "Ein skipun setur pakkann upp.",
+      "Fimm línur af JavaScript lesa ljósmynd.",
+      "Strikin á miðanum hljóma og strikamerkið segir KEEP GOING.",
+      "Netþjónninn þinn heldur áfram að þjóna á meðan hann les mynd: TEDDY-17.",
+      "Vöktuð mappa: sjö myndir, fimm snið, sjö svör.",
+      "Próf les hvert veggspjald. Þetta segir CLOSED.",
+      "Myndirnar þínar eru áfram á þinni vél. Lykkjan þín heldur áfram.",
+      "QR Code & Barcode Scanner fyrir Node.js. Ókeypis og opinn hugbúnaður."
+    ]
+  },
+  "it": {
+    "slug": "nodejs-leggere-qr-code-codici-a-barre",
+    "title": "Node.js: leggere QR code e codici a barre",
+    "description": "QR Code & Barcode Scanner è un pacchetto npm gratuito per Node.js. Lo scanner gira dentro il tuo programma, su Windows, Linux e macOS. Con sottotitoli.",
+    "picture": "Un gatto rosso, sdraiato dentro un nastro rotondo di sushi, lo tiene fermo con una zampa, accanto a un grande QR code e alla parola Node.js.",
+    "heading": "Leggere un QR code o un codice a barre da un’immagine in Node.js (pacchetto npm gratuito)",
+    "intro": "Leggi i QR code e i codici a barre di una foto con poche righe di JavaScript: in uno script, su un server, in una cartella sorvegliata o in un test. QR Code & Barcode Scanner è un pacchetto npm gratuito per Node.js.",
+    "steps": [
+      "Installa il pacchetto, per Node.js 18 o successivo: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Dagli i byte di una foto: const report = await scan(photo);",
+      "Scorri report.detections: content.text è il testo di un codice, symbology è il suo formato.",
+      "Nessun codice nella foto? L’elenco è vuoto e non viene lanciato nessun errore."
+    ],
+    "result": "Legge 20 formati, tra cui QR Code, Data Matrix, PDF417, Aztec, Code 128 ed EAN-13. La foto viene letta in background: il tuo server continua a rispondere agli altri visitatori.\nGuida per Node.js: https://qrcode-ai.com/it-IT/lettore-qr-code/sdk/nodejs",
+    "privacy": "Lo scanner gira dentro il tuo programma, su Windows, Linux e macOS. Nessun caricamento, nessuna chiave API, nessun account. Gratuito e open source.",
+    "note": "Il biglietto, le foto e i manifesti di questo video sono immagini create per la dimostrazione, con codici disegnati da noi. I programmi e ciò che stampano vengono da esecuzioni reali della versione 0.15.0 con Node.js 24 su Linux. La musica è stata scritta per questo video, con note registrate di VSCO 2 Community Edition e VCSL (Versilian Studios, CC0), una batteria di Karoryfer (CC0) e un contrabbasso di D. Smolken. Questo pacchetto non è affiliato alla OpenJS Foundation o a npm e non è approvato da loro.",
+    "lines": [
+      "Intorno al gatto, all’orologio e al mondo: un nastro che suona.",
+      "A ogni giro si aggiunge un’altra coppia di mazzuoli.",
+      "Bloccato. Il gatto tiene fermo il nastro.",
+      "Un solo comando installa il pacchetto.",
+      "Cinque righe di JavaScript leggono una foto.",
+      "Suonano le barre di un biglietto, e il codice a barre dice KEEP GOING.",
+      "Il tuo server continua a servire mentre legge una foto: TEDDY-17.",
+      "Una cartella sorvegliata: sette foto, cinque formati, sette risposte.",
+      "Un test legge ogni manifesto. Questo dice CLOSED.",
+      "Le tue foto restano sul tuo computer. Il tuo ciclo continua a girare.",
+      "QR Code & Barcode Scanner per Node.js. Gratuito e open source."
+    ]
+  },
+  "lt": {
+    "slug": "nodejs-qr-bruksniniai-kodai-nuotraukose",
+    "title": "Node.js: QR ir brūkšniniai kodai nuotraukose",
+    "description": "QR Code & Barcode Scanner yra nemokamas npm paketas, skirtas Node.js. Skaitytuvas veikia jūsų pačių programoje, Windows, Linux ir macOS sistemose.",
+    "picture": "Rudas katinas guli apvalios sušių juostos viduryje ir laiko ją letena, šalia didelio QR kodo ir žodžio Node.js.",
+    "heading": "Kaip nuskaityti QR kodą ar brūkšninį kodą iš paveikslėlio su Node.js (nemokamas npm paketas)",
+    "intro": "Nuskaitykite QR ir brūkšninius kodus nuotraukoje keliomis JavaScript eilutėmis: scenarijuje, serveryje, stebimame aplanke ar teste. QR Code & Barcode Scanner yra nemokamas npm paketas, skirtas Node.js.",
+    "steps": [
+      "Įdiekite paketą, skirtą Node.js 18 arba naujesnei versijai: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Perduokite jam nuotraukos baitus: const report = await scan(photo);",
+      "Peržiūrėkite report.detections: content.text yra kodo tekstas, symbology yra jo formatas.",
+      "Nuotraukoje nėra kodo? Sąrašas tuščias, ir jokia klaida nekyla."
+    ],
+    "result": "Jis nuskaito 20 formatų, tarp jų QR Code, Data Matrix, PDF417, Aztec, Code 128 ir EAN-13. Nuotrauka skaitoma fone: jūsų serveris toliau atsako kitiems lankytojams.\nNode.js vadovas: https://qrcode-ai.com/lt-LT/qr-kodo-skaitytuvas/sdk/nodejs",
+    "privacy": "Skaitytuvas veikia jūsų pačių programoje, Windows, Linux ir macOS sistemose. Jokio įkėlimo, jokio API rakto, jokios paskyros. Nemokamas, atvirojo kodo.",
+    "note": "Šio vaizdo įrašo bilietas, nuotraukos ir plakatai yra demonstracijai sukurti vaizdai su mūsų nupieštais kodais. Programos ir jų išvestis yra iš tikrų 0.15.0 versijos paleidimų su Node.js 24 Linux sistemoje. Muzika parašyta šiam vaizdo įrašui, su įrašytais VSCO 2 Community Edition ir VCSL (Versilian Studios, CC0) garsais, Karoryfer būgnais (CC0) ir kontrabosu, kurio autorius D. Smolken. Šis paketas nėra susijęs su OpenJS Foundation ar npm ir nėra jų patvirtintas.",
+    "lines": [
+      "Aplink katę, aplink laikrodį, aplink pasaulį: juosta, kuri groja muziką.",
+      "Su kiekvienu ratu prisideda dar viena lazdelių pora.",
+      "Užblokuota. Katė laiko juostą.",
+      "Viena komanda įdiegia paketą.",
+      "Penkios JavaScript eilutės nuskaito nuotrauką.",
+      "Bilieto brūkšniai skamba, o brūkšninis kodas sako KEEP GOING.",
+      "Jūsų serveris toliau aptarnauja, kol skaito nuotrauką: TEDDY-17.",
+      "Stebimas aplankas: septynios nuotraukos, penki formatai, septyni atsakymai.",
+      "Testas nuskaito kiekvieną plakatą. Šis sako CLOSED.",
+      "Jūsų nuotraukos lieka jūsų kompiuteryje. Jūsų ciklas sukasi toliau.",
+      "QR Code & Barcode Scanner, skirtas Node.js. Nemokamas, atvirojo kodo."
+    ]
+  },
+  "hu": {
+    "slug": "nodejs-qr-kod-vonalkod-olvasasa-keprol",
+    "title": "Node.js: QR-kód és vonalkód olvasása képről",
+    "description": "A QR Code & Barcode Scanner ingyenes npm-csomag Node.js-hez. A szkenner az Ön saját programjában fut, Windowson, Linuxon és macOS-en. Felirattal.",
+    "picture": "Egy vörös macska fekszik egy kerek szusiszalag közepén, és a mancsával megfogja, egy nagy QR-kód és a Node.js felirat mellett.",
+    "heading": "QR-kód vagy vonalkód beolvasása képről Node.js-ben (ingyenes npm-csomag)",
+    "intro": "Olvassa be egy fotó QR-kódjait és vonalkódjait néhány sor JavaScripttel: egy szkriptben, egy szerveren, egy figyelt mappában vagy egy tesztben. A QR Code & Barcode Scanner ingyenes npm-csomag Node.js-hez.",
+    "steps": [
+      "Telepítse a csomagot, Node.js 18 vagy újabb verzióhoz: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Adja át neki egy fotó bájtjait: const report = await scan(photo);",
+      "Menjen végig a report.detections elemein: a content.text a kód szövege, a symbology a formátuma.",
+      "Nincs kód a fotón? A lista üres, és nem keletkezik hiba."
+    ],
+    "result": "20 formátumot olvas be, köztük: QR Code, Data Matrix, PDF417, Aztec, Code 128 és EAN-13. A fotó beolvasása a háttérben történik: a szervere tovább válaszol a többi látogatónak.\nNode.js-útmutató: https://qrcode-ai.com/hu-HU/qr-k%C3%B3d-olvas%C3%B3/sdk/nodejs",
+    "privacy": "A szkenner az Ön saját programjában fut, Windowson, Linuxon és macOS-en. Nincs feltöltés, nincs API-kulcs, nincs fiók. Ingyenes és nyílt forráskódú.",
+    "note": "A videóban látható jegy, fotók és plakátok a bemutatóhoz készült képek, a kódokat mi rajzoltuk. A programok és a kimenetük a 0.15.0 verzió valódi futtatásaiból származnak, Node.js 24-gyel, Linuxon. A zene ehhez a videóhoz íródott, a VSCO 2 Community Edition és a VCSL (Versilian Studios, CC0) felvett hangjaival, a Karoryfer dobjaival (CC0) és D. Smolken nagybőgőjével. Ez a csomag nem áll kapcsolatban az OpenJS Foundation szervezettel és az npm-mel, és azok nem hagyták jóvá.",
+    "lines": [
+      "A macska körül, az óra körül, a világ körül: egy szalag, amely zenél.",
+      "Minden körben belép még egy pár ütő.",
+      "Leállt. A macska fogja a szalagot.",
+      "Egyetlen parancs telepíti a csomagot.",
+      "Öt sor JavaScript beolvas egy fotót.",
+      "Megszólalnak egy jegy vonalai, és a vonalkód azt mondja: KEEP GOING.",
+      "A szervere tovább kiszolgál, miközben beolvas egy fotót: TEDDY-17.",
+      "Egy figyelt mappa: hét fotó, öt formátum, hét válasz.",
+      "Egy teszt minden plakátot beolvas. Ez azt mondja: CLOSED.",
+      "A fotói a saját gépén maradnak. A ciklusa fut tovább.",
+      "QR Code & Barcode Scanner Node.js-hez. Ingyenes és nyílt forráskódú."
+    ]
+  },
+  "nl": {
+    "slug": "nodejs-qr-codes-barcodes-lezen-afbeelding",
+    "title": "Node.js: QR-codes en barcodes lezen uit foto’s",
+    "description": "QR Code & Barcode Scanner is een gratis npm-pakket voor Node.js. De scanner draait in je eigen programma, op Windows, Linux en macOS. Met ondertiteling.",
+    "picture": "Een rode kat ligt in een ronde sushiband en houdt die met een poot tegen, naast een grote QR-code en het woord Node.js.",
+    "heading": "Een QR-code of barcode uit een afbeelding lezen in Node.js (gratis npm-pakket)",
+    "intro": "Lees de QR-codes en barcodes in een foto met een paar regels JavaScript: in een script, op een server, in een bewaakte map of in een test. QR Code & Barcode Scanner is een gratis npm-pakket voor Node.js.",
+    "steps": [
+      "Installeer het pakket, voor Node.js 18 of nieuwer: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Geef het de bytes van een foto: const report = await scan(photo);",
+      "Loop door report.detections: content.text is de tekst van een code, symbology is het formaat.",
+      "Geen code op de foto? Dan is de lijst leeg, en er wordt geen fout gegooid."
+    ],
+    "result": "Het leest 20 formaten, waaronder QR Code, Data Matrix, PDF417, Aztec, Code 128 en EAN-13. De foto wordt op de achtergrond gelezen: je server blijft de andere bezoekers antwoorden.\nNode.js-handleiding: https://qrcode-ai.com/nl-NL/qr-code-scanner/sdk/nodejs",
+    "privacy": "De scanner draait in je eigen programma, op Windows, Linux en macOS. Geen upload, geen API-sleutel, geen account. Gratis en open source.",
+    "note": "Het kaartje, de foto’s en de posters in deze film zijn beelden die voor de demonstratie zijn gemaakt, met codes die wij hebben getekend. De programma’s en hun uitvoer komen uit echte runs van versie 0.15.0 met Node.js 24 op Linux. De muziek is voor deze film geschreven, met opgenomen noten uit VSCO 2 Community Edition en VCSL (Versilian Studios, CC0), drums van Karoryfer (CC0) en een contrabas van D. Smolken. Dit pakket is niet verbonden aan de OpenJS Foundation of npm en is niet door hen goedgekeurd.",
+    "lines": [
+      "Rond de kat, rond de klok, rond de wereld: een band die muziek speelt.",
+      "Elke ronde komt er een paar mallets bij.",
+      "Geblokkeerd. De kat houdt de band tegen.",
+      "Eén opdracht installeert het pakket.",
+      "Vijf regels JavaScript lezen een foto.",
+      "De strepen van een kaartje klinken, en de barcode zegt KEEP GOING.",
+      "Je server blijft bedienen terwijl hij een foto leest: TEDDY-17.",
+      "Een bewaakte map: zeven foto’s, vijf formaten, zeven antwoorden.",
+      "Een test leest elke poster. Deze zegt CLOSED.",
+      "Je foto’s blijven op je eigen computer. Je lus draait door.",
+      "QR Code & Barcode Scanner voor Node.js. Gratis en open source."
+    ]
+  },
+  "nb": {
+    "slug": "nodejs-les-qr-koder-strekkoder-bilde",
+    "title": "Node.js: les QR-koder og strekkoder fra bilder",
+    "description": "QR Code & Barcode Scanner er en gratis npm-pakke for Node.js. Skanneren kjører inne i ditt eget program, på Windows, Linux og macOS. Med undertekster.",
+    "picture": "En oransje katt ligger inni et rundt sushibånd og holder det fast med en pote, ved siden av en stor QR-kode og ordet Node.js.",
+    "heading": "Les en QR-kode eller strekkode fra et bilde i Node.js (gratis npm-pakke)",
+    "intro": "Les QR-kodene og strekkodene i et bilde med noen få linjer JavaScript: i et skript, på en server, i en overvåket mappe eller i en test. QR Code & Barcode Scanner er en gratis npm-pakke for Node.js.",
+    "steps": [
+      "Installer pakken, for Node.js 18 eller nyere: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Gi den bytene i et bilde: const report = await scan(photo);",
+      "Gå gjennom report.detections: content.text er teksten i en kode, symbology er formatet.",
+      "Ingen kode i bildet? Da er listen tom, og det kastes ingen feil."
+    ],
+    "result": "Den leser 20 formater, blant annet QR Code, Data Matrix, PDF417, Aztec, Code 128 og EAN-13. Bildet leses i bakgrunnen: Serveren din fortsetter å svare de andre besøkende.\nNode.js-veiledning: https://qrcode-ai.com/no-NO/qr-kodeskanner/sdk/nodejs",
+    "privacy": "Skanneren kjører inne i ditt eget program, på Windows, Linux og macOS. Ingen opplasting, ingen API-nøkkel, ingen konto. Gratis og med åpen kildekode.",
+    "note": "Billetten, bildene og plakatene i denne filmen er laget for demonstrasjonen, med koder vi har tegnet selv. Programmene og det de skriver ut, kommer fra ekte kjøringer av versjon 0.15.0 med Node.js 24 på Linux. Musikken er skrevet for denne filmen, med innspilte toner fra VSCO 2 Community Edition og VCSL (Versilian Studios, CC0), trommer fra Karoryfer (CC0) og en kontrabass av D. Smolken. Denne pakken har ingen tilknytning til OpenJS Foundation eller npm og er ikke godkjent av dem.",
+    "lines": [
+      "Rundt katten, rundt klokken, rundt jorden: et bånd som spiller musikk.",
+      "For hver runde kommer det et par køller til.",
+      "Blokkert. Katten holder båndet fast.",
+      "Én kommando installerer pakken.",
+      "Fem linjer JavaScript leser et bilde.",
+      "Strekene på en billett klinger, og strekkoden sier KEEP GOING.",
+      "Serveren din fortsetter å servere mens den leser et bilde: TEDDY-17.",
+      "En overvåket mappe: sju bilder, fem formater, sju svar.",
+      "En test leser hver plakat. Denne sier CLOSED.",
+      "Bildene dine blir på din egen maskin. Løkken din går videre.",
+      "QR Code & Barcode Scanner for Node.js. Gratis og med åpen kildekode."
+    ]
+  },
+  "pl": {
+    "slug": "nodejs-odczyt-kodow-qr-kreskowych-obraz",
+    "title": "Node.js: odczyt kodów QR i kodów kreskowych",
+    "description": "QR Code & Barcode Scanner to darmowy pakiet npm dla Node.js. Skaner działa wewnątrz Twojego własnego programu, w systemach Windows, Linux i macOS.",
+    "picture": "Rudy kot leży wewnątrz okrągłej taśmy z sushi i trzyma ją łapą, obok dużego kodu QR i napisu Node.js.",
+    "heading": "Jak odczytać kod QR lub kod kreskowy z obrazu w Node.js (darmowy pakiet npm)",
+    "intro": "Odczytaj kody QR i kody kreskowe ze zdjęcia kilkoma liniami JavaScript: w skrypcie, na serwerze, w obserwowanym folderze albo w teście. QR Code & Barcode Scanner to darmowy pakiet npm dla Node.js.",
+    "steps": [
+      "Zainstaluj pakiet, dla Node.js 18 lub nowszego: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Podaj mu bajty zdjęcia: const report = await scan(photo);",
+      "Przejdź przez report.detections: content.text to tekst kodu, symbology to jego format.",
+      "Na zdjęciu nie ma kodu? Lista jest pusta i nie jest zgłaszany żaden błąd."
+    ],
+    "result": "Odczytuje 20 formatów, między innymi QR Code, Data Matrix, PDF417, Aztec, Code 128 i EAN-13. Zdjęcie jest odczytywane w tle: Twój serwer nadal odpowiada innym odwiedzającym.\nPrzewodnik po Node.js: https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr/sdk/nodejs",
+    "privacy": "Skaner działa wewnątrz Twojego własnego programu, w systemach Windows, Linux i macOS. Bez przesyłania plików, bez klucza API, bez konta. Darmowy i open source.",
+    "note": "Bilet, zdjęcia i plakaty w tym filmie to obrazy zrobione na potrzeby pokazu, z kodami narysowanymi przez nas. Programy i ich wyniki pochodzą z prawdziwych uruchomień wersji 0.15.0 z Node.js 24 w systemie Linux. Muzyka została napisana do tego filmu, z nagranymi dźwiękami z VSCO 2 Community Edition i VCSL (Versilian Studios, CC0), perkusją z Karoryfer (CC0) i kontrabasem od D. Smolken. Ten pakiet nie jest powiązany z OpenJS Foundation ani z npm i nie jest przez nie rekomendowany.",
+    "lines": [
+      "Wokół kota, wokół zegara, wokół świata: taśma, która gra muzykę.",
+      "Z każdym okrążeniem dochodzi kolejna para pałek.",
+      "Zablokowane. Kot trzyma taśmę.",
+      "Jedno polecenie instaluje pakiet.",
+      "Pięć linii JavaScript odczytuje zdjęcie.",
+      "Kreski biletu grają, a kod kreskowy mówi KEEP GOING.",
+      "Twój serwer obsługuje dalej, gdy odczytuje zdjęcie: TEDDY-17.",
+      "Obserwowany folder: siedem zdjęć, pięć formatów, siedem odpowiedzi.",
+      "Test odczytuje każdy plakat. Ten mówi CLOSED.",
+      "Twoje zdjęcia zostają na Twoim komputerze. Twoja pętla działa dalej.",
+      "QR Code & Barcode Scanner dla Node.js. Darmowy i open source."
+    ]
+  },
+  "pt-BR": {
+    "slug": "nodejs-ler-qr-code-codigo-de-barras",
+    "title": "Node.js: ler QR Code e código de barras",
+    "description": "QR Code & Barcode Scanner é um pacote npm gratuito para Node.js. O leitor roda dentro do seu próprio programa, no Windows, no Linux e no macOS. Com legendas.",
+    "picture": "Um gato laranja, deitado dentro de uma esteira redonda de sushi, segura a esteira com uma pata, ao lado de um grande QR Code e da palavra Node.js.",
+    "heading": "Ler um QR Code ou código de barras de uma imagem em Node.js (pacote npm gratuito)",
+    "intro": "Leia os QR Codes e códigos de barras de uma foto com poucas linhas de JavaScript: em um script, em um servidor, em uma pasta monitorada ou em um teste. QR Code & Barcode Scanner é um pacote npm gratuito para Node.js.",
+    "steps": [
+      "Instale o pacote, para Node.js 18 ou mais recente: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Passe os bytes de uma foto: const report = await scan(photo);",
+      "Percorra report.detections: content.text é o texto de um código e symbology é o formato dele.",
+      "Nenhum código na foto? A lista fica vazia, e nenhum erro é lançado."
+    ],
+    "result": "Ele lê 20 formatos, entre eles QR Code, Data Matrix, PDF417, Aztec, Code 128 e EAN-13. A foto é lida em segundo plano: seu servidor continua respondendo aos outros visitantes.\nGuia de Node.js: https://qrcode-ai.com/pt-BR/leitor-qr-code/sdk/nodejs",
+    "privacy": "O leitor roda dentro do seu próprio programa, no Windows, no Linux e no macOS. Sem envio de arquivos, sem chave de API, sem conta. Gratuito e de código aberto.",
+    "note": "O bilhete, as fotos e os cartazes deste vídeo são imagens feitas para a demonstração, com códigos desenhados por nós. Os programas e o que eles mostram vêm de execuções reais da versão 0.15.0 com o Node.js 24 no Linux. A música foi escrita para este vídeo, com notas gravadas de VSCO 2 Community Edition e VCSL (Versilian Studios, CC0), uma bateria de Karoryfer (CC0) e um contrabaixo de D. Smolken. Este pacote não é afiliado à OpenJS Foundation nem ao npm, nem endossado por eles.",
+    "lines": [
+      "Ao redor do gato, do relógio e do mundo: uma esteira que toca música.",
+      "A cada volta, entra mais um par de baquetas.",
+      "Bloqueado. O gato segura a esteira.",
+      "Um só comando instala o pacote.",
+      "Cinco linhas de JavaScript leem uma foto.",
+      "As barras de um bilhete são tocadas, e o código de barras diz KEEP GOING.",
+      "Seu servidor continua atendendo enquanto lê uma foto: TEDDY-17.",
+      "Uma pasta monitorada: sete fotos, cinco formatos, sete respostas.",
+      "Um teste lê cada cartaz. Este diz CLOSED.",
+      "Suas fotos ficam na sua máquina. Seu loop continua girando.",
+      "QR Code & Barcode Scanner para Node.js. Gratuito e de código aberto."
+    ]
+  },
+  "pt-PT": {
+    "slug": "nodejs-ler-qr-codes-codigos-de-barras-imagem",
+    "title": "Node.js: ler QR Codes e códigos de barras",
+    "description": "QR Code & Barcode Scanner é um pacote npm grátis para Node.js. O leitor corre dentro do seu próprio programa, em Windows, Linux e macOS. Com legendas.",
+    "picture": "Um gato laranja, deitado dentro de um tapete redondo de sushi, segura-o com uma pata, ao lado de um grande QR Code e da palavra Node.js.",
+    "heading": "Ler um QR Code ou código de barras de uma imagem em Node.js (pacote npm grátis)",
+    "intro": "Leia os QR Codes e códigos de barras de uma fotografia com poucas linhas de JavaScript: num script, num servidor, numa pasta vigiada ou num teste. QR Code & Barcode Scanner é um pacote npm grátis para Node.js.",
+    "steps": [
+      "Instale o pacote, para Node.js 18 ou mais recente: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Passe-lhe os bytes de uma fotografia: const report = await scan(photo);",
+      "Percorra report.detections: content.text é o texto de um código e symbology é o seu formato.",
+      "Nenhum código na fotografia? A lista fica vazia e não é lançado nenhum erro."
+    ],
+    "result": "Lê 20 formatos, entre eles QR Code, Data Matrix, PDF417, Aztec, Code 128 e EAN-13. A fotografia é lida em segundo plano: o seu servidor continua a responder aos outros visitantes.\nGuia de Node.js: https://qrcode-ai.com/pt-PT/leitor-qr-code/sdk/nodejs",
+    "privacy": "O leitor corre dentro do seu próprio programa, em Windows, Linux e macOS. Sem envio de ficheiros, sem chave de API, sem conta. Gratuito e de código aberto.",
+    "note": "O bilhete, as fotografias e os cartazes deste vídeo são imagens feitas para a demonstração, com códigos desenhados por nós. Os programas e o que mostram vêm de execuções reais da versão 0.15.0 com o Node.js 24 em Linux. A música foi escrita para este vídeo, com notas gravadas de VSCO 2 Community Edition e VCSL (Versilian Studios, CC0), uma bateria de Karoryfer (CC0) e um contrabaixo de D. Smolken. Este pacote não está associado à OpenJS Foundation nem ao npm, nem é aprovado por eles.",
+    "lines": [
+      "À volta do gato, do relógio e do mundo: um tapete que toca música.",
+      "A cada volta, entra mais um par de baquetas.",
+      "Bloqueado. O gato segura o tapete.",
+      "Um só comando instala o pacote.",
+      "Cinco linhas de JavaScript leem uma fotografia.",
+      "Tocam-se as barras de um bilhete, e o código de barras diz KEEP GOING.",
+      "O seu servidor continua a servir enquanto lê uma fotografia: TEDDY-17.",
+      "Uma pasta vigiada: sete fotografias, cinco formatos, sete respostas.",
+      "Um teste lê cada cartaz. Este diz CLOSED.",
+      "As suas fotografias ficam na sua máquina. O seu ciclo continua a girar.",
+      "QR Code & Barcode Scanner para Node.js. Gratuito e de código aberto."
+    ]
+  },
+  "ro": {
+    "slug": "nodejs-citire-coduri-qr-coduri-de-bare",
+    "title": "Node.js: citire coduri QR și coduri de bare",
+    "description": "QR Code & Barcode Scanner este un pachet npm gratuit pentru Node.js. Scanerul rulează în interiorul propriului tău program, pe Windows, Linux și macOS.",
+    "picture": "O pisică roșcată stă întinsă în mijlocul unei benzi rotunde cu sushi și o ține pe loc cu laba, lângă un cod QR mare și cuvântul Node.js.",
+    "heading": "Citește un cod QR sau un cod de bare dintr-o imagine în Node.js (pachet npm gratuit)",
+    "intro": "Citește codurile QR și codurile de bare dintr-o fotografie cu câteva linii de JavaScript: într-un script, pe un server, într-un dosar urmărit sau într-un test. QR Code & Barcode Scanner este un pachet npm gratuit pentru Node.js.",
+    "steps": [
+      "Instalează pachetul, pentru Node.js 18 sau mai nou: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Dă-i octeții unei fotografii: const report = await scan(photo);",
+      "Parcurge report.detections: content.text este textul unui cod, symbology este formatul lui.",
+      "Niciun cod în fotografie? Lista este goală și nu se aruncă nicio eroare."
+    ],
+    "result": "Citește 20 de formate, printre care QR Code, Data Matrix, PDF417, Aztec, Code 128 și EAN-13. Fotografia este citită în fundal: serverul tău continuă să răspundă celorlalți vizitatori.\nGhid pentru Node.js: https://qrcode-ai.com/ro-RO/scanare-cod-qr/sdk/nodejs",
+    "privacy": "Scanerul rulează în interiorul propriului tău program, pe Windows, Linux și macOS. Fără încărcare, fără cheie API, fără cont. Gratuit și open source.",
+    "note": "Biletul, fotografiile și afișele din acest videoclip sunt imagini făcute pentru demonstrație, cu coduri desenate de noi. Programele și ceea ce afișează ele vin din rulări reale ale versiunii 0.15.0 cu Node.js 24 pe Linux. Muzica a fost scrisă pentru acest videoclip, cu note înregistrate din VSCO 2 Community Edition și VCSL (Versilian Studios, CC0), tobe de la Karoryfer (CC0) și un contrabas de D. Smolken. Acest pachet nu este afiliat la OpenJS Foundation sau la npm și nu este aprobat de ele.",
+    "lines": [
+      "În jurul pisicii, al ceasului și al lumii: o bandă care cântă.",
+      "La fiecare tur intră încă o pereche de baghete.",
+      "Blocat. Pisica ține banda pe loc.",
+      "O singură comandă instalează pachetul.",
+      "Cinci linii de JavaScript citesc o fotografie.",
+      "Barele unui bilet răsună, iar codul de bare spune KEEP GOING.",
+      "Serverul tău continuă să servească în timp ce citește o fotografie: TEDDY-17.",
+      "Un dosar urmărit: șapte fotografii, cinci formate, șapte răspunsuri.",
+      "Un test citește fiecare afiș. Acesta spune CLOSED.",
+      "Fotografiile tale rămân pe calculatorul tău. Bucla ta merge mai departe.",
+      "QR Code & Barcode Scanner pentru Node.js. Gratuit și open source."
+    ]
+  },
+  "sk": {
+    "slug": "nodejs-qr-kody-ciarove-kody-z-obrazka",
+    "title": "Node.js: čítanie QR kódov a čiarových kódov",
+    "description": "QR Code & Barcode Scanner je balík npm zadarmo pre Node.js. Čítačka beží vnútri vášho vlastného programu, v systémoch Windows, Linux a macOS. S titulkami.",
+    "picture": "Ryšavá mačka leží vnútri okrúhleho pásu so suši a drží ho labkou, vedľa veľkého QR kódu a nápisu Node.js.",
+    "heading": "Ako prečítať QR kód alebo čiarový kód z obrázka v Node.js (balík npm zadarmo)",
+    "intro": "Prečítajte QR kódy a čiarové kódy z fotky pomocou niekoľkých riadkov JavaScriptu: v skripte, na serveri, v sledovanom priečinku alebo v teste. QR Code & Barcode Scanner je balík npm zadarmo pre Node.js.",
+    "steps": [
+      "Nainštalujte balík, pre Node.js 18 alebo novší: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Odovzdajte mu bajty fotky: const report = await scan(photo);",
+      "Prejdite report.detections: content.text je text kódu, symbology je jeho formát.",
+      "Na fotke nie je žiadny kód? Zoznam je prázdny a nevyhodí sa žiadna chyba."
+    ],
+    "result": "Číta 20 formátov, okrem iných QR Code, Data Matrix, PDF417, Aztec, Code 128 a EAN-13. Fotka sa číta na pozadí: váš server ďalej odpovedá ostatným návštevníkom.\nPríručka pre Node.js: https://qrcode-ai.com/sk-SK/%C4%8D%C3%ADta%C4%8Dka-qr-k%C3%B3dov/sdk/nodejs",
+    "privacy": "Čítačka beží vnútri vášho vlastného programu, v systémoch Windows, Linux a macOS. Nič sa nenahráva, žiadny kľúč API, žiadny účet. Zadarmo a s otvoreným zdrojovým kódom.",
+    "note": "Lístok, fotky a plagáty v tomto videu sú obrázky vytvorené na ukážku, s kódmi, ktoré sme nakreslili my. Programy a ich výstupy pochádzajú zo skutočných behov verzie 0.15.0 s Node.js 24 na Linuxe. Hudba bola napísaná pre toto video, s nahranými tónmi z VSCO 2 Community Edition a VCSL (Versilian Studios, CC0), s bicími od Karoryfer (CC0) a kontrabasom od D. Smolken. Tento balík nie je nijako spojený s OpenJS Foundation ani s npm a nie je nimi schválený.",
+    "lines": [
+      "Okolo mačky, okolo hodín, okolo sveta: pás, ktorý hrá hudbu.",
+      "S každým kolom pribudne ďalší pár paličiek.",
+      "Zablokované. Mačka drží pás.",
+      "Jeden príkaz nainštaluje balík.",
+      "Päť riadkov JavaScriptu prečíta fotku.",
+      "Čiarky na lístku hrajú a čiarový kód hovorí KEEP GOING.",
+      "Váš server obsluhuje ďalej, aj keď číta fotku: TEDDY-17.",
+      "Sledovaný priečinok: sedem fotiek, päť formátov, sedem odpovedí.",
+      "Test prečíta každý plagát. Tento hovorí CLOSED.",
+      "Vaše fotky zostávajú na vašom počítači. Vaša slučka beží ďalej.",
+      "QR Code & Barcode Scanner pre Node.js. Zadarmo a s otvoreným zdrojovým kódom."
+    ]
+  },
+  "sl": {
+    "slug": "nodejs-branje-qr-kod-crtnih-kod-slika",
+    "title": "Node.js: branje QR kod in črtnih kod s slik",
+    "description": "QR Code & Barcode Scanner je brezplačen paket npm za Node.js. Bralnik teče v vašem lastnem programu, v sistemih Windows, Linux in macOS. S podnapisi.",
+    "picture": "Rdeča mačka leži sredi okroglega traku s sušijem in ga drži s taco, ob veliki QR kodi in napisu Node.js.",
+    "heading": "Kako prebrati QR kodo ali črtno kodo s slike v Node.js (brezplačen paket npm)",
+    "intro": "Preberite QR kode in črtne kode s fotografije z nekaj vrsticami JavaScripta: v skripti, na strežniku, v opazovani mapi ali v testu. QR Code & Barcode Scanner je brezplačen paket npm za Node.js.",
+    "steps": [
+      "Namestite paket, za Node.js 18 ali novejši: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Podajte mu bajte fotografije: const report = await scan(photo);",
+      "Preglejte report.detections: content.text je besedilo kode, symbology je njen format.",
+      "Na fotografiji ni kode? Seznam je prazen in nobena napaka se ne sproži."
+    ],
+    "result": "Prebere 20 oblik, med njimi QR Code, Data Matrix, PDF417, Aztec, Code 128 in EAN-13. Fotografija se bere v ozadju: vaš strežnik še naprej odgovarja drugim obiskovalcem.\nVodnik za Node.js: https://qrcode-ai.com/sl-SI/bralnik-qr-kod/sdk/nodejs",
+    "privacy": "Bralnik teče v vašem lastnem programu, v sistemih Windows, Linux in macOS. Brez nalaganja, brez ključa API, brez računa. Brezplačno in odprtokodno.",
+    "note": "Vozovnica, fotografije in plakati v tem videu so slike, narejene za predstavitev, s kodami, ki smo jih narisali sami. Programi in njihovi izpisi so iz pravih zagonov različice 0.15.0 z Node.js 24 v Linuxu. Glasba je napisana za ta video, s posnetimi toni iz VSCO 2 Community Edition in VCSL (Versilian Studios, CC0), z bobni Karoryfer (CC0) in kontrabasom avtorja D. Smolken. Ta paket ni povezan z OpenJS Foundation ali z npm in nima njune odobritve.",
+    "lines": [
+      "Okoli mačke, okoli ure, okoli sveta: trak, ki igra glasbo.",
+      "Z vsakim krogom se pridruži še en par tolkalc.",
+      "Blokirano. Mačka drži trak.",
+      "En ukaz namesti paket.",
+      "Pet vrstic JavaScripta prebere fotografijo.",
+      "Črte na vozovnici zaigrajo in črtna koda pravi KEEP GOING.",
+      "Vaš strežnik streže naprej, medtem ko bere fotografijo: TEDDY-17.",
+      "Opazovana mapa: sedem fotografij, pet formatov, sedem odgovorov.",
+      "Test prebere vsak plakat. Ta pravi CLOSED.",
+      "Vaše fotografije ostanejo na vašem računalniku. Vaša zanka teče naprej.",
+      "QR Code & Barcode Scanner za Node.js. Brezplačno in odprtokodno."
+    ]
+  },
+  "sr": {
+    "slug": "nodejs-citanje-qr-kodova-bar-kodova-slika",
+    "title": "Node.js: čitanje QR kodova i bar-kodova",
+    "description": "QR Code & Barcode Scanner je besplatan npm paket za Node.js. Skener radi unutar vašeg sopstvenog programa, na sistemima Windows, Linux i macOS. Uz srpski titl.",
+    "picture": "Riđa mačka leži usred okrugle trake sa sušijem i drži je šapom, pored velikog QR koda i natpisa Node.js.",
+    "heading": "Kako pročitati QR kod ili bar-kod sa slike u Node.js-u (besplatan npm paket)",
+    "intro": "Pročitajte QR kodove i bar-kodove sa fotografije uz nekoliko redova JavaScript-a: u skripti, na serveru, u nadgledanoj fascikli ili u testu. QR Code & Barcode Scanner je besplatan npm paket za Node.js.",
+    "steps": [
+      "Instalirajte paket, za Node.js 18 ili noviji: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Dajte mu bajtove fotografije: const report = await scan(photo);",
+      "Prođite kroz report.detections: content.text je tekst koda, symbology je njegov format.",
+      "Nema koda na fotografiji? Lista je prazna i ne baca se nikakva greška."
+    ],
+    "result": "Čita 20 formata, među njima QR Code, Data Matrix, PDF417, Aztec, Code 128 i EAN-13. Fotografija se čita u pozadini: vaš server i dalje odgovara drugim posetiocima.\nVodič za Node.js: https://qrcode-ai.com/sr-RS/skener-qr-koda/sdk/nodejs",
+    "privacy": "Skener radi unutar vašeg sopstvenog programa, na sistemima Windows, Linux i macOS. Bez otpremanja, bez API ključa, bez naloga. Besplatan je i otvorenog koda.",
+    "note": "Karta, fotografije i plakati u ovom videu su slike napravljene za prikaz, sa kodovima koje smo mi nacrtali. Programi i njihov ispis potiču iz pravih pokretanja verzije 0.15.0 sa Node.js 24 na Linux-u. Muzika je napisana za ovaj video, sa snimljenim tonovima iz VSCO 2 Community Edition i VCSL (Versilian Studios, CC0), bubnjevima Karoryfer (CC0) i kontrabasom koji potpisuje D. Smolken. Ovaj paket nije povezan sa OpenJS Foundation ni sa npm, niti su ga oni odobrili.",
+    "lines": [
+      "Oko mačke, oko sata, oko sveta: traka koja svira muziku.",
+      "Sa svakim krugom pridružuje se još jedan par palica.",
+      "Blokirano. Mačka drži traku.",
+      "Jedna komanda instalira paket.",
+      "Pet redova JavaScript-a čita fotografiju.",
+      "Crte na karti sviraju, a bar-kod kaže KEEP GOING.",
+      "Vaš server nastavlja da služi dok čita fotografiju: TEDDY-17.",
+      "Nadgledana fascikla: sedam fotografija, pet formata, sedam odgovora.",
+      "Test čita svaki plakat. Ovaj kaže CLOSED.",
+      "Vaše fotografije ostaju na vašem računaru. Vaša petlja radi dalje.",
+      "QR Code & Barcode Scanner za Node.js. Besplatan je i otvorenog koda."
+    ]
+  },
+  "fi": {
+    "slug": "nodejs-lue-qr-koodit-viivakoodit-kuvasta",
+    "title": "Node.js: lue QR-koodit ja viivakoodit kuvista",
+    "description": "QR Code & Barcode Scanner on ilmainen npm-paketti Node.js:lle. Skanneri toimii oman ohjelmasi sisällä Windowsissa, Linuxissa ja macOS:ssä. Tekstitys suomeksi.",
+    "picture": "Oranssi kissa makaa pyöreän sushihihnan keskellä ja pitää hihnaa paikallaan tassullaan, vieressä suuri QR-koodi ja sana Node.js.",
+    "heading": "Lue QR-koodi tai viivakoodi kuvasta Node.js:llä (ilmainen npm-paketti)",
+    "intro": "Lue valokuvan QR-koodit ja viivakoodit muutamalla rivillä JavaScriptiä: skriptissä, palvelimella, valvotussa kansiossa tai testissä. QR Code & Barcode Scanner on ilmainen npm-paketti Node.js:lle.",
+    "steps": [
+      "Asenna paketti, Node.js 18 tai uudempi: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Anna sille valokuvan tavut: const report = await scan(photo);",
+      "Käy läpi report.detections: content.text on koodin teksti, symbology on sen muoto.",
+      "Eikö kuvassa ole koodia? Lista on tyhjä, eikä virhettä heitetä."
+    ],
+    "result": "Se lukee 20 muotoa, mm. nämä: QR Code, Data Matrix, PDF417, Aztec, Code 128 ja EAN-13. Kuva luetaan taustalla: palvelimesi vastaa yhä muille kävijöille.\nNode.js-opas: https://qrcode-ai.com/fi-FI/qr-koodinlukija/sdk/nodejs",
+    "privacy": "Skanneri toimii oman ohjelmasi sisällä Windowsissa, Linuxissa ja macOS:ssä. Mitään ei lähetetä palvelimelle, eikä API-avainta tai tiliä tarvita. Ilmainen ja avointa lähdekoodia.",
+    "note": "Tämän videon matkalippu, valokuvat ja julisteet ovat esittelyä varten tehtyjä kuvia, ja koodit olemme piirtäneet itse. Ohjelmat ja niiden tulosteet ovat version 0.15.0 oikeista ajoista, joissa oli käytössä Node.js 24 ja Linux. Musiikki on sävelletty tätä videota varten, ja siinä soivat äänitetyt sävelet kokoelmista VSCO 2 Community Edition ja VCSL (Versilian Studios, CC0), Karoryfer-rummut (CC0) ja kontrabasso, jonka on äänittänyt D. Smolken. Tällä paketilla ei ole yhteyttä OpenJS Foundation -säätiöön tai npm:ään, eivätkä ne ole hyväksyneet sitä.",
+    "lines": [
+      "Kissan ympäri, kellon ympäri, maailman ympäri: hihna, joka soittaa musiikkia.",
+      "Joka kierroksella mukaan tulee uusi pari malletteja.",
+      "Jumissa. Kissa pitää hihnaa paikallaan.",
+      "Yksi komento asentaa paketin.",
+      "Viisi riviä JavaScriptiä lukee valokuvan.",
+      "Lipun viivat soivat, ja viivakoodi sanoo KEEP GOING.",
+      "Palvelimesi palvelee yhä, kun se lukee kuvaa: TEDDY-17.",
+      "Valvottu kansio: seitsemän kuvaa, viisi muotoa, seitsemän vastausta.",
+      "Testi lukee jokaisen julisteen. Tämä sanoo CLOSED.",
+      "Kuvasi pysyvät omalla koneellasi. Silmukkasi pyörii yhä.",
+      "QR Code & Barcode Scanner Node.js:lle. Ilmainen ja avointa lähdekoodia."
+    ]
+  },
+  "sv": {
+    "slug": "nodejs-las-qr-koder-streckkoder-bild",
+    "title": "Node.js: läs QR-koder och streckkoder i bilder",
+    "description": "QR Code & Barcode Scanner är ett gratis npm-paket för Node.js. Skannern körs inne i ditt eget program, på Windows, Linux och macOS. Med undertexter.",
+    "picture": "En röd katt ligger inuti ett runt sushiband och håller fast det med en tass, bredvid en stor QR-kod och ordet Node.js.",
+    "heading": "Läs en QR-kod eller streckkod från en bild i Node.js (gratis npm-paket)",
+    "intro": "Läs QR-koderna och streckkoderna i ett foto med några få rader JavaScript: i ett skript, på en server, i en bevakad mapp eller i ett test. QR Code & Barcode Scanner är ett gratis npm-paket för Node.js.",
+    "steps": [
+      "Installera paketet, för Node.js 18 eller senare: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Ge det ett fotos byte: const report = await scan(photo);",
+      "Gå igenom report.detections: content.text är kodens text, symbology är dess format.",
+      "Ingen kod i fotot? Då är listan tom, och inget fel kastas."
+    ],
+    "result": "Det läser 20 format, bland annat QR Code, Data Matrix, PDF417, Aztec, Code 128 och EAN-13. Fotot läses i bakgrunden: din server fortsätter att svara de andra besökarna.\nNode.js-guide: https://qrcode-ai.com/sv-SE/qr-kodl%C3%A4sare/sdk/nodejs",
+    "privacy": "Skannern körs inne i ditt eget program, på Windows, Linux och macOS. Ingen uppladdning, ingen API-nyckel, inget konto. Gratis och med öppen källkod.",
+    "note": "Biljetten, fotona och affischerna i filmen är bilder som har gjorts för demonstrationen, med koder som vi har ritat. Programmen och det de skriver ut kommer från riktiga körningar av version 0.15.0 med Node.js 24 på Linux. Musiken skrevs för den här filmen, med inspelade toner från VSCO 2 Community Edition och VCSL (Versilian Studios, CC0), trummor från Karoryfer (CC0) och en kontrabas av D. Smolken. Det här paketet har ingen koppling till OpenJS Foundation eller npm och är inte godkänt av dem.",
+    "lines": [
+      "Runt katten, runt klockan, runt jorden: ett band som spelar musik.",
+      "För varje varv kommer ett par klubbor till.",
+      "Blockerat. Katten håller fast bandet.",
+      "Ett kommando installerar paketet.",
+      "Fem rader JavaScript läser ett foto.",
+      "Strecken på en biljett klingar, och streckkoden säger KEEP GOING.",
+      "Din server fortsätter att servera medan den läser ett foto: TEDDY-17.",
+      "En bevakad mapp: sju foton, fem format, sju svar.",
+      "Ett test läser varje affisch. Den här säger CLOSED.",
+      "Dina foton stannar på din egen dator. Din loop rullar vidare.",
+      "QR Code & Barcode Scanner för Node.js. Gratis och med öppen källkod."
+    ]
+  },
+  "vi": {
+    "slug": "nodejs-doc-ma-qr-ma-vach-tu-anh",
+    "title": "Node.js: đọc mã QR và mã vạch từ hình ảnh",
+    "description": "QR Code & Barcode Scanner là gói npm miễn phí cho Node.js. Trình quét chạy ngay trong chương trình của bạn, trên Windows, Linux và macOS. Có phụ đề tiếng Việt.",
+    "picture": "Một chú mèo lông cam nằm giữa băng chuyền sushi hình tròn và dùng một chân giữ băng chuyền lại, bên cạnh một mã QR lớn và chữ Node.js.",
+    "heading": "Cách đọc mã QR hoặc mã vạch từ ảnh bằng Node.js (gói npm miễn phí)",
+    "intro": "Đọc mã QR và mã vạch trong một bức ảnh chỉ với vài dòng JavaScript: trong một script, trên máy chủ, trong thư mục được theo dõi hoặc trong một bài kiểm thử. QR Code & Barcode Scanner là gói npm miễn phí cho Node.js.",
+    "steps": [
+      "Cài đặt gói, cho Node.js 18 trở lên: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Đưa cho nó các byte của một bức ảnh: const report = await scan(photo);",
+      "Duyệt qua report.detections: content.text là nội dung của mã, symbology là định dạng của mã.",
+      "Không có mã nào trong ảnh? Danh sách sẽ trống, và không có lỗi nào được ném ra."
+    ],
+    "result": "Gói đọc được 20 định dạng, trong đó có QR Code, Data Matrix, PDF417, Aztec, Code 128 và EAN-13. Ảnh được đọc ở chế độ nền: máy chủ của bạn vẫn tiếp tục trả lời các khách khác.\nHướng dẫn cho Node.js: https://qrcode-ai.com/vi-VN/quet-ma-qr/sdk/nodejs",
+    "privacy": "Trình quét chạy ngay trong chương trình của bạn, trên Windows, Linux và macOS. Không tải lên, không cần khóa API, không cần tài khoản. Miễn phí và mã nguồn mở.",
+    "note": "Chiếc vé, các bức ảnh và áp phích trong video này là hình ảnh được tạo ra để minh họa, với các mã do chúng tôi vẽ. Các chương trình và kết quả của chúng lấy từ những lần chạy thật của phiên bản 0.15.0 với Node.js 24 trên Linux. Nhạc được viết cho video này, với các nốt thu âm của VSCO 2 Community Edition và VCSL (Versilian Studios, CC0), trống của Karoryfer (CC0) và đàn contrabass của D. Smolken. Gói này không liên kết với OpenJS Foundation hay npm và không được họ chứng thực.",
+    "lines": [
+      "Quanh con mèo, quanh đồng hồ, quanh thế giới: một băng chuyền biết chơi nhạc.",
+      "Mỗi vòng lại có thêm một đôi dùi tham gia.",
+      "Bị chặn. Con mèo giữ băng chuyền lại.",
+      "Một lệnh là cài xong gói.",
+      "Năm dòng JavaScript đọc một bức ảnh.",
+      "Các vạch trên tấm vé vang lên, và mã vạch nói KEEP GOING.",
+      "Máy chủ của bạn vẫn phục vụ trong khi đọc ảnh: TEDDY-17.",
+      "Một thư mục được theo dõi: bảy bức ảnh, năm định dạng, bảy câu trả lời.",
+      "Một bài kiểm thử đọc từng áp phích. Tấm này nói CLOSED.",
+      "Ảnh ở lại trên máy của bạn. Vòng lặp của bạn vẫn chạy.",
+      "QR Code & Barcode Scanner cho Node.js. Miễn phí và mã nguồn mở."
+    ]
+  },
+  "tr": {
+    "slug": "nodejs-gorselden-qr-kod-barkod-okuma",
+    "title": "Node.js ile görselden QR kod ve barkod okuma",
+    "description": "QR Code & Barcode Scanner, Node.js için ücretsiz bir npm paketidir. Okuyucu kendi programınızın içinde, Windows, Linux ve macOS üzerinde çalışır.",
+    "picture": "Turuncu bir kedi yuvarlak bir suşi bandının ortasında yatıyor ve bandı patisiyle tutuyor; yanında büyük bir QR kod ve Node.js yazısı var.",
+    "heading": "Node.js ile bir görselden QR kod veya barkod okuma (ücretsiz npm paketi)",
+    "intro": "Bir fotoğraftaki QR kodları ve barkodları birkaç satır JavaScript ile okuyun: bir betikte, bir sunucuda, izlenen bir klasörde veya bir testte. QR Code & Barcode Scanner, Node.js için ücretsiz bir npm paketidir.",
+    "steps": [
+      "Paketi kurun, Node.js 18 veya daha yenisi için: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Ona bir fotoğrafın baytlarını verin: const report = await scan(photo);",
+      "report.detections içinde gezinin: content.text kodun metni, symbology ise biçimidir.",
+      "Fotoğrafta kod yok mu? Liste boş olur ve hiçbir hata fırlatılmaz."
+    ],
+    "result": "QR Code, Data Matrix, PDF417, Aztec, Code 128 ve EAN-13 dahil 20 biçimi okur. Fotoğraf arka planda okunur: sunucunuz diğer ziyaretçilere yanıt vermeyi sürdürür.\nNode.js kılavuzu: https://qrcode-ai.com/tr-TR/qr-kod-okuyucu/sdk/nodejs",
+    "privacy": "Okuyucu kendi programınızın içinde, Windows, Linux ve macOS üzerinde çalışır. Yükleme yok, API anahtarı yok, hesap yok. Ücretsiz ve açık kaynaklı.",
+    "note": "Bu videodaki bilet, fotoğraflar ve afişler gösterim için hazırlanmış görsellerdir; kodları biz çizdik. Programlar ve çıktıları, 0.15.0 sürümünün Linux üzerinde Node.js 24 ile yapılan gerçek çalıştırmalarından gelir. Müzik bu video için yazıldı; VSCO 2 Community Edition ve VCSL (Versilian Studios, CC0) içindeki kayıtlı notalar, Karoryfer davulları (CC0) ve D. Smolken kontrbası kullanıldı. Bu paketin OpenJS Foundation veya npm ile bir bağlantısı yoktur ve onların onayını taşımaz.",
+    "lines": [
+      "Kedinin, saatin ve dünyanın çevresinde: müzik çalan bir bant.",
+      "Her turda bir çift tokmak daha katılır.",
+      "Durdu. Kedi bandı tutuyor.",
+      "Tek bir komut paketi kurar.",
+      "Beş satır JavaScript bir fotoğrafı okur.",
+      "Biletin çizgileri çalınır ve barkod KEEP GOING der.",
+      "Sunucunuz bir fotoğrafı okurken hizmete devam eder: TEDDY-17.",
+      "İzlenen bir klasör: yedi fotoğraf, beş biçim, yedi yanıt.",
+      "Bir test her afişi okur. Bu afiş CLOSED diyor.",
+      "Fotoğraflarınız kendi bilgisayarınızda kalır. Döngünüz sürer.",
+      "Node.js için QR Code & Barcode Scanner. Ücretsiz ve açık kaynaklı."
+    ]
+  },
+  "el": {
+    "slug": "nodejs-anagnosi-qr-code-barcode-eikona",
+    "title": "Node.js: ανάγνωση QR code και barcode",
+    "description": "Το QR Code & Barcode Scanner είναι δωρεάν πακέτο npm για το Node.js. Ο σαρωτής τρέχει μέσα στο δικό σας πρόγραμμα, σε Windows, Linux και macOS. Με υπότιτλους.",
+    "picture": "Μια πορτοκαλί γάτα, ξαπλωμένη μέσα σε έναν στρογγυλό ιμάντα με σούσι, τον κρατά με το πόδι της, δίπλα σε ένα μεγάλο QR code και τη λέξη Node.js.",
+    "heading": "Διαβάστε QR code ή barcode από μια εικόνα σε Node.js (δωρεάν πακέτο npm)",
+    "intro": "Διαβάστε τα QR code και τα barcode σε μια φωτογραφία με λίγες γραμμές JavaScript: σε ένα script, σε έναν διακομιστή, σε έναν φάκελο υπό παρακολούθηση ή σε ένα τεστ. Το QR Code & Barcode Scanner είναι δωρεάν πακέτο npm για το Node.js.",
+    "steps": [
+      "Εγκαταστήστε το πακέτο, για Node.js 18 ή νεότερο: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Δώστε του τα byte μιας φωτογραφίας: const report = await scan(photo);",
+      "Περάστε από το report.detections: το content.text είναι το κείμενο ενός κωδικού, το symbology είναι η μορφή του.",
+      "Κανένας κωδικός στη φωτογραφία; Η λίστα είναι κενή και δεν προκύπτει κανένα σφάλμα."
+    ],
+    "result": "Διαβάζει 20 μορφές, μεταξύ των οποίων QR Code, Data Matrix, PDF417, Aztec, Code 128 και EAN-13. Η φωτογραφία διαβάζεται στο παρασκήνιο: ο διακομιστής σας συνεχίζει να απαντά στους άλλους επισκέπτες.\nΟδηγός για Node.js: https://qrcode-ai.com/el-GR/%CF%83%CE%B1%CF%81%CF%89%CF%84%CE%AE%CF%82-qr-code/sdk/nodejs",
+    "privacy": "Ο σαρωτής τρέχει μέσα στο δικό σας πρόγραμμα, σε Windows, Linux και macOS. Χωρίς μεταφόρτωση, χωρίς κλειδί API, χωρίς λογαριασμό. Δωρεάν και ανοιχτού κώδικα.",
+    "note": "Το εισιτήριο, οι φωτογραφίες και οι αφίσες της ταινίας είναι εικόνες για την επίδειξη, με κωδικούς που σχεδιάσαμε εμείς. Τα προγράμματα και τα αποτελέσματά τους προέρχονται από πραγματικές εκτελέσεις της έκδοσης 0.15.0 με Node.js 24 σε Linux. Η μουσική γράφτηκε για αυτή την ταινία, με ηχογραφημένες νότες από VSCO 2 Community Edition και VCSL (Versilian Studios, CC0), ντραμς από Karoryfer (CC0) και κοντραμπάσο του D. Smolken. Το πακέτο δεν συνδέεται με το OpenJS Foundation ή το npm ούτε έχει την έγκρισή τους.",
+    "lines": [
+      "Γύρω από τη γάτα, το ρολόι και τον κόσμο: ένας ιμάντας που παίζει μουσική.",
+      "Σε κάθε γύρο μπαίνει ένα ακόμη ζευγάρι μπαγκέτες.",
+      "Μπλόκαρε. Η γάτα κρατά τον ιμάντα.",
+      "Μία εντολή εγκαθιστά το πακέτο.",
+      "Πέντε γραμμές JavaScript διαβάζουν μια φωτογραφία.",
+      "Οι γραμμές του εισιτηρίου ηχούν, και το barcode λέει KEEP GOING.",
+      "Ο διακομιστής σας συνεχίζει να εξυπηρετεί ενώ διαβάζει μια φωτογραφία: TEDDY-17.",
+      "Ένας φάκελος υπό παρακολούθηση: επτά φωτογραφίες, πέντε μορφές, επτά απαντήσεις.",
+      "Ένα τεστ διαβάζει κάθε αφίσα. Αυτή λέει CLOSED.",
+      "Οι φωτογραφίες σας μένουν στον υπολογιστή σας. Ο βρόχος σας συνεχίζει.",
+      "QR Code & Barcode Scanner για Node.js. Δωρεάν και ανοιχτού κώδικα."
+    ]
+  },
+  "bg": {
+    "slug": "nodejs-chetene-qr-kod-barkod-ot-snimka",
+    "title": "Node.js: четене на QR код и баркод от снимка",
+    "description": "QR Code & Barcode Scanner е безплатен npm пакет за Node.js. Скенерът работи във Вашата собствена програма, на Windows, Linux и macOS. Със субтитри.",
+    "picture": "Рижа котка лежи в средата на кръгла лента със суши и я държи с лапа, до голям QR код и надписа Node.js.",
+    "heading": "Как да прочетете QR код или баркод от снимка с Node.js (безплатен npm пакет)",
+    "intro": "Прочетете QR кодовете и баркодовете в снимка с няколко реда JavaScript: в скрипт, на сървър, в наблюдавана папка или в тест. QR Code & Barcode Scanner е безплатен npm пакет за Node.js.",
+    "steps": [
+      "Инсталирайте пакета, за Node.js 18 или по-нова версия: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Подайте му байтовете на снимка: const report = await scan(photo);",
+      "Обходете report.detections: content.text е текстът на кода, symbology е неговият формат.",
+      "Няма код в снимката? Списъкът е празен и не се хвърля грешка."
+    ],
+    "result": "Чете 20 формата, сред които QR Code, Data Matrix, PDF417, Aztec, Code 128 и EAN-13. Снимката се чете на заден план: сървърът Ви продължава да отговаря на другите посетители.\nРъководство за Node.js: https://qrcode-ai.com/bg-BG/qr-%D0%BA%D0%BE%D0%B4-%D1%81%D0%BA%D0%B5%D0%BD%D0%B5%D1%80/sdk/nodejs",
+    "privacy": "Скенерът работи във Вашата собствена програма, на Windows, Linux и macOS. Без качване, без API ключ, без акаунт. Безплатно и с отворен код.",
+    "note": "Билетът, снимките и плакатите във филма са изображения, направени за демонстрацията, с кодове, нарисувани от нас. Програмите и резултатите им са от истински изпълнения на версия 0.15.0 с Node.js 24 на Linux. Музиката е написана за този филм, със записани тонове от VSCO 2 Community Edition и VCSL (Versilian Studios, CC0), барабани от Karoryfer (CC0) и контрабас от D. Smolken. Пакетът не е свързан с OpenJS Foundation или npm и не е одобрен от тях.",
+    "lines": [
+      "Около котката, около часовника, около света: лента, която свири музика.",
+      "С всяка обиколка се включва още един чифт палки.",
+      "Блокирано. Котката държи лентата.",
+      "Една команда инсталира пакета.",
+      "Пет реда JavaScript прочитат снимка.",
+      "Чертите на билета свирят, а баркодът казва KEEP GOING.",
+      "Сървърът Ви продължава да обслужва, докато чете снимка: TEDDY-17.",
+      "Наблюдавана папка: седем снимки, пет формата, седем отговора.",
+      "Тест прочита всеки плакат. Този казва CLOSED.",
+      "Снимките Ви остават на Вашия компютър. Цикълът Ви продължава.",
+      "QR Code & Barcode Scanner за Node.js. Безплатно и с отворен код."
+    ]
+  },
+  "ru": {
+    "slug": "nodejs-chtenie-qr-kodov-shtrikhkodov-foto",
+    "title": "Node.js: чтение QR-кодов и штрихкодов с фото",
+    "description": "Считайте QR-коды и штрихкоды с фото несколькими строками JavaScript на Node.js: в скрипте, на сервере или в тесте. Бесплатный пакет npm, с субтитрами.",
+    "picture": "Рыжий кот лежит внутри круглой ленты с суши и держит её лапой, рядом большой QR-код и надпись Node.js.",
+    "heading": "Как считать QR-код или штрихкод с картинки на Node.js (бесплатный пакет npm)",
+    "intro": "Считайте QR-коды и штрихкоды с фото несколькими строками JavaScript: в скрипте, на сервере, в отслеживаемой папке или в тесте. Для этого есть QR Code & Barcode Scanner, бесплатный пакет npm для Node.js.",
+    "steps": [
+      "Установите пакет, для Node.js 18 или новее: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Передайте ему байты фото: const report = await scan(photo);",
+      "Пройдите по report.detections: content.text содержит текст кода, symbology содержит его формат.",
+      "На фото нет кода? Список пуст, и ошибка не выбрасывается."
+    ],
+    "result": "Он читает 20 форматов, среди них QR Code, Data Matrix, PDF417, Aztec, Code 128 и EAN-13. Фото считывается в фоне: ваш сервер продолжает отвечать другим посетителям.\nРуководство для Node.js: https://qrcode-ai.com/ru-RU/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D0%B0/sdk/nodejs",
+    "privacy": "Сканер работает внутри вашей собственной программы, на Windows, Linux и macOS. Без загрузки на сервер, без ключа API, без аккаунта. Бесплатно, с открытым исходным кодом.",
+    "note": "Билет, фотографии и афиши в этом ролике сделаны для показа, коды на них нарисовали мы. Программы и их вывод получены в настоящих запусках версии 0.15.0 с Node.js 24 на Linux. Музыка написана для этого ролика: записанные ноты из VSCO 2 Community Edition и VCSL (Versilian Studios, CC0), ударные Karoryfer (CC0) и контрабас, автор записи D. Smolken. Пакет не связан с OpenJS Foundation и npm и не одобрен ими.",
+    "lines": [
+      "Вокруг кота, вокруг часов, вокруг света: лента, которая играет музыку.",
+      "С каждым кругом добавляется ещё одна пара колотушек.",
+      "Стоп. Кот держит ленту.",
+      "Одна команда устанавливает пакет.",
+      "Пять строк JavaScript считывают фото.",
+      "Штрихи билета звучат, и штрихкод говорит KEEP GOING.",
+      "Ваш сервер продолжает обслуживать, пока считывает фото: TEDDY-17.",
+      "Отслеживаемая папка: семь фото, пять форматов, семь ответов.",
+      "Тест считывает каждую афишу. Эта говорит CLOSED.",
+      "Ваши фото остаются на вашем компьютере. Ваш цикл продолжается.",
+      "QR Code & Barcode Scanner для Node.js. Бесплатно, с открытым исходным кодом."
+    ]
+  },
+  "uk": {
+    "slug": "nodejs-chytannia-qr-kodiv-shtrykhkodiv-foto",
+    "title": "Node.js: читання QR-кодів і штрихкодів із фото",
+    "description": "Зчитуйте QR-коди та штрихкоди з фото кількома рядками JavaScript на Node.js: у скрипті, на сервері або в тесті. Безплатний пакет npm, є субтитри.",
+    "picture": "Рудий кіт лежить усередині круглої стрічки із суші й тримає її лапою, поруч великий QR-код і напис Node.js.",
+    "heading": "Як зчитати QR-код або штрихкод із зображення на Node.js (безплатний пакет npm)",
+    "intro": "Зчитуйте QR-коди та штрихкоди з фото кількома рядками JavaScript: у скрипті, на сервері, у теці під наглядом або в тесті. Для цього є QR Code & Barcode Scanner, безплатний пакет npm для Node.js.",
+    "steps": [
+      "Встановіть пакет, для Node.js 18 або новішої версії: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "Передайте йому байти фото: const report = await scan(photo);",
+      "Пройдіть по report.detections: content.text містить текст коду, symbology містить його формат.",
+      "На фото немає коду? Список порожній, і помилка не виникає."
+    ],
+    "result": "Він читає 20 форматів, серед них QR Code, Data Matrix, PDF417, Aztec, Code 128 та EAN-13. Фото зчитується у фоні: ваш сервер і далі відповідає іншим відвідувачам.\nПосібник для Node.js: https://qrcode-ai.com/uk-UA/%D1%81%D0%BA%D0%B0%D0%BD%D0%B5%D1%80-qr-%D0%BA%D0%BE%D0%B4%D1%96%D0%B2/sdk/nodejs",
+    "privacy": "Сканер працює всередині вашої власної програми, на Windows, Linux і macOS. Без завантаження на сервер, без ключа API, без акаунта. Безплатно, з відкритим кодом.",
+    "note": "Квиток, фотографії й афіші в цьому відео створено для показу, коди намалювали ми. Програми та їхній вивід отримано в справжніх запусках версії 0.15.0 з Node.js 24 на Linux. Музику написано для цього відео: записані ноти з VSCO 2 Community Edition і VCSL (Versilian Studios, CC0), ударні Karoryfer (CC0) та контрабас, автор запису D. Smolken. Пакет не пов’язаний з OpenJS Foundation чи npm і не схвалений ними.",
+    "lines": [
+      "Навколо кота, навколо годинника, навколо світу: стрічка, що грає музику.",
+      "З кожним колом додається ще одна пара паличок.",
+      "Стоп. Кіт тримає стрічку.",
+      "Одна команда встановлює пакет.",
+      "П’ять рядків JavaScript зчитують фото.",
+      "Штрихи квитка звучать, і штрихкод каже KEEP GOING.",
+      "Ваш сервер і далі обслуговує, поки зчитує фото: TEDDY-17.",
+      "Тека під наглядом: сім фото, п’ять форматів, сім відповідей.",
+      "Тест зчитує кожну афішу. Ця каже CLOSED.",
+      "Ваші фото залишаються на вашому комп’ютері. Ваш цикл триває.",
+      "QR Code & Barcode Scanner для Node.js. Безплатно, з відкритим кодом."
+    ]
+  },
+  "he": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.js: קריאת קודי QR וברקודים מתוך תמונה",
+    "description": "קראו את קודי ה־QR והברקודים בתמונה בכמה שורות JavaScript: בסקריפט, בשרת, בתיקייה במעקב או בבדיקה. QR Code & Barcode Scanner היא חבילת npm חינמית ל־Node.js.",
+    "picture": "חתול כתום שוכב בתוך מסוע סושי עגול ומחזיק אותו בכפה, לצד קוד QR גדול והמילה Node.js.",
+    "heading": "איך לקרוא קוד QR או ברקוד מתמונה ב־Node.js (חבילת npm בחינם)",
+    "intro": "קראו את קודי ה־QR והברקודים בתמונה בכמה שורות JavaScript: בסקריפט, בשרת, בתיקייה במעקב או בבדיקה. QR Code & Barcode Scanner היא חבילת npm חינמית ל־Node.js.",
+    "steps": [
+      "התקינו את החבילה, ל־Node.js 18 ומעלה: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "תנו לה את הבייטים של תמונה: const report = await scan(photo);",
+      "עברו על report.detections: המאפיין content.text הוא הטקסט של הקוד, והמאפיין symbology הוא הסוג שלו.",
+      "אין קוד בתמונה? הרשימה ריקה, ושום שגיאה לא נזרקת."
+    ],
+    "result": "החבילה קוראת 20 פורמטים, בהם QR Code, Data Matrix, PDF417, Aztec, Code 128 ו־EAN-13. התמונה נקראת ברקע: השרת שלכם ממשיך לענות למבקרים האחרים.\nמדריך Node.js: https://qrcode-ai.com/he-IL/sorek-qr-code/sdk/nodejs",
+    "privacy": "הסורק פועל בתוך התוכנה שלכם, ב־Windows, ב־Linux וב־macOS. בלי העלאה, בלי מפתח API, בלי חשבון. חינם ובקוד פתוח.",
+    "note": "הכרטיס, התמונות והכרזות בסרטון נוצרו להדגמה, עם קודים שציירנו בעצמנו. התוכנות והפלט שלהן לקוחים מהרצות אמיתיות של גרסה 0.15.0 עם Node.js 24 ב־Linux. המוזיקה נכתבה לסרטון הזה, עם צלילים מוקלטים מ־VSCO 2 Community Edition ומ־VCSL (Versilian Studios, CC0), תופים של Karoryfer (CC0) וקונטרבס של D. Smolken. החבילה אינה קשורה ל־OpenJS Foundation או ל־npm ואינה מאושרת על ידן.",
+    "lines": [
+      "סביב החתול, סביב השעון, סביב העולם: מסוע שמנגן מוזיקה.",
+      "בכל סיבוב מצטרף עוד זוג מקושים.",
+      "נתקע. החתול מחזיק את המסוע.",
+      "פקודה אחת מתקינה את החבילה.",
+      "חמש שורות JavaScript קוראות תמונה.",
+      "הפסים של הכרטיס מתנגנים, והברקוד אומר KEEP GOING.",
+      "השרת שלכם ממשיך לשרת בזמן שהוא קורא תמונה: TEDDY-17.",
+      "תיקייה במעקב: שבע תמונות, חמישה פורמטים, שבע תשובות.",
+      "בדיקה קוראת כל כרזה. זאת אומרת CLOSED.",
+      "התמונות שלכם נשארות במחשב שלכם. הלולאה שלכם ממשיכה.",
+      "ל־Node.js: ‏QR Code & Barcode Scanner. חינם ובקוד פתוח."
+    ]
+  },
+  "ar": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.js: قراءة رموز QR والباركود من صورة",
+    "description": "QR Code & Barcode Scanner حزمة npm مجانية من أجل Node.js. يعمل الماسح داخل برنامجك أنت، على Windows وLinux وmacOS. لا رفع للصور، ولا مفتاح API، ولا حساب.",
+    "picture": "قطة برتقالية مستلقية داخل سير سوشي دائري وتمسك به بمخلبها، بجانب رمز QR كبير وكلمة Node.js.",
+    "heading": "كيف تقرأ رمز QR أو باركود من صورة بلغة JavaScript مع Node.js (حزمة npm مجانية)",
+    "intro": "اقرأ رموز QR والباركود في صورة ببضعة أسطر من JavaScript: في سكربت، أو على خادم، أو في مجلد مُراقَب، أو في اختبار. QR Code & Barcode Scanner حزمة npm مجانية من أجل Node.js.",
+    "steps": [
+      "ثبّت الحزمة، مع Node.js 18 أو أحدث: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "أعطها بايتات صورة: const report = await scan(photo);",
+      "مُرّ على report.detections: الخاصية content.text هي نص الرمز، والخاصية symbology هي نوعه.",
+      "لا رمز في الصورة؟ تكون القائمة فارغة، ولا يُرمى أي خطأ."
+    ],
+    "result": "تقرأ الحزمة 20 صيغة، منها QR Code وData Matrix وPDF417 وAztec وCode 128 وEAN-13. تُقرأ الصورة في الخلفية: يواصل خادمك الرد على الزوار الآخرين.\nدليل Node.js: https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr/sdk/nodejs",
+    "privacy": "يعمل الماسح داخل برنامجك أنت، على Windows وLinux وmacOS. لا رفع للصور، ولا مفتاح API، ولا حساب. مجاني ومفتوح المصدر.",
+    "note": "التذكرة والصور والملصقات في هذا الفيديو صُنعت للعرض، ورموزها من رسمنا. البرامج ومخرجاتها من تشغيلات حقيقية للإصدار 0.15.0 مع Node.js 24 على Linux. كُتبت الموسيقى لهذا الفيديو، بنغمات مسجّلة من VSCO 2 Community Edition وVCSL (Versilian Studios, CC0)، وطبول من Karoryfer (CC0)، وكونترباص من D. Smolken. هذه الحزمة لا تتبع OpenJS Foundation ولا npm، وليست معتمدة من أي منهما.",
+    "lines": [
+      "حول القطة، وحول الساعة، وحول العالم: سير يعزف الموسيقى.",
+      "مع كل دورة ينضم زوج آخر من المطارق.",
+      "توقّف. القطة تمسك بالسير.",
+      "أمر واحد يثبّت الحزمة.",
+      "خمسة أسطر من JavaScript تقرأ صورة.",
+      "تُعزَف خطوط التذكرة، ويقول الباركود: KEEP GOING.",
+      "يواصل خادمك الخدمة وهو يقرأ صورة: TEDDY-17.",
+      "مجلد مُراقَب: سبع صور، وخمس صيغ، وسبع إجابات.",
+      "اختبار يقرأ كل ملصق. هذا يقول CLOSED.",
+      "تبقى صورك على جهازك. وتستمر حلقتك في الدوران.",
+      "من أجل Node.js: ‏QR Code & Barcode Scanner. مجاني ومفتوح المصدر."
+    ]
+  },
+  "hi": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.js से इमेज के QR कोड और बारकोड पढ़ना",
+    "description": "फ़ोटो के QR कोड और बारकोड JavaScript की कुछ लाइनों से पढ़िए: स्क्रिप्ट, सर्वर, निगरानी वाले फ़ोल्डर या टेस्ट में। QR Code & Barcode Scanner, Node.js के लिए मुफ़्त npm पैकेज है।",
+    "picture": "एक नारंगी बिल्ली गोल सुशी बेल्ट के बीच लेटी है और उसे एक पंजे से पकड़े हुए है, पास में एक बड़ा QR कोड और Node.js शब्द है।",
+    "heading": "Node.js में इमेज से QR कोड या बारकोड कैसे पढ़ें (मुफ़्त npm पैकेज)",
+    "intro": "फ़ोटो के QR कोड और बारकोड JavaScript की कुछ लाइनों से पढ़िए: स्क्रिप्ट, सर्वर, निगरानी वाले फ़ोल्डर या टेस्ट में। QR Code & Barcode Scanner, Node.js के लिए मुफ़्त npm पैकेज है।",
+    "steps": [
+      "पैकेज इंस्टॉल कीजिए, Node.js 18 या उससे नया: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "इसे फ़ोटो के बाइट दीजिए: const report = await scan(photo);",
+      "report.detections देखिए: content.text कोड का टेक्स्ट है, symbology उसका फ़ॉर्मैट।",
+      "फ़ोटो में कोड नहीं है? सूची ख़ाली रहती है, कोई एरर नहीं आता।"
+    ],
+    "result": "यह 20 फ़ॉर्मेट पढ़ता है, जैसे QR Code, Data Matrix, PDF417, Aztec, Code 128 और EAN-13। फ़ोटो बैकग्राउंड में पढ़ी जाती है: सर्वर बाक़ी विज़िटर को जवाब देता रहता है।\nNode.js गाइड: https://qrcode-ai.com/hi-IN/%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A5%82%E0%A4%86%E0%A4%B0-%E0%A4%95%E0%A5%8B%E0%A4%A1-%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%88%E0%A4%A8%E0%A4%B0/sdk/nodejs",
+    "privacy": "स्कैनर आपके अपने प्रोग्राम के अंदर चलता है, Windows, Linux और macOS पर। न अपलोड, न API की, न अकाउंट। मुफ़्त और ओपन सोर्स।",
+    "note": "वीडियो के टिकट, फ़ोटो और पोस्टर डेमो के लिए बने हैं, कोड हमने बनाए हैं। प्रोग्राम और नतीजे Linux पर Node.js 24 के साथ वर्शन 0.15.0 के असली रन से हैं। संगीत इसी वीडियो के लिए लिखा गया है: VSCO 2 Community Edition और VCSL (Versilian Studios, CC0) के सुर, Karoryfer (CC0) के ड्रम, D. Smolken का डबल बास। यह पैकेज न OpenJS Foundation या npm से जुड़ा है, न उनके द्वारा अनुमोदित है।",
+    "lines": [
+      "बिल्ली के चारों ओर, घड़ी के चारों ओर, दुनिया के चारों ओर: संगीत बजाती एक बेल्ट।",
+      "हर चक्कर में मैलेट की एक और जोड़ी जुड़ती है।",
+      "रुक गई। बिल्ली ने बेल्ट पकड़ रखी है।",
+      "एक कमांड से पैकेज इंस्टॉल हो जाता है।",
+      "JavaScript की पाँच लाइनें फ़ोटो पढ़ लेती हैं।",
+      "टिकट की धारियाँ बजती हैं, और बारकोड कहता है KEEP GOING।",
+      "फ़ोटो पढ़ते हुए भी आपका सर्वर काम करता रहता है: TEDDY-17।",
+      "निगरानी वाला फ़ोल्डर: सात फ़ोटो, पाँच फ़ॉर्मैट, सात जवाब।",
+      "टेस्ट हर पोस्टर पढ़ता है। यह वाला कहता है CLOSED।",
+      "आपकी फ़ोटो आपके कंप्यूटर पर रहती हैं। आपका लूप चलता रहता है।",
+      "Node.js के लिए QR Code & Barcode Scanner। मुफ़्त और ओपन सोर्स।"
+    ]
+  },
+  "ta": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.js: படத்திலிருந்து QR கோடு, பார்கோடு படிக்க",
+    "description": "படத்தில் உள்ள QR கோடு, பார்கோடுகளை JavaScript-இன் சில வரிகளில் படியுங்கள்: சர்வரிலும் சோதனையிலும். QR Code & Barcode Scanner என்பது Node.js-க்கான இலவச npm தொகுப்பு.",
+    "picture": "ஆரஞ்சு நிறப் பூனை ஒன்று வட்டமான சுஷி பெல்ட்டின் நடுவில் படுத்து, அதைப் பாதத்தால் பிடித்திருக்கிறது; அருகில் பெரிய QR கோடும் Node.js என்ற சொல்லும்.",
+    "heading": "Node.js-இல் படத்திலிருந்து QR கோடு, பார்கோடு படிப்பது எப்படி (இலவச npm தொகுப்பு)",
+    "intro": "படத்தில் உள்ள QR கோடு, பார்கோடுகளை JavaScript-இன் சில வரிகளில் படியுங்கள்: சர்வரிலும் சோதனையிலும். QR Code & Barcode Scanner என்பது Node.js-க்கான இலவச npm தொகுப்பு.",
+    "steps": [
+      "தொகுப்பை நிறுவுங்கள், Node.js 18 அல்லது புதியது: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "படத்தின் பைட்டுகளைக் கொடுங்கள்: const report = await scan(photo);",
+      "report.detections பாருங்கள்: content.text என்பது கோடின் உரை, symbology அதன் வடிவம்.",
+      "படத்தில் கோடு இல்லையா? பட்டியல் காலியாக இருக்கும்; பிழை எழாது."
+    ],
+    "result": "QR Code, Data Matrix, PDF417, Aztec, Code 128, EAN-13 உட்பட 20 வடிவங்களைப் படிக்கும். படம் பின்னணியில் படிக்கப்படும்: சர்வர் மற்றவர்களுக்குப் பதிலளிக்கும்.\nNode.js வழிகாட்டி: https://qrcode-ai.com/ta-IN/qr-%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81-%E0%AE%B8%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%A9%E0%AE%B0%E0%AF%8D/sdk/nodejs",
+    "privacy": "ஸ்கேனர் உங்கள் நிரலுக்குள் இயங்கும்: Windows, Linux, macOS. பதிவேற்றம் இல்லை, API key இல்லை, கணக்கு இல்லை. இலவசம், திறந்த மூலம்.",
+    "note": "சீட்டு, படங்கள், சுவரொட்டிகள் வீடியோவுக்கானவை; கோடுகள் நாங்கள் வரைந்தவை. முடிவுகள் Linux-இல் Node.js 24 உடன் 0.15.0 பதிப்பின் உண்மையான இயக்கங்கள். இசை வீடியோவுக்காக எழுதப்பட்டது: VSCO 2 Community Edition, VCSL (Versilian Studios, CC0), Karoryfer (CC0), D. Smolken ஒலிகள். OpenJS Foundation, npm உடன் தொடர்போ அங்கீகாரமோ இல்லை.",
+    "lines": [
+      "பூனையைச் சுற்றி, கடிகாரத்தைச் சுற்றி, உலகைச் சுற்றி: இசைக்கும் ஒரு பெல்ட்.",
+      "ஒவ்வொரு சுற்றிலும் இன்னொரு ஜோடி இசைக் கோல்கள் சேரும்.",
+      "நின்றது. பூனை பெல்ட்டைப் பிடித்திருக்கிறது.",
+      "ஒரே கட்டளை தொகுப்பை நிறுவும்.",
+      "JavaScript-இன் ஐந்து வரிகள் ஒரு படத்தைப் படிக்கும்.",
+      "சீட்டின் கோடுகள் ஒலிக்கும்; பார்கோடு சொல்வது KEEP GOING.",
+      "படத்தைப் படிக்கும்போதும் சர்வர் தொடர்ந்து பதிலளிக்கும்: TEDDY-17.",
+      "கண்காணிக்கும் கோப்புறை: ஏழு படங்கள், ஐந்து வடிவங்கள், ஏழு பதில்கள்.",
+      "சோதனை ஒவ்வொரு சுவரொட்டியையும் படிக்கும். இது சொல்வது CLOSED.",
+      "உங்கள் படங்கள் உங்கள் கணினியிலேயே. உங்கள் சுழற்சி தொடரும்.",
+      "Node.js-க்கான QR Code & Barcode Scanner. இலவசம், திறந்த மூலம்."
+    ]
+  },
+  "th": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.js: วิธีอ่าน QR Code และบาร์โค้ดจากรูปภาพ",
+    "description": "อ่าน QR Code และบาร์โค้ดในรูปถ่ายด้วย JavaScript เพียงไม่กี่บรรทัดบน Node.js ทั้งในสคริปต์ บนเซิร์ฟเวอร์ ในโฟลเดอร์ที่เฝ้าดู หรือในการทดสอบ แพ็กเกจ npm ฟรี มีคำบรรยายไทย",
+    "picture": "แมวสีส้มนอนอยู่กลางสายพานซูชิทรงกลมและใช้อุ้งเท้ากดสายพานไว้ ข้าง QR Code ขนาดใหญ่และคำว่า Node.js",
+    "heading": "วิธีอ่าน QR Code หรือบาร์โค้ดจากรูปภาพด้วย Node.js (แพ็กเกจ npm ฟรี)",
+    "intro": "อ่าน QR Code และบาร์โค้ดในรูปถ่ายด้วย JavaScript เพียงไม่กี่บรรทัด ทั้งในสคริปต์ บนเซิร์ฟเวอร์ ในโฟลเดอร์ที่เฝ้าดู หรือในการทดสอบ QR Code & Barcode Scanner เป็นแพ็กเกจ npm ฟรีสำหรับ Node.js",
+    "steps": [
+      "ติดตั้งแพ็กเกจ สำหรับ Node.js 18 ขึ้นไป: npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "ส่งไบต์ของรูปถ่ายให้: const report = await scan(photo);",
+      "ไล่ดู report.detections โดย content.text คือข้อความของโค้ด และ symbology คือรูปแบบ",
+      "ไม่มีโค้ดในรูปหรือ รายการจะว่าง และไม่เกิดข้อผิดพลาด"
+    ],
+    "result": "อ่านได้ 20 รูปแบบ เช่น QR Code, Data Matrix, PDF417, Aztec, Code 128 และ EAN-13 รูปถูกอ่านอยู่เบื้องหลัง เซิร์ฟเวอร์ของคุณจึงยังตอบผู้เข้าชมคนอื่นต่อไป\nคู่มือ Node.js: https://qrcode-ai.com/th-TH/%E0%B8%AA%E0%B9%81%E0%B8%81%E0%B8%99%E0%B8%84%E0%B8%B4%E0%B8%A7%E0%B8%AD%E0%B8%B2%E0%B8%A3%E0%B9%8C%E0%B9%82%E0%B8%84%E0%B9%89%E0%B8%94/sdk/nodejs",
+    "privacy": "ตัวสแกนทำงานในโปรแกรมของคุณเอง บน Windows, Linux และ macOS ไม่ต้องอัปโหลด ไม่ต้องมีคีย์ API ไม่ต้องมีบัญชี ใช้ฟรีและเป็นโอเพนซอร์ส",
+    "note": "ตั๋ว รูปถ่าย และโปสเตอร์ในวิดีโอนี้เป็นภาพที่ทำขึ้นสำหรับการสาธิต โค้ดเราวาดเอง โปรแกรมและผลลัพธ์มาจากการรันจริงของเวอร์ชัน 0.15.0 ด้วย Node.js 24 บน Linux ดนตรีแต่งขึ้นสำหรับวิดีโอนี้ ใช้เสียงโน้ตบันทึกจาก VSCO 2 Community Edition และ VCSL (Versilian Studios, CC0) กลองจาก Karoryfer (CC0) และดับเบิลเบสจาก D. Smolken แพ็กเกจนี้ไม่เกี่ยวข้องและไม่ได้รับการรับรองจาก OpenJS Foundation หรือ npm",
+    "lines": [
+      "รอบแมว รอบนาฬิกา รอบโลก สายพานที่เล่นดนตรี",
+      "ทุกรอบมีไม้ตีเพิ่มมาอีกหนึ่งคู่",
+      "ติดแล้ว แมวกดสายพานไว้",
+      "คำสั่งเดียวก็ติดตั้งแพ็กเกจได้",
+      "JavaScript ห้าบรรทัดอ่านรูปถ่ายหนึ่งรูป",
+      "แท่งบนตั๋วส่งเสียง แล้วบาร์โค้ดบอกว่า KEEP GOING",
+      "เซิร์ฟเวอร์ยังให้บริการต่อขณะอ่านรูป: TEDDY-17",
+      "โฟลเดอร์ที่เฝ้าดู เจ็ดรูป ห้ารูปแบบ เจ็ดคำตอบ",
+      "การทดสอบอ่านโปสเตอร์ทุกใบ ใบนี้บอกว่า CLOSED",
+      "รูปของคุณอยู่ในเครื่องของคุณ ลูปของคุณยังหมุนต่อไป",
+      "QR Code & Barcode Scanner สำหรับ Node.js ใช้ฟรีและเป็นโอเพนซอร์ส"
+    ]
+  },
+  "ko": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.js로 이미지에서 QR코드와 바코드 읽기",
+    "description": "QR Code & Barcode Scanner는 Node.js용 무료 npm 패키지입니다. 스캐너는 내 프로그램 안에서 실행되며 Windows, Linux, macOS를 지원합니다. 한국어 자막 제공.",
+    "picture": "주황색 고양이가 둥근 초밥 벨트 안에 누워 한 발로 벨트를 붙잡고 있고, 옆에는 큰 QR코드와 Node.js 글자가 있습니다.",
+    "heading": "Node.js로 이미지에서 QR코드와 바코드 읽기 (무료 npm 패키지)",
+    "intro": "사진 속 QR코드와 바코드를 JavaScript 몇 줄로 읽으세요. 스크립트, 서버, 감시 폴더, 테스트 어디서나 쓸 수 있습니다. QR Code & Barcode Scanner는 Node.js용 무료 npm 패키지입니다.",
+    "steps": [
+      "패키지를 설치합니다(Node.js 18 이상): npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "사진의 바이트를 넘겨주세요: const report = await scan(photo);",
+      "report.detections를 차례로 살펴보세요. content.text는 코드의 텍스트, symbology는 형식입니다.",
+      "사진에 코드가 없나요? 목록이 비어 있고, 오류는 발생하지 않습니다."
+    ],
+    "result": "QR Code, Data Matrix, PDF417, Aztec, Code 128, EAN-13 등 20가지 형식을 읽습니다. 사진은 백그라운드에서 읽히므로 서버는 다른 방문자에게 계속 응답합니다.\nNode.js 가이드: https://qrcode-ai.com/ko-KR/qr%EC%BD%94%EB%93%9C-%EC%8A%A4%EC%BA%90%EB%84%88/sdk/nodejs",
+    "privacy": "스캐너는 내 프로그램 안에서 실행되며 Windows, Linux, macOS를 지원합니다. 업로드도, API 키도, 계정도 필요 없습니다. 무료 오픈소스입니다.",
+    "note": "이 영상의 승차권, 사진, 포스터는 시연을 위해 만든 이미지이며, 코드는 저희가 그렸습니다. 프로그램과 출력은 Linux에서 Node.js 24로 0.15.0 버전을 실제로 실행한 결과입니다. 음악은 이 영상을 위해 작곡했으며, VSCO 2 Community Edition과 VCSL (Versilian Studios, CC0)의 녹음된 음, Karoryfer의 드럼(CC0), D. Smolken의 더블베이스를 사용했습니다. 이 패키지는 OpenJS Foundation 및 npm과 제휴 관계가 없으며, 이들의 승인이나 보증을 받지 않았습니다.",
+    "lines": [
+      "고양이 둘레, 시계 둘레, 지구 둘레: 음악을 연주하는 벨트.",
+      "한 바퀴마다 말렛 한 쌍이 더 들어옵니다.",
+      "멈춤. 고양이가 벨트를 붙잡고 있습니다.",
+      "명령 하나로 패키지를 설치합니다.",
+      "JavaScript 다섯 줄이 사진을 읽습니다.",
+      "승차권의 막대를 연주하면 바코드가 KEEP GOING이라고 답합니다.",
+      "사진을 읽는 동안에도 서버는 계속 응답합니다: TEDDY-17.",
+      "감시 폴더: 사진 일곱 장, 형식 다섯 가지, 답 일곱 개.",
+      "테스트가 포스터를 하나씩 읽습니다. 이 포스터는 CLOSED라고 합니다.",
+      "사진은 내 컴퓨터에 남습니다. 루프는 계속 돕니다.",
+      "Node.js용 QR Code & Barcode Scanner. 무료 오픈소스입니다."
+    ]
+  },
+  "ja": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "Node.jsで画像のQRコード・バーコードを読み取る",
+    "description": "QR Code & Barcode Scannerは、Node.js用の無料のnpmパッケージです。スキャナーは自分のプログラムの中で動きます。Windows、Linux、macOSに対応しています。",
+    "picture": "丸い寿司のベルトの中に茶トラの猫が寝そべり、前足でベルトを押さえている。横には大きなQRコードとNode.jsの文字。",
+    "heading": "Node.jsで画像からQRコード・バーコードを読み取る方法（無料のnpmパッケージ）",
+    "intro": "写真の中のQRコードとバーコードを、数行のJavaScriptで読み取れます。スクリプト、サーバー、監視フォルダー、テストのどこでも使えます。QR Code & Barcode Scannerは、Node.js用の無料のnpmパッケージです。",
+    "steps": [
+      "パッケージをインストールします（Node.js 18以降）： npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "写真のバイト列を渡します： const report = await scan(photo);",
+      "report.detections を順に見ます。content.text がコードの文字、symbology がその形式です。",
+      "写真にコードがないときは、リストが空になります。例外は発生しません。"
+    ],
+    "result": "QR Code、Data Matrix、PDF417、Aztec、Code 128、EAN-13など20種類の形式に対応しています。写真はバックグラウンドで読み取られるので、サーバーはほかの訪問者に応答し続けます。\nNode.jsガイド： https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/sdk/nodejs",
+    "privacy": "スキャナーは自分のプログラムの中で動きます。Windows、Linux、macOSに対応しています。アップロードも、APIキーも、アカウントも不要です。無料のオープンソースです。",
+    "note": "この動画の切符、写真、ポスターは、デモのために作った画像で、コードは当方で描いたものです。プログラムとその出力は、Linux上のNode.js 24でバージョン0.15.0を実際に実行したものです。音楽はこの動画のために書き下ろしたもので、VSCO 2 Community EditionとVCSL (Versilian Studios, CC0)の録音された音、Karoryferのドラム (CC0)、D. Smolkenのコントラバスを使っています。このパッケージは、OpenJS Foundationおよびnpmとは提携しておらず、承認も受けていません。",
+    "lines": [
+      "猫のまわり、時計のまわり、世界のまわり。音楽を奏でるベルトです。",
+      "一周ごとに、マレットがもう一組加わります。",
+      "ストップ。猫がベルトを押さえています。",
+      "コマンド一つでパッケージが入ります。",
+      "JavaScript5行で写真を読み取ります。",
+      "切符のバーを鳴らすと、バーコードの答えは KEEP GOING。",
+      "写真を読む間も、サーバーは応答し続けます：TEDDY-17。",
+      "監視フォルダー：写真7枚、形式5種類、答え7つ。",
+      "テストが各ポスターを読みます。これは CLOSED です。",
+      "写真は自分のマシンの中に。ループは回り続けます。",
+      "Node.js用のQR Code & Barcode Scanner。無料のオープンソースです。"
+    ]
+  },
+  "zh-CN": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "用 Node.js 从图片中识别二维码和条形码的方法",
+    "description": "只需几行 JavaScript，就能识别照片里的二维码和条形码：可用于脚本、服务器、监视文件夹或测试。QR Code & Barcode Scanner 是适用于 Node.js 的免费 npm 软件包。",
+    "picture": "一只橘猫躺在圆形的寿司传送带中间，用一只爪子按住传送带，旁边是一个大二维码和 Node.js 字样。",
+    "heading": "如何用 Node.js 从图片中识别二维码和条形码（免费 npm 软件包）",
+    "intro": "只需几行 JavaScript，就能识别照片里的二维码和条形码：可用于脚本、服务器、监视文件夹或测试。QR Code & Barcode Scanner 是适用于 Node.js 的免费 npm 软件包。",
+    "steps": [
+      "安装软件包（Node.js 18 或更高版本）： npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "把照片的字节交给它： const report = await scan(photo);",
+      "遍历 report.detections：content.text 是码的文本，symbology 是它的格式。",
+      "照片里没有码？列表为空，不会抛出错误。"
+    ],
+    "result": "可识别 20 种格式，包括 QR Code、Data Matrix、PDF417、Aztec、Code 128 和 EAN-13。照片在后台识别：你的服务器会继续响应其他访客。\nNode.js 指南： https://qrcode-ai.com/zh-CN/er-wei-ma-sao-miao-qi/sdk/nodejs",
+    "privacy": "扫描器在您自己的程序里运行，支持 Windows、Linux 和 macOS。无需上传，无需 API 密钥，无需账号。免费、开源。",
+    "note": "本视频中的车票、照片和海报都是为演示制作的图片，上面的码由我们绘制。程序及其输出来自 0.15.0 版在 Linux 上使用 Node.js 24 的真实运行。音乐专为本视频创作，使用了 VSCO 2 Community Edition 和 VCSL (Versilian Studios, CC0) 的录制音符、Karoryfer 的鼓 (CC0) 以及 D. Smolken 的低音提琴。本软件包与 OpenJS Foundation 和 npm 均无关联，也未获得其认可。",
+    "lines": [
+      "绕着猫，绕着钟，绕着世界：一条会奏乐的传送带。",
+      "每转一圈，就多一对琴槌加入。",
+      "卡住了。猫按住了传送带。",
+      "一条命令安装软件包。",
+      "五行 JavaScript 识别一张照片。",
+      "敲响车票上的条纹，条形码说：KEEP GOING。",
+      "识别照片时，你的服务器继续响应：TEDDY-17。",
+      "一个监视文件夹：七张照片，五种格式，七个答案。",
+      "测试识别每张海报。这一张写着 CLOSED。",
+      "照片留在你自己的电脑上。你的循环继续转动。",
+      "QR Code & Barcode Scanner，适用于 Node.js。免费、开源。"
+    ]
+  },
+  "zh-TW": {
+    "slug": "nodejs-read-qr-codes-barcodes-image",
+    "title": "用 Node.js 從圖片讀取 QR Code 和條碼的方法",
+    "description": "只要幾行 JavaScript，就能讀取照片裡的 QR Code 和條碼：可用於指令碼、伺服器、監看資料夾或測試。QR Code & Barcode Scanner 是適用於 Node.js 的免費 npm 套件。",
+    "picture": "一隻橘貓躺在圓形的壽司輸送帶中間，用一隻爪子按住輸送帶，旁邊是一個大 QR Code 和 Node.js 字樣。",
+    "heading": "如何用 Node.js 從圖片讀取 QR Code 和條碼（免費 npm 套件）",
+    "intro": "只要幾行 JavaScript，就能讀取照片裡的 QR Code 和條碼：可用於指令碼、伺服器、監看資料夾或測試。QR Code & Barcode Scanner 是適用於 Node.js 的免費 npm 套件。",
+    "steps": [
+      "安裝套件（Node.js 18 或更新版本）： npm install @qrcode-ai-com/qrcode-barcode-scanner",
+      "把照片的位元組交給它： const report = await scan(photo);",
+      "逐一查看 report.detections：content.text 是碼的文字，symbology 是它的格式。",
+      "照片裡沒有碼？清單是空的，不會擲回錯誤。"
+    ],
+    "result": "可讀取 20 種格式，包括 QR Code、Data Matrix、PDF417、Aztec、Code 128 和 EAN-13。照片在背景讀取：你的伺服器會繼續回應其他訪客。\nNode.js 指南： https://qrcode-ai.com/zh-TW/qr-code-%E6%8E%83%E6%8F%8F%E5%99%A8/sdk/nodejs",
+    "privacy": "掃描器在您自己的程式裡執行，支援 Windows、Linux 和 macOS。不需上傳，不需 API 金鑰，不需帳號。免費、開放原始碼。",
+    "note": "這支影片中的車票、照片和海報都是為示範製作的圖片，上面的碼由我們繪製。程式及其輸出來自 0.15.0 版在 Linux 上使用 Node.js 24 的真實執行。音樂專為這支影片創作，使用了 VSCO 2 Community Edition 和 VCSL (Versilian Studios, CC0) 的錄製音符、Karoryfer 的鼓 (CC0) 以及 D. Smolken 的低音提琴。本套件與 OpenJS Foundation 和 npm 均無關聯，也未獲得其認可。",
+    "lines": [
+      "繞著貓，繞著鐘，繞著世界：一條會奏樂的輸送帶。",
+      "每轉一圈，就多一對琴槌加入。",
+      "卡住了。貓按住了輸送帶。",
+      "一道指令安裝套件。",
+      "五行 JavaScript 讀取一張照片。",
+      "敲響車票上的條紋，條碼說：KEEP GOING。",
+      "讀取照片時，你的伺服器繼續回應：TEDDY-17。",
+      "一個監看資料夾：七張照片，五種格式，七個答案。",
+      "測試讀取每張海報。這一張寫著 CLOSED。",
+      "照片留在你自己的電腦上。你的迴圈繼續轉動。",
+      "QR Code & Barcode Scanner，適用於 Node.js。免費、開放原始碼。"
+    ]
+  }
+}

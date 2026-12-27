@@ -522,6 +522,11 @@ match = '^added the (pub\.dev archive|JitPack version) 0\.14\.0 to a '
 # The Flutter guide installs the package without a version: each release it names is a dated
 # consumer proof, an archive hash or a limit of an earlier archive.
 [[line]]
+keep = "The last Flutter package without a Swift package, 0.15.0: it stays the last one at every later version."
+paths = ["bindings/flutter/README.md", "docs/api/flutter.mdx", ".github/workflows/destination-acceptance.yml"]
+match = '\b0\.15\.0 and earlier\b'
+
+[[line]]
 keep = "The dated consumer run of the published Flutter archive and that archive's hash: a later version needs its own run."
 paths = ["docs/api/flutter.mdx"]
 match = '^installed the published 0\.14\.0 archive|qr_barcode_scanner:0\.14\.0'

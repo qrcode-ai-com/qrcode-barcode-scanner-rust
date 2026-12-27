@@ -45,7 +45,7 @@ review on that basis without asking Make first.
 | Code | Sanitization of sensitive data in the base and the connection. | Both remove `request.headers.authorization` from the logs. Met, to extend with the key above. |
 | Code | Error handling in the base and the connection. | The base turns each service refusal into `[status] code: message`, a data error for 400, 413, 415 and 422 and a connection error for 503. The connection fails with its own message when `GET /healthz` does not answer. Met. |
 | Code | The base and the connection use an endpoint of the app's API; wrong credentials give an error. | The connection calls `GET /healthz`. Met. |
-| Code | Module labels and descriptions follow Make's conventions. | **Scan an Image**, "Reads every QR code and barcode in an image file."; **Make an API call**, "Performs an arbitrary authorized API call.". Met. |
+| Code | Module labels and descriptions follow Make's conventions. | **Scan an Image**, "Reads the QR codes and barcodes in an image file."; **Make an API call**, "Performs an arbitrary authorized API call.". Met. |
 | Code | A universal module. | **Make an API call**. Met. |
 | Code | The interface matches the module's output. | The tests check that the interface and the samples name the same keys as the service's report. Met. |
 | Code | Dates parsed; `limit` and pagination for searches, triggers and RPCs. | No dates, no search, trigger or RPC. Not applicable. |

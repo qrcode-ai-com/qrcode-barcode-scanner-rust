@@ -20,7 +20,7 @@
 
 # QR코드 스캔과 바코드 스캔을 위한 오픈 소스 스캐너
 
-내 컴퓨터나 직접 만드는 프로그램에서 QR코드 스캔과 바코드 스캔을 할 수 있는 오픈 소스 스캐너입니다. 사진이나 스크린샷, 카메라 화면을 넣으면 그 안에 있는 모든 QR코드와 바코드의 내용, 종류, 위치를 알려 줍니다. `qrscan` 명령어로 쓸 수 있고, JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin, Flutter용 라이브러리도 있습니다. 코드는 사용하는 기기에서 바로 읽으며, 이미지를 외부로 보내지 않습니다.
+내 컴퓨터나 직접 만드는 프로그램에서 QR코드 스캔과 바코드 스캔을 할 수 있는 오픈 소스 스캐너입니다. 사진이나 스크린샷, 카메라 화면을 넣으면 그 안에 있는 QR코드와 바코드의 내용, 종류, 위치를 알려 줍니다. `qrscan` 명령어로 쓸 수 있고, JavaScript, Python, Rust, .NET, Go, PHP, Swift, Kotlin, Flutter용 라이브러리도 있습니다. 코드는 사용하는 기기에서 바로 읽으며, 이미지를 외부로 보내지 않습니다.
 
 [![버전](https://img.shields.io/crates/v/qrcode-barcode-scanner?style=flat-square&label=%EB%B2%84%EC%A0%84&color=6366f1)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases) [![MIT 라이선스](https://img.shields.io/badge/MIT-6366f1?style=flat-square&label=%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4)](../../LICENSING.md)
 

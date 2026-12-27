@@ -24,7 +24,7 @@
     "description": "Scan QR-kode eller stregkode fra et foto eller et skærmbillede, gratis og direkte i browseren. Open source, og billedet bliver på din egen enhed.",
     "share": "Scan en QR-kode eller stregkode fra et foto eller skærmbillede, direkte i browseren. Gratis, open source og uden upload.",
     "image": "Siden efter en scanning: en pakkeetiket med ramme om QR-koden og stregkoden og et kort med teksten fra hver kode",
-    "app": "Demo med open source, der læser alle QR-koder og stregkoder i et billede i browseren. Billedet bliver på enheden.",
+    "app": "Demo med open source, der læser QR-koderne og stregkoderne i et billede i browseren. Billedet bliver på enheden.",
     "features": [
       "Scan QR-kode fra et billede",
       "Scan stregkode fra et billede",

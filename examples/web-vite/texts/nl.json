@@ -24,7 +24,7 @@
     "description": "Een QR-code of streepjescode scannen vanaf een foto of schermafbeelding kan in je browser. Gratis en open source. De afbeelding blijft op je apparaat.",
     "share": "Een QR-code of streepjescode scannen vanaf een foto of schermafbeelding kan gewoon in je browser. Gratis, open source en zonder iets te uploaden.",
     "image": "De pagina na een scan: een pakketlabel met een kader om de QR-code en de streepjescode, en een kaart met de tekst van elke code",
-    "app": "Open-sourcedemo die alle QR-codes en streepjescodes in een afbeelding leest, in de browser. De afbeelding blijft op het apparaat.",
+    "app": "Open-sourcedemo die de QR-codes en streepjescodes in een afbeelding leest, in de browser. De afbeelding blijft op het apparaat.",
     "features": [
       "QR-code scannen vanaf een afbeelding",
       "Streepjescode scannen vanaf een afbeelding",

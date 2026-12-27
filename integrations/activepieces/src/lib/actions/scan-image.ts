@@ -5,7 +5,7 @@ import { DEFAULT_BUDGET_MS, DEFAULT_PROFILE, ENGINE_VERSION, LIMITS, ScanError, 
 export const scanImageAction = createAction({
   name: 'scan_image',
   displayName: 'Scan Image',
-  description: 'Reads every QR code and barcode in an image file, on the worker, without a network call.',
+  description: 'Reads the QR codes and barcodes in an image file, on the worker, without a network call.',
   audience: 'both',
   aiMetadata: {
     description:
@@ -47,7 +47,7 @@ export const scanImageAction = createAction({
     }),
     profile: Property.StaticDropdown({
       displayName: 'Profile',
-      description: 'Every profile reads every code. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.',
+      description: 'Every profile reads the codes. Fast, the default, also gives a reduced QR score. Full gives the full QR score and takes longer. Frame gives no score.',
       required: true,
       defaultValue: DEFAULT_PROFILE,
       options: {

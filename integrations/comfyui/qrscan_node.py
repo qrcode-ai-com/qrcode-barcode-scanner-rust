@@ -82,7 +82,7 @@ def verdict(expected_text, reports):
 
 
 class ScanCodes:
-    """Read every QR code and barcode of each image in a batch."""
+    """Read the QR codes and barcodes of each image in a batch."""
 
     DESCRIPTION = (
         "Reads the QR codes and barcodes of each image with the QR Code & Barcode Scanner engine. "

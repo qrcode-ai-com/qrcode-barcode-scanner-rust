@@ -90,7 +90,7 @@ export class ScannerPanel extends Widget {
 
     const intro = element('section', '', 'jp-qrscan-intro');
     intro.append(element('h2', 'QR Code & Barcode Scanner'), element('p',
-      'Choose an image, or right-click one in the file browser, to read every QR code and barcode in '
+      'Choose an image, or right-click one in the file browser, to read the QR codes and barcodes in '
       + 'it. The open-source engine runs in this browser tab as WebAssembly: the image is read here, '
       + 'and nothing is sent to the Jupyter server or anywhere else.'));
 

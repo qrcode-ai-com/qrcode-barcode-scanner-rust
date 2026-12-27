@@ -1,6 +1,6 @@
 # Lettore QR code e codici a barre
 
-Questo nodo legge tutti i QR code e i codici a barre di un’immagine e dice se contiene il testo che ti aspetti. La lettura avviene sul tuo computer. Il nodo non apre mai un indirizzo che ha letto.
+Questo nodo legge i QR code e i codici a barre di un’immagine e dice se contiene il testo che ti aspetti. La lettura avviene sul tuo computer. Il nodo non apre mai un indirizzo che ha letto.
 
 ## Controllare l’etichetta di un pacco
 

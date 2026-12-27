@@ -2,7 +2,7 @@
   "tab_title": "QRコード読み取り・バーコードリーダー｜Pythonデモ",
   "menu": "言語",
   "title": "QRコード読み取り・バーコードリーダー",
-  "intro": "画像に写っているQRコードとバーコードをすべて読み取り、中の文字列をそのまま表示します。オープンソースのスキャナーのPythonデモです。{pick}",
+  "intro": "画像に写っているQRコードとバーコードを読み取り、中の文字列をそのまま表示します。オープンソースのスキャナーのPythonデモです。{pick}",
   "pick": "画像を選んで、コードの中身を確かめてください。",
   "pick_or_upload": "画像を選んで、コードの中身を確かめてください。お手元の画像もアップロードできます。",
   "samples": {
@@ -145,7 +145,7 @@
   "ask_title": "AIに質問する",
   "ask_note": "ChatGPT、Claude、Grok、Perplexityは、このアプリについての質問が入った状態で開きます。Gemini、Copilot、DeepSeek、Meta AI、Qwenでは、下の質問文を貼り付けてください。ログインが必要な場合があります。回答の内容は、ドキュメントで確かめてください。",
   "ask_open": "質問文をコピーする",
-  "prompt": "このStreamlitアプリを自分のパソコンで動かし、自分の画像を読み取れるようにするには、どうすればよいですか。QR Code AIのオープンソースのスキャナー、QR Code & Barcode ScannerのPythonデモです。背景（出典で確認してください）：画像に写っているQRコードとバーコードをすべて読み取り、位置を印で示し、レポート全体を表示するアプリです。画像はサーバーのメモリ上で読み取り、保存しません。まず下の公開ページを読み、出典として示してください。開けないページや確認できない事実は、そう書いてください。動作する最短の例と表示される結果、続いて制限とライセンスを教えてください。インストールのコマンド、測定結果、比較を作り出さないでください。日本語で答えてください。公開ページ： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md https://qrcode-ai.com/ja-JP/qrコード読み取り https://qrcode-ai.com/ja-JP/バーコード読み取り",
+  "prompt": "このStreamlitアプリを自分のパソコンで動かし、自分の画像を読み取れるようにするには、どうすればよいですか。QR Code AIのオープンソースのスキャナー、QR Code & Barcode ScannerのPythonデモです。背景（出典で確認してください）：画像に写っているQRコードとバーコードを読み取り、位置を印で示し、レポート全体を表示するアプリです。画像はサーバーのメモリ上で読み取り、保存しません。まず下の公開ページを読み、出典として示してください。開けないページや確認できない事実は、そう書いてください。動作する最短の例と表示される結果、続いて制限とライセンスを教えてください。インストールのコマンド、測定結果、比較を作り出さないでください。日本語で答えてください。公開ページ： https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md https://qrcode-ai.com/ja-JP/qrコード読み取り https://qrcode-ai.com/ja-JP/バーコード読み取り",
   "steps_title": "しくみ",
   "steps": [
     {

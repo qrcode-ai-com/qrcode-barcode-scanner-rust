@@ -2,7 +2,7 @@
   "tab_title": "Leitor de QR Code e código de barras: demo em Python",
   "menu": "Idioma",
   "title": "Leitor de QR Code e código de barras",
-  "intro": "Este leitor de QR Code encontra todos os QR Codes e códigos de barras de uma imagem e mostra o texto exato de cada um. É a demo em Python do nosso leitor de código aberto. {pick}",
+  "intro": "Este leitor de QR Code encontra os QR Codes e códigos de barras de uma imagem e mostra o texto exato de cada um. É a demo em Python do nosso leitor de código aberto. {pick}",
   "pick": "Escolha uma imagem e veja o que há nos códigos dela.",
   "pick_or_upload": "Escolha uma imagem e veja o que há nos códigos dela, ou envie a sua.",
   "samples": {
@@ -146,7 +146,7 @@
   "ask_title": "Perguntar a uma IA",
   "ask_note": "ChatGPT, Claude, Grok e Perplexity abrem com uma pergunta sobre este aplicativo. No Gemini, Copilot, DeepSeek, Meta AI e Qwen, cole a pergunta abaixo. Às vezes é preciso entrar na sua conta. Confira a resposta na documentação.",
   "ask_open": "Copiar a pergunta como texto",
-  "prompt": "Como eu rodo este aplicativo Streamlit no meu computador e o adapto às minhas próprias imagens? É a demo em Python do QR Code & Barcode Scanner, o leitor de código aberto do QR Code AI. Contexto, a conferir nas fontes: o aplicativo lê todos os QR Codes e códigos de barras de uma imagem, mostra cada código ao lado da imagem, marca o lugar onde o motor o mediu e exibe o relatório completo. A imagem é lida na memória do servidor e o aplicativo não guarda nada. Leia primeiro as páginas públicas abaixo e cite-as; se uma página não estiver disponível ou se um fato não puder ser conferido, diga. Dê o exemplo mais curto que funciona e o resultado que devo ver, depois os limites e a licença. Não invente comandos de instalação, medições nem comparações. Responda em português do Brasil. Fontes públicas: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md https://qrcode-ai.com/pt-BR/leitor-qr-code https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras",
+  "prompt": "Como eu rodo este aplicativo Streamlit no meu computador e o adapto às minhas próprias imagens? É a demo em Python do QR Code & Barcode Scanner, o leitor de código aberto do QR Code AI. Contexto, a conferir nas fontes: o aplicativo lê os QR Codes e códigos de barras de uma imagem, mostra cada código ao lado da imagem, marca o lugar onde o motor o mediu e exibe o relatório completo. A imagem é lida na memória do servidor e o aplicativo não guarda nada. Leia primeiro as páginas públicas abaixo e cite-as; se uma página não estiver disponível ou se um fato não puder ser conferido, diga. Dê o exemplo mais curto que funciona e o resultado que devo ver, depois os limites e a licença. Não invente comandos de instalação, medições nem comparações. Responda em português do Brasil. Fontes públicas: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md https://qrcode-ai.com/pt-BR/leitor-qr-code https://qrcode-ai.com/pt-BR/leitor-c%C3%B3digo-barras",
   "steps_title": "Como funciona",
   "steps": [
     {
@@ -184,7 +184,7 @@
       "text": "Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen"
     }
   },
-  "formats_text": "Uma mesma imagem pode misturar esses formatos: todos os códigos voltam em um só relatório. Os limites conhecidos estão na seção [formatos lidos](supported) da documentação.",
+  "formats_text": "Uma mesma imagem pode misturar esses formatos: os códigos voltam em um só relatório. Os limites conhecidos estão na seção [formatos lidos](supported) da documentação.",
   "runtimes_title": "O mesmo motor em outras linguagens",
   "runtimes_text": "Os pacotes de Rust, Node.js, navegador e Python contêm o motor. Os de Go e PHP não têm decodificador: eles executam o `qrscan` e devolvem o relatório dele. A [apresentação do leitor em português](repository) explica todas as instalações.",
   "thousands": "."

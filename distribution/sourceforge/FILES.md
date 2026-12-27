@@ -1,6 +1,6 @@
 # QR Code & Barcode Scanner {{version}}
 
-`qrscan` is a command line that reads every QR code and barcode in an image and prints a JSON report. It runs on your computer and needs no network.
+`qrscan` is a command line that reads the QR codes and barcodes in an image and prints a JSON report. It runs on your computer and needs no network.
 
 These files are copies of the [GitHub release {{version}}](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v{{version}}), byte for byte.
 

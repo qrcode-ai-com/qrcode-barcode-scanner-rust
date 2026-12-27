@@ -1,7 +1,7 @@
 # QR Code & Barcode Scanner for Claude
 
 Ask Claude what a QR code or a barcode says, and get the exact text instead of a
-guess. This plugin reads every code in a photo, a screenshot, a label, an invoice
+guess. This plugin reads the codes in a photo, a screenshot, a label, an invoice
 or a ticket: QR Code, Data Matrix, Aztec, PDF417, EAN, UPC, Code 128 and more. It
 needs no account and no API key.
 
@@ -9,7 +9,7 @@ needs no account and no API key.
 
 ## Three things to ask
 
-1. **Read every code of a picture.** "Read every code in market.jpg. Give the format
+1. **Read the codes of a picture.** "Read every code in market.jpg. Give the format
    and the exact text of each one." For the picture above, Claude answers with five
    values:
 

@@ -1,4 +1,4 @@
-"""Take a sample or upload an image, and read every QR code and barcode in it.
+"""Take a sample or upload an image, and read the QR codes and barcodes in it.
 
 Run it with `streamlit run examples/streamlit/streamlit_app.py`. The engine runs in the process of
 this app, on the machine that serves it. The image is read in memory and is not stored. With the

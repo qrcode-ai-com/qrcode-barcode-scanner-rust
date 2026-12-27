@@ -22,7 +22,7 @@
     "module": {
       "scanImage": {
         "label": "Scan an Image",
-        "description": "Reads every QR code and barcode in an image file.",
+        "description": "Reads the QR codes and barcodes in an image file.",
         "moduleType": "action",
         "actionCrud": "read",
         "connection": "scanService",

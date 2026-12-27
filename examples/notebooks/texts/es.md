@@ -21,7 +21,7 @@ coffee = Un café con leche y un cruasán en una mesa al sol, sin ningún códig
 
 {languages}
 
-Este cuaderno lee todos los códigos QR y todos los códigos de barras de una imagen con el paquete de
+Este cuaderno lee los códigos QR y los códigos de barras de una imagen con el paquete de
 Python [`qrcode-barcode-scanner`]({pypi}) {version}. Las dos primeras celdas de código lo instalan y
 leen un código QR y un código de barras Code 128 en la etiqueta de un paquete. El decodificador, escrito
 en Rust, va dentro de la biblioteca, que no envía tus imágenes a ningún sitio. En Colab, un archivo que

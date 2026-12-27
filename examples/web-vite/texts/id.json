@@ -24,7 +24,7 @@
     "description": "Scan barcode atau kode QR dari foto dan tangkapan layar, langsung di browser. Demo gratis dan sumber terbuka. Gambar tetap berada di perangkat Anda.",
     "share": "Scan barcode atau kode QR dari foto dan tangkapan layar, langsung di browser. Gratis dan sumber terbuka, tanpa mengunggah gambar.",
     "image": "Halaman setelah pemindaian: label paket dengan kode QR dan barcode yang diberi bingkai, serta satu kartu untuk teks setiap kode",
-    "app": "Demo sumber terbuka yang membaca semua kode QR dan barcode dalam sebuah gambar, di browser. Gambar tetap berada di perangkat.",
+    "app": "Demo sumber terbuka yang membaca kode QR dan barcode dalam sebuah gambar, di browser. Gambar tetap berada di perangkat.",
     "features": [
       "Scan kode QR dari gambar",
       "Scan barcode dari gambar",

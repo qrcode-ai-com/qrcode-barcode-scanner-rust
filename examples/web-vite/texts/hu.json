@@ -24,7 +24,7 @@
     "description": "Ingyenes QR-kód-olvasó a böngészőben: QR-kód és vonalkód beolvasása fényképről vagy képernyőképről. Nyílt forráskódú, és a képe az eszközén marad.",
     "share": "Olvasson be QR-kódot vagy vonalkódot fényképről vagy képernyőképről, közvetlenül a böngészőben. Ingyenes, nyílt forráskódú, és nincs feltöltés.",
     "image": "Az oldal beolvasás után: egy csomagcímke bekeretezett QR-kóddal és vonalkóddal, mellette egy-egy kártya a kódok szövegével",
-    "app": "Nyílt forráskódú bemutató, amely a böngészőben olvassa be egy kép összes QR-kódját és vonalkódját. A kép az eszközön marad.",
+    "app": "Nyílt forráskódú bemutató, amely a böngészőben olvassa be egy kép QR-kódjait és vonalkódjait. A kép az eszközön marad.",
     "features": [
       "QR-kód beolvasása képről",
       "Vonalkód beolvasása képről",

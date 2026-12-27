@@ -18,7 +18,7 @@ A new port is a report in FreeBSD Bugzilla with a patch. A committer reviews it,
 | Description | the text below |
 
 ```text
-qrscan reads every QR code and barcode in an image file and prints a JSON report. It works offline and needs no network access.
+qrscan reads the QR codes and barcodes in an image file and prints a JSON report. It works offline and needs no network access.
 
 It is written in Rust and builds with USES=cargo from the source archive of the 0.15.0 release. Only the command line crate is built and tested. "make test" runs its tests, then scans an image that holds a QR code and a Code 128 barcode.
 

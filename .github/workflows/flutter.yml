@@ -28,6 +28,7 @@ on:
       - crates/qrcode-ai-gs1/**
       - crates/qrcode-ai-scanner/**
       - bindings/flutter/**
+      - scripts/flutter-swift-package.py
       - scripts/package-inspect.py
       - scripts/pana-license-check/**
       - scripts/stage-flutter-package.py
@@ -73,6 +74,10 @@ env:
 jobs:
   stage:
     runs-on: ubuntu-24.04
+    # The archive's digest leaves this job as an output, not beside the archive in
+    # the artifact, where whoever changed one could change both.
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
     defaults:
       run:
         working-directory: .
@@ -86,14 +91,16 @@ jobs:
       - name: staging and inspection self-tests
         run: |
           python3 scripts/stage-flutter-package.py --self-test
+          python3 scripts/flutter-swift-package.py --self-test
           python3 scripts/package-inspect.py selftest
           python3 scripts/check-publish-guards.py --self-test
       - name: pack the candidate once without compiling
+        id: pack
         run: |
           mkdir flutter-artifact
           python3 scripts/stage-flutter-package.py --output /tmp/flutter-validation/bindings/flutter --archive flutter-artifact/flutter-stage.tar.gz --receipt flutter-artifact/flutter-stage.json
-          cd flutter-artifact
-          sha256sum flutter-stage.tar.gz > flutter-stage.sha256
+          (cd flutter-artifact && shasum -a 256 flutter-stage.tar.gz > flutter-stage.sha256)
+          echo "sha256=$(shasum -a 256 flutter-artifact/flutter-stage.tar.gz | cut -c 1-64)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: flutter-stage
@@ -133,9 +140,9 @@ jobs:
           path: flutter-artifact
       - name: unpack the portable candidate outside the checkout
         working-directory: .
-        run: |
-          (cd flutter-artifact && sha256sum -c flutter-stage.sha256)
-          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --output /tmp/flutter-validation/bindings/flutter
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
+        run: python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output /tmp/flutter-validation/bindings/flutter
       - name: portable Rust library with the committed binding lockfile
         run: cargo check --locked --manifest-path rust/Cargo.toml --lib
       # The staged candidate carries the tracked lockfiles of the package and of
@@ -237,9 +244,9 @@ jobs:
           path: flutter-artifact
       - name: unpack the portable candidate outside the checkout
         working-directory: .
-        run: |
-          (cd flutter-artifact && sha256sum -c flutter-stage.sha256)
-          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --output /tmp/flutter-validation/bindings/flutter
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
+        run: python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output /tmp/flutter-validation/bindings/flutter
       - name: install the NDK the apps name
         run: |
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358"
@@ -317,40 +324,118 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-  build-ios:
+  # Flutter 3.44 and later take a plugin on iOS through Swift Package Manager,
+  # which cannot run cargokit: the package it publishes carries the library
+  # already built (scripts/flutter-swift-package.py). This job builds it from
+  # the staged candidate, build-ios builds apps with it, and publish adds the
+  # same bytes to the same candidate. No cache: it goes into the pub.dev archive.
+  swift-package:
     needs: stage
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
-    runs-on: macos-latest # Apple silicon; the app is a test, nothing here is published
+    runs-on: macos-15 # it builds a published file
+    timeout-minutes: 45
+    # As the stage job does, it gives the digest of its archive as an output.
+    outputs:
+      sha256: ${{ steps.build.outputs.sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
           targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: flutter-stage
+          path: flutter-artifact
+      - name: build the Swift package from the portable candidate
+        id: build
+        working-directory: .
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
+        run: |
+          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output /tmp/flutter-validation/bindings/flutter
+          mkdir flutter-swift-package
+          python3 scripts/flutter-swift-package.py build --package /tmp/flutter-validation/bindings/flutter --toolchain "$RUST_TOOLCHAIN" --archive flutter-swift-package/flutter-swift-package.tar.gz
+          echo "sha256=$(shasum -a 256 flutter-swift-package/flutter-swift-package.tar.gz | cut -c 1-64)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: flutter-swift-package
+          path: flutter-swift-package/flutter-swift-package.tar.gz
+          if-no-files-found: error
+
+  # The package as pub.dev will serve it, in the two ways an iOS app takes it:
+  #   swift-package-manager  a new app from the template of Flutter 3.50.1,
+  #                          with no Rust tool in reach: what Flutter does by
+  #                          default since 3.44;
+  #   cocoapods              the example with Swift Package Manager off, as
+  #                          apps that opted out, modules taken as pods
+  #                          and Flutter before 3.44 build: the podspec's script
+  #                          phase runs cargokit on the Rust sources.
+  build-ios:
+    name: build-ios (${{ matrix.manager }})
+    needs: [stage, swift-package]
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - manager: swift-package-manager
+            flutter: 3.50.1
+          - manager: cocoapods
+            flutter: 3.47.9
+    runs-on: macos-latest # Apple silicon; the app is a test, nothing here is published
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        if: matrix.manager == 'cocoapods'
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+          targets: aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        if: matrix.manager == 'cocoapods'
         with:
           workspaces: bindings/flutter/rust
       - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
-          flutter-version: 3.47.9
+          flutter-version: ${{ matrix.flutter }}
           channel: stable
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: flutter-stage
           path: flutter-artifact
-      - name: unpack the portable candidate outside the checkout
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: flutter-swift-package
+          path: flutter-swift-package
+          digest-mismatch: error
+      - name: unpack the portable candidate outside the checkout and add its Swift package
         working-directory: .
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
+          SWIFT_PACKAGE_SHA256: ${{ needs.swift-package.outputs.sha256 }}
         run: |
-          (cd flutter-artifact && shasum -a 256 -c flutter-stage.sha256)
-          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --output /tmp/flutter-validation/bindings/flutter
+          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output /tmp/flutter-validation/bindings/flutter
+          python3 scripts/flutter-swift-package.py add --package /tmp/flutter-validation/bindings/flutter --archive flutter-swift-package/flutter-swift-package.tar.gz --sha256 "$SWIFT_PACKAGE_SHA256"
+      # Refused if Flutter names the package in its Swift Package Manager
+      # warning, if a pod is installed, or if the app embeds another library.
+      - name: build a new Flutter app that takes the candidate through Swift Package Manager
+        if: matrix.manager == 'swift-package-manager'
+        working-directory: .
+        run: python3 scripts/flutter-swift-package.py consume --package /tmp/flutter-validation/bindings/flutter --app "$RUNNER_TEMP/swift-consumer"
       # `flutter build ios` drives cargokit's podspec script_phase (builds the
       # static lib, force-loads it) — the real end-to-end iOS build.
       - name: build the example iOS app (exercises cargokit ios path)
+        if: matrix.manager == 'cocoapods'
         working-directory: /tmp/flutter-validation/bindings/flutter/example
-        run: flutter build ios --debug --no-codesign
+        run: |
+          flutter config --no-enable-swift-package-manager
+          flutter build ios --debug --no-codesign
       # An app's Podfile.lock records the version the podspec gives the pod:
       # the package's own, which the podspec reads from the pubspec.
       - name: the pod has the package's version
+        if: matrix.manager == 'cocoapods'
         working-directory: /tmp/flutter-validation/bindings/flutter/example
         run: |
           set -euo pipefail
@@ -365,7 +450,7 @@ jobs:
     # the push of a tag matching the configured pattern, so a dispatch could
     # not publish anyway — and must not try.
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: [stage, test, build-android, build-ios]
+    needs: [stage, test, build-android, swift-package, build-ios]
     runs-on: ubuntu-24.04
     # v0.5.0 post-mortem: without the token exchange below, `pub publish` falls
     # back to INTERACTIVE auth and hangs on stdin forever (the job sat 2 h and
@@ -396,9 +481,23 @@ jobs:
           path: flutter-artifact
       - name: unpack the same portable candidate the builds consumed
         working-directory: .
-        run: |
-          (cd flutter-artifact && sha256sum -c flutter-stage.sha256)
-          python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --output /tmp/flutter-validation/bindings/flutter
+        env:
+          STAGE_SHA256: ${{ needs.stage.outputs.sha256 }}
+        run: python3 scripts/stage-flutter-package.py --extract flutter-artifact/flutter-stage.tar.gz --sha256 "$STAGE_SHA256" --output /tmp/flutter-validation/bindings/flutter
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: flutter-swift-package
+          path: flutter-swift-package
+          digest-mismatch: error
+      # `add` refuses an archive that is not the one the swift-package job
+      # hashed, and a Swift package built from other Rust sources than this
+      # candidate's; the inspection below checks it again among the files pub
+      # is about to publish.
+      - name: add the Swift package build-ios built apps with
+        working-directory: .
+        env:
+          SWIFT_PACKAGE_SHA256: ${{ needs.swift-package.outputs.sha256 }}
+        run: python3 scripts/flutter-swift-package.py add --package /tmp/flutter-validation/bindings/flutter --archive flutter-swift-package/flutter-swift-package.tar.gz --sha256 "$SWIFT_PACKAGE_SHA256"
       # The OIDC→pub.dev temporary-credential exchange. subosito/flutter-action
       # does NOT perform it; dart-lang/setup-dart does (its documented
       # publishing support). Order matters: exchange first, then the Flutter
@@ -425,7 +524,7 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - name: inspect the pub.dev package about to be uploaded
         working-directory: .
-        run: python3 scripts/package-inspect.py flutter --package-root /tmp/flutter-validation/bindings/flutter --strict --quiet --release-set --record "$RUNNER_TEMP/flutter-inspected.sha256"
+        run: python3 scripts/package-inspect.py flutter --package-root /tmp/flutter-validation/bindings/flutter --strict --quiet --release-set --swift-package --record "$RUNNER_TEMP/flutter-inspected.sha256"
       - name: the published files are still the inspected bytes
         run: sha256sum -c "$RUNNER_TEMP/flutter-inspected.sha256"
       - name: publish (OIDC)

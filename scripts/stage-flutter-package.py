@@ -3,7 +3,9 @@
 
 Python >= 3.11, stdlib only. Packing uses cargo package --locked --no-verify;
 it does not compile. --core-archive and --gs1-archive accept already packed
-candidates. --extract safely unpacks the immutable stage in downstream CI jobs.
+candidates. --extract safely unpacks the immutable stage in downstream CI jobs;
+--sha256 is the digest the job that packed it gave as an output, and another
+archive is refused before anything is written.
 
 The core is vendored under rust/vendor/ and the binding's scanner-core path
 points there. When the candidate has the GS1 crate, the core's packed manifest
@@ -57,6 +59,8 @@ MAX_SCREENSHOT_DESCRIPTION = 160
 MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024
 SCREENSHOT_SIGNATURES = {".png": (b"\x89PNG\r\n\x1a\n",), ".jpg": (b"\xff\xd8\xff",), ".jpeg": (b"\xff\xd8\xff",),
                          ".gif": (b"GIF87a", b"GIF89a"), ".webp": (b"RIFF",)}
+# The native folders of the Flutter plugin templates, one a platform.
+PLATFORM_FOLDERS = ("android", "darwin", "ios", "linux", "macos", "web", "windows")
 # pub.dev learns a package's licenses from one file: pana, its analyzer, reads the root file named
 # exactly LICENSE, finds each license text in it, and finds none when more than half of its tokens,
 # or 50 in a row, belong to no license. The package is MIT AND Apache-2.0 AND ISC, so its LICENSE is
@@ -184,6 +188,15 @@ def read_tree(root):
     return files
 
 
+def extract(archive, sha256, output):
+    """Unpack ARCHIVE into OUTPUT, when it is the one whose digest the job that packed it gave."""
+    require(re.fullmatch(r"[0-9a-f]{64}", sha256), f"--sha256 is not 64 hexadecimal characters: {sha256!r}")
+    data = archive.read_bytes()
+    found = hashlib.sha256(data).hexdigest()
+    require(found == sha256, f"{archive} is not the archive the stage job packed: sha256 {found}, not {sha256}")
+    write_tree(output, read_archive(data))
+
+
 def subfiles(files, prefix):
     return {name[len(prefix) + 1:]: data for name, data in files.items() if name.startswith(prefix + "/")}
 
@@ -308,6 +321,28 @@ def screenshot_problems(pubspec, files):
             problems.append(f"{path}: its bytes are not a {suffix[1:].upper()} image")
     problems += [f"{name}: a screenshot the pubspec does not declare"
                  for name in sorted(files) if name.startswith(SCREENSHOTS + "/") and name not in paths]
+    return problems
+
+
+def pubspec_platforms(text):
+    """The platforms the pubspec's `flutter: plugin: platforms:` block declares, in order."""
+    found = re.search(r"(?m)^flutter:\n(?:[ #].*\n|\n)*?  plugin:\n    platforms:\n((?: {6}.*(?:\n|\Z)|\n)*)", text)
+    return re.findall(r"(?m)^ {6}([a-z]+):", found.group(1)) if found else []
+
+
+def template_problems(pubspec, files):
+    """What `flutter create --template=plugin_ffi` left in FILES that no declared platform uses: a
+    native folder of another platform, the shared C folder src/, or the sample function sum()."""
+    declared = pubspec_platforms(pubspec)
+    folders = {name.split("/")[0] for name in files if "/" in name}
+    problems = [f"{folder}/: the pubspec declares no {folder} platform"
+                for folder in PLATFORM_FOLDERS if folder in folders and folder not in declared]
+    if "src" in folders:
+        problems.append("src/: the C sources of the template; the native code is rust/")
+    problems += [f"{platform}: declared, without a {platform}/ folder" for platform in declared
+                 if platform not in folders]
+    problems += [f"{name}: the sample function of the template" for name, data in sorted(files.items())
+                 if name.endswith((".c", ".cc", ".cpp", ".h", ".m", ".mm", ".swift")) and b"sum_long_running" in data]
     return problems
 
 
@@ -496,6 +531,8 @@ def bundle(core_archive, snapshot, revision, gs1_archive=None):
             "pubspec/core version mismatch")
     problems = screenshot_problems(files["pubspec.yaml"].decode(), files)
     require(not problems, "pubspec screenshots: " + "; ".join(problems))
+    problems = template_problems(files["pubspec.yaml"].decode(), files)
+    require(not problems, "template leftovers: " + "; ".join(problems))
     dependency = binding["dependencies"]["scanner-core"]
     require(dependency.get("package") == "qrcode-barcode-scanner"
             and dependency.get("path") == "../../../crates/qrcode-ai-scanner", "unexpected scanner-core dependency")
@@ -661,6 +698,34 @@ def self_test():
             self.assertEqual(re.findall(r"(?m)^pubspec\s*=\s*(.*?)\s*$", podspec),
                              ["YAML.safe_load(File.read(File.expand_path('../pubspec.yaml', __dir__)))"])
 
+        def test_candidate_holds_no_template_leftover(self):
+            root = ROOT / BINDING
+            names = subprocess.check_output(["git", "ls-files", "-z", "."], cwd=root, text=True).split("\0")
+            files = {name: (root / name).read_bytes() for name in names if name and (root / name).is_file()}
+            self.assertEqual(pubspec_platforms((root / "pubspec.yaml").read_text()), ["android", "ios"])
+            self.assertEqual(template_problems((root / "pubspec.yaml").read_text(), files), [])
+
+        def test_template_leftovers_are_refused(self):
+            pubspec = "version: 0.9.0\nflutter:\n  plugin:\n    platforms:\n      ios:\n        ffiPlugin: true\n"
+            clean = {"pubspec.yaml": b"", "ios/plugin.podspec": b"", "rust/src/lib.rs": b"", "lib/a.dart": b"",
+                     "example/macos/Runner.swift": b"", "cargokit/cmake/cargokit.cmake": b""}
+            self.assertEqual(template_problems(pubspec, clean), [])
+            self.assertEqual(template_problems("version: 0.9.0\n", {"README.md": b""}), [])
+            for needle, text, name, data in (
+                    ("macos/: the pubspec declares no macos", pubspec, "macos/plugin.podspec", b""),
+                    ("linux/: the pubspec declares no linux", pubspec, "linux/CMakeLists.txt", b""),
+                    ("windows/: the pubspec declares no windows", pubspec, "windows/.gitignore", b""),
+                    ("src/: ", pubspec, "src/CMakeLists.txt", b""),
+                    ("ios/Classes/plugin.c: the sample function", pubspec, "ios/Classes/plugin.c",
+                     b"int sum_long_running(int a, int b) { return a + b; }\n"),
+                    ("android: declared", pubspec + "      android:\n        ffiPlugin: true\n", "README.md", b"")):
+                with self.subTest(needle=needle):
+                    problems = template_problems(text, clean | {name: data})
+                    self.assertEqual(len(problems), 1, problems)
+                    self.assertIn(needle, problems[0])
+            with self.assertRaisesRegex(ValueError, "template leftovers: .*windows/"):
+                bundle(self.pack(), self.snapshot | {f"{BINDING}/windows/CMakeLists.txt": b"x\n"}, self.revision)
+
         def test_candidate_screenshots_follow_pub_rules(self):
             root = ROOT / BINDING
             pubspec = (root / "pubspec.yaml").read_text()
@@ -803,6 +868,20 @@ def self_test():
                     read_archive(stream.getvalue())
             with self.assertRaises(ValueError):
                 read_archive(gzip.decompress(self.pack()) + b"hidden")
+
+        def test_extracts_the_archive_its_packing_job_hashed(self):
+            with tempfile.TemporaryDirectory() as temp:
+                archive, output = pathlib.Path(temp) / "stage.tar.gz", pathlib.Path(temp) / "package"
+                archive.write_bytes(archive_bytes({"rust/src/lib.rs": b"pub fn scan() {}\n"}))
+                packed = hashlib.sha256(archive.read_bytes()).hexdigest()
+                for digest in ("", "0" * 63, packed.upper(), packed + "\n", f"{packed}  stage.tar.gz"):
+                    with self.subTest(digest=digest), self.assertRaisesRegex(ValueError, "64 hexadecimal"):
+                        extract(archive, digest, output)
+                with self.assertRaisesRegex(ValueError, f"not the archive the stage job packed: sha256 {packed}"):
+                    extract(archive, "0" * 64, output)
+                self.assertFalse(output.exists())
+                extract(archive, packed, output)
+                self.assertEqual(read_tree(output), {"rust/src/lib.rs": b"pub fn scan() {}\n"})
 
         def test_normalized_dependencies(self):
             self.snapshot["Cargo.toml"] += b'\n[workspace.dependencies]\nserde = "1"\n'
@@ -1039,14 +1118,17 @@ def main():
     parser.add_argument("--gs1-archive", type=pathlib.Path, help="the packed GS1 crate, with --core-archive")
     parser.add_argument("--cargo-wrapper", help="invoke Cargo as WRAPPER cargo ...")
     parser.add_argument("--extract", type=pathlib.Path, help="safely extract a previously staged archive; no Cargo")
+    parser.add_argument("--sha256", help="with --extract: the archive's expected SHA-256, 64 lowercase characters")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         return self_test()
     if not args.output:
         parser.error("--output is required")
+    if (args.extract is None) != (args.sha256 is None):
+        parser.error("--extract and --sha256 go together")
     if args.extract:
-        write_tree(args.output, read_archive(args.extract.read_bytes()))
+        extract(args.extract, args.sha256, args.output)
         return 0
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     subprocess.run(["git", "diff", "--exit-code", "HEAD", "--", CORE, GS1, BINDING, "Cargo.toml", "Cargo.lock",

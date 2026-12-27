@@ -1,6 +1,6 @@
 # QR code and barcode scanner
 
-Read every QR code and barcode in an image with one command, on any computer that runs Wasmer. The image stays on your computer: the module opens no network connection.
+Read the QR codes and barcodes in an image with one command, on any computer that runs Wasmer. The image stays on your computer: the module opens no network connection.
 
 ![A green market table with vegetables: a QR code on a hanging tag, a Data Matrix on a basil card, a barcode on a label for limes, and a barcode and an Aztec code on a receipt](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg)
 

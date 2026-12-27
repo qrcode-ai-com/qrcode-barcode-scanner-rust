@@ -24,7 +24,7 @@
     "description": "Besplatan bar kod čitač i QR skener koji u pregledaču čita kod sa fotografije ili snimka ekrana. Otvoreni kod, a slika ostaje na vašem uređaju.",
     "share": "Pročitajte bar-kod ili QR kod sa fotografije ili snimka ekrana, direktno u pregledaču. Besplatno, uz otvoreni kod i bez slanja na server.",
     "image": "Stranica posle skeniranja: nalepnica paketa na kojoj su QR kod i bar-kod uokvireni i po jedna kartica sa tekstom svakog koda",
-    "app": "Demonstracija otvorenog koda koja u pregledaču čita sve bar-kodove i QR kodove na slici. Slika ostaje na uređaju.",
+    "app": "Demonstracija otvorenog koda koja u pregledaču čita bar-kodove i QR kodove na slici. Slika ostaje na uređaju.",
     "features": [
       "Čitanje bar-koda sa slike",
       "Čitanje QR koda sa slike",

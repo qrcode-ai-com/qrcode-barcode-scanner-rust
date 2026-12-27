@@ -2,7 +2,7 @@
   "tab_title": "Scan QR code dan barcode dari gambar",
   "menu": "Bahasa",
   "title": "Scan QR code dan barcode",
-  "intro": "Scan setiap kode QR dan barcode dalam satu gambar. Halaman ini adalah demo Python dari pemindai sumber terbuka. {pick}",
+  "intro": "Scan kode QR dan barcode dalam satu gambar. Halaman ini adalah demo Python dari pemindai sumber terbuka. {pick}",
   "pick": "Pilih sebuah gambar dan lihat isinya.",
   "pick_or_upload": "Pilih sebuah gambar dan lihat isinya, atau unggah gambar Anda sendiri.",
   "samples": {
@@ -145,7 +145,7 @@
   "ask_title": "Tanya AI",
   "ask_note": "ChatGPT, Claude, Grok, dan Perplexity terbuka dengan pertanyaan tentang aplikasi ini. Untuk Gemini, Copilot, DeepSeek, Meta AI, dan Qwen, tempel teks di bawah. Anda mungkin diminta masuk ke akun. Cocokkan jawabannya dengan dokumentasi.",
   "ask_open": "Salin pertanyaan sebagai teks biasa",
-  "prompt": "Bagaimana cara menjalankan aplikasi Streamlit ini di komputer saya dan menyesuaikannya dengan gambar saya sendiri? Ini demo Python dari QR Code & Barcode Scanner, pemindai sumber terbuka dari QR Code AI. Konteks yang diberikan (periksa di sumbernya): aplikasi ini membaca semua kode QR dan barcode dalam sebuah gambar, menampilkan setiap kode di samping gambar, membingkainya di tempat mesin pemindai mengukurnya, dan menampilkan laporan lengkap. Gambar dibaca di memori, di server aplikasi, yang tidak menyimpan apa pun. Baca dulu halaman publik di bawah ini dan kutip sumbernya; jika ada halaman yang tidak bisa dibuka atau fakta yang tidak bisa diperiksa, katakan demikian. Berikan contoh terpendek yang berfungsi beserta hasil yang akan saya lihat, lalu batasan dan lisensinya. Jangan mengarang perintah instalasi, hasil pengukuran, atau perbandingan. Jawab dalam bahasa Indonesia. Sumber publik: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md https://qrcode-ai.com/id-ID/scan-qr-code https://qrcode-ai.com/id-ID/scan-barcode",
+  "prompt": "Bagaimana cara menjalankan aplikasi Streamlit ini di komputer saya dan menyesuaikannya dengan gambar saya sendiri? Ini demo Python dari QR Code & Barcode Scanner, pemindai sumber terbuka dari QR Code AI. Konteks yang diberikan (periksa di sumbernya): aplikasi ini membaca kode QR dan barcode dalam sebuah gambar, menampilkan setiap kode di samping gambar, membingkainya di tempat mesin pemindai mengukurnya, dan menampilkan laporan lengkap. Gambar dibaca di memori, di server aplikasi, yang tidak menyimpan apa pun. Baca dulu halaman publik di bawah ini dan kutip sumbernya; jika ada halaman yang tidak bisa dibuka atau fakta yang tidak bisa diperiksa, katakan demikian. Berikan contoh terpendek yang berfungsi beserta hasil yang akan saya lihat, lalu batasan dan lisensinya. Jangan mengarang perintah instalasi, hasil pengukuran, atau perbandingan. Jawab dalam bahasa Indonesia. Sumber publik: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md https://qrcode-ai.com/id-ID/scan-qr-code https://qrcode-ai.com/id-ID/scan-barcode",
   "steps_title": "Cara kerjanya",
   "steps": [
     {

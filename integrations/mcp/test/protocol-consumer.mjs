@@ -188,7 +188,7 @@ for (const era of ["modern", "legacy"]) {
       assert.equal(tool.inputSchema.additionalProperties, false);
       assert.deepEqual(tool.annotations, ANNOTATIONS);
       assertProfileField(tool);
-      assert.match(tool.description, /QR code and barcode/);
+      assert.match(tool.description, /QR codes? and barcodes?/);
       assert.match(tool.description, /untrusted data/);
     }
     const resources = await session.client.listResources();

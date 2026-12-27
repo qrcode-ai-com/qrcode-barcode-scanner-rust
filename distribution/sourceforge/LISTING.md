@@ -24,7 +24,7 @@ The project `https://sourceforge.net/projects/qrcode-barcode-scanner/` answered 
 ### Full description
 
 ```text
-QR Code & Barcode Scanner reads every QR code and barcode in an image and prints a JSON report: the format, text, raw bytes and position of each code. It runs on your computer and needs no network.
+QR Code & Barcode Scanner reads the QR codes and barcodes in an image and prints a JSON report: the format, text, raw bytes and position of each code. It runs on your computer and needs no network.
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family, from PNG, JPEG, WebP and GIF files. For a QR code the report also gives a quality score.
 
@@ -44,7 +44,7 @@ Open source from QR Code AI, licensed MIT AND Apache-2.0 AND ISC: https://qrcode
 ### Features
 
 ```text
-Reads every QR code and barcode of an image in one scan
+Reads the QR codes and barcodes of an image in one scan
 20 formats, from QR Code and EAN-13 to Data Matrix, Aztec and PDF417
 Opens PNG, JPEG, WebP and GIF files
 JSON report with the text, the format and the position of each code

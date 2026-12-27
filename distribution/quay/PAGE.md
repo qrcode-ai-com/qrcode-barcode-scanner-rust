@@ -2,7 +2,7 @@
 
 ![QR Code & Barcode Scanner in a container: the commands that pull and run the image, beside a market table whose QR code, EAN-13, Data Matrix, Code 128 and Aztec codes are read](https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-container-light.gif)
 
-Read every QR code and barcode in an image file, on your own machine. The container needs no network, runs as an ordinary user and holds no shell.
+Read the QR codes and barcodes in an image file, on your own machine. The container needs no network, runs as an ordinary user and holds no shell.
 
 ## Scan a first image
 

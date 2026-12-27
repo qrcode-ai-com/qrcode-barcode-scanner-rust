@@ -21,7 +21,7 @@ coffee = Ein Milchkaffee und ein Croissant auf einem Cafétisch in der Sonne, oh
 
 {languages}
 
-Dieses Notebook liest alle QR-Codes und alle Barcodes in einem Bild, mit dem Python-Paket
+Dieses Notebook liest die QR-Codes und Barcodes in einem Bild, mit dem Python-Paket
 [`qrcode-barcode-scanner`]({pypi}) {version}. Die ersten beiden Codezellen installieren es und lesen
 einen QR-Code und einen Code-128-Barcode vom Etikett eines Pakets. Der Decoder ist in Rust geschrieben
 und steckt im Python-Paket, das deine Bilder nirgendwohin schickt. Auf Colab bleibt eine Datei, die du

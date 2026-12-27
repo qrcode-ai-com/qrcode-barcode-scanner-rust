@@ -79,8 +79,8 @@ How do I read QR codes and barcodes from an image in C#, and which platforms doe
 
 [![A market table seen from above and the five codes the scanner read in it: a QR code on a pesto tag, a Data Matrix on a basil card, an Aztec code and a Code 128 on a receipt, and an EAN-13 on a lime sticker](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/five-codes-light.jpg?v=49a6a7bb0f1f)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md)
 
-One call reads every code of a picture, whatever their formats. Download the picture under the name the program reads, and
-run it again:
+One call reads the QR codes and barcodes of a picture, whatever their formats. Download the picture under the name
+the program reads, and run it again:
 
 ```sh
 curl -fsSL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg

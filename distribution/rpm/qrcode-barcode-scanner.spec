@@ -27,7 +27,7 @@ Requires:       glibc >= 2.28
 %global build_mtime_policy clamp_to_source_date_epoch
 
 %description
-qrscan reads every QR code and barcode in an image file and prints a JSON
+qrscan reads the QR codes and barcodes in an image file and prints a JSON
 report. It works offline: no account, no upload and no network access.
 
 To print the format and the text of each code, one per line:

@@ -250,12 +250,14 @@ runs the driver's self-test, then real consumers of the public artifacts:
   `qrscan`;
 - the Flutter package `qr_barcode_scanner`, added at an exact version from pub.dev to a new app
   from the template of Flutter 3.50.1, with rustup, cargo and rustc out of reach, so that the app
-  links the signed precompiled library. Both jobs check that `pubspec.lock` resolves that version
-  from `https://pub.dev` with the archive's SHA-256 (`scripts/pubdev-resolution.py`).
+  takes a published library. Both jobs check that `pubspec.lock` resolves that version from
+  `https://pub.dev` with the archive's SHA-256 (`scripts/pubdev-resolution.py`).
   `pubdev-package` builds the APK (AGP 9, Gradle 9) and scans on an Android emulator;
-  `pubdev-package-ios` builds the app for the iOS simulator with the pod the package ships,
-  checks that each architecture it linked came from a precompiled simulator library, and scans on
-  an iPhone simulator. The package declares Android and iOS only, so no desktop host can run it;
+  `pubdev-package-ios` builds the app for the iOS simulator and scans on an iPhone simulator. When
+  the version carries a Swift package, the job checks that the app embeds its library, with no pod
+  and no Swift Package Manager warning from Flutter. With 0.15.0 and earlier, it checks that each
+  architecture the pod linked came from a precompiled simulator library. The package declares
+  Android and iOS only, so no desktop host can run it;
 - the Android library from JitPack, in a copy of the app of
   [`tests/consumers/jitpack-android`](../../tests/consumers/jitpack-android/README.md), on an
   Android emulator. JitPack builds a version when somebody first asks for it, so the job reads its

@@ -156,5 +156,14 @@
     ],
     "sentence": "In this film a few lines of PHP read a photo sent in a form and a folder of labels in five formats, in 37 seconds",
     "poster": "Film: the letters PHP on a piano with red and white keys, beside a photo of a café table with a QR code"
+  },
+  "node": {
+    "film": "https://www.youtube.com/watch?v=pcKuvj0HXIY",
+    "pages": [
+      "crates/qrcode-ai-scanner-node/README.md",
+      "distribution/npm/README.md"
+    ],
+    "sentence": "In this film a few lines of JavaScript read a photo on a server, a watched folder of seven photos and the posters of a test, in 38 seconds",
+    "poster": "Film: a ginger cat holds a round sushi belt with its paw, beside a large QR code and the word Node.js"
   }
 }

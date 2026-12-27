@@ -24,7 +24,7 @@
     "description": "Skaner QR i kodów kreskowych, który odczytuje zdjęcia i zrzuty ekranu w przeglądarce. Darmowe demo open source. Obraz zostaje na twoim urządzeniu.",
     "share": "Skaner QR i kodów kreskowych, który odczytuje zdjęcia i zrzuty ekranu w przeglądarce. Darmowy, open source i bez wysyłania obrazu.",
     "image": "Strona po skanowaniu: etykieta paczki z zaznaczonym kodem QR i kodem kreskowym oraz karta z tekstem każdego kodu",
-    "app": "Demo open source, które odczytuje w przeglądarce wszystkie kody QR i kody kreskowe z obrazu. Obraz zostaje na urządzeniu.",
+    "app": "Demo open source, które odczytuje w przeglądarce kody QR i kody kreskowe z obrazu. Obraz zostaje na urządzeniu.",
     "features": [
       "Skanowanie kodu QR ze zdjęcia",
       "Skanowanie kodu kreskowego ze zdjęcia",

@@ -2,7 +2,7 @@
   "tab_title": "قارئ الباركود ورمز QR من الصور",
   "menu": "اللغة",
   "title": "قارئ الباركود ورمز QR",
-  "intro": "قارئ الباركود هذا يقرأ كل رمز QR وكل باركود في الصورة. الصفحة عرض توضيحي بلغة Python لماسح مفتوح المصدر. {pick}",
+  "intro": "قارئ الباركود هذا يقرأ رموز QR والباركود في الصورة. الصفحة عرض توضيحي بلغة Python لماسح مفتوح المصدر. {pick}",
   "pick": "اختر صورة لترى ما فيها.",
   "pick_or_upload": "اختر صورة لترى ما فيها، أو ارفع صورتك.",
   "samples": {
@@ -149,7 +149,7 @@
   "ask_title": "اسأل الذكاء الاصطناعي",
   "ask_note": "تُفتح ChatGPT وClaude وGrok وPerplexity مع سؤال جاهز عن هذا التطبيق. أما Gemini وCopilot وDeepSeek وMeta AI وQwen فالصق فيها النص أدناه. قد يُطلب منك تسجيل الدخول. قارن الإجابة بالوثائق.",
   "ask_open": "نسخ السؤال كنص عادي",
-  "prompt": "كيف أشغّل تطبيق Streamlit هذا على حاسوبي وأكيّفه مع صوري؟ إنه العرض التوضيحي بلغة Python للماسح QR Code & Barcode Scanner المفتوح المصدر من QR Code AI. السياق المقدَّم (تحقّق منه في المصادر): يقرأ التطبيق كل رموز QR والباركود في الصورة، ويعرض كل رمز بجانب الصورة، ويحيطه بإطار حيث قاسه المحرّك، ويعرض التقرير الكامل. تُقرأ الصورة في الذاكرة على خادم التطبيق، الذي لا يحفظ شيئًا. اقرأ أولًا الصفحات العامة أدناه واذكرها مصدرًا؛ وإذا تعذّر فتح صفحة أو التحقق من معلومة فقل ذلك. أعطني أقصر مثال يعمل والناتج الذي يجب أن أراه، ثم الحدود والترخيص. لا تختلق أوامر تثبيت أو نتائج قياس أو مقارنات. أجب بالعربية. المصادر العامة: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF",
+  "prompt": "كيف أشغّل تطبيق Streamlit هذا على حاسوبي وأكيّفه مع صوري؟ إنه العرض التوضيحي بلغة Python للماسح QR Code & Barcode Scanner المفتوح المصدر من QR Code AI. السياق المقدَّم (تحقّق منه في المصادر): يقرأ التطبيق رموز QR والباركود في الصورة، ويعرض كل رمز بجانب الصورة، ويحيطه بإطار حيث قاسه المحرّك، ويعرض التقرير الكامل. تُقرأ الصورة في الذاكرة على خادم التطبيق، الذي لا يحفظ شيئًا. اقرأ أولًا الصفحات العامة أدناه واذكرها مصدرًا؛ وإذا تعذّر فتح صفحة أو التحقق من معلومة فقل ذلك. أعطني أقصر مثال يعمل والناتج الذي يجب أن أراه، ثم الحدود والترخيص. لا تختلق أوامر تثبيت أو نتائج قياس أو مقارنات. أجب بالعربية. المصادر العامة: https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/streamlit/README.md https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%B1%D9%85%D8%B2-qr https://qrcode-ai.com/ar-AE/%D9%85%D8%A7%D8%B3%D8%AD-%D8%A7%D9%84%D8%A8%D8%A7%D8%B1%D9%83%D9%88%D8%AF",
   "steps_title": "كيف يعمل",
   "steps": [
     {

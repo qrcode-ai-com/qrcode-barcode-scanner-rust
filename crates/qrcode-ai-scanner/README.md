@@ -99,7 +99,7 @@ How do I read QR codes and barcodes from an image in Rust, and what does the sca
   </a>
 </p>
 
-One call reads every code of an image, whatever their formats. Download the
+One call reads the QR codes and barcodes of an image, whatever their formats. Download the
 [market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/assets/scenes/README.md) under the name the program above reads, and run it again:
 
 ```sh

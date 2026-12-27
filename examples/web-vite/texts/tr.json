@@ -24,7 +24,7 @@
     "description": "Fotoğraf ve ekran görüntülerindeki QR kodları ve barkodları tarayıcınızda okuyun. Ücretsiz ve açık kaynaklı demo. Görsel cihazınızdan çıkmaz.",
     "share": "Fotoğraf ve ekran görüntülerindeki QR kodları ve barkodları tarayıcınızda okuyun. Ücretsiz, açık kaynaklı ve görsel yüklemeden.",
     "image": "Taramadan sonra sayfa: QR kodu ve barkodu çerçeve içine alınmış bir paket etiketi ve her kodun metnini gösteren birer kart",
-    "app": "Bir görseldeki tüm QR kodları ve barkodları tarayıcıda okuyan açık kaynaklı demo. Görsel cihazda kalır.",
+    "app": "Bir görseldeki QR kodları ve barkodları tarayıcıda okuyan açık kaynaklı demo. Görsel cihazda kalır.",
     "features": [
       "Görselden QR kod okuma",
       "Görselden barkod okuma",

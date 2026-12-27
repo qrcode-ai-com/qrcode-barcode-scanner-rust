@@ -1,6 +1,6 @@
 # Lector de códigos QR y códigos de barras
 
-Este nodo lee todos los códigos QR y códigos de barras de una imagen, y dice si contiene el texto que esperas. La lectura se hace en tu propio equipo. El nodo nunca abre una dirección leída.
+Este nodo lee los códigos QR y códigos de barras de una imagen, y dice si contiene el texto que esperas. La lectura se hace en tu propio equipo. El nodo nunca abre una dirección leída.
 
 ## Comprobar la etiqueta de un paquete
 
