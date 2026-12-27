@@ -2,6 +2,8 @@
 
 ## 0.1
 
+- The page links to ten ready-made tasks: five uses, and one task in French, German, Spanish, Portuguese and Japanese. The Actor does not change.
+
 - The page shows a film of 32 seconds: the same engine reads five codes in one photo. The Actor does not change.
 
 - Scanner engine 0.15.0. A picture with several QR codes gives more of them, so a row can hold more codes than before, and fewer barcodes that are not there. A PDF, a HEIC photo or a web page behind an image address is named in `error`. `versions.pipeline` in the report is now 6.

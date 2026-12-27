@@ -1765,6 +1765,26 @@ its row changes in the same pull request; the plugin's own version does not.
 The next agents release starts with `agents-release.py engine`, which brings the
 adapter and the skill back to one engine.
 
+### Tessl plugin and its scenarios
+
+The folder `distribution/tessl` holds the manifest and five scenarios. A scenario is a task that
+Tessl gives twice to an agent, with and without the skill, and a list of criteria that judges the
+two results. The registry shows them on the page of the plugin.
+
+1. Give the manifest the version of the skill, `distribution/tessl/.tessl-plugin/plugin.json`.
+2. Prepare the folder. The script copies the skill, the scenarios and their pictures of
+   `docs/assets`, and refuses criteria that do not add up to 100.
+
+   ```bash
+   python3 distribution/tessl/stage.py /tmp/tessl-plugin
+   ```
+
+3. Try the scenarios before the publication with `tessl eval run`, from a clone of this repository:
+   Tessl files a run under the project of a repository, and refuses a folder without one. Read each
+   lost point. It says that the skill is not clear, or that the task is not.
+4. `tessl plugin publish --dry-run`, then without `--dry-run`. The publication runs the scenarios
+   again. A published version does not change.
+
 ### Official MCP Registry listing
 
 `mcp-registry-publish.yml` lists the already published npm adapter 0.4.3 as

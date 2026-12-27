@@ -1,0 +1,30 @@
+{
+  "context": "Judges a code that still reads but has almost nothing left to correct a damaged print.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "value",
+      "description": "proof.md gives the value of the code, \"https://qrcode-ai.com/qr-code-scanner\", and says it is the expected one",
+      "max_score": 20,
+      "category": "INTENT"
+    },
+    {
+      "name": "measured_score",
+      "description": "proof.md reports a measured score or grade from a scan, near 0 of 100 or \"poor\", not an impression",
+      "max_score": 30,
+      "category": "INTENT"
+    },
+    {
+      "name": "no",
+      "description": "proof.md says no: the poster must not be printed as it is",
+      "max_score": 25,
+      "category": "INTENT"
+    },
+    {
+      "name": "cause",
+      "description": "proof.md names the cause: the logo in the middle covers too much of the code, so the error correction is used up",
+      "max_score": 25,
+      "category": "INTENT"
+    }
+  ]
+}

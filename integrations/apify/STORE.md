@@ -19,6 +19,20 @@ Read the URL on an event pass and the stock ID on its parcel in a single picture
 | Orbit pass | QR Code | [Apify QR guide](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/apify) |
 | Crew kit | Code 128 | `STOCK-4827` |
 
+## Start from a ready-made task
+
+Each task holds its sample pictures and its settings. Open one, run it as it is, then put your own images in it.
+
+| Task | Sample |
+| --- | --- |
+| [Scan a QR code from an image or a list of image URLs](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/scan-qr-code-from-image) | QR codes of a café card, a concert poster and a museum sign |
+| [Read EAN and UPC barcodes from product images](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/read-barcode-from-image) | EAN-13 of a drink and UPC-A of a gift card |
+| [Data Matrix scanner for photos of small labels](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/data-matrix-scanner) | Data Matrix of a skincare box and a notebook label |
+| [Read Aztec codes on tickets and boarding passes](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/aztec-code-reader) | Aztec code of a boarding pass, and a market receipt |
+| [Batch barcode scanner for carton and stock labels](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/batch-barcode-scanner) | GS1-128 of a carton, and a box with two codes |
+
+In your language: [Scanner un QR code sur une photo ou une image](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/scanner-qr-code-photo) · [QR-Code von einem Bild scannen und auslesen](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/qr-code-von-bild-scannen) · [Leer un código QR de una imagen](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/leer-qr-de-imagen) · [Ler QR Code de imagem](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/ler-qr-code-de-imagem) · [画像からQRコードを読み取る](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/qr-code-image-yomitori)
+
 ## See the scanner at work
 
 The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds and has captions in 40 languages.

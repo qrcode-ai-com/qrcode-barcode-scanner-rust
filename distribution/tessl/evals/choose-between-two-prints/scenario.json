@@ -1,0 +1,6 @@
+{
+  "description": "Measures the quality of a code in two photos and compares them.",
+  "include": [
+    "./pictures"
+  ]
+}

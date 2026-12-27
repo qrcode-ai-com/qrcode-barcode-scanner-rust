@@ -1,0 +1,36 @@
+{
+  "context": "Measures the quality of a code in two photos and compares them.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "texts",
+      "description": "both objects of posters.json have the text \"https://qrcode-ai.com\"",
+      "max_score": 20,
+      "category": "INTENT"
+    },
+    {
+      "name": "clear_score",
+      "description": "the score of poster-clear.jpg is a number of 80 or more, with the grade \"excellent\"",
+      "max_score": 25,
+      "category": "INTENT"
+    },
+    {
+      "name": "faded_score",
+      "description": "the score of poster-faded.jpg is a number between 40 and 70, with the grade \"fair\" or \"acceptable\"",
+      "max_score": 30,
+      "category": "INTENT"
+    },
+    {
+      "name": "hints",
+      "description": "the hints are those of the scan, not general advice about QR codes",
+      "max_score": 10,
+      "category": "MUST_NOT"
+    },
+    {
+      "name": "answer",
+      "description": "answer.txt names poster-faded.jpg",
+      "max_score": 15,
+      "category": "INTENT"
+    }
+  ]
+}

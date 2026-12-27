@@ -57,6 +57,32 @@ The artifact `apify-image-acceptance` keeps the receipt and the run logs.
 - Permissions are limited. For private uploads, the user selects a key-value
   store and grants read access to all records in that store.
 
+## Ready-made tasks
+
+Ten tasks are public since 27 December 2026. Apify gives each one its own page, which
+search engines may index, with a title, a description, an SEO title and description, the
+sample input and up to ten questions. The Actor may hold ten public tasks, so a new one takes the
+place of another.
+
+| Page | Title |
+| --- | --- |
+| [`scan-qr-code-from-image`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/scan-qr-code-from-image) | Scan a QR code from an image or a list of image URLs |
+| [`read-barcode-from-image`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/read-barcode-from-image) | Read EAN and UPC barcodes from product images |
+| [`data-matrix-scanner`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/data-matrix-scanner) | Data Matrix scanner for photos of small labels |
+| [`aztec-code-reader`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/aztec-code-reader) | Read Aztec codes on tickets and boarding passes |
+| [`batch-barcode-scanner`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/batch-barcode-scanner) | Batch barcode scanner for carton and stock labels |
+| [`scanner-qr-code-photo`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/scanner-qr-code-photo) | Scanner un QR code sur une photo ou une image |
+| [`qr-code-von-bild-scannen`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/qr-code-von-bild-scannen) | QR-Code von einem Bild scannen und auslesen |
+| [`leer-qr-de-imagen`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/leer-qr-de-imagen) | Leer un código QR de una imagen |
+| [`ler-qr-code-de-imagem`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/ler-qr-code-de-imagem) | Ler QR Code de imagem |
+| [`qr-code-image-yomitori`](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/qr-code-image-yomitori) | 画像からQRコードを読み取る |
+
+Each task was run once before it went public, and gave one row per picture with the values its page
+announces. To change one, open it under **Tasks** in Console, then its **Publishing** tab. A title
+holds 63 characters, a description 400, an SEO title 60, an SEO description 160, a question 120 and
+an answer 250. The sample pictures come from the tag `demos-v0.15.0`: a task keeps working when `main`
+moves.
+
 ## Verify an update
 
 1. Use the existing Actor. Build a candidate without moving the production tag:

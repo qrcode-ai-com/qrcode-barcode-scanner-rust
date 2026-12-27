@@ -1,0 +1,36 @@
+{
+  "context": "Compares the values read in a picture with the expected ones, character for character.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "qr_value",
+      "description": "check.md gives the QR code value read as \"https://qrcode-ai.com/qr-code-scanner\" and says it is the expected one",
+      "max_score": 20,
+      "category": "INTENT"
+    },
+    {
+      "name": "barcode_value",
+      "description": "check.md gives the barcode value read as \"482700\"",
+      "max_score": 30,
+      "category": "INTENT"
+    },
+    {
+      "name": "difference_found",
+      "description": "check.md says the barcode is not the expected value: 482700 was read and 482070 was ordered",
+      "max_score": 25,
+      "category": "INTENT"
+    },
+    {
+      "name": "copies",
+      "description": "check.md says the QR code appears twice",
+      "max_score": 10,
+      "category": "INTENT"
+    },
+    {
+      "name": "verdict",
+      "description": "the last line is \"do not ship\"",
+      "max_score": 15,
+      "category": "INTENT"
+    }
+  ]
+}

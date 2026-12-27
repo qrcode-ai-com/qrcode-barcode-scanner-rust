@@ -1,0 +1,6 @@
+{
+  "description": "Reads five codes of five formats from one photo and copies their exact text.",
+  "include": [
+    "./pictures"
+  ]
+}

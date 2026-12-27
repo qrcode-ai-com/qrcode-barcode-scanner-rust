@@ -1,0 +1,6 @@
+{
+  "description": "Judges a code that still reads but has almost nothing left to correct a damaged print.",
+  "include": [
+    "./pictures"
+  ]
+}

@@ -47,6 +47,8 @@ jobs:
           node tests/skill/check.mjs --engine-root "$RUNNER_TEMP/skill-engine" \
             --fixture fixtures/clean/gen_v5_q.png --mixed-fixture fixtures/symbology/mixed-code128-qr.png \
             > "$RUNNER_TEMP/ecosystem-qualified/skill.json"
+      - name: scenarios that Tessl runs with the skill
+        run: python3 distribution/tessl/stage.py --check
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: qrscan-ecosystem-node-${{ matrix.node }}

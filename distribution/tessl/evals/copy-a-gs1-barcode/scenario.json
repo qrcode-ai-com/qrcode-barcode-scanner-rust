@@ -1,0 +1,6 @@
+{
+  "description": "Copies the text of a GS1-128 barcode with its invisible separator.",
+  "include": [
+    "./pictures"
+  ]
+}

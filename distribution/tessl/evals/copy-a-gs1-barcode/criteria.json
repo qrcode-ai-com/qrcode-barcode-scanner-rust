@@ -1,0 +1,30 @@
+{
+  "context": "Copies the text of a GS1-128 barcode with its invisible separator.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "format",
+      "description": "format says Code 128 or GS1-128",
+      "max_score": 10,
+      "category": "INTENT"
+    },
+    {
+      "name": "gtin",
+      "description": "gtin is \"09506000134352\"",
+      "max_score": 30,
+      "category": "INTENT"
+    },
+    {
+      "name": "text",
+      "description": "text holds \"0109506000134352104827\" then the group separator (byte 29, written \\u001d in the JSON file) then \"210042\"",
+      "max_score": 40,
+      "category": "INTENT"
+    },
+    {
+      "name": "serial",
+      "description": "serial is \"0042\", with its two leading zeros",
+      "max_score": 20,
+      "category": "INTENT"
+    }
+  ]
+}

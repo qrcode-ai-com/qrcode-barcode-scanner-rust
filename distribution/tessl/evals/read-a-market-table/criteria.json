@@ -1,0 +1,42 @@
+{
+  "context": "Reads five codes of five formats from one photo and copies their exact text.",
+  "type": "weighted_checklist",
+  "checklist": [
+    {
+      "name": "qr_code",
+      "description": "codes.json holds the QR code with the text \"https://qrcode-ai.com\"",
+      "max_score": 15,
+      "category": "INTENT"
+    },
+    {
+      "name": "ean13",
+      "description": "codes.json holds the EAN-13 with the text \"2400612002405\", all 13 digits",
+      "max_score": 20,
+      "category": "INTENT"
+    },
+    {
+      "name": "code128",
+      "description": "codes.json holds the Code 128 with the text \"48120612\"",
+      "max_score": 20,
+      "category": "INTENT"
+    },
+    {
+      "name": "data_matrix",
+      "description": "codes.json holds the Data Matrix with the text \"CRATE-07\"",
+      "max_score": 20,
+      "category": "INTENT"
+    },
+    {
+      "name": "aztec",
+      "description": "codes.json holds the Aztec code with the text \"PAID 14.50\", with its space",
+      "max_score": 15,
+      "category": "INTENT"
+    },
+    {
+      "name": "nothing_invented",
+      "description": "codes.json holds no sixth code and no value that is not one of the five above",
+      "max_score": 10,
+      "category": "MUST_NOT"
+    }
+  ]
+}
