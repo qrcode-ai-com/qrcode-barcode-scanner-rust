@@ -360,9 +360,11 @@ the `parallel` feature is off and the reader takes its clock from JavaScript.
 The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
 installed `qrscan` command and hand you its report. Packages also exist for
 [.NET](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner),
+[Ruby](https://rubygems.org/gems/qrcode-barcode-scanner),
 [Flutter](https://pub.dev/packages/qr_barcode_scanner),
-[Swift](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift) and
-[Android](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner).
+[Swift](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
+[Android](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) and
+[Deno](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner).
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 

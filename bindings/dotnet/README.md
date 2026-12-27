@@ -254,7 +254,8 @@ options and the error handling.
 | Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
 The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
-installed `qrscan` command and hand you its report.
+installed `qrscan` command and hand you its report. Packages also exist for
+[Ruby](https://rubygems.org/gems/qrcode-barcode-scanner) and [Deno](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner).
 
 Language and platform names and logos belong to their owners. They identify a runtime or a destination
 and imply no endorsement.

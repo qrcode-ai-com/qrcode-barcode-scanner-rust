@@ -338,7 +338,12 @@ page. The Flutter guides for [QR codes](https://qrcode-ai.com/en-US/qr-code-scan
 | <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-dark.png?v=1e987f0ab278"><img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/brand/mark-terminal-light.png?v=2262d66bee6b" alt="" width="24" height="24" align="absmiddle"></picture> Command line | [`qrscan`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#command-line) | One command, one JSON report |
 
 The Rust, Node.js, browser and Python packages hold the engine. The Go and PHP packages start the
-installed `qrscan` command and hand you its report.
+installed `qrscan` command and hand you its report. Packages also exist for
+[.NET](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner),
+[Ruby](https://rubygems.org/gems/qrcode-barcode-scanner),
+[Swift](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift),
+[Android](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) and
+[Deno](https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner).
 
 <sub>Language and platform names and logos belong to their owners. They identify a runtime or a destination and imply no endorsement.</sub>
 
