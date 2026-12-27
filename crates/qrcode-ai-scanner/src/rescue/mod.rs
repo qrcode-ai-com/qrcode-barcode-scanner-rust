@@ -957,17 +957,21 @@ pub(crate) mod test_symbols {
     }
 
     /// The pixels a module of the codes below, and what they leave around.
+    #[cfg(feature = "engine-qr-grid")]
     pub(crate) const MODULE: usize = 5;
+    #[cfg(feature = "engine-qr-grid")]
     pub(crate) const PAPER: usize = 4 * MODULE;
 
     /// Codes side by side, 60 grey levels darker than their paper, in the
     /// shade but for a lamp to the right of each `lit` one, as high as its
     /// first corner patterns: its light says that the paper beside it is dark.
+    #[cfg(feature = "engine-qr-grid")]
     pub(crate) fn shaded(codes: &[(&[qrcode::Color], bool)]) -> LumaImage {
         inked(codes, 30)
     }
 
     /// [`shaded`], the ink of so many grey levels on paper of 90.
+    #[cfg(feature = "engine-qr-grid")]
     pub(crate) fn inked(codes: &[(&[qrcode::Color], bool)], ink: u8) -> LumaImage {
         let sides: Vec<usize> = codes.iter().map(|(code, _)| code.len().isqrt()).collect();
         let lamp = 60;
@@ -998,6 +1002,7 @@ pub(crate) mod test_symbols {
         )
     }
 
+    #[cfg(feature = "engine-qr-grid")]
     pub(crate) fn code_of(text: &[u8], version: i16) -> Vec<qrcode::Color> {
         let (version, level) = (qrcode::Version::Normal(version), qrcode::EcLevel::M);
         let code = qrcode::QrCode::with_version(text, version, level).unwrap();

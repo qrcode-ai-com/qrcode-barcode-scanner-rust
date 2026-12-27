@@ -307,7 +307,7 @@ pub(crate) struct Unread {
 
 impl Unread {
     /// These, for a walk's tests.
-    #[cfg(test)]
+    #[cfg(all(test, feature = "engine-qr-grid", feature = "engine-rxing"))]
     pub(crate) fn at(patterns: &[(i32, i32)], work: u64) -> Self {
         Self {
             patterns: patterns.to_vec(),
