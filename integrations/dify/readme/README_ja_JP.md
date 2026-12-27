@@ -47,6 +47,7 @@ Found 5 codes. qr_code: https://qrcode-ai.com; data_matrix: CRATE-07; aztec: PAI
 - コードが写っているのに見つからない：`profile` を `full` にするか、もっと近くで撮った鮮明な写真を使います。
 - `[QRS-001]`：ファイルが画像ではないか、壊れています。
 - `[QRS-002]`：画像の一辺が 4096 ピクセルを超えています。小さくしてください。
+- `Request URL is missing an 'http://' or 'https://' protocol`：セルフホストの Dify に、ファイル用のアドレスが設定されていません。[`FILES_URL`](https://docs.dify.ai/ja/self-host/deploy/configuration/environments#files_url) に Dify のアドレスを `http://` か `https://` から書いてください。プラグインが Docker の中からそのアドレスに接続できないときは、[`INTERNAL_FILES_URL`](https://docs.dify.ai/ja/self-host/deploy/configuration/environments#internal_files_url) も設定します（例：`http://api:5001`）。
 
 ## 制限とプライバシー
 
