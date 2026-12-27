@@ -160,7 +160,7 @@ BANNERS = {
 # English words are drawn in these four pictures: only the English page shows them. The others show the
 # sample pictures of their language in the same places.
 STEPS = Picture(
-    PROFILE + "how-python-light.gif?v=bb48f1698ce2", PROFILE + "how-python-dark.gif?v=60b4945fed7e",
+    PROFILE + "how-python-light.gif?v=1d6793cb6fc4", PROFILE + "how-python-dark.gif?v=f7e56ad9535b",
     alt="How the Python package works, in three steps: install the package, pass an image or a camera frame "
         "to the engine inside your process, and read the report")
 RETURNS = Picture(

@@ -14,7 +14,9 @@ import subprocess
 import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
-PICTURE = re.compile(r'(https://raw\.githubusercontent\.com/qrcode-ai-com/\.github/main/profile/assets/[\w./-]+)\?v=([0-9a-f]{12})')
+ASSETS = 'https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/'
+# A page writes the whole address. The Streamlit app writes PROFILE + "name.gif?v=…", with PROFILE for the folder.
+PICTURE = re.compile(r'(?:' + re.escape(ASSETS) + r'|\bPROFILE \+ ")([\w./-]+)\?v=([0-9a-f]{12})')
 
 
 def main():
@@ -27,11 +29,12 @@ def main():
     marks, old = {}, set()
     for name in files:
         text = (ROOT / name).read_text()
-        for address, mark in set(PICTURE.findall(text)):
-            if args.only not in address:
+        for picture, mark in set(PICTURE.findall(text)):
+            address = ASSETS + picture
+            if args.only not in picture:
                 continue
             if address not in marks:
-                local = args.folder and args.folder / address.rsplit('/', 1)[1]
+                local = args.folder and args.folder / picture
                 if local and local.is_file():
                     data = local.read_bytes()
                 else:
@@ -39,8 +42,8 @@ def main():
                         data = answer.read()
                 marks[address] = hashlib.sha256(data).hexdigest()[:12]
             if mark != marks[address]:
-                old.add(address.rsplit('/', 1)[1])
-                text = text.replace(f'{address}?v={mark}', f'{address}?v={marks[address]}')
+                old.add(picture)
+                text = text.replace(f'{picture}?v={mark}', f'{picture}?v={marks[address]}')
         if not args.check and text != (ROOT / name).read_text():
             (ROOT / name).write_text(text)
     print(f'{len(marks)} pictures read, {len(old)} with an old mark' + ''.join(f'\n  {name}' for name in sorted(old)))
