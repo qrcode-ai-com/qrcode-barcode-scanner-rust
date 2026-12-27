@@ -127,7 +127,8 @@ a large one needs `fast` or `full`.
   out of sight (at most 4,194,304 pixels in each of two images, in a scan
   that plans S4, 07-pipeline.md property 10), the counts of the look for a
   small or blurred QR Code (07-pipeline.md property 11), the confirmation
-  decode of a read the acceptance holds for confirmation (at most one per content and four per walk, which read
+  decode of a read the acceptance holds for
+  confirmation (at most one per content and four per walk, which read
   167,772,160 pixels between them, each its whole image at least, counted
   and not timed, 07-pipeline.md § Acceptance: the count ends the case that
   nothing else would end and is no promise of time), and the second lines

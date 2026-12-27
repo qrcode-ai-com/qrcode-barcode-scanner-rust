@@ -870,7 +870,7 @@ mod tests {
 
     use std::cell::Cell;
 
-    use super::super::qr_grid_engine::read_blurred;
+    use super::super::qr_grid_engine::{Decision, decide, read_blurred};
     use super::super::{FormatFilter, decode_filtered};
     use super::*;
 
@@ -1475,6 +1475,42 @@ mod tests {
     }
 
     // ---- the bounds ----
+
+    /// A code that holds no byte is not given: codewords that say nothing are
+    /// what a picture of something else comes nearest to.
+    #[test]
+    fn a_code_that_holds_nothing_is_not_given() {
+        let sure = |text: &[u8]| {
+            let mut verifies = false;
+            let luma = Page::holding(text, 2).flat(2.0, 0.6);
+            look(&luma, Ends::NEVER, |modules, _| {
+                verifies |= matches!(decide(modules), Decision::Read { margin: 0.., .. });
+                verifies
+            });
+            (verifies, texts(&luma).len())
+        };
+        assert_eq!(sure(b"."), (true, 1));
+        assert_eq!(sure(b""), (true, 0));
+    }
+
+    /// Three patterns where those of a code would be make no code without the
+    /// timing patterns between them, and nothing is tried on them.
+    #[test]
+    fn patterns_without_timing_patterns_are_no_code() {
+        let with = Page::patterns(2, 29);
+        let mut without = with.clone();
+        let is_pattern = |at: usize| at % 22 < 7;
+        for (at, dark) in without.dark.iter_mut().enumerate() {
+            *dark &= is_pattern(at / with.size) && is_pattern(at % with.size);
+        }
+        for (page, codes) in [(with, 4), (without, 0)] {
+            let luma = page.flat(2.0, 0.6);
+            let plane = Plane::of(&luma);
+            let marks = plane.marks(Ends::NEVER).unwrap();
+            assert_eq!((marks.len(), threes(&marks).len()), (4, 4));
+            assert_eq!(plane.guesses(&marks).len(), codes);
+        }
+    }
 
     /// The codes that three patterns make in each size of an image, and the
     /// questions a look asks on the rows and before each of them it tries.
