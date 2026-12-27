@@ -286,7 +286,8 @@ def test_the_pictures_prompt_and_ask_ai_links_match_the_readme():
         assert f'alt="{html.escape(item.alt, quote=False)}"' in readme, item.alt
         assert (item.url(False), item.url(True)) == (item.light, item.dark)
     start, end = "<!-- qrcode-ai-readme-actions:v2 -->", "<!-- /qrcode-ai-readme-actions:v2 -->"
-    block = readme[readme.index(start):readme.index(end)]
+    # The block opens with the film of the package. The assistants are under their own title.
+    block = readme[readme.index("### Ask AI", readme.index(start)):readme.index(end)]
     assert re.search(r"```text\n(.*?)\n```", block, re.S)[1] == EN["prompt"]
     badges = re.findall(r"\[!\[([^\]]+)\]\((https://[^)]+)\)\]\((https://[^)]+)\)", block)
     links = page.ask_ai_links(EN["prompt"])
