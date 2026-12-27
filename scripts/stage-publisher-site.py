@@ -123,6 +123,7 @@ PLAYER = "https://www.youtube-nocookie.com/embed/"
 FILM_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 FILMS, FILM_WORDS = "films", "film-words.json"  # the texts of each film, and the sentences of all their pages
 FILM_TEXTS = {"slug", "title", "description", "picture", "heading", "intro", "steps", "result", "privacy", "note", "lines"}
+FILM_ADDRESS = re.compile(r"(.+?)\s*[:：]\s*(https://\S+)")  # a line of a film's text that gives an address
 FILM_CARDS = 3  # the films a page shows beside its own subject; the list of a language shows them all
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ENGLISH = "en"
@@ -576,6 +577,25 @@ def said(config, lang, text):
     return re.sub(r"@[\w.-]+/[\w.-]*\w", r'<bdi dir="ltr">\g<0></bdi>', text) if config["languages"][lang].get("dir") == "rtl" else text
 
 
+def address_language(url, lang):
+    """The language of the page at URL: LANG when its address names it, as /fr-FR/ on our site or /pt-br/ in the
+    documentation, else the one that it names, and English when it names none."""
+    named = re.match(r"https://(?:qrcode-ai[.]com|qrcode-barcode-scanner[.]readthedocs[.]io)/([A-Za-z]{2}(?:-[A-Za-z]{2})?)/", url)
+    own = named[1] if named else ENGLISH
+    return lang if {"nb": "no"}.get(lang, lang).lower() in (own.lower(), own[:2].lower()) else own
+
+
+def film_result(config, lang, text):
+    """What a film page says after its steps. A last line that gives an address, `Guide: https://…`, as the text on
+    YouTube has them, becomes a link with the words of that line."""
+    lines = text.split("\n")
+    links = [found for line in lines if (found := FILM_ADDRESS.fullmatch(line))]
+    told = "\n".join(line for line in lines if not FILM_ADDRESS.fullmatch(line))
+    return "\n".join([f"<p>{said(config, lang, told)}</p>", *(["<ul>", *[
+        f'<li><a {attributes_of({"url": url, "lang": address_language(url, lang)}, lang)}>{said(config, lang, words)}</a></li>'
+        for words, url in (found.groups() for found in links)], "</ul>"] if links else [])])
+
+
 def film_page(config, page):
     """The body of a film page: the player, the steps, and the words of the film, each of which
     starts the player where they are said, with no script."""
@@ -602,7 +622,7 @@ def film_page(config, page):
         "</ol>", "</section>", "</div>",
         '<section class="film-steps" aria-labelledby="steps">', f'<h2 id="steps">{say(words["steps"])}</h2>', '<ol class="guide-steps">',
         f"<li>{first}</li>", *[f"<li>{say(step)}</li>" for step in text["steps"][1:]], "</ol>",
-        f'<div>\n<p>{say(text["result"])}</p>', f'<p>{say(text["privacy"])}</p>',
+        f'<div>\n{film_result(config, lang, text["result"])}', f'<p>{say(text["privacy"])}</p>',
         f'<p><a class="guide-action" {next(iter(stores.values()))}>{say(words["install"])}</a></p>\n</div>', "</section>",
         *(['<section class="film-more" aria-labelledby="more">', f'<h2 id="more">{say(words["others"])}</h2>', more,
            f'<p class="films-all"><a {address}>{every}</a></p>', "</section>"] if more else []),
@@ -1655,6 +1675,12 @@ def self_test(archive):
                     link = f"<a {attributes_of(store_of(entry, language_of(page)), language_of(page))}>{said(config, language_of(page), word)}</a>"
                     if link not in files[page["path"]].decode():
                         failures.append(f"the first step of {page['url']} does not open the store of {word}")
+                shown, given = files[page["path"]].decode(), config["films"][page["film"]]["texts"][language_of(page)]["result"]
+                if re.search(r">[^<]*https://", shown[shown.index("<main"):shown.index("</main>")]):
+                    failures.append(f"{page['url']} shows an address that is no link")
+                for url in re.findall(r"https://\S+", given):
+                    if f'<li><a href="{html.escape(url)}"' not in shown:
+                        failures.append(f"{page['url']} has no link to {url}")
             film = next(iter(config["films"]))
             texts = json.loads(source[f"{FILMS}/{film}.json"])
 

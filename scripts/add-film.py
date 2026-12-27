@@ -8,7 +8,9 @@ FOLDER holds the texts that the film has on YouTube, and one file for its pages:
 
   film.json        `times`: the start and the end of each line, in seconds
   texts/fr.json    one file for each language: its `title`, `intro`, `steps`, `result`, `privacy`, `note`,
-                   and its `cues`, one for each of the `times`
+                   and its `cues`, one for each of the `times`; a last line of `result` that gives an
+                   address, `Guide: https://…`, is a link on the page, and site.json holds that address in
+                   `links_read_outside_the_engine`, once opened, if no other file of the repository does
   thumbnail.jpg    its thumbnail, 1280x720
   page.json        `id` on YouTube, `published` (UTC), `seconds`, its length rounded;
                    `about`: the word that every description holds, such as WordPress;
