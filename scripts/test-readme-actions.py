@@ -253,14 +253,18 @@ class ReadmeActions(unittest.TestCase):
                               else f'[![{words}]({source})]({film})', block)
 
     def test_a_page_without_a_block_holds_its_film_once(self):
-        """The Wasmer page has no "Ask AI" block and no comment: its film ends the section of its first example."""
+        """The Wasmer page has no "Ask AI" block and no comment: its film ends the section of its first example. In the
+        skill, the film comes after everything an agent has to do."""
         for path in builder.PLAIN_PAGES:
             text = (ROOT / path).read_text()
             self.assertNotIn('<!--', text)
             self.assertEqual(text.count('[watch it on YouTube]('), 1)
             self.assertEqual(readme_films.with_film(text, path), text)
-            old = text.replace('watch?v=', 'watch?v=old').replace('It lasts', 'It lasted')
+            old = text.replace('watch?v=', 'watch?v=old').replace(' a shelf: [', ' shelves: [').replace('It lasts', 'It lasted')
+            self.assertNotEqual(old, text)
             self.assertEqual(readme_films.with_film(old, path), text, 'an old film goes when the new one comes')
+        skill = (ROOT / builder.PLAIN_PAGES[1]).read_text()
+        self.assertGreater(skill.index('https://www.youtube.com/'), skill.index('## Pages for the user'))
 
     def test_a_package_page_has_a_film_or_waits_for_one(self):
         """A film can exist for months before someone sees that a page of a registry does not show it: such a page has

@@ -83,8 +83,11 @@ def strip_film(text):
 
 
 def with_film(text, path):
-    """TEXT, a page that has no "Ask AI" block, with its film at the end of the section of its first example."""
+    """TEXT, a page that has no "Ask AI" block, with its film at the end of the section of its first example. An
+    agent reads a SKILL.md whole, its steps first: there the film is the last thing, for the user."""
     text = strip_film(text)
+    if path.endswith('/SKILL.md'):
+        return f'{text.rstrip()}\n\n{film_of(path)}\n'
     rows = sections(text)
     first = next(at for at, (_, _, blocks) in enumerate(rows) if blocks)
     return text[:rows[first + 1][1]] + film_of(path) + '\n\n' + text[rows[first + 1][1]:]

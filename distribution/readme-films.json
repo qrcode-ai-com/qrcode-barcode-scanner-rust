@@ -75,9 +75,13 @@
       "integrations/mcp/README.md",
       "distribution/glama/README.md",
       "integrations/openclaw/README.md",
-      "integrations/pi/README.md"
+      "integrations/pi/README.md",
+      "skills/qrcode-barcode-scanner/SKILL.md"
     ],
     "sentence": "In this film an AI agent renames six photos by their barcode, checks a poster before it is printed and counts the stock of a shelf, in 36 seconds",
+    "sentences": {
+      "skills/qrcode-barcode-scanner/SKILL.md": "This film of 36 seconds shows the user an agent that renames six pictures by their barcode, checks a poster before printing and counts the stock of a shelf"
+    },
     "poster": "Film: a blue parcel with a barcode on its label, and the words Your agent can read this"
   },
   "web": {

@@ -42,8 +42,9 @@ LISTINGS = ('distribution/artifacthub/LISTING.md',)
 # The page JSR shows is distribution/jsr/PAGE.md, staged as README.md. JSR keeps the folded prompt and
 # drops <picture>, so its pictures and its badges are Markdown images.
 FOLDED_LISTINGS = ('distribution/jsr/PAGE.md',)
-# The page of the Wasmer registry has no assistants: it gets its film alone, and holds no comment.
-PLAIN_PAGES = ('distribution/wasmer/PAGE.md',)
+# The page of the Wasmer registry and the skill, whose SKILL.md is its page on ClawHub, have no assistants: they
+# get their film alone, and hold no comment.
+PLAIN_PAGES = ('distribution/wasmer/PAGE.md', 'skills/qrcode-barcode-scanner/SKILL.md')
 # READMEs a reviewed directory shows as the text of a listing. Anthropic's directory allows no
 # advertising in a plugin and holds a README whose pictures are HTML; Antigravity's marketplace
 # shows its README before an install, beside its own buttons. These pages get no badges, no
