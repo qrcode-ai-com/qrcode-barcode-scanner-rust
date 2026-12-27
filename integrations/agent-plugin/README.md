@@ -78,6 +78,10 @@ values from one scan:
 </p>
 <!-- qrcode-ai-readme-actions:v2 -->
 
+This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds: [watch it on YouTube](https://www.youtube.com/watch?v=xjEwnzV0dQE), with captions in 40 languages.
+
+[![Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/films/qrscan.jpg?v=e34ad55f0ae9)](https://www.youtube.com/watch?v=xjEwnzV0dQE)
+
 **The scanner in your language:** [Français](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.fr.md) · [Deutsch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.de.md) · [Español](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.es.md) · [Português (Brasil)](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.pt-BR.md) · [Italiano](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.it.md) · [Bahasa Indonesia](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.id.md) · [日本語](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ja.md) · [한국어](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ko.md) · [简体中文](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.zh-CN.md) · [Русский](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ru.md) · [العربية](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/readme/README.ar.md) · [27 more](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#readme)
 
 ### Ask AI
@@ -234,6 +238,13 @@ An older Claude Code does not know `--marketplace`. Use two commands there:
 ```sh
 claude plugin marketplace add qrcode-ai-com/qrcode-barcode-scanner-plugin
 claude plugin install qrcode-barcode-scanner@qrcode-ai-com
+```
+
+In a terminal session of Claude Code 2.1.337 or later, you can type the address of the
+repository instead. It installs the plugin for all your projects:
+
+```text
+/plugin install qrcode-ai-com/qrcode-barcode-scanner-plugin
 ```
 
 Claude Code shares the open project with the server, so `scan_file` works
@@ -723,6 +734,11 @@ mkdir -p ~/.agents/skills
 cp -R qrcode-barcode-scanner-plugin/skills/qrcode-barcode-scanner ~/.agents/skills/
 ```
 
+Zed can also import the skill file alone. Copy the address of
+[SKILL.md](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin/blob/main/skills/qrcode-barcode-scanner/SKILL.md),
+then run `agent: create skill from url` in the command palette. The helper script
+stays behind, so keep the server above for the scans.
+
 Step by step:
 [QR codes in Zed](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/zed),
 [barcodes in Zed](https://qrcode-ai.com/en-US/barcode-scanner/integrations/zed).
@@ -780,7 +796,7 @@ The commands above take the current release. To stay on one, add its tag from th
 | Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.10` in the marketplace command, in quotes |
 | Codex | `--ref v0.3.10` after the marketplace name |
 | Gemini CLI | `--ref v0.3.10` after the address |
-| Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.1` |
+| Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.3` |
 | OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.10` |
 | A Git clone | `git clone --branch v0.3.10 …` |
 

@@ -126,7 +126,8 @@ def outputs():
         block = action_block(prompt_of(path, text), mcp_links(config) if config else (),
                              file_access(config['args'][2].rsplit('@', 1)[1]) if config else '', markdown_only=path in MARKDOWN_ONLY | TEXT_LINKS,
                              text_links=path in TEXT_LINKS | GALLERY_IMAGES, floated=path in BLOCK_IMAGES,
-                             line_breaks=path in GALLERY_IMAGES, languages=languages_of(path), film=film_of(path))
+                             line_breaks=path in GALLERY_IMAGES, languages=languages_of(path),
+                             film=film_of(path, poster=path not in TEXT_LINKS))
         result[path] = insert_actions(text, block)
     for path in LISTINGS:
         text = (ROOT / path).read_text()

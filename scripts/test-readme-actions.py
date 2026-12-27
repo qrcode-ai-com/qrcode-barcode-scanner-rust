@@ -238,6 +238,9 @@ class ReadmeActions(unittest.TestCase):
                 text = (ROOT / path).read_text()
                 block = text[text.index(START):text.index(END)]
                 self.assertIn(f'{sentence}: [watch it on YouTube]({film}), with captions in 40 languages.', block)
+                if path in builder.TEXT_LINKS:  # its page drops the link around a picture
+                    self.assertNotIn(readme_films.POSTERS, block)
+                    continue
                 mark = hashlib.sha256(poster).hexdigest()[:12]
                 self.assertIn(f'[![{words}]({readme_films.RAW}{readme_films.POSTERS}{name}?v={mark})]({film})', block)
 

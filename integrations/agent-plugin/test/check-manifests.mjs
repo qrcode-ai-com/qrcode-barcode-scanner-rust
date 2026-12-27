@@ -417,6 +417,13 @@ await check('Pi extension', async () => {
   expect(extra.length === 0, `undocumented keys ${extra.join(', ')}`);
 });
 
+await check('the README pins the current Pi package', async () => {
+  const pi = JSON.parse(await readFile(join(ENGINE, 'integrations/pi/package.json'), 'utf8'));
+  const pin = `${pi.name}@${pi.version}`;
+  expect((await read('README.md')).includes(`pi install npm:${pin}`), `README.md does not pin ${pin}`);
+  return pin;
+});
+
 // The README: every link stays inside the stage or is absolute.
 await check('README links work in the plugin repository', async () => {
   const readme = await read('README.md');
