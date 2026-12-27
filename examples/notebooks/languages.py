@@ -13,7 +13,8 @@ holds them: a `words` block, then one part for each text cell, named by the cell
 braces is an address or a part this script writes; the nine QR Code AI addresses come from
 examples/web-vite/texts/<language>.json, so each page leads to the site in its own language. {film} is
 the film of the English notebook (distribution/readme-films.json) and {poster} its picture, with the
-words of the publisher site for it (distribution/publisher/films).
+words of the publisher site for it (distribution/publisher/films). --check also reads README.md, which opens
+each language on Google Colab and on Binder.
 
 JUPYTER_EXECUTE is the `jupyter-execute` of an environment with nbclient, ipykernel and the hashed
 requirements of binder/requirements.txt. Stdlib only.
@@ -38,6 +39,8 @@ _SPEC.loader.exec_module(demo)
 REPOSITORY = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 RAW = "https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust"
 COLAB = "https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/"
+# Binder builds the tag its address names once: with main, each change would prepare the session again.
+BINDER = "https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/{tag}?urlpath=doc/tree/examples/notebooks/"
 GUIDE = "https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/languages/"
 DOCS = "https://qrcode-barcode-scanner.readthedocs.io/"
 # The commit whose pictures the cells download. Each cell checks the bytes it gets.
@@ -122,10 +125,10 @@ def parts_of(language, version):
     }
 
 
-def language_line(language, others=None):
+def language_line(language, others=None, host=COLAB):
     """One link to the notebook in each other language."""
     others = others or {"en": "English", **LANGUAGES}
-    return " · ".join(f"[{name}]({COLAB}{'scan-images.ipynb' if code == 'en' else file_of(code)})"
+    return " · ".join(f"[{name}]({host}{'scan-images.ipynb' if code == 'en' else file_of(code)})"
                       for code, name in others.items() if code != language)
 
 
@@ -215,6 +218,17 @@ def problems_of(language, built):
     return [f"{language}: {problem}" for problem in problems]
 
 
+def problems_of_readme():
+    """README.md opens the notebook of each language on Google Colab and on Binder, at the tag of its Binder button."""
+    readme = (HERE / "README.md").read_text(encoding="utf-8")
+    button = re.search(re.escape(BINDER + "scan-images.ipynb").replace(re.escape("{tag}"), r"(demos-v[\w.-]+)") + r"\)", readme)
+    if not button:
+        return ["README.md: no Binder button opens scan-images.ipynb at a demos-v tag"]
+    hosts = {"Google Colab": COLAB, "Binder": BINDER.format(tag=button[1])}
+    return [f"README.md: the line of the languages on {name} is not: {language_line('en', host=host)}"
+            for name, host in hosts.items() if f"n {name}: {language_line('en', host=host)}." not in readme]
+
+
 def run(jupyter, language, built):
     """Run a notebook from top to bottom in a new folder and return it with the outputs it gave."""
     with tempfile.TemporaryDirectory() as folder:
@@ -243,6 +257,7 @@ def main():
     problems = []
     if language_line("en") not in demo.text(english["cells"][0]):
         problems.append(f"en: the first cell of scan-images.ipynb lacks its line of languages: {language_line('en')}")
+    problems += problems_of_readme()
     for language in LANGUAGES:
         built = build(language, english)
         if args.check:
@@ -254,7 +269,7 @@ def main():
     for problem in problems:
         print(f"FAILED · {problem}", file=sys.stderr)
     if args.check and not problems:
-        print(f"ok    the notebook in {len(LANGUAGES)} languages: its code, its words, its nine links and one stored run")
+        print(f"ok    the notebook in {len(LANGUAGES)} languages: its code, its words, its nine links, one stored run, and its Colab and Binder links in README.md")
     return 1 if problems else 0
 
 
