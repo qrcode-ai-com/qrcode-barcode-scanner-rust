@@ -78,7 +78,7 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - an EAN-13 and a UPC-A read with an edge of the picture at both ends, an
     EAN-8 and a UPC-E with an edge at one end and their light margin at the
     other. Of 319 barcodes on photographs, cut out at the bars by a program,
-    none read before and 198 read now. Cut at the left side alone, 228 read,
+    none read before and 198 read now. Cut at the left side alone, 229 read,
     where 12 did;
   - a barcode that the picture cuts, even by one bar, is not read in its
     place, and does not become the number of another product: the light is
