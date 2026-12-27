@@ -578,7 +578,7 @@
   "pt-PT": {
     "slug": "verificar-qr-codes-codigos-de-barras-github-actions",
     "title": "Verificar os seus QR Codes com GitHub Actions",
-    "description": "Esta GitHub Action gratuita lê os QR Codes e códigos de barras das suas imagens a cada push, e interrompe o job quando um está errado. Com legendas.",
+    "description": "Com esta GitHub Action gratuita, os QR Codes e códigos de barras das suas imagens são lidos a cada push, e o job para se um estiver errado. Com legendas.",
     "picture": "Uma folha de ementas azuis idênticas com um limão e um QR Code: um visto verde em cada uma e uma grande cruz vermelha numa delas.",
     "heading": "Verificar QR Codes e códigos de barras em imagens com GitHub Actions (grátis, open source)",
     "intro": "Um código com defeito numa ementa, numa etiqueta ou num cartaz fica barato de corrigir antes da impressão. Esta GitHub Action gratuita lê os QR Codes e os códigos de barras das imagens do seu repositório a cada push, e interrompe o job quando um deles está errado.",
