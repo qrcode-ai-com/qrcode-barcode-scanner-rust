@@ -27,7 +27,7 @@ Warehouses, online shops and print teams that pack by hand and want to catch a w
 
 ### What it does
 
-The packer opens a form, types the order number and photographs the labels in the parcel. The workflow reads the QR codes and barcodes, compares them with the order and answers on the same page.
+The packer opens a form, types the order number and photographs the labels in the parcel. The workflow reads every QR code and barcode, compares them with the order and answers on the same page.
 
 - **Right.** The packer closes the parcel.
 - **Missing label, wrong number of labels, or wrong code.** The page names the item. When another order has the wrong code, it says what the item is. The team gets one email with the photos and the exact difference.

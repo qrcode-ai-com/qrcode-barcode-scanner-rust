@@ -34,7 +34,7 @@
     },
     {
       "parameters": {
-        "content": "## Scan each image\nDecodes the QR codes and barcodes locally. A corrupt file takes the error output, so the run goes on.",
+        "content": "## Scan each image\nDecodes every QR code and barcode locally. A corrupt file takes the error output, so the run goes on.",
         "height": 360,
         "width": 300,
         "color": 7
