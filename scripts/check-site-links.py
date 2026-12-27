@@ -192,8 +192,9 @@ NOT_PAGES = {
 # The texts of the QR codes in docs/assets/scenes, and the files that give one as an expected result.
 SAMPLES = {SITE, f"{SITE}/qr-code-scanner", f"{SITE}/barcode-scanner", f"{SITE}/qr-code-generator"}
 SHOW_SAMPLES = (
-    "distribution/artifacthub/LISTING.md", "distribution/digitalocean/LISTING.md", "distribution/railway/LISTING.md",
-    "distribution/rpm/LISTING.md", "distribution/snap/snapcraft.yaml", "examples/streamlit/LISTING.md",
+    "distribution/artifacthub/LISTING.md", "distribution/digitalocean/LISTING.md", "distribution/obs/LISTING.md",
+    "distribution/railway/LISTING.md", "distribution/rpm/LISTING.md", "distribution/snap/snapcraft.yaml",
+    "examples/streamlit/LISTING.md",
     "integrations/adobe-express/LISTING.md",
     "integrations/dify/template/LISTING.md",
     "integrations/joomla/LISTING.md",
