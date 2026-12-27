@@ -111,6 +111,8 @@ Artifact Hub processes an immutable tag once and keeps the page it read then, so
 
 From 0.12.0 on, once `oci-publish.yml` has published a version tag, `0.12.0`, `0.12.1`, `0.12.2`, `0.12.3`, `0.13.0`, `0.14.0`, `0.14.1`, `0.14.2` then `0.15.0`, and the **public-pull** dispatch on its `oci-v` tag has passed, the owner adds that version tag to the repository in the Artifact Hub control panel. Nothing is pushed by hand.
 
+The recipe of the next image adds two annotations to its index, which Artifact Hub [reads](https://artifacthub.io/docs/topics/repositories/container-images/): `io.artifacthub.package.alternative-locations`, with the two mirrors of the tag as one comma-separated value (`public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:VERSION,registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:VERSION`), so that its page names the other places of the image, and `io.artifacthub.package.contains-security-updates`, with `true` when the version repairs a vulnerability. `LISTING_KEYS` in its `publish.py` names both.
+
 For 0.11.0, publication is the owner's step. It needs an account that can write to `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner`, the `oras` client and the Artifact Hub account that added the repository. A new page goes under the next listing tag, here `0.11.0-r2`:
 
 1. Merge the page, then note the full 40-character commit of `main` that holds this LISTING.md.

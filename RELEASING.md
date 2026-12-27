@@ -1977,6 +1977,19 @@ git push origin automation-vX.Y.Z
 Approve the publishing job when the jobs before it are green, then keep the
 three publication receipts of the run.
 
+**Node-RED, after each release.** The palette of every Node-RED editor installs the
+version of the [flow library](https://flows.nodered.org), and the library
+[no longer takes a new version of npm by itself](https://nodered.org/docs/creating-nodes/packaging#adding-to-flowsnoderedorg).
+Sign in with GitHub on the
+[page of the node](https://flows.nodered.org/node/@qrcode-ai-com/node-red-qrcode-barcode-scanner)
+and choose **Actions › request refresh**. Then read the list the editors use until it
+names the new version:
+
+```bash
+curl -fsS https://catalogue.nodered.org/catalogue.json |
+  python3 -c "import json, sys; print([m['version'] for m in json.load(sys.stdin)['modules'] if m['id'] == '@qrcode-ai-com/node-red-qrcode-barcode-scanner'])"
+```
+
 ### The Pi package on npm
 
 `@qrcode-ai-com/pi-qrcode-barcode-scanner` puts the MCP server and the agent skill in

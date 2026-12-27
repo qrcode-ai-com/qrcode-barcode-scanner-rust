@@ -11,7 +11,7 @@ The project `https://sourceforge.net/projects/qrcode-barcode-scanner/` answered 
 | Homepage | `https://qrcode-ai.com/en-US/qr-code-scanner` |
 | Short summary | `Read QR codes and barcodes in images from the command line` |
 | Full description | the text below |
-| Licence | MIT License and Apache License V2.0: choose both |
+| Licence | MIT License, Apache License V2.0 and ISC License (ISCL): choose the three |
 | Operating system | Windows, Mac, Linux |
 | Programming language | Rust, Python, JavaScript |
 | Topic | Bar Code Scanners, or the nearest entry of the list |
@@ -65,7 +65,7 @@ The folder of each release shows its own `README.md`, written from [FILES.md](FI
 5. From a checkout of `main`, stage the files and send them:
 
    ```sh
-   version=0.14.2
+   version=0.15.0
    python3 scripts/mirror-release.py files --version $version --out /tmp/qrscan-$version
    rsync -av -e ssh /tmp/qrscan-$version/ <sourceforge user>@frs.sourceforge.net:/home/frs/project/qrcode-barcode-scanner/v$version/
    ```
@@ -78,7 +78,7 @@ Repeat steps 5 and 6 for each release, with its version.
 ## Check that it is public
 
 ```sh
-version=0.14.2
+version=0.15.0
 python3 scripts/mirror-release.py files --version $version --check https://downloads.sourceforge.net/project/qrcode-barcode-scanner/v$version
 ```
 

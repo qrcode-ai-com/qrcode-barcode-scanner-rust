@@ -92,7 +92,7 @@ For this picture the `detections` list is empty and the command ends with 1. Tha
 
 ## In a script
 
-`qrscan` ends with 0 when it found a code, 1 when it found none and 2 when it could not read the image. `qrscan --help` lists every option.
+Without `--plain`, `qrscan` prints the whole report as JSON, with the position of each code. It ends with 0 when it found a code, 1 when it found none and 2 when it could not read the image. `qrscan --help` lists every option.
 
 ## Remove
 
