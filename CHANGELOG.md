@@ -252,6 +252,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `package.json` always did. The built files of 0.1.7 asked for 4.6.6, the JupyterLab
   that the builder knows: the browser console of an older one said "Unsatisfied
   version", and the scan worked all the same.
+- **The edit panel of the Node-RED node has a clean title.** It read `Edit qr
+  &amp; barcode scan node`, because the editor escapes an `&` twice. The node is now
+  named "qr and barcode scan" in English and "QR- und Barcode-Scan" in German.
 - **The PHP README says what a scan started by cron needs**: the full path of `qrscan`,
   and that of `php` in the official Docker image. The `PATH` of cron often leaves
   `/usr/local/bin` out.

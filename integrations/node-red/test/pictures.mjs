@@ -37,7 +37,7 @@ writeFileSync(join(user, 'flows.json'), JSON.stringify([
   { id: id(1), type: 'tab', label: 'Bottling line', disabled: false, info: '' },
   node(2, 'inject', 'new photo', 85, 60, [[id(3)]], { props: [], repeat: '', once: false, topic: '' }),
   node(3, 'http request', 'get photo', 225, 60, [[id(4), id(5)]], { method: 'GET', ret: 'bin', paytoqs: 'ignore', url: PHOTO, headers: [] }),
-  node(4, 'qrcode-barcode-scanner', '', 440, 60, [[id(6)]], { property: 'payload', profile: 'full', budgetMs: '' }),
+  node(4, 'qrcode-barcode-scanner', '', 430, 60, [[id(6)]], { property: 'payload', profile: 'full', budgetMs: '' }),
   node(5, 'image', 'preview', 120, 150, [], { width: '700', data: 'payload', dataType: 'msg', active: true, pass: false, outputs: 0 }),
   node(6, 'switch', 'found?', 600, 60, [[id(7)], [id(8)]], { property: 'texts.length', propertyType: 'msg', rules: [{ t: 'gt', v: '0', vt: 'num' }, { t: 'else' }], checkall: 'false', outputs: 2 }),
   node(7, 'debug', 'decoded codes', 755, 40, [], { ...debug, complete: 'codes' }),

@@ -1,6 +1,6 @@
 {
   "qrcode-barcode-scanner": {
-    "palette": "qr & barcode scan",
+    "palette": "qr and barcode scan",
     "label": {
       "image": "Image",
       "profile": "Profile",

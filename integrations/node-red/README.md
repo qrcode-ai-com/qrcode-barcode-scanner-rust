@@ -14,8 +14,8 @@ Read the QR codes and barcodes in an image from a Node-RED flow. The node takes 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-dark.png?v=4b265aca059e">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-light.png?v=2a9e1b17128b" alt="Barcode scanner node in the Node-RED editor: a flow downloads the sample picture of a red drink can, the qr &amp; barcode scan node reports 1 code, and the debug sidebar shows the EAN-13 barcode text 2400482700159 and its GTIN" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-dark.png?v=df099ba73760">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/node-red/images/flow-light.png?v=2e35790e691b" alt="Barcode scanner node in the Node-RED editor: a flow downloads the sample picture of a red drink can, the qr and barcode scan node reports 1 code, and the debug sidebar shows the EAN-13 barcode text 2400482700159 and its GTIN" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
@@ -28,7 +28,7 @@ In the Node-RED editor, open **Manage palette › Install**, search for `qrcode-
 npm install @qrcode-ai-com/node-red-qrcode-barcode-scanner
 ```
 
-The node appears in the **parser** group of the palette as **qr & barcode scan**. It works with Node-RED 4 and 5, on Node.js 22.9 or later.
+The node appears in the **parser** group of the palette as **qr and barcode scan**. It works with Node-RED 4 and 5, on Node.js 22.9 or later.
 
 ## Try it with a known result
 

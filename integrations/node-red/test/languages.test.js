@@ -54,6 +54,8 @@ function problems(language, catalog, help) {
     if (profile && !texts[key]?.startsWith(profile)) found.push(`${key} does not name ${profile}`);
   }
   for (const key of Object.keys(texts)) if (!Object.hasOwn(english, key)) found.push(`${key} is not a text of the form`);
+  // The editor escapes the name of a node twice in the title of its edit panel: "Edit qr &amp; ...".
+  if (/[&<>]/.test(texts['qrcode-barcode-scanner.palette'])) found.push('palette holds a sign that the editor escapes twice');
   const source = helpOf(SOURCE);
   if (JSON.stringify(structure(help)) !== JSON.stringify(structure(source))) found.push('the help has another structure');
   if (JSON.stringify(codes(help)) !== JSON.stringify(codes(source))) found.push('the help lost a code');
@@ -95,10 +97,11 @@ test('the form names its texts by key, and each key has a text', () => {
 });
 
 test('every text is translated, and the help keeps its codes', () => {
+  assert.deepEqual(problems(SOURCE, catalogOf(SOURCE), helpOf(SOURCE)).filter((problem) => !problem.includes('still in English')), []);
   for (const language of Object.keys(SITE)) assert.deepEqual(problems(language, catalogOf(language), helpOf(language)), [], language);
 });
 
-test('the check sees a missing text, a text left in English and a lost code', () => {
+test('the check sees a missing text, a text left in English, a name that breaks the title and a lost code', () => {
   const [catalog, help] = [catalogOf('fr'), helpOf('fr')];
   const changed = (path, text) => {
     const copy = structuredClone(catalog);
@@ -108,6 +111,9 @@ test('the check sees a missing text, a text left in English and a lost code', ()
   assert.match(changed('profile', '')[0], /label\.profile has no text/);
   assert.match(changed('profile', 'Profile')[0], /label\.profile is still in English/);
   assert.match(changed('budget', 'Limite')[0], /lost its unit/);
+  const named = structuredClone(catalog);
+  named['qrcode-barcode-scanner'].palette = 'lecture qr & code-barres';
+  assert.deepEqual(problems('fr', named, help), ['palette holds a sign that the editor escapes twice']);
   assert.match(problems('fr', catalog, help.replace('<code>QRSCAN_TIMEOUT</code>', 'une erreur'))[0], /lost a code/);
   assert.match(problems('fr', catalog, help.replace('Entrées', 'Inputs'))[0], /still in English at "Inputs"/);
   assert.match(problems('fr', catalog, help.replace('4096', '2048'))[0], /lost 4096/);
