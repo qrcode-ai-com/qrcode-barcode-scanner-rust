@@ -50,11 +50,11 @@ const SETTLED: f64 = 0.01;
 /// none of their reads at 0.2.
 const FOREIGN: f64 = 0.3;
 
-/// The same for a read of any of the four symbologies made without a quiet
-/// zone: with no light at its ends, nothing but its bars says that a symbol
-/// lies there. On 72,000 drawn pictures of symbols cut anywhere, 41 numbers of
-/// no symbol were read with added light, and none under this limit; on 21,600
-/// of whole symbols cropped to their bars, it cost no read.
+/// The same for a read made without a quiet zone, and for an EAN-8 or a UPC-E
+/// that has none at one end: only its bars say that a symbol lies there. On
+/// 72,000 drawn pictures of symbols cut anywhere, 41 numbers of no symbol were
+/// read with added light, and none under this limit; on 21,600 of whole symbols
+/// cropped to their bars, it cost no read.
 const CROPPED: f64 = 0.1;
 
 /// The light and dark modules of the digits 0 to 9 left of the middle guard,
@@ -487,10 +487,10 @@ fn nearest(
 }
 
 /// The most of its variation that the row of a read of `symbology` may leave
-/// unexplained, `cropped` when it was read without a quiet zone
-/// ([`super::RawDetection::cropped`]); `None` when it is not asked.
-pub(crate) fn most_unexplained(symbology: Symbology, cropped: bool) -> Option<f64> {
-    if cropped {
+/// unexplained, `bare` when it lacks a quiet zone ([`CROPPED`]); `None` when it
+/// is not asked.
+pub(crate) fn most_unexplained(symbology: Symbology, bare: bool) -> Option<f64> {
+    if bare {
         return Some(CROPPED);
     }
     matches!(symbology, Symbology::Ean8 | Symbology::UpcE).then_some(FOREIGN)

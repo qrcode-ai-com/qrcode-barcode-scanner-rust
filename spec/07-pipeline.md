@@ -679,7 +679,7 @@ protects reads it agrees with.
    Blurred, compressed and noisy captures were not measured with these
    renders; the pages measured below hold them.
 
-   Five more things belong to the rule.
+   Six more things belong to the rule.
 
    **Small bars.** Under three pixels a module, a row often reads by the
    luck of where its pixels fall, and no row beside it does. When none of
@@ -737,6 +737,27 @@ protects reads it agrees with.
    variation unexplained: eight digits found in the middle of a longer
    symbol, or in the bars of a DataBar, which give the same ones on every
    row and at every size. The other number is not published.
+
+   **The bars beside a short symbol.** The readers ask for three modules
+   of light past a guard, and the spaces of a UPC-A are up to four wide:
+   eight of its digits can lie between two such spaces and have a right
+   check digit, with all of the light of an EAN-8. Where the UPC-A is
+   whole it is read, and holds them. Where the picture cuts it, only the
+   bars beside them tell. An EAN-8 or a UPC-E is refused when its row
+   shows other bars less than six modules past one of its ends and no
+   light six modules wide from there to the edge of the picture, or such
+   bars at one end and a quiet zone at neither. Bars that a quiet zone
+   parts from the edge refuse nothing when the other end has its own: a
+   line drawn beside a label is no part of its symbol. A quiet zone found
+   at one end alone must hold on the two rows three modules beside too,
+   for a row that runs off the ends of the bars of a UPC-A finds light
+   past the last bar it crosses; and then the read is refused when its
+   own modules leave more than 10 % of its row's variation unexplained,
+   for up to the first bars of its ninth digit a UPC-A has as many bars,
+   spaces and modules as an EAN-8. So is one with a quiet zone at neither
+   end. Known losses: an EAN-8 or a UPC-E printed that near to other bars
+   at both ends, or at one end when those bars reach the edge of the
+   picture without a light six modules wide.
 
    **A symbol cropped to its bars.** The readers of an EAN-13, a UPC-A, an
    EAN-8 and a UPC-E ask for light before the first bar and past the last,

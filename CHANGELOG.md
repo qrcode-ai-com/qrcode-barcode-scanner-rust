@@ -206,6 +206,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `QRSMCP_BUSY` is the answer only past that. A waiting call holds no decoded
   picture, does not use its `budgetMs`, and leaves the queue as soon as it is
   cancelled. `qrscan://limits` gives the new limit as `waiting`.
+- **The digits inside a UPC-A that the picture cuts are no longer read as an
+  EAN-8.** Eight digits in the middle of a UPC-A can have the right check digit
+  of an EAN-8, and its widest spaces were taken for light margins. An EAN-8 or a
+  UPC-E whose bars go on to the edge of the picture is now refused, and so is one
+  that has other bars nearer than a margin at one end and a margin at neither.
+  One that has no margin at one end needs clearer bars than before. An EAN-8 or a
+  UPC-E is no longer read where it is printed closer than six modules to other
+  bars on both sides, or on one side when no light margin parts those bars from
+  the edge of the picture.
 - **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
   two pixels a module too.** The ring was read half a pixel off, which is half
   a module at one pixel a module: its inner row took a part of its light from

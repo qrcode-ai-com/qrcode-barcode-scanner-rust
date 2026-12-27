@@ -147,7 +147,6 @@ pub(crate) const SECOND_LINE_TURN: f32 = 0.105;
 /// Pixels along per pixel across: the turn of the bars two lines are held to
 /// cross together, about twenty-seven degrees, more than a reader of rows
 /// follows.
-#[cfg(feature = "engine-rxing")]
 const MOST_TURN: f32 = 0.5;
 
 /// The turns the lines of a band are laid with before their mean is taken
@@ -256,7 +255,7 @@ pub(crate) fn keeps(
     }
     let said = match hit.second_lines {
         Some(said) => said,
-        None if its_row_says_another_number(img, hit) => SecondLines::Another,
+        None if its_row_refuses(img, hit) => SecondLines::Another,
         None => ask_the_second_lines(img, hit, cancelled, panics),
     };
     if cancelled() {
@@ -345,8 +344,8 @@ impl Asked {
     }
 
     /// Whether it reads the content of `hit`, and the way `hit` does: a row
-    /// that leaves the bars by their side is no word for one that finds a
-    /// quiet zone, nor the other way round.
+    /// read without a quiet zone is no word for one that finds one, nor the
+    /// other way round.
     fn of_the_content_of(&self, hit: &RawDetection) -> bool {
         self.symbology == hit.symbology && self.raw == hit.raw && self.cropped == hit.cropped
     }
@@ -438,7 +437,7 @@ impl<'i> Judge<'i> {
         if before.as_ref().is_some_and(|(_, rows)| *rows >= MOST_LIT) {
             return true;
         }
-        if !its_row_says_another_number(self.img, hit) {
+        if !its_row_refuses(self.img, hit) {
             return false;
         }
         if let Some((_, rows)) = before {
@@ -527,9 +526,162 @@ fn has_a_light_to_ask(symbology: Symbology) -> bool {
     )
 }
 
+/// Whether the row that read `hit` says that no such symbol lies there: its
+/// light gives another number or none, or its bars are a part of a longer one.
+fn its_row_refuses(img: &LumaImage, hit: &RawDetection) -> bool {
+    match ends_of(img, hit) {
+        Ends::AmongBars => true,
+        ends => its_row_says_another_number(img, hit, hit.cropped || ends == Ends::Bare),
+    }
+}
+
+/// The light, in modules, that ends a symbol of the UPC/EAN family: a module
+/// less than its narrowest quiet zone, for bars printed or photographed wide.
+/// Its spaces are four modules wide at most.
+const QUIET: f32 = 6.0;
+
+/// The most modules that bars turned by [`MOST_TURN`] slide along a row from
+/// the one [`SECOND_LINE_NEAR`] modules beside it.
+const SLIDE: f32 = MOST_TURN * SECOND_LINE_NEAR;
+
+/// What lies past an end of a symbol along its row.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Past {
+    /// Light as wide as a quiet zone ([`QUIET`]).
+    Quiet,
+    /// Less light than that, then the edge of the image.
+    Edge,
+    /// Other bars nearer than that, and light as wide further along.
+    Bars,
+    /// Other bars nearer than that, and none so wide up to the edge.
+    BarsToTheEdge,
+}
+
+impl Past {
+    /// What `pixels`, from the end of the symbol outward, show: `is_bar` for a
+    /// dark one, `module` pixels a module.
+    fn of(pixels: impl Iterator<Item = bool>, module: f32) -> Self {
+        let (mut light, mut bars) = (0.0f32, false);
+        // what is left of the symbol's own last bar comes first
+        for is_bar in pixels.skip_while(|is_bar| *is_bar) {
+            if is_bar {
+                (light, bars) = (0.0, true);
+                continue;
+            }
+            light += 1.0;
+            if light >= QUIET * module {
+                return if bars { Self::Bars } else { Self::Quiet };
+            }
+        }
+        if bars {
+            Self::BarsToTheEdge
+        } else {
+            Self::Edge
+        }
+    }
+}
+
+/// What the two ends of an EAN-8 or of a UPC-E say of it ([`ends_of`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Ends {
+    /// A quiet zone lies past each; so say all the others, which are not asked.
+    Quiet,
+    /// A quiet zone lies past one at most, and nothing shows a longer symbol:
+    /// its bars alone say that it lies there, as for a read made without a
+    /// quiet zone, and its light is asked as much ([`light::most_unexplained`]).
+    Bare,
+    /// They lie among the bars of a longer symbol.
+    AmongBars,
+}
+
+/// What `hit`, an EAN-8 or a UPC-E, has past its ends along its row: whether
+/// it was read out of the bars of a longer symbol.
+///
+/// The readers ask for three modules of light past a guard, and the spaces of
+/// a UPC-A are up to four wide: eight of its digits can lie between two such
+/// spaces and have a right check digit. The UPC-A is found first where it is
+/// whole. Where the edge of the picture cuts it, its other bars go on from the
+/// eight digits to that edge, or the digits have a quiet zone at neither end
+/// and bars at one. An end that comes near the edge, or near bars that a quiet
+/// zone parts from it, refuses nothing by itself.
+///
+/// When one end alone has a quiet zone, it must hold beside the row too: a row
+/// that runs off the ends of the bars finds one past the last bar it crosses,
+/// and the row [`SECOND_LINE_NEAR`] modules nearer to their middle crosses the
+/// next one, four modules of light away at most. A symbol turned by
+/// [`MOST_TURN`] slides its bars by [`SLIDE`] from one to the other.
+fn ends_of(img: &LumaImage, hit: &RawDetection) -> Ends {
+    if !matches!(hit.symbology, Symbology::Ean8 | Symbology::UpcE) {
+        return Ends::Quiet;
+    }
+    ScanLine::of(hit).map_or(Ends::Quiet, |line| {
+        let pixels = line.pixels(img);
+        // from the middle of a guard to the end of its last bar
+        let (start, end) = (
+            1.5,
+            if hit.symbology == Symbology::UpcE {
+                3.0
+            } else {
+                1.5
+            },
+        );
+        let (before, after) = if line.backward {
+            (end, start)
+        } else {
+            (start, end)
+        };
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "finite points of the image, cut to it"
+        )]
+        let at = |x: f32| (x.max(0.0) as usize).min(pixels.len());
+        let first = at(line.first - before * line.module);
+        let last = at(line.last + after * line.module).max(first);
+        // the dark and the light of the symbol, whatever a speck shows
+        let mut tones = pixels[first..last].to_vec();
+        tones.sort_unstable();
+        let tone = |tenth: usize| {
+            tones
+                .get(tones.len() * tenth / 10)
+                .map_or(0, |t| u32::from(*t))
+        };
+        let middle = tone(1) + tone(9);
+        let is_bar = |pixel: &u8| (2 * u32::from(*pixel) < middle) != line.inverted;
+        let past = [
+            Past::of(pixels[..first].iter().rev().map(is_bar), line.module),
+            Past::of(pixels[last..].iter().map(is_bar), line.module),
+        ];
+        let quiet = match past {
+            [Past::Quiet, Past::Quiet] => return Ends::Quiet,
+            [Past::BarsToTheEdge, _] | [_, Past::BarsToTheEdge] => return Ends::AmongBars,
+            [Past::Edge, Past::Edge] => return Ends::Bare,
+            [Past::Quiet, _] => {
+                let end = line.first - before * line.module;
+                at(end - QUIET * line.module)..at(end - SLIDE * line.module)
+            }
+            [_, Past::Quiet] => {
+                let end = line.last + after * line.module;
+                at(end + SLIDE * line.module)..at(end + QUIET * line.module)
+            }
+            _ => return Ends::AmongBars,
+        };
+        let runs_off = [-SECOND_LINE_NEAR, SECOND_LINE_NEAR]
+            .into_iter()
+            .filter_map(|modules| line.moved(img, modules))
+            .any(|beside| beside.pixels(img)[quiet.clone()].iter().any(is_bar));
+        if runs_off {
+            Ends::AmongBars
+        } else {
+            Ends::Bare
+        }
+    })
+}
+
 /// Whether the light of the row that read `hit`, an EAN-13, a UPC-A, an
-/// EAN-8 or a UPC-E, says another number than the one read, or none.
-fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
+/// EAN-8 or a UPC-E, says another number than the one read, or none; `bare`:
+/// it has no quiet zone, or a short one has none at one of its ends.
+fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection, bare: bool) -> bool {
     if !has_a_light_to_ask(hit.symbology) {
         return false;
     }
@@ -545,7 +697,7 @@ fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
             let length = pixels.len() as f32;
             (start, end) = (length - line.last, length - line.first);
         }
-        let most = light::most_unexplained(hit.symbology, hit.cropped);
+        let most = light::most_unexplained(hit.symbology, bare);
         light::says_another_number(hit.symbology, &hit.raw, &pixels, (start, end), most)
     })
 }
@@ -726,6 +878,19 @@ impl ScanLine {
                 .copied()
                 .collect()
         }
+    }
+
+    /// The line `modules` further across `img`, when the image holds it.
+    fn moved(&self, img: &LumaImage, modules: f32) -> Option<Self> {
+        let line = self.line + (modules * self.module).round();
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "a side of the engine-capped image"
+        )]
+        let across = if self.row { img.height() } else { img.width() } as f32;
+        (0.0..across)
+            .contains(&line)
+            .then_some(Self { line, ..*self })
     }
 
     /// The pixels of `img` a second line holds along this one, from
@@ -1050,6 +1215,292 @@ mod tests {
         let line = ScanLine::of(&hit).expect("a row");
         assert_eq!(second_lines(line, &plane, false).count(), 4);
         assert_eq!(second_lines(line, &plane, true).count(), 2);
+    }
+
+    /// What lies past the end of a symbol, one letter a pixel: `#` for a bar.
+    fn past(pixels: &str, module: f32) -> Past {
+        Past::of(pixels.bytes().map(|pixel| pixel == b'#'), module)
+    }
+
+    #[test]
+    fn what_lies_past_a_symbol_is_told_by_the_light_after_it() {
+        for (pixels, expected) in [
+            // six modules of light, whatever follows
+            ("............", Past::Quiet),
+            ("............##..", Past::Quiet),
+            // the last bar of the symbol is not one past it
+            ("##............", Past::Quiet),
+            ("...........", Past::Edge),
+            ("", Past::Edge),
+            ("##", Past::Edge),
+            ("...........##", Past::BarsToTheEdge),
+            ("....##....##.", Past::BarsToTheEdge),
+            // a bar starts the count again
+            ("......##......", Past::BarsToTheEdge),
+            ("....##............", Past::Bars),
+            ("...........##............##", Past::Bars),
+        ] {
+            assert_eq!(past(pixels, 2.0), expected, "{pixels}");
+        }
+        // the light is counted in modules
+        assert_eq!(past("......", 1.0), Past::Quiet);
+        assert_eq!(past("......", 1.5), Past::Edge);
+    }
+
+    /// Whether the ends of `hit` say that it is a part of a longer symbol.
+    fn is_a_part_of_a_longer_symbol(plane: &LumaImage, hit: &RawDetection) -> bool {
+        ends_of(plane, hit) == Ends::AmongBars
+    }
+
+    /// The EAN-8 `96385074`, 4 px a module, read between `before` and `after`,
+    /// one digit a module; `inverted`: light bars on a dark ground.
+    fn an_ean8_between(before: &str, after: &str, inverted: bool) -> (LumaImage, RawDetection) {
+        const EAN8_MODULES: &str =
+            "1010001011010111101111010110111010101001110111001010001001011100101";
+        let modules = [before, EAN8_MODULES, after].concat();
+        let row = modules.bytes().flat_map(|module| [module; 4]);
+        let row: Vec<u8> = row
+            .map(|m| if (m == b'1') == inverted { 220 } else { 40 })
+            .collect();
+        #[expect(clippy::cast_possible_truncation, reason = "a drawn row")]
+        let width = row.len() as u32;
+        let plane = LumaImage::new(row.repeat(60), width, 60);
+        // read where nothing else is, and moved here
+        let alone = [&"0".repeat(20), EAN8_MODULES, &"0".repeat(20)].concat();
+        let alone: Vec<u8> = alone
+            .bytes()
+            .flat_map(|module| [if module == b'1' { 40 } else { 220 }; 4])
+            .collect();
+        let alone = LumaImage::new(alone.repeat(60), 107 * 4, 60);
+        let mut hit = decode_filtered(&alone, FormatFilter::Only(Symbology::Ean8))
+            .detections
+            .remove(0);
+        assert_eq!(hit.raw, b"96385074");
+        #[expect(clippy::cast_precision_loss, reason = "a drawn row")]
+        let moved = (before.len() * 4) as f32 - 80.0;
+        for point in &mut hit.footprint.points {
+            point.x += moved;
+        }
+        hit.inverted = inverted;
+        (plane, hit)
+    }
+
+    #[test]
+    fn an_ean8_among_the_bars_of_a_longer_symbol_is_refused() {
+        let quiet = "0".repeat(7);
+        let edge = "0000";
+        let bars = "000011011";
+        let far = "0000110110000000";
+        let [stfel, raf] = [bars, far].map(|side| side.chars().rev().collect::<String>());
+        for (before, after, refused) in [
+            (&*quiet, &*quiet, false),
+            (&quiet, edge, false),
+            (edge, edge, false),
+            // bars from the symbol to the edge
+            (&quiet, bars, true),
+            (&stfel, &quiet, true),
+            // bars, then a quiet zone, and one on the other side or not
+            (&quiet, far, false),
+            (&raf, &quiet, false),
+            (edge, far, true),
+            (&raf, edge, true),
+            (&raf, far, true),
+        ] {
+            for inverted in [false, true] {
+                let (plane, mut hit) = an_ean8_between(before, after, inverted);
+                let case = format!("{before} and {after}, inverted {inverted}");
+                assert_eq!(
+                    is_a_part_of_a_longer_symbol(&plane, &hit),
+                    refused,
+                    "{case}"
+                );
+                // read from the end of the row to its start
+                hit.footprint.points.reverse();
+                assert_eq!(
+                    is_a_part_of_a_longer_symbol(&plane, &hit),
+                    refused,
+                    "{case}"
+                );
+                // asked of the two short symbols alone
+                hit.symbology = Symbology::Ean13;
+                assert!(!is_a_part_of_a_longer_symbol(&plane, &hit));
+            }
+        }
+    }
+
+    #[test]
+    fn a_quiet_zone_found_beside_the_bars_of_a_longer_symbol_is_none() {
+        // bars before the symbol, but not on its row, nor on the rows nearer
+        // to it than `from`: the row ran off their ends
+        let far = "0000110110000000";
+        for (before, from, refused) in [
+            // five modules from the symbol
+            ("1101100000", 11u8, true),
+            ("1101100000", 12, true),
+            ("1101100000", 13, false),
+            // two modules from it, one wide
+            ("0000000100", 12, true),
+            // its own first bar, one module further out as a turned symbol's
+            ("0000000001", 12, false),
+        ] {
+            for (inverted, backward, below) in [
+                (false, false, false),
+                (false, false, true),
+                (false, true, false),
+                (true, false, true),
+                (true, true, true),
+            ] {
+                let turn = |side: &str| side.chars().rev().collect::<String>();
+                let (plane, hit) = if backward {
+                    an_ean8_between(&turn(far), &turn(before), inverted)
+                } else {
+                    an_ean8_between(before, far, inverted)
+                };
+                let line = ScanLine::of(&hit).expect("a row").line;
+                let light = if inverted { 40 } else { 220 };
+                let width = plane.width();
+                let data = plane.data().iter().zip(0u32..).map(|(pixel, i)| {
+                    #[expect(clippy::cast_precision_loss, reason = "a row of a drawn plane")]
+                    let (x, y) = (i % width, (i / width) as f32);
+                    let away = if below { y - line } else { line - y };
+                    let there = if backward { x >= width - 40 } else { x < 40 };
+                    if there && away < f32::from(from) {
+                        light
+                    } else {
+                        *pixel
+                    }
+                });
+                let plane = LumaImage::new(data.collect(), width, plane.height());
+                assert_eq!(
+                    is_a_part_of_a_longer_symbol(&plane, &hit),
+                    refused,
+                    "{before} from {from}, {inverted} {backward} {below}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn the_quiet_zone_beside_a_row_starts_where_turned_bars_slide_and_ends_at_six_modules() {
+        // 8 px a module: bars or the edge of the picture near one end of the
+        // symbol, light at the other but for a column of dark pixels, `out`
+        // from it, on the rows far enough
+        const WIDE: usize = 2;
+        let light = "0000000000";
+        let cases = [(0, false), (11, false), (12, true), (47, true), (48, false)];
+        let sides = ["0000110110000000", "0000"].map(|side| [(side, false), (side, true)]);
+        for (side, at_the_end) in sides.into_iter().flatten() {
+            let turned: String = side.chars().rev().collect();
+            let (before, after) = if at_the_end {
+                (&*turned, light)
+            } else {
+                (light, side)
+            };
+            for (out, refused) in cases {
+                let (plane, mut hit) = an_ean8_between(before, after, false);
+                let data = plane.data().iter().flat_map(|pixel| [*pixel; WIDE]);
+                for point in &mut hit.footprint.points {
+                    point.x *= 2.0;
+                }
+                let line = ScanLine::of(&hit).expect("a row");
+                let (start, end) = (before.len() * 8, (before.len() + 67) * 8);
+                let x = if at_the_end {
+                    end + out
+                } else {
+                    start - 1 - out
+                };
+                let width = plane.width() as usize * WIDE;
+                let data = data.enumerate().map(|(i, pixel)| {
+                    #[expect(clippy::cast_precision_loss, reason = "a row of a drawn plane")]
+                    let away = ((i / width) as f32 - line.line).abs();
+                    if i % width == x && away > 23.0 {
+                        40
+                    } else {
+                        pixel
+                    }
+                });
+                let plane = LumaImage::new(data.collect(), 2 * plane.width(), plane.height());
+                assert_eq!(
+                    is_a_part_of_a_longer_symbol(&plane, &hit),
+                    refused,
+                    "{out} px out, at the end {at_the_end}, beside {side}"
+                );
+                // three modules further is further down the picture
+                let below = line.moved(&plane, 3.0).expect("a row of the plane");
+                assert!((below.line - line.line - 24.0).abs() < 0.1);
+            }
+        }
+    }
+
+    #[test]
+    fn a_short_symbol_with_a_quiet_zone_at_one_end_is_asked_more_of_its_light() {
+        // up to the first bars of its ninth digit, which look like a guard, the
+        // UPC-A `531072056164` has the 43 bars and spaces of an EAN-8 on as
+        // many modules: a reader takes its fifth digit for the middle guard, and
+        // reads `53101105`. Out of focus, a quarter of its light is unexplained
+        const UPCA: &str = "1010110001011110100110010001101011101100100110101011100101001110101";
+        for (after, ends, refused) in [
+            ("0000", Ends::Bare, true),
+            ("0000000", Ends::Quiet, false),
+            ("00001011", Ends::AmongBars, true),
+        ] {
+            let before = "0".repeat(11);
+            let (plane, mut hit) = an_ean8_between(&before, after, false);
+            hit.raw = b"53101105".to_vec();
+            let modules = [&before, UPCA, after].concat();
+            let mut row: Vec<u16> = modules
+                .bytes()
+                .flat_map(|module| [if module == b'1' { 40 } else { 220 }; 4])
+                .collect();
+            for _ in 0..3 {
+                let at = |x: usize| row[x.min(row.len() - 1)];
+                row = (0..row.len())
+                    .map(|x: usize| (at(x.saturating_sub(1)) + at(x) + at(x + 1)) / 3)
+                    .collect();
+            }
+            let row: Vec<u8> = row
+                .into_iter()
+                .map(|x| u8::try_from(x).expect("at most 220"))
+                .collect();
+            let plane = LumaImage::new(row.repeat(60), plane.width(), 60);
+            assert_eq!(ends_of(&plane, &hit), ends, "{after}");
+            assert_eq!(its_row_refuses(&plane, &hit), refused, "{after}");
+        }
+    }
+
+    #[test]
+    fn a_bar_beside_a_symbol_is_darker_than_the_middle_of_its_tones() {
+        // the symbol is drawn in 40 and 220
+        for (tone, refused) in [(129, true), (130, false)] {
+            let (plane, hit) = an_ean8_between("0000000", "00001111", false);
+            let end = plane.width() - 16;
+            let data = plane.data().iter().zip(0u32..);
+            let data = data.map(|(pixel, i)| {
+                if i % plane.width() < end {
+                    *pixel
+                } else {
+                    tone
+                }
+            });
+            let plane = LumaImage::new(data.collect(), plane.width(), plane.height());
+            assert_eq!(
+                is_a_part_of_a_longer_symbol(&plane, &hit),
+                refused,
+                "{tone}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_band_is_asked_for_the_symbology_of_the_read_alone() {
+        let plane = plane(100, 20..80, 0.0);
+        let mut hit = read(&plane);
+        let say = |hit: &RawDetection| super::super::rows_read(&plane, hit, false, &mut 0);
+        assert_eq!(say(&hit), SecondLines::Same);
+        hit.raw = b"4006381333948".to_vec();
+        assert_eq!(say(&hit), SecondLines::Another);
+        hit.symbology = Symbology::Ean8;
+        assert_eq!(say(&hit), SecondLines::Nothing);
     }
 
     #[test]

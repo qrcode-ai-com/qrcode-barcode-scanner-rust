@@ -385,3 +385,43 @@ fn a_symbol_cut_anywhere_gives_no_other_number() {
         }
     }
 }
+
+#[test]
+fn digits_inside_a_upca_printed_thin_are_not_an_ean8() {
+    // the second digit is a 0, the third to the tenth have the check digit of
+    // an EAN-8. Bars printed thin leave its spaces wide enough for the three
+    // modules of light a reader asks for, where the picture cuts two to ten
+    // modules of the UPC-A and leaves its other margin whole
+    const SCALE: usize = 5;
+    for (number, inside) in [
+        ("006312502362", "63125023"),
+        ("101766697869", "17666978"),
+        ("002893501862", "28935018"),
+    ] {
+        let digits: Vec<usize> = number.bytes().map(|d| usize::from(d - b'0')).collect();
+        assert!(number[2..].starts_with(inside));
+        assert_eq!(check_digit(&digits[2..9]), digits[9], "{number}");
+        assert_eq!(check_digit(&digits[..11]), digits[11], "{number}");
+        let modules = ean13(0, &digits[..6], &digits[6..]);
+        let bar = |at: usize| modules.as_bytes().get(at) == Some(&b'1');
+        // a bar ends two pixels before its last module does
+        let row: Vec<bool> = (0..modules.len() * SCALE)
+            .map(|x| bar(x / SCALE) && (bar(x / SCALE + 1) || x % SCALE < 3))
+            .collect();
+        let quiet = [false; QUIET * SCALE];
+        for cut in 2 * SCALE..=10 * SCALE {
+            for row in [
+                [&row[cut..], &quiet[..]].concat(),
+                [&quiet[..], &row[..row.len() - cut]].concat(),
+            ] {
+                let read = read_row(ScanProfile::Full, &row, 30 * SCALE, upright(SCALE));
+                assert_eq!(read, [], "{number} without {cut} px");
+            }
+        }
+        // whole, it is read
+        let row = [&quiet[..], &row, &quiet].concat();
+        let read = read_row(ScanProfile::Full, &row, 30 * SCALE, upright(SCALE));
+        let read: Vec<_> = read.iter().map(|r| (r.0, r.1.as_str())).collect();
+        assert_eq!(read, [(Symbology::UpcA, number)]);
+    }
+}
