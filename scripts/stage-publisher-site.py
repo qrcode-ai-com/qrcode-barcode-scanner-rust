@@ -124,6 +124,8 @@ FILM_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 FILMS, FILM_WORDS = "films", "film-words.json"  # the texts of each film, and the sentences of all their pages
 FILM_TEXTS = {"slug", "title", "description", "picture", "heading", "intro", "steps", "result", "privacy", "note", "lines"}
 FILM_ADDRESS = re.compile(r"(.+?)\s*[:：]\s*(https://\S+)")  # a line of a film's text that gives an address
+# The words of a name, of a command or of a line of code, one after the other, without what stands before them.
+LEFT_TO_RIGHT = re.compile(r"[.]?[^\W_][!-~]*(?: [!-~]+)*|[@#$/[<{-][!-~]*[A-Za-z][!-~]*(?: [!-~]+)*", re.ASCII)
 FILM_CARDS = 3  # the films a page shows beside its own subject; the list of a language shows them all
 TITLE_LENGTH, DESCRIPTION_LENGTH = range(50, 61), range(140, 161)
 ENGLISH = "en"
@@ -570,11 +572,25 @@ def store_of(entry, lang):
     return {"lang": lang, **entry, "url": entry.get("urls", {}).get(lang, entry["url"])}
 
 
-def said(config, lang, text):
-    """TEXT for a film page in LANG. In a page read from right to left, the name of a package keeps its own
-    direction: its first sign would stand after it."""
-    text = html.escape(text, quote=False)
-    return re.sub(r"@[\w.-]+/[\w.-]*\w", r'<bdi dir="ltr">\g<0></bdi>', text) if config["languages"][lang].get("dir") == "rtl" else text
+def said(config, lang, text, linked=()):
+    """TEXT for a film page in LANG. In a page read from right to left, a name or a line of code that starts or ends
+    with a sign keeps its own direction, as `@scope/name`, `C#` and `scan(photo);` do: the sign would stand on the
+    other side. So does a command with a word that becomes a link, one of LINKED: a link of these pages is read on
+    its own, and `npm install` would follow the name of the package."""
+    if config["languages"][lang].get("dir") != "rtl":
+        return html.escape(text, quote=False)
+    parts, end = [], 0
+    for run in LEFT_TO_RIGHT.finditer(text):
+        own, before = run[0], None
+        while own != before:  # what closes the sentence, or a bracket of the sentence, is not of the code
+            before, own = own, own.rstrip(" .,:?!")
+            if own.endswith("(") or own.endswith(";") and not re.search(r"[=({]", own) \
+                    or any(own.endswith(pair[1]) and own.count(pair[1]) > own.count(pair[0]) for pair in ("()", "[]")):
+                own = own[:-1]
+        if re.search("[A-Za-z]", own) and not (own[0].isalnum() and own[-1].isalnum()) or any(word in own != word for word in linked):
+            parts += [html.escape(text[end:run.start()], quote=False), f'<bdi dir="ltr">{html.escape(own, quote=False)}</bdi>']
+            end = run.start() + len(own)
+    return "".join([*parts, html.escape(text[end:], quote=False)])
 
 
 def address_language(url, lang):
@@ -605,9 +621,10 @@ def film_page(config, page):
     watch = f'<a href="https://www.youtube.com/watch?v={film["id"]}">\\1</a>'
     say = functools.partial(said, config, lang)
     stores = {word: attributes_of(store_of(entry, lang), lang) for word, entry in film["links"].items()}
-    first = html.escape(text["steps"][0], quote=False)
+    first = say(text["steps"][0], linked=stores)
     for word, store in stores.items():
-        first = first.replace(html.escape(word, quote=False), f"<a {store}>{say(word)}</a>", 1)
+        word = html.escape(word, quote=False)
+        first = first.replace(word, f"<a {store}>{word}</a>", 1)
     more = film_cards(config, lang, "h3", but=page["film"], most=FILM_CARDS)
     address, every = all_films(config, lang, words["all"])
     return "\n".join([
@@ -1673,15 +1690,26 @@ def self_test(archive):
                         failures.append(f"the list of films in {spoken} does not name {page['url']}")
             for page in films:
                 for word, entry in config["films"][page["film"]]["links"].items():
-                    link = f"<a {attributes_of(store_of(entry, language_of(page)), language_of(page))}>{said(config, language_of(page), word)}</a>"
+                    link = f"<a {attributes_of(store_of(entry, language_of(page)), language_of(page))}>{html.escape(word, quote=False)}</a>"
                     if link not in files[page["path"]].decode():
                         failures.append(f"the first step of {page['url']} does not open the store of {word}")
                 shown, given = files[page["path"]].decode(), config["films"][page["film"]]["texts"][language_of(page)]["result"]
                 if re.search(r">[^<]*https://", shown[shown.index("<main"):shown.index("</main>")]):
                     failures.append(f"{page['url']} shows an address that is no link")
+                if config["languages"][language_of(page)].get("dir") == "rtl":
+                    told = re.sub(r'<bdi dir="ltr">.*?</bdi>', "\n", shown[shown.index("<main"):shown.index("</main>")])
+                    if re.search(r"[\w-]:? <a\b|</a> [\w-]", told, re.ASCII):
+                        failures.append(f"{page['url']} shows the words of a command in the wrong order")
+                    if re.search(r"(?<![!-~])@[\w.-]+/|[)}?];", html.unescape(re.sub(r"<[^>]+>", "\n", told))):
+                        failures.append(f"{page['url']} shows the first or the last sign of a line of code on its other side")
                 for url in re.findall(r"https://\S+", given):
                     if f'<li><a href="{html.escape(url)}"' not in shown:
                         failures.append(f"{page['url']} has no link to {url}")
+            for sample in ("ثبّت ⟦@a-b/c⟧.", "ثبّتها: npm install @a-b/c (مجانية)", "اقرأ: ⟦let x = scan(photo)?;⟧", "بلغة ⟦C#⟧، (QR)",
+                           "הפעילו ⟦.NET 8⟧.", "ב־Rust 1.95; ב־Node.js", "צפו [ב־YouTube]."):
+                text, wanted = re.sub("[⟦⟧]", "", sample), sample.replace("⟦", '<bdi dir="ltr">').replace("⟧", "</bdi>")
+                if said(config, "ar", text) != wanted or said(config, "en", text) != text:
+                    failures.append(f"another text from right to left: {said(config, 'ar', text)}")
             film = next(iter(config["films"]))
             texts = json.loads(source[f"{FILMS}/{film}.json"])
 
