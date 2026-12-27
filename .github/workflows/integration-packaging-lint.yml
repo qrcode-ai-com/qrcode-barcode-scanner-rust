@@ -23,6 +23,7 @@ on:
       - "distribution/msys2/**"
       - "distribution/releases/pins.toml"
       - "scripts/check-packaging-recipes.py"
+      - "scripts/freeze-oci-release.py"
       - "scripts/sync-packaging-recipes.py"
       - "scripts/stage-glama-package.py"
       - ".github/workflows/integration-packaging-build.yml"
@@ -87,6 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           python distribution/artifacthub/compose-index.py --self-test
+          python scripts/freeze-oci-release.py --self-test
           python distribution/jsr/stage-jsr-package.py --self-test
           python scripts/stage-glama-package.py --self-test
           sh distribution/snap/test-launcher.sh

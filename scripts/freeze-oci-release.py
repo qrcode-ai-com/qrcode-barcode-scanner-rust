@@ -8,12 +8,16 @@ It uploads nothing: the `oci-vX.Y.Z` tag and its environment do (RELEASING.md).
 
     python3 scripts/freeze-oci-release.py --version X.Y.Z --previous A.B.C --run RUN
     python3 scripts/freeze-oci-release.py --version A.B.C --run RUN --compare
+    python3 scripts/freeze-oci-release.py --self-test
+
+Add `--security` when the version repairs a vulnerability: Artifact Hub then marks it as a security update.
 
 A tag never moves. When the run of a tag stops before it uploads anything, repair the record on
 `main` and freeze it with `--attempt 2`: its tag is `oci-vX.Y.Z-r2`, and the image keeps its version.
 """
 
 import argparse
+import ast
 import hashlib
 import json
 import re
@@ -40,6 +44,11 @@ LISTING_VALUES = {
         "qr-code,barcode,qr-code-reader,barcode-reader,qr-code-scanner,barcode-scanner,"
         "data-matrix,pdf417,aztec,ean-13,code-128,gs1,offline,cli,json",
 }
+# The page of the image names the other registries that serve it, each with the same tag.
+MIRRORS_KEY = "io.artifacthub.package.alternative-locations"
+MIRRORS = ("public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner",
+           "registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner")
+SECURITY_KEY = "io.artifacthub.package.contains-security-updates"
 VERSION = re.compile(r"\d+\.\d+\.\d+")
 
 
@@ -127,7 +136,15 @@ def tag_name(version, attempt=1):
     return f"oci-v{version}" + (f"-r{attempt}" if attempt > 1 else "")
 
 
-def build_record(version, run_id, template, listing_values, tag):
+def listing_values(version, inherited, security):
+    """The annotations of the index of VERSION, from those INHERITED from the version before. A version says for
+    itself whether it repairs a vulnerability: that word is never inherited."""
+    values = {key: value for key, value in inherited.items() if key != SECURITY_KEY}
+    values |= LISTING_VALUES | {MIRRORS_KEY: ",".join(f"{mirror}:{version}" for mirror in MIRRORS)}
+    return values | ({SECURITY_KEY: "true"} if security else {})
+
+
+def build_record(version, run_id, template, inherited, tag):
     commit = qualified_run(run_id)["head_sha"]
     name = "qrscan-oci" + version.replace(".", "")
     read = {a: read_artifact(run_id, name, a, commit, version) for a in ARCHITECTURES}
@@ -148,7 +165,7 @@ def build_record(version, run_id, template, listing_values, tag):
         "org.opencontainers.image.revision": engine,
         "org.opencontainers.image.version": version,
     }
-    listing = template["index_annotations"] | listing_values | annotations | {
+    listing = inherited | annotations | {
         "io.artifacthub.package.license": annotations["org.opencontainers.image.licenses"],
         "io.artifacthub.package.readme-url":
             f"https://raw.githubusercontent.com/{REPOSITORY}/{commit}/{LISTING}",
@@ -211,9 +228,10 @@ def publisher(text, record, digest, template, previous_digest):
                             quoted(record["annotations"][licenses]))], "the previous publisher")
     # The publisher accepts the listing keys it names, and no other.
     keywords = '    "io.artifacthub.package.keywords",\n'
-    added = sorted(set(record["index_annotations"]) - set(template["index_annotations"]))
-    return replaced(text, [(keywords, keywords + "".join(f'    "{key}",\n' for key in added))],
+    now, then = set(record["index_annotations"]), set(template["index_annotations"])
+    text = replaced(text, [(keywords, keywords + "".join(f'    "{key}",\n' for key in sorted(now - then)))],
                     "the previous publisher")
+    return replaced(text, [(f'    "{key}",\n', "") for key in sorted(then - now)], "the previous publisher")
 
 
 def retarget(path, record, template):
@@ -229,13 +247,38 @@ def dump(record):
     return json.dumps(record, indent=2, ensure_ascii=False) + "\n"
 
 
+def self_test():
+    """Follow the last frozen version by two invented ones, a security update then an ordinary one, without network."""
+    frozen = max(ROOT.glob("distribution/docker/v*/release-*.json"),
+                 key=lambda path: [int(part) for part in path.stem.removeprefix("release-").split(".")])
+    template, digest = json.loads(frozen.read_text()), sha256(frozen.read_bytes())
+    text = frozen.with_name("publish.py").read_text()
+    for security in (True, False):
+        version = next_patch(template["version"])
+        listing = listing_values(version, template["index_annotations"], security)
+        require(listing[MIRRORS_KEY] == f"public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:{version},"
+                f"registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:{version}", "a mirror has another tag")
+        require(listing.get(SECURITY_KEY) == ("true" if security else None), "a version inherits a security update")
+        record = template | {"version": version, "tag": tag_name(version), "index_annotations": listing}
+        text = publisher(text, record, sha256(dump(record).encode()), template, digest)
+        [keys] = [ast.literal_eval(node.value) for node in ast.parse(text).body
+                  if isinstance(node, ast.Assign) and node.targets[0].id == "LISTING_KEYS"]
+        require(keys == set(listing) - set(record["annotations"]), "the publisher would refuse its own record")
+        template, digest = record, sha256(dump(record).encode())
+    print("self-test: ok (a security update, then an ordinary version)")
+
+
 def main():
+    if sys.argv[1:] == ["--self-test"]:
+        return self_test()
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--version", required=True)
     parser.add_argument("--previous", help="the last frozen version, whose publisher is copied")
     parser.add_argument("--run", required=True, type=int, help="the distribution-checks run")
     parser.add_argument("--attempt", type=int, default=1,
                         help="2 or more when an earlier tag of this version uploaded nothing")
+    parser.add_argument("--security", action="store_true",
+                        help="this version repairs a vulnerability, and its page says so")
     parser.add_argument("--compare", action="store_true",
                         help="rebuild a frozen record and compare it, writing nothing")
     options = parser.parse_args()
@@ -245,7 +288,8 @@ def main():
     source = folder(base) / f"release-{base}.json"
     template = json.loads(source.read_text())
     record = build_record(options.version, options.run, template,
-                          {} if options.compare else LISTING_VALUES,
+                          template["index_annotations"] if options.compare
+                          else listing_values(options.version, template["index_annotations"], options.security),
                           template["tag"] if options.compare
                           else tag_name(options.version, options.attempt))
     if options.compare:
