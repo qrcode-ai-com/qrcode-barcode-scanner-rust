@@ -213,6 +213,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
+- **0.1.9**: what the node does and its engine are as in 0.1.8. The packages for n8n, Node-RED and Activepieces share one version number, and this one corrects the Node-RED node.
 - **0.1.8**: scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are reported. A PDF, a HEIC photo or a web page sent as a picture is named in the error. `versions.pipeline` in the report is now 6: a workflow that compares it with 5 has to accept 6.
 - **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 - **0.1.6**: the same node and the same engine as 0.1.5. The packages for n8n, Node-RED and Activepieces share one version number; nothing changes in this one.
