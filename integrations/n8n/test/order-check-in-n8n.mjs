@@ -86,6 +86,11 @@ function unpack(text) {
 	return read(0);
 }
 
+// The summary of the day counts what was checked since midnight in the zone of n8n, New York by
+// default. A run that crossed that midnight lost its first orders, so n8n gets a zone where it is noon.
+const offset = 12 - new Date().getUTCHours();
+const zone = offset === 0 ? 'Etc/UTC' : `Etc/GMT${offset > 0 ? '-' : '+'}${Math.abs(offset)}`;
+
 const version = docker('run', '--rm', '--entrypoint', 'n8n', args.image, '--version');
 console.log(`n8n ${version}, image ${args.image}\nscanner ${SCANNER}`);
 docker('network', 'create', names.network);
@@ -96,7 +101,7 @@ try {
 	docker('run', '-d', '--name', names.mail, '--network', names.network, '--network-alias', 'mail', '-v', `${work}:/work`,
 		'--entrypoint', 'node', args.image, '/work/mail-sink.mjs', '/work/mail');
 	docker('run', '-d', '--name', names.n8n, '--network', names.network, '-p', '127.0.0.1:5678:5678', '-e', 'N8N_DIAGNOSTICS_ENABLED=false',
-		'-e', 'N8N_VERSION_NOTIFICATIONS_ENABLED=false', '-e', 'N8N_PERSONALIZATION_ENABLED=false', args.image);
+		'-e', 'N8N_VERSION_NOTIFICATIONS_ENABLED=false', '-e', 'N8N_PERSONALIZATION_ENABLED=false', '-e', `GENERIC_TIMEZONE=${zone}`, args.image);
 	await until('n8n ready', () => fetch(`${base}/healthz/readiness`).then((answer) => answer.ok, () => false), 120);
 
 	// 1. A throwaway owner, signed in in the browser that does everything below.

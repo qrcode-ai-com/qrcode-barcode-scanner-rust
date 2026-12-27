@@ -323,7 +323,9 @@ await check('no other adapter reference', async () => {
     for (const match of text.matchAll(/@qrcode-ai-com\/qrcode-barcode-scanner-mcp(@\d+\.\d+\.\d+(?:-[\w.]+)?|@[A-Za-z][\w.-]*)?/g)) {
       expect(match[1] === pin, `${path} names ${match[0]}`);
     }
-    expect(!text.includes('@latest'), `${path} names @latest`);
+    // The one program named by its tag is a client's own: npm holds pre-releases of it only, and
+    // finds none of them without a tag.
+    expect(!text.replaceAll('npx @deepseek-ai/dsh@latest', '').includes('@latest'), `${path} names @latest`);
   }
   return `${own.length} files`;
 });
