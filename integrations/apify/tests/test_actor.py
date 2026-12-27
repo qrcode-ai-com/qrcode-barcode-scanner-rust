@@ -222,7 +222,16 @@ WEBSITE_LINKS = {"https://qrcode-ai.com/en-US"} | {
 }
 ASSETS = {MEDIA + name for name in ("orbit-labels.jpg", "apify-miro-mobile.jpg",
                                     "apify-qr-barcode-scan.gif", "apify-image-to-dataset.gif")}
-LINKS = WEBSITE_LINKS | ASSETS | {"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
+# The public pages of the ready-made tasks: LISTING.md lists them.
+TASKS = {
+    "https://apify.com/qrcode-ai-com/qrcode-barcode-scanner/examples/" + name
+    for name in (
+        "scan-qr-code-from-image", "read-barcode-from-image", "data-matrix-scanner", "aztec-code-reader",
+        "batch-barcode-scanner", "scanner-qr-code-photo", "qr-code-von-bild-scannen", "leer-qr-de-imagen",
+        "ler-qr-code-de-imagem", "qr-code-image-yomitori",
+    )
+}
+LINKS = WEBSITE_LINKS | ASSETS | TASKS | {"https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust",
          "https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/"}
 # Apify puts its player in the place of the address of a YouTube film.
 FILM = "https://www.youtube.com/watch?v=xjEwnzV0dQE"

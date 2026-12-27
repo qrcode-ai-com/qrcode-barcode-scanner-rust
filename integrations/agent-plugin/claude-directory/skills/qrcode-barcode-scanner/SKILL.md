@@ -36,7 +36,7 @@ scan(require("fs").readFileSync(process.argv[1]), { profile: "full", budgetMs: 3
 
 ## 2. Answer
 
-- Each entry of `codes` is one value. Give its `format` and its `text` exactly as it was read, with every space and leading zero. In a JSON file or a table, write a number as text: `"0042"`, never `42`. `copies` is the number of times it is printed in the picture.
+- Each entry of `codes` is one value. Give its `format` and its `text` exactly as it was read, with every space and leading zero. In JSON or a table, write a number as text: `"0042"`, never `42`. `copies` is the number of times it is printed in the picture.
 - An empty `codes` list means that no code was read. Say so, and ask for a sharper or closer picture if you can see a code.
 - `complete: false` means that a code may be missing. Scan again with `budgetMs: 0`. If it stays `false`, crop the picture and scan each part, or say that a code may be missing.
 - `charset: "unknown"` means that the text is not complete. Say so.

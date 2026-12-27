@@ -95,7 +95,8 @@ NOT_A_PAGE = {
     "the specification, whose text is normative": ("spec/0*.md", "docs/ARCHITECTURE.md", "docs/SCORING.md"),
     "instructions that an assistant reads": (
         "integrations/agent-plugin/com.github.copilot/**", "integrations/agent-plugin/rules/**",
-        "integrations/agent-plugin/dev.kiro/**", "skills/qrcode-barcode-scanner/references/**"),
+        "integrations/agent-plugin/dev.kiro/**", "skills/qrcode-barcode-scanner/references/**",
+        "distribution/tessl/evals/**"),
     "a privacy statement": ("**/PRIVACY.md",),
     "a page of code: a test, a sample to copy, or the panel of an add-on": (
         "crates/qrcode-ai-scanner-wasm/examples/*.html", "crates/qrcode-ai-scanner-wasm/replay/**",
@@ -175,6 +176,8 @@ NO_LINK = ("fixtures/**", "tests/**", "**/test/**", "**/tests/**", "corpus.toml"
            "docs/assets/scan-problems/*.json", "docs/assets/scan-from-photo/*.json", "distribution/releases/*.json",
            "distribution/submissions/**", "distribution/artifacthub/published-index-*.json",
            "**/package-lock.json", "**/CHANGELOG.md",
+           # The texts that the pictures of a Tessl scenario hold.
+           "distribution/tessl/evals/*/criteria.json",
            # Written by a script from pages that are checked.
            "examples/codepen/prefill.html",
            # What the photos of the browser demo hold, written by examples/build-demos.py from docs/assets/scenes.
