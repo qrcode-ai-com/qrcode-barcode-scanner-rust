@@ -89,5 +89,21 @@
     ],
     "sentence": "This film scans one photo in Python, then a folder of ten photos with eleven codes, in a notebook and in 37 seconds",
     "poster": "Film: three lit orange arrows, a concert poster with a QR code, and the words Scan codes in Python"
+  },
+  "action": {
+    "film": "https://www.youtube.com/watch?v=8rZXhtEaiGg",
+    "pages": [
+      "integrations/github-action/README.md"
+    ],
+    "sentence": "This film finds the one menu out of 48 whose code cannot be read, then checks labels, a slide, passes and a poster, in 37 seconds",
+    "poster": "Film: a sheet of blue menus with green ticks, a red cross on one, and the words One code is broken"
+  },
+  "obsidian": {
+    "film": "https://www.youtube.com/watch?v=9E3O3EegT_8",
+    "pages": [
+      "integrations/obsidian/README.md"
+    ],
+    "sentence": "This film turns a wine label, four books and three finds from a pocket into lines of text in Obsidian notes, in 36 seconds",
+    "poster": "Film: a photo of four books whose codes fly into a note as lines of text, and the words From photo to note"
   }
 }
