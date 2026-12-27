@@ -41,7 +41,7 @@ For the [sample picture of a parcel](https://raw.githubusercontent.com/qrcode-ai
 a code gives an empty `detections` array, not an error.
 
 The [package README](package/README.md) has a complete program that decodes this JSON, and the
-[mobile guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/docs/api/mobile.mdx) covers camera frames, formats and errors. Three
+[mobile guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/docs/api/mobile.mdx) covers camera frames, formats and errors. Three
 rules for your `Codable` types:
 
 - Make new keys optional, and read values such as `geometry.kind` as `String`: new versions add keys
@@ -96,7 +96,7 @@ How do I build the Swift binding of this scanner, and when should I install the 
 </p>
 
 This is a recorded scan of a parcel that holds the same two codes: each one comes back with its
-format and the place where the engine measured it. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.14.0/spec/01-report.md) describes every field.
+format and the place where the engine measured it. The [report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md) describes every field.
 
 ## What it reads
 

@@ -769,7 +769,9 @@ To make the codes that you will scan, use the [QR code generator](https://qrcode
 a web address, the [link QR code generator](https://qrcode-ai.com/en-US/qr-code-generator/link), or the
 [barcode generator](https://qrcode-ai.com/en-US/barcode-generator) for EAN, UPC, Data Matrix and Code 128. The developer guides
 for [QR code scanning](https://qrcode-ai.com/en-US/qr-code-scanner/sdk) and for [barcode scanning](https://qrcode-ai.com/en-US/barcode-scanner/sdk) cover
-each language in turn.
+each language in turn. For a tool you already use, start from the
+[QR code scanner integrations](https://qrcode-ai.com/en-US/qr-code-scanner/integrations) or the
+[barcode scanner integrations](https://qrcode-ai.com/en-US/barcode-scanner/integrations).
 
 Developed by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of [SuperNovae Studio](https://github.com/supernovae-st).
 
