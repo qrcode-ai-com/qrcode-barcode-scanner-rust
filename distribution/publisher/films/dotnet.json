@@ -421,7 +421,7 @@
     "description": "A QR Code & Barcode Scanner ingyenes könyvtár C#-hoz és .NET-hez. A szkenner az Ön saját programjában fut, Windowson, Linuxon és macOS-en. Felirattal.",
     "picture": "Négy zöld rúd a # jelet formálja egy címke QR-kódja körül, egy vonalkód fölött. Balra a See sharp szavak.",
     "heading": "QR-kód és vonalkód beolvasása képről C#-ban (ingyenes .NET-könyvtár, offline is működik)",
-    "intro": "Adja át a szkennernek egy fotó bájtjait, és megkapja a rajta lévő összes QR-kód és vonalkód szövegét és formátumát. A QR Code & Barcode Scanner ingyenes könyvtár C#-hoz és .NET-hez.",
+    "intro": "Adja át a szkennernek egy fotó bájtjait, és megkapja a rajta lévő QR-kódok és vonalkódok szövegét és formátumát. A QR Code & Barcode Scanner ingyenes könyvtár C#-hoz és .NET-hez.",
     "steps": [
       "Adja hozzá a NuGet-csomagot a projektjéhez (.NET 8 vagy újabb): dotnet add package QRCodeAI.QRCodeBarcodeScanner",
       "Olvasson be egy fotót: var report = Scanner.Scan(File.ReadAllBytes(\"label.jpg\"));",
@@ -1125,7 +1125,7 @@
     "description": "อ่าน QR Code และบาร์โค้ดจากรูปภาพด้วยไลบรารีฟรีสำหรับ C# และ .NET ตัวสแกนทำงานในโปรแกรมของคุณเอง บน Windows, Linux และ macOS ไม่ต้องอัปโหลด ไม่ต้องมีคีย์ API ไม่ต้องมีบัญชี",
     "picture": "แท่งสีเขียวสี่แท่งประกอบเป็นเครื่องหมาย # รอบ QR Code บนฉลาก เหนือบาร์โค้ด ด้านซ้ายมีคำว่า See sharp",
     "heading": "วิธีอ่าน QR Code และบาร์โค้ดจากรูปภาพด้วย C# (ไลบรารี .NET ฟรี ใช้แบบออฟไลน์ได้)",
-    "intro": "ส่งไบต์ของรูปให้ตัวสแกน แล้วรับข้อความและรูปแบบของ QR Code และบาร์โค้ดทุกตัวในรูป QR Code & Barcode Scanner คือไลบรารีฟรีสำหรับ C# และ .NET",
+    "intro": "ส่งไบต์ของรูปให้ตัวสแกน แล้วรับข้อความและรูปแบบของ QR Code และบาร์โค้ดในรูป QR Code & Barcode Scanner คือไลบรารีฟรีสำหรับ C# และ .NET",
     "steps": [
       "เพิ่มแพ็กเกจ NuGet ลงในโปรเจกต์ (.NET 8 ขึ้นไป): dotnet add package QRCodeAI.QRCodeBarcodeScanner",
       "สแกนรูป: var report = Scanner.Scan(File.ReadAllBytes(\"label.jpg\"));",
@@ -1157,7 +1157,7 @@
     "description": "C#과 .NET용 무료 라이브러리로 이미지에서 QR코드와 바코드를 읽으세요. 스캐너는 내 프로그램 안에서 실행되며 Windows, Linux, macOS를 지원합니다.",
     "picture": "초록색 막대 네 개가 라벨의 QR코드 둘레에 # 기호를 만들고, 그 아래에 바코드가 있습니다. 왼쪽에는 See sharp라고 쓰여 있습니다.",
     "heading": "C#으로 이미지에서 QR코드와 바코드 읽기 (무료 .NET 라이브러리, 오프라인 동작)",
-    "intro": "사진의 바이트를 스캐너에 넘기면 사진 속 모든 QR코드와 바코드의 텍스트와 형식을 알려 줍니다. QR Code & Barcode Scanner는 C#과 .NET용 무료 라이브러리입니다.",
+    "intro": "사진의 바이트를 스캐너에 넘기면 사진 속 QR코드와 바코드의 텍스트와 형식을 알려 줍니다. QR Code & Barcode Scanner는 C#과 .NET용 무료 라이브러리입니다.",
     "steps": [
       "프로젝트에 NuGet 패키지를 추가하세요 (.NET 8 이상): dotnet add package QRCodeAI.QRCodeBarcodeScanner",
       "사진을 스캔하세요: var report = Scanner.Scan(File.ReadAllBytes(\"label.jpg\"));",
@@ -1186,10 +1186,10 @@
   "ja": {
     "slug": "csharp-read-qr-codes-barcodes-image",
     "title": "C#で画像のQRコード・バーコードを読み取る",
-    "description": "QR Code & Barcode Scannerは、C#と.NET向けの無料ライブラリです。スキャナーは自分のプログラムの中で動きます。Windows、Linux、macOSに対応しています。",
+    "description": "写真のバイト列をスキャナーに渡すと、写っているQRコードとバーコードの文字と形式が返ってきます。QR Code & Barcode Scannerは、C#と.NET向けの無料ライブラリです。",
     "picture": "緑の棒4本が、ラベルのQRコードを囲んで#の記号を作る。その下にバーコードがある。左にはSee sharpの文字。",
     "heading": "C#で画像からQRコード・バーコードを読み取る方法（無料の.NETライブラリ、オフライン対応）",
-    "intro": "写真のバイト列をスキャナーに渡すと、写っているすべてのQRコードとバーコードの文字と形式が返ってきます。QR Code & Barcode Scannerは、C#と.NET向けの無料ライブラリです。",
+    "intro": "写真のバイト列をスキャナーに渡すと、写っているQRコードとバーコードの文字と形式が返ってきます。QR Code & Barcode Scannerは、C#と.NET向けの無料ライブラリです。",
     "steps": [
       "NuGetパッケージをプロジェクトに追加します（.NET 8以降）： dotnet add package QRCodeAI.QRCodeBarcodeScanner",
       "写真をスキャンします： var report = Scanner.Scan(File.ReadAllBytes(\"label.jpg\"));",
