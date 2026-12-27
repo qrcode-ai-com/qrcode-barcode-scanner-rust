@@ -4,12 +4,7 @@
     "pages": [
       "crates/qrcode-ai-scanner-cli/README.md",
       "bindings/go/README.md",
-      "bindings/php/README.md",
-      "integrations/agent-plugin/README.md",
-      "integrations/mcp/README.md",
-      "distribution/glama/README.md",
-      "integrations/openclaw/README.md",
-      "integrations/pi/README.md"
+      "bindings/php/README.md"
     ],
     "sentence": "This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds",
     "poster": "Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command"
@@ -61,5 +56,38 @@
     ],
     "sentence": "This film turns the codes of a box, a medicine, a train ticket and sixteen labels into data in n8n, in 37 seconds",
     "poster": "Film: a medicine box in an n8n workflow, and a table with its product number, its lot and its expiry date"
+  },
+  "agents": {
+    "film": "https://www.youtube.com/watch?v=VS0ejJbG1rA",
+    "pages": [
+      "integrations/agent-plugin/README.md",
+      "integrations/mcp/README.md",
+      "distribution/glama/README.md",
+      "integrations/openclaw/README.md",
+      "integrations/pi/README.md"
+    ],
+    "sentence": "In this film an AI agent renames six photos by their barcode, checks a poster before it is printed and counts the stock of a shelf, in 36 seconds",
+    "poster": "Film: a blue parcel with a barcode on its label, and the words Your agent can read this"
+  },
+  "web": {
+    "film": "https://www.youtube.com/watch?v=pNo1yQArn6o",
+    "pages": [
+      "crates/qrcode-ai-scanner-wasm/README.md",
+      "examples/web-vite/README.md"
+    ],
+    "sentence": "In this film the camera of a web page reads the QR codes of plants, the price of a tea, a pass and a small part, in 36 seconds",
+    "poster": "Film: the orange eye of an owl, a camera view on the QR code of a plant label, and the words Your web page can see"
+  },
+  "python": {
+    "film": "https://www.youtube.com/watch?v=-jW8lIWXmTo",
+    "pages": [
+      "crates/qrcode-ai-scanner-py/README.md",
+      "integrations/napari/README.md",
+      "integrations/jupyterlab/README.md",
+      "examples/notebooks/README.md",
+      "examples/streamlit/README.md"
+    ],
+    "sentence": "This film scans one photo in Python, then a folder of ten photos with eleven codes, in a notebook and in 37 seconds",
+    "poster": "Film: three lit orange arrows, a concert poster with a QR code, and the words Scan codes in Python"
   }
 }
