@@ -37,6 +37,12 @@ Keep the entire ID. If you export the numeric part to a spreadsheet, store `042`
 
 Before approving a batch, scan the exported artwork and a photo of the actual print at its intended size. If only the photo fails, move glare off the label and check whether a fold cuts through the bars. If the reader warns that a code is small, move closer while keeping its entire blank border in view.
 
+## See the command at work
+
+The image runs `qrscan`, the command line reader. This film shows it on Linux, installed with Snap instead of Docker: one command reads the five codes of a market table, in 32 seconds. [Watch it on YouTube](https://www.youtube.com/watch?v=xjEwnzV0dQE), with captions in 40 languages.
+
+[![Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command](https://cdn.jsdelivr.net/gh/qrcode-ai-com/qrcode-barcode-scanner-rust@2882a577b5848e0060a23082f90a12cd4a65cedd/docs/assets/films/qrscan.jpg)](https://www.youtube.com/watch?v=xjEwnzV0dQE)
+
 ## Design your own label
 
 | [QR code generator](https://qrcode-ai.com/en-US/qr-code-generator) | [Barcode generator](https://qrcode-ai.com/en-US/barcode-generator) |
