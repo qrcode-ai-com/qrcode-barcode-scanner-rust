@@ -21,6 +21,7 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | `/terms/` | The licences of the source and of each published release |
 | `/support/` | Where to ask a question or report a problem or a vulnerability |
 | [`/fr/`](https://qrcode-ai-com.github.io/fr/), [`/de/`](https://qrcode-ai-com.github.io/de/), [`/es/`](https://qrcode-ai-com.github.io/es/), [`/pt-br/`](https://qrcode-ai-com.github.io/pt-br/), [`/it/`](https://qrcode-ai-com.github.io/it/), [`/ja/`](https://qrcode-ai-com.github.io/ja/), [`/id/`](https://qrcode-ai-com.github.io/id/), [`/tr/`](https://qrcode-ai-com.github.io/tr/), [`/vi/`](https://qrcode-ai-com.github.io/vi/), [`/th/`](https://qrcode-ai-com.github.io/th/), [`/ko/`](https://qrcode-ai-com.github.io/ko/), [`/pl/`](https://qrcode-ai-com.github.io/pl/), [`/nl/`](https://qrcode-ai-com.github.io/nl/), [`/ar/`](https://qrcode-ai-com.github.io/ar/), [`/zh-tw/`](https://qrcode-ai-com.github.io/zh-tw/), [`/sv/`](https://qrcode-ai-com.github.io/sv/), [`/ru/`](https://qrcode-ai-com.github.io/ru/), [`/zh-cn/`](https://qrcode-ai-com.github.io/zh-cn/), [`/af/`](https://qrcode-ai-com.github.io/af/), [`/ms/`](https://qrcode-ai-com.github.io/ms/), [`/ca/`](https://qrcode-ai-com.github.io/ca/), [`/cs/`](https://qrcode-ai-com.github.io/cs/), [`/da/`](https://qrcode-ai-com.github.io/da/), [`/es-mx/`](https://qrcode-ai-com.github.io/es-mx/), [`/fr-ca/`](https://qrcode-ai-com.github.io/fr-ca/), [`/is/`](https://qrcode-ai-com.github.io/is/), [`/lt/`](https://qrcode-ai-com.github.io/lt/), [`/hu/`](https://qrcode-ai-com.github.io/hu/), [`/nb/`](https://qrcode-ai-com.github.io/nb/), [`/pt-pt/`](https://qrcode-ai-com.github.io/pt-pt/), [`/ro/`](https://qrcode-ai-com.github.io/ro/), [`/sk/`](https://qrcode-ai-com.github.io/sk/), [`/sl/`](https://qrcode-ai-com.github.io/sl/), [`/sr/`](https://qrcode-ai-com.github.io/sr/), [`/fi/`](https://qrcode-ai-com.github.io/fi/), [`/el/`](https://qrcode-ai-com.github.io/el/), [`/bg/`](https://qrcode-ai-com.github.io/bg/), [`/uk/`](https://qrcode-ai-com.github.io/uk/), [`/he/`](https://qrcode-ai-com.github.io/he/), [`/hi/`](https://qrcode-ai-com.github.io/hi/), [`/ta/`](https://qrcode-ai-com.github.io/ta/), [`/zh-hk/`](https://qrcode-ai-com.github.io/zh-hk/) | The home, install, Canva and help pages in each language, written for its readers |
+| [`/videos/`](https://qrcode-ai-com.github.io/videos/) | Our films, one page for each: the video, its steps and its words, each a link to that moment. The same pages exist in 40 languages, for example [`/fr/videos/`](https://qrcode-ai-com.github.io/fr/videos/) |
 | `/404.html` | The page shown for an unknown address; search engines are asked not to index it |
 | `/robots.txt`, `/sitemap.xml`, `/sitemap.txt` | The site's pages, their translations and the browser demo, for search engines. The last file holds the addresses alone |
 | `/google1c3adbfccfc79ecd.html` | The proof of ownership Google Search Console reads. It is public by design and is not a page |
@@ -28,10 +29,21 @@ Pages at <https://qrcode-ai-com.github.io/>:
 | `/.well-known/agent-skills/index.json` | The scanner's agent skill, in the Agent Skills discovery index 0.2.0 |
 | `/.well-known/skills/index.json` | The same skill in the older index layout, file by file |
 
-The site runs no scripts and has no cookies, no analytics and no external fonts. Each page holds one
-block of structured data, which a browser does not run. The pictures are smaller copies of pictures
-of the engine repository: `distribution/publisher/site.json` names the original of each one, and
+The pages run no scripts and have no cookies, no analytics and no external fonts, and the footer of
+each one says so. The pages of a film are the exception: they hold YouTube's player, which runs its own
+scripts, and their footer says that instead. Each page holds one block of structured data, which a
+browser does not run. The pictures are smaller copies of pictures of the engine repository:
+`distribution/publisher/site.json` names the original of each one, and
 `scripts/build-publisher-pictures.py` makes a copy again when its original changes.
+
+A film is one block of `films` in `site.json` (its address on YouTube, its length, the second of each
+line and the words that link to a store) and one file, `films/<name>.json`, with its texts in each
+language. The stage program writes the pages from them: one for each film and language, one that lists
+the films of a language, and the sections of the home and install pages. `film-words.json` holds the
+sentences that every film page shares. To add a film, add its block, its file, its picture
+`assets/film-<name>.jpg` and the entry of its small picture in `pictures`, then run
+`scripts/build-publisher-pictures.py`. A language without a text of the film goes to the
+`not_translated` of its block.
 
 The privacy notes and the licences are in English only: they are legal texts, and each translated page
 says so beside their links. `site.json` holds the languages of the site and groups each page with its
