@@ -90,6 +90,31 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     that also holds a code of another kind, it needs its margins as before.
     A printed barcode still needs them too: other readers ask for them.
 
+- **The `full` profile reads QR Codes that were too small or too blurred.** The
+  readers cut a picture in black and white before they look for a code, and a
+  code whose modules take a pixel or two, or which is out of focus, does not
+  survive the cut. When nothing at all is read, `full` now looks once more at
+  the light itself. There is no option to set. For a caller:
+  - of 588 codes drawn small, fine or blurred, `full` read 356 and now reads
+    484. It reads a code in 681 of 785 photographs, where it did in 645, without
+    a time budget. No code that it read is lost. On 11,000 pages without a QR
+    Code and on 2,500 codes too damaged to be read it gives nothing more than
+    before;
+  - the scanner looks for these codes last of all, and only when it has read
+    nothing: a blurred code beside one that reads stays unread. It takes the
+    time that its budget has left, and a scan whose budget ends before that
+    says so in `trace.budget_exhausted`;
+  - `fast` and `frame` do not look for them, and give the reports they gave. A
+    `ScanProfile::Custom` does when it sets `deep`;
+  - there is an end to it: modules under one pixel and a half begin to be lost,
+    and so do codes whose light runs over more than about 0.6 of a module. A
+    light code on a dark ground and one on a strongly bent surface are not
+    looked for this way (spec/07 property 11);
+  - `engines` names `qr_grid`, and the reads count with the `direct` stage in
+    the trace;
+  - its score is 0 nearly always: the score says how much more a code can take
+    before a phone fails, and this one is past that.
+
 ### Changed
 
 - **A report names the scanner's own reader of QR Codes `qr_grid`, no longer
