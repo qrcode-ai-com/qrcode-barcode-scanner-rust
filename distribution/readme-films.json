@@ -107,5 +107,13 @@
     ],
     "sentence": "This film turns a wine label, four books and three finds from a pocket into lines of text in Obsidian notes, in 36 seconds",
     "poster": "Film: a photo of four books whose codes fly into a note as lines of text, and the words From photo to note"
+  },
+  "http": {
+    "film": "https://www.youtube.com/watch?v=OU9zu_WBAfg",
+    "pages": [
+      "distribution/http/README.md"
+    ],
+    "sentence": "This film starts the container with one command, fills a table with eight photos of arrivals and names six invoices by their code, in 37 seconds",
+    "poster": "Film: a photo of a crate of pomegranates goes into a brass slot, CRATE-0427 comes out, and the words Photo in, Text out"
   }
 }

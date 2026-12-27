@@ -340,6 +340,11 @@ def parts(site, path, text, declared):
                 languages = {ENGLISH} if code == "en" else site.serve(code)
                 yield code, languages, INLINE.sub(" ", "\n".join(strings(entry)))
             return
+        if path == "distribution/publisher/site.json":
+            for film in value.get("films", {}).values():  # a link of a film may have an address for each language
+                for link in film["links"].values():
+                    for code, address in link.pop("urls", {}).items():
+                        yield code, {ENGLISH} if code == "en" else site.serve(code), address
         if isinstance(value, dict) and value and all(REGION.fullmatch(key) for key in value):
             for region, entry in value.items():
                 yield region, site.serve(region), "\n".join(strings(entry))
