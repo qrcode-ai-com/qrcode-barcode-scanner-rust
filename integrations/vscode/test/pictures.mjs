@@ -1,15 +1,17 @@
 // SPDX-License-Identifier: MIT
-// The pictures of the README: the packaged VSIX in a real VS Code, on a photo of a parcel.
+// The pictures of the README: the packaged VSIX in a real VS Code, on a photo of a parcel and on
+// one of a market table.
 //
-//   node test/pictures.mjs --code VSCODE_BINARY [--vsix FILE] [--scene FILE] [--out DIR] [--only THEME]
+//   node test/pictures.mjs --code VSCODE_BINARY [--vsix FILE] [--out DIR] [--only THEME]
 //
-// It opens a small project whose labels/ folder holds the photo, and takes in the light and in the
+// It opens a small project whose labels/ folder holds the photos, and takes in the light and in the
 // dark theme:
-//   scan-menu-THEME.png    the menu of the photo in the Explorer, on the extension's command
-//   scan-result-THEME.png  the list of the two codes over the photo, and the output channel
-// The texts must be those of the photo, or it stops: a QR code (https://qrc-ai.com/76xMa) and a
-// Code 128 (STOCK-4827). DIR is out/pictures by default; the files of images/ are these, reduced to
-// 256 colours with pngquant. VSCODE_BINARY is the editor's executable, such as
+//   scan-menu-THEME.png   the menu of the parcel in the Explorer, on the extension's command
+//   five-codes-THEME.png  the list of the five codes of the market table, over its photo and above
+//                         the output channel
+// The texts must be those of the photo, or it stops. The output channel ends with the version of the
+// engine: the picture shows the lines before it, so that a release does not make it old. DIR is
+// out/pictures by default; the files of images/ are these, reduced to 256 colours with pngquant. VSCODE_BINARY is the editor's executable, such as
 // VSCode-linux-x64/code or "Visual Studio Code.app/Contents/MacOS/Code".
 import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -28,16 +30,18 @@ const option = (name, fallback) => {
 };
 const code = resolve(option('--code', ''));
 const vsix = resolve(option('--vsix', join(here, 'out', `${manifest.name}-${manifest.version}.vsix`)));
-const scene = resolve(option('--scene', join(here, '..', '..', 'docs', 'assets', 'scenes', 'parcel.jpg')));
+const [scene, table] = ['parcel', 'market'].map((name) => join(here, '..', '..', 'docs', 'assets', 'scenes', `${name}.jpg`));
 const out = resolve(option('--out', join(here, 'out', 'pictures')));
 const only = option('--only', null);
-for (const [name, file] of Object.entries({ '--code': code, '--vsix': vsix, '--scene': scene })) {
+for (const [name, file] of Object.entries({ '--code': code, '--vsix': vsix, 'the parcel': scene, 'the market table': table })) {
   assert.ok(existsSync(file), `${name}: ${file} is missing`);
 }
 mkdirSync(out, { recursive: true });
 
 const PHOTO = `winter-lemons${extname(scene)}`;
-const CODES = [['STOCK-4827', 'Code 128'], ['https://qrc-ai.com/76xMa', 'QR Code']];
+const TABLE = `market-table${extname(table)}`;
+const CODES = [['2400612002405', 'EAN-13'], ['48120612', 'Code 128'], ['CRATE-07', 'Data Matrix'],
+  ['PAID 14.50', 'Aztec'], ['https://qrcode-ai.com', 'QR Code']];
 const PROJECT = {
   'orders/december.csv': 'reference,item,quantity\nSTOCK-4827,Winter lemons,1\n',
   'src/orders.ts': 'export type Order = { reference: string; item: string; quantity: number };\n',
@@ -49,7 +53,9 @@ const PROJECT = {
 const NEIGHBOURS = ['blood-oranges', 'clementines', 'yuzu-box'];
 // The menu beside the whole label; then narrow enough for the photo to sit below the list.
 const MENU_PAGE = { width: 1280, height: 840 };
-const SIZE = { width: 1120, height: 900 };
+const SIZE = { width: 1120, height: 960 };
+// The panel, as low as the first seven lines of its answer: the photo keeps the room.
+const PANEL = 196;
 
 /** Drag the first edge that runs along most of the window, `vertical` or `horizontal`, to POSITION. */
 async function dragEdge(editor, direction, position) {
@@ -86,6 +92,7 @@ try {
   }
   mkdirSync(join(workspace, 'labels'));
   for (const name of [PHOTO, ...NEIGHBOURS.map((neighbour) => neighbour + extname(scene))]) copyFileSync(scene, join(workspace, 'labels', name));
+  copyFileSync(table, join(workspace, 'labels', TABLE));
   const installed = installEditor(code, vsix, root, manifest);
   for (const theme of ['light', 'dark'].filter((name) => !only || name === only)) {
     editor = await openEditor(installed, workspace, {
@@ -105,20 +112,24 @@ try {
     await until('the menu to close', async () => !(await editor.find('.monaco-menu .action-item', MENU)));
     await editor.resize(SIZE);
     await sleep(1000);
-    await scan(editor, PHOTO);
-    await until('the list of codes', () => editor.find(PICK, 'STOCK-4827'), 120_000);
-    assert.deepEqual((await rows(editor)).slice(0, 2).sort(), CODES);
-    // The panel, as low as its answer: the photo keeps the room.
-    await dragEdge(editor, 'horizontal', SIZE.height - 178);
+    await editor.click(TABLE, ROW, TABLE);
+    await until('the preview of the market table', () => editor.find('.statusbar-item', '1500x1000'));
+    await scan(editor, TABLE);
+    await until('the list of codes', () => editor.find(PICK, 'CRATE-07'), 120_000);
+    assert.deepEqual((await rows(editor)).slice(0, CODES.length).sort(), CODES);
     const lines = await until('the answer in the output', async () => {
       const seen = (await outputLines(editor)).filter(Boolean);
       return seen.some((line) => line.includes(`scanner ${engine}`)) ? seen : null;
     });
     console.log(lines.join('\n'));
-    await editor.move({ x: SIZE.width - 200, y: SIZE.height - 192 });
+    await dragEdge(editor, 'horizontal', SIZE.height - PANEL);
+    // Back to the first line: the channel shows its last one.
+    await editor.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: SIZE.width - 300, y: SIZE.height - 80, deltaX: 0, deltaY: -600 });
+    await until('the first line of the answer', async () => (await outputLines(editor)).filter(Boolean)[0]?.startsWith('5 codes found'));
+    await editor.move({ x: SIZE.width - 200, y: SIZE.height - PANEL - 14 });
     await sleep(800);
-    await editor.screenshot(join(out, `scan-result-${theme}.png`));
-    console.log(`ok   ${theme}: scan-menu and scan-result, VS Code ${installed.version}, ${installed.identifier}`);
+    await editor.screenshot(join(out, `five-codes-${theme}.png`));
+    console.log(`ok   ${theme}: scan-menu and five-codes, VS Code ${installed.version}, ${installed.identifier}`);
     await editor.close();
     editor = null;
   }
