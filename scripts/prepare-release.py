@@ -77,6 +77,13 @@ def main():
         parser.error("output must be outside the checkout")
     if run("git", "status", "--porcelain").strip():
         raise SystemExit("release preparation requires a clean checkout")
+    # pub.dev looks for the published version in the package's own changelog, so both files need
+    # their entry. Asked before anything is built or written.
+    flutter = ROOT / "bindings/flutter/CHANGELOG.md"
+    changelog = ROOT / "CHANGELOG.md"
+    for notes in (changelog, flutter):
+        if notes.read_text().count("## Unreleased\n") != 1:
+            raise SystemExit(f"exactly one Unreleased section is required in {notes.relative_to(ROOT)}")
     output.mkdir(parents=True, exist_ok=False)
     source_sha = run("git", "rev-parse", "HEAD").strip()
     source_tree = run("git", "rev-parse", "HEAD^{tree}").strip()
@@ -106,14 +113,8 @@ def main():
         updated = (ROOT / path).read_text()
         if normalized_lock(original, old, version) != normalized_lock(updated, old, version):
             raise SystemExit(f"dependency resolution changed outside the version bump: {path}")
-    changelog = ROOT / "CHANGELOG.md"
-    notes = changelog.read_text()
-    if notes.count("## Unreleased\n") != 1:
-        raise SystemExit("exactly one Unreleased changelog section is required")
     date = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
-    changelog.write_text(notes.replace("## Unreleased\n", f"## {version} — {date}\n", 1))
-    # pub.dev looks for the published version in the package's own changelog.
-    flutter = ROOT / "bindings/flutter/CHANGELOG.md"
+    changelog.write_text(changelog.read_text().replace("## Unreleased\n", f"## {version} — {date}\n", 1))
     flutter.write_text(flutter.read_text().replace("## Unreleased\n", f"## {version}\n", 1))
     run("cargo", "build", "--release", "--locked", "-p", "qrcode-barcode-scanner-cli")
     cli = target / "release/qrscan"
