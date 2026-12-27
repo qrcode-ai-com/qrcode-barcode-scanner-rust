@@ -4,7 +4,6 @@
     "pages": [
       "crates/qrcode-ai-scanner-cli/README.md",
       "bindings/go/README.md",
-      "bindings/php/README.md",
       "distribution/nix/README.md",
       "distribution/docker/README.md",
       "distribution/artifacthub/LISTING.md",
@@ -149,5 +148,13 @@
     ],
     "sentence": "In this film short C# programs read nine codes in one photo of a shelf, add up scanned invoices and check tickets at a door, in 37 seconds",
     "poster": "Film: four green bars form the sign # around the QR code of a label, beside the words See sharp"
+  },
+  "php": {
+    "film": "https://www.youtube.com/watch?v=taqx5gRnKs8",
+    "pages": [
+      "bindings/php/README.md"
+    ],
+    "sentence": "In this film a few lines of PHP read a photo sent in a form and a folder of labels in five formats, in 37 seconds",
+    "poster": "Film: the letters PHP on a piano with red and white keys, beside a photo of a café table with a QR code"
   }
 }
