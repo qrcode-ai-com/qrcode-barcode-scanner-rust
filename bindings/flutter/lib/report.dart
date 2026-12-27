@@ -1320,7 +1320,7 @@ class HintAddBackgroundPlate implements Hint {
   @override
   String get hint => 'add_background_plate';
 
-  /// `'white'` (dark content) or `'black'` (light content).
+  /// `'white'` or `'black'`: a background the design was read over.
   final String color;
   const HintAddBackgroundPlate(this.color);
 }

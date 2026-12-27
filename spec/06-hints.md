@@ -14,7 +14,7 @@ tagged (`"hint"` discriminator). Parse leniently — new hints may appear.
 | `raise_error_correction` | `current` (`"l"`/`"m"`/`"q"`) | the score value before the UEC margin cap < 70 **or** a PUBLISHED UEC grade d/f, when EC < H | regenerate at a higher EC level |
 | `low_correction_margin` | `errors`, `capacity` | the PUBLISHED UEC margin = 0 (04-score.md § Synthetic UEC), not the acceptance margin of 07-pipeline.md: the worst RS block's errors spent all its parity — or, with `rescue` among the engines, its errors-only count reached it | **distrust signal**: the decode may be a miscorrection; verify content out-of-band / regenerate |
 | `alpha_background_dependent` | `placement` (`light_only` · `dark_only` · `mixed` · `none`) | a transparent design's placement envelope is narrower than `any` (01-report § Alpha) | pin a background layer in the artwork, or constrain placement to `alpha.envelope.safe_luma` |
-| `add_background_plate` | `color` (`white` · `black`) | rides with `alpha_background_dependent` — the canonical remedy | add an opaque plate (rounded rectangle + quiet-zone margin) behind the symbol: robust everywhere, transparent look preserved around it |
+| `add_background_plate` | `color` (`white` · `black`) | rides with `alpha_background_dependent` when the design was read over white or over black: a color it was read over, the one that contrasts most with its content when it was read over both | the canonical remedy: add an opaque plate (rounded rectangle + quiet-zone margin) behind the symbol: robust everywhere, transparent look preserved around it |
 
 ## Consumer patterns
 

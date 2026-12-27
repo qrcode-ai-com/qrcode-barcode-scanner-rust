@@ -749,6 +749,24 @@ fn routed_payload(
     payload::check_digital_link_carrier(payload, m.symbology)
 }
 
+/// The plate a transparent design reads over: the end of the range where its
+/// envelope decoded, and the one its content contrasts with most when both
+/// did. `None` when neither did: no plate the hint can name would help.
+fn plate_color(envelope: &report::AlphaEnvelope, content_luma: u8) -> Option<report::PlateColor> {
+    let reads_over = |luma: u8| {
+        envelope
+            .probes
+            .iter()
+            .any(|probe| probe.decoded && probe.background_luma == luma)
+    };
+    let (over_white, over_black) = (reads_over(u8::MAX), reads_over(u8::MIN));
+    if over_white && (content_luma < 128 || !over_black) {
+        Some(report::PlateColor::White)
+    } else {
+        over_black.then_some(report::PlateColor::Black)
+    }
+}
+
 /// Assemble the public report from ladder output. Each detection's content
 /// is the scanner's one reading of the reconciled content
 /// (`engine::content::read`): `raw` the original payload, `eci` and `fnc1`
@@ -781,13 +799,9 @@ fn build_report(
         });
         // …and the canonical remedy: an opaque plate behind the symbol —
         // robust everywhere, transparent look preserved around it.
-        hints.push(Hint::AddBackgroundPlate {
-            color: if a.content_luma < 128 {
-                report::PlateColor::White
-            } else {
-                report::PlateColor::Black
-            },
-        });
+        if let Some(color) = plate_color(envelope, a.content_luma) {
+            hints.push(Hint::AddBackgroundPlate { color });
+        }
     }
     let own_pixels = alpha.is_none().then_some(planes);
     let detections = outcome

@@ -428,6 +428,41 @@ fn palette_probes_answer_per_color_verdicts() {
     )));
 }
 
+/// The plate is a background the design was read over, whatever the ink
+/// around it weighs: white modules under a wide dark drawing need a black
+/// plate, and a white one would hide them.
+#[test]
+fn the_plate_is_a_background_the_design_reads_over() {
+    let code = qr_rgba(&qr_luma(URL), [255, 255, 255, 255], [0, 0, 0, 0]);
+    let (width, height) = code.dimensions();
+    let mut sheet = image::RgbaImage::new(width, height * 3);
+    image::imageops::replace(&mut sheet, &code, 0, 0);
+    for y in height..height * 3 {
+        for x in 0..width {
+            sheet.put_pixel(x, y, image::Rgba([10, 10, 10, 255]));
+        }
+    }
+    let report = unbudgeted_scanner()
+        .scan(ImageInput::encoded(&png(&sheet)))
+        .unwrap();
+    assert_eq!(report.detections[0].content.text, URL);
+    let alpha = report.alpha.as_ref().expect("transparent input");
+    assert!(alpha.content_luma < 128, "the drawing outweighs the code");
+    let envelope = alpha.envelope.as_ref().expect("full profile, no budget");
+    assert_eq!(envelope.placement, AlphaPlacement::DarkOnly);
+    let plates: Vec<&Hint> = report
+        .hints
+        .iter()
+        .filter(|h| matches!(h, Hint::AddBackgroundPlate { .. }))
+        .collect();
+    assert_eq!(
+        plates,
+        [&Hint::AddBackgroundPlate {
+            color: PlateColor::Black
+        }]
+    );
+}
+
 /// The palette parser is the single seam: colors only — the flatten
 /// keywords are modes, not colors.
 #[test]

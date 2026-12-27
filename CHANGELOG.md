@@ -199,6 +199,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **`add_background_plate` names a colour the design was read over.** It could
+  name white for white squares beside a dark drawing.
 - **MCP server: scans sent together wait their turn.** An agent that sent six
   pictures at once got two answers and four `QRSMCP_BUSY` errors, and had to
   guess that it should send them again. Two scans still run at a time in one

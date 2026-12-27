@@ -1094,9 +1094,11 @@ pub enum Hint {
     /// The canonical REMEDY for a background-dependent transparent design:
     /// add an opaque plate (rounded rectangle + quiet-zone margin) behind
     /// the symbol in the artwork — robust everywhere, transparent look
-    /// preserved around it. Fires alongside `alpha_background_dependent`.
+    /// preserved around it. Fires alongside `alpha_background_dependent`, when
+    /// the design was read over white or over black.
     AddBackgroundPlate {
-        /// Plate color that maximizes contrast with the design's content.
+        /// A plate color the design was read over; the one that contrasts most
+        /// with its content when it was read over both.
         color: PlateColor,
     },
 }

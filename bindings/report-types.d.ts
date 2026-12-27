@@ -463,7 +463,8 @@ export type Hint =
   /**
    * The canonical remedy: add an opaque plate (rounded rectangle +
    * quiet-zone margin) behind the symbol — robust everywhere, transparent
-   * look preserved around it. Fires alongside alpha_background_dependent.
+   * look preserved around it. Fires alongside alpha_background_dependent,
+   * with a color the design was read over.
    */
   | { hint: "add_background_plate"; color: "white" | "black" };
 
