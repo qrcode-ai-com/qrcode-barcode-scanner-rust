@@ -349,6 +349,8 @@ mod tests {
         assert_eq!(bars(EAN13.1), Some((26, 242)));
         assert_eq!(bars(&[EAN13.1, &light(7)].concat()), Some((26, 242)));
         assert_eq!(bars(&["0", EAN13.1].concat()), Some((26, 242)));
+        // as much of it wherever the bars start in the row
+        assert_eq!(bars(&[&light(5), EAN13.1].concat()), Some((26, 242)));
     }
 
     #[test]
