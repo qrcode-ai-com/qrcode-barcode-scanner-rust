@@ -16,7 +16,8 @@ installed JupyterLab and the extension's wheel. In order, and stopping at the fi
      its module's SHA-256 and the engine version that loaded; the panel's four other links are
      checked here;
   5. tests/file-browser.mjs right-clicks the copy in the file browser and runs "Scan for QR codes
-     and barcodes", which reads it through the server's contents API: both codes, twice. With
+     and barcodes", which reads it through the server's contents API: both codes, twice. The browser
+     console must not say that this JupyterLab is outside the versions the extension asks for. With
      QRSCAN_SCREENSHOT set to a path, it then saves the picture of that page there;
   6. the same command on an image with no code, then on a broken PNG: the panel says that the scan
      finished without a code, then that the engine refused the file, with its error code;

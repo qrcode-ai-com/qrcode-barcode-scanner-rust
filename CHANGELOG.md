@@ -248,6 +248,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   when nothing else shows beside the codes read: a small Data Matrix, Aztec or
   PDF417, some QR Codes of modules under two pixels wide, and a barcode under
   about 40 pixels high (spec/07, property 2).
+- **The JupyterLab extension 0.1.8 asks for JupyterLab 4.0.0 or later**, as its
+  `package.json` always did. The built files of 0.1.7 asked for 4.6.6, the JupyterLab
+  that the builder knows: the browser console of an older one said "Unsatisfied
+  version", and the scan worked all the same.
 - **The PHP README says what a scan started by cron needs**: the full path of `qrscan`,
   and that of `php` in the official Docker image. The `PATH` of cron often leaves
   `/usr/local/bin` out.

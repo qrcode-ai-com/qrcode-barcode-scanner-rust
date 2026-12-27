@@ -3,6 +3,10 @@
 What each version of the JupyterLab extension `jupyterlab-qrcode-barcode-scanner` changed. The dates
 are those of the releases on PyPI; the newest entry carries the date it was prepared.
 
+## 0.1.8 (27 December 2026)
+
+- The browser console of a JupyterLab older than 4.6.6 no longer says "Unsatisfied version" for this extension. Version 0.1.7 worked there, but its built files asked for the JupyterLab they were built with. They now ask for JupyterLab 4.0.0 or later, as `package.json` always did.
+
 ## 0.1.7 (26 December 2026)
 
 - The keyboard enters the engine's full report in every browser, Safari included, and a screen reader says its name.

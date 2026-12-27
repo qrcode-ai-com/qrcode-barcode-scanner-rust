@@ -132,7 +132,7 @@ The engine's [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode
 ## Privacy and limits
 
 - An image from your computer never leaves the browser tab. A file of the file browser is read through your own Jupyter server, which already serves it to the tab. The extension sends no telemetry and makes no other request.
-- It needs JupyterLab 4 and is tested on JupyterLab 4.7.0. In Jupyter Notebook 7, tested on 7.7.0, the panel opens over the file list. Versions up to 0.1.4 work in JupyterLab only: in Notebook, their menu entry opens nothing.
+- It needs JupyterLab 4 and is tested on JupyterLab 4.0.0, the oldest one, and 4.7.0. In Jupyter Notebook 7, tested on 7.7.0, the panel opens over the file list. In Notebook 7.0.0 the Enter key closes the panel: press Space instead. Versions up to 0.1.4 work in JupyterLab only: in Notebook, their menu entry opens nothing.
 - An image may measure up to 10,000 pixels on a side and 64 million pixels.
 - A `full` scan of a large image can keep the tab busy for a few seconds.
 - A content security policy that forbids WebAssembly stops the engine from loading. The panel then shows a loading error.
@@ -167,10 +167,10 @@ python -m pip install jupyter-builder==1.3.0 build
 npm run build:prod
 python -m build
 deactivate
-python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.7-py3-none-any.whl
+python -m pip install dist/jupyterlab_qrcode_barcode_scanner-0.1.8-py3-none-any.whl
 ```
 
-`npm test` scans the test image with the bundled engine in the three profiles and checks the exact lines the panel shows. `npm run build:prod` refuses an engine whose WebAssembly module does not match its published SHA-256. The project's checks then install the wheel in a new JupyterLab, scan through the panel and from the file browser in Chrome, and uninstall it.
+`npm test` scans the test image with the bundled engine in the three profiles and checks the exact lines the panel shows. `npm run build:prod` refuses an engine whose WebAssembly module does not match its published SHA-256, and an extension that asks for a narrower range of JupyterLab versions than `package.json` does. The project's checks then install the wheel in a new JupyterLab, scan through the panel and from the file browser in Chrome, and uninstall it.
 
 ## Licensing
 

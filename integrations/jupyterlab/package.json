@@ -1,6 +1,6 @@
 {
   "name": "@qrcode-ai-com/jupyterlab-qrcode-barcode-scanner",
-  "version": "0.1.7",
+  "version": "0.1.8",
   "private": true,
   "description": "Scan QR codes and barcodes in JupyterLab: right-click an image in the file browser and read the exact text of each code, in your browser, with no upload.",
   "keywords": [
@@ -40,7 +40,7 @@
   },
   "scripts": {
     "build": "npm run build:lib && jupyter-builder build --development True .",
-    "build:prod": "npm run clean && npm run build:lib && jupyter-builder build . && node scripts/notices.mjs",
+    "build:prod": "npm run clean && npm run build:lib && jupyter-builder build . && node scripts/shared-versions.mjs && node scripts/notices.mjs",
     "build:lib": "tsc",
     "clean": "node scripts/clean.mjs",
     "test": "node --test tests/*.test.mjs"
@@ -70,6 +70,14 @@
   },
   "jupyterlab": {
     "extension": true,
-    "outputDir": "jupyterlab_qrcode_barcode_scanner/labextension"
+    "outputDir": "jupyterlab_qrcode_barcode_scanner/labextension",
+    "sharedPackages": {
+      "@jupyterlab/application": { "requiredVersion": "^4.0.0" },
+      "@jupyterlab/apputils": { "requiredVersion": "^4.0.0" },
+      "@jupyterlab/filebrowser": { "requiredVersion": "^4.0.0" },
+      "@jupyterlab/launcher": { "requiredVersion": "^4.0.0" },
+      "@jupyterlab/ui-components": { "requiredVersion": "^4.0.0" },
+      "@lumino/widgets": { "requiredVersion": "^2.0.0" }
+    }
   }
 }

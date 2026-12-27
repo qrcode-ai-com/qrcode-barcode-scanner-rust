@@ -1,7 +1,8 @@
 // The file browser route, in a running JupyterLab: right-click the sample in the file browser,
 // choose "Scan for QR codes and barcodes", and check that the panel reads that file (through the
 // Jupyter server's contents API) and lists both codes, first with the default profile, then full.
-// Then the keyboard opens the full report and enters its box.
+// Then the keyboard opens the full report and enters its box. The browser console must not say that
+// the running JupyterLab is outside the versions the extension asks for ("Unsatisfied version").
 //
 //   node file-browser.mjs URL FILE_NAME OUT_JSON [--screenshot PNG] [--channel NAME]
 //   node file-browser.mjs URL FILE_NAME OUT_JSON --state STATE --summary TEXT [--channel NAME]
@@ -38,9 +39,14 @@ const FINAL = ['result', 'empty', 'inconclusive', 'error'];
 
 const browser = await chromium.launch({ headless: true, channel: flags.channel });
 const seen = [];
+const unsatisfied = [];
 let failed = false;
 try {
   const page = await browser.newPage({ viewport: { width: 1360, height: 860 }, deviceScaleFactor: 2 });
+  page.on('console', (message) => {
+    // Other extensions may warn for themselves: the address of the script says which one spoke.
+    if (/satisf/i.test(message.text()) && message.location().url.includes('/jupyterlab-qrcode-barcode-scanner/')) unsatisfied.push(message.text());
+  });
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 120000 });
   const item = page.locator('.jp-DirListing-item', { hasText: fileName }).first();
   await item.waitFor({ timeout: 120000 });
@@ -87,6 +93,9 @@ try {
     await page.keyboard.press('Shift+Tab');
     await page.keyboard.press('Enter');
   }
+  console.log(`console: ${unsatisfied.length} version warnings of the extension`);
+  for (const text of unsatisfied) console.error(`  ${text}`);
+  if (unsatisfied.length > 0) failed = true;
   if (flags.screenshot) {
     // A new JupyterLab asks once about its news: answer No, as a person does before a picture.
     await page.getByRole('button', { name: 'No', exact: true }).click({ timeout: 10000 }).catch(() => {});
@@ -99,5 +108,5 @@ try {
 } finally {
   await browser.close();
 }
-await writeFile(out, `${JSON.stringify({ opened: url, file: fileName, scans: seen, passed: !failed }, null, 2)}\n`);
+await writeFile(out, `${JSON.stringify({ opened: url, file: fileName, scans: seen, unsatisfied, passed: !failed }, null, 2)}\n`);
 process.exit(failed ? 1 : 0);
