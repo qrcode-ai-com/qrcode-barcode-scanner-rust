@@ -459,7 +459,7 @@ extracted helper passed its own test on engine 0.14.0.
 | [GitHub Debian packages](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.15.0) | 0.15.0-1 | Debian 12 and Ubuntu 24.04, amd64 and arm64 |
 | [AUR · qrcode-barcode-scanner-bin](https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin) | 0.15.0-1 | Arch Linux x86_64 and Arch Linux ARM aarch64 |
 | [Fedora COPR](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/) | 0.15.0-1 | Fedora 43, 44, 45 and Rawhide, Enterprise Linux 9 and 10 with EPEL, x86_64 and aarch64 |
-| [openSUSE Build Service](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0-1.1 | openSUSE Tumbleweed, x86_64 |
+| [openSUSE Build Service](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner) | 0.15.0-1.1 | openSUSE Tumbleweed, x86_64 and aarch64 |
 | [Ubuntu PPA](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) | 0.15.0-1~ppa1 | Ubuntu 24.04 and 26.04, amd64 and arm64 |
 | [Snap Store](https://snapcraft.io/qrcode-barcode-scanner) | `latest/stable` | Ubuntu and any Linux system with snapd, amd64 and arm64 |
 | [GitHub Fedora RPMs](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/rpm-packages-v0.15.0) | 0.15.0-1.fc44 | Fedora 44, x86_64 and aarch64 |
@@ -521,7 +521,7 @@ sudo zypper addrepo https://download.opensuse.org/repositories/home:/qrcode-ai-c
 sudo zypper install qrcode-barcode-scanner
 ```
 
-The [openSUSE page](obs/README.md) shows a first scan and says what to use on Leap and on ARM.
+On an ARM computer, write `openSUSE_Factory_ARM` instead of `openSUSE_Tumbleweed` in the address. The [openSUSE page](obs/README.md) shows a first scan and says what to use on Leap.
 
 On any other Linux system, the
 [AppImage](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.15.0)

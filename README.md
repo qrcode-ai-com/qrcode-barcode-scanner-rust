@@ -413,7 +413,7 @@ sudo zypper addrepo https://download.opensuse.org/repositories/home:/qrcode-ai-c
 sudo zypper install qrcode-barcode-scanner
 ```
 
-The [openSUSE guide](distribution/obs/README.md) shows a first scan and says what to use on Leap and on ARM.
+On an ARM computer, write `openSUSE_Factory_ARM` instead of `openSUSE_Tumbleweed` in the address. The [openSUSE guide](distribution/obs/README.md) shows a first scan and says what to use on Leap.
 
 With [Wasmer](https://wasmer.io/qrcode-ai-com/qrcode-barcode-scanner), run `qrscan` as a WebAssembly module on an
 image of the current folder. The [Wasmer guide](distribution/wasmer/README.md) gives its limits.
