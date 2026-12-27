@@ -427,6 +427,7 @@ jobs:
       # Every program that reads GitHub without a token says what to do when the hosted machine's
       # quota is spent.
       - run: python3 scripts/test-github-quota.py
+      - run: python3 scripts/test-mcp-registry.py
       - run: python3 scripts/test-licensing.py
       - run: node integrations/openclaw/test/runtime-license.mjs
       - run: python3 scripts/build-readme-licensing.py --check

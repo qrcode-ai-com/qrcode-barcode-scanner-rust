@@ -1774,7 +1774,10 @@ dispatch from canonical `main`. It checks the exact npm archive and the
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. Run 51992812165 listed 0.4.3 on 26 December 2026 as the
+workflow for review. From the version after 0.4.3, the listing also names the MCP
+Bundle, for the apps that install a server without Node.js: push the `mcpb-v` tag
+first, because the helper downloads the published bundle, checks that it holds
+the files of the npm package, and adds its address and SHA-256. Run 51992812165 listed 0.4.3 on 26 December 2026 as the
 latest version. Run 51795904177 listed 0.4.2 on 25 December 2026. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
 attempt: the first met GitHub's anonymous quota. Run 50963785305 listed 0.4.0 on
 22 December 2026 and run 48722715838 listed 0.3.7 on 11 December 2026. The Registry keeps them, and 0.3.1 to 0.3.6, as published

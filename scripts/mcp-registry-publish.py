@@ -12,6 +12,7 @@ import subprocess
 import tarfile
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 from urllib.error import HTTPError
 from urllib.parse import quote
@@ -31,6 +32,12 @@ PUBLISHER_URL = (
     "mcp-publisher_linux_amd64.tar.gz"
 )
 PUBLISHER_SHA256 = "00b21004149a4ce66f0782508ae4a2bce67d1bea395a8da0bd8028159fb59579"
+# The MCP Bundle of the same version, for the apps that install a server without Node.js. The registry lists it as a
+# second package. It holds the published npm files, so it exists only after npm and the mcpb-v tag.
+BUNDLE_URL = f"https://github.com/{REPOSITORY}/releases/download/mcpb-v{VERSION}/qrcode-barcode-scanner-{VERSION}.mcpb"
+# The last version listed with npm alone: a listed version never changes. Written as numbers, because agents-release.py
+# moves the version written in this file to the next one.
+NPM_ONLY = (0, 4, 3)
 PUBLIC_VERSION = f"{REGISTRY}/v0.1/servers/{quote(SERVER, safe='')}/versions/{VERSION}?include_deleted=true"
 
 
@@ -41,7 +48,7 @@ def require(condition, message):
 
 class RegistryRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        if req.full_url == PUBLISHER_URL and newurl.startswith("https://release-assets.githubusercontent.com/"):
+        if req.full_url in (PUBLISHER_URL, BUNDLE_URL) and newurl.startswith("https://release-assets.githubusercontent.com/"):
             return super().redirect_request(req, fp, code, msg, headers, newurl)
         raise ValueError("unexpected redirect from a release source")
 
@@ -60,9 +67,6 @@ def fetch(url, *, payload=None, limit=1024 * 1024, allow_missing=False):
             require(error.headers.get("x-ratelimit-remaining") != "0",
                     "the anonymous GitHub quota of this machine is spent: rerun the failed jobs to get another machine")
             error.close()
-            # Hosted machines share their addresses, and GitHub counts anonymous reads by address.
-            require(error.headers.get("x-ratelimit-remaining") != "0",
-                    "the anonymous GitHub quota of this machine is spent: rerun the failed jobs to get another machine")
             raise
         response = error
     with response:
@@ -134,7 +138,26 @@ def package_metadata():
         members = [item for item in bundle.getmembers() if item.name == "package/server.json"]
         require(len(members) == 1 and members[0].isfile(), "npm archive needs one regular server.json")
         require(bundle.extractfile(members[0]).read() == source, "npm server.json differs from the release source")
+    if tuple(map(int, VERSION.split("."))) > NPM_ONLY:
+        manifest = with_bundle(manifest, fetch(BUNDLE_URL, limit=40 * 1024 * 1024)[1], archive)
+        source = json.dumps(manifest, ensure_ascii=False, indent=2).encode() + b"\n"
     return source, manifest
+
+
+def with_bundle(manifest, bundle, npm_archive):
+    """server.json with the MCP Bundle as its second package, once the bundle is proved to hold the npm package."""
+    with zipfile.ZipFile(io.BytesIO(bundle)) as files, tarfile.open(fileobj=io.BytesIO(npm_archive), mode="r:gz") as npm:
+        require(json.loads(files.read("manifest.json"))["version"] == VERSION, "the MCP Bundle is of another version")
+        inside = f"node_modules/{PACKAGE}/"
+        held = {name.removeprefix(inside): files.read(name) for name in files.namelist()
+                if name.startswith(inside) and not name.endswith("/")}
+        published = {item.name.removeprefix("package/"): npm.extractfile(item).read()
+                     for item in npm.getmembers() if item.isfile()}
+        require(held == published, "the MCP Bundle holds other files than the published npm package")
+    return {**manifest, "packages": [*manifest["packages"], {
+        "registryType": "mcpb", "identifier": BUNDLE_URL,
+        "fileSha256": hashlib.sha256(bundle).hexdigest(), "transport": {"type": "stdio"},
+    }]}
 
 
 def version_missing(manifest):
