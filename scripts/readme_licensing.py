@@ -4,13 +4,10 @@ import re
 START = '<!-- qrscan-source-license:v1 -->'
 END = '<!-- /qrscan-source-license:v1 -->'
 ROOT = 'https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/'
-# READMEs that a registry shows as the page of a package. Their readers have no checkout, so the
-# section speaks of the project and of the installed package.
-PACKAGED = (
-    'integrations/jupyterlab/README.md',
-    'integrations/napari/README.md',
-    'integrations/vscode/README.md',
-)
+# Folders whose READMEs a registry, a store or a marketplace shows as the page of a package. Their
+# readers have no checkout, so the section speaks of the project and of the installed package. A
+# folder, not a list of files: a new package gets the right words without a change here.
+PACKAGED = ('bindings/', 'crates/', 'distribution/', 'integrations/')
 
 
 def packaged_license_section():
@@ -44,10 +41,10 @@ def license_section():
 
 
 def with_license(text, path=None):
-    """TEXT with its license section: the packaged wording for the README at PATH when it is PACKAGED."""
+    """TEXT with its license section: the packaged wording for a README at PATH in a PACKAGED folder."""
     if START in text or END in text:
         if text.count(START) != 1 or text.count(END) != 1:
             raise ValueError('Repeated or incomplete source-license section')
         text = re.sub(re.escape(START) + r'.*?' + re.escape(END), '', text, flags=re.S)
-    section = packaged_license_section() if str(path) in PACKAGED else license_section()
+    section = packaged_license_section() if str(path).startswith(PACKAGED) else license_section()
     return text.rstrip() + '\n\n' + section
