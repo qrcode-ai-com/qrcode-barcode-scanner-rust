@@ -123,5 +123,13 @@
     ],
     "sentence": "This film reads the code on a box in a Node-RED flow, checks it against the list of the day and turns a lamp from red to green, in 37 seconds",
     "poster": "Film: the tiles of a QR code on a cardboard box flip into the glowing letters CLAY BOX, beside the words Red, Red, Read"
+  },
+  "rust": {
+    "film": "https://www.youtube.com/watch?v=QmjS2ZhX_DE",
+    "pages": [
+      "crates/qrcode-ai-scanner/README.md"
+    ],
+    "sentence": "This film reads four codes on a market table with a few lines of Rust, then goes slowly inside one scan, down to six bytes lost under cherry juice and found again, in 37 seconds",
+    "poster": "Film: cherry juice splashes on a QR code made of coloured blocks, beside the words Scan codes in Rust"
   }
 }

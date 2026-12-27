@@ -93,9 +93,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   package, the agents, GitHub Actions, the Firefox add-on, VS Code, Obsidian, Joomla,
   ComfyUI, WordPress and n8n, with captions in 40 languages. Each package page names
   the packages for the other languages, and says where to report a problem.
-- **The pages of the HTTP service and of the Node-RED node have their films too.** A
-  container answers with the text of delivery photos, and a flow turns a lamp green
-  when the code of a box is on the list. The captions are in 40 languages.
+- **The HTTP service, the Node-RED node and the Rust crate have their films too.** A
+  container answers with the text of delivery photos, a flow turns a lamp green when
+  the code of a box is on the list, and one scan is shown slowly from the inside. The
+  captions are in 40 languages.
 - **The license lines speak to the reader of a package.** They say what covers the
   package and what covers the engine in it, without the paths of a checkout.
 - **The Python site, the notebooks and the two demos show a film too.** Each one is
