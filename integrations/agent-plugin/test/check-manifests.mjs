@@ -424,6 +424,25 @@ await check('the README pins the current Pi package', async () => {
   return pin;
 });
 
+// DeepSeek Harness: package.json names one layer, the layer adds only the skill provider that ships
+// with the harness, and the expression in it leads to the skills folder of the package. The harness
+// evaluates that text as JavaScript with `baseUrl` in the package or in the profile that holds it.
+await check('DeepSeek Harness bundle', async () => {
+  const pkg = await json('package.json');
+  expect(pkg.dsh?.bundle?.patch === './cordis.patch.yml', `package.json names the layer ${pkg.dsh?.bundle?.patch}`);
+  expect(pkg.keywords.includes('dsh-plugin'), 'package.json lacks the keyword dsh-plugin, which the plugin pages search');
+  const layer = await read('cordis.patch.yml');
+  const rows = [...layer.matchAll(/^ +name: '([^']+)'$/gm)].map((match) => match[1]);
+  expect(same(rows, ['@deepseek-ai/dsh-skill-filesystem']), `cordis.patch.yml loads ${rows.join(', ')}`);
+  const expressions = [...layer.matchAll(/!!js "([^"]+)"/g)].map((match) => match[1]);
+  expect(expressions.length === 1, `cordis.patch.yml holds ${expressions.length} expressions, expected one`);
+  const folder = new Function('baseUrl', `return ${expressions[0]}`)(pathToFileURL(join(stage, 'cordis.patch.yml')).href);
+  expect(existsSync(join(folder, NAME, 'SKILL.md')), `the layer reads skills in ${folder}`);
+  const shots = await json('screenshots.json');
+  expect(shots.length >= 1 && shots.length <= 8 && shots.every((url) => url.startsWith('https://raw.githubusercontent.com/qrcode-ai-com/')), 'screenshots.json does not list 1 to 8 of our pictures');
+  return `${rows.length} row, ${shots.length} pictures`;
+});
+
 // The README: every link stays inside the stage or is absolute.
 await check('README links work in the plugin repository', async () => {
   const readme = await read('README.md');

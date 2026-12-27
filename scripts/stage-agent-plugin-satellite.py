@@ -6,7 +6,7 @@
   stage-agent-plugin-satellite.py --self-test
 
 Coding agents install a plugin from the root of a small repository: Claude Code, Codex, Cursor,
-Copilot, Gemini CLI, Kiro, Antigravity, Kimi, Junie, Factory, Devin, goose, Pi and OpenCode clone
+Copilot, Gemini CLI, Kiro, Antigravity, Kimi, Junie, Factory, Devin, goose, Pi, OpenCode and dsh clone
 or download that root, and the engine repository is far too heavy to be it. The bundle therefore
 lives in a repository of its own, qrcode-ai-com/qrcode-barcode-scanner-plugin, whose content is
 never edited by hand: `stage` writes it from one commit of this repository.
@@ -60,7 +60,7 @@ REQUIRED = ("plugin.json", "mcp.json", ".mcp.json", "mcp_config.json", ".claude-
             "kimi.plugin.json", "kimi/locales/zh-CN.json", "dev.kiro/INSTRUCTIONS.md", ".junie-extension/marketplace.json",
             "junie/qrcode-barcode-scanner/extension.json", "junie/qrcode-barcode-scanner/mcp/.mcp.json",
             "goose/qrscan-extension.yaml", "rules/qrcode-barcode-scanner.mdc",
-            "rules/qrcode-barcode-scanner.md", "package.json",
+            "rules/qrcode-barcode-scanner.md", "package.json", "cordis.patch.yml", "screenshots.json",
             "opencode/plugin.mjs", "pi/extension.js", "README.md", "LICENSE",
             "skills/qrcode-barcode-scanner/SKILL.md", "assets/logo.svg",
             f"{CLAUDE_LISTING}/.claude-plugin/plugin.json", f"{CLAUDE_LISTING}/README.md",

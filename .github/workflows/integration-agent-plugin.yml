@@ -86,7 +86,7 @@ jobs:
           python3 - "$RUNNER_TEMP/pack.json" <<'PY'
           import json, sys
           files = {row["path"] for row in json.load(open(sys.argv[1]))[0]["files"]}
-          need = {"package.json", "opencode/plugin.mjs", "pi/extension.js", "LICENSE", "README.md",
+          need = {"package.json", "cordis.patch.yml", "opencode/plugin.mjs", "pi/extension.js", "LICENSE", "README.md",
                   "skills/qrcode-barcode-scanner/SKILL.md", "skills/qrcode-barcode-scanner/scripts/scan.mjs"}
           missing = sorted(need - files)
           print(f"{len(files)} files packed; missing: {missing or 'none'}")

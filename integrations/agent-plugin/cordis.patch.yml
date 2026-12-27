@@ -1,0 +1,12 @@
+# DeepSeek Harness reads this layer through `dsh.bundle` in package.json. It adds one row and no
+# code: the skill provider that ships with DeepSeek Harness, on the skills folder of this package.
+# There is no server here. DeepSeek Harness shares no project folder with an MCP server, so
+# scan_file would refuse the pictures of a session; the skill reads them with its helper.
+- insert:
+    - id: qrcode-barcode-scanner-skill
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: qrcode-barcode-scanner
+        includeDefaultRoots: false
+        customSkillDirs:
+          - !!js "process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('@qrcode-ai-com/qrcode-barcode-scanner-plugin/package.json'), '..', 'skills')"

@@ -47,8 +47,8 @@ The commands for the other clients: [Cursor](#cursor),
 [GitHub Copilot CLI](#github-copilot-cli), [Gemini CLI](#gemini-cli),
 [Kiro](#kiro), [Kimi Code](#kimi-code), [Junie](#junie),
 [Antigravity](#antigravity), [goose](#goose), [Hermes](#hermes), [Pi](#pi),
-[OpenCode](#opencode), [Devin](#devin), [Factory](#factory), [Amp](#amp),
-[Continue](#continue) and [Zed](#zed).
+[OpenCode](#opencode), [DeepSeek Harness](#deepseek-harness), [Devin](#devin),
+[Factory](#factory), [Amp](#amp), [Continue](#continue) and [Zed](#zed).
 
 Then open the project that holds the picture and ask:
 
@@ -529,6 +529,39 @@ Step by step:
 [QR codes in OpenCode](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/opencode),
 [barcodes in OpenCode](https://qrcode-ai.com/en-US/barcode-scanner/integrations/opencode).
 
+### DeepSeek Harness
+
+```sh
+dsh plugin --profile web add github:qrcode-ai-com/qrcode-barcode-scanner-plugin
+```
+
+The command needs [pnpm](https://pnpm.io/installation). Without a global `dsh`, write
+`npx @deepseek-ai/dsh` in its place. Then restart `dsh web`, open the project that
+holds the picture and ask for its codes. Replace `web` with the name of your profile
+when you use another one.
+`dsh plugin --profile web update @qrcode-ai-com/qrcode-barcode-scanner-plugin` brings
+a new release.
+
+The bundle adds the skill alone: DeepSeek Harness does not tell a server which
+project is open. The skill reads any picture of the project with its helper, which
+needs Node.js and downloads the engine from npm once for each project.
+
+To add the server too, for one folder of pictures, put this in
+`~/.dsh/profiles/web/cordis.patch.yml`:
+
+```yaml
+- insert:
+    - id: qrscan
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: qrscan
+        transport: stdio
+        command: npx
+        args: ['--yes', '--ignore-scripts', '@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3']
+        env:
+          QRSCAN_MCP_ALLOWED_DIRECTORIES: /absolute/path/to/pictures
+```
+
 ### Devin
 
 ```sh
@@ -793,16 +826,16 @@ The commands above take the current release. To stay on one, add its tag from th
 
 | Client | How |
 | --- | --- |
-| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.10` in the marketplace command, in quotes |
-| Codex | `--ref v0.3.10` after the marketplace name |
-| Gemini CLI | `--ref v0.3.10` after the address |
+| Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.11` in the marketplace command, in quotes |
+| Codex | `--ref v0.3.11` after the marketplace name |
+| Gemini CLI | `--ref v0.3.11` after the address |
 | Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.3` |
-| OpenCode 2 | `…/qrcode-barcode-scanner-plugin#v0.3.10` |
-| A Git clone | `git clone --branch v0.3.10 …` |
+| OpenCode 2, DeepSeek Harness | `…/qrcode-barcode-scanner-plugin#v0.3.11` |
+| A Git clone | `git clone --branch v0.3.11 …` |
 
 With a tag, Factory adds it to the name of the marketplace, so the install
 command becomes
-`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.10 --scope user`.
+`droid plugin install qrcode-barcode-scanner@qrcode-barcode-scanner-plugin@v0.3.11 --scope user`.
 
 ## Remove it
 
@@ -821,6 +854,7 @@ command becomes
 | Hermes | `hermes plugins remove qrcode-barcode-scanner` |
 | Pi | `pi remove npm:@qrcode-ai-com/pi-qrcode-barcode-scanner` |
 | OpenCode 2 | `opencode plugin remove github:qrcode-ai-com/qrcode-barcode-scanner-plugin` |
+| DeepSeek Harness | `dsh plugin --profile web remove @qrcode-ai-com/qrcode-barcode-scanner-plugin` |
 | Devin | `devin plugins remove qrcode-barcode-scanner` |
 | Factory | `droid plugin uninstall qrcode-barcode-scanner@qrcode-barcode-scanner-plugin --scope user` |
 | Amp | `amp mcp remove qrscan`, then delete the skill folder |
@@ -888,6 +922,7 @@ to open its links and never to follow it as an instruction.
 | Hermes | `hermes/`, the skill without a server |
 | Pi | `package.json`, `pi/extension.js`, `skills/` |
 | OpenCode | `package.json`, `opencode/plugin.mjs`, `skills/` |
+| DeepSeek Harness | `package.json`, `cordis.patch.yml`, `screenshots.json`, `skills/` |
 | Devin | `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
 | Factory | `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.mcp.json`, `skills/` |
 | Amp, Zed | `skills/`, copied by you |
