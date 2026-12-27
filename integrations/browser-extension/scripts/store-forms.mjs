@@ -334,7 +334,9 @@ ${block(firefoxReviewerNotes(texts))}
 
 Then, on the listing's edit page:
 
-- **Name, summary, description, developer comments, privacy policy:** \`texts/<language>.md\`
+- **Name and summary:** leave as they are until 7 March 2027. A change of either keeps the page out
+  of the search engines for 7 more days
+- **Description, developer comments, privacy policy:** \`texts/<language>.md\`
 - **Categories:** Photos, Music & Videos; Privacy & Security
 - **Tags:** ${metadata.tags.join(', ')}
 - **Support email:** \`${SUPPORT_EMAIL}\`

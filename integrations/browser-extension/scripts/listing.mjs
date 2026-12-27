@@ -163,8 +163,8 @@ ${license.trimEnd()}
 `;
   return {
     categories: { firefox: ['photos-music-videos', 'privacy-security'] },
-    name: byLanguage(listings, 'name'),
-    summary: byLanguage(listings, 'summary'),
+    // No name and no summary: a change of either keeps an add-on younger than 90 days out of the
+    // search engines for 7 more days, and a field left out keeps its value. Until 7 March 2027.
     description: byLanguage(listings, 'description'),
     developer_comments: byLanguage(listings, 'developer_comments'),
     privacy_policy: byLanguage(listings, 'privacy_policy'),

@@ -786,6 +786,11 @@ const regionOf = (language) => ({ 'en-US': 'en-US', 'en-CA': 'en-GB', 'es-AR': '
   ?? Object.keys(routes).find((region) => region === language)
   ?? Object.keys(routes).find((region) => region.split('-')[0] === language);
 
+// The film of the add-on, in English with captions in 40 languages.
+const FILM = 'https://www.youtube.com/watch?v=AQG6EoAth6g';
+// The public page names it in the other 35 languages.
+const FILMLESS = ['dsb', 'fa', 'fur', 'fy-NL', 'hsb', 'ia', 'ka', 'kab', 'sq'];
+
 test('the Firefox metadata holds every language and the licenses', () => {
   const texts = listingTexts();
   const listings = firefoxListings(texts);
@@ -802,9 +807,13 @@ test('the Firefox metadata holds every language and the licenses', () => {
       assert.ok(entry[key], `${language} ${key}`);
       // The store turns an e-mail address in these fields into a link to its own home page.
       assert.doesNotMatch(entry[key], /@/, `${language} ${key} has no e-mail address`);
-      assert.equal(metadata[key][language], entry[key]);
       assert.doesNotMatch(entry[key], /\u2014|chrome/i, `${language} ${key}`);
     }
+    for (const key of ['description', 'developer_comments', 'privacy_policy']) {
+      assert.equal(metadata[key][language], entry[key]);
+    }
+    // One plain link leads to the film: the store shows no player and keeps no video tag.
+    assert.equal(entry.description.split(`](${FILM})`).length - 1, FILMLESS.includes(language) ? 0 : 1, `${language} and the film`);
     assert.equal(metadata.version.release_notes[language], entry.release_notes);
     const links = siteLinks(entry.description);
     if (['dsb', 'hsb', 'kab'].includes(language)) {
@@ -826,6 +835,9 @@ test('the Firefox metadata holds every language and the licenses', () => {
     assert.equal(entry.description.match(/^\d\. /gm)?.length, 3, language);
     assert.equal(entry.description.match(/^- /gm)?.length, 9, language);
   }
+  // A change of the name or the summary takes the page out of the search engines: neither is sent.
+  assert.equal(metadata.name, undefined);
+  assert.equal(metadata.summary, undefined);
   // The public listing holds a homepage and a support page for each language: they stay.
   assert.equal(metadata.homepage, undefined);
   assert.equal(metadata.support_url, undefined);

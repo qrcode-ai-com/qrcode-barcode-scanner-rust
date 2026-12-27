@@ -1,8 +1,8 @@
 # Firefox Add-ons · QR Code & Barcode Scanner 0.1.11
 
 How to update the public add-on,
-<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 25 December 2026 it shows
-version 0.1.10, on the scanner engine 0.14.2, in 44 languages. No workflow in this
+<https://addons.mozilla.org/firefox/addon/qr-code-barcode-scanner/>. Since 26 December 2026 it shows
+version 0.1.11, on the scanner engine 0.15.0, in 44 languages. No workflow in this
 repository uploads to Firefox Add-ons: the account, the API key, the upload and the submission are
 the publisher's.
 
@@ -13,7 +13,7 @@ the publisher's.
 | Add-on | `build/qrcode-barcode-scanner-firefox-0.1.11.zip` |
 | SHA-256 | `e08e3ef4fc964840f915f878b42e2387ebe94b100e3cdb10469c907e45073e90` |
 | Source package | `build/qrcode-barcode-scanner-source-0.1.11.zip` |
-| SHA-256 | `078e83f54ea13d489ea35931405e36452ce4cec76936f41a16847757f34cce4a` |
+| SHA-256 | `3e2d6b69f74bd6b0ba9f7a9c14eaa0ba3cf9d6929eb91ef67bcab42ffdf90b54` |
 | Listing metadata | `build/amo-metadata.json`, written by the build from [texts.md](texts.md) and [firefox-translations.json](firefox-translations.json), 44 languages |
 | Made by | `npm ci --ignore-scripts && npm run build` in this folder, or the `browser-extension` artifact of the `integration-browser-extension` workflow |
 | Checked by | `npm run check:pins` (same bytes as [SHA256SUMS](../SHA256SUMS)), `npm run inspect`, `npm run lint:firefox` (no error, warning or notice), `npm run test:firefox-addon` (the zip installed in release Firefox), `npm run test:reproduce` (the source package rebuilds every archive) |
@@ -23,6 +23,11 @@ Rebuilding on any system with Node.js 22 or 24 gives the same bytes. If a hash d
 upload: rebuild from a clean checkout of `main`.
 
 The source package holds the texts of the listing, so its hash changes with them.
+
+**The film.** The description names it with a plain link, since the store shows no player. The public
+page has that line since 27 December 2026 in 35 languages, word for word the ones of these files. The nine others
+(dsb, fa, fur, fy-NL, hsb, ia, ka, kab, sq) do not have it. The words on screen are in English, and
+YouTube has captions in 40 languages.
 
 **What 0.1.11 changes.** The scanner engine is 0.15.0. A picture with several QR codes gives more of
 them, and fewer barcodes that are not there are shown. A screen reader says the text of each code
@@ -54,8 +59,12 @@ The API key and its secret come from the Developer Hub. They stay in the publish
 in a file of this repository. web-ext packs `build/firefox` itself; its zip holds the same files as
 the store zip above.
 
-**Fields left as they are.** The metadata holds no homepage and no support site: the public listing
-already gives each language its own, and a field that is left out keeps its value. The add-on ID and
+**Fields left as they are.** The metadata holds no name and no summary until 7 March 2027. When either
+changes in any language, the store keeps an add-on younger than 90 days out of the search engines for
+7 more days (`maybe_mark_as_noindexed` in <https://github.com/mozilla/addons-server>), and this one was
+created on 5 December 2026. `is_noindexed` in the address at the end of this page says whether the page is
+out. The metadata holds no homepage and no support site either: the public listing already gives each
+language its own, and a field that is left out keeps its value. The add-on ID and
 the address of the page stay too. The metadata carries no picture:
 with the same key, `node listing/firefox-pictures.mjs --send` puts the four new ones in place of the
 public ones, with the captions of [firefox-captions.json](firefox-captions.json) in 44 languages.

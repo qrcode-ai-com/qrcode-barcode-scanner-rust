@@ -160,6 +160,8 @@ Scan a QR code straight from your screen, without a phone. This add-on is a QR c
 2. For a screenshot or a file, open the toolbar popup, then drop, paste or choose the image.
 3. Read the format and the exact text of each code. Copy it, or open the link.
 
+[Watch the add-on at work in a 32-second film](https://www.youtube.com/watch?v=AQG6EoAth6g).
+
 **An example**
 
 The first picture on this page shows a parcel label with a QR code and a Code 128 barcode. The add-on gives two results: the address https://qrcode-ai.com/en-US and the number STOCK-4827.
