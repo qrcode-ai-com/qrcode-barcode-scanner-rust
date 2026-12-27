@@ -70,7 +70,6 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   With an earlier Flutter, or with Swift Package Manager turned off, it is a CocoaPods
   pod as before, and the minimum stays Flutter 3.35.3. The download from pub.dev grows
   from 2.6 MB to about 8 MB.
-
 - **An EAN or UPC barcode cropped to its bars reads.** The readers ask for
   light before the first bar and past the last, and a picture cut out around
   the bars holds none. The scanner now adds that light itself, in the three
@@ -89,7 +88,6 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   - a cropped barcode is looked for in the picture as a whole. In a picture
     that also holds a code of another kind, it needs its margins as before.
     A printed barcode still needs them too: other readers ask for them.
-
 - **The `full` profile reads QR Codes that were too small or too blurred.** The
   readers cut a picture in black and white before they look for a code, and a
   code whose modules take a pixel or two, or which is out of focus, does not
