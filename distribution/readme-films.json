@@ -141,5 +141,13 @@
     ],
     "sentence": "This film reads four codes on a market table with a few lines of Rust, then goes slowly inside one scan, down to six bytes lost under cherry juice and found again, in 37 seconds",
     "poster": "Film: cherry juice splashes on a QR code made of coloured blocks, beside the words Scan codes in Rust"
+  },
+  "dotnet": {
+    "film": "https://www.youtube.com/watch?v=lNQG8PjaLhM",
+    "pages": [
+      "bindings/dotnet/README.md"
+    ],
+    "sentence": "In this film short C# programs read nine codes in one photo of a shelf, add up scanned invoices and check tickets at a door, in 37 seconds",
+    "poster": "Film: four green bars form the sign # around the QR code of a label, beside the words See sharp"
   }
 }
