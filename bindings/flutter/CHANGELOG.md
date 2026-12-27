@@ -1,3 +1,23 @@
+## Unreleased
+
+* On iOS the plugin installs with Swift Package Manager from Flutter 3.44, with
+  the library already built: the Mac that builds your app needs neither CocoaPods
+  nor Rust for it. With an earlier Flutter it is a CocoaPods pod as before. The
+  minimum stays Flutter 3.35.3.
+* The bundled engine is 0.16.0; the
+  [engine changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/CHANGELOG.md)
+  lists its changes. `scan` reads more small, blurred, bent and partly covered QR
+  codes, and `scan` and `scanFrame` read an EAN or UPC barcode cropped to its bars.
+* `EngineKind` gains `qrGrid`, which takes the place of `rqrr` in new results. An
+  exhaustive `switch` over the enum has to handle it.
+* `Occurrence.surface` says what the picture shows at a QR code: light on dark or
+  dark on light, the light of its two tones, and how much of the margin on each
+  side is clear. It is null where it was not measured.
+* `versions.pipeline` is 7: code that compares it with 6 has to accept 7.
+* The package no longer carries the macOS, Linux and Windows build files of the
+  plugin template.
+* pub.dev shows the example app on iOS and on Android.
+
 ## 0.15.0
 
 * The bundled engine is 0.15.0; the

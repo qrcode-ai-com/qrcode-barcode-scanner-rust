@@ -18,8 +18,12 @@ topics:
 # scan; scripts/stage-flutter-package.py checks each entry against pub.dev's
 # screenshot rules.
 screenshots:
-  - description: The example app on an Android emulator after scanning the sample picture of a market table, its five codes outlined and listed with their format and text.
-    path: doc/screenshots/example-android.png
+  - description: The example app on an iPhone simulator. It read the five codes of a market table, a QR code, a Data Matrix, an Aztec and two barcodes, and outlines each one.
+    path: doc/screenshots/example-ios-photo.webp
+  - description: The example app on an Android emulator. Below the picture, it lists each code with its format and its text, and the score of the QR code.
+    path: doc/screenshots/example-android.webp
+  - description: The example app on an iPhone simulator, on a picture of a coffee table that holds no code. It says that no code was found.
+    path: doc/screenshots/example-ios-no-code.webp
 
 # flutter_rust_bridge 2.13.0 requires Dart 3.9.2, first bundled with
 # Flutter 3.35.3: an older SDK cannot resolve this package.
