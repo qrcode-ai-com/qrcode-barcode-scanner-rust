@@ -35,7 +35,7 @@ which was published under AGPL-3.0-or-later and keeps that license; an image bui
 
 - The engine 0.15.0: tag `v0.15.0` of
   [qrcode-ai-com/qrcode-barcode-scanner-rust](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.15.0),
-  commit `2cf442052d9c0da247a7e80f6f87db4a28c0314a`. The npm packages were built from it.
+  commit `a807a04f8dd7b46db7147f2306fa51e2ee81ce3a`. The npm packages were built from it.
 - The service: the folder `distribution/http` of the same repository, at the commit that
   `SOURCE.json` names next to `server.mjs` in the image.
 

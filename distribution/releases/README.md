@@ -120,6 +120,8 @@ python3 scripts/release-fanout.py render --engine vX.Y.Z.json   # after a releas
 - a file names a release version and no rule classifies it: classify it in `pins.toml`;
 - a mention differs from what it follows, or runs ahead of the public release: run `render`;
 - a hash of a manifest appears where no `[[value]]` rule pins it: add the rule;
+- a file of a `[[commit]]` rule names a release and a commit that is not the one of its manifest: a `held` destination moves
+  its version and its commit together;
 - a rule matches nothing any more: correct or remove it.
 
 With `--engine`, `render` also runs `scripts/sync-packaging-recipes.py write`. That program

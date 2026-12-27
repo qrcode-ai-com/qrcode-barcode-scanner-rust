@@ -865,3 +865,42 @@ match = '^INTEGRITY = "(sha512-[A-Za-z0-9+/]{86}==)"$'
 fact = "npm > @qrcode-ai-com/qrcode-barcode-scanner-wasm > files > qrcode-barcode-scanner_bg.wasm > sha256"
 paths = ["distribution/jsr/stage-jsr-package.py"]
 match = '^WASM_SHA256 = "([0-9a-f]{64})"$'
+
+# ------------------------------------------------------------------ the commit of a release, in files that move alone
+
+# These files belong to destinations with their own publication, so `render` never writes them. Each one says which
+# engine release it holds and which commit that is: the two must be those of one manifest.
+
+[[commit]]
+paths = [
+  "distribution/http/LICENSE-NOTES.md",
+  "distribution/wasmer/LICENSE-NOTES.md",
+  "distribution/wasmer/LISTING.md",
+  "distribution/wasmer/README.md",
+  "integrations/apify/LICENSE-NOTES.md",
+  "integrations/browser-extension/SOURCE.md",
+  "integrations/jupyterlab/LICENSE-NOTES.md",
+  "integrations/replicate/LICENSE-NOTES.md",
+  "integrations/zapier/LICENSE-NOTES.md",
+]
+match = 'v(?P<version>\d+\.\d+\.\d+)[^0-9]{0,60}?(?:commit|revision|HEAD)[\s`#]*(?P<commit>[0-9a-f]{40})'
+
+[[commit]]
+paths = [
+  "integrations/adobe-express/LICENSE-NOTES.md",
+  "integrations/canva/LICENSE-NOTES.md",
+  "integrations/photoshop-uxp/LICENSE-NOTES.md",
+]
+match = 'revision\s`(?P<commit>[0-9a-f]{40})` \(tag `v(?P<version>\d+\.\d+\.\d+)`\)'
+
+[[commit]]
+paths = ["distribution/wasmer/package.py", "scripts/build-mcpb-bundle.py"]
+match = 'ENGINE_(?:TAG|VERSION) = "v?(?P<version>\d+\.\d+\.\d+)"\nENGINE_COMMIT = "(?P<commit>[0-9a-f]{40})"'
+
+[[commit]]
+paths = [".github/workflows/wasmer.yml"]
+match = 'tag v(?P<version>\d+\.\d+\.\d+), never a branch\.\n +ENGINE_COMMIT: (?P<commit>[0-9a-f]{40})'
+
+[[commit]]
+paths = [".github/workflows/integration-browser-extension.yml"]
+match = 'ref: v(?P<version>\d+\.\d+\.\d+)\n(?:.*\n){1,3}? +run: test "\$\(git rev-parse HEAD\)" = (?P<commit>[0-9a-f]{40})'

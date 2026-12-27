@@ -22,7 +22,8 @@ pins.toml itself and the manifests are this program's inputs and are never judge
 
 `check` reads every tracked file and fails when a file that names a release version is not
 classified, when a mention differs from what it follows, when a hash of a manifest appears
-where no rule pins it, or when a rule of pins.toml matches nothing any more. `--list KIND`
+where no rule pins it, when a file names a release and another commit than the one its
+manifest records, or when a rule of pins.toml matches nothing any more. `--list KIND`
 prints the mentions of one kind (tree, engine, held, keep) for review. `--list lines` prints
 what no program can rewrite: the lines that follow a source and name a release line without
 its last number, such as "the 0.11 changelog". Read them by hand at each release.
@@ -94,7 +95,7 @@ class Rules:
         self.manifest = engine.get("manifest")
         require(set(engine) == {"manifest"} and MANIFEST_NAME.fullmatch(str(self.manifest)),
                 f"{PINS}: [engine] names one manifest, as manifest = \"vX.Y.Z.json\"")
-        self.files, self.lines, self.values = [], [], []
+        self.files, self.lines, self.values, self.commits = [], [], [], []
         for index, entry in enumerate(data.pop("frozen", []), 1):
             self.files.append(self.file_rule(f"frozen {index}", entry, "frozen", entry.pop("why", None)))
         for index, entry in enumerate(data.pop("file", []), 1):
@@ -119,6 +120,15 @@ class Rules:
             paths = entry.pop("paths", None)
             require(isinstance(paths, list) and paths, f"{PINS}: {name} names no path")
             self.values.append({"name": name, "facts": facts, "each": each, "paths": paths, "match": pattern})
+            require(not entry, f"{PINS}: {name} has unknown keys {sorted(entry)}")
+        for index, entry in enumerate(data.pop("commit", []), 1):
+            name = f"commit {index}"
+            pattern = self.pattern(name, entry.pop("match", None))
+            require(set(pattern.groupindex) == {"version", "commit"} and pattern.groups == 2,
+                    f"{PINS}: {name} needs exactly two groups, named version and commit")
+            paths = entry.pop("paths", None)
+            require(isinstance(paths, list) and paths, f"{PINS}: {name} names no path")
+            self.commits.append({"name": name, "paths": paths, "match": pattern})
             require(not entry, f"{PINS}: {name} has unknown keys {sorted(entry)}")
         require(not data, f"{PINS} has unknown tables {sorted(data)}")
 
@@ -314,10 +324,31 @@ def plan(files, rules, sources):
     return changed, problems, mentions
 
 
+def commit_problems(files, rules, sources):
+    """The commits beside a release version that are not the ones the manifests record. A destination that is
+    held moves by itself, so nothing here is rewritten: its version and its commit only have to agree."""
+    problems = []
+    for rule in rules.commits:
+        for path in rule["paths"]:
+            pairs = list(rule["match"].finditer(files.get(path, "")))
+            if not pairs:
+                problems.append(f"{PINS}: {rule['name']} finds no release and its commit in {path}")
+            for pair in pairs:
+                line = files[path].count("\n", 0, pair.start("commit")) + 1
+                manifest = sources.manifests.get(f"v{pair['version']}.json")
+                if manifest is None:
+                    problems.append(f"{path}:{line} gives a commit to {pair['version']}, which {RELEASES}/ has no manifest of")
+                elif pair["commit"] != manifest["commit"]:
+                    problems.append(f"{path}:{line} gives {pair['version']} the commit {pair['commit'][:12]}: "
+                                    f"its manifest records {manifest['commit'][:12]}")
+    return problems
+
+
 def judge(files):
     rules = Rules(files.get(PINS) or "")
     sources = Sources(files, rules)
-    return rules, sources, plan(files, rules, sources)
+    changed, problems, mentions = plan(files, rules, sources)
+    return rules, sources, (changed, problems + commit_problems(files, rules, sources), mentions)
 
 
 # ------------------------------------------------------------------ the tree
@@ -430,7 +461,7 @@ paths = ["README.md", "recipe/build.sh"]
 
 [[file]]
 held = "examples"
-paths = ["examples/requirements.txt"]
+paths = ["examples/requirements.txt", "examples/NOTES.md"]
 
 [[line]]
 keep = "history of the rename"
@@ -454,6 +485,10 @@ match = 'archive=([0-9a-f]{{64}})'
 fact = "source_date_epoch"
 paths = ["recipe/build.sh"]
 match = 'epoch=([0-9]+)'
+
+[[commit]]
+paths = ["examples/NOTES.md"]
+match = 'tag v(?P<version>[0-9.]+), commit (?P<commit>[0-9a-f]{{40}})'
 '''
     return {
         PINS: pins,
@@ -467,6 +502,7 @@ match = 'epoch=([0-9]+)'
         "recipe/build.sh": (f"version={old}\nchecksums={digest}\narchive={'b' * 64}\narchive={'d' * 64}\n"
                             "epoch=1700000000\n"),
         "examples/requirements.txt": f"tool=={old} --hash=sha256:{'b' * 64}\n",
+        "examples/NOTES.md": f"Built from tag v{old}, commit {'c' * 40}.\n",
     }, manifest
 
 
@@ -492,7 +528,8 @@ def self_test():
     check("each mention is counted under its kind",
           sorted((kind, path) for kind, _, path, _, _ in mentions)
           == [("engine", "README.md"), ("engine", "README.md"), ("engine", "recipe/build.sh"),
-              ("held", "README.md"), ("held", "README.md"), ("held", "examples/requirements.txt"),
+              ("held", "README.md"), ("held", "README.md"), ("held", "examples/NOTES.md"),
+              ("held", "examples/requirements.txt"),
               ("keep", "README.md"), ("tree", "Cargo.toml"), ("tree", "crates/core/README.md")],
           str(sorted((kind, path) for kind, _, path, _, _ in mentions)))
     check("a longer number that contains the version is not a mention",
@@ -530,6 +567,18 @@ def self_test():
     expect("a value rule that finds nothing is reported",
            with_file("recipe/build.sh", files["recipe/build.sh"].replace("epoch=", "date=")),
            "value 3 finds 0 value(s)")
+    expect("a held file that gives a release another commit is reported",
+           with_file("examples/NOTES.md", files["examples/NOTES.md"].replace("c" * 40, "9" * 40)),
+           f"examples/NOTES.md:1 gives 1.2.3 the commit {'9' * 12}: its manifest records {'c' * 12}")
+    expect("a held file that moves its version and forgets its commit is reported",
+           {**with_file("examples/NOTES.md", files["examples/NOTES.md"].replace("1.2.3", "1.3.0")),
+            f"{RELEASES}/v1.3.0.json": json.dumps(manifest).replace("1.2.3", "1.3.0").replace("c" * 40, "7" * 40)},
+           f"examples/NOTES.md:1 gives 1.3.0 the commit {'c' * 12}: its manifest records {'7' * 12}")
+    expect("a commit of a release that has no manifest is reported",
+           with_file("examples/NOTES.md", files["examples/NOTES.md"].replace("1.2.3", "9.9.9")), "has no manifest of")
+    expect("a commit rule that finds nothing is reported",
+           with_file("examples/NOTES.md", "Built from tag v1.2.3.\n"),
+           "commit 1 finds no release and its commit in examples/NOTES.md")
     expect("a frozen file cannot hold a pinned value",
            with_file(PINS, files[PINS].replace('paths = ["CHANGELOG.md"]', 'paths = ["CHANGELOG.md", "recipe/build.sh"]')
                      .replace('paths = ["README.md", "recipe/build.sh"]', 'paths = ["README.md"]')),
@@ -539,6 +588,7 @@ def self_test():
             ("an unknown train", 'train = "tree"', 'train = "main"', "unknown train"),
             ("a frozen rule with no reason", 'why = "history"\n', "", "does not say why"),
             ("a value rule with two groups", "checksums=([0-9a-f]{64})", "(checksums)=([0-9a-f]{64})", "exactly one group"),
+            ("a commit rule without its version", "(?P<version>[0-9.]+)", "[0-9.]+", "exactly two groups"),
             ("a manifest that is not there", 'manifest = "v1.2.3.json"', 'manifest = "v9.9.9.json"', "lacks"),
             ("a fact the manifest lacks", "release > checksums > sha256", "release > checksums > sha1", "has no"),
             ("another schema", SCHEMA, "qrscan-release-pins/0", "must say schema")):
@@ -600,6 +650,8 @@ def self_test():
         return value
 
     stand_in = swap(stand_in)
+    if f"{RELEASES}/v{nxt}.json" in real:  # already public: a held destination may name its true commit
+        stand_in["commit"] = sources.manifests[f"v{nxt}.json"]["commit"]
     rehearsal = {**real, f"{RELEASES}/v{nxt}.json": json.dumps(stand_in),
                  PINS: ENGINE_LINE.sub(lambda match: match[1] + f"v{nxt}.json" + match[3], real[PINS]),
                  "Cargo.toml": WORKSPACE_VERSION.sub(lambda match: match[0].replace(match[1], nxt), real["Cargo.toml"])}
