@@ -53,12 +53,15 @@ def picture(item: page.Picture, alt: str = "") -> None:
 
 # Smaller titles and two families in a row on a phone. A Japanese title breaks between two words only, and
 # so does every Korean sentence. In Arabic the page is mirrored, and what a program reads stays as it is.
+# The player of the film keeps the shape of the film: Streamlit gives an address 400 pixels of height.
 PAGE_STYLE = """<style>
 [data-testid="stMainBlockContainer"] { padding-top: 4rem; }
 [data-testid="stMainBlockContainer"] :is(h1, h3) { text-wrap-style: balance; }
 [data-testid="stMainBlockContainer"] p { text-wrap-style: pretty; }
 :lang(ja) :is(h1, h3, .st-key-families strong), :lang(ko) [data-testid="stMainBlockContainer"] :is(h1, h3, p) {
   word-break: keep-all; overflow-wrap: anywhere; }
+.st-key-player [data-testid="stElementContainer"] { flex: none; height: auto; max-width: 45rem; }
+.st-key-player iframe { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0.75rem; }
 [dir="rtl"] [data-testid="stElementContainer"] { text-align: start; }
 [dir="rtl"] :is(code, pre, [data-testid="stCode"], [data-testid="stJson"], [data-testid="stDataFrame"]) {
   direction: ltr; unicode-bidi: isolate; text-align: left; }
@@ -291,6 +294,20 @@ def cards(items: list[tuple[str, str, scan_view.Sample | None]]) -> None:
             st.markdown(text)
 
 
+@st.fragment
+def film() -> None:
+    """The film of the Python package in a closed panel: the player is on the page once a visitor opens it.
+
+    A fragment, so that opening the panel does not scan the image again. st.video would drop the language
+    and the captions from the address of the player, and st.iframe keeps them.
+    """
+    panel = st.expander(say("film_open"), key="film", icon=":material/play_circle:", on_change="rerun")
+    if panel.open:
+        with panel, st.container(key="player"):
+            st.iframe(page.film_player(LANGUAGE), alt=say("film_title"))
+    st.caption(say("film_player", film=page.FILM))
+
+
 def ask_ai() -> None:
     """The nine assistants, then the prompt to copy."""
     st.subheader(say("ask_title"))
@@ -307,13 +324,14 @@ def ask_ai() -> None:
 
 
 def about_section() -> None:
-    """Below the scanner: the QR Code AI pages, Ask AI, then how the engine works and what it reads."""
+    """Below the scanner: the QR Code AI pages, the film, Ask AI, then how the engine works and what it reads."""
     english = LANGUAGE == "en"
     st.divider()
     picture(page.BANNERS[LANGUAGE], say("banner_alt"))
     st.subheader(say("links_title"))
     for paragraph in ("links_camera", "links_make", "links_more"):
         st.markdown(say(paragraph))
+    film()
 
     ask_ai()
 

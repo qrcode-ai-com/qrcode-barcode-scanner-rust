@@ -9,6 +9,7 @@ import shutil
 import string
 import sys
 import unicodedata
+from urllib.parse import parse_qs, urlsplit
 
 import pytest
 from streamlit.testing.v1 import AppTest
@@ -304,6 +305,33 @@ def wide_png():
     buffer = io.BytesIO()
     Image.new("RGB", (5000, 8), "white").save(buffer, format="PNG")
     return buffer.getvalue()
+
+
+# --- the film ------------------------------------------------------------------------------------
+
+def test_the_film_is_the_one_of_the_python_package():
+    films = json.loads((ROOT / "distribution" / "readme-films.json").read_text(encoding="utf-8"))
+    assert films["python"]["film"] == page.FILM and "examples/streamlit/README.md" in films["python"]["pages"]
+    for code, texts in TEXTS.items():
+        assert texts["film_player"].count("]({film})") == 1, code
+
+
+@pytest.mark.parametrize(("code", "captions"), [
+    ("en", None), ("fr", "fr"), ("pt-br", "pt-BR"), ("zh-tw", "zh-TW"), ("he", "iw"), ("nb", "no")])
+def test_the_player_is_on_the_page_after_a_click_only(code, captions):
+    texts, app = TEXTS[code], start(code)
+    [panel] = [one for one in app.expander if one.label == texts["film_open"]]
+    assert not app.get("iframe") and texts["film_player"].format(film=page.FILM) in read(app)
+    assert not any("youtube-nocookie" in text for text in read(app))
+    app.session_state.film = True
+    app.run()
+    assert not app.exception, app.exception
+    [player] = app.get("iframe")
+    address = urlsplit(player.proto.src)
+    assert (address.hostname, address.path) == ("www.youtube-nocookie.com", "/embed/" + page.FILM.partition("=")[2])
+    assert parse_qs(address.query) == {"hl": [page.texts_name(code)]} | (
+        {"cc_lang_pref": [captions], "cc_load_policy": ["1"]} if captions else {})
+    assert player.proto.alt == texts["film_title"]
 
 
 # --- the choice of the language ------------------------------------------------------------------

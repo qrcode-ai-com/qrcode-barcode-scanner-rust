@@ -36,6 +36,8 @@ PROFILE = RAW + ".github/main/profile/assets/"
 ASSETS = RAW + "qrcode-barcode-scanner-rust/main/docs/assets/"
 BRAND = ASSETS + "brand/"
 BADGES = ASSETS + "actions/"
+# The film of the Python package: a scan of one photo, then of a folder of photos in a notebook.
+FILM = "https://www.youtube.com/watch?v=-jW8lIWXmTo"
 
 
 def language(asked: str | None, browser: str | None) -> str:
@@ -85,6 +87,16 @@ def texts_name(code: str) -> str:
     """A language as the website and the README files write it: pt-br is pt-BR."""
     name, _, region = code.partition("-")
     return f"{name}-{region.upper()}" if region else name
+
+
+def film_player(code: str) -> str:
+    """The film in YouTube's player, in the language of the page, with its captions if that is not English."""
+    name = texts_name(code)
+    options = {"hl": name}
+    if code != "en":
+        # YouTube still writes the old codes of these two languages.
+        options |= {"cc_lang_pref": {"he": "iw", "nb": "no"}.get(name, name), "cc_load_policy": "1"}
+    return f"https://www.youtube-nocookie.com/embed/{FILM.partition('v=')[2]}?{urlencode(options)}"
 
 
 def texts(code: str) -> dict:
