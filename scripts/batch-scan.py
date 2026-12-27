@@ -49,7 +49,7 @@ def scan(binary: str, path: pathlib.Path, budget_ms: int | None) -> dict:
     stages = trace.get("stages", [])
     if stages and dets:
         out["stage"] = stages[-1]["stage"]
-    out["hints"] = [h.get("code", "?") for h in report.get("hints", [])]
+    out["hints"] = [h.get("hint", "?") for h in report.get("hints", [])]
     return out
 
 
