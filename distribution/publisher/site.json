@@ -4129,6 +4129,112 @@
         "fr-CA",
         "zh-HK"
       ]
+    },
+    "comfyui": {
+      "id": "ENBCaY-R1iA",
+      "lang": "en",
+      "published": "2026-12-27T02:27:19Z",
+      "seconds": 36,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "QR Code & Barcode Scanner": {
+          "url": "https://registry.comfy.org/nodes/qrcode-barcode-scanner-nodes",
+          "lang": "en"
+        }
+      },
+      "times": [0, 5, 7, 8, 11, 14, 17, 19, 21, 23, 25, 27, 29, 31],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "wordpress": {
+      "id": "v5ir2bSVHMo",
+      "lang": "en",
+      "published": "2026-12-27T02:31:38Z",
+      "seconds": 34,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "QR Code AI": {
+          "url": "https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+          "urls": {
+            "af": "https://af.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "id": "https://id.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ms": "https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ca": "https://ca.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "cs": "https://cs.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "da": "https://da.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "de": "https://de.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "es": "https://es.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "fr": "https://fr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "is": "https://is.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "it": "https://it.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "lt": "https://lt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "hu": "https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "nl": "https://nl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "nb": "https://nb.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "pl": "https://pl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "pt-BR": "https://br.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "pt-PT": "https://pt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ro": "https://ro.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sk": "https://sk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sl": "https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sr": "https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "fi": "https://fi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "sv": "https://sv.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "vi": "https://vi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "tr": "https://tr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "el": "https://el.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "bg": "https://bg.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ru": "https://ru.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "uk": "https://uk.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "he": "https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ar": "https://ar.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "hi": "https://hi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ta": "https://ta.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "th": "https://th.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ko": "https://ko.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "ja": "https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "zh-CN": "https://cn.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/",
+            "zh-TW": "https://tw.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/"
+          }
+        }
+      },
+      "times": [0, 8, 10, 12, 14, 16, 17, 19, 21, 23, 25, 27, 29],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
+    },
+    "n8n": {
+      "id": "IadBN76VTu4",
+      "lang": "en",
+      "published": "2026-12-27T02:51:26Z",
+      "seconds": 37,
+      "subtitles": {
+        "he": "iw",
+        "nb": "no"
+      },
+      "links": {
+        "@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner": {
+          "url": "https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner",
+          "lang": "en"
+        }
+      },
+      "times": [0, 7, 10, 12, 15, 17, 19, 21, 23, 25, 27, 30, 32],
+      "not_translated": [
+        "es-MX",
+        "fr-CA",
+        "zh-HK"
+      ]
     }
   },
   "not_translated": {
@@ -10079,6 +10185,21 @@
     },
     "assets/zh-tw/cut.webp": {
       "from": "docs/assets/scan-from-photo/zh-tw/cut.webp"
+    },
+    "assets/film-comfyui-small.webp": {
+      "from": "distribution/publisher/assets/film-comfyui.jpg",
+      "size": [720, 405],
+      "made": "447cf0cf05bf10a6837253559ec1340cd05ed3a263d2b99532bdceb372d2a75b"
+    },
+    "assets/film-wordpress-small.webp": {
+      "from": "distribution/publisher/assets/film-wordpress.jpg",
+      "size": [720, 405],
+      "made": "739edd6ee419b31f492079a07af1610025ffe1b23f7ed8040c76ecf024ad33c3"
+    },
+    "assets/film-n8n-small.webp": {
+      "from": "distribution/publisher/assets/film-n8n.jpg",
+      "size": [720, 405],
+      "made": "fdd803bcce5609301aaa1ef0939718f31072807b3fad378e87838eb4c52d77bd"
     }
   },
   "skill": {

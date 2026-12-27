@@ -1139,6 +1139,7 @@ body:lang(ta) {
 .guide:is(.film-page, .films-page) h1 {
   max-width: 58rem;
   font-size: clamp(1.7rem, 3.3vw, 2.5rem);
+  overflow-wrap: anywhere; /* a long word on a narrow phone */
 }
 
 .guide:is(.film-page, .films-page) h1:not(:is(:lang(ja), :lang(zh), :lang(ko), :lang(th), :lang(ar), :lang(he),
