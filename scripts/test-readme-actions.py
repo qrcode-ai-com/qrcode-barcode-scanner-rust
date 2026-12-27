@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise URL payloads, README preservation and publication boundaries."""
 import base64
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -8,6 +9,7 @@ import re
 import subprocess
 import unittest
 from urllib.parse import parse_qs, urlsplit, unquote
+import readme_films
 from readme_prose import canonical_links, prose_links
 from readme_actions import (ASSETS, END, START, action_block, action_position, ai_links, file_access, html_tags,
                             insert_actions, mcp_links, question, strip_actions)
@@ -222,6 +224,22 @@ class ReadmeActions(unittest.TestCase):
                 printed = '\n'.join(re.findall(r'```text\n(.+?)```', first, re.S)) or first
                 self.assertTrue(any(all(value in printed for value in values) for values in samples),
                                 'no output of a known sample before Ask AI')
+
+    def test_a_film_has_a_light_poster_and_two_links(self):
+        """The poster is a 1280x720 JPEG of at most 250 KB with its present mark, and the page names the film
+        in a sentence too, for a registry that drops the link around a picture."""
+        self.assertEqual(readme_films.film_of('bindings/python/README.md'), '')
+        for path, (sentence, film, name, words) in readme_films.FILMS.items():
+            with self.subTest(path=path):
+                poster = (ROOT / readme_films.POSTERS / name).read_bytes()
+                self.assertLessEqual(len(poster), 250_000)
+                frame = re.search(rb'\xff[\xc0\xc2]..\x08(..)(..)', poster, re.S)
+                self.assertEqual([int.from_bytes(side, 'big') for side in frame.groups()], [720, 1280])
+                text = (ROOT / path).read_text()
+                block = text[text.index(START):text.index(END)]
+                self.assertIn(f'{sentence}: [watch it on YouTube]({film}), with captions in 40 languages.', block)
+                mark = hashlib.sha256(poster).hexdigest()[:12]
+                self.assertIn(f'[![{words}]({readme_films.RAW}{readme_films.POSTERS}{name}?v={mark})]({film})', block)
 
     def test_a_cdn_address_names_an_exact_version(self):
         """A CDN caches each file on its own: an address without a version can mix two releases."""
