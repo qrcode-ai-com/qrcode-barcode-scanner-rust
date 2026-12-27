@@ -14,8 +14,8 @@ Read the QR codes and barcodes in an image from an Activepieces flow. The piece 
 <!-- qrcode-ai-readme-media:v1 -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-dark.png?v=d44be9319fe7">
-    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-light.png?v=8e6f8878eba8" alt="QR code and barcode scanner piece in an Activepieces flow: the Scan Image step reads the sample picture of a green market stall, shown in a note beside the flow, and its output lists five decoded texts, https://qrcode-ai.com, CRATE-07, PAID 14.50, 2400612002405 and 48120612" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-dark.png?v=74b47f2e3709">
+    <img src="https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/integrations/activepieces/images/flow-light.png?v=59f63b2262f7" alt="QR code and barcode scanner piece in an Activepieces flow: the Scan Image step reads the sample picture of a green market stall, shown in a note beside the flow, and its output lists five decoded texts, https://qrcode-ai.com, CRATE-07, PAID 14.50, 2400612002405 and 48120612" width="100%">
   </picture>
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
