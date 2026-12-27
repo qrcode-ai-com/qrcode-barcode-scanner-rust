@@ -225,11 +225,14 @@ Both tools read PNG, JPEG, WebP and GIF, and both take two more fields:
 | Field | Values | Meaning |
 | --- | --- | --- |
 | `profile` | `fast` (default), `full`, `frame` | `fast` suits one picture. `full` takes longer and gives the full QR quality score: use it when `fast` finds nothing, or for an artistic QR code. `frame` is for camera frames and gives no score. |
-| `budgetMs` | 0 to 60000 | Replaces the time limit of the profile, in milliseconds. `0` means no limit. |
+| `budgetMs` | 0 to 60000 | Replaces the time limit of the profile, in milliseconds. `0` means no limit. The wait for a turn does not count. |
 
 ```json
 { "path": "photos/shelf.png", "profile": "full" }
 ```
+
+An assistant can send several pictures at once: two scans run at a time, and the
+others wait their turn in the order they came.
 
 ## Read the answer
 
@@ -290,7 +293,7 @@ When a call fails, the answer has `isError: true` and one of these codes:
 | `QRS-002`, `QRS-003` | The picture is wider or higher than 4096 pixels, or holds more than 16 million pixels. Crop it around the code or save a smaller copy. |
 | `QRSMCP_BASE64` | Send plain base64, without line breaks or a `data:` prefix. |
 | `QRSMCP_INPUT_LIMIT` | The picture is larger than 8 MiB. Make it smaller. Above 9 MiB, `scan_image` ends the connection instead. |
-| `QRSMCP_BUSY` | Two scans are running. Try again when one is finished. |
+| `QRSMCP_BUSY` | Two scans run and 32 more wait already. Send the call again when some of them have answered. |
 
 ## What it reads
 

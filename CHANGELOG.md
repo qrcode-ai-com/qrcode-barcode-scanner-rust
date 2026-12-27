@@ -131,6 +131,13 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **MCP server: scans sent together wait their turn.** An agent that sent six
+  pictures at once got two answers and four `QRSMCP_BUSY` errors, and had to
+  guess that it should send them again. Two scans still run at a time in one
+  process; up to 32 more now wait and start in the order they came, and
+  `QRSMCP_BUSY` is the answer only past that. A waiting call holds no decoded
+  picture, does not use its `budgetMs`, and leaves the queue as soon as it is
+  cancelled. `qrscan://limits` gives the new limit as `waiting`.
 - **`score.structural.quiet_zone_ok` reads its ring beside the symbol under
   two pixels a module too.** The ring was read half a pixel off, which is half
   a module at one pixel a module: its inner row took a part of its light from

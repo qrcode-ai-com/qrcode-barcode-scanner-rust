@@ -158,6 +158,13 @@ function errorFrom(result, code) {
   assert.equal(error.code, code);
   return error;
 }
+/** Calls sent together: their results, and the order in which the answers came. */
+async function together(calls) {
+  const order = [];
+  const results = await Promise.all(calls.map((call, index) => call.then((result) => { order.push(index); return result; })));
+  return { results, order };
+}
+const textsOf = (result) => reportFrom(result).detections.map(({ content }) => content.text).sort();
 const ANNOTATIONS = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 // Since 0.3.3 a call that names no profile runs fast: frame's 80 ms camera budget could cut a single image's scan.
 const DEFAULT_PROFILE = "fast";
@@ -326,13 +333,101 @@ try {
   errorFrom(await file(join(outside, "secret.png")), "QRSMCP_INPUT_LIMIT");
 } finally { await fileBoundary.close(); }
 
-const fileCapacity = await connect("modern", { QRSCAN_MCP_ALLOWED_DIRECTORIES: allowed, QRSCAN_MCP_MAX_CONCURRENT: "1" });
+// Agents send their scans together. Two run, the others wait their turn, and every call gets its own answer.
+const MAX_WAITING = 32;
+const MIXED_TEXTS = ["STOCK-4827", "https://qrc-ai.com/76xMa"];
+// Pictures whose scan lasts while other calls are sent, and while a full queue is judged.
+writeFileSync(join(allowed, "slow.png"), manyBarcodes(24).png);
+writeFileSync(join(allowed, "slowest.png"), manyBarcodes(96).png);
+writeFileSync(join(allowed, "cut.png"), white.subarray(0, 40));
+const slow = { path: join(allowed, "slow.png"), profile: "full", budgetMs: 0 };
+const slowest = { ...slow, path: join(allowed, "slowest.png") };
+const quick = (name) => ({ path: join(allowed, name), profile: "frame", budgetMs: 0 });
+const scanFile = (session, args, options) => session.client.callTool({ name: "scan_file", arguments: args }, ...(session.legacy ? [undefined, options] : [options]));
+
+for (const era of ["modern", "legacy"]) {
+  const session = Object.assign(await connect(era, { QRSCAN_MCP_ALLOWED_DIRECTORIES: allowed }), { legacy: era === "legacy" });
+  try {
+    const limits = JSON.parse((await session.client.readResource({ uri: "qrscan://limits" })).contents[0].text);
+    assert.equal(limits.concurrent, 2);
+    assert.equal(limits.waiting, MAX_WAITING);
+    const { results, order } = await together([slow, slow, quick("mixed.png"), quick("clean.png"), quick("white.png"), quick("clean.png")].map((args) => scanFile(session, args)));
+    assert.deepEqual(results.slice(2).map(textsOf), [MIXED_TEXTS, [payload], [], [payload]], `${era}: six files sent together give six answers`);
+    for (const result of results.slice(0, 2)) assert.ok(textsOf(result).length > 0, era);
+    assert.ok(order[0] < 2, `${era}: a third scan starts only once one of the first two has ended: ${order}`);
+  } finally { await session.close(); }
+}
+
+const oneByOne = await connect("modern", { QRSCAN_MCP_ALLOWED_DIRECTORIES: allowed, QRSCAN_MCP_MAX_CONCURRENT: "1" });
 try {
-  const pending = fileCapacity.client.callTool({ name: "scan_image", arguments: { imageBase64: fixture.toString("base64"), profile: "full", budgetMs: 0 } });
-  errorFrom(await fileCapacity.client.callTool({ name: "scan_file", arguments: { path: join(allowed, "clean.png"), profile: "full", budgetMs: 0 } }), "QRSMCP_BUSY");
-  assert.equal(reportFrom(await pending).score.value, 100);
-  assert.equal(reportFrom(await fileCapacity.client.callTool({ name: "scan_file", arguments: { path: join(allowed, "clean.png"), profile: "frame" } })).score, null, "both tools share one capacity, released after completion");
-} finally { await fileCapacity.close(); }
+  const names = ["mixed.png", "clean.png", "white.png", "mixed.png", "clean.png"];
+  const inOrder = await together([slow, ...names.map(quick)].map((args) => scanFile(oneByOne, args)));
+  assert.deepEqual(inOrder.order, [0, 1, 2, 3, 4, 5], "scans run in the order they came");
+  assert.deepEqual(inOrder.results.slice(1).map(textsOf), [MIXED_TEXTS, [payload], [], MIXED_TEXTS, [payload]]);
+
+  // A refused file gives its place back like a finished scan, and a refusal after a wait tells no more than before.
+  const refusedFiles = [[join(allowed, "garbage.png"), "QRS-001"], [join(allowed, "cut.png"), "QRS-001"], [join(allowed, "missing.png"), "QRSMCP_FILE"], [join(outside, "secret.png"), "QRSMCP_PATH_DENIED"], [join(outside, "missing.png"), "QRSMCP_PATH_DENIED"]];
+  const [first, ...rest] = (await together([slow, ...refusedFiles.map(([path]) => ({ path })), quick("clean.png")].map((args) => scanFile(oneByOne, args)))).results;
+  assert.ok(textsOf(first).length > 0);
+  assert.deepEqual(textsOf(rest.pop()), [payload], "a place comes back after every refusal");
+  const answers = rest.map((result, index) => JSON.stringify(errorFrom(result, refusedFiles[index][1])));
+  assert.equal(answers[3], answers[4], "a refused path that waited does not tell whether it exists");
+
+  // A file is read when its turn comes, not when the call arrives: a call that waits holds no picture.
+  const beforeLate = [scanFile(oneByOne, slow), scanFile(oneByOne, slow)];
+  const late = scanFile(oneByOne, quick("late.png"));
+  for (let round = 0; round < 3; round += 1) await oneByOne.client.listTools();
+  writeFileSync(join(allowed, "late.png"), fixture);
+  assert.deepEqual(textsOf(await late), [payload], "a file written while its call waits is read");
+  await Promise.all(beforeLate);
+
+  // The two tools share the queue.
+  const both = await together([
+    oneByOne.client.callTool({ name: "scan_image", arguments: { imageBase64: readFileSync(slow.path).toString("base64"), profile: "full", budgetMs: 0 } }),
+    scanFile(oneByOne, quick("clean.png")),
+  ]);
+  assert.deepEqual(both.order, [0, 1], "a file waits for a scan of image bytes");
+  assert.deepEqual(textsOf(both.results[1]), [payload]);
+
+  // budgetMs counts the scan, not the wait: this call waits for longer than its budget and is still complete.
+  const budgetMs = Math.ceil(reportFrom(await scanFile(oneByOne, slow)).trace.total_ms);
+  const budgeted = (await together([slow, slow, slow, { ...quick("clean.png"), budgetMs }].map((args) => scanFile(oneByOne, args)))).results;
+  const waited = budgeted.slice(0, 3).reduce((sum, result) => sum + result.structuredContent.trace.total_ms, 0);
+  assert.ok(waited > budgetMs, `waited ${waited} ms with a budget of ${budgetMs} ms`);
+  assert.deepEqual(textsOf(budgeted[3]), [payload]);
+  assert.equal(budgeted[3].structuredContent.complete, true, "waiting does not use the budget");
+} finally { await oneByOne.close(); }
+
+// A full queue refuses one more call, and a cancelled call frees its own place and no other.
+for (const era of ["modern", "legacy"]) {
+  const session = Object.assign(await connect(era, { QRSCAN_MCP_ALLOWED_DIRECTORIES: allowed, QRSCAN_MCP_MAX_CONCURRENT: "1" }), { legacy: era === "legacy" });
+  try {
+    const sent = session.wire.length;
+    const calls = Array.from({ length: 1 + MAX_WAITING }, () => {
+      const controller = new AbortController();
+      const answer = scanFile(session, slowest, { signal: controller.signal });
+      return { controller, settled: answer.then((result) => ({ result }), (error) => ({ error })) };
+    });
+    const more = (path) => scanFile(session, { ...slowest, path });
+    // One answer for every path, so a full queue does not tell which files exist.
+    const refusals = await Promise.all([slowest.path, join(allowed, "missing.png"), join(outside, "secret.png"), join(outside, "missing.png")].map(more));
+    assert.equal(new Set(refusals.map((result) => JSON.stringify(errorFrom(result, "QRSMCP_BUSY")))).size, 1);
+    assert.match(errorFrom(refusals[0], "QRSMCP_BUSY").message, /^32 scans already wait for their turn\. Send this call again/);
+    calls[5].controller.abort();
+    const next = scanFile(session, quick("clean.png"));
+    errorFrom(await more(slowest.path), "QRSMCP_BUSY");
+    for (const { controller } of calls.slice(1)) controller.abort();
+    const { order, results } = await together([calls[0].settled, next]);
+    assert.ok(textsOf(results[0].result).length > 0, `${era}: the running scan is not interrupted`);
+    assert.deepEqual(textsOf(results[1]), [payload], `${era}: a cancelled call leaves its place to the next one`);
+    assert.deepEqual(order, [0, 1], era);
+    for (const { settled } of calls.slice(1)) assert.ok((await settled).error, `${era}: a cancelled call has no result`);
+    const wire = session.wire.slice(sent).map(({ direction, message }) => ({ direction, ...message }));
+    const cancelled = wire.filter(({ direction, method }) => direction === "sent" && method === "notifications/cancelled").map(({ params }) => params.requestId);
+    assert.equal(cancelled.length, MAX_WAITING, `${era}: the client told the server about every cancelled call`);
+    assert.ok(!wire.some(({ direction, id, method }) => direction === "received" && method === undefined && cancelled.includes(id)), `${era}: no cancelled call was answered`);
+  } finally { await session.close(); }
+}
 
 for (const [settings, image, code] of [
   [{ QRSCAN_MCP_MAX_INPUT_BYTES: "8" }, fixture, "QRSMCP_INPUT_LIMIT"],
@@ -353,14 +448,14 @@ try {
 
 const limited = await connect("modern", { QRSCAN_MCP_MAX_CONCURRENT: "1" });
 try {
-  const args = { imageBase64: fixture.toString("base64"), profile: "full", budgetMs: 0 };
-  const pending = limited.client.callTool({ name: "scan_image", arguments: args });
-  errorFrom(await limited.client.callTool({ name: "scan_image", arguments: args }), "QRSMCP_BUSY");
-  assert.equal(reportFrom(await pending).score.value, 100);
-  assert.equal(reportFrom(await limited.client.callTool({ name: "scan_image", arguments: { ...args, profile: "frame" } })).score, null, "capacity is released after completion");
+  const call = (image, profile = "frame") => limited.client.callTool({ name: "scan_image", arguments: { imageBase64: image.toString("base64"), profile, budgetMs: 0 } });
+  const { results, order } = await together([call(readFileSync(slow.path), "full"), call(white.subarray(0, 40)), call(mixedFixture), call(fixture)]);
+  assert.deepEqual(order, [0, 1, 2, 3], "image bytes wait their turn too");
+  errorFrom(results[1], "QRS-001");
+  assert.deepEqual([results[2], results[3]].map(textsOf), [MIXED_TEXTS, [payload]], "a place comes back after an engine error");
 } finally { await limited.close(); }
 
-// Distinct factory instances must not multiply the process-wide native cap.
+// Distinct factory instances must not multiply the process-wide native cap, nor the queue.
 const { createScannerServer, limitsFromEnvironment } = await import(pathToFileURL(join(packageRoot, "src/server.mjs")));
 const factorySessions = [];
 try {
@@ -370,18 +465,32 @@ try {
     const client = new ModernClient({ name, version: "1.0.0" });
     await server.connect(serverTransport);
     await client.connect(clientTransport);
-    factorySessions.push({ client, server });
+    factorySessions.push({ client, server, transport: clientTransport });
   }
-  const args = { imageBase64: fixture.toString("base64"), profile: "full", budgetMs: 0 };
-  const first = factorySessions[0].client.callTool({ name: "scan_image", arguments: args });
-  errorFrom(await factorySessions[1].client.callTool({ name: "scan_image", arguments: args }), "QRSMCP_BUSY");
-  assert.equal(reportFrom(await first).score.value, 100);
-  assert.equal(reportFrom(await factorySessions[1].client.callTool({ name: "scan_image", arguments: { ...args, profile: "frame" } })).score, null);
+  const slowBase64 = readFileSync(slowest.path).toString("base64");
+  const call = (index, imageBase64, profile, options) => factorySessions[index].client.callTool({ name: "scan_image", arguments: { imageBase64, profile, budgetMs: 0 } }, options);
+  const { results, order } = await together([call(0, slowBase64, "full"), call(1, fixture.toString("base64"), "frame"), call(0, mixedFixture.toString("base64"), "frame")]);
+  assert.deepEqual(order, [0, 1, 2], "two servers in one process take turns");
+  assert.deepEqual(results.slice(1).map(textsOf), [[payload], MIXED_TEXTS]);
+  const controller = new AbortController();
+  const waiting = Array.from({ length: 1 + MAX_WAITING }, (_, index) => call(index % 2, slowBase64, "full", { signal: controller.signal }).then(() => "answered", () => "cancelled"));
+  for (const index of [0, 1]) errorFrom(await call(index, slowBase64, "full"), "QRSMCP_BUSY");
+  controller.abort();
+  assert.deepEqual(new Set(await Promise.all(waiting)), new Set(["cancelled"]));
+  // A call and its cancellation can arrive together: such a call never enters the queue.
+  const running = call(0, slowBase64, "full");
+  for (let index = 0; index <= MAX_WAITING; index += 1) {
+    const requestId = `cancelled-${index}`;
+    factorySessions[1].transport.send({ jsonrpc: "2.0", id: requestId, method: "tools/call", params: { name: "scan_image", arguments: { imageBase64: slowBase64 } } });
+    factorySessions[1].transport.send({ jsonrpc: "2.0", method: "notifications/cancelled", params: { requestId } });
+  }
+  assert.deepEqual(textsOf(await call(1, fixture.toString("base64"), "frame")), [payload], "the queue is empty again");
+  assert.ok(textsOf(await running).length > 0);
 } finally { for (const { client, server } of factorySessions) { await client.close(); await server.close(); } }
 
 const loaded = Object.keys(require.cache).filter((file) => file.endsWith(".node"));
 assert.equal(loaded.length, 1);
 assert.ok(!relative(root, loaded[0]).startsWith(".."));
-const receipt = { verdict: "PASS", adapter: "0.4.3", scanner: version(), node: process.version, os: process.platform, arch: process.arch, installedEntry: entry, fixtureSha256: sha256(fixture), loadedNative: { path: loaded[0], sha256: sha256(readFileSync(loaded[0])) }, sessions: receipts, scanFile: { eras: ["modern", "legacy"], defaultProfile: DEFAULT_PROFILE, mixedProfiles: ["fast", "frame", "full"], mixedExactPayloads: ["STOCK-4827", "https://qrc-ai.com/76xMa"], refusals, symbolicLinksAndPipeChecked: links }, inputByteCap: true, dimensionCap: true, pixelCap: true, concurrencyCap: true, concurrencyAcrossFactories: true, realProductClients: "NOT VERIFIED" };
+const receipt = { verdict: "PASS", adapter: "0.4.3", scanner: version(), node: process.version, os: process.platform, arch: process.arch, installedEntry: entry, fixtureSha256: sha256(fixture), loadedNative: { path: loaded[0], sha256: sha256(readFileSync(loaded[0])) }, sessions: receipts, scanFile: { eras: ["modern", "legacy"], defaultProfile: DEFAULT_PROFILE, mixedProfiles: ["fast", "frame", "full"], mixedExactPayloads: ["STOCK-4827", "https://qrc-ai.com/76xMa"], refusals, symbolicLinksAndPipeChecked: links }, inputByteCap: true, dimensionCap: true, pixelCap: true, concurrencyCap: true, concurrencyAcrossFactories: true, waitingCap: MAX_WAITING, cancelledWhileWaiting: true, realProductClients: "NOT VERIFIED" };
 writeFileSync(join(root, "protocol-receipt.json"), JSON.stringify(receipt, null, 2));
 console.log(JSON.stringify(receipt));
