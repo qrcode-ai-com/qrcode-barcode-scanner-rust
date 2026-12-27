@@ -37,5 +37,29 @@
     ],
     "sentence": "This film installs the module on a Joomla site and reads five codes in one photo, in 27 seconds",
     "poster": "Film: a page of a Joomla site reads the photo of a market table and lists the text of each code"
+  },
+  "comfyui": {
+    "film": "https://www.youtube.com/watch?v=ENBCaY-R1iA",
+    "pages": [
+      "integrations/comfyui/README.md"
+    ],
+    "sentence": "This film tests twelve artistic QR codes in ComfyUI and keeps the ones that scan, in 36 seconds",
+    "poster": "Film: a picture of an octopus gets the answer no code found, and a beach with a palm tree scans with a score of 72"
+  },
+  "wordpress": {
+    "film": "https://www.youtube.com/watch?v=v5ir2bSVHMo",
+    "pages": [
+      "integrations/wordpress/README.md"
+    ],
+    "sentence": "This film adds the scanner to a WordPress page, where a visitor reads the code of an image, in 34 seconds",
+    "poster": "Film: a QR code between four wooden piers on turquoise water, and the words Scan it in WordPress"
+  },
+  "n8n": {
+    "film": "https://www.youtube.com/watch?v=IadBN76VTu4",
+    "pages": [
+      "integrations/n8n/README.md"
+    ],
+    "sentence": "This film turns the codes of a box, a medicine, a train ticket and sixteen labels into data in n8n, in 37 seconds",
+    "poster": "Film: a medicine box in an n8n workflow, and a table with its product number, its lot and its expiry date"
   }
 }

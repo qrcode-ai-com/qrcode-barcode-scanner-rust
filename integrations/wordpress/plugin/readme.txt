@@ -14,6 +14,10 @@ QR code scanner and barcode reader for your site. Visitors read a code from a ph
 
 Add a QR code scanner and barcode scanner to any page of your site. A visitor takes a photo or chooses an image, and the page shows what each code says: the link in a QR code, the number under a product barcode, the stock reference on a label. The picture stays in view with each code marked on it, and one button copies the exact text.
 
+This film adds the scanner to a page, where a visitor reads the code of an image. It lasts 34 seconds and has captions in 40 languages.
+
+https://www.youtube.com/watch?v=v5ir2bSVHMo
+
 The buttons take the colour and the corners of your theme's own buttons, on a light or a dark page. When a text would be hard to read on them, the scanner uses its own colours.
 
 Use it as a QR code reader or a barcode reader when:
