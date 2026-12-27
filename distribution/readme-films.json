@@ -115,5 +115,13 @@
     ],
     "sentence": "This film starts the container with one command, fills a table with eight photos of arrivals and names six invoices by their code, in 37 seconds",
     "poster": "Film: a photo of a crate of pomegranates goes into a brass slot, CRATE-0427 comes out, and the words Photo in, Text out"
+  },
+  "nodered": {
+    "film": "https://www.youtube.com/watch?v=CBAUPMfIxvM",
+    "pages": [
+      "integrations/node-red/README.md"
+    ],
+    "sentence": "This film reads the code on a box in a Node-RED flow, checks it against the list of the day and turns a lamp from red to green, in 37 seconds",
+    "poster": "Film: the tiles of a QR code on a cardboard box flip into the glowing letters CLAY BOX, beside the words Red, Red, Read"
   }
 }
