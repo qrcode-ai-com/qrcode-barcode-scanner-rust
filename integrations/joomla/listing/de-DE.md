@@ -8,7 +8,7 @@ Lesbare Formate: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, 
 
 Wird kein Code gefunden, sagt das Modul das und empfiehlt ein schärferes Foto aus der Nähe, auf dem der ganze Code zu sehen ist. Für schwierige Bilder gibt es außerdem einen gründlichen Lesemodus.
 
-Setzen Sie das Modul an eine beliebige Position. Seine Schaltflächen übernehmen die Farbe Ihres Templates. In den Einstellungen wählen Sie den ersten Lesemodus, den vollständigen JSON-Bericht und eine Quellenzeile, die zunächst ausgeschaltet ist. Die Oberfläche folgt der Sprache der Website: Es gibt sie auf Deutsch und in 32 weiteren Sprachen.
+Setzen Sie das Modul an eine beliebige Position. Seine Schaltflächen übernehmen die Farbe Ihres Templates. In den Einstellungen wählen Sie den ersten Lesemodus, den vollständigen JSON-Bericht und eine Quellenzeile, die zunächst ausgeschaltet ist. Die Oberfläche folgt der Sprache der Website: Es gibt sie auf Deutsch und in 32 weiteren Sprachen. Die drei Schritte der Installation zeigt [ein Video von 27 Sekunden](https://www.youtube.com/watch?v=lkBBN72l4_s).
 
 Für ein Probeetikett [erstellen Sie einen QR-Code](https://qrcode-ai.com/de-DE/qr-code-generator) mit dem [Link zur Produktseite](https://qrcode-ai.com/de-DE/qr-code-generator/link). Die Artikelnummer 004827 kommt als [Code-128-Barcode](https://qrcode-ai.com/de-DE/barcode-generator/code-128) aus dem [Barcode-Generator](https://qrcode-ai.com/de-DE/barcode-generator) dazu. Scannen Sie das Etikett in Joomla und vergleichen Sie mit dem [QR-Code-Scanner online](https://qrcode-ai.com/de-DE/qr-code-scanner) und dem [Barcode-Scanner online](https://qrcode-ai.com/de-DE/barcode-scanner).
 

@@ -8,7 +8,7 @@ Formatos que lee: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417,
 
 Si no encuentra ningún código, el módulo lo dice y propone una foto más nítida, hecha más de cerca, en la que se vea el código entero. También hay un modo de lectura exhaustivo para las imágenes difíciles.
 
-Coloca el módulo en la posición que prefieras. Sus botones toman el color de tu plantilla. Los ajustes eligen el modo de lectura inicial, el informe JSON completo y una línea de créditos, desactivada por defecto. La interfaz sigue el idioma del sitio: está en español y en otros 32 idiomas.
+Coloca el módulo en la posición que prefieras. Sus botones toman el color de tu plantilla. Los ajustes eligen el modo de lectura inicial, el informe JSON completo y una línea de créditos, desactivada por defecto. La interfaz sigue el idioma del sitio: está en español y en otros 32 idiomas. Los tres pasos de la instalación se ven en [un vídeo de 27 segundos](https://www.youtube.com/watch?v=lkBBN72l4_s).
 
 Para preparar una etiqueta de prueba, usa el [generador de códigos QR](https://qrcode-ai.com/es-ES/generador-qr) para el [enlace a la ficha del producto](https://qrcode-ai.com/es-ES/generador-qr/enlace) y el [generador de códigos de barras](https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras) para la referencia 004827 en [Code 128](https://qrcode-ai.com/es-ES/generar-c%C3%B3digos-barras/code-128). Lee la etiqueta en Joomla y compárala con el [lector QR online](https://qrcode-ai.com/es-ES/lector-qr) y el [lector de códigos de barras](https://qrcode-ai.com/es-ES/lector-c%C3%B3digo-barras).
 

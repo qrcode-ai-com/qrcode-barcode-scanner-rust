@@ -8,7 +8,7 @@ Các định dạng đọc được: QR Code, Micro QR Code, rMQR Code, Data Mat
 
 Nếu không tìm thấy mã, mô-đun sẽ báo cho bạn và gợi ý dùng ảnh rõ hơn, chụp gần hơn, thấy trọn vẹn mã. Với hình ảnh khó đọc, có thêm chế độ đọc kỹ.
 
-Đặt mô-đun ở bất kỳ vị trí nào. Các nút lấy màu của giao diện website. Phần cài đặt cho phép chọn chế độ đọc ban đầu, báo cáo JSON đầy đủ và một dòng ghi nguồn, mặc định là tắt. Mô-đun có 33 ngôn ngữ. Tiếng Việt chưa có nên mô-đun hiển thị bằng tiếng Anh, và bạn có thể đổi từng câu bằng tính năng ghi đè ngôn ngữ của Joomla.
+Đặt mô-đun ở bất kỳ vị trí nào. Các nút lấy màu của giao diện website. Phần cài đặt cho phép chọn chế độ đọc ban đầu, báo cáo JSON đầy đủ và một dòng ghi nguồn, mặc định là tắt. Mô-đun có 33 ngôn ngữ. Tiếng Việt chưa có nên mô-đun hiển thị bằng tiếng Anh, và bạn có thể đổi từng câu bằng tính năng ghi đè ngôn ngữ của Joomla. Xem ba bước cài đặt trong [video 27 giây](https://www.youtube.com/watch?v=lkBBN72l4_s).
 
 Để làm nhãn thử, hãy [tạo mã QR](https://qrcode-ai.com/vi-VN/tao-ma-qr) chứa [liên kết đến trang sản phẩm](https://qrcode-ai.com/vi-VN/tao-ma-qr/link), rồi dùng [công cụ tạo mã vạch](https://qrcode-ai.com/vi-VN/tao-ma-vach) để ghi mã hàng 004827 dưới dạng [Code 128](https://qrcode-ai.com/vi-VN/tao-ma-vach/code-128). Quét nhãn trong Joomla rồi so sánh với [trình quét mã QR trực tuyến](https://qrcode-ai.com/vi-VN/quet-ma-qr) và [trình quét mã vạch trực tuyến](https://qrcode-ai.com/vi-VN/quet-ma-vach).
 

@@ -8,7 +8,7 @@ Odczytywane formaty: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF4
 
 Jeśli moduł nie znajdzie kodu, informuje o tym i proponuje ostrzejsze zdjęcie, zrobione z bliska, na którym widać cały kod. Do trudnych obrazów służy dokładny tryb odczytu.
 
-Umieść moduł w dowolnej pozycji szablonu. Przyciski przyjmują jego kolor. W ustawieniach wybierzesz początkowy tryb odczytu, pełny raport JSON i wiersz z informacją o autorach, domyślnie ukryty. Interfejs ma język witryny: jest po polsku i w 32 innych językach.
+Umieść moduł w dowolnej pozycji szablonu. Przyciski przyjmują jego kolor. W ustawieniach wybierzesz początkowy tryb odczytu, pełny raport JSON i wiersz z informacją o autorach, domyślnie ukryty. Interfejs ma język witryny: jest po polsku i w 32 innych językach. Trzy kroki instalacji pokazuje [27-sekundowy film](https://www.youtube.com/watch?v=lkBBN72l4_s).
 
 Aby przygotować próbną etykietę, w [generatorze kodów QR](https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr) utwórz [kod z linkiem do strony produktu](https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-qr/link), a w [generatorze kodów kreskowych](https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych) zapisz numer artykułu 004827 jako [Code 128](https://qrcode-ai.com/pl-PL/generator-kod%C3%B3w-kreskowych/code-128). Zeskanuj etykietę w Joomla i porównaj wynik ze [skanerem kodów QR online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-qr) i [skanerem kodów kreskowych online](https://qrcode-ai.com/pl-PL/skaner-kod%C3%B3w-kreskowych).
 

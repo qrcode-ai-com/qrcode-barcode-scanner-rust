@@ -8,7 +8,7 @@ Okunan biçimler: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417,
 
 Kod bulunamazsa modül bunu söyler ve kodun tamamının göründüğü, daha yakından çekilmiş daha net bir fotoğraf önerir. Zor görseller için ayrıntılı bir okuma modu da vardır.
 
-Modülü istediğiniz konuma yerleştirin. Düğmeleri şablonunuzun rengini alır. Ayarlarda ilk okuma modunu, tam JSON raporunu ve başlangıçta kapalı olan kaynak satırını seçersiniz. Arayüz sitenin dilini izler: Türkçe ve 32 başka dilde kullanılabilir.
+Modülü istediğiniz konuma yerleştirin. Düğmeleri şablonunuzun rengini alır. Ayarlarda ilk okuma modunu, tam JSON raporunu ve başlangıçta kapalı olan kaynak satırını seçersiniz. Arayüz sitenin dilini izler: Türkçe ve 32 başka dilde kullanılabilir. Kurulumun üç adımını [27 saniyelik videoda](https://www.youtube.com/watch?v=lkBBN72l4_s) izleyin.
 
 Deneme etiketi hazırlamak için [ürün sayfasının bağlantısıyla](https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma/link) bir [QR kod oluşturun](https://qrcode-ai.com/tr-TR/qr-kod-olu%C5%9Fturma), 004827 ürün numarasını da [barkod oluşturucu](https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma) ile [Code 128 barkoduna](https://qrcode-ai.com/tr-TR/barkod-olu%C5%9Fturma/code-128) dönüştürün. Etiketi Joomla’da okutun ve sonucu [çevrimiçi QR kod okuyucu](https://qrcode-ai.com/tr-TR/qr-kod-okuyucu) ve [çevrimiçi barkod okuyucu](https://qrcode-ai.com/tr-TR/barkod-okuyucu) ile karşılaştırın.
 

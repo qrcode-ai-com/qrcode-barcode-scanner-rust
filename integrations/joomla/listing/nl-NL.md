@@ -8,7 +8,7 @@ Formaten: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCod
 
 Vindt de module geen code, dan zegt hij dat en stelt hij een scherpere foto voor, van dichterbij, met de hele code in beeld. Voor moeilijke afbeeldingen is er ook een grondige leesmodus.
 
-Zet de module op elke positie die je wilt. De knoppen nemen de kleur van je template over. In de instellingen kies je de eerste leesmodus, het volledige JSON-rapport en een bronvermelding, die standaard uitstaat. De interface volgt de taal van de site: Nederlands en 32 andere talen.
+Zet de module op elke positie die je wilt. De knoppen nemen de kleur van je template over. In de instellingen kies je de eerste leesmodus, het volledige JSON-rapport en een bronvermelding, die standaard uitstaat. De interface volgt de taal van de site: Nederlands en 32 andere talen. De drie stappen van de installatie zie je in [een video van 27 seconden](https://www.youtube.com/watch?v=lkBBN72l4_s).
 
 Voor een proefetiket kun je [een QR-code maken](https://qrcode-ai.com/nl-NL/qr-code-maken) met de [link naar de productpagina](https://qrcode-ai.com/nl-NL/qr-code-maken/link). Met de [barcodegenerator](https://qrcode-ai.com/nl-NL/barcodegenerator) zet je artikelnummer 004827 in een [Code 128-barcode](https://qrcode-ai.com/nl-NL/barcodegenerator/code-128). Scan het etiket in Joomla en vergelijk met de [online QR-codescanner](https://qrcode-ai.com/nl-NL/qr-code-scanner) en de [online barcodescanner](https://qrcode-ai.com/nl-NL/barcode-scanner).
 
