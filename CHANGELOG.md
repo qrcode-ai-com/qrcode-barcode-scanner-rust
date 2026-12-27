@@ -95,6 +95,8 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   the packages for the other languages, and says where to report a problem.
 - **The license lines speak to the reader of a package.** They say what covers the
   package and what covers the engine in it, without the paths of a checkout.
+- **The Python site, the notebooks and the two demos show a film too.** Each one is
+  in the language of its page. The two demos load the player after a click only.
 - **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
   the bundle and shows the skill. The plugin has its own version and its own
   repository.
