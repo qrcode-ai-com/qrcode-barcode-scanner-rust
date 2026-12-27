@@ -10,7 +10,7 @@ import subprocess
 import unittest
 from urllib.parse import parse_qs, urlsplit, unquote
 import readme_films
-from readme_prose import canonical_links, prose_links
+from readme_prose import GUIDES, canonical_links, prose_links
 from readme_actions import (ASSETS, END, START, action_block, action_position, ai_links, file_access, html_tags,
                             insert_actions, mcp_links, question, strip_actions)
 from readme_licensing import START as LICENSE_START, with_license
@@ -43,7 +43,7 @@ PACKAGE_PAGES = {
     'bindings/go/README.md': 'sdk/go',
     'bindings/kotlin/README.md': 'sdk/android',
     'bindings/php/README.md': 'sdk/php',
-    'bindings/ruby/README.md': 'sdk',
+    'bindings/ruby/README.md': 'sdk/ruby',
     'bindings/swift/README.md': 'sdk/ios',
     'bindings/swift/package/README.md': 'sdk/ios',
 }
@@ -269,6 +269,22 @@ class ReadmeActions(unittest.TestCase):
                 text = (ROOT / path).read_text()
                 self.assertEqual(text.count(readme_films.front_block(code)), 1)
                 self.assertEqual(readme_films.with_front_film(text, code), text)
+
+    def test_a_package_page_leads_to_the_guide_of_its_language(self):
+        """The site adds a guide for a language after its package: once scripts/site-pages.json holds it, the page
+        of that package, and the homepage the registry shows, may no longer lead to the general SDK guide."""
+        under = json.loads((ROOT / 'scripts/site-pages.json').read_text())['under_each_scanner']
+        known = {*under['in_every_language'], *under['in_english_only']}
+        own = {path: f'sdk/{path.split("/")[1]}' for path in GUIDES if re.fullmatch(r'bindings/[a-z]+/README\.md', path)}
+        self.assertIn('bindings/ruby/README.md', own)
+        for path, guide in own.items():
+            with self.subTest(path):
+                self.assertIn(GUIDES[path][0], known)
+                if guide in known:
+                    self.assertEqual(GUIDES[path][0], guide)
+        gemspec = (ROOT / 'bindings/ruby/qrcode-barcode-scanner.gemspec').read_text()
+        self.assertEqual(set(re.findall(r'https://qrcode-ai\.com/[^\']+', gemspec)),
+                         {f"https://qrcode-ai.com/en-US/qr-code-scanner/{GUIDES['bindings/ruby/README.md'][0]}"})
 
     def test_a_cdn_address_names_an_exact_version(self):
         """A CDN caches each file on its own: an address without a version can mix two releases."""
