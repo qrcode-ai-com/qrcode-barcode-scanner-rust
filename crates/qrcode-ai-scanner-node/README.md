@@ -409,11 +409,11 @@ installed `qrscan` command and hand you its report. Packages also exist for
 
 ## Documentation and license
 
-[Node.js guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/node.mdx) ·
-[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/spec/01-report.md) ·
-[TypeScript declarations](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/crates/qrcode-ai-scanner-node/index.d.ts) ·
+[Node.js guide](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/docs/api/node.mdx) ·
+[Report format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/spec/01-report.md) ·
+[TypeScript declarations](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/crates/qrcode-ai-scanner-node/index.d.ts) ·
 [Changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) ·
-[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/SECURITY.md) ·
+[Security](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/SECURITY.md) ·
 [Report a bug](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues)
 
 Releases up to 0.10.1 were published as `@supernovae-st/qrcode-ai-scanner`.

@@ -1,4 +1,4 @@
-## Unreleased
+## 0.16.0
 
 * On iOS the plugin installs with Swift Package Manager from Flutter 3.44, with
   the library already built: the Mac that builds your app needs neither CocoaPods
