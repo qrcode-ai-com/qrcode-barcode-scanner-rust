@@ -552,12 +552,14 @@ Normative properties:
    for it, and leaves such a code beside the one it read.
 
    This look too takes the time that is left, does not start past the
-   deadline and ends there, or when the scan is cancelled. What it tries is
+   deadline and ends there, or when the scan is cancelled. In a transparent
+   picture it is at the image over the first background, the one that a scan
+   without a read keeps. What it tries is
    counted, whatever the image shows, in the working plane and in each copy
    of it half as large as the one before, down to 20 pixels:
-   - *finder patterns*, 64 at most. Along a row, the light turns at distances
-     of about 1:1:3:1:1, and along the column through the middle of these
-     too. Each turn is placed in fractions of a pixel, where the light
+   - *finder patterns*, 64 at most, the first ones from the top. Along a row,
+     the light turns at distances of about 1:1:3:1:1, and along the column
+     through the middle of these too, with modules of about the same size. Each turn is placed in fractions of a pixel, where the light
      passes halfway to the next one. A module takes 0.8 to 4 pixels: a code
      of larger ones is found in a copy. Around the middle the light line is
      lighter than the middle in seven of eight directions;

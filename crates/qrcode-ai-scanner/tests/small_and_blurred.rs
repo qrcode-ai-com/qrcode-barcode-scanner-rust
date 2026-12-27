@@ -176,9 +176,10 @@ fn a_small_or_blurred_code_reads_in_the_full_profile() {
     }
 }
 
-/// The look comes after the other stages, and the scan counts its time too.
+/// The look comes after the other stages: with it, their times still fit in the
+/// one of the scan, and that one in the time that went by.
 #[test]
-fn the_time_of_the_look_is_in_the_trace() {
+fn the_times_of_the_trace_fit_in_the_scan() {
     let picture = Label::of(8, EcLevel::H).seen();
     let started = Instant::now();
     let report = scan(&picture, ScanProfile::Full);

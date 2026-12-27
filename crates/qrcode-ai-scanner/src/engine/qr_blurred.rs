@@ -1392,6 +1392,22 @@ mod tests {
         assert_eq!(found(&cross), 0, "it is not light all around");
     }
 
+    /// A pattern is as high as it is wide, but for a code that leans.
+    #[test]
+    fn a_stretched_pattern_is_no_finder_pattern() {
+        let page = Page::patterns(1, 25);
+        let found = |wide: f64, high: f64| {
+            let (left, top) = (4.0 * wide - 0.5, 4.0 * high - 0.5);
+            let (right, bottom) = (left + 7.0 * wide, top + 7.0 * high);
+            let corners = [(left, top), (right, top), (right, bottom), (left, bottom)];
+            let side = |module: f64| (15.0 * module).ceil() as usize;
+            let luma = page.seen(corners, (side(wide), side(high)), 0.6);
+            Plane::of(&luma).marks(Ends::NEVER).unwrap().len()
+        };
+        assert_eq!([found(2.0, 2.0), found(2.0, 2.6), found(2.6, 2.0)], [1; 3]);
+        assert_eq!([found(2.0, 3.1), found(3.1, 2.0)], [0; 2]);
+    }
+
     // ---- three of them ----
 
     fn mark(x: f64, y: f64, module: f64) -> Mark {
@@ -1479,6 +1495,35 @@ mod tests {
         let threes = threes(&marks);
         assert_eq!(threes.len(), THREES);
         assert!(threes.iter().all(|three| three.askew == 0.0));
+    }
+
+    /// The contract (07-pipeline property 11) and the look count alike.
+    #[test]
+    fn the_contract_states_the_bounds_of_the_look() {
+        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/../../spec/07-pipeline.md");
+        let contract = std::fs::read_to_string(path).unwrap();
+        let words: Vec<&str> = contract.split_whitespace().collect();
+        let contract = words.join(" ");
+        let nth = |many: usize| ["fourth", "eighth"][many / 4 - 1];
+        for stated in [
+            format!("*finder patterns*, {MARKS} at most"),
+            format!("*codes*, {THREES} at most"),
+            format!(
+                "A module takes {} to {} pixels",
+                MODULE.start(),
+                MODULE.end()
+            ),
+            format!("At least {} % of their modules", (100.0 * BEATS).round()),
+            format!("(a correlation of {FOLLOWS} or more)"),
+            format!("ends with the {} grid that does not", nth(TRIED)),
+            format!(
+                "ends with the {} grid that reads neither time",
+                nth(WEIGHED)
+            ),
+            format!("down to {SMALLEST} pixels"),
+        ] {
+            assert!(contract.contains(&stated), "{stated}");
+        }
     }
 
     // ---- the grid ----

@@ -119,7 +119,9 @@ pub struct ScanConfig {
     pub enhance: bool,
     /// S4 — curated deep grid (size × contrast × binarization). A scan that
     /// plans it also looks, once everything else is done, for a QR Code with a
-    /// corner pattern out of sight (spec/07 property 10).
+    /// corner pattern out of sight (spec/07 property 10) and, when it has read
+    /// nothing, for one too small or too blurred to be cut in black and white
+    /// (spec/07 property 11).
     pub deep: bool,
     /// Longest side of the S1 pyramid attempt.
     pub pyramid_side: u32,
@@ -1016,9 +1018,8 @@ impl LadderOutcome {
         };
         let mut stages = self.trace.stages.iter();
         let stage = stages.position(|stage| stage.stage == "direct");
-        let work = transform::downscale_to(luma, side);
         self.look(stage.unwrap_or(0), luma, cancel, deadline, |run| {
-            run.look_closer(&work)
+            run.look_closer(luma, side)
         })
     }
 
@@ -1820,24 +1821,26 @@ impl Run<'_> {
     }
 
     /// The reads of the look for small and blurred codes at the working plane,
-    /// collected as those of an attempt past every other: how many. None when
-    /// the deadline prevents it.
+    /// `luma` with a longest side of `side`, collected as those of an attempt
+    /// past every other: how many. None when the deadline prevents it, and the
+    /// plane is not made then.
     #[cfg(feature = "engine-qr-grid")]
-    fn look_closer(&mut self, work: &LumaImage) -> Result<u32> {
+    fn look_closer(&mut self, luma: &LumaImage, side: u32) -> Result<u32> {
         self.check_cancel()?;
         if !self.admit() {
             return Ok(0);
         }
         #[cfg(test)]
         DONE.with_borrow_mut(|done| done.push("closer"));
-        let outcome = self.within(|ends| engine::look_closer(work, ends));
+        let work = transform::downscale_to(luma, side);
+        let outcome = self.within(|ends| engine::look_closer(&work, ends));
         self.check_cancel()?;
-        Ok(self.collect_attempt(work, outcome, false))
+        Ok(self.collect_attempt(&work, outcome, false))
     }
 
     /// Without the scanner's own reader there is no such look.
     #[cfg(not(feature = "engine-qr-grid"))]
-    fn look_closer(&mut self, _: &LumaImage) -> Result<u32> {
+    fn look_closer(&mut self, _: &LumaImage, _: u32) -> Result<u32> {
         self.check_cancel().map(|()| 0)
     }
 
@@ -7949,9 +7952,12 @@ mod second_look {
             let mut outcome = walked(&blurred);
             assert_eq!(outcome.closer, Some(ScanConfig::full().max_engine_side));
             DONE.with_borrow_mut(Vec::clear);
+            transform::SCALED.set(0);
             let deadline = is_late.then(Instant::now);
             let is_new = outcome.look_closer(&blurred, &cancel, deadline).unwrap();
             assert_eq!(is_new, !is_late);
+            // nor is the image that it would be at made
+            assert_eq!(transform::SCALED.get(), u32::from(!is_late));
             assert_eq!(outcome.merged.len(), usize::from(!is_late));
             assert_eq!(outcome.trace.budget_exhausted, Some(is_late));
             assert_eq!(DONE.take().len(), usize::from(!is_late));
@@ -7959,8 +7965,44 @@ mod second_look {
             assert!(DONE.take().is_empty(), "one look at most");
         }
         cancel.cancel();
-        let cancelled = walked(&blurred).look_closer(&blurred, &cancel, None);
+        let mut outcome = walked(&blurred);
+        transform::SCALED.set(0);
+        let cancelled = outcome.look_closer(&blurred, &cancel, None);
         assert_eq!(cancelled.unwrap_err().code(), "QRS-005");
+        assert_eq!(transform::SCALED.get(), 0);
+    }
+
+    /// Its time is of the scan and of the stage that looks at the same image,
+    /// the second one here, and of no other.
+    #[test]
+    fn the_time_of_a_closer_look_counts_with_the_direct_stage() {
+        let blurred = out_of_focus();
+        let config = ScanConfig {
+            pyramid_side: 48,
+            ..unbounded()
+        };
+        let cancel = CancelToken::new();
+        let planes = normalize(&input(&blurred), &Limits::default()).unwrap();
+        let mut outcome = run(&planes, &config, &cancel, None).unwrap();
+        let times = |outcome: &LadderOutcome| -> (f64, Vec<(String, f64)>) {
+            let stages = outcome.trace.stages.iter();
+            let stages = stages.map(|one| (one.stage.clone(), one.ms));
+            (outcome.trace.total_ms, stages.collect())
+        };
+        let (total, stages) = times(&outcome);
+        let started = Instant::now();
+        assert!(outcome.look_closer(&blurred, &cancel, None).unwrap());
+        let spent = started.elapsed().as_secs_f64() * 1_000.0;
+        let (total_after, stages_after) = times(&outcome);
+        let took = total_after - total;
+        assert!(took > 0.0 && took <= spent, "{took} ms of {spent}");
+        assert_eq!(stages[0].0, "pyramid");
+        assert_eq!(stages[1].0, "direct");
+        assert_eq!(stages.len(), stages_after.len());
+        for ((stage, before), (_, after)) in stages.iter().zip(stages_after) {
+            let of_the_look = if stage == "direct" { took } else { 0.0 };
+            assert!((after - before - of_the_look).abs() < 1e-6, "{stage}");
+        }
     }
 
     /// It is at the image that the readers of the walk see, no larger one, and

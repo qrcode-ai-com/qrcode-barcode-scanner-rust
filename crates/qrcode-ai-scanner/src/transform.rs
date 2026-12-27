@@ -368,6 +368,12 @@ pub(crate) fn contrast_stretch(img: &LumaImage) -> LumaImage {
     LumaImage::new(data, img.width(), img.height())
 }
 
+#[cfg(test)]
+thread_local! {
+    /// How many times this thread asked for a downscale.
+    pub(crate) static SCALED: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+}
+
 /// Deterministic box-average downscale so the longest side fits `max_side`.
 /// No-op (clone) when the image already fits.
 #[expect(
@@ -375,6 +381,8 @@ pub(crate) fn contrast_stretch(img: &LumaImage) -> LumaImage {
     reason = "every u64 here is a pixel index bounded by the u32 source dimensions"
 )]
 pub(crate) fn downscale_to(img: &LumaImage, max_side: u32) -> LumaImage {
+    #[cfg(test)]
+    SCALED.set(SCALED.get() + 1);
     let (w, h) = (img.width(), img.height());
     let longest = w.max(h);
     if longest <= max_side {

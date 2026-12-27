@@ -29,7 +29,11 @@ ImageInput (Encoded | Rgba8 | Luma8)
                 matrix code
   → (alpha auto, zero detections) retry over the OPPOSITE background
   → reconcile reads by content identity → score → alpha placement
-    envelope → ScanReport
+    envelope
+  → last looks, in the time left, for a QR code that nothing read: in
+    uneven light (full and fast), with a corner pattern out of sight, then
+    small or blurred (full)
+  → ScanReport
 ```
 
 A stage that finds something still **completes** (consensus inside the
@@ -65,12 +69,30 @@ barcode beside them. Where one of these shows, the full size is read once, for
 every kind of code. Where none does, the scan ends there, and a barcode alone
 does not pay for that read.
 
-The small copy is read last, and only by a scan that found no QR code or
-other matrix code. A picture that a stage reads keeps its report, its score
+The small copy is read after the stages, and only by a scan that found no QR
+code or other matrix code. A picture that a stage reads keeps its report, its score
 and its time. The others cost about two milliseconds more: the copy is so
 small that a count of pixels bounds it, and a scan whose budget has run out
 still reads it. Barcodes are never looked for in it, because a number that
 only so small a copy gives is too often wrong.
+
+Three looks come last of all, in the time that the budget has left, so nothing
+else waits for them:
+
+- **Uneven light** (`full` and `fast`). Where a corner pattern shows and no QR
+  code was read around it, the image is read once more with a threshold that
+  follows the light.
+- **A corner pattern out of sight** (`full`). Under a sticker, torn off or past
+  the edge of the picture: its place is worked out from the two others.
+- **Small or blurred** (`full`, and only when the scan has read nothing). The
+  other readers cut the image in black and white first, and a code whose modules
+  take a pixel or two, or one out of focus, does not survive the cut. This look
+  measures the light itself. The parts that every QR code of one size has in
+  common say what the blur did to it, and that gives the other modules their
+  color back.
+
+Each of them has a bound on what it tries, and its codes verify like any other.
+A scan whose budget ends before them says so in `trace.budget_exhausted`.
 
 A host that handles only some symbologies names them with the `formats`
 option: every stage then reads those alone, a stage that exists for the
