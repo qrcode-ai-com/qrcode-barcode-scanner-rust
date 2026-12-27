@@ -145,7 +145,7 @@ exclude_re = [
     "zigzag\\.rs:33:75: replace < with <= in reserved_cell",
     "zigzag\\.rs:66:23: replace % with \\+ in mask_bit",
     "zigzag\\.rs:67:37: replace % with \\+ in mask_bit",
-    "lib\\.rs:184:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
+    "lib\\.rs:186:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
     "ladder\\.rs:1393:49: replace \\* with / in Run",
     "ladder\\.rs:1769:49: replace \\* with / in Run",
     "bitstream\\.rs:341:42: replace \\| with \\^ in double_byte",
