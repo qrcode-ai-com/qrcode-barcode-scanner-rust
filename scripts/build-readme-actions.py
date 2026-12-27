@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import subprocess
 import tomllib
-from readme_films import film_of, front_pages, with_front_film
+from readme_films import film_of, front_pages, with_film, with_front_film
 from readme_languages import language_line
 from readme_prose import canonical_links
 from readme_actions import (DEFAULT_ASK, PROVIDERS, action_block, badge_svg, brand_logo, file_access, insert_actions,
@@ -42,6 +42,8 @@ LISTINGS = ('distribution/artifacthub/LISTING.md',)
 # The page JSR shows is distribution/jsr/PAGE.md, staged as README.md. JSR keeps the folded prompt and
 # drops <picture>, so its pictures and its badges are Markdown images.
 FOLDED_LISTINGS = ('distribution/jsr/PAGE.md',)
+# The page of the Wasmer registry has no assistants: it gets its film alone, and holds no comment.
+PLAIN_PAGES = ('distribution/wasmer/PAGE.md',)
 # READMEs a reviewed directory shows as the text of a listing. Anthropic's directory allows no
 # advertising in a plugin and holds a README whose pictures are HTML; Antigravity's marketplace
 # shows its README before an install, beside its own buttons. These pages get no badges, no
@@ -140,6 +142,8 @@ def outputs():
         text = (ROOT / path).read_text()
         result[path] = insert_actions(text, action_block(prompt_of(path, text), languages=languages_of(path),
                                                          film=film_of(path)))
+    for path in PLAIN_PAGES:
+        result[path] = with_film((ROOT / path).read_text(), path)
     for path in NOTEBOOKS:
         notebook = json.loads((ROOT / path).read_text())
         first = notebook['cells'][0]

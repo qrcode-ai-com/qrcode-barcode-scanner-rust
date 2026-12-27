@@ -153,7 +153,7 @@ class ReadmeActions(unittest.TestCase):
         """The first thing under a title is the description, never the Ask AI block, and a package page
         shows its installation and its first example before the block."""
         for path, text in builder.outputs().items():
-            if not path.endswith('.md') or path.startswith('docs/readme/'):  # a translated front page has no such block
+            if not path.endswith('.md') or path.startswith('docs/readme/') or path in builder.PLAIN_PAGES:  # no such block
                 continue
             with self.subTest(path=path):
                 clean = strip_actions(text)
@@ -242,7 +242,7 @@ class ReadmeActions(unittest.TestCase):
                 text = (ROOT / path).read_text()
                 if path in builder.NOTEBOOKS:
                     text = ''.join(json.loads(text)['cells'][0]['source'])
-                block = text[text.index(START):text.index(END)]
+                block = text if path in builder.PLAIN_PAGES else text[text.index(START):text.index(END)]
                 self.assertIn(f'{sentence}: [watch it on YouTube]({film}), with captions in 40 languages.', block)
                 if path in builder.TEXT_LINKS:  # its page drops the link around a picture
                     self.assertNotIn(readme_films.POSTERS, block)
@@ -251,6 +251,22 @@ class ReadmeActions(unittest.TestCase):
                 source = f'{readme_films.RAW}{readme_films.POSTERS}{name}?v={mark}'
                 self.assertIn(f'<a href="{film}"><img src="{source}" width="640" alt="{words}"></a>' if path in builder.NOTEBOOKS
                               else f'[![{words}]({source})]({film})', block)
+
+    def test_a_page_without_a_block_holds_its_film_once(self):
+        """The Wasmer page has no "Ask AI" block and no comment: its film ends the section of its first example."""
+        for path in builder.PLAIN_PAGES:
+            text = (ROOT / path).read_text()
+            self.assertNotIn('<!--', text)
+            self.assertEqual(text.count('[watch it on YouTube]('), 1)
+            self.assertEqual(readme_films.with_film(text, path), text)
+            old = text.replace('watch?v=', 'watch?v=old').replace('It lasts', 'It lasted')
+            self.assertEqual(readme_films.with_film(old, path), text, 'an old film goes when the new one comes')
+
+    def test_a_package_page_has_a_film_or_waits_for_one(self):
+        """A film can exist for months before someone sees that a page of a registry does not show it: such a page has
+        its film in distribution/readme-films.json, or readme_films.WAITING names it."""
+        shown = {path for path in builder.outputs() if path.endswith('.md') and path.startswith(builder.SHOWN_ALONE)}
+        self.assertEqual({path for path in shown if path not in readme_films.FILMS}, set(readme_films.WAITING))
 
     def test_the_front_page_leads_to_one_film_in_each_language(self):
         """The poster has no words, so that it fits a page in any language, and it is as light as the others. Each
@@ -418,7 +434,7 @@ class ReadmeActions(unittest.TestCase):
         self.assertEqual((text.count('### Ask AI'), text.count('<details>')), (1, 1))
         pictures = [url.split('/')[-1] for url in re.findall(r'!\[[^\]]+\]\((https://[^)\s]+)\)', text)
                     if '/docs/assets/actions/' not in url]
-        self.assertEqual(pictures, ['market.jpg', 'coffee-without-code.jpg'])
+        self.assertEqual([name.split('?')[0] for name in pictures], ['market.jpg', 'web.jpg', 'coffee-without-code.jpg'])
         self.assertIn('https://jsr.io/@qrcode-ai-com/qrcode-barcode-scanner', re.search(r'```text\n(What|How)(.+)\n```', text)[2])
 
     def test_the_artifact_hub_listing_keeps_its_block_and_pictures_without_html(self):

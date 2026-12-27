@@ -7,14 +7,16 @@
       "distribution/nix/README.md",
       "distribution/docker/README.md",
       "distribution/artifacthub/LISTING.md",
-      "integrations/apify/README.md"
+      "integrations/apify/README.md",
+      "distribution/wasmer/PAGE.md"
     ],
     "sentence": "This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds",
     "sentences": {
       "distribution/nix/README.md": "This film shows the same command on Linux, installed with Snap instead of Nix, reading a photo with five codes. It lasts 32 seconds",
       "distribution/docker/README.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
       "distribution/artifacthub/LISTING.md": "This image runs `qrscan`. The film shows that command on Linux, installed with Snap instead of Docker, reading a photo with five codes. It lasts 32 seconds",
-      "integrations/apify/README.md": "The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds"
+      "integrations/apify/README.md": "The Actor runs the same engine as the `qrscan` command. This film shows that command on Linux, reading a photo with five codes. It lasts 32 seconds",
+      "distribution/wasmer/PAGE.md": "This film shows the same command on Linux, installed with Snap instead of Wasmer, reading a sample picture with five codes. It lasts 32 seconds"
     },
     "poster": "Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command"
   },
@@ -82,9 +84,13 @@
     "film": "https://www.youtube.com/watch?v=pNo1yQArn6o",
     "pages": [
       "crates/qrcode-ai-scanner-wasm/README.md",
-      "examples/web-vite/README.md"
+      "examples/web-vite/README.md",
+      "distribution/jsr/PAGE.md"
     ],
     "sentence": "In this film the camera of a web page reads the QR codes of plants, the price of a tea, a pass and a small part, in 36 seconds",
+    "sentences": {
+      "distribution/jsr/PAGE.md": "This film runs the same engine in a web page: its camera reads the QR codes of plants, the price of a tea, a pass and a small part, in 36 seconds"
+    },
     "poster": "Film: the orange eye of an owl, a camera view on the QR code of a plant label, and the words Your web page can see"
   },
   "python": {

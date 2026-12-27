@@ -32,6 +32,20 @@ RAW = 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-ru
 RECORD = json.loads((ROOT / 'distribution/readme-films.json').read_text())
 FILMS = {page: (film.get('sentences', {}).get(page, film['sentence']), film['film'], f'{name}.jpg', film['poster'])
          for name, film in RECORD.items() for page in film['pages']}
+# The pages that a registry, a store or a marketplace shows and that lead to no film: none shows their subject yet.
+WAITING = (
+    'bindings/flutter/README.md', 'bindings/kotlin/README.md', 'bindings/ruby/README.md', 'bindings/swift/README.md',
+    'bindings/swift/package/README.md', 'crates/qrcode-ai-gs1/README.md', 'integrations/activepieces/README.md',
+    'integrations/adobe-express/README.md', 'integrations/canva-connect/README.md', 'integrations/canva/README.md',
+    'integrations/dify/README.md', 'integrations/make/README.md', 'integrations/n8n/template/README.md',
+    'integrations/photoshop-uxp/README.md', 'integrations/raycast/README.md', 'integrations/replicate/README.md',
+    'integrations/wasm-inline/README.md', 'integrations/zapier/README.md', 'distribution/mcpb/README.md',
+    # Pages of this repository only: the registry shows another file.
+    'bindings/flutter/example/README.md',
+    'bindings/flutter/example/ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md',
+    'crates/qrcode-ai-scanner-wasm/examples/README.md', 'distribution/artifacthub/README.md',
+    'distribution/jsr/README.md', 'distribution/wasmer/README.md',
+)
 SITE = 'distribution/publisher/'
 PUBLISHER = 'https://qrcode-ai-com.github.io/'
 FRONT_START, FRONT_END = '<!-- qrcode-ai-readme-film:v1 -->', '<!-- /qrcode-ai-readme-film:v1 -->'
@@ -61,6 +75,19 @@ def film_of(path, poster=True, width=None):
     if width:
         return f'{said}\n\n<a href="{film}"><img src="{source}" width="{width}" alt="{words}"></a>'
     return f'{said}\n\n[![{words}]({source})]({film})'
+
+
+def strip_film(text):
+    """TEXT without the two paragraphs of film_of."""
+    return re.sub(r'[^\n]+: \[watch it on YouTube\]\([^\n]+\n\n\[!\[Film: [^\n]+\n\n?', '', text)
+
+
+def with_film(text, path):
+    """TEXT, a page that has no "Ask AI" block, with its film at the end of the section of its first example."""
+    text = strip_film(text)
+    rows = sections(text)
+    first = next(at for at, (_, _, blocks) in enumerate(rows) if blocks)
+    return text[:rows[first + 1][1]] + film_of(path) + '\n\n' + text[rows[first + 1][1]:]
 
 
 def front_film():
