@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Za sliku paketa konzola ispisuje:"
   },
+  "film": {
+    "open": "Pogledajte kako skener radi",
+    "picture": "Narandžasto oko sove i okrugla slika kamere na veb-stranici sa QR kodom na etiketi biljke.",
+    "title": "Skeniranje QR kodova i bar-kodova na veb-stranici uz JavaScript (besplatno, otvoren kod)",
+    "player": "Plejer pripada YouTube-u. Pregledač se povezuje sa YouTube-om tek kada kliknete. Možete i da [pogledate video na YouTube-u](film)."
+  },
   "packages": {
     "title": "Isti skener u vašem programskom jeziku",
     "fold": "Prikaži pakete",

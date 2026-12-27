@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Pentru imaginea coletului, consola afișează:"
   },
+  "film": {
+    "open": "Vezi scanerul la lucru",
+    "picture": "Ochiul portocaliu al unei bufnițe și imaginea rotundă a camerei unei pagini web pe codul QR de pe eticheta unei plante.",
+    "title": "Scanează coduri QR și coduri de bare într-o pagină web cu JavaScript (gratuit, open source)",
+    "player": "Playerul aparține YouTube. Browserul se conectează la YouTube abia după ce dai clic. Poți și să [vezi videoclipul pe YouTube](film)."
+  },
   "packages": {
     "title": "Același scaner în limbajul tău de programare",
     "fold": "Arată pachetele",

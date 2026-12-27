@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Pri sliki paketa konzola izpiše:"
   },
+  "film": {
+    "open": "Oglejte si bralnik pri delu",
+    "picture": "Oranžno oko sove in okrogla slika kamere na spletni strani s QR kodo na etiketi rastline.",
+    "title": "Skeniranje QR kod in črtnih kod na spletni strani z JavaScriptom (brezplačno, odprtokodno)",
+    "player": "Predvajalnik je YouTubov. Brskalnik se poveže z YouTubom šele po vašem kliku. Videoposnetek si lahko [ogledate tudi na YouTubu](film)."
+  },
   "packages": {
     "title": "Isti bralnik v vašem programskem jeziku",
     "fold": "Pokaži pakete",

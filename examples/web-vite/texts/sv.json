@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Med bilden av paketet visar konsolen:"
   },
+  "film": {
+    "open": "Se skannern i arbete",
+    "picture": "En ugglas orange öga och webbsidans runda kamerabild på QR-koden på en växtetikett.",
+    "title": "Skanna QR-koder och streckkoder på en webbsida med JavaScript (gratis, öppen källkod)",
+    "player": "Spelaren är YouTubes. Webbläsaren ansluter till YouTube först när du klickar. Du kan också [se videon på YouTube](film)."
+  },
   "packages": {
     "title": "Samma skanner i ditt programmeringsspråk",
     "fold": "Visa paketen",

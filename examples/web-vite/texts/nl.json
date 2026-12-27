@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Met de afbeelding van het pakket toont de console:"
   },
+  "film": {
+    "open": "Bekijk de scanner in actie",
+    "picture": "Het oranje oog van een uil en het ronde camerabeeld van een webpagina op de QR-code van een plantenlabel.",
+    "title": "QR-codes en barcodes scannen op een webpagina met JavaScript (gratis, open source)",
+    "player": "De speler is van YouTube. Je browser maakt pas na je klik verbinding met YouTube. Je kunt [de video ook op YouTube bekijken](film)."
+  },
   "packages": {
     "title": "Dezelfde scanner in jouw programmeertaal",
     "fold": "Toon de pakketten",

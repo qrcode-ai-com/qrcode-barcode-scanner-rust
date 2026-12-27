@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Dengan gambar paket, konsol menampilkan:"
   },
+  "film": {
+    "open": "Lihat cara kerja pemindai",
+    "picture": "Mata jingga seekor burung hantu, dan tampilan kamera bundar halaman web pada kode QR label tanaman.",
+    "title": "Scan QR Code dan barcode di halaman web dengan JavaScript (gratis, open source)",
+    "player": "Pemutar ini milik YouTube. Browser baru terhubung ke YouTube setelah Anda mengeklik. Videonya juga bisa [ditonton di YouTube](film)."
+  },
   "packages": {
     "title": "Pemindai yang sama dalam bahasa pemrograman Anda",
     "fold": "Lihat paketnya",

@@ -249,6 +249,13 @@
       <h2 id="code-title">{{add.title}}</h2>
       <p>{{add.text}}</p>
       <p>{{add.guides}}</p>
+      <div class="film">
+        <h3 id="film-title">{{film.open}}</h3>
+        <button type="button" aria-labelledby="film-title" data-player="{{page.film}}" data-title="{{film.title}}">
+          <img src="/film.webp" alt="{{film.picture}}" width="720" height="405" loading="lazy" decoding="async">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg></button>
+        <p class="muted">{{film.player}}</p>
+      </div>
     </div>
     <details class="fold" open>
       <summary>{{add.fold}}</summary>

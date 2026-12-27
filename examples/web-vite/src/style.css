@@ -385,6 +385,13 @@ td:last-child { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .code p { display: flex; align-items: center; justify-content: space-between; max-width: none; padding-block: 0.5rem 0; padding-inline: 1.25rem 0.5rem; color: #aeb4dc; font-size: 0.875rem; }
 .code .button { min-height: 2.5rem; padding: 0.25rem 0.875rem; border-color: #6b7092; border-radius: 0.75rem; background: #20233f; color: #ffffff; font-size: 0.9375rem; }
 .code .button:hover { border-color: #ffffff; }
+/* The film: its picture under a play mark, then the player in the same place. */
+.film { max-width: 40rem; margin-top: 1.75rem; }
+.film button { position: relative; display: block; width: 100%; margin-block: 0.75rem; padding: 0; border: 0; border-radius: 1.25rem; background: none; cursor: pointer; }
+.film :is(img, iframe) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 1.25rem; background: var(--inset); }
+.film iframe { margin-block: 0.75rem; }
+.film svg { position: absolute; inset: 0; width: 4rem; height: 4rem; margin: auto; border-radius: 50%; background: var(--press); box-shadow: 0 0 0 3px #ffffff, 0 10px 24px -8px rgb(0 0 0 / 0.6); fill: #ffffff; forced-color-adjust: none; }
+.film button:hover svg { background: var(--press-over); }
 .runtimes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 1.5rem; }
 .runtimes img { display: block; }
 .links { display: grid; gap: 1rem; }

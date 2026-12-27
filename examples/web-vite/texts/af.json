@@ -178,6 +178,12 @@
     "terminal": "Terminaal",
     "logs": "Vir die prent van die pakkie druk die konsole:"
   },
+  "film": {
+    "open": "Kyk hoe die skandeerder werk",
+    "picture": "Die oranje oog van 'n uil, en die ronde kamerabeeld van 'n webblad op die QR-kode van 'n plantetiket.",
+    "title": "Skandeer QR-kodes en strepieskodes op 'n webblad met JavaScript (gratis, oopbron)",
+    "player": "Die speler is YouTube s'n. Jou blaaier koppel eers ná jou klik aan YouTube. Jy kan ook [die video op YouTube kyk](film)."
+  },
   "packages": {
     "title": "Dieselfde skandeerder in jou programmeertaal",
     "fold": "Wys die pakkette",

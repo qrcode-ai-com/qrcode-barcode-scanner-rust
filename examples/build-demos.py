@@ -25,6 +25,9 @@ place of a text, {{pictures.parcel.alt}}, and the CodePen demo gets the English 
     -> the same folder and the same gallery, under the name coffee
   docs/assets/brand/mark-*.png  the logos of the languages
     -> examples/web-vite/public/marks, a copy
+  distribution/publisher/assets/film-web-small.webp
+                                the picture of the film about a web page
+    -> examples/web-vite/public/film.webp, a copy
   docs/readme/README.fr.md      the front page of the repository in French, and so on for each language
     -> examples/web-vite/front-pages.json and examples/streamlit/front-pages.json: the address of that
        page, of its formats, its questions and its command line, each by its own heading, and of the
@@ -404,6 +407,7 @@ def outputs():
     for mark in MARKS:
         for theme in ("light", "dark"):
             files[SITE / f"public/marks/{mark}-{theme}.png"] = (ROOT / f"docs/assets/brand/{mark}-{theme}.png").read_bytes()
+    files[SITE / "public/film.webp"] = (ROOT / "distribution/publisher/assets/film-web-small.webp").read_bytes()
     shown = {"en": photos([*scenes, without_code()[0]], CURRENT, "")}
     for tag, folder in folders_of_languages().items():
         own = translated(folder, scenes)

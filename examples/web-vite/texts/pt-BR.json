@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Com a imagem da encomenda, o console mostra:"
   },
+  "film": {
+    "open": "Veja o leitor em ação",
+    "picture": "O olho laranja de uma coruja e a câmera redonda de uma página web sobre o QR Code da etiqueta de uma planta.",
+    "title": "Ler QR Code e código de barras em uma página web com JavaScript (grátis, código aberto)",
+    "player": "O player é do YouTube. O navegador só se conecta ao YouTube depois do seu clique. Você também pode [assistir ao vídeo no YouTube](film)."
+  },
   "packages": {
     "title": "O mesmo leitor na sua linguagem",
     "fold": "Ver os pacotes",

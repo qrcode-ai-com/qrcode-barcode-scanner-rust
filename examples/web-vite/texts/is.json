@@ -178,6 +178,12 @@
     "terminal": "Skipanalína",
     "logs": "Fyrir myndina af pakkanum skrifar stjórnborðið:"
   },
+  "film": {
+    "open": "Sjáðu skannann að störfum",
+    "picture": "Appelsínugult auga uglu og hringlaga myndavélarsýn vefsíðu á QR-kóða á plöntumiða.",
+    "title": "Skannaðu QR-kóða og strikamerki á vefsíðu með JavaScript (ókeypis, opinn hugbúnaður)",
+    "player": "Spilarinn er frá YouTube. Vafrinn tengist YouTube ekki fyrr en þú smellir. Þú getur líka [horft á myndbandið á YouTube](film)."
+  },
   "packages": {
     "title": "Sami skanninn í þínu forritunarmáli",
     "fold": "Sýna pakkana",

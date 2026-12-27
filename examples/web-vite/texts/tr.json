@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Paket görseliyle konsolda şunlar yazar:"
   },
+  "film": {
+    "open": "Okuyucuyu iş başında görün",
+    "picture": "Bir baykuşun turuncu gözü ve bir web sayfasının, bitki etiketindeki QR kodu gösteren yuvarlak kamera görüntüsü.",
+    "title": "Web sayfasında JavaScript ile QR kod ve barkod okuma (ücretsiz, açık kaynak)",
+    "player": "Oynatıcı YouTube’undur. Tarayıcınız YouTube’a ancak siz tıkladıktan sonra bağlanır. [Videoyu YouTube’da da izleyebilirsiniz](film)."
+  },
   "packages": {
     "title": "Aynı okuyucu, kendi programlama dilinizde",
     "fold": "Paketleri göster",

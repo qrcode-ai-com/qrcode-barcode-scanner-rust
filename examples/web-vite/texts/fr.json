@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Avec l’image du colis, la console affiche :"
   },
+  "film": {
+    "open": "Voir le scanner à l’œuvre",
+    "picture": "L’œil orange d’un hibou, et la caméra ronde d’une page web sur le QR code d’une étiquette de plante.",
+    "title": "Scanner QR codes et codes-barres dans une page web en JavaScript (gratuit, open source)",
+    "player": "Le lecteur est celui de YouTube. Votre navigateur se connecte à YouTube seulement après votre clic. Vous pouvez aussi [voir la vidéo sur YouTube](film)."
+  },
   "packages": {
     "title": "Le même scanner dans votre langage",
     "fold": "Voir les paquets",

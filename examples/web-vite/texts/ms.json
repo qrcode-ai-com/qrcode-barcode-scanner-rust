@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Bagi gambar bungkusan, konsol memaparkan:"
   },
+  "film": {
+    "open": "Lihat pengimbas ini berfungsi",
+    "picture": "Mata jingga seekor burung hantu, dan paparan kamera bulat laman web pada kod QR label tumbuhan.",
+    "title": "Imbas kod QR dan kod bar dalam laman web dengan JavaScript (percuma, sumber terbuka)",
+    "player": "Pemain video ini milik YouTube. Pelayar hanya bersambung ke YouTube selepas anda mengklik. Anda juga boleh [menonton video di YouTube](film)."
+  },
   "packages": {
     "title": "Pengimbas yang sama dalam bahasa pengaturcaraan anda",
     "fold": "Tunjukkan pakej",

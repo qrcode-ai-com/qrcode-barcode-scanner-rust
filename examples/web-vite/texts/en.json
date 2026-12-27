@@ -180,6 +180,12 @@
     "terminal": "Terminal",
     "logs": "With the parcel picture, it logs:"
   },
+  "film": {
+    "open": "Watch the scanner at work",
+    "picture": "The orange eye of an owl, and the round camera view of a web page on the QR code of a plant label.",
+    "title": "Scan QR codes and barcodes in a web page with JavaScript (free, open source)",
+    "player": "The player is YouTube’s. Your browser connects to YouTube only after your click. You can also [watch the video on YouTube](film)."
+  },
   "packages": {
     "title": "The same scanner in your language",
     "fold": "Show the packages",

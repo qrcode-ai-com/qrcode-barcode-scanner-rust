@@ -178,6 +178,12 @@
     "terminal": "Terminál",
     "logs": "U obrázku balíku konzole vypíše:"
   },
+  "film": {
+    "open": "Podívejte se, jak čtečka funguje",
+    "picture": "Oranžové oko sovy a kulatý obraz kamery webové stránky s QR kódem na štítku rostliny.",
+    "title": "Skenování QR kódů a čárových kódů na webové stránce v JavaScriptu (zdarma, open source)",
+    "player": "Přehrávač patří službě YouTube. Prohlížeč se k ní připojí až po vašem kliknutí. Můžete se také [podívat na video na YouTube](film)."
+  },
   "packages": {
     "title": "Stejná čtečka ve vašem programovacím jazyce",
     "fold": "Zobrazit balíčky",

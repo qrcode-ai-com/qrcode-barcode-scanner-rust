@@ -238,7 +238,17 @@ ${card.rows.map((_, row) => `          <li>${html(`more.cards.${index}.rows.${ro
     throw new Error(`texts/${language.tag}.json: next.guideEnd does not say the language of the guide that front-pages.json gives`);
   }
 
+  // The player of the film, in the language of the page, with its subtitles when that is not English.
+  // YouTube still writes the old codes of Hebrew and of Norwegian.
+  const film = new URLSearchParams({ hl: language.tag });
+  if (language.tag !== 'en') {
+    film.set('cc_lang_pref', { he: 'iw', nb: 'no' }[language.tag] ?? language.tag);
+    film.set('cc_load_policy', '1');
+  }
+  film.set('autoplay', '1');
+
   const computed = { 'page.address': addressOf(language), 'page.card': cardOf(language),
+    'page.film': escaped(`https://www.youtube-nocookie.com/embed/${new URL(addresses.film).searchParams.get('v')}?${film}`),
     'page.direction': RIGHT_TO_LEFT.has(language.tag.split('-')[0]) ? 'rtl' : 'ltr',
     // Where an image without a code leads: the guide in the language, or the English page about it.
     'page.guide': own.guide ?? addresses.not_scanning, 'page.guideLanguage': own.guide ? language.tag : 'en' };

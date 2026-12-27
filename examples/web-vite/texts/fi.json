@@ -178,6 +178,12 @@
     "terminal": "Pääte",
     "logs": "Paketin kuvasta konsoliin tulostuu:"
   },
+  "film": {
+    "open": "Katso, miten lukija toimii",
+    "picture": "Pöllön oranssi silmä ja verkkosivun pyöreä kamerakuva kasvilapun QR-koodista.",
+    "title": "Lue QR-koodit ja viivakoodit verkkosivulla JavaScriptillä (ilmainen, avoin lähdekoodi)",
+    "player": "Soitin on YouTuben. Selain ottaa yhteyden YouTubeen vasta, kun napsautat. Voit myös [katsoa videon YouTubessa](film)."
+  },
   "packages": {
     "title": "Sama lukija omalla ohjelmointikielelläsi",
     "fold": "Näytä paketit",

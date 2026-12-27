@@ -80,6 +80,8 @@ How do I add an image scanner to a Vite project and keep the page responsive? Th
 
 Each code gets a card with its format, its exact text and **Copy**. The card says what the text is when that is certain, such as a web address or a Wi-Fi network. A web address opens only when you press its button, which names the site. The QR Code AI logo stands beside the button when the address is a page of `https://qrcode-ai.com`. **Search** scans the image again with less or more effort: Quick, Normal and Thorough are the `frame`, `fast` and `full` profiles of the package. **Full report (JSON)** shows everything the scanner returned; the [report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/report.mdx) explains each field, and the [error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/errors.mdx) explain each `QRS-` number.
 
+The page asks nothing of another site while you scan. Its film is a picture until you press it: YouTube's player loads then, in the language of the page.
+
 ## Scan without code, or make a code to test
 
 No code to write? Open your image in the online [QR code scanner](https://qrcode-ai.com/en-US/qr-code-scanner) or [barcode scanner](https://qrcode-ai.com/en-US/barcode-scanner), or scan by hand with the [QR code scanner app](https://qrcode-ai.com/en-US/qr-code-scanner/app) or the [barcode scanner app](https://qrcode-ai.com/en-US/barcode-scanner/app).
@@ -91,7 +93,7 @@ To test the page with a value you know, make a [QR code for a link](https://qrco
 | File | Role |
 | --- | --- |
 | `src/scanner.worker.js` | A module worker. It loads the scanner once with `createScannerLoader()` and calls `scan_image`, so the page stays responsive during a scan. |
-| `src/main.js` | Starts the worker, sends it the bytes of an image and starts the page. |
+| `src/main.js` | Starts the worker, sends it the bytes of an image and starts the page. It also loads the player of the film, after a press. |
 | `src/page.js` | The page: the pictures, the cards, Copy, paste and drop. Every decoded text is written as text, never as HTML. |
 | `src/outlines.js` | Draws where each code was measured. For a barcode the report gives the line it was read along, and this file measures the height of the bars around it. |
 | `src/colour.js` | Takes the colour of the page from the picture. |

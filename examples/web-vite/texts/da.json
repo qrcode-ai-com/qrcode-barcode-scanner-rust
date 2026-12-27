@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "For billedet af pakken skriver konsollen:"
   },
+  "film": {
+    "open": "Se scanneren i brug",
+    "picture": "En ugles orange øje og websidens runde kamerabillede på QR-koden fra en planteetiket.",
+    "title": "Scan QR-koder og stregkoder på en webside med JavaScript (gratis, open source)",
+    "player": "Afspilleren er YouTubes. Browseren opretter først forbindelse til YouTube, når du klikker. Du kan også [se videoen på YouTube](film)."
+  },
   "packages": {
     "title": "Den samme scanner i dit programmeringssprog",
     "fold": "Vis pakkerne",

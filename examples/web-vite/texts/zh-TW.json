@@ -178,6 +178,12 @@
     "terminal": "終端機",
     "logs": "使用包裹圖片時，主控台會顯示："
   },
+  "film": {
+    "open": "看掃描器如何運作",
+    "picture": "一隻貓頭鷹的橘色眼睛，以及網頁的圓形相機畫面，正對著植物標籤上的 QR Code。",
+    "title": "用 JavaScript 在網頁中掃描 QR Code 和條碼（免費、開放原始碼）",
+    "player": "播放器來自 YouTube。點擊之後，瀏覽器才會連線到 YouTube。您也可以[在 YouTube 上觀看影片](film)。"
+  },
   "packages": {
     "title": "同一個掃描器，多種程式語言",
     "fold": "顯示套件",

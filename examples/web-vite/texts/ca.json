@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Amb la imatge del paquet, la consola escriu:"
   },
+  "film": {
+    "open": "Mira com funciona l'escàner",
+    "picture": "L'ull taronja d'un mussol i la vista rodona de la càmera d'una pàgina web sobre el codi QR d'una etiqueta de planta.",
+    "title": "Escanejar codis QR i codis de barres en una pàgina web amb JavaScript (gratuït, codi obert)",
+    "player": "El reproductor és de YouTube. El navegador només es connecta a YouTube després del teu clic. També pots [veure el vídeo a YouTube](film)."
+  },
   "packages": {
     "title": "El mateix escàner en el teu llenguatge de programació",
     "fold": "Mostra els paquets",

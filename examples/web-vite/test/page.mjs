@@ -13,6 +13,7 @@
 //   6. What is long is folded on a phone and whole in a wide window.
 //   7. The keyboard reaches each part that scrolls sideways, and the chosen reading mode is readable
 //      in both themes and marked in a high contrast theme.
+//   8. The film is a picture of the page. The player of YouTube takes its place after a press only.
 // This is the English page: languages.mjs opens the page in every language.
 // It writes preview.png, preview-dark.png and social-card.jpg to OUT_DIR: the pictures of the README and
 // the one a shared link shows. Run it from a project that installed Playwright.
@@ -175,6 +176,31 @@ try {
       check(unreached.length === 0, `${width} px wide: the keyboard reaches each part that scrolls (${unreached.join(' ') || 'all'})`);
       await context.close();
     }
+  }
+
+  // 8. The film. This test answers for YouTube, so it needs no network.
+  {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const asked = [];
+    await context.route((address) => address.protocol.startsWith('http') && address.origin !== new URL(url).origin, (route) => {
+      asked.push(route.request().url());
+      return route.fulfill({ contentType: 'text/html', body: '<title>player</title>' });
+    });
+    const page = await context.newPage();
+    await page.goto(url);
+    await page.locator('.film button').scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.film img').naturalWidth > 0);
+    const before = asked.length;
+    const place = await page.locator('.film img').boundingBox();
+    await page.click('.film button');
+    await page.waitForFunction(() => document.activeElement?.localName === 'iframe');
+    const player = await page.evaluate(() => { const { src, title, allowFullscreen, referrerPolicy } = document.querySelector('.film iframe'); return { src, title, allowFullscreen, referrerPolicy }; });
+    const taken = await page.locator('.film iframe').boundingBox();
+    check(before === 0 && asked.length === 1 && asked[0] === player.src && player.src === 'https://www.youtube-nocookie.com/embed/pNo1yQArn6o?hl=en&autoplay=1'
+      && player.title !== '' && player.allowFullscreen && player.referrerPolicy === 'strict-origin-when-cross-origin',
+    `the film asks YouTube after a press only: ${before} before, then ${asked.join(' ')}`);
+    check(Math.abs(place.width - taken.width) < 1 && Math.abs(place.height - taken.height) < 1, `the player takes the place of the picture, ${Math.round(taken.width)}x${Math.round(taken.height)}`);
+    await context.close();
   }
 } finally {
   await browser.close();

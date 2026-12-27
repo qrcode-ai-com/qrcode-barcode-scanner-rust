@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Con la imagen del paquete, la consola muestra:"
   },
+  "film": {
+    "open": "Mira cómo funciona el lector",
+    "picture": "El ojo naranja de un búho y la vista redonda de la cámara de una página web sobre el código QR de una etiqueta de planta.",
+    "title": "Escanear códigos QR y de barras en una página web con JavaScript (gratis, código abierto)",
+    "player": "El reproductor es de YouTube. Tu navegador solo se conecta a YouTube después de tu clic. También puedes [ver el vídeo en YouTube](film)."
+  },
   "packages": {
     "title": "El mismo lector en tu lenguaje",
     "fold": "Ver los paquetes",

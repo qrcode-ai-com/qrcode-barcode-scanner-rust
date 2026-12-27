@@ -178,6 +178,12 @@
     "terminal": "Terminale",
     "logs": "Con l’immagine del pacco, la console mostra:"
   },
+  "film": {
+    "open": "Guarda il lettore di codici al lavoro",
+    "picture": "L’occhio arancione di un gufo e la vista rotonda della fotocamera di una pagina web sul QR code dell’etichetta di una pianta.",
+    "title": "Scansionare QR code e codici a barre in una pagina web con JavaScript (gratis, open source)",
+    "player": "Il lettore video è di YouTube. Il browser si collega a YouTube solo dopo il tuo clic. Puoi anche [guardare il video su YouTube](film)."
+  },
   "packages": {
     "title": "Lo stesso lettore nel tuo linguaggio",
     "fold": "Mostra i pacchetti",

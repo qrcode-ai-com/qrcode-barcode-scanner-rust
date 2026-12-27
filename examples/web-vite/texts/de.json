@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Mit dem Bild vom Paket gibt die Konsole aus:"
   },
+  "film": {
+    "open": "Der Scanner in Aktion",
+    "picture": "Das orangefarbene Auge einer Eule und das runde Kamerabild einer Webseite auf dem QR-Code eines Pflanzenetiketts.",
+    "title": "QR-Codes und Barcodes auf einer Webseite mit JavaScript scannen (kostenlos, Open Source)",
+    "player": "Der Player stammt von YouTube. Dein Browser verbindet sich erst nach deinem Klick mit YouTube. Du kannst [das Video auch auf YouTube ansehen](film)."
+  },
   "packages": {
     "title": "Derselbe Scanner für deine Sprache",
     "fold": "Pakete anzeigen",

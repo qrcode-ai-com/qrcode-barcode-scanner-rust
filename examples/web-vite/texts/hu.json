@@ -178,6 +178,12 @@
     "terminal": "Terminál",
     "logs": "A csomag képénél a konzolon ez jelenik meg:"
   },
+  "film": {
+    "open": "Így működik az olvasó",
+    "picture": "Egy bagoly narancssárga szeme, és egy weboldal kerek kameraképe egy növénycímke QR-kódján.",
+    "title": "QR-kód és vonalkód beolvasása weboldalon JavaScripttel (ingyenes, nyílt forráskódú)",
+    "player": "A lejátszó a YouTube-é. A böngésző csak kattintás után kapcsolódik a YouTube-hoz. A videót [a YouTube-on is megnézheti](film)."
+  },
   "packages": {
     "title": "Ugyanez az olvasó az Ön programnyelvén",
     "fold": "A csomagok megjelenítése",

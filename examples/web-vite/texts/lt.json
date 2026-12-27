@@ -178,6 +178,12 @@
     "terminal": "Terminalas",
     "logs": "Siuntos vaizdui konsolėje rodoma:"
   },
+  "film": {
+    "open": "Pažiūrėkite, kaip veikia skaitytuvas",
+    "picture": "Oranžinė pelėdos akis ir apvalus tinklalapio kameros vaizdas su augalo etiketės QR kodu.",
+    "title": "QR ir brūkšninių kodų nuskaitymas tinklalapyje su JavaScript (nemokamas, atvirojo kodo)",
+    "player": "Grotuvas yra „YouTube“. Naršyklė prisijungia prie „YouTube“ tik tada, kai spustelite. Taip pat galite [žiūrėti vaizdo įrašą „YouTube“](film)."
+  },
   "packages": {
     "title": "Tas pats skaitytuvas jūsų programavimo kalba",
     "fold": "Rodyti paketus",

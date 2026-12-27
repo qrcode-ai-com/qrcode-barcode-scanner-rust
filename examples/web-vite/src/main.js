@@ -55,6 +55,17 @@ const unfold = () => {
 wide.addEventListener('change', unfold);
 unfold();
 
+// The film is a picture of this folder until it is pressed. The player of YouTube then takes its place,
+// and nothing is asked of YouTube before.
+const film = document.querySelector('.film button');
+film.addEventListener('click', () => {
+  const player = document.createElement('iframe');
+  Object.assign(player, { title: film.dataset.title, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture',
+    allowFullscreen: true, referrerPolicy: 'strict-origin-when-cross-origin', src: film.dataset.player });
+  film.replaceWith(player);
+  player.focus();
+});
+
 // Each large picture lies beside its small one, wherever the page is served.
 const small = new Map([...document.querySelectorAll('[data-picture]')].map((button) => [button.dataset.picture, button.querySelector('img').src]));
 const pictureUrl = (name, isSmall) => (isSmall ? small.get(name) : small.get(name).replace(/-thumb\.webp$/, '.jpg'));

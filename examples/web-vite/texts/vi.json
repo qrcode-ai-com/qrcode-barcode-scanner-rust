@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Với ảnh gói hàng, bảng điều khiển in ra:"
   },
+  "film": {
+    "open": "Xem trình quét hoạt động",
+    "picture": "Con mắt màu cam của một con cú, và khung máy ảnh tròn của trang web trên mã QR của nhãn cây.",
+    "title": "Quét mã QR và mã vạch trên trang web bằng JavaScript (miễn phí, mã nguồn mở)",
+    "player": "Trình phát này là của YouTube. Trình duyệt chỉ kết nối với YouTube sau khi bạn nhấp. Bạn cũng có thể [xem video trên YouTube](film)."
+  },
   "packages": {
     "title": "Cùng một trình quét, theo ngôn ngữ lập trình của bạn",
     "fold": "Xem các gói",

@@ -178,6 +178,12 @@
     "terminal": "Terminal",
     "logs": "Dla obrazu paczki konsola wypisuje:"
   },
+  "film": {
+    "open": "Zobacz skaner w działaniu",
+    "picture": "Pomarańczowe oko sowy i okrągły obraz z kamery strony internetowej z kodem QR na etykiecie rośliny.",
+    "title": "Skanowanie kodów QR i kodów kreskowych na stronie w JavaScript (darmowe, open source)",
+    "player": "Odtwarzacz należy do YouTube. Przeglądarka łączy się z YouTube dopiero po kliknięciu. Możesz też [obejrzeć film w YouTube](film)."
+  },
   "packages": {
     "title": "Ten sam skaner w\u00a0twoim języku programowania",
     "fold": "Pokaż pakiety",
