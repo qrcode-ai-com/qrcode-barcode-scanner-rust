@@ -7,7 +7,7 @@ if (!$IsWindows -or !$env:RUNNER_TEMP -or [Runtime.InteropServices.RuntimeInform
 }
 
 $id = 'QRCodeAI.QRCodeBarcodeScanner'
-$scannerVersion = '0.14.2'
+$scannerVersion = '0.15.0'
 $clientVersion = '1.29.380'
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $manifest = Join-Path $root "distribution/winget/manifests/q/QRCodeAI/QRCodeBarcodeScanner/$scannerVersion"
@@ -72,8 +72,8 @@ if (Get-Command qrscan.exe -CommandType Application -ErrorAction SilentlyContinu
 
 # The release this test qualifies: its Windows zip and the qrscan.exe inside it.
 $installerUrl = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$scannerVersion/qrcode-barcode-scanner-cli-$scannerVersion-x86_64-pc-windows-msvc.zip"
-$installerSha = '9a8c5a1614551c26964806f793f87a8f8d1c8c385f8bb754703196a041d1fcca'
-$executableSha = 'f1c796405e989e4dfaf3eeec526442435e56b2da852264a97459901336bcf962'
+$installerSha = 'bb5caac51ea350e5306912a124298c60e868984d468ea13dcc60ebdfac088686'
+$executableSha = 'c2ee5912e45c2927b0e8434d7a978f18c426a34826a6f27eae871782736f68e0'
 
 if ($PublicCatalogue) {
     $sourceUrl = 'https://cdn.winget.microsoft.com/cache'
