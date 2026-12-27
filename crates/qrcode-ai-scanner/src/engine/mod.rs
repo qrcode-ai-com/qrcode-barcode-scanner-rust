@@ -192,6 +192,9 @@ pub(crate) struct RawDetection {
     /// holds it to a second line (`scan_line`). The footprint of these two
     /// says nothing of it (spec/01 § occurrences). `None` elsewhere.
     pub line: Option<[Point; 2]>,
+    /// The values of the characters of a Code 128 read, from its start to its
+    /// stop: what the light of its row is asked of (`light`). Empty elsewhere.
+    pub characters: Vec<u8>,
     /// Read on the inverted view of the attempt's image: light bars on a dark
     /// ground. Its second lines are read on that view too (`scan_line`).
     pub inverted: bool,
@@ -490,6 +493,7 @@ impl RawDetection {
             inverted: false,
             cropped: false,
             second_lines: None,
+            characters: Vec::new(),
             locate: None,
             needs_confirmation: false,
             linked_composite: false,

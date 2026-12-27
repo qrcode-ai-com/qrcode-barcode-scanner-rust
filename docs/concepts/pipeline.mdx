@@ -189,7 +189,8 @@ settle a stage, stop S5 or be published:
   wrong on every one of its rows, with a right check digit. Such a read is
   refused when the light of the row says another number much better, and an
   EAN-8 or a UPC-E when its modules explain too little of it. The other
-  number is not published.
+  number is not published. A Code 128 is asked the same about its
+  characters: small bars can give others, with a right check character.
 - **Read checks.** A DataBar or DataBar Limited text is its GTIN-14
   (fourteen digits; the decoder takes the linkage flag of a symbol linked
   to a composite component off its value); a plain port read whose bytes

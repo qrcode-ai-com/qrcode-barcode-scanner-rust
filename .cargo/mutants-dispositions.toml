@@ -422,6 +422,13 @@
 # again.
 # Still 74 equivalent · 19 timeout-structural · 2 debt.
 
+# Extended (2026-12-28) on the tree of the commit that carries this paragraph.
+# Asking the light of a Code 128 which characters it says (07-pipeline §
+# Acceptance, rule 3) moved the entries of light.rs and rxing_engine.rs with
+# their lines, and one mutant of it is argued below: the question ends early
+# where a read explains its row. Now 75 equivalent · 19 timeout-structural ·
+# 2 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -713,7 +720,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 839
+line = 841
 column = 67
 mutation = "replace / with % in code128_fnc1"
 category = "equivalent"
@@ -728,7 +735,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 840
+line = 842
 column = 67
 mutation = "replace % with / in code128_fnc1"
 category = "equivalent"
@@ -740,7 +747,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 853
+line = 855
 column = 26
 mutation = "replace - with + in code128_fnc1"
 category = "equivalent"
@@ -753,7 +760,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 853
+line = 855
 column = 26
 mutation = "replace - with / in code128_fnc1"
 category = "equivalent"
@@ -765,7 +772,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 861
+line = 863
 column = 40
 mutation = "replace | with & in code128_fnc1"
 category = "equivalent"
@@ -777,7 +784,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 861
+line = 863
 column = 40
 mutation = "replace | with ^ in code128_fnc1"
 category = "equivalent"
@@ -787,7 +794,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1313
+line = 1315
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
 category = "equivalent"
@@ -798,7 +805,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1428
+line = 1430
 column = 14
 mutation = "replace match guard n >= 4 with true in location"
 category = "equivalent"
@@ -1208,13 +1215,24 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/light.rs"
-line = 544
+line = 572
 column = 37
 mutation = "replace > with >= in says_another_number"
 category = "equivalent"
 reason = """\
   they differ only where the light left equals, to the last bit, a tenth or three tenths of the \
   variation: both are sums of squares over a row of bytes, and no row was found that gives it"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/light/code128.rs"
+line = 258
+column = 24
+mutation = "replace * with / in says_other_characters"
+category = "equivalent"
+reason = """\
+  the line only saves a second look: two symbols with a right check character differ in four \
+  modules at least, so in a sharp row of up to 48 characters none leaves half of what a read \
+  leaves that explains all but a hundredth of the variation, and no drawn row was found that does"""
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"

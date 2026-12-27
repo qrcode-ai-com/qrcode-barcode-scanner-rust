@@ -839,6 +839,19 @@ protects reads it agrees with.
    symbol, or in the bars of a DataBar, which give the same ones on every
    row and at every size. The other number is not published.
 
+   A Code 128 is asked the same question about its characters. Where a
+   module is under two pixels, or where bars are printed wide or thin, a row
+   can give other characters whose check character is right, and another row
+   can give them again or lie beside it with the same light. The scanner lays
+   the modules of the characters read along the row and takes the one that
+   explains each eleven modules best. The read is refused when those
+   characters make another symbol, with a start character and a right check
+   character, that leaves less than half of the light the characters read
+   leave unexplained. Where these explain all but 1 % of the row's variation,
+   nothing more is asked. The question does not settle every misread: where
+   the light lies as near to the characters read as to those drawn, or where
+   the ones that explain it best make no symbol, the read stays.
+
    **The bars beside a short symbol.** The readers ask for three modules
    of light past a guard, and the spaces of a UPC-A are up to four wide:
    eight of its digits can lie between two such spaces and have a right

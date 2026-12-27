@@ -38,12 +38,28 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
-- **`versions.pipeline` is 8: the `full` profile does not read as the one
-  before.** The entry above says what changes. The fields of the report keep
-  their names and their meaning, and the score its contract, 6. A program that
+- **`versions.pipeline` is 8: the scanner does not read as the one before.**
+  The entry above says what changes in the `full` profile, and the entries
+  under Fixed what changes in every one. The fields of the report keep their
+  names and their meaning, and the score its contract, 6. A program that
   compares `versions.pipeline` with 7 has to accept 8, and
   `spec/scan-report.schema.json` asks for 8: check a report you stored with the
   schema of the version that wrote it.
+
+### Fixed
+
+- **A small Code 128 no longer comes back as other characters.** Under two
+  pixels a module, or where the bars are printed wide or thin, a row of a Code
+  128 can give other characters whose check character is right, and the rows
+  beside it can say them again. The scanner now asks the light of the row, as
+  it does for an EAN-13 or a UPC-A: when other characters, with a right check
+  character too, explain it at least twice as well, the read is refused and the
+  scanner goes on to the next rows. It never gives those other characters in
+  place of the ones a row reads. For a caller:
+  - of 200,000 small drawn Code 128, blurred, noisy, a little turned, 234 now
+    give a wrong text, and 1,254 did. No symbol that was read right is lost;
+  - on 8,000 drawn pages of labels, `full` gives 5 wrong texts and gave 8;
+  - there is no option to set and no new field, and `versions.pipeline` is 8.
 
 ## 0.16.0 — 2026-12-28
 

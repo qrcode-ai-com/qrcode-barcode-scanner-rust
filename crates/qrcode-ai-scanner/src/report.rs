@@ -1233,7 +1233,8 @@ impl Versions {
             scanner: env!("CARGO_PKG_VERSION").to_owned(),
             // pipeline 8: in a scan that goes the farthest, codes too small in
             // the copy of a larger picture that the engines read, read in the
-            // picture itself.
+            // picture itself; a Code 128 whose own row says other characters
+            // refused.
             // Pipeline 7: every grid of a QR Code read by the scanner itself,
             // both ways round, in every attempt; a grid it cannot verify is
             // no read.

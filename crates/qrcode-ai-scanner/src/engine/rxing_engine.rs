@@ -579,6 +579,7 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         inverted: inverted(result),
         cropped: super::cropped::is_cropped(result),
         second_lines: None,
+        characters: Vec::new(),
         locate: None,
         needs_confirmation: false,
         linked_composite: false,
@@ -679,6 +680,7 @@ fn non_qr(
         Symbology::Code128 => {
             let (text, fnc1) = code128_transmitted(result.getText(), result.getRawBytes());
             detection.fnc1 = fnc1.unwrap_or_else(|| identifier_fnc1(identifier));
+            detection.characters = result.getRawBytes().to_vec();
             text
         }
         Symbology::Aztec => {

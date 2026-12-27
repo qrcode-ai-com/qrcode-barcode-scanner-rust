@@ -514,6 +514,54 @@ fn a_false_row_of_a_code_128_does_not_hide_the_ones_that_say_what_is_drawn() {
     }
 }
 
+/// A symbol with twelve modules of light at each end, in a picture no wider,
+/// moved `aside` from the middle of it.
+fn tiny(modules: &str, drawn: (f64, f64, f64, f64), aside: f64) -> Page {
+    let (module, degrees, grown, tall) = drawn;
+    #[expect(
+        clippy::cast_possible_truncation,
+        clippy::cast_sign_loss,
+        reason = "a small drawn picture"
+    )]
+    let width = ((count(modules.len()) + 24.0) * module).ceil() as u32;
+    let drawn = Drawn {
+        module,
+        tall,
+        degrees,
+        at: (f64::from(width) / 2.0 + aside, 45.0),
+        grown,
+    };
+    Page::blank(width, 90).draw(modules, drawn)
+}
+
+#[test]
+fn characters_the_rows_light_contradicts_give_way_to_the_ones_printed() {
+    // the rows that read say other characters, whose check character is
+    // right, and the rows beside them say the same or look alike
+    for (text, drawn, aside, grain, blurs) in [
+        ("GRYZ", (1.3, 1.5, 0.05, 24.0), 0.0, None, 0),
+        ("NLXGB", (1.3, 1.0, -0.25, 40.0), 0.5, None, 0),
+        ("WQZQ", (2.0, 0.0, -0.15, 56.0), 0.5, Some(156_906), 0),
+        ("SIAR", (1.5, 1.5, -0.2, 24.0), 0.75, Some(172_946), 1),
+        ("QFLYLV", (1.25, 1.5, -0.15, 48.0), 0.75, Some(164_163), 0),
+    ] {
+        let mut page = tiny(&code128(text), drawn, aside);
+        if let Some(seed) = grain {
+            page = page.grain(seed, 15.0);
+        }
+        let read = page.blurred(blurs).read();
+        assert_eq!(read, [(Symbology::Code128, text.to_owned())]);
+    }
+    // no row says them: nothing, and not the others
+    for (text, drawn, aside, seed, sigma) in [
+        ("NZOMDG", (1.25, 0.0, 0.0, 40.0), 0.75, 122_307, 5.0),
+        ("GVGBWXO", (1.25, 3.0, 0.1, 24.0), 0.75, 159_917, 0.0),
+    ] {
+        let page = tiny(&code128(text), drawn, aside).grain(seed, sigma);
+        assert_eq!(page.read(), [], "{text}");
+    }
+}
+
 #[test]
 fn the_first_character_of_a_turned_code_128_is_not_read_alone() {
     // `T` is the check character of `S`: a row that leaves the bars by their

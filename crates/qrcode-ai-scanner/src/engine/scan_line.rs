@@ -518,11 +518,11 @@ impl<'i> Judge<'i> {
 }
 
 /// Whether the light of the row that reads a `symbology` is asked which
-/// number it says ([`its_row_says_another_number`]).
+/// number, or which characters, it says ([`its_row_says_another_number`]).
 fn has_a_light_to_ask(symbology: Symbology) -> bool {
     matches!(
         symbology,
-        Symbology::Ean13 | Symbology::UpcA | Symbology::Ean8 | Symbology::UpcE
+        Symbology::Ean13 | Symbology::UpcA | Symbology::Ean8 | Symbology::UpcE | Symbology::Code128
     )
 }
 
@@ -680,25 +680,19 @@ fn ends_of(img: &LumaImage, hit: &RawDetection) -> Ends {
 
 /// Whether the light of the row that read `hit`, an EAN-13, a UPC-A, an
 /// EAN-8 or a UPC-E, says another number than the one read, or none; `bare`:
-/// it has no quiet zone, or a short one has none at one of its ends.
+/// it has no quiet zone, or a short one has none at one of its ends. That of
+/// a Code 128: whether it says other characters.
 fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection, bare: bool) -> bool {
     if !has_a_light_to_ask(hit.symbology) {
         return false;
     }
     ScanLine::of(hit).is_some_and(|line| {
-        let mut pixels = line.pixels(img);
-        let (mut start, mut end) = (line.first, line.last);
-        if line.backward {
-            pixels.reverse();
-            #[expect(
-                clippy::cast_precision_loss,
-                reason = "a side of the engine-capped image"
-            )]
-            let length = pixels.len() as f32;
-            (start, end) = (length - line.last, length - line.first);
+        let (pixels, ends) = line.laid(img);
+        if hit.symbology == Symbology::Code128 {
+            return light::says_other_characters(&hit.characters, &pixels, ends);
         }
         let most = light::most_unexplained(hit.symbology, bare);
-        light::says_another_number(hit.symbology, &hit.raw, &pixels, (start, end), most)
+        light::says_another_number(hit.symbology, &hit.raw, &pixels, ends, most)
     })
 }
 
@@ -878,6 +872,22 @@ impl ScanLine {
                 .copied()
                 .collect()
         }
+    }
+
+    /// The light of the line in the direction it was read, and where its two
+    /// points lie along it.
+    fn laid(&self, img: &LumaImage) -> (Vec<u8>, (f32, f32)) {
+        let mut pixels = self.pixels(img);
+        if !self.backward {
+            return (pixels, (self.first, self.last));
+        }
+        pixels.reverse();
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "a side of the engine-capped image"
+        )]
+        let length = pixels.len() as f32;
+        (pixels, (length - self.last, length - self.first))
     }
 
     /// The line `modules` further across `img`, when the image holds it.
@@ -1625,6 +1635,94 @@ mod tests {
         assert_eq!(refused, [MOST_LIT]);
         // the number drawn there is another content
         assert!(judge.keeps(&hit));
+    }
+
+    #[test]
+    fn a_code_128_answers_to_the_light_of_its_row_whichever_way_it_was_read() {
+        // `STOCK-4827` in Code 128, and what a row reads that takes the
+        // `T` for an `N`: the check character is right, and as many modules
+        // lie between the two points
+        const BARS: &str = "1101001000011011101000110111000101000111011010001000110101100011101001101110011001001110111010011001100111001011101101110101100111001100011101011";
+        const READ: [u8; 13] = [104, 51, 52, 47, 35, 43, 13, 20, 24, 18, 23, 12, 106];
+        const WRONG: [u8; 13] = [104, 51, 46, 47, 35, 43, 13, 20, 24, 18, 23, 0, 106];
+        let row = |module: f64, offset: f64| {
+            let width = 40 + BARS.len() * 2;
+            (0..width).map(move |x| {
+                let ink = (0..8u8).filter(|sample| {
+                    let x = f64::from(u32::try_from(x).unwrap()) + (f64::from(*sample) + 0.5) / 8.0;
+                    let at = (x - 18.0 - offset) / module;
+                    BARS.bytes().enumerate().any(|(i, bar)| {
+                        let from = f64::from(u32::try_from(i).unwrap());
+                        bar == b'1' && (from..from + 1.0).contains(&at)
+                    })
+                });
+                230 - 25 * u8::try_from(ink.count()).unwrap()
+            })
+        };
+        let mut asked = [0; 4];
+        for (module, eighths) in [1.25, 1.5, 1.75, 2.0]
+            .iter()
+            .flat_map(|m| (0..8u8).map(move |e| (*m, e)))
+        {
+            let row: Vec<u8> = row(module, f64::from(eighths) / 8.0).collect();
+            let upright = LumaImage::new(row.repeat(40), u32::try_from(row.len()).unwrap(), 40);
+            let (width, height) = (upright.width(), upright.height());
+            let upside_down = upright.data().iter().rev().copied().collect();
+            let light_bars = upright.data().iter().map(|light| 255 - light).collect();
+            for (i, (way, img)) in [
+                ("upright", upright.clone()),
+                ("upside down", LumaImage::new(upside_down, width, height)),
+                ("light bars", LumaImage::new(light_bars, width, height)),
+                ("a column", transposed(&upright)),
+            ]
+            .into_iter()
+            .enumerate()
+            {
+                let filter = FormatFilter::Only(Symbology::Code128);
+                let reads = decode_filtered(&img, filter).detections;
+                for mut hit in reads.into_iter().filter(|hit| hit.characters == READ) {
+                    asked[i] += 1;
+                    let case = format!("{way}, {module} px, {eighths}/8");
+                    assert!(!its_row_refuses(&img, &hit), "{case}");
+                    hit.characters = WRONG.to_vec();
+                    assert!(its_row_refuses(&img, &hit), "{case}");
+                }
+            }
+        }
+        // some of the smallest read no way: the width of a bar falls between
+        // two pixels
+        assert!(asked.iter().all(|asked| *asked >= 12), "{asked:?}");
+    }
+
+    #[test]
+    fn a_line_is_laid_the_same_whichever_end_of_the_symbol_it_was_read_from() {
+        let (_, modules) = light::code128_symbol("STOCK-4827");
+        let quiet = [false; 12];
+        let pixels = [&quiet[..], &modules, &quiet].concat();
+        let pixels = pixels
+            .iter()
+            .flat_map(|dark| [if *dark { 0 } else { 255 }; 3]);
+        let pixels: Vec<u8> = pixels.collect();
+        let code128 = LumaImage::new(pixels.repeat(40), u32::try_from(pixels.len()).unwrap(), 40);
+        for (symbology, upright) in [
+            (Symbology::Code128, code128),
+            (Symbology::Ean13, plane(40, 0..40, 0.0)),
+        ] {
+            let laid = |img: &LumaImage| {
+                let hit = decode_filtered(img, FormatFilter::Only(symbology)).detections;
+                assert_eq!(hit.len(), 1, "{symbology:?}");
+                let line = ScanLine::of(&hit[0]).unwrap();
+                (line.backward, line.laid(img))
+            };
+            let (backward, own) = laid(&upright);
+            assert!(!backward);
+            assert_eq!(own.0, upright.data()[..upright.width() as usize]);
+            let turned = upright.data().iter().rev().copied().collect();
+            let turned = LumaImage::new(turned, upright.width(), upright.height());
+            assert_eq!(laid(&turned), (true, own.clone()), "{symbology:?}");
+            assert_eq!(laid(&transposed(&upright)), (false, own.clone()));
+            assert_eq!(laid(&transposed(&turned)), (true, own));
+        }
     }
 
     #[test]

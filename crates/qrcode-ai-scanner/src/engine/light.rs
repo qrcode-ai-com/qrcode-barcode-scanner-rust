@@ -26,6 +26,14 @@
 //! eight digits with a right check digit, and every row of it gives them. So
 //! are the four when they were read without a quiet zone, with less left to
 //! explain ([`CROPPED`]).
+//!
+//! The characters of a Code 128 are asked the same question ([`code128`]).
+
+mod code128;
+
+pub(crate) use code128::says_other_characters;
+#[cfg(test)]
+pub(crate) use code128::symbol as code128_symbol;
 
 use crate::report::Symbology;
 
@@ -83,6 +91,9 @@ const CHECK_DIGIT: [u8; 10] = [
 /// Modules of a digit.
 const DIGIT: usize = 7;
 
+/// Modules from the edge of the symbol to the middle of its start guard.
+const GUARD: f64 = 1.5;
+
 /// Columns of the model: even light, slope, dark, a dark module's light
 /// neighbours, a light module's dark neighbours.
 const TERMS: usize = 5;
@@ -131,7 +142,7 @@ impl Layout {
         let right = 3 + half * DIGIT + 5;
         let modules = right + half * DIGIT + 3;
         #[expect(clippy::cast_precision_loss, reason = "at most 95 modules")]
-        let end = modules as f64 - 1.5;
+        let end = modules as f64 - GUARD;
         Self {
             places: (0..half)
                 .map(|i| (3 + i * DIGIT, left))
@@ -280,9 +291,36 @@ struct Row {
     module: f64,
     /// Modules between the middles of the two guards.
     span: f64,
+    /// Modules from the edge of the symbol to the middle of its start guard.
+    guard: f64,
 }
 
 impl Row {
+    /// The row of `pixels`, in the direction it was read, across a symbol
+    /// whose two guards have their middles at `start` and `end`, `span`
+    /// modules apart, the first one `guard` modules from its edge. `None`
+    /// under half a pixel a module: the row then says nothing of it.
+    fn of(pixels: &[u8], (start, end): (f32, f32), span: f64, guard: f64) -> Option<Self> {
+        let module = f64::from(end - start) / span;
+        if pixels.is_empty() || !module.is_finite() || module < 0.5 {
+            return None;
+        }
+        let mut before = Vec::with_capacity(pixels.len() + 1);
+        before.push(0.0);
+        let mut sum = 0.0;
+        for pixel in pixels {
+            sum += f64::from(*pixel);
+            before.push(sum);
+        }
+        Some(Self {
+            before,
+            start: f64::from(start),
+            module,
+            span,
+            guard,
+        })
+    }
+
     #[expect(
         clippy::cast_precision_loss,
         clippy::cast_possible_truncation,
@@ -292,7 +330,7 @@ impl Row {
     fn light(&self, modules: usize, shift: Shift) -> Vec<f64> {
         let pixels = self.before.len() - 1;
         let edge = |k: usize| {
-            let from_start = k as f64 - 1.5;
+            let from_start = k as f64 - self.guard;
             let t = from_start / self.span;
             let bend = 4.0 * t * (1.0 - t);
             let moved = shift[0] * (1.0 - t)
@@ -334,7 +372,7 @@ fn terms(at: f64, dark: bool, darks: f64) -> [f64; TERMS] {
 }
 
 /// Where module `k` of `modules` lies in the symbol, from -1 to 1.
-#[expect(clippy::cast_precision_loss, reason = "at most 95 modules")]
+#[expect(clippy::cast_precision_loss, reason = "as many modules as a row holds")]
 fn place(k: usize, modules: usize) -> f64 {
     2.0 * k as f64 / (modules - 1) as f64 - 1.0
 }
@@ -443,6 +481,13 @@ fn dot(a: &[f64], b: &[f64]) -> f64 {
     a.iter().zip(b).map(|(a, b)| a * b).sum()
 }
 
+/// How much the `light` of the modules varies: what an even light leaves.
+#[expect(clippy::cast_precision_loss, reason = "as many modules as a row holds")]
+fn varies(light: &[f64]) -> f64 {
+    let even = light.iter().sum::<f64>() / light.len() as f64;
+    light.iter().map(|y| (y - even).powi(2)).sum()
+}
+
 /// The digit each seven modules of `light` say, given what a dark and a
 /// light module look like in this symbol (`found`) and the `modules` around
 /// each digit.
@@ -499,45 +544,28 @@ pub(crate) fn most_unexplained(symbology: Symbology, bare: bool) -> Option<f64> 
 /// Whether the light of the row that read `number` clearly says another one,
 /// or none, when it leaves more than `most` of its variation unexplained
 /// ([`most_unexplained`]). `row` holds the pixels of the row in the direction
-/// it was read, `start` and `end` the middles of its two guards. `false` for a
+/// it was read, `ends` are the middles of its two guards. `false` for a
 /// number of no known layout, or a symbol under half a pixel a module: the row
 /// then says nothing of it.
 pub(crate) fn says_another_number(
     symbology: Symbology,
     number: &[u8],
     row: &[u8],
-    (start, end): (f32, f32),
+    ends: (f32, f32),
     most: Option<f64>,
 ) -> bool {
     let Some((layout, own)) = drawn_digits(symbology, number) else {
         return false;
     };
-    let span = layout.end - 1.5;
-    let module = f64::from(end - start) / span;
-    if row.is_empty() || !module.is_finite() || module < 0.5 {
+    let Some(row) = Row::of(row, ends, layout.end - GUARD, GUARD) else {
         return false;
-    }
-    let mut before = Vec::with_capacity(row.len() + 1);
-    before.push(0.0);
-    let mut sum = 0.0;
-    for pixel in row {
-        sum += f64::from(*pixel);
-        before.push(sum);
-    }
-    let row = Row {
-        before,
-        start: f64::from(start),
-        module,
-        span,
     };
     let everywhere = |_: usize| true;
     let modules = layout.drawn(&own);
     let model = Model::of(&modules, everywhere);
     let (left, shift) = model.settle(&row, [0.0; 4], &everywhere);
     let light = row.light(layout.modules, shift);
-    #[expect(clippy::cast_precision_loss, reason = "at most 95 modules")]
-    let even = light.iter().sum::<f64>() / layout.modules as f64;
-    let varies: f64 = light.iter().map(|y| (y - even).powi(2)).sum();
+    let varies = varies(&light);
     if left <= SETTLED * varies {
         return false;
     }
@@ -592,12 +620,20 @@ mod tests {
     /// The pixels of a row, and the middles of its two guards.
     type Drawn = (Vec<u8>, f32, f32);
 
-    /// The pixels of a row across the symbol that carries `number`, 2.5 px a
-    /// module between ten quiet ones, and where the middles of its guards
-    /// lie: bars grown by `grown` modules on each side, light 220 on dark 40.
+    /// The pixels of a row across the symbol that carries `number`
+    /// ([`across`]), and where the middles of its guards lie.
     fn row(symbology: Symbology, number: &str, grown: f64) -> Drawn {
         let (layout, own) = drawn_digits(symbology, number.as_bytes()).expect("a number");
-        let modules = layout.drawn(&own);
+        let pixels = across(&layout.drawn(&own), grown);
+        #[expect(clippy::cast_possible_truncation, reason = "at most 95 modules")]
+        let end = (layout.end as f32 + 10.0) * 2.5;
+        (pixels, 11.5 * 2.5, end)
+    }
+
+    /// The pixels of a row across `modules`, 2.5 px a module between ten
+    /// quiet ones: bars grown by `grown` modules on each side, light 220 on
+    /// dark 40.
+    pub(super) fn across(modules: &[bool], grown: f64) -> Vec<u8> {
         let count = u32::try_from(modules.len()).expect("few modules");
         let dark = |at: f64| {
             let near = |by: f64| {
@@ -628,9 +664,7 @@ mod tests {
             pixels.push((220.0 - 18.0 * ink).round() as u8);
             x += 1.0;
         }
-        #[expect(clippy::cast_possible_truncation, reason = "at most 95 modules")]
-        let end = (layout.end as f32 + 10.0) * 2.5;
-        (pixels, 11.5 * 2.5, end)
+        pixels
     }
 
     /// Whether the row refuses `number`.

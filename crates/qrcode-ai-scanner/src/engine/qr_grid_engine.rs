@@ -510,6 +510,7 @@ fn detection(
         inverted: false,
         cropped: false,
         second_lines: None,
+        characters: Vec::new(),
         locate: None,
         needs_confirmation: false,
         linked_composite: false,
