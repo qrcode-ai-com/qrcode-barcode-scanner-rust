@@ -87,6 +87,12 @@ def encoded(picture, name):
     raise SystemExit(f"{name} stays above {heaviest} bytes")
 
 
+def record_text(config):
+    """site.json as it is written: a list of numbers stays on one line."""
+    text = json.dumps(config, indent=2, ensure_ascii=False) + "\n"
+    return re.sub(r"\[\s+(-?[\d.]+(?:,\s+-?[\d.]+)*)\s+\]", lambda numbers: f"[{', '.join(re.split(r',\s+', numbers[1]))}]", text)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     choice = parser.add_mutually_exclusive_group()
@@ -111,9 +117,7 @@ def main():
     if options.check:
         print(f"older than its source: {', '.join(old)}" if old else "every picture is made from its present source")
         return 1 if old else 0
-    text = json.dumps(config, indent=2, ensure_ascii=False) + "\n"
-    record.write_text(re.sub(r"\[\s+(-?[\d.]+(?:,\s+-?[\d.]+)*)\s+\]",  # a list of numbers stays on one line
-                             lambda numbers: f"[{', '.join(re.split(r',\s+', numbers[1]))}]", text))
+    record.write_text(record_text(config))
     print(f"made {len(old)}: {', '.join(old)}" if old else "nothing to make")
     return 0
 

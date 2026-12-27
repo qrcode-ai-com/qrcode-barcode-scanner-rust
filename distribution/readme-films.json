@@ -1,0 +1,41 @@
+{
+  "qrscan": {
+    "film": "https://www.youtube.com/watch?v=xjEwnzV0dQE",
+    "pages": [
+      "crates/qrcode-ai-scanner-cli/README.md",
+      "bindings/go/README.md",
+      "bindings/php/README.md",
+      "integrations/agent-plugin/README.md",
+      "integrations/mcp/README.md",
+      "distribution/glama/README.md",
+      "integrations/openclaw/README.md",
+      "integrations/pi/README.md"
+    ],
+    "sentence": "This film installs `qrscan` on Linux with Snap and reads a photo with five codes, in 32 seconds",
+    "poster": "Film: qrscan reads the QR code, the two barcodes, the Data Matrix and the Aztec code of a market table with one command"
+  },
+  "firefox": {
+    "film": "https://www.youtube.com/watch?v=AQG6EoAth6g",
+    "pages": [
+      "integrations/browser-extension/README.md"
+    ],
+    "sentence": "This film reads the codes of the pictures on a web page with a right-click in Firefox, in 32 seconds",
+    "poster": "Film: a right-click on the QR code of a concert poster, and the command Scan this image"
+  },
+  "vscode": {
+    "film": "https://www.youtube.com/watch?v=4WcCA1qpAgY",
+    "pages": [
+      "integrations/vscode/README.md"
+    ],
+    "sentence": "This film copies the barcode number of a drink from its photo into a line of code, in 36 seconds",
+    "poster": "Film: the bars of the barcode leave a can of soda and become the number 2400482700159 in a line of code"
+  },
+  "joomla": {
+    "film": "https://www.youtube.com/watch?v=lkBBN72l4_s",
+    "pages": [
+      "integrations/joomla/README.md"
+    ],
+    "sentence": "This film installs the module on a Joomla site and reads five codes in one photo, in 27 seconds",
+    "poster": "Film: a page of a Joomla site reads the photo of a market table and lists the text of each code"
+  }
+}

@@ -14,6 +14,7 @@
     "lines": "The video, line by line",
     "note": "Choose a line to start the video there. It has music and no voice. The same words are on the screen.",
     "player": "The player is YouTube’s. Your browser connects to YouTube when this page opens. You can also [watch the video on YouTube].",
+    "captions": "With subtitles.",
     "footer": "The player on this page is YouTube’s, and it runs its own scripts.",
     "links": {
       "codes": "Read and make codes",
@@ -71,6 +72,7 @@
     "lines": "Die video, reël vir reël",
     "note": "Kies ’n reël om die video daar te begin. Dit het musiek en geen stem nie. Die woorde op die skerm is in Engels, met onderskrifte in Afrikaans.",
     "player": "Die speler is YouTube s’n. Jou blaaier koppel aan YouTube sodra hierdie bladsy oopmaak. Jy kan ook [die video op YouTube kyk].",
+    "captions": "Met onderskrifte.",
     "footer": "Die speler op hierdie bladsy is YouTube s’n en laat sy eie skrips loop.",
     "links": {
       "codes": "Lees en skep kodes",
@@ -128,6 +130,7 @@
     "lines": "Isi video, baris demi baris",
     "note": "Pilih satu baris untuk memulai video dari sana. Videonya memakai musik, tanpa suara orang. Kata di layar berbahasa Inggris, dengan subtitle bahasa Indonesia.",
     "player": "Pemutar ini milik YouTube. Browser kamu terhubung ke YouTube saat halaman ini dibuka. Kamu juga bisa [menonton videonya di YouTube].",
+    "captions": "Ada subtitle.",
     "footer": "Pemutar di halaman ini milik YouTube dan menjalankan skripnya sendiri.",
     "links": {
       "codes": "Baca dan buat kode",
@@ -185,6 +188,7 @@
     "lines": "Video, baris demi baris",
     "note": "Pilih satu baris untuk memulakan video di situ. Video ini ada muzik tanpa suara. Perkataan pada skrin dalam bahasa Inggeris, dengan sari kata bahasa Melayu.",
     "player": "Pemain video ini milik YouTube. Pelayar anda bersambung ke YouTube apabila halaman ini dibuka. Anda juga boleh [menonton video di YouTube].",
+    "captions": "Dengan sari kata.",
     "footer": "Pemain video di halaman ini milik YouTube dan menjalankan skripnya sendiri.",
     "links": {
       "codes": "Baca dan buat kod",
@@ -242,6 +246,7 @@
     "lines": "El vídeo, línia a línia",
     "note": "Tria una línia perquè el vídeo comenci allà. Hi ha música i cap veu. Les paraules de la pantalla són en anglès, amb subtítols en català.",
     "player": "El reproductor és de YouTube. El teu navegador es connecta a YouTube quan s’obre aquesta pàgina. També pots [veure el vídeo a YouTube].",
+    "captions": "Amb subtítols.",
     "footer": "El reproductor d’aquesta pàgina és de YouTube i executa els seus propis scripts.",
     "links": {
       "codes": "Llegir i crear codis",
@@ -299,6 +304,7 @@
     "lines": "Video řádek po řádku",
     "note": "Vyberte řádek a video začne od něj. Hraje v něm hudba, nikdo nemluví. Slova na obrazovce jsou anglicky, s českými titulky.",
     "player": "Přehrávač patří službě YouTube. Po otevření této stránky se k ní váš prohlížeč připojí. Můžete se také [podívat na video na YouTube].",
+    "captions": "S titulky.",
     "footer": "Přehrávač na této stránce patří službě YouTube a spouští vlastní skripty.",
     "links": {
       "codes": "Čtení a tvorba kódů",
@@ -356,6 +362,7 @@
     "lines": "Videoen linje for linje",
     "note": "Vælg en linje for at starte videoen dér. Den har musik og ingen tale. Ordene på skærmen er på engelsk med danske undertekster.",
     "player": "Afspilleren er YouTubes. Din browser opretter forbindelse til YouTube, når denne side åbnes. Du kan også [se videoen på YouTube].",
+    "captions": "Med undertekster.",
     "footer": "Afspilleren på denne side er YouTubes og kører sine egne scripts.",
     "links": {
       "codes": "Læs og lav koder",
@@ -413,6 +420,7 @@
     "lines": "Das Video Zeile für Zeile",
     "note": "Wähle eine Zeile, um das Video dort zu starten. Es hat Musik und keine Stimme. Der Text im Bild ist auf Englisch, mit deutschen Untertiteln.",
     "player": "Der Player stammt von YouTube. Dein Browser verbindet sich mit YouTube, sobald diese Seite aufgeht. Du kannst [das Video auch auf YouTube ansehen].",
+    "captions": "Mit Untertiteln.",
     "footer": "Der Player auf dieser Seite stammt von YouTube und führt eigene Skripte aus.",
     "links": {
       "codes": "Codes lesen und erstellen",
@@ -470,6 +478,7 @@
     "lines": "El vídeo, línea a línea",
     "note": "Elige una línea para que el vídeo empiece ahí. Tiene música y ninguna voz. Las palabras de la pantalla están en inglés, con subtítulos en español.",
     "player": "El reproductor es de YouTube. Tu navegador se conecta a YouTube al abrir esta página. También puedes [ver el vídeo en YouTube].",
+    "captions": "Con subtítulos.",
     "footer": "El reproductor de esta página es de YouTube y ejecuta sus propios scripts.",
     "links": {
       "codes": "Leer y crear códigos",
@@ -527,6 +536,7 @@
     "lines": "La vidéo, ligne par ligne",
     "note": "Choisissez une ligne pour lancer la vidéo à cet endroit. Elle a une musique et pas de voix. Les mots à l’écran sont en anglais, avec des sous-titres en français.",
     "player": "Le lecteur est celui de YouTube. Votre navigateur se connecte à YouTube dès l’ouverture de cette page. Vous pouvez aussi [voir la vidéo sur YouTube].",
+    "captions": "Avec sous-titres.",
     "footer": "Le lecteur de cette page est celui de YouTube, et il exécute ses propres scripts.",
     "links": {
       "codes": "Lire et créer des codes",
@@ -584,6 +594,7 @@
     "lines": "Myndbandið línu fyrir línu",
     "note": "Veldu línu til að byrja myndbandið þar. Í því er tónlist en ekkert tal. Orðin á skjánum eru á ensku, með íslenskum texta.",
     "player": "Spilarinn er frá YouTube. Vafrinn þinn tengist YouTube þegar þessi síða opnast. Þú getur líka [horft á myndbandið á YouTube].",
+    "captions": "Með íslenskum texta.",
     "footer": "Spilarinn á þessari síðu er frá YouTube og keyrir eigin skriftur.",
     "links": {
       "codes": "Lesa og búa til kóða",
@@ -641,6 +652,7 @@
     "lines": "Il video riga per riga",
     "note": "Scegli una riga per far partire il video da lì. C’è la musica e nessuna voce. Le parole sullo schermo sono in inglese, con sottotitoli in italiano.",
     "player": "Il lettore video è di YouTube. Il tuo browser si collega a YouTube quando si apre questa pagina. Puoi anche [guardare il video su YouTube].",
+    "captions": "Con sottotitoli.",
     "footer": "Il lettore video di questa pagina è di YouTube ed esegue i propri script.",
     "links": {
       "codes": "Leggere e creare codici",
@@ -698,6 +710,7 @@
     "lines": "Vaizdo įrašas eilutė po eilutės",
     "note": "Pasirinkite eilutę ir vaizdo įrašas prasidės nuo jos. Jame groja muzika, niekas nekalba. Žodžiai ekrane yra angliški, su lietuviškais subtitrais.",
     "player": "Grotuvas yra „YouTube“. Atidarius šį puslapį jūsų naršyklė prisijungia prie „YouTube“. Taip pat galite [žiūrėti vaizdo įrašą „YouTube“].",
+    "captions": "Su subtitrais.",
     "footer": "Šio puslapio grotuvas yra „YouTube“ ir vykdo savo scenarijus.",
     "links": {
       "codes": "Kodų skaitymas ir kūrimas",
@@ -755,6 +768,7 @@
     "lines": "A videó sorról sorra",
     "note": "Válasszon egy sort, és a videó onnan indul. Zene szól benne, beszéd nincs. A képernyőn látható szavak angolul vannak, magyar felirattal.",
     "player": "A lejátszó a YouTube-é. Böngészője az oldal megnyitásakor kapcsolódik a YouTube-hoz. A videót [a YouTube-on is megnézheti].",
+    "captions": "Felirattal.",
     "footer": "Az oldalon lévő lejátszó a YouTube-é, és saját szkripteket futtat.",
     "links": {
       "codes": "Kódok beolvasása és készítése",
@@ -812,6 +826,7 @@
     "lines": "De video, regel voor regel",
     "note": "Kies een regel om de video daar te starten. Er is muziek en geen stem. De woorden in beeld zijn Engels, met Nederlandse ondertiteling.",
     "player": "De speler is van YouTube. Je browser maakt verbinding met YouTube zodra deze pagina opent. Je kunt [de video ook op YouTube bekijken].",
+    "captions": "Met ondertiteling.",
     "footer": "De speler op deze pagina is van YouTube en voert zijn eigen scripts uit.",
     "links": {
       "codes": "Codes lezen en maken",
@@ -869,6 +884,7 @@
     "lines": "Videoen linje for linje",
     "note": "Velg en linje for å starte videoen der. Den har musikk og ingen tale. Ordene på skjermen er på engelsk, med norske undertekster.",
     "player": "Avspilleren er YouTubes. Nettleseren din kobler seg til YouTube når denne siden åpnes. Du kan også [se videoen på YouTube].",
+    "captions": "Med undertekster.",
     "footer": "Avspilleren på denne siden er YouTubes og kjører sine egne skript.",
     "links": {
       "codes": "Les og lag koder",
@@ -926,6 +942,7 @@
     "lines": "Film wiersz po wierszu",
     "note": "Wybierz wiersz, a film zacznie się od niego. Jest muzyka, nie ma lektora. Słowa na ekranie są po angielsku, z polskimi napisami.",
     "player": "Odtwarzacz należy do YouTube. Przeglądarka łączy się z YouTube po otwarciu tej strony. Możesz też [obejrzeć film w YouTube].",
+    "captions": "Z polskimi napisami.",
     "footer": "Odtwarzacz na tej stronie należy do YouTube i uruchamia własne skrypty.",
     "links": {
       "codes": "Odczytywanie i tworzenie kodów",
@@ -983,6 +1000,7 @@
     "lines": "O vídeo, linha por linha",
     "note": "Escolha uma linha para o vídeo começar ali. Ele tem música e nenhuma voz. As palavras na tela estão em inglês, com legendas em português.",
     "player": "O player é do YouTube. O seu navegador se conecta ao YouTube quando esta página abre. Você também pode [assistir ao vídeo no YouTube].",
+    "captions": "Com legendas.",
     "footer": "O player desta página é do YouTube e roda os próprios scripts.",
     "links": {
       "codes": "Ler e criar códigos",
@@ -1040,6 +1058,7 @@
     "lines": "O vídeo, linha a linha",
     "note": "Escolha uma linha para o vídeo começar aí. Tem música e nenhuma voz. As palavras no ecrã estão em inglês, com legendas em português.",
     "player": "O leitor de vídeo é do YouTube. O seu navegador liga-se ao YouTube quando esta página abre. Também pode [ver o vídeo no YouTube].",
+    "captions": "Com legendas.",
     "footer": "O leitor de vídeo desta página é do YouTube e executa os seus próprios scripts.",
     "links": {
       "codes": "Ler e criar códigos",
@@ -1097,6 +1116,7 @@
     "lines": "Videoclipul, rând cu rând",
     "note": "Alege un rând ca videoclipul să pornească de acolo. Are muzică și nicio voce. Cuvintele de pe ecran sunt în engleză, cu subtitrare în română.",
     "player": "Playerul aparține YouTube. Browserul tău se conectează la YouTube când se deschide această pagină. Poți și să [vezi videoclipul pe YouTube].",
+    "captions": "Cu subtitrare.",
     "footer": "Playerul de pe această pagină aparține YouTube și rulează propriile scripturi.",
     "links": {
       "codes": "Citește și creează coduri",
@@ -1154,6 +1174,7 @@
     "lines": "Video riadok po riadku",
     "note": "Vyberte riadok a video začne od neho. Hrá v ňom hudba, nikto nehovorí. Slová na obrazovke sú po anglicky, so slovenskými titulkami.",
     "player": "Prehrávač patrí službe YouTube. Po otvorení tejto stránky sa k nej váš prehliadač pripojí. Môžete si tiež [pozrieť video na YouTube].",
+    "captions": "S titulkami.",
     "footer": "Prehrávač na tejto stránke patrí službe YouTube a spúšťa vlastné skripty.",
     "links": {
       "codes": "Čítanie a tvorba kódov",
@@ -1211,6 +1232,7 @@
     "lines": "Videoposnetek vrstico za vrstico",
     "note": "Izberite vrstico in videoposnetek se začne tam. V njem je glasba, govora ni. Besede na zaslonu so v angleščini, s slovenskimi podnapisi.",
     "player": "Predvajalnik je YouTubov. Vaš brskalnik se poveže z YouTubom, ko se ta stran odpre. Videoposnetek si lahko [ogledate tudi na YouTubu].",
+    "captions": "S podnapisi.",
     "footer": "Predvajalnik na tej strani je YouTubov in poganja lastne skripte.",
     "links": {
       "codes": "Branje in izdelava kod",
@@ -1268,6 +1290,7 @@
     "lines": "Video red po red",
     "note": "Izaberite red i video će početi odatle. U njemu ima muzike, ali nema govora. Reči na ekranu su na engleskom, uz srpski titl.",
     "player": "Plejer pripada YouTube-u. Vaš pregledač se povezuje sa YouTube-om čim se ova stranica otvori. Možete i da [pogledate video na YouTube-u].",
+    "captions": "Uz srpski titl.",
     "footer": "Plejer na ovoj stranici pripada YouTube-u i pokreće sopstvene skripte.",
     "links": {
       "codes": "Čitanje i pravljenje kodova",
@@ -1325,6 +1348,7 @@
     "lines": "Video rivi riviltä",
     "note": "Valitse rivi, niin video alkaa siitä. Videossa on musiikkia mutta ei puhetta. Ruudun sanat ovat englanniksi, ja tekstitys on suomeksi.",
     "player": "Soitin on YouTuben. Selaimesi ottaa yhteyden YouTubeen, kun tämä sivu avautuu. Voit myös [katsoa videon YouTubessa].",
+    "captions": "Tekstitys suomeksi.",
     "footer": "Tämän sivun soitin on YouTuben, ja se suorittaa omia skriptejään.",
     "links": {
       "codes": "Lue ja luo koodeja",
@@ -1382,6 +1406,7 @@
     "lines": "Videon rad för rad",
     "note": "Välj en rad för att starta videon där. Den har musik och ingen röst. Orden på skärmen är på engelska, med svenska undertexter.",
     "player": "Spelaren är YouTubes. Din webbläsare ansluter till YouTube när den här sidan öppnas. Du kan också [se videon på YouTube].",
+    "captions": "Med undertexter.",
     "footer": "Spelaren på den här sidan är YouTubes och kör sina egna skript.",
     "links": {
       "codes": "Läs och skapa koder",
@@ -1439,6 +1464,7 @@
     "lines": "Nội dung video từng dòng",
     "note": "Chọn một dòng để video bắt đầu từ đó. Video có nhạc, không có lời nói. Chữ trên màn hình là tiếng Anh, kèm phụ đề tiếng Việt.",
     "player": "Trình phát này là của YouTube. Trình duyệt của bạn kết nối với YouTube ngay khi trang này mở. Bạn cũng có thể [xem video trên YouTube].",
+    "captions": "Có phụ đề tiếng Việt.",
     "footer": "Trình phát trên trang này là của YouTube và chạy tập lệnh riêng của nó.",
     "links": {
       "codes": "Quét và tạo mã",
@@ -1496,6 +1522,7 @@
     "lines": "Satır satır video",
     "note": "Videoyu oradan başlatmak için bir satır seçin. Müzik var, konuşma yok. Ekrandaki sözcükler İngilizcedir, altyazılar Türkçedir.",
     "player": "Oynatıcı YouTube’undur. Bu sayfa açılınca tarayıcınız YouTube’a bağlanır. [Videoyu YouTube’da da izleyebilirsiniz].",
+    "captions": "Türkçe altyazılı.",
     "footer": "Bu sayfadaki oynatıcı YouTube’undur ve kendi betiklerini çalıştırır.",
     "links": {
       "codes": "Kod okuma ve oluşturma",
@@ -1553,6 +1580,7 @@
     "lines": "Το βίντεο γραμμή προς γραμμή",
     "note": "Επιλέξτε μια γραμμή για να ξεκινήσει το βίντεο από εκεί. Έχει μουσική και καμία φωνή. Οι λέξεις στην οθόνη είναι στα αγγλικά, με ελληνικούς υπότιτλους.",
     "player": "Το πρόγραμμα αναπαραγωγής είναι του YouTube. Μόλις ανοίξει αυτή η σελίδα, το πρόγραμμα περιήγησής σας συνδέεται με το YouTube. Μπορείτε επίσης να [δείτε το βίντεο στο YouTube].",
+    "captions": "Με υπότιτλους.",
     "footer": "Το πρόγραμμα αναπαραγωγής αυτής της σελίδας είναι του YouTube και εκτελεί δικά του σενάρια.",
     "links": {
       "codes": "Ανάγνωση και δημιουργία κωδικών",
@@ -1610,6 +1638,7 @@
     "lines": "Видеото ред по ред",
     "note": "Изберете ред, за да започне видеото от него. Има музика, но няма глас. Думите на екрана са на английски, със субтитри на български.",
     "player": "Плейърът е на YouTube. Браузърът Ви се свързва с YouTube при отварянето на тази страница. Можете и да [гледате видеото в YouTube].",
+    "captions": "Със субтитри.",
     "footer": "Плейърът на тази страница е на YouTube и изпълнява свои скриптове.",
     "links": {
       "codes": "Четене и създаване на кодове",
@@ -1667,6 +1696,7 @@
     "lines": "Видео строка за строкой",
     "note": "Выберите строку, и видео начнётся с неё. В нём есть музыка, но нет голоса. Слова на экране на английском, субтитры на русском.",
     "player": "Плеер принадлежит YouTube. Браузер соединяется с YouTube, как только открывается эта страница. Можно также [посмотреть видео на YouTube].",
+    "captions": "С субтитрами.",
     "footer": "Плеер на этой странице принадлежит YouTube и запускает свои скрипты.",
     "links": {
       "codes": "Чтение и создание кодов",
@@ -1724,6 +1754,7 @@
     "lines": "Відео рядок за рядком",
     "note": "Виберіть рядок, і відео почнеться з нього. У ньому є музика, але немає голосу. Слова на екрані англійською, субтитри українською.",
     "player": "Плеєр належить YouTube. Ваш браузер з’єднується з YouTube, щойно відкривається ця сторінка. Також можна [переглянути відео на YouTube].",
+    "captions": "Із субтитрами.",
     "footer": "Плеєр на цій сторінці належить YouTube і запускає власні скрипти.",
     "links": {
       "codes": "Читання та створення кодів",
@@ -1781,6 +1812,7 @@
     "lines": "הסרטון, שורה אחר שורה",
     "note": "בחרו שורה כדי להתחיל את הסרטון ממנה. יש בו מוזיקה ואין קריינות. המילים על המסך באנגלית, עם כתוביות בעברית.",
     "player": "הנגן שייך ל־YouTube. הדפדפן שלכם מתחבר ל־YouTube כשהדף הזה נפתח. אפשר גם [לצפות בסרטון ב־YouTube].",
+    "captions": "עם כתוביות בעברית.",
     "footer": "הנגן בדף הזה שייך ל־YouTube ומריץ סקריפטים משלו.",
     "links": {
       "codes": "קריאה ויצירה של קודים",
@@ -1838,6 +1870,7 @@
     "lines": "الفيديو سطرًا بسطر",
     "note": "اختر سطرًا ليبدأ الفيديو منه. في الفيديو موسيقى من دون صوت متحدث. الكلمات على الشاشة بالإنجليزية، مع ترجمة عربية.",
     "player": "المشغّل تابع ليوتيوب. يتصل متصفحك بيوتيوب فور فتح هذه الصفحة. ويمكنك أيضًا [مشاهدة الفيديو على يوتيوب].",
+    "captions": "مع ترجمة عربية.",
     "footer": "المشغّل في هذه الصفحة تابع ليوتيوب، ويشغّل نصوصه البرمجية الخاصة.",
     "links": {
       "codes": "قراءة الرموز وإنشاؤها",
@@ -1895,6 +1928,7 @@
     "lines": "वीडियो, एक-एक पंक्ति",
     "note": "किसी पंक्ति को चुनिए, वीडियो वहीं से शुरू होगा। इसमें संगीत है, आवाज़ नहीं। स्क्रीन पर शब्द अंग्रेज़ी में हैं और सबटाइटल हिंदी में।",
     "player": "यह प्लेयर YouTube का है। यह पेज खुलते ही आपका ब्राउज़र YouTube से जुड़ जाता है। आप [वीडियो YouTube पर भी देख सकते हैं]।",
+    "captions": "हिंदी सबटाइटल के साथ।",
     "footer": "इस पेज का प्लेयर YouTube का है और अपनी स्क्रिप्ट चलाता है।",
     "links": {
       "codes": "कोड पढ़िए और बनाइए",
@@ -1952,6 +1986,7 @@
     "lines": "வீடியோ, வரி வரியாக",
     "note": "ஒரு வரியைத் தேர்ந்தெடுத்தால் வீடியோ அங்கிருந்து தொடங்கும். இசை உண்டு, குரல் இல்லை. திரையில் உள்ள சொற்கள் ஆங்கிலத்தில் உள்ளன; வசனங்கள் தமிழில் வரும்.",
     "player": "இது YouTube-இன் பிளேயர். இந்தப் பக்கம் திறந்ததும் உங்கள் உலாவி YouTube உடன் இணைகிறது. [வீடியோவை YouTube-இலும் பார்க்கலாம்].",
+    "captions": "தமிழ் வசனங்களுடன்.",
     "footer": "இந்தப் பக்கத்தில் உள்ள பிளேயர் YouTube-இன் பிளேயர்; அது தன் சொந்த ஸ்கிரிப்ட்களை இயக்குகிறது.",
     "links": {
       "codes": "குறியீடு படிக்க, உருவாக்க",
@@ -2009,6 +2044,7 @@
     "lines": "เนื้อหาวิดีโอทีละบรรทัด",
     "note": "เลือกบรรทัดเพื่อเริ่มวิดีโอจากตรงนั้น วิดีโอมีเพลงแต่ไม่มีเสียงพูด ข้อความบนหน้าจอเป็นภาษาอังกฤษ พร้อมคำบรรยายภาษาไทย",
     "player": "เครื่องเล่นนี้เป็นของ YouTube เบราว์เซอร์ของคุณจะเชื่อมต่อกับ YouTube ทันทีที่เปิดหน้านี้ คุณ[ดูวิดีโอบน YouTube]ได้เช่นกัน",
+    "captions": "มีคำบรรยายภาษาไทย",
     "footer": "เครื่องเล่นในหน้านี้เป็นของ YouTube และรันสคริปต์ของตัวเอง",
     "links": {
       "codes": "สแกนและสร้างโค้ด",
@@ -2066,6 +2102,7 @@
     "lines": "동영상 내용 한 줄씩 보기",
     "note": "줄을 선택하면 동영상이 그 부분부터 시작됩니다. 음악만 나오고 음성은 없습니다. 화면의 글은 영어이며 한국어 자막이 함께 나옵니다.",
     "player": "플레이어는 YouTube에서 제공합니다. 이 페이지를 열면 브라우저가 YouTube에 연결됩니다. [YouTube에서 동영상 보기]도 가능합니다.",
+    "captions": "한국어 자막 제공.",
     "footer": "이 페이지의 플레이어는 YouTube의 것이며 자체 스크립트를 실행합니다.",
     "links": {
       "codes": "코드 읽기와 만들기",
@@ -2123,6 +2160,7 @@
     "lines": "動画の内容を1行ずつ",
     "note": "行を選ぶと、動画がそこから始まります。音楽だけで、音声の説明はありません。画面の文字は英語で、日本語字幕が付きます。",
     "player": "プレーヤーはYouTubeのものです。このページを開くと、ブラウザがYouTubeに接続します。[YouTubeで動画を見る]こともできます。",
+    "captions": "日本語字幕付き。",
     "footer": "このページのプレーヤーはYouTubeのもので、独自のスクリプトを実行します。",
     "links": {
       "codes": "コードの読み取りと作成",
@@ -2180,6 +2218,7 @@
     "lines": "视频逐行内容",
     "note": "选择一行，视频就从那里开始。视频有音乐，没有解说。画面文字是英文，配有中文字幕。",
     "player": "播放器来自 YouTube。打开本页时，你的浏览器会连接 YouTube。你也可以[在 YouTube 上观看视频]。",
+    "captions": "配中文字幕。",
     "footer": "本页的播放器来自 YouTube，会运行它自己的脚本。",
     "links": {
       "codes": "扫描和制作二维码、条形码",
@@ -2237,6 +2276,7 @@
     "lines": "影片逐行內容",
     "note": "選擇一行，影片就從那裡開始。影片有音樂，沒有旁白。畫面文字是英文，附中文字幕。",
     "player": "播放器來自 YouTube。開啟本頁時，你的瀏覽器會連線到 YouTube。你也可以[在 YouTube 上觀看影片]。",
+    "captions": "附中文字幕。",
     "footer": "本頁的播放器來自 YouTube，會執行它自己的指令碼。",
     "links": {
       "codes": "掃描與製作 QR Code、條碼",
