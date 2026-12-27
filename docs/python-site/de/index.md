@@ -1,5 +1,5 @@
 ---
-english: 86e33106ad69
+english: a5cefd314bac
 myst:
   html_meta:
     description: QR-Code-Scanner und Barcode-Scanner für Python. Installiere ein Wheel, rufe scan() mit einem Bild auf und lies Text, Format und Position jedes Codes.
@@ -70,6 +70,16 @@ Derselbe Aufruf liest alle Codes eines Bildes, hier fünf Formate zwischen Sparg
 Ohne Installation probierst du es im [deutschen Notebook auf Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.de.ipynb): Es liest diese Bilder und danach dein eigenes.
 
 Ein Bild ohne Code ist kein Fehler: `report["detections"]` ist dann eine leere Liste. Siehst du im Bild trotzdem einen Code, lies [warum sich ein QR-Code oder Barcode nicht scannen lässt](https://qrcode-ai-com.github.io/de/qr-code-funktioniert-nicht/).
+
+## Das Video, in 37 Sekunden
+
+Dieses Video liest ein Bild in Python und danach einen ganzen Ordner in einem Notebook: zehn Bilder, elf Codes, eine Tabelle. Es hat Musik und keine Stimme. Der Text im Bild ist auf Englisch, mit deutschen Untertiteln.
+
+```{raw} html
+<iframe class="film" src="https://www.youtube-nocookie.com/embed/-jW8lIWXmTo?hl=de&amp;cc_lang_pref=de&amp;cc_load_policy=1" title="QR-Codes und Barcodes in Python aus einem Bild auslesen (ein einziges pip install)" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+```
+
+Der Player stammt von YouTube. Du kannst [das Video auch auf YouTube ansehen](https://www.youtube.com/watch?v=-jW8lIWXmTo).
 
 ## Wie es weitergeht
 

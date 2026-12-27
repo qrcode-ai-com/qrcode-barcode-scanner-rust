@@ -1,5 +1,5 @@
 ---
-english: 86e33106ad69
+english: a5cefd314bac
 myst:
   html_meta:
     description: 画像からのQRコード読み取りとバーコード読み取りを、Pythonの関数ひとつで。wheelを1つ入れてscan()を呼ぶだけで、文字列、種類、位置がわかります。システムライブラリは不要です。
@@ -70,6 +70,16 @@ code128 STOCK-4827
 インストールせずに試すなら、[Google Colabの日本語ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)を開いてください。この5枚の画像のあとに、自分の画像も読み取れます。
 
 コードのない画像はエラーになりません。`report["detections"]`が空のリストになるだけです。画像にコードが見えているのに空になるときは、[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)をご覧ください。
+
+## 37秒の動画で見る
+
+この動画では、1枚の画像をPythonで読み取り、続けてノートブックでフォルダーごと読み取ります。画像10枚、コード11個、表は1つです。音楽だけで、音声の説明はありません。画面の文字は英語で、日本語字幕が付きます。
+
+```{raw} html
+<iframe class="film" src="https://www.youtube-nocookie.com/embed/-jW8lIWXmTo?hl=ja&amp;cc_lang_pref=ja&amp;cc_load_policy=1" title="Pythonで画像からQRコード・バーコードを読み取る方法（pip install 1回だけ）" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+```
+
+プレーヤーはYouTubeのものです。[YouTubeで動画を見る](https://www.youtube.com/watch?v=-jW8lIWXmTo)こともできます。
 
 ## 次に読むページ
 

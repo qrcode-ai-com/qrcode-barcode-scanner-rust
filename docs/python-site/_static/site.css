@@ -2,6 +2,7 @@
 .sidebar-logo { max-width: 200px; }
 .content img.scan { border-radius: 14px; width: 100%; }
 .content img.photo { border-radius: 14px; width: 100%; max-width: 480px; height: auto; }
+.content iframe.film { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
 body[data-theme="dark"] .only-light-scan { display: none; }
 body:not([data-theme="dark"]) .only-dark-scan { display: none; }
 @media (prefers-color-scheme: dark) {

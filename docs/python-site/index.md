@@ -54,6 +54,16 @@ To try it without installing anything, open the [notebook in Google Colab](https
 
 An image without a code is not an error: `report["detections"]` is an empty list. If you can see a code in it, read [why a QR code or a barcode does not scan](https://qrcode-ai-com.gitbook.io/qrcode-barcode-scanner/fix-a-code/code-not-scanning).
 
+## Watch it in 37 seconds
+
+This film scans one picture in Python, then a whole folder in a notebook: ten pictures, eleven codes, one table. It has music and no voice, and its words are on the screen.
+
+```{raw} html
+<iframe class="film" src="https://www.youtube-nocookie.com/embed/-jW8lIWXmTo?hl=en" title="How to read QR codes and barcodes from an image in Python (one pip install)" width="1280" height="720" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+```
+
+The player is YouTube’s. You can also [watch the film on YouTube](https://www.youtube.com/watch?v=-jW8lIWXmTo).
+
 ## Where to go next
 
 - [Install](install.md): Python versions, platforms and a pinned version

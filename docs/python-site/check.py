@@ -11,11 +11,12 @@ Each page is one session: its blocks run in order, in a new folder, and share th
 Any other block is refused, so no example can stay outside this check. So is an <img> tag outside
 index.md: each page is a folder of the site, where its address would lead nowhere. Use {image}.
 
-A translation, such as fr/limits.md, holds the headings, the examples, the pictures and the tables of
-limits.md, in the same order. Its Python is the same but for the comments, so it runs again only when it
-shows another output: that of a photo translated in docs/assets/scenes/<language>/. The line `english:`
-at the top of a translation names the state of the English page it says; when that page changes, this
-program lists the translations left behind. A new version of the package is not a change of the page.
+A translation, such as fr/limits.md, holds the headings, the examples, the pictures, the films and the
+tables of limits.md, in the same order. The player of a film speaks its language and shows its subtitles.
+Its Python is the same but for the comments, so it runs again only when it shows another output: that of
+a photo translated in docs/assets/scenes/<language>/. The line `english:` at the top of a translation
+names the state of the English page it says; when that page changes, this program lists the translations
+left behind. A new version of the package is not a change of the page.
 
     check.py --clean        give each page a new environment that holds only what the page installs,
                             at the versions of requirements-examples.txt
@@ -62,6 +63,7 @@ VERSIONS = HERE / "requirements-examples.txt"
 SAMPLE = re.compile(r"(https://raw\.githubusercontent\.com/qrcode-ai-com/qrcode-barcode-scanner-rust/)main/"
                     r"(docs/assets/(?:scenes(?:/[a-z-]+)?|samples|readme/objects)/[\w-]+\.jpg)$")
 FENCE = re.compile(r"^(`{3,})([^\n`]*)\n(.*?)^\1[ \t]*$", re.M | re.S)
+PLAYER = re.compile(r'<iframe [^>]*src="https://www\.youtube-nocookie\.com/embed/([\w-]{11})\?([^"]*)"')
 
 
 class Refused(Exception):
@@ -104,6 +106,7 @@ def shape(text):
     return {
         "headings": [level for level, _ in headings(text)],
         "pictures": len(re.findall(r"^```\{image\}|<img ", text, re.M)),
+        "films": [film for film, _ in PLAYER.findall(text)],
         "table rows": len(re.findall(r"^\|", text, re.M)),
         "notes": len(re.findall(r"^:::\{\w+\}", text, re.M)),
         "links to other pages": sorted(set(re.findall(r"\]\(([\w-]+\.md)\)", text))),
@@ -130,6 +133,9 @@ def differences(name, english, text, code):
     site = f"https://qrcode-ai.com/{LANGUAGES[code]['region']}"
     found += [f"links another language: {url}" for url in links_of(text)
               if url.startswith("https://qrcode-ai.com") and not re.match(re.escape(site) + r"(?:[/?#]|$)", url)]
+    lang = LANGUAGES[code]["lang"]
+    found += [f"plays the film {film} without its words in {lang}" for film, options in PLAYER.findall(text)
+              if options.split("&amp;") != [f"hl={lang}", f"cc_lang_pref={lang}", "cc_load_policy=1"]]
     recorded = re.search(r"^english: (\w+)$", text, re.M)
     if not recorded or recorded[1] != edition(english):
         found.append(f"is behind the English {name}: translate its last change, then run check.py --translated {code}/{name}")
@@ -381,6 +387,15 @@ def self_test():
         except Refused:
             continue
         raise SystemExit(f"self-test: {label} was accepted")
+    index = texts[code]["index.md"]
+    films = {"a lost film": PLAYER.sub("<iframe ", index), "a film in another language": index.replace("?hl=fr&amp;", "?hl=en&amp;")}
+    for label, text in films.items():
+        assert text != index, label
+        try:
+            check_translations({**texts, code: {**texts[code], "index.md": text}})
+        except Refused:
+            continue
+        raise SystemExit(f"self-test: {label} was accepted")
     changed = {**texts["en"], "limits.md": texts["en"]["limits.md"] + "\nOne more fact.\n"}
     try:
         check_translations({**texts, "en": changed})
@@ -403,7 +418,7 @@ def self_test():
     try:
         check_targets(index.replace(SITE + "qr-code-generator/link)", SITE + ")"))
     except Refused:
-        print(f"self-test: ok ({len(bad)} refused pages, {len(broken) + 1} refused translations, 1 refused index)")
+        print(f"self-test: ok ({len(bad)} refused pages, {len(broken) + len(films) + 1} refused translations, 1 refused index)")
         return
     raise SystemExit("self-test: a missing link was accepted")
 
