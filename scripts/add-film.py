@@ -7,8 +7,8 @@
 FOLDER holds the texts that the film has on YouTube, and one file for its pages:
 
   film.json        `times`: the start and the end of each line, in seconds
-  texts/fr.json    one file for each language: its `title`, `intro`, three `steps`, `result`, `privacy`,
-                   `note`, and its `cues`, one for each of the `times`
+  texts/fr.json    one file for each language: its `title`, `intro`, `steps`, `result`, `privacy`, `note`,
+                   and its `cues`, one for each of the `times`
   thumbnail.jpg    its thumbnail, 1280x720
   page.json        `id` on YouTube, `published` (UTC), `seconds`, its length rounded;
                    `about`: the word that every description holds, such as WordPress;
@@ -257,6 +257,10 @@ def self_test():
     for lang, entry in entries.items():
         if lang != "th" and entry != pages[lang]:  # the last words of a Thai paragraph are not the ones of the others
             failures.append(f"the film {name} has other words in {lang}: {[key for key in entry if entry[key] != pages[lang][key]]}")
+    longer = [*pages["fr"]["steps"], "Une étape de plus."]
+    _, entries, _, problems = attempt(text_of("fr", steps=longer))
+    if problems or entries["fr"]["steps"] != longer:
+        failures.append(f"a film with one more step loses it: {problems}")
     text = {"intro": "Read the codes of a picture, in a sentence of a good length. " + PRODUCT + " is a free test:",
             "privacy": "The picture stays on your computer. No account."}
     made = description("en", text, "test", "With subtitles.", set())

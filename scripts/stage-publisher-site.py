@@ -577,7 +577,7 @@ def said(config, lang, text):
 
 
 def film_page(config, page):
-    """The body of a film page: the player, the three steps, and the words of the film, each of which
+    """The body of a film page: the player, the steps, and the words of the film, each of which
     starts the player where they are said, with no script."""
     film, lang = config["films"][page["film"]], language_of(page)
     text, words = film["texts"][lang], config["film_words"][lang]
