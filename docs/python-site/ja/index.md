@@ -67,7 +67,7 @@ code128 STOCK-4827
 
 同じ呼び出しで、画像の中の複数のコードも読み取れます。上の例では、朝市の台にある5種類のコードを一度に読み取りました。この画像は、ダウンロードして試せる5枚の[日本語のテスト用画像](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/ja)のひとつです。
 
-インストールせずに試すなら、[Google Colabの日本語ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)を開いてください。この5枚の画像のあとに、自分の画像も読み取れます。
+インストールせずに試すなら、[Google Colabの日本語ノートブック](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.ja.ipynb)または[Binderの日本語ノートブック](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.ja.ipynb)を開いてください。この5枚の画像のあとに、自分の画像も読み取れます。
 
 コードのない画像はエラーになりません。`report["detections"]`が空のリストになるだけです。画像にコードが見えているのに空になるときは、[QRコードやバーコードが読み取れない理由](https://qrcode-ai-com.github.io/ja/qr-%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8C%E3%81%AA%E3%81%84/)をご覧ください。
 
