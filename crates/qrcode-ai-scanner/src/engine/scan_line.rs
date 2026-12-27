@@ -185,12 +185,25 @@ pub(crate) enum SecondLines {
 
 /// The second lines of a read, in the order they are asked: the two bands
 /// beside its scan line, then the line turned either way.
-fn second_lines(line: ScanLine, img: &LumaImage) -> impl Iterator<Item = LumaImage> + '_ {
+///
+/// A `cropped` read has the bands alone. It asks for a quiet zone at one end
+/// or for as many bars as the symbol has, and a line that leaves the bars of
+/// a longer symbol by their side finds light past any of them. The line
+/// turned about its middle can leave them between the same two bars; no line
+/// three modules beside it does, at any angle: the side it crosses is square
+/// to the bars, so it leaves them six modules further along at least, and no
+/// space of the family is wider than four.
+fn second_lines(
+    line: ScanLine,
+    img: &LumaImage,
+    cropped: bool,
+) -> impl Iterator<Item = LumaImage> + '_ {
     let beside = [true, false]
         .into_iter()
         .filter_map(move |after| line.beside(img, after));
     let turned = [SECOND_LINE_TURN, -SECOND_LINE_TURN]
         .into_iter()
+        .filter(move |_| !cropped)
         .filter_map(move |turn| line.turned(img, turn));
     beside.chain(turned)
 }
@@ -306,6 +319,8 @@ const MOST_AGAIN: usize = 3;
 struct Asked {
     symbology: Symbology,
     raw: Vec<u8>,
+    /// Read without a quiet zone ([`RawDetection::cropped`]).
+    cropped: bool,
     line: ScanLine,
     said: SecondLines,
     /// Its second lines were looked for; past [`MOST_ASKED`] they are not.
@@ -318,6 +333,7 @@ impl Asked {
         Self {
             symbology: hit.symbology,
             raw: hit.raw.clone(),
+            cropped: hit.cropped,
             line,
             said,
             looked,
@@ -328,8 +344,11 @@ impl Asked {
         self.said == SecondLines::Same
     }
 
+    /// Whether it reads the content of `hit`, and the way `hit` does: a row
+    /// that leaves the bars by their side is no word for one that finds a
+    /// quiet zone, nor the other way round.
     fn of_the_content_of(&self, hit: &RawDetection) -> bool {
-        self.symbology == hit.symbology && self.raw == hit.raw
+        self.symbology == hit.symbology && self.raw == hit.raw && self.cropped == hit.cropped
     }
 
     /// Whether `other` reads the same content along the same bars.
@@ -526,7 +545,8 @@ fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection) -> bool {
             let length = pixels.len() as f32;
             (start, end) = (length - line.last, length - line.first);
         }
-        light::says_another_number(hit.symbology, &hit.raw, &pixels, start, end)
+        let most = light::most_unexplained(hit.symbology, hit.cropped);
+        light::says_another_number(hit.symbology, &hit.raw, &pixels, (start, end), most)
     })
 }
 
@@ -557,12 +577,9 @@ pub(crate) fn ask_the_second_lines(
     let Some(line) = ScanLine::of(hit) else {
         return SecondLines::Nothing;
     };
-    let mut ask = |rows: &LumaImage| {
-        let (backward, inverted) = (line.backward, line.inverted);
-        super::rows_read(rows, hit.symbology, backward, inverted, &hit.raw, panics)
-    };
+    let mut ask = |rows: &LumaImage| super::rows_read(rows, hit, line.backward, panics);
     let mut said = SecondLines::Nothing;
-    for second in second_lines(line, img) {
+    for second in second_lines(line, img, hit.cropped) {
         if cancelled() {
             return SecondLines::Nothing;
         }
@@ -1011,6 +1028,28 @@ mod tests {
         assert!(judge.keeps(&moved(&hit, 13.0)));
         // from then on two lines agree there, the first among them
         assert!(judge.keeps(&hit));
+    }
+
+    #[test]
+    fn a_read_without_a_quiet_zone_is_held_to_lines_read_as_it_was() {
+        // one row of bars, and thirteen rows further one that was read with
+        // light added, or the other way round: neither answers for the other
+        let plane = plane(100, 50..51, 0.0);
+        let hit = read(&plane);
+        let mut cropped = moved(&hit, 13.0);
+        cropped.cropped = true;
+        for (first, second) in [(&hit, &cropped), (&cropped, &hit)] {
+            let judge = Judge::of(&plane);
+            assert!(!judge.keeps(first));
+            assert!(!judge.keeps(second));
+        }
+        let judge = Judge::of(&plane);
+        assert!(!judge.keeps(&cropped));
+        assert!(judge.keeps(&moved(&cropped, -13.0)));
+        // the turned line crosses other rows by their side: two bands remain
+        let line = ScanLine::of(&hit).expect("a row");
+        assert_eq!(second_lines(line, &plane, false).count(), 4);
+        assert_eq!(second_lines(line, &plane, true).count(), 2);
     }
 
     #[test]

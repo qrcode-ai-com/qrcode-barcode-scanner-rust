@@ -23,7 +23,9 @@
 //!
 //! The two short symbols are also asked whether the row holds one at all
 //! ([`FOREIGN`]): the bars of a longer symbol, or of a `DataBar`, can give
-//! eight digits with a right check digit, and every row of it gives them.
+//! eight digits with a right check digit, and every row of it gives them. So
+//! are the four when they were read without a quiet zone, with less left to
+//! explain ([`CROPPED`]).
 
 use crate::report::Symbology;
 
@@ -47,6 +49,13 @@ const SETTLED: f64 = 0.01;
 /// of the variation or more; those of a drawn or photographed symbol lose
 /// none of their reads at 0.2.
 const FOREIGN: f64 = 0.3;
+
+/// The same for a read of any of the four symbologies made without a quiet
+/// zone: with no light at its ends, nothing but its bars says that a symbol
+/// lies there. On 72,000 drawn pictures of symbols cut anywhere, 41 numbers of
+/// no symbol were read with added light, and none under this limit; on 21,600
+/// of whole symbols cropped to their bars, it cost no read.
+const CROPPED: f64 = 0.1;
 
 /// The light and dark modules of the digits 0 to 9 left of the middle guard,
 /// odd parity (set A), the first module on the high bit. Set C is their
@@ -477,17 +486,28 @@ fn nearest(
         .collect()
 }
 
+/// The most of its variation that the row of a read of `symbology` may leave
+/// unexplained, `cropped` when it was read without a quiet zone
+/// ([`super::RawDetection::cropped`]); `None` when it is not asked.
+pub(crate) fn most_unexplained(symbology: Symbology, cropped: bool) -> Option<f64> {
+    if cropped {
+        return Some(CROPPED);
+    }
+    matches!(symbology, Symbology::Ean8 | Symbology::UpcE).then_some(FOREIGN)
+}
+
 /// Whether the light of the row that read `number` clearly says another one,
-/// or, for an EAN-8 and a UPC-E, none (module doc, [`FOREIGN`]). `row` holds
-/// the pixels of the row in the direction it was read, `start` and `end` the
-/// middles of its two guards. `false` for a number of no known layout, or a
-/// symbol under half a pixel a module: the row then says nothing of it.
+/// or none, when it leaves more than `most` of its variation unexplained
+/// ([`most_unexplained`]). `row` holds the pixels of the row in the direction
+/// it was read, `start` and `end` the middles of its two guards. `false` for a
+/// number of no known layout, or a symbol under half a pixel a module: the row
+/// then says nothing of it.
 pub(crate) fn says_another_number(
     symbology: Symbology,
     number: &[u8],
     row: &[u8],
-    start: f32,
-    end: f32,
+    (start, end): (f32, f32),
+    most: Option<f64>,
 ) -> bool {
     let Some((layout, own)) = drawn_digits(symbology, number) else {
         return false;
@@ -521,7 +541,7 @@ pub(crate) fn says_another_number(
     if left <= SETTLED * varies {
         return false;
     }
-    if matches!(symbology, Symbology::Ean8 | Symbology::UpcE) && left > FOREIGN * varies {
+    if most.is_some_and(|most| left > most * varies) {
         return true;
     }
     // where the modules lie is found from the whole number read, then from
@@ -615,7 +635,8 @@ mod tests {
 
     /// Whether the row refuses `number`.
     fn refuses(symbology: Symbology, number: &str, (pixels, start, end): &Drawn) -> bool {
-        says_another_number(symbology, number.as_bytes(), pixels, *start, *end)
+        let most = most_unexplained(symbology, false);
+        says_another_number(symbology, number.as_bytes(), pixels, (*start, *end), most)
     }
 
     #[test]

@@ -613,7 +613,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 602
+line = 607
 column = 9
 mutation = "replace <impl Reader for FormatReader<'_>>::reset with ()"
 category = "equivalent"
@@ -624,7 +624,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 662
+line = 668
 column = 66
 mutation = "replace > with >= in decode_multiple"
 category = "equivalent"
@@ -634,7 +634,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 744
+line = 750
 column = 16
 mutation = "replace > with >= in inside"
 category = "equivalent"
@@ -693,7 +693,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 833
+line = 839
 column = 67
 mutation = "replace / with % in code128_fnc1"
 category = "equivalent"
@@ -708,7 +708,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 834
+line = 840
 column = 67
 mutation = "replace % with / in code128_fnc1"
 category = "equivalent"
@@ -720,7 +720,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 847
+line = 853
 column = 26
 mutation = "replace - with + in code128_fnc1"
 category = "equivalent"
@@ -733,7 +733,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 847
+line = 853
 column = 26
 mutation = "replace - with / in code128_fnc1"
 category = "equivalent"
@@ -745,7 +745,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 855
+line = 861
 column = 40
 mutation = "replace | with & in code128_fnc1"
 category = "equivalent"
@@ -757,7 +757,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 855
+line = 861
 column = 40
 mutation = "replace | with ^ in code128_fnc1"
 category = "equivalent"
@@ -767,7 +767,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1307
+line = 1313
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
 category = "equivalent"
@@ -778,7 +778,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1422
+line = 1428
 column = 14
 mutation = "replace match guard n >= 4 with true in location"
 category = "equivalent"
@@ -1176,6 +1176,26 @@ reason = """\
   for m = k.max(3), (m | 1) / 2 == (m ^ 1) / 2 for every m (odd and even) — .cargo/mutants.toml \
   transform.rs 515:24"""
 
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/light.rs"
+line = 544
+column = 37
+mutation = "replace > with >= in says_another_number"
+category = "equivalent"
+reason = """\
+  they differ only where the light left equals, to the last bit, a tenth or three tenths of the \
+  variation: both are sums of squares over a row of bytes, and no row was found that gives it"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
+line = 259
+column = 9
+mutation = "delete field TryHarder from struct rxing::DecodeHints expression in rows_say"
+category = "equivalent"
+reason = """\
+  rxing's linear readers ask for TryHarder in `decode`, which goes through the rows of an image, \
+  and rows_say calls `decode_row` alone, which never reads it"""
+
 # ── timeout-structural ──────────────────────────────────────────────────────
 
 [[mutant]]
@@ -1380,7 +1400,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 770
+line = 776
 column = 28
 mutation = "replace + with * in scan_line"
 category = "debt"

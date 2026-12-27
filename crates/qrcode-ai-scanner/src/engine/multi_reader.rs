@@ -266,7 +266,8 @@ pub(super) trait NodeReader: Reader {
 
     /// Where the next reads' crop starts in the image: what a reader that
     /// asks something of a read in the image's frame needs.
-    fn placed(&mut self, _offset: (u32, u32)) {}
+    /// `whole`: the crop is the image itself.
+    fn placed(&mut self, _offset: (u32, u32), _whole: bool) {}
 
     /// Read `format` again.
     fn readmit(&mut self, _format: BarcodeFormat) {}
@@ -313,6 +314,8 @@ pub(super) struct FormatReader<'k> {
     refusals: Cell<usize>,
     /// Where the node being read starts in the image.
     offset: (u32, u32),
+    /// The node being read is the whole image: its edges are the picture's.
+    whole: bool,
     /// The image being read is the inverted one (`AlsoInverted`).
     inverted: bool,
     passed_over: Vec<BarcodeFormat>,
@@ -391,6 +394,7 @@ impl<'k> FormatReader<'k> {
             keep,
             refusals: Cell::new(linear_rows::MOST_REFUSED),
             offset: (0, 0),
+            whole: true,
             inverted: false,
             passed_over: Vec::new(),
             reach: None,
@@ -437,6 +441,7 @@ impl<'k> FormatReader<'k> {
         };
         let (width, height) = (image.get_width(), image.get_height());
         let (keep, offset, reach) = (self.keep, self.offset, self.reach);
+        let whole = self.whole;
         let inverted = self.inverted;
         let keep = |result: &RXingResult| {
             let (mut result, _) = normalized(result.clone(), width, height);
@@ -453,7 +458,7 @@ impl<'k> FormatReader<'k> {
                 break_down(&|broken| formats.contains(&broken));
                 #[cfg(not(test))]
                 let _ = formats;
-                linear_rows::read(image, hints, &keep, refusals)
+                linear_rows::read(image, hints, whole, &keep, refusals)
             })
         };
         if let Some(read) = read(&LINEAR, hints) {
@@ -609,8 +614,9 @@ impl Reader for FormatReader<'_> {
 }
 
 impl NodeReader for FormatReader<'_> {
-    fn placed(&mut self, offset: (u32, u32)) {
+    fn placed(&mut self, offset: (u32, u32), whole: bool) {
         self.offset = offset;
+        self.whole = whole;
     }
 
     fn pass_over(&mut self, format: BarcodeFormat) -> bool {
@@ -807,7 +813,7 @@ fn recurse<R: NodeReader, B: Binarizer>(
     let width = image.get_width();
     let height = image.get_height();
     let mut passed = Vec::new();
-    reader.placed((x_offset, y_offset));
+    reader.placed((x_offset, y_offset), depth == 0);
     let extent = loop {
         if !reach.admits(width, height) {
             break Err(End::Cut);

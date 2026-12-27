@@ -216,25 +216,20 @@ pub(super) fn probe(
 /// Rows of a band [`rows_read`] asks.
 const ROWS_OF_A_BAND: usize = 32;
 
-/// What at most [`ROWS_OF_A_BAND`] rows of `band`, spread over it, read as
-/// symbols of `symbology`, from their end toward their start when `backward`,
-/// asked until one reads `raw`. The rows are read as the walk's linear pass
-/// reads them, under the same hints, and nothing else of the pass runs.
+/// What at most [`ROWS_OF_A_BAND`] rows of `band`, spread over it, read in the
+/// symbology of the read `beside` which they lie, from their end toward their
+/// start when `backward`, asked until one reads its bytes. The rows are read
+/// as the walk's linear pass reads them, under the same hints, and nothing
+/// else of the pass runs.
 ///
-/// `inverted`: a read of the inverted view asked, light bars on a dark
-/// ground. That view gives its rows out of the image's black matrix, which
+/// For a read of the inverted view, light bars on a dark ground: that view
+/// gives its rows out of the image's black matrix, which
 /// tells small bars apart less well than the row of pixels a dark bar is read
 /// on: a light band is asked as a dark one is first, on its pixels turned to
 /// their opposite, then on the view that made the read.
-pub(super) fn rows_read(
-    band: &LumaImage,
-    symbology: Symbology,
-    backward: bool,
-    inverted: bool,
-    raw: &[u8],
-) -> SecondLines {
-    let rows = |mut image| rows_say(&mut image, symbology, backward, raw);
-    if !inverted {
+pub(super) fn rows_read(band: &LumaImage, beside: &RawDetection, backward: bool) -> SecondLines {
+    let rows = |mut image| rows_say(&mut image, beside, backward);
+    if !beside.inverted {
         return bitmap(band).map_or(SecondLines::Nothing, rows);
     }
     let light = crate::transform::invert(band);
@@ -255,15 +250,14 @@ pub(super) fn rows_read(
 /// What the rows [`rows_read`] asks of one view of a band, `image`, read.
 fn rows_say<B: rxing::Binarizer>(
     image: &mut rxing::BinaryBitmap<B>,
-    symbology: Symbology,
+    beside: &RawDetection,
     backward: bool,
-    raw: &[u8],
 ) -> SecondLines {
     use rxing::oned::OneDReader as _;
     let hints = rxing::DecodeHints {
         AssumeGs1: Some(true),
         TryHarder: Some(true),
-        PossibleFormats: Some(formats_for(symbology)),
+        PossibleFormats: Some(formats_for(beside.symbology)),
         ..Default::default()
     };
     let mut said = SecondLines::Nothing;
@@ -279,11 +273,22 @@ fn rows_say<B: rxing::Binarizer>(
             row.to_mut().reverse();
         }
         let number = u32::try_from(number).unwrap_or(u32::MAX);
-        let read = reader.decode_row(number, &row, &hints);
-        match read.ok().and_then(|result| observe(&result)) {
-            Some(read) if read.raw == raw => return SecondLines::Same,
-            Some(_) => said = SecondLines::Another,
-            None => {}
+        // a read made without a quiet zone is held to lines read as it was
+        let reads: Vec<_> = if beside.cropped {
+            let mut reversed = row.clone().into_owned();
+            reversed.reverse();
+            super::cropped::reads(&row, &reversed, number, &hints).collect()
+        } else {
+            reader
+                .decode_row(number, &row, &hints)
+                .into_iter()
+                .collect()
+        };
+        for read in reads.iter().filter_map(observe) {
+            if read.raw == beside.raw {
+                return SecondLines::Same;
+            }
+            said = SecondLines::Another;
         }
     }
     said
@@ -572,6 +577,7 @@ fn observe(result: &rxing::RXingResult) -> Option<RawDetection> {
         footprint: Footprint::unavailable(),
         line: None,
         inverted: inverted(result),
+        cropped: super::cropped::is_cropped(result),
         second_lines: None,
         locate: None,
         needs_confirmation: false,

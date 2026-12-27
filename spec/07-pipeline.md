@@ -679,7 +679,7 @@ protects reads it agrees with.
    Blurred, compressed and noisy captures were not measured with these
    renders; the pages measured below hold them.
 
-   Four more things belong to the rule.
+   Five more things belong to the rule.
 
    **Small bars.** Under three pixels a module, a row often reads by the
    luck of where its pixels fall, and no row beside it does. When none of
@@ -737,6 +737,42 @@ protects reads it agrees with.
    variation unexplained: eight digits found in the middle of a longer
    symbol, or in the bars of a DataBar, which give the same ones on every
    row and at every size. The other number is not published.
+
+   **A symbol cropped to its bars.** The readers of an EAN-13, a UPC-A, an
+   EAN-8 and a UPC-E ask for light before the first bar and past the last,
+   which a picture cropped to the bars does not hold. A row of the whole
+   picture, or of its quarter turn, that gives no read the rule keeps is
+   read once more with light added, where the edge of the picture cuts the
+   quiet zone of one whole symbol and nowhere else. From an edge with less
+   than six modules of light before the first bar to the first light six
+   modules wide, or to the other edge, the row holds as many bars and
+   spaces as the symbol does: 59 for an EAN-13 or a UPC-A, 43 for an
+   EAN-8, 33 for a UPC-E. Six is a module less than the narrowest quiet
+   zone of the family, for bars printed wide, and two more than its widest
+   space. With one bar fewer or one more nothing is added: a reader given
+   light around what is left of a symbol the picture cuts looks for the
+   guards further along the row, past the bars it has no use for, and what
+   is left of a UPC-A can be eight digits with a right check digit. Two
+   symbols cut at the right place still have the very bars of another, and
+   those are not read:
+   - an EAN-8 and a UPC-E need a quiet zone of their own, six modules of
+     light, at one end at least. The bars of both are found inside a longer
+     symbol that the picture cuts at both ends; an EAN-13 and a UPC-A, the
+     longest of the family, read with an edge at each end;
+   - a UPC-E of number system 1 is not read without both quiet zones: up to
+     the first bar past its middle guard, an EAN-13 has the bars of one.
+
+   Such a read is held to the rule as the others are, with three
+   differences. Its second lines are given the same light, and only a line
+   read that way agrees with it. They are the two bands: a row that runs
+   off the ends of the bars has light past its last bar that is no quiet
+   zone, and so has a line turned beside it, while a row parallel to the
+   first and three modules from it leaves them six modules or more further
+   along, past a space of four at most. And it is refused when its own
+   modules leave more than 10 % of its row's variation unexplained, for
+   the four symbologies. Known losses: an EAN-8 or a UPC-E cropped at both
+   ends, and a cropped symbol in a picture that also holds a code of
+   another kind, whose regions are parts of the picture.
 
    **What it was measured on.** Synthetic pages in random settings (one or
    two linear symbols of the symbologies above but Telepen, 1.25 to 6 px

@@ -71,6 +71,25 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   pod as before, and the minimum stays Flutter 3.35.3. The download from pub.dev grows
   from 2.6 MB to about 8 MB.
 
+- **An EAN or UPC barcode cropped to its bars reads.** The readers ask for
+  light before the first bar and past the last, and a picture cut out around
+  the bars holds none. The scanner now adds that light itself, in the three
+  profiles. There is no option to set. For a caller:
+  - an EAN-13 and a UPC-A read with an edge of the picture at both ends, an
+    EAN-8 and a UPC-E with an edge at one end and their light margin at the
+    other. Of 319 barcodes on photographs, cut out at the bars by a program,
+    none read before and 198 read now. Cut at the left side alone, 228 read,
+    where 12 did;
+  - a barcode that the picture cuts, even by one bar, is not read in its
+    place, and does not become the number of another product: the light is
+    added only around as many bars as a whole barcode has;
+  - an EAN-8 or a UPC-E cut at both ends is not read, since a longer barcode
+    cut at both ends can have the same bars. Nor is a UPC-E of number system
+    1 without both margins, for the left half of an EAN-13 has its bars;
+  - a cropped barcode is looked for in the picture as a whole. In a picture
+    that also holds a code of another kind, it needs its margins as before.
+    A printed barcode still needs them too: other readers ask for them.
+
 ### Changed
 
 - **A report names the scanner's own reader of QR Codes `qr_grid`, no longer

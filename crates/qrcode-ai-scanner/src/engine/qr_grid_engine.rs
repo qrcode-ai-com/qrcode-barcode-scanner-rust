@@ -469,6 +469,7 @@ fn detection(grid: &qr_grids::Grid, reading: Reading, parsed: Parsed, margin: i3
         footprint: grid_footprint(bounds, grid.modules.size(), UNIT_PIXEL),
         line: None,
         inverted: false,
+        cropped: false,
         second_lines: None,
         locate: None,
         needs_confirmation: false,

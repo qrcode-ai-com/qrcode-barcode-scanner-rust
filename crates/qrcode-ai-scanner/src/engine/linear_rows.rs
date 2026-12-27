@@ -21,6 +21,10 @@
 //!    points from the row's first light pixel, and past the stop character
 //!    on the right: no point of the image. The row that read them is here,
 //!    so their two outer edges are measured on it ([`measured`]).
+//! 3. **A retail symbol cropped to its bars reads.** Upstream asks for light
+//!    around it that the picture does not hold. A row that gives nothing as
+//!    it is, is read with light added where the edge of the picture cuts the
+//!    quiet zone of one whole symbol, and nowhere else ([`cropped`]).
 
 /*
  * Copyright 2008 ZXing authors
@@ -47,6 +51,7 @@ use rxing::common::{BitArray, Result};
 use rxing::oned::{MultiFormatOneDReader, OneDReader};
 use rxing::{BarcodeFormat, Binarizer, BinaryBitmap, DecodeHints, Exceptions, RXingResult, point};
 
+use super::cropped;
 use super::multi_reader::{LINEAR, with_points};
 
 /// The refused read of a pass over one image, its regions counted together,
@@ -76,14 +81,16 @@ pub(super) enum Word {
 /// The first read of `image` that `keep` keeps; the first it held, or else
 /// the first one made, when it keeps none (module doc). `left`: the refused
 /// reads the pass still makes before one ends its rows ([`MOST_REFUSED`]).
+/// `whole`: the edges of `image` are the picture's (module doc, change 3).
 pub(super) fn read<B: Binarizer>(
     image: &mut BinaryBitmap<B>,
     hints: &DecodeHints,
+    whole: bool,
     keep: &dyn Fn(&RXingResult) -> Word,
     left: &Cell<usize>,
 ) -> Result<RXingResult> {
     let mut refused = Refused { best: None, left };
-    if let Some(result) = rows(image, hints, &mut refused, &|result| result, keep) {
+    if let Some(result) = rows(image, (hints, whole), &mut refused, &|result| result, keep) {
         return Ok(result);
     }
     let turns = matches!(hints.TryHarder, Some(true)) && image.is_rotate_supported();
@@ -110,7 +117,7 @@ pub(super) fn read<B: Binarizer>(
             }
             result
         };
-        if let Some(result) = rows(&mut turned, hints, &mut refused, &back, keep) {
+        if let Some(result) = rows(&mut turned, (hints, whole), &mut refused, &back, keep) {
             return Ok(result);
         }
     }
@@ -148,7 +155,7 @@ impl Refused<'_> {
 /// refused go to `refused`, which may end the rows.
 fn rows<B: Binarizer>(
     image: &mut BinaryBitmap<B>,
-    hints: &DecodeHints,
+    (hints, whole): (&DecodeHints, bool),
     refused: &mut Refused<'_>,
     back: &dyn Fn(RXingResult) -> RXingResult,
     keep: &dyn Fn(&RXingResult) -> Word,
@@ -168,27 +175,26 @@ fn rows<B: Binarizer>(
         let Some(number) = number else {
             break;
         };
-        let Ok(mut row) = image.get_black_row(number) else {
+        let Ok(row) = image.get_black_row(number) else {
             continue;
         };
-        for reversed in [false, true] {
-            if reversed {
-                row.to_mut().reverse();
-            }
+        let mut reverse = row.clone().into_owned();
+        reverse.reverse();
+        let line = u32::try_from(number).unwrap_or(u32::MAX);
+        for (reversed, row) in [(false, &*row), (true, &reverse)] {
             let mut hidden = Vec::new();
             loop {
-                let line = u32::try_from(number).unwrap_or(u32::MAX);
                 let result = if hidden.is_empty() {
-                    reader.decode_row(line, &row, hints)
+                    reader.decode_row(line, row, hints)
                 } else if let Some(hints) = without(hints, &hidden) {
-                    MultiFormatOneDReader::new(&hints).decode_row(line, &row, &hints)
+                    MultiFormatOneDReader::new(&hints).decode_row(line, row, &hints)
                 } else {
                     break;
                 };
                 let Ok(result) = result else {
                     break;
                 };
-                let mut result = measured(result, &row);
+                let mut result = measured(result, row);
                 if reversed {
                     result.putMetadata(MetaKey::ORIENTATION, MetaValue::Orientation(180));
                     #[expect(
@@ -213,6 +219,20 @@ fn rows<B: Binarizer>(
                 if refused.end_the_rows() {
                     return None;
                 }
+            }
+        }
+        if !whole {
+            continue;
+        }
+        for result in cropped::reads(&row, &reverse, line, hints) {
+            let result = back(result);
+            let word = keep(&result);
+            if word == Word::Kept {
+                return Some(result);
+            }
+            refused.add(result, word);
+            if refused.end_the_rows() {
+                return None;
             }
         }
     }
@@ -319,6 +339,11 @@ mod tests {
     /// An image 100 rows tall, 3 px a module: [`FIRST`] on its middle row
     /// alone, [`SECOND`] on the rows 5 to 44.
     fn image() -> BinaryBitmap<HybridBinarizer<Luma8LuminanceSource>> {
+        image_after(40)
+    }
+
+    /// The same with `light` pixels before the bars, of the 80 beside them.
+    fn image_after(light: usize) -> BinaryBitmap<HybridBinarizer<Luma8LuminanceSource>> {
         let width = 67 * 3 + 80usize;
         let data = (0..100usize)
             .flat_map(|y| (0..width).map(move |x| (x, y)))
@@ -328,7 +353,7 @@ mod tests {
                     5..=44 => SECOND,
                     _ => "",
                 };
-                let module = x.checked_sub(40).map(|inside| inside / 3);
+                let module = x.checked_sub(light).map(|inside| inside / 3);
                 let bar = module.and_then(|i| modules.as_bytes().get(i)) == Some(&b'1');
                 if bar { 0u8 } else { 255 }
             })
@@ -355,7 +380,7 @@ mod tests {
                 _ => second,
             };
             let left = Cell::new(MOST_REFUSED);
-            let read = read(&mut image(), &hints(), &keep, &left).expect("two rows read");
+            let read = read(&mut image(), &hints(), true, &keep, &left).expect("two rows read");
             read.getText().to_owned()
         };
         // upstream's answer: the first row that reads
@@ -371,6 +396,27 @@ mod tests {
     }
 
     #[test]
+    fn a_refused_read_without_a_quiet_zone_gives_way_too() {
+        use Word::{Kept, Refused};
+        for (whole, [first, second], expected) in [
+            (true, [Kept, Kept], Some("96385074")),
+            (true, [Refused, Kept], Some("01234565")),
+            (true, [Refused, Refused], Some("96385074")),
+            // the edge of a part of the picture is no edge of the picture
+            (false, [Kept, Kept], None),
+        ] {
+            let keep = |result: &RXingResult| match result.getText() {
+                "96385074" => first,
+                _ => second,
+            };
+            let left = Cell::new(MOST_REFUSED);
+            let read = read(&mut image_after(0), &hints(), whole, &keep, &left).ok();
+            assert_eq!(read.as_ref().map(RXingResult::getText), expected);
+            assert!(read.iter().all(cropped::is_cropped));
+        }
+    }
+
+    #[test]
     fn the_reads_a_pass_refuses_end_its_rows_once_they_are_as_many_as_the_count() {
         let asked = Cell::new(0);
         let refuses = |_: &RXingResult| {
@@ -381,7 +427,7 @@ mod tests {
         for (asks, before) in [(5, 5), (1, 0), (1, 0)] {
             assert_eq!(left.get(), before);
             asked.set(0);
-            let read = read(&mut image(), &hints(), &refuses, &left).expect("a read");
+            let read = read(&mut image(), &hints(), true, &refuses, &left).expect("a read");
             // the first one made, as upstream's rows end at it
             assert_eq!(read.getText(), "96385074");
             assert_eq!(asked.get(), asks);
@@ -392,7 +438,7 @@ mod tests {
             "96385074" => Word::Refused,
             _ => Word::Kept,
         };
-        let read = read(&mut image(), &hints(), &keep, &left).expect("a read");
+        let read = read(&mut image(), &hints(), true, &keep, &left).expect("a read");
         assert_eq!((read.getText(), left.get()), ("01234565", 1));
     }
 
@@ -428,7 +474,7 @@ mod tests {
             ..DecodeHints::default()
         };
         let left = Cell::new(MOST_REFUSED);
-        let result = read(image, &hints, &|_| Word::Kept, &left).expect("a symbol");
+        let result = read(image, &hints, true, &|_| Word::Kept, &left).expect("a symbol");
         let along = result.getPoints().iter().map(|p| p.x).collect();
         (result.getText().to_owned(), along)
     }
