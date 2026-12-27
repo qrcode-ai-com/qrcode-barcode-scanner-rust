@@ -40,18 +40,6 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Changed
 
-- **The package pages lead further.** Four short films show the scanner at work on
-  the pages of the command line, Go, PHP, the agents, the Firefox add-on, VS Code
-  and Joomla, with captions in 40 languages. Each package page names the packages
-  for the other languages, and says where to report a problem.
-- **The license lines speak to the reader of a package.** They say what covers the
-  package and what covers the engine in it, without the paths of a checkout.
-- **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
-  the bundle and shows the skill. The plugin has its own version and its own
-  repository.
-
-### Changed
-
 - **A report names the scanner's own reader of QR Codes `qr_grid`, no longer
   `rqrr`. A program that looks for `"rqrr"` in `engines`, or for
   `EngineKind::Rqrr`, finds nothing any more: it has to look for `"qr_grid"`,
@@ -100,6 +88,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   more**, whatever is left of the picture. It is asked before each region
   and before each of its readers. What was read until then is kept, and
   `trace.budget_exhausted` says that the scan was cut.
+- **The package pages lead further.** Four short films show the scanner at work on
+  the pages of the command line, Go, PHP, the agents, the Firefox add-on, VS Code
+  and Joomla, with captions in 40 languages. Each package page names the packages
+  for the other languages, and says where to report a problem.
+- **The license lines speak to the reader of a package.** They say what covers the
+  package and what covers the engine in it, without the paths of a checkout.
+- **The agent plugin 0.3.11 installs in DeepSeek Harness.** `dsh plugin add` finds
+  the bundle and shows the skill. The plugin has its own version and its own
+  repository.
 
 ### Fixed
 
