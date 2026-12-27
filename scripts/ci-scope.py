@@ -5,7 +5,7 @@ ci.yml builds and tests the Rust workspace, the native Node package and the
 WASM package on three systems. A pull request that only changes an
 integration, an example, the documentation, a prepared submission, the MCP
 bundle (built by mcpb.yml from the published server), the publisher site
-(staged by publisher-site.yml), the README counts, README list and release
+(staged by publisher-site.yml), the README counts, README list, README films and release
 pins that come with a new integration, or a workflow other than ci.yml and the
 reusable workflows it calls, does not change any of that: those trees consume
 the published artifacts and have their own workflows. For such a pull request
@@ -52,10 +52,13 @@ OUTSIDE_ENGINE = (
     'scripts/build-publisher-pictures.py',
     'scripts/check-public-samples.py',
     'scripts/check-site-links.py',
+    'distribution/readme-films.json',
     'distribution/releases/pins.toml',
+    'scripts/add-film.py',
     'scripts/build-readme-actions.py',
     'scripts/build-readme-licensing.py',
     'scripts/maintained-readmes.txt',
+    'scripts/readme_films.py',
     'scripts/readme_prose.py',
     'scripts/site-pages.json',
     'scripts/stage-publisher-site.py',
@@ -169,6 +172,9 @@ def self_test():
                                     'scripts/test-readme-actions.py', 'scripts/readme_prose.py',
                                     'distribution/releases/pins.toml',
                                     'scripts/maintained-readmes.txt'], False),
+        ('a new film on the READMEs and the site', ['distribution/readme-films.json', 'scripts/add-film.py',
+                                                     'scripts/readme_films.py', 'docs/assets/films/n8n.jpg',
+                                                     'distribution/publisher/films/n8n.json'], False),
         ('another script', ['integrations/x/a.js', 'scripts/package-inspect.py'], True),
         ('another distribution file', ['distribution/releases/other.toml'], True),
         ('the pins self-test script', ['scripts/release-fanout.py'], True),
