@@ -16,7 +16,8 @@ services:
       # One scan at a time on 512 MB. Settings may lower the service's limits, never raise them.
       - key: QRSCAN_HTTP_MAX_CONCURRENT
         value: "1"
-      # Half a CPU runs every stage about twice as slowly, and the CPU is shared: four times the
-      # engine's budgets (fast 3.2 s, frame 320 ms, full 16 s).
+      # Half a CPU runs every stage about twice as slowly, and the CPU is shared: six times the
+      # engine's budgets (fast 4.8 s, frame 480 ms, full 24 s). At four times, a slow machine used
+      # up the 320 ms of a frame scan before it reached the picture's full size.
       - key: QRSCAN_HTTP_BUDGET_SCALE
-        value: "4"
+        value: "6"
