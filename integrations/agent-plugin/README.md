@@ -462,7 +462,7 @@ To add the server without the plugin, open this link in a browser with goose
 Desktop installed:
 
 ```text
-goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.3&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=QR%20code%20scanner%20and%20barcode%20scanner%20for%20images%20on%20your%20computer
+goose://extension?cmd=npx&arg=--yes&arg=--ignore-scripts&arg=%40qrcode-ai-com%2Fqrcode-barcode-scanner-mcp%400.4.4&id=qrscan&name=QR%20Code%20%26%20Barcode%20Scanner&description=QR%20code%20scanner%20and%20barcode%20scanner%20for%20images%20on%20your%20computer
 ```
 
 For one session, use
@@ -832,7 +832,7 @@ The commands above take the current release. To stay on one, add its tag from th
 | Claude Code, GitHub Copilot CLI, Factory | `…/qrcode-barcode-scanner-plugin#v0.3.12` in the marketplace command, in quotes |
 | Codex | `--ref v0.3.12` after the marketplace name |
 | Gemini CLI | `--ref v0.3.12` after the address |
-| Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.3` |
+| Pi | `pi install npm:@qrcode-ai-com/pi-qrcode-barcode-scanner@0.1.4` |
 | OpenCode 2, DeepSeek Harness | `…/qrcode-barcode-scanner-plugin#v0.3.12` |
 | A Git clone | `git clone --branch v0.3.12 …` |
 
