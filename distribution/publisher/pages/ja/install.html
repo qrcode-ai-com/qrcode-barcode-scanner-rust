@@ -11,7 +11,7 @@
 <li><a href="https://aur.archlinux.org/packages/qrcode-barcode-scanner-bin">Arch Linux（AUR）</a><code>yay -S qrcode-barcode-scanner-bin</code></li>
 <li><a href="https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner">Ubuntu 24.04, 26.04 (PPA)</a><code>sudo add-apt-repository ppa:qrcode-ai-com/qrcode-barcode-scanner</code><br><code>sudo apt install qrcode-barcode-scanner</code></li>
 <li><a href="https://snapcraft.io/qrcode-barcode-scanner">Snap Store (Ubuntu, Linux)</a><code>sudo snap install qrcode-barcode-scanner</code><br><code>sudo snap alias qrcode-barcode-scanner.qrscan qrscan</code></li>
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.15.0">Debian・Ubuntu用パッケージ</a><code>sudo apt install ./qrcode-barcode-scanner_0.15.0-1_amd64.deb</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.16.0">Debian・Ubuntu用パッケージ</a><code>sudo apt install ./qrcode-barcode-scanner_0.16.0-1_amd64.deb</code></li>
 <li><a href="https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/">Fedora（COPR）</a><code>sudo dnf copr enable thibautmelen/qrcode-barcode-scanner</code><br><code>sudo dnf install qrcode-barcode-scanner</code></li>
 <li><a href="https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner">openSUSE Tumbleweed</a><code>sudo zypper addrepo https://download.opensuse.org/repositories/home:/qrcode-ai-com/openSUSE_Tumbleweed/home:qrcode-ai-com.repo</code><br><code>sudo zypper install qrcode-barcode-scanner</code></li>
 <li><a href="https://appimage.github.io/qrcode-barcode-scanner/">AppImage（最近のLinux全般）</a>ダウンロードしたファイルに<code>chmod +x</code>を付けて実行します</li>
@@ -38,9 +38,9 @@ code128	STOCK-4827</span></code></pre>
 <h2 id="containers">コンテナイメージ</h2>
 <p>LinuxのAMD64とARM64で、インストールせずに<code>qrscan</code>を実行できます。3つのレジストリのイメージは同じものです。サーバーから使いやすいものを選んでください。リンク先は英語です。</p>
 <ul class="packages">
-<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0</code></li>
-<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.15.0</code></li>
-<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.15.0</code></li>
+<li><a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner">GitHub Container Registry</a><code>docker pull ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0</code></li>
+<li><a href="https://gallery.ecr.aws/w6p7l2o2/qrcode-barcode-scanner">Amazon ECR Public</a><code>docker pull public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:0.16.0</code></li>
+<li><a href="https://gitlab.com/qrcode-ai-com/qrcode-barcode-scanner/container_registry">GitLab Container Registry</a><code>docker pull registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:0.16.0</code></li>
 </ul>
 <p>HTTPで画像を受け取るサービスを動かす場合は、<a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner-http" hreflang="en">HTTPイメージ</a>（英語）を使います。フォルダーのマウント方法とレポートの読み方は、日本語の<a href="https://qrcode-ai.com/ja-JP/qr%E3%82%B3%E3%83%BC%E3%83%89%E8%AA%AD%E3%81%BF%E5%8F%96%E3%82%8A/docker">Dockerガイド</a>で説明しています。</p>
 
@@ -54,13 +54,13 @@ code128	STOCK-4827</span></code></pre>
 <li><a href="https://crates.io/crates/qrcode-barcode-scanner">Rust</a><code>cargo add qrcode-barcode-scanner</code></li>
 <li><a href="https://pub.dev/packages/qr_barcode_scanner">Flutter</a><code>flutter pub add qr_barcode_scanner</code></li>
 <li><a href="https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift">Swift（iOS、macOS）</a><code>https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift</code></li>
-<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin（Android、JitPack）</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0</code></li>
+<li><a href="https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner">Kotlin（Android、JitPack）</a><code>com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0</code></li>
 <li><a href="https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner">C#と.NET</a><code>dotnet add package QRCodeAI.QRCodeBarcodeScanner</code></li>
 <li><a href="https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go">Go</a><code>go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest</code></li>
 <li><a href="https://packagist.org/packages/qrcode-ai-com/qrcode-barcode-scanner">PHP</a><code>composer require qrcode-ai-com/qrcode-barcode-scanner</code></li>
 <li><a href="https://rubygems.org/gems/qrcode-barcode-scanner">Ruby</a><code>gem install qrcode-barcode-scanner</code></li>
 </ul>
-<p>GoとPHPのパッケージは<code>qrscan</code>コマンドを呼び出すので、先にインストールしてください。ウェブページでは、<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>や<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.15.0" hreflang="en">UNPKG</a>（いずれも英語）から、ビルドなしで読み込めます。</p>
+<p>GoとPHPのパッケージは<code>qrscan</code>コマンドを呼び出すので、先にインストールしてください。ウェブページでは、<a href="https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm" hreflang="en">jsDelivr</a>や<a href="https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.16.0" hreflang="en">UNPKG</a>（いずれも英語）から、ビルドなしで読み込めます。</p>
 
 <h2 id="agents">AIエージェント</h2>
 <p>MCPサーバーまたはスキルを追加すると、アシスタントがパソコンの画像からコードを読み取れるようになります。リンク先は英語です。</p>

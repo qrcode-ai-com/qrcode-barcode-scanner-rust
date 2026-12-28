@@ -10,6 +10,8 @@ same day from the tag `jupyterlab-v0.1.4`. Version 0.1.5, on the same engine, is
 there since 23 December 2026, from the tag `jupyterlab-v0.1.5`. Version 0.1.6, bundling the engine
 0.14.2, is there since 25 December 2026, from the tag `jupyterlab-v0.1.6`.
 Version 0.1.7, bundling the engine 0.15.0, is there since 26 December 2026, from the tag `jupyterlab-v0.1.7`.
+Version 0.1.8, on the same engine, is there since 27 December 2026, from the tag `jupyterlab-v0.1.8`.
+Version 0.1.9, bundling the engine 0.16.0, is there since 28 December 2026, from the tag `jupyterlab-v0.1.9`.
 [CHANGELOG.md](CHANGELOG.md) says what each version changed.
 
 Since JupyterLab 4, the Extension Manager installs with pip from PyPI; the `install.json` of the
@@ -123,6 +125,20 @@ For 0.1.7, on the engine 0.15.0:
 ```text
 c55ea3d2326bc37b64f853cb7ca13b836eaeea3861114134f3cd312bea75dab9  jupyterlab_qrcode_barcode_scanner-0.1.7-py3-none-any.whl
 1ab1be6b2828bb5ae418b4afb69e430a35494b8a5cd94efe8da38105ea95030c  jupyterlab_qrcode_barcode_scanner-0.1.7.tar.gz
+```
+
+For 0.1.8, on the same engine:
+
+```text
+8b5fc673fb54d44392cbcbf668468c337b3be79f791b4830e95a7d1a8449d71d  jupyterlab_qrcode_barcode_scanner-0.1.8-py3-none-any.whl
+840244507d0a58041e5729700963a6bcd21be27420f3853e80855f1dd43f0ccc  jupyterlab_qrcode_barcode_scanner-0.1.8.tar.gz
+```
+
+For 0.1.9, on the engine 0.16.0:
+
+```text
+ec0737fe86eb94d74106370e20da7a40603f4f8fb9b121c7de31e2f1364363bd  jupyterlab_qrcode_barcode_scanner-0.1.9-py3-none-any.whl
+daf506239db1aaf39216dd76a7aa0285d44d46cfe43b80457a13b5397d3142eb  jupyterlab_qrcode_barcode_scanner-0.1.9.tar.gz
 ```
 
 ## What the listing reads

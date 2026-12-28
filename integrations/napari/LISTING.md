@@ -16,7 +16,8 @@ published from the tag `napari-v0.1.5`. Version 0.1.6, on the engine 0.14.1, fol
 the tag `napari-v0.1.6`. Version 0.1.7, on the same engine, has been on PyPI since 23 December 2026,
 published from the tag `napari-v0.1.7`. Version 0.1.8, on the engine 0.14.2, has been on PyPI
 since 25 December 2026, published from the tag `napari-v0.1.8`. Version 0.1.9, on the engine 0.15.0, has been on PyPI
-since 26 December 2026, published from the tag `napari-v0.1.9`; neither listing shows a version before PyPI serves it. [CHANGELOG.md](CHANGELOG.md) says what each
+since 26 December 2026, published from the tag `napari-v0.1.9`. Version 0.1.10, on the engine 0.16.0, has been on PyPI
+since 28 December 2026, published from the tag `napari-v0.1.10`; neither listing shows a version before PyPI serves it. [CHANGELOG.md](CHANGELOG.md) says what each
 version changed.
 
 The napari hub lists a plugin that has a release on PyPI with the `Framework :: napari` classifier,
@@ -119,6 +120,13 @@ For 0.1.9, PyPI serves the files of the run of the tag `napari-v0.1.9`:
 ```text
 94e97f9eff0531a98ca997be21c76725a8c831b24314df21d64a5d72f607f971  napari_qrcode_barcode_scanner-0.1.9-py3-none-any.whl
 214938c93200efbd71ae6f098895235cf2c228113c3004d6e8997051fe20524d  napari_qrcode_barcode_scanner-0.1.9.tar.gz
+```
+
+For 0.1.10, PyPI serves the files of the run of the tag `napari-v0.1.10`:
+
+```text
+b920ba24707ffee3a1e8874d2d0ae8a937c04c53eea95e969dc3cc8a5bee01d6  napari_qrcode_barcode_scanner-0.1.10-py3-none-any.whl
+fe4391671762d26e900ac0b3a8bd2c74c95994d18fdcf72d65f9d596bc674dac  napari_qrcode_barcode_scanner-0.1.10.tar.gz
 ```
 
 The run of each tag prints the two digests of its version the same way.

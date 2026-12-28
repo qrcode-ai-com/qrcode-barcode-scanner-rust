@@ -6,7 +6,7 @@ The module is public in the [Joomla Extensions Directory](https://extensions.joo
 
 Joomla sites read [updates.xml](updates.xml) from the `main` branch. That file must never name a download that does not exist, so it keeps the published version while the next one is prepared. The build writes the update file of the next version in `updates-next.xml`, which no site reads.
 
-The values of this page are those of 0.1.10, the published version. The steps name `X.Y.Z`, the version to release.
+The values of this page are those of 0.1.11, the published version. The steps name `X.Y.Z`, the version to release.
 
 1. Wait for a green [integration-joomla](../../.github/workflows/integration-joomla.yml) run on the commit to release and download its package artifact. Its SHA-256 must be the one in `updates-next.xml`.
 2. Create the GitHub release `joomla-vX.Y.Z` on that commit, with that ZIP as its only file. Do not mark it as the latest release: that place belongs to the engine.
@@ -24,9 +24,9 @@ The values of this page are those of 0.1.10, the published version. The steps na
 
 | | Value |
 | --- | --- |
-| File | `pkg_qrcodebarcodescanner-0.1.10.zip`, 1,291,594 bytes |
-| SHA-256 | `a3bb3083420328e427dd16629a31695af5bbe2c9a04d159649faab02ee25220f` |
-| Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.15.0 (`MIT AND Apache-2.0 AND ISC`), module SHA-256 `6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d` |
+| File | `pkg_qrcodebarcodescanner-0.1.11.zip`, 1,313,143 bytes |
+| SHA-256 | `bfb4f4679bad0cc85c335fead3ec670b5468baa23db541da8cd2ecc898c28ad8` |
+| Engine | `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.16.0 (`MIT AND Apache-2.0 AND ISC`), module SHA-256 `f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7` |
 | Joomla | 5.4 with PHP 8.1 or later, and 6 with PHP 8.3 or later |
 
 The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
@@ -38,14 +38,14 @@ The ZIP is under the directory's 7 MB limit and PHP's default 2 MB upload limit.
 | Extension name | `QR Code & Barcode Scanner` |
 | Category | Mobile › QR Code |
 | Includes | Module (site), in a package |
-| Version | `0.1.10` |
+| Version | `0.1.11` |
 | Compatibility | Joomla 5 and Joomla 6 |
 | Type | Free download |
 | Licence | GPLv3 or later, as the package's manifests and PHP files say. The form offers only `GPLv2 or later`, `AGPL` and `LGPL`, so the public card shows `GPLv2 or later` |
 | Licence link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#licensing` |
 | Install link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/integrations/joomla/README.md#install` |
 | Developer and project link | `QR Code AI`, `https://qrcode-ai.com/en-US` |
-| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.10/pkg_qrcodebarcodescanner-0.1.10.zip` |
+| Download link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.11/pkg_qrcodebarcodescanner-0.1.11.zip` |
 | Free Direct Download link | the same address: Joomla's own **Install from Web** screen uses it |
 | Documentation link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla` |
 | Support link | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues` |
@@ -81,7 +81,7 @@ A text says what the published package does. When a version changes that, change
 >
 > **Try it with a known result**
 >
-> Save this [sample picture of a market stall](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.15.0/docs/assets/scenes/market.jpg), then choose it in the module. It holds five codes, so you should see five cards:
+> Save this [sample picture of a market stall](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.16.0/docs/assets/scenes/market.jpg), then choose it in the module. It holds five codes, so you should see five cards:
 >
 > - QR Code: https://qrcode-ai.com
 > - Data Matrix: CRATE-07

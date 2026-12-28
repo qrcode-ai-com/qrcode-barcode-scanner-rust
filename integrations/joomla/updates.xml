@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- The update server of the QR Code &amp; Barcode Scanner package for Joomla, written by
-     integrations/joomla/scripts/build.mjs. The download is the GitHub release joomla-v0.1.10. -->
+     integrations/joomla/scripts/build.mjs. The download is the GitHub release joomla-v0.1.11. -->
 <updates>
 	<update>
 		<name>QR Code &amp; Barcode Scanner</name>
@@ -8,12 +8,12 @@
 		<element>pkg_qrcodebarcodescanner</element>
 		<type>package</type>
 		<client>site</client>
-		<version>0.1.10</version>
-		<infourl title="QR Code &amp; Barcode Scanner 0.1.10">https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla</infourl>
+		<version>0.1.11</version>
+		<infourl title="QR Code &amp; Barcode Scanner 0.1.11">https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/joomla</infourl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.10/pkg_qrcodebarcodescanner-0.1.10.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/joomla-v0.1.11/pkg_qrcodebarcodescanner-0.1.11.zip</downloadurl>
 		</downloads>
-		<sha256>a3bb3083420328e427dd16629a31695af5bbe2c9a04d159649faab02ee25220f</sha256>
+		<sha256>bfb4f4679bad0cc85c335fead3ec670b5468baa23db541da8cd2ecc898c28ad8</sha256>
 		<maintainer>QR Code AI</maintainer>
 		<maintainerurl>https://qrcode-ai.com/en-US</maintainerurl>
 		<targetplatform name="joomla" version="(5\.[4-9]|6\.[0-9])" />

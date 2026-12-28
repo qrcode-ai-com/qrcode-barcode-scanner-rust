@@ -384,9 +384,9 @@ sudo snap alias qrcode-barcode-scanner.qrscan qrscan
 The second command gives the program its short name. The [snap guide](distribution/snap/README.md) shows a first
 scan and says which folders the snap can read.
 
-For Debian 12, or without adding an archive, download the [Debian package 0.15.0-1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.15.0)
+For Debian 12, or without adding an archive, download the [Debian package 0.16.0-1](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/linux-packages-v0.16.0)
 for amd64 or arm64. Check its SHA-256 and install the local file with
-`sudo apt install ./qrcode-barcode-scanner_0.15.0-1_amd64.deb` (use the arm64
+`sudo apt install ./qrcode-barcode-scanner_0.16.0-1_amd64.deb` (use the arm64
 file on ARM64).
 
 On Arch Linux, x86_64 or aarch64, install

@@ -10595,11 +10595,11 @@
   },
   "skill": {
     "name": "qrcode-barcode-scanner",
-    "version": "0.2.11",
-    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.3",
-    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.3/qrcode-barcode-scanner-skill-0.2.11.tar.gz",
-    "sha256": "a7883c5c3b6ce132d9afd3abda0ef11d7147ffcc43e67efd2852e3f22b27f1cd",
-    "revision": "e355a548c3c69d17f31fe8c0b27b6a8fa84c6d39",
+    "version": "0.2.12",
+    "release": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/agents-v0.4.4",
+    "archive": "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/agents-v0.4.4/qrcode-barcode-scanner-skill-0.2.12.tar.gz",
+    "sha256": "7c3c40a47dfd72692cd0e683792fda1a5db3a0326a57662de09395afe01e0775",
+    "revision": "fd965d1b4132f93dd6e626c38fdb2d40fef4856a",
     "path": "skills/qrcode-barcode-scanner"
   },
   "integrations": {
@@ -10746,8 +10746,8 @@
     "https://github.com/qrcode-ai-com/nix-packages": "The Nix flake of the scanner. HTTP 200, read on 23 December 2026",
     "https://github.com/termux-user-repository/tur/tree/master/tur/qrcode-barcode-scanner": "The recipe of the Termux package 0.14.1. HTTP 200, read on 23 December 2026",
     "https://repology.org/project/qrcode-barcode-scanner/versions": "The versions that Repology reads in the package repositories, read on 22 December 2026",
-    "https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm": "The browser package 0.15.0 on jsDelivr. HTTP 200, read on 26 December 2026",
-    "https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.15.0": "The browser package 0.15.0 on UNPKG. HTTP 200, read on 26 December 2026",
+    "https://www.jsdelivr.com/package/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm": "The browser package 0.16.0 on jsDelivr. HTTP 200, read on 28 December 2026",
+    "https://app.unpkg.com/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.16.0": "The browser package 0.16.0 on UNPKG. HTTP 200, read on 28 December 2026",
     "https://napari-hub.org/plugins/napari-qrcode-barcode-scanner.html": "The page of the napari plugin. HTTP 200, read on 23 December 2026",
     "https://stackblitz.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/demos-v0.16.0/examples/web-vite": "The web demo of the tag demos-v0.16.0",
     "https://dev.to/qrcode-ai-com/how-to-test-a-qr-code-and-a-code-128-barcode-in-one-image-with-python-4pgn": "The Python guide of QR Code AI on DEV. HTTP 200, read on 23 December 2026",
