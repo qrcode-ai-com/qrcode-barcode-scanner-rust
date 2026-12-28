@@ -541,7 +541,7 @@ def main():
         )
         assert full["versions"] == {
             "scanner": VERSION,
-            "pipeline": 6,
+            "pipeline": 7,
             "score_contract": 6,
         }
         text = "https://qrcode-ai.com/c/v5q"
