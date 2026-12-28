@@ -2807,6 +2807,7 @@ impl StageFormats {
 
     /// Such a look is planned with every reader only.
     #[cfg(not(feature = "engine-rxing"))]
+    #[expect(clippy::unused_self, reason = "called as with every reader")]
     fn looks_finer(&self, _: &ScanConfig, _: LumaImage, _: &LumaImage) -> Option<Finer> {
         None
     }

@@ -873,7 +873,7 @@ def self_test() -> int:
                 f"{core}/ladder.rs:1973:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
                 f"{core}/ladder.rs:1626:49: replace * with + in Run<'_>::rescue_stage",
                 f"{core}/ladder.rs:2118:49: replace * with + in Run<'_>::stage",
-                f"{core}/ladder.rs:3027:59: replace * with / in Run<'_>::finish",
+                f"{core}/ladder.rs:3028:59: replace * with / in Run<'_>::finish",
             ]
             kept = [n for n in excluded if versioned.matching(mutant_key({"name": n})) is None]
             dropped = [n for n in outside if versioned.matching(mutant_key({"name": n})) is not None]
