@@ -162,6 +162,20 @@ impl OneDReader for RSSExpandedReader {
         row: &rxing::common::BitArray,
         _hints: &DecodeHints,
     ) -> Result<rxing::RXingResult> {
+        // no pair lies in such a row, and nothing of it would be kept
+        if !super::linear_rows::can_be_read(row) {
+            return Err(Exceptions::NOT_FOUND);
+        }
+        self.read_pairs(rowNumber, row)
+    }
+}
+impl RSSExpandedReader {
+    /// What a row gives, alone or after the rows before it.
+    pub(super) fn read_pairs(
+        &mut self,
+        rowNumber: u32,
+        row: &BitArray,
+    ) -> Result<rxing::RXingResult> {
         // Rows can start with even pattern in case in prev rows there where odd number of patters.
         // So lets try twice
         self.pairs.clear();

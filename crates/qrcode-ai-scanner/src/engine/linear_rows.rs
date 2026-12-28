@@ -25,6 +25,9 @@
 //!    around it that the picture does not hold. A row that gives nothing as
 //!    it is, is read with light added where the edge of the picture cuts the
 //!    quiet zone of one whole symbol, and nowhere else ([`cropped`]).
+//! 4. **A row of too few bars is not read.** No reader reads one of fewer
+//!    than [`FEWEST_RUNS`] bars and spaces, or keeps anything of it for the
+//!    rows after it. Upstream walks its pixels once for every reader.
 
 /*
  * Copyright 2008 ZXing authors
@@ -66,6 +69,30 @@ use super::view::View;
 /// 83. The count ends a case nothing else would end, and is no promise of
 /// time.
 pub(super) const MOST_REFUSED: usize = 32;
+
+/// The bars and spaces of a row that a linear reader can take something from.
+///
+/// `DataBar` Expanded asks for the fewest: it keeps one pair of a stacked
+/// symbol for the rows after it, which is the four elements of a finder
+/// pattern that it looks for, the start of the element past them, and nine
+/// elements before them, of which it measures eight. A `DataBar` pair is a
+/// character more. The others read a whole symbol in one row, or nothing, and
+/// no symbol is as short.
+const FEWEST_RUNS: usize = 14;
+
+/// Whether `row` holds [`FEWEST_RUNS`] bars and spaces.
+pub(super) fn can_be_read(row: &BitArray) -> bool {
+    let size = row.get_size();
+    let mut at = 0;
+    (1..FEWEST_RUNS).all(|_| {
+        at = if at < size && row.get(at) {
+            row.getNextUnset(at)
+        } else {
+            row.getNextSet(at)
+        };
+        at < size
+    })
+}
 
 /// What the caller says of a read of a row (module doc, change 1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -167,6 +194,9 @@ fn rows<B: Binarizer>(
     let step = (height >> if try_harder { 8 } else { 5 }).max(1);
     let lines = if try_harder { height } else { 15 };
     let mut reader = MultiFormatOneDReader::new(hints);
+    // a `DataBar` the caller refused is read again out of the pairs its
+    // reader keeps, whatever the row holds: no row is left out after a read
+    let mut has_read = false;
     for x in 0..lines {
         let away = step * x.div_ceil(2);
         let number = if x % 2 == 0 {
@@ -180,6 +210,9 @@ fn rows<B: Binarizer>(
         let Ok(row) = image.get_black_row(number) else {
             continue;
         };
+        if !has_read && !can_be_read(&row) {
+            continue;
+        }
         let mut reverse = row.clone().into_owned();
         reverse.reverse();
         let line = u32::try_from(number).unwrap_or(u32::MAX);
@@ -196,6 +229,7 @@ fn rows<B: Binarizer>(
                 let Ok(result) = result else {
                     break;
                 };
+                has_read = true;
                 let mut result = measured(result, row);
                 if reversed {
                     result.putMetadata(MetaKey::ORIENTATION, MetaValue::Orientation(180));
@@ -525,5 +559,179 @@ mod tests {
         let mut inverted = symbol(row, 3, true);
         inverted.invert();
         assert_eq!(along(&mut inverted, F::TELEPEN), whole);
+    }
+
+    /// A row of the runs `widths`, the first one dark or light.
+    fn row_of(widths: &[usize], mut dark: bool) -> BitArray {
+        let mut row = BitArray::with_size(widths.iter().sum());
+        let mut at = 0;
+        for width in widths {
+            if dark {
+                (at..at + width).for_each(|x| row.set(x));
+            }
+            at += width;
+            dark = !dark;
+        }
+        row
+    }
+
+    #[test]
+    fn a_row_is_read_from_the_fewest_runs_a_reader_can_use() {
+        for first_dark in [false, true] {
+            for runs in 1..=FEWEST_RUNS + 2 {
+                for width in [1, 3, 32, 64] {
+                    let row = row_of(&vec![width; runs], first_dark);
+                    assert_eq!(can_be_read(&row), runs >= FEWEST_RUNS, "{runs} runs");
+                }
+            }
+        }
+    }
+
+    /// Every reader finds nothing in a row of fewer runs than
+    /// [`FEWEST_RUNS`] and panics on none, and the one that would keep the
+    /// shortest part of a symbol keeps nothing of it.
+    #[test]
+    fn no_reader_takes_anything_from_a_row_of_too_few_runs() {
+        use crate::engine::databar_expanded::RSSExpandedReader;
+        let every = DecodeHints {
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        // the widths the readers' patterns are made of, and wider ones for
+        // the quiet zones, drawn by a fixed generator
+        let mut state = 0x2545_F491_4F6C_DD1D_u64;
+        let mut draw = |below: usize| {
+            state ^= state << 13;
+            state ^= state >> 7;
+            state ^= state << 17;
+            usize::try_from(state >> 33).expect("31 bits") % below
+        };
+        let mut together = MultiFormatOneDReader::new(&every);
+        let mut expanded = RSSExpandedReader::new();
+        for line in 0..60_000 {
+            let runs = 1 + draw(FEWEST_RUNS - 1);
+            let module = 1 + draw(4);
+            let widths: Vec<usize> = (0..runs)
+                .map(|_| match draw(12) {
+                    0 => 1 + draw(40),
+                    _ => module * (1 + draw(9)),
+                })
+                .collect();
+            let mut row = row_of(&widths, draw(2) == 0);
+            assert!(!can_be_read(&row), "{widths:?}");
+            for _ in 0..2 {
+                assert!(
+                    together.decode_row(line, &row, &every).is_err(),
+                    "{widths:?}"
+                );
+                assert!(expanded.read_pairs(line, &row).is_err(), "{widths:?}");
+                row.reverse();
+            }
+            assert!(expanded.rows.is_empty(), "{widths:?}");
+        }
+    }
+
+    /// The runs of the middle row of a committed image, light first.
+    fn runs_of(name: &str) -> Vec<usize> {
+        let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/../../fixtures/symbology/");
+        let image = image::open(format!("{folder}{name}"))
+            .expect("a committed fixture")
+            .to_luma8();
+        let middle = image.height() / 2;
+        let (mut runs, mut dark) = (vec![0], false);
+        for x in 0..image.width() {
+            if (image.get_pixel(x, middle).0[0] < 128) != dark {
+                dark = !dark;
+                runs.push(0);
+            }
+            *runs.last_mut().expect("one run") += 1;
+        }
+        runs
+    }
+
+    /// The parts of real symbols, which random rows seldom look like: all of
+    /// one run too few give nothing, and one run more is a pair to keep.
+    #[test]
+    fn a_part_of_a_symbol_is_read_from_the_fewest_runs_on() {
+        use crate::engine::databar_expanded::RSSExpandedReader;
+        let every = DecodeHints {
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let mut parts = 0;
+        let mut kept = [0, 0];
+        for name in [
+            "codabar.png",
+            "code128.png",
+            "code39.png",
+            "code93-bwipp-checked.png",
+            "databar-expanded-bwipp-regression.png",
+            "databar-gtin.png",
+            "databar-limited-gtin.png",
+            "ean13-addon5-code128.png",
+            "ean13.png",
+            "ean8.png",
+            "itf14.png",
+            "telepen.png",
+        ] {
+            let runs = runs_of(name);
+            assert!(runs.len() > 2 * FEWEST_RUNS, "{name}: {} runs", runs.len());
+            for (more, kept) in kept.iter_mut().enumerate() {
+                let mut together = MultiFormatOneDReader::new(&every);
+                for (at, part) in runs.windows(FEWEST_RUNS - 1 + more).enumerate() {
+                    let mut row = row_of(part, at % 2 == 1);
+                    assert_eq!(can_be_read(&row), more == 1, "{name} from {at}");
+                    for _ in 0..2 {
+                        let mut expanded = RSSExpandedReader::new();
+                        assert!(expanded.read_pairs(0, &row).is_err(), "{name} from {at}");
+                        *kept += usize::from(!expanded.rows.is_empty());
+                        let read = together.decode_row(0, &row, &every);
+                        assert!(read.is_err(), "{name} from {at}");
+                        row.reverse();
+                    }
+                    parts += 1;
+                }
+            }
+        }
+        assert!(parts > 1_000, "{parts} parts");
+        assert_eq!(kept[0], 0, "a pair of too few runs");
+        assert!(kept[1] > 0, "the shortest pair has {FEWEST_RUNS} runs");
+    }
+
+    #[test]
+    fn a_databar_the_caller_refuses_comes_back_on_blank_rows() {
+        // six rows of the symbol in the middle of a blank image: its reader
+        // holds both pairs from the second one, and reads them again
+        // whatever the row, as many times as the pass refuses
+        let symbol = image::open(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/../../fixtures/symbology/databar-gtin.png"
+        ))
+        .expect("a committed fixture")
+        .to_luma8();
+        let (width, middle) = (symbol.width(), symbol.height() / 2);
+        let data: Vec<u8> = (0..200u32)
+            .flat_map(|y| (0..width).map(move |x| (x, y)))
+            .map(|(x, y)| match y {
+                97..=102 => symbol.get_pixel(x, middle).0[0],
+                _ => 255,
+            })
+            .collect();
+        let source = Luma8LuminanceSource::new(data, width, 200).expect("an image");
+        let mut image = BinaryBitmap::new(HybridBinarizer::new(source));
+        let asked = Cell::new(0);
+        let refuses = |result: &RXingResult| {
+            assert_eq!(result.getBarcodeFormat(), &F::RSS_14);
+            asked.set(asked.get() + 1);
+            Word::Refused
+        };
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            ..DecodeHints::default()
+        };
+        let left = Cell::new(MOST_REFUSED);
+        let read = read(&mut View::of(&mut image), &hints, true, &refuses, &left);
+        assert!(read.is_ok());
+        assert_eq!((asked.get(), left.get()), (MOST_REFUSED, 0));
     }
 }

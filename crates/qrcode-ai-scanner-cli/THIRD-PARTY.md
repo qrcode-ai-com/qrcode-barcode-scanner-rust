@@ -137,7 +137,7 @@ PERFORMANCE OF THIS SOFTWARE.
 `src/oned/one_d_reader.rs` and from the quarter turn that rxing's derive
 macro adds to it (`rxing-one-d-proc-derive`), as published in
 `qrcode-ai-rxing` 0.10.1. The readers of each row stay the dependency's.
-Three local modifications are documented at the top of the file:
+Four local modifications are documented at the top of the file:
 
 1. a read the caller refuses does not end the loop, up to a count of them:
    the same row is read again without that format, then the next rows are,
@@ -146,7 +146,9 @@ Three local modifications are documented at the top of the file:
    which upstream counts from the row's first light pixel;
 3. a row that gives nothing is read again with light added where the edge of
    the picture cuts the quiet zone of one whole EAN or UPC symbol
-   (`src/engine/cropped.rs`).
+   (`src/engine/cropped.rs`);
+4. a row of fewer than 14 bars and spaces, which gives no reader anything,
+   is not read. This one changes the time of a read and nothing else.
 
 Remove this local copy when an upstream release takes the caller's word on
 each row's read, measures those two symbologies and reads a retail symbol
