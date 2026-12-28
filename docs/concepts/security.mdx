@@ -17,7 +17,7 @@ and fuzzed.
 | dimension cap (`max_dimension`) | 10 000 px/side — *lower it server-side (4096)* |
 | pixel cap (`max_pixels`) | 64 MP — *lower it server-side (16 MP)* |
 | decoder allocation cap | 8 bytes × the pixels the file states, + 3 × the file + 1 MiB (decompression-bomb guard) |
-| engine input cap | 2 048 px longest side — one engine call is never unbounded |
+| engine input cap | 2 048 px longest side, but for parts of the image that hold 1,048,576 pixels between them at most (`full`, 4 096 px longest side) — one engine call is never unbounded |
 | scan wall clock, from the decoded image on (the caps above bound the decode) | profile budget / `budgetMs` |
 | detection cap | 16 per report |
 | engine panics | caught + isolated (`trace.engine_panics`) |

@@ -614,25 +614,33 @@ Normative properties:
    image, with the QR-family symbols already read painted over. Where the image
    is more than twice as large as the plane, the part is reduced to twice the
    plane's scale. The parts read hold 1,048,576 pixels between them at most, and
-   one that would take more than what is left is not read. That count bounds the
-   look whatever the image shows; it does not start past the deadline either, no
-   part is read after it, and it stops when the scan is cancelled. The `formats`
-   option holds for both kinds.
+   one that would take more than what is left is not read, so a large sheet of
+   small codes close together, which is one place, gains nothing. That count
+   bounds the look whatever the image shows; it does not start past the deadline
+   either, no part is read after it, and a scan cancelled while a part is read
+   gives no report. The `formats` option holds for both kinds.
 
    A read of a part is one of any attempt: the same refusals, the same
-   acceptance, its confirmation at three quarters of the size of the part, and
-   geometry in the pixels of the original image. The look adds codes, and copies
-   of a code already read; when what it reads would withhold a content that was
-   published, all of it is left out. The scan is scored after it only when its
-   first detection becomes another one. Its time and its reads count with the
-   direct stage in `trace.stages[]`, or with the first stage of a walk that had
-   none. A scan at an image no larger than the plane has no such look, and one
-   whose plane shows no such place pays for the question alone.
+   acceptance, and geometry in the pixels of the original image. The look has
+   four confirmation decodes of its own at most (§ Acceptance), each at three
+   quarters of the size of its part, which that count leaves out. A piece of an
+   ITF can be published from a part as from any other image (§ Acceptance,
+   rule 3). The look adds codes, copies of a code already read, the place of one
+   that had none, and readers of one; when what it reads would withhold a content
+   that was published, all of it is left out. The scan is scored after it only
+   when its first detection becomes another one. Its time and its reads count
+   with the direct stage in `trace.stages[]`, or with the first stage of a walk
+   that had none. A scan at an image no larger than the plane has no such look,
+   and one whose plane shows no such place pays for the question alone.
 
    What the plane does not show is not looked for: a Data Matrix, an Aztec or a
    MaxiCode symbol too fine for it, bars that no row and no column of the plane
    crosses from end to end, a QR Code whose finder patterns the plane blurs,
-   which happens more and more often under a pixel and a half a module.
+   which happens more and more often under a pixel and a half a module. The
+   rows look for finder patterns that are dark on light: beside a code that was
+   read, a light QR Code on a dark ground opens no part. A QR Code of version 14
+   or more, 73 modules a side and up, is wider than the part around each of its
+   finder patterns, and these parts do not meet: it is rarely read this way.
 
 ## Acceptance
 
