@@ -26,9 +26,9 @@
 # using the versioned encoding in rescue_stress.rs: raw bytes, exact charset,
 # ordered ECI declarations (including starts/duplicates and None versus []),
 # FNC1 and text. text_sha256/text_len separately identify its UTF-8 text.
-floor	uncapped	648
-floor	capped	653
-floor	dual	361
+floor	uncapped	1043
+floor	capped	1043
+floor	dual	563
 engine_panics	uncapped	0
 engine_panics	capped	0
 engine_panics	dual	0
