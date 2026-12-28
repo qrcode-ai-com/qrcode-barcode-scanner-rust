@@ -349,6 +349,7 @@ a {
 }
 
 a:focus-visible,
+button.action:focus-visible,
 summary:focus-visible,
 pre:focus-visible {
   outline: 2px solid var(--link);
@@ -458,6 +459,7 @@ footer p {
   --border: #86a92f;
   --action: #14432a;
   --on-action: #ffffff;
+  --card: #ffffff;
   background: #b9dc52;
   color: var(--text);
 }
@@ -494,6 +496,7 @@ footer p {
     --border: #3b7a52;
     --action: #d3ee78;
     --on-action: #10301f;
+    --card: #0b2715;
     background: #10381f;
   }
 
@@ -968,6 +971,100 @@ pre code {
   .guide-content {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.6rem;
+  }
+}
+
+/* The page of the Joomla module: the module on a card, as a template shows it, beside the sample picture. */
+.module-page h1 {
+  max-width: 50rem;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.08;
+}
+
+.module-page .lead {
+  max-width: 46rem;
+}
+
+.module-stage,
+.module-install {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  margin-top: 1.75rem;
+}
+
+.module-card {
+  padding: clamp(0.9rem, 2.2vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+}
+
+/* The module takes the colours and the corners of the main button of the page that shows it. A Joomla
+   template names that button with these two classes. */
+.btn-primary {
+  border-radius: 0.6rem;
+  background: var(--action);
+  color: var(--on-action);
+}
+
+button.action {
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button.action:focus-visible {
+  border-radius: 0.6rem;
+}
+
+.module-install p:first-child {
+  margin-top: 0;
+}
+
+.module-install img {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+/* The names stand in lines that a finger can hit, each in its own direction. */
+.module-languages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.module-languages a {
+  display: block;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 2rem;
+  background: var(--background);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.module-languages a:hover {
+  border-color: currentcolor;
+  text-decoration: underline;
+}
+
+.module-languages a[aria-current] {
+  border-color: var(--action);
+  background: var(--action);
+  color: var(--on-action);
+  font-weight: 650;
+}
+
+@media (max-width: 60rem) {
+  .module-stage,
+  .module-install {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

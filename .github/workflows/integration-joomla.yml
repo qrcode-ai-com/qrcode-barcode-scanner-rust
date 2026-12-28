@@ -4,7 +4,8 @@ name: integration-joomla
 # its own lockfile, built into the package zip with its update file, inspected, unit-tested,
 # installed from the zip on a new site of the official Joomla Docker image (Joomla 6.2 on PHP 8.4,
 # and Joomla 5.4 on PHP 8.3), published as a site module and used there in Playwright's Chromium as
-# a visitor, uninstalled, and judged by the repository's page and acceptance judges; then rebuilt
+# a visitor, compared with the block that scripts/joomla_demo.py writes for the demo page of the
+# publisher site, uninstalled, and judged by the repository's page and acceptance judges; then rebuilt
 # to the committed update file on Linux and macOS with Node.js 22 and 24. It uses the published
 # WASM package: nothing is built from this repository's Rust source, and nothing is uploaded to
 # the Joomla Extensions Directory or to a release.
@@ -17,6 +18,8 @@ on:
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
+      - scripts/joomla_demo.py
+      - scripts/satellite_stage.py
       - scripts/site-pages.json
   push:
     branches: [main]
@@ -26,6 +29,8 @@ on:
       - fixtures/symbology/mixed-code128-qr.png
       - scripts/destination-acceptance.py
       - scripts/check-demo-page.py
+      - scripts/joomla_demo.py
+      - scripts/satellite_stage.py
       - scripts/site-pages.json
 
 permissions:
