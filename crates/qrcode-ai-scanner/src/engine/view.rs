@@ -110,6 +110,7 @@ mod tests {
         }
         // made while the image shows its opposite, then shown as it is
         view.forget();
+        assert!(view.turned.is_none());
         assert!(view.inverted);
         view.turned();
         view.restore();

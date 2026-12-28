@@ -408,6 +408,50 @@ mod tests {
     }
 
     #[test]
+    fn a_hidden_format_is_asked_for_no_more() {
+        let asked = |formats: &[BarcodeFormat], hidden: &[BarcodeFormat]| {
+            let hints = DecodeHints {
+                PossibleFormats: Some(formats.iter().copied().collect()),
+                ..DecodeHints::default()
+            };
+            without(&hints, hidden).and_then(|hints| hints.PossibleFormats)
+        };
+        let some = [F::EAN_13, F::UPC_A, F::EAN_8, F::CODE_128];
+        assert_eq!(asked(&some, &[F::CODE_128]), asked(&some[..3], &[]));
+        // an EAN-13 hides the UPC-A it may be, and the other way round
+        assert_eq!(asked(&some, &[F::UPC_A]), asked(&some[2..], &[]));
+        assert_eq!(asked(&some[..2], &[F::EAN_13]), None);
+    }
+
+    #[test]
+    fn a_row_of_no_pixel_holds_nothing_to_read() {
+        assert!(!can_be_read(&BitArray::new()));
+    }
+
+    #[test]
+    fn an_image_is_turned_for_a_read_that_tries_harder_alone() {
+        let text = |harder: bool| {
+            let hints = DecodeHints {
+                TryHarder: harder.then_some(true),
+                ..hints()
+            };
+            let mut standing = image().rotate_counter_clockwise();
+            let left = Cell::new(MOST_REFUSED);
+            read(
+                &mut View::of(&mut standing),
+                &hints,
+                true,
+                &|_| Word::Kept,
+                &left,
+            )
+            .map(|read| read.getText().to_owned())
+            .ok()
+        };
+        assert_eq!(text(true).as_deref(), Some("96385074"));
+        assert_eq!(text(false), None);
+    }
+
+    #[test]
     fn a_refused_read_gives_way_to_the_next_row_that_is_kept() {
         use Word::{Held, Kept, Refused};
         let text = |[first, second]: [Word; 2]| {

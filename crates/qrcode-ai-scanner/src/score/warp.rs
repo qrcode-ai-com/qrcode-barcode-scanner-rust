@@ -264,6 +264,18 @@ mod tests {
     }
 
     #[test]
+    fn the_smallest_divisor_is_the_one_apply_divides_by() {
+        // The same map as the identity, written with a divisor of 2^-23, the
+        // smallest that `Homography::apply` divides by, then of half of it.
+        let img = checker(16);
+        let map = |scale: f32| Homography([scale, 0.0, 0.0, 0.0, scale, 0.0, 0.0, 0.0, scale]);
+        assert_eq!(1.0 / 8_388_608.0, f32::EPSILON);
+        assert_eq!(warp(&img, &map(8_388_608.0)).data(), img.data());
+        let out = warp(&img, &map(16_777_216.0));
+        assert!(out.data().iter().all(|&pixel| pixel == 255));
+    }
+
+    #[test]
     fn zero_angle_rotation_preserves_rectangular_pixels_exactly() {
         // Mixed parity dimensions exercise both integer and half-pixel centres;
         // distinct pixels expose translation even when the canvas size is right.

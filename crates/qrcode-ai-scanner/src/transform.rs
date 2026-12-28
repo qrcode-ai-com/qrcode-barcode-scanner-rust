@@ -485,7 +485,7 @@ pub(crate) fn max_filter(img: &LumaImage, k: u32) -> LumaImage {
 /// between two rows of pixels, that a processor makes on many at a time,
 /// where a queue of the pixels a window may still keep is asked one by one.
 fn extrema(img: &LumaImage, k: u32, none: u8, pick: impl Fn(u8, u8) -> u8 + Copy) -> LumaImage {
-    let radius = ((k.max(3) | 1) / 2) as usize; // odd window, radius ≥ 1
+    let radius = (k.max(3) / 2) as usize; // ≥ 1; an even window has that of the next odd one
     let (w, h) = (img.width() as usize, img.height() as usize);
     let (rx, ry) = (
         radius.min(w.saturating_sub(1)),
