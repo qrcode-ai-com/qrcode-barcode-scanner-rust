@@ -445,6 +445,11 @@ paths = ["README.md", "distribution/README.md", "docs/guides/choosing-a-surface.
 match = '^\| \[Wasmer registry\]|wasmer run --volume .* qrcode-ai-com/qrcode-barcode-scanner@'
 
 [[line]]
+held = "the Ubuntu archive, uploaded by the owner with their signing key after the release: moved once Launchpad serves it"
+paths = ["distribution/README.md"]
+match = '^\| \[Ubuntu PPA\]|^\| Ubuntu PPA \|'
+
+[[line]]
 held = "the Termux User Repository, whose maintainers merge each version"
 paths = ["distribution/README.md"]
 match = '\[merged: \S+ in TUR\]'
