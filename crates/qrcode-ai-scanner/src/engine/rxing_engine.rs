@@ -43,6 +43,7 @@ use super::locate::LocateHint;
 use super::multi_reader::Reach;
 use super::occurrence::{Footprint, Kind};
 use super::scan_line::SecondLines;
+use super::view::View;
 use crate::input::LumaImage;
 use crate::report::{EcLevel, EngineKind, Point, Symbology};
 use crate::rescue::{Margin, bitstream};
@@ -382,8 +383,13 @@ fn decode_until(
         ..Default::default()
     };
 
+    // one image for every pass, whose rows and quarter turn are made once
+    let Ok(mut image) = bitmap(luma) else {
+        return Vec::new();
+    };
+    let mut view = View::of(&mut image);
     let mut results = if general {
-        decode_all(luma, &mut hints, &stop, &keep, reach).unwrap_or_default()
+        decode_all(luma, &mut view, &mut hints, &stop, &keep, reach).unwrap_or_default()
     } else {
         Vec::new()
     };
@@ -403,22 +409,19 @@ fn decode_until(
         // The upstream reader can stop at an internal false finder. The
         // patched reader retains checksums, stacked rows and independent
         // confirmation; it only rejects incorrectly spaced finders.
-        if let Ok(expanded) = decode_expanded(luma, &stop, reach) {
+        if let Ok(expanded) = decode_expanded(luma, &mut view, &stop, reach) {
             results.extend(expanded);
         }
     }
     results.iter().filter_map(observe).collect()
 }
 
+type Bitmap<'l> = rxing::BinaryBitmap<rxing::common::HybridBinarizer<rxing::Luma8Source<'l>>>;
+
 /// The binarized attempt image every rxing pass reads: the helper's hybrid
-/// binarizer over the luma bytes.
-fn bitmap(
-    luma: &LumaImage,
-) -> rxing::common::Result<
-    rxing::BinaryBitmap<rxing::common::HybridBinarizer<rxing::Luma8LuminanceSource>>,
-> {
-    let source =
-        rxing::Luma8LuminanceSource::new(luma.data().to_vec(), luma.width(), luma.height())?;
+/// binarizer over the luma bytes, which it borrows.
+fn bitmap(luma: &LumaImage) -> rxing::common::Result<Bitmap<'_>> {
+    let source = rxing::Luma8Source::new_with_slice(luma.data(), luma.width(), luma.height())?;
     Ok(rxing::BinaryBitmap::new(
         rxing::common::HybridBinarizer::new(source),
     ))
@@ -429,35 +432,34 @@ fn bitmap(
 /// scanner's multiple reader runs it — the format dispatch in one fixed
 /// order, every point in the image's frame, physically distinct copies of
 /// one content kept (`multi_reader`).
-fn decode_all(
+fn decode_all<B: rxing::Binarizer>(
     luma: &LumaImage,
+    view: &mut View<'_, B>,
     hints: &mut rxing::DecodeHints,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
     keep: &dyn Fn(&rxing::RXingResult) -> Word,
     reach: &Reach<'_>,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
     hints.TryHarder = hints.TryHarder.or(Some(true));
-    let mut image = bitmap(luma)?;
     let mut reader = super::multi_reader::FormatReader::keeping(keep).within(reach);
-    let reads =
-        super::multi_reader::decode_multiple(&mut reader, &mut image, hints, luma, stop, reach);
+    let reads = super::multi_reader::decode_view(&mut reader, view, hints, luma, stop, reach);
     reach.count(reader.panics());
     reads
 }
 
-fn decode_expanded(
+fn decode_expanded<B: rxing::Binarizer>(
     luma: &LumaImage,
+    view: &mut View<'_, B>,
     stop: &dyn Fn(&rxing::RXingResult) -> bool,
     reach: &Reach<'_>,
 ) -> rxing::common::Result<Vec<rxing::RXingResult>> {
-    let mut image = bitmap(luma)?;
     // The patched reader reads only TryHarder; the ladder retries inverted images.
     let hints = rxing::DecodeHints {
         TryHarder: Some(true),
         ..Default::default()
     };
     let mut reader = super::databar_expanded::RSSExpandedReader::default();
-    super::multi_reader::decode_multiple(&mut reader, &mut image, &hints, luma, stop, reach)
+    super::multi_reader::decode_view(&mut reader, view, &hints, luma, stop, reach)
 }
 
 /// The pass of an rMQR-only filter (score cells, envelope probes): the
@@ -3182,6 +3184,7 @@ mod tests {
             let luma = fixture(&format!("symbology/{name}"));
             let ours = super::decode_all(
                 &luma,
+                &mut super::View::of(&mut super::bitmap(&luma).unwrap()),
                 &mut rxing::DecodeHints::default(),
                 &|_| false,
                 &|_| super::Word::Kept,
@@ -3565,6 +3568,7 @@ mod tests {
         };
         super::decode_all(
             luma,
+            &mut super::View::of(&mut super::bitmap(luma).unwrap()),
             &mut hints,
             &|_| false,
             &|_| super::Word::Kept,
@@ -3621,7 +3625,14 @@ mod tests {
                 PossibleFormats: Some(super::formats_for(Symbology::Ean8)),
                 ..Default::default()
             };
-            let read = super::decode_all(&page, &mut hints, &|_| false, &keep, &whole());
+            let read = super::decode_all(
+                &page,
+                &mut super::View::of(&mut super::bitmap(&page).unwrap()),
+                &mut hints,
+                &|_| false,
+                &keep,
+                &whole(),
+            );
             let read = read.unwrap_or_default();
             let read = reads(&read).into_iter().map(|(_, text)| text.to_owned());
             (read.collect::<Vec<_>>(), asked.get())
@@ -3665,7 +3676,15 @@ mod tests {
             [(RSS_EXPANDED, EXPANDED_TEXT)]
         );
         assert_eq!(
-            reads(&super::decode_expanded(&quarter, &|_| false, &whole()).unwrap()),
+            reads(
+                &super::decode_expanded(
+                    &quarter,
+                    &mut super::View::of(&mut super::bitmap(&quarter).unwrap()),
+                    &|_| false,
+                    &whole()
+                )
+                .unwrap()
+            ),
             [(RSS_EXPANDED, EXPANDED_TEXT)],
             "the patched pass reads the quarter-size symbol as well"
         );

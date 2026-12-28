@@ -188,16 +188,34 @@ impl Reader for RSSExpandedReader {
         image: &mut rxing::BinaryBitmap<B>,
         hints: &DecodeHints,
     ) -> Result<rxing::RXingResult> {
+        self.decode_view(&mut super::view::View::of(image), hints)
+    }
+
+    fn reset(&mut self) {
+        self.pairs.clear();
+        self.rows.clear();
+    }
+}
+
+impl RSSExpandedReader {
+    /// [`Reader::decode_with_hints`] over an image that other readers turn
+    /// as well: it is turned once for all of them.
+    pub(super) fn decode_view<B: Binarizer>(
+        &mut self,
+        view: &mut super::view::View<'_, B>,
+        hints: &DecodeHints,
+    ) -> Result<rxing::RXingResult> {
+        let image = view.image();
         if let Ok(res) = self._do_decode(image, hints) {
             Ok(res)
         } else {
             let tryHarder = hints.TryHarder.unwrap_or(false);
             if tryHarder && image.is_rotate_supported() {
-                let mut rotatedImage = image.rotate_counter_clockwise();
+                let rotatedImage = view.turned();
                 // the rows stored by the upright pass lie in another frame:
                 // never assembled with the rotated image's
                 self.reset();
-                let mut result = self._do_decode(&mut rotatedImage, hints)?;
+                let mut result = self._do_decode(rotatedImage, hints)?;
                 // Record that we found it rotated 90 degrees CCW / 270 degrees CW
                 let metadata = result.getRXingResultMetadata();
                 let mut orientation = 270;
@@ -234,13 +252,6 @@ impl Reader for RSSExpandedReader {
         }
     }
 
-    fn reset(&mut self) {
-        self.pairs.clear();
-        self.rows.clear();
-    }
-}
-
-impl RSSExpandedReader {
     pub fn new() -> Self {
         Self::default()
     }

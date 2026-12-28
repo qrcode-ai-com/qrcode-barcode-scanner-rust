@@ -103,6 +103,7 @@ use rxing::{
 };
 
 use super::linear_rows::{self, Word};
+use super::view::View;
 use super::{Ends, occurrence};
 use crate::input::LumaImage;
 use crate::report::Point;
@@ -272,6 +273,17 @@ pub(super) trait NodeReader: Reader {
     /// Read `format` again.
     fn readmit(&mut self, _format: BarcodeFormat) {}
 
+    /// [`Reader::decode_with_hints`], for a reader that also reads the node
+    /// turned, or the node after another reader of the pass: what one of them
+    /// made of the image serves the next.
+    fn read_node<B: Binarizer>(
+        &mut self,
+        view: &mut View<'_, B>,
+        hints: &DecodeHints,
+    ) -> Result<RXingResult> {
+        self.decode_with_hints(view.image(), hints)
+    }
+
     /// Whether this reader reads nothing, and does not panic, on a plane
     /// whose pixels all have one value, plain or inverted, whatever its size
     /// (change 7): the recursion then leaves such a node unread. `false`:
@@ -291,6 +303,14 @@ impl NodeReader for rxing::MultiFormatReader {
 
 /// `the_patched_databar_expanded_reader_reads_nothing_of_one_value`.
 impl NodeReader for super::databar_expanded::RSSExpandedReader {
+    fn read_node<B: Binarizer>(
+        &mut self,
+        view: &mut View<'_, B>,
+        hints: &DecodeHints,
+    ) -> Result<RXingResult> {
+        self.decode_view(view, hints)
+    }
+
     fn blind_to_one_value(&self) -> bool {
         true
     }
@@ -430,7 +450,7 @@ impl<'k> FormatReader<'k> {
     /// or else the first one made (change 10).
     fn read_linear<B: Binarizer>(
         &mut self,
-        image: &mut BinaryBitmap<B>,
+        view: &mut View<'_, B>,
         hints: &DecodeHints,
     ) -> Option<RXingResult> {
         let asked = |format: &BarcodeFormat| {
@@ -439,7 +459,7 @@ impl<'k> FormatReader<'k> {
                 .as_ref()
                 .is_none_or(|set| set.is_empty() || set.contains(format))
         };
-        let (width, height) = (image.get_width(), image.get_height());
+        let (width, height) = (view.image().get_width(), view.image().get_height());
         let (keep, offset, reach) = (self.keep, self.offset, self.reach);
         let whole = self.whole;
         let inverted = self.inverted;
@@ -458,7 +478,7 @@ impl<'k> FormatReader<'k> {
                 break_down(&|broken| formats.contains(&broken));
                 #[cfg(not(test))]
                 let _ = formats;
-                linear_rows::read(image, hints, whole, &keep, refusals)
+                linear_rows::read(view, hints, whole, &keep, refusals)
             })
         };
         if let Some(read) = read(&LINEAR, hints) {
@@ -494,7 +514,7 @@ impl<'k> FormatReader<'k> {
 
     fn decode_formats<B: Binarizer>(
         &mut self,
-        image: &mut BinaryBitmap<B>,
+        view: &mut View<'_, B>,
         hints: &DecodeHints,
     ) -> Result<RXingResult> {
         let allowed = |format: BarcodeFormat| {
@@ -518,11 +538,12 @@ impl<'k> FormatReader<'k> {
         if one_d
             && !try_harder
             && in_time()
-            && let Some(result) = self.read_linear(image, hints)
+            && let Some(result) = self.read_linear(view, hints)
         {
             return Ok(result);
         }
         let panics = &mut self.panics;
+        let image = view.image();
         if (qr || micro)
             && in_time()
             && let Some(result) = read_by((&mut self.qr_port, F::QR_CODE), panics, image, hints)
@@ -567,7 +588,7 @@ impl<'k> FormatReader<'k> {
         if one_d
             && try_harder
             && in_time()
-            && let Some(result) = self.read_linear(image, hints)
+            && let Some(result) = self.read_linear(view, hints)
         {
             return Ok(result);
         }
@@ -585,22 +606,7 @@ impl Reader for FormatReader<'_> {
         image: &mut BinaryBitmap<B>,
         hints: &DecodeHints,
     ) -> Result<RXingResult> {
-        if let Ok(result) = self.decode_formats(image, hints) {
-            return Ok(result);
-        }
-        if matches!(hints.AlsoInverted, Some(true)) {
-            // restored afterwards: the caller's bitmap is unchanged
-            image.invert();
-            self.inverted = true;
-            let inverted = self.decode_formats(image, hints);
-            self.inverted = false;
-            image.invert();
-            if let Ok(mut result) = inverted {
-                result.putMetadata(MetaKey::IS_INVERTED, MetaValue::IsInverted(true));
-                return Ok(result);
-            }
-        }
-        Err(Exceptions::NOT_FOUND)
+        self.read_node(&mut View::of(image), hints)
     }
 
     fn reset(&mut self) {
@@ -614,6 +620,29 @@ impl Reader for FormatReader<'_> {
 }
 
 impl NodeReader for FormatReader<'_> {
+    fn read_node<B: Binarizer>(
+        &mut self,
+        view: &mut View<'_, B>,
+        hints: &DecodeHints,
+    ) -> Result<RXingResult> {
+        if let Ok(result) = self.decode_formats(view, hints) {
+            return Ok(result);
+        }
+        if matches!(hints.AlsoInverted, Some(true)) {
+            // restored afterwards: the caller's bitmap is unchanged
+            view.invert();
+            self.inverted = true;
+            let inverted = self.decode_formats(view, hints);
+            self.inverted = false;
+            view.invert();
+            if let Ok(mut result) = inverted {
+                result.putMetadata(MetaKey::IS_INVERTED, MetaValue::IsInverted(true));
+                return Ok(result);
+            }
+        }
+        Err(Exceptions::NOT_FOUND)
+    }
+
     fn placed(&mut self, offset: (u32, u32), whole: bool) {
         self.offset = offset;
         self.whole = whole;
@@ -653,8 +682,22 @@ pub(super) fn decode_multiple<R: NodeReader, B: Binarizer>(
     stop: &dyn Fn(&RXingResult) -> bool,
     reach: &Reach<'_>,
 ) -> Result<Vec<RXingResult>> {
+    decode_view(reader, &mut View::of(image), hints, luma, stop, reach)
+}
+
+/// [`decode_multiple`] over a view the caller keeps for its next reader.
+pub(super) fn decode_view<R: NodeReader, B: Binarizer>(
+    reader: &mut R,
+    view: &mut View<'_, B>,
+    hints: &DecodeHints,
+    luma: &LumaImage,
+    stop: &dyn Fn(&RXingResult) -> bool,
+    reach: &Reach<'_>,
+) -> Result<Vec<RXingResult>> {
     let mut results = Vec::new();
-    let ended = recurse(reader, image, hints, &mut results, (0, 0), 0, stop, reach);
+    // a reader before this one that panicked can have left it inverted
+    view.restore();
+    let ended = recurse(reader, view, hints, &mut results, (0, 0), 0, stop, reach);
     if ended == ControlFlow::Break(End::Accepted) {
         // the accepted read is the last one made
         return Ok(results.pop().into_iter().collect());
@@ -799,7 +842,7 @@ fn scan_line(points: &[rxing::Point]) -> Option<[Point; 2]> {
 )]
 fn recurse<R: NodeReader, B: Binarizer>(
     reader: &mut R,
-    image: &mut BinaryBitmap<B>,
+    view: &mut View<'_, B>,
     hints: &DecodeHints,
     results: &mut Vec<RXingResult>,
     (x_offset, y_offset): (u32, u32),
@@ -807,11 +850,11 @@ fn recurse<R: NodeReader, B: Binarizer>(
     stop: &dyn Fn(&RXingResult) -> bool,
     reach: &Reach<'_>,
 ) -> ControlFlow<End> {
-    if depth > MAX_DEPTH || reader.blind_to_one_value() && one_value(image.get_source()) {
+    if depth > MAX_DEPTH || reader.blind_to_one_value() && one_value(view.image().get_source()) {
         return ControlFlow::Continue(());
     }
-    let width = image.get_width();
-    let height = image.get_height();
+    let width = view.image().get_width();
+    let height = view.image().get_height();
     let mut passed = Vec::new();
     reader.placed((x_offset, y_offset), depth == 0);
     let extent = loop {
@@ -820,7 +863,7 @@ fn recurse<R: NodeReader, B: Binarizer>(
         }
         reader.reset();
         // a reader that catches its own panics hands none here (change 9)
-        let made = reach.caught(|| reader.decode_with_hints(image, hints));
+        let made = reach.caught(|| reader.read_node(view, hints));
         let Some(Ok(result)) = made else {
             break Ok(None);
         };
@@ -880,11 +923,13 @@ fn recurse<R: NodeReader, B: Binarizer>(
             (0, below, width, height - below),
         ),
     ];
+    // each region makes images of its own: this one is not held meanwhile
+    view.forget();
     for (open, (left, top, width, height)) in regions {
         if open {
             recurse(
                 reader,
-                &mut image.crop(left, top, width, height),
+                &mut View::of(&mut view.image().crop(left, top, width, height)),
                 hints,
                 results,
                 (x_offset + left as u32, y_offset + top as u32),
@@ -1229,7 +1274,7 @@ mod tests {
         let hints = DecodeHints::default();
         let ended = recurse(
             reader,
-            &mut image,
+            &mut View::of(&mut image),
             &hints,
             &mut results,
             (0, 0),
@@ -1260,7 +1305,7 @@ mod tests {
         let reach = Reach::new(ends);
         let ended = recurse(
             &mut reader,
-            &mut blank(2_048, 2_048),
+            &mut View::of(&mut blank(2_048, 2_048)),
             &hints,
             &mut results,
             (0, 0),
@@ -1408,7 +1453,7 @@ mod tests {
         let mut results = Vec::new();
         let ended = recurse(
             &mut reader,
-            &mut blank(90, 300),
+            &mut View::of(&mut blank(90, 300)),
             &DecodeHints::default(),
             &mut results,
             (0, 0),
@@ -1461,7 +1506,7 @@ mod tests {
         });
         let ended = recurse(
             &mut reader,
-            &mut blank(2_048, 1_024),
+            &mut View::of(&mut blank(2_048, 1_024)),
             &DecodeHints::default(),
             &mut Vec::new(),
             (0, 0),
@@ -2458,6 +2503,8 @@ mod tests {
         inner: HybridBinarizer<Luma8LuminanceSource>,
         rows: Rc<Cell<usize>>,
         planes: Rc<Cell<usize>>,
+        /// The images made out of this one: its turns and its crops.
+        made: Rc<Cell<usize>>,
     }
 
     impl Binarizer for RowCounting {
@@ -2486,11 +2533,13 @@ mod tests {
         }
 
         fn create_binarizer(&self, source: Self::Source) -> Self {
+            self.made.set(self.made.get() + 1);
             let inner = self.inner.create_binarizer(source);
             Self {
                 inner,
                 rows: Rc::clone(&self.rows),
                 planes: Rc::clone(&self.planes),
+                made: Rc::clone(&self.made),
             }
         }
 
@@ -2516,20 +2565,49 @@ mod tests {
     fn binarized(
         read: impl FnOnce(&mut BinaryBitmap<RowCounting>) -> Result<RXingResult>,
     ) -> (usize, usize) {
-        let (rows, planes) = (Rc::new(Cell::new(0)), Rc::new(Cell::new(0)));
+        let [rows, planes, _] = asked(read);
+        (rows, planes)
+    }
+
+    /// [`binarized`], and the images the readers made out of the plane.
+    fn asked(
+        read: impl FnOnce(&mut BinaryBitmap<RowCounting>) -> Result<RXingResult>,
+    ) -> [usize; 3] {
+        let [rows, planes, made] = std::array::from_fn(|_| Rc::new(Cell::new(0)));
         let source = Luma8LuminanceSource::new(vec![255; 200 * 100], 200, 100).unwrap();
         let inner = HybridBinarizer::new(source);
         let mut image = BinaryBitmap::new(RowCounting {
             inner,
             rows: Rc::clone(&rows),
             planes: Rc::clone(&planes),
+            made: Rc::clone(&made),
         });
         let found = read(&mut image);
         assert!(
             matches!(found, Err(Exceptions::NotFoundException(_))),
             "{found:?}"
         );
-        (rows.get(), planes.get())
+        [rows.get(), planes.get(), made.get()]
+    }
+
+    #[test]
+    fn the_readers_of_a_pass_turn_their_image_once() {
+        // the linear readers on the plain view, then on the inverted one,
+        // then the `DataBar` Expanded pass: each reads the rows of the image
+        // and of its quarter turn
+        let hints = DecodeHints {
+            TryHarder: Some(true),
+            AlsoInverted: Some(true),
+            ..DecodeHints::default()
+        };
+        let [.., made] = asked(|image| {
+            let mut view = View::of(image);
+            let general = FormatReader::default().read_node(&mut view, &hints);
+            assert!(general.is_err());
+            super::super::databar_expanded::RSSExpandedReader::default()
+                .read_node(&mut view, &hints)
+        });
+        assert_eq!(made, 1);
     }
 
     /// The first read of the recursion over `image` by `reader`.

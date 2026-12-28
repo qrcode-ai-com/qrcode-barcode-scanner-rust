@@ -53,6 +53,7 @@ use rxing::{BarcodeFormat, Binarizer, BinaryBitmap, DecodeHints, Exceptions, RXi
 
 use super::cropped;
 use super::multi_reader::{LINEAR, with_points};
+use super::view::View;
 
 /// The refused read of a pass over one image, its regions counted together,
 /// that ends the rows it was made on, and so does every read after it, as
@@ -78,24 +79,25 @@ pub(super) enum Word {
     Refused,
 }
 
-/// The first read of `image` that `keep` keeps; the first it held, or else
+/// The first read of `view` that `keep` keeps; the first it held, or else
 /// the first one made, when it keeps none (module doc). `left`: the refused
 /// reads the pass still makes before one ends its rows ([`MOST_REFUSED`]).
-/// `whole`: the edges of `image` are the picture's (module doc, change 3).
+/// `whole`: the edges of `view` are the picture's (module doc, change 3).
 pub(super) fn read<B: Binarizer>(
-    image: &mut BinaryBitmap<B>,
+    view: &mut View<'_, B>,
     hints: &DecodeHints,
     whole: bool,
     keep: &dyn Fn(&RXingResult) -> Word,
     left: &Cell<usize>,
 ) -> Result<RXingResult> {
     let mut refused = Refused { best: None, left };
+    let image = view.image();
     if let Some(result) = rows(image, (hints, whole), &mut refused, &|result| result, keep) {
         return Ok(result);
     }
     let turns = matches!(hints.TryHarder, Some(true)) && image.is_rotate_supported();
     if turns && !refused.end_the_rows() {
-        let mut turned = image.rotate_counter_clockwise();
+        let turned = view.turned();
         #[expect(
             clippy::cast_precision_loss,
             reason = "a side of the engine-capped image"
@@ -117,7 +119,7 @@ pub(super) fn read<B: Binarizer>(
             }
             result
         };
-        if let Some(result) = rows(&mut turned, (hints, whole), &mut refused, &back, keep) {
+        if let Some(result) = rows(turned, (hints, whole), &mut refused, &back, keep) {
             return Ok(result);
         }
     }
@@ -154,7 +156,7 @@ impl Refused<'_> {
 /// outward. `back` brings a read of a row into the caller's frame. The reads
 /// refused go to `refused`, which may end the rows.
 fn rows<B: Binarizer>(
-    image: &mut BinaryBitmap<B>,
+    image: &BinaryBitmap<B>,
     (hints, whole): (&DecodeHints, bool),
     refused: &mut Refused<'_>,
     back: &dyn Fn(RXingResult) -> RXingResult,
@@ -380,7 +382,8 @@ mod tests {
                 _ => second,
             };
             let left = Cell::new(MOST_REFUSED);
-            let read = read(&mut image(), &hints(), true, &keep, &left).expect("two rows read");
+            let read = read(&mut View::of(&mut image()), &hints(), true, &keep, &left)
+                .expect("two rows read");
             read.getText().to_owned()
         };
         // upstream's answer: the first row that reads
@@ -410,7 +413,14 @@ mod tests {
                 _ => second,
             };
             let left = Cell::new(MOST_REFUSED);
-            let read = read(&mut image_after(0), &hints(), whole, &keep, &left).ok();
+            let read = read(
+                &mut View::of(&mut image_after(0)),
+                &hints(),
+                whole,
+                &keep,
+                &left,
+            )
+            .ok();
             assert_eq!(read.as_ref().map(RXingResult::getText), expected);
             assert!(read.iter().all(cropped::is_cropped));
         }
@@ -427,7 +437,8 @@ mod tests {
         for (asks, before) in [(5, 5), (1, 0), (1, 0)] {
             assert_eq!(left.get(), before);
             asked.set(0);
-            let read = read(&mut image(), &hints(), true, &refuses, &left).expect("a read");
+            let read =
+                read(&mut View::of(&mut image()), &hints(), true, &refuses, &left).expect("a read");
             // the first one made, as upstream's rows end at it
             assert_eq!(read.getText(), "96385074");
             assert_eq!(asked.get(), asks);
@@ -438,7 +449,7 @@ mod tests {
             "96385074" => Word::Refused,
             _ => Word::Kept,
         };
-        let read = read(&mut image(), &hints(), true, &keep, &left).expect("a read");
+        let read = read(&mut View::of(&mut image()), &hints(), true, &keep, &left).expect("a read");
         assert_eq!((read.getText(), left.get()), ("01234565", 1));
     }
 
@@ -474,7 +485,8 @@ mod tests {
             ..DecodeHints::default()
         };
         let left = Cell::new(MOST_REFUSED);
-        let result = read(image, &hints, true, &|_| Word::Kept, &left).expect("a symbol");
+        let result =
+            read(&mut View::of(image), &hints, true, &|_| Word::Kept, &left).expect("a symbol");
         let along = result.getPoints().iter().map(|p| p.x).collect();
         (result.getText().to_owned(), along)
     }

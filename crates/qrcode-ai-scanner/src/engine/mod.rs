@@ -36,6 +36,8 @@ pub(crate) mod reconcile;
 #[cfg(feature = "engine-rxing")]
 mod rxing_engine;
 pub(crate) mod scan_line;
+#[cfg(feature = "engine-rxing")]
+mod view;
 
 use std::panic::{AssertUnwindSafe, catch_unwind};
 use std::time::Duration;
