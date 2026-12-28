@@ -78,3 +78,6 @@ bindings/swift/build/
 # Repo-root build/ staging dir that mobile.yml + bindings/swift/release.sh write
 # into (xcframework + checksum.txt + swift headers/modulemap + lipo'd .a's).
 /build/
+
+# What the Kaggle notebook writes in its working folder
+/examples/kaggle/scan-reports/

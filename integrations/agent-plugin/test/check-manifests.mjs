@@ -274,7 +274,8 @@ await check('the Claude directory folder is the same listing, with instructions 
 
 // The folder Hermes's catalog reads: the same listing, and the skill without a server. Hermes starts a
 // server in the folder of the plugin and names no other folder to it, so scan_file could read no
-// picture there; the skill's helper reads any picture by its path.
+// picture there; the skill's helper reads any picture by its path. Its catalog takes a skill that names the
+// scanner it means and sends nobody to our pages, so its SKILL.md is the skill without its last section.
 await check('the Hermes folder is the same listing, with the skill only', async () => {
   const folder = 'hermes';
   const { homepage, ...listing } = await json(`${folder}/plugin.json`);
@@ -286,9 +287,14 @@ await check('the Hermes folder is the same listing, with the skill only', async 
   const skill = await list(`skills/${NAME}`);
   const files = await list(folder);
   expect(same(files, ['LICENSE', 'README.md', 'plugin.json', ...skill.map((file) => `skills/${NAME}/${file}`)].sort()), `${folder} holds ${files.join(', ')}`);
-  for (const file of skill) {
+  for (const file of skill.filter((path) => path !== 'SKILL.md')) {
     expect((await readFile(join(stage, 'skills', NAME, file))).equals(await readFile(join(stage, folder, 'skills', NAME, file))), `${folder}: ${file} differs`);
   }
+  const front = (text) => text.slice(0, text.indexOf('\n---\n', 4));
+  const own = await read(`${folder}/skills/${NAME}/SKILL.md`);
+  expect(same(front(own), front(await read(`skills/${NAME}/SKILL.md`))), `${folder}: the head of SKILL.md differs`);
+  expect(!/https?:|qrcode-ai\.com/.test(own), `${folder}: SKILL.md names a page`);
+  expect(own.includes('MCP server `@qrcode-ai-com/qrcode-barcode-scanner-mcp`') && !own.includes('a tool named `scan_file`'), `${folder}: SKILL.md does not name its server`);
   const readme = await read(`${folder}/README.md`);
   expect(!/<[a-z!]/i.test(readme), `${folder}/README.md holds HTML, which Hermes's marketplace drops`);
   const engine = /^ {2}engine: "\S+@([\d.]+)"$/m.exec(await read(`skills/${NAME}/SKILL.md`))?.[1];

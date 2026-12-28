@@ -16,7 +16,9 @@ empty DIR:
 
   - every file of `integrations/agent-plugin`, byte for byte, except its engine-side `test/`;
   - the skill `skills/qrcode-barcode-scanner`, byte for byte, at `skills/qrcode-barcode-scanner`
-    (read by every client) and inside the folders of Junie and Hermes, which carry their own copy;
+    (read by every client) and inside the folders of Junie and Hermes, which carry their own copy.
+    In the folder of Hermes, `SKILL.md` names the server whose `scan_file` it calls and sends nobody
+    to our pages: its catalog asks for both;
   - `assets/logo.svg`, the square mark of `docs/favicon.svg` with an explicit size and a
     transparent margin, which Antigravity and the OpenAI listing ask for;
   - the same logo and the LICENSE inside `claude-directory`, the small plugin that Anthropic's
@@ -45,6 +47,15 @@ SKILL_TARGETS = ("skills/qrcode-barcode-scanner", "junie/qrcode-barcode-scanner/
                  "hermes/skills/qrcode-barcode-scanner")
 CLAUDE_LISTING = "claude-directory"
 HERMES_LISTING = "hermes"
+HERMES_SKILL = f"{HERMES_LISTING}/{SKILL}/SKILL.md"
+# What the copy of Hermes says instead of the skill's own words. Hermes shows the tools of every server
+# to the model, and another server can hold a tool of the same name.
+HERMES_WORDS = (("**With a tool named `scan_file`**, call it with the path of the picture: `{ \"path\": \"label.png\" }`.",
+                 "**If the user added the MCP server `@qrcode-ai-com/qrcode-barcode-scanner-mcp`**, call its tool "
+                 "`scan_file` with the path of the picture: `{ \"path\": \"label.png\" }`. A tool of that name from another "
+                 "server is not this scanner: do not use it."),
+                ("**Without that tool**, run", "**Without that server**, run"))
+PAGES = "\n## Pages for the user\n"
 MARK = "docs/favicon.svg"
 SCHEMA = "qrscan-agent-plugin-stage/1"
 # The tests judge the staged tree from the engine; a client that installs the plugin never runs them.
@@ -98,6 +109,20 @@ def logo(mark):
     return (LOGO_OPEN + text[len(MARK_OPEN):]).encode()
 
 
+def hermes_skill(text):
+    """The skill as the catalog of Hermes takes it: this scanner by its name, and no page to send the user to."""
+    head, mark, pages = text.decode().partition(PAGES)
+    if not mark or "\n## " in pages:
+        raise Refused(f"{SKILL}/SKILL.md no longer ends with its section {PAGES.strip()!r}")
+    for ours, theirs in HERMES_WORDS:
+        if head.count(ours) != 1:
+            raise Refused(f"{SKILL}/SKILL.md no longer says {ours!r} once")
+        head = head.replace(ours, theirs)
+    if "](http" in head:
+        raise Refused(f"{SKILL}/SKILL.md links a page outside its last section")
+    return head.encode()
+
+
 def staged(revision, root=ROOT):
     """The whole tree of the plugin repository for REVISION, as {path: bytes}."""
     try:
@@ -111,6 +136,7 @@ def staged(revision, root=ROOT):
             if f"{target}/{path}" in files:
                 raise Refused(f"{BUNDLE}/{target}/{path} would hide the copied skill")
             files[f"{target}/{path}"] = data
+    files[HERMES_SKILL] = hermes_skill(files[HERMES_SKILL])
     if "assets/logo.svg" in files:
         raise Refused(f"{BUNDLE}/assets/logo.svg would hide the logo derived from {MARK}")
     files["assets/logo.svg"] = logo(git("show", f"{commit}:{MARK}", root=root))
@@ -198,7 +224,10 @@ def self_test():
                 for path in (ROOT / SKILL).rglob("*"):
                     if path.is_file():
                         copy = good / target / path.relative_to(ROOT / SKILL)
-                        if not copy.is_file() or copy.read_bytes() != git("show", f"{revision}:{SKILL}/{path.relative_to(ROOT / SKILL).as_posix()}"):
+                        source = git("show", f"{revision}:{SKILL}/{path.relative_to(ROOT / SKILL).as_posix()}")
+                        if copy == good / HERMES_SKILL:
+                            source = hermes_skill(source)
+                        if not copy.is_file() or copy.read_bytes() != source:
                             failures.append(f"{target}/{path.relative_to(ROOT / SKILL)} is not the skill's file")
             if not (good / "assets/logo.svg").read_text().startswith(LOGO_OPEN):
                 failures.append("the logo does not carry its size and margin")
@@ -243,12 +272,19 @@ def self_test():
                 failures.append(f"a repository's own .git directory was counted: {error}")
         refused("a revision that does not exist",
                 lambda: stage("0000000000000000000000000000000000000000", box / "none"), "is not a commit")
+        words = "\n".join(ours for ours, _ in HERMES_WORDS)
+        if hermes_skill(f"{words}\n{PAGES}[page](https://example.test)\n".encode()).decode().count("scan_file") != 1:
+            failures.append("the skill of Hermes does not name its server")
+        refused("a skill without its last section", lambda: hermes_skill(words.encode()), "no longer ends with")
+        refused("a skill whose words changed", lambda: hermes_skill(f"Scan it.\n{PAGES}".encode()), "no longer says")
+        refused("a skill that links a page earlier",
+                lambda: hermes_skill(f"{words} [page](https://example.test)\n{PAGES}".encode()), "links a page")
         refused("a mark that changed its opening tag", lambda: logo(b'<svg viewBox="0 0 64 64"></svg>'),
                 "cannot be derived")
     for failure in failures:
         print(f"SELF-TEST FAILED · {failure}", file=sys.stderr)
     print(f"self-test: {'FAILED' if failures else 'ok'} (the stage of HEAD, 6 refused trees, "
-          "1 refused revision, 1 refused mark)")
+          "1 refused revision, 3 refused skills, 1 refused mark)")
     return 1 if failures else 0
 
 

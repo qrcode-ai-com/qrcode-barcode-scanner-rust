@@ -480,7 +480,8 @@ hermes plugins enable qrcode-barcode-scanner
 ```
 
 This folder holds the skill alone: Hermes starts a server in the folder of the
-plugin, where your pictures are not. The skill reads any picture by its path.
+plugin, where your pictures are not. The skill reads any picture by its path. Its
+`SKILL.md` names this scanner and sends nobody to our pages.
 
 Step by step:
 [QR codes in Hermes](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/hermes),
