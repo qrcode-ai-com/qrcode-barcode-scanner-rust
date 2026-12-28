@@ -2361,8 +2361,8 @@ It is made as the image before it is, with the three published crates as its sou
 `17919051817`, ARM64 artifact `17919580358`. The
 [record](distribution/docker/v0.15.0/release-0.15.0.json) names them.
 
-The tag `oci-v0.16.0` stopped before it pushed anything: its publisher did not know the third
-license of the image. Published on 26 December 2026 from the second tag: the `oci-v0.16.0-r2`
+The tag `oci-v0.15.0` stopped before it pushed anything: its publisher did not know the third
+license of the image. Published on 26 December 2026 from the second tag: the `oci-v0.15.0-r2`
 [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51975921990)
 pushed index `sha256:96c00eb8fa9b5f36741eee3870be6297183867af056d995db42738f802dfc45c`
 (AMD64 manifest `sha256:90637bf834769460e907d6803da5b28755595c70d2d17aa85b087a83251ce3cb`, ARM64 manifest

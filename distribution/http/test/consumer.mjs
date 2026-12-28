@@ -112,6 +112,7 @@ async function main() {
   let limit = null;
   let source = null;
   let defaultMode = null;
+  let budgets = null;
   await check("GET /healthz answers ok with engine 0.16.0", async () => {
     const answer = await exchange(base, "GET", "/healthz");
     expectStatus(answer, 200, "healthz");
@@ -135,6 +136,7 @@ async function main() {
     limit = value.limits.inputBytes;
     source = value.source;
     defaultMode = value.defaultMode;
+    budgets = value.budgetsMs;
     return value.source.service;
   });
   await check("GET / in a browser is a page with an upload form and the source links", async () => {
@@ -154,7 +156,9 @@ async function main() {
       ? exchange(base, "POST", `/scan${query}`, { body: fixture, headers: { "content-type": "image/png" } })
       : (() => { const form = multipart(mode === null ? {} : { mode }, fixture); return exchange(base, "POST", "/scan", { body: form.body, headers: { "content-type": form.type } }); })();
     const what = `${mode ?? "no mode"} ${shape}`;
+    const started = performance.now();
     const answer = await sent;
+    const waited = performance.now() - started;
     expectStatus(answer, 200, what);
     if (!/^application\/json/.test(answer.headers["content-type"] ?? "")) throw new Error(`content-type ${answer.headers["content-type"]}`);
     const ran = mode ?? DEFAULT_MODE;
@@ -163,10 +167,15 @@ async function main() {
     const got = payloads(report);
     if (JSON.stringify(got) !== JSON.stringify(EXPECTED)) throw new Error(`payloads ${JSON.stringify(got)}, want ${JSON.stringify(EXPECTED)}`);
     if (report.versions?.scanner !== ENGINE) throw new Error(`engine ${report.versions?.scanner}, want ${ENGINE}`);
-    if (report.trace?.budget_exhausted !== false) throw new Error(`trace.budget_exhausted is ${report.trace?.budget_exhausted}`);
+    // frame's budget is one camera frame, so a slow host may stop it there once both codes are read
+    // and say so. A stop before that time, or in another mode, is a failure.
+    const cut = report.trace?.budget_exhausted;
+    if (cut !== false && !(cut === true && ran === "frame" && waited >= budgets.frame)) {
+      throw new Error(`trace.budget_exhausted is ${cut} after ${waited.toFixed(0)} of ${budgets[ran]} ms`);
+    }
     if (report.trace?.engine_panics !== 0) throw new Error(`trace.engine_panics is ${report.trace?.engine_panics}`);
     reports[`${mode ?? "default"}-${shape}`] = { mode: ran, detections: got, scanner: report.versions.scanner, total_ms: report.trace.total_ms };
-    return `${report.trace.total_ms.toFixed(0)} ms in the engine`;
+    return `${report.trace.total_ms.toFixed(0)} ms in the engine${cut ? `, stopped at the ${budgets.frame} ms of the mode` : ""}`;
   };
   for (const mode of MODES) {
     for (const shape of ["raw", "multipart"]) {
