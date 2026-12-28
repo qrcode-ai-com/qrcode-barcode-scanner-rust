@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Mutation verdict over sharded cargo-mutants runs — the honest ratchet.
 
-deep-checks.yml shards cargo-mutants 192 ways. The shards used to run under
+deep-checks.yml shards cargo-mutants 256 ways. The shards used to run under
 `continue-on-error`, so weekly run 37262272113 (2026-10-05) concluded success
 over 77 missed and 5 timed-out mutants, with 12 of 16 shards exiting 2 or 3 —
 and a baseline failure (exit 4) would have read green too. This gate reads
@@ -51,9 +51,25 @@ too: only an equivalent may be documented by an exclusion.
   debt                MISSED, TIMEOUT   a test should kill it — recorded, not
                                         excused
 
+`--partial` is for a run that tests only some of the shards, as each week does:
+an entry that no given shard tested was not measured, so it is counted as
+"not in this part" and never called stale. Everything else is judged the same.
+
+`--anchors LIST.json` runs no mutant. It takes what `cargo mutants …
+--all-features --no-config --list --json` prints in a few seconds, the mutants
+that the policy leaves out included. It fails when an entry, or an exclusion of
+`--exclusions`, names no mutant of that list: the code above it moved. It says
+where the same mutation is now.
+
 Usage:
-  check-mutants-outcome.py --dispositions FILE [--exclusions FILE] [--markdown FILE] DIR...
+  check-mutants-outcome.py --dispositions FILE [--exclusions FILE] --anchors LIST.json
+  check-mutants-outcome.py --dispositions FILE [--exclusions FILE] [--partial] [--markdown FILE] DIR...
   check-mutants-outcome.py --self-test
+
+A shard tested in two passes (scripts/mutants-shard.sh) holds the second one in
+every-test/, in the same layout: every test, on the mutants that the unit tests
+alone missed or left hanging. Those keep the outcome of the second pass, and it
+FAILS when one of them has none.
 
 Each DIR is a cargo-mutants output directory (holding outcomes.json, or
 only mutants.json for a shard given no mutant) or a directory holding one
@@ -88,6 +104,8 @@ EXIT_CODE_FILE = "mutants-exit-code.txt"
 # cargo-mutants writes the mutants a shard was given here before any build;
 # an empty list is its own record that the shard had nothing to test.
 MUTANTS_LIST = "mutants.json"
+# The folder of a shard's second pass (scripts/mutants-shard.sh).
+SECOND_PASS = "every-test"
 
 # The outcomes each category may excuse. A timeout-structural entry that
 # comes back MISSED is a hang that stopped hanging — a survivor, not a catch.
@@ -179,6 +197,9 @@ class Verdict:
     stale: list[tuple[Disposition, str]]
     # equivalents the policy also excludes, with the matching pattern
     excluded: list[tuple[Disposition, str]] = dataclasses.field(default_factory=list)
+    # a partial run only: the entries no given shard tested
+    unmeasured: list[Disposition] = dataclasses.field(default_factory=list)
+    partial: bool = False
 
     @property
     def green(self) -> bool:
@@ -289,6 +310,37 @@ def mutant_key(mutant: object) -> Key:
 
 
 def load_shard(label: str) -> Shard:
+    """A shard's verdict: that of its one pass, or of its two."""
+    shard = load_pass(label)
+    second = pathlib.Path(label) / SECOND_PASS
+    if second.is_dir():
+        add_second_pass(shard, load_pass(str(second)))
+    return shard
+
+
+def add_second_pass(shard: Shard, second: Shard) -> None:
+    """The first pass runs the unit tests alone, the second every test on what
+    the first left missed or timed out. A mutant caught by some of the tests is
+    caught by all of them; the others keep the outcome of the second pass, and
+    each of them must have one."""
+    shard.problems += [f"second pass: {problem}" for problem in second.problems]
+    left = {key for key, bucket in shard.outcomes.items() if bucket in ("missed", "timeout")}
+    if second.problems:
+        return  # its verdict is partial or void: the mutants it was given stay as they were
+    if second.exit_code is None:
+        shard.problems.append(f"second pass: no {EXIT_CODE_FILE} shows that cargo-mutants finished")
+    for key in sorted(left - second.outcomes.keys()):
+        shard.problems.append(f"{key}: left by the unit tests, and not given to the second pass")
+    for key in sorted(second.outcomes.keys() - left):
+        shard.problems.append(f"{key}: tested by the second pass, and not left by the first")
+    for key in left & second.outcomes.keys():
+        shard.counts[shard.outcomes[key]] -= 1
+        shard.outcomes[key] = second.outcomes[key]
+        shard.counts[shard.outcomes[key]] += 1
+    shard.exit_code = second.exit_code
+
+
+def load_pass(label: str) -> Shard:
     shard = Shard(label)
     root = pathlib.Path(label)
     if not root.is_dir():
@@ -373,7 +425,8 @@ def empty_or_problem(shard: Shard, listing: list | None, *, artifact: bool) -> N
 
 
 def judge(
-    shards: list[Shard], dispositions: dict[Key, Disposition], exclusions: Exclusions | None = None
+    shards: list[Shard], dispositions: dict[Key, Disposition], exclusions: Exclusions | None = None,
+    partial: bool = False,
 ) -> Verdict:
     seen: dict[Key, tuple[str, str]] = {}
     for shard in shards:
@@ -399,10 +452,14 @@ def judge(
     drifted = {k: f.key for f in findings for k in drift_candidates(f.key, dispositions, seen)}
     stale: list[tuple[Disposition, str]] = []
     excluded: list[tuple[Disposition, str]] = []
+    unmeasured: list[Disposition] = []
     for key, disposition in sorted(dispositions.items()):
         if key in seen:
             if seen[key][0] in fates:
                 stale.append((disposition, fates[seen[key][0]]))
+            continue
+        if partial and (exclusions is None or exclusions.matching(key) is None):
+            unmeasured.append(disposition)
             continue
         if exclusions is None:
             stale.append((disposition, "not generated by these shards (excluded, moved or removed)"))
@@ -421,7 +478,7 @@ def judge(
             stale.append((disposition, "excluded, but the checkout no longer holds it there — its code moved or is gone"))
         else:
             excluded.append((disposition, pattern))
-    return Verdict(shards, covered, findings, stale, excluded)
+    return Verdict(shards, covered, findings, stale, excluded, unmeasured, partial)
 
 
 def drift_candidates(key: Key, dispositions: dict[Key, Disposition], seen: dict[Key, tuple[str, str]]) -> list[Key]:
@@ -447,6 +504,27 @@ def drift_hint(key: Key, dispositions: dict[Key, Disposition], seen: dict[Key, t
 # ─────────────────────────── reports ───────────────────────────
 
 
+def lost_anchors(
+    listed: list[dict[str, Any]], dispositions: dict[Key, Disposition], exclusions: Exclusions | None
+) -> list[tuple[str, str]]:
+    """The entries and the exclusions that name no mutant of a `cargo mutants
+    --no-config --list --json`, each with what the list says instead."""
+    names = {str(mutant["name"]) for mutant in listed}
+    lost: list[tuple[str, str]] = []
+    for key in sorted(dispositions):
+        if str(key) in names:
+            continue
+        head, tail = f"{key.file}:", f": {key.mutation}"
+        places = [n[len(head) : -len(tail)] for n in names if n.startswith(head) and n.endswith(tail)]
+        places.sort(key=lambda place: tuple(map(int, place.split(":"))))
+        now = f"now at {', '.join(places)}" if places else "nowhere in this file"
+        lost.append((str(key), f"the same mutation is {now}"))
+    for pattern in exclusions.patterns if exclusions else ():
+        if not any(re.search(pattern, name) for name in names):
+            lost.append((f"exclude_re {pattern!r}", "it leaves out no mutant any more"))
+    return lost
+
+
 def category_counts(verdict: Verdict) -> str:
     counts = {c: 0 for c in CATEGORIES}
     for d in verdict.covered.values():
@@ -456,7 +534,8 @@ def category_counts(verdict: Verdict) -> str:
 
 def headline(verdict: Verdict) -> str:
     if verdict.green:
-        return "PASS — every missed or timed-out mutant is dispositioned"
+        scope = " of this part" if verdict.partial else ""
+        return f"PASS — every missed or timed-out mutant{scope} is dispositioned"
     problems = sum(len(s.problems) for s in verdict.shards)
     return f"FAIL — {len(verdict.findings)} undispositioned mutant(s) · {problems} shard problem(s)"
 
@@ -485,6 +564,8 @@ def render_text(verdict: Verdict) -> str:
     if verdict.excluded:
         lines.append(f"excluded and documented {len(verdict.excluded)} (equivalents the policy also excludes, never generated):")
         lines.extend(f"  {d.category:<18} {d.key} — exclude_re {p!r}" for d, p in verdict.excluded)
+    if verdict.partial:
+        lines.append(f"not in this part {len(verdict.unmeasured)} (no given shard tested them)")
     if verdict.stale:
         lines.append(f"stale dispositions {len(verdict.stale)} (listed, never failed):")
         lines.extend(f"  {d.category:<18} {d.key} — {fate}" for d, fate in verdict.stale)
@@ -524,6 +605,8 @@ def render_markdown(verdict: Verdict) -> str:
         lines += ["| category | anchor | exclude_re |", "|---|---|---|"]
         lines += [f"| {d.category} | {md(d.key)} | {md(p)} |" for d, p in verdict.excluded]
         lines += ["", "</details>"]
+    if verdict.partial:
+        lines += ["", f"A part of the mutants ran: {len(verdict.unmeasured)} entries are not in this part."]
     if verdict.stale:
         lines += ["", f"<details><summary>Stale dispositions ({len(verdict.stale)})</summary>", ""]
         lines += ["| category | anchor | fate |", "|---|---|---|"]
@@ -548,6 +631,21 @@ def render_annotations(verdict: Verdict) -> str:
     return "\n".join(lines)
 
 
+def check_anchors(path: pathlib.Path, dispositions: dict[Key, Disposition], exclusions: Exclusions | None) -> int:
+    try:
+        listed = json.loads(path.read_text(encoding="utf-8"))
+        lost = lost_anchors(listed, dispositions, exclusions)
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        raise Unjudgeable(f"{path}: not a list of mutants: {e}") from e
+    if not listed:
+        raise Unjudgeable(f"{path}: the list holds no mutant")
+    for what, why in lost:
+        print(f"MOVED  {what}\n    {why}")
+    patterns = len(exclusions.patterns) if exclusions else 0
+    print(f"{len(dispositions)} entries, {patterns} exclusions, {len(listed)} mutants listed, {len(lost)} moved")
+    return 1 if lost else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__.split("\n", 1)[0], epilog="Exit 0 green · 1 red · 2 cannot judge."
@@ -558,24 +656,32 @@ def main(argv: list[str] | None = None) -> int:
         type=pathlib.Path,
         help="the cargo-mutants policy (.cargo/mutants.toml): an equivalent it also excludes is excluded and documented",
     )
+    parser.add_argument(
+        "--partial", action="store_true", help="only some shards ran: an entry none of them tested is not called stale"
+    )
     parser.add_argument("--markdown", type=pathlib.Path, help="append a Markdown report (e.g. $GITHUB_STEP_SUMMARY)")
+    parser.add_argument(
+        "--anchors", type=pathlib.Path, metavar="LIST.json", help="only compare the entries with a list of the mutants"
+    )
     parser.add_argument("--self-test", action="store_true", help="run the built-in scenarios, then exit")
     parser.add_argument("dirs", nargs="*", metavar="DIR", help="one cargo-mutants output directory per shard")
     args = parser.parse_args(argv)
     if args.self_test:
-        if args.dirs or args.dispositions or args.exclusions or args.markdown:
+        if args.dirs or args.dispositions or args.exclusions or args.markdown or args.partial or args.anchors:
             parser.error("--self-test takes no other argument")
         return self_test()
-    if args.dispositions is None or not args.dirs:
-        parser.error("--dispositions and at least one DIR are required")
+    if args.dispositions is None or bool(args.dirs) == bool(args.anchors):
+        parser.error("--dispositions and at least one DIR are required, or --dispositions with --anchors")
     try:
         dispositions = load_dispositions(args.dispositions)
         exclusions = load_exclusions(args.exclusions) if args.exclusions else None
+        if args.anchors:
+            return check_anchors(args.anchors, dispositions, exclusions)
         shards = [load_shard(d) for d in args.dirs]
     except Unjudgeable as e:
         print(f"cannot judge: {e}", file=sys.stderr)
         return 2
-    verdict = judge(shards, dispositions, exclusions)
+    verdict = judge(shards, dispositions, exclusions, args.partial)
     print(render_text(verdict))
     if os.environ.get("GITHUB_ACTIONS") == "true" and not verdict.green:
         print(render_annotations(verdict))
@@ -726,6 +832,42 @@ def self_test() -> int:
             failures.append(f"markdown report: header or escaped `|` missing\n{md_text}")
         ran += 1
 
+        # two passes: the unit tests leave two survivors and a new miss, and
+        # every test catches the new one
+        caught = [("crates/x.rs:1:1: replace f -> bool with true", "CaughtMutant")]
+        left = [(EQUIVALENT, "MissedMutant"), (HANG, "Timeout"), (DEBT, "MissedMutant"), (NEW_MISS, "MissedMutant")]
+        again = left[:3] + [(NEW_MISS, "CaughtMutant")]
+
+        def two(name: str, second: list[tuple[str, str]], **options) -> str:
+            first = _shard(base, name, caught + left, exit_code=3)
+            _shard(base / name, SECOND_PASS, second, **{"exit_code": 3, **options})
+            return first
+
+        expect("the second pass decides what the unit tests left", d + [two("two-green", again)], 0,
+               "VERDICT PASS", "stale dispositions 1", absent=("undispositioned",))
+        expect("a mutant every test misses fails", d + [two("two-miss", left)], 1, "MISSED", NEW_MISS)
+        expect("a survivor that the second pass was not given fails", d + [two("two-short", again[:3])], 1,
+               NEW_MISS + ": left by the unit tests, and not given to the second pass")
+        expect("a mutant that only the second pass tested fails", d + [two("two-long", again + ok[4:])], 1,
+               "crates/x.rs:2:1: replace g -> bool with true: tested by the second pass, and not left by the first")
+        expect("a second pass that did not finish fails", d + [two("two-killed", again, finished=False)], 1,
+               "second pass: did not finish")
+        expect("a second pass whose suite is red fails", d + [two("two-red", [], baseline="Failure")], 1,
+               "second pass: baseline Failure")
+        expect("a second pass without its exit code fails", d + [two("two-silent", again, exit_code=None)], 1,
+               "second pass: no mutants-exit-code.txt shows that cargo-mutants finished")
+
+        expect("a partial run calls no unseen entry stale", d + ["--partial", green], 0,
+               "mutant of this part is dispositioned", "not in this part 1", absent=("stale dispositions",))
+        part = base / "part.md"
+        part_miss = _shard(base, "part-miss", [(NEW_MISS, "MissedMutant"), (DEBT, "CaughtMutant")], exit_code=2)
+        expect("a partial run still fails on a new miss and says what turned stale",
+               d + ["--partial", "--markdown", str(part), part_miss], 1,
+               "UNDISPOSITIONED MISSED  " + NEW_MISS, "not in this part 3", "now CAUGHT — delete the entry")
+        if "3 entries are not in this part" not in part.read_text(encoding="utf-8"):
+            failures.append("markdown report of a partial run: the count of unmeasured entries is missing")
+        ran += 1
+
         injected = _shard(base, "injected", ok + [(NEW_MISS, "MissedMutant")], exit_code=3)
         expect("an injected new miss fails", d + [injected], 1,
                "UNDISPOSITIONED MISSED  " + NEW_MISS, "VERDICT FAIL — 1 undispositioned")
@@ -838,10 +980,33 @@ def self_test() -> int:
             bad.write_text(text, encoding="utf-8")
             expect(f"malformed policy: {name}", d + ["--exclusions", str(bad), green], 2, needle)
 
+        # --anchors: the entries against a list of the mutants, no run
+        bitwise = f"{bitstream}:144:53: replace | with ^ in parse"
+        listing = base / "list.json"
+
+        def listed(*names: str) -> list[str]:
+            listing.write_text(json.dumps([{"name": n} for n in names]), encoding="utf-8")
+            return d + ["--anchors", str(listing)]
+
+        expect("every anchor names a mutant", listed(EQUIVALENT, HANG, DEBT, bitwise, NEW_MISS), 0,
+               "4 entries, 0 exclusions, 5 mutants listed, 0 moved")
+        expect("every exclusion leaves out a mutant", listed(EQUIVALENT, HANG, DEBT, bitwise) + ["--exclusions", held], 0,
+               "4 entries, 3 exclusions, 4 mutants listed, 0 moved")
+        there = [EQUIVALENT.replace(":227:15:", f":{place}:") for place in ("1031:15", "231:15")]
+        expect("a moved anchor fails and says where the mutation is now", listed(*there, HANG, DEBT, bitwise), 1,
+               "MOVED  " + EQUIVALENT, "is now at 231:15, 1031:15", "1 moved")
+        expect("an exclusion of a moved line fails", listed(*there, HANG, DEBT, bitwise) + ["--exclusions", held], 1,
+               "it leaves out no mutant any more", "2 moved")
+        expect("a mutation that is gone fails", listed(EQUIVALENT, DEBT, bitwise), 1, "MOVED  " + HANG, "nowhere in this file")
+        expect("an empty list proves nothing", listed(), 2, "holds no mutant")
+        listing.write_text('[{"file": "x"}]', encoding="utf-8")
+        expect("a list of another shape proves nothing", d + ["--anchors", str(listing)], 2, "not a list of mutants")
+
         # The versioned policy drops code this all-features run never
         # compiles — both shapes of the cfg(fuzzing) bridge (a function
         # replaced, an operator inside one), the qr_grid-only stub of
-        # Binarized::black and the rxing-only ones of the looks — and the
+        # Binarized::black and the rxing-only ones of the looks, the helpers
+        # that only a test with a feature calls — and the
         # stage-scope wall-clock shrinks, and nothing beside them: not the
         # compiled Binarized::black nor the compiled looks, not the killable
         # `+` twins, not the total-scope conversion.
@@ -859,10 +1024,15 @@ def self_test() -> int:
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(true)",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(false)",
-                f"{core}/ladder.rs:2058:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
-                f"{core}/ladder.rs:2064:9: replace Run<'_>::look -> Result<u32> with Ok(1)",
+                f"{core}/ladder.rs:2063:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
+                f"{core}/ladder.rs:2069:9: replace Run<'_>::look -> Result<u32> with Ok(1)",
+                f"{core}/ladder.rs:2817:9: replace StageFormats::looks_finer -> Option<Finer> with Some(Default::default())",
+                f"{core}/ladder.rs:7001:9: replace qr_codes_alone::point -> Point with Default::default()",
+                f"{core}/engine/scan_line.rs:1200:20: replace + with * in tests::plane",
+                f"{core}/engine/mod.rs:655:20: replace * with + in reading_little",
+                f"{core}/engine/light/code128.rs:288:42: replace - with + in symbol",
                 f"{core}/ladder.rs:1626:49: replace * with / in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:2118:49: replace * with / in Run<'_>::stage",
+                f"{core}/ladder.rs:2123:49: replace * with / in Run<'_>::stage",
             ]
             outside = [
                 f"{core}/rescue/bitstream.rs:298:32: replace + with * in parse",
@@ -871,8 +1041,11 @@ def self_test() -> int:
                 f"{core}/engine/locate.rs:279:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:294:24: replace < with <= in {black}",
                 f"{core}/ladder.rs:1973:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
+                f"{core}/ladder.rs:2804:9: replace StageFormats::looks_finer -> Option<Finer> with None",
+                f"{core}/engine/light/code128.rs:200:20: replace + with * in symbols_of",
+                f"{core}/engine/mod.rs:327:12: replace Unread::work -> u64 with 0",
                 f"{core}/ladder.rs:1626:49: replace * with + in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:2118:49: replace * with + in Run<'_>::stage",
+                f"{core}/ladder.rs:2123:49: replace * with + in Run<'_>::stage",
                 f"{core}/ladder.rs:3028:59: replace * with / in Run<'_>::finish",
             ]
             kept = [n for n in excluded if versioned.matching(mutant_key({"name": n})) is None]

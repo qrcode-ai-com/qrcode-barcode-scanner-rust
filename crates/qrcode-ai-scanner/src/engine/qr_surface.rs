@@ -1064,6 +1064,27 @@ mod tests {
         assert_eq!((by_rxing, cases.len()), (3, 28));
     }
 
+    /// The edges of large modules are looked for along one row and one column
+    /// in a few, and count for that much of the search's work: with one in
+    /// four, a row whole and a pixel in four of the three others, 7 in 16.
+    #[test]
+    fn edges_looked_for_one_row_in_four_take_that_much_of_the_work() {
+        let black = vec![false; 256 * 256];
+        // the pixels of the smallest image whose share of the work is enough
+        let least = |every: usize| {
+            (1..=black.len()).find(|&pixels| {
+                let work = &mut super::Work::of(pixels, Ends::NEVER);
+                let image = Bitmap::new(256, &black);
+                super::edges_in(image, (0, 0), (256, 256), every, work).is_some()
+            })
+        };
+        let (all, one_in_four) = (least(1).unwrap(), least(4).unwrap());
+        assert!(
+            (16 * one_in_four).abs_diff(7 * all) <= 16,
+            "{one_in_four} pixels, {all} for every row"
+        );
+    }
+
     /// A box that goes far out of the image holds the edges of all of it,
     /// however far.
     #[test]

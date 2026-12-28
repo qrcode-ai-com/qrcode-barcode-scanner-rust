@@ -932,7 +932,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2118
+line = 2123
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -944,7 +944,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2659
+line = 2664
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1215,7 +1215,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/light.rs"
-line = 572
+line = 628
 column = 37
 mutation = "replace > with >= in says_another_number"
 category = "equivalent"
@@ -1467,3 +1467,28 @@ reason = """\
   a non-finite coordinate ([(0,0),(NaN,0),(100,0)] gives None instead of Some), where the \
   original's answer depends on point order. Decide the non-finite contract (dropping such points \
   makes the mutant equivalent), then pin it"""
+
+# The lattice of Grid::grey (surface.rs). Every lattice it is given holds each
+# offset and its opposite: that of a module, that of half a module, and the one
+# point of a place. The greys are whole numbers, so their sum does not depend
+# on the order either.
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/surface.rs"
+line = 181
+column = 37
+mutation = "replace + with - in Grid<'_>::grey"
+category = "equivalent"
+reason = """\
+  each lattice given to `grey` is symmetric around its point, and a sum of whole greys is the same in \
+  any order"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/surface.rs"
+line = 181
+column = 45
+mutation = "replace + with - in Grid<'_>::grey"
+category = "equivalent"
+reason = """\
+  each lattice given to `grey` is symmetric around its point, and a sum of whole greys is the same in \
+  any order"""

@@ -297,6 +297,14 @@ mod tests {
     }
 
     #[test]
+    fn the_quarter_of_the_light_part_counts_no_dark_pixel() {
+        // the threshold is the grey of the dark part itself: counted with the
+        // light one, a quarter of both would reach the blur, whose red is 160
+        let light = [of(250, 255, 10), of(200, 160, 30)].concat();
+        assert_eq!(joined(&[of(10, 90, 40), light]), Some(0.102));
+    }
+
+    #[test]
     fn a_part_of_few_pixels_has_no_ratio() {
         assert_eq!(joined(&[]), None);
         assert_eq!(joined(&[of(0, 0, 40)]), None);

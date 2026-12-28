@@ -120,3 +120,9 @@ opt-level = 1
 
 [profile.dev.package."*"]
 opt-level = 2
+
+# The weekly mutation run builds the crate once per mutant and reads no
+# backtrace: the debug symbols would only be linked into every test binary.
+[profile.mutants]
+inherits = "test"
+debug = "none"

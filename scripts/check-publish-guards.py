@@ -4612,7 +4612,7 @@ MUTATIONS = (
                                      "      - uses: dtolnay/rust-toolchain@stable\n        with:\n          "
                                      "components: rustfmt, clippy\n")], {}, 1, "a moving channel"),
     ("a moving channel by input", T, [("deep-checks.yml", "toolchain: ${{ env.RUST_TOOLCHAIN }}",
-                                       "toolchain: stable")], {}, 1, "deep-checks.yml › mutants (step 3) [leg]"),
+                                       "toolchain: stable")], {}, 1, "deep-checks.yml › mutants-plan (step 3) [leg]"),
     ("maturin on a literal toolchain", T, [("python.yml", "rust-toolchain: ${{ env.RUST_TOOLCHAIN }}",
                                             "rust-toolchain: 1.96.0")], {}, 1, "rust-toolchain '1.96.0'"),
     ("RUSTUP_TOOLCHAIN in a workflow env", T, [("ci.yml", "  RUSTFLAGS: -D warnings\n", "  RUSTFLAGS: -D warnings\n"

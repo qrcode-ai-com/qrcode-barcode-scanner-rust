@@ -555,7 +555,7 @@ pub(super) struct Work<'e> {
 
 impl<'e> Work<'e> {
     /// The work an image of so many pixels may take, until `ends` ends it.
-    fn of(pixels: usize, ends: Ends<'e>) -> Self {
+    pub(super) fn of(pixels: usize, ends: Ends<'e>) -> Self {
         Self {
             done: 0,
             most: WORK_A_PIXEL.saturating_mul(pixels as u64),
@@ -2395,6 +2395,37 @@ mod tests {
         assert!(some.iter().all(|grid| grid.flat));
     }
 
+    /// And the pass says so: once the scan told it to end, a code it did not
+    /// read is unknown, not absent, wherever it stood.
+    #[test]
+    fn a_pass_that_ends_among_the_bent_codes_says_it_was_cut() {
+        let page = luma(&waved(&sheet_of_361_codes(), 12.0));
+        let asked = Cell::new(0_u64);
+        let until = |question: u64| {
+            asked.set(0);
+            let late = || {
+                asked.set(asked.get() + 1);
+                asked.get() >= question
+            };
+            let ends = Ends {
+                late: &late,
+                ..Ends::NEVER
+            };
+            let only = super::super::FormatFilter::Only(crate::report::Symbology::QrCode);
+            let pass = super::super::decode_narrowed(&page, only, ends, |_| None);
+            (pass.detections.len(), pass.cut, pass.unread.is_some())
+        };
+        let (all, cut, _) = until(u64::MAX);
+        assert!(!cut);
+        let last = asked.get();
+        // among the bent grids, then after the last of them
+        for question in [last - 40, last] {
+            let (some, cut, unread) = until(question);
+            assert!(cut && !unread, "question {question} of {last}");
+            assert_eq!(some < all, question < last, "{some} of {all} codes");
+        }
+    }
+
     /// A region that is refused, flooded or not while it was looked at, is
     /// left aside, and the walk goes on to the next one.
     #[test]
@@ -2853,6 +2884,21 @@ mod tests {
             // the last part looked at may pass it
             assert!(done < most + 2 * pixels, "{name}: {done} of {most}");
         }
+    }
+
+    /// So a page that took its whole share leaves nothing to look at again,
+    /// for all the patterns it still shows.
+    #[test]
+    fn a_page_that_took_its_share_is_not_looked_at_again() {
+        let page = page_of_patterns();
+        let image = Bitmap::new(page.width, &page.black);
+        let (_, left) = qr_grid_engine::read_flat(image, Ends::NEVER);
+        let (_, rest) = qr_grid_engine::read_bent(left, &[]);
+        assert_eq!((rest.cut, rest.work()), (false, 0));
+        assert!(!rest.patterns.is_empty());
+        let only = super::super::FormatFilter::Only(crate::report::Symbology::QrCode);
+        let pass = super::super::decode_narrowed(&luma(&page), only, Ends::NEVER, |_| None);
+        assert!(!pass.cut && pass.unread.is_none());
     }
 
     /// A second look at a page takes what the look for bent codes left of its

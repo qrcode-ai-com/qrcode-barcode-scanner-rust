@@ -79,3 +79,25 @@ threads-required = "num-cpus"
 filter = 'package(qrcode-ai-gs1) & test(/^syntax_tests::lint_vectors::cases_beyond_the_reference_pass$/)'
 priority = 97
 threads-required = "num-cpus"
+
+# The weekly mutation run (deep-checks.yml, `NEXTEST_PROFILE: mutants`) stops at
+# the first test that fails, so the order decides what a caught mutant costs. In
+# run 52296688945 the test that caught a mutant took under half a second in all
+# of the 40 cases read, and it waited behind minutes of picture sweeps. Quick
+# unit tests go first (1,113 of the 1,165), then the long ones, then the test
+# files, then the heaviest files. The order is all this profile changes: no test
+# is excluded, and the checks of the default profile that must run before a hang
+# stay first.
+[profile.mutants]
+
+[[profile.mutants.overrides]]
+filter = 'binary(opened_image) + binary(determinism_threaded) + binary(hidden_corner) + binary(small_and_blurred) + binary(cropped_codes) + binary(formats_option) + binary(budget_flag) + binary(rescue_coordinate_space)'
+priority = -60
+
+[[profile.mutants.overrides]]
+filter = 'kind(test)'
+priority = -40
+
+[[profile.mutants.overrides]]
+filter = 'test(/^engine::qr_grids::tests::/) + test(/^engine::qr_surface::tests::noise_/) + test(/^engine::qr_grid_engine::tests::noise_/) + test(/^ladder::plane_pass_reuse::/) + test(/^ladder::ladder_mutant_kills::bars_beside_/) + test(/^score::tests::(work_quota_cuts|a_judgment_that_replays)_/)'
+priority = -20

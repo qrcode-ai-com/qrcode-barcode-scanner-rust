@@ -322,10 +322,14 @@ mod tests {
             .expect("a check character")
     }
 
+    /// The characters of `text` in set B.
+    fn values_of(text: &str) -> Vec<u8> {
+        text.bytes().map(|c| c - b' ').collect()
+    }
+
     /// The values of `text` in set B, its check character, not its stop.
     fn values(text: &str) -> Vec<u8> {
-        let characters: Vec<u8> = text.bytes().map(|c| c - b' ').collect();
-        checked(&[&[104], &characters[..]].concat())
+        checked(&[&[104], &values_of(text)[..]].concat())
     }
 
     /// Whether `row`, 2.5 px a module between ten quiet ones
@@ -459,5 +463,32 @@ mod tests {
             assert_eq!(reads.len(), 1, "{values:?}");
             assert_eq!(reads[0].characters, [&values[..], &[STOP]].concat());
         }
+    }
+
+    /// The data of a GS1-128 hold a separator after a field of variable
+    /// length: the rows asked about a read say it as the read does.
+    #[cfg(feature = "engine-rxing")]
+    #[test]
+    fn a_separator_between_two_fields_is_said_again_by_the_rows() {
+        use crate::engine::scan_line::SecondLines;
+        use crate::engine::{FormatFilter, decode_filtered, rows_read};
+        use crate::input::LumaImage;
+        use crate::report::Symbology;
+        // 102 is the function character: the batch AB7, then the serial 5
+        let fields = [&[102][..], &values_of("10AB7"), &[102], &values_of("215")].concat();
+        let symbol = checked(&[&[104], &fields[..]].concat());
+        let quiet = [false; 20];
+        let row: Vec<u8> = [&quiet[..], &drawn(&symbol), &quiet]
+            .concat()
+            .into_iter()
+            .flat_map(|dark| [if dark { 0 } else { 255 }; 3])
+            .collect();
+        let width = u32::try_from(row.len()).expect("a drawn row");
+        let plane = LumaImage::new(row.repeat(60), width, 60);
+        let reads = decode_filtered(&plane, FormatFilter::Only(Symbology::Code128)).detections;
+        assert_eq!(reads.len(), 1);
+        assert_eq!(reads[0].raw, b"10AB7\x1d215");
+        let said = rows_read(&plane, &reads[0], false, &mut 0);
+        assert_eq!(said, SecondLines::Same);
     }
 }

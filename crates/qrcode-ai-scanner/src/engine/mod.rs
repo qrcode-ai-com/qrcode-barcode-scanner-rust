@@ -1052,6 +1052,43 @@ mod tests {
         }
     }
 
+    /// The look for bent codes leaves aside what rxing read, and QR Codes
+    /// alone: a code of ours is known already, and one of another symbology
+    /// may lie across the patterns of a QR Code that nobody read.
+    #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+    #[test]
+    fn only_the_qr_codes_that_rxing_read_are_left_aside() {
+        let (whole, _) = qr_luma(b"left aside", qrcode::EcLevel::L, 6);
+        let found = decode_filtered(&whole, FormatFilter::Only(Symbology::QrCode)).detections;
+        let read = found.into_iter().find(|d| d.location.is_some()).unwrap();
+        // the same code without what it says: its patterns stay
+        let (side, eight) = (whole.width() as usize, (4 + 8) * 6);
+        let mut pixels = whole.data().to_vec();
+        for (at, light) in pixels.iter_mut().enumerate() {
+            let (x, y) = (at % side, at / side);
+            let far = |at: usize| at >= side - eight;
+            let corner = (x < eight || far(x)) && (y < eight || far(y)) && !(far(x) && far(y));
+            if !corner {
+                *light = 255;
+            }
+        }
+        let page = LumaImage::new(pixels, whole.width(), whole.height());
+        let black = qr_grid_engine::binarize(&page);
+        for (engine, symbology, aside) in [
+            (EngineKind::Rxing, Symbology::QrCode, 1),
+            (EngineKind::QrGrid, Symbology::QrCode, 0),
+            (EngineKind::Rxing, Symbology::DataMatrix, 0),
+        ] {
+            let mut one = read.clone();
+            (one.engine, one.symbology, one.locate) = (engine, symbology, None);
+            let image = qr_grids::Bitmap::new(side, &black);
+            let (pass, left) = qr_grid_engine::read_flat(image, Ends::NEVER);
+            assert!(pass.found.is_empty());
+            let corners = standing(&page, &mut [one], &left);
+            assert_eq!(corners.len(), aside, "{engine:?}, {symbology:?}");
+        }
+    }
+
     #[cfg(feature = "engine-rxing")]
     #[test]
     fn a_cancelled_pass_ends_at_its_next_region() {

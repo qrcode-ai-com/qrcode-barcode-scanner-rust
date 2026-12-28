@@ -3156,6 +3156,8 @@ mod tests {
         assert!(full.pyramid && full.direct && full.enhance && full.deep);
         assert_eq!(full.budget_ms, Some(4_000));
         assert_eq!(full.pyramid_side, 512);
+        // the pass over the small copy reads as many pixels as such a copy holds
+        assert_eq!(SMALL_PIXELS, u64::from(full.pyramid_side).pow(2));
 
         let fast = ScanProfile::Fast.config();
         assert!(fast.pyramid && fast.direct && fast.enhance && !fast.deep);
@@ -7739,10 +7741,11 @@ mod second_look {
     use crate::{ImageInput, Limits, ScanReport, Scanner};
 
     fn unbounded() -> ScanConfig {
-        ScanConfig {
-            budget_ms: None,
-            ..ScanConfig::full()
-        }
+        // not a struct expression: cargo-mutants lists the fields of one even
+        // in the code that .cargo/mutants.toml leaves out
+        let mut config = ScanConfig::full();
+        config.budget_ms = None;
+        config
     }
 
     /// The report of a scan and what it did, in order.
@@ -8725,6 +8728,25 @@ mod finer_look {
         assert_eq!(texts(&report), ["4006381333931"]);
         assert!(done.ends_with(&["finer", "attempt", "judge"]), "{done:?}");
         assert!(report.score.is_some());
+    }
+
+    /// A copy of the first code that only the picture shows joins the one
+    /// already judged, and so do the readers that found it.
+    #[test]
+    fn a_first_detection_gains_its_other_copies() {
+        let page = Page::of((1200, 800)).code("twice", 8, (60, 60));
+        let mut outcome = page.walked();
+        assert_eq!(outcome.merged.len(), 1);
+        assert_eq!(outcome.merged[0].occurrences.len(), 1);
+        let page = page.code("twice", FINE, CODE);
+        outcome.finer = page.walked().finer;
+        let readers = std::mem::take(&mut outcome.merged[0].engines);
+        assert_eq!(readers, [EngineKind::Rxing, EngineKind::QrGrid]);
+        let is_new = outcome.look_finer(&page.luma(), &CancelToken::new(), None);
+        assert!(!is_new.unwrap(), "the first detection is the same");
+        assert_eq!(outcome.merged.len(), 1);
+        assert_eq!(outcome.merged[0].occurrences.len(), 2);
+        assert_eq!(outcome.merged[0].engines, readers);
     }
 
     /// The parts read hold a count of pixels between them, whatever the image

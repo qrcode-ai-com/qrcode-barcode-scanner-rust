@@ -155,10 +155,17 @@ without `--check`, and `cargo fmt --all`. Use them for the intended owned change
 Dependency/core changes also require the runbook's four excluded lock-root
 checks; a workspace pass does not cover Python, UniFFI, Flutter Rust or fuzz.
 
-Deep checks (weekly `deep-checks.yml`): cargo-mutants in 192 shards, judged
-by the `mutants-summary` job — red on a baseline failure or on any missed /
-timed-out mutant absent from `.cargo/mutants-dispositions.toml` (after an
-edit there: `python3 scripts/check-mutants-outcome.py --self-test`) · fuzz
+Deep checks (weekly `deep-checks.yml`): cargo-mutants, a quarter of the mutants
+each week (before a release, start the four parts by hand, one each night), each
+shard in two passes (`scripts/mutants-shard.sh`: the unit tests, then every test
+on what they left), judged by the
+`mutants-summary` job — red on a baseline failure or on any missed / timed-out
+mutant absent from `.cargo/mutants-dispositions.toml`. After an edit there, or
+when code above an entry moved: `cargo mutants -p qrcode-ai-gs1 -p
+qrcode-barcode-scanner --all-features --no-config --list --json > LIST.json`, then `python3
+scripts/check-mutants-outcome.py --dispositions .cargo/mutants-dispositions.toml
+--exclusions .cargo/mutants.toml --anchors LIST.json` (ten seconds, no build),
+and `--self-test` · fuzz
 ×5 · rescue-stress (every emitted engine/rescue/extra QR and non-QR output is
 judged against the single-symbol truth, exact output dispositions and pinned
 recall/panic floors; rescue-path wrong output is forbidden in both the uncapped

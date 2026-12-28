@@ -690,6 +690,13 @@ mod tests {
 
     use super::*;
 
+    #[test]
+    fn the_places_of_the_modules_go_from_minus_one_to_one() {
+        for (k, at) in [(0, -1.0), (1, -0.5), (2, 0.0), (3, 0.5), (4, 1.0)] {
+            assert!((place(k, 5) - at).abs() < 1e-12, "module {k}");
+        }
+    }
+
     /// Two numbers with a right check digit that differ by three digits: a 1 or
     /// a 2 of the first is a 7 or an 8 of the second.
     const TWINS: [(Symbology, &str, &str); 2] = [

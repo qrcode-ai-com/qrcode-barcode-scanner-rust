@@ -2,8 +2,16 @@ name: deep-checks
 
 on:
   schedule:
-    - cron: "0 4 * * 1" # weekly, monday 04:00 UTC
+    # Weekly, Sunday 20:00 UTC: a part of the mutants takes a night, and the
+    # runners are free again when the week starts.
+    - cron: "0 20 * * 0"
   workflow_dispatch:
+    inputs:
+      mutants:
+        description: "Part of the mutants to test, out of four"
+        type: choice
+        options: [this week, "0", "1", "2", "3"]
+        default: this week
 
 # Read-only token: the deep gates judge, they never write or publish.
 permissions:
@@ -19,6 +27,53 @@ env:
   FUZZ_TOOLCHAIN: nightly-2026-08-24
 
 jobs:
+  # A quarter of the mutants each week, all of them in four weeks: the part is
+  # the week number since 1970, modulo 4, so no week is skipped at a new year.
+  # Shard N always holds the mutants N, N+512, N+1024 of the list, and part P
+  # the shards P, P+4, P+8. Before a release, start the four parts by hand, one
+  # each night: a matrix holds 256 jobs at most, and one part is 128 of them.
+  #
+  # Why: at 12,480 mutants (run 52296688945, 2026-12-28) a full pass held the
+  # 20 runners the organization shares, and every pull request waited behind it.
+  mutants-plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      part: ${{ steps.plan.outputs.part }}
+    steps:
+      - id: plan
+        env:
+          PART: ${{ inputs.mutants }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PLAN'
+          import json, os, time
+          part = os.environ["PART"]
+          if part not in ("0", "1", "2", "3"):
+              part = int(time.time() // 604800) % 4
+          shards = list(range(int(part), 512, 4))
+          print(f"part={part}")
+          print(f"shards={json.dumps(shards)}")
+          PLAN
+          tail -2 "$GITHUB_OUTPUT"
+      # An entry names its mutant by file, line and column, so code that grows
+      # above it takes the known survivor out of the list of exceptions. The
+      # shards would say so after hours. The list says it in a minute.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: ${{ env.RUST_TOOLCHAIN }}
+      - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
+        with:
+          tool: cargo-mutants
+      - name: every recorded exception still names its mutant
+        run: |
+          cargo mutants -p qrcode-ai-gs1 -p qrcode-barcode-scanner --all-features --no-config --list --json > "$RUNNER_TEMP/mutants.json"
+          python3 scripts/check-mutants-outcome.py \
+            --dispositions .cargo/mutants-dispositions.toml \
+            --exclusions .cargo/mutants.toml \
+            --anchors "$RUNNER_TEMP/mutants.json"
+
   # Sharded: the suite outgrew a single runner (the un-sharded job hit the
   # 90-min wall on 2026-07-05; 8 shards then had TWO shards hit it again on
   # a 284-test suite). 12→16 came with NEXTEST_TEST_THREADS=2 (the OOM fix
@@ -62,6 +117,21 @@ jobs:
   # shards cost ~2% more runner time than 128: 64 more baselines, less the
   # shorter hangs.
   #
+  # 192→512, a quarter each week: the lines read across a picture and the
+  # crate's own QR reader took the crates to 12,480 mutants. Run 52296688945
+  # (2026-12-28) had 65 in each of its 192 shards, at 202 s each on average,
+  # and every shard hit the 85-min wall with 21 or 22 of them done. Two things
+  # cost that time. `--all-features` stood after `--`, so the crate was
+  # compiled twice for each mutant, and each build linked 36 test binaries. On
+  # one host, four cores for each side, the same 9 mutants took 165 s each
+  # that way and 45 s with scripts/mutants-shard.sh, for the same verdicts; 25
+  # mutants drawn from the whole list took 51 s. The second pass has a price,
+  # whatever it has to test: 6 min 27 s for its own baseline, and as much for a
+  # mutant that every test passes. Public runners take 1.22 times those times
+  # (202 s against 165). At 23 or 24 mutants a shard, 7 in 100 of them going to
+  # the second pass, that is about 50 min a shard, and 88 at 47 a shard, over
+  # the wall. 128 shards on 12 runners are a night of 9 hours.
+  #
   # The timeout lives on the WORK STEP, not the job: a job-level timeout
   # kills the upload-artifact step too — `if: always()` cannot save it —
   # and a timed-out shard then reports NOTHING (shards 0+5 vanished from
@@ -72,206 +142,18 @@ jobs:
   # as one green run (2026-10-05: 2097 mutants, 77 missed, 5 timeouts,
   # conclusion success); a baseline failure (exit 4) read green the same way.
   mutants:
+    needs: mutants-plan
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     strategy:
       fail-fast: false
+      # The organization has 20 public runners for every repository: this run
+      # leaves 8 of them to the pull requests.
+      max-parallel: 12
       matrix:
-        # 0..191: the `--shard N/192` of the work step and mutants-summary's
-        # directory list name the same count.
-        shard:
-          - 0
-          - 1
-          - 2
-          - 3
-          - 4
-          - 5
-          - 6
-          - 7
-          - 8
-          - 9
-          - 10
-          - 11
-          - 12
-          - 13
-          - 14
-          - 15
-          - 16
-          - 17
-          - 18
-          - 19
-          - 20
-          - 21
-          - 22
-          - 23
-          - 24
-          - 25
-          - 26
-          - 27
-          - 28
-          - 29
-          - 30
-          - 31
-          - 32
-          - 33
-          - 34
-          - 35
-          - 36
-          - 37
-          - 38
-          - 39
-          - 40
-          - 41
-          - 42
-          - 43
-          - 44
-          - 45
-          - 46
-          - 47
-          - 48
-          - 49
-          - 50
-          - 51
-          - 52
-          - 53
-          - 54
-          - 55
-          - 56
-          - 57
-          - 58
-          - 59
-          - 60
-          - 61
-          - 62
-          - 63
-          - 64
-          - 65
-          - 66
-          - 67
-          - 68
-          - 69
-          - 70
-          - 71
-          - 72
-          - 73
-          - 74
-          - 75
-          - 76
-          - 77
-          - 78
-          - 79
-          - 80
-          - 81
-          - 82
-          - 83
-          - 84
-          - 85
-          - 86
-          - 87
-          - 88
-          - 89
-          - 90
-          - 91
-          - 92
-          - 93
-          - 94
-          - 95
-          - 96
-          - 97
-          - 98
-          - 99
-          - 100
-          - 101
-          - 102
-          - 103
-          - 104
-          - 105
-          - 106
-          - 107
-          - 108
-          - 109
-          - 110
-          - 111
-          - 112
-          - 113
-          - 114
-          - 115
-          - 116
-          - 117
-          - 118
-          - 119
-          - 120
-          - 121
-          - 122
-          - 123
-          - 124
-          - 125
-          - 126
-          - 127
-          - 128
-          - 129
-          - 130
-          - 131
-          - 132
-          - 133
-          - 134
-          - 135
-          - 136
-          - 137
-          - 138
-          - 139
-          - 140
-          - 141
-          - 142
-          - 143
-          - 144
-          - 145
-          - 146
-          - 147
-          - 148
-          - 149
-          - 150
-          - 151
-          - 152
-          - 153
-          - 154
-          - 155
-          - 156
-          - 157
-          - 158
-          - 159
-          - 160
-          - 161
-          - 162
-          - 163
-          - 164
-          - 165
-          - 166
-          - 167
-          - 168
-          - 169
-          - 170
-          - 171
-          - 172
-          - 173
-          - 174
-          - 175
-          - 176
-          - 177
-          - 178
-          - 179
-          - 180
-          - 181
-          - 182
-          - 183
-          - 184
-          - 185
-          - 186
-          - 187
-          - 188
-          - 189
-          - 190
-          - 191
+        # The shards of mutants-plan, out of 512: the work step names the same
+        # count.
+        shard: ${{ fromJSON(needs.mutants-plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Forensic history of the silent runner deaths (6 runs, always the same
@@ -308,14 +190,14 @@ jobs:
       # If a BASELINE build ever ENOMEMs under this cap, raise the build
       # headroom deliberately — never by re-opening the test-phase hole.
       #
-      # Exit 2 (missed) and 3 (timeouts) are verdicts: recorded in
-      # mutants-exit-code.txt for mutants-summary to judge against
-      # .cargo/mutants-dispositions.toml. Anything else (1 usage · 4 baseline
-      # failure · 70 internal error) fails the shard on the spot — no
-      # disposition can excuse it. fail-fast off + the always() upload already
-      # let every shard finish and report, so no continue-on-error is needed.
-      # --cargo-arg=--locked reaches every cargo call cargo-mutants makes: a
-      # stale lockfile is a baseline failure, never a silent re-resolution.
+      # scripts/mutants-shard.sh runs the shard in two passes: the unit tests
+      # alone, then every test on what they left. Exit 2 (missed) and 3
+      # (timeouts) are verdicts: recorded in mutants-exit-code.txt for
+      # mutants-summary to judge against .cargo/mutants-dispositions.toml.
+      # Anything else (1 usage · 4 baseline failure · 70 internal error) fails
+      # the shard on the spot — no disposition can excuse it. fail-fast off +
+      # the always() upload already let every shard finish and report, so no
+      # continue-on-error is needed.
       # The engine is two crates, the core and its GS1 crate: both are
       # mutated, and each mutant runs the tests of both (--test-package),
       # because the core's payload and wire tests kill GS1 mutants too, as
@@ -337,23 +219,13 @@ jobs:
       # disposition, never excluded (.cargo/mutants.toml); a test phase that
       # would outlast 3× surfaces as an undispositioned TIMEOUT and fails the
       # verdict, so a too-short timeout is loud, never hidden.
-      - name: cargo mutants (shard ${{ matrix.shard }}/192)
+      - name: cargo mutants (shard ${{ matrix.shard }}/512)
         run: |
           ulimit -v 6291456
-          status=0
-          cargo mutants -p qrcode-ai-gs1 -p qrcode-barcode-scanner --test-package qrcode-ai-gs1,qrcode-barcode-scanner --in-place --cargo-arg=--locked --sharding round-robin --shard ${{ matrix.shard }}/192 --minimum-test-timeout 120 --timeout-multiplier 3 -- --all-features || status=$?
-          echo "$status" > mutants-exit-code.txt
-          case "$status" in
-            0|2|3)
-              echo "cargo-mutants exited $status: judged by mutants-summary"
-              ;;
-            *)
-              echo "::error::cargo-mutants exited $status on shard ${{ matrix.shard }} (1 usage, 4 baseline failure, 70 internal error)"
-              exit "$status"
-              ;;
-          esac
+          scripts/mutants-shard.sh ${{ matrix.shard }} 512
         env:
           NEXTEST_TEST_THREADS: "2"
+          NEXTEST_PROFILE: mutants
         timeout-minutes: 85
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -362,9 +234,10 @@ jobs:
           path: |
             mutants.out
             mutants-exit-code.txt
+            every-test
             mem-telemetry.log
 
-  # The mutation verdict: all 192 shards judged together. A missing or
+  # The mutation verdict: every shard of the plan judged together. A missing or
   # unfinished shard, a baseline failure, a tool-level exit code, or any
   # MISSED / TIMEOUT mutant without a covering entry in
   # .cargo/mutants-dispositions.toml fails this job, and with it the run.
@@ -375,7 +248,7 @@ jobs:
   # not stale. `!cancelled()`, not `always()`: red shards still get judged,
   # a cancelled run has nothing to judge.
   mutants-summary:
-    needs: mutants
+    needs: [mutants-plan, mutants]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -387,16 +260,20 @@ jobs:
           path: mutants-shards
       - name: the gate's own scenarios
         run: python3 scripts/check-mutants-outcome.py --self-test
-      # 0..191 spelled out (= the matrix): a shard whose artifact never
-      # arrived is a named failure, not a silently shorter list.
+      # The shards of the plan spelled out (= the matrix): a shard whose
+      # artifact never arrived is a named failure, not a silently shorter list.
+      # An entry of another part is not measured here, not stale (--partial).
       - name: every missed or timed-out mutant is dispositioned
         if: ${{ !cancelled() }}
-        run: >
-          python3 scripts/check-mutants-outcome.py
-          --dispositions .cargo/mutants-dispositions.toml
-          --exclusions .cargo/mutants.toml
-          --markdown "$GITHUB_STEP_SUMMARY"
-          mutants-shards/mutants-report-shard-{0..191}
+        env:
+          SHARDS: ${{ needs.mutants-plan.outputs.shards }}
+        run: |
+          folders=(); for shard in $(jq -r '.[]' <<< "$SHARDS"); do folders+=("mutants-shards/mutants-report-shard-$shard"); done
+          python3 scripts/check-mutants-outcome.py \
+            --dispositions .cargo/mutants-dispositions.toml \
+            --exclusions .cargo/mutants.toml \
+            --markdown "$GITHUB_STEP_SUMMARY" \
+            --partial "${folders[@]}"
 
   fuzz:
     runs-on: ubuntu-24.04

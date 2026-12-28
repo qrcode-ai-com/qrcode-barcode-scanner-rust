@@ -5,8 +5,9 @@
 # integration tests), and that grouping only exists under nextest. Plain
 # `cargo test` runs them fully parallel, so a loaded machine flakes the
 # BASELINE of local + sharded-CI mutants runs (observed 2026-07-05 under
-# three concurrent builds). Trailing `-- --all-features` args stay valid
-# (a cargo build flag, shared by both harnesses).
+# three concurrent builds). Give `--all-features` to `cargo mutants` itself,
+# before any `--`: what follows a `--` reaches the test phase only, and the
+# crate is then compiled twice for each mutant, once without the features.
 test_tool = "nextest"
 #
 # The `fuzzing::` bridge (lib.rs `#[cfg(fuzzing)] pub mod fuzzing`) exists
@@ -35,11 +36,18 @@ test_tool = "nextest"
 # mutants resurface as MISSED in the weekly report and get re-anchored.
 #
 # Same class again: the `#[cfg(not(feature = "engine-qr-grid"))]` stubs of
-# `Run::look_closer` and `Run::look` (ladder.rs 2058 and 2064), compiled only
+# `Run::look_closer` and `Run::look` (ladder.rs 2063 and 2069), compiled only
 # without the scanner's own reader, and those of `Run::look_finer` and
-# `StageFormats::looks_finer` (2052 and 2811), compiled only without
+# `StageFormats::looks_finer` (2057 and 2817), compiled only without
 # `engine-rxing`. The looks themselves, just above, share their names and stay
 # generated.
+#
+# Code of the tests alone. cargo-mutants leaves out what `#[cfg(test)]` marks,
+# not what `#[cfg(all(test, feature = "…"))]` marks: 421 of the 12,512 mutants
+# of 2026-12-28 changed a helper of a test, and a test that still passes says
+# nothing about the engine then. The modules are named by their path, the
+# helpers by their name, the file of the record by `exclude_globs`. A new block
+# of that kind goes here too.
 #
 # Below the bridge class: the PROVEN-EQUIVALENT mutants — the 14 of the
 # 2026-07-05 full-file proof runs (argued in commit 63d5895) and the ones
@@ -88,7 +96,7 @@ test_tool = "nextest"
 #   Both replace `* 1_000.0` with `/ 1_000.0` in a stage-scope seconds→ms
 #   conversion (`started.elapsed().as_secs_f64() * 1_000.0`). They shrink the
 #   reported `ms` by 1e6 to a smaller-but-still-positive value.
-#   1626:49  Run::rescue_stage `ms`  ·  2118:49  Run::stage `ms`
+#   1626:49  Run::rescue_stage `ms`  ·  2123:49  Run::stage `ms`
 #   The three KILLABLE siblings are caught (ladder_mutant_kills): the `+ 1000`
 #   inflations blow past the `stage.ms <= total_ms` sub-interval invariant
 #   (2101 `+`, and the rescue unit's `rescue.ms < 100`), and the TOTAL-scope
@@ -136,12 +144,17 @@ test_tool = "nextest"
 # builder_threads_custom_limits_into_the_scan aborts.) Excluding one would
 # hide a real behavioral catch. Line drift stays safe, same direction as the
 # equivalents: it resurfaces in the weekly report.
+exclude_globs = ["crates/qrcode-ai-scanner/src/engine/qr_record.rs"]
 exclude_re = [
     "replace (fuzzing|fuzz_api)::",
     " in (fuzzing|fuzz_api)::",
+    "(replace| in) (tests|qr_codes_alone|second_look|codewords)::",
+    "(replace| in) (reading_little|inject_probe_panic)( |$)",
+    "code128\\.rs:.*(replace| in) symbol( |$)",
+    "replace (Unread::at|Stone::around) ->",
     "locate\\.rs:(29[7-9]|30[01]):\\d+: .*Binarized<'a>::black",
-    "ladder\\.rs:20(52|58|64):9: replace Run<'_>::look",
-    "ladder\\.rs:2811:9: replace StageFormats::looks_finer",
+    "ladder\\.rs:20(57|63|69):9: replace Run<'_>::look",
+    "ladder\\.rs:2817:9: replace StageFormats::looks_finer",
     "transform\\.rs:401:87: replace \\+ with \\* in downscale_to",
     "transform\\.rs:404:96: replace \\+ with \\* in downscale_to",
     "transform\\.rs:513:45: replace - with . in windowed_extremum_strided",
@@ -156,7 +169,7 @@ exclude_re = [
     "zigzag\\.rs:67:37: replace % with \\+ in mask_bit",
     "lib\\.rs:188:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
     "ladder\\.rs:1626:49: replace \\* with / in Run",
-    "ladder\\.rs:2118:49: replace \\* with / in Run",
+    "ladder\\.rs:2123:49: replace \\* with / in Run",
     "bitstream\\.rs:341:42: replace \\| with \\^ in double_byte",
     "bitstream\\.rs:64:30: replace \\| with \\^ in Bits",
     "uec\\.rs:78:30: replace \\+ with \\* in berlekamp_massey",

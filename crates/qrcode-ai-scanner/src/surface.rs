@@ -689,6 +689,14 @@ mod tests {
     }
 
     #[test]
+    fn a_module_is_read_over_its_central_half_when_its_pixels_allow_it() {
+        assert_eq!(module_lattice(1.0), [0.0; 3]);
+        for pitch in [2.0, 3.0, 8.0] {
+            assert_eq!(module_lattice(pitch), [-0.25, 0.0, 0.25], "{pitch}");
+        }
+    }
+
+    #[test]
     fn a_sound_copy_has_four_clear_modules_on_each_side_at_every_size() {
         for text in TEXTS {
             for scale in [1, 2, 3, 5, 8] {
@@ -969,6 +977,65 @@ mod tests {
         assert!(corner.iter().all(|side| side.clear == Some(4.0)));
     }
 
+    /// The quiet zone of a version 2 symbol of six pixels a module, with a
+    /// black rectangle of these columns and rows, in pixels. The symbol starts
+    /// at the pixel 24 of both.
+    fn quiet_zone_with(
+        columns: std::ops::Range<usize>,
+        rows: std::ops::Range<usize>,
+    ) -> [QuietSide; 4] {
+        let drawn = Drawn {
+            scale: 6,
+            ..Drawn::of(TEXTS[1])
+        };
+        let (image, footprint) = drawn.image();
+        let mut data = image.data().to_vec();
+        for y in rows {
+            data[y * image.width() as usize..][columns.clone()].fill(BLACK);
+        }
+        let marked = LumaImage::new(data, image.width(), image.height());
+        measure(&marked, &footprint, Some(drawn.version))
+            .expect("a surface")
+            .quiet_zone
+    }
+
+    #[test]
+    fn a_mark_shorter_than_a_module_stops_no_clear_space() {
+        // half a module of ink, one module above the symbol
+        assert_eq!(quiet_zone_with(42..45, 12..18), sides([4.0; 4], [4.0; 4]));
+        assert_eq!(
+            quiet_zone_with(42..48, 12..18),
+            sides([1.0, 4.0, 4.0, 4.0], [4.0; 4])
+        );
+    }
+
+    #[test]
+    fn only_the_first_module_of_the_space_may_hold_a_part_of_the_symbol() {
+        // beside the dark row of a finder pattern, for half a module: what lies
+        // under one module away may be that row, cut by a short outline
+        let beside_the_pattern = 24..66;
+        assert_eq!(
+            quiet_zone_with(beside_the_pattern.clone(), 18..21),
+            sides([4.0; 4], [4.0; 4])
+        );
+        assert_eq!(
+            quiet_zone_with(beside_the_pattern, 15..18),
+            sides([1.0, 4.0, 4.0, 4.0], [4.0; 4])
+        );
+    }
+
+    #[test]
+    fn a_mark_one_module_long_is_seen_at_both_ends_of_a_side() {
+        // beside the first of the 25 modules, then beside the last
+        for first_column in [24, 24 + 24 * 6] {
+            assert_eq!(
+                quiet_zone_with(first_column..first_column + 6, 12..18),
+                sides([1.0, 4.0, 4.0, 4.0], [4.0; 4]),
+                "at the column {first_column}"
+            );
+        }
+    }
+
     /// The light falls to a fifth across the picture: the paper of the dim
     /// side is darker there than the middle of the tones of the whole symbol.
     #[test]
@@ -1128,6 +1195,43 @@ mod tests {
             let mixed = image.data().iter().map(|grey| (*grey).max(ink)).collect();
             let mixed = LumaImage::new(mixed, image.width(), image.height());
             assert!(told(&mixed).iter().all(|tones| *tones == (255, 200)));
+        }
+    }
+
+    /// A stain or a glint one module wide, across the rows that say the tones:
+    /// less than a fifth of any window, so the tones there stay those of the
+    /// symbol.
+    #[test]
+    fn the_noise_of_a_window_is_neither_of_its_two_tones() {
+        let read = Read {
+            fit: 1.0,
+            light_on_dark: false,
+            dark: 100,
+            light: 200,
+        };
+        let drawn = Drawn {
+            ink: 100,
+            paper: 200,
+            ..Drawn::of(TEXTS[1])
+        };
+        let (image, footprint) = drawn.image();
+        let corners = <[Point; 4]>::try_from(footprint.points.as_slice()).unwrap();
+        let to_image = Homography::unit_square_to_quad(corners.map(|p| (p.x, p.y))).unwrap();
+        // the module 12 of the first rows, four pixels wide, after four of margin
+        let columns = (4 + 12) * 4..(4 + 13) * 4;
+        for noise in [BLACK, WHITE] {
+            let mut data = image.data().to_vec();
+            for y in 4 * 4..(4 + DEPTH) * 4 {
+                data[y * image.width() as usize..][columns.clone()].fill(noise);
+            }
+            let grid = Grid {
+                img: &LumaImage::new(data, image.width(), image.height()),
+                to_image,
+                size: drawn.version * 4 + 17,
+            };
+            for one in tones_beside(&grid, Side(0), read) {
+                assert_eq!((one.ground, one.other), (200, 100), "{noise}");
+            }
         }
     }
 
