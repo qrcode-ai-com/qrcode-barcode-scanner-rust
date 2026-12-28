@@ -46,7 +46,7 @@ entry to the MCP configuration of your client:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3"]
+      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.4"]
     }
   }
 }
@@ -92,13 +92,13 @@ in your project.
 Claude Code:
 
 ```sh
-claude mcp add --transport stdio qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3
+claude mcp add --transport stdio qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.4
 ```
 
 Codex:
 
 ```sh
-codex mcp add qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3
+codex mcp add qrscan -- npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.4
 ```
 
 VS Code reads `mcpServers` from a file named `.mcp.json` at the root of your
@@ -122,7 +122,7 @@ desktop app such as Claude Desktop has no open project, so name a folder there:
   "mcpServers": {
     "qrscan": {
       "command": "npx",
-      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3"],
+      "args": ["--yes", "--ignore-scripts", "@qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.4"],
       "env": { "QRSCAN_MCP_ALLOWED_DIRECTORIES": "/absolute/path/to/your/pictures" }
     }
   }
@@ -145,18 +145,18 @@ you open the client; it downloads everything, loads the engine and prints both
 versions:
 
 ```sh
-npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3 --version
+npx --yes --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.4 --version
 ```
 
 ```text
-qrscan-mcp 0.4.3, scanner engine 0.15.0
+qrscan-mcp 0.4.4, scanner engine 0.16.0
 ```
 
 For the shortest start, and for a computer without a connection to npm, install
 the package once and start it with Node.js:
 
 ```sh
-npm install --prefix ./qrscan-mcp-install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3
+npm install --prefix ./qrscan-mcp-install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.4
 ```
 
 ```json
@@ -206,8 +206,8 @@ How do I connect this QR code and barcode scanner to my MCP client, and how do I
 
 </details>
 
-[![Add to Cursor](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/cursor-v1.svg)](https://cursor.com/install-mcp?name=qrscan&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCJAcXJjb2RlLWFpLWNvbS9xcmNvZGUtYmFyY29kZS1zY2FubmVyLW1jcEAwLjQuMyJdfQ%3D%3D)
-[![Add to VS Code](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/vscode-v1.svg)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522qrscan%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522--yes%2522%252C%2522--ignore-scripts%2522%252C%2522%2540qrcode-ai-com%252Fqrcode-barcode-scanner-mcp%25400.4.3%2522%255D%257D)
+[![Add to Cursor](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/cursor-v1.svg)](https://cursor.com/install-mcp?name=qrscan&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyItLXllcyIsIi0taWdub3JlLXNjcmlwdHMiLCJAcXJjb2RlLWFpLWNvbS9xcmNvZGUtYmFyY29kZS1zY2FubmVyLW1jcEAwLjQuNCJdfQ%3D%3D)
+[![Add to VS Code](https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/actions/vscode-v1.svg)](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522qrscan%2522%252C%2522command%2522%253A%2522npx%2522%252C%2522args%2522%253A%255B%2522--yes%2522%252C%2522--ignore-scripts%2522%252C%2522%2540qrcode-ai-com%252Fqrcode-barcode-scanner-mcp%25400.4.4%2522%255D%257D)
 
 Open your editor to review the pinned MCP configuration before adding it. Node.js must already be installed. The server can read the pictures of the project open in your editor; set `QRSCAN_MCP_FILE_ACCESS` to `off` to prevent it.
 
@@ -316,7 +316,7 @@ One scan reads QR codes and barcodes of different formats in the same picture.
 | Other linear | Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen |
 
 The server uses the engine
-[`@qrcode-ai-com/qrcode-barcode-scanner` 0.15.0](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.15.0),
+[`@qrcode-ai-com/qrcode-barcode-scanner` 0.16.0](https://www.npmjs.com/package/@qrcode-ai-com/qrcode-barcode-scanner/v/0.16.0),
 which runs on macOS (Apple silicon and Intel), Linux (x64 and ARM64 with glibc,
 x64 with musl) and Windows x64. The engine page states the
 [known limits of each format](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
@@ -387,7 +387,7 @@ client for JavaScript. Install both packages in an empty folder:
 
 ```sh
 npm init --yes
-npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.3 @modelcontextprotocol/client@2.3.1
+npm install --save-exact --ignore-scripts @qrcode-ai-com/qrcode-barcode-scanner-mcp@0.4.4 @modelcontextprotocol/client@2.3.1
 curl --fail --location --remote-name https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
 ```
 
@@ -449,7 +449,7 @@ gives no score:
 
 ```json
 {
-  "versions": { "scanner": "0.15.0", "pipeline": 6, "score_contract": 6 },
+  "versions": { "scanner": "0.16.0", "pipeline": 7, "score_contract": 6 },
   "score": null
 }
 ```
@@ -472,6 +472,16 @@ earlier versions that start with `initialize`. It has no HTTP address.
 | A visible code is not read. | Ask for `profile: "full"`, or use a sharper picture cropped around the code. |
 
 ## Upgrading
+
+**From 0.4.3.** The scanner engine is 0.16.0, see
+[what changed in 0.16.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/CHANGELOG.md).
+An EAN-13 or UPC-A barcode now reads in a picture cut at its bars, and the `full` profile
+reads more QR codes that are small, blurred or covered at a corner. Scans sent
+together wait their turn: two run at a time and up to 32 more wait, in the order
+they came. `QRSMCP_BUSY` is the answer only past that, and `qrscan://limits` gives
+the new limit as `waiting`. `versions.pipeline` in the report is 7, and `engines`
+says `qr_grid` where it said `rqrr`: a program that compares them has to accept the
+new values.
 
 **From 0.4.2.** The scanner engine is 0.15.0, see
 [what changed in 0.15.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/CHANGELOG.md).
@@ -531,7 +541,7 @@ runs it on Linux x64 with Node.js 22 and 24, before and after publication.
 ## License and maintainers
 
 Created and maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US),
-a product of **SuperNovae Studio**. Adapter 0.4.3 is distributed under the
+a product of **SuperNovae Studio**. Adapter 0.4.4 is distributed under the
 **MIT License**; see [LICENSE](LICENSE). The engine it installs is
 `MIT AND Apache-2.0 AND ISC` and ships its own license files and the GS1 `NOTICE`.
 Adapter 0.3.1 and older keep the license they were published with,

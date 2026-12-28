@@ -95,7 +95,7 @@ try {
   });
   record("full-exact-report", () => {
     const report = parse(run(fixture), 0);
-    assert.deepEqual(report.versions, { scanner: pinned, pipeline: 6, score_contract: 6 });
+    assert.deepEqual(report.versions, { scanner: pinned, pipeline: 7, score_contract: 6 });
     assert.equal(report.trace.budget_exhausted, false);
     assert.equal(report.detections.length, 1);
     assert.equal(report.detections[0].symbology, "qr_code");
@@ -112,7 +112,7 @@ try {
   });
   for (const profile of ["fast", "frame", "full"]) record(`mixed-qr-code128-${profile}`, () => {
     const report = parse(run(mixedFixture, ["--profile", profile]), 0);
-    assert.deepEqual(report.versions, { scanner: pinned, pipeline: 6, score_contract: 6 });
+    assert.deepEqual(report.versions, { scanner: pinned, pipeline: 7, score_contract: 6 });
     assert.equal(report.trace.budget_exhausted, false);
     assert.deepEqual(report.detections.map(({ symbology, content }) => ({ symbology, text: content.text, raw: content.raw })).sort((a, b) => a.symbology.localeCompare(b.symbology)), [
       { symbology: "code128", text: "STOCK-4827", raw: Buffer.from("STOCK-4827").toString("base64") },

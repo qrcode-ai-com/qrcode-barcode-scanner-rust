@@ -36,12 +36,12 @@ for (const file of ["README.md", "LICENSE", "scan-report.schema.json", "src/cli.
 copyFileSync(join(here, "readme-consumer.mjs"), join(consumer, "readme-probe.mjs"));
 execFileSync(process.execPath, ["readme-probe.mjs"], { cwd: consumer, encoding: "utf8", timeout: 120_000 });
 copyFileSync(join(consumer, "readme-example-receipt.json"), join(evidence, "readme-example-receipt.json"));
-// Frozen v0.15.0 (a807a04) schema, byte-for-byte; update with the engine pin.
-const pinnedEngineSchemaSha256 = "55587115866b79418684a289afbe259eaff2217a514583acd2d216761c00b38b";
+// Frozen v0.16.0 (5ea7888) schema, byte-for-byte; update with the engine pin.
+const pinnedEngineSchemaSha256 = "ac71664bb10d016769f89b718fcb8472c3354e05e232b453a9c62108107527be";
 assert.equal(createHash("sha256").update(readFileSync(join(installed, "scan-report.schema.json"))).digest("hex"), pinnedEngineSchemaSha256, "the packaged schema is the pinned engine release's schema");
 assert.deepEqual(readFileSync(join(installed, "LICENSE")), readFileSync(join(source, "LICENSE")));
 const locked = JSON.parse(readFileSync(join(consumer, "package-lock.json")));
-assert.equal(locked.packages["node_modules/@qrcode-ai-com/qrcode-barcode-scanner"].version, "0.15.0");
+assert.equal(locked.packages["node_modules/@qrcode-ai-com/qrcode-barcode-scanner"].version, "0.16.0");
 assert.equal(locked.packages["node_modules/@modelcontextprotocol/server"].version, "2.3.1");
 assert.equal(locked.packages["node_modules/zod"].version, "4.6.7");
 const oversized = spawn(process.execPath, [join(installed, "src/cli.mjs")], { cwd: consumer, env: { PATH: process.env.PATH }, stdio: ["pipe", "pipe", "pipe"] });
@@ -81,7 +81,7 @@ copyFileSync(join(consumer, "workspace-receipt.json"), join(evidence, "workspace
 // The two questions the command answers without starting a server; the version loads the native engine.
 const command = (...args) => spawnSync(process.execPath, [join(installed, "src/cli.mjs"), ...args], { cwd: consumer, env: { PATH: process.env.PATH }, input: "", encoding: "utf8", timeout: 60_000 });
 const versionAnswer = command("--version");
-assert.deepEqual([versionAnswer.status, versionAnswer.stdout, versionAnswer.stderr], [0, "qrscan-mcp 0.4.3, scanner engine 0.15.0\n", ""]);
+assert.deepEqual([versionAnswer.status, versionAnswer.stdout, versionAnswer.stderr], [0, "qrscan-mcp 0.4.4, scanner engine 0.16.0\n", ""]);
 const help = command("--help");
 assert.equal(help.status, 0, help.stderr);
 for (const said of ["scan_file", "scan_image", "QRSCAN_MCP_ALLOWED_DIRECTORIES", "QRSCAN_MCP_FILE_ACCESS", "QRSCAN_MCP_MAX_INPUT_BYTES"]) assert.ok(help.stdout.includes(said), `--help names ${said}`);

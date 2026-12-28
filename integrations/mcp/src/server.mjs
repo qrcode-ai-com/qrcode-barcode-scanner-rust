@@ -4,8 +4,8 @@ import { CLIENT_CAPABILITIES_META_KEY, inputRequired, inputResponse, McpServer, 
 import { z } from "zod/v4";
 import { directoriesFromRoots, fileAccessFromEnvironment, imageFromFile, MAX_PATH, notAnImage, Refusal, setting } from "./file-access.mjs";
 
-export const ENGINE_VERSION = "0.15.0";
-export const ADAPTER_VERSION = "0.4.3";
+export const ENGINE_VERSION = "0.16.0";
+export const ADAPTER_VERSION = "0.4.4";
 // A call that names no profile runs fast, whose 800 ms budget suits one uploaded image. frame's 80 ms
 // suits a camera frame: when the pyramid stage alone outlasts it, the direct stage never runs, and a
 // barcode only that stage reads is missing from a report flagged budget_exhausted.
@@ -156,7 +156,7 @@ export function createScannerServer(limits = limitsFromEnvironment()) {
     }
   }
 
-  server.registerResource("scan-report-schema", SCHEMA_URI, { title: `Scanner ${ENGINE_VERSION} report schema`, mimeType: "application/schema+json", description: "The published JSON Schema of the scan report; pipeline 6, score contract 6. A tool result adds codes, complete and note in front of it." }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: "application/schema+json", text: schema }] }));
+  server.registerResource("scan-report-schema", SCHEMA_URI, { title: `Scanner ${ENGINE_VERSION} report schema`, mimeType: "application/schema+json", description: "The published JSON Schema of the scan report; pipeline 7, score contract 6. A tool result adds codes, complete and note in front of it." }, async (uri) => ({ contents: [{ uri: uri.href, mimeType: "application/schema+json", text: schema }] }));
   server.registerResource("scanner-limits", "qrscan://limits", { title: "What this server reads and its limits", description: "The folders scan_file can read now, and the size, pixel and concurrency limits.", mimeType: "application/json" }, async (uri, context) => {
     const { ask, directories: allowed } = await readable(context);
     if (ask) return ask;
