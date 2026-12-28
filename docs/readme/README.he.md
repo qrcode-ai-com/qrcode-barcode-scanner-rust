@@ -308,7 +308,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | איפה | מה אפשר לעשות |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), ולעורכים דומים [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | לחיצה ימנית על תמונה בפרויקט מציגה את הטקסט של כל קוד<br><span dir="ltr">`code --install-extension qrcode-ai-com.qrcode-barcode-scanner`</span> |
-| [Firefox](https://addons.mozilla.org/he/firefox/addon/qr-code-barcode-scanner/) | קריאת קוד QR או ברקוד מדף אינטרנט, מצילום מסך או מקובץ |
+| [Firefox](https://addons.mozilla.org/he/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | קריאת קוד QR או ברקוד מדף אינטרנט, מצילום מסך או מקובץ |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | הוספת הטקסט מהקודים שבתמונה בכספת שלכם ישירות לפתק |
 | [WordPress](https://he.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | סורק בדף באתר שלכם, עם בלוק או שורטקוד |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | מודול סורק בדפי האתר |

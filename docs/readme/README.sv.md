@@ -239,7 +239,7 @@ Vill du hellre utgå från ditt programspråk? De svenska sidorna om [SDK:t för
 | Var | Vad du kan göra |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), och [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) för liknande redigerare | Högerklicka på en bild i projektet så visas texten i varje kod<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/sv-SE/firefox/addon/qr-code-barcode-scanner/) | Läs en QR-kod eller streckkod på en webbsida, i en skärmbild eller i en fil |
+| [Firefox](https://addons.mozilla.org/sv-SE/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Läs en QR-kod eller streckkod på en webbsida, i en skärmbild eller i en fil |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Infoga texten från koderna i en bild i ditt valv direkt i anteckningen |
 | [WordPress](https://sv.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Lägg en skanner på en sida på din webbplats, med ett block eller en kortkod |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Lägg till en skannermodul på webbplatsens sidor |

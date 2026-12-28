@@ -239,7 +239,7 @@ Nếu muốn bắt đầu từ ngôn ngữ lập trình của mình, hãy xem tr
 | Ở đâu | Bạn làm được gì |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), và [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) cho các trình soạn thảo tương tự | Nhấp chuột phải vào ảnh trong dự án: nội dung của từng mã sẽ hiện ra<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/vi/firefox/addon/qr-code-barcode-scanner/) | Đọc mã QR hoặc mã vạch trên trang web, trong ảnh chụp màn hình hoặc trong tệp |
+| [Firefox](https://addons.mozilla.org/vi/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Đọc mã QR hoặc mã vạch trên trang web, trong ảnh chụp màn hình hoặc trong tệp |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Chèn vào ghi chú nội dung các mã trong một ảnh của vault |
 | [WordPress](https://vi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Thêm trình quét vào một trang của website bằng khối hoặc shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Thêm mô-đun trình quét vào các trang của website |

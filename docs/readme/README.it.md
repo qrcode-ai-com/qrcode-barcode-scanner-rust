@@ -239,7 +239,7 @@ Se preferisci partire dal tuo linguaggio di programmazione, le pagine in italian
 | Dove | Che cosa ci fai |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner) e, per gli editor compatibili, [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Clic destro su un’immagine del progetto: compare il testo di ogni codice<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/it/firefox/addon/qr-code-barcode-scanner/) | Leggere un QR code o un codice a barre che vedi in una pagina, in uno screenshot o in un file |
+| [Firefox](https://addons.mozilla.org/it/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Leggere un QR code o un codice a barre che vedi in una pagina, in uno screenshot o in un file |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Inserire in una nota il testo dei codici di un’immagine del tuo vault |
 | [WordPress](https://it.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Mettere un lettore in una pagina del sito, con un blocco o uno shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Mettere un modulo di lettura nelle pagine del sito |

@@ -239,7 +239,7 @@ Bi raje začeli pri svojem programskem jeziku? Slovenski strani o [SDK-ju za kod
 | Kje | Kaj lahko naredite |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), za podobne urejevalnike pa [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Z desno tipko kliknete sliko v projektu in vidite besedilo vsake kode<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/sl/firefox/addon/qr-code-barcode-scanner/) | Preberete kodo QR ali črtno kodo s spletne strani, posnetka zaslona ali datoteke |
+| [Firefox](https://addons.mozilla.org/sl/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Preberete kodo QR ali črtno kodo s spletne strani, posnetka zaslona ali datoteke |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | V zapisek vstavite besedilo kod s slike v svojem sefu |
 | [WordPress](https://sl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Na stran svojega spletišča postavite bralnik z blokom ali kratko kodo |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Na strani spletišča dodate modul z bralnikom |

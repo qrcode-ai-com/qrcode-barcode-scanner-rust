@@ -239,7 +239,7 @@ Pour partir de votre langage, ouvrez la page en français du [SDK scanner QR cod
 | Où | Ce que vous y faites |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), et [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) pour les éditeurs voisins | Clic droit sur une image du projet : le texte de chaque code s’affiche<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/fr/firefox/addon/qr-code-barcode-scanner/) | Lire un QR code ou un code-barres vu dans une page, une capture d’écran ou un fichier |
+| [Firefox](https://addons.mozilla.org/fr/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lire un QR code ou un code-barres vu dans une page, une capture d’écran ou un fichier |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Insérer dans une note le texte des codes d’une image du coffre |
 | [WordPress](https://fr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Ajouter un scanner à une page du site, avec un bloc ou un code court |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Ajouter un module scanner aux pages du site |

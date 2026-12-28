@@ -239,7 +239,7 @@ Go, PHP தொகுப்புகள் `qrscan` கட்டளையை இ�
 | எங்கே | என்ன செய்யலாம் |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), இதே போன்ற எடிட்டர்களுக்கு [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | திட்டத்தில் உள்ள படத்தில் வலது கிளிக் செய்து ஒவ்வொரு குறியீட்டின் உரையையும் பார்க்கலாம்<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (ஆங்கிலத்தில்) | இணையப் பக்கம், திரைப்பிடிப்பு அல்லது கோப்பிலிருந்து QR குறியீட்டையோ பார்கோடையோ படிக்கலாம் |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (ஆங்கிலத்தில்)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | இணையப் பக்கம், திரைப்பிடிப்பு அல்லது கோப்பிலிருந்து QR குறியீட்டையோ பார்கோடையோ படிக்கலாம் |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | உங்கள் பெட்டகத்தில் உள்ள படத்தின் குறியீட்டு உரையைக் குறிப்பில் சேர்க்கலாம் |
 | [WordPress](https://ta.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | தொகுதி அல்லது குறுங்குறியீடு மூலம் உங்கள் தளத்தின் பக்கத்தில் ஸ்கேனரை வைக்கலாம் |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | தளத்தின் பக்கங்களில் ஸ்கேனர் கூறு ஒன்றைச் சேர்க்கலாம் |

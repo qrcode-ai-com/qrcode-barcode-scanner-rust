@@ -239,7 +239,7 @@ Lebih suka bermula dengan bahasa pengaturcaraan anda? Halaman bahasa Melayu tent
 | Di mana | Apa yang boleh dibuat |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), dan [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) untuk editor yang serupa | Klik kanan imej dalam projek untuk melihat teks setiap kod<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (dalam bahasa Inggeris) | Baca kod QR atau kod bar daripada halaman web, tangkapan skrin atau fail |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (dalam bahasa Inggeris)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Baca kod QR atau kod bar daripada halaman web, tangkapan skrin atau fail |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Masukkan teks kod daripada imej dalam peti nota anda ke dalam nota |
 | [WordPress](https://ms.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Letakkan pengimbas pada halaman laman anda dengan blok atau kod ringkas |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Tambahkan modul pengimbas pada halaman laman web |

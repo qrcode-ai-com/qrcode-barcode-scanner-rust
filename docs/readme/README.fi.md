@@ -239,7 +239,7 @@ Lähdetkö mieluummin liikkeelle omasta ohjelmointikielestäsi? Suomenkieliset s
 | Missä | Mitä voit tehdä |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), samankaltaisille editoreille [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Napsauta projektin kuvaa hiiren oikealla painikkeella, niin näet jokaisen koodin tekstin<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/fi/firefox/addon/qr-code-barcode-scanner/) | Lue QR-koodi tai viivakoodi verkkosivulta, kuvakaappauksesta tai tiedostosta |
+| [Firefox](https://addons.mozilla.org/fi/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lue QR-koodi tai viivakoodi verkkosivulta, kuvakaappauksesta tai tiedostosta |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Lisää muistiinpanoon holvisi kuvassa olevien koodien teksti |
 | [WordPress](https://fi.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Lisää sivustosi sivulle lukija lohkolla tai lyhytkoodilla |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Lisää sivuston sivuille lukijamoduuli |

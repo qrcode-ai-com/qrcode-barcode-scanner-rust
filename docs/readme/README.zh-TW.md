@@ -241,7 +241,7 @@ Go 與 PHP 套件會呼叫 `qrscan` 指令，請先安裝這個指令。使用 A
 | 使用環境 | 可以做的事 |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner)，類似的編輯器請用 [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | 在專案中的圖片上按右鍵，就會顯示每個碼的內容<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/zh-TW/firefox/addon/qr-code-barcode-scanner/) | 讀取網頁、螢幕截圖或檔案中的 QR Code 與條碼 |
+| [Firefox](https://addons.mozilla.org/zh-TW/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | 讀取網頁、螢幕截圖或檔案中的 QR Code 與條碼 |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | 把儲存庫（vault）中圖片裡的碼轉成文字，插入筆記 |
 | [WordPress](https://tw.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | 用區塊或短代碼，在網站頁面加入掃描器 |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | 在網站頁面加入掃描器模組 |

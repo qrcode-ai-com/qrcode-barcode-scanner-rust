@@ -239,7 +239,7 @@ Jeśli wolisz wyjść od swojego języka programowania, zajrzyj na polskie stron
 | Gdzie | Co zrobisz |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), a dla podobnych edytorów [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Klikniesz obraz w projekcie prawym przyciskiem i zobaczysz tekst każdego kodu<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/pl/firefox/addon/qr-code-barcode-scanner/) | Odczytasz kod QR lub kod kreskowy ze strony, zrzutu ekranu albo pliku |
+| [Firefox](https://addons.mozilla.org/pl/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Odczytasz kod QR lub kod kreskowy ze strony, zrzutu ekranu albo pliku |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Wstawisz do notatki teksty kodów z obrazu w swoim sejfie |
 | [WordPress](https://pl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Dodasz skaner do strony swojej witryny blokiem lub shortcode’em |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Dodasz moduł skanera do stron witryny |

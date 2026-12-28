@@ -239,7 +239,7 @@ Kendi programlama dilinizden başlamak isterseniz Türkçe [QR kod okuyucu SDK](
 | Nerede | Ne yaparsınız |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), benzer editörler için [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Projedeki bir görsele sağ tıklarsınız, her kodun metni görünür<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/tr/firefox/addon/qr-code-barcode-scanner/) | Bir web sayfasındaki, ekran görüntüsündeki veya dosyadaki QR kodu ya da barkodu okursunuz |
+| [Firefox](https://addons.mozilla.org/tr/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Bir web sayfasındaki, ekran görüntüsündeki veya dosyadaki QR kodu ya da barkodu okursunuz |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Kasanızdaki bir görselin kodlarını okuyup metinlerini nota eklersiniz |
 | [WordPress](https://tr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Sitenizin bir sayfasına blok veya kısa kodla okuyucu eklersiniz |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Sitenizin sayfalarına okuyucu modülü eklersiniz |

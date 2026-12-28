@@ -239,7 +239,7 @@ Du willst von deiner Programmiersprache ausgehen? Die deutschen Seiten zum [QR-C
 | Wo | Was du dort machst |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), für verwandte Editoren auch [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Rechtsklick auf ein Bild im Projekt: Der Text jedes Codes wird angezeigt<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/de/firefox/addon/qr-code-barcode-scanner/) | QR-Codes und Barcodes auf einer Webseite, in einem Screenshot oder in einer Datei lesen |
+| [Firefox](https://addons.mozilla.org/de/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | QR-Codes und Barcodes auf einer Webseite, in einem Screenshot oder in einer Datei lesen |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Den Text der Codes aus einem Bild deines Vaults in eine Notiz einfügen |
 | [WordPress](https://de.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Eine Seite deiner Website mit einem Scanner ausstatten, per Block oder Shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Ein Scanner-Modul auf den Seiten deiner Website einbauen |

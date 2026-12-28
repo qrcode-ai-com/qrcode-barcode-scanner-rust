@@ -239,7 +239,7 @@ Viltu frekar byrja á forritunarmálinu þínu? Íslensku síðurnar um [SDK fyr
 | Hvar | Hvað þú getur gert |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), og [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) fyrir svipaða ritla | Hægrismella á mynd í verkefninu og sjá textann í hverjum kóða<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (á ensku) | Lesa QR-kóða eða strikamerki af vefsíðu, skjámynd eða úr skrá |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (á ensku)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lesa QR-kóða eða strikamerki af vefsíðu, skjámynd eða úr skrá |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Setja textann úr kóðum á mynd í hvelfingunni þinni inn í minnispunkt |
 | [WordPress](https://is.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Setja skanna á síðu á vefnum þínum með blokk eða stuttkóða |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Bæta skannaeiningu við síður vefsins |

@@ -239,7 +239,7 @@ Raději začnete od svého programovacího jazyka? České stránky o [SDK pro Q
 | Kde | Co tam můžete dělat |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), pro podobné editory [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Kliknout pravým tlačítkem na obrázek v projektu a zobrazit text každého kódu<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/cs/firefox/addon/qr-code-barcode-scanner/) | Přečíst QR kód nebo čárový kód z webové stránky, snímku obrazovky nebo souboru |
+| [Firefox](https://addons.mozilla.org/cs/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Přečíst QR kód nebo čárový kód z webové stránky, snímku obrazovky nebo souboru |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Vložit do poznámky text kódů z obrázku ve vašem trezoru |
 | [WordPress](https://cs.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Přidat čtečku na stránku webu pomocí bloku nebo shortcodu |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Přidat modul čtečky na stránky webu |

@@ -239,7 +239,7 @@ Vil du heller ta utgangspunkt i programmeringsspråket ditt? De norske sidene om
 | Hvor | Dette kan du gjøre |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), og [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) for lignende editorer | Høyreklikke på et bilde i prosjektet og se teksten i hver kode<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/nb-NO/firefox/addon/qr-code-barcode-scanner/) | Lese en QR-kode eller strekkode fra en nettside, et skjermbilde eller en fil |
+| [Firefox](https://addons.mozilla.org/nb-NO/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lese en QR-kode eller strekkode fra en nettside, et skjermbilde eller en fil |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Sette inn teksten fra kodene i et bilde fra hvelvet ditt i et notat |
 | [WordPress](https://nb.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Legge en skanner på en side med en blokk eller en kortkode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Legge en skannermodul på sidene til nettstedet |

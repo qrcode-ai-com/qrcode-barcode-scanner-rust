@@ -239,7 +239,7 @@ GoとPHPのパッケージは`qrscan`コマンドを呼び出すため、先に�
 | 使う場所 | できること |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner)、互換エディタ用の[Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | プロジェクト内の画像を右クリックして、コードの文字列を表示する<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/) | ウェブページ、スクリーンショット、ファイルのQRコードやバーコードを読み取る |
+| [Firefox](https://addons.mozilla.org/ja/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | ウェブページ、スクリーンショット、ファイルのQRコードやバーコードを読み取る |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | 保管庫にある画像のコードを読み取り、文字列をノートに挿入する |
 | [WordPress](https://ja.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | ブロックかショートコードで、サイトのページにスキャナーを置く |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | サイトのページにスキャナーのモジュールを置く |

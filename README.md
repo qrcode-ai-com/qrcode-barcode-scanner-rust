@@ -290,14 +290,16 @@ and its [guide](integrations/node-red/README.md) gives the two ways to install i
 The scanner is also public as an [Apify actor](https://apify.com/qrcode-ai-com/qrcode-barcode-scanner), a
 [napari plugin](https://napari-hub.org/plugins/napari-qrcode-barcode-scanner), a
 [JupyterLab extension](https://pypi.org/project/jupyterlab-qrcode-barcode-scanner/), a
-[Firefox add-on](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) and a
+[Firefox add-on](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/), a
+[Microsoft Edge add-on](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg), a
+[WordPress plugin](https://wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) and a
 [Joomla extension](https://extensions.joomla.org/extension/qr-code-barcode-scanner/). The
 [n8n node](https://www.npmjs.com/package/@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner) and the
 [Activepieces piece](https://www.npmjs.com/package/@qrcode-ai-com/piece-qrcode-barcode-scanner) install from npm.
 
-The extensions for Raycast, WordPress, Replicate, Chrome, Edge, Safari, Zapier, Make, Canva, Adobe Express and
-Photoshop are in [`integrations/`](integrations/) and are not in their stores yet. The [distribution guide](distribution/README.md) gives the
-state of each package and recipe.
+The extensions for Raycast, Replicate, Chrome, Safari, Zapier, Make, Canva, Adobe Express and Photoshop are in
+[`integrations/`](integrations/) and are not in their stores yet. The [distribution guide](distribution/README.md)
+gives the state of each package and recipe.
 
 <sub>Language, platform and host names and logos belong to their owners. They identify a runtime, a destination or a host and imply no endorsement.</sub>
 

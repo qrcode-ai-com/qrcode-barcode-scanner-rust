@@ -239,7 +239,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Где | Что можно сделать |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), для похожих редакторов [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Щёлкнуть изображение в проекте правой кнопкой и увидеть текст каждого кода<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/ru/firefox/addon/qr-code-barcode-scanner/) | Считать QR-код или штрихкод с веб-страницы, снимка экрана или из файла |
+| [Firefox](https://addons.mozilla.org/ru/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Считать QR-код или штрихкод с веб-страницы, снимка экрана или из файла |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Вставить в заметку текст кодов с изображения из вашего хранилища |
 | [WordPress](https://ru.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Добавить сканер на страницу сайта с помощью блока или шорткода |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Добавить модуль сканера на страницы сайта |

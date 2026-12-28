@@ -239,7 +239,7 @@ Begin je liever bij je eigen programmeertaal? De Nederlandse pagina’s over de 
 | Waar | Wat je ermee doet |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), en [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) voor vergelijkbare editors | Rechtsklik op een afbeelding in je project en je ziet de tekst van elke code<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/nl/firefox/addon/qr-code-barcode-scanner/) | Lees een QR-code of barcode op een webpagina, in een schermafbeelding of in een bestand |
+| [Firefox](https://addons.mozilla.org/nl/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lees een QR-code of barcode op een webpagina, in een schermafbeelding of in een bestand |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Zet de tekst van de codes in een afbeelding uit je kluis in je notitie |
 | [WordPress](https://nl.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Zet een scanner op een pagina van je site, met een blok of een shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Zet een scannermodule op de pagina’s van je site |

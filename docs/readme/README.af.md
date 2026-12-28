@@ -239,7 +239,7 @@ Begin jy liewer by jou programmeertaal? Die Afrikaanse bladsye oor die [SDK vir 
 | Waar | Wat jy kan doen |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), en [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) vir soortgelyke redigeerders | Regskliek op 'n beeld in die projek en sien die teks van elke kode<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (in Engels) | Lees 'n QR-kode of strepieskode van 'n webblad, 'n skermskoot of 'n lêer |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (in Engels)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Lees 'n QR-kode of strepieskode van 'n webblad, 'n skermskoot of 'n lêer |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Voeg die teks van die kodes in 'n beeld uit jou kluis in 'n nota in |
 | [WordPress](https://af.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Sit 'n skandeerder op 'n bladsy van jou webwerf met 'n blok of 'n kortkode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Voeg 'n skandeerdermodule by die bladsye van die webwerf |

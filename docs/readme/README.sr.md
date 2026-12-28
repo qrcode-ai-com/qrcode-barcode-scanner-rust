@@ -239,7 +239,7 @@ Radije biste krenuli od svog programskog jezika? Stranice na srpskom o [SDK-u za
 | Gde | Šta možete da uradite |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), a za slične uređivače [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Kliknete desnim tasterom na sliku u projektu i vidite tekst svakog koda<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/sr/firefox/addon/qr-code-barcode-scanner/) | Pročitate QR kod ili bar-kod sa veb-stranice, sa snimka ekrana ili iz datoteke |
+| [Firefox](https://addons.mozilla.org/sr/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Pročitate QR kod ili bar-kod sa veb-stranice, sa snimka ekrana ili iz datoteke |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Ubacite u belešku tekst kodova sa slike iz svog trezora |
 | [WordPress](https://sr.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Postavite skener na stranicu svog sajta pomoću bloka ili kratkog koda |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Dodate modul sa skenerom na stranice sajta |

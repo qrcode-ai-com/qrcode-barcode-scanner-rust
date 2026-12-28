@@ -239,7 +239,7 @@ Norite pradėti nuo savo programavimo kalbos? Lietuviški puslapiai apie [QR kod
 | Kur | Ką galite daryti |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), o panašiems redaktoriams [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Dešiniuoju pelės mygtuku spustelėti projekto vaizdą ir pamatyti kiekvieno kodo tekstą<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (anglų kalba) | Nuskaityti QR kodą arba brūkšninį kodą iš tinklalapio, ekrano nuotraukos ar failo |
+| [Firefox](https://addons.mozilla.org/en-US/firefox/addon/qr-code-barcode-scanner/) (anglų kalba)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Nuskaityti QR kodą arba brūkšninį kodą iš tinklalapio, ekrano nuotraukos ar failo |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Įterpti į užrašą kodų tekstą iš jūsų saugykloje esančio vaizdo |
 | [WordPress](https://lt.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Įdėti skaitytuvą į savo svetainės puslapį bloku arba trumpuoju kodu |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Pridėti skaitytuvo modulį svetainės puslapiuose |

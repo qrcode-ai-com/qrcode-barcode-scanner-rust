@@ -239,7 +239,7 @@ Kalau ingin mulai dari bahasa pemrograman Anda, buka halaman berbahasa Indonesia
 | Di mana | Yang bisa Anda lakukan |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), dan [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) untuk editor sejenis | Klik kanan gambar di proyek Anda: teks setiap kode langsung tampil<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/id/firefox/addon/qr-code-barcode-scanner/) (dalam bahasa Inggris) | Membaca kode QR atau barcode di halaman web, tangkapan layar, atau berkas |
+| [Firefox](https://addons.mozilla.org/id/firefox/addon/qr-code-barcode-scanner/) (dalam bahasa Inggris)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Membaca kode QR atau barcode di halaman web, tangkapan layar, atau berkas |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Menyisipkan teks kode dari gambar di vault ke dalam catatan |
 | [WordPress](https://id.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Menambahkan pemindai ke halaman situs dengan blok atau shortcode |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Menambahkan modul pemindai ke halaman situs |

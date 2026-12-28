@@ -308,7 +308,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | أين | ماذا تفعل به |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner)، ومتجر [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) للمحررات المشابهة | انقر بالزر الأيمن على صورة في مشروعك فيظهر نص كل رمز فيها<br><span dir="ltr">`code --install-extension qrcode-ai-com.qrcode-barcode-scanner`</span> |
-| [Firefox](https://addons.mozilla.org/ar/firefox/addon/qr-code-barcode-scanner/) (بالإنجليزية) | اقرأ رمز QR أو باركود من صفحة ويب أو لقطة شاشة أو ملف |
+| [Firefox](https://addons.mozilla.org/ar/firefox/addon/qr-code-barcode-scanner/) (بالإنجليزية)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | اقرأ رمز QR أو باركود من صفحة ويب أو لقطة شاشة أو ملف |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | أدرج في ملاحظتك نصوص الرموز الموجودة في صورة من خزنتك |
 | [WordPress](https://ar.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | أضف الماسح إلى صفحة في موقعك بواسطة مكوّن أو كود قصير |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | أضف وحدة الماسح إلى صفحات موقعك |

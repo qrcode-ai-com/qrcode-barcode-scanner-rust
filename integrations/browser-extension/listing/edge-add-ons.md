@@ -3,6 +3,10 @@
 How to put this version on Microsoft Edge Add-ons. No workflow in this repository uploads to the
 store: the account, its agreement, the upload and the publish button are the publisher's.
 
+The extension is public there since 28 December 2026, at version 0.1.7:
+<https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg>.
+An upload of the package below updates that page.
+
 ## The package
 
 | What | Value |
@@ -47,8 +51,7 @@ and [chromium-translations.json](chromium-translations.json).
   version number above the last one uploaded.
 
 Certification "can take up to 7 business days", after which the status reads In the store. The
-address is then `https://microsoftedge.microsoft.com/addons/detail/<extension id>`. Add it to the
-Install section of the README then, not before.
+address of the first version is the one above, and an update keeps it.
 
 ## Sources
 

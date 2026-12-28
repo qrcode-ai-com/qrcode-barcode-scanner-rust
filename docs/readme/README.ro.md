@@ -239,7 +239,7 @@ Preferi să pornești de la limbajul tău de programare? Paginile în română d
 | Unde | Ce poți face |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), iar pentru editoare similare [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Dai clic dreapta pe o imagine din proiect și apare textul fiecărui cod<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/ro/firefox/addon/qr-code-barcode-scanner/) | Citești un cod QR sau un cod de bare dintr-o pagină web, dintr-o captură de ecran sau dintr-un fișier |
+| [Firefox](https://addons.mozilla.org/ro/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | Citești un cod QR sau un cod de bare dintr-o pagină web, dintr-o captură de ecran sau dintr-un fișier |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | Introduci în notiță textul codurilor dintr-o imagine din seiful tău |
 | [WordPress](https://ro.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Pui un scaner pe o pagină a site-ului, cu un bloc sau un scurtcod |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Adaugi un modul de scanare în paginile site-ului |

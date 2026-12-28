@@ -239,7 +239,7 @@ Ha inkább a programozási nyelvéből indulna ki, a [QR-kód-olvasó SDK](https
 | Hol | Mit tehet ott |
 |---|---|
 | [VS Code](https://marketplace.visualstudio.com/items?itemName=qrcode-ai-com.qrcode-barcode-scanner), hasonló szerkesztőkhöz pedig az [Open VSX](https://open-vsx.org/extension/qrcode-ai-com/qrcode-barcode-scanner) | Kattintson a jobb gombbal a projekt egyik képére, és megjelenik minden kód szövege<br>`code --install-extension qrcode-ai-com.qrcode-barcode-scanner` |
-| [Firefox](https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/) | QR-kód vagy vonalkód beolvasása weboldalról, képernyőképről vagy fájlból |
+| [Firefox](https://addons.mozilla.org/hu/firefox/addon/qr-code-barcode-scanner/)<br>[Microsoft Edge](https://microsoftedge.microsoft.com/addons/detail/qr-code-barcode-scanner/aofklbbejdglckdfoboellkpbmebgcpg) | QR-kód vagy vonalkód beolvasása weboldalról, képernyőképről vagy fájlból |
 | [Obsidian](https://community.obsidian.md/plugins/qrcode-barcode-scanner) | A széfben lévő képek kódjainak szövegét közvetlenül a jegyzetbe illesztheti |
 | [WordPress](https://hu.wordpress.org/plugins/qr-code-ai-qr-barcode-scanner/) | Olvasó egy weboldalon, blokkal vagy rövidkóddal |
 | [Joomla](https://extensions.joomla.org/extension/qr-code-barcode-scanner/) | Olvasómodul a webhely oldalain |
