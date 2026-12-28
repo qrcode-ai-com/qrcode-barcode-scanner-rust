@@ -417,7 +417,10 @@
 # of its mutants are now. The mutants of the changed lines were judged with
 # `cargo mutants --in-diff`: the tests kill all but the three of
 # shows_a_qr_code and the one of collect_attempt that stood here before. No
-# entry is added. Still 74 equivalent · 19 timeout-structural · 2 debt.
+# entry is added. The release that came under it and the cancellation that this
+# look asks after its last part moved 12 anchors of ladder.rs and transform.rs
+# again.
+# Still 74 equivalent · 19 timeout-structural · 2 debt.
 
 # ── equivalent ──────────────────────────────────────────────────────────────
 
@@ -895,7 +898,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1617
+line = 1626
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -907,7 +910,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1695
+line = 1704
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -922,7 +925,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2101
+line = 2118
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -934,7 +937,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2642
+line = 2659
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1145,7 +1148,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 393
+line = 401
 column = 87
 mutation = "replace + with * in downscale_to"
 category = "equivalent"
@@ -1155,7 +1158,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 396
+line = 404
 column = 96
 mutation = "replace + with * in downscale_to"
 category = "equivalent"
@@ -1165,7 +1168,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 505
+line = 513
 column = 45
 mutation = "replace - with + in windowed_extremum_strided"
 category = "equivalent"
@@ -1175,7 +1178,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 505
+line = 513
 column = 45
 mutation = "replace - with / in windowed_extremum_strided"
 category = "equivalent"
@@ -1185,7 +1188,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 506
+line = 514
 column = 31
 mutation = "replace + with * in windowed_extremum_strided"
 category = "equivalent"
@@ -1195,7 +1198,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 525
+line = 533
 column = 24
 mutation = "replace | with ^ in morph_filter"
 category = "equivalent"
@@ -1372,7 +1375,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1464
+line = 1473
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
@@ -1403,7 +1406,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 518
+line = 526
 column = 18
 mutation = "replace += with *= in windowed_extremum_strided"
 category = "timeout-structural"

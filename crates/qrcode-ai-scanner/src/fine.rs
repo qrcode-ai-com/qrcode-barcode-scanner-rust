@@ -29,12 +29,14 @@ const FINE: f32 = 3.0;
 
 /// The modules around the middle of a finder pattern that are looked at, on
 /// each side: a QR Code of version 4 goes from one of its corner patterns 29.5
-/// modules on. A larger one has two more patterns, each with its own place
-/// around it.
+/// modules on. The place of a larger one is that of its three patterns
+/// together, where they show and their places meet: the patterns of version
+/// `v` are `4 v + 10` modules apart, so up to version 13. The places of a
+/// larger code hold a part of it each, and it is rarely read there.
 const AROUND: f32 = 32.0;
 
 /// Rows from one looked at for finder patterns to the next: the middle of one
-/// is three modules high.
+/// is three modules high, so three rows where a module takes a single pixel.
 const ROWS: usize = 2;
 
 /// The changes of light of bars too fine for the plane, in 64 of its pixels: a
@@ -238,6 +240,11 @@ mod tests {
         for top in [400, 401] {
             let found = shown(&page(finder(500, top, 2)));
             assert!(around(&found, 507.0, top as f32 + 7.0, 64.0), "{found:?}");
+        }
+        // and none is lost between them where a module takes a single pixel
+        for top in 400..404 {
+            let found = shown(&page(finder(500, top, 1)));
+            assert!(around(&found, 503.5, top as f32 + 3.5, 32.0), "{found:?}");
         }
         // three pixels a module are fine and four are not
         let found = shown(&page(finder(500, 400, 3)));

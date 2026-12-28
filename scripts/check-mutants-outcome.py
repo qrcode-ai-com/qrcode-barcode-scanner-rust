@@ -859,10 +859,10 @@ def self_test() -> int:
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(true)",
                 f"{core}/engine/locate.rs:299:9: replace {black} -> Option<bool> with Some(false)",
-                f"{core}/ladder.rs:2041:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
-                f"{core}/ladder.rs:2047:9: replace Run<'_>::look -> Result<u32> with Ok(1)",
-                f"{core}/ladder.rs:1617:49: replace * with / in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:2101:49: replace * with / in Run<'_>::stage",
+                f"{core}/ladder.rs:2058:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
+                f"{core}/ladder.rs:2064:9: replace Run<'_>::look -> Result<u32> with Ok(1)",
+                f"{core}/ladder.rs:1626:49: replace * with / in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:2118:49: replace * with / in Run<'_>::stage",
             ]
             outside = [
                 f"{core}/rescue/bitstream.rs:298:32: replace + with * in parse",
@@ -870,10 +870,10 @@ def self_test() -> int:
                 f"{core}/payload.rs:40:5: replace classify -> Payload with Default::default()",
                 f"{core}/engine/locate.rs:279:9: replace {black} -> Option<bool> with None",
                 f"{core}/engine/locate.rs:294:24: replace < with <= in {black}",
-                f"{core}/ladder.rs:1958:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
-                f"{core}/ladder.rs:1617:49: replace * with + in Run<'_>::rescue_stage",
-                f"{core}/ladder.rs:2101:49: replace * with + in Run<'_>::stage",
-                f"{core}/ladder.rs:3010:59: replace * with / in Run<'_>::finish",
+                f"{core}/ladder.rs:1973:9: replace Run<'_>::look_closer -> Result<u32> with Ok(0)",
+                f"{core}/ladder.rs:1626:49: replace * with + in Run<'_>::rescue_stage",
+                f"{core}/ladder.rs:2118:49: replace * with + in Run<'_>::stage",
+                f"{core}/ladder.rs:3027:59: replace * with / in Run<'_>::finish",
             ]
             kept = [n for n in excluded if versioned.matching(mutant_key({"name": n})) is None]
             dropped = [n for n in outside if versioned.matching(mutant_key({"name": n})) is not None]

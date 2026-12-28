@@ -121,16 +121,21 @@ pub struct ScanConfig {
     pub enhance: bool,
     /// S4 — curated deep grid (size × contrast × binarization). A scan that
     /// plans it also looks, once everything else is done, for a QR Code with a
-    /// corner pattern out of sight (spec/07 property 10) and, when it has read
+    /// corner pattern out of sight (spec/07 property 10), when it has read
     /// nothing, for one too small or too blurred to be cut in black and white
-    /// (spec/07 property 11).
+    /// (spec/07 property 11), and, when it plans the direct stage too, for
+    /// codes that an image larger than `max_engine_side` shows too small there
+    /// (spec/07 property 12).
     pub deep: bool,
     /// Longest side of the S1 pyramid attempt.
     pub pyramid_side: u32,
-    /// Hard cap on the longest side of ANY image handed to the engines —
+    /// Hard cap on the longest side of the images handed to the engines —
     /// the wall-clock of one reading is otherwise unbounded (a single rxing
-    /// `TryHarder` reading of 64MP is not interruptible). Detections are
-    /// rescaled to original coordinates.
+    /// `TryHarder` reading of 64MP is not interruptible). They see no larger
+    /// one, but for parts of the image that hold 1,048,576 pixels between
+    /// them at most, read at twice this scale at most (spec/07 property 12, a
+    /// scan that plans `deep`). Detections are rescaled to original
+    /// coordinates.
     pub max_engine_side: u32,
     /// Stress-scoring depth applied after a successful decode.
     pub score_depth: ScoreDepth,
@@ -1224,6 +1229,9 @@ thread_local! {
     /// Engine passes the walks of this thread ran ([`Run::engine_pass`]) —
     /// the witness that an attempt reused one.
     static ENGINE_PASSES: std::cell::Cell<u32> = const { std::cell::Cell::new(0) };
+    /// Test-only: the engine pass, counted as [`ENGINE_PASSES`] does, that
+    /// cancels its scan as it starts.
+    static CANCELLED_IN: std::cell::Cell<Option<u32>> = const { std::cell::Cell::new(None) };
     /// Test-only: while set, every attempt runs the engines — the walk a
     /// reusing walk is held to.
     static EVERY_PASS_RUNS: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
@@ -1895,7 +1903,12 @@ impl Run<'_> {
             return (outcome.clone(), *single_line);
         }
         #[cfg(test)]
-        ENGINE_PASSES.with(|passes| passes.set(passes.get() + 1));
+        {
+            ENGINE_PASSES.with(|passes| passes.set(passes.get() + 1));
+            if CANCELLED_IN.get() == Some(ENGINE_PASSES.get()) {
+                self.cancel.cancel();
+            }
+        }
         let mut outcome = self.decode(img, filter);
         let single_line = self.hold_to_second_line(img, &mut outcome);
         if plain {
@@ -2024,7 +2037,8 @@ impl Run<'_> {
                 break;
             }
         }
-        self.window = None;
+        // a scan cancelled while the last part was read says so
+        self.check_cancel()?;
         if !self.store.publishes_all_of(&before) {
             self.store = before;
             return Ok(0);
@@ -2830,8 +2844,8 @@ pub(crate) fn run_seeded(
     seed: Seed,
 ) -> Result<LadderOutcome> {
     let started = Instant::now();
-    // Engines never see anything bigger than max_engine_side: one reading of
-    // a huge image is an unbounded, uninterruptible burn.
+    // The walk reads nothing bigger than max_engine_side: one reading of a
+    // huge image is an unbounded, uninterruptible burn.
     let work = transform::downscale_to(&planes.luma, config.max_engine_side);
     let mut run = Run::new(
         cancel,
@@ -8619,6 +8633,21 @@ mod finer_look {
         assert_eq!(direct_reads(&outcome.trace), before + 4);
     }
 
+    /// The place of a code already read is that of the picture: the plane
+    /// shows it elsewhere, half as far from the corner here, and its finder
+    /// patterns there are its own.
+    #[test]
+    fn a_fine_code_already_read_opens_no_part() {
+        let page = Page::of((2000, 1600)).code("read", 5, (1238, 938));
+        let half = ScanConfig {
+            max_engine_side: 1000,
+            ..config()
+        };
+        let (report, done) = page.scanned(half);
+        assert_eq!(texts(&report), ["read"]);
+        assert_eq!(looks(&done), 0, "{done:?}");
+    }
+
     /// What it reads is left out when a code published before would be so no
     /// more: here the last of the sixteen that a report holds.
     #[test]
@@ -8743,6 +8772,27 @@ mod finer_look {
             let cancelled = page.walked().look_finer(&page.luma(), &cancel, None);
             assert_eq!(cancelled.unwrap_err().code(), "QRS-005");
         }
+    }
+
+    /// Cancelled while it reads its last part, the scan gives no report: one
+    /// without the codes of that part would say that there are none.
+    #[test]
+    fn a_scan_cancelled_in_the_last_part_gives_no_report() {
+        let page = a_pair();
+        ENGINE_PASSES.set(0);
+        let (_, done) = page.scanned(config());
+        assert!(done.ends_with(&["finer", "attempt"]), "{done:?}");
+        let passes = ENGINE_PASSES.take();
+        let profile = ScanProfile::Custom(config());
+        let scanner = Scanner::builder().profile(profile).build();
+        let cancel = CancelToken::new();
+        CANCELLED_IN.set(Some(passes));
+        let ended = scanner.scan_cancellable(page.input(), &cancel);
+        CANCELLED_IN.set(None);
+        assert_eq!(ENGINE_PASSES.get(), passes, "the pass of that part ran");
+        let done = DONE.take();
+        assert!(done.ends_with(&["finer", "attempt"]), "{done:?}");
+        assert_eq!(ended.unwrap_err().code(), "QRS-005");
     }
 
     /// The patterns that a walk left on its working plane are places to look
