@@ -8,7 +8,8 @@ ImageInput (Encoded | Opened | Rgba8 | Luma8)
     opaque inputs take the historical path bit for bit
   → luma (+ lazy RGB planes): BT.601 weights for Rgba8 pixels and for a
     picture with transparency, BT.709 weights for an opaque picture file
-  → cap to max_engine_side (engines never see larger; corners rescale back)
+  → cap to max_engine_side (engines never see larger, but for the parts of
+    the picture that property 12 bounds; corners rescale back)
   → S1 pyramid   ≤512px downscale (cheapest, often best on artistic)
   → S2 direct    full-resolution luma; where S1 read codes, only what may
                  stand beside them, and once more around the QR Codes
@@ -493,7 +494,7 @@ Normative properties:
    from the two others, after everything else.** A sticker, a torn corner, a
    reflection or the edge of the picture hides one, and three are what a grid
    is found by. A scan that plans S4 (`deep` on: the `full` profile) looks for
-   these codes once everything else is done but the look of property 11, the
+   these codes once everything else is done but the looks of properties 11 and 12, the
    second look of property 6 and the score after it among the rest. It looks
    at two images at most, each of a pass that left finder patterns in no QR
    Code read (property 6): the first that a second look could have been at,
@@ -590,6 +591,48 @@ Normative properties:
    (property 9), the confirmations and the probes do not look for these
    codes, so one read this way often scores low. A light code on a dark ground
    is not looked for, nor is one bent far from a plane.
+
+12. **A code too fine for the working plane of a large picture is read in the
+   picture itself, where the plane shows it.** Every stage reads the image at
+   `max_engine_side` pixels a side at most. A small code in a large photograph
+   can have modules of a pixel and a half there: the plane still shows that a
+   code is drawn, and no longer what it says. A scan that plans S2 and S4
+   (`direct` and `deep` on: the `full` profile), at an image larger than its
+   working plane, takes one more look when everything else is done, that of
+   property 11 included. It names places on the plane, outside the codes read:
+   - *around a finder pattern* of modules of 3 pixels of the plane at most, 32
+     of its modules on each side of its middle: one that `qr_grid` found in the
+     working plane and left in no code read (property 6), or one that a row in
+     two crosses as property 2 has it. They are read for the QR family;
+   - *bars*, as property 2 tells them from print, of 12 changes of light or
+     more in 64 pixels of the plane, with 64 pixels of ground at both ends. They
+     are read for the other symbologies. No bars are looked for where a code was
+     read at a place that no reader measured.
+
+   Places of one kind that meet are one. Each is read once, those around finder
+   patterns first and the smallest first in each kind, in the pixels of the
+   image, with the QR-family symbols already read painted over. Where the image
+   is more than twice as large as the plane, the part is reduced to twice the
+   plane's scale. The parts read hold 1,048,576 pixels between them at most, and
+   one that would take more than what is left is not read. That count bounds the
+   look whatever the image shows; it does not start past the deadline either, no
+   part is read after it, and it stops when the scan is cancelled. The `formats`
+   option holds for both kinds.
+
+   A read of a part is one of any attempt: the same refusals, the same
+   acceptance, its confirmation at three quarters of the size of the part, and
+   geometry in the pixels of the original image. The look adds codes, and copies
+   of a code already read; when what it reads would withhold a content that was
+   published, all of it is left out. The scan is scored after it only when its
+   first detection becomes another one. Its time and its reads count with the
+   direct stage in `trace.stages[]`, or with the first stage of a walk that had
+   none. A scan at an image no larger than the plane has no such look, and one
+   whose plane shows no such place pays for the question alone.
+
+   What the plane does not show is not looked for: a Data Matrix, an Aztec or a
+   MaxiCode symbol too fine for it, bars that no row and no column of the plane
+   crosses from end to end, a QR Code whose finder patterns the plane blurs,
+   which happens more and more often under a pixel and a half a module.
 
 ## Acceptance
 

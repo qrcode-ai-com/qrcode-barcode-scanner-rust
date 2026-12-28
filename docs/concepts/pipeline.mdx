@@ -16,7 +16,8 @@ ImageInput (Encoded | Rgba8 | Luma8)
   → alpha flatten — transparent pixels composite over a declared
     background BEFORE anything else (auto = the design's intended
     placement; opaque inputs untouched, bit for bit)
-  → BT.601 luma · cap to max_engine_side (2048)
+  → BT.601 luma · cap to max_engine_side (2048): the readers see no larger
+    image, but for the parts that the last look below bounds
   S1 pyramid    ≤512px downscale — cheapest, often best on artistic
   S2 direct     full-resolution luma, and once more around the QR codes
                 already read (full and fast)
@@ -32,7 +33,7 @@ ImageInput (Encoded | Rgba8 | Luma8)
     envelope
   → last looks, in the time left, for a QR code that nothing read: in
     uneven light (full and fast), with a corner pattern out of sight, then
-    small or blurred (full)
+    small or blurred (full) · and for small codes in a large picture (full)
   → ScanReport
 ```
 
@@ -76,7 +77,7 @@ small that a count of pixels bounds it, and a scan whose budget has run out
 still reads it. Barcodes are never looked for in it, because a number that
 only so small a copy gives is too often wrong.
 
-Three looks come last of all, in the time that the budget has left, so nothing
+Four looks come last of all, in the time that the budget has left, so nothing
 else waits for them:
 
 - **Uneven light** (`full` and `fast`). Where a corner pattern shows and no QR
@@ -90,6 +91,12 @@ else waits for them:
   measures the light itself. The parts that every QR code of one size has in
   common say what the blur did to it, and that gives the other modules their
   color back.
+- **Small codes in a large picture** (`full`). A picture of more than 2,048
+  pixels a side is made smaller before it is read, and a small code in it can
+  lose its modules there. This look goes back to the pixels of the picture,
+  only where the smaller image shows a corner pattern or bars that nothing
+  read. The parts it reads hold 1,048,576 pixels between them at most, and each
+  has 4,096 pixels a side at most.
 
 Each of them has a bound on what it tries, and its codes verify like any other.
 A scan whose budget ends before them says so in `trace.budget_exhausted`.

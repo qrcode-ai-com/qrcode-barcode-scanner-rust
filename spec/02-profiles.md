@@ -16,6 +16,7 @@
 | Second look at an image, after everything else (07-pipeline.md property 6) | ✓ | ✓ | — |
 | QR Codes with a finder pattern out of sight, after the second look (07-pipeline.md property 10) | ✓ | — | — |
 | QR Codes too small or too blurred for a threshold, when nothing else reads (07-pipeline.md property 11) | ✓ | — | — |
+| Codes too fine for the working plane of a larger picture, where it shows them, last (07-pipeline.md property 12) | ✓ | — | — |
 | Scoring depth | Full (5 cells/axis) | Reduced (2 cells/axis) | Off (`score: null`) |
 | Alpha placement envelope (01-report § Alpha) | ✓ | — | — |
 
@@ -85,9 +86,9 @@ a large one needs `fast` or `full`.
   property 2), the opposite-background walk, a rescue candidate, a score
   calibration step or stress cell, a knee bisection, an envelope probe, the
   second look at an image, the look for a QR Code with a finder pattern out
-  of sight, the one for a small or blurred QR Code, a region, a reader or a
-  QR Code grid of an attempt's image past what is read whatever the time
-  (above).
+  of sight, the one for a small or blurred QR Code, the one at the picture
+  itself or a part of it, a region, a reader or a QR Code grid of an attempt's
+  image past what is read whatever the time (above).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
   - `false` = **FINAL**: the report equals the unbounded report for the
@@ -126,7 +127,9 @@ a large one needs `fast` or `full`.
   search as well), the count of the look for a QR Code with a finder pattern
   out of sight (at most 4,194,304 pixels in each of two images, in a scan
   that plans S4, 07-pipeline.md property 10), the counts of the look for a
-  small or blurred QR Code (07-pipeline.md property 11), the confirmation
+  small or blurred QR Code (07-pipeline.md property 11), the count of the look
+  at the picture itself (at most 1,048,576 pixels in a scan that plans S2 and
+  S4, 07-pipeline.md property 12), the confirmation
   decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, which read
   167,772,160 pixels between them, each its whole image at least, counted
@@ -285,7 +288,7 @@ for every surface (`RetailMode::from_name`).
 |---|---|---|
 | `max_dimension` (px per side) | 10 000 | Rust `Limits` · Node `maxDimension` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_dimension` |
 | `max_pixels` (total) | 64 000 000 | Rust `Limits` · Node `maxPixels` · WASM `scan_image` / `scan_frame` arg · Python/UniFFI `max_pixels` |
-| `max_engine_side` (internal) | 2 048 | Rust `ScanConfig` only — engines NEVER see larger |
+| `max_engine_side` (internal) | 2 048 | Rust `ScanConfig` only — engines NEVER see larger, but for a part of the image of 1,048,576 pixels at most (07-pipeline.md property 12) |
 | decoder allocation cap | 8 bytes × the pixels the file states, + 3 × the file + 1 MiB | automatic (decompression-bomb guard) |
 | detections per report | 16 | fixed |
 | rescue candidates per scan | 4 | fixed |

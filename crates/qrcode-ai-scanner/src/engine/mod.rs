@@ -338,6 +338,12 @@ impl Unread {
         self.patterns.len()
     }
 
+    /// The middle of each and the pixels of its modules.
+    #[cfg(all(feature = "engine-qr-grid", feature = "engine-rxing"))]
+    pub(crate) fn measured(&self) -> impl Iterator<Item = (Point, f32)> + '_ {
+        self.patterns.iter().map(Pattern::measured)
+    }
+
     /// Whether `least` of them or more lie outside the codes with the corners
     /// `read`.
     #[cfg(feature = "engine-qr-grid")]

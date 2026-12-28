@@ -17,6 +17,8 @@
 //! read for every symbology: a neighbor these lines miss, a QR Code of
 //! modules under two pixels among them, can stand beside one they meet.
 
+use std::ops::{ControlFlow, Range};
+
 use crate::input::LumaImage;
 use crate::report::Point;
 
@@ -67,18 +69,47 @@ pub(crate) fn shows_a_qr_code(plane: &LumaImage, places: &[Vec<Point>], copies: 
         return false;
     }
     let areas: Vec<Area> = places.iter().filter_map(|place| Area::of(place)).collect();
-    let width = plane.width() as usize;
     // the copy tells modules apart from two of its pixels on, and a row
     // crosses one over √2 of its side at most
     let largest = 3.0 * copies;
     let mut found: Vec<Finder> = Vec::new();
+    finders(plane, ROWS, largest, |own| {
+        if areas.iter().any(|area| area.holds(own.x, own.y))
+            || found
+                .iter()
+                .any(|other| other.apart(own) < 3.5 * own.module)
+        {
+            return ControlFlow::Continue(());
+        }
+        if found.iter().any(|other| other.goes_with(own)) {
+            return ControlFlow::Break(true);
+        }
+        if found.len() == MOST {
+            return ControlFlow::Break(false);
+        }
+        found.push(own);
+        ControlFlow::Continue(())
+    })
+    .unwrap_or(false)
+}
+
+/// Shows `each` the finder patterns that one row in `rows` of `plane` crosses,
+/// with modules of `largest` pixels at most, as often as a row crosses them:
+/// what it breaks with, if it does.
+pub(crate) fn finders<T>(
+    plane: &LumaImage,
+    rows: usize,
+    largest: f32,
+    mut each: impl FnMut(Finder) -> ControlFlow<T>,
+) -> Option<T> {
+    let width = plane.width() as usize;
     let mut row = Line::default();
     for (y, pixels) in plane
         .data()
         .chunks_exact(width.max(1))
         .enumerate()
-        .skip(ROWS / 2)
-        .step_by(ROWS)
+        .skip(rows / 2)
+        .step_by(rows)
     {
         row.take(pixels);
         // the lengths of the last five runs, the last one dark
@@ -98,23 +129,12 @@ pub(crate) fn shows_a_qr_code(plane: &LumaImage, places: &[Vec<Point>], copies: 
             let Some(own) = Finder::at(plane, (x, y), row.levels[x / BLOCK], module) else {
                 continue;
             };
-            if areas.iter().any(|area| area.holds(own.x, own.y))
-                || found
-                    .iter()
-                    .any(|other| other.apart(own) < 3.5 * own.module)
-            {
-                continue;
+            if let ControlFlow::Break(with) = each(own) {
+                return Some(with);
             }
-            if found.iter().any(|other| other.goes_with(own)) {
-                return true;
-            }
-            if found.len() == MOST {
-                return false;
-            }
-            found.push(own);
         }
     }
-    false
+    None
 }
 
 /// Whether `plane` shows, outside the codes read at `places`, the bars of a
@@ -133,25 +153,47 @@ pub(crate) fn shows_bars(plane: &LumaImage, places: &[Vec<Point>], copies: f32) 
         reason = "4 to 16"
     )]
     let fine = (16.0 / copies).clamp(4.0, 16.0) as u32;
-    [Lines::rows(plane), Lines::columns(plane)]
-        .into_iter()
-        .any(|mut lines| {
-            for place in places {
-                lines.erase(place);
+    bars(plane, places, fine, |_, _| ControlFlow::Break(())).is_some()
+}
+
+/// Shows `each` where [`COHERENT`] lines in a row show the same bars, outside
+/// the codes read at `places`, of `fine` changes of light in [`WORD`] pixels or
+/// more: for each line that does, the pixels these lines cover along the rows
+/// and along the columns, and whether they are columns. What it breaks with, if
+/// it does.
+pub(crate) fn bars<T>(
+    plane: &LumaImage,
+    places: &[Vec<Point>],
+    fine: u32,
+    mut each: impl FnMut([Range<usize>; 2], bool) -> ControlFlow<T>,
+) -> Option<T> {
+    [Lines::rows, Lines::columns].into_iter().find_map(|lines| {
+        let mut lines = lines(plane);
+        for place in places {
+            lines.erase(place);
+        }
+        let columns = lines.columns;
+        lines.show_bars(fine, |line, words| {
+            let along = words.start * WORD..words.end * WORD;
+            let across = (line + 1 - COHERENT) * LINES..(line + 1) * LINES;
+            if columns {
+                each([across, along], true)
+            } else {
+                each([along, across], false)
             }
-            lines.show_bars(fine)
         })
+    })
 }
 
 /// The box around the outline of a matrix code, and a little ground.
-struct Area {
+pub(crate) struct Area {
     low: Point,
     high: Point,
 }
 
 impl Area {
     /// `None` for a line: it says nothing of how high its bars are.
-    fn of(place: &[Point]) -> Option<Self> {
+    pub(crate) fn of(place: &[Point]) -> Option<Self> {
         if place.len() < 3 {
             return None;
         }
@@ -171,7 +213,7 @@ impl Area {
         })
     }
 
-    fn holds(&self, x: f32, y: f32) -> bool {
+    pub(crate) fn holds(&self, x: f32, y: f32) -> bool {
         (self.low.x..=self.high.x).contains(&x) && (self.low.y..=self.high.y).contains(&y)
     }
 }
@@ -251,10 +293,10 @@ impl Line {
 
 /// A finder pattern: its center and its module along a row, in pixels.
 #[derive(Clone, Copy)]
-struct Finder {
-    x: f32,
-    y: f32,
-    module: f32,
+pub(crate) struct Finder {
+    pub(crate) x: f32,
+    pub(crate) y: f32,
+    pub(crate) module: f32,
 }
 
 impl Finder {
@@ -424,17 +466,22 @@ impl Lines {
         }
     }
 
-    /// Whether [`COHERENT`] lines in a row show the same bars, of `fine`
-    /// changes of light a word or more.
+    /// Shows `each` the last of [`COHERENT`] lines in a row, and every line
+    /// after it, that show the same bars, of `fine` changes of light a word or
+    /// more, with the words of these bars: what it breaks with, if it does.
     #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_possible_wrap,
         reason = "a side of the engines' size"
     )]
-    fn show_bars(&self, fine: u32) -> bool {
+    fn show_bars<T>(
+        &self,
+        fine: u32,
+        mut each: impl FnMut(usize, Range<usize>) -> ControlFlow<T>,
+    ) -> Option<T> {
         // for each word, the lines in a row that showed the same bars there
         let mut seen = vec![1usize; self.length.div_ceil(WORD)];
-        for pair in self.dark.windows(2) {
+        for (line, pair) in (1..).zip(self.dark.windows(2)) {
             let (own, next) = (&pair[0], &pair[1]);
             let changes: Vec<u32> = (0..own.len())
                 .map(|i| (own[i] ^ window(own, (i * WORD) as isize - 1)).count_ones())
@@ -445,20 +492,22 @@ impl Lines {
                 let bits = (words.len() * WORD) as u32;
                 let same = changes[words.clone()].iter().sum::<u32>() >= CHANGES
                     && nearest(&own[words.clone()], next, (start * WORD) as isize, 3).0 * 5 <= bits;
+                let mut coherent = false;
                 for (word, seen) in seen.iter_mut().enumerate().skip(start).take(stretch.len()) {
                     *seen = if same && words.contains(&word) {
                         *seen + 1
                     } else {
                         1
                     };
-                    if *seen == COHERENT {
-                        return true;
-                    }
+                    coherent |= *seen >= COHERENT;
+                }
+                if coherent && let ControlFlow::Break(with) = each(line, words) {
+                    return Some(with);
                 }
                 start += stretch.len();
             }
         }
-        false
+        None
     }
 
     /// Take the code read at `place` away: the pixels of its outline, or the
@@ -1070,7 +1119,9 @@ mod tests {
     #[test]
     fn four_lines_of_the_same_bars_show_them() {
         let shows = |drawn: &dyn Fn(usize, usize) -> bool| {
-            lines(256, 4, |x, k| drawn(x as usize, k)).show_bars(16)
+            lines(256, 4, |x, k| drawn(x as usize, k))
+                .show_bars(16, |_, _| ControlFlow::Break(()))
+                .is_some()
         };
         // 25 changes in the first word, that of its first pixel with them
         let first = |x: usize, _| x < 24 && x.is_multiple_of(2) || (24..74).contains(&x);

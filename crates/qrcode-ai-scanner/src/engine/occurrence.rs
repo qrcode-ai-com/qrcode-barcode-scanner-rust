@@ -115,6 +115,15 @@ impl Footprint {
         self
     }
 
+    /// The footprint `x` pixels to the right and `y` pixels down.
+    pub(crate) fn moved(mut self, (x, y): (f32, f32)) -> Self {
+        for p in &mut self.points {
+            p.x += x;
+            p.y += y;
+        }
+        self
+    }
+
     /// The footprint as published inside a `width` × `height` image: a
     /// quad or segment that fails validation keeps its valid points as a
     /// partial footprint; no point outside the image (beyond a tolerance of
@@ -946,6 +955,16 @@ mod tests {
         let ccw =
             quad([(10.0, 10.0), (10.0, 50.0), (50.0, 50.0), (50.0, 10.0)]).validated((100, 100));
         assert_eq!(ccw, cw, "same corners, same first corner, clockwise");
+    }
+
+    #[test]
+    fn a_moved_footprint_keeps_its_shape() {
+        let quad_at =
+            |x: f32, y: f32| quad([(x, y), (x + 40.0, y), (x + 40.0, y + 30.0), (x, y + 30.0)]);
+        assert_eq!(
+            quad_at(10.0, 20.0).moved((300.5, 7.0)),
+            quad_at(310.5, 27.0)
+        );
     }
 
     #[test]
