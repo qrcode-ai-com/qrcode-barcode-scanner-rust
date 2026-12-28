@@ -15,7 +15,10 @@ tags:
   - qr-code
   - barcode
   - barcode-scanner
+  - barcode-reader
   - qr-code-scanner
+  - qr-code-reader
+  - data-matrix
   - webassembly
 ---
 
