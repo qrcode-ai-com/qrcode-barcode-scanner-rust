@@ -19,7 +19,18 @@
 //! another number with a right check digit, and that number leaves less than
 //! half ([`CLEARLY`]) of the light the number read leaves unexplained, the
 //! read is refused. It is never replaced: the row says the number read is
-//! wrong, not that the other one is right.
+//! wrong, not that the other one is right. Where the number read explains
+//! most of the light, as a symbol does, another one that leaves less than it
+//! does is enough ([`BETTER`]): bars under two pixels a module, drawn on whole
+//! pixels and made smaller, read four or five digits wrong, and the light of
+//! such a row is far from either number. A UPC-E, which two sizes must read,
+//! is not asked so much, nor is a row the number read explains well ([`NEAR`]).
+//!
+//! Such a row is asked from its other end too. The right half of an EAN-13 read
+//! backward is six digits of set B, and small bars turn some of them into set
+//! A: a first digit is found, and the check digit is right one time in ten.
+//! The number drawn cannot be written in that direction, so no digits say it
+//! there.
 //!
 //! The two short symbols are also asked whether the row holds one at all
 //! ([`FOREIGN`]): the bars of a longer symbol, or of a `DataBar`, can give
@@ -44,6 +55,22 @@ use crate::report::Symbology;
 /// bars grown): none has another valid number under 0.58, while the wrong
 /// numbers lie from 0.01 to 0.47.
 const CLEARLY: f64 = 0.5;
+
+/// The same where the number read leaves no more than [`FOREIGN`] of the
+/// row's variation unexplained: a symbol lies there. None of the
+/// true reads measured on such rows, drawn or photographed, has another valid
+/// number that leaves less than it does; a wrong one has the number drawn, by a
+/// little at times.
+const BETTER: f64 = 0.9;
+
+/// Under this share of its variation left unexplained, a row is as near the
+/// number read as that of a symbol drawn or photographed well: only what says
+/// [`CLEARLY`] another one is looked for, and not from its other end.
+const NEAR: f64 = 0.05;
+
+/// How many times the digits of a row are taken again from what the ones
+/// before say of its light.
+const ROUNDS: usize = 3;
 
 /// Under this share of its variation left unexplained, a row says the
 /// number read and nothing else is asked.
@@ -532,6 +559,33 @@ fn nearest(
         .collect()
 }
 
+/// Whether the digits that `row` itself says are a number other than `own` that
+/// leaves less than `most` of its light: taken from where `shift` lays the
+/// modules and what `found` says a dark and a light one look like, then again
+/// from what those digits say. The modules beside a digit are the same for
+/// every number, a guard or the edge of another digit, so any `modules` do.
+fn says_a_number(
+    (layout, modules): (&Layout, &[bool]),
+    own: Option<&[(Set, usize)]>,
+    row: &Row,
+    (mut shift, mut found): (Shift, [f64; TERMS]),
+    most: f64,
+) -> bool {
+    let everywhere = |_: usize| true;
+    (0..ROUNDS).any(|_| {
+        let light = row.light(layout.modules, shift);
+        let digits = nearest(layout, modules, &light, &found);
+        if own == Some(&digits[..]) {
+            return false;
+        }
+        let other = Model::of(&layout.drawn(&digits), everywhere);
+        let (left, settled) = other.settle(row, shift, &everywhere);
+        shift = settled;
+        found = other.coefficients(&row.light(layout.modules, shift));
+        is_a_number(&digits) && left < most
+    })
+}
+
 /// The most of its variation that the row of a read of `symbology` may leave
 /// unexplained, `bare` when it lacks a quiet zone ([`CROPPED`]); `None` when it
 /// is not asked.
@@ -544,21 +598,22 @@ pub(crate) fn most_unexplained(symbology: Symbology, bare: bool) -> Option<f64> 
 
 /// Whether the light of the row that read `number` clearly says another one,
 /// or none, when it leaves more than `most` of its variation unexplained
-/// ([`most_unexplained`]). `row` holds the pixels of the row in the direction
-/// it was read, `ends` are the middles of its two guards. `false` for a
+/// ([`most_unexplained`]). `pixels` are those of the row in the direction it
+/// was read, `ends` the middles of its two guards. `false` for a
 /// number of no known layout, or a symbol under half a pixel a module: the row
 /// then says nothing of it.
 pub(crate) fn says_another_number(
     symbology: Symbology,
     number: &[u8],
-    row: &[u8],
+    pixels: &[u8],
     ends: (f32, f32),
     most: Option<f64>,
 ) -> bool {
     let Some((layout, own)) = drawn_digits(symbology, number) else {
         return false;
     };
-    let Some(row) = Row::of(row, ends, layout.end - GUARD, GUARD) else {
+    let laid = |pixels: &[u8], ends| Row::of(pixels, ends, layout.end - GUARD, GUARD);
+    let Some(row) = laid(pixels, ends) else {
         return false;
     };
     let everywhere = |_: usize| true;
@@ -573,9 +628,35 @@ pub(crate) fn says_another_number(
     if most.is_some_and(|most| left > most * varies) {
         return true;
     }
-    // where the modules lie is found from the whole number read, then from
-    // the digits that have no twin: a number wrong on several digits draws
-    // the modules toward what it says
+    // a UPC-E is published once two sizes read it, and a wrong one asks for the
+    // look at another size that gives the right one: it is asked less
+    let asked_more = symbology != Symbology::UpcE && left > NEAR * varies;
+    let limit = left
+        * if asked_more && left <= FOREIGN * varies {
+            BETTER
+        } else {
+            CLEARLY
+        };
+    // read from the other end, where a UPC-E has no digits to say
+    if asked_more {
+        let turned: Vec<u8> = pixels.iter().rev().copied().collect();
+        #[expect(clippy::cast_precision_loss, reason = "a row of the image")]
+        let length = pixels.len() as f32;
+        let [first, last, middle, halves] = shift;
+        let mut found = model.coefficients(&light);
+        found[1] = -found[1];
+        // what lies a little further along lies a little nearer
+        let starts = ([-last, -first, -middle, halves], found);
+        if laid(&turned, (length - ends.1, length - ends.0))
+            .is_some_and(|turned| says_a_number((&layout, &modules), None, &turned, starts, limit))
+        {
+            return true;
+        }
+    }
+    // where the modules lie is found from the whole number read, then from the
+    // digits that have no twin: a number wrong on several digits draws the
+    // modules toward what it says. Then from what is the same for every number,
+    // the guards and the edges of the digits
     let sure = |k: usize| {
         !layout
             .places
@@ -585,24 +666,22 @@ pub(crate) fn says_another_number(
                 (at..at + DIGIT).contains(&k) && matches!(digit, 1 | 2 | 7 | 8)
             })
     };
-    let (_, from_sure) = Model::of(&modules, sure).settle(&row, [0.0; 4], &sure);
-    let starts: [(Shift, &dyn Fn(usize) -> bool); 2] = [(shift, &everywhere), (from_sure, &sure)];
-    starts.into_iter().any(|(mut shift, asked)| {
-        let light = row.light(layout.modules, shift);
-        let mut found = Model::of(&modules, asked).coefficients(&light);
-        (0..2).any(|_| {
-            let light = row.light(layout.modules, shift);
-            let digits = nearest(&layout, &modules, &light, &found);
-            if digits == own {
-                return false;
-            }
-            let other = Model::of(&layout.drawn(&digits), everywhere);
-            let (left_by_other, settled) = other.settle(&row, shift, &everywhere);
-            shift = settled;
-            found = other.coefficients(&row.light(layout.modules, shift));
-            is_a_number(&digits) && left_by_other < CLEARLY * left
-        })
-    })
+    let fixed = |k: usize| {
+        !layout
+            .places
+            .iter()
+            .any(|&(at, _)| (at + 1..at + DIGIT - 1).contains(&k))
+    };
+    let says = |model: &Model, shift: Shift| {
+        let from = (shift, model.coefficients(&row.light(layout.modules, shift)));
+        says_a_number((&layout, &modules), Some(&own), &row, from, limit)
+    };
+    let laid_from = |asked: &dyn Fn(usize) -> bool| {
+        let model = Model::of(&modules, asked);
+        let (_, shift) = model.settle(&row, [0.0; 4], asked);
+        says(&model, shift)
+    };
+    says(&model, shift) || laid_from(&sure) || (asked_more && laid_from(&fixed))
 }
 
 #[cfg(test)]
@@ -685,6 +764,45 @@ mod tests {
                     assert!(!refuses(symbology, drawn, &row), "{drawn} {grown}");
                     assert!(refuses(symbology, twin, &row), "{drawn} {grown}");
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn a_number_read_from_the_other_end_is_not_the_one_drawn() {
+        // the six digits of set B that the right half gives from its end, some
+        // taken for their twin of set A, name a first digit
+        for (drawn, other) in [
+            ("9506002114949", "7848421108607"),
+            ("9506008970167", "6561018004601"),
+        ] {
+            let (mut pixels, start, end) = row(Symbology::Ean13, drawn, 0.0);
+            #[expect(clippy::cast_precision_loss, reason = "a drawn row")]
+            let length = pixels.len() as f32;
+            pixels.reverse();
+            // the ends found where they lie, and by a third of a module off
+            for (first, last) in [(0.0, 0.0), (0.8, 0.8), (-0.8, -0.8), (0.8, -0.8)] {
+                let row = (pixels.clone(), length - end + first, length - start + last);
+                assert!(
+                    refuses(Symbology::Ean13, other, &row),
+                    "{other} {first} {last}"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn a_number_read_right_is_kept_whatever_its_other_end_says() {
+        // bars printed thin or wide, whose light no number explains whole
+        for (symbology, number) in [
+            (Symbology::Ean13, "9506002114949"),
+            (Symbology::UpcA, "036000291452"),
+            (Symbology::Ean8, "96385074"),
+            (Symbology::UpcE, "01234565"),
+        ] {
+            for grown in [-0.25, -0.1, 0.0, 0.1, 0.25] {
+                let row = row(symbology, number, grown);
+                assert!(!refuses(symbology, number, &row), "{number} {grown}");
             }
         }
     }

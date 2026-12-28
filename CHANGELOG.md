@@ -60,6 +60,24 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     give a wrong text, and 1,254 did. No symbol that was read right is lost;
   - on 8,000 drawn pages of labels, `full` gives 5 wrong texts and gave 8;
   - there is no option to set and no new field, and `versions.pipeline` is 8.
+- **A small EAN or UPC barcode gives the number of another product far less
+  often.** In a picture made smaller for the readers, where a bar takes one
+  pixel or two, a reader could take several digits of an EAN-13 for others, or
+  its right half read from the end for the left half of another number, with a
+  check digit that is right. The light of the row already refused a number when
+  another one explained it twice as well. It now does so when the other one is a
+  little better and the bars are clearly those of a symbol, it asks the row from
+  its two ends, and it holds a number read on a black and white copy of the
+  picture to the light of the picture itself (spec/07 § Acceptance). The other
+  number is not published. For a caller:
+  - of 256,000 drawn pages of two labels one above the other, a little turned,
+    `fast` gives 277 wrong texts and 0.16.0 gave 2,367, the entry above counted
+    too. No number that was read right is lost, and on two pages another wrong
+    text takes the place of the first. On 16,000 of them `full` gives 20 wrong
+    texts and gave 148;
+  - no rule proves a number right: bars of little more than one pixel a module
+    can still be read as another one;
+  - there is no option to set and no new field, and `versions.pipeline` is 8.
 
 ## 0.16.0 — 2026-12-28
 

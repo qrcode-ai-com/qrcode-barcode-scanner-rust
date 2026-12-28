@@ -531,8 +531,29 @@ fn has_a_light_to_ask(symbology: Symbology) -> bool {
 fn its_row_refuses(img: &LumaImage, hit: &RawDetection) -> bool {
     match ends_of(img, hit) {
         Ends::AmongBars => true,
-        ends => its_row_says_another_number(img, hit, hit.cropped || ends == Ends::Bare),
+        ends => {
+            let bare = hit.cropped || ends == Ends::Bare;
+            its_row_says_another_number(img, hit, light::most_unexplained(hit.symbology, bare))
+        }
     }
+}
+
+/// Whether the light of `plane` says another number along the row that read
+/// `hit` in `img`, a copy of it as large: cut in black and white, or stretched,
+/// a copy says again the number that its light refused, and has lost the light
+/// that told. Whether a symbol lies there is not asked: the copy may be the
+/// one that shows it, as a color does. Nor is a UPC-E: a wrong one asks for the
+/// look at another size that gives the right one. A Code 128 is not asked again.
+pub(crate) fn its_plane_says_another_number(
+    plane: &LumaImage,
+    img: &LumaImage,
+    hit: &RawDetection,
+) -> bool {
+    let size = |img: &LumaImage| (img.width(), img.height());
+    !matches!(hit.symbology, Symbology::UpcE | Symbology::Code128)
+        && !std::ptr::eq(plane, img)
+        && size(plane) == size(img)
+        && its_row_says_another_number(plane, hit, None)
 }
 
 /// The light, in modules, that ends a symbol of the UPC/EAN family: a module
@@ -679,10 +700,10 @@ fn ends_of(img: &LumaImage, hit: &RawDetection) -> Ends {
 }
 
 /// Whether the light of the row that read `hit`, an EAN-13, a UPC-A, an
-/// EAN-8 or a UPC-E, says another number than the one read, or none; `bare`:
-/// it has no quiet zone, or a short one has none at one of its ends. That of
-/// a Code 128: whether it says other characters.
-fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection, bare: bool) -> bool {
+/// EAN-8 or a UPC-E, says another number than the one read, or, where more
+/// than `most` of its variation is left unexplained, none. That of a Code 128:
+/// whether it says other characters.
+fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection, most: Option<f64>) -> bool {
     if !has_a_light_to_ask(hit.symbology) {
         return false;
     }
@@ -691,7 +712,6 @@ fn its_row_says_another_number(img: &LumaImage, hit: &RawDetection, bare: bool) 
         if hit.symbology == Symbology::Code128 {
             return light::says_other_characters(&hit.characters, &pixels, ends);
         }
-        let most = light::most_unexplained(hit.symbology, bare);
         light::says_another_number(hit.symbology, &hit.raw, &pixels, ends, most)
     })
 }
@@ -1723,6 +1743,25 @@ mod tests {
             assert_eq!(laid(&transposed(&upright)), (false, own.clone()));
             assert_eq!(laid(&transposed(&turned)), (true, own));
         }
+    }
+
+    #[test]
+    fn a_copy_of_the_plane_does_not_say_again_what_its_light_denies() {
+        let plane = plane(100, 20..80, 0.0);
+        let hit = read(&plane);
+        let mut wrong = hit.clone();
+        wrong.raw = b"4006381333900".to_vec();
+        let flat = LumaImage::new(vec![255; 580 * 100], 580, 100);
+        let larger = LumaImage::new(vec![255; 581 * 100], 581, 100);
+        // a copy as large as the plane, whatever it shows
+        assert!(its_plane_says_another_number(&plane, &flat, &wrong));
+        assert!(!its_plane_says_another_number(&plane, &flat, &hit));
+        // the plane itself was asked by the pass, and the points of a copy
+        // of another size lie elsewhere
+        assert!(!its_plane_says_another_number(&plane, &plane, &wrong));
+        assert!(!its_plane_says_another_number(&plane, &larger, &wrong));
+        // a plane that shows no symbol says no other number
+        assert!(!its_plane_says_another_number(&flat, &plane, &wrong));
     }
 
     #[test]

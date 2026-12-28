@@ -1774,7 +1774,9 @@ impl Run<'_> {
     /// The second line of each read that needs one (07-pipeline
     /// § Acceptance, rule 3): a read of `outcome` that the rule does not
     /// keep ([`engine::scan_line::keeps`]) leaves the outcome before
-    /// anything caches, collects or confirms it. Returns how many left:
+    /// anything caches, collects or confirms it, and so does one made on a
+    /// copy of the working plane whose own light says another number there
+    /// ([`engine::scan_line::its_plane_says_another_number`]). Returns how many left:
     /// reads the adapters delivered, which the trace still counts. Decoder
     /// panics caught on the second lines join those of the pass. Once the
     /// walk is cancelled no line is looked for, and a read still held is not
@@ -1788,9 +1790,12 @@ impl Run<'_> {
             Some(window) => side(img) >= window.size.0.max(window.size.1),
             None => self.plane.is_none_or(|plane| side(img) >= side(plane)),
         };
-        outcome
-            .detections
-            .retain(|hit| engine::scan_line::keeps(img, hit, own_size, &cancelled, &mut panics));
+        outcome.detections.retain(|hit| {
+            engine::scan_line::keeps(img, hit, own_size, &cancelled, &mut panics)
+                && !self.plane.is_some_and(|plane| {
+                    engine::scan_line::its_plane_says_another_number(plane, img, hit)
+                })
+        });
         outcome.panics = outcome.panics.saturating_add(panics);
         u32::try_from(delivered - outcome.detections.len()).unwrap_or(u32::MAX)
     }

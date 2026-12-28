@@ -978,6 +978,26 @@ fn a_small_upce_keeps_its_second_line() {
     assert_eq!(published(&report), [(Symbology::UpcE, text)]);
 }
 
+#[test]
+fn a_small_upce_is_read_where_some_of_its_rows_say_another_one() {
+    // turned, at a module and a half, some rows give another number, with a
+    // right check digit. The light of the row refuses it where the modules are
+    // laid from the whole of that number, a start without which the first two
+    // are not read. On a copy of the picture it is kept: refused there, it no
+    // longer asks for the size that reads the last two
+    for (six, module, tall, degrees) in [
+        ("123447", 1.75, 55.0, -6.0),
+        ("123922", 1.4, 50.0, 174.5),
+        ("123794", 1.4, 45.0, 9.5),
+        ("123208", 1.35, 60.0, -6.0),
+    ] {
+        let (text, modules) = upce_modules(six);
+        let img = render_turned(&modules, module, tall, degrees, false);
+        let report = scan(&png(&img), ScanProfile::Fast.config());
+        assert_eq!(published(&report), [(Symbology::UpcE, text)]);
+    }
+}
+
 /// The modules of the five-digit add-on `12345`, which follows a UPC/EAN
 /// symbol nine modules after its end.
 const ADD_ON_12345: &str = "10110110011010010011010100001010100011010110001";

@@ -831,13 +831,29 @@ protects reads it agrees with.
    what a module takes from a neighbour of the other colour. When the digit
    that explains each seven modules best makes another number with a right
    check digit, and that number leaves less than half of the light the
-   number read leaves unexplained, the read is refused. After sixteen rows
-   that read one number along the same bars and are refused so, the others
-   that read it there are refused without being looked at. Refused too is
-   an EAN-8 or a UPC-E whose own modules leave more than 30 % of its row's
-   variation unexplained: eight digits found in the middle of a longer
-   symbol, or in the bars of a DataBar, which give the same ones on every
-   row and at every size. The other number is not published.
+   number read leaves unexplained, the read is refused. More is asked of an
+   EAN-13, a UPC-A or an EAN-8 that leaves more than 5 % of its row's
+   variation unexplained. Less than nine tenths of what it leaves is enough
+   where that is 30 % or less: a symbol lies there, and bars under two
+   pixels a module can give four or five digits wrong, the light of such a
+   row being far from either number. The modules are laid from the whole
+   number read, from its digits other than 1, 2, 7 and 8, and, for such a
+   read, from its guards and the edges of its digits, which are the same for
+   every number. Its modules are laid from the other end of the row too,
+   where the digits may make the number drawn: small bars let a reader take
+   the right half of an EAN-13, read from its end, for the left half of
+   another number. An EAN-13, a UPC-A or an EAN-8 read on a copy as large as
+   the working plane (cut in black and white, stretched, inverted, a color)
+   is also held to the light of the plane, for another number alone: the
+   copy has lost the light that tells. After sixteen rows that read one
+   number along the same bars and are refused so, the others that read it
+   there are refused without being looked at. Refused too is an EAN-8 or a
+   UPC-E whose own modules leave more than 30 % of its row's variation
+   unexplained: eight digits found in the middle of a longer symbol, or in
+   the bars of a DataBar, which give the same ones on every row and at every
+   size. The other number is not published. A UPC-E is asked less than the
+   three others: it is published once two sizes read it, and a wrong one
+   asks for the look at another size that gives the right one.
 
    A Code 128 is asked the same question about its characters. Where a
    module is under two pixels, or where bars are printed wide or thin, a row
