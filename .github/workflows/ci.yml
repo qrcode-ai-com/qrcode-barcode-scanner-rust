@@ -83,6 +83,9 @@ jobs:
       # secret. Its mutated-copy scenarios, for both policies, run first.
       - run: python3 scripts/check-publish-guards.py --self-test
       - run: python3 scripts/check-publish-guards.py
+      # The judge of the weekly mutation run (deep-checks.yml), on the Python
+      # that run uses: a fault in it would show only on Sunday night.
+      - run: python3 scripts/check-mutants-outcome.py --self-test
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
