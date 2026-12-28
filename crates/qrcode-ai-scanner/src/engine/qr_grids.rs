@@ -1836,7 +1836,7 @@ mod tests {
 
     use super::{
         Bitmap, FAR, FOLLOWED_SMALL, Grid, LARGEST, LONGEST, Left, Look, MAPPED, PAIRS_KEPT, Pairs,
-        Point, Search, Stone, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION,
+        Point, Search, Stone, Three, WORK_A_BENT_PIXEL, WORK_A_PAIR, WORK_A_PIXEL, WORK_A_QUESTION,
         WORK_ANYWAY, Work, charge, find, find_again, is_within, reading, settling, steps_inside,
         whole,
     };
@@ -3456,6 +3456,86 @@ mod tests {
             assert_eq!(pass.found.len() + pass.rescue.len(), 1, "{name}");
             assert_eq!(MAPPED.get() - placed, fit.size * fit.size, "{name}");
         }
+    }
+
+    /// Of two grids on the same three patterns, the one whose alignment
+    /// patterns lie better is taken, where the finder and the timing patterns
+    /// say nothing between them or say the other.
+    #[test]
+    fn the_alignment_patterns_say_which_grid_lies_best() {
+        for (seed, by_sides) in [(1_809, false), (3_237, true)] {
+            let mut page = Page::new(400, 400, seed);
+            let side = 49.0 * page.between(2.5, 4.0);
+            let mut near = |x: f64, y: f64| {
+                let mut off = || page.between(-side / 9.0, side / 9.0).max(-28.0);
+                (30.0 + x * side + off(), 30.0 + y * side + off())
+            };
+            let corners = [
+                near(0.0, 0.0),
+                near(1.0, 0.0),
+                near(1.0, 1.0),
+                near(0.0, 1.0),
+            ];
+            page.code(8, corners);
+            let mut search = Search::of(Bitmap::new(page.width, &page.black), Ends::NEVER);
+            let stones = search.finder_patterns();
+            let groups = search.groups(&stones);
+            assert_eq!(groups.len(), 1, "{seed}");
+            let three = Three::of(&groups[0]).unwrap();
+            let sides = search.fit_by_sides(&three, 49).unwrap().place;
+            let patterns = search.fit_by_patterns(&three, 49).unwrap().place;
+            let (best, other) = if by_sides {
+                (sides, patterns)
+            } else {
+                (patterns, sides)
+            };
+            let lies = |place, centers| search.fitness(place, 49, centers, None);
+            assert!(lies(&best, &[]) <= lies(&other, &[]), "{seed}");
+            assert!(lies(&best, &[6, 24, 42]) > lies(&other, &[6, 24, 42]));
+            assert_eq!(search.fit(&groups[0]).unwrap().place.0, best.0, "{seed}");
+        }
+    }
+
+    /// Two sizes answer to these three patterns, 69 and 61 modules a side: the
+    /// alignment patterns of each are looked for where that size has them.
+    #[test]
+    fn each_size_is_judged_by_its_own_alignment_patterns() {
+        let mut page = Page::new(400, 400, 29);
+        let side = 65.0 * page.between(2.5, 4.0);
+        let mut near = |x: f64, y: f64| {
+            let mut off = || page.between(-side / 9.0, side / 9.0).max(-28.0);
+            (30.0 + x * side + off(), 30.0 + y * side + off())
+        };
+        let corners = [
+            near(0.0, 0.0),
+            near(1.0, 0.0),
+            near(1.0, 1.0),
+            near(0.0, 1.0),
+        ];
+        page.code(12, corners);
+        let mut search = Search::of(Bitmap::new(page.width, &page.black), Ends::NEVER);
+        let stones = search.finder_patterns();
+        let groups = search.groups(&stones);
+        let three = Three::of(&groups[0]).unwrap();
+        assert_eq!(search.sizes_between(&three), [69, 61]);
+        assert_eq!(search.fit(&groups[0]).unwrap().size, 69);
+    }
+
+    /// Of two grids that lie as well, the first is kept: the one the sides
+    /// give. The same image gives the same places in every version.
+    #[test]
+    fn of_two_grids_that_lie_as_well_the_first_is_kept() {
+        let page = alone(7, 2);
+        let mut search = Search::of(Bitmap::new(page.width, &page.black), Ends::NEVER);
+        let stones = search.finder_patterns();
+        let groups = search.groups(&stones);
+        let three = Three::of(&groups[0]).unwrap();
+        let sides = search.fit_by_sides(&three, 45).unwrap().place;
+        let patterns = search.fit_by_patterns(&three, 45).unwrap().place;
+        let lies = |place| search.fitness(place, 45, &[6, 22, 38], None);
+        assert_eq!(lies(&sides), lies(&patterns));
+        assert_ne!(sides.0, patterns.0);
+        assert_eq!(search.fit(&groups[0]).unwrap().place.0, sides.0);
     }
 
     #[test]
