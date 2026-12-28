@@ -316,24 +316,33 @@ the connection, delete `qrscan` from your OpenCode configuration.
 
 ### Install the portable skill from Git in a Codex project
 
-From the project directory, install skill 0.2.12 from the commit tagged
-`agents-v0.4.4`. The [skill README at that commit](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/fd965d1b4132f93dd6e626c38fdb2d40fef4856a/skills/qrcode-barcode-scanner/README.md)
+From the project directory, install skill 0.2.12 from the tag `v0.3.12` of the
+[plugin repository](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin), which holds the
+skill files of `agents-v0.4.4` and downloads in seconds. The
+[skill README at that tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin/blob/v0.3.12/skills/qrcode-barcode-scanner/README.md)
 shows how to install its engine, `@qrcode-ai-com/qrcode-barcode-scanner@0.16.0`,
 and run the helper.
 
 ```sh
-DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 add \
-  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/fd965d1b4132f93dd6e626c38fdb2d40fef4856a/skills/qrcode-barcode-scanner \
+DISABLE_TELEMETRY=1 npx --yes skills@1.12.2 add \
+  https://github.com/qrcode-ai-com/qrcode-barcode-scanner-plugin/tree/v0.3.12/skills/qrcode-barcode-scanner \
   --skill qrcode-barcode-scanner --agent codex --copy --yes
 ```
 
 To remove the skill from the project, run:
 
 ```sh
-DISABLE_TELEMETRY=1 npx --yes skills@1.10.1 remove qrcode-barcode-scanner --agent codex --yes
+DISABLE_TELEMETRY=1 npx --yes skills@1.12.2 remove qrcode-barcode-scanner --agent codex --yes
 ```
 
-On 26 December 2026, Skills CLI 1.10.1 installed skill 0.2.11 in an empty project on macOS ARM64
+On 28 December 2026, Skills CLI 1.12.2 installed skill 0.2.12 this way in an empty project on macOS
+ARM64 with Node.js 22.22.2, in a few seconds. All five files matched `agents-v0.4.4` byte for byte,
+and `skills-lock.json` recorded the commit of the tag. The helper read the QR payload and Code 128
+`STOCK-4827` of one picture together in `fast`, `frame` and `full` with engine 0.16.0. Removal left an
+empty `.agents/skills` and a `skills-lock.json` listing no skills. This repository holds the same
+skill, but a clone of it is much larger: the same day, the CLI gave up on it after five minutes.
+
+On 26 December 2026, Skills CLI 1.10.1 installed skill 0.2.11 from this repository in an empty project on macOS ARM64
 with Node.js 24.19.0. The CLI cloned the pinned tree from GitHub over HTTPS at the release commit.
 All five files in `.agents/skills/qrcode-barcode-scanner` matched the tag byte for byte, and
 `skills-lock.json` recorded that commit. Skill 0.2.9 installed the same way on 23 December 2026: its
@@ -362,12 +371,12 @@ The plugin repository serves the current skill to any agent that the Skills CLI 
 npx skills add qrcode-ai-com/qrcode-barcode-scanner-plugin --skill qrcode-barcode-scanner
 ```
 
-On 23 December 2026, Skills CLI 1.12.2 installed skill 0.2.9 from it into an empty folder on macOS
-ARM64, for Claude Code. All five files equal the `agents-v0.4.1` release.
+On 28 December 2026, Skills CLI 1.12.2 installed skill 0.2.12 from it into an empty folder on macOS
+ARM64, in four seconds. All five files equal the `agents-v0.4.4` release.
 
 The [publisher site](https://qrcode-ai-com.github.io/) serves the same skill, for agents that look
 for one on a site: `npx skills add https://qrcode-ai-com.github.io --skill qrcode-barcode-scanner`.
-The same day, Skills CLI 1.10.1 installed skill 0.2.9 from it into an empty folder on macOS
+On 23 December 2026, Skills CLI 1.10.1 installed skill 0.2.9 from it into an empty folder on macOS
 ARM64, for Claude Code. All five files equal the `agents-v0.4.1` release, and the helper read the
 five codes of the [market picture](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes)
 in `full` with engine 0.14.1.
