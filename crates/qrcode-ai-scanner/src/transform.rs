@@ -61,7 +61,7 @@ impl SourcePlanes {
             Channel::G => 1,
             Channel::B => 2,
         };
-        let data: Vec<u8> = rgb[offset..].iter().step_by(3).copied().collect();
+        let data: Vec<u8> = rgb.as_chunks::<3>().0.iter().map(|px| px[offset]).collect();
         Some(LumaImage::new(data, self.luma.width(), self.luma.height()))
     }
 }
@@ -357,15 +357,22 @@ pub(crate) fn contrast_stretch(img: &LumaImage) -> LumaImage {
         return img.clone();
     }
     let range = u32::from(max - min);
-    let data = img
-        .data()
-        .iter()
-        .map(|&px| {
-            let stretched = u32::from(px - min) * 255 / range;
-            u8::try_from(stretched).unwrap_or(u8::MAX)
-        })
-        .collect();
-    LumaImage::new(data, img.width(), img.height())
+    // no pixel is below the least one
+    mapped(img, |px| {
+        let stretched = u32::from(px.saturating_sub(min)) * 255 / range;
+        u8::try_from(stretched).unwrap_or(u8::MAX)
+    })
+}
+
+/// `img` with each pixel replaced by what `to` makes of its value, asked once
+/// for each value and not for each pixel.
+fn mapped(img: &LumaImage, to: impl Fn(u8) -> u8) -> LumaImage {
+    let mut table = [0u8; 256];
+    for (value, own) in (0..=u8::MAX).zip(&mut table) {
+        *own = to(value);
+    }
+    let data = img.data().iter().map(|&px| table[usize::from(px)]);
+    LumaImage::new(data.collect(), img.width(), img.height())
 }
 
 #[cfg(test)]
@@ -391,31 +398,48 @@ pub(crate) fn downscale_to(img: &LumaImage, max_side: u32) -> LumaImage {
     let new_w = (u64::from(w) * u64::from(max_side) / u64::from(longest)).max(1) as u32;
     let new_h = (u64::from(h) * u64::from(max_side) / u64::from(longest)).max(1) as u32;
 
-    let src = img.data();
-    // Index arithmetic in usize: the admitted limits allow a source above
-    // u32::MAX pixels (`max_pixels` is a u64), where a u32 product wraps.
+    // where the boxes end along a side: they part it, and none is empty
+    let ends = |side: u32, boxes: u32| {
+        (1..=u64::from(boxes)).map(move |box_| (box_ * u64::from(side) / u64::from(boxes)) as usize)
+    };
+    let width = w as usize;
+    let rights: Vec<usize> = ends(w, new_w).collect();
+    // the rows of a box are added up column by column, whole rows at a time,
+    // then the columns of each box
+    let mut columns = vec![0u16; width];
+    let mut boxes = vec![0u64; new_w as usize];
     let mut data = Vec::with_capacity(new_w as usize * new_h as usize);
-    for oy in 0..new_h {
-        let y0 = (u64::from(oy) * u64::from(h) / u64::from(new_h)) as u32;
-        let y1 =
-            ((u64::from(oy) + 1) * u64::from(h) / u64::from(new_h)).max(u64::from(y0) + 1) as u32;
-        for ox in 0..new_w {
-            let x0 = (u64::from(ox) * u64::from(w) / u64::from(new_w)) as u32;
-            let x1 = ((u64::from(ox) + 1) * u64::from(w) / u64::from(new_w)).max(u64::from(x0) + 1)
-                as u32;
-            let mut sum = 0u64;
-            for y in y0..y1 {
-                let row = y as usize * w as usize;
-                for x in x0..x1 {
-                    sum += u64::from(src[row + x as usize]);
+    let (mut below, mut top) = (img.data(), 0);
+    for bottom in ends(h, new_h) {
+        let (band, rest) = below.split_at((bottom - top) * width);
+        boxes.fill(0);
+        for rows in band.chunks(ROWS_IN_A_U16 * width) {
+            columns.fill(0);
+            for row in rows.chunks_exact(width) {
+                for (sum, &px) in columns.iter_mut().zip(row) {
+                    *sum += u16::from(px);
                 }
             }
-            let count = u64::from(y1 - y0) * u64::from(x1 - x0);
-            data.push(u8::try_from(sum / count).unwrap_or(u8::MAX));
+            let mut left = 0;
+            for (sum, &right) in boxes.iter_mut().zip(&rights) {
+                let own = columns[left..right].iter().map(|&column| u64::from(column));
+                *sum += own.sum::<u64>();
+                left = right;
+            }
         }
+        let mut left = 0;
+        data.extend(boxes.iter().zip(&rights).map(|(sum, &right)| {
+            let count = (bottom - top) as u64 * (right - left) as u64;
+            left = right;
+            u8::try_from(sum / count).unwrap_or(u8::MAX)
+        }));
+        (below, top) = (rest, bottom);
     }
     LumaImage::new(data, new_w, new_h)
 }
+
+/// The most pixels of one column whose sum a `u16` always holds.
+const ROWS_IN_A_U16: usize = 257;
 
 /// v0.2-semantics contrast/brightness boost:
 /// `clamp(((p · brightness) − 128) · contrast + 128)`.
@@ -423,22 +447,17 @@ pub(crate) fn downscale_to(img: &LumaImage, max_side: u32) -> LumaImage {
 /// [`contrast_stretch`] (min-max): boost CRUSHES mid-tones outward, which is
 /// what separates art texture from module structure on artistic codes.
 pub(crate) fn contrast_boost(img: &LumaImage, contrast: f32, brightness: f32) -> LumaImage {
-    let data = img
-        .data()
-        .iter()
-        .map(|&px| {
-            let adjusted = ((f32::from(px) * brightness) - 128.0) * contrast + 128.0;
-            #[expect(
-                clippy::cast_possible_truncation,
-                clippy::cast_sign_loss,
-                reason = "clamped to 0.0..=255.0 on the previous line"
-            )]
-            {
-                adjusted.clamp(0.0, 255.0) as u8
-            }
-        })
-        .collect();
-    LumaImage::new(data, img.width(), img.height())
+    mapped(img, |px| {
+        let adjusted = ((f32::from(px) * brightness) - 128.0) * contrast + 128.0;
+        #[expect(
+            clippy::cast_possible_truncation,
+            clippy::cast_sign_loss,
+            reason = "clamped to 0.0..=255.0 on the previous line"
+        )]
+        {
+            adjusted.clamp(0.0, 255.0) as u8
+        }
+    })
 }
 
 /// Separable windowed-minimum filter (grayscale erosion). Dark structures
@@ -446,115 +465,82 @@ pub(crate) fn contrast_boost(img: &LumaImage, contrast: f32, brightness: f32) ->
 /// this closes the gaps between sub-module blobs so grid sampling reads
 /// solid modules instead of gap-noise. `k` is the full window side; even
 /// values are bumped to the next odd. Output is identical to the naive
-/// `O(w·h·k)` fold; the sliding-deque core makes it `O(w·h)` regardless of
-/// window size (a single value-pinned test guards the two-impl equivalence).
+/// `O(w·h·k)` fold (a test holds the one to the other).
 pub(crate) fn min_filter(img: &LumaImage, k: u32) -> LumaImage {
-    morph_filter(img, k, MorphPick::Min)
+    extrema(img, k, u8::MAX, u8::min)
 }
 
 /// Separable windowed-maximum filter (grayscale dilation) — the mirror of
 /// [`min_filter`] for LIGHT blob structures (light-on-dark styles).
 pub(crate) fn max_filter(img: &LumaImage, k: u32) -> LumaImage {
-    morph_filter(img, k, MorphPick::Max)
+    extrema(img, k, u8::MIN, u8::max)
 }
 
-/// Extremum direction for the morphological pass.
-#[derive(Clone, Copy)]
-enum MorphPick {
-    Min,
-    Max,
-}
-
-impl MorphPick {
-    /// `true` when `candidate` makes `incumbent` redundant for every FUTURE
-    /// window (i.e. candidate is at-least-as-extreme) — the monotonic-deque
-    /// eviction test. `>=` / `<=` (not strict) keeps the LAST equal index,
-    /// which matches the naive fold's value (ties pick the same u8 anyway).
-    #[inline]
-    fn dominates(self, candidate: u8, incumbent: u8) -> bool {
-        match self {
-            Self::Min => candidate <= incumbent,
-            Self::Max => candidate >= incumbent,
-        }
-    }
-}
-
-/// 1D clamped-border windowed extremum via a monotonic deque — `out[i]` =
-/// extremum over `src[i-r ..= i+r]` clamped to `[0, n-1]`. Amortized O(n):
-/// each index enters and leaves `deque` once. Bit-identical to the naive
-/// `fold` over the same clamped window. `deque`/`out` are caller-owned
-/// scratch (reused across rows/cols), `src` may be strided via `stride`.
-fn windowed_extremum_strided(
-    src: &[u8],
-    n: usize,
-    stride: usize,
-    r: usize,
-    pick: MorphPick,
-    deque: &mut Vec<usize>,
-    out: &mut [u8],
-) {
-    deque.clear();
-    // `head` points at the front (current extremum index) of `deque`.
-    let mut head = 0usize;
-    // seed the window for output 0: indices 0 ..= min(r, n-1)
-    for j in 0..=r.min(n - 1) {
-        let v = src[j * stride];
-        while deque.len() > head && pick.dominates(v, src[deque[deque.len() - 1] * stride]) {
-            deque.pop();
-        }
-        deque.push(j);
-    }
-    for i in 0..n {
-        // window for i is [i-r, i+r] clamped; right edge enters first
-        let hi = (i + r).min(n - 1);
-        // push indices up to `hi` that have not been pushed yet
-        // (already seeded up to min(r, n-1); subsequent i grow `hi` by ≤1)
-        if i > 0 {
-            let prev_hi = (i - 1 + r).min(n - 1);
-            for j in (prev_hi + 1)..=hi {
-                let v = src[j * stride];
-                while deque.len() > head && pick.dominates(v, src[deque[deque.len() - 1] * stride])
-                {
-                    deque.pop();
-                }
-                deque.push(j);
-            }
-        }
-        // expire the left edge: drop front indices < i-r
-        let lo = i.saturating_sub(r);
-        while deque[head] < lo {
-            head += 1;
-        }
-        out[i * stride] = src[deque[head] * stride];
-    }
-}
-
-fn morph_filter(img: &LumaImage, k: u32, pick: MorphPick) -> LumaImage {
-    let r = ((k.max(3) | 1) / 2) as usize; // odd window, radius ≥ 1
+/// What `pick`, a minimum or a maximum, keeps of the square of side `k`
+/// around each pixel, as much of it as lies in the image. `none` is the value
+/// `pick` never keeps: the image is lined with it, and every window is whole.
+///
+/// What is kept of 2 pixels in a row gives what is kept of 4, then of 8, and
+/// two such spans that overlap cover a window. Each step is one operation
+/// between two rows of pixels, that a processor makes on many at a time,
+/// where a queue of the pixels a window may still keep is asked one by one.
+fn extrema(img: &LumaImage, k: u32, none: u8, pick: impl Fn(u8, u8) -> u8 + Copy) -> LumaImage {
+    let radius = ((k.max(3) | 1) / 2) as usize; // odd window, radius ≥ 1
     let (w, h) = (img.width() as usize, img.height() as usize);
-    let (rx, ry) = (r.min(w.saturating_sub(1)), r.min(h.saturating_sub(1)));
+    let (rx, ry) = (
+        radius.min(w.saturating_sub(1)),
+        radius.min(h.saturating_sub(1)),
+    );
     if rx == 0 && ry == 0 {
         return img.clone();
     }
-    let src = img.data();
-    let mut deque: Vec<usize> = Vec::with_capacity(2 * r + 2);
-    // horizontal pass: out[y][x] = pick over src[y][x-rx ..= x+rx] (clamped)
-    let mut horiz = vec![0u8; w * h];
-    for y in 0..h {
-        let row = &src[y * w..(y + 1) * w];
-        let out = &mut horiz[y * w..(y + 1) * w];
-        windowed_extremum_strided(row, w, 1, rx, pick, &mut deque, out);
+    // along the rows, into a plane lined with `ry` rows above and below
+    let mut plane = vec![none; (h + 2 * ry) * w];
+    let mut line = vec![none; w + 2 * rx];
+    let mut doubled = line.clone();
+    let window = 2 * rx + 1;
+    for (row, out) in img
+        .data()
+        .chunks_exact(w)
+        .zip(plane[ry * w..].chunks_exact_mut(w))
+    {
+        line.fill(none);
+        line[rx..rx + w].copy_from_slice(row);
+        // `line[x]` is what is kept of the `span` pixels from `x` on. The
+        // last ones, whose span leaves the line, are not used
+        let mut span = 1;
+        while 2 * span <= window {
+            for ((out, &near), &far) in doubled.iter_mut().zip(&line).zip(&line[span..]) {
+                *out = pick(near, far);
+            }
+            std::mem::swap(&mut line, &mut doubled);
+            span *= 2;
+        }
+        for ((out, &near), &far) in out.iter_mut().zip(&line).zip(&line[window - span..]) {
+            *out = pick(near, far);
+        }
     }
-    // vertical pass on the horizontal result — stride = w (column walk).
-    let mut data = vec![0u8; w * h];
-    for x in 0..w {
-        windowed_extremum_strided(&horiz[x..], h, w, ry, pick, &mut deque, &mut data[x..]);
+    // down the columns, a whole row at a time, in place: a row is only made
+    // of rows below it that are still to come
+    let mut fold = |apart: usize| {
+        for top in 0..h + 2 * ry - apart {
+            let (near, far) = plane[top * w..].split_at_mut(apart * w);
+            for (near, &far) in near[..w].iter_mut().zip(&far[..w]) {
+                *near = pick(*near, far);
+            }
+        }
+    };
+    let window = 2 * ry + 1;
+    let mut span = 1;
+    while 2 * span <= window {
+        fold(span);
+        span *= 2;
     }
-    #[expect(
-        clippy::cast_possible_truncation,
-        reason = "w/h come from the source image's u32 dimensions"
-    )]
-    LumaImage::new(data, w as u32, h as u32)
+    if window > span {
+        fold(window - span);
+    }
+    plane.truncate(w * h);
+    LumaImage::new(plane, img.width(), img.height())
 }
 
 /// Deterministic gaussian blur (separable, via the image crate).
@@ -667,8 +653,7 @@ mod tests {
     }
 
     /// Naive O(w·h·k) clamped-window extremum — the REFERENCE the fast
-    /// sliding-deque `morph_filter` must reproduce bit-for-bit. This is the
-    /// exact algorithm the crate shipped before the deque rewrite.
+    /// `extrema` must reproduce bit-for-bit.
     fn morph_naive(img: &LumaImage, k: u32, pick: fn(u8, u8) -> u8) -> Vec<u8> {
         let r = ((k.max(3) | 1) / 2) as usize;
         let (w, h) = (img.width() as usize, img.height() as usize);
@@ -701,12 +686,12 @@ mod tests {
         data
     }
 
-    /// The deque rewrite is an O(w·h) optimization that MUST be output-
+    /// The doubling of spans is an optimization that MUST be output-
     /// identical to the naive fold for every shape and kernel — a divergence
     /// would silently change which artistic codes the morph rungs recover.
     /// Deterministic LCG covers a spread of dims (incl. 1×N, N×1, even/odd k).
     #[test]
-    fn morph_deque_matches_naive_fold_exhaustively() {
+    fn morph_filters_match_the_naive_fold_exhaustively() {
         let mut seed = 0x9E37_79B9_7F4A_7C15u64;
         let mut next = |bound: u32| -> u32 {
             seed = seed
@@ -757,6 +742,32 @@ mod tests {
     }
 
     #[test]
+    fn contrast_changes_are_those_of_each_value() {
+        let all: Vec<u8> = (0..=u8::MAX).collect();
+        for (least, most) in [(0, 255), (10, 11), (3, 250), (90, 170)] {
+            let img = luma(
+                &all[least..=most],
+                u32::try_from(most - least).unwrap() + 1,
+                1,
+            );
+            let range = u32::try_from(most - least).unwrap();
+            for (i, &px) in contrast_stretch(&img).data().iter().enumerate() {
+                let stretched = u32::try_from(i).unwrap() * 255 / range;
+                assert_eq!(u32::from(px), stretched);
+            }
+        }
+        let img = luma(&all, 256, 1);
+        for (contrast, brightness) in [(2.5f32, 1.0f32), (4.0, 1.1), (0.02, 1.0), (1.8, 0.9)] {
+            let boosted = contrast_boost(&img, contrast, brightness);
+            for (&px, &own) in all.iter().zip(boosted.data()) {
+                let adjusted = ((f32::from(px) * brightness) - 128.0) * contrast + 128.0;
+                let whole = adjusted.clamp(0.0, 255.0).floor();
+                assert_eq!(f32::from(own).to_bits(), whole.to_bits(), "{px}");
+            }
+        }
+    }
+
+    #[test]
     fn contrast_stretch_flat_image_unchanged() {
         let img = luma(&[7, 7, 7, 7], 2, 2);
         let out = contrast_stretch(&img);
@@ -776,6 +787,56 @@ mod tests {
         let out = downscale_to(&img, 2);
         assert_eq!((out.width(), out.height()), (2, 2));
         assert_eq!(out.data(), &[0, 40, 200, 100]);
+    }
+
+    /// Every box averaged on its own, pixel by pixel: the reference
+    /// [`downscale_to`] is held to.
+    fn downscaled_naive(img: &LumaImage, max_side: u32) -> LumaImage {
+        let (w, h) = (img.width(), img.height());
+        let side = |own: u32| (own * max_side / w.max(h)).max(1);
+        let (new_w, new_h) = (side(w), side(h));
+        let mut data = Vec::new();
+        for oy in 0..new_h {
+            for ox in 0..new_w {
+                let xs = ox * w / new_w..(ox + 1) * w / new_w;
+                let ys = oy * h / new_h..(oy + 1) * h / new_h;
+                let count = (xs.end - xs.start) * (ys.end - ys.start);
+                let pixels = ys.flat_map(|y| xs.clone().map(move |x| (y * w + x) as usize));
+                let sum: u32 = pixels.map(|at| u32::from(img.data()[at])).sum();
+                data.push(u8::try_from(sum / count).unwrap());
+            }
+        }
+        LumaImage::new(data, new_w, new_h)
+    }
+
+    #[test]
+    fn downscale_matches_every_box_averaged_on_its_own() {
+        let mut seed = 0x9E37_79B9_7F4A_7C15u64;
+        let mut next = |bound: u32| -> u32 {
+            seed = seed
+                .wrapping_mul(6_364_136_223_846_793_005)
+                .wrapping_add(1_442_695_040_888_963_407);
+            (seed >> 33) as u32 % bound
+        };
+        // sides of any proportion, white ones among them, then boxes of more
+        // rows than a `u16` holds the sum of
+        let sizes: Vec<(u32, u32, u32)> = (0..200)
+            .map(|_| (1 + next(90), 1 + next(90), 1 + next(60)))
+            .chain([(3, 1_000, 2), (2, 771, 1), (1, 515, 1), (900, 2, 1)])
+            .collect();
+        for (w, h, side) in sizes {
+            for white in [false, true] {
+                #[expect(clippy::cast_possible_truncation, reason = "next(256) ∈ 0..256")]
+                let data: Vec<u8> = (0..w * h)
+                    .map(|_| if white { 255 } else { next(256) as u8 })
+                    .collect();
+                let img = luma(&data, w, h);
+                if side < w.max(h) {
+                    let expected = downscaled_naive(&img, side);
+                    assert_eq!(downscale_to(&img, side), expected, "{w}x{h} to {side}");
+                }
+            }
+        }
     }
 
     #[test]
@@ -1046,68 +1107,33 @@ mod tests {
         assert_eq!(out.data(), &[0, 0, 0, 0, 0, 255]);
     }
 
-    /// The seed loop's `r.min(n − 1)` clamp (:334) is load-bearing for
-    /// oversized radii: the fn contract clamps the window to [0, n−1] for ANY
-    /// r, and `morph_filter`'s own radius clamp never exercises r ≥ n. The
-    /// harvest mutants `n − 1` → `n + 1` / `n / 1` seed one index past the
-    /// slice and die on out-of-bounds instead of returning the fully clamped
-    /// extremum (the global min/max replicated).
+    /// A window wider than the image is all of it, along a row and down a
+    /// column: every pixel is the least one, or the greatest.
     #[test]
-    fn windowed_extremum_oversized_radius_clamps_at_the_seed() {
-        let src = [7u8, 200, 3];
-        let mut deque = Vec::new();
-        let mut out = [0u8; 3];
-        windowed_extremum_strided(&src, 3, 1, 5, MorphPick::Min, &mut deque, &mut out);
-        assert_eq!(out, [3, 3, 3]);
-        windowed_extremum_strided(&src, 3, 1, 5, MorphPick::Max, &mut deque, &mut out);
-        assert_eq!(out, [200, 200, 200]);
+    fn a_window_past_both_ends_of_a_line_keeps_its_one_extremum() {
+        for (w, h) in [(3, 1), (1, 3)] {
+            let img = luma(&[7, 200, 3], w, h);
+            assert_eq!(min_filter(&img, 11).data(), &[3, 3, 3], "{w}x{h}");
+            assert_eq!(max_filter(&img, 11).data(), &[200, 200, 200], "{w}x{h}");
+        }
     }
 
-    /// r = 0 is a legal degenerate window ([i, i] — the identity map) that
-    /// `morph_filter`'s radius floor (≥ 1) never produces — pin it by direct
-    /// call. At i=1, `prev_hi` = (i−1+r).min(n−1) = 0 and the catch-up loop
-    /// starts at `prev_hi + 1`; the harvest mutant `+`→`−` (:348) computes
-    /// 0 − 1 and dies on usize underflow instead of walking [1, hi].
+    /// The side of one pixel has no window: a line is filtered along itself
+    /// only, by the same three pixels whether it lies or stands. The extremum
+    /// of the last window is its last pixel.
     #[test]
-    fn windowed_extremum_zero_radius_is_identity() {
-        let src = [9u8, 1, 5, 5, 2];
-        let mut deque = Vec::new();
-        let mut out = [0u8; 5];
-        windowed_extremum_strided(&src, 5, 1, 0, MorphPick::Min, &mut deque, &mut out);
-        assert_eq!(out, [9, 1, 5, 5, 2]);
-        windowed_extremum_strided(&src, 5, 1, 0, MorphPick::Max, &mut deque, &mut out);
-        assert_eq!(out, [9, 1, 5, 5, 2]);
-    }
-
-    /// A TRUE strided pass (stride > 1, asymmetric window) — the incremental
-    /// catch-up `let prev_hi = (i - 1 + r).min(n - 1); for j in (prev_hi + 1)..=hi`
-    /// only runs the STRIDED path via `morph_filter`'s vertical column walk.
-    /// The window minimum/maximum ENTERS at the last index, so an `i - 1`
-    /// mutation (→ `i + 1` / `i / 1`) fails to push the newly-arriving index
-    /// and misreads the tail (in fact it walks the deque head off the end and
-    /// panics). The `prev_hi + 1 → prev_hi * 1` slip is a proven idempotent
-    /// re-push of the monotonic deque's back element (justified in the commit).
-    #[test]
-    fn windowed_extremum_strided_slides_with_a_real_stride() {
-        // logical values [50,40,60,45,10] at stride-2 slots; 255 = filler.
-        let src = [50u8, 255, 40, 255, 60, 255, 45, 255, 10];
-        let mut deque = Vec::new();
-        let mut out = [0u8; 9];
-        windowed_extremum_strided(&src, 5, 2, 1, MorphPick::Min, &mut deque, &mut out);
-        // window [i-1,i+1] clamped: min(50,40)=40 · min(50,40,60)=40 ·
-        // min(40,60,45)=40 · min(60,45,10)=10 · min(45,10)=10
-        assert_eq!(
-            [out[0], out[2], out[4], out[6], out[8]],
-            [40, 40, 40, 10, 10]
-        );
-        // MAX mirror — the extremum enters at the tail here too.
-        windowed_extremum_strided(&src, 5, 2, 1, MorphPick::Max, &mut deque, &mut out);
-        // max(50,40)=50 · max(50,40,60)=60 · max(40,60,45)=60 ·
-        // max(60,45,10)=60 · max(45,10)=45
-        assert_eq!(
-            [out[0], out[2], out[4], out[6], out[8]],
-            [50, 60, 60, 60, 45]
-        );
+    fn a_line_is_filtered_along_itself_only() {
+        for (w, h) in [(5, 1), (1, 5)] {
+            let img = luma(&[50, 40, 60, 45, 10], w, h);
+            // min(50,40)=40 · min(50,40,60)=40 · min(40,60,45)=40 ·
+            // min(60,45,10)=10 · min(45,10)=10
+            let least = min_filter(&img, 3);
+            assert_eq!(least.data(), &[40, 40, 40, 10, 10], "{w}x{h}");
+            // max(50,40)=50 · max(50,40,60)=60 · max(40,60,45)=60 ·
+            // max(60,45,10)=60 · max(45,10)=45
+            let greatest = max_filter(&img, 3);
+            assert_eq!(greatest.data(), &[50, 60, 60, 60, 45], "{w}x{h}");
+        }
     }
 
     /// Raw RGBA flattens only when both hold, a flattening mode and a
