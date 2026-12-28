@@ -50,7 +50,16 @@ echo "to the second pass:"
 cat "$left"
 # `--iterate` skips the mutants that an earlier run caught. The list of those is
 # made here from every mutant but the ones left: with `--shard`, `--iterate`
-# would cut its shard in a shorter list, and test other mutants.
+# would cut its shard in a shorter list, and test other mutants. Without
+# colors: the workflow asks cargo for them, and a name in colors matches no
+# name, so the second pass began again with every mutant of the two crates.
 mkdir -p every-test/mutants.out
-"${mutants[@]}" --list | grep -vxFf "$left" > every-test/mutants.out/caught.txt
+every=$(mktemp)
+"${mutants[@]}" --colors never --list > "$every"
+grep -vxFf "$left" "$every" > every-test/mutants.out/caught.txt
+found=$(($(wc -l < "$every") - $(wc -l < every-test/mutants.out/caught.txt)))
+if [ "$found" -ne "$(wc -l < "$left")" ]; then
+  echo "::error::$found of the $(wc -l < "$left") mutants left are in the list of every mutant"
+  exit 1
+fi
 pass every-test --iterate "$@"
