@@ -97,23 +97,66 @@ impl Homography {
     reason = "floor() output bounded by the f32 pixel-coordinate domain"
 )]
 pub(crate) fn sample_bilinear(img: &LumaImage, x: f32, y: f32) -> u8 {
-    let x0 = x.floor();
-    let y0 = y.floor();
+    let x0 = floor(x);
+    let y0 = floor(y);
     let fx = x - x0;
     let fy = y - y0;
     let (ix, iy) = (x0 as i64, y0 as i64);
 
     let [top_left, top_right, bottom_left, bottom_right] =
         interior(img, ix, iy).unwrap_or_else(|| bordered(img, ix, iy));
+    blend([top_left, top_right, bottom_left, bottom_right], fx, fy)
+}
+
+/// [`sample_bilinear`] where the four pixels are in the image: at
+/// `0 <= x < width - 1` and `0 <= y < height - 1`, which the caller has
+/// tested.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    clippy::cast_precision_loss,
+    reason = "a position in the image, whose sides an f32 holds"
+)]
+pub(crate) fn sample_inside(img: &LumaImage, x: f32, y: f32) -> u8 {
+    // the floor of a number that is not negative
+    let (ix, iy) = (x as u32, y as u32);
+    let width = img.width() as usize;
+    let top = iy as usize * width + ix as usize;
+    let bottom = top + width;
+    let (top, bottom) = (&img.data()[top..top + 2], &img.data()[bottom..bottom + 2]);
+    let pixels = [top[0], top[1], bottom[0], bottom[1]];
+    blend(pixels, x - ix as f32, y - iy as f32)
+}
+
+/// The four pixels around a position, weighted by its share `fx` of the way
+/// to the right ones and `fy` to the lower ones.
+fn blend([top_left, top_right, bottom_left, bottom_right]: [u8; 4], fx: f32, fy: f32) -> u8 {
     let top = f32::from(top_left) * (1.0 - fx) + f32::from(top_right) * fx;
     let bottom = f32::from(bottom_left) * (1.0 - fx) + f32::from(bottom_right) * fx;
     #[expect(
         clippy::cast_possible_truncation,
         clippy::cast_sign_loss,
-        reason = "clamped to 0.0..=255.0"
+        reason = "a weighted mean of values that are not negative, and the cast stops at 255"
     )]
     {
-        (top * (1.0 - fy) + bottom * fy).clamp(0.0, 255.0) as u8
+        (top * (1.0 - fy) + bottom * fy) as u8
+    }
+}
+
+/// [`f32::floor`], in place: where the processor the build is for has no
+/// instruction for it, that one is a call for each number.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    reason = "a number that an i32 and an f32 hold the whole part of"
+)]
+fn floor(x: f32) -> f32 {
+    // from 2^23 on, a number has no fraction left to drop
+    if x.abs() < 8_388_608.0 {
+        let towards_zero = x as i32 as f32;
+        towards_zero - f32::from(u8::from(towards_zero > x))
+    } else {
+        x.floor()
     }
 }
 
@@ -446,6 +489,37 @@ mod tests {
         assert_eq!(interior(&img, i64::MAX, 1), None);
         assert_eq!(interior(&img, 1, i64::MAX), None);
         assert_eq!(interior(&img, i64::MIN, i64::MIN), None);
+    }
+
+    /// Every sign and exponent, with the fractions of 1 in 4,093: whole
+    /// numbers, halves, both zeroes, infinities and what is no number too.
+    #[test]
+    fn the_floor_is_the_one_of_the_standard_library() {
+        let edges = [0.0, 0.5, 1.0, 1.5, 8_388_607.5, 8_388_608.0, f32::MAX];
+        let edges = edges.into_iter().flat_map(|x| [x, -x]);
+        for x in (0..=u32::MAX)
+            .step_by(4_093)
+            .map(f32::from_bits)
+            .chain(edges)
+        {
+            let (own, theirs) = (floor(x), x.floor());
+            assert!(own == theirs || own.is_nan() && theirs.is_nan(), "{x}");
+        }
+    }
+
+    #[test]
+    fn a_sample_inside_is_the_one_any_position_gives() {
+        let img = numbered();
+        // to the last position before the last column and the last row, whose
+        // right or lower neighbours are out
+        for y in (0u16..3 * 64).map(|y| f32::from(y) / 64.0) {
+            for x in (0u16..4 * 64).map(|x| f32::from(x) / 64.0) {
+                assert_eq!(sample_inside(&img, x, y), sample_bilinear(&img, x, y));
+            }
+        }
+        let (x, y) = (4.0f32.next_down(), 3.0f32.next_down());
+        assert_eq!(sample_inside(&img, x, y), sample_bilinear(&img, x, y));
+        assert_eq!(sample_inside(&img, -0.0, -0.0), 10);
     }
 
     #[test]

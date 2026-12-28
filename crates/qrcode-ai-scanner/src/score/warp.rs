@@ -8,7 +8,7 @@
 //! them.
 
 use crate::input::LumaImage;
-use crate::matrix::sampler::{Homography, sample_bilinear};
+use crate::matrix::sampler::{Homography, sample_bilinear, sample_inside};
 
 /// Warp `img` through the inverse of `h_fwd` into an `(out_w, out_h)` canvas
 /// (destination ← source lookup), bilinear, white background. Lookups more
@@ -24,22 +24,39 @@ pub(crate) fn warp_into(img: &LumaImage, h_fwd: &Homography, out_w: u32, out_h: 
         clippy::cast_precision_loss,
         reason = "pixel coordinates bounded by Limits::max_dimension — exact in f32"
     )]
-    let (sw, sh) = (img.width() as f32 - 1.0, img.height() as f32 - 1.0);
-    let mut data = Vec::with_capacity((out_w * out_h) as usize);
-    #[expect(
-        clippy::cast_precision_loss,
-        reason = "pixel coordinates bounded by Limits::max_dimension — exact in f32"
-    )]
+    let ((sw, sh), columns) = (
+        (img.width() as f32 - 1.0, img.height() as f32 - 1.0),
+        (0..out_w).map(|x| x as f32).collect::<Vec<f32>>(),
+    );
+    let m = &h_inv.0;
+    // Where each pixel of a row is looked up, before any of them is: a loop
+    // of the same arithmetic for each, that a processor does on several at a
+    // time. It is [`Homography::apply`], and a pixel that it projects to
+    // infinity gets a position no comparison holds for.
+    let mut from = (vec![0.0f32; columns.len()], vec![0.0f32; columns.len()]);
+    let mut data = Vec::with_capacity(columns.len() * out_h as usize);
     for y in 0..out_h {
-        for x in 0..out_w {
-            let sampled = match h_inv.apply(x as f32, y as f32) {
-                Some((sx, sy)) if sx >= -0.5 && sx <= sw + 0.5 && sy >= -0.5 && sy <= sh + 0.5 => {
-                    sample_bilinear(img, sx, sy)
-                }
-                _ => 255,
-            };
-            data.push(sampled);
+        #[expect(
+            clippy::cast_precision_loss,
+            reason = "pixel coordinates bounded by Limits::max_dimension — exact in f32"
+        )]
+        let y = y as f32;
+        let along = (m[1] * y, m[4] * y, m[7] * y);
+        for ((sx, sy), &x) in from.0.iter_mut().zip(&mut from.1).zip(&columns) {
+            let w = m[6] * x + along.2 + m[8];
+            let w = if w.abs() < f32::EPSILON { f32::NAN } else { w };
+            *sx = (m[0] * x + along.0 + m[2]) / w;
+            *sy = (m[3] * x + along.1 + m[5]) / w;
         }
+        data.extend(from.0.iter().zip(&from.1).map(|(&sx, &sy)| {
+            if sx >= 0.0 && sx < sw && sy >= 0.0 && sy < sh {
+                sample_inside(img, sx, sy)
+            } else if sx >= -0.5 && sx <= sw + 0.5 && sy >= -0.5 && sy <= sh + 0.5 {
+                sample_bilinear(img, sx, sy)
+            } else {
+                255
+            }
+        }));
     }
     LumaImage::new(data, out_w, out_h)
 }
@@ -158,16 +175,16 @@ pub(crate) fn shadow_gradient(img: &LumaImage, strength: f32) -> LumaImage {
         clippy::cast_sign_loss,
         reason = "bounded pixel math, result clamped"
     )]
-    let data = img
-        .data()
-        .iter()
-        .enumerate()
-        .map(|(i, &px)| {
-            let x = (i as u32 % w) as f32 / w.max(1) as f32;
-            let factor = 1.0 - strength * (1.0 - x);
-            (f32::from(px) * factor).clamp(0.0, 255.0) as u8
-        })
-        .collect();
+    let data = {
+        // a column has one strength
+        let factors: Vec<f32> = (0..w)
+            .map(|x| 1.0 - strength * (1.0 - x as f32 / w as f32))
+            .collect();
+        let rows = img.data().chunks(factors.len().max(1));
+        rows.flat_map(|row| row.iter().zip(&factors))
+            .map(|(&px, factor)| (f32::from(px) * factor).clamp(0.0, 255.0) as u8)
+            .collect()
+    };
     LumaImage::new(data, w, img.height())
 }
 
@@ -185,6 +202,10 @@ pub(crate) fn glare_blob(img: &LumaImage, cx: f32, cy: f32, radius: f32) -> Luma
         .iter()
         .enumerate()
         .map(|(i, &px)| {
+            // light added to white is white
+            if px == u8::MAX {
+                return px;
+            }
             let x = (i as u32 % w) as f32;
             let y = (i as u32 / w) as f32;
             let d2 = (x - cx) * (x - cx) + (y - cy) * (y - cy);
@@ -256,6 +277,87 @@ mod tests {
         let out = rotate(&img, 0.0);
         assert_eq!((out.width(), out.height()), (6, 3));
         assert_eq!(out.data(), img.data());
+    }
+
+    /// The next number below `bound` of a fixed generator.
+    fn draw(seed: &mut u64, bound: u32) -> u32 {
+        *seed = seed
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        u32::try_from(*seed >> 33).unwrap() % bound
+    }
+
+    /// Every pixel of [`warp_into`] looked up on its own.
+    fn warped_naive(img: &LumaImage, h_fwd: &Homography, out: (u32, u32)) -> Vec<u8> {
+        let inverse = h_fwd.inverse().expect("a map with an inverse");
+        let (sw, sh) = (img.width() as f32 - 1.0, img.height() as f32 - 1.0);
+        let places = (0..out.1).flat_map(|y| (0..out.0).map(move |x| (x as f32, y as f32)));
+        places
+            .map(|(x, y)| match inverse.apply(x, y) {
+                Some((sx, sy))
+                    if (-0.5..=sw + 0.5).contains(&sx) && (-0.5..=sh + 0.5).contains(&sy) =>
+                {
+                    sample_bilinear(img, sx, sy)
+                }
+                _ => 255,
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_warp_is_every_pixel_looked_up_on_its_own() {
+        let mut seed = 0x9E37_79B9_7F4A_7C15u64;
+        let mut next = |bound: u32| draw(&mut seed, bound);
+        let mut horizons = 0;
+        for round in 0..400 {
+            let (w, h) = (1 + next(40), 1 + next(40));
+            let data = (0..w * h)
+                .map(|_| u8::try_from(next(256)).unwrap())
+                .collect();
+            let img = LumaImage::new(data, w, h);
+            let mut term = |most: f32| (next(2001) as f32 / 1000.0 - 1.0) * most;
+            // a map near the identity, moved, and for one in two leaning
+            // enough for its horizon to cross the canvas
+            let lean = if round % 2 == 0 { 0.0 } else { 0.2 };
+            let forward = Homography([
+                1.0 + term(0.8),
+                term(0.8),
+                term(12.0),
+                term(0.8),
+                1.0 + term(0.8),
+                term(12.0),
+                term(lean),
+                term(lean),
+                1.0,
+            ]);
+            let Some(inverse) = forward.inverse() else {
+                continue;
+            };
+            let out = (1 + next(60), 1 + next(60));
+            let warped = warp_into(&img, &forward, out.0, out.1);
+            assert_eq!((warped.width(), warped.height()), out);
+            assert_eq!(
+                warped.data(),
+                warped_naive(&img, &forward, out),
+                "{forward:?}"
+            );
+            let far = |x: f32, y: f32| inverse.0[6] * x + inverse.0[7] * y + inverse.0[8] > 0.0;
+            horizons += u32::from(far(0.0, 0.0) != far(out.0 as f32, out.1 as f32));
+        }
+        assert!(horizons > 20, "{horizons} canvases with a horizon");
+    }
+
+    /// Where the map sends a pixel of the canvas to infinity, exactly, there
+    /// is nothing to look up.
+    #[test]
+    fn a_pixel_projected_to_infinity_is_white() {
+        let img = LumaImage::new(vec![9; 16], 4, 4);
+        // the inverse divides by `x - 2`: the third column has no source
+        let forward = Homography([1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, -2.0]);
+        let forward = forward.inverse().expect("a map with an inverse");
+        let warped = warp_into(&img, &forward, 4, 1);
+        assert_eq!(warped.data(), warped_naive(&img, &forward, (4, 1)));
+        assert_eq!(warped.data()[2], 255);
     }
 
     #[test]
@@ -575,6 +677,33 @@ mod tests {
                 (sin, cos),
                 "{angle}°: sin {s} · cos {c}"
             );
+        }
+    }
+
+    /// The shadow of each pixel, and its light, worked out on their own.
+    #[test]
+    fn the_lights_are_those_of_each_pixel_on_its_own() {
+        let mut seed = 7;
+        for (w, h) in [(1, 1), (1, 30), (30, 1), (23, 17)] {
+            let pixels = (0..w * h).map(|_| u8::try_from(200 + draw(&mut seed, 56)).unwrap());
+            let img = LumaImage::new(pixels.collect(), w, h);
+            let shadow = shadow_gradient(&img, 0.7);
+            let glare = glare_blob(&img, 11.0, 8.0, 6.0);
+            for y in 0..h {
+                for x in 0..w {
+                    let at = (y * w + x) as usize;
+                    let px = f32::from(img.data()[at]);
+                    let factor = 1.0 - 0.7 * (1.0 - x as f32 / w as f32);
+                    let shaded = f32::from(shadow.data()[at]);
+                    assert_eq!(shaded, (px * factor).floor(), "{x},{y} of {w}x{h}");
+                    let (dx, dy) = (x as f32 - 11.0, y as f32 - 8.0);
+                    let away = -(dx * dx + dy * dy) / 36.0;
+                    #[expect(clippy::cast_possible_truncation, reason = "the one rounding")]
+                    let boost = 255.0 * (f64::from(away).exp() as f32);
+                    let lit = f32::from(glare.data()[at]);
+                    assert_eq!(lit, (px + boost).min(255.0).floor(), "{x},{y} of {w}x{h}");
+                }
+            }
         }
     }
 }
