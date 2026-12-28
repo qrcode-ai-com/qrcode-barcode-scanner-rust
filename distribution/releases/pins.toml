@@ -450,9 +450,9 @@ paths = ["distribution/README.md"]
 match = '^\| \[Ubuntu PPA\]|^\| Ubuntu PPA \|'
 
 [[line]]
-held = "the Termux User Repository, whose maintainers merge each version"
+held = "the Termux User Repository, whose own job builds each version after the release: moved once its index serves it"
 paths = ["distribution/README.md"]
-match = '\[merged: \S+ in TUR\]'
+match = '\[public: \S+ in TUR\]'
 
 [[line]]
 held = "the HTTP service image, under its own tag http-v: it runs the published engine it pins"

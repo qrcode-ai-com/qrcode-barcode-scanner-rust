@@ -5,17 +5,17 @@ configures trust or approves a deployment is the owner's; no workflow performs i
 
 ## The published version
 
-[Version 0.15.0](https://rubygems.org/gems/qrcode-barcode-scanner/versions) is on rubygems.org since 26 December 2026, 18:20 UTC. The five
-gems come from the tag `gem-v0.15.0`, commit `c2f0ef58f93b139e189907853386e6924a0f8494`, and
-[run 51986738959](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51986738959).
+[Version 0.16.0](https://rubygems.org/gems/qrcode-barcode-scanner/versions) is on rubygems.org since 28 December 2026, 05:31 UTC. The five
+gems come from the tag `gem-v0.16.0`, commit `71fd025f19858fcb5c64fa4ef0fce36f18ee0f90`, and
+[run 52227872467](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/52227872467).
 
 | Platform | sha256 of the gem |
 | --- | --- |
-| `x86_64-linux-gnu` | `6efbb035e151d90aa69117b63d8f40305c78647f35373e24602d181710477b50` |
-| `aarch64-linux-gnu` | `a8468dabae4c98910cf5bd11f414050e464c7956570de95ed005e347399e0b31` |
-| `x86_64-darwin` | `cf19761e04121364c2a54ca3b4599d28296780a415491e58038103846e70aa53` |
-| `arm64-darwin` | `a343f5f68c44f5b04d2d9d869c0593d101af138983aa848f24a40acda3c27849` |
-| `x64-mingw-ucrt` | `ecb8bbb56fb25103b2f2179b042b9f2db66e831f93ee759cec246f3ac9d65889` |
+| `x86_64-linux-gnu` | `6e43d1afd3d36be392343beccffc32dff08393a5c8b2ef4db2b0998c2915915a` |
+| `aarch64-linux-gnu` | `1fe20f428629ea3ba5092c3cfeddc635d27239d00d6fbe0f2ea5642c77ee275a` |
+| `x86_64-darwin` | `6d0b9284de17940ce1a00fe616498af4ade0915f8bc199cf4e1d55e67c5f460f` |
+| `arm64-darwin` | `2adfd4080a10c4fbc729b3889cc4bea60dda14dbe9255d631f6ee6cb0710b4f3` |
+| `x64-mingw-ucrt` | `69185d6bcdfac3b1aa6ec57e1d0f842173b6e14cf594d4438c050ad2eaba29c2` |
 
 The same day, `gem install qrcode-barcode-scanner` fetched it from rubygems.org in three new
 containers: Ruby 3.3.14 and 4.0.10 on Linux ARM64, Ruby 3.4.13 on Linux x64. Each read the two

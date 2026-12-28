@@ -15,7 +15,7 @@
 
 ```sh
 pkg install tur-repo
-pkg install qrcode-barcode-scanner jq
+pkg install qrcode-barcode-scanner
 ```
 
 `pkg upgrade` updates it with your other packages, and `pkg uninstall qrcode-barcode-scanner` removes it.
@@ -33,18 +33,18 @@ pkg install qrcode-barcode-scanner jq
 
 ```sh
 curl -fLO https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
-qrscan market.jpg --budget-ms 0 | jq -ac '.detections[] | [.symbology, .content.text]'
+qrscan market.jpg --plain --budget-ms 0
 ```
 
 ```text
-["qr_code","https://qrcode-ai.com"]
-["data_matrix","CRATE-07"]
-["aztec","PAID 14.50"]
-["ean13","2400612002405"]
-["code128","48120612"]
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
 ```
 
-Without `jq`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The picture stays on your phone.
+Without `--plain`, the command prints the full JSON report, and `qrscan --pretty market.jpg` prints a short summary for a person. It exits with 0 when it found a code, 1 when it found none and 2 when it could not read the image. The picture stays on your phone.
 
 ## Scan the photos of your phone
 
