@@ -109,7 +109,7 @@ Artifact Hub processes an immutable tag once and keeps the page it read then, so
 
 ## Publish it
 
-From 0.12.0 on, once `oci-publish.yml` has published a version tag, `0.12.0`, `0.12.1`, `0.12.2`, `0.12.3`, `0.13.0`, `0.14.0`, `0.14.1`, `0.14.2`, `0.15.0` then `0.16.0`, and the **public-pull** dispatch on its `oci-v` tag has passed, the owner adds that version tag to the repository in the Artifact Hub control panel. Nothing is pushed by hand.
+From 0.12.0 on, once `oci-publish.yml` has published a version tag, `0.12.0`, `0.12.1`, `0.12.2`, `0.12.3`, `0.13.0`, `0.14.0`, `0.14.1`, `0.14.2`, `0.15.0` then `0.16.0`, and the **public-pull** dispatch on its `oci-v` tag has passed, the owner adds that version tag to the repository in the Artifact Hub control panel. Nothing is pushed by hand. The panel holds ten tags at most: on 28 December 2026 `0.16.0` took the place of `0.11.0-r2`, and the page lists the versions 0.12.0 to 0.16.0.
 
 From the image after 0.15.0, `scripts/freeze-oci-release.py` writes two more annotations in the record of the index, which Artifact Hub [reads](https://artifacthub.io/docs/topics/repositories/container-images/): `io.artifacthub.package.alternative-locations`, with the two mirrors of the tag as one comma-separated value (`public.ecr.aws/w6p7l2o2/qrcode-barcode-scanner:VERSION,registry.gitlab.com/qrcode-ai-com/qrcode-barcode-scanner:VERSION`), so that its page names the other places of the image, and `io.artifacthub.package.contains-security-updates`, with `true` when the version repairs a vulnerability. The second one is written with `--security`, for that version alone. Copy the image to both mirrors before you add the tag here.
 

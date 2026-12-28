@@ -1,6 +1,6 @@
 # Launchpad PPA
 
-The values and the steps for a PPA that serves `qrscan` to Ubuntu. Public since 26 December 2026: [`qrcode-barcode-scanner` 0.16.0](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) for both series and both processors. Installed from the archive the same day in new containers of Ubuntu 24.04 and 26.04, each on arm64 and on amd64, it read both values of the package page, and its removal left no `qrscan`.
+The values and the steps for a PPA that serves `qrscan` to Ubuntu. Public since 26 December 2026: [`qrcode-barcode-scanner`](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) for both series and both processors. Installed from the archive the same day in new containers of Ubuntu 24.04 and 26.04, each on arm64 and on amd64, it read both values of the package page, and its removal left no `qrscan`.
 
 ## Fields
 

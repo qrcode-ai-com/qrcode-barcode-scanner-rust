@@ -409,11 +409,11 @@ jobs:
       TARGET: ${{ matrix.target }}
       # The published module and the exact version a user gets.
       MODULE: github.com/qrcode-ai-com/qrcode-barcode-scanner-go
-      MODULE_VERSION: v0.15.0
+      MODULE_VERSION: v0.16.0
       # An engine release that version accepts, whose public CLI the consumer starts, and the
       # sha256 of its checksum list. It moves with MODULE_VERSION, after the mirror's own tag.
-      MODULE_ENGINE_TAG: v0.15.0
-      MODULE_ENGINE_SUMS: f0f2286d23986ddd063c5a684de52596ff11327d119afc306a45b6adef9d250d
+      MODULE_ENGINE_TAG: v0.16.0
+      MODULE_ENGINE_SUMS: 10747644a899eb3638b81bd3743d45ef8f8ee2dcc86212b2a9d2079018735fab
       # Only through the public proxy, checked by the public checksum database, with the Go of
       # the host and no C code.
       GOPROXY: https://proxy.golang.org
@@ -1250,7 +1250,7 @@ jobs:
       TARGET: x86_64-unknown-linux-gnu
       PACKAGE: qrcode-ai-com/qrcode-barcode-scanner
       # The package's own version: it moves with the mirror's tag, not with the engine release.
-      PACKAGIST_VERSION: 0.15.0
+      PACKAGIST_VERSION: 0.16.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

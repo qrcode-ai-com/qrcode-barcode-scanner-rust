@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.15.0">
+  <a href="https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/appimage-v0.16.0">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-dark.gif?v=278205e3ab47">
       <img src="https://raw.githubusercontent.com/qrcode-ai-com/.github/main/profile/assets/banner-appimage-light.gif?v=1efd6c0c4953" alt="QR Code &amp; Barcode Scanner CLI as one Linux file: the AppImage logo, the commands that run the file, and a QR code and a barcode being read" width="100%">
@@ -15,7 +15,7 @@ This AppImage is `qrscan` in one file: it reads QR codes and barcodes from image
 
 ```sh
 curl -fL -o qrscan.AppImage \
-  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/appimage-v0.15.0/qrcode-barcode-scanner-0.15.0-$(uname -m).AppImage"
+  "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/appimage-v0.16.0/qrcode-barcode-scanner-0.16.0-$(uname -m).AppImage"
 chmod +x qrscan.AppImage
 ./qrscan.AppImage --version
 ```

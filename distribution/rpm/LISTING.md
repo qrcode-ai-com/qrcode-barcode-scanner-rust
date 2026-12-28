@@ -103,4 +103,4 @@ No token is involved. COPR keeps the newest build of the package and removes the
 
 In a new Fedora container, run the commands of the instructions: they must print the two texts.
 
-Build [11585162](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/build/11585162/) of 23 December 2026 succeeded in the twelve chroots. The same day, a new Fedora 44 aarch64 container installed the package from the project, read both codes of the parcel and removed the package. Its `qrscan` was the program of the current release, byte for byte.
+Build [11604067](https://copr.fedorainfracloud.org/coprs/thibautmelen/qrcode-barcode-scanner/build/11604067/) of 28 December 2026 holds 0.16.0. The same day, a new Fedora 43 aarch64 container installed the package from the project, read the five codes of the market picture and removed the package.

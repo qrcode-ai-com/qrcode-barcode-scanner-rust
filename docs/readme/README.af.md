@@ -215,7 +215,7 @@ Die [openbare Docker-beeld](https://github.com/qrcode-ai-com/qrcode-barcode-scan
 
 ```sh
 docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly \
-  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/photo.jpg --pretty
+  ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/photo.jpg --pretty
 ```
 
 ### Mobiele toepassings en ander tale

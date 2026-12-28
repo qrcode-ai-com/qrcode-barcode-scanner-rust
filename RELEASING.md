@@ -1464,7 +1464,8 @@ adapter 0.4.0 and skill 0.2.6 use the published scanner `0.14.0`;
 skill 0.2.7, released alone, uses the published scanner `0.14.1`;
 adapter 0.4.1 and skill 0.2.9 use the published scanner `0.14.1`;
 adapter 0.4.2 and skill 0.2.10 use the published scanner `0.14.2`;
-adapter 0.4.3 and skill 0.2.11 use the published scanner `0.15.0`. There is no
+adapter 0.4.3 and skill 0.2.11 use the published scanner `0.15.0`;
+adapter 0.4.4 and skill 0.2.12 use the published scanner `0.16.0`. There is no
 skill 0.2.8: Tessl holds that number for a package with the text of 0.2.7.
 `python3 scripts/agents-release.py check` prints the engine of the adapter and the
 engine of the skill in this source: the skill can move alone, as
@@ -1787,19 +1788,19 @@ two results. The registry shows them on the page of the plugin.
 
 ### Official MCP Registry listing
 
-`mcp-registry-publish.yml` lists the already published npm adapter 0.4.3 as
+`mcp-registry-publish.yml` lists the already published npm adapter 0.4.4 as
 `io.github.qrcode-ai-com/qrcode-barcode-scanner`. It runs only by manual
 dispatch from canonical `main`. It checks the exact npm archive and the
-`server.json` from `agents-v0.4.3` (commit `e355a548`), whose commit and
+`server.json` from `agents-v0.4.4` (commit `fd965d1b`), whose commit and
 digests are pinned in the helper with the repository's current name,
 `qrcode-ai-com/qrcode-barcode-scanner-rust`. A matching active version is a
 successful read-only result. A conflicting or inactive version stops the
-workflow for review. From the version after 0.4.3, the listing also names the MCP
+workflow for review. From 0.4.4, the listing also names the MCP
 Bundle, for the apps that install a server without Node.js: push the `mcpb-v` tag
 first, because the helper downloads the published bundle, checks its signed build
 provenance (`mcpb.yml` at that tag) and that it holds the files of the npm
-package, and adds its address and SHA-256. Run 51992812165 listed 0.4.3 on 26 December 2026 as the
-latest version. Run 51795904177 listed 0.4.2 on 25 December 2026. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
+package, and adds its address and SHA-256. Run 52226057249 listed 0.4.4 with both packages on
+28 December 2026 as the latest version. Run 51992812165 listed 0.4.3 on 26 December 2026. Run 51795904177 listed 0.4.2 on 25 December 2026. Run 51273827498 listed 0.4.1 on 23 December 2026, in its second
 attempt: the first met GitHub's anonymous quota. Run 50963785305 listed 0.4.0 on
 22 December 2026 and run 48722715838 listed 0.3.7 on 11 December 2026. The Registry keeps them, and 0.3.1 to 0.3.6, as published
 beside it.
@@ -2791,16 +2792,20 @@ exact artifacts are available; expiry is not authority to substitute a rebuild.
 ## HTTP service image
 
 `distribution/http` is a small HTTP service around the published npm package
-`@qrcode-ai-com/qrcode-barcode-scanner@0.14.1`: `POST /scan` answers with the
+`@qrcode-ai-com/qrcode-barcode-scanner@0.16.0`: `POST /scan` answers with the
 engine's report, unchanged. Its image runs Node.js 26 on Chainguard's
 `cgr.dev/chainguard/node` (Wolfi, glibc), whose multi-platform index is pinned
 by digest, and installs the engine and its six native packages from the
 lockfile's sha512, so it compiles nothing. It is a packaging release with its
 own version (`SERVICE_VERSION` in `server.mjs`, the same in `package.json` and
-the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.14.2`
+the `Dockerfile` label) and its own tag `http-v<version>`. The engine tag `v0.16.0`
 and its packages stay as published.
+Service 0.1.11 runs the engine 0.16.0, under
+`MIT AND Apache-2.0 AND ISC`, which is also its image's license label.
+Service 0.1.10 runs the engine 0.15.0, under
+the same license.
 Service 0.1.9 runs the engine 0.14.2, under
-`MIT AND Apache-2.0`, which is also its image's license label.
+`MIT AND Apache-2.0`.
 Service 0.1.8 runs the engine 0.14.1, under
 the same license.
 Service 0.1.7 runs the engine 0.14.0, under
@@ -2825,7 +2830,7 @@ new digest, whose Node.js version is read before it moves the `Dockerfile`,
 `scripts/http-service-release.py` together. The recipe names the index
 `sha256:707831aeb4f176a0acc04436a846375386fed235be646d51828ba1cce53afa52`,
 `latest` on 25 December 2026, with Node.js 26.15.1 and npm 12.2.3-r6, which repairs
-CVE-2026-144684: the next service carries it. Services 0.1.9 and 0.1.8 are built on
+CVE-2026-144684: services 0.1.11 and 0.1.10 are built on it. Services 0.1.9 and 0.1.8 are built on
 `sha256:002595199e4edacc1e5d4a8d5cdd926308e54194714b2675bd5ca542de6441fe`,
 `latest` on 23 December 2026, with Node.js 26.15.1 and the npm before that repair, which
 the running service never starts; the image 0.1.7 was built on
