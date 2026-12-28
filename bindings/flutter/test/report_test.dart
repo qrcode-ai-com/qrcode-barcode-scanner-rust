@@ -35,7 +35,7 @@ void main() {
         expect(r.detections, isA<List<Detection>>(), reason: f.path);
         // pipeline 5 and later write both: every detection is located at least once
         // (an unavailable occurrence when no reader measured it)
-        expect(r.versions.pipeline, 7, reason: f.path);
+        expect(r.versions.pipeline, 8, reason: f.path);
         expect(r.trace.saturation, isNotNull, reason: f.path);
         for (final d in r.detections) {
           expect(d.occurrences, isNotEmpty, reason: f.path);

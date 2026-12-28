@@ -445,7 +445,7 @@ fn every_category_report_validates_against_the_wire_schema() {
         );
         assert_eq!(
             report["versions"],
-            serde_json::json!({"scanner": env!("CARGO_PKG_VERSION"), "pipeline": 7, "score_contract": 6}),
+            serde_json::json!({"scanner": env!("CARGO_PKG_VERSION"), "pipeline": 8, "score_contract": 6}),
             "{rel}: versions block is the wire's compatibility anchor"
         );
     }

@@ -46,7 +46,7 @@
   },
   "versions": {
     "scanner": "0.16.0",
-    "pipeline": 7,
+    "pipeline": 8,
     "score_contract": 6
   }
 }

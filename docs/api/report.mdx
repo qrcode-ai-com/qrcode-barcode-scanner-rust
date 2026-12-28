@@ -85,7 +85,9 @@ Machine-readable mirrors — load these directly in tools and agents:
 </ResponseField>
 
 <ResponseField name="versions" type="Versions" required>
-  Contract markers: `scanner` (semver), `pipeline` (7: every grid of a QR Code
+  Contract markers: `scanner` (semver), `pipeline` (8: at the end of a
+  `full` scan, small codes of a picture of more than 2,048 pixels a side read in
+  the picture itself; 7: every grid of a QR Code
   read by the scanner itself, upright and mirrored, and no read of a grid it
   cannot verify; at the end of a `full` scan, a look for a QR Code with a
   corner pattern out of sight, and one for a small or blurred QR Code when
@@ -255,7 +257,7 @@ such a link: there is no `menu` or `pdf` kind.
     { "stage": "rescue", "transforms_tried": 1, "ms": 0.1, "detections_found": 1 }
   ], "engine_panics": 0, "total_ms": 153.8, "budget_exhausted": false,
      "saturation": { "reads": false, "detections": false, "occurrences": false } },
-  "versions": { "scanner": "0.16.0", "pipeline": 7, "score_contract": 6 }
+  "versions": { "scanner": "0.16.0", "pipeline": 8, "score_contract": 6 }
 }
 ```
 

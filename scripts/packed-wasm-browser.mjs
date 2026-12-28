@@ -1019,7 +1019,7 @@ const exampleWitness = async (browser, name, site, runtimeSupport) => {
 // order of the schema's EngineKind and Symbology (spec/01-report.md § Capabilities). rqrr is a
 // name old reports hold, and no reader of the build.
 const reportSchema = JSON.parse(readFileSync(join(root, 'spec/scan-report.schema.json')));
-const defaultBuild = { versions: { scanner: manifest.version, pipeline: 7, score_contract: 6 },
+const defaultBuild = { versions: { scanner: manifest.version, pipeline: 8, score_contract: 6 },
   engines: reportSchema.$defs.EngineKind.enum.filter(engine => engine !== 'rqrr'),
   symbologies: reportSchema.$defs.Symbology.enum };
 // The options the installed scan.js accepts, as its own refusal of an unknown key lists them:
@@ -1978,7 +1978,7 @@ try {
         assert.equal(response.ok, true, `${fixture.name}: ${JSON.stringify(response)}`);
         assert.deepEqual(response.result.detections.map(d => d.content), fixture.expected, fixture.name);
         assert.equal(response.result.trace.budget_exhausted, false);
-        assert.deepEqual(response.result.versions, { scanner: manifest.version, pipeline: 7, score_contract: 6 });
+        assert.deepEqual(response.result.versions, { scanner: manifest.version, pipeline: 8, score_contract: 6 });
         reports.push(response.result); latency.push({ fixture: fixture.name, wallMs: performance.now() - started });
       }
       // The pre-0.11 'compatible' name loads the same portable module; a SIMD
@@ -2109,7 +2109,7 @@ try {
     try {
       const { record, failures } = await overlayWitnesses({ browser, base, runtime: runtime.name, profiles: runtime.profiles,
         exactProfiles: runtime.exactProfiles ?? runtime.profiles, truth: overlayTruth, judge,
-        versions: { scanner: manifest.version, pipeline: 7, score_contract: 6 }, bytesOf: testCase => [...caseBytes(testCase)],
+        versions: { scanner: manifest.version, pipeline: 8, score_contract: 6 }, bytesOf: testCase => [...caseBytes(testCase)],
         recordsFile: join(root, 'fixtures/symbology/CONTENT-FIXTURES.md'), normalize, phase });
       const { defaultBudget, ...judged } = record;
       receipt.overlay.runtimes[runtime.name] = { browser: browser.version(), ...judged };

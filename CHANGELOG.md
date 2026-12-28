@@ -36,6 +36,15 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     those of the original picture. A code read before can gain one or more
     copies, a place where it had none, or a second reader.
 
+### Changed
+
+- **`versions.pipeline` is 8: the `full` profile does not read as the one
+  before.** The entry above says what changes. The fields of the report keep
+  their names and their meaning, and the score its contract, 6. A program that
+  compares `versions.pipeline` with 7 has to accept 8, and
+  `spec/scan-report.schema.json` asks for 8: check a report you stored with the
+  schema of the version that wrote it.
+
 ## 0.16.0 — 2026-12-28
 
 ### Added

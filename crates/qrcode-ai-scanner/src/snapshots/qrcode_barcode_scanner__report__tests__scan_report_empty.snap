@@ -19,7 +19,7 @@ expression: "ScanReport::empty()"
   },
   "versions": {
     "scanner": "[crate-version]",
-    "pipeline": 7,
+    "pipeline": 8,
     "score_contract": 6
   }
 }

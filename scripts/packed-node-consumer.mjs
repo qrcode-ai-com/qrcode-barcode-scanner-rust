@@ -213,7 +213,7 @@ const optionPaths = mode === "native"
 const optionDomains = { paths: optionPaths.map(({ name: pathName }) => pathName), cases: 0 };
 for (const path of optionPaths) optionDomains.cases += await assertOptionDomains(path);
 assert.equal(qr.version(), expectedVersion);
-assert.deepEqual(full.versions, { scanner: expectedVersion, pipeline: 7, score_contract: 6 });
+assert.deepEqual(full.versions, { scanner: expectedVersion, pipeline: 8, score_contract: 6 });
 // the installed build lists the readers it carries: both engines and every
 // symbology, in the contract's order (a published package is a default build);
 // rqrr is a name old reports hold, and no reader of the build
