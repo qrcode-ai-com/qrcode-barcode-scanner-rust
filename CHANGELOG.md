@@ -46,6 +46,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
   `spec/scan-report.schema.json` asks for 8: check a report you stored with the
   schema of the version that wrote it.
 
+- **A scan takes less time and gives the same report.** The readers of linear
+  barcodes read an image, its quarter turn and both in negative: the scanner
+  turned the same image up to three times for them, and once is enough. It no
+  longer walks a row of fewer than 14 bars and spaces, where no reader finds or
+  keeps anything. It makes an image smaller, closes its gaps and warps the
+  images behind the score a whole row at a time. For a caller:
+  - on 5,675 pictures and in the three profiles, without a time budget, every
+    report is the same but for its times: texts, places, engines, stages and
+    scores. The memory a scan takes at most is about the same;
+  - they take 17 % less time in all in `full`, one scan at a time on one core.
+    The 505 of them where nothing is read take 19 % less;
+  - under a time budget, a scan gets further before the budget ends, as on a
+    faster machine: `frame` and `fast` can read codes they had no time for. Such
+    a scan can also end later than before, because an attempt that has begun
+    can go on past the budget (spec/02);
+  - there is no option to set and no new field.
+
 ### Fixed
 
 - **A small Code 128 no longer comes back as other characters.** Under two
