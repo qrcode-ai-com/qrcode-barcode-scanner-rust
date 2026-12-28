@@ -123,7 +123,7 @@ workflow:
       type: custom
       width: 244
     - data:
-        desc: 在插件运行环境中识别图片里的所有二维码和条形码。
+        desc: 在插件运行环境中识别图片里的二维码和条形码。
         error_strategy: fail-branch
         provider_id: qrcode-ai-com/qrcode-barcode-scanner/qrcode_barcode_scanner
         provider_name: qrcode-ai-com/qrcode-barcode-scanner/qrcode_barcode_scanner

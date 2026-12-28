@@ -24,9 +24,9 @@ page: use the texts below at their next submission.
 
 | File | What it is | sha256 |
 |---|---|---|
-| [qr-and-barcode-reader.yml](qr-and-barcode-reader.yml) | The workflow to import, exactly as committed | `9a799301e564cfbb987267cfcf7681356221290f2ef4d1681de37856abf24448` |
-| [qr-and-barcode-reader.zh-Hans.yml](qr-and-barcode-reader.zh-Hans.yml) | The same workflow with its texts in Chinese | `ea9693b889617901c65c4d632fb3f0133200b2697d040c1984cfddf9a6c6dfe6` |
-| [qr-and-barcode-reader.ja.yml](qr-and-barcode-reader.ja.yml) | The same workflow with its texts in Japanese | `dfdd79caf2643a7ddbcadf4e878ae43295e4eaacc57d1f4a9e8beb54a04a58c0` |
+| [qr-and-barcode-reader.yml](qr-and-barcode-reader.yml) | The workflow to import, exactly as committed | `73a0615a1f23be69ba031b4e55d03de5d4c2fa887014e042fa207839df4a9d48` |
+| [qr-and-barcode-reader.zh-Hans.yml](qr-and-barcode-reader.zh-Hans.yml) | The same workflow with its texts in Chinese | `d5e468784d51096910f034a5e3ceaa67cbc44b1204173199cfc99e2da40b63b5` |
+| [qr-and-barcode-reader.ja.yml](qr-and-barcode-reader.ja.yml) | The same workflow with its texts in Japanese | `569cfbfcc1b97c555748bb61dd4ce32b0fd3966d56859d776dac893bdec14b14` |
 
 The Creator Center takes an `.ifpkg` app package of at most 10 MB, exported from Dify. The
 [Dify template job](../../../.github/workflows/integration-dify-template.yml) imports this file

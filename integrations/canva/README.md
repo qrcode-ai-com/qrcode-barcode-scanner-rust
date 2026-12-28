@@ -9,7 +9,7 @@
 
 # QR Barcode Scanner · Canva app 0.1.10
 
-A Canva app that reads the QR codes and barcodes in an image of your design. Select an image, choose a profile and click Scan selected image: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.15.0 runs inside the app's panel, in your browser: the image is not sent to any other service, and a decoded link is never opened for you.
+A Canva app that reads the QR codes and barcodes in an image of your design. Select an image, choose a profile and click Scan selected image: the panel lists each code with its format and its exact text, and can compare it with the text you expect. The published WebAssembly engine 0.16.0 runs inside the app's panel, in your browser: the image is not sent to any other service, and a decoded link is never opened for you.
 
 Version 0.1.9 has been in review at Canva since 22 December 2026, and [CHANGELOG.md](CHANGELOG.md) says what changed. Until Canva lists the app, you can run it from a build of this folder in your own Canva developer app, as shown below.
 
@@ -91,7 +91,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-The build checks that the installed scanner package is version 0.15.0 under `MIT AND Apache-2.0 AND ISC`, that it ships its `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE`, and that its WebAssembly module has the pinned SHA-256, then writes `dist/app.js`, `dist/messages_en.json` and `build/build-receipt.json`.
+The build checks that the installed scanner package is version 0.16.0 under `MIT AND Apache-2.0 AND ISC`, that it ships its `LICENSE`, `LICENSE-APACHE-2.0` and GS1 `NOTICE`, and that its WebAssembly module has the pinned SHA-256, then writes `dist/app.js`, `dist/messages_en.json` and `build/build-receipt.json`.
 
 In the Developer Portal, create an app for yourself, enrol it in the design editor intent, enable both required read permissions listed above, upload `dist/app.js` as its bundle, then preview it in the editor. A preview app is visible to your account only. Read [LICENSE-NOTES.md](LICENSE-NOTES.md) before you pass the built file to anyone else.
 
@@ -166,7 +166,7 @@ The picture is a recorded scan of a parcel that holds a QR code and a Code 128 b
 </p>
 <!-- /qrcode-ai-readme-media:v1 -->
 
-The WebAssembly module of engine 0.15.0 reads these 20 formats, and codes of different formats in one image come back in one report.
+The WebAssembly module of engine 0.16.0 reads these 20 formats, and codes of different formats in one image come back in one report.
 
 - QR: QR Code, Micro QR Code, rectangular Micro QR Code (rMQR)
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
@@ -208,7 +208,7 @@ Canva's packages are pinned to exact versions. When one changes, rebuild, run bo
 
 ## License of the app file
 
-The app's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The built `dist/app.js` also holds engine 0.15.0, licensed `MIT AND Apache-2.0 AND ISC`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, ISC for its QR code search derived from quirc, and Canva's packages under Canva's license, which allows their use on the Canva Platform only. Versions 0.1.2 and 0.1.3 used the MIT engine 0.12.3 and version 0.1.1 the MIT engine 0.12.0; version 0.1.0 used engine 0.11.0 under AGPL-3.0-or-later. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part.
+The app's own source in this folder is under the MIT License, in [LICENSE](LICENSE). The built `dist/app.js` also holds engine 0.16.0, licensed `MIT AND Apache-2.0 AND ISC`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, ISC for its QR code search derived from quirc, and Canva's packages under Canva's license, which allows their use on the Canva Platform only. Versions 0.1.2 and 0.1.3 used the MIT engine 0.12.3 and version 0.1.1 the MIT engine 0.12.0; version 0.1.0 used engine 0.11.0 under AGPL-3.0-or-later. [LICENSE-NOTES.md](LICENSE-NOTES.md) lists every part.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

@@ -1,5 +1,5 @@
 ---
-english: b8adb3601eca
+english: 43c05ff3f9a0
 myst:
   html_meta:
     description: Alle Felder des Scan-Berichts in Python. Gefundene Codes, genauer Text und Bytes, Bedeutung, Position, Note, Hinweise, Ablauf und Versionen, mit echten Werten.
@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
+{'pipeline': 7, 'scanner': '0.16.0', 'score_contract': 6}
 ```
 
 Ist `budget_exhausted` gleich `True`, hat die Zeit nicht gereicht. Eine leere Liste heißt dann „nicht fertig“ und nicht „kein Code“.

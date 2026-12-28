@@ -1,5 +1,5 @@
 ---
-english: b8adb3601eca
+english: 43c05ff3f9a0
 myst:
   html_meta:
     description: Pythonの読み取りレポートの全項目。見つかったコード、正確な文字列とバイト列、文字列の意味、位置、点数、改善のヒント、処理の記録、バージョンを、実際の値で説明します。
@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
+{'pipeline': 7, 'scanner': '0.16.0', 'score_contract': 6}
 ```
 
 `budget_exhausted`が`True`なら、時間切れです。そのときの空のリストは、「コードがない」ではなく「まだ終わっていない」という意味です。

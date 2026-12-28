@@ -123,10 +123,10 @@ read along; the Pen measures the bars around that line to draw their frame. **Fu
 (JSON)** shows the whole report the engine returned.
 
 The report itself is described field by field in the
-[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/report.mdx).
+[report reference](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/docs/api/report.mdx).
 An empty list of detections means the image holds no code the engine could read. A refused file
 is an error with a `QRS-` code instead, listed in the
-[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/docs/api/errors.mdx).
+[error codes](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/docs/api/errors.mdx).
 
 ## What it reads
 
@@ -197,10 +197,10 @@ The page loads these addresses, a large picture only when it is scanned, and not
 
 | Address | Pinned by |
 | --- | --- |
-| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.15.0/auto.js` | the exact version |
-| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.15.0/qrcode-barcode-scanner.js`, imported by `auto.js` | the exact version |
-| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.15.0/qrcode-barcode-scanner_bg.wasm` | the version and SHA-256 `6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d` |
-| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.15.0/package.json` | the exact version |
+| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.16.0/auto.js` | the exact version |
+| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.16.0/qrcode-barcode-scanner.js`, imported by `auto.js` | the exact version |
+| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.16.0/qrcode-barcode-scanner_bg.wasm` | the version and SHA-256 `f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7` |
+| `https://cdn.jsdelivr.net/npm/@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.16.0/package.json` | the exact version |
 | `https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/scenes/DATE/`, the pictures of the gallery on the site of the [Vite example](../web-vite/README.md), in the dated folder written in `src/engine.js` | the SHA-256 of each picture that is scanned |
 
 The two JavaScript files are pinned by their version only: a browser cannot check the digest of
@@ -271,12 +271,12 @@ hosts the page itself. The Pen's description, on CodePen's page around the Pen, 
 ## License
 
 MIT for this folder: the three files, the prefill form and the checks. A public Pen is MIT-licensed
-on CodePen as well. The engine the page loads, the published package 0.15.0, keeps its packaged
+on CodePen as well. The engine the page loads, the published package 0.16.0, keeps its packaged
 license, MIT AND Apache-2.0 AND ISC: Apache-2.0 covers the GS1 Barcode Syntax Dictionary, whose GS1
 NOTICE the package carries, and the reader code derived from rxing. Its search
 for QR Code grids derives from rqrr and quirc, whose MIT and ISC notices are in its
 `THIRD-PARTY.md`. Its source is
-the tag [`v0.15.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.15.0)
+the tag [`v0.16.0`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.16.0)
 of this repository. See [Licensing](../../LICENSING.md).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.

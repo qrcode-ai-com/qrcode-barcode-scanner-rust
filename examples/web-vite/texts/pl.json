@@ -460,7 +460,7 @@
     },
     "refusedOther": "Odrzucono plik {name}: {message} ({code})",
     "fault": "Skaner przestał działać",
-    "faultHint": "Skaner zatrzymał się podczas skanowania. Źródło: {name}. Odśwież stronę przed kolejnym skanowaniem. ({message})",
+    "faultHint": "Skaner zatrzymał się podczas skanowania. Źródło: {name}. ({message})",
     "comparing": "Skanowanie w każdym trybie: {name}…",
     "compareNone": "brak",
     "compared": "Odczytane kody i czas każdego skanowania na tym urządzeniu. Źródło: {name}.",

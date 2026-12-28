@@ -11,7 +11,7 @@ name: integration-browser-extension
 # upload for each store is written. The reports are judged by the repository's page and acceptance
 # judges, and the packages are rebuilt from the source zip. Three more jobs: safari builds the
 # Safari app on macOS, wasm-rebuild builds the WebAssembly module again from its Rust source at tag
-# v0.15.0 and requires the same bytes, and reproduce rebuilds the packages on Linux, macOS and
+# v0.16.0 and requires the same bytes, and reproduce rebuilds the packages on Linux, macOS and
 # Windows with Node.js 22 and 24 in two time zones, each time to the pinned bytes.
 # Nothing is uploaded to a store.
 on:
@@ -222,26 +222,26 @@ jobs:
             integrations/browser-extension/build/acceptance/webkit-page-run.json
           if-no-files-found: error
 
-  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.15.0 with
+  # The WebAssembly module every package carries, rebuilt from its Rust source at tag v0.16.0 with
   # the release job's own pinned tools (npm-publish.yml, build-wasm, at that tag) and held to the
   # SHA-256 that package.json pins (config.wasmSha256; a unit test keeps the two equal). SOURCE.md
   # gives a Firefox Add-ons reviewer the same steps. Nothing is published.
   wasm-rebuild:
-    name: Rebuild the WebAssembly module from tag v0.15.0
+    name: Rebuild the WebAssembly module from tag v0.16.0
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      # The Rust of the v0.15.0 release (npm-publish.yml at that tag). It equals the repository's
+      # The Rust of the v0.16.0 release (npm-publish.yml at that tag). It equals the repository's
       # RUST_TOOLCHAIN today, and check-publish-guards.py wants one value: when the repository
-      # moves on, the next engine release's tag replaces v0.15.0 here.
+      # moves on, the next engine release's tag replaces v0.16.0 here.
       RUST_TOOLCHAIN: "1.99.1"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: v0.15.0
+          ref: v0.16.0
           persist-credentials: false
       - name: The tag is the revision the package records
-        run: test "$(git rev-parse HEAD)" = a807a04f8dd7b46db7147f2306fa51e2ee81ce3a
+        run: test "$(git rev-parse HEAD)" = 5ea7888781268ca5be238836ed05b2b9926d6161
       - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
           toolchain: ${{ env.RUST_TOOLCHAIN }}
@@ -250,7 +250,7 @@ jobs:
         with:
           node-version: 22
           package-manager-cache: false
-      # wasm-pack and binaryen are those of the v0.15.0 release too (npm-publish.yml at that tag),
+      # wasm-pack and binaryen are those of the v0.16.0 release too (npm-publish.yml at that tag),
       # not the repository's current pins: other tools build other bytes. They move with the tag.
       - uses: taiki-e/install-action@cb21635faa06ceaf680d847699fdb2eecaf38b39 # v2.91.6
         with:
@@ -275,7 +275,7 @@ jobs:
           set -euo pipefail
           module=crates/qrcode-ai-scanner-wasm/pkg/qrcode-barcode-scanner_bg.wasm
           sha256sum "$module"
-          echo "6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d  $module" \
+          echo "f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7  $module" \
             | sha256sum -c -
 
   # The same bytes everywhere: three systems, the two supported Node.js lines and two time zones,

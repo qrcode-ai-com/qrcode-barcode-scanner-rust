@@ -458,7 +458,7 @@
     },
     "refusedOther": "{name}: soubor nebyl přijat. {message} ({code})",
     "fault": "Čtečka se zastavila",
-    "faultHint": "Čtečka se zastavila během skenování. Zdroj: {name}. Před dalším skenováním načtěte stránku znovu. ({message})",
+    "faultHint": "Čtečka se zastavila během skenování. Zdroj: {name}. ({message})",
     "comparing": "Skenování ve všech režimech: {name}…",
     "compareNone": "žádné",
     "compared": "Přečtené kódy a čas každého skenování na tomto zařízení. Zdroj: {name}.",

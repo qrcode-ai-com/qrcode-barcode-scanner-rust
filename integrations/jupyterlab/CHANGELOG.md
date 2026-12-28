@@ -3,6 +3,12 @@
 What each version of the JupyterLab extension `jupyterlab-qrcode-barcode-scanner` changed. The dates
 are those of the releases on PyPI; the newest entry carries the date it was prepared.
 
+## 0.1.9 (28 December 2026)
+
+- Bundles the scanner engine 0.16.0. An EAN-13 or UPC-A barcode now reads in a picture cut at its bars. A QR code on a bottle or a bag, or half in the shade, reads more often.
+- The `full` profile also reads a QR code with a covered corner, and more small or blurred ones.
+- After a scan that stops, the next one works. The panel no longer asks you to reload the page.
+
 ## 0.1.8 (27 December 2026)
 
 - The browser console of a JupyterLab older than 4.6.6 no longer says "Unsatisfied version" for this extension. Version 0.1.7 worked there, but its built files asked for the JupyterLab they were built with. They now ask for JupyterLab 4.0.0 or later, as `package.json` always did.

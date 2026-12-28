@@ -1,5 +1,5 @@
 ---
-english: f061881165e0
+english: 743723921518
 myst:
   html_meta:
     description: Lector de códigos de barras en Python para EAN-13, UPC-A, Code 128, GS1-128 e ITF-14. Conserva los ceros iniciales y obtén el GTIN, el lote y el número de serie.
@@ -185,7 +185,7 @@ Un medicamento o una pieza pequeña suele llevar los mismos campos en un código
 
 ## Cuando no se encuentra ningún código de barras
 
-- Deja un margen blanco a cada lado de las barras. Un código de barras recortado demasiado cerca falla a menudo.
+- Mantén todas las barras en la imagen, con un margen blanco a cada lado. Un código de barras al que le falta una barra falla a menudo.
 - Llena la foto con el código de barras. Las barras finas necesitan píxeles: acércate en lugar de usar el zoom.
 - Lee la foto original, no su vista previa reducida.
 

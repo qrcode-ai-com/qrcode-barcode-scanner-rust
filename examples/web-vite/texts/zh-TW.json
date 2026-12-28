@@ -454,7 +454,7 @@
     },
     "refusedOther": "無法處理 {name}：{message}（{code}）",
     "fault": "掃描器已停止",
-    "faultHint": "掃描 {name} 時，掃描器停止了。再次掃描前請重新載入頁面。（{message}）",
+    "faultHint": "掃描 {name} 時，掃描器停止了。（{message}）",
     "comparing": "正在用每種模式掃描：{name}…",
     "compareNone": "無",
     "compared": "讀取到的碼，以及每次掃描在這部裝置上花費的時間：{name}。",

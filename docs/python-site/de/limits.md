@@ -1,5 +1,5 @@
 ---
-english: 0f002b53536b
+english: 3044cfa6febf
 myst:
   html_meta:
     description: Grenzen und Fehler des QR-Code- und Barcode-Scanners für Python. Zeitlimit, Bildgröße, abgelehnte Eingaben, unbekannte Dateien und was sich nicht lesen lässt.
@@ -92,7 +92,7 @@ Ein Scan mit `full` endet nach 4000 ms, mit `fast` nach 800 ms und mit `frame` n
 ## Weißen Rand um einen Barcode lassen
 
 ```{image} images/margin-light.webp
-:alt: Der EAN-13-Barcode einer Dose, zweimal. Am ersten und am letzten Strich abgeschnitten, wird nichts gefunden. Mit weißem Rand auf allen Seiten liefert der Scanner 2400482700159
+:alt: Der EAN-13-Barcode einer Dose, zweimal. Ohne den ersten und den letzten Strich wird nichts gefunden. Mit weißem Rand auf allen Seiten liefert der Scanner 2400482700159
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -100,14 +100,20 @@ Ein Scan mit `full` endet nach 4000 ms, mit `fast` nach 800 ms und mit `frame` n
 ```
 
 ```{image} images/margin-dark.webp
-:alt: Der EAN-13-Barcode einer Dose, zweimal. Am ersten und am letzten Strich abgeschnitten, wird nichts gefunden. Mit weißem Rand auf allen Seiten liefert der Scanner 2400482700159
+:alt: Der EAN-13-Barcode einer Dose, zweimal. Ohne den ersten und den letzten Strich wird nichts gefunden. Mit weißem Rand auf allen Seiten liefert der Scanner 2400482700159
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
 :loading: lazy
 ```
 
-Ein EAN- oder UPC-Barcode, der direkt an den Strichen abgeschnitten ist, wird in keiner Größe gelesen. Er braucht links und rechts weißen Rand, etwa 4-mal so breit wie der feinste Strich, bei UPC-E 7-mal. Sind deine Bilder zugeschnitten, füge den Rand selbst hinzu. Hier stammt der Ausschnitt aus dem Beispielbild einer Dose:
+Ein EAN-13- oder UPC-A-Barcode wird auch in einem Bild gelesen, das direkt an seinen Strichen abgeschnitten ist: Den fehlenden weißen Rand ergänzt der Scanner selbst. Einen Rand braucht es weiterhin, wenn
+
+- ein EAN-8 oder ein UPC-E auf beiden Seiten abgeschnitten ist;
+- das Bild auch einen Code einer anderen Art enthält, zum Beispiel einen QR-Code;
+- der Schnitt in die Striche geht.
+
+Lass links und rechts etwa 4-mal so viel Platz, wie der feinste Strich breit ist, bei UPC-E 7-mal. Sind deine Bilder zu knapp zugeschnitten, füge den Rand selbst hinzu. Hier wird das Beispielbild einer Dose direkt an den Strichen abgeschnitten, dann ohne den ersten und den letzten Strich, dann noch einmal so, aber mit Rand:
 
 ```sh
 curl -fsSL -o drink.jpg \
@@ -118,16 +124,19 @@ curl -fsSL -o drink.jpg \
 from PIL import ImageOps
 
 with Image.open("drink.jpg") as image:
-    cropped = image.convert("RGB").crop((820, 480, 1200, 612))  # am ersten und am letzten Strich abgeschnitten
+    can = image.convert("RGB")
 
-framed = ImageOps.expand(cropped, border=cropped.width // 10, fill="white")
-for picture in (cropped, framed):
+whole = can.crop((816, 480, 1204, 612))  # am ersten und am letzten Strich abgeschnitten
+short = can.crop((820, 480, 1200, 612))  # ohne den ersten und den letzten Strich
+framed = ImageOps.expand(short, border=short.width // 10, fill="white")
+for picture in (whole, short, framed):
     file = io.BytesIO()
     picture.save(file, "PNG")
     print([code["content"]["text"] for code in qr.scan(file.getvalue(), budget_ms=0)["detections"]])
 ```
 
 ```text
+['2400482700159']
 []
 ['2400482700159']
 ```

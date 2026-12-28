@@ -2,7 +2,7 @@
   "name": "qrcode-barcode-scanner",
   "displayName": "%displayName%",
   "description": "%description%",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "publisher": "qrcode-ai-com",
   "license": "MIT AND Apache-2.0 AND ISC",
   "private": true,
@@ -138,7 +138,7 @@
     "test:languages": "node test/editor-languages.mjs"
   },
   "devDependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.15.0",
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.16.0",
     "@vscode/vsce": "4.1.1",
     "esbuild": "0.28.2"
   },

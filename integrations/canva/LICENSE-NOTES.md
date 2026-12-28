@@ -21,13 +21,13 @@ package, and `build/build-receipt.json` lists them with their versions.
 | Part | Version | License |
 | --- | --- | --- |
 | The app's own code, from `src/` | 0.1.10 | MIT |
-| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.15.0 | `MIT AND Apache-2.0 AND ISC`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the code derived from rxing; its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` are kept in the file |
+| The scanner engine, `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, inlined by [integrations/wasm-inline](../wasm-inline/) | 0.16.0 | `MIT AND Apache-2.0 AND ISC`: MIT for its project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary material and the code derived from rxing; its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md` are kept in the file |
 | Canva's packages: `@canva/app-ui-kit`, `@canva/app-i18n-kit`, `@canva/design`, `@canva/asset`, `@canva/intents` | as pinned | Canva's license, quoted below |
 | React, React DOM, react-intl, FormatJS, MobX, Floating UI and their helpers | as pinned | MIT, BSD-3-Clause or 0BSD, each named in the file |
 
 The engine module inside the file is the one of the published npm package, byte for byte: SHA-256
-`6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d`, built from revision
-`a807a04f8dd7b46db7147f2306fa51e2ee81ce3a` (tag `v0.15.0`) of this repository. Only its loader
+`f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7`, built from revision
+`5ea7888781268ca5be238836ed05b2b9926d6161` (tag `v0.16.0`) of this repository. Only its loader
 changes, so that it takes the module from the file instead of fetching it. The engine's source is
 that revision of <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>.
 
@@ -61,7 +61,7 @@ above. App versions 0.1.2 and 0.1.3 pin engine 0.12.3, under the same MIT Licens
 same Apache-2.0 notices.
 
 App versions 0.1.5 to 0.1.7 pin engine 0.14.0 and versions 0.1.8 and 0.1.9 pin engine 0.14.1, both licensed
-`MIT AND Apache-2.0`. Version 0.1.10 pins engine 0.15.0, licensed `MIT AND Apache-2.0 AND ISC`: MIT for the engine's
+`MIT AND Apache-2.0`. Version 0.1.10 pins engine 0.16.0, licensed `MIT AND Apache-2.0 AND ISC`: MIT for the engine's
 project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, ISC for its QR code search derived from quirc. Apache-2.0 asks that
 its text and the NOTICE file travel with the work, which the closing comment of `dist/app.js`
 does, and it sets no limit on where the work is used, so it sits beside Canva's terms as the rxing

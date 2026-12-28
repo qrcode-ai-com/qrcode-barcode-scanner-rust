@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name}: skránni var hafnað. {message} ({code})",
     "fault": "Skanninn stöðvaðist",
-    "faultHint": "Skanninn stöðvaðist í miðri skönnun. Mynd: {name}. Endurhladdu síðuna áður en þú skannar aftur. ({message})",
+    "faultHint": "Skanninn stöðvaðist í miðri skönnun. Mynd: {name}. ({message})",
     "comparing": "Skanna með öllum stillingum: {name}…",
     "compareNone": "enginn",
     "compared": "Lesnir kóðar og tími hverrar skönnunar í þessu tæki. Mynd: {name}.",

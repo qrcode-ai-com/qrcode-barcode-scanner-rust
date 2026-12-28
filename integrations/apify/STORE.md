@@ -126,4 +126,4 @@ The engine runs inside the Actor container. Uploaded files live in your Apify ke
 
 ### Can I test the scanner outside Apify?
 
-Try the [browser demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) or inspect the [open-source scanner and Actor](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust). The Actor uses the MIT license. Engine 0.15.0 ships under MIT AND Apache-2.0 AND ISC with its license texts and notices. The Actor, the scanners and the generators are made by [QR Code AI](https://qrcode-ai.com/en-US).
+Try the [browser demo](https://qrcode-ai-com.github.io/qrcode-barcode-scanner-rust/) or inspect the [open-source scanner and Actor](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust). The Actor uses the MIT license. Engine 0.16.0 ships under MIT AND Apache-2.0 AND ISC with its license texts and notices. The Actor, the scanners and the generators are made by [QR Code AI](https://qrcode-ai.com/en-US).

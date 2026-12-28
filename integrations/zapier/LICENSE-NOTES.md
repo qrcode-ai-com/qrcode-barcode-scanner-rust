@@ -8,8 +8,8 @@ license. Read this page before you copy, change or redeploy that bundle.
 
 | Part | Version | License | Where its terms are |
 | --- | --- | --- | --- |
-| This integration (`index.js`, `creates/`, `lib/scan-core.js`, `package.json`) | 0.1.3 | `MIT` | [LICENSE](LICENSE) |
-| `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, the scanner engine | 0.15.0 | `MIT AND Apache-2.0 AND ISC` | `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE` in `node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/` |
+| This integration (`index.js`, `creates/`, `lib/scan-core.js`, `package.json`) | 0.1.4 | `MIT` | [LICENSE](LICENSE) |
+| `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, the scanner engine | 0.16.0 | `MIT AND Apache-2.0 AND ISC` | `LICENSE`, `LICENSE-APACHE-2.0` and the GS1 `NOTICE` in `node_modules/@qrcode-ai-com/qrcode-barcode-scanner-wasm/` |
 | `zapier-platform-core` and `zapier-platform-schema` | 19.4.0 | `SEE LICENSE IN LICENSE` | their `LICENSE` files: the Zapier Platform Agreement, <https://zapier.com/platform/tos> |
 | The runtime dependencies of `zapier-platform-core` | as locked | `MIT`, `ISC`, `BSD-2-Clause`, `Apache-2.0`, `(MIT AND BSD-3-Clause)`, `Public Domain` | the license file in each package folder |
 | `urlsafe-base64` | 1.0.0 | `none declared` in its `package.json` | the MIT text at the end of its `readme.md` |
@@ -26,7 +26,7 @@ a license is added, the check fails until this page is updated.
 
 ## The engine is MIT AND Apache-2.0 AND ISC
 
-This folder's source is MIT. The published engine package it installs, version 0.15.0 of
+This folder's source is MIT. The published engine package it installs, version 0.16.0 of
 `@qrcode-ai-com/qrcode-barcode-scanner-wasm`, is licensed `MIT AND Apache-2.0 AND ISC`: MIT for its
 project-authored source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds, the tables and checks generated or rewritten from it, and its reader parts derived from rxing, ISC for its QR code search derived from quirc, all at once. It
 ships the MIT `LICENSE`, the Apache-2.0 text `LICENSE-APACHE-2.0` and the GS1 `NOTICE`; keep them
@@ -34,7 +34,7 @@ with the bundle. Engines 0.12.3 and 0.12.0, which this folder installed before, 
 their reader parts keeping their Apache-2.0 notices. Engine 0.11.0, installed before those, keeps
 its AGPL-3.0-or-later license in that archive.
 
-Source of the engine: tag `v0.15.0`, commit `a807a04f8dd7b46db7147f2306fa51e2ee81ce3a`, of
+Source of the engine: tag `v0.16.0`, commit `5ea7888781268ca5be238836ed05b2b9926d6161`, of
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>, folders `crates/qrcode-ai-scanner`
 and `crates/qrcode-ai-scanner-wasm`. The package's own `build-info.json` records that revision and
 the SHA-256 of `qrcode-barcode-scanner_bg.wasm`.

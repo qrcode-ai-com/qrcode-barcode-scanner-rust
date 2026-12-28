@@ -1,4 +1,4 @@
-# Store listings · QR Code & Barcode Scanner 0.1.11
+# Store listings · QR Code & Barcode Scanner 0.1.12
 
 The English texts every store shows. This file is the one copy of them: the build writes
 `build/amo-metadata.json` for Firefox Add-ons from it, `npm run store-forms` writes the folder to
@@ -52,10 +52,10 @@ The first picture on this page shows a parcel label with a QR code and a Code 12
 WHAT IT IS FOR
 - See where the QR code of an e-mail, a poster or a website leads before you open it.
 - Copy the EAN of a product, a stock number or a tracking number from a photo.
-- Read every code on a sheet of labels at once.
+- Read the codes on a sheet of labels at once.
 
 WHAT YOU GET
-- Every code in the image, each outlined on the picture and listed with its format.
+- The codes in the image, each outlined on the picture and listed with its format.
 - The site of a link in bold, before you open it. A link is never opened for you.
 - A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
 - 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
@@ -122,7 +122,7 @@ Permissions: contextMenus for the menu item; activeTab to fetch the clicked imag
 
 Languages: the menu item, the page and the listing follow the browser's language. The links to the publisher's online tools appear only when a page exists in that language. The choice is made inside the browser. A link opens only on a click and carries no scanned value.
 
-Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.15.0: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.15.0, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
+Code: no remote code and no minified code. The extension's own files are written by hand. vendor/qrcode-barcode-scanner-wasm/ is copied unchanged from the npm package @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.16.0: a WebAssembly module built from https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust at tag v0.16.0, and its generated wasm-bindgen glue. scan.js, which auto.js imports, is plain JavaScript that imports and fetches nothing. auto.js validates two small inline WebAssembly byte arrays to check browser support; they are validated, never run. The module is compiled in a worker under script-src 'self' 'wasm-unsafe-eval'. SOURCE.md, in the source package and in integrations/browser-extension of that repository, gives the rebuild steps: npm ci --omit=dev --ignore-scripts, then npm run build-for-amo.
 ```
 
 ## Firefox Add-ons texts
@@ -170,11 +170,11 @@ The first picture on this page shows a parcel label with a QR code and a Code 12
 
 - See where the QR code of an e-mail, a poster or a website leads before you open it.
 - Copy the EAN of a product, a stock number or a tracking number from a photo.
-- Read every code on a sheet of labels at once.
+- Read the codes on a sheet of labels at once.
 
 **What you get**
 
-- Every code in the image, each outlined on the picture and listed with its format.
+- The codes in the image, each outlined on the picture and listed with its format.
 - The site of a link in bold, before you open it. A link is never opened for you.
 - A mark on the characters that hide or reverse part of an address, so a fake address is easier to see.
 - 20 formats: QR Code, Micro QR Code, rMQR Code, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Expanded, GS1 DataBar Limited and Telepen.
@@ -221,9 +221,9 @@ Contact and support: https://qrcode-ai-com.github.io/support/
 ### Release notes
 
 ```text
-The scanner engine is now 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are shown.
+The scanner engine is now 0.16.0. It reads an EAN-13 or UPC-A barcode in a picture cut at its bars, and a QR code with a covered corner.
 
-A screen reader says the text of each code once.
+It also finds more small and blurred QR codes.
 ```
 
 ## Addresses

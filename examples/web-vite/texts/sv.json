@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name} avvisades: {message} ({code})",
     "fault": "Skannern stannade",
-    "faultHint": "Skannern stannade medan den läste {name}. Ladda om sidan innan du skannar igen. ({message})",
+    "faultHint": "Skannern stannade medan den läste {name}. ({message})",
     "comparing": "Skannar {name} i varje läge…",
     "compareNone": "inga",
     "compared": "Lästa koder i {name} och hur lång tid varje skanning tog på den här enheten.",

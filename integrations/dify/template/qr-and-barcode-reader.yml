@@ -124,7 +124,7 @@ workflow:
       type: custom
       width: 244
     - data:
-        desc: Reads every QR code and barcode of the image inside the plugin runtime.
+        desc: Reads the QR codes and barcodes of the image inside the plugin runtime.
         error_strategy: fail-branch
         provider_id: qrcode-ai-com/qrcode-barcode-scanner/qrcode_barcode_scanner
         provider_name: qrcode-ai-com/qrcode-barcode-scanner/qrcode_barcode_scanner

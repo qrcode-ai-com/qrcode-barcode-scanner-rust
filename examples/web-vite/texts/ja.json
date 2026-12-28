@@ -454,7 +454,7 @@
     },
     "refusedOther": "{name}を読み取れませんでした：{message}（{code}）",
     "fault": "スキャナーが停止しました",
-    "faultHint": "{name}の読み取り中に停止しました。ページを再読み込みしてからやり直してください。（{message}）",
+    "faultHint": "{name}の読み取り中に停止しました。（{message}）",
     "comparing": "{name}を各モードで読み取っています…",
     "compareNone": "なし",
     "compared": "{name}から読み取ったコードと、この端末での所要時間です。",

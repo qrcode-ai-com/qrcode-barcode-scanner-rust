@@ -1,5 +1,5 @@
 ---
-english: 0f002b53536b
+english: 3044cfa6febf
 myst:
   html_meta:
     description: Limites et erreurs du scanner QR code et code-barres pour Python. Temps accordé, taille des images, entrées refusées, fichiers inconnus et ce qui ne se lit pas.
@@ -92,7 +92,7 @@ Un scan `full` s’arrête après 4000 ms, `fast` après 800 ms et `frame` aprè
 ## Laisser une marge blanche autour d’un code-barres
 
 ```{image} images/margin-light.webp
-:alt: Le code-barres EAN-13 d’une canette, deux fois. Coupé à la première et à la dernière barre, rien n’est trouvé. Avec une marge blanche tout autour, le scanner renvoie 2400482700159
+:alt: Le code-barres EAN-13 d’une canette, deux fois. Sans sa première ni sa dernière barre, rien n’est trouvé. Avec une marge blanche tout autour, le scanner renvoie 2400482700159
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -100,14 +100,20 @@ Un scan `full` s’arrête après 4000 ms, `fast` après 800 ms et `frame` aprè
 ```
 
 ```{image} images/margin-dark.webp
-:alt: Le code-barres EAN-13 d’une canette, deux fois. Coupé à la première et à la dernière barre, rien n’est trouvé. Avec une marge blanche tout autour, le scanner renvoie 2400482700159
+:alt: Le code-barres EAN-13 d’une canette, deux fois. Sans sa première ni sa dernière barre, rien n’est trouvé. Avec une marge blanche tout autour, le scanner renvoie 2400482700159
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
 :loading: lazy
 ```
 
-Un code-barres EAN ou UPC coupé au ras des barres n’est pas lu, quelle que soit sa taille. Il lui faut de chaque côté une marge blanche d’environ 4 fois la largeur de la barre la plus fine, et 7 fois pour l’UPC-E. Quand vos images sont recadrées, ajoutez la marge vous-même. Ici, le recadrage vient de l’image d’exemple d’une canette :
+Un code-barres EAN-13 ou UPC-A se lit dans une image coupée au ras de ses barres : le scanner ajoute lui-même la marge blanche qui manque. La marge reste nécessaire quand :
+
+- un EAN-8 ou un UPC-E est coupé des deux côtés ;
+- l’image contient aussi un code d’un autre type, par exemple un QR code ;
+- la coupe entre dans les barres.
+
+Laissez de chaque côté environ 4 fois la largeur de la barre la plus fine, et 7 fois pour l’UPC-E. Quand vos images sont coupées trop court, ajoutez la marge vous-même. Ici, l’image d’exemple d’une canette est coupée au ras de ses barres, puis sans la première ni la dernière, puis encore ainsi mais avec une marge :
 
 ```sh
 curl -fsSL -o drink.jpg \
@@ -118,16 +124,19 @@ curl -fsSL -o drink.jpg \
 from PIL import ImageOps
 
 with Image.open("drink.jpg") as image:
-    cropped = image.convert("RGB").crop((820, 480, 1200, 612))  # coupé à la première et à la dernière barre
+    can = image.convert("RGB")
 
-framed = ImageOps.expand(cropped, border=cropped.width // 10, fill="white")
-for picture in (cropped, framed):
+whole = can.crop((816, 480, 1204, 612))  # coupé à la première et à la dernière barre
+short = can.crop((820, 480, 1200, 612))  # sans la première ni la dernière barre
+framed = ImageOps.expand(short, border=short.width // 10, fill="white")
+for picture in (whole, short, framed):
     file = io.BytesIO()
     picture.save(file, "PNG")
     print([code["content"]["text"] for code in qr.scan(file.getvalue(), budget_ms=0)["detections"]])
 ```
 
 ```text
+['2400482700159']
 []
 ['2400482700159']
 ```

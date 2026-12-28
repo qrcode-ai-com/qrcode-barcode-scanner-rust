@@ -1,5 +1,5 @@
 ---
-english: b8adb3601eca
+english: 43c05ff3f9a0
 myst:
   html_meta:
     description: Tous les champs du rapport de scan en Python. Codes trouvés, texte exact et octets, sens du texte, position, note, conseils, étapes et versions, avec de vraies valeurs.
@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
+{'pipeline': 7, 'scanner': '0.16.0', 'score_contract': 6}
 ```
 
 Quand `budget_exhausted` vaut `True`, le temps a manqué. Une liste vide veut alors dire « pas terminé », et non « aucun code ».

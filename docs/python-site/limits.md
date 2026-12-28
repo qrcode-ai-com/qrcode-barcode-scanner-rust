@@ -91,7 +91,7 @@ A `full` scan stops after 4000 ms, `fast` after 800 ms and `frame` after 80 ms. 
 ## Leave a white margin around a barcode
 
 ```{image} images/margin-light.webp
-:alt: The EAN-13 barcode of a drink can, twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 2400482700159
+:alt: The EAN-13 barcode of a drink can, twice. Without its first and last bars, nothing is found. With a white margin on every side, the scanner returns 2400482700159
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -99,14 +99,20 @@ A `full` scan stops after 4000 ms, `fast` after 800 ms and `frame` after 80 ms. 
 ```
 
 ```{image} images/margin-dark.webp
-:alt: The EAN-13 barcode of a drink can, twice. Cut at its first and last bars, nothing is found. With a white margin on every side, the scanner returns 2400482700159
+:alt: The EAN-13 barcode of a drink can, twice. Without its first and last bars, nothing is found. With a white margin on every side, the scanner returns 2400482700159
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
 :loading: lazy
 ```
 
-An EAN or UPC barcode cut close to its bars is not read, at any size. It needs a white margin about 4 bars of the thinnest kind wide on each side, and 7 for UPC-E. When your images are cropped, add the margin yourself. Here the crop is taken from the sample picture of a can:
+An EAN-13 or a UPC-A barcode reads in a picture cut at its bars: the scanner adds the white margin that is missing. A margin is still needed when:
+
+- an EAN-8 or a UPC-E is cut at both ends;
+- the picture also holds a code of another kind, such as a QR code;
+- the cut goes into the bars.
+
+Leave about 4 bars of the thinnest kind on each side, and 7 for UPC-E. When your images are cut too close, add the margin yourself. Here the sample picture of a can is cut at its bars, then without the first and the last one, then that way again but with a margin:
 
 ```sh
 curl -fsSL -o drink.jpg \
@@ -117,16 +123,19 @@ curl -fsSL -o drink.jpg \
 from PIL import ImageOps
 
 with Image.open("drink.jpg") as image:
-    cropped = image.convert("RGB").crop((820, 480, 1200, 612))  # cut at the first and last bars
+    can = image.convert("RGB")
 
-framed = ImageOps.expand(cropped, border=cropped.width // 10, fill="white")
-for picture in (cropped, framed):
+whole = can.crop((816, 480, 1204, 612))  # cut at the first and last bars
+short = can.crop((820, 480, 1200, 612))  # without the first and last bars
+framed = ImageOps.expand(short, border=short.width // 10, fill="white")
+for picture in (whole, short, framed):
     file = io.BytesIO()
     picture.save(file, "PNG")
     print([code["content"]["text"] for code in qr.scan(file.getvalue(), budget_ms=0)["detections"]])
 ```
 
 ```text
+['2400482700159']
 []
 ['2400482700159']
 ```

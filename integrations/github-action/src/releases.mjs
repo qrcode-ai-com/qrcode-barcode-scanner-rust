@@ -6,9 +6,43 @@
 // every archive its release publishes: the two musl archives of every version since 0.12.0
 // are pinned, although targetFor() only chooses glibc archives on Linux.
 export const REPOSITORY = 'qrcode-ai-com/qrcode-barcode-scanner-rust';
-export const DEFAULT_VERSION = '0.15.0';
+export const DEFAULT_VERSION = '0.16.0';
 
 export const RELEASES = Object.freeze({
+  '0.16.0': Object.freeze({
+    tag: 'v0.16.0',
+    sums: '10747644a899eb3638b81bd3743d45ef8f8ee2dcc86212b2a9d2079018735fab',
+    archives: Object.freeze({
+      'aarch64-apple-darwin': Object.freeze({
+        sha256: 'f5def1f09390205526b7bfeaa293b1a09617ae40a2d81102c2a7e11d8c465a92',
+        executable: 'a4c857c9801e3e8cbdbb18878e759af618bb571e2c0dfa953d04e2fe85812309',
+      }),
+      'aarch64-unknown-linux-gnu': Object.freeze({
+        sha256: 'e3628db2a986eb91b46fcf2319c0c7cd6103287331cb96453f5e022cc73aa9c4',
+        executable: '29d4e315a9ede0e08405388cff9292fe2afbc504f94a242b0033fc399d89fb78',
+      }),
+      'aarch64-unknown-linux-musl': Object.freeze({
+        sha256: '9d0ffffccede43e69a1e48b7e7d645b48dfef281087b4cc00293d196dd058757',
+        executable: 'ca3cff8ec4f3320ff56dfed1e359226424c5c4c0fe10fab70097901ef50e6299',
+      }),
+      'x86_64-apple-darwin': Object.freeze({
+        sha256: 'd646491dba7425cdb21a6a8372207edb0ff06744a6a6b5efec663cea09d075df',
+        executable: '4a821ca522b419420f3e32269b502cbff655df00ca99d785a801411896253eb8',
+      }),
+      'x86_64-pc-windows-msvc': Object.freeze({
+        sha256: 'fcef7e012267587512e69d3a749ba08caecfaa9d563317f0ad538efdb01063e3',
+        executable: '9e478d2af61f554904df368bdf8c009743c847dc37c8379c661119ddf90ffa15',
+      }),
+      'x86_64-unknown-linux-gnu': Object.freeze({
+        sha256: '59a69409d173e1e56add1adf4bf9979e906c8884ae4825a88b6239c3c0da0025',
+        executable: 'f8844a3f56f688de768c5f6b4ffc8d56ea43ea4a544e3e565ffcca66d9799659',
+      }),
+      'x86_64-unknown-linux-musl': Object.freeze({
+        sha256: 'cd1fda495d94f433b495601a2b1e18d76f09251c0331eab8adc69f64324bb349',
+        executable: '9bf7ee1949cd78c68f0dcf86ad5a082197b3197dc13eb9c3f568471fbdfcc433',
+      }),
+    }),
+  }),
   '0.15.0': Object.freeze({
     tag: 'v0.15.0',
     sums: 'f0f2286d23986ddd063c5a684de52596ff11327d119afc306a45b6adef9d250d',

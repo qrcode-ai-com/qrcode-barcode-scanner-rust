@@ -454,7 +454,7 @@
     },
     "refusedOther": "无法处理 {name}：{message}（{code}）",
     "fault": "扫描器已停止",
-    "faultHint": "扫描 {name} 时，扫描器停止了。再次扫描前请重新加载页面。（{message}）",
+    "faultHint": "扫描 {name} 时，扫描器停止了。（{message}）",
     "comparing": "正在用每种模式扫描：{name}…",
     "compareNone": "无",
     "compared": "读取到的码，以及每次扫描在这台设备上所用的时间：{name}。",

@@ -189,7 +189,7 @@ export class ScannerPanel extends Widget {
       const message = error instanceof Error ? error.message : String(error);
       this.present('error', qrsCode(message)
         ? refusal(message, name)
-        : `Scanner fault: the scanner stopped while scanning ${name}. Reload the page before scanning again. ${message}`);
+        : `Scanner fault: the scanner stopped while scanning ${name}. ${message}`);
       return;
     }
     const view = summarize(report, name, profile);

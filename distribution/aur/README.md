@@ -98,11 +98,11 @@ To read one code without installing anything, open the [QR code scanner](https:/
 
 ## What the recipe does
 
-The [`PKGBUILD`](PKGBUILD) downloads the [0.15.0 release archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.15.0) of your processor, checks its SHA-256 and installs the program without changing a byte. The license texts and the build record go to `/usr/share/licenses/qrcode-barcode-scanner-bin`. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
+The [`PKGBUILD`](PKGBUILD) downloads the [0.16.0 release archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/tag/v0.16.0) of your processor, checks its SHA-256 and installs the program without changing a byte. The license texts and the build record go to `/usr/share/licenses/qrcode-barcode-scanner-bin`. The [changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/CHANGELOG.md) says what each version changes.
 
 The recipe is licensed under [0BSD](LICENSE). The program keeps its own license, `MIT AND Apache-2.0 AND ISC`, and the release publishes the
-[corresponding source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-source.tar.gz)
-and the [SHA-256 list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.15.0/qrcode-barcode-scanner-cli-0.15.0-SHA256SUMS).
+[corresponding source archive](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.16.0/qrcode-barcode-scanner-cli-0.16.0-source.tar.gz)
+and the [SHA-256 list](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v0.16.0/qrcode-barcode-scanner-cli-0.16.0-SHA256SUMS).
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**. The license of each component is stated in its own license files.
 

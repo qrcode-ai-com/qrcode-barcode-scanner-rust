@@ -1,5 +1,5 @@
 ---
-english: b8adb3601eca
+english: 43c05ff3f9a0
 myst:
   html_meta:
     description: Todos os campos do relatório de leitura em Python. Códigos encontrados, texto exato e bytes, significado, posição, nota, dicas, etapas e versões, com valores reais.
@@ -163,7 +163,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
+{'pipeline': 7, 'scanner': '0.16.0', 'score_contract': 6}
 ```
 
 Quando `budget_exhausted` vale `True`, faltou tempo. Nesse caso, uma lista vazia quer dizer “não terminou”, e não “nenhum código”.

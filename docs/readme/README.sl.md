@@ -108,7 +108,7 @@ Osem [vzorčnih slik](../assets/scenes/README.md) in natančno besedilo vsake ko
 
 ## Namestitev
 
-Vsi paketi uporabljajo isti pogon in poročilo je povsod enako zgrajeno. Izdana različica je 0.15.0. Strani paketov in trgovine z razširitvami so večinoma v angleščini.
+Vsi paketi uporabljajo isti pogon in poročilo je povsod enako zgrajeno. Izdana različica je 0.16.0. Strani paketov in trgovine z razširitvami so večinoma v angleščini.
 
 ### Ukazna vrstica
 
@@ -223,7 +223,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platforma | Namestitev |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
+| Android, v Kotlinu<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
 | iOS in macOS, v Swiftu<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
 | C# in .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

@@ -40,7 +40,7 @@ On a Linux server without Homebrew or Rust, take the program from the [release](
 For an ARM64 server, write `aarch64` in place of `x86_64`:
 
 ```sh
-V=0.15.0
+V=0.16.0
 T=x86_64-unknown-linux-gnu
 curl -fsSL "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V/qrcode-barcode-scanner-cli-$V-$T.tar.gz" | tar -xz
 sudo install "qrcode-barcode-scanner-cli-$V-$T/qrscan" /usr/local/bin/

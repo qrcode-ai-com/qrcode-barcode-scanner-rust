@@ -456,7 +456,7 @@
     },
     "refusedOther": "Archivo rechazado, {name}: {message} ({code})",
     "fault": "El lector se ha detenido",
-    "faultHint": "Se detuvo mientras leía {name}. Vuelve a cargar la página antes de intentarlo de nuevo. ({message})",
+    "faultHint": "Se detuvo mientras leía {name}. ({message})",
     "comparing": "Escaneando {name} en cada modo…",
     "compareNone": "ninguno",
     "compared": "Los códigos leídos en {name} y lo que tardó cada lectura en este dispositivo.",

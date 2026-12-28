@@ -456,7 +456,7 @@
     },
     "refusedOther": "A(z) {name} nem fogadható el: {message} ({code})",
     "fault": "Az olvasó leállt",
-    "faultHint": "Az olvasó beolvasás közben leállt. Forrás: {name}. Új beolvasás előtt töltse be újra az oldalt. ({message})",
+    "faultHint": "Az olvasó beolvasás közben leállt. Forrás: {name}. ({message})",
     "comparing": "Beolvasás mindhárom módban: {name}…",
     "compareNone": "nincs",
     "compared": "A beolvasott kódok és az egyes beolvasások ideje ezen az eszközön. Forrás: {name}.",

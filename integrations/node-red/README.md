@@ -170,6 +170,7 @@ An image can have at most 8 MiB, 4096 pixels per side and 16 million pixels in a
 
 ## What changed
 
+- **0.1.10**: scanner engine 0.16.0. An EAN-13 or UPC-A barcode now reads in a picture cut at its bars. A QR code on a bottle or a bag, or half in the shade, reads more often. The `full` profile also reads a QR code with a covered corner, and more small or blurred ones. `versions.pipeline` in the report is now 7, and `engines` says `qr_grid` where it said `rqrr`: a flow that compares them has to accept the new values.
 - **0.1.9**: the node is named **qr and barcode scan** in English and **QR- und Barcode-Scan** in German. The title of its edit panel read `Edit qr &amp; barcode scan node`, because the editor of Node-RED escapes an `&` twice. The flows you have keep working, and the engine is the same.
 - **0.1.8**: scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer barcodes that are not there are reported. A PDF, a HEIC photo or a web page sent as a picture is named in the error. `versions.pipeline` in the report is now 6: a flow that compares it with 5 has to accept 6.
 - **0.1.7**: scanner engine 0.14.2. It is a security update: a crafted picture could hold a scan or exhaust the memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
@@ -192,7 +193,7 @@ The scan code in `nodes/scan-core.js` is generated from `integrations/automation
 
 ## Licensing
 
-The node's own source is under the MIT License. It installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.15.0 as a separate package under `MIT AND Apache-2.0 AND ISC`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. Read them before you distribute a Node-RED installation that includes it.
+The node's own source is under the MIT License. It installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.16.0 as a separate package under `MIT AND Apache-2.0 AND ISC`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`. Read them before you distribute a Node-RED installation that includes it.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

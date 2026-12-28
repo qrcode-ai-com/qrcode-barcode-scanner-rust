@@ -16,7 +16,7 @@
 #
 
 Name:           qrcode-barcode-scanner
-Version:        0.15.0
+Version:        0.16.0
 %global archive qrcode-barcode-scanner-cli-%{version}-source
 Release:        0
 Summary:        Offline QR code and barcode scanner for the command line
@@ -48,7 +48,7 @@ Telepen and the GS1 DataBar family. The report keeps the exact bytes and the
 position of each code, and scores how well a QR code scans.
 
 %prep
-echo 'ce877c009b615fb3c29c62d3e69746af91277f1bfb684edf3ee710b3df3e1655  %{SOURCE0}' | sha256sum --strict --check
+echo 'e9251ae8be4fbcacdd549ff8d310a232788b8907e5f5cf7a201b47c86cad209d  %{SOURCE0}' | sha256sum --strict --check
 %autosetup -n %{archive} -p1 -a1
 
 # The archive holds the whole workspace and its Cargo.lock; only the qrscan crate is built. The

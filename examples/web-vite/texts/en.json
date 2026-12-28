@@ -452,7 +452,7 @@
     },
     "refusedOther": "{name} was refused: {message} ({code})",
     "fault": "The scanner stopped",
-    "faultHint": "It stopped while scanning {name}. Reload the page before scanning again. ({message})",
+    "faultHint": "It stopped while scanning {name}. ({message})",
     "comparing": "Scanning {name} with each search…",
     "compareNone": "none",
     "compared": "The codes read in {name}, and the time each scan took on this device.",

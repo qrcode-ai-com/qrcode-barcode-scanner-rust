@@ -17,7 +17,7 @@ The workflow fits a print or packaging check: make the codes with the [QR code g
 
 ## Requirements
 
-You need a self-hosted n8n with the community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.9 installed, as its [README](../README.md#install) explains. n8n Cloud cannot install that node, so the template runs on self-hosted n8n only. The other nodes are n8n core nodes: Manual Trigger, Edit Fields (Set) 3.4, Read/Write Files from Disk 1.1 and Switch 3.2. The workflow was tested on n8n 2.48.7.
+You need a self-hosted n8n with the community node `@qrcode-ai-com/n8n-nodes-qrcode-barcode-scanner` 0.1.10 installed, as its [README](../README.md#install) explains. n8n Cloud cannot install that node, so the template runs on self-hosted n8n only. The other nodes are n8n core nodes: Manual Trigger, Edit Fields (Set) 3.4, Read/Write Files from Disk 1.1 and Switch 3.2. The workflow was tested on n8n 2.48.7.
 
 ## Set up and run
 
@@ -139,7 +139,7 @@ The same engine runs in a [Node-RED node](../../node-red/README.md), an [Activep
 
 ## Licensing
 
-The workflow file is MIT, like the [node source](../LICENSE). Version 0.1.9 of the community node installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.15.0 as a separate package under `MIT AND Apache-2.0 AND ISC`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
+The workflow file is MIT, like the [node source](../LICENSE). Version 0.1.10 of the community node installs the engine `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.16.0 as a separate package under `MIT AND Apache-2.0 AND ISC`, with its `LICENSE`, `LICENSE-APACHE-2.0`, GS1 `NOTICE` and `THIRD-PARTY.md`.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

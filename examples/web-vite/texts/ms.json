@@ -454,7 +454,7 @@
     },
     "refusedOther": "{name} ditolak: {message} ({code})",
     "fault": "Pengimbas terhenti",
-    "faultHint": "Pengimbas terhenti semasa mengimbas. Imej: {name}. Muatkan semula halaman sebelum mengimbas lagi. ({message})",
+    "faultHint": "Pengimbas terhenti semasa mengimbas. Imej: {name}. ({message})",
     "comparing": "Mengimbas dengan setiap mod: {name}…",
     "compareNone": "tiada",
     "compared": "Kod yang dibaca dan masa setiap imbasan pada peranti ini. Imej: {name}.",

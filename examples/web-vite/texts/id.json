@@ -454,7 +454,7 @@
     },
     "refusedOther": "{name} ditolak: {message} ({code})",
     "fault": "Pemindai berhenti",
-    "faultHint": "Pemindai berhenti saat memindai {name}. Muat ulang halaman sebelum memindai lagi. ({message})",
+    "faultHint": "Pemindai berhenti saat memindai {name}. ({message})",
     "comparing": "Memindai {name} dengan setiap mode…",
     "compareNone": "tidak ada",
     "compared": "Kode yang terbaca di {name}, dan lama setiap pemindaian di perangkat ini.",

@@ -1,0 +1,201 @@
+{
+  "detections": [
+    {
+      "content": {
+        "charset": "utf8",
+        "raw": "aHR0cHM6Ly9xcmMtYWkuY29tLzc2eE1h",
+        "symbology_identifier": "]Q1",
+        "text": "https://qrc-ai.com/76xMa"
+      },
+      "corners": null,
+      "engines": [
+        "rxing"
+      ],
+      "meta": {
+        "ec_level": "m",
+        "inverted": null,
+        "mask": 6,
+        "modules": 25,
+        "version": 2
+      },
+      "occurrences": [
+        {
+          "geometry": {
+            "kind": "quad",
+            "points": [
+              {
+                "x": 684.7041,
+                "y": 286.498
+              },
+              {
+                "x": 961.6028,
+                "y": 303.97293
+              },
+              {
+                "x": 947.0067,
+                "y": 577.1574
+              },
+              {
+                "x": 668.2255,
+                "y": 560.4625
+              }
+            ],
+            "reader": "rxing"
+          },
+          "red_ratio": 0.009,
+          "surface": {
+            "dark_reflectance": 0.017,
+            "light_on_dark": false,
+            "light_reflectance": 0.584,
+            "quiet_zone": [
+              {
+                "clear": 4.0,
+                "seen": 4.0
+              },
+              {
+                "clear": 4.0,
+                "seen": 4.0
+              },
+              {
+                "clear": 4.0,
+                "seen": 4.0
+              },
+              {
+                "clear": 4.0,
+                "seen": 4.0
+              }
+            ]
+          }
+        }
+      ],
+      "payload": {
+        "kind": "url",
+        "url": "https://qrc-ai.com/76xMa"
+      },
+      "symbology": "qr_code"
+    },
+    {
+      "content": {
+        "charset": "utf8",
+        "raw": "U1RPQ0stNDgyNw==",
+        "symbology_identifier": "]C0",
+        "text": "STOCK-4827"
+      },
+      "corners": null,
+      "engines": [
+        "rxing"
+      ],
+      "meta": {
+        "ec_level": null,
+        "inverted": null,
+        "mask": null,
+        "modules": null,
+        "version": null
+      },
+      "occurrences": [
+        {
+          "geometry": {
+            "kind": "segment",
+            "points": [
+              {
+                "x": 301.0,
+                "y": 673.5
+              },
+              {
+                "x": 782.5,
+                "y": 673.5
+              }
+            ],
+            "reader": "rxing"
+          },
+          "red_ratio": 0.003
+        }
+      ],
+      "payload": {
+        "kind": "text"
+      },
+      "symbology": "code128"
+    }
+  ],
+  "hints": [],
+  "score": {
+    "axes": [
+      {
+        "axis": "resolution",
+        "failed_at": "128px",
+        "passed": 1,
+        "total": 2
+      },
+      {
+        "axis": "blur",
+        "failed_at": "blur 2.0",
+        "passed": 1,
+        "total": 2
+      },
+      {
+        "axis": "contrast",
+        "failed_at": null,
+        "passed": 2,
+        "total": 2
+      },
+      {
+        "axis": "perspective",
+        "failed_at": null,
+        "passed": 2,
+        "total": 2
+      },
+      {
+        "axis": "rotation",
+        "failed_at": null,
+        "passed": 2,
+        "total": 2
+      },
+      {
+        "axis": "lighting",
+        "failed_at": "glare",
+        "passed": 1,
+        "total": 2
+      }
+    ],
+    "grade": "good",
+    "iso15415": null,
+    "structural": null,
+    "uec": {
+      "grade": "a",
+      "margin": 1.0,
+      "worst_block_capacity": 16,
+      "worst_block_errors": 0
+    },
+    "value": 72,
+    "weights_run": 100
+  },
+  "trace": {
+    "budget_exhausted": false,
+    "engine_panics": 0,
+    "saturation": {
+      "detections": false,
+      "occurrences": false,
+      "reads": false
+    },
+    "stages": [
+      {
+        "detections_found": 2,
+        "ms": 65.855458,
+        "stage": "pyramid",
+        "transforms_tried": 1
+      },
+      {
+        "detections_found": 1,
+        "ms": 387.960458,
+        "stage": "direct",
+        "transforms_tried": 2
+      }
+    ],
+    "total_ms": 453.95425
+  },
+  "versions": {
+    "pipeline": 7,
+    "scanner": "0.16.0",
+    "score_contract": 6
+  }
+}

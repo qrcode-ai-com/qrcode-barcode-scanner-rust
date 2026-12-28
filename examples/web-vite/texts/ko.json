@@ -454,7 +454,7 @@
     },
     "refusedOther": "{name}: 처리할 수 없습니다. {message} ({code})",
     "fault": "스캐너가 멈췄습니다",
-    "faultHint": "{name}: 스캔하는 중에 스캐너가 멈췄습니다. 다시 스캔하기 전에 페이지를 새로 고치세요. ({message})",
+    "faultHint": "{name}: 스캔하는 중에 스캐너가 멈췄습니다. ({message})",
     "comparing": "모드별로 스캔하는 중: {name}…",
     "compareNone": "없음",
     "compared": "{name}에서 읽은 코드와 이 기기에서 스캔마다 걸린 시간입니다.",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.4 (28 December 2026)
+
+- Runs the published scanner engine 0.16.0. An EAN-13 or UPC-A barcode now reads in a picture cut at its bars.
+- A QR code on a bottle or a bag, or half in the shade, reads more often.
+
 ## 0.1.3 (26 December 2026)
 
 - Runs the published scanner engine 0.15.0. A picture with several QR codes gives more of them, and fewer

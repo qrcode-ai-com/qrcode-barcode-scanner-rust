@@ -1,5 +1,5 @@
 ---
-english: df073cf1817c
+english: e3160594f6a0
 myst:
   html_meta:
     description: Comprobar si un código QR se lee bien, con Python. Una nota de 0 a 100 para desenfoque, contraste, inclinación, giro, tamaño y luz, con un antes y un después.
@@ -92,10 +92,10 @@ print([hint["hint"] for hint in report["hints"]])
 ```
 
 ```text
-['increase_contrast', 'raise_error_correction']
+['increase_contrast']
 ```
 
-El primer consejo pide tinta más oscura o papel más claro; el segundo, un nivel de corrección de errores más alto. Imprimir más grande también da margen. Después de un cambio, lee la imagen nueva y compara las dos notas. La nota es más útil cuando el código no está hecho solo de cuadrados negros. Un logotipo tapa una parte del código, y una imagen detrás baja el contraste: evalúa cada diseño antes de imprimirlo. Puedes rehacer el código en el [generador de códigos QR](https://qrcode-ai.com/es-ES/generador-qr) y probar una copia impresa con la [aplicación lector QR](https://qrcode-ai.com/es-ES/lector-qr/app).
+Este consejo pide tinta más oscura o papel más claro. Imprimir más grande también da margen. Un código débil puede no tener ningún consejo: el lector no encontró entonces una causa en la imagen, y a menudo el código es pequeño dentro de una imagen grande. Después de un cambio, lee la imagen nueva y compara las dos notas. La nota es más útil cuando el código no está hecho solo de cuadrados negros. Un logotipo tapa una parte del código, y una imagen detrás baja el contraste: evalúa cada diseño antes de imprimirlo. Puedes rehacer el código en el [generador de códigos QR](https://qrcode-ai.com/es-ES/generador-qr) y probar una copia impresa con la [aplicación lector QR](https://qrcode-ai.com/es-ES/lector-qr/app).
 
 ## Confirmarlo en papel
 

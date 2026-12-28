@@ -3,6 +3,11 @@
 What each version of the napari plugin `napari-qrcode-barcode-scanner` changed. The dates are those
 of the releases on PyPI; the newest entry carries the date it was prepared.
 
+## 0.1.10 (28 December 2026)
+
+- Installs the scanner engine 0.16.0. An EAN-13 or UPC-A barcode now reads in an image cut at its bars. A QR code on a bottle or a bag, or half in the shade, reads more often.
+- The `full` profile also reads a QR code with a covered corner, and more small or blurred ones.
+
 ## 0.1.9 (26 December 2026)
 
 - Installs the scanner engine 0.15.0. An image layer with several QR codes gives more of them, and fewer barcodes that are not there are drawn.

@@ -108,7 +108,7 @@ Alle acht [Beispielbilder](../assets/scenes/README.md) liegen mit dem genauen Te
 
 ## Installation
 
-In jedem Paket steckt dieselbe Engine, und der Bericht ist überall gleich aufgebaut. Die veröffentlichte Version ist 0.15.0.
+In jedem Paket steckt dieselbe Engine, und der Bericht ist überall gleich aufgebaut. Die veröffentlichte Version ist 0.16.0.
 
 ### Kommandozeile
 
@@ -223,7 +223,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Für | Installation |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android mit Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
+| Android mit Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
 | iOS und macOS mit Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
 | C# und .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

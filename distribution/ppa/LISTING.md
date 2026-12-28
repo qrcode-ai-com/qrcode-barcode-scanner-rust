@@ -1,6 +1,6 @@
 # Launchpad PPA
 
-The values and the steps for a PPA that serves `qrscan` to Ubuntu. Public since 26 December 2026: [`qrcode-barcode-scanner` 0.15.0](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) for both series and both processors. Installed from the archive the same day in new containers of Ubuntu 24.04 and 26.04, each on arm64 and on amd64, it read both values of the package page, and its removal left no `qrscan`.
+The values and the steps for a PPA that serves `qrscan` to Ubuntu. Public since 26 December 2026: [`qrcode-barcode-scanner` 0.16.0](https://launchpad.net/~qrcode-ai-com/+archive/ubuntu/qrcode-barcode-scanner) for both series and both processors. Installed from the archive the same day in new containers of Ubuntu 24.04 and 26.04, each on arm64 and on amd64, it read both values of the package page, and its removal left no `qrscan`.
 
 ## Fields
 
@@ -22,7 +22,7 @@ sudo apt install qrcode-barcode-scanner
 
 2. Try it on a sample label with a QR code and a Code 128 barcode
 sudo apt install curl
-curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.15.0/docs/assets/scenes/parcel.jpg
+curl -fL -o label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.16.0/docs/assets/scenes/parcel.jpg
 qrscan label.jpg --plain
 
 It prints one line for each code, the format and then the text:

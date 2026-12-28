@@ -1,6 +1,6 @@
 # openSUSE Build Service project
 
-The values and the steps for a home project that serves `qrscan` to openSUSE Tumbleweed. Public since 26 December 2026: [`qrcode-barcode-scanner` 0.15.0](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner), built from the five files of [run 51971280165](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51971280165). Installed from its repository in a new Tumbleweed container the same day, it read both values of the package page, and its removal left no file. The ARM repository is public since 27 December 2026: installed from it in a new Tumbleweed container for aarch64, `qrscan` 0.15.0 read a sample label.
+The values and the steps for a home project that serves `qrscan` to openSUSE Tumbleweed. Public since 26 December 2026: [`qrcode-barcode-scanner` 0.16.0](https://build.opensuse.org/package/show/home:qrcode-ai-com/qrcode-barcode-scanner), built from the five files of [run 51971280165](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51971280165). Installed from its repository in a new Tumbleweed container the same day, it read both values of the package page, and its removal left no file. The ARM repository is public since 27 December 2026: installed from it in a new Tumbleweed container for aarch64, `qrscan` 0.16.0 read a sample label.
 
 ## Fields
 
@@ -28,7 +28,7 @@ Then, on both:
 sudo zypper install qrcode-barcode-scanner
 
 2. Try it on a picture of a market table with five codes
-curl -fL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.15.0/docs/assets/scenes/market.jpg
+curl -fL -o market.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/v0.16.0/docs/assets/scenes/market.jpg
 qrscan market.jpg --plain
 
 It prints one line for each code, the format and then the text:
@@ -100,7 +100,7 @@ osc mkpac qrcode-barcode-scanner && cd qrcode-barcode-scanner
 cp "$recipe"/qrcode-barcode-scanner.spec "$recipe"/qrcode-barcode-scanner.changes "$recipe"/_service .
 osc service manualrun
 osc addremove
-osc commit -m "qrscan 0.15.0"
+osc commit -m "qrscan 0.16.0"
 osc results --watch
 ```
 

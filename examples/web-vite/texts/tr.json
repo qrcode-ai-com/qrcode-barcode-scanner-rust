@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name} kabul edilmedi: {message} ({code})",
     "fault": "Okuyucu durdu",
-    "faultHint": "Okuyucu tarama sırasında durdu. Kaynak: {name}. Yeniden taramadan önce sayfayı yenileyin. ({message})",
+    "faultHint": "Okuyucu tarama sırasında durdu. Kaynak: {name}. ({message})",
     "comparing": "Her modda taranıyor: {name}…",
     "compareNone": "yok",
     "compared": "Okunan kodlar ve her taramanın bu cihazdaki süresi. Kaynak: {name}.",

@@ -1,4 +1,4 @@
-# Builds qrscan 0.15.0 from the release source archive of its tag. flake.nix calls it.
+# Builds qrscan 0.16.0 from the release source archive of its tag. flake.nix calls it.
 # The crates come from the Cargo.lock of that archive, each checked against the checksum the
 # lock file records, so there is one hash to move at a release: the archive's.
 {
@@ -9,10 +9,10 @@
 }:
 
 let
-  version = "0.15.0";
+  version = "0.16.0";
   archive = fetchurl {
     url = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v${version}/qrcode-barcode-scanner-cli-${version}-source.tar.gz";
-    sha256 = "ce877c009b615fb3c29c62d3e69746af91277f1bfb684edf3ee710b3df3e1655";
+    sha256 = "e9251ae8be4fbcacdd549ff8d310a232788b8907e5f5cf7a201b47c86cad209d";
   };
   src = runCommand "qrcode-barcode-scanner-${version}-source" { } ''
     mkdir "$out"

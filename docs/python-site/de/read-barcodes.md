@@ -1,5 +1,5 @@
 ---
-english: f061881165e0
+english: 743723921518
 myst:
   html_meta:
     description: Barcode-Scanner in Python für EAN-13, UPC-A, Code 128, GS1-128 und ITF-14. Führende Nullen bleiben erhalten, dazu GTIN, Charge und Seriennummer.
@@ -185,7 +185,7 @@ Auf Medikamenten und kleinen Teilen stehen dieselben Felder oft in einem quadrat
 
 ## Wenn kein Barcode gefunden wird
 
-- Lass links und rechts neben den Strichen weißen Rand. Ein zu knapp beschnittener Barcode wird oft nicht gelesen.
+- Behalte alle Striche im Bild, mit weißem Rand links und rechts. Ein Barcode, dem ein Strich fehlt, wird oft nicht gelesen.
 - Fülle das Foto mit dem Barcode. Feine Striche brauchen Pixel: Geh näher heran, statt zu zoomen.
 - Scanne das Originalfoto, nicht die verkleinerte Vorschau.
 

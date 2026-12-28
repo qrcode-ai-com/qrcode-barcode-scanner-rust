@@ -1,5 +1,5 @@
 ---
-english: df073cf1817c
+english: e3160594f6a0
 myst:
   html_meta:
     description: Lesbarkeit eines QR-Codes prüfen mit Python. Eine Note von 0 bis 100 für Unschärfe, Kontrast, Perspektive, Drehung, Größe und Licht, mit Vorher und Nachher.
@@ -92,10 +92,10 @@ print([hint["hint"] for hint in report["hints"]])
 ```
 
 ```text
-['increase_contrast', 'raise_error_correction']
+['increase_contrast']
 ```
 
-Der erste Hinweis verlangt dunklere Farbe oder helleres Papier, der zweite eine höhere Fehlerkorrektur. Auch ein größerer Druck bringt Reserve. Scanne nach einer Änderung das neue Bild und vergleiche beide Noten. Am meisten hilft die Note bei einem Code, der nicht nur aus schwarzen Quadraten besteht. Ein Logo verdeckt einen Teil des Codes, und ein Bild dahinter senkt den Kontrast: Benote deshalb jeden Entwurf vor dem Druck. Neu machen kannst du den Code mit dem [QR-Code-Generator](https://qrcode-ai.com/de-DE/qr-code-generator), einen Ausdruck testest du mit der [QR-Code-Scanner-App](https://qrcode-ai.com/de-DE/qr-code-scanner/app).
+Dieser Hinweis verlangt dunklere Farbe oder helleres Papier. Auch ein größerer Druck bringt Reserve. Ein schwacher Code kann ohne Hinweis bleiben: Der Scanner hat dann im Bild keine Ursache gefunden, und oft ist der Code klein in einem großen Bild. Scanne nach einer Änderung das neue Bild und vergleiche beide Noten. Am meisten hilft die Note bei einem Code, der nicht nur aus schwarzen Quadraten besteht. Ein Logo verdeckt einen Teil des Codes, und ein Bild dahinter senkt den Kontrast: Benote deshalb jeden Entwurf vor dem Druck. Neu machen kannst du den Code mit dem [QR-Code-Generator](https://qrcode-ai.com/de-DE/qr-code-generator), einen Ausdruck testest du mit der [QR-Code-Scanner-App](https://qrcode-ai.com/de-DE/qr-code-scanner/app).
 
 ## Auf Papier bestätigen
 

@@ -11,8 +11,8 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 
 $id = 'qrcode-barcode-scanner'
-$version = '0.15.0'
-$exeSha = 'c2ee5912e45c2927b0e8434d7a978f18c426a34826a6f27eae871782736f68e0'
+$version = '0.16.0'
+$exeSha = '9e478d2af61f554904df368bdf8c009743c847dc37c8379c661119ddf90ffa15'
 $fixtureSha = 'c636e8d56df483ff1ec06dbe9b5bcba226c579f8fc1c3d10c4ccf4e100762ec8'
 $feed = 'https://community.chocolatey.org/api/v2/'
 $work = (New-Item -ItemType Directory -Path $WorkDirectory -Force).FullName
@@ -27,7 +27,7 @@ if ((Get-Command qrscan.exe -CommandType Application -ErrorAction SilentlyContin
 }
 
 $fixture = Join-Path $work 'mixed codes.png'
-Invoke-WebRequest 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/a807a04f8dd7b46db7147f2306fa51e2ee81ce3a/fixtures/symbology/mixed-code128-qr.png' -OutFile $fixture
+Invoke-WebRequest 'https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/5ea7888781268ca5be238836ed05b2b9926d6161/fixtures/symbology/mixed-code128-qr.png' -OutFile $fixture
 if ((Get-FileHash -LiteralPath $fixture -Algorithm SHA256).Hash -ine $fixtureSha) {
     throw 'Mixed-symbol fixture SHA-256 mismatch.'
 }

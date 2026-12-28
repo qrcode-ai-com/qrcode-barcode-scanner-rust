@@ -5,7 +5,7 @@
   stage-jsr-package.py --self-test
 
 JSR publishes the files of a folder that holds a jsr.json. This script writes that folder from the
-npm tarball of @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.15.0, the published browser build. It
+npm tarball of @qrcode-ai-com/qrcode-barcode-scanner-wasm 0.16.0, the published browser build. It
 compiles nothing: the WebAssembly module and the JavaScript are the npm bytes, checked against the
 npm integrity and the module's SHA-256 before anything is written. JSR needs small changes to the
 type information, and only these are made:
@@ -47,15 +47,15 @@ import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 NAME = "@qrcode-ai-com/qrcode-barcode-scanner"
-VERSION = "0.15.0"
+VERSION = "0.16.0"
 # What a user types. Deno refuses an exact version younger than a day and answers a range with the
 # newest one it accepts, so the descriptions, and the page beside `deno add`, name the major version.
 RANGE = f"{NAME}@{VERSION.split('.')[0]}"
 NPM = "@qrcode-ai-com/qrcode-barcode-scanner-wasm"
-TARBALL = "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.15.0.tgz"
-INTEGRITY = "sha512-i2PnUv1es50SeRlObb2fKA6gWsgMHzu+LuoNpzxMtfqsY878eX/yn/tBkbbFAq0ObyMJLE+v1n/JmDtZ7M7lAg=="
+TARBALL = "https://registry.npmjs.org/@qrcode-ai-com/qrcode-barcode-scanner-wasm/-/qrcode-barcode-scanner-wasm-0.16.0.tgz"
+INTEGRITY = "sha512-EF+Ffylj5C4aRrsheE80x0/DR2Jkii77zRkulrYzvtQqHt/ZY9IM10dT4xTHr5uGj75oyMh2PSmbGwgiVJM4dA=="
 WASM = "qrcode-barcode-scanner_bg.wasm"
-WASM_SHA256 = "6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d"
+WASM_SHA256 = "f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7"
 LICENSE = "MIT AND Apache-2.0 AND ISC"
 JSR_LICENSE = "Apache-2.0"
 EXPORTS = {".": "qrcode-barcode-scanner", "./auto": "auto", "./scan": "scan", "./camera": "camera",

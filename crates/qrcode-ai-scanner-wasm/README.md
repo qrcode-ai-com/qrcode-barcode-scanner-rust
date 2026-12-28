@@ -435,7 +435,7 @@ async function scanWithCanvas(scanner, file) {
 pixels of that canvas to `scanFrame` in the same way.
 
 **How big is the download?** About 1 MB, compressed by the CDN or by your server: the `.wasm` file
-holds the whole decoder, 2.6 MB once unpacked. `loadScanner()` fetches it once. After that, a scan
+holds the whole decoder, 2.7 MB once unpacked. `loadScanner()` fetches it once. After that, a scan
 makes no request and works without a connection.
 
 **Browsers have a `BarcodeDetector`. Why a package?** Firefox does not have it, Safari keeps it

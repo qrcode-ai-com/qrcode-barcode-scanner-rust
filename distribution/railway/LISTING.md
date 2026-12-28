@@ -11,15 +11,15 @@ Railway workspace, so they are the owner's. This kit holds every value to type.
 
 | Item | Value |
 | --- | --- |
-| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. It is staged again after each release of the service: `SOURCE.json` and `GET /healthz` name the version it holds. These values are for service 0.1.10 with the engine 0.15.0 |
+| Source repository | `https://github.com/qrcode-ai-com/qrcode-barcode-scanner-http`, branch `main`, generated from `distribution/http` by `scripts/stage-http-satellite.py`; `SOURCE.json` names the engine commit. It is staged again after each release of the service: `SOURCE.json` and `GET /healthz` name the version it holds. These values are for service 0.1.11 with the engine 0.16.0 |
 | Template | `https://railway.com/deploy/iefzSa`, created on 22 December 2026 in the workspace `QR Code AI`. Anyone with the link can deploy it, signed-out visitors see its page, and the overview below is saved in it. It is not in the marketplace, by the owner's choice: **Publish to marketplace** asks for a commitment to maintain it and to support the people who deploy it. A template that is public by its link only carries `noindex`: search engines do not show it |
 | First deployment | 22 December 2026, from that link into a new project: online in 27 seconds, then `consumer: all 18 checks passed` with revision `31cfa201275e104edf97aea0eb7379bdbbe7794b`. The deployment was removed after the test and its address answers 404 |
-| Build | the `Dockerfile` at the root ("Railway will always build with a Dockerfile if it finds one"): Node.js 26 on Chainguard's `cgr.dev/chainguard/node` (Wolfi, glibc), its multi-platform index pinned by digest, the engine `@qrcode-ai-com/qrcode-barcode-scanner@0.15.0` from the lockfile's sha512, user `1000:1000` |
+| Build | the `Dockerfile` at the root ("Railway will always build with a Dockerfile if it finds one"): Node.js 26 on Chainguard's `cgr.dev/chainguard/node` (Wolfi, glibc), its multi-platform index pinned by digest, the engine `@qrcode-ai-com/qrcode-barcode-scanner@0.16.0` from the lockfile's sha512, user `1000:1000` |
 | Port | Railway injects `PORT`; the service listens on it, on every address |
-| Health check | `GET /healthz`, `200 {"status":"ok","service":"0.1.10","engine":"0.15.0"}` |
+| Health check | `GET /healthz`, `200 {"status":"ok","service":"0.1.11","engine":"0.16.0"}` |
 | Checked in the engine | `http-service.yml`, job `hosts`, entry `railway`: the judged image run with a `PORT` that is not the default one, `QRSCAN_HTTP_MAX_CONCURRENT=1`, `QRSCAN_HTTP_BUDGET_SCALE=2`, 1 vCPU and 512 MB, judged by `test/consumer.mjs` (mixed QR code and Code 128 in fast, frame and full, exact payloads, every refusal); and no `railway.json` or `railway.toml` in the staged tree |
 | Icon | `integrations/vscode/images/icon.png` in the engine repository: 512 by 512 pixels, transparent corners, sha256 `97469c90140c94dc621d3cbfc0df4d0841b35648b2fe77044fecd214a7465af1`. Railway asks for a 1:1 icon with a transparent background |
-| License | the image is `MIT AND Apache-2.0 AND ISC`: the service is MIT, and the engine 0.15.0 is `MIT AND Apache-2.0 AND ISC`, its GS1 Barcode Syntax Dictionary and three reader parts derived from rxing keeping their Apache-2.0 license and notices, in `licenses/engine-0.15.0/`, with the MIT and ISC notices of rqrr and quirc for its search of QR Code grids; Node.js and the Wolfi packages of the base keep their own licenses. Every answer names its source in `X-Source-Code`. Service 0.1.0 ran the engine 0.11.0, which keeps its AGPL-3.0-or-later license |
+| License | the image is `MIT AND Apache-2.0 AND ISC`: the service is MIT, and the engine 0.16.0 is `MIT AND Apache-2.0 AND ISC`, its GS1 Barcode Syntax Dictionary and three reader parts derived from rxing keeping their Apache-2.0 license and notices, in `licenses/engine-0.16.0/`, with the MIT and ISC notices of rqrr and quirc for its search of QR Code grids; Node.js and the Wolfi packages of the base keep their own licenses. Every answer names its source in `X-Source-Code`. Service 0.1.0 ran the engine 0.11.0, which keeps its AGPL-3.0-or-later license |
 
 ## Composer values
 
@@ -67,7 +67,7 @@ are read in memory and never stored, and the service makes no outbound request.
 The service has no account or key of its own. Anyone who has its address can use it, so keep the
 address private or put your own access control in front of it.
 
-This is service 0.1.10 on the engine 0.15.0. The service is MIT and the engine is MIT AND Apache-2.0 AND ISC. Every
+This is service 0.1.11 on the engine 0.16.0. The service is MIT and the engine is MIT AND Apache-2.0 AND ISC. Every
 answer names the source code it runs. Ask a question or report a bug on
 [GitHub](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/issues).
 

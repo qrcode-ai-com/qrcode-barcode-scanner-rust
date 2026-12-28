@@ -1,5 +1,5 @@
 ---
-english: df073cf1817c
+english: e3160594f6a0
 myst:
   html_meta:
     description: Vérifier qu’un QR code se scanne bien, en Python. Une note de 0 à 100 pour le flou, le contraste, l’inclinaison, la rotation, la taille et la lumière, avant et après.
@@ -92,10 +92,10 @@ print([hint["hint"] for hint in report["hints"]])
 ```
 
 ```text
-['increase_contrast', 'raise_error_correction']
+['increase_contrast']
 ```
 
-Le premier conseil demande une encre plus foncée ou un papier plus clair, le second un niveau de correction d’erreurs plus élevé. Une impression plus grande ajoute aussi de la marge. Après un changement, scannez la nouvelle image et comparez les deux notes. La note compte surtout pour un code qui n’est pas fait de simples carrés noirs. Un logo cache une partie du code, et une image derrière lui baisse le contraste : notez chaque version avant de l’imprimer. Vous pouvez refaire le code dans le [générateur de QR codes](https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code), puis tester une copie imprimée avec l’[application scanner QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app).
+Ce conseil demande une encre plus foncée ou un papier plus clair. Une impression plus grande ajoute aussi de la marge. Un code fragile peut n’avoir aucun conseil : le scanner n’a alors trouvé aucune cause dans l’image, et souvent le code est petit dans une grande image. Après un changement, scannez la nouvelle image et comparez les deux notes. La note compte surtout pour un code qui n’est pas fait de simples carrés noirs. Un logo cache une partie du code, et une image derrière lui baisse le contraste : notez chaque version avant de l’imprimer. Vous pouvez refaire le code dans le [générateur de QR codes](https://qrcode-ai.com/fr-FR/cr%C3%A9er-qr-code), puis tester une copie imprimée avec l’[application scanner QR code](https://qrcode-ai.com/fr-FR/scanner-qr-code/app).
 
 ## Confirmer sur le papier
 

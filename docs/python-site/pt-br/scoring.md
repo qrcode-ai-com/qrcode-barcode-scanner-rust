@@ -1,5 +1,5 @@
 ---
-english: df073cf1817c
+english: e3160594f6a0
 myst:
   html_meta:
     description: Verificar se um QR Code é fácil de ler, com Python. Uma nota de 0 a 100 para desfoque, contraste, inclinação, rotação, tamanho e luz, com antes e depois.
@@ -92,10 +92,10 @@ print([hint["hint"] for hint in report["hints"]])
 ```
 
 ```text
-['increase_contrast', 'raise_error_correction']
+['increase_contrast']
 ```
 
-A primeira dica pede tinta mais escura ou papel mais claro; a segunda, um nível de correção de erros mais alto. Imprimir maior também dá folga. Depois de uma mudança, leia a imagem nova e compare as duas notas. A nota ajuda mais quando o código não é feito só de quadrados pretos. Um logo cobre uma parte do código, e uma imagem atrás dele reduz o contraste: avalie cada versão antes de imprimir. Você pode refazer o código no [gerador de QR Code](https://qrcode-ai.com/pt-BR/gerador-qr-code) e testar uma cópia impressa com o [aplicativo leitor de QR Code](https://qrcode-ai.com/pt-BR/leitor-qr-code/app).
+Esta dica pede tinta mais escura ou papel mais claro. Imprimir maior também dá folga. Um código fraco pode não ter dica: o leitor não encontrou então uma causa na imagem, e muitas vezes o código é pequeno numa imagem grande. Depois de uma mudança, leia a imagem nova e compare as duas notas. A nota ajuda mais quando o código não é feito só de quadrados pretos. Um logo cobre uma parte do código, e uma imagem atrás dele reduz o contraste: avalie cada versão antes de imprimir. Você pode refazer o código no [gerador de QR Code](https://qrcode-ai.com/pt-BR/gerador-qr-code) e testar uma cópia impressa com o [aplicativo leitor de QR Code](https://qrcode-ai.com/pt-BR/leitor-qr-code/app).
 
 ## Confirmar no papel
 

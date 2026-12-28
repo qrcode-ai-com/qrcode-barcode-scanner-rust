@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""List the inspected MCP 0.4.3 adapter in the Official MCP Registry."""
+"""List the inspected MCP 0.4.4 adapter in the Official MCP Registry."""
 
 import argparse
 import base64
@@ -23,10 +23,10 @@ REGISTRY = "https://registry.modelcontextprotocol.io"
 NPM = "https://registry.npmjs.org"
 PACKAGE = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
 SERVER = "io.github.qrcode-ai-com/qrcode-barcode-scanner"
-VERSION = "0.4.3"
-SOURCE_COMMIT = "e355a548c3c69d17f31fe8c0b27b6a8fa84c6d39"  # agents-v0.4.3
-SERVER_SHA256 = "15b4d7f0af623e7547900fba2386b9cdbe22e6016853734733ab858fc7942d24"
-NPM_INTEGRITY = "sha512-EkQ/6/zOYz74xUSmHV9X/xIEoDEKhEgKGpqd9RhXuNkg046tadPktkF7B3moJ46Z7jmtUXLYMwf91zaDG02v6g=="
+VERSION = "0.4.4"
+SOURCE_COMMIT = "fd965d1b4132f93dd6e626c38fdb2d40fef4856a"  # agents-v0.4.4
+SERVER_SHA256 = "00c70d73c01f1ebc29d29755cf97028e1a250f634235db1ab5dd15b36b590dc4"
+NPM_INTEGRITY = "sha512-9mkACXrfzWS8ssBkWBFma3uO4yyCQWgojO5FNfCAHd3ae4Lh/rr5R8q5otcLbEkTgoCaoQrVv4eOU6yfdAI1WA=="
 PUBLISHER_URL = (
     "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.7/"
     "mcp-publisher_linux_amd64.tar.gz"

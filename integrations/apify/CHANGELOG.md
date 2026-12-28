@@ -2,6 +2,8 @@
 
 ## 0.1
 
+- Scanner engine 0.16.0. An EAN-13 or UPC-A barcode now reads in a picture cut at its bars. A QR code on a bottle or a bag, or half in the shade, reads more often. The `full` profile also reads a QR code with a covered corner, and more small or blurred ones. So a row can hold a code where it held none. `versions.pipeline` in the report is now 7, and `engines` says `qr_grid` where it said `rqrr`.
+
 - The page links to ten ready-made tasks: five uses, and one task in French, German, Spanish, Portuguese and Japanese. The Actor does not change.
 
 - The page shows a film of 32 seconds: the same engine reads five codes in one photo. The Actor does not change.

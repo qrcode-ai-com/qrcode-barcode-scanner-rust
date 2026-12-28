@@ -456,7 +456,7 @@
     },
     "refusedOther": "Arquivo recusado, {name}: {message} ({code})",
     "fault": "O leitor parou",
-    "faultHint": "Origem: {name}. A leitura foi interrompida. Recarregue a página antes de tentar de novo. ({message})",
+    "faultHint": "Origem: {name}. A leitura foi interrompida. ({message})",
     "comparing": "Lendo em cada modo: {name}…",
     "compareNone": "nenhum",
     "compared": "Códigos lidos e tempo de cada leitura neste aparelho. Origem: {name}.",

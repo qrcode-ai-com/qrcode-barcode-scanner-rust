@@ -125,7 +125,7 @@ qrscan market.jpg --plain --budget-ms 0
 
 ## התקנה
 
-כל החבילות משתמשות באותו מנוע, ומבנה הדוח זהה בכולן. הגרסה הזמינה היא 0.15.0. דפי החבילות וחנויות התוספים הם ברובם באנגלית.
+כל החבילות משתמשות באותו מנוע, ומבנה הדוח זהה בכולן. הגרסה הזמינה היא 0.16.0. דפי החבילות וחנויות התוספים הם ברובם באנגלית.
 
 ### שורת הפקודה
 
@@ -292,7 +292,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | פלטפורמה | התקנה |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | <span dir="ltr">`flutter pub add qr_barcode_scanner`</span> |
-| אנדרואיד, בשפת Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")`</span> |
+| אנדרואיד, בשפת Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | <span dir="ltr">`implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")`</span> |
 | מערכות iOS ו־macOS, בשפת Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | <span dir="ltr">`.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")`</span> |
 | <span dir="ltr">C#</span> ו־<span dir="ltr">.NET</span><br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | <span dir="ltr">`dotnet add package QRCodeAI.QRCodeBarcodeScanner`</span> |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | <span dir="ltr">`go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest`</span> |

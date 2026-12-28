@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 
 export const HERE = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const ROOT = resolve(HERE, '..', '..');
-export const ENGINE = '0.15.0';
-export const WASM_SHA256 = '6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d';
+export const ENGINE = '0.16.0';
+export const WASM_SHA256 = 'f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7';
 // The two codes of fixtures/symbology/mixed-code128-qr.png (case qr-and-code128 of
 // fixtures/consumer-truth.json), each exactly once, sorted by symbology.
 export const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
@@ -26,7 +26,7 @@ export function stageFixture(directory = scratch('fixture')) {
     directory], { encoding: 'utf8' }).trim();
 }
 
-/** Assert one report of the fixture: the two codes, uncut, from engine 0.15.0. */
+/** Assert one report of the fixture: the two codes, uncut, from engine 0.16.0. */
 export function assertMixed(assert, report, label) {
   assert.deepEqual(contents(report), EXPECTED, `${label}: the two exact payloads, nothing else`);
   assert.equal(report.trace.budget_exhausted, false, `${label}: not cut by a budget`);

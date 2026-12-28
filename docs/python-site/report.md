@@ -162,7 +162,7 @@ print(report["versions"])
 
 ```text
 False
-{'pipeline': 6, 'scanner': '0.15.0', 'score_contract': 6}
+{'pipeline': 7, 'scanner': '0.16.0', 'score_contract': 6}
 ```
 
 When `budget_exhausted` is `True`, time ran out. An empty list then means "not finished", not "no code".

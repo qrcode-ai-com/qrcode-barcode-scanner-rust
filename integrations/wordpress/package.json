@@ -1,6 +1,6 @@
 {
   "name": "qrcode-barcode-scanner-wordpress",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "private": true,
   "description": "WordPress plugin that reads QR codes and barcodes in the visitor's browser with the published WASM",
   "type": "module",
@@ -15,7 +15,7 @@
     "node": "^22.22.2 || ^24.15.0"
   },
   "config": {
-    "wasmSha256": "6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d"
+    "wasmSha256": "f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -30,7 +30,7 @@
     "test:directory": "node test/directory.mjs"
   },
   "dependencies": {
-    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.15.0"
+    "@qrcode-ai-com/qrcode-barcode-scanner-wasm": "0.16.0"
   },
   "devDependencies": {
     "@wordpress/scripts": "37.2.0",

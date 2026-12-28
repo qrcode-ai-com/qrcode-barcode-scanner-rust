@@ -11,9 +11,9 @@ $id = 'qrcode-barcode-scanner'
 $version = $spec.package.metadata.version
 $asset = "$id-cli-$version-x86_64-pc-windows-msvc"
 $release = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$version"
-$zipSha = 'bb5caac51ea350e5306912a124298c60e868984d468ea13dcc60ebdfac088686'
-$exeSha = 'c2ee5912e45c2927b0e8434d7a978f18c426a34826a6f27eae871782736f68e0'
-$sourceSha = 'ce877c009b615fb3c29c62d3e69746af91277f1bfb684edf3ee710b3df3e1655'
+$zipSha = 'fcef7e012267587512e69d3a749ba08caecfaa9d563317f0ad538efdb01063e3'
+$exeSha = '9e478d2af61f554904df368bdf8c009743c847dc37c8379c661119ddf90ffa15'
+$sourceSha = 'e9251ae8be4fbcacdd549ff8d310a232788b8907e5f5cf7a201b47c86cad209d'
 
 $output = (New-Item -ItemType Directory -Path $OutputDirectory -Force).FullName
 $package = Join-Path $output "$id.$version.nupkg"
@@ -59,7 +59,7 @@ qrscan.exe files with the executable hash above.
 
 Corresponding source: $release/$id-cli-$version-source.tar.gz
 Source archive SHA-256: $sourceSha
-Build commit: a807a04f8dd7b46db7147f2306fa51e2ee81ce3a
+Build commit: 5ea7888781268ca5be238836ed05b2b9926d6161
 See SOURCE.md and build-info.json for the build recipe and dependency sources.
 "@ | Set-Content -LiteralPath (Join-Path $tools 'VERIFICATION.txt') -Encoding utf8
 

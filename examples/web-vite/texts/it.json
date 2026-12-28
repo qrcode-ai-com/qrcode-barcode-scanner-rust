@@ -456,7 +456,7 @@
     },
     "refusedOther": "File rifiutato, {name}: {message} ({code})",
     "fault": "Il lettore si è fermato",
-    "faultHint": "Fonte: {name}. La lettura si è interrotta. Ricarica la pagina prima di riprovare. ({message})",
+    "faultHint": "Fonte: {name}. La lettura si è interrotta. ({message})",
     "comparing": "Lettura in ogni modalità: {name}…",
     "compareNone": "nessuno",
     "compared": "Codici letti e durata di ogni lettura su questo dispositivo. Fonte: {name}.",

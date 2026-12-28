@@ -456,7 +456,7 @@
     },
     "refusedOther": "Fichier refusé, {name} : {message} ({code})",
     "fault": "Le scanner s’est arrêté",
-    "faultHint": "Il s’est arrêté pendant la lecture de {name}. Rechargez la page avant de recommencer. ({message})",
+    "faultHint": "Il s’est arrêté pendant la lecture de {name}. ({message})",
     "comparing": "Lecture de {name} dans chaque mode…",
     "compareNone": "aucun",
     "compared": "Les codes lus dans {name}, et la durée de chaque lecture sur cet appareil.",

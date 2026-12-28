@@ -1,5 +1,5 @@
 ---
-english: 0f002b53536b
+english: 3044cfa6febf
 myst:
   html_meta:
     description: Límites y errores del lector QR y de códigos de barras para Python. Tiempo límite, tamaño de las imágenes, entradas rechazadas, archivos ajenos y lo que no se lee.
@@ -92,7 +92,7 @@ Una lectura `full` se detiene a los 4000 ms, `fast` a los 800 ms y `frame` a los
 ## Dejar margen blanco alrededor de un código de barras
 
 ```{image} images/margin-light.webp
-:alt: El código de barras EAN-13 de una lata, dos veces. Cortado en la primera y la última barra, no se encuentra nada. Con margen blanco en todos los lados, el lector devuelve 2400482700159
+:alt: El código de barras EAN-13 de una lata, dos veces. Sin la primera ni la última barra, no se encuentra nada. Con margen blanco en todos los lados, el lector devuelve 2400482700159
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -100,14 +100,20 @@ Una lectura `full` se detiene a los 4000 ms, `fast` a los 800 ms y `frame` a los
 ```
 
 ```{image} images/margin-dark.webp
-:alt: El código de barras EAN-13 de una lata, dos veces. Cortado en la primera y la última barra, no se encuentra nada. Con margen blanco en todos los lados, el lector devuelve 2400482700159
+:alt: El código de barras EAN-13 de una lata, dos veces. Sin la primera ni la última barra, no se encuentra nada. Con margen blanco en todos los lados, el lector devuelve 2400482700159
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
 :loading: lazy
 ```
 
-Un código de barras EAN o UPC recortado justo en las barras no se lee, sea cual sea su tamaño. Necesita a cada lado un margen blanco de unas 4 veces la barra más fina, y de 7 veces para el UPC-E. Si tus imágenes vienen recortadas, añade tú el margen. Aquí, el recorte sale de la imagen de ejemplo de una lata:
+Un código de barras EAN-13 o UPC-A se lee en una imagen recortada justo en sus barras: el lector añade él mismo el margen blanco que falta. El margen sigue siendo necesario cuando:
+
+- un EAN-8 o un UPC-E está recortado por los dos lados;
+- la imagen contiene también un código de otro tipo, por ejemplo un código QR;
+- el corte entra en las barras.
+
+Deja a cada lado unas 4 veces el ancho de la barra más fina, y 7 veces para el UPC-E. Si tus imágenes vienen recortadas demasiado cerca, añade tú el margen. Aquí, la imagen de ejemplo de una lata se recorta justo en las barras, luego sin la primera ni la última, y luego otra vez así, pero con margen:
 
 ```sh
 curl -fsSL -o drink.jpg \
@@ -118,16 +124,19 @@ curl -fsSL -o drink.jpg \
 from PIL import ImageOps
 
 with Image.open("drink.jpg") as image:
-    cropped = image.convert("RGB").crop((820, 480, 1200, 612))  # cortado en la primera y la última barra
+    can = image.convert("RGB")
 
-framed = ImageOps.expand(cropped, border=cropped.width // 10, fill="white")
-for picture in (cropped, framed):
+whole = can.crop((816, 480, 1204, 612))  # cortado en la primera y la última barra
+short = can.crop((820, 480, 1200, 612))  # sin la primera ni la última barra
+framed = ImageOps.expand(short, border=short.width // 10, fill="white")
+for picture in (whole, short, framed):
     file = io.BytesIO()
     picture.save(file, "PNG")
     print([code["content"]["text"] for code in qr.scan(file.getvalue(), budget_ms=0)["detections"]])
 ```
 
 ```text
+['2400482700159']
 []
 ['2400482700159']
 ```

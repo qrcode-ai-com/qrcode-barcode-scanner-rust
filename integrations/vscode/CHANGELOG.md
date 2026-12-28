@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.11 (28 December 2026)
+
+- Bundles the scanner engine 0.16.0. An EAN-13 or UPC-A barcode now reads in an image cut at its bars, and so
+  does a QR code with a covered corner.
+- More small and blurred QR codes are found, within the time limit of a scan. Set
+  `qrcodeBarcodeScanner.budgetMs` to `0` to scan without a limit.
+
 ## 0.1.10 (26 December 2026)
 
 - Bundles the scanner engine 0.15.0. An image with several QR codes gives more of them, and fewer

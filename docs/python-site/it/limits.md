@@ -1,5 +1,5 @@
 ---
-english: 0f002b53536b
+english: 3044cfa6febf
 myst:
   html_meta:
     description: Limiti ed errori del lettore QR code e di codici a barre per Python. Tempo limite, dimensioni delle immagini, dati rifiutati, file sconosciuti e ciò che non si legge.
@@ -92,7 +92,7 @@ Una lettura `full` si ferma dopo 4000 ms, `fast` dopo 800 ms e `frame` dopo 80 m
 ## Lasciare un margine bianco intorno a un codice a barre
 
 ```{image} images/margin-light.webp
-:alt: Il codice a barre EAN-13 di una lattina, due volte. Tagliato alla prima e all’ultima barra, non si trova nulla. Con un margine bianco su ogni lato, il lettore restituisce 2400482700159
+:alt: Il codice a barre EAN-13 di una lattina, due volte. Senza la prima e l’ultima barra, non si trova nulla. Con un margine bianco su ogni lato, il lettore restituisce 2400482700159
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -100,14 +100,20 @@ Una lettura `full` si ferma dopo 4000 ms, `fast` dopo 800 ms e `frame` dopo 80 m
 ```
 
 ```{image} images/margin-dark.webp
-:alt: Il codice a barre EAN-13 di una lattina, due volte. Tagliato alla prima e all’ultima barra, non si trova nulla. Con un margine bianco su ogni lato, il lettore restituisce 2400482700159
+:alt: Il codice a barre EAN-13 di una lattina, due volte. Senza la prima e l’ultima barra, non si trova nulla. Con un margine bianco su ogni lato, il lettore restituisce 2400482700159
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
 :loading: lazy
 ```
 
-Un codice a barre EAN o UPC tagliato a filo delle barre non si legge, qualunque sia la sua dimensione. Gli serve su ogni lato un margine bianco di circa 4 volte la barra più sottile, e di 7 volte per l’UPC-E. Se le tue immagini arrivano ritagliate, aggiungi tu il margine. Qui il ritaglio viene dall’immagine di esempio di una lattina:
+Un codice a barre EAN-13 o UPC-A si legge in un’immagine tagliata a filo delle barre: il lettore aggiunge da sé il margine bianco che manca. Il margine serve ancora quando:
+
+- un EAN-8 o un UPC-E è tagliato su entrambi i lati;
+- l’immagine contiene anche un codice di un altro tipo, per esempio un QR code;
+- il taglio entra nelle barre.
+
+Lascia su ogni lato circa 4 volte la larghezza della barra più sottile, e 7 volte per l’UPC-E. Se le tue immagini arrivano ritagliate troppo strette, aggiungi tu il margine. Qui l’immagine di esempio di una lattina è tagliata a filo delle barre, poi senza la prima e l’ultima, poi ancora così, ma con un margine:
 
 ```sh
 curl -fsSL -o drink.jpg \
@@ -118,16 +124,19 @@ curl -fsSL -o drink.jpg \
 from PIL import ImageOps
 
 with Image.open("drink.jpg") as image:
-    cropped = image.convert("RGB").crop((820, 480, 1200, 612))  # tagliato alla prima e all’ultima barra
+    can = image.convert("RGB")
 
-framed = ImageOps.expand(cropped, border=cropped.width // 10, fill="white")
-for picture in (cropped, framed):
+whole = can.crop((816, 480, 1204, 612))  # tagliato alla prima e all’ultima barra
+short = can.crop((820, 480, 1200, 612))  # senza la prima e l’ultima barra
+framed = ImageOps.expand(short, border=short.width // 10, fill="white")
+for picture in (whole, short, framed):
     file = io.BytesIO()
     picture.save(file, "PNG")
     print([code["content"]["text"] for code in qr.scan(file.getvalue(), budget_ms=0)["detections"]])
 ```
 
 ```text
+['2400482700159']
 []
 ['2400482700159']
 ```

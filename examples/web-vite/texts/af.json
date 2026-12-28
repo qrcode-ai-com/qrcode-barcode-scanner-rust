@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name} is geweier. {message} ({code})",
     "fault": "Die skandeerder het gestop",
-    "faultHint": "Die skandeerder het tydens die skandering gestop. Beeld: {name}. Laai die bladsy weer voordat jy nog iets skandeer. ({message})",
+    "faultHint": "Die skandeerder het tydens die skandering gestop. Beeld: {name}. ({message})",
     "comparing": "Skandeer tans met elke modus: {name}…",
     "compareNone": "geen",
     "compared": "Die kodes wat gelees is en die tyd van elke skandering op hierdie toestel. Beeld: {name}.",

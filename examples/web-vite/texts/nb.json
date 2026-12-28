@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name} ble avvist: {message} ({code})",
     "fault": "Skanneren stoppet",
-    "faultHint": "Skanneren stoppet midt i skanningen. Bilde: {name}. Last inn siden på nytt før du skanner igjen. ({message})",
+    "faultHint": "Skanneren stoppet midt i skanningen. Bilde: {name}. ({message})",
     "comparing": "Skanner i hver modus: {name}…",
     "compareNone": "ingen",
     "compared": "Kodene som ble lest, og tiden for hver skanning på denne enheten. Bilde: {name}.",

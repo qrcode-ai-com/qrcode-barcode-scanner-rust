@@ -11,9 +11,11 @@ number: version 4 there is 0.1.7, version 5 is 0.1.8, and 0.1.9 is prepared as v
   said the same sentence a second time.
 ### Changed
 
-- The scanner engine is 0.15.0, after 0.14.1. A design image with several QR codes gives more of them, and
-  fewer barcodes that are not there are listed. A crafted picture can no longer hold a scan or exhaust the
-  memory ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
+- The scanner engine is 0.16.0, after 0.14.1. A design image with several QR codes gives more of them, and
+  fewer barcodes that are not there are listed. An EAN-13 or UPC-A barcode reads in an image cut at its bars, and
+  so does a QR code with a covered corner. More small and blurred QR codes are found. A crafted picture can
+  no longer hold a scan or exhaust the memory
+  ([the two advisories](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/security/advisories)).
 
 ## 0.1.9 · 22 December 2026
 

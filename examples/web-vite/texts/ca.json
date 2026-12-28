@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name}: no s'ha acceptat el fitxer. {message} ({code})",
     "fault": "L'escàner s'ha aturat",
-    "faultHint": "L'escàner s'ha aturat mentre escanejava. Font: {name}. Torna a carregar la pàgina abans d'escanejar una altra vegada. ({message})",
+    "faultHint": "L'escàner s'ha aturat mentre escanejava. Font: {name}. ({message})",
     "comparing": "S'està escanejant en tots els modes: {name}…",
     "compareNone": "cap",
     "compared": "Els codis llegits i el temps de cada escaneig en aquest dispositiu. Font: {name}.",

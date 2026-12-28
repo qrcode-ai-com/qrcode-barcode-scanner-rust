@@ -4,7 +4,7 @@ Tags: qr code, barcode, scanner, reader, scan
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.8
+Stable tag: 0.1.9
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -76,7 +76,7 @@ The image is read by code served from your own site and is forgotten when the pa
 
 The plugin and its engine are open source. The [source of the plugin and its build script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/wordpress) are public. The editor script in `build/` is compiled from `src/`, which is in the plugin.
 
-The file `qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.15.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.15.0) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.15.0/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
+The file `qrcode-barcode-scanner_bg.wasm` is compiled from the [engine source at version 0.16.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.16.0) by [this script](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.16.0/scripts/build-wasm.sh), and copied unchanged from the npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm`.
 
 The plugin's own code is under the MIT License. The engine is under MIT AND Apache-2.0 AND ISC. `LICENSE-NOTES.txt` lists each part.
 
@@ -106,7 +106,7 @@ Take the photo closer and in good light, with the whole code and its white margi
 
 = Does it slow down my pages? =
 
-The page loads a small script and a stylesheet. The engine, about 2.5 MB before compression, is downloaded only when a visitor reaches for the scanner. It works in the background, so the page stays responsive.
+The page loads a small script and a stylesheet. The engine, about 2.7 MB before compression, is downloaded only when a visitor reaches for the scanner. It works in the background, so the page stays responsive.
 
 = Does it work with a Content Security Policy? =
 
@@ -123,6 +123,10 @@ Nothing. It creates no option, no table and no file.
 3. The code of a cafe's menu card, read on a phone.
 
 == Changelog ==
+
+= 0.1.9 =
+* The scanner engine is now 0.16.0. An EAN-13 or UPC-A barcode now reads in a picture cut at its bars, and so does a QR code with a covered corner.
+* More small and blurred QR codes are found.
 
 = 0.1.8 =
 * The keyboard enters the full report in every browser, Safari included, and a screen reader says its title.
@@ -144,6 +148,9 @@ Nothing. It creates no option, no table and no file.
 * First public release: the scanner block and the `[qrcode_barcode_scanner]` shortcode, with the scanner engine 0.14.0.
 
 == Upgrade Notice ==
+
+= 0.1.9 =
+The scanner engine is now 0.16.0 and reads barcodes cut at their bars, and more small and blurred QR codes.
 
 = 0.1.8 =
 The keyboard and screen readers now reach the full report in every browser.

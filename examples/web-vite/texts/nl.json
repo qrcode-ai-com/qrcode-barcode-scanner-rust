@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name} is geweigerd: {message} ({code})",
     "fault": "De scanner is gestopt",
-    "faultHint": "De scanner stopte tijdens het scannen. Bron: {name}. Laad de pagina opnieuw voordat je weer scant. ({message})",
+    "faultHint": "De scanner stopte tijdens het scannen. Bron: {name}. ({message})",
     "comparing": "Scannen in elke modus: {name}…",
     "compareNone": "geen",
     "compared": "Gelezen codes en de duur van elke scan op dit apparaat. Bron: {name}.",

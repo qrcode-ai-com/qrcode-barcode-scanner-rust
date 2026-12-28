@@ -51,8 +51,8 @@ const shots = resolve(option('--shots', join(HERE, 'build', 'screenshots')));
 const headed = process.argv.includes('--headed');
 
 const EXPECTED = [['code128', 'STOCK-4827'], ['qr_code', 'https://qrc-ai.com/76xMa']];
-const ENGINE = { package: '@qrcode-ai-com/qrcode-barcode-scanner-wasm', version: '0.15.0',
-  wasm_sha256: '6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d' };
+const ENGINE = { package: '@qrcode-ai-com/qrcode-barcode-scanner-wasm', version: '0.16.0',
+  wasm_sha256: 'f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7' };
 const APP_ORIGIN = 'https://app.example.com';
 const PAGE_URL = `${APP_ORIGIN}/canva/index.html`;
 const APP_URL = `${APP_ORIGIN}/canva/app.js`;

@@ -1,5 +1,5 @@
 ---
-english: 0f002b53536b
+english: 3044cfa6febf
 myst:
   html_meta:
     description: Python用QRコード・バーコードスキャナーの制限とエラー。制限時間、画像の大きさ、正しくない入力、知らない人から届いたファイルの扱い、読み取れないものをまとめました。
@@ -92,7 +92,7 @@ image 1500x1000 exceeds limit 1000 [QRS-002]
 ## バーコードのまわりに白い余白を残す
 
 ```{image} images/margin-light.webp
-:alt: 缶に付いたEAN-13のバーコードの2枚の画像。両端のバーで切り取ると何も見つからず、四方に白い余白を付けると2400482700159が返る
+:alt: 缶に付いたEAN-13のバーコードの2枚の画像。最初と最後のバーがないと何も見つからず、四方に白い余白を付けると2400482700159が返る
 :class: scan only-light-scan
 :width: 1280
 :height: 720
@@ -100,14 +100,20 @@ image 1500x1000 exceeds limit 1000 [QRS-002]
 ```
 
 ```{image} images/margin-dark.webp
-:alt: 缶に付いたEAN-13のバーコードの2枚の画像。両端のバーで切り取ると何も見つからず、四方に白い余白を付けると2400482700159が返る
+:alt: 缶に付いたEAN-13のバーコードの2枚の画像。最初と最後のバーがないと何も見つからず、四方に白い余白を付けると2400482700159が返る
 :class: scan only-dark-scan
 :width: 1280
 :height: 720
 :loading: lazy
 ```
 
-バーのすぐ近くで切り取ったEANやUPCのバーコードは、どんな大きさでも読み取れません。左右に、いちばん細いバーのおよそ4本分の白い余白が必要です。UPC-Eでは7本分です。画像が切り取られているときは、自分で余白を足してください。次の例では、缶のサンプル画像から切り取ります。
+EAN-13とUPC-Aのバーコードは、両端のバーで切り取った画像でも読み取れます。足りない白い余白は、リーダーが自分で補います。次のときは、いまも余白が必要です。
+
+- EAN-8やUPC-Eの両端が切り取られている
+- 画像に、QRコードなど別の種類のコードも入っている
+- 切り取りがバーの中まで入っている
+
+左右に、いちばん細いバーのおよそ4本分、UPC-Eでは7本分の余白を残してください。画像が切り取られすぎているときは、自分で余白を足してください。次の例では、缶のサンプル画像を両端のバーで切り取り、次に最初と最後のバーを除いて切り取り、最後に同じ画像に余白を付けます。
 
 ```sh
 curl -fsSL -o drink.jpg \
@@ -118,16 +124,19 @@ curl -fsSL -o drink.jpg \
 from PIL import ImageOps
 
 with Image.open("drink.jpg") as image:
-    cropped = image.convert("RGB").crop((820, 480, 1200, 612))  # 最初と最後のバーで切り取る
+    can = image.convert("RGB")
 
-framed = ImageOps.expand(cropped, border=cropped.width // 10, fill="white")
-for picture in (cropped, framed):
+whole = can.crop((816, 480, 1204, 612))  # 最初と最後のバーで切り取る
+short = can.crop((820, 480, 1200, 612))  # 最初と最後のバーを除いて切り取る
+framed = ImageOps.expand(short, border=short.width // 10, fill="white")
+for picture in (whole, short, framed):
     file = io.BytesIO()
     picture.save(file, "PNG")
     print([code["content"]["text"] for code in qr.scan(file.getvalue(), budget_ms=0)["detections"]])
 ```
 
 ```text
+['2400482700159']
 []
 ['2400482700159']
 ```

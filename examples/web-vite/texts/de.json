@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name} wurde abgelehnt: {message} ({code})",
     "fault": "Der Scanner ist stehen geblieben",
-    "faultHint": "{name}: Der Scan wurde abgebrochen. Lade die Seite neu, bevor du es noch einmal versuchst. ({message})",
+    "faultHint": "{name}: Der Scan wurde abgebrochen. ({message})",
     "comparing": "{name} wird in jedem Modus gescannt…",
     "compareNone": "keine",
     "compared": "{name}: die gelesenen Codes und die Dauer jedes Scans auf diesem Gerät.",

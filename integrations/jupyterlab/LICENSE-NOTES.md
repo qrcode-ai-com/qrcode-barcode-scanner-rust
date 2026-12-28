@@ -16,23 +16,26 @@ texts.
 ## The bundled scanner engine: MIT AND Apache-2.0 AND ISC
 
 The labextension's `static/*.wasm` file and the JavaScript glue bundled with it are the published
-npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.15.0`, unchanged. The module's SHA-256 is
-`6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d`; the build refuses any other.
+npm package `@qrcode-ai-com/qrcode-barcode-scanner-wasm@0.16.0`, unchanged. The module's SHA-256 is
+`f210687f005d8240f82f1064db82ab375effd4f8b6d0a587ea07c0dae42b0df7`; the build refuses any other.
 That package is distributed under `MIT AND Apache-2.0 AND ISC`: MIT for the engine's project-authored
 source, Apache-2.0 for the GS1 Barcode Syntax Dictionary it holds and the tables and checks
 generated or rewritten from it, and for three isolated parts of its reader, which derive from rxing
 and keep their original Apache-2.0 copyright and license notices. Its search for QR Code grids
 derives from rqrr and quirc, whose MIT and ISC notices are in the same `THIRD-PARTY.md`. Its source is the
-[`v0.15.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.15.0) of the
-scanner repository, revision `a807a04f8dd7b46db7147f2306fa51e2ee81ce3a`.
+[`v0.16.0` tag](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.16.0) of the
+scanner repository, revision `5ea7888781268ca5be238836ed05b2b9926d6161`.
 
 The build copies the package's own license files, unchanged, into `licenses/`:
-`ENGINE-0.15.0-LICENSE` (MIT), `ENGINE-0.15.0-LICENSE-APACHE-2.0`, `ENGINE-0.15.0-NOTICE` (the GS1
-notice) and `ENGINE-0.15.0-THIRD-PARTY.md`, with `ENGINE.json`, the record of the bundled module. The wheel carries them in its
+`ENGINE-0.16.0-LICENSE` (MIT), `ENGINE-0.16.0-LICENSE-APACHE-2.0`, `ENGINE-0.16.0-NOTICE` (the GS1
+notice) and `ENGINE-0.16.0-THIRD-PARTY.md`, with `ENGINE.json`, the record of the bundled module. The wheel carries them in its
 `.dist-info/licenses/` folder, and the installed labextension carries them, with this file and
 [LICENSE](LICENSE), in its own `licenses/` folder.
 
-Whoever distributes the wheel keeps those notices with it. Version 0.1.6 of the extension bundled
+Whoever distributes the wheel keeps those notices with it. Versions 0.1.7 and 0.1.8 of the extension bundled
+engine 0.15.0, module SHA-256
+`6f25b0df95f64f842737af38de55e2db6057e6bada4d9eea2695c200cb30d33d`, from the `v0.15.0` tag, revision
+`a807a04f8dd7b46db7147f2306fa51e2ee81ce3a`, under `MIT AND Apache-2.0`. Version 0.1.6 of the extension bundled
 engine 0.14.2, module SHA-256
 `a800100abfe4fc52dae1a23d2a5c461001ef5491ca187bedbd13ea02fd46937a`, from the `v0.14.2` tag, revision
 `d835ee1999b4aa9395fb40041c5c0133eb40403d`, under `MIT AND Apache-2.0`. Versions 0.1.4 and 0.1.5 of the extension bundled

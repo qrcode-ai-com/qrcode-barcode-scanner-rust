@@ -458,7 +458,7 @@
     },
     "refusedOther": "{name}: fișierul a fost refuzat. {message} ({code})",
     "fault": "Scanerul s-a oprit",
-    "faultHint": "Scanerul s-a oprit în timpul scanării. Sursă: {name}. Reîncarcă pagina înainte de o nouă scanare. ({message})",
+    "faultHint": "Scanerul s-a oprit în timpul scanării. Sursă: {name}. ({message})",
     "comparing": "Se scanează în fiecare mod: {name}…",
     "compareNone": "niciunul",
     "compared": "Codurile citite și timpul fiecărei scanări pe acest dispozitiv. Sursă: {name}.",

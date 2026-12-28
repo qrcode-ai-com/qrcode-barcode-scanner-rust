@@ -454,7 +454,7 @@
     },
     "refusedOther": "{name} bị từ chối: {message} ({code})",
     "fault": "Trình quét đã dừng",
-    "faultHint": "Trình quét dừng khi đang quét {name}. Hãy tải lại trang trước khi quét tiếp. ({message})",
+    "faultHint": "Trình quét dừng khi đang quét {name}. ({message})",
     "comparing": "Đang quét {name} ở từng chế độ…",
     "compareNone": "không có",
     "compared": "Các mã đọc được trong {name} và thời gian của mỗi lượt quét trên thiết bị này.",

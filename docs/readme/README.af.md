@@ -108,7 +108,7 @@ Die agt [voorbeeldprente](../assets/scenes/README.md) en die presiese teks van e
 
 ## Installering
 
-Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.15.0. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
+Al die pakkette gebruik dieselfde enjin en die verslag lyk oral dieselfde. Die gepubliseerde weergawe is 0.16.0. Die pakketbladsye en die uitbreidingswinkels is meestal in Engels.
 
 ### Opdragreël
 
@@ -223,7 +223,7 @@ docker run --rm --network none --mount type=bind,src="$PWD",dst=/input,readonly 
 | Platform | Installering |
 |---|---|
 | Flutter<br>[pub.dev](https://pub.dev/packages/qr_barcode_scanner) | `flutter pub add qr_barcode_scanner` |
-| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.15.0")` |
+| Android, in Kotlin<br>[JitPack](https://jitpack.io/#qrcode-ai-com/qrcode-barcode-scanner) | `implementation("com.github.qrcode-ai-com:qrcode-barcode-scanner:0.16.0")` |
 | iOS en macOS, in Swift<br>[Swift Package Index](https://swiftpackageindex.com/qrcode-ai-com/qrcode-barcode-scanner-swift) | `.package(url: "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-swift.git", from: "0.15.0")` |
 | C# en .NET<br>[NuGet](https://www.nuget.org/packages/QRCodeAI.QRCodeBarcodeScanner) | `dotnet add package QRCodeAI.QRCodeBarcodeScanner` |
 | Go<br>[pkg.go.dev](https://pkg.go.dev/github.com/qrcode-ai-com/qrcode-barcode-scanner-go) | `go get github.com/qrcode-ai-com/qrcode-barcode-scanner-go@latest` |

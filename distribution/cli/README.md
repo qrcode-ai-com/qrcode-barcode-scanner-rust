@@ -68,7 +68,7 @@ version (see [Updates](#updates)). On Linux or macOS, write the version to insta
 target, from the table above, in the first two lines:
 
 ```sh
-V=0.15.0
+V=0.16.0
 T=x86_64-unknown-linux-gnu
 A="qrcode-barcode-scanner-cli-$V-$T.tar.gz"
 S="qrcode-barcode-scanner-cli-$V-SHA256SUMS"
@@ -97,7 +97,7 @@ receives no line, for example after a mistyped target.
 On Windows, in PowerShell:
 
 ```powershell
-$V = '0.15.0'
+$V = '0.16.0'
 $A = "qrcode-barcode-scanner-cli-$V-x86_64-pc-windows-msvc.zip"
 $S = "qrcode-barcode-scanner-cli-$V-SHA256SUMS"
 $U = "https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/releases/download/v$V"

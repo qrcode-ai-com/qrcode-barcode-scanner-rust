@@ -1,5 +1,5 @@
 ---
-english: df073cf1817c
+english: e3160594f6a0
 myst:
   html_meta:
     description: Controllare se un QR code si legge bene, con Python. Un voto da 0 a 100 per sfocatura, contrasto, prospettiva, rotazione, dimensione e luce, prima e dopo.
@@ -92,10 +92,10 @@ print([hint["hint"] for hint in report["hints"]])
 ```
 
 ```text
-['increase_contrast', 'raise_error_correction']
+['increase_contrast']
 ```
 
-Il primo consiglio chiede un inchiostro più scuro o una carta più chiara, il secondo un livello di correzione degli errori più alto. Anche una stampa più grande dà margine. Dopo una modifica, leggi la nuova immagine e confronta i due voti. Il voto serve soprattutto quando il codice non è fatto solo di quadrati neri. Un logo copre una parte del codice, e un’immagine dietro abbassa il contrasto: valuta ogni versione prima di stamparla. Puoi rifare il codice nel [generatore di QR code](https://qrcode-ai.com/it-IT/crea-qr-code), poi provare una copia stampata con l’[app lettore QR code](https://qrcode-ai.com/it-IT/lettore-qr-code/app).
+Questo consiglio chiede un inchiostro più scuro o una carta più chiara. Anche una stampa più grande dà margine. Un codice debole può non avere consigli: il lettore non ha trovato allora una causa nell’immagine, e spesso il codice è piccolo in un’immagine grande. Dopo una modifica, leggi la nuova immagine e confronta i due voti. Il voto serve soprattutto quando il codice non è fatto solo di quadrati neri. Un logo copre una parte del codice, e un’immagine dietro abbassa il contrasto: valuta ogni versione prima di stamparla. Puoi rifare il codice nel [generatore di QR code](https://qrcode-ai.com/it-IT/crea-qr-code), poi provare una copia stampata con l’[app lettore QR code](https://qrcode-ai.com/it-IT/lettore-qr-code/app).
 
 ## Confermarlo sulla carta
 

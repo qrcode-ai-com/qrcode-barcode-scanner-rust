@@ -1,5 +1,5 @@
 ---
-english: f061881165e0
+english: 743723921518
 myst:
   html_meta:
     description: Scanner un code-barres EAN-13, UPC-A, Code 128, GS1-128 ou ITF-14 dans une image avec Python. Gardez les zéros du début et obtenez le GTIN, le lot et le numéro de série.
@@ -185,7 +185,7 @@ Un médicament ou une petite pièce porte souvent les mêmes champs dans un code
 
 ## Quand un code-barres n’est pas trouvé
 
-- Laissez du blanc de chaque côté du code-barres. Un code-barres coupé trop court échoue souvent.
+- Gardez toutes les barres dans l’image, avec du blanc de chaque côté. Un code-barres auquel il manque une barre échoue souvent.
 - Remplissez la photo avec le code-barres. Les barres fines ont besoin de pixels : approchez-vous au lieu de zoomer.
 - Scannez la photo d’origine, pas son aperçu réduit.
 

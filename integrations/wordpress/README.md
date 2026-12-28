@@ -157,13 +157,13 @@ The step by step guides cover [QR codes in WordPress](https://qrcode-ai.com/en-U
 - Stock and shipping: Code 128, Code 39, Code 93, Codabar, ITF, GS1 DataBar, GS1 DataBar Limited, GS1 DataBar Expanded, Telepen
 - Matrix and stacked: Data Matrix, Aztec, PDF417, MaxiCode
 
-The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.15.0. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
+The engine is `@qrcode-ai-com/qrcode-barcode-scanner-wasm` 0.16.0. Its known limits are in [supported formats](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust#supported-formats).
 
 ## Privacy and speed
 
 The image is read by code served from your own site and is forgotten when the page closes. The plugin makes no request to another server, sets no cookie, stores nothing in your database and collects no data.
 
-The engine, about 2.5 MB before compression, is downloaded only when a visitor reaches for the scanner. It runs in a worker, so a long scan does not freeze the page.
+The engine, about 2.7 MB before compression, is downloaded only when a visitor reaches for the scanner. It runs in a worker, so a long scan does not freeze the page.
 
 If your site sets a Content Security Policy, allow `'wasm-unsafe-eval'` in `script-src`. Without it, the scanner says that WebAssembly is not allowed on this site.
 
@@ -178,7 +178,7 @@ npm ci --ignore-scripts
 npm run build
 ```
 
-This writes `build/qr-code-ai-qr-barcode-scanner-0.1.8.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
+This writes `build/qr-code-ai-qr-barcode-scanner-0.1.9.zip`. The same source gives the same bytes: the SHA-256 is in [SHA256SUMS](SHA256SUMS).
 
 To run the tests, on a new WordPress site that starts on your computer:
 

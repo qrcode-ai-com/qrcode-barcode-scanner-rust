@@ -456,7 +456,7 @@
     },
     "refusedOther": "{name}: tiedostoa ei hyväksytty. {message} ({code})",
     "fault": "Lukija pysähtyi",
-    "faultHint": "Lukija pysähtyi kesken lukemisen. Kuva: {name}. Lataa sivu uudelleen ennen seuraavaa kuvaa. ({message})",
+    "faultHint": "Lukija pysähtyi kesken lukemisen. Kuva: {name}. ({message})",
     "comparing": "Luetaan jokaisessa tilassa: {name}…",
     "compareNone": "ei yhtään",
     "compared": "Luetut koodit ja kunkin lukukerran kesto tällä laitteella. Kuva: {name}.",

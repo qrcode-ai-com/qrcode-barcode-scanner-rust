@@ -51,8 +51,8 @@ The five pictures are 2560 by 1440 and in this order. Each code in them is one t
 
    ```sh
    snapcraft login
-   snapcraft upload --release=stable qrscan-snap/qrscan-snap-amd64/qrcode-barcode-scanner_0.15.0_amd64.snap
-   snapcraft upload --release=stable qrscan-snap/qrscan-snap-arm64/qrcode-barcode-scanner_0.15.0_arm64.snap
+   snapcraft upload --release=stable qrscan-snap/qrscan-snap-amd64/qrcode-barcode-scanner_0.16.0_amd64.snap
+   snapcraft upload --release=stable qrscan-snap/qrscan-snap-arm64/qrcode-barcode-scanner_0.16.0_arm64.snap
    snapcraft logout
    ```
 

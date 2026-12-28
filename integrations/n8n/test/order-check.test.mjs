@@ -138,7 +138,7 @@ test('a photo counts only when its scan is complete, whatever the version of the
 	const trace = (part) => change({ trace: { ...report.trace, ...part } });
 	const full = (part) => trace({ saturation: { ...report.trace.saturation, ...part } });
 	assert.deepEqual(judge(report), { state: 'read', retake: [], stopped: [], countByHand: [], codes });
-	assert.equal(judge(change({ versions: { ...report.versions, scanner: '0.15.0' } })).state, 'read', 'a later engine with the same report');
+	assert.equal(judge(change({ versions: { ...report.versions, scanner: '0.16.0' } })).state, 'read', 'a later engine with the same report');
 	const twins = await scanCore.scanImage(label('qr-twins-code128.png'), { profile: 'full', budgetMs: 0 });
 	assert.deepEqual(judge(twins).codes.map(({ code, copies }) => [code, copies]), [['https://qrc-ai.com/occurrences', 2], ['STOCK-4827', 1]], 'two printed copies are two labels');
 	const unsure = judge(full({ occurrences: true }));

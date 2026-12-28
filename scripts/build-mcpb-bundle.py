@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the MCP Bundle (.mcpb) of the published MCP server 0.4.3, the same bytes on every host.
+"""Build the MCP Bundle (.mcpb) of the published MCP server 0.4.4, the same bytes on every host.
 
   build-mcpb-bundle.py build --out DIR [--revision REV] [--cache DIR]
   build-mcpb-bundle.py verify FILE [--revision REV] [--cache DIR]
@@ -8,8 +8,8 @@
 
 An MCP Bundle is a ZIP archive with a manifest.json at its root, which MCPB hosts such as Claude
 Desktop install in one step (https://github.com/modelcontextprotocol/mcpb). This one runs the
-published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.4.3 with its dependencies, the
-scanner engine 0.15.0 and its six native platform packages included: it installs nothing and
+published npm package @qrcode-ai-com/qrcode-barcode-scanner-mcp 0.4.4 with its dependencies, the
+scanner engine 0.16.0 and its six native platform packages included: it installs nothing and
 needs no network. Nothing is compiled.
 
 `build` reads distribution/mcpb at REV (HEAD by default) from git, never from the working tree:
@@ -17,7 +17,7 @@ manifest.json, package.json, package-lock.json and server/launch.mjs. Every npm 
 lock is downloaded from its `resolved` address and must match its `integrity` (SHA-512): npm ci
 would install only the host's native package, the bundle carries all six. Each archive is
 extracted unchanged under node_modules/; a link, a device or a path leaving the package is
-refused. Two notice files of the engine's rxing-derived source come from tag v0.15.0, pinned by
+refused. Two notice files of the engine's rxing-derived source come from tag v0.16.0, pinned by
 SHA-256. The bundle adds icon.png (the QR Code AI logo of the VS Code extension), LICENSE.md,
 SOURCE.md and licenses/LICENSE-MIT (this repository's license at REV, for the bundle's own files).
 
@@ -57,17 +57,17 @@ PACKAGE = "distribution/mcpb"
 SCHEMA = "qrscan-mcpb-build/1"
 NAME = "qrcode-barcode-scanner"
 DISPLAY_NAME = "QR Code & Barcode Scanner"
-VERSION = "0.4.3"
+VERSION = "0.4.4"
 TAG_PREFIX = "refs/tags/mcpb-v"
 BUNDLE = f"{NAME}-{VERSION}.mcpb"
 SUMS = f"{NAME}-mcpb-{VERSION}-SHA256SUMS"
 REGISTRY = "https://registry.npmjs.org/"
 ADAPTER = "@qrcode-ai-com/qrcode-barcode-scanner-mcp"
-ADAPTER_INTEGRITY = "sha512-EkQ/6/zOYz74xUSmHV9X/xIEoDEKhEgKGpqd9RhXuNkg046tadPktkF7B3moJ46Z7jmtUXLYMwf91zaDG02v6g=="
-ADAPTER_COMMIT = "e355a548c3c69d17f31fe8c0b27b6a8fa84c6d39"  # tag agents-v0.4.3
+ADAPTER_INTEGRITY = "sha512-9mkACXrfzWS8ssBkWBFma3uO4yyCQWgojO5FNfCAHd3ae4Lh/rr5R8q5otcLbEkTgoCaoQrVv4eOU6yfdAI1WA=="
+ADAPTER_COMMIT = "fd965d1b4132f93dd6e626c38fdb2d40fef4856a"  # tag agents-v0.4.4
 ENGINE = "@qrcode-ai-com/qrcode-barcode-scanner"
-ENGINE_VERSION = "0.15.0"
-ENGINE_COMMIT = "a807a04f8dd7b46db7147f2306fa51e2ee81ce3a"  # tag v0.15.0
+ENGINE_VERSION = "0.16.0"
+ENGINE_COMMIT = "5ea7888781268ca5be238836ed05b2b9926d6161"  # tag v0.16.0
 NATIVES = ("darwin-arm64", "darwin-x64", "linux-arm64-gnu", "linux-x64-gnu", "linux-x64-musl", "win32-x64-msvc")
 APACHE, MIT, ISC = "Apache-2.0", "MIT", "ISC"
 # The engine from 0.13.0 holds the GS1 Barcode Syntax Dictionary (Apache-2.0): each of its packages carries
@@ -92,11 +92,11 @@ SERVER_CONFIG = {
 }
 TOOLS = ("scan_image", "scan_file")
 PLATFORMS = ["darwin", "win32", "linux"]
-# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.15.0.
+# The engine's notices for the reader parts derived from rxing (Apache-2.0), at tag v0.16.0.
 RAW = f"https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/{ENGINE_COMMIT}/"
 NOTICES = (
     (f"licenses/engine-{ENGINE_VERSION}/THIRD-PARTY.md", RAW + "crates/qrcode-ai-scanner/THIRD-PARTY.md",
-     "sha256-800a43d7ad5ee1dda60375078c719198069477e4f276b4b389f3418d614b4050"),
+     "sha256-b2b01e5a0304b255525441adf61fdc25539c64363864e614314581868fdaf999"),
     (f"licenses/engine-{ENGINE_VERSION}/LICENSE-APACHE-2.0", RAW + "crates/qrcode-ai-scanner/LICENSE-APACHE-2.0",
      "sha256-865b180617725f20be71aa305e82efaa8e56b3c6936d68089bc63cf91cb23087"),
 )

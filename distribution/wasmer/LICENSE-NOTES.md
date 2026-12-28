@@ -2,8 +2,8 @@
 
 The Wasmer package `qrcode-ai-com/qrcode-barcode-scanner` holds one WebAssembly module,
 `qrscan.wasm`: the `qrscan` command of the QR Code & Barcode Scanner, compiled for the
-`wasm32-wasip1` target from the source of engine tag `v0.15.0`, commit
-`a807a04f8dd7b46db7147f2306fa51e2ee81ce3a` of
+`wasm32-wasip1` target from the source of engine tag `v0.16.0`, commit
+`5ea7888781268ca5be238836ed05b2b9926d6161` of
 <https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust>.
 
 ## The module
@@ -13,19 +13,19 @@ the package: the MIT License for the project-authored source, the Apache License
 GS1 Barcode Syntax Dictionary the engine holds, the tables and checks generated or rewritten
 from it, and three parts of its reader that derive from rxing, a Rust port of ZXing, and the ISC
 License for the parts of its QR code search that derive from quirc. The package
-carries the same license and notice texts as the qrscan 0.15.0 release archives, byte for byte:
+carries the same license and notice texts as the qrscan 0.16.0 release archives, byte for byte:
 
 - `LICENSE`, at the root of the package: the MIT text. It is the package's license file.
 - `notices/LICENSE-APACHE-2.0`: the Apache-2.0 text.
 - `notices/NOTICE`: the GS1 notice, which names the GS1 material and how it was modified.
 - `notices/THIRD-PARTY.md`: the notices of the reader code derived from rxing, and the MIT and ISC
   notices of rqrr and quirc, from which the search for the grids of QR codes derives.
-- `notices/LICENSING.md`: the licensing guide of the 0.15.0 source, which explains how the two
+- `notices/LICENSING.md`: the licensing guide of the 0.16.0 source, which explains how the two
   licenses apply. Its link to `LICENSE` points to the file at the root of the package.
 
 The corresponding source is the tag above:
 
-<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.15.0>
+<https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/v0.16.0>
 
 `notices/SOURCE.json` records that revision, the target, the Rust release that compiled the
 module and the sha256 of every file of the package. The build command is in the README of

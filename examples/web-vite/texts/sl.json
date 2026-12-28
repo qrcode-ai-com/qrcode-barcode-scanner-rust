@@ -460,7 +460,7 @@
     },
     "refusedOther": "{name}: datoteka ni bila sprejeta. {message} ({code})",
     "fault": "Bralnik se je ustavil",
-    "faultHint": "Bralnik se je med skeniranjem ustavil. Vir: {name}. Pred naslednjim skeniranjem znova naložite stran. ({message})",
+    "faultHint": "Bralnik se je med skeniranjem ustavil. Vir: {name}. ({message})",
     "comparing": "Skeniranje v vseh načinih: {name}…",
     "compareNone": "nobena",
     "compared": "Prebrane kode in čas vsakega skeniranja na tej napravi. Vir: {name}.",

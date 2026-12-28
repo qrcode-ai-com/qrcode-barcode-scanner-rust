@@ -458,7 +458,7 @@
     },
     "refusedOther": "{name}: failas nepriimtas. {message} ({code})",
     "fault": "Skaitytuvas sustojo",
-    "faultHint": "Skaitytuvas sustojo nuskaitymo metu. Šaltinis: {name}. Prieš kitą nuskaitymą įkelkite puslapį iš naujo. ({message})",
+    "faultHint": "Skaitytuvas sustojo nuskaitymo metu. Šaltinis: {name}. ({message})",
     "comparing": "Nuskaitoma kiekvienu režimu: {name}…",
     "compareNone": "nėra",
     "compared": "Nuskaityti kodai ir kiekvieno nuskaitymo laikas šiame įrenginyje. Šaltinis: {name}.",

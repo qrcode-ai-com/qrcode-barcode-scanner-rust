@@ -184,7 +184,7 @@ You can prepare a label like this one with the [GS1-128 generator](https://qrcod
 
 ## When a barcode is not found
 
-- Leave white space at both ends of the bars. A cropped barcode often fails.
+- Keep every bar in the picture, with white space at both ends. A barcode that lacks one of its bars often fails.
 - Fill the photo with the barcode. Thin bars need pixels: move closer instead of using digital zoom.
 - Scan the original photo, not a small preview of it.
 

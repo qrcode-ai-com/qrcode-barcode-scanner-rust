@@ -83,9 +83,9 @@ To build the source package yourself on Ubuntu 24.04, from a checkout of this re
 ```sh
 sudo apt install build-essential cargo-1.97 rustc-1.97 debhelper devscripts
 PATH="/usr/lib/rust-1.97/bin:$PATH" sh distribution/ppa/prepare-source.sh noble "$PWD/ppa"
-cd ppa/qrcode-barcode-scanner-0.15.0
+cd ppa/qrcode-barcode-scanner-0.16.0
 dpkg-buildpackage --build=binary --unsigned-changes
-sudo apt install ../qrcode-barcode-scanner_0.15.0-*.deb
+sudo apt install ../qrcode-barcode-scanner_0.16.0-*.deb
 ```
 
 [prepare-source.sh](prepare-source.sh) downloads the release source archive, checks its SHA-256 and adds the crates of its `Cargo.lock` as a second source archive, because Launchpad builds without network. [debian/rules](debian/rules) compiles only the `qrcode-barcode-scanner-cli` crate, runs its tests, and scans the mixed label in the `fast`, `frame` and `full` profiles: a build that misses one of the two codes fails. The [build workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/workflows/integration-packaging-build.yml) builds the package for amd64 with the network cut, installs it and scans the label.
@@ -120,7 +120,7 @@ To make your own test label, create a code with the [QR code generator](https://
 
 ## License
 
-qrscan 0.15.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
+qrscan 0.16.0 is licensed `MIT AND Apache-2.0 AND ISC`: MIT for the project's own code, Apache-2.0 for the GS1 tables and the rxing reader code it retains, ISC for its QR code search, derived from quirc. The package installs the license texts, the GS1 `NOTICE` and the third-party notices with the command.
 
 Maintained by **Thibaut Mélen & Nicolas Cella** for [QR Code AI](https://qrcode-ai.com/en-US), a product of **SuperNovae Studio**.
 

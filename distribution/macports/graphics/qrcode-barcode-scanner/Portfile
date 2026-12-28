@@ -4,7 +4,7 @@ PortSystem          1.0
 PortGroup           cargo 1.0
 
 name                qrcode-barcode-scanner
-version             0.15.0
+version             0.16.0
 revision            0
 categories          graphics
 installs_libs       no
@@ -27,8 +27,8 @@ distname            qrcode-barcode-scanner-cli-${version}-source
 conflicts           qrscan
 
 checksums-append    ${distname}${extract.suffix} \
-                    sha256  ce877c009b615fb3c29c62d3e69746af91277f1bfb684edf3ee710b3df3e1655 \
-                    size    23067230
+                    sha256  e9251ae8be4fbcacdd549ff8d310a232788b8907e5f5cf7a201b47c86cad209d \
+                    size    23737492
 
 # The archive holds the whole workspace and its Cargo.lock; only the qrscan crate is built.
 # Keep the workspace release profile (overflow checks in the rxing reader) and never set
@@ -155,9 +155,6 @@ cargo.crates \
     futures-sink                              0.3.34  1944426bf7d03f1d14f708785e4b33efd750b36d48a157b836b3efc15ede8e1d \
     futures-task                              0.3.32  037711b3d59c33004d3856fbdc83b99d4ff37a24768fa1be9ce3538a1cde4393 \
     futures-util                              0.3.32  389ca41296e6190b48053de0321d02a77f32f8a5d2461dd38762c0593805c6d6 \
-    g2gen                                      1.2.2  c5a7e0eb46f83a20260b850117d204366674e85d3a908d90865c78df9a6b1dfc \
-    g2p                                        1.2.2  539e2644c030d3bf4cd208cb842d2ce2f80e82e6e8472390bcef83ceba0d80ad \
-    g2poly                                     1.2.2  312d2295c7302019c395cfb90dacd00a82a2eabd700429bba9c7a3f38dbbe11b \
     generic-array                             0.14.7  85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a \
     getrandom                                  0.3.4  899def5c37c4fd7b2664648c28120ecec138e4d395b459e5ca34f9cce2dd77fd \
     getrandom                                  0.4.3  300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099 \
@@ -194,7 +191,6 @@ cargo.crates \
     litemap                                    0.8.2  92daf443525c4cce67b150400bc2316076100ce0b3686209eb8cf3c31612e6f0 \
     lock_api                                  0.4.14  224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965 \
     log                                       0.4.33  0ceec5bc11778974d1bcb055b18002eba7f4b3518b6a0081b3af5f21666da9ad \
-    lru                                       0.18.5  ef9ac18847474e638e3702b76c65d4eb93428471a74778ef0f1be711717f89b5 \
     memchr                                     2.8.2  88904434abc2901f197fe8cc55f0445e7ded921dba5911dad2e2b39b48e663c4 \
     micromap                                   0.3.0  c2a86d3146ed3995b5913c414f6664344b9617457320782e64f0bb44afd49d74 \
     miette                                     7.6.0  5f98efec8807c63c752b5bd61f862c165c115b0a35685bdcfd9238c7aeb592b7 \
@@ -258,7 +254,6 @@ cargo.crates \
     regex                                     1.13.1  f020237b6c8eed93db2e2cb53c00c60a8e1bc73da7d073199a1180401450218d \
     regex-automata                            0.4.18  ad8553b9b26413251cbf30e620595c7a41b3887f03da04579c0e6b0d6a06b4b2 \
     regex-syntax                              0.8.11  d6f6ff9a378485b298a5286656da665ba74413d36db0979633275d2e708145d4 \
-    rqrr                                      0.11.0  8d084c50c5cfa397a081850da329566c8667b0b6c4e81da16abff1fef27de93b \
     rustc-hash                                 2.1.3  6b1e7f9a428571be2dc5bc0505c13fb6bf936822b894ec87abf8a08a4e51742d \
     rustix                                     1.1.6  e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa \
     rustversion                               1.0.22  b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d \

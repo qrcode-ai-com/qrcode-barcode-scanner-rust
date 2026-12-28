@@ -458,7 +458,7 @@
     },
     "refusedOther": "{name}: datoteka nije prihvaćena. {message} ({code})",
     "fault": "Skener je stao",
-    "faultHint": "Skener je stao tokom skeniranja. Izvor: {name}. Pre sledećeg skeniranja ponovo učitajte stranicu. ({message})",
+    "faultHint": "Skener je stao tokom skeniranja. Izvor: {name}. ({message})",
     "comparing": "Skeniranje u svim režimima: {name}…",
     "compareNone": "nijedan",
     "compared": "Pročitani kodovi i vreme svakog skeniranja na ovom uređaju. Izvor: {name}.",

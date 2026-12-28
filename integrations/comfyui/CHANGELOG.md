@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.10
+
+- Engine 0.16.0. Each hint now names what the picture shows: `reduce_art_texture` comes when a logo, an image or a pattern covers too much of the code, `increase_contrast` when the two tones are close, `enlarge_modules` when the squares are small. The way the score is counted does not change.
+- The `full` profile also reads a QR code with a covered corner, and more small or blurred ones.
+- The score stays at 60 or under when the light margin around the code is missing: that margin is now measured on more codes.
+- `versions.pipeline` in the report is now 7, and `engines` says `qr_grid` where it said `rqrr`.
+
 ## 0.1.9
 
 - Engine 0.15.0. The `frame` profile now reads 157 of our 172 artistic test pictures, against 44 before. An image with several QR codes gives more of them with `fast` and `full`.
