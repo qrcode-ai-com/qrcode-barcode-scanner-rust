@@ -241,14 +241,14 @@ class Demo(unittest.TestCase):
     def test_a_translation_opens_the_demo_of_the_front_page(self):
         def page(addresses, tag):
             return f"{nine(addresses)}\n[Binder]({self.BINDER.format(tag)})"
-        front = page(EN, "demos-v0.16.0")
-        self.assertEqual(problems("docs/python-site/fr/index.md", page(FR, "demos-v0.16.0"), **{"README.md": front}), [])
-        self.assertEqual(problems("docs/python-site/fr/index.md", page(FR, "demos-v0.15.0"), **{"README.md": front}),
-                         ["demo: a link opens demos-v0.15.0, and README.md opens demos-v0.16.0"])
+        front = page(EN, "demos-v2.1.0")
+        self.assertEqual(problems("docs/python-site/fr/index.md", page(FR, "demos-v2.1.0"), **{"README.md": front}), [])
+        self.assertEqual(problems("docs/python-site/fr/index.md", page(FR, "demos-v2.0.0"), **{"README.md": front}),
+                         ["demo: a link opens demos-v2.0.0, and README.md opens demos-v2.1.0"])
         # what a page shows as code opens nothing, and a tree without that link has nothing to compare
-        shown = f"{nine(FR)}\n\n`{self.BINDER.format('demos-v0.15.0')}`"
+        shown = f"{nine(FR)}\n\n`{self.BINDER.format('demos-v2.0.0')}`"
         self.assertEqual(problems("docs/python-site/fr/index.md", shown, **{"README.md": front}), [])
-        self.assertEqual(problems("docs/python-site/fr/index.md", page(FR, "demos-v0.15.0"), **{"README.md": nine(EN)}), [])
+        self.assertEqual(problems("docs/python-site/fr/index.md", page(FR, "demos-v2.0.0"), **{"README.md": nine(EN)}), [])
 
 
 class Table(unittest.TestCase):

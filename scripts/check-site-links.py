@@ -18,7 +18,7 @@ Four rules, on the files git tracks:
             QR codes and one for barcodes. SHORTER names each page that holds fewer, with the
             links it leaves out and why. A translation into a language that the site does not have
             is not asked for them.
-  demo      A hosted demo opens at a tag, demos-v0.16.0. A page opens the one that README.md opens:
+  demo      A hosted demo opens at a tag, demos-vX.Y.Z. A page opens the one that README.md opens:
             a translation left on the tag before shows a scanner that its text no longer describes.
 
 Every Markdown, MDX, HTML, notebook and NuGet page is a public page, unless NOT_A_PAGE says what it
