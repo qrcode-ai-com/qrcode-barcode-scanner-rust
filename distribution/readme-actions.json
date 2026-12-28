@@ -223,6 +223,9 @@
     "docs/assets/canva/README.md": {
       "ask": "How do I use these sample images to check a QR code and a barcode in a Canva design?"
     },
+    "docs/assets/n8n/README.md": {
+      "ask": "How do I test the packed order check in n8n with the picture of the parcel, and what should each code give?"
+    },
     "docs/assets/scenes/README.md": {
       "ask": "Which of these sample pictures should I scan first, and what text should each code give?"
     },
