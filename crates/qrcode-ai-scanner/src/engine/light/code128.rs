@@ -282,7 +282,7 @@ pub(crate) fn says_other_characters(
 
 /// The values of the symbol of `text` in set B, from its start to its stop,
 /// and its modules.
-#[cfg(test)]
+#[cfg(all(test, feature = "engine-rxing"))]
 pub(crate) fn symbol(text: &str) -> (Vec<u8>, Vec<bool>) {
     let mut values = vec![START_A + 1];
     values.extend(text.bytes().map(|c| c - b' '));

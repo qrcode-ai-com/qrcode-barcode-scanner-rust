@@ -32,7 +32,8 @@
 mod code128;
 
 pub(crate) use code128::says_other_characters;
-#[cfg(test)]
+// for the tests of `scan_line`, which need the general decoder
+#[cfg(all(test, feature = "engine-rxing"))]
 pub(crate) use code128::symbol as code128_symbol;
 
 use crate::report::Symbology;
