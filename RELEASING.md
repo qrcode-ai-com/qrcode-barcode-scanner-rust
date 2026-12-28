@@ -2352,7 +2352,24 @@ Linux CLI archives of an engine release without recompilation, under its own
    `image-advisories` job and `destination-acceptance.yml` at the new image, and add the
    tag to the repository in the Artifact Hub control panel.
 
-### OCI 0.15.0 — the current image
+### OCI 0.16.0 — the current image
+
+The [0.16.0 recipe](distribution/docker/v0.16.0/README.md) repackages the public
+`v0.16.0` Linux CLI archives, `MIT AND Apache-2.0 AND ISC`, on the base index of 21 December 2026.
+It is made as the image before it is. The build on `main` at `2ff9fd21` found no known
+vulnerability: run `52208504174`, AMD64 artifact `18015471351`, ARM64 artifact `18014982075`. The
+[record](distribution/docker/v0.16.0/release-0.16.0.json) names them.
+
+Published on 28 December 2026: the `oci-v0.16.0`
+[tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/52214732281)
+pushed index `sha256:f6e9155492fbd6f49270aeaa822ab763c56ab4469b2b00e5ffa45c744847619a`
+(AMD64 manifest `sha256:a5c3b9a0c8f7fb0b081db24c33277755438e2c188f39eee6c9b5f6b718f68411`, ARM64 manifest
+`sha256:7e060647755c77970d1b9ff06f3a89c1dcee6b98a0179eba0251b6a389fbe226`) under the tag `0.16.0`.
+The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/52216460824) passed on both
+native architectures. `published.json` records the index, and the weekly `image-advisories` job
+scans this image through this recipe folder.
+
+### OCI 0.15.0 — the previous image, retained
 
 The [0.15.0 recipe](distribution/docker/v0.15.0/README.md) repackages the public
 `v0.15.0` Linux CLI archives, `MIT AND Apache-2.0 AND ISC`, on the base index of 21 December 2026.
@@ -2368,8 +2385,7 @@ pushed index `sha256:96c00eb8fa9b5f36741eee3870be6297183867af056d995db42738f802d
 (AMD64 manifest `sha256:90637bf834769460e907d6803da5b28755595c70d2d17aa85b087a83251ce3cb`, ARM64 manifest
 `sha256:98468b6fc459f48f408c6d91947af583fc989bd976a08aa7508a74cda6893b5b`) under the tag `0.15.0`.
 The **public-pull** [dispatch](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/51976160835) passed on both
-native architectures. `published.json` records the index, and the weekly `image-advisories` job
-scans this image through this recipe folder.
+native architectures.
 
 ### OCI 0.14.2 — the previous image, retained
 

@@ -10,7 +10,7 @@ Read the QR codes and barcodes in an image file, on your own machine. The contai
 curl --fail --location --output label.jpg https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/parcel.jpg
 docker run --rm --network none --read-only --cap-drop ALL \
   --mount type=bind,src="$PWD",dst=/input,readonly \
-  quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0 /input/label.jpg --plain
+  quay.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0 /input/label.jpg --plain
 ```
 
 The picture shows a parcel whose label holds a QR code and a Code 128 barcode. The command prints one line for each, its format and its text:
@@ -46,9 +46,9 @@ A file that is not a PNG, JPEG, WebP or GIF image ends with 2 and `The image for
 
 It reads QR Code, Micro QR, rMQR, Data Matrix, Aztec, PDF417, MaxiCode, EAN-13, EAN-8, UPC-A, UPC-E, Code 128, Code 39, Code 93, Codabar, ITF, Telepen and the GS1 DataBar family, from PNG, JPEG, WebP and GIF files. The [QR code scanner Docker guide](https://qrcode-ai.com/en-US/qr-code-scanner/docker) and the [barcode scanner Docker guide](https://qrcode-ai.com/en-US/barcode-scanner/docker) explain each step.
 
-The image runs on Linux AMD64 and ARM64. It is the same image as `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.15.0`, with the same digest:
+The image runs on Linux AMD64 and ARM64. It is the same image as `ghcr.io/qrcode-ai-com/qrcode-barcode-scanner:0.16.0`, with the same digest:
 
-`sha256:96c00eb8fa9b5f36741eee3870be6297183867af056d995db42738f802dfc45c`
+`sha256:f6e9155492fbd6f49270aeaa822ab763c56ab4469b2b00e5ffa45c744847619a`
 
 ## Scan or make a code without Docker
 

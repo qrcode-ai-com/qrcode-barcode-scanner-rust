@@ -36,8 +36,39 @@ to a finding is a new image. See [Scan again later](#scan-again-later).
 
 ## Run the public image
 
-The image is not published yet. The newest one that is public, with its digest and the command that
-runs it, is in the [0.15.0 recipe](../v0.15.0/README.md#run-the-public-image).
+The [GHCR image 0.16.0](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/pkgs/container/qrcode-barcode-scanner)
+supports Linux AMD64 and ARM64, under `MIT AND Apache-2.0 AND ISC`. The digest below
+names the verified multi-platform index. The first command downloads a
+sample picture of a market table with five codes on it.
+
+```sh
+curl -fsSL -o market.jpg \
+  https://raw.githubusercontent.com/qrcode-ai-com/qrcode-barcode-scanner-rust/main/docs/assets/scenes/market.jpg
+image=ghcr.io/qrcode-ai-com/qrcode-barcode-scanner@sha256:f6e9155492fbd6f49270aeaa822ab763c56ab4469b2b00e5ffa45c744847619a
+docker pull "$image"
+docker run --rm --network none --read-only --cap-drop ALL \
+  --mount type=bind,src="$PWD",dst=/input,readonly "$image" /input/market.jpg --plain
+```
+
+```text
+qr_code	https://qrcode-ai.com
+data_matrix	CRATE-07
+aztec	PAID 14.50
+ean13	2400612002405
+code128	48120612
+```
+
+`--plain` prints one line for each code. Without it, the command prints the full
+JSON report, with the place of each code in the picture. Folders, exit codes, your
+own Dockerfile and the common errors are in the [Docker page](../README.md).
+
+The index names the AMD64 manifest `sha256:a5c3b9a0c8f7fb0b081db24c33277755438e2c188f39eee6c9b5f6b718f68411`
+and the ARM64 manifest `sha256:7e060647755c77970d1b9ff06f3a89c1dcee6b98a0179eba0251b6a389fbe226`.
+The [tag run](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/52214732281) pushed `0.16.0-amd64`, `0.16.0-arm64` and then
+the index `0.16.0`, so the newest package version is the version tag.
+[Anonymous public pulls](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/actions/runs/52216460824) and exact scans passed on both
+native architectures. The earlier images and their tags stay published; see the
+[0.15.0 recipe](../v0.15.0/README.md#run-the-public-image).
 
 ### Read a file of the image
 
