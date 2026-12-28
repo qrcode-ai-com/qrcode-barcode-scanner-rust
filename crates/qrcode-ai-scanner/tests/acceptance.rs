@@ -828,13 +828,13 @@ fn a_databar_expanded_read_out_of_noise_is_not_published() {
     );
 }
 
-/// The payload of the heart-body renders: on the column between two of its
-/// columns of hearts, the dark and light runs are no wider than four
-/// modules of a UPC-E, and rxing reads the eight digits `07361120` out of
-/// them, at the 512 px pyramid and at three quarters of it alike: two
-/// independent scales. The digits read on that one column and on no line
-/// beside it.
-const HEART_URL: &str = "https://example.com/177";
+/// The payload of the heart-body renders: in one line across its hearts, the
+/// dark and light runs are no wider than four modules of a UPC-E, and rxing
+/// reads eight digits out of them at the 512 px pyramid. They read on that one
+/// line and on no line beside it. Few payloads give such digits: a decoder
+/// that asks more of a UPC-E may need another one here, that the two tests
+/// below still count.
+const HEART_URL: &str = "https://example.com/504";
 
 fn found(report: &ScanReport) -> Vec<u32> {
     report
@@ -1181,9 +1181,9 @@ fn judged(
 #[test]
 fn an_ean_read_on_one_line_of_a_qr_code_does_not_hide_it() {
     // ring finders with a grey centre keep both QR readers silent until the
-    // enhance stage. rxing reads an EAN-8 out of one line of the hearts of
-    // the first payload, an EAN-13 out of the second's, at the pyramid and
-    // at three quarters of it: the digits used to settle the walk there,
+    // enhance stage. Up to 0.10.2 the decoder read an EAN-8 out of one line of
+    // the hearts of the first payload, an EAN-13 out of the second's, at the
+    // pyramid and at three quarters of it: the digits settled the walk there,
     // and the report held them and no QR Code. Held to a second line they
     // settle nothing, and the QR Code is published as a scan asked for it
     // alone publishes it: same stages, same score
@@ -1214,8 +1214,8 @@ fn an_ean_read_on_one_line_of_a_qr_code_does_not_hide_it() {
 #[test]
 fn an_ean_read_on_one_line_of_a_qr_code_is_not_published_beside_it() {
     // square finders with a grey centre: qr_grid reads the QR Code at the
-    // pyramid and rxing does not, and rxing reads the same digits out of
-    // the hearts. The report used to hold both
+    // pyramid and rxing does not, and up to 0.10.2 the decoder read the same
+    // digits out of the hearts. The report used to hold both
     for payload in ["https://example.com/165", "https://example.com/355"] {
         let bytes = png(&heart_qr(payload, Outline::Square));
         let report = scan(&bytes, ScanProfile::Full.config());

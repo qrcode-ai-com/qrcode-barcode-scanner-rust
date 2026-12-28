@@ -288,6 +288,67 @@ fn a_small_data_matrix_survives_beside_a_pyramid_qr_in_every_profile() {
     }
 }
 
+/// A symbol drawn at 3 px a module, on a bottle that stands upright: the
+/// symbol goes around `span` degrees of it, and its middle is turned `turn`
+/// degrees aside. Seen from far away, 6 px for a module that faces us.
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_sign_loss,
+    reason = "places inside the picture"
+)]
+fn on_a_bottle(flat: &image::GrayImage, span: f64, turn: f64) -> image::GrayImage {
+    const SCALE: f64 = 2.0;
+    const PARTS: u32 = 4;
+    let (width, height) = (f64::from(flat.width()), f64::from(flat.height()));
+    let radius = width / span.to_radians();
+    let turn = turn.to_radians();
+    let edge = |x: f64| radius * (turn + (x - width / 2.0) / radius).sin();
+    let (left, right) = (edge(0.0), edge(width));
+    let size = |length: f64| (length * SCALE).ceil() as u32;
+    image::GrayImage::from_fn(size(right - left), size(height), |px, py| {
+        // each pixel is the mean of what it covers
+        let place = |pixel: u32, part: u32| {
+            (f64::from(pixel) + (f64::from(part) + 0.5) / f64::from(PARTS)) / SCALE
+        };
+        let mut light = 0;
+        for (part_y, part_x) in (0..PARTS).flat_map(|y| (0..PARTS).map(move |x| (y, x))) {
+            let around = ((left + place(px, part_x)) / radius).asin() - turn;
+            let x = around.mul_add(radius, width / 2.0).clamp(0.0, width - 1.0);
+            let y = place(py, part_y).min(height - 1.0);
+            light += u32::from(flat.get_pixel(x as u32, y as u32).0[0]);
+        }
+        image::Luma([u8::try_from(light / (PARTS * PARTS)).unwrap()])
+    })
+}
+
+#[test]
+fn a_data_matrix_turned_aside_on_a_bottle_is_read_in_every_profile() {
+    // its left and right sides stay straight, and its modules go from wide to
+    // narrow: a straight grid laid on its four corners reads the wrong ones
+    for (span, turn) in [(35.0, 40.0), (35.0, -40.0), (45.0, 30.0), (60.0, -30.0)] {
+        let image = on_a_bottle(&small_data_matrix(), span, turn);
+        for profile in [ScanProfile::Fast, ScanProfile::Full, ScanProfile::Frame] {
+            let report = scanner(&profile)
+                .scan(ImageInput::luma8(
+                    image.as_raw(),
+                    image.width(),
+                    image.height(),
+                ))
+                .unwrap();
+            let found: Vec<_> = report
+                .detections
+                .iter()
+                .map(|d| (d.symbology, d.content.text.as_str()))
+                .collect();
+            assert_eq!(
+                found,
+                [(Symbology::DataMatrix, "DM-4827")],
+                "{span} degrees around, {turn} aside, {profile:?}"
+            );
+        }
+    }
+}
+
 #[test]
 fn standalone_small_data_matrix_has_no_qr_structure_in_every_profile() {
     let matrix = small_data_matrix();
