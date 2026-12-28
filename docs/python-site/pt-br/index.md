@@ -67,7 +67,7 @@ code128 STOCK-4827
 
 A mesma chamada lê os códigos de uma imagem: aqui, cinco formatos em uma mesa de feira, entre maracujás e quiabos. É uma das cinco [imagens de teste em português](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/docs/assets/scenes/pt-br) que você pode baixar e ler.
 
-Para testar sem instalar nada, abra o [notebook em português no Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.pt-BR.ipynb) ou [no Binder](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.15.0?urlpath=doc/tree/examples/notebooks/scan-images.pt-BR.ipynb): ele lê estas imagens e depois a sua.
+Para testar sem instalar nada, abra o [notebook em português no Google Colab](https://colab.research.google.com/github/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/examples/notebooks/scan-images.pt-BR.ipynb) ou [no Binder](https://mybinder.org/v2/gh/qrcode-ai-com/qrcode-barcode-scanner-rust/demos-v0.16.0?urlpath=doc/tree/examples/notebooks/scan-images.pt-BR.ipynb): ele lê estas imagens e depois a sua.
 
 Uma imagem sem código não é um erro: `report["detections"]` é uma lista vazia. Se mesmo assim você vê um código na imagem, consulte [por que um QR Code ou código de barras não é lido](https://qrcode-ai-com.github.io/pt-br/celular-nao-le-qr-code/).
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check that the public texts of the scanner link the QR Code AI website well.
 
-Three rules, on the files git tracks:
+Four rules, on the files git tracks:
 
   language  A link leads to a page in the language of the text. An English text links /en-US/, a
             French one /fr-FR/, and so on. A page that exists in English only may be linked from any
@@ -18,6 +18,8 @@ Three rules, on the files git tracks:
             QR codes and one for barcodes. SHORTER names each page that holds fewer, with the
             links it leaves out and why. A translation into a language that the site does not have
             is not asked for them.
+  demo      A hosted demo opens at a tag, demos-v0.16.0. A page opens the one that README.md opens:
+            a translation left on the tag before shows a scanner that its text no longer describes.
 
 Every Markdown, MDX, HTML, notebook and NuGet page is a public page, unless NOT_A_PAGE says what it
 is: a new page is therefore checked from its first commit.
@@ -208,6 +210,7 @@ SHOW_SAMPLES = (
 # The key of a table with one entry for each region: "fr-FR".
 REGION = re.compile(r"[a-z]{2,3}-[A-Z]{2}")
 LINK = re.compile(r"(?<![\w.@/-])(https?://)?qrcode-ai\.com(?![\w.@-]*\w)([/?#:][^\s\"'<>)\]\\|`,*。、，；：！？）」]*)?")
+DEMO = re.compile(r"https://[^\s\"'<>)]*?/(demos-v\d+(?:\.\d+)+)")
 FENCE = re.compile(r"^[ \t>]*(`{3,}|~{3,})[ \t]*([\w-]*).*?^[ \t>]*\1[ \t]*$", re.M | re.S)
 PASTED = {"", "text", "markdown", "md", "html"}
 INLINE = re.compile(r"(`+)(?!`).+?(?<!`)\1(?!`)", re.S)
@@ -403,6 +406,7 @@ def check(site, files, read, frozen=()):
     declared = html_languages(files, read)
     set_aside = [pattern for patterns in NOT_A_PAGE.values() for pattern in patterns]
     images = [path for path in files if IMAGE_PAGE.fullmatch(path)]
+    front = DEMO.search(read("README.md")) if "README.md" in files else None
     newest = max(images, key=lambda path: [int(part) for part in IMAGE_PAGE.fullmatch(path)[1].split(".")], default=None)
     for path in files:
         kept = path == newest
@@ -437,6 +441,9 @@ def check(site, files, read, frozen=()):
                 elif language not in (spoken or languages) and english not in site.english_only:
                     problems.append((path, f"language{where}: {link} is in {language}, the text is for "
                                            f"{' or '.join(sorted(spoken or languages))}"))
+            if page and front:
+                problems += [(path, f"demo{where}: a link opens {tag}, and README.md opens {front[1]}")
+                             for tag in sorted(set(DEMO.findall(body)) - {front[1]})]
             if not page or label and not site.speaks(label):
                 continue
             around = set().union(*(keys for pattern, keys in AROUND.items() if matches(path, [pattern])))
