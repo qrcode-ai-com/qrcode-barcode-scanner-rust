@@ -429,6 +429,14 @@
 # where a read explains its row. Now 75 equivalent · 19 timeout-structural ·
 # 2 debt.
 
+# Extended (2026-12-28) on the tree of the commit that carries this paragraph.
+# The pixel transforms work on whole rows, so the seven entries of transform.rs
+# named code that is gone, and left with it. The readers of an image turned once
+# moved the entries of databar_expanded.rs, multi_reader.rs, rxing_engine.rs and
+# engine/mod.rs with their lines; two of them name decode_view now, the same
+# code under its new function. Three are new: two for `floor`, one for the
+# loop of `extrema`. Now 73 equivalent · 19 timeout-structural · 2 debt.
+
 # ── equivalent ──────────────────────────────────────────────────────────────
 
 [[mutant]]
@@ -516,9 +524,9 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 207
+line = 239
 column = 25
-mutation = "replace + with - in <impl Reader for RSSExpandedReader>::decode_with_hints"
+mutation = "replace + with - in RSSExpandedReader::decode_view"
 category = "equivalent"
 reason = """\
   the only orientation a result carries here is the 180 that rxing 0.9.3's OneDReader writes for a \
@@ -526,7 +534,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 473
+line = 498
 column = 23
 mutation = "replace || with && in RSSExpandedReader::storeRow"
 category = "equivalent"
@@ -537,7 +545,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 811
+line = 836
 column = 62
 mutation = "replace + with * in RSSExpandedReader::parseFoundFinderPattern"
 category = "equivalent"
@@ -548,7 +556,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 883
+line = 908
 column = 22
 mutation = "replace < with <= in RSSExpandedReader::decodeDataCharacter"
 category = "equivalent"
@@ -559,7 +567,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 888
+line = 913
 column = 29
 mutation = "replace > with >= in RSSExpandedReader::decodeDataCharacter"
 category = "equivalent"
@@ -569,7 +577,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 1007
+line = 1032
 column = 31
 mutation = "replace < with <= in RSSExpandedReader::adjustOddEvenCounts"
 category = "equivalent"
@@ -640,7 +648,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 607
+line = 613
 column = 9
 mutation = "replace <impl Reader for FormatReader<'_>>::reset with ()"
 category = "equivalent"
@@ -651,9 +659,9 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 668
+line = 711
 column = 66
-mutation = "replace > with >= in decode_multiple"
+mutation = "replace > with >= in decode_view"
 category = "equivalent"
 reason = """\
   `j != i && supersedes(other, own, j > i, ..)` short-circuits: supersedes only runs for j != i, \
@@ -661,7 +669,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 750
+line = 793
 column = 16
 mutation = "replace > with >= in inside"
 category = "equivalent"
@@ -720,7 +728,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 841
+line = 843
 column = 67
 mutation = "replace / with % in code128_fnc1"
 category = "equivalent"
@@ -735,7 +743,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 842
+line = 844
 column = 67
 mutation = "replace % with / in code128_fnc1"
 category = "equivalent"
@@ -747,7 +755,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 855
+line = 857
 column = 26
 mutation = "replace - with + in code128_fnc1"
 category = "equivalent"
@@ -760,7 +768,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 855
+line = 857
 column = 26
 mutation = "replace - with / in code128_fnc1"
 category = "equivalent"
@@ -772,7 +780,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 863
+line = 865
 column = 40
 mutation = "replace | with & in code128_fnc1"
 category = "equivalent"
@@ -784,7 +792,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 863
+line = 865
 column = 40
 mutation = "replace | with ^ in code128_fnc1"
 category = "equivalent"
@@ -794,7 +802,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1315
+line = 1317
 column = 14
 mutation = "replace match guard measured.is_empty() with false in footprint"
 category = "equivalent"
@@ -805,7 +813,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 1430
+line = 1432
 column = 14
 mutation = "replace match guard n >= 4 with true in location"
 category = "equivalent"
@@ -1154,66 +1162,6 @@ reason = """\
   87:30"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 401
-column = 87
-mutation = "replace + with * in downscale_to"
-category = "equivalent"
-reason = """\
-  downscale `.max(u64::from(y0) + 1)`: h >= new_h in every downscale, so the guard never binds \
-  (upscale-only defense) — .cargo/mutants.toml transform.rs 383:87"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 404
-column = 96
-mutation = "replace + with * in downscale_to"
-category = "equivalent"
-reason = """\
-  downscale `.max(u64::from(x0) + 1)`: w >= new_w in every downscale, so the guard never binds — \
-  .cargo/mutants.toml transform.rs 386:96"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 513
-column = 45
-mutation = "replace - with + in windowed_extremum_strided"
-category = "equivalent"
-reason = """\
-  `.min(n - 1)` on prev_hi only clamps when the catch-up loop is empty either way (prev_hi >= hi \
-  there) — .cargo/mutants.toml transform.rs 495:45"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 513
-column = 45
-mutation = "replace - with / in windowed_extremum_strided"
-category = "equivalent"
-reason = """\
-  `.min(n - 1)` on prev_hi only clamps when the catch-up loop is empty either way (prev_hi >= hi \
-  there) — .cargo/mutants.toml transform.rs 495:45"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 514
-column = 31
-mutation = "replace + with * in windowed_extremum_strided"
-category = "equivalent"
-reason = """\
-  `prev_hi * 1` re-pushes the back index; `dominates` is non-strict, so the equal-value copy \
-  pops its original and the deque stays bit-identical — .cargo/mutants.toml transform.rs 496:31"""
-
-[[mutant]]
-file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 533
-column = 24
-mutation = "replace | with ^ in morph_filter"
-category = "equivalent"
-reason = """\
-  for m = k.max(3), (m | 1) / 2 == (m ^ 1) / 2 for every m (odd and even) — .cargo/mutants.toml \
-  transform.rs 515:24"""
-
-[[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/light.rs"
 line = 628
 column = 37
@@ -1236,7 +1184,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/rxing_engine.rs"
-line = 259
+line = 260
 column = 9
 mutation = "delete field TryHarder from struct rxing::DecodeHints expression in rows_say"
 category = "equivalent"
@@ -1288,7 +1236,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 463
+line = 488
 column = 25
 mutation = "replace < with <= in RSSExpandedReader::storeRow"
 category = "timeout-structural"
@@ -1298,7 +1246,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 470
+line = 495
 column = 27
 mutation = "replace += with *= in RSSExpandedReader::storeRow"
 category = "timeout-structural"
@@ -1308,7 +1256,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 736
+line = 761
 column = 23
 mutation = "replace += with *= in RSSExpandedReader::findNextPair"
 category = "timeout-structural"
@@ -1318,7 +1266,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/databar_expanded.rs"
-line = 799
+line = 824
 column = 35
 mutation = "replace -= with /= in RSSExpandedReader::parseFoundFinderPattern"
 category = "timeout-structural"
@@ -1423,16 +1371,6 @@ reason = """\
   `while x > 0` never exits — TIMEOUT in run 37262272113"""
 
 [[mutant]]
-file = "crates/qrcode-ai-scanner/src/transform.rs"
-line = 526
-column = 18
-mutation = "replace += with *= in windowed_extremum_strided"
-category = "timeout-structural"
-reason = """\
-  `head *= 1` never advances the deque head, so the left-edge expiry loop spins as soon as the \
-  window slides — TIMEOUT in run 37262272113"""
-
-[[mutant]]
 file = "crates/qrcode-ai-gs1/src/lint/simple.rs"
 line = 124
 column = 30
@@ -1458,7 +1396,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/engine/multi_reader.rs"
-line = 776
+line = 819
 column = 28
 mutation = "replace + with * in scan_line"
 category = "debt"
@@ -1492,3 +1430,33 @@ category = "equivalent"
 reason = """\
   each lattice given to `grey` is symmetric around its point, and a sum of whole greys is the same in \
   any order"""
+
+# `floor` (sampler.rs) gives what `f32::floor` gives, and calls it from 2^23 on.
+# The bound only chooses which of the two ways computes the same number.
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/matrix/sampler.rs"
+line = 155
+column = 16
+mutation = "replace < with <= in floor"
+category = "equivalent"
+reason = """\
+  2^23 and -2^23 are whole numbers that an i32 holds, so both ways give them back unchanged"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/matrix/sampler.rs"
+line = 155
+column = 16
+mutation = "replace < with == in floor"
+category = "equivalent"
+reason = """\
+  every other number goes to `f32::floor`, which gives the same one; only the time differs"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/transform.rs"
+line = 517
+column = 18
+mutation = "replace *= with /= in extrema"
+category = "timeout-structural"
+reason = """\
+  the span goes from 1 to 0 and stays there, so `2 * span <= window` holds without end"""
