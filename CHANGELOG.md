@@ -128,14 +128,16 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     a scan can also end later than before, because an attempt that has begun
     can go on past the budget (spec/02);
   - there is no option to set and no new field.
-- **The decoder is `qrcode-ai-rxing` 0.10.5.** Besides the bent Data Matrix and
+- **The decoder is `qrcode-ai-rxing` 0.10.6.** Besides the bent Data Matrix and
   the small Micro QR, it asks more of an EAN or UPC number: the guards in the
   middle and at the end must start where the digit before them ends, and be as
   wide as its modules say. It used to take the next ones on the row, so a row that
   left a turned barcode by a corner could join two halves of two barcodes. In
   return it reads a last guard that blur has closed into one bar, or that a speck
   has cut, by its place: it still ends three modules after the last digit, with
-  light after it. For a caller:
+  light after it. A guard is closed by blur only where the spaces beside it are
+  thinner than they should be, and five modules of light come after it: a wide bar
+  of a sharp ITF-14, a little turned, is not the end of an EAN-13. For a caller:
   - on drawn pages of two labels a little turned, `fast` and `full` read many
     more right numbers than they lose, and `fast` gives fewer wrong texts;
   - a number is lost when its bars are at the limit of blur, or because the

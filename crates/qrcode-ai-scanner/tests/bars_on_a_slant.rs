@@ -531,6 +531,40 @@ fn a_part_of_the_bars_is_not_read_for_another_symbol() {
     }
 }
 
+/// A row that leaves an ITF a little turned by its side crosses twelve digits of
+/// an EAN-13 that nobody drew, then one wide bar where the last guard would be.
+/// Blur closes a guard into one bar, but these bars are sharp.
+#[test]
+fn a_wide_bar_of_an_itf_is_no_end_of_an_ean_13() {
+    for (digits, thin, wide, slant) in [
+        ("19501150599300", 4, 11, 0.4),
+        ("29501134193378", 4, 11, 1.2),
+        ("29502180659344", 5, 14, 5.2),
+        ("39503139753325", 5, 14, 8.0),
+    ] {
+        let bars: Vec<bool> = itf(digits)
+            .bytes()
+            .zip([true, false].into_iter().cycle())
+            .flat_map(|(width, dark)| {
+                std::iter::repeat_n(dark, if width == b'1' { thin } else { wide })
+            })
+            .collect();
+        let half = bars.len() as f64 / 2.0;
+        for degrees in [-slant, slant] {
+            let mut picture = Picture::light(bars.len() + 160, 420);
+            let middle = (half + 80.0, 210.0);
+            picture.draw(middle, 1.0, degrees, |u, v| {
+                let at = (u + half).floor();
+                v.abs() <= 110.0 && at >= 0.0 && bars.get(at as usize) == Some(&true)
+            });
+            for profile in [ScanProfile::Fast, ScanProfile::Full] {
+                let read = picture.read(profile);
+                assert_eq!(read, [(Symbology::Itf, digits.to_owned())], "{degrees}");
+            }
+        }
+    }
+}
+
 /// The bars and spaces of the ITF that holds `digits`.
 fn itf(digits: &str) -> String {
     const WIDTHS: [&str; 10] = [
