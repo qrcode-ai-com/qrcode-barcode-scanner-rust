@@ -655,7 +655,7 @@ export interface Saturation {
   reads: boolean;
   /** Contents past the 16 published detections were left out. */
   detections: boolean;
-  /** Some detection's occurrences are incomplete: copies past a capacity, or copies kept together unproven. */
+  /** Some detection's occurrences are incomplete: copies past a capacity, copies kept together unproven, or a QR Code that shows beside those read and is not one of them. */
   occurrences: boolean;
 }
 /** Which scanner and which contracts wrote a report. Store it beside a report you keep. */

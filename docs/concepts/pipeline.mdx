@@ -92,7 +92,7 @@ small that a count of pixels bounds it, and a scan whose budget has run out
 still reads it. Barcodes are never looked for in it, because a number that
 only so small a copy gives is too often wrong.
 
-Four looks come last of all, in the time that the budget has left, so nothing
+Five looks come last of all, in the time that the budget has left, so nothing
 else waits for them:
 
 - **Uneven light** (`full` and `fast`). Where a corner pattern shows and no QR
@@ -106,6 +106,12 @@ else waits for them:
   measures the light itself. The parts that every QR code of one size has in
   common say what the blur did to it, and that gives the other modules their
   color back.
+- **A label of another color** (`full` and `fast`). Beside white paper, the
+  margin of a green, a red or a gray label comes out as dark as the code on it,
+  and a copy there was lost in silence. This look finds the corner patterns by
+  the light of their own label, draws each code in black on white, and reads
+  them all at once. `frame` does not read them. In every profile,
+  `trace.saturation.occurrences` says that a QR code shows and was not read.
 - **Small codes in a large picture** (`full`). A picture of more than 2,048
   pixels a side is made smaller before it is read, and a small code in it can
   lose its modules there. This look goes back to the pixels of the picture,

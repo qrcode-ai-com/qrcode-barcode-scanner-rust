@@ -616,7 +616,8 @@ A read keeps its 128 earliest distinct footprints and a detection groups
 its 256 earliest; it publishes the 16 earliest copies. A detection no
 reader located has exactly one `unavailable` occurrence. Whatever a
 capacity leaves out sets `trace.saturation.occurrences`: what is missing
-is unknown, not absent.
+is unknown, not absent. So does a QR Code that shows beside those read and is not
+one of them (07-pipeline.md property 14): it can be a copy.
 
 **Refusals.** Only reads that are published contribute footprints. A
 refused, withheld or held read (07-pipeline.md property 6, § Acceptance)
@@ -745,7 +746,9 @@ not given when `quiet_zone` is clear for two modules on every side
     "reads":       boolean,      // distinct reads past a walk's 64 were counted, not reconciled,
                                  // or the refusal records failed closed (07-pipeline.md property 6)
     "detections":  boolean,      // contents past the 16 published detections were left out
-    "occurrences": boolean       // some detection's occurrences are incomplete (§ Occurrences)
+    "occurrences": boolean       // some detection's occurrences are incomplete (§ Occurrences),
+                                 // or a QR Code shows beside those read that is not one
+                                 // of them (07-pipeline.md property 14)
   },
   "formats": [Symbology, ...]    // OPTIONAL KEY: the symbologies the scan was restricted to
                                  // (the `formats` option, 02-profiles.md § Formats), each once,
@@ -763,7 +766,13 @@ applied.
 A flag is the OR over both walks when the opposite-background walk ran
 (§ Alpha). A set flag means what was left out is unknown, not absent: a
 report with `saturation.detections` may miss contents, one with
-`saturation.occurrences` may miss copies or keep two together.
+`saturation.occurrences` may miss copies or keep two together. The last one also
+says that a QR Code shows beside those read and is not one of them, for want of
+time, of a read that gives it, or because `frame` leaves it to the next picture,
+or that the count of what is compared to find one was reached (07-pipeline.md
+property 14): the count of copies is then the least there can be. Where the
+deadline ended that search and no such code was seen, `trace.budget_exhausted`
+alone says so.
 
 Stage names are stable identifiers, and new ones can appear: `small` (the
 small copy a walk without a matrix code reads last, 07-pipeline.md property

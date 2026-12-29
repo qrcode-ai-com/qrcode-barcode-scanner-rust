@@ -115,8 +115,9 @@ page must do so whenever `complete` is `false`.
    that report. Absent (older reports): unknown. The budget contract calls
    `false` final; it does not mean every symbol or copy was found.
    `trace.saturation.reads`, `.detections` and `.occurrences` record separate
-   capacity limits. Any true or missing flag leaves search completeness
-   unproven. Removing a time budget does not remove those capacities.
+   capacity limits. `.occurrences` is also `true` where a QR Code shows beside
+   those read and is not one of them. Any true or missing flag leaves search
+   completeness unproven. Removing a time budget does not remove those capacities.
 6. Cache only reports whose flag is `false`, keyed on the input + the WHOLE
    configuration (profile, budget, input limits, skipped axes and checks,
    alpha options) + `versions`, on the same build. Preserve saturation flags

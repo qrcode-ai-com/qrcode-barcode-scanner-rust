@@ -106,8 +106,9 @@ Normative properties:
    (a code read at the pyramid's size, read again past its correction
    reserve), the walk keeps the reads it had before it. The `frame` profile
    ends at the direct stage and has no such pass: a small QR Code beside one
-   its pyramid read stays unreported there, a known loss, because the pass
-   would take the milliseconds of the next picture. The report of a scan
+   its pyramid read is not read there, a known loss, because the pass would
+   take the milliseconds of the next picture. The report says that such a code
+   shows (property 14). The report of a scan
    that made the pass is in the example `small-beside-large.json`.
 
    The pyramid's reads and those of these two passes enter the same content
@@ -761,6 +762,74 @@ Normative properties:
    pixels of the working plane; and a sheet of many small labels on one slant
    close together, which is one place, read smaller than it is when it is larger
    than the count.
+
+14. **A QR Code on a label darker than the paper around it is counted.** Every
+   reader cuts dark from light by the light around a pixel. Beside a label that
+   is not white, that light is the paper's: the label's own margin comes out as
+   dark as its ink, the frames of its finder patterns melt into it, and no reader
+   finds a pattern there, whole or not. A label of about half the light of the
+   paper is always lost so, and one of two thirds of it is lost at some sizes. A
+   walk that read nothing goes on to the stages that would show it; one that read
+   the same code on a white label has stopped. So a scan that has read something,
+   in every profile that plans S2, asks its working plane for such codes, after
+   every stage, every judgment and the looks of properties 6, 10 and 11, and
+   before the one of property 12.
+
+   - *What it asks.* A finder pattern says by itself what its ink and its ground
+     are: the ring between its middle and its frame is ground, whatever lies
+     around the label. One row in five is followed from each turn of its light to
+     the next, 40 grey levels apart or more, and five turns in a row that stand 1,
+     1, 3, 1 and 1 modules wide at the level between that ring and that middle are
+     a finder pattern when the column, the diagonals and the rows beside agree
+     (property 2). A large one is asked for on fewer of these rows, as many as
+     cross a small one. Either can be the lighter: a light code on a label lighter
+     than a dark paper is lost the same way. Those inside the outline of a QR Code
+     already read do not count.
+   - *What shows a code.* Three of them at the corners of a square, of modules of
+     about one size and of an ink that is the darker on each or the lighter on
+     each, and a timing pattern from the one at the corner to one of the two
+     others, on the side of the third: light and dark in turn, one module each,
+     4n + 3 of them. Print and a logo have no such line. A pattern is of one code,
+     first of one that shows both its timing patterns: patterns of two labels that
+     touch can stand in a square too, and a row of data look like one of them. A
+     code whose middle lies in the outline of one already read, or the reverse, is
+     that one, a few modules off.
+   - *The read.* `full` and `fast` (`enhance` or `deep` on) draw these codes in one
+     image of the size of the plane or smaller, each with four modules around it,
+     in black on white at the contrast it has on its own label, and nothing else in
+     it. That image is read once for the QR-family symbologies the scan looks for,
+     as an attempt past every other, and a second one with the codes of a light
+     ink. There is no count of grounds: each code brings its own. A code is one
+     only when a reader reads it, so two codes that differ by one character stay
+     two contents, and a copy lies where its own modules are.
+   - *What is said.* A code that shows and that no reader has read can be one more
+     copy: the report then says that it can lack one
+     (`trace.saturation.occurrences`). `frame` asks and does not read, so it says
+     that of every code that shows; the next picture of a camera is its second
+     look.
+   - *What bounds it.* The comparisons are bounded, by counts and not by the time,
+     so an unbounded scan answers the same on every machine. At most 96 finder
+     patterns outside the codes read are compared, the smallest squares first, and
+     no line between two of them is asked once 65,536 places were looked at on such
+     lines. A page with more can show a code that was not looked for: the report
+     says that it can lack one there too. A cancelled scan stops there. Past the
+     deadline the question ends once what looks like a finder pattern on its rows
+     has added up to 393,216 pixels, from ring to ring and 24 more for each, and the
+     read it calls for is a planned unit. Where the deadline ends the one or
+     prevents the other the report says that it was cut (`trace.budget_exhausted`),
+     and says that it can lack a copy only where a code was seen.
+
+   It adds codes and takes none away, and its time and its reads count with the
+   direct stage. A page that shows no such code pays for the question and for
+   nothing else, and a page where nothing was read does not pay for it.
+
+   What it does not find: a code with a finder pattern or both timing patterns out
+   of sight, a Micro QR or an rMQR Code, a code whose modules are under two pixels
+   of the working plane, or under four when it lies near a diagonal, one that is
+   less than 40 grey levels from its ground, and any symbol that is not of the QR
+   family: a barcode or a Data Matrix on such a label is read as far as before.
+   Nor does it ask a page where a QR Code was read at a place no reader measured:
+   it could not tell that code from one more. None of these is said either.
 
 ## Acceptance
 

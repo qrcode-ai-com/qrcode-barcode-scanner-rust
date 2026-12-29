@@ -18,6 +18,7 @@
 | Second look at an image, after everything else (07-pipeline.md property 6) | ✓ | ✓ | — |
 | QR Codes with a finder pattern out of sight, after the second look (07-pipeline.md property 10) | ✓ | — | — |
 | QR Codes too small or too blurred for a threshold, when nothing else reads (07-pipeline.md property 11) | ✓ | — | — |
+| QR Codes on a label darker than the paper, beside the codes already read (07-pipeline.md property 14) | ✓ | ✓ | said, not read |
 | Codes too fine for the working plane of a larger picture, where it shows them, last (07-pipeline.md property 12) | ✓ | — | — |
 | Scoring depth | Full (5 cells/axis) | Reduced (2 cells/axis) | Off (`score: null`) |
 | Alpha placement envelope (01-report § Alpha) | ✓ | — | — |
@@ -88,9 +89,11 @@ a large one needs `fast` or `full`.
   property 2), the opposite-background walk, a rescue candidate, a score
   calibration step or stress cell, a knee bisection, an envelope probe, the
   second look at an image, the look for a QR Code with a finder pattern out
-  of sight, the one for a small or blurred QR Code, the one at the picture
-  itself or a part of it, a region, a reader or a QR Code grid of an attempt's
-  image past what is read whatever the time (above).
+  of sight, the one for a small or blurred QR Code, the one for those on a
+  ground of their own that the plane shows, the question whether it shows some
+  past the places asked whatever the time (07-pipeline.md property 14), the one
+  at the picture itself or a part of it, a region, a reader or a QR Code grid of
+  an attempt's image past what is read whatever the time (above).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
   - `false` = **FINAL**: the report equals the unbounded report for the

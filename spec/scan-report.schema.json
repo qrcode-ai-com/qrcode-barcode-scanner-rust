@@ -1342,7 +1342,7 @@
         },
         "occurrences": {
           "type": "boolean",
-          "description": "A detection's occurrences are incomplete: footprints past a capacity, copies past 16, or copies kept together without their pixels compared."
+          "description": "A detection's occurrences are incomplete: footprints past a capacity, copies past 16, or copies kept together without their pixels compared. Or a QR Code shows beside those read that is not one of them, which can be a copy, or the count of what is compared to find one was reached. A deadline that ends that search is said by budget_exhausted alone."
         }
       }
     },

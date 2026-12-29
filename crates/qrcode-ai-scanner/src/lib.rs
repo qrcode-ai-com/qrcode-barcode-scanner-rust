@@ -66,6 +66,8 @@ mod engine;
 mod error;
 #[cfg(feature = "engine-rxing")]
 mod fine;
+#[cfg(feature = "engine-rxing")]
+mod ground;
 use qrcode_ai_gs1 as gs1; // the GS1 layer: its own crate, `qrcode-ai-gs1`
 mod input;
 mod ladder;
@@ -332,14 +334,16 @@ impl Scanner {
         // Last, in the time that everything above leaves: it is delayed by
         // nothing here, whatever the light hides in the image. After it, for a
         // code that shows two of its corner patterns, then, when nothing is
-        // read, for one too small or too blurred, and for those too fine for the
-        // working plane of a large picture: no reader waits for these looks,
+        // read, for one too small or too blurred, when something is, for the
+        // codes on a ground of their own beside it, and for those too fine for
+        // the working plane of a large picture: no reader waits for these looks,
         // whatever they take. Only another primary detection than the one
         // judged asks for a judgment again.
         for look in [
             ladder::LadderOutcome::look_again,
             ladder::LadderOutcome::look_past,
             ladder::LadderOutcome::look_closer,
+            ladder::LadderOutcome::look_at_grounds,
             ladder::LadderOutcome::look_finer,
         ] {
             if look(&mut outcome, &planes.luma, cancel, deadline)? {

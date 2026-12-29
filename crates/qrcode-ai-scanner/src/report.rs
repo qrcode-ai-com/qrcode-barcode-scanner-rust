@@ -638,7 +638,10 @@ pub struct Saturation {
     pub detections: bool,
     /// A detection's occurrences are incomplete: footprints past a
     /// capacity, copies past sixteen, or copies kept together without their
-    /// pixels compared.
+    /// pixels compared. Or a QR Code shows beside those read that is not one of
+    /// them, which can be a copy, or the count of what is compared to find one was
+    /// reached. A deadline that ends that search is said by
+    /// [`PipelineTrace::budget_exhausted`] alone.
     pub occurrences: bool,
 }
 

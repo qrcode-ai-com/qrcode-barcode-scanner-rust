@@ -1401,7 +1401,7 @@ class Saturation {
   /// Contents past the 16 published detections were left out.
   final bool detections;
 
-  /// Some detection's occurrences are incomplete.
+  /// Some detection's occurrences are incomplete, or a QR Code shows that is not one of those read.
   final bool occurrences;
   const Saturation(this.reads, this.detections, this.occurrences);
   factory Saturation.fromJson(Map<String, dynamic> j) => Saturation(

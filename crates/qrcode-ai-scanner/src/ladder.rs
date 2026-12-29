@@ -864,10 +864,28 @@ pub(crate) struct LadderOutcome {
     /// The longest side of the image that a scan without a read looks closer
     /// at ([`LadderOutcome::look_closer`]); `None` when it plans no such look.
     closer: Option<u32>,
+    /// What the look for the codes on a ground of their own starts from
+    /// ([`LadderOutcome::look_at_grounds`]); `None` when the scan plans none.
+    grounds: Option<Grounds>,
     /// What the look at the picture itself starts from
     /// ([`LadderOutcome::look_finer`]); `None` when the scan plans none.
     finer: Option<Finer>,
     pub trace: PipelineTrace,
+}
+
+/// What the look for the QR Codes on a ground of their own starts from
+/// ([`LadderOutcome::look_at_grounds`]).
+#[derive(Debug)]
+#[cfg_attr(
+    not(feature = "engine-rxing"),
+    allow(dead_code, reason = "planned with every reader only")
+)]
+struct Grounds {
+    /// The working plane of the walk.
+    plane: Arc<LumaImage>,
+    /// What the codes it shows are read for; `None` for a camera's walk, which
+    /// says that they are there and leaves them to its next picture.
+    reads: Option<engine::FormatFilter>,
 }
 
 /// What the look at a picture larger than its working plane starts from
@@ -879,7 +897,7 @@ pub(crate) struct LadderOutcome {
 )]
 struct Finer {
     /// The working plane of the walk.
-    plane: LumaImage,
+    plane: Arc<LumaImage>,
     /// The finder patterns the walk left on it in no code: the middle of each
     /// and the pixels of its modules.
     patterns: Vec<(Point, f32)>,
@@ -1034,6 +1052,7 @@ impl LadderOutcome {
             self.kept = fallback.kept.map(after);
             let last = fallback.last;
             self.last = last.map(|images| images.into_iter().map(after).collect());
+            self.grounds = fallback.grounds;
             self.finer = fallback.finer;
         }
         found
@@ -1116,6 +1135,70 @@ impl LadderOutcome {
         self.look(stage.unwrap_or(0), luma, cancel, deadline, |run| {
             run.look_closer(luma, side)
         })
+    }
+
+    /// The look of a scan that has read a code for the QR Codes beside it on a
+    /// ground of their own (07-pipeline property 14), which no reader tells from
+    /// the paper around their label ([`crate::ground`]). The working plane is asked
+    /// whether it shows some, on one row in five: the comparisons are bounded, and a
+    /// deadline that has passed ends the question past a first share, which is a cut.
+    /// Where it does they are read, but in a camera's walk. The report says that it
+    /// can lack copies (`trace.saturation.occurrences`) where one of them is not read
+    /// then, or there is more to compare than the bounds let. The time and the reads
+    /// count with the direct stage, the one that looks at the same image. The read
+    /// does not start past the deadline and stops there. Returns what
+    /// [`LadderOutcome::look_again`] does.
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn look_at_grounds(
+        &mut self,
+        luma: &LumaImage,
+        cancel: &CancelToken,
+        deadline: Option<Instant>,
+    ) -> Result<bool> {
+        let Some(grounds) = self.grounds.take().filter(|_| !self.merged.is_empty()) else {
+            return Ok(false);
+        };
+        let mut stages = self.trace.stages.iter();
+        let stage = stages.position(|stage| stage.stage == "direct");
+        let mut is_short = false;
+        let is_new = self.look(stage.unwrap_or(0), luma, cancel, deadline, |run| {
+            run.check_cancel()?;
+            let (read, every) = run.qr_places(&grounds.plane);
+            // a code read at a place no reader measured would be taken for another
+            if !every {
+                return Ok(0);
+            }
+            let codes = crate::ground::codes(&grounds.plane, &read, cancel, deadline);
+            run.check_cancel()?;
+            run.cut |= codes.is_cut;
+            let mut found = 0;
+            if let Some(reads) = grounds.reads.filter(|_| !codes.shown.is_empty()) {
+                found = run.look_at_grounds(&grounds.plane, &codes.shown, reads)?;
+            }
+            is_short = codes.are_left(&run.qr_places(&grounds.plane).0);
+            Ok(found)
+        })?;
+        if is_short {
+            let saturation = self.trace.saturation.get_or_insert_default();
+            saturation.occurrences = true;
+        }
+        Ok(is_new)
+    }
+
+    /// Such a look is planned with every reader only.
+    #[cfg(not(feature = "engine-rxing"))]
+    #[expect(
+        clippy::unnecessary_wraps,
+        clippy::unused_self,
+        reason = "called as with every reader"
+    )]
+    pub(crate) fn look_at_grounds(
+        &mut self,
+        _: &LumaImage,
+        _: &CancelToken,
+        _: Option<Instant>,
+    ) -> Result<bool> {
+        Ok(false)
     }
 
     /// The look of a scan at the picture itself (07-pipeline property 12),
@@ -2043,6 +2126,63 @@ impl Run<'_> {
         Ok(self.collect_attempt(&work, outcome, false))
     }
 
+    /// The outlines of the QR Codes read, on the working plane `plane`, and
+    /// whether each has one.
+    #[cfg(feature = "engine-rxing")]
+    fn qr_places(&self, plane: &LumaImage) -> (Vec<Vec<Point>>, bool) {
+        let (mut read, every) = self.store.places_of(Symbology::is_qr_family);
+        for point in read.iter_mut().flatten() {
+            *point = rescaled_pixel(*point, self.orig, (plane.width(), plane.height()));
+        }
+        (read, every)
+    }
+
+    /// The reads of the look for the codes `shown` on `plane`, each on a ground of
+    /// its own: how many. They are drawn in black on white in one image, those of
+    /// a light ink in another ([`crate::ground::page`]), and each image is read
+    /// for the QR family as an attempt past every other.
+    ///
+    /// Like the look around the QR Codes ([`Run::look_around`]) it adds codes
+    /// and takes none away.
+    #[cfg(feature = "engine-rxing")]
+    fn look_at_grounds(
+        &mut self,
+        plane: &LumaImage,
+        shown: &[crate::ground::Shown],
+        reads: engine::FormatFilter,
+    ) -> Result<u32> {
+        let before = self.store.clone();
+        let mut stages = Vec::new();
+        for is_light in [false, true] {
+            let codes = shown.iter().filter(|code| code.is_light() == is_light);
+            let codes: Vec<_> = codes.collect();
+            let part = crate::ground::around(plane, &codes);
+            if part.iter().any(std::ops::Range::is_empty) {
+                continue;
+            }
+            self.window = Some(laid_over(&part, (plane.width(), plane.height()), self.orig));
+            #[cfg(test)]
+            DONE.with_borrow_mut(|done| done.push("ground"));
+            // drawn once the time lets it be read
+            let build = || crate::ground::page(plane, &part, &codes);
+            let attempt = if is_light {
+                Attempt::inverting(build)
+            } else {
+                Attempt::plain(build)
+            };
+            if self.stage("direct", vec![attempt], reads, &mut stages)? {
+                break;
+            }
+        }
+        // a scan cancelled while the last image was read says so
+        self.check_cancel()?;
+        if !self.store.publishes_all_of(&before) {
+            self.store = before;
+            return Ok(0);
+        }
+        Ok(stages.iter().map(|stage| stage.detections_found).sum())
+    }
+
     /// The reads of the look at the picture itself, `luma`, where the working
     /// plane shows a code too fine for it: how many. Each place is read once, as
     /// an attempt past every other over that part of the picture, for the family
@@ -2684,6 +2824,37 @@ fn over(at: &crate::fine::Place, plane: (u32, u32), orig: (u32, u32)) -> Laid {
     }
 }
 
+/// The part of an image of the size `orig` that these columns and rows of its
+/// working plane, of the size `plane`, cover.
+#[cfg(feature = "engine-rxing")]
+#[expect(
+    clippy::cast_possible_truncation,
+    clippy::cast_precision_loss,
+    clippy::cast_sign_loss,
+    reason = "a part of an image whose sides Limits::max_dimension bounds"
+)]
+fn laid_over(
+    [columns, rows]: &[std::ops::Range<u32>; 2],
+    plane: (u32, u32),
+    orig: (u32, u32),
+) -> Laid {
+    let (across, down) = (
+        orig.0 as f32 / plane.0 as f32,
+        orig.1 as f32 / plane.1 as f32,
+    );
+    let length = |own: &std::ops::Range<u32>, times: f32| {
+        (((own.end - own.start) as f32 * times).round() as u32).max(1)
+    };
+    Laid {
+        from: Point {
+            x: columns.start as f32 * across,
+            y: rows.start as f32 * down,
+        },
+        along: Point { x: 1.0, y: 0.0 },
+        size: (length(columns, across), length(rows, down)),
+    }
+}
+
 /// The longest side at which a part of the size `own` of an image of the size
 /// `orig` is read: its own, or what it has in the image [`FINER`] times the
 /// working plane, of the size `plane`.
@@ -3154,6 +3325,27 @@ impl StageFormats {
         looks.then_some(config.max_engine_side)
     }
 
+    /// What the look for the codes on a ground of their own starts from
+    /// ([`LadderOutcome::look_at_grounds`]): every walk that looks at its working
+    /// plane, `plane`, asks it, and those that look for more codes near the ones
+    /// they read ([`StageFormats::looks_again`]) read what it shows.
+    #[cfg(feature = "engine-rxing")]
+    fn looks_at_grounds(&self, config: &ScanConfig, plane: &Arc<LumaImage>) -> Option<Grounds> {
+        let is_for_them = |set: engine::Formats| set.contains(Symbology::QrCode);
+        let asks = config.direct && self.listed.is_none_or(is_for_them);
+        asks.then(|| Grounds {
+            plane: Arc::clone(plane),
+            reads: self.qr_family.filter(|_| Self::looks_again(config)),
+        })
+    }
+
+    /// Such a look is planned with every reader only.
+    #[cfg(not(feature = "engine-rxing"))]
+    #[expect(clippy::unused_self, reason = "called as with every reader")]
+    fn looks_at_grounds(&self, _: &ScanConfig, _: &Arc<LumaImage>) -> Option<Grounds> {
+        None
+    }
+
     /// What the look at the picture itself starts from
     /// ([`LadderOutcome::look_finer`]): the scan that goes the farthest takes it,
     /// at a picture larger than its working plane, `plane`.
@@ -3161,7 +3353,7 @@ impl StageFormats {
     fn looks_finer(
         &self,
         config: &ScanConfig,
-        plane: LumaImage,
+        plane: Arc<LumaImage>,
         orig: &LumaImage,
     ) -> Option<Finer> {
         let looks = config.direct && config.deep && plane.data().len() < orig.data().len();
@@ -3176,7 +3368,7 @@ impl StageFormats {
     /// Such a look is planned with every reader only.
     #[cfg(not(feature = "engine-rxing"))]
     #[expect(clippy::unused_self, reason = "called as with every reader")]
-    fn looks_finer(&self, _: &ScanConfig, _: LumaImage, _: &LumaImage) -> Option<Finer> {
+    fn looks_finer(&self, _: &ScanConfig, _: Arc<LumaImage>, _: &LumaImage) -> Option<Finer> {
         None
     }
 
@@ -3339,7 +3531,9 @@ pub(crate) fn run_seeded(
     let small = reads.small_copy(config, longest).map(|qr| (luma, qr));
     let mut outcome = run.finish(stages, started, &planes.luma, small)?;
     outcome.trace.formats = reads.listed();
-    outcome.finer = reads.looks_finer(config, work, &planes.luma);
+    let plane = Arc::new(work);
+    outcome.grounds = reads.looks_at_grounds(config, &plane);
+    outcome.finer = reads.looks_finer(config, plane, &planes.luma);
     Ok(outcome)
 }
 
@@ -3398,6 +3592,7 @@ impl Run<'_> {
             kept: self.kept,
             last: self.last,
             closer: self.closer,
+            grounds: None,
             finer: None,
         })
     }
@@ -4929,6 +5124,7 @@ mod ladder_mutant_kills {
             kept: None,
             last: None,
             closer: None,
+            grounds: None,
             finer: None,
             trace: PipelineTrace {
                 stages: Vec::new(),
@@ -8867,6 +9063,265 @@ mod second_look {
             let last = run.last.iter().flatten().map(|kept| kept.stage);
             assert!(last.eq(first), "{stage}");
         }
+    }
+
+    /// Codes side by side on white paper, each on a label of its own ground, in
+    /// black, eight pixels a module.
+    fn on_labels(labels: &[(&[u8], u8)]) -> LumaImage {
+        let side = (25 + 8) * 8;
+        let (width, height) = (labels.len() * (side + 20) + 20, side + 40);
+        let mut data = vec![255u8; width * height];
+        for (nth, &(text, ground)) in labels.iter().enumerate() {
+            let code = code_of(text, 2);
+            for (at, pixel) in data.iter_mut().enumerate() {
+                let (x, y) = (at % width, at / width);
+                let (x, y) = (x.wrapping_sub(20 + nth * (side + 20)), y.wrapping_sub(20));
+                if x < side && y < side {
+                    let (column, row) = ((x / 8).wrapping_sub(4), (y / 8).wrapping_sub(4));
+                    let is_ink =
+                        column < 25 && row < 25 && code[row * 25 + column] == qrcode::Color::Dark;
+                    *pixel = if is_ink { 0 } else { ground };
+                }
+            }
+        }
+        let side = |length: usize| u32::try_from(length).unwrap();
+        LumaImage::new(data, side(width), side(height))
+    }
+
+    fn copies(outcome: &LadderOutcome) -> Vec<(&str, usize)> {
+        let read = outcome.merged.iter();
+        read.map(|one| (&one.text[..], one.occurrences.len()))
+            .collect()
+    }
+
+    /// The codes on labels darker than the paper are read after every stage and
+    /// every judgment, once, and what is judged stays judged.
+    #[test]
+    fn a_label_of_its_own_ground_is_read_after_the_judgment() {
+        let labels = [(&b"one"[..], 255), (b"one", 112), (b"another", 80)];
+        let (report, done) = scanned(input(&on_labels(&labels)), unbounded());
+        assert_eq!(texts(&report), ["one", "another"]);
+        assert_eq!(report.detections[0].occurrences.len(), 2);
+        assert_eq!(done.iter().filter(|&&what| what == "ground").count(), 1);
+        let end = done.iter().position(|&what| what == "judge").unwrap();
+        // the read is an attempt of its own
+        assert_eq!(done[end..], ["judge", "ground", "attempt"]);
+        // what it reads counts where its image is, and no transform with it
+        let direct = &report.trace.stages[1];
+        assert_eq!(
+            (direct.stage.as_str(), direct.transforms_tried),
+            ("direct", 2)
+        );
+        let before = walked(&on_labels(&labels)).trace.stages[1].clone();
+        assert_eq!(
+            (before.stage.as_str(), before.detections_found + 4),
+            ("direct", direct.detections_found),
+            "two readers read each"
+        );
+
+        // where every label is read as before there is none, nor where nothing is
+        for labels in [&[(&b"one"[..], 255), (b"one", 255)][..], &[]] {
+            let (report, done) = scanned(input(&on_labels(labels)), unbounded());
+            assert_eq!(report.detections.len(), labels.len().min(1));
+            assert!(!done.contains(&"ground"), "{done:?}");
+        }
+    }
+
+    /// A camera's walk asks and says; any later stage makes it one that reads.
+    #[test]
+    fn a_camera_leaves_a_label_of_its_own_ground() {
+        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let frame = ScanProfile::Frame.config();
+        for (enhance, deep) in [(false, false), (true, false), (false, true)] {
+            let config = ScanConfig {
+                budget_ms: None,
+                enhance,
+                deep,
+                ..frame.clone()
+            };
+            let (report, done) = scanned(input(&page), config);
+            let reads = enhance || deep;
+            assert_eq!(done.contains(&"ground"), reads);
+            assert_eq!(
+                report.detections[0].occurrences.len(),
+                1 + usize::from(reads)
+            );
+            let saturation = report.trace.saturation.unwrap();
+            assert_eq!(saturation.occurrences, !reads);
+        }
+        // a scan for other codes than these, or one that never looks at its
+        // working plane, says nothing of them
+        for (formats, direct) in [
+            (vec![Symbology::QrCode], false),
+            (vec![Symbology::MicroQrCode, Symbology::Ean13], true),
+        ] {
+            let config = ScanConfig {
+                budget_ms: None,
+                formats,
+                direct,
+                ..frame.clone()
+            };
+            let (report, _) = scanned(input(&page), config);
+            assert_eq!(report.trace.saturation, Some(Saturation::default()));
+        }
+        // nor does one that read nothing: there is no count to be short
+        let config = ScanConfig {
+            budget_ms: None,
+            ..frame
+        };
+        let (report, _) = scanned(input(&on_labels(&[(b"one", 112)])), config);
+        assert_eq!(texts(&report), [] as [&str; 0]);
+        assert_eq!(report.trace.saturation, Some(Saturation::default()));
+    }
+
+    /// The question is asked whatever the time, and the read it calls for does not
+    /// start past the deadline: the report then says that it is missing. A page
+    /// that calls for none misses none.
+    #[test]
+    fn no_label_is_read_past_the_deadline() {
+        for (ground, calls) in [(112, true), (255, false)] {
+            let cancel = CancelToken::new();
+            let page = on_labels(&[(b"one", 255), (b"one", ground)]);
+            for is_late in [true, false] {
+                let mut outcome = walked(&page);
+                DONE.with_borrow_mut(Vec::clear);
+                let before = copies(&outcome)[0].1;
+                assert_eq!(before, 1 + usize::from(!calls));
+                let deadline = is_late.then(Instant::now);
+                let is_new = outcome.look_at_grounds(&page, &cancel, deadline);
+                assert!(!is_new.unwrap(), "its first detection is what it was");
+                let is_read = calls && !is_late;
+                assert_eq!(copies(&outcome), [("one", before + usize::from(is_read))]);
+                assert_eq!(outcome.trace.budget_exhausted, Some(calls && is_late));
+                // the code that shows is not in the report: it can be a copy
+                let saturation = outcome.trace.saturation.unwrap();
+                assert_eq!(saturation.occurrences, calls && is_late);
+                assert_eq!(DONE.take().contains(&"attempt"), is_read);
+                assert!(outcome.grounds.is_none(), "it is asked once");
+            }
+            cancel.cancel();
+            let cancelled = walked(&page).look_at_grounds(&page, &cancel, None);
+            assert_eq!(cancelled.unwrap_err().code(), "QRS-005");
+        }
+    }
+
+    /// Two inks make two images. Whenever the deadline falls, one that is started
+    /// is read whole and the next one is not, and the report says so.
+    #[test]
+    fn a_label_is_read_whole_or_not_at_all() {
+        let dark = on_labels(&[(b"one", 255), (b"two", 112)]);
+        let light = on_labels(&[(b"two", 112), (b"one", 255)]);
+        let light = light.data().iter().map(|&pixel| 255 - pixel);
+        let data = dark.data().iter().copied().chain(light).collect();
+        let page = LumaImage::new(data, dark.width(), 2 * dark.height());
+        let mut seen = [false; 3];
+        for micros in (0..40).map(|step| step * step * 50).chain([10_000_000]) {
+            let mut outcome = walked(&page);
+            assert_eq!(copies(&outcome), [("one", 2)]);
+            DONE.with_borrow_mut(Vec::clear);
+            let deadline = Instant::now() + std::time::Duration::from_micros(micros);
+            let cancel = CancelToken::new();
+            outcome
+                .look_at_grounds(&page, &cancel, Some(deadline))
+                .unwrap();
+            let images = DONE
+                .take()
+                .iter()
+                .filter(|&&what| what == "attempt")
+                .count();
+            let read = copies(&outcome).get(1).map_or(0, |own| own.1);
+            assert_eq!(read, images, "after {micros} us");
+            assert_eq!(outcome.trace.budget_exhausted, Some(images < 2));
+            assert_eq!(outcome.trace.saturation.unwrap().occurrences, images < 2);
+            seen[images] = true;
+        }
+        assert!(seen[0] && seen[2], "{seen:?}");
+    }
+
+    /// On a page made smaller for the readers, the copy is where it lies in the
+    /// original.
+    #[test]
+    fn a_label_read_on_a_smaller_plane_lies_where_it_is() {
+        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let config = ScanConfig {
+            max_engine_side: 400,
+            pyramid_side: 200,
+            ..unbounded()
+        };
+        let (report, _) = scanned(input(&page), config);
+        let places: Vec<_> = report.detections[0]
+            .occurrences
+            .iter()
+            .map(|copy| (copy.geometry.points[0].x, copy.geometry.points[0].y))
+            .collect();
+        assert_eq!(places.len(), 2, "{places:?}");
+        for ((x, y), left) in places.into_iter().zip([20.0, 20.0 + 33.0 * 8.0 + 20.0]) {
+            assert!(
+                (x - left - 32.0).abs() < 6.0 && (y - 52.0).abs() < 6.0,
+                "({x}, {y})"
+            );
+        }
+    }
+
+    /// A label whose margin the code beside it has eaten into is read as well: what
+    /// is read already is not drawn next to it.
+    #[test]
+    fn a_label_is_read_beside_the_code_that_touches_it() {
+        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        // seven modules of paper and labels are taken out from between the two
+        let (from, to) = (20 + 30 * 8, 20 + 33 * 8 + 20 + 2 * 8);
+        let rows = page.data().chunks_exact(page.width() as usize);
+        let data = rows.flat_map(|row| [&row[..from], &row[to..]].concat());
+        let width = page.width() - u32::try_from(to - from).unwrap();
+        let page = LumaImage::new(data.collect(), width, page.height());
+        let (report, _) = scanned(input(&page), unbounded());
+        assert_eq!(texts(&report), ["one"]);
+        assert_eq!(report.detections[0].occurrences.len(), 2);
+        assert!(!report.trace.saturation.unwrap().occurrences);
+    }
+
+    /// Where there is much to ask the deadline ends it, and the report says that it
+    /// was cut. It says nothing of a code: none was seen.
+    #[test]
+    fn a_long_question_ends_at_the_deadline() {
+        let page = on_labels(&[(b"one", 255)]);
+        let (width, height) = (1_200, 600);
+        // beside the code, much that is no finder pattern
+        let pixel = |at: usize| {
+            let (x, y) = (at % width, at / width);
+            let own = [page.width(), page.height()].map(|side| side as usize);
+            if x < own[0] && y < own[1] {
+                page.data()[y * own[0] + x]
+            } else {
+                255 * u8::from(x / 3 % 2 == 0)
+            }
+        };
+        let page = LumaImage::new((0..width * height).map(pixel).collect(), 1_200, 600);
+        for is_late in [true, false] {
+            let mut outcome = walked(&page);
+            assert_eq!(copies(&outcome), [("one", 1)]);
+            let deadline = is_late.then(Instant::now);
+            outcome
+                .look_at_grounds(&page, &CancelToken::new(), deadline)
+                .unwrap();
+            assert_eq!(copies(&outcome), [("one", 1)]);
+            assert_eq!(outcome.trace.budget_exhausted, Some(is_late));
+            assert!(!outcome.trace.saturation.unwrap().occurrences);
+        }
+    }
+
+    /// It is at the plane over the background that the scan keeps.
+    #[test]
+    fn a_label_is_looked_for_over_the_background_kept() {
+        let blank = LumaImage::new(vec![255; 300 * 304], 300, 304);
+        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let mut first = walked(&blank);
+        assert!(first.fold_fallback(walked(&page)));
+        assert_eq!(copies(&first), [("one", 1)]);
+        first
+            .look_at_grounds(&page, &CancelToken::new(), None)
+            .unwrap();
+        assert_eq!(copies(&first), [("one", 2)]);
     }
 }
 

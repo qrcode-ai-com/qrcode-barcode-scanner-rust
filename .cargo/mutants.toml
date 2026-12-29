@@ -36,11 +36,12 @@ test_tool = "nextest"
 # mutants resurface as MISSED in the weekly report and get re-anchored.
 #
 # Same class again: the `#[cfg(not(feature = "engine-qr-grid"))]` stubs of
-# `Run::look_closer` and `Run::look` (ladder.rs 2290 and 2296), compiled only
-# without the scanner's own reader, and those of `Run::look_finer` and
-# `StageFormats::looks_finer` (2284 and 3180), compiled only without
-# `engine-rxing`. The looks themselves, just above, share their names and stay
-# generated.
+# `Run::look_closer` and `Run::look` (ladder.rs 2430 and 2436), compiled only
+# without the scanner's own reader, and those of `Run::look_finer`,
+# `StageFormats::looks_finer`, `LadderOutcome::look_at_grounds` and
+# `StageFormats::looks_at_grounds` (2424, 3372, 1201 and 3346), compiled only
+# without `engine-rxing`. The looks themselves, just above, share their names
+# and stay generated.
 #
 # Code of the tests alone. cargo-mutants leaves out what `#[cfg(test)]` marks,
 # not what `#[cfg(all(test, feature = "…"))]` marks: 421 of the 12,512 mutants
@@ -143,8 +144,10 @@ exclude_re = [
     "code128\\.rs:.*(replace| in) symbol( |$)",
     "replace (Unread::at|Stone::around) ->",
     "locate\\.rs:(29[7-9]|30[01]):\\d+: .*Binarized<'a>::black",
-    "ladder\\.rs:(2284|2290|2296):9: replace Run<'_>::look",
-    "ladder\\.rs:3180:9: replace StageFormats::looks_finer",
+    "ladder\\.rs:(2424|2430|2436):9: replace Run<'_>::look",
+    "ladder\\.rs:3372:9: replace StageFormats::looks_finer",
+    "ladder\\.rs:1201:9: replace LadderOutcome::look_at_grounds",
+    "ladder\\.rs:3346:9: replace StageFormats::looks_at_grounds",
     "structural\\.rs:98:33: replace - with / in quiet_zone_ok",
     "structural\\.rs:100:30: replace - with / in quiet_zone_ok",
     "structural\\.rs:111:11: replace > with >= in quiet_zone_ok",
@@ -152,9 +155,9 @@ exclude_re = [
     "zigzag\\.rs:33:75: replace < with <= in reserved_cell",
     "zigzag\\.rs:66:23: replace % with \\+ in mask_bit",
     "zigzag\\.rs:67:37: replace % with \\+ in mask_bit",
-    "lib\\.rs:191:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
-    "ladder\\.rs:1660:49: replace \\* with / in Run",
-    "ladder\\.rs:2351:49: replace \\* with / in Run",
+    "lib\\.rs:193:9: replace Scanner::builder -> ScannerBuilder with Default::default\\(\\)",
+    "ladder\\.rs:1743:49: replace \\* with / in Run",
+    "ladder\\.rs:2491:49: replace \\* with / in Run",
     "bitstream\\.rs:341:42: replace \\| with \\^ in double_byte",
     "bitstream\\.rs:64:30: replace \\| with \\^ in Bits",
     "uec\\.rs:78:30: replace \\+ with \\* in berlekamp_massey",

@@ -514,7 +514,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/beside.rs"
-line = 267
+line = 268
 column = 64
 mutation = "replace | with ^ in Line::take"
 category = "equivalent"
@@ -524,7 +524,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/beside.rs"
-line = 268
+line = 269
 column = 43
 mutation = "replace | with ^ in Line::take"
 category = "equivalent"
@@ -534,7 +534,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/beside.rs"
-line = 282
+line = 283
 column = 51
 mutation = "replace | with ^ in Line::turns"
 category = "equivalent"
@@ -544,7 +544,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/beside.rs"
-line = 612
+line = 638
 column = 26
 mutation = "replace | with ^ in window"
 category = "equivalent"
@@ -943,7 +943,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1660
+line = 1743
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -955,7 +955,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1738
+line = 1821
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -970,7 +970,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2351
+line = 2491
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -982,7 +982,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 3003
+line = 3174
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -993,7 +993,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/lib.rs"
-line = 191
+line = 193
 column = 9
 mutation = "replace Scanner::builder -> ScannerBuilder with Default::default()"
 category = "equivalent"
@@ -1226,7 +1226,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/beside.rs"
-line = 286
+line = 287
 column = 27
 mutation = "replace &= with |= in Line::turns"
 category = "timeout-structural"
@@ -1236,7 +1236,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/beside.rs"
-line = 286
+line = 287
 column = 36
 mutation = "replace - with + in Line::turns"
 category = "timeout-structural"
@@ -1246,7 +1246,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/beside.rs"
-line = 286
+line = 287
 column = 36
 mutation = "replace - with / in Line::turns"
 category = "timeout-structural"
@@ -1371,7 +1371,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1507
+line = 1590
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
@@ -1511,7 +1511,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2530
+line = 2670
 column = 49
 mutation = "replace * with / in Run<'_>::small_copy"
 category = "equivalent"

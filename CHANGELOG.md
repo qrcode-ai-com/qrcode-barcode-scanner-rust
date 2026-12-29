@@ -144,6 +144,33 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
 
 ### Fixed
 
+- **A copy of a QR Code on a label of another colour is counted.** A reader cuts
+  dark from light by the light around a pixel. Beside white paper, the margin of a
+  green, a red or a grey label comes out as dark as the code on it, and no reader
+  finds that code. A picture with the same QR Code on a white label and on a green
+  one therefore gave one copy, and said nothing of the other. Another QR Code on
+  the green label was missed in the same silence. The scanner now finds the corner
+  patterns and the timing pattern of such a code by the light of its own label,
+  and reads it (spec/07 property 14). There is no option to set. For a caller:
+  - of 10,304 drawn sheets of two or eight labels, with QR Codes of versions 1 to
+    7 and modules of 3 to 12 pixels, `fast` and `full` now count every label. They
+    did on 6,356 and 6,360 of them. Two codes that differ by one character stay two;
+  - each copy has its own place and its own `surface`. There is no limit to the
+    number of colours on one picture, and a light code on a coloured label, on dark
+    paper, is counted too;
+  - `frame` does not read such a code. It says that one shows;
+  - `trace.saturation.occurrences` is now also `true` when a QR Code shows beside
+    those read and is not one of them, in every profile, or when a page has more
+    to compare than the scan compares. The number of copies is then the least
+    there can be. Code that takes the flag for a full report must allow for this;
+  - of 3,204 pictures, `fast` and `full` read one more code on one, and give the
+    same texts and copies on the others. The flag turns to `true` on 3 of them in
+    `fast` and `full` and on 7 in `frame`: a QR Code that was not read is on each;
+  - some codes stay out of its reach, and the report does not say so: a barcode or a
+    Data Matrix on such a label; a QR Code with a corner out of sight; one of
+    modules under two pixels, or under four near a diagonal. Of 644 drawn sheets
+    with modules of 3 pixels turned by 43 degrees, 215 still lack a copy;
+  - a picture where nothing is read is not asked, and `versions.pipeline` is 8.
 - **A turned ITF barcode no longer comes back as a part of its number.** An ITF
   has no check digit that the reader can hold it to, so a part of one can pass
   for a whole one. The scanner now reads a turned one along its bars, in every

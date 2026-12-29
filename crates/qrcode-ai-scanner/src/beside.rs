@@ -30,7 +30,7 @@ const ROWS: usize = 5;
 /// The modules a row crosses of the middle of a finder pattern: three through
 /// its center, and down to one near the corner of a turned one.
 const THROUGH: f32 = 2.25;
-const NEAR_A_CORNER: f32 = 1.0;
+pub(crate) const NEAR_A_CORNER: f32 = 1.0;
 
 /// Rows, or columns, from one looked at for bars to the next.
 const LINES: usize = 8;
@@ -126,7 +126,8 @@ pub(crate) fn finders<T>(
                 continue;
             };
             let x = at - runs[4] - runs[3] - runs[2] / 2 - 1;
-            let Some(own) = Finder::at(plane, (x, y), row.levels[x / BLOCK], module) else {
+            let cut = Cut::below(row.levels[x / BLOCK]);
+            let Some(own) = Finder::at(plane, (x, y), cut, module) else {
                 continue;
             };
             if let ControlFlow::Break(with) = each(own) {
@@ -291,8 +292,30 @@ impl Line {
     }
 }
 
+/// What parts the ink of a code from its ground.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct Cut {
+    pub(crate) level: u8,
+    /// The ink is the lighter of the two.
+    pub(crate) light: bool,
+}
+
+impl Cut {
+    /// Dark ink: what is under `level`.
+    fn below(level: u8) -> Self {
+        Self {
+            level,
+            light: false,
+        }
+    }
+
+    pub(crate) fn is_ink(self, pixel: u8) -> bool {
+        (pixel < self.level) != self.light
+    }
+}
+
 /// A finder pattern: its center and its module along a row, in pixels.
-#[derive(Clone, Copy)]
+#[derive(Debug, Clone, Copy)]
 pub(crate) struct Finder {
     pub(crate) x: f32,
     pub(crate) y: f32,
@@ -306,8 +329,13 @@ impl Finder {
         clippy::cast_precision_loss,
         reason = "positions in an image of the engines' size"
     )]
-    fn at(plane: &LumaImage, (x, y): (usize, usize), level: u8, module: f32) -> Option<Self> {
-        let cross = |x: usize, y: usize, step| across(plane, (x, y), step, level, module);
+    pub(crate) fn at(
+        plane: &LumaImage,
+        (x, y): (usize, usize),
+        cut: Cut,
+        module: f32,
+    ) -> Option<Self> {
+        let cross = |x, y, step| across(plane, (x, y), step, cut, (module, THROUGH));
         let (up, column) = cross(x, y, (0, 1))?;
         let y = y.checked_add_signed(up)?;
         let (right, module) = cross(x, y, (1, 0))?;
@@ -334,7 +362,7 @@ impl Finder {
         })
     }
 
-    fn apart(self, other: Self) -> f32 {
+    pub(crate) fn apart(self, other: Self) -> f32 {
         (self.x - other.x).hypot(self.y - other.y)
     }
 
@@ -364,26 +392,27 @@ fn pattern(runs: [usize; 5], least: f32) -> Option<f32> {
         .then_some(module)
 }
 
-/// The finder pattern of about `module` crossed around `at` along `step`: how
-/// many steps from `at` its middle lies, and its module, in steps.
+/// The finder pattern of about `module` crossed around `at` along `step`, its
+/// middle `least` modules or more: how many steps from `at` that middle lies, and
+/// its module, in steps.
 #[expect(
     clippy::cast_possible_truncation,
     clippy::cast_possible_wrap,
     clippy::cast_sign_loss,
     reason = "a side of the engines' size"
 )]
-fn across(
+pub(crate) fn across(
     plane: &LumaImage,
     at: (usize, usize),
     step: (isize, isize),
-    level: u8,
-    module: f32,
+    cut: Cut,
+    (module, least): (f32, f32),
 ) -> Option<(isize, f32)> {
     let (width, height) = (plane.width() as usize, plane.height() as usize);
-    let dark = |far: isize| -> Option<bool> {
+    let ink = |far: isize| -> Option<bool> {
         let x = at.0.checked_add_signed(step.0 * far)?;
         let y = at.1.checked_add_signed(step.1 * far)?;
-        (x < width && y < height).then(|| plane.data()[y * width + x] < level)
+        (x < width && y < height).then(|| cut.is_ink(plane.data()[y * width + x]))
     };
     // the middle, on one side of a point near its edge, on a diagonal
     let longest = (module * 6.0) as usize + 2;
@@ -391,7 +420,7 @@ fn across(
     let side = |way: isize| -> Option<[usize; 3]> {
         let (mut runs, mut own, mut far) = ([0usize; 3], 0usize, way);
         loop {
-            match dark(far) {
+            match ink(far) {
                 Some(is) if is == (own % 2 == 0) => runs[own] += 1,
                 _ if own == 2 => return Some(runs),
                 Some(_) => {
@@ -406,14 +435,11 @@ fn across(
             far += way;
         }
     };
-    if dark(0) != Some(true) {
+    if ink(0) != Some(true) {
         return None;
     }
     let (back, on) = (side(-1)?, side(1)?);
-    let module = pattern(
-        [back[2], back[1], back[0] + 1 + on[0], on[1], on[2]],
-        THROUGH,
-    )?;
+    let module = pattern([back[2], back[1], back[0] + 1 + on[0], on[1], on[2]], least)?;
     Some(((on[0] as isize - back[0] as isize) / 2, module))
 }
 
@@ -939,7 +965,7 @@ mod tests {
     fn a_finder_pattern_is_placed_at_its_center() {
         let plane = page(finder(200, 100, (4, 4)));
         let found = |plane: &LumaImage, from, module| {
-            Finder::at(plane, from, 137, module).map(|own| (own.x, own.y, own.module))
+            Finder::at(plane, from, Cut::below(137), module).map(|own| (own.x, own.y, own.module))
         };
         // from any pixel of its middle, 12 pixels a side
         for (from, center) in [
@@ -994,23 +1020,47 @@ mod tests {
         // a single row, then a single column
         let own = runs(100, [4, 4, 12, 4, 4]);
         let (row, y) = one(&own);
-        assert_eq!(across(&row, (108, y), (1, 0), 137, 4.0), Some((5, 4.0)));
-        assert_eq!(across(&row, (108, y), (0, 1), 137, 4.0), None);
+        assert_eq!(
+            across(&row, (108, y), (1, 0), Cut::below(137), (4.0, THROUGH)),
+            Some((5, 4.0))
+        );
+        assert_eq!(
+            across(&row, (108, y), (0, 1), Cut::below(137), (4.0, THROUGH)),
+            None
+        );
         let column = page(|x, y| x == 300 && own(y));
-        assert_eq!(across(&column, (y, 108), (0, 1), 137, 4.0), Some((5, 4.0)));
-        assert_eq!(across(&column, (y, 108), (1, 0), 137, 4.0), None);
+        assert_eq!(
+            across(&column, (y, 108), (0, 1), Cut::below(137), (4.0, THROUGH)),
+            Some((5, 4.0))
+        );
+        assert_eq!(
+            across(&column, (y, 108), (1, 0), Cut::below(137), (4.0, THROUGH)),
+            None
+        );
         // a pixel of the level itself is light
-        assert_eq!(across(&row, (108, y), (1, 0), 235, 4.0), Some((5, 4.0)));
+        assert_eq!(
+            across(&row, (108, y), (1, 0), Cut::below(235), (4.0, THROUGH)),
+            Some((5, 4.0))
+        );
         // up to the edge of the plane, where the next row begins
         let edge = runs(SIDE - 28, [4, 4, 12, 4, 4]);
         let next = page(|x, y| y == 300 && edge(x) || y == 301 && x < 8);
         let from = (SIDE as usize - 20, 300);
-        assert_eq!(across(&next, from, (1, 0), 137, 4.0), Some((5, 4.0)));
+        assert_eq!(
+            across(&next, from, (1, 0), Cut::below(137), (4.0, THROUGH)),
+            Some((5, 4.0))
+        );
         // the middle, from its edge: six modules and two pixels, no more
         let wide = runs(100, [9, 9, 27, 9, 9]);
         let (row, y) = one(&wide);
-        assert_eq!(across(&row, (118, y), (1, 0), 137, 4.0), Some((13, 9.0)));
-        assert_eq!(across(&row, (118, y), (1, 0), 137, 3.9), None);
+        assert_eq!(
+            across(&row, (118, y), (1, 0), Cut::below(137), (4.0, THROUGH)),
+            Some((13, 9.0))
+        );
+        assert_eq!(
+            across(&row, (118, y), (1, 0), Cut::below(137), (3.9, THROUGH)),
+            None
+        );
     }
 
     #[test]

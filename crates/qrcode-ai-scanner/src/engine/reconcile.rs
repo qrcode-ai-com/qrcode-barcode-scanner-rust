@@ -697,9 +697,18 @@ impl ReadStore {
     /// line a linear one was read along), and whether every read has some.
     #[cfg(feature = "engine-rxing")]
     pub(crate) fn places(&self) -> (Vec<Vec<Point>>, bool) {
+        self.places_of(|_| true)
+    }
+
+    /// [`ReadStore::places`] of the reads that `family` names.
+    #[cfg(feature = "engine-rxing")]
+    pub(crate) fn places_of(&self, family: impl Fn(Symbology) -> bool) -> (Vec<Vec<Point>>, bool) {
         let mut places: Vec<Vec<Point>> = Vec::new();
         let mut every = true;
         for read in self.accepted() {
+            if !family(read.symbology) {
+                continue;
+            }
             let linear = read.symbology.is_linear();
             let before = places.len();
             places.extend(read.observations.iter().filter_map(|own| {
