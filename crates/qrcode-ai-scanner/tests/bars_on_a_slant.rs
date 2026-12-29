@@ -457,7 +457,8 @@ fn each_place_has_its_own_confirmations() {
     for (at, (text, widths)) in labels.into_iter().enumerate() {
         let middle = ((at % 3 * 400 + 200) as f64, (at / 3 * 400 + 200) as f64);
         let symbol = (Symbology::UpcE, text, widths);
-        picture.symbol(symbol, middle, 30.0, 3.0, 45.0);
+        // no bar is fine: no second size of a place confirms its read
+        picture.symbol(symbol, middle, 24.0, 4.0, 45.0);
     }
     for profile in [ScanProfile::Frame, ScanProfile::Fast] {
         let mut read = picture.read(profile);
