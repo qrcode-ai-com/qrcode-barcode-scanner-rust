@@ -4,7 +4,8 @@
   [engine changelog](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/v0.17.0/CHANGELOG.md)
   lists its changes. `scan` and `scanFrame` give far fewer wrong numbers on a
   small EAN, UPC or Code 128 barcode, and the right one on a label with a hidden
-  corner. Both read a Data Matrix that turns aside on a bottle.
+  corner. Both read a barcode at every angle, and a Data Matrix that turns aside
+  on a bottle.
 * `scan` reads small codes in photographs larger than 2,048 pixels a side, and
   more QR Codes right beside a lamp or its reflection.
 * A scan takes less time and gives the same report.
