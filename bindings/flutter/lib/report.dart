@@ -1364,7 +1364,8 @@ class PipelineTrace {
   /// report older than score_contract 5 (unknown, never false).
   final bool? budgetExhausted;
 
-  /// The capacities the scan reached, whatever the budget; null: a report
+  /// The capacities the scan reached. `occurrences` alone can also be true
+  /// for want of time: a QR Code shows that was not read. Null: a report
   /// older than pipeline 5 (unknown, never false).
   final Saturation? saturation;
 

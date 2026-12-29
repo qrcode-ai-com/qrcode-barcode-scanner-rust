@@ -1311,7 +1311,7 @@
         },
         "saturation": {
           "$ref": "#/$defs/Saturation",
-          "description": "The capacities the scan reached, independent of budget_exhausted. A true flag means something past that capacity is unknown, never absent. Pipeline 5 always writes it; absent on older reports: unknown, never false."
+          "description": "The capacities the scan reached. occurrences alone can also be true for want of time: a QR Code shows that was not read. A true flag means something past that capacity is unknown, never absent. Pipeline 5 always writes it; absent on older reports: unknown, never false."
         },
         "formats": {
           "type": "array",

@@ -61,6 +61,9 @@ const SAMPLES: usize = 1 << 16;
 /// The modules drawn around a code: the margin it asks for.
 const MARGIN: f32 = 4.0;
 
+/// The modules along a side of the smallest QR Code.
+const FEWEST: f32 = 21.0;
+
 /// From the center of a finder pattern to the edge of its code, in modules.
 const TO_THE_EDGE: f32 = 3.5;
 
@@ -395,9 +398,12 @@ fn grouped(
 
 impl Codes {
     /// Whether some of them are in none of the outlines `read`, or were not all
-    /// looked at.
+    /// looked at. Nothing is said of one of 17 modules a side, which no QR Code
+    /// has: a drawing with three eyes can have as many. It is read all the same,
+    /// since blur can take four of the modules of a small code away.
     pub(crate) fn are_left(&self, read: &[Vec<Point>]) -> bool {
-        self.more || !self.shown.iter().all(|own| own.is_one_of(read))
+        let is_left = |own: &Shown| own.modules >= FEWEST && !own.is_one_of(read);
+        self.more || self.shown.iter().any(is_left)
     }
 }
 
@@ -943,6 +949,59 @@ mod tests {
                     assert_eq!(codes(&plane, &read).shown.len(), 0, "{context}, a part");
                 }
             }
+        }
+    }
+
+    /// A drawing with three eyes and one mark between two of them counts as 17
+    /// modules a side. It is given to the readers, since blur can leave no more of
+    /// a small code, and no code is said to be left there.
+    #[test]
+    fn a_square_of_17_modules_is_read_and_not_said() {
+        let code = Drawn::new(1, (350.0, 210.0), 6.0, 0.0);
+        let mut drawing = Drawn::new(1, (350.0, 210.0), 6.0, 0.0);
+        let is_ink = |(x, y): (usize, usize)| {
+            let eye = |u: usize, v: usize| u.abs_diff(3).max(v.abs_diff(3)) != 2;
+            match (x, y) {
+                (0..7, 0..7) => eye(x, y),
+                (13.., 0..7) => eye(x - 13, y),
+                (0..7, 13..) => eye(x, y - 13),
+                _ => (x == 6 && (9..11).contains(&y)) || (y == 6 && (9..11).contains(&x)),
+            }
+        };
+        drawing.side = 20.0;
+        drawing.cells = (0..400).map(|at| is_ink((at % 20, at / 20))).collect();
+        for (own, modules, is_said) in [(drawing, 17.0, false), (code, 21.0, true)] {
+            let seen = codes(&page_of(255, &[(&own, 112, 0)]), &[]);
+            assert_eq!(seen.shown.len(), 1, "{modules} modules");
+            assert_eq!(seen.shown[0].modules, modules);
+            assert_eq!(seen.are_left(&[]), is_said, "{modules} modules");
+            assert!(!seen.are_left(&[own.outline(0.0)]));
+            // what was not looked at is said, whatever shows
+            let seen = Codes { more: true, ..seen };
+            assert!(seen.are_left(&[own.outline(0.0)]));
+        }
+    }
+
+    /// The module of a finder pattern is measured on seven of them. An eighth less
+    /// or more is one version more or less, and the timing pattern is then looked
+    /// for beside where it is: the next sizes are asked too.
+    #[test]
+    fn a_side_is_counted_where_the_module_is_measured_a_little_wrong() {
+        let code = Drawn::new(3, (350.0, 210.0), 8.0, 0.0);
+        let plane = page_of(255, &[(&code, 112, 0)]);
+        let (mut found, end) = super::patterns(&plane, &[], &CancelToken::new(), None);
+        assert_eq!((found.len(), end), (3, None));
+        // the one at the corner, the one beside it and the one below
+        found.sort_by_key(|own| (own.finder.y as u32 / 50, own.finder.x as u32));
+        for times in [0.86, 1.0, 1.14] {
+            let own = |nth: usize| {
+                let mut own = found[nth];
+                own.finder.module *= times;
+                own
+            };
+            let (mut left, [corner, along, down]) = (SAMPLES, [0, 1, 2].map(own));
+            let counted = timed(&plane, &corner, &along, &down, &mut left);
+            assert_eq!(counted, Some(29.0), "{times} times");
         }
     }
 

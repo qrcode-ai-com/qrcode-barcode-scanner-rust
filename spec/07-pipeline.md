@@ -806,7 +806,9 @@ Normative properties:
      copy: the report then says that it can lack one
      (`trace.saturation.occurrences`). `frame` asks and does not read, so it says
      that of every code that shows; the next picture of a camera is its second
-     look.
+     look. Three marks between two patterns make a side of 17 modules, which no QR
+     Code has. Blur can leave a small code no more, so it is read all the same, and
+     nothing is said of it: a drawing with three eyes can look like this.
    - *What bounds it.* The comparisons are bounded, by counts and not by the time,
      so an unbounded scan answers the same on every machine. At most 96 finder
      patterns outside the codes read are compared, the smallest squares first, and
@@ -825,9 +827,12 @@ Normative properties:
 
    What it does not find: a code with a finder pattern or both timing patterns out
    of sight, a Micro QR or an rMQR Code, a code whose modules are under two pixels
-   of the working plane, or under four when it lies near a diagonal, one that is
-   less than 40 grey levels from its ground, and any symbol that is not of the QR
-   family: a barcode or a Data Matrix on such a label is read as far as before.
+   of the working plane, or under four when it lies near a diagonal, some turned
+   ones of modules under two and a half, one that is less than 40 grey levels from
+   its ground, one so blurred, by some four tenths of a module or more, or under so
+   much grain that its timing pattern no longer changes at each module, and any
+   symbol that is not of the QR family: a barcode or a Data Matrix on such a label
+   is read as far as before.
    Nor does it ask a page where a QR Code was read at a place no reader measured:
    it could not tell that code from one more. None of these is said either.
 

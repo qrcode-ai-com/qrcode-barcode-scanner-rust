@@ -640,7 +640,10 @@ export interface PipelineTrace {
   total_ms: number;
   /** true: the budget cut planned work (partial). false: final. Absent before score_contract 5 (unknown); test === false. */
   budget_exhausted?: boolean;
-  /** The capacities the scan reached, whatever the budget. Absent before pipeline 5 (unknown, never false). */
+  /**
+   * The capacities the scan reached. `occurrences` alone can also be true for want of time: a QR Code shows that was
+   * not read. Absent before pipeline 5 (unknown, never false).
+   */
   saturation?: Saturation;
   /**
    * The symbologies the scan was restricted to (the `formats` option), each once, in Symbology order. ABSENT: no

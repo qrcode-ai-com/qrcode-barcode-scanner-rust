@@ -72,11 +72,12 @@ Machine-readable mirrors — load these directly in tools and agents:
   (a stage or attempt, a rescue candidate, a score cell, a knee
   bisection, an envelope probe, a region of the image an attempt reads) — partial. Absent on older reports:
   unknown, never final.
-  `saturation` (pipeline ≥ 5) says which capacities the scan reached,
-  whatever the budget: `reads` (distinct reads past a walk's 64, or refusal
+  `saturation` (pipeline ≥ 5) says which capacities the scan reached:
+  `reads` (distinct reads past a walk's 64, or refusal
   records that failed closed), `detections` (contents past the 16
   published), `occurrences` (a detection's copies incomplete, or a QR Code
-  that shows beside those read and is not one of them). A `true`
+  that shows beside those read and is not one of them). The last
+  one alone can be `true` for want of time, when such a code was seen and not read. A `true`
   flag means what was left out is unknown, not absent. Absent on older
   reports.
   `formats` lists the symbologies the scan was restricted to (the `formats`

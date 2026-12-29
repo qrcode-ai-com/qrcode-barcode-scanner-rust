@@ -2130,7 +2130,9 @@ impl Run<'_> {
     /// whether each has one.
     #[cfg(feature = "engine-rxing")]
     fn qr_places(&self, plane: &LumaImage) -> (Vec<Vec<Point>>, bool) {
-        let (mut read, every) = self.store.places_of(Symbology::is_qr_family);
+        // a Micro QR has one finder pattern: one read by mistake on that of a label
+        // would hide the code there
+        let (mut read, every) = self.store.places_of(|own| own == Symbology::QrCode);
         for point in read.iter_mut().flatten() {
             *point = rescaled_pixel(*point, self.orig, (plane.width(), plane.height()));
         }
@@ -9172,6 +9174,88 @@ mod second_look {
         let (report, _) = scanned(input(&on_labels(&[(b"one", 112)])), config);
         assert_eq!(texts(&report), [] as [&str; 0]);
         assert_eq!(report.trace.saturation, Some(Saturation::default()));
+    }
+
+    /// A scan asks for these codes when it looks at its working plane and QR Code
+    /// is among the symbologies it reads.
+    #[test]
+    fn a_scan_for_other_symbols_does_not_ask_for_a_label() {
+        let plane = Arc::new(on_labels(&[(b"one", 112)]));
+        for (formats, direct, asks) in [
+            (vec![], true, true),
+            (vec![Symbology::Ean13, Symbology::QrCode], true, true),
+            (vec![Symbology::QrCode], false, false),
+            (vec![Symbology::Ean13, Symbology::Code128], true, false),
+            (vec![Symbology::MicroQrCode], true, false),
+        ] {
+            let config = ScanConfig {
+                direct,
+                formats,
+                ..unbounded()
+            };
+            let grounds = StageFormats::of(&config).looks_at_grounds(&config, &plane);
+            assert_eq!(grounds.is_some(), asks, "{:?}, {direct}", config.formats);
+        }
+    }
+
+    /// A read of `symbology` that no other agrees with, at `place`.
+    fn read_at(symbology: Symbology, text: &str, place: Option<[(f32, f32); 4]>) -> Read {
+        let key = ContentKey {
+            raw: text.as_bytes().to_vec(),
+            eci: EciEvidence::NoEci,
+            fnc1: Fnc1::None,
+        };
+        let mut read = Read::new(symbology, key, EngineKind::Rxing, Rank::default());
+        read.observations.extend(place.map(|place| {
+            let place = place.map(|(x, y)| Point { x, y }).to_vec();
+            Observation {
+                footprint: Footprint::candidate(Kind::Quad, place, EngineKind::Rxing),
+                rank: Rank::default(),
+                side: 600,
+            }
+        }));
+        read
+    }
+
+    /// A code read at a place that no reader measured would be taken for one more:
+    /// a page with one is not asked.
+    #[test]
+    fn a_page_with_a_code_at_no_place_is_not_asked() {
+        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let somewhere = [(0.0, 0.0), (9.0, 0.0), (9.0, 9.0), (0.0, 9.0)];
+        for (place, is_asked) in [(None, false), (Some(somewhere), true)] {
+            let mut outcome = walked(&page);
+            outcome
+                .store
+                .collect(read_at(Symbology::QrCode, "elsewhere", place));
+            DONE.with_borrow_mut(Vec::clear);
+            outcome
+                .look_at_grounds(&page, &CancelToken::new(), None)
+                .unwrap();
+            assert_eq!(DONE.take().contains(&"ground"), is_asked);
+            let one = copies(&outcome).into_iter().find(|own| own.0 == "one");
+            assert_eq!(one, Some(("one", 1 + usize::from(is_asked))));
+            assert!(!outcome.trace.saturation.unwrap().occurrences);
+        }
+    }
+
+    /// A Micro QR read by mistake on one finder pattern of a label does not hide
+    /// the QR Code there.
+    #[test]
+    fn a_micro_qr_read_on_a_label_does_not_hide_its_code() {
+        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        // the finder pattern of the second label, and four modules more
+        let (left, top) = (20.0 + 284.0 + 32.0, 20.0 + 32.0);
+        let (right, bottom) = (left + 88.0, top + 88.0);
+        let place = [(left, top), (right, top), (right, bottom), (left, bottom)];
+        let mut outcome = walked(&page);
+        let read = read_at(Symbology::MicroQrCode, "409256", Some(place));
+        outcome.store.collect(read);
+        outcome
+            .look_at_grounds(&page, &CancelToken::new(), None)
+            .unwrap();
+        assert!(copies(&outcome).contains(&("one", 2)));
+        assert!(!outcome.trace.saturation.unwrap().occurrences);
     }
 
     /// The question is asked whatever the time, and the read it calls for does not

@@ -225,7 +225,7 @@ format and the place where the engine measured it.
 | `score` | How well a QR code will scan, from 0 to 100. `None` means it was not measured, never zero. |
 | `hints` | What would make the QR code easier to scan. |
 | `trace.budget_exhausted` | `Some(true)` when the time budget stopped the search before its end. |
-| `trace.saturation` | Whether a limit was reached, such as more than sixteen different contents. |
+| `trace.saturation` | Whether a limit was reached, such as more than sixteen different contents, or a QR code shows that was not read. |
 
 A linear barcode can have two end points instead of four corners. The score is a software
 measurement for QR codes; it does not replace a hardware barcode verifier.

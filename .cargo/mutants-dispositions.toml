@@ -970,7 +970,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2491
+line = 2493
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -982,7 +982,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 3174
+line = 3176
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -1511,7 +1511,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2670
+line = 2672
 column = 49
 mutation = "replace * with / in Run<'_>::small_copy"
 category = "equivalent"

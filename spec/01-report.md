@@ -741,8 +741,10 @@ not given when `quiet_zone` is clear for two modules on every side
   "budget_exhausted": boolean,   // score_contract ≥ 5: true = the budget prevented planned work,
                                  // the report is partial; false = final (02-profiles.md § Budget).
                                  // ABSENT on older reports: unknown, never false
-  "saturation": {                // pipeline ≥ 5: the capacities the scan reached, whatever
-                                 // the budget. ABSENT on older reports: unknown, never false
+  "saturation": {                // pipeline ≥ 5: the capacities the scan reached.
+                                 // `occurrences` alone can also be true for want of time: a
+                                 // QR Code shows that was not read. ABSENT on older reports:
+                                 // unknown, never false
     "reads":       boolean,      // distinct reads past a walk's 64 were counted, not reconciled,
                                  // or the refusal records failed closed (07-pipeline.md property 6)
     "detections":  boolean,      // contents past the 16 published detections were left out

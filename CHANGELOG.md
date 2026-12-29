@@ -168,8 +168,10 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     `fast` and `full` and on 7 in `frame`: a QR Code that was not read is on each;
   - some codes stay out of its reach, and the report does not say so: a barcode or a
     Data Matrix on such a label; a QR Code with a corner out of sight; one of
-    modules under two pixels, or under four near a diagonal. Of 644 drawn sheets
-    with modules of 3 pixels turned by 43 degrees, 215 still lack a copy;
+    modules under two pixels, or under four near a diagonal; one that is blurred by
+    some four tenths of a module or more, or under strong grain; one less than 40
+    grey levels from its label. Of 644 drawn sheets with modules of 3 pixels turned
+    by 43 degrees, 215 still lack a copy;
   - a picture where nothing is read is not asked, and `versions.pipeline` is 8.
 - **A turned ITF barcode no longer comes back as a part of its number.** An ITF
   has no check digit that the reader can hold it to, so a part of one can pass

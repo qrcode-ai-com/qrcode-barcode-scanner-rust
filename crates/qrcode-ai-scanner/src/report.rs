@@ -1173,8 +1173,9 @@ pub struct PipelineTrace {
         serde(default, skip_serializing_if = "Option::is_none")
     )]
     pub budget_exhausted: Option<bool>,
-    /// The capacities the scan reached, independent of the budget. `None`:
-    /// unknown, a report older than pipeline 5; this crate always writes
+    /// The capacities the scan reached. [`Saturation::occurrences`] alone can
+    /// also be `true` for want of time: a QR Code shows that was not read.
+    /// `None`: unknown, a report older than pipeline 5; this crate always writes
     /// `Some`.
     #[cfg_attr(
         feature = "serde",

@@ -69,8 +69,9 @@ class ScanReport(TypedDict):
     report); absent on reports older than score_contract 5 (unknown, never
     ``False``). ``trace["saturation"]`` (pipeline 5): ``reads``,
     ``detections`` and ``occurrences`` booleans, ``True`` when that capacity
-    was reached and something past it is unknown; independent of the
-    budget."""
+    was reached and something past it is unknown. ``occurrences`` is also
+    ``True`` when a QR Code shows beside those read and is not one of them,
+    if only because the time ended before it was read."""
     versions: dict[str, Any]
 
 class Capabilities(TypedDict):
