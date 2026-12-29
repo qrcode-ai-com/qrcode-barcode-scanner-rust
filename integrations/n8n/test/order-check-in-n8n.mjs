@@ -23,7 +23,7 @@ import { createRequire } from 'node:module';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { covered } from './canvas-room.mjs';
+import { covered, crossed } from './canvas-room.mjs';
 
 const { values: args } = parseArgs({ options: { image: { type: 'string' }, work: { type: 'string' }, screenshot: { type: 'string' } } });
 for (const name of ['image', 'work']) if (!args[name]) throw new Error(`--${name} is required`);
@@ -44,7 +44,7 @@ chmodSync(mailbox, 0o777); // the image runs as the user node, the runner's user
 copyFileSync(new URL('mail-sink.mjs', here), join(work, 'mail-sink.mjs'));
 const PHOTOS = {
 	mixed: label('mixed-code128-qr.png'), // a QR code with a link, and the Code 128 STOCK-4827
-	parcel: fileURLToPath(new URL('../../../docs/assets/scenes/parcel.jpg', here)), // the photo of the setup note, with the same two codes
+	parcel: fileURLToPath(new URL('../../../docs/assets/n8n/parcel.jpg', here)), // the photo of the setup note, with the same two codes
 	blueMug: label('code128-stock-4827.png'),
 	redMug: label('code128.png'), // QRCAI-0042
 	pair: label('ean13-addon5-code128.png'), // the EAN 5901234123457 and STOCK-4827
@@ -106,7 +106,7 @@ try {
 
 	// 1. A throwaway owner, signed in in the browser that does everything below.
 	browser = await chromium.launch();
-	const context = await browser.newContext({ viewport: { width: 5200, height: 1700 }, colorScheme: 'light' });
+	const context = await browser.newContext({ viewport: { width: 5200, height: 1900 }, colorScheme: 'light' });
 	const page = await context.newPage();
 	page.setDefaultTimeout(60000);
 	await page.goto(`${base}/setup`);
@@ -161,32 +161,25 @@ try {
 	const table = async (name) => (await rest('GET', `/projects/${project.id}/data-tables`)).data.find((row) => row.name === name);
 	const rows = async (name) => (await rest('GET', `/projects/${project.id}/data-tables/${(await table(name)).id}/rows?take=100`)).data
 		.sort((a, b) => a.id - b.id).map(({ id: row, createdAt, updatedAt, ...columns }) => columns);
-	const example = { order_number: '1042', item: 'Blue mug', code: 'STOCK-4827', quantity: 1 };
+	const example = { order_number: '1042', item: 'Winter lemons', code: 'STOCK-4827', quantity: 1 };
 	for (let time = 0; time < 2; time++) {
-		await press('Run this once');
+		await press('Start the setup');
 		assert.deepEqual(await rows('label_check_orders'), [example], 'run once or twice, the example is there once');
 	}
 	const credential = await rest('POST', '/credentials', { name: 'Test mail', type: 'smtp', data: { user: '', password: '', host: 'mail', port: 2525, secure: false, disableStartTls: true, hostName: '' } });
 	const senders = saved.nodes.filter((node) => node.type.endsWith('.emailSend'));
-	assert.deepEqual(senders.map((node) => node.name).sort(), ['Send the daily summary', 'Send the difference to the team']);
+	assert.deepEqual(senders.map((node) => node.name).sort(), ['Email the daily summary', 'Email the problem to the team']);
 	for (const node of senders) node.credentials = { smtp: { id: credential.id, name: credential.name } };
 	saved = await rest('GET', `/workflows/${flow.id}`).then(({ versionId }) => rest('PATCH', `/workflows/${flow.id}`, { nodes: saved.nodes, connections: saved.connections, versionId }));
 	await rest('POST', `/workflows/${flow.id}/activate`, { versionId: saved.versionId });
-	await rest('POST', `/projects/${project.id}/data-tables/${(await table('label_check_orders')).id}/insert`, { returnType: 'count', data: [
-		{ order_number: '1043', item: 'Red mug', code: 'QRCAI-0042', quantity: 1 },
-		{ order_number: '1044', item: 'Blue mug', code: 'STOCK-4827', quantity: 1 },
-		{ order_number: '1044', item: 'Gift box', code: '5901234123457', quantity: 1 },
-		{ order_number: '1045', item: 'Blue mug', code: 'STOCK-4827', quantity: 1 },
-		{ order_number: '1045', item: 'Blue mug, second box', code: 'STOCK-4827', quantity: 1 },
-	] });
 
 	// The canvas as this n8n draws it: every note, node and name has its own room.
 	await page.goto(`${base}/workflow/${flow.id}`);
 	await drawn.waitFor();
 	await page.locator('[data-test-id="zoom-to-fit"]').click();
 	await wait(1500);
-	const crowded = await covered(page);
-	console.log(`canvas: ${crowded.length ? crowded.join('; ') : 'nothing covers anything else'}`);
+	const crowded = [...await covered(page), ...await crossed(page)];
+	console.log(`canvas: ${crowded.length ? crowded.join('; ') : 'nothing covers anything else, no line crosses another'}`);
 	if (args.screenshot) {
 		// The part of the canvas that holds the workflow, without the buttons of the editor.
 		const boxes = await page.locator('.vue-flow__node').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().toJSON()));
@@ -196,6 +189,7 @@ try {
 		console.log(`canvas ${args.screenshot} sha256 ${createHash('sha256').update(readFileSync(args.screenshot)).digest('hex')}`);
 	}
 	assert.deepEqual(crowded, []);
+	await page.setViewportSize({ width: 1280, height: 800 });
 
 	// 4. The mailbox: every message as it was sent.
 	let read = 0;
@@ -231,8 +225,8 @@ try {
 	await press('Every day at 17:00');
 	{
 		const { subject, html, from, to } = await nextMessage();
-		assert.deepEqual([subject, from, to], ['Label checks today: none', 'label-check@example.com', 'team@example.com']);
-		assert.match(html, /No order was checked today\./);
+		assert.deepEqual([subject, from, to], ['Label checks today: none, 1 never checked', 'label-check@example.com', 'team@example.com']);
+		assert.match(html, /No order was checked today\.<\/p><p>Loaded today and never checked: 1042<\/p>/);
 	}
 
 	// A photo of 24 megapixels, as phones take them. The scanner refuses more than 16.
@@ -263,14 +257,20 @@ try {
 		if (await allow.count()) { consents++; await allow.click(); await send.waitFor(); }
 		return send;
 	};
+	let card;
 	/** Press the button and read the page that ends the form: its title, then its lines. */
 	const answer = async (send) => {
 		await send.click();
 		await phone.waitForURL(/\/form-waiting\//);
 		const text = await until('the last page', async () => (await phone.locator('body').innerText()).trim());
+		card = await phone.locator('.card').evaluate((box) => {
+			const { left, right } = box.getBoundingClientRect();
+			return { fits: left >= 0 && right <= document.documentElement.clientWidth && document.documentElement.scrollWidth <= document.documentElement.clientWidth, back: getComputedStyle(box).backgroundColor, ink: getComputedStyle(box.querySelector('h1')).color };
+		});
+		assert.ok(card.fits, `wider than the phone: ${text}`);
 		return text.split('\n').map((line) => line.trim()).filter(Boolean);
 	};
-	const RESULTS = ['Missing label', 'Wrong number of labels', 'Wrong code', 'Take these photos again', 'Scanner problem', 'Order not in the list'];
+	const RESULTS = ['Report a missing label', 'Report a wrong number', 'Report a wrong code', 'Explain what failed', 'Show that the order is unknown'];
 	const receipt = [];
 	/** One parcel: the page, the branches that ran, the messages sent and the row of the log. */
 	const check = async (what, order, photos, expected) => {
@@ -284,20 +284,54 @@ try {
 		const log = (await rows('label_check_log')).slice(logged).map((row) => [row.order_number, row.checked_by, row.result, row.missing, row.wrong_number, row.wrong_code, row.photos]);
 		const got = { page: shown, branches: RESULTS.filter((name) => ran[name]), messages: messages() - read, log };
 		if (typeof expected.page === 'function') { assert.ok(expected.page(shown), `${what}: ${shown.join(' / ')}`); got.page = expected.page = shown; }
+		if (expected.log) {
+			const back = { right: 'rgb(11, 122, 62)', difference: 'rgb(194, 50, 28)' }[expected.log[0]] ?? 'rgb(138, 90, 0)';
+			assert.deepEqual([card.back, card.ink], [back, 'rgb(255, 255, 255)'], `the color of the answer: ${what}`);
+		}
 		assert.deepEqual(got, { ...expected, log: expected.log ? [[order, 'Ana Packer', ...expected.log]] : [] }, what);
 		receipt.push({ what, order, photos, ...got });
 		console.log(`${what}: ${shown[0]}`);
 		return ran;
 	};
+	// The orders of the day, from files. The table is read after each one.
+	const load = async (name, content) => {
+		const file = join(work, name);
+		writeFileSync(file, content);
+		const [{ id: before }] = (await rest('GET', '/executions?limit=1')).results;
+		const send = await openForm(`${base}/form/load-orders`, 'Load the orders');
+		await phone.locator('input[type=file]').setInputFiles(file);
+		const shown = await answer(send);
+		await finished(before);
+		console.log(`${name}: ${shown.join(' / ')}`);
+		return shown;
+	};
+	const list = () => rows('label_check_orders').then((all) => all.map((row) => [row.order_number, row.item, row.code, row.quantity]));
+	const first = [['1042', 'Winter lemons', 'STOCK-4827', 1]];
+	assert.deepEqual(await load('semicolons.csv', 'order_number;item;code;quantity\n1043;Red mug;QRCAI-0042;1\n'),
+		['Nothing was loaded.', 'The columns of this file are separated by semicolons. Set the option Delimiter of the step "Read the CSV file" to ; and load the file again.']);
+	assert.deepEqual(await load('columns.csv', 'order,item\n1043,Red mug\n'), ['Nothing was loaded.', 'The first row must name the columns: order_number, item, code, quantity.']);
+	assert.deepEqual(await load('empty.csv', 'order_number,item,code,quantity\n'), ['Nothing was loaded.', 'The first row must name the columns: order_number, item, code, quantity.']);
+	assert.deepEqual(await load('torn.csv', 'order_number,item,code,quantity\n1043,Red mug\n'), ['Nothing was loaded.', 'This file cannot be read as CSV. Check that every row has the same number of columns.']);
+	assert.deepEqual(await load('no-order.csv', 'order_number,item,code,quantity\n1043,Red mug,QRCAI-0042,1\n,Gift box,5901234123457,1\n'), ['Nothing was loaded.', 'A line has no order number: "Gift box".']);
+	assert.deepEqual(await list(), first, 'a refused file changes nothing');
+	assert.deepEqual(await load('mixed.csv', 'order_number,item,code,quantity\n1043,Old mug,OLD-1,3\n1046,Gift box,5.90123E+12,1\n1047,<b>Lamp,LAMP-1,0\n1047,Bulb,,1\n'), ['1 order loaded, 1 code to pack.',
+		'Order 1046 is left out: a spreadsheet shortened the code "5.90123E+12". Format that column as text and export the file again.',
+		'Order 1047 is left out: the quantity "0" is not a whole number above 0; no code for "Bulb".']);
+	assert.deepEqual(await list(), [...first, ['1043', 'Old mug', 'OLD-1', 3]], 'an order with one doubtful line is not half loaded');
+	// A file as Excel writes it: a byte order mark, Windows line ends, quoted commas, an empty row, a code printed on two lines of one order.
+	assert.deepEqual(await load('orders.csv', '\ufeffOrder_Number,Item,Code,Quantity\r\n1043,Red mug,QRCAI-0042,1\r\n1044,"Winter lemons",STOCK-4827,1\r\n1044,"Gift box, large",5901234123457,\r\n,,,\r\n1045,Winter lemons, STOCK-4827 ,1\r\n1045,"Winter lemons, second box",STOCK-4827,1\r\n'),
+		['3 orders loaded, 4 codes to pack.', 'The packers can start.']);
+	assert.deepEqual(await list(), [...first, ['1043', 'Red mug', 'QRCAI-0042', 1], ['1044', 'Winter lemons', 'STOCK-4827', 1], ['1044', 'Gift box, large', '5901234123457', 1], ['1045', 'Winter lemons', 'STOCK-4827', 2]], 'a loaded order replaces the old one');
+
 	const right = (order) => ({ page: [`Order ${order} is right. Close the parcel.`], branches: [], messages: 0, log: ['right', 0, 0, 0, 1] });
 	const stop = (order) => `Stop. Order ${order} is not right yet.`;
-	const again = (...lines) => ({ page: ['Take the photo again.', ...lines], branches: ['Take these photos again'], messages: 0 });
+	const again = (...lines) => ({ page: ['Take the photo again.', ...lines], branches: ['Explain what failed'], messages: 0 });
 	const NO_CODE = 'no code found. Move closer, avoid glare and keep the whole label in the picture.';
 	const NOT_A_PHOTO = 'this file is not a photo the scanner can read.';
 
 	await check('one photo with the right code and a link', '1042', ['mixed'], {
 		page: [stop('1042'), 'Wrong code: https[:]//qrc-ai[.]com/76xMa in photo 1 (mixed-code128-qr.png). No order has it.'],
-		branches: ['Wrong code'], messages: 1, log: ['difference', 0, 0, 1, 1] });
+		branches: ['Report a wrong code'], messages: 1, log: ['difference', 0, 0, 1, 1] });
 	const difference = await nextMessage();
 	assert.equal(difference.subject, stop('1042'));
 	assert.deepEqual(difference.lines, ['Wrong code: https[:]//qrc-ai[.]com/76xMa in photo 1 (mixed-code128-qr.png). No order has it.', 'https[:]//qrc-ai[.]com/76xMa: ignore it or count it as an item']);
@@ -305,8 +339,8 @@ try {
 	assert.deepEqual(difference.pictures, [pixels(readFileSync(PHOTOS.mixed))], 'the photo, which n8n encoded again at its own size');
 
 	await check('the label of another item', '1042', ['redMug'], {
-		page: [stop('1042'), 'Missing: Blue mug, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.'],
-		branches: ['Missing label', 'Wrong code'], messages: 1, log: ['difference', 1, 0, 1, 1] });
+		page: [stop('1042'), 'Missing: Winter lemons, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.'],
+		branches: ['Report a missing label', 'Report a wrong code'], messages: 1, log: ['difference', 1, 0, 1, 1] });
 	assert.equal((await nextMessage()).lines[1], 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.');
 	await check('the right label', '1042', ['blueMug'], right('1042'));
 	await check('two codes in one photo', '1044', ['pair'], right('1044'));
@@ -314,13 +348,13 @@ try {
 	await check('a file that is not an image', '1042', ['notes'], { ...again(`Photo 1 (notes.png): ${NOT_A_PHOTO}`), log: ['photo again', 0, 0, 0, 1] });
 	await check('good photos and bad ones', '1042', ['blueMug', 'notes', 'blank'], { ...again(`Photo 1 (blank.png): ${NO_CODE}`, `Photo 3 (notes.png): ${NOT_A_PHOTO}`), log: ['photo again', 0, 0, 0, 3] });
 	await check('one label of two', '1045', ['blueMug'], {
-		page: [stop('1045'), 'Wrong number: Blue mug, code STOCK-4827. 1 seen, 2 ordered.'],
-		branches: ['Wrong number of labels'], messages: 1, log: ['difference', 0, 1, 0, 1] });
+		page: [stop('1045'), 'Wrong number: Winter lemons, code STOCK-4827. 1 seen, 2 ordered.'],
+		branches: ['Report a wrong number'], messages: 1, log: ['difference', 0, 1, 0, 1] });
 	await nextMessage();
 	await check('the same label in two photos', '1045', ['blueMug', 'blueMug'], { ...right('1045'), log: ['right', 0, 0, 0, 2] });
 	await check('an order nobody knows', '9999', ['blueMug'], {
 		page: ['This order is not in the list.', 'Check the number on the packing slip and send the photos again.'],
-		branches: ['Order not in the list'], messages: 0 });
+		branches: ['Show that the order is unknown'], messages: 0 });
 
 	// 7. A person teaches a code through the link of the message. The next check knows it.
 	const teach = async (url, action, countsAs = '') => {
@@ -337,47 +371,54 @@ try {
 	assert.equal(await teach(lesson('SUPPLIER-1'), COUNT), 'Nothing was saved.');
 	assert.equal(await teach(difference.links[0], IGNORE), 'Saved.');
 	assert.equal(await teach(lesson('https://qrcode-ai.com/pdf417'), COUNT, 'STOCK-4827'), 'Saved.');
+	assert.equal(await teach(lesson('https://qrcode-ai.com'), IGNORE), 'Saved.');
 	assert.deepEqual(await rows('label_check_codes'), [
 		{ code: 'https://qrc-ai.com/76xMa', action: 'ignore', counts_as: '', taught_by: 'owner@example.com' },
 		{ code: 'https://qrcode-ai.com/pdf417', action: 'count as', counts_as: 'STOCK-4827', taught_by: 'owner@example.com' },
+		{ code: 'https://qrcode-ai.com', action: 'ignore', counts_as: '', taught_by: 'owner@example.com' },
 	]);
 	await check('the first photo again, its link taught', '1042', ['mixed'], right('1042'));
 	await check('the photo of a parcel of the setup note', '1042', ['parcel'], right('1042'));
 	await check('a code that stands for another', '1042', ['pdf417'], right('1042'));
-	assert.equal(consents, 2, 'n8n asked once for each form');
+	assert.equal(consents, 3, 'n8n asked once for each form');
+	// The ignored link is now an item of an order: it counts as itself again.
+	assert.deepEqual(await load('taught.csv', 'order_number,item,code,quantity\n1048,Winter lemons,STOCK-4827,1\n1048,Sticker,https://qrc-ai.com/76xMa,1\n'), ['1 order loaded, 2 codes to pack.', 'The packers can start.']);
+	await check('an ignored code that an order asks for', '1048', ['mixed'], right('1048'));
+	await check('the same photo for another order', '1042', ['mixed'], right('1042'));
 
 	// The copies of a code can be unsure in a large picture. The page then says so, and never less.
 	const ran = await check('a photo of 24 megapixels', '1042', ['large'], { ...right('1042'), page: ([title, line]) =>
 		title === 'Order 1042 is right. Close the parcel.' ? line === undefined
 			: title === 'The codes of order 1042 are right. Count the labels by hand.' && line === 'In photo 1 (large.jpg), the scanner read every code, but is not sure how many labels carry it.' });
-	assert.equal(ran['Read the codes'].length, 1);
+	assert.equal(ran['Read the codes in the photo'].length, 1);
 
 	// 8. A scan cut by its time budget, then the scanner stopped, then the mail server. None may pass
 	// for a good parcel. The scan of this photo takes about 0.4 s of processor time and its budget is
 	// 4 s: a 25th of a processor makes it last about 10 s, past the budget and before n8n's 30 s.
 	docker('update', '--cpus', '0.04', names.scanner);
 	await check('a scan that takes too long', '1042', ['mixed'], {
-		page: ['Order 1042 is not checked. Check it by hand.', 'The scan took too long and was stopped.'], branches: ['Scanner problem'], messages: 1, log: ['not checked', 0, 0, 0, 1] });
+		page: ['Order 1042 is not checked. Check it by hand.', 'The scan took too long and was stopped.'], branches: ['Explain what failed'], messages: 1, log: ['not checked', 0, 0, 0, 1] });
 	assert.deepEqual((await nextMessage()).lines, ['The scan took too long and was stopped.']);
 	docker('update', '--cpus', '2', names.scanner);
 	docker('stop', '-t', '2', names.scanner);
 	await check('the scanner stopped', '1042', ['blueMug'], {
-		page: ['Order 1042 is not checked. Check it by hand.', 'The scanner did not answer.'], branches: ['Scanner problem'], messages: 1, log: ['not checked', 0, 0, 0, 1] });
+		page: ['Order 1042 is not checked. Check it by hand.', 'The scanner did not answer.'], branches: ['Explain what failed'], messages: 1, log: ['not checked', 0, 0, 0, 1] });
 	assert.equal((await nextMessage()).subject, 'Order 1042 is not checked. Check it by hand.');
 	docker('start', names.scanner);
 	await until('the scanner ready', () => docker('inspect', '-f', '{{.State.Health.Status}}', names.scanner) === 'healthy');
 	docker('stop', '-t', '2', names.mail);
 	await check('the mail server stopped', '1042', ['redMug'], {
-		page: [stop('1042'), 'Missing: Blue mug, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.', 'The message to the team could not be sent. Tell them yourself.'],
-		branches: ['Missing label', 'Wrong code'], messages: 0, log: ['difference', 1, 0, 1, 1] });
+		page: [stop('1042'), 'Missing: Winter lemons, code STOCK-4827. 1 to pack.', 'Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.', 'The message to the team could not be sent. Tell them yourself.'],
+		branches: ['Report a missing label', 'Report a wrong code'], messages: 0, log: ['difference', 1, 0, 1, 1] });
 	docker('start', names.mail);
 
 	// 9. The summary of the day. Order 1042 was right before its last check, which was not.
 	await press('Every day at 17:00');
 	const summary = await nextMessage();
-	assert.equal(summary.subject, 'Label checks today: 3 orders, 1 still open');
-	assert.deepEqual(summary.numbers, { 'Orders checked': 3, 'Orders right': 2, 'Orders still open': 1, 'Missing labels': 2, 'Wrong numbers of labels': 1, 'Wrong codes': 3, 'Photos taken again': 3, 'Checks stopped by the scanner': 2 });
-	assert.deepEqual(summary.lines, ['1042 (Ana Packer): Missing: Blue mug, code STOCK-4827. 1 to pack. | Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.']);
+	assert.equal(summary.subject, 'Label checks today: 4 orders, 1 still open, 1 never checked');
+	assert.deepEqual(summary.numbers, { 'Orders checked': 4, 'Orders right': 3, 'Orders still open': 1, 'Orders never checked': 1, 'Missing labels': 2, 'Wrong numbers of labels': 1, 'Wrong codes': 3, 'Photos taken again': 3, 'Checks stopped by the scanner': 2 });
+	assert.deepEqual(summary.lines, ['1042 (Ana Packer): Missing: Winter lemons, code STOCK-4827. 1 to pack. | Wrong code: QRCAI-0042 in photo 1 (code128.png). It is Red mug, as on order 1043.']);
+	assert.match(summary.html, /<p>Loaded today and never checked: 1043<\/p>/);
 	assert.equal(messages(), read, 'no message was left unread');
 	writeFileSync(join(work, 'order-check.json'), JSON.stringify({ n8n: version, scanner: SCANNER, template: sha(TEMPLATE), checks: receipt, summary: summary.numbers }, null, 2));
 
@@ -388,7 +429,7 @@ try {
 		if (!error.message.includes('HTTP 409')) throw error;
 	}));
 	assert.deepEqual(await rest('GET', '/workflows'), []);
-	console.log(`n8n ${version}: template imported, set up, ${receipt.length} parcels checked, 5 lessons, 2 summaries, deleted`);
+	console.log(`n8n ${version}: template imported, set up, ${receipt.length} parcels checked, 6 lessons, 2 summaries, deleted`);
 } catch (error) {
 	execFileSync('docker', ['logs', '--tail', '40', names.n8n], { stdio: 'inherit' });
 	throw error;

@@ -1,6 +1,6 @@
 # Pictures for n8n
 
-The canvases of two workflows, and four pictures for the page of a template that checks a packed order before the parcel is closed.
+The canvases of two workflows, and four pictures for the page of a template that [checks a packed order](https://n8n.io/workflows/26220-check-packed-orders-from-qr-and-barcodes-with-a-self-hosted-scanner-and-email/) before the parcel is closed.
 
 | Picture | What it shows |
 | --- | --- |

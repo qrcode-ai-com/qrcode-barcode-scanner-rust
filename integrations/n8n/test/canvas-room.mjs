@@ -65,3 +65,31 @@ export const covered = (view) => view.evaluate(() => {
 	});
 	return [...found];
 });
+
+/** The pairs of lines that cross each other, in words. Two lines that leave or reach the same step may meet beside it. */
+export const crossed = (view) => view.evaluate(() => {
+	const scale = new DOMMatrix(getComputedStyle(document.querySelector('.vue-flow__transformationpane')).transform).a;
+	const lines = [...document.querySelectorAll('.vue-flow__edge')].map((edge) => {
+		const path = edge.querySelector('.vue-flow__edge-path');
+		const [matrix, length] = [path.getScreenCTM(), path.getTotalLength()];
+		const points = Array.from({ length: Math.ceil(length / 6) + 1 }, (_, step) => {
+			const { x, y } = path.getPointAtLength(Math.min(length, step * 6)).matrixTransform(matrix);
+			return [x, y];
+		});
+		return { points, name: edge.getAttribute('data-id') ?? edge.id ?? '' };
+	});
+	const side = ([ax, ay], [bx, by], [cx, cy]) => Math.sign((bx - ax) * (cy - ay) - (by - ay) * (cx - ax));
+	const near = ([ax, ay], [bx, by]) => Math.hypot(ax - bx, ay - by) < 24 * scale;
+	const found = new Set();
+	lines.forEach((one, index) => {
+		for (const two of lines.slice(index + 1)) {
+			const ends = [one.points[0], one.points.at(-1)].filter((end) => near(end, two.points[0]) || near(end, two.points.at(-1)));
+			for (let i = 1; i < one.points.length; i++) for (let j = 1; j < two.points.length; j++) {
+				const [a, b, c, d] = [one.points[i - 1], one.points[i], two.points[j - 1], two.points[j]];
+				if (Math.max(a[0], b[0]) < Math.min(c[0], d[0]) || Math.max(c[0], d[0]) < Math.min(a[0], b[0])) continue;
+				if (side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0 && !ends.some((end) => near(end, a))) found.add(`the lines ${one.name} and ${two.name} cross`);
+			}
+		}
+	});
+	return lines.length > 1 ? [...found] : ['no line was found'];
+});

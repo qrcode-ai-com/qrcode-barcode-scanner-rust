@@ -171,6 +171,8 @@ An AI Agent can use the node as a tool. The agent gives its tools no image, so s
 
 The [label check workflow](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/tree/main/integrations/n8n/template) compares a folder of label images with the reference you expect.
 
+To check a parcel before it is closed, import [Check packed orders](https://n8n.io/workflows/26220-check-packed-orders-from-qr-and-barcodes-with-a-self-hosted-scanner-and-email/) from the n8n template library. The packer photographs the labels with a phone, and the workflow says what is missing or wrong. It uses n8n's own nodes and calls the scanner in its Docker image, so it needs no community node.
+
 ## Guides, and scanning without n8n
 
 The step by step guides cover [QR codes in n8n](https://qrcode-ai.com/en-US/qr-code-scanner/integrations/n8n) and [barcodes in n8n](https://qrcode-ai.com/en-US/barcode-scanner/integrations/n8n).
