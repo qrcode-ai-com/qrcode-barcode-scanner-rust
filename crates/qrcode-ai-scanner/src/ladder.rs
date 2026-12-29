@@ -2535,19 +2535,21 @@ impl Run<'_> {
 }
 
 /// Count the passes of a look, `look`, with the direct stage of the walk, the
-/// last of `stages`, or as a stage of their own where it had none.
-fn joined(stages: &mut Vec<StageTrace>, mut look: Vec<StageTrace>) {
-    match stages.last_mut() {
-        Some(direct) if direct.stage == "direct" => {
-            for pass in look {
-                direct.transforms_tried += pass.transforms_tried;
-                direct.ms += pass.ms;
-                direct.detections_found = direct
-                    .detections_found
-                    .saturating_add(pass.detections_found);
-            }
-        }
-        _ => stages.append(&mut look),
+/// last of `stages`, or as one stage of their own where it had none.
+fn joined(stages: &mut Vec<StageTrace>, look: Vec<StageTrace>) {
+    let mut look = look.into_iter();
+    if stages.last().is_none_or(|last| last.stage != "direct") {
+        stages.extend(look.next());
+    }
+    let Some(direct) = stages.last_mut() else {
+        return;
+    };
+    for pass in look {
+        direct.transforms_tried += pass.transforms_tried;
+        direct.ms += pass.ms;
+        direct.detections_found = direct
+            .detections_found
+            .saturating_add(pass.detections_found);
     }
 }
 
@@ -9718,6 +9720,95 @@ mod slanted_look {
             // the walk is back on its own image
             assert!(run.window.is_none());
         }
+    }
+
+    /// The bars of a code read at a place no reader measured would be taken for
+    /// another's.
+    #[test]
+    fn it_is_not_asked_where_the_place_of_a_code_is_unknown() {
+        let (img, config) = (slanted(), unbounded(&ScanProfile::Fast));
+        let cancel = CancelToken::new();
+        for (is_measured, is_asked) in [(true, true), (false, false)] {
+            let mut run = Run::new(&cancel, None, (900, 600), Seed::default());
+            let key = ContentKey {
+                raw: b"01".to_vec(),
+                eci: EciEvidence::NoEci,
+                fnc1: Fnc1::None,
+            };
+            let rank = Rank {
+                attempt: 0,
+                source: 0,
+                index: 0,
+            };
+            let mut own = Read::new(Symbology::Code39, key, EngineKind::Rxing, rank);
+            let line = [(10.0, 5.0), (90.0, 5.0)].map(|(x, y)| Point { x, y });
+            let footprint = Footprint::candidate(Kind::Segment, line.to_vec(), EngineKind::Rxing);
+            own.observations = vec![Observation {
+                footprint,
+                rank,
+                side: 900,
+            }];
+            own.observations.retain(|_| is_measured);
+            run.store.collect(own);
+            assert_eq!(looked(&mut run, &img, &config).unwrap() > 0, is_asked);
+        }
+    }
+
+    #[test]
+    fn its_reads_count_as_one_direct_stage() {
+        let stage = |stage: &str, transforms_tried, detections_found| StageTrace {
+            stage: stage.to_owned(),
+            transforms_tried,
+            ms: 2.0,
+            detections_found,
+        };
+        let told = |own: Vec<StageTrace>, look: Vec<StageTrace>| {
+            let mut stages = own;
+            joined(&mut stages, look);
+            let told = stages.into_iter();
+            let told = told.map(|own| {
+                let ms = own.ms.to_bits();
+                (own.stage, own.transforms_tried, ms, own.detections_found)
+            });
+            told.collect::<Vec<_>>()
+        };
+        let pyramid = || stage("pyramid", 1, 0);
+        let line = |stage: &str, tried: u32, ms: f64, found: u32| {
+            (stage.to_owned(), tried, ms.to_bits(), found)
+        };
+        let look = || {
+            vec![
+                stage("direct", 1, 1),
+                stage("direct", 1, 0),
+                stage("direct", 1, 2),
+            ]
+        };
+        let first = line("pyramid", 1, 2.0, 0);
+        assert_eq!(
+            told(vec![pyramid()], look()),
+            [first.clone(), line("direct", 3, 6.0, 3)]
+        );
+        assert_eq!(
+            told(vec![pyramid(), stage("direct", 1, 4)], look()),
+            [first.clone(), line("direct", 4, 8.0, 7)]
+        );
+        assert_eq!(told(vec![pyramid()], vec![]), [first]);
+        assert_eq!(told(vec![], vec![]), []);
+        // an ITF that the first stage read is asked again at two sizes
+        let page = drawn(
+            &blank((900, 600)),
+            &itf(),
+            (450.0, 300.0),
+            (4.0, 200.0),
+            35.0,
+        );
+        let input = ImageInput::luma8(page.data(), 900, 600);
+        let planes = normalize(&input, &Limits::default()).unwrap();
+        let config = unbounded(&ScanProfile::Frame);
+        let outcome = run(&planes, &config, &CancelToken::new(), None).unwrap();
+        let stages = outcome.trace.stages.iter();
+        let direct = stages.filter(|own| own.stage == "direct");
+        assert_eq!(direct.count(), 1, "{:?}", outcome.trace);
     }
 
     #[test]

@@ -441,6 +441,33 @@ fn each_barcode_of_a_picture_reads_along_its_own_slant() {
     }
 }
 
+/// A UPC-E is given once a second size says its number too, and a walk asks that
+/// of four numbers at most: each place of the picture has four of its own.
+#[test]
+fn each_place_has_its_own_confirmations() {
+    let labels = [
+        ("01234565", "111122221221411231113211114111111"),
+        ("04252614", "111231121221321221211142221111111"),
+        ("07830976", "111213112131411321121132131111111"),
+        ("06143251", "111411112221132114121221231111111"),
+        ("09506000", "111211313211123111432113211111111"),
+        ("03019283", "111114111232221311221223121111111"),
+    ];
+    let mut picture = Picture::light(1200, 800);
+    for (at, (text, widths)) in labels.into_iter().enumerate() {
+        let middle = ((at % 3 * 400 + 200) as f64, (at / 3 * 400 + 200) as f64);
+        let symbol = (Symbology::UpcE, text, widths);
+        picture.symbol(symbol, middle, 30.0, 3.0, 45.0);
+    }
+    for profile in [ScanProfile::Frame, ScanProfile::Fast] {
+        let mut read = picture.read(profile);
+        read.sort_by(|a, b| a.1.cmp(&b.1));
+        let mut drawn = labels.map(|(text, _)| (Symbology::UpcE, text.to_owned()));
+        drawn.sort_by(|a, b| a.1.cmp(&b.1));
+        assert_eq!(read, drawn);
+    }
+}
+
 /// The last digits of an ITF are gone from the upper half of its bars, and one
 /// of its bars is worn in the lower half: the rows of the upper half read its
 /// first twelve digits, the others nothing. It gives no number.

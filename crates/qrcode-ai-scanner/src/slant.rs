@@ -710,6 +710,44 @@ mod tests {
         assert_eq!(crossed(&place, &cut, place.size), None);
     }
 
+    #[test]
+    fn one_row_of_bars_and_fewer_than_twenty_changes_are_no_symbol() {
+        // the rows looked at are an eighth of the place apart: bars lower than
+        // that hold one of them
+        let place = places(&turned(45.0), &[])[0];
+        for (tall, is_crossed) in [(40.0, true), (12.0, false)] {
+            let bars = bars(EAN13);
+            let plane = plane((500, 500), &bars, (250.0, 250.0), (3.0, tall), 45.0);
+            let own = crossed(&place, &plane, place.size);
+            assert_eq!(own.is_some(), is_crossed, "{tall} high");
+        }
+        // nine bars, then ten
+        assert_eq!(told("11231122112311221", 6.0), None);
+        assert!(told("1123112211231122112", 6.0).is_some());
+    }
+
+    /// A light plane where the squares `own` alone, by column and row, hold fine
+    /// lines at 45 degrees.
+    fn squares(own: &[(usize, usize)]) -> LumaImage {
+        let data = (0..400 * 400usize).map(|at| {
+            let (x, y) = (at % 400, at / 400);
+            let is_dark = own.contains(&(x / TILE, y / TILE)) && (x + y) / 3 % 2 == 0;
+            if is_dark { 40 } else { 230 }
+        });
+        LumaImage::new(data.collect(), 400, 400)
+    }
+
+    #[test]
+    fn a_place_holds_four_squares_no_more_than_two_apart() {
+        let on = |from: usize, count: usize| (from..from + count).map(|at| (at, at));
+        let found = |own: Vec<(usize, usize)>| places(&squares(&own), &[]).len();
+        assert_eq!(found(on(5, 3).collect()), 0);
+        assert_eq!(found(on(5, 4).collect()), 1);
+        // four and four more, with one square of light between them, then two
+        assert_eq!(found(on(5, 4).chain(on(10, 4)).collect()), 1);
+        assert_eq!(found(on(5, 4).chain(on(11, 4)).collect()), 2);
+    }
+
     /// Bars half as high go on after those of an EAN-13: two rows see the first
     /// ones alone, and it is the others that say where the bars end.
     #[test]
