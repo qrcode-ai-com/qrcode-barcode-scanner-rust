@@ -679,7 +679,8 @@ Normative properties:
 
    - *Where bars lie.* The plane is cut in squares of 16 pixels a side, and one
      row in two of each is looked at. A square counts when its light changes
-     enough, and more than half of it along one direction: across the bars.
+     enough, and more than three quarters of it along one direction: across the
+     bars.
      Squares that change one way, within fifteen degrees, and lie two squares
      apart at most are one place, of four squares or more. A place within two
      degrees of the rows or the columns is left to them, and so is one within six
@@ -695,9 +696,10 @@ Normative properties:
      half as wide again as others, and at each end a light space three and a
      half times as wide as the mean of the twelve bars and spaces beside it. The
      edge of the picture can cut one of these two.
-   - *The read.* The pixels of the place are taken from the picture itself,
-     along that direction, at twice the scale of the working plane at most, and
-     each is the mean of those one module above and below it: along the bars
+   - *The read.* The pixels of the place are taken from the picture itself, or
+     from the working plane when it shows them as large, along that direction, at
+     twice the scale of that plane at most, and each is the mean of those one
+     module above and below it: along the bars
      that takes the noise and leaves the edges. Past the edge of the picture
      stands the darkest of them, for light there would close a symbol that the
      edge cuts in one of its spaces. The place is then read for EAN-13, EAN-8,
@@ -705,8 +707,8 @@ Normative properties:
      that size, and once at twice that size where a module is under three
      pixels. Its rows are read, and not its columns, which run along the bars,
      nor its opposite, for the light spaces above say that the bars are dark.
-     When neither size gives a read and the walk plans S3, the first two
-     transforms of that stage follow, its threshold and its contrast stretch.
+     When neither size gives a read and the walk plans S3, two transforms of
+     that stage follow, its threshold and its contrast stretch.
      The places are read the largest first, and hold 1,048,576 pixels between
      them at most, every read of each counted: a place that would take more than
      16/25 of what is left is read smaller, and a read that would take more than
@@ -726,7 +728,9 @@ Normative properties:
      symbologies that wait for an independent confirmation (§ Acceptance, rule
      2), or a read of S1 or S2 does. The size that is missing is three quarters
      of the place, then twice the place, and three times the place where twice
-     it was read already.
+     it was read already. That tells a part from the whole, not a worn symbol
+     from a sound one: a bar printed too wide or too narrow can give another
+     digit at both sizes, as it can to a row of an upright ITF.
 
    - *The light of its bars.* An EAN-13, a UPC-A, an EAN-8, a UPC-E or a Code
      128 explains its row as one read without a quiet zone does: when its modules

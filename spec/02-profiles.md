@@ -134,9 +134,8 @@ a large one needs `fast` or `full`.
   S4, and past them four confirmation decodes of its own, each at three quarters
   of the size of the part that it confirms, 07-pipeline.md property 12), the
   count of the look along bars on a slant (at most 1,048,576 pixels in a walk
-  that plans S2, and four such confirmation decodes, 07-pipeline.md property
-  13), the
-  confirmation
+  that plans S2, and four such confirmation decodes for each of its places, 32
+  at most, 07-pipeline.md property 13), the confirmation
   decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, which read
   167,772,160 pixels between them, each its whole image at least, counted

@@ -136,8 +136,10 @@ pub struct ScanConfig {
     /// the wall-clock of one reading is otherwise unbounded (a single rxing
     /// `TryHarder` reading of 64MP is not interruptible). They see no larger
     /// one, but for parts of the image that hold 1,048,576 pixels between
-    /// them at most, read at twice this scale at most (spec/07 property 12, a
-    /// scan that plans `deep`, and property 13, a barcode on a slant).
+    /// them at most: those of spec/07 property 12, in a scan that plans
+    /// `deep`, at twice this scale at most, and those of property 13, a barcode
+    /// on a slant, whose pixels are taken at that scale and read at three times
+    /// their size at most.
     /// Detections are rescaled to original coordinates.
     pub max_engine_side: u32,
     /// Stress-scoring depth applied after a successful decode.
@@ -2183,7 +2185,7 @@ impl Run<'_> {
     /// Read `place` for the symbologies `formats`, where two of its rows cross the
     /// same bars: as it lies in the picture, at twice that size when its bars
     /// are fine, and, when neither gives anything and the walk plans that stage
-    /// (`enhance`), as the first two transforms of S3 have it. An ITF is read
+    /// (`enhance`), as two transforms of S3 have it. An ITF is read
     /// at two sizes: once more, at a size of its own, when one alone gave it.
     /// Takes what it reads from `pixels`; whether the walk has no time left
     /// ([`Run::stage`]).
