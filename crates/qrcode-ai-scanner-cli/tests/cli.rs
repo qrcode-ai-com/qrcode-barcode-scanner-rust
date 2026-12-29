@@ -295,12 +295,14 @@ fn transparent_png(name: &str) -> PathBuf {
 
 /// `--pretty` says a cut report is not final whatever else it prints — here
 /// no score is computed (every axis skipped), and a 1 ms budget cuts the
-/// placement envelope that runs after the decode. Unbounded, the envelope
-/// is measured and no budget line is printed.
+/// placement envelope that runs after the decode. A machine that takes that
+/// millisecond to reach the first read finds no code: exit 1, and that report
+/// says it is not final too. Unbounded, the envelope is measured and no budget
+/// line is printed.
 #[test]
 fn pretty_says_a_cut_report_is_not_final_when_no_score_is_computed() {
     let path = transparent_png("envelope");
-    let pretty = |budget: &str| -> Vec<String> {
+    let pretty = |budget: &str| -> (Option<i32>, Vec<String>) {
         let out = qrscan()
             .arg(&path)
             .args([
@@ -312,26 +314,31 @@ fn pretty_says_a_cut_report_is_not_final_when_no_score_is_computed() {
             ])
             .output()
             .unwrap();
-        assert_eq!(
-            out.status.code(),
-            Some(0),
+        assert!(
+            out.stderr.is_empty(),
             "{}",
             String::from_utf8_lossy(&out.stderr)
         );
-        String::from_utf8(out.stdout)
-            .unwrap()
-            .lines()
-            .map(str::to_owned)
-            .collect()
+        let text = String::from_utf8(out.stdout).unwrap();
+        (out.status.code(), text.lines().map(str::to_owned).collect())
     };
-    let whole = pretty("0");
+    let (code, whole) = pretty("0");
+    assert_eq!(code, Some(0), "{whole:#?}");
     assert_line(&whole, "score     not computed (every stress axis skipped)");
     assert!(
         whole.iter().any(|l| l.starts_with("  placement")),
         "{whole:#?}"
     );
     assert!(!whole.iter().any(|l| l.starts_with("budget")), "{whole:#?}");
-    let cut = pretty("1");
+    let (code, cut) = pretty("1");
+    if code == Some(1) {
+        assert_line(
+            &cut,
+            "no code found within the 1 ms budget — not final (--budget-ms 0 = unbounded)",
+        );
+        return;
+    }
+    assert_eq!(code, Some(0), "{cut:#?}");
     assert_line(&cut, "score     not computed (every stress axis skipped)");
     // the envelope runs after the decode: 1 ms cuts it, unless the whole
     // scan fit the budget (its probes are then listed)
