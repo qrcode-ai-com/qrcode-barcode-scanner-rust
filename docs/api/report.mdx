@@ -175,7 +175,7 @@ Machine-readable mirrors — load these directly in tools and agents:
   Where each physical copy of this content was measured — 1 to 16,
   earliest observed first (pipeline ≥ 5; absent on older reports). Two
   printed copies of one content are ONE detection with two occurrences.
-  Each `geometry` is what a reader measured, never completed or invented:
+  Each `geometry` is measured on the picture, never completed or invented:
   `quad` (four outer corners, clockwise, y down; for the QR family the
   first is the symbol's origin corner in every rotation, mirrored or not) ·
   `segment` (two points along a linear reader's scan line — neither the
@@ -184,6 +184,13 @@ Machine-readable mirrors — load these directly in tools and agents:
   measured; `reader` is `null`). `reader` is `rxing` or `qr_grid` — never
   `rescue`: a rescued grid is `qr_grid`'s. Independent of `corners`, which keep
   `qr_grid`'s grid frame.
+
+  The `quad` of a QR Code is laid on the picture you gave, at a part of a pixel,
+  whatever smaller image the code was read in. Where the picture does not show
+  one flat outline, as on a bottle or with finder patterns drawn round, it is the
+  one its reader measured, to a pixel of the image it read
+  ([`spec/01-report.md`](https://github.com/qrcode-ai-com/qrcode-barcode-scanner-rust/blob/main/spec/01-report.md)
+  § Occurrences).
 
   In a colour picture, a copy measured as a `quad` or a `segment` also has a
   `red_ratio`: the red light its dark part sends back over the red light its

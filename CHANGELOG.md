@@ -27,7 +27,9 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     waits for a picture without that code;
   - it ends nothing. The stages and the looks that come after it run as they did,
     so a code that only they read is still read beside a barcode on a slant;
-  - the place of the code is the one in your picture, on its slant;
+  - the place of the code is the one in your picture, on its slant. The line
+    given for a barcode that was read before can lie at another height of its
+    bars;
   - a number read this way passes the same checks as any other, and two more. One
     read in a part of the bars of another symbol is refused, and so is an EAN, a
     UPC or a Code 128 that does not agree with the light of its bars. An ITF has
@@ -187,6 +189,33 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     now reads 7,365, with a wrong or an empty text for 14 and no longer 99. `fast`
     goes from 6,104 to 6,310, and from 33 such texts to 7;
   - nothing changes on 5,724 pictures of other codes, in `full` and in `fast`.
+- **The outline of a QR code lies on the code.** The scanner reads a black and
+  white picture, a smaller one when yours is large, and the `quad` of a copy was
+  as far off as a pixel of that one is wide. It is now laid on your own picture,
+  by the edges of the finder patterns, the timing lines and the alignment
+  patterns. For a caller:
+  - on 8,933 drawn codes, sharp and blurred, at every size and turn, the farthest
+    corner was 0.18 modules from its place for half of them and is 0.01. It was
+    farther than a quarter of a module for 2,830, and is for 70;
+  - the codes read, their texts, `corners` and the number of copies are the same:
+    on 2,607 pictures and in the three profiles none moved;
+  - what is measured on that outline can differ: the `surface` and the
+    `red_ratio` of a copy, the margin that the score takes from it, and the hints
+    that follow from these. Of these 2,607 pictures, 42 change their score and 15
+    their hints. `quiet_zone[].seen` is told to the nearest tenth of a module, and
+    was cut to the tenth below. A code that touches the edge of the picture keeps
+    the space of the two sides that meet that edge, which could be told as 0;
+  - a code that bends, one whose finder patterns are drawn round, and one where
+    something hides the alignment pattern near its last corner keep the outline
+    that their reader measured. So does a version 1, which has no such pattern,
+    when the two sides beside that corner do not say where it is. So do the last
+    copies of a page that holds hundreds of small codes, or some thirty to fifty of
+    the largest;
+  - the codes read first get their outline whatever the budget: about five of any
+    size, and up to some thirty small ones. So a camera frame with a few codes is
+    not said to be cut for it. When a page holds more and the budget ends, the
+    others keep the outline of their reader, and `trace.budget_exhausted` says so;
+  - there is no option to set and no new field.
 - **A turned ITF barcode no longer comes back as a part of its number.** An ITF
   has no check digit that the reader can hold it to, so a part of one can pass
   for a whole one. The scanner now reads a turned one along its bars, in every

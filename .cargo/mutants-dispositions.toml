@@ -943,7 +943,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1743
+line = 1752
 column = 49
 mutation = "replace * with / in Run<'_>::rescue_stage"
 category = "equivalent"
@@ -955,7 +955,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1821
+line = 1830
 column = 17
 mutation = "delete field grid from struct Refusal expression in Run<'_>::collect_attempt"
 category = "equivalent"
@@ -970,7 +970,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2493
+line = 2502
 column = 49
 mutation = "replace * with / in Run<'_>::stage"
 category = "equivalent"
@@ -982,7 +982,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 3176
+line = 3185
 column = 51
 mutation = "replace && with || in exclude_matrix_regions"
 category = "equivalent"
@@ -993,7 +993,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/lib.rs"
-line = 193
+line = 194
 column = 9
 mutation = "replace Scanner::builder -> ScannerBuilder with Default::default()"
 category = "equivalent"
@@ -1371,7 +1371,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 1590
+line = 1599
 column = 19
 mutation = "replace += with *= in Run<'_>::reread"
 category = "timeout-structural"
@@ -1443,7 +1443,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 182
+line = 183
 column = 37
 mutation = "replace + with - in Grid<'_>::grey"
 category = "equivalent"
@@ -1453,7 +1453,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 182
+line = 183
 column = 45
 mutation = "replace + with - in Grid<'_>::grey"
 category = "equivalent"
@@ -1511,7 +1511,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/ladder.rs"
-line = 2672
+line = 2681
 column = 49
 mutation = "replace * with / in Run<'_>::small_copy"
 category = "equivalent"
@@ -1604,7 +1604,7 @@ reason = """\
 
 [[mutant]]
 file = "crates/qrcode-ai-scanner/src/surface.rs"
-line = 247
+line = 248
 column = 36
 mutation = "replace > with >= in read"
 category = "equivalent"
@@ -1683,3 +1683,118 @@ reason = """\
   they differ only where the correlation of two rows of bytes is SAME_BARS to the last bit"""
 
 # ── timeout-structural ──────────────────────────────────────────────────────
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/ladder.rs"
+line = 2675
+column = 26
+mutation = "replace > with >= in Run<'_>::small_copy"
+category = "equivalent"
+reason = """\
+  they differ where the pass over the small copy found nothing: the reads are then those of the \
+  walk, which publishes no matrix code when this pass runs, so what is published again holds no \
+  QR Code and the next lines drop it"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 246
+column = 44
+mutation = "replace < with <= in Place::onto"
+category = "equivalent"
+reason = """\
+  they differ where twice the area of the corner is 1e-9 of a square pixel exactly: a symbol of \
+  no width, whose light no pattern tells, keeps the outline of its reader by either answer"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 399
+column = 20
+mutation = "replace > with >= in Light<'a>::look"
+category = "equivalent"
+reason = """\
+  one halving more, where the squares are a quarter of a pixel times a power of two long: the \
+  light is straight over a quarter of a pixel but for less than what the rounding of a corner \
+  to 1/64 of a pixel hides"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 406
+column = 23
+mutation = "replace > with >= in Light<'a>::look"
+category = "equivalent"
+reason = """\
+  they differ where the light half way is the middle one exactly, and the answer is that place \
+  by both: the interpolation starts there with a height of 0, or ends there with one"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 537
+column = 22
+mutation = "replace += with -= in Lies::add"
+category = "equivalent"
+reason = """\
+  the sum changes its sign and nothing else, and Lies::agree reads how far it is from 0"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 538
+column = 23
+mutation = "replace += with -= in Lies::add"
+category = "equivalent"
+reason = """\
+  as for `past` one line up: Lies::agree reads the sum without its sign"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 654
+column = 22
+mutation = "replace > with >= in Outlines<'a>::laid"
+category = "equivalent"
+reason = """\
+  they differ where the farthest corner is 1/32 of a pixel from that of the reader exactly, a \
+  distance the fit of hundreds of edges gives by chance alone; both outlines say the same \
+  there, by the definition of SAME"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 675
+column = 50
+mutation = "replace > with >= in Outlines<'a>::ends_farther"
+category = "equivalent"
+reason = """\
+  they differ where one measured distance is another and 0.05 of a square exactly, in 64 \
+  bits"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 738
+column = 25
+mutation = "replace < with <= in Outlines<'a>::settled"
+category = "equivalent"
+reason = """\
+  they differ where a round moves the farthest corner by 0.02 of a square exactly, in 64 \
+  bits"""
+
+# ── timeout-structural ──────────────────────────────────────────────────────
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 400
+column = 18
+mutation = "replace /= with %= in Light<'a>::look"
+category = "timeout-structural"
+reason = """\
+  a line longer than 2 pixels stays as long as its remainder by 2, and a remainder over a \
+  quarter of a pixel never gets shorter: the loop spins"""
+
+[[mutant]]
+file = "crates/qrcode-ai-scanner/src/outline.rs"
+line = 400
+column = 18
+mutation = "replace /= with *= in Light<'a>::look"
+category = "timeout-structural"
+reason = """\
+  the line gets longer at each step, so the loop runs until the length is infinite, and then \
+  for ever"""
+
+# ── debt ────────────────────────────────────────────────────────────────────

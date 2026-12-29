@@ -93,7 +93,9 @@ a large one needs `fast` or `full`.
   ground of their own that the plane shows, the question whether it shows some
   past the places asked whatever the time (07-pipeline.md property 14), the one
   at the picture itself or a part of it, a region, a reader or a QR Code grid of
-  an attempt's image past what is read whatever the time (above).
+  an attempt's image past what is read whatever the time (above), the outline of
+  a copy of a QR Code past those that are laid whatever the time (01-report.md
+  § Occurrences).
   `trace.budget_exhausted` is `true` exactly when one did not run, else
   `false`; unbounded scans are always `false`.
   - `false` = **FINAL**: the report equals the unbounded report for the
@@ -103,7 +105,8 @@ a large one needs `fast` or `full`.
   - `true` = **PARTIAL**: empty `detections` is not a final "no QR"; a
     `null` score with detections is an interrupted judgment — never a
     partial or renormalized composite, and no score hints; knee
-    refinements (`refined_failed_at`) and envelope probes may be missing.
+    refinements (`refined_failed_at`) and envelope probes may be missing, and
+    the outline of a copy may be the one that its reader measured.
     WHERE the cut lands is machine-dependent.
 - The deadline makes a judgment ABSENT; a cancelled token is `QRS-005`
   (§ Cancellation), never an absent judgment. Every attempt, cell and
@@ -138,7 +141,9 @@ a large one needs `fast` or `full`.
   of the size of the part that it confirms, 07-pipeline.md property 12), the
   count of the look along bars on a slant (at most 1,048,576 pixels in a walk
   that plans S2, and four such confirmation decodes for each of its places, 32
-  at most, 07-pipeline.md property 13), the confirmation
+  at most, 07-pipeline.md property 13), the outlines of the QR Codes read first
+  (each time a report is made, those that start before 16,384 edges have been
+  looked for, 01-report.md § Occurrences), the confirmation
   decode of a read the acceptance holds for
   confirmation (at most one per content and four per walk, which read
   167,772,160 pixels between them, each its whole image at least, counted

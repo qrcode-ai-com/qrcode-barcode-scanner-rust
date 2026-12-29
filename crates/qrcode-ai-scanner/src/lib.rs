@@ -75,6 +75,7 @@ mod laid;
 mod matrix;
 mod opened;
 pub mod options;
+mod outline;
 mod payload;
 mod red_ratio;
 mod report;

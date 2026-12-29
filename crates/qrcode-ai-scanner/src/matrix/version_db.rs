@@ -114,7 +114,6 @@ pub(super) static VERSIONS: [VersionDb; 41] = [
 
 /// The rows, and columns, of the alignment pattern centers of `version`:
 /// none in a version 1, nor for a number that is no version.
-#[cfg(feature = "engine-qr-grid")]
 pub(crate) fn alignment_centers(version: usize) -> &'static [usize] {
     VERSIONS.get(version).map_or(&[], |db| {
         let held = db.apat.iter().take_while(|&&center| center != 0).count();

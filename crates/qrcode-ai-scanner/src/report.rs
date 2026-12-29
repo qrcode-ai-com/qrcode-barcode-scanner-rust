@@ -511,7 +511,7 @@ pub struct Detection {
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[non_exhaustive]
 pub struct Occurrence {
-    /// What a reader measured of it, as measured.
+    /// What was measured of it, as measured.
     pub geometry: OccurrenceGeometry,
     /// The red light its dark part sends back over the red light its light
     /// part does (spec/01 § Occurrences): 0 for black on white, near 1 when
@@ -593,8 +593,10 @@ pub struct QuietSide {
     pub seen: f32,
 }
 
-/// What a reader measured of one symbol, in stored-pixel image
-/// coordinates — never completed, extended or reconstructed.
+/// What was measured of one symbol, in stored-pixel image coordinates, never
+/// completed, extended or reconstructed. The quad of a QR Code is the one its
+/// reader measured, laid on the picture where the picture shows its outline
+/// (spec/01 § Occurrences).
 #[derive(Debug, Clone, PartialEq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 #[non_exhaustive]

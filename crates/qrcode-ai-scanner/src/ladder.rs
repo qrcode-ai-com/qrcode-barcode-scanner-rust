@@ -42,12 +42,13 @@ use web_time::Instant;
 use crate::beside::Finder;
 use crate::engine::content::{self, ContentKey, EciEvidence, Fnc1, Reading, Segments};
 use crate::engine::locate::{LocateHint, Located};
-use crate::engine::occurrence::{self, Footprint, Kind, Observation};
+use crate::engine::occurrence::{self, Footprint, Grouped, Kind, Observation};
 use crate::engine::reconcile::{Geometry, Rank, Read, ReadStore, Reconciled, Seed, inside, source};
 use crate::engine::{self, RawDetection, Refusal};
 use crate::error::{Result, ScanError};
 use crate::input::LumaImage;
 use crate::laid::Laid;
+use crate::outline::Outlines;
 use crate::report::{EngineKind, PipelineTrace, Point, Saturation, StageTrace, Symbology};
 use crate::rescue::{Margin, RescueCandidate};
 use crate::transform::{self, Channel, SourcePlanes};
@@ -913,6 +914,8 @@ struct Published {
     /// Aligned with `merged` ([`LadderOutcome::contents`]).
     contents: Vec<(ContentKey, Reading)>,
     saturation: Saturation,
+    /// The deadline left the outline of a copy as its reader measured it.
+    late: bool,
 }
 
 impl Published {
@@ -996,6 +999,9 @@ impl LadderOutcome {
         self.contents = published.contents;
         self.trace.saturation = Some(published.saturation);
         self.found = true;
+        if published.late {
+            self.trace.budget_exhausted = Some(true);
+        }
         true
     }
 
@@ -1263,6 +1269,9 @@ impl LadderOutcome {
             return Ok(false);
         }
         let outcome = run.finish(Vec::new(), started, luma, None)?;
+        if outcome.trace.budget_exhausted == Some(true) {
+            trace.budget_exhausted = Some(true);
+        }
         trace.saturation = Some(Saturation::either(
             trace.saturation.unwrap_or_default(),
             outcome.trace.saturation.unwrap_or_default(),
@@ -2663,7 +2672,7 @@ impl Run<'_> {
         let (store, rereads) = (self.store.clone(), self.rereads);
         let measured = std::mem::take(&mut self.margin_rereads);
         let found = self.collect_attempt(&img, outcome, false);
-        let all = (found > 0).then(|| self.published(luma));
+        let all = (found > 0).then(|| self.published(luma)).transpose()?;
         let read = std::mem::replace(&mut self.store, store);
         (self.rereads, self.margin_rereads) = (rereads, measured);
         stages.push(StageTrace {
@@ -3562,7 +3571,8 @@ impl Run<'_> {
         self.check_cancel()?;
         let found = self.store.found();
         let aside = self.store.take_in();
-        let own = self.published(luma);
+        let own = self.published(luma)?;
+        self.cut |= own.late;
         let ended = match stages.len() {
             0 => true,
             1 => found,
@@ -3600,8 +3610,9 @@ impl Run<'_> {
     }
 
     /// The reads collected so far, reconciled, each content interpreted
-    /// ONCE and its observations grouped into occurrences over `luma`.
-    fn published(&self, luma: &LumaImage) -> Published {
+    /// ONCE and its observations grouped into occurrences over `luma`, where
+    /// the outline of each copy of a QR Code is laid.
+    fn published(&self, luma: &LumaImage) -> Result<Published> {
         // PRIMARY-detection contract: QR family first, then by earliest
         // read — on a flyer carrying a QR + a retail barcode, the scored
         // "primary" (detections[0]) never depends on detector order
@@ -3620,21 +3631,26 @@ impl Run<'_> {
             })
             .collect();
         let mut occurrences_saturated = false;
-        let merged = reconciled
+        let mut copies: Vec<Vec<Grouped>> = reconciled
             .iter()
-            .zip(&contents)
-            .map(|(detection, (_, reading))| {
+            .map(|detection| {
                 let (occurrences, saturated) =
                     occurrence::group(detection.symbology, detection.observations.clone(), luma);
                 occurrences_saturated |= saturated | detection.observations_dropped;
-                merged_detection(
-                    detection,
-                    reading,
-                    occurrences.into_iter().map(|o| o.footprint).collect(),
-                )
+                occurrences
             })
             .collect();
-        Published {
+        let late = self.lay_outlines(&reconciled, &mut copies, luma)?;
+        let merged = reconciled
+            .iter()
+            .zip(&contents)
+            .zip(copies)
+            .map(|((detection, (_, reading)), copies)| {
+                let copies = copies.into_iter().map(|copy| copy.footprint);
+                merged_detection(detection, reading, copies.collect())
+            })
+            .collect();
+        Ok(Published {
             merged,
             contents,
             saturation: Saturation {
@@ -3642,7 +3658,42 @@ impl Run<'_> {
                 detections: detections_saturated,
                 occurrences: occurrences_saturated,
             },
+            late,
+        })
+    }
+
+    /// Lays the outline of each copy of a QR Code on the picture
+    /// ([`Outlines`]), in the order they were read: which copies come first does
+    /// not depend on what is read after them. The first ones are laid whatever
+    /// the deadline, and none once the scan is cancelled. Returns whether the
+    /// deadline left one as its reader measured it.
+    fn lay_outlines(
+        &self,
+        reconciled: &[Reconciled],
+        copies: &mut [Vec<Grouped>],
+        luma: &LumaImage,
+    ) -> Result<bool> {
+        let mut codes: Vec<(&mut Grouped, Option<u8>)> = reconciled
+            .iter()
+            .zip(copies)
+            .filter(|(detection, _)| detection.symbology == Symbology::QrCode)
+            .flat_map(|(detection, copies)| {
+                let stream = detection.geometry.stream.as_ref();
+                let version = stream.map(|(_, version, ..)| *version);
+                copies.iter_mut().map(move |copy| (copy, version))
+            })
+            .filter(|(copy, _)| copy.footprint.kind == Kind::Quad)
+            .collect();
+        codes.sort_by_key(|(copy, _)| copy.rank);
+        let mut outlines = Outlines::on(luma);
+        for (copy, version) in codes {
+            self.check_cancel()?;
+            if outlines.wait_for_time() && self.out_of_budget() {
+                return Ok(true);
+            }
+            outlines.lay(&mut copy.footprint, version);
         }
+        Ok(false)
     }
 }
 
@@ -5691,6 +5742,216 @@ mod ladder_mutant_kills {
         assert_eq!(stage_names(&outcome).first().copied(), Some("pyramid"));
     }
 
+    /// A page with a code that a reader has half a square off, on three of its
+    /// corners.
+    fn read_beside_its_corners(run: &mut Run<'_>, symbology: Symbology) -> LumaImage {
+        let planes = normalize(
+            &ImageInput::encoded(&qr_png("late", 20)),
+            &Limits::default(),
+        );
+        let place = [(90.0, 80.0), (500.0, 90.0), (490.0, 490.0), (80.0, 500.0)];
+        let place = place.map(|(x, y)| Point { x, y });
+        let rank = Rank::default();
+        let key = ContentKey {
+            raw: b"late".to_vec(),
+            eci: EciEvidence::NoEci,
+            fnc1: Fnc1::None,
+        };
+        let mut read = Read::new(symbology, key, EngineKind::Rxing, rank);
+        read.observations = vec![Observation {
+            footprint: Footprint::candidate(Kind::Quad, place.to_vec(), EngineKind::Rxing),
+            rank,
+            side: 580,
+        }];
+        run.store.collect(read);
+        planes.unwrap().luma
+    }
+
+    fn place(outcome: &[MergedDetection]) -> Vec<(f32, f32)> {
+        let points = outcome[0].occurrences[0].points.iter();
+        points.map(|p| (p.x, p.y)).collect()
+    }
+
+    /// The side of a cell of a sheet, in pixels: a code of the version 1 with
+    /// its quiet zone, four pixels a square.
+    const CELL: u16 = 116;
+
+    /// A sheet of so many codes, ten in a row, read row by row: a reader has each
+    /// of them half a square off, on three of its corners. They say `texts`
+    /// contents in turn.
+    fn sheet_read_beside_its_corners(run: &mut Run<'_>, codes: u16, texts: u16) -> LumaImage {
+        let code = qr_png("late", 4);
+        let code = normalize(&ImageInput::encoded(&code), &Limits::default());
+        let code = code.unwrap().luma;
+        assert_eq!((code.width(), code.height()), (116, 116));
+        let (wide, high) = (codes.min(10) * CELL, codes.div_ceil(10) * CELL);
+        let [side, across] = [CELL, wide].map(usize::from);
+        let mut sheet = vec![255; across * usize::from(high)];
+        for cell in 0..codes {
+            let (x, y) = (cell % 10 * CELL, cell / 10 * CELL);
+            let rows = sheet.chunks_mut(across).skip(usize::from(y));
+            for (row, own) in rows.zip(code.data().chunks(side)) {
+                row[usize::from(x)..][..side].copy_from_slice(own);
+            }
+        }
+        for text in 0..texts.min(codes) {
+            let key = ContentKey {
+                raw: format!("late {text}").into_bytes(),
+                eci: EciEvidence::NoEci,
+                fnc1: Fnc1::None,
+            };
+            let rank = |cell: u16| Rank {
+                index: u32::from(cell),
+                ..Rank::default()
+            };
+            let mut read = Read::new(Symbology::QrCode, key, EngineKind::Rxing, rank(text));
+            read.geometry.stream = Some((None, 1, EcLevel::Q, 0));
+            let observed = (text..codes).step_by(usize::from(texts));
+            let observed = observed.map(|cell| Observation {
+                footprint: Footprint::candidate(Kind::Quad, beside(cell), EngineKind::Rxing),
+                rank: rank(cell),
+                side: 1160,
+            });
+            read.observations = observed.collect();
+            run.store.collect(read);
+        }
+        LumaImage::new(sheet, u32::from(wide), u32::from(high))
+    }
+
+    fn in_cell(cell: u16, place: [(f32, f32); 4]) -> Vec<Point> {
+        let corner = [cell % 10, cell / 10].map(|at| f32::from(at * CELL));
+        let place = place.map(|(x, y)| Point {
+            x: corner[0] + x,
+            y: corner[1] + y,
+        });
+        place.to_vec()
+    }
+
+    /// Where the reader has the code of a cell.
+    fn beside(cell: u16) -> Vec<Point> {
+        let place = [(18.0, 16.0), (100.0, 18.0), (98.0, 98.0), (16.0, 100.0)];
+        in_cell(cell, place)
+    }
+
+    /// The cells of a sheet of so many codes whose code is laid where it is
+    /// drawn. The others are where the reader has them.
+    fn cells_laid(outcome: &[MergedDetection], codes: u16) -> Vec<u16> {
+        let drawn = [(16.0, 16.0), (100.0, 16.0), (100.0, 100.0), (16.0, 100.0)];
+        let copies = outcome.iter().flat_map(|one| &one.occurrences);
+        let copies: Vec<&Vec<Point>> = copies.map(|copy| &copy.points).collect();
+        let (laid, left): (Vec<u16>, Vec<u16>) =
+            (0..codes).partition(|cell| copies.contains(&&in_cell(*cell, drawn)));
+        assert_eq!(copies.len(), usize::from(codes));
+        assert!(left.iter().all(|cell| copies.contains(&&beside(*cell))));
+        laid
+    }
+
+    #[test]
+    fn the_outline_of_a_code_is_laid_on_the_picture_and_no_other_symbol_is() {
+        let cancel = CancelToken::new();
+        let read = [(90.0, 80.0), (500.0, 90.0), (490.0, 490.0), (80.0, 500.0)];
+        let drawn = [(80.0, 80.0), (500.0, 80.0), (500.0, 500.0), (80.0, 500.0)];
+        for deadline in [None, Some(Instant::now())] {
+            // the patterns of another kind of symbol are others
+            for (symbology, laid) in [(Symbology::QrCode, drawn), (Symbology::DataMatrix, read)] {
+                let mut run = fresh_run(&cancel, (580, 580));
+                run.deadline = deadline;
+                let page = read_beside_its_corners(&mut run, symbology);
+                let ended = run.finish(Vec::new(), Instant::now(), &page, None).unwrap();
+                assert_eq!(place(&ended.merged), laid);
+                assert_eq!(ended.trace.budget_exhausted, Some(false));
+            }
+        }
+    }
+
+    /// The outlines of the first codes that were read are laid whatever the
+    /// deadline. Only a page of many codes says that it was cut there.
+    #[test]
+    fn the_first_codes_have_their_outline_whatever_the_deadline() {
+        let cancel = CancelToken::new();
+        let ended = |codes, texts, deadline| {
+            let mut run = fresh_run(&cancel, (1160, 1160));
+            run.deadline = deadline;
+            let page = sheet_read_beside_its_corners(&mut run, codes, texts);
+            let ended = run.finish(Vec::new(), Instant::now(), &page, None).unwrap();
+            (
+                cells_laid(&ended.merged, codes),
+                ended.trace.budget_exhausted,
+            )
+        };
+        let all = |codes| (0..codes).collect::<Vec<u16>>();
+        for deadline in [None, Some(Instant::now())] {
+            for texts in [1, 3] {
+                assert_eq!(ended(3, texts, deadline), (all(3), Some(false)));
+            }
+        }
+        assert_eq!(ended(100, 10, None), (all(100), Some(false)));
+        // past the deadline: the ones that were read first, whatever they say
+        let (laid, is_cut) = ended(100, 10, Some(Instant::now()));
+        assert!((20..60).contains(&laid.len()), "{laid:?}");
+        assert!(
+            laid.iter().copied().eq((0..100).take(laid.len())),
+            "{laid:?}"
+        );
+        assert_eq!(is_cut, Some(true));
+        // as many of them whatever else is read
+        assert_eq!(ended(80, 8, Some(Instant::now())), (laid, Some(true)));
+    }
+
+    #[test]
+    fn a_cancelled_scan_lays_no_outline() {
+        let cancel = CancelToken::new();
+        let mut run = fresh_run(&cancel, (1160, 1160));
+        let page = sheet_read_beside_its_corners(&mut run, 3, 3);
+        assert_eq!(
+            cells_laid(&run.published(&page).unwrap().merged, 3),
+            [0, 1, 2]
+        );
+        cancel.cancel();
+        let ended = run.published(&page);
+        assert!(matches!(ended, Err(ScanError::Cancelled)), "{ended:?}");
+    }
+
+    #[test]
+    fn a_small_copy_published_past_the_deadline_says_so() {
+        let cancel = CancelToken::new();
+        let late = Some(Instant::now());
+        for (codes, deadline, said) in [(100, None, false), (3, late, false), (100, late, true)] {
+            let mut run = fresh_run(&cancel, (1160, 1160));
+            let page = sheet_read_beside_its_corners(&mut run, codes, 10);
+            run.deadline = deadline;
+            let published = run.published(&page).unwrap();
+            let mut outcome = fresh_run(&cancel, (1160, 1160))
+                .finish(Vec::new(), Instant::now(), &page, None)
+                .unwrap();
+            outcome.with_small_copy = Some((published, run.store));
+            // what nobody asks for cuts nothing
+            assert_eq!(outcome.trace.budget_exhausted, Some(false));
+            assert!(outcome.adopt_small_copy());
+            assert_eq!(outcome.trace.budget_exhausted, Some(said));
+        }
+    }
+
+    #[test]
+    fn a_later_look_published_past_the_deadline_says_so() {
+        let cancel = CancelToken::new();
+        let late = Some(Instant::now());
+        for (codes, deadline, said) in [(100, None, false), (3, late, false), (100, late, true)] {
+            let mut unread = fresh_run(&cancel, (1160, 1160));
+            let page = sheet_read_beside_its_corners(&mut unread, codes, 10);
+            let mut outcome = fresh_run(&cancel, (1160, 1160))
+                .finish(Vec::new(), Instant::now(), &page, None)
+                .unwrap();
+            assert_eq!(outcome.trace.budget_exhausted, Some(false));
+            let is_new = outcome.look(0, &page, &cancel, deadline, |run| {
+                sheet_read_beside_its_corners(run, codes, 10);
+                Ok(1)
+            });
+            assert!(is_new.unwrap(), "a first detection");
+            assert_eq!(outcome.trace.budget_exhausted, Some(said));
+        }
+    }
+
     #[test]
     fn a_small_copy_follows_the_cancellation_and_not_the_deadline() {
         let png = qr_png("late", 20);
@@ -5804,7 +6065,7 @@ mod ladder_mutant_kills {
         run.store.collect(past);
         run.rereads = 1;
         run.margin_rereads.push((Symbology::QrCode, key));
-        assert!(run.published(&page).merged.is_empty(), "refused");
+        assert!(run.published(&page).unwrap().merged.is_empty(), "refused");
         let family = engine::FormatFilter::QrFamily;
         let added = run.small_copy(&page, family, &page, &mut Vec::new());
         let (added, store) = added.unwrap().expect("its own margin keeps the content");
@@ -5814,7 +6075,7 @@ mod ladder_mutant_kills {
         assert!(store.reads_a_qr_code(), "its reads come with it");
         // and the walk is as it was
         assert_eq!((run.rereads, run.margin_rereads.len()), (1, 1));
-        assert!(run.published(&page).merged.is_empty());
+        assert!(run.published(&page).unwrap().merged.is_empty());
     }
 
     #[test]
@@ -5850,7 +6111,7 @@ mod ladder_mutant_kills {
             run
         };
         let texts = |run: &Run<'_>| -> Vec<String> {
-            let merged = run.published(&page).merged;
+            let merged = run.published(&page).unwrap().merged;
             merged.into_iter().map(|d| d.text).collect()
         };
         let family = engine::FormatFilter::QrFamily;
@@ -5965,7 +6226,7 @@ mod ladder_mutant_kills {
             (run, stages)
         };
         let texts = |run: &Run<'_>| -> Vec<String> {
-            let merged = run.published(&page).merged;
+            let merged = run.published(&page).unwrap().merged;
             merged.into_iter().map(|d| d.text).collect()
         };
         // in time, the finder patterns are seen and the plane read
@@ -6289,6 +6550,8 @@ mod ladder_mutant_kills {
         };
         run.collect_attempt(&luma, outcome, false);
         assert_eq!(run.rereads, 1, "the re-read ran past the deadline");
+        // an outline left for want of time is another thing, and says so
+        run.deadline = None;
         let walked = run.finish_blank(Vec::new(), Instant::now()).unwrap();
         assert_eq!(walked.contents[0].0.eci, eci_mark(4, 0));
         assert_eq!(walked.trace.budget_exhausted, Some(false));
@@ -6437,6 +6700,8 @@ mod ladder_mutant_kills {
                 run.confirm(&page, vec![(Symbology::QrCode, raw.to_vec())], false);
                 left.push(run.confirming.get());
             }
+            // an outline left for want of time is another thing, and says so
+            run.deadline = None;
             let walked = run.finish_blank(Vec::new(), Instant::now()).unwrap();
             assert_eq!(walked.trace.budget_exhausted, Some(false));
             (walked.merged.len(), left)
@@ -8533,6 +8798,7 @@ mod second_look {
             merged: small.merged,
             contents: small.contents,
             saturation,
+            late: false,
         };
         outcome.with_small_copy = Some((published, small.store));
         assert!(outcome.adopt_small_copy());
@@ -8555,6 +8821,7 @@ mod second_look {
                 merged: first.merged,
                 contents: first.contents,
                 saturation,
+                late: false,
             },
             first.store,
         ));
@@ -8585,6 +8852,7 @@ mod second_look {
                 merged: small.merged,
                 contents: small.contents,
                 saturation: Saturation::default(),
+                late: false,
             };
             first.with_small_copy = has_small_copy.then_some((published, small.store));
             assert_eq!(first.fold_fallback(read(other)), want == "over there");

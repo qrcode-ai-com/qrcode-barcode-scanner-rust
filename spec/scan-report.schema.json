@@ -800,7 +800,7 @@
     },
     "OccurrenceGeometry": {
       "type": "object",
-      "description": "What a reader measured of one symbol, in stored-pixel image coordinates (EXIF orientation is not applied), never completed, extended or reconstructed.",
+      "description": "What was measured of one symbol, in stored-pixel image coordinates (EXIF orientation is not applied), never completed, extended or reconstructed. The quad of a QR Code is the one its reader measured, laid on the picture where the picture shows its outline.",
       "required": [
         "kind",
         "points",

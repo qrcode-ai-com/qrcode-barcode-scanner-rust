@@ -541,8 +541,9 @@ where each physical copy of that content was measured: at least one, at most
 }
 ```
 
-Geometry is published only as a reader measured it — never completed,
-extended, reconstructed or inferred from text:
+Geometry is measured on the image, never completed, extended, reconstructed
+or inferred from text. A reader measures it, and the outline of a QR Code is
+then laid on the picture itself ("The outline of a QR Code", below):
 
 | `kind` | Points | Meaning |
 |---|---|---|
@@ -551,8 +552,8 @@ extended, reconstructed or inferred from text:
 | `partial` | 1–8 | Points that form no validated quad or segment: finder centres or finder edges, a corner set with a point missing, or the in-image points of a quad or segment that failed validation. |
 | `unavailable` | 0 | The reader measured nothing. |
 
-What each reader measures, pinned by tests on clean renders (§ Point
-conventions):
+What each reader measures, before any outline is laid, pinned by tests on
+clean renders (§ Point conventions):
 
 | Symbology · reader | Geometry |
 |---|---|
@@ -610,6 +611,60 @@ first walk published nothing, § Alpha):
 most specific kind (a `quad` or `segment` before `partial`), then the one
 measured on the finest plane, then the earliest read.
 
+**The outline of a QR Code.** A reader measures a symbol in the image it
+reads: black and white, often a smaller copy of the picture, and to a pixel of
+it. The code is read all the same, and its corners are as far from the true
+ones as such a pixel is wide. So the `quad` of each copy that is published is
+laid on the picture itself, in its own greys and at its own size.
+
+- *How.* The three finders, the two timing lines and the alignment patterns
+  are drawn the same in every symbol of a version, so the outline says where
+  each edge of them should be. Each is looked for across half a module on both
+  sides, at a part of a pixel, where the light is half way between those of the
+  two modules it parts. The outline goes where they lie together, and they are
+  looked for again from there, eight times at most. A corner is given to a
+  sixty-fourth of a pixel.
+- *When it is laid.* Each finder has to agree by itself: 85 % of its edges
+  within a quarter of a module, and none of the three beside the outline or
+  turned from it. The alignment pattern near the fourth corner has to agree
+  too, and 85 % of the other edges that show. No corner goes farther than
+  4 modules. The edges do not vote together, because the timing lines repeat
+  every two modules: an outline two modules off agrees with half of what is
+  looked at. The two sides that meet at the fourth corner hold no pattern. They
+  judge the outline: the dark modules may not end farther from it than from
+  the one of the reader. A version 1 has no alignment pattern, so only these two
+  sides say where its fourth corner is: when the outline moves that corner by
+  half a module or more, the dark modules of both, three at least among the last
+  ten, have to end within a tenth of a module of it.
+- *When it is not.* The `quad` is then the one its reader measured, and the
+  report does not tell the two apart. That is so for a symbol that bends with
+  what it is printed on, for finders drawn round, for an alignment pattern near
+  the fourth corner that something hides, and where the picture is too blurred
+  to say. It is often so for a symbol enlarged without smoothing, whose modules
+  are not all as many pixels wide.
+- *How many are laid.* Edges are counted, each time a report is made, and the
+  copies are taken in the order they were read. The first ones are laid whatever
+  the time, until 16,384 edges have been looked for: about five symbols whatever
+  their version, some thirty of a version 1 that a reader measured. So a deadline
+  that passes once a few codes are read cuts nothing there. The others are laid
+  in the time that is left: when the deadline leaves one as its reader measured
+  it, the report says so (`trace.budget_exhausted` is `true`). Past 131,072 edges
+  no other one is laid, and the report says nothing of it: some 340 copies of a
+  version 1 spend them, some thirty of a version 40 whose version no reader
+  measured, and fewer in a picture that is blurred. A cancelled scan lays none
+  and has no report.
+- *What it changes.* The outline alone, and what is measured from it: the
+  `surface` and the `red_ratio` of the copy, the margin of the score
+  (04-score.md), and the hints that follow from these (06-hints.md). No content,
+  no `corners` and no number of copies depends on it.
+- *How close.* On whole pixels a symbol comes out on whole pixels. On 8,933
+  symbols read by `full` in drawn pictures of 2, 8 and 24 megapixels,
+  versions 1 to 10, at every five degrees, sharp and blurred, one in four
+  of them seen at an angle, the farthest corner of a symbol was 0.18
+  modules from where it is drawn for half of them, and is 0.01; it was 0.50
+  for one in twenty, and is 0.075. It was farther than a quarter of a module
+  for 2,830, and is for 70: 68 of these keep the outline of their reader.
+
 **Order and retention.** Occurrences are ordered by their earliest read
 (attempt order; within an attempt rxing, qr_grid, rescue).
 A read keeps its 128 earliest distinct footprints and a detection groups
@@ -625,12 +680,15 @@ publishes no occurrence, and a footprint whose centre lies inside the place
 of a refused symbol naming that content is dropped even when the read
 stands on a parse made elsewhere: a refused copy is never an occurrence.
 
-**Independence.** `corners`, `meta`, the score and `alpha` are unchanged
-by occurrences: `corners` keep the frame of the grid as `qr_grid` finds it
-(the score's sampling input), while an occurrence's `quad` carries the
-symbol's outer corners, corrected for the anchor of that frame. The two can differ by
-a module or more; never derive one from the other. A content that is
-reconciled once has one primary score whatever its number of copies.
+**Independence.** `corners` and `alpha` are unchanged by occurrences:
+`corners` keep the frame of the grid as `qr_grid` finds it (the score's
+sampling input), while an occurrence's `quad` carries the symbol's outer
+corners, corrected for the anchor of that frame. The two can differ by
+a module or more; never derive one from the other. The score reads its margin
+on the `quad` of a copy too (04-score.md § The correction margin). So the
+margin, the value of the score, the hints, and a version or a mask that no
+reader measured depend on that outline. A content that is reconciled once has
+one primary score whatever its number of copies.
 
 **The red of a copy.** `red_ratio` is the red light the dark part of a copy
 sends back over the red light its light part does. It is 0 for black on
@@ -697,7 +755,10 @@ not given when `quiet_zone` is clear for two modules on every side
 - `quiet_zone`: the space beside each side of the symbol, to the four modules
   of its quiet zone. Side `i` runs from `geometry.points[i]` to the next point:
   the first is the top of an upright symbol, and the others follow clockwise.
-  `seen` is how far out the space lies in the picture, to a tenth of a module.
+  `seen` is how far out the space lies in the picture along the whole side, but
+  for a tenth of a module at each end, and to the nearest tenth of a module: a
+  symbol that touches the edge of the picture keeps the space of the two sides
+  that meet that edge.
   `clear` is how far out it keeps the tone of the symbol's ground: up to the
   first mark, in halves of a module, or all of `seen` when there is none. A
   mark covers a whole module of the side, and has gone three quarters of the

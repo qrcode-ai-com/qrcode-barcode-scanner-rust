@@ -666,8 +666,10 @@ enum GeometryKind {
   };
 }
 
-/// What a reader measured of one symbol, in stored-pixel image coordinates
-/// (y down) — never completed, extended or reconstructed. A quad is
+/// What was measured of one symbol, in stored-pixel image coordinates
+/// (y down), never completed, extended or reconstructed. The quad of a QR Code
+/// is the one its reader measured, laid on the picture where the picture shows
+/// its outline. A quad is
 /// clockwise; for the QR family its first point is the symbol's origin
 /// corner in every rotation, mirrored or not.
 class OccurrenceGeometry {

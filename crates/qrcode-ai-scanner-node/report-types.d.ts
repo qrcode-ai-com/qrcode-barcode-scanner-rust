@@ -244,7 +244,10 @@ export interface Detection {
  */
 export type GeometryKind = "quad" | "segment" | "partial" | "unavailable";
 
-/** What a reader measured of one symbol — never completed, extended or reconstructed. */
+/**
+ * What was measured of one symbol, never completed, extended or reconstructed. The quad of a QR Code is the one its
+ * reader measured, laid on the picture where the picture shows its outline.
+ */
 export interface OccurrenceGeometry {
   kind: GeometryKind;
   /** quad 4 · segment 2 · partial 1–8 · unavailable none. */

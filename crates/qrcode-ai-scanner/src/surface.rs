@@ -59,9 +59,10 @@ const DEPTH: usize = 7;
 /// How far along the side they are looked for, in modules each way.
 const REACH: usize = 4;
 
-/// How far past the image a point may fall and still count as inside, in
-/// pixels: the rounding of the projection.
-const EDGE_TOLERANCE: f32 = 0.05;
+/// What the space seen is rounded by, in modules: it is told to the nearest
+/// tenth, so a margin drawn two modules wide is told two modules wide when its
+/// outline is a hundredth of a module off, or the projection rounds it.
+const HALF_A_TENTH: f32 = 0.05;
 
 /// The offsets of the lattice half a module is read over, in modules.
 const HALF_LATTICE: [f32; 3] = [-1.0 / 6.0, 0.0, 1.0 / 6.0];
@@ -159,8 +160,8 @@ impl Grid<'_> {
     )]
     fn sees(&self, u: f32, v: f32) -> bool {
         self.place(u, v).is_some_and(|(x, y)| {
-            (-EDGE_TOLERANCE..=self.img.width() as f32 + EDGE_TOLERANCE).contains(&x)
-                && (-EDGE_TOLERANCE..=self.img.height() as f32 + EDGE_TOLERANCE).contains(&y)
+            (0.0..=self.img.width() as f32).contains(&x)
+                && (0.0..=self.img.height() as f32).contains(&y)
         })
     }
 
@@ -436,22 +437,25 @@ fn tones_beside(grid: &Grid<'_>, side: Side, read: Read) -> Vec<Beside> {
 /// of that has the tone of the ground: `None` when all that stands there may
 /// be a shadow.
 fn quiet_side(grid: &Grid<'_>, side: Side, read: Read) -> QuietSide {
-    // a strip is straight in the picture, so it lies in it when its ends do
+    // a strip is straight in the picture, so it lies in it when its ends do.
+    // They are looked at a tenth of a module inside: a symbol that touches the
+    // edge of the picture has them on that edge, and the outline is measured
+    let within = 2.0 * HALF_A_TENTH;
     let in_picture = |out: f32| {
-        [0.0, f32::from(grid.size)].into_iter().all(|along| {
-            let (u, v) = side.at(along, out, grid.size);
-            grid.sees(u, v)
-        })
+        [within, f32::from(grid.size) - within]
+            .into_iter()
+            .all(|along| {
+                let (u, v) = side.at(along, out, grid.size);
+                grid.sees(u, v)
+            })
     };
     let mut seen = 0.0;
-    if in_picture(0.0) {
-        for tenth in 1..=FARTHEST {
-            let out = f32::from(tenth) / 10.0;
-            if !in_picture(out) {
-                break;
-            }
-            seen = out;
+    for tenth in 1..=FARTHEST {
+        let out = f32::from(tenth) / 10.0;
+        if !in_picture(out - HALF_A_TENTH) {
+            break;
         }
+        seen = out;
     }
     // each half of a module of the side, with the grey of the space so far
     let mut places: Vec<(f32, Beside, u8)> = tones_beside(grid, side, read)
@@ -524,12 +528,7 @@ fn read_grid<'a>(
     footprint: &Footprint,
     version: Option<u8>,
 ) -> Option<(Grid<'a>, Read)> {
-    if footprint.kind != Kind::Quad {
-        return None;
-    }
-    let corners = <[Point; 4]>::try_from(footprint.points.as_slice()).ok()?;
-    let to_image = Homography::unit_square_to_quad(corners.map(|p| (p.x, p.y)))?;
-    let edge = mean_side(corners);
+    let (to_image, edge) = outline_of(footprint)?;
     let version = match version {
         Some(version) => version,
         None => version_of(img, to_image, edge)?,
@@ -538,6 +537,24 @@ fn read_grid<'a>(
         return None;
     }
     grid_of(img, to_image, edge, version)
+}
+
+/// The map of the outline of a footprint, and its side in pixels: the mean of
+/// its four. `None` when the footprint is no outline.
+fn outline_of(footprint: &Footprint) -> Option<(Homography, f32)> {
+    if footprint.kind != Kind::Quad {
+        return None;
+    }
+    let corners = <[Point; 4]>::try_from(footprint.points.as_slice()).ok()?;
+    let to_image = Homography::unit_square_to_quad(corners.map(|p| (p.x, p.y)))?;
+    Some((to_image, mean_side(corners)))
+}
+
+/// The version whose function patterns lie best on the outline a reader
+/// measured, however well they do: for who looks at them closer.
+pub(crate) fn likely_version(img: &LumaImage, footprint: &Footprint) -> Option<u8> {
+    let (to_image, edge) = outline_of(footprint)?;
+    version_of(img, to_image, edge)
 }
 
 /// The grid alone, for who reads the modules and not their tones.
@@ -888,6 +905,80 @@ mod tests {
                         "{text} in {ink} at {scale}: {zone:?}"
                     );
                 }
+            }
+        }
+    }
+
+    #[test]
+    fn the_side_of_an_outline_is_the_mean_of_its_four() {
+        let points = [(0.0, 0.0), (30.0, 0.0), (30.0, 40.0), (0.0, 40.0)];
+        let side = |kind| {
+            let points = points.map(|(x, y)| Point { x, y }).to_vec();
+            let outline = Footprint::candidate(kind, points, EngineKind::Rxing);
+            outline_of(&outline).map(|(_, side)| side)
+        };
+        assert_eq!(side(Kind::Quad), Some(35.0));
+        assert_eq!(side(Kind::Partial), None);
+    }
+
+    /// An outline is measured, so it is a part of a pixel off: the picture that
+    /// ends two modules from the symbol is told to end there all the same.
+    #[test]
+    fn the_space_seen_is_told_to_the_nearest_tenth_of_a_module() {
+        let drawn = Drawn {
+            scale: 20,
+            margin: [2; 4],
+            ..Drawn::of(TEXTS[1])
+        };
+        let (image, footprint) = drawn.image();
+        // out: every side moves away from the symbol by so many pixels
+        for (out, seen) in [(-1.2, 2.1), (-0.8, 2.0), (0.8, 2.0), (1.2, 1.9), (2.8, 1.8)] {
+            let mut wide = footprint.clone();
+            for (point, (dx, dy)) in
+                wide.points
+                    .iter_mut()
+                    .zip([(-out, -out), (out, -out), (out, out), (-out, out)])
+            {
+                point.x += dx;
+                point.y += dy;
+            }
+            let surface = measure(&image, &wide, Some(drawn.version)).expect("a surface");
+            assert_eq!(surface.quiet_zone, sides([seen; 4], [seen; 4]), "{out}");
+        }
+    }
+
+    /// A label cut along one side of its symbol keeps the space of the two sides
+    /// that meet the cut, though the outline is a part of a pixel past it. A
+    /// picture that cuts the symbol itself does not show these two sides whole.
+    #[test]
+    fn a_symbol_on_the_edge_of_the_picture_keeps_the_space_of_its_other_sides() {
+        for turn in 0..4 {
+            let mut margin = [4, 2, 4, 0];
+            margin.rotate_right(turn);
+            let cut = (3 + turn) % 4;
+            let drawn = Drawn {
+                scale: 20,
+                margin,
+                ..Drawn::of(TEXTS[1])
+            };
+            let (image, footprint) = drawn.image();
+            // past: the outline passes the edge that it touches by so many pixels
+            for (past, beside) in [(0.0, 4.0), (0.01, 4.0), (1.0, 4.0), (3.0, 0.0)] {
+                let mut outline = footprint.clone();
+                let (dx, dy) = [(-past, 0.0), (0.0, -past), (past, 0.0), (0.0, past)][cut];
+                for at in [(cut + 3) % 4, cut] {
+                    outline.points[at].x += dx;
+                    outline.points[at].y += dy;
+                }
+                let mut seen = [beside, 2.0, beside, 0.0];
+                // sides are told from the top, margins from the left
+                seen.rotate_right((turn + 3) % 4);
+                let surface = measure(&image, &outline, Some(drawn.version)).expect("a surface");
+                assert_eq!(
+                    surface.quiet_zone,
+                    sides(seen, seen),
+                    "turned {turn} times, past by {past}"
+                );
             }
         }
     }
