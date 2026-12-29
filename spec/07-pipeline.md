@@ -187,6 +187,28 @@ Normative properties:
      read and no refusal: it is an input of S5, as sampled, when its format
      information decodes there.
 
+     A finder pattern is looked for as a dark ring around a light one around
+     a dark stone. A code printed to the edge of a dark ground, with no light
+     margin, melts its dark rings into that ground, and what is whole of each
+     is the light ring. So once the grids above have been read, each stone
+     that a row crosses with a module of light on both sides, and that is in
+     no dark ring of its own, is looked at once. The pixels lighter than the
+     gray halfway from that stone to that light form one region, from the
+     lightest one of the row on, which has to end within twice the width of the
+     stone from its middle. The square laid on its four sides, a module wider on
+     each, holds the colors of a finder pattern but for four of its 49 modules
+     at most. These patterns make grids with one another and with those that
+     no grid took, the largest first. A pixel is dark there where the bitmap
+     says so, and where it is no lighter than the darkest of the grays a
+     quarter of the way from each stone to its light: the threshold calls
+     an even black ground light. The grids are read as above, in every attempt.
+     The look takes four pixels for each one of the image at most, which a page
+     of light letters on a dark ground does: an `o` looks like one of these
+     patterns. So none of them is left for what follows, which has the
+     patterns with a dark ring of their own that no grid took, as before. The
+     score cells and probes take no such look: they say how a code reads
+     without what is recovered here.
+
      Outside S4, score cells and probes, and once both engines have read
      the image, a grid that gave no read with a correction margin of
      zero or more (§ Acceptance) and no refusal is sampled once more, as
@@ -767,13 +789,13 @@ Normative properties:
    reader cuts dark from light by the light around a pixel. Beside a label that
    is not white, that light is the paper's: the label's own margin comes out as
    dark as its ink, the frames of its finder patterns melt into it, and no reader
-   finds a pattern there, whole or not. A label of about half the light of the
-   paper is always lost so, and one of two thirds of it is lost at some sizes. A
-   walk that read nothing goes on to the stages that would show it; one that read
-   the same code on a white label has stopped. So a scan that has read something,
-   in every profile that plans S2, asks its working plane for such codes, after
-   every stage, every judgment and the looks of properties 6, 10 and 11, and
-   before the one of property 12.
+   finds a pattern there, but for some by their light rings (property 6). A label
+   of about half the light of the paper is often lost so, and one of two thirds of
+   it is lost at some sizes. A walk that read nothing goes on to the stages that
+   would show it; one that read the same code on a white label has stopped. So a
+   scan that has read something, in every profile that plans S2, asks its working
+   plane for such codes, after every stage, every judgment and the looks of
+   properties 6, 10 and 11, and before the one of property 12.
 
    - *What it asks.* A finder pattern says by itself what its ink and its ground
      are: the ring between its middle and its frame is ground, whatever lies

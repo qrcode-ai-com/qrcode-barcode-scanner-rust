@@ -750,7 +750,7 @@ fn decode_lying(
         && let Some((pass, left)) = run_engine(&mut outcome.panics, || {
             let black = black.get_or_init(|| qr_grid_engine::binarize(luma));
             let image = qr_grids::Bitmap::new(luma.width() as usize, black);
-            qr_grid_engine::read_flat(image, ends)
+            qr_grid_engine::read_flat(image.with(luma.data()), ends)
         })
     {
         left_over = bent.then_some(left);
@@ -883,15 +883,28 @@ pub(crate) fn probe_readers(symbology: Symbology) -> &'static [EngineKind] {
     }
 }
 
+/// Every read of the grid reader of a [`probe`], for the tests that hold one to
+/// the whole of its pass.
+#[cfg(test)]
+pub(crate) fn grids_of_a_probe(luma: &LumaImage, symbology: Symbology) -> Vec<RawDetection> {
+    #[cfg(feature = "engine-qr-grid")]
+    if symbology == Symbology::QrCode {
+        return qr_grid_engine::decode_within(luma, Ends::NEVER).found;
+    }
+    let _ = (luma, symbology);
+    Vec::new()
+}
+
 /// Whether `reader`'s pass restricted to `symbology` makes a read `admits`
 /// accepts — one reader's share of the question a score cell or an envelope
 /// probe asks, which keeps nothing else of the pass. Over
 /// [`probe_readers`] the answer is that of
 /// `decode_filtered(luma, FormatFilter::Only(symbology))` for a code that
-/// lies flat: a read one of them makes is accepted or none is. The grid
-/// reader follows no curved surface here: a cell asks how far a code is from
-/// being lost to a reader of flat grids, and what is recovered past that
-/// point is no margin of the code. Only the work differs: the caller
+/// lies flat, in a light margin: a read one of them makes is accepted or none
+/// is. The grid reader follows no curved surface here, and looks for no
+/// finder pattern by its light ring alone: a cell asks how far a code is from
+/// being lost to a reader of flat grids in their margin, and what is recovered
+/// past that point is no margin of the code. Only the work differs: the caller
 /// picks the order and stops at the first accepted read, rxing's pass ends
 /// at that read, and either where `ends` ends it. A reader the build lacks, or
 /// one that does not read `symbology`, accepts nothing; a decoder panic is

@@ -9368,7 +9368,7 @@ mod second_look {
     /// every judgment, once, and what is judged stays judged.
     #[test]
     fn a_label_of_its_own_ground_is_read_after_the_judgment() {
-        let labels = [(&b"one"[..], 255), (b"one", 112), (b"another", 80)];
+        let labels = [(&b"one"[..], 255), (b"one", 48), (b"another", 40)];
         let (report, done) = scanned(input(&on_labels(&labels)), unbounded());
         assert_eq!(texts(&report), ["one", "another"]);
         assert_eq!(report.detections[0].occurrences.len(), 2);
@@ -9400,7 +9400,7 @@ mod second_look {
     /// A camera's walk asks and says; any later stage makes it one that reads.
     #[test]
     fn a_camera_leaves_a_label_of_its_own_ground() {
-        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let page = on_labels(&[(b"one", 255), (b"one", 64)]);
         let frame = ScanProfile::Frame.config();
         for (enhance, deep) in [(false, false), (true, false), (false, true)] {
             let config = ScanConfig {
@@ -9439,7 +9439,7 @@ mod second_look {
             budget_ms: None,
             ..frame
         };
-        let (report, _) = scanned(input(&on_labels(&[(b"one", 112)])), config);
+        let (report, _) = scanned(input(&on_labels(&[(b"one", 64)])), config);
         assert_eq!(texts(&report), [] as [&str; 0]);
         assert_eq!(report.trace.saturation, Some(Saturation::default()));
     }
@@ -9489,7 +9489,7 @@ mod second_look {
     /// a page with one is not asked.
     #[test]
     fn a_page_with_a_code_at_no_place_is_not_asked() {
-        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let page = on_labels(&[(b"one", 255), (b"one", 64)]);
         let somewhere = [(0.0, 0.0), (9.0, 0.0), (9.0, 9.0), (0.0, 9.0)];
         for (place, is_asked) in [(None, false), (Some(somewhere), true)] {
             let mut outcome = walked(&page);
@@ -9511,7 +9511,7 @@ mod second_look {
     /// the QR Code there.
     #[test]
     fn a_micro_qr_read_on_a_label_does_not_hide_its_code() {
-        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let page = on_labels(&[(b"one", 255), (b"one", 64)]);
         // the finder pattern of the second label, and four modules more
         let (left, top) = (20.0 + 284.0 + 32.0, 20.0 + 32.0);
         let (right, bottom) = (left + 88.0, top + 88.0);
@@ -9594,7 +9594,7 @@ mod second_look {
     /// original.
     #[test]
     fn a_label_read_on_a_smaller_plane_lies_where_it_is() {
-        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let page = on_labels(&[(b"one", 255), (b"one", 64)]);
         let config = ScanConfig {
             max_engine_side: 400,
             pyramid_side: 200,
@@ -9619,7 +9619,7 @@ mod second_look {
     /// is read already is not drawn next to it.
     #[test]
     fn a_label_is_read_beside_the_code_that_touches_it() {
-        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let page = on_labels(&[(b"one", 255), (b"one", 64)]);
         // seven modules of paper and labels are taken out from between the two
         let (from, to) = (20 + 30 * 8, 20 + 33 * 8 + 20 + 2 * 8);
         let rows = page.data().chunks_exact(page.width() as usize);
@@ -9666,7 +9666,7 @@ mod second_look {
     #[test]
     fn a_label_is_looked_for_over_the_background_kept() {
         let blank = LumaImage::new(vec![255; 300 * 304], 300, 304);
-        let page = on_labels(&[(b"one", 255), (b"one", 112)]);
+        let page = on_labels(&[(b"one", 255), (b"one", 64)]);
         let mut first = walked(&blank);
         assert!(first.fold_fallback(walked(&page)));
         assert_eq!(copies(&first), [("one", 1)]);

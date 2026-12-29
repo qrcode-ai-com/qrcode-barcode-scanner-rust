@@ -46,6 +46,23 @@ Kotlin/Android · Swift/iOS · Flutter bindings.
     together;
   - the reads count with the `direct` stage in the trace. A code read before can
     gain a copy.
+- **A QR Code printed to the edge of a dark ground is read.** A QR Code needs a
+  light margin, four modules wide, and many printed ones have none: a code on a
+  black card or a dark label, its outer squares melted into the ground. The
+  scanner did not see those squares, and said that the picture held no code. It
+  now finds them by the light ring inside them. There is no option to set. For a
+  caller:
+  - of 366 drawn codes without a margin, on grounds from black to dark gray, even,
+    shaded or grainy, turned, seen from the side and blurred, `frame` read 69 and
+    now reads 306, `fast` 74 and 334, `full` 189 and 360. No other text came out;
+  - the score says how a code reads without this, as before. Such a code has a
+    low one, down to 0 on a black ground, because another reader may not read
+    it: on a black or a dark gray ground `quiet_zone_ok` is false, and the hint
+    `restore_quiet_zone` comes with it. No other code changes its score;
+  - the outline of the code is the one of its modules, as for any other;
+  - a scan ends at the first stage that reads a code. Where a picture holds such
+    a code and a harder one that only a later stage reads, it can now end before
+    that stage.
 - **The `full` profile reads small codes in large photographs.** A picture of
   more than 2,048 pixels a side is made smaller before the readers see it, and a
   small code in a photograph of 12 megapixels could lose its modules there. The

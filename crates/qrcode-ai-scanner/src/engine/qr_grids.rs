@@ -56,6 +56,7 @@ use super::qr_surface::{Led, Surface, led};
 use crate::matrix::version_db::alignment_centers;
 
 mod hidden;
+mod open;
 pub(super) use hidden::{Hidden, look as look_past, solved};
 
 /// Pixels the search may look at for each pixel of the image while it tries
@@ -153,6 +154,9 @@ pub(super) struct Bitmap<'b> {
     width: usize,
     height: usize,
     black: &'b [bool],
+    /// The gray of each pixel, for the look at the light rings alone
+    /// ([`Search::shown_open`]), which is not taken without them.
+    luma: Option<&'b [u8]>,
 }
 
 impl<'b> Bitmap<'b> {
@@ -162,7 +166,15 @@ impl<'b> Bitmap<'b> {
             width,
             height: black.len().checked_div(width).unwrap_or(0),
             black,
+            luma: None,
         }
+    }
+
+    /// The same image with the grays that `black` was told from: the codes
+    /// with no light margin on a dark ground are looked for too.
+    pub(super) fn with(self, luma: &'b [u8]) -> Self {
+        let luma = (luma.len() == self.black.len()).then_some(luma);
+        Self { luma, ..self }
     }
 
     /// Whether the pixel nearest to `point` in the image is black.
@@ -526,6 +538,9 @@ struct Region {
     pixels: u32,
     /// A finder or an alignment pattern holds it.
     claimed: bool,
+    /// It was looked at as the stone of a pattern whose ring is no region of
+    /// its own ([`Search::open_stone`]).
+    asked: bool,
 }
 
 /// The black pixels of one row that touch, both ends included.
@@ -539,6 +554,7 @@ struct Run {
 /// Pixels looked at, and how many may be. Counted in 64 bits on every
 /// machine, and never past what they hold: where a `usize` has 32, the pairs
 /// of one page alone wrap it back under its bound.
+#[derive(Clone, Copy)]
 pub(super) struct Work<'e> {
     done: u64,
     most: u64,
@@ -579,6 +595,14 @@ impl<'e> Work<'e> {
     /// Gives back what was held for the grids that are read next.
     fn release(&mut self) {
         self.done = self.done.saturating_sub(std::mem::take(&mut self.held));
+    }
+
+    /// Goes on from what `other` did after this, or from the end of what it was
+    /// left: pairs past that are counted, and not looked at.
+    fn goes_on(&mut self, other: &Work<'_>) {
+        self.done = other.done.min(other.most);
+        self.next = other.next.min(self.done.saturating_add(WORK_A_QUESTION));
+        self.cut = other.cut;
     }
 
     /// The pairs of `one` patterns with `other` ones.
@@ -655,6 +679,8 @@ struct Search<'b> {
     /// The light changes counted on each way from the pattern being tried,
     /// by its two ends: every pair that shares a side walks it again.
     ways: HashMap<[i32; 4], usize>,
+    /// The stones met whose dark ring is no region of its own, each once.
+    open: Vec<open::Open>,
     work: Work<'b>,
 }
 
@@ -667,6 +693,7 @@ impl<'b> Search<'b> {
             regions: Vec::new(),
             spare: None,
             ways: HashMap::new(),
+            open: Vec::new(),
             work: Work::of(pixels, ends),
         }
     }
@@ -716,6 +743,7 @@ impl<'b> Search<'b> {
             0 => Region {
                 pixels: 0,
                 claimed: false,
+                asked: false,
             },
             old => self.known(old)?,
         };
@@ -768,7 +796,8 @@ impl<'b> Search<'b> {
     // ---- the finder patterns ----
 
     /// The shapes that cross a row as a finder pattern does: a dark ring, a
-    /// light one and a dark stone.
+    /// light one and a dark stone. A stone in its light ring that is in no such
+    /// shape is kept for later ([`Search::open`]).
     fn finder_patterns(&mut self) -> Vec<Stone> {
         let width = self.image.width;
         let mut stones = Vec::new();
@@ -776,8 +805,13 @@ impl<'b> Search<'b> {
             let mut runs = Runs::from(row[0]);
             // a light pixel past the last one: a pattern may end the row
             for &black in row[1..].iter().chain([&false]) {
-                if let Some(crossed) = runs.push(black) {
-                    stones.extend(self.stone(&crossed, y));
+                match runs.push(black) {
+                    Some(crossed) if crossed.whole => match self.stone(&crossed, y) {
+                        Some(stone) => stones.push(stone),
+                        None => self.leave_open(&crossed, y),
+                    },
+                    Some(crossed) => self.leave_open(&crossed, y),
+                    None => {}
                 }
             }
         }
@@ -950,6 +984,7 @@ impl<'b> Search<'b> {
                 }
             }
         }
+        self.shown_open(&mut stones, each);
         Left {
             image: self.image,
             work: self.work,
@@ -1454,7 +1489,11 @@ fn steps_inside(at: i64, by: i64, limit: usize, length: i64) -> Option<std::ops:
 struct Crossed {
     left: usize,
     stone: usize,
+    /// The light ring past the stone, a pixel of it.
+    light: usize,
     right: usize,
+    /// The dark ring is one module on both sides, and not longer.
+    whole: bool,
 }
 
 /// The last five runs of a row, as it is walked.
@@ -1500,10 +1539,13 @@ impl Runs {
         let like = |length: usize, modules: usize| {
             (modules * module - off..=modules * module + off).contains(&length)
         };
-        (like(a, 1) && like(b, 1) && like(stone, 3) && like(c, 1) && like(d, 1)).then(|| Crossed {
+        let whole = like(a, 1) && like(b, 1) && like(stone, 3) && like(c, 1) && like(d, 1);
+        (whole || open::crossed(self.lengths)).then(|| Crossed {
             left: self.at - (a + b + stone + c + d),
             stone: self.at - (stone + c + d),
+            light: self.at - (c + d),
             right: self.at - d,
+            whole,
         })
     }
 }
@@ -1650,8 +1692,15 @@ impl Perspective {
     /// The perspective that lays a square of `side`, from the origin, on
     /// four corners.
     fn onto(corners: &[Point; 4], side: f64) -> Option<Self> {
-        let [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] =
-            corners.map(|corner| [f64::from(corner.x), f64::from(corner.y)]);
+        Self::laid_on(
+            corners.map(|corner| [f64::from(corner.x), f64::from(corner.y)]),
+            side,
+        )
+    }
+
+    /// The same on corners that lie between pixels.
+    fn laid_on(corners: [[f64; 2]; 4], side: f64) -> Option<Self> {
+        let [[x0, y0], [x1, y1], [x2, y2], [x3, y3]] = corners;
         let over = side * (x2 * y3 - x3 * y2 + (x3 - x2) * y1 + x1 * (y2 - y3));
         if over < f64::EPSILON {
             return None;
@@ -2743,6 +2792,37 @@ mod tests {
         page
     }
 
+    /// The ground is black around the left half of a code: one of its patterns is
+    /// whole and two are light rings. All leave with the code. Where it does not
+    /// read, the whole one is left for the looks that follow, and no light ring.
+    #[test]
+    fn a_light_ring_is_left_to_no_other_look() {
+        let mut page = alone(2, 4);
+        let (width, code) = (page.width, 16..page.width - 16);
+        for (at, black) in page.black.iter_mut().enumerate() {
+            let (x, y) = (at % width, at / width);
+            *black |= x < width / 2 && !(code.contains(&x) && code.contains(&y));
+        }
+        let luma: Vec<u8> = page
+            .black
+            .iter()
+            .map(|&black| 255 * u8::from(!black))
+            .collect();
+        for reads in [false, true] {
+            let image = Bitmap::new(width, &page.black).with(&luma);
+            let mut search = Search::of(image, Ends::NEVER);
+            let mut stones = search.finder_patterns();
+            let whole: Vec<_> = stones.iter().map(|stone| stone.center.x > 70).collect();
+            assert_eq!(whole, [true]);
+            let mut shown = 0;
+            search.shown_open(&mut stones, |_| {
+                shown += 1;
+                reads
+            });
+            assert_eq!((shown, stones.len()), (1, usize::from(!reads)), "{reads}");
+        }
+    }
+
     /// The count of a search, to the unit. A line that no longer counts what
     /// it looks at changes nothing else a test could see: the bound and the
     /// clock would only come later than they should.
@@ -3519,13 +3599,15 @@ mod tests {
             ),
         ] {
             let black = qr_grid_engine::binarize(&page);
-            let mut search = Search::of(Bitmap::new(page.width() as usize, &black), Ends::NEVER);
+            let image = Bitmap::new(page.width() as usize, &black).with(page.data());
+            let mut search = Search::of(image, Ends::NEVER);
             MAPPED.set(0);
             let stones = search.finder_patterns();
             let groups = search.groups(&stones);
             assert_eq!(groups.len(), 1, "{name}");
             let fit = search.fit(&groups[0]).unwrap();
             search.settled(fit.place, fit.size, None);
+            search.shown_open(&mut Vec::new(), |_| false);
             // and the four corners
             let placed = MAPPED.replace(0) + 4;
             let pass = qr_grid_engine::decode(&page);

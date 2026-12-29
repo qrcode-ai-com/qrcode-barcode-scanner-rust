@@ -195,7 +195,7 @@ pub(super) fn decode_within(luma: &LumaImage, ends: Ends<'_>) -> Pass {
 #[cfg(test)]
 pub(super) fn decode(luma: &LumaImage) -> Pass {
     let black = binarize(luma);
-    read(Bitmap::new(luma.width() as usize, &black))
+    read(Bitmap::new(luma.width() as usize, &black).with(luma.data()))
 }
 
 /// The grids of a black and white image, flat or not, each read to its end.
@@ -350,7 +350,8 @@ pub(super) fn read_near(
     let width = luma.width() as usize;
     let mut found = Vec::new();
     let near = binarize_near(luma);
-    let rest = qr_grids::find_again(Bitmap::new(width, &near), ends, most, read, |grid| {
+    let image = Bitmap::new(width, &near).with(luma.data());
+    let rest = qr_grids::find_again(image, ends, most, read, |grid| {
         show(&mut found, late_read(grid, None))
     });
     if rest.cut || rest.work() == 0 {
@@ -371,7 +372,7 @@ pub(super) fn read_near(
         return (found, false);
     };
     let black = binarize(&even);
-    let image = Bitmap::new(width, &black);
+    let image = Bitmap::new(width, &black).with(even.data());
     let rest = qr_grids::find_again(image, ends, rest.work(), &known, |grid| {
         show(&mut found, late_read(grid, None))
     });
@@ -1904,7 +1905,8 @@ pub(super) mod tests {
     /// The light of a tube paints the paper beside it black. Held to what is
     /// near, a pixel of small modules still has the tube beside it, and the
     /// patterns of wide ones are hollow: the code reads once the tube counts for
-    /// no more than its paper.
+    /// no more than its paper. Some are read before, by the light rings of their
+    /// patterns ([`Bitmap::with`]).
     #[test]
     fn a_code_right_beside_a_tube_of_light_reads_at_the_second_look() {
         for (version, module) in [(1, 3), (1, 20), (3, 4), (3, 20), (7, 3), (7, 20)] {

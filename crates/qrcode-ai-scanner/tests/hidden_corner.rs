@@ -367,3 +367,23 @@ fn a_hidden_corner_beside_a_whole_code_reads_both() {
         [(Symbology::QrCode, TEXT), (Symbology::QrCode, text)]
     );
 }
+
+/// A row of light rings on a dark band, larger than the patterns of the code
+/// under it. A letter looks like one of them, and takes no turn from the code.
+#[test]
+fn light_letters_take_nothing_from_a_code_with_a_hidden_corner() {
+    let code = Label::of(3, EcLevel::M).under(Corner::First).drawn();
+    let (wide, band) = (code.width().max(12 * 8 * 10), 120);
+    let mut picture = RgbaImage::from_pixel(wide, band + code.height(), LABEL);
+    for (x, y, pixel) in picture.enumerate_pixels_mut() {
+        if y >= band {
+            continue;
+        }
+        let ring = |at: u32| (at / 12).abs_diff(3);
+        let is_ring = ring(x % 120).max(ring(y.saturating_sub(12))) == 2;
+        *pixel = if is_ring { LABEL } else { INK };
+    }
+    image::imageops::replace(&mut picture, &code, 0, i64::from(band));
+    let report = scan(&picture, ScanProfile::Full);
+    assert_eq!(reads(&report), [(Symbology::QrCode, TEXT)]);
+}

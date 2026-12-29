@@ -147,10 +147,15 @@ fn detections_match(found: &[engine::RawDetection], expected: &ContentKey) -> bo
 /// The whole single-symbology pass a probe step answers for: every reader
 /// of the scored symbology, every read. The reference [`Bound::reads`] is
 /// held to — a step asks only whether one of those reads carries the scored
-/// content, and stops at the first that does.
+/// content, and stops at the first that does. The grids are those a probe
+/// looks for ([`engine::probe`]).
 #[cfg(test)]
 fn cell_decode(img: &LumaImage, symbology: crate::report::Symbology) -> engine::EngineOutcome {
-    engine::decode_filtered(img, engine::FormatFilter::Only(symbology))
+    let mut pass = engine::decode_filtered(img, engine::FormatFilter::Only(symbology));
+    let reads = &mut pass.detections;
+    reads.retain(|read| read.engine != crate::report::EngineKind::QrGrid);
+    reads.extend(engine::grids_of_a_probe(img, symbology));
+    pass
 }
 
 /// One image a probe step may read: the cell as built, its Otsu
